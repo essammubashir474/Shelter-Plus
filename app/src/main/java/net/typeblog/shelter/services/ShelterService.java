@@ -75,6 +75,11 @@ public class ShelterService extends Service {
                     return;
                 }
 
+                if (kill && mIsProfileOwner && ScreenshotSyncService.isRunning()) {
+                    // The screenshot sync lives in this process and is meant to keep running
+                    return;
+                }
+
                 if (kill && !(mIsProfileOwner && FreezeService.hasPendingAppToFreeze())) {
                     // Just kill the entire process if this signal is received and the process has nothing to do
                     System.exit(0);
@@ -336,6 +341,25 @@ public class ShelterService extends Service {
         @Override
         public void setLogSink(ILogSink sink) {
             DebugLog.setSink(sink);
+        }
+
+        @Override
+        public void setScreenshotSyncEnabled(boolean enabled) {
+            if (!mIsProfileOwner)
+                throw new IllegalStateException("The screenshot sync runs inside the work profile");
+            LocalStorageManager.getInstance().setBoolean(LocalStorageManager.PREF_SCREENSHOT_SYNC, enabled);
+            if (enabled) {
+                // Start counting from now, not from whenever it was last on
+                LocalStorageManager.getInstance().remove(LocalStorageManager.PREF_SCREENSHOT_SYNC_LAST_ID);
+                LocalStorageManager.getInstance().setLong(LocalStorageManager.PREF_SCREENSHOT_SYNC_SINCE,
+                        System.currentTimeMillis() / 1000);
+                // In case the permission to read pictures was not granted yet
+                Utility.enforceWorkProfilePolicies(ShelterService.this);
+                ScreenshotSyncService.startIfEnabled(ShelterService.this);
+            } else {
+                ScreenshotSyncService.stop(ShelterService.this);
+            }
+            DebugLog.d("Screenshot sync is now " + (enabled ? "on" : "off"));
         }
 
         @Override

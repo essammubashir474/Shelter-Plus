@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Nothing here yet. Our FileProvider is for now merely a proxy -->
+    <!-- The copy of the latest synced work screenshot that is offered on the clipboard -->
+    <cache-path name="clip" path="clip/" />
 </paths>

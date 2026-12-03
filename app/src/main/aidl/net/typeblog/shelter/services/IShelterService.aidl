@@ -32,4 +32,5 @@ interface IShelterService {
     int getUserId();
     void setLogSink(in ILogSink sink);
     void setShellAccessAllowed(boolean allowed);
+    void setScreenshotSyncEnabled(boolean enabled);
 }

@@ -19,6 +19,9 @@ public class LocalStorageManager {
     public static final String PREF_BLOCK_CONTACTS_SEARCHING = "block_contacts_searching";
     public static final String PREF_PAYMENT_STUB = "payment_stub";
     public static final String PREF_SHIZUKU_CLONE = "shizuku_clone";
+    public static final String PREF_SCREENSHOT_SYNC = "screenshot_sync";
+    public static final String PREF_SCREENSHOT_SYNC_LAST_ID = "screenshot_sync_last_id";
+    public static final String PREF_SCREENSHOT_SYNC_SINCE = "screenshot_sync_since";
 
     private static final String LIST_DIVIDER = ",";
 
@@ -52,6 +55,14 @@ public class LocalStorageManager {
 
     public void setBoolean(String pref, boolean value) {
         mPrefs.edit().putBoolean(pref, value).apply();
+    }
+
+    public long getLong(String pref, long defaultValue) {
+        return mPrefs.getLong(pref, defaultValue);
+    }
+
+    public void setLong(String pref, long value) {
+        mPrefs.edit().putLong(pref, value).apply();
     }
 
     public int getInt(String pref) {

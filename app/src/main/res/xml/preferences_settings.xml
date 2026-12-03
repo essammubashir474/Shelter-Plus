@@ -21,6 +21,11 @@
             android:summary="@string/settings_payment_stub_desc" />
 
         <androidx.preference.CheckBoxPreference
+            android:key="settings_screenshot_sync"
+            android:title="@string/settings_screenshot_sync"
+            android:summary="@string/settings_screenshot_sync_desc" />
+
+        <androidx.preference.CheckBoxPreference
             android:key="settings_shizuku_clone"
             android:title="@string/settings_shizuku_clone"
             android:summary="@string/settings_shizuku_clone_desc" />

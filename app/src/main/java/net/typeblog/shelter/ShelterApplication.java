@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 
 import net.typeblog.shelter.services.FileShuttleService;
+import net.typeblog.shelter.services.ScreenshotSyncService;
 import net.typeblog.shelter.services.ShelterService;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.LocalStorageManager;
@@ -21,6 +22,8 @@ public class ShelterApplication extends Application {
         LocalStorageManager.initialize(this);
         SettingsManager.initialize(this);
         DebugLog.initialize(this);
+        // Whatever woke this process up, make sure the screenshot sync is running if it should be
+        ScreenshotSyncService.startIfEnabled(this);
     }
 
     public void bindShelterService(ServiceConnection conn, boolean foreground) {

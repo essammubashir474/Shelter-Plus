@@ -129,4 +129,12 @@
     <string name="shizuku_clone_failed">Cloning through Shizuku failed:\n\n%s</string>
     <string name="shizuku_use_system_installer">Use system installer</string>
     <string name="install_failed">The operation failed: %s</string>
+    <string name="settings_screenshot_sync">Sync Work Screenshots</string>
+    <string name="settings_screenshot_sync_desc">Copy every screenshot taken inside the work profile to the gallery and the clipboard of the main profile. While this is on, Shelter keeps running inside the work profile and shows a notification there.</string>
+    <string name="screenshot_sync_needs_overlay">To hand a screenshot to the main profile while you are in another app, the Shelter inside the work profile needs the <b>Display over other apps</b> permission.
+
+Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b>, then come back and turn this setting on again.</string>
+    <string name="screenshot_sync_notification_title">Screenshot sync is on</string>
+    <string name="screenshot_sync_notification_desc">Work screenshots are copied to your main gallery and clipboard.</string>
+    <string name="screenshot_sync_done">Work screenshot copied to gallery and clipboard</string>
 </resources>

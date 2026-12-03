@@ -140,6 +140,16 @@ public class SettingsManager {
         mStorage.setBoolean(LocalStorageManager.PREF_SHIZUKU_CLONE, enabled);
     }
 
+    // Whether screenshots taken inside the work profile are copied to the main profile.
+    // Like the Shizuku setting, the work profile side is told through ShelterService.
+    public boolean getScreenshotSyncEnabled() {
+        return mStorage.getBoolean(LocalStorageManager.PREF_SCREENSHOT_SYNC);
+    }
+
+    public void setScreenshotSyncEnabled(boolean enabled) {
+        mStorage.setBoolean(LocalStorageManager.PREF_SCREENSHOT_SYNC, enabled);
+    }
+
     // Enable / disable the payment stub component based on settings in local storage
     public void applyPaymentStub() {
         boolean enabled = mStorage.getBoolean(LocalStorageManager.PREF_PAYMENT_STUB);

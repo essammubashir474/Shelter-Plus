@@ -76,6 +76,9 @@ public class DummyActivity extends Activity {
     public static final String START_FILE_SHUTTLE_2 = "net.typeblog.shelter.action.START_FILE_SHUTTLE_2";
     public static final String SYNCHRONIZE_PREFERENCE = "net.typeblog.shelter.action.SYNCHRONIZE_PREFERENCE";
     public static final String PACKAGEINSTALLER_CALLBACK = "net.typeblog.shelter.action.PACKAGEINSTALLER_CALLBACK";
+    // Opens the "display over other apps" setting from inside the work profile, so that the user
+    // lands on the entry of the Shelter instance that actually needs it
+    public static final String OPEN_OVERLAY_SETTINGS = "net.typeblog.shelter.action.OPEN_OVERLAY_SETTINGS";
 
     // Only these actions are allowed without a valid signature
     private static final List<String> ACTIONS_ALLOWED_WITHOUT_SIGNATURE = Arrays.asList(
@@ -234,6 +237,8 @@ public class DummyActivity extends Activity {
             actionStartFileShuttle();
         } else if (SYNCHRONIZE_PREFERENCE.equals(intent.getAction())) {
             actionSynchronizePreference();
+        } else if (OPEN_OVERLAY_SETTINGS.equals(intent.getAction())) {
+            actionOpenOverlaySettings();
         } else {
             finish();
         }
@@ -761,6 +766,17 @@ public class DummyActivity extends Activity {
                 // Do Nothing
             }
         });
+    }
+
+    private void actionOpenOverlaySettings() {
+        try {
+            Intent settings = new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:" + getPackageName()));
+            startActivity(settings);
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not open the overlay permission settings", e);
+        }
+        finish();
     }
 
     private void actionSynchronizePreference() {

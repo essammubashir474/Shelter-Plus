@@ -24,6 +24,7 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.services.IShelterService;
+import net.typeblog.shelter.services.ScreenshotSyncService;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.SettingsManager;
 import net.typeblog.shelter.util.ShizukuHelper;
@@ -45,6 +46,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     private static final String SETTINGS_SKIP_FOREGROUND = "settings_dont_freeze_foreground";
     private static final String SETTINGS_PAYMENT_STUB = "settings_payment_stub";
     private static final String SETTINGS_SHIZUKU_CLONE = "settings_shizuku_clone";
+    private static final String SETTINGS_SCREENSHOT_SYNC = "settings_screenshot_sync";
 
     private static final int[] AUTO_FREEZE_DELAY_SECONDS = new int[]{0, 60, 2 * 60, 5 * 60};
 
@@ -57,6 +59,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     private CheckBoxPreference mPrefSkipForeground = null;
     private CheckBoxPreference mPrefPaymentStub = null;
     private CheckBoxPreference mPrefShizukuClone = null;
+    private CheckBoxPreference mPrefScreenshotSync = null;
 
     private DropDownPreference mPrefAutoFreezeDelay = null;
 
@@ -110,6 +113,10 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         mPrefShizukuClone = (CheckBoxPreference) findPreference(SETTINGS_SHIZUKU_CLONE);
         mPrefShizukuClone.setChecked(mManager.getShizukuCloneEnabled());
         mPrefShizukuClone.setOnPreferenceChangeListener(this);
+        mPrefScreenshotSync = (CheckBoxPreference) findPreference(SETTINGS_SCREENSHOT_SYNC);
+        mPrefScreenshotSync.setChecked(mManager.getScreenshotSyncEnabled());
+        mPrefScreenshotSync.setOnPreferenceChangeListener(this);
+        mPrefScreenshotSync.setEnabled(ScreenshotSyncService.isSupported());
 
         // === Services ===
         mPrefAutoFreezeService = (CheckBoxPreference) findPreference(SETTINGS_AUTO_FREEZE_SERVICE);
@@ -237,6 +244,28 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         } else if (preference == mPrefPaymentStub) {
             mManager.setPaymentStubEnabled((boolean) newState);
             return true;
+        } else if (preference == mPrefScreenshotSync) {
+            boolean enabled = (boolean) newState;
+            try {
+                if (enabled && !mServiceWork.hasSystemAlertPermission()) {
+                    // The Shelter inside the work profile has to start something in the main
+                    // profile while the user is in another app. Android only lets apps with this
+                    // permission do that. Take the user straight to it.
+                    new AlertDialog.Builder(getContext())
+                            .setMessage(R.string.screenshot_sync_needs_overlay)
+                            .setPositiveButton(android.R.string.ok,
+                                    (dialog, which) -> openWorkProfileOverlaySettings())
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                    return false;
+                }
+                mServiceWork.setScreenshotSyncEnabled(enabled);
+            } catch (RemoteException | RuntimeException e) {
+                DebugLog.e("Could not change the screenshot sync", e);
+                return false;
+            }
+            mManager.setScreenshotSyncEnabled(enabled);
+            return true;
         } else if (preference == mPrefShizukuClone) {
             boolean enabled = (boolean) newState;
             try {
@@ -262,6 +291,19 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             return true;
         } else {
             return false;
+        }
+    }
+
+    // Open "display over other apps" from inside the work profile, so that the list the user
+    // sees is the one that contains the work profile's Shelter
+    private void openWorkProfileOverlaySettings() {
+        try {
+            Intent intent = new Intent(DummyActivity.OPEN_OVERLAY_SETTINGS);
+            Utility.transferIntentToProfile(getContext(), intent);
+            startActivity(intent);
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not open the overlay settings inside the work profile", e);
+            startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
         }
     }
 

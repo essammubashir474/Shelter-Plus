@@ -36,6 +36,7 @@ import androidx.annotation.Nullable;
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.receivers.ShelterDeviceAdminReceiver;
 import net.typeblog.shelter.services.IShelterService;
+import net.typeblog.shelter.services.ScreenshotSyncService;
 import net.typeblog.shelter.ui.DummyActivity;
 import net.typeblog.shelter.ui.MainActivity;
 
@@ -169,6 +170,13 @@ public class Utility {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             grantSelfPermission(context, manager, adminComponent, android.Manifest.permission.POST_NOTIFICATIONS);
         }
+        // The screenshot sync reads the pictures of this profile
+        if (LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_SCREENSHOT_SYNC)) {
+            grantSelfPermission(context, manager, adminComponent,
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                            ? android.Manifest.permission.READ_MEDIA_IMAGES
+                            : android.Manifest.permission.READ_EXTERNAL_STORAGE);
+        }
 
         // Clear everything first to ensure our policies are set properly
         manager.clearCrossProfileIntentFilters(adminComponent);
@@ -218,6 +226,17 @@ public class Utility {
                 adminComponent,
                 new IntentFilter(DummyActivity.SYNCHRONIZE_PREFERENCE),
                 DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
+
+        manager.addCrossProfileIntentFilter(
+                adminComponent,
+                new IntentFilter(DummyActivity.OPEN_OVERLAY_SETTINGS),
+                DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
+
+        // Screenshots travel from this profile to the main one
+        manager.addCrossProfileIntentFilter(
+                adminComponent,
+                new IntentFilter(ScreenshotSyncService.ACTION_SYNC_SCREENSHOT),
+                DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED);
 
         // Needed by ShelterService and has to be proxied by the MainActivity in main profile
         manager.addCrossProfileIntentFilter(

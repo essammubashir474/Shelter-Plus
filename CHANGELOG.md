@@ -1,3 +1,8 @@
+1.9.1-honor3 (fork)
+===
+
+- New optional setting "Sync Work Screenshots": every screenshot taken inside the work profile is copied to the gallery of the main profile and placed on its clipboard. While it is on, Shelter keeps a small service running inside the work profile (with a notification) and restarts it after a reboot or an update. Needs the "Display over other apps" permission for the Shelter inside the work profile; the setting takes you there.
+
 1.9.1-honor2 (fork)
 ===
 

@@ -21,6 +21,9 @@
         tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.NFC" />
+    <!-- Screenshot sync: read the screenshots of the work profile, and come back after a reboot -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Several vendor ROMs (MIUI, MagicOS, ...) put the list of installed apps behind this runtime permission -->
     <uses-permission android:name="com.android.permission.GET_INSTALLED_APPS"
         tools:ignore="CustomPermissionTypo" />
@@ -83,7 +86,22 @@
                 <action android:name="net.typeblog.shelter.action.START_FILE_SHUTTLE" />
                 <action android:name="net.typeblog.shelter.action.START_FILE_SHUTTLE_2" />
                 <action android:name="net.typeblog.shelter.action.SYNCHRONIZE_PREFERENCE" />
+                <action android:name="net.typeblog.shelter.action.OPEN_OVERLAY_SETTINGS" />
                 <action android:name="net.typeblog.shelter.action.PACKAGEINSTALLER_CALLBACK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Receives a screenshot taken inside the work profile (see ScreenshotSyncService) -->
+        <!-- It never shows anything: it stores the picture and finishes right away -->
+        <activity android:name=".ui.ScreenshotReceiverActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="net.typeblog.shelter.action.SYNC_SCREENSHOT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -169,6 +187,19 @@
         <!-- Service to freeze apps on screen lock -->
         <service android:name=".services.FreezeService"
             android:foregroundServiceType="systemExempted" />
+
+        <!-- Watches for new screenshots inside the work profile and hands them to the main profile -->
+        <service android:name=".services.ScreenshotSyncService"
+            android:foregroundServiceType="systemExempted" />
+
+        <!-- Brings the screenshot sync back after a reboot or an update -->
+        <receiver android:name=".receivers.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Payment stub service -->
         <service android:name=".services.PaymentStubService"

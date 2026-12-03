@@ -81,6 +81,18 @@ The Shizuku setting is off by default. Turning it on does two things you should 
 
 The original Shelter deliberately stays away from ADB-level privileges. This fork keeps that as the default and only departs from it when you switch the setting on.
 
+Copy and paste, and screenshots, between the two profiles
+===
+
+**Text** copied in one profile can be pasted in the other without any setting. Android shares the clipboard between a work profile and the main profile unless the profile owner forbids it, and Shelter does not.
+
+**Screenshots** of apps in the work profile are saved in the work profile only. Turn on **Settings → Sync Work Screenshots** to also get each one in the gallery of the main profile (Pictures/Screenshots) and on its clipboard, a second or two after it is taken.
+
+- The first time, Shelter asks for the **Display over other apps** permission for its instance inside the work profile and opens that screen for you. Android requires it for an app that has to start something while you are in another app. Allow it, go back and switch the setting on again.
+- While the setting is on, Shelter keeps running inside the work profile and shows a notification there. It comes back by itself after a reboot or an update.
+- Only screenshots taken after you switch it on are copied, never older ones.
+- The copy is one-way, from the work profile to the main profile.
+
 Using a cloned keyboard inside the work profile
 ===
 
