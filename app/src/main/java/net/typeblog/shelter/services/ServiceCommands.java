@@ -69,6 +69,9 @@ public class ServiceCommands {
     public static final String SET_TRANSFER_ENTRIES = "setTransferEntries";
     public static final String GET_SYNC_OPTIONS = "getSyncOptions";
     public static final String SET_SYNC_OPTIONS = "setSyncOptions";
+    public static final String GET_NET_BLOCK = "getNetBlock";
+    public static final String SET_NET_BLOCK = "setNetBlock";
+    public static final String GET_DATA_USAGE = "getDataUsage";
 
     // Values of GET_INSTALL_STATES
     public static final int STATE_UNKNOWN = 0;
@@ -283,14 +286,18 @@ public class ServiceCommands {
                         new Intent("android.net.VpnService"), 0);
                 for (ResolveInfo info : services) {
                     String pkg = info.serviceInfo.packageName;
-                    if (packages.contains(pkg)) continue;
+                    // Shelter's own "VPN" only blocks; it has its own switch
+                    if (packages.contains(pkg) || pkg.equals(context.getPackageName())) continue;
                     packages.add(pkg);
                     labels.add(info.serviceInfo.applicationInfo.loadLabel(pm).toString());
                 }
                 Bundle result = ok();
                 result.putStringArrayList("packages", packages);
                 result.putStringArrayList("labels", labels);
-                result.putString("current", dpm.getAlwaysOnVpnPackage(admin));
+                String currentVpn = dpm.getAlwaysOnVpnPackage(admin);
+                boolean ownBlock = context.getPackageName().equals(currentVpn);
+                result.putString("current", ownBlock ? null : currentVpn);
+                result.putBoolean("blockActive", ownBlock);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     result.putBoolean("lockdown", dpm.isAlwaysOnVpnLockdownEnabled(admin));
                 }
@@ -299,6 +306,12 @@ public class ServiceCommands {
 
             case SET_ALWAYS_ON_VPN: {
                 String pkg = args.getString("package");
+                // A real VPN replaces Shelter's internet block: the profile has one VPN slot
+                if (LocalStorageManager.getInstance().getInt(BlockVpnService.PREF_MODE, BlockVpnService.MODE_OFF)
+                        != BlockVpnService.MODE_OFF) {
+                    LocalStorageManager.getInstance().setInt(BlockVpnService.PREF_MODE, BlockVpnService.MODE_OFF);
+                    context.stopService(new Intent(context, BlockVpnService.class));
+                }
                 try {
                     dpm.setAlwaysOnVpnPackage(admin, pkg, pkg != null && args.getBoolean("lockdown"));
                 } catch (PackageManager.NameNotFoundException e) {
@@ -569,6 +582,38 @@ public class ServiceCommands {
                 return ok();
             }
 
+            case GET_NET_BLOCK: {
+                Bundle result = ok();
+                result.putInt("mode", LocalStorageManager.getInstance()
+                        .getInt(BlockVpnService.PREF_MODE, BlockVpnService.MODE_OFF));
+                result.putStringArray("packages",
+                        LocalStorageManager.getInstance().getStringList(BlockVpnService.PREF_LIST));
+                result.putBoolean("vpnActive", isVpnActive(context));
+                return result;
+            }
+
+            case SET_NET_BLOCK: {
+                LocalStorageManager storage = LocalStorageManager.getInstance();
+                int oldMode = storage.getInt(BlockVpnService.PREF_MODE, BlockVpnService.MODE_OFF);
+                String[] oldList = storage.getStringList(BlockVpnService.PREF_LIST);
+                if (args.containsKey("mode")) storage.setInt(BlockVpnService.PREF_MODE, args.getInt("mode"));
+                if (args.containsKey("packages")) {
+                    String[] packages = args.getStringArray("packages");
+                    storage.setStringList(BlockVpnService.PREF_LIST, packages == null ? new String[0] : packages);
+                }
+                String err = BlockVpnService.apply(context);
+                if (err != null) {
+                    // Keep what is stored in line with what is in effect
+                    storage.setInt(BlockVpnService.PREF_MODE, oldMode);
+                    storage.setStringList(BlockVpnService.PREF_LIST, oldList);
+                    return error(err);
+                }
+                return ok();
+            }
+
+            case GET_DATA_USAGE:
+                return getDataUsage(context, pm, args.getInt("days", 30));
+
             case SET_PERMISSION_POLICY: {
                 int policy = args.getInt("policy");
                 if (policy != DevicePolicyManager.PERMISSION_POLICY_PROMPT
@@ -627,6 +672,79 @@ public class ServiceCommands {
         result.putStringArrayList("permissionLabels", labels);
         result.putIntegerArrayList("permissionStates", states);
         result.putIntegerArrayList("permissionGranted", granted);
+        return result;
+    }
+
+    private static boolean isVpnActive(Context context) {
+        try {
+            android.net.ConnectivityManager cm = context.getSystemService(android.net.ConnectivityManager.class);
+            android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
+            return caps != null && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    // Data used per app of this profile. The owner of a profile may read this for its own
+    // profile without any further permission.
+    private static Bundle getDataUsage(Context context, PackageManager pm, int days) {
+        android.app.usage.NetworkStatsManager stats =
+                context.getSystemService(android.app.usage.NetworkStatsManager.class);
+        long end = System.currentTimeMillis();
+        long start = end - Math.max(1, days) * 24L * 3600 * 1000;
+        java.util.HashMap<Integer, long[]> perUid = new java.util.HashMap<>(); // uid -> {wifi, mobile}
+        int[] types = new int[]{android.net.ConnectivityManager.TYPE_WIFI, android.net.ConnectivityManager.TYPE_MOBILE};
+        for (int t = 0; t < types.length; t++) {
+            try {
+                android.app.usage.NetworkStats result = stats.querySummary(types[t], null, start, end);
+                android.app.usage.NetworkStats.Bucket bucket = new android.app.usage.NetworkStats.Bucket();
+                while (result.hasNextBucket()) {
+                    result.getNextBucket(bucket);
+                    long[] totals = perUid.get(bucket.getUid());
+                    if (totals == null) {
+                        totals = new long[2];
+                        perUid.put(bucket.getUid(), totals);
+                    }
+                    totals[t] += bucket.getRxBytes() + bucket.getTxBytes();
+                }
+                result.close();
+            } catch (Exception e) {
+                DebugLog.e("Could not read the data usage (type " + types[t] + ")", e);
+                if (t == 0 && perUid.isEmpty() && e instanceof SecurityException) {
+                    return error("The system does not let Shelter read the data usage");
+                }
+            }
+        }
+
+        ArrayList<String> labels = new ArrayList<>();
+        ArrayList<String> packages = new ArrayList<>();
+        ArrayList<Integer> order = new ArrayList<>(perUid.keySet());
+        order.sort((a, b) -> Long.compare(perUid.get(b)[0] + perUid.get(b)[1], perUid.get(a)[0] + perUid.get(a)[1]));
+        long[] wifi = new long[order.size()];
+        long[] mobile = new long[order.size()];
+        int n = 0;
+        for (int uid : order) {
+            long[] totals = perUid.get(uid);
+            if (totals[0] + totals[1] <= 0) continue;
+            String[] names = pm.getPackagesForUid(uid);
+            if (names == null || names.length == 0) continue; // system buckets (tethering, removed apps)
+            String label = names[0];
+            try {
+                label = pm.getApplicationLabel(pm.getApplicationInfo(names[0], 0)).toString();
+            } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+                // The package name will do
+            }
+            labels.add(label);
+            packages.add(names[0]);
+            wifi[n] = totals[0];
+            mobile[n] = totals[1];
+            n++;
+        }
+        Bundle result = ok();
+        result.putStringArrayList("labels", labels);
+        result.putStringArrayList("packages", packages);
+        result.putLongArray("wifi", java.util.Arrays.copyOf(wifi, n));
+        result.putLongArray("mobile", java.util.Arrays.copyOf(mobile, n));
         return result;
     }
 

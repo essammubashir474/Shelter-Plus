@@ -602,6 +602,55 @@ public class WorkSettingsFragments {
                     () -> openWorkSettings("vpn"));
             updateVpnSummary();
 
+            // ---- internet for work apps ----
+            PreferenceCategory internet = addCategory(screen, R.string.category_internet);
+            Bundle block = call(ServiceCommands.GET_NET_BLOCK, null, false);
+            mBlockMode = block == null ? 0 : block.getInt("mode");
+            if (block != null && block.getStringArray("packages") != null) {
+                mBlocked.addAll(java.util.Arrays.asList(block.getStringArray("packages")));
+            }
+
+            Preference status = new Preference(requireContext());
+            status.setPersistent(false);
+            status.setIconSpaceReserved(false);
+            status.setSelectable(false);
+            boolean personalVpn = false;
+            try {
+                android.net.ConnectivityManager cm =
+                        requireContext().getSystemService(android.net.ConnectivityManager.class);
+                android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
+                personalVpn = caps != null && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN);
+            } catch (RuntimeException e) {
+                // Unknown; treated as off
+            }
+            boolean workVpn = block != null && block.getBoolean("vpnActive") && mBlockMode == 0;
+            status.setTitle(R.string.net_vpn_status);
+            status.setSummary(getString(R.string.net_vpn_status_desc,
+                    getString(personalVpn ? R.string.net_vpn_on : R.string.net_vpn_off),
+                    getString(workVpn ? R.string.net_vpn_on : R.string.net_vpn_off))
+                    + (personalVpn && !workVpn ? "\n" + getString(R.string.net_vpn_warning) : ""));
+            internet.addPreference(status);
+
+            mBlockAllPref = new CheckBoxPreference(requireContext());
+            mBlockAllPref.setPersistent(false);
+            mBlockAllPref.setTitle(R.string.net_block_all);
+            mBlockAllPref.setSummary(R.string.net_block_all_desc);
+            mBlockAllPref.setIconSpaceReserved(false);
+            mBlockAllPref.setChecked(mBlockMode == 2);
+            mBlockAllPref.setOnPreferenceChangeListener((p, value) -> {
+                int mode = (boolean) value ? 2 : (mBlocked.isEmpty() ? 0 : 1);
+                if (!setBlock(mode, null)) return false;
+                updateVpnSummary();
+                updateBlockSummary();
+                return true;
+            });
+            internet.addPreference(mBlockAllPref);
+
+            mBlockListPref = addAction(internet, R.string.net_block_apps, 0, this::chooseBlockedApps);
+            updateBlockSummary();
+
+            addAction(internet, R.string.net_data_usage, R.string.net_data_usage_desc, this::showDataUsage);
+
             PreferenceCategory certs = addCategory(screen, R.string.category_certificates);
             addAction(certs, R.string.network_install_ca, R.string.network_install_ca_desc,
                     () -> mPickCert.launch(new String[]{"*/*"}));
@@ -609,10 +658,107 @@ public class WorkSettingsFragments {
             updateCertSummary();
         }
 
+        private int mBlockMode = 0;
+        private final java.util.ArrayList<String> mBlocked = new java.util.ArrayList<>();
+        private CheckBoxPreference mBlockAllPref = null;
+        private Preference mBlockListPref = null;
+
+        private boolean setBlock(int mode, String[] packages) {
+            Bundle args = new Bundle();
+            args.putInt("mode", mode);
+            if (packages != null) args.putStringArray("packages", packages);
+            if (!succeeded(call(ServiceCommands.SET_NET_BLOCK, args, true))) return false;
+            mBlockMode = mode;
+            if (packages != null) {
+                mBlocked.clear();
+                mBlocked.addAll(java.util.Arrays.asList(packages));
+            }
+            return true;
+        }
+
+        private void updateBlockSummary() {
+            if (mBlockListPref == null) return;
+            // The list only counts while it is what is in effect
+            mBlockListPref.setSummary(mBlockMode != 1 || mBlocked.isEmpty() ? getString(R.string.net_block_apps_desc)
+                    : getResources().getQuantityString(R.plurals.net_block_apps_count, mBlocked.size(), mBlocked.size()));
+        }
+
+        // The apps of the work profile, to tick the ones that should have no internet
+        private void chooseBlockedApps() {
+            try {
+                mWork.getApps(new net.typeblog.shelter.services.IGetAppsCallback.Stub() {
+                    @Override
+                    public void callback(java.util.List<net.typeblog.shelter.util.ApplicationInfoWrapper> apps) {
+                        requireActivity().runOnUiThread(() -> showBlockedAppsDialog(apps));
+                    }
+                }, false);
+            } catch (RemoteException | RuntimeException e) {
+                toast(getString(R.string.work_profile_unreachable));
+            }
+        }
+
+        private void showBlockedAppsDialog(java.util.List<net.typeblog.shelter.util.ApplicationInfoWrapper> apps) {
+            if (!isAdded()) return;
+            final java.util.ArrayList<String> packages = new java.util.ArrayList<>();
+            final java.util.ArrayList<String> labels = new java.util.ArrayList<>();
+            for (net.typeblog.shelter.util.ApplicationInfoWrapper app : apps) {
+                if (!app.isInstalled() && !app.isHidden()) continue;
+                packages.add(app.getPackageName());
+                labels.add(app.getLabel());
+            }
+            final boolean[] checked = new boolean[packages.size()];
+            for (int i = 0; i < checked.length; i++) checked[i] = mBlocked.contains(packages.get(i));
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.net_block_apps)
+                    .setMultiChoiceItems(labels.toArray(new String[0]), checked,
+                            (dialog, which, isChecked) -> checked[which] = isChecked)
+                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                        java.util.ArrayList<String> selection = new java.util.ArrayList<>();
+                        for (int i = 0; i < checked.length; i++) if (checked[i]) selection.add(packages.get(i));
+                        // The whole-profile switch, if on, stays in charge
+                        int mode = mBlockMode == 2 ? 2 : (selection.isEmpty() ? 0 : 1);
+                        if (setBlock(mode, selection.toArray(new String[0]))) {
+                            updateBlockSummary();
+                            updateVpnSummary();
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+
+        private void showDataUsage() {
+            Bundle args = new Bundle();
+            args.putInt("days", 30);
+            Bundle result = call(ServiceCommands.GET_DATA_USAGE, args, true);
+            if (!succeeded(result)) return;
+            java.util.ArrayList<String> labels = result.getStringArrayList("labels");
+            long[] wifi = result.getLongArray("wifi");
+            long[] mobile = result.getLongArray("mobile");
+            StringBuilder text = new StringBuilder();
+            if (labels == null || wifi == null || mobile == null || labels.isEmpty()) {
+                text.append(getString(R.string.net_data_usage_none));
+            } else {
+                for (int i = 0; i < labels.size() && i < wifi.length; i++) {
+                    text.append(labels.get(i)).append("\n    ")
+                            .append(getString(R.string.net_data_usage_line,
+                                    android.text.format.Formatter.formatShortFileSize(requireContext(), wifi[i]),
+                                    android.text.format.Formatter.formatShortFileSize(requireContext(), mobile[i])))
+                            .append("\n");
+                }
+            }
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.net_data_usage)
+                    .setMessage(text.toString().trim())
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        }
+
         private void updateVpnSummary() {
             Bundle result = call(ServiceCommands.LIST_VPN_APPS, null, false);
             String current = result != null ? result.getString("current") : null;
-            if (current == null) {
+            if (result != null && result.getBoolean("blockActive")) {
+                mVpnPref.setSummary(R.string.network_always_on_vpn_block);
+            } else if (current == null) {
                 mVpnPref.setSummary(R.string.network_always_on_vpn_off);
             } else {
                 mVpnPref.setSummary(getString(result.getBoolean("lockdown")

@@ -501,4 +501,28 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="manage_keyboard_desc">Switches this keyboard on and selects it for work apps. With Shizuku running this is done for you; otherwise the work profile\'s keyboard list opens.</string>
     <string name="manage_keyboard_manual">Switch the keyboard on in this list, then pick it as the work keyboard.</string>
     <string name="manage_keyboard_done">\"%s\" is now the keyboard of the work profile</string>
+
+    <!-- Internet block, VPN status, data usage -->
+    <string name="category_internet">Internet for work apps</string>
+    <string name="net_vpn_status">VPN right now</string>
+    <string name="net_vpn_status_desc">Personal profile: %1$s. Work profile: %2$s.</string>
+    <string name="net_vpn_on">on a VPN</string>
+    <string name="net_vpn_off">no VPN</string>
+    <string name="net_vpn_warning">Your personal apps go through a VPN, your work apps do not. A work profile has its own VPN: the one in your personal profile does not cover it.</string>
+    <string name="net_block_all">Cut internet for the whole work profile</string>
+    <string name="net_block_all_desc">No work app can reach the network until you switch this off. Shelter does this by acting as the profile\'s VPN, so it cannot be combined with a real VPN inside the work profile.</string>
+    <string name="net_block_apps">Block internet for chosen work apps</string>
+    <string name="net_block_apps_desc">Only the apps you pick lose their connection. Uses the same VPN slot.</string>
+    <plurals name="net_block_apps_count">
+        <item quantity="one">%d app has no internet</item>
+        <item quantity="other">%d apps have no internet</item>
+    </plurals>
+    <string name="net_block_session">Shelter internet block</string>
+    <string name="net_block_notification_title">Internet block is on</string>
+    <string name="net_block_notification_desc">Shelter keeps the work apps you chose off the network.</string>
+    <string name="network_always_on_vpn_block">Off (the VPN slot is used by Shelter\'s internet block)</string>
+    <string name="net_data_usage">Data used by work apps</string>
+    <string name="net_data_usage_desc">Per app, over the last 30 days.</string>
+    <string name="net_data_usage_none">No work app has used any data in the last 30 days.</string>
+    <string name="net_data_usage_line">Wi-Fi %1$s · mobile %2$s</string>
 </resources>

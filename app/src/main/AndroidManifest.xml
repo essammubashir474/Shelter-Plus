@@ -397,6 +397,19 @@
                 android:value="Receives screenshots from the user's own work profile" />
         </service>
 
+        <!-- Inside the work profile: a VPN that leads nowhere, used to cut chosen work apps -->
+        <!-- (or the whole profile) off from the network -->
+        <service android:name=".services.BlockVpnService"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="systemExempted"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+            <meta-data android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
+                android:value="true" />
+        </service>
+
         <!-- Main profile: while active, Android refuses to uninstall Shelter (asks for no rights) -->
         <receiver android:name=".receivers.UninstallGuardReceiver"
             android:permission="android.permission.BIND_DEVICE_ADMIN"
