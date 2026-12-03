@@ -2,4 +2,6 @@
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- The copy of the latest synced work screenshot that is offered on the clipboard -->
     <cache-path name="clip" path="clip/" />
+    <!-- A copy of the debug log while the user shares it -->
+    <cache-path name="share" path="share/" />
 </paths>

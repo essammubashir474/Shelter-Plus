@@ -55,6 +55,11 @@ public class DebugLog {
         });
     }
 
+    // The log file of this profile, or null if there is no place to write one
+    public static synchronized File getFile() {
+        return sFile;
+    }
+
     public static void d(String message) {
         log(message, null);
     }

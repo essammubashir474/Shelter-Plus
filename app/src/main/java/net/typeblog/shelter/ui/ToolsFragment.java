@@ -1,0 +1,355 @@
+package net.typeblog.shelter.ui;
+
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.RemoteException;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.FileProvider;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceScreen;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.services.IGetAppsCallback;
+import net.typeblog.shelter.services.ServiceCommands;
+import net.typeblog.shelter.util.ApplicationInfoWrapper;
+import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.FreezeAutomation;
+import net.typeblog.shelter.util.LocalStorageManager;
+import net.typeblog.shelter.util.ProfilePolicies;
+import net.typeblog.shelter.util.SettingsBackup;
+import net.typeblog.shelter.util.SettingsManager;
+import net.typeblog.shelter.util.Utility;
+
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+// Overview, backup of Shelter's settings, and help for the things that usually go wrong
+public class ToolsFragment extends WorkSettingsFragments.Base {
+    private final ActivityResultLauncher<String> mExportSettings = registerForActivityResult(
+            new ActivityResultContracts.CreateDocument("application/json"), this::onExportTarget);
+    private final ActivityResultLauncher<String[]> mImportSettings = registerForActivityResult(
+            new ActivityResultContracts.OpenDocument(), this::onImportSource);
+    private final ActivityResultLauncher<String> mExportApps = registerForActivityResult(
+            new ActivityResultContracts.CreateDocument("text/plain"), this::onAppListTarget);
+
+    @Override
+    protected int getTitle() {
+        return R.string.settings_page_tools;
+    }
+
+    @Override
+    protected void build(PreferenceScreen screen) {
+        PreferenceCategory overview = addCategory(screen, R.string.tools_category_overview);
+        addAction(overview, R.string.tools_dashboard, R.string.tools_dashboard_desc, this::showDashboard);
+        addAction(overview, R.string.tools_whats_new, 0,
+                () -> showText(R.string.tools_whats_new, R.string.whats_new_text));
+
+        PreferenceCategory backup = addCategory(screen, R.string.tools_category_backup);
+        addAction(backup, R.string.tools_export, R.string.tools_export_desc,
+                () -> mExportSettings.launch("shelter-settings.json"));
+        addAction(backup, R.string.tools_import, R.string.tools_import_desc,
+                () -> mImportSettings.launch(new String[]{
+                        "application/json", "application/octet-stream", "text/plain"}));
+        addAction(backup, R.string.tools_export_apps, R.string.tools_export_apps_desc,
+                () -> mExportApps.launch("shelter-work-apps.txt"));
+
+        PreferenceCategory help = addCategory(screen, R.string.tools_category_help);
+        addAction(help, R.string.tools_notifications, R.string.tools_notifications_desc,
+                this::showNotificationHelp);
+        addAction(help, R.string.tools_watch, R.string.tools_watch_desc,
+                () -> showText(R.string.tools_watch, R.string.tools_watch_text));
+        addAction(help, R.string.tools_quiet, R.string.tools_quiet_desc,
+                () -> Utility.openWorkProfileSettings(requireContext(), "notifications", null));
+        addAction(help, R.string.tools_share_log, R.string.tools_share_log_desc, this::shareLog);
+    }
+
+    private void showText(int title, int text) {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(title)
+                .setMessage(text)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    // ---- overview ----
+    private void showDashboard() {
+        Bundle status = call(ServiceCommands.GET_STATUS, null, true);
+        if (!succeeded(status)) return;
+        Bundle policies = status.getBundle("policies");
+        int active = 0;
+        if (policies != null) {
+            for (String key : ProfilePolicies.ALL) {
+                // Count what differs from a fresh profile
+                if (policies.getBoolean(key, ProfilePolicies.defaultValue(key))
+                        != ProfilePolicies.defaultValue(key)) active++;
+            }
+        }
+        Bundle automation = call(ServiceCommands.GET_AUTOMATION, null, false);
+        Bundle settings = automation == null ? null : automation.getBundle("settings");
+        int rules = 0;
+        if (settings != null) {
+            if (settings.getBoolean(FreezeAutomation.PREF_ON_BOOT)) rules++;
+            if (settings.getInt(FreezeAutomation.PREF_SCHEDULE_FREEZE, -1) >= 0) rules++;
+            if (settings.getInt(FreezeAutomation.PREF_SCHEDULE_UNFREEZE, -1) >= 0) rules++;
+            if (settings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1) >= 0) rules++;
+        }
+        Bundle block = call(ServiceCommands.GET_NET_BLOCK, null, false);
+        int blockMode = block == null ? 0 : block.getInt("mode");
+        String vpn = status.getString("alwaysOnVpn");
+        boolean ownVpn = requireContext().getPackageName().equals(vpn);
+
+        StringBuilder text = new StringBuilder();
+        text.append(getString(R.string.dashboard_apps, status.getInt("installed"),
+                status.getInt("frozen"), status.getInt("suspended"))).append("\n\n");
+        text.append(getString(R.string.dashboard_auto_freeze, LocalStorageManager.getInstance()
+                        .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE).length,
+                net.typeblog.shelter.util.AppGroups.names().length)).append("\n\n");
+        text.append(getString(status.getBoolean("unifiedLock", true)
+                ? R.string.dashboard_lock_unified : R.string.dashboard_lock_separate)).append("\n\n");
+        text.append(getString(R.string.dashboard_policies, active, rules)).append("\n\n");
+        if (blockMode == 2) {
+            text.append(getString(R.string.dashboard_net_all));
+        } else if (blockMode == 1) {
+            text.append(getString(R.string.dashboard_net_some));
+        } else if (vpn != null && !ownVpn) {
+            text.append(getString(R.string.dashboard_vpn, vpn));
+        } else {
+            text.append(getString(R.string.dashboard_net_normal));
+        }
+        text.append("\n\n").append(getString(SettingsManager.getInstance().getScreenshotSyncEnabled()
+                ? R.string.dashboard_sync_on : R.string.dashboard_sync_off));
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.tools_dashboard)
+                .setMessage(text.toString())
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    // ---- export / import of settings ----
+    private void onExportTarget(Uri uri) {
+        if (uri == null) return;
+        try {
+            JSONObject root = new JSONObject();
+            root.put("format", SettingsBackup.FORMAT);
+            root.put("app", "Shelter");
+            root.put("main", SettingsBackup.exportMain());
+
+            JSONObject work = new JSONObject();
+            Bundle policies = call(ServiceCommands.GET_POLICIES, null, false);
+            if (succeeded(policies)) {
+                work.put("policies", SettingsBackup.bundleToJson(policies.getBundle("policies")));
+            }
+            Bundle automation = call(ServiceCommands.GET_AUTOMATION, null, false);
+            if (succeeded(automation)) {
+                work.put("automation", SettingsBackup.bundleToJson(automation.getBundle("settings")));
+            }
+            Bundle sync = call(ServiceCommands.GET_SYNC_OPTIONS, null, false);
+            if (succeeded(sync)) {
+                JSONObject syncJson = new JSONObject();
+                syncJson.put("recordings", sync.getBoolean("recordings"));
+                syncJson.put("delete", sync.getBoolean("delete"));
+                String[] folders = sync.getStringArray("folders");
+                syncJson.put("folders", new org.json.JSONArray(java.util.Arrays.asList(
+                        folders == null ? new String[0] : folders)));
+                work.put("sync", syncJson);
+            }
+            root.put("work", work);
+
+            try (OutputStream out = requireContext().getContentResolver().openOutputStream(uri)) {
+                if (out == null) throw new IllegalStateException("Cannot write the file");
+                out.write(root.toString(2).getBytes(StandardCharsets.UTF_8));
+            }
+            toast(getString(R.string.tools_export_done));
+        } catch (Exception e) {
+            DebugLog.e("Could not export the settings", e);
+            toast(getString(R.string.command_failed, e.toString()));
+        }
+    }
+
+    private void onImportSource(Uri uri) {
+        if (uri == null) return;
+        final JSONObject root;
+        try (InputStream in = requireContext().getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new IllegalStateException("Cannot open the file");
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int n;
+            while ((n = in.read(buffer)) > -1) {
+                bytes.write(buffer, 0, n);
+                if (bytes.size() > 2 * 1024 * 1024) throw new IllegalStateException("Too large");
+            }
+            root = new JSONObject(new String(bytes.toByteArray(), StandardCharsets.UTF_8));
+            if (!"Shelter".equals(root.optString("app")) || root.optInt("format") != SettingsBackup.FORMAT) {
+                throw new IllegalStateException("Not a Shelter settings file");
+            }
+        } catch (Exception e) {
+            DebugLog.e("Could not read the settings file", e);
+            toast(getString(R.string.tools_import_invalid));
+            return;
+        }
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.tools_import)
+                .setMessage(R.string.tools_import_confirm)
+                .setPositiveButton(R.string.tools_import_button, (dialog, which) -> applyImport(root))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void applyImport(JSONObject root) {
+        try {
+            int count = SettingsBackup.importMain(root.optJSONObject("main"));
+            JSONObject work = root.optJSONObject("work");
+            if (work != null) {
+                JSONObject policies = work.optJSONObject("policies");
+                if (policies != null) {
+                    for (String key : ProfilePolicies.ALL) {
+                        if (!policies.has(key)) continue;
+                        Bundle args = new Bundle();
+                        args.putString("key", key);
+                        args.putBoolean("value", policies.getBoolean(key));
+                        if (succeeded(call(ServiceCommands.SET_POLICY, args, false))) count++;
+                    }
+                }
+                JSONObject automation = work.optJSONObject("automation");
+                if (automation != null) {
+                    Bundle args = new Bundle();
+                    if (automation.has(FreezeAutomation.PREF_SCOPE)) {
+                        args.putInt(FreezeAutomation.PREF_SCOPE, automation.getInt(FreezeAutomation.PREF_SCOPE));
+                    }
+                    if (automation.has(FreezeAutomation.PREF_ON_BOOT)) {
+                        args.putBoolean(FreezeAutomation.PREF_ON_BOOT,
+                                automation.getBoolean(FreezeAutomation.PREF_ON_BOOT));
+                    }
+                    for (String key : new String[]{FreezeAutomation.PREF_SCHEDULE_FREEZE,
+                            FreezeAutomation.PREF_SCHEDULE_UNFREEZE, FreezeAutomation.PREF_SCREEN_OFF_MINUTES}) {
+                        if (automation.has(key)) args.putInt(key, automation.getInt(key));
+                    }
+                    // The Auto Freeze list itself came with the main profile's settings
+                    args.putStringArray(FreezeAutomation.PREF_LIST, LocalStorageManager.getInstance()
+                            .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
+                    if (succeeded(call(ServiceCommands.SET_AUTOMATION, args, false))) count++;
+                }
+                JSONObject sync = work.optJSONObject("sync");
+                if (sync != null) {
+                    Bundle args = new Bundle();
+                    args.putBoolean("recordings", sync.optBoolean("recordings"));
+                    args.putBoolean("delete", sync.optBoolean("delete"));
+                    args.putStringArray("folders", SettingsBackup.toStringArray(sync.optJSONArray("folders")));
+                    if (succeeded(call(ServiceCommands.SET_SYNC_OPTIONS, args, false))) count++;
+                }
+            }
+            // Bring everything that depends on the main profile's settings in line
+            SettingsManager.getInstance().applyAll();
+            Utility.applyTransferEntries(requireContext());
+            Bundle entries = new Bundle();
+            entries.putBoolean("share",
+                    LocalStorageManager.getInstance().getBoolean(Utility.PREF_SHARE_ENTRY, true));
+            entries.putBoolean("links",
+                    LocalStorageManager.getInstance().getBoolean(Utility.PREF_LINK_ENTRY, false));
+            call(ServiceCommands.SET_TRANSFER_ENTRIES, entries, false);
+            toast(getString(R.string.tools_import_done, count));
+        } catch (Exception e) {
+            DebugLog.e("Could not import the settings", e);
+            toast(getString(R.string.command_failed, e.toString()));
+        }
+    }
+
+    // ---- the list of work apps as text ----
+    private void onAppListTarget(final Uri uri) {
+        if (uri == null) return;
+        try {
+            mWork.getApps(new IGetAppsCallback.Stub() {
+                @Override
+                public void callback(List<ApplicationInfoWrapper> apps) {
+                    StringBuilder text = new StringBuilder();
+                    text.append("Apps in the work profile (Shelter)\n");
+                    text.append("name\tpackage\tversion\tstate\n");
+                    PackageManager pm = requireContext().getPackageManager();
+                    for (ApplicationInfoWrapper app : apps) {
+                        if (app.isSystem()) continue;
+                        boolean alsoPersonal = true;
+                        try {
+                            pm.getApplicationInfo(app.getPackageName(), 0);
+                        } catch (PackageManager.NameNotFoundException e) {
+                            alsoPersonal = false;
+                        }
+                        text.append(app.getLabel()).append('\t')
+                                .append(app.getPackageName()).append('\t')
+                                .append(app.getVersionName() == null ? "" : app.getVersionName()).append('\t')
+                                .append(app.isHidden() ? "frozen" : app.isSuspended() ? "paused" : "active")
+                                .append(alsoPersonal ? "" : ", only in the work profile")
+                                .append('\n');
+                    }
+                    try (OutputStream out = requireContext().getContentResolver().openOutputStream(uri)) {
+                        if (out == null) throw new IllegalStateException("Cannot write the file");
+                        out.write(text.toString().getBytes(StandardCharsets.UTF_8));
+                        requireActivity().runOnUiThread(() -> toast(getString(R.string.tools_export_done)));
+                    } catch (Exception e) {
+                        DebugLog.e("Could not write the app list", e);
+                        requireActivity().runOnUiThread(
+                                () -> toast(getString(R.string.command_failed, e.toString())));
+                    }
+                }
+            }, false);
+        } catch (RemoteException | RuntimeException e) {
+            toast(getString(R.string.work_profile_unreachable));
+        }
+    }
+
+    // ---- help ----
+    private void showNotificationHelp() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.tools_notifications)
+                .setMessage(R.string.tools_notifications_text)
+                .setPositiveButton(R.string.tools_notifications_battery,
+                        (dialog, which) -> Utility.openWorkProfileSettings(requireContext(), "battery", null))
+                .setNeutralButton(R.string.tools_notifications_settings,
+                        (dialog, which) -> Utility.openWorkProfileSettings(requireContext(), "settings", null))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void shareLog() {
+        try {
+            File log = DebugLog.getFile();
+            if (log == null || !log.exists()) {
+                toast(getString(R.string.tools_share_log_empty));
+                return;
+            }
+            // Share a copy from a place the file provider serves
+            File dir = new File(requireContext().getCacheDir(), "share");
+            //noinspection ResultOfMethodCallIgnored
+            dir.mkdirs();
+            File copy = new File(dir, "shelter-debug.txt");
+            try (InputStream in = new FileInputStream(log); OutputStream out = new FileOutputStream(copy)) {
+                byte[] buffer = new byte[8192];
+                int n;
+                while ((n = in.read(buffer)) > -1) out.write(buffer, 0, n);
+            }
+            Uri uri = FileProvider.getUriForFile(requireContext(), "net.typeblog.shelter.files", copy);
+            Intent send = new Intent(Intent.ACTION_SEND)
+                    .setType("text/plain")
+                    .putExtra(Intent.EXTRA_STREAM, uri)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(send, getString(R.string.tools_share_log)));
+        } catch (Exception e) {
+            DebugLog.e("Could not share the log", e);
+            toast(getString(R.string.command_failed, e.toString()));
+        }
+    }
+}
