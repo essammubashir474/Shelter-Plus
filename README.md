@@ -88,10 +88,11 @@ Copy and paste, and screenshots, between the two profiles
 
 **Screenshots** of apps in the work profile are saved in the work profile only. Turn on **Settings → Sync Work Screenshots** to also get each one in the gallery of the main profile (Pictures/Screenshots) and on its clipboard, a second or two after it is taken.
 
-- The first time, Shelter asks for the **Display over other apps** permission for its instance inside the work profile and opens that screen for you. Android requires it for an app that has to start something while you are in another app. Allow it, go back and switch the setting on again.
+- The first time, Shelter asks for the **Display over other apps** permission for its instance inside the work profile and opens that screen for you. Android requires it for an app that has to start something while you are in another app. Allow it, go back and switch the setting on again. On MagicOS the screen is one list of personal and work apps together: search for "Shelter" and pick the entry with the work badge on its icon.
 - While the setting is on, Shelter keeps running inside the work profile and shows a notification there. It comes back by itself after a reboot or an update.
 - Only screenshots taken after you switch it on are copied, never older ones.
 - The copy is one-way, from the work profile to the main profile.
+- Restarting after a reboot is implemented but has only been exercised through an app update so far, and how MagicOS's own battery management treats the service over days is not known yet.
 
 Using a cloned keyboard inside the work profile
 ===
