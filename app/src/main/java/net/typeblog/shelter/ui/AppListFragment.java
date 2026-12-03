@@ -67,6 +67,7 @@ public class AppListFragment extends BaseFragment {
     private static final int MENU_ITEM_UNSUSPEND = 10012;
     private static final int MENU_ITEM_MOVE_TO_WORK = 10013;
     private static final int MENU_ITEM_GROUPS = 10014;
+    private static final int MENU_ITEM_TIMED_UNFREEZE = 10015;
 
     // Items of the multi-select bar
     private static final int MENU_BATCH_SELECT_ALL = 10101;
@@ -257,6 +258,7 @@ public class AppListFragment extends BaseFragment {
                         } catch (RuntimeException e) {
                             DebugLog.e("Could not clean up the auto freeze list", e);
                         }
+                        syncAutoFreezeList();
                     }
 
                     runOnUiThread(() -> {
@@ -386,6 +388,7 @@ public class AppListFragment extends BaseFragment {
                                         LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, app.getPackageName());
                             }
                         }
+                        syncAutoFreezeList();
                         Toast.makeText(getContext(), getResources().getQuantityString(
                                 R.plurals.batch_auto_freeze_done, list.size(), list.size()), Toast.LENGTH_SHORT).show();
                         return true;
@@ -430,6 +433,7 @@ public class AppListFragment extends BaseFragment {
             // Freezing / Unfreezing is only available in profiles that we can control
             if (mSelectedApp.isHidden()) {
                 menu.add(Menu.NONE, MENU_ITEM_UNFREEZE, Menu.NONE, R.string.unfreeze_app);
+                menu.add(Menu.NONE, MENU_ITEM_TIMED_UNFREEZE, Menu.NONE, R.string.timed_unfreeze);
                 menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.unfreeze_and_launch);
             } else {
                 menu.add(Menu.NONE, MENU_ITEM_FREEZE, Menu.NONE, R.string.freeze_app);
@@ -533,6 +537,27 @@ public class AppListFragment extends BaseFragment {
             case MENU_ITEM_MANAGE:
                 openManagePage(mSelectedApp);
                 return true;
+            case MENU_ITEM_TIMED_UNFREEZE: {
+                final ApplicationInfoWrapper app = mSelectedApp;
+                final int[] minutes = new int[]{15, 60, 4 * 60, 12 * 60};
+                new AlertDialog.Builder(getContext())
+                        .setTitle(getString(R.string.timed_unfreeze_title, app.getLabel()))
+                        .setItems(R.array.timed_unfreeze_choices, (dialog, which) -> {
+                            Bundle args = new Bundle();
+                            args.putString("package", app.getPackageName());
+                            args.putInt("minutes", minutes[which]);
+                            Bundle result = callService(
+                                    net.typeblog.shelter.services.ServiceCommands.TIMED_UNFREEZE, args);
+                            if (result != null && result.getBoolean("ok", false)) {
+                                Toast.makeText(getContext(), getString(R.string.timed_unfreeze_done,
+                                        app.getLabel()), Toast.LENGTH_SHORT).show();
+                                refresh();
+                            }
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+                return true;
+            }
             case MENU_ITEM_GROUPS:
                 showAddToGroupDialog(java.util.Collections.singletonList(mSelectedApp));
                 return true;
@@ -581,6 +606,7 @@ public class AppListFragment extends BaseFragment {
                     LocalStorageManager.getInstance().removeFromStringList(
                             LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
                 }
+                syncAutoFreezeList();
                 return true;
             case MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET: {
                 boolean newState = !item.isChecked();
@@ -770,6 +796,21 @@ public class AppListFragment extends BaseFragment {
             DebugLog.e("Could not run " + method, e);
             Toast.makeText(getContext(), R.string.work_profile_unreachable, Toast.LENGTH_LONG).show();
             return null;
+        }
+    }
+
+    // The automation inside the work profile (schedules, freeze after restart) works on its own
+    // copy of the Auto Freeze list, since the main profile may not be running when it acts
+    private void syncAutoFreezeList() {
+        if (!mIsRemote || mService == null) return;
+        try {
+            Bundle args = new Bundle();
+            args.putStringArray(net.typeblog.shelter.util.FreezeAutomation.PREF_LIST,
+                    LocalStorageManager.getInstance().getStringList(
+                            LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
+            mService.call(net.typeblog.shelter.services.ServiceCommands.SET_AUTOMATION, args);
+        } catch (RemoteException | RuntimeException e) {
+            DebugLog.e("Could not pass the Auto Freeze list to the work profile", e);
         }
     }
 

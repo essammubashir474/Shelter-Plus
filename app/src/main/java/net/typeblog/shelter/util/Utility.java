@@ -232,6 +232,11 @@ public class Utility {
                 new IntentFilter(DummyActivity.OPEN_OVERLAY_SETTINGS),
                 DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
 
+        manager.addCrossProfileIntentFilter(
+                adminComponent,
+                new IntentFilter(DummyActivity.RUN_COMMAND),
+                DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
+
         // Screenshots travel from this profile to the main one
         manager.addCrossProfileIntentFilter(
                 adminComponent,
@@ -356,6 +361,25 @@ public class Utility {
         } catch (RuntimeException e) {
             DebugLog.e("Could not open the " + target + " settings inside the work profile", e);
             Toast.makeText(context, R.string.work_profile_unreachable, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    // Run one of the ServiceCommands in the work profile from a place that has no bound service.
+    // "message" is shown there on success; a %d in it is replaced by the result's count.
+    public static boolean runInWorkProfile(Context context, String method, @Nullable android.os.Bundle args,
+                                           @Nullable String message) {
+        try {
+            Intent intent = new Intent(DummyActivity.RUN_COMMAND);
+            transferIntentToProfile(context, intent);
+            intent.putExtra("method", method);
+            if (args != null) intent.putExtra("args", args);
+            if (message != null) intent.putExtra("message", message);
+            if (!(context instanceof android.app.Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(intent);
+            return true;
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not run " + method + " in the work profile", e);
+            return false;
         }
     }
 

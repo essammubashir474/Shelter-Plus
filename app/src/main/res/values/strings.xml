@@ -369,4 +369,56 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="permission_policy_prompt">Ask me (normal)</string>
     <string name="permission_policy_deny">Refuse automatically</string>
     <string name="permission_policy_grant">Allow automatically (except camera, microphone, location and sensors)</string>
+
+    <!-- Automation -->
+    <string name="settings_page_automation">Automation</string>
+    <string name="settings_page_automation_desc">Freeze on a schedule, after a restart or when the screen has been off; tiles, shortcuts and control from other apps.</string>
+    <string name="automation_category_what">What gets frozen</string>
+    <string name="automation_scope">Apps the automation acts on</string>
+    <plurals name="automation_scope_list">
+        <item quantity="one">The Auto Freeze list (%d app)</item>
+        <item quantity="other">The Auto Freeze list (%d apps)</item>
+    </plurals>
+    <string name="automation_scope_all">Every app you installed in the work profile</string>
+    <string name="automation_scope_hint">Add an app to the Auto Freeze list from its menu in the Shelter tab. System apps and the keyboard in use are never frozen automatically.</string>
+    <string name="automation_category_when">When</string>
+    <string name="automation_on_boot">Freeze after a restart</string>
+    <string name="automation_on_boot_desc">Nothing of the above runs after the phone has been switched on until you open it.</string>
+    <string name="automation_schedule_freeze">Freeze every day at</string>
+    <string name="automation_schedule_unfreeze">Unfreeze every day at</string>
+    <string name="automation_screen_off">Freeze when the screen has been off for</string>
+    <string name="automation_off">Off</string>
+    <string name="automation_switch_off">Switch off</string>
+    <plurals name="automation_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="automation_timing_hint">On some phones Android runs these a few minutes late while the phone is idle. \"Screen off\" shows a silent Shelter notification inside the work profile, which is what lets it notice the screen.</string>
+    <string name="automation_notification_title">Watching the screen</string>
+    <string name="automation_notification_desc">Shelter freezes your work apps after the screen has been off for the time you set.</string>
+    <string name="automation_category_api">Other apps</string>
+    <string name="automation_api">Let other apps control Shelter</string>
+    <string name="automation_api_desc">MacroDroid, Tasker and similar apps can then freeze, unfreeze, launch and lock. Off by default: while it is on, any app on the phone can send these requests.</string>
+    <string name="automation_api_help">How to use it from MacroDroid or Tasker</string>
+    <string name="automation_api_help_desc">The list of actions and their parameters.</string>
+    <string name="automation_api_copy">Copy</string>
+    <string name="automation_api_text">Send an intent with target \"Activity\" to package net.typeblog.shelter, class net.typeblog.shelter.ui.ApiActivity, with one of these actions:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(the Auto Freeze list)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(every app you installed in the work profile, except the keyboard in use)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (text): the app\'s package name. UNFREEZE_APP also takes \"minutes\" (whole number) to freeze it again after that time.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (text): the group\'s name.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
+    <string name="api_not_allowed">Shelter: control by other apps is switched off (Settings, Automation).</string>
+    <string name="api_no_such_group">Shelter: there is no group with that name.</string>
+    <string name="api_unfrozen">%d apps unfrozen</string>
+    <string name="api_frozen">%d apps frozen</string>
+    <string name="api_screenshot_sync_on">Screenshot sync is on</string>
+    <string name="api_screenshot_sync_off">Screenshot sync is off</string>
+    <string name="shortcut_freeze_and_lock">Freeze all and lock</string>
+    <string name="shortcut_freeze_and_lock_short">Freeze and lock</string>
+    <string name="tile_screenshot_sync">Work screenshot sync</string>
+    <string name="timed_unfreeze">Unfreeze for…</string>
+    <string name="timed_unfreeze_title">Unfreeze \"%s\" for</string>
+    <string name="timed_unfreeze_done">\"%s\" is unfrozen and will be frozen again by itself</string>
+    <string-array name="timed_unfreeze_choices">
+        <item>15 minutes</item>
+        <item>1 hour</item>
+        <item>4 hours</item>
+        <item>12 hours</item>
+    </string-array>
 </resources>

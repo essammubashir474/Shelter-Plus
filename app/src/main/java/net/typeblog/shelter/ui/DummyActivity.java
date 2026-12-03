@@ -79,6 +79,9 @@ public class DummyActivity extends Activity {
     // Opens the "display over other apps" setting from inside the work profile, so that the user
     // lands on the entry of the Shelter instance that actually needs it
     public static final String OPEN_OVERLAY_SETTINGS = "net.typeblog.shelter.action.OPEN_OVERLAY_SETTINGS";
+    // Run one of the ServiceCommands inside the work profile without a bound service
+    // (shortcuts, Quick Settings tiles and requests from other apps have none)
+    public static final String RUN_COMMAND = "net.typeblog.shelter.action.RUN_COMMAND";
 
     // Only these actions are allowed without a valid signature
     private static final List<String> ACTIONS_ALLOWED_WITHOUT_SIGNATURE = Arrays.asList(
@@ -239,6 +242,8 @@ public class DummyActivity extends Activity {
             actionSynchronizePreference();
         } else if (OPEN_OVERLAY_SETTINGS.equals(intent.getAction())) {
             actionOpenOverlaySettings();
+        } else if (RUN_COMMAND.equals(intent.getAction())) {
+            actionRunCommand();
         } else {
             finish();
         }
@@ -770,6 +775,42 @@ public class DummyActivity extends Activity {
 
     // Open a settings screen from inside the work profile, so that what the user sees belongs
     // to this profile. Which screen is chosen by the "target" extra; only the ones listed here.
+    // The commands that may arrive this way. Destructive ones (deleting the profile, clearing
+    // data, changing policies) are deliberately only reachable from Shelter's own screens.
+    private static final List<String> RUNNABLE_COMMANDS = Arrays.asList(
+            net.typeblog.shelter.services.ServiceCommands.SET_FROZEN,
+            net.typeblog.shelter.services.ServiceCommands.SET_SUSPENDED,
+            net.typeblog.shelter.services.ServiceCommands.UNFREEZE_ALL,
+            net.typeblog.shelter.services.ServiceCommands.FREEZE_SCOPE,
+            net.typeblog.shelter.services.ServiceCommands.FREEZE_AND_LOCK,
+            net.typeblog.shelter.services.ServiceCommands.TIMED_UNFREEZE,
+            net.typeblog.shelter.services.ServiceCommands.LOCK_NOW,
+            net.typeblog.shelter.services.ServiceCommands.SET_SCREENSHOT_SYNC);
+
+    private void actionRunCommand() {
+        if (mIsProfileOwner) {
+            String method = getIntent().getStringExtra("method");
+            if (!RUNNABLE_COMMANDS.contains(method)) {
+                DebugLog.d("DummyActivity: refused to run " + method);
+                finish();
+                return;
+            }
+            Bundle result = net.typeblog.shelter.services.ServiceCommands.handle(
+                    this, method, getIntent().getBundleExtra("args"));
+            String message = getIntent().getStringExtra("message");
+            if (result.getBoolean("ok", false)) {
+                if (message != null) {
+                    Toast.makeText(this, result.containsKey("count")
+                            ? String.format(message, result.getInt("count")) : message, Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(this, getString(R.string.command_failed, result.getString("error")),
+                        Toast.LENGTH_LONG).show();
+            }
+        }
+        finish();
+    }
+
     private void actionOpenOverlaySettings() {
         String target = getIntent().getStringExtra("target");
         if (target == null) target = "overlay";

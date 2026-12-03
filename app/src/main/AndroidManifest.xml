@@ -25,6 +25,8 @@
     <!-- Screenshot sync: read the screenshots of the work profile, and come back after a reboot -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Scheduled and timed freezing should happen at the time the user picked -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <!-- Several vendor ROMs (MIUI, MagicOS, ...) put the list of installed apps behind this runtime permission -->
     <uses-permission android:name="com.android.permission.GET_INSTALLED_APPS"
         tools:ignore="CustomPermissionTypo" />
@@ -57,7 +59,80 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- One-shot actions without a screen: tiles, launcher shortcuts and automation -->
+        <activity android:name=".ui.ActionActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay"
+            android:exported="false" />
+
+        <!-- The same actions for other apps (MacroDroid, Tasker, ...). Requests through this -->
+        <!-- entry are refused unless the user has switched them on in Shelter's settings. -->
+        <activity-alias android:name=".ui.ApiActivity"
+            android:targetActivity=".ui.ActionActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="net.typeblog.shelter.api.FREEZE_ALL" />
+                <action android:name="net.typeblog.shelter.api.UNFREEZE_ALL" />
+                <action android:name="net.typeblog.shelter.api.FREEZE_EVERYTHING" />
+                <action android:name="net.typeblog.shelter.api.FREEZE_ALL_AND_LOCK" />
+                <action android:name="net.typeblog.shelter.api.LOCK" />
+                <action android:name="net.typeblog.shelter.api.FREEZE_APP" />
+                <action android:name="net.typeblog.shelter.api.UNFREEZE_APP" />
+                <action android:name="net.typeblog.shelter.api.LAUNCH_APP" />
+                <action android:name="net.typeblog.shelter.api.FREEZE_GROUP" />
+                <action android:name="net.typeblog.shelter.api.UNFREEZE_GROUP" />
+                <action android:name="net.typeblog.shelter.api.SCREENSHOT_SYNC_ON" />
+                <action android:name="net.typeblog.shelter.api.SCREENSHOT_SYNC_OFF" />
+                <action android:name="net.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Quick Settings tiles -->
+        <service android:name=".services.Tiles$FreezeAll"
+            android:label="@string/freeze_all"
+            android:icon="@drawable/ic_freeze_tinted"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service android:name=".services.Tiles$UnfreezeAll"
+            android:label="@string/unfreeze_all"
+            android:icon="@drawable/ic_lock_open_white_24dp"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service android:name=".services.Tiles$FreezeAndLock"
+            android:label="@string/shortcut_freeze_and_lock"
+            android:icon="@drawable/ic_freeze_tinted"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service android:name=".services.Tiles$ScreenshotSync"
+            android:label="@string/tile_screenshot_sync"
+            android:icon="@drawable/ic_work"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
 
         <!-- Setup Wizard -->
         <activity android:name=".ui.SetupWizardActivity"
@@ -92,6 +167,7 @@
                 <action android:name="net.typeblog.shelter.action.START_FILE_SHUTTLE_2" />
                 <action android:name="net.typeblog.shelter.action.SYNCHRONIZE_PREFERENCE" />
                 <action android:name="net.typeblog.shelter.action.OPEN_OVERLAY_SETTINGS" />
+                <action android:name="net.typeblog.shelter.action.RUN_COMMAND" />
                 <action android:name="net.typeblog.shelter.action.PACKAGEINSTALLER_CALLBACK" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -204,6 +280,15 @@
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Receives screenshots from the user's own work profile" />
         </service>
+
+        <!-- Inside the work profile: listens for screen on / off while "freeze after the -->
+        <!-- screen has been off" is switched on -->
+        <service android:name=".services.AutomationService"
+            android:foregroundServiceType="systemExempted" />
+
+        <!-- Inside the work profile: the alarms of the freeze automation -->
+        <receiver android:name=".receivers.AutomationReceiver"
+            android:exported="false" />
 
         <!-- Brings the screenshot sync back after a reboot or an update -->
         <receiver android:name=".receivers.BootReceiver"

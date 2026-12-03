@@ -59,6 +59,12 @@
             android:summary="@string/settings_page_network_desc"
             android:fragment="net.typeblog.shelter.ui.WorkSettingsFragments$NetworkFragment" />
 
+        <androidx.preference.Preference
+            android:key="settings_page_automation"
+            android:title="@string/settings_page_automation"
+            android:summary="@string/settings_page_automation_desc"
+            android:fragment="net.typeblog.shelter.ui.AutomationFragment" />
+
     </androidx.preference.PreferenceCategory>
 
     <androidx.preference.PreferenceCategory

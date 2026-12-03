@@ -1,0 +1,165 @@
+package net.typeblog.shelter.ui;
+
+import android.app.Activity;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.services.ScreenshotSinkService;
+import net.typeblog.shelter.services.ServiceCommands;
+import net.typeblog.shelter.util.AppGroups;
+import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.LocalStorageManager;
+import net.typeblog.shelter.util.SettingsManager;
+import net.typeblog.shelter.util.Utility;
+
+// One-shot actions that need no screen: what the Quick Settings tiles, the shortcuts on the
+// launcher icon and (through the ApiActivity alias, if the user allows it) other apps such as
+// MacroDroid or Tasker trigger. It lives in the main profile, turns the request into a command
+// for the work profile, and is gone.
+public class ActionActivity extends Activity {
+    private static final String PREFIX = "net.typeblog.shelter.api.";
+    public static final String FREEZE_ALL = PREFIX + "FREEZE_ALL";
+    public static final String UNFREEZE_ALL = PREFIX + "UNFREEZE_ALL";
+    public static final String FREEZE_EVERYTHING = PREFIX + "FREEZE_EVERYTHING";
+    public static final String FREEZE_ALL_AND_LOCK = PREFIX + "FREEZE_ALL_AND_LOCK";
+    public static final String LOCK = PREFIX + "LOCK";
+    public static final String FREEZE_APP = PREFIX + "FREEZE_APP";
+    public static final String UNFREEZE_APP = PREFIX + "UNFREEZE_APP";
+    public static final String LAUNCH_APP = PREFIX + "LAUNCH_APP";
+    public static final String FREEZE_GROUP = PREFIX + "FREEZE_GROUP";
+    public static final String UNFREEZE_GROUP = PREFIX + "UNFREEZE_GROUP";
+    public static final String SCREENSHOT_SYNC_ON = PREFIX + "SCREENSHOT_SYNC_ON";
+    public static final String SCREENSHOT_SYNC_OFF = PREFIX + "SCREENSHOT_SYNC_OFF";
+    public static final String SCREENSHOT_SYNC_TOGGLE = PREFIX + "SCREENSHOT_SYNC_TOGGLE";
+
+    // Extras
+    public static final String EXTRA_PACKAGE = "package";
+    public static final String EXTRA_GROUP = "group";
+    public static final String EXTRA_MINUTES = "minutes";
+
+    public static final String PREF_EXTERNAL_CONTROL = "allow_external_control";
+
+    // An intent for use from inside Shelter (not subject to the "other apps" switch)
+    public static Intent intent(Context context, String action) {
+        return new Intent(action).setComponent(new ComponentName(context, ActionActivity.class));
+    }
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        try {
+            handle(getIntent());
+        } catch (RuntimeException e) {
+            DebugLog.e("ActionActivity: failed to handle " + getIntent().getAction(), e);
+        } finally {
+            // Theme.NoDisplay requires this before onResume()
+            finish();
+        }
+    }
+
+    private void toast(int message) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+    }
+
+    private void handle(Intent intent) {
+        String action = intent.getAction();
+        if (action == null || Utility.isProfileOwner(this)) return;
+        LocalStorageManager storage = LocalStorageManager.getInstance();
+
+        // Reached through the exported alias: another app is asking
+        boolean external = intent.getComponent() == null
+                || !ActionActivity.class.getName().equals(intent.getComponent().getClassName());
+        if (external && !storage.getBoolean(PREF_EXTERNAL_CONTROL, false)) {
+            DebugLog.d("ActionActivity: refused " + action + " from another app (not allowed in settings)");
+            toast(R.string.api_not_allowed);
+            return;
+        }
+        if (!storage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)) {
+            toast(R.string.work_profile_not_found);
+            return;
+        }
+        DebugLog.d("ActionActivity: " + action + (external ? " (from another app)" : ""));
+
+        String pkg = intent.getStringExtra(EXTRA_PACKAGE);
+        String group = intent.getStringExtra(EXTRA_GROUP);
+        Bundle args = new Bundle();
+        boolean sent = true;
+
+        if (FREEZE_ALL.equals(action) || FREEZE_ALL_AND_LOCK.equals(action)) {
+            args.putStringArray("packages",
+                    storage.getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
+            if (FREEZE_ALL.equals(action)) {
+                args.putBoolean("frozen", true);
+                sent = run(ServiceCommands.SET_FROZEN, args, getString(R.string.freeze_all_success));
+            } else {
+                sent = run(ServiceCommands.FREEZE_AND_LOCK, args, null);
+            }
+        } else if (UNFREEZE_ALL.equals(action)) {
+            sent = run(ServiceCommands.UNFREEZE_ALL, null, getString(R.string.api_unfrozen));
+        } else if (FREEZE_EVERYTHING.equals(action)) {
+            args.putBoolean("all", true);
+            args.putBoolean("frozen", true);
+            sent = run(ServiceCommands.FREEZE_SCOPE, args, getString(R.string.api_frozen));
+        } else if (LOCK.equals(action)) {
+            sent = run(ServiceCommands.LOCK_NOW, null, null);
+        } else if (FREEZE_APP.equals(action) || UNFREEZE_APP.equals(action)) {
+            if (pkg == null) return;
+            int minutes = intent.getIntExtra(EXTRA_MINUTES, 0);
+            if (UNFREEZE_APP.equals(action) && minutes > 0) {
+                // Unfreeze for a limited time
+                args.putString("package", pkg);
+                args.putInt("minutes", minutes);
+                sent = run(ServiceCommands.TIMED_UNFREEZE, args, null);
+            } else {
+                args.putStringArray("packages", new String[]{pkg});
+                args.putBoolean("frozen", FREEZE_APP.equals(action));
+                sent = run(ServiceCommands.SET_FROZEN, args, null);
+            }
+        } else if (LAUNCH_APP.equals(action)) {
+            if (pkg == null) return;
+            // The same as tapping an "Unfreeze and launch" shortcut
+            Intent launch = new Intent(DummyActivity.PUBLIC_UNFREEZE_AND_LAUNCH);
+            launch.setComponent(new ComponentName(this, DummyActivity.class));
+            launch.putExtra("packageName", pkg);
+            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(launch);
+        } else if (FREEZE_GROUP.equals(action) || UNFREEZE_GROUP.equals(action)) {
+            if (group == null || !AppGroups.exists(group)) {
+                toast(R.string.api_no_such_group);
+                return;
+            }
+            args.putStringArray("packages", AppGroups.members(group));
+            args.putBoolean("frozen", FREEZE_GROUP.equals(action));
+            sent = run(ServiceCommands.SET_FROZEN, args, null);
+        } else if (SCREENSHOT_SYNC_ON.equals(action) || SCREENSHOT_SYNC_OFF.equals(action)
+                || SCREENSHOT_SYNC_TOGGLE.equals(action)) {
+            boolean enabled = SCREENSHOT_SYNC_TOGGLE.equals(action)
+                    ? !SettingsManager.getInstance().getScreenshotSyncEnabled()
+                    : SCREENSHOT_SYNC_ON.equals(action);
+            args.putBoolean("enabled", enabled);
+            sent = run(ServiceCommands.SET_SCREENSHOT_SYNC, args,
+                    getString(enabled ? R.string.api_screenshot_sync_on : R.string.api_screenshot_sync_off));
+            if (sent) {
+                SettingsManager.getInstance().setScreenshotSyncEnabled(enabled);
+                if (enabled) {
+                    ScreenshotSinkService.startIfEnabled(this);
+                } else {
+                    stopService(new Intent(this, ScreenshotSinkService.class));
+                }
+                net.typeblog.shelter.services.Tiles.refresh(this);
+            }
+        }
+
+        if (!sent) toast(R.string.work_profile_unreachable);
+    }
+
+    private boolean run(String method, Bundle args, String message) {
+        return Utility.runInWorkProfile(this, method, args, message);
+    }
+}

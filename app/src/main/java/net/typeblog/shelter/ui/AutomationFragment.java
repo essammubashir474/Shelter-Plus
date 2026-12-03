@@ -1,0 +1,185 @@
+package net.typeblog.shelter.ui;
+
+import android.app.TimePickerDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.os.Bundle;
+import android.text.format.DateFormat;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.preference.CheckBoxPreference;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceScreen;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.services.ServiceCommands;
+import net.typeblog.shelter.util.FreezeAutomation;
+import net.typeblog.shelter.util.LocalStorageManager;
+
+import java.util.Calendar;
+
+// Freezing that happens by itself, and control from other apps
+public class AutomationFragment extends WorkSettingsFragments.Base {
+    private Bundle mSettings = new Bundle();
+
+    @Override
+    protected int getTitle() {
+        return R.string.settings_page_automation;
+    }
+
+    private boolean push(String key, int value) {
+        Bundle args = new Bundle();
+        args.putInt(key, value);
+        if (!succeeded(call(ServiceCommands.SET_AUTOMATION, args, true))) return false;
+        mSettings.putInt(key, value);
+        return true;
+    }
+
+    private String timeLabel(int minuteOfDay) {
+        if (minuteOfDay < 0) return getString(R.string.automation_off);
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(Calendar.HOUR_OF_DAY, minuteOfDay / 60);
+        calendar.set(Calendar.MINUTE, minuteOfDay % 60);
+        return DateFormat.getTimeFormat(requireContext()).format(calendar.getTime());
+    }
+
+    private String scopeLabel(int scope) {
+        if (scope == FreezeAutomation.SCOPE_ALL_USER) return getString(R.string.automation_scope_all);
+        int count = LocalStorageManager.getInstance()
+                .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE).length;
+        return getResources().getQuantityString(R.plurals.automation_scope_list, count, count);
+    }
+
+    private String screenOffLabel(int minutes) {
+        if (minutes < 0) return getString(R.string.automation_off);
+        return getResources().getQuantityString(R.plurals.automation_minutes, minutes, minutes);
+    }
+
+    @Override
+    protected void build(PreferenceScreen screen) {
+        // Make sure the work profile knows the current Auto Freeze list before anything relies on it
+        Bundle list = new Bundle();
+        list.putStringArray(FreezeAutomation.PREF_LIST, LocalStorageManager.getInstance()
+                .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
+        call(ServiceCommands.SET_AUTOMATION, list, false);
+
+        Bundle result = call(ServiceCommands.GET_AUTOMATION, null, true);
+        if (succeeded(result) && result.getBundle("settings") != null) {
+            mSettings = result.getBundle("settings");
+        }
+
+        PreferenceCategory what = addCategory(screen, R.string.automation_category_what);
+        final Preference[] scope = new Preference[1];
+        scope[0] = addAction(what, R.string.automation_scope, 0, () -> {
+            String[] choices = new String[]{
+                    scopeLabel(FreezeAutomation.SCOPE_LIST), scopeLabel(FreezeAutomation.SCOPE_ALL_USER)};
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.automation_scope)
+                    .setSingleChoiceItems(choices, mSettings.getInt(FreezeAutomation.PREF_SCOPE, 0), (dialog, which) -> {
+                        dialog.dismiss();
+                        if (push(FreezeAutomation.PREF_SCOPE, which)) scope[0].setSummary(scopeLabel(which));
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
+        scope[0].setSummary(scopeLabel(mSettings.getInt(FreezeAutomation.PREF_SCOPE, 0)));
+        Preference hint = new Preference(requireContext());
+        hint.setSummary(R.string.automation_scope_hint);
+        hint.setIconSpaceReserved(false);
+        hint.setSelectable(false);
+        what.addPreference(hint);
+
+        PreferenceCategory when = addCategory(screen, R.string.automation_category_when);
+
+        CheckBoxPreference onBoot = new CheckBoxPreference(requireContext());
+        onBoot.setPersistent(false);
+        onBoot.setTitle(R.string.automation_on_boot);
+        onBoot.setSummary(R.string.automation_on_boot_desc);
+        onBoot.setIconSpaceReserved(false);
+        onBoot.setChecked(mSettings.getBoolean(FreezeAutomation.PREF_ON_BOOT, false));
+        onBoot.setOnPreferenceChangeListener((p, value) -> {
+            Bundle args = new Bundle();
+            args.putBoolean(FreezeAutomation.PREF_ON_BOOT, (boolean) value);
+            return succeeded(call(ServiceCommands.SET_AUTOMATION, args, true));
+        });
+        when.addPreference(onBoot);
+
+        addTime(when, R.string.automation_schedule_freeze, FreezeAutomation.PREF_SCHEDULE_FREEZE, 23 * 60);
+        addTime(when, R.string.automation_schedule_unfreeze, FreezeAutomation.PREF_SCHEDULE_UNFREEZE, 7 * 60);
+
+        final int[] minuteChoices = new int[]{-1, 1, 5, 15, 30, 60, 120};
+        final Preference[] screenOff = new Preference[1];
+        screenOff[0] = addAction(when, R.string.automation_screen_off, 0, () -> {
+            String[] choices = new String[minuteChoices.length];
+            int selected = 0;
+            int current = mSettings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1);
+            for (int i = 0; i < minuteChoices.length; i++) {
+                choices[i] = screenOffLabel(minuteChoices[i]);
+                if (minuteChoices[i] == current) selected = i;
+            }
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.automation_screen_off)
+                    .setSingleChoiceItems(choices, selected, (dialog, which) -> {
+                        dialog.dismiss();
+                        if (push(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, minuteChoices[which])) {
+                            screenOff[0].setSummary(screenOffLabel(minuteChoices[which]));
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
+        screenOff[0].setSummary(screenOffLabel(mSettings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1)));
+
+        Preference timing = new Preference(requireContext());
+        timing.setSummary(R.string.automation_timing_hint);
+        timing.setIconSpaceReserved(false);
+        timing.setSelectable(false);
+        when.addPreference(timing);
+
+        // ---- other apps ----
+        PreferenceCategory api = addCategory(screen, R.string.automation_category_api);
+        CheckBoxPreference external = new CheckBoxPreference(requireContext());
+        external.setPersistent(false);
+        external.setTitle(R.string.automation_api);
+        external.setSummary(R.string.automation_api_desc);
+        external.setIconSpaceReserved(false);
+        external.setChecked(LocalStorageManager.getInstance()
+                .getBoolean(ActionActivity.PREF_EXTERNAL_CONTROL, false));
+        external.setOnPreferenceChangeListener((p, value) -> {
+            LocalStorageManager.getInstance().setBoolean(ActionActivity.PREF_EXTERNAL_CONTROL, (boolean) value);
+            return true;
+        });
+        api.addPreference(external);
+
+        addAction(api, R.string.automation_api_help, R.string.automation_api_help_desc, () ->
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.automation_api_help)
+                        .setMessage(R.string.automation_api_text)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .setNeutralButton(R.string.automation_api_copy, (dialog, which) -> {
+                            ClipboardManager clipboard = requireContext().getSystemService(ClipboardManager.class);
+                            clipboard.setPrimaryClip(ClipData.newPlainText("Shelter",
+                                    getString(R.string.automation_api_text)));
+                        })
+                        .show());
+    }
+
+    private void addTime(PreferenceCategory category, int title, final String key, final int defaultMinute) {
+        final Preference[] pref = new Preference[1];
+        pref[0] = addAction(category, title, 0, () -> {
+            final int current = mSettings.getInt(key, -1);
+            int shown = current < 0 ? defaultMinute : current;
+            TimePickerDialog dialog = new TimePickerDialog(requireContext(), (view, hour, minute) -> {
+                int value = hour * 60 + minute;
+                if (push(key, value)) pref[0].setSummary(timeLabel(value));
+            }, shown / 60, shown % 60, DateFormat.is24HourFormat(requireContext()));
+            dialog.setButton(TimePickerDialog.BUTTON_NEUTRAL, getString(R.string.automation_switch_off),
+                    (d, which) -> {
+                        if (push(key, -1)) pref[0].setSummary(timeLabel(-1));
+                    });
+            dialog.show();
+        });
+        pref[0].setSummary(timeLabel(mSettings.getInt(key, -1)));
+    }
+}

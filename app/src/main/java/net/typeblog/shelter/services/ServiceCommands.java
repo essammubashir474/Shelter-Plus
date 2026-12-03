@@ -60,6 +60,12 @@ public class ServiceCommands {
     public static final String GET_INSTALL_STATES = "getInstallStates";
     public static final String ENABLE_SYSTEM_APPS = "enableSystemApps";
     public static final String SET_PERMISSION_POLICY = "setPermissionPolicy";
+    public static final String GET_AUTOMATION = "getAutomation";
+    public static final String SET_AUTOMATION = "setAutomation";
+    public static final String FREEZE_SCOPE = "freezeScope";
+    public static final String TIMED_UNFREEZE = "timedUnfreeze";
+    public static final String FREEZE_AND_LOCK = "freezeAndLock";
+    public static final String SET_SCREENSHOT_SYNC = "setScreenshotSync";
 
     // Values of GET_INSTALL_STATES
     public static final int STATE_UNKNOWN = 0;
@@ -317,6 +323,7 @@ public class ServiceCommands {
                 for (String pkg : packages) {
                     if (pkg.equals(context.getPackageName())) continue;
                     try {
+                        if (frozen) net.typeblog.shelter.util.FreezeAutomation.cancelTimed(context, pkg);
                         if (!dpm.setApplicationHidden(admin, pkg, frozen)) failed.add(pkg);
                     } catch (RuntimeException e) {
                         failed.add(pkg);
@@ -448,6 +455,63 @@ public class ServiceCommands {
                 Bundle result = ok();
                 result.putStringArray("failed", failed.toArray(new String[0]));
                 return result;
+            }
+
+            case GET_AUTOMATION: {
+                Bundle result = ok();
+                result.putBundle("settings", net.typeblog.shelter.util.FreezeAutomation.getSettings());
+                return result;
+            }
+
+            case SET_AUTOMATION: {
+                net.typeblog.shelter.util.FreezeAutomation.setSettings(context, args);
+                return ok();
+            }
+
+            case FREEZE_SCOPE: {
+                // Freeze or unfreeze what the automation acts on: the Auto Freeze list or every
+                // app the user installed, as configured. "all" overrides that for this call.
+                String[] packages = args.getBoolean("all")
+                        ? net.typeblog.shelter.util.FreezeAutomation.allUserApps(context)
+                        : net.typeblog.shelter.util.FreezeAutomation.scopePackages(context);
+                Bundle result = ok();
+                result.putInt("count", net.typeblog.shelter.util.FreezeAutomation.setFrozen(
+                        context, packages, args.getBoolean("frozen", true)));
+                return result;
+            }
+
+            case TIMED_UNFREEZE: {
+                String pkg = args.getString("package");
+                int minutes = args.getInt("minutes");
+                if (pkg == null || minutes <= 0) return error("Invalid arguments");
+                net.typeblog.shelter.util.FreezeAutomation.timedUnfreeze(context, pkg, minutes);
+                return ok();
+            }
+
+            case FREEZE_AND_LOCK: {
+                String[] packages = args.getStringArray("packages");
+                if (packages == null) packages = net.typeblog.shelter.util.FreezeAutomation.scopePackages(context);
+                Bundle result = ok();
+                result.putInt("count", net.typeblog.shelter.util.FreezeAutomation.setFrozen(context, packages, true));
+                // With a separate work lock this locks the profile, otherwise the whole phone
+                dpm.lockNow();
+                return result;
+            }
+
+            case SET_SCREENSHOT_SYNC: {
+                boolean enabled = args.getBoolean("enabled");
+                LocalStorageManager.getInstance().setBoolean(LocalStorageManager.PREF_SCREENSHOT_SYNC, enabled);
+                if (enabled) {
+                    LocalStorageManager.getInstance().remove(LocalStorageManager.PREF_SCREENSHOT_SYNC_LAST_ID);
+                    LocalStorageManager.getInstance().setLong(LocalStorageManager.PREF_SCREENSHOT_SYNC_SINCE,
+                            System.currentTimeMillis() / 1000);
+                    Utility.enforceWorkProfilePolicies(context);
+                    ScreenshotSyncService.startIfEnabled(context);
+                } else {
+                    ScreenshotSyncService.stop(context);
+                }
+                DebugLog.d("Screenshot sync is now " + (enabled ? "on" : "off"));
+                return ok();
             }
 
             case SET_PERMISSION_POLICY: {

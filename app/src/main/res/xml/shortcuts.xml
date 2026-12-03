@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the Shelter icon for these -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="freeze_all"
+        android:enabled="true"
+        android:icon="@mipmap/ic_freeze"
+        android:shortcutShortLabel="@string/freeze_all"
+        android:shortcutLongLabel="@string/freeze_all">
+        <intent
+            android:action="net.typeblog.shelter.api.FREEZE_ALL"
+            android:targetPackage="net.typeblog.shelter"
+            android:targetClass="net.typeblog.shelter.ui.ActionActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="unfreeze_all"
+        android:enabled="true"
+        android:icon="@mipmap/ic_freeze"
+        android:shortcutShortLabel="@string/unfreeze_all"
+        android:shortcutLongLabel="@string/unfreeze_all">
+        <intent
+            android:action="net.typeblog.shelter.api.UNFREEZE_ALL"
+            android:targetPackage="net.typeblog.shelter"
+            android:targetClass="net.typeblog.shelter.ui.ActionActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="freeze_and_lock"
+        android:enabled="true"
+        android:icon="@mipmap/ic_freeze"
+        android:shortcutShortLabel="@string/shortcut_freeze_and_lock_short"
+        android:shortcutLongLabel="@string/shortcut_freeze_and_lock">
+        <intent
+            android:action="net.typeblog.shelter.api.FREEZE_ALL_AND_LOCK"
+            android:targetPackage="net.typeblog.shelter"
+            android:targetClass="net.typeblog.shelter.ui.ActionActivity" />
+    </shortcut>
+</shortcuts>

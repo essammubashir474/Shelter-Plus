@@ -19,5 +19,15 @@ public class BootReceiver extends BroadcastReceiver {
         }
         DebugLog.d("BootReceiver: " + action);
         ScreenshotSyncService.startIfEnabled(context);
+        if (net.typeblog.shelter.util.Utility.isProfileOwner(context)) {
+            try {
+                // New versions may add cross-profile actions; register them before they are used
+                net.typeblog.shelter.util.Utility.enforceWorkProfilePolicies(context);
+            } catch (RuntimeException e) {
+                DebugLog.e("BootReceiver: could not refresh the profile policies", e);
+            }
+            // Alarms do not survive a restart; this also handles "freeze after a restart"
+            net.typeblog.shelter.util.FreezeAutomation.onBoot(context, Intent.ACTION_BOOT_COMPLETED.equals(action));
+        }
     }
 }
