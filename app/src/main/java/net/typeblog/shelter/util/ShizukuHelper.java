@@ -74,8 +74,23 @@ public class ShizukuHelper {
         }
     }
 
+    // What to ask the shell service for; returns "exit code\noutput"
+    public interface ShellAction {
+        String run(IShizukuShell shell) throws Exception;
+    }
+
     // Make an installed package available to the given user (profile)
     public static void installExisting(String packageName, int userId, InstallCallback callback) {
+        runInShell("install-existing " + packageName + " for user " + userId,
+                (shell) -> shell.installExisting(packageName, userId), callback);
+    }
+
+    // Binds the shell service, runs one action in it and reports the outcome on the main thread
+    public static void runInShell(final String what, final ShellAction action, InstallCallback callback) {
+        runInShell(what, action, TIMEOUT_MS, callback);
+    }
+
+    public static void runInShell(final String what, final ShellAction action, long timeout, InstallCallback callback) {
         final Shizuku.UserServiceArgs args = new Shizuku.UserServiceArgs(
                 new ComponentName(BuildConfig.APPLICATION_ID, ShizukuShellService.class.getName()))
                 .daemon(false)
@@ -94,8 +109,7 @@ public class ShizukuHelper {
             } catch (Throwable e) {
                 // The service may be gone already
             }
-            DebugLog.d("Shizuku install-existing " + packageName + " for user " + userId
-                    + " -> success=" + success + ", output=" + output);
+            DebugLog.d("Shizuku " + what + " -> success=" + success + ", output=" + output);
             callback.onResult(success, output);
         });
 
@@ -109,7 +123,7 @@ public class ShizukuHelper {
                 IShizukuShell shell = IShizukuShell.Stub.asInterface(binder);
                 new Thread(() -> {
                     try {
-                        String result = shell.installExisting(packageName, userId);
+                        String result = action.run(shell);
                         int newline = result.indexOf('\n');
                         String code = newline >= 0 ? result.substring(0, newline) : result;
                         String output = newline >= 0 ? result.substring(newline + 1) : "";
@@ -133,7 +147,7 @@ public class ShizukuHelper {
 
         try {
             Shizuku.bindUserService(args, connection[0]);
-            sHandler.postDelayed(() -> once.onResult(false, "Timed out waiting for Shizuku"), TIMEOUT_MS);
+            sHandler.postDelayed(() -> once.onResult(false, "Timed out waiting for Shizuku"), timeout);
         } catch (Throwable e) {
             once.onResult(false, e.toString());
         }

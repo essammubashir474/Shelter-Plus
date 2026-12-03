@@ -80,6 +80,12 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         addAction(about, R.string.manage_notifications, R.string.manage_notifications_desc,
                 () -> Utility.openWorkProfileSettings(requireContext(), "notifications", mPackage));
 
+        // A keyboard has to be switched on inside the work profile before it can be used there
+        final String imeId = keyboardId(mPackage);
+        if (imeId != null) {
+            addAction(about, R.string.manage_keyboard, R.string.manage_keyboard_desc, () -> useKeyboard(imeId));
+        }
+
         // ---- state ----
         PreferenceCategory state = addCategory(screen, R.string.manage_state);
         if (hidden) {
@@ -167,6 +173,52 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
                 addPermission(category, permissions.get(i), labels.get(i), states.get(i), granted.get(i) != 0);
             }
         }
+    }
+
+    // "package/service" of the keyboard the app offers, if it is one (looked up in this profile,
+    // where the same app usually exists)
+    private String keyboardId(String pkg) {
+        try {
+            for (android.content.pm.ResolveInfo info : requireContext().getPackageManager().queryIntentServices(
+                    new android.content.Intent("android.view.InputMethod").setPackage(pkg), 0)) {
+                return new android.content.ComponentName(pkg, info.serviceInfo.name).flattenToShortString();
+            }
+        } catch (RuntimeException e) {
+            // Not a keyboard as far as we can tell
+        }
+        return null;
+    }
+
+    private void useKeyboard(final String imeId) {
+        boolean shizuku = net.typeblog.shelter.util.SettingsManager.getInstance().getShizukuCloneEnabled()
+                && net.typeblog.shelter.util.ShizukuHelper.isAvailable();
+        if (!shizuku) {
+            // The manual way: the work profile's own keyboard list
+            toast(getString(R.string.manage_keyboard_manual));
+            Utility.openWorkProfileSettings(requireContext(), "keyboard", null);
+            return;
+        }
+        net.typeblog.shelter.util.ShizukuHelper.requestPermission((granted) -> {
+            if (!isAdded()) return;
+            if (!granted) {
+                toast(getString(R.string.shizuku_permission_denied));
+                return;
+            }
+            final int userId;
+            try {
+                mWork.setShellAccessAllowed(true);
+                userId = mWork.getUserId();
+            } catch (android.os.RemoteException | RuntimeException e) {
+                toast(getString(R.string.work_profile_unreachable));
+                return;
+            }
+            net.typeblog.shelter.util.ShizukuHelper.runInShell("enable keyboard " + imeId,
+                    (shell) -> shell.enableKeyboard(imeId, userId), (success, output) -> {
+                        if (!isAdded()) return;
+                        toast(success ? getString(R.string.manage_keyboard_done, mLabel)
+                                : getString(R.string.command_failed, output));
+                    });
+        });
     }
 
     private boolean isInstalledInThisProfile(String pkg) {

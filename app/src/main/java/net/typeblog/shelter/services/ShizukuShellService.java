@@ -2,6 +2,7 @@ package net.typeblog.shelter.services;
 
 import android.content.Context;
 import android.os.Build;
+import android.os.ParcelFileDescriptor;
 
 import androidx.annotation.Keep;
 
@@ -48,8 +49,34 @@ public class ShizukuShellService extends IShizukuShell.Stub {
         }
         command.add(packageName);
 
+        return run(command, null, 0);
+    }
+
+    // Runs a command and returns "exit code\noutput". If input is given, exactly size bytes of
+    // it are fed to the command.
+    private static String run(List<String> command, ParcelFileDescriptor input, long size) {
         try {
-            Process process = new ProcessBuilder(command).redirectErrorStream(true).start();
+            final Process process = new ProcessBuilder(command).redirectErrorStream(true).start();
+            Thread feeder = null;
+            if (input != null) {
+                feeder = new Thread(() -> {
+                    try (InputStream in = new ParcelFileDescriptor.AutoCloseInputStream(input);
+                         java.io.OutputStream out = process.getOutputStream()) {
+                        byte[] buffer = new byte[65536];
+                        long left = size;
+                        int n;
+                        while (left > 0 && (n = in.read(buffer, 0, (int) Math.min(buffer.length, left))) > -1) {
+                            out.write(buffer, 0, n);
+                            left -= n;
+                        }
+                    } catch (Exception e) {
+                        // The command reports what it did not get
+                    }
+                });
+                feeder.start();
+            } else {
+                process.getOutputStream().close();
+            }
             ByteArrayOutputStream output = new ByteArrayOutputStream();
             try (InputStream is = process.getInputStream()) {
                 byte[] buffer = new byte[4096];
@@ -60,9 +87,84 @@ public class ShizukuShellService extends IShizukuShell.Stub {
                 }
             }
             int exitCode = process.waitFor();
+            if (feeder != null) feeder.join(5000);
             return exitCode + "\n" + output.toString("UTF-8").trim();
         } catch (Exception e) {
             return "-1\n" + e;
         }
+    }
+
+    private static boolean failed(String result) {
+        String lower = result.toLowerCase();
+        return !result.startsWith("0\n") || lower.contains("failure") || lower.contains("exception")
+                || lower.contains("error");
+    }
+
+    @Override
+    public String installApks(int userId, ParcelFileDescriptor[] apks, long[] sizes) {
+        if (userId < 0 || apks == null || sizes == null || apks.length == 0 || apks.length != sizes.length) {
+            return "-1\nInvalid arguments";
+        }
+        long total = 0;
+        for (long size : sizes) {
+            if (size <= 0) return "-1\nInvalid arguments";
+            total += size;
+        }
+
+        // 1. A session for that user
+        String created = run(java.util.Arrays.asList("pm", "install-create", "--user", String.valueOf(userId),
+                "-r", "-S", String.valueOf(total)), null, 0);
+        java.util.regex.Matcher matcher = Pattern.compile("\\[(\\d+)\\]").matcher(created);
+        if (failed(created) || !matcher.find()) {
+            closeAll(apks);
+            return created;
+        }
+        String session = matcher.group(1);
+
+        // 2. Every file into it
+        for (int i = 0; i < apks.length; i++) {
+            String written = run(java.util.Arrays.asList("pm", "install-write", "-S", String.valueOf(sizes[i]),
+                    session, "split" + i + ".apk", "-"), apks[i], sizes[i]);
+            if (failed(written)) {
+                run(java.util.Arrays.asList("pm", "install-abandon", session), null, 0);
+                for (int j = i + 1; j < apks.length; j++) closeQuietly(apks[j]);
+                return written;
+            }
+        }
+
+        // 3. Install
+        return run(java.util.Arrays.asList("pm", "install-commit", session), null, 0);
+    }
+
+    private static void closeAll(ParcelFileDescriptor[] descriptors) {
+        for (ParcelFileDescriptor descriptor : descriptors) closeQuietly(descriptor);
+    }
+
+    private static void closeQuietly(ParcelFileDescriptor descriptor) {
+        try {
+            if (descriptor != null) descriptor.close();
+        } catch (Exception e) {
+            // Nothing to do about it
+        }
+    }
+
+    @Override
+    public String setAppEnabled(String packageName, int userId, boolean enabled) {
+        if (packageName == null || !PACKAGE_NAME.matcher(packageName).matches() || userId < 0) {
+            return "-1\nInvalid arguments";
+        }
+        return run(java.util.Arrays.asList("pm", enabled ? "enable" : "disable-user",
+                "--user", String.valueOf(userId), packageName), null, 0);
+    }
+
+    @Override
+    public String enableKeyboard(String imeId, int userId) {
+        // "package/service", as listed by "ime list"
+        if (imeId == null || userId < 0 || !Pattern.compile("[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+").matcher(imeId).matches()) {
+            return "-1\nInvalid arguments";
+        }
+        String enabled = run(java.util.Arrays.asList("ime", "enable", "--user", String.valueOf(userId), imeId), null, 0);
+        if (failed(enabled)) return enabled;
+        return run(java.util.Arrays.asList("ime", "set", "--user", String.valueOf(userId), imeId), null, 0);
     }
 }

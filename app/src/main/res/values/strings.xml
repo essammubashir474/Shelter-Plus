@@ -487,4 +487,18 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="sync_delete_desc">Remove the copy in the work profile once it has arrived in your personal profile.</string>
     <string name="sync_delete_needs_access">Android only lets Shelter remove pictures made by other apps if Shelter has access to all files inside the work profile. Until you allow that, both copies are kept.</string>
     <string name="sync_delete_open_settings">Open the setting</string>
+
+    <!-- Shizuku extras -->
+    <string name="apk_install_preparing">Reading the file…</string>
+    <string name="apk_install_installing">Installing into the work profile…</string>
+    <string name="apk_install_failed">The app could not be installed</string>
+    <string name="apk_install_no_apk">There is no APK inside this file.</string>
+    <string name="apk_install_not_apk">Pick an APK file, or a split APK bundle (.apks, .xapk, .apkm).</string>
+    <string name="apk_install_bundle_needs_shizuku">Split APK bundles (.apks, .xapk, .apkm) can only be installed through Shizuku. Start Shizuku and switch on \"Clone Apps Using Shizuku\" in Shelter\'s settings.</string>
+    <string name="personal_freeze">Freeze Here (Shizuku)</string>
+    <string name="personal_unfreeze">Unfreeze Here (Shizuku)</string>
+    <string name="manage_keyboard">Use as the keyboard in the work profile</string>
+    <string name="manage_keyboard_desc">Switches this keyboard on and selects it for work apps. With Shizuku running this is done for you; otherwise the work profile\'s keyboard list opens.</string>
+    <string name="manage_keyboard_manual">Switch the keyboard on in this list, then pick it as the work keyboard.</string>
+    <string name="manage_keyboard_done">\"%s\" is now the keyboard of the work profile</string>
 </resources>

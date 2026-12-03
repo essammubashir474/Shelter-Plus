@@ -165,7 +165,9 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
                 ApplicationInfoWrapper info = mList.get(mIndex);
                 mPackage.setText(info.getPackageName());
 
-                if (info.isHidden()) {
+                if (info.isHidden() || (!info.isSystem() && !info.getEnabled())) {
+                    // Frozen by Shelter in the work profile, or switched off through Shizuku
+                    // in the personal one
                     String label = String.format(mLabelDisabled, info.getLabel());
                     mTitle.setText(label);
                 } else if (info.isSuspended()) {

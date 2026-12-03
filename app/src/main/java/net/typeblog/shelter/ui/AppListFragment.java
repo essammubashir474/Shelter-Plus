@@ -68,6 +68,8 @@ public class AppListFragment extends BaseFragment {
     private static final int MENU_ITEM_MOVE_TO_WORK = 10013;
     private static final int MENU_ITEM_GROUPS = 10014;
     private static final int MENU_ITEM_TIMED_UNFREEZE = 10015;
+    private static final int MENU_ITEM_PERSONAL_FREEZE = 10016;
+    private static final int MENU_ITEM_PERSONAL_UNFREEZE = 10017;
 
     // Items of the multi-select bar
     private static final int MENU_BATCH_SELECT_ALL = 10101;
@@ -474,8 +476,17 @@ public class AppListFragment extends BaseFragment {
             menu.add(Menu.NONE, MENU_ITEM_CREATE_UNFREEZE_SHORTCUT, Menu.NONE, R.string.create_unfreeze_shortcut);
         } else {
             menu.add(Menu.NONE, MENU_ITEM_CLONE, Menu.NONE, R.string.clone_to_work_profile);
-            if (!mSelectedApp.isSystem())
+            if (!mSelectedApp.isSystem()) {
                 menu.add(Menu.NONE, MENU_ITEM_MOVE_TO_WORK, Menu.NONE, R.string.move_to_work_profile);
+                // Shelter has no power over the personal profile; Shizuku does
+                if (SettingsManager.getInstance().getShizukuCloneEnabled()) {
+                    if (mSelectedApp.getEnabled()) {
+                        menu.add(Menu.NONE, MENU_ITEM_PERSONAL_FREEZE, Menu.NONE, R.string.personal_freeze);
+                    } else {
+                        menu.add(Menu.NONE, MENU_ITEM_PERSONAL_UNFREEZE, Menu.NONE, R.string.personal_unfreeze);
+                    }
+                }
+            }
         }
 
         if (!mSelectedApp.isSystem()) {
@@ -536,6 +547,10 @@ public class AppListFragment extends BaseFragment {
                 return true;
             case MENU_ITEM_MANAGE:
                 openManagePage(mSelectedApp);
+                return true;
+            case MENU_ITEM_PERSONAL_FREEZE:
+            case MENU_ITEM_PERSONAL_UNFREEZE:
+                setPersonalAppEnabled(mSelectedApp, item.getItemId() == MENU_ITEM_PERSONAL_UNFREEZE);
                 return true;
             case MENU_ITEM_TIMED_UNFREEZE: {
                 final ApplicationInfoWrapper app = mSelectedApp;
@@ -769,6 +784,35 @@ public class AppListFragment extends BaseFragment {
                             R.string.uninstall_fail_system_app), Toast.LENGTH_SHORT).show();
         }
         nextInQueue();
+    }
+
+    // Freeze / unfreeze an app of the personal profile. Only the shell may do that, so this
+    // needs Shizuku; "frozen" here means disabled, the closest thing the shell can do.
+    private void setPersonalAppEnabled(final ApplicationInfoWrapper app, final boolean enabled) {
+        if (!ShizukuHelper.isAvailable()) {
+            Toast.makeText(getContext(), R.string.shizuku_not_running, Toast.LENGTH_LONG).show();
+            return;
+        }
+        ShizukuHelper.requestPermission((granted) -> {
+            if (!isAdded()) return;
+            if (!granted) {
+                Toast.makeText(getContext(), R.string.shizuku_permission_denied, Toast.LENGTH_LONG).show();
+                return;
+            }
+            final int userId = android.os.Process.myUid() / 100000;
+            ShizukuHelper.runInShell((enabled ? "enable " : "disable ") + app.getPackageName(),
+                    (shell) -> shell.setAppEnabled(app.getPackageName(), userId, enabled), (success, output) -> {
+                        if (!isAdded()) return;
+                        if (success) {
+                            Toast.makeText(getContext(), getString(enabled ? R.string.unfreeze_success
+                                    : R.string.freeze_success, app.getLabel()), Toast.LENGTH_SHORT).show();
+                            refresh();
+                        } else {
+                            Toast.makeText(getContext(), getString(R.string.command_failed, output),
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    });
+        });
     }
 
     // ---- several apps at once ----

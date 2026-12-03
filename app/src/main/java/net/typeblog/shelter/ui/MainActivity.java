@@ -60,7 +60,9 @@ public class MainActivity extends AppCompatActivity {
             registerForActivityResult(
                     new Utility.ActivityResultContractInputWrapper<>(
                             new ActivityResultContracts.OpenDocument(),
-                            new String[]{"application/vnd.android.package-archive"}),
+                            // Split APK bundles (.apks, .xapk, .apkm) have no type of their own
+                            new String[]{"application/vnd.android.package-archive", "application/zip",
+                                    "application/x-zip-compressed", "application/octet-stream"}),
                     this::onApkSelected);
     // Logic of the following intents are quite complicated; use the generic contract for more control
     private final ActivityResultLauncher<Intent> mTryStartWorkService =
@@ -669,6 +671,49 @@ public class MainActivity extends AppCompatActivity {
 
     private void onApkSelected(Uri uri) {
         if (uri == null) return;
+        String name = net.typeblog.shelter.util.ApkInstaller.displayName(this, uri);
+        boolean bundle = net.typeblog.shelter.util.ApkInstaller.isBundle(name);
+        boolean shizuku = SettingsManager.getInstance().getShizukuCloneEnabled()
+                && net.typeblog.shelter.util.ShizukuHelper.isAvailable();
+        if (name != null && !bundle && !name.toLowerCase().endsWith(".apk")) {
+            Toast.makeText(this, R.string.apk_install_not_apk, Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (shizuku) {
+            // Without the system's installer UI: the route that works on ROMs where it does not
+            final int userId = getWorkUserId();
+            if (userId < 0) {
+                Toast.makeText(this, R.string.work_profile_unreachable, Toast.LENGTH_LONG).show();
+                return;
+            }
+            net.typeblog.shelter.util.ApkInstaller.install(this, uri, userId, () -> {
+                try {
+                    mServiceWork.setShellAccessAllowed(true);
+                } catch (RemoteException | RuntimeException e) {
+                    DebugLog.e("Could not prepare the work profile for Shizuku", e);
+                }
+            }, (success, message) -> {
+                if (success) {
+                    Toast.makeText(this, R.string.install_app_to_profile_success, Toast.LENGTH_LONG).show();
+                    LocalBroadcastManager.getInstance(this)
+                            .sendBroadcast(new Intent(AppListFragment.BROADCAST_REFRESH));
+                } else {
+                    new AlertDialog.Builder(this)
+                            .setTitle(R.string.apk_install_failed)
+                            .setMessage(message)
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show();
+                }
+            });
+            return;
+        }
+        if (bundle) {
+            new AlertDialog.Builder(this)
+                    .setMessage(R.string.apk_install_bundle_needs_shizuku)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            return;
+        }
         UriForwardProxy proxy = new UriForwardProxy(getApplicationContext(), uri);
 
         try {
