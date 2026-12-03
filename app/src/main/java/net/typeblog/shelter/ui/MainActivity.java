@@ -173,6 +173,13 @@ public class MainActivity extends AppCompatActivity {
             // needs to be brought up inside the work profile
             mResumeSetup.launch(null);
         } else if (!mStorage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)) {
+            if (Utility.isWorkProfileAvailable(this)) {
+                // A work profile managed by Shelter is already there (set up by hand from a
+                // computer, for example); the call above has noted that. Connect to it.
+                DebugLog.d("MainActivity: found an existing work profile managed by Shelter");
+                init();
+                return;
+            }
             mStartSetup.launch(null);
         } else if (!mAskedForInstalledApps && Utility.needsInstalledAppsPermission(this)) {
             // On ROMs with this permission the app list stays empty until the user allows it.

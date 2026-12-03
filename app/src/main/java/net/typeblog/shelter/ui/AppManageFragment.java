@@ -86,6 +86,12 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
             addAction(about, R.string.manage_keyboard, R.string.manage_keyboard_desc, () -> useKeyboard(imeId));
         }
 
+        // A password manager has to be chosen inside the work profile separately
+        if (isAutofillService(mPackage)) {
+            addAction(about, R.string.manage_autofill, R.string.manage_autofill_desc,
+                    () -> Utility.openWorkProfileSettings(requireContext(), "autofill", null));
+        }
+
         // ---- state ----
         PreferenceCategory state = addCategory(screen, R.string.manage_state);
         if (hidden) {
@@ -187,6 +193,15 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
             // Not a keyboard as far as we can tell
         }
         return null;
+    }
+
+    private boolean isAutofillService(String pkg) {
+        try {
+            return !requireContext().getPackageManager().queryIntentServices(
+                    new android.content.Intent("android.service.autofill.AutofillService").setPackage(pkg), 0).isEmpty();
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     private void useKeyboard(final String imeId) {

@@ -167,9 +167,10 @@ public class TransferReceiverActivity extends Activity {
                 IBinder binder = extra.getBinder("opener_" + i);
                 try {
                     if (binder == null) throw new IllegalStateException("Nothing to read from");
-                    store(IUriOpener.Stub.asInterface(binder),
+                    Uri stored = store(IUriOpener.Stub.asInterface(binder),
                             extra.getString("name_" + i), extra.getString("mime_" + i));
                     copied++;
+                    if (count == 1) offerContactImport(stored, extra.getString("name_" + i), extra.getString("mime_" + i));
                 } catch (Exception e) {
                     DebugLog.e("Transfer: could not store item " + i, e);
                     failed++;
@@ -216,7 +217,24 @@ public class TransferReceiverActivity extends Activity {
         return name;
     }
 
-    private void store(IUriOpener opener, String name, String mime) throws Exception {
+    // A single contact file (shared from the Contacts app of the other profile) is handed to the
+    // contacts app of this profile right away, which offers to import it
+    private void offerContactImport(final Uri stored, String name, String mime) {
+        boolean vcard = (mime != null && mime.toLowerCase().contains("vcard"))
+                || (name != null && name.toLowerCase().endsWith(".vcf"));
+        if (!vcard || stored == null) return;
+        runOnUiThread(() -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW)
+                        .setDataAndType(stored, "text/x-vcard")
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (RuntimeException e) {
+                DebugLog.d("Transfer: no app in this profile offers to import contacts");
+            }
+        });
+    }
+
+    private Uri store(IUriOpener opener, String name, String mime) throws Exception {
         name = sanitize(name);
         if (mime == null || mime.isEmpty()) mime = "application/octet-stream";
         ContentResolver resolver = getContentResolver();
@@ -266,6 +284,7 @@ public class TransferReceiverActivity extends Activity {
         ContentValues done = new ContentValues();
         done.put(MediaStore.MediaColumns.IS_PENDING, 0);
         resolver.update(target, done, null, null);
+        return target;
     }
 
     // Used by the manifest-declared entries to refer to this class without hard-coding its name

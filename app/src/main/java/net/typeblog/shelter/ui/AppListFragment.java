@@ -261,6 +261,7 @@ public class AppListFragment extends BaseFragment {
                             DebugLog.e("Could not clean up the auto freeze list", e);
                         }
                         syncAutoFreezeList();
+                        updateWidgetData(apps);
                     }
 
                     runOnUiThread(() -> {
@@ -858,6 +859,31 @@ public class AppListFragment extends BaseFragment {
         }
     }
 
+    // The home screen widget shows the work apps from what is remembered here
+    private void updateWidgetData(List<ApplicationInfoWrapper> apps) {
+        final Context context = getContext();
+        if (context == null) return;
+        final Context appContext = context.getApplicationContext();
+        try {
+            net.typeblog.shelter.util.WidgetData.saveApps(appContext, apps);
+            int requested = 0;
+            for (final ApplicationInfoWrapper app : apps) {
+                if (app.isSystem() || net.typeblog.shelter.util.WidgetData.hasIcon(appContext, app.getPackageName())) continue;
+                if (++requested > 48) break;
+                mService.loadIcon(app, new ILoadIconCallback.Stub() {
+                    @Override
+                    public void callback(Bitmap icon) {
+                        net.typeblog.shelter.util.WidgetData.saveIcon(appContext, app.getPackageName(), icon);
+                        net.typeblog.shelter.util.WidgetData.refresh(appContext);
+                    }
+                });
+            }
+            net.typeblog.shelter.util.WidgetData.refresh(appContext);
+        } catch (RemoteException | RuntimeException e) {
+            DebugLog.e("Could not update the widget data", e);
+        }
+    }
+
     private static String[] packagesOf(List<ApplicationInfoWrapper> apps) {
         return apps.stream().map(ApplicationInfoWrapper::getPackageName).toArray(String[]::new);
     }
@@ -997,7 +1023,7 @@ public class AppListFragment extends BaseFragment {
 
         // Then tell the launcher to add the shortcut
         Utility.createLauncherShortcut(getContext(), launchIntent,
-                Icon.createWithBitmap(icon), id,
+                Icon.createWithBitmap(Utility.badgeWorkIcon(getContext(), icon)), id,
                 app.getLabel());
     }
 }

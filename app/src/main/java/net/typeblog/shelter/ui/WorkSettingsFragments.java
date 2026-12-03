@@ -576,6 +576,16 @@ public class WorkSettingsFragments {
                                     })
                                     .setNegativeButton(android.R.string.cancel, null)
                                     .show())
+                    .setNeutralButton(R.string.security_delete_profile_files, (dialog, which) -> {
+                        // The system's file manager, which has a tab for the work profile
+                        try {
+                            Intent files = new Intent(Intent.ACTION_VIEW);
+                            files.setDataAndType(null, "vnd.android.document/root");
+                            startActivity(files);
+                        } catch (RuntimeException e) {
+                            toast(getString(R.string.settings_screen_unavailable));
+                        }
+                    })
                     .setNegativeButton(android.R.string.cancel, null)
                     .show();
         }

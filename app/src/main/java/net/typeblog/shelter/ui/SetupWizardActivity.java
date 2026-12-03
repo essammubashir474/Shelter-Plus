@@ -443,6 +443,12 @@ public class SetupWizardActivity extends AppCompatActivity {
             super.onViewCreated(view, savedInstanceState);
             mWizard.setHeaderText(R.string.setup_wizard_failed);
             mWizard.getNavigationBar().getBackButton().setVisibility(View.GONE);
+            // What usually blocks it, and how to finish the job from a computer
+            TextView tv = view.findViewById(R.id.setup_wizard_generic_text);
+            String gap = System.lineSeparator() + System.lineSeparator();
+            tv.setText(getString(R.string.setup_wizard_failed_text) + gap
+                    + getString(R.string.setup_manual_title) + gap + getString(R.string.setup_manual_text));
+            tv.setTextIsSelectable(true);
         }
     }
 }

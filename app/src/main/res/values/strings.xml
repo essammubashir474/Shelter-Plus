@@ -209,7 +209,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="security_renamed">Work profile renamed</string>
     <string name="security_delete_profile">Delete the work profile</string>
     <string name="security_delete_profile_desc">Removes the profile with every app and file inside it.</string>
-    <string name="security_delete_profile_warning">This deletes the work profile and everything in it: apps, their data, photos and files. It cannot be undone.\n\nCopy out anything you want to keep first.</string>
+    <string name="security_delete_profile_warning">This deletes the work profile and everything in it: apps, their data, photos and files. It cannot be undone.\n\nCopy out anything you want to keep first: with the file manager (it has a tab for the work profile), or by sharing files to \"Send to personal profile\".</string>
     <string name="security_delete_profile_continue">Continue</string>
     <string name="security_delete_profile_confirm">Really delete the work profile now?</string>
     <string name="security_delete_profile_yes">Delete it</string>
@@ -571,4 +571,14 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="tools_share_log">Share the debug log</string>
     <string name="tools_share_log_desc">Sends Shelter\'s log file through an app of your choice, for troubleshooting. It lists app names and what Shelter did, nothing from inside your apps.</string>
     <string name="tools_share_log_empty">There is no log yet.</string>
+
+    <!-- Widget and small helpers -->
+    <string name="widget_label">Shelter work apps</string>
+    <string name="widget_description">Your work apps. Tap one to unfreeze and open it.</string>
+    <string name="widget_empty">Open Shelter once to fill this with your work apps.</string>
+    <string name="manage_autofill">Use as the password manager in the work profile</string>
+    <string name="manage_autofill_desc">The work profile has its own autofill setting. This opens it so you can pick the app there.</string>
+    <string name="security_delete_profile_files">Open work files</string>
+    <string name="setup_manual_title">Setting it up by hand</string>
+    <string name="setup_manual_text">What usually blocks the automatic setup: a work profile that already exists, the phone\'s own \"App twin\" / \"dual apps\" or private space, or a phone maker that removed work profiles.\n\nWith a computer and USB debugging the profile can be created by hand:\n\nadb shell pm create-user --profileOf 0 --managed Shelter\n(it prints a number; use it as N below)\n\nadb shell pm install-existing --user N net.typeblog.shelter\n\nadb shell dpm set-profile-owner --user N net.typeblog.shelter/.receivers.ShelterDeviceAdminReceiver\n\nadb shell am start-user N\n\nThen open Shelter again: it finds the profile and connects to it.</string>
 </resources>

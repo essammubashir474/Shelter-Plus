@@ -397,6 +397,20 @@
                 android:value="Receives screenshots from the user's own work profile" />
         </service>
 
+        <!-- Home screen widget: a grid of work apps (main profile) -->
+        <receiver android:name=".receivers.WorkAppsWidget"
+            android:label="@string/widget_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_work_apps_info" />
+        </receiver>
+        <service android:name=".services.WorkAppsWidgetService"
+            android:permission="android.permission.BIND_REMOTEVIEWS"
+            android:exported="false" />
+
         <!-- Inside the work profile: a VPN that leads nowhere, used to cut chosen work apps -->
         <!-- (or the whole profile) off from the network -->
         <service android:name=".services.BlockVpnService"

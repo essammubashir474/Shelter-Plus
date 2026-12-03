@@ -421,6 +421,8 @@ public class Utility {
             setComponent(context, UI + "SendToPersonal", work && share);
             setComponent(context, UI + "OpenInWork", !work && links);
             setComponent(context, UI + "OpenInPersonal", work && links);
+            // The widget belongs on the personal home screen only
+            setComponent(context, "net.typeblog.shelter.receivers.WorkAppsWidget", !work);
         } catch (RuntimeException e) {
             DebugLog.e("Could not update the share menu entries", e);
         }
@@ -449,6 +451,35 @@ public class Utility {
         pm.setComponentEnabledSetting(new ComponentName(context, MainActivity.class),
                 disguised ? PackageManager.COMPONENT_ENABLED_STATE_DISABLED
                         : PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP);
+    }
+
+    // Marks an icon as belonging to the work profile: a small briefcase in the corner, like the
+    // one Android puts on work apps
+    public static android.graphics.Bitmap badgeWorkIcon(Context context, android.graphics.Bitmap icon) {
+        if (icon == null) return null;
+        try {
+            android.graphics.Bitmap result = icon.copy(android.graphics.Bitmap.Config.ARGB_8888, true);
+            android.graphics.Canvas canvas = new android.graphics.Canvas(result);
+            float size = Math.min(result.getWidth(), result.getHeight());
+            float radius = size * 0.19f;
+            float cx = result.getWidth() - radius, cy = result.getHeight() - radius;
+            android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            paint.setColor(0xFFFFFFFF);
+            canvas.drawCircle(cx, cy, radius, paint);
+            paint.setColor(context.getColor(R.color.colorAccent));
+            canvas.drawCircle(cx, cy, radius * 0.88f, paint);
+            android.graphics.drawable.Drawable briefcase = context.getDrawable(R.drawable.ic_work);
+            if (briefcase != null) {
+                briefcase = briefcase.mutate();
+                briefcase.setTint(0xFFFFFFFF);
+                int half = (int) (radius * 0.58f);
+                briefcase.setBounds((int) cx - half, (int) cy - half, (int) cx + half, (int) cy + half);
+                briefcase.draw(canvas);
+            }
+            return result;
+        } catch (RuntimeException e) {
+            return icon;
+        }
     }
 
     // Whether the package offers a keyboard (input method)
