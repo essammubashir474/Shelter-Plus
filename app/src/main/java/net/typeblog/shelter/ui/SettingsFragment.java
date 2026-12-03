@@ -24,6 +24,7 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.services.IShelterService;
+import net.typeblog.shelter.services.ScreenshotSinkService;
 import net.typeblog.shelter.services.ScreenshotSyncService;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.SettingsManager;
@@ -260,11 +261,19 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
                     return false;
                 }
                 mServiceWork.setScreenshotSyncEnabled(enabled);
+                mManager.setScreenshotSyncEnabled(enabled);
+                if (enabled) {
+                    // The direct line for the pictures, and the service that keeps our end of it
+                    mServiceWork.setScreenshotSink(ScreenshotSinkService.getSink(getContext()));
+                    ScreenshotSinkService.startIfEnabled(getContext());
+                } else {
+                    mServiceWork.setScreenshotSink(null);
+                    ScreenshotSinkService.stop(getContext());
+                }
             } catch (RemoteException | RuntimeException e) {
                 DebugLog.e("Could not change the screenshot sync", e);
                 return false;
             }
-            mManager.setScreenshotSyncEnabled(enabled);
             return true;
         } else if (preference == mPrefShizukuClone) {
             boolean enabled = (boolean) newState;

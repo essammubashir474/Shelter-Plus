@@ -7,6 +7,7 @@ import net.typeblog.shelter.services.IAppInstallCallback;
 import net.typeblog.shelter.services.IGetAppsCallback;
 import net.typeblog.shelter.services.ILoadIconCallback;
 import net.typeblog.shelter.services.ILogSink;
+import net.typeblog.shelter.services.IScreenshotSink;
 import net.typeblog.shelter.services.IStartActivityProxy;
 import net.typeblog.shelter.util.ApplicationInfoWrapper;
 import net.typeblog.shelter.util.UriForwardProxy;
@@ -33,4 +34,5 @@ interface IShelterService {
     void setLogSink(in ILogSink sink);
     void setShellAccessAllowed(boolean allowed);
     void setScreenshotSyncEnabled(boolean enabled);
+    void setScreenshotSink(IScreenshotSink sink);
 }

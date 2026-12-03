@@ -40,6 +40,7 @@ import net.typeblog.shelter.services.ILogSink;
 import net.typeblog.shelter.services.IShelterService;
 import net.typeblog.shelter.services.IStartActivityProxy;
 import net.typeblog.shelter.services.KillerService;
+import net.typeblog.shelter.services.ScreenshotSinkService;
 import net.typeblog.shelter.util.AuthenticationUtility;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.LocalStorageManager;
@@ -316,6 +317,15 @@ public class MainActivity extends AppCompatActivity {
                 });
             } catch (RemoteException | RuntimeException e) {
                 DebugLog.e("Could not register the log sink", e);
+            }
+            if (SettingsManager.getInstance().getScreenshotSyncEnabled()) {
+                // Give the work profile a direct line for screenshots and keep our end alive
+                try {
+                    mServiceWork.setScreenshotSink(ScreenshotSinkService.getSink(this));
+                    ScreenshotSinkService.startIfEnabled(this);
+                } catch (RemoteException | RuntimeException e) {
+                    DebugLog.e("Could not set up the screenshot link", e);
+                }
             }
             registerStartActivityProxies();
             startKiller();

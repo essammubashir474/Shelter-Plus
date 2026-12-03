@@ -1,3 +1,9 @@
+1.9.1-honor4 (fork)
+===
+
+- Screenshot sync is now silent. The two halves of Shelter keep a direct connection and pass screenshots through it, so the system's "You're using this app outside of your work profile" message no longer appears for every screenshot, and Shelter's own "copied" message is gone. The cross-profile activity is only used to (re-)establish that connection, e.g. once after a reboot.
+- While screenshot sync is on, Shelter also keeps a small service running in the main profile.
+
 1.9.1-honor3 (fork)
 ===
 

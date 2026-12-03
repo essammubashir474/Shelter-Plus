@@ -10,6 +10,7 @@
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:maxSdkVersion="25"
         android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
@@ -191,6 +192,14 @@
         <!-- Watches for new screenshots inside the work profile and hands them to the main profile -->
         <service android:name=".services.ScreenshotSyncService"
             android:foregroundServiceType="systemExempted" />
+
+        <!-- The main profile's end of the screenshot sync: keeps the process (and with it the -->
+        <!-- direct link from the work profile) alive, so screenshots arrive without any UI -->
+        <service android:name=".services.ScreenshotSinkService"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Receives screenshots from the user's own work profile" />
+        </service>
 
         <!-- Brings the screenshot sync back after a reboot or an update -->
         <receiver android:name=".receivers.BootReceiver"

@@ -45,8 +45,32 @@ public class ScreenshotSyncService extends Service {
     private static final int MAX_PENDING_RETRIES = 8;
     // Never flood the other profile, e.g. after a long time without running
     private static final int MAX_PER_SCAN = 5;
+    // Give whoever started us (e.g. the settings screen) the chance to hand over a sink first
+    private static final long LINK_DELAY = 6000;
 
     private static volatile boolean sRunning = false;
+
+    // The direct line to the main profile, if it has given us one (see ScreenshotSinkService).
+    // Passing pictures through it shows nothing on screen. It dies with the main profile's
+    // process; the activity route is the fallback and also how a new line gets established.
+    private static volatile IScreenshotSink sSink = null;
+
+    public static void setSink(IScreenshotSink sink) {
+        sSink = sink;
+        DebugLog.d("Screenshot sync: direct link to the main profile " + (sink != null ? "established" : "cleared"));
+    }
+
+    private static final IScreenshotLink.Stub sLink = new IScreenshotLink.Stub() {
+        @Override
+        public void register(IScreenshotSink sink) {
+            setSink(sink);
+        }
+    };
+
+    private static boolean hasLiveSink() {
+        IScreenshotSink sink = sSink;
+        return sink != null && sink.asBinder().isBinderAlive();
+    }
 
     public static boolean isRunning() {
         return sRunning;
@@ -130,6 +154,13 @@ public class ScreenshotSyncService extends Service {
 
         // Anything taken while we were not running (e.g. killed by the system)
         mHandler.postDelayed(mScan, SCAN_DELAY);
+
+        // After a boot or an update nobody has given us a direct line yet. Ask for one now,
+        // rather than at the first screenshot, so that the system's cross-profile message shows
+        // up here instead of on top of what the user is doing then.
+        mHandler.postDelayed(() -> {
+            if (!hasLiveSink()) sendThroughActivity(null, null, null);
+        }, LINK_DELAY);
     }
 
     @Override
@@ -241,40 +272,63 @@ public class ScreenshotSyncService extends Service {
     // Hand one picture to the main profile
     private boolean send(long id, String name, String mime) {
         final Uri uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id);
+        // The picture itself does not travel in the call; the other side pulls it through
+        // this Binder, the same way APKs are passed across profiles
+        IUriOpener.Stub opener = new IUriOpener.Stub() {
+            @Override
+            public ParcelFileDescriptor openFile(String mode) {
+                try {
+                    return getContentResolver().openFileDescriptor(uri, "r");
+                } catch (FileNotFoundException | RuntimeException e) {
+                    DebugLog.e("Screenshot sync: could not open " + uri, e);
+                    return null;
+                }
+            }
+        };
+        synchronized (mOpeners) {
+            mOpeners.add(opener);
+            while (mOpeners.size() > 8) mOpeners.remove(0);
+        }
+
+        // Preferred: the direct line. Nothing appears on screen.
+        IScreenshotSink sink = sSink;
+        if (sink != null) {
+            try {
+                sink.onScreenshot(opener, name, mime);
+                DebugLog.d("Screenshot sync: passed " + name + " through the direct link");
+                return true;
+            } catch (android.os.RemoteException | RuntimeException e) {
+                // The main profile's process is gone; fall back and get a new line
+                DebugLog.d("Screenshot sync: the direct link is dead (" + e + ")");
+                sSink = null;
+            }
+        }
+
+        return sendThroughActivity(opener, name, mime);
+    }
+
+    // The fallback route: start our receiver in the main profile through the system's
+    // cross-profile forwarder. Also hands over sLink so that the next one can go directly.
+    // With a null opener this only (re-)establishes the direct line.
+    private boolean sendThroughActivity(IUriOpener.Stub opener, String name, String mime) {
         try {
             Intent intent = new Intent(ACTION_SYNC_SCREENSHOT);
             // Resolves to the system's forwarder into the main profile and signs the request
             Utility.transferIntentToProfile(this, intent);
 
-            // The picture itself does not travel in the Intent; the other side pulls it through
-            // this Binder, the same way APKs are passed across profiles
-            IUriOpener.Stub opener = new IUriOpener.Stub() {
-                @Override
-                public ParcelFileDescriptor openFile(String mode) {
-                    try {
-                        return getContentResolver().openFileDescriptor(uri, "r");
-                    } catch (FileNotFoundException | RuntimeException e) {
-                        DebugLog.e("Screenshot sync: could not open " + uri, e);
-                        return null;
-                    }
-                }
-            };
-            synchronized (mOpeners) {
-                mOpeners.add(opener);
-                while (mOpeners.size() > 8) mOpeners.remove(0);
-            }
-
             Bundle extra = new Bundle();
-            extra.putBinder("opener", opener);
+            if (opener != null) extra.putBinder("opener", opener);
+            extra.putBinder("link", sLink);
             intent.putExtra("extra", extra);
-            intent.putExtra("name", name);
-            intent.putExtra("mime", mime);
+            if (name != null) intent.putExtra("name", name);
+            if (mime != null) intent.putExtra("mime", mime);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             startActivity(intent);
-            DebugLog.d("Screenshot sync: sent " + name);
+            DebugLog.d("Screenshot sync: " + (opener != null ? "sent " + name : "asked for a direct link")
+                    + " through the cross-profile activity");
             return true;
         } catch (RuntimeException e) {
-            DebugLog.e("Screenshot sync: could not send " + name, e);
+            DebugLog.e("Screenshot sync: could not reach the main profile", e);
             return false;
         }
     }

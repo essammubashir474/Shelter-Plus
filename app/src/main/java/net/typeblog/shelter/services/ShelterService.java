@@ -363,6 +363,13 @@ public class ShelterService extends Service {
         }
 
         @Override
+        public void setScreenshotSink(IScreenshotSink sink) {
+            if (!mIsProfileOwner)
+                throw new IllegalStateException("The screenshot sync runs inside the work profile");
+            ScreenshotSyncService.setSink(sink);
+        }
+
+        @Override
         public void setShellAccessAllowed(boolean allowed) {
             if (!mIsProfileOwner)
                 throw new IllegalStateException("Cannot change restrictions without being profile owner");
