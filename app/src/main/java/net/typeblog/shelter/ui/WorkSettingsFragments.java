@@ -1,0 +1,478 @@
+package net.typeblog.shelter.ui;
+
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.RemoteException;
+import android.text.InputType;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.preference.CheckBoxPreference;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceGroup;
+import androidx.preference.PreferenceScreen;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.services.IShelterService;
+import net.typeblog.shelter.services.ServiceCommands;
+import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.ProfilePolicies;
+import net.typeblog.shelter.util.Utility;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+
+// The settings pages that act on the work profile. They are built in code instead of XML because
+// most of their rows are the same thing: a switch bound to one ProfilePolicies key.
+public class WorkSettingsFragments {
+    public static abstract class Base extends PreferenceFragmentCompat {
+        protected IShelterService mWork = null;
+        protected Bundle mPolicies = new Bundle();
+
+        protected abstract int getTitle();
+
+        protected abstract void build(PreferenceScreen screen);
+
+        @Override
+        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+            mWork = ((SettingsActivity) requireActivity()).getWorkService();
+            Bundle result = call(ServiceCommands.GET_POLICIES, null, false);
+            if (result != null && result.getBundle("policies") != null) {
+                mPolicies = result.getBundle("policies");
+            }
+            PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(requireContext());
+            setPreferenceScreen(screen);
+            build(screen);
+        }
+
+        @Override
+        public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            ViewCompat.setOnApplyWindowInsetsListener(
+                    view.findViewById(androidx.preference.R.id.recycler_view), (v, windowInsets) -> {
+                        Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+                        v.setPaddingRelative(0, 0, 0, insets.bottom);
+                        return WindowInsetsCompat.CONSUMED;
+                    });
+        }
+
+        @Override
+        public void onResume() {
+            super.onResume();
+            requireActivity().setTitle(getTitle());
+        }
+
+        // Run a command in the work profile. Returns null when it could not even be delivered.
+        protected Bundle call(String method, Bundle args, boolean reportErrors) {
+            try {
+                Bundle result = mWork.call(method, args);
+                if (result != null && !result.getBoolean("ok", false) && reportErrors) {
+                    toast(getString(R.string.command_failed, result.getString("error")));
+                }
+                return result;
+            } catch (RemoteException | RuntimeException e) {
+                DebugLog.e("Could not reach the work profile for " + method, e);
+                if (reportErrors) toast(getString(R.string.work_profile_unreachable));
+                return null;
+            }
+        }
+
+        protected boolean succeeded(Bundle result) {
+            return result != null && result.getBoolean("ok", false);
+        }
+
+        protected void toast(String message) {
+            Context context = getContext();
+            if (context != null) Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+        }
+
+        protected PreferenceCategory addCategory(PreferenceScreen screen, int title) {
+            PreferenceCategory category = new PreferenceCategory(requireContext());
+            category.setTitle(title);
+            category.setIconSpaceReserved(false);
+            screen.addPreference(category);
+            return category;
+        }
+
+        // A switch bound to one policy of the work profile
+        protected CheckBoxPreference addPolicy(PreferenceGroup group, String key, int title, int summary) {
+            CheckBoxPreference pref = new CheckBoxPreference(requireContext());
+            pref.setKey("policy_" + key);
+            pref.setPersistent(false);
+            pref.setTitle(title);
+            if (summary != 0) pref.setSummary(summary);
+            pref.setIconSpaceReserved(false);
+            pref.setChecked(mPolicies.getBoolean(key, ProfilePolicies.defaultValue(key)));
+            pref.setOnPreferenceChangeListener((p, value) -> {
+                Bundle args = new Bundle();
+                args.putString("key", key);
+                args.putBoolean("value", (boolean) value);
+                Bundle result = call(ServiceCommands.SET_POLICY, args, true);
+                if (succeeded(result)) {
+                    mPolicies.putBoolean(key, (boolean) value);
+                    return true;
+                }
+                return false;
+            });
+            group.addPreference(pref);
+            return pref;
+        }
+
+        protected Preference addAction(PreferenceGroup group, int title, int summary, Runnable action) {
+            Preference pref = new Preference(requireContext());
+            pref.setPersistent(false);
+            pref.setTitle(title);
+            if (summary != 0) pref.setSummary(summary);
+            pref.setIconSpaceReserved(false);
+            pref.setOnPreferenceClickListener((p) -> {
+                action.run();
+                return true;
+            });
+            group.addPreference(pref);
+            return pref;
+        }
+
+        protected void openWorkSettings(String target) {
+            Utility.openWorkProfileSettings(requireContext(), target, null);
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------
+    public static class SharingFragment extends Base {
+        @Override
+        protected int getTitle() {
+            return R.string.settings_page_sharing;
+        }
+
+        @Override
+        protected void build(PreferenceScreen screen) {
+            PreferenceCategory clipboard = addCategory(screen, R.string.category_clipboard);
+            addPolicy(clipboard, ProfilePolicies.BLOCK_CLIPBOARD_OUT,
+                    R.string.policy_block_clipboard_out, R.string.policy_block_clipboard_out_desc);
+
+            PreferenceCategory share = addCategory(screen, R.string.category_share_menu);
+            addPolicy(share, ProfilePolicies.SHARE_WORK_TO_PERSONAL,
+                    R.string.policy_share_work_to_personal, R.string.policy_share_work_to_personal_desc);
+            addPolicy(share, ProfilePolicies.SHARE_PERSONAL_TO_WORK,
+                    R.string.policy_share_personal_to_work, R.string.policy_share_personal_to_work_desc);
+
+            PreferenceCategory links = addCategory(screen, R.string.category_links);
+            addPolicy(links, ProfilePolicies.LINKS_WORK_TO_PERSONAL_WEB,
+                    R.string.policy_links_work_to_personal_web, R.string.policy_links_work_to_personal_web_desc);
+            addPolicy(links, ProfilePolicies.LINKS_WORK_TO_PERSONAL_OTHER,
+                    R.string.policy_links_work_to_personal_other, R.string.policy_links_other_desc);
+            addPolicy(links, ProfilePolicies.LINKS_PERSONAL_TO_WORK_OTHER,
+                    R.string.policy_links_personal_to_work_other, R.string.policy_links_other_desc);
+
+            PreferenceCategory other = addCategory(screen, R.string.category_other_sharing);
+            addPolicy(other, ProfilePolicies.BLOCK_CALLER_ID,
+                    R.string.policy_block_caller_id, R.string.policy_block_caller_id_desc);
+            addPolicy(other, ProfilePolicies.ALLOW_BLUETOOTH_SHARING,
+                    R.string.policy_allow_bluetooth_sharing, R.string.policy_allow_bluetooth_sharing_desc);
+            addPolicy(other, ProfilePolicies.BLOCK_NOTIFICATION_LISTENERS,
+                    R.string.policy_block_notification_listeners, R.string.policy_block_notification_listeners_desc);
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------
+    public static class PrivacyFragment extends Base {
+        @Override
+        protected int getTitle() {
+            return R.string.settings_page_privacy;
+        }
+
+        @Override
+        protected void build(PreferenceScreen screen) {
+            PreferenceCategory apps = addCategory(screen, R.string.category_work_apps_may);
+            addPolicy(apps, ProfilePolicies.BLOCK_SCREENSHOTS,
+                    R.string.policy_block_screenshots, R.string.policy_block_screenshots_desc);
+            addPolicy(apps, ProfilePolicies.BLOCK_CAMERA,
+                    R.string.policy_block_camera, R.string.policy_block_camera_desc);
+            addPolicy(apps, ProfilePolicies.BLOCK_LOCATION,
+                    R.string.policy_block_location, R.string.policy_block_location_desc);
+            addPolicy(apps, ProfilePolicies.BLOCK_PRINTING,
+                    R.string.policy_block_printing, 0);
+            addPolicy(apps, ProfilePolicies.HIDE_LOCKSCREEN_NOTIFICATIONS,
+                    R.string.policy_hide_lockscreen_notifications, R.string.policy_hide_lockscreen_notifications_desc);
+
+            PreferenceCategory lockdown = addCategory(screen, R.string.category_lockdown);
+            addPolicy(lockdown, ProfilePolicies.BLOCK_ADD_ACCOUNTS,
+                    R.string.policy_block_add_accounts, R.string.policy_block_add_accounts_desc);
+            addPolicy(lockdown, ProfilePolicies.BLOCK_INSTALL_APPS,
+                    R.string.policy_block_install_apps, R.string.policy_block_install_apps_desc);
+            addPolicy(lockdown, ProfilePolicies.BLOCK_UNINSTALL_APPS,
+                    R.string.policy_block_uninstall_apps, R.string.policy_block_uninstall_apps_desc);
+            addPolicy(lockdown, ProfilePolicies.BLOCK_UNKNOWN_SOURCES,
+                    R.string.policy_block_unknown_sources, R.string.policy_block_unknown_sources_desc);
+
+            PreferenceCategory backup = addCategory(screen, R.string.category_backup);
+            addPolicy(backup, ProfilePolicies.BACKUP_SERVICE,
+                    R.string.policy_backup_service, R.string.policy_backup_service_desc);
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------
+    public static class SecurityFragment extends Base {
+        private static final int[] WIPE_CHOICES = new int[]{0, 5, 10, 15, 30};
+        private Preference mWipePref = null;
+        private int mMaxFailed = 0;
+
+        @Override
+        protected int getTitle() {
+            return R.string.settings_page_security;
+        }
+
+        @Override
+        protected void build(PreferenceScreen screen) {
+            Bundle status = call(ServiceCommands.GET_STATUS, null, false);
+            if (status != null) mMaxFailed = status.getInt("maxFailedForWipe", 0);
+
+            PreferenceCategory lock = addCategory(screen, R.string.category_work_lock);
+            addAction(lock, R.string.security_set_work_lock, R.string.security_set_work_lock_desc,
+                    () -> openWorkSettings("lock"));
+            addAction(lock, R.string.security_lock_now, R.string.security_lock_now_desc, () -> {
+                if (succeeded(call(ServiceCommands.LOCK_NOW, null, true))) {
+                    toast(getString(R.string.security_locked));
+                }
+            });
+            mWipePref = addAction(lock, R.string.security_wipe_after_failures, 0, this::chooseWipeThreshold);
+            updateWipeSummary();
+
+            PreferenceCategory profile = addCategory(screen, R.string.category_profile);
+            addAction(profile, R.string.security_rename_profile, R.string.security_rename_profile_desc,
+                    this::renameProfile);
+            addAction(profile, R.string.security_delete_profile, R.string.security_delete_profile_desc,
+                    this::deleteProfile);
+        }
+
+        private void updateWipeSummary() {
+            mWipePref.setSummary(mMaxFailed == 0
+                    ? getString(R.string.security_wipe_never)
+                    : getString(R.string.security_wipe_after_n, mMaxFailed));
+        }
+
+        private void chooseWipeThreshold() {
+            String[] labels = new String[WIPE_CHOICES.length];
+            int checked = 0;
+            for (int i = 0; i < WIPE_CHOICES.length; i++) {
+                labels[i] = WIPE_CHOICES[i] == 0 ? getString(R.string.security_wipe_never)
+                        : getString(R.string.security_wipe_after_n, WIPE_CHOICES[i]);
+                if (WIPE_CHOICES[i] == mMaxFailed) checked = i;
+            }
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.security_wipe_after_failures)
+                    .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                        Bundle args = new Bundle();
+                        args.putInt("count", WIPE_CHOICES[which]);
+                        if (succeeded(call(ServiceCommands.SET_MAX_FAILED_FOR_WIPE, args, true))) {
+                            mMaxFailed = WIPE_CHOICES[which];
+                            updateWipeSummary();
+                        }
+                        dialog.dismiss();
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+
+        private void renameProfile() {
+            final EditText input = new EditText(requireContext());
+            input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+            input.setHint(R.string.security_rename_profile_hint);
+            int padding = (int) (20 * getResources().getDisplayMetrics().density);
+            android.widget.FrameLayout frame = new android.widget.FrameLayout(requireContext());
+            frame.setPadding(padding, padding / 2, padding, 0);
+            frame.addView(input);
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.security_rename_profile)
+                    .setView(frame)
+                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                        Bundle args = new Bundle();
+                        args.putString("name", input.getText().toString());
+                        if (succeeded(call(ServiceCommands.SET_PROFILE_NAME, args, true))) {
+                            toast(getString(R.string.security_renamed));
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+
+        private void deleteProfile() {
+            // Two deliberate steps: this cannot be undone
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.security_delete_profile)
+                    .setMessage(R.string.security_delete_profile_warning)
+                    .setPositiveButton(R.string.security_delete_profile_continue, (dialog, which) ->
+                            new AlertDialog.Builder(requireContext())
+                                    .setMessage(R.string.security_delete_profile_confirm)
+                                    .setPositiveButton(R.string.security_delete_profile_yes, (d2, w2) -> {
+                                        Bundle result = call(ServiceCommands.WIPE_PROFILE, null, false);
+                                        // The call usually cannot return: the process on the other
+                                        // side is removed together with the profile
+                                        if (result != null && !result.getBoolean("ok", false)) {
+                                            toast(getString(R.string.command_failed, result.getString("error")));
+                                            return;
+                                        }
+                                        toast(getString(R.string.security_profile_deleted));
+                                        net.typeblog.shelter.util.LocalStorageManager.getInstance()
+                                                .setBoolean(net.typeblog.shelter.util.LocalStorageManager.PREF_HAS_SETUP, false);
+                                        requireActivity().finishAffinity();
+                                    })
+                                    .setNegativeButton(android.R.string.cancel, null)
+                                    .show())
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------
+    public static class NetworkFragment extends Base {
+        private Preference mVpnPref = null;
+        private Preference mCertPref = null;
+
+        private final ActivityResultLauncher<String[]> mPickCert =
+                registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onCertPicked);
+
+        @Override
+        protected int getTitle() {
+            return R.string.settings_page_network;
+        }
+
+        @Override
+        protected void build(PreferenceScreen screen) {
+            PreferenceCategory vpn = addCategory(screen, R.string.category_vpn);
+            mVpnPref = addAction(vpn, R.string.network_always_on_vpn, 0, this::chooseVpn);
+            addAction(vpn, R.string.network_vpn_settings, R.string.network_vpn_settings_desc,
+                    () -> openWorkSettings("vpn"));
+            updateVpnSummary();
+
+            PreferenceCategory certs = addCategory(screen, R.string.category_certificates);
+            addAction(certs, R.string.network_install_ca, R.string.network_install_ca_desc,
+                    () -> mPickCert.launch(new String[]{"*/*"}));
+            mCertPref = addAction(certs, R.string.network_installed_ca, 0, this::showCerts);
+            updateCertSummary();
+        }
+
+        private void updateVpnSummary() {
+            Bundle result = call(ServiceCommands.LIST_VPN_APPS, null, false);
+            String current = result != null ? result.getString("current") : null;
+            if (current == null) {
+                mVpnPref.setSummary(R.string.network_always_on_vpn_off);
+            } else {
+                mVpnPref.setSummary(getString(result.getBoolean("lockdown")
+                        ? R.string.network_always_on_vpn_on_lockdown
+                        : R.string.network_always_on_vpn_on, current));
+            }
+        }
+
+        private void chooseVpn() {
+            Bundle result = call(ServiceCommands.LIST_VPN_APPS, null, true);
+            if (!succeeded(result)) return;
+            ArrayList<String> packages = result.getStringArrayList("packages");
+            ArrayList<String> labels = result.getStringArrayList("labels");
+            if (packages == null || packages.isEmpty()) {
+                new AlertDialog.Builder(requireContext())
+                        .setMessage(R.string.network_no_vpn_apps)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+                return;
+            }
+
+            String[] items = new String[packages.size() + 1];
+            items[0] = getString(R.string.network_always_on_vpn_off);
+            for (int i = 0; i < packages.size(); i++) items[i + 1] = labels.get(i);
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.network_always_on_vpn)
+                    .setItems(items, (dialog, which) -> {
+                        if (which == 0) {
+                            setVpn(null, false);
+                        } else {
+                            final String pkg = packages.get(which - 1);
+                            new AlertDialog.Builder(requireContext())
+                                    .setMessage(R.string.network_vpn_lockdown_question)
+                                    .setPositiveButton(R.string.network_vpn_lockdown_yes,
+                                            (d2, w2) -> setVpn(pkg, true))
+                                    .setNegativeButton(R.string.network_vpn_lockdown_no,
+                                            (d2, w2) -> setVpn(pkg, false))
+                                    .show();
+                        }
+                    })
+                    .show();
+        }
+
+        private void setVpn(String pkg, boolean lockdown) {
+            Bundle args = new Bundle();
+            args.putString("package", pkg);
+            args.putBoolean("lockdown", lockdown);
+            call(ServiceCommands.SET_ALWAYS_ON_VPN, args, true);
+            updateVpnSummary();
+        }
+
+        private void updateCertSummary() {
+            Bundle result = call(ServiceCommands.LIST_CA_CERTS, null, false);
+            ArrayList<String> subjects = result != null ? result.getStringArrayList("subjects") : null;
+            int count = subjects != null ? subjects.size() : 0;
+            mCertPref.setSummary(getResources().getQuantityString(R.plurals.network_ca_count, count, count));
+        }
+
+        private void showCerts() {
+            Bundle result = call(ServiceCommands.LIST_CA_CERTS, null, true);
+            if (!succeeded(result)) return;
+            ArrayList<String> subjects = result.getStringArrayList("subjects");
+            if (subjects == null || subjects.isEmpty()) {
+                toast(getString(R.string.network_no_ca));
+                return;
+            }
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.network_installed_ca)
+                    .setItems(subjects.toArray(new String[0]), null)
+                    .setNegativeButton(R.string.network_remove_all_ca, (dialog, which) -> {
+                        call(ServiceCommands.REMOVE_CA_CERTS, null, true);
+                        updateCertSummary();
+                    })
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        }
+
+        private void onCertPicked(Uri uri) {
+            if (uri == null) return;
+            byte[] data;
+            try (InputStream in = requireContext().getContentResolver().openInputStream(uri)) {
+                if (in == null) throw new IllegalStateException("Cannot open the file");
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buffer = new byte[8192];
+                int n;
+                // A certificate is a few kilobytes; refuse anything that clearly is not one
+                while ((n = in.read(buffer)) > -1 && out.size() <= 256 * 1024) out.write(buffer, 0, n);
+                data = out.toByteArray();
+            } catch (Exception e) {
+                toast(getString(R.string.command_failed, e.toString()));
+                return;
+            }
+            if (data.length > 256 * 1024) {
+                toast(getString(R.string.network_ca_too_large));
+                return;
+            }
+            Bundle args = new Bundle();
+            args.putByteArray("data", data);
+            Bundle result = call(ServiceCommands.INSTALL_CA_CERT, args, true);
+            if (succeeded(result)) {
+                toast(getString(R.string.network_ca_installed, result.getString("subject")));
+                updateCertSummary();
+            }
+        }
+    }
+}

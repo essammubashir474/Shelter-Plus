@@ -768,13 +768,80 @@ public class DummyActivity extends Activity {
         });
     }
 
+    // Open a settings screen from inside the work profile, so that what the user sees belongs
+    // to this profile. Which screen is chosen by the "target" extra; only the ones listed here.
     private void actionOpenOverlaySettings() {
-        try {
-            Intent settings = new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.parse("package:" + getPackageName()));
-            startActivity(settings);
-        } catch (RuntimeException e) {
-            DebugLog.e("Could not open the overlay permission settings", e);
+        String target = getIntent().getStringExtra("target");
+        if (target == null) target = "overlay";
+        String pkg = getIntent().getStringExtra("package");
+        Uri self = Uri.parse("package:" + getPackageName());
+        java.util.List<Intent> candidates = new ArrayList<>();
+        switch (target) {
+            case "overlay":
+                candidates.add(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, self));
+                candidates.add(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
+                break;
+            case "keyboard":
+                candidates.add(new Intent(android.provider.Settings.ACTION_INPUT_METHOD_SETTINGS));
+                break;
+            case "lock":
+                candidates.add(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD));
+                candidates.add(new Intent(android.provider.Settings.ACTION_SECURITY_SETTINGS));
+                break;
+            case "vpn":
+                candidates.add(new Intent(android.provider.Settings.ACTION_VPN_SETTINGS));
+                break;
+            case "autofill":
+                candidates.add(new Intent("android.settings.AUTOFILL_SETTINGS"));
+                candidates.add(new Intent(android.provider.Settings.ACTION_SETTINGS));
+                break;
+            case "usage":
+                candidates.add(new Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS));
+                break;
+            case "all_files":
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    candidates.add(new Intent(
+                            android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, self));
+                    candidates.add(new Intent(
+                            android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
+                }
+                break;
+            case "battery":
+                candidates.add(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+                break;
+            case "notifications":
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    candidates.add(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,
+                                    pkg != null ? pkg : getPackageName()));
+                }
+                break;
+            case "app_details":
+                if (pkg != null) {
+                    candidates.add(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.parse("package:" + pkg)));
+                }
+                break;
+            case "settings":
+                candidates.add(new Intent(android.provider.Settings.ACTION_SETTINGS));
+                break;
+            default:
+                break;
+        }
+
+        boolean opened = false;
+        for (Intent settings : candidates) {
+            try {
+                startActivity(settings);
+                opened = true;
+                break;
+            } catch (RuntimeException e) {
+                // Not available on this system; try the next candidate
+            }
+        }
+        if (!opened) {
+            DebugLog.d("No settings screen available for target " + target);
+            Toast.makeText(this, R.string.settings_screen_unavailable, Toast.LENGTH_LONG).show();
         }
         finish();
     }

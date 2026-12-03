@@ -1,26 +1,84 @@
 package net.typeblog.shelter.ui;
 
 import android.os.Bundle;
+import android.os.IBinder;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.services.IShelterService;
 
-public class SettingsActivity extends AppCompatActivity {
+public class SettingsActivity extends AppCompatActivity
+        implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
+    private IShelterService mServiceWork = null;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         EdgeToEdge.enable(this);
-        super.onCreate(savedInstanceState);
+        // The pages talk to the work profile through a Binder handed over by MainActivity.
+        // After the process has been killed that Binder is dead, and so would be every restored
+        // page; start over from the root instead (see below).
+        super.onCreate(null);
+
+        Bundle extras = getIntent().getParcelableExtra("extras");
+        IBinder binder = extras != null ? extras.getBinder("profile_service") : null;
+        if (binder == null || !binder.pingBinder()) {
+            // Nothing in here works without the work profile; let MainActivity reconnect
+            finish();
+            return;
+        }
+        mServiceWork = IShelterService.Stub.asInterface(binder);
+
         setContentView(R.layout.activity_settings);
         setSupportActionBar(findViewById(R.id.settings_toolbar));
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.settings_container, new SettingsFragment())
+                .commit();
+        getSupportFragmentManager().addOnBackStackChangedListener(() -> {
+            if (getSupportFragmentManager().getBackStackEntryCount() == 0) {
+                setTitle(R.string.settings);
+            }
+        });
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.clear();
+    }
+
+    IShelterService getWorkService() {
+        return mServiceWork;
+    }
+
+    @Override
+    public boolean onPreferenceStartFragment(@NonNull PreferenceFragmentCompat caller, @NonNull Preference pref) {
+        if (pref.getFragment() == null) return false;
+        Fragment fragment = getSupportFragmentManager().getFragmentFactory()
+                .instantiate(getClassLoader(), pref.getFragment());
+        fragment.setArguments(pref.getExtras());
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.settings_container, fragment)
+                .addToBackStack(null)
+                .commit();
+        return true;
     }
 
     @Override
     public boolean onSupportNavigateUp() {
-        finish();
+        if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+            getSupportFragmentManager().popBackStack();
+        } else {
+            finish();
+        }
         return true;
     }
 }

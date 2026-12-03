@@ -35,4 +35,6 @@ interface IShelterService {
     void setShellAccessAllowed(boolean allowed);
     void setScreenshotSyncEnabled(boolean enabled);
     void setScreenshotSink(IScreenshotSink sink);
+    // Generic entry point for the many small operations (see ServiceCommands)
+    Bundle call(String method, in Bundle args);
 }

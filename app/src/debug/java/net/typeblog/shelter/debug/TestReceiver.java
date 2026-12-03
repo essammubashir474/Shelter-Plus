@@ -1,0 +1,41 @@
+package net.typeblog.shelter.debug;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+
+import net.typeblog.shelter.services.ServiceCommands;
+
+// Debug builds only. Runs a ServiceCommands method inside whichever profile the broadcast is sent
+// to and prints the result to logcat:
+//   adb shell am broadcast --user 10 -n net.typeblog.shelter/.debug.TestReceiver \
+//       --es method setPolicy --es key block_camera --ez value true
+public class TestReceiver extends BroadcastReceiver {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        String method = intent.getStringExtra("method");
+        Bundle args = intent.getExtras() != null ? new Bundle(intent.getExtras()) : new Bundle();
+        // "am broadcast" cannot pass a String array with one element conveniently
+        if (args.containsKey("package_list")) {
+            args.putStringArray("packages", args.getString("package_list").split(","));
+        }
+        Bundle result = ServiceCommands.handle(context, method, args);
+        StringBuilder sb = new StringBuilder();
+        for (String key : result.keySet()) {
+            Object value = result.get(key);
+            if (value instanceof Bundle) {
+                Bundle inner = (Bundle) value;
+                StringBuilder isb = new StringBuilder("{");
+                for (String k : new java.util.TreeSet<>(inner.keySet())) isb.append(k).append('=').append(inner.get(k)).append(' ');
+                value = isb.append('}').toString();
+            } else if (value instanceof String[]) {
+                value = java.util.Arrays.toString((String[]) value);
+            }
+            sb.append(key).append('=').append(value).append("; ");
+        }
+        Log.i("ShelterTest", method + " -> " + sb);
+        setResultData(sb.toString());
+    }
+}

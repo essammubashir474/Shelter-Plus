@@ -249,39 +249,64 @@ public class Utility {
                 new IntentFilter(DummyActivity.UNINSTALL_PACKAGE),
                 DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
 
-        // Allow ACTION_SEND and ACTION_SEND_MULTIPLE to cross from managed to parent
-        IntentFilter actionSendFilter = new IntentFilter();
-        actionSendFilter.addAction(Intent.ACTION_SEND);
-        actionSendFilter.addAction(Intent.ACTION_SEND_MULTIPLE);
-        try {
-            actionSendFilter.addDataType("*/*");
-        } catch (IntentFilter.MalformedMimeTypeException ignored) {
-            // WTF?
+        // Sharing (ACTION_SEND / ACTION_SEND_MULTIPLE) across the profile boundary, per direction
+        int sendFlags = 0;
+        if (ProfilePolicies.get(ProfilePolicies.SHARE_WORK_TO_PERSONAL))
+            sendFlags |= DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED;
+        if (ProfilePolicies.get(ProfilePolicies.SHARE_PERSONAL_TO_WORK))
+            sendFlags |= DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT;
+        if (sendFlags != 0) {
+            IntentFilter actionSendFilter = new IntentFilter();
+            actionSendFilter.addAction(Intent.ACTION_SEND);
+            actionSendFilter.addAction(Intent.ACTION_SEND_MULTIPLE);
+            try {
+                actionSendFilter.addDataType("*/*");
+            } catch (IntentFilter.MalformedMimeTypeException ignored) {
+                // WTF?
+            }
+            actionSendFilter.addCategory(Intent.CATEGORY_DEFAULT);
+            manager.addCrossProfileIntentFilter(adminComponent, actionSendFilter, sendFlags);
         }
-        actionSendFilter.addCategory(Intent.CATEGORY_DEFAULT);
-        manager.addCrossProfileIntentFilter(
-                adminComponent,
-                actionSendFilter,
-                DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED);
-        
-        // Browser intents are allowed from work profile to parent
-        IntentFilter browsableIntentFilter = new IntentFilter(Intent.ACTION_VIEW);
-        browsableIntentFilter.addCategory(Intent.CATEGORY_BROWSABLE);
-        browsableIntentFilter.addDataScheme("http");
-        browsableIntentFilter.addDataScheme("https");
-        manager.addCrossProfileIntentFilter(
-                adminComponent,
-                browsableIntentFilter,
-                DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED);
-        IntentFilter browsableDefaultIntentFilter = new IntentFilter(Intent.ACTION_VIEW);
-        browsableDefaultIntentFilter.addCategory(Intent.CATEGORY_BROWSABLE);
-        browsableDefaultIntentFilter.addCategory(Intent.CATEGORY_DEFAULT);
-        browsableDefaultIntentFilter.addDataScheme("http");
-        browsableDefaultIntentFilter.addDataScheme("https");
-        manager.addCrossProfileIntentFilter(
-                adminComponent,
-                browsableDefaultIntentFilter,
-                DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED);
+
+        // Web links, per direction
+        int webFlags = 0;
+        if (ProfilePolicies.get(ProfilePolicies.LINKS_WORK_TO_PERSONAL_WEB))
+            webFlags |= DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED;
+        if (webFlags != 0) {
+            IntentFilter browsableIntentFilter = new IntentFilter(Intent.ACTION_VIEW);
+            browsableIntentFilter.addCategory(Intent.CATEGORY_BROWSABLE);
+            browsableIntentFilter.addDataScheme("http");
+            browsableIntentFilter.addDataScheme("https");
+            manager.addCrossProfileIntentFilter(adminComponent, browsableIntentFilter, webFlags);
+            IntentFilter browsableDefaultIntentFilter = new IntentFilter(Intent.ACTION_VIEW);
+            browsableDefaultIntentFilter.addCategory(Intent.CATEGORY_BROWSABLE);
+            browsableDefaultIntentFilter.addCategory(Intent.CATEGORY_DEFAULT);
+            browsableDefaultIntentFilter.addDataScheme("http");
+            browsableDefaultIntentFilter.addDataScheme("https");
+            manager.addCrossProfileIntentFilter(adminComponent, browsableDefaultIntentFilter, webFlags);
+        }
+
+        // Other kinds of links: maps, mail, phone numbers, text messages
+        int otherFlags = 0;
+        if (ProfilePolicies.get(ProfilePolicies.LINKS_WORK_TO_PERSONAL_OTHER))
+            otherFlags |= DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED;
+        if (ProfilePolicies.get(ProfilePolicies.LINKS_PERSONAL_TO_WORK_OTHER))
+            otherFlags |= DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT;
+        if (otherFlags != 0) {
+            for (String[] entry : new String[][]{
+                    {Intent.ACTION_VIEW, "geo"}, {Intent.ACTION_VIEW, "mailto"},
+                    {Intent.ACTION_SENDTO, "mailto"}, {Intent.ACTION_VIEW, "tel"},
+                    {Intent.ACTION_DIAL, "tel"}, {Intent.ACTION_VIEW, "sms"},
+                    {Intent.ACTION_SENDTO, "sms"}, {Intent.ACTION_SENDTO, "smsto"}}) {
+                for (boolean browsable : new boolean[]{false, true}) {
+                    IntentFilter filter = new IntentFilter(entry[0]);
+                    filter.addCategory(Intent.CATEGORY_DEFAULT);
+                    if (browsable) filter.addCategory(Intent.CATEGORY_BROWSABLE);
+                    filter.addDataScheme(entry[1]);
+                    manager.addCrossProfileIntentFilter(adminComponent, filter, otherFlags);
+                }
+            }
+        }
 
         // Block contacts searching optionally
         manager.setCrossProfileContactsSearchDisabled(adminComponent,
@@ -293,9 +318,9 @@ public class Utility {
     public static void enforceUserRestrictions(Context context) {
         DevicePolicyManager manager = context.getSystemService(DevicePolicyManager.class);
         ComponentName adminComponent = new ComponentName(context.getApplicationContext(), ShelterDeviceAdminReceiver.class);
-        manager.clearUserRestriction(adminComponent, UserManager.DISALLOW_INSTALL_APPS);
-        manager.clearUserRestriction(adminComponent, UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES);
-        manager.clearUserRestriction(adminComponent, UserManager.DISALLOW_UNINSTALL_APPS);
+        // Installing / uninstalling and the other switches the user controls. By default nothing
+        // is restricted, which is what Shelter always enforced here.
+        ProfilePolicies.applyAll(context);
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             // Polyfill for UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES
@@ -316,6 +341,21 @@ public class Utility {
             }
         } catch (RuntimeException e) {
             DebugLog.e("Could not update DISALLOW_DEBUGGING_FEATURES", e);
+        }
+    }
+
+    // Open a settings screen from inside the work profile (see DummyActivity.OPEN_OVERLAY_SETTINGS
+    // for the targets). Must be called from an activity in the main profile.
+    public static void openWorkProfileSettings(Context context, String target, @Nullable String pkg) {
+        try {
+            Intent intent = new Intent(DummyActivity.OPEN_OVERLAY_SETTINGS);
+            transferIntentToProfile(context, intent);
+            intent.putExtra("target", target);
+            if (pkg != null) intent.putExtra("package", pkg);
+            context.startActivity(intent);
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not open the " + target + " settings inside the work profile", e);
+            Toast.makeText(context, R.string.work_profile_unreachable, Toast.LENGTH_LONG).show();
         }
     }
 

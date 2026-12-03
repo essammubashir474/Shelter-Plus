@@ -1,4 +1,13 @@
 <device-admin xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-policies>
+        <!-- Lock the work profile now, and limit how long it may stay unlocked -->
+        <force-lock />
+        <!-- Remove the work profile on request, or after too many failed unlock attempts -->
+        <wipe-data />
+        <watch-login />
+        <!-- Switch the camera off for apps in the work profile -->
+        <disable-camera />
+        <!-- Hide the content of work notifications on the lock screen -->
+        <disable-keyguard-features />
     </uses-policies>
 </device-admin>

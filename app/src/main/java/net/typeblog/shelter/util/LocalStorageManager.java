@@ -57,6 +57,26 @@ public class LocalStorageManager {
         mPrefs.edit().putBoolean(pref, value).apply();
     }
 
+    public boolean contains(String pref) {
+        return mPrefs.contains(pref);
+    }
+
+    public boolean getBoolean(String pref, boolean defaultValue) {
+        return mPrefs.getBoolean(pref, defaultValue);
+    }
+
+    public int getInt(String pref, int defaultValue) {
+        return mPrefs.getInt(pref, defaultValue);
+    }
+
+    public String getString(String pref, String defaultValue) {
+        return mPrefs.getString(pref, defaultValue);
+    }
+
+    public java.util.Map<String, ?> getAll() {
+        return mPrefs.getAll();
+    }
+
     public long getLong(String pref, long defaultValue) {
         return mPrefs.getLong(pref, defaultValue);
     }
@@ -82,7 +102,10 @@ public class LocalStorageManager {
     }
 
     public String[] getStringList(String pref) {
-        return mPrefs.getString(pref, "").split(LIST_DIVIDER);
+        String value = mPrefs.getString(pref, "");
+        if (value.isEmpty()) return new String[0];
+        return java.util.Arrays.stream(value.split(LIST_DIVIDER))
+                .filter((it) -> !it.isEmpty()).toArray(String[]::new);
     }
 
     public void setStringList(String pref, String[] list) {
@@ -95,7 +118,7 @@ public class LocalStorageManager {
 
     public void appendStringList(String pref, String newItem) {
         String str = mPrefs.getString(pref, null);
-        if (str == null) {
+        if (str == null || str.isEmpty()) {
             str = newItem;
         } else {
             str += LIST_DIVIDER + newItem;

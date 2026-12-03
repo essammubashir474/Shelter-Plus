@@ -33,6 +33,35 @@
     </androidx.preference.PreferenceCategory>
 
     <androidx.preference.PreferenceCategory
+        android:title="@string/settings_work_profile">
+
+        <androidx.preference.Preference
+            android:key="settings_page_sharing"
+            android:title="@string/settings_page_sharing"
+            android:summary="@string/settings_page_sharing_desc"
+            android:fragment="net.typeblog.shelter.ui.WorkSettingsFragments$SharingFragment" />
+
+        <androidx.preference.Preference
+            android:key="settings_page_privacy"
+            android:title="@string/settings_page_privacy"
+            android:summary="@string/settings_page_privacy_desc"
+            android:fragment="net.typeblog.shelter.ui.WorkSettingsFragments$PrivacyFragment" />
+
+        <androidx.preference.Preference
+            android:key="settings_page_security"
+            android:title="@string/settings_page_security"
+            android:summary="@string/settings_page_security_desc"
+            android:fragment="net.typeblog.shelter.ui.WorkSettingsFragments$SecurityFragment" />
+
+        <androidx.preference.Preference
+            android:key="settings_page_network"
+            android:title="@string/settings_page_network"
+            android:summary="@string/settings_page_network_desc"
+            android:fragment="net.typeblog.shelter.ui.WorkSettingsFragments$NetworkFragment" />
+
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
         android:title="@string/settings_services">
 
         <androidx.preference.CheckBoxPreference

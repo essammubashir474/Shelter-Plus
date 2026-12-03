@@ -27,3 +27,6 @@
 
 # Keep readable stack traces in the debug log
 -keepattributes SourceFile,LineNumberTable
+
+# Settings pages are created from the class names in the preference XML
+-keep public class * extends androidx.fragment.app.Fragment { public <init>(); }

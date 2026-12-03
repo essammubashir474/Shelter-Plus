@@ -363,6 +363,11 @@ public class ShelterService extends Service {
         }
 
         @Override
+        public Bundle call(String method, Bundle args) {
+            return ServiceCommands.handle(ShelterService.this, method, args);
+        }
+
+        @Override
         public void setScreenshotSink(IScreenshotSink sink) {
             if (!mIsProfileOwner)
                 throw new IllegalStateException("The screenshot sync runs inside the work profile");

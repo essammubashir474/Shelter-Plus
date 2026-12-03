@@ -67,6 +67,13 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // Same key as release, so debug and release builds can replace each other on a
+            // test device without tearing the work profile down
+            if (keystoreProperties['storeFile']) {
+                signingConfig signingConfigs.release
+            }
+        }
         release {
             minifyEnabled true
             shrinkResources true

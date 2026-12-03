@@ -77,8 +77,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     @Override
     public void onCreatePreferences(Bundle bundle, String s) {
         addPreferencesFromResource(R.xml.preferences_settings);
-        mServiceWork = IShelterService.Stub.asInterface(
-                ((Bundle) getActivity().getIntent().getParcelableExtra("extras")).getBinder("profile_service"));
+        mServiceWork = ((SettingsActivity) requireActivity()).getWorkService();
 
         // Set the displayed version
         try {
