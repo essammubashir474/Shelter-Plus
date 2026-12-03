@@ -421,4 +421,22 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
         <item>4 hours</item>
         <item>12 hours</item>
     </string-array>
+
+    <!-- Lock, disguise, uninstall protection -->
+    <string name="category_shelter_itself">Shelter itself</string>
+    <string name="app_lock_title">Unlock Shelter</string>
+    <string name="app_lock_launch_title">Unlock to open work apps</string>
+    <string name="app_lock_subtitle">Use your fingerprint, face or screen lock</string>
+    <string name="app_lock_shelter">Lock Shelter</string>
+    <string name="app_lock_shelter_desc">Ask for your fingerprint, face or screen lock before Shelter opens.</string>
+    <string name="app_lock_launch">Lock work apps opened through Shelter</string>
+    <string name="app_lock_launch_desc">Ask before a shortcut, tile or another app unfreezes or opens a work app. Together with Auto Freeze this works as an app lock: a frozen app cannot be opened any other way.</string>
+    <string name="app_lock_unavailable">Set a screen lock on the phone first. Shelter uses the phone\'s own check.</string>
+    <string name="disguise">Disguise Shelter on the home screen</string>
+    <string name="disguise_desc">Shows Shelter as \"Calculator\" with a calculator icon in the launcher. The system\'s app list still shows its real name, and the shortcuts on the icon are hidden while disguised.</string>
+    <string name="disguise_changed">Done. Shelter closes now: open it again from its new icon. The launcher may need a few seconds to show the change, and an icon on your home screen may have to be placed again.</string>
+    <string name="disguise_label">Calculator</string>
+    <string name="uninstall_guard">Protect Shelter from being uninstalled</string>
+    <string name="uninstall_guard_desc">Uninstalling Shelter from your personal profile by accident leaves the work profile without its manager. While this is on, Android refuses to uninstall Shelter. Shelter gets no extra rights from it.</string>
+    <string name="uninstall_guard_explanation">This asks for no rights. It only makes Android refuse to uninstall Shelter until you switch the protection off in Shelter\'s settings.</string>
 </resources>

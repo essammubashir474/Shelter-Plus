@@ -163,6 +163,10 @@ public class Utility {
         context.getPackageManager().setComponentEnabledSetting(
                 new ComponentName(context.getApplicationContext(), MainActivity.class),
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED, 0);
+        // ...and keep its disguised launcher entry (disabled by default) hidden as well
+        context.getPackageManager().setComponentEnabledSetting(
+                new ComponentName(context.getApplicationContext(), DISGUISED_LAUNCHER),
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
 
         // Without these the app list of the profile comes back empty on some vendor ROMs,
         // and the notification that keeps the service alive is not shown
@@ -381,6 +385,25 @@ public class Utility {
             DebugLog.e("Could not run " + method + " in the work profile", e);
             return false;
         }
+    }
+
+    public static final String DISGUISED_LAUNCHER = "net.typeblog.shelter.ui.DisguisedLauncher";
+
+    public static boolean isDisguised(Context context) {
+        return context.getPackageManager().getComponentEnabledSetting(
+                new ComponentName(context, DISGUISED_LAUNCHER)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
+    }
+
+    // Swap the launcher entry between "Shelter" and the disguise. Main profile only.
+    // The app is not killed; launchers pick the change up within a few seconds.
+    public static void setDisguised(Context context, boolean disguised) {
+        PackageManager pm = context.getPackageManager();
+        pm.setComponentEnabledSetting(new ComponentName(context, DISGUISED_LAUNCHER),
+                disguised ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                        : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+        pm.setComponentEnabledSetting(new ComponentName(context, MainActivity.class),
+                disguised ? PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                        : PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP);
     }
 
     // Whether the package offers a keyboard (input method)

@@ -296,6 +296,109 @@ public class WorkSettingsFragments {
                     this::renameProfile);
             addAction(profile, R.string.security_delete_profile, R.string.security_delete_profile_desc,
                     this::deleteProfile);
+
+            // ---- Shelter itself (main profile) ----
+            PreferenceCategory self = addCategory(screen, R.string.category_shelter_itself);
+            addLockSwitch(self, net.typeblog.shelter.util.AppLock.PREF_LOCK_SHELTER,
+                    R.string.app_lock_shelter, R.string.app_lock_shelter_desc);
+            addLockSwitch(self, net.typeblog.shelter.util.AppLock.PREF_LOCK_LAUNCH,
+                    R.string.app_lock_launch, R.string.app_lock_launch_desc);
+
+            CheckBoxPreference disguise = new CheckBoxPreference(requireContext());
+            disguise.setPersistent(false);
+            disguise.setTitle(R.string.disguise);
+            disguise.setSummary(R.string.disguise_desc);
+            disguise.setIconSpaceReserved(false);
+            disguise.setChecked(Utility.isDisguised(requireContext()));
+            disguise.setOnPreferenceChangeListener((p, value) -> {
+                try {
+                    Utility.setDisguised(requireContext(), (boolean) value);
+                    toast(getString(R.string.disguise_changed));
+                    return true;
+                } catch (RuntimeException e) {
+                    DebugLog.e("Could not change the launcher entry", e);
+                    return false;
+                }
+            });
+            self.addPreference(disguise);
+
+            mGuardPref = new CheckBoxPreference(requireContext());
+            mGuardPref.setPersistent(false);
+            mGuardPref.setTitle(R.string.uninstall_guard);
+            mGuardPref.setSummary(R.string.uninstall_guard_desc);
+            mGuardPref.setIconSpaceReserved(false);
+            mGuardPref.setChecked(isGuardActive());
+            mGuardPref.setOnPreferenceChangeListener((p, value) -> {
+                android.content.ComponentName guard = guardComponent();
+                if ((boolean) value) {
+                    // Android asks the user itself; the switch follows what they decide (onResume)
+                    Intent intent = new Intent(android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
+                    intent.putExtra(android.app.admin.DevicePolicyManager.EXTRA_DEVICE_ADMIN, guard);
+                    intent.putExtra(android.app.admin.DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                            getString(R.string.uninstall_guard_explanation));
+                    try {
+                        startActivity(intent);
+                    } catch (RuntimeException e) {
+                        toast(getString(R.string.settings_screen_unavailable));
+                    }
+                    return false;
+                } else {
+                    requireContext().getSystemService(android.app.admin.DevicePolicyManager.class)
+                            .removeActiveAdmin(guard);
+                    return true;
+                }
+            });
+            self.addPreference(mGuardPref);
+        }
+
+        private CheckBoxPreference mGuardPref = null;
+
+        private android.content.ComponentName guardComponent() {
+            return new android.content.ComponentName(requireContext(),
+                    net.typeblog.shelter.receivers.UninstallGuardReceiver.class);
+        }
+
+        private boolean isGuardActive() {
+            return requireContext().getSystemService(android.app.admin.DevicePolicyManager.class)
+                    .isAdminActive(guardComponent());
+        }
+
+        @Override
+        public void onResume() {
+            super.onResume();
+            if (mGuardPref != null) mGuardPref.setChecked(isGuardActive());
+        }
+
+        // A switch that is only changed after the phone's own check has passed, so that someone
+        // holding the unlocked phone cannot simply switch the lock off
+        private void addLockSwitch(PreferenceCategory category, final String pref, int title, int summary) {
+            final CheckBoxPreference lock = new CheckBoxPreference(requireContext());
+            lock.setPersistent(false);
+            lock.setTitle(title);
+            lock.setSummary(summary);
+            lock.setIconSpaceReserved(false);
+            lock.setChecked(net.typeblog.shelter.util.LocalStorageManager.getInstance().getBoolean(pref, false));
+            lock.setOnPreferenceChangeListener((p, value) -> {
+                final boolean enabled = (boolean) value;
+                if (!net.typeblog.shelter.util.AppLock.isAvailable(requireContext())) {
+                    if (!enabled) {
+                        // The phone has no screen lock (any more), so there is nothing to check
+                        // against; the lock is not in effect and can simply be switched off
+                        net.typeblog.shelter.util.LocalStorageManager.getInstance().setBoolean(pref, false);
+                        return true;
+                    }
+                    toast(getString(R.string.app_lock_unavailable));
+                    return false;
+                }
+                net.typeblog.shelter.util.AppLock.authenticate(requireActivity(),
+                        getString(R.string.app_lock_title), () -> {
+                            net.typeblog.shelter.util.LocalStorageManager.getInstance().setBoolean(pref, enabled);
+                            lock.setChecked(enabled);
+                        }, () -> {
+                        });
+                return false;
+            });
+            category.addPreference(lock);
         }
 
         private void updateWipeSummary() {

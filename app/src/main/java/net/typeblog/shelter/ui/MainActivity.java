@@ -149,8 +149,23 @@ public class MainActivity extends AppCompatActivity {
         outState.clear();
     }
 
+    // Set once the user has passed the lock (if one is set) for this instance
+    private boolean mUnlocked = false;
+
     private void init() {
         if (isFinishing() || isDestroyed()) return;
+        if (!mUnlocked && net.typeblog.shelter.util.AppLock.isShelterLocked()
+                && mStorage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)
+                && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()) {
+            // Nothing is loaded or shown before the phone's own check has passed
+            getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+            net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_title), () -> {
+                mUnlocked = true;
+                init();
+            }, this::finish);
+            return;
+        }
+        mUnlocked = true;
         if (mStorage.getBoolean(LocalStorageManager.PREF_IS_SETTING_UP) && !Utility.isWorkProfileAvailable(this)) {
             // System has already finished provisioning, but Shelter still
             // needs to be brought up inside the work profile
@@ -428,7 +443,7 @@ public class MainActivity extends AppCompatActivity {
         DebugLog.d("MainActivity: restarting the process");
         doOnDestroy();
         mRestarting = true;
-        startActivity(Intent.makeRestartActivityTask(new ComponentName(this, MainActivity.class)));
+        startActivity(Intent.makeRestartActivityTask(new ComponentName(this, MainScreenActivity.class)));
         Runtime.getRuntime().exit(0);
     }
 
@@ -503,7 +518,7 @@ public class MainActivity extends AppCompatActivity {
             // Note: simply starting our own (singleTask) intent again while finishing does not
             // create a new instance; the task has to be rebuilt explicitly, otherwise the app
             // just disappears.
-            Intent intent = new Intent(this, MainActivity.class);
+            Intent intent = new Intent(this, MainScreenActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK
                     | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             finish();

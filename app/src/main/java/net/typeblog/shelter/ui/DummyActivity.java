@@ -145,6 +145,7 @@ public class DummyActivity extends Activity {
     }
 
     private boolean mIsProfileOwner = false;
+    private boolean mLaunchUnlocked = false;
     private boolean mAuthenticated = false;
     private DevicePolicyManager mPolicyManager = null;
     private InstallationProgressListener mProgressListener = null;
@@ -623,6 +624,16 @@ public class DummyActivity extends Activity {
         // For now we only support apps in Work profile,
         // so we just check if we are profile owner here
         if (!mIsProfileOwner) {
+            if (!mLaunchUnlocked && net.typeblog.shelter.util.AppLock.isLaunchLocked()
+                    && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()) {
+                // The user wants the phone's own check before a work app is opened
+                net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_launch_title), () -> {
+                    mLaunchUnlocked = true;
+                    actionUnfreezeAndLaunch();
+                }, this::finish);
+                return;
+            }
+
             // Forward it to work profile
             Intent intent = new Intent(UNFREEZE_AND_LAUNCH);
             Utility.transferIntentToProfile(this, intent);

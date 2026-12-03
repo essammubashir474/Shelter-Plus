@@ -53,12 +53,26 @@ public class ActionActivity extends Activity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        String action = getIntent().getAction();
+        boolean unfreezes = UNFREEZE_ALL.equals(action) || UNFREEZE_APP.equals(action)
+                || UNFREEZE_GROUP.equals(action);
+        if (unfreezes && !Utility.isProfileOwner(this)
+                && net.typeblog.shelter.util.AppLock.isLaunchLocked()
+                && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()) {
+            // Waking work apps is behind the same check as opening them
+            net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_launch_title),
+                    this::handleAndFinish, this::finish);
+            return;
+        }
+        handleAndFinish();
+    }
+
+    private void handleAndFinish() {
         try {
             handle(getIntent());
         } catch (RuntimeException e) {
             DebugLog.e("ActionActivity: failed to handle " + getIntent().getAction(), e);
         } finally {
-            // Theme.NoDisplay requires this before onResume()
             finish();
         }
     }
