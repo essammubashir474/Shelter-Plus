@@ -56,8 +56,13 @@
             android:title="@string/settings_version" />
 
         <androidx.preference.Preference
+            android:key="settings_fork"
+            android:title="@string/settings_fork"
+            android:summary="@string/settings_fork_url" />
+
+        <androidx.preference.Preference
             android:key="settings_source_code"
-            android:title="@string/settings_source_code"
+            android:title="@string/settings_original_project"
             android:summary="@string/settings_source_code_url" />
 
         <androidx.preference.Preference

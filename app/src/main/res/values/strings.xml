@@ -82,11 +82,14 @@
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
     <string name="settings_source_code">Source Code</string>
+    <string name="settings_fork">Honor / MagicOS fix by Essam</string>
+    <string name="settings_fork_url" translatable="false">https://github.com/essammubashir474/Shelter-Honor-Fix</string>
+    <string name="settings_original_project">Original Shelter by Peter Cai (PeterCxy)</string>
     <string name="settings_source_code_url" translatable="false">https://gitea.angry.im/PeterCxy/Shelter</string>
     <string name="settings_translate">Translate</string>
     <string name="settings_translate_url" translatable="false">https://weblate.typeblog.net/projects/shelter/shelter/</string>
     <string name="settings_bug_report">Bug Report / Issue Tracker</string>
-    <string name="settings_bug_report_url" translatable="false">https://lists.sr.ht/~petercxy/shelter</string>
+    <string name="settings_bug_report_url" translatable="false">https://github.com/essammubashir474/Shelter-Honor-Fix/issues</string>
     <string name="settings_patreon" translatable="false">Patreon</string>
     <string name="settings_patreon_url" translatable="false">https://www.patreon.com/PeterCxy</string>
 

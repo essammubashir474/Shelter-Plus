@@ -1,3 +1,8 @@
+1.9.1-honor2 (fork)
+===
+
+- The About section of the settings now credits the fork ("Honor / MagicOS fix by Essam", linking to its repository) next to the original project, and bug reports point to the fork's issue tracker instead of the upstream mailing list.
+
 1.9.1-honor1 (fork)
 ===
 
