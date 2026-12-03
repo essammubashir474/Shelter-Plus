@@ -38,6 +38,10 @@ Screenshots
 | --- | --- |
 | ![Clone menu](docs/screenshots/clone-menu.jpg) | ![Work profile app list](docs/screenshots/work-profile-list.jpg) |
 
+| Settings → About |
+| --- |
+| ![About section crediting the fork and the original project](docs/screenshots/about-credits.jpg) |
+
 Download and install
 ===
 
