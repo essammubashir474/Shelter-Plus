@@ -24,6 +24,8 @@
     <uses-permission android:name="android.permission.NFC" />
     <!-- Screenshot sync: read the screenshots of the work profile, and come back after a reboot -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Screen recordings and videos of the folders chosen for syncing -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- The optional lock on Shelter and on opening work apps uses the phone's own check -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
@@ -194,6 +196,98 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <!-- Receives files, text and links sent from the other profile -->
+        <activity android:name=".ui.TransferReceiverActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="net.typeblog.shelter.action.RECEIVE_TRANSFER_IN_WORK" />
+                <action android:name="net.typeblog.shelter.action.RECEIVE_TRANSFER_IN_PERSONAL" />
+                <action android:name="net.typeblog.shelter.action.OPEN_LINK_IN_WORK" />
+                <action android:name="net.typeblog.shelter.action.OPEN_LINK_IN_PERSONAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Send to work / personal profile" in share menus. One alias per direction, because -->
+        <!-- the label differs; each profile only has its own direction enabled. -->
+        <activity android:name=".ui.SendToProfileActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
+            android:exported="false" />
+        <activity-alias android:name=".ui.SendToWork"
+            android:targetActivity=".ui.SendToProfileActivity"
+            android:label="@string/send_to_work"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".ui.SendToPersonal"
+            android:targetActivity=".ui.SendToProfileActivity"
+            android:label="@string/send_to_personal"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- "Open in work / personal profile" for web links; off until switched on in settings -->
+        <activity android:name=".ui.OpenInProfileActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
+            android:exported="false" />
+        <activity-alias android:name=".ui.OpenInWork"
+            android:targetActivity=".ui.OpenInProfileActivity"
+            android:label="@string/open_in_work"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".ui.OpenInPersonal"
+            android:targetActivity=".ui.OpenInProfileActivity"
+            android:label="@string/open_in_personal"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
 
         <!-- Receives a screenshot taken inside the work profile (see ScreenshotSyncService) -->
         <!-- It never shows anything: it stores the picture and finishes right away -->

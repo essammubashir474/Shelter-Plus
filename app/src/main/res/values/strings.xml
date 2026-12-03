@@ -439,4 +439,52 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="uninstall_guard">Protect Shelter from being uninstalled</string>
     <string name="uninstall_guard_desc">Uninstalling Shelter from your personal profile by accident leaves the work profile without its manager. While this is on, Android refuses to uninstall Shelter. Shelter gets no extra rights from it.</string>
     <string name="uninstall_guard_explanation">This asks for no rights. It only makes Android refuse to uninstall Shelter until you switch the protection off in Shelter\'s settings.</string>
+
+    <!-- Sending things to the other profile -->
+    <string name="send_to_work">Send to work profile</string>
+    <string name="send_to_personal">Send to personal profile</string>
+    <string name="open_in_work">Open in work profile</string>
+    <string name="open_in_personal">Open in personal profile</string>
+    <string name="category_transfer">Shelter in share menus</string>
+    <string name="transfer_share_entry">\"Send to work / personal profile\"</string>
+    <string name="transfer_share_entry_desc">Adds Shelter to the share menu of every app. Files are saved into the Shelter folder of the other profile (Pictures, Movies, Music or Download), text goes to its clipboard.</string>
+    <string name="transfer_link_entry">\"Open in work / personal profile\"</string>
+    <string name="transfer_link_entry_desc">Adds Shelter to the share menu and to \"Open with\" lists for web links, to open a link in a browser of the other profile. When you simply tap a link, Android goes straight to your default browser; use Share or \"Open with\" to get this entry.</string>
+    <string name="transfer_nothing">There is nothing in this share that Shelter can send.</string>
+    <string name="transfer_what_text">the text</string>
+    <plurals name="transfer_what_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <string name="transfer_confirm_files">Copy %1$s into the \"%2$s\" folder of the other profile?</string>
+    <string name="transfer_confirm_text">Put %1$s on the clipboard of the other profile?</string>
+    <string name="transfer_delete_originals">Delete the originals afterwards (move)</string>
+    <string name="transfer_send">Send</string>
+    <string name="transfer_sending">Sending…</string>
+    <string name="transfer_receiving">Receiving…</string>
+    <string name="transfer_text_received">Copied to the clipboard of this profile</string>
+    <string name="transfer_needs_android_10">Receiving files needs Android 10 or later.</string>
+    <plurals name="transfer_received">
+        <item quantity="one">%1$d file saved in the \"%2$s\" folder</item>
+        <item quantity="other">%1$d files saved in the \"%2$s\" folder</item>
+    </plurals>
+    <string name="transfer_received_partly">%1$d of %2$d files saved. The others could not be read.</string>
+    <plurals name="transfer_delete_failed">
+        <item quantity="one">%d original could not be deleted: the app it came from does not allow it.</item>
+        <item quantity="other">%d originals could not be deleted: the app they came from does not allow it.</item>
+    </plurals>
+    <string name="open_link_none">There is no web link in this to open.</string>
+    <string name="open_link_no_browser">There is no browser in this profile to open the link with.</string>
+
+    <!-- Sync options -->
+    <string name="category_sync">Synced from the work profile</string>
+    <string name="sync_recordings">Sync screen recordings too</string>
+    <string name="sync_recordings_desc">Screen recordings made inside work apps are copied to the same folder of your personal profile, like screenshots. Needs \"Sync Work Screenshots\" to be on.</string>
+    <string name="sync_folders">More folders to sync</string>
+    <string name="sync_folders_desc">New photos and videos in the folders you pick are copied to the same folder of your personal profile.</string>
+    <string name="sync_folders_none">There are no folders with photos or videos in the work profile yet.</string>
+    <string name="sync_delete">Keep only one copy</string>
+    <string name="sync_delete_desc">Remove the copy in the work profile once it has arrived in your personal profile.</string>
+    <string name="sync_delete_needs_access">Android only lets Shelter remove pictures made by other apps if Shelter has access to all files inside the work profile. Until you allow that, both copies are kept.</string>
+    <string name="sync_delete_open_settings">Open the setting</string>
 </resources>

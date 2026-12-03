@@ -40,6 +40,23 @@ public class ScreenshotSinkService extends Service {
                         DebugLog.e("Screenshot sync: could not store the picture", e);
                     }
                 }
+
+                @Override
+                public boolean store(IUriOpener opener, String name, String mime, String relativePath,
+                                     boolean toClipboard) {
+                    if (!SettingsManager.getInstance().getScreenshotSyncEnabled()) return false;
+                    try {
+                        if (toClipboard) {
+                            ScreenshotSaver.save(appContext, opener, name, mime);
+                        } else {
+                            ScreenshotSaver.saveFile(appContext, opener, name, mime, relativePath);
+                        }
+                        return true;
+                    } catch (Exception e) {
+                        DebugLog.e("Sync: could not store " + name, e);
+                        return false;
+                    }
+                }
             };
         }
         return sSink;

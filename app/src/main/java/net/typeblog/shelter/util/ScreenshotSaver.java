@@ -93,6 +93,53 @@ public class ScreenshotSaver {
         DebugLog.d("Screenshot sync: stored " + name + " in the gallery and on the clipboard");
     }
 
+    // Stores a picture or video from the work profile in the same folder of this profile.
+    // No clipboard, no message.
+    public static synchronized void saveFile(Context context, IUriOpener opener, String name, String mime,
+                                             String relativePath) throws Exception {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) throw new IllegalStateException("Needs Android 10");
+        name = sanitize(name);
+        boolean video = mime != null && mime.startsWith("video/");
+        if (mime == null || !(video || mime.startsWith("image/"))) mime = "image/jpeg";
+
+        // The folder comes from the other profile; only accept the places such media may go
+        String path = relativePath == null ? "" : relativePath.replace('\\', '/');
+        while (path.startsWith("/")) path = path.substring(1);
+        boolean allowed = !path.contains("..") && (path.startsWith("DCIM/") || path.startsWith("Pictures/")
+                || (video && path.startsWith("Movies/")));
+        if (!allowed) path = (video ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES) + "/Shelter/";
+
+        ContentResolver resolver = context.getContentResolver();
+        ContentValues values = new ContentValues();
+        values.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+        values.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+        values.put(MediaStore.MediaColumns.RELATIVE_PATH, path);
+        values.put(MediaStore.MediaColumns.IS_PENDING, 1);
+        Uri target = resolver.insert(video ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+                : MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+        if (target == null) throw new IllegalStateException("MediaStore refused the file");
+
+        boolean copied = false;
+        try (ParcelFileDescriptor pfd = opener.openFile("r")) {
+            if (pfd == null) throw new IllegalStateException("The work profile could not open the file");
+            try (InputStream in = new FileInputStream(pfd.getFileDescriptor());
+                 OutputStream out = resolver.openOutputStream(target)) {
+                if (out == null) throw new IllegalStateException("Cannot write the file");
+                byte[] buffer = new byte[65536];
+                int n;
+                while ((n = in.read(buffer)) > -1) out.write(buffer, 0, n);
+            }
+            copied = true;
+        } finally {
+            if (!copied) resolver.delete(target, null, null);
+        }
+
+        ContentValues done = new ContentValues();
+        done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+        resolver.update(target, done, null, null);
+        DebugLog.d("Sync: stored " + name + " in " + path);
+    }
+
     // The name comes from the other profile; keep it a plain file name
     private static String sanitize(String name) {
         if (name == null || name.isEmpty()) name = "Screenshot_" + System.currentTimeMillis() + ".jpg";

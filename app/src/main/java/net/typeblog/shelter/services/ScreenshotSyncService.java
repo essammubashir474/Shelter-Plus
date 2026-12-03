@@ -50,6 +50,12 @@ public class ScreenshotSyncService extends Service {
 
     private static volatile boolean sRunning = false;
 
+    // Options (stored inside the work profile)
+    public static final String PREF_RECORDINGS = "sync_recordings";          // screen recordings too
+    public static final String PREF_DELETE_ORIGINAL = "sync_delete_original"; // keep only one copy
+    public static final String PREF_FOLDERS = "sync_folders";                // more folders (photos, videos)
+    private static final String PREF_LAST_VIDEO_ID = "screenshot_sync_last_video_id";
+
     // The direct line to the main profile, if it has given us one (see ScreenshotSinkService).
     // Passing pictures through it shows nothing on screen. It dies with the main profile's
     // process; the activity route is the fallback and also how a new line gets established.
@@ -105,6 +111,9 @@ public class ScreenshotSyncService extends Service {
     private Handler mHandler = null;
     private ContentObserver mObserver = null;
     private int mPendingRetries = 0;
+    private static final int MAX_FAILURES_PER_FILE = 3;
+    private long mFailedId = -1;
+    private int mFailedCount = 0;
     // The other profile opens the pictures through these; keep them referenced while in use
     private final List<IBinder> mOpeners = new ArrayList<>();
 
@@ -149,6 +158,12 @@ public class ScreenshotSyncService extends Service {
         };
         getContentResolver().registerContentObserver(
                 MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, mObserver);
+        getContentResolver().registerContentObserver(
+                MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, mObserver);
+        // Videos are only ever synced from the moment on at which we first looked at them
+        if (storage.getLong(PREF_LAST_VIDEO_ID, -1) == -1) {
+            storage.setLong(PREF_LAST_VIDEO_ID, queryNewestId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI));
+        }
         DebugLog.d("Screenshot sync started, last id="
                 + storage.getLong(LocalStorageManager.PREF_SCREENSHOT_SYNC_LAST_ID, -1));
 
@@ -185,8 +200,12 @@ public class ScreenshotSyncService extends Service {
     }
 
     private long queryNewestId() {
+        return queryNewestId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+    }
+
+    private long queryNewestId(Uri collection) {
         try (Cursor cursor = getContentResolver().query(
-                MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                collection,
                 new String[]{MediaStore.MediaColumns._ID},
                 null, null, MediaStore.MediaColumns._ID + " DESC")) {
             if (cursor != null && cursor.moveToFirst()) return cursor.getLong(0);
@@ -196,12 +215,29 @@ public class ScreenshotSyncService extends Service {
         return 0;
     }
 
-    // Look for pictures newer than the last one we handled
     private void scan() {
+        boolean pending = scan(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                LocalStorageManager.PREF_SCREENSHOT_SYNC_LAST_ID, false);
         LocalStorageManager storage = LocalStorageManager.getInstance();
-        long lastId = storage.getLong(LocalStorageManager.PREF_SCREENSHOT_SYNC_LAST_ID, 0);
+        if (storage.getBoolean(PREF_RECORDINGS, false) || storage.getStringList(PREF_FOLDERS).length > 0) {
+            pending |= scan(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, PREF_LAST_VIDEO_ID, true);
+        }
+        if (pending && mPendingRetries < MAX_PENDING_RETRIES) {
+            mPendingRetries++;
+            mHandler.removeCallbacks(mScan);
+            mHandler.postDelayed(mScan, PENDING_RETRY_DELAY);
+        }
+    }
+
+    // Look for pictures (or videos) newer than the last one we handled.
+    // Returns true if one of them is still being written and has to be looked at again.
+    private boolean scan(Uri collection, String lastIdPref, boolean video) {
+        LocalStorageManager storage = LocalStorageManager.getInstance();
+        long lastId = storage.getLong(lastIdPref, 0);
         int sent = 0;
         boolean sawPending = false;
+        final String[] folders = storage.getStringList(PREF_FOLDERS);
+        final boolean recordings = storage.getBoolean(PREF_RECORDINGS, false);
 
         Bundle queryArgs = new Bundle();
         // Two independent guards against ever sending pictures that existed before the user
@@ -219,7 +255,7 @@ public class ScreenshotSyncService extends Service {
         queryArgs.putInt(MediaStore.QUERY_ARG_MATCH_PENDING, MediaStore.MATCH_INCLUDE);
 
         try (Cursor cursor = getContentResolver().query(
-                MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                collection,
                 new String[]{
                         MediaStore.MediaColumns._ID,
                         MediaStore.MediaColumns.DISPLAY_NAME,
@@ -227,7 +263,7 @@ public class ScreenshotSyncService extends Service {
                         MediaStore.MediaColumns.RELATIVE_PATH,
                         MediaStore.MediaColumns.IS_PENDING},
                 queryArgs, null)) {
-            if (cursor == null) return;
+            if (cursor == null) return false;
             while (cursor.moveToNext()) {
                 long id = cursor.getLong(0);
                 String name = cursor.getString(1);
@@ -241,26 +277,41 @@ public class ScreenshotSyncService extends Service {
                     break;
                 }
 
-                if (isScreenshot(name, path)) {
+                // What Shelter itself put here ("Send to work profile") is never sent back
+                boolean received = isReceivedFolder(path);
+                boolean screenshot = !video && !received && isScreenshot(name, path);
+                boolean wanted = screenshot
+                        || (!received && video && recordings && isScreenRecording(name, path))
+                        || (!received && inFolders(path, folders));
+                if (wanted) {
                     if (sent >= MAX_PER_SCAN) {
                         DebugLog.d("Screenshot sync: too many at once, skipping " + name);
-                    } else if (send(id, name, mime)) {
+                    } else if (send(ContentUris.withAppendedId(collection, id), name, mime, path, screenshot)) {
                         sent++;
+                    } else {
+                        // Not delivered: no line to the main profile right now (one has been
+                        // asked for), or the file was not readable yet. Look at it again a few
+                        // times before giving up on it, so that one bad file cannot block the rest.
+                        if (mFailedId != id) {
+                            mFailedId = id;
+                            mFailedCount = 0;
+                        }
+                        if (++mFailedCount <= MAX_FAILURES_PER_FILE) {
+                            sawPending = true;
+                            break;
+                        }
+                        DebugLog.d("Screenshot sync: giving up on " + name);
                     }
                 }
 
                 lastId = id;
-                storage.setLong(LocalStorageManager.PREF_SCREENSHOT_SYNC_LAST_ID, lastId);
+                storage.setLong(lastIdPref, lastId);
             }
         } catch (RuntimeException e) {
             DebugLog.e("Screenshot sync: scan failed", e);
         }
 
-        if (sawPending && mPendingRetries < MAX_PENDING_RETRIES) {
-            mPendingRetries++;
-            mHandler.removeCallbacks(mScan);
-            mHandler.postDelayed(mScan, PENDING_RETRY_DELAY);
-        }
+        return sawPending;
     }
 
     private static boolean isScreenshot(String name, String relativePath) {
@@ -269,9 +320,46 @@ public class ScreenshotSyncService extends Service {
         return lowerPath.contains("screenshot") || lowerName.startsWith("screenshot");
     }
 
-    // Hand one picture to the main profile
-    private boolean send(long id, String name, String mime) {
-        final Uri uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id);
+    // Phones name these differently: "Movies/screen-2024...", "DCIM/Screen recordings/...",
+    // "Movies/ScreenRecords/...", "Pictures/Screenshots/SVID_..."
+    private static boolean isScreenRecording(String name, String relativePath) {
+        String lowerName = name == null ? "" : name.toLowerCase();
+        String lowerPath = relativePath == null ? "" : relativePath.toLowerCase();
+        return lowerPath.contains("screen") || lowerName.startsWith("screen") || lowerName.contains("screenrecord")
+                || lowerName.startsWith("svid_");
+    }
+
+    private static boolean isReceivedFolder(String relativePath) {
+        return relativePath != null && relativePath.endsWith("/"
+                + net.typeblog.shelter.ui.TransferReceiverActivity.FOLDER + "/");
+    }
+
+    private static boolean inFolders(String relativePath, String[] folders) {
+        if (relativePath == null) return false;
+        for (String folder : folders) {
+            if (!folder.isEmpty() && relativePath.startsWith(folder)) return true;
+        }
+        return false;
+    }
+
+    // "Keep only one copy": Android lets an app delete other apps' pictures without asking only
+    // if it has been given access to all files
+    private void deleteOriginal(Uri uri, String name) {
+        if (!LocalStorageManager.getInstance().getBoolean(PREF_DELETE_ORIGINAL, false)) return;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !android.os.Environment.isExternalStorageManager()) {
+            DebugLog.d("Sync: cannot remove the work copy of " + name + " without access to all files");
+            return;
+        }
+        try {
+            int rows = getContentResolver().delete(uri, null, null);
+            DebugLog.d("Sync: removed the work copy of " + name + " (" + rows + ")");
+        } catch (RuntimeException e) {
+            DebugLog.e("Sync: could not remove the work copy of " + name, e);
+        }
+    }
+
+    // Hand one picture or video to the main profile
+    private boolean send(final Uri uri, String name, String mime, String path, boolean screenshot) {
         // The picture itself does not travel in the call; the other side pulls it through
         // this Binder, the same way APKs are passed across profiles
         IUriOpener.Stub opener = new IUriOpener.Stub() {
@@ -294,9 +382,10 @@ public class ScreenshotSyncService extends Service {
         IScreenshotSink sink = sSink;
         if (sink != null) {
             try {
-                sink.onScreenshot(opener, name, mime);
-                DebugLog.d("Screenshot sync: passed " + name + " through the direct link");
-                return true;
+                boolean stored = sink.store(opener, name, mime, path, screenshot);
+                DebugLog.d("Screenshot sync: passed " + name + " through the direct link (stored: " + stored + ")");
+                if (stored) deleteOriginal(uri, name);
+                return stored;
             } catch (android.os.RemoteException | RuntimeException e) {
                 // The main profile's process is gone; fall back and get a new line
                 DebugLog.d("Screenshot sync: the direct link is dead (" + e + ")");
@@ -304,6 +393,11 @@ public class ScreenshotSyncService extends Service {
             }
         }
 
+        // The other route only carries screenshots; anything else waits for the direct line
+        if (!screenshot) {
+            sendThroughActivity(null, null, null);
+            return false;
+        }
         return sendThroughActivity(opener, name, mime);
     }
 

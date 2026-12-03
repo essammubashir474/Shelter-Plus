@@ -66,6 +66,9 @@ public class ServiceCommands {
     public static final String TIMED_UNFREEZE = "timedUnfreeze";
     public static final String FREEZE_AND_LOCK = "freezeAndLock";
     public static final String SET_SCREENSHOT_SYNC = "setScreenshotSync";
+    public static final String SET_TRANSFER_ENTRIES = "setTransferEntries";
+    public static final String GET_SYNC_OPTIONS = "getSyncOptions";
+    public static final String SET_SYNC_OPTIONS = "setSyncOptions";
 
     // Values of GET_INSTALL_STATES
     public static final int STATE_UNKNOWN = 0;
@@ -511,6 +514,58 @@ public class ServiceCommands {
                     ScreenshotSyncService.stop(context);
                 }
                 DebugLog.d("Screenshot sync is now " + (enabled ? "on" : "off"));
+                return ok();
+            }
+
+            case SET_TRANSFER_ENTRIES: {
+                if (args.containsKey("share"))
+                    LocalStorageManager.getInstance().setBoolean(Utility.PREF_SHARE_ENTRY, args.getBoolean("share"));
+                if (args.containsKey("links"))
+                    LocalStorageManager.getInstance().setBoolean(Utility.PREF_LINK_ENTRY, args.getBoolean("links"));
+                Utility.applyTransferEntries(context);
+                return ok();
+            }
+
+            case GET_SYNC_OPTIONS: {
+                LocalStorageManager storage = LocalStorageManager.getInstance();
+                Bundle result = ok();
+                result.putBoolean("recordings", storage.getBoolean(ScreenshotSyncService.PREF_RECORDINGS, false));
+                result.putBoolean("delete", storage.getBoolean(ScreenshotSyncService.PREF_DELETE_ORIGINAL, false));
+                result.putStringArray("folders", storage.getStringList(ScreenshotSyncService.PREF_FOLDERS));
+                result.putBoolean("allFiles", Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                        && android.os.Environment.isExternalStorageManager());
+                // The folders that currently hold pictures or videos in this profile
+                java.util.TreeSet<String> available = new java.util.TreeSet<>();
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    for (android.net.Uri collection : new android.net.Uri[]{
+                            android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                            android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI}) {
+                        try (android.database.Cursor cursor = context.getContentResolver().query(collection,
+                                new String[]{android.provider.MediaStore.MediaColumns.RELATIVE_PATH},
+                                null, null, null)) {
+                            while (cursor != null && cursor.moveToNext()) {
+                                String path = cursor.getString(0);
+                                if (path != null && !path.isEmpty() && !path.endsWith("/Shelter/")) available.add(path);
+                            }
+                        } catch (RuntimeException e) {
+                            DebugLog.e("Could not list the media folders", e);
+                        }
+                    }
+                }
+                result.putStringArray("available", available.toArray(new String[0]));
+                return result;
+            }
+
+            case SET_SYNC_OPTIONS: {
+                LocalStorageManager storage = LocalStorageManager.getInstance();
+                if (args.containsKey("recordings"))
+                    storage.setBoolean(ScreenshotSyncService.PREF_RECORDINGS, args.getBoolean("recordings"));
+                if (args.containsKey("delete"))
+                    storage.setBoolean(ScreenshotSyncService.PREF_DELETE_ORIGINAL, args.getBoolean("delete"));
+                if (args.containsKey("folders")) {
+                    String[] folders = args.getStringArray("folders");
+                    storage.setStringList(ScreenshotSyncService.PREF_FOLDERS, folders == null ? new String[0] : folders);
+                }
                 return ok();
             }
 

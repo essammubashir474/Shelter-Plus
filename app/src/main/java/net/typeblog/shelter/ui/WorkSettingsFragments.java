@@ -153,6 +153,52 @@ public class WorkSettingsFragments {
 
     // ------------------------------------------------------------------------------------------
     public static class SharingFragment extends Base {
+        private void addSyncSwitch(PreferenceCategory category, final String arg, boolean checked,
+                                   int title, int summary, final boolean needsAllFiles) {
+            CheckBoxPreference pref = new CheckBoxPreference(requireContext());
+            pref.setPersistent(false);
+            pref.setTitle(title);
+            pref.setSummary(summary);
+            pref.setIconSpaceReserved(false);
+            pref.setChecked(checked);
+            pref.setOnPreferenceChangeListener((p, value) -> {
+                Bundle args = new Bundle();
+                args.putBoolean(arg, (boolean) value);
+                if (!succeeded(call(ServiceCommands.SET_SYNC_OPTIONS, args, true))) return false;
+                if ((boolean) value && needsAllFiles) {
+                    // Android only lets an app delete other apps' pictures with this access
+                    new AlertDialog.Builder(requireContext())
+                            .setMessage(R.string.sync_delete_needs_access)
+                            .setPositiveButton(R.string.sync_delete_open_settings,
+                                    (dialog, which) -> openWorkSettings("all_files"))
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                }
+                return true;
+            });
+            category.addPreference(pref);
+        }
+
+        // One switch for both profiles: this side is changed directly, the work side by command
+        private void addEntrySwitch(PreferenceCategory category, final String pref, final String arg,
+                                    boolean defaultValue, int title, int summary) {
+            CheckBoxPreference entry = new CheckBoxPreference(requireContext());
+            entry.setPersistent(false);
+            entry.setTitle(title);
+            entry.setSummary(summary);
+            entry.setIconSpaceReserved(false);
+            entry.setChecked(net.typeblog.shelter.util.LocalStorageManager.getInstance().getBoolean(pref, defaultValue));
+            entry.setOnPreferenceChangeListener((p, value) -> {
+                Bundle args = new Bundle();
+                args.putBoolean(arg, (boolean) value);
+                if (!succeeded(call(ServiceCommands.SET_TRANSFER_ENTRIES, args, true))) return false;
+                net.typeblog.shelter.util.LocalStorageManager.getInstance().setBoolean(pref, (boolean) value);
+                Utility.applyTransferEntries(requireContext());
+                return true;
+            });
+            category.addPreference(entry);
+        }
+
         @Override
         protected int getTitle() {
             return R.string.settings_page_sharing;
@@ -160,6 +206,61 @@ public class WorkSettingsFragments {
 
         @Override
         protected void build(PreferenceScreen screen) {
+            // ---- what the screenshot sync also carries ----
+            Bundle sync = call(ServiceCommands.GET_SYNC_OPTIONS, null, false);
+            if (succeeded(sync)) {
+                PreferenceCategory syncCategory = addCategory(screen, R.string.category_sync);
+                addSyncSwitch(syncCategory, "recordings", sync.getBoolean("recordings"),
+                        R.string.sync_recordings, R.string.sync_recordings_desc, false);
+                final String[] available = sync.getStringArray("available") == null
+                        ? new String[0] : sync.getStringArray("available");
+                final java.util.ArrayList<String> chosen = new java.util.ArrayList<>();
+                if (sync.getStringArray("folders") != null) {
+                    chosen.addAll(java.util.Arrays.asList(sync.getStringArray("folders")));
+                }
+                final Preference[] folders = new Preference[1];
+                folders[0] = addAction(syncCategory, R.string.sync_folders, 0, () -> {
+                    // Offer what exists now, plus anything chosen earlier that is empty at the moment
+                    final java.util.ArrayList<String> items = new java.util.ArrayList<>(java.util.Arrays.asList(available));
+                    for (String folder : chosen) if (!items.contains(folder)) items.add(folder);
+                    if (items.isEmpty()) {
+                        toast(getString(R.string.sync_folders_none));
+                        return;
+                    }
+                    final boolean[] checked = new boolean[items.size()];
+                    for (int i = 0; i < checked.length; i++) checked[i] = chosen.contains(items.get(i));
+                    new AlertDialog.Builder(requireContext())
+                            .setTitle(R.string.sync_folders)
+                            .setMultiChoiceItems(items.toArray(new String[0]), checked,
+                                    (dialog, which, isChecked) -> checked[which] = isChecked)
+                            .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                                java.util.ArrayList<String> selection = new java.util.ArrayList<>();
+                                for (int i = 0; i < checked.length; i++) if (checked[i]) selection.add(items.get(i));
+                                Bundle args = new Bundle();
+                                args.putStringArray("folders", selection.toArray(new String[0]));
+                                if (succeeded(call(ServiceCommands.SET_SYNC_OPTIONS, args, true))) {
+                                    chosen.clear();
+                                    chosen.addAll(selection);
+                                    folders[0].setSummary(chosen.isEmpty() ? getString(R.string.sync_folders_desc)
+                                            : String.join(", ", chosen));
+                                }
+                            })
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                });
+                folders[0].setSummary(chosen.isEmpty() ? getString(R.string.sync_folders_desc)
+                        : String.join(", ", chosen));
+                addSyncSwitch(syncCategory, "delete", sync.getBoolean("delete"),
+                        R.string.sync_delete, R.string.sync_delete_desc, !sync.getBoolean("allFiles"));
+            }
+
+            // ---- Shelter's own entries in share menus ----
+            PreferenceCategory entries = addCategory(screen, R.string.category_transfer);
+            addEntrySwitch(entries, Utility.PREF_SHARE_ENTRY, "share", true,
+                    R.string.transfer_share_entry, R.string.transfer_share_entry_desc);
+            addEntrySwitch(entries, Utility.PREF_LINK_ENTRY, "links", false,
+                    R.string.transfer_link_entry, R.string.transfer_link_entry_desc);
+
             PreferenceCategory clipboard = addCategory(screen, R.string.category_clipboard);
             addPolicy(clipboard, ProfilePolicies.BLOCK_CLIPBOARD_OUT,
                     R.string.policy_block_clipboard_out, R.string.policy_block_clipboard_out_desc);

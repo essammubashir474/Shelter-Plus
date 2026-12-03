@@ -180,6 +180,11 @@ public class Utility {
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                             ? android.Manifest.permission.READ_MEDIA_IMAGES
                             : android.Manifest.permission.READ_EXTERNAL_STORAGE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                // Screen recordings and videos, if the user has the sync carry those as well
+                grantSelfPermission(context, manager, adminComponent,
+                        android.Manifest.permission.READ_MEDIA_VIDEO);
+            }
         }
 
         // Clear everything first to ensure our policies are set properly
@@ -240,6 +245,21 @@ public class Utility {
                 adminComponent,
                 new IntentFilter(DummyActivity.RUN_COMMAND),
                 DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
+
+        // "Send to ..." and "Open in ...": one action per direction (see TransferReceiverActivity)
+        for (String action : new String[]{
+                net.typeblog.shelter.ui.TransferReceiverActivity.ACTION_RECEIVE_IN_WORK,
+                net.typeblog.shelter.ui.TransferReceiverActivity.ACTION_OPEN_LINK_IN_WORK}) {
+            manager.addCrossProfileIntentFilter(adminComponent, new IntentFilter(action),
+                    DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
+        }
+        for (String action : new String[]{
+                net.typeblog.shelter.ui.TransferReceiverActivity.ACTION_RECEIVE_IN_PERSONAL,
+                net.typeblog.shelter.ui.TransferReceiverActivity.ACTION_OPEN_LINK_IN_PERSONAL}) {
+            manager.addCrossProfileIntentFilter(adminComponent, new IntentFilter(action),
+                    DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED);
+        }
+        applyTransferEntries(context);
 
         // Screenshots travel from this profile to the main one
         manager.addCrossProfileIntentFilter(
@@ -385,6 +405,31 @@ public class Utility {
             DebugLog.e("Could not run " + method + " in the work profile", e);
             return false;
         }
+    }
+
+    // The share-menu and link entries: each profile shows the ones pointing at the other profile
+    public static final String PREF_SHARE_ENTRY = "transfer_share_entry";   // default on
+    public static final String PREF_LINK_ENTRY = "transfer_link_entry";     // default off
+    private static final String UI = "net.typeblog.shelter.ui.";
+
+    public static void applyTransferEntries(Context context) {
+        try {
+            boolean work = isProfileOwner(context);
+            boolean share = LocalStorageManager.getInstance().getBoolean(PREF_SHARE_ENTRY, true);
+            boolean links = LocalStorageManager.getInstance().getBoolean(PREF_LINK_ENTRY, false);
+            setComponent(context, UI + "SendToWork", !work && share);
+            setComponent(context, UI + "SendToPersonal", work && share);
+            setComponent(context, UI + "OpenInWork", !work && links);
+            setComponent(context, UI + "OpenInPersonal", work && links);
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not update the share menu entries", e);
+        }
+    }
+
+    private static void setComponent(Context context, String name, boolean enabled) {
+        context.getPackageManager().setComponentEnabledSetting(new ComponentName(context, name),
+                enabled ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                        : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
     }
 
     public static final String DISGUISED_LAUNCHER = "net.typeblog.shelter.ui.DisguisedLauncher";
