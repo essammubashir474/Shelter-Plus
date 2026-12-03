@@ -1,3 +1,18 @@
+1.9.1-honor1 (fork)
+===
+
+Changes of the Honor / MagicOS fork (https://github.com/essammubashir474/Shelter-Honor-Fix), based on upstream master after 1.9.1. Fixes by Essam.
+
+- Fixed the empty work profile list on ROMs that put the list of installed apps behind `com.android.permission.GET_INSTALLED_APPS` (MagicOS, MIUI and others): Shelter grants it to itself inside the profile and requests it in the main profile.
+- New optional setting "Clone Apps Using Shizuku" that clones without the system installer, for ROMs whose installer loops inside the work profile.
+- Fixed setup failing with "work mode disabled" right after the profile is created: requests are verified before they can be delayed, retried when they fail, and the key exchange restarts if the profile never received the key.
+- Fixed blank app lists after the process was killed in the background.
+- Shelter no longer shuts itself down while an installation is in progress, and restarts properly when its services are gone.
+- Stale install sessions are abandoned; install errors are shown; the progress dialog can be cancelled.
+- The app list is transferred between profiles in a compact form to stay below the Binder transaction limit.
+- Added a debug log file for ROMs that silence logcat.
+- Build: workaround for generated AIDL sources failing to compile on Windows; optional release signing through keystore.properties.
+
 1.9.1 (445)
 ===
 

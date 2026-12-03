@@ -51,6 +51,41 @@ import java.util.List;
 import java.util.Optional;
 
 public class Utility {
+    // Not part of AOSP. Vendor ROMs that implement it return an (almost) empty list from
+    // PackageManager.getInstalledApplications() until the user grants this runtime permission.
+    public static final String PERMISSION_GET_INSTALLED_APPS = "com.android.permission.GET_INSTALLED_APPS";
+
+    // Does this system know the given permission at all?
+    public static boolean isPermissionDefined(Context context, String permission) {
+        try {
+            context.getPackageManager().getPermissionInfo(permission, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    // Whether the list of installed apps is hidden from us until the user allows it
+    public static boolean needsInstalledAppsPermission(Context context) {
+        return isPermissionDefined(context, PERMISSION_GET_INSTALLED_APPS)
+                && context.checkSelfPermission(PERMISSION_GET_INSTALLED_APPS) != PackageManager.PERMISSION_GRANTED;
+    }
+
+    // As the owner of the work profile, Shelter may grant runtime permissions to itself there.
+    // The part of Shelter inside the profile mostly runs without any UI, so it has no good
+    // opportunity to ask the user.
+    private static void grantSelfPermission(Context context, DevicePolicyManager manager,
+                                            ComponentName adminComponent, String permission) {
+        try {
+            if (!isPermissionDefined(context, permission)) return;
+            if (context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) return;
+            boolean ok = manager.setPermissionGrantState(adminComponent, context.getPackageName(),
+                    permission, DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED);
+            DebugLog.d("Granting " + permission + " to ourselves inside the profile: " + ok);
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not grant " + permission + " to ourselves", e);
+        }
+    }
     // Determine if the current app is the owner of the current profile
     // TODO: Replace all occurrences of duplicated code to call this function instead
     public static boolean isProfileOwner(Context context) {
@@ -127,6 +162,13 @@ public class Utility {
         context.getPackageManager().setComponentEnabledSetting(
                 new ComponentName(context.getApplicationContext(), MainActivity.class),
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED, 0);
+
+        // Without these the app list of the profile comes back empty on some vendor ROMs,
+        // and the notification that keeps the service alive is not shown
+        grantSelfPermission(context, manager, adminComponent, PERMISSION_GET_INSTALLED_APPS);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            grantSelfPermission(context, manager, adminComponent, android.Manifest.permission.POST_NOTIFICATIONS);
+        }
 
         // Clear everything first to ensure our policies are set properly
         manager.clearCrossProfileIntentFilters(adminComponent);
@@ -243,6 +285,19 @@ public class Utility {
         }
 
         manager.addUserRestriction(adminComponent, UserManager.ALLOW_PARENT_PROFILE_APP_LINKING);
+
+        // A managed profile is created with DISALLOW_DEBUGGING_FEATURES, which locks the shell
+        // (ADB, and therefore Shizuku) out of the profile. Cloning through Shizuku needs the shell
+        // to be able to address this profile, so the restriction follows that setting.
+        try {
+            if (LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_SHIZUKU_CLONE)) {
+                manager.clearUserRestriction(adminComponent, UserManager.DISALLOW_DEBUGGING_FEATURES);
+            } else {
+                manager.addUserRestriction(adminComponent, UserManager.DISALLOW_DEBUGGING_FEATURES);
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not update DISALLOW_DEBUGGING_FEATURES", e);
+        }
     }
 
     // Detect if the device is MIUI

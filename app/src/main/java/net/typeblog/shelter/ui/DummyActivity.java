@@ -2,6 +2,7 @@ package net.typeblog.shelter.ui;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.ActivityOptions;
 import android.app.PendingIntent;
 import android.app.ProgressDialog;
 import android.app.admin.DevicePolicyManager;
@@ -35,6 +36,7 @@ import net.typeblog.shelter.services.IAppInstallCallback;
 import net.typeblog.shelter.services.IFileShuttleService;
 import net.typeblog.shelter.services.IFileShuttleServiceCallback;
 import net.typeblog.shelter.util.AuthenticationUtility;
+import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.FileProviderProxy;
 import net.typeblog.shelter.util.InstallationProgressListener;
 import net.typeblog.shelter.util.LocalStorageManager;
@@ -88,6 +90,11 @@ public class DummyActivity extends Activity {
             UNINSTALL_PACKAGE,
             UNFREEZE_AND_LAUNCH);
 
+    // Returned instead of RESULT_CANCELED when a request had to be rejected because this side has
+    // never received the authentication key. The main profile reacts by sending the key again.
+    // (This happens if the very first request after provisioning got lost.)
+    public static final int RESULT_NO_AUTH_KEY = RESULT_FIRST_USER + 100;
+
     private static final int REQUEST_INSTALL_PACKAGE = 1;
     private static final int REQUEST_PERMISSION_EXTERNAL_STORAGE= 2;
     private static final int REQUEST_PERMISSION_POST_NOTIFICATIONS = 3;
@@ -120,8 +127,22 @@ public class DummyActivity extends Activity {
         return ret;
     }
 
+    // Whether an installation / uninstallation driven by this process is still waiting for its result.
+    // While this is the case the process must stay alive, otherwise the session is left pending
+    // forever and the caller never hears back.
+    private static final long INSTALL_TIMEOUT = 10 * 60 * 1000;
+    private static volatile long sInstallStartedAt = -1;
+
+    public static boolean isInstallInProgress() {
+        long startedAt = sInstallStartedAt;
+        return startedAt != -1 && new Date().getTime() - startedAt < INSTALL_TIMEOUT;
+    }
+
     private boolean mIsProfileOwner = false;
+    private boolean mAuthenticated = false;
     private DevicePolicyManager mPolicyManager = null;
+    private InstallationProgressListener mProgressListener = null;
+    private int mSessionId = -1;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -135,17 +156,32 @@ public class DummyActivity extends Activity {
             Utility.enforceWorkProfilePolicies(this);
             Utility.enforceUserRestrictions(this);
             SettingsManager.getInstance().applyAll();
+        }
 
+        // Verify the request right now, before anything can delay us.
+        // A signature is only accepted for a short time after it was made; checking it after
+        // the user has taken their time with a permission dialog would reject a valid request.
+        // First check if we have a registered request from the same process
+        // if it passes, we don't have to check if it has proper signature any more
+        // Otherwise check the intent signature. We might receive an auth_key from the other side
+        // any time; checking ensures that the first auth_key is properly received.
+        // ONLY the first received one should be stored and trusted.
+        mAuthenticated = checkSameProcessRequest(getIntent()) || AuthenticationUtility.checkIntent(getIntent());
+
+        if (mIsProfileOwner) {
             synchronized (DummyActivity.class) {
-                // Do not show permission dialog during finalization -- it will conflict with the provisioning UI
+                // Only ask while starting the service for the app list UI: it is the last step of
+                // bringing up the UI and the one the notification is for. Asking in the middle of
+                // other requests (or during finalization, where it would conflict with the
+                // provisioning UI) makes them fail in confusing ways.
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !sHasRequestedPermission
-                        && !FINALIZE_PROVISION.equals(getIntent().getAction())) {
+                        && mAuthenticated && START_SERVICE.equals(getIntent().getAction())) {
                     // Avoid requesting permission multiple times in one session
                     // This also prevents multiple instances of DummyActivity from being blocked on each other
                     sHasRequestedPermission = true;
                     // We pretty much only send notifications to keep the process inside work profile alive
                     // as such, only request the notification permission from inside the profile
-                    // This will ideally be shown and done when the user sees the app list UI for the first time
+                    // (normally we have granted it to ourselves as the profile owner already)
                     if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
                             != PackageManager.PERMISSION_GRANTED) {
                         requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_PERMISSION_POST_NOTIFICATIONS);
@@ -161,22 +197,18 @@ public class DummyActivity extends Activity {
 
     private void init() {
         Intent intent = getIntent();
+        DebugLog.d("DummyActivity: action=" + intent.getAction() + ", profile owner=" + mIsProfileOwner);
 
-        // First check if we have a registered request from the same process
-        // if it passes, we don't have to check if it has proper signature any more
-        if (!checkSameProcessRequest(getIntent())) {
-            // Check the intent signature first
-            // Call checkIntent() first, because we might receive an auth_key from the other side any time.
-            // Calling checkIntent() will ensure that the first auth_key is properly received.
-            // ONLY the first received one should be stored and trusted.
-            if (!AuthenticationUtility.checkIntent(intent)) {
-                // If check failed and not in allowed-without-signature list
-                if (!ACTIONS_ALLOWED_WITHOUT_SIGNATURE.contains(intent.getAction())) {
-                    // Unauthenticated! Just exit IMMEDIATELY
-                    finish();
-                    return;
-                }
+        // The request has been verified in onCreate()
+        if (!mAuthenticated && !ACTIONS_ALLOWED_WITHOUT_SIGNATURE.contains(intent.getAction())) {
+            // Unauthenticated! Just exit IMMEDIATELY
+            DebugLog.d("DummyActivity: rejected an intent without a valid signature: " + intent.getAction()
+                    + " (have a key: " + AuthenticationUtility.hasKey() + ")");
+            if (!AuthenticationUtility.hasKey()) {
+                setResult(RESULT_NO_AUTH_KEY);
             }
+            finish();
+            return;
         }
 
         if (START_SERVICE.equals(intent.getAction())) {
@@ -211,17 +243,30 @@ public class DummyActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
 
-        if (intent.getAction().equals(PACKAGEINSTALLER_CALLBACK)) {
-            int status = intent.getExtras().getInt(PackageInstaller.EXTRA_STATUS);
+        if (PACKAGEINSTALLER_CALLBACK.equals(intent.getAction()) && intent.getExtras() != null) {
+            int status = intent.getExtras().getInt(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+            String message = intent.getExtras().getString(PackageInstaller.EXTRA_STATUS_MESSAGE);
+            DebugLog.d("PackageInstaller callback: status=" + status + ", message=" + message);
 
             switch (status) {
                 case PackageInstaller.STATUS_PENDING_USER_ACTION:
-                    startActivity((Intent) intent.getExtras().get(Intent.EXTRA_INTENT));
+                    try {
+                        startActivity((Intent) intent.getExtras().get(Intent.EXTRA_INTENT));
+                    } catch (RuntimeException e) {
+                        DebugLog.e("Could not show the system's confirmation dialog", e);
+                        abandonSession();
+                        appInstallFinished(Activity.RESULT_CANCELED);
+                    }
                     break;
                 case PackageInstaller.STATUS_SUCCESS:
                     appInstallFinished(Activity.RESULT_OK);
                     break;
                 default:
+                    if (status != PackageInstaller.STATUS_FAILURE_ABORTED) {
+                        // Tell the user why, instead of silently returning to the list
+                        Toast.makeText(this, getString(R.string.install_failed,
+                                message != null ? message : String.valueOf(status)), Toast.LENGTH_LONG).show();
+                    }
                     appInstallFinished(Activity.RESULT_CANCELED);
                     break;
             }
@@ -340,8 +385,11 @@ public class DummyActivity extends Activity {
                 // take care of them for versions before Q since we don't actually
                 // install the APKs before Q.
                 actionInstallPackageQ(uri, getIntent().getStringArrayExtra("split_apks"));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            } catch (IOException | RuntimeException e) {
+                DebugLog.e("Could not start the installation", e);
+                abandonSession();
+                Toast.makeText(this, getString(R.string.install_failed, e.toString()), Toast.LENGTH_LONG).show();
+                appInstallFinished(Activity.RESULT_CANCELED);
             }
         } else {
             Intent intent = new Intent(Intent.ACTION_INSTALL_PACKAGE, uri);
@@ -362,31 +410,87 @@ public class DummyActivity extends Activity {
     // Keep this case only for Q for now.
     private void actionInstallPackageQ(Uri uri, String[] split_apks) throws IOException {
         PackageInstaller pi = getPackageManager().getPackageInstaller();
+
+        // Sessions of earlier attempts that never got an answer (e.g. because the process was
+        // killed while the system's confirmation dialog was showing) stay around forever.
+        // Nothing is waiting for them any more, so get rid of them before starting a new one.
+        try {
+            for (PackageInstaller.SessionInfo info : pi.getMySessions()) {
+                DebugLog.d("Abandoning stale install session " + info.getSessionId());
+                pi.abandonSession(info.getSessionId());
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not clean up stale install sessions", e);
+        }
+
         PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(
                 PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+        if (getIntent().hasExtra("package")) {
+            params.setAppPackageName(getIntent().getStringExtra("package"));
+        }
         int sessionId = pi.createSession(params);
+        mSessionId = sessionId;
+        sInstallStartedAt = new Date().getTime();
+        DebugLog.d("Created install session " + sessionId + " for " + getIntent().getStringExtra("package"));
 
         // Show the progress dialog first
-        pi.registerSessionCallback(new InstallationProgressListener(this, pi, sessionId));
+        mProgressListener = new InstallationProgressListener(this, pi, sessionId);
+        mProgressListener.setOnCancelListener(() -> {
+            DebugLog.d("Installation cancelled from the progress dialog");
+            abandonSession();
+            appInstallFinished(Activity.RESULT_CANCELED);
+        });
+        pi.registerSessionCallback(mProgressListener);
 
         PackageInstaller.Session session = pi.openSession(sessionId);
-        doInstallPackageQ(uri, split_apks, session, () -> {
+        doInstallPackageQ(uri, split_apks, session, (error) -> {
+            if (isFinishing() || isDestroyed() || mSessionId != sessionId) {
+                // Cancelled in the meantime
+                session.close();
+                return;
+            }
+
+            if (error != null) {
+                // Committing a session with missing or truncated APKs can only fail in confusing ways
+                DebugLog.e("Could not copy the APKs into the install session", error);
+                session.close();
+                abandonSession();
+                Toast.makeText(this, getString(R.string.install_failed, error.toString()), Toast.LENGTH_LONG).show();
+                appInstallFinished(Activity.RESULT_CANCELED);
+                return;
+            }
+
             // We have finished piping the streams, show the progress as 10%
             session.setStagingProgress(0.1f);
 
             // Commit the session
             Intent intent = new Intent(this, DummyActivity.class);
             intent.setAction(PACKAGEINSTALLER_CALLBACK);
-            PendingIntent pendingIntent = PendingIntent.getActivity(this, 0,
-                    intent, PendingIntent.FLAG_MUTABLE);
+            Bundle options = null;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                // The result is delivered by the system by starting this activity again. Since
+                // Android 15 a PendingIntent only starts activities if its creator says so explicitly.
+                options = ActivityOptions.makeBasic()
+                        .setPendingIntentCreatorBackgroundActivityStartMode(
+                                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+                        .toBundle();
+            }
+            PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent,
+                    PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT, options);
             session.commit(pendingIntent.getIntentSender());
+            DebugLog.d("Committed install session " + sessionId);
         });
+    }
+
+    private interface CopyCallback {
+        // error is null when every APK has been written to the session
+        void onFinished(IOException error);
     }
 
     // The background part of the installation process on Q (reading APKs etc)
     // that must be executed on another thread
     // Put them in background to avoid stalling the UI thread
-    private void doInstallPackageQ(Uri baseUri, String[] split_apks, PackageInstaller.Session session, Runnable callback) {
+    private void doInstallPackageQ(Uri baseUri, String[] split_apks, PackageInstaller.Session session, CopyCallback callback) {
         ArrayList<Uri> uris = new ArrayList<>();
         uris.add(baseUri);
         if (split_apks != null && split_apks.length > 0) {
@@ -396,19 +500,37 @@ public class DummyActivity extends Activity {
         }
 
         new Thread(() -> {
+            IOException error = null;
             for (Uri uri : uris) {
-                try (InputStream is = getContentResolver().openInputStream(uri);
-                     OutputStream os = session.openWrite(UUID.randomUUID().toString(), 0, is.available())
-                ) {
-                    Utility.pipe(is, os);
-                    session.fsync(os);
+                try (InputStream is = getContentResolver().openInputStream(uri)) {
+                    if (is == null) throw new IOException("Cannot open " + uri);
+                    // The length is unknown for streams forwarded from the other profile
+                    try (OutputStream os = session.openWrite(UUID.randomUUID().toString(), 0, -1)) {
+                        Utility.pipe(is, os);
+                        session.fsync(os);
+                    }
                 } catch (IOException e) {
-
+                    error = e;
+                    break;
+                } catch (RuntimeException e) {
+                    error = new IOException(e);
+                    break;
                 }
             }
 
-            runOnUiThread(callback);
+            final IOException result = error;
+            runOnUiThread(() -> callback.onFinished(result));
         }).start();
+    }
+
+    private void abandonSession() {
+        if (mSessionId == -1) return;
+        try {
+            getPackageManager().getPackageInstaller().abandonSession(mSessionId);
+        } catch (RuntimeException e) {
+            // Already gone
+        }
+        mSessionId = -1;
     }
 
     private void actionUninstallPackage() {
@@ -433,31 +555,56 @@ public class DummyActivity extends Activity {
         PackageInstaller pi = getPackageManager().getPackageInstaller();
         Intent intent = new Intent(this, DummyActivity.class);
         intent.setAction(PACKAGEINSTALLER_CALLBACK);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0,
-                intent, PendingIntent.FLAG_MUTABLE);
+        Bundle options = null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            options = ActivityOptions.makeBasic()
+                    .setPendingIntentCreatorBackgroundActivityStartMode(
+                            ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+                    .toBundle();
+        }
+        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent,
+                PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT, options);
+        sInstallStartedAt = new Date().getTime();
         pi.uninstall(getIntent().getStringExtra("package"), pendingIntent.getIntentSender());
     }
 
     private void appInstallFinished(int resultCode) {
+        DebugLog.d("Install / uninstall finished with result " + resultCode);
+        sInstallStartedAt = -1;
+        mSessionId = -1;
+        if (mProgressListener != null) {
+            mProgressListener.dismiss();
+            mProgressListener = null;
+        }
+
         // Clear the fd anyway since we have finished installation.
         // Because we might have been installing an APK opened from
         // the other profile. We don't know, but just clean it.
         FileProviderProxy.clearForwardProxy();
 
-        if (!getIntent().hasExtra("callback")) return;
-
         // Send the result code back to the caller
         Bundle callbackExtra = getIntent().getBundleExtra("callback");
-        IAppInstallCallback callback = IAppInstallCallback.Stub
-                .asInterface(callbackExtra.getBinder("callback"));
+        if (callbackExtra != null) {
+            IAppInstallCallback callback = IAppInstallCallback.Stub
+                    .asInterface(callbackExtra.getBinder("callback"));
 
-        try {
-            callback.callback(resultCode);
-        } catch (RemoteException e) {
-            // do nothing
+            try {
+                if (callback != null) callback.callback(resultCode);
+            } catch (RemoteException | RuntimeException e) {
+                // The caller is gone; nothing to report to
+            }
         }
 
         finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mProgressListener != null) {
+            mProgressListener.dismiss();
+            mProgressListener = null;
+        }
     }
 
     private void actionUnfreezeAndLaunch() {

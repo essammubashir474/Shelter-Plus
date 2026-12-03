@@ -71,6 +71,11 @@ public class AuthenticationUtility {
         }
     }
 
+    // Whether a key has been generated (main profile) or received (work profile) yet
+    public static boolean hasKey() {
+        return LocalStorageManager.getInstance().getString(LocalStorageManager.PREF_AUTH_KEY) != null;
+    }
+
     public static void reset() {
         LocalStorageManager.getInstance().remove(LocalStorageManager.PREF_AUTH_KEY);
     }

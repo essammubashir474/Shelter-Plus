@@ -1,51 +1,160 @@
-Shelter
+Shelter — Honor / MagicOS fix
 ===
 
-Shelter is a Free and Open-Source (FOSS) app that leverages the "Work Profile" feature of Android to provide an isolated space that you can install or clone apps into.
+A fork of [Shelter](https://gitea.angry.im/PeterCxy/Shelter) by Peter Cai that makes it work on Honor phones running MagicOS 11 (Android 17).
 
-Downloads
+On that system the original app could not show the apps in the work profile, could not clone sideloaded apps, and often failed or closed right after creating the profile. This fork fixes those problems. Everything else is unchanged Shelter: an app that uses Android's Work Profile to give you an isolated space to install or clone apps into.
+
+**Fork and fixes by Essam.** Original app by Peter Cai (PeterCxy) and the Shelter contributors. See [Credits](#credits).
+
+Tested on: Honor Win2 (BRM-AN00), MagicOS 11.0 / Android 17, not rooted. It has not been tested on other devices.
+
+The original README is kept as [README.upstream.md](README.upstream.md).
+
+What was broken and what changed
 ===
 
-- [F-Droid](https://f-droid.org/app/net.typeblog.shelter) (Signed by F-Droid)
-- Custom F-Droid Repository (Signed by PeterCxy, contains latest development versions):
-  - [Click here](fdroidrepos://fdroid.typeblog.net/repo/?fingerprint=1A7E446C491C80BC2F83844A26387887990F97F2F379AE7B109679FEAE3DBC8C) to add from your phone
-  - Or scan the following QR-code:  
-  ![](fdroid_custom_repo.png)
-  - Or setup manually:
-    - Url: https://fdroid.typeblog.net/repo
-    - Fingerprint: `1A 7E 44 6C 49 1C 80 BC 2F 83 84 4A 26 38 78 87 99 0F 97 F2 F3 79 AE 7B 10 96 79 FE AE 3D BC 8C`
+| Problem on MagicOS | Cause | What this fork does |
+| --- | --- | --- |
+| The "Shelter" (work profile) tab is empty although the profile has apps | MagicOS hides the list of installed apps behind its own runtime permission, `com.android.permission.GET_INSTALLED_APPS`. Shelter's half inside the work profile runs without any screen, so nobody can answer the prompt and it gets an empty list | Shelter grants that permission to itself inside the profile (it is the profile owner there) and asks for it up front in the main profile |
+| Cloning a sideloaded app never finishes: Install, enter PIN, back to Install, forever | For apps its App Market does not know, Honor's installer asks for the lock screen PIN. Inside the work profile it never accepts the answer | New optional setting **Clone Apps Using Shizuku**: the installed app is made available to the other profile directly, with no installer screen involved |
+| Setup ends with "work mode disabled" or Shelter closes right after the profile is created | Two instances of the main screen raced each other during the first key exchange with the new profile, and a signed request could expire while a permission dialog was open | The request is verified before anything can delay it, dead instances no longer talk to the profile, and failed requests are retried. If the profile never got the key it says so and the key is sent again |
+| Both lists are blank after Shelter was killed in the background | Android restored the list screens with dead connections to the profile, and the error was swallowed | Nothing is restored from saved state; the connections are rebuilt on every start |
+| Shelter disappears while the installer is on screen, and the install is lost | Shelter treated "another screen covers me" as "the user left" and shut down both halves mid-install | Shelter stays alive while an install or uninstall is running and shortly after |
+| Old install attempts pile up as pending sessions | Sessions were never abandoned after a failure | Stale sessions are abandoned before a new install, on errors and on cancel |
+| A failed install just returns to the list | The reason was thrown away | The system's message is shown; the progress dialog can be cancelled |
+| No way to see what went wrong | MagicOS silences logcat for third-party apps | Shelter writes its own log file (see [Debug log](#debug-log)) |
 
-You cannot switch between versions listed above that have different signature without uninstalling Shelter first.
+Smaller fixes: the app list sent between profiles is now a compact description instead of full `ApplicationInfo` objects (which can exceed the Binder size limit), the progress dialog tracks the right install session, and a Windows build problem with generated AIDL files is worked around.
 
-Features
+Screenshots
 ===
 
-- Installing apps inside a work profile for isolation
-- "Freeze" apps inside the work profile to prevent them from running or being woken up when you are not actively using them
-- Installing two copies of the same app on the same device
+| Honor's installer for an app it does not know. Inside the work profile this screen loops | The new setting |
+| --- | --- |
+| ![Honor installer showing "Not verified by Honor"](docs/screenshots/honor-installer-unlisted-app.jpg) | ![Settings with Clone Apps Using Shizuku](docs/screenshots/settings-clone-using-shizuku.jpg) |
 
-Discussion & Support
+| Cloning from the main list | The work profile list |
+| --- | --- |
+| ![Clone menu](docs/screenshots/clone-menu.jpg) | ![Work profile app list](docs/screenshots/work-profile-list.jpg) |
+
+Download and install
 ===
 
-- [Mailing List](https://lists.sr.ht/~petercxy/shelter)
-- Matrix Chat Room: #shelter:neo.angry.im
+Get the APK from the [Releases](../../releases) page.
 
-__The GitHub Issue list and pull requests are not checked regularly. Please use the mailing list instead.__
+**This build is signed with a different key than the official Shelter (F-Droid or PeterCxy builds).** Android will not let it replace an official install, and Shelter cannot be uninstalled while it owns a work profile. If you already use Shelter:
 
-Caveats & Known Issues
+1. Remove the existing work profile: Settings → Users & accounts → Remove work profile. **This deletes everything inside the work profile.** Back up what you need first.
+2. Uninstall Shelter.
+3. Install the APK from this repository.
+
+For the same reason, later updates have to come from this repository, not from F-Droid.
+
+On MagicOS the installer will warn that the app is "Not verified by Honor" and ask for your lock screen PIN. In the main profile that works normally.
+
+First-time setup on MagicOS
 ===
 
-- Some caveats and known issues are discussed during the setup process of Shelter. __Please read through text in the setup wizard carefully__.
-- Shelter is only as safe as the Work Profile implementation of the Android OS you are using. For details, see <https://support.google.com/work/android/answer/6191949?hl=en>
+1. Open Shelter and go through the setup wizard. Accept Android's "Let's set up your work profile" screen and tap Next on the screen that follows.
+2. When asked "Allow Shelter to access the list of installed apps?", choose Allow. Without it the Main tab stays empty.
+3. Shelter opens with two tabs: **Main** (your normal apps) and **Shelter** (the work profile).
 
-State of the Project, Feature Requests, etc.
+Cloning apps
 ===
 
-Since Shelter simply makes use of the Work Profile APIs exposed by Android, there is a limited set of features that are possible to implement via the app. As we do not intend on leveraging (or "abusing") adb privileges, the features of Shelter can only be a strict subset of the exposed, unprivileged APIs.
+Tap an app in the Main tab and choose **Clone to Shelter (Work Profile)**.
 
-As a result, we do not intend on adding a lot of new features to Shelter going forward, unless there is to be big changes in the capabilities of work profile APIs. Shelter is currently in an effective **maintenance mode**. Nevertheless, the author is still committed to regularly **adapting Shelter to all new Android versions as soon as possible after they are released** -- this includes upgrading the target SDK level, adapting to any new features or restrictions introduced by the new Android version, updating all dependencies, and so on. The author still relies on Shelter for his daily life, so Shelter will **not** become abandonware in the forseeable future.
+- Apps that Honor's App Market recognises go through the system installer and work without anything else.
+- Sideloaded apps hit the PIN loop described above. For those, turn on **Settings → Clone Apps Using Shizuku**. It needs [Shizuku](https://github.com/RikkaApps/Shizuku) installed and running, and it will ask once for permission to use it. Cloning then takes well under a second and shows no installer screen.
+
+If Shelter says it cannot reach Shizuku although Shizuku is running, Shizuku was started after Shelter. Use the **Restart Shelter** button in that dialog.
+
+The Shizuku setting is off by default. Turning it on does two things you should know about:
+
+- Shelter asks Shizuku to run `pm install-existing` for the app and the target profile. That is the only command it runs.
+- It lifts the `DISALLOW_DEBUGGING_FEATURES` restriction that Android puts on a work profile, because the shell cannot address the profile otherwise. While the setting is on, ADB and Shizuku can reach into the work profile. Turning the setting off restores the restriction.
+
+The original Shelter deliberately stays away from ADB-level privileges. This fork keeps that as the default and only departs from it when you switch the setting on.
+
+Using a cloned keyboard inside the work profile
+===
+
+A work profile has its own list of keyboards, and a freshly cloned keyboard is switched off there. To use it:
+
+1. Settings → System & updates → Language & input.
+2. Scroll to the **Work profile** section at the bottom and open **Work keyboard**.
+3. Turn the cloned keyboard on.
+4. Open an app in the work profile, tap a text field and pick the keyboard from the keyboard switcher.
+
+With the Shizuku setting on, the same can be done from a computer (replace `10` with the id of the work profile shown by `adb shell pm list users`, and the last part with the keyboard's service):
+
+```
+adb shell ime enable --user 10 com.example.keyboard/.ImeService
+adb shell ime set --user 10 com.example.keyboard/.ImeService
+```
+
+Known limitations
+===
+
+- **Shizuku needs Wi-Fi to start after a reboot.** Without root, Shizuku is started through Wireless debugging, and Android only enables Wireless debugging while the phone is connected to a Wi-Fi network. Once Shizuku is running it keeps working without Wi-Fi until the next reboot. This is a rule of Android, not of Shizuku or Shelter. After a reboot away from home, connecting to any Wi-Fi for a few seconds (another phone's hotspot counts) is enough to start it.
+- **"Install APK into Shelter" and the system installer fallback still loop on MagicOS for sideloaded apps.** That is Honor's installer. Install the app in the main profile first and clone it.
+- **Cloning from the work profile to the main profile through Shizuku** uses the same command and should work, but was only exercised in the other direction.
+- Shelter still closes itself shortly after you leave it. That is the original design; it reopens in under a second.
+- The **Restart Shelter** button has been seen in its dialog but pressing it is untested.
+
+What was tried and does not work
+===
+
+Recorded here so nobody has to repeat it.
+
+- `DevicePolicyManager.installExistingPackage()` from the profile owner: refused with `SecurityException: Admin ... is neither the device owner or affiliated user's profile owner`. It needs a device owner, which a personal phone does not have.
+- `PackageInstaller.SessionParams.setRequireUserAction(USER_ACTION_NOT_REQUIRED)` from the profile owner: ignored for a first install; the confirmation screen is still shown.
+- Starting Shizuku with the phone's own hotspot in place of a Wi-Fi connection: Shizuku finds the debugging port but the connection is refused. The same Start works at once when Wi-Fi is connected.
+- An app that pretends a Wi-Fi network is connected: only the system or a rooted process can set that state.
+
+Debug log
+===
+
+Shelter writes what it does to
+
+```
+/sdcard/Android/data/net.typeblog.shelter/files/shelter-debug.log
+```
+
+Lines from the half that runs inside the work profile are forwarded into the same file and marked `[work]`. The file is capped at about 512 KB and holds timestamps, the actions Shelter performed, package names and error messages. It is the first place to look when something does not work:
+
+```
+adb shell cat /sdcard/Android/data/net.typeblog.shelter/files/shelter-debug.log
+```
+
+Building from source
+===
+
+```
+git clone --recurse-submodules https://github.com/essammubashir474/Shelter-Honor-Fix.git
+cd Shelter-Honor-Fix
+./gradlew assembleRelease
+```
+
+- Use JDK 17 or 21 (the JDK bundled with Android Studio works). Gradle 8.7 does not run on JDK 22.
+- The Android SDK location goes in `local.properties` (`sdk.dir=...`).
+- For a signed release build, create `keystore.properties` in the project root with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Without it the release build is unsigned.
+- The version name comes from `git describe --tags`, so build from a clone with tags.
 
 Uninstalling
 ===
 
-To uninstall Shelter, please delete the work profile first in Settings -> Accounts, and then uninstall the Shelter app normally.
+Delete the work profile first (Settings → Users & accounts → Remove work profile), then uninstall Shelter normally.
+
+Credits
+===
+
+- **Fork and fixes: Essam** ([essammubashir474](https://github.com/essammubashir474)).
+- **Shelter** is written by Peter Cai (PeterCxy) and its contributors. Original project: <https://gitea.angry.im/PeterCxy/Shelter>. All credit for the app itself belongs to them. Please do not send them reports about this fork; open an issue here instead.
+- The optional cloning method uses [Shizuku](https://github.com/RikkaApps/Shizuku) by RikkaApps through its public API.
+
+License
+===
+
+GPL-3.0, the same as Shelter. See [LICENSE](LICENSE). The full source of the released APK is this repository at the matching tag.

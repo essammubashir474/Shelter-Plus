@@ -7,6 +7,7 @@ import android.os.IBinder;
 
 import androidx.annotation.Nullable;
 
+import net.typeblog.shelter.ui.MainActivity;
 import net.typeblog.shelter.util.Utility;
 
 // KillerService is a dirty fix to the fact that
@@ -21,6 +22,11 @@ public class KillerService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent == null || intent.getBundleExtra("extra") == null) {
+            // Redelivered after our process was killed: the binders are gone with it
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         Bundle extras = intent.getBundleExtra("extra");
         mServiceMain = IShelterService.Stub.asInterface(extras.getBinder("main"));
         mServiceWork = IShelterService.Stub.asInterface(extras.getBinder("work"));
@@ -36,7 +42,8 @@ public class KillerService extends Service {
     @Override
     public void onTrimMemory(int level) {
         super.onTrimMemory(level);
-        if (level >= TRIM_MEMORY_BACKGROUND) {
+        // Sitting behind the system's installer UI during a clone is not a reason to tear down
+        if (level >= TRIM_MEMORY_BACKGROUND && !MainActivity.isOperationInProgress()) {
             killEverything();
         }
     }

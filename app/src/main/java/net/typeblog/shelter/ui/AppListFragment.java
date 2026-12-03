@@ -11,7 +11,6 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.IBinder;
 import android.os.RemoteException;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
@@ -38,7 +37,10 @@ import net.typeblog.shelter.services.ILoadIconCallback;
 import net.typeblog.shelter.services.IShelterService;
 import net.typeblog.shelter.services.ShelterService;
 import net.typeblog.shelter.util.ApplicationInfoWrapper;
+import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.LocalStorageManager;
+import net.typeblog.shelter.util.SettingsManager;
+import net.typeblog.shelter.util.ShizukuHelper;
 import net.typeblog.shelter.util.Utility;
 
 import java.util.ArrayList;
@@ -112,10 +114,11 @@ public class AppListFragment extends BaseFragment {
         }
     };
 
-    static AppListFragment newInstance(IShelterService service, boolean isRemote) {
+    static AppListFragment newInstance(boolean isRemote) {
         AppListFragment fragment = new AppListFragment();
         Bundle args = new Bundle();
-        args.putBinder("service", service.asBinder());
+        // Note: the service is taken from the activity instead of being passed in here.
+        // Arguments outlive the process, a Binder to a service does not.
         args.putBoolean("is_remote", isRemote);
         fragment.setArguments(args);
         return fragment;
@@ -125,9 +128,8 @@ public class AppListFragment extends BaseFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         mDefaultIcon = getActivity().getPackageManager().getDefaultActivityIcon();
-        IBinder service = getArguments().getBinder("service");
-        mService = IShelterService.Stub.asInterface(service);
         mIsRemote = getArguments().getBoolean("is_remote");
+        mService = ((MainActivity) getActivity()).getService(mIsRemote);
     }
 
     @Override
@@ -191,7 +193,7 @@ public class AppListFragment extends BaseFragment {
     }
 
     void refresh() {
-        if (mAdapter == null) return;
+        if (mAdapter == null || mService == null) return;
         if (mRefreshing) return;
         if (mAdapter.isMultiSelectMode()) {
             mSwipeRefresh.setRefreshing(false);
@@ -209,21 +211,29 @@ public class AppListFragment extends BaseFragment {
                         mCrossProfilePackages.clear();
 
                         // Update the cross-profile packages / widget providers list
+                        // These are extras; a failure here must never keep the list from showing up
                         try {
                             mCrossProfileWidgetProviders.addAll(mService.getCrossProfileWidgetProviders());
+                        } catch (RemoteException | RuntimeException e) {
+                            DebugLog.e("Could not query cross-profile widget providers", e);
+                        }
 
+                        try {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
                                 mCrossProfilePackages.addAll(mService.getCrossProfilePackages());
-                        } catch (RemoteException ignored) {
+                        } catch (RemoteException | RuntimeException e) {
+                            DebugLog.e("Could not query cross-profile packages", e);
+                        }
 
+                        try {
+                            Utility.deleteMissingApps(
+                                    LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE,
+                                    apps);
+                        } catch (RuntimeException e) {
+                            DebugLog.e("Could not clean up the auto freeze list", e);
                         }
                     }
 
-                    if (mIsRemote) {
-                        Utility.deleteMissingApps(
-                                LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE,
-                                apps);
-                    }
                     runOnUiThread(() -> {
                         mSwipeRefresh.setRefreshing(false);
                         mAdapter.setData(apps);
@@ -231,8 +241,10 @@ public class AppListFragment extends BaseFragment {
                     });
                 }
             }, ((MainActivity) getActivity()).mShowAll);
-        } catch (RemoteException e) {
-            // Just... do nothing for now
+        } catch (RemoteException | RuntimeException e) {
+            DebugLog.e("Could not request the app list (remote=" + mIsRemote + ")", e);
+            mRefreshing = false;
+            mSwipeRefresh.setRefreshing(false);
         }
     }
 
@@ -452,27 +464,105 @@ public class AppListFragment extends BaseFragment {
 
     void installOrUninstall(final ApplicationInfoWrapper app, final boolean isInstall) {
         mSelectedApp = null;
+        if (isInstall && !app.isSystem() && SettingsManager.getInstance().getShizukuCloneEnabled()) {
+            cloneWithShizuku(app);
+        } else {
+            installOrUninstallWithSystemInstaller(app, isInstall);
+        }
+    }
+
+    private void installOrUninstallWithSystemInstaller(final ApplicationInfoWrapper app, final boolean isInstall) {
         IAppInstallCallback.Stub callback = new IAppInstallCallback.Stub() {
             @Override
             public void callback(int result) {
+                MainActivity.endOperation();
                 runOnUiThread(() ->
                         installAppCallback(result, app, isInstall));
             }
         };
 
         try {
+            // The system's installer UI is about to cover us; this is not the user leaving
+            if (!app.isSystem()) MainActivity.beginOperation();
+            DebugLog.d((isInstall ? "Cloning " : "Uninstalling ") + app.getPackageName()
+                    + " using the system installer (list of work profile=" + mIsRemote + ")");
             if (isInstall) {
                 ((MainActivity) getActivity()).getOtherService(mIsRemote)
                         .installApp(app, callback);
             } else {
                 mService.uninstallApp(app, callback);
             }
-        } catch (RemoteException e) {
-            // TODO: Maybe tell the user?
+        } catch (RemoteException | RuntimeException e) {
+            MainActivity.endOperation();
+            DebugLog.e("Could not start the operation on " + app.getPackageName(), e);
+            Toast.makeText(getContext(), getString(R.string.install_failed, e.toString()), Toast.LENGTH_LONG).show();
         }
     }
 
+    // Clone by making the installed package available to the other profile through Shizuku,
+    // without involving the system's installer UI at all (see ShizukuHelper)
+    private void cloneWithShizuku(final ApplicationInfoWrapper app) {
+        final MainActivity activity = (MainActivity) getActivity();
+        if (!ShizukuHelper.isAvailable()) {
+            showShizukuFallbackDialog(app, getString(R.string.shizuku_not_running), true);
+            return;
+        }
+
+        ShizukuHelper.requestPermission((granted) -> {
+            if (!isAdded()) return;
+            if (!granted) {
+                showShizukuFallbackDialog(app, getString(R.string.shizuku_permission_denied));
+                return;
+            }
+
+            // The app goes to the profile on the other side of this list
+            int targetUser;
+            try {
+                // The shell is locked out of a managed profile unless its owner allows it
+                activity.getWorkService().setShellAccessAllowed(true);
+                targetUser = mIsRemote ? android.os.Process.myUid() / 100000 : activity.getWorkUserId();
+            } catch (RemoteException | RuntimeException e) {
+                DebugLog.e("Could not prepare the work profile for Shizuku", e);
+                targetUser = -1;
+            }
+
+            if (targetUser < 0) {
+                showShizukuFallbackDialog(app, getString(R.string.shizuku_clone_failed, "?"));
+                return;
+            }
+
+            DebugLog.d("Cloning " + app.getPackageName() + " to user " + targetUser + " through Shizuku");
+            Toast.makeText(getContext(), getString(R.string.shizuku_cloning, app.getLabel()), Toast.LENGTH_SHORT).show();
+            ShizukuHelper.installExisting(app.getPackageName(), targetUser, (success, output) -> {
+                if (!isAdded()) return;
+                if (success) {
+                    installAppCallback(Activity.RESULT_OK, app, true);
+                } else {
+                    showShizukuFallbackDialog(app, getString(R.string.shizuku_clone_failed, output));
+                }
+            });
+        });
+    }
+
+    private void showShizukuFallbackDialog(final ApplicationInfoWrapper app, String message) {
+        showShizukuFallbackDialog(app, message, false);
+    }
+
+    private void showShizukuFallbackDialog(final ApplicationInfoWrapper app, String message, boolean offerRestart) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getContext())
+                .setMessage(message)
+                .setPositiveButton(R.string.shizuku_use_system_installer, (dialog, which) ->
+                        installOrUninstallWithSystemInstaller(app, true))
+                .setNegativeButton(android.R.string.cancel, null);
+        if (offerRestart) {
+            builder.setNeutralButton(R.string.shizuku_restart_shelter, (dialog, which) ->
+                    ((MainActivity) getActivity()).restartProcess());
+        }
+        builder.show();
+    }
+
     void installAppCallback(int result, ApplicationInfoWrapper app, boolean isInstall) {
+        if (!isAdded()) return;
         if (result == Activity.RESULT_OK) {
             String message = getString(isInstall ? R.string.clone_success : R.string.uninstall_success);
             message = String.format(message, app.getLabel());

@@ -6,6 +6,7 @@ import android.content.pm.ApplicationInfo;
 import net.typeblog.shelter.services.IAppInstallCallback;
 import net.typeblog.shelter.services.IGetAppsCallback;
 import net.typeblog.shelter.services.ILoadIconCallback;
+import net.typeblog.shelter.services.ILogSink;
 import net.typeblog.shelter.services.IStartActivityProxy;
 import net.typeblog.shelter.util.ApplicationInfoWrapper;
 import net.typeblog.shelter.util.UriForwardProxy;
@@ -28,4 +29,7 @@ interface IShelterService {
     void setStartActivityProxy(in IStartActivityProxy proxy);
     List<String> getCrossProfilePackages();
     void setCrossProfilePackages(in List<String> packages);
+    int getUserId();
+    void setLogSink(in ILogSink sink);
+    void setShellAccessAllowed(boolean allowed);
 }

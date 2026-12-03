@@ -7,6 +7,7 @@ import android.content.ServiceConnection;
 
 import net.typeblog.shelter.services.FileShuttleService;
 import net.typeblog.shelter.services.ShelterService;
+import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.SettingsManager;
 
@@ -19,6 +20,7 @@ public class ShelterApplication extends Application {
         super.onCreate();
         LocalStorageManager.initialize(this);
         SettingsManager.initialize(this);
+        DebugLog.initialize(this);
     }
 
     public void bindShelterService(ServiceConnection conn, boolean foreground) {

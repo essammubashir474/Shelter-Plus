@@ -7,8 +7,12 @@ import android.content.ServiceConnection;
 import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.os.RemoteException;
+import android.os.UserHandle;
+import android.os.UserManager;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -32,9 +36,12 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.ShelterApplication;
 import net.typeblog.shelter.services.IAppInstallCallback;
+import net.typeblog.shelter.services.ILogSink;
 import net.typeblog.shelter.services.IShelterService;
 import net.typeblog.shelter.services.IStartActivityProxy;
 import net.typeblog.shelter.services.KillerService;
+import net.typeblog.shelter.util.AuthenticationUtility;
+import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.SettingsManager;
 import net.typeblog.shelter.util.UriForwardProxy;
@@ -60,7 +67,43 @@ public class MainActivity extends AppCompatActivity {
     private final ActivityResultLauncher<Intent> mBindWorkService =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::bindWorkServiceCb);
 
+    // A cross-profile operation (clone / uninstall) that has been started and not reported back yet.
+    // While one is running, the activity is expected to sit behind the system's installer UI and
+    // must not treat that as "the user left, tear everything down".
+    // The same goes for a short while after it has ended: the result usually arrives while some
+    // system screen (installer, settings, a warning) is still on top of us, and the notification
+    // that we went to the background can come in right after it.
+    private static final long OPERATION_TIMEOUT = 10 * 60 * 1000;
+    private static final long OPERATION_GRACE_PERIOD = 60 * 1000;
+    private static volatile long sOperationStartedAt = -1;
+    private static volatile long sOperationEndedAt = -1;
+
+    static void beginOperation() {
+        sOperationStartedAt = System.currentTimeMillis();
+    }
+
+    static void endOperation() {
+        if (sOperationStartedAt != -1) sOperationEndedAt = System.currentTimeMillis();
+        sOperationStartedAt = -1;
+    }
+
+    public static boolean isOperationInProgress() {
+        long now = System.currentTimeMillis();
+        long startedAt = sOperationStartedAt;
+        long endedAt = sOperationEndedAt;
+        return (startedAt != -1 && now - startedAt < OPERATION_TIMEOUT)
+                || (endedAt != -1 && now - endedAt < OPERATION_GRACE_PERIOD);
+    }
+
+    private static final int REQUEST_PERMISSION_INSTALLED_APPS = 1;
+    private static final int MAX_REQUEST_RETRIES = 4;
+    private static final int MAX_AUTH_KEY_RESENDS = 2;
+
     private LocalStorageManager mStorage = null;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private boolean mAskedForInstalledApps = false;
+    private int mRequestRetries = 0;
+    private int mAuthKeyResends = 0;
 
     // Flag to avoid double-killing our services while restarting
     private boolean mRestarting = false;
@@ -76,7 +119,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         EdgeToEdge.enable(this);
-        super.onCreate(savedInstanceState);
+        // Deliberately do not restore any saved state.
+        // The fragments of the app lists talk to services that are bound from scratch each time
+        // this activity is created. If the system restored the fragments after having killed our
+        // process, they would come back before those services exist and, worse, hold on to dead
+        // Binders from the previous process, leaving the lists empty.
+        super.onCreate(null);
         setContentView(R.layout.activity_main);
         setSupportActionBar(findViewById(R.id.main_toolbar));
         mStorage = LocalStorageManager.getInstance();
@@ -92,18 +140,41 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        // See onCreate(): nothing of this activity is meant to be restored. Leaving the view
+        // state in would make the pager look for fragments that no longer exist.
+        outState.clear();
+    }
+
     private void init() {
+        if (isFinishing() || isDestroyed()) return;
         if (mStorage.getBoolean(LocalStorageManager.PREF_IS_SETTING_UP) && !Utility.isWorkProfileAvailable(this)) {
             // System has already finished provisioning, but Shelter still
             // needs to be brought up inside the work profile
             mResumeSetup.launch(null);
         } else if (!mStorage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)) {
             mStartSetup.launch(null);
+        } else if (!mAskedForInstalledApps && Utility.needsInstalledAppsPermission(this)) {
+            // On ROMs with this permission the app list stays empty until the user allows it.
+            // Ask up front instead of presenting an empty list (once; the answer is the user's)
+            mAskedForInstalledApps = true;
+            requestPermissions(new String[]{Utility.PERMISSION_GET_INSTALLED_APPS}, REQUEST_PERMISSION_INSTALLED_APPS);
         } else {
             // Initialize the settings
             SettingsManager.getInstance().applyAll();
             // Initialize the app (start by binding the services)
             bindServices();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_PERMISSION_INSTALLED_APPS) {
+            // Carry on whatever the answer was
+            init();
         }
     }
 
@@ -121,6 +192,10 @@ public class MainActivity extends AppCompatActivity {
         ((ShelterApplication) getApplication()).bindShelterService(new ServiceConnection() {
             @Override
             public void onServiceConnected(ComponentName name, IBinder service) {
+                // This activity may have been replaced by a newer instance in the meantime.
+                // A dead instance must not talk to the work profile any more: it would use up
+                // the one-time key exchange and its result would go nowhere.
+                if (isFinishing() || isDestroyed()) return;
                 mServiceMain = IShelterService.Stub.asInterface(service);
                 tryStartWorkService();
             }
@@ -133,6 +208,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void tryStartWorkService() {
+        if (isFinishing() || isDestroyed()) return;
         // Send a dummy intent to the work profile first
         // to determine if work mode is enabled and we CAN start something in that profile.
         // If work mode is disabled when starting this app, we will receive RESULT_CANCELED
@@ -153,11 +229,57 @@ public class MainActivity extends AppCompatActivity {
         mTryStartWorkService.launch(intent);
     }
 
+    // Decide what to do about a request to the work profile that came back without success.
+    // Returns true if the request is going to be repeated.
+    private boolean retryWorkProfileRequest(int resultCode, Runnable request) {
+        if (isFinishing() || isDestroyed()) return true;
+
+        if (resultCode == DummyActivity.RESULT_NO_AUTH_KEY && mAuthKeyResends < MAX_AUTH_KEY_RESENDS) {
+            // The other side never received our key (the first request after provisioning got
+            // lost). It told us so explicitly, so it is safe to start the key exchange over.
+            mAuthKeyResends++;
+            DebugLog.d("MainActivity: the work profile has no authentication key, sending it again");
+            AuthenticationUtility.reset();
+            request.run();
+            return true;
+        }
+
+        if (isWorkModeDisabled()) {
+            // The user has been asked to turn work apps on; repeating would just nag
+            return false;
+        }
+
+        if (mRequestRetries < MAX_REQUEST_RETRIES) {
+            // The profile may still be starting up, or busy with an earlier request
+            mRequestRetries++;
+            DebugLog.d("MainActivity: retrying the request to the work profile (" + mRequestRetries + ")");
+            mHandler.postDelayed(request, 800L * mRequestRetries);
+            return true;
+        }
+
+        return false;
+    }
+
+    private boolean isWorkModeDisabled() {
+        try {
+            UserManager um = getSystemService(UserManager.class);
+            for (UserHandle profile : um.getUserProfiles()) {
+                if (!profile.equals(android.os.Process.myUserHandle()) && um.isQuietModeEnabled(profile)) {
+                    return true;
+                }
+            }
+        } catch (RuntimeException e) {
+            // Assume it is enabled
+        }
+        return false;
+    }
+
     private void tryStartWorkServiceCb(ActivityResult result) {
+        DebugLog.d("MainActivity: TRY_START_SERVICE in work profile returned " + result.getResultCode());
         if (result.getResultCode() == RESULT_OK) {
             // RESULT_OK is from DummyActivity. The work profile is enabled!
             bindWorkService();
-        } else {
+        } else if (!retryWorkProfileRequest(result.getResultCode(), this::tryStartWorkService)) {
             // In this case, the user has been presented with a prompt
             // to enable work mode, but we have no means to distinguish
             // "ok" and "cancel", so the only way is to tell the user
@@ -169,6 +291,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void bindWorkService() {
+        if (isFinishing() || isDestroyed()) return;
         // Bind to the ShelterService in work profile
         Intent intent = new Intent(DummyActivity.START_SERVICE);
         intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
@@ -177,13 +300,31 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void bindWorkServiceCb(ActivityResult result) {
+        DebugLog.d("MainActivity: START_SERVICE in work profile returned " + result.getResultCode());
         if (result.getResultCode() == RESULT_OK && result.getData() != null) {
             Bundle extra = result.getData().getBundleExtra("extra");
             IBinder binder = extra.getBinder("service");
             mServiceWork = IShelterService.Stub.asInterface(binder);
+            DebugLog.d("MainActivity: bound to the service in the work profile");
+            try {
+                // Collect the log of the other profile in our own log file
+                mServiceWork.setLogSink(new ILogSink.Stub() {
+                    @Override
+                    public void log(String line) {
+                        DebugLog.appendForeign(line);
+                    }
+                });
+            } catch (RemoteException | RuntimeException e) {
+                DebugLog.e("Could not register the log sink", e);
+            }
             registerStartActivityProxies();
             startKiller();
             buildView();
+        } else if (!retryWorkProfileRequest(result.getResultCode(), this::bindWorkService)) {
+            // Do not leave the user in front of an empty screen
+            Toast.makeText(this,
+                    getString(R.string.work_mode_disabled), Toast.LENGTH_LONG).show();
+            finish();
         }
     }
 
@@ -213,9 +354,9 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public Fragment createFragment(int position) {
                 if (position == 0) {
-                    return AppListFragment.newInstance(mServiceMain, false);
+                    return AppListFragment.newInstance(false);
                 } else if (position == 1) {
-                    return AppListFragment.newInstance(mServiceWork, true);
+                    return AppListFragment.newInstance(true);
                 } else {
                     throw new RuntimeException("How did this happen?");
                 }
@@ -247,11 +388,42 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // The service of the profile a list is showing
+    // remote (work) -> work
+    // main -> main
+    IShelterService getService(boolean isRemote) {
+        return isRemote ? mServiceWork : mServiceMain;
+    }
+
     // Get the service on the other side
     // remote (work) -> main
     // main -> remote (work)
     IShelterService getOtherService(boolean isRemote) {
         return isRemote ? mServiceMain : mServiceWork;
+    }
+
+    // The numeric id of the user (profile) Shelter manages, or -1 if it cannot be determined
+    int getWorkUserId() {
+        try {
+            return mServiceWork.getUserId();
+        } catch (RemoteException | RuntimeException e) {
+            return -1;
+        }
+    }
+
+    // Start over in a new process.
+    // Shizuku hands its Binder to an app when the app's process starts. If Shizuku was started
+    // after us, we never get it, and the only way to do so is to begin a new process.
+    void restartProcess() {
+        DebugLog.d("MainActivity: restarting the process");
+        doOnDestroy();
+        mRestarting = true;
+        startActivity(Intent.makeRestartActivityTask(new ComponentName(this, MainActivity.class)));
+        Runtime.getRuntime().exit(0);
+    }
+
+    IShelterService getWorkService() {
+        return mServiceWork;
     }
 
     boolean servicesAlive() {
@@ -301,6 +473,10 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (mServiceMain != null && mServiceWork != null && !servicesAlive()) {
+            DebugLog.d("MainActivity: services are gone on resume, restarting");
+            // The process in the work profile may have died together with the operation
+            endOperation();
+
             // First, ensure that the services are killed before we restart
             // Otherwise, the system will reuse the services and the new activity
             // will end up depending on those old services that we are going to kill
@@ -314,7 +490,12 @@ public class MainActivity extends AppCompatActivity {
             // Restart the activity if the services are no longer alive
             // This might be caused by KillerService being destroyed and
             // bringing all the other services with it
-            Intent intent = getIntent();
+            // Note: simply starting our own (singleTask) intent again while finishing does not
+            // create a new instance; the task has to be rebuilt explicitly, otherwise the app
+            // just disappears.
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             finish();
             startActivity(intent);
         }
@@ -323,6 +504,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        mHandler.removeCallbacksAndMessages(null);
 
         // DO NOT kill anything if we are restarting
         // by the time this method is called, the new
@@ -334,6 +516,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void doOnDestroy() {
+        DebugLog.d("MainActivity: stopping services");
         // If the activity is stopped first, then kill the KillerService
         // to avoid double-free
         stopService(new Intent(this, KillerService.class));
@@ -344,7 +527,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onTrimMemory(int level) {
         super.onTrimMemory(level);
-        if (level >= TRIM_MEMORY_BACKGROUND && mServiceMain != null) {
+        DebugLog.d("MainActivity: onTrimMemory(" + level + "), operation in progress=" + isOperationInProgress());
+        if (level >= TRIM_MEMORY_BACKGROUND && mServiceMain != null && !isOperationInProgress()) {
             // We actually do not need to be in the background at all
             // (except when we are still waiting for provision to finish)
             // Just.. do not keep me at all.. please.

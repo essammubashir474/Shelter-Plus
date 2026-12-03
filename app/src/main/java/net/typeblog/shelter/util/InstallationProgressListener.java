@@ -15,6 +15,7 @@ public class InstallationProgressListener extends PackageInstaller.SessionCallba
     private ProgressBar mProgress;
     private int mSessionId;
     private PackageInstaller mPi;
+    private Runnable mOnCancel = null;
 
     // Create a listener from an activity, and show a progress dialog for the sessionId
     // Only cares about the one sessionId provided here.
@@ -22,17 +23,41 @@ public class InstallationProgressListener extends PackageInstaller.SessionCallba
     // however, this class will remove itself once the session has been finished.
     public InstallationProgressListener(Activity activity, PackageInstaller pi, int sessionId) {
         mPi = pi;
+        mSessionId = sessionId;
 
         ViewGroup layout = (ViewGroup) LayoutInflater.from(activity)
                 .inflate(R.layout.progress_dialog, (ViewGroup) activity.getWindow().getDecorView(), false);
         mProgress = layout.findViewById(R.id.progress);
 
         mDialog = new AlertDialog.Builder(activity)
-                .setCancelable(false)
+                .setCancelable(true)
                 .setTitle(R.string.app_installing)
                 .setView(layout)
+                .setOnCancelListener((dialog) -> {
+                    if (mOnCancel != null) mOnCancel.run();
+                })
                 .create();
+        mDialog.setCanceledOnTouchOutside(false);
         mDialog.show();
+    }
+
+    // Called when the user dismisses the progress dialog with the back button
+    public void setOnCancelListener(Runnable onCancel) {
+        mOnCancel = onCancel;
+    }
+
+    // Stop listening and remove the dialog; safe to call more than once
+    public void dismiss() {
+        try {
+            mPi.unregisterSessionCallback(this);
+        } catch (RuntimeException e) {
+            // Not registered any more
+        }
+        try {
+            if (mDialog.isShowing()) mDialog.dismiss();
+        } catch (RuntimeException e) {
+            // The owning activity is gone already
+        }
     }
 
     @Override
@@ -61,7 +86,6 @@ public class InstallationProgressListener extends PackageInstaller.SessionCallba
             return;
         }
 
-        mDialog.hide();
-        mPi.unregisterSessionCallback(this);
+        dismiss();
     }
 }

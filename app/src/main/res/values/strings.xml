@@ -117,4 +117,13 @@
 
     <!-- Formats -->
     <string name="format_minutes">%d min</string>
+    <string name="settings_shizuku_clone">Clone Apps Using Shizuku</string>
+    <string name="settings_shizuku_clone_desc">Clone apps by making the installed app available to the other profile through Shizuku, without the system installer. Use this if the installer of your system keeps asking for confirmation or your password inside the work profile and never finishes (e.g. Honor MagicOS). Requires Shizuku to be running, and allows ADB / Shizuku to access the work profile.</string>
+    <string name="shizuku_not_running">Shelter cannot reach Shizuku. Start Shizuku first. If it is running already, it was started after Shelter: restart Shelter to connect to it. You can also use the system installer instead.</string>
+    <string name="shizuku_restart_shelter">Restart Shelter</string>
+    <string name="shizuku_permission_denied">Shelter was not allowed to use Shizuku.</string>
+    <string name="shizuku_cloning">Cloning \"%s\" through Shizuku…</string>
+    <string name="shizuku_clone_failed">Cloning through Shizuku failed:\n\n%s</string>
+    <string name="shizuku_use_system_installer">Use system installer</string>
+    <string name="install_failed">The operation failed: %s</string>
 </resources>

@@ -1,12 +1,16 @@
 package net.typeblog.shelter.util;
 
-import android.annotation.TargetApi;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
-import android.os.Build;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+// A small description of an installed application that is cheap to send across
+// the profile boundary.
+// This used to wrap a full ApplicationInfo, but a list of those can easily exceed
+// the 1MB limit of a Binder transaction (each one carries every split, shared library,
+// overlay path etc.). When that happened the list from the other profile was silently
+// dropped and the app list stayed empty. Only the fields Shelter actually uses are kept.
 public class ApplicationInfoWrapper implements Parcelable {
     public static final Parcelable.Creator<ApplicationInfoWrapper> CREATOR = new Parcelable.Creator<ApplicationInfoWrapper>() {
         @Override
@@ -17,25 +21,43 @@ public class ApplicationInfoWrapper implements Parcelable {
         @Override
         public ApplicationInfoWrapper createFromParcel(Parcel source) {
             ApplicationInfoWrapper info = new ApplicationInfoWrapper();
-            info.mInfo = source.readParcelable(ApplicationInfo.class.getClassLoader());
+            info.mPackageName = source.readString();
             info.mLabel = source.readString();
+            info.mSourceDir = source.readString();
+            info.mSplitApks = source.createStringArray();
+            info.mFlags = source.readInt();
+            info.mEnabled = source.readByte() != 0;
             info.mIsHidden = source.readByte() != 0;
             return info;
         }
     };
 
-    private ApplicationInfo mInfo = null;
+    private String mPackageName = null;
     private String mLabel = null;
+    private String mSourceDir = null;
+    private String[] mSplitApks = null;
+    private int mFlags = 0;
+    private boolean mEnabled = true;
     private boolean mIsHidden = false;
 
     private ApplicationInfoWrapper() {}
 
     public ApplicationInfoWrapper(ApplicationInfo info) {
-        mInfo = info;
+        mPackageName = info.packageName;
+        mSourceDir = info.sourceDir;
+        mSplitApks = info.splitSourceDirs;
+        mFlags = info.flags;
+        mEnabled = info.enabled;
     }
 
-    public ApplicationInfoWrapper loadLabel(PackageManager pm) {
-        mLabel = pm.getApplicationLabel(mInfo).toString();
+    public ApplicationInfoWrapper loadLabel(PackageManager pm, ApplicationInfo info) {
+        try {
+            mLabel = pm.getApplicationLabel(info).toString();
+        } catch (RuntimeException e) {
+            // Resources of a half-installed / broken package may fail to load
+            mLabel = null;
+        }
+        if (mLabel == null) mLabel = mPackageName;
         return this;
     }
 
@@ -46,7 +68,7 @@ public class ApplicationInfoWrapper implements Parcelable {
     }
 
     public String getPackageName() {
-        return mInfo.packageName;
+        return mPackageName;
     }
 
     public String getLabel() {
@@ -54,40 +76,39 @@ public class ApplicationInfoWrapper implements Parcelable {
     }
 
     public String getSourceDir() {
-        return mInfo.sourceDir;
+        return mSourceDir;
     }
 
-    @TargetApi(Build.VERSION_CODES.O)
     public String[] getSplitApks() {
-        return mInfo.splitSourceDirs;
+        return mSplitApks;
     }
 
     // NOTE: This does not relate to the "freezing" feature in Shelter
     public boolean getEnabled() {
-        return mInfo.enabled;
+        return mEnabled;
     }
 
     public boolean isHidden() {
         return mIsHidden;
     }
 
-    public ApplicationInfo getInfo() {
-        return mInfo;
-    }
-
     public boolean isSystem() {
-        return (mInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
+        return (mFlags & ApplicationInfo.FLAG_SYSTEM) != 0;
     }
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeParcelable(mInfo, flags);
+        dest.writeString(mPackageName);
         dest.writeString(mLabel);
+        dest.writeString(mSourceDir);
+        dest.writeStringArray(mSplitApks);
+        dest.writeInt(mFlags);
+        dest.writeByte((byte) (mEnabled ? 1 : 0));
         dest.writeByte((byte) (mIsHidden ? 1 : 0));
     }
 
     @Override
     public int describeContents() {
-        return mInfo.packageName.hashCode();
+        return 0;
     }
 }

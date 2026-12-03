@@ -21,19 +21,21 @@ import net.typeblog.shelter.ShelterApplication;
 import net.typeblog.shelter.receivers.ShelterDeviceAdminReceiver;
 import net.typeblog.shelter.ui.DummyActivity;
 import net.typeblog.shelter.util.ApplicationInfoWrapper;
+import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.FileProviderProxy;
+import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.UriForwardProxy;
 import net.typeblog.shelter.util.Utility;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class ShelterService extends Service {
     public static final int RESULT_CANNOT_INSTALL_SYSTEM_APP = 100001;
 
     private static final int NOTIFICATION_ID = 0x49a11;
+    private static final int MAX_ICON_SIZE = 192;
     private DevicePolicyManager mPolicyManager = null;
     private boolean mIsProfileOwner = false;
     private PackageManager mPackageManager = null;
@@ -66,6 +68,13 @@ public class ShelterService extends Service {
 
                 ((ShelterApplication) getApplication()).unbindShelterService();
 
+                if (kill && mIsProfileOwner && DummyActivity.isInstallInProgress()) {
+                    // The process is in the middle of an installation started from the main profile.
+                    // Exiting now would leave the session pending forever.
+                    DebugLog.d("stopShelterService: not exiting, an installation is in progress");
+                    return;
+                }
+
                 if (kill && !(mIsProfileOwner && FreezeService.hasPendingAppToFreeze())) {
                     // Just kill the entire process if this signal is received and the process has nothing to do
                     System.exit(0);
@@ -76,37 +85,49 @@ public class ShelterService extends Service {
         @Override
         public void getApps(IGetAppsCallback callback, boolean showAll) {
             new Thread(() -> {
-                int pmFlags = PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_UNINSTALLED_PACKAGES;
-                List<ApplicationInfoWrapper> list = mPackageManager.getInstalledApplications(pmFlags)
-                        .stream()
-                        .filter((it) -> !it.packageName.equals(getPackageName()))
-                        .filter((it) -> {
+                List<ApplicationInfoWrapper> list = new ArrayList<>();
+                try {
+                    int pmFlags = PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_UNINSTALLED_PACKAGES;
+                    for (ApplicationInfo it : mPackageManager.getInstalledApplications(pmFlags)) {
+                        if (it.packageName.equals(getPackageName())) continue;
+                        try {
                             boolean isSystem = (it.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
                             boolean isHidden = isHidden(it.packageName);
                             boolean isInstalled = (it.flags & ApplicationInfo.FLAG_INSTALLED) != 0;
-                            boolean canLaunch = mPackageManager.getLaunchIntentForPackage(it.packageName) != null;
 
-                            return showAll || (!isSystem && isInstalled) || isHidden || canLaunch;
-                        })
-                        .map(ApplicationInfoWrapper::new)
-                        .map((it) -> it.loadLabel(mPackageManager)
-                                .setHidden(isHidden(it.getPackageName())))
-                        .sorted((x, y) -> {
-                            // Sort hidden apps at the last
-                            if (x.isHidden() && !y.isHidden()) {
-                                return 1;
-                            } else if (!x.isHidden() && y.isHidden()) {
-                                return -1;
-                            } else {
-                                return x.getLabel().compareTo(y.getLabel());
+                            if (!(showAll || (!isSystem && isInstalled) || isHidden
+                                    || mPackageManager.getLaunchIntentForPackage(it.packageName) != null)) {
+                                continue;
                             }
-                        })
-                        .collect(Collectors.toList());
 
+                            list.add(new ApplicationInfoWrapper(it)
+                                    .loadLabel(mPackageManager, it)
+                                    .setHidden(isHidden));
+                        } catch (RuntimeException e) {
+                            // One misbehaving package must not take the whole list down
+                            DebugLog.e("getApps: skipping " + it.packageName, e);
+                        }
+                    }
+
+                    list.sort((x, y) -> {
+                        // Sort hidden apps at the last
+                        if (x.isHidden() && !y.isHidden()) {
+                            return 1;
+                        } else if (!x.isHidden() && y.isHidden()) {
+                            return -1;
+                        } else {
+                            return x.getLabel().compareToIgnoreCase(y.getLabel());
+                        }
+                    });
+                } catch (RuntimeException e) {
+                    DebugLog.e("getApps failed", e);
+                }
+
+                DebugLog.d("getApps: returning " + list.size() + " apps (showAll=" + showAll + ")");
                 try {
                     callback.callback(list);
-                } catch (RemoteException e) {
-                    // Do Nothing
+                } catch (RemoteException | RuntimeException e) {
+                    DebugLog.e("getApps: could not deliver the app list", e);
                 }
             }).start();
         }
@@ -114,11 +135,24 @@ public class ShelterService extends Service {
         @Override
         public void loadIcon(ApplicationInfoWrapper info, ILoadIconCallback callback) {
             new Thread(() -> {
-                Bitmap icon = Utility.drawableToBitmap(info.getInfo().loadUnbadgedIcon(mPackageManager));
+                Bitmap icon = null;
+                try {
+                    ApplicationInfo appInfo = mPackageManager.getApplicationInfo(info.getPackageName(),
+                            PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_UNINSTALLED_PACKAGES);
+                    icon = Utility.drawableToBitmap(appInfo.loadUnbadgedIcon(mPackageManager));
+                    // Icons travel through Binder as well; keep them at a sane size
+                    if (icon.getWidth() > MAX_ICON_SIZE || icon.getHeight() > MAX_ICON_SIZE) {
+                        icon = Bitmap.createScaledBitmap(icon, MAX_ICON_SIZE, MAX_ICON_SIZE, true);
+                    }
+                } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+                    DebugLog.e("loadIcon failed for " + info.getPackageName(), e);
+                }
+
+                if (icon == null) return;
 
                 try {
                     callback.callback(icon);
-                } catch (RemoteException e) {
+                } catch (RemoteException | RuntimeException e) {
                     // Do Nothing
                 }
             }).start();
@@ -292,6 +326,26 @@ public class ShelterService extends Service {
                 throw new IllegalStateException("Cross-profile packages support is only available on Android 11 and later");
             mPolicyManager.setCrossProfilePackages(mAdminComponent, new HashSet<>(packages));
         }
+
+        @Override
+        public int getUserId() {
+            // There is no public API for the numeric user id; it is the uid divided by the per-user range
+            return android.os.Process.myUid() / 100000;
+        }
+
+        @Override
+        public void setLogSink(ILogSink sink) {
+            DebugLog.setSink(sink);
+        }
+
+        @Override
+        public void setShellAccessAllowed(boolean allowed) {
+            if (!mIsProfileOwner)
+                throw new IllegalStateException("Cannot change restrictions without being profile owner");
+            LocalStorageManager.getInstance().setBoolean(LocalStorageManager.PREF_SHIZUKU_CLONE, allowed);
+            Utility.enforceUserRestrictions(ShelterService.this);
+            DebugLog.d("Shell access to this profile is now " + (allowed ? "allowed" : "restricted"));
+        }
     };
 
     @Override
@@ -300,6 +354,7 @@ public class ShelterService extends Service {
         mPackageManager = getPackageManager();
         mIsProfileOwner = mPolicyManager.isProfileOwnerApp(getPackageName());
         mAdminComponent = new ComponentName(getApplicationContext(), ShelterDeviceAdminReceiver.class);
+        DebugLog.d("ShelterService created (profile owner: " + mIsProfileOwner + ")");
     }
 
     @Nullable

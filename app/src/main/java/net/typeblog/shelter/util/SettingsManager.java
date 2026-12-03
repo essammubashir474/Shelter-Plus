@@ -129,6 +129,17 @@ public class SettingsManager {
         applyPaymentStub();
     }
 
+    // Whether apps are cloned through Shizuku ("pm install-existing") instead of the system installer.
+    // The work profile side is told through ShelterService.setShellAccessAllowed(), not through here,
+    // because the caller needs to know that the restriction has really been lifted before cloning.
+    public boolean getShizukuCloneEnabled() {
+        return mStorage.getBoolean(LocalStorageManager.PREF_SHIZUKU_CLONE);
+    }
+
+    public void setShizukuCloneEnabled(boolean enabled) {
+        mStorage.setBoolean(LocalStorageManager.PREF_SHIZUKU_CLONE, enabled);
+    }
+
     // Enable / disable the payment stub component based on settings in local storage
     public void applyPaymentStub() {
         boolean enabled = mStorage.getBoolean(LocalStorageManager.PREF_PAYMENT_STUB);

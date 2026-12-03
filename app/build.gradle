@@ -13,7 +13,7 @@ def getVersionCode = { ->
     try {
         def stdout = new ByteArrayOutputStream()
         exec {
-            commandLine 'git', 'rev-list', '--first-parent', '--count', 'master'
+            commandLine 'git', 'rev-list', '--first-parent', '--count', 'HEAD'
             standardOutput = stdout
         }
         return Integer.parseInt(stdout.toString().trim())
@@ -37,6 +37,14 @@ def getVersionName = { ->
     }
 }
 
+// Release signing is configured through keystore.properties in the project root (not checked in):
+//   storeFile=..., storePassword=..., keyAlias=..., keyPassword=...
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
 android {
     compileSdk 35
     buildToolsVersion = '35.0.0'
@@ -48,11 +56,24 @@ android {
         versionName getVersionName()
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+    signingConfigs {
+        release {
+            if (keystoreProperties['storeFile']) {
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (keystoreProperties['storeFile']) {
+                signingConfig signingConfigs.release
+            }
         }
     }
     applicationVariants.all { variant ->
@@ -73,6 +94,20 @@ android {
     namespace 'net.typeblog.shelter'
 }
 
+// aidl writes its own command line into a comment at the top of every generated file.
+// On Windows that contains backslash paths, and "\util" is an illegal unicode escape for javac.
+tasks.matching { it.name.startsWith('compile') && it.name.endsWith('Aidl') }.configureEach { t ->
+    t.doLast {
+        t.outputs.files.asFileTree.matching { include '**/*.java' }.each { f ->
+            def text = f.getText('UTF-8')
+            def end = text.indexOf('*/')
+            if (text.startsWith('/*') && end > 0 && text.substring(0, end).contains('\\')) {
+                f.setText(text.substring(0, end).replace('\\', '/') + text.substring(end), 'UTF-8')
+            }
+        }
+    }
+}
+
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation 'androidx.legacy:legacy-support-core-ui:1.0.0'
@@ -82,6 +117,8 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'com.google.android.material:material:1.12.0'
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
     debugImplementation project(path: ':setup-wizard-lib', configuration: 'gingerbreadCompatDebugRuntimeElements')
     releaseImplementation project(path: ':setup-wizard-lib', configuration: 'gingerbreadCompatReleaseRuntimeElements')
     testImplementation 'junit:junit:4.13.2'

@@ -24,7 +24,9 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.services.IShelterService;
+import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.SettingsManager;
+import net.typeblog.shelter.util.ShizukuHelper;
 import net.typeblog.shelter.util.Utility;
 
 import java.util.Arrays;
@@ -41,6 +43,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     private static final String SETTINGS_AUTO_FREEZE_DELAY = "settings_auto_freeze_delay";
     private static final String SETTINGS_SKIP_FOREGROUND = "settings_dont_freeze_foreground";
     private static final String SETTINGS_PAYMENT_STUB = "settings_payment_stub";
+    private static final String SETTINGS_SHIZUKU_CLONE = "settings_shizuku_clone";
 
     private static final int[] AUTO_FREEZE_DELAY_SECONDS = new int[]{0, 60, 2 * 60, 5 * 60};
 
@@ -52,6 +55,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     private CheckBoxPreference mPrefAutoFreezeService = null;
     private CheckBoxPreference mPrefSkipForeground = null;
     private CheckBoxPreference mPrefPaymentStub = null;
+    private CheckBoxPreference mPrefShizukuClone = null;
 
     private DropDownPreference mPrefAutoFreezeDelay = null;
 
@@ -100,6 +104,9 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         mPrefPaymentStub = (CheckBoxPreference) findPreference(SETTINGS_PAYMENT_STUB);
         mPrefPaymentStub.setChecked(mManager.getPaymentStubEnabled());
         mPrefPaymentStub.setOnPreferenceChangeListener(this);
+        mPrefShizukuClone = (CheckBoxPreference) findPreference(SETTINGS_SHIZUKU_CLONE);
+        mPrefShizukuClone.setChecked(mManager.getShizukuCloneEnabled());
+        mPrefShizukuClone.setOnPreferenceChangeListener(this);
 
         // === Services ===
         mPrefAutoFreezeService = (CheckBoxPreference) findPreference(SETTINGS_AUTO_FREEZE_SERVICE);
@@ -226,6 +233,29 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             return true;
         } else if (preference == mPrefPaymentStub) {
             mManager.setPaymentStubEnabled((boolean) newState);
+            return true;
+        } else if (preference == mPrefShizukuClone) {
+            boolean enabled = (boolean) newState;
+            try {
+                // Lifts (or restores) the restriction that keeps the shell out of the work profile
+                mServiceWork.setShellAccessAllowed(enabled);
+            } catch (RemoteException | RuntimeException e) {
+                DebugLog.e("Could not change shell access to the work profile", e);
+                return false;
+            }
+            mManager.setShizukuCloneEnabled(enabled);
+
+            if (enabled) {
+                if (!ShizukuHelper.isAvailable()) {
+                    new AlertDialog.Builder(getContext())
+                            .setMessage(R.string.shizuku_not_running)
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show();
+                } else {
+                    // Ask for the permission right away instead of in the middle of the first clone
+                    ShizukuHelper.requestPermission((granted) -> { });
+                }
+            }
             return true;
         } else {
             return false;

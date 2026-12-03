@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Started by Shizuku in a process of its own, by class name
+-keep class net.typeblog.shelter.services.ShizukuShellService { *; }
+-keep class net.typeblog.shelter.services.IShizukuShell { *; }
+-keep class net.typeblog.shelter.services.IShizukuShell$* { *; }
+
+# Keep readable stack traces in the debug log
+-keepattributes SourceFile,LineNumberTable
