@@ -161,7 +161,7 @@ public class Utility {
 
         // Hide this app in the work profile
         context.getPackageManager().setComponentEnabledSetting(
-                new ComponentName(context.getApplicationContext(), MainActivity.class),
+                new ComponentName(context.getApplicationContext(), MAIN_LAUNCHER),
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED, 0);
         // ...and keep its disguised launcher entry (disabled by default) hidden as well
         context.getPackageManager().setComponentEnabledSetting(
@@ -434,6 +434,9 @@ public class Utility {
                         : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
     }
 
+    // The two launcher entries are aliases in the manifest, not classes: they have to be named
+    // by string (a class reference would be renamed by the minifier in release builds)
+    public static final String MAIN_LAUNCHER = "net.typeblog.shelter.ui.MainActivity";
     public static final String DISGUISED_LAUNCHER = "net.typeblog.shelter.ui.DisguisedLauncher";
 
     public static boolean isDisguised(Context context) {
@@ -448,7 +451,7 @@ public class Utility {
         pm.setComponentEnabledSetting(new ComponentName(context, DISGUISED_LAUNCHER),
                 disguised ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                         : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
-        pm.setComponentEnabledSetting(new ComponentName(context, MainActivity.class),
+        pm.setComponentEnabledSetting(new ComponentName(context, MAIN_LAUNCHER),
                 disguised ? PackageManager.COMPONENT_ENABLED_STATE_DISABLED
                         : PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP);
     }
