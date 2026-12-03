@@ -21,6 +21,22 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/main_menu_unfreeze_all"
+        android:title="@string/unfreeze_all" />
+
+    <item
+        android:id="@+id/main_menu_groups"
+        android:title="@string/groups" />
+
+    <item
+        android:id="@+id/main_menu_sort_filter"
+        android:title="@string/sort_filter" />
+
+    <item
+        android:id="@+id/main_menu_essentials"
+        android:title="@string/essentials" />
+
+    <item
         android:id="@+id/main_menu_create_freeze_all_shortcut"
         android:title="@string/create_freeze_all_shortcut" />
 
@@ -37,4 +53,8 @@
         android:title="@string/show_all"
         android:checkable="true"
         android:checked="false" />
+
+    <item
+        android:id="@+id/main_menu_freeze_help"
+        android:title="@string/freeze_help" />
 </menu>

@@ -359,6 +359,16 @@ public class Utility {
         }
     }
 
+    // Whether the package offers a keyboard (input method)
+    public static boolean isInputMethod(Context context, String pkg) {
+        try {
+            Intent intent = new Intent("android.view.InputMethod").setPackage(pkg);
+            return !context.getPackageManager().queryIntentServices(intent, 0).isEmpty();
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
     // Detect if the device is MIUI
     public static boolean isMIUI() {
         try {

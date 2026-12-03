@@ -39,11 +39,24 @@ public class SettingsActivity extends AppCompatActivity
         setSupportActionBar(findViewById(R.id.settings_toolbar));
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+        // The same activity also hosts pages that are opened directly, such as the one for
+        // managing a single work app
+        Fragment root;
+        if ("manage".equals(getIntent().getStringExtra("page"))) {
+            root = new AppManageFragment();
+            Bundle args = new Bundle();
+            args.putString("package", getIntent().getStringExtra("package"));
+            args.putString("label", getIntent().getStringExtra("label"));
+            root.setArguments(args);
+        } else {
+            root = new SettingsFragment();
+        }
+        final boolean isSettingsRoot = root instanceof SettingsFragment;
         getSupportFragmentManager().beginTransaction()
-                .replace(R.id.settings_container, new SettingsFragment())
+                .replace(R.id.settings_container, root)
                 .commit();
         getSupportFragmentManager().addOnBackStackChangedListener(() -> {
-            if (getSupportFragmentManager().getBackStackEntryCount() == 0) {
+            if (getSupportFragmentManager().getBackStackEntryCount() == 0 && isSettingsRoot) {
                 setTitle(R.string.settings);
             }
         });

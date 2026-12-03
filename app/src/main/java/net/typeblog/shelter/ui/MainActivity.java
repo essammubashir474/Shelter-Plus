@@ -597,6 +597,21 @@ public class MainActivity extends AppCompatActivity {
             settingsIntent.putExtra("extras", extras);
             startActivity(settingsIntent);
             return true;
+        } else if (itemId == R.id.main_menu_unfreeze_all) {
+            MainMenuActions.unfreezeAll(this);
+            return true;
+        } else if (itemId == R.id.main_menu_groups) {
+            MainMenuActions.showGroups(this);
+            return true;
+        } else if (itemId == R.id.main_menu_sort_filter) {
+            MainMenuActions.showSortAndFilter(this);
+            return true;
+        } else if (itemId == R.id.main_menu_essentials) {
+            MainMenuActions.showEssentials(this);
+            return true;
+        } else if (itemId == R.id.main_menu_freeze_help) {
+            MainMenuActions.showFreezeHelp(this);
+            return true;
         } else if (itemId == R.id.main_menu_create_freeze_all_shortcut) {
             Intent launchIntent = new Intent(DummyActivity.PUBLIC_FREEZE_ALL);
             launchIntent.setComponent(new ComponentName(this, DummyActivity.class));

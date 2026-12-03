@@ -235,4 +235,138 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="network_remove_all_ca">Remove all</string>
     <string name="network_ca_too_large">That file is too large to be a certificate.</string>
     <string name="network_ca_installed">Installed: %s</string>
+
+    <!-- App management -->
+    <string name="list_item_suspended">[Paused] %s</string>
+    <string name="list_item_not_installed">[Not turned on] %s</string>
+    <string name="unfreeze_all">Unfreeze All</string>
+    <string name="groups">Groups</string>
+    <string name="groups_empty">There are no groups yet. In the Shelter tab, long-press an app, select the apps that belong together and choose \"Add to group\". A group can then be frozen or unfrozen in one go.</string>
+    <plurals name="group_entry">
+        <item quantity="one">%1$s (%2$d app)</item>
+        <item quantity="other">%1$s (%2$d apps)</item>
+    </plurals>
+    <string name="group_new">New group…</string>
+    <string name="group_name_hint">Name, for example Banking</string>
+    <string name="group_added">Added to \"%s\"</string>
+    <string name="group_freeze">Freeze the group</string>
+    <string name="group_unfreeze">Unfreeze the group</string>
+    <string name="group_members">Apps in this group</string>
+    <string name="group_delete">Delete the group</string>
+    <string name="group_deleted">Group \"%s\" deleted. Its apps were not touched.</string>
+    <string name="sort_filter">Sort and Filter</string>
+    <string name="sort_title">Order</string>
+    <string name="filter_title">Show</string>
+    <string-array name="sort_modes">
+        <item>By name, frozen apps last</item>
+        <item>By name</item>
+        <item>By name, frozen apps first</item>
+        <item>Recently installed or updated first</item>
+    </string-array>
+    <string-array name="filter_modes">
+        <item>All apps</item>
+        <item>Frozen apps only</item>
+        <item>Apps that are not frozen</item>
+        <item>Paused apps only</item>
+        <item>Apps you installed (no system apps)</item>
+    </string-array>
+    <string name="essentials">Turn On System Apps</string>
+    <string name="essentials_title">Missing in the work profile</string>
+    <string name="essentials_turn_on">Turn on</string>
+    <string name="essentials_all_on">The usual system apps (files, camera, gallery, contacts, browser, calendar, clock, phone, keyboard) are already turned on in the work profile.</string>
+    <string name="essentials_none">No system apps of the usual kinds were found on this phone.</string>
+    <plurals name="essentials_done">
+        <item quantity="one">%d app turned on in the work profile</item>
+        <item quantity="other">%d apps turned on in the work profile</item>
+    </plurals>
+    <string name="essential_files">Files</string>
+    <string name="essential_camera">Camera</string>
+    <string name="essential_gallery">Gallery</string>
+    <string name="essential_contacts">Contacts</string>
+    <string name="essential_browser">Browser</string>
+    <string name="essential_calendar">Calendar</string>
+    <string name="essential_clock">Clock</string>
+    <string name="essential_phone">Phone</string>
+    <string name="essential_settings">Settings</string>
+    <string name="essential_keyboard">Keyboard</string>
+    <string name="freeze_help">What Freezing Does</string>
+    <string name="freeze_help_text">FROZEN: the app is switched off completely. It cannot run, start itself, show notifications or use data, and its icon disappears from the home screen. Nothing is deleted: unfreeze it and everything is back. This is stronger than \"Force stop\", which an app can undo by starting itself again.\n\nPAUSED: the app also cannot run or notify, but its icon, widgets and settings stay where they are. The icon turns grey and opening it shows a notice. Use this if you do not want your home screen rearranged every time.\n\nAUTO FREEZE: apps you mark are frozen automatically after the screen has been locked.\n\nA frozen or paused app does not receive messages. Do not freeze something you need to hear from.</string>
+    <string name="batch_select_all">Select all</string>
+    <string name="batch_freeze">Freeze</string>
+    <string name="batch_unfreeze">Unfreeze</string>
+    <string name="batch_suspend">Pause (keep icons)</string>
+    <string name="batch_unsuspend">Resume</string>
+    <string name="batch_add_to_group">Add to group…</string>
+    <string name="batch_auto_freeze">Add to Auto Freeze</string>
+    <string name="batch_nothing_to_do">None of the selected apps can be handled this way (system apps cannot be removed).</string>
+    <plurals name="batch_frozen">
+        <item quantity="one">%d app frozen</item>
+        <item quantity="other">%d apps frozen</item>
+    </plurals>
+    <plurals name="batch_unfrozen">
+        <item quantity="one">%d app unfrozen</item>
+        <item quantity="other">%d apps unfrozen</item>
+    </plurals>
+    <plurals name="batch_suspended">
+        <item quantity="one">%d app paused</item>
+        <item quantity="other">%d apps paused</item>
+    </plurals>
+    <plurals name="batch_unsuspended">
+        <item quantity="one">%d app resumed</item>
+        <item quantity="other">%d apps resumed</item>
+    </plurals>
+    <plurals name="batch_auto_freeze_done">
+        <item quantity="one">%d app added to Auto Freeze</item>
+        <item quantity="other">%d apps added to Auto Freeze</item>
+    </plurals>
+    <string name="suspend_app">Pause (keep icon)</string>
+    <string name="unsuspend_app">Resume</string>
+    <string name="manage_app">Manage…</string>
+    <string name="move_to_work_profile">Move to Work Profile</string>
+    <string name="move_to_work_profile_desc">\"%s\" will be cloned into the work profile, and then Android will ask to uninstall it from your personal profile.\n\nOnly the app moves. Its data cannot be moved: the copy in the work profile starts empty, and the data of the personal copy is deleted when it is uninstalled.</string>
+    <string name="next_steps_title">\"%s\" is in the work profile</string>
+    <string name="next_step_shortcut">Add a shortcut to the home screen</string>
+    <string name="next_step_manage">Review its permissions and settings</string>
+    <string name="next_step_keyboard">Use it as the keyboard in the work profile</string>
+    <string name="next_steps_done">Done</string>
+    <string name="next_steps_never">Don\'t show again</string>
+    <string name="manage_unavailable">This app could not be found in the work profile.</string>
+    <string name="manage_about">About</string>
+    <string name="manage_version">%1$s\nVersion %2$s</string>
+    <string name="manage_updates">Updates</string>
+    <string name="manage_updates_shared">This is the same app as the one in your personal profile, stored once on the phone. When it is updated, both are updated together. Only the data is separate.</string>
+    <string name="manage_updates_work_only">This app exists only in the work profile. It is updated by the app store inside the work profile, or by installing a newer version into it.</string>
+    <string name="manage_app_info">System app info of the work copy</string>
+    <string name="manage_app_info_desc">Storage, battery, permissions and force stop for the copy in the work profile.</string>
+    <string name="manage_notifications">Notifications of the work copy</string>
+    <string name="manage_notifications_desc">Opens the notification settings of the copy in the work profile.</string>
+    <string name="manage_state">Control</string>
+    <string name="manage_is_frozen">This app is frozen</string>
+    <string name="manage_is_frozen_desc">Unfreeze it from the app list to pause or restart it.</string>
+    <string name="manage_suspended">Paused</string>
+    <string name="manage_suspended_desc">The app cannot be opened and stays silent, but keeps its icon, widgets and settings.</string>
+    <string name="manage_suspend_refused">Android does not allow this app to be paused.</string>
+    <string name="manage_restart">Restart the app</string>
+    <string name="manage_restart_desc">Stops everything the app is running. It starts clean the next time you open it.</string>
+    <string name="manage_restart_done">\"%s\" was stopped</string>
+    <string name="manage_reset">Reset the app</string>
+    <string name="manage_reset_desc">Deletes the data of the copy in the work profile. The personal copy is not touched.</string>
+    <string name="manage_reset_confirm">Delete all data of \"%s\" inside the work profile? Accounts, settings and files of that copy are lost. This cannot be undone.</string>
+    <string name="manage_reset_button">Delete data</string>
+    <string name="manage_reset_done">The data of \"%s\" is being deleted</string>
+    <string name="manage_uninstall_blocked">Protect from uninstalling</string>
+    <string name="manage_uninstall_blocked_desc">The copy in the work profile cannot be uninstalled until you switch this off.</string>
+    <string name="manage_calendar">Show its work calendar in the personal profile</string>
+    <string name="manage_calendar_desc">For calendar apps: lets the same app in your personal profile display events of the work profile.</string>
+    <string name="manage_permissions">Permissions</string>
+    <string name="manage_permissions_hint">Decide for the app instead of being asked. Android lets Shelter refuse any permission, but not hand out camera, microphone, location or body sensors: those you still allow yourself when the app asks.</string>
+    <string name="permission_state_default">Let the app ask</string>
+    <string name="permission_state_granted">Always allow</string>
+    <string name="permission_state_denied">Always refuse</string>
+    <string name="permission_now_granted">allowed now</string>
+    <string name="permission_now_denied">not allowed now</string>
+    <string name="permission_policy">When a work app asks for a permission</string>
+    <string name="permission_policy_prompt">Ask me (normal)</string>
+    <string name="permission_policy_deny">Refuse automatically</string>
+    <string name="permission_policy_grant">Allow automatically (except camera, microphone, location and sensors)</string>
 </resources>

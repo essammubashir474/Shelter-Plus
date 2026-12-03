@@ -57,6 +57,15 @@ public class ServiceCommands {
     public static final String SET_CALENDAR_ALLOWED = "setCalendarAllowed";
     public static final String SET_QUIET_MODE = "setQuietMode";
     public static final String SET_PREF = "setPref";
+    public static final String GET_INSTALL_STATES = "getInstallStates";
+    public static final String ENABLE_SYSTEM_APPS = "enableSystemApps";
+    public static final String SET_PERMISSION_POLICY = "setPermissionPolicy";
+
+    // Values of GET_INSTALL_STATES
+    public static final int STATE_UNKNOWN = 0;
+    public static final int STATE_NOT_INSTALLED = 1;
+    public static final int STATE_INSTALLED = 2;
+    public static final int STATE_FROZEN = 3;
 
     public static final String RESTART_NEEDED =
             "Restart your phone once, then try again. Android has not picked up the rights of this Shelter version yet.";
@@ -188,6 +197,7 @@ public class ServiceCommands {
                 } catch (RuntimeException e) {
                     // Unknown
                 }
+                result.putInt("permissionPolicy", dpm.getPermissionPolicy(admin));
                 result.putBundle("policies", ProfilePolicies.getAll());
                 return result;
             }
@@ -397,6 +407,59 @@ public class ServiceCommands {
 
             case SET_QUIET_MODE:
                 return setQuietMode(context, args.getBoolean("enabled"), -1);
+
+            case GET_INSTALL_STATES: {
+                String[] packages = args.getStringArray("packages");
+                if (packages == null) return error("No packages");
+                int[] states = new int[packages.length];
+                for (int i = 0; i < packages.length; i++) {
+                    try {
+                        ApplicationInfo info = pm.getApplicationInfo(packages[i],
+                                PackageManager.MATCH_UNINSTALLED_PACKAGES);
+                        if (dpm.isApplicationHidden(admin, packages[i])) {
+                            states[i] = STATE_FROZEN;
+                        } else if ((info.flags & ApplicationInfo.FLAG_INSTALLED) != 0) {
+                            states[i] = STATE_INSTALLED;
+                        } else {
+                            states[i] = STATE_NOT_INSTALLED;
+                        }
+                    } catch (PackageManager.NameNotFoundException e) {
+                        states[i] = STATE_UNKNOWN;
+                    }
+                }
+                Bundle result = ok();
+                result.putIntArray("states", states);
+                return result;
+            }
+
+            case ENABLE_SYSTEM_APPS: {
+                String[] packages = args.getStringArray("packages");
+                if (packages == null) return error("No packages");
+                ArrayList<String> failed = new ArrayList<>();
+                for (String pkg : packages) {
+                    try {
+                        dpm.enableSystemApp(admin, pkg);
+                        dpm.setApplicationHidden(admin, pkg, false);
+                    } catch (RuntimeException e) {
+                        DebugLog.e("Could not turn on " + pkg, e);
+                        failed.add(pkg);
+                    }
+                }
+                Bundle result = ok();
+                result.putStringArray("failed", failed.toArray(new String[0]));
+                return result;
+            }
+
+            case SET_PERMISSION_POLICY: {
+                int policy = args.getInt("policy");
+                if (policy != DevicePolicyManager.PERMISSION_POLICY_PROMPT
+                        && policy != DevicePolicyManager.PERMISSION_POLICY_AUTO_GRANT
+                        && policy != DevicePolicyManager.PERMISSION_POLICY_AUTO_DENY) {
+                    return error("Invalid policy");
+                }
+                dpm.setPermissionPolicy(admin, policy);
+                return ok();
+            }
 
             default:
                 return null;

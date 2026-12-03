@@ -168,6 +168,10 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
                 if (info.isHidden()) {
                     String label = String.format(mLabelDisabled, info.getLabel());
                     mTitle.setText(label);
+                } else if (info.isSuspended()) {
+                    mTitle.setText(String.format(mLabelSuspended, info.getLabel()));
+                } else if (!info.isInstalled()) {
+                    mTitle.setText(String.format(mLabelNotInstalled, info.getLabel()));
                 } else {
                     mTitle.setText(info.getLabel());
                 }
@@ -228,6 +232,21 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     private IShelterService mService;
     private Drawable mDefaultIcon;
     private String mLabelDisabled;
+    private String mLabelSuspended;
+    private String mLabelNotInstalled;
+
+    // How the list is ordered and which part of it is shown
+    static final int SORT_FROZEN_LAST = 0;
+    static final int SORT_NAME = 1;
+    static final int SORT_FROZEN_FIRST = 2;
+    static final int SORT_RECENTLY_UPDATED = 3;
+    static final int FILTER_ALL = 0;
+    static final int FILTER_FROZEN = 1;
+    static final int FILTER_NOT_FROZEN = 2;
+    static final int FILTER_SUSPENDED = 3;
+    static final int FILTER_USER_APPS = 4;
+    private int mSortMode = SORT_FROZEN_LAST;
+    private int mFilterMode = FILTER_ALL;
     private Map<String, Bitmap> mIconCache = new HashMap<>();
     private ContextMenuHandler mContextMenuHandler = null;
     private ActionModeHandler mActionModeHandler = null;
@@ -297,20 +316,64 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
         notifyChange();
     }
 
+    void setSortAndFilter(int sortMode, int filterMode) {
+        mSortMode = sortMode;
+        mFilterMode = filterMode;
+        notifyChange();
+    }
+
+    // Select everything that is currently shown (multi-select mode only)
+    void selectAll() {
+        if (!mMultiSelectMode) return;
+        for (int i = 0; i < mList.size(); i++) {
+            if (!mSelectedIndices.contains(i)) mSelectedIndices.add(i);
+        }
+        notifyDataSetChanged();
+    }
+
+    int getSelectedCount() {
+        return mSelectedIndices.size();
+    }
+
+    private boolean matchesFilter(ApplicationInfoWrapper app) {
+        switch (mFilterMode) {
+            case FILTER_FROZEN:
+                return app.isHidden();
+            case FILTER_NOT_FROZEN:
+                return !app.isHidden();
+            case FILTER_SUSPENDED:
+                return app.isSuspended();
+            case FILTER_USER_APPS:
+                return !app.isSystem();
+            default:
+                return true;
+        }
+    }
+
+    private int compare(ApplicationInfoWrapper x, ApplicationInfoWrapper y) {
+        if (mSortMode == SORT_FROZEN_LAST || mSortMode == SORT_FROZEN_FIRST) {
+            if (x.isHidden() != y.isHidden()) {
+                boolean xFirst = (mSortMode == SORT_FROZEN_FIRST) == x.isHidden();
+                return xFirst ? -1 : 1;
+            }
+        } else if (mSortMode == SORT_RECENTLY_UPDATED) {
+            if (x.getLastUpdateTime() != y.getLastUpdateTime()) {
+                return x.getLastUpdateTime() > y.getLastUpdateTime() ? -1 : 1;
+            }
+        }
+        return x.getLabel().compareToIgnoreCase(y.getLabel());
+    }
+
     // Call this on ACTUAL data set change and/or search query change
     private void notifyChange() {
         mList.clear();
-        if (mSearchQuery == null) {
-            // No search query, do not filter
-            mList.addAll(mOrigList);
-        } else {
-            // Filter by search query
-            mList.addAll(mOrigList.stream()
-                    .filter((app) ->
-                            app.getPackageName().toLowerCase().contains(mSearchQuery)
-                                    || app.getLabel().toLowerCase().contains(mSearchQuery))
-                    .collect(Collectors.toList()));
-        }
+        mList.addAll(mOrigList.stream()
+                .filter((app) -> mSearchQuery == null
+                        || app.getPackageName().toLowerCase().contains(mSearchQuery)
+                        || app.getLabel().toLowerCase().contains(mSearchQuery))
+                .filter(this::matchesFilter)
+                .sorted(this::compare)
+                .collect(Collectors.toList()));
         notifyDataSetChanged();
     }
 
@@ -324,6 +387,8 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
         if (mLabelDisabled == null) {
             mLabelDisabled = viewGroup.getContext().getString(R.string.list_item_disabled);
+            mLabelSuspended = viewGroup.getContext().getString(R.string.list_item_suspended);
+            mLabelNotInstalled = viewGroup.getContext().getString(R.string.list_item_not_installed);
         }
         LayoutInflater inflater = LayoutInflater.from(viewGroup.getContext());
         View view = inflater.inflate(R.layout.app_list_item, viewGroup, false);

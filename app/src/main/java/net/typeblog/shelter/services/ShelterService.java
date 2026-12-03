@@ -105,9 +105,26 @@ public class ShelterService extends Service {
                                 continue;
                             }
 
+                            // An app of the user that is neither installed nor frozen here only
+                            // exists in another profile (or was removed with its data kept).
+                            // Listing it would show an app that is not there.
+                            if (!isSystem && !isInstalled && !isHidden) continue;
+
+                            String versionName = null;
+                            long lastUpdate = 0;
+                            try {
+                                android.content.pm.PackageInfo pkg = mPackageManager.getPackageInfo(
+                                        it.packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES);
+                                versionName = pkg.versionName;
+                                lastUpdate = pkg.lastUpdateTime;
+                            } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+                                // Not essential
+                            }
+
                             list.add(new ApplicationInfoWrapper(it)
                                     .loadLabel(mPackageManager, it)
-                                    .setHidden(isHidden));
+                                    .setHidden(isHidden)
+                                    .setVersion(versionName, lastUpdate));
                         } catch (RuntimeException e) {
                             // One misbehaving package must not take the whole list down
                             DebugLog.e("getApps: skipping " + it.packageName, e);

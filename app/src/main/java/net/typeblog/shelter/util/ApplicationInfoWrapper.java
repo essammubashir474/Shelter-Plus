@@ -28,6 +28,8 @@ public class ApplicationInfoWrapper implements Parcelable {
             info.mFlags = source.readInt();
             info.mEnabled = source.readByte() != 0;
             info.mIsHidden = source.readByte() != 0;
+            info.mVersionName = source.readString();
+            info.mLastUpdateTime = source.readLong();
             return info;
         }
     };
@@ -39,6 +41,8 @@ public class ApplicationInfoWrapper implements Parcelable {
     private int mFlags = 0;
     private boolean mEnabled = true;
     private boolean mIsHidden = false;
+    private String mVersionName = null;
+    private long mLastUpdateTime = 0;
 
     private ApplicationInfoWrapper() {}
 
@@ -65,6 +69,32 @@ public class ApplicationInfoWrapper implements Parcelable {
     public ApplicationInfoWrapper setHidden(boolean hidden) {
         mIsHidden = hidden;
         return this;
+    }
+
+    // Only used from ShelterService
+    public ApplicationInfoWrapper setVersion(String versionName, long lastUpdateTime) {
+        mVersionName = versionName;
+        mLastUpdateTime = lastUpdateTime;
+        return this;
+    }
+
+    public String getVersionName() {
+        return mVersionName;
+    }
+
+    public long getLastUpdateTime() {
+        return mLastUpdateTime;
+    }
+
+    // Whether the package is installed for the user this list belongs to. A system app that is
+    // present on the device but switched off in the work profile is not.
+    public boolean isInstalled() {
+        return (mFlags & ApplicationInfo.FLAG_INSTALLED) != 0;
+    }
+
+    // Paused by Shelter: stays installed and visible, but cannot be opened and stays silent
+    public boolean isSuspended() {
+        return (mFlags & ApplicationInfo.FLAG_SUSPENDED) != 0;
     }
 
     public String getPackageName() {
@@ -105,6 +135,8 @@ public class ApplicationInfoWrapper implements Parcelable {
         dest.writeInt(mFlags);
         dest.writeByte((byte) (mEnabled ? 1 : 0));
         dest.writeByte((byte) (mIsHidden ? 1 : 0));
+        dest.writeString(mVersionName);
+        dest.writeLong(mLastUpdateTime);
     }
 
     @Override

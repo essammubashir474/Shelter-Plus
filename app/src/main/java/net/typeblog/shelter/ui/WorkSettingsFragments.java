@@ -219,6 +219,45 @@ public class WorkSettingsFragments {
             addPolicy(lockdown, ProfilePolicies.BLOCK_UNKNOWN_SOURCES,
                     R.string.policy_block_unknown_sources, R.string.policy_block_unknown_sources_desc);
 
+            // What happens when an app asks for a permission, for every app of the profile
+            final int[] policyValues = new int[]{
+                    android.app.admin.DevicePolicyManager.PERMISSION_POLICY_PROMPT,
+                    android.app.admin.DevicePolicyManager.PERMISSION_POLICY_AUTO_DENY,
+                    android.app.admin.DevicePolicyManager.PERMISSION_POLICY_AUTO_GRANT,
+            };
+            final int[] policyLabels = new int[]{
+                    R.string.permission_policy_prompt, R.string.permission_policy_deny,
+                    R.string.permission_policy_grant,
+            };
+            Bundle status = call(ServiceCommands.GET_STATUS, null, false);
+            final int[] currentPolicy = new int[]{status == null
+                    ? policyValues[0] : status.getInt("permissionPolicy", policyValues[0])};
+            final Preference[] permissionPolicy = new Preference[1];
+            permissionPolicy[0] = addAction(apps, R.string.permission_policy, 0, () -> {
+                String[] choices = new String[policyLabels.length];
+                int selected = 0;
+                for (int i = 0; i < policyLabels.length; i++) {
+                    choices[i] = getString(policyLabels[i]);
+                    if (policyValues[i] == currentPolicy[0]) selected = i;
+                }
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.permission_policy)
+                        .setSingleChoiceItems(choices, selected, (dialog, which) -> {
+                            dialog.dismiss();
+                            Bundle args = new Bundle();
+                            args.putInt("policy", policyValues[which]);
+                            if (succeeded(call(ServiceCommands.SET_PERMISSION_POLICY, args, true))) {
+                                currentPolicy[0] = policyValues[which];
+                                permissionPolicy[0].setSummary(policyLabels[which]);
+                            }
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+            });
+            for (int i = 0; i < policyValues.length; i++) {
+                if (policyValues[i] == currentPolicy[0]) permissionPolicy[0].setSummary(policyLabels[i]);
+            }
+
             PreferenceCategory backup = addCategory(screen, R.string.category_backup);
             addPolicy(backup, ProfilePolicies.BACKUP_SERVICE,
                     R.string.policy_backup_service, R.string.policy_backup_service_desc);

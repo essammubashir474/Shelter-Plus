@@ -62,12 +62,38 @@ public class AppListFragment extends BaseFragment {
     private static final int MENU_ITEM_AUTO_FREEZE = 10007;
     private static final int MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET = 10008;
     private static final int MENU_ITEM_ALLOW_CROSS_PROFILE_INTERACTION = 10009;
+    private static final int MENU_ITEM_MANAGE = 10010;
+    private static final int MENU_ITEM_SUSPEND = 10011;
+    private static final int MENU_ITEM_UNSUSPEND = 10012;
+    private static final int MENU_ITEM_MOVE_TO_WORK = 10013;
+    private static final int MENU_ITEM_GROUPS = 10014;
+
+    // Items of the multi-select bar
+    private static final int MENU_BATCH_SELECT_ALL = 10101;
+    private static final int MENU_BATCH_FREEZE = 10102;
+    private static final int MENU_BATCH_UNFREEZE = 10103;
+    private static final int MENU_BATCH_SUSPEND = 10104;
+    private static final int MENU_BATCH_UNSUSPEND = 10105;
+    private static final int MENU_BATCH_ADD_TO_GROUP = 10106;
+    private static final int MENU_BATCH_CLONE = 10107;
+    private static final int MENU_BATCH_UNINSTALL = 10108;
+    private static final int MENU_BATCH_AUTO_FREEZE = 10109;
+
+    static final String PREF_SORT = "app_list_sort";
+    static final String PREF_FILTER = "app_list_filter";
+    static final String PREF_NEXT_STEPS = "next_steps_after_clone";
 
     private IShelterService mService = null;
     private boolean mIsRemote = false;
     private boolean mRefreshing = false;
     private Drawable mDefaultIcon = null;
     private ApplicationInfoWrapper mSelectedApp = null;
+
+    // Apps waiting to be cloned or uninstalled one after the other (multi-select)
+    private final java.util.ArrayDeque<ApplicationInfoWrapper> mQueue = new java.util.ArrayDeque<>();
+    private boolean mQueueIsInstall = false;
+    // "Move to work profile": the personal copy is removed once this package has been cloned
+    private String mMovePending = null;
 
     // Cache of allowed Cross-profile widget providers
     // Only useful if this fragment manages the work profile
@@ -171,17 +197,16 @@ public class AppListFragment extends BaseFragment {
             mSelectedApp = info;
             mList.showContextMenuForChild(v);
         });
-        if (mIsRemote) {
-            // Allow multi-select actions if this is in the work profile
-            // to allow things like multi-app unfreeze shortcuts
-            mAdapter.allowMultiSelect();
-            mAdapter.setActionModeHandler(this::createMultiSelectActionMode);
-            mAdapter.setActionModeCancelHandler(() -> {
-                if (mActionMode != null) {
-                    mActionMode.finish();
-                }
-            });
-        }
+        // Long-press selects several apps: to freeze, pause, group or uninstall them in the
+        // work profile, and to clone several at once from either list
+        mAdapter.allowMultiSelect();
+        mAdapter.setActionModeHandler(this::createMultiSelectActionMode);
+        mAdapter.setActionModeCancelHandler(() -> {
+            if (mActionMode != null) {
+                mActionMode.finish();
+            }
+        });
+        applySortAndFilter();
         mList.setAdapter(mAdapter);
         mList.setLayoutManager(new LinearLayoutManager(getActivity()));
         mList.setHasFixedSize(true);
@@ -236,6 +261,7 @@ public class AppListFragment extends BaseFragment {
 
                     runOnUiThread(() -> {
                         mSwipeRefresh.setRefreshing(false);
+                        applySortAndFilter();
                         mAdapter.setData(apps);
                         mRefreshing = false;
                     });
@@ -248,12 +274,64 @@ public class AppListFragment extends BaseFragment {
         }
     }
 
+    // Showing or hiding the selection bar makes the system lay the screen out again, and a list
+    // that is scrolled to its end comes back somewhere else: the next tap would then hit a
+    // different app than the one under the finger. Remember where the list is and put it back
+    // once the bar has changed.
+    private void pinListPosition() {
+        if (mList == null) return;
+        final LinearLayoutManager layoutManager = (LinearLayoutManager) mList.getLayoutManager();
+        if (layoutManager == null) return;
+        final int firstPosition = layoutManager.findFirstVisibleItemPosition();
+        final View firstView = layoutManager.findViewByPosition(firstPosition);
+        if (firstPosition == RecyclerView.NO_POSITION || firstView == null) return;
+        final int firstOffset = firstView.getTop() - mList.getPaddingTop();
+        final Runnable restore = () -> {
+            if (mList == null) return;
+            // Scrolling by the difference takes effect at once; asking for a position does
+            // not, because the layout request it relies on gets lost at this moment
+            View view = layoutManager.findViewByPosition(firstPosition);
+            if (view != null) {
+                int delta = (view.getTop() - mList.getPaddingTop()) - firstOffset;
+                if (delta != 0) mList.scrollBy(0, delta);
+            } else {
+                layoutManager.scrollToPositionWithOffset(firstPosition, firstOffset);
+            }
+        };
+        mList.post(restore);
+        mList.postDelayed(restore, 120);
+        mList.postDelayed(restore, 350);
+    }
+
     // Enter multi-select mode for work profile
     boolean createMultiSelectActionMode() {
+        pinListPosition();
+
         mActionMode = ((AppCompatActivity) getActivity()).startSupportActionMode(new ActionMode.Callback() {
             @Override
             public boolean onCreateActionMode(ActionMode mode, Menu menu) {
-                menu.add(Menu.NONE, MENU_ITEM_CREATE_UNFREEZE_SHORTCUT, Menu.NONE, R.string.create_unfreeze_shortcut)
+                menu.add(Menu.NONE, MENU_BATCH_SELECT_ALL, Menu.NONE, R.string.batch_select_all)
+                        .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                if (mIsRemote) {
+                    menu.add(Menu.NONE, MENU_BATCH_FREEZE, Menu.NONE, R.string.batch_freeze)
+                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                    menu.add(Menu.NONE, MENU_BATCH_UNFREEZE, Menu.NONE, R.string.batch_unfreeze)
+                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                    menu.add(Menu.NONE, MENU_BATCH_SUSPEND, Menu.NONE, R.string.batch_suspend)
+                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                    menu.add(Menu.NONE, MENU_BATCH_UNSUSPEND, Menu.NONE, R.string.batch_unsuspend)
+                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                    menu.add(Menu.NONE, MENU_BATCH_ADD_TO_GROUP, Menu.NONE, R.string.batch_add_to_group)
+                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                    menu.add(Menu.NONE, MENU_BATCH_AUTO_FREEZE, Menu.NONE, R.string.batch_auto_freeze)
+                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                    menu.add(Menu.NONE, MENU_ITEM_CREATE_UNFREEZE_SHORTCUT, Menu.NONE, R.string.create_unfreeze_shortcut)
+                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                }
+                menu.add(Menu.NONE, MENU_BATCH_CLONE, Menu.NONE,
+                                mIsRemote ? R.string.clone_to_main_profile : R.string.clone_to_work_profile)
+                        .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                menu.add(Menu.NONE, MENU_BATCH_UNINSTALL, Menu.NONE, R.string.uninstall_app)
                         .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
                 return true;
             }
@@ -266,6 +344,11 @@ public class AppListFragment extends BaseFragment {
 
             @Override
             public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
+                if (item.getItemId() == MENU_BATCH_SELECT_ALL) {
+                    mAdapter.selectAll();
+                    return true;
+                }
+
                 List<ApplicationInfoWrapper> list = mAdapter.getSelectedItems();
                 if (list == null) {
                     // We can't perform any action on nothing
@@ -280,6 +363,47 @@ public class AppListFragment extends BaseFragment {
                         loadIconAndAddUnfreezeShortcut(list.get(0), list);
                         mode.finish();
                         return true;
+                    case MENU_BATCH_FREEZE:
+                    case MENU_BATCH_UNFREEZE:
+                        mode.finish();
+                        batchSetFrozen(list, item.getItemId() == MENU_BATCH_FREEZE);
+                        return true;
+                    case MENU_BATCH_SUSPEND:
+                    case MENU_BATCH_UNSUSPEND:
+                        mode.finish();
+                        batchSetSuspended(list, item.getItemId() == MENU_BATCH_SUSPEND);
+                        return true;
+                    case MENU_BATCH_ADD_TO_GROUP:
+                        mode.finish();
+                        showAddToGroupDialog(list);
+                        return true;
+                    case MENU_BATCH_AUTO_FREEZE:
+                        mode.finish();
+                        for (ApplicationInfoWrapper app : list) {
+                            if (!LocalStorageManager.getInstance().stringListContains(
+                                    LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, app.getPackageName())) {
+                                LocalStorageManager.getInstance().appendStringList(
+                                        LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, app.getPackageName());
+                            }
+                        }
+                        Toast.makeText(getContext(), getResources().getQuantityString(
+                                R.plurals.batch_auto_freeze_done, list.size(), list.size()), Toast.LENGTH_SHORT).show();
+                        return true;
+                    case MENU_BATCH_CLONE:
+                    case MENU_BATCH_UNINSTALL: {
+                        boolean isInstall = item.getItemId() == MENU_BATCH_CLONE;
+                        // System apps cannot be removed, and are switched on rather than cloned
+                        List<ApplicationInfoWrapper> usable = list.stream()
+                                .filter((app) -> isInstall ? (mIsRemote ? !app.isSystem() : true) : !app.isSystem())
+                                .collect(Collectors.toList());
+                        mode.finish();
+                        if (usable.isEmpty()) {
+                            Toast.makeText(getContext(), R.string.batch_nothing_to_do, Toast.LENGTH_SHORT).show();
+                        } else {
+                            startQueue(usable, isInstall);
+                        }
+                        return true;
+                    }
                 }
 
                 return false;
@@ -287,6 +411,7 @@ public class AppListFragment extends BaseFragment {
 
             @Override
             public void onDestroyActionMode(ActionMode mode) {
+                pinListPosition();
                 mActionMode = null;
                 mAdapter.cancelMultiSelectMode();
             }
@@ -308,8 +433,15 @@ public class AppListFragment extends BaseFragment {
                 menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.unfreeze_and_launch);
             } else {
                 menu.add(Menu.NONE, MENU_ITEM_FREEZE, Menu.NONE, R.string.freeze_app);
-                menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.launch);
+                if (mSelectedApp.isSuspended()) {
+                    menu.add(Menu.NONE, MENU_ITEM_UNSUSPEND, Menu.NONE, R.string.unsuspend_app);
+                } else {
+                    menu.add(Menu.NONE, MENU_ITEM_SUSPEND, Menu.NONE, R.string.suspend_app);
+                    menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.launch);
+                }
             }
+            menu.add(Menu.NONE, MENU_ITEM_MANAGE, Menu.NONE, R.string.manage_app);
+            menu.add(Menu.NONE, MENU_ITEM_GROUPS, Menu.NONE, R.string.batch_add_to_group);
             // Cross-profile widget / packages settings is also limited to work profile
             MenuItem crossProfileWdiegt =
                     menu.add(Menu.NONE, MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET, Menu.NONE,
@@ -338,6 +470,8 @@ public class AppListFragment extends BaseFragment {
             menu.add(Menu.NONE, MENU_ITEM_CREATE_UNFREEZE_SHORTCUT, Menu.NONE, R.string.create_unfreeze_shortcut);
         } else {
             menu.add(Menu.NONE, MENU_ITEM_CLONE, Menu.NONE, R.string.clone_to_work_profile);
+            if (!mSelectedApp.isSystem())
+                menu.add(Menu.NONE, MENU_ITEM_MOVE_TO_WORK, Menu.NONE, R.string.move_to_work_profile);
         }
 
         if (!mSelectedApp.isSystem()) {
@@ -377,6 +511,30 @@ public class AppListFragment extends BaseFragment {
                 return true;
             case MENU_ITEM_UNINSTALL:
                 installOrUninstall(mSelectedApp, false);
+                return true;
+            case MENU_ITEM_MOVE_TO_WORK: {
+                final ApplicationInfoWrapper app = mSelectedApp;
+                new AlertDialog.Builder(getContext())
+                        .setTitle(R.string.move_to_work_profile)
+                        .setMessage(getString(R.string.move_to_work_profile_desc, app.getLabel()))
+                        .setPositiveButton(R.string.first_run_alert_continue, (dialog, which) -> {
+                            mMovePending = app.getPackageName();
+                            installOrUninstall(app, true);
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+                return true;
+            }
+            case MENU_ITEM_SUSPEND:
+            case MENU_ITEM_UNSUSPEND:
+                batchSetSuspended(java.util.Collections.singletonList(mSelectedApp),
+                        item.getItemId() == MENU_ITEM_SUSPEND);
+                return true;
+            case MENU_ITEM_MANAGE:
+                openManagePage(mSelectedApp);
+                return true;
+            case MENU_ITEM_GROUPS:
+                showAddToGroupDialog(java.util.Collections.singletonList(mSelectedApp));
                 return true;
             case MENU_ITEM_FREEZE:
                 try {
@@ -549,6 +707,8 @@ public class AppListFragment extends BaseFragment {
     }
 
     private void showShizukuFallbackDialog(final ApplicationInfoWrapper app, String message, boolean offerRestart) {
+        // Whatever was lined up behind this app waits for the user's decision here
+        mQueue.clear();
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext())
                 .setMessage(message)
                 .setPositiveButton(R.string.shizuku_use_system_installer, (dialog, which) ->
@@ -563,17 +723,159 @@ public class AppListFragment extends BaseFragment {
 
     void installAppCallback(int result, ApplicationInfoWrapper app, boolean isInstall) {
         if (!isAdded()) return;
+        boolean moving = isInstall && app.getPackageName().equals(mMovePending);
+        if (isInstall) mMovePending = null;
         if (result == Activity.RESULT_OK) {
             String message = getString(isInstall ? R.string.clone_success : R.string.uninstall_success);
             message = String.format(message, app.getLabel());
             Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
             LocalBroadcastManager.getInstance(getContext())
                     .sendBroadcast(new Intent(BROADCAST_REFRESH));
+            if (moving) {
+                // The clone is in place; now the copy in this profile can go
+                installOrUninstallWithSystemInstaller(app, false);
+                return;
+            }
+            if (isInstall && !mIsRemote && mQueue.isEmpty()) showNextSteps(app);
         } else if (result == ShelterService.RESULT_CANNOT_INSTALL_SYSTEM_APP) {
             Toast.makeText(getContext(),
                     getString(isInstall ? R.string.clone_fail_system_app :
                             R.string.uninstall_fail_system_app), Toast.LENGTH_SHORT).show();
         }
+        nextInQueue();
+    }
+
+    // ---- several apps at once ----
+    private void startQueue(List<ApplicationInfoWrapper> apps, boolean isInstall) {
+        mQueue.clear();
+        mQueue.addAll(apps);
+        mQueueIsInstall = isInstall;
+        nextInQueue();
+    }
+
+    private void nextInQueue() {
+        ApplicationInfoWrapper next = mQueue.poll();
+        if (next != null) installOrUninstall(next, mQueueIsInstall);
+    }
+
+    private Bundle callService(String method, Bundle args) {
+        try {
+            Bundle result = mService.call(method, args);
+            if (result != null && !result.getBoolean("ok", false)) {
+                Toast.makeText(getContext(), getString(R.string.command_failed, result.getString("error")),
+                        Toast.LENGTH_LONG).show();
+            }
+            return result;
+        } catch (RemoteException | RuntimeException e) {
+            DebugLog.e("Could not run " + method, e);
+            Toast.makeText(getContext(), R.string.work_profile_unreachable, Toast.LENGTH_LONG).show();
+            return null;
+        }
+    }
+
+    private static String[] packagesOf(List<ApplicationInfoWrapper> apps) {
+        return apps.stream().map(ApplicationInfoWrapper::getPackageName).toArray(String[]::new);
+    }
+
+    private void reportBatch(Bundle result, int total, int messageRes) {
+        if (result == null || !result.getBoolean("ok", false)) return;
+        String[] failed = result.getStringArray("failed");
+        int done = total - (failed == null ? 0 : failed.length);
+        Toast.makeText(getContext(), getResources().getQuantityString(messageRes, done, done), Toast.LENGTH_SHORT).show();
+        refresh();
+    }
+
+    private void batchSetFrozen(List<ApplicationInfoWrapper> apps, boolean frozen) {
+        Bundle args = net.typeblog.shelter.services.ServiceCommands.packages(packagesOf(apps));
+        args.putBoolean("frozen", frozen);
+        reportBatch(callService(net.typeblog.shelter.services.ServiceCommands.SET_FROZEN, args), apps.size(),
+                frozen ? R.plurals.batch_frozen : R.plurals.batch_unfrozen);
+    }
+
+    private void batchSetSuspended(List<ApplicationInfoWrapper> apps, boolean suspended) {
+        Bundle args = net.typeblog.shelter.services.ServiceCommands.packages(packagesOf(apps));
+        args.putBoolean("suspended", suspended);
+        reportBatch(callService(net.typeblog.shelter.services.ServiceCommands.SET_SUSPENDED, args), apps.size(),
+                suspended ? R.plurals.batch_suspended : R.plurals.batch_unsuspended);
+    }
+
+    private void applySortAndFilter() {
+        if (mAdapter == null) return;
+        LocalStorageManager storage = LocalStorageManager.getInstance();
+        mAdapter.setSortAndFilter(storage.getInt(PREF_SORT, AppListAdapter.SORT_FROZEN_LAST),
+                storage.getInt(PREF_FILTER, AppListAdapter.FILTER_ALL));
+    }
+
+    // ---- groups ----
+    private void showAddToGroupDialog(List<ApplicationInfoWrapper> apps) {
+        final List<String> packages = java.util.Arrays.asList(packagesOf(apps));
+        final String[] existing = net.typeblog.shelter.util.AppGroups.names();
+        final String[] items = new String[existing.length + 1];
+        System.arraycopy(existing, 0, items, 0, existing.length);
+        items[existing.length] = getString(R.string.group_new);
+        new AlertDialog.Builder(getContext())
+                .setTitle(R.string.batch_add_to_group)
+                .setItems(items, (dialog, which) -> {
+                    if (which < existing.length) {
+                        net.typeblog.shelter.util.AppGroups.add(existing[which], packages);
+                        Toast.makeText(getContext(), getString(R.string.group_added, existing[which]),
+                                Toast.LENGTH_SHORT).show();
+                    } else {
+                        final android.widget.EditText input = new android.widget.EditText(getContext());
+                        input.setHint(R.string.group_name_hint);
+                        input.setSingleLine();
+                        new AlertDialog.Builder(getContext())
+                                .setTitle(R.string.group_new)
+                                .setView(input)
+                                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                                    String name = net.typeblog.shelter.util.AppGroups.cleanName(input.getText().toString());
+                                    if (name.isEmpty()) return;
+                                    net.typeblog.shelter.util.AppGroups.add(name, packages);
+                                    Toast.makeText(getContext(), getString(R.string.group_added, name),
+                                            Toast.LENGTH_SHORT).show();
+                                })
+                                .setNegativeButton(android.R.string.cancel, null)
+                                .show();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    // ---- one app ----
+    private void openManagePage(ApplicationInfoWrapper app) {
+        MainActivity activity = (MainActivity) getActivity();
+        if (activity == null || activity.getWorkService() == null) return;
+        Intent intent = new Intent(activity, SettingsActivity.class);
+        Bundle extras = new Bundle();
+        extras.putBinder("profile_service", activity.getWorkService().asBinder());
+        intent.putExtra("extras", extras);
+        intent.putExtra("page", "manage");
+        intent.putExtra("package", app.getPackageName());
+        intent.putExtra("label", app.getLabel());
+        startActivity(intent);
+    }
+
+    // What people usually want right after cloning an app into the work profile
+    private void showNextSteps(final ApplicationInfoWrapper app) {
+        if (!LocalStorageManager.getInstance().getBoolean(PREF_NEXT_STEPS, true)) return;
+        final List<String> labels = new ArrayList<>();
+        final List<Runnable> actions = new ArrayList<>();
+        labels.add(getString(R.string.next_step_shortcut));
+        actions.add(() -> loadIconAndAddUnfreezeShortcut(app, null));
+        labels.add(getString(R.string.next_step_manage));
+        actions.add(() -> openManagePage(app));
+        if (Utility.isInputMethod(getContext(), app.getPackageName())) {
+            labels.add(getString(R.string.next_step_keyboard));
+            actions.add(() -> Utility.openWorkProfileSettings(getContext(), "keyboard", null));
+        }
+        new AlertDialog.Builder(getContext())
+                .setTitle(getString(R.string.next_steps_title, app.getLabel()))
+                .setItems(labels.toArray(new String[0]), (dialog, which) -> actions.get(which).run())
+                .setPositiveButton(R.string.next_steps_done, null)
+                .setNeutralButton(R.string.next_steps_never, (dialog, which) ->
+                        LocalStorageManager.getInstance().setBoolean(PREF_NEXT_STEPS, false))
+                .show();
     }
 
     void loadIconAndAddUnfreezeShortcut(final ApplicationInfoWrapper app, final List<ApplicationInfoWrapper> linkedApps) {
