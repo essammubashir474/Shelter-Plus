@@ -542,7 +542,7 @@
     <string name="apps_new_dialog_show">看看</string>
     <string name="apps_rebuild">根据列表重建工作资料</string>
     <string name="apps_rebuild_file">选择应用列表</string>
-    <string name="apps_rebuild_file_desc">Shelter 导出的列表（概览、备份与帮助）、Shelter Plus 切换助手的列表，或任何包含包名的文本。列表中已安装在个人资料中的应用都会被克隆。</string>
+    <string name="apps_rebuild_file_desc">Shelter 导出的列表（概览、备份与帮助）、Shelter Plus Switcher 应用保存的列表（用于从原版 Shelter 迁移），或任何包含包名的文本。列表中已安装在个人资料中的应用都会被克隆。</string>
     <string name="apps_rebuild_nothing">列表中的所有应用都已在工作资料中。</string>
     <string name="apps_rebuild_missing">以下应用在列表中，但没有安装在你的个人资料中。请先安装它们（或直接安装到工作资料中）：</string>
     <string name="apps_rebuild_continue">克隆其余应用</string>
@@ -712,7 +712,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">拦截工作应用中的广告和跟踪器</string>
-    <string name="netplus_filter_cutoff">过滤器开启期间，被你断网的工作应用（已断网、不在联网时段内，或设为「仅在应用打开时联网」）将无法再解析任何域名，因此新的连接都会失败。已经建立的连接可能会继续工作，直到它关闭为止。</string>
+    <string name="netplus_filter_cutoff">被你断网的应用（被禁止联网、不在联网时段内，或设为「仅在应用打开时联网」）需要 Shelter 的 VPN 才能被完全拦截。只要有应用处于断网状态，过滤器就会暂停；你可以在下方更改这一点。</string>
     <string name="netplus_filter_desc">一份包含约 8 万个广告、跟踪和恶意软件域名的列表，工作应用将无法再访问这些域名</string>
     <string name="netplus_filter_confirm">Shelter 会成为工作资料的 VPN，但只有 DNS 查询（应用请求的域名）会经过它；其他流量都直接连接互联网。列表中的域名会得到「域名不存在」的回应；其他域名照常向你所在网络的 DNS 服务器查询。\n\n工作资料只能有一个 VPN：开启此功能期间，你在工作资料中使用的 VPN 应用会被替换。使用自带加密 DNS 的应用可以绕过它。\n\n该列表为 StevenBlack hosts 列表（MIT 许可），已内置在应用中。</string>
     <string name="netplus_filter_on">开启</string>
@@ -827,7 +827,7 @@
     <string name="nfc_failed">无法写入标签。请拿稳后重试。</string>
     <string name="condition_entry">MacroDroid 和 Tasker 的条件</string>
     <string name="condition_entry_desc">让它们等待「某个 Shelter 模式已开启」或「专注时段进行中」</string>
-    <string name="condition_entry_text">在 MacroDroid 中添加一个约束（或在 Tasker 中添加一个状态），类型选「Tasker/Locale Plugin」，然后选择「Shelter Plus 条件」。选择一个模式，或者「专注时段进行中」。\n\n模式或专注时段发生变化时，Shelter 会通知自动化应用；这会用到「同步工作截图」保持的连接，并适用于在 Shelter 自身界面中所做的更改。</string>
+    <string name="condition_entry_text">在 MacroDroid 中添加一个约束（或在 Tasker 中添加一个状态），类型选「Tasker/Locale Plugin」，然后选择「Shelter Plus 条件」。选择一个模式，或者「专注时段进行中」。\n\n模式或专注时段发生变化时，Shelter 会通知自动化应用。在 Shelter 自身界面中所做的更改会立即送达；在其他地方（定时、规则、图块）所做的更改则需要「同步工作截图」保持的连接。</string>
     <string name="condition_plugin_label">Shelter Plus 条件</string>
     <string name="condition_title">Shelter Plus：以下情况时成立…</string>
     <string name="condition_focus">专注时段进行中</string>
@@ -876,4 +876,12 @@
     <string name="search_settings_hint">搜索所有设置和功能</string>
     <string name="search_settings_empty">输入一个词，例如「剪贴板」「VPN」或「就寝」。</string>
     <string name="search_settings_none">没有找到与「%1$s」相关的内容。</string>
+    <string name="modes_kids_locked">儿童模式已开启。只有机主才能切换模式：请打开 Shelter 并解锁。</string>
+    <string name="netplus_filter_paused">目前已暂停：有应用被断网，正受到完全拦截</string>
+    <string name="netplus_soft_cutoff">应用断网时继续过滤</string>
+    <string name="netplus_soft_cutoff_desc">这样一来，断网的应用只是无法解析域名，拦截效果较弱：它们仍可通过固定地址、自带的加密 DNS、某个工作应用不久前刚解析过的域名，或已经建立的连接访问服务器。</string>
+    <string name="look_simple">简洁视图</string>
+    <string name="look_simple_desc">Plus 标签页只显示日常功能。其他功能都留在原处，关闭此选项后就会重新显示。</string>
+    <string name="hub_show_all">显示全部功能</string>
+    <string name="hub_show_all_desc">简洁视图已开启。点按即可查看全部内容。</string>
 </resources>

@@ -545,7 +545,7 @@
     <string name="apps_new_dialog_show">मुझे दिखाएं</string>
     <string name="apps_rebuild">सूची से वर्क प्रोफ़ाइल दोबारा बनाएं</string>
     <string name="apps_rebuild_file">ऐप की सूची चुनें</string>
-    <string name="apps_rebuild_file_desc">Shelter जो सूची एक्सपोर्ट करता है (झलक, बैकअप और मदद), Shelter Plus स्विचर की सूची, या पैकेज नामों वाला कोई भी टेक्स्ट। इसमें जो कुछ भी आपकी निजी प्रोफ़ाइल में इंस्टॉल है, वह क्लोन हो जाएगा।</string>
+    <string name="apps_rebuild_file_desc">Shelter जो सूची एक्सपोर्ट करता है (झलक, बैकअप और मदद), Shelter Plus Switcher ऐप की सेव की गई सूची (मूल Shelter से आने के लिए), या पैकेज नामों वाला कोई भी टेक्स्ट। इसमें जो कुछ भी आपकी निजी प्रोफ़ाइल में इंस्टॉल है, वह क्लोन हो जाएगा।</string>
     <string name="apps_rebuild_nothing">सूची में सब कुछ पहले से वर्क प्रोफ़ाइल में है।</string>
     <string name="apps_rebuild_missing">ये ऐप सूची में हैं, लेकिन आपकी निजी प्रोफ़ाइल में इंस्टॉल नहीं हैं। पहले इन्हें इंस्टॉल करें (या सीधे वर्क प्रोफ़ाइल में इंस्टॉल करें):</string>
     <string name="apps_rebuild_continue">बाकी क्लोन करें</string>
@@ -717,7 +717,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">वर्क ऐप में विज्ञापन और ट्रैकर ब्लॉक करें</string>
-    <string name="netplus_filter_cutoff">फ़िल्टर चालू रहते, जिन वर्क ऐप का इंटरनेट आपने काटा है (ब्लॉक किए गए, अपने इंटरनेट वाले घंटों से बाहर, या “सिर्फ़ ऐप खुला होने पर इंटरनेट” वाले), वे कोई भी नाम नहीं ढूंढ सकते, इसलिए नए कनेक्शन नहीं बन पाते। जो कनेक्शन पहले से खुला था, वह बंद होने तक काम करता रह सकता है।</string>
+    <string name="netplus_filter_cutoff">जिन ऐप का इंटरनेट आपने काटा है (ब्लॉक किए गए, अपने इंटरनेट वाले घंटों से बाहर, या “सिर्फ़ ऐप खुला होने पर इंटरनेट” वाले), उन्हें पूरी तरह ब्लॉक करने के लिए Shelter का VPN चाहिए। जब तक किसी ऐप का इंटरनेट कटा है, फ़िल्टर रुका रहता है; आप इसे नीचे बदल सकते हैं।</string>
     <string name="netplus_filter_desc">लगभग 80,000 विज्ञापन, ट्रैकिंग और मैलवेयर डोमेन की सूची, जिन तक वर्क ऐप अब नहीं पहुंच सकते</string>
     <string name="netplus_filter_confirm">Shelter वर्क प्रोफ़ाइल का VPN बन जाता है, लेकिन इससे होकर सिर्फ़ DNS लुकअप (वे नाम जो ऐप पूछते हैं) गुज़रते हैं; बाकी सब सीधे इंटरनेट पर जाता है। सूची में मौजूद नामों को “ऐसा कोई डोमेन नहीं” जवाब मिलता है; बाकी नाम पहले की तरह आपके नेटवर्क के DNS सर्वर से पूछे जाते हैं।\n\nवर्क प्रोफ़ाइल में सिर्फ़ एक VPN हो सकता है: इसके चालू रहते, वर्क प्रोफ़ाइल के अंदर आप जो VPN ऐप इस्तेमाल करते हैं, उसकी जगह यह ले लेता है। अपना एन्क्रिप्ट किया हुआ DNS इस्तेमाल करने वाले ऐप इससे बचकर निकल सकते हैं।\n\nयह सूची StevenBlack hosts सूची (MIT लाइसेंस) है, जो ऐप में ही शामिल है।</string>
     <string name="netplus_filter_on">चालू करें</string>
@@ -832,7 +832,7 @@
     <string name="nfc_failed">टैग पर लिखा नहीं जा सका। इसे स्थिर पकड़ें और फिर से कोशिश करें।</string>
     <string name="condition_entry">MacroDroid और Tasker के लिए शर्तें</string>
     <string name="condition_entry_desc">उन्हें “Shelter का कोई मोड चालू है” या “फ़ोकस सेशन चल रहा है” का इंतज़ार करने दें</string>
-    <string name="condition_entry_text">MacroDroid में एक कंस्ट्रेंट (या Tasker में एक स्टेट) जोड़ें, जिसका प्रकार “Tasker/Locale Plugin” हो, और “Shelter Plus की शर्त” चुनें। कोई मोड चुनें, या “फ़ोकस सेशन चल रहा है”।\n\nमोड या फ़ोकस सेशन बदलने पर Shelter ऑटोमेशन ऐप को बताता है; इसके लिए वह उस कनेक्शन का इस्तेमाल करता है जिसे “Sync Work Screenshots” खुला रखता है, और Shelter की अपनी स्क्रीन से किए गए बदलाव भी बताता है।</string>
+    <string name="condition_entry_text">MacroDroid में एक कंस्ट्रेंट (या Tasker में एक स्टेट) जोड़ें, जिसका प्रकार “Tasker/Locale Plugin” हो, और “Shelter Plus की शर्त” चुनें। कोई मोड चुनें, या “फ़ोकस सेशन चल रहा है”।\n\nमोड या फ़ोकस सेशन बदलने पर Shelter ऑटोमेशन ऐप को बताता है। Shelter की अपनी स्क्रीन पर किए गए बदलाव तुरंत पहुंचते हैं; कहीं और किए गए बदलावों (शेड्यूल, नियम, टाइल) के लिए वह कनेक्शन चाहिए जिसे “Sync Work Screenshots” खुला रखता है।</string>
     <string name="condition_plugin_label">Shelter Plus की शर्त</string>
     <string name="condition_title">Shelter Plus: तब तक सही, जब तक…</string>
     <string name="condition_focus">फ़ोकस सेशन चल रहा है</string>
@@ -882,4 +882,13 @@
     <string name="search_settings_hint">सभी सेटिंग और सुविधाएं खोजें</string>
     <string name="search_settings_empty">कोई शब्द टाइप करें, जैसे “क्लिपबोर्ड”, “VPN” या “सोने का समय”।</string>
     <string name="search_settings_none">“%1$s” के लिए कुछ नहीं मिला।</string>
+    <string name="modes_kids_locked">बच्चों का मोड चालू है। सिर्फ़ मालिक ही मोड बदल सकता है: Shelter खोलें और उसे अनलॉक करें।</string>
+    <string name="netplus_filter_paused">अभी रुका हुआ है: कुछ ऐप का इंटरनेट कटा है और वे पूरी तरह ब्लॉक हैं</string>
+    <string name="netplus_soft_cutoff">ऐप का इंटरनेट कटा होने पर भी फ़िल्टर चालू रखें</string>
+    <string name="netplus_soft_cutoff_desc">तब जिन ऐप का इंटरनेट कटा है, उन्हें सिर्फ़ नाम ढूंढने से रोका जाता है, जो कमज़ोर ब्लॉक है: वे फिर भी किसी तय पते से, अपने एन्क्रिप्ट किए हुए DNS से, किसी ऐसे नाम से जिसे किसी वर्क ऐप ने थोड़ी देर पहले ढूंढा हो, या पहले से खुले कनेक्शन से सर्वर तक पहुंच सकते हैं।</string>
+    <!-- Simple view (87) -->
+    <string name="look_simple">सरल व्यू</string>
+    <string name="look_simple_desc">Plus टैब पर सिर्फ़ रोज़ के काम की सुविधाएं दिखती हैं। बाकी सब अपनी जगह रहता है और इसे बंद करने पर वापस आ जाता है।</string>
+    <string name="hub_show_all">सभी सुविधाएं दिखाएं</string>
+    <string name="hub_show_all_desc">सरल व्यू चालू है। सब कुछ देखने के लिए टैप करें।</string>
 </resources>

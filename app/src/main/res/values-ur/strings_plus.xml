@@ -545,7 +545,7 @@
     <string name="apps_new_dialog_show">دکھائیں</string>
     <string name="apps_rebuild">فہرست سے دفتری پروفائل دوبارہ بنائیں</string>
     <string name="apps_rebuild_file">ایپس کی فہرست چنیں</string>
-    <string name="apps_rebuild_file_desc">وہ فہرست جو Shelter ایکسپورٹ کرتا ہے (جائزہ، بیک اپ اور مدد)، Shelter Plus سوئچر کی فہرست، یا پیکیج ناموں والا کوئی بھی متن۔ اس میں جو کچھ آپ کی ذاتی پروفائل میں انسٹال ہے، وہ کلون ہو جاتا ہے۔</string>
+    <string name="apps_rebuild_file_desc">وہ فہرست جو Shelter ایکسپورٹ کرتا ہے (جائزہ، بیک اپ اور مدد)، Shelter Plus Switcher ایپ کی محفوظ کی ہوئی فہرست (اصل Shelter سے منتقل ہونے کے لیے)، یا پیکیج ناموں والا کوئی بھی متن۔ اس میں جو کچھ آپ کی ذاتی پروفائل میں انسٹال ہے، وہ کلون ہو جاتا ہے۔</string>
     <string name="apps_rebuild_nothing">فہرست کی ہر ایپ پہلے سے دفتری پروفائل میں ہے۔</string>
     <string name="apps_rebuild_missing">یہ ایپس فہرست میں ہیں لیکن آپ کی ذاتی پروفائل میں انسٹال نہیں۔ پہلے انہیں انسٹال کریں (یا براہ راست دفتری پروفائل میں انسٹال کریں):</string>
     <string name="apps_rebuild_continue">باقی کلون کریں</string>
@@ -717,7 +717,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">دفتری ایپس میں اشتہارات اور ٹریکرز بلاک کریں</string>
-    <string name="netplus_filter_cutoff">جب تک فلٹر آن ہے، جن دفتری ایپس کا آپ نے انٹرنیٹ کاٹا ہے (بلاک، اپنے انٹرنیٹ اوقات سے باہر، یا “انٹرنیٹ صرف ایپ کھلی ہونے پر”) وہ کوئی نام تلاش نہیں کر سکتیں، اس لیے نئے کنکشن ناکام ہو جاتے ہیں۔ جو کنکشن پہلے سے کھلا ہو وہ بند ہونے تک کام کرتا رہ سکتا ہے۔</string>
+    <string name="netplus_filter_cutoff">جن ایپس کا آپ نے انٹرنیٹ کاٹا ہے (بلاک، اپنے انٹرنیٹ اوقات سے باہر، یا “انٹرنیٹ صرف ایپ کھلی ہونے پر”) انہیں مکمل بلاک کے لیے Shelter کا VPN درکار ہے۔ جب تک کسی ایپ کا انٹرنیٹ کٹا ہو، فلٹر رک جاتا ہے؛ آپ اسے نیچے بدل سکتے ہیں۔</string>
     <string name="netplus_filter_desc">تقریباً 80,000 اشتہاری، ٹریکنگ اور میلویئر ڈومینز کی فہرست، جن تک دفتری ایپس اب نہیں پہنچ سکتیں</string>
     <string name="netplus_filter_confirm">Shelter دفتری پروفائل کا VPN بن جاتا ہے، لیکن اس میں سے صرف DNS درخواستیں (وہ نام جو ایپس مانگتی ہیں) گزرتی ہیں؛ باقی سب کچھ سیدھا انٹرنیٹ پر جاتا ہے۔ فہرست میں شامل ناموں کو “ایسا کوئی ڈومین نہیں” جواب ملتا ہے؛ باقی پہلے کی طرح آپ کے نیٹ ورک کے DNS سرور سے پوچھے جاتے ہیں۔\n\nدفتری پروفائل میں صرف ایک VPN ہو سکتا ہے: جب تک یہ آن ہے، دفتری پروفائل کے اندر آپ کی VPN ایپ کی جگہ یہ لے لیتا ہے۔ جو ایپس اپنا خفیہ شدہ DNS استعمال کرتی ہیں وہ اسے بائی پاس کر سکتی ہیں۔\n\nیہ فہرست StevenBlack hosts فہرست ہے (MIT لائسنس)، جو ایپ میں شامل ہے۔</string>
     <string name="netplus_filter_on">آن کریں</string>
@@ -832,7 +832,7 @@
     <string name="nfc_failed">ٹیگ پر لکھا نہیں جا سکا۔ اسے ساکن رکھیں اور دوبارہ کوشش کریں۔</string>
     <string name="condition_entry">MacroDroid اور Tasker کے لیے شرائط</string>
     <string name="condition_entry_desc">انہیں “Shelter کا کوئی موڈ آن ہے” یا “فوکس سیشن جاری ہے” کا انتظار کرنے دیں</string>
-    <string name="condition_entry_text">MacroDroid میں ایک پابندی (Constraint) شامل کریں (یا Tasker میں ایک State) جس کی قسم “Tasker/Locale Plugin” ہو، اور “Shelter Plus کی شرط” چنیں۔ کوئی موڈ چنیں، یا “فوکس سیشن جاری ہے”۔\n\nجب موڈ یا فوکس سیشن بدلے تو Shelter آٹومیشن ایپ کو بتاتا ہے؛ اس کے لیے وہ کنکشن استعمال ہوتا ہے جسے “Sync Work Screenshots” کھلا رکھتا ہے، اور یہ Shelter کی اپنی اسکرینز سے کی گئی تبدیلیوں پر لاگو ہوتا ہے۔</string>
+    <string name="condition_entry_text">MacroDroid میں ایک پابندی (Constraint) شامل کریں (یا Tasker میں ایک State) جس کی قسم “Tasker/Locale Plugin” ہو، اور “Shelter Plus کی شرط” چنیں۔ کوئی موڈ چنیں، یا “فوکس سیشن جاری ہے”۔\n\nجب موڈ یا فوکس سیشن بدلے تو Shelter آٹومیشن ایپ کو بتاتا ہے۔ Shelter کی اپنی اسکرینز پر کی گئی تبدیلیاں فوراً پہنچ جاتی ہیں؛ کہیں اور کی گئی تبدیلیوں (شیڈول، اصول، ٹائلز) کے لیے وہ کنکشن درکار ہے جسے “Sync Work Screenshots” کھلا رکھتا ہے۔</string>
     <string name="condition_plugin_label">Shelter Plus کی شرط</string>
     <string name="condition_title">Shelter Plus: درست، جب تک…</string>
     <string name="condition_focus">فوکس سیشن جاری ہے</string>
@@ -881,4 +881,13 @@
     <string name="search_settings_hint">تمام ترتیبات اور فیچرز میں تلاش کریں</string>
     <string name="search_settings_empty">کوئی لفظ ٹائپ کریں، مثلاً “کلپ بورڈ”، “VPN” یا “سونے کا وقت”۔</string>
     <string name="search_settings_none">“%1$s” کے لیے کچھ نہیں ملا۔</string>
+    <string name="modes_kids_locked">بچوں کا موڈ آن ہے۔ صرف مالک ہی موڈ بدل سکتا ہے: Shelter کھولیں اور اسے ان لاک کریں۔</string>
+    <string name="netplus_filter_paused">ابھی رکا ہوا ہے: کچھ ایپس کا انٹرنیٹ کٹا ہوا ہے، اس لیے وہ مکمل طور پر بلاک ہیں</string>
+    <string name="netplus_soft_cutoff">ایپس کا انٹرنیٹ کٹا ہو تب بھی فلٹر چلتا رہے</string>
+    <string name="netplus_soft_cutoff_desc">تب جن ایپس کا انٹرنیٹ کٹا ہے انہیں صرف نام تلاش کرنے سے روکا جاتا ہے، جو کمزور بلاک ہے: وہ پھر بھی کسی مقررہ ایڈریس سے، اپنے خفیہ شدہ DNS سے، کسی ایسے نام سے جو کسی دفتری ایپ نے تھوڑی دیر پہلے تلاش کیا ہو، یا پہلے سے کھلے کنکشن سے سرورز تک پہنچ سکتی ہیں۔</string>
+    <!-- Simple view (87) -->
+    <string name="look_simple">سادہ منظر</string>
+    <string name="look_simple_desc">Plus ٹیب صرف روزمرہ کے فیچرز دکھاتا ہے۔ باقی سب اپنی جگہ رہتا ہے اور جب آپ اسے بند کریں تو واپس آ جاتا ہے۔</string>
+    <string name="hub_show_all">تمام فیچرز دکھائیں</string>
+    <string name="hub_show_all_desc">سادہ منظر آن ہے۔ سب کچھ دیکھنے کے لیے ٹیپ کریں۔</string>
 </resources>

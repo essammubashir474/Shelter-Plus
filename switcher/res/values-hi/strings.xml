@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">Shelter से Shelter Plus पर जाएं, एक-एक सुरक्षित कदम में।</string>
+
+    <!-- Status line -->
+    <string name="status_original">मूल Shelter मिल गया — चलिए, आपको Shelter Plus पर ले चलते हैं</string>
+    <string name="status_plus">आपके पास पहले से Shelter Plus है — कुछ करने की ज़रूरत नहीं (आप यह हेल्पर ऐप अनइंस्टॉल कर सकते हैं)</string>
+    <string name="status_plus_finish">Shelter Plus इंस्टॉल है — चरण 6 पूरा करें, फिर आप यह हेल्पर ऐप अनइंस्टॉल कर सकते हैं</string>
+    <string name="status_none">Shelter इंस्टॉल नहीं है</string>
+    <string name="status_leftover">मूल Shelter हट चुका है, लेकिन उसकी वर्क प्रोफ़ाइल अब भी मौजूद है — चरण 4 देखें</string>
+
+    <string name="intro">Shelter Plus को मूल Shelter के ऊपर इंस्टॉल नहीं किया जा सकता। मूल ऐप हटाने से आपकी वर्क प्रोफ़ाइल और उसमें मौजूद सब कुछ मिट जाता है, इसलिए पहले वह सेव कर लेते हैं जिसकी आपको ज़रूरत है।</string>
+
+    <string name="step_desc">चरण %1$d</string>
+    <string name="step_done_desc">चरण %1$d, पूरा हुआ</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">अपने वर्क ऐप अनफ़्रीज़ करें</string>
+    <string name="step1_body">यह हेल्पर ऐप सिर्फ़ अनफ़्रीज़ किए गए वर्क ऐप देख सकता है। Shelter खोलें और हर वह वर्क ऐप अनफ़्रीज़ करें जिसे आप रखना चाहते हैं।</string>
+    <string name="step1_button">Shelter खोलें</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">अपने वर्क ऐप की सूची सेव करें</string>
+    <string name="step2_body">इससे आपके वर्क ऐप के नाम एक छोटी टेक्स्ट फ़ाइल में सेव हो जाते हैं। बाद में Shelter Plus इसे पढ़कर उन्हें वापस लाता है। इसे “डाउनलोड” में सेव करें, ताकि यह आसानी से मिल जाए।</string>
+    <string name="step2_save">सूची सेव करें</string>
+    <string name="step2_share">सूची शेयर करें</string>
+    <plurals name="step2_found">
+        <item quantity="one">%1$d वर्क ऐप मिला — अभी सेव नहीं हुआ</item>
+        <item quantity="other">%1$d वर्क ऐप मिले — अभी सेव नहीं हुए</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="one">%1$d वर्क ऐप %2$s में सेव हुआ</item>
+        <item quantity="other">%1$d वर्क ऐप %2$s में सेव हुए</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="one">इनमें से %1$d सिर्फ़ आपकी वर्क प्रोफ़ाइल में है, इसलिए आपको इसे बाद में फिर से इंस्टॉल करना होगा।</item>
+        <item quantity="other">इनमें से %1$d सिर्फ़ आपकी वर्क प्रोफ़ाइल में हैं, इसलिए आपको इन्हें बाद में फिर से इंस्टॉल करना होगा।</item>
+    </plurals>
+    <string name="step2_work_only_tag">सिर्फ़ वर्क प्रोफ़ाइल में</string>
+    <string name="step2_skipped">सेव करने को कुछ नहीं — कोई वर्क प्रोफ़ाइल नहीं है।</string>
+    <string name="step2_none_title">कोई वर्क ऐप नहीं मिला</string>
+    <string name="step2_none_body">पक्का करें कि आपके वर्क ऐप अनफ़्रीज़ हैं (चरण 1), फिर दोबारा कोशिश करें।</string>
+    <string name="step2_paused_body">आपकी वर्क प्रोफ़ाइल रुकी हुई है। वर्क ऐप चालू करें, Shelter में उन्हें अनफ़्रीज़ करें, फिर दोबारा कोशिश करें।</string>
+    <string name="step2_no_profile_title">कोई वर्क प्रोफ़ाइल नहीं</string>
+    <string name="step2_no_profile_body">इस फ़ोन पर कोई वर्क प्रोफ़ाइल नहीं है, इसलिए सेव करने को कुछ नहीं है।</string>
+    <string name="step2_skip">यह चरण छोड़ें</string>
+    <string name="step2_saved_toast">सूची सेव हो गई</string>
+    <string name="step2_save_failed">सूची सेव नहीं हो सकी। कोई दूसरी जगह आज़माएं, या इसकी जगह इसे शेयर करें।\n\n%1$s</string>
+    <string name="step2_no_picker">कोई फ़ाइल पिकर नहीं मिला। कॉपी रखने के लिए “सूची शेयर करें” इस्तेमाल करें।</string>
+    <string name="share_subject">मेरे वर्क ऐप</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">अपने वर्क ऐप के अंदर का डेटा बचाएं</string>
+    <string name="step3_body">Shelter हटाने से वर्क प्रोफ़ाइल के अंदर का सब कुछ मिट जाता है। आगे बढ़ने से पहले:\n\n• हर ऐप के अपने बैकअप से चैट का बैकअप लें (जैसे WhatsApp या Telegram बैकअप)।\n• फ़ोटो और दस्तावेज़ वर्क प्रोफ़ाइल से बाहर निकालें: उन्हें अपनी निजी साइड में शेयर करें।\n• वर्क ऐप में मौजूद लॉगिन और टू-फ़ैक्टर (2FA) कोड नोट कर लें।</string>
+    <string name="step3_check">मैंने ज़रूरी चीज़ों का बैकअप ले लिया है</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">मूल Shelter हटाएं</string>
+    <string name="step4_body">इससे वर्क प्रोफ़ाइल और उसमें मौजूद हर ऐप, फ़ाइल और चैट मिट जाती है। हो सकता है Android पहले वर्क प्रोफ़ाइल हटाने को कहे: सेटिंग → खाते (या पासवर्ड और खाते) → वर्क → वर्क प्रोफ़ाइल हटाएं।</string>
+    <string name="step4_button">Shelter हटाएं</string>
+    <string name="step4_settings">सेटिंग खोलें</string>
+    <string name="step4_locked">पहले चरण 2 और 3 पूरे करें।</string>
+    <string name="step4_leftover">Shelter हट चुका है, लेकिन उसकी वर्क प्रोफ़ाइल अब भी मौजूद है, इसलिए Shelter Plus अभी इंस्टॉल नहीं हो सकता। सेटिंग → खाते (या पासवर्ड और खाते) → वर्क में जाकर वर्क प्रोफ़ाइल हटाएं, फिर वापस आएं।</string>
+    <string name="step4_done">हो गया — मूल Shelter अब इस फ़ोन पर नहीं है।</string>
+    <string name="step4_confirm_title">मूल Shelter हटाएं?</string>
+    <string name="step4_confirm_body">आपकी वर्क प्रोफ़ाइल और उसके अंदर का हर ऐप, फ़ाइल और चैट मिट जाएगा। इसे वापस नहीं लाया जा सकता।\n\nआपके वर्क ऐप की सूची सेव है, इसलिए Shelter Plus ऐप वापस ला सकता है।</string>
+    <string name="step4_confirm_yes">Shelter हटाएं</string>
+    <string name="not_yet">अभी नहीं</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">Shelter Plus इंस्टॉल करें</string>
+    <string name="step5_body">Shelter Plus का सबसे नया APK डाउनलोड करें और इंस्टॉल करने के लिए उसे खोलें। हो सकता है आपका ब्राउज़र ऐप इंस्टॉल करने की अनुमति मांगे।</string>
+    <string name="step5_button">Shelter Plus पाएं</string>
+    <string name="step5_wait">पहले चरण 4 करें — जब तक मूल Shelter मौजूद है, Shelter Plus इंस्टॉल नहीं हो सकता।</string>
+    <string name="step5_done">Shelter Plus इंस्टॉल हो गया है।</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">अपने वर्क ऐप वापस लाएं</string>
+    <string name="step6_body">Shelter Plus खोलें और नई वर्क प्रोफ़ाइल सेट अप करें। फिर Plus टैब → ऐप और इंस्टॉल करना → “सूची से वर्क प्रोफ़ाइल दोबारा बनाएं” पर जाएं और shelter-work-apps.txt चुनें।\n\nजो ऐप सिर्फ़ आपकी वर्क प्रोफ़ाइल में थे, उन्हें फिर से इंस्टॉल करना होगा, जैसे Play Store से।</string>
+    <string name="step6_button">Shelter Plus खोलें</string>
+
+    <string name="footer">सब हो गया? अब आप यह हेल्पर ऐप अनइंस्टॉल कर सकते हैं।</string>
+    <string name="no_app">इसे खोलने के लिए कोई ऐप नहीं मिला।</string>
+</resources>

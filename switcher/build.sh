@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the Shelter Plus Switcher APK without gradle, signed with the debug key.
+# Builds the Shelter Plus Switcher APK without gradle (see the signing note below).
 # Usage: bash build.sh    Output: out/shelter-plus-switcher.apk
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -24,7 +24,18 @@ rm -rf out && mkdir -p out/gen out/classes out/dex
 cp out/base.apk out/unsigned.apk
 (cd out/dex && "$JAVA_HOME/bin/jar" uf ../unsigned.apk classes.dex)
 "$BT/zipalign.exe" -f -p 4 out/unsigned.apk out/aligned.apk
-"$BT/apksigner.bat" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android \
-    --out "$APK" out/aligned.apk
+# With ../keystore.properties (the same file the app's release build uses) the helper is signed
+# with the Shelter Plus key; otherwise with the debug key. SIGN=debug forces the debug key.
+PROPS="../keystore.properties"
+if [ -f "$PROPS" ] && [ "${SIGN:-release}" != "debug" ]; then
+    prop() { grep "^$1=" "$PROPS" | head -1 | cut -d= -f2- | tr -d '\r'; }
+    export SW_KS_PASS="$(prop storePassword)" SW_KEY_PASS="$(prop keyPassword)"
+    "$BT/apksigner.bat" sign --ks "$(prop storeFile)" --ks-key-alias "$(prop keyAlias)" \
+        --ks-pass env:SW_KS_PASS --key-pass env:SW_KEY_PASS --out "$APK" out/aligned.apk
+    unset SW_KS_PASS SW_KEY_PASS
+else
+    "$BT/apksigner.bat" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android \
+        --out "$APK" out/aligned.apk
+fi
 "$BT/apksigner.bat" verify "$APK"
 echo "built $APK"

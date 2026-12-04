@@ -557,7 +557,7 @@
     <string name="apps_new_dialog_show">أرني</string>
     <string name="apps_rebuild">إعادة بناء الملف الشخصي للعمل من قائمة</string>
     <string name="apps_rebuild_file">اختر قائمة تطبيقات</string>
-    <string name="apps_rebuild_file_desc">القائمة التي يصدّرها Shelter (نظرة عامة ونسخ احتياطي ومساعدة)، أو قائمة أداة الانتقال في Shelter Plus، أو أي نص يحتوي على أسماء حزم. كل ما فيها مثبّت في ملفك الشخصي سيُستنسخ.</string>
+    <string name="apps_rebuild_file_desc">القائمة التي يصدّرها Shelter (نظرة عامة ونسخ احتياطي ومساعدة)، أو القائمة التي حفظها تطبيق Shelter Plus Switcher (للانتقال من Shelter الأصلي)، أو أي نص يحتوي على أسماء حزم. كل ما فيها مثبّت في ملفك الشخصي سيُستنسخ.</string>
     <string name="apps_rebuild_nothing">كل ما في القائمة موجود أصلًا في الملف الشخصي للعمل.</string>
     <string name="apps_rebuild_missing">هذه التطبيقات في القائمة لكنها غير مثبّتة في ملفك الشخصي. ثبّتها أولًا (أو ثبّتها مباشرة في الملف الشخصي للعمل):</string>
     <string name="apps_rebuild_continue">استنساخ البقية</string>
@@ -738,7 +738,7 @@
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">حظر الإعلانات والمتتبِّعات في تطبيقات العمل</string>
     <string name="netplus_filter_desc">قائمة بنحو 80,000 نطاق للإعلانات والتتبّع والبرمجيات الضارة، لن تتمكن تطبيقات العمل من الوصول إليها بعد الآن</string>
-    <string name="netplus_filter_cutoff">ما دام الفلتر يعمل، فإن تطبيقات العمل التي قطعت عنها الإنترنت (المحظورة، أو خارج ساعات الإنترنت الخاصة بها، أو «الإنترنت فقط أثناء فتحه») لا يمكنها البحث عن أي اسم، فتفشل الاتصالات الجديدة. أما الاتصال المفتوح مسبقًا فقد يستمر في العمل حتى يُغلق.</string>
+    <string name="netplus_filter_cutoff">التطبيقات التي قطعت عنها الإنترنت (المحظورة، أو خارج ساعات الإنترنت الخاصة بها، أو «الإنترنت فقط أثناء فتحه») تحتاج إلى VPN الخاص بـ Shelter لحظرها حظرًا كاملًا. ما دام أيٌّ منها مقطوعًا عن الإنترنت، يتوقف الفلتر مؤقتًا؛ ويمكنك تغيير ذلك أدناه.</string>
     <string name="netplus_filter_confirm">يصبح Shelter شبكة VPN للملف الشخصي للعمل، لكن لا يمر عبره إلا استعلامات DNS (الأسماء التي تطلبها التطبيقات)؛ وكل ما عدا ذلك يذهب مباشرة إلى الإنترنت. الأسماء الموجودة في القائمة تحصل على «لا يوجد نطاق بهذا الاسم»؛ والبقية تُسأل لخادم DNS في شبكتك كما كان من قبل.\n\nلا يمكن أن يكون للملف الشخصي للعمل إلا VPN واحد: إذا كنت تستخدم تطبيق VPN داخل الملف الشخصي للعمل، فسيُستبدل ما دام هذا مفعّلًا. التطبيقات التي تستخدم DNS مشفّرًا خاصًا بها يمكنها تجاوزه.\n\nالقائمة هي قائمة StevenBlack hosts (رخصة MIT)، مدمجة في التطبيق.</string>
     <string name="netplus_filter_on">تشغيل</string>
     <string name="netplus_log_desc">أي تطبيقات العمل بحثت عن ماذا، وما الذي حُظر</string>
@@ -852,7 +852,7 @@
     <string name="nfc_failed">تعذّرت الكتابة على الشريحة. أمسكها ثابتة وحاول مجددًا.</string>
     <string name="condition_entry">شروط لـ MacroDroid وTasker</string>
     <string name="condition_entry_desc">اجعلها تنتظر «وضع Shelter مفعّل» أو «جلسة تركيز جارية»</string>
-    <string name="condition_entry_text">في MacroDroid أضف قيدًا (Constraint)، أو في Tasker حالة (State)، من نوع «Tasker/Locale Plugin» واختر «شرط Shelter Plus». اختر وضعًا، أو «جلسة تركيز جارية».\n\nيُخبر Shelter تطبيق الأتمتة عندما يتغيّر الوضع أو جلسة التركيز؛ ويستخدم لذلك الاتصال الذي يُبقيه «Sync Work Screenshots» مفتوحًا، إضافة إلى التغييرات التي تتم من شاشات Shelter نفسه.</string>
+    <string name="condition_entry_text">في MacroDroid أضف قيدًا (Constraint)، أو في Tasker حالة (State)، من نوع «Tasker/Locale Plugin» واختر «شرط Shelter Plus». اختر وضعًا، أو «جلسة تركيز جارية».\n\nيُخبر Shelter تطبيق الأتمتة عندما يتغيّر الوضع أو جلسة التركيز. التغييرات التي تتم من شاشات Shelter نفسه تصل فورًا؛ أما التغييرات التي تتم من مكان آخر (الجداول، القواعد، مربعات الإعدادات السريعة) فتحتاج إلى الاتصال الذي يُبقيه «Sync Work Screenshots» مفتوحًا.</string>
     <string name="condition_plugin_label">شرط Shelter Plus</string>
     <string name="condition_title">Shelter Plus: صحيح ما دام…</string>
     <string name="condition_focus">جلسة تركيز جارية</string>
@@ -904,4 +904,13 @@
     <string name="search_settings_hint">ابحث في كل الإعدادات والميزات</string>
     <string name="search_settings_empty">اكتب كلمة، مثلًا «الحافظة» أو «VPN» أو «وقت النوم».</string>
     <string name="search_settings_none">لم يُعثر على شيء لـ «%1$s».</string>
+    <string name="modes_kids_locked">وضع الأطفال مفعّل. وحده المالك يمكنه تبديل الأوضاع: افتح Shelter وألغِ قفله.</string>
+    <string name="netplus_filter_paused">متوقف مؤقتًا الآن: بعض التطبيقات مقطوعة عن الإنترنت ومحظورة حظرًا كاملًا</string>
+    <string name="netplus_soft_cutoff">مواصلة الفلترة أثناء قطع الإنترنت عن التطبيقات</string>
+    <string name="netplus_soft_cutoff_desc">عندها تُمنع التطبيقات المقطوعة عن الإنترنت من البحث عن الأسماء فقط، وهذا حظر أضعف: إذ يظل بإمكانها الوصول إلى الخوادم عبر عنوان ثابت، أو عبر DNS مشفّر خاص بها، أو باسم بحث عنه تطبيق عمل قبل قليل، أو عبر اتصال كان مفتوحًا من قبل.</string>
+    <!-- Simple view (87) -->
+    <string name="look_simple">العرض المبسّط</string>
+    <string name="look_simple_desc">يعرض تبويب Plus الميزات اليومية فقط. كل شيء آخر يبقى في مكانه ويعود عندما توقف هذا الخيار.</string>
+    <string name="hub_show_all">عرض كل الميزات</string>
+    <string name="hub_show_all_desc">العرض المبسّط مفعّل. انقر لرؤية كل شيء.</string>
 </resources>

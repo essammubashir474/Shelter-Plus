@@ -548,7 +548,7 @@
     <string name="apps_new_dialog_show">Mostrar</string>
     <string name="apps_rebuild">Reconstruir el perfil de trabajo desde una lista</string>
     <string name="apps_rebuild_file">Elegir una lista de apps</string>
-    <string name="apps_rebuild_file_desc">La lista que exporta Shelter (Resumen, copia de seguridad y ayuda), la lista del selector de Shelter Plus o cualquier texto con nombres de paquete. Se clona todo lo de la lista que esté instalado en tu perfil personal.</string>
+    <string name="apps_rebuild_file_desc">La lista que exporta Shelter (Resumen, copia de seguridad y ayuda), la lista guardada por la app Shelter Plus Switcher (para pasar del Shelter original) o cualquier texto con nombres de paquete. Se clona todo lo de la lista que esté instalado en tu perfil personal.</string>
     <string name="apps_rebuild_nothing">Todo lo de la lista ya está en el perfil de trabajo.</string>
     <string name="apps_rebuild_missing">Estas apps están en la lista, pero no están instaladas en tu perfil personal. Instálalas primero (o instálalas directamente en el perfil de trabajo):</string>
     <string name="apps_rebuild_continue">Clonar las demás</string>
@@ -722,7 +722,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">Bloquear anuncios y rastreadores en las apps de trabajo</string>
-    <string name="netplus_filter_cutoff">Mientras el filtro está activado, las apps de trabajo a las que cortas la conexión (bloqueadas, fuera de su horario de internet o con \"internet solo mientras está abierta\") ya no pueden buscar ningún nombre, así que las conexiones nuevas fallan. Una conexión que ya estaba abierta puede seguir funcionando hasta que se cierre.</string>
+    <string name="netplus_filter_cutoff">Las apps a las que cortas la conexión (bloqueadas, fuera de su horario de internet o con \"internet solo mientras está abierta\") necesitan la VPN de Shelter para un bloqueo total. Mientras alguna esté sin conexión, el filtro se pausa; puedes cambiarlo abajo.</string>
     <string name="netplus_filter_desc">Una lista de unos 80.000 dominios de publicidad, rastreo y malware a los que las apps de trabajo ya no pueden llegar</string>
     <string name="netplus_filter_confirm">Shelter se convierte en la VPN del perfil de trabajo, pero solo pasan por ella las consultas DNS (los nombres que piden las apps); todo lo demás va directo a internet. Los nombres de la lista reciben \"no existe ese dominio\"; los demás se consultan al servidor DNS de tu red como antes.\n\nEl perfil de trabajo solo puede tener una VPN: mientras esto esté activado, se sustituye cualquier app de VPN que uses dentro del perfil de trabajo. Las apps que usan su propio DNS cifrado pueden saltárselo.\n\nLa lista es la lista de hosts de StevenBlack (licencia MIT), incluida en la app.</string>
     <string name="netplus_filter_on">Activar</string>
@@ -837,7 +837,7 @@
     <string name="nfc_failed">No se pudo escribir la etiqueta. Mantenla quieta e inténtalo de nuevo.</string>
     <string name="condition_entry">Condiciones para MacroDroid y Tasker</string>
     <string name="condition_entry_desc">Haz que esperen a \"un modo de Shelter está activo\" o \"hay una sesión de concentración en curso\"</string>
-    <string name="condition_entry_text">En MacroDroid añade una restricción (o en Tasker un estado) del tipo \"Tasker/Locale Plugin\" y elige \"Condición de Shelter Plus\". Elige un modo o \"hay una sesión de concentración en curso\".\n\nShelter avisa a la app de automatización cuando cambia el modo o la sesión de concentración; para ello usa la conexión que \"Sincronizar capturas del trabajo\" mantiene abierta, y cuenta los cambios hechos desde las propias pantallas de Shelter.</string>
+    <string name="condition_entry_text">En MacroDroid añade una restricción (o en Tasker un estado) del tipo \"Tasker/Locale Plugin\" y elige \"Condición de Shelter Plus\". Elige un modo o \"hay una sesión de concentración en curso\".\n\nShelter avisa a la app de automatización cuando cambia el modo o la sesión de concentración. Los cambios hechos en las propias pantallas de Shelter llegan al instante; los hechos en otro sitio (horarios, reglas, ajustes rápidos) necesitan la conexión que \"Sincronizar capturas del trabajo\" mantiene abierta.</string>
     <string name="condition_plugin_label">Condición de Shelter Plus</string>
     <string name="condition_title">Shelter Plus: verdadero mientras…</string>
     <string name="condition_focus">hay una sesión de concentración en curso</string>
@@ -887,4 +887,13 @@
     <string name="search_settings_hint">Buscar en todos los ajustes y funciones</string>
     <string name="search_settings_empty">Escribe una palabra, por ejemplo \"portapapeles\", \"VPN\" u \"hora de dormir\".</string>
     <string name="search_settings_none">No se encontró nada para \"%1$s\".</string>
+    <string name="modes_kids_locked">El modo niños está activado. Solo el propietario puede cambiar de modo: abre Shelter y desbloquéalo.</string>
+    <string name="netplus_filter_paused">En pausa ahora: hay apps sin conexión a internet, y quedan bloqueadas por completo</string>
+    <string name="netplus_soft_cutoff">Seguir filtrando mientras haya apps sin conexión</string>
+    <string name="netplus_soft_cutoff_desc">Así, a las apps sin conexión solo se les impide consultar nombres, lo que es un bloqueo más débil: aún pueden llegar a servidores por una dirección fija, por su propio DNS cifrado, por un nombre que una app de trabajo consultó poco antes o por una conexión que ya estaba abierta.</string>
+    <!-- Simple view (87) -->
+    <string name="look_simple">Vista simple</string>
+    <string name="look_simple_desc">La pestaña Plus muestra solo las funciones del día a día. Todo lo demás sigue en su sitio y vuelve cuando desactivas esto.</string>
+    <string name="hub_show_all">Mostrar todas las funciones</string>
+    <string name="hub_show_all_desc">La vista simple está activada. Toca para verlo todo.</string>
 </resources>

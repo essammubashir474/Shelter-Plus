@@ -542,7 +542,7 @@
     <string name="apps_new_dialog_show">Tunjukkan</string>
     <string name="apps_rebuild">Bangun ulang profil kerja dari daftar</string>
     <string name="apps_rebuild_file">Pilih daftar aplikasi</string>
-    <string name="apps_rebuild_file_desc">Daftar yang diekspor Shelter (Ringkasan, cadangan, dan bantuan), daftar dari alat peralihan Shelter Plus, atau teks apa pun yang berisi nama paket. Semua yang ada di daftar dan terpasang di profil pribadi Anda akan dikloning.</string>
+    <string name="apps_rebuild_file_desc">Daftar yang diekspor Shelter (Ringkasan, cadangan, dan bantuan), daftar yang disimpan aplikasi Shelter Plus Switcher (untuk pindah dari Shelter asli), atau teks apa pun yang berisi nama paket. Semua yang ada di daftar dan terpasang di profil pribadi Anda akan dikloning.</string>
     <string name="apps_rebuild_nothing">Semua yang ada di daftar sudah ada di profil kerja.</string>
     <string name="apps_rebuild_missing">Aplikasi ini ada di daftar tetapi tidak terpasang di profil pribadi Anda. Pasang dulu (atau pasang langsung di profil kerja):</string>
     <string name="apps_rebuild_continue">Kloning yang lain</string>
@@ -712,7 +712,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">Blokir iklan dan pelacak di aplikasi kerja</string>
-    <string name="netplus_filter_cutoff">Selama filter aktif, aplikasi kerja yang Anda putus (diblokir, di luar jam internetnya, atau \"internet hanya saat terbuka\") tidak bisa lagi mencari nama apa pun, jadi koneksi baru gagal. Koneksi yang sudah terbuka mungkin tetap berfungsi sampai tertutup.</string>
+    <string name="netplus_filter_cutoff">Aplikasi yang Anda putus dari internet (diblokir, di luar jam internetnya, atau \"internet hanya saat terbuka\") memerlukan VPN Shelter agar terblokir penuh. Selama ada yang diputus, filter dijeda; Anda bisa mengubahnya di bawah.</string>
     <string name="netplus_filter_desc">Daftar sekitar 80.000 domain iklan, pelacakan, dan malware yang tidak bisa lagi dijangkau aplikasi kerja</string>
     <string name="netplus_filter_confirm">Shelter menjadi VPN profil kerja, tetapi hanya pencarian DNS (nama yang diminta aplikasi) yang melewatinya; semua yang lain langsung ke internet. Nama yang ada di daftar mendapat jawaban \"domain tidak ada\"; yang lain ditanyakan ke server DNS jaringan Anda seperti biasa.\n\nProfil kerja hanya bisa punya satu VPN: aplikasi VPN yang Anda pakai di dalam profil kerja akan tergantikan selama fitur ini aktif. Aplikasi yang memakai DNS terenkripsinya sendiri bisa melewatinya.\n\nDaftarnya adalah daftar hosts StevenBlack (lisensi MIT), yang tertanam di dalam aplikasi.</string>
     <string name="netplus_filter_on">Aktifkan</string>
@@ -827,7 +827,7 @@
     <string name="nfc_failed">Tidak dapat menulis tag. Tahan tag tanpa bergerak dan coba lagi.</string>
     <string name="condition_entry">Kondisi untuk MacroDroid dan Tasker</string>
     <string name="condition_entry_desc">Biarkan keduanya menunggu \"mode Shelter aktif\" atau \"sesi fokus sedang berjalan\"</string>
-    <string name="condition_entry_text">Di MacroDroid, tambahkan batasan (atau di Tasker, status) jenis \"Tasker/Locale Plugin\" lalu pilih \"Kondisi Shelter Plus\". Pilih mode, atau \"sesi fokus sedang berjalan\".\n\nShelter memberi tahu aplikasi otomatisasi saat mode atau sesi fokus berubah; ini memakai koneksi yang dijaga tetap terbuka oleh \"Sinkronkan Screenshot Kerja\", dan berlaku untuk perubahan yang dibuat dari layar Shelter sendiri.</string>
+    <string name="condition_entry_text">Di MacroDroid, tambahkan batasan (atau di Tasker, status) jenis \"Tasker/Locale Plugin\" lalu pilih \"Kondisi Shelter Plus\". Pilih mode, atau \"sesi fokus sedang berjalan\".\n\nShelter memberi tahu aplikasi otomatisasi saat mode atau sesi fokus berubah. Perubahan yang dibuat di layar Shelter sendiri langsung sampai; perubahan dari tempat lain (jadwal, aturan, kotak Setelan Cepat) memerlukan koneksi yang dijaga tetap terbuka oleh \"Sinkronkan Screenshot Kerja\".</string>
     <string name="condition_plugin_label">Kondisi Shelter Plus</string>
     <string name="condition_title">Shelter Plus: benar selama…</string>
     <string name="condition_focus">sesi fokus sedang berjalan</string>
@@ -875,4 +875,12 @@
     <string name="search_settings_hint">Cari semua setelan dan fitur</string>
     <string name="search_settings_empty">Ketik sebuah kata, misalnya \"papan klip\", \"VPN\", atau \"waktu tidur\".</string>
     <string name="search_settings_none">Tidak ada hasil untuk \"%1$s\".</string>
+    <string name="modes_kids_locked">Mode anak aktif. Hanya pemilik yang bisa beralih mode: buka Shelter lalu buka kuncinya.</string>
+    <string name="netplus_filter_paused">Sedang dijeda: ada aplikasi yang diputus dari internet dan diblokir penuh</string>
+    <string name="netplus_soft_cutoff">Tetap memfilter saat aplikasi diputus</string>
+    <string name="netplus_soft_cutoff_desc">Dengan begitu, aplikasi yang diputus hanya dicegah mencari nama, dan ini blokir yang lebih lemah: aplikasi itu masih bisa menjangkau server lewat alamat tetap, lewat DNS terenkripsinya sendiri, lewat nama yang belum lama dicari suatu aplikasi kerja, atau lewat koneksi yang sudah terbuka.</string>
+    <string name="look_simple">Tampilan sederhana</string>
+    <string name="look_simple_desc">Tab Plus hanya menampilkan fitur sehari-hari. Semua yang lain tetap di tempatnya dan muncul lagi saat Anda menonaktifkan ini.</string>
+    <string name="hub_show_all">Tampilkan semua fitur</string>
+    <string name="hub_show_all_desc">Tampilan sederhana aktif. Ketuk untuk melihat semuanya.</string>
 </resources>

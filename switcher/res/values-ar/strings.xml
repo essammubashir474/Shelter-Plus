@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">انتقل من Shelter إلى Shelter Plus، خطوة آمنة تلو الأخرى.</string>
+
+    <!-- Status line -->
+    <string name="status_original">عُثر على Shelter الأصلي — لننقلك إلى Shelter Plus</string>
+    <string name="status_plus">لديك Shelter Plus بالفعل — لا شيء عليك فعله (يمكنك إلغاء تثبيت هذا المساعد)</string>
+    <string name="status_plus_finish">Shelter Plus مثبّت — أكمل الخطوة 6، ثم يمكنك إلغاء تثبيت هذا المساعد</string>
+    <string name="status_none">Shelter غير مثبّت</string>
+    <string name="status_leftover">Shelter الأصلي أُزيل، لكن ملفه الشخصي للعمل ما زال موجودًا — راجع الخطوة 4</string>
+
+    <string name="intro">لا يمكن تثبيت Shelter Plus فوق Shelter الأصلي. إزالة الأصلي تحذف ملفك الشخصي للعمل وكل ما فيه، لذا لنحفظ ما تحتاجه أولًا.</string>
+
+    <string name="step_desc">الخطوة %1$d</string>
+    <string name="step_done_desc">الخطوة %1$d، تمّت</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">ألغِ تجميد تطبيقات العمل</string>
+    <string name="step1_body">لا يرى هذا المساعد إلا تطبيقات العمل غير المجمّدة. افتح Shelter وألغِ تجميد كل تطبيق عمل تريد الاحتفاظ به.</string>
+    <string name="step1_button">فتح Shelter</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">احفظ قائمة تطبيقات العمل</string>
+    <string name="step2_body">يحفظ هذا أسماء تطبيقات العمل في ملف نصي صغير، يقرؤه Shelter Plus لاحقًا لإعادتها. احفظه في «التنزيلات» ليسهل العثور عليه.</string>
+    <string name="step2_save">حفظ القائمة</string>
+    <string name="step2_share">مشاركة القائمة</string>
+    <plurals name="step2_found">
+        <item quantity="zero">عُثر على %1$d تطبيق عمل — لم يُحفظ شيء بعد</item>
+        <item quantity="one">عُثر على تطبيق عمل واحد — لم يُحفظ بعد</item>
+        <item quantity="two">عُثر على تطبيقَين للعمل — لم يُحفظا بعد</item>
+        <item quantity="few">عُثر على %1$d تطبيقات عمل — لم تُحفظ بعد</item>
+        <item quantity="many">عُثر على %1$d تطبيقًا للعمل — لم تُحفظ بعد</item>
+        <item quantity="other">عُثر على %1$d تطبيق عمل — لم تُحفظ بعد</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="zero">حُفظ %1$d تطبيق عمل في %2$s</item>
+        <item quantity="one">حُفظ تطبيق عمل واحد في %2$s</item>
+        <item quantity="two">حُفظ تطبيقان للعمل في %2$s</item>
+        <item quantity="few">حُفظت %1$d تطبيقات عمل في %2$s</item>
+        <item quantity="many">حُفظ %1$d تطبيقًا للعمل في %2$s</item>
+        <item quantity="other">حُفظ %1$d تطبيق عمل في %2$s</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="zero">لا يوجد منها شيء في ملفك الشخصي للعمل فقط.</item>
+        <item quantity="one">واحد منها موجود في ملفك الشخصي للعمل فقط، لذا ستحتاج إلى تثبيته مجددًا لاحقًا.</item>
+        <item quantity="two">اثنان منها موجودان في ملفك الشخصي للعمل فقط، لذا ستحتاج إلى تثبيتهما مجددًا لاحقًا.</item>
+        <item quantity="few">%1$d منها موجودة في ملفك الشخصي للعمل فقط، لذا ستحتاج إلى تثبيتها مجددًا لاحقًا.</item>
+        <item quantity="many">%1$d منها موجودة في ملفك الشخصي للعمل فقط، لذا ستحتاج إلى تثبيتها مجددًا لاحقًا.</item>
+        <item quantity="other">%1$d منها موجودة في ملفك الشخصي للعمل فقط، لذا ستحتاج إلى تثبيتها مجددًا لاحقًا.</item>
+    </plurals>
+    <string name="step2_work_only_tag">في الملف الشخصي للعمل فقط</string>
+    <string name="step2_skipped">لا شيء لحفظه — لا يوجد ملف شخصي للعمل.</string>
+    <string name="step2_none_title">لم يُعثر على تطبيقات عمل</string>
+    <string name="step2_none_body">تأكد من أن تطبيقات العمل غير مجمّدة (الخطوة 1)، ثم حاول مجددًا.</string>
+    <string name="step2_paused_body">ملفك الشخصي للعمل متوقف مؤقتًا. شغّل تطبيقات العمل، وألغِ تجميدها في Shelter، ثم حاول مجددًا.</string>
+    <string name="step2_no_profile_title">لا يوجد ملف شخصي للعمل</string>
+    <string name="step2_no_profile_body">لا يوجد ملف شخصي للعمل على هذا الهاتف، فلا شيء لحفظه.</string>
+    <string name="step2_skip">تخطي هذه الخطوة</string>
+    <string name="step2_saved_toast">حُفظت القائمة</string>
+    <string name="step2_save_failed">تعذّر حفظ القائمة. جرّب مكانًا آخر، أو شاركها بدلًا من ذلك.\n\n%1$s</string>
+    <string name="step2_no_picker">لم يُعثر على أداة لاختيار الملفات. استخدم «مشاركة القائمة» للاحتفاظ بنسخة.</string>
+    <string name="share_subject">تطبيقات العمل الخاصة بي</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">احتفظ بما داخل تطبيقات العمل</string>
+    <string name="step3_body">إزالة Shelter تحذف كل ما في الملف الشخصي للعمل. قبل أن تتابع:\n\n• انسخ محادثاتك احتياطيًا بأداة النسخ الاحتياطي في كل تطبيق (مثل النسخ الاحتياطي في WhatsApp أو Telegram).\n• انقل الصور والمستندات خارج الملف الشخصي للعمل: شاركها إلى جانبك الشخصي.\n• دوّن بيانات تسجيل الدخول ورموز التحقق بخطوتين (2FA) التي تحتفظ بها تطبيقات العمل.</string>
+    <string name="step3_check">نسختُ احتياطيًا ما أحتاجه</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">أزِل Shelter الأصلي</string>
+    <string name="step4_body">يحذف هذا الملف الشخصي للعمل وكل تطبيق وملف ومحادثة فيه. قد يطلب منك Android إزالة الملف الشخصي للعمل أولًا: الإعدادات ← الحسابات (أو كلمات المرور والحسابات) ← العمل ← إزالة ملف العمل.</string>
+    <string name="step4_button">إزالة Shelter</string>
+    <string name="step4_settings">فتح الإعدادات</string>
+    <string name="step4_locked">أكمل الخطوتين 2 و3 أولًا.</string>
+    <string name="step4_leftover">أُزيل Shelter، لكن ملفه الشخصي للعمل ما زال موجودًا، لذا لا يمكن تثبيت Shelter Plus بعد. أزِل الملف الشخصي للعمل من الإعدادات ← الحسابات (أو كلمات المرور والحسابات) ← العمل، ثم عُد إلى هنا.</string>
+    <string name="step4_done">تم — لم يعد Shelter الأصلي على هذا الهاتف.</string>
+    <string name="step4_confirm_title">إزالة Shelter الأصلي؟</string>
+    <string name="step4_confirm_body">سيُحذف ملفك الشخصي للعمل وكل تطبيق وملف ومحادثة فيه. لا يمكن التراجع عن ذلك.\n\nقائمة تطبيقات العمل محفوظة، لذا يستطيع Shelter Plus إعادة التطبيقات.</string>
+    <string name="step4_confirm_yes">إزالة Shelter</string>
+    <string name="not_yet">ليس الآن</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">ثبّت Shelter Plus</string>
+    <string name="step5_body">نزّل أحدث ملف APK من Shelter Plus وافتحه لتثبيته. قد يطلب منك المتصفح إذنًا لتثبيت التطبيقات.</string>
+    <string name="step5_button">الحصول على Shelter Plus</string>
+    <string name="step5_wait">نفّذ الخطوة 4 أولًا — لا يمكن تثبيت Shelter Plus ما دام Shelter الأصلي موجودًا.</string>
+    <string name="step5_done">Shelter Plus مثبّت.</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">أعِد بناء تطبيقات العمل</string>
+    <string name="step6_body">افتح Shelter Plus وأعِدّ الملف الشخصي الجديد للعمل. ثم انتقل إلى تبويب Plus ← التطبيقات والتثبيت ← «إعادة بناء الملف الشخصي للعمل من قائمة» واختر shelter-work-apps.txt.\n\nالتطبيقات التي كانت في ملفك الشخصي للعمل فقط يجب تثبيتها مجددًا، مثلًا من متجر Play.</string>
+    <string name="step6_button">فتح Shelter Plus</string>
+
+    <string name="footer">هل انتهيت؟ يمكنك إلغاء تثبيت هذا المساعد.</string>
+    <string name="no_app">لم يُعثر على تطبيق لفتح هذا.</string>
+</resources>

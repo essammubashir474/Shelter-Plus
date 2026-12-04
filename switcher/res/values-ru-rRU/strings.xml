@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">Безопасный переход с Shelter на Shelter Plus, шаг за шагом.</string>
+
+    <!-- Status line -->
+    <string name="status_original">Найден оригинальный Shelter — давайте перейдём на Shelter Plus</string>
+    <string name="status_plus">Shelter Plus уже установлен — делать ничего не нужно (этого помощника можно удалить)</string>
+    <string name="status_plus_finish">Shelter Plus установлен — завершите шаг 6, и этого помощника можно будет удалить</string>
+    <string name="status_none">Shelter не установлен</string>
+    <string name="status_leftover">Оригинального Shelter больше нет, но его рабочий профиль остался — см. шаг 4</string>
+
+    <string name="intro">Shelter Plus нельзя установить поверх оригинального Shelter. При удалении оригинала удаляется рабочий профиль со всем содержимым, поэтому сначала сохраним то, что вам нужно.</string>
+
+    <string name="step_desc">Шаг %1$d</string>
+    <string name="step_done_desc">Шаг %1$d выполнен</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">Разморозьте рабочие приложения</string>
+    <string name="step1_body">Этот помощник видит только размороженные рабочие приложения. Откройте Shelter и разморозьте все рабочие приложения, которые хотите сохранить.</string>
+    <string name="step1_button">Открыть Shelter</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">Сохраните список рабочих приложений</string>
+    <string name="step2_body">Названия ваших рабочих приложений сохранятся в небольшой текстовый файл. Позже Shelter Plus прочитает его, чтобы вернуть приложения. Сохраните файл в «Загрузки», чтобы его было легко найти.</string>
+    <string name="step2_save">Сохранить список</string>
+    <string name="step2_share">Поделиться списком</string>
+    <plurals name="step2_found">
+        <item quantity="one">Найдено %1$d рабочее приложение — список ещё не сохранён</item>
+        <item quantity="few">Найдено %1$d рабочих приложения — список ещё не сохранён</item>
+        <item quantity="many">Найдено %1$d рабочих приложений — список ещё не сохранён</item>
+        <item quantity="other">Найдено %1$d рабочего приложения — список ещё не сохранён</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="one">Сохранено %1$d рабочее приложение в %2$s</item>
+        <item quantity="few">Сохранено %1$d рабочих приложения в %2$s</item>
+        <item quantity="many">Сохранено %1$d рабочих приложений в %2$s</item>
+        <item quantity="other">Сохранено %1$d рабочего приложения в %2$s</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="one">%1$d из них есть только в рабочем профиле, так что позже его нужно будет установить заново.</item>
+        <item quantity="few">%1$d из них есть только в рабочем профиле, так что позже их нужно будет установить заново.</item>
+        <item quantity="many">%1$d из них есть только в рабочем профиле, так что позже их нужно будет установить заново.</item>
+        <item quantity="other">%1$d из них есть только в рабочем профиле, так что позже их нужно будет установить заново.</item>
+    </plurals>
+    <string name="step2_work_only_tag">только в рабочем профиле</string>
+    <string name="step2_skipped">Сохранять нечего — рабочего профиля нет.</string>
+    <string name="step2_none_title">Рабочие приложения не найдены</string>
+    <string name="step2_none_body">Убедитесь, что рабочие приложения разморожены (шаг 1), и попробуйте снова.</string>
+    <string name="step2_paused_body">Рабочий профиль приостановлен. Включите рабочие приложения, разморозьте их в Shelter и попробуйте снова.</string>
+    <string name="step2_no_profile_title">Нет рабочего профиля</string>
+    <string name="step2_no_profile_body">На этом телефоне нет рабочего профиля, поэтому сохранять нечего.</string>
+    <string name="step2_skip">Пропустить этот шаг</string>
+    <string name="step2_saved_toast">Список сохранён</string>
+    <string name="step2_save_failed">Не удалось сохранить список. Попробуйте другое место или поделитесь списком.\n\n%1$s</string>
+    <string name="step2_no_picker">Не найдено приложение для выбора файлов. Нажмите «Поделиться списком», чтобы сохранить копию.</string>
+    <string name="share_subject">Мои рабочие приложения</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">Сохраните то, что внутри рабочих приложений</string>
+    <string name="step3_body">При удалении Shelter удаляется всё, что есть в рабочем профиле. Прежде чем продолжить:\n\n• Сделайте резервные копии чатов средствами самих приложений (например, резервное копирование WhatsApp или Telegram).\n• Перенесите фото и документы из рабочего профиля: поделитесь ими с личным профилем.\n• Запишите данные для входа и коды двухфакторной аутентификации (2FA), которые хранятся в рабочих приложениях.</string>
+    <string name="step3_check">Всё нужное сохранено</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">Удалите оригинальный Shelter</string>
+    <string name="step4_body">Это удалит рабочий профиль и все приложения, файлы и чаты в нём. Android может сначала попросить удалить рабочий профиль: «Настройки» → «Аккаунты» (или «Пароли и аккаунты») → «Рабочие» → «Удалить рабочий профиль».</string>
+    <string name="step4_button">Удалить Shelter</string>
+    <string name="step4_settings">Открыть настройки</string>
+    <string name="step4_locked">Сначала выполните шаги 2 и 3.</string>
+    <string name="step4_leftover">Shelter удалён, но его рабочий профиль остался, поэтому Shelter Plus пока не установится. Удалите рабочий профиль в разделе «Настройки» → «Аккаунты» (или «Пароли и аккаунты») → «Рабочие», а затем вернитесь сюда.</string>
+    <string name="step4_done">Готово — оригинального Shelter на этом телефоне нет.</string>
+    <string name="step4_confirm_title">Удалить оригинальный Shelter?</string>
+    <string name="step4_confirm_body">Рабочий профиль и все приложения, файлы и чаты в нём будут удалены. Это действие нельзя отменить.\n\nСписок рабочих приложений сохранён, так что Shelter Plus сможет вернуть приложения.</string>
+    <string name="step4_confirm_yes">Удалить Shelter</string>
+    <string name="not_yet">Не сейчас</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">Установите Shelter Plus</string>
+    <string name="step5_body">Скачайте последний APK Shelter Plus и откройте его, чтобы установить. Браузер может запросить разрешение на установку приложений.</string>
+    <string name="step5_button">Скачать Shelter Plus</string>
+    <string name="step5_wait">Сначала выполните шаг 4 — Shelter Plus не установится, пока здесь есть оригинальный Shelter.</string>
+    <string name="step5_done">Shelter Plus установлен.</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">Восстановите рабочие приложения</string>
+    <string name="step6_body">Откройте Shelter Plus и настройте новый рабочий профиль. Затем перейдите на вкладку «Plus» → «Приложения и установка» → «Восстановить рабочий профиль по списку» и выберите shelter-work-apps.txt.\n\nПриложения, которые были только в рабочем профиле, нужно установить заново, например из Google Play.</string>
+    <string name="step6_button">Открыть Shelter Plus</string>
+
+    <string name="footer">Всё готово? Этого помощника можно удалить.</string>
+    <string name="no_app">Не найдено приложение, чтобы это открыть.</string>
+</resources>

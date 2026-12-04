@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">Shelter سے Shelter Plus پر جائیں، ایک ایک محفوظ قدم کے ساتھ۔</string>
+
+    <!-- Status line -->
+    <string name="status_original">اصل Shelter مل گیا — آئیے آپ کو Shelter Plus پر لے چلیں</string>
+    <string name="status_plus">آپ کے پاس پہلے سے Shelter Plus ہے — کچھ کرنے کی ضرورت نہیں (آپ یہ مددگار ایپ ان انسٹال کر سکتے ہیں)</string>
+    <string name="status_plus_finish">Shelter Plus انسٹال ہے — مرحلہ 6 مکمل کریں، پھر آپ یہ مددگار ایپ ان انسٹال کر سکتے ہیں</string>
+    <string name="status_none">Shelter انسٹال نہیں ہے</string>
+    <string name="status_leftover">اصل Shelter ہٹ چکا ہے، لیکن اس کی دفتری پروفائل ابھی موجود ہے — مرحلہ 4 دیکھیں</string>
+
+    <string name="intro">Shelter Plus کو اصل Shelter کے اوپر انسٹال نہیں کیا جا سکتا۔ اصل کو ہٹانے سے آپ کی دفتری پروفائل اور اس میں موجود سب کچھ حذف ہو جاتا ہے، اس لیے پہلے وہ محفوظ کر لیں جس کی آپ کو ضرورت ہے۔</string>
+
+    <string name="step_desc">مرحلہ %1$d</string>
+    <string name="step_done_desc">مرحلہ %1$d، مکمل</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">اپنی دفتری ایپس غیر منجمد کریں</string>
+    <string name="step1_body">یہ مددگار ایپ صرف غیر منجمد دفتری ایپس دیکھ سکتی ہے۔ Shelter کھولیں اور ہر وہ دفتری ایپ غیر منجمد کریں جو آپ رکھنا چاہتے ہیں۔</string>
+    <string name="step1_button">Shelter کھولیں</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">اپنی دفتری ایپس کی فہرست محفوظ کریں</string>
+    <string name="step2_body">یہ آپ کی دفتری ایپس کے نام ایک چھوٹی ٹیکسٹ فائل میں محفوظ کرتا ہے۔ Shelter Plus بعد میں اسے پڑھ کر انہیں واپس لاتا ہے۔ اسے “ڈاؤن لوڈز” میں محفوظ کریں تاکہ آسانی سے مل جائے۔</string>
+    <string name="step2_save">فہرست محفوظ کریں</string>
+    <string name="step2_share">فہرست شیئر کریں</string>
+    <plurals name="step2_found">
+        <item quantity="one">%1$d دفتری ایپ ملی — ابھی محفوظ نہیں ہوئی</item>
+        <item quantity="other">%1$d دفتری ایپس ملیں — ابھی محفوظ نہیں ہوئیں</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="one">%1$d دفتری ایپ %2$s میں محفوظ ہو گئی</item>
+        <item quantity="other">%1$d دفتری ایپس %2$s میں محفوظ ہو گئیں</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="one">ان میں سے %1$d صرف آپ کی دفتری پروفائل میں ہے، اس لیے آپ کو اسے بعد میں دوبارہ انسٹال کرنا ہوگا۔</item>
+        <item quantity="other">ان میں سے %1$d صرف آپ کی دفتری پروفائل میں ہیں، اس لیے آپ کو انہیں بعد میں دوبارہ انسٹال کرنا ہوگا۔</item>
+    </plurals>
+    <string name="step2_work_only_tag">صرف دفتری پروفائل میں</string>
+    <string name="step2_skipped">محفوظ کرنے کو کچھ نہیں — کوئی دفتری پروفائل نہیں ہے۔</string>
+    <string name="step2_none_title">کوئی دفتری ایپ نہیں ملی</string>
+    <string name="step2_none_body">یقینی بنائیں کہ آپ کی دفتری ایپس غیر منجمد ہیں (مرحلہ 1)، پھر دوبارہ کوشش کریں۔</string>
+    <string name="step2_paused_body">آپ کی دفتری پروفائل موقوف ہے۔ دفتری ایپس آن کریں، Shelter میں انہیں غیر منجمد کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="step2_no_profile_title">کوئی دفتری پروفائل نہیں</string>
+    <string name="step2_no_profile_body">اس فون پر کوئی دفتری پروفائل نہیں ہے، اس لیے محفوظ کرنے کو کچھ نہیں۔</string>
+    <string name="step2_skip">یہ مرحلہ چھوڑیں</string>
+    <string name="step2_saved_toast">فہرست محفوظ ہو گئی</string>
+    <string name="step2_save_failed">فہرست محفوظ نہیں ہو سکی۔ کوئی اور جگہ آزمائیں، یا اس کے بجائے اسے شیئر کریں۔\n\n%1$s</string>
+    <string name="step2_no_picker">کوئی فائل پکر نہیں ملا۔ ایک کاپی رکھنے کے لیے “فہرست شیئر کریں” استعمال کریں۔</string>
+    <string name="share_subject">میری دفتری ایپس</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">اپنی دفتری ایپس کے اندر کا سامان بچائیں</string>
+    <string name="step3_body">Shelter ہٹانے سے دفتری پروفائل کے اندر کا سب کچھ حذف ہو جاتا ہے۔ آگے بڑھنے سے پہلے:\n\n• ہر ایپ کے اپنے بیک اپ سے چیٹس کا بیک اپ لیں (مثلاً WhatsApp یا Telegram کا بیک اپ)۔\n• تصاویر اور دستاویزات دفتری پروفائل سے باہر نکالیں: انہیں اپنی ذاتی طرف شیئر کریں۔\n• دفتری ایپس میں موجود لاگ انز اور دو مرحلہ تصدیق (2FA) کے کوڈز نوٹ کر لیں۔</string>
+    <string name="step3_check">میں نے ضروری چیزوں کا بیک اپ لے لیا ہے</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">اصل Shelter ہٹائیں</string>
+    <string name="step4_body">اس سے دفتری پروفائل اور اس میں موجود ہر ایپ، فائل اور چیٹ حذف ہو جاتی ہے۔ ہو سکتا ہے Android پہلے دفتری پروفائل ہٹانے کو کہے: ترتیبات ← اکاؤنٹس (یا پاس ورڈز اور اکاؤنٹس) ← دفتر ← دفتری پروفائل ہٹائیں۔</string>
+    <string name="step4_button">Shelter ہٹائیں</string>
+    <string name="step4_settings">ترتیبات کھولیں</string>
+    <string name="step4_locked">پہلے مراحل 2 اور 3 مکمل کریں۔</string>
+    <string name="step4_leftover">Shelter ہٹ چکا ہے، لیکن اس کی دفتری پروفائل ابھی موجود ہے، اس لیے Shelter Plus ابھی انسٹال نہیں ہو سکتا۔ ترتیبات ← اکاؤنٹس (یا پاس ورڈز اور اکاؤنٹس) ← دفتر میں دفتری پروفائل ہٹائیں، پھر واپس آئیں۔</string>
+    <string name="step4_done">ہو گیا — اصل Shelter اب اس فون پر نہیں ہے۔</string>
+    <string name="step4_confirm_title">اصل Shelter ہٹائیں؟</string>
+    <string name="step4_confirm_body">آپ کی دفتری پروفائل اور اس کے اندر کی ہر ایپ، فائل اور چیٹ حذف ہو جائے گی۔ اسے واپس نہیں کیا جا سکتا۔\n\nآپ کی دفتری ایپس کی فہرست محفوظ ہے، اس لیے Shelter Plus ایپس واپس لا سکتا ہے۔</string>
+    <string name="step4_confirm_yes">Shelter ہٹائیں</string>
+    <string name="not_yet">ابھی نہیں</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">Shelter Plus انسٹال کریں</string>
+    <string name="step5_body">Shelter Plus کی تازہ ترین APK ڈاؤن لوڈ کریں اور انسٹال کرنے کے لیے اسے کھولیں۔ ہو سکتا ہے آپ کا براؤزر ایپس انسٹال کرنے کی اجازت مانگے۔</string>
+    <string name="step5_button">Shelter Plus حاصل کریں</string>
+    <string name="step5_wait">پہلے مرحلہ 4 کریں — جب تک اصل Shelter موجود ہے، Shelter Plus انسٹال نہیں ہو سکتا۔</string>
+    <string name="step5_done">Shelter Plus انسٹال ہو گیا ہے۔</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">اپنی دفتری ایپس واپس لائیں</string>
+    <string name="step6_body">Shelter Plus کھولیں اور نئی دفتری پروفائل سیٹ اپ کریں۔ پھر Plus ٹیب ← ایپس اور انسٹالیشن ← “فہرست سے دفتری پروفائل دوبارہ بنائیں” پر جائیں اور shelter-work-apps.txt چنیں۔\n\nجو ایپس صرف آپ کی دفتری پروفائل میں تھیں انہیں دوبارہ انسٹال کرنا ہوگا، مثلاً Play Store سے۔</string>
+    <string name="step6_button">Shelter Plus کھولیں</string>
+
+    <string name="footer">سب ہو گیا؟ اب آپ یہ مددگار ایپ ان انسٹال کر سکتے ہیں۔</string>
+    <string name="no_app">اسے کھولنے کے لیے کوئی ایپ نہیں ملی۔</string>
+</resources>

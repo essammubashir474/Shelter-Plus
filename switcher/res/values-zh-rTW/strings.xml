@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">從 Shelter 轉移到 Shelter Plus，一步一步，安全穩妥。</string>
+
+    <!-- Status line -->
+    <string name="status_original">已找到原版 Shelter，我們來轉移到 Shelter Plus 吧</string>
+    <string name="status_plus">你已經安裝了 Shelter Plus，不需要做任何事（可以解除安裝這個輔助工具）</string>
+    <string name="status_plus_finish">Shelter Plus 已安裝。完成步驟 6 後，就可以解除安裝這個輔助工具了</string>
+    <string name="status_none">未安裝 Shelter</string>
+    <string name="status_leftover">原版 Shelter 已移除，但它的工作資料夾還在，請參閱步驟 4</string>
+
+    <string name="intro">Shelter Plus 無法覆蓋安裝在原版 Shelter 上。移除原版會刪除你的工作資料夾及其中的所有內容，所以先把你需要的東西儲存下來吧。</string>
+
+    <string name="step_desc">步驟 %1$d</string>
+    <string name="step_done_desc">步驟 %1$d，已完成</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">解凍你的工作應用程式</string>
+    <string name="step1_body">這個輔助工具只能看到未凍結的工作應用程式。請開啟 Shelter，解凍所有你想保留的工作應用程式。</string>
+    <string name="step1_button">開啟 Shelter</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">儲存工作應用程式清單</string>
+    <string name="step2_body">這個步驟會把你的工作應用程式名稱儲存成一個小型文字檔。之後 Shelter Plus 會讀取它，把這些應用程式找回來。請儲存在「下載」資料夾，方便尋找。</string>
+    <string name="step2_save">儲存清單</string>
+    <string name="step2_share">分享清單</string>
+    <plurals name="step2_found">
+        <item quantity="other">找到 %1$d 個工作應用程式，尚未儲存</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="other">已將 %1$d 個工作應用程式儲存到 %2$s</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="other">其中 %1$d 個只在工作資料夾中，之後需要重新安裝。</item>
+    </plurals>
+    <string name="step2_work_only_tag">僅在工作資料夾中</string>
+    <string name="step2_skipped">沒有需要儲存的內容：沒有工作資料夾。</string>
+    <string name="step2_none_title">找不到工作應用程式</string>
+    <string name="step2_none_body">請確認你的工作應用程式已解凍（步驟 1），然後再試一次。</string>
+    <string name="step2_paused_body">你的工作資料夾已暫停。請開啟工作應用程式，在 Shelter 中解凍它們，然後再試一次。</string>
+    <string name="step2_no_profile_title">沒有工作資料夾</string>
+    <string name="step2_no_profile_body">這支手機上沒有工作資料夾，所以沒有需要儲存的內容。</string>
+    <string name="step2_skip">略過這個步驟</string>
+    <string name="step2_saved_toast">清單已儲存</string>
+    <string name="step2_save_failed">無法儲存清單。請換個位置試試，或改用分享。\n\n%1$s</string>
+    <string name="step2_no_picker">找不到檔案選擇器。請使用「分享清單」保留一份副本。</string>
+    <string name="share_subject">我的工作應用程式</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">保留工作應用程式中的內容</string>
+    <string name="step3_body">移除 Shelter 會刪除工作資料夾中的所有內容。繼續之前：\n\n• 使用各應用程式自己的備份功能備份聊天記錄（例如 WhatsApp 或 Telegram 的備份）。\n• 將相片和文件移出工作資料夾：把它們分享到你的個人資料夾。\n• 記下工作應用程式中的登入資訊和雙重驗證（2FA）代碼。</string>
+    <string name="step3_check">我已備份需要的內容</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">移除原版 Shelter</string>
+    <string name="step4_body">這會刪除工作資料夾，以及其中的所有應用程式、檔案和聊天記錄。Android 可能會要求你先移除工作資料夾：「設定」→「帳戶」（或「密碼和帳戶」）→「工作」→「移除工作資料夾」。</string>
+    <string name="step4_button">移除 Shelter</string>
+    <string name="step4_settings">開啟設定</string>
+    <string name="step4_locked">請先完成步驟 2 和步驟 3。</string>
+    <string name="step4_leftover">Shelter 已移除，但它的工作資料夾還在，所以暫時無法安裝 Shelter Plus。請在「設定」→「帳戶」（或「密碼和帳戶」）→「工作」中移除工作資料夾，然後再回來。</string>
+    <string name="step4_done">完成：這支手機上已沒有原版 Shelter。</string>
+    <string name="step4_confirm_title">要移除原版 Shelter 嗎？</string>
+    <string name="step4_confirm_body">你的工作資料夾及其中的所有應用程式、檔案和聊天記錄都會被刪除，而且無法復原。\n\n你的工作應用程式清單已儲存，Shelter Plus 可以把這些應用程式找回來。</string>
+    <string name="step4_confirm_yes">移除 Shelter</string>
+    <string name="not_yet">暫時不要</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">安裝 Shelter Plus</string>
+    <string name="step5_body">下載最新的 Shelter Plus APK，然後開啟它進行安裝。瀏覽器可能會要求安裝應用程式的權限。</string>
+    <string name="step5_button">取得 Shelter Plus</string>
+    <string name="step5_wait">請先完成步驟 4：原版 Shelter 還在時無法安裝 Shelter Plus。</string>
+    <string name="step5_done">Shelter Plus 已安裝。</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">重建你的工作應用程式</string>
+    <string name="step6_body">開啟 Shelter Plus 並設定新的工作資料夾。接著前往「Plus」分頁 →「應用程式與安裝」→「依清單重建工作資料夾」，然後選擇 shelter-work-apps.txt。\n\n原本只在工作資料夾中的應用程式需要重新安裝，例如從 Play 商店安裝。</string>
+    <string name="step6_button">開啟 Shelter Plus</string>
+
+    <string name="footer">全部完成了嗎？你可以解除安裝這個輔助工具了。</string>
+    <string name="no_app">找不到可以開啟這項內容的應用程式。</string>
+</resources>

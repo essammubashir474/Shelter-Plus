@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">Pindah dari Shelter ke Shelter Plus, selangkah demi selangkah dengan aman.</string>
+
+    <!-- Status line -->
+    <string name="status_original">Shelter asli ditemukan — ayo pindah ke Shelter Plus</string>
+    <string name="status_plus">Anda sudah punya Shelter Plus — tidak ada yang perlu dilakukan (Anda bisa mencopot alat bantu ini)</string>
+    <string name="status_plus_finish">Shelter Plus sudah terpasang — selesaikan dengan langkah 6, lalu Anda bisa mencopot alat bantu ini</string>
+    <string name="status_none">Shelter tidak terpasang</string>
+    <string name="status_leftover">Shelter asli sudah tidak ada, tetapi profil kerjanya masih ada — lihat langkah 4</string>
+
+    <string name="intro">Shelter Plus tidak bisa dipasang di atas Shelter asli. Menghapus Shelter asli juga menghapus profil kerja Anda beserta seluruh isinya, jadi mari simpan dulu apa yang Anda butuhkan.</string>
+
+    <string name="step_desc">Langkah %1$d</string>
+    <string name="step_done_desc">Langkah %1$d, selesai</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">Cairkan aplikasi kerja Anda</string>
+    <string name="step1_body">Alat bantu ini hanya bisa melihat aplikasi kerja yang tidak dibekukan. Buka Shelter dan cairkan setiap aplikasi kerja yang ingin Anda simpan.</string>
+    <string name="step1_button">Buka Shelter</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">Simpan daftar aplikasi kerja Anda</string>
+    <string name="step2_body">Langkah ini menyimpan nama aplikasi kerja Anda dalam file teks kecil. Nanti Shelter Plus membacanya untuk mengembalikan aplikasi tersebut. Simpan di folder Download agar mudah ditemukan.</string>
+    <string name="step2_save">Simpan daftar</string>
+    <string name="step2_share">Bagikan daftar</string>
+    <plurals name="step2_found">
+        <item quantity="other">Ditemukan %1$d aplikasi kerja — belum disimpan</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="other">%1$d aplikasi kerja disimpan ke %2$s</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="other">%1$d di antaranya hanya ada di profil kerja Anda, jadi nanti perlu Anda pasang lagi.</item>
+    </plurals>
+    <string name="step2_work_only_tag">hanya di profil kerja</string>
+    <string name="step2_skipped">Tidak ada yang perlu disimpan — tidak ada profil kerja.</string>
+    <string name="step2_none_title">Tidak ada aplikasi kerja yang ditemukan</string>
+    <string name="step2_none_body">Pastikan aplikasi kerja Anda tidak dibekukan (langkah 1), lalu coba lagi.</string>
+    <string name="step2_paused_body">Profil kerja Anda sedang dijeda. Aktifkan aplikasi kerja, cairkan di Shelter, lalu coba lagi.</string>
+    <string name="step2_no_profile_title">Tidak ada profil kerja</string>
+    <string name="step2_no_profile_body">Tidak ada profil kerja di ponsel ini, jadi tidak ada yang perlu disimpan.</string>
+    <string name="step2_skip">Lewati langkah ini</string>
+    <string name="step2_saved_toast">Daftar disimpan</string>
+    <string name="step2_save_failed">Tidak bisa menyimpan daftar. Coba tempat lain, atau bagikan saja.\n\n%1$s</string>
+    <string name="step2_no_picker">Tidak ada pemilih file. Gunakan “Bagikan daftar” untuk menyimpan salinannya.</string>
+    <string name="share_subject">Aplikasi kerja saya</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">Simpan isi aplikasi kerja Anda</string>
+    <string name="step3_body">Menghapus Shelter akan menghapus semua yang ada di dalam profil kerja. Sebelum lanjut:\n\n• Cadangkan chat dengan fitur cadangan bawaan setiap aplikasi (misalnya cadangan WhatsApp atau Telegram).\n• Pindahkan foto dan dokumen keluar dari profil kerja: bagikan ke sisi pribadi Anda.\n• Catat semua login dan kode dua faktor (2FA) yang disimpan aplikasi kerja.</string>
+    <string name="step3_check">Saya sudah mencadangkan yang saya perlukan</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">Hapus Shelter asli</string>
+    <string name="step4_body">Ini menghapus profil kerja beserta setiap aplikasi, file, dan chat di dalamnya. Android mungkin meminta Anda menghapus profil kerja terlebih dulu: Setelan → Akun (atau Sandi &amp; akun) → Kerja → Hapus profil kerja.</string>
+    <string name="step4_button">Hapus Shelter</string>
+    <string name="step4_settings">Buka Setelan</string>
+    <string name="step4_locked">Selesaikan langkah 2 dan 3 dulu.</string>
+    <string name="step4_leftover">Shelter sudah tidak ada, tetapi profil kerjanya masih ada, jadi Shelter Plus belum bisa dipasang. Hapus profil kerja di Setelan → Akun (atau Sandi &amp; akun) → Kerja, lalu kembali ke sini.</string>
+    <string name="step4_done">Selesai — Shelter asli sudah tidak ada di ponsel ini.</string>
+    <string name="step4_confirm_title">Hapus Shelter asli?</string>
+    <string name="step4_confirm_body">Profil kerja Anda beserta setiap aplikasi, file, dan chat di dalamnya akan dihapus. Ini tidak bisa dibatalkan.\n\nDaftar aplikasi kerja Anda sudah disimpan, jadi Shelter Plus bisa mengembalikan aplikasinya.</string>
+    <string name="step4_confirm_yes">Hapus Shelter</string>
+    <string name="not_yet">Nanti dulu</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">Pasang Shelter Plus</string>
+    <string name="step5_body">Unduh APK Shelter Plus terbaru lalu buka untuk memasangnya. Browser Anda mungkin meminta izin untuk memasang aplikasi.</string>
+    <string name="step5_button">Dapatkan Shelter Plus</string>
+    <string name="step5_wait">Kerjakan langkah 4 dulu — Shelter Plus tidak bisa dipasang selama Shelter asli masih ada.</string>
+    <string name="step5_done">Shelter Plus sudah terpasang.</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">Bangun ulang aplikasi kerja Anda</string>
+    <string name="step6_body">Buka Shelter Plus dan siapkan profil kerja yang baru. Lalu buka tab Plus → Aplikasi dan pemasangan → “Bangun ulang profil kerja dari daftar” dan pilih shelter-work-apps.txt.\n\nAplikasi yang dulu hanya ada di profil kerja perlu dipasang lagi, misalnya dari Play Store.</string>
+    <string name="step6_button">Buka Shelter Plus</string>
+
+    <string name="footer">Sudah selesai? Anda bisa mencopot alat bantu ini.</string>
+    <string name="no_app">Tidak ada aplikasi untuk membuka ini.</string>
+</resources>

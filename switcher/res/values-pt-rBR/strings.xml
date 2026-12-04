@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">Passe do Shelter para o Shelter Plus, um passo seguro de cada vez.</string>
+
+    <!-- Status line -->
+    <string name="status_original">Shelter original encontrado — vamos levar você para o Shelter Plus</string>
+    <string name="status_plus">Você já tem o Shelter Plus — não há nada a fazer (pode desinstalar este assistente)</string>
+    <string name="status_plus_finish">O Shelter Plus está instalado — termine com o passo 6 e depois pode desinstalar este assistente</string>
+    <string name="status_none">O Shelter não está instalado</string>
+    <string name="status_leftover">O Shelter original foi removido, mas o perfil de trabalho dele ainda está aqui — veja o passo 4</string>
+
+    <string name="intro">O Shelter Plus não pode ser instalado por cima do Shelter original. Remover o original apaga seu perfil de trabalho e tudo o que há nele, então vamos salvar primeiro o que você precisa.</string>
+
+    <string name="step_desc">Passo %1$d</string>
+    <string name="step_done_desc">Passo %1$d, concluído</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">Reative seus apps de trabalho</string>
+    <string name="step1_body">Este assistente só consegue ver os apps de trabalho que não estão suspensos. Abra o Shelter e reative todos os apps de trabalho que você quer manter.</string>
+    <string name="step1_button">Abrir o Shelter</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">Salve a lista dos seus apps de trabalho</string>
+    <string name="step2_body">Isto salva os nomes dos seus apps de trabalho em um pequeno arquivo de texto. Depois, o Shelter Plus lê esse arquivo para trazê-los de volta. Salve em Downloads para encontrar fácil.</string>
+    <string name="step2_save">Salvar a lista</string>
+    <string name="step2_share">Compartilhar a lista</string>
+    <plurals name="step2_found">
+        <item quantity="one">%1$d app de trabalho encontrado — ainda não salvo</item>
+        <item quantity="many">%1$d apps de trabalho encontrados — ainda não salvos</item>
+        <item quantity="other">%1$d apps de trabalho encontrados — ainda não salvos</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="one">%1$d app de trabalho salvo em %2$s</item>
+        <item quantity="many">%1$d apps de trabalho salvos em %2$s</item>
+        <item quantity="other">%1$d apps de trabalho salvos em %2$s</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="one">%1$d deles só está no seu perfil de trabalho, então você vai precisar instalá-lo de novo depois.</item>
+        <item quantity="many">%1$d deles só estão no seu perfil de trabalho, então você vai precisar instalá-los de novo depois.</item>
+        <item quantity="other">%1$d deles só estão no seu perfil de trabalho, então você vai precisar instalá-los de novo depois.</item>
+    </plurals>
+    <string name="step2_work_only_tag">só no perfil de trabalho</string>
+    <string name="step2_skipped">Nada para salvar — não há perfil de trabalho.</string>
+    <string name="step2_none_title">Nenhum app de trabalho encontrado</string>
+    <string name="step2_none_body">Confira se seus apps de trabalho não estão suspensos (passo 1) e tente de novo.</string>
+    <string name="step2_paused_body">Seu perfil de trabalho está pausado. Ative os apps de trabalho, reative-os no Shelter e tente de novo.</string>
+    <string name="step2_no_profile_title">Sem perfil de trabalho</string>
+    <string name="step2_no_profile_body">Não há perfil de trabalho neste celular, então não há nada para salvar.</string>
+    <string name="step2_skip">Pular este passo</string>
+    <string name="step2_saved_toast">Lista salva</string>
+    <string name="step2_save_failed">Não foi possível salvar a lista. Tente outro lugar ou compartilhe a lista.\n\n%1$s</string>
+    <string name="step2_no_picker">Nenhum seletor de arquivos encontrado. Use \"Compartilhar a lista\" para guardar uma cópia.</string>
+    <string name="share_subject">Meus apps de trabalho</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">Guarde o que está dentro dos seus apps de trabalho</string>
+    <string name="step3_body">Remover o Shelter apaga tudo o que está dentro do perfil de trabalho. Antes de continuar:\n\n• Faça backup das conversas com o backup de cada app (por exemplo, o backup do WhatsApp ou do Telegram).\n• Tire fotos e documentos do perfil de trabalho: compartilhe-os para o seu lado pessoal.\n• Anote os logins e os códigos de verificação em duas etapas (2FA) que os apps de trabalho guardam.</string>
+    <string name="step3_check">Já fiz backup do que preciso</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">Remova o Shelter original</string>
+    <string name="step4_body">Isto apaga o perfil de trabalho e todos os apps, arquivos e conversas dentro dele. O Android pode pedir que você remova o perfil de trabalho primeiro: Configurações → Contas (ou Senhas e contas) → Trabalho → Remover perfil de trabalho.</string>
+    <string name="step4_button">Remover o Shelter</string>
+    <string name="step4_settings">Abrir as Configurações</string>
+    <string name="step4_locked">Termine os passos 2 e 3 primeiro.</string>
+    <string name="step4_leftover">O Shelter foi removido, mas o perfil de trabalho dele ainda está aqui, então o Shelter Plus ainda não pode ser instalado. Remova o perfil de trabalho em Configurações → Contas (ou Senhas e contas) → Trabalho e depois volte.</string>
+    <string name="step4_done">Pronto — o Shelter original não está mais neste celular.</string>
+    <string name="step4_confirm_title">Remover o Shelter original?</string>
+    <string name="step4_confirm_body">Seu perfil de trabalho e todos os apps, arquivos e conversas dentro dele serão apagados. Não dá para desfazer.\n\nSua lista de apps de trabalho está salva, então o Shelter Plus pode trazer os apps de volta.</string>
+    <string name="step4_confirm_yes">Remover o Shelter</string>
+    <string name="not_yet">Ainda não</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">Instale o Shelter Plus</string>
+    <string name="step5_body">Baixe o APK mais recente do Shelter Plus e abra-o para instalar. Seu navegador pode pedir permissão para instalar apps.</string>
+    <string name="step5_button">Baixar o Shelter Plus</string>
+    <string name="step5_wait">Faça o passo 4 primeiro — o Shelter Plus não pode ser instalado enquanto o Shelter original estiver aqui.</string>
+    <string name="step5_done">O Shelter Plus está instalado.</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">Recrie seus apps de trabalho</string>
+    <string name="step6_body">Abra o Shelter Plus e configure o novo perfil de trabalho. Depois vá para a aba Plus → Apps e instalação → \"Recriar o perfil de trabalho a partir de uma lista\" e escolha shelter-work-apps.txt.\n\nOs apps que estavam só no seu perfil de trabalho precisam ser instalados de novo, por exemplo pela Play Store.</string>
+    <string name="step6_button">Abrir o Shelter Plus</string>
+
+    <string name="footer">Tudo pronto? Você pode desinstalar este assistente.</string>
+    <string name="no_app">Nenhum app encontrado para abrir isto.</string>
+</resources>

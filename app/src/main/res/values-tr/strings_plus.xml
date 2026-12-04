@@ -545,7 +545,7 @@
     <string name="apps_new_dialog_show">Göster</string>
     <string name="apps_rebuild">İş profilini bir listeden yeniden kur</string>
     <string name="apps_rebuild_file">Bir uygulama listesi seçin</string>
-    <string name="apps_rebuild_file_desc">Shelter\'ın dışa aktardığı liste (Genel bakış, yedekleme ve yardım), Shelter Plus geçiş aracının listesi veya paket adları içeren herhangi bir metin. Listede olup kişisel profilinizde yüklü olan her şey klonlanır.</string>
+    <string name="apps_rebuild_file_desc">Shelter\'ın dışa aktardığı liste (Genel bakış, yedekleme ve yardım), Shelter Plus Switcher uygulamasının kaydettiği liste (orijinal Shelter\'dan geçiş için) veya paket adları içeren herhangi bir metin. Listede olup kişisel profilinizde yüklü olan her şey klonlanır.</string>
     <string name="apps_rebuild_nothing">Listedeki her şey zaten iş profilinde.</string>
     <string name="apps_rebuild_missing">Bu uygulamalar listede var ama kişisel profilinizde yüklü değil. Önce onları yükleyin (ya da doğrudan iş profiline yükleyin):</string>
     <string name="apps_rebuild_continue">Diğerlerini klonla</string>
@@ -717,7 +717,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">İş uygulamalarında reklam ve izleyicileri engelle</string>
-    <string name="netplus_filter_cutoff">Filtre açıkken internetini kestiğiniz iş uygulamaları (engellenenler, internet saatleri dışındakiler veya \"yalnızca açıkken internet\" olanlar) artık hiçbir adı sorgulayamaz, bu yüzden yeni bağlantılar kurulamaz. Önceden açılmış bir bağlantı, kapanana kadar çalışmaya devam edebilir.</string>
+    <string name="netplus_filter_cutoff">İnternetini kestiğiniz uygulamaların (engellenenler, internet saatleri dışındakiler veya \"yalnızca açıkken internet\" olanlar) tamamen engellenmesi için Shelter\'ın VPN\'i gerekir. Bunlardan herhangi birinin interneti kesikken filtre duraklar; bunu aşağıdan değiştirebilirsiniz.</string>
     <string name="netplus_filter_desc">İş uygulamalarının artık erişemeyeceği, yaklaşık 80.000 reklam, izleme ve kötü amaçlı yazılım alan adından oluşan bir liste</string>
     <string name="netplus_filter_confirm">Shelter iş profilinin VPN\'i olur, ancak içinden yalnızca DNS sorguları (uygulamaların sorduğu adlar) geçer; geri kalan her şey doğrudan internete gider. Listedeki adlara \"böyle bir alan adı yok\" yanıtı verilir; diğerleri her zamanki gibi ağınızın DNS sunucusuna sorulur.\n\nİş profilinin yalnızca bir VPN\'i olabilir: bu özellik açıkken iş profilinde kullandığınız bir VPN uygulamasının yerini alır. Kendi şifreli DNS\'ini kullanan uygulamalar bunu atlatabilir.\n\nListe, uygulamaya gömülü StevenBlack hosts listesidir (MIT lisansı).</string>
     <string name="netplus_filter_on">Aç</string>
@@ -832,7 +832,7 @@
     <string name="nfc_failed">Etikete yazılamadı. Sabit tutup yeniden deneyin.</string>
     <string name="condition_entry">MacroDroid ve Tasker için koşullar</string>
     <string name="condition_entry_desc">\"Bir Shelter modu açık\" veya \"bir odak oturumu sürüyor\" durumunu beklesinler</string>
-    <string name="condition_entry_text">MacroDroid\'de \"Tasker/Locale Plugin\" türünde bir kısıtlama (Tasker\'da ise bir durum) ekleyin ve \"Shelter Plus koşulu\" seçeneğini seçin. Bir mod ya da \"bir odak oturumu sürüyor\" seçeneğini seçin.\n\nShelter, mod veya odak oturumu değiştiğinde otomasyon uygulamasına haber verir; bunun için \"İş Ekran Görüntülerini Eşitle\" özelliğinin açık tuttuğu bağlantıyı kullanır ve Shelter\'ın kendi ekranlarından yapılan değişiklikleri bildirir.</string>
+    <string name="condition_entry_text">MacroDroid\'de \"Tasker/Locale Plugin\" türünde bir kısıtlama (Tasker\'da ise bir durum) ekleyin ve \"Shelter Plus koşulu\" seçeneğini seçin. Bir mod ya da \"bir odak oturumu sürüyor\" seçeneğini seçin.\n\nShelter, mod veya odak oturumu değiştiğinde otomasyon uygulamasına haber verir. Shelter\'ın kendi ekranlarında yapılan değişiklikler hemen ulaşır; başka yerlerde (zamanlamalar, kurallar, kutucuklar) yapılan değişiklikler için \"İş Ekran Görüntülerini Eşitle\" özelliğinin açık tuttuğu bağlantı gerekir.</string>
     <string name="condition_plugin_label">Shelter Plus koşulu</string>
     <string name="condition_title">Shelter Plus: şu durumda doğru…</string>
     <string name="condition_focus">bir odak oturumu sürüyor</string>
@@ -881,4 +881,12 @@
     <string name="search_settings_hint">Tüm ayarlarda ve özelliklerde arayın</string>
     <string name="search_settings_empty">Bir kelime yazın, örneğin \"pano\", \"VPN\" veya \"uyku vakti\".</string>
     <string name="search_settings_none">\"%1$s\" için sonuç bulunamadı.</string>
+    <string name="modes_kids_locked">Çocuk modu açık. Modları yalnızca sahibi değiştirebilir: Shelter\'ı başlatıp kilidini açın.</string>
+    <string name="netplus_filter_paused">Şu an duraklatıldı: bazı uygulamaların interneti kesik ve tamamen engelleniyorlar</string>
+    <string name="netplus_soft_cutoff">Uygulamaların interneti kesikken de filtrelemeye devam et</string>
+    <string name="netplus_soft_cutoff_desc">Bu durumda interneti kesik uygulamalar yalnızca ad sorgulamaktan alıkonur ve bu daha zayıf bir engeldir: sunuculara yine de sabit adresle, kendi şifreli DNS\'leriyle, bir iş uygulamasının kısa süre önce sorguladığı bir adla veya önceden açılmış bir bağlantı üzerinden ulaşabilirler.</string>
+    <string name="look_simple">Basit görünüm</string>
+    <string name="look_simple_desc">Plus sekmesi yalnızca günlük özellikleri gösterir. Diğer her şey yerinde kalır ve bunu kapattığınızda geri gelir.</string>
+    <string name="hub_show_all">Tüm özellikleri göster</string>
+    <string name="hub_show_all_desc">Basit görünüm açık. Her şeyi görmek için dokunun.</string>
 </resources>

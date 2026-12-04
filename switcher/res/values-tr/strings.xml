@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">Shelter\'dan Shelter Plus\'a adım adım, güvenle geçin.</string>
+
+    <!-- Status line -->
+    <string name="status_original">Orijinal Shelter bulundu — hadi Shelter Plus\'a geçelim</string>
+    <string name="status_plus">Shelter Plus zaten yüklü — yapacak bir şey yok (bu yardımcıyı kaldırabilirsiniz)</string>
+    <string name="status_plus_finish">Shelter Plus yüklendi — 6. adımla bitirin, sonra bu yardımcıyı kaldırabilirsiniz</string>
+    <string name="status_none">Shelter yüklü değil</string>
+    <string name="status_leftover">Orijinal Shelter kaldırıldı ama iş profili hâlâ duruyor — 4. adıma bakın</string>
+
+    <string name="intro">Shelter Plus, orijinal Shelter\'ın üzerine yüklenemez. Orijinal uygulamayı kaldırmak iş profilinizi ve içindeki her şeyi siler; bu yüzden önce ihtiyacınız olanları kaydedelim.</string>
+
+    <string name="step_desc">Adım %1$d</string>
+    <string name="step_done_desc">Adım %1$d, tamamlandı</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">İş uygulamalarınızı aktifleştirin</string>
+    <string name="step1_body">Bu yardımcı yalnızca dondurulmamış iş uygulamalarını görebilir. Shelter\'ı açın ve saklamak istediğiniz her iş uygulamasını aktifleştirin.</string>
+    <string name="step1_button">Shelter\'ı aç</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">İş uygulamalarınızın listesini kaydedin</string>
+    <string name="step2_body">Bu adım, iş uygulamalarınızın adlarını küçük bir metin dosyasına kaydeder. Shelter Plus daha sonra uygulamaları geri getirmek için bu dosyayı okur. Kolayca bulmak için İndirilenler klasörüne kaydedin.</string>
+    <string name="step2_save">Listeyi kaydet</string>
+    <string name="step2_share">Listeyi paylaş</string>
+    <plurals name="step2_found">
+        <item quantity="one">%1$d iş uygulaması bulundu — henüz kaydedilmedi</item>
+        <item quantity="other">%1$d iş uygulaması bulundu — henüz kaydedilmedi</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="one">%1$d iş uygulaması şuraya kaydedildi: %2$s</item>
+        <item quantity="other">%1$d iş uygulaması şuraya kaydedildi: %2$s</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="one">Bunlardan %1$d tanesi yalnızca iş profilinizde, bu yüzden onu daha sonra yeniden yüklemeniz gerekecek.</item>
+        <item quantity="other">Bunlardan %1$d tanesi yalnızca iş profilinizde, bu yüzden onları daha sonra yeniden yüklemeniz gerekecek.</item>
+    </plurals>
+    <string name="step2_work_only_tag">yalnızca iş profilinde</string>
+    <string name="step2_skipped">Kaydedilecek bir şey yok — iş profili bulunmuyor.</string>
+    <string name="step2_none_title">İş uygulaması bulunamadı</string>
+    <string name="step2_none_body">İş uygulamalarınızın dondurulmamış olduğundan emin olun (1. adım), sonra tekrar deneyin.</string>
+    <string name="step2_paused_body">İş profiliniz duraklatılmış. İş uygulamalarını açın, Shelter\'da aktifleştirin, sonra tekrar deneyin.</string>
+    <string name="step2_no_profile_title">İş profili yok</string>
+    <string name="step2_no_profile_body">Bu telefonda iş profili yok, bu yüzden kaydedilecek bir şey yok.</string>
+    <string name="step2_skip">Bu adımı atla</string>
+    <string name="step2_saved_toast">Liste kaydedildi</string>
+    <string name="step2_save_failed">Liste kaydedilemedi. Başka bir yer deneyin ya da listeyi paylaşın.\n\n%1$s</string>
+    <string name="step2_no_picker">Dosya seçici bulunamadı. Bir kopyasını saklamak için “Listeyi paylaş” seçeneğini kullanın.</string>
+    <string name="share_subject">İş uygulamalarım</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">İş uygulamalarınızın içindekileri koruyun</string>
+    <string name="step3_body">Shelter\'ı kaldırmak iş profilinin içindeki her şeyi siler. Devam etmeden önce:\n\n• Sohbetleri her uygulamanın kendi yedeğiyle yedekleyin (örneğin WhatsApp veya Telegram yedekleri).\n• Fotoğrafları ve belgeleri iş profilinden çıkarın: kişisel tarafınıza paylaşın.\n• İş uygulamalarındaki oturum bilgilerini ve iki adımlı doğrulama (2FA) kodlarını not edin.</string>
+    <string name="step3_check">İhtiyacım olanları yedekledim</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">Orijinal Shelter\'ı kaldırın</string>
+    <string name="step4_body">Bu işlem iş profilini ve içindeki her uygulamayı, dosyayı ve sohbeti siler. Android önce iş profilini kaldırmanızı isteyebilir: Ayarlar → Hesaplar (veya Şifreler ve hesaplar) → İş → İş profilini kaldır.</string>
+    <string name="step4_button">Shelter\'ı kaldır</string>
+    <string name="step4_settings">Ayarlar\'ı aç</string>
+    <string name="step4_locked">Önce 2. ve 3. adımları bitirin.</string>
+    <string name="step4_leftover">Shelter kaldırıldı ama iş profili hâlâ duruyor, bu yüzden Shelter Plus henüz yüklenemez. İş profilini Ayarlar → Hesaplar (veya Şifreler ve hesaplar) → İş bölümünden kaldırın, sonra geri dönün.</string>
+    <string name="step4_done">Tamam — orijinal Shelter bu telefonda yok.</string>
+    <string name="step4_confirm_title">Orijinal Shelter kaldırılsın mı?</string>
+    <string name="step4_confirm_body">İş profiliniz ve içindeki her uygulama, dosya ve sohbet silinecek. Bu işlem geri alınamaz.\n\nİş uygulamalarınızın listesi kaydedildi, böylece Shelter Plus uygulamaları geri getirebilir.</string>
+    <string name="step4_confirm_yes">Shelter\'ı kaldır</string>
+    <string name="not_yet">Henüz değil</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">Shelter Plus\'ı yükleyin</string>
+    <string name="step5_body">En son Shelter Plus APK\'sını indirin ve yüklemek için açın. Tarayıcınız uygulama yükleme izni isteyebilir.</string>
+    <string name="step5_button">Shelter Plus\'ı indir</string>
+    <string name="step5_wait">Önce 4. adımı yapın — orijinal Shelter buradayken Shelter Plus yüklenemez.</string>
+    <string name="step5_done">Shelter Plus yüklendi.</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">İş uygulamalarınızı yeniden kurun</string>
+    <string name="step6_body">Shelter Plus\'ı açın ve yeni iş profilini kurun. Ardından Plus sekmesi → Uygulamalar ve yükleme → “İş profilini bir listeden yeniden kur” yolunu izleyin ve shelter-work-apps.txt dosyasını seçin.\n\nYalnızca iş profilinizde olan uygulamaların yeniden yüklenmesi gerekir, örneğin Play Store\'dan.</string>
+    <string name="step6_button">Shelter Plus\'ı aç</string>
+
+    <string name="footer">Hepsi bitti mi? Bu yardımcıyı kaldırabilirsiniz.</string>
+    <string name="no_app">Bunu açacak bir uygulama bulunamadı.</string>
+</resources>

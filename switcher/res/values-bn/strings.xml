@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">Shelter থেকে Shelter Plus-এ চলে আসুন, ধাপে ধাপে নিরাপদে।</string>
+
+    <!-- Status line -->
+    <string name="status_original">আসল Shelter পাওয়া গেছে — চলুন আপনাকে Shelter Plus-এ নিয়ে যাই</string>
+    <string name="status_plus">আপনার কাছে আগে থেকেই Shelter Plus আছে — কিছু করার নেই (এই সহায়ক অ্যাপটি আনইনস্টল করতে পারেন)</string>
+    <string name="status_plus_finish">Shelter Plus ইনস্টল করা আছে — ধাপ ৬ শেষ করুন, তারপর এই সহায়ক অ্যাপটি আনইনস্টল করতে পারেন</string>
+    <string name="status_none">Shelter ইনস্টল করা নেই</string>
+    <string name="status_leftover">আসল Shelter সরানো হয়েছে, কিন্তু এর অফিস প্রোফাইল এখনও রয়ে গেছে — ধাপ ৪ দেখুন</string>
+
+    <string name="intro">আসল Shelter-এর ওপর Shelter Plus ইনস্টল করা যায় না। আসলটি সরালে আপনার অফিস প্রোফাইল ও তার ভেতরের সবকিছু মুছে যায়, তাই চলুন আগে আপনার যা দরকার তা সেভ করে নিই।</string>
+
+    <string name="step_desc">ধাপ %1$d</string>
+    <string name="step_done_desc">ধাপ %1$d, সম্পন্ন</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">আপনার অফিস অ্যাপগুলো আনফ্রিজ করুন</string>
+    <string name="step1_body">এই সহায়ক অ্যাপটি শুধু আনফ্রিজ করা অফিস অ্যাপ দেখতে পায়। Shelter খুলুন এবং যেসব অফিস অ্যাপ রাখতে চান সেগুলো সব আনফ্রিজ করুন।</string>
+    <string name="step1_button">Shelter খুলুন</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">আপনার অফিস অ্যাপের তালিকা সেভ করুন</string>
+    <string name="step2_body">এটি আপনার অফিস অ্যাপগুলোর নাম একটি ছোট টেক্সট ফাইলে সেভ করে। পরে Shelter Plus এটি পড়ে অ্যাপগুলো ফিরিয়ে আনে। সহজে খুঁজে পেতে এটি “ডাউনলোড”-এ সেভ করুন।</string>
+    <string name="step2_save">তালিকা সেভ করুন</string>
+    <string name="step2_share">তালিকা শেয়ার করুন</string>
+    <plurals name="step2_found">
+        <item quantity="one">%1$dটি অফিস অ্যাপ পাওয়া গেছে — এখনও সেভ হয়নি</item>
+        <item quantity="other">%1$dটি অফিস অ্যাপ পাওয়া গেছে — এখনও সেভ হয়নি</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="one">%1$dটি অফিস অ্যাপ %2$s-এ সেভ হয়েছে</item>
+        <item quantity="other">%1$dটি অফিস অ্যাপ %2$s-এ সেভ হয়েছে</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="one">এর মধ্যে %1$dটি শুধু আপনার অফিস প্রোফাইলে আছে, তাই পরে সেটি আবার ইনস্টল করতে হবে।</item>
+        <item quantity="other">এর মধ্যে %1$dটি শুধু আপনার অফিস প্রোফাইলে আছে, তাই পরে সেগুলো আবার ইনস্টল করতে হবে।</item>
+    </plurals>
+    <string name="step2_work_only_tag">শুধু অফিস প্রোফাইলে</string>
+    <string name="step2_skipped">সেভ করার কিছু নেই — কোনো অফিস প্রোফাইল নেই।</string>
+    <string name="step2_none_title">কোনো অফিস অ্যাপ পাওয়া যায়নি</string>
+    <string name="step2_none_body">আপনার অফিস অ্যাপগুলো আনফ্রিজ করা আছে কিনা দেখুন (ধাপ ১), তারপর আবার চেষ্টা করুন।</string>
+    <string name="step2_paused_body">আপনার অফিস প্রোফাইল পজ করা আছে। অফিস অ্যাপ চালু করুন, Shelter-এ সেগুলো আনফ্রিজ করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="step2_no_profile_title">কোনো অফিস প্রোফাইল নেই</string>
+    <string name="step2_no_profile_body">এই ফোনে কোনো অফিস প্রোফাইল নেই, তাই সেভ করার কিছু নেই।</string>
+    <string name="step2_skip">এই ধাপ বাদ দিন</string>
+    <string name="step2_saved_toast">তালিকা সেভ হয়েছে</string>
+    <string name="step2_save_failed">তালিকা সেভ করা যায়নি। অন্য কোনো জায়গায় চেষ্টা করুন, বা এর বদলে শেয়ার করুন।\n\n%1$s</string>
+    <string name="step2_no_picker">কোনো ফাইল পিকার পাওয়া যায়নি। একটি কপি রাখতে “তালিকা শেয়ার করুন” ব্যবহার করুন।</string>
+    <string name="share_subject">আমার অফিস অ্যাপ</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">অফিস অ্যাপের ভেতরের জিনিস রক্ষা করুন</string>
+    <string name="step3_body">Shelter সরালে অফিস প্রোফাইলের ভেতরের সবকিছু মুছে যায়। এগোনোর আগে:\n\n• প্রতিটি অ্যাপের নিজস্ব ব্যাকআপ দিয়ে চ্যাটের ব্যাকআপ নিন (যেমন WhatsApp বা Telegram ব্যাকআপ)।\n• ছবি ও ডকুমেন্ট অফিস প্রোফাইল থেকে বের করে আনুন: সেগুলো আপনার ব্যক্তিগত দিকে শেয়ার করুন।\n• অফিস অ্যাপে থাকা লগইন ও টু-ফ্যাক্টর (2FA) কোড লিখে রাখুন।</string>
+    <string name="step3_check">দরকারি সবকিছুর ব্যাকআপ নিয়েছি</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">আসল Shelter সরান</string>
+    <string name="step4_body">এতে অফিস প্রোফাইল এবং তার ভেতরের প্রতিটি অ্যাপ, ফাইল ও চ্যাট মুছে যায়। Android হয়তো আগে অফিস প্রোফাইল সরাতে বলবে: সেটিংস → অ্যাকাউন্টগুলি (বা পাসওয়ার্ড ও অ্যাকাউন্ট) → অফিস → অফিস প্রোফাইল সরান।</string>
+    <string name="step4_button">Shelter সরান</string>
+    <string name="step4_settings">সেটিংস খুলুন</string>
+    <string name="step4_locked">আগে ধাপ ২ ও ৩ শেষ করুন।</string>
+    <string name="step4_leftover">Shelter সরানো হয়েছে, কিন্তু এর অফিস প্রোফাইল এখনও রয়ে গেছে, তাই Shelter Plus এখনই ইনস্টল হবে না। সেটিংস → অ্যাকাউন্টগুলি (বা পাসওয়ার্ড ও অ্যাকাউন্ট) → অফিস থেকে অফিস প্রোফাইল সরান, তারপর ফিরে আসুন।</string>
+    <string name="step4_done">হয়ে গেছে — আসল Shelter এই ফোনে আর নেই।</string>
+    <string name="step4_confirm_title">আসল Shelter সরাবেন?</string>
+    <string name="step4_confirm_body">আপনার অফিস প্রোফাইল এবং তার ভেতরের প্রতিটি অ্যাপ, ফাইল ও চ্যাট মুছে যাবে। এটি আর ফেরানো যাবে না।\n\nআপনার অফিস অ্যাপের তালিকা সেভ করা আছে, তাই Shelter Plus অ্যাপগুলো ফিরিয়ে আনতে পারবে।</string>
+    <string name="step4_confirm_yes">Shelter সরান</string>
+    <string name="not_yet">এখন না</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">Shelter Plus ইনস্টল করুন</string>
+    <string name="step5_body">Shelter Plus-এর সর্বশেষ APK ডাউনলোড করুন এবং ইনস্টল করতে সেটি খুলুন। আপনার ব্রাউজার হয়তো অ্যাপ ইনস্টল করার অনুমতি চাইবে।</string>
+    <string name="step5_button">Shelter Plus নিন</string>
+    <string name="step5_wait">আগে ধাপ ৪ করুন — আসল Shelter থাকা অবস্থায় Shelter Plus ইনস্টল করা যায় না।</string>
+    <string name="step5_done">Shelter Plus ইনস্টল করা হয়েছে।</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">আপনার অফিস অ্যাপ ফিরিয়ে আনুন</string>
+    <string name="step6_body">Shelter Plus খুলুন এবং নতুন অফিস প্রোফাইল সেট আপ করুন। তারপর Plus ট্যাব → অ্যাপ ও ইনস্টল → “একটি তালিকা থেকে অফিস প্রোফাইল আবার তৈরি করুন”-এ যান এবং shelter-work-apps.txt বাছুন।\n\nযেসব অ্যাপ শুধু আপনার অফিস প্রোফাইলে ছিল, সেগুলো আবার ইনস্টল করতে হবে, যেমন Play Store থেকে।</string>
+    <string name="step6_button">Shelter Plus খুলুন</string>
+
+    <string name="footer">সব শেষ? এখন এই সহায়ক অ্যাপটি আনইনস্টল করতে পারেন।</string>
+    <string name="no_app">এটি খোলার মতো কোনো অ্যাপ পাওয়া যায়নি।</string>
+</resources>
