@@ -29,6 +29,9 @@ public class CalculatorActivity extends AppCompatActivity {
     private BigDecimal mAcc = null;
     private char mOp = 0;
     private boolean mFresh = true;
+    // The number on display was typed in, not calculated (for the duress code and the intruder
+    // alert)
+    private boolean mTyped = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -95,6 +98,7 @@ public class CalculatorActivity extends AppCompatActivity {
                 mInput.setLength(0);
                 mAcc = null;
                 mOp = 0;
+                mTyped = false;
                 show("0");
                 return;
             case "±":
@@ -103,6 +107,7 @@ public class CalculatorActivity extends AppCompatActivity {
                 show(mInput.toString());
                 return;
             case "%":
+                mTyped = false;
                 mInput.setLength(0);
                 mInput.append(format(current().divide(BigDecimal.valueOf(100))));
                 show(mInput.toString());
@@ -110,13 +115,30 @@ public class CalculatorActivity extends AppCompatActivity {
             case "=":
                 // The secret door
                 String code = LocalStorageManager.getInstance().getString(PREF_CODE, "");
-                if (mOp == 0 && !code.isEmpty() && code.equals(mInput.toString())) {
+                String typed = mInput.toString();
+                if (mOp == 0 && !code.isEmpty() && code.equals(typed)) {
                     mInput.setLength(0);
                     show("0");
+                    // Shelter Plus, Safety: tell the owner about wrong codes typed meanwhile
+                    net.typeblog.shelter.plus.SafetyMain.onOwner(this);
                     startActivity(new Intent().setClassName(this, "net.typeblog.shelter.ui.MainScreenActivity")
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                     finish();
                     return;
+                }
+                if (mOp == 0 && !code.isEmpty()) {
+                    String duress = net.typeblog.shelter.plus.SafetyMain.duressCode();
+                    // Only digits typed since the last operator, "=" or "%" count, never a result
+                    // the calculator worked out. compute() below clears mTyped, so pressing "="
+                    // again on the same number does not count a second time.
+                    if (mTyped && !duress.isEmpty() && duress.equals(typed)) {
+                        // The duress code: the apps are hidden and the profile locked (or deleted)
+                        // in the background, while this goes on looking like a calculator
+                        net.typeblog.shelter.plus.SafetyMain.onDuress(this);
+                    } else if (mTyped && typed.length() >= 3 && typed.matches("[0-9]+")) {
+                        // A number typed and "=" with nothing to calculate: a guess at the code
+                        net.typeblog.shelter.plus.SafetyMain.recordIntruder(this, "calc", 1);
+                    }
                 }
                 compute();
                 mOp = 0;
@@ -136,11 +158,13 @@ public class CalculatorActivity extends AppCompatActivity {
                 }
                 if (k.equals(".") && mInput.indexOf(".") >= 0) return;
                 if (mInput.length() < 15) mInput.append(k);
+                mTyped = true;
                 show(mInput.toString());
         }
     }
 
     private void compute() {
+        mTyped = false;
         BigDecimal value = current();
         if (mAcc == null || mOp == 0) {
             mAcc = value;

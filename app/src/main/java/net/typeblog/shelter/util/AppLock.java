@@ -63,15 +63,34 @@ public class AppLock {
 
             builder.build().authenticate(new CancellationSignal(), activity.getMainExecutor(),
                     new BiometricPrompt.AuthenticationCallback() {
+                        // Fingerprints or faces not recognised in this attempt (Shelter Plus,
+                        // intruder alert). A wrong PIN typed here is reported by Android itself
+                        // as a failed unlock, which the work profile notes.
+                        private int mFailures = 0;
+
+                        @Override
+                        public void onAuthenticationFailed() {
+                            mFailures++;
+                        }
+
                         @Override
                         public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
                             sLastUnlock = System.currentTimeMillis();
+                            // The owner: a wet finger before does not count, and they hear about
+                            // what happened meanwhile
+                            net.typeblog.shelter.plus.SafetyMain.onOwner(activity);
                             onSuccess.run();
                         }
 
                         @Override
                         public void onAuthenticationError(int errorCode, CharSequence errString) {
                             DebugLog.d("App lock: not unlocked (" + errorCode + ": " + errString + ")");
+                            // Gave up after wrong fingerprints, or locked out for too many
+                            boolean lockout = errorCode == BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT
+                                    || errorCode == BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT_PERMANENT;
+                            if (mFailures > 0 || lockout) {
+                                net.typeblog.shelter.plus.SafetyMain.recordIntruder(activity, "lock", Math.max(1, mFailures));
+                            }
                             onFailure.run();
                         }
                     });
