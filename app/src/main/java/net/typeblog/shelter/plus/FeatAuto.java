@@ -163,7 +163,7 @@ public final class FeatAuto extends FeatureGroup {
     }
 
     private static final Set<String> KIDS_OWNER = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
-            MODE_FILTER, SETUP_IMPORT)));
+            MODE_FILTER, SETUP_IMPORT, CFG_SET, CFG_CLEAR)));
 
     // main.shortcut: "012345" is a colour, not the number 12345
     @Override
@@ -396,6 +396,10 @@ public final class FeatAuto extends FeatureGroup {
                 return AutoConfigs.get(context, pkg);
             }
             case CFG_SET: {
+                // App settings can switch protections off (SafeSearch, incognito...): in a kids
+                // mode only the owner may change them, as for a mode's own app settings
+                Bundle refused = PlusCommands.kidsLocked(context, args, R.string.modes_kids_locked_change);
+                if (refused != null) return refused;
                 String pkg = text(args, "package");
                 if (pkg == null) return missing("package");
                 String config = json(args, "config");
@@ -403,6 +407,8 @@ public final class FeatAuto extends FeatureGroup {
                 return AutoConfigs.set(context, pkg, config, args.getBoolean("merge", false));
             }
             case CFG_CLEAR: {
+                Bundle refused = PlusCommands.kidsLocked(context, args, R.string.modes_kids_locked_change);
+                if (refused != null) return refused;
                 String pkg = text(args, "package");
                 if (pkg == null) return missing("package");
                 return AutoConfigs.set(context, pkg, "{}", false);

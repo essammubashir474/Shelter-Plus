@@ -397,8 +397,13 @@ public final class PlusCommands {
                 if (refused != null) return refused;
                 return Rules.put(context, args);
             }
-            case R_DELETE:
+            case R_DELETE: {
+                // Deleting the rule that switches the kids mode on each morning would end it
+                // without the owner: in a kids mode, owner only (as for plus.rulePut)
+                Bundle refused = kidsLocked(context, args, R.string.modes_kids_locked_change);
+                if (refused != null) return refused;
                 return Rules.delete(context, args.getString("id", ""));
+            }
 
             default:
                 // The feature groups (Features.java)

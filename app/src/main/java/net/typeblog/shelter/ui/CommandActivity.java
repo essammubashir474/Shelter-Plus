@@ -50,12 +50,13 @@ public class CommandActivity extends Activity {
             Api.PREF_EVENTS));
 
     // Commands that only the owner may send while a kids mode is on: they switch modes, or could
-    // end the kids mode later (a changed or deleted mode, the calendar mode, a rule, an import).
+    // end the kids mode later (a changed or deleted mode, the calendar mode, a new, changed or
+    // deleted rule, an import).
     // The work side refuses them (kidsLocked) unless the owner unlocked the phone first.
     // The feature groups add their own (FeatureGroup.kidsOwnerCommands).
     private static final Set<String> KIDS_OWNER = new HashSet<>(Arrays.asList(
             PlusCommands.MODE_APPLY, PlusCommands.MODE_PUT, PlusCommands.MODE_DELETE,
-            PlusCommands.F_CALENDAR, PlusCommands.R_PUT, PlusCommands.IMPORT));
+            PlusCommands.F_CALENDAR, PlusCommands.R_PUT, PlusCommands.R_DELETE, PlusCommands.IMPORT));
 
     private static boolean ownerOnlyInKids(String command) {
         return KIDS_OWNER.contains(command) || net.typeblog.shelter.plus.Features.isKidsOwnerCommand(command);

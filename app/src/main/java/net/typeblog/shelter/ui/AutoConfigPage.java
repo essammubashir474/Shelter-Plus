@@ -113,8 +113,9 @@ public class AutoConfigPage extends PlusPage {
                         getString(mMode == null ? R.string.auto_cfg_clear_confirm : R.string.auto_cfg_clear_mode_confirm, mLabel),
                         getString(R.string.auto_cfg_apply), () -> {
                             if (mMode == null) {
-                                work(FeatAuto.CFG_CLEAR, args("package", mPkg));
-                                refresh();
+                                // While a kids mode is on, only the owner may change app
+                                // settings (asOwner asks)
+                                asOwner(FeatAuto.CFG_CLEAR, args("package", mPkg), r -> refresh());
                             } else {
                                 // While a kids mode is on, only the owner may change a mode's
                                 // app settings (asOwner asks)
@@ -207,8 +208,9 @@ public class AutoConfigPage extends PlusPage {
 
     private void setValues(JSONObject values, boolean merge) {
         if (mMode == null) {
-            work(FeatAuto.CFG_SET, args("package", mPkg, "config", values.toString(), "merge", merge));
-            refresh();
+            // While a kids mode is on, only the owner may change app settings (asOwner asks)
+            asOwner(FeatAuto.CFG_SET, args("package", mPkg, "config", values.toString(), "merge", merge),
+                    r -> refresh());
             return;
         }
         // A copy: if the owner's unlock is not given, the page keeps what is really set

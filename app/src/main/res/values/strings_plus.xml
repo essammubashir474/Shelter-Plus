@@ -882,7 +882,7 @@
     <string name="search_settings_empty">Type a word, for example \"clipboard\", \"VPN\" or \"bedtime\".</string>
     <string name="search_settings_none">Nothing found for \"%1$s\".</string>
     <string name="modes_kids_locked">Kids mode is on. Only the owner can switch modes: open Shelter and unlock it.</string>
-    <string name="modes_kids_locked_change">Kids mode is on. Only the owner can change modes, rules or the calendar mode, or bring back saved settings: unlock when Shelter asks.</string>
+    <string name="modes_kids_locked_change">Kids mode is on. Only the owner can change modes, rules, app settings or the calendar mode, or bring back saved settings: unlock when Shelter asks.</string>
     <string name="modes_kids_owner_title">Kids mode is on: unlock to make this change</string>
     <string name="netplus_filter_paused">Paused right now: apps are cut off from the internet and get a full block</string>
     <string name="netplus_soft_cutoff">Keep filtering while apps are cut off</string>

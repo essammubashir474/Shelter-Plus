@@ -122,6 +122,12 @@ public final class Api {
         if (PlusCommands.NET_LOCKDOWN.equals(command) && !Boolean.TRUE.equals(args.get("on"))) {
             return Access.DANGEROUS;
         }
+        // Letting a domain through the filter, or taking a rule away (which unblocks the domain
+        // if it was blocked), removes protection. Only a clear "block" just adds it. Decided from
+        // the request alone, so a missing rule (the default is "clear") counts too.
+        if (PlusCommands.NET_RULE.equals(command) && !"block".equals(args.get("rule"))) {
+            return Access.DANGEROUS;
+        }
         // Making an app "incognito" wipes its data each time it is left
         if (PlusCommands.Q_SET_IN.equals(command) && "incognito".equals(args.getString("list"))
                 && args.getBoolean("on")) return Access.DANGEROUS;
@@ -151,6 +157,10 @@ public final class Api {
             case ServiceCommands.TIMED_UNFREEZE:
             case PlusCommands.MODE_APPLY:
             case PlusCommands.F_END:
+                return true;
+            case PlusCommands.IMPORT:
+                // Saved settings can bring switched-on rules that unfreeze apps or switch modes,
+                // and modes with a time of day: they wake apps later without asking
                 return true;
             case ServiceCommands.ENABLE_SYSTEM_APPS:
             case "main.launch":

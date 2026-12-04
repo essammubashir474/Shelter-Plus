@@ -455,8 +455,10 @@ public class RulesPage extends PlusPage {
                 default:
                     confirm(getString(R.string.rule_delete), describe(requireContext(), rule, mModes, mApps),
                             getString(R.string.rule_delete), () -> {
-                                work(PlusCommands.R_DELETE, args("id", rule.getString("id")));
-                                refresh();
+                                // While a kids mode is on, only the owner may delete rules
+                                // (asOwner asks)
+                                asOwner(PlusCommands.R_DELETE, args("id", rule.getString("id")),
+                                        r -> refresh());
                             });
                     break;
             }
