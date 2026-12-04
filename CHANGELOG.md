@@ -1,3 +1,38 @@
+Unreleased
+===
+
+Not tested on a phone yet. Four new features can go online, each only when you use it: filter list downloads, encrypted DNS, the stalkerware list and the public-address lookup (see "Internet access" in the README).
+
+New cards on the Plus tab
+- Locking: lock the work profile now, after some minutes without use, or when you leave the work apps (right away or after a while); a stronger work lock (no fingerprint or face, a minimum PIN strength on Android 12+, the PIN again every few hours); cold lock, which also locks the profile's storage; pausing the whole work profile with Shizuku, also every day at set times; a recovery code that sets a new work PIN if you forget it, with a "Forgot work PIN" shortcut; a fingerprint check; your own text for "blocked by your admin" messages.
+- Safety: border and protest mode, a panic button and panic apps (Ripple), theft and seizure triggers (SIM taken out, airplane mode, USB data, wrong unlocks), an intruder alert, a duress code for the calculator disguise, repair-shop mode, "hide again" for apps you just left, hiding Shelter's icon and opening it with a dial code, Shelter kept out of the recent apps, travel mode (pack the app list, rebuild after the trip), a dead-man's switch and a cover name.
+- Who can see in: a scam shield (screen sharing sees black, no installs from unknown sources, banking apps frozen on request), a check of which apps can see in from the personal side, a spyware and remote-access alert, a check against the public stalkerware list, a keyboard guard, a lock on new accessibility services, an AI shield, password and passkey choices, keeping work apps off the home network (Android 17), work contacts for search, caller ID and the car, a leak check and a safety plan.
+- Second phone life: chosen personal contacts and busy times copied into the work profile, Quick Share from work apps through the personal side, help for bank and UPI apps that check the SIM, a driver set-up checklist, games that are in both profiles, a small-team kit to set up and to leave, a kids set-up, an assisted space for older relatives with a "Call my helper" button, and steps to make room when an employer's app needs the work profile.
+- Power tools: rules that react to apps opening or closing, roaming, the country and the SIM, with conditions ("only if"); modes that change the ringer, Do Not Disturb and brightness; settings for work apps that offer them, also per mode; powers for other apps (delegation); work folders and shortcuts with their own name and colour on the home screen; sharing a mode, rule or folder as a code or QR code.
+- Set-up and trust: set up by goal, country and trip packs, an inspection tile, the work profile's own settings screens in one list, an Android 17 check on the Health page, an overnight test of whether the phone stops Shelter (Battery guide), a sharing keeper, a prefilled report about how an app behaves, and a page that shows what Shelter itself does online.
+
+New on existing pages
+- Notifications: replies from the watch and the car, people and words that get through muted apps, a notification digest at set times, an after-hours answer, a check of why a work app's calls may not ring (with fixes), a work notification sound and ringtone, work music controls in personal players.
+- Network: More network controls with Wi-Fi-only work apps, extra filter lists (HaGeZi, OISD) with a weekly update, encrypted DNS, SafeSearch and YouTube restricted mode, apps allowed around a VPN's kill switch, Android's own network log (Android 12+, fetched as soon as Android has a new batch), and what work apps see of the network.
+- Apps: App care, with an update window that wakes frozen apps for a while at a time you choose so the store can update them, hiding preinstalled extras, moving preinstalled apps into the work profile (Shizuku), keeping messengers alive, background and wake-lock limits (Shizuku), a template for new apps, fix-ups for the phone's own camera, gallery, browser and dialer apps, and "Do you need a clone?" before cloning (also from the main app list).
+- Focus and screen time: limits on how often an app opens per day, "Ask for more time" with your fingerprint or PIN, and limits and bedtime for personal apps (Shizuku).
+- Two accounts: help for a second number, and for bank and UPI apps that check the SIM.
+- Manage app: "Report how this app behaves".
+- Settings rows on rounded cards with switches, short descriptions (hold a row for the whole text) and roomier pop-up windows; big tiles for starting a focus session and setting a daily limit.
+- Settings search finds the settings of the new pages.
+- Automation: every new feature has commands and events for MacroDroid, Tasker, Automate and adb, with one reference page per card in docs/automation.
+
+Fixes and safer defaults
+- More automation commands ask for the app lock when they can wake apps later: lifting a daily limit (`plus.limit` with no minutes), giving a mode apps or a time of day (`plus.modePut`), setting the calendar mode, making or changing a rule.
+- More commands need "Allow commands that can delete or expose data": switching the ad filter off, switching the VPN's lockdown off (`on` is now required), setting the always-on VPN, and exporting the Plus settings. An export sent by another app also leaves out the break-through list, a custom DNS address, the home country and each mode's app settings.
+- Kids mode: changing or deleting modes, the calendar mode, rules and imports now need the owner, like leaving the kids mode; Shelter asks for the phone's lock and then makes the change. Switching the ad filter off, loosening it, or changing the always-on VPN while it is on is refused to other apps during a kids mode. The filter no longer pauses in a kids mode while apps are cut off from the internet.
+- Calendar mode: no switch while a kids mode is on; at the end of an event it only switches back if the event's mode is still on, and with no earlier mode it puts back only what the event changed instead of unfreezing the apps of every mode.
+- Setting the always-on VPN again, or another VPN app, no longer forgets the apps allowed around its lockdown while lockdown stays on.
+- "Send to work / personal profile" passes on only files the sharing app handed over itself, and the confirmation names them.
+- "Hide lock-screen notifications" no longer clears the work profile's other lock-screen settings (such as "no fingerprint for work").
+- Automation: PINs, codes, phone numbers, addresses and similar arguments stay text, so a leading 0 is kept. `setNetBlock` reads a mode sent as text and refuses values other than 0, 1 or 2 instead of switching the block off. Slow commands no longer swallow taps, and their answer arrives even if Android recreates Shelter's screen meanwhile.
+- Settings backup: the work profile's team kit is kept; recovery code check values, notification and chat logs, the public address, logs, caches and other momentary state are never exported or imported.
+
 2.0.0: the Plus tab
 ===
 

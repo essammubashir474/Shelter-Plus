@@ -23,19 +23,19 @@
     <string name="hub_modes">Modes</string>
     <string name="hub_modes_desc">Work, weekend, kids: sets of apps that switch together</string>
     <string name="hub_focus">Focus and screen time</string>
-    <string name="hub_focus_desc">Limits, focus sessions, bedtime, weekly report</string>
+    <string name="hub_focus_desc">Time and open limits, focus, bedtime, personal apps</string>
     <string name="hub_dual">Two accounts</string>
     <string name="hub_dual_desc">A second WhatsApp, Telegram or game account</string>
     <string name="hub_notifications">Notifications</string>
-    <string name="hub_notifications_desc">On your watch, muted apps, history</string>
+    <string name="hub_notifications_desc">Digest, auto-reply, call check, watch, muted apps</string>
     <string name="hub_quarantine">Quarantine and privacy</string>
     <string name="hub_quarantine_desc">Wall off apps you do not trust</string>
     <string name="hub_work_settings">Work profile settings</string>
     <string name="hub_work_settings_desc">Sharing, privacy, lock, tools</string>
     <string name="hub_network">Network</string>
-    <string name="hub_network_desc">VPN, blocking, ad filter, data use</string>
+    <string name="hub_network_desc">VPN, ad filter, filter lists, SafeSearch, data use</string>
     <string name="hub_apps">Apps and installing</string>
-    <string name="hub_apps_desc">Rebuild, app stores, default apps</string>
+    <string name="hub_apps_desc">Rebuild, app stores, updates, clean-up, battery</string>
     <string name="hub_files">Files</string>
     <string name="hub_files_desc">Sync, send, move, rescue</string>
     <string name="hub_automation">Automation</string>
@@ -921,15 +921,15 @@
 
     <!-- Shelter Plus 2.1: new Plus tab cards (feature groups, see plus/Features.java) -->
     <string name="hub_lockplus">Locking</string>
-    <string name="hub_lockplus_desc">Auto-lock, a stronger work lock, cold lock, pausing the profile</string>
+    <string name="hub_lockplus_desc">Auto-lock, stronger work lock, pause, PIN recovery code</string>
     <string name="hub_safety">Safety</string>
-    <string name="hub_safety_desc">Borders, repair shops, duress code, panic and theft</string>
+    <string name="hub_safety_desc">Border mode, panic button, theft triggers, duress code</string>
     <string name="hub_exposure">Who can see in</string>
-    <string name="hub_exposure_desc">Exposure check, spyware alert, keyboard and AI shields</string>
+    <string name="hub_exposure_desc">Spyware alert, scam shield, keyboard and AI shields</string>
     <string name="hub_life">Second phone life</string>
-    <string name="hub_life_desc">Contacts, busy times, gig work, families, older relatives</string>
+    <string name="hub_life_desc">Contacts, busy times, Quick Share, driver apps, families</string>
     <string name="hub_power">Power tools</string>
-    <string name="hub_power_desc">More rules, shortcuts, app settings, powers for other apps</string>
+    <string name="hub_power_desc">More rules, work folders, shortcuts, app settings</string>
     <string name="hub_guide">Set-up and trust</string>
-    <string name="hub_guide_desc">Set up by goal, country packs, phone checks, transparency</string>
+    <string name="hub_guide_desc">Set up by goal, country and trip packs, what Shelter does</string>
 </resources>
