@@ -272,8 +272,8 @@ public final class NetLists {
             } finally {
                 sUpdating = false;
             }
-            int total = 0;
-            for (String id : chosen()) total += Plus.store().getInt(PREF_COUNT + id, 0);
+            // As plus.netLists counts them: the built-in list too, and only lists on the phone
+            int total = state(app).getInt("domains");
             if (byUser) {
                 PlusNotify.post(app, FeatNet.ID_LISTS,
                         app.getString(failed.isEmpty() ? R.string.netx_lists_done_title : R.string.netx_lists_failed_title),
