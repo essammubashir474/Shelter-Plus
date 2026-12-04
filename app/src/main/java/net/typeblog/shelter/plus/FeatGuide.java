@@ -62,9 +62,18 @@ public final class FeatGuide extends FeatureGroup {
             // profile becomes visible to personal apps
             KEEPER_CHECK));
 
-    // tripAuto is here because switching it on looks at the country at once, and a trip that
-    // starts unfreezes its apps. (The list goes by name only, so switching it off asks too.)
-    private static final Set<String> WAKING = new HashSet<>(Arrays.asList(INSPECT, TRIP_START, TRIP_AUTO));
+    // Always wake apps: the inspection tile's action and starting a trip. tripAuto and packAdd
+    // depend on their arguments (see wakesApps).
+    private static final Set<String> WAKING = new HashSet<>(Arrays.asList(INSPECT, TRIP_START));
+
+    // Arguments that are names or codes, never numbers or switches (Api.argsFrom). "country",
+    // "home", "note" and "package" are text for every command already.
+    private static final Set<String> TEXT_ARGS = new HashSet<>(Arrays.asList("pack", "goal", "screen", "result"));
+
+    // Alarms that may take a while: the keeper's check reads and sets sharing, the trip check may
+    // look up every app's name and freeze or wake apps. Both send events over the link.
+    private static final Set<String> ASYNC_ALARMS = new HashSet<>(Arrays.asList(
+            GuideKeeper.ACTION, GuidePacks.ACTION_TRIP));
 
     // What Shelter's own sharing controls changed (see sharingChangedByUser)
     public static final String SHARING_CALENDAR = "calendar";
@@ -237,9 +246,53 @@ public final class FeatGuide extends FeatureGroup {
         return DANGEROUS;
     }
 
+    // From the command and its arguments only: both profiles must come to the same answer
+    @Override
+    public boolean isDangerous(String method, Bundle args) {
+        if (DANGEROUS.contains(method)) return true;
+        if (KEEPER.equals(method)) {
+            // A read, or a clear on or off, is normal: switching on keeps only what is shared at
+            // that moment, and off stops putting anything back. Anything else is not a switch
+            // (the command refuses it): in doubt, count it as dangerous.
+            return args.containsKey("on") && !(args.get("on") instanceof Boolean);
+        }
+        return false;
+    }
+
     @Override
     public Set<String> wakingCommands() {
         return WAKING;
+    }
+
+    // From the command and its arguments only, like isDangerous
+    @Override
+    public boolean wakesApps(String method, Bundle args) {
+        if (WAKING.contains(method)) return true;
+        switch (method) {
+            case TRIP_AUTO:
+                // On: a trip may start at once or at a later look, and its apps wake. Only a
+                // clear "off" wakes nothing.
+                return !Boolean.FALSE.equals(args.get("on"));
+            case PACK_ADD: {
+                // An app added to a trip pack wakes with the trip later (by hand or by country).
+                // Taking an app out, or adding one to a country pack, wakes nothing.
+                if (Boolean.FALSE.equals(args.get("on"))) return false;
+                GuidePacks.Pack pack = GuidePacks.find(str(args, "pack"));
+                return pack == null || pack.trip != null;
+            }
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public Set<String> textArgs() {
+        return TEXT_ARGS;
+    }
+
+    @Override
+    public Set<String> asyncAlarms() {
+        return ASYNC_ALARMS;
     }
 
     @Override
@@ -248,9 +301,14 @@ public final class FeatGuide extends FeatureGroup {
         GuideSelf.schedule(context);
         if (Utility.isProfileOwner(context)) {
             GuideKeeper.schedule(context);
-            GuidePacks.scheduleTrips(context);
-            // After a flight the phone is often switched on in the other country
-            if (GuidePacks.anyTripAuto()) GuidePacks.checkTrips(context);
+            if (GuidePacks.anyTripAuto()) {
+                // After a flight the phone is often switched on in the other country. Look in a
+                // minute (the trip alarm runs on a thread of its own, and after a restart the
+                // phone needs a moment to find the mobile network).
+                GuidePacks.scheduleTrips(context, GuidePacks.TRIP_CHECK_SOON);
+            } else {
+                GuidePacks.scheduleTrips(context);
+            }
         }
     }
 

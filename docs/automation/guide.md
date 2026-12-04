@@ -6,12 +6,16 @@ How to send a command, read the answer and listen to events is explained in [the
 
 Commands named `plus.guide.*` run in the work profile; `main.guide.*` run on the personal side.
 
+These arguments always stay text, even when they look like a number or like true/false: `pack`, `goal`, `screen` and `result` (this group), and `package`, `country`, `home` and `note` (every command).
+
 | Access | Meaning |
 |---|---|
 | normal | Needs "Let other apps control Shelter". |
 | delete/expose | Also needs "Allow commands that can delete or expose data". |
 | app lock | Shows the phone's unlock prompt first if "Lock work apps opened through Shelter" is on. |
 | screen | Opens a screen in the work profile. Works when sent by an automation app (Shelter's command screen runs it in front); it does nothing useful from the background. |
+
+Some commands need more access only with some arguments: `plus.guide.tripAuto` and `plus.guide.packAdd` (app lock), `plus.guide.keeper` (delete/expose). Their sections say when.
 
 ## At a glance
 
@@ -21,12 +25,12 @@ Commands named `plus.guide.*` run in the work profile; `main.guide.*` run on the
 | `plus.guide.pack` | One pack in detail, with its checks | normal |
 | `plus.guide.packApply` | Set up a pack's apps | normal |
 | `plus.guide.packUndo` | Give back what a pack changed | delete/expose |
-| `plus.guide.packAdd` | Add an app to a pack, or take it out | normal |
+| `plus.guide.packAdd` | Add an app to a pack, or take it out | normal; app lock when adding to a trip pack |
 | `plus.guide.inspect` | Unfreeze an app for a few minutes and open it | normal, app lock |
 | `plus.guide.inspectApp` | Choose the app of the inspection tile | normal |
 | `plus.guide.tripStart` | Wake a trip pack's apps | normal, app lock |
 | `plus.guide.tripEnd` | Freeze a trip pack's apps | normal |
-| `plus.guide.tripAuto` | Switch a trip by the network's country | normal, app lock |
+| `plus.guide.tripAuto` | Switch a trip by the network's country | normal; app lock unless `on=false` |
 | `plus.guide.goalSet` | Choose what the profile is for | normal |
 | `plus.guide.goal` | The goal and the state of its steps | normal |
 | `plus.guide.android17` | What Android 17 changed, for this profile | normal |
@@ -130,7 +134,7 @@ Add a work app to a pack (it gets the pack's role for added apps), or take it ou
 | `on` | boolean | yes | `true` adds, `false` takes out. |
 
 **Returns:** nothing extra. Error *Not in the work profile: …* when adding an app that is not there.
-**Access:** normal.
+**Access:** normal. Adding an app to a trip pack (`trip_cn`, `trip`, or a pack id Shelter does not know) also asks for the app lock, because the app wakes with the trip later. Taking an app out, or adding one to a country pack, does not.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.guide.packAdd --es pack trip --es package com.example.metro --ez on true
@@ -184,7 +188,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.tripAuto`
 
-Let Shelter start the trip when the mobile network is in the trip's country and end it when the network is home again. It looks every few hours and after a restart. Home is taken from the network when this is switched on, unless given.
+Let Shelter start the trip when the mobile network is in the trip's country and end it when the network is home again. It looks every few hours, and about a minute after the phone restarts, Shelter is updated, or the clock or time zone changes. Home is taken from the network when this is switched on, unless given.
 
 Switching it on (from off) forgets a trip you started or ended by hand and looks at the country at once, so the trip's apps may wake right away. Sending a new `country` or `home` while it is already on only changes the countries: a trip switched by hand stays as it is, and the next regular look decides.
 
@@ -196,7 +200,9 @@ Switching it on (from off) forgets a trip you started or ended by hand and looks
 | `home` | text | no | Two-letter code of home. |
 
 **Returns:** `tripActive`, `tripAuto`, `tripCountry`, `homeCountry`, `networkCountry`.
-**Access:** normal, app lock (it can wake the trip's apps; the lock is asked for with `on=false` too).
+**Access:** normal, app lock (it can wake the trip's apps, at once or at a later look). With `on=false` no lock is asked for: switching it off wakes nothing.
+
+The home country counts as private: `plus.export` sent by another app leaves it out. Shelter's own backup keeps it.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.guide.tripAuto --es pack trip --ez on true --es country jp --es home de
@@ -303,12 +309,14 @@ Without `on`: the keeper's state. With `on=true`: remember what is shared now (c
 
 While it is on, a change you make with Shelter's own sharing switches (calendar access of an app, connected apps, widgets of a work app) becomes part of what is kept, so it is not undone at night. Switching it on can share nothing new: it keeps what is shared at that moment.
 
+Not noticed yet: hiding the work calendar with `plus.calendarHide` (or its button on the "Who can see in" page). While the keeper is on, send `plus.guide.keeperRemember` right after it, or the next night's check shares the calendar again.
+
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `on` | boolean | no | Switch the keeper on or off. |
 
 **Returns:** `on`, `calendarAll`, `calendar`, `connected`, `widgets` (what is kept), `calendarAllNow`, `calendarNow`, `connectedNow`, `widgetsNow` (what is shared now), `calendarSwitch` (the user's "show work calendar events" switch: 1 on, 0 off, -1 unknown), `notConnected` (connected apps whose consent is gone; only the user can give it again), `lastCheck` (time), `logTimes` and `logTexts` (what was put back, newest first).
-**Access:** normal.
+**Access:** normal: reading, `on=true` and `on=false`. An `on` that is not true or false counts as delete/expose (and is refused with *on must be true or false*).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.guide.keeper --ez on true
