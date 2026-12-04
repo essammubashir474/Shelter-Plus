@@ -13,7 +13,7 @@ import java.util.Set;
 
 // Work profile: the keep-alive list. Apps that must never be stopped (a driver app, a
 // messenger): Android 11 and later refuse to force-stop them or clear their data, and keeps them
-// out of the standby buckets; Shelter's own auto-freeze leaves them alone.
+// out of the standby buckets; Shelter's own auto-freeze and "stop all work apps" leave them alone.
 final class AppCareKeep {
     private AppCareKeep() {
     }
@@ -59,6 +59,11 @@ final class AppCareKeep {
         }
         Plus.putSet(PREF_RULE_OURS, ours);
         Plus.putSet(PREF_KEEP, wanted);
+        // Tell the personal side, so that "stop all work apps" leaves them alone. Without the link
+        // it learns the list the next time the App care page is opened.
+        Bundle data = new Bundle();
+        data.putStringArray("packages", Plus.toArray(wanted));
+        Link.send(FeatAppCare.LINK_KEEP, data);
         String problem = apply(context);
         Bundle r = get(context);
         r.putBoolean("systemProtection", problem == null && !wanted.isEmpty());

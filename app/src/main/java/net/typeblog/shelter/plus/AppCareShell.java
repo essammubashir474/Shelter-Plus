@@ -28,8 +28,9 @@ import java.util.Set;
 
 // Personal profile: what needs Shizuku (the shell), because a profile owner has no say over the
 // personal side or over another app's battery settings. Moving preinstalled apps into the
-// profile, Google only in the profile, background limits of work apps, and a switched-off
-// personal copy for apps that need one. Every action runs in Shizuku's process and answers later.
+// profile, Google only in the profile, background limits, standby groups and battery exemptions
+// of work apps, stopping work apps, and a switched-off personal copy for apps that need one.
+// Every action runs in Shizuku's process and answers later.
 public final class AppCareShell {
     private AppCareShell() {
     }
@@ -44,6 +45,10 @@ public final class AppCareShell {
     static final String PREF_BACKGROUND = "appcare_background";      // package -> mode
     static final String PREF_WAKELOCKS = "appcare_wakelocks_off";
     static final String PREF_COPIES = "appcare_personal_copies";
+    static final String PREF_BUCKETS = "appcare_buckets";            // package -> standby group
+    // A copy of the work profile's keep-alive list, so that "stop all" can leave those apps
+    // alone. The App care page and the link (when the work side changes the list) keep it.
+    static final String PREF_KEEP_KNOWN = "appcare_keep_known";
 
     // Preinstalled apps people most often want out of the personal side
     static final Set<String> SUGGESTED_MOVES = new HashSet<>(Arrays.asList(
@@ -62,10 +67,15 @@ public final class AppCareShell {
     private static final String[] NEVER_MOVE_WORDS = {"dialer", "incall", "telecom", "phone", "contacts", "mms",
             "messag", "keyboard", "input", "camera", "clock", "shizuku"};
 
-    // "default": not restricted (Android's normal setting, "Optimized"); "restricted": Android's
-    // "Restricted". Android's "Unrestricted" (no battery optimization at all) is a system list
-    // that the shell commands Shelter may run do not reach; it is set on the app's battery page.
-    public static final String[] MODES = {"default", "restricted"};
+    // Android's three battery settings of an app. "default": "Optimized", Android's normal
+    // setting; "restricted": "Restricted", it only runs while in use; "unrestricted":
+    // "Unrestricted", no battery optimization at all. Android keeps the list of unrestricted
+    // apps for both profiles together: a personal copy of the same app becomes unrestricted too.
+    public static final String[] MODES = {"default", "restricted", "unrestricted"};
+
+    // Android's standby groups ("am set-standby-bucket"), from the most to the least freedom.
+    // Android moves an app up again when it is used, and down over time.
+    public static final String[] BUCKETS = {"active", "working_set", "frequent", "rare", "restricted"};
 
     // ---- users ----
 
@@ -75,22 +85,28 @@ public final class AppCareShell {
 
     // The work profile's user id, seen from the personal side
     public static int workUser(Context context) {
+        UserHandle work = workHandle(context);
+        // UserHandle#hashCode() is the numeric id
+        return work == null ? -1 : work.hashCode();
+    }
+
+    // The work profile, seen from the personal side; null if there is none
+    static UserHandle workHandle(Context context) {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 android.content.pm.CrossProfileApps cpa = context.getSystemService(android.content.pm.CrossProfileApps.class);
                 // The profiles that have Shelter: the work profile, not a private space
                 List<UserHandle> targets = cpa == null ? null : cpa.getTargetUserProfiles();
-                // UserHandle#hashCode() is the numeric id
-                if (targets != null && !targets.isEmpty()) return targets.get(0).hashCode();
+                if (targets != null && !targets.isEmpty()) return targets.get(0);
             }
             UserManager um = context.getSystemService(UserManager.class);
             for (UserHandle h : um.getUserProfiles()) {
-                if (!h.equals(android.os.Process.myUserHandle())) return h.hashCode();
+                if (!h.equals(android.os.Process.myUserHandle())) return h;
             }
         } catch (RuntimeException e) {
             DebugLog.e("AppCare: could not find the work profile", e);
         }
-        return -1;
+        return null;
     }
 
     // Null when Shizuku can be used right now, or why not
@@ -379,15 +395,19 @@ public final class AppCareShell {
     // ---- background limits of work apps ----
 
     // Android's own default for both background app-ops is "allow" (what Settings writes for
-    // "Optimized"). The app-op mode "default" would be stored as it is and count as restricted,
-    // so it is never written.
+    // "Optimized" and "Unrestricted"). The app-op mode "default" would be stored as it is and
+    // count as restricted, so it is never written.
     private static String opMode(String mode) {
         return "restricted".equals(mode) ? "ignore" : "allow";
     }
 
+    // Like Android's own battery page: "Restricted" and "Optimized" are the app-op, "Unrestricted"
+    // is the app-op plus the battery optimization exemption (the device-idle allowlist). Shelter
+    // only takes away an exemption it gave itself: Android keeps one list for both profiles, so
+    // one the user chose in Settings may be for the personal copy of the same app.
     public static void setBackground(Context context, List<String> packages, String mode, Done done) {
         if (!Arrays.asList(MODES).contains(mode)) {
-            done.done(false, "mode must be default or restricted");
+            done.done(false, "mode must be default, restricted or unrestricted");
             return;
         }
         int work = workUser(context);
@@ -396,32 +416,96 @@ public final class AppCareShell {
             return;
         }
         String op = opMode(mode);
-        List<String> changed = new ArrayList<>();
+        JSONObject before = Plus.getObject(PREF_BACKGROUND);
+        // package -> the setting it has now ("default" when only part of "unrestricted" worked)
+        java.util.Map<String, String> now = new java.util.HashMap<>();
         runSteps(context, "background " + mode, (shell, log) -> {
             StringBuilder failed = new StringBuilder();
             for (String p : packages) {
+                boolean exempted = "unrestricted".equals(before.optString(p));
+                if (exempted && !"unrestricted".equals(mode)) {
+                    // The exemption Shelter gave goes first, or it would keep the app unlimited
+                    String r = shell.setPowerAllowlisted(p, false);
+                    log.append(r).append('\n');
+                    if (!worked(r)) {
+                        failed.append(p).append(": ").append(outputOf(r)).append('\n');
+                        continue;
+                    }
+                }
                 // The battery setting "Restricted" is this app-op; the second one covers old apps
                 String r = shell.setAppOp(p, work, "RUN_ANY_IN_BACKGROUND", op);
                 log.append(r).append('\n');
                 if (!worked(r)) {
                     failed.append(p).append(": ").append(outputOf(r)).append('\n');
+                    if (exempted && !"unrestricted".equals(mode)) now.put(p, "default");
                     continue;
                 }
                 log.append(shell.setAppOp(p, work, "RUN_IN_BACKGROUND", op)).append('\n');
-                changed.add(p);
+                if ("unrestricted".equals(mode)) {
+                    // Also when Shelter set it before: the user may have changed it in Settings
+                    r = shell.setPowerAllowlisted(p, true);
+                    log.append(r).append('\n');
+                    if (!worked(r)) {
+                        failed.append(p).append(": ").append(outputOf(r)).append('\n');
+                        // Shelter's earlier exemption is still there; otherwise it is "Optimized"
+                        now.put(p, exempted ? "unrestricted" : "default");
+                        continue;
+                    }
+                }
+                now.put(p, mode);
             }
             return failed.length() == 0 ? null : failed.toString().trim();
         }, (ok, message) -> {
             JSONObject modes = Plus.getObject(PREF_BACKGROUND);
-            for (String p : changed) {
+            for (java.util.Map.Entry<String, String> e : now.entrySet()) {
                 try {
-                    if ("default".equals(mode)) modes.remove(p);
-                    else modes.put(p, mode);
-                } catch (org.json.JSONException e) {
+                    if ("default".equals(e.getValue())) modes.remove(e.getKey());
+                    else modes.put(e.getKey(), e.getValue());
+                } catch (org.json.JSONException ex) {
                     // Cannot happen with a text key
                 }
             }
             Plus.putObject(PREF_BACKGROUND, modes);
+            done.done(ok, message);
+        });
+    }
+
+    // Android's standby group of work apps. Android 9 or later; "restricted" Android 11 or later.
+    public static void setStandbyBucket(Context context, List<String> packages, String bucket, Done done) {
+        if (!Arrays.asList(BUCKETS).contains(bucket)) {
+            done.done(false, "bucket must be active, working_set, frequent, rare or restricted");
+            return;
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P
+                || "restricted".equals(bucket) && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            done.done(false, context.getString(R.string.appcare_bucket_too_old));
+            return;
+        }
+        int work = workUser(context);
+        if (work < 0) {
+            done.done(false, context.getString(R.string.appcare_no_work_profile));
+            return;
+        }
+        List<String> changed = new ArrayList<>();
+        runSteps(context, "standby " + bucket, (shell, log) -> {
+            StringBuilder failed = new StringBuilder();
+            for (String p : packages) {
+                String r = shell.setStandbyBucket(p, work, bucket);
+                log.append(r).append('\n');
+                if (worked(r)) changed.add(p);
+                else failed.append(p).append(": ").append(outputOf(r)).append('\n');
+            }
+            return failed.length() == 0 ? null : failed.toString().trim();
+        }, (ok, message) -> {
+            JSONObject buckets = Plus.getObject(PREF_BUCKETS);
+            for (String p : changed) {
+                try {
+                    buckets.put(p, bucket);
+                } catch (org.json.JSONException e) {
+                    // Cannot happen with a text key
+                }
+            }
+            Plus.putObject(PREF_BUCKETS, buckets);
             done.done(ok, message);
         });
     }
@@ -451,15 +535,98 @@ public final class AppCareShell {
     // What Shelter set (Android does not tell other apps an app's current setting)
     public static Bundle backgroundList() {
         Bundle r = PlusCommands.ok();
-        JSONObject modes = Plus.getObject(PREF_BACKGROUND);
-        Bundle m = new Bundle();
-        for (Iterator<String> it = modes.keys(); it.hasNext(); ) {
-            String p = it.next();
-            m.putString(p, modes.optString(p, "default"));
-        }
-        r.putBundle("modes", m);
+        r.putBundle("modes", bundleOf(Plus.getObject(PREF_BACKGROUND), "default"));
         r.putStringArray("wakeLocksOff", Plus.toArray(Plus.getSet(PREF_WAKELOCKS)));
+        r.putBundle("buckets", bundleOf(Plus.getObject(PREF_BUCKETS), ""));
         return r;
+    }
+
+    private static Bundle bundleOf(JSONObject object, String fallback) {
+        Bundle b = new Bundle();
+        for (Iterator<String> it = object.keys(); it.hasNext(); ) {
+            String p = it.next();
+            b.putString(p, object.optString(p, fallback));
+        }
+        return b;
+    }
+
+    // ---- stopping work apps ----
+
+    // Never in "stop all": Play services and the Play Store deliver other work apps' messages
+    // and updates. (The shell itself never stops Shelter, Shizuku or the system.)
+    private static final Set<String> NOT_IN_STOP_ALL = new HashSet<>(Arrays.asList(
+            "com.google.android.gms", "com.google.android.gsf", "com.android.vending"));
+
+    // The work profile's keep-alive list as this side last heard it
+    public static Set<String> knownKeepAlive() {
+        return Plus.getSet(PREF_KEEP_KNOWN);
+    }
+
+    public static void rememberKeepAlive(String[] packages) {
+        if (packages != null) Plus.putSet(PREF_KEEP_KNOWN, Plus.setOf(packages));
+    }
+
+    // "Stop all": the work apps with an icon that were installed or cloned into the profile (not
+    // preinstalled ones), less the keep-alive list and the ones to skip. Frozen apps cannot run
+    // and are not listed. Asked through the launcher service, which may look into this user's
+    // own profiles; empty while the work profile is paused.
+    public static List<String> stoppableWorkApps(Context context, Set<String> skip) {
+        List<String> result = new ArrayList<>();
+        UserHandle work = workHandle(context);
+        LauncherApps launcher = context.getSystemService(LauncherApps.class);
+        if (work == null || launcher == null) return result;
+        Set<String> leave = new HashSet<>(NOT_IN_STOP_ALL);
+        leave.addAll(knownKeepAlive());
+        if (skip != null) leave.addAll(skip);
+        leave.add(context.getPackageName());
+        try {
+            for (android.content.pm.LauncherActivityInfo activity : launcher.getActivityList(null, work)) {
+                ApplicationInfo info = activity.getApplicationInfo();
+                boolean preinstalled = (info.flags & ApplicationInfo.FLAG_SYSTEM) != 0
+                        && (info.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0;
+                if (preinstalled || leave.contains(info.packageName) || result.contains(info.packageName)) continue;
+                result.add(info.packageName);
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("AppCare: could not list the work apps", e);
+        }
+        return result;
+    }
+
+    // The apps of this list that may be stopped: not on the keep-alive list (as this side knows
+    // it), not Shelter itself
+    public static List<String> mayStop(Context context, List<String> packages) {
+        Set<String> keep = knownKeepAlive();
+        List<String> stop = new ArrayList<>();
+        for (String p : packages) {
+            if (!keep.contains(p) && !p.equals(context.getPackageName()) && !stop.contains(p)) stop.add(p);
+        }
+        return stop;
+    }
+
+    // Force-stops work apps ("am force-stop"). They stay stopped until opened again: no
+    // messages, alarms or background work until then. Apps on the keep-alive list are never
+    // stopped.
+    public static void stopWorkApps(Context context, List<String> packages, Done done) {
+        List<String> stop = mayStop(context, packages);
+        if (stop.isEmpty()) {
+            done.done(true, "");
+            return;
+        }
+        int work = workUser(context);
+        if (work < 0) {
+            done.done(false, context.getString(R.string.appcare_no_work_profile));
+            return;
+        }
+        runSteps(context, "stop " + stop.size() + " work apps", (shell, log) -> {
+            StringBuilder failed = new StringBuilder();
+            for (String p : stop) {
+                String r = shell.forceStop(p, work);
+                log.append(p).append(": ").append(r).append('\n');
+                if (!worked(r)) failed.append(p).append(": ").append(outputOf(r)).append('\n');
+            }
+            return failed.length() == 0 ? null : failed.toString().trim();
+        }, done);
     }
 
     // ---- a switched-off personal copy ----

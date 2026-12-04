@@ -82,6 +82,7 @@ final class CloneHelper {
 
     // "Do you need a clone?": WhatsApp, Telegram, Instagram and others hold a second account by
     // themselves. Runs "proceed" when there is nothing to say or the user still wants a clone.
+    // Used by the Plus pages and by the main app list, so it says where to switch it on again.
     static void adviseThen(Context context, List<String> pkgs, Runnable proceed) {
         String advice = AppCareAdvice.adviceFor(context, pkgs);
         if (advice == null) {
@@ -94,6 +95,7 @@ final class CloneHelper {
                 .setPositiveButton(R.string.appcare_advice_clone, (d, w) -> proceed.run())
                 .setNeutralButton(R.string.appcare_advice_stop_asking, (d, w) -> {
                     AppCareAdvice.setEnabled(false);
+                    Toast.makeText(context, R.string.appcare_advice_off, Toast.LENGTH_LONG).show();
                     proceed.run();
                 })
                 .setNegativeButton(android.R.string.cancel, null)

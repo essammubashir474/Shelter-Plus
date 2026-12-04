@@ -115,19 +115,42 @@
     <!-- keep alive -->
     <string name="appcare_keep">Keep alive</string>
     <string name="appcare_keep_apps">Apps that must keep running</string>
-    <string name="appcare_keep_desc">For a driver app or a messenger: Android will not let them be force-stopped or their data cleared by accident, keeps them out of standby, and Shelter never freezes them by itself.</string>
-    <string name="appcare_keep_needs_11">The protection from Android needs Android 11 or later. Shelter still never freezes these apps by itself.</string>
-    <string name="appcare_keep_refused">This Android version lets only the owner of a company phone protect apps from being stopped. Shelter still never freezes these apps by itself.</string>
-    <string name="appcare_keep_background">Make sure they are not restricted</string>
-    <string name="appcare_keep_background_desc">Undoes Android\'s \"Restricted\" battery setting for these apps, if you or a battery saver set it. For no battery limits at all, choose \"Unrestricted\" on each app\'s battery page in the work profile\'s Settings. Shizuku.</string>
+    <string name="appcare_keep_desc">For a driver app or a messenger: Android will not let them be force-stopped or their data cleared by accident, keeps them out of standby, and Shelter never freezes or stops them by itself.</string>
+    <string name="appcare_keep_needs_11">The protection from Android needs Android 11 or later. Shelter still never freezes or stops these apps by itself.</string>
+    <string name="appcare_keep_refused">This Android version lets only the owner of a company phone protect apps from being stopped. Shelter still never freezes or stops these apps by itself.</string>
+    <string name="appcare_keep_background">No battery limits for them</string>
+    <string name="appcare_keep_background_desc">Sets these apps to Android\'s \"Unrestricted\" battery setting, so battery saving never holds them back. Android keeps this setting for both profiles: a personal copy of the same app gets it too. Shizuku.</string>
+    <string name="appcare_keep_background_on">Done: they are \"Unrestricted\". Tap to set it again.</string>
 
     <!-- battery -->
     <string name="appcare_battery">Battery and background</string>
-    <string name="appcare_battery_intro">Limit what work apps may do while you are not using them. Needs Shizuku.</string>
+    <string name="appcare_battery_intro">Limit what work apps may do while you are not using them, or free the ones that must keep running. Needs Shizuku.</string>
     <string name="appcare_bg_one">Background use of one app</string>
-    <string name="appcare_bg_one_desc">Not restricted, or restricted</string>
-    <string name="appcare_bg_default">Not restricted (Android\'s normal setting)</string>
+    <string name="appcare_bg_one_desc">Optimized, restricted or unrestricted</string>
+    <string name="appcare_bg_default">Optimized (Android\'s normal setting)</string>
     <string name="appcare_bg_restricted">Restricted: only while I use it</string>
+    <string name="appcare_bg_unrestricted">Unrestricted: no battery limits. A personal copy of the same app gets this too.</string>
+    <string name="appcare_bg_unrestricted_list">Unrestricted by Shelter: %1$s</string>
+    <string name="appcare_bucket">Standby group of one app</string>
+    <string name="appcare_bucket_desc">How often Android lets it run in the background. Android moves an app up again when you open it, and down over time. Android 9 or later.</string>
+    <string name="appcare_bucket_active">Active: as if I use it right now</string>
+    <string name="appcare_bucket_working_set">Working set: used often</string>
+    <string name="appcare_bucket_frequent">Frequent: used now and then</string>
+    <string name="appcare_bucket_rare">Rare: hardly used, held back a lot</string>
+    <string name="appcare_bucket_restricted">Restricted: held back the most (Android 11 or later)</string>
+    <string name="appcare_bucket_too_old">This needs Android 9 or later, and Android 11 or later for the restricted group.</string>
+    <string name="appcare_stop_all">Stop all work apps</string>
+    <string name="appcare_stop_all_desc">Force-stops the apps you put into the work profile, except the keep-alive list. Shizuku.</string>
+    <plurals name="appcare_stop_confirm">
+        <item quantity="one">Stop %1$d work app now?\n\n%2$s\n\nIt stays stopped until you open it again: until then it gets no messages and does nothing in the background. Apps on the keep-alive list keep running.</item>
+        <item quantity="other">Stop %1$d work apps now?\n\n%2$s\n\nThey stay stopped until you open them again: until then they get no messages and do nothing in the background. Apps on the keep-alive list keep running.</item>
+    </plurals>
+    <string name="appcare_stop_go">Stop</string>
+    <string name="appcare_stop_none">There are no work apps to stop. Frozen apps do not run, and apps on the keep-alive list are left alone.</string>
+    <plurals name="appcare_stopped">
+        <item quantity="one">%d work app stopped</item>
+        <item quantity="other">%d work apps stopped</item>
+    </plurals>
     <string name="appcare_bg_restrict_many">Restrict several apps</string>
     <string name="appcare_bg_restrict_many_desc">Restricted apps only run while you use them; their messages may come late</string>
     <string name="appcare_wakelocks">Stop an app from keeping the phone awake</string>
@@ -153,6 +176,13 @@
     <string name="appcare_tpl_freeze_after">%1$s after I leave it</string>
     <string name="appcare_tpl_mute">Mute its notifications</string>
     <string name="appcare_tpl_mute_desc">Notifications are not copied to the personal side</string>
+    <string name="appcare_tpl_group">Add to an app group</string>
+    <string name="appcare_tpl_group_none">No group</string>
+    <plurals name="appcare_tpl_group_waiting">
+        <item quantity="one">%d app waits for the link</item>
+        <item quantity="other">%d apps wait for the link</item>
+    </plurals>
+    <string name="appcare_tpl_group_needs_link">App groups are kept on the personal side. New apps reach their group over the link that Sync Work Screenshots keeps open. While it is off, Shelter remembers them and adds them once it is on.</string>
     <string name="appcare_tpl_apply">Apply to an app now</string>
     <string name="appcare_tpl_apply_desc">For an app that is already in the profile</string>
     <string name="appcare_tpl_empty">The template is empty: choose some settings first</string>
@@ -191,9 +221,13 @@
     <string name="appcare_advice_toggle">Say when an app holds two accounts by itself</string>
     <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram and others can hold a second account without a clone. Shelter says so before cloning them.</string>
     <string name="appcare_advice_title">Do you need a clone?</string>
-    <string name="appcare_advice_text">These apps can hold a second account by themselves:\n\n%1$s\n\nA copy in the work profile is still better if you want separate contacts for each account, to freeze one of them, or to keep the second account away from your personal files and photos.</string>
+    <plurals name="appcare_advice_text">
+        <item quantity="one">This app can hold a second account by itself:\n\n%1$s\n\nA copy in the work profile is still better if you want separate contacts for each account, to freeze one of them, or to keep the second account away from your personal files and photos.</item>
+        <item quantity="other">These apps can hold a second account by themselves:\n\n%1$s\n\nA copy in the work profile is still better if you want separate contacts for each account, to freeze one of them, or to keep the second account away from your personal files and photos.</item>
+    </plurals>
     <string name="appcare_advice_clone">Clone anyway</string>
     <string name="appcare_advice_stop_asking">Clone, do not ask again</string>
+    <string name="appcare_advice_off">Shelter will not ask again. To switch it back on: Plus, Apps, Updates, clean-up and battery, Before cloning.</string>
     <string name="appcare_advice_whatsapp">two accounts in one app: Settings, the arrow next to your name, Add account (needs a second number)</string>
     <string name="appcare_advice_telegram">up to three accounts (more with Premium): the menu, the arrow next to your name, Add account</string>
     <string name="appcare_advice_instagram">up to five accounts: your profile, your user name at the top, Add account</string>

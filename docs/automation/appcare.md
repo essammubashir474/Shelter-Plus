@@ -14,15 +14,17 @@ side.
 ## Commands that need Shizuku
 
 `main.moveIntoProfile`, `main.moveBack`, `main.googleOnlyInProfile`, `main.googleBack`,
-`main.background`, `main.wakeLocks` and `main.personalCopy` run through Shizuku, because a profile
-owner has no say over the personal side or over another app's battery settings.
+`main.background`, `main.standbyBucket`, `main.stopWorkApps`, `main.wakeLocks` and
+`main.personalCopy` run through Shizuku, because a profile owner has no say over the personal side
+or over another app's battery settings.
 
 * Shizuku must be running, and must have allowed Shelter already (open **App care** in Shelter once
   and allow it when Shizuku asks). If not, the command fails at once with an error.
 * The ones that act on work apps (`main.moveIntoProfile`, `main.googleOnlyInProfile`,
-  `main.background`, `main.wakeLocks`) also need the shell to be let into the work profile. Shelter
-  does that when you use them from its own page, or when **Settings › Clone apps using Shizuku** is
-  on. Otherwise Shizuku reports that it may not access the work profile.
+  `main.background`, `main.standbyBucket`, `main.stopWorkApps`, `main.wakeLocks`) also need the
+  shell to be let into the work profile. Shelter does that when you use them from its own page, or
+  when **Settings › Clone apps using Shizuku** is on. Otherwise Shizuku reports that it may not
+  access the work profile.
 * If the command ends before it reaches Shizuku (a check failed: the app is not there, Shelter
   does not switch it off, no work profile, nothing to do), the answer is final: an error, or
   `ok=true` without `pending`. No event follows.
@@ -76,8 +78,12 @@ If Wi-Fi or charging is missing when the window should open, Shelter looks again
 minutes for 3 hours, then skips that night. If the phone restarts in those 3 hours, Shelter looks
 again a minute after the restart.
 
-**Access:** wakes apps: behind Shelter's app lock (it asks first when the lock is on), every time,
-because these settings decide when every frozen app is woken.
+**Access:** these settings decide when, for how long and which frozen apps are woken, so a change
+that can wake apps is behind Shelter's app lock (it asks first when the lock is on): `on` other
+than `false`, any `start`, `minutes` or `skipPackages`, and `wifi`, `charging` or `quiet` other
+than `true`. Without arguments (a read), and for changes that only make the window stricter
+(`on=false`, `wifi=true`, `charging=true`, `quiet=true`), it is normal. Send the switches as `true`
+or `false`: any other value (`1`, `yes`) counts as a change that wakes apps.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.updateWindowSet --ez on true --es start 02:30 --ei minutes 180
@@ -186,7 +192,8 @@ Calls, messages, keyboards, launchers and the like are never listed.
 **Returns:** lists of the same length: `packages`, `labels`, `enabled` (booleans: on, on the
 personal side), `moved` (booleans: moved by Shelter), `suggested` (booleans); and `googleOff`
 (package list: what `main.googleOnlyInProfile` switched off).
-**Access:** main side.
+**Access:** main side. It reads every app of the personal side, so it runs on a thread of its own
+and the answer can take a moment; the screen does not block taps meanwhile.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.personalPreinstalled
@@ -287,7 +294,13 @@ Replace the keep-alive list: work apps that must never be stopped. Android 11 an
 to force-stop them or clear their data and keep them out of the standby buckets
 (`setUserControlDisabledPackages`; some Android versions allow this only on company phones, then
 `problem` says so). Shelter's own auto-freeze never freezes them (their Auto Freeze rule becomes
-"never" unless they had a rule of their own; taking them off the list undoes that).
+"never" unless they had a rule of their own; taking them off the list undoes that), and
+`main.stopWorkApps` never stops them.
+
+`main.stopWorkApps` runs on the personal side, which keeps its own copy of this list. The copy is
+updated at once when the link that **Sync Work Screenshots** keeps open is there, and otherwise the
+next time Shelter's **App care** page is opened. For no battery limits at all, set the apps to
+`unrestricted` with `main.background`.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -306,24 +319,33 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.background`
 
-Set whether a work app may run in the background. `restricted` is Android's *Restricted* battery
-setting (app-ops `RUN_ANY_IN_BACKGROUND` and `RUN_IN_BACKGROUND` set to `ignore`): the app only
-runs while you use it. `default` sets both to `allow`, Android's own default for them (the
-*Optimized* setting): it undoes *Restricted*, whoever set it. Android's *Unrestricted* (no battery
-optimization at all) is a separate system list that Shelter cannot change; choose it on the app's
-battery page in the work profile's Settings. An app that is *Unrestricted* there stays so after
-`default`.
+Set a work app's battery setting, as on its battery page in Settings:
+
+* `restricted`: Android's *Restricted* (app-ops `RUN_ANY_IN_BACKGROUND` and `RUN_IN_BACKGROUND` set
+  to `ignore`): the app only runs while you use it.
+* `default`: *Optimized*, Android's normal setting (both app-ops set to `allow`, Android's own
+  default for them). It undoes *Restricted*, whoever set it.
+* `unrestricted`: *Unrestricted*, no battery optimization at all: both app-ops set to `allow`, and
+  the app is put on Android's battery optimization exemption list (`cmd deviceidle whitelist`).
+  Android keeps that list for both profiles together, so a personal copy of the same app becomes
+  unrestricted too.
+
+`default` and `restricted` take the app off the exemption list only if Shelter put it there
+(`unrestricted`). An exemption chosen in Settings stays, because it may be meant for the personal
+copy, and it comes first: an app that is exempt is not held back by `restricted`. Set it to
+*Optimized* on its battery page first.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | no* | One app. |
 | `packages` | package list | no* | Several apps. |
-| `mode` | text | yes | `default` or `restricted`. |
+| `mode` | text | yes | `default`, `restricted` or `unrestricted`. |
 
 \* At least one of the two.
 
 **Returns:** `pending=true`; then the event `appcare_done`. Errors at once: Shizuku not running or
-not allowed, no work profile.
+not allowed, no work profile. If only part of `unrestricted` worked (the app-ops but not the
+exemption), the app counts as `default` and the event names it.
 **Access:** main side, Shizuku.
 
 ```sh
@@ -332,17 +354,65 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.backgroundList`
 
-What Shelter set with `main.background` and `main.wakeLocks` (Android does not tell other apps an
-app's current setting).
+What Shelter set with `main.background`, `main.wakeLocks` and `main.standbyBucket` (Android does
+not tell other apps an app's current setting).
 
 **Arguments:** none.
-**Returns:** `modes` (object, *json only*: `{ "<package>": "restricted" }`; apps set back to
-`default` are not listed),
-`wakeLocksOff` (package list).
+**Returns:** `modes` (object, *json only*: `{ "<package>": "restricted" }` or `"unrestricted"`;
+apps set back to `default` are not listed),
+`wakeLocksOff` (package list),
+`buckets` (object, *json only*: `{ "<package>": "rare" }`, the standby group Shelter last set;
+Android changes it again as the app is used).
 **Access:** main side.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.backgroundList
+```
+
+#### `main.standbyBucket`
+
+Put work apps into one of Android's standby groups (`am set-standby-bucket`), which decide how
+often an app may run jobs and alarms and use the network in the background. Android moves an app
+up again when it is used, and down over time, so this lasts until then. Android 9 or later.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | no* | One app. |
+| `packages` | package list | no* | Several apps. |
+| `bucket` | text | yes | From the most freedom to the least: `active`, `working_set`, `frequent`, `rare`, `restricted` (Android 11 or later). |
+
+\* At least one of the two.
+
+**Returns:** `pending=true`; then the event `appcare_done`. Errors at once: Shizuku not running or
+not allowed, unknown `bucket`, Android too old, no work profile.
+**Access:** main side, Shizuku.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.standbyBucket --es package com.example.game --es bucket rare
+```
+
+#### `main.stopWorkApps`
+
+Stop work apps at once (`am force-stop`, like **Force stop** in Settings). A stopped app stays
+stopped until it is opened again: until then it gets no messages and does nothing in the
+background. Without `package` or `packages` it stops every work app with an icon that was
+installed or cloned into the profile (not the preinstalled ones, Play services or the Play
+Store). Frozen apps do not run and are not listed. Apps on the keep-alive list (see
+`plus.keepAliveSet`, as the personal side last heard it) and Shelter itself are never stopped.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | no | One app to stop instead of all. |
+| `packages` | package list | no | Several apps to stop instead of all. |
+| `skipPackages` | package list | no | Apps to leave running as well. |
+
+**Returns:** `packages` (package list: the apps it stops), `count` (whole number). Then, if
+`count` is not 0, `pending=true` and the event `appcare_done`. With nothing to stop: `ok=true`,
+`count=0`, no event. Errors at once: Shizuku not running or not allowed, no work profile.
+**Access:** main side, Shizuku. Normal: stopping wakes nothing and deletes nothing.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.stopWorkApps --es skipPackages com.example.music
 ```
 
 #### `main.wakeLocks`
@@ -370,16 +440,24 @@ Every app newly installed into the work profile gets the template's settings at 
 template is on, Shelter's watcher keeps Shelter running in the work profile (with its
 notification), and Shelter hears of a new app the moment Android installs it, before it is first
 opened. Usage access is not needed. If Android stopped Shelter in between, apps installed in the
-meantime get the template when Shelter runs again: after a reboot or an update, at the next
-command, or at a check every 15 minutes while the phone is in use.
+meantime get the template as soon as Shelter runs again in the work profile (for any reason: a
+command, a reboot, an update, or a check every 15 minutes while the phone is in use, which also
+starts the watcher again).
+
+The template can also put new apps into one of the app groups of Shelter's main app list
+(`appGroup`). Those groups are kept on the personal side, so the apps are handed over through the
+link that **Sync Work Screenshots** keeps open. While there is no link, Shelter keeps the apps in
+a waiting list (`appGroupWaiting`) and hands them over once it is open.
 
 #### `plus.template`
 
 **Arguments:** none.
 **Returns:** `on` (boolean), `groups` (text list: permission groups refused), `fgNet`,
 `quarantine`, `mute` (booleans), `freezeAfter` (whole number: -1 no rule, -2 never freeze,
-otherwise minutes after leaving), `strictStart` (boolean: the Quarantine page's strict start is
-on too), `last` (package list: the app it was last applied to).
+otherwise minutes after leaving), `appGroup` (text: the app group new apps join, empty for none),
+`appGroupWaiting` (whole number: apps waiting for the link to join it), `strictStart` (boolean:
+the Quarantine page's strict start is on too), `last` (package list: the app it was last applied
+to).
 **Access:** normal.
 
 ```sh
@@ -399,6 +477,7 @@ Change the template. Only the arguments given are changed; the answer is the sam
 | `quarantine` | boolean | no | Put the app in quarantine (see `plus.quarantineSet`). |
 | `freezeAfter` | whole number | no | Auto Freeze rule: -1 none, -2 never, or minutes after leaving (0 = at once). |
 | `mute` | boolean | no | Do not copy its notifications to the personal side. |
+| `appGroup` | text | no | The app group of Shelter's main list that new apps join (at most 60 characters; if no group has that name yet, it is made when the first app arrives). Empty: none. Always text, even when it looks like a number. |
 
 **Access:** normal.
 
@@ -414,7 +493,8 @@ Apply the template to an app that is already in the work profile.
 |---|---|---|---|
 | `package` | text | yes | The app. |
 
-**Returns:** `applied` (text list: `permissions`, `quarantine`, `fgNet`, `freezeAfter`, `mute`).
+**Returns:** `applied` (text list: `permissions`, `quarantine`, `fgNet`, `freezeAfter`, `mute`,
+`appGroup`; `appGroup` means it was handed over, or is waiting for the link).
 **Access:** normal.
 
 ```sh
@@ -536,7 +616,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.cloneAdviceSet`
 
-Switch the "Do you need a clone?" question before cloning on or off. Shelter asks it before cloning into the work profile from the Plus pages and from the main app list (one app or several, with Shizuku or Android's installer).
+Switch the "Do you need a clone?" question before cloning on or off. Shelter asks it before cloning into the work profile from the Plus pages and from the main app list (one app or several, with Shizuku or Android's installer). The question's **Clone, do not ask again** button switches it off too, and then says where to switch it back on.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -561,7 +641,7 @@ dropped.
 |---|---|---|
 | `update_window_opened` | work profile | `count` (apps awake), `until` (time), `manual` (boolean: opened by hand or by a command) |
 | `update_window_closed` | work profile | `count` (apps frozen again), `stillAwake` (apps in use, frozen 10 minutes later) |
-| `template_applied` | work profile | `package`, `applied` (list: `permissions`, `quarantine`, `fgNet`, `freezeAfter`, `mute`) |
+| `template_applied` | work profile | `package`, `applied` (list: `permissions`, `quarantine`, `fgNet`, `freezeAfter`, `mute`, `appGroup`) |
 | `appcare_done` | personal side | `command` (the Shizuku command), `ok` (boolean), `error` (text, empty on success), `package` (the app or apps, comma separated, when the command had one) |
 
 The update window also freezes and wakes apps through Shelter's usual path, so `apps_unfrozen` and
