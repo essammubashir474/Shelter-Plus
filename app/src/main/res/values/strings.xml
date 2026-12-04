@@ -665,4 +665,17 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="recipes">Ready-made recipes</string>
     <string name="recipes_desc">Examples for MacroDroid and Tasker, step by step.</string>
     <string name="recipes_text">In MacroDroid, Shelter is under Add action, Applications, \"Tasker / Locale plugin\", Shelter. In Tasker it is under Plugin, Shelter. Pick what Shelter should do on the screen that opens.\n\n1. Freeze work apps when you leave home\nTrigger: Wi-Fi SSID transition, disconnected from your home network.\nAction: Shelter, \"Freeze every work app\".\n\n2. Unfreeze them when you are back\nTrigger: Wi-Fi SSID transition, connected to your home network.\nAction: Shelter, \"Unfreeze everything\".\n\n3. Bedtime\nTrigger: Day / time, every day at 23:00.\nAction: Shelter, \"Freeze the Auto Freeze list and lock\".\n(Shelter can also do this by itself: Automation, \"Freeze every day at\".)\n\n4. A banking app that is only awake while you use it\nTrigger: Shortcut launched, or a Quick Settings tile of MacroDroid.\nAction: Shelter, \"Unfreeze an app\", pick the app, \"for 15 minutes\".\n\n5. Freeze a group when the battery is low\nTrigger: Battery level below 20 %.\nAction: Shelter, \"Freeze a group\", pick the group.\n\n6. Screenshot sync only while charging\nTrigger: Power connected. Action: Shelter, \"Screenshot sync on\".\nSecond macro: Power disconnected, \"Screenshot sync off\".\n\nFor all of these, \"Let other apps control Shelter\" has to be on, and Shelter needs \"Display over other apps\" so that it can act while it is not on screen.</string>
+
+    <!-- Shortcuts that survive -->
+    <string name="batch_shortcuts">One shortcut per app</string>
+    <string name="tools_shortcuts">Home screen shortcuts</string>
+    <string name="tools_shortcuts_desc">Check whether the shortcuts you made are still there, and put back the missing ones.</string>
+    <string name="tools_shortcuts_none">Shelter has not made any shortcut since this version was installed. Shortcuts made from now on are remembered here.</string>
+    <plurals name="tools_shortcuts_all_there">
+        <item quantity="one">Your %d shortcut is still on the home screen.</item>
+        <item quantity="other">All %d shortcuts are still on the home screen.</item>
+    </plurals>
+    <string name="tools_shortcuts_missing">%1$d of your %2$d shortcuts are no longer on the home screen:</string>
+    <string name="tools_shortcuts_restore">Put them back</string>
+    <string name="tools_shortcuts_forget">Forget them</string>
 </resources>

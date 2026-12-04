@@ -58,6 +58,8 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
         addAction(overview, R.string.tools_whats_new, 0,
                 () -> showText(R.string.tools_whats_new, R.string.whats_new_text));
 
+        addAction(overview, R.string.tools_shortcuts, R.string.tools_shortcuts_desc, this::checkShortcuts);
+
         PreferenceCategory backup = addCategory(screen, R.string.tools_category_backup);
         addAction(backup, R.string.tools_export, R.string.tools_export_desc,
                 () -> mExportSettings.launch("shelter-settings.json"));
@@ -137,6 +139,55 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
                 .setTitle(R.string.tools_dashboard)
                 .setMessage(text.toString())
                 .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    // ---- home screen shortcuts that have gone missing ----
+    @Override
+    public void onResume() {
+        super.onResume();
+        net.typeblog.shelter.util.ShortcutKeeper.onResume(requireContext());
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        net.typeblog.shelter.util.ShortcutKeeper.onPause();
+    }
+
+    private void checkShortcuts() {
+        if (!net.typeblog.shelter.util.ShortcutKeeper.isSupported(requireContext())) {
+            toast(getString(R.string.unsupported_launcher));
+            return;
+        }
+        int total = net.typeblog.shelter.util.ShortcutKeeper.all().size();
+        final List<net.typeblog.shelter.util.ShortcutKeeper.Record> missing =
+                net.typeblog.shelter.util.ShortcutKeeper.missing(requireContext());
+        if (total == 0) {
+            showText(R.string.tools_shortcuts, R.string.tools_shortcuts_none);
+            return;
+        }
+        if (missing.isEmpty()) {
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.tools_shortcuts)
+                    .setMessage(getResources().getQuantityString(R.plurals.tools_shortcuts_all_there, total, total))
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            return;
+        }
+        StringBuilder names = new StringBuilder();
+        for (net.typeblog.shelter.util.ShortcutKeeper.Record record : missing) {
+            names.append(System.lineSeparator()).append("- ").append(record.label);
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.tools_shortcuts)
+                .setMessage(getString(R.string.tools_shortcuts_missing, missing.size(), total)
+                        + System.lineSeparator() + names)
+                .setPositiveButton(R.string.tools_shortcuts_restore, (dialog, which) ->
+                        net.typeblog.shelter.util.ShortcutKeeper.recreate(requireContext(), missing))
+                .setNeutralButton(R.string.tools_shortcuts_forget, (dialog, which) ->
+                        net.typeblog.shelter.util.ShortcutKeeper.forget(missing))
+                .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 

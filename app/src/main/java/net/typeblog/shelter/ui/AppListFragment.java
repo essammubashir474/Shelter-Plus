@@ -81,6 +81,7 @@ public class AppListFragment extends BaseFragment {
     private static final int MENU_BATCH_CLONE = 10107;
     private static final int MENU_BATCH_UNINSTALL = 10108;
     private static final int MENU_BATCH_AUTO_FREEZE = 10109;
+    private static final int MENU_BATCH_SHORTCUTS = 10110;
 
     static final String PREF_SORT = "app_list_sort";
     static final String PREF_FILTER = "app_list_filter";
@@ -164,6 +165,7 @@ public class AppListFragment extends BaseFragment {
     @Override
     public void onResume() {
         super.onResume();
+        if (mIsRemote) net.typeblog.shelter.util.ShortcutKeeper.onResume(getContext());
         LocalBroadcastManager.getInstance(getContext())
                 .registerReceiver(mRefreshReceiver, new IntentFilter(BROADCAST_REFRESH));
         LocalBroadcastManager.getInstance(getContext())
@@ -178,6 +180,7 @@ public class AppListFragment extends BaseFragment {
     @Override
     public void onPause() {
         super.onPause();
+        if (mIsRemote) net.typeblog.shelter.util.ShortcutKeeper.onPause();
         mSelectedApp = null;
         LocalBroadcastManager.getInstance(getContext())
                 .unregisterReceiver(mRefreshReceiver);
@@ -332,6 +335,8 @@ public class AppListFragment extends BaseFragment {
                             .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
                     menu.add(Menu.NONE, MENU_ITEM_CREATE_UNFREEZE_SHORTCUT, Menu.NONE, R.string.create_unfreeze_shortcut)
                             .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                    menu.add(Menu.NONE, MENU_BATCH_SHORTCUTS, Menu.NONE, R.string.batch_shortcuts)
+                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
                 }
                 menu.add(Menu.NONE, MENU_BATCH_CLONE, Menu.NONE,
                                 mIsRemote ? R.string.clone_to_main_profile : R.string.clone_to_work_profile)
@@ -361,6 +366,10 @@ public class AppListFragment extends BaseFragment {
                 }
 
                 switch (item.getItemId()) {
+                    case MENU_BATCH_SHORTCUTS:
+                        addShortcutPerApp(new ArrayList<>(list));
+                        mode.finish();
+                        return true;
                     case MENU_ITEM_CREATE_UNFREEZE_SHORTCUT:
                         // When multiple apps are selected for creating unfreeze & launch shortcut
                         // the shortcut will launch the first one, before which all the others
@@ -1003,6 +1012,55 @@ public class AppListFragment extends BaseFragment {
         }
     }
 
+    // One shortcut for each of the given apps. The launcher asks about every one of them, so
+    // they are requested one after another (see ShortcutKeeper).
+    void addShortcutPerApp(final List<ApplicationInfoWrapper> apps) {
+        final Context context = getContext();
+        if (context == null || apps.isEmpty()) return;
+        final Context appContext = context.getApplicationContext();
+        final List<net.typeblog.shelter.util.ShortcutKeeper.Record> records = new ArrayList<>();
+        for (ApplicationInfoWrapper app : apps) {
+            net.typeblog.shelter.util.ShortcutKeeper.Record record = new net.typeblog.shelter.util.ShortcutKeeper.Record();
+            record.id = "shelter-" + app.getPackageName();
+            record.packageName = app.getPackageName();
+            record.label = app.getLabel();
+            records.add(record);
+            net.typeblog.shelter.util.ShortcutKeeper.remember(record.id, record.packageName, record.label, null);
+        }
+        // The icons come from the work profile; fetch the ones that are not at hand yet
+        final int[] waiting = new int[]{0};
+        final Runnable start = () -> runOnUiThread(() ->
+                net.typeblog.shelter.util.ShortcutKeeper.recreate(appContext, records));
+        for (final ApplicationInfoWrapper app : apps) {
+            if (net.typeblog.shelter.util.WidgetData.hasIcon(appContext, app.getPackageName())) continue;
+            try {
+                synchronized (waiting) {
+                    waiting[0]++;
+                }
+                mService.loadIcon(app, new ILoadIconCallback.Stub() {
+                    @Override
+                    public void callback(Bitmap icon) {
+                        net.typeblog.shelter.util.WidgetData.saveIcon(appContext, app.getPackageName(), icon);
+                        boolean last;
+                        synchronized (waiting) {
+                            last = --waiting[0] == 0;
+                        }
+                        if (last) start.run();
+                    }
+                });
+            } catch (RemoteException | RuntimeException e) {
+                synchronized (waiting) {
+                    waiting[0]--;
+                }
+            }
+        }
+        boolean nothingToFetch;
+        synchronized (waiting) {
+            nothingToFetch = waiting[0] == 0;
+        }
+        if (nothingToFetch) start.run();
+    }
+
     void addUnfreezeShortcut(ApplicationInfoWrapper app, List<ApplicationInfoWrapper> linkedApps, Bitmap icon) {
         String id = "shelter-" + app.getPackageName();
         // First, create an Intent to be sent when clicking on the shortcut
@@ -1020,6 +1078,13 @@ public class AppListFragment extends BaseFragment {
             launchIntent.putExtra("linkedPackages", appListStr);
         }
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+        // Remembered, with its icon, so that it can be put back if the launcher loses it
+        net.typeblog.shelter.util.ShortcutKeeper.remember(id, app.getPackageName(), app.getLabel(),
+                launchIntent.getStringExtra("linkedPackages"));
+        if (!net.typeblog.shelter.util.WidgetData.hasIcon(getContext(), app.getPackageName())) {
+            net.typeblog.shelter.util.WidgetData.saveIcon(getContext(), app.getPackageName(), icon);
+        }
 
         // Then tell the launcher to add the shortcut
         Utility.createLauncherShortcut(getContext(), launchIntent,
