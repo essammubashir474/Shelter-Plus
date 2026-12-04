@@ -78,7 +78,9 @@ public class NetActivityPage extends PlusPage {
                     if (k > 0) top.append(", ");
                     top.append(hosts.optString(k));
                 }
-                String summary = getString(R.string.netx_activity_app_summary, app.optInt("lookups"), app.optInt("connections"))
+                int lookups = app.optInt("lookups"), connections = app.optInt("connections");
+                String summary = getResources().getQuantityString(R.plurals.netx_activity_lookups, lookups, lookups)
+                        + ", " + getResources().getQuantityString(R.plurals.netx_activity_connections, connections, connections)
                         + (top.length() > 0 ? "\n" + top : "");
                 item(byApp, label, summary, 0, () -> showHosts(label, pkg, hosts, counts));
             }

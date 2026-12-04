@@ -35,7 +35,10 @@
     <string name="netx_lists_auto">Update every week</string>
     <string name="netx_lists_auto_desc">Fetch new versions once a week, only while on Wi-Fi or another unmetered network</string>
     <string name="netx_lists_download">Download</string>
-    <string name="netx_lists_download_confirm">Shelter downloads %1$d lists from %2$s. Only the lists are fetched; nothing about you is sent.</string>
+    <plurals name="netx_lists_download_confirm">
+        <item quantity="one">Shelter downloads %1$d list from %2$s. Only the list is fetched; nothing about you is sent.</item>
+        <item quantity="other">Shelter downloads %1$d lists from %2$s. Only the lists are fetched; nothing about you is sent.</item>
+    </plurals>
     <string name="netx_lists_download_size">That is roughly %1$d domains.</string>
     <string name="netx_lists_started">Downloading. Shelter tells you when the lists are ready.</string>
     <string name="netx_lists_running">A download is already running.</string>
@@ -43,7 +46,10 @@
     <string name="netx_lists_too_big">This list is too big for the filter</string>
     <string name="netx_lists_empty">The list was empty</string>
     <string name="netx_lists_done_title">Filter lists are ready</string>
-    <string name="netx_lists_done_desc">%1$d lists downloaded. The filter uses them now.</string>
+    <plurals name="netx_lists_done_desc">
+        <item quantity="one">%1$d list downloaded. The filter uses it now.</item>
+        <item quantity="other">%1$d lists downloaded. The filter uses them now.</item>
+    </plurals>
     <string name="netx_lists_failed_title">Some filter lists could not be downloaded</string>
 
     <string name="netx_list_stevenblack">StevenBlack (built in)</string>
@@ -162,7 +168,14 @@
     <string name="netx_activity_by_app">By app</string>
     <string name="netx_activity_all_apps">Show all apps</string>
     <string name="netx_activity_only_this">Only this app</string>
-    <string name="netx_activity_app_summary">%1$d lookups, %2$d connections</string>
+    <plurals name="netx_activity_lookups">
+        <item quantity="one">%1$d lookup</item>
+        <item quantity="other">%1$d lookups</item>
+    </plurals>
+    <plurals name="netx_activity_connections">
+        <item quantity="one">%1$d connection</item>
+        <item quantity="other">%1$d connections</item>
+    </plurals>
     <string name="netx_activity_latest">Latest</string>
     <string name="netx_activity_kind_dns">looked up</string>
     <string name="netx_activity_kind_dns_none">looked up, no answer</string>

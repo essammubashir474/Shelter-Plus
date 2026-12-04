@@ -218,7 +218,8 @@ public class NetPlusPage extends PlusPage {
             refresh();
             return;
         }
-        String text = getString(R.string.netx_lists_download_confirm, count, String.join(", ", hosts))
+        String text = getResources().getQuantityString(R.plurals.netx_lists_download_confirm, count, count,
+                String.join(", ", hosts))
                 + (domains > 0 ? " " + getString(R.string.netx_lists_download_size, domains) : "");
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.netx_lists_update)

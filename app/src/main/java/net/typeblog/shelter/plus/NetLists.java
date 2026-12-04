@@ -277,7 +277,7 @@ public final class NetLists {
             if (byUser) {
                 PlusNotify.post(app, FeatNet.ID_LISTS,
                         app.getString(failed.isEmpty() ? R.string.netx_lists_done_title : R.string.netx_lists_failed_title),
-                        failed.isEmpty() ? app.getString(R.string.netx_lists_done_desc, done)
+                        failed.isEmpty() ? app.getResources().getQuantityString(R.plurals.netx_lists_done_desc, done, done)
                                 : Plus.store().getString(PREF_ERROR, ""), null);
             }
             Bundle event = new Bundle();
