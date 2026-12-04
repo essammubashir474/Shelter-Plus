@@ -123,7 +123,7 @@
     <string name="fn_chk_fsi_ok">Can show the call screen</string>
     <string name="fn_chk_fsi_ok_desc">Calls may take the whole screen, also when the phone is locked</string>
     <string name="fn_chk_fsi_bad">Cannot show the call screen</string>
-    <string name="fn_chk_fsi_bad_desc">Calls only show as a small notification. Tap, then allow full-screen notifications for it.</string>
+    <string name="fn_chk_fsi_bad_desc">Calls only show as a small notification. Tap to allow full-screen notifications for it.</string>
     <string name="fn_chk_fsi_none">Does not ask for the call screen</string>
     <string name="fn_chk_fsi_none_desc">This app shows calls its own way.</string>
     <string name="fn_chk_channel_never">No call seen yet</string>
@@ -170,7 +170,7 @@
     <string name="fn_sound_system">The phone\'s sound settings</string>
     <string name="fn_sound_system_desc">Some phones have \"Work profile sounds\" there</string>
     <string name="fn_sound_desc">Hear which side a message came from: work apps that use the default sound play this one. Choosing a sound here ends \"Use personal profile sounds\" for the work profile.</string>
-    <string name="fn_sound_permission">To change the work profile\'s sounds, the Shelter of the work profile needs \"Modify system settings\". On the next screen (Shelter, with the work badge) find \"Modify system settings\", sometimes under \"Advanced\" or \"Special access\", and allow it.</string>
+    <string name="fn_sound_permission">To change the work profile\'s sounds, the Shelter of the work profile needs \"Modify system settings\". Allow it on the next screen (Shelter, with the work badge), then come back and choose the sound.</string>
     <string name="fn_sound_no_permission">Shelter needs \"Modify system settings\" in the work profile to change its sounds.</string>
 
     <!-- 37: work media controls -->

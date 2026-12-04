@@ -27,14 +27,14 @@ What needs what:
 | `plus.breakThroughList` | Read the break-through list | delete/expose |
 | `plus.digest` | Switch and set up the notification digest | normal |
 | `plus.digestApp` | Add or remove one app from the digest | normal |
-| `plus.away` | Switch and set up the after-hours answer | delete/expose |
-| `plus.awayApp` | Add or remove one app from the after-hours answer | delete/expose |
+| `plus.away` | Switch and set up the after-hours answer | delete/expose (normal when it only switches the answer off) |
+| `plus.awayApp` | Add or remove one app from the after-hours answer | delete/expose to add, normal to remove |
 | `plus.awayOff` | Switch the after-hours answer off | normal |
 | `plus.workHours` | Set the work hours | normal |
 | `plus.awayLog` | The last chats that were answered | delete/expose |
 | `plus.callCheck` | Check why a work app's calls may not ring | normal |
-| `plus.callFix` | Fix one problem the call check found (work side) | delete/expose, app lock |
-| `main.callFix` | Fix background or overlay through Shizuku (personal side) | delete/expose, main side |
+| `plus.callFix` | Fix one problem the call check found (work side) | depends on `fix`: app lock (`unfreeze`, `unpause`), normal (`unmute`), delete/expose (`notifications`) |
+| `main.callFix` | Fix background, overlay or full-screen notifications through Shizuku (personal side) | delete/expose, main side |
 | `plus.workSound` | The work profile's notification sound and ringtone | normal |
 | `plus.workSounds` | The sounds on offer | normal |
 | `plus.setWorkSound` | Set the work notification sound or ringtone | normal |
@@ -117,7 +117,7 @@ Names and words that let a notification through while its app is muted (`plus.mu
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `words` | text or text list | no | The new list, separated by commas, semicolons or new lines. Replaces the old list; an empty text clears it. Without it nothing changes. At most 100 entries of up to 60 characters. |
+| `words` | text or text list | no | The new list, separated by commas, semicolons or new lines. Replaces the old list; an empty text clears it. Without it nothing changes. At most 100 entries of up to 60 characters. Always kept as text, so `007` or `true` stay as they are. |
 
 **Returns:** `count` (whole number: how many entries the list has now). The names themselves are not returned: they are the user's important contacts, so reading them is `plus.breakThroughList`. **Access:** normal.
 
@@ -181,7 +181,7 @@ Outside work hours (or all the time, while away), a chat message in a chosen wor
 
 Group chats are skipped unless allowed (`groups=true`). Without that permission only chats that the app marks as one-to-one get the answer: a chat notification (MessagingStyle) whose group flag is off, or, on Android 8.1 and older and for apps made for it, one without a conversation title. Notifications that do not say what kind of chat they are get no answer.
 
-These answers go out in the user's name, so `plus.away` and `plus.awayApp` need "Allow commands that can delete or expose data" (on the Notifications page, switching the answer on asks for a confirmation first). Switching it off is always allowed: `plus.awayOff`.
+These answers go out in the user's name, so `plus.away` and `plus.awayApp` need "Allow commands that can delete or expose data" (on the Notifications page, switching the answer on asks for a confirmation first). What cannot send anything stays open to every app: switching the answer off (`plus.awayOff`, or `plus.away` with only `on=false`), reading the settings (`plus.away` with no arguments) and taking an app off the list (`plus.awayApp` with `on=false`).
 
 ### `plus.away`
 
@@ -196,7 +196,7 @@ Every argument is optional; the ones given are changed.
 | `all` | boolean | no | All work apps (true) or only `packages`. |
 | `packages` | text list | no | The apps, comma-separated. Replaces the list. |
 
-**Returns:** the same keys as `plus.notifyStatus`. **Access:** delete/expose (sends messages in your name; also needed to switch it off with this command: use `plus.awayOff` instead).
+**Returns:** the same keys as `plus.notifyStatus`. **Access:** delete/expose (sends messages in your name). Normal when the request has no arguments (a read) or only `on=false` (switching it off, like `plus.awayOff`); any other argument with it makes it delete/expose again.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.away --ez on true --es when always --es text "On holiday until Monday" --es packages com.whatsapp
@@ -209,7 +209,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | `package` | text | yes | The app. |
 | `on` | boolean | yes | Add (true) or remove (false). |
 
-**Returns:** the same keys as `plus.notifyStatus`. **Access:** delete/expose (sends messages in your name).
+**Returns:** the same keys as `plus.notifyStatus`. **Access:** delete/expose to add an app (sends messages in your name); normal to remove one (`on=false`).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.awayApp --es package org.telegram.messenger --ez on true
@@ -270,7 +270,7 @@ Looks at a messenger or calling app in the work profile for what stops its calls
 
 - `checks`: what was checked: `frozen`, `paused`, `muted` (by Shelter), `digest`, `notifications` (Android 13 permission), `full_screen` (Android 14 "full-screen notifications"), `call_channel` (how its last call notification arrived), `background` (background restricted), `battery` (battery optimisation), `overlay` (display over other apps), `ringer`, `dnd` (Do Not Disturb), `maker` (the phone maker's own battery rules).
 - `states`: `ok`, `warn`, `bad` or `info`.
-- `fixes`: what fixes it, or empty: `unfreeze`, `unpause`, `unmute`, `notifications` (all four: `plus.callFix`), `background`, `overlay` (both: `main.callFix`), `open_notifications`, `open_battery`, `open_sound`, `open_dnd`, `guide` (screens the Notifications page opens).
+- `fixes`: what fixes it, or empty: `unfreeze`, `unpause`, `unmute`, `notifications` (all four: `plus.callFix`), `background`, `overlay`, `full_screen` (all three: `main.callFix`; without Shizuku the Notifications page opens the switch in the work profile), `open_notifications`, `open_battery`, `open_sound`, `open_dnd`, `guide` (screens the Notifications page opens). Older versions answered `open_notifications` for `full_screen`.
 - `details`: extra facts: for `call_channel` `channel name|importance|time` or `never`; for `full_screen` `not_asked` when the app does not ask for it; for `ringer` `vibrate` or `silent`; for `maker` the maker's name.
 
 Shelter learns how calls arrive by watching the app's call notifications, so `call_channel` says `never` until a call came in while Shelter had notification access.
@@ -288,7 +288,14 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | `package` | text | yes | The app. |
 | `fix` | text | yes | `unfreeze`, `unpause`, `unmute` (remove from Shelter's muted apps) or `notifications` (allow notifications; the user can still change it later). |
 
-**Returns:** nothing extra. **Access:** delete/expose (grants a permission), app lock (wakes the app).
+**Returns:** nothing extra. **Access:** depends on `fix`:
+
+| `fix` | Access |
+|---|---|
+| `unfreeze`, `unpause` | normal, app lock (wakes the app) |
+| `unmute` | normal |
+| `notifications` | delete/expose (grants a permission) |
+| anything else or missing | delete/expose, app lock |
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.callFix --es package ru.oneme.app --es fix notifications
@@ -296,24 +303,24 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `main.callFix`
 
-Lifts "background restricted" or allows "display over other apps" for a work app, through Shizuku (`appops set`). Shizuku must be running and already allowed for Shelter. Runs in the background; check again with `plus.callCheck`.
+Lifts "background restricted", allows "display over other apps", or allows "full-screen notifications" (the call screen, Android 14 and later) for a work app, through Shizuku (`appops set`). Shizuku must be running and already allowed for Shelter. The answer comes once Shizuku is done (at most about a minute); while it works, the screen lets taps through. Check again with `plus.callCheck`.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | yes | The work app. |
-| `fix` | text | yes | `background` or `overlay`. |
+| `fix` | text | yes | `background`, `overlay` or `full_screen`. |
 
-**Returns:** `started` (boolean). Error when Shizuku is not ready. **Access:** delete/expose, main side.
+**Returns:** `started` (boolean, true; kept for older macros). Errors: Shizuku is not ready, *full_screen needs Android 14 or later*, *Shizuku did not answer*, or what Shizuku reported when the change failed. **Access:** delete/expose, main side.
 
 ```sh
-adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.callFix --es package ru.oneme.app --es fix background
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.callFix --es package ru.oneme.app --es fix full_screen
 ```
 
 ---
 
 ## A work sound
 
-The work profile can have its own notification sound and ringtone. Changing them needs **"Modify system settings" for the Shelter of the work profile** (Notifications page, "Work notification sound", which opens the right screen). Setting a sound ends "Use personal profile sounds" for the work profile; the other sounds keep sounding as before.
+The work profile can have its own notification sound and ringtone. Changing them needs **"Modify system settings" for the Shelter of the work profile**. On the Notifications page, "Work notification sound" takes care of it: with Shizuku running and allowed, Shelter switches it on itself; otherwise it opens that switch in the work profile. Setting a sound ends "Use personal profile sounds" for the work profile; the other sounds keep sounding as before.
 
 ### `plus.workSound`
 
@@ -342,7 +349,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `type` | text | yes | `notification` or `ringtone`. |
-| `uri` | text | yes | A sound address from `plus.workSounds`; empty = silent. Use the work profile's own list: an address read in the personal profile (for example its current ringtone) points at a different file in the work profile, or at none. |
+| `uri` | text | yes | A sound address from `plus.workSounds`; empty = silent. Use the work profile's own list: an address read in the personal profile (for example its current ringtone) points at a different file in the work profile, or at none. Always kept as text. |
 
 **Returns:** `title` (text), `notKept` (text list: `notification`, `ringtone` or `alarm`; the other sounds that could not stay as they sounded, because the personal profile's sound is one of its own files; usually empty). Shelter reads the sound back after setting it: when Android quietly ignored it (a file the work profile cannot open, or "Use personal profile sounds" still on where Android does not end it by itself), the answer is an error. Error also when "Modify system settings" is missing. **Access:** normal.
 

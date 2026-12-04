@@ -51,10 +51,12 @@ public final class WatchRelay {
     }
 
     static void repost(Context context, Bundle d) {
-        // Other reports of the notification features travel the same way
+        // Older versions sent the other reports of the notification features this way (they now
+        // have kinds of their own, FeatNotify.handleLinkEvent). Still understood for one release,
+        // in case the two profiles briefly run different versions of Shelter.
         String feat = d.getString("feat");
         if (feat != null) {
-            FeatNotify.onLinkEvent(context, feat, d);
+            FeatNotify.onReport(context, feat, d);
             return;
         }
         String key = d.getString("key", "");
@@ -211,7 +213,7 @@ public final class WatchRelay {
         boolean sent = NotifyReply.toWork(NotifyReply.MSG_REPLY, m);
         // Update the copy either way: a watch waits for that before it stops its spinner
         if (d != null) nm(context).notify("relay", key.hashCode(), build(context, d, sent ? text : null));
-        if (!sent) FeatNotify.onLinkEvent(context, "reply_failed", m);
+        if (!sent) FeatNotify.onReport(context, "reply_failed", m);
     }
 
     // "Mark as read" on a copy: the work app's own button if it has one, and the copy goes

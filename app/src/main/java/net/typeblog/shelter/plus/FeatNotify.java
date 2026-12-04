@@ -22,6 +22,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
 // Feature group: Notifications and calls (ideas 31-37 of list 3).
@@ -55,7 +57,7 @@ public final class FeatNotify extends FeatureGroup {
     public static final String SOUND_PLAY = "plus.playWorkSound";       // uri or type
     public static final String MEDIA = "plus.workMedia";                // on
     // ---- personal side ----
-    public static final String MAIN_CALL_FIX = "main.callFix";          // package, fix (background|overlay), Shizuku
+    public static final String MAIN_CALL_FIX = "main.callFix";          // package, fix (background|overlay|full_screen), Shizuku
 
     // Settings of this group that live here (the others are in the Notify* classes)
     static final String PREF_BREAK = "plus_notify_break";
@@ -65,21 +67,70 @@ public final class FeatNotify extends FeatureGroup {
     static final String ACTION_REPLY = "net.typeblog.shelter.plus.NOTIFY.REPLY";
     static final String ACTION_READ = "net.typeblog.shelter.plus.NOTIFY.READ";
 
+    // What the work side reports over the link (Link.send), handled in handleLinkEvent
+    static final String LINK_MEDIA = "notify_media";                // what plays in a work app
+    static final String LINK_MEDIA_GONE = "notify_media_gone";      // nothing plays any more
+    static final String LINK_REPLY_FAILED = "notify_reply_failed";  // an answer could not be sent
+
     static final int ID_REPLY_FAILED = 0x5e1a10;
 
     @Override
     public Set<String> dangerousCommands() {
         // The names of the chats that were answered and the list of important people; messages
-        // sent in the user's name (the after-hours answer: switching it on, its text, its apps);
-        // unfreezing or granting permissions to an app; letting a work app draw over other apps.
-        // Switching the answer off stays open to everyone: plus.awayOff.
+        // sent in the user's name (the after-hours answer); granting a permission to an app;
+        // letting a work app run in the background, draw over other apps or take the whole
+        // screen (main.callFix). isDangerous below lets the harmless requests of plus.away,
+        // plus.awayApp and plus.callFix through.
         return new HashSet<>(Arrays.asList(AWAY_LOG, BREAK_THROUGH_LIST, AWAY, AWAY_APP, CALL_FIX, MAIN_CALL_FIX));
+    }
+
+    @Override
+    public boolean isDangerous(String method, Bundle args) {
+        switch (method) {
+            case AWAY:
+                // A plain read, or only switching the answer off, is open to everyone (as
+                // plus.awayOff). Switching it on, or any other argument (its text, its apps, when
+                // it answers, group chats), can send messages in the user's name.
+                for (String key : args.keySet()) {
+                    if (!"on".equals(key) || !Boolean.FALSE.equals(args.get(key))) return true;
+                }
+                return false;
+            case AWAY_APP:
+                // Taking an app off the list sends nothing; adding one may
+                return !Boolean.FALSE.equals(args.get("on"));
+            case CALL_FIX: {
+                // Waking an app or ending Shelter's mute is not dangerous (the app lock guards
+                // the waking, see wakesApps). "notifications" grants a permission.
+                Object fix = args.get("fix");
+                return !("unfreeze".equals(fix) || "unpause".equals(fix) || "unmute".equals(fix));
+            }
+            default:
+                return dangerousCommands().contains(method);
+        }
     }
 
     @Override
     public Set<String> wakingCommands() {
         return Collections.singleton(CALL_FIX);
     }
+
+    @Override
+    public boolean wakesApps(String method, Bundle args) {
+        if (CALL_FIX.equals(method)) {
+            // unfreeze and unpause wake the app; the others do not (anything else: in doubt)
+            Object fix = args.get("fix");
+            return !("unmute".equals(fix) || "notifications".equals(fix));
+        }
+        return wakingCommands().contains(method);
+    }
+
+    @Override
+    public Set<String> textArgs() {
+        // A break-through word may be a number ("007") or "true"; a sound's address stays as sent
+        return TEXT_ARGS;
+    }
+
+    private static final Set<String> TEXT_ARGS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList("words", "uri")));
 
     @Override
     public void onReschedule(Context context) {
@@ -185,8 +236,28 @@ public final class FeatNotify extends FeatureGroup {
 
     // ---- personal side: what the work side reports ----
 
-    // Called by WatchRelay for the reports of this group that arrive like a notification copy
-    static void onLinkEvent(Context context, String feat, Bundle d) {
+    // The reports of this group (LINK_*). Runs on a binder thread while the work side waits.
+    @Override
+    public boolean handleLinkEvent(Context context, String kind, Bundle data) {
+        switch (kind) {
+            case LINK_MEDIA:
+                NotifyMedia.onEvent(context, data, false);
+                return true;
+            case LINK_MEDIA_GONE:
+                NotifyMedia.onEvent(context, data, true);
+                return true;
+            case LINK_REPLY_FAILED:
+                onReport(context, "reply_failed", data);
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    // A report: "reply_failed", "media" or "media_gone". Older versions sent these as kind
+    // "notification" with the name in a "feat" extra; WatchRelay.repost still passes those here,
+    // in case the two profiles briefly run different versions of Shelter.
+    static void onReport(Context context, String feat, Bundle d) {
         switch (feat) {
             case "reply_failed": {
                 String label = d.getString("label", "");
@@ -202,7 +273,7 @@ public final class FeatNotify extends FeatureGroup {
             }
             case "media":
             case "media_gone":
-                NotifyMedia.onEvent(context, d);
+                NotifyMedia.onEvent(context, d, "media_gone".equals(feat));
                 break;
             default:
                 break;
@@ -487,24 +558,62 @@ public final class FeatNotify extends FeatureGroup {
     @Override
     public Bundle handleMain(Context context, String method, Bundle args) {
         if (!MAIN_CALL_FIX.equals(method)) return null;
+        if (args == null) args = new Bundle();
         String err = need(args, "package", "fix");
         if (err != null) return PlusCommands.error(err);
         String fix = str(args, "fix");
-        String op = "background".equals(fix) ? "RUN_ANY_IN_BACKGROUND" : "overlay".equals(fix) ? "SYSTEM_ALERT_WINDOW" : null;
-        if (op == null) return PlusCommands.error("fix must be background or overlay");
+        String op = callFixOp(fix);
+        if (op == null) return PlusCommands.error("fix must be background, overlay or full_screen");
+        if ("full_screen".equals(fix) && android.os.Build.VERSION.SDK_INT < 34) {
+            return PlusCommands.error("full_screen needs Android 14 or later");
+        }
         String pkg = str(args, "package");
         if (!net.typeblog.shelter.util.ShizukuHelper.isAvailable() || !net.typeblog.shelter.util.ShizukuHelper.hasPermission()) {
             return PlusCommands.error(context.getString(R.string.fn_call_needs_shizuku));
         }
         int workUser = workUserId(context);
         if (workUser < 0) return PlusCommands.error(context.getString(R.string.work_profile_not_found));
-        // Runs in the background; the result shows in the next call check
+        // Shizuku answers on the main thread. Automation requests run on a thread of their own
+        // (slowCommands), so they wait for that answer; on the main thread it is only started.
+        boolean wait = android.os.Looper.myLooper() != android.os.Looper.getMainLooper();
+        CountDownLatch answered = new CountDownLatch(1);
+        String[] failure = new String[1];
         net.typeblog.shelter.util.ShizukuHelper.runInShell("call check fix " + fix,
                 shell -> shell.setAppOp(pkg, workUser, op, "allow"),
-                (success, output) -> DebugLog.d("Call check: " + fix + " for " + pkg + " -> " + success));
+                (success, output) -> {
+                    DebugLog.d("Call check: " + fix + " for " + pkg + " -> " + success);
+                    if (!success) {
+                        failure[0] = output == null || output.trim().isEmpty() ? "Shizuku could not change it" : output.trim();
+                    }
+                    answered.countDown();
+                });
         Bundle r = PlusCommands.ok();
         r.putBoolean("started", true);
-        return r;
+        if (!wait) return r;
+        try {
+            // Shizuku gives up after a minute itself
+            if (!answered.await(70, TimeUnit.SECONDS)) return PlusCommands.error("Shizuku did not answer");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return PlusCommands.error("Stopped while waiting for Shizuku");
+        }
+        return failure[0] != null ? PlusCommands.error(failure[0]) : r;
+    }
+
+    @Override
+    public Set<String> slowCommands() {
+        // main.callFix waits for Shizuku
+        return Collections.singleton(MAIN_CALL_FIX);
+    }
+
+    // The app op behind a call check fix that only the shell can make (Shizuku), or null:
+    // "background" (not background restricted), "overlay" (display over other apps) and
+    // "full_screen" (full-screen notifications, Android 14+: the call screen)
+    public static String callFixOp(String fix) {
+        if ("background".equals(fix)) return "RUN_ANY_IN_BACKGROUND";
+        if ("overlay".equals(fix)) return "SYSTEM_ALERT_WINDOW";
+        if ("full_screen".equals(fix)) return "USE_FULL_SCREEN_INTENT";
+        return null;
     }
 
     // The user id of the work profile, seen from the personal side; -1 if there is none
