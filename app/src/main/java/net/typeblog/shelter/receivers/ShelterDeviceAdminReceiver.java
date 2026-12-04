@@ -15,6 +15,36 @@ import net.typeblog.shelter.util.Utility;
 public class ShelterDeviceAdminReceiver extends DeviceAdminReceiver {
     private static final int NOTIFICATION_ID = 114514;
 
+    // When the work profile is created by hand from a computer (pm create-user, dpm
+    // set-profile-owner), no provisioning flow ever starts this instance. Becoming the admin is
+    // the one event it does get, so set the profile up from here: afterwards the Shelter of the
+    // main profile can find and reach it.
+    @Override
+    public void onEnabled(Context context, Intent intent) {
+        super.onEnabled(context, intent);
+        final Context appContext = context.getApplicationContext();
+        final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+        final int[] attempts = new int[]{0};
+        handler.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (Utility.isProfileOwner(appContext)) {
+                        Utility.enforceWorkProfilePolicies(appContext);
+                        Utility.enforceUserRestrictions(appContext);
+                        net.typeblog.shelter.util.DebugLog.d("Admin enabled: the work profile is set up");
+                        return;
+                    }
+                } catch (RuntimeException e) {
+                    net.typeblog.shelter.util.DebugLog.e("Admin enabled: could not set up the profile", e);
+                    return;
+                }
+                // The admin is activated a moment before it is made the owner
+                if (++attempts[0] < 8) handler.postDelayed(this, 700);
+            }
+        });
+    }
+
     @Override
     public void onProfileProvisioningComplete(Context context, Intent intent) {
         super.onProfileProvisioningComplete(context, intent);
