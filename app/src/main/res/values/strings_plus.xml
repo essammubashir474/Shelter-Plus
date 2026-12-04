@@ -545,7 +545,7 @@
     <string name="apps_new_dialog_show">Show me</string>
     <string name="apps_rebuild">Rebuild the work profile from a list</string>
     <string name="apps_rebuild_file">Pick a list of apps</string>
-    <string name="apps_rebuild_file_desc">The list Shelter exports (Overview, backup and help), the Shelter Plus switcher\'s list, or any text with package names. Everything on it that is installed in your personal profile is cloned.</string>
+    <string name="apps_rebuild_file_desc">The list Shelter exports (Overview, backup and help), the list saved by the Shelter Plus Switcher app (for moving from the original Shelter), or any text with package names. Everything on it that is installed in your personal profile is cloned.</string>
     <string name="apps_rebuild_nothing">Everything on the list is already in the work profile.</string>
     <string name="apps_rebuild_missing">These apps are on the list but not installed in your personal profile. Install them first (or install them in the work profile directly):</string>
     <string name="apps_rebuild_continue">Clone the others</string>

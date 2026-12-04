@@ -26,6 +26,7 @@ public final class PlusCommands {
     public static final String SET_BOOL = "plus.setBool";
     public static final String STATS = "plus.stats";
     public static final String EXPORT = "plus.export";          // -> json (string)
+    public static final String INSTALLED = "plus.installed";    // packages -> those installed here (system apps too)
     public static final String IMPORT = "plus.import";          // json (string) -> count
 
     public static final String MODES_LIST = "plus.modes";
@@ -95,6 +96,23 @@ public final class PlusCommands {
     // Commands that only make sense inside the work profile. Returns null for unknown ones.
     public static Bundle handleWork(Context context, String method, Bundle args) {
         switch (method) {
+            case INSTALLED: {
+                java.util.ArrayList<String> here = new java.util.ArrayList<>();
+                String[] asked = args.getStringArray("packages");
+                if (asked != null) {
+                    for (String p : asked) {
+                        try {
+                            context.getPackageManager().getApplicationInfo(p, 0);
+                            here.add(p);
+                        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+                            // Not in the work profile
+                        }
+                    }
+                }
+                Bundle r = ok();
+                r.putStringArray("packages", here.toArray(new String[0]));
+                return r;
+            }
             case EXPORT:
                 try {
                     Bundle r = ok();

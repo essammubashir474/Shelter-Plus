@@ -249,6 +249,11 @@ public class AppsPage extends PlusPage {
             return;
         }
         Set<String> inWork = workPackages();
+        // System apps (Contacts, Files...) are in the work profile too, without being in its list
+        Bundle installed = workQuiet(PlusCommands.INSTALLED, args("packages", found.toArray(new String[0])));
+        if (installed != null && installed.getStringArray("packages") != null) {
+            inWork.addAll(java.util.Arrays.asList(installed.getStringArray("packages")));
+        }
         List<String> canClone = new ArrayList<>(), missing = new ArrayList<>();
         for (String p : found) {
             if (inWork.contains(p) || p.equals(requireContext().getPackageName())) continue;
