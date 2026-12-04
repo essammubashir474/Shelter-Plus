@@ -26,6 +26,10 @@ import java.util.Set;
 // Work-profile checks of the "Second phone life" page: bank and UPI apps that verify the SIM by
 // SMS (idea 60), the driver set-up (62), games in both spaces (63), Quick Share (58) and the
 // assisted space for older relatives (68).
+//
+// The assisted space and the team kit (LifeKit) switch some of the same restrictions on. Each
+// remembers which ones it switched on itself and lifts only those, and only when the other one
+// does not want them any more; a restriction that was already on (the user's) is never lifted.
 public final class LifeChecks {
     private LifeChecks() {
     }
@@ -248,24 +252,74 @@ public final class LifeChecks {
 
     // ---- assisted space for older relatives (idea 68) ----
 
-    // The work-profile part: no installing, no unknown sources, and no screenshots or screen
-    // sharing of work apps (scammers ask people to share their screen while they open the bank)
-    static final String[] ASSISTED_POLICIES = {ProfilePolicies.BLOCK_INSTALL_APPS,
-            ProfilePolicies.BLOCK_UNKNOWN_SOURCES, ProfilePolicies.BLOCK_SCREENSHOTS};
+    // The work-profile part: no apps from unknown sources, and no screenshots or screen sharing of
+    // work apps (scammers ask people to share their screen while they open the bank). Installing
+    // from the store stays allowed on purpose: Android's "no installing" also stops every update,
+    // and a banking app that cannot update soon stops working or keeps its security holes.
+    static final String[] ASSISTED_POLICIES = {ProfilePolicies.BLOCK_UNKNOWN_SOURCES,
+            ProfilePolicies.BLOCK_SCREENSHOTS};
+    static final String PREF_ASSISTED = "life_assisted";                    // the assisted space is on
+    static final String PREF_ASSISTED_POLICIES = "life_assisted_policies";  // restrictions it switched on itself
 
     static Bundle assisted(Context context, boolean on) {
+        Set<String> mine = Plus.getSet(PREF_ASSISTED_POLICIES);
         ArrayList<String> failed = new ArrayList<>();
-        for (String key : ASSISTED_POLICIES) {
-            String error = ProfilePolicies.set(context, key, on);
-            if (error != null) failed.add(key + ": " + error);
+        if (on) {
+            for (String key : ASSISTED_POLICIES) {
+                // Already on (the user's own choice, or a team kit's): not ours, never lifted by us
+                if (ProfilePolicies.get(key)) continue;
+                String error = ProfilePolicies.set(context, key, true);
+                if (error == null) mine.add(key);
+                else failed.add(key + ": " + error);
+            }
+            Plus.store().setBoolean(PREF_ASSISTED, true);
+        } else {
+            // Lift only what the assisted space switched on itself. If the team kit wants it too,
+            // it stays on and becomes the kit's (lifted when the job is left).
+            Set<String> kitWants = LifeKit.wantedPolicies();
+            Set<String> kitOwns = Plus.getSet(LifeKit.PREF_KIT_POLICIES);
+            for (String key : new ArrayList<>(mine)) {
+                if (kitWants.contains(key)) {
+                    kitOwns.add(key);
+                    mine.remove(key);
+                    continue;
+                }
+                String error = ProfilePolicies.set(context, key, false);
+                if (error == null) mine.remove(key);
+                else failed.add(key + ": " + error);
+            }
+            Plus.putSet(LifeKit.PREF_KIT_POLICIES, kitOwns);
+            // Stays on while something could not be lifted, so that turning it off can be tried again
+            Plus.store().setBoolean(PREF_ASSISTED, !mine.isEmpty());
         }
+        Plus.putSet(PREF_ASSISTED_POLICIES, mine);
         Bundle r = failed.isEmpty() ? PlusCommands.ok() : PlusCommands.error(String.join("; ", failed));
         r.putBoolean("on", assistedOn());
+        r.putStringArrayList("missing", assistedMissing());
         return r;
     }
 
     static boolean assistedOn() {
-        for (String key : ASSISTED_POLICIES) if (!ProfilePolicies.get(key)) return false;
-        return true;
+        return Plus.store().getBoolean(PREF_ASSISTED, false);
+    }
+
+    // Restrictions of the assisted space that are off right now (switched off elsewhere since)
+    static ArrayList<String> assistedMissing() {
+        ArrayList<String> out = new ArrayList<>();
+        for (String key : ASSISTED_POLICIES) if (!ProfilePolicies.get(key)) out.add(key);
+        return out;
+    }
+
+    // The team kit is leaving: the assisted space keeps what it wants of the kit's restrictions
+    // (they become its own, lifted when it is turned off). Returns the ones it took over.
+    static Set<String> takeOver(Set<String> keys) {
+        Set<String> taken = new HashSet<>();
+        if (!assistedOn()) return taken;
+        for (String key : ASSISTED_POLICIES) if (keys.contains(key)) taken.add(key);
+        if (taken.isEmpty()) return taken;
+        Set<String> mine = Plus.getSet(PREF_ASSISTED_POLICIES);
+        mine.addAll(taken);
+        Plus.putSet(PREF_ASSISTED_POLICIES, mine);
+        return taken;
     }
 }

@@ -33,7 +33,8 @@ public final class FeatLife extends FeatureGroup {
     public static final String DRIVER_CHECK = "plus.driverCheck";         // package
     public static final String DRIVER_SETUP = "plus.driverSetup";         // package
     public static final String GAMES = "plus.games";
-    public static final String OPEN_LIMIT = "plus.openLimit";             // package, opens (0 = none)
+    public static final String OPEN_LIMIT = "plus.openLimit";             // package, opens (1 or more)
+    public static final String OPEN_LIMIT_REMOVE = "plus.openLimitRemove"; // package
     public static final String MORE_TIME = "plus.moreTime";               // package, minutes and/or opens
     public static final String ASSISTED = "plus.assisted";                // (state only)
     public static final String ASSISTED_ON = "plus.assistedOn";
@@ -47,7 +48,8 @@ public final class FeatLife extends FeatureGroup {
     public static final String M_CONTACTS_SYNC = "main.contactsSync";
     public static final String M_BUSY_SYNC = "main.busySync";             // days, allDay (optional)
     public static final String M_P_LIMITS = "main.personalLimits";
-    public static final String M_P_LIMIT = "main.personalLimit";          // package, minutes
+    public static final String M_P_LIMIT = "main.personalLimit";          // package, minutes (1 or more)
+    public static final String M_P_LIMIT_REMOVE = "main.personalLimitRemove"; // package
     public static final String M_P_BEDTIME = "main.personalBedtime";      // packages, from, to
     public static final String M_P_MORE = "main.personalMoreTime";        // package, minutes
     public static final String M_P_RELEASE = "main.personalReleaseAll";
@@ -64,10 +66,9 @@ public final class FeatLife extends FeatureGroup {
                 if (json == null) return PlusCommands.error("Missing argument: contacts");
                 boolean replace = args.getBoolean("replace", true);
                 if (args.getBoolean("background", false)) {
-                    // Sent by an automation app through the personal side: nobody waits for it
-                    Context app = context.getApplicationContext();
-                    new Thread(() -> LifeContacts.write(app, json, replace)).start();
-                    return PlusCommands.ok();
+                    // Sent by an automation app through the personal side: nobody waits for it,
+                    // so a job does the writing (plus.contactsInfo tells how it went)
+                    return queued(LifeJob.queue(context.getApplicationContext(), LifeJob.JOB_CONTACTS, json, replace));
                 }
                 return LifeContacts.write(context, json, replace);
             }
@@ -79,9 +80,7 @@ public final class FeatLife extends FeatureGroup {
                 String json = args.getString("blocks");
                 if (json == null) return PlusCommands.error("Missing argument: blocks");
                 if (args.getBoolean("background", false)) {
-                    Context app = context.getApplicationContext();
-                    new Thread(() -> LifeBusy.write(app, json)).start();
-                    return PlusCommands.ok();
+                    return queued(LifeJob.queue(context.getApplicationContext(), LifeJob.JOB_BUSY, json, true));
                 }
                 return LifeBusy.write(context, json);
             }
@@ -101,13 +100,21 @@ public final class FeatLife extends FeatureGroup {
                 return LifeChecks.games(context);
             case OPEN_LIMIT:
                 if (!args.containsKey("opens")) return PlusCommands.error("Missing argument: opens");
+                // Lifting a limit gives a paused app back, so it is a command of its own, behind
+                // the app lock
+                if (args.getInt("opens") < 1) {
+                    return PlusCommands.error("opens must be 1 or more; " + OPEN_LIMIT_REMOVE + " lifts the limit");
+                }
                 return Focus.setOpenLimit(context, args.getString("package"), args.getInt("opens"));
+            case OPEN_LIMIT_REMOVE:
+                return Focus.setOpenLimit(context, args.getString("package"), 0);
             case MORE_TIME:
                 return Focus.grantMore(context, args.getString("package"), args.getInt("minutes", 0),
                         args.getInt("opens", 0));
             case ASSISTED: {
                 Bundle r = PlusCommands.ok();
                 r.putBoolean("on", LifeChecks.assistedOn());
+                r.putStringArrayList("missing", LifeChecks.assistedMissing());
                 return r;
             }
             case ASSISTED_ON:
@@ -150,9 +157,11 @@ public final class FeatLife extends FeatureGroup {
                     if (!sendToWork(context, CONTACTS_WRITE, a)) {
                         return PlusCommands.error(context.getString(R.string.work_profile_unreachable));
                     }
+                    // When they were last sent; plus.contactsInfo tells when they were written
                     Plus.store().setLong(LifeContacts.PREF_LAST, System.currentTimeMillis());
                     Bundle r = PlusCommands.ok();
                     r.putInt("count", contacts.length());
+                    r.putBoolean("queued", true);
                     return r;
                 } catch (JSONException | RuntimeException e) {
                     return PlusCommands.error(e.toString());
@@ -173,6 +182,7 @@ public final class FeatLife extends FeatureGroup {
                     Plus.store().setLong(LifeBusy.PREF_LAST, System.currentTimeMillis());
                     Bundle r = PlusCommands.ok();
                     r.putInt("count", blocks.length());
+                    r.putBoolean("queued", true);
                     return r;
                 } catch (JSONException | RuntimeException e) {
                     return PlusCommands.error(e.toString());
@@ -182,7 +192,14 @@ public final class FeatLife extends FeatureGroup {
                 return LifePersonal.get(context);
             case M_P_LIMIT:
                 if (!args.containsKey("minutes")) return PlusCommands.error("Missing argument: minutes");
+                // Lifting a limit gives a paused app back, so it is a command of its own, behind
+                // the app lock
+                if (args.getInt("minutes") < 1) {
+                    return PlusCommands.error("minutes must be 1 or more; " + M_P_LIMIT_REMOVE + " lifts the limit");
+                }
                 return LifePersonal.setLimit(context, args.getString("package"), args.getInt("minutes"));
+            case M_P_LIMIT_REMOVE:
+                return LifePersonal.setLimit(context, args.getString("package"), 0);
             case M_P_BEDTIME:
                 if (!args.containsKey("from")) return PlusCommands.error("Missing argument: from");
                 return LifePersonal.setBedtime(context, args.getStringArray("packages"), args.getInt("from", -1),
@@ -195,8 +212,13 @@ public final class FeatLife extends FeatureGroup {
                 LifePersonal.check(context);
                 return LifePersonal.get(context);
             case M_HELPER: {
-                // A number may arrive as a number when an automation app sent it as text
+                // The automation API turns text made of digits only into a number, and a number
+                // has lost its leading 0 (07700 900123 would dial 7700900123). Rather no button
+                // than one that calls a wrong number.
                 Object number = args.get("number");
+                if (number instanceof Integer || number instanceof Long) {
+                    return PlusCommands.error(context.getString(R.string.life_helper_number_as_text));
+                }
                 return LifeHelper.pinCallShortcut(context, args.getString("name"),
                         number == null ? null : String.valueOf(number));
             }
@@ -234,17 +256,37 @@ public final class FeatLife extends FeatureGroup {
         }
     }
 
+    // A background copy was handed to LifeJob (error: what went wrong, or null)
+    private static Bundle queued(String error) {
+        if (error != null) return PlusCommands.error(error);
+        Bundle r = PlusCommands.ok();
+        r.putBoolean("queued", true);
+        return r;
+    }
+
     @Override
     public Set<String> dangerousCommands() {
-        // Removing the copies, granting SMS permissions, weakening the assisted space, removing
-        // the team kit's apps and their data
-        return new HashSet<>(Arrays.asList(CONTACTS_CLEAR, BUSY_CLEAR, SIM_ALLOW, ASSISTED_OFF, KIT_LEAVE));
+        return new HashSet<>(Arrays.asList(
+                // Delete or overwrite the copies (writing replaces or changes them at will)
+                CONTACTS_CLEAR, CONTACTS_WRITE, BUSY_CLEAR, BUSY_WRITE,
+                // Choosing which personal contacts are copied into the work profile (any app with
+                // the contacts permission there can read them)
+                M_CONTACTS_CHOICE,
+                // Opens a way for work files into the personal profile
+                QUICK_SHARE,
+                // Grant permissions; lift the "internet only while open" block and the limits
+                SIM_ALLOW, DRIVER_SETUP,
+                // Weaken the assisted space
+                ASSISTED_OFF,
+                // A kit names the apps "leave" removes with their data; leaving removes them
+                KIT_APPLY, KIT_LEAVE));
     }
 
     @Override
     public Set<String> wakingCommands() {
-        // Unfreeze or unpause apps
-        return new HashSet<>(Arrays.asList(DRIVER_SETUP, MORE_TIME, M_P_MORE, M_P_RELEASE));
+        // Unfreeze or unpause apps. Any change to bedtime can end it for some apps right away.
+        return new HashSet<>(Arrays.asList(DRIVER_SETUP, MORE_TIME, OPEN_LIMIT_REMOVE, M_P_MORE, M_P_RELEASE,
+                M_P_LIMIT_REMOVE, M_P_BEDTIME));
     }
 
     // ---- work profile watcher: opens per day ----
@@ -268,7 +310,9 @@ public final class FeatLife extends FeatureGroup {
 
     @Override
     public void onReschedule(Context context) {
-        if (!Utility.isProfileOwner(context)) LifePersonal.reschedule(context);
+        // Work profile: copies that were cut short start again. Personal side: limits and bedtime.
+        if (Utility.isProfileOwner(context)) LifeJob.resume(context);
+        else LifePersonal.reschedule(context);
     }
 
     @Override

@@ -536,7 +536,7 @@ public class LifePage extends PlusPage {
             item(team, getString(R.string.life_kit_active, kit.getString("name", "")), summary, R.drawable.ic_p_work,
                     () -> showKit(kit));
             item(team, R.string.life_kit_leave, R.string.life_kit_leave_desc, R.drawable.ic_p_delete, () ->
-                    confirm(getString(R.string.life_kit_leave), getString(R.string.life_kit_leave_confirm, kit.getString("name", "")),
+                    confirm(getString(R.string.life_kit_leave), leaveText(kit),
                             getString(R.string.life_kit_leave_continue), () ->
                                     confirm(getString(R.string.life_kit_leave), getString(R.string.life_kit_leave_sure),
                                             getString(R.string.life_kit_leave_yes), () -> {
@@ -555,13 +555,31 @@ public class LifePage extends PlusPage {
         text(team, getString(R.string.life_kit_desc));
     }
 
+    // "Leaving the job" names every app it removes, and the user's own apps it keeps
+    private String leaveText(Bundle kit) {
+        ArrayList<String> remove = kit.getStringArrayList("remove"), kept = kit.getStringArrayList("kept");
+        String text = getString(R.string.life_kit_leave_confirm, kit.getString("name", ""),
+                remove == null || remove.isEmpty() ? getString(R.string.life_kit_leave_none) : labelList(remove));
+        if (kept != null && !kept.isEmpty()) text += "\n\n" + getString(R.string.life_kit_leave_kept, labelList(kept));
+        return text;
+    }
+
+    private String labelList(List<String> pkgs) {
+        StringBuilder b = new StringBuilder();
+        for (String p : pkgs) b.append("\n· ").append(CloneHelper.label(requireContext(), p));
+        return b.toString();
+    }
+
     private void showKit(Bundle kit) {
         StringBuilder b = new StringBuilder();
         String[] apps = kit.getStringArray("apps");
         ArrayList<String> missing = kit.getStringArrayList("missing");
+        ArrayList<String> kept = kit.getStringArrayList("kept");
         if (apps != null) {
             for (String p : apps) {
-                b.append(missing != null && missing.contains(p) ? "✗ " : "✓ ").append(CloneHelper.label(requireContext(), p)).append('\n');
+                b.append(missing != null && missing.contains(p) ? "✗ " : "✓ ").append(CloneHelper.label(requireContext(), p));
+                if (kept != null && kept.contains(p)) b.append(" (").append(getString(R.string.life_kit_kept)).append(')');
+                b.append('\n');
             }
         }
         String[] policies = kit.getStringArray("policies");
@@ -854,6 +872,14 @@ public class LifePage extends PlusPage {
                                 work(FeatLife.ASSISTED_OFF, null);
                                 refresh();
                             })));
+            // A lock was switched off elsewhere since (the Security page): offer it again
+            ArrayList<String> missing = a.getStringArrayList("missing");
+            if (missing != null && !missing.isEmpty()) {
+                item(assisted, R.string.life_assisted_repair, R.string.life_assisted_repair_desc, R.drawable.ic_p_privacy, () -> {
+                    work(FeatLife.ASSISTED_ON, null);
+                    refresh();
+                });
+            }
         } else {
             item(assisted, R.string.life_assisted_setup, R.string.life_assisted_setup_desc, R.drawable.ic_p_privacy, () ->
                     confirm(getString(R.string.life_assisted_setup), getString(R.string.life_assisted_confirm),

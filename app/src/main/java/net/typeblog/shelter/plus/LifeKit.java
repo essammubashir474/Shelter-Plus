@@ -26,8 +26,9 @@ import java.util.regex.Pattern;
 
 // Small-team set-up kit (idea 64). A shop owner puts the business apps and a few restrictions in
 // one small file; each employee imports it into their own Shelter. There is no server and no
-// admin access: the owner never sees the phone. Leaving the job removes only the kit's apps (and
-// with them their data) and lifts only the restrictions the kit switched on.
+// admin access: the owner never sees the phone. Leaving the job removes only the apps that came
+// with the kit (and with them their data; apps that were there before are kept) and lifts only
+// the restrictions the kit switched on (unless the assisted space wants them, see LifeChecks).
 public final class LifeKit {
     private LifeKit() {
     }
@@ -35,6 +36,9 @@ public final class LifeKit {
     public static final String KIND = "shelter-team-kit";
     static final String PREF_KIT = "life_kit";                       // work side: the kit in use
     static final String PREF_KIT_POLICIES = "life_kit_policies";     // restrictions it switched on
+    // Apps of the kit that were in the work profile before the kit came: the user's own, so
+    // leaving the job never removes them
+    static final String PREF_KIT_KEEP = "life_kit_keep";
     static final String ACTION_REMOVED = "net.typeblog.shelter.plus.LIFE.KIT_REMOVED";
     private static final int ID_NOTIFY = 0x5e1b00;                   // + hash
 
@@ -111,7 +115,19 @@ public final class LifeKit {
         } catch (JSONException e) {
             return PlusCommands.error(e.getMessage());
         }
-        // A different kit replaces the old one; its restrictions stay until "leave"
+        // Apps of the new kit that are already here are the user's own (or came with the kit in use
+        // before, and stay as they were): "leave" only ever removes apps that came with a kit
+        JSONObject old = activeKit();
+        Set<String> oldApps = old == null ? new HashSet<>() : new HashSet<>(strings(old.optJSONArray("apps")));
+        Set<String> oldKeep = old == null ? new HashSet<>() : Plus.getSet(PREF_KIT_KEEP);
+        Set<String> keep = new HashSet<>();
+        for (String p : strings(kit.optJSONArray("apps"))) {
+            if (!installed(context, p)) continue;
+            if (oldApps.contains(p) && !oldKeep.contains(p)) continue;
+            keep.add(p);
+        }
+        // A different kit replaces the old one; its restrictions stay until "leave". A restriction
+        // that is on already (the user's, or the assisted space's) is not the kit's to lift.
         Set<String> switchedOn = Plus.getSet(PREF_KIT_POLICIES);
         ArrayList<String> failed = new ArrayList<>();
         for (String key : strings(kit.optJSONArray("policies"))) {
@@ -121,6 +137,7 @@ public final class LifeKit {
             else failed.add(key + ": " + error);
         }
         Plus.putSet(PREF_KIT_POLICIES, switchedOn);
+        Plus.putSet(PREF_KIT_KEEP, keep);
         Plus.store().setString(PREF_KIT, kit.toString());
         DebugLog.d("Team kit: " + kit.optString("name") + " applied");
         Bundle r = info(context);
@@ -128,35 +145,57 @@ public final class LifeKit {
         return r;
     }
 
+    // The kit in use, or null
+    private static JSONObject activeKit() {
+        String raw = Plus.store().getString(PREF_KIT, "");
+        if (raw.isEmpty()) return null;
+        try {
+            return new JSONObject(raw);
+        } catch (JSONException e) {
+            return null;
+        }
+    }
+
+    // The restrictions the kit in use asks for (whoever switched them on)
+    static Set<String> wantedPolicies() {
+        JSONObject kit = activeKit();
+        return kit == null ? new HashSet<>() : new HashSet<>(strings(kit.optJSONArray("policies")));
+    }
+
     static Bundle info(Context context) {
         Bundle r = PlusCommands.ok();
-        String raw = Plus.store().getString(PREF_KIT, "");
-        if (raw.isEmpty()) {
+        JSONObject kit = activeKit();
+        if (kit == null) {
             r.putBoolean("active", false);
             return r;
         }
-        try {
-            JSONObject kit = new JSONObject(raw);
-            List<String> apps = strings(kit.optJSONArray("apps"));
-            ArrayList<String> missing = new ArrayList<>();
-            for (String p : apps) if (!installed(context, p)) missing.add(p);
-            r.putBoolean("active", true);
-            r.putString("name", kit.optString("name"));
-            r.putStringArray("apps", apps.toArray(new String[0]));
-            r.putStringArrayList("missing", missing);
-            r.putStringArray("policies", strings(kit.optJSONArray("policies")).toArray(new String[0]));
-        } catch (JSONException e) {
-            r.putBoolean("active", false);
+        List<String> apps = strings(kit.optJSONArray("apps"));
+        Set<String> keep = Plus.getSet(PREF_KIT_KEEP);
+        ArrayList<String> missing = new ArrayList<>(), remove = new ArrayList<>(), kept = new ArrayList<>();
+        for (String p : apps) {
+            if (!installed(context, p)) missing.add(p);
+            else if (keep.contains(p)) kept.add(p);
+            else remove.add(p);
         }
+        r.putBoolean("active", true);
+        r.putString("name", kit.optString("name"));
+        r.putStringArray("apps", apps.toArray(new String[0]));
+        r.putStringArrayList("missing", missing);
+        // What "leave" would remove, and the user's own apps it keeps
+        r.putStringArrayList("remove", remove);
+        r.putStringArrayList("kept", kept);
+        r.putStringArray("policies", strings(kit.optJSONArray("policies")).toArray(new String[0]));
         return r;
     }
 
-    // Leaving the job: the kit's apps are removed from the work profile (their data goes with
-    // them) and the restrictions the kit switched on are lifted. Nothing else is touched.
+    // Leaving the job: the apps that came with the kit are removed from the work profile (their
+    // data goes with them) and the restrictions the kit switched on are lifted. Nothing else is
+    // touched: apps that were there before the kit stay, and so do restrictions the assisted
+    // space still wants.
     static Bundle leave(Context context) {
         Bundle state = info(context);
         if (!state.getBoolean("active")) return PlusCommands.error("No team kit in use");
-        String[] apps = state.getStringArray("apps");
+        ArrayList<String> apps = state.getStringArrayList("remove");
         int asked = 0;
         if (apps != null) {
             for (String pkg : apps) {
@@ -171,15 +210,20 @@ public final class LifeKit {
                 }
             }
         }
-        for (String key : Plus.getSet(PREF_KIT_POLICIES)) {
+        Set<String> owned = Plus.getSet(PREF_KIT_POLICIES);
+        Set<String> stay = LifeChecks.takeOver(owned);
+        for (String key : owned) {
+            if (stay.contains(key)) continue;
             String error = ProfilePolicies.set(context, key, false);
             if (error != null) DebugLog.d("Team kit: could not lift " + key + ": " + error);
         }
         Plus.putSet(PREF_KIT_POLICIES, new HashSet<>());
+        Plus.putSet(PREF_KIT_KEEP, new HashSet<>());
         Plus.store().remove(PREF_KIT);
         DebugLog.d("Team kit: left, " + asked + " app(s) being removed");
         Bundle r = PlusCommands.ok();
         r.putInt("count", asked);
+        r.putStringArrayList("kept", state.getStringArrayList("kept"));
         return r;
     }
 

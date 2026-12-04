@@ -155,7 +155,8 @@ public final class LifeBusy {
     }
 
     // Replace the busy times in our calendar with the given ones
-    static Bundle write(Context context, String json) {
+    // One at a time: the page and a background copy (LifeJob) may both write
+    static synchronized Bundle write(Context context, String json) {
         if (json == null) return PlusCommands.error("Missing argument: blocks");
         JSONArray blocks;
         try {
@@ -209,7 +210,7 @@ public final class LifeBusy {
     }
 
     // Remove our calendar, and with it every busy block
-    static Bundle clear(Context context) {
+    static synchronized Bundle clear(Context context) {
         long id = calendarId();
         if (id >= 0) {
             if (!allowSelf(context)) return PlusCommands.error(context.getString(R.string.life_busy_no_permission));
@@ -243,6 +244,10 @@ public final class LifeBusy {
         r.putBoolean("on", id >= 0);
         r.putInt("count", count);
         r.putLong("last", Plus.store().getLong(PREF_WORK_LAST, 0));
+        // A copy started by an automation app that is still waiting or running, and how the
+        // last one went
+        r.putBoolean("pending", LifeJob.pending(context, LifeJob.JOB_BUSY));
+        r.putString("lastError", LifeJob.lastError(LifeJob.JOB_BUSY));
         return r;
     }
 }

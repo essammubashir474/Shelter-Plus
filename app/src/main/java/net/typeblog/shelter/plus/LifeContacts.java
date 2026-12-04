@@ -281,7 +281,8 @@ public final class LifeContacts {
     }
 
     // Write the given contacts into the profile. replace: remove our copies of anyone not in the list.
-    static Bundle write(Context context, String json, boolean replace) {
+    // One at a time: the page and a background copy (LifeJob) may both write
+    static synchronized Bundle write(Context context, String json, boolean replace) {
         if (json == null) return PlusCommands.error("Missing argument: contacts");
         JSONArray list;
         try {
@@ -337,20 +338,33 @@ public final class LifeContacts {
             ops.clear();
 
             if (replace) {
+                // A copy is forgotten only once it is really gone, so a copy whose removal failed
+                // or was cut short is still ours to remove next time
+                List<String> going = new ArrayList<>();
                 for (String key : new ArrayList<>(map.keySet())) {
                     if (seen.contains(key)) continue;
-                    Long raw = map.remove(key);
+                    Long raw = map.get(key);
                     if (raw != null && alive.contains(raw)) {
                         ops.add(ContentProviderOperation.newDelete(
                                 ContentUris.withAppendedId(ContactsContract.RawContacts.CONTENT_URI, raw)).build());
+                        going.add(key);
                         removed++;
+                    } else {
+                        // Deleted by the user already
+                        map.remove(key);
                     }
                     if (ops.size() >= BATCH) {
                         resolver.applyBatch(ContactsContract.AUTHORITY, ops);
+                        for (String k : going) map.remove(k);
                         ops.clear();
+                        going.clear();
+                        saveMap(map);
                     }
                 }
-                if (!ops.isEmpty()) resolver.applyBatch(ContactsContract.AUTHORITY, ops);
+                if (!ops.isEmpty()) {
+                    resolver.applyBatch(ContactsContract.AUTHORITY, ops);
+                    for (String k : going) map.remove(k);
+                }
             }
         } catch (Exception e) {
             saveMap(map);
@@ -401,6 +415,9 @@ public final class LifeContacts {
                 map.put(e.getValue(), ContentUris.parseId(results[index].uri));
             }
         }
+        // Kept after every batch: if Shelter is stopped half-way, the copies made so far are
+        // still known as ours (no doubles next time, and "Remove copies" finds them)
+        saveMap(map);
     }
 
     // The rows of one contact: its name, numbers, e-mail addresses and company. Either for a raw
@@ -455,7 +472,7 @@ public final class LifeContacts {
     }
 
     // Remove every copy Shelter made (the personal originals are not touched)
-    static Bundle clear(Context context) {
+    static synchronized Bundle clear(Context context) {
         Map<String, Long> map = readMap();
         int removed = 0;
         if (!map.isEmpty()) {
@@ -499,6 +516,10 @@ public final class LifeContacts {
         }
         r.putInt("count", count);
         r.putLong("last", Plus.store().getLong(PREF_WORK_LAST, 0));
+        // A copy started by an automation app that is still waiting or running, and how the
+        // last one went
+        r.putBoolean("pending", LifeJob.pending(context, LifeJob.JOB_CONTACTS));
+        r.putString("lastError", LifeJob.lastError(LifeJob.JOB_CONTACTS));
         return r;
     }
 }

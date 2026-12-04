@@ -42,18 +42,22 @@ Reads, or replaces, which personal contacts are copied.
 | `keys` | list of text | no | Lookup keys of the people to copy (replaces the list) |
 | `groups` | list of text | no | Ids of contact labels (groups) whose members are copied (replaces the list) |
 
-Returns: `keys` (list), `groups` (list), `last` (ms, last copy), `canRead` (Shelter may read contacts).
-Access: main side, normal.
+Returns: `keys` (list), `groups` (list), `last` (ms, when they were last sent), `canRead` (Shelter
+may read contacts). Access: main side, delete or expose data (choosing more people hands them to
+every work app that may read contacts; reading the choice is behind the same switch).
 
     am start ... --es command main.contactsChoice
 
 ### main.contactsSync
 
-Reads the chosen contacts in the personal profile and writes them into the work profile (in the
-background; the answer does not wait for the writing). Run it once a day to keep the copies up to
-date. Needs the contacts permission, given once on the Second phone life page.
+Reads the chosen contacts in the personal profile and hands them to the work profile, where a
+background job writes them (the answer does not wait for the writing). Run it once a day to keep
+the copies up to date. Needs the contacts permission, given once on the Second phone life page.
+It only ever copies the people and labels chosen on the page (or with `main.contactsChoice`).
 
-No arguments. Returns: `count` (contacts sent). Access: main side, normal.
+No arguments. Returns: `count` (contacts sent), `queued` (true). `ok` means the copy was handed
+over; `plus.contactsInfo` tells when it was written (`last`), whether it is still running
+(`pending`) and what went wrong if it failed (`lastError`). Access: main side, normal.
 
     am start ... --es command main.contactsSync
 
@@ -66,15 +70,18 @@ own page.
 |---|---|---|---|
 | `contacts` | text (JSON array) | yes | `[{"key":"k1","name":"Ana","phones":[["+15550100",2,""]],"emails":[["a@example.com",1,""]],"org":"Shop"}]`; phone and e-mail types are Android's (2 = mobile) |
 | `replace` | boolean | no (true) | Remove the copies of anyone not in the list |
-| `background` | boolean | no (false) | Answer at once and write afterwards |
+| `background` | boolean | no (false) | Answer at once; a background job writes afterwards |
 
-Returns: `added`, `updated`, `removed`, `count`. Access: normal.
+Returns: `added`, `updated`, `removed`, `count`; with `background`, only `queued` (true).
+Access: delete or expose data (it can delete every copy or change what a copy says).
 
     am start ... --es command plus.contactsWrite --es contacts '[{"key":"test1","name":"Test Person","phones":[["+15550100",2,""]]}]' --ez replace false
 
 ### plus.contactsInfo
 
-No arguments. Returns: `count` (copies in the work profile), `last` (ms). Access: normal.
+No arguments. Returns: `count` (copies in the work profile), `last` (ms, last time a copy was
+written), `pending` (a background copy is waiting or running), `lastError` (empty if the last
+background copy went fine). Access: normal.
 
     am start ... --es command plus.contactsInfo
 
@@ -100,7 +107,8 @@ cross. The calendar stays on the phone.
 | `days` | number | no (page setting, 14) | How many days ahead, 1 to 60 |
 | `allDay` | boolean | no (page setting, false) | Include all-day events |
 
-Returns: `count` (busy blocks sent; the writing happens in the background). Access: main side, normal.
+Returns: `count` (busy blocks sent), `queued` (true; a background job writes them, and
+`plus.busyInfo` tells how it went). Access: main side, normal.
 
     am start ... --es command main.busySync --ei days 14
 
@@ -109,15 +117,18 @@ Returns: `count` (busy blocks sent; the writing happens in the background). Acce
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `blocks` | text (JSON array) | yes | `[[startMs, endMs], ...]`, at most 1000; replaces every block written before |
-| `background` | boolean | no (false) | Answer at once and write afterwards |
+| `background` | boolean | no (false) | Answer at once; a background job writes afterwards |
 
-Returns: `count`. Access: normal.
+Returns: `count`; with `background`, only `queued` (true). Access: delete or expose data (it
+replaces every busy block, an empty list removes them all).
 
     am start ... --es command plus.busyWrite --es blocks '[[1767254400000,1767258000000]]'
 
 ### plus.busyInfo
 
-No arguments. Returns: `on` (the calendar exists), `count` (busy blocks), `last` (ms). Access: normal.
+No arguments. Returns: `on` (the calendar exists), `count` (busy blocks), `last` (ms), `pending`
+(a background copy is waiting or running), `lastError` (empty if the last background copy went
+fine). Access: normal.
 
     am start ... --es command plus.busyInfo
 
@@ -134,13 +145,17 @@ Removes Shelter's busy calendar from the work profile. No arguments. Access: del
 ### plus.quickShare
 
 Shows or hides "Quick Share (via personal)" in the share menu of work apps. Without `on` it only
-reports.
+reports. The share entry always asks before it copies anything, and it only passes on files the
+sharing app handed over itself (never file paths, Shelter's own files, or contacts and calendars
+that only Shelter's own permissions open).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `on` | boolean | no | Show (true) or hide (false) the share entry |
 
-Returns: `on`, `target` (the Quick Share package found on this phone, empty if none). Access: normal.
+Returns: `on`, `target` (the Quick Share package found on this phone, empty if none). Access:
+delete or expose data (it opens a way for work files into the personal profile; the whole command
+is behind this switch, also for reading and hiding).
 
     am start ... --es command plus.quickShare --ez on true
 
@@ -198,7 +213,9 @@ notifications. Location "all the time" and the battery exemption stay the user's
 |---|---|---|---|
 | `package` | text | yes | A work app |
 
-Returns: the same keys as `plus.driverCheck`, after the changes. Access: app lock.
+Returns: the same keys as `plus.driverCheck`, after the changes. Access: delete or expose data
+(it lifts the "internet only while open" block and the limits, and grants a permission), and app
+lock.
 
     am start ... --es command plus.driverSetup --es package com.ubercab.driver
 
@@ -230,25 +247,30 @@ A kit is a small JSON text:
 |---|---|---|---|
 | `kit` | text (JSON object) | yes | The kit |
 
-Switches the kit's restrictions on and remembers the kit. Installing the apps is left to the user
-(Shelter's page copies them from the personal profile or opens their store page).
-Returns: the keys of `plus.kitInfo`, and `warning` if a restriction could not be set. Access: normal.
+Switches the kit's restrictions on and remembers the kit (it replaces a kit in use). Installing
+the apps is left to the user (Shelter's page copies them from the personal profile or opens their
+store page). Apps of the kit that are in the work profile already are the user's own: leaving the
+job keeps them.
+Returns: the keys of `plus.kitInfo`, and `warning` if a restriction could not be set. Access:
+delete or expose data (the kit names the apps that `plus.kitLeave` removes with their data).
 
     am start ... --es command plus.kitApply --es kit '{"kind":"shelter-team-kit","version":1,"name":"Shop","apps":["com.whatsapp.w4b"],"policies":["block_screenshots"]}'
 
 ### plus.kitInfo
 
 No arguments. Returns: `active`, `name`, `apps` (list), `missing` (not installed in the work
-profile yet), `policies` (list). Access: normal.
+profile yet), `remove` (what leaving would remove), `kept` (installed before the kit, kept when
+leaving), `policies` (list). Access: normal.
 
     am start ... --es command plus.kitInfo
 
 ### plus.kitLeave
 
-Leaving the job: removes every app of the kit from the work profile (their data goes with them;
-if Android wants a confirmation, the app is emptied and frozen and a notification asks), and lifts
-only the restrictions the kit switched on. No arguments. Returns: `count` (apps being removed).
-Access: delete or expose data.
+Leaving the job: removes the apps that came with the kit from the work profile (their data goes
+with them; if Android wants a confirmation, the app is emptied and frozen and a notification
+asks), and lifts only the restrictions the kit switched on (not those the assisted space also
+wants). No arguments. Returns: `count` (apps being removed), `kept` (apps of the kit that were
+there before it and stay). Access: delete or expose data.
 
     am start ... --es command plus.kitLeave
 
@@ -264,11 +286,23 @@ The result of `plus.focus` also carries `openLimits` (package -> opens a day), `
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | yes | A work app |
-| `opens` | number | yes | Opens allowed a day; 0 removes the limit |
+| `opens` | number | yes | Opens allowed a day, 1 or more (`plus.openLimitRemove` lifts the limit) |
 
 Returns: `ok`. Access: normal.
 
     am start ... --es command plus.openLimit --es package com.instagram.android --ei opens 5
+
+### plus.openLimitRemove
+
+Lifts the opens-per-day limit of a work app; if the limit had paused it, it is back right away.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | A work app |
+
+Returns: `ok`. Access: app lock.
+
+    am start ... --es command plus.openLimitRemove --es package com.instagram.android
 
 ### plus.moreTime
 
@@ -294,8 +328,10 @@ counted from the personal profile's usage access.
 ### main.personalLimits
 
 No arguments. Returns: `limits` (package -> minutes), `limitedToday` (list), `bedtimeApps` (list),
-`bedtimeFrom`, `bedtimeTo` (minute of the day, -1 = off), `bedtimeNow`, `usageAccess`, `shizuku`,
-`shizukuAllowed`, `usageToday` (package -> ms). Access: main side, normal.
+`bedtimeFrom`, `bedtimeTo` (minute of the day, -1 = off), `bedtimeNow`, `givingBack` (apps Shelter
+means to unpause but could not yet, for example while Shizuku was not running; it tries again every
+15 minutes), `usageAccess`, `shizuku`, `shizukuAllowed`, `usageToday` (package -> ms). Access: main
+side, normal.
 
     am start ... --es command main.personalLimits
 
@@ -304,11 +340,23 @@ No arguments. Returns: `limits` (package -> minutes), `limitedToday` (list), `be
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | yes | A personal app (Shelter, Shizuku, Settings, the phone, messages and home screen apps are refused) |
-| `minutes` | number | yes | Minutes a day; 0 removes the limit |
+| `minutes` | number | yes | Minutes a day, 1 or more (`main.personalLimitRemove` lifts the limit) |
 
 Returns: `ok`. Access: main side, normal.
 
     am start ... --es command main.personalLimit --es package com.google.android.youtube --ei minutes 60
+
+### main.personalLimitRemove
+
+Lifts the daily limit of a personal app; if the limit had paused it, it is back right away.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | A personal app |
+
+Returns: `ok`. Access: main side, app lock.
+
+    am start ... --es command main.personalLimitRemove --es package com.google.android.youtube
 
 ### main.personalBedtime
 
@@ -318,7 +366,8 @@ Returns: `ok`. Access: main side, normal.
 | `from` | number | yes | Minute of the day bedtime starts; -1 turns bedtime off |
 | `to` | number | yes unless `from` is -1 | Minute of the day it ends |
 
-Returns: `ok`. Access: main side, normal.
+Returns: `ok`. Access: main side, app lock (turning bedtime off, or changing its apps or times
+while it holds apps, gives them back right away).
 
     am start ... --es command main.personalBedtime --es packages com.google.android.youtube,com.instagram.android --ei from 1320 --ei to 420
 
@@ -351,22 +400,30 @@ of `main.personalLimits`. Access: main side, normal.
 
 ## Assisted space for older relatives
 
+The assisted space blocks apps from unknown sources and screenshots or screen sharing of work apps.
+Installing and updating from the Play Store stays allowed, because Android's "no installing" also
+stops every update, and banking apps that cannot update stop working.
+
 ### plus.assisted
 
-No arguments. Returns: `on` (no installs, no unknown sources, no screenshots or screen sharing of
-work apps). Access: normal.
+No arguments. Returns: `on` (the assisted space is set up), `missing` (its restrictions that are
+off right now, for example switched off on the Security page; `plus.assistedOn` switches them on
+again). Access: normal.
 
     am start ... --es command plus.assisted
 
 ### plus.assistedOn
 
-Switches the three restrictions on in the work profile. No arguments. Returns: `on`. Access: normal.
+Switches the two restrictions on in the work profile. No arguments. Returns: `on`, `missing`.
+Access: normal.
 
     am start ... --es command plus.assistedOn
 
 ### plus.assistedOff
 
-Switches them off again. No arguments. Returns: `on`. Access: delete or expose data.
+Lifts the restrictions the assisted space switched on itself. A restriction that was on before
+(the user's) stays on, and so does one the team kit asks for (it is lifted when the job is left).
+No arguments. Returns: `on`, `missing`. Access: delete or expose data.
 
     am start ... --es command plus.assistedOff
 
@@ -378,7 +435,11 @@ in (the person still presses call).
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `name` | text | no ("my helper") | Who is called |
-| `number` | text | yes | The phone number |
+| `number` | text | yes | The phone number, with its country code (`+44...`) or with spaces |
+
+The automation API turns text made only of digits into a number, which loses a leading 0
+(`07700900123` would become `7700900123`). Such a number is refused rather than put on a button
+that calls the wrong person: send it as `+447700900123` or `07700 900123`.
 
 Returns: `ok`. Access: main side, normal.
 

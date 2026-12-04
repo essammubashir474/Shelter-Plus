@@ -42,10 +42,14 @@ public final class LifePersonal {
     static final String PREF_BED_TO = "life_p_bed_to";
     static final String PREF_BED_PAUSED = "life_p_bed_paused";      // the apps paused by bedtime now
     static final String PREF_BED_SKIP_UNTIL = "life_p_bed_skip";    // bedtime skipped until then
+    // Apps Shelter paused and must give back: written down before they are unpaused, crossed off
+    // once Android really did it, so that none can stay paused with nothing left to free it
+    static final String PREF_GIVE_BACK = "life_p_give_back";
 
     static final String ACTION_CHECK = "net.typeblog.shelter.plus.LIFE.P_CHECK";
     static final String ACTION_MIDNIGHT = "net.typeblog.shelter.plus.LIFE.P_MIDNIGHT";
     static final String ACTION_BED = "net.typeblog.shelter.plus.LIFE.P_BED";
+    static final String ACTION_GIVE_BACK = "net.typeblog.shelter.plus.LIFE.P_GIVE_BACK";
 
     private static final int ID_NOTIFY = 0x5e1a00;                  // + hash
     // When Shizuku is not running: look again after this long (it may be started again later)
@@ -134,6 +138,62 @@ public final class LifePersonal {
         }
     }
 
+    // ---- giving apps back ----
+
+    // Apps a limit or bedtime holds right now
+    private static Set<String> held() {
+        Set<String> held = Plus.getSet(PREF_LIMITED);
+        if (Plus.store().getBoolean(PREF_BED_PAUSED, false)) held.addAll(Plus.getSet(PREF_BED_APPS));
+        return held;
+    }
+
+    // Unpause apps Shelter paused. They are written down first, and an alarm is set before Shizuku
+    // is asked: if Shizuku is not running, or Shelter is stopped on the way, the alarm tries again.
+    static void giveBack(Context context, Collection<String> pkgs) {
+        if (pkgs.isEmpty()) return;
+        final Set<String> these = new HashSet<>(pkgs);
+        Set<String> owed = Plus.getSet(PREF_GIVE_BACK);
+        owed.addAll(these);
+        Plus.putSet(PREF_GIVE_BACK, owed);
+        final android.app.PendingIntent retry = Plus.alarmIntent(context, ACTION_GIVE_BACK, null, 0);
+        Plus.setAlarm(context, System.currentTimeMillis() + RETRY, retry);
+        suspend(context, these, false, ok -> {
+            if (!ok) return; // the alarm tries again
+            Set<String> left = Plus.getSet(PREF_GIVE_BACK);
+            left.removeAll(these);
+            Plus.putSet(PREF_GIVE_BACK, left);
+            if (left.isEmpty()) Plus.cancelAlarm(context, retry);
+        });
+    }
+
+    // The alarm: try again with what is still owed. Apps a limit or bedtime holds again by now stay
+    // paused (they are that one's to give back), and apps that are gone are crossed off.
+    private static void giveBackOwed(Context context) {
+        Set<String> owed = Plus.getSet(PREF_GIVE_BACK);
+        if (owed.isEmpty()) return;
+        owed.removeAll(held());
+        android.content.pm.PackageManager pm = context.getPackageManager();
+        for (String pkg : new ArrayList<>(owed)) {
+            try {
+                pm.getApplicationInfo(pkg, 0);
+            } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+                owed.remove(pkg);
+            }
+        }
+        Plus.putSet(PREF_GIVE_BACK, owed);
+        if (owed.isEmpty()) {
+            Plus.cancelAlarm(context, Plus.alarmIntent(context, ACTION_GIVE_BACK, null, 0));
+            return;
+        }
+        giveBack(context, owed);
+    }
+
+    // Apps about to be paused (again) are not owed any more
+    private static void notOwed(Collection<String> pkgs) {
+        Set<String> owed = Plus.getSet(PREF_GIVE_BACK);
+        if (owed.removeAll(pkgs)) Plus.putSet(PREF_GIVE_BACK, owed);
+    }
+
     // ---- limits ----
 
     private static Bundle needsShizuku(Context context) {
@@ -197,21 +257,15 @@ public final class LifePersonal {
         Plus.putSet(PREF_LIMITED, limited);
         boolean bed = Plus.store().getBoolean(PREF_BED_PAUSED, false) && Plus.getSet(PREF_BED_APPS).contains(pkg);
         if (bed) return;
-        suspend(context, java.util.Collections.singletonList(pkg), false, ok -> {
-            if (ok) return;
-            // Still paused: keep saying so, so it can be given back later
-            Set<String> again = Plus.getSet(PREF_LIMITED);
-            again.add(pkg);
-            Plus.putSet(PREF_LIMITED, again);
-        });
+        giveBack(context, java.util.Collections.singletonList(pkg));
     }
 
     // Every personal app Shelter paused comes back now (limits and bedtime start again tomorrow)
     static Bundle releaseAll(Context context) {
         Bundle refused = needsShizuku(context);
         if (refused != null) return refused;
-        Set<String> all = Plus.getSet(PREF_LIMITED);
-        if (Plus.store().getBoolean(PREF_BED_PAUSED, false)) all.addAll(Plus.getSet(PREF_BED_APPS));
+        Set<String> all = held();
+        all.addAll(Plus.getSet(PREF_GIVE_BACK));
         // Today's limits count as used up: give them a full extra day's worth
         JSONObject o = new JSONObject();
         try {
@@ -227,7 +281,7 @@ public final class LifePersonal {
             Plus.store().setLong(PREF_BED_SKIP_UNTIL, Plus.nextTimeOfDay(Plus.store().getInt(PREF_BED_TO, 0)));
         }
         Plus.store().setBoolean(PREF_BED_PAUSED, false);
-        suspend(context, all, false, null);
+        giveBack(context, all);
         Bundle r = PlusCommands.ok();
         r.putInt("count", all.size());
         return r;
@@ -263,19 +317,9 @@ public final class LifePersonal {
         Set<String> back = new HashSet<>(limited);
         // Bedtime holds its own apps; they come back when it ends
         if (Plus.store().getBoolean(PREF_BED_PAUSED, false)) back.removeAll(Plus.getSet(PREF_BED_APPS));
-        suspend(context, back, false, ok -> {
-            if (!ok) {
-                // Shizuku is not running: try again in a while
-                Plus.setAlarm(context, System.currentTimeMillis() + RETRY,
-                        Plus.alarmIntent(context, ACTION_MIDNIGHT, null, 0));
-                return;
-            }
-            Set<String> now = Plus.getSet(PREF_LIMITED);
-            now.removeAll(limited);
-            Plus.putSet(PREF_LIMITED, now);
-            DebugLog.d("Personal limits: a new day, " + back.size() + " app(s) back");
-            check(context);
-        });
+        Plus.putSet(PREF_LIMITED, new HashSet<>());
+        DebugLog.d("Personal limits: a new day, " + back.size() + " app(s) back");
+        giveBack(context, back);
         return true;
     }
 
@@ -304,13 +348,17 @@ public final class LifePersonal {
             if (u >= allowed) reached.add(pkg);
             else soonest = Math.min(soonest, allowed - u);
         }
+        // The next look: at the earliest moment one of them could reach its limit, at least a
+        // minute away
+        long nextAt = soonest == Long.MAX_VALUE ? Long.MAX_VALUE
+                : System.currentTimeMillis() + Math.max(60_000L, Math.min(soonest, 60 * 60_000L));
         if (!reached.isEmpty()) {
+            // Set before Shizuku is asked: if pausing does not happen (Shizuku not running, or
+            // Shelter stopped on the way), that look tries again
+            nextAt = Math.min(nextAt, System.currentTimeMillis() + RETRY);
+            notOwed(reached);
             suspend(context, reached, true, ok -> {
-                if (!ok) {
-                    // Shizuku is not running: try again in a while
-                    Plus.setAlarm(context, System.currentTimeMillis() + RETRY, next);
-                    return;
-                }
+                if (!ok) return;
                 Set<String> now = Plus.getSet(PREF_LIMITED);
                 now.addAll(reached);
                 Plus.putSet(PREF_LIMITED, now);
@@ -328,11 +376,7 @@ public final class LifePersonal {
                 DebugLog.d("Personal limits: paused " + reached);
             });
         }
-        if (soonest != Long.MAX_VALUE) {
-            // At the earliest moment one of them could reach its limit; at least a minute away
-            long in = Math.max(60_000L, Math.min(soonest, 60 * 60_000L));
-            Plus.setAlarm(context, System.currentTimeMillis() + in, next);
-        }
+        if (nextAt != Long.MAX_VALUE) Plus.setAlarm(context, nextAt, next);
     }
 
     private static void scheduleMidnight(Context context) {
@@ -367,8 +411,8 @@ public final class LifePersonal {
             Set<String> back = new HashSet<>(old);
             if (inBedtime()) back.removeAll(Plus.getSet(PREF_BED_APPS));
             back.removeAll(Plus.getSet(PREF_LIMITED));
-            suspend(context, back, false, null);
             Plus.store().setBoolean(PREF_BED_PAUSED, false);
+            giveBack(context, back);
         }
         // Pauses the (new) list again if it is bedtime now
         applyBedtime(context);
@@ -392,32 +436,28 @@ public final class LifePersonal {
         Set<String> apps = Plus.getSet(PREF_BED_APPS);
         boolean want = inBedtime() && !apps.isEmpty();
         boolean paused = Plus.store().getBoolean(PREF_BED_PAUSED, false);
+        long next = Long.MAX_VALUE;
+        if (from >= 0 && to >= 0 && from != to && !apps.isEmpty()) {
+            next = Math.min(Plus.nextTimeOfDay(from), Plus.nextTimeOfDay(to)) + 1000;
+        }
         if (want && !paused) {
+            // The alarm is set before Shizuku is asked: if pausing does not happen (Shizuku not
+            // running, or Shelter stopped on the way), it tries again in a while
+            next = Math.min(next, System.currentTimeMillis() + RETRY);
+            notOwed(apps);
             suspend(context, apps, true, ok -> {
-                if (ok) {
-                    Plus.store().setBoolean(PREF_BED_PAUSED, true);
-                    DebugLog.d("Personal bedtime: " + apps.size() + " app(s) paused");
-                } else {
-                    // Shizuku is not running: try again in a while
-                    Plus.setAlarm(context, System.currentTimeMillis() + RETRY, pi);
-                }
+                if (!ok) return;
+                Plus.store().setBoolean(PREF_BED_PAUSED, true);
+                DebugLog.d("Personal bedtime: " + apps.size() + " app(s) paused");
             });
         } else if (!want && paused) {
             Set<String> back = new HashSet<>(apps);
             back.removeAll(Plus.getSet(PREF_LIMITED));
-            suspend(context, back, false, ok -> {
-                if (ok) {
-                    Plus.store().setBoolean(PREF_BED_PAUSED, false);
-                    DebugLog.d("Personal bedtime over: " + back.size() + " app(s) back");
-                } else {
-                    Plus.setAlarm(context, System.currentTimeMillis() + RETRY, pi);
-                }
-            });
+            Plus.store().setBoolean(PREF_BED_PAUSED, false);
+            DebugLog.d("Personal bedtime over: " + back.size() + " app(s) back");
+            giveBack(context, back);
         }
-        if (from >= 0 && to >= 0 && from != to && !apps.isEmpty()) {
-            long next = Math.min(Plus.nextTimeOfDay(from), Plus.nextTimeOfDay(to));
-            Plus.setAlarm(context, next + 1000, pi);
-        }
+        if (next != Long.MAX_VALUE) Plus.setAlarm(context, next, pi);
     }
 
     // ---- state ----
@@ -432,6 +472,8 @@ public final class LifePersonal {
         r.putInt("bedtimeFrom", Plus.store().getInt(PREF_BED_FROM, -1));
         r.putInt("bedtimeTo", Plus.store().getInt(PREF_BED_TO, -1));
         r.putBoolean("bedtimeNow", Plus.store().getBoolean(PREF_BED_PAUSED, false));
+        // Still paused although Shelter means to give them back (Shizuku was not running)
+        r.putStringArray("givingBack", Plus.toArray(Plus.getSet(PREF_GIVE_BACK)));
         r.putBoolean("usageAccess", Utility.checkUsageStatsPermission(context));
         r.putBoolean("shizuku", ShizukuHelper.isAvailable());
         r.putBoolean("shizukuAllowed", shizukuReady());
@@ -453,10 +495,14 @@ public final class LifePersonal {
         if (Plus.store().getInt(PREF_BED_FROM, -1) >= 0 || Plus.store().getBoolean(PREF_BED_PAUSED, false)) {
             applyBedtime(context);
         }
+        giveBackOwed(context);
     }
 
     static boolean onAlarm(Context context, String action) {
         switch (action) {
+            case ACTION_GIVE_BACK:
+                giveBackOwed(context);
+                return true;
             case ACTION_CHECK:
                 check(context);
                 return true;

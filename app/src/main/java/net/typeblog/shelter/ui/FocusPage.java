@@ -182,8 +182,13 @@ public class FocusPage extends PlusPage {
             labels[i] = values[i] == 0 ? getString(R.string.focus_limit_remove) : minutes(values[i]);
         }
         chooseOne(getString(R.string.focus_limit_for, labelOf(apps, pkg)), labels, -1, which -> {
-            work(PlusCommands.F_LIMIT, args("package", pkg, "minutes", values[which]));
-            refresh();
+            Runnable set = () -> {
+                work(PlusCommands.F_LIMIT, args("package", pkg, "minutes", values[which]));
+                refresh();
+            };
+            // Lifting a limit gives a paused app back: the same check as giving more time
+            if (values[which] == 0) withLock(labels[which], set);
+            else set.run();
         });
     }
 
@@ -238,7 +243,16 @@ public class FocusPage extends PlusPage {
                 giveMore(pkg, label, 0, more[which], labels[which]);
                 return;
             }
-            work(FeatLife.OPEN_LIMIT, args("package", pkg, "opens", values[which - more.length]));
+            int opens = values[which - more.length];
+            if (opens == 0) {
+                // Lifting the limit gives a paused app back: the same check as giving more opens
+                withLock(labels[which], () -> {
+                    work(FeatLife.OPEN_LIMIT_REMOVE, args("package", pkg));
+                    refresh();
+                });
+                return;
+            }
+            work(FeatLife.OPEN_LIMIT, args("package", pkg, "opens", opens));
             refresh();
         });
     }
@@ -292,9 +306,11 @@ public class FocusPage extends PlusPage {
         String bedSummary = from < 0 || bedApps.length == 0 ? getString(R.string.life_p_bed_off)
                 : getResources().getQuantityString(R.plurals.life_p_bed_on, bedApps.length, timeOfDay(from),
                 timeOfDay(to), bedApps.length);
+        boolean holding = p.getBoolean("bedtimeNow");
         item(personal, getString(R.string.life_p_bed), bedSummary, R.drawable.ic_p_bedtime,
-                () -> editPersonalBedtime(from, to, new HashSet<>(Arrays.asList(bedApps))));
-        if (!limited.isEmpty() || p.getBoolean("bedtimeNow")) {
+                () -> editPersonalBedtime(from, to, new HashSet<>(Arrays.asList(bedApps)), holding));
+        String[] givingBack = p.getStringArray("givingBack");
+        if (!limited.isEmpty() || holding || (givingBack != null && givingBack.length > 0)) {
             item(personal, R.string.life_p_release, R.string.life_p_release_desc, R.drawable.ic_p_unfreeze, () ->
                     withLock(getString(R.string.life_p_release), () -> {
                         main(FeatLife.M_P_RELEASE, null);
@@ -338,26 +354,41 @@ public class FocusPage extends PlusPage {
                 return;
             }
             int minutes = values[which - more.length];
-            if (minutes > 0) ensureNotifications(null);
+            if (minutes == 0) {
+                // Lifting the limit gives a paused app back: the same check as giving more time
+                withLock(labels[which], () -> {
+                    main(FeatLife.M_P_LIMIT_REMOVE, args("package", pkg));
+                    refresh();
+                });
+                return;
+            }
+            ensureNotifications(null);
             main(FeatLife.M_P_LIMIT, args("package", pkg, "minutes", minutes));
             refresh();
         });
     }
 
-    private void editPersonalBedtime(int from, int to, Set<String> current) {
+    // holding: bedtime has apps paused right now, and any change may give some of them back
+    private void editPersonalBedtime(int from, int to, Set<String> current, boolean holding) {
         String[] options = {getString(R.string.life_p_bed_set), getString(R.string.life_p_bed_clear)};
         chooseOne(getString(R.string.life_p_bed), options, -1, which -> {
             if (which == 1) {
-                main(FeatLife.M_P_BEDTIME, args("from", -1, "to", -1));
-                refresh();
+                withLock(options[1], () -> {
+                    main(FeatLife.M_P_BEDTIME, args("from", -1, "to", -1));
+                    refresh();
+                });
                 return;
             }
             pickPersonalApps(getString(R.string.life_p_bed_apps), current, chosen -> {
                 if (chosen.isEmpty()) return;
                 pickTime(getString(R.string.life_p_bed_from), from < 0 ? 22 * 60 : from, f ->
                         pickTime(getString(R.string.life_p_bed_to), to < 0 ? 7 * 60 : to, t -> {
-                            main(FeatLife.M_P_BEDTIME, args("packages", chosen.toArray(new String[0]), "from", f, "to", t));
-                            refresh();
+                            Runnable set = () -> {
+                                main(FeatLife.M_P_BEDTIME, args("packages", chosen.toArray(new String[0]), "from", f, "to", t));
+                                refresh();
+                            };
+                            if (holding) withLock(getString(R.string.life_p_bed), set);
+                            else set.run();
                         }));
             });
         });

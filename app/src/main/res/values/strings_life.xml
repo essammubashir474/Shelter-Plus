@@ -65,6 +65,9 @@
     <string name="life_qs_desc">Google switched Quick Share off inside work profiles. The files are copied into the personal profile\'s Shelter folder (Pictures, Movies, Music or Download) on the way, and photos lose their location if that is switched on in Privacy.</string>
     <string name="life_qs_missing">No Quick Share was found on this phone.</string>
     <string name="life_qs_files_only">Quick Share sends files; there is no file in what was shared</string>
+    <string name="life_qs_confirm">Pass %1$s to the personal profile and open Quick Share there with them? Copies stay in the personal profile\'s Shelter folder.</string>
+    <string name="life_qs_refused">Nothing was passed on: Shelter only passes on files that the sharing app hands over itself.</string>
+    <string name="life_qs_some_refused">Some items were left out: Shelter only passes on files that the sharing app hands over itself.</string>
 
     <!-- Two numbers -->
     <string name="life_two">Two numbers, bank and UPI apps</string>
@@ -155,7 +158,10 @@
     <string name="life_kit_store">Open in the store (work profile)</string>
     <string name="life_kit_leave">I left this job</string>
     <string name="life_kit_leave_desc">Removes the kit\'s apps and their data from the work profile</string>
-    <string name="life_kit_leave_confirm">Remove every app of %1$s from the work profile, with all their data (chats, files, accounts inside them)? Export anything you want to keep first. Your own apps are not touched.</string>
+    <string name="life_kit_leave_confirm">Remove these apps of %1$s from the work profile, with all their data (chats, files, accounts inside them)?\n%2$s\n\nExport anything you want to keep first.</string>
+    <string name="life_kit_leave_none">No app of the kit would be removed.</string>
+    <string name="life_kit_leave_kept">Kept, because they were in the work profile before the kit:\n%1$s</string>
+    <string name="life_kit_kept">kept: it was here before the kit</string>
     <string name="life_kit_leave_continue">Continue</string>
     <string name="life_kit_leave_sure">This cannot be undone.</string>
     <string name="life_kit_leave_yes">Remove them</string>
@@ -264,15 +270,17 @@
     <!-- Assisted space -->
     <string name="life_assisted">Older relatives: assisted space</string>
     <string name="life_assisted_setup">Set up an assisted space</string>
-    <string name="life_assisted_setup_desc">Banking apps in the work profile, safe from screen sharing and new installs</string>
-    <string name="life_assisted_confirm">This changes:\n- No new apps can be installed in the work profile, not even by Shelter (switch it off for a moment to add one).\n- No apps from unknown sources in the work profile.\n- No screenshots or screen sharing of work apps, so a caller who talks someone into sharing the screen sees nothing of the banking apps.\n- Shelter shows big icons and fewer cards.\n\nPut the banking apps in the work profile first.</string>
+    <string name="life_assisted_setup_desc">Banking apps in the work profile, safe from screen sharing and apps from links</string>
+    <string name="life_assisted_confirm">This changes:\n- No apps from unknown sources (links or files) in the work profile. The Play Store still installs and updates apps there, so the banking apps keep getting their updates.\n- No screenshots or screen sharing of work apps, so a caller who talks someone into sharing the screen sees nothing of the banking apps.\n- Shelter shows big icons and fewer cards.\n\nLocks that are on already stay on when the assisted space is turned off later. Put the banking apps in the work profile first.</string>
     <string name="life_assisted_turn_on">Turn on</string>
     <string name="life_assisted_done">Assisted space is on</string>
     <string name="life_assisted_on">Assisted space is on</string>
-    <string name="life_assisted_on_desc">No installs, no unknown sources, no screen sharing of work apps. Tap to turn off.</string>
+    <string name="life_assisted_on_desc">No unknown sources, no screen sharing of work apps. Tap to turn off.</string>
+    <string name="life_assisted_repair">Switch its locks on again</string>
+    <string name="life_assisted_repair_desc">Some of them were switched off since, for example on the Security page</string>
     <string name="life_assisted_off">Turn off assisted space</string>
-    <string name="life_assisted_off_confirm">Allow installing, unknown sources and screenshots in the work profile again?</string>
-    <string name="life_assisted_desc">Scammers ask people to install a remote-access app or share their screen while they open the bank. With the banking apps in the work profile and these locks on, neither works on them.</string>
+    <string name="life_assisted_off_confirm">Allow unknown sources and screenshots in the work profile again? Locks that were on before the assisted space, or that the team kit asks for, stay on.</string>
+    <string name="life_assisted_desc">Scammers ask people to share their screen, or to install an app from a link, while they open the bank. With the banking apps in the work profile and these locks on, screen sharing shows nothing of them and apps from links cannot be installed next to them. Installs and updates from the Play Store stay allowed, so the banking apps keep working.</string>
     <string name="life_helper">Call my helper button</string>
     <string name="life_helper_desc">A big button on the home screen that dials a person you trust</string>
     <string name="life_helper_dialog">The button opens the phone app with the number typed in; pressing call is still up to them.</string>
@@ -283,6 +291,7 @@
     <string name="life_helper_label">Call %1$s</string>
     <string name="life_helper_default_name">my helper</string>
     <string name="life_helper_bad_number">That is not a phone number</string>
+    <string name="life_helper_number_as_text">The number arrived as a plain number and may have lost a leading 0. Send it with its country code (for example +44 7700 900123) or with spaces, so that it stays text.</string>
     <string name="life_helper_unsupported">The home screen of this phone does not take buttons from apps</string>
 
     <!-- Make room for an employer's profile -->

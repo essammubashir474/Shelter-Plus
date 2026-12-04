@@ -1,13 +1,19 @@
 package net.typeblog.shelter.ui;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.ContentResolver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.PathPermission;
+import android.content.pm.ProviderInfo;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
+import android.os.Process;
 import android.provider.OpenableColumns;
 import android.widget.Toast;
 
@@ -26,6 +32,7 @@ import java.util.ArrayList;
 // Share off inside work profiles; this hands the files to the personal profile (the same way as
 // "Send to personal profile") and opens Quick Share there with them, in one step. The copies stay
 // in the personal profile's Shelter folder. Only enabled in the work profile, when switched on.
+// Asks first, and only passes on files the sharing app handed over itself.
 public class QuickShareActivity extends Activity {
     private final ArrayList<Uri> mUris = new ArrayList<>();
     private ProgressDialog mProgress = null;
@@ -55,13 +62,77 @@ public class QuickShareActivity extends Activity {
             finish();
             return;
         }
+        // Only what the sharing app handed over itself: nothing that only Shelter's own rights open
+        boolean granted = (intent.getFlags() & Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0;
+        int refused = 0;
+        for (Uri uri : new ArrayList<>(mUris)) {
+            if (granted && handedOver(this, uri)) continue;
+            DebugLog.d("Quick Share: left out " + uri.getScheme() + "://" + uri.getAuthority());
+            mUris.remove(uri);
+            refused++;
+        }
+        if (mUris.isEmpty()) {
+            Toast.makeText(this, R.string.life_qs_refused, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+        if (refused > 0) Toast.makeText(this, R.string.life_qs_some_refused, Toast.LENGTH_LONG).show();
         String target = LifeChecks.quickSharePackage(this);
         if (target.isEmpty()) {
             Toast.makeText(this, R.string.life_qs_missing, Toast.LENGTH_LONG).show();
             finish();
             return;
         }
-        send(target);
+        confirm(target);
+    }
+
+    // Like "Send to personal profile": nothing is read before the user says yes, so another app
+    // cannot start this to copy files into the personal profile behind the user's back
+    private void confirm(String target) {
+        StringBuilder names = new StringBuilder();
+        for (int i = 0; i < mUris.size() && i < 5; i++) {
+            String name = displayName(mUris.get(i));
+            names.append("\n· ").append(name == null ? "?" : name);
+        }
+        if (mUris.size() > 5) names.append("\n…");
+        String what = getResources().getQuantityString(R.plurals.transfer_what_files, mUris.size(), mUris.size());
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.life_qs_label)
+                .setMessage(getString(R.string.life_qs_confirm, what) + "\n" + names)
+                .setPositiveButton(R.string.transfer_send, (d, w) -> send(target))
+                .setNegativeButton(android.R.string.cancel, (d, w) -> finish())
+                .setOnCancelListener(d -> finish())
+                .show();
+    }
+
+    // A file the sharing app could hand over itself: a content:// address of another app, not a
+    // file path (that would be read with Shelter's own rights), not one of Shelter's own files, and
+    // not one that Shelter's own permissions open (contacts, calendars). Public, so that "Send to
+    // personal profile" can use the same check.
+    public static boolean handedOver(Context context, Uri uri) {
+        if (uri == null || !ContentResolver.SCHEME_CONTENT.equals(uri.getScheme())) return false;
+        String authority = uri.getAuthority();
+        // "10@media" points into another user (profile)
+        if (authority == null || authority.isEmpty() || authority.contains("@")) return false;
+        ProviderInfo info;
+        try {
+            info = context.getPackageManager().resolveContentProvider(authority, 0);
+        } catch (RuntimeException e) {
+            return false;
+        }
+        // Not visible to Shelter at all: it can only be read through the grant that came with it
+        if (info == null) return true;
+        if (context.getPackageName().equals(info.packageName)) return false;
+        if (info.applicationInfo != null && info.applicationInfo.uid == Process.myUid()) return false;
+        if (holds(context, info.readPermission)) return false;
+        if (info.pathPermissions != null) {
+            for (PathPermission p : info.pathPermissions) if (holds(context, p.getReadPermission())) return false;
+        }
+        return true;
+    }
+
+    private static boolean holds(Context context, String permission) {
+        return permission != null && context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
     }
 
     private void send(String target) {
