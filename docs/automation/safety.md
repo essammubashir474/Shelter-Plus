@@ -135,7 +135,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.borderEnd`
 
-End border mode: biometrics, Smart Lock, the phone's lock times and the notification switch go back to how they were, the work profile's lock times follow the [Locking](lock.md) settings again, and the apps border mode froze are unfrozen.
+End border mode: biometrics, Smart Lock, the phone's lock times and the notification switch go back to how they were, the work profile's lock times follow the [Locking](lock.md) settings again, and the apps border mode froze are unfrozen. If the Locking page's "no fingerprint or face" is on (also when it was switched on during border mode), it is back at once.
 
 No arguments.
 

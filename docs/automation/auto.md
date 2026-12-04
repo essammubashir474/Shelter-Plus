@@ -104,7 +104,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 `plus.modes` now also returns, for each mode, `phone` (text: JSON of its phone settings, `""` = none) and `filterPackages` (list of text: the apps whose settings the mode changes). The settings themselves can hold accounts or server addresses, so they are not in `plus.modes`: read them with `plus.appConfigGet` and its `mode` argument, which needs "delete or expose data". `plus.modeApply` also returns `phone`.
 A `plus.modePut` without `phone` keeps the phone settings the mode had. `plus.modePut` never changes a mode's app settings (a `filters` argument is ignored): use `plus.modeFilter`.
-`plus.modePut` asks for the app lock when the mode has `apps` or a time of day (`minute`): a rule, the calendar or the schedule can switch to it later and wake its apps. While a kids mode is on, `plus.modePut`, `plus.modeDelete`, `plus.calendarMode`, `plus.rulePut` and `plus.import` need the owner, like `plus.modeApply` (unlock prompt, else `kidsLocked=true`); so do `plus.modeFilter` and `plus.setupImport` (see [Kids mode](#kids-mode)). `plus.export` sent by another app leaves out each mode's app settings, and `plus.import` then keeps the ones the mode already has.
+`plus.modePut` asks for the app lock when the mode has `apps` or a time of day (`minute`): a rule, the calendar or the schedule can switch to it later and wake its apps. While a kids mode is on, `plus.modePut`, `plus.modeDelete`, `plus.calendarMode`, `plus.rulePut`, `plus.ruleDelete`, `plus.import`, `plus.modeFilter`, `plus.appConfigSet`, `plus.appConfigClear` and `plus.setupImport` need the owner, like `plus.modeApply` (unlock prompt, else `kidsLocked=true`; see [Kids mode](#kids-mode)). `plus.export` sent by another app leaves out each mode's app settings, and `plus.import` then keeps the ones the mode already has.
 
 ### `plus.modePhoneSet`
 
@@ -173,7 +173,7 @@ Sets (or removes) the app settings a mode gives one app while it is on ("mode fi
 | `config` | text (JSON object) or object in `args` | no | The settings, e.g. `{"IncognitoModeAvailability":1}`. Empty or missing: the mode stops changing this app. |
 
 **Returns:** `id` (the mode's id).
-**Access:** needs "delete or expose data" (app settings can switch protections off); kids mode: while a kids mode is on, the answer is `ok=false`, `kidsLocked=true` for any mode (a kids mode's app settings, such as SafeSearch, are part of what keeps it safe). Shelter's own app settings page asks for the owner's unlock instead.
+**Access:** needs "delete or expose data" (app settings can switch protections off); kids mode: while a kids mode is on, only the owner may change the app settings of any mode (a kids mode's app settings, such as SafeSearch, are part of what keeps it safe). Shelter shows the unlock prompt "Kids mode is on: unlock to make this change" and then sends the command for the owner; without the unlock the answer is `ok=false`, `kidsLocked=true`. Shelter's own app settings page asks for the unlock too.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.modeFilter --es name Kids --es package com.android.chrome --es config '{"IncognitoModeAvailability":1,"ForceGoogleSafeSearch":true}'
@@ -185,7 +185,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 While a kids mode is on, only the owner (the person who knows the phone's screen lock) can leave it, or change what could end it later.
 
-- **Making or changing** what can switch modes needs the owner: `plus.modePut`, `plus.modeDelete`, `plus.calendarMode`, `plus.rulePut` and `plus.import` (Shelter shows the unlock prompt "Kids mode is on: unlock to make this change", then sends the command for the owner), and `plus.modeFilter` and `plus.setupImport` (from another app the answer is `ok=false`, `kidsLocked=true`, with *Kids mode is on. Only the owner can change modes, rules or the calendar mode, or bring back saved settings: unlock when Shelter asks.*; on Shelter's own Power tools and app settings pages, Shelter asks for the unlock).
+- **Making, changing or deleting** what can switch modes or keep the kids mode safe needs the owner: `plus.modePut`, `plus.modeDelete`, `plus.calendarMode`, `plus.rulePut`, `plus.ruleDelete`, `plus.import`, `plus.modeFilter`, `plus.appConfigSet`, `plus.appConfigClear` and `plus.setupImport`. When another app sends one, Shelter shows the unlock prompt "Kids mode is on: unlock to make this change", then sends the command for the owner. Without the unlock (or on a phone without a screen lock) the answer is `ok=false`, `kidsLocked=true`, with *Kids mode is on. Only the owner can change modes, rules, app settings or the calendar mode, or bring back saved settings: unlock when Shelter asks.* Shelter's own Modes, Rules, Power tools and app settings pages ask for the unlock too.
 - **Schedules and rules the owner made may switch modes, and that includes ending a kids mode.** For example, a "School" kids mode that a schedule switches on at 8:00, and a rule or another mode's schedule that ends it at 16:00. This is on purpose: the owner set them up, and nobody can add or change them while the kids mode is on without the owner. A schedule or rule made earlier keeps working while the kids mode is on.
 - The calendar mode is different: it does not switch modes while a kids mode is on.
 - `plus.modeApply` from a tile, a widget, a link or another app cannot leave a kids mode without the owner's unlock.
@@ -243,7 +243,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | `merge` | boolean | no | `true`: change only the settings given. Default `false`: replace all of them. |
 
 **Returns:** nothing extra. While a mode that changes some of these settings is on, those stay as the mode sets them, and the app keeps the other new values when the mode ends; the same goes for `plus.appConfigClear`.
-**Access:** needs "delete or expose data".
+**Access:** needs "delete or expose data"; kids mode: while a kids mode is on, only the owner may change app settings (they can switch protections off, such as SafeSearch or incognito). Shelter shows the unlock prompt and then sends the command for the owner; without the unlock the answer is `ok=false`, `kidsLocked=true` (see [Kids mode](#kids-mode)).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.appConfigSet --es package com.android.chrome --es config '{"URLBlocklist":"example.com"}' --ez merge true
@@ -255,7 +255,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 |---|---|---|---|
 | `package` | text | yes | The work app. |
 
-**Returns:** nothing extra. **Access:** needs "delete or expose data".
+**Returns:** nothing extra. **Access:** needs "delete or expose data"; kids mode (as for `plus.appConfigSet`).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.appConfigClear --es package com.android.chrome
@@ -447,7 +447,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | `withFilters` | boolean | no | Mode codes: also add the app settings it sets while it is on. Default `false`. |
 
 **Returns:** `kind` (`mode` or `rule`), `id`; for a mode also `name`, `apps` (how many of its apps were found here), `appsInCode` and `leftOut` (list of text: what the code holds but was not added: `schedule`, `kids`, `phone`, `filters`).
-**Access:** normal. Needs "delete or expose data" when `withFilters` is sent and is not `false` (app settings can switch protections off). **App lock** when the code is a mode with apps: its apps are added to the new mode (frozen ones too), and picking "No mode" unfreezes the apps of every mode, so this is the same rule as `plus.modePut` with `apps`. Also when `withSchedule=true` and the code is a mode with a schedule (the mode switches on by itself later and wakes its apps). A rule's code needs no app lock (imported rules start paused), nor does a mode's code without apps whose schedule is not added. **Kids mode:** while a kids mode is on, the answer is `ok=false`, `kidsLocked=true` (a new mode or rule could end the kids mode later); on Shelter's Power tools page, Shelter asks for the owner's unlock instead. `withSchedule`, `withKids`, `withPhone` and `withFilters` must be `true` or `false` (`--ez`, or `true`/`false` as text). Anything else is taken as if the argument were left out (so `withPhone` stays `true`), but counts as `true` for the access checks above.
+**Access:** normal. Needs "delete or expose data" when `withFilters` is sent and is not `false` (app settings can switch protections off). **App lock** when the code is a mode with apps: its apps are added to the new mode (frozen ones too), and picking "No mode" unfreezes the apps of every mode, so this is the same rule as `plus.modePut` with `apps`. Also when `withSchedule=true` and the code is a mode with a schedule (the mode switches on by itself later and wakes its apps). A rule's code needs no app lock (imported rules start paused), nor does a mode's code without apps whose schedule is not added. **Kids mode:** while a kids mode is on, only the owner may import (a new mode or rule could end the kids mode later). Shelter shows the unlock prompt and then sends the command for the owner; without the unlock the answer is `ok=false`, `kidsLocked=true`. Shelter's Power tools page asks for the unlock too. `withSchedule`, `withKids`, `withPhone` and `withFilters` must be `true` or `false` (`--ez`, or `true`/`false` as text). Anything else is taken as if the argument were left out (so `withPhone` stays `true`), but counts as `true` for the access checks above.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.setupImport --es code "SHELTER-SETUP:1:eyJraW5kIjoi..."

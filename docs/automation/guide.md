@@ -307,9 +307,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Without `on`: the keeper's state. With `on=true`: remember what is shared now (calendar sharing, connected apps, widgets of work apps) and check it once a day at night, putting back what the system dropped. With `on=false`: stop and forget what was kept.
 
-While it is on, a change you make with Shelter's own sharing switches (calendar access of an app, connected apps, widgets of a work app) becomes part of what is kept, so it is not undone at night. Switching it on can share nothing new: it keeps what is shared at that moment.
-
-Not noticed yet: hiding the work calendar with `plus.calendarHide` (or its button on the "Who can see in" page). While the keeper is on, send `plus.guide.keeperRemember` right after it, or the next night's check shares the calendar again.
+While it is on, a change you make with Shelter's own sharing switches (calendar access of an app, connected apps, widgets of a work app, and hiding the work calendar with `plus.calendarHide` or its button on the "Who can see in" page) becomes part of what is kept, so it is not undone at night. Switching it on can share nothing new: it keeps what is shared at that moment.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|

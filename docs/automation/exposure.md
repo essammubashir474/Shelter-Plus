@@ -297,7 +297,9 @@ Android 14+: exceptions for single personal apps. Shelter's own switches for wor
 
 Without arguments the lists are only read (and put back in place, should something have overwritten them).
 
-How it stays in place: Shelter's core writes its all-or-nothing value again each time it opens in the work profile, and Shelter puts the lists back right after. When the names-on-calls switch is changed anywhere (Shelter's pages, `setPolicy`, a team kit), Shelter puts the list back a second or two later. In the moments between, the switch's own value applies, so the listed apps are blocked too: while the list is missing, fewer apps see work contacts, never more. Two cases wait longer: `setPolicy block_caller_id` sent again with the value it already has, and Android stopping Shelter in that second or two. Then the listed apps see no work names until Shelter next opens in the work profile.
+How it stays in place: Shelter's core writes its all-or-nothing value again each time it opens in the work profile, and Shelter puts the lists back right after. When the names-on-calls switch is set anywhere (Shelter's pages, `setPolicy`, a team kit), also to the value it already has, Shelter puts the list back at once, in the same step. While a list is missing, the switch's own value applies, so the listed apps are blocked too: fewer apps see work contacts, never more.
+
+Both lists, like the banking apps and the disguised apps, are part of the work side's backup ([`plus.export`](../AUTOMATION.md#plusexport) and [`plus.import`](../AUTOMATION.md#plusimport)). After an import they are put in place at once.
 
 **Returns:** `contactsAppsAvailable`, `contactsSearch`, `contactsSearchBlocked`, `contactsSearchApps`, `callerId`, `callerIdBlocked`, `callerIdApps` (as in [`plus.exposure`](#plusexposure)). A list on Android 13 or older is refused with *Needs Android 14 or later*.
 **Access:** normal without apps (reading, or emptying a list). With apps named, delete/expose: each of them may see work contacts.
@@ -347,7 +349,7 @@ The apps on the personal side that can see into work apps.
 
 **Arguments:** none.
 
-**Returns:** lists of objects (in `json`): `accessibility` (accessibility services that are on), `listeners` (apps with notification access), `admins` (device admin apps), `keyboards` (keyboards that are switched on), `remote` (screen-sharing and remote-access apps that are installed: AnyDesk, TeamViewer QuickSupport and Host, RustDesk, AirDroid, Zoho Assist) and, only while [`main.exposureEvents`](#mainexposureevents) is on, `stalkerware` (installed apps found on the public stalkerware list by the last check). The answer is a broadcast other apps can read too, and an app on that list must not learn that it was found. `stalkerwareCount` (whole number) is always there. Shelter's own page shows the list either way. Each object has:
+**Returns:** lists of objects (in `json`): `accessibility` (accessibility services that are on), `listeners` (apps with notification access), `admins` (device admin apps), `keyboards` (keyboards that are switched on), `remote` (screen-sharing and remote-access apps that are installed: AnyDesk, TeamViewer QuickSupport and Host, RustDesk, AirDroid, Zoho Assist) and, only while [`main.exposureEvents`](#mainexposureevents) is on, `stalkerware` (installed apps found on the public stalkerware list by the last check). With **Who may receive answers and events** set to **Everyone**, the answer is a broadcast other apps can read too, and an app on that list must not learn that it was found. `stalkerwareCount` (whole number) is always there. Shelter's own page shows the list either way. Each object has:
 
 | Key | Type | Meaning |
 |---|---|---|

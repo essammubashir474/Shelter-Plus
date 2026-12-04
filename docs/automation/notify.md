@@ -2,6 +2,8 @@
 
 Commands of the Notifications page that came with ideas 31-37 of list 3: replies from the watch and the car, who may break through, the notification digest, the after-hours answer, the incoming call check, a work sound and work media controls. The older notification commands (`plus.notifications`, `plus.notificationsSet`, `plus.mute`, `plus.notificationsClear`, `plus.notificationCounts`) are in [AUTOMATION.md](../AUTOMATION.md#notifications).
 
+Counts of work notifications (`plus.notificationCounts`, `notificationCounts` in `main.status`, the numbers on the widget) leave out Shelter's own notifications in the work profile, such as its watcher and the "New message" copies of disguised notifications.
+
 How to send a command, read the answer and receive events is explained in [AUTOMATION.md](../AUTOMATION.md). Every answer has `ok` (boolean) and, when it failed, `error` (text).
 
 **Access** means:

@@ -44,9 +44,10 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
   - **More network controls**: Wi-Fi-only work apps, more filter lists (HaGeZi, OISD) downloaded when you choose them, encrypted DNS, SafeSearch and YouTube restricted mode, apps allowed around a VPN's kill switch, Android's own network log (Android 12+), and what work apps see of the network.
   - **App care** (Apps page): an update window that wakes frozen apps so the store can update them, hiding preinstalled extras, moving preinstalled apps into the work profile (Shizuku), keeping messengers alive, battery limits (Shizuku), a template for new apps, fix-ups for the phone's own apps, and "Do you need a clone?".
   - **Second phone life**: chosen contacts and busy times copied into the work profile, Quick Share from work apps, help for bank and UPI apps that check the SIM, driver set-up, a small-team kit, limits on how often an app opens, "Ask for more time", limits and bedtime for personal apps (Shizuku), a kids set-up and an assisted space for older relatives.
-  - **Power tools**: rules on apps opening or closing, roaming, the country and the SIM, with conditions; modes that change the ringer, Do Not Disturb and brightness; settings for work apps that offer them; powers for other apps; work folders and coloured shortcuts on the home screen; sharing a mode, rule or folder as a code or QR code.
+  - **Power tools**: rules on apps opening or closing, roaming, the country and the SIM, with conditions; modes that change the ringer, Do Not Disturb and brightness, also when a schedule, a rule or a tile switches the mode; settings for work apps that offer them; powers for other apps; work folders and coloured shortcuts on the home screen; NFC tags for work apps; sharing a mode, rule or folder as a code or QR code.
   - **Set-up and trust**: set up by goal, country and trip packs, an inspection tile, the work profile's own settings screens, an Android 17 check, an overnight test of whether the phone stops Shelter, a sharing keeper, a prefilled report about how an app behaves, and a page that shows what Shelter itself does online.
-  - All of it can be controlled from MacroDroid, Tasker, Automate or adb: [docs/AUTOMATION.md](docs/AUTOMATION.md) and one page per card in [docs/automation](docs/automation).
+  - All of it can be controlled from MacroDroid, Tasker, Automate or adb: [docs/AUTOMATION.md](docs/AUTOMATION.md) and one page per card in [docs/automation](docs/automation). A new setting chooses who may receive the answers and events: every app, or only the automation apps you pick.
+  - Prettier settings and pop-up windows (rounded cards, switches, short descriptions), and a Support entry under Settings → About (see [Support Shelter Plus](#support-shelter-plus)).
 
 Verified on the Honor phone (1.9.1-honor7): freezing after leaving an app and the rule per app, timed unfreeze, the plugin inside a real MacroDroid, File Shuttle setup and browsing, the Work tab in a personal app's file picker, copying a folder into the work profile, folder sync into the work profile, copying work files out, the "Delete work profile" and "Unfreeze All" tiles, storage and data usage, the VPN status, notification readers, restrictions, pausing, the shortcut check, installing an APK file into the work profile through Shizuku without any Honor prompt, and uninstalling a work app. Everything else was tested on the Android 16 emulator only. Not tested anywhere yet: the work profile lock settings on the phone, the VPN helper's "make always-on" step with a real VPN app, and the home screen widget on Honor's launcher.
 
@@ -240,6 +241,8 @@ Shelter Plus is free and stays free, with no ads and no trackers. If it helps yo
 
 - [Buy me a coffee on Ko-fi](https://ko-fi.com/essam474) (one-time or monthly, card or PayPal)
 - [Donate on Liberapay](https://liberapay.com/essam474) (weekly, monthly or yearly)
+
+From the next version, Settings → About → **Support Shelter Plus** in the app offers the same two, and GitHub Sponsors.
 
 Thank you!
 

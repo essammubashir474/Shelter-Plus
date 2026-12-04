@@ -74,14 +74,14 @@ Events from the work profile, and the mode/focus state that `main.status` report
 | Access | Meaning |
 |---|---|
 | **normal** | Runs as soon as "Let other apps control Shelter" is on. |
-| **delete/expose** | Also needs "Allow commands that can delete or expose data". Otherwise the answer is `ok=false` with the error *This command can delete or expose data. Turn on "Allow commands that can delete or expose data" in Shelter (Automation) first.* A few commands need it only for some arguments: `plus.dnsFilter` and `plus.vpnLockdown` when they switch something off (`on` anything but `true`), `plus.quarantineSetIn` when it makes an app incognito, `setPermission` when it grants a permission. Many commands of the [feature pages](#feature-pages-shelter-plus-21) also look at their arguments: reading, and switching a protection on, is normal; switching it off, or changing a list that could let more in, needs delete/expose. A missing or unclear value counts as the delete/expose case. The [overview](#all-commands-at-a-glance) and each page say which values count. Answers to delete/expose requests never go to everyone (see [Who receives answers and events](#who-receives-answers-and-events)). |
+| **delete/expose** | Also needs "Allow commands that can delete or expose data". Otherwise the answer is `ok=false` with the error *This command can delete or expose data. Turn on "Allow commands that can delete or expose data" in Shelter (Automation) first.* A few commands need it only for some arguments: `plus.dnsFilter` and `plus.vpnLockdown` when they switch something off (`on` anything but `true`), `plus.dnsRule` with any `rule` but `block`, `plus.quarantineSetIn` when it makes an app incognito, `setPermission` when it grants a permission. Many commands of the [feature pages](#feature-pages-shelter-plus-21) also look at their arguments: reading, and switching a protection on, is normal; switching it off, or changing a list that could let more in, needs delete/expose. A missing or unclear value counts as the delete/expose case. The [overview](#all-commands-at-a-glance) and each page say which values count. Answers to delete/expose requests never go to everyone (see [Who receives answers and events](#who-receives-answers-and-events)). |
 | **never** | `setPref`, `storeFile`, `getSyncLink`: internal plumbing, always refused (*… is not available to other apps*). |
-| **app lock** | If **Lock work apps opened through Shelter** is on, commands that wake work apps first show the phone's own unlock prompt ("Unlock to open work apps"), unless the phone was unlocked for Shelter in the last minute. That covers commands that unfreeze, open or unpause apps, switch mode or end a focus session, and also commands that could wake apps later without asking: lifting a daily limit, giving a mode apps or a time of day, setting the calendar mode, making or changing a switched-on rule whose action can wake apps. If the prompt is dismissed, the answer is `ok=false` with *Shelter's lock was not answered*. Phones without a screen lock skip the prompt. |
-| **kids mode** | While a kids mode is on, only the owner can leave it or change what could end it. `plus.modeApply` asks for the phone's unlock prompt ("Leave kids mode"), and `plus.modePut`, `plus.modeDelete`, `plus.calendarMode`, `plus.rulePut` and `plus.import` ask for it too ("Kids mode is on: unlock to make this change"), every time; after the unlock Shelter sends the command on the owner's behalf. If the personal side did not know that a kids mode was on, it asks when the work profile refuses, and sends the command once more. Without the unlock the answer is `ok=false` with `kidsLocked=true`. On a phone without a screen lock these commands cannot get past a kids mode from another app at all; open Shelter. Schedules and rules the owner made earlier keep working, and may end a kids mode (see [auto.md](automation/auto.md#kids-mode)). |
-| **kids mode, owner only** | While a kids mode is on, changes that loosen the network's child protections are refused to other apps whatever they send (`ok=false`, `kidsLocked=true`): switching the ad and tracker filter off or changing `soft` while it is on (`plus.dnsFilter`), allowing a domain or removing a blocked one (`plus.dnsRule`), setting or removing the always-on VPN while the filter is on (`setAlwaysOnVpn`), and the SafeSearch, filter list and DNS changes listed in [net.md](automation/net.md). The same goes for a mode's app settings (`plus.modeFilter`) and for adding a mode or rule from a code (`plus.setupImport`): see [auto.md](automation/auto.md#kids-mode). Only the owner can make these changes, in Shelter itself. |
+| **app lock** | If **Lock work apps opened through Shelter** is on, commands that wake work apps first show the phone's own unlock prompt ("Unlock to open work apps"), unless the phone was unlocked for Shelter in the last minute. That covers commands that unfreeze, open or unpause apps, switch mode or end a focus session, and also commands that could wake apps later without asking: lifting a daily limit, giving a mode apps or a time of day, setting the calendar mode, making or changing a switched-on rule whose action can wake apps, bringing back saved settings (`plus.import`). If the prompt is dismissed, the answer is `ok=false` with *Shelter's lock was not answered*. Phones without a screen lock skip the prompt. |
+| **kids mode** | While a kids mode is on, only the owner can leave it or change what could end it. `plus.modeApply` asks for the phone's unlock prompt ("Leave kids mode"), and `plus.modePut`, `plus.modeDelete`, `plus.calendarMode`, `plus.rulePut`, `plus.ruleDelete`, `plus.import`, a mode's app settings (`plus.modeFilter`), app settings (`plus.appConfigSet`, `plus.appConfigClear`) and adding a mode or rule from a code (`plus.setupImport`) ask for it too ("Kids mode is on: unlock to make this change"), every time; after the unlock Shelter sends the command on the owner's behalf. If the personal side did not know that a kids mode was on, it asks when the work profile refuses, and sends the command once more. Without the unlock the answer is `ok=false` with `kidsLocked=true`. On a phone without a screen lock these commands cannot get past a kids mode from another app at all; open Shelter. Schedules and rules the owner made earlier keep working, and may end a kids mode (see [auto.md](automation/auto.md#kids-mode)). |
+| **kids mode, owner only** | While a kids mode is on, changes that loosen the network's child protections are refused to other apps whatever they send (`ok=false`, `kidsLocked=true`): switching the ad and tracker filter off or changing `soft` while it is on (`plus.dnsFilter`), allowing a domain or removing a blocked one (`plus.dnsRule`), setting or removing the always-on VPN while the filter is on (`setAlwaysOnVpn`), and the SafeSearch, filter list and DNS changes listed in [net.md](automation/net.md). Only the owner can make these changes, in Shelter itself: its pages ask for the screen lock and then make the change (the Network page also for its VPN chooser and VPN helper). |
 | **not usable** | The command exists but needs something an automation app cannot send (a file's raw bytes, or an object living inside Shelter). Listed for completeness. |
 
-The core commands that wake apps (and may show the app-lock prompt) are: `unfreezeAll`, `timedUnfreeze`, `plus.modeApply`, `plus.focusEnd`, `enableSystemApps`, `main.launch`, `setFrozen` / `freezeScope` / `main.group` with `frozen=false`, `setSuspended` with `suspended=false`, `plus.limit` with `minutes` `0` or missing (it gives a paused app back), `plus.modePut` when the mode has `apps` or a time of day (`minute` `0` or more), `plus.calendarMode` with a mode, and `plus.rulePut` for a rule that is switched on (`enabled` not `false`) and whose action can wake apps (`unfreeze:<packages>`, `unfreeze_all`, `mode:<id>`, or an action Shelter does not know; not `freeze…` or `focus:<minutes>`). The commands of the [feature pages](#feature-pages-shelter-plus-21) marked *app lock* in the overview are behind it as well, some only with certain arguments.
+The core commands that wake apps (and may show the app-lock prompt) are: `unfreezeAll`, `timedUnfreeze`, `plus.modeApply`, `plus.focusEnd`, `enableSystemApps`, `main.launch`, `setFrozen` / `freezeScope` / `main.group` with `frozen=false`, `setSuspended` with `suspended=false`, `plus.limit` with `minutes` `0` or missing (it gives a paused app back), `plus.modePut` when the mode has `apps` or a time of day (`minute` `0` or more), `plus.calendarMode` with a mode, `plus.import` (always: saved settings can bring switched-on rules that wake apps, and modes with a time of day), and `plus.rulePut` for a rule that is switched on (`enabled` not `false`) and whose action can wake apps (`unfreeze:<packages>`, `unfreeze_all`, `mode:<id>`, or an action Shelter does not know; not `freeze…` or `focus:<minutes>`). The commands of the [feature pages](#feature-pages-shelter-plus-21) marked *app lock* in the overview are behind it as well, some only with certain arguments.
 
 **Missing arguments.** These commands refuse to run without their key arguments and answer `ok=false` with *Missing argument: X* instead of guessing: `setFrozen`, `setSuspended`, `freezeScope`, `setPolicy`, `setPermission`, `setQuietMode`, `main.setQuietMode`, `plus.dnsFilter`, `plus.vpnLockdown`, `plus.netSchedule`, `plus.modePut`, `plus.setBool`, `main.setBool`, `main.group`, `main.launch`. `wipeProfile` needs the extra `confirm` = `WIPE`. In other commands a missing argument takes its default (`false`, `0` or the default named in the table), so always send every argument marked "yes" under *Required*. The feature pages check their own required arguments the same way (see their pages).
 
@@ -107,7 +107,7 @@ Choose it under Automation → Other apps → **Who may receive answers and even
 ### Privacy
 
 - While "Let other apps control Shelter" is on, **any app on the phone** can send commands. Shelter does not check who is asking. Leave *delete/expose* off unless you trust every app on the phone.
-- With **Who may receive answers and events** set to **Everyone** (the default), results and events are **broadcasts any app can receive**. A result can contain your list of work apps, screen time per app, notification counts, the apps that can see into the work profile (`main.exposure`) and so on. Choose **Only the apps I choose** to keep them to your automation apps. If you do not use events, switch off "Tell automation apps what happens".
+- With **Who may receive answers and events** set to **Everyone** (the default), results and events are **broadcasts any app can receive**. A result can contain your list of work apps, screen time per app, notification counts, the apps that can see into the work profile (`main.exposure`; it names stalkerware finds only while `main.exposureEvents` is on) and so on. Choose **Only the apps I choose** to keep them to your automation apps. If you do not use events, switch off "Tell automation apps what happens".
 - Some answers are private or secret: the recovery code from `plus.lockRecoverySetup`, Android's network log (`plus.netActivity`), your public address (`plus.netPublicIp`). Those commands need delete/expose, and their answers never go to everyone (see [above](#who-receives-answers-and-events)).
 
 ---
@@ -132,7 +132,7 @@ You can mix the two styles: `command` and `request_id` as extras, the arguments 
 **How arguments are built:**
 
 1. Shelter takes every extra except `command`, `args` and `request_id`, then adds everything from the `args` JSON on top (a JSON `null` removes an argument).
-2. **Text is converted.** A text value `true` or `false` (any upper/lower case) becomes a boolean, a plain whole number of up to 9 digits (`25`, `-1`) becomes a whole number, and a whole number of 10 to 18 digits (a time in milliseconds) becomes a long number. So automation apps that send everything as text work. Arguments that are names, ids, codes or addresses always stay text: `name`, `id`, `package`, `packages`, `key`, `domain`, `group`, `label`, `activity`, `list`, `permission`, `confirm`, `title`, `text`, `previous`, `mode_name`, `mode`, `pin`, `code`, `passphrase`, `number`, `url`, `provider`, `country`, `home`, `note`, `reason`, `response`, `keys`, `contacts`. So `--es pin 01234` or `--es number 07700900123` keeps its leading zero. A feature page may list more names that stay text (see its page). Send these as text: a value sent as a real number (`--ei`, or a JSON number) has already lost its leading zeros, and some commands refuse it for that reason.
+2. **Text is converted.** A text value `true` or `false` (any upper/lower case) becomes a boolean, a plain whole number of up to 9 digits (`25`, `-1`) becomes a whole number, and a whole number of 10 to 18 digits (a time in milliseconds) becomes a long number. So automation apps that send everything as text work. Arguments that are names, ids, codes or addresses always stay text: `name`, `id`, `package`, `packages`, `key`, `domain`, `group`, `label`, `activity`, `list`, `permission`, `confirm`, `title`, `text`, `previous`, `mode_name`, `mode`, `pin`, `code`, `passphrase`, `number`, `url`, `provider`, `country`, `home`, `note`, `reason`, `response`, `keys`, `contacts`. So `--es pin 01234` or `--es number 07700900123` keeps its leading zero. The feature pages add their own names that stay text, and like the ones above they count for every command: `longText` ([Locking](automation/lock.md)); `level`, `plus`, `policies`, `pack` ([Safety](automation/safety.md)); `words`, `uri` ([Notifications and calls](automation/notify.md)); `lists`, `youtube` ([More network controls](automation/net.md)); `appGroup` ([App care](automation/appcare.md)); `blocks`, `kit` ([Second phone life](automation/life.md)); `color` ([Power tools](automation/auto.md)); `goal`, `screen`, `result` (and `pack`, [Set-up and trust](automation/guide.md)). Send these as text: a value sent as a real number (`--ei`, or a JSON number) has already lost its leading zeros, and some commands refuse it for that reason.
 3. **Switches are strict.** The switch arguments `frozen`, `suspended`, `enabled`, `on`, `soft`, `all` and `value` also accept `1`/`0`, `yes`/`no` and `on`/`off`. Where such a switch is required, anything else is refused with *"frozen must be true or false"* (instead of being read as false).
 4. For arguments whose name ends in `packages`, a text value is split on commas and spaces into a list, so `com.whatsapp,com.example.mail` works.
 
@@ -259,6 +259,8 @@ After every command Shelter sends one broadcast with the action **`net.typeblog.
 | *each result key* | as listed | Every simple value of the result is also an extra of its own: text, boolean, whole number, long number. Lists of text become **one text, joined with commas** (`com.a,com.b`). |
 
 Lists of numbers or booleans, nested objects and lists of objects are **only in `json`**; the reference marks them *(json only)*. Labels and names can themselves contain commas, so for those prefer `json` too. An empty list may be missing as an extra; `json` always has it.
+
+**Slow commands.** A few personal-side commands wait for something slow: Shizuku (`main.callFix`, `main.driverBattery`), a server on the internet (`main.updateCheck`, `main.netPublicIp`), deriving a key (`main.travelPack`, `main.travelOpen`) or reading every personal app (`main.personalPreinstalled`). They run in the background and answer once they are done, up to about a minute later. Meanwhile Shelter's command screen lets taps through, and the answer still arrives if Android recreates that screen.
 
 ### MacroDroid
 
@@ -461,25 +463,25 @@ How to read each entry:
 | [`plus.notificationsSet`](#plusnotificationsset) | Relay / history on or off | normal |
 | [`plus.mute`](#plusmute) | Mute an app's notifications | normal |
 | [`plus.notificationsClear`](#plusnotificationsclear) | Delete the history | delete/expose |
-| [`plus.notificationCounts`](#plusnotificationcounts) | Notifications shown now, per app | normal |
+| [`plus.notificationCounts`](#plusnotificationcounts) | Notifications shown now, per work app (not Shelter's own) | normal |
 | **Default apps** | | |
 | [`plus.handlers`](#plushandlers) | Browsers / mail / maps apps | normal |
 | [`plus.setDefault`](#plussetdefault) | Pin a default app | delete/expose |
 | **Network filter and internet hours** | | |
 | [`plus.dnsFilter`](#plusdnsfilter) | Ad and tracker filter on/off | normal to switch on or to set `soft`; switching off (`on` anything but `true`): delete/expose; kids mode, owner only |
 | [`plus.dnsLog`](#plusdnslog) | Filter log and rules | delete/expose |
-| [`plus.dnsRule`](#plusdnsrule) | Always allow / block a domain | normal; kids mode, owner only (allowing, or removing a block) |
+| [`plus.dnsRule`](#plusdnsrule) | Always allow / block a domain | normal with `rule=block`; delete/expose otherwise (`allow`, `clear` or no rule); kids mode, owner only (allowing, or removing a block) |
 | [`plus.netSchedule`](#plusnetschedule) | Internet hours for apps | normal |
 | **Rules** | | |
 | [`plus.rules`](#plusrules) | List rules | normal |
 | [`plus.rulePut`](#plusruleput) | Create or replace a rule | normal; app lock for a switched-on rule whose action can wake apps; kids mode |
-| [`plus.ruleDelete`](#plusruledelete) | Delete a rule | normal |
+| [`plus.ruleDelete`](#plusruledelete) | Delete a rule | normal, kids mode |
 | **Stats and misc** | | |
 | [`plus.summary`](#plussummary) | The Plus tab's status | normal |
 | [`plus.stats`](#plusstats) | Statistics counters | normal |
 | [`plus.setBool`](#plussetbool) | Work-side switches | normal |
 | [`plus.export`](#plusexport) | Export Plus settings | delete/expose |
-| [`plus.import`](#plusimport) | Import Plus settings | delete/expose, kids mode |
+| [`plus.import`](#plusimport) | Import Plus settings | delete/expose, app lock, kids mode |
 | **Updates and look (personal side)** | | |
 | [`main.status`](#mainstatus) | State, version, switches | normal |
 | [`main.setBool`](#mainsetbool) | Personal-side switches | normal |
@@ -543,7 +545,7 @@ How to read each entry:
 | [`plus.accessibilityLock`](automation/exposure.md#plusaccessibilitylock) | No new accessibility services on the whole phone | normal with `on=true` and no `packages`, else delete/expose |
 | [`plus.aiShield`](automation/exposure.md#plusaishield) | Assistants, smart features, streaming and AI agents | normal when every key given is `true`, else delete/expose |
 | [`plus.passwords`](automation/exposure.md#pluspasswords) | Password managers and passkey providers of the work profile | normal |
-| [`plus.passwordPolicy`](automation/exposure.md#pluspasswordpolicy) | Autofill on or off, which passkey providers | normal with only `autofill=false`, else delete/expose |
+| [`plus.passwordPolicy`](automation/exposure.md#pluspasswordpolicy) | Autofill on or off, which passkey providers | normal to read or with only `autofill=false`, else delete/expose |
 | [`plus.localNetwork`](automation/exposure.md#pluslocalnetwork) | Keep work apps off the home network (Android 17) | normal with `on=true`, else delete/expose |
 | [`plus.bluetoothContacts`](automation/exposure.md#plusbluetoothcontacts) | Work contacts for the car | normal with `on=false`, else delete/expose |
 | [`plus.calendarHide`](automation/exposure.md#pluscalendarhide) | Hide the work calendar from personal apps | normal |
@@ -586,7 +588,7 @@ How to read each entry:
 | [`plus.netDns`](automation/net.md#plusnetdns) | Encrypted DNS: choose a known provider, or off | normal to read or send `strict=true`; delete/expose with any `provider`; kids mode, owner only (leaving a family DNS or a custom address) |
 | [`plus.netDnsCustom`](automation/net.md#plusnetdnscustom) | Encrypted DNS: any DNS-over-HTTPS address | delete/expose; kids mode, owner only (leaving a family DNS or a custom address) |
 | [`plus.netSafeSearch`](automation/net.md#plusnetsafesearch) | SafeSearch and YouTube restricted mode | normal to read or set the strongest; delete/expose otherwise; kids mode, owner only (loosening) |
-| [`plus.vpnExceptions`](automation/net.md#plusvpnexceptions) | Apps allowed around the VPN's kill switch | normal to read or clear; delete/expose to allow apps |
+| [`plus.vpnExceptions`](automation/net.md#plusvpnexceptions) | Apps allowed around the VPN's kill switch | normal to read or clear; delete/expose to allow apps or with `lockdown` anything but `true` |
 | [`plus.netActivityOn`](automation/net.md#plusnetactivityon) | Android's network log on or off | normal |
 | [`plus.netActivity`](automation/net.md#plusnetactivity) | Read Android's network log | delete/expose |
 | [`plus.netActivityClear`](automation/net.md#plusnetactivityclear) | Delete the saved network log | delete/expose |
@@ -609,7 +611,7 @@ How to read each entry:
 | [`main.googleBack`](automation/appcare.md#maingoogleback) | Google apps back on the personal side (Shizuku) | normal |
 | [`plus.keepAlive`](automation/appcare.md#pluskeepalive) | The keep-alive list | normal |
 | [`plus.keepAliveSet`](automation/appcare.md#pluskeepaliveset) | Work apps that must never be stopped | normal |
-| [`main.background`](automation/appcare.md#mainbackground) | Battery setting of a work app: optimized, restricted or unrestricted (Shizuku) | normal; delete/expose with `mode=unrestricted` |
+| [`main.background`](automation/appcare.md#mainbackground) | Battery setting of a work app: optimized, restricted or unrestricted (Shizuku) | normal with `mode=default` or `mode=restricted`; delete/expose otherwise (`unrestricted`) |
 | [`main.backgroundList`](automation/appcare.md#mainbackgroundlist) | What Shelter set for background use, wake locks and standby groups | normal |
 | [`main.standbyBucket`](automation/appcare.md#mainstandbybucket) | Put work apps into one of Android's standby groups (Shizuku) | normal |
 | [`main.stopWorkApps`](automation/appcare.md#mainstopworkapps) | Stop every work app at once, or the ones named (Shizuku) | normal |
@@ -663,12 +665,12 @@ How to read each entry:
 | [`plus.modePhoneSet`](automation/auto.md#plusmodephoneset) | What a mode changes on the phone (ringer, Do Not Disturb, brightness) | normal |
 | [`main.modePhone`](automation/auto.md#mainmodephone) | Apply a mode's phone settings now | normal |
 | [`main.phone`](automation/auto.md#mainphone) | Change the ringer, Do Not Disturb, brightness or media volume | normal |
-| [`plus.modeFilter`](automation/auto.md#plusmodefilter) | App settings a mode sets while it is on | delete/expose; kids mode, owner only |
+| [`plus.modeFilter`](automation/auto.md#plusmodefilter) | App settings a mode sets while it is on | delete/expose, kids mode |
 | [`plus.appConfigApps`](automation/auto.md#plusappconfigapps) | Work apps that offer settings | normal |
 | [`plus.appConfigSchema`](automation/auto.md#plusappconfigschema) | The settings an app offers | normal |
 | [`plus.appConfigGet`](automation/auto.md#plusappconfigget) | An app's current settings | delete/expose |
-| [`plus.appConfigSet`](automation/auto.md#plusappconfigset) | Set an app's settings | delete/expose |
-| [`plus.appConfigClear`](automation/auto.md#plusappconfigclear) | Clear an app's settings | delete/expose |
+| [`plus.appConfigSet`](automation/auto.md#plusappconfigset) | Set an app's settings | delete/expose, kids mode |
+| [`plus.appConfigClear`](automation/auto.md#plusappconfigclear) | Clear an app's settings | delete/expose, kids mode |
 | [`plus.delegations`](automation/auto.md#plusdelegations) | Powers on offer, and which apps hold them | normal |
 | [`plus.delegate`](automation/auto.md#plusdelegate) | Give an app powers, or take them away | delete/expose |
 | [`main.folders`](automation/auto.md#mainfolders) | List the work folders | normal |
@@ -679,7 +681,7 @@ How to read each entry:
 | [`main.shortcut`](automation/auto.md#mainshortcut) | A home-screen shortcut with its own name and colour | normal |
 | [`plus.nfcTags`](automation/auto.md#plusnfctags) | Let NFC tags reach work apps, or not | normal to read or switch off; switching on: delete/expose |
 | [`plus.setupExport`](automation/auto.md#plussetupexport) | A mode or rule as a code to share | normal |
-| [`plus.setupImport`](automation/auto.md#plussetupimport) | Add a mode or rule from a code | normal; delete/expose with `withFilters` (not `false`); app lock for a mode with apps, and with `withSchedule=true` for a mode with a schedule; kids mode, owner only |
+| [`plus.setupImport`](automation/auto.md#plussetupimport) | Add a mode or rule from a code | normal; delete/expose with `withFilters` (not `false`); app lock for a mode with apps, and with `withSchedule=true` for a mode with a schedule; kids mode |
 | [`main.setupExport`](automation/auto.md#mainsetupexport) | A work folder as a code to share | normal |
 | [`main.setupImport`](automation/auto.md#mainsetupimport) | Add a work folder from a code | normal |
 | **[Set-up and trust](automation/guide.md)** | | |
@@ -699,7 +701,7 @@ How to read each entry:
 | [`plus.guide.openSettings`](automation/guide.md#plusguideopensettings) | Open one of the work profile's settings screens | normal, screen |
 | [`plus.guide.openStore`](automation/guide.md#plusguideopenstore) | Open an app's page in the work profile's app store | normal, screen |
 | [`plus.guide.reportUrl`](automation/guide.md#plusguidereporturl) | A ready GitHub issue about how an app behaves | normal |
-| [`plus.guide.keeper`](automation/guide.md#plusguidekeeper) | Read or switch the sharing keeper | normal |
+| [`plus.guide.keeper`](automation/guide.md#plusguidekeeper) | Read or switch the sharing keeper | normal (an `on` that is not `true` or `false`: delete/expose) |
 | [`plus.guide.keeperRemember`](automation/guide.md#plusguidekeeperremember) | Keep sharing as it is now | normal |
 | [`plus.guide.keeperCheck`](automation/guide.md#plusguidekeepercheck) | Put back dropped sharing settings now | delete/expose |
 | [`plus.guide.self`](automation/guide.md#plusguideself--mainguideself) | Shelter's permissions and data use in the work profile | normal |
@@ -1308,9 +1310,9 @@ Make a VPN app the work profile's always-on VPN, or remove it. Shelter's interne
 | `package` | text | no | The VPN app. Leave out to remove the always-on VPN. |
 | `lockdown` | boolean | no | Block all traffic while the VPN is not connected. |
 
-On Android 10 and later, while lockdown stays on, the apps allowed around the lockdown ([`plus.vpnExceptions`](automation/net.md#plusvpnexceptions)) are kept, also when you switch to another VPN app. Apps that are frozen or not installed, and the VPN app itself, drop out of that list. With lockdown off, or with Shelter's own VPN, there are no such apps: after switching lockdown on again, choose them again.
+On Android 10 and later, while lockdown stays on, the apps allowed around the lockdown ([`plus.vpnExceptions`](automation/net.md#plusvpnexceptions)) are kept, also when you switch to another VPN app. Apps that are frozen or not installed, and the VPN app itself, drop out of that list. With lockdown off, or with Shelter's own VPN, there are no such apps: after switching lockdown on again, choose them again. `plus.vpnExceptions` then lists the apps you chose last that could be allowed again as `dropped`, and Shelter's page offers "Allow your apps again".
 
-**Returns:** nothing extra. Errors: *That app is not installed in the work profile*, *That app does not support always-on VPN*. While a kids mode is on and the ad and tracker filter is on, the command is refused (`ok=false`, `kidsLocked=true`), because another VPN, or none, would end the filter.
+**Returns:** nothing extra. Errors: *That app is not installed in the work profile*, *That app does not support always-on VPN*. While a kids mode is on and the ad and tracker filter is on, the command is refused (`ok=false`, `kidsLocked=true`), because another VPN, or none, would end the filter. Automation apps cannot get past this. Shelter's Network page (its VPN chooser and the VPN helper) asks for the screen lock instead and then makes the change for the owner.
 **Access:** delete/expose: it takes the profile's one VPN slot, or empties it, which ends Shelter's internet block and filter, or your own VPN.
 
 ```sh
@@ -1374,7 +1376,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.vpnLockdown`
 
-Switch lockdown (no traffic without the VPN) on or off for the current always-on VPN. On Android 10 and later, `on=true` while lockdown is already on keeps the apps allowed around it ([`plus.vpnExceptions`](automation/net.md#plusvpnexceptions)), except frozen or uninstalled ones. Switching lockdown off ends that list; after switching it on again, choose the apps again.
+Switch lockdown (no traffic without the VPN) on or off for the current always-on VPN. On Android 10 and later, `on=true` while lockdown is already on keeps the apps allowed around it ([`plus.vpnExceptions`](automation/net.md#plusvpnexceptions)), except frozen or uninstalled ones. Switching lockdown off ends that list; after switching it on again, choose the apps again (`plus.vpnExceptions` lists them as `dropped`; Shelter's page offers "Allow your apps again").
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -1561,7 +1563,7 @@ Create a mode, or replace one with the same `id`. **The whole mode is replaced:*
 | `mode` | object | yes | The mode, with the fields shown under `plus.modes`. Leave out `id` (or send `""`) to create a new mode. `apps` and `personal` must be JSON arrays. Defaults: `name` `"?"`, `kids` `false`, `minute` `-1`, `days` `127`. A mode sent without `phone` keeps the phone settings it had. The mode's app settings are never changed here (a `filters` field is ignored): use [`plus.modeFilter`](automation/auto.md#plusmodefilter). |
 
 **Returns:** `id` (text): the mode's id. Refused with *Missing argument: mode (a JSON object in args)* without `mode`.
-**Access:** normal. Needs the `args` JSON. **App lock** when the mode has `apps` or a time of day (`minute` `0` or more): a schedule, a rule or the calendar mode can switch to it later and wake its apps. **Kids mode:** while a kids mode is on, only the owner may create, change or delete modes; Shelter asks for the phone's unlock prompt, and without it the answer is `ok=false`, `kidsLocked=true`, *Kids mode is on. Only the owner can change modes, rules or the calendar mode, or bring back saved settings: unlock when Shelter asks.*
+**Access:** normal. Needs the `args` JSON. **App lock** when the mode has `apps` or a time of day (`minute` `0` or more): a schedule, a rule or the calendar mode can switch to it later and wake its apps. **Kids mode:** while a kids mode is on, only the owner may create, change or delete modes; Shelter asks for the phone's unlock prompt, and without it the answer is `ok=false`, `kidsLocked=true`, *Kids mode is on. Only the owner can change modes, rules, app settings or the calendar mode, or bring back saved settings: unlock when Shelter asks.*
 
 ```sh
 adb shell 'am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.modePut --es args "{\"mode\":{\"name\":\"Work\",\"apps\":[\"com.example.mail\",\"com.example.chat\"],\"minute\":540,\"days\":31}}"'
@@ -1588,7 +1590,7 @@ Switch to a mode, by name or by id. `name` wins if both are given. **With neithe
 | `name` | text | no | The mode's name, any upper/lower case. |
 | `id` | text | no | The mode's id. |
 
-**Returns:** `name` (text: the new mode's name, `""` = none), `kids` (boolean), `personalOn`, `personalOff` (text lists: personal apps to be turned on/off), `phone` (text: the mode's phone settings, see `plus.modes`; to apply them from an automation app, send [`main.modePhone`](automation/auto.md#mainmodephone) afterwards).
+**Returns:** `name` (text: the new mode's name, `""` = none), `kids` (boolean), `personalOn`, `personalOff` (text lists: personal apps to be turned on/off), `phone` (text: the mode's phone settings, see `plus.modes`). The personal side changes the phone settings a moment later when the work profile tells it over the link (**Sync Work Screenshots** on). Only without the link, send [`main.modePhone`](automation/auto.md#mainmodephone) afterwards.
 Errors: *No mode called …*, *Unknown mode*, and, while a kids mode is on and the owner did not unlock, *Kids mode is on. Only the owner can switch modes: open Shelter and unlock it.* with `kidsLocked=true`.
 **Access:** normal, app lock, kids mode (see [Setup and safety](#what-is-refused-and-when-shelter-asks-first)).
 
@@ -1913,7 +1915,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.notificationCounts`
 
-How many notifications each work app shows right now (group summaries not counted). Empty without notification access.
+How many notifications each work app shows right now. Group summaries are not counted, and neither are Shelter's own notifications in the work profile (its watcher, the "New message" copies of disguised notifications). Empty without notification access.
 
 **Arguments:** none.
 **Returns:** `counts` (object, *json only*): `{ "<package>": number }`.
@@ -1974,7 +1976,7 @@ Switch the ad and tracker filter for work apps on or off, or choose how cut-off 
 | `soft` | boolean | no | If sent, **only** this is changed: `true` keeps the filter running while apps are cut off and blocks those apps by refusing their lookups; `false` gives cut-off apps a full block and pauses the filter. In a kids mode the filter never pauses: cut-off apps then get the `true` kind of block. |
 
 **Returns:** `on` (boolean). On error the filter stays off.
-While a kids mode is on, switching the filter off (while it is on) and any change of `soft` (while the filter is on) are refused with `ok=false`, `kidsLocked=true` and *Kids mode is on. Only the owner can switch the filter off or loosen it: leave kids mode in Shelter first.* Automation apps cannot get past this.
+While a kids mode is on, switching the filter off (while it is on) and any change of `soft` (while the filter is on) are refused with `ok=false`, `kidsLocked=true` and *Kids mode is on. Only the owner can switch the filter off or loosen it: change it in Shelter, which asks for the screen lock.* Automation apps cannot get past this; Shelter's Network page asks for the screen lock and then makes the change.
 **Access:** normal to switch the filter on, or to set `soft`. Switching it off (`on=false`, or any value other than `true`) needs "Allow commands that can delete or expose data": SafeSearch and the filter lists stop with it.
 
 ```sh
@@ -2002,9 +2004,10 @@ Always allow or always block a domain (and its subdomains), or go back to the bu
 | `domain` | text | yes | e.g. `ads.example.com`. |
 | `rule` | text | no | `allow`, `block`, or `clear` (default). |
 
-While a kids mode is on, `rule=allow` for a domain not yet allowed, and `rule=clear` (or any value other than `allow` or `block`) for a domain on your block list, are refused with `ok=false`, `kidsLocked=true`: they could open an adult site. `rule=block` is always allowed. Automation apps cannot get past this; the owner leaves the kids mode in Shelter first.
+While a kids mode is on, `rule=allow` for a domain not yet allowed, and `rule=clear` (or any value other than `allow` or `block`) for a domain on your block list, are refused with `ok=false`, `kidsLocked=true`: they could open an adult site. `rule=block` is always allowed. The answer then says *Kids mode is on. Only the owner can switch the filter off or loosen it: change it in Shelter, which asks for the screen lock.* Automation apps cannot get past this; in Shelter, the filter's log asks for the screen lock and then makes the change.
 
-**Returns:** nothing extra. **Access:** normal.
+**Returns:** nothing extra.
+**Access:** normal with `rule=block`. Any other request (`rule=allow`, `rule=clear`, another value, or no `rule`, which means `clear`) needs "Allow commands that can delete or expose data": it can let a blocked domain through.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.dnsRule --es domain ads.example.com --es rule block
@@ -2096,7 +2099,8 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 |---|---|---|---|
 | `id` | text | yes | The rule's id. |
 
-**Returns:** nothing extra. **Access:** normal.
+**Returns:** nothing extra.
+**Access:** normal; kids mode. While a kids mode is on, only the owner may delete a rule (deleting the rule that switches the kids mode on each morning would end it). Shelter asks for the phone's unlock prompt ("Kids mode is on: unlock to make this change") and then deletes it for the owner; without the unlock the answer is `ok=false`, `kidsLocked=true`, *Kids mode is on. Only the owner can change modes, rules, app settings or the calendar mode, or bring back saved settings: unlock when Shelter asks.* The Rules page asks for the unlock too.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.ruleDelete --es id lq3m0b7c
@@ -2155,7 +2159,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.export`
 
-Export the Shelter Plus settings kept in the work profile (modes, limits, rules, quarantine lists, filter rules, the small-team kit in use…). Private, secret and momentary entries are never exported: no notification history, no notification or chat logs, no codes and no recovery code check values, no public address, no logs, no caches, no running sessions.
+Export the Shelter Plus settings kept in the work profile (modes, limits, rules, quarantine lists, filter rules, the small-team kit in use, the lists of apps of the [Who can see in](automation/exposure.md) page…). Private, secret and momentary entries are never exported: no notification history, no notification or chat logs, no codes and no recovery code check values, no public address, no logs, no caches, no running sessions.
 
 When another app asks (rather than Shelter's own backup screens), the export also leaves out the break-through list (names of people), the custom DNS address, the home country of the trip packs and each mode's app settings. [`plus.import`](#plusimport) then keeps the app settings the modes already have.
 
@@ -2169,14 +2173,14 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.import`
 
-Import what `plus.export` produced. Only the work profile's Plus entries are taken (`plus_…`, and the small-team kit: `life_kit`, `life_kit_policies`, `life_kit_keep`), and never the private, secret or momentary entries that are never exported; alarms, the watcher and the VPN are brought in line afterwards. A mode imported without its app settings keeps the ones it has here.
+Import what `plus.export` produced. Only the work profile's Plus entries are taken (`plus_…`; the small-team kit: `life_kit`, `life_kit_policies`, `life_kit_keep`; and the lists of apps of the Who can see in page: `exposure_banking`, `exposure_disguise`, `exposure_contacts_apps`, `exposure_callerid_apps`), and never the private, secret or momentary entries that are never exported. Afterwards alarms, the watcher and the VPN are brought in line, and the feature pages put their policies in place at once (a restored list of apps that may see work contacts, for example). A mode imported without its app settings keeps the ones it has here.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `json` | text | yes | The exported text. |
 
 **Returns:** `count` (whole number: settings taken over).
-**Access:** delete/expose; kids mode (while a kids mode is on only the owner may import, as for `plus.modePut`: an import could replace the kids mode, its rules and the filter's settings).
+**Access:** delete/expose; app lock, always (saved settings can bring switched-on rules that unfreeze apps or switch modes, and modes with a time of day, which wake apps later without asking); kids mode (while a kids mode is on only the owner may import, as for `plus.modePut`: an import could replace the kids mode, its rules and the filter's settings).
 
 ```sh
 adb shell 'am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.import --es json "{\"plus_shake\":{\"t\":\"b\",\"v\":true}}"'
@@ -2321,7 +2325,7 @@ The newer pages of the Plus tab each have a reference of their own, with every c
 
 Lock the work profile now, after a while without use, or as soon as you leave the work apps; make its lock stronger; pause the whole profile through Shizuku; and set a new work PIN with a recovery code if you forget it. Commands `plus.lock*` and `main.lock*`, events `work_locked`, `work_pin_recovered`, `work_paused`, `work_resumed`, `work_resume_asked`, `work_pause_failed`. Reference: [docs/automation/lock.md](automation/lock.md).
 
-Commands can make the work lock stronger with normal access; making it weaker needs delete/expose (`plus.lockStrong`). While border mode is on, the stricter of its lock times and your own applies. A daily resume time (`main.lockPauseSchedule` with `resumeAt`) is behind the app lock, like `main.lockResume`.
+Commands can make the work lock stronger with normal access; making it weaker needs delete/expose (`plus.lockStrong`). While border mode is on, the stricter of its lock times and your own applies. When the work lock is set, changed or removed, Android tells Shelter, which puts the Locking settings in place at once. A daily resume time (`main.lockPauseSchedule` with `resumeAt`) is behind the app lock, like `main.lockResume`.
 
 #### Safety
 
@@ -2343,7 +2347,7 @@ The newer parts of the Notifications page: replies from the watch and the car, w
 
 Settings → Network → Shelter Plus → More network controls: Wi-Fi-only work apps, filter lists, encrypted DNS, SafeSearch, apps allowed around the VPN's kill switch, Android's own network log, and what work apps see of the network. Reference: [docs/automation/net.md](automation/net.md).
 
-Filter lists, encrypted DNS and SafeSearch work through the ad and tracker filter ([`plus.dnsFilter`](#plusdnsfilter)). Android's network log (Android 12 and later) is fetched as soon as Android announces a new batch; a slow check every 4 hours catches a batch whose announcement was missed. Reading, and changes that only add protection, are normal access; a change that could take protection away needs delete/expose. In a kids mode, changes that loosen the filter are refused to other apps (see [kids mode, owner only](#what-is-refused-and-when-shelter-asks-first)).
+Filter lists, encrypted DNS and SafeSearch work through the ad and tracker filter ([`plus.dnsFilter`](#plusdnsfilter)). Android's network log (Android 12 and later): each batch Android announces is fetched right away, by the token Android names; a slow check every 4 hours catches a batch whose announcement was missed. Reading, and changes that only add protection, are normal access; a change that could take protection away needs delete/expose. In a kids mode, changes that loosen the filter are refused to other apps (see [kids mode, owner only](#what-is-refused-and-when-shelter-asks-first)).
 
 #### App care
 
@@ -2380,7 +2384,7 @@ These can be done on Shelter's screens but have no command (or only a partial on
 | File Shuttle, sending or moving files and folders, folder sync from personal to work, file rescue | Files page |
 | Verification-code copy ("Two accounts" page) | Plus tab |
 | Shelter's own lock, "Lock work apps opened through Shelter", calculator disguise, decoy | Deliberately screen-only |
-| Leaving a kids mode without the owner | Deliberately impossible |
+| Leaving a kids mode without the owner | Tiles, links and other apps cannot leave a kids mode without the owner's unlock; schedules and rules the owner made may end it (see [auto.md](automation/auto.md#kids-mode)) |
 | Backing up and restoring all of Shelter's settings | Settings screen (`plus.export` / `plus.import` cover only the Plus settings of the work profile) |
 | Downloading and installing an update | Updates page (`main.updateCheck` only checks) |
 
@@ -2589,11 +2593,11 @@ Shelter has not finished setting up the work profile on this phone.
 **"Shelter's lock was not answered"**
 The app-lock or kids-mode prompt was dismissed. Commands that wake apps show the phone's unlock prompt when "Lock work apps opened through Shelter" is on (not again within a minute of unlocking). A macro running while you are away from the phone will wait for that prompt; plan for it.
 
-**"Kids mode is on. Only the owner can switch modes …" or "… can change modes, rules or the calendar mode, or bring back saved settings …" (`kidsLocked=true`)**
-Unlock when asked. If the phone has no screen lock, open Shelter to leave the kids mode or make the change there. Shelter asks again when the work profile reports a kids mode the personal side did not know about; if the unlock prompt is dismissed, the work profile's refusal is the answer. `plus.modeFilter` and `plus.setupImport` get no unlock prompt when another app sends them: make those changes on Shelter's own pages, which ask for the unlock.
+**"Kids mode is on. Only the owner can switch modes …" or "… can change modes, rules, app settings or the calendar mode, or bring back saved settings …" (`kidsLocked=true`)**
+Unlock when asked. If the phone has no screen lock, open Shelter to leave the kids mode or make the change there. Shelter asks again when the work profile reports a kids mode the personal side did not know about; if the unlock prompt is dismissed, the work profile's refusal is the answer.
 
 **"Kids mode is on. Only the owner can switch the filter off or loosen it …" or "Kids mode is on. Only the owner can loosen this protection …" (`kidsLocked=true`)**
-Switching the ad filter off, changing `soft`, allowing a domain, removing a blocked one, changing the always-on VPN while the filter is on, and loosening SafeSearch, the filter lists or the DNS are never possible from another app during a kids mode. Make the change in Shelter: the Network page (the filter and `soft`), the filter's log (rules per domain) and More network controls ask for the screen lock and then make it. To change the always-on VPN, leave the kids mode first.
+Switching the ad filter off, changing `soft`, allowing a domain, removing a blocked one, changing the always-on VPN while the filter is on, and loosening SafeSearch, the filter lists or the DNS are never possible from another app during a kids mode. Make the change in Shelter: the Network page (the filter, `soft`, the VPN chooser and the VPN helper), the filter's log (rules per domain) and More network controls ask for the screen lock and then make it.
 
 **"Restart your phone once, then try again. …"**
 After an update Android sometimes keeps Shelter's old rights until the next restart.
