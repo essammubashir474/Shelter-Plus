@@ -1,0 +1,398 @@
+# Second phone life: automation commands
+
+Commands of the feature group **FeatLife** (`plus/FeatLife.java`): contacts for work apps, busy
+times, Quick Share, bank and UPI apps, driver set-up, games, the small-team kit, opens per day,
+"Ask for more time", personal-app limits and bedtime, and the assisted space. They work like every
+other command of the automation API (see [../AUTOMATION.md](../AUTOMATION.md)): send the activity
+intent `net.typeblog.shelter.api.COMMAND` with the extra `command`, and read the broadcast
+`net.typeblog.shelter.api.RESULT`. Every result has `ok` (and `error` when `ok` is false).
+
+**Access** column:
+
+- **normal**: needs "Let other apps control Shelter".
+- **delete or expose data**: also needs "Allow commands that can delete or expose data".
+- **app lock**: wakes (unfreezes, unpauses) apps, so Shelter asks for the fingerprint or screen
+  lock first when "lock opening work apps" is on.
+- **main side**: answered by the Shelter of the personal profile (names start with `main.`).
+
+Lists can be sent as a JSON array inside the `args` extra (`--es args '{"keys":["a","b"]}'`) or,
+for arguments ending in `packages`, as one text with commas. JSON data (`contacts`, `blocks`,
+`kit`) is sent as one text extra.
+
+All adb examples start with:
+
+    adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity
+
+shortened below to `am start ...`.
+
+---
+
+## Contacts for work apps (contact bridge)
+
+Personal contacts you pick are copied into a plain address book inside the work profile, so a
+second WhatsApp shows names without seeing your whole address book. Shelter only ever changes or
+removes the copies it made itself.
+
+### main.contactsChoice
+
+Reads, or replaces, which personal contacts are copied.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `keys` | list of text | no | Lookup keys of the people to copy (replaces the list) |
+| `groups` | list of text | no | Ids of contact labels (groups) whose members are copied (replaces the list) |
+
+Returns: `keys` (list), `groups` (list), `last` (ms, last copy), `canRead` (Shelter may read contacts).
+Access: main side, normal.
+
+    am start ... --es command main.contactsChoice
+
+### main.contactsSync
+
+Reads the chosen contacts in the personal profile and writes them into the work profile (in the
+background; the answer does not wait for the writing). Run it once a day to keep the copies up to
+date. Needs the contacts permission, given once on the Second phone life page.
+
+No arguments. Returns: `count` (contacts sent). Access: main side, normal.
+
+    am start ... --es command main.contactsSync
+
+### plus.contactsWrite
+
+Writes contacts into the work profile's address book. Used by `main.contactsSync` and by Shelter's
+own page.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `contacts` | text (JSON array) | yes | `[{"key":"k1","name":"Ana","phones":[["+15550100",2,""]],"emails":[["a@example.com",1,""]],"org":"Shop"}]`; phone and e-mail types are Android's (2 = mobile) |
+| `replace` | boolean | no (true) | Remove the copies of anyone not in the list |
+| `background` | boolean | no (false) | Answer at once and write afterwards |
+
+Returns: `added`, `updated`, `removed`, `count`. Access: normal.
+
+    am start ... --es command plus.contactsWrite --es contacts '[{"key":"test1","name":"Test Person","phones":[["+15550100",2,""]]}]' --ez replace false
+
+### plus.contactsInfo
+
+No arguments. Returns: `count` (copies in the work profile), `last` (ms). Access: normal.
+
+    am start ... --es command plus.contactsInfo
+
+### plus.contactsClear
+
+Deletes every copy Shelter made in the work profile. Personal contacts are not touched.
+No arguments. Returns: `removed`. Access: delete or expose data.
+
+    am start ... --es command plus.contactsClear
+
+---
+
+## Busy times for work calendars
+
+Start and end times of personal calendar events are copied into a calendar of Shelter's own
+inside the work profile ("Personal (busy)", events titled "Busy"). Titles, places and people never
+cross. The calendar stays on the phone.
+
+### main.busySync
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `days` | number | no (page setting, 14) | How many days ahead, 1 to 60 |
+| `allDay` | boolean | no (page setting, false) | Include all-day events |
+
+Returns: `count` (busy blocks sent; the writing happens in the background). Access: main side, normal.
+
+    am start ... --es command main.busySync --ei days 14
+
+### plus.busyWrite
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `blocks` | text (JSON array) | yes | `[[startMs, endMs], ...]`, at most 1000; replaces every block written before |
+| `background` | boolean | no (false) | Answer at once and write afterwards |
+
+Returns: `count`. Access: normal.
+
+    am start ... --es command plus.busyWrite --es blocks '[[1767254400000,1767258000000]]'
+
+### plus.busyInfo
+
+No arguments. Returns: `on` (the calendar exists), `count` (busy blocks), `last` (ms). Access: normal.
+
+    am start ... --es command plus.busyInfo
+
+### plus.busyClear
+
+Removes Shelter's busy calendar from the work profile. No arguments. Access: delete or expose data.
+
+    am start ... --es command plus.busyClear
+
+---
+
+## Quick Share from work apps
+
+### plus.quickShare
+
+Shows or hides "Quick Share (via personal)" in the share menu of work apps. Without `on` it only
+reports.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `on` | boolean | no | Show (true) or hide (false) the share entry |
+
+Returns: `on`, `target` (the Quick Share package found on this phone, empty if none). Access: normal.
+
+    am start ... --es command plus.quickShare --ez on true
+
+---
+
+## Bank and UPI apps that check the SIM
+
+### plus.simCheck
+
+Lists the work apps that ask to send SMS, and known UPI, wallet and bank apps that bind the account
+to the SIM by SMS. No arguments.
+
+Returns: `packages`, `labels` (lists), `known`, `requestsSms`, `smsAllowed`, `phoneAllowed`
+(true/false per app, same order), `smsBlocked` (Android does not let this work profile send SMS),
+`telephony`. Access: normal.
+
+    am start ... --es command plus.simCheck
+
+### plus.simAllowSms
+
+Gives one work app the SMS and phone-state permissions it asks for (only those). Android may still
+refuse some.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | The work app |
+
+Returns: `allowed`, `refused` (lists of permission names). Access: delete or expose data.
+
+    am start ... --es command plus.simAllowSms --es package com.phonepe.app
+
+---
+
+## Driver set-up
+
+### plus.driverCheck
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | A work app |
+
+Returns: `label`, `frozen`, `paused`, `autoFreeze` (Shelter's automation may freeze it), `limited`
+(has a daily limit), `internetOnlyOpen`, `location`, `wantsBackgroundLocation`,
+`backgroundLocation`, `notifications`, `batteryUnrestricted`. Access: normal.
+
+    am start ... --es command plus.driverCheck --es package com.ubercab.driver
+
+### plus.driverSetup
+
+Does what the profile owner can for a driver app: unfreezes and unpauses it, sets "never freeze
+automatically", lifts Shelter's daily limits on it, gives it background internet and allows its
+notifications. Location "all the time" and the battery exemption stay the user's to switch on.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | A work app |
+
+Returns: the same keys as `plus.driverCheck`, after the changes. Access: app lock.
+
+    am start ... --es command plus.driverSetup --es package com.ubercab.driver
+
+---
+
+## Games in both spaces
+
+### plus.games
+
+Lists the games in the work profile. No arguments. Returns: `packages`, `labels`. Access: normal.
+
+    am start ... --es command plus.games
+
+---
+
+## Small-team set-up kit
+
+A kit is a small JSON text:
+
+    {"kind":"shelter-team-kit","version":1,"name":"Corner Shop",
+     "apps":["com.whatsapp.w4b"],"policies":["block_screenshots","block_clipboard_out"]}
+
+`policies` may only name `block_screenshots`, `block_clipboard_out`, `block_unknown_sources`,
+`block_printing` and `hide_lockscreen_notifications`; a kit can only switch restrictions on.
+
+### plus.kitApply
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `kit` | text (JSON object) | yes | The kit |
+
+Switches the kit's restrictions on and remembers the kit. Installing the apps is left to the user
+(Shelter's page copies them from the personal profile or opens their store page).
+Returns: the keys of `plus.kitInfo`, and `warning` if a restriction could not be set. Access: normal.
+
+    am start ... --es command plus.kitApply --es kit '{"kind":"shelter-team-kit","version":1,"name":"Shop","apps":["com.whatsapp.w4b"],"policies":["block_screenshots"]}'
+
+### plus.kitInfo
+
+No arguments. Returns: `active`, `name`, `apps` (list), `missing` (not installed in the work
+profile yet), `policies` (list). Access: normal.
+
+    am start ... --es command plus.kitInfo
+
+### plus.kitLeave
+
+Leaving the job: removes every app of the kit from the work profile (their data goes with them;
+if Android wants a confirmation, the app is emptied and frozen and a notification asks), and lifts
+only the restrictions the kit switched on. No arguments. Returns: `count` (apps being removed).
+Access: delete or expose data.
+
+    am start ... --es command plus.kitLeave
+
+---
+
+## Opens per day and "Ask for more time" (work apps)
+
+The result of `plus.focus` also carries `openLimits` (package -> opens a day), `opensToday`,
+`bonusMinutes` and `bonusOpens` (extra minutes and opens granted for today).
+
+### plus.openLimit
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | A work app |
+| `opens` | number | yes | Opens allowed a day; 0 removes the limit |
+
+Returns: `ok`. Access: normal.
+
+    am start ... --es command plus.openLimit --es package com.instagram.android --ei opens 5
+
+### plus.moreTime
+
+Extra minutes and/or opens for today; an app paused by its limit is back right away.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | A work app |
+| `minutes` | number | one of the two | Extra minutes for today (up to 1440) |
+| `opens` | number | one of the two | Extra opens for today (up to 100) |
+
+Returns: `unpaused`, `bonusMinutes`, `bonusOpens`. Access: app lock.
+
+    am start ... --es command plus.moreTime --es package com.instagram.android --ei minutes 15
+
+---
+
+## Personal apps: limits and bedtime (needs Shizuku)
+
+Personal apps are paused through Shizuku. Shizuku must be running and must allow Shelter; time is
+counted from the personal profile's usage access.
+
+### main.personalLimits
+
+No arguments. Returns: `limits` (package -> minutes), `limitedToday` (list), `bedtimeApps` (list),
+`bedtimeFrom`, `bedtimeTo` (minute of the day, -1 = off), `bedtimeNow`, `usageAccess`, `shizuku`,
+`shizukuAllowed`, `usageToday` (package -> ms). Access: main side, normal.
+
+    am start ... --es command main.personalLimits
+
+### main.personalLimit
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | A personal app (Shelter, Shizuku, Settings, the phone, messages and home screen apps are refused) |
+| `minutes` | number | yes | Minutes a day; 0 removes the limit |
+
+Returns: `ok`. Access: main side, normal.
+
+    am start ... --es command main.personalLimit --es package com.google.android.youtube --ei minutes 60
+
+### main.personalBedtime
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `packages` | list of text | no (keeps the list) | Personal apps paused at bedtime |
+| `from` | number | yes | Minute of the day bedtime starts; -1 turns bedtime off |
+| `to` | number | yes unless `from` is -1 | Minute of the day it ends |
+
+Returns: `ok`. Access: main side, normal.
+
+    am start ... --es command main.personalBedtime --es packages com.google.android.youtube,com.instagram.android --ei from 1320 --ei to 420
+
+### main.personalMoreTime
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | A personal app |
+| `minutes` | number | yes | Extra minutes for today |
+
+Returns: `ok`. Access: main side, app lock.
+
+    am start ... --es command main.personalMoreTime --es package com.google.android.youtube --ei minutes 15
+
+### main.personalReleaseAll
+
+Gives back every personal app Shelter paused, ends today's limits and the rest of tonight's
+bedtime. No arguments. Returns: `count`. Access: main side, app lock.
+
+    am start ... --es command main.personalReleaseAll
+
+### main.personalCheck
+
+Looks at the time used right now and pauses what reached its limit. No arguments. Returns the keys
+of `main.personalLimits`. Access: main side, normal.
+
+    am start ... --es command main.personalCheck
+
+---
+
+## Assisted space for older relatives
+
+### plus.assisted
+
+No arguments. Returns: `on` (no installs, no unknown sources, no screenshots or screen sharing of
+work apps). Access: normal.
+
+    am start ... --es command plus.assisted
+
+### plus.assistedOn
+
+Switches the three restrictions on in the work profile. No arguments. Returns: `on`. Access: normal.
+
+    am start ... --es command plus.assistedOn
+
+### plus.assistedOff
+
+Switches them off again. No arguments. Returns: `on`. Access: delete or expose data.
+
+    am start ... --es command plus.assistedOff
+
+### main.helperShortcut
+
+Asks the home screen to add a "Call <name>" button that opens the phone app with the number typed
+in (the person still presses call).
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `name` | text | no ("my helper") | Who is called |
+| `number` | text | yes | The phone number |
+
+Returns: `ok`. Access: main side, normal.
+
+    am start ... --es command main.helperShortcut --es name Sara --es number +15550100
+
+---
+
+## Events
+
+Sent as the broadcast `net.typeblog.shelter.api.EVENT` (work-profile events need "Sync Work
+Screenshots" on, like every work event):
+
+| Event | From | Extras |
+|---|---|---|
+| `limit_reached` | work | `package`, `label`, `kind` (`minutes` or `opens`) |
+| `more_time` | work | `package`, `minutes`, `opens` |
+| `personal_limit_reached` | personal | `package`, `label` |

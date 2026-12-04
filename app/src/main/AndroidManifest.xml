@@ -69,6 +69,12 @@
     <!-- ==== end of FeatAppCare permissions ==== -->
 
     <!-- ==== Permissions of feature group FeatLife go between these lines ==== -->
+    <!-- Contact bridge: the personal side reads only the contacts the user picks (asked for when -->
+    <!-- the user starts); inside the work profile Shelter writes its copies there -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <!-- Busy blocks: a calendar of Shelter's own inside the work profile (READ_CALENDAR is above) -->
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <!-- ==== end of FeatLife permissions ==== -->
 
     <!-- ==== Permissions of feature group FeatAuto go between these lines ==== -->
@@ -695,6 +701,29 @@
         <!-- ==== end of FeatAppCare ==== -->
 
         <!-- ==== Feature group FeatLife: its components go between these lines ==== -->
+        <!-- "Ask for more time": opened from the notification that a daily limit was reached; -->
+        <!-- a parent approves with the phone's own lock -->
+        <activity android:name=".ui.MoreTimeActivity"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="false" />
+        <!-- "Quick Share (via personal)" in the share menu of work apps. Off until switched on, -->
+        <!-- and only ever switched on inside the work profile. -->
+        <activity android:name=".ui.QuickShareActivity"
+            android:label="@string/life_qs_label"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
         <!-- ==== end of FeatLife ==== -->
 
         <!-- ==== Feature group FeatAuto: its components go between these lines ==== -->

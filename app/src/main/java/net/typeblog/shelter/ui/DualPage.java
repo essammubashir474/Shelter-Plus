@@ -104,6 +104,14 @@ public class DualPage extends PlusPage {
         if (on && !access) text(code, getString(R.string.dual_code_no_access));
         text(code, getString(R.string.dual_code_privacy));
 
+        // ---- a second number (FeatLife) ----
+        PreferenceCategory number = section(screen, R.string.life_number);
+        item(number, R.string.life_number_guide, R.string.life_number_guide_desc, R.drawable.ic_p_help,
+                () -> message(getString(R.string.life_number_guide), getString(R.string.life_number_text)));
+
+        // ---- bank and UPI apps that check the SIM (FeatLife) ----
+        buildSimHelper(section(screen, R.string.life_sim));
+
         // ---- sets ----
         PreferenceCategory sets = section(screen, R.string.dual_sets);
         for (Object[] set : SETS) {
@@ -133,6 +141,79 @@ public class DualPage extends PlusPage {
         PreferenceCategory compat = section(screen, R.string.dual_compat);
         item(compat, R.string.dual_compat_list, R.string.dual_compat_list_desc, R.drawable.ic_p_help,
                 () -> message(getString(R.string.dual_compat_list), getString(R.string.dual_compat_text)));
+    }
+
+    // ---- SIM-binding helper ----
+
+    private void buildSimHelper(PreferenceCategory sim) {
+        text(sim, getString(R.string.life_sim_intro));
+        Bundle s = workQuiet(net.typeblog.shelter.plus.FeatLife.SIM_CHECK, null);
+        if (s == null || !s.getBoolean("ok")) {
+            text(sim, getString(R.string.plus_work_unreachable));
+            return;
+        }
+        if (s.getBoolean("smsBlocked")) text(sim, getString(R.string.life_sim_blocked));
+        // Apps that hand their SMS to the Messages app: the personal one can send it, if text
+        // message links may leave the work profile (the same switch as on the Sharing page)
+        addPolicy(sim, net.typeblog.shelter.util.ProfilePolicies.LINKS_WORK_TO_PERSONAL_OTHER,
+                R.string.life_sim_links, R.string.life_sim_links_desc);
+        ArrayList<String> pkgs = s.getStringArrayList("packages");
+        ArrayList<String> labels = s.getStringArrayList("labels");
+        boolean[] known = s.getBooleanArray("known");
+        boolean[] wantsSms = s.getBooleanArray("requestsSms");
+        boolean[] smsAllowed = s.getBooleanArray("smsAllowed");
+        if (pkgs == null || labels == null || known == null || wantsSms == null || smsAllowed == null || pkgs.isEmpty()) {
+            text(sim, getString(R.string.life_sim_none));
+        } else {
+            for (int i = 0; i < pkgs.size(); i++) {
+                String pkg = pkgs.get(i), label = labels.get(i);
+                boolean asks = wantsSms[i], allowed = smsAllowed[i];
+                String summary = getString(known[i] ? R.string.life_sim_known : R.string.life_sim_asks)
+                        + "\n" + getString(!asks ? R.string.life_sim_status_none
+                        : allowed ? R.string.life_sim_status_allowed : R.string.life_sim_status_refused);
+                item(sim, label, summary, R.drawable.ic_p_sms, () -> simActions(pkg, label, asks && !allowed));
+            }
+        }
+        item(sim, R.string.life_sim_why, R.string.life_sim_why_desc, R.drawable.ic_p_help,
+                () -> message(getString(R.string.life_sim_why), getString(R.string.life_sim_why_text)));
+    }
+
+    private void simActions(String pkg, String label, boolean canAllow) {
+        List<String> options = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
+        if (canAllow) {
+            options.add(getString(R.string.life_sim_allow));
+            actions.add(() -> confirm(getString(R.string.life_sim_allow), getString(R.string.life_sim_allow_confirm, label),
+                    getString(R.string.life_sim_allow), () -> {
+                        Bundle r = work(net.typeblog.shelter.plus.FeatLife.SIM_ALLOW, args("package", pkg));
+                        if (r == null || !r.getBoolean("ok")) return;
+                        ArrayList<String> given = r.getStringArrayList("allowed");
+                        ArrayList<String> refused = r.getStringArrayList("refused");
+                        message(label, getString(R.string.life_sim_allow_result,
+                                given == null || given.isEmpty() ? "-" : String.join(", ", given),
+                                refused == null || refused.isEmpty() ? "-" : String.join(", ", refused)));
+                        refresh();
+                    }));
+        }
+        options.add(getString(R.string.life_sim_keep_personal));
+        actions.add(() -> confirm(getString(R.string.life_sim_keep_personal), getString(R.string.life_sim_keep_personal_text, label),
+                getString(R.string.life_sim_freeze_copy), () -> {
+                    Bundle a = new Bundle();
+                    a.putStringArray("packages", new String[]{pkg});
+                    a.putBoolean("frozen", true);
+                    work(net.typeblog.shelter.services.ServiceCommands.SET_FROZEN, a);
+                    refresh();
+                }));
+        options.add(getString(R.string.life_open_app_settings));
+        actions.add(() -> {
+            expectReturn();
+            net.typeblog.shelter.util.Utility.openWorkProfileSettings(requireContext(), "app_details", pkg);
+        });
+        new AlertDialog.Builder(requireContext())
+                .setTitle(label)
+                .setItems(options.toArray(new String[0]), (d, which) -> actions.get(which).run())
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private List<String> installedOf(String[] pkgs) {
