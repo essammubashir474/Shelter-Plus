@@ -32,6 +32,16 @@ final class ListStyle {
         return get(PREF_GRID, false);
     }
 
+    // Dialogs shown by Shelter's screen-less activities (tile, widget, automation): light or dark
+    // like the rest of Shelter
+    static int dialogTheme(android.content.Context context) {
+        // These are plain activities, so the app's own light/dark choice is not applied to them
+        int choice = LocalStorageManager.getInstance().getInt(LookPage.PREF_THEME, 0);
+        boolean dark = choice == 2 || (choice == 0 && HubFragment.night(context));
+        return dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
+                : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+    }
+
     // Simple view: fewer cards on the Plus tab
     static final String PREF_SIMPLE = "plus_simple_view";
 

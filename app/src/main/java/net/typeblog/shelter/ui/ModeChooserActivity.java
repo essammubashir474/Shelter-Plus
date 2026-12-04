@@ -42,7 +42,7 @@ public class ModeChooserActivity extends Activity {
         }
         // The framework dialog: this screen has a plain translucent theme, and the AppCompat
         // dialog refuses to show without an AppCompat one
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        new AlertDialog.Builder(this, ListStyle.dialogTheme(this))
                 .setTitle(R.string.chooser_title)
                 .setItems(labels.toArray(new String[0]), (d, which) -> actions.get(which).run())
                 .setOnDismissListener(d -> finish())

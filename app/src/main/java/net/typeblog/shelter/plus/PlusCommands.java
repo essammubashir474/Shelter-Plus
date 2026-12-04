@@ -163,7 +163,7 @@ public final class PlusCommands {
                     refused.putBoolean("kidsLocked", true);
                     return refused;
                 }
-                return Modes.apply(context, id, args.getBoolean("automation", false));
+                return Modes.apply(context, id, args.getBoolean("automation", false), !args.getBoolean("fromUi", false));
             }
 
             case Q_GET:

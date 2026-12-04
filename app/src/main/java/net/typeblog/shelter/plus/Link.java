@@ -46,6 +46,23 @@ public final class Link {
         send("state", data);
     }
 
+    // Main profile: a mode switched by a tile, link, schedule or rule: its personal apps,
+    // through Shizuku if it is running and already allowed (no dialogs from the background)
+    private static void personalApps(String[] on, String[] off) {
+        if (!net.typeblog.shelter.util.ShizukuHelper.isAvailable()
+                || !net.typeblog.shelter.util.ShizukuHelper.hasPermission()) {
+            DebugLog.d("Modes: personal apps need Shizuku, which is not ready");
+            return;
+        }
+        final int user = android.os.Process.myUid() / 100000;
+        net.typeblog.shelter.util.ShizukuHelper.runInShell("mode personal apps", shell -> {
+            StringBuilder out = new StringBuilder();
+            if (on != null) for (String p : on) out.append(shell.setAppEnabled(p, user, true));
+            if (off != null) for (String p : off) out.append(shell.setAppEnabled(p, user, false));
+            return out.toString();
+        }, (success, output) -> DebugLog.d("Modes: personal apps -> " + success + " " + output));
+    }
+
     // Main profile: what arrived
     public static Bundle onEvent(Context context, String kind, Bundle data) {
         try {
@@ -58,6 +75,9 @@ public final class Link {
                     break;
                 case "state":
                     PlusConditionsMain.onState(context, data);
+                    break;
+                case "personal_apps":
+                    personalApps(data.getStringArray("on"), data.getStringArray("off"));
                     break;
                 default:
                     break;

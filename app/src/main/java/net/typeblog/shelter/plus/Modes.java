@@ -168,6 +168,12 @@ public final class Modes {
     // Switch to a mode ("" = no mode: unfreeze every app of every mode).
     // Returns the personal apps the main profile should freeze and unfreeze.
     static Bundle apply(Context context, String id, boolean byAutomation) {
+        return apply(context, id, byAutomation, true);
+    }
+
+    // tellMain: also switch the mode's personal apps, through the main profile (Shelter's own
+    // Modes page does that itself, with a chance to ask for Shizuku)
+    static Bundle apply(Context context, String id, boolean byAutomation, boolean tellMain) {
         List<Mode> modes = all();
         Mode target = null;
         for (Mode m : modes) if (m.id.equals(id)) target = m;
@@ -198,6 +204,14 @@ public final class Modes {
         result.putBoolean("kids", target != null && target.kids);
         result.putString("name", target == null ? "" : target.name);
         PlusConditions.changed(context);
+        if (tellMain && (!personalOn.isEmpty() || !personalOff.isEmpty())) {
+            Bundle personal = new Bundle();
+            personal.putStringArray("on", Plus.toArray(personalOn));
+            personal.putStringArray("off", Plus.toArray(personalOff));
+            if (!Link.send("personal_apps", personal)) {
+                DebugLog.d("Modes: personal apps not switched (no link to the main profile)");
+            }
+        }
         return result;
     }
 

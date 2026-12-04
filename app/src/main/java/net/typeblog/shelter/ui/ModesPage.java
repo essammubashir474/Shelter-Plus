@@ -286,7 +286,7 @@ public class ModesPage extends PlusPage {
 
     private static void doSwitch(Fragment f, String id) {
         // From Shelter's own screens: the person is the owner (leaving a kids mode asked first)
-        Bundle result = QuickActions.call(f, PlusCommands.MODE_APPLY, args("id", id, "owner", true));
+        Bundle result = QuickActions.call(f, PlusCommands.MODE_APPLY, args("id", id, "owner", true, "fromUi", true));
         if (result == null || !result.getBoolean("ok") || f.getContext() == null) return;
         String name = result.getString("name", "");
         Bundle state = new Bundle();

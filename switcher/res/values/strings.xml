@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shelter Plus Switcher</string>
+    <string name="header_subtitle">Move from Shelter to Shelter Plus, one safe step at a time.</string>
+
+    <!-- Status line -->
+    <string name="status_original">Original Shelter found — let\'s move you to Shelter Plus</string>
+    <string name="status_plus">You already have Shelter Plus — nothing to do (you can uninstall this helper)</string>
+    <string name="status_plus_finish">Shelter Plus is installed — finish with step 6, then you can uninstall this helper</string>
+    <string name="status_none">Shelter isn\'t installed</string>
+    <string name="status_leftover">The original Shelter is gone, but its work profile is still here — see step 4</string>
+
+    <string name="intro">Shelter Plus can\'t be installed over the original Shelter. Removing the original deletes your work profile and everything in it, so let\'s save what you need first.</string>
+
+    <string name="step_desc">Step %1$d</string>
+    <string name="step_done_desc">Step %1$d, done</string>
+
+    <!-- Step 1 -->
+    <string name="step1_title">Unfreeze your work apps</string>
+    <string name="step1_body">This helper can only see work apps that are unfrozen. Open Shelter and unfreeze every work app you want to keep.</string>
+    <string name="step1_button">Open Shelter</string>
+
+    <!-- Step 2 -->
+    <string name="step2_title">Save the list of your work apps</string>
+    <string name="step2_body">This saves the names of your work apps in a small text file. Shelter Plus reads it later to bring them back. Save it in Downloads so it\'s easy to find.</string>
+    <string name="step2_save">Save the list</string>
+    <string name="step2_share">Share the list</string>
+    <plurals name="step2_found">
+        <item quantity="one">Found %1$d work app — not saved yet</item>
+        <item quantity="other">Found %1$d work apps — not saved yet</item>
+    </plurals>
+    <plurals name="step2_saved">
+        <item quantity="one">Saved %1$d work app to %2$s</item>
+        <item quantity="other">Saved %1$d work apps to %2$s</item>
+    </plurals>
+    <plurals name="step2_work_only">
+        <item quantity="one">%1$d of them is only in your work profile, so you\'ll need to install it again later.</item>
+        <item quantity="other">%1$d of them are only in your work profile, so you\'ll need to install those again later.</item>
+    </plurals>
+    <string name="step2_work_only_tag">only in work profile</string>
+    <string name="step2_skipped">Nothing to save — there\'s no work profile.</string>
+    <string name="step2_none_title">No work apps found</string>
+    <string name="step2_none_body">Make sure your work apps are unfrozen (step 1), then try again.</string>
+    <string name="step2_paused_body">Your work profile is paused. Turn on work apps, unfreeze them in Shelter, then try again.</string>
+    <string name="step2_no_profile_title">No work profile</string>
+    <string name="step2_no_profile_body">There\'s no work profile on this phone, so there\'s nothing to save.</string>
+    <string name="step2_skip">Skip this step</string>
+    <string name="step2_saved_toast">List saved</string>
+    <string name="step2_save_failed">Couldn\'t save the list. Try another place, or share it instead.\n\n%1$s</string>
+    <string name="step2_no_picker">No file picker found. Use “Share the list” to keep a copy.</string>
+    <string name="share_subject">My work apps</string>
+
+    <!-- Step 3 -->
+    <string name="step3_title">Keep what\'s inside your work apps</string>
+    <string name="step3_body">Removing Shelter deletes everything inside the work profile. Before you go on:\n\n• Back up chats with each app\'s own backup (for example WhatsApp or Telegram backups).\n• Move photos and documents out of the work profile: share them to your personal side.\n• Note any logins and two-factor (2FA) codes the work apps hold.</string>
+    <string name="step3_check">I\'ve backed up what I need</string>
+
+    <!-- Step 4 -->
+    <string name="step4_title">Remove the original Shelter</string>
+    <string name="step4_body">This deletes the work profile and every app, file and chat in it. Android may ask you to remove the work profile first: Settings → Accounts (or Passwords &amp; accounts) → Work → Remove work profile.</string>
+    <string name="step4_button">Remove Shelter</string>
+    <string name="step4_settings">Open Settings</string>
+    <string name="step4_locked">Finish steps 2 and 3 first.</string>
+    <string name="step4_leftover">Shelter is gone, but its work profile is still here, so Shelter Plus can\'t install yet. Remove the work profile in Settings → Accounts (or Passwords &amp; accounts) → Work, then come back.</string>
+    <string name="step4_done">Done — the original Shelter isn\'t on this phone.</string>
+    <string name="step4_confirm_title">Remove the original Shelter?</string>
+    <string name="step4_confirm_body">Your work profile and every app, file and chat inside it will be deleted. This can\'t be undone.\n\nYour list of work apps is saved, so Shelter Plus can bring the apps back.</string>
+    <string name="step4_confirm_yes">Remove Shelter</string>
+    <string name="not_yet">Not yet</string>
+
+    <!-- Step 5 -->
+    <string name="step5_title">Install Shelter Plus</string>
+    <string name="step5_body">Download the latest Shelter Plus APK and open it to install. Your browser may ask for permission to install apps.</string>
+    <string name="step5_button">Get Shelter Plus</string>
+    <string name="step5_wait">Do step 4 first — Shelter Plus can\'t install while the original Shelter is here.</string>
+    <string name="step5_done">Shelter Plus is installed.</string>
+
+    <!-- Step 6 -->
+    <string name="step6_title">Rebuild your work apps</string>
+    <string name="step6_body">Open Shelter Plus and set up the new work profile. Then go to the Plus tab → Apps → “Rebuild the work profile from a list” and pick shelter-work-apps.txt.\n\nApps that were only in your work profile need to be installed again, for example from the Play Store.</string>
+    <string name="step6_button">Open Shelter Plus</string>
+
+    <string name="footer">All done? You can uninstall this helper.</string>
+    <string name="no_app">No app found to open this.</string>
+</resources>

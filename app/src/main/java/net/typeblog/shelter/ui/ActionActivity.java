@@ -130,7 +130,7 @@ public class ActionActivity extends Activity {
     }
 
     private void confirmPanic() {
-        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        new android.app.AlertDialog.Builder(this, ListStyle.dialogTheme(this))
                 .setTitle(R.string.security_delete_profile)
                 .setMessage(R.string.panic_confirm)
                 .setPositiveButton(R.string.security_delete_profile_yes, (dialog, which) -> {

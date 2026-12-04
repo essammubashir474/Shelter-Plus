@@ -43,6 +43,8 @@ public class PlusReceiver extends BroadcastReceiver {
                 // travelled to another time zone, work out again when "08:00" is
                 DebugLog.d("Plus: " + action + ", setting the alarms again");
                 rescheduleAll(context);
+                // ...and Shelter's own daily freeze / unfreeze times
+                if (Utility.isProfileOwner(context)) net.typeblog.shelter.util.FreezeAutomation.apply(context);
                 return;
             }
             if (!Utility.isProfileOwner(context)) return;
