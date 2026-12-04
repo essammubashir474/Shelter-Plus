@@ -66,7 +66,10 @@ public final class Api {
     // Arguments that stay text even when they look like a number or a boolean
     private static final Set<String> TEXT_ARGS = new HashSet<>(Arrays.asList(
             "name", "id", "package", "packages", "key", "domain", "group", "label", "activity",
-            "rule", "list", "permission", "confirm", "title", "text", "previous", "mode_name"));
+            "list", "permission", "confirm", "title", "text", "previous", "mode_name", "mode"));
+
+    // Arguments that are switches: they must arrive as true or false
+    private static final String[] BOOL_ARGS = {"frozen", "suspended", "enabled", "on", "soft", "all", "value"};
 
     // Arguments only Shelter's own screens may set
     private static final String[] PRIVATE_ARGS = {"owner", "fromUi"};
@@ -153,7 +156,12 @@ public final class Api {
     }
 
     private static String need(Bundle args, String... keys) {
-        for (String k : keys) if (!args.containsKey(k)) return "Missing argument: " + k;
+        for (String k : keys) {
+            if (!args.containsKey(k)) return "Missing argument: " + k;
+            for (String b : BOOL_ARGS) {
+                if (b.equals(k) && !(args.get(k) instanceof Boolean)) return k + " must be true or false";
+            }
+        }
         return null;
     }
 
@@ -202,6 +210,21 @@ public final class Api {
                 args.putBoolean(key, Boolean.parseBoolean(t.toLowerCase()));
             } else if (t.matches("-?\\d{1,9}")) {
                 args.putInt(key, Integer.parseInt(t));
+            } else if (t.matches("-?\\d{10,18}")) {
+                // Times in milliseconds
+                args.putLong(key, Long.parseLong(t));
+            }
+        }
+        // Switches: also accept 1/0 and yes/no, so that "frozen=1" cannot be read as false
+        for (String key : BOOL_ARGS) {
+            if (!args.containsKey(key)) continue;
+            Object v = args.get(key);
+            if (v instanceof Integer && ((Integer) v == 0 || (Integer) v == 1)) {
+                args.putBoolean(key, (Integer) v == 1);
+            } else if (v instanceof String) {
+                String t = ((String) v).trim().toLowerCase();
+                if (t.equals("yes") || t.equals("on")) args.putBoolean(key, true);
+                else if (t.equals("no") || t.equals("off")) args.putBoolean(key, false);
             }
         }
         // Lists of packages given as one text

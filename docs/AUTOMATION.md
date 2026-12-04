@@ -72,11 +72,13 @@ Events from the work profile, and the mode/focus state that `main.status` report
 | **normal** | Runs as soon as "Let other apps control Shelter" is on. |
 | **delete/expose** | Also needs "Allow commands that can delete or expose data". Otherwise the answer is `ok=false` with the error *This command can delete or expose data. Turn on "Allow commands that can delete or expose data" in Shelter (Automation) first.* |
 | **never** | `setPref`, `storeFile`, `getSyncLink`: internal plumbing, always refused (*… is not available to other apps*). |
-| **app lock** | If **Lock work apps opened through Shelter** is on, commands that wake work apps (unfreeze, unpause, switch mode, end a focus session) first show the phone's own unlock prompt ("Unlock to open work apps"), unless the phone was unlocked for Shelter in the last minute. If the prompt is dismissed, the answer is `ok=false` with *Shelter's lock was not answered*. Phones without a screen lock skip the prompt. |
+| **app lock** | If **Lock work apps opened through Shelter** is on, commands that wake work apps (unfreeze, open, unpause, switch mode, end a focus session) first show the phone's own unlock prompt ("Unlock to open work apps"), unless the phone was unlocked for Shelter in the last minute. If the prompt is dismissed, the answer is `ok=false` with *Shelter's lock was not answered*. Phones without a screen lock skip the prompt. |
 | **kids mode** | While a kids mode is on, **every** `plus.modeApply` asks for the phone's unlock prompt ("Leave kids mode"), every time. Only the owner can leave a kids mode. On a phone without a screen lock, a kids mode cannot be left from another app at all; open Shelter. |
 | **not usable** | The command exists but needs something an automation app cannot send (a file's raw bytes, or an object living inside Shelter). Listed for completeness. |
 
-The commands that wake apps (and may show the app-lock prompt) are: `unfreezeAll`, `timedUnfreeze`, `plus.modeApply`, `plus.focusEnd`, `setFrozen` with `frozen=false`, `freezeScope` with `frozen=false`, `setSuspended` with `suspended=false`.
+The commands that wake apps (and may show the app-lock prompt) are: `unfreezeAll`, `timedUnfreeze`, `plus.modeApply`, `plus.focusEnd`, `enableSystemApps`, `main.launch`, `setFrozen` / `freezeScope` / `main.group` with `frozen=false`, `setSuspended` with `suspended=false`.
+
+**Missing arguments.** These commands refuse to run without their key arguments and answer `ok=false` with *Missing argument: X* instead of guessing: `setFrozen`, `setSuspended`, `freezeScope`, `setPolicy`, `setPermission`, `setQuietMode`, `main.setQuietMode`, `plus.dnsFilter`, `plus.netSchedule`, `plus.modePut`, `plus.setBool`, `main.setBool`, `main.group`, `main.launch`. `wipeProfile` needs the extra `confirm` = `WIPE`. In other commands a missing argument takes its default (`false`, `0` or the default named in the table), so always send every argument marked "yes" under *Required*.
 
 The arguments `owner` and `fromUi` are reserved for Shelter's own screens and are removed from every request.
 
@@ -99,14 +101,19 @@ Every command is the same intent:
 | Class | `net.typeblog.shelter.ui.CommandActivity` |
 | Extra `command` | The command name, for example `setFrozen`. Text. Case-sensitive. |
 | Extra `request_id` | Optional. Any text; it is copied into the result so you can tell answers apart. Use text with a letter in it (`freeze1`, not `1`): a value sent as a number is ignored. |
-| Other extras | The command's arguments, each as an extra of its own, with the right type. |
+| Other extras | The command's arguments, each as an extra of its own. |
 | Extra `args` | Optional. A JSON object with arguments, as text. Values in it win over extras with the same name. |
 
 You can mix the two styles: `command` and `request_id` as extras, the arguments as extras or inside `args`.
 
-**How arguments are built:** Shelter takes every extra except `command`, `args` and `request_id`, then adds everything from the `args` JSON on top (a JSON `null` removes an argument). For arguments whose name ends in `packages`, a text value is split on commas and spaces into a list, so `com.whatsapp,com.example.mail` works.
+**How arguments are built:**
 
-> **Types matter.** Shelter reads each argument with a fixed type. An argument sent with the wrong type (the text `"true"` where a boolean is expected, the text `"25"` where a whole number is expected) is treated as **missing**, and missing booleans are `false`, missing numbers are `0` (or the default named in the table). For example `setFrozen` with `frozen` sent as text means *unfreeze*. When in doubt, use the `args` JSON, where `true` and `25` have their proper types.
+1. Shelter takes every extra except `command`, `args` and `request_id`, then adds everything from the `args` JSON on top (a JSON `null` removes an argument).
+2. **Text is converted.** A text value `true` or `false` (any upper/lower case) becomes a boolean, a plain whole number of up to 9 digits (`25`, `-1`) becomes a whole number, and a whole number of 10 to 18 digits (a time in milliseconds) becomes a long number. So automation apps that send everything as text work. Arguments that are names or ids always stay text: `name`, `id`, `package`, `packages`, `key`, `domain`, `group`, `label`, `activity`, `list`, `permission`, `confirm`, `title`, `text`, `previous`, `mode_name`, `mode`.
+3. **Switches are strict.** The switch arguments `frozen`, `suspended`, `enabled`, `on`, `soft`, `all` and `value` also accept `1`/`0`, `yes`/`no` and `on`/`off`. Where such a switch is required, anything else is refused with *"frozen must be true or false"* (instead of being read as false).
+4. For arguments whose name ends in `packages`, a text value is split on commas and spaces into a list, so `com.whatsapp,com.example.mail` works.
+
+> **What text cannot do.** Decimal values (`2.5`) are not converted. An optional argument of the wrong type is read as its default (`false`, `0`, or the default named in the table); required switches are checked (see point 3). The `args` JSON always has unambiguous types.
 
 ### MacroDroid
 
@@ -120,7 +127,7 @@ Add the action **Send Intent**:
 | Class | `net.typeblog.shelter.ui.CommandActivity` |
 | Data, MIME type, category | leave empty / default |
 
-Then the extras. MacroDroid lets you pick the type of each extra; **always pick it** instead of "Auto-detect":
+Then the extras. "Auto-detect" and *String* both work for booleans and whole numbers, because Shelter converts the text `true` / `25`. Picking the real type does no harm:
 
 | Extra name | Value | Type |
 |---|---|---|
@@ -129,7 +136,7 @@ Then the extras. MacroDroid lets you pick the type of each extra; **always pick 
 | `packages` | `com.whatsapp,com.instagram.android` | String |
 | `frozen` | `true` | Boolean |
 
-MacroDroid types for Shelter's argument types: text → **String**; boolean → **Boolean**; whole number → **Integer**; long number → **Long**; package list → **String** with commas (or String Array); text list and objects → use `args`.
+MacroDroid types for Shelter's argument types: text → **String**; boolean → **Boolean** or String; whole number → **Integer** or String; long number → **Long** (must be Long); `setAppRule`'s `rule` → **Integer** (must be Integer); package list → **String** with commas (or String Array); text list and objects → use `args`.
 
 The same command with one `args` extra instead:
 
@@ -155,7 +162,7 @@ Action **System → Send Intent**:
 | Extra | `request_id:freeze1` |
 | Extra | `args:{"packages":"com.whatsapp,com.instagram.android","frozen":true}` |
 
-Extras are written `key:value`. Tasker's Send Intent has three extra slots, so for anything beyond one argument put the arguments in `args`. Tasker variables work inside the JSON: `args:{"minutes":%minutes}`.
+Extras are written `key:value`. Values such as `frozen:true` or `minutes:25` work whether Tasker sends them as text or as typed values, because Shelter converts the text. Tasker's Send Intent has three extra slots, so for anything beyond one argument put the arguments in `args`. Tasker variables work inside the JSON: `args:{"minutes":%minutes}`.
 
 ### Automate
 
@@ -168,7 +175,7 @@ Use the block **App start** (the door is an activity, so **Broadcast send** is n
 | Action | `net.typeblog.shelter.api.COMMAND` |
 | Extras (expression) | `{"command": "setFrozen", "request_id": "freeze1", "args": "{\"packages\":\"com.whatsapp\",\"frozen\":true}"}` |
 
-Automate may pass its numbers as decimal values and has no separate true/false type, so put numbers and booleans inside the `args` JSON text as shown. Answers and events are read with the block **Broadcast receive** (see [Getting the answer](#getting-the-answer)).
+Automate may pass its numbers as decimal values (which Shelter does not read as whole numbers) and has no separate true/false type, so put numbers and booleans inside the `args` JSON text as shown, or write them as text (`"25"`, `"true"`), which Shelter converts. Answers and events are read with the block **Broadcast receive** (see [Getting the answer](#getting-the-answer)).
 
 ### adb
 
@@ -202,9 +209,9 @@ The reference uses these types:
 | Type | What to send |
 |---|---|
 | **text** | A string. |
-| **boolean** | `true` / `false` as a real boolean (MacroDroid *Boolean*, adb `--ez`, JSON `true`). |
-| **whole number** | An integer (MacroDroid *Integer*, adb `--ei`, JSON `25`). |
-| **long number** | A 64-bit integer, used for times in milliseconds (MacroDroid *Long*, adb `--el`, JSON number; large JSON numbers become long numbers by themselves). |
+| **boolean** | `true` / `false`: a real boolean (MacroDroid *Boolean*, adb `--ez`, JSON `true`) or the text `true` / `false`. |
+| **whole number** | An integer (MacroDroid *Integer*, adb `--ei`, JSON `25`) or a text of up to 9 digits. |
+| **long number** | A 64-bit integer, used for times in milliseconds. Must be a real long number (MacroDroid *Long*, adb `--el`, JSON number; large JSON numbers become long numbers by themselves); text is not converted. |
 | **package list** | Package names. Either one text with commas or spaces (`com.a,com.b`), or a string array (MacroDroid *String Array*, adb `--esa`, JSON array). Only arguments named `…packages` accept the comma text. |
 | **text list** | A string array (adb `--esa`, JSON array `["a","b"]`). No comma splitting. |
 | **object** | A JSON object. Only possible inside `args`. |
@@ -303,7 +310,7 @@ How to read each entry:
 - **Arguments**: name, [type](#argument-types), whether it is required, meaning.
 - **Returns**: the keys of the result besides `ok` and `error`. *(json only)* = not a separate extra, read it from `json`.
 - **Access**: see [Setup and safety](#what-is-refused-and-when-shelter-asks-first).
-- Commands without a `main.` prefix run inside the work profile. If the work profile is paused or unreachable, they fail with *Shelter cannot reach the work profile right now. Close Shelter and open it again.*
+- Commands without a `main.` prefix run inside the work profile. If the work profile is paused or unreachable, they fail with *Shelter cannot reach the work profile right now. Close Shelter and open it again.* `main.` commands are answered by the personal side (`main.launch` and `main.group` then pass the work on to the work profile).
 - Errors from Android itself come back as text, for example `android.content.pm.PackageManager$NameNotFoundException: com.example.app` for an app that is not installed.
 
 ### All commands at a glance
@@ -320,29 +327,33 @@ How to read each entry:
 | [`restartApp`](#restartapp) | Stop an app completely | normal |
 | [`clearData`](#cleardata) | Delete an app's data | delete/expose |
 | [`setUninstallBlocked`](#setuninstallblocked) | Stop an app from being uninstalled | delete/expose |
-| [`enableSystemApps`](#enablesystemapps) | Turn on system apps in the work profile | normal |
+| [`enableSystemApps`](#enablesystemapps) | Turn on system apps in the work profile | normal, app lock |
 | [`getAppDetails`](#getappdetails) | Everything about one app | normal |
 | [`getInstallStates`](#getinstallstates) | Installed / frozen / missing, per app | normal |
 | [`getStorage`](#getstorage) | Storage used | normal |
 | [`plus.listApps`](#pluslistapps) | List work apps | normal |
 | [`plus.installed`](#plusinstalled) | Which of these apps are in the work profile | normal |
-| [`setPermission`](#setpermission) | Grant, deny or reset one permission | normal |
+| [`setPermission`](#setpermission) | Grant, deny or reset one permission | normal; granting: delete/expose |
 | [`setCalendarAllowed`](#setcalendarallowed) | Show an app's work calendar in the personal profile | normal |
+| [`main.launch`](#mainlaunch) | Unfreeze and open a work app | normal, app lock |
+| [`main.groups`](#maingroups) | List app groups and their apps | normal |
+| [`main.group`](#maingroup) | Freeze or unfreeze a group | normal, app lock when unfreezing |
 | **Profile, policies and lock** | | |
 | [`getStatus`](#getstatus) | Work profile status | normal |
 | [`getPolicies`](#getpolicies) | All policy switches | normal |
-| [`setPolicy`](#setpolicy) | Set one policy switch | normal |
+| [`setPolicy`](#setpolicy) | Set one policy switch | delete/expose |
 | [`setProfileName`](#setprofilename) | Rename the work profile | normal |
 | [`lockNow`](#locknow) | Lock the work profile (or phone) | normal |
 | [`setMaxFailedForWipe`](#setmaxfailedforwipe) | Delete the profile after N wrong unlocks | delete/expose |
-| [`wipeProfile`](#wipeprofile) | Delete the work profile | delete/expose |
+| [`wipeProfile`](#wipeprofile) | Delete the work profile | delete/expose, needs `confirm=WIPE` |
 | [`setPermissionPolicy`](#setpermissionpolicy) | Ask / auto-grant / auto-deny new permissions | delete/expose |
 | [`listCaCerts`](#listcacerts) | List installed CA certificates | normal |
 | [`installCaCert`](#installcacert) | Install a CA certificate | not usable |
 | [`removeCaCerts`](#removecacerts) | Remove all user CA certificates | delete/expose |
 | [`getNotificationListeners`](#getnotificationlisteners) | Who may read work notifications | normal |
 | [`setNotificationListeners`](#setnotificationlisteners) | Set who may read work notifications | delete/expose |
-| [`setQuietMode`](#setquietmode) | Ask Android to pause the work profile | normal |
+| [`setQuietMode`](#setquietmode) | Pause the work profile, from inside it | normal |
+| [`main.setQuietMode`](#mainsetquietmode) | Pause or resume the work profile | normal |
 | [`setTransferEntries`](#settransferentries) | Share-menu entries inside the work profile | normal |
 | **Network and VPN** | | |
 | [`listVpnApps`](#listvpnapps) | VPN apps and the always-on VPN | normal |
@@ -355,13 +366,14 @@ How to read each entry:
 | **Files and sync** | | |
 | [`setScreenshotSync`](#setscreenshotsync) | Screenshot sync, work side only | normal |
 | [`getSyncOptions`](#getsyncoptions) | Sync options | normal |
-| [`setSyncOptions`](#setsyncoptions) | Recordings, extra folders, delete originals | normal |
+| [`setSyncOptions`](#setsyncoptions) | Recordings, extra folders, delete originals | delete/expose |
 | [`rescueFiles`](#rescuefiles) | Copy files out of the work profile | not usable |
 | [`rescueCancel`](#rescuecancel) | Stop a running file rescue | delete/expose |
 | **Automation and schedules** | | |
 | [`getAutomation`](#getautomation) | Auto Freeze settings | normal |
 | [`setAutomation`](#setautomation) | Change Auto Freeze settings | normal |
 | [`setAppRule`](#setapprule) | Per-app Auto Freeze rule | normal |
+| [`main.autoFreezeList`](#mainautofreezelist) | Read or replace the Auto Freeze list | normal |
 | **Modes** | | |
 | [`plus.modes`](#plusmodes) | List modes | normal |
 | [`plus.modePut`](#plusmodeput) | Create or replace a mode | normal |
@@ -428,9 +440,9 @@ Freeze or unfreeze work apps. A frozen app disappears from the launcher and cann
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `packages` | package list | yes | The apps. Shelter itself is skipped. |
-| `frozen` | boolean | yes | `true` freezes, `false` unfreezes. **If left out, the apps are unfrozen.** |
+| `frozen` | boolean | yes | `true` freezes, `false` unfreezes. |
 
-**Returns:** `failed` (text list): apps that could not be changed.
+**Returns:** `failed` (text list): apps that could not be changed. Refused with *Missing argument: packages* / *frozen* if one is left out.
 **Access:** normal; unfreezing asks for the app lock. Freezing an app cancels its "unfreeze for N minutes" timer. Sends `apps_frozen` / `apps_unfrozen` for the apps that changed.
 
 ```sh
@@ -456,7 +468,7 @@ Freeze or unfreeze what Shelter's own automation acts on: the Auto Freeze list, 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `all` | boolean | no | `true`: act on every app you installed in the work profile (except the keyboard in use) instead of the scope. Default `false`. |
-| `frozen` | boolean | no | `true` freezes (default), `false` unfreezes. |
+| `frozen` | boolean | yes | `true` freezes, `false` unfreezes. |
 
 **Returns:** `count` (whole number): apps that changed.
 **Access:** normal; unfreezing asks for the app lock.
@@ -503,7 +515,7 @@ Pause or resume apps (Android's "paused app": greyed out, cannot be opened, stay
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `packages` | package list | yes | The apps. |
-| `suspended` | boolean | yes | `true` pauses, `false` resumes. **If left out, the apps are resumed.** |
+| `suspended` | boolean | yes | `true` pauses, `false` resumes. |
 
 **Returns:** `failed` (text list): apps Android would not change.
 **Access:** normal; resuming asks for the app lock.
@@ -567,7 +579,7 @@ Turn on system apps that exist on the phone but are not enabled in the work prof
 | `packages` | package list | yes | The system apps. |
 
 **Returns:** `failed` (text list).
-**Access:** normal.
+**Access:** normal, app lock (it unfreezes).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command enableSystemApps --es packages com.android.chrome
@@ -676,7 +688,7 @@ Grant, deny or reset one permission of a work app. Since Android 12 Shelter may 
 | `state` | whole number | yes | `0` the app may ask again, `1` granted, `2` denied. |
 
 **Returns:** nothing extra. Errors: *Invalid state*, *The system does not let Shelter set this permission*.
-**Access:** normal.
+**Access:** normal for `state` 0 and 2; granting (`state` = 1) needs delete/expose.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command setPermission --es package com.example.app --es permission android.permission.CAMERA --ei state 2
@@ -696,6 +708,49 @@ For calendar apps (Android 10+): let the same app in your personal profile show 
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command setCalendarAllowed --es package com.example.calendar --ez allowed true
+```
+
+#### `main.launch`
+
+Unfreeze a work app and open it, like its home-screen shortcut. Answered by the personal side, which hands the request on: `ok=true` means the request was handed over, not that the app is already on screen.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | The app. |
+
+**Returns:** nothing extra. Refused with *Missing argument: package*.
+**Access:** normal, app lock.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.launch --es package com.example.app
+```
+
+#### `main.groups`
+
+The app groups (kept by Shelter in the personal profile) and their apps.
+
+**Arguments:** none.
+**Returns:** `names` (text list: the group names; they never contain commas), `members` (object, *json only*: `{ "<group>": ["<package>", …] }`).
+**Access:** normal.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.groups
+```
+
+#### `main.group`
+
+Freeze or unfreeze every app of a group. Shelter runs `setFrozen` in the work profile with the group's apps; the result's `command` stays `main.group`.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `name` | text | yes | The group's name, exactly as shown in Shelter (upper/lower case matters). |
+| `frozen` | boolean | yes | `true` freezes, `false` unfreezes. |
+
+**Returns:** `failed` (text list), as for `setFrozen`. Error *Shelter: there is no group with that name.*
+**Access:** normal; unfreezing asks for the app lock.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.group --es name Social --ez frozen true
 ```
 
 ---
@@ -760,7 +815,7 @@ Set one policy switch of the work profile.
 | `block_outgoing_calls` | off | Block outgoing calls from work apps |
 
 **Returns:** nothing extra. Errors: *Unknown policy …*, or Android's reason (the old value is kept).
-**Access:** normal.
+**Access:** delete/expose (it can switch protections off).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command setPolicy --es key block_camera --ez value true
@@ -808,13 +863,17 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `wipeProfile`
 
-**Deletes the work profile and everything in it, immediately, without any confirmation.** The personal profile is not touched.
+**Deletes the work profile and everything in it, immediately.** There is no prompt on the phone; the only safeguard is the extra below, which must be spelled out. The personal profile is not touched.
 
-**Arguments:** none. **Returns:** nothing extra (the profile is gone).
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `confirm` | text | yes | Exactly `WIPE`. Otherwise the answer is *wipeProfile deletes the work profile: add the extra confirm=WIPE*. |
+
+**Returns:** nothing extra (the profile is gone).
 **Access:** delete/expose.
 
 ```sh
-adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command wipeProfile
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command wipeProfile --es confirm WIPE
 ```
 
 #### `setPermissionPolicy`
@@ -890,7 +949,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `setQuietMode`
 
-Ask Android to pause the work profile (Android 9+). Android normally reserves this for the default launcher, so it is often refused. Note that a paused work profile cannot receive commands, so you cannot resume it this way: use Android's "Work apps" switch.
+Ask Android to pause the work profile, from inside the work profile (Android 9+). A paused work profile cannot receive commands, so this one cannot resume it; [`main.setQuietMode`](#mainsetquietmode) can do both and is the one to use.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -901,6 +960,21 @@ Ask Android to pause the work profile (Android 9+). Android normally reserves th
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command setQuietMode --ez enabled true
+```
+
+#### `main.setQuietMode`
+
+Pause or resume the work profile ("Work apps" off / on), from the personal side, so it also works while the work profile is paused (Android 9+). Android reserves this for the default launcher and privileged apps and decides at run time whether Shelter may do it. When resuming a work profile that has its own lock, Android may ask for it first.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `enabled` | boolean | yes | `true` pauses, `false` resumes. |
+
+**Returns:** `done` (boolean): whether Android accepted the request. Errors: *Needs Android 9 or later*, *No such profile*, *The system does not let Shelter pause the profile: …*.
+**Access:** normal.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.setQuietMode --ez enabled false
 ```
 
 #### `setTransferEntries`
@@ -1063,7 +1137,7 @@ Change what screenshot sync copies. Only the arguments you send are changed.
 | `delete` | boolean | no | Delete the work copy after copying (keep only one copy). |
 | `folders` | text list | no | More folders to copy new photos and videos from, written like `available` in `getSyncOptions` (e.g. `DCIM/Camera/`). |
 
-**Returns:** nothing extra. **Access:** normal.
+**Returns:** nothing extra. **Access:** delete/expose (it can delete work files or copy more of them out).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command setSyncOptions --ez recordings true --esa folders DCIM/Camera/
@@ -1115,7 +1189,7 @@ Change Auto Freeze settings. Only the keys you send are changed; alarms and the 
 | `auto_schedule_unfreeze` | minute of day | no | Unfreeze every day at this time; `-1` off. |
 | `auto_screen_off_minutes` | whole number | no | Freeze after the screen has been off this long; `-1` off. |
 | `auto_close_minutes` | whole number | no | Freeze an app this long after you leave it; `0` = right away (after about 10 seconds); `-1` off. |
-| `auto_freeze_list` | text list | no | The work profile's copy of the Auto Freeze list. **Shelter overwrites this copy with the personal side's list whenever you open the Automation page or edit the list**, so changes made here do not last. |
+| `auto_freeze_list` | text list | no | The work profile's copy of the Auto Freeze list. Shelter overwrites this copy with the personal side's list whenever you open the Automation page or edit the list, so **use [`main.autoFreezeList`](#mainautofreezelist) to change the list**. |
 
 **Returns:** nothing extra. **Access:** normal.
 
@@ -1130,13 +1204,28 @@ The Auto Freeze rule of one app.
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | yes | The app. |
-| `rule` | whole number | no | `-1` follow the general settings (default), `-2` never freeze by itself, `0` or more: freeze this many minutes after the app was left, whatever the general settings say. |
+| `rule` | whole number | no | `-1` follow the general settings (default), `-2` never freeze by itself, `0` or more: freeze this many minutes after the app was left, whatever the general settings say. A number as text (`5`) is converted. |
 
 **Returns:** `usageAccess` (boolean). Error *Invalid arguments* for `rule` below `-2`.
 **Access:** normal.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command setAppRule --es package com.example.app --ei rule 5
+```
+
+#### `main.autoFreezeList`
+
+Read the Auto Freeze list, or replace it. The list is kept by Shelter in the personal profile; a new list is also handed to the work profile at once (if it cannot be reached, it gets the list the next time you open the Automation page).
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `packages` | package list | no | The new list. Leave out to only read it; an empty text empties the list. |
+
+**Returns:** `packages` (text list): the list (after the change).
+**Access:** normal.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.autoFreezeList --es packages com.example.game,com.example.chat
 ```
 
 ---
@@ -1177,7 +1266,7 @@ Create a mode, or replace one with the same `id`. **The whole mode is replaced:*
 |---|---|---|---|
 | `mode` | object | yes | The mode, with the fields shown under `plus.modes`. Leave out `id` (or send `""`) to create a new mode. `apps` and `personal` must be JSON arrays. Defaults: `name` `"?"`, `kids` `false`, `minute` `-1`, `days` `127`. |
 
-**Returns:** `id` (text): the mode's id.
+**Returns:** `id` (text): the mode's id. Refused with *Missing argument: mode (a JSON object in args)* without `mode`.
 **Access:** normal. Needs the `args` JSON.
 
 ```sh
@@ -1431,7 +1520,7 @@ Make an app disposable: at the given time Shelter uninstalls it (or, where Andro
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | yes | The app. |
-| `expiry` | long number | yes | When (time, milliseconds). `0` or less: no longer disposable. Send it as a long number (MacroDroid *Long*, adb `--el`). |
+| `expiry` | long number | yes | When (time, milliseconds). `0` or less: no longer disposable. Send it as a real long number (MacroDroid *Long*, adb `--el`, JSON number): a 13-digit text is not converted and counts as `0`, which removes the date. |
 
 **Returns:** nothing extra. **Access:** delete/expose.
 
@@ -1585,7 +1674,7 @@ Switch the ad and tracker filter for work apps on or off, or choose how cut-off 
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `on` | boolean | yes, unless `soft` is sent | **Left out = off.** |
+| `on` | boolean | yes, unless `soft` is sent | `true` on, `false` off. Without `on` and `soft` the command is refused (*Missing argument: on*). |
 | `soft` | boolean | no | If sent, **only** this is changed: `true` keeps the filter running while apps are cut off and blocks those apps by refusing their lookups; `false` gives cut-off apps a full block and pauses the filter. |
 
 **Returns:** `on` (boolean). On error the filter stays off.
@@ -1629,10 +1718,10 @@ Internet hours: the chosen work apps have no internet between `from` and `to` ev
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `packages` | package list | to change | The apps. Empty text = none. |
-| `from` | minute of day | with `packages` | Start of the blocked time. **If left out, `-1` (off).** |
-| `to` | minute of day | with `packages` | End of the blocked time. **If left out, `-1` (off).** |
+| `from` | minute of day | with a non-empty `packages` | Start of the blocked time (`-1` = off). |
+| `to` | minute of day | with a non-empty `packages` | End of the blocked time (`-1` = off). |
 
-**Returns:** `packages` (text list), `from`, `to` (whole numbers), `now` (boolean: the window is active right now).
+**Returns:** `packages` (text list), `from`, `to` (whole numbers), `now` (boolean: the window is active right now). With apps in `packages` but no `from` or `to`, the command is refused (*Missing argument: from*). An empty `packages` clears the apps.
 **Access:** normal.
 
 ```sh
@@ -1684,7 +1773,7 @@ Create a rule, or replace the rule with the same `id`. Shelter does not check th
 | `minute` | minute of day | for `time` | Default `-1`. |
 | `enabled` | boolean | no | Default `true`; `false` pauses the rule. |
 
-**Returns:** nothing extra (the new rule's id is not returned; read it with `plus.rules`).
+**Returns:** `id` (text): the rule's id.
 **Access:** normal.
 
 ```sh
@@ -1785,7 +1874,7 @@ adb shell 'am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/
 
 ### Updates and look (main.\*)
 
-These are answered by Shelter in the personal profile; they work even when the work profile is paused.
+These four are answered by Shelter in the personal profile and work even when the work profile is paused. The other personal-side commands are listed with their feature: [`main.launch`](#mainlaunch), [`main.groups`](#maingroups) and [`main.group`](#maingroup) under Apps and freezing, [`main.setQuietMode`](#mainsetquietmode) under Profile, policies and lock, [`main.autoFreezeList`](#mainautofreezelist) under Automation and schedules.
 
 #### `main.status`
 
@@ -1877,13 +1966,9 @@ These can be done on Shelter's screens but have no command (or only a partial on
 
 | Feature | Workaround |
 |---|---|
-| Open (unfreeze and launch) a work app | Action `LAUNCH_APP` or link `shelterplus://launch/PACKAGE` |
-| Freeze / unfreeze an app **group** | Actions `FREEZE_GROUP` / `UNFREEZE_GROUP` |
-| Create, edit, list app groups | Shelter tab only |
-| Edit the Auto Freeze list itself (the personal side's master copy) | Long-press apps in the Shelter tab. `setAutomation`'s `auto_freeze_list` is overwritten. |
+| Create, rename or edit app groups (`main.groups` lists them, `main.group` freezes them) | Shelter tab only |
 | Screenshot sync on/off for **both** sides | Actions `SCREENSHOT_SYNC_ON` / `_OFF` / `_TOGGLE` |
 | Share-menu and link entries of the **personal** profile ("Send to work profile", "Open in work profile") | Settings screen only |
-| Resume (unpause) the work profile | Android's own "Work apps" switch |
 | Install / clone apps into the work profile, install an APK, uninstall a work app, "Two accounts" | Shelter tab / Plus tab |
 | Install a CA certificate | Work profile settings (the command needs raw bytes) |
 | Cross-profile widgets, connected apps | Shelter screens |
@@ -1967,7 +2052,7 @@ Trigger: **Wi-Fi SSID Transition**, connected to your office network.
 | `packages` | `com.whatsapp,com.instagram.android,com.facebook.katana` | String |
 | `frozen` | `true` | Boolean |
 
-A second macro with "disconnected" and `frozen` = `false` gives them back (with the app lock, if it is on).
+A second macro with "disconnected" and `frozen` = `false` gives them back (with the app lock, if it is on). If these apps are a group in Shelter (say "Social"), send `command` = `main.group`, `name` = `Social`, `frozen` = `true` instead of listing them.
 
 ### 3. Start a 25-minute focus session from a home-screen shortcut
 
@@ -2081,11 +2166,17 @@ The `command` extra is missing, is not text, or is misspelled. Names are case-se
 **"args is not a JSON object: …"**
 The `args` text is not valid JSON. Keys and text values need double quotes; `true`, `false` and numbers do not.
 
+**"Missing argument: X"**
+A required argument was not sent, or its name is misspelled. Argument names are case-sensitive.
+
+**"wipeProfile deletes the work profile: add the extra confirm=WIPE"**
+`wipeProfile` only runs with the text extra `confirm` = `WIPE`.
+
 **An argument seems to be ignored, or the opposite happens**
-It was sent with the wrong type and counted as missing ([Argument types](#argument-types)). Pick the type in MacroDroid explicitly, or use `args` JSON. Watch out for `setFrozen` / `setSuspended`: a missing `frozen` / `suspended` means *unfreeze* / *resume*; `plus.dnsFilter` without `on` means *off*.
+It was sent with a type Shelter could not use, so its default applied ([How arguments are built](#sending-a-command)). Text `true`/`false`, whole numbers and millisecond times are converted, and required switches accept `1`/`0` and `yes`/`no`; decimal numbers are not converted. The `args` JSON avoids all of this.
 
 **"Shelter cannot reach the work profile right now. Close Shelter and open it again."**
-The work profile is paused ("Work apps" off), still starting, or the request was cancelled. Turn work apps on. A paused work profile cannot be resumed through Shelter. If the work profile has its own lock, Android may ask for it first.
+The work profile is paused ("Work apps" off), still starting, or the request was cancelled. Turn work apps on, or send [`main.setQuietMode`](#mainsetquietmode) with `enabled` = `false` (if Android lets Shelter do it). If the work profile has its own lock, Android may ask for it first.
 
 **"Work profile not found. …"**
 Shelter has not finished setting up the work profile on this phone.
