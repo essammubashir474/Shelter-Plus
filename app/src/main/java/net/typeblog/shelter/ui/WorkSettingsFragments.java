@@ -170,8 +170,10 @@ public class WorkSettingsFragments {
         }
 
         // A few features need a special access for the Shelter inside the work profile ("usage",
-        // "all_files" or "overlay"). With Shizuku Shelter takes it itself and "granted" runs;
-        // otherwise the user is shown why and sent to the settings screen where it is switched on.
+        // "all_files", "overlay", "write_settings", "notification_listener": the names
+        // DummyActivity's settings screens know). With Shizuku Shelter takes it itself and
+        // "granted" runs; otherwise the user is shown why and sent to the settings screen where
+        // it is switched on.
         protected void requestWorkAccess(final String access, final int explanation, final Runnable granted) {
             boolean shizuku = net.typeblog.shelter.util.SettingsManager.getInstance().getShizukuCloneEnabled()
                     && net.typeblog.shelter.util.ShizukuHelper.isAvailable();
