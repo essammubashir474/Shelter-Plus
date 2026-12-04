@@ -1,15 +1,11 @@
 package net.typeblog.shelter.plus;
 
-import android.app.Activity;
-import android.app.Application;
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.os.Bundle;
 import android.os.Handler;
 import android.os.HandlerThread;
-import android.os.SystemClock;
 
 import net.typeblog.shelter.util.AuthenticationUtility;
 import net.typeblog.shelter.util.DebugLog;
@@ -27,8 +23,8 @@ import net.typeblog.shelter.util.Utility;
 // Android only forwards an intent into the work profile if the work profile allows it (a
 // cross-profile intent filter). Shelter rebuilds all of its filters from scratch whenever it starts
 // in the work profile (Utility.enforceWorkProfilePolicies), which removes this one. So the work
-// side adds it again: when its process starts, shortly after any of its screens closed (that is
-// where the rebuild happens), on its alarms and, while the watcher runs, every few minutes.
+// side adds it again right after each rebuild (FeatSafety.onPoliciesEnforced), and, in the
+// background, when its process starts, after a reboot or an update, and on its alarm.
 public final class SafetyRoute {
     private SafetyRoute() {
     }
@@ -37,10 +33,7 @@ public final class SafetyRoute {
     public static final String EXTRA_RESPONSE = "response";
     public static final String EXTRA_REASON = "reason";
 
-    private static final long EVERY = 5 * 60_000L;
-
     private static volatile Context sApp = null;
-    private static volatile long sAddedAt = 0;
     private static Handler sHandler = null;
 
     // ---- personal side ----
@@ -82,70 +75,36 @@ public final class SafetyRoute {
         return sHandler;
     }
 
-    // Runs in the background: one call to the system, which ignores a filter it has already
+    // Work profile, any thread: open the way now. One call to the system, which ignores a filter
+    // it has already. Called right after Shelter rebuilt its filters (onPoliciesEnforced), so
+    // the way is never missing for long.
+    static void addNow(Context context) {
+        try {
+            Plus.dpm(context).addCrossProfileIntentFilter(Plus.admin(context), new IntentFilter(ACTION),
+                    DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
+        } catch (RuntimeException e) {
+            DebugLog.e("Safety: could not open the quiet way into the work profile", e);
+        }
+    }
+
+    // Runs in the background
     private static final Runnable ADD = () -> {
         Context app = sApp;
         if (app == null) return;
         try {
             if (!Utility.isProfileOwner(app)) return;
-            Plus.dpm(app).addCrossProfileIntentFilter(Plus.admin(app), new IntentFilter(ACTION),
-                    DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
-            sAddedAt = SystemClock.elapsedRealtime();
         } catch (RuntimeException e) {
-            DebugLog.e("Safety: could not open the quiet way into the work profile", e);
+            return;
         }
+        addNow(app);
     };
 
-    // Open the way again after a moment, once Shelter's own rebuild of the filters is over.
-    // Several calls in a row lead to one.
+    // Open the way in the background, for callers that must not wait for the system (the
+    // process start, a reboot or an update, the alarm). Several calls in a row lead to one.
     static void ensureSoon(Context context, long delay) {
         sApp = context.getApplicationContext();
         Handler h = handler();
         h.removeCallbacks(ADD);
         h.postDelayed(ADD, Math.max(0, delay));
-    }
-
-    // The watcher's tick: now and then, in case a rebuild happened without a screen of Shelter
-    static void nowAndThen(Context context) {
-        if (sAddedAt != 0 && SystemClock.elapsedRealtime() - sAddedAt < EVERY) return;
-        sAddedAt = SystemClock.elapsedRealtime();
-        ensureSoon(context, 0);
-    }
-
-    // Once per process in the work profile (SafetyInit)
-    static void onProcessStart(Application app) {
-        // After a restart Shelter's boot handling rebuilds the filters as well: wait for it
-        ensureSoon(app, 3000);
-        app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            @Override
-            public void onActivityDestroyed(Activity activity) {
-                // DummyActivity rebuilds the filters every time it runs
-                ensureSoon(activity, 1500);
-            }
-
-            @Override
-            public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
-            }
-
-            @Override
-            public void onActivityStarted(Activity activity) {
-            }
-
-            @Override
-            public void onActivityResumed(Activity activity) {
-            }
-
-            @Override
-            public void onActivityPaused(Activity activity) {
-            }
-
-            @Override
-            public void onActivityStopped(Activity activity) {
-            }
-
-            @Override
-            public void onActivitySaveInstanceState(Activity activity, Bundle outState) {
-            }
-        });
     }
 }

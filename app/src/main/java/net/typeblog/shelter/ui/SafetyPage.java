@@ -533,7 +533,9 @@ public class SafetyPage extends PlusPage {
                         pkgs[i] = apps.get(i).pkg;
                         labels[i] = apps.get(i).label;
                     }
-                    Bundle plus = workQuiet(PlusCommands.EXPORT, null);
+                    // fromUi: Shelter's own page gets every Plus setting, the private ones too
+                    // (they go into a file only the passphrase opens)
+                    Bundle plus = workQuiet(PlusCommands.EXPORT, args("fromUi", true));
                     Bundle policies = workQuiet(ServiceCommands.GET_POLICIES, null);
                     String policiesJson = "";
                     try {
@@ -670,14 +672,14 @@ public class SafetyPage extends PlusPage {
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.safety_travel_rebuild)
                 .setMessage(b.toString())
-                .setPositiveButton(R.string.safety_travel_rebuild_go, (d, x) -> {
-                    int settings = restoreSettings(plus, policies);
+                .setPositiveButton(R.string.safety_travel_rebuild_go, (d, x) -> restoreSettings(plus, policies, settings -> {
+                    if (!isAdded()) return;
                     if (clone.isEmpty()) {
                         checklist(settings, new ArrayList<>(), signIn);
                     } else {
                         CloneHelper.cloneWithChecks(this, clone, (ok, failed) -> checklist(settings, failed, signIn));
                     }
-                })
+                }))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
@@ -696,22 +698,36 @@ public class SafetyPage extends PlusPage {
         refresh();
     }
 
-    private int restoreSettings(String plus, String policies) {
-        int count = 0;
-        if (!plus.isEmpty()) {
-            Bundle r = work(PlusCommands.IMPORT, args("json", plus));
-            if (succeeded(r)) count += r.getInt("count");
+    private interface CountAction {
+        void done(int count);
+    }
+
+    // The Plus settings first: while a kids mode is on, plus.import needs the owner, so the
+    // phone's lock is asked for (asOwner). If it is not answered, the rebuild stops here, before
+    // anything was changed. Then the policies, then done with the number restored.
+    private void restoreSettings(String plus, String policies, CountAction done) {
+        if (plus.isEmpty()) {
+            done.done(restorePolicies(policies));
+            return;
         }
-        if (!policies.isEmpty()) {
-            try {
-                JSONObject p = new JSONObject(policies);
-                for (String key : net.typeblog.shelter.util.ProfilePolicies.ALL) {
-                    if (!p.has(key)) continue;
-                    if (succeeded(workQuiet(ServiceCommands.SET_POLICY, args("key", key, "value", p.getBoolean(key))))) count++;
-                }
-            } catch (org.json.JSONException e) {
-                DebugLog.e("Travel mode: could not read the policies", e);
+        asOwner(PlusCommands.IMPORT, args("json", plus), r -> {
+            if (!isAdded()) return;
+            int count = succeeded(r) ? r.getInt("count") : 0;
+            done.done(count + restorePolicies(policies));
+        });
+    }
+
+    private int restorePolicies(String policies) {
+        int count = 0;
+        if (policies.isEmpty()) return count;
+        try {
+            JSONObject p = new JSONObject(policies);
+            for (String key : net.typeblog.shelter.util.ProfilePolicies.ALL) {
+                if (!p.has(key)) continue;
+                if (succeeded(workQuiet(ServiceCommands.SET_POLICY, args("key", key, "value", p.getBoolean(key))))) count++;
             }
+        } catch (org.json.JSONException e) {
+            DebugLog.e("Travel mode: could not read the policies", e);
         }
         return count;
     }

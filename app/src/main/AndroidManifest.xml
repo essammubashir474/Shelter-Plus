@@ -731,13 +731,6 @@
         <!-- ==== end of FeatLock ==== -->
 
         <!-- ==== Feature group FeatSafety: its components go between these lines ==== -->
-        <!-- Holds no data: Android creates it when the process starts, which lets the safety
-             features listen again (theft signs, unlocks) after the process was restarted -->
-        <provider
-            android:name=".plus.SafetyInit"
-            android:authorities="${applicationId}.safetyinit"
-            android:exported="false" />
-
         <!-- Dialling *#*#7435837#*#* ("SHELTER") opens Shelter. Off until switched on in
              Shelter Plus, Safety; only ever switched on in the personal profile. -->
         <receiver

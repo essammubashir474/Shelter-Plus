@@ -12,9 +12,10 @@ import net.typeblog.shelter.util.Utility;
 
 // Work profile: what the theft triggers (wrong unlocks included), the dead-man's switch, border mode
 // and the duress code's deferred lock listen for while they are switched on. These broadcasts only
-// reach running apps, so the receiver lives as long as the process does (kept alive by the watcher, see FeatSafety.wantsWatcher) and is put back
-// when the process starts again (SafetyInit), by the watcher's ticks and by an alarm every three
-// hours (which also runs the dead-man's switch).
+// reach running apps, so the receiver lives as long as the process does (kept alive by the
+// watcher, see FeatSafety.wantsWatcher) and is put back when the process starts again
+// (FeatSafety.onProcessStart), by the watcher's ticks and by an alarm every three hours (which
+// also runs the dead-man's switch, on a thread of its own).
 final class SafetyWatch {
     private SafetyWatch() {
     }
