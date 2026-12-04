@@ -170,6 +170,12 @@ public class ShizukuShellService extends IShizukuShell.Stub {
 
     @Override
     public String grantOwnAccess(String access, int userId) {
+        if ("notification_listener".equals(access) && userId >= 0) {
+            // Shelter Plus: Shelter's own listener of work notifications, nothing else
+            return run(java.util.Arrays.asList("cmd", "notification", "allow_listener",
+                    net.typeblog.shelter.BuildConfig.APPLICATION_ID + "/net.typeblog.shelter.plus.WorkNotificationService",
+                    String.valueOf(userId)), null, 0);
+        }
         final String op;
         if ("usage".equals(access)) {
             op = "GET_USAGE_STATS";

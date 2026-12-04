@@ -147,8 +147,10 @@ public class ServiceCommands {
                 return setQuietMode(context, args.getBoolean("enabled"), args.getInt("userId", -1));
             case STORE_FILE:
                 return storeFile(context, args);
-            default:
-                return error("Only available inside the work profile: " + method);
+            default: {
+                Bundle plus = net.typeblog.shelter.plus.PlusCommands.handleMain(context, method, args);
+                return plus != null ? plus : error("Only available inside the work profile: " + method);
+            }
         }
     }
 
@@ -706,7 +708,7 @@ public class ServiceCommands {
             }
 
             default:
-                return null;
+                return net.typeblog.shelter.plus.PlusCommands.handleWork(context, method, args);
         }
     }
 
@@ -717,6 +719,10 @@ public class ServiceCommands {
         PackageInfo info = pm.getPackageInfo(pkg,
                 PackageManager.GET_PERMISSIONS | PackageManager.MATCH_UNINSTALLED_PACKAGES);
         result.putString("versionName", info.versionName);
+        result.putLong("versionCode", Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                ? info.getLongVersionCode() : info.versionCode);
+        result.putLong("firstInstall", info.firstInstallTime);
+        result.putLong("lastUpdate", info.lastUpdateTime);
         result.putBoolean("hidden", dpm.isApplicationHidden(admin, pkg));
         result.putBoolean("suspended", (info.applicationInfo.flags & ApplicationInfo.FLAG_SUSPENDED) != 0);
         result.putBoolean("system", (info.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0);

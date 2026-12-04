@@ -34,4 +34,9 @@
             android:targetPackage="net.typeblog.shelter"
             android:targetClass="net.typeblog.shelter.ui.ActionActivity" />
     </shortcut>
+    <!-- Shelter Plus: chosen work apps right in the share menu ("WhatsApp (work)") -->
+    <share-target android:targetClass="net.typeblog.shelter.ui.SendToWork">
+        <data android:mimeType="*/*" />
+        <category android:name="net.typeblog.shelter.category.SEND_TO_WORK_APP" />
+    </share-target>
 </shortcuts>

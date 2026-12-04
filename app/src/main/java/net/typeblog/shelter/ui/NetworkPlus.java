@@ -1,0 +1,140 @@
+package net.typeblog.shelter.ui;
+
+import android.os.Bundle;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.preference.CheckBoxPreference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceScreen;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.PlusCommands;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+// The Shelter Plus part of the Network page: ad and tracker filter (70), its log (71), an
+// internet schedule per app (replacing 72) and the VPN check (73)
+final class NetworkPlus {
+    private NetworkPlus() {
+    }
+
+    static void build(WorkSettingsFragments.NetworkFragment f, PreferenceScreen screen) {
+        PreferenceCategory cat = f.addCategory(screen, R.string.netplus_category);
+        Bundle log = f.call(PlusCommands.NET_LOG, null, false);
+        boolean on = log != null && log.getBoolean("on");
+
+        CheckBoxPreference filter = new CheckBoxPreference(f.requireContext());
+        filter.setPersistent(false);
+        filter.setTitle(R.string.netplus_filter);
+        filter.setSummary(R.string.netplus_filter_desc);
+        filter.setIconSpaceReserved(false);
+        filter.setChecked(on);
+        filter.setOnPreferenceChangeListener((p, value) -> {
+            boolean v = (Boolean) value;
+            if (v) {
+                new AlertDialog.Builder(f.requireContext())
+                        .setTitle(R.string.netplus_filter)
+                        .setMessage(R.string.netplus_filter_confirm)
+                        .setPositiveButton(R.string.netplus_filter_on, (d, w) -> {
+                            Bundle r = f.call(PlusCommands.NET_DNS, args("on", true), true);
+                            if (r != null && r.getBoolean("ok")) filter.setChecked(true);
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+                return false;
+            }
+            Bundle r = f.call(PlusCommands.NET_DNS, args("on", false), true);
+            return r != null && r.getBoolean("ok");
+        });
+        cat.addPreference(filter);
+        f.addAction(cat, R.string.netlog_title, R.string.netplus_log_desc, () ->
+                ((SettingsActivity) f.requireActivity()).openPage(new NetworkLogPage()));
+
+        f.addAction(cat, R.string.netplus_schedule, R.string.netplus_schedule_desc, () -> schedule(f));
+        f.addAction(cat, R.string.vpn_check, R.string.vpn_check_desc, () -> vpnCheck(f));
+    }
+
+    private static Bundle args(String k, boolean v) {
+        Bundle b = new Bundle();
+        b.putBoolean(k, v);
+        return b;
+    }
+
+    private static void schedule(WorkSettingsFragments.NetworkFragment f) {
+        Bundle current = f.call(PlusCommands.NET_SCHEDULE, new Bundle(), true);
+        if (current == null || !current.getBoolean("ok")) return;
+        Bundle list = f.call(PlusCommands.LIST_APPS, null, true);
+        if (list == null || list.getStringArray("packages") == null) return;
+        String[] pkgs = list.getStringArray("packages"), labels = list.getStringArray("labels");
+        Set<String> chosen = new HashSet<>(Arrays.asList(current.getStringArray("packages") == null
+                ? new String[0] : current.getStringArray("packages")));
+        boolean[] checked = new boolean[pkgs.length];
+        for (int i = 0; i < pkgs.length; i++) checked[i] = chosen.contains(pkgs[i]);
+        new AlertDialog.Builder(f.requireContext())
+                .setTitle(R.string.netplus_schedule_apps)
+                .setMultiChoiceItems(labels, checked, (d, i, c) -> checked[i] = c)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    ArrayList<String> sel = new ArrayList<>();
+                    for (int i = 0; i < pkgs.length; i++) if (checked[i]) sel.add(pkgs[i]);
+                    if (sel.isEmpty()) {
+                        Bundle a = new Bundle();
+                        a.putStringArray("packages", new String[0]);
+                        f.call(PlusCommands.NET_SCHEDULE, a, true);
+                        return;
+                    }
+                    int from = current.getInt("from", 22 * 60), to = current.getInt("to", 7 * 60);
+                    new android.app.TimePickerDialog(f.requireContext(), (v1, h1, m1) ->
+                            new android.app.TimePickerDialog(f.requireContext(), (v2, h2, m2) -> {
+                                Bundle a = new Bundle();
+                                a.putStringArray("packages", sel.toArray(new String[0]));
+                                a.putInt("from", h1 * 60 + m1);
+                                a.putInt("to", h2 * 60 + m2);
+                                Bundle r = f.call(PlusCommands.NET_SCHEDULE, a, true);
+                                if (r != null && r.getBoolean("ok")) f.toast(f.getString(R.string.netplus_schedule_saved));
+                            }, Math.max(0, to) / 60, Math.max(0, to) % 60, true) {
+                                {
+                                    setTitle(R.string.netplus_schedule_to);
+                                }
+                            }.show(), Math.max(0, from) / 60, Math.max(0, from) % 60, true) {
+                        {
+                            setTitle(R.string.netplus_schedule_from);
+                        }
+                    }.show();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private static void vpnCheck(WorkSettingsFragments.NetworkFragment f) {
+        Bundle r = f.call(PlusCommands.NET_CHECK, null, true);
+        if (r == null || !r.getBoolean("ok")) return;
+        String always = r.getString("alwaysOn", "");
+        boolean lockdown = r.getBoolean("lockdown");
+        boolean active = r.getBoolean("vpnActive");
+        StringBuilder b = new StringBuilder();
+        b.append(f.getString(active ? R.string.vpn_check_active : R.string.vpn_check_inactive)).append("\n\n");
+        if (always.isEmpty()) {
+            b.append(f.getString(R.string.vpn_check_no_always_on));
+        } else if (f.requireContext().getPackageName().equals(always)) {
+            b.append(f.getString(R.string.vpn_check_shelter));
+        } else if (!lockdown) {
+            b.append(f.getString(R.string.vpn_check_no_lockdown, always));
+        } else {
+            b.append(f.getString(R.string.vpn_check_good, always));
+        }
+        AlertDialog.Builder d = new AlertDialog.Builder(f.requireContext())
+                .setTitle(R.string.vpn_check)
+                .setMessage(b.toString())
+                .setPositiveButton(android.R.string.ok, null);
+        if (!always.isEmpty() && !lockdown && !f.requireContext().getPackageName().equals(always)) {
+            d.setNeutralButton(R.string.vpn_check_lockdown, (x, y) -> {
+                Bundle res = f.call(PlusCommands.NET_LOCKDOWN, args("on", true), true);
+                if (res != null && res.getBoolean("ok")) f.toast(f.getString(R.string.vpn_check_lockdown_done));
+            });
+        }
+        d.show();
+    }
+}

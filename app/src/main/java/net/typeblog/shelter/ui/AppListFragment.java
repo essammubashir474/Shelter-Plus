@@ -141,6 +141,10 @@ public class AppListFragment extends BaseFragment {
                 query = null;
             }
             mAdapter.setSearchQuery(query);
+            // Shelter Plus: how many matches each tab has, shown on the tabs
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).setSearchCount(mIsRemote, query == null ? -1 : mAdapter.getItemCount());
+            }
         }
     };
 
@@ -213,14 +217,203 @@ public class AppListFragment extends BaseFragment {
             }
         });
         applySortAndFilter();
+        mAdapter.setStyle(mIsRemote, ListStyle.grid(), ListStyle.compact());
         mList.setAdapter(mAdapter);
-        mList.setLayoutManager(new LinearLayoutManager(getActivity()));
+        int widthDp = getResources().getConfiguration().screenWidthDp;
+        if (ListStyle.grid()) {
+            mList.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getActivity(), Math.max(3, widthDp / 100)));
+        } else if (widthDp >= 600) {
+            // Tablets and unfolded foldables: two columns of rows
+            mList.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getActivity(), 2));
+        } else {
+            mList.setLayoutManager(new LinearLayoutManager(getActivity()));
+        }
         mList.setHasFixedSize(true);
+        // Room for the floating tab bar: the list scrolls on underneath it
+        mList.setClipToPadding(false);
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mList, (v, insets) -> {
+            int bottom = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars()).bottom;
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), bottom + ListStyle.dp(v.getContext(), 100));
+            return insets;
+        });
+        setupBanner(view);
+        setupSwipe();
 
         mSwipeRefresh.setOnRefreshListener(this::refresh);
         registerForContextMenu(mList);
 
         return view;
+    }
+
+    // ---- Shelter Plus: banner, swipe, friction, the egg ----
+
+    private void setupBanner(View view) {
+        View banner = view.findViewById(R.id.list_banner);
+        String pref = mIsRemote ? ListStyle.PREF_BANNER_WORK : ListStyle.PREF_BANNER_MAIN;
+        if (LocalStorageManager.getInstance().getBoolean(pref, false)) return;
+        int color = androidx.core.content.ContextCompat.getColor(requireContext(), mIsRemote ? R.color.cat_work : R.color.cat_files);
+        banner.setBackgroundTintList(android.content.res.ColorStateList.valueOf(HubFragment.tint(requireContext(), color, 0.16f)));
+        android.widget.ImageView icon = view.findViewById(R.id.list_banner_icon);
+        icon.setImageResource(mIsRemote ? R.drawable.ic_p_work : R.drawable.ic_p_home);
+        icon.setImageTintList(android.content.res.ColorStateList.valueOf(color));
+        ((android.widget.TextView) view.findViewById(R.id.list_banner_text)).setText(mIsRemote
+                ? (ListStyle.swipe() && !ListStyle.grid() ? R.string.list_banner_work_swipe : R.string.list_banner_work)
+                : R.string.list_banner_main);
+        banner.setVisibility(View.VISIBLE);
+        view.findViewById(R.id.list_banner_ok).setOnClickListener(v -> {
+            LocalStorageManager.getInstance().setBoolean(pref, true);
+            banner.setVisibility(View.GONE);
+        });
+    }
+
+    private void setupSwipe() {
+        if (!ListStyle.swipe() || ListStyle.grid()) return;
+        final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        final int freezeColor = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.cat_files);
+        final int openColor = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.cat_dual);
+        new androidx.recyclerview.widget.ItemTouchHelper(new androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback(0,
+                androidx.recyclerview.widget.ItemTouchHelper.LEFT | androidx.recyclerview.widget.ItemTouchHelper.RIGHT) {
+            @Override
+            public boolean onMove(@NonNull RecyclerView rv, @NonNull RecyclerView.ViewHolder vh, @NonNull RecyclerView.ViewHolder target) {
+                return false;
+            }
+
+            @Override
+            public int getSwipeDirs(@NonNull RecyclerView rv, @NonNull RecyclerView.ViewHolder vh) {
+                if (mAdapter.isMultiSelectMode()) return 0;
+                // Freezing personal apps needs Shizuku; opening works everywhere
+                return mIsRemote || ShizukuHelper.isAvailable() ? super.getSwipeDirs(rv, vh)
+                        : androidx.recyclerview.widget.ItemTouchHelper.RIGHT;
+            }
+
+            @Override
+            public void onChildDraw(@NonNull android.graphics.Canvas c, @NonNull RecyclerView rv, @NonNull RecyclerView.ViewHolder vh,
+                                    float dX, float dY, int actionState, boolean active) {
+                View item = vh.itemView;
+                if (dX != 0) {
+                    ApplicationInfoWrapper app = mAdapter.getItem(vh.getAdapterPosition());
+                    boolean open = dX > 0;
+                    paint.setColor(open ? openColor : freezeColor);
+                    float left = open ? item.getLeft() : item.getRight() + dX;
+                    float right = open ? item.getLeft() + dX : item.getRight();
+                    c.drawRect(left, item.getTop(), right, item.getBottom(), paint);
+                    paint.setColor(0xFFFFFFFF);
+                    paint.setTextSize(ListStyle.dp(rv.getContext(), 15));
+                    String label = getString(open ? R.string.swipe_open
+                            : (app != null && (app.isHidden() || !app.getEnabled()) ? R.string.swipe_unfreeze : R.string.swipe_freeze));
+                    float tw = paint.measureText(label);
+                    float x = open ? item.getLeft() + ListStyle.dp(rv.getContext(), 24) : item.getRight() - ListStyle.dp(rv.getContext(), 24) - tw;
+                    c.drawText(label, x, item.getTop() + item.getHeight() / 2f + paint.getTextSize() / 3, paint);
+                }
+                super.onChildDraw(c, rv, vh, dX, dY, actionState, active);
+            }
+
+            @Override
+            public void onSwiped(@NonNull RecyclerView.ViewHolder vh, int direction) {
+                int pos = vh.getAdapterPosition();
+                ApplicationInfoWrapper app = mAdapter.getItem(pos);
+                mAdapter.notifyItemChanged(pos);
+                if (app == null) return;
+                ListStyle.feedback(mList);
+                if (direction == androidx.recyclerview.widget.ItemTouchHelper.RIGHT) {
+                    openApp(app);
+                } else {
+                    toggleFrozen(app);
+                }
+            }
+        }).attachToRecyclerView(mList);
+    }
+
+    private void openApp(ApplicationInfoWrapper app) {
+        if (mIsRemote) {
+            Runnable go = () -> {
+                Intent intent = new Intent(DummyActivity.UNFREEZE_AND_LAUNCH);
+                intent.setComponent(new ComponentName(getContext(), DummyActivity.class));
+                intent.putExtra("packageName", app.getPackageName());
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                DummyActivity.registerSameProcessRequest(intent);
+                startActivity(intent);
+            };
+            if (app.isHidden()) withFriction(app, go);
+            else go.run();
+        } else {
+            Intent launch = requireContext().getPackageManager().getLaunchIntentForPackage(app.getPackageName());
+            if (launch == null) {
+                Toast.makeText(getContext(), R.string.swipe_cannot_open, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            startActivity(launch);
+        }
+    }
+
+    private void toggleFrozen(ApplicationInfoWrapper app) {
+        if (!mIsRemote) {
+            setPersonalAppEnabled(app, !app.getEnabled());
+            return;
+        }
+        if (app.isHidden()) {
+            withFriction(app, () -> {
+                try {
+                    mService.unfreezeApp(app);
+                } catch (RemoteException e) {
+                    // Refreshed below either way
+                }
+                Toast.makeText(getContext(), getString(R.string.unfreeze_success, app.getLabel()), Toast.LENGTH_SHORT).show();
+                Egg.hatch(getActivity());
+                refresh();
+            });
+        } else {
+            try {
+                mService.freezeApp(app);
+            } catch (RemoteException e) {
+                // Refreshed below either way
+            }
+            Toast.makeText(getContext(), getString(R.string.freeze_success, app.getLabel()), Toast.LENGTH_SHORT).show();
+            refresh();
+        }
+    }
+
+    // "Unfreeze with friction": some apps make you wait ten seconds first
+    private void withFriction(ApplicationInfoWrapper app, Runnable go) {
+        boolean slow = false;
+        if (mIsRemote) {
+            try {
+                Bundle f = mService.call(net.typeblog.shelter.plus.PlusCommands.F_GET, new Bundle());
+                String[] friction = f == null ? null : f.getStringArray("friction");
+                if (friction != null) for (String p : friction) if (p.equals(app.getPackageName())) slow = true;
+            } catch (RemoteException | RuntimeException e) {
+                // No friction then
+            }
+        }
+        if (!slow) {
+            go.run();
+            return;
+        }
+        final int[] left = {10};
+        AlertDialog dialog = new AlertDialog.Builder(requireContext())
+                .setTitle(getString(R.string.friction_title, app.getLabel()))
+                .setMessage(getString(R.string.friction_wait, left[0]))
+                .setPositiveButton(R.string.friction_go, (d, w) -> go.run())
+                .setNegativeButton(R.string.friction_skip, null)
+                .create();
+        dialog.show();
+        android.widget.Button yes = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        yes.setEnabled(false);
+        final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        h.post(new Runnable() {
+            @Override
+            public void run() {
+                if (!dialog.isShowing()) return;
+                left[0]--;
+                if (left[0] <= 0) {
+                    dialog.setMessage(getString(R.string.friction_ready));
+                    yes.setEnabled(true);
+                } else {
+                    dialog.setMessage(getString(R.string.friction_wait, left[0]));
+                    h.postDelayed(this, 1000);
+                }
+            }
+        });
     }
 
     void refresh() {
@@ -596,17 +789,26 @@ public class AppListFragment extends BaseFragment {
                         getString(R.string.freeze_success, mSelectedApp.getLabel()), Toast.LENGTH_SHORT).show();
                 refresh();
                 return true;
-            case MENU_ITEM_UNFREEZE:
-                try {
-                    mService.unfreezeApp(mSelectedApp);
-                } catch (RemoteException e) {
+            case MENU_ITEM_UNFREEZE: {
+                final ApplicationInfoWrapper app = mSelectedApp;
+                withFriction(app, () -> {
+                    try {
+                        mService.unfreezeApp(app);
+                    } catch (RemoteException e) {
 
-                }
-                Toast.makeText(getContext(),
-                        getString(R.string.unfreeze_success, mSelectedApp.getLabel()), Toast.LENGTH_SHORT).show();
-                refresh();
+                    }
+                    Toast.makeText(getContext(),
+                            getString(R.string.unfreeze_success, app.getLabel()), Toast.LENGTH_SHORT).show();
+                    Egg.hatch(getActivity());
+                    refresh();
+                });
                 return true;
+            }
             case MENU_ITEM_LAUNCH:
+                if (mIsRemote && mSelectedApp.isHidden()) {
+                    openApp(mSelectedApp);
+                    return true;
+                }
                 // LAUNCH and UNFREEZE_AND_LAUNCH share the same ID
                 // because the implementation of UNFREEZE_AND_LAUNCH in DummyActivity
                 // will work for both

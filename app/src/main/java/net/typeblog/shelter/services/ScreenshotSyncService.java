@@ -61,6 +61,12 @@ public class ScreenshotSyncService extends Service {
     // process; the activity route is the fallback and also how a new line gets established.
     private static volatile IScreenshotSink sSink = null;
 
+    // The live link to the main profile, or null (Shelter Plus sends its events through it)
+    public static IScreenshotSink sink() {
+        IScreenshotSink sink = sSink;
+        return sink != null && sink.asBinder().isBinderAlive() ? sink : null;
+    }
+
     public static void setSink(IScreenshotSink sink) {
         sSink = sink;
         DebugLog.d("Screenshot sync: direct link to the main profile " + (sink != null ? "established" : "cleared"));

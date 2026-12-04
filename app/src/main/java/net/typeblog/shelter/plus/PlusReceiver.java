@@ -1,0 +1,124 @@
+package net.typeblog.shelter.plus;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInstaller;
+import android.net.Uri;
+
+import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.Utility;
+
+// Alarms and notification buttons of the Plus features, in both profiles
+public class PlusReceiver extends BroadcastReceiver {
+    public static final String ACTION_UNDO = "net.typeblog.shelter.plus.UNDO";
+    public static final String ACTION_UNINSTALL_RESULT = "net.typeblog.shelter.plus.UNINSTALL_RESULT";
+    public static final String ACTION_COPY_CODE = "net.typeblog.shelter.plus.COPY_CODE";
+
+    private static String data(Intent intent) {
+        Uri uri = intent.getData();
+        if (uri == null || uri.getLastPathSegment() == null) return null;
+        return Uri.decode(uri.getLastPathSegment());
+    }
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        String action = intent.getAction();
+        if (action == null) return;
+        try {
+            if (ACTION_COPY_CODE.equals(action)) {
+                CodeRelay.copy(context, intent.getStringExtra("code"));
+                return;
+            }
+            if (Updater.ACTION_CHECK.equals(action)) {
+                Updater.backgroundCheck(context, goAsync());
+                return;
+            }
+            if (Updater.ACTION_INSTALLED.equals(action)) {
+                Updater.onInstallResult(context, intent);
+                return;
+            }
+            if (!Utility.isProfileOwner(context)) return;
+            switch (action) {
+                case ACTION_UNDO:
+                    Undo.undo(context, intent);
+                    break;
+                case ACTION_UNINSTALL_RESULT: {
+                    int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+                    String pkg = intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME);
+                    DebugLog.d("Uninstall of " + pkg + ": status " + status);
+                    if (pkg == null) break;
+                    String label = Plus.store().getString("plus_disposable_label_" + pkg, pkg);
+                    int id = PlusNotify.ID_DISPOSABLE + pkg.hashCode();
+                    if (status == PackageInstaller.STATUS_SUCCESS) {
+                        PlusNotify.post(context, id,
+                                context.getString(net.typeblog.shelter.R.string.disposable_removed_title, label),
+                                context.getString(net.typeblog.shelter.R.string.disposable_removed_desc), null);
+                    } else if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                        // Android wants the user to confirm. Popping that up from the background
+                        // would come out of nowhere: freeze the app, and let a tap on the
+                        // notification open the confirmation.
+                        Plus.setFrozen(context, java.util.Collections.singletonList(pkg), true);
+                        Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
+                        android.app.PendingIntent tap = confirm == null ? null : android.app.PendingIntent.getActivity(
+                                context, pkg.hashCode(), confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE);
+                        PlusNotify.post(context, id,
+                                context.getString(net.typeblog.shelter.R.string.disposable_frozen_title, label),
+                                context.getString(net.typeblog.shelter.R.string.disposable_confirm_desc), tap);
+                    }
+                    break;
+                }
+                case Modes.ACTION_SCHEDULE:
+                    Modes.onAlarm(context, data(intent));
+                    break;
+                case Quarantine.ACTION_DISPOSABLE:
+                    Quarantine.checkDisposable(context);
+                    break;
+                case Focus.ACTION_MIDNIGHT:
+                    Focus.onMidnight(context);
+                    break;
+                case Focus.ACTION_FOCUS_END:
+                    Focus.endSession(context, true);
+                    break;
+                case Focus.ACTION_WEEKLY:
+                    Focus.onWeekly(context);
+                    break;
+                case NetSchedule.ACTION:
+                    NetSchedule.onAlarm(context);
+                    break;
+                case Rules.ACTION_TIME:
+                    Rules.onTimeAlarm(context, data(intent));
+                    break;
+                default:
+                    break;
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Plus: could not handle " + action, e);
+        }
+    }
+
+    // After a reboot or an update every alarm is gone
+    public static void rescheduleAll(Context context) {
+        try {
+            if (!Utility.isProfileOwner(context)) {
+                Updater.schedule(context);
+                return;
+            }
+            Modes.schedule(context);
+            Quarantine.scheduleDisposable(context);
+            Focus.scheduleMidnight(context);
+            Focus.scheduleWeekly(context);
+            Rules.schedule(context);
+            NetSchedule.schedule(context);
+            net.typeblog.shelter.services.BlockVpnService.apply(context);
+            if (Focus.sessionUntil() > 0) {
+                Plus.setAlarm(context, Focus.sessionUntil(), Plus.alarmIntent(context, Focus.ACTION_FOCUS_END, null, 0));
+            } else if (Plus.store().getLong(Focus.PREF_FOCUS_UNTIL, 0) > 0) {
+                Focus.endSession(context, true);
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Plus: could not reschedule", e);
+        }
+    }
+}

@@ -9,4 +9,9 @@
         android:id="@+id/bottom_navigation_work"
         android:icon="@drawable/ic_work"
         android:title="@string/fragment_profile_work" />
+
+    <item
+        android:id="@+id/bottom_navigation_plus"
+        android:icon="@drawable/ic_p_sparkle"
+        android:title="@string/fragment_plus" />
 </menu>

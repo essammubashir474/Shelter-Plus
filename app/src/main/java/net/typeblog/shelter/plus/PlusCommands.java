@@ -1,0 +1,395 @@
+package net.typeblog.shelter.plus;
+
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.FreezeAutomation;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+// The commands of the Shelter Plus features, reached through IShelterService.call() like the
+// ones in ServiceCommands (which hands everything it does not know over to this class).
+public final class PlusCommands {
+    private PlusCommands() {
+    }
+
+    public static final String GET_SUMMARY = "plus.summary";
+    public static final String LIST_APPS = "plus.listApps";
+    public static final String SET_BOOL = "plus.setBool";
+    public static final String STATS = "plus.stats";
+
+    public static final String MODES_LIST = "plus.modes";
+    public static final String MODE_PUT = "plus.modePut";
+    public static final String MODE_DELETE = "plus.modeDelete";
+    public static final String MODE_APPLY = "plus.modeApply";
+
+    public static final String Q_GET = "plus.quarantine";
+    public static final String Q_SET = "plus.quarantineSet";
+    public static final String Q_SET_IN = "plus.quarantineSetIn";      // args: list (fgNet|incognito|friction), package, on
+    public static final String Q_GROUP = "plus.deniedGroup";
+    public static final String Q_APP_GROUP = "plus.appGroup";          // one app, one group, deny or give back
+    public static final String Q_OVERVIEW = "plus.permissionOverview";
+    public static final String Q_DISPOSABLE = "plus.disposable";
+
+    public static final String F_GET = "plus.focus";
+    public static final String F_LIMIT = "plus.limit";
+    public static final String F_START = "plus.focusStart";
+    public static final String F_END = "plus.focusEnd";
+    public static final String F_BEDTIME_SKIP = "plus.bedtimeSkip";
+    public static final String F_UNUSED = "plus.unused";
+    public static final String F_USAGE = "plus.usage";
+    public static final String F_CALENDAR = "plus.calendarMode";
+
+    public static final String T_SCAN = "plus.trackers";
+    public static final String T_SCAN_ONE = "plus.trackersOne";
+
+    public static final String N_GET = "plus.notifications";
+    public static final String N_SET = "plus.notificationsSet";        // key (relay|history), value
+    public static final String N_MUTE = "plus.mute";
+    public static final String N_CLEAR = "plus.notificationsClear";
+    public static final String N_COUNTS = "plus.notificationCounts";
+
+    public static final String D_HANDLERS = "plus.handlers";
+    public static final String D_SET = "plus.setDefault";
+
+    public static final String NET_DNS = "plus.dnsFilter";          // on
+    public static final String NET_LOG = "plus.dnsLog";
+    public static final String NET_RULE = "plus.dnsRule";           // domain, rule (allow|block|clear)
+    public static final String NET_SCHEDULE = "plus.netSchedule";   // packages, from, to (minutes); get if none
+    public static final String NET_CHECK = "plus.vpnCheck";
+    public static final String NET_LOCKDOWN = "plus.vpnLockdown";   // on
+
+    public static final String R_LIST = "plus.rules";
+    public static final String R_PUT = "plus.rulePut";
+    public static final String R_DELETE = "plus.ruleDelete";
+
+    // Switches the pages may set with SET_BOOL
+    private static final Set<String> BOOLS = new HashSet<>(Arrays.asList(
+            Shake.PREF, Undo.PREF_ENABLED, Focus.PREF_WEEKLY, Quarantine.PREF_STRICT));
+
+    public static Bundle ok() {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("ok", true);
+        return bundle;
+    }
+
+    public static Bundle error(String message) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("ok", false);
+        bundle.putString("error", message);
+        return bundle;
+    }
+
+    // Commands that only make sense inside the work profile. Returns null for unknown ones.
+    public static Bundle handleWork(Context context, String method, Bundle args) {
+        switch (method) {
+            case GET_SUMMARY:
+                return summary(context);
+            case LIST_APPS:
+                return listApps(context);
+            case SET_BOOL: {
+                String key = args.getString("key");
+                if (!BOOLS.contains(key)) return error("Unknown switch " + key);
+                Plus.store().setBoolean(key, args.getBoolean("value"));
+                if (Focus.PREF_WEEKLY.equals(key)) Focus.scheduleWeekly(context);
+                if (Quarantine.PREF_STRICT.equals(key) && args.getBoolean("value")) {
+                    // Apps already there are not "new"
+                    Set<String> seen = new HashSet<>();
+                    for (ApplicationInfo info : Plus.userApps(context)) seen.add(info.packageName);
+                    Plus.putSet(Quarantine.PREF_SEEN, seen);
+                }
+                Watch.sync(context);
+                return ok();
+            }
+            case STATS: {
+                Bundle result = ok();
+                result.putBundle("stats", Stats.all());
+                return result;
+            }
+
+            case MODES_LIST:
+                return Modes.list();
+            case MODE_PUT:
+                return Modes.put(context, args);
+            case MODE_DELETE:
+                return Modes.delete(context, args.getString("id", ""));
+            case MODE_APPLY: {
+                // By name (links, automation apps) or by id (Shelter's own pages)
+                String id = args.getString("id", "");
+                String name = args.getString("name");
+                if (name != null) {
+                    id = "";
+                    for (Modes.Mode m : Modes.all()) if (m.name.equalsIgnoreCase(name)) id = m.id;
+                    if (!name.isEmpty() && id.isEmpty()) return error("No mode called " + name);
+                }
+                return Modes.apply(context, id, args.getBoolean("automation", false));
+            }
+
+            case Q_GET:
+                return Quarantine.get(context);
+            case Q_SET:
+                return Quarantine.setQuarantined(context, args.getString("package"), args.getBoolean("on"));
+            case Q_SET_IN: {
+                String list = args.getString("list");
+                String pref = "fgNet".equals(list) ? Quarantine.PREF_FG_NET
+                        : "incognito".equals(list) ? Quarantine.PREF_INCOGNITO
+                        : "friction".equals(list) ? Focus.PREF_FRICTION : null;
+                if (pref == null) return error("Unknown list " + list);
+                return Quarantine.setInSet(context, pref, args.getString("package"), args.getBoolean("on"));
+            }
+            case Q_GROUP:
+                return Quarantine.setDeniedGroup(context, args.getString("group"), args.getBoolean("denied"));
+            case Q_APP_GROUP: {
+                String pkg = args.getString("package");
+                String group = args.getString("group");
+                if (pkg == null || !Quarantine.GROUPS.containsKey(group)) return error("Invalid arguments");
+                Quarantine.setGroups(context, pkg, new String[]{group}, args.getBoolean("deny"));
+                return ok();
+            }
+            case Q_OVERVIEW:
+                return Quarantine.overview(context);
+            case Q_DISPOSABLE:
+                return Quarantine.setDisposable(context, args.getString("package"), args.getLong("expiry"));
+
+            case F_GET:
+                return Focus.get(context);
+            case F_LIMIT:
+                return Focus.setLimit(context, args.getString("package"), args.getInt("minutes"));
+            case F_START:
+                return Focus.startSession(context, args.getInt("minutes"), args.getStringArray("packages"));
+            case F_END:
+                return Focus.endSession(context, false);
+            case F_BEDTIME_SKIP:
+                Plus.store().setString(Focus.PREF_BEDTIME_SKIP, args.getBoolean("skip") ? Plus.today() : "");
+                return ok();
+            case F_UNUSED:
+                return Focus.unused(context, args.getInt("days", 30));
+            case F_USAGE:
+                return Focus.usage(context, args.getInt("days", 1));
+            case F_CALENDAR:
+                return Focus.setCalendarMode(context, args.getString("mode"));
+
+            case T_SCAN:
+                return Trackers.scanAll(context);
+            case T_SCAN_ONE: {
+                Bundle result = ok();
+                result.putStringArrayList("trackers", Trackers.scanPackage(context, args.getString("package")));
+                return result;
+            }
+
+            case N_GET: {
+                Bundle result = ok();
+                result.putBoolean("relay", Plus.store().getBoolean(WorkNotificationService.PREF_RELAY, false));
+                result.putBoolean("history", Plus.store().getBoolean(WorkNotificationService.PREF_HISTORY_ON, true));
+                result.putStringArray("muted", Plus.toArray(Plus.getSet(WorkNotificationService.PREF_MUTED)));
+                result.putBoolean("access", hasListenerAccess(context));
+                result.putBoolean("link", Link.available());
+                result.putString("items", Plus.getArray(WorkNotificationService.PREF_HISTORY).toString());
+                return result;
+            }
+            case N_SET: {
+                String key = "relay".equals(args.getString("key")) ? WorkNotificationService.PREF_RELAY
+                        : "history".equals(args.getString("key")) ? WorkNotificationService.PREF_HISTORY_ON : null;
+                if (key == null) return error("Unknown switch");
+                Plus.store().setBoolean(key, args.getBoolean("value"));
+                return ok();
+            }
+            case N_MUTE:
+                return Quarantine.setInSet(context, WorkNotificationService.PREF_MUTED, args.getString("package"),
+                        args.getBoolean("on"));
+            case N_CLEAR:
+                Plus.putArray(WorkNotificationService.PREF_HISTORY, new org.json.JSONArray());
+                return ok();
+            case N_COUNTS: {
+                Bundle result = ok();
+                result.putBundle("counts", WorkNotificationService.activeCounts());
+                return result;
+            }
+
+            case D_HANDLERS:
+                return Defaults.handlers(context, args.getString("kind", "browser"));
+            case D_SET:
+                return Defaults.set(context, args.getString("kind", "browser"), args.getString("package"),
+                        args.getString("activity"));
+
+            case NET_DNS: {
+                Plus.store().setBoolean(DnsFilter.PREF_ON, args.getBoolean("on"));
+                String err = net.typeblog.shelter.services.BlockVpnService.apply(context);
+                if (err != null) {
+                    Plus.store().setBoolean(DnsFilter.PREF_ON, false);
+                    return error(err);
+                }
+                Bundle r = ok();
+                r.putBoolean("on", args.getBoolean("on"));
+                return r;
+            }
+            case NET_LOG: {
+                Bundle r = DnsFilter.logBundle();
+                r.putBoolean("on", Plus.store().getBoolean(DnsFilter.PREF_ON, false));
+                r.putStringArray("allow", Plus.toArray(Plus.getSet(DnsFilter.PREF_ALLOW)));
+                r.putStringArray("block", Plus.toArray(Plus.getSet(DnsFilter.PREF_BLOCK)));
+                return r;
+            }
+            case NET_RULE: {
+                String domain = args.getString("domain", "").toLowerCase();
+                String rule = args.getString("rule", "clear");
+                java.util.Set<String> allow = Plus.getSet(DnsFilter.PREF_ALLOW), block = Plus.getSet(DnsFilter.PREF_BLOCK);
+                allow.remove(domain);
+                block.remove(domain);
+                if ("allow".equals(rule)) allow.add(domain);
+                if ("block".equals(rule)) block.add(domain);
+                Plus.putSet(DnsFilter.PREF_ALLOW, allow);
+                Plus.putSet(DnsFilter.PREF_BLOCK, block);
+                return ok();
+            }
+            case NET_SCHEDULE:
+                return NetSchedule.handle(context, args);
+            case NET_CHECK: {
+                Bundle r = ok();
+                try {
+                    String pkg = Plus.dpm(context).getAlwaysOnVpnPackage(Plus.admin(context));
+                    r.putString("alwaysOn", pkg == null ? "" : pkg);
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                        r.putBoolean("lockdown", Plus.dpm(context).isAlwaysOnVpnLockdownEnabled(Plus.admin(context)));
+                    }
+                } catch (RuntimeException e) {
+                    r.putString("alwaysOn", "");
+                }
+                android.net.ConnectivityManager cm = context.getSystemService(android.net.ConnectivityManager.class);
+                boolean vpn = false;
+                try {
+                    android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
+                    vpn = caps != null && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN);
+                } catch (RuntimeException e) {
+                    // Unknown
+                }
+                r.putBoolean("vpnActive", vpn);
+                return r;
+            }
+            case NET_LOCKDOWN: {
+                String pkg = Plus.dpm(context).getAlwaysOnVpnPackage(Plus.admin(context));
+                if (pkg == null) return error(context.getString(net.typeblog.shelter.R.string.vpn_check_no_always_on));
+                try {
+                    Plus.dpm(context).setAlwaysOnVpnPackage(Plus.admin(context), pkg, args.getBoolean("on"));
+                } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+                    return error(e.toString());
+                }
+                return ok();
+            }
+
+            case R_LIST:
+                return Rules.list();
+            case R_PUT:
+                return Rules.put(context, args);
+            case R_DELETE:
+                return Rules.delete(context, args.getString("id", ""));
+
+            default:
+                return null;
+        }
+    }
+
+    // Commands the main profile answers itself
+    public static Bundle handleMain(Context context, String method, Bundle args) {
+        switch (method) {
+            case T_SCAN:
+                return Trackers.scanAll(context);
+            case STATS: {
+                Bundle result = ok();
+                result.putBundle("stats", Stats.all());
+                return result;
+            }
+            default:
+                return null;
+        }
+    }
+
+    static boolean hasListenerAccess(Context context) {
+        String flat = android.provider.Settings.Secure.getString(context.getContentResolver(),
+                "enabled_notification_listeners");
+        return flat != null && flat.contains(new android.content.ComponentName(context,
+                WorkNotificationService.class).flattenToString());
+    }
+
+    private static Bundle summary(Context context) {
+        Bundle result = ok();
+        try {
+            Quarantine.handleNewApps(context);
+        } catch (RuntimeException e) {
+            DebugLog.e("Plus: could not look at new apps", e);
+        }
+        List<ApplicationInfo> apps = Plus.userApps(context);
+        int frozen = 0, paused = 0;
+        for (ApplicationInfo info : apps) {
+            if (Plus.isFrozen(context, info.packageName)) frozen++;
+            else if (Plus.isPaused(context, info.packageName)) paused++;
+        }
+        result.putInt("apps", apps.size());
+        result.putInt("frozen", frozen);
+        result.putInt("paused", paused);
+        Modes.Mode mode = Modes.find(Modes.current());
+        result.putString("mode", mode == null ? "" : mode.name);
+        result.putLong("focusUntil", Focus.sessionUntil());
+        result.putInt("quarantined", Plus.getSet(Quarantine.PREF_QUARANTINE).size());
+        result.putInt("limits", Focus.limits().size());
+        result.putInt("autoFreeze", FreezeAutomation.autoPackages(context).length);
+        return result;
+    }
+
+    private static Bundle listApps(Context context) {
+        PackageManager pm = context.getPackageManager();
+        List<Object[]> rows = new ArrayList<>();
+        for (ApplicationInfo info : Plus.userApps(context)) {
+            rows.add(new Object[]{info.packageName, pm.getApplicationLabel(info).toString(),
+                    Plus.isFrozen(context, info.packageName), Plus.isPaused(context, info.packageName)});
+        }
+        rows.sort((a, b) -> ((String) a[1]).compareToIgnoreCase((String) b[1]));
+        String[] pkgs = new String[rows.size()], labels = new String[rows.size()];
+        boolean[] frozen = new boolean[rows.size()], paused = new boolean[rows.size()];
+        for (int i = 0; i < rows.size(); i++) {
+            pkgs[i] = (String) rows.get(i)[0];
+            labels[i] = (String) rows.get(i)[1];
+            frozen[i] = (Boolean) rows.get(i)[2];
+            paused[i] = (Boolean) rows.get(i)[3];
+        }
+        Bundle result = ok();
+        result.putStringArray("packages", pkgs);
+        result.putStringArray("labels", labels);
+        result.putBooleanArray("frozen", frozen);
+        result.putBooleanArray("paused", paused);
+        return result;
+    }
+
+    // ---- texts of the Plus tab's status card ----
+
+    public static String headerTitle(Context context, Bundle summary) {
+        String greeting = Seasons.greeting(context);
+        return greeting != null ? greeting : context.getString(R.string.hub_title);
+    }
+
+    public static String headerStatus(Context context, Bundle s) {
+        if (s == null || !s.getBoolean("ok")) return context.getString(R.string.hub_status_unknown);
+        StringBuilder b = new StringBuilder();
+        b.append(context.getString(R.string.hub_status_apps, s.getInt("apps"), s.getInt("frozen")));
+        if (s.getInt("paused") > 0) b.append(" · ").append(context.getString(R.string.hub_status_paused, s.getInt("paused")));
+        String mode = s.getString("mode", "");
+        if (!mode.isEmpty()) b.append("\n").append(context.getString(R.string.hub_status_mode, mode));
+        long until = s.getLong("focusUntil");
+        if (until > 0) {
+            b.append("\n").append(context.getString(R.string.hub_status_focus,
+                    android.text.format.DateFormat.getTimeFormat(context).format(new java.util.Date(until))));
+        }
+        if (s.getInt("quarantined") > 0) {
+            b.append("\n").append(context.getString(R.string.hub_status_quarantine, s.getInt("quarantined")));
+        }
+        return b.toString();
+    }
+}

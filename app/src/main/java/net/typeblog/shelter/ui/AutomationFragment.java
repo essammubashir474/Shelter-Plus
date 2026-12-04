@@ -215,6 +215,59 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                                     getString(R.string.automation_api_text)));
                         })
                         .show());
+
+        // ---- Shelter Plus ----
+        PreferenceCategory plus = addCategory(screen, R.string.automation_category_plus);
+        addAction(plus, R.string.rules_title, R.string.rules_entry_desc, () ->
+                ((SettingsActivity) requireActivity()).openPage(new RulesPage()));
+        addAction(plus, R.string.links_title, R.string.links_desc, () ->
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.links_title)
+                        .setMessage(R.string.links_text)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .setNeutralButton(R.string.automation_api_copy, (dialog, which) -> {
+                            ClipboardManager clipboard = requireContext().getSystemService(ClipboardManager.class);
+                            clipboard.setPrimaryClip(ClipData.newPlainText("Shelter", getString(R.string.links_text)));
+                        })
+                        .show());
+        addAction(plus, R.string.nfc_entry, R.string.nfc_entry_desc, this::writeNfcTag);
+        addAction(plus, R.string.condition_entry, R.string.condition_entry_desc, () ->
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.condition_entry)
+                        .setMessage(R.string.condition_entry_text)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show());
+    }
+
+    private void writeNfcTag() {
+        final String[] uris = {"shelterplus://freeze-all", "shelterplus://unfreeze-all", "shelterplus://lock",
+                "shelterplus://focus/25", "shelterplus://focus-end", "shelterplus://mode/"};
+        final String[] labels = getResources().getStringArray(R.array.nfc_actions);
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.nfc_entry)
+                .setItems(labels, (d, which) -> {
+                    if (uris[which].endsWith("mode/")) {
+                        final android.widget.EditText edit = new android.widget.EditText(requireContext());
+                        edit.setHint(R.string.modes_name);
+                        new AlertDialog.Builder(requireContext())
+                                .setTitle(R.string.nfc_mode_name)
+                                .setView(edit)
+                                .setPositiveButton(android.R.string.ok, (d2, w2) -> startNfc(uris[which]
+                                        + android.net.Uri.encode(edit.getText().toString().trim()), labels[which]))
+                                .setNegativeButton(android.R.string.cancel, null)
+                                .show();
+                    } else {
+                        startNfc(uris[which], labels[which]);
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void startNfc(String uri, String label) {
+        expectReturn();
+        startActivity(new android.content.Intent(requireContext(), NfcWriteActivity.class)
+                .putExtra("uri", uri).putExtra("label", label));
     }
 
     private void addTime(PreferenceCategory category, int title, final String key, final int defaultMinute) {

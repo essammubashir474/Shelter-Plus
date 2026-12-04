@@ -1,0 +1,233 @@
+package net.typeblog.shelter.plus;
+
+import android.content.Context;
+import android.os.Bundle;
+
+import net.typeblog.shelter.util.DebugLog;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+// Modes: named sets of work apps that switch together (Work, Weekend, Kids...). Switching to a
+// mode unfreezes its apps and freezes the apps of the other modes. Apps that belong to no mode
+// are never touched. Stored and applied inside the work profile; the personal apps of a mode are
+// applied by the main profile through Shizuku.
+public final class Modes {
+    private Modes() {
+    }
+
+    static final String PREF_MODES = "plus_modes";
+    static final String PREF_CURRENT = "plus_mode_current";
+    static final String ACTION_SCHEDULE = "net.typeblog.shelter.plus.MODE_SCHEDULE";
+
+    public static final class Mode {
+        public String id, name;
+        public int color;
+        public Set<String> apps = new HashSet<>(), personal = new HashSet<>();
+        public boolean kids;
+        // Schedule: minute of day (-1 = none) and days (bit 0 = Monday ... bit 6 = Sunday)
+        public int minute = -1, days = 0x7f;
+
+        JSONObject toJson() throws JSONException {
+            JSONObject o = new JSONObject();
+            o.put("id", id);
+            o.put("name", name);
+            o.put("color", color);
+            o.put("apps", new JSONArray(apps));
+            o.put("personal", new JSONArray(personal));
+            o.put("kids", kids);
+            o.put("minute", minute);
+            o.put("days", days);
+            return o;
+        }
+
+        static Mode fromJson(JSONObject o) throws JSONException {
+            Mode m = new Mode();
+            m.id = o.getString("id");
+            m.name = o.optString("name", "?");
+            m.color = o.optInt("color", 0);
+            JSONArray apps = o.optJSONArray("apps");
+            if (apps != null) for (int i = 0; i < apps.length(); i++) m.apps.add(apps.getString(i));
+            JSONArray personal = o.optJSONArray("personal");
+            if (personal != null) for (int i = 0; i < personal.length(); i++) m.personal.add(personal.getString(i));
+            m.kids = o.optBoolean("kids", false);
+            m.minute = o.optInt("minute", -1);
+            m.days = o.optInt("days", 0x7f);
+            return m;
+        }
+
+        Bundle toBundle() {
+            Bundle b = new Bundle();
+            b.putString("id", id);
+            b.putString("name", name);
+            b.putInt("color", color);
+            b.putStringArray("apps", Plus.toArray(apps));
+            b.putStringArray("personal", Plus.toArray(personal));
+            b.putBoolean("kids", kids);
+            b.putInt("minute", minute);
+            b.putInt("days", days);
+            return b;
+        }
+
+        static Mode fromBundle(Bundle b) {
+            Mode m = new Mode();
+            m.id = b.getString("id");
+            m.name = b.getString("name", "?");
+            m.color = b.getInt("color");
+            m.apps = Plus.setOf(b.getStringArray("apps"));
+            m.personal = Plus.setOf(b.getStringArray("personal"));
+            m.kids = b.getBoolean("kids");
+            m.minute = b.getInt("minute", -1);
+            m.days = b.getInt("days", 0x7f);
+            return m;
+        }
+    }
+
+    public static List<Mode> all() {
+        List<Mode> modes = new ArrayList<>();
+        JSONArray array = Plus.getArray(PREF_MODES);
+        for (int i = 0; i < array.length(); i++) {
+            try {
+                modes.add(Mode.fromJson(array.getJSONObject(i)));
+            } catch (JSONException e) {
+                DebugLog.e("Broken mode", e);
+            }
+        }
+        return modes;
+    }
+
+    static void save(List<Mode> modes) {
+        JSONArray array = new JSONArray();
+        for (Mode m : modes) {
+            try {
+                array.put(m.toJson());
+            } catch (JSONException e) {
+                DebugLog.e("Could not save a mode", e);
+            }
+        }
+        Plus.putArray(PREF_MODES, array);
+    }
+
+    public static Mode find(String id) {
+        if (id == null) return null;
+        for (Mode m : all()) if (m.id.equals(id)) return m;
+        return null;
+    }
+
+    public static String current() {
+        return Plus.store().getString(PREF_CURRENT, "");
+    }
+
+    // ---- commands ----
+
+    static Bundle list() {
+        Bundle result = PlusCommands.ok();
+        ArrayList<Bundle> modes = new ArrayList<>();
+        for (Mode m : all()) modes.add(m.toBundle());
+        result.putParcelableArrayList("modes", modes);
+        result.putString("current", current());
+        return result;
+    }
+
+    static Bundle put(Context context, Bundle args) {
+        Mode mode = Mode.fromBundle(args.getBundle("mode"));
+        if (mode.id == null || mode.id.isEmpty()) mode.id = Long.toString(System.currentTimeMillis(), 36);
+        List<Mode> modes = all();
+        boolean replaced = false;
+        for (int i = 0; i < modes.size(); i++) {
+            if (modes.get(i).id.equals(mode.id)) {
+                modes.set(i, mode);
+                replaced = true;
+            }
+        }
+        if (!replaced) modes.add(mode);
+        save(modes);
+        schedule(context);
+        Bundle result = PlusCommands.ok();
+        result.putString("id", mode.id);
+        return result;
+    }
+
+    static Bundle delete(Context context, String id) {
+        List<Mode> modes = all();
+        List<Mode> kept = new ArrayList<>();
+        for (Mode m : modes) if (!m.id.equals(id)) kept.add(m);
+        save(kept);
+        if (id.equals(current())) Plus.store().setString(PREF_CURRENT, "");
+        schedule(context);
+        return PlusCommands.ok();
+    }
+
+    // Switch to a mode ("" = no mode: unfreeze every app of every mode).
+    // Returns the personal apps the main profile should freeze and unfreeze.
+    static Bundle apply(Context context, String id, boolean byAutomation) {
+        List<Mode> modes = all();
+        Mode target = null;
+        for (Mode m : modes) if (m.id.equals(id)) target = m;
+        if (!id.isEmpty() && target == null) return PlusCommands.error("Unknown mode");
+
+        Set<String> managed = new HashSet<>(), managedPersonal = new HashSet<>();
+        for (Mode m : modes) {
+            managed.addAll(m.apps);
+            managedPersonal.addAll(m.personal);
+        }
+        Set<String> wanted = target == null ? managed : target.apps;
+        Set<String> toFreeze = new HashSet<>(managed);
+        toFreeze.removeAll(wanted);
+        List<String> unfrozen = Plus.setFrozen(context, wanted, false);
+        List<String> frozen = Plus.setFrozen(context, toFreeze, true);
+        if (byAutomation) Undo.offer(context, frozen, unfrozen);
+        Plus.store().setString(PREF_CURRENT, id);
+        Stats.count(Stats.MODE_SWITCHES, 1);
+        DebugLog.d("Modes: switched to " + (target == null ? "none" : target.name)
+                + " (" + unfrozen.size() + " unfrozen, " + frozen.size() + " frozen)");
+
+        Bundle result = PlusCommands.ok();
+        Set<String> personalOn = target == null ? managedPersonal : target.personal;
+        Set<String> personalOff = new HashSet<>(managedPersonal);
+        personalOff.removeAll(personalOn);
+        result.putStringArray("personalOn", Plus.toArray(personalOn));
+        result.putStringArray("personalOff", Plus.toArray(personalOff));
+        result.putBoolean("kids", target != null && target.kids);
+        result.putString("name", target == null ? "" : target.name);
+        PlusConditions.changed(context);
+        return result;
+    }
+
+    // ---- schedules ----
+
+    static void schedule(Context context) {
+        for (Mode m : all()) {
+            android.app.PendingIntent pi = Plus.alarmIntent(context, ACTION_SCHEDULE, m.id, 0);
+            Plus.cancelAlarm(context, pi);
+            if (m.minute < 0 || m.days == 0) continue;
+            long at = Plus.nextTimeOfDay(m.minute);
+            // Move forward to the next chosen weekday
+            for (int i = 0; i < 7 && !dayChosen(m.days, at); i++) at += 24 * 3600 * 1000L;
+            Plus.setAlarm(context, at, pi);
+        }
+    }
+
+    static boolean dayChosen(int days, long time) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(time);
+        // Calendar: SUNDAY=1 ... SATURDAY=7; our bits: Monday=0 ... Sunday=6
+        int bit = (cal.get(Calendar.DAY_OF_WEEK) + 5) % 7;
+        return (days & (1 << bit)) != 0;
+    }
+
+    static void onAlarm(Context context, String id) {
+        Mode mode = find(id);
+        if (mode != null && dayChosen(mode.days, System.currentTimeMillis())) {
+            apply(context, id, true);
+        }
+        schedule(context);
+    }
+}

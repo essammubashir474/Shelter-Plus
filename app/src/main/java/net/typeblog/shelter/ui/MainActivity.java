@@ -23,6 +23,7 @@ import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
@@ -31,7 +32,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import android.view.ViewGroup;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.ShelterApplication;
@@ -164,7 +165,13 @@ public class MainActivity extends AppCompatActivity {
             net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_title), () -> {
                 mUnlocked = true;
                 init();
-            }, this::finish);
+            }, () -> {
+                // Shelter Plus: someone else gets a harmless calculator instead of a closed door
+                if (mStorage.getBoolean(LookPage.PREF_DECOY, false)) {
+                    startActivity(new Intent(this, CalculatorActivity.class));
+                }
+                finish();
+            });
             return;
         }
         mUnlocked = true;
@@ -383,7 +390,20 @@ public class MainActivity extends AppCompatActivity {
         // Finally we can build the view
         // Find all the views
         ViewPager2 pager = findViewById(R.id.main_pager);
-        BottomNavigationView nav = findViewById(R.id.main_bottom_navigation);
+        PillNavBar nav = findViewById(R.id.main_bottom_navigation);
+        if (nav.getChildCount() == 0) {
+            nav.addItem(R.drawable.ic_home, R.string.fragment_profile_main);
+            nav.addItem(R.drawable.ic_work, R.string.fragment_profile_work);
+            nav.addItem(R.drawable.ic_p_sparkle, R.string.fragment_plus);
+        }
+        // Keep the floating bar above the system's gesture or button bar
+        final int baseMargin = (int) (10 * getResources().getDisplayMetrics().density);
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(nav, (v, insets) -> {
+            int bottom = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars()).bottom;
+            ((ViewGroup.MarginLayoutParams) v.getLayoutParams()).bottomMargin = baseMargin + bottom;
+            v.requestLayout();
+            return insets;
+        });
 
         // Initialize the ViewPager and the tab
         // All the remaining work will be done in the fragments
@@ -395,6 +415,8 @@ public class MainActivity extends AppCompatActivity {
                     return AppListFragment.newInstance(false);
                 } else if (position == 1) {
                     return AppListFragment.newInstance(true);
+                } else if (position == 2) {
+                    return new HubFragment();
                 } else {
                     throw new RuntimeException("How did this happen?");
                 }
@@ -402,28 +424,69 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public int getItemCount() {
-                return 2;
+                return 3;
             }
         });
         pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
-                int[] menuIds = new int[]{
-                        R.id.bottom_navigation_main,
-                        R.id.bottom_navigation_work
-                };
-                nav.setSelectedItemId(menuIds[position]);
+                nav.select(position, false);
             }
         });
-        nav.setOnItemSelectedListener((MenuItem item) -> {
-            int itemId = item.getItemId();
-            if (itemId == R.id.bottom_navigation_main) {
-                pager.setCurrentItem(0);
-            } else if (itemId == R.id.bottom_navigation_work) {
-                pager.setCurrentItem(1);
-            }
-            return true;
-        });
+        // Shelter Plus: sideways swipes on an app belong to the app (freeze / open); tabs are
+        // switched with the bar at the bottom
+        pager.setUserInputEnabled(!ListStyle.swipe() || ListStyle.grid());
+        // Shelter Plus: offer new personal apps for the work profile
+        pager.postDelayed(this::askAboutNewApps, 1500);
+        // Shelter Plus: opened from a notification that points at a page (e.g. an update)
+        String plusPage = getIntent().getStringExtra("plusPage");
+        if (plusPage != null && plusPage.startsWith("net.typeblog.shelter.ui.")) {
+            getIntent().removeExtra("plusPage");
+            pager.post(() -> openPage(plusPage, null));
+        }
+        // Shelter Plus: a crash last time? Offer to share what happened
+        pager.postDelayed(() -> CrashReport.offer(this), 800);
+        nav.setOnSelect(pager::setCurrentItem);
+    }
+
+    private void askAboutNewApps() {
+        if (isFinishing() || !mStorage.getBoolean(AppsPage.PREF_ASK_NEW, false)) return;
+        java.util.List<String> fresh = AppsPage.newPersonalApps(this);
+        if (fresh.isEmpty()) {
+            AppsPage.rememberPersonalApps(this);
+            return;
+        }
+        java.util.List<String> names = new java.util.ArrayList<>();
+        for (String p : fresh) names.add(CloneHelper.label(this, p));
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.apps_new_dialog_title)
+                .setMessage(getString(R.string.apps_new_dialog, String.join(", ", names)))
+                .setPositiveButton(R.string.apps_new_dialog_show, (d, w) -> openPage("net.typeblog.shelter.ui.AppsPage", null))
+                .setNegativeButton(R.string.apps_new_not_now, (d, w) -> AppsPage.rememberPersonalApps(this))
+                .show();
+    }
+
+    // Shelter Plus: while searching, each tab shows how many apps match
+    void setSearchCount(boolean work, int count) {
+        PillNavBar nav = findViewById(R.id.main_bottom_navigation);
+        if (nav == null) return;
+        nav.setBadge(work ? 1 : 0, count);
+    }
+
+    void refreshLists() {
+        LocalBroadcastManager.getInstance(this).sendBroadcast(new Intent(AppListFragment.BROADCAST_REFRESH));
+    }
+
+    // Open one page of the settings window (any PreferenceFragmentCompat in this package)
+    void openPage(String fragmentClass, @Nullable Bundle args) {
+        if (mServiceWork == null) return;
+        Intent intent = new Intent(this, SettingsActivity.class);
+        Bundle extras = new Bundle();
+        extras.putBinder("profile_service", mServiceWork.asBinder());
+        intent.putExtra("extras", extras);
+        intent.putExtra("page", fragmentClass);
+        if (args != null) intent.putExtra("args", args);
+        startActivity(intent);
     }
 
     // The service of the profile a list is showing
@@ -549,7 +612,9 @@ public class MainActivity extends AppCompatActivity {
         // activity could have started those services
         // again. We will mess up the new activity
         // if we kill again.
-        if (!mRestarting)
+        // Shelter Plus: nor when Android only recreates the screen (dark mode switched, screen
+        // rotated): the new instance is already connecting to the same services
+        if (!mRestarting && !isChangingConfigurations())
             doOnDestroy();
     }
 

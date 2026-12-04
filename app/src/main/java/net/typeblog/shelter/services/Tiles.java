@@ -112,4 +112,36 @@ public class Tiles {
             // The tile has not been added; nothing to refresh
         }
     }
+
+    // Shelter Plus: switch modes or start a focus session (feature 21)
+    public static class Mode extends TileService {
+        @Override
+        public void onStartListening() {
+            Tile tile = getQsTile();
+            if (tile == null) return;
+            String mode = net.typeblog.shelter.plus.PlusConditionsMain.mode();
+            tile.setState(mode.isEmpty() && !net.typeblog.shelter.plus.PlusConditionsMain.focusRunning()
+                    ? Tile.STATE_INACTIVE : Tile.STATE_ACTIVE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                tile.setSubtitle(mode.isEmpty() ? null : mode);
+            }
+            tile.updateTile();
+        }
+
+        @Override
+        public void onClick() {
+            try {
+                Intent intent = new Intent(this, net.typeblog.shelter.ui.ModeChooserActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    startActivityAndCollapse(PendingIntent.getActivity(this, 0x5e23, intent,
+                            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                } else {
+                    startActivityAndCollapse(intent);
+                }
+            } catch (RuntimeException e) {
+                DebugLog.e("Mode tile failed", e);
+            }
+        }
+    }
 }

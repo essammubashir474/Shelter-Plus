@@ -9,6 +9,17 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Only to tell whether a VPN is active (Network settings); Shelter has no internet access -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Shelter Plus: only for the update check (api.github.com / github.com, when the user asks
+         or switched on the daily check) and the optional ad and tracker filter's DNS lookups -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Shelter Plus: the calendar rule reads the work profile's own calendar; the Bluetooth
+         rule needs to hear about connected devices. Both are asked for only when used. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Shelter Plus: writing shelterplus:// links to NFC tags -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
@@ -89,6 +100,83 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Shelter Plus: the disguise that works, a real calculator; the secret code opens Shelter -->
+        <activity android:name=".ui.CalculatorActivity"
+            android:label="@string/disguise_label"
+            android:excludeFromRecents="false"
+            android:exported="false" />
+
+        <activity-alias android:name=".ui.CalculatorLauncher"
+            android:targetActivity=".ui.CalculatorActivity"
+            android:enabled="false"
+            android:icon="@mipmap/ic_disguise"
+            android:roundIcon="@mipmap/ic_disguise"
+            android:label="@string/disguise_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Shelter Plus: choose a mode or a focus session (tile and widget) -->
+        <activity android:name=".ui.ModeChooserActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="false" />
+
+        <service android:name=".services.Tiles$Mode"
+            android:label="@string/tile_mode"
+            android:icon="@drawable/ic_p_modes"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <receiver android:name=".receivers.PlusWidget"
+            android:label="@string/widget_plus_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_plus_info" />
+        </receiver>
+
+        <!-- Shelter Plus: writes a shelterplus:// link to an NFC tag -->
+        <activity android:name=".ui.NfcWriteActivity"
+            android:label="@string/nfc_title"
+            android:exported="false" />
+
+        <!-- Shelter Plus: "condition" plugin for MacroDroid and Tasker (mode on, focus running) -->
+        <activity android:name=".ui.PluginConditionActivity"
+            android:label="@string/condition_plugin_label"
+            android:icon="@mipmap/ic_launcher_egg"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_CONDITION" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".plus.PluginQueryReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.QUERY_CONDITION" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Shelter Plus: the "Work downloads" home screen shortcut -->
+        <activity android:name=".ui.WorkDownloadsActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
+            android:exported="false" />
+
         <!-- One-shot actions without a screen: tiles, launcher shortcuts and automation -->
         <activity android:name=".ui.ActionActivity"
             android:excludeFromRecents="true"
@@ -116,7 +204,23 @@
                 <action android:name="net.typeblog.shelter.api.SCREENSHOT_SYNC_ON" />
                 <action android:name="net.typeblog.shelter.api.SCREENSHOT_SYNC_OFF" />
                 <action android:name="net.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE" />
+                <action android:name="net.typeblog.shelter.api.SWITCH_MODE" />
+                <action android:name="net.typeblog.shelter.api.FOCUS" />
+                <action android:name="net.typeblog.shelter.api.FOCUS_END" />
                 <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- Shelter Plus: links such as shelterplus://freeze-all, for launchers and NFC tags.
+                 They obey the same "other apps may control Shelter" switch. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="shelterplus" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="shelterplus" />
             </intent-filter>
         </activity-alias>
 
@@ -494,6 +598,32 @@
             </intent-filter>
             <meta-data android:name="android.nfc.cardemulation.host_apdu_service"
                 android:resource="@xml/payment_stub"/>
+        </service>
+
+        <receiver
+            android:name=".plus.PlusReceiver"
+            android:exported="false" />
+
+        <!-- Shelter Plus: verification codes for work apps (personal profile only) -->
+        <service
+            android:name=".plus.CodeRelayService"
+            android:label="@string/code_relay_label"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Shelter Plus: work notifications for the watch, mute and history (work profile only) -->
+        <service
+            android:name=".plus.WorkNotificationService"
+            android:label="@string/work_listener_label"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
         </service>
 
     </application>

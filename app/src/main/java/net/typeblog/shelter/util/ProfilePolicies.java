@@ -40,6 +40,9 @@ public class ProfilePolicies {
     public static final String BLOCK_PRINTING = "block_printing";
     public static final String HIDE_LOCKSCREEN_NOTIFICATIONS = "hide_lockscreen_notifications";
     public static final String BACKUP_SERVICE = "backup_service";
+    // Shelter Plus: no outgoing calls from work apps. (SMS and USB file transfer were tried too:
+    // Android refuses both to the owner of a work profile on a personal phone.)
+    public static final String BLOCK_OUTGOING_CALLS = "block_outgoing_calls";
 
     public static final String[] ALL = new String[]{
             BLOCK_CLIPBOARD_OUT, SHARE_WORK_TO_PERSONAL, SHARE_PERSONAL_TO_WORK,
@@ -48,7 +51,8 @@ public class ProfilePolicies {
             BLOCK_CALLER_ID, ALLOW_BLUETOOTH_SHARING, BLOCK_NOTIFICATION_LISTENERS,
             BLOCK_SCREENSHOTS, BLOCK_CAMERA, BLOCK_LOCATION, BLOCK_ADD_ACCOUNTS,
             BLOCK_INSTALL_APPS, BLOCK_UNINSTALL_APPS, BLOCK_UNKNOWN_SOURCES, BLOCK_PRINTING,
-            HIDE_LOCKSCREEN_NOTIFICATIONS, BACKUP_SERVICE
+            HIDE_LOCKSCREEN_NOTIFICATIONS, BACKUP_SERVICE,
+            BLOCK_OUTGOING_CALLS
     };
 
     private static final String PREF_PREFIX = "policy_";
@@ -178,6 +182,10 @@ public class ProfilePolicies {
                 case BLOCK_SCREENSHOTS:
                     dpm.setScreenCaptureDisabled(admin, value);
                     break;
+                case BLOCK_OUTGOING_CALLS:
+                    restriction(dpm, admin, UserManager.DISALLOW_OUTGOING_CALLS, value);
+                    break;
+
                 case BLOCK_CAMERA:
                     dpm.setCameraDisabled(admin, value);
                     break;

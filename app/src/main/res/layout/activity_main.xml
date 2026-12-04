@@ -26,6 +26,7 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
+    <!-- The lists run all the way down; the floating tab bar sits on top of them -->
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/main_pager"
         android:layout_width="match_parent"
@@ -33,17 +34,16 @@
         app:layout_constraintTop_toBottomOf="@id/main_appbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/main_bottom_navigation" />
+        app:layout_constraintBottom_toBottomOf="parent" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@id/main_bottom_navigation"
-        android:layout_width="match_parent"
+    <net.typeblog.shelter.ui.PillNavBar
+        android:id="@+id/main_bottom_navigation"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/colorNavigationBar"
-        app:menu="@menu/bottom_navigation_menu"
-        app:itemBackground="@color/colorNavigationBar"
-        app:itemIconTint="@drawable/bottom_navigation_color_selector"
-        app:itemTextColor="@drawable/bottom_navigation_color_selector"
+        android:layout_marginStart="36dp"
+        android:layout_marginEnd="36dp"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintWidth_max="400dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />

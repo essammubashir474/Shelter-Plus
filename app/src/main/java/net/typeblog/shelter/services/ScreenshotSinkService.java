@@ -57,6 +57,11 @@ public class ScreenshotSinkService extends Service {
                         return false;
                     }
                 }
+
+                @Override
+                public android.os.Bundle event(String kind, android.os.Bundle data) {
+                    return net.typeblog.shelter.plus.Link.onEvent(appContext, kind, data);
+                }
             };
         }
         return sSink;

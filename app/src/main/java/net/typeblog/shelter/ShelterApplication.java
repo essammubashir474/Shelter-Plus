@@ -19,11 +19,14 @@ public class ShelterApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        net.typeblog.shelter.ui.CrashReport.install(this);
         LocalStorageManager.initialize(this);
         SettingsManager.initialize(this);
         DebugLog.initialize(this);
         // Whatever woke this process up, make sure the screenshot sync is running if it should be
         ScreenshotSyncService.startIfEnabled(this);
+        net.typeblog.shelter.plus.Plus.init(this);
+        net.typeblog.shelter.ui.LookPage.applyTheme();
     }
 
     public void bindShelterService(ServiceConnection conn, boolean foreground) {

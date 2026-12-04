@@ -1,0 +1,261 @@
+package net.typeblog.shelter.plus;
+
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.app.admin.DevicePolicyManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+import net.typeblog.shelter.receivers.ShelterDeviceAdminReceiver;
+import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.LocalStorageManager;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+// Small helpers shared by the Shelter Plus features
+public final class Plus {
+    private Plus() {
+    }
+
+    // Once per process: components that only make sense in one of the two profiles
+    public static void init(Context context) {
+        try {
+            boolean work = net.typeblog.shelter.util.Utility.isProfileOwner(context);
+            setComponent(context, CodeRelayService.class, !work);
+            setComponent(context, WorkNotificationService.class, work);
+        } catch (RuntimeException e) {
+            DebugLog.e("Plus: could not set up its components", e);
+        }
+    }
+
+    private static void setComponent(Context context, Class<?> cls, boolean enabled) {
+        PackageManager pm = context.getPackageManager();
+        ComponentName c = new ComponentName(context, cls);
+        int want = enabled ? PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
+                : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
+        if (pm.getComponentEnabledSetting(c) != want) {
+            pm.setComponentEnabledSetting(c, want, PackageManager.DONT_KILL_APP);
+        }
+    }
+
+    public static LocalStorageManager store() {
+        return LocalStorageManager.getInstance();
+    }
+
+    public static DevicePolicyManager dpm(Context context) {
+        return context.getSystemService(DevicePolicyManager.class);
+    }
+
+    public static ComponentName admin(Context context) {
+        return new ComponentName(context.getApplicationContext(), ShelterDeviceAdminReceiver.class);
+    }
+
+    // ---- string sets stored as JSON arrays ----
+
+    public static Set<String> getSet(String key) {
+        Set<String> set = new HashSet<>();
+        String raw = store().getString(key, null);
+        if (raw == null || raw.isEmpty()) return set;
+        try {
+            JSONArray array = new JSONArray(raw);
+            for (int i = 0; i < array.length(); i++) set.add(array.getString(i));
+        } catch (JSONException e) {
+            DebugLog.e("Broken list in " + key, e);
+        }
+        return set;
+    }
+
+    public static void putSet(String key, Collection<String> values) {
+        JSONArray array = new JSONArray();
+        for (String v : values) array.put(v);
+        store().setString(key, array.toString());
+    }
+
+    public static JSONObject getObject(String key) {
+        String raw = store().getString(key, null);
+        if (raw == null || raw.isEmpty()) return new JSONObject();
+        try {
+            return new JSONObject(raw);
+        } catch (JSONException e) {
+            DebugLog.e("Broken data in " + key, e);
+            return new JSONObject();
+        }
+    }
+
+    public static void putObject(String key, JSONObject object) {
+        store().setString(key, object.toString());
+    }
+
+    public static JSONArray getArray(String key) {
+        String raw = store().getString(key, null);
+        if (raw == null || raw.isEmpty()) return new JSONArray();
+        try {
+            return new JSONArray(raw);
+        } catch (JSONException e) {
+            DebugLog.e("Broken data in " + key, e);
+            return new JSONArray();
+        }
+    }
+
+    public static void putArray(String key, JSONArray array) {
+        store().setString(key, array.toString());
+    }
+
+    public static String[] toArray(Collection<String> values) {
+        return values.toArray(new String[0]);
+    }
+
+    public static Set<String> setOf(String[] values) {
+        Set<String> set = new HashSet<>();
+        if (values != null) for (String v : values) if (v != null) set.add(v);
+        return set;
+    }
+
+    // ---- apps of this profile ----
+
+    // Apps a person put into this profile: not part of the system image, or updated system apps
+    // that have a launcher entry. Shelter itself is left out.
+    public static List<ApplicationInfo> userApps(Context context) {
+        PackageManager pm = context.getPackageManager();
+        List<ApplicationInfo> result = new ArrayList<>();
+        for (ApplicationInfo info : pm.getInstalledApplications(PackageManager.MATCH_UNINSTALLED_PACKAGES
+                | PackageManager.MATCH_DISABLED_COMPONENTS)) {
+            if (info.packageName.equals(context.getPackageName())) continue;
+            if (CRITICAL.contains(info.packageName)) continue;
+            if (!isInstalledForUser(info)) continue;
+            boolean system = (info.flags & ApplicationInfo.FLAG_SYSTEM) != 0
+                    && (info.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0;
+            if (system) continue;
+            result.add(info);
+        }
+        return result;
+    }
+
+    // Freezing these breaks every other app silently; Plus features never offer them
+    private static final Set<String> CRITICAL = new HashSet<>(java.util.Arrays.asList(
+            "com.google.android.gms", "com.google.android.gsf", "com.google.android.webview",
+            "com.android.webview"));
+
+    private static boolean isInstalledForUser(ApplicationInfo info) {
+        return (info.flags & ApplicationInfo.FLAG_INSTALLED) != 0;
+    }
+
+    public static String label(Context context, String pkg) {
+        try {
+            PackageManager pm = context.getPackageManager();
+            return pm.getApplicationLabel(pm.getApplicationInfo(pkg, PackageManager.MATCH_UNINSTALLED_PACKAGES)).toString();
+        } catch (PackageManager.NameNotFoundException e) {
+            return pkg;
+        }
+    }
+
+    public static boolean isFrozen(Context context, String pkg) {
+        try {
+            return dpm(context).isApplicationHidden(admin(context), pkg);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    public static boolean isPaused(Context context, String pkg) {
+        try {
+            return dpm(context).isPackageSuspended(admin(context), pkg);
+        } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    // Freeze or unfreeze in this (work) profile, counting it for the statistics.
+    // Returns the packages whose state actually changed.
+    public static List<String> setFrozen(Context context, Collection<String> packages, boolean frozen) {
+        List<String> changed = new ArrayList<>();
+        DevicePolicyManager dpm = dpm(context);
+        ComponentName admin = admin(context);
+        for (String pkg : packages) {
+            if (pkg == null || pkg.equals(context.getPackageName())) continue;
+            try {
+                if (dpm.isApplicationHidden(admin, pkg) == frozen) continue;
+                if (dpm.setApplicationHidden(admin, pkg, frozen)) changed.add(pkg);
+            } catch (RuntimeException e) {
+                DebugLog.e("Could not " + (frozen ? "freeze " : "unfreeze ") + pkg, e);
+            }
+        }
+        if (!changed.isEmpty()) Stats.count(frozen ? Stats.FREEZES : Stats.UNFREEZES, changed.size());
+        return changed;
+    }
+
+    public static List<String> setPaused(Context context, Collection<String> packages, boolean paused) {
+        List<String> changed = new ArrayList<>();
+        if (packages.isEmpty()) return changed;
+        try {
+            String[] failed = dpm(context).setPackagesSuspended(admin(context), toArray(packages), paused);
+            Set<String> failedSet = setOf(failed);
+            for (String pkg : packages) if (!failedSet.contains(pkg)) changed.add(pkg);
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not " + (paused ? "pause" : "resume") + " apps", e);
+        }
+        return changed;
+    }
+
+    // ---- alarms (work profile and main profile alike) ----
+
+    public static PendingIntent alarmIntent(Context context, String action, String data, int code) {
+        Intent intent = new Intent(context, PlusReceiver.class).setAction(action);
+        if (data != null) intent.setData(android.net.Uri.parse("plus://" + action + "/" + android.net.Uri.encode(data)));
+        return PendingIntent.getBroadcast(context, code, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    public static void setAlarm(Context context, long at, PendingIntent pi) {
+        AlarmManager am = context.getSystemService(AlarmManager.class);
+        if (am == null) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !am.canScheduleExactAlarms()) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+        } else {
+            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+        }
+    }
+
+    public static void cancelAlarm(Context context, PendingIntent pi) {
+        AlarmManager am = context.getSystemService(AlarmManager.class);
+        if (am != null) am.cancel(pi);
+    }
+
+    // The next time a minute of the day comes round, from now
+    public static long nextTimeOfDay(int minuteOfDay) {
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.set(java.util.Calendar.SECOND, 0);
+        cal.set(java.util.Calendar.MILLISECOND, 0);
+        cal.set(java.util.Calendar.HOUR_OF_DAY, minuteOfDay / 60);
+        cal.set(java.util.Calendar.MINUTE, minuteOfDay % 60);
+        if (cal.getTimeInMillis() <= System.currentTimeMillis()) cal.add(java.util.Calendar.DAY_OF_YEAR, 1);
+        return cal.getTimeInMillis();
+    }
+
+    public static long startOfToday() {
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        cal.set(java.util.Calendar.MINUTE, 0);
+        cal.set(java.util.Calendar.SECOND, 0);
+        cal.set(java.util.Calendar.MILLISECOND, 0);
+        return cal.getTimeInMillis();
+    }
+
+    public static String today() {
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        return cal.get(java.util.Calendar.YEAR) + "-" + (cal.get(java.util.Calendar.MONTH) + 1) + "-"
+                + cal.get(java.util.Calendar.DAY_OF_MONTH);
+    }
+}

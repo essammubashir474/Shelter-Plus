@@ -161,6 +161,9 @@ public class TransferReceiverActivity extends Activity {
         progress.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
         progress.show();
 
+        final String target = extra.getString("target");
+        final java.util.ArrayList<Uri> storedUris = new java.util.ArrayList<>();
+        final java.util.ArrayList<String> storedMimes = new java.util.ArrayList<>();
         new Thread(() -> {
             int copied = 0, failed = 0;
             for (int i = 0; i < count; i++) {
@@ -170,6 +173,10 @@ public class TransferReceiverActivity extends Activity {
                     Uri stored = store(IUriOpener.Stub.asInterface(binder),
                             extra.getString("name_" + i), extra.getString("mime_" + i));
                     copied++;
+                    if (stored != null) {
+                        storedUris.add(stored);
+                        storedMimes.add(extra.getString("mime_" + i));
+                    }
                     if (count == 1) offerContactImport(stored, extra.getString("name_" + i), extra.getString("mime_" + i));
                 } catch (Exception e) {
                     DebugLog.e("Transfer: could not store item " + i, e);
@@ -195,9 +202,33 @@ public class TransferReceiverActivity extends Activity {
                         ? getResources().getQuantityString(R.plurals.transfer_received, finalCopied, finalCopied, FOLDER)
                         : getString(R.string.transfer_received_partly, finalCopied, finalCopied + finalFailed),
                         Toast.LENGTH_LONG).show();
+                // Shelter Plus: shared to a chosen work app: give the files to it
+                if (target != null && !storedUris.isEmpty()) shareTo(target, storedUris, storedMimes, text);
                 finish();
             });
         }).start();
+    }
+
+    private void shareTo(String pkg, java.util.ArrayList<Uri> uris, java.util.ArrayList<String> mimes, String text) {
+        try {
+            Intent send;
+            if (uris.size() == 1) {
+                send = new Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uris.get(0));
+                send.setType(mimes.get(0) == null ? "*/*" : mimes.get(0));
+            } else {
+                send = new Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+                send.setType("*/*");
+            }
+            if (text != null) send.putExtra(Intent.EXTRA_TEXT, text);
+            send.setPackage(pkg);
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            ClipData clip = ClipData.newRawUri("", uris.get(0));
+            for (int i = 1; i < uris.size(); i++) clip.addItem(new ClipData.Item(uris.get(i)));
+            send.setClipData(clip);
+            startActivity(send);
+        } catch (RuntimeException e) {
+            DebugLog.e("Transfer: could not hand the files to " + pkg, e);
+        }
     }
 
     private static void report(ITransferCallback callback, int copied, int failed) {

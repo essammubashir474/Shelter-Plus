@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colours of the Plus hub categories; readable in light and dark mode -->
+    <color name="cat_modes">#5C6BC0</color>
+    <color name="cat_focus">#F57C00</color>
+    <color name="cat_quarantine">#E53935</color>
+    <color name="cat_dual">#43A047</color>
+    <color name="cat_notifications">#FFA000</color>
+    <color name="cat_files">#1E88E5</color>
+    <color name="cat_network">#00897B</color>
+    <color name="cat_automation">#8E24AA</color>
+    <color name="cat_apps">#00ACC1</color>
+    <color name="cat_stats">#D81B60</color>
+    <color name="cat_look">#6D4C41</color>
+    <color name="cat_health">#7CB342</color>
+    <color name="cat_help">#546E7A</color>
+    <color name="cat_update">#3949AB</color>
+    <color name="cat_work">#00796B</color>
+    <color name="cat_support">#C2185B</color>
+    <color name="hub_card_text">@color/colorTextPrimary</color>
+</resources>

@@ -354,6 +354,13 @@ public class FreezeAutomation {
                 break;
             }
             case ACTION_SCHEDULE_FREEZE: {
+                // "Skip tonight" from the Focus page
+                if (net.typeblog.shelter.plus.Plus.today().equals(
+                        storage().getString(net.typeblog.shelter.plus.Focus.PREF_BEDTIME_SKIP, ""))) {
+                    DebugLog.d("Automation: scheduled freeze skipped for today");
+                    armDaily(context, PREF_SCHEDULE_FREEZE, ACTION_SCHEDULE_FREEZE);
+                    break;
+                }
                 int count = setFrozen(context, autoPackages(context), true);
                 DebugLog.d("Automation: scheduled freeze, " + count + " apps frozen");
                 armDaily(context, PREF_SCHEDULE_FREEZE, ACTION_SCHEDULE_FREEZE);
@@ -374,6 +381,7 @@ public class FreezeAutomation {
     }
 
     public static void onBoot(Context context, boolean isBoot) {
+        net.typeblog.shelter.plus.PlusReceiver.rescheduleAll(context);
         if (isBoot && storage().getBoolean(PREF_ON_BOOT, false)) {
             int count = setFrozen(context, autoPackages(context), true);
             DebugLog.d("Automation: freeze after restart, " + count + " apps frozen");

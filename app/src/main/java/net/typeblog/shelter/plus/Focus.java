@@ -1,0 +1,368 @@
+package net.typeblog.shelter.plus;
+
+import android.app.usage.UsageStats;
+import android.app.usage.UsageStatsManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.database.Cursor;
+import android.os.Bundle;
+import android.provider.CalendarContract;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.FreezeAutomation;
+import net.typeblog.shelter.util.Utility;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+// Screen time inside the work profile: daily limits, focus sessions, "unfreeze with friction",
+// skipping bedtime, finding unused apps, the weekly report and the calendar rule.
+public final class Focus {
+    private Focus() {
+    }
+
+    static final String PREF_LIMITS = "plus_limits";                 // pkg -> minutes per day
+    static final String PREF_LIMITED = "plus_limited_today";          // paused by a limit today
+    static final String PREF_FOCUS_UNTIL = "plus_focus_until";
+    static final String PREF_FOCUS_FROZEN = "plus_focus_frozen";
+    static final String PREF_FOCUS_START = "plus_focus_start";
+    static final String PREF_FRICTION = "plus_friction";
+    public static final String PREF_BEDTIME_SKIP = "plus_bedtime_skip"; // date (Plus.today()) to skip
+    static final String PREF_WEEKLY = "plus_weekly_report";
+    static final String PREF_CAL_MODE = "plus_calendar_mode";
+    static final String PREF_CAL_PREVIOUS = "plus_calendar_previous";
+    static final String PREF_CAL_ACTIVE = "plus_calendar_active";
+    static final String ACTION_MIDNIGHT = "net.typeblog.shelter.plus.MIDNIGHT";
+    static final String ACTION_FOCUS_END = "net.typeblog.shelter.plus.FOCUS_END";
+    static final String ACTION_WEEKLY = "net.typeblog.shelter.plus.WEEKLY";
+
+    // ---- daily limits ----
+
+    static Map<String, Integer> limits() {
+        Map<String, Integer> map = new HashMap<>();
+        JSONObject o = Plus.getObject(PREF_LIMITS);
+        for (Iterator<String> it = o.keys(); it.hasNext(); ) {
+            String pkg = it.next();
+            map.put(pkg, o.optInt(pkg));
+        }
+        return map;
+    }
+
+    static Bundle setLimit(Context context, String pkg, int minutes) {
+        JSONObject o = Plus.getObject(PREF_LIMITS);
+        try {
+            if (minutes <= 0) o.remove(pkg);
+            else o.put(pkg, minutes);
+        } catch (JSONException e) {
+            return PlusCommands.error(e.toString());
+        }
+        Plus.putObject(PREF_LIMITS, o);
+        // Lifting a limit gives the app back right away
+        if (minutes <= 0 && Plus.getSet(PREF_LIMITED).contains(pkg)) {
+            Plus.setPaused(context, Collections.singletonList(pkg), false);
+            Set<String> limited = Plus.getSet(PREF_LIMITED);
+            limited.remove(pkg);
+            Plus.putSet(PREF_LIMITED, limited);
+        }
+        scheduleMidnight(context);
+        Watch.sync(context);
+        return PlusCommands.ok();
+    }
+
+    // Foreground minutes of each app today
+    static Map<String, Long> usageToday(Context context) {
+        Map<String, Long> result = new HashMap<>();
+        if (!Utility.checkUsageStatsPermission(context)) return result;
+        try {
+            UsageStatsManager usm = context.getSystemService(UsageStatsManager.class);
+            Map<String, UsageStats> stats = usm.queryAndAggregateUsageStats(Plus.startOfToday(), System.currentTimeMillis());
+            for (Map.Entry<String, UsageStats> e : stats.entrySet()) {
+                long ms = e.getValue().getTotalTimeInForeground();
+                if (ms > 0) result.put(e.getKey(), ms);
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Focus: could not read today's usage", e);
+        }
+        return result;
+    }
+
+    static void checkLimits(Context context) {
+        Map<String, Integer> limits = limits();
+        if (limits.isEmpty()) return;
+        Map<String, Long> usage = usageToday(context);
+        Set<String> limited = Plus.getSet(PREF_LIMITED);
+        for (Map.Entry<String, Integer> e : limits.entrySet()) {
+            String pkg = e.getKey();
+            if (limited.contains(pkg)) continue;
+            Long used = usage.get(pkg);
+            if (used == null || used < e.getValue() * 60_000L) continue;
+            if (!Plus.setPaused(context, Collections.singletonList(pkg), true).isEmpty()) {
+                limited.add(pkg);
+                Stats.count(Stats.LIMITS_REACHED, 1);
+                DebugLog.d("Focus: daily limit reached for " + pkg);
+                PlusNotify.post(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
+                        context.getString(R.string.limit_reached_title, Plus.label(context, pkg)),
+                        context.getString(R.string.limit_reached_desc, e.getValue()), null);
+            }
+        }
+        Plus.putSet(PREF_LIMITED, limited);
+    }
+
+    static void scheduleMidnight(Context context) {
+        android.app.PendingIntent pi = Plus.alarmIntent(context, ACTION_MIDNIGHT, null, 0);
+        Plus.cancelAlarm(context, pi);
+        if (!limits().isEmpty() || !Plus.getSet(PREF_LIMITED).isEmpty()) {
+            Plus.setAlarm(context, Plus.nextTimeOfDay(0) + 5000, pi);
+        }
+    }
+
+    static void onMidnight(Context context) {
+        Set<String> limited = Plus.getSet(PREF_LIMITED);
+        if (!limited.isEmpty()) {
+            Plus.setPaused(context, limited, false);
+            DebugLog.d("Focus: a new day, " + limited.size() + " app(s) are back");
+        }
+        Plus.putSet(PREF_LIMITED, new HashSet<>());
+        scheduleMidnight(context);
+    }
+
+    // ---- focus sessions ----
+
+    static Bundle startSession(Context context, int minutes, String[] apps) {
+        if (minutes <= 0) return PlusCommands.error("Invalid time");
+        Set<String> targets = apps != null && apps.length > 0 ? Plus.setOf(apps)
+                : Plus.setOf(FreezeAutomation.autoPackages(context));
+        if (targets.isEmpty()) return PlusCommands.error(context.getString(R.string.focus_nothing_to_freeze));
+        // A session that is already running ends first and gives its apps back
+        if (sessionUntil() > 0) endSession(context, false);
+        List<String> frozen = Plus.setFrozen(context, targets, true);
+        long until = System.currentTimeMillis() + minutes * 60_000L;
+        Plus.putSet(PREF_FOCUS_FROZEN, frozen);
+        Plus.store().setLong(PREF_FOCUS_UNTIL, until);
+        Plus.store().setLong(PREF_FOCUS_START, System.currentTimeMillis());
+        Plus.setAlarm(context, until, Plus.alarmIntent(context, ACTION_FOCUS_END, null, 0));
+        Stats.count(Stats.FOCUS_SESSIONS, 1);
+        DebugLog.d("Focus: session of " + minutes + " min, froze " + frozen.size() + " app(s)");
+        Bundle result = PlusCommands.ok();
+        result.putInt("frozen", frozen.size());
+        result.putLong("until", until);
+        PlusConditions.changed(context);
+        return result;
+    }
+
+    static long sessionUntil() {
+        long until = Plus.store().getLong(PREF_FOCUS_UNTIL, 0);
+        return until > System.currentTimeMillis() ? until : 0;
+    }
+
+    static Bundle endSession(Context context, boolean finished) {
+        Set<String> frozen = Plus.getSet(PREF_FOCUS_FROZEN);
+        Plus.setFrozen(context, frozen, false);
+        long start = Plus.store().getLong(PREF_FOCUS_START, 0);
+        if (start > 0) Stats.count(Stats.FOCUS_MINUTES, (System.currentTimeMillis() - start) / 60_000L);
+        Plus.store().setLong(PREF_FOCUS_UNTIL, 0);
+        Plus.store().setLong(PREF_FOCUS_START, 0);
+        Plus.putSet(PREF_FOCUS_FROZEN, new HashSet<>());
+        Plus.cancelAlarm(context, Plus.alarmIntent(context, ACTION_FOCUS_END, null, 0));
+        if (finished) {
+            PlusNotify.post(context, PlusNotify.ID_FOCUS, context.getString(R.string.focus_done_title),
+                    context.getString(R.string.focus_done_desc, frozen.size()), null);
+        }
+        DebugLog.d("Focus: session ended, " + frozen.size() + " app(s) back");
+        PlusConditions.changed(context);
+        return PlusCommands.ok();
+    }
+
+    // ---- unused apps ----
+
+    static Bundle unused(Context context, int days) {
+        Bundle result = PlusCommands.ok();
+        ArrayList<String> pkgs = new ArrayList<>();
+        ArrayList<String> labels = new ArrayList<>();
+        long[] lastUsed;
+        if (!Utility.checkUsageStatsPermission(context)) {
+            result.putBoolean("noAccess", true);
+            return result;
+        }
+        UsageStatsManager usm = context.getSystemService(UsageStatsManager.class);
+        long now = System.currentTimeMillis();
+        Map<String, UsageStats> stats = usm.queryAndAggregateUsageStats(now - 365L * 24 * 3600 * 1000, now);
+        long limit = now - days * 24L * 3600 * 1000;
+        PackageManager pm = context.getPackageManager();
+        List<long[]> times = new ArrayList<>();
+        for (ApplicationInfo info : Plus.userApps(context)) {
+            UsageStats s = stats.get(info.packageName);
+            long last = s == null ? 0 : s.getLastTimeUsed();
+            if (last < limit) {
+                pkgs.add(info.packageName);
+                labels.add(pm.getApplicationLabel(info).toString());
+                times.add(new long[]{last});
+            }
+        }
+        lastUsed = new long[times.size()];
+        for (int i = 0; i < times.size(); i++) lastUsed[i] = times.get(i)[0];
+        result.putStringArrayList("packages", pkgs);
+        result.putStringArrayList("labels", labels);
+        result.putLongArray("lastUsed", lastUsed);
+        return result;
+    }
+
+    // ---- usage over a period (statistics page, weekly report) ----
+
+    static Bundle usage(Context context, int days) {
+        Bundle result = PlusCommands.ok();
+        if (!Utility.checkUsageStatsPermission(context)) {
+            result.putBoolean("noAccess", true);
+            return result;
+        }
+        long end = System.currentTimeMillis();
+        long start = days <= 1 ? Plus.startOfToday() : end - days * 24L * 3600 * 1000;
+        UsageStatsManager usm = context.getSystemService(UsageStatsManager.class);
+        Map<String, UsageStats> stats = usm.queryAndAggregateUsageStats(start, end);
+        PackageManager pm = context.getPackageManager();
+        List<Object[]> rows = new ArrayList<>();
+        for (ApplicationInfo info : Plus.userApps(context)) {
+            UsageStats s = stats.get(info.packageName);
+            long ms = s == null ? 0 : s.getTotalTimeInForeground();
+            if (ms < 60_000L) continue;
+            rows.add(new Object[]{info.packageName, pm.getApplicationLabel(info).toString(), ms});
+        }
+        rows.sort((a, b) -> Long.compare((Long) b[2], (Long) a[2]));
+        ArrayList<String> pkgs = new ArrayList<>(), labels = new ArrayList<>();
+        long[] ms = new long[rows.size()];
+        for (int i = 0; i < rows.size(); i++) {
+            pkgs.add((String) rows.get(i)[0]);
+            labels.add((String) rows.get(i)[1]);
+            ms[i] = (Long) rows.get(i)[2];
+        }
+        result.putStringArrayList("packages", pkgs);
+        result.putStringArrayList("labels", labels);
+        result.putLongArray("millis", ms);
+        return result;
+    }
+
+    // ---- weekly report ----
+
+    static void scheduleWeekly(Context context) {
+        android.app.PendingIntent pi = Plus.alarmIntent(context, ACTION_WEEKLY, null, 0);
+        Plus.cancelAlarm(context, pi);
+        if (!Plus.store().getBoolean(PREF_WEEKLY, false)) return;
+        // Sundays at 18:00
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.HOUR_OF_DAY, 18);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        while (cal.get(Calendar.DAY_OF_WEEK) != Calendar.SUNDAY || cal.getTimeInMillis() <= System.currentTimeMillis()) {
+            cal.add(Calendar.DAY_OF_YEAR, 1);
+        }
+        Plus.setAlarm(context, cal.getTimeInMillis(), pi);
+    }
+
+    static void onWeekly(Context context) {
+        Bundle usage = usage(context, 7);
+        long[] ms = usage.getLongArray("millis");
+        ArrayList<String> labels = usage.getStringArrayList("labels");
+        long total = 0;
+        if (ms != null) for (long m : ms) total += m;
+        StringBuilder top = new StringBuilder();
+        if (labels != null && ms != null) {
+            for (int i = 0; i < Math.min(3, labels.size()); i++) {
+                if (top.length() > 0) top.append(", ");
+                top.append(labels.get(i)).append(" ").append(ms[i] / 3_600_000L).append("h")
+                        .append((ms[i] / 60_000L) % 60).append("m");
+            }
+        }
+        PlusNotify.post(context, PlusNotify.ID_WEEKLY, context.getString(R.string.weekly_title),
+                context.getString(R.string.weekly_desc, total / 3_600_000L, (total / 60_000L) % 60,
+                        top.length() == 0 ? "-" : top.toString()), null);
+        scheduleWeekly(context);
+    }
+
+    // ---- calendar rule: a mode while an event of the work calendar is running ----
+
+    static boolean inCalendarEvent(Context context) {
+        if (context.checkSelfPermission(android.Manifest.permission.READ_CALENDAR)
+                != PackageManager.PERMISSION_GRANTED) return false;
+        long now = System.currentTimeMillis();
+        android.net.Uri.Builder uri = CalendarContract.Instances.CONTENT_URI.buildUpon();
+        android.content.ContentUris.appendId(uri, now - 60_000L);
+        android.content.ContentUris.appendId(uri, now + 60_000L);
+        try (Cursor c = context.getContentResolver().query(uri.build(),
+                new String[]{CalendarContract.Instances.BEGIN, CalendarContract.Instances.END,
+                        CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.AVAILABILITY},
+                null, null, null)) {
+            if (c == null) return false;
+            while (c.moveToNext()) {
+                if (c.getInt(2) != 0) continue; // all-day events do not count
+                if (c.getInt(3) == CalendarContract.Events.AVAILABILITY_FREE) continue;
+                if (c.getLong(0) <= now && c.getLong(1) > now) return true;
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Focus: could not read the calendar", e);
+        }
+        return false;
+    }
+
+    static Bundle setCalendarMode(Context context, String modeId) {
+        Plus.store().setString(PREF_CAL_MODE, modeId == null ? "" : modeId);
+        if (modeId != null && !modeId.isEmpty()) {
+            // Shelter reads the calendar of its own profile; as the profile owner it may allow itself
+            try {
+                Plus.dpm(context).setPermissionGrantState(Plus.admin(context), context.getPackageName(),
+                        android.Manifest.permission.READ_CALENDAR,
+                        android.app.admin.DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED);
+            } catch (RuntimeException e) {
+                DebugLog.e("Focus: could not allow calendar access", e);
+            }
+        }
+        Watch.sync(context);
+        return PlusCommands.ok();
+    }
+
+    static void checkCalendar(Context context) {
+        String mode = Plus.store().getString(PREF_CAL_MODE, "");
+        if (mode.isEmpty()) return;
+        boolean active = Plus.store().getBoolean(PREF_CAL_ACTIVE, false);
+        boolean busy = inCalendarEvent(context);
+        if (busy && !active) {
+            Plus.store().setString(PREF_CAL_PREVIOUS, Modes.current());
+            Plus.store().setBoolean(PREF_CAL_ACTIVE, true);
+            Modes.apply(context, mode, true);
+            DebugLog.d("Focus: a calendar event started");
+        } else if (!busy && active) {
+            Plus.store().setBoolean(PREF_CAL_ACTIVE, false);
+            Modes.apply(context, Plus.store().getString(PREF_CAL_PREVIOUS, ""), true);
+            DebugLog.d("Focus: the calendar event is over");
+        }
+    }
+
+    static Bundle get(Context context) {
+        Bundle result = PlusCommands.ok();
+        Bundle limits = new Bundle();
+        for (Map.Entry<String, Integer> e : limits().entrySet()) limits.putInt(e.getKey(), e.getValue());
+        result.putBundle("limits", limits);
+        result.putStringArray("limitedToday", Plus.toArray(Plus.getSet(PREF_LIMITED)));
+        result.putLong("focusUntil", sessionUntil());
+        result.putStringArray("friction", Plus.toArray(Plus.getSet(PREF_FRICTION)));
+        result.putBoolean("bedtimeSkipped", Plus.today().equals(Plus.store().getString(PREF_BEDTIME_SKIP, "")));
+        result.putBoolean("weekly", Plus.store().getBoolean(PREF_WEEKLY, false));
+        result.putString("calendarMode", Plus.store().getString(PREF_CAL_MODE, ""));
+        result.putBoolean("usageAccess", Utility.checkUsageStatsPermission(context));
+        Bundle usage = new Bundle();
+        for (Map.Entry<String, Long> e : usageToday(context).entrySet()) usage.putLong(e.getKey(), e.getValue());
+        result.putBundle("usageToday", usage);
+        return result;
+    }
+}

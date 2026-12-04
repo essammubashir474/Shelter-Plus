@@ -165,18 +165,24 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
                 ApplicationInfoWrapper info = mList.get(mIndex);
                 mPackage.setText(info.getPackageName());
 
-                if (info.isHidden() || (!info.isSystem() && !info.getEnabled())) {
+                String shownLabel = mRemote ? DualPage.displayLabel(info.getPackageName(), info.getLabel()) : info.getLabel();
+                boolean off = info.isHidden() || (!info.isSystem() && !info.getEnabled());
+                if (off) {
                     // Frozen by Shelter in the work profile, or switched off through Shizuku
                     // in the personal one
-                    String label = String.format(mLabelDisabled, info.getLabel());
+                    String label = String.format(mLabelDisabled, shownLabel);
                     mTitle.setText(label);
                 } else if (info.isSuspended()) {
-                    mTitle.setText(String.format(mLabelSuspended, info.getLabel()));
+                    mTitle.setText(String.format(mLabelSuspended, shownLabel));
                 } else if (!info.isInstalled()) {
-                    mTitle.setText(String.format(mLabelNotInstalled, info.getLabel()));
+                    mTitle.setText(String.format(mLabelNotInstalled, shownLabel));
                 } else {
-                    mTitle.setText(info.getLabel());
+                    mTitle.setText(shownLabel);
                 }
+                // Frozen apps look frozen
+                boolean grey = ListStyle.grey() && (off || info.isSuspended());
+                mIcon.setColorFilter(grey ? ListStyle.greyFilter() : null);
+                mIcon.setImageAlpha(grey ? 150 : 255);
 
                 // Special logic when in multi-select mode and this item is selected
                 if (mMultiSelectMode && mSelectedIndices.contains(mIndex)) {
@@ -257,6 +263,20 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
 
     // Multi-selection mode
     private boolean mAllowMultiSelect = false;
+    // Shelter Plus: which list this is and how it looks
+    private boolean mRemote = false;
+    private boolean mGrid = false;
+    private boolean mCompact = false;
+
+    void setStyle(boolean remote, boolean grid, boolean compact) {
+        mRemote = remote;
+        mGrid = grid;
+        mCompact = compact;
+    }
+
+    ApplicationInfoWrapper getItem(int position) {
+        return position >= 0 && position < mList.size() ? mList.get(position) : null;
+    }
     private boolean mMultiSelectMode = false;
     private List<Integer> mSelectedIndices = new ArrayList<>();
 
@@ -393,7 +413,15 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
             mLabelNotInstalled = viewGroup.getContext().getString(R.string.list_item_not_installed);
         }
         LayoutInflater inflater = LayoutInflater.from(viewGroup.getContext());
-        View view = inflater.inflate(R.layout.app_list_item, viewGroup, false);
+        View view = inflater.inflate(mGrid ? R.layout.app_grid_item : R.layout.app_list_item, viewGroup, false);
+        if (!mGrid && mCompact) {
+            // Compact rows: one line, smaller icon
+            view.getLayoutParams().height = ListStyle.dp(viewGroup.getContext(), 56);
+            View icon = view.findViewById(R.id.list_app_icon);
+            icon.getLayoutParams().width = ListStyle.dp(viewGroup.getContext(), 36);
+            icon.getLayoutParams().height = ListStyle.dp(viewGroup.getContext(), 36);
+            view.findViewById(R.id.list_app_package).setVisibility(View.GONE);
+        }
         ViewHolder vh = new ViewHolder(view);
         vh.setIndex(i);
         return vh;

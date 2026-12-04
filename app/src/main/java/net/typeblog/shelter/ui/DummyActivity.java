@@ -802,6 +802,9 @@ public class DummyActivity extends Activity {
     // The commands that may arrive this way. Destructive ones (deleting the profile, clearing
     // data, changing policies) are deliberately only reachable from Shelter's own screens.
     private static final List<String> RUNNABLE_COMMANDS = Arrays.asList(
+            net.typeblog.shelter.plus.PlusCommands.MODE_APPLY,
+            net.typeblog.shelter.plus.PlusCommands.F_START,
+            net.typeblog.shelter.plus.PlusCommands.F_END,
             net.typeblog.shelter.services.ServiceCommands.SET_FROZEN,
             net.typeblog.shelter.services.ServiceCommands.SET_SUSPENDED,
             net.typeblog.shelter.services.ServiceCommands.UNFREEZE_ALL,
@@ -865,6 +868,22 @@ public class DummyActivity extends Activity {
                 break;
             case "usage":
                 candidates.add(new Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS));
+                break;
+            case "downloads":
+                // Shelter Plus: the Files app of the work profile, at its Download folder
+                candidates.add(new Intent(Intent.ACTION_VIEW).setDataAndType(
+                        android.provider.DocumentsContract.buildRootUri("com.android.providers.downloads.documents", "downloads"),
+                        "vnd.android.document/root"));
+                candidates.add(new Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS));
+                break;
+            case "notification_listener":
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    candidates.add(new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+                            .putExtra(android.provider.Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                                    new android.content.ComponentName(this,
+                                            net.typeblog.shelter.plus.WorkNotificationService.class).flattenToString()));
+                }
+                candidates.add(new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
                 break;
             case "all_files":
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

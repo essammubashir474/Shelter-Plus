@@ -1,0 +1,69 @@
+package net.typeblog.shelter.plus;
+
+import android.content.Context;
+import android.os.Bundle;
+
+import net.typeblog.shelter.services.IScreenshotSink;
+import net.typeblog.shelter.services.ScreenshotSyncService;
+import net.typeblog.shelter.util.DebugLog;
+
+// The direct connection from the work profile to the main profile. It is the one screenshot sync
+// sets up and keeps alive, so the Plus features that report to the main profile need "Sync Work
+// Screenshots" switched on.
+public final class Link {
+    private Link() {
+    }
+
+    // Work profile: is there a live line?
+    public static boolean available() {
+        return ScreenshotSyncService.sink() != null;
+    }
+
+    // Work profile: send something; false if there is no line
+    public static boolean send(String kind, Bundle data) {
+        IScreenshotSink sink = ScreenshotSyncService.sink();
+        if (sink == null) return false;
+        try {
+            sink.event(kind, data);
+            return true;
+        } catch (Exception e) {
+            DebugLog.e("Link: could not send " + kind, e);
+            return false;
+        }
+    }
+
+    public static void stateChanged(Context context) {
+        Bundle data = new Bundle();
+        Modes.Mode mode = Modes.find(Modes.current());
+        data.putString("mode", mode == null ? "" : mode.name);
+        data.putString("modeId", Modes.current());
+        data.putLong("focusUntil", Focus.sessionUntil());
+        long ms = 0;
+        for (Long v : Focus.usageToday(context).values()) ms += v;
+        data.putLong("minutesToday", ms / 60_000L);
+        data.putBundle("counts", WorkNotificationService.activeCounts());
+        send("state", data);
+    }
+
+    // Main profile: what arrived
+    public static Bundle onEvent(Context context, String kind, Bundle data) {
+        try {
+            switch (kind) {
+                case "notification":
+                    WatchRelay.repost(context, data);
+                    break;
+                case "notification_removed":
+                    WatchRelay.remove(context, data);
+                    break;
+                case "state":
+                    PlusConditionsMain.onState(context, data);
+                    break;
+                default:
+                    break;
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Link: could not handle " + kind, e);
+        }
+        return new Bundle();
+    }
+}

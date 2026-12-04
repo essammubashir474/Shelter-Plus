@@ -21,6 +21,12 @@ public class TestReceiver extends BroadcastReceiver {
         if (args.containsKey("package_list")) {
             args.putStringArray("packages", args.getString("package_list").split(","));
         }
+        if ("codeFind".equals(method)) {
+            setResultData("code=" + net.typeblog.shelter.plus.CodeRelay.find(args.getString("text"))
+                    + " enabled=" + net.typeblog.shelter.plus.CodeRelay.enabled()
+                    + " access=" + net.typeblog.shelter.plus.CodeRelay.hasAccess(context));
+            return;
+        }
         if ("pluginFire".equals(method)) {
             // What an automation app sends when a Shelter plugin action runs
             Bundle bundle = new Bundle();

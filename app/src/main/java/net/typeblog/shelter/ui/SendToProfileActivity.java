@@ -42,6 +42,7 @@ public class SendToProfileActivity extends Activity {
     private final ArrayList<Uri> mUris = new ArrayList<>();
     private String mText = null;
     private boolean mToWork = false;
+    private String mTarget = null;
     private ProgressDialog mProgress = null;
 
     @Override
@@ -62,6 +63,9 @@ public class SendToProfileActivity extends Activity {
             }
             CharSequence text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
             if (text != null && text.length() > 0) mText = text.toString();
+            // Shelter Plus: shared to "<app> (work)" in the share menu
+            String shortcut = intent.getStringExtra(Intent.EXTRA_SHORTCUT_ID);
+            if (shortcut != null && shortcut.startsWith("share_")) mTarget = shortcut.substring("share_".length());
         } catch (RuntimeException e) {
             DebugLog.e("Send to profile: could not read what was shared", e);
         }
@@ -108,6 +112,8 @@ public class SendToProfileActivity extends Activity {
         final ContentResolver resolver = getContentResolver();
         Bundle extra = new Bundle();
         extra.putInt("count", mUris.size());
+        if (mTarget != null) extra.putString("target", mTarget);
+        final boolean strip = LocalStorageManager.getInstance().getBoolean(QuarantinePage.PREF_STRIP_LOCATION, true);
         if (mText != null) extra.putString("text", mText);
         for (int i = 0; i < mUris.size(); i++) {
             final Uri uri = mUris.get(i);
@@ -115,6 +121,12 @@ public class SendToProfileActivity extends Activity {
                 @Override
                 public ParcelFileDescriptor openFile(String mode) {
                     try {
+                        // Shelter Plus: photos lose their location and camera details on the way
+                        if (strip) {
+                            ParcelFileDescriptor clean = net.typeblog.shelter.plus.PhotoPrivacy.stripped(
+                                    getApplicationContext(), uri, resolver.getType(uri));
+                            if (clean != null) return clean;
+                        }
                         // Reading is all the other profile ever gets
                         return resolver.openFileDescriptor(uri, "r");
                     } catch (FileNotFoundException | RuntimeException e) {
@@ -136,6 +148,7 @@ public class SendToProfileActivity extends Activity {
         extra.putBinder("callback", new ITransferCallback.Stub() {
             @Override
             public void done(int copied, int failed) {
+                net.typeblog.shelter.plus.Stats.count(net.typeblog.shelter.plus.Stats.FILES_SENT, copied);
                 runOnUiThread(() -> onDone(copied, failed, deleteOriginals));
             }
         });

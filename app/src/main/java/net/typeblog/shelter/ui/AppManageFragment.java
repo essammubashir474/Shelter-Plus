@@ -100,6 +100,39 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         }
         about.addPreference(storage);
 
+        // Shelter Plus: the app's card (feature 47)
+        java.text.DateFormat df = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM);
+        if (details.getLong("firstInstall") > 0) {
+            Preference dates = new Preference(requireContext());
+            dates.setTitle(R.string.manage_dates);
+            dates.setSummary(getString(R.string.manage_dates_line, df.format(new java.util.Date(details.getLong("firstInstall"))),
+                    df.format(new java.util.Date(details.getLong("lastUpdate")))));
+            dates.setIconSpaceReserved(false);
+            dates.setSelectable(false);
+            about.addPreference(dates);
+        }
+        final Preference trackers = new Preference(requireContext());
+        trackers.setTitle(R.string.quarantine_trackers);
+        trackers.setSummary(R.string.manage_trackers_tap);
+        trackers.setIconSpaceReserved(false);
+        trackers.setOnPreferenceClickListener(p -> {
+            trackers.setSummary(R.string.trackers_scanning);
+            new Thread(() -> {
+                Bundle r = call(net.typeblog.shelter.plus.PlusCommands.T_SCAN_ONE, packageArgs(), false);
+                java.util.ArrayList<String> names = r == null ? null : r.getStringArrayList("trackers");
+                android.app.Activity a = getActivity();
+                if (a == null) return;
+                a.runOnUiThread(() -> {
+                    if (!isAdded()) return;
+                    trackers.setSummary(names == null ? getString(R.string.plus_work_unreachable)
+                            : names.isEmpty() ? getString(R.string.manage_trackers_none)
+                            : String.join(", ", names));
+                });
+            }).start();
+            return true;
+        });
+        about.addPreference(trackers);
+
         addAction(about, R.string.manage_app_info, R.string.manage_app_info_desc,
                 () -> {
                     expectReturn();

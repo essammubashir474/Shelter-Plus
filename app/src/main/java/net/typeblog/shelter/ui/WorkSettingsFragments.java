@@ -1090,6 +1090,9 @@ public class WorkSettingsFragments {
 
             addAction(internet, R.string.net_data_usage, R.string.net_data_usage_desc, this::showDataUsage);
 
+            // Shelter Plus: filter, log, schedule, VPN check
+            NetworkPlus.build(this, screen);
+
             PreferenceCategory certs = addCategory(screen, R.string.category_certificates);
             addAction(certs, R.string.network_install_ca, R.string.network_install_ca_desc,
                     () -> {

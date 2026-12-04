@@ -37,6 +37,11 @@ public class ActionActivity extends Activity {
     public static final String SCREENSHOT_SYNC_ON = PREFIX + "SCREENSHOT_SYNC_ON";
     public static final String SCREENSHOT_SYNC_OFF = PREFIX + "SCREENSHOT_SYNC_OFF";
     public static final String SCREENSHOT_SYNC_TOGGLE = PREFIX + "SCREENSHOT_SYNC_TOGGLE";
+    // Shelter Plus
+    public static final String SWITCH_MODE = PREFIX + "SWITCH_MODE";   // extra "mode": its name ("" = no mode)
+    public static final String FOCUS = PREFIX + "FOCUS";               // extra "minutes"
+    public static final String FOCUS_END = PREFIX + "FOCUS_END";
+    public static final String EXTRA_MODE = "mode";
 
     // Only from Shelter's own tile, never from other apps: delete the work profile
     public static final String PANIC = "net.typeblog.shelter.internal.PANIC";
@@ -125,7 +130,42 @@ public class ActionActivity extends Activity {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show();
     }
 
+    // shelterplus://freeze-all, ://unfreeze-all, ://freeze/<pkg>, ://unfreeze/<pkg>, ://launch/<pkg>,
+    // ://mode/<name>, ://focus/<minutes>, ://focus-end, ://lock: the same as the actions above
+    static Intent fromLink(android.net.Uri uri) {
+        if (uri == null || !"shelterplus".equals(uri.getScheme())) return null;
+        String host = uri.getHost() == null ? "" : uri.getHost();
+        String arg = uri.getPathSegments().isEmpty() ? null : uri.getPathSegments().get(0);
+        Intent i = new Intent();
+        switch (host) {
+            case "freeze-all": i.setAction(FREEZE_ALL); break;
+            case "unfreeze-all": i.setAction(UNFREEZE_ALL); break;
+            case "freeze-everything": i.setAction(FREEZE_EVERYTHING); break;
+            case "lock": i.setAction(LOCK); break;
+            case "freeze": i.setAction(FREEZE_APP).putExtra(EXTRA_PACKAGE, arg); break;
+            case "unfreeze": i.setAction(UNFREEZE_APP).putExtra(EXTRA_PACKAGE, arg); break;
+            case "launch": i.setAction(LAUNCH_APP).putExtra(EXTRA_PACKAGE, arg); break;
+            case "mode": i.setAction(SWITCH_MODE).putExtra(EXTRA_MODE, arg == null ? "" : arg); break;
+            case "focus":
+                try {
+                    i.setAction(FOCUS).putExtra(EXTRA_MINUTES, arg == null ? 25 : Integer.parseInt(arg));
+                } catch (NumberFormatException e) {
+                    return null;
+                }
+                break;
+            case "focus-end": i.setAction(FOCUS_END); break;
+            default: return null;
+        }
+        return i;
+    }
+
     private void handle(Intent intent) {
+        // A link or an NFC tag: turn it into the action it names (always "from another app")
+        if ((Intent.ACTION_VIEW.equals(intent.getAction()) || "android.nfc.action.NDEF_DISCOVERED".equals(intent.getAction()))) {
+            Intent mapped = fromLink(intent.getData());
+            if (mapped == null) return;
+            intent = mapped;
+        }
         String action = intent.getAction();
         if (action == null || Utility.isProfileOwner(this)) return;
         LocalStorageManager storage = LocalStorageManager.getInstance();
@@ -195,6 +235,14 @@ public class ActionActivity extends Activity {
             args.putStringArray("packages", AppGroups.members(group));
             args.putBoolean("frozen", FREEZE_GROUP.equals(action));
             sent = run(ServiceCommands.SET_FROZEN, args, null);
+        } else if (SWITCH_MODE.equals(action)) {
+            args.putString("name", intent.getStringExtra(EXTRA_MODE) == null ? "" : intent.getStringExtra(EXTRA_MODE));
+            sent = run(net.typeblog.shelter.plus.PlusCommands.MODE_APPLY, args, null);
+        } else if (FOCUS.equals(action)) {
+            args.putInt("minutes", intent.getIntExtra(EXTRA_MINUTES, 25));
+            sent = run(net.typeblog.shelter.plus.PlusCommands.F_START, args, null);
+        } else if (FOCUS_END.equals(action)) {
+            sent = run(net.typeblog.shelter.plus.PlusCommands.F_END, null, null);
         } else if (SCREENSHOT_SYNC_ON.equals(action) || SCREENSHOT_SYNC_OFF.equals(action)
                 || SCREENSHOT_SYNC_TOGGLE.equals(action)) {
             boolean enabled = SCREENSHOT_SYNC_TOGGLE.equals(action)

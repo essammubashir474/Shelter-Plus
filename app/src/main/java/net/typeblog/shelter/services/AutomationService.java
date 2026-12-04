@@ -46,7 +46,8 @@ public class AutomationService extends Service {
     public static void sync(Context context) {
         try {
             if (!Utility.isProfileOwner(context)) return;
-            boolean wanted = wantsScreenRule() || FreezeAutomation.watchesClosing();
+            boolean wanted = wantsScreenRule() || FreezeAutomation.watchesClosing()
+                    || net.typeblog.shelter.plus.Watch.wanted();
             Intent intent = new Intent(context, AutomationService.class);
             if (!wantsScreenRule()) FreezeAutomation.cancelScreenOff(context);
             if (!wanted) {
@@ -121,12 +122,16 @@ public class AutomationService extends Service {
     };
 
     private void schedulePoll() {
-        if (mPolling || !FreezeAutomation.watchesClosing()) return;
+        if (mPolling || !watchesForeground()) return;
         PowerManager power = getSystemService(PowerManager.class);
         // Nothing changes hands while the screen is off; the screen-on event restarts this
         if (power != null && !power.isInteractive()) return;
         mPolling = true;
         mHandler.postDelayed(mPoll, POLL_INTERVAL);
+    }
+
+    private static boolean watchesForeground() {
+        return FreezeAutomation.watchesClosing() || net.typeblog.shelter.plus.Watch.wantsForeground();
     }
 
     private void poll() {
@@ -146,12 +151,17 @@ public class AutomationService extends Service {
 
             Set<String> onScreen = new HashSet<>(mResumed.keySet());
             for (String pkg : mOnScreen) {
-                if (!onScreen.contains(pkg)) FreezeAutomation.onAppLeft(this, pkg);
+                if (!onScreen.contains(pkg)) {
+                    FreezeAutomation.onAppLeft(this, pkg);
+                    net.typeblog.shelter.plus.Watch.onAppLeft(this, pkg);
+                }
             }
             for (String pkg : onScreen) {
                 FreezeAutomation.onAppOpened(this, pkg);
             }
             mOnScreen = onScreen;
+            net.typeblog.shelter.plus.Watch.onScreenChanged(this, onScreen);
+            net.typeblog.shelter.plus.Watch.tick(this);
         } catch (RuntimeException e) {
             DebugLog.e("Automation: could not read the usage log", e);
         }
@@ -163,17 +173,22 @@ public class AutomationService extends Service {
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
                 if (wantsScreenRule()) FreezeAutomation.armScreenOff(context);
                 // Whatever was on screen has been left now
-                if (FreezeAutomation.watchesClosing()) {
+                if (watchesForeground()) {
                     mHandler.removeCallbacks(mPoll);
                     mPolling = false;
                     poll();
-                    for (String pkg : mOnScreen) FreezeAutomation.onAppLeft(context, pkg);
+                    for (String pkg : mOnScreen) {
+                        FreezeAutomation.onAppLeft(context, pkg);
+                        net.typeblog.shelter.plus.Watch.onAppLeft(context, pkg);
+                    }
                     mOnScreen = new HashSet<>();
                     mResumed.clear();
+                    net.typeblog.shelter.plus.Watch.onScreenChanged(context, mOnScreen);
                 }
             } else {
                 // Back in use before the time was up
                 FreezeAutomation.cancelScreenOff(context);
+                net.typeblog.shelter.plus.Rules.fire(context, "screen_on");
                 schedulePoll();
             }
         }
@@ -202,13 +217,18 @@ public class AutomationService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         // Settings may have changed
         schedulePoll();
+        mTriggers.sync();
         return START_STICKY;
     }
+
+    // Shake and the triggers of Plus rules (charging, headphones, Bluetooth, Wi-Fi)
+    private final net.typeblog.shelter.plus.Triggers mTriggers = new net.typeblog.shelter.plus.Triggers(this);
 
     @Override
     public void onDestroy() {
         super.onDestroy();
         mHandler.removeCallbacks(mPoll);
+        mTriggers.stop();
         try {
             unregisterReceiver(mScreenReceiver);
         } catch (RuntimeException e) {

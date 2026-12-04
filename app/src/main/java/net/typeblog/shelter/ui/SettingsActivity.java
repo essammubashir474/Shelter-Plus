@@ -48,6 +48,11 @@ public class SettingsActivity extends AppCompatActivity
             args.putString("package", getIntent().getStringExtra("package"));
             args.putString("label", getIntent().getStringExtra("label"));
             root.setArguments(args);
+        } else if (getIntent().getStringExtra("page") != null) {
+            // A page opened directly, for example from the Plus tab
+            root = getSupportFragmentManager().getFragmentFactory()
+                    .instantiate(getClassLoader(), getIntent().getStringExtra("page"));
+            root.setArguments(getIntent().getBundleExtra("args"));
         } else {
             root = new SettingsFragment();
         }
@@ -83,6 +88,14 @@ public class SettingsActivity extends AppCompatActivity
                 .addToBackStack(null)
                 .commit();
         return true;
+    }
+
+    // Push a page on top of the current one
+    void openPage(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.settings_container, fragment)
+                .addToBackStack(null)
+                .commit();
     }
 
     @Override

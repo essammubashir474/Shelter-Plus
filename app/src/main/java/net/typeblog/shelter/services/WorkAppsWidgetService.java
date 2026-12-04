@@ -52,6 +52,16 @@ public class WorkAppsWidgetService extends RemoteViewsService {
             WidgetData.Entry entry = mEntries.get(position);
             RemoteViews views = new RemoteViews(mContext.getPackageName(), R.layout.widget_work_app_item);
             views.setTextViewText(R.id.widget_item_label, entry.label);
+            int count = 0;
+            try {
+                count = new org.json.JSONObject(net.typeblog.shelter.util.LocalStorageManager.getInstance()
+                        .getString(net.typeblog.shelter.plus.PlusConditionsMain.PREF_COUNTS, "{}"))
+                        .optInt(entry.packageName, 0);
+            } catch (Exception e) {
+                // No counts
+            }
+            views.setViewVisibility(R.id.widget_item_badge, count > 0 ? android.view.View.VISIBLE : android.view.View.GONE);
+            views.setTextViewText(R.id.widget_item_badge, count > 99 ? "99+" : String.valueOf(count));
             Bitmap icon = WidgetData.loadIcon(mContext, entry.packageName);
             if (icon != null) {
                 views.setImageViewBitmap(R.id.widget_item_icon, icon);

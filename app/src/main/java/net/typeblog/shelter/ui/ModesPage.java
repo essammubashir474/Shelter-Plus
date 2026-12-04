@@ -1,0 +1,338 @@
+package net.typeblog.shelter.ui;
+
+import android.os.Bundle;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.Fragment;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceScreen;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.PlusCommands;
+import net.typeblog.shelter.util.AppLock;
+import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.LocalStorageManager;
+import net.typeblog.shelter.util.ShizukuHelper;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+// Modes: sets of apps that switch together (features 20-25 and 46)
+public class ModesPage extends PlusPage {
+    static final String PREF_MODE_CACHE = "plus_mode_cache"; // names and ids for the tile, main profile
+
+    @Override
+    protected int getTitle() {
+        return R.string.modes_title;
+    }
+
+    @Override
+    protected int pageColor() {
+        return R.color.cat_modes;
+    }
+
+    private ArrayList<Bundle> mModes = new ArrayList<>();
+    private String mCurrent = "";
+
+    @Override
+    protected void build(PreferenceScreen screen) {
+        Bundle result = work(PlusCommands.MODES_LIST, null);
+        mModes = result == null || result.getParcelableArrayList("modes") == null
+                ? new ArrayList<>() : result.getParcelableArrayList("modes");
+        mCurrent = result == null ? "" : result.getString("current", "");
+        cacheForTile(mModes, mCurrent);
+        List<App> apps = workApps();
+
+        text(screen, getString(R.string.modes_intro));
+
+        PreferenceCategory now = section(screen, R.string.modes_now);
+        String currentName = getString(R.string.modes_none);
+        for (Bundle m : mModes) if (m.getString("id").equals(mCurrent)) currentName = m.getString("name");
+        item(now, getString(R.string.modes_current, currentName), getString(R.string.modes_current_desc),
+                R.drawable.ic_p_modes, () -> pickAndSwitch());
+
+        PreferenceCategory list = section(screen, R.string.modes_yours);
+        if (mModes.isEmpty()) text(list, getString(R.string.modes_none_yet));
+        for (Bundle m : mModes) {
+            Set<String> modeApps = new HashSet<>();
+            String[] a = m.getStringArray("apps");
+            if (a != null) for (String s : a) modeApps.add(s);
+            StringBuilder summary = new StringBuilder(labels(apps, modeApps, 4));
+            String[] personal = m.getStringArray("personal");
+            if (personal != null && personal.length > 0) {
+                summary.append("\n").append(getString(R.string.modes_personal_count, personal.length));
+            }
+            if (m.getInt("minute", -1) >= 0) {
+                summary.append("\n").append(getString(R.string.modes_scheduled_at, timeOfDay(m.getInt("minute")),
+                        days(m.getInt("days", 0x7f))));
+            }
+            if (m.getBoolean("kids")) summary.append("\n").append(getString(R.string.modes_kids_on));
+            int icon = m.getBoolean("kids") ? R.drawable.ic_p_kids : R.drawable.ic_p_modes;
+            item(list, (m.getString("id").equals(mCurrent) ? "● " : "") + m.getString("name"), summary,
+                    icon, () -> editMode(m));
+        }
+        item(list, R.string.modes_new, R.string.modes_new_desc, R.drawable.ic_p_sparkle, this::newMode);
+
+        PreferenceCategory more = section(screen, R.string.modes_more);
+        text(more, getString(R.string.modes_more_desc));
+        item(more, R.string.modes_private_space, R.string.modes_private_space_desc, R.drawable.ic_p_help,
+                () -> message(getString(R.string.modes_private_space), getString(R.string.modes_private_space_text)));
+    }
+
+    // ---- editing ----
+
+    private void newMode() {
+        String[] presets = getResources().getStringArray(R.array.modes_presets);
+        chooseOne(getString(R.string.modes_new), presets, -1, which -> {
+            if (which == presets.length - 1) {
+                input(getString(R.string.modes_name), getString(R.string.modes_name_hint), "", false, name -> {
+                    if (!name.isEmpty()) createMode(name, false);
+                });
+            } else {
+                createMode(presets[which], which == 3);
+            }
+        });
+    }
+
+    private void createMode(String name, boolean kids) {
+        Bundle mode = new Bundle();
+        mode.putString("name", name);
+        mode.putBoolean("kids", kids);
+        mode.putInt("minute", -1);
+        mode.putInt("days", 0x7f);
+        Bundle result = work(PlusCommands.MODE_PUT, args("mode", mode));
+        if (result == null || !result.getBoolean("ok")) return;
+        mode.putString("id", result.getString("id"));
+        refresh();
+        // The next step is always choosing the apps
+        chooseApps(mode);
+    }
+
+    private void save(Bundle mode) {
+        work(PlusCommands.MODE_PUT, args("mode", mode));
+        refresh();
+    }
+
+    private void chooseApps(Bundle mode) {
+        Set<String> current = new HashSet<>();
+        String[] a = mode.getStringArray("apps");
+        if (a != null) for (String s : a) current.add(s);
+        pickWorkApps(getString(R.string.modes_apps_title, mode.getString("name")), current, chosen -> {
+            mode.putStringArray("apps", chosen.toArray(new String[0]));
+            save(mode);
+        });
+    }
+
+    private void editMode(Bundle mode) {
+        String[] actions = {
+                getString(R.string.modes_switch_now),
+                getString(R.string.modes_edit_apps),
+                getString(R.string.modes_edit_personal),
+                getString(R.string.modes_edit_schedule),
+                getString(mode.getBoolean("kids") ? R.string.modes_kids_turn_off : R.string.modes_kids_turn_on),
+                getString(R.string.modes_rename),
+                getString(R.string.modes_delete)};
+        new AlertDialog.Builder(requireContext())
+                .setTitle(mode.getString("name"))
+                .setItems(actions, (d, which) -> {
+                    switch (which) {
+                        case 0:
+                            switchTo(this, mode.getString("id"));
+                            break;
+                        case 1:
+                            chooseApps(mode);
+                            break;
+                        case 2:
+                            choosePersonal(mode);
+                            break;
+                        case 3:
+                            chooseSchedule(mode);
+                            break;
+                        case 4:
+                            mode.putBoolean("kids", !mode.getBoolean("kids"));
+                            save(mode);
+                            break;
+                        case 5:
+                            input(getString(R.string.modes_rename), getString(R.string.modes_name_hint),
+                                    mode.getString("name"), false, name -> {
+                                        if (!name.isEmpty()) {
+                                            mode.putString("name", name);
+                                            save(mode);
+                                        }
+                                    });
+                            break;
+                        case 6:
+                            confirm(getString(R.string.modes_delete), getString(R.string.modes_delete_desc,
+                                    mode.getString("name")), getString(R.string.modes_delete), () -> {
+                                work(PlusCommands.MODE_DELETE, args("id", mode.getString("id")));
+                                refresh();
+                            });
+                            break;
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void choosePersonal(Bundle mode) {
+        // Apps of the personal profile; freezing them needs Shizuku (they are disabled for a while)
+        android.content.pm.PackageManager pm = requireContext().getPackageManager();
+        List<android.content.pm.ApplicationInfo> infos = new ArrayList<>();
+        for (android.content.pm.ApplicationInfo info : pm.getInstalledApplications(0)) {
+            if ((info.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0
+                    && (info.flags & android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0) continue;
+            if (info.packageName.equals(requireContext().getPackageName())) continue;
+            infos.add(info);
+        }
+        infos.sort((x, y) -> pm.getApplicationLabel(x).toString().compareToIgnoreCase(pm.getApplicationLabel(y).toString()));
+        String[] names = new String[infos.size()];
+        boolean[] checked = new boolean[infos.size()];
+        Set<String> current = new HashSet<>();
+        String[] p = mode.getStringArray("personal");
+        if (p != null) for (String s : p) current.add(s);
+        for (int i = 0; i < infos.size(); i++) {
+            names[i] = pm.getApplicationLabel(infos.get(i)).toString();
+            checked[i] = current.contains(infos.get(i).packageName);
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(getString(R.string.modes_personal_title, mode.getString("name")))
+                .setMultiChoiceItems(names, checked, (d, which, isChecked) -> checked[which] = isChecked)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    List<String> chosen = new ArrayList<>();
+                    for (int i = 0; i < infos.size(); i++) if (checked[i]) chosen.add(infos.get(i).packageName);
+                    mode.putStringArray("personal", chosen.toArray(new String[0]));
+                    save(mode);
+                    if (!chosen.isEmpty() && !ShizukuHelper.isAvailable()) {
+                        message(getString(R.string.modes_personal_title, mode.getString("name")),
+                                getString(R.string.modes_personal_needs_shizuku));
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void chooseSchedule(Bundle mode) {
+        String[] options = {getString(R.string.modes_schedule_set), getString(R.string.modes_schedule_off)};
+        chooseOne(getString(R.string.modes_edit_schedule), options, -1, which -> {
+            if (which == 1) {
+                mode.putInt("minute", -1);
+                save(mode);
+                return;
+            }
+            pickTime(getString(R.string.modes_edit_schedule), Math.max(mode.getInt("minute", -1), 9 * 60), minute -> {
+                String[] dayNames = getResources().getStringArray(R.array.weekdays);
+                boolean[] checked = new boolean[7];
+                int days = mode.getInt("days", 0x7f);
+                for (int i = 0; i < 7; i++) checked[i] = (days & (1 << i)) != 0;
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.modes_schedule_days)
+                        .setMultiChoiceItems(dayNames, checked, (d, i, c) -> checked[i] = c)
+                        .setPositiveButton(android.R.string.ok, (d, w) -> {
+                            int mask = 0;
+                            for (int i = 0; i < 7; i++) if (checked[i]) mask |= 1 << i;
+                            mode.putInt("minute", minute);
+                            mode.putInt("days", mask);
+                            save(mode);
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+            });
+        });
+    }
+
+    private String days(int mask) {
+        if (mask == 0x7f) return getString(R.string.modes_every_day);
+        if (mask == 0x1f) return getString(R.string.modes_weekdays);
+        if (mask == 0x60) return getString(R.string.modes_weekends);
+        String[] names = getResources().getStringArray(R.array.weekdays_short);
+        List<String> chosen = new ArrayList<>();
+        for (int i = 0; i < 7; i++) if ((mask & (1 << i)) != 0) chosen.add(names[i]);
+        return String.join(", ", chosen);
+    }
+
+    private void pickAndSwitch() {
+        String[] labels = new String[mModes.size() + 1];
+        int checked = 0;
+        labels[0] = getString(R.string.modes_none);
+        for (int i = 0; i < mModes.size(); i++) {
+            labels[i + 1] = mModes.get(i).getString("name");
+            if (mModes.get(i).getString("id").equals(mCurrent)) checked = i + 1;
+        }
+        chooseOne(getString(R.string.modes_switch_title), labels, checked, which ->
+                switchTo(this, which == 0 ? "" : mModes.get(which - 1).getString("id")));
+    }
+
+    // ---- switching, shared with the Plus tab ----
+
+    static void switchTo(Fragment f, String id) {
+        // Leaving a kids mode needs the owner
+        Bundle list = QuickActions.call(f, PlusCommands.MODES_LIST, null);
+        boolean leavingKids = false;
+        if (list != null && list.getParcelableArrayList("modes") != null) {
+            String current = list.getString("current", "");
+            for (Bundle m : list.<Bundle>getParcelableArrayList("modes")) {
+                if (m.getString("id").equals(current) && m.getBoolean("kids") && !current.equals(id)) leavingKids = true;
+            }
+        }
+        if (leavingKids && f.getActivity() != null && AppLock.isAvailable(f.requireContext())) {
+            AppLock.authenticate(f.requireActivity(), f.getString(R.string.modes_kids_leave), () -> doSwitch(f, id), () -> { });
+        } else {
+            doSwitch(f, id);
+        }
+    }
+
+    private static void doSwitch(Fragment f, String id) {
+        Bundle result = QuickActions.call(f, PlusCommands.MODE_APPLY, args("id", id));
+        if (result == null || !result.getBoolean("ok") || f.getContext() == null) return;
+        String name = result.getString("name", "");
+        Bundle state = new Bundle();
+        state.putString("mode", name);
+        state.putLong("focusUntil", net.typeblog.shelter.plus.PlusConditionsMain.focusRunning() ? Long.MAX_VALUE : 0);
+        net.typeblog.shelter.plus.PlusConditionsMain.onState(f.requireContext(), state);
+        Toast.makeText(f.getContext(), name.isEmpty() ? f.getString(R.string.modes_switched_none)
+                : f.getString(R.string.modes_switched, name), Toast.LENGTH_SHORT).show();
+        // Kids mode locks Shelter itself
+        if (result.getBoolean("kids")) {
+            LocalStorageManager.getInstance().setBoolean(AppLock.PREF_LOCK_SHELTER, true);
+        }
+        applyPersonal(f, result.getStringArray("personalOn"), result.getStringArray("personalOff"));
+        if (f instanceof PlusPage) ((PlusPage) f).refresh();
+        if (f.getActivity() instanceof MainActivity) ((MainActivity) f.getActivity()).refreshLists();
+    }
+
+    // The personal apps of a mode: enabled and disabled through Shizuku
+    static void applyPersonal(Fragment f, String[] on, String[] off) {
+        if ((on == null || on.length == 0) && (off == null || off.length == 0)) return;
+        if (!ShizukuHelper.isAvailable()) {
+            if (off != null && off.length > 0 && f.getContext() != null) {
+                Toast.makeText(f.getContext(), R.string.modes_personal_needs_shizuku, Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+        ShizukuHelper.requestPermission(granted -> {
+            if (!granted) return;
+            final int user = android.os.Process.myUid() / 100000;
+            ShizukuHelper.runInShell("mode personal apps", shell -> {
+                StringBuilder out = new StringBuilder();
+                if (on != null) for (String p : on) out.append(shell.setAppEnabled(p, user, true));
+                if (off != null) for (String p : off) out.append(shell.setAppEnabled(p, user, false));
+                return out.toString();
+            }, (success, output) -> DebugLog.d("Modes: personal apps -> " + success + " " + output));
+        });
+    }
+
+    static void cacheForTile(ArrayList<Bundle> modes, String current) {
+        try {
+            org.json.JSONArray array = new org.json.JSONArray();
+            for (Bundle m : modes) {
+                array.put(new org.json.JSONObject().put("id", m.getString("id")).put("name", m.getString("name")));
+            }
+            LocalStorageManager.getInstance().setString(PREF_MODE_CACHE, array.toString());
+        } catch (org.json.JSONException e) {
+            // Only a cache
+        }
+    }
+}

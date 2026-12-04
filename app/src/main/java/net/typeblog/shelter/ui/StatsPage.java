@@ -1,0 +1,110 @@
+package net.typeblog.shelter.ui;
+
+import android.os.Bundle;
+
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceScreen;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.PlusCommands;
+import net.typeblog.shelter.plus.Stats;
+import net.typeblog.shelter.services.ServiceCommands;
+
+import java.text.DateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+
+// Statistics and achievements (features 57-58). Counted on the phone only.
+public class StatsPage extends PlusPage {
+    @Override
+    protected int getTitle() {
+        return R.string.hub_stats;
+    }
+
+    @Override
+    protected int pageColor() {
+        return R.color.cat_stats;
+    }
+
+    static String bar(long value, long max) {
+        int full = max <= 0 ? 0 : (int) Math.round(12.0 * Math.min(value, max) / max);
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < 12; i++) b.append(i < full ? '█' : '░');
+        return b.toString();
+    }
+
+    @Override
+    protected void build(PreferenceScreen screen) {
+        Bundle w = workQuiet(PlusCommands.STATS, null);
+        Bundle work = w == null ? new Bundle() : w.getBundle("stats");
+        Bundle main = Stats.all();
+        if (work == null) work = new Bundle();
+        long[] totals = new long[Stats.ALL.length];
+        for (int i = 0; i < Stats.ALL.length; i++) totals[i] = work.getLong(Stats.ALL[i]) + main.getLong(Stats.ALL[i]);
+
+        text(screen, getString(R.string.stats_intro));
+        long since = Math.min(nz(work.getLong(Stats.FIRST_USE)), nz(main.getLong(Stats.FIRST_USE)));
+        PreferenceCategory numbers = section(screen, R.string.stats_numbers);
+        if (since != Long.MAX_VALUE) {
+            text(numbers, getString(R.string.stats_since, DateFormat.getDateInstance().format(new Date(since))));
+        }
+        int[] labels = {R.string.stats_freezes, R.string.stats_unfreezes, R.string.stats_focus_minutes,
+                R.string.stats_focus_sessions, R.string.stats_mode_switches, R.string.stats_clones,
+                R.string.stats_limits, R.string.stats_quarantined, R.string.stats_files, R.string.stats_blocked,
+                R.string.stats_shakes};
+        for (int i = 0; i < Stats.ALL.length; i++) {
+            if (totals[i] == 0) continue;
+            item(numbers, getString(labels[i]), Long.toString(totals[i]), R.drawable.ic_p_stats, null);
+        }
+        if (numbers.getPreferenceCount() <= 1) text(numbers, getString(R.string.stats_nothing_yet));
+
+        // Achievements
+        PreferenceCategory ach = section(screen, R.string.stats_achievements);
+        int unlocked = 0;
+        for (Stats.Achievement a : Stats.ACHIEVEMENTS) {
+            long value = 0;
+            for (int i = 0; i < Stats.ALL.length; i++) if (Stats.ALL[i].equals(a.counter)) value = totals[i];
+            boolean done = value >= a.target;
+            if (done) unlocked++;
+            String progress = done ? getString(R.string.stats_unlocked)
+                    : bar(value, a.target) + "  " + value + " / " + a.target;
+            item(ach, (done ? "★ " : "☆ ") + getString(a.title), getString(a.desc) + "\n" + progress,
+                    done ? R.drawable.ic_p_trophy : 0, null);
+        }
+        ach.setTitle(getString(R.string.stats_achievements_count, unlocked, Stats.ACHIEVEMENTS.length));
+
+        // Time in work apps this week
+        PreferenceCategory time = section(screen, R.string.stats_week);
+        Bundle usage = workQuiet(PlusCommands.F_USAGE, args("days", 7));
+        ArrayList<String> names = usage == null ? null : usage.getStringArrayList("labels");
+        long[] ms = usage == null ? null : usage.getLongArray("millis");
+        if (usage != null && usage.getBoolean("noAccess")) {
+            text(time, getString(R.string.focus_access_desc));
+        } else if (names == null || names.isEmpty() || ms == null) {
+            text(time, getString(R.string.focus_usage_none));
+        } else {
+            for (int i = 0; i < Math.min(8, names.size()); i++) {
+                item(time, names.get(i), bar(ms[i], ms[0]) + "  " + minutes((int) (ms[i] / 60_000L)),
+                        R.drawable.ic_p_history, null);
+            }
+        }
+        // Data, same week
+        Bundle data = workQuiet(ServiceCommands.GET_DATA_USAGE, args("days", 7));
+        ArrayList<String> dataNames = data == null ? null : data.getStringArrayList("labels");
+        long[] wifi = data == null ? null : data.getLongArray("wifi");
+        long[] mobile = data == null ? null : data.getLongArray("mobile");
+        if (dataNames != null && !dataNames.isEmpty() && wifi != null && mobile != null) {
+            PreferenceCategory net = section(screen, R.string.stats_data_week);
+            long max = wifi[0] + mobile[0];
+            for (int i = 0; i < Math.min(6, dataNames.size()); i++) {
+                item(net, dataNames.get(i), bar(wifi[i] + mobile[i], max) + "  "
+                        + android.text.format.Formatter.formatShortFileSize(requireContext(), wifi[i] + mobile[i]),
+                        R.drawable.ic_p_network, null);
+            }
+        }
+    }
+
+    private static long nz(long v) {
+        return v == 0 ? Long.MAX_VALUE : v;
+    }
+}

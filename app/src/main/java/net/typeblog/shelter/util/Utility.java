@@ -471,17 +471,28 @@ public class Utility {
     public static final String MAIN_LAUNCHER = "net.typeblog.shelter.ui.MainActivity";
     public static final String DISGUISED_LAUNCHER = "net.typeblog.shelter.ui.DisguisedLauncher";
 
+    public static final String CALCULATOR_LAUNCHER = "net.typeblog.shelter.ui.CalculatorLauncher";
+    // Shelter Plus: the disguise opens a working calculator instead of Shelter
+    public static final String PREF_WORKING_CALCULATOR = "plus_working_calculator";
+
     public static boolean isDisguised(Context context) {
-        return context.getPackageManager().getComponentEnabledSetting(
-                new ComponentName(context, DISGUISED_LAUNCHER)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
+        PackageManager pm = context.getPackageManager();
+        return pm.getComponentEnabledSetting(new ComponentName(context, DISGUISED_LAUNCHER))
+                == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                || pm.getComponentEnabledSetting(new ComponentName(context, CALCULATOR_LAUNCHER))
+                == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
     }
 
     // Swap the launcher entry between "Shelter" and the disguise. Main profile only.
     // The app is not killed; launchers pick the change up within a few seconds.
     public static void setDisguised(Context context, boolean disguised) {
         PackageManager pm = context.getPackageManager();
+        boolean calculator = disguised && LocalStorageManager.getInstance().getBoolean(PREF_WORKING_CALCULATOR, false);
+        pm.setComponentEnabledSetting(new ComponentName(context, CALCULATOR_LAUNCHER),
+                calculator ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                        : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
         pm.setComponentEnabledSetting(new ComponentName(context, DISGUISED_LAUNCHER),
-                disguised ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                disguised && !calculator ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                         : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
         pm.setComponentEnabledSetting(new ComponentName(context, MAIN_LAUNCHER),
                 disguised ? PackageManager.COMPONENT_ENABLED_STATE_DISABLED

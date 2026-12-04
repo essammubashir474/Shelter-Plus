@@ -40,4 +40,15 @@ public class WorkAppsWidget extends AppWidgetProvider {
         }
         manager.notifyAppWidgetViewDataChanged(appWidgetIds, R.id.widget_grid);
     }
+
+    // Shelter Plus: unread counts changed
+    public static void refresh(Context context) {
+        try {
+            AppWidgetManager manager = AppWidgetManager.getInstance(context);
+            int[] ids = manager.getAppWidgetIds(new ComponentName(context, WorkAppsWidget.class));
+            if (ids.length > 0) manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_grid);
+        } catch (RuntimeException e) {
+            // No widgets
+        }
+    }
 }
