@@ -5,6 +5,9 @@
         <!-- Remove the work profile on request, or after too many failed unlock attempts -->
         <wipe-data />
         <watch-login />
+        <!-- Be told when the work lock is set, changed or removed (onPasswordChanged). Shelter
+             sets no password rules with this; the lock's strength uses another call. -->
+        <limit-password />
         <!-- Switch the camera off for apps in the work profile -->
         <disable-camera />
         <!-- Hide the content of work notifications on the lock screen -->

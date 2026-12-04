@@ -59,13 +59,30 @@ public class ShelterDeviceAdminReceiver extends DeviceAdminReceiver {
         if (Utility.isProfileOwner(context)) net.typeblog.shelter.plus.FeatSafety.onPasswordSucceeded(context);
     }
 
+    // Shelter Plus, Locking: the work profile's lock was set, changed or removed (or the phone's,
+    // when both share one lock). Whether the work profile has a lock of its own decides which
+    // lock policies apply, so put them in place now instead of at the next check.
+    // (Needs <limit-password /> in xml/device_admin.xml; Android 8+ calls the variant with a
+    // UserHandle, which by default lands here.)
+    @Override
+    public void onPasswordChanged(Context context, Intent intent) {
+        try {
+            if (Utility.isProfileOwner(context)) net.typeblog.shelter.plus.FeatLock.maintain(context, true);
+        } catch (RuntimeException e) {
+            net.typeblog.shelter.util.DebugLog.e("Lock: could not apply the lock settings after a lock change", e);
+        }
+    }
+
     // Shelter Plus, network log (idea 38): Android has a new batch of the work apps' lookups and
-    // connections ready (Android 12+ for a work profile). Fetch it now instead of waiting for the
-    // next 45-minute check. The fetch runs on its own thread, and does nothing if the log is off.
+    // connections ready (Android 12+ for a work profile). Fetch exactly that batch now instead of
+    // waiting for the next check (every 4 hours, for missed announcements). The fetch runs on its
+    // own thread and holds this broadcast until it is done; it does nothing if the log is off.
     @Override
     public void onNetworkLogsAvailable(Context context, Intent intent, long batchToken, int networkLogsCount) {
         try {
-            if (Utility.isProfileOwner(context)) net.typeblog.shelter.plus.NetActivity.collectAsync(context);
+            if (Utility.isProfileOwner(context)) {
+                net.typeblog.shelter.plus.NetActivity.onLogsAvailable(this, context, intent, batchToken);
+            }
         } catch (RuntimeException e) {
             net.typeblog.shelter.util.DebugLog.e("Network log: could not start fetching batch " + batchToken, e);
         }
