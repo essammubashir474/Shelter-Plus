@@ -723,6 +723,25 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <!-- Work profile: carries out the duress code's and panic apps' response. "Show when
+             locked" lets Android start it without asking for the work profile's own PIN first
+             (while the profile's storage is unlocked), so nothing appears on the screen. Only
+             requests signed by Shelter of the personal side are obeyed; see plus/SafetyRoute. -->
+        <activity
+            android:name=".ui.SafetyRespondActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:showWhenLocked="true"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:exported="true"
+            tools:targetApi="o_mr1">
+            <intent-filter>
+                <action android:name="net.typeblog.shelter.action.SAFETY_RESPOND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <!-- ==== end of FeatSafety ==== -->
 
         <!-- ==== Feature group FeatExposure: its components go between these lines ==== -->

@@ -29,7 +29,8 @@ public class CalculatorActivity extends AppCompatActivity {
     private BigDecimal mAcc = null;
     private char mOp = 0;
     private boolean mFresh = true;
-    // The number on display was typed in, not calculated (for the intruder alert)
+    // The number on display was typed in, not calculated (for the duress code and the intruder
+    // alert)
     private boolean mTyped = false;
 
     @Override
@@ -127,7 +128,10 @@ public class CalculatorActivity extends AppCompatActivity {
                 }
                 if (mOp == 0 && !code.isEmpty()) {
                     String duress = net.typeblog.shelter.plus.SafetyMain.duressCode();
-                    if (!duress.isEmpty() && duress.equals(typed)) {
+                    // Only digits typed since the last operator, "=" or "%" count, never a result
+                    // the calculator worked out. compute() below clears mTyped, so pressing "="
+                    // again on the same number does not count a second time.
+                    if (mTyped && !duress.isEmpty() && duress.equals(typed)) {
                         // The duress code: the apps are hidden and the profile locked (or deleted)
                         // in the background, while this goes on looking like a calculator
                         net.typeblog.shelter.plus.SafetyMain.onDuress(this);

@@ -67,6 +67,7 @@ public final class SafetyMain {
     static final String S_ICON_DISGUISED = "plus_state_safety_icon_disguised";
     static final String S_ICON_VERSION = "plus_state_safety_icon_version";
     static final String S_TRAVEL = "plus_state_safety_travel";
+    static final String S_WORK_LOCK = "plus_state_safety_work_lock";
 
     // *#*#7435837#*#*: "SHELTER" on the phone's keypad. Fixed in the manifest (SafetySecretCodeReceiver).
     public static final String DIAL_CODE = "7435837";
@@ -75,6 +76,15 @@ public final class SafetyMain {
     private static final String TRAVEL_FILE = "safety_travel.pack";
 
     static Bundle handle(Context context, String method, Bundle args) {
+        try {
+            return handleChecked(context, method, args);
+        } catch (IllegalArgumentException e) {
+            // An argument of the wrong kind (see text())
+            return PlusCommands.error(e.getMessage());
+        }
+    }
+
+    private static Bundle handleChecked(Context context, String method, Bundle args) {
         switch (method) {
             case FeatSafety.M_GET:
                 return get(context);
@@ -181,6 +191,44 @@ public final class SafetyMain {
         }
     }
 
+    // ---- arguments that must stay exactly as typed ----
+
+    // The automation API turns text that looks like a number or a switch into one ("0911" becomes
+    // 911, "true" becomes true), which would change a code or a passphrase. For those, read the
+    // text the automation app sent: the "args" JSON first (it wins over the other extras), then
+    // the extra of that name. Returns null if the argument is missing; throws
+    // IllegalArgumentException if it was not sent as text (a number cannot keep leading zeros).
+    static String text(Context context, Bundle args, String key) {
+        if (!args.containsKey(key)) return null;
+        Object v = args.get(key);
+        // Shelter's own pages pass text as it is
+        if (v instanceof String) return (String) v;
+        if (context instanceof net.typeblog.shelter.ui.CommandActivity) {
+            Intent in = ((Activity) context).getIntent();
+            Bundle extras = in == null ? null : in.getExtras();
+            if (extras != null) {
+                String json = extras.getString(Api.EXTRA_ARGS);
+                Object sent = null;
+                boolean inJson = false;
+                if (json != null && !json.trim().isEmpty()) {
+                    try {
+                        JSONObject o = new JSONObject(json);
+                        if (o.has(key)) {
+                            inJson = true;
+                            sent = o.get(key);
+                        }
+                    } catch (JSONException e) {
+                        // The API has already refused it
+                    }
+                }
+                if (!inJson) sent = extras.get(key);
+                if (sent instanceof String) return (String) sent;
+            }
+        }
+        throw new IllegalArgumentException(key + " must be sent as text (--es " + key
+                + ", or a JSON string inside args): as a number it would lose its leading zeros");
+    }
+
     // ---- duress code ----
 
     public static String duressCode() {
@@ -188,12 +236,13 @@ public final class SafetyMain {
     }
 
     private static Bundle setDuress(Context context, Bundle args) {
+        // Read first: a code sent as a number changes nothing at all
+        String code = text(context, args, "code");
         if (args.containsKey("wipe")) Plus.store().setBoolean(PREF_DURESS_WIPE, FeatSafety.bool(args, "wipe", false));
-        if (!args.containsKey("code")) {
+        if (code == null) {
             return args.containsKey("wipe") ? PlusCommands.ok() : PlusCommands.error("Missing argument: code");
         }
-        String code = FeatSafety.text(args, "code");
-        code = code == null ? "" : code.trim();
+        code = code.trim();
         if (code.isEmpty()) {
             Plus.store().remove(PREF_DURESS);
             return PlusCommands.ok();
@@ -217,23 +266,43 @@ public final class SafetyMain {
     }
 
     // Panic and duress: the personal side hands the response to the work profile, without
-    // anything on the screen. Returns whether it could be sent.
+    // anything on the screen. Returns whether it could be sent. (Whether the work profile is then
+    // gone after "wipe" is found out by Shelter's main screen the next time it opens.)
     static boolean respond(Activity activity, String response, String reason) {
         if (!LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_HAS_SETUP)) return false;
         if (!workReachable(activity)) {
-            // Paused or locked: its apps cannot run, and opening it would ask for its PIN on screen
+            // Paused, or its storage locked: its apps cannot run, and opening it would ask for its
+            // PIN on screen
             DebugLog.d("Safety: the work profile is paused or locked, nothing to do for " + reason);
             return false;
         }
-        if ("wipe".equals(response)) {
-            boolean sent = runInWork(activity, ServiceCommands.WIPE_PROFILE, null);
-            if (sent) LocalStorageManager.getInstance().setBoolean(LocalStorageManager.PREF_HAS_SETUP, false);
-            return sent;
+        // The quiet way: never asks for the work profile's own PIN on screen
+        if (SafetyRoute.send(activity, response, reason)) return true;
+        // Shelter's usual way in shows the work PIN screen if the work profile's own lock is
+        // closed. Only safe when the work profile has no lock of its own.
+        if (workLock() != WORK_LOCK_SHARED) {
+            DebugLog.d("Safety: no quiet way into the work profile; nothing done for " + reason
+                    + ", so that nothing shows");
+            return false;
         }
+        if ("wipe".equals(response)) return runInWork(activity, ServiceCommands.WIPE_PROFILE, null);
         Bundle args = new Bundle();
         args.putString("level", "lock".equals(response) ? "lock" : "freeze");
         args.putString("reason", reason);
         return runInWork(activity, FeatSafety.PANIC, args);
+    }
+
+    // Does the work profile have a lock of its own? Noted when Shelter's Safety page reads the
+    // work profile (Android 9 and later can tell).
+    static final int WORK_LOCK_UNKNOWN = -1, WORK_LOCK_SHARED = 0, WORK_LOCK_SEPARATE = 1;
+
+    static int workLock() {
+        return Plus.store().getInt(S_WORK_LOCK, WORK_LOCK_UNKNOWN);
+    }
+
+    public static void noteWorkLock(boolean separate) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return;
+        Plus.store().setInt(S_WORK_LOCK, separate ? WORK_LOCK_SEPARATE : WORK_LOCK_SHARED);
     }
 
     // Run a command in the work profile through its invisible activity, with no messages on screen
@@ -526,10 +595,17 @@ public final class SafetyMain {
     private static final int ITERATIONS = 120_000;
 
     private static Bundle travelPack(Context context, Bundle args) {
-        String pass = FeatSafety.text(args, "passphrase");
+        String pass = text(context, args, "passphrase");
         if (pass == null || pass.length() < 8) return PlusCommands.error(context.getString(R.string.safety_travel_pass_short));
         String[] pkgs = args.getStringArray("packages");
         if (pkgs == null) return PlusCommands.error("Missing argument: packages");
+        // The packed file may be the only record of the work profile: never replaced by accident
+        JSONObject before = Plus.getObject(S_TRAVEL);
+        if (before.has("time") && new File(context.getFilesDir(), TRAVEL_FILE).exists()
+                && !FeatSafety.bool(args, "replace", false)) {
+            return PlusCommands.error(context.getString(R.string.safety_travel_exists,
+                    FeatSafety.time(context, before.optLong("time"))));
+        }
         String[] labels = args.getStringArray("labels");
         try {
             JSONObject o = new JSONObject();
@@ -573,11 +649,11 @@ public final class SafetyMain {
     }
 
     private static Bundle travelOpen(Context context, Bundle args) {
-        String pass = FeatSafety.text(args, "passphrase");
+        String pass = text(context, args, "passphrase");
         if (pass == null || pass.isEmpty()) return PlusCommands.error("Missing argument: passphrase");
+        String given = text(context, args, "pack");
         try {
             byte[] pack;
-            String given = FeatSafety.text(args, "pack");
             if (given != null && !given.isEmpty()) {
                 pack = Base64.decode(given, Base64.DEFAULT);
             } else {

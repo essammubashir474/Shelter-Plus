@@ -79,6 +79,9 @@ public class SafetyPage extends PlusPage {
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
+        // The duress code and panic apps need to know whether the work profile has a lock of its
+        // own, for the moments the quiet way into it is not open (SafetyMain.respond)
+        SafetyMain.noteWorkLock(w.getBoolean("separateLock"));
         Bundle m = main(FeatSafety.M_GET, null);
         if (m == null) m = new Bundle();
         List<App> apps = workApps();
@@ -456,7 +459,10 @@ public class SafetyPage extends PlusPage {
             item(s, getString(R.string.safety_travel_packed, when(m.getLong("travelTime"))),
                     getString(R.string.safety_travel_packed_desc, m.getInt("travelApps")), R.drawable.ic_p_files, null);
         }
-        item(s, R.string.safety_travel_pack, R.string.safety_travel_pack_desc, R.drawable.ic_p_download, this::pack);
+        boolean packed = m.getBoolean("travel");
+        long packedAt = m.getLong("travelTime");
+        item(s, R.string.safety_travel_pack, R.string.safety_travel_pack_desc, R.drawable.ic_p_download,
+                () -> pack(packed, packedAt));
         item(s, R.string.safety_travel_delete_profile, R.string.safety_travel_delete_profile_desc, R.drawable.ic_p_delete,
                 () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.SecurityFragment()));
         if (m.getBoolean("travel")) {
@@ -514,8 +520,11 @@ public class SafetyPage extends PlusPage {
                 .show();
     }
 
-    private void pack() {
-        confirm(getString(R.string.safety_travel_pack), getString(R.string.safety_travel_pack_confirm),
+    // packed: a packed file exists already, which this replaces (said in the question)
+    private void pack(boolean packed, long packedAt) {
+        String text = getString(R.string.safety_travel_pack_confirm);
+        if (packed) text += "\n\n" + getString(R.string.safety_travel_pack_replaces, when(packedAt));
+        confirm(getString(R.string.safety_travel_pack), text,
                 getString(R.string.safety_travel_pack_go), () -> askPass(true, pass -> {
                     // Read from the work profile now; the slow part (the key) runs in the background
                     List<App> apps = workApps();
@@ -535,7 +544,8 @@ public class SafetyPage extends PlusPage {
                         // Without the policies
                     }
                     Bundle a = args("passphrase", pass, "packages", pkgs, "labels", labels,
-                            "plus", succeeded(plus) ? plus.getString("json", "") : "", "policies", policiesJson);
+                            "plus", succeeded(plus) ? plus.getString("json", "") : "", "policies", policiesJson,
+                            "replace", true);
                     runSlow(FeatSafety.M_TRAVEL_PACK, a, r -> {
                         mPackToSave = r.getString("pack") == null ? null : Base64.decode(r.getString("pack"), Base64.NO_WRAP);
                         new AlertDialog.Builder(requireContext())

@@ -10,9 +10,9 @@ import android.telephony.TelephonyManager;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.Utility;
 
-// Work profile: what the theft triggers, the dead-man's switch and border mode listen for while
-// they are switched on. These broadcasts only reach running apps, so the receiver lives as long
-// as the process does (kept alive by the watcher, see FeatSafety.wantsWatcher) and is put back
+// Work profile: what the theft triggers (wrong unlocks included), the dead-man's switch, border mode
+// and the duress code's deferred lock listen for while they are switched on. These broadcasts only
+// reach running apps, so the receiver lives as long as the process does (kept alive by the watcher, see FeatSafety.wantsWatcher) and is put back
 // when the process starts again (SafetyInit), by the watcher's ticks and by an alarm every three
 // hours (which also runs the dead-man's switch).
 final class SafetyWatch {
@@ -31,12 +31,15 @@ final class SafetyWatch {
     // Is a computer (a USB host) connected? null until known
     private static Boolean sUsb = null;
 
-    // (Wrong unlocks need no listener: Android tells the device admin receiver itself.)
+    // Wrong unlocks reach the device admin receiver by themselves, but an unlock by fingerprint or
+    // face that should start their count again only arrives here (ACTION_USER_PRESENT). The
+    // duress code's deferred cold lock waits for the screen to go off.
     static boolean wanted() {
         return Plus.store().getBoolean(FeatSafety.PREF_THEFT_SIM, false)
                 || Plus.store().getBoolean(FeatSafety.PREF_THEFT_AIRPLANE, false)
                 || Plus.store().getBoolean(FeatSafety.PREF_THEFT_USB, false)
-                || FeatSafety.deadmanOn() || FeatSafety.borderActive();
+                || Plus.store().getInt(FeatSafety.PREF_THEFT_UNLOCKS, 0) > 0
+                || FeatSafety.deadmanOn() || FeatSafety.borderActive() || FeatSafety.lockPending();
     }
 
     // Listen, or stop listening, to match the settings; keep the alarm in step
@@ -89,7 +92,9 @@ final class SafetyWatch {
 
     private static void schedule(Context context, boolean want) {
         long now = System.currentTimeMillis();
-        if (want && sAlarmAt > now) return;
+        // Keep an alarm that is due within one period. If it lies further ahead, the clock was set
+        // back (the alarm keeps its old wall-clock time and would come that much later): set it anew.
+        if (want && sAlarmAt > now && sAlarmAt - now <= CHECK_EVERY) return;
         android.app.PendingIntent pi = Plus.alarmIntent(context, ACTION_CHECK, null, 0x5afe);
         if (want) {
             sAlarmAt = now + CHECK_EVERY;
@@ -113,6 +118,8 @@ final class SafetyWatch {
                     case Intent.ACTION_SCREEN_OFF:
                         // Before the next unlock, make sure border mode's block is in place
                         FeatSafety.reassertBorder(context);
+                        // ...and the cold lock the duress code put off, if any
+                        FeatSafety.lockIfPending(context);
                         break;
                     case Intent.ACTION_SCREEN_ON:
                         // Someone picks up a locked phone: was the SIM taken out meanwhile?

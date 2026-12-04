@@ -15,7 +15,7 @@ import net.typeblog.shelter.util.Utility;
 // Holds no data. Android creates every content provider when the app's process starts, which
 // gives FeatSafety one call per process, in both profiles:
 // - work profile: listen again for theft signs and unlocks if they are switched on (a restarted
-//   process has lost its receivers);
+//   process has lost its receivers), and keep the quiet way in open (SafetyRoute);
 // - personal side: keep Shelter's screens out of the recent apps, if that is switched on.
 public class SafetyInit extends ContentProvider {
     @Override
@@ -28,6 +28,8 @@ public class SafetyInit extends ContentProvider {
             try {
                 if (Utility.isProfileOwner(app)) {
                     SafetyWatch.sync(app);
+                    // Keep the quiet way in open for the duress code and panic apps
+                    if (app instanceof Application) SafetyRoute.onProcessStart((Application) app);
                 } else if (app instanceof Application) {
                     SafetyMain.onProcessStart((Application) app);
                 }

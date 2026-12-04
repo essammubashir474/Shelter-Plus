@@ -62,14 +62,19 @@ public final class FeatSafety extends FeatureGroup {
     public static final String M_HIDE_ICON = "main.hideIcon";        // on
     public static final String M_RECENTS = "main.recents";           // on
     public static final String M_PANIC_RESPONSE = "main.panicResponse"; // response (lock|freeze|wipe), disconnect
-    public static final String M_TRAVEL_PACK = "main.travelPack";    // passphrase, packages, labels, plus
+    public static final String M_TRAVEL_PACK = "main.travelPack";    // passphrase, packages, labels, plus, replace
     public static final String M_TRAVEL_OPEN = "main.travelOpen";    // passphrase
     public static final String M_TRAVEL_DELETE = "main.travelDelete";
 
+    // Everything that can switch a protection off or narrow it, end a protective mode, make a
+    // hidden Shelter visible again, or delete data. The automation API decides by the command's
+    // name alone, so commands whose "on" form is harmless (hideIcon, dialCode, recents) are on
+    // this list for the sake of their "off" form.
     private static final Set<String> DANGEROUS = new HashSet<>(Arrays.asList(
-            // Switch a protection off, or can delete the profile
-            BORDER_END, THEFT, DEADMAN, INTRUDER, INTRUDER_CLEAR,
-            M_INTRUDER, M_INTRUDER_CLEAR, M_DURESS, M_PANIC_RESPONSE, M_TRAVEL_DELETE));
+            APPS, RESTORE, BORDER_END, REPAIR_END, THEFT, DEADMAN, INTRUDER, INTRUDER_CLEAR, HIDE_AGAIN,
+            M_INTRUDER, M_INTRUDER_CLEAR, M_DURESS, M_DIAL, M_HIDE_ICON, M_RECENTS, M_PANIC_RESPONSE,
+            // Replaces the packed file, which may be the only record of the work profile
+            M_TRAVEL_PACK, M_TRAVEL_DELETE));
 
     private static final Set<String> WAKING = new HashSet<>(Arrays.asList(
             BORDER_END, REPAIR_END, RESTORE));
@@ -96,8 +101,11 @@ public final class FeatSafety extends FeatureGroup {
     static final String S_INTRUDERS = "plus_state_safety_intruders";       // both profiles
     static final String S_INTRUDERS_SEEN = "plus_state_safety_intruders_seen";
     static final String S_FAILS = "plus_state_safety_fails";
+    static final String S_FAIL_AT = "plus_state_safety_fail_at";
     static final String S_LAST_SEEN = "plus_state_safety_last_seen";
     static final String S_DEADMAN_WARNED = "plus_state_safety_deadman_warned";
+    // The duress code with one lock for phone and profile: cold-lock when the screen next goes off
+    static final String S_LOCK_AT_SCREEN_OFF = "plus_state_safety_lock_at_screen_off";
 
     // Notifications
     static final int ID_INTRUDER = 0x5afe01;
@@ -108,6 +116,8 @@ public final class FeatSafety extends FeatureGroup {
     private static final long HOUR = 3600_000L;
     private static final long DAY = 24 * HOUR;
     private static final int MAX_LOG = 100;
+    // Wrong unlocks count "in a row" only while each follows the one before within this time
+    private static final long FAIL_GAP = HOUR;
 
     @Override
     public Set<String> dangerousCommands() {
@@ -133,13 +143,18 @@ public final class FeatSafety extends FeatureGroup {
     @Override
     public void onTick(Context context, long now) {
         SafetyWatch.tick(context);
+        // Ticks only run in the work profile
+        SafetyRoute.nowAndThen(context);
+        lockIfPending(context);
     }
 
     @Override
     public void onReschedule(Context context) {
         if (Utility.isProfileOwner(context)) {
             SafetyWatch.sync(context);
+            SafetyRoute.ensureSoon(context, 3000);
             reassertBorder(context);
+            lockIfPending(context);
             checkDeadman(context);
             // After a restart or a cold lock this is the first moment the profile is open again
             postNotices(context);
@@ -151,7 +166,9 @@ public final class FeatSafety extends FeatureGroup {
         if (!SafetyWatch.ACTION_CHECK.equals(action)) return false;
         if (Utility.isProfileOwner(context)) {
             SafetyWatch.sync(context);
+            SafetyRoute.ensureSoon(context, 0);
             reassertBorder(context);
+            lockIfPending(context);
             SafetyWatch.checkStates(context);
             checkDeadman(context);
         }
@@ -183,8 +200,8 @@ public final class FeatSafety extends FeatureGroup {
                     return PlusCommands.error("level must be lock or freeze");
                 }
                 String reason = text(args, "reason");
-                return react(context, reason == null || reason.isEmpty() ? "panic" : reason,
-                        !"lock".equals(level), 1000);
+                return panic(context, reason == null || reason.isEmpty() ? "panic" : reason,
+                        !"lock".equals(level));
             }
             case BORDER_START:
                 return borderStart(context, bool(args, "freeze", true), bool(args, "lock", true));
@@ -345,8 +362,9 @@ public final class FeatSafety extends FeatureGroup {
 
     // ---- the emergency response ----
 
-    // Hide (freeze) the chosen apps, remember which, and lock the profile. Used by panic, the
-    // duress code, the theft triggers, too many wrong unlocks and the dead-man's switch.
+    // Hide (freeze) the chosen apps, remember which, and lock the profile (not if lockDelay < 0).
+    // Used by panic, the duress code, the theft triggers, too many wrong unlocks and the dead-man's
+    // switch.
     static Bundle react(Context context, String reason, boolean freeze, long lockDelay) {
         List<String> changed = freeze ? Plus.setFrozen(context, protectedApps(context), true) : new ArrayList<>();
         addToSet(S_FROZEN, changed);
@@ -368,10 +386,76 @@ public final class FeatSafety extends FeatureGroup {
         ev.putBoolean("frozen", freeze);
         Api.workEvent("safety_reaction", ev);
         flush(context);
-        lockProfile(context, lockDelay);
+        if (lockDelay >= 0) lockProfile(context, lockDelay);
         Bundle result = PlusCommands.ok();
         result.putInt("count", changed.size());
         return result;
+    }
+
+    // The panic button, panic apps and the duress code. The duress code must not give itself
+    // away: with one lock for the phone and the work profile, locking now would switch the whole
+    // screen off in front of whoever is watching. Then the apps are hidden now, and the cold lock
+    // follows the next time the screen goes off. (Before Android 9 Shelter cannot tell which kind
+    // of lock there is, and waits as well.)
+    static Bundle panic(Context context, String reason, boolean freeze) {
+        if (!"duress".equals(reason) || separateLock(context)) return react(context, reason, freeze, 1000);
+        Plus.store().setBoolean(S_LOCK_AT_SCREEN_OFF, true);
+        Bundle r = react(context, reason, freeze, -1);
+        // Listen for the screen going off (and keep the process for it)
+        SafetyWatch.sync(context);
+        Watch.sync(context);
+        return r;
+    }
+
+    // Work profile: the duress code or a panic app, sent by the personal side through
+    // ui/SafetyRespondActivity. response: freeze | lock | wipe
+    public static void respond(Context context, String response, String reason) {
+        try {
+            if (reason == null || reason.isEmpty()) reason = "panic";
+            DebugLog.d("Safety: response " + response + " for " + reason);
+            if ("wipe".equals(response)) {
+                wipe(context, reason);
+            } else if ("lock".equals(response) || "freeze".equals(response)) {
+                panic(context, reason, "freeze".equals(response));
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Safety: could not respond to " + reason, e);
+        }
+    }
+
+    // Delete the work profile (the dead-man's switch, the duress code, a panic app). If Android
+    // refuses, hide the apps and lock instead.
+    static void wipe(Context context, String reason) {
+        Bundle ev = new Bundle();
+        ev.putString("reason", reason);
+        Api.workEvent("safety_wipe", ev);
+        flush(context);
+        try {
+            // For the owner of a work profile this removes the profile, nothing else
+            Plus.dpm(context).wipeData(0);
+        } catch (RuntimeException e) {
+            DebugLog.e("Safety: could not delete the profile, hiding instead", e);
+            panic(context, reason, true);
+        }
+    }
+
+    // The deferred cold lock of the duress code: carried out once the screen is off (or the phone
+    // locked), from the screen-off broadcast, the watcher's tick or the alarm
+    static void lockIfPending(Context context) {
+        if (!Plus.store().getBoolean(S_LOCK_AT_SCREEN_OFF, false)) return;
+        PowerManager power = context.getSystemService(PowerManager.class);
+        boolean screenOn = power != null && power.isInteractive();
+        if (screenOn && !locked(context)) return;
+        Plus.store().remove(S_LOCK_AT_SCREEN_OFF);
+        DebugLog.d("Safety: the screen is off, cold-locking after the duress code");
+        flush(context);
+        lockProfile(context, 0);
+        SafetyWatch.sync(context);
+        Watch.sync(context);
+    }
+
+    static boolean lockPending() {
+        return Plus.store().getBoolean(S_LOCK_AT_SCREEN_OFF, false);
     }
 
     // Has an emergency response already happened since the owner last unlocked?
@@ -391,6 +475,12 @@ public final class FeatSafety extends FeatureGroup {
         List<String> changed = Plus.setFrozen(context, frozen, false);
         Plus.store().remove(S_FROZEN);
         Plus.store().remove(S_REACTION);
+        // The owner is back before the screen went off: no cold lock after the duress code
+        if (lockPending()) {
+            Plus.store().remove(S_LOCK_AT_SCREEN_OFF);
+            SafetyWatch.sync(context);
+            Watch.sync(context);
+        }
         PlusNotify.cancel(context, ID_REACTION);
         Bundle r = PlusCommands.ok();
         r.putInt("count", changed.size());
@@ -498,6 +588,8 @@ public final class FeatSafety extends FeatureGroup {
         Api.workEvent("border_mode", ev);
         SafetyWatch.sync(context);
         Watch.sync(context);
+        // The notification switch rebuilt Shelter's cross-profile filters
+        SafetyRoute.ensureSoon(context, 500);
         flush(context);
         // 6. Lock, dropping the key to the profile's storage
         if (lock) lockProfile(context, 1500);
@@ -561,6 +653,7 @@ public final class FeatSafety extends FeatureGroup {
         Api.workEvent("border_mode", ev);
         SafetyWatch.sync(context);
         Watch.sync(context);
+        SafetyRoute.ensureSoon(context, 500);
         Bundle r = PlusCommands.ok();
         r.putInt("count", changed.size());
         return r;
@@ -659,8 +752,16 @@ public final class FeatSafety extends FeatureGroup {
     // profiles, for the phone's)
     public static void onPasswordFailed(Context context) {
         try {
-            int fails = Plus.store().getInt(S_FAILS, 0) + 1;
+            long now = System.currentTimeMillis();
+            long last = Plus.store().getLong(S_FAIL_AT, 0);
+            int fails = Plus.store().getInt(S_FAILS, 0);
+            // "In a row": any unlock in between starts the count again (onUnlocked), and so does
+            // an hour without wrong tries, in case that unlock went unnoticed (a fingerprint or
+            // face does not reach onPasswordSucceeded)
+            if (last == 0 || now < last || now - last > FAIL_GAP) fails = 0;
+            fails++;
             Plus.store().setInt(S_FAILS, fails);
+            Plus.store().setLong(S_FAIL_AT, now);
             if (Plus.store().getBoolean(PREF_INTRUDER, false)) {
                 addIntruder("unlock", 1);
                 Bundle ev = new Bundle();
@@ -678,7 +779,6 @@ public final class FeatSafety extends FeatureGroup {
 
     public static void onPasswordSucceeded(Context context) {
         try {
-            Plus.store().setInt(S_FAILS, 0);
             onUnlocked(context);
         } catch (RuntimeException e) {
             DebugLog.e("Safety: could not note an unlock", e);
@@ -688,8 +788,10 @@ public final class FeatSafety extends FeatureGroup {
     // The owner is back: the phone (or the work profile) was unlocked
     static void onUnlocked(Context context) {
         Plus.store().setLong(S_LAST_SEEN, System.currentTimeMillis());
-        // A fingerprint unlock after wrong tries does not reach onPasswordSucceeded
+        // A fingerprint unlock after wrong tries does not reach onPasswordSucceeded: the phone's
+        // unlock (ACTION_USER_PRESENT, SafetyWatch) resets the count as well
         Plus.store().setInt(S_FAILS, 0);
+        Plus.store().remove(S_FAIL_AT);
         if (Plus.store().getLong(S_DEADMAN_WARNED, 0) > 0) {
             Plus.store().remove(S_DEADMAN_WARNED);
             PlusNotify.cancel(context, ID_DEADMAN);
@@ -760,7 +862,8 @@ public final class FeatSafety extends FeatureGroup {
     private static Bundle deadman(Context context, Bundle args) {
         if (!args.containsKey("days")) return PlusCommands.error("Missing argument: days");
         int days = integer(args, "days", -1);
-        if (days < 0 || days > 365) return PlusCommands.error("days must be 0 (off) to 365");
+        // At least 2: the warning comes a day ahead and must not follow every unlock
+        if (days < 0 || days == 1 || days > 365) return PlusCommands.error("days must be 0 (off) or 2 to 365");
         Plus.store().setInt(PREF_DEADMAN_DAYS, days);
         if (args.containsKey("wipe")) Plus.store().setBoolean(PREF_DEADMAN_WIPE, bool(args, "wipe", false));
         // Counting starts now
@@ -793,7 +896,8 @@ public final class FeatSafety extends FeatureGroup {
         long warned = Plus.store().getLong(S_DEADMAN_WARNED, 0);
         boolean wipe = Plus.store().getBoolean(PREF_DEADMAN_WIPE, false);
         if (warned == 0) {
-            if (idle < limit - DAY) return;
+            // A day ahead (half way for a 1-day setting stored by an older version)
+            if (idle < Math.max(limit - DAY, limit / 2)) return;
             Plus.store().setLong(S_DEADMAN_WARNED, now);
             PlusNotify.post(context, ID_DEADMAN, context.getString(R.string.safety_deadman_warning_title),
                     context.getString(wipe ? R.string.safety_deadman_warning_wipe : R.string.safety_deadman_warning_hide), null);
@@ -806,17 +910,7 @@ public final class FeatSafety extends FeatureGroup {
         if (reactedSinceUnlock()) return;
         DebugLog.d("Dead-man's switch: not unlocked for " + (idle / DAY) + " days");
         if (wipe) {
-            Bundle ev = new Bundle();
-            ev.putString("reason", "deadman");
-            Api.workEvent("safety_wipe", ev);
-            flush(context);
-            try {
-                // For the owner of a work profile this removes the profile, nothing else
-                Plus.dpm(context).wipeData(0);
-            } catch (RuntimeException e) {
-                DebugLog.e("Dead-man's switch: could not delete the profile, hiding instead", e);
-                react(context, "deadman", true, 0);
-            }
+            wipe(context, "deadman");
         } else {
             react(context, "deadman", true, 0);
         }
@@ -879,6 +973,7 @@ public final class FeatSafety extends FeatureGroup {
             }
         }
         SafetyWatch.sync(context);
+        SafetyRoute.ensureSoon(context, 500);
         reassertBorder(context);
         Bundle r = PlusCommands.ok();
         Set<String> chosen = Plus.getSet(PREF_APPS);

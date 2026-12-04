@@ -74,7 +74,7 @@
     <string name="safety_theft_usb_desc">A USB cable to a computer or a reading device. A wall charger does not count.</string>
     <string name="safety_theft_unlocks">Too many wrong unlocks</string>
     <string name="safety_theft_unlocks_n">After %1$d wrong tries</string>
-    <string name="safety_theft_desc">Only while the lock screen is up, except wrong unlocks. Listening needs Shelter\'s background helper in the work profile (it shows a notification there). On phones that close apps to save battery, allow Shelter to run in the background.</string>
+    <string name="safety_theft_desc">Only while the lock screen is up, except wrong unlocks. Wrong unlocks count in a row: an unlock in between, or an hour without wrong tries, starts the count again. Listening needs Shelter\'s background helper in the work profile (it shows a notification there). On phones that close apps to save battery, allow Shelter to run in the background.</string>
     <string name="safety_reason_sim">the SIM card was removed</string>
     <string name="safety_reason_airplane">airplane mode was switched on while locked</string>
     <string name="safety_reason_usb">a computer was connected while locked</string>
@@ -115,7 +115,7 @@
     <string name="safety_duress_remove">Remove it</string>
     <string name="safety_duress_hint">3 to 15 digits, not the real code</string>
     <string name="safety_duress_does">When it is typed</string>
-    <string name="safety_duress_desc">If someone makes you open the calculator, type the duress code and \"=\" instead of the real one. The calculator just shows the number, while in the background the apps are hidden and the work profile locked (or deleted, if you chose that). It only works in Shelter\'s calculator: the phone\'s own lock screen never tells apps what was typed.</string>
+    <string name="safety_duress_desc">If someone makes you open the calculator, type the duress code and \"=\" instead of the real one. The calculator just shows the number, while in the background the apps are hidden and the work profile locked (or deleted, if you chose that). When the work profile shares the phone\'s lock, locking it would turn the whole screen off, so it is locked the next time the screen goes off instead. It only works in Shelter\'s calculator: the phone\'s own lock screen never tells apps what was typed.</string>
     <string name="safety_duress_needs_calculator">Set the calculator\'s own code first (Shelter Plus, Look, Disguise).</string>
     <string name="safety_duress_short">The duress code must be 3 to 15 digits.</string>
     <string name="safety_duress_same">The duress code must differ from the calculator\'s code.</string>
@@ -164,6 +164,8 @@
     <string name="safety_travel_pack">1. Pack for the trip</string>
     <string name="safety_travel_pack_desc">The list of work apps and Shelter\'s settings, protected by a passphrase</string>
     <string name="safety_travel_pack_confirm">Shelter packs the list of your work apps and its settings for the work profile, protected by a passphrase you choose. The file stays inside Shelter on this phone (the personal side); you can also save a copy elsewhere.\n\nNot packed: the apps\' data, your accounts, photos and files.</string>
+    <string name="safety_travel_pack_replaces">This replaces the file packed on %1$s. If it is the only record of a work profile you have already deleted, save a copy of it first (or rebuild from it).</string>
+    <string name="safety_travel_exists">A packed file exists already (packed on %1$s). Packing again replaces it: send replace=true to do that.</string>
     <string name="safety_travel_pack_go">Choose a passphrase</string>
     <string name="safety_travel_packed_done">Packed: %1$d apps and Shelter\'s settings.\n\nNext: copy out any files you need, then delete the work profile (step 2).</string>
     <string name="safety_travel_save_copy">Save a copy</string>

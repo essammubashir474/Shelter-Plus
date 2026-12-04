@@ -7,12 +7,12 @@ Everything here is reached the same way as the rest of the automation API (see [
 Access levels, as in the main guide:
 
 - **normal**: needs "Let other apps control Shelter".
-- **delete/expose**: also needs "Allow commands that can delete or expose data". In this group that covers every command that can switch a protection off or delete data.
+- **delete/expose**: also needs "Allow commands that can delete or expose data". In this group that covers every command that can switch a protection off or narrow it (which apps an emergency hides, the triggers, the intruder alert, "hide again"), end a protective mode (border mode, repair-shop mode, an emergency's hiding), make a hidden Shelter visible again, or delete or replace data. The API decides by the command's name alone, so `main.hideIcon`, `main.dialCode` and `main.recents` need it for both `on=true` and `on=false`. Starting a protection (`plus.panic`, `plus.borderStart`, `plus.repairStart`) and the cover name stay normal.
 - **app lock**: wakes work apps, so it shows the phone's unlock prompt first if "Lock work apps opened through Shelter" is on.
 
 Notes on arguments:
 
-- Codes and passphrases made only of digits are turned into numbers by the API, which drops leading zeros. Send them inside `args` as JSON text instead: `--es args '{"code":"0123"}'`.
+- Codes, passphrases and packed files (`code`, `passphrase`, `pack`) are taken exactly as the automation app sent them, as text: `--es code 0911` or `--es args '{"code":"0911"}'` both keep the leading zero. Sent as a number (`--ei`, or a JSON number) they are refused, because a number cannot keep leading zeros.
 - Switches (`on`, and the others marked boolean) accept `true`/`false`, `1`/`0`, `yes`/`no`.
 
 ## At a glance
@@ -20,28 +20,28 @@ Notes on arguments:
 | Command | What it does | Access |
 |---|---|---|
 | [`plus.safety`](#plussafety) | Everything about Safety in the work profile | normal |
-| [`plus.safetyApps`](#plussafetyapps) | Which apps an emergency hides | normal |
-| [`plus.safetyRestore`](#plussafetyrestore) | Unfreeze what an emergency hid | normal, app lock |
+| [`plus.safetyApps`](#plussafetyapps) | Which apps an emergency hides | delete/expose |
+| [`plus.safetyRestore`](#plussafetyrestore) | Unfreeze what an emergency hid | delete/expose, app lock |
 | [`plus.panic`](#pluspanic) | Hide the apps and lock now | normal |
 | [`plus.borderStart`](#plusborderstart) | Start border and protest mode | normal |
 | [`plus.borderEnd`](#plusborderend) | End border mode, put everything back | delete/expose, app lock |
 | [`plus.repairStart`](#plusrepairstart) | Start repair-shop mode | normal |
-| [`plus.repairEnd`](#plusrepairend) | End repair-shop mode | normal, app lock |
+| [`plus.repairEnd`](#plusrepairend) | End repair-shop mode | delete/expose, app lock |
 | [`plus.theft`](#plustheft) | Theft and seizure triggers | delete/expose |
 | [`plus.deadman`](#plusdeadman) | Dead-man's switch | delete/expose |
 | [`plus.intruder`](#plusintruder) | Note wrong unlocks of the work lock / phone | delete/expose |
 | [`plus.intruderClear`](#plusintruderclear) | Forget the noted wrong unlocks | delete/expose |
 | [`plus.coverName`](#pluscovername) | The organisation name Android shows | normal |
-| [`plus.hideAgain`](#plushideagain) | Apps frozen right after they are left | normal |
+| [`plus.hideAgain`](#plushideagain) | Apps frozen right after they are left | delete/expose |
 | [`main.safety`](#mainsafety) | Everything about Safety on the personal side | normal |
 | [`main.intruder`](#mainintruder) | Note failed attempts at Shelter's lock and calculator | delete/expose |
 | [`main.intruderClear`](#mainintruderclear) | Forget them | delete/expose |
 | [`main.duress`](#mainduress) | Duress code of the calculator | delete/expose |
-| [`main.dialCode`](#maindialcode) | Open Shelter by dialling `*#*#7435837#*#*` | normal |
-| [`main.hideIcon`](#mainhideicon) | Hide Shelter's icon | normal |
-| [`main.recents`](#mainrecents) | Keep Shelter out of the recent apps | normal |
+| [`main.dialCode`](#maindialcode) | Open Shelter by dialling `*#*#7435837#*#*` | delete/expose |
+| [`main.hideIcon`](#mainhideicon) | Hide Shelter's icon | delete/expose |
+| [`main.recents`](#mainrecents) | Keep Shelter out of the recent apps | delete/expose |
 | [`main.panicResponse`](#mainpanicresponse) | What a connected panic app's signal does | delete/expose |
-| [`main.travelPack`](#maintravelpack) | Travel mode: pack the app list and settings | normal |
+| [`main.travelPack`](#maintravelpack) | Travel mode: pack the app list and settings | delete/expose |
 | [`main.travelOpen`](#maintravelopen) | Travel mode: open the packed file | normal |
 | [`main.travelDelete`](#maintraveldelete) | Travel mode: delete the packed file | delete/expose |
 
@@ -80,7 +80,7 @@ Choose which apps the emergency responses (panic, duress code, theft triggers, b
 | `packages` | package list | yes | The apps. An empty list means every app you put into the work profile (except the keyboard in use). |
 
 **Returns:** nothing extra.
-**Access:** normal.
+**Access:** delete/expose (a list of unrelated apps would make every emergency response hide nothing).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.safetyApps --es packages com.example.bank,org.thoughtcrime.securesms
@@ -93,7 +93,7 @@ Unfreeze the apps an emergency response froze (panic, duress code, a theft trigg
 No arguments.
 
 **Returns:** `count` (whole number): apps unfrozen.
-**Access:** normal, app lock.
+**Access:** delete/expose (undoes an emergency's hiding), app lock.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.safetyRestore
@@ -106,7 +106,7 @@ The panic button: freeze the apps chosen with `plus.safetyApps` and lock the wor
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `level` | text | no | `freeze` (default): hide the apps and lock. `lock`: only lock. |
-| `reason` | text | no | Shown in the notice after the next unlock and in the `safety_reaction` event. Default `panic`. |
+| `reason` | text | no | Shown in the notice after the next unlock and in the `safety_reaction` event. Default `panic`. With `duress`, and one lock for the phone and the work profile (or before Android 9, where Shelter cannot tell), the lock waits until the screen next goes off, so that the screen does not go dark in front of anyone; the apps are hidden at once. |
 
 **Returns:** `count` (whole number): apps frozen.
 **Access:** normal.
@@ -164,7 +164,7 @@ End repair-shop mode: unfreeze the apps it froze.
 No arguments.
 
 **Returns:** `count` (whole number): apps unfrozen.
-**Access:** normal, app lock.
+**Access:** delete/expose (ends a protective mode), app lock.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.repairEnd
@@ -172,14 +172,14 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.theft`
 
-Theft and seizure triggers. Each one, when it fires, freezes the chosen apps and cold-locks the work profile, once until the next unlock, and tells you after the next unlock. SIM, airplane mode and computer only count while the phone's lock screen is up. They need Shelter's background helper in the work profile, which Shelter starts by itself while any of them is on.
+Theft and seizure triggers. Each one, when it fires, freezes the chosen apps and cold-locks the work profile, once until the next unlock, and tells you after the next unlock. SIM, airplane mode and computer only count while the phone's lock screen is up. They need Shelter's background helper in the work profile, which Shelter starts by itself while any of them is on (for wrong unlocks it notices unlocks by fingerprint or face, which start the count again).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `sim` | boolean | one of these | A SIM card is removed, or replaced by one of another network. |
 | `airplane` | boolean | one of these | Airplane mode is switched on. |
 | `usb` | boolean | one of these | A computer (a USB host) is connected. A wall charger does not count. |
-| `unlocks` | whole number | one of these | After this many wrong PINs, patterns or passwords in a row (work lock, or the phone's lock when both share one). 0 = off, at most 50. |
+| `unlocks` | whole number | one of these | After this many wrong PINs, patterns or passwords in a row (work lock, or the phone's lock when both share one). Any unlock in between, or an hour without wrong tries, starts the count again. 0 = off, at most 50. |
 
 **Returns:** nothing extra.
 **Access:** delete/expose (can switch protections off).
@@ -194,7 +194,7 @@ Dead-man's switch: if the phone is not unlocked for this many days, hide the app
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `days` | whole number | yes | 0 = off, 1 to 365. |
+| `days` | whole number | yes | 0 = off, or 2 to 365 (the warning comes a day ahead). |
 | `wipe` | boolean | no | `true`: delete the work profile. `false`: hide the apps and lock. Unchanged if left out (default `false`). |
 
 **Returns:** nothing extra.
@@ -253,7 +253,7 @@ These apps are frozen a few seconds after you leave them or switch the screen of
 | `packages` | package list | yes | The whole list (replaces the previous one). Empty = none. |
 
 **Returns:** `usageAccess` (boolean): if `false`, give Shelter usage access in the work profile, or nothing happens.
-**Access:** normal.
+**Access:** delete/expose (a shorter list switches "hide again" off for the apps left out).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.hideAgain --es packages com.example.bank
@@ -303,18 +303,20 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.duress`
 
-The duress code of the calculator disguise. Typed with "=" instead of the real code, the calculator simply shows the number, while the work profile hides the chosen apps and locks (or is deleted). Needs the calculator's own code to be set. Works while the work profile is running and unlocked; a paused or storage-locked profile is left alone.
+The duress code of the calculator disguise. Typed (digit by digit, not worked out by a calculation) with "=" instead of the real code, the calculator simply shows the number, while the work profile hides the chosen apps and locks (or is deleted). With one lock for the phone and the work profile, locking would turn the whole screen off at once, so the work profile is cold-locked the next time the screen goes off instead (see `plus.panic`). Needs the calculator's own code to be set.
+
+It works while the work profile is running and its storage unlocked (after the first unlock since a restart); a paused or storage-locked profile is left alone. A closed work lock is fine: Shelter answers through an activity that Android starts without asking for the work PIN first (on the Android versions that allow this for activities shown over the lock screen), so no PIN screen appears. If that way into the work profile is not open at the moment (Shelter opens it again whenever its work side runs), the response goes Shelter's usual way only if the work profile has no lock of its own; otherwise nothing is done, so that nothing shows.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `code` | text | yes, unless `wipe` is given | 3 to 15 digits, different from the calculator's code. Empty removes it. Send it as JSON text in `args` if it starts with 0. |
+| `code` | text | yes, unless `wipe` is given | 3 to 15 digits, different from the calculator's code. Empty removes it. Must be sent as text (`--es`, or a JSON string in `args`); leading zeros are kept. |
 | `wipe` | boolean | no | `true`: delete the work profile instead of hiding the apps. |
 
-**Returns:** nothing extra. Errors if the calculator has no code, the code is not 3 to 15 digits, or it equals the calculator's code.
+**Returns:** nothing extra. Errors if the calculator has no code, the code is not 3 to 15 digits, it equals the calculator's code, or it was sent as a number.
 **Access:** delete/expose.
 
 ```sh
-adb shell 'am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.duress --es args "{\"code\":\"0911\",\"wipe\":false}"'
+adb shell 'am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.duress --es code 0911 --ez wipe false'
 ```
 
 #### `main.dialCode`
@@ -326,7 +328,7 @@ Dialling `*#*#7435837#*#*` ("SHELTER" on the keypad) in the phone app opens Shel
 | `on` | boolean | yes | |
 
 **Returns:** nothing extra.
-**Access:** normal.
+**Access:** delete/expose (`on=false` shows a hidden Shelter again).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.dialCode --ez on true
@@ -341,7 +343,7 @@ Hide Shelter's icon and its disguise from the app drawer. Refused until the dial
 | `on` | boolean | yes | `false` shows the icon (or the disguise in use before) again. |
 
 **Returns:** nothing extra.
-**Access:** normal.
+**Access:** delete/expose (`on=false` shows a hidden Shelter again).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.hideIcon --ez on false
@@ -356,7 +358,7 @@ Keep Shelter's screens (and the calculator disguise) out of the list of recent a
 | `on` | boolean | yes | |
 
 **Returns:** nothing extra.
-**Access:** normal.
+**Access:** delete/expose (`on=false` puts Shelter back into the recent apps).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.recents --ez on true
@@ -380,18 +382,21 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.travelPack`
 
-Travel mode, step 1: pack the list of work apps and Shelter's settings for the work profile into a file protected by a passphrase (AES-256-GCM, key from PBKDF2), kept inside Shelter on the personal side. Replaces an earlier packed file. App data, accounts and files are not packed. Shelter's page fills the arguments from `plus.listApps`, `plus.export` and `getPolicies`; an automation app can do the same. Deriving the key takes a moment.
+Travel mode, step 1: pack the list of work apps and Shelter's settings for the work profile into a file protected by a passphrase (AES-256-GCM, key from PBKDF2), kept inside Shelter on the personal side. App data, accounts and files are not packed. Shelter's page fills the arguments from `plus.listApps`, `plus.export` and `getPolicies`; an automation app can do the same. Deriving the key takes a moment (a few seconds on slow phones, during which the command's answer waits).
+
+An earlier packed file is only replaced with `replace=true`: it may be the only record of a work profile that has already been deleted.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `passphrase` | text | yes | At least 8 characters. |
+| `passphrase` | text | yes | At least 8 characters. Must be sent as text. |
 | `packages` | package list | yes | The work apps (`packages` of `plus.listApps`). |
 | `labels` | text list | no | Their names, in the same order (`labels` of `plus.listApps`). |
 | `plus` | text | no | The `json` of `plus.export`. |
 | `policies` | text | no | A JSON object of policy switches (`policies` of `getPolicies`). |
+| `replace` | boolean | no | `true`: replace a packed file that exists already. Without it that is an error. |
 
-**Returns:** `count` (whole number): apps packed; `pack` (text: the packed file in Base64, for a copy elsewhere).
-**Access:** normal.
+**Returns:** `count` (whole number): apps packed; `pack` (text: the packed file in Base64, for a copy elsewhere). Error if a packed file exists and `replace` is not `true`.
+**Access:** delete/expose (can replace the packed file).
 
 ```sh
 adb shell 'am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.travelPack --es args "{\"passphrase\":\"correct horse battery\",\"packages\":[\"org.example.chat\"]}"'
@@ -403,7 +408,7 @@ Travel mode, step 3: open the packed file. Shelter's page then copies the apps i
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `passphrase` | text | yes | |
+| `passphrase` | text | yes | Must be sent as text. |
 | `pack` | text | no | A packed file in Base64 (a saved copy). Default: the one kept inside Shelter. |
 
 **Returns:** `time` (time packed), `packages` (package list), `labels` (text list), `plus` (text: JSON for `plus.import`, or empty), `policies` (text: JSON object, or empty). Error *Wrong passphrase.* or *This is not a travel file of Shelter, or it is damaged.*
@@ -437,7 +442,7 @@ Broadcast `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from t
 | `intruder` | A wrong unlock of the work lock (or the phone's shared lock), with the intruder alert on. | `source` (`unlock`), `count` (wrong tries in a row) | yes |
 | `intruder` | A failed attempt at Shelter's lock or a guess at the calculator's code, with the intruder alert on. | `source` (`lock` or `calc`), `count` | no |
 | `deadman_warning` | The dead-man's switch will act within a day. | `days` (whole number) | yes |
-| `safety_wipe` | The dead-man's switch is about to delete the work profile. | `reason` (`deadman`) | yes |
+| `safety_wipe` | The work profile is about to be deleted: by the dead-man's switch, the duress code or a panic app. | `reason` (`deadman`, `duress` or `panicapp`) | yes |
 | `duress_code` | The duress code was typed into the calculator. | `wipe` (boolean) | no |
 | `panic` | The connected panic app sent its signal. | `app` (text: its package), `response` (text) | no |
 
@@ -451,4 +456,6 @@ Shelter answers the PanicKit protocol with the activity `net.typeblog.shelter/.u
 - `info.guardianproject.panic.action.DISCONNECT`: the connected app lets go.
 - `info.guardianproject.panic.action.TRIGGER`: the panic signal. Only obeyed when sent with `startActivityForResult` by the connected app, so that Android tells Shelter who sent it.
 
-The response is what `main.panicResponse` set. Like the duress code, it needs the work profile to be running and unlocked.
+The response is what `main.panicResponse` set. Like the duress code, it needs the work profile to be running with its storage unlocked, and reaches it the same quiet way (no work PIN screen).
+
+The quiet way is the activity `net.typeblog.shelter/.ui.SafetyRespondActivity` in the work profile (action `net.typeblog.shelter.action.SAFETY_RESPOND`). It is not part of the automation API: it only obeys requests signed by Shelter of the personal side.
