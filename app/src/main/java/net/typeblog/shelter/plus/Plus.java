@@ -236,12 +236,22 @@ public final class Plus {
     // The next time a minute of the day comes round, from now
     public static long nextTimeOfDay(int minuteOfDay) {
         java.util.Calendar cal = java.util.Calendar.getInstance();
-        cal.set(java.util.Calendar.SECOND, 0);
-        cal.set(java.util.Calendar.MILLISECOND, 0);
+        setTimeOfDay(cal, minuteOfDay);
+        if (cal.getTimeInMillis() <= System.currentTimeMillis()) {
+            // Tomorrow by the calendar, not 24 hours later (summer time); set again in case today
+            // the time fell into the hour the clock skipped and was moved
+            cal.add(java.util.Calendar.DAY_OF_YEAR, 1);
+            setTimeOfDay(cal, minuteOfDay);
+        }
+        return cal.getTimeInMillis();
+    }
+
+    // Keeps the day, sets the time of day
+    public static void setTimeOfDay(java.util.Calendar cal, int minuteOfDay) {
         cal.set(java.util.Calendar.HOUR_OF_DAY, minuteOfDay / 60);
         cal.set(java.util.Calendar.MINUTE, minuteOfDay % 60);
-        if (cal.getTimeInMillis() <= System.currentTimeMillis()) cal.add(java.util.Calendar.DAY_OF_YEAR, 1);
-        return cal.getTimeInMillis();
+        cal.set(java.util.Calendar.SECOND, 0);
+        cal.set(java.util.Calendar.MILLISECOND, 0);
     }
 
     public static long startOfToday() {

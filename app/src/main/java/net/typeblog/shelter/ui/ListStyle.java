@@ -74,7 +74,11 @@ final class ListStyle {
     // A small physical answer to an action, if wanted
     static void feedback(View v) {
         if (v == null) return;
-        if (get(PREF_HAPTICS, true)) v.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+        if (get(PREF_HAPTICS, true)) {
+            // CONFIRM is new in Android 11; older versions ignore it and would stay silent
+            v.performHapticFeedback(android.os.Build.VERSION.SDK_INT >= 30
+                    ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY);
+        }
         if (get(PREF_SOUNDS, false)) {
             v.setSoundEffectsEnabled(true);
             v.playSoundEffect(SoundEffectConstants.CLICK);

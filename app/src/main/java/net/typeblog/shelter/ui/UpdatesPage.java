@@ -149,13 +149,22 @@ public class UpdatesPage extends PlusPage {
         progress.show();
         final Updater.Release r = mRelease;
         final android.content.Context app = requireContext().getApplicationContext();
+        // The page may be gone (turned screen, changed theme) by the time the download is done:
+        // nothing below may need it
+        final String installing = app.getString(R.string.update_installing);
         new Thread(() -> {
             String err = null;
             try {
                 File f = Updater.download(app, r, (done, total) -> {
                     if (total > 0) new Handler(Looper.getMainLooper()).post(() -> progress.setProgress((int) (done * 100 / total)));
                 });
-                new Handler(Looper.getMainLooper()).post(() -> progress.setMessage(getString(R.string.update_installing)));
+                new Handler(Looper.getMainLooper()).post(() -> {
+                    try {
+                        progress.setMessage(installing);
+                    } catch (RuntimeException e) {
+                        // The dialog is gone with its screen
+                    }
+                });
                 // The installer kills Shelter when it replaces it; the work profile follows
                 MainActivity.beginOperation();
                 Updater.install(app, f);

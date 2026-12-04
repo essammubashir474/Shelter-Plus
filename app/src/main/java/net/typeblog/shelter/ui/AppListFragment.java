@@ -399,21 +399,45 @@ public class AppListFragment extends BaseFragment {
         dialog.show();
         android.widget.Button yes = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         yes.setEnabled(false);
-        final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
-        h.post(new Runnable() {
+        final Runnable tick = new Runnable() {
             @Override
             public void run() {
-                if (!dialog.isShowing()) return;
+                // The page may have gone (turned screen) while the dialog was counting
+                if (!isAdded() || !dialog.isShowing()) return;
                 left[0]--;
                 if (left[0] <= 0) {
                     dialog.setMessage(getString(R.string.friction_ready));
                     yes.setEnabled(true);
                 } else {
                     dialog.setMessage(getString(R.string.friction_wait, left[0]));
-                    h.postDelayed(this, 1000);
+                    mFrictionHandler.postDelayed(this, 1000);
                 }
             }
+        };
+        dialog.setOnDismissListener(d -> {
+            mFrictionHandler.removeCallbacks(tick);
+            if (mFrictionDialog == dialog) mFrictionDialog = null;
         });
+        mFrictionDialog = dialog;
+        mFrictionHandler.post(tick);
+    }
+
+    private final android.os.Handler mFrictionHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private AlertDialog mFrictionDialog = null;
+
+    @Override
+    public void onDestroyView() {
+        // A countdown must not outlive the page it belongs to
+        mFrictionHandler.removeCallbacksAndMessages(null);
+        if (mFrictionDialog != null) {
+            try {
+                mFrictionDialog.dismiss();
+            } catch (RuntimeException e) {
+                // Its window is gone already
+            }
+            mFrictionDialog = null;
+        }
+        super.onDestroyView();
     }
 
     void refresh() {

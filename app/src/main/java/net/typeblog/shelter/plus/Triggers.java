@@ -20,7 +20,8 @@ public final class Triggers {
     private Shake mShake = null;
     private boolean mReceiving = false;
     private ConnectivityManager.NetworkCallback mWifi = null;
-    private boolean mWifiUp = false;
+    // Written by the network callbacks (on a thread of ConnectivityManager) and by startWifi()
+    private volatile boolean mWifiUp = false;
 
     public Triggers(Context context) {
         mContext = context;
@@ -89,27 +90,40 @@ public final class Triggers {
         }
     }
 
+    // Is there a Wi-Fi connection right now? (What the callback below listens for: Wi-Fi, not a
+    // VPN running over it)
+    @SuppressWarnings("deprecation")
+    private static boolean wifiConnected(ConnectivityManager cm) {
+        try {
+            for (Network n : cm.getAllNetworks()) {
+                NetworkCapabilities caps = cm.getNetworkCapabilities(n);
+                if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+                        && !caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return true;
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Rules: could not read the Wi-Fi state", e);
+        }
+        return false;
+    }
+
     private void startWifi() {
         ConnectivityManager cm = mContext.getSystemService(ConnectivityManager.class);
         if (cm == null || mWifi != null) return;
-        mWifiUp = false;
+        // The state when listening starts is not an event. The callback reports a connection
+        // that is already there right away; knowing it beforehand tells that report apart from a
+        // real change (and a first connection after starting with Wi-Fi off does count).
+        mWifiUp = wifiConnected(cm);
         mWifi = new ConnectivityManager.NetworkCallback() {
-            private boolean mFirst = true;
-
             @Override
             public void onAvailable(Network network) {
-                boolean first = mFirst;
-                mFirst = false;
                 if (!mWifiUp) {
                     mWifiUp = true;
-                    // The state when listening starts is not an event
-                    if (!first) Rules.fire(mContext, "wifi_on");
+                    Rules.fire(mContext, "wifi_on");
                 }
             }
 
             @Override
             public void onLost(Network network) {
-                mFirst = false;
                 if (mWifiUp) {
                     mWifiUp = false;
                     Rules.fire(mContext, "wifi_off");

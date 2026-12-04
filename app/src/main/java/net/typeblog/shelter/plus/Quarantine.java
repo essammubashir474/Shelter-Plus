@@ -11,6 +11,7 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 
+import net.typeblog.shelter.services.AutomationService;
 import net.typeblog.shelter.services.BlockVpnService;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.FreezeAutomation;
@@ -39,7 +40,9 @@ public final class Quarantine {
     static final String PREF_DENIED_GROUPS = "plus_denied_groups";    // profile-wide switches
     static final String PREF_STRICT = "plus_strict_new";              // strict start for new apps
     static final String PREF_SEEN = "plus_seen_apps";                 // apps strict start has handled
+    static final String PREF_INCOGNITO_LEFT = "plus_incognito_left";  // pkg -> when it was left (ms)
     static final String ACTION_DISPOSABLE = "net.typeblog.shelter.plus.DISPOSABLE";
+    static final String ACTION_INCOGNITO = "net.typeblog.shelter.plus.INCOGNITO_WIPE";
 
     // Permission groups, by the names the pages use
     public static final Map<String, String[]> GROUPS = new LinkedHashMap<>();
@@ -355,14 +358,95 @@ public final class Quarantine {
         return set;
     }
 
+    // ---- incognito: wipe an app's data once it has been left ----
+    // A permission dialog, a share sheet, a file picker or a sign-in page in the browser take the
+    // app off the screen for a moment. So leaving only starts a countdown; the data goes when the
+    // app has stayed away that long (the screen going off counts as leaving too).
+
+    static final long INCOGNITO_GRACE = 2 * 60_000L;
+
     static void onAppLeft(Context context, String pkg) {
         if (Plus.getSet(PREF_INCOGNITO).contains(pkg) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            long now = System.currentTimeMillis();
+            JSONObject left = Plus.getObject(PREF_INCOGNITO_LEFT);
             try {
-                Plus.dpm(context).clearApplicationUserData(Plus.admin(context), pkg, context.getMainExecutor(),
-                        (p, ok) -> DebugLog.d("Incognito: wiped " + p + ": " + ok));
-            } catch (RuntimeException e) {
-                DebugLog.e("Incognito: could not wipe " + pkg, e);
+                left.put(pkg, now);
+            } catch (JSONException e) {
+                // Cannot happen with a string key
             }
+            Plus.putObject(PREF_INCOGNITO_LEFT, left);
+            // Left again before an earlier countdown ran out: this replaces it
+            Plus.setAlarm(context, now + INCOGNITO_GRACE, Plus.alarmIntent(context, ACTION_INCOGNITO, pkg, 0));
+            DebugLog.d("Incognito: " + pkg + " left, wiping it in " + INCOGNITO_GRACE / 1000 + " s unless it comes back");
+        }
+        // Countdowns whose alarm went missing
+        checkIncognito(context);
+    }
+
+    // Wipe the apps that have stayed away long enough; forget the ones that came back
+    static void checkIncognito(Context context) {
+        JSONObject left = Plus.getObject(PREF_INCOGNITO_LEFT);
+        if (left.length() == 0) return;
+        Set<String> incognito = Plus.getSet(PREF_INCOGNITO);
+        long now = System.currentTimeMillis();
+        boolean changed = false;
+        List<String> pkgs = new ArrayList<>();
+        for (Iterator<String> it = left.keys(); it.hasNext(); ) pkgs.add(it.next());
+        for (String pkg : pkgs) {
+            long at = left.optLong(pkg);
+            if (!incognito.contains(pkg) || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+                // No longer incognito
+                left.remove(pkg);
+                changed = true;
+                continue;
+            }
+            if (at > now) {
+                // The clock went back: count from now
+                try {
+                    left.put(pkg, now);
+                } catch (JSONException e) {
+                    // As above
+                }
+                changed = true;
+                continue;
+            }
+            if (now - at < INCOGNITO_GRACE - 1000) continue;
+            left.remove(pkg);
+            changed = true;
+            if (isOnScreen(context, pkg)) {
+                DebugLog.d("Incognito: " + pkg + " came back, nothing to wipe");
+                continue;
+            }
+            wipe(context, pkg);
+        }
+        if (changed) Plus.putObject(PREF_INCOGNITO_LEFT, left);
+    }
+
+    // After a restart or a clock change the alarms are gone: set them again
+    static void scheduleIncognito(Context context) {
+        checkIncognito(context);
+        JSONObject left = Plus.getObject(PREF_INCOGNITO_LEFT);
+        long now = System.currentTimeMillis();
+        for (Iterator<String> it = left.keys(); it.hasNext(); ) {
+            String pkg = it.next();
+            Plus.setAlarm(context, Math.max(left.optLong(pkg) + INCOGNITO_GRACE, now + 1000),
+                    Plus.alarmIntent(context, ACTION_INCOGNITO, pkg, 0));
+        }
+    }
+
+    private static boolean isOnScreen(Context context, String pkg) {
+        // The watcher's own view, and a fresh look at the usage log in case this process has
+        // just started. Both say "no" while the screen is off.
+        return Watch.onScreen().contains(pkg) || AutomationService.isOnScreen(context, pkg);
+    }
+
+    private static void wipe(Context context, String pkg) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return;
+        try {
+            Plus.dpm(context).clearApplicationUserData(Plus.admin(context), pkg, context.getMainExecutor(),
+                    (p, ok) -> DebugLog.d("Incognito: wiped " + p + ": " + ok));
+        } catch (RuntimeException e) {
+            DebugLog.e("Incognito: could not wipe " + pkg, e);
         }
     }
 }

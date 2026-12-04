@@ -77,13 +77,14 @@ public final class Updater {
         c.setReadTimeout(20000);
         try {
             if (c.getResponseCode() != 200) throw new java.io.IOException("GitHub answered " + c.getResponseCode());
-            StringBuilder b = new StringBuilder();
+            // All bytes first, then one decoding: a letter of several bytes may straddle two reads
+            java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
             try (InputStream in = c.getInputStream()) {
                 byte[] buf = new byte[16384];
                 int n;
-                while ((n = in.read(buf)) > 0) b.append(new String(buf, 0, n, "UTF-8"));
+                while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
             }
-            JSONObject o = new JSONObject(b.toString());
+            JSONObject o = new JSONObject(new String(b.toByteArray(), java.nio.charset.StandardCharsets.UTF_8));
             Release r = new Release();
             r.tag = o.optString("tag_name");
             r.name = o.optString("name", r.tag);
@@ -143,8 +144,7 @@ public final class Updater {
     // Same package, same signing key, newer version: otherwise refuse
     static void verify(Context context, File file) throws Exception {
         PackageManager pm = context.getPackageManager();
-        int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? PackageManager.GET_SIGNING_CERTIFICATES
-                : PackageManager.GET_SIGNATURES;
+        int flags = ApkCheck.signerFlags();
         PackageInfo update = pm.getPackageArchiveInfo(file.getAbsolutePath(), flags);
         PackageInfo self = pm.getPackageInfo(context.getPackageName(), flags);
         if (update == null || !context.getPackageName().equals(update.packageName)) {
@@ -192,16 +192,22 @@ public final class Updater {
             Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
             if (confirm != null) {
                 confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                // Android 10 and later quietly ignore a screen opened from the background (no
+                // error to catch), so the notification to tap is always there; the screen is
+                // tried as well, for when Shelter is still in front
+                PlusNotify.post(context, PlusNotify.ID_UPDATE, context.getString(R.string.update_ready_title),
+                        context.getString(R.string.update_tap_to_install), PendingIntent.getActivity(context, 1, confirm,
+                                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
                 try {
                     context.startActivity(confirm);
                 } catch (RuntimeException e) {
-                    // Started from the background: show it as a notification to tap
-                    PlusNotify.post(context, PlusNotify.ID_UPDATE, context.getString(R.string.update_ready_title),
-                            context.getString(R.string.update_tap_to_install), PendingIntent.getActivity(context, 1, confirm,
-                                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                    DebugLog.d("Update: could not open the confirmation, the notification stays: " + e);
                 }
             }
-        } else if (status != PackageInstaller.STATUS_SUCCESS) {
+        } else if (status == PackageInstaller.STATUS_SUCCESS) {
+            // Done: the "tap to install" notification has nothing left to do
+            PlusNotify.cancel(context, PlusNotify.ID_UPDATE);
+        } else {
             PlusNotify.post(context, PlusNotify.ID_UPDATE, context.getString(R.string.update_failed_title),
                     String.valueOf(intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)), null);
         }

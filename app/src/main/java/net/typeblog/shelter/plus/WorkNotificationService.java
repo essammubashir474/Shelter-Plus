@@ -2,6 +2,9 @@ package net.typeblog.shelter.plus;
 
 import android.app.Notification;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 
@@ -11,6 +14,8 @@ import net.typeblog.shelter.util.Utility;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
 // Work profile: sees the notifications of work apps. Passes them to the personal profile for the
@@ -61,10 +66,16 @@ public class WorkNotificationService extends NotificationListenerService {
             String body = text(e, Notification.EXTRA_BIG_TEXT);
             if (body.isEmpty()) body = text(e, Notification.EXTRA_TEXT);
             if (title.isEmpty() && body.isEmpty()) return;
+            // Apps post the same notification again for every small update (progress, a chat
+            // that is being typed in...). If what it says did not change, it is not news.
+            String said = title + "\n" + body;
+            if (said.equals(mLastText.get(sbn.getKey()))) return;
+            if (mLastText.size() > 500) mLastText.clear(); // removals were missed somewhere
+            mLastText.put(sbn.getKey(), said);
             String label = Plus.label(this, pkg);
 
             if (Plus.store().getBoolean(PREF_HISTORY_ON, true)) record(pkg, label, title, body, sbn.getPostTime());
-            Link.stateChanged(this);
+            stateChanged();
             if (Plus.store().getBoolean(PREF_RELAY, false)) {
                 Bundle d = new Bundle();
                 d.putString("key", sbn.getKey());
@@ -80,8 +91,39 @@ public class WorkNotificationService extends NotificationListenerService {
         }
     }
 
+    // What each notification shown right now says (by key), to tell updates from news
+    private final Map<String, String> mLastText = new HashMap<>();
+
+    // Tell the personal profile (widget, tiles) at most every few seconds; a burst of
+    // notifications ends with one last report
+    private static final long STATE_EVERY = 5000;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private long mLastState = 0;
+    private boolean mStatePending = false;
+    private final Runnable mState = () -> {
+        mStatePending = false;
+        mLastState = SystemClock.elapsedRealtime();
+        try {
+            Link.stateChanged(this);
+        } catch (RuntimeException e) {
+            DebugLog.e("Work notifications: could not report the state", e);
+        }
+    };
+
+    private void stateChanged() {
+        if (mStatePending) return;
+        long wait = mLastState + STATE_EVERY - SystemClock.elapsedRealtime();
+        if (wait <= 0) {
+            mState.run();
+        } else {
+            mStatePending = true;
+            mHandler.postDelayed(mState, wait);
+        }
+    }
+
     @Override
     public void onNotificationRemoved(StatusBarNotification sbn) {
+        mLastText.remove(sbn.getKey());
         try {
             if (!Utility.isProfileOwner(this) || !Plus.store().getBoolean(PREF_RELAY, false)) return;
             Bundle d = new Bundle();
@@ -132,6 +174,7 @@ public class WorkNotificationService extends NotificationListenerService {
     @Override
     public void onDestroy() {
         if (sSelf == this) sSelf = null;
+        mHandler.removeCallbacks(mState);
         super.onDestroy();
     }
 }

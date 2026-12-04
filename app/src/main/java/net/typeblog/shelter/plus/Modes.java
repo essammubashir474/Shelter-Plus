@@ -208,10 +208,15 @@ public final class Modes {
             android.app.PendingIntent pi = Plus.alarmIntent(context, ACTION_SCHEDULE, m.id, 0);
             Plus.cancelAlarm(context, pi);
             if (m.minute < 0 || m.days == 0) continue;
-            long at = Plus.nextTimeOfDay(m.minute);
-            // Move forward to the next chosen weekday
-            for (int i = 0; i < 7 && !dayChosen(m.days, at); i++) at += 24 * 3600 * 1000L;
-            Plus.setAlarm(context, at, pi);
+            Calendar cal = Calendar.getInstance();
+            cal.setTimeInMillis(Plus.nextTimeOfDay(m.minute));
+            // Move forward to the next chosen weekday, a calendar day at a time: a day is not
+            // always 24 hours long (summer time), and the time of day must stay put
+            for (int i = 0; i < 7 && !dayChosen(m.days, cal.getTimeInMillis()); i++) {
+                cal.add(Calendar.DAY_OF_YEAR, 1);
+                Plus.setTimeOfDay(cal, m.minute);
+            }
+            Plus.setAlarm(context, cal.getTimeInMillis(), pi);
         }
     }
 

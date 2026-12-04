@@ -1,5 +1,6 @@
 package net.typeblog.shelter.plus;
 
+import android.app.usage.UsageEvents;
 import android.app.usage.UsageStats;
 import android.app.usage.UsageStatsManager;
 import android.content.Context;
@@ -35,6 +36,7 @@ public final class Focus {
 
     static final String PREF_LIMITS = "plus_limits";                 // pkg -> minutes per day
     static final String PREF_LIMITED = "plus_limited_today";          // paused by a limit today
+    static final String PREF_LIMITED_DAY = "plus_limited_day";        // the day (Plus.today()) of that
     static final String PREF_FOCUS_UNTIL = "plus_focus_until";
     static final String PREF_FOCUS_FROZEN = "plus_focus_frozen";
     static final String PREF_FOCUS_START = "plus_focus_start";
@@ -81,24 +83,149 @@ public final class Focus {
         return PlusCommands.ok();
     }
 
-    // Foreground minutes of each app today
+    // Foreground time (ms) of each app today, counted from local midnight. It is worked out from
+    // the usage log event by event: the daily totals Android keeps are not cut at local midnight
+    // and would count part of yesterday evening. An app on screen right now counts up to now.
     static Map<String, Long> usageToday(Context context) {
-        Map<String, Long> result = new HashMap<>();
-        if (!Utility.checkUsageStatsPermission(context)) return result;
+        if (!Utility.checkUsageStatsPermission(context)) return new HashMap<>();
         try {
-            UsageStatsManager usm = context.getSystemService(UsageStatsManager.class);
-            Map<String, UsageStats> stats = usm.queryAndAggregateUsageStats(Plus.startOfToday(), System.currentTimeMillis());
-            for (Map.Entry<String, UsageStats> e : stats.entrySet()) {
-                long ms = e.getValue().getTotalTimeInForeground();
-                if (ms > 0) result.put(e.getKey(), ms);
-            }
+            return TodayUsage.read(context);
         } catch (RuntimeException e) {
             DebugLog.e("Focus: could not read today's usage", e);
+            return new HashMap<>();
         }
-        return result;
+    }
+
+    // What the usage log has said so far today. Later calls only read what came since, like the
+    // watcher does (AutomationService.track), so the check every half minute stays cheap.
+    private static final class TodayUsage {
+        // Event types added in Android 10 (UsageEvents.Event); older versions never send them
+        private static final int ACTIVITY_STOPPED = 23, ACTIVITY_DESTROYED = 24,
+                DEVICE_SHUTDOWN = 26, DEVICE_STARTUP = 27;
+        // An event can reach the log a moment after its time: the last half minute is read again
+        // at every call and only kept for good once it is older than that
+        private static final long SETTLE = 30_000L;
+        private static TodayUsage sToday = null;
+
+        final long dayStart;
+        long settledUntil, lastEvent;
+        final Map<String, Long> totals = new HashMap<>();
+        final Map<String, Set<String>> resumed = new HashMap<>(); // package -> activities on screen
+        final Map<String, Long> since = new HashMap<>();          // package -> on screen since
+        final Set<String> seen = new HashSet<>();                  // packages resumed or paused today
+
+        TodayUsage(long dayStart) {
+            this.dayStart = dayStart;
+            settledUntil = dayStart;
+            lastEvent = dayStart;
+        }
+
+        TodayUsage copy() {
+            TodayUsage c = new TodayUsage(dayStart);
+            c.settledUntil = settledUntil;
+            c.lastEvent = lastEvent;
+            c.totals.putAll(totals);
+            for (Map.Entry<String, Set<String>> e : resumed.entrySet()) c.resumed.put(e.getKey(), new HashSet<>(e.getValue()));
+            c.since.putAll(since);
+            c.seen.addAll(seen);
+            return c;
+        }
+
+        private static void add(Map<String, Long> map, String pkg, long ms) {
+            if (ms <= 0) return;
+            Long old = map.get(pkg);
+            map.put(pkg, old == null ? ms : old + ms);
+        }
+
+        static synchronized Map<String, Long> read(Context context) {
+            long start = Plus.startOfToday(), now = System.currentTimeMillis();
+            // A new day, a new time zone, or the clock went back: start over
+            if (sToday == null || sToday.dayStart != start || now < sToday.settledUntil) sToday = new TodayUsage(start);
+            TodayUsage t = sToday;
+            long settle = Math.max(t.settledUntil, now - SETTLE);
+            UsageEvents events = context.getSystemService(UsageStatsManager.class).queryEvents(t.settledUntil, now);
+            TodayUsage recent = null;
+            UsageEvents.Event event = new UsageEvents.Event();
+            while (events.hasNextEvent()) {
+                events.getNextEvent(event);
+                if (event.getTimeStamp() < settle) {
+                    t.apply(event);
+                } else {
+                    // Events come in time order: everything settled is in by now
+                    if (recent == null) recent = t.copy();
+                    recent.apply(event);
+                }
+            }
+            t.settledUntil = settle;
+            if (recent == null) recent = t;
+            Map<String, Long> result = new HashMap<>(recent.totals);
+            for (Map.Entry<String, Long> e : recent.since.entrySet()) add(result, e.getKey(), now - e.getValue());
+            return result;
+        }
+
+        private void closeAll(long at) {
+            for (Map.Entry<String, Long> e : since.entrySet()) add(totals, e.getKey(), at - e.getValue());
+            since.clear();
+            resumed.clear();
+        }
+
+        void apply(UsageEvents.Event event) {
+            int type = event.getEventType();
+            long time = event.getTimeStamp();
+            if (type == DEVICE_SHUTDOWN) {
+                closeAll(time);
+            } else if (type == DEVICE_STARTUP) {
+                // Nothing stays on screen across a restart; without a shutdown event (the phone
+                // died) the last thing seen before it is the best guess
+                closeAll(lastEvent);
+            }
+            lastEvent = time;
+            String pkg = event.getPackageName();
+            if (pkg == null) return;
+            String activity = event.getClassName() == null ? "" : event.getClassName();
+            if (type == UsageEvents.Event.ACTIVITY_RESUMED) {
+                Set<String> set = resumed.get(pkg);
+                if (set == null) {
+                    set = new HashSet<>();
+                    resumed.put(pkg, set);
+                }
+                set.add(activity);
+                if (!since.containsKey(pkg)) since.put(pkg, time);
+                seen.add(pkg);
+            } else if (type == UsageEvents.Event.ACTIVITY_PAUSED || type == ACTIVITY_STOPPED
+                    || type == ACTIVITY_DESTROYED) {
+                Set<String> set = resumed.get(pkg);
+                if (set != null) {
+                    set.remove(activity);
+                    if (set.isEmpty()) {
+                        resumed.remove(pkg);
+                        Long from = since.remove(pkg);
+                        if (from != null) add(totals, pkg, time - from);
+                    }
+                } else if (type == UsageEvents.Event.ACTIVITY_PAUSED && !seen.contains(pkg)) {
+                    // The first word of the day about this app is that it left the screen: it
+                    // was on screen since before midnight
+                    add(totals, pkg, time - dayStart);
+                }
+                if (type == UsageEvents.Event.ACTIVITY_PAUSED) seen.add(pkg);
+            }
+        }
+    }
+
+    // Apps paused by a limit belong to the day they were paused on. The midnight alarm gives them
+    // back, but alarms are lost while the work profile is paused or the phone is off: whoever
+    // looks next on a later day does the same.
+    static void releaseIfNewDay(Context context) {
+        Set<String> limited = Plus.getSet(PREF_LIMITED);
+        if (limited.isEmpty()) return;
+        if (Plus.today().equals(Plus.store().getString(PREF_LIMITED_DAY, ""))) return;
+        Plus.setPaused(context, limited, false);
+        Plus.putSet(PREF_LIMITED, new HashSet<>());
+        DebugLog.d("Focus: limits of an earlier day, " + limited.size() + " app(s) are back");
     }
 
     static void checkLimits(Context context) {
+        releaseIfNewDay(context);
         Map<String, Integer> limits = limits();
         if (limits.isEmpty()) return;
         Map<String, Long> usage = usageToday(context);
@@ -110,6 +237,7 @@ public final class Focus {
             if (used == null || used < e.getValue() * 60_000L) continue;
             if (!Plus.setPaused(context, Collections.singletonList(pkg), true).isEmpty()) {
                 limited.add(pkg);
+                Plus.store().setString(PREF_LIMITED_DAY, Plus.today());
                 Stats.count(Stats.LIMITS_REACHED, 1);
                 DebugLog.d("Focus: daily limit reached for " + pkg);
                 PlusNotify.post(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
@@ -228,14 +356,21 @@ public final class Focus {
             return result;
         }
         long end = System.currentTimeMillis();
-        long start = days <= 1 ? Plus.startOfToday() : end - days * 24L * 3600 * 1000;
-        UsageStatsManager usm = context.getSystemService(UsageStatsManager.class);
-        Map<String, UsageStats> stats = usm.queryAndAggregateUsageStats(start, end);
+        // "Today" counts from local midnight, the same way as the limits
+        Map<String, Long> today = days <= 1 ? usageToday(context) : null;
+        Map<String, UsageStats> stats = today != null ? null : context.getSystemService(UsageStatsManager.class)
+                .queryAndAggregateUsageStats(end - days * 24L * 3600 * 1000, end);
         PackageManager pm = context.getPackageManager();
         List<Object[]> rows = new ArrayList<>();
         for (ApplicationInfo info : Plus.userApps(context)) {
-            UsageStats s = stats.get(info.packageName);
-            long ms = s == null ? 0 : s.getTotalTimeInForeground();
+            long ms;
+            if (today != null) {
+                Long t = today.get(info.packageName);
+                ms = t == null ? 0 : t;
+            } else {
+                UsageStats s = stats.get(info.packageName);
+                ms = s == null ? 0 : s.getTotalTimeInForeground();
+            }
             if (ms < 60_000L) continue;
             rows.add(new Object[]{info.packageName, pm.getApplicationLabel(info).toString(), ms});
         }
