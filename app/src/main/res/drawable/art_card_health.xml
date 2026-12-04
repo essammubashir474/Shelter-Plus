@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/04-hub-cards/card_health.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:pathData="M49,7.6C64,7.6 79,15.6 86,29.6C93,43.6 91,61.6 83,74.6C75,86.6 64,91.6 48,91.6C34,91.6 20,86.6 12,74.6C4,62.6 4,44.6 10,31.6C17,16.6 31,7.6 49,7.6Z"
+        android:fillColor="#436636" />
+    <path
+        android:pathData="M49,6C64,6 79,14 86,28C93,42 91,60 83,73C75,85 64,90 48,90C34,90 20,85 12,73C4,61 4,43 10,30C17,15 31,6 49,6Z"
+        android:fillColor="#7CB342" />
+    <path
+        android:pathData="M15,31C19,22 27,15 36,12"
+        android:strokeColor="#D2E5BF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M42.4,10.8C42.4,11.573 41.773,12.2 41,12.2C40.227,12.2 39.6,11.573 39.6,10.8C39.6,10.027 40.227,9.4 41,9.4C41.773,9.4 42.4,10.027 42.4,10.8Z"
+        android:fillColor="#D2E5BF" />
+    <path
+        android:pathData="M47.8,71.3C45,69.7 24,55.1 23,44.3C21.5,33 31.4,26.9 39.7,30.1Q44.8,31.9 48,37.2Q53,28.5 60.7,29.4C69.7,29.9 75.3,37.9 71.3,47.7Q67.4,57.5 50.2,70.9Q49,72 47.8,71.3Z"
+        android:fillColor="#436636" />
+    <path
+        android:pathData="M47.8,68.8C45,67.2 24,52.6 23,41.8C21.5,30.5 31.4,24.4 39.7,27.6Q44.8,29.4 48,34.7Q53,26 60.7,26.9C69.7,27.4 75.3,35.4 71.3,45.2Q67.4,55 50.2,68.4Q49,69.5 47.8,68.8Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M35,47.5L44,55.5L60,39.3"
+        android:strokeColor="#7CB342"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M28.7,38.2Q30.2,32.2 35.8,32.6"
+        android:strokeColor="#D2E5BF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

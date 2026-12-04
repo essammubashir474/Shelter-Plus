@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/06-mascot/season_ramadan_lantern.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M204,52L204,69"
+        android:strokeColor="#4DB6AC"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M201,69Q200,64 204,63Q208,64 207,69Z"
+        android:fillColor="#004D40" />
+    <path
+        android:pathData="M187,90L192,81Q197,81 203,72Q210,80 216,82L221,90Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M188.5,89L219.5,89C220.881,89 222,90.119 222,91.5L222,91.5C222,92.881 220.881,94 219.5,94L188.5,94C187.119,94 186,92.881 186,91.5L186,91.5C186,90.119 187.119,89 188.5,89Z"
+        android:fillColor="#004D40" />
+    <path
+        android:pathData="M189,94L219,94L216,120L204,129L191,120Z"
+        android:fillColor="#F5A623" />
+    <path
+        android:pathData="M193,95L201,95L201,120L195,117Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M205,95L215,95L213,118L205,122Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M203,118Q198,115 200,110Q201,107 205,103Q205,108 208,111Q210,115 205,118Z"
+        android:fillColor="#F7FBFA" />
+    <path
+        android:pathData="M189,94L192,120L204,128L216,120L219,94M204,95L204,123"
+        android:strokeColor="#004D40"
+        android:strokeWidth="2.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M192,119L216,119C217.105,119 218,119.895 218,121L218,121C218,122.105 217.105,123 216,123L192,123C190.895,123 190,122.105 190,121L190,121C190,119.895 190.895,119 192,119Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M206.5,130C206.5,131.381 205.381,132.5 204,132.5C202.619,132.5 201.5,131.381 201.5,130C201.5,128.619 202.619,127.5 204,127.5C205.381,127.5 206.5,128.619 206.5,130Z"
+        android:fillColor="#004D40" />
+    <path
+        android:pathData="M204,132L204,137"
+        android:strokeColor="#4DB6AC"
+        android:strokeWidth="2.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

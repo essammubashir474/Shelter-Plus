@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shortcut icon for Android 7 (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="76"
+    android:viewportHeight="76">
+    <path
+        android:pathData="M74,38C74,57.882 57.882,74 38,74C18.118,74 2,57.882 2,38C2,18.118 18.118,2 38,2C57.882,2 74,18.118 74,38Z"
+        android:fillColor="#E0F2F1" />
+    <path
+        android:pathData="M38,10.4Q49.04,18.68 61,19.6L61,38C61,50.88 50.88,59.16 38,64.68C25.12,59.16 15,50.88 15,38L15,19.6Q26.96,18.68 38,10.4Z"
+        android:fillColor="#004D40" />
+    <path
+        android:pathData="M38,10.4Q47.2,17.3 56.4,18.68L56.4,35.24Q56.4,51.8 37.08,60.08Q19.6,51.8 19.6,36.16L19.6,20.52Q28.8,17.76 38,10.4Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M28.8,24.2L34.32,21.44"
+        android:strokeColor="#4DB6AC"
+        android:strokeWidth="3.036"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M32.48,35.24L32.48,30.64C32.48,23.28 43.52,23.28 43.52,30.64L43.52,35.24"
+        android:strokeColor="#F7FBFA"
+        android:strokeWidth="3.496"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M31.56,33.4L44.44,33.4C46.472,33.4 48.12,35.048 48.12,37.08L48.12,45.36C48.12,47.392 46.472,49.04 44.44,49.04L31.56,49.04C29.528,49.04 27.88,47.392 27.88,45.36L27.88,37.08C27.88,35.048 29.528,33.4 31.56,33.4Z"
+        android:fillColor="#F7FBFA" />
+    <path
+        android:pathData="M38,39.38L38,43.704"
+        android:strokeColor="#00796B"
+        android:strokeWidth="3.22"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

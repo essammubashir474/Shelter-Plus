@@ -51,6 +51,7 @@ public class QuarantinePage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
+        screen.addPreference(new ArtPreference(requireContext(), R.drawable.art_quarantine, 120));
         Bundle q = work(PlusCommands.Q_GET, null);
         if (q == null || !q.getBoolean("ok")) {
             text(screen, getString(R.string.plus_work_unreachable));

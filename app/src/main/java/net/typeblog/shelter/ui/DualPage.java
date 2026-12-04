@@ -53,6 +53,7 @@ public class DualPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
+        screen.addPreference(new ArtPreference(requireContext(), R.drawable.art_two_accounts, 120));
         text(screen, getString(R.string.dual_intro));
 
         // ---- WhatsApp ----

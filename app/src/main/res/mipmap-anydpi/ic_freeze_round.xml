@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shortcut icon for Android 7 (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="76"
+    android:viewportHeight="76">
+    <path
+        android:pathData="M74,38C74,57.882 57.882,74 38,74C18.118,74 2,57.882 2,38C2,18.118 18.118,2 38,2C57.882,2 74,18.118 74,38Z"
+        android:fillColor="#E0F2F1" />
+    <path
+        android:pathData="M15.92,22.36Q15.92,15.92 22.36,15L48.12,11.32Q55.48,10.4 57.32,17.76L62.84,48.12Q64.68,56.4 56.4,59.16L27.88,63.76Q20.52,64.68 18.68,57.32Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M22.36,17.76L50.88,17.76C55.961,17.76 60.08,21.879 60.08,26.96L60.08,51.8C60.08,56.881 55.961,61 50.88,61L22.36,61C17.279,61 13.16,56.881 13.16,51.8L13.16,26.96C13.16,21.879 17.279,17.76 22.36,17.76Z"
+        android:fillColor="#004D40" />
+    <path
+        android:pathData="M22.36,15L50.88,15C55.961,15 60.08,19.119 60.08,24.2L60.08,48.12C60.08,53.201 55.961,57.32 50.88,57.32L22.36,57.32C17.279,57.32 13.16,53.201 13.16,48.12L13.16,24.2C13.16,19.119 17.279,15 22.36,15Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M36.62,21.808L36.62,50.512M24.2,28.984L49.04,43.336M24.2,43.336L49.04,28.984M32.756,24.108L36.62,27.696L40.484,24.108M32.756,48.212L36.62,44.624L40.484,48.212M24.844,33.4L29.352,31.928L28.616,27.144M44.624,45.176L43.888,40.392L48.396,38.92M24.844,38.92L29.352,40.392L28.616,45.176M44.624,27.144L43.888,31.928L48.396,33.4"
+        android:strokeColor="#F7FBFA"
+        android:strokeWidth="3.128"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

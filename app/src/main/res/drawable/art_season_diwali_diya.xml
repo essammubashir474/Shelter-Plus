@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/06-mascot/season_diwali_diya.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M192,205C192,206.657 180.359,208 166,208C151.641,208 140,206.657 140,205C140,203.343 151.641,202 166,202C180.359,202 192,203.343 192,205Z"
+        android:fillColor="#004D40"
+        android:fillAlpha="0.14" />
+    <path
+        android:pathData="M162,190C155,182 161,170 167,164Q168,161 169,165Q168,173 173,178C177,184 174,192 168,194Z"
+        android:fillColor="#F5A623" />
+    <path
+        android:pathData="M166,191Q162,185 167,177Q168,175 169,178Q173,184 169,190Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M136,190Q149,184 165,188Q183,185 193,184Q195,184 194,187Q189,204 168,207Q148,208 136,193Q135,191 136,190Z"
+        android:fillColor="#FF7A59" />
+    <path
+        android:pathData="M136,190Q143,191 151,192Q171,195 192,186Q194,187 192,190Q174,202 150,198Q143,196 136,191Z"
+        android:fillColor="#F5A623" />
+    <path
+        android:pathData="M141,190Q153,194 165,191"
+        android:strokeColor="#FFC94D"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

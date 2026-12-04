@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/06-mascot/season_lunar_new_year_lantern.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M204,51L204,68"
+        android:strokeColor="#F5A623"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M198.2,67L209.8,67C211.015,67 212,67.985 212,69.2L212,69.8C212,71.015 211.015,72 209.8,72L198.2,72C196.985,72 196,71.015 196,69.8L196,69.2C196,67.985 196.985,67 198.2,67Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M197,72Q209,69 216,74C231,84 230,107 216,114Q204,120 192,113C179,106 180,82 193,74Z"
+        android:fillColor="#E53935" />
+    <path
+        android:pathData="M198,73Q185,91 195,112Q184,106 184,95Q184,80 198,73Z"
+        android:fillColor="#FF7A59" />
+    <path
+        android:pathData="M201,74Q194,92 200,113M208,74Q215,92 209,113"
+        android:strokeColor="#F5A623"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M197,114L211,114C212.105,114 213,114.895 213,116L213,117C213,118.105 212.105,119 211,119L197,119C195.895,119 195,118.105 195,117L195,116C195,114.895 195.895,114 197,114Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M204,119L204,126"
+        android:strokeColor="#F5A623"
+        android:strokeWidth="2.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M202,125Q204,123 206,125L208,137Q204,139 200,137Z"
+        android:fillColor="#FF7A59" />
+</vector>

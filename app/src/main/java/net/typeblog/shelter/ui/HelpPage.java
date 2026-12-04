@@ -30,6 +30,7 @@ public class HelpPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
+        screen.addPreference(new ArtPreference(requireContext(), R.drawable.art_pip_think, 96));
         text(screen, getString(R.string.help_intro));
 
         PreferenceCategory start = section(screen, R.string.help_start);

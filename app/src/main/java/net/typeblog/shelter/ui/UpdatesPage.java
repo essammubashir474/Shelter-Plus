@@ -43,6 +43,7 @@ public class UpdatesPage extends PlusPage {
         if (mChecking) {
             item(now, R.string.update_checking, 0, R.drawable.ic_p_update, null);
         } else if (mRelease != null && Updater.isNewer(requireContext(), mRelease)) {
+            now.addPreference(new ArtPreference(requireContext(), R.drawable.art_update_available, 120));
             item(now, getString(R.string.update_new, mRelease.tag),
                     getString(R.string.update_new_desc), R.drawable.ic_p_download, this::confirmInstall);
             if (mRelease.notes != null && !mRelease.notes.isEmpty()) {

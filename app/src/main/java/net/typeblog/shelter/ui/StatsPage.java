@@ -2,6 +2,7 @@ package net.typeblog.shelter.ui;
 
 import android.os.Bundle;
 
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -24,6 +25,29 @@ public class StatsPage extends PlusPage {
     @Override
     protected int pageColor() {
         return R.color.cat_stats;
+    }
+
+    // Achievement (by its title) -> its medal, earned and locked (design/assets/08-achievements)
+    private static final int[][] MEDALS = {
+            {R.string.ach_first_freeze, R.drawable.art_ach_first_freeze, R.drawable.art_ach_first_freeze_locked},
+            {R.string.ach_freezer, R.drawable.art_ach_freezer, R.drawable.art_ach_freezer_locked},
+            {R.string.ach_ice_age, R.drawable.art_ach_ice_age, R.drawable.art_ach_ice_age_locked},
+            {R.string.ach_first_focus, R.drawable.art_ach_first_focus, R.drawable.art_ach_first_focus_locked},
+            {R.string.ach_deep_work, R.drawable.art_ach_deep_work, R.drawable.art_ach_deep_work_locked},
+            {R.string.ach_shapeshifter, R.drawable.art_ach_shapeshifter, R.drawable.art_ach_shapeshifter_locked},
+            {R.string.ach_collector, R.drawable.art_ach_collector, R.drawable.art_ach_collector_locked},
+            {R.string.ach_quarantine, R.drawable.art_ach_quarantine, R.drawable.art_ach_quarantine_locked},
+            {R.string.ach_limit, R.drawable.art_ach_limit, R.drawable.art_ach_limit_locked},
+            {R.string.ach_courier, R.drawable.art_ach_courier, R.drawable.art_ach_courier_locked},
+            {R.string.ach_wall, R.drawable.art_ach_wall, R.drawable.art_ach_wall_locked},
+            {R.string.ach_shake, R.drawable.art_ach_shake, R.drawable.art_ach_shake_locked},
+    };
+
+    static int medal(int title, boolean unlocked) {
+        for (int[] m : MEDALS) {
+            if (m[0] == title) return unlocked ? m[1] : m[2];
+        }
+        return 0;
     }
 
     static String bar(long value, long max) {
@@ -68,8 +92,14 @@ public class StatsPage extends PlusPage {
             if (done) unlocked++;
             String progress = done ? getString(R.string.stats_unlocked)
                     : bar(value, a.target) + "  " + value + " / " + a.target;
-            item(ach, (done ? "★ " : "☆ ") + getString(a.title), getString(a.desc) + "\n" + progress,
-                    done ? R.drawable.ic_p_trophy : 0, null);
+            int medal = medal(a.title, done);
+            Preference row = item(ach, (done ? "★ " : "☆ ") + getString(a.title), getString(a.desc) + "\n" + progress,
+                    medal == 0 && done ? R.drawable.ic_p_trophy : 0, null);
+            if (medal != 0) {
+                // The medal keeps its own colours (grey and locked until earned)
+                row.setIcon(medal);
+                row.setIconSpaceReserved(true);
+            }
         }
         ach.setTitle(getString(R.string.stats_achievements_count, unlocked, Stats.ACHIEVEMENTS.length));
 

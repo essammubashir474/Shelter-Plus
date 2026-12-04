@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/03-system-icons/ic_shortcut_lock_foreground.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M54,24Q66,33 79,34L79,54C79,68 68,77 54,83C40,77 29,68 29,54L29,34Q42,33 54,24Z"
+        android:fillColor="#004D40" />
+    <path
+        android:pathData="M54,24Q64,31.5 74,33L74,51Q74,69 53,78Q34,69 34,52L34,35Q44,32 54,24Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M44,39L50,36"
+        android:strokeColor="#4DB6AC"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M48,51L48,46C48,38 60,38 60,46L60,51"
+        android:strokeColor="#F7FBFA"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M47,49L61,49C63.209,49 65,50.791 65,53L65,62C65,64.209 63.209,66 61,66L47,66C44.791,66 43,64.209 43,62L43,53C43,50.791 44.791,49 47,49Z"
+        android:fillColor="#F7FBFA" />
+    <path
+        android:pathData="M54,55.5L54,60.2"
+        android:strokeColor="#00796B"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

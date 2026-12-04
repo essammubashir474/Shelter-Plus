@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/06-mascot/season_eid_crescent_stars.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M170,24Q174,22 173,26C168,37 173,49 184,53Q189,56 196,55Q200,55 197,58C185,67 170,61 164,49Q158,35 170,24Z"
+        android:fillColor="#F5A623" />
+    <path
+        android:pathData="M170,24Q174,22 173,26C168,37 173,49 184,53Q190,56 196,55Q198,55 196,57C185,61 173,55 167,45Q163,35 170,24Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M201,23.51Q202.18,28.23 206.9,29.41Q208.67,30 206.9,30.59Q202.18,31.77 201.59,35.9Q201,37.67 200.41,35.9Q199.23,31.18 195.1,30.59Q193.33,30 195.1,29.41Q199.82,28.23 200.41,24.1Q201,22.33 201,23.51Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M214,40.04Q214.72,42.92 217.6,43.64Q218.68,44 217.6,44.36Q214.72,45.08 214.36,47.6Q214,48.68 213.64,47.6Q212.92,44.72 210.4,44.36Q209.32,44 210.4,43.64Q213.28,42.92 213.64,40.4Q214,39.32 214,40.04Z"
+        android:fillColor="#4DB6AC" />
+</vector>

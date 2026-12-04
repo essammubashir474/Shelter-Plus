@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/06-mascot/season_christmas_hat.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M97,97Q96,84 104,72Q107,67 115,62Q119,50 128,46Q135,42 145,46Q158,50 162,62L168,74Q164,78 157,77Q155,70 149,68Q151,78 155,85L155,91Z"
+        android:fillColor="#FF7A59" />
+    <path
+        android:pathData="M106,76Q111,65 118,63Q128,52 139,53Q143,54 144,58Q135,55 127,65L118,78Z"
+        android:fillColor="#F5A623" />
+    <path
+        android:pathData="M96,90Q119,76 150,80Q157,80 158,85L159,90Q158,95 151,94Q123,91 101,103Q95,105 93,100Q90,94 96,90Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M96,88Q118,75 150,78Q156,78 157,83L158,88Q157,92 150,91Q125,88 100,100Q95,103 93,98Q91,92 96,88Z"
+        android:fillColor="#E0F2F1" />
+    <path
+        android:pathData="M173.4,75C173.4,79.087 170.087,82.4 166,82.4C161.913,82.4 158.6,79.087 158.6,75C158.6,70.913 161.913,67.6 166,67.6C170.087,67.6 173.4,70.913 173.4,75Z"
+        android:fillColor="#E0F2F1" />
+    <path
+        android:pathData="M167.5,73C167.5,74.933 165.933,76.5 164,76.5C162.067,76.5 160.5,74.933 160.5,73C160.5,71.067 162.067,69.5 164,69.5C165.933,69.5 167.5,71.067 167.5,73Z"
+        android:fillColor="#F7FBFA" />
+</vector>

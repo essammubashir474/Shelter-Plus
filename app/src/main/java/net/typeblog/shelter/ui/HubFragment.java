@@ -85,6 +85,31 @@ public class HubFragment extends Fragment {
         mRows.add(new Card(R.drawable.ic_p_settings, R.color.cat_help, R.string.hub_settings, R.string.hub_settings_desc, P + "SettingsFragment"));
     }
 
+    // The colourful illustration of a card (design/assets/04-hub-cards), by the page it opens;
+    // 0 keeps the symbol in a coloured circle
+    static int art(String page) {
+        if (page == null || !page.startsWith(P)) return 0;
+        switch (page.substring(P.length())) {
+            case "ModesPage": return R.drawable.art_card_modes;
+            case "FocusPage": return R.drawable.art_card_focus;
+            case "DualPage": return R.drawable.art_card_dual;
+            case "NotificationsPage": return R.drawable.art_card_notifications;
+            case "QuarantinePage": return R.drawable.art_card_quarantine;
+            case "WorkHubPage": return R.drawable.art_card_work_settings;
+            case "WorkSettingsFragments$NetworkFragment": return R.drawable.art_card_network;
+            case "AppsPage": return R.drawable.art_card_apps;
+            case "FilesPage": return R.drawable.art_card_files;
+            case "AutomationFragment": return R.drawable.art_card_automation;
+            case "StatsPage": return R.drawable.art_card_stats;
+            case "LookPage": return R.drawable.art_card_look;
+            case "HealthPage": return R.drawable.art_card_health;
+            case "HelpPage": return R.drawable.art_card_help;
+            case "UpdatesPage": return R.drawable.art_card_update;
+            case "SettingsFragment": return R.drawable.art_card_settings;
+            default: return 0;
+        }
+    }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -264,6 +289,12 @@ public class HubFragment extends Fragment {
                 ImageView icon = view.findViewById(R.id.hub_card_icon);
                 icon.setImageResource(card.icon);
                 icon.setImageTintList(ColorStateList.valueOf(0xFFFFFFFF));
+                // The card's illustration replaces the tinted symbol in a circle, where there is one
+                int art = art(card.page);
+                ImageView artView = view.findViewById(R.id.hub_card_art);
+                artView.setVisibility(art != 0 ? View.VISIBLE : View.GONE);
+                iconBg.setVisibility(art != 0 ? View.GONE : View.VISIBLE);
+                if (art != 0) artView.setImageResource(art);
                 ((TextView) view.findViewById(R.id.hub_card_title)).setText(card.title);
                 ((TextView) view.findViewById(R.id.hub_card_desc)).setText(card.desc);
                 view.setContentDescription(context.getString(card.title) + ". " + context.getString(card.desc));

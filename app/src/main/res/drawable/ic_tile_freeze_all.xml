@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/03-system-icons/ic_tile_freeze_all.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M9.1,3L9.1,18.6M3,6.8L14.8,13.6M3,14.5L15.2,7.4M6.8,4.3L9.1,6.2L11.4,4.3M3.2,9.6L5.5,8.3L5.1,5.6M3.4,11.8L5.6,13.1L5.3,15.7M6.8,17L9.1,15.1L11,16.7"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M16.9,11.8Q19.2,13.2 21.6,13.5L21.6,16.8C21.6,18.9 19.8,20.8 16.9,22C14,20.8 12.2,18.9 12.2,16.8L12.2,13.5Q14.6,13.2 16.9,11.8Z"
+        android:fillColor="#FFFFFF" />
+</vector>

@@ -15,7 +15,7 @@
     <shortcut
         android:shortcutId="unfreeze_all"
         android:enabled="true"
-        android:icon="@mipmap/ic_freeze"
+        android:icon="@mipmap/ic_shortcut_unfreeze"
         android:shortcutShortLabel="@string/unfreeze_all"
         android:shortcutLongLabel="@string/unfreeze_all">
         <intent
@@ -26,7 +26,7 @@
     <shortcut
         android:shortcutId="freeze_and_lock"
         android:enabled="true"
-        android:icon="@mipmap/ic_freeze"
+        android:icon="@mipmap/ic_shortcut_lock"
         android:shortcutShortLabel="@string/shortcut_freeze_and_lock_short"
         android:shortcutLongLabel="@string/shortcut_freeze_and_lock">
         <intent

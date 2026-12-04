@@ -129,7 +129,7 @@
 
         <service android:name=".services.Tiles$Mode"
             android:label="@string/tile_mode"
-            android:icon="@drawable/ic_p_modes"
+            android:icon="@drawable/ic_tile_mode"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
@@ -247,7 +247,7 @@
         <!-- Quick Settings tiles -->
         <service android:name=".services.Tiles$FreezeAll"
             android:label="@string/freeze_all"
-            android:icon="@drawable/ic_freeze_tinted"
+            android:icon="@drawable/ic_tile_freeze_all"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
@@ -256,7 +256,7 @@
         </service>
         <service android:name=".services.Tiles$UnfreezeAll"
             android:label="@string/unfreeze_all"
-            android:icon="@drawable/ic_lock_open_white_24dp"
+            android:icon="@drawable/ic_tile_unfreeze_all"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
@@ -265,7 +265,7 @@
         </service>
         <service android:name=".services.Tiles$FreezeAndLock"
             android:label="@string/shortcut_freeze_and_lock"
-            android:icon="@drawable/ic_freeze_tinted"
+            android:icon="@drawable/ic_tile_lock"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
@@ -274,7 +274,7 @@
         </service>
         <service android:name=".services.Tiles$Panic"
             android:label="@string/tile_panic"
-            android:icon="@drawable/ic_work"
+            android:icon="@drawable/ic_tile_panic"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
@@ -283,7 +283,7 @@
         </service>
         <service android:name=".services.Tiles$ScreenshotSync"
             android:label="@string/tile_screenshot_sync"
-            android:icon="@drawable/ic_work"
+            android:icon="@drawable/ic_tile_screenshot_sync"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE"

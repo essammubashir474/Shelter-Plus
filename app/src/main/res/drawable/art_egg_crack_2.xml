@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/06-mascot/egg_crack_2.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M171,209C171,211.209 151.748,213 128,213C104.252,213 85,211.209 85,209C85,206.791 104.252,205 128,205C151.748,205 171,206.791 171,209Z"
+        android:fillColor="#004D40"
+        android:fillAlpha="0.13" />
+    <path
+        android:pathData="M128,54C97,54 68,92 65,128C62,161 86,188 123,204Q128,207 133,204C170,188 192,159 190,124C187,91 161,54 128,54Z"
+        android:fillColor="#004D40" />
+    <path
+        android:pathData="M128,54C97,54 68,92 65,128Q63,152 78,169Q94,186 120,195Q127,198 133,195C158,184 177,164 183,142C192,106 162,54 128,54Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M70,146Q66,135 70,118Q75,92 91,79Q98,73 97,79Q86,94 84,109Q81,134 70,146Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M97,77Q102,72 109,70"
+        android:strokeColor="#E0F2F1"
+        android:strokeWidth="3.1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M114.5,68C114.5,68.828 113.828,69.5 113,69.5C112.172,69.5 111.5,68.828 111.5,68C111.5,67.172 112.172,66.5 113,66.5C113.828,66.5 114.5,67.172 114.5,68Z"
+        android:fillColor="#E0F2F1" />
+    <path
+        android:pathData="M160,75Q160,72 163,72L166,72Q169,72 169,75L169,81L175,81Q178,81 178,84L178,87Q178,90 175,90L169,90L169,96Q169,99 166,99L163,99Q160,99 160,96L160,90L154,90Q151,90 151,87L151,84Q151,81 154,81L160,81Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M66,131L79,136L90,126L105,140L119,130L129,137L143,128L157,137L170,125L180,131L189,124L181,137L171,132L157,146L143,138L129,147L118,138L105,150L90,135L79,142Z"
+        android:fillColor="#004D40" />
+    <path
+        android:pathData="M83,136L90,130L105,144L119,134L129,141L143,132L157,141L170,128L157,145L143,136L129,145L119,137L105,148L90,133Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M106,147L102,154L104,159M142,131L141,124L147,120"
+        android:strokeColor="#004D40"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

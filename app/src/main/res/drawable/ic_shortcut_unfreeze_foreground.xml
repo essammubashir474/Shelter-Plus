@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/03-system-icons/ic_shortcut_unfreeze_foreground.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M54,26L54,32M54,76L54,82M26,54L32,54M76,54L82,54M34.2,34.2L38.5,38.5M69.5,69.5L73.8,73.8M34.2,73.8L38.5,69.5M69.5,38.5L73.8,34.2"
+        android:strokeColor="#004D40"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M72.2,55C72.2,65.052 64.052,73.2 54,73.2C43.948,73.2 35.8,65.052 35.8,55C35.8,44.948 43.948,36.8 54,36.8C64.052,36.8 72.2,44.948 72.2,55Z"
+        android:fillColor="#F5A623" />
+    <path
+        android:pathData="M70.2,52.8C70.2,62.299 62.499,70 53,70C43.501,70 35.8,62.299 35.8,52.8C35.8,43.301 43.501,35.6 53,35.6C62.499,35.6 70.2,43.301 70.2,52.8Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M42.6,50.3Q44.2,44.5 49.6,42.9"
+        android:strokeColor="#F7FBFA"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
