@@ -3,12 +3,15 @@ package net.typeblog.shelter.ui;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.provider.Settings;
 
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.FeatGuide;
+import net.typeblog.shelter.plus.Features;
 
 import java.util.Locale;
 
@@ -55,5 +58,81 @@ public class BatteryGuidePage extends PlusPage {
                     Uri.parse("package:" + requireContext().getPackageName())));
         });
         item(open, R.string.battery_open_work_apps, R.string.battery_open_work_apps_desc, R.drawable.ic_p_work, null);
+        // The same list of apps, as the work profile itself has it
+        item(open, R.string.guide_kt_work_battery, R.string.guide_kt_work_battery_desc, R.drawable.ic_p_battery,
+                () -> GuideUi.openWorkScreen(this, "battery", null));
+
+        buildTest(section(screen, R.string.guide_kt_section));
+    }
+
+    // ---- "Is my phone killing work apps?" (idea 98) ----
+
+    private void buildTest(PreferenceCategory cat) {
+        Bundle mine = Features.handleMain(requireContext(), FeatGuide.MAIN_KT_RESULT, new Bundle());
+        Bundle work = workQuiet(FeatGuide.KT_RESULT, null);
+        boolean started = mine != null && mine.getBoolean("started");
+        boolean running = started && mine.getBoolean("running");
+        text(cat, getString(R.string.guide_kt_intro));
+        if (running) {
+            long[] planned = mine.getLongArray("planned");
+            long until = planned == null || planned.length == 0 ? 0 : planned[planned.length - 1];
+            item(cat, getString(R.string.guide_kt_running, GuideUi.clock(requireContext(), until)),
+                    getString(R.string.guide_kt_running_desc), R.drawable.ic_p_schedule, null);
+            item(cat, R.string.guide_kt_stop, 0, R.drawable.ic_p_pause, () -> {
+                Features.handleMain(requireContext(), FeatGuide.MAIN_KT_STOP, new Bundle());
+                workQuiet(FeatGuide.KT_STOP, null);
+                refresh();
+            });
+        } else {
+            item(cat, R.string.guide_kt_start, R.string.guide_kt_start_desc, R.drawable.ic_p_play, () ->
+                    confirm(getString(R.string.guide_kt_start), getString(R.string.guide_kt_start_confirm),
+                            getString(R.string.guide_kt_start_yes), () -> ensureNotifications(this::startTest)));
+        }
+        if (!started) return;
+        Bundle personalResult = mine;
+        boolean haveWork = work != null && work.getBoolean("ok") && work.getBoolean("started");
+        result(cat, getString(R.string.guide_kt_personal), personalResult, R.drawable.ic_p_home);
+        if (haveWork) {
+            result(cat, getString(R.string.guide_kt_work), work, R.drawable.ic_p_work);
+        } else {
+            item(cat, getString(R.string.guide_kt_work), getString(R.string.guide_kt_work_none), R.drawable.ic_p_work, null);
+        }
+        // Work apps worse off than personal ones: the work profile needs its own battery settings
+        if (haveWork && work.getInt("due") > 0 && personalResult.getInt("due") > 0
+                && work.getInt("missed") + work.getInt("late") > personalResult.getInt("missed") + personalResult.getInt("late")) {
+            text(cat, getString(R.string.guide_kt_work_worse));
+        }
+        if (haveWork && work.getInt("missed") + work.getInt("late") + personalResult.getInt("missed") + personalResult.getInt("late") > 0) {
+            text(cat, getString(R.string.guide_kt_fix, Build.MANUFACTURER) + "\n" + getString(brandText()));
+        }
+    }
+
+    private void startTest() {
+        Bundle a = args("hours", 8, "interval", 30);
+        Bundle mine = Features.handleMain(requireContext(), FeatGuide.MAIN_KT_START, a);
+        Bundle work = work(FeatGuide.KT_START, a);
+        if (mine != null && mine.getBoolean("ok") && work != null && work.getBoolean("ok")) {
+            toast(getString(R.string.guide_kt_started, GuideUi.clock(requireContext(), mine.getLong("until"))));
+        }
+        refresh();
+    }
+
+    private void result(PreferenceCategory cat, String side, Bundle r, int icon) {
+        int due = r.getInt("due"), ran = r.getInt("ranCount"), late = r.getInt("late"), missed = r.getInt("missed");
+        int off = r.getInt("phoneOff"), maxLate = r.getInt("maxLateMinutes");
+        String verdict;
+        if (due == 0) {
+            verdict = getString(R.string.guide_kt_none_due);
+        } else if (missed > 0) {
+            verdict = "⚠  " + getString(R.string.guide_kt_missed, missed, due);
+        } else if (late > 0) {
+            verdict = "⚠  " + getString(R.string.guide_kt_late, late, due, maxLate);
+        } else {
+            verdict = "✔  " + getString(R.string.guide_kt_fine, ran, maxLate);
+        }
+        StringBuilder detail = new StringBuilder(getString(R.string.guide_kt_detail, ran, due, r.getInt("averageLateMinutes")));
+        if (off > 0) detail.append('\n').append(getString(R.string.guide_kt_off, off));
+        if (!r.getBoolean("exact", true)) detail.append('\n').append(getString(R.string.guide_kt_inexact));
+        item(cat, side + ": " + verdict, detail.toString(), icon, null);
     }
 }
