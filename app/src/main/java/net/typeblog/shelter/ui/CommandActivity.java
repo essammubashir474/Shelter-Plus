@@ -52,9 +52,14 @@ public class CommandActivity extends Activity {
     // Commands that only the owner may send while a kids mode is on: they switch modes, or could
     // end the kids mode later (a changed or deleted mode, the calendar mode, a rule, an import).
     // The work side refuses them (kidsLocked) unless the owner unlocked the phone first.
+    // The feature groups add their own (FeatureGroup.kidsOwnerCommands).
     private static final Set<String> KIDS_OWNER = new HashSet<>(Arrays.asList(
             PlusCommands.MODE_APPLY, PlusCommands.MODE_PUT, PlusCommands.MODE_DELETE,
             PlusCommands.F_CALENDAR, PlusCommands.R_PUT, PlusCommands.IMPORT));
+
+    private static boolean ownerOnlyInKids(String command) {
+        return KIDS_OWNER.contains(command) || net.typeblog.shelter.plus.Features.isKidsOwnerCommand(command);
+    }
     // The owner was already asked for this request
     private boolean mOwnerAsked = false;
 
@@ -210,7 +215,7 @@ public class CommandActivity extends Activity {
         if (PlusCommands.MODE_APPLY.equals(mCommand)) mArgs.putBoolean("automation", true);
 
         // Leaving a kids mode, or changing what could end it, needs the owner, every time
-        if (KIDS_OWNER.contains(mCommand) && PlusConditionsMain.kidsMode() && AppLock.isAvailable(this)) {
+        if (ownerOnlyInKids(mCommand) && PlusConditionsMain.kidsMode() && AppLock.isAvailable(this)) {
             askOwner(null);
             return;
         }
@@ -289,7 +294,7 @@ public class CommandActivity extends Activity {
         Bundle result = data != null ? data.getBundleExtra("result") : null;
         // The work side knows best whether a kids mode is on (this side's copy can be old):
         // if it refused for that reason, ask the owner and send the command once more
-        if (result != null && result.getBoolean("kidsLocked", false) && KIDS_OWNER.contains(mCommand)
+        if (result != null && result.getBoolean("kidsLocked", false) && ownerOnlyInKids(mCommand)
                 && !mOwnerAsked && !isFinishing() && AppLock.isAvailable(this)) {
             askOwner(result);
             return;

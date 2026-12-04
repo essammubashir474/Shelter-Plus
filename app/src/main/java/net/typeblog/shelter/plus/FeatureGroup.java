@@ -85,6 +85,20 @@ public abstract class FeatureGroup {
         return wakingCommands().contains(method);
     }
 
+    // Commands of this group that only the owner may send while a kids mode is on. Your
+    // handleWork must refuse them itself with PlusCommands.kidsLocked(context, args, message),
+    // which lets them through when "owner" is set. Listing them here makes CommandActivity ask
+    // for the phone's lock ("Kids mode is on: unlock to make this change") when an automation
+    // app sends one in a kids mode, and send it again on the owner's behalf, as for
+    // plus.modePut. Without it the automation app only gets the refusal (kidsLocked=true).
+    // Shelter's own pages use PlusPage.asOwner for the same. Only the name counts, and while the
+    // personal side knows a kids mode is on it asks before sending: so only list commands that
+    // are refused in a kids mode whatever their arguments (not ones whose reads stay open).
+    // Personal side, main thread: return a constant set.
+    public Set<String> kidsOwnerCommands() {
+        return Collections.emptySet();
+    }
+
     // Argument names that must stay text when an automation app sends them (Api.argsFrom would
     // otherwise turn "0123" into the number 123 and "true" into a Boolean). Merged with the core
     // list (Api.TEXT_ARGS). The names count for every command of every group, so only add names

@@ -155,6 +155,16 @@ public final class FeatAuto extends FeatureGroup {
         return minute >= 0 && minute < 24 * 60 && days != 0;
     }
 
+    // While a kids mode is on, only the owner may send these (handleWork refuses them with
+    // kidsLocked): an automation app then gets the unlock prompt and an owner resend
+    @Override
+    public Set<String> kidsOwnerCommands() {
+        return KIDS_OWNER;
+    }
+
+    private static final Set<String> KIDS_OWNER = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            MODE_FILTER, SETUP_IMPORT)));
+
     // main.shortcut: "012345" is a colour, not the number 12345
     @Override
     public Set<String> textArgs() {

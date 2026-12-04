@@ -82,6 +82,21 @@ public final class Features {
         return false;
     }
 
+    // Personal side: may only the owner send this command while a kids mode is on (a group's
+    // kidsOwnerCommands)? A group that fails to answer counts as "yes": the owner is then asked.
+    public static boolean isKidsOwnerCommand(String method) {
+        if (method == null) return false;
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.kidsOwnerCommands().contains(method)) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " kids owner commands failed", e);
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Argument names every group wants kept as text
     static Set<String> textArgs() {
         Set<String> all = new HashSet<>();
