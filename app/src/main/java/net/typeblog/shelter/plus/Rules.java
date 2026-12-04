@@ -142,14 +142,14 @@ public final class Rules {
         return false;
     }
 
-    // Does a switched-on rule wait for work apps to open or close, or look at them?
+    // Does a switched-on rule wait for work apps to open or close, or look at them? (An "only
+    // if this app is on screen" condition counts with any trigger: the watcher then keeps the
+    // list of what is on screen fresh.)
     public static boolean usesApps() {
         for (Rule r : all()) {
             if (!r.enabled) continue;
             if ("app_open".equals(r.trigger) || "app_close".equals(r.trigger)) return true;
-            if ("conditions".equals(r.trigger)) {
-                for (String c : r.conditions) if (strip(c).startsWith("app:")) return true;
-            }
+            for (String c : r.conditions) if (strip(c).startsWith("app:")) return true;
         }
         return false;
     }
@@ -230,6 +230,7 @@ public final class Rules {
         }
         if (!replaced) rules.add(r);
         save(rules);
+        if (!usesApps()) forgetScreen();
         // Hearing about Bluetooth devices needs this permission; as the owner of its profile
         // Shelter may give it to itself
         if (r.trigger.startsWith("bt_") && Build.VERSION.SDK_INT >= 31) {
@@ -242,10 +243,12 @@ public final class Rules {
         }
         // A "conditions" rule fires when its conditions become true, not because they already are
         if ("conditions".equals(r.trigger)) {
-            Set<String> state = Plus.getSet(PREF_STATE);
-            if (r.enabled && conditionsMet(context, r)) state.add(r.id);
-            else state.remove(r.id);
-            Plus.putSet(PREF_STATE, state);
+            synchronized (LOCK) {
+                Set<String> state = Plus.getSet(PREF_STATE);
+                if (r.enabled && conditionsMet(context, r)) state.add(r.id);
+                else state.remove(r.id);
+                Plus.putSet(PREF_STATE, state);
+            }
         }
         // Network rules compare with what the network looked like before: start from now
         if (PHONE_TRIGGERS.contains(r.trigger)) rememberPhone(context);
@@ -262,8 +265,11 @@ public final class Rules {
         List<Rule> kept = new ArrayList<>();
         for (Rule r : all()) if (!r.id.equals(id)) kept.add(r);
         save(kept);
-        Set<String> state = Plus.getSet(PREF_STATE);
-        if (state.remove(id)) Plus.putSet(PREF_STATE, state);
+        synchronized (LOCK) {
+            Set<String> state = Plus.getSet(PREF_STATE);
+            if (state.remove(id)) Plus.putSet(PREF_STATE, state);
+        }
+        if (!usesApps()) forgetScreen();
         schedule(context);
         Watch.sync(context);
         return PlusCommands.ok();
@@ -339,7 +345,13 @@ public final class Rules {
 
     // ---- work apps on screen (from the watcher) ----
 
-    private static Set<String> sOnScreen = null;
+    // What the watcher last saw on screen; only kept up to date while usesApps() is true, so it
+    // is forgotten (null: look it up when needed) as soon as no rule looks at the screen
+    private static volatile Set<String> sOnScreen = null;
+
+    public static void forgetScreen() {
+        sOnScreen = null;
+    }
 
     public static void onScreen(Context context, Set<String> onScreen) {
         Set<String> now = new HashSet<>(onScreen);
@@ -546,7 +558,8 @@ public final class Rules {
         if (c.startsWith("mode:")) return c.substring(5).equals(Modes.current());
         if (c.startsWith("app:")) {
             String pkg = c.substring(4);
-            if (sOnScreen != null) return sOnScreen.contains(pkg);
+            Set<String> seen = sOnScreen;
+            if (seen != null) return seen.contains(pkg);
             return AutomationService.isOnScreen(context, pkg);
         }
         return false;
@@ -569,28 +582,33 @@ public final class Rules {
         return false;
     }
 
-    // "conditions" rules: fire the ones whose conditions have all just become true
+    // "conditions" rules: fire the ones whose conditions have all just become true.
+    // LOCK keeps two threads (the main thread and a rule being saved from Shelter's screen)
+    // from both reading the old state and running the same rule twice.
+    private static final Object LOCK = new Object();
     private static boolean sChecking = false;
 
     public static void checkStates(Context context) {
-        // A rule's action may change what other rules look at: those wait for the next look
-        if (sChecking) return;
-        sChecking = true;
-        try {
-            Set<String> before = Plus.getSet(PREF_STATE);
-            Set<String> now = new HashSet<>();
-            List<Rule> toRun = new ArrayList<>();
-            for (Rule r : all()) {
-                if (!r.enabled || !"conditions".equals(r.trigger)) continue;
-                if (conditionsMet(context, r)) {
-                    now.add(r.id);
-                    if (!before.contains(r.id)) toRun.add(r);
+        synchronized (LOCK) {
+            // A rule's action may change what other rules look at: those wait for the next look
+            if (sChecking) return;
+            sChecking = true;
+            try {
+                Set<String> before = Plus.getSet(PREF_STATE);
+                Set<String> now = new HashSet<>();
+                List<Rule> toRun = new ArrayList<>();
+                for (Rule r : all()) {
+                    if (!r.enabled || !"conditions".equals(r.trigger)) continue;
+                    if (conditionsMet(context, r)) {
+                        now.add(r.id);
+                        if (!before.contains(r.id)) toRun.add(r);
+                    }
                 }
+                if (!now.equals(before)) Plus.putSet(PREF_STATE, now);
+                for (Rule r : toRun) run(context, r);
+            } finally {
+                sChecking = false;
             }
-            if (!now.equals(before)) Plus.putSet(PREF_STATE, now);
-            for (Rule r : toRun) run(context, r);
-        } finally {
-            sChecking = false;
         }
     }
 

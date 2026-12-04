@@ -82,7 +82,10 @@ public final class FeatAuto extends FeatureGroup {
 
     @Override
     public Set<String> wakingCommands() {
-        return Collections.emptySet();
+        // A rule can unfreeze apps (unfreeze:<apps>, unfreeze_all, mode:<id>) at a moment its
+        // maker chooses, so making or changing one from another app is behind the app lock,
+        // like unfreezing directly. (The hook only sees the command's name, not its action.)
+        return Collections.singleton(PlusCommands.R_PUT);
     }
 
     // ---- the work profile's watcher ----
@@ -95,6 +98,8 @@ public final class FeatAuto extends FeatureGroup {
     @Override
     public void onScreenChanged(Context context, Set<String> onScreen) {
         if (Rules.usesApps()) Rules.onScreen(context, onScreen);
+        // No rule looks at the screen: what was last seen would only get old
+        else Rules.forgetScreen();
     }
 
     @Override
@@ -125,8 +130,38 @@ public final class FeatAuto extends FeatureGroup {
     // A JSON argument: given as text, or as an object inside "args" (which arrives as a Bundle)
     private static String json(Bundle args, String key) {
         Object v = args.get(key);
-        if (v instanceof Bundle) return Api.toJson((Bundle) v).toString();
+        if (v instanceof Bundle) return bundleToJson((Bundle) v).toString();
         return v == null ? null : String.valueOf(v);
+    }
+
+    // Like Api.toJson, but the automation API turns a JSON list inside "args" into a list of
+    // text, so a list of objects (a "bundle_array" setting such as accounts) arrives as the
+    // objects' text: those are made objects again instead of being lost
+    private static JSONObject bundleToJson(Bundle b) {
+        JSONObject o = new JSONObject();
+        for (String key : b.keySet()) {
+            Object v = b.get(key);
+            try {
+                if (v instanceof Bundle) {
+                    o.put(key, bundleToJson((Bundle) v));
+                } else if (v instanceof String[]) {
+                    org.json.JSONArray a = new org.json.JSONArray();
+                    for (String s : (String[]) v) {
+                        JSONObject item = AutoConfigs.objectOrNull(s);
+                        if (item != null) a.put(item);
+                        else a.put(s);
+                    }
+                    o.put(key, a);
+                } else if (v instanceof Boolean || v instanceof Number || v instanceof String) {
+                    o.put(key, v);
+                } else if (v != null) {
+                    o.put(key, String.valueOf(v));
+                }
+            } catch (JSONException e) {
+                // Skip what cannot be written
+            }
+        }
+        return o;
     }
 
     private static Bundle missing(String key) {
@@ -166,6 +201,16 @@ public final class FeatAuto extends FeatureGroup {
             case CFG_GET: {
                 String pkg = text(args, "package");
                 if (pkg == null) return missing("package");
+                // With "mode": the settings that mode gives the app while it is on
+                String modeArg = text(args, "mode");
+                if (modeArg != null) {
+                    Modes.Mode m = Modes.find(modeArg);
+                    if (m == null) {
+                        for (Modes.Mode x : Modes.all()) if (x.name.equalsIgnoreCase(modeArg)) m = x;
+                    }
+                    if (m == null) return PlusCommands.error("Unknown mode");
+                    return AutoConfigs.getModeFilter(m, pkg);
+                }
                 return AutoConfigs.get(context, pkg);
             }
             case CFG_SET: {
@@ -200,12 +245,20 @@ public final class FeatAuto extends FeatureGroup {
                 String id = text(args, "id");
                 if (id == null) id = text(args, "name");
                 if (id == null) return missing("id");
-                return AutoShare.export(context, kind, id);
+                // A mode's app settings can hold accounts or server addresses: they only go in the
+                // code when the user said so on Shelter's own screen ("fromUi" never comes from
+                // automation apps: Api.argsFrom removes it)
+                boolean withFilters = args.getBoolean("fromUi", false) && args.getBoolean("withFilters", false);
+                return AutoShare.export(context, kind, id, withFilters);
             }
             case SETUP_IMPORT: {
                 String code = text(args, "code");
                 if (code == null) return missing("code");
-                return AutoShare.importWork(context, code);
+                // What a mode's code may bring besides its apps is only added when asked for;
+                // the phone settings are harmless and come along unless refused
+                return AutoShare.importWork(context, code, args.getBoolean("withSchedule", false),
+                        args.getBoolean("withKids", false), args.getBoolean("withPhone", true),
+                        args.getBoolean("withFilters", false));
             }
             default:
                 return null;

@@ -73,6 +73,9 @@ public final class Modes {
             return m;
         }
 
+        // For plus.modes and Shelter's pages. The app settings a mode changes can hold private
+        // things (accounts, server addresses), so only the apps they are for are listed here;
+        // the settings themselves need plus.appConfigGet (behind "delete or expose data").
         Bundle toBundle() {
             Bundle b = new Bundle();
             b.putString("id", id);
@@ -84,8 +87,21 @@ public final class Modes {
             b.putInt("minute", minute);
             b.putInt("days", days);
             b.putString("phone", phone);
-            b.putString("filters", filters);
+            b.putStringArray("filterPackages", filterPackages());
             return b;
+        }
+
+        String[] filterPackages() {
+            List<String> out = new ArrayList<>();
+            if (filters.isEmpty()) return new String[0];
+            try {
+                JSONObject o = new JSONObject(filters);
+                java.util.Iterator<String> keys = o.keys();
+                while (keys.hasNext()) out.add(keys.next());
+            } catch (JSONException e) {
+                // Broken: none
+            }
+            return out.toArray(new String[0]);
         }
 
         static Mode fromBundle(Bundle b) {
@@ -150,17 +166,29 @@ public final class Modes {
         return result;
     }
 
+    // plus.modePut, from Shelter's pages and from automation apps. It never changes the app
+    // settings a mode sets ("filters"): those can switch protections off or point an app at
+    // another server, so they are only changed with plus.modeFilter, which needs "delete or
+    // expose data".
     static Bundle put(Context context, Bundle args) {
+        return put(context, args, false);
+    }
+
+    // withFilters: take the mode's "filters" from the arguments (mode filters, imports)
+    static Bundle put(Context context, Bundle args, boolean withFilters) {
         Bundle in = args.getBundle("mode");
         Mode mode = Mode.fromBundle(in);
+        if (!withFilters) mode.filters = "";
         if (mode.id == null || mode.id.isEmpty()) mode.id = Long.toString(System.currentTimeMillis(), 36);
         List<Mode> modes = all();
         boolean replaced = false;
+        String oldFilters = "";
         for (int i = 0; i < modes.size(); i++) {
             if (modes.get(i).id.equals(mode.id)) {
+                oldFilters = modes.get(i).filters;
                 // A mode sent without its phone settings or app settings keeps the ones it had
                 if (in == null || !in.containsKey("phone")) mode.phone = modes.get(i).phone;
-                if (in == null || !in.containsKey("filters")) mode.filters = modes.get(i).filters;
+                if (!withFilters || in == null || !in.containsKey("filters")) mode.filters = oldFilters;
                 modes.set(i, mode);
                 replaced = true;
             }
@@ -168,7 +196,9 @@ public final class Modes {
         if (!replaced) modes.add(mode);
         save(modes);
         // The mode that is on now: its changed app settings take effect right away
-        if (mode.id.equals(current())) AutoConfigs.applyModeFilters(context, mode);
+        if (mode.id.equals(current()) && !mode.filters.equals(oldFilters)) {
+            AutoConfigs.applyModeFilters(context, mode);
+        }
         schedule(context);
         Bundle result = PlusCommands.ok();
         result.putString("id", mode.id);

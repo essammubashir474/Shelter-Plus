@@ -12,8 +12,10 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -32,12 +34,15 @@ import net.typeblog.shelter.services.ILoadIconCallback;
 import net.typeblog.shelter.util.ApplicationInfoWrapper;
 import net.typeblog.shelter.util.WidgetData;
 
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -453,10 +458,31 @@ public class PowerPage extends PlusPage {
         }
         String[] names = new String[modes.size()];
         for (int i = 0; i < names.length; i++) names[i] = modes.get(i).getString("name");
-        chooseOne(getString(R.string.auto_share_mode), names, -1, which -> {
-            Bundle code = work(FeatAuto.SETUP_EXPORT, args("kind", "mode", "id", modes.get(which).getString("id")));
-            if (code != null && code.getBoolean("ok")) showCode(this, names[which], code.getString("code"));
-        });
+        chooseOne(getString(R.string.auto_share_mode), names, -1, which -> shareModeCode(this, modes.get(which)));
+    }
+
+    // A mode's code. When the mode changes app settings, asks first whether they go in the code:
+    // they can hold accounts or server addresses.
+    static void shareModeCode(PlusPage page, Bundle mode) {
+        String[] filtered = mode.getStringArray("filterPackages");
+        if (filtered == null || filtered.length == 0) {
+            exportMode(page, mode, false);
+            return;
+        }
+        new AlertDialog.Builder(page.requireContext())
+                .setTitle(mode.getString("name"))
+                .setMessage(page.getResources().getQuantityString(R.plurals.auto_share_filters_ask,
+                        filtered.length, filtered.length))
+                .setPositiveButton(R.string.auto_share_filters_leave_out, (d, w) -> exportMode(page, mode, false))
+                .setNeutralButton(R.string.auto_share_filters_include, (d, w) -> exportMode(page, mode, true))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private static void exportMode(PlusPage page, Bundle mode, boolean withFilters) {
+        Bundle code = page.work(FeatAuto.SETUP_EXPORT, args("kind", "mode", "id", mode.getString("id"),
+                "withFilters", withFilters, "fromUi", true));
+        if (code != null && code.getBoolean("ok")) showCode(page, mode.getString("name"), code.getString("code"));
     }
 
     private void shareRule() {
@@ -561,9 +587,8 @@ public class PowerPage extends PlusPage {
             String what;
             switch (kind) {
                 case "mode":
-                    what = getString(R.string.auto_share_is_mode, d.optString("name"),
-                            d.optJSONArray("apps") == null ? 0 : d.optJSONArray("apps").length());
-                    break;
+                    importMode(code, d);
+                    return;
                 case "folder":
                     what = getString(R.string.auto_share_is_folder, d.optString("name"),
                             d.optJSONArray("apps") == null ? 0 : d.optJSONArray("apps").length());
@@ -580,10 +605,6 @@ public class PowerPage extends PlusPage {
                         : work(FeatAuto.SETUP_IMPORT, args("code", code));
                 if (r == null || !r.getBoolean("ok")) return;
                 switch (kind) {
-                    case "mode":
-                        message(getString(R.string.auto_share_import), getString(R.string.auto_share_done_mode,
-                                r.getString("name"), r.getInt("apps"), r.getInt("appsInCode")));
-                        break;
                     case "rule":
                         message(getString(R.string.auto_share_import), getString(R.string.auto_share_done_rule));
                         break;
@@ -594,5 +615,123 @@ public class PowerPage extends PlusPage {
                 refresh();
             });
         });
+    }
+
+    // A mode's code may bring more than its apps: a schedule, kids mode, phone settings and app
+    // settings. Each is shown here and only added if ticked. The schedule, kids mode and app
+    // settings start unticked, the way imported rules start paused: nothing from someone else's
+    // code switches on by itself.
+    private void importMode(String code, JSONObject d) {
+        Context c = requireContext();
+        LinearLayout box = new LinearLayout(c);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = ListStyle.dp(c, 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        JSONArray apps = d.optJSONArray("apps");
+        TextView intro = new TextView(c);
+        intro.setText(getString(R.string.auto_share_is_mode, d.optString("name"), apps == null ? 0 : apps.length()));
+        box.addView(intro);
+
+        int minute = d.optInt("minute", -1), days = d.optInt("days", 0x7f);
+        boolean hasSchedule = minute >= 0 && minute < 24 * 60 && days != 0;
+        boolean hasKids = d.optBoolean("kids", false);
+        String phone = ModesPage.phoneSummary(this, d.optString("phone", ""));
+        String filters = describeFilters(d.optString("filters", ""));
+        if (hasSchedule || hasKids || phone != null || filters != null) {
+            TextView more = new TextView(c);
+            more.setText(R.string.auto_share_mode_extras);
+            more.setPadding(0, pad / 2, 0, 0);
+            box.addView(more);
+        }
+        CheckBox scheduleBox = !hasSchedule ? null : check(box, getString(R.string.auto_share_with_schedule,
+                getString(R.string.modes_scheduled_at, timeOfDay(minute), ModesPage.days(this, days))), false);
+        CheckBox kidsBox = !hasKids ? null : check(box, getString(R.string.auto_share_with_kids), false);
+        CheckBox phoneBox = phone == null ? null : check(box, getString(R.string.auto_share_with_phone, phone), true);
+        CheckBox filterBox = filters == null ? null : check(box, getString(R.string.auto_share_with_filters, filters), false);
+        if (filterBox != null) {
+            TextView warn = new TextView(c);
+            warn.setText(R.string.auto_share_filters_warning);
+            warn.setPadding(0, pad / 4, 0, 0);
+            box.addView(warn);
+        }
+        ScrollView scroll = new ScrollView(c);
+        scroll.addView(box);
+        new AlertDialog.Builder(c)
+                .setTitle(R.string.auto_share_import)
+                .setView(scroll)
+                .setPositiveButton(R.string.auto_share_import_yes, (dialog, w) -> {
+                    Bundle r = work(FeatAuto.SETUP_IMPORT, args("code", code,
+                            "withSchedule", scheduleBox != null && scheduleBox.isChecked(),
+                            "withKids", kidsBox != null && kidsBox.isChecked(),
+                            "withPhone", phoneBox != null && phoneBox.isChecked(),
+                            "withFilters", filterBox != null && filterBox.isChecked()));
+                    if (r == null || !r.getBoolean("ok")) return;
+                    String done = getString(R.string.auto_share_done_mode, r.getString("name"), r.getInt("apps"),
+                            r.getInt("appsInCode"));
+                    String[] leftOut = r.getStringArray("leftOut");
+                    if (leftOut != null && leftOut.length > 0) {
+                        List<String> parts = new ArrayList<>();
+                        for (String s : leftOut) parts.add(partName(s));
+                        done += "\n\n" + getString(R.string.auto_share_left_out, String.join(", ", parts));
+                    }
+                    message(getString(R.string.auto_share_import), done);
+                    refresh();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private static CheckBox check(LinearLayout box, String text, boolean checked) {
+        CheckBox cb = new CheckBox(box.getContext());
+        cb.setText(text);
+        cb.setChecked(checked);
+        box.addView(cb);
+        return cb;
+    }
+
+    // The app settings in a mode's code, an app a line with every value written out, so that the
+    // user sees exactly what would be set ("Chrome: ProxyMode = fixed_servers; ..."). null: none.
+    private String describeFilters(String json) {
+        JSONObject all;
+        try {
+            all = json == null || json.isEmpty() ? null : new JSONObject(json);
+        } catch (JSONException e) {
+            all = null;
+        }
+        if (all == null || all.length() == 0) return null;
+        List<App> apps = workApps();
+        List<String> lines = new ArrayList<>();
+        Iterator<String> pkgs = all.keys();
+        while (pkgs.hasNext()) {
+            String pkg = pkgs.next();
+            JSONObject f = all.optJSONObject(pkg);
+            List<String> values = new ArrayList<>();
+            if (f != null) {
+                Iterator<String> keys = f.keys();
+                while (keys.hasNext()) {
+                    String k = keys.next();
+                    String v = String.valueOf(f.opt(k));
+                    if (v.length() > 80) v = v.substring(0, 77) + "...";
+                    values.add(k + " = " + v);
+                }
+            }
+            lines.add("• " + labelOf(apps, pkg) + ": " + String.join("; ", values));
+        }
+        return String.join("\n", lines);
+    }
+
+    private String partName(String key) {
+        switch (key) {
+            case "schedule":
+                return getString(R.string.auto_share_part_schedule);
+            case "kids":
+                return getString(R.string.auto_share_part_kids);
+            case "phone":
+                return getString(R.string.auto_share_part_phone);
+            case "filters":
+                return getString(R.string.auto_share_part_filters);
+            default:
+                return key;
+        }
     }
 }

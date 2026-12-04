@@ -8,7 +8,8 @@ They are sent exactly like every other command (see [the automation guide](../AU
   - *normal*: nothing else;
   - *needs "delete or expose data"*: also "Allow commands that can delete or expose data";
   - *main side*: answered by the personal side itself (the work profile does not need to be running).
-- None of these commands wakes (unfreezes) apps, so none of them asks for the app lock.
+  - *app lock*: asks for Shelter's app lock first (when "lock launching work apps" is set and Shelter was not unlocked a moment ago), like the commands that unfreeze apps.
+- Only `plus.rulePut` asks for the app lock: a rule can unfreeze apps (`unfreeze:<apps>`, `unfreeze_all`, `mode:<id>`) at a moment its maker chooses. The other commands here do not wake (unfreeze) apps.
 
 ## Contents
 
@@ -80,7 +81,7 @@ On phones with two SIMs, switching the SIM used for mobile data also counts as `
 | `minute`, `enabled`, `id` | | | As in the guide. |
 
 **Returns:** `id`. Unknown triggers or conditions, and missing arguments, are refused with an error.
-**Access:** normal.
+**Access:** normal, plus the **app lock** (every `plus.rulePut`, whatever its action: a rule can unfreeze apps later without asking).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.rulePut --es trigger app_open --es package com.example.bank --es action freeze:com.example.recorder
@@ -94,8 +95,8 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Modes: phone settings and app settings
 
-`plus.modes` now also returns, for each mode, `phone` (text: JSON of its phone settings, `""` = none) and `filters` (text: JSON object of package → app settings the mode sets, `""` = none). `plus.modeApply` also returns `phone`.
-A `plus.modePut` without `phone` or `filters` keeps the ones the mode had.
+`plus.modes` now also returns, for each mode, `phone` (text: JSON of its phone settings, `""` = none) and `filterPackages` (list of text: the apps whose settings the mode changes). The settings themselves can hold accounts or server addresses, so they are not in `plus.modes`: read them with `plus.appConfigGet` and its `mode` argument, which needs "delete or expose data". `plus.modeApply` also returns `phone`.
+A `plus.modePut` without `phone` keeps the phone settings the mode had. `plus.modePut` never changes a mode's app settings (a `filters` argument is ignored): use `plus.modeFilter`.
 
 ### `plus.modePhoneSet`
 
@@ -204,12 +205,14 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | yes | The work app. |
+| `mode` | text | no | A mode (id or name): returns the settings this mode gives the app while it is on, instead of the app's settings now. |
 
-**Returns:** `config` (text: JSON object of the settings set now), `modeFilterActive` (boolean: a mode is changing some of them).
+**Returns:** `config` (text: JSON object of the settings set now), `modeFilterActive` (boolean: a mode is changing some of them). With `mode`: `config` (text: JSON object of the settings that mode sets, `{}` = none) and `mode` (the mode's id).
 **Access:** needs "delete or expose data" (settings can hold accounts or server addresses).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.appConfigGet --es package com.android.chrome
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.appConfigGet --es package com.android.chrome --es mode Kids
 ```
 
 ### `plus.appConfigSet`
@@ -217,10 +220,10 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | yes | The work app. |
-| `config` | text (JSON object) or object in `args` | yes | The settings. Values are converted to the types the app declares. With `merge`, a `null` value removes a setting. |
+| `config` | text (JSON object) or object in `args` | yes | The settings. Values are converted to the types the app declares (lists of objects, such as a list of accounts, work in both forms). With `merge`, a `null` value removes a setting. |
 | `merge` | boolean | no | `true`: change only the settings given. Default `false`: replace all of them. |
 
-**Returns:** nothing extra.
+**Returns:** nothing extra. While a mode that changes some of these settings is on, those stay as the mode sets them, and the app keeps the other new values when the mode ends; the same goes for `plus.appConfigClear`.
 **Access:** needs "delete or expose data".
 
 ```sh
@@ -373,7 +376,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Sharing a set-up
 
-A mode, a rule or a work folder as a code `SHELTER-SETUP:1:…` (Shelter's screens also show it as a QR code). Rules name their modes, so a rule that switches to or looks at a mode needs a mode of that name on the importing phone. Imported modes keep only the apps the work profile has; imported rules start paused.
+A mode, a rule or a work folder as a code `SHELTER-SETUP:1:…` (Shelter's screens also show it as a QR code). Rules name their modes, so a rule that switches to or looks at a mode needs a mode of that name on the importing phone. Imported modes keep only the apps the work profile has, and add their schedule, kids mode and app settings only when asked to; imported rules start paused.
 
 ### `plus.setupExport`
 
@@ -382,7 +385,8 @@ A mode, a rule or a work folder as a code `SHELTER-SETUP:1:…` (Shelter's scree
 | `kind` | text | yes | `mode` or `rule`. |
 | `id` | text | yes | The mode or rule (a mode may also be given by `name`). |
 
-**Returns:** `code` (text), `title` (text). **Access:** normal.
+**Returns:** `code` (text), `title` (text); for a mode also `filtersLeftOut` (boolean: the mode changes app settings, and they are not in the code). **Access:** normal.
+A mode's code holds its apps, schedule, kids mode and phone settings. Its app settings can hold accounts or server addresses, so codes made for automation apps never contain them; only Shelter's own screen can put them in, after asking the user.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.setupExport --es kind mode --es name Work
@@ -393,12 +397,17 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `code` | text | yes | A mode or rule code. |
+| `withSchedule` | boolean | no | Mode codes: also add the mode's schedule. Default `false` (the mode never switches on by itself). |
+| `withKids` | boolean | no | Mode codes: also make it a kids mode, if the code's mode is one. Default `false`. |
+| `withPhone` | boolean | no | Mode codes: also add its phone settings (ringer, Do Not Disturb, brightness, media volume). Default `true`. |
+| `withFilters` | boolean | no | Mode codes: also add the app settings it sets while it is on. Default `false`. |
 
-**Returns:** `kind` (`mode` or `rule`), `id`; for a mode also `name`, `apps` (how many of its apps were found here) and `appsInCode`.
+**Returns:** `kind` (`mode` or `rule`), `id`; for a mode also `name`, `apps` (how many of its apps were found here), `appsInCode` and `leftOut` (list of text: what the code holds but was not added: `schedule`, `kids`, `phone`, `filters`).
 **Access:** needs "delete or expose data" (an imported mode can change app settings).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.setupImport --es code "SHELTER-SETUP:1:eyJraW5kIjoi..."
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.setupImport --es code "SHELTER-SETUP:1:eyJraW5kIjoi..." --ez withSchedule true
 ```
 
 ### `main.setupExport`

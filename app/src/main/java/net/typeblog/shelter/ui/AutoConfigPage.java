@@ -10,7 +10,6 @@ import androidx.preference.PreferenceScreen;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.plus.FeatAuto;
-import net.typeblog.shelter.plus.PlusCommands;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -128,16 +127,10 @@ public class AutoConfigPage extends PlusPage {
         }
     }
 
-    // The settings the mode gives this app
+    // The settings the mode gives this app (plus.modes only says which apps a mode changes)
     private JSONObject modeFilter() {
-        Bundle r = work(PlusCommands.MODES_LIST, null);
-        if (r == null || r.getParcelableArrayList("modes") == null) return new JSONObject();
-        for (Bundle m : r.<Bundle>getParcelableArrayList("modes")) {
-            if (!mMode.equals(m.getString("id"))) continue;
-            JSONObject f = parse(m.getString("filters", "")).optJSONObject(mPkg);
-            return f == null ? new JSONObject() : f;
-        }
-        return new JSONObject();
+        Bundle r = work(FeatAuto.CFG_GET, args("package", mPkg, "mode", mMode));
+        return parse(r == null || !r.getBoolean("ok") ? null : r.getString("config"));
     }
 
     // Chrome and the browsers built on it (Brave, Edge, Vivaldi...) share these setting names

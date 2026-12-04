@@ -329,6 +329,9 @@ public final class AutoConfigs {
                     List<Bundle> items = new ArrayList<>();
                     for (int i = 0; i < a.length(); i++) {
                         JSONObject item = a.optJSONObject(i);
+                        // An item may arrive as the text of a JSON object (lists in "args" of
+                        // the automation API become lists of text)
+                        if (item == null && a.opt(i) instanceof String) item = objectOrNull((String) a.opt(i));
                         if (item != null) items.add(fromJson(item, itemSchema));
                     }
                     b.putParcelableArray(key, items.toArray(new Bundle[0]));
@@ -340,6 +343,17 @@ public final class AutoConfigs {
             }
         }
         return b;
+    }
+
+    // The JSON object written in a text, or null if the text is not one
+    static JSONObject objectOrNull(String s) {
+        String t = s == null ? "" : s.trim();
+        if (!t.startsWith("{") || !t.endsWith("}")) return null;
+        try {
+            return new JSONObject(t);
+        } catch (JSONException e) {
+            return null;
+        }
     }
 
     // The type of a value no declared setting describes
@@ -383,18 +397,30 @@ public final class AutoConfigs {
         return r;
     }
 
+    // The settings a mode gives one app (plus.appConfigGet with "mode")
+    static Bundle getModeFilter(Modes.Mode mode, String pkg) {
+        Bundle r = PlusCommands.ok();
+        JSONObject f = filterOf(mode, pkg);
+        r.putString("config", f == null ? "{}" : f.toString());
+        r.putString("mode", mode.id);
+        return r;
+    }
+
     // Set an app's settings (merge: only the keys given change). While a mode filter holds some
-    // of them, the values to go back to afterwards are updated too, except the filtered ones.
+    // of them, the filtered ones stay as the mode wants them, and the values to go back to
+    // afterwards are updated too, except the filtered ones.
     static Bundle set(Context context, String pkg, String json, boolean merge) {
         try {
             JSONObject wanted = new JSONObject(json == null || json.trim().isEmpty() ? "{}" : json);
             JSONObject result = merge ? merged(toJson(current(context, pkg)), wanted) : wanted;
             JSONArray schema = schema(context, pkg);
-            if (!write(context, pkg, fromJson(result, schema))) return PlusCommands.error("Android refused the settings");
             JSONObject saved = Plus.getObject(PREF_SAVED);
             JSONObject before = saved.optJSONObject(pkg);
+            JSONObject filter = before == null ? null : filterOf(Modes.find(Modes.current()), pkg);
+            // The mode that is on keeps its settings on top (also after "Clear all" or a paste)
+            JSONObject live = filter == null ? result : merged(result, filter);
+            if (!write(context, pkg, fromJson(live, schema))) return PlusCommands.error("Android refused the settings");
             if (before != null) {
-                JSONObject filter = filterOf(Modes.find(Modes.current()), pkg);
                 JSONObject keep = new JSONObject(result.toString());
                 if (filter != null) {
                     Iterator<String> keys = filter.keys();
@@ -487,7 +513,7 @@ public final class AutoConfigs {
             m.putString("filters", filters.length() == 0 ? "" : filters.toString());
             Bundle args = new Bundle();
             args.putBundle("mode", m);
-            return Modes.put(context, args);
+            return Modes.put(context, args, true);
         } catch (JSONException e) {
             return PlusCommands.error("config is not valid JSON: " + e.getMessage());
         }

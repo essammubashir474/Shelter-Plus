@@ -63,7 +63,9 @@ public final class AutoShare {
 
     // ---- work profile: modes and rules ----
 
-    static Bundle export(Context context, String kind, String id) {
+    // withFilters: also the app settings a mode changes (they can hold accounts or server
+    // addresses, so only when the user chose it on Shelter's screen)
+    static Bundle export(Context context, String kind, String id, boolean withFilters) {
         try {
             if ("mode".equals(kind)) {
                 Modes.Mode m = Modes.find(id);
@@ -79,8 +81,10 @@ public final class AutoShare {
                 d.put("minute", m.minute);
                 d.put("days", m.days);
                 if (!m.phone.isEmpty()) d.put("phone", m.phone);
-                if (!m.filters.isEmpty()) d.put("filters", m.filters);
-                return code(encode("mode", d), m.name);
+                if (withFilters && !m.filters.isEmpty()) d.put("filters", m.filters);
+                Bundle r = code(encode("mode", d), m.name);
+                r.putBoolean("filtersLeftOut", !withFilters && !m.filters.isEmpty());
+                return r;
             }
             if ("rule".equals(kind)) {
                 Rules.Rule r = Rules.find(id);
@@ -125,7 +129,11 @@ public final class AutoShare {
         }
     }
 
-    static Bundle importWork(Context context, String code) {
+    // A mode's code may bring a schedule, kids mode, phone settings and app settings besides its
+    // apps. Each is only added when asked for (Shelter's import screen shows them all first),
+    // the way imported rules start paused: nothing a stranger's code holds runs by itself.
+    static Bundle importWork(Context context, String code, boolean withSchedule, boolean withKids,
+                             boolean withPhone, boolean withFilters) {
         JSONObject o = decode(code);
         if (o == null) return PlusCommands.error("Not a set-up code");
         String kind = o.optString("kind");
@@ -142,22 +150,36 @@ public final class AutoShare {
                 List<String> found = new ArrayList<>();
                 int total = apps == null ? 0 : apps.length();
                 for (int i = 0; i < total; i++) if (installed(context, apps.optString(i))) found.add(apps.optString(i));
+                // What the code holds besides the apps, and what of it is left out
+                List<String> leftOut = new ArrayList<>();
+                int minute = d.optInt("minute", -1), days = d.optInt("days", 0x7f);
+                boolean hasSchedule = minute >= 0 && minute < 24 * 60 && days != 0;
+                if (hasSchedule && !withSchedule) leftOut.add("schedule");
+                boolean kids = d.optBoolean("kids", false);
+                if (kids && !withKids) leftOut.add("kids");
+                String phone = d.optString("phone", "");
+                if (!phone.isEmpty() && !withPhone) leftOut.add("phone");
+                String filters = d.optString("filters", "");
+                JSONObject filterObject = AutoConfigs.objectOrNull(filters);
+                if (filterObject == null || filterObject.length() == 0) filters = "";
+                if (!filters.isEmpty() && !withFilters) leftOut.add("filters");
                 Bundle mode = new Bundle();
                 mode.putString("name", unique);
                 mode.putStringArray("apps", found.toArray(new String[0]));
-                mode.putBoolean("kids", d.optBoolean("kids", false));
-                mode.putInt("minute", d.optInt("minute", -1));
-                mode.putInt("days", d.optInt("days", 0x7f));
-                mode.putString("phone", d.optString("phone", ""));
-                mode.putString("filters", d.optString("filters", ""));
+                mode.putBoolean("kids", kids && withKids);
+                mode.putInt("minute", hasSchedule && withSchedule ? minute : -1);
+                mode.putInt("days", hasSchedule && withSchedule ? days : 0x7f);
+                mode.putString("phone", withPhone ? phone : "");
+                mode.putString("filters", withFilters ? filters : "");
                 Bundle args = new Bundle();
                 args.putBundle("mode", mode);
-                Bundle r = Modes.put(context, args);
+                Bundle r = Modes.put(context, args, true);
                 if (!r.getBoolean("ok")) return r;
                 r.putString("kind", "mode");
                 r.putString("name", unique);
                 r.putInt("apps", found.size());
                 r.putInt("appsInCode", total);
+                r.putStringArray("leftOut", leftOut.toArray(new String[0]));
                 return r;
             }
             if ("rule".equals(kind)) {

@@ -109,8 +109,11 @@ public final class Triggers {
 
         boolean rules = Rules.anyInWork();
         boolean phone = rules && Rules.usesPhone();
-        boolean apps = rules && Rules.usesApps();
+        boolean usesApps = Rules.usesApps();
+        boolean apps = rules && usesApps;
         boolean states = rules && Rules.anyStateRule();
+        // Nothing looks at the screen any more: what was last seen there would only get old
+        if (!usesApps) Rules.forgetScreen();
         // Listen again when what is needed changed (a rule was added or removed)
         if (mReceiving && (!rules || phone != mPhone || apps != mApps || states != mStates)) stopRules();
         if (rules && !mReceiving) {
@@ -176,21 +179,28 @@ public final class Triggers {
         // that is already there right away; knowing it beforehand tells that report apart from a
         // real change (and a first connection after starting with Wi-Fi off does count).
         mWifiUp = wifiConnected(cm);
+        // The callbacks come on a thread of ConnectivityManager: rules run on the main thread,
+        // like those of every other trigger, so that two of them never run side by side
         mWifi = new ConnectivityManager.NetworkCallback() {
             @Override
             public void onAvailable(Network network) {
-                if (!mWifiUp) {
+                final ConnectivityManager.NetworkCallback self = this;
+                mHandler.post(() -> {
+                    // Not after listening stopped
+                    if (mWifi != self || mWifiUp) return;
                     mWifiUp = true;
                     Rules.fire(mContext, "wifi_on");
-                }
+                });
             }
 
             @Override
             public void onLost(Network network) {
-                if (mWifiUp) {
+                final ConnectivityManager.NetworkCallback self = this;
+                mHandler.post(() -> {
+                    if (mWifi != self || !mWifiUp) return;
                     mWifiUp = false;
                     Rules.fire(mContext, "wifi_off");
-                }
+                });
             }
         };
         try {
@@ -361,5 +371,7 @@ public final class Triggers {
         if (mShake != null) mShake.stop();
         mShake = null;
         if (mReceiving) stopRules();
+        // The watcher stops: nobody keeps the list of what is on screen fresh any more
+        Rules.forgetScreen();
     }
 }

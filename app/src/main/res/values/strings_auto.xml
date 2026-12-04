@@ -298,4 +298,23 @@
     <string name="auto_share_copy">Copy</string>
     <string name="auto_share_copied">Copied</string>
     <string name="auto_share_qr">QR code of the set-up</string>
+    <!-- Sharing a mode that changes app settings -->
+    <plurals name="auto_share_filters_ask">
+        <item quantity="one">This mode also changes the settings of %d app. Settings can hold private things such as accounts or server addresses. Put them in the code too?</item>
+        <item quantity="other">This mode also changes the settings of %d apps. Settings can hold private things such as accounts or server addresses. Put them in the code too?</item>
+    </plurals>
+    <string name="auto_share_filters_include">Include them</string>
+    <string name="auto_share_filters_leave_out">Leave them out</string>
+    <!-- Importing a mode: what else the code holds, each added only if ticked -->
+    <string name="auto_share_mode_extras">The code holds more. Tick what you want to add too:</string>
+    <string name="auto_share_with_schedule">Its schedule. %1$s</string>
+    <string name="auto_share_with_kids">Make it a kids mode: Shelter locks itself while it is on, and leaving it needs your fingerprint or screen lock</string>
+    <string name="auto_share_with_phone">Its phone settings: %1$s</string>
+    <string name="auto_share_with_filters">The app settings it sets while it is on:\n%1$s</string>
+    <string name="auto_share_filters_warning">Only add app settings from someone you trust: they can change where an app connects (a proxy or another server) and what it allows.</string>
+    <string name="auto_share_left_out">Not added: %1$s. You can set these yourself on the Modes page.</string>
+    <string name="auto_share_part_schedule">the schedule</string>
+    <string name="auto_share_part_kids">kids mode</string>
+    <string name="auto_share_part_phone">the phone settings</string>
+    <string name="auto_share_part_filters">the app settings</string>
 </resources>

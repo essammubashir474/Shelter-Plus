@@ -86,7 +86,8 @@ public class ModesPage extends PlusPage {
             if (m.getBoolean("kids")) summary.append("\n").append(getString(R.string.modes_kids_on));
             String phone = phoneSummary(m.getString("phone", ""));
             if (phone != null) summary.append("\n").append(getString(R.string.auto_mode_phone_summary, phone));
-            int filtered = filterCount(m.getString("filters", ""));
+            String[] filterPackages = m.getStringArray("filterPackages");
+            int filtered = filterPackages == null ? 0 : filterPackages.length;
             if (filtered > 0) {
                 summary.append("\n").append(getResources().getQuantityString(R.plurals.auto_mode_filters_summary,
                         filtered, filtered));
@@ -177,10 +178,7 @@ public class ModesPage extends PlusPage {
                     }
                 }));
         labels.add(getString(R.string.auto_share_this));
-        actions.add(() -> {
-            Bundle code = work(FeatAuto.SETUP_EXPORT, args("kind", "mode", "id", mode.getString("id")));
-            if (code != null && code.getBoolean("ok")) PowerPage.showCode(this, mode.getString("name"), code.getString("code"));
-        });
+        actions.add(() -> PowerPage.shareModeCode(this, mode));
         labels.add(getString(R.string.modes_delete));
         actions.add(() -> confirm(getString(R.string.modes_delete), getString(R.string.modes_delete_desc,
                 mode.getString("name")), getString(R.string.modes_delete), () -> {
@@ -197,33 +195,38 @@ public class ModesPage extends PlusPage {
     // ---- what a mode changes on the phone (ringer, Do Not Disturb, brightness, media volume) ----
 
     private String phoneSummary(String json) {
+        return phoneSummary(this, json);
+    }
+
+    // What a mode's phone settings change, in words (null: nothing). Also for the import screen.
+    static String phoneSummary(Fragment f, String json) {
         org.json.JSONObject o = AutoPhone.parse(json);
         if (o.length() == 0) return null;
         List<String> parts = new ArrayList<>();
-        if (o.has("ringer")) parts.add(ringerLabel(o.optString("ringer")));
-        if (o.has("dnd")) parts.add(getString(R.string.auto_phone_dnd_is, dndLabel(o.optString("dnd"))));
-        if (o.has("brightness")) parts.add(o.optInt("brightness") < 0 ? getString(R.string.auto_phone_brightness_auto)
-                : getString(R.string.auto_phone_brightness_is, o.optInt("brightness")));
-        if (o.has("media")) parts.add(getString(R.string.auto_phone_media_is, o.optInt("media")));
-        return String.join(", ", parts);
-    }
-
-    private static int filterCount(String json) {
-        try {
-            return json == null || json.isEmpty() ? 0 : new org.json.JSONObject(json).length();
-        } catch (org.json.JSONException e) {
-            return 0;
-        }
+        if (o.has("ringer")) parts.add(ringerLabel(f, o.optString("ringer")));
+        if (o.has("dnd")) parts.add(f.getString(R.string.auto_phone_dnd_is, dndLabel(f, o.optString("dnd"))));
+        if (o.has("brightness")) parts.add(o.optInt("brightness") < 0 ? f.getString(R.string.auto_phone_brightness_auto)
+                : f.getString(R.string.auto_phone_brightness_is, o.optInt("brightness")));
+        if (o.has("media")) parts.add(f.getString(R.string.auto_phone_media_is, o.optInt("media")));
+        return parts.isEmpty() ? null : String.join(", ", parts);
     }
 
     private String ringerLabel(String v) {
-        String[] labels = getResources().getStringArray(R.array.auto_ringer_choices);
+        return ringerLabel(this, v);
+    }
+
+    private static String ringerLabel(Fragment f, String v) {
+        String[] labels = f.getResources().getStringArray(R.array.auto_ringer_choices);
         int i = java.util.Arrays.asList(AutoPhone.RINGER).indexOf(v);
         return i < 0 ? v : labels[i + 1];
     }
 
     private String dndLabel(String v) {
-        String[] labels = getResources().getStringArray(R.array.auto_dnd_choices);
+        return dndLabel(this, v);
+    }
+
+    private static String dndLabel(Fragment f, String v) {
+        String[] labels = f.getResources().getStringArray(R.array.auto_dnd_choices);
         int i = java.util.Arrays.asList(AutoPhone.DND).indexOf(v);
         return i < 0 ? v : labels[i + 1];
     }
@@ -358,10 +361,15 @@ public class ModesPage extends PlusPage {
     }
 
     private String days(int mask) {
-        if (mask == 0x7f) return getString(R.string.modes_every_day);
-        if (mask == 0x1f) return getString(R.string.modes_weekdays);
-        if (mask == 0x60) return getString(R.string.modes_weekends);
-        String[] names = getResources().getStringArray(R.array.weekdays_short);
+        return days(this, mask);
+    }
+
+    // "every day", "weekdays", "Mon, Wed" (also for the import screen)
+    static String days(Fragment f, int mask) {
+        if (mask == 0x7f) return f.getString(R.string.modes_every_day);
+        if (mask == 0x1f) return f.getString(R.string.modes_weekdays);
+        if (mask == 0x60) return f.getString(R.string.modes_weekends);
+        String[] names = f.getResources().getStringArray(R.array.weekdays_short);
         List<String> chosen = new ArrayList<>();
         for (int i = 0; i < 7; i++) if ((mask & (1 << i)) != 0) chosen.add(names[i]);
         return String.join(", ", chosen);
