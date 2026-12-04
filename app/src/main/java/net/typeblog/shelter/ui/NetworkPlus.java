@@ -8,6 +8,8 @@ import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.FeatNet;
+import net.typeblog.shelter.plus.NetLists;
 import net.typeblog.shelter.plus.PlusCommands;
 
 import java.util.ArrayList;
@@ -16,7 +18,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 // The Shelter Plus part of the Network page: ad and tracker filter (70), its log (71), an
-// internet schedule per app (replacing 72) and the VPN check (73)
+// internet schedule per app (replacing 72), the VPN check (73), and the way to the controls of
+// list 3 (NetPlusPage)
 final class NetworkPlus {
     private NetworkPlus() {
     }
@@ -47,6 +50,9 @@ final class NetworkPlus {
         filter.setSummary(R.string.netplus_filter_desc);
         filter.setIconSpaceReserved(false);
         filter.setChecked(on);
+        // Which lists it uses, once the user chose others than the built-in one
+        String chosen = listsSummary(f, f.call(FeatNet.LISTS, null, false));
+        if (chosen != null) filter.setSummary(chosen);
         // On, but not running: apps are cut off right now and have the VPN to themselves
         if (on && !log.getBoolean("running")) filter.setSummary(R.string.netplus_filter_paused);
         filter.setOnPreferenceChangeListener((p, value) -> {
@@ -71,7 +77,8 @@ final class NetworkPlus {
             boolean done = r != null && r.getBoolean("ok");
             if (done) {
                 soft.setVisible(false);
-                filter.setSummary(R.string.netplus_filter_desc);
+                if (chosen != null) filter.setSummary(chosen);
+                else filter.setSummary(R.string.netplus_filter_desc);
             }
             return done;
         });
@@ -82,6 +89,28 @@ final class NetworkPlus {
 
         f.addAction(cat, R.string.netplus_schedule, R.string.netplus_schedule_desc, () -> schedule(f));
         f.addAction(cat, R.string.vpn_check, R.string.vpn_check_desc, () -> vpnCheck(f));
+        // List 3: Wi-Fi-only apps, filter lists, encrypted DNS, SafeSearch, VPN exceptions,
+        // Android's network log, what work apps see
+        f.addAction(cat, R.string.netx_title, R.string.netx_entry_desc, () ->
+                ((SettingsActivity) f.requireActivity()).openPage(new NetPlusPage()));
+    }
+
+    // What the filter blocks, or null while only the built-in list is chosen (the usual text)
+    private static String listsSummary(WorkSettingsFragments.NetworkFragment f, Bundle lists) {
+        if (lists == null || !lists.getBoolean("ok")) return null;
+        String[] ids = lists.getStringArray("ids"), names = lists.getStringArray("names");
+        boolean[] chosen = lists.getBooleanArray("chosen");
+        if (ids == null || names == null || chosen == null) return null;
+        ArrayList<String> on = new ArrayList<>();
+        boolean onlyBuiltIn = true;
+        for (int i = 0; i < ids.length; i++) {
+            if (!chosen[i]) continue;
+            on.add(names[i]);
+            if (!NetLists.BUILTIN.equals(ids[i])) onlyBuiltIn = false;
+        }
+        if (onlyBuiltIn && on.size() == 1) return null;
+        return on.isEmpty() ? f.getString(R.string.netx_lists_none)
+                : f.getString(R.string.netx_filter_lists_summary, String.join(", ", on));
     }
 
     private static Bundle args(String k, boolean v) {

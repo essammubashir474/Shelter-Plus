@@ -155,6 +155,7 @@ public class BlockVpnService extends VpnService {
                 } catch (PackageManager.NameNotFoundException e) {
                     // Cannot happen for our own package
                 }
+                notMetered(builder);
                 ParcelFileDescriptor fresh = builder.establish();
                 if (fresh == null) return false;
                 // The new tunnel is up: only now let go of the old one, so there is no gap
@@ -199,6 +200,7 @@ public class BlockVpnService extends VpnService {
                 }
                 if (count == 0) return false;
             }
+            notMetered(builder);
             ParcelFileDescriptor fresh = builder.establish();
             if (fresh == null) {
                 DebugLog.d("Network block: the system did not let Shelter become the VPN");
@@ -216,6 +218,20 @@ public class BlockVpnService extends VpnService {
     }
 
     private net.typeblog.shelter.plus.DnsFilter mFilter = null;
+
+    // Android 10 and later count a VPN as metered unless its app says otherwise. Every work app's
+    // network is this VPN while the filter runs, so on normal Wi-Fi the whole profile would look
+    // metered, and "Wi-Fi only" apps would be cut off there too. Not metered here means: as
+    // metered as the real network underneath (the system's default network, as no underlying
+    // network is named).
+    private static void notMetered(Builder builder) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return;
+        try {
+            builder.setMetered(false);
+        } catch (RuntimeException e) {
+            DebugLog.e("Network block: could not mark the VPN as not metered", e);
+        }
+    }
 
     private void closeTunnel() {
         if (mFilter != null) {
