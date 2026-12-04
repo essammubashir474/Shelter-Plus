@@ -2,12 +2,16 @@ package net.typeblog.shelter.ui;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.provider.Telephony;
+import android.telecom.TelecomManager;
 import android.text.format.DateUtils;
 
 import androidx.appcompat.app.AlertDialog;
@@ -26,8 +30,10 @@ import net.typeblog.shelter.util.ProfilePolicies;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 // Who can see into the profile (FeatExposure). Everything here goes through the group's commands,
@@ -119,6 +125,19 @@ public class ExposurePage extends PlusPage {
         return succeeded(work(ServiceCommands.SET_POLICY, args("key", key, "value", value)));
     }
 
+    // The caller-ID switch: Shelter's core rewrites the caller-ID value as a whole, so the apps
+    // that may still show work names (Android 14+) are put back right after
+    boolean setCallerIdBlocked(boolean blocked) {
+        if (!setPolicy(ProfilePolicies.BLOCK_CALLER_ID, blocked)) return false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) workQuiet(FeatExposure.CONTACTS_APPS, null);
+        return true;
+    }
+
+    // The personal side's own report, in full (Shelter's pages may see the stalkerware finds)
+    Bundle personalReport() {
+        return main(FeatExposure.M_EXPOSURE, args("fromUi", true));
+    }
+
     String when(long time) {
         return DateUtils.formatDateTime(requireContext(), time, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME);
     }
@@ -139,7 +158,7 @@ public class ExposurePage extends PlusPage {
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
-        Bundle m = main(FeatExposure.M_EXPOSURE, null);
+        Bundle m = personalReport();
         List<App> apps = workApps();
         text(screen, getString(R.string.exposure_intro));
 
@@ -148,6 +167,7 @@ public class ExposurePage extends PlusPage {
         buildAlert(screen, m);
         buildKeyboard(screen, w);
         buildAi(screen, w, m);
+        buildDisguise(screen, w, apps);
         buildYourself(screen);
         buildPasswords(screen, w);
         buildLocalNetwork(screen, w);
@@ -424,6 +444,29 @@ public class ExposurePage extends PlusPage {
         text(ai, getString(R.string.exposure_ai_note));
     }
 
+    // ---- disguised notifications ----
+
+    private void buildDisguise(PreferenceScreen screen, Bundle w, List<App> apps) {
+        PreferenceCategory d = section(screen, R.string.exposure_disguise);
+        Set<String> chosen = set(w.getStringArray("disguiseApps"));
+        item(d, getString(R.string.exposure_disguise_apps), chosen.isEmpty() ? getString(R.string.exposure_disguise_apps_desc)
+                : labels(apps, chosen, 4), R.drawable.ic_p_notifications, () ->
+                pickWorkApps(getString(R.string.exposure_disguise_apps), chosen, picked -> {
+                    work(FeatExposure.DISGUISE, args("packages", picked.toArray(new String[0])));
+                    refresh();
+                }));
+        if (!chosen.isEmpty()) {
+            if (!w.getBoolean("notificationAccess")) {
+                item(d, R.string.exposure_disguise_access, R.string.exposure_disguise_access_desc, R.drawable.ic_p_lock,
+                        () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
+            } else if (!w.getBoolean("disguiseCanPost")) {
+                item(d, R.string.exposure_disguise_post, R.string.exposure_disguise_post_desc, R.drawable.ic_p_notifications,
+                        () -> openWorkSettings("notifications"));
+            }
+        }
+        text(d, getString(R.string.exposure_disguise_note));
+    }
+
     // ---- leak check and safety plan ----
 
     private void buildYourself(PreferenceScreen screen) {
@@ -532,11 +575,22 @@ public class ExposurePage extends PlusPage {
 
     private void buildContacts(PreferenceScreen screen, Bundle w) {
         PreferenceCategory c = section(screen, R.string.exposure_contacts);
+        boolean perApp = w.getBoolean("contactsAppsAvailable");
         toggle(c, R.string.exposure_contacts_search, R.string.exposure_contacts_search_desc, R.drawable.ic_p_contacts,
-                !"none".equals(w.getString("contactsSearch")),
+                !w.getBoolean("contactsSearchBlocked"),
                 value -> ok(main(FeatExposure.M_CONTACTS_SEARCH, args("on", value))));
+        if (perApp) {
+            contactsApps(c, set(w.getStringArray("contactsSearchApps")), "searchPackages",
+                    R.string.exposure_contacts_search_apps, R.string.exposure_contacts_search_apps_desc);
+        }
         toggle(c, R.string.exposure_contacts_callerid, R.string.exposure_contacts_callerid_desc, R.drawable.ic_p_contacts,
-                !w.getBoolean("callerIdBlocked"), value -> setPolicy(ProfilePolicies.BLOCK_CALLER_ID, !value));
+                !w.getBoolean("callerIdBlocked"), value -> setCallerIdBlocked(!value));
+        if (perApp) {
+            contactsApps(c, set(w.getStringArray("callerIdApps")), "callerIdPackages",
+                    R.string.exposure_contacts_callerid_apps, R.string.exposure_contacts_callerid_apps_desc);
+        } else {
+            unavailable(c, R.string.exposure_contacts_apps, 14);
+        }
         toggle(c, R.string.exposure_contacts_car, R.string.exposure_contacts_car_desc, R.drawable.ic_p_contacts,
                 !w.getBoolean("bluetoothContactsBlocked"), value -> ok(work(FeatExposure.BT_CONTACTS, args("on", value))));
         String cal = w.getString("calendar", "none");
@@ -547,6 +601,77 @@ public class ExposurePage extends PlusPage {
                             work(FeatExposure.CALENDAR_HIDE, null);
                             refresh();
                         }));
+        if (perApp) text(c, getString(R.string.exposure_contacts_apps_note));
+    }
+
+    // One of the two lists of personal apps that may still see work contacts (Android 14+)
+    private void contactsApps(PreferenceGroup group, Set<String> chosen, String key, int title, int desc) {
+        item(group, getString(title), chosen.isEmpty() ? getString(desc)
+                        : getString(R.string.exposure_contacts_apps_some, packageLabels(chosen)), R.drawable.ic_p_apps,
+                () -> pickPersonalApps(getString(title), chosen, picked -> {
+                    work(FeatExposure.CONTACTS_APPS, args(key, picked.toArray(new String[0])));
+                    refresh();
+                }));
+    }
+
+    // Apps of this (personal) side that have an icon, the phone and messages apps first: they are
+    // the ones that look up who is calling or writing
+    private void pickPersonalApps(CharSequence title, Set<String> preselected, SetAction done) {
+        Context context = requireContext();
+        PackageManager pm = context.getPackageManager();
+        Map<String, String> names = new HashMap<>();
+        try {
+            for (ResolveInfo ri : pm.queryIntentActivities(
+                    new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
+                String p = ri.activityInfo.packageName;
+                if (!p.equals(context.getPackageName()) && !names.containsKey(p)) {
+                    names.put(p, net.typeblog.shelter.plus.Plus.label(context, p));
+                }
+            }
+        } catch (RuntimeException e) {
+            // Only the ones chosen before
+        }
+        for (String p : preselected) if (!names.containsKey(p)) names.put(p, net.typeblog.shelter.plus.Plus.label(context, p));
+        String dialer = null, sms = null;
+        try {
+            dialer = context.getSystemService(TelecomManager.class).getDefaultDialerPackage();
+        } catch (RuntimeException e) {
+            // None known
+        }
+        try {
+            sms = Telephony.Sms.getDefaultSmsPackage(context);
+        } catch (RuntimeException e) {
+            // None known
+        }
+        final String phoneApp = dialer, smsApp = sms;
+        List<String> pkgs = new ArrayList<>(names.keySet());
+        pkgs.sort((a, b) -> {
+            int ra = a.equals(phoneApp) ? 0 : a.equals(smsApp) ? 1 : 2;
+            int rb = b.equals(phoneApp) ? 0 : b.equals(smsApp) ? 1 : 2;
+            return ra != rb ? ra - rb : names.get(a).compareToIgnoreCase(names.get(b));
+        });
+        if (pkgs.isEmpty()) {
+            message(title, getString(R.string.exposure_no_personal_apps));
+            return;
+        }
+        String[] labels = new String[pkgs.size()];
+        boolean[] checked = new boolean[pkgs.size()];
+        for (int i = 0; i < pkgs.size(); i++) {
+            String p = pkgs.get(i);
+            labels[i] = names.get(p) + (p.equals(phoneApp) ? " · " + getString(R.string.exposure_phone_app)
+                    : p.equals(smsApp) ? " · " + getString(R.string.exposure_sms_app) : "");
+            checked[i] = preselected.contains(p);
+        }
+        new AlertDialog.Builder(context)
+                .setTitle(title)
+                .setMultiChoiceItems(labels, checked, (d, which, isChecked) -> checked[which] = isChecked)
+                .setPositiveButton(android.R.string.ok, (d, which) -> {
+                    Set<String> chosen = new HashSet<>();
+                    for (int i = 0; i < pkgs.size(); i++) if (checked[i]) chosen.add(pkgs.get(i));
+                    done.done(chosen);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     // ==========================================================================================
@@ -590,7 +715,7 @@ public class ExposurePage extends PlusPage {
                 text(screen, getString(R.string.plus_work_unreachable));
                 return;
             }
-            Bundle m = main(FeatExposure.M_EXPOSURE, null);
+            Bundle m = personalReport();
             text(screen, getString(R.string.exposure_check_intro));
 
             PreferenceCategory here = section(screen, R.string.exposure_check_personal);
@@ -648,10 +773,12 @@ public class ExposurePage extends PlusPage {
             item(work, getString(R.string.exposure_calendar), getString("none".equals(cal) ? R.string.exposure_calendar_none
                     : R.string.exposure_calendar_shared), R.drawable.ic_p_schedule, null);
             String search = w.getString("contactsSearch", "all");
+            String callerId = w.getString("callerId", w.getBoolean("callerIdBlocked") ? "none" : "all");
             item(work, getString(R.string.exposure_contacts), getString(R.string.exposure_contacts_state,
                     getString("none".equals(search) ? R.string.exposure_no : "some".equals(search)
                             ? R.string.exposure_some : R.string.exposure_yes),
-                    getString(w.getBoolean("callerIdBlocked") ? R.string.exposure_no : R.string.exposure_yes),
+                    getString("none".equals(callerId) ? R.string.exposure_no : "some".equals(callerId)
+                            ? R.string.exposure_some : R.string.exposure_yes),
                     getString(w.getBoolean("bluetoothContactsBlocked") ? R.string.exposure_no : R.string.exposure_yes)),
                     R.drawable.ic_p_contacts, null);
             if (w.containsKey("connectedApps")) {
@@ -753,14 +880,19 @@ public class ExposurePage extends PlusPage {
                     R.drawable.ic_p_schedule, () -> {
                         if (ok(work(FeatExposure.CALENDAR_HIDE, null))) refresh();
                     });
+            // Blocked, except for the personal apps picked on the main page (Android 14+)
+            Set<String> callerIdApps = set(w.getStringArray("callerIdApps"));
             row(shared, R.string.exposure_leak_callerid, w.getBoolean("callerIdBlocked"),
-                    getString(R.string.exposure_leak_callerid_ok), getString(R.string.exposure_leak_callerid_bad),
-                    R.drawable.ic_p_contacts, () -> {
-                        if (setPolicy(ProfilePolicies.BLOCK_CALLER_ID, true)) refresh();
+                    callerIdApps.isEmpty() ? getString(R.string.exposure_leak_callerid_ok)
+                            : getString(R.string.exposure_leak_callerid_some, packageLabels(callerIdApps)),
+                    getString(R.string.exposure_leak_callerid_bad), R.drawable.ic_p_contacts, () -> {
+                        if (setCallerIdBlocked(true)) refresh();
                     });
-            row(shared, R.string.exposure_leak_search, "none".equals(w.getString("contactsSearch")),
-                    getString(R.string.exposure_leak_search_ok), getString(R.string.exposure_leak_search_bad),
-                    R.drawable.ic_p_contacts, () -> {
+            Set<String> searchApps = set(w.getStringArray("contactsSearchApps"));
+            row(shared, R.string.exposure_leak_search, w.getBoolean("contactsSearchBlocked"),
+                    searchApps.isEmpty() ? getString(R.string.exposure_leak_search_ok)
+                            : getString(R.string.exposure_leak_search_some, packageLabels(searchApps)),
+                    getString(R.string.exposure_leak_search_bad), R.drawable.ic_p_contacts, () -> {
                         if (ok(main(FeatExposure.M_CONTACTS_SEARCH, args("on", false)))) {
                             toast(getString(R.string.exposure_leak_search_done));
                         }
