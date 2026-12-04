@@ -49,15 +49,39 @@ public final class Focus {
     static final String ACTION_MIDNIGHT = "net.typeblog.shelter.plus.MIDNIGHT";
     static final String ACTION_FOCUS_END = "net.typeblog.shelter.plus.FOCUS_END";
     static final String ACTION_WEEKLY = "net.typeblog.shelter.plus.WEEKLY";
+    // Shelter Plus 2.1 (FeatLife): a number of opens a day instead of minutes, and extra time or
+    // opens granted for today ("Ask for more time")
+    static final String PREF_OPEN_LIMITS = "plus_open_limits";       // pkg -> opens per day
+    static final String PREF_TODAY = "plus_limits_today";            // {day, opens, bonus, openBonus}
+    // Coming back to an app within this time is still the same visit, not a new open
+    private static final long REOPEN_GRACE = 60_000L;
 
     // ---- daily limits ----
 
+    // Every app with a daily limit of any kind: minutes (value) or opens only (value 0). The
+    // watcher runs and follows the screen while this is not empty.
     static Map<String, Integer> limits() {
+        Map<String, Integer> map = minuteLimits();
+        for (String pkg : openLimits().keySet()) if (!map.containsKey(pkg)) map.put(pkg, 0);
+        return map;
+    }
+
+    // Apps with a limit in minutes per day
+    static Map<String, Integer> minuteLimits() {
+        return intMap(Plus.getObject(PREF_LIMITS));
+    }
+
+    // Apps with a limit in opens per day
+    static Map<String, Integer> openLimits() {
+        return intMap(Plus.getObject(PREF_OPEN_LIMITS));
+    }
+
+    private static Map<String, Integer> intMap(JSONObject o) {
         Map<String, Integer> map = new HashMap<>();
-        JSONObject o = Plus.getObject(PREF_LIMITS);
         for (Iterator<String> it = o.keys(); it.hasNext(); ) {
             String pkg = it.next();
-            map.put(pkg, o.optInt(pkg));
+            int value = o.optInt(pkg);
+            if (value > 0) map.put(pkg, value);
         }
         return map;
     }
@@ -226,7 +250,7 @@ public final class Focus {
 
     static void checkLimits(Context context) {
         releaseIfNewDay(context);
-        Map<String, Integer> limits = limits();
+        Map<String, Integer> limits = minuteLimits();
         if (limits.isEmpty()) return;
         Map<String, Long> usage = usageToday(context);
         Set<String> limited = Plus.getSet(PREF_LIMITED);
@@ -234,7 +258,8 @@ public final class Focus {
             String pkg = e.getKey();
             if (limited.contains(pkg)) continue;
             Long used = usage.get(pkg);
-            if (used == null || used < e.getValue() * 60_000L) continue;
+            // Extra minutes a parent (or the owner) granted for today count on top
+            if (used == null || used < (e.getValue() + todayCount("bonus", pkg)) * 60_000L) continue;
             if (!Plus.setPaused(context, Collections.singletonList(pkg), true).isEmpty()) {
                 limited.add(pkg);
                 Plus.store().setString(PREF_LIMITED_DAY, Plus.today());
@@ -243,13 +268,182 @@ public final class Focus {
                 Bundle ev = new Bundle();
                 ev.putString("package", pkg);
                 ev.putString("label", Plus.label(context, pkg));
+                ev.putString("kind", "minutes");
                 Api.workEvent("limit_reached", ev);
                 PlusNotify.post(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
                         context.getString(R.string.limit_reached_title, Plus.label(context, pkg)),
-                        context.getString(R.string.limit_reached_desc, e.getValue()), null);
+                        context.getString(R.string.limit_reached_desc, e.getValue()) + "\n"
+                                + context.getString(R.string.life_more_tap),
+                        askForMore(context, pkg, false));
             }
         }
         Plus.putSet(PREF_LIMITED, limited);
+    }
+
+    // The notification's tap: "Ask for more time" (a parent approves with the phone's lock)
+    static android.app.PendingIntent askForMore(Context context, String pkg, boolean opens) {
+        android.content.Intent intent = new android.content.Intent(context, net.typeblog.shelter.ui.MoreTimeActivity.class)
+                .putExtra(net.typeblog.shelter.ui.MoreTimeActivity.EXTRA_PACKAGE, pkg)
+                .putExtra(net.typeblog.shelter.ui.MoreTimeActivity.EXTRA_OPENS, opens)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        return android.app.PendingIntent.getActivity(context, pkg.hashCode() + (opens ? 1 : 0), intent,
+                android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    // ---- what happened today: opens counted, extra minutes and opens granted ----
+
+    private static JSONObject today() {
+        JSONObject o = Plus.getObject(PREF_TODAY);
+        if (!Plus.today().equals(o.optString("day"))) {
+            o = new JSONObject();
+            try {
+                o.put("day", Plus.today());
+            } catch (JSONException e) {
+                // Cannot happen for a plain string
+            }
+        }
+        return o;
+    }
+
+    // part: "opens", "bonus" (minutes) or "openBonus"
+    static int todayCount(String part, String pkg) {
+        JSONObject p = today().optJSONObject(part);
+        return p == null ? 0 : p.optInt(pkg, 0);
+    }
+
+    private static void setTodayCount(String part, String pkg, int value) {
+        JSONObject o = today();
+        try {
+            JSONObject p = o.optJSONObject(part);
+            if (p == null) p = new JSONObject();
+            p.put(pkg, value);
+            o.put(part, p);
+        } catch (JSONException e) {
+            DebugLog.e("Focus: could not count", e);
+        }
+        Plus.putObject(PREF_TODAY, o);
+    }
+
+    private static Bundle todayBundle(String part) {
+        Bundle b = new Bundle();
+        JSONObject p = today().optJSONObject(part);
+        if (p == null) return b;
+        for (Iterator<String> it = p.keys(); it.hasNext(); ) {
+            String pkg = it.next();
+            b.putInt(pkg, p.optInt(pkg));
+        }
+        return b;
+    }
+
+    // ---- opens per day ----
+
+    static Bundle setOpenLimit(Context context, String pkg, int opens) {
+        if (pkg == null || pkg.isEmpty()) return PlusCommands.error("Missing argument: package");
+        JSONObject o = Plus.getObject(PREF_OPEN_LIMITS);
+        try {
+            if (opens <= 0) o.remove(pkg);
+            else o.put(pkg, opens);
+        } catch (JSONException e) {
+            return PlusCommands.error(e.toString());
+        }
+        Plus.putObject(PREF_OPEN_LIMITS, o);
+        // Lifting the limit gives the app back; a time limit that is also used up pauses it
+        // again at the next check
+        if (opens <= 0) release(context, pkg);
+        scheduleMidnight(context);
+        Watch.sync(context);
+        return PlusCommands.ok();
+    }
+
+    private static Set<String> sLastOnScreen = new HashSet<>();
+    private static final Map<String, Long> sLastLeft = new HashMap<>();
+
+    // The watcher saw which work apps are on screen: an app that came onto the screen was opened
+    static void onScreenChanged(Context context, Set<String> onScreen) {
+        Map<String, Integer> limits = openLimits();
+        Set<String> before = sLastOnScreen;
+        sLastOnScreen = new HashSet<>(onScreen);
+        if (limits.isEmpty()) return;
+        long now = System.currentTimeMillis();
+        for (String pkg : onScreen) {
+            if (before.contains(pkg)) continue;
+            Integer allowed = limits.get(pkg);
+            if (allowed == null) continue;
+            Long left = sLastLeft.get(pkg);
+            if (left != null && now - left < REOPEN_GRACE) continue;
+            int max = allowed + todayCount("openBonus", pkg);
+            int count = todayCount("opens", pkg) + 1;
+            if (count > max) {
+                // One open too many: not counted, the app is paused until tomorrow
+                pauseForOpens(context, pkg, allowed);
+                continue;
+            }
+            setTodayCount("opens", pkg, count);
+            DebugLog.d("Focus: " + pkg + " opened " + count + " of " + max + " times today");
+            if (count == max) {
+                PlusNotify.post(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
+                        context.getString(R.string.life_opens_last_title, Plus.label(context, pkg)),
+                        context.getString(R.string.life_opens_last_desc), null);
+            }
+        }
+    }
+
+    static void onAppLeft(String pkg) {
+        if (openLimits().containsKey(pkg)) sLastLeft.put(pkg, System.currentTimeMillis());
+    }
+
+    private static void pauseForOpens(Context context, String pkg, int allowed) {
+        Set<String> limited = Plus.getSet(PREF_LIMITED);
+        if (limited.contains(pkg)) return;
+        if (Plus.setPaused(context, Collections.singletonList(pkg), true).isEmpty()) return;
+        limited.add(pkg);
+        Plus.putSet(PREF_LIMITED, limited);
+        Plus.store().setString(PREF_LIMITED_DAY, Plus.today());
+        Stats.count(Stats.LIMITS_REACHED, 1);
+        DebugLog.d("Focus: no opens left today for " + pkg);
+        Bundle ev = new Bundle();
+        ev.putString("package", pkg);
+        ev.putString("label", Plus.label(context, pkg));
+        ev.putString("kind", "opens");
+        Api.workEvent("limit_reached", ev);
+        PlusNotify.post(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
+                context.getString(R.string.life_opens_reached_title, Plus.label(context, pkg)),
+                context.getString(R.string.life_opens_reached_desc, allowed) + "\n"
+                        + context.getString(R.string.life_more_tap),
+                askForMore(context, pkg, true));
+    }
+
+    // ---- more time for today ----
+
+    // Extra minutes and/or opens for today; an app paused by its limit comes back right away
+    static Bundle grantMore(Context context, String pkg, int minutes, int opens) {
+        if (pkg == null || pkg.isEmpty()) return PlusCommands.error("Missing argument: package");
+        if (minutes <= 0 && opens <= 0) return PlusCommands.error("Missing argument: minutes or opens");
+        if (minutes > 24 * 60 || opens > 100) return PlusCommands.error("Too much at once");
+        if (minutes > 0) setTodayCount("bonus", pkg, todayCount("bonus", pkg) + minutes);
+        if (opens > 0) setTodayCount("openBonus", pkg, todayCount("openBonus", pkg) + opens);
+        boolean back = release(context, pkg);
+        DebugLog.d("Focus: " + minutes + " more minute(s), " + opens + " more open(s) for " + pkg);
+        PlusNotify.cancel(context, PlusNotify.ID_LIMIT + pkg.hashCode());
+        Bundle ev = new Bundle();
+        ev.putString("package", pkg);
+        ev.putInt("minutes", minutes);
+        ev.putInt("opens", opens);
+        Api.workEvent("more_time", ev);
+        Bundle r = PlusCommands.ok();
+        r.putBoolean("unpaused", back);
+        r.putInt("bonusMinutes", todayCount("bonus", pkg));
+        r.putInt("bonusOpens", todayCount("openBonus", pkg));
+        return r;
+    }
+
+    // Gives back an app paused by a daily limit. Returns true if it was paused.
+    private static boolean release(Context context, String pkg) {
+        Set<String> limited = Plus.getSet(PREF_LIMITED);
+        if (!limited.remove(pkg)) return false;
+        Plus.setPaused(context, Collections.singletonList(pkg), false);
+        Plus.putSet(PREF_LIMITED, limited);
+        return true;
     }
 
     static void scheduleMidnight(Context context) {
@@ -438,14 +632,18 @@ public final class Focus {
         android.net.Uri.Builder uri = CalendarContract.Instances.CONTENT_URI.buildUpon();
         android.content.ContentUris.appendId(uri, now - 60_000L);
         android.content.ContentUris.appendId(uri, now + 60_000L);
+        // Busy times copied from the personal calendar (FeatLife) are not work meetings
+        long busyCalendar = LifeBusy.calendarId();
         try (Cursor c = context.getContentResolver().query(uri.build(),
                 new String[]{CalendarContract.Instances.BEGIN, CalendarContract.Instances.END,
-                        CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.AVAILABILITY},
+                        CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.AVAILABILITY,
+                        CalendarContract.Instances.CALENDAR_ID},
                 null, null, null)) {
             if (c == null) return false;
             while (c.moveToNext()) {
                 if (c.getInt(2) != 0) continue; // all-day events do not count
                 if (c.getInt(3) == CalendarContract.Events.AVAILABILITY_FREE) continue;
+                if (busyCalendar >= 0 && c.getLong(4) == busyCalendar) continue;
                 if (c.getLong(0) <= now && c.getLong(1) > now) return true;
             }
         } catch (RuntimeException e) {
@@ -490,8 +688,14 @@ public final class Focus {
     static Bundle get(Context context) {
         Bundle result = PlusCommands.ok();
         Bundle limits = new Bundle();
-        for (Map.Entry<String, Integer> e : limits().entrySet()) limits.putInt(e.getKey(), e.getValue());
+        for (Map.Entry<String, Integer> e : minuteLimits().entrySet()) limits.putInt(e.getKey(), e.getValue());
         result.putBundle("limits", limits);
+        Bundle openLimits = new Bundle();
+        for (Map.Entry<String, Integer> e : openLimits().entrySet()) openLimits.putInt(e.getKey(), e.getValue());
+        result.putBundle("openLimits", openLimits);
+        result.putBundle("opensToday", todayBundle("opens"));
+        result.putBundle("bonusMinutes", todayBundle("bonus"));
+        result.putBundle("bonusOpens", todayBundle("openBonus"));
         result.putStringArray("limitedToday", Plus.toArray(Plus.getSet(PREF_LIMITED)));
         result.putLong("focusUntil", sessionUntil());
         result.putStringArray("friction", Plus.toArray(Plus.getSet(PREF_FRICTION)));
