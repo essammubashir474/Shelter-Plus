@@ -1,3 +1,10 @@
+1.9.1-honor7 (fork, not published yet)
+===
+
+First round of tests on the real phone (Honor Win2, MagicOS 11 / Android 17). Fixed:
+- Network > "Data used by work apps" showed nothing: the system's data statistics also hold apps of the personal profile, and asking about those from inside the work profile failed.
+- Network > "VPN right now" always said "no VPN": Shelter was not allowed to read the network state. It now declares ACCESS_NETWORK_STATE (reading the state only, Shelter still has no internet access).
+
 1.9.1-honor6 (fork, not published yet)
 ===
 

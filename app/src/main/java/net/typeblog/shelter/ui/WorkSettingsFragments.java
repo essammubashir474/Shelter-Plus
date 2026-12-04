@@ -1060,7 +1060,7 @@ public class WorkSettingsFragments {
                 android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
                 personalVpn = caps != null && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN);
             } catch (RuntimeException e) {
-                // Unknown; treated as off
+                DebugLog.e("Could not tell whether a VPN is active", e);
             }
             boolean workVpn = block != null && block.getBoolean("vpnActive") && mBlockMode == 0;
             status.setTitle(R.string.net_vpn_status);

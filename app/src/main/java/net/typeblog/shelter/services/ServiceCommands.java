@@ -860,6 +860,7 @@ public class ServiceCommands {
             android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
             return caps != null && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN);
         } catch (RuntimeException e) {
+            DebugLog.e("Could not tell whether a VPN is active", e);
             return false;
         }
     }
@@ -902,10 +903,19 @@ public class ServiceCommands {
         long[] wifi = new long[order.size()];
         long[] mobile = new long[order.size()];
         int n = 0;
+        // The summary also holds buckets of other users (seen on MagicOS / Android 17), and
+        // asking the package manager about those throws a SecurityException
+        int myUser = android.os.Process.myUid() / 100000;
         for (int uid : order) {
             long[] totals = perUid.get(uid);
             if (totals[0] + totals[1] <= 0) continue;
-            String[] names = pm.getPackagesForUid(uid);
+            if (uid < 0 || uid / 100000 != myUser) continue;
+            String[] names;
+            try {
+                names = pm.getPackagesForUid(uid);
+            } catch (RuntimeException e) {
+                continue;
+            }
             if (names == null || names.length == 0) continue; // system buckets (tethering, removed apps)
             String label = names[0];
             try {
