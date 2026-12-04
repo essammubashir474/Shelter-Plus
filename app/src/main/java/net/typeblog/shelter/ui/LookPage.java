@@ -62,6 +62,8 @@ public class LookPage extends PlusPage {
 
         // ---- lists ----
         PreferenceCategory lists = section(screen, R.string.look_lists);
+        toggle(lists, R.string.look_simple, R.string.look_simple_desc, R.drawable.ic_p_home, ListStyle.simple(),
+                local(ListStyle.PREF_SIMPLE));
         toggle(lists, R.string.look_grid, R.string.look_grid_desc, R.drawable.ic_p_grid, ListStyle.grid(), local(ListStyle.PREF_GRID));
         toggle(lists, R.string.look_compact, R.string.look_compact_desc, R.drawable.ic_p_list, ListStyle.compact(), local(ListStyle.PREF_COMPACT));
         toggle(lists, R.string.look_swipe, R.string.look_swipe_desc, R.drawable.ic_p_tune, ListStyle.swipe(), local(ListStyle.PREF_SWIPE));

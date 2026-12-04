@@ -83,7 +83,47 @@ public class HubFragment extends Fragment {
         mRows.add(new Card(R.drawable.ic_p_help, R.color.cat_help, R.string.hub_help, R.string.hub_help_desc, P + "HelpPage"));
         mRows.add(new Card(R.drawable.ic_p_update, R.color.cat_update, R.string.hub_update, R.string.hub_update_desc, P + "UpdatesPage"));
         mRows.add(new Card(R.drawable.ic_p_settings, R.color.cat_help, R.string.hub_settings, R.string.hub_settings_desc, P + "SettingsFragment"));
+        if (ListStyle.simple()) simplify();
     }
+
+    // Simple view (feature 87): the everyday cards only, and a way back to everything
+    private static final java.util.Set<String> ADVANCED = new java.util.HashSet<>(java.util.Arrays.asList(
+            P + "WorkSettingsFragments$NetworkFragment", P + "FilesPage", P + "AutomationFragment",
+            P + "HealthPage", P + "StatsPage", P + "NotificationsPage"));
+
+    private void simplify() {
+        List<Object> rows = new ArrayList<>();
+        for (Object row : mRows) {
+            if (row instanceof Card && ADVANCED.contains(((Card) row).page)) continue;
+            rows.add(row);
+        }
+        // Drop section titles left without cards
+        mRows.clear();
+        for (int i = 0; i < rows.size(); i++) {
+            Object row = rows.get(i);
+            boolean next = i + 1 < rows.size() && rows.get(i + 1) instanceof Card;
+            if (row instanceof Integer && !next) continue;
+            mRows.add(row);
+        }
+        mRows.add(new Card(R.drawable.ic_p_apps, R.color.cat_look, R.string.hub_show_all, R.string.hub_show_all_desc, null, () -> {
+            ListStyle.setSimple(false);
+            buildRows();
+            if (mList != null && mList.getAdapter() != null) mList.getAdapter().notifyDataSetChanged();
+        }));
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        // Simple view may have been switched in Look and feel
+        if (mList != null && mList.getAdapter() != null && ListStyle.simple() != mSimple) {
+            buildRows();
+            mList.getAdapter().notifyDataSetChanged();
+        }
+        mSimple = ListStyle.simple();
+    }
+
+    private boolean mSimple = ListStyle.simple();
 
     // The colourful illustration of a card (design/assets/04-hub-cards), by the page it opens;
     // 0 keeps the symbol in a coloured circle

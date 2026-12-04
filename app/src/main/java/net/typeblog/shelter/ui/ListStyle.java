@@ -32,6 +32,17 @@ final class ListStyle {
         return get(PREF_GRID, false);
     }
 
+    // Simple view: fewer cards on the Plus tab
+    static final String PREF_SIMPLE = "plus_simple_view";
+
+    static boolean simple() {
+        return get(PREF_SIMPLE, false);
+    }
+
+    static void setSimple(boolean on) {
+        net.typeblog.shelter.util.LocalStorageManager.getInstance().setBoolean(PREF_SIMPLE, on);
+    }
+
     static boolean compact() {
         return get(PREF_COMPACT, false);
     }
