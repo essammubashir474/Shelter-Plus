@@ -174,6 +174,22 @@ public class DummyActivity extends Activity {
         // any time; checking ensures that the first auth_key is properly received.
         // ONLY the first received one should be stored and trusted.
         mAuthenticated = checkSameProcessRequest(getIntent()) || AuthenticationUtility.checkIntent(getIntent());
+        // Shelter Plus: a request from the main profile may bring the main profile's end of the
+        // direct link. This process may have been restarted since the link was last set up
+        // (it exits when Shelter is closed), so take it again if it is gone: events, the watch
+        // relay and state reports need it.
+        if (mAuthenticated && mIsProfileOwner && getIntent().getBundleExtra("plus_link") != null) {
+            if (net.typeblog.shelter.services.ScreenshotSyncService.sink() == null) {
+                android.os.IBinder b = getIntent().getBundleExtra("plus_link").getBinder("sink");
+                if (b != null && b.isBinderAlive()) {
+                    net.typeblog.shelter.services.ScreenshotSyncService.setSink(
+                            net.typeblog.shelter.services.IScreenshotSink.Stub.asInterface(b));
+                }
+            }
+            // The sync service is what keeps this process (and the link) alive once Shelter's
+            // screens are closed; it may not have been started since the last update
+            net.typeblog.shelter.services.ScreenshotSyncService.startIfEnabled(this);
+        }
 
         if (mIsProfileOwner) {
             synchronized (DummyActivity.class) {
@@ -700,6 +716,7 @@ public class DummyActivity extends Activity {
         mPolicyManager.setApplicationHidden(
                 new ComponentName(this, ShelterDeviceAdminReceiver.class),
                 packageName, false);
+        net.typeblog.shelter.plus.Api.workFrozen(java.util.Collections.singletonList(packageName), false);
 
         // Query the start intent
         Intent launchIntent = getPackageManager().getLaunchIntentForPackage(packageName);
@@ -747,6 +764,7 @@ public class DummyActivity extends Activity {
                         new ComponentName(this, ShelterDeviceAdminReceiver.class),
                         pkg, true);
             }
+            net.typeblog.shelter.plus.Api.workFrozen(java.util.Arrays.asList(list), true);
             stopService(new Intent(this, FreezeService.class)); // Stop the auto-freeze service
             Toast.makeText(this, R.string.freeze_all_success, Toast.LENGTH_SHORT).show();
             finish();
@@ -820,13 +838,27 @@ public class DummyActivity extends Activity {
     private void actionRunCommand() {
         if (mIsProfileOwner) {
             String method = getIntent().getStringExtra("method");
-            if (!RUNNABLE_COMMANDS.contains(method)) {
+            Bundle args = getIntent().getBundleExtra("args");
+            if (args == null) args = new Bundle();
+            // From the automation API (CommandActivity): checked there against the user's
+            // switches; answered with a result instead of messages
+            boolean api = getIntent().getBooleanExtra("quiet", false);
+            net.typeblog.shelter.plus.Api.Access access = net.typeblog.shelter.plus.Api.access(method, args);
+            boolean apiAllowed = api && (access == net.typeblog.shelter.plus.Api.Access.ALLOWED
+                    || access == net.typeblog.shelter.plus.Api.Access.DANGEROUS);
+            if (!RUNNABLE_COMMANDS.contains(method) && !apiAllowed) {
                 DebugLog.d("DummyActivity: refused to run " + method);
+                setResult(RESULT_OK, new Intent().putExtra("result",
+                        net.typeblog.shelter.plus.PlusCommands.error("Not available: " + method)));
                 finish();
                 return;
             }
-            Bundle result = net.typeblog.shelter.services.ServiceCommands.handle(
-                    this, method, getIntent().getBundleExtra("args"));
+            Bundle result = net.typeblog.shelter.services.ServiceCommands.handle(this, method, args);
+            setResult(RESULT_OK, new Intent().putExtra("result", result));
+            if (api) {
+                finish();
+                return;
+            }
             String message = getIntent().getStringExtra("message");
             if (result.getBoolean("ok", false)) {
                 if (message != null) {

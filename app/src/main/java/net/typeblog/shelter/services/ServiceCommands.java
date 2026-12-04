@@ -347,16 +347,19 @@ public class ServiceCommands {
                 String[] packages = args.getStringArray("packages");
                 if (packages == null) return error("No packages");
                 boolean frozen = args.getBoolean("frozen");
-                ArrayList<String> failed = new ArrayList<>();
+                ArrayList<String> failed = new ArrayList<>(), changed = new ArrayList<>();
                 for (String pkg : packages) {
                     if (pkg.equals(context.getPackageName())) continue;
                     try {
                         if (frozen) net.typeblog.shelter.util.FreezeAutomation.cancelTimed(context, pkg);
+                        boolean was = dpm.isApplicationHidden(admin, pkg);
                         if (!dpm.setApplicationHidden(admin, pkg, frozen)) failed.add(pkg);
+                        else if (was != frozen) changed.add(pkg);
                     } catch (RuntimeException e) {
                         failed.add(pkg);
                     }
                 }
+                net.typeblog.shelter.plus.Api.workFrozen(changed, frozen);
                 Bundle result = ok();
                 result.putStringArray("failed", failed.toArray(new String[0]));
                 return result;
@@ -364,17 +367,20 @@ public class ServiceCommands {
 
             case UNFREEZE_ALL: {
                 int count = 0;
+                ArrayList<String> woken = new ArrayList<>();
                 for (ApplicationInfo info : pm.getInstalledApplications(
                         PackageManager.MATCH_UNINSTALLED_PACKAGES | PackageManager.MATCH_DISABLED_COMPONENTS)) {
                     try {
                         if (dpm.isApplicationHidden(admin, info.packageName)
                                 && dpm.setApplicationHidden(admin, info.packageName, false)) {
                             count++;
+                            woken.add(info.packageName);
                         }
                     } catch (RuntimeException e) {
                         // Skip what cannot be changed
                     }
                 }
+                net.typeblog.shelter.plus.Api.workFrozen(woken, false);
                 Bundle result = ok();
                 result.putInt("count", count);
                 return result;

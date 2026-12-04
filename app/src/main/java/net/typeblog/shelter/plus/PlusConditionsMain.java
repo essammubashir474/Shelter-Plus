@@ -19,6 +19,23 @@ public final class PlusConditionsMain {
     public static final String PREF_COUNTS = "plus_state_counts";
 
     public static void onState(Context context, Bundle data) {
+        // Events for automation apps: what changed since the last report
+        String oldMode = mode();
+        boolean oldFocus = focusRunning();
+        String newMode = data.getString("mode", "");
+        boolean newFocus = data.getLong("focusUntil") > System.currentTimeMillis();
+        if (!oldMode.equals(newMode)) {
+            Bundle ev = new Bundle();
+            ev.putString("mode", newMode);
+            ev.putString("previous", oldMode);
+            ev.putBoolean("kids", data.getBoolean("kids"));
+            Api.emit(context, "mode_changed", ev);
+        }
+        if (oldFocus != newFocus) {
+            Bundle ev = new Bundle();
+            ev.putLong("until", data.getLong("focusUntil"));
+            Api.emit(context, newFocus ? "focus_started" : "focus_ended", ev);
+        }
         Plus.store().setString(PREF_MODE, data.getString("mode", ""));
         Plus.store().setLong(PREF_FOCUS_UNTIL, data.getLong("focusUntil"));
         if (data.containsKey("kids")) Plus.store().setBoolean(PREF_KIDS, data.getBoolean("kids"));

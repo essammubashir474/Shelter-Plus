@@ -193,6 +193,7 @@ public final class Plus {
             }
         }
         if (!changed.isEmpty()) Stats.count(frozen ? Stats.FREEZES : Stats.UNFREEZES, changed.size());
+        Api.workFrozen(changed, frozen);
         return changed;
     }
 

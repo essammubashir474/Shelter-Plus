@@ -1,0 +1,709 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="first_run_alert_cancel">خدا حافظ</string>
+    <string name="first_run_alert_continue">جاری رکھیں</string>
+    <string name="device_admin_desc">ایپ علیحدگی سروس</string>
+    <string name="device_admin_explanation">علیحدگی کے کام کرنے کے لیے Shelter کو ڈیوائس ایڈمن بننا ہوگا۔</string>
+    <string name="payment_stub_description">ادائیگی سروس اسٹب (استعمال نہ کریں)</string>
+
+    <!-- Setup Wizard -->
+    <string name="setup_wizard_welcome">Shelter میں خوش آمدید</string>
+    <string name="setup_wizard_welcome_text">Shelter ایک ایپ ہے جو دوسری ایپس کو ایک الگ تھلگ پروفائل میں چلانے میں آپ کی مدد کرتی ہے۔ یہ اس کام کے لیے Android کی <b>دفتری پروفائل</b> والی سہولت استعمال کرتی ہے۔\n\n“اگلا” پر کلک کریں، ہم آپ کو Shelter کے بارے میں مزید بتائیں گے اور سیٹ اپ میں قدم بہ قدم رہنمائی کریں گے۔\n\nہمارا مشورہ ہے کہ آپ اگلے تمام صفحات غور سے پڑھیں۔</string>
+    <string name="setup_wizard_permissions">اجازتوں کے بارے میں</string>
+    <string name="setup_wizard_permissions_text">بطور ڈیفالٹ Shelter کوئی انفرادی اجازت نہیں مانگے گا۔ تاہم، سیٹ اپ آگے بڑھاتے ہی Shelter ایک دفتری پروفائل بنانے کی کوشش کرے گا اور یوں اس پروفائل کا <b>پروفائل منیجر</b> بن جائے گا۔\n\nاس سے Shelter کو پروفائل کے اندر اجازتوں کی ایک لمبی فہرست مل جاتی ہے، جو ڈیوائس ایڈمن جیسی ہے مگر صرف پروفائل تک محدود۔ Shelter کے زیادہ تر کاموں کے لیے پروفائل منیجر ہونا ضروری ہے۔\n\nShelter کے کچھ ایڈوانس فیچرز کو دفتری پروفائل کے <b>باہر</b> مزید اجازتیں درکار ہو سکتی ہیں۔ ضرورت پڑنے پر، جب آپ متعلقہ فیچر آن کریں گے تو Shelter وہ اجازتیں الگ سے مانگے گا۔</string>
+    <string name="setup_wizard_compatibility">مطابقت</string>
+    <string name="setup_wizard_compatibility_text">Shelter کو AOSP جیسے Android ورژنز پر بنایا اور ٹیسٹ کیا جاتا ہے۔ ان میں AOSP (Android Open Source Project)، Google Android (Pixel فونز پر)، اور LineageOS جیسے <b>زیادہ تر AOSP پر مبنی اوپن سورس کسٹم ROMs</b> شامل ہیں۔ اگر آپ کا فون اوپر دیے گئے Android ورژنز میں سے کسی پر چل رہا ہے تو مبارک ہو! Shelter غالباً آپ کے فون پر ٹھیک کام کرے گا۔\n\nکچھ فون کمپنیاں Android کے کوڈ میں بہت زیادہ تبدیلیاں کرتی ہیں، جن سے ٹکراؤ، عدم مطابقت اور غیر متوقع رویہ پیدا ہوتا ہے۔ کچھ کسٹم ROMs بھی مطابقت توڑنے والی تبدیلیاں لا سکتے ہیں، لیکن عموماً ایسا فون کمپنیوں کی پیدا کردہ خرابیوں کے مقابلے میں کم ہوتا ہے۔\n\nShelter صرف سسٹم کی دفتری پروفائل والی سہولت کا ایک انٹرفیس ہے۔ اگر سسٹم کی یہ سہولت خراب یا غیر معیاری ہو تو <b>Shelter خود سے جادوئی طور پر یہ مسئلہ حل نہیں کر سکتا</b>۔ اگر آپ کسی کمپنی کا تبدیل شدہ Android ورژن استعمال کر رہے ہیں جو دفتری پروفائلز خراب کرنے کے لیے مشہور ہے، تو <b>آپ کو خبردار کر دیا گیا ہے</b>۔ آپ پھر بھی آگے بڑھ سکتے ہیں، لیکن اس صورت میں Shelter کے صحیح کام کرنے کی کوئی ضمانت نہیں۔</string>
+    <string name="setup_wizard_ready">تیار ہیں؟</string>
+    <string name="setup_wizard_ready_text">اب ہم آپ کے لیے Shelter سیٹ اپ کرنے کو تیار ہیں۔ اگر آپ کا فون Android 7 یا اس سے پرانے ورژن پر ہے تو پہلے یقینی بنائیں کہ فون ڈسٹرب نہ کریں موڈ میں <b>نہیں</b> ہے، کیونکہ سیٹ اپ مکمل کرنے کے لیے بعد میں آپ کو <b>ایک اطلاع پر کلک</b> کرنا ہوگا۔\n\nتیار ہوں تو سیٹ اپ شروع کرنے کے لیے “اگلا” پر کلک کریں۔</string>
+    <string name="setup_wizard_please_wait">براہ کرم انتظار کریں…</string>
+    <string name="setup_wizard_please_wait_text">ہم آپ کے فون پر دفتری پروفائل شروع کرنے اور Shelter سیٹ اپ کرنے کی کوشش کر رہے ہیں۔</string>
+    <string name="setup_wizard_failed">سیٹ اپ ناکام ہو گیا</string>
+    <string name="setup_wizard_failed_text">افسوس، ہم آپ کے لیے Shelter سیٹ اپ نہیں کر سکے۔\n\nاگر آپ کے فون پر پہلے سے کوئی دفتری پروفائل موجود تھی، چاہے Shelter کی پچھلی انسٹالیشن سے یا کسی اور ایپ سے، تو Shelter کے آگے بڑھنے سے پہلے آپ کو وہ پروفائل ترتیبات -> اکاؤنٹ میں جا کر ہٹانی ہوگی۔\n\nورنہ، اگر آپ نے سیٹ اپ خود منسوخ نہیں کیا، تو ناکامی کی سب سے عام وجہ بہت زیادہ تبدیل شدہ سسٹم، یا Shelter اور کسی دوسرے دفتری پروفائل منیجر کے درمیان ٹکراؤ ہوتی ہے۔ بدقسمتی سے اس بارے میں ہم زیادہ کچھ نہیں کر سکتے۔\n\nباہر نکلنے کے لیے “اگلا” پر کلک کریں۔</string>
+    <string name="setup_wizard_action_required">آپ کی کارروائی درکار ہے</string>
+    <string name="setup_wizard_action_required_text">اب آپ کو Shelter کی ایک اطلاع نظر آنی چاہیے۔ سیٹ اپ مکمل کرنے کے لیے <b>براہ کرم اس اطلاع پر کلک کریں</b>۔\n\nاگر اطلاع نظر نہ آئے تو یقینی بنائیں کہ فون ڈسٹرب نہ کریں موڈ میں نہیں ہے، اور اطلاعات کا پینل نیچے کھینچ کر دیکھیں۔\n\nShelter کو ری سیٹ کر کے نئے سرے سے شروع کرنے کے لیے، ترتیبات میں Shelter کا ڈیٹا صاف کر دیں۔</string>
+
+    <!-- Notifications -->
+    <string name="notifications_important">Shelter اہم</string>
+    <string name="finish_provision_title">Shelter کا سیٹ اپ مکمل کرنے کے لیے یہاں کلک کریں</string>
+    <string name="finish_provision_desc">مبارک ہو! Shelter کا سیٹ اپ مکمل ہونے میں بس ایک کلک باقی ہے۔</string>
+    <string name="service_title">Shelter سروس</string>
+    <string name="service_desc">Shelter اب چل رہا ہے…</string>
+    <string name="service_auto_freeze_title">آٹو فریز زیر التوا</string>
+    <string name="service_auto_freeze_desc">اگلی بار اسکرین لاک ہونے پر Shelter “غیر منجمد کریں اور کھولیں” سے کھولی گئی ایپس کو خود بخود منجمد کر دے گا۔</string>
+    <string name="service_auto_freeze_now">ابھی منجمد کریں</string>
+    <string name="app_installing">انسٹال ہو رہا ہے…</string>
+
+    <!-- Main UI -->
+    <string name="fragment_profile_main">مین</string>
+    <string name="fragment_profile_work">Shelter</string>
+    <string name="list_item_disabled">[منجمد] %s</string>
+    <string name="batch_operation">اجتماعی کارروائی</string>
+
+    <!-- App Context Menu -->
+    <string name="clone_to_work_profile">Shelter (دفتری پروفائل) میں کلون کریں</string>
+    <string name="clone_to_main_profile">مین پروفائل میں کلون کریں</string>
+    <string name="uninstall_app">ان انسٹال کریں</string>
+    <string name="freeze_app">منجمد کریں</string>
+    <string name="unfreeze_app">غیر منجمد کریں</string>
+    <string name="launch">کھولیں</string>
+    <string name="create_unfreeze_shortcut">غیر منجمد کرنے اور/یا کھولنے کا شارٹ کٹ بنائیں</string>
+    <string name="unfreeze_and_launch">غیر منجمد کریں اور کھولیں</string>
+    <string name="auto_freeze">آٹو فریز</string>
+    <string name="allow_cross_profile_widgets">مین پروفائل میں ویجٹس کی اجازت دیں</string>
+    <string name="allow_cross_profile_interaction">پروفائلز کے درمیان رابطے کی اجازت دیں</string>
+
+    <!-- Action Bar Options Menu -->
+    <string name="search">تلاش</string>
+    <string name="freeze_all">اکٹھے منجمد کریں</string>
+    <string name="create_freeze_all_shortcut">اکٹھے منجمد کرنے کا شارٹ کٹ بنائیں</string>
+    <string name="freeze_all_shortcut">منجمد کریں</string>
+    <string name="install_app_to_profile">Install APK into Shelter</string>
+    <string name="install_app_to_profile_success">دفتری پروفائل میں ایپ کی انسٹالیشن مکمل ہو گئی۔</string>
+    <string name="show_all">تمام ایپس دکھائیں</string>
+    <string name="show_all_warning">فہرست سے چھپی ہوئی ایپس کے ساتھ چھیڑ چھاڑ کریش اور طرح طرح کے غیر متوقع رویے کا سبب بن سکتی ہے۔ تاہم، یہ سہولت تب کام آ سکتی ہے جب کمپنی کی تبدیل شدہ خراب ROMs بطور ڈیفالٹ دفتری پروفائل میں تمام ضروری سسٹم ایپس آن نہ کریں۔ اگر آپ جاری رکھیں تو ذمہ داری آپ کی اپنی ہے۔</string>
+    <string name="documents_ui">Documents UI کھولیں</string>
+
+    <!-- Settings Options -->
+    <string name="settings">ترتیبات</string>
+    <string name="settings_interaction">باہمی رابطہ</string>
+    <string name="settings_cross_profile_file_chooser">فائل شٹل</string>
+    <string name="settings_cross_profile_file_chooser_desc">آن ہونے پر آپ مین پروفائل سے Shelter کی فائلیں (اور اس کے برعکس) براؤز / دیکھ / منتخب / کاپی کر سکیں گے، لیکن صرف Documents UI (آپ کے لانچر پر Files یا Documents نام سے) یا Documents UI کو سپورٹ کرنے والی ایپس کے ذریعے (انہیں صرف ان فائلوں تک عارضی رسائی ملتی ہے جو آپ Documents UI میں چنیں)، جبکہ فائل سسٹم کی علیحدگی برقرار رہتی ہے۔</string>
+    <string name="settings_block_contacts_searching">رابطوں کی تلاش بلاک کریں</string>
+    <string name="settings_block_contacts_searching_desc">مین پروفائل کو دفتری پروفائل کے اندر موجود رابطوں تک رسائی نہ دیں۔</string>
+    <string name="settings_payment_stub">ادائیگی سروس اسٹب</string>
+    <string name="settings_payment_stub_desc">مین پروفائل میں ایک جعلی NFC ادائیگی سروس آن کریں، تاکہ ترتیبات - NFC کے تحت “کنٹیکٹ لیس ادائیگیاں” کا آپشن فعال ہو جائے اور آپ دفتری پروفائل کے اندر کوئی ادائیگی ایپ چن سکیں۔ یہ Android کے ایک بگ کا حل ہے جس کی وجہ سے مین پروفائل میں کوئی ادائیگی ایپ نہ ہو تو دفتری پروفائل کے اندر ادائیگی ایپ چننا ناممکن ہوتا ہے۔</string>
+    <string name="settings_services">سروسز</string>
+    <string name="settings_auto_freeze_service">آٹو فریز سروس</string>
+    <string name="settings_auto_freeze_service_desc">اسکرین لاک ہونے پر “غیر منجمد کرنے اور کھولنے کا شارٹ کٹ” سے کھولی گئی ایپس کو خود بخود منجمد کریں۔</string>
+    <string name="settings_auto_freeze_delay">آٹو فریز میں تاخیر</string>
+    <string name="settings_dont_freeze_foreground">سامنے چلنے والی ایپس چھوڑ دیں</string>
+    <string name="settings_dont_freeze_foreground_desc">اسکرین لاک کرتے وقت سامنے چلنے والی ایپس (جن کی کوئی اسکرین نظر آ رہی ہو) کو منجمد نہ کریں۔ یہ میوزک پلیئر جیسی ایپس کے لیے کارآمد ہے، لیکن بعد میں آپ کو انہیں “اکٹھے منجمد کرنے کا شارٹ کٹ” سے خود منجمد کرنا ہوگا۔</string>
+    <string name="settings_about">تعارف</string>
+    <string name="settings_version">ورژن</string>
+    <string name="settings_source_code">سورس کوڈ</string>
+    <string name="settings_fork">Shelter Plus، از Essam</string>
+    <string name="settings_original_project">اصل Shelter، از Peter Cai (PeterCxy)</string>
+    <string name="settings_translate">ترجمہ کریں</string>
+    <string name="settings_bug_report">بگ رپورٹ / مسائل کی فہرست</string>
+    <string name="settings_donate">Shelter Plus کی مدد کریں</string>
+
+    <!-- Toast Long Texts -->
+    <string name="provision_finished">Shelter کا سیٹ اپ مکمل ہو گیا۔ اب Shelter دوبارہ شروع ہو رہا ہے۔ اگر Shelter خود شروع نہ ہو تو اسے اپنے لانچر سے دوبارہ کھول لیں۔</string>
+    <string name="msg_device_unsupported">اجازت نہیں ملی یا یہ فون سپورٹ نہیں ہوتا</string>
+    <string name="work_profile_not_found">دفتری پروفائل نہیں ملی۔ پروفائل دوبارہ بنانے کے لیے ایپ دوبارہ شروع کریں۔</string>
+    <string name="work_profile_provision_failed">دفتری پروفائل نہیں بن سکی۔ Shelter دوبارہ شروع کر کے پھر کوشش کر سکتے ہیں۔</string>
+    <string name="work_mode_disabled">لگتا ہے Shelter شروع کرتے وقت آپ نے ورک موڈ بند کیا ہوا تھا۔ اگر اب آن کر دیا ہے تو Shelter دوبارہ شروع کریں۔</string>
+    <string name="clone_success">ایپ “%s” کامیابی سے کلون ہو گئی</string>
+    <string name="uninstall_success">ایپ “%s” کامیابی سے ان انسٹال ہو گئی</string>
+    <string name="freeze_success">ایپ “%s” کامیابی سے منجمد ہو گئی</string>
+    <string name="unfreeze_success">ایپ “%s” کامیابی سے غیر منجمد ہو گئی</string>
+    <string name="clone_fail_system_app">سسٹم ایپس کو ایسی پروفائل میں کلون نہیں کیا جا سکتا جس پر Shelter کا کنٹرول نہیں۔</string>
+    <string name="uninstall_fail_system_app">جس پروفائل پر Shelter کا کنٹرول نہیں، اس میں سسٹم ایپس ان انسٹال نہیں کی جا سکتیں۔</string>
+    <string name="unsupported_launcher">آپ کے لانچر میں شارٹ کٹس شامل نہیں کیے جا سکتے۔ مزید معلومات کے لیے ڈویلپر سے رابطہ کریں۔</string>
+    <string name="app_context_menu_title">%s کے لیے کارروائیاں</string>
+    <string name="freeze_all_success">“آٹو فریز” فہرست کی تمام ایپس کامیابی سے منجمد ہو گئیں۔</string>
+    <string name="shortcut_create_success">آپ کے لانچر پر شارٹ کٹ بن گیا۔</string>
+    <string name="request_usage_stats">اس کے لیے Shelter کو <b>استعمال کے اعداد و شمار</b> کی اجازت درکار ہے۔ “OK” دبانے کے بعد ڈائیلاگ میں نظر آنے والی <b>دونوں</b> Shelter ایپس کو اجازت دیں۔ ایسا نہ کرنے پر یہ سہولت ٹھیک کام نہیں کرے گی۔</string>
+    <string name="launch_app_fail">ایپ %s نہیں کھولی جا سکتی کیونکہ اس کا کوئی انٹرفیس (GUI) نہیں۔</string>
+    <string name="request_storage_manager">فائل شٹل کے لیے Shelter کو <b>تمام فائلوں</b> تک رسائی درکار ہے۔ “OK” دبانے کے بعد ڈائیلاگ میں نظر آنے والی <b>دونوں</b> (ذاتی / دفتری) Shelter ایپس کو اجازت دیں۔</string>
+    <string name="request_system_alert">فائل شٹل کے صحیح کام کرنے کے لیے Shelter کو <b>دیگر ایپس کے اوپر ڈسپلے</b> کی اجازت درکار ہے۔ “OK” دبانے کے بعد ڈائیلاگ میں نظر آنے والی <b>دونوں</b> (ذاتی / دفتری) Shelter ایپس کو اجازت دیں۔ یہ اجازت بیک گراؤنڈ میں فائل شٹل سروسز شروع کرنے کے لیے استعمال ہوتی ہے۔</string>
+
+    <!-- MIUI -->
+    <string name="miui_cannot_clone">MIUI پر غیر سسٹم ایپس کو دوسری پروفائل میں کلون کرنا فی الحال ممکن نہیں۔ اپنے سسٹم کا ایپ اسٹور (مثلاً <b>Play Store</b>) دوسری پروفائل میں کلون کریں اور پھر وہاں سے ایپس انسٹال کریں۔</string>
+    <string name="continue_anyway">پھر بھی جاری رکھیں</string>
+
+    <!-- Formats -->
+    <string name="format_minutes">%d منٹ</string>
+    <string name="settings_shizuku_clone">Clone Apps Using Shizuku</string>
+    <string name="settings_shizuku_clone_desc">سسٹم انسٹالر کے بغیر، Shizuku کے ذریعے انسٹال شدہ ایپ کو دوسری پروفائل کے لیے دستیاب کر کے ایپس کلون کریں۔ اگر آپ کے سسٹم کا انسٹالر دفتری پروفائل کے اندر بار بار تصدیق یا آپ کا پاس ورڈ مانگتا رہے اور کبھی مکمل نہ ہو (مثلاً Honor MagicOS) تو یہ استعمال کریں۔ اس کے لیے Shizuku کا چلنا ضروری ہے، اور یہ ADB / Shizuku کو دفتری پروفائل تک رسائی دیتا ہے۔</string>
+    <string name="shizuku_not_running">Shelter کا Shizuku سے رابطہ نہیں ہو پا رہا۔ پہلے Shizuku شروع کریں۔ اگر یہ پہلے سے چل رہا ہے تو یہ Shelter کے بعد شروع ہوا تھا: اس سے جڑنے کے لیے Shelter دوبارہ شروع کریں۔ آپ اس کی جگہ سسٹم انسٹالر بھی استعمال کر سکتے ہیں۔</string>
+    <string name="shizuku_restart_shelter">Shelter دوبارہ شروع کریں</string>
+    <string name="shizuku_permission_denied">Shelter کو Shizuku استعمال کرنے کی اجازت نہیں ملی۔</string>
+    <string name="shizuku_cloning">Shizuku کے ذریعے “%s” کلون ہو رہی ہے…</string>
+    <string name="shizuku_clone_failed">Shizuku کے ذریعے کلون ناکام ہو گیا:\n\n%s</string>
+    <string name="shizuku_use_system_installer">سسٹم انسٹالر استعمال کریں</string>
+    <string name="install_failed">کارروائی ناکام ہو گئی: %s</string>
+    <string name="settings_screenshot_sync">Sync Work Screenshots</string>
+    <string name="settings_screenshot_sync_desc">دفتری پروفائل کے اندر لیا گیا ہر اسکرین شاٹ مین پروفائل کی گیلری اور کلپ بورڈ میں کاپی کریں۔ جب یہ آن ہو، Shelter دونوں پروفائلز میں چلتا رہتا ہے اور ایک اطلاع دکھاتا ہے۔</string>
+    <string name="screenshot_sync_needs_overlay">آپ کسی دوسری ایپ میں ہوں تب بھی اسکرین شاٹ مین پروفائل تک پہنچانے کے لیے، دفتری پروفائل والے Shelter کو <b>دیگر ایپس کے اوپر ڈسپلے</b> کی اجازت درکار ہے۔\n\nOK دبائیں، اگر فہرست میں <b>دفتری</b> ٹیب ہو تو اسے کھولیں، <b>Shelter</b> کو اجازت دیں، پھر واپس آ کر یہ ترتیب دوبارہ آن کریں۔</string>
+    <string name="screenshot_sync_notification_title">اسکرین شاٹ سنک آن ہے</string>
+    <string name="screenshot_sync_notification_desc">دفتری اسکرین شاٹس آپ کی مین گیلری اور کلپ بورڈ میں کاپی ہوتے ہیں۔</string>
+    <string name="settings_screen_unavailable">یہ ترتیبات والی اسکرین آپ کے فون پر دستیاب نہیں۔</string>
+    <string name="settings_work_profile">دفتری پروفائل</string>
+    <string name="settings_page_sharing">پروفائلز کے درمیان شیئرنگ</string>
+    <string name="settings_page_sharing_desc">کلپ بورڈ، شیئر مینو، لنکس، کالر ID</string>
+    <string name="settings_page_privacy">رازداری اور پابندیاں</string>
+    <string name="settings_page_privacy_desc">اسکرین شاٹس، کیمرا، مقام، انسٹالیشن، بیک اپ</string>
+    <string name="settings_page_security">لاک اور سیکیورٹی</string>
+    <string name="settings_page_security_desc">دفتری لاک، مٹانے سے تحفظ، پروفائل کا نام بدلیں یا اسے حذف کریں</string>
+    <string name="settings_page_network">نیٹ ورک</string>
+    <string name="settings_page_network_desc">ہمیشہ آن VPN، سرٹیفکیٹس</string>
+    <string name="command_failed">یہ کام نہیں ہوا: %s</string>
+    <string name="work_profile_unreachable">Shelter اس وقت دفتری پروفائل تک نہیں پہنچ پا رہا۔ Shelter بند کر کے دوبارہ کھولیں۔</string>
+    <string name="category_clipboard">کلپ بورڈ</string>
+    <string name="category_share_menu">شیئر مینو</string>
+    <string name="category_links">لنکس</string>
+    <string name="category_other_sharing">دیگر</string>
+    <string name="category_work_apps_may">دفتری پروفائل کے اندر</string>
+    <string name="category_lockdown">لاک ڈاؤن</string>
+    <string name="category_backup">بیک اپ</string>
+    <string name="category_work_lock">دفتری پروفائل کا لاک</string>
+    <string name="category_profile">پروفائل</string>
+    <string name="category_vpn">VPN</string>
+    <string name="category_certificates">سرٹیفکیٹس</string>
+    <string name="policy_block_clipboard_out">دفتری مواد باہر پیسٹ کرنا بلاک کریں</string>
+    <string name="policy_block_clipboard_out_desc">دفتری ایپ میں کاپی کی گئی چیز اب ذاتی ایپ میں پیسٹ نہیں ہو سکے گی۔ ذاتی سے دفتری میں کاپی کرنا چلتا رہے گا۔</string>
+    <string name="policy_share_work_to_personal">دفتری ایپس ذاتی ایپس کو شیئر کر سکتی ہیں</string>
+    <string name="policy_share_work_to_personal_desc">دفتری ایپس کے شیئر مینو میں ذاتی ایپس نظر آتی ہیں۔</string>
+    <string name="policy_share_personal_to_work">ذاتی ایپس دفتری ایپس کو شیئر کر سکتی ہیں</string>
+    <string name="policy_share_personal_to_work_desc">ذاتی ایپس کے شیئر مینو میں دفتری ایپس نظر آتی ہیں۔ بند ہونے پر دفتری ایپس ذاتی ایپس کی فائلیں بھی منتخب نہیں کر سکتیں۔</string>
+    <string name="policy_links_work_to_personal_web">ویب لنکس: دفتری سے ذاتی</string>
+    <string name="policy_links_work_to_personal_web_desc">دفتری ایپ میں ٹیپ کیا گیا ویب لنک ذاتی براؤزر میں کھل سکتا ہے۔ Android یہ صرف تب دیتا ہے جب دفتری پروفائل میں اپنا کوئی براؤزر نہ ہو۔</string>
+    <string name="policy_links_work_to_personal_other">نقشے، ای میل اور فون لنکس: دفتری سے ذاتی</string>
+    <string name="policy_links_personal_to_work_other">نقشے، ای میل اور فون لنکس: ذاتی سے دفتری</string>
+    <string name="policy_links_other_desc">پتے، ای میل ایڈریس، فون نمبرز اور ٹیکسٹ میسج لنکس۔</string>
+    <string name="policy_block_caller_id">کالر ID سے دفتری رابطے چھپائیں</string>
+    <string name="policy_block_caller_id_desc">آنے والی کالز پر اب وہ نام نہیں دکھیں گے جو صرف دفتری پروفائل میں محفوظ ہیں۔</string>
+    <string name="policy_allow_bluetooth_sharing">دفتری ایپس سے Bluetooth شیئرنگ کی اجازت دیں</string>
+    <string name="policy_allow_bluetooth_sharing_desc">دفتری پروفائل میں Android اسے بلاک رکھتا ہے جب تک یہاں اجازت نہ دی جائے۔</string>
+    <string name="policy_block_notification_listeners">دفتری اطلاعات ذاتی ایپس سے دور رکھیں</string>
+    <string name="policy_block_notification_listeners_desc">اطلاعات تک رسائی والی ذاتی ایپس (مثلاً واچ ایپس) اب دفتری اطلاعات نہیں دیکھ سکیں گی۔</string>
+    <string name="policy_block_screenshots">اسکرین شاٹس بلاک کریں</string>
+    <string name="policy_block_screenshots_desc">دفتری ایپس کا اسکرین شاٹ یا ریکارڈنگ نہیں لی جا سکتی۔ اس سے اسکرین شاٹ سنک بھی رک جاتا ہے، کیونکہ سنک کرنے کو کچھ نہیں رہتا۔</string>
+    <string name="policy_block_camera">کیمرا بند کریں</string>
+    <string name="policy_block_camera_desc">کوئی دفتری ایپ کیمرا استعمال نہیں کر سکتی۔</string>
+    <string name="policy_block_location">مقام بند کریں</string>
+    <string name="policy_block_location_desc">کوئی دفتری ایپ آپ کا مقام نہیں پڑھ سکتی۔</string>
+    <string name="policy_block_printing">پرنٹنگ بلاک کریں</string>
+    <string name="policy_hide_lockscreen_notifications">لاک اسکرین پر دفتری اطلاعات کا مواد چھپائیں</string>
+    <string name="policy_hide_lockscreen_notifications_desc">لاک اسکرین بتاتی ہے کہ کچھ آیا ہے، یہ نہیں کہ اس میں کیا لکھا ہے۔</string>
+    <string name="policy_block_add_accounts">اکاؤنٹس شامل کرنا بلاک کریں</string>
+    <string name="policy_block_add_accounts_desc">دفتری پروفائل میں کوئی اکاؤنٹ نہ شامل کیا جا سکتا ہے نہ ہٹایا جا سکتا ہے۔</string>
+    <string name="policy_block_install_apps">ایپس انسٹال کرنا بلاک کریں</string>
+    <string name="policy_block_install_apps_desc">جب تک آپ اسے بند نہ کریں، دفتری پروفائل میں کچھ بھی انسٹال یا کلون نہیں کیا جا سکتا۔</string>
+    <string name="policy_block_uninstall_apps">ایپس ان انسٹال کرنا بلاک کریں</string>
+    <string name="policy_block_uninstall_apps_desc">جب تک آپ اسے بند نہ کریں، دفتری پروفائل سے کوئی ایپ ہٹائی نہیں جا سکتی۔</string>
+    <string name="policy_block_unknown_sources">ایپ اسٹور کے باہر سے انسٹالیشن بلاک کریں</string>
+    <string name="policy_block_unknown_sources_desc">سسٹم انسٹالر کے ذریعے کلون کرنا بھی بلاک ہو جاتا ہے۔ Shizuku کے ذریعے کلون کرنا چلتا رہتا ہے۔</string>
+    <string name="policy_backup_service">دفتری پروفائل کے لیے Android بیک اپ</string>
+    <string name="policy_backup_service_desc">ایسی پروفائل میں Android اپنا بیک اپ بند رکھتا ہے۔ اسے آن کرنے کے بعد کچھ بیک اپ ہوتا ہے یا نہیں، یہ آپ کے فون کی بیک اپ سروس پر منحصر ہے۔</string>
+    <string name="security_set_work_lock">دفتری پروفائل کو اس کا اپنا لاک دیں</string>
+    <string name="security_set_work_lock_desc">سسٹم کی وہ اسکرین کھولتا ہے جہاں آپ دفتری ایپس کے لیے الگ PIN، پیٹرن یا پاس ورڈ چنتے ہیں۔</string>
+    <string name="security_lock_now">دفتری پروفائل ابھی لاک کریں</string>
+    <string name="security_lock_now_desc">دفتری ایپس کو دفتری لاک کے پیچھے بند کر دیتا ہے۔ اگر دفتری پروفائل کا اپنا لاک نہ ہو تو یہ پورا فون لاک کر دیتا ہے۔</string>
+    <string name="security_locked">دفتری پروفائل لاک ہو گئی</string>
+    <string name="security_wipe_after_failures">غلط ان لاک کوششوں کے بعد دفتری پروفائل حذف کریں</string>
+    <string name="security_wipe_never">کبھی نہیں</string>
+    <string name="security_wipe_after_n">دفتری لاک پر %d غلط کوششوں کے بعد</string>
+    <string name="security_rename_profile">دفتری پروفائل کا نام بدلیں</string>
+    <string name="security_rename_profile_desc">وہ نام جو Android ترتیبات میں اس کے لیے دکھاتا ہے۔</string>
+    <string name="security_rename_profile_hint">نیا نام</string>
+    <string name="security_renamed">دفتری پروفائل کا نام بدل گیا</string>
+    <string name="security_delete_profile">دفتری پروفائل حذف کریں</string>
+    <string name="security_delete_profile_desc">پروفائل کو اس کے اندر کی ہر ایپ اور فائل سمیت ہٹا دیتا ہے۔</string>
+    <string name="security_delete_profile_warning">یہ دفتری پروفائل اور اس میں موجود سب کچھ حذف کر دیتا ہے: ایپس، ان کا ڈیٹا، تصاویر اور فائلیں۔ اسے واپس نہیں کیا جا سکتا۔\n\nجو کچھ رکھنا چاہتے ہیں پہلے باہر کاپی کر لیں: فائل منیجر سے (اس میں دفتری پروفائل کا ٹیب ہوتا ہے)، یا فائلیں “Send to personal profile” پر شیئر کر کے۔</string>
+    <string name="security_delete_profile_continue">جاری رکھیں</string>
+    <string name="security_delete_profile_confirm">کیا واقعی دفتری پروفائل ابھی حذف کرنی ہے؟</string>
+    <string name="security_delete_profile_yes">حذف کریں</string>
+    <string name="security_profile_deleted">دفتری پروفائل حذف ہو گئی</string>
+    <string name="network_always_on_vpn">دفتری پروفائل کے لیے ہمیشہ آن VPN</string>
+    <string name="network_always_on_vpn_off">بند</string>
+    <string name="network_always_on_vpn_on">%s</string>
+    <string name="network_always_on_vpn_on_lockdown">%s، اس کے بغیر کوئی ٹریفک نہیں</string>
+    <string name="network_no_vpn_apps">دفتری پروفائل میں کوئی VPN ایپ نہیں۔ دفتری پروفائل کا اپنا VPN ہوتا ہے، ذاتی والے سے الگ۔ پہلے اپنی VPN ایپ دفتری پروفائل میں کلون کریں۔</string>
+    <string name="network_vpn_lockdown_question">جب بھی یہ VPN منسلک نہ ہو، دفتری ایپس کی ساری ٹریفک بلاک کر دی جائے؟</string>
+    <string name="network_vpn_lockdown_yes">VPN کے بغیر بلاک کریں</string>
+    <string name="network_vpn_lockdown_no">VPN کے بغیر اجازت دیں</string>
+    <string name="network_vpn_settings">دفتری پروفائل کی VPN ترتیبات</string>
+    <string name="network_vpn_settings_desc">دفتری پروفائل کے لیے سسٹم کی اسکرین کھولتا ہے۔</string>
+    <string name="network_install_ca">CA سرٹیفکیٹ انسٹال کریں</string>
+    <string name="network_install_ca_desc">سرٹیفکیٹ فائل (PEM یا DER) منتخب کریں۔ پھر دفتری ایپس اس پر بھروسہ کریں گی۔</string>
+    <string name="network_installed_ca">انسٹال شدہ سرٹیفکیٹس</string>
+    <plurals name="network_ca_count">
+        <item quantity="one">%d سرٹیفکیٹ</item>
+        <item quantity="other">%d سرٹیفکیٹس</item>
+    </plurals>
+    <string name="network_no_ca">کوئی سرٹیفکیٹ انسٹال نہیں کیا گیا۔</string>
+    <string name="network_remove_all_ca">سب ہٹائیں</string>
+    <string name="network_ca_too_large">یہ فائل سرٹیفکیٹ ہونے کے لیے بہت بڑی ہے۔</string>
+    <string name="network_ca_installed">انسٹال ہو گیا: %s</string>
+
+    <!-- App management -->
+    <string name="list_item_suspended">[موقوف] %s</string>
+    <string name="list_item_not_installed">[آن نہیں] %s</string>
+    <string name="unfreeze_all">سب غیر منجمد کریں</string>
+    <string name="groups">گروپس</string>
+    <string name="groups_empty">ابھی کوئی گروپ نہیں۔ Shelter ٹیب میں کسی ایپ کو دیر تک دبائیں، ساتھ رہنے والی ایپس منتخب کریں اور “گروپ میں شامل کریں” چنیں۔ پھر پورے گروپ کو ایک ہی بار میں منجمد یا غیر منجمد کیا جا سکتا ہے۔</string>
+    <plurals name="group_entry">
+        <item quantity="one">%1$s (%2$d ایپ)</item>
+        <item quantity="other">%1$s (%2$d ایپس)</item>
+    </plurals>
+    <string name="group_new">نیا گروپ…</string>
+    <string name="group_name_hint">نام، مثلاً بینکنگ</string>
+    <string name="group_added">“%s” میں شامل کر دیا گیا</string>
+    <string name="group_freeze">گروپ منجمد کریں</string>
+    <string name="group_unfreeze">گروپ غیر منجمد کریں</string>
+    <string name="group_members">اس گروپ کی ایپس</string>
+    <string name="group_delete">گروپ حذف کریں</string>
+    <string name="group_deleted">گروپ “%s” حذف ہو گیا۔ اس کی ایپس کو کچھ نہیں ہوا۔</string>
+    <string name="sort_filter">ترتیب اور فلٹر</string>
+    <string name="sort_title">ترتیب</string>
+    <string name="filter_title">دکھائیں</string>
+    <string-array name="sort_modes">
+        <item>نام کے لحاظ سے، منجمد ایپس آخر میں</item>
+        <item>نام کے لحاظ سے</item>
+        <item>نام کے لحاظ سے، منجمد ایپس پہلے</item>
+        <item>حال ہی میں انسٹال یا اپ ڈیٹ ہونے والی پہلے</item>
+    </string-array>
+    <string-array name="filter_modes">
+        <item>تمام ایپس</item>
+        <item>صرف منجمد ایپس</item>
+        <item>جو ایپس منجمد نہیں</item>
+        <item>صرف موقوف ایپس</item>
+        <item>آپ کی انسٹال کردہ ایپس (سسٹم ایپس نہیں)</item>
+    </string-array>
+    <string name="essentials">سسٹم ایپس آن کریں</string>
+    <string name="essentials_title">دفتری پروفائل میں موجود نہیں</string>
+    <string name="essentials_turn_on">آن کریں</string>
+    <string name="essentials_all_on">عام سسٹم ایپس (فائلیں، کیمرا، گیلری، رابطے، براؤزر، کیلنڈر، گھڑی، فون، کی بورڈ) دفتری پروفائل میں پہلے سے آن ہیں۔</string>
+    <string name="essentials_none">اس فون پر عام قسم کی کوئی سسٹم ایپ نہیں ملی۔</string>
+    <plurals name="essentials_done">
+        <item quantity="one">%d ایپ دفتری پروفائل میں آن ہو گئی</item>
+        <item quantity="other">%d ایپس دفتری پروفائل میں آن ہو گئیں</item>
+    </plurals>
+    <string name="essential_files">فائلیں</string>
+    <string name="essential_camera">کیمرا</string>
+    <string name="essential_gallery">گیلری</string>
+    <string name="essential_contacts">رابطے</string>
+    <string name="essential_browser">براؤزر</string>
+    <string name="essential_calendar">کیلنڈر</string>
+    <string name="essential_clock">گھڑی</string>
+    <string name="essential_phone">فون</string>
+    <string name="essential_settings">ترتیبات</string>
+    <string name="essential_keyboard">کی بورڈ</string>
+    <string name="freeze_help">منجمد کرنا کیا کرتا ہے</string>
+    <string name="freeze_help_text">منجمد: ایپ مکمل طور پر بند ہو جاتی ہے۔ یہ نہ چل سکتی ہے، نہ خود شروع ہو سکتی ہے، نہ اطلاعات دکھا سکتی ہے، نہ ڈیٹا استعمال کر سکتی ہے، اور اس کا آئیکن ہوم اسکرین سے غائب ہو جاتا ہے۔ کچھ حذف نہیں ہوتا: غیر منجمد کریں اور سب کچھ واپس۔ یہ “زبردستی روکیں” سے زیادہ مضبوط ہے، جسے ایپ خود دوبارہ شروع ہو کر بے اثر کر سکتی ہے۔\n\nموقوف: ایپ نہ چل سکتی ہے نہ اطلاع دے سکتی ہے، لیکن اس کا آئیکن، ویجٹس اور ترتیبات اپنی جگہ رہتی ہیں۔ آئیکن سرمئی ہو جاتا ہے اور کھولنے پر ایک نوٹس دکھتا ہے۔ اگر آپ نہیں چاہتے کہ ہر بار ہوم اسکرین کی ترتیب بدلے تو یہ استعمال کریں۔\n\nآٹو فریز: جن ایپس پر آپ نشان لگائیں، وہ اسکرین لاک ہونے کے بعد خود بخود منجمد ہو جاتی ہیں۔\n\nمنجمد یا موقوف ایپ کو پیغامات نہیں ملتے۔ جس ایپ سے آپ کو خبر ملنی ضروری ہو اسے منجمد نہ کریں۔</string>
+    <string name="batch_select_all">سب منتخب کریں</string>
+    <string name="batch_freeze">منجمد کریں</string>
+    <string name="batch_unfreeze">غیر منجمد کریں</string>
+    <string name="batch_suspend">موقوف کریں (آئیکنز رہیں)</string>
+    <string name="batch_unsuspend">دوبارہ شروع کریں</string>
+    <string name="batch_add_to_group">گروپ میں شامل کریں…</string>
+    <string name="batch_auto_freeze">آٹو فریز میں شامل کریں</string>
+    <string name="batch_nothing_to_do">منتخب ایپس میں سے کسی پر یہ کام نہیں ہو سکتا (سسٹم ایپس ہٹائی نہیں جا سکتیں)۔</string>
+    <plurals name="batch_frozen">
+        <item quantity="one">%d ایپ منجمد ہو گئی</item>
+        <item quantity="other">%d ایپس منجمد ہو گئیں</item>
+    </plurals>
+    <plurals name="batch_unfrozen">
+        <item quantity="one">%d ایپ غیر منجمد ہو گئی</item>
+        <item quantity="other">%d ایپس غیر منجمد ہو گئیں</item>
+    </plurals>
+    <plurals name="batch_suspended">
+        <item quantity="one">%d ایپ موقوف ہو گئی</item>
+        <item quantity="other">%d ایپس موقوف ہو گئیں</item>
+    </plurals>
+    <plurals name="batch_unsuspended">
+        <item quantity="one">%d ایپ دوبارہ شروع ہو گئی</item>
+        <item quantity="other">%d ایپس دوبارہ شروع ہو گئیں</item>
+    </plurals>
+    <plurals name="batch_auto_freeze_done">
+        <item quantity="one">%d ایپ آٹو فریز میں شامل ہو گئی</item>
+        <item quantity="other">%d ایپس آٹو فریز میں شامل ہو گئیں</item>
+    </plurals>
+    <string name="suspend_app">موقوف کریں (آئیکن رہے)</string>
+    <string name="unsuspend_app">دوبارہ شروع کریں</string>
+    <string name="manage_app">انتظام…</string>
+    <string name="move_to_work_profile">دفتری پروفائل میں منتقل کریں</string>
+    <string name="move_to_work_profile_desc">“%s” دفتری پروفائل میں کلون ہو گی، پھر Android آپ سے اسے ذاتی پروفائل سے ان انسٹال کرنے کا پوچھے گا۔\n\nصرف ایپ منتقل ہوتی ہے۔ اس کا ڈیٹا منتقل نہیں ہو سکتا: دفتری پروفائل والی کاپی خالی شروع ہوتی ہے، اور ذاتی کاپی کا ڈیٹا ان انسٹال ہونے پر حذف ہو جاتا ہے۔</string>
+    <string name="next_steps_title">“%s” دفتری پروفائل میں ہے</string>
+    <string name="next_step_shortcut">ہوم اسکرین پر شارٹ کٹ شامل کریں</string>
+    <string name="next_step_manage">اس کی اجازتیں اور ترتیبات دیکھیں</string>
+    <string name="next_step_keyboard">اسے دفتری پروفائل میں کی بورڈ کے طور پر استعمال کریں</string>
+    <string name="next_steps_done">ہو گیا</string>
+    <string name="next_steps_never">دوبارہ نہ دکھائیں</string>
+    <string name="manage_unavailable">یہ ایپ دفتری پروفائل میں نہیں ملی۔</string>
+    <string name="manage_about">تعارف</string>
+    <string name="manage_version">%1$s\nورژن %2$s</string>
+    <string name="manage_updates">اپ ڈیٹس</string>
+    <string name="manage_updates_shared">یہ وہی ایپ ہے جو آپ کی ذاتی پروفائل میں ہے، فون پر ایک ہی بار محفوظ۔ اپ ڈیٹ ہونے پر دونوں ایک ساتھ اپ ڈیٹ ہوتی ہیں۔ صرف ڈیٹا الگ ہوتا ہے۔</string>
+    <string name="manage_updates_work_only">یہ ایپ صرف دفتری پروفائل میں ہے۔ یہ دفتری پروفائل کے اندر کے ایپ اسٹور سے، یا اس میں نیا ورژن انسٹال کر کے اپ ڈیٹ ہوتی ہے۔</string>
+    <string name="manage_app_info">System app info of the work copy</string>
+    <string name="manage_app_info_desc">دفتری پروفائل والی کاپی کا اسٹوریج، بیٹری، اجازتیں اور زبردستی روکنا۔</string>
+    <string name="manage_notifications">دفتری کاپی کی اطلاعات</string>
+    <string name="manage_notifications_desc">دفتری پروفائل والی کاپی کی اطلاعات کی ترتیبات کھولتا ہے۔</string>
+    <string name="manage_state">کنٹرول</string>
+    <string name="manage_is_frozen">یہ ایپ منجمد ہے</string>
+    <string name="manage_is_frozen_desc">اسے موقوف یا دوبارہ شروع کرنے کے لیے پہلے ایپ فہرست سے غیر منجمد کریں۔</string>
+    <string name="manage_suspended">موقوف</string>
+    <string name="manage_suspended_desc">ایپ کھل نہیں سکتی اور خاموش رہتی ہے، لیکن اس کا آئیکن، ویجٹس اور ترتیبات برقرار رہتی ہیں۔</string>
+    <string name="manage_suspend_refused">Android اس ایپ کو موقوف کرنے کی اجازت نہیں دیتا۔</string>
+    <string name="manage_restart">ایپ دوبارہ شروع کریں</string>
+    <string name="manage_restart_desc">ایپ جو کچھ چلا رہی ہے سب روک دیتا ہے۔ اگلی بار کھولنے پر یہ نئے سرے سے شروع ہوتی ہے۔</string>
+    <string name="manage_restart_done">“%s” روک دی گئی</string>
+    <string name="manage_reset">ایپ ری سیٹ کریں</string>
+    <string name="manage_reset_desc">دفتری پروفائل والی کاپی کا ڈیٹا حذف کرتا ہے۔ ذاتی کاپی کو کچھ نہیں ہوتا۔</string>
+    <string name="manage_reset_confirm">دفتری پروفائل کے اندر “%s” کا سارا ڈیٹا حذف کریں؟ اس کاپی کے اکاؤنٹس، ترتیبات اور فائلیں ختم ہو جائیں گی۔ اسے واپس نہیں کیا جا سکتا۔</string>
+    <string name="manage_reset_button">ڈیٹا حذف کریں</string>
+    <string name="manage_reset_done">“%s” کا ڈیٹا حذف ہو رہا ہے</string>
+    <string name="manage_uninstall_blocked">ان انسٹال ہونے سے بچائیں</string>
+    <string name="manage_uninstall_blocked_desc">جب تک آپ اسے بند نہ کریں، دفتری پروفائل والی کاپی ان انسٹال نہیں ہو سکتی۔</string>
+    <string name="manage_calendar">اس کا دفتری کیلنڈر ذاتی پروفائل میں دکھائیں</string>
+    <string name="manage_calendar_desc">کیلنڈر ایپس کے لیے: آپ کی ذاتی پروفائل والی وہی ایپ دفتری پروفائل کے ایونٹس دکھا سکتی ہے۔</string>
+    <string name="manage_permissions">اجازتیں</string>
+    <string name="manage_permissions_hint">پوچھے جانے کی بجائے ایپ کے لیے خود فیصلہ کریں۔ Android، Shelter کو کوئی بھی اجازت رد کرنے دیتا ہے، لیکن کیمرا، مائیکروفون، مقام یا جسمانی سینسرز کی اجازت دینے نہیں دیتا: یہ اجازتیں آپ خود دیتے ہیں جب ایپ پوچھتی ہے۔</string>
+    <string name="permission_state_default">ایپ کو پوچھنے دیں</string>
+    <string name="permission_state_granted">ہمیشہ اجازت دیں</string>
+    <string name="permission_state_denied">ہمیشہ رد کریں</string>
+    <string name="permission_now_granted">ابھی اجازت ہے</string>
+    <string name="permission_now_denied">ابھی اجازت نہیں</string>
+    <string name="permission_policy">جب کوئی دفتری ایپ اجازت مانگے</string>
+    <string name="permission_policy_prompt">مجھ سے پوچھیں (عام)</string>
+    <string name="permission_policy_deny">خود بخود رد کریں</string>
+    <string name="permission_policy_grant">خود بخود اجازت دیں (کیمرا، مائیکروفون، مقام اور سینسرز کے سوا)</string>
+
+    <!-- Automation -->
+    <string name="settings_page_automation">آٹومیشن</string>
+    <string name="settings_page_automation_desc">شیڈول پر، ری اسٹارٹ کے بعد یا اسکرین بند رہنے پر منجمد کریں؛ ٹائلز، شارٹ کٹس اور دوسری ایپس سے کنٹرول۔</string>
+    <string name="automation_category_what">کیا منجمد ہوتا ہے</string>
+    <string name="automation_scope">وہ ایپس جن پر آٹومیشن کام کرتی ہے</string>
+    <plurals name="automation_scope_list">
+        <item quantity="one">آٹو فریز فہرست (%d ایپ)</item>
+        <item quantity="other">آٹو فریز فہرست (%d ایپس)</item>
+    </plurals>
+    <string name="automation_scope_all">دفتری پروفائل میں آپ کی انسٹال کردہ ہر ایپ</string>
+    <string name="automation_scope_hint">کسی ایپ کو Shelter ٹیب میں اس کے مینو سے آٹو فریز فہرست میں شامل کریں۔ سسٹم ایپس اور زیر استعمال کی بورڈ کبھی خود بخود منجمد نہیں ہوتے۔</string>
+    <string name="automation_category_when">کب</string>
+    <string name="automation_on_boot">ری اسٹارٹ کے بعد منجمد کریں</string>
+    <string name="automation_on_boot_desc">فون آن ہونے کے بعد، جب تک آپ Shelter نہ کھولیں، اوپر والی کوئی چیز نہیں چلتی۔</string>
+    <string name="automation_schedule_freeze">روزانہ اس وقت منجمد کریں</string>
+    <string name="automation_schedule_unfreeze">روزانہ اس وقت غیر منجمد کریں</string>
+    <string name="automation_screen_off">اسکرین اتنی دیر بند رہے تو منجمد کریں</string>
+    <string name="automation_off">بند</string>
+    <string name="automation_switch_off">بند کریں</string>
+    <plurals name="automation_minutes">
+        <item quantity="one">%d منٹ</item>
+        <item quantity="other">%d منٹ</item>
+    </plurals>
+    <string name="automation_timing_hint">کچھ فونز پر، جب فون استعمال میں نہ ہو، Android یہ کام چند منٹ دیر سے کرتا ہے۔ “اسکرین بند” کے لیے دفتری پروفائل کے اندر Shelter کی ایک خاموش اطلاع دکھائی جاتی ہے، اسی کی مدد سے اسے اسکرین بند ہونے کا پتہ چلتا ہے۔</string>
+    <string name="automation_notification_title">خودکار منجمد کرنا آن ہے</string>
+    <string name="automation_notification_desc">آٹومیشن کی ترتیب کے مطابق Shelter اسکرین بند ہونے یا کسی دفتری ایپ کو چھوڑے جانے پر نظر رکھ رہا ہے۔</string>
+    <string name="automation_category_api">دوسری ایپس</string>
+    <string name="automation_api">Let other apps control Shelter</string>
+    <string name="automation_api_desc">پھر MacroDroid، Tasker اور اس جیسی ایپس منجمد، غیر منجمد، کھول اور لاک کر سکتی ہیں۔ بطور ڈیفالٹ بند: جب یہ آن ہو، فون کی کوئی بھی ایپ یہ درخواستیں بھیج سکتی ہے۔</string>
+    <string name="automation_api_help">MacroDroid یا Tasker سے اسے کیسے استعمال کریں</string>
+    <string name="automation_api_help_desc">ایکشنز اور ان کے پیرامیٹرز کی فہرست۔</string>
+    <string name="automation_api_copy">کاپی کریں</string>
+    <string name="automation_api_text">ٹارگٹ \"Activity\" والا ایک intent پیکیج net.typeblog.shelter، کلاس net.typeblog.shelter.ui.ApiActivity کو، ان میں سے کسی ایک ایکشن کے ساتھ بھیجیں:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(آٹو فریز فہرست)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(دفتری پروفائل میں آپ کی انسٹال کردہ ہر ایپ، زیر استعمال کی بورڈ کے سوا)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (متن): ایپ کا پیکیج نام۔ UNFREEZE_APP میں \"minutes\" (پورا عدد) بھی دیا جا سکتا ہے، تاکہ اتنی دیر بعد ایپ دوبارہ منجمد ہو جائے۔\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (متن): گروپ کا نام۔\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
+    <string name="api_not_allowed">Shelter: دوسری ایپس کا کنٹرول بند ہے (ترتیبات، آٹومیشن)۔</string>
+    <string name="api_no_such_group">Shelter: اس نام کا کوئی گروپ نہیں۔</string>
+    <string name="api_unfrozen">%d ایپس غیر منجمد ہو گئیں</string>
+    <string name="api_frozen">%d ایپس منجمد ہو گئیں</string>
+    <string name="api_screenshot_sync_on">اسکرین شاٹ سنک آن ہے</string>
+    <string name="api_screenshot_sync_off">اسکرین شاٹ سنک بند ہے</string>
+    <string name="shortcut_freeze_and_lock">سب منجمد کریں اور لاک کریں</string>
+    <string name="shortcut_freeze_and_lock_short">منجمد اور لاک</string>
+    <string name="tile_screenshot_sync">دفتری اسکرین شاٹ سنک</string>
+    <string name="timed_unfreeze">کچھ دیر کے لیے غیر منجمد کریں…</string>
+    <string name="timed_unfreeze_title">“%s” کو کتنی دیر کے لیے غیر منجمد کریں</string>
+    <string name="timed_unfreeze_done">“%s” غیر منجمد ہے اور خود ہی دوبارہ منجمد ہو جائے گی</string>
+    <string-array name="timed_unfreeze_choices">
+        <item>15 منٹ</item>
+        <item>1 گھنٹہ</item>
+        <item>4 گھنٹے</item>
+        <item>12 گھنٹے</item>
+    </string-array>
+
+    <!-- Lock, disguise, uninstall protection -->
+    <string name="category_shelter_itself">خود Shelter</string>
+    <string name="app_lock_title">Shelter ان لاک کریں</string>
+    <string name="app_lock_launch_title">دفتری ایپس کھولنے کے لیے ان لاک کریں</string>
+    <string name="app_lock_subtitle">اپنا فنگر پرنٹ، چہرہ یا اسکرین لاک استعمال کریں</string>
+    <string name="app_lock_shelter">Shelter لاک کریں</string>
+    <string name="app_lock_shelter_desc">Shelter کھلنے سے پہلے آپ کا فنگر پرنٹ، چہرہ یا اسکرین لاک مانگیں۔</string>
+    <string name="app_lock_launch">Shelter سے کھولی جانے والی دفتری ایپس لاک کریں</string>
+    <string name="app_lock_launch_desc">جب کوئی شارٹ کٹ، ٹائل یا دوسری ایپ کسی دفتری ایپ کو غیر منجمد کرے یا کھولے تو پہلے پوچھیں۔ آٹو فریز کے ساتھ مل کر یہ ایپ لاک کا کام کرتا ہے: منجمد ایپ کسی اور طریقے سے کھولی نہیں جا سکتی۔</string>
+    <string name="app_lock_unavailable">پہلے فون پر اسکرین لاک لگائیں۔ Shelter فون کی اپنی جانچ استعمال کرتا ہے۔</string>
+    <string name="disguise">ہوم اسکرین پر Shelter کا بھیس بدلیں</string>
+    <string name="disguise_desc">لانچر میں Shelter کو کیلکولیٹر آئیکن کے ساتھ “کیلکولیٹر” کے نام سے دکھاتا ہے۔ سسٹم کی ایپ فہرست میں اب بھی اس کا اصل نام نظر آتا ہے، اور بھیس کے دوران آئیکن کے شارٹ کٹس چھپے رہتے ہیں۔</string>
+    <string name="disguise_changed">ہو گیا۔ Shelter اب بند ہو رہا ہے: اسے اس کے نئے آئیکن سے دوبارہ کھولیں۔ لانچر کو تبدیلی دکھانے میں چند سیکنڈ لگ سکتے ہیں، اور ہوم اسکرین پر آئیکن شاید دوبارہ رکھنا پڑے۔</string>
+    <string name="disguise_label">کیلکولیٹر</string>
+    <string name="uninstall_guard">Shelter کو ان انسٹال ہونے سے بچائیں</string>
+    <string name="uninstall_guard_desc">ذاتی پروفائل سے غلطی سے Shelter ان انسٹال ہو جائے تو دفتری پروفائل اپنے منیجر کے بغیر رہ جاتی ہے۔ جب یہ آن ہو، Android، Shelter کو ان انسٹال کرنے سے انکار کرتا ہے۔ اس سے Shelter کو کوئی اضافی حقوق نہیں ملتے۔</string>
+    <string name="uninstall_guard_explanation">یہ کوئی حقوق نہیں مانگتا۔ یہ بس Android کو Shelter ان انسٹال کرنے سے روکتا ہے، جب تک آپ Shelter کی ترتیبات میں یہ تحفظ بند نہ کریں۔</string>
+
+    <!-- Sending things to the other profile -->
+    <string name="send_to_work">Send to work profile</string>
+    <string name="send_to_personal">Send to personal profile</string>
+    <string name="open_in_work">دفتری پروفائل میں کھولیں</string>
+    <string name="open_in_personal">ذاتی پروفائل میں کھولیں</string>
+    <string name="category_transfer">شیئر مینو میں Shelter</string>
+    <string name="transfer_share_entry">\"Send to work / personal profile\"</string>
+    <string name="transfer_share_entry_desc">ہر ایپ کے شیئر مینو میں Shelter شامل کرتا ہے۔ فائلیں دوسری پروفائل کے Shelter فولڈر (Pictures، Movies، Music یا Download) میں محفوظ ہوتی ہیں، اور متن اس کے کلپ بورڈ میں جاتا ہے۔</string>
+    <string name="transfer_link_entry">“دفتری / ذاتی پروفائل میں کھولیں”</string>
+    <string name="transfer_link_entry_desc">ویب لنکس کے لیے شیئر مینو اور “اس کے ساتھ کھولیں” فہرستوں میں Shelter شامل کرتا ہے، تاکہ لنک دوسری پروفائل کے براؤزر میں کھل سکے۔ جب آپ صرف لنک پر ٹیپ کرتے ہیں تو Android سیدھا آپ کے ڈیفالٹ براؤزر میں جاتا ہے؛ یہ آپشن پانے کے لیے شیئر یا “اس کے ساتھ کھولیں” استعمال کریں۔</string>
+    <string name="transfer_nothing">اس شیئر میں ایسا کچھ نہیں جو Shelter بھیج سکے۔</string>
+    <string name="transfer_what_text">متن</string>
+    <plurals name="transfer_what_files">
+        <item quantity="one">%d فائل</item>
+        <item quantity="other">%d فائلیں</item>
+    </plurals>
+    <string name="transfer_confirm_files">%1$s دوسری پروفائل کے “%2$s” فولڈر میں کاپی کریں؟</string>
+    <string name="transfer_confirm_text">%1$s دوسری پروفائل کے کلپ بورڈ پر رکھیں؟</string>
+    <string name="transfer_delete_originals">بعد میں اصل فائلیں حذف کر دیں (منتقل کریں)</string>
+    <string name="transfer_send">بھیجیں</string>
+    <string name="transfer_sending">بھیجا جا رہا ہے…</string>
+    <string name="transfer_receiving">وصول ہو رہا ہے…</string>
+    <string name="transfer_text_received">اس پروفائل کے کلپ بورڈ میں کاپی ہو گیا</string>
+    <string name="transfer_needs_android_10">فائلیں وصول کرنے کے لیے Android 10 یا اس سے نیا ورژن درکار ہے۔</string>
+    <plurals name="transfer_received">
+        <item quantity="one">%1$d فائل “%2$s” فولڈر میں محفوظ ہو گئی</item>
+        <item quantity="other">%1$d فائلیں “%2$s” فولڈر میں محفوظ ہو گئیں</item>
+    </plurals>
+    <string name="transfer_received_partly">%2$d میں سے %1$d فائلیں محفوظ ہو گئیں۔ باقی پڑھی نہیں جا سکیں۔</string>
+    <plurals name="transfer_delete_failed">
+        <item quantity="one">%d اصل فائل حذف نہیں ہو سکی: جس ایپ سے یہ آئی وہ اس کی اجازت نہیں دیتی۔</item>
+        <item quantity="other">%d اصل فائلیں حذف نہیں ہو سکیں: جس ایپ سے یہ آئیں وہ اس کی اجازت نہیں دیتی۔</item>
+    </plurals>
+    <string name="open_link_none">اس میں کھولنے کے لیے کوئی ویب لنک نہیں۔</string>
+    <string name="open_link_no_browser">اس پروفائل میں لنک کھولنے کے لیے کوئی براؤزر نہیں۔</string>
+
+    <!-- Sync options -->
+    <string name="category_sync">دفتری پروفائل سے سنک</string>
+    <string name="sync_recordings">اسکرین ریکارڈنگز بھی سنک کریں</string>
+    <string name="sync_recordings_desc">دفتری ایپس کے اندر بنی اسکرین ریکارڈنگز، اسکرین شاٹس کی طرح، آپ کی ذاتی پروفائل کے اسی فولڈر میں کاپی ہوتی ہیں۔ اس کے لیے “Sync Work Screenshots” کا آن ہونا ضروری ہے۔</string>
+    <string name="sync_folders">سنک کرنے کے لیے مزید فولڈرز</string>
+    <string name="sync_folders_desc">آپ کے چنے ہوئے فولڈرز میں نئی تصاویر اور ویڈیوز آپ کی ذاتی پروفائل کے اسی فولڈر میں کاپی ہوتی ہیں۔</string>
+    <string name="sync_folders_none">دفتری پروفائل میں ابھی تصاویر یا ویڈیوز والا کوئی فولڈر نہیں۔</string>
+    <string name="sync_delete">صرف ایک کاپی رکھیں</string>
+    <string name="sync_delete_desc">ذاتی پروفائل میں پہنچ جانے کے بعد دفتری پروفائل والی کاپی ہٹا دیں۔</string>
+    <string name="sync_delete_needs_access">Android، Shelter کو دوسری ایپس کی بنائی تصاویر ہٹانے کی اجازت تب ہی دیتا ہے جب Shelter کو دفتری پروفائل کے اندر تمام فائلوں تک رسائی ہو۔ جب تک آپ اجازت نہ دیں، دونوں کاپیاں رکھی جاتی ہیں۔</string>
+    <string name="sync_delete_open_settings">ترتیب کھولیں</string>
+
+    <!-- Shizuku extras -->
+    <string name="apk_install_preparing">فائل پڑھی جا رہی ہے…</string>
+    <string name="apk_install_installing">دفتری پروفائل میں انسٹال ہو رہی ہے…</string>
+    <string name="apk_install_failed">ایپ انسٹال نہیں ہو سکی</string>
+    <string name="apk_install_no_apk">اس فائل میں کوئی APK نہیں۔</string>
+    <string name="apk_install_not_apk">کوئی APK فائل، یا اسپلٹ APK بنڈل (.apks، .xapk، .apkm) منتخب کریں۔</string>
+    <string name="apk_install_bundle_needs_shizuku">اسپلٹ APK بنڈلز (.apks، .xapk، .apkm) صرف Shizuku کے ذریعے انسٹال ہو سکتے ہیں۔ Shizuku شروع کریں اور Shelter کی ترتیبات میں “Clone Apps Using Shizuku” آن کریں۔</string>
+    <string name="personal_freeze">یہیں منجمد کریں (Shizuku)</string>
+    <string name="personal_unfreeze">یہیں غیر منجمد کریں (Shizuku)</string>
+    <string name="manage_keyboard">دفتری پروفائل میں کی بورڈ کے طور پر استعمال کریں</string>
+    <string name="manage_keyboard_desc">یہ کی بورڈ آن کر کے اسے دفتری ایپس کے لیے منتخب کرتا ہے۔ Shizuku چل رہا ہو تو یہ آپ کے لیے ہو جاتا ہے؛ ورنہ دفتری پروفائل کی کی بورڈ فہرست کھل جاتی ہے۔</string>
+    <string name="manage_keyboard_manual">اس فہرست میں کی بورڈ آن کریں، پھر اسے دفتری کی بورڈ کے طور پر چنیں۔</string>
+    <string name="manage_keyboard_done">“%s” اب دفتری پروفائل کا کی بورڈ ہے</string>
+
+    <!-- Internet block, VPN status, data usage -->
+    <string name="category_internet">دفتری ایپس کے لیے انٹرنیٹ</string>
+    <string name="net_vpn_status">اس وقت VPN</string>
+    <string name="net_vpn_status_desc">ذاتی پروفائل: %1$s۔ دفتری پروفائل: %2$s۔</string>
+    <string name="net_vpn_on">VPN پر</string>
+    <string name="net_vpn_off">کوئی VPN نہیں</string>
+    <string name="net_vpn_warning">آپ کی ذاتی ایپس VPN سے گزرتی ہیں، دفتری ایپس نہیں۔ دفتری پروفائل کا اپنا VPN ہوتا ہے: ذاتی پروفائل والا VPN اسے کور نہیں کرتا۔</string>
+    <string name="net_block_all">پوری دفتری پروفائل کا انٹرنیٹ کاٹ دیں</string>
+    <string name="net_block_all_desc">جب تک آپ اسے بند نہ کریں، کوئی دفتری ایپ نیٹ ورک تک نہیں پہنچ سکتی۔ Shelter یہ پروفائل کے VPN کے طور پر کام کر کے کرتا ہے، اس لیے اسے دفتری پروفائل کے اندر کسی اصل VPN کے ساتھ نہیں چلایا جا سکتا۔</string>
+    <string name="net_block_apps">منتخب دفتری ایپس کا انٹرنیٹ بلاک کریں</string>
+    <string name="net_block_apps_desc">صرف آپ کی چنی ہوئی ایپس کا کنکشن ختم ہوتا ہے۔ یہ بھی وہی VPN سلاٹ استعمال کرتا ہے۔</string>
+    <plurals name="net_block_apps_count">
+        <item quantity="one">%d ایپ کے پاس انٹرنیٹ نہیں</item>
+        <item quantity="other">%d ایپس کے پاس انٹرنیٹ نہیں</item>
+    </plurals>
+    <string name="net_block_session">Shelter انٹرنیٹ بلاک</string>
+    <string name="net_block_notification_title">انٹرنیٹ بلاک آن ہے</string>
+    <string name="net_block_notification_desc">Shelter آپ کی چنی ہوئی دفتری ایپس کو نیٹ ورک سے دور رکھتا ہے۔</string>
+    <string name="network_always_on_vpn_block">بند (VPN سلاٹ Shelter کا انٹرنیٹ بلاک استعمال کر رہا ہے)</string>
+    <string name="net_data_usage">دفتری ایپس کا استعمال شدہ ڈیٹا</string>
+    <string name="net_data_usage_desc">ہر ایپ کا، پچھلے 30 دنوں میں۔</string>
+    <string name="net_data_usage_none">پچھلے 30 دنوں میں کسی دفتری ایپ نے کوئی ڈیٹا استعمال نہیں کیا۔</string>
+    <string name="net_data_usage_line">Wi-Fi %1$s · موبائل %2$s</string>
+
+    <!-- Overview, backup and help -->
+    <string name="settings_page_tools">جائزہ، بیک اپ اور مدد</string>
+    <string name="settings_page_tools_desc">کیا سیٹ اپ ہے، Shelter کی ترتیبات کا ایکسپورٹ اور امپورٹ، اور دیر سے آنے والی اطلاعات کے لیے مدد۔</string>
+    <string name="tools_category_overview">جائزہ</string>
+    <string name="tools_dashboard">دفتری پروفائل ایک نظر میں</string>
+    <string name="tools_dashboard_desc">ایپس، لاک، پابندیاں، نیٹ ورک اور سنک۔</string>
+    <string name="dashboard_apps">ایپس: دفتری پروفائل میں %1$d انسٹال (سسٹم ایپس سمیت)، %2$d منجمد، %3$d موقوف۔</string>
+    <string name="dashboard_auto_freeze">آٹو فریز فہرست: %1$d ایپس۔ گروپس: %2$d۔</string>
+    <string name="dashboard_lock_unified">لاک: دفتری پروفائل فون کا اسکرین لاک استعمال کرتی ہے۔</string>
+    <string name="dashboard_lock_separate">لاک: دفتری پروفائل کا اپنا لاک ہے۔</string>
+    <string name="dashboard_policies">ڈیفالٹ سے بدلی گئی پابندیاں: %1$d۔ خودکار منجمد کرنے کے اصول: %2$d۔</string>
+    <string name="dashboard_net_all">نیٹ ورک: پوری دفتری پروفائل کا انٹرنیٹ کٹا ہوا ہے۔</string>
+    <string name="dashboard_net_some">نیٹ ورک: کچھ دفتری ایپس کا انٹرنیٹ بلاک ہے۔</string>
+    <string name="dashboard_vpn">نیٹ ورک: ہمیشہ آن VPN %s۔</string>
+    <string name="dashboard_net_normal">نیٹ ورک: دفتری ایپس عام کنکشن استعمال کرتی ہیں، اپنے کسی VPN کے بغیر۔</string>
+    <string name="dashboard_sync_on">اسکرین شاٹ سنک: آن۔</string>
+    <string name="dashboard_sync_off">اسکرین شاٹ سنک: بند۔</string>
+    <string name="tools_whats_new">اس ورژن میں نیا کیا ہے</string>
+    <string name="whats_new_text">Shelter Plus، Essam کا بنایا ہوا Shelter ہے جس میں Honor / MagicOS کے لیے درستیاں شامل ہیں۔ ان درستیوں کے علاوہ یہ شامل کرتا ہے:\n\n• دفتری پروفائل کی شیئرنگ، رازداری، لاک اور نیٹ ورک کے لیے ترتیبات کے صفحات\n• سب غیر منجمد کرنا، کئی ایپس منتخب کرنا، گروپس، ایپس موقوف کرنا، ہر ایپ کا صفحہ اجازتوں کے اصولوں کے ساتھ\n• شیڈول پر، ری اسٹارٹ کے بعد، مقررہ وقت کے بعد یا اسکرین بند رہنے پر منجمد کرنا\n• فوری ترتیبات کے ٹائلز، آئیکن پر شارٹ کٹس، اور MacroDroid یا Tasker کے لیے ایکشنز\n• Shelter اور دفتری ایپس کھولنے کے لیے لاک، آئیکن کا بھیس، ان انسٹال ہونے سے تحفظ\n• شیئر مینو میں “Send to work / personal profile” اور لنکس دوسری پروفائل میں کھولنا\n• اسکرین ریکارڈنگز اور مزید فولڈرز کا سنک\n• Shizuku کے ساتھ: APK فائلیں اور اسپلٹ APK بنڈلز انسٹال کرنا، ذاتی ایپس منجمد کرنا، دفتری کی بورڈ بدلنا\n• دفتری ایپس کا انٹرنیٹ کاٹنا، ہر ایپ کا ڈیٹا استعمال\n• ان ترتیبات کا ایکسپورٹ اور امپورٹ\n\n1.9.1-honor6 میں نیا:\n\n• کسی ایپ کو چھوڑنے کے مقررہ وقت بعد اسے منجمد کرنا، ہر ایپ کے لیے الگ اصول\n• دفتری پروفائل کا استعمال شدہ اسٹوریج، کل اور ہر ایپ کا\n• یہ چننا کہ کون سی ذاتی ایپس دفتری اطلاعات پڑھ سکتی ہیں\n• MacroDroid اور Tasker کے لیے پلگ ان، چننے کی اسکرینوں اور تیار ترکیبوں کے ساتھ\n• “دفتری پروفائل میں میرا VPN سیٹ اپ کریں”\n• شارٹ کٹس: ہر منتخب ایپ کا ایک، اور ہوم اسکرین سے غائب ہونے والے واپس لانا\n• ذاتی ایپس دفتری فائلیں منتخب کر سکتی ہیں؛ ذاتی فولڈر دفتری پروفائل میں کاپی کرنا؛ ذاتی فولڈرز کو اس میں سنک کرنا\n• تمام دفتری فائلیں باہر کاپی کرنا، پروفائل حذف کرنے سے پہلے بھی\n• فائل شٹل جو خود سیٹ اپ ہو جاتا ہے\n• ایک تصدیق والا “دفتری پروفائل حذف کریں” ٹائل\n\n1.9.1-honor7 میں نیا:\n\n• ایپ کا نام اب Shelter Plus ہے\n• درست کیا گیا: دفتری ایپس کا ڈیٹا استعمال، VPN کی حالت، فائل شٹل سے فولڈرز حذف کرنا\n\nنیا: Plus ٹیب\n\n• موڈز (کام، ویک اینڈ، بچے) جو ایپس کے سیٹ بدلتے ہیں، ہاتھ سے، شیڈول پر یا اصولوں سے\n• فوکس سیشن، یومیہ حدیں، سونے کا وقت اور ہفتہ وار رپورٹ\n• ان ایپس کے لیے قرنطینہ جو ضروری ہیں مگر قابل بھروسہ نہیں: اجازتیں، صرف کھلی ہونے پر انٹرنیٹ، incognito، وقتی ایپس، ٹریکر اسکین\n• دو اکاؤنٹس، دوسری کاپی سے کوڈز، آپ کی گھڑی پر اطلاعات، خاموش ایپس اور ہسٹری\n• دفتری ایپس میں اشتہارات اور ٹریکرز کا فلٹر، لاگ کے ساتھ؛ ہر ایپ کے انٹرنیٹ اوقات؛ VPN چیک\n• فائلوں، ایپس اور انسٹالیشن کے مددگار، اصول، لنکس اور NFC ٹیگز، MacroDroid اور Tasker کے لیے شرط\n• اعداد و شمار اور کامیابیاں، تھیمز، فہرست کے انداز، سادہ منظر، پھوٹتا انڈا\n• ہیلتھ چیک، مدد کے صفحات، تمام ترتیبات میں تلاش\n• ایک ٹیپ سے GitHub سے اپ ڈیٹس (صرف جب آپ کہیں، یا روزانہ ایک بار اگر آپ یہ آن کریں)\n• نئی شکل اور آرٹ ورک، اور 12 مزید زبانیں\n\nاصل Shelter سے منتقل ہو رہے ہیں؟ Shelter Plus Switcher ایپ پہلے آپ کی دفتری ایپس کی فہرست محفوظ کر لیتی ہے۔\n\nپرانے ورژن سے اپ ڈیٹ کرنے کے بعد فون ایک بار ری اسٹارٹ کریں: تب تک Android لاک سے متعلق ترتیبات قبول نہیں کرتا۔</string>
+    <string name="tools_category_backup">بیک اپ</string>
+    <string name="tools_export">Shelter کی ترتیبات ایکسپورٹ کریں</string>
+    <string name="tools_export_desc">آٹو فریز فہرست، گروپس، سوئچز، پابندیاں، آٹومیشن اور سنک کے آپشنز، ایک فائل میں۔ کوئی ایپ اور کوئی ایپ ڈیٹا نہیں۔</string>
+    <string name="tools_export_done">محفوظ ہو گیا</string>
+    <string name="tools_import">ترتیبات امپورٹ کریں</string>
+    <string name="tools_import_desc">یہاں سے ایکسپورٹ کی گئی فائل سے۔</string>
+    <string name="tools_import_invalid">یہ Shelter کی ایکسپورٹ کی ہوئی ترتیبات کی فائل نہیں۔</string>
+    <string name="tools_import_confirm">اس فائل کی ترتیبات موجودہ ترتیبات کی جگہ لے لیں گی، دفتری پروفائل کی پابندیوں سمیت۔ Shelter کے لاکس اور دفتری لاک کو کچھ نہیں ہوتا۔</string>
+    <string name="tools_import_button">امپورٹ کریں</string>
+    <string name="tools_import_done">%d ترتیبات امپورٹ ہو گئیں</string>
+    <string name="tools_export_apps">دفتری ایپس کی فہرست ایکسپورٹ کریں</string>
+    <string name="tools_export_apps_desc">دفتری پروفائل میں آپ کی انسٹال کردہ ایپس کی ایک ٹیکسٹ فائل، نئے فون کے لیے چیک لسٹ کے طور پر۔ ایپ ڈیٹا ایکسپورٹ نہیں ہو سکتا۔</string>
+    <string name="tools_category_help">مدد</string>
+    <string name="tools_notifications">دفتری اطلاعات دیر سے آتی ہیں یا بالکل نہیں آتیں</string>
+    <string name="tools_notifications_desc">کیا چیک کریں، دفتری پروفائل کے اندر صحیح اسکرینوں کے شارٹ کٹس کے ساتھ۔</string>
+    <string name="tools_notifications_text">1. منجمد یا موقوف ایپ کو کچھ نہیں ملتا۔ منجمد کرنے کا مقصد ہی یہی ہے۔\n\n2. بیٹری کی بچت: دفتری پروفائل کے اندر ہر ایپ کی اپنی بیٹری ترتیب ہوتی ہے۔ ایپ کو (اور Honor پر اس کے لیے “ایپ لانچ” بھی) غیر محدود / دستی انتظام پر سیٹ کریں۔ نیچے والا بٹن دفتری پروفائل کی بیٹری فہرست کھولتا ہے۔\n\n3. دفتری پروفائل آن ہونی چاہیے: جب فوری ترتیبات سے دفتری ایپس موقوف کی جائیں تو اس میں کچھ نہیں چلتا۔\n\n4. کچھ پش سروسز کے لیے ایپ اسٹور یا Play سروسز کا دفتری پروفائل میں بھی موجود ہونا ضروری ہے۔</string>
+    <string name="tools_notifications_battery">بیٹری فہرست</string>
+    <string name="tools_notifications_settings">دفتری ترتیبات</string>
+    <string name="tools_watch">اسمارٹ واچ اور دفتری اطلاعات</string>
+    <string name="tools_watch_desc">دفتری پروفائل کے اندر واچ ایپ کو کچھ کیوں نظر نہیں آتا، اور اس کی جگہ کیا کام کرتا ہے۔</string>
+    <string name="tools_watch_text">Android دفتری پروفائل کے اندر کسی ایپ کو اطلاعات پڑھنے نہیں دیتا۔ اس لیے وہاں انسٹال کی گئی واچ ایپ کچھ نہیں دکھاتی۔\n\nجو کام کرتا ہے: واچ ایپ اپنی ذاتی پروفائل میں رکھیں۔ Android اطلاعات تک رسائی والی ذاتی ایپس کو دفتری اطلاعات بھی دیکھنے دیتا ہے، جب تک “پروفائلز کے درمیان شیئرنگ” میں “دفتری اطلاعات ذاتی ایپس سے دور رکھیں” آن نہ ہو۔ اسے بند رہنے دیں، اور دفتری اطلاعات واچ تک پہنچیں گی۔</string>
+    <string name="tools_quiet">دفتری پروفائل میں Shelter کی اپنی اطلاعات</string>
+    <string name="tools_quiet_desc">دفتری پروفائل کے اندر Shelter کی اطلاعات کی ترتیبات کھولتا ہے، جہاں انہیں خاموش یا چھپایا جا سکتا ہے۔</string>
+    <string name="tools_share_log">ڈیبگ لاگ شیئر کریں</string>
+    <string name="tools_share_log_desc">مسئلہ حل کرنے کے لیے Shelter کی لاگ فائل آپ کی پسند کی ایپ سے بھیجتا ہے۔ اس میں ایپس کے نام اور یہ درج ہوتا ہے کہ Shelter نے کیا کیا، آپ کی ایپس کے اندر کا کچھ نہیں۔</string>
+    <string name="tools_share_log_empty">ابھی کوئی لاگ نہیں۔</string>
+
+    <!-- Widget and small helpers -->
+    <string name="widget_label">Shelter دفتری ایپس</string>
+    <string name="widget_description">آپ کی دفتری ایپس۔ کسی ایپ کو غیر منجمد کر کے کھولنے کے لیے اس پر ٹیپ کریں۔</string>
+    <string name="widget_empty">اسے اپنی دفتری ایپس سے بھرنے کے لیے ایک بار Shelter کھولیں۔</string>
+    <string name="manage_autofill">دفتری پروفائل میں پاس ورڈ منیجر کے طور پر استعمال کریں</string>
+    <string name="manage_autofill_desc">دفتری پروفائل کی اپنی آٹو فل ترتیب ہوتی ہے۔ یہ اسے کھولتا ہے تاکہ آپ وہاں ایپ چن سکیں۔</string>
+    <string name="security_delete_profile_files">دفتری فائلیں کھولیں</string>
+    <string name="setup_manual_title">ہاتھ سے سیٹ اپ کرنا</string>
+    <string name="setup_manual_text">خودکار سیٹ اپ میں عموماً یہ چیزیں رکاوٹ بنتی ہیں: پہلے سے موجود دفتری پروفائل، فون کا اپنا “App twin” / “dual apps” یا پرائیویٹ اسپیس، یا فون کمپنی جس نے دفتری پروفائلز ہٹا دی ہوں۔\n\nکمپیوٹر اور USB ڈیبگنگ کے ساتھ پروفائل ہاتھ سے بنائی جا سکتی ہے:\n\nadb shell pm create-user --profileOf 0 --managed Shelter\n(یہ ایک نمبر دکھاتا ہے؛ نیچے اسے N کی جگہ استعمال کریں)\n\nadb shell pm install-existing --user N net.typeblog.shelter\n\nadb shell dpm set-profile-owner --user N net.typeblog.shelter/.receivers.ShelterDeviceAdminReceiver\n\nadb shell am start-user N\n\nadb shell am start --user N -n net.typeblog.shelter/.ui.DummyActivity -a net.typeblog.shelter.action.FINALIZE_PROVISION\n\nپھر Shelter دوبارہ کھولیں: یہ پروفائل ڈھونڈ کر اس سے جڑ جاتا ہے۔</string>
+
+    <!-- Freeze after leaving an app, per-app rules, storage -->
+    <string name="automation_close">کسی ایپ کو چھوڑنے کے بعد منجمد کریں</string>
+    <string name="automation_close_now">فوراً</string>
+    <string name="automation_close_hint">چھوڑنے کا مطلب ہے کسی دوسری ایپ پر جانا، ہوم اسکرین پر جانا یا اسکرین بند کرنا۔ “فوراً” تقریباً دس سیکنڈ انتظار کرتا ہے، تاکہ شیئر شیٹ یا اجازت کا سوال شمار نہ ہو۔ ہر ایپ کا اپنا اصول اس کے انتظام والے صفحے پر ہو سکتا ہے۔</string>
+    <string name="access_open_settings">ترتیبات کھولیں</string>
+    <string name="access_granted">Shizuku کے ذریعے رسائی آن ہو گئی۔</string>
+    <string name="access_usage_close">یہ جاننے کے لیے کہ کوئی دفتری ایپ چھوڑی گئی ہے، Shelter کو دفتری پروفائل کے اندر “استعمال تک رسائی” درکار ہے۔ اگلی اسکرین پر Shelter (دفتری بیج والا) چنیں اور اجازت دیں۔</string>
+    <string name="access_usage_storage">Android دوسری ایپس کے اسٹوریج کا حساب صرف “استعمال تک رسائی” والی ایپ کو بتاتا ہے۔ اگلی اسکرین پر Shelter (دفتری بیج والا) چنیں اور اجازت دیں۔</string>
+    <string name="access_usage_missing">ابھی کام نہیں کر رہا: دفتری پروفائل میں Shelter کے پاس استعمال تک رسائی نہیں۔ دوبارہ چننے اور اجازت دینے کے لیے ٹیپ کریں۔</string>
+    <string name="manage_rule">اس ایپ کا خودکار منجمد ہونا</string>
+    <string name="manage_rule_default">آٹومیشن کی ترتیبات کے مطابق</string>
+    <string name="manage_rule_never">کبھی خود بخود منجمد نہیں ہوتی</string>
+    <string name="manage_rule_now">چھوڑتے ہی منجمد</string>
+    <plurals name="manage_rule_minutes">
+        <item quantity="one">چھوڑنے کے %d منٹ بعد منجمد</item>
+        <item quantity="other">چھوڑنے کے %d منٹ بعد منجمد</item>
+    </plurals>
+    <string name="manage_storage">دفتری پروفائل میں اسٹوریج</string>
+    <string name="manage_storage_line">ڈیٹا %1$s، کیشے %2$s۔ ایپ خود %3$s کی ہے اور دونوں پروفائلز کے لیے ایک ہی بار محفوظ ہوتی ہے۔</string>
+    <string name="manage_storage_needs_access">Shelter کو یہ پڑھنے دینے کے لیے ٹیپ کریں (دفتری پروفائل میں استعمال تک رسائی درکار ہے)۔</string>
+    <string name="tools_storage">دفتری پروفائل کا استعمال شدہ اسٹوریج</string>
+    <string name="tools_storage_desc">کل اور ہر ایپ کا۔</string>
+    <string name="tools_storage_total">دفتری ایپس کا ڈیٹا: %1$s</string>
+    <string name="tools_storage_files">فائلیں (تصاویر، ڈاؤن لوڈز وغیرہ): %1$s</string>
+    <string name="tools_storage_line">ڈیٹا %1$s، کیشے %2$s</string>
+
+    <!-- Notification readers, panic tile, setup check, VPN helper, plugin, recipes -->
+    <string name="listeners_title">ذاتی ایپس جو دفتری اطلاعات پڑھ سکتی ہیں</string>
+    <string name="listeners_all">ہر وہ ایپ جسے آپ نے اطلاعات تک رسائی دی</string>
+    <string name="listeners_none">کوئی نہیں</string>
+    <string name="listeners_choose">صرف میری چنی ہوئی ایپس</string>
+    <plurals name="listeners_some">
+        <item quantity="one">صرف %d ایپ</item>
+        <item quantity="other">صرف %d ایپس</item>
+    </plurals>
+    <string name="listeners_no_apps">آپ کی ذاتی پروفائل میں کوئی ایپ اطلاعات نہیں پڑھ سکتی۔ پہلے وہاں اپنی واچ یا ساتھی ایپ انسٹال کریں، پھر اسے یہاں چنیں۔</string>
+    <string name="tile_panic">دفتری پروفائل حذف کریں</string>
+    <string name="panic_confirm">یہ دفتری پروفائل اور اس میں موجود سب کچھ ابھی حذف کر دیتا ہے: ایپس، ان کا ڈیٹا، تصاویر اور فائلیں۔ اسے واپس نہیں کیا جا سکتا۔</string>
+    <string name="setup_check_title">Shelter کو اس فون پر یہ ملا:</string>
+    <string name="setup_check_no_feature">- فون کے سافٹ ویئر میں دفتری پروفائلز کی سہولت ہی نہیں۔ کوئی ایپ اسے شامل نہیں کر سکتی۔</string>
+    <string name="setup_check_other_profile">- پہلے سے ایک اور پروفائل موجود ہے: دفتری پروفائل، فون کمپنی کی کلون ایپس (“App twin”، “Dual apps”)، یا پرائیویٹ اسپیس۔ Android ایک ہی دفتری پروفائل کی اجازت دیتا ہے، اور کئی فون اپنی ایپ کلوننگ کے ساتھ دفتری پروفائل نہیں بننے دیتے۔ وہ پروفائل ہٹائیں یا ایپ کلوننگ بند کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="setup_check_secondary_user">- آپ اس فون کے اضافی صارف کے طور پر سائن ان ہیں۔ دفتری پروفائل صرف مرکزی صارف شامل کر سکتا ہے۔</string>
+    <string name="setup_check_refused">- Android یہاں دفتری پروفائل بنانے سے انکار کرتا ہے اور کوئی وجہ نہیں بتاتا۔ ہو سکتا ہے کسی ڈیوائس مینجمنٹ ایپ یا فون کمپنی نے اسے بند کیا ہو۔</string>
+    <string name="setup_check_nothing">- ایسا کچھ نہیں ملا جو اس کی وضاحت کرے۔ ہو سکتا ہے سیٹ اپ منسوخ ہو گیا ہو، یا فون کی اپنی سیٹ اپ اسکرین ناکام ہو گئی ہو۔</string>
+    <string name="vpn_helper">دفتری پروفائل میں میرا VPN سیٹ اپ کریں</string>
+    <string name="vpn_helper_desc">دفتری پروفائل آپ کی ذاتی ایپس کا VPN استعمال نہیں کرتی۔ یہ آپ کی VPN ایپ وہاں لے آتا ہے اور اسے آن رکھتا ہے۔</string>
+    <string name="vpn_helper_pick">آپ کی VPN ایپ</string>
+    <string name="vpn_helper_already">(پہلے سے دفتری پروفائل میں)</string>
+    <string name="vpn_helper_none">آپ کی ذاتی پروفائل میں کوئی VPN ایپ انسٹال نہیں۔ پہلے وہاں ایک انسٹال کریں، یا سیدھا دفتری پروفائل میں انسٹال کریں۔</string>
+    <string name="vpn_helper_clone_failed">“%s” کلون نہیں ہو سکی۔ اسے مین ٹیب سے کلون کریں، پھر یہاں واپس آئیں۔</string>
+    <string name="vpn_helper_next">“%1$s” دفتری پروفائل میں ہے۔ دو قدم باقی ہیں:\n\n1. اسے وہاں ایک بار کھولیں، سائن ان کریں اور کنیکٹ کریں۔ یہ اپنی الگ ترتیبات والی الگ کاپی ہے۔\n\n2. اسے ہمیشہ آن VPN بنائیں، تاکہ Android اسے خود شروع کرے اور دفتری ایپس کبھی اس کے بغیر نہ چلیں۔</string>
+    <string name="vpn_helper_open">اسے کھولیں</string>
+    <string name="vpn_helper_always_on">ہمیشہ آن بنائیں</string>
+    <string name="vpn_helper_always_on_done">“%s” اب دفتری پروفائل کا ہمیشہ آن VPN ہے۔</string>
+    <string name="plugin_label">Shelter Plus</string>
+    <string name="plugin_no_profile">Shelter کی ابھی کوئی دفتری پروفائل نہیں۔ پہلے Shelter کھول کر اسے سیٹ اپ کریں۔</string>
+    <string name="plugin_enable_question">دوسری ایپس کو ابھی Shelter کنٹرول کرنے کی اجازت نہیں۔ اجازت دیں؟ آپ اسے Shelter میں ترتیبات، آٹومیشن کے تحت دوبارہ بند کر سکتے ہیں۔</string>
+    <string name="plugin_enable_yes">اجازت دیں</string>
+    <string name="plugin_overlay_needed">جب Shelter اسکرین پر نہ ہو تب کام کرنے کے لیے Shelter کو “دیگر ایپس کے اوپر ڈسپلے” کی اجازت درکار ہے۔ اس کے بغیر Android کسی ایپ کو بیک گراؤنڈ سے اس کی دفتری پروفائل تک پہنچنے نہیں دیتا۔</string>
+    <string name="plugin_continue_anyway">چھوڑیں</string>
+    <string name="plugin_choose_action">Shelter کیا کرے؟</string>
+    <string name="plugin_freeze_all">آٹو فریز فہرست منجمد کریں</string>
+    <string name="plugin_unfreeze_all">سب کچھ غیر منجمد کریں</string>
+    <string name="plugin_freeze_everything">ہر دفتری ایپ منجمد کریں</string>
+    <string name="plugin_freeze_and_lock">آٹو فریز فہرست منجمد کریں اور لاک کریں</string>
+    <string name="plugin_lock">لاک کریں</string>
+    <string name="plugin_freeze_app">کوئی ایپ منجمد کریں</string>
+    <string name="plugin_unfreeze_app">کوئی ایپ غیر منجمد کریں</string>
+    <string name="plugin_launch_app">کوئی ایپ غیر منجمد کر کے کھولیں</string>
+    <string name="plugin_freeze_group">کوئی گروپ منجمد کریں</string>
+    <string name="plugin_unfreeze_group">کوئی گروپ غیر منجمد کریں</string>
+    <string name="plugin_sync_on">اسکرین شاٹ سنک آن</string>
+    <string name="plugin_sync_off">اسکرین شاٹ سنک بند</string>
+    <string name="plugin_no_apps">Shelter ابھی آپ کی دفتری ایپس نہیں جانتا۔ ایک بار Shelter کھولیں، Shelter ٹیب دیکھیں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="plugin_no_groups">ابھی کوئی گروپ نہیں۔ Shelter میں ایک بنائیں: ایپس منتخب کریں، پھر “گروپ میں شامل کریں”۔</string>
+    <string name="plugin_unfreeze_for_good">جب تک دوبارہ منجمد نہ ہو</string>
+    <plurals name="plugin_unfreeze_minutes">
+        <item quantity="one">%d منٹ کے لیے</item>
+        <item quantity="other">%d منٹ کے لیے</item>
+    </plurals>
+    <string name="recipes">تیار ترکیبیں</string>
+    <string name="recipes_desc">MacroDroid اور Tasker کے لیے مثالیں، قدم بہ قدم۔</string>
+    <string name="recipes_text">MacroDroid میں Shelter یہاں ملتا ہے: Add action، Applications، “Tasker / Locale plugin”، Shelter۔ Tasker میں یہ Plugin، Shelter کے تحت ہے۔ کھلنے والی اسکرین پر چنیں کہ Shelter کیا کرے۔\n\n1. گھر سے نکلتے وقت دفتری ایپس منجمد کریں\nٹرگر: Wi-Fi SSID transition، گھر کے نیٹ ورک سے منقطع۔\nایکشن: Shelter، “ہر دفتری ایپ منجمد کریں”۔\n\n2. واپس آنے پر انہیں غیر منجمد کریں\nٹرگر: Wi-Fi SSID transition، گھر کے نیٹ ورک سے منسلک۔\nایکشن: Shelter، “سب کچھ غیر منجمد کریں”۔\n\n3. سونے کا وقت\nٹرگر: Day / time، روزانہ 23:00 بجے۔\nایکشن: Shelter، “آٹو فریز فہرست منجمد کریں اور لاک کریں”۔\n(Shelter یہ خود بھی کر سکتا ہے: آٹومیشن، “روزانہ اس وقت منجمد کریں”۔)\n\n4. بینکنگ ایپ جو صرف استعمال کے وقت جاگتی ہے\nٹرگر: Shortcut launched، یا MacroDroid کا فوری ترتیبات ٹائل۔\nایکشن: Shelter، “کوئی ایپ غیر منجمد کریں”، ایپ چنیں، “15 منٹ کے لیے”۔\n\n5. بیٹری کم ہونے پر گروپ منجمد کریں\nٹرگر: Battery level، 20 % سے کم۔\nایکشن: Shelter، “کوئی گروپ منجمد کریں”، گروپ چنیں۔\n\n6. اسکرین شاٹ سنک صرف چارجنگ کے دوران\nٹرگر: Power connected۔ ایکشن: Shelter، “اسکرین شاٹ سنک آن”۔\nدوسرا میکرو: Power disconnected، “اسکرین شاٹ سنک بند”۔\n\nان سب کے لیے “Let other apps control Shelter” آن ہونا چاہیے، اور Shelter کو “دیگر ایپس کے اوپر ڈسپلے” کی اجازت درکار ہے تاکہ یہ اسکرین پر نہ ہوتے ہوئے بھی کام کر سکے۔</string>
+
+    <!-- Shortcuts that survive -->
+    <string name="batch_shortcuts">ہر ایپ کا ایک شارٹ کٹ</string>
+    <string name="tools_shortcuts">ہوم اسکرین شارٹ کٹس</string>
+    <string name="tools_shortcuts_desc">دیکھیں کہ آپ کے بنائے شارٹ کٹس اب بھی موجود ہیں یا نہیں، اور غائب ہونے والے واپس لائیں۔</string>
+    <string name="tools_shortcuts_none">یہ ورژن انسٹال ہونے کے بعد سے Shelter نے کوئی شارٹ کٹ نہیں بنایا۔ اب سے بنائے گئے شارٹ کٹس یہاں یاد رکھے جائیں گے۔</string>
+    <plurals name="tools_shortcuts_all_there">
+        <item quantity="one">آپ کا %d شارٹ کٹ اب بھی ہوم اسکرین پر ہے۔</item>
+        <item quantity="other">تمام %d شارٹ کٹس اب بھی ہوم اسکرین پر ہیں۔</item>
+    </plurals>
+    <string name="tools_shortcuts_missing">آپ کے %2$d میں سے %1$d شارٹ کٹس اب ہوم اسکرین پر نہیں ہیں:</string>
+    <string name="tools_shortcuts_restore">انہیں واپس لائیں</string>
+    <string name="tools_shortcuts_forget">انہیں بھول جائیں</string>
+
+    <!-- Picking work files from personal apps -->
+    <string name="policy_pick_work_from_personal">ذاتی ایپس دفتری فائلیں منتخب کر سکتی ہیں</string>
+    <string name="policy_pick_work_from_personal_desc">جب کوئی ذاتی ایپ آپ سے فائل چننے کو کہے (اٹیچ، اپ لوڈ)، تو سسٹم کا فائل پکر اپنے “دفتری” ٹیب میں دفتری پروفائل کی فائلیں بھی دکھاتا ہے۔ صرف آپ کی چنی ہوئی فائل دی جاتی ہے۔</string>
+
+    <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
+    <string name="category_sync_to_work">دفتری پروفائل میں</string>
+    <string name="sync_to_work_folders">دفتری پروفائل میں سنک ہونے والے ذاتی فولڈرز</string>
+    <string name="sync_to_work_folders_desc">آپ کے چنے ہوئے فولڈرز میں نئی تصاویر اور ویڈیوز دفتری پروفائل کے اسی فولڈر میں کاپی ہوتی ہیں۔ اس کے لیے “Sync Work Screenshots” کا آن ہونا ضروری ہے۔</string>
+    <string name="sync_to_work_needs_sync">پہلے “Sync Work Screenshots” آن کریں۔ یہ دونوں پروفائلز کے درمیان وہ کنکشن کھلا رکھتا ہے جو یہاں استعمال ہوتا ہے۔</string>
+    <string name="sync_to_work_permission">Shelter آپ کی تصاویر اور ویڈیوز نہیں دیکھ سکتا۔ اجازت دیں (سب کی، صرف کچھ منتخب کی نہیں)، پھر دوبارہ کوشش کریں۔</string>
+    <string name="sync_to_work_none">آپ کی ذاتی پروفائل میں ابھی تصاویر یا ویڈیوز والا کوئی فولڈر نہیں۔</string>
+    <string name="copy_folder">ذاتی فولڈر دفتری پروفائل میں کاپی کریں</string>
+    <string name="copy_folder_desc">ایک بار، اس کی ہر چیز کے ساتھ۔ مثلاً کسی چیٹ ایپ کا بیک اپ فولڈر، تاکہ دفتری پروفائل والی اس کی کاپی اس سے بحال کر سکے۔</string>
+    <string name="copy_folder_access">فائلیں دفتری پروفائل میں اسی جگہ (%1$s) رکھنے کے لیے Shelter کو وہاں “تمام فائلوں تک رسائی” درکار ہے۔ اس کے بغیر تصاویر، ویڈیوز اور موسیقی اپنے عام فولڈرز میں جاتی ہیں اور باقی سب Download/Shelter میں۔</string>
+    <string name="copy_folder_give_access">رسائی دیں</string>
+    <string name="copy_folder_anyway">پھر بھی کاپی کریں</string>
+    <string name="copy_folder_running">کاپی ہو رہا ہے…</string>
+    <string name="copy_folder_done">کاپی ہوئیں: %1$d۔ ناکام: %2$d۔\n\nیہ دفتری پروفائل میں %3$s کے تحت ہیں۔ جو فائلیں اسی سائز کے ساتھ پہلے سے موجود تھیں انہیں نہیں چھیڑا گیا۔</string>
+    <string name="access_all_files">اگلی اسکرین پر Shelter (دفتری بیج والے) کو تمام فائلوں تک رسائی دیں۔</string>
+    <string name="rescue">تمام دفتری فائلیں میرے ذاتی اسٹوریج میں کاپی کریں</string>
+    <string name="rescue_desc">دفتری پروفائل کی تصاویر، ڈاؤن لوڈز اور دیگر فائلیں۔ پروفائل حذف کرنے سے پہلے یہ کریں۔ جو کچھ ایپس اپنے اندر رکھتی ہیں (چیٹس، لاگ انز) وہ کوئی بھی کاپی نہیں کر سکتا۔</string>
+    <string name="rescue_first">پہلے فائلیں باہر کاپی کریں</string>
+    <string name="rescue_access">دفتری پروفائل کے اندر “تمام فائلوں تک رسائی” ہو تو Shelter ہر فائل کاپی کر سکتا ہے۔ اس کے بغیر صرف تصاویر اور ویڈیوز۔</string>
+    <string name="rescue_media_only">صرف تصاویر اور ویڈیوز</string>
+    <string name="rescue_running">دفتری فائلیں کاپی ہو رہی ہیں…</string>
+    <string name="rescue_done">کاپی ہوئیں: %1$d۔ ناکام: %2$d۔\n\nیہ آپ کے ذاتی اسٹوریج میں %3$s کے تحت ہیں، انہی فولڈرز میں جن میں یہ دفتری پروفائل میں تھیں۔</string>
+    <string name="rescue_done_media_only">صرف تصاویر اور ویڈیوز کاپی ہوئیں، کیونکہ Shelter کے پاس دفتری پروفائل میں تمام فائلوں تک رسائی نہیں۔</string>
+    <string name="shuttle_setup_title">فائل شٹل سیٹ اپ</string>
+    <string name="shuttle_step">%2$d میں سے قدم %1$d</string>
+    <string name="shuttle_step_files_personal">Shelter کو اپنی ذاتی پروفائل میں تمام فائلوں تک رسائی دیں۔ اگلی اسکرین پر اسے آن کریں۔</string>
+    <string name="shuttle_step_files_work">Shelter کو دفتری پروفائل میں تمام فائلوں تک رسائی دیں۔ اگلی اسکرین پر Shelter (دفتری بیج والے) کے لیے اسے آن کریں۔</string>
+    <string name="shuttle_step_overlay_personal">Shelter کو اپنی ذاتی پروفائل میں دیگر ایپس کے اوپر ڈسپلے کی اجازت دیں۔ فائل شٹل کو اس کی ضرورت ہے تاکہ Shelter اسکرین پر نہ ہو تب بھی جواب دے سکے۔</string>
+    <string name="shuttle_step_overlay_work">Shelter کو دفتری پروفائل میں دیگر ایپس کے اوپر ڈسپلے کی اجازت دیں۔ اگلی اسکرین پر Shelter (دفتری بیج والا) چنیں اور اسے آن کریں۔</string>
+    <string name="shuttle_setup_done">فائل شٹل آن ہے۔ Files ایپ اب ہر پروفائل میں “Shelter” کو ایک جگہ کے طور پر دکھاتی ہے؛ اس میں دوسری پروفائل کی فائلیں ہوتی ہیں۔</string>
+    <string name="shuttle_setup_shizuku">Shizuku کے ذریعے Shelter کو اس کی ضرورت کی چیزیں دی جا رہی ہیں…</string>
+</resources>

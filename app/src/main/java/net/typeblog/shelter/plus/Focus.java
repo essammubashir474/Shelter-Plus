@@ -240,6 +240,10 @@ public final class Focus {
                 Plus.store().setString(PREF_LIMITED_DAY, Plus.today());
                 Stats.count(Stats.LIMITS_REACHED, 1);
                 DebugLog.d("Focus: daily limit reached for " + pkg);
+                Bundle ev = new Bundle();
+                ev.putString("package", pkg);
+                ev.putString("label", Plus.label(context, pkg));
+                Api.workEvent("limit_reached", ev);
                 PlusNotify.post(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
                         context.getString(R.string.limit_reached_title, Plus.label(context, pkg)),
                         context.getString(R.string.limit_reached_desc, e.getValue()), null);

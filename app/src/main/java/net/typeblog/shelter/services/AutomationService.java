@@ -229,6 +229,22 @@ public class AutomationService extends Service {
         @Override
         public void onReceive(Context context, Intent intent) {
             if (intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) return;
+            if (intent.getData() != null) {
+                String pkg = intent.getData().getSchemeSpecificPart();
+                // Unfreezing an app also arrives as "added": only a fresh install counts
+                boolean fresh = false;
+                try {
+                    fresh = System.currentTimeMillis() - context.getPackageManager()
+                            .getPackageInfo(pkg, 0).firstInstallTime < 5 * 60_000L;
+                } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+                    // Gone again
+                }
+                if (fresh) {
+                    android.os.Bundle ev = new android.os.Bundle();
+                    ev.putString("package", pkg);
+                    net.typeblog.shelter.plus.Api.workEvent("app_installed", ev);
+                }
+            }
             net.typeblog.shelter.plus.Watch.onPackageAdded(context);
         }
     };

@@ -417,6 +417,19 @@ public class Utility {
         }
     }
 
+    // Shelter Plus: hand the main profile's end of the direct link along with a request, so the
+    // work profile can take it again after its process was restarted (see DummyActivity)
+    public static void attachLink(Context context, Intent intent) {
+        if (!SettingsManager.getInstance().getScreenshotSyncEnabled()) return;
+        try {
+            android.os.Bundle b = new android.os.Bundle();
+            b.putBinder("sink", net.typeblog.shelter.services.ScreenshotSinkService.getSink(context).asBinder());
+            intent.putExtra("plus_link", b);
+        } catch (RuntimeException e) {
+            // Without it the request still works
+        }
+    }
+
     // Run one of the ServiceCommands in the work profile from a place that has no bound service.
     // "message" is shown there on success; a %d in it is replaced by the result's count.
     public static boolean runInWorkProfile(Context context, String method, @Nullable android.os.Bundle args,
@@ -426,6 +439,7 @@ public class Utility {
             transferIntentToProfile(context, intent);
             intent.putExtra("method", method);
             if (args != null) intent.putExtra("args", args);
+            attachLink(context, intent);
             if (message != null) intent.putExtra("message", message);
             if (!(context instanceof android.app.Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);

@@ -281,6 +281,7 @@ public class ShelterService extends Service {
             mPolicyManager.setApplicationHidden(
                     mAdminComponent,
                     app.getPackageName(), true);
+            net.typeblog.shelter.plus.Api.workFrozen(java.util.Collections.singletonList(app.getPackageName()), true);
         }
 
         @Override
@@ -291,6 +292,7 @@ public class ShelterService extends Service {
             mPolicyManager.setApplicationHidden(
                     mAdminComponent,
                     app.getPackageName(), false);
+            net.typeblog.shelter.plus.Api.workFrozen(java.util.Collections.singletonList(app.getPackageName()), false);
         }
 
         @Override

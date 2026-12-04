@@ -192,6 +192,52 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         });
         api.addPreference(external);
 
+        // Shelter Plus automation API (docs/AUTOMATION.md)
+        CheckBoxPreference events = new CheckBoxPreference(requireContext());
+        events.setPersistent(false);
+        events.setTitle(R.string.api_events);
+        events.setSummary(R.string.api_events_desc);
+        events.setIconSpaceReserved(false);
+        events.setChecked(LocalStorageManager.getInstance().getBoolean(net.typeblog.shelter.plus.Api.PREF_EVENTS, true));
+        events.setOnPreferenceChangeListener((p, value) -> {
+            LocalStorageManager.getInstance().setBoolean(net.typeblog.shelter.plus.Api.PREF_EVENTS, (boolean) value);
+            return true;
+        });
+        api.addPreference(events);
+
+        CheckBoxPreference dangerous = new CheckBoxPreference(requireContext());
+        dangerous.setPersistent(false);
+        dangerous.setTitle(R.string.api_dangerous);
+        dangerous.setSummary(R.string.api_dangerous_desc);
+        dangerous.setIconSpaceReserved(false);
+        dangerous.setChecked(net.typeblog.shelter.plus.Api.dangerousAllowed());
+        dangerous.setOnPreferenceChangeListener((p, value) -> {
+            if (!(boolean) value) {
+                LocalStorageManager.getInstance().setBoolean(net.typeblog.shelter.plus.Api.PREF_DANGEROUS, false);
+                return true;
+            }
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.api_dangerous)
+                    .setMessage(R.string.api_dangerous_confirm)
+                    .setPositiveButton(R.string.api_dangerous_yes, (d, w) -> {
+                        LocalStorageManager.getInstance().setBoolean(net.typeblog.shelter.plus.Api.PREF_DANGEROUS, true);
+                        dangerous.setChecked(true);
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+            return false;
+        });
+        api.addPreference(dangerous);
+
+        addAction(api, R.string.api_docs, R.string.api_docs_desc, () -> {
+            try {
+                startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse(getString(R.string.api_docs_url))));
+            } catch (RuntimeException e) {
+                toast(getString(R.string.api_docs_url));
+            }
+        });
+
         addAction(api, R.string.recipes, R.string.recipes_desc, () ->
                 new AlertDialog.Builder(requireContext())
                         .setTitle(R.string.recipes)

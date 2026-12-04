@@ -890,4 +890,16 @@
     <string name="look_simple_desc">The Plus tab shows only the everyday features. Everything else stays where it is and comes back when you switch this off.</string>
     <string name="hub_show_all">Show all features</string>
     <string name="hub_show_all_desc">Simple view is on. Tap to see everything.</string>
+    <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->
+    <string name="api_events">Tell automation apps what happens</string>
+    <string name="api_events_desc">Mode changes, focus sessions, apps frozen or unfrozen, limits reached, new apps, updates. Sent as a broadcast any app can receive. Events from the work profile need \"Sync Work Screenshots\".</string>
+    <string name="api_dangerous">Allow commands that can delete or expose data</string>
+    <string name="api_dangerous_desc">Wiping the profile, clearing app data, certificates, notification history, the filter log and similar. Off: other apps get \"not allowed\" for these.</string>
+    <string name="api_dangerous_confirm">Any app you let control Shelter could then delete the work profile, clear the data of work apps, install certificates or read your work notification history. Only turn this on if you trust every automation app on this phone.</string>
+    <string name="api_dangerous_yes">Allow</string>
+    <string name="api_dangerous_off">This command can delete or expose data. Turn on \"Allow commands that can delete or expose data\" in Shelter (Automation) first.</string>
+    <string name="api_lock_refused">Shelter\'s lock was not answered</string>
+    <string name="api_docs">Every command for automation apps</string>
+    <string name="api_docs_desc">The full list with examples for MacroDroid, Tasker and adb (opens GitHub)</string>
+    <string name="api_docs_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus/blob/honor-android17-fixes/docs/AUTOMATION.md</string>
 </resources>

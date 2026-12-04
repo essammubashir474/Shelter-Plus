@@ -147,15 +147,20 @@ public class FreezeAutomation {
         DevicePolicyManager dpm = context.getSystemService(DevicePolicyManager.class);
         ComponentName admin = admin(context);
         int count = 0;
+        java.util.List<String> changed = new java.util.ArrayList<>();
         for (String pkg : packages) {
             if (pkg == null || pkg.isEmpty() || pkg.equals(context.getPackageName())) continue;
             try {
                 if (dpm.isApplicationHidden(admin, pkg) == frozen) continue;
-                if (dpm.setApplicationHidden(admin, pkg, frozen)) count++;
+                if (dpm.setApplicationHidden(admin, pkg, frozen)) {
+                    count++;
+                    changed.add(pkg);
+                }
             } catch (RuntimeException e) {
                 // Not installed (any more), or not ours to change
             }
         }
+        net.typeblog.shelter.plus.Api.workFrozen(changed, frozen);
         return count;
     }
 

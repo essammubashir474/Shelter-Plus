@@ -187,6 +187,20 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:exported="false" />
 
+        <!-- Shelter Plus automation API: one command per request, answered by a broadcast -->
+        <!-- (net.typeblog.shelter.api.RESULT). See docs/AUTOMATION.md. Refused unless the -->
+        <!-- user lets other apps control Shelter. -->
+        <activity android:name=".ui.CommandActivity"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="net.typeblog.shelter.api.COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- The same actions for other apps (MacroDroid, Tasker, ...). Requests through this -->
         <!-- entry are refused unless the user has switched them on in Shelter's settings. -->
         <activity-alias android:name=".ui.ApiActivity"

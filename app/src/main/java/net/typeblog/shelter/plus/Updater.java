@@ -263,6 +263,9 @@ public final class Updater {
                     PlusNotify.post(context, PlusNotify.ID_UPDATE, context.getString(R.string.update_available_title, r.tag),
                             context.getString(R.string.update_available_desc), PendingIntent.getActivity(context, 2, open,
                                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                    android.os.Bundle ev = new android.os.Bundle();
+                    ev.putString("version", r.tag);
+                    Api.emit(context, "update_available", ev);
                 }
             } catch (Exception e) {
                 DebugLog.d("Update: daily check failed: " + e);

@@ -76,6 +76,9 @@ public final class Link {
                 case "state":
                     PlusConditionsMain.onState(context, data);
                     break;
+                case "api_event":
+                    Api.emit(context, data.getString("event", "unknown"), data);
+                    break;
                 case "personal_apps":
                     personalApps(data.getStringArray("on"), data.getStringArray("off"));
                     break;

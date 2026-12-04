@@ -1,0 +1,303 @@
+package net.typeblog.shelter.plus;
+
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+
+import net.typeblog.shelter.services.ServiceCommands;
+import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.LocalStorageManager;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+
+// The automation API: every Shelter Plus command, for MacroDroid, Tasker, Automate and adb.
+// Documented in docs/AUTOMATION.md (keep the two in step).
+//
+//   in:      activity intent  net.typeblog.shelter.api.COMMAND
+//            extras: command (string), args (JSON object, optional), request_id (optional),
+//                    and/or any other extras, which become arguments as they are
+//   out:     broadcast  net.typeblog.shelter.api.RESULT   (command, request_id, ok, error, json, ...)
+//   events:  broadcast  net.typeblog.shelter.api.EVENT    (event, ...)
+//
+// Everything is refused unless "Let other apps control Shelter" is on. Commands that can delete
+// data, weaken security or expose private data also need "Allow commands that can delete or
+// expose data". A few internal commands are never available.
+public final class Api {
+    private Api() {
+    }
+
+    public static final int VERSION = 1;
+    public static final String ACTION_COMMAND = "net.typeblog.shelter.api.COMMAND";
+    public static final String ACTION_RESULT = "net.typeblog.shelter.api.RESULT";
+    public static final String ACTION_EVENT = "net.typeblog.shelter.api.EVENT";
+    public static final String EXTRA_COMMAND = "command";
+    public static final String EXTRA_ARGS = "args";
+    public static final String EXTRA_REQUEST = "request_id";
+
+    public static final String PREF_EXTERNAL = "allow_external_control";   // = ActionActivity.PREF_EXTERNAL_CONTROL
+    public static final String PREF_DANGEROUS = "api_allow_dangerous";
+    public static final String PREF_EVENTS = "api_events";
+
+    // Internal plumbing, never from outside
+    private static final Set<String> NEVER = new HashSet<>(Arrays.asList(
+            ServiceCommands.SET_PREF, ServiceCommands.STORE_FILE, ServiceCommands.GET_SYNC_LINK));
+
+    // Can delete data, weaken the profile's security, or hand out private data
+    private static final Set<String> DANGEROUS = new HashSet<>(Arrays.asList(
+            ServiceCommands.WIPE_PROFILE, ServiceCommands.CLEAR_DATA, ServiceCommands.SET_MAX_FAILED_FOR_WIPE,
+            ServiceCommands.INSTALL_CA_CERT, ServiceCommands.REMOVE_CA_CERTS,
+            ServiceCommands.SET_PERMISSION_POLICY, ServiceCommands.SET_UNINSTALL_BLOCKED,
+            ServiceCommands.RESCUE_FILES, ServiceCommands.RESCUE_CANCEL, ServiceCommands.SET_LISTENERS,
+            PlusCommands.IMPORT, PlusCommands.Q_DISPOSABLE, PlusCommands.N_GET, PlusCommands.N_CLEAR,
+            PlusCommands.NET_LOG, PlusCommands.D_SET));
+
+    // Arguments only Shelter's own screens may set
+    private static final String[] PRIVATE_ARGS = {"owner", "fromUi"};
+
+    public enum Access {ALLOWED, DANGEROUS, NEVER, UNKNOWN}
+
+    public static Access access(String command, Bundle args) {
+        if (command == null || command.isEmpty()) return Access.UNKNOWN;
+        if (NEVER.contains(command)) return Access.NEVER;
+        if (DANGEROUS.contains(command)) return Access.DANGEROUS;
+        // Making an app "incognito" wipes its data each time it is left
+        if (PlusCommands.Q_SET_IN.equals(command) && "incognito".equals(args.getString("list"))
+                && args.getBoolean("on")) return Access.DANGEROUS;
+        if (command.startsWith("main.") || command.startsWith("plus.")) return Access.ALLOWED;
+        // The original Shelter commands (all known ones; new ones are allowed by default)
+        return Access.ALLOWED;
+    }
+
+    // Does the command wake (unfreeze, unpause) work apps? Then it is behind the app lock
+    public static boolean wakesApps(String command, Bundle args) {
+        switch (command) {
+            case ServiceCommands.UNFREEZE_ALL:
+            case ServiceCommands.TIMED_UNFREEZE:
+            case PlusCommands.MODE_APPLY:
+            case PlusCommands.F_END:
+                return true;
+            case ServiceCommands.SET_FROZEN:
+            case ServiceCommands.FREEZE_SCOPE:
+                return args.containsKey("frozen") && !args.getBoolean("frozen");
+            case ServiceCommands.SET_SUSPENDED:
+                return args.containsKey("suspended") && !args.getBoolean("suspended");
+            default:
+                return false;
+        }
+    }
+
+    public static boolean allowed() {
+        return LocalStorageManager.getInstance().getBoolean(PREF_EXTERNAL, false);
+    }
+
+    public static boolean dangerousAllowed() {
+        return LocalStorageManager.getInstance().getBoolean(PREF_DANGEROUS, false);
+    }
+
+    // ---- arguments ----
+
+    // The command's arguments from an intent: every extra except our own, then the "args" JSON
+    // object on top. A text extra for a key ending in "packages" may list packages with commas.
+    public static Bundle argsFrom(Intent intent) {
+        Bundle args = new Bundle();
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            for (String key : extras.keySet()) {
+                if (key.equals(EXTRA_COMMAND) || key.equals(EXTRA_ARGS) || key.equals(EXTRA_REQUEST)) continue;
+                putAny(args, key, extras.get(key));
+            }
+            String json = extras.getString(EXTRA_ARGS);
+            if (json != null && !json.trim().isEmpty()) {
+                try {
+                    JSONObject o = new JSONObject(json);
+                    Iterator<String> keys = o.keys();
+                    while (keys.hasNext()) {
+                        String k = keys.next();
+                        putJson(args, k, o.get(k));
+                    }
+                } catch (JSONException e) {
+                    throw new IllegalArgumentException("args is not a JSON object: " + e.getMessage());
+                }
+            }
+        }
+        for (String p : PRIVATE_ARGS) args.remove(p);
+        // Lists of packages given as one text
+        for (String key : new ArrayList<>(args.keySet())) {
+            Object v = args.get(key);
+            if (key.toLowerCase().endsWith("packages") && v instanceof String) {
+                args.putStringArray(key, splitList((String) v));
+            }
+        }
+        return args;
+    }
+
+    static String[] splitList(String s) {
+        List<String> out = new ArrayList<>();
+        for (String part : s.split("[,\\s]+")) if (!part.isEmpty()) out.add(part);
+        return out.toArray(new String[0]);
+    }
+
+    private static void putAny(Bundle b, String key, Object v) {
+        if (v == null) return;
+        if (v instanceof String) b.putString(key, (String) v);
+        else if (v instanceof Boolean) b.putBoolean(key, (Boolean) v);
+        else if (v instanceof Integer) b.putInt(key, (Integer) v);
+        else if (v instanceof Long) b.putLong(key, (Long) v);
+        else if (v instanceof Float) b.putFloat(key, (Float) v);
+        else if (v instanceof Double) b.putDouble(key, (Double) v);
+        else if (v instanceof String[]) b.putStringArray(key, (String[]) v);
+        else if (v instanceof Bundle) b.putBundle(key, (Bundle) v);
+        else b.putString(key, String.valueOf(v));
+    }
+
+    private static void putJson(Bundle b, String key, Object v) throws JSONException {
+        if (v == null || v == JSONObject.NULL) {
+            b.remove(key);
+        } else if (v instanceof Boolean) {
+            b.putBoolean(key, (Boolean) v);
+        } else if (v instanceof Integer) {
+            b.putInt(key, (Integer) v);
+        } else if (v instanceof Long) {
+            long l = (Long) v;
+            if (l >= Integer.MIN_VALUE && l <= Integer.MAX_VALUE) b.putInt(key, (int) l);
+            else b.putLong(key, l);
+        } else if (v instanceof Number) {
+            b.putDouble(key, ((Number) v).doubleValue());
+        } else if (v instanceof JSONArray) {
+            JSONArray a = (JSONArray) v;
+            String[] s = new String[a.length()];
+            for (int i = 0; i < s.length; i++) s[i] = a.optString(i);
+            b.putStringArray(key, s);
+        } else if (v instanceof JSONObject) {
+            Bundle inner = new Bundle();
+            JSONObject o = (JSONObject) v;
+            Iterator<String> keys = o.keys();
+            while (keys.hasNext()) {
+                String k = keys.next();
+                putJson(inner, k, o.get(k));
+            }
+            b.putBundle(key, inner);
+        } else {
+            b.putString(key, String.valueOf(v));
+        }
+    }
+
+    // ---- results and events ----
+
+    public static JSONObject toJson(Bundle b) {
+        JSONObject o = new JSONObject();
+        if (b == null) return o;
+        for (String key : b.keySet()) {
+            try {
+                o.put(key, jsonValue(b.get(key)));
+            } catch (JSONException e) {
+                // Skip what cannot be written
+            }
+        }
+        return o;
+    }
+
+    private static Object jsonValue(Object v) throws JSONException {
+        if (v == null) return JSONObject.NULL;
+        if (v instanceof Bundle) return toJson((Bundle) v);
+        if (v instanceof String[]) return new JSONArray(Arrays.asList((String[]) v));
+        if (v instanceof long[]) {
+            JSONArray a = new JSONArray();
+            for (long l : (long[]) v) a.put(l);
+            return a;
+        }
+        if (v instanceof int[]) {
+            JSONArray a = new JSONArray();
+            for (int i : (int[]) v) a.put(i);
+            return a;
+        }
+        if (v instanceof boolean[]) {
+            JSONArray a = new JSONArray();
+            for (boolean x : (boolean[]) v) a.put(x);
+            return a;
+        }
+        if (v instanceof List) {
+            JSONArray a = new JSONArray();
+            for (Object x : (List<?>) v) a.put(jsonValue(x));
+            return a;
+        }
+        if (v instanceof Boolean || v instanceof Number || v instanceof String) return v;
+        return String.valueOf(v);
+    }
+
+    // Main profile: answer the automation app. Simple values are also extras of their own, so
+    // that MacroDroid's "Intent received" trigger can put them straight into variables.
+    public static void sendResult(Context context, String command, String requestId, Bundle result) {
+        if (result == null) result = PlusCommands.error("No answer");
+        Intent out = new Intent(ACTION_RESULT);
+        flatten(out, result);
+        out.putExtra(EXTRA_COMMAND, command);
+        out.putExtra(EXTRA_REQUEST, requestId == null ? "" : requestId);
+        out.putExtra("ok", result.getBoolean("ok", false));
+        out.putExtra("error", result.getString("error", ""));
+        out.putExtra("json", toJson(result).toString());
+        out.putExtra("api_version", VERSION);
+        context.sendBroadcast(out);
+        DebugLog.d("API: " + command + " -> " + (result.getBoolean("ok", false) ? "ok" : result.getString("error")));
+    }
+
+    private static void flatten(Intent out, Bundle b) {
+        for (String key : b.keySet()) {
+            Object v = b.get(key);
+            if (v instanceof String) out.putExtra(key, (String) v);
+            else if (v instanceof Boolean) out.putExtra(key, (Boolean) v);
+            else if (v instanceof Integer) out.putExtra(key, (Integer) v);
+            else if (v instanceof Long) out.putExtra(key, (Long) v);
+            else if (v instanceof Double) out.putExtra(key, (Double) v);
+            // Lists as one text, comma separated
+            else if (v instanceof String[]) out.putExtra(key, String.join(",", (String[]) v));
+            else if (v instanceof ArrayList && !((ArrayList<?>) v).isEmpty() && ((ArrayList<?>) v).get(0) instanceof String) {
+                out.putExtra(key, String.join(",", castStrings((ArrayList<?>) v)));
+            }
+        }
+    }
+
+    private static List<String> castStrings(ArrayList<?> list) {
+        List<String> out = new ArrayList<>();
+        for (Object o : list) out.add(String.valueOf(o));
+        return out;
+    }
+
+    // Main profile: tell automation apps that something happened (if they may know)
+    public static void emit(Context context, String event, Bundle data) {
+        if (!allowed() || !LocalStorageManager.getInstance().getBoolean(PREF_EVENTS, true)) return;
+        Intent out = new Intent(ACTION_EVENT);
+        if (data != null) flatten(out, data);
+        out.putExtra("event", event);
+        out.putExtra("json", toJson(data).toString());
+        out.putExtra("time", System.currentTimeMillis());
+        out.putExtra("api_version", VERSION);
+        context.sendBroadcast(out);
+    }
+
+    // Work profile: work apps were frozen or unfrozen, by whatever part of Shelter
+    public static void workFrozen(java.util.Collection<String> packages, boolean frozen) {
+        if (packages == null || packages.isEmpty()) return;
+        Bundle b = new Bundle();
+        b.putStringArray("packages", packages.toArray(new String[0]));
+        b.putInt("count", packages.size());
+        workEvent(frozen ? "apps_frozen" : "apps_unfrozen", b);
+    }
+
+    // Work profile: an event for the automation apps on the personal side. Needs the link that
+    // "Sync Work Screenshots" keeps open; without it the event is dropped.
+    public static void workEvent(String event, Bundle data) {
+        Bundle b = data == null ? new Bundle() : new Bundle(data);
+        b.putString("event", event);
+        Link.send("api_event", b);
+    }
+}
