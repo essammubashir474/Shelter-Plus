@@ -1,19 +1,28 @@
 package net.typeblog.shelter.plus;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.drawable.Icon;
 import android.media.MediaMetadata;
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.IBinder;
 import android.os.Looper;
+import android.os.Messenger;
+import android.os.RemoteException;
 
+import net.typeblog.shelter.R;
 import net.typeblog.shelter.ui.DummyActivity;
 import net.typeblog.shelter.util.DebugLog;
 
@@ -22,8 +31,8 @@ import java.util.List;
 // Work media controls. Launchers' media widgets and other players of the personal profile only
 // see media sessions of their own profile, so music or a podcast playing in a work app is missing
 // there. The work side (with its notification access) follows the work apps' media sessions and
-// passes what plays over the link; the personal side shows it as a media session of its own and
-// sends play, pause, skip and seek back.
+// passes what plays over the link; the personal side shows it as a media session of its own, with
+// a media notification for the system's player, and sends play, pause, skip and seek back.
 public final class NotifyMedia {
     private NotifyMedia() {
     }
@@ -234,8 +243,19 @@ public final class NotifyMedia {
 
     // ---- personal profile ----
 
+    // The player is a media session plus a media notification that carries it: since Android 11
+    // the system's media player (quick settings, lock screen) only shows sessions that have one.
+    static final String ACTION_BUTTON = "net.typeblog.shelter.plus.NOTIFY.MEDIA";
+    private static final String CHANNEL = "work_media";
+    private static final int ID_PLAYER = 0x5e1a20;
+
     private static MediaSession sSession;
     private static String sPackage = "";
+    private static Context sAppContext;
+    // The work process's end of the line: when it dies (the work profile was paused, its
+    // process ended), nothing will report that the music stopped, so the player goes
+    private static IBinder sWatched;
+    private static IBinder.DeathRecipient sDeath;
 
     // Personal side: what plays in the work profile changed
     static void onEvent(Context context, Bundle d) {
@@ -245,15 +265,66 @@ public final class NotifyMedia {
                     release();
                     return;
                 }
-                NotifyReply.setWork(d.getParcelable("back"));
-                show(context.getApplicationContext(), d);
+                Messenger back = d.getParcelable("back");
+                NotifyReply.setWork(back);
+                if (!watch(back)) {
+                    release();
+                    return;
+                }
+                sAppContext = context.getApplicationContext();
+                show(sAppContext, d);
+                post(sAppContext);
             } catch (RuntimeException e) {
                 DebugLog.e("Work media: could not show it", e);
             }
         });
     }
 
+    // Follow the work side's process; false if it already ended
+    private static boolean watch(Messenger back) {
+        IBinder b = back == null ? null : back.getBinder();
+        if (b == null) return false;
+        if (b == sWatched) return b.isBinderAlive();
+        unwatch();
+        IBinder.DeathRecipient death = () -> sMain.post(() -> {
+            // Only if this is still the line in use (not an older process's, reported late)
+            if (sWatched != b) return;
+            DebugLog.d("Work media: the work side is gone, removing the player");
+            sWatched = null;
+            sDeath = null;
+            release();
+        });
+        try {
+            b.linkToDeath(death, 0);
+            sWatched = b;
+            sDeath = death;
+            return true;
+        } catch (RemoteException e) {
+            return false;
+        }
+    }
+
+    private static void unwatch() {
+        if (sWatched == null) return;
+        try {
+            sWatched.unlinkToDeath(sDeath, 0);
+        } catch (RuntimeException e) {
+            // Gone already
+        }
+        sWatched = null;
+        sDeath = null;
+    }
+
     private static void release() {
+        unwatch();
+        if (sAppContext != null) {
+            try {
+                NotificationManager nm = sAppContext.getSystemService(NotificationManager.class);
+                if (nm != null) nm.cancel(ID_PLAYER);
+            } catch (RuntimeException e) {
+                // Nothing shown
+            }
+        }
         if (sSession == null) return;
         try {
             sSession.setActive(false);
@@ -263,6 +334,100 @@ public final class NotifyMedia {
         }
         sSession = null;
         sPackage = "";
+    }
+
+    // A button of the media notification (PlusReceiver hands it over). Shelter's process may have
+    // been restarted since the notification was posted: then the line to the work side is gone
+    // and the button takes the notification away.
+    static void onButton(Context context, Intent intent) {
+        android.net.Uri data = intent.getData();
+        String action = data == null ? null : data.getLastPathSegment();
+        if (action == null) return;
+        Context app = context.getApplicationContext();
+        sMain.post(() -> {
+            if (sAppContext == null) sAppContext = app;
+            // Swiped away: the player goes until something new plays
+            if ("dismiss".equals(action)) release();
+            else toWork(action, -1);
+        });
+    }
+
+    private static PendingIntent button(Context context, String action) {
+        Intent intent = new Intent(context, PlusReceiver.class).setAction(ACTION_BUTTON)
+                .setData(android.net.Uri.parse("plus://media/" + action));
+        return PendingIntent.getBroadcast(context, ID_PLAYER, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    private static Notification.Action action(Context context, int icon, int title, String action) {
+        return new Notification.Action.Builder(Icon.createWithResource("android", icon),
+                context.getString(title), button(context, action)).build();
+    }
+
+    // The media notification of the personal profile for the session, with its buttons
+    private static void post(Context context) {
+        if (sSession == null) return;
+        NotificationManager nm = context.getSystemService(NotificationManager.class);
+        if (nm == null) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(CHANNEL) == null) {
+            // Low: shown without a sound, like every music player's notification
+            NotificationChannel channel = new NotificationChannel(CHANNEL,
+                    context.getString(R.string.fn_media_channel), NotificationManager.IMPORTANCE_LOW);
+            channel.setDescription(context.getString(R.string.fn_media_channel_desc));
+            channel.setShowBadge(false);
+            nm.createNotificationChannel(channel);
+        }
+        MediaController controller = sSession.getController();
+        MediaMetadata m = controller.getMetadata();
+        PlaybackState state = controller.getPlaybackState();
+        int s = state == null ? PlaybackState.STATE_NONE : state.getState();
+        boolean playing = s == PlaybackState.STATE_PLAYING || s == PlaybackState.STATE_BUFFERING;
+        long actions = state == null ? 0 : state.getActions();
+
+        Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Notification.Builder(context, CHANNEL) : new Notification.Builder(context);
+        b.setSmallIcon(R.drawable.ic_notification_white_24dp)
+                .setContentTitle(m == null ? "" : m.getString(MediaMetadata.METADATA_KEY_TITLE))
+                .setContentText(m == null ? "" : m.getString(MediaMetadata.METADATA_KEY_ARTIST))
+                .setSubText(m == null ? "" : m.getString(MediaMetadata.METADATA_KEY_DISPLAY_DESCRIPTION))
+                .setContentIntent(controller.getSessionActivity())
+                .setDeleteIntent(button(context, "dismiss"))
+                .setShowWhen(false)
+                .setOnlyAlertOnce(true)
+                // Playing: it stays, as a music app's does; paused: it may be swiped away
+                .setOngoing(playing)
+                .setCategory(Notification.CATEGORY_TRANSPORT);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) b.setPriority(Notification.PRIORITY_LOW);
+        Bitmap art = m == null ? null : m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
+        if (art != null) b.setLargeIcon(art);
+
+        int count = 0;
+        if ((actions & PlaybackState.ACTION_SKIP_TO_PREVIOUS) != 0) {
+            b.addAction(action(context, android.R.drawable.ic_media_previous, R.string.fn_media_previous, "previous"));
+            count++;
+        }
+        if (playing && (actions & (PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE)) != 0) {
+            b.addAction(action(context, android.R.drawable.ic_media_pause, R.string.fn_media_pause, "pause"));
+            count++;
+        } else if (!playing && (actions & (PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PLAY_PAUSE)) != 0) {
+            b.addAction(action(context, android.R.drawable.ic_media_play, R.string.fn_media_play, "play"));
+            count++;
+        }
+        if ((actions & PlaybackState.ACTION_SKIP_TO_NEXT) != 0) {
+            b.addAction(action(context, android.R.drawable.ic_media_next, R.string.fn_media_next, "next"));
+            count++;
+        }
+        Notification.MediaStyle style = new Notification.MediaStyle().setMediaSession(sSession.getSessionToken());
+        if (count == 3) style.setShowActionsInCompactView(0, 1, 2);
+        else if (count == 2) style.setShowActionsInCompactView(0, 1);
+        else if (count == 1) style.setShowActionsInCompactView(0);
+        b.setStyle(style);
+        try {
+            nm.notify(ID_PLAYER, b.build());
+        } catch (RuntimeException e) {
+            // Notifications not allowed for Shelter: the session alone still reaches some widgets
+            DebugLog.e("Work media: could not show the player", e);
+        }
     }
 
     private static void show(Context context, Bundle d) {

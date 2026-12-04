@@ -29,8 +29,10 @@
     <!-- 35: notification digest -->
     <string name="fn_digest">Notification digest</string>
     <string name="fn_digest_on">Deliver work notifications together</string>
-    <string name="fn_digest_on_desc">Notifications of the chosen apps wait quietly and come together at %1$s.</string>
+    <string name="fn_digest_on_desc">Notifications of the chosen apps are put away and come back together at %1$s. Android may still sound or show each one for a moment when it arrives: make the app silent below to stop that.</string>
     <string name="fn_digest_apps">Apps in the digest</string>
+    <string name="fn_digest_silent">Make an app silent too</string>
+    <string name="fn_digest_silent_desc">Shelter can only put a notification away after it has sounded. In the app\'s notification settings in the work profile, choose \"Silent\" for its message categories, so its notifications stay quiet until they come together.</string>
     <string name="fn_digest_times">Delivery times</string>
     <string name="fn_digest_time_add">Add a time</string>
     <string name="fn_digest_time_change">Change</string>
@@ -68,7 +70,7 @@
     <string name="fn_away_hours_days">Work days</string>
     <string name="fn_away_apps">Apps that answer</string>
     <string name="fn_away_groups">Answer group chats too</string>
-    <string name="fn_away_groups_desc">Off: only chats with one person get the answer</string>
+    <string name="fn_away_groups_desc">Off: only chats that the app marks as a chat with one person get the answer. Chats it does not mark either way get none.</string>
     <string name="fn_away_pick_first">Choose the apps that should answer first.</string>
     <string name="fn_away_confirm">Shelter will answer chats in %2$s with:\n\n\"%1$s\"\n\nThe answer goes out in your name, through the app\'s own Reply button, once per chat every 12 hours. Group chats are left alone unless you allow them.</string>
     <string name="fn_away_confirm_yes">Answer for me</string>
@@ -158,7 +160,12 @@
     <string name="fn_sound_ringtone">Work ringtone</string>
     <string name="fn_sound_loading">…</string>
     <string name="fn_sound_silent">Silent</string>
-    <string name="fn_sound_personal">Same as the personal profile</string>
+    <string name="fn_sound_personal">Same as the personal profile (%1$s)</string>
+    <string name="fn_sound_not_taken">Android did not take this sound for the work profile. If the work profile uses the personal profile\'s sounds, switch \"Use personal profile sounds\" off in the phone\'s sound settings first, then try again.</string>
+    <string name="fn_sound_not_kept">The work profile now has its own sounds. These could not stay as in the personal profile, because they are files of the personal profile: %1$s. Choose them here if you hear the wrong sound.</string>
+    <string name="fn_sound_name_notification">notification sound</string>
+    <string name="fn_sound_name_ringtone">ringtone</string>
+    <string name="fn_sound_name_alarm">alarm sound</string>
     <string name="fn_sound_follows">Follows the personal profile\'s sounds</string>
     <string name="fn_sound_system">The phone\'s sound settings</string>
     <string name="fn_sound_system_desc">Some phones have \"Work profile sounds\" there</string>
@@ -169,5 +176,11 @@
     <!-- 37: work media controls -->
     <string name="fn_media">Work media controls</string>
     <string name="fn_media_on">Show work music in personal players</string>
-    <string name="fn_media_on_desc">Music, podcasts and videos playing in work apps appear in your launcher\'s media widget and other players of the personal profile, with play, pause and skip.</string>
+    <string name="fn_media_on_desc">Music, podcasts and videos playing in work apps appear in the phone\'s media player (quick settings, lock screen), your launcher\'s media widget and other players of the personal profile, with play, pause and skip.</string>
+    <string name="fn_media_channel">Work media</string>
+    <string name="fn_media_channel_desc">What plays in work apps, with its buttons</string>
+    <string name="fn_media_play">Play</string>
+    <string name="fn_media_pause">Pause</string>
+    <string name="fn_media_next">Next</string>
+    <string name="fn_media_previous">Previous</string>
 </resources>

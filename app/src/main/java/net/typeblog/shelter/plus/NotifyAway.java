@@ -107,6 +107,41 @@ public final class NotifyAway {
         return me != null && me.toString().equals(sender.toString());
     }
 
+    // Notification.EXTRA_IS_GROUP_CONVERSATION (Android 9). AndroidX writes the same key on older
+    // versions too, so it is read by name on all of them.
+    private static final String KEY_IS_GROUP = "android.isGroupConversation";
+
+    // Is this chat notification a group chat? TRUE or FALSE, or null when it does not say (not a
+    // MessagingStyle chat). The rules of MessagingStyle: the group flag where the app set one;
+    // before that flag existed (Android 8.1 and older, and apps made for them), a conversation
+    // title is what marks a group.
+    static Boolean groupChat(Context context, String pkg, Bundle e) {
+        if (e == null) return null;
+        boolean titled = e.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) != null;
+        if (e.containsKey(KEY_IS_GROUP)) {
+            if (e.getBoolean(KEY_IS_GROUP)) return true;
+            // Android 9 writes "false" for apps made for older versions, whose groups only have a title
+            return titled && targetsBeforeP(context, pkg);
+        }
+        if (titled) return true;
+        try {
+            Parcelable[] messages = e.getParcelableArray(Notification.EXTRA_MESSAGES);
+            if (messages != null && messages.length > 0) return false;
+        } catch (RuntimeException ex) {
+            // An app's own message format: unknown
+        }
+        return null;
+    }
+
+    private static boolean targetsBeforeP(Context context, String pkg) {
+        try {
+            return context.getPackageManager().getApplicationInfo(pkg, 0).targetSdkVersion < Build.VERSION_CODES.P;
+        } catch (Exception ex) {
+            // Unknown: count it as old, so a titled chat counts as a group (the careful side)
+            return true;
+        }
+    }
+
     // Called by the work notification listener for each new work notification
     static void maybeReply(Context context, StatusBarNotification sbn, String label, String title, String body) {
         if (!on()) return;
@@ -120,8 +155,9 @@ public final class NotifyAway {
         Notification.Action reply = NotifyReply.replyAction(n);
         if (reply == null) return;
         Bundle e = n.extras == null ? new Bundle() : n.extras;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && e.getBoolean(Notification.EXTRA_IS_GROUP_CONVERSATION)
-                && !Plus.store().getBoolean(PREF_GROUPS, false)) return;
+        // Without permission for groups, only chats the app clearly marks as one-to-one: a
+        // notification that does not say what kind of chat it is gets no answer
+        if (!Plus.store().getBoolean(PREF_GROUPS, false) && !Boolean.FALSE.equals(groupChat(context, pkg, e))) return;
         if (lastFromMe(e)) return;
         String answer = text(context);
         // Never answer our own answer (an app that shows the sent text as a new notification)

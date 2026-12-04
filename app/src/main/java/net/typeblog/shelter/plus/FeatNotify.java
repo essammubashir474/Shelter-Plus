@@ -37,11 +37,13 @@ import java.util.regex.Pattern;
 public final class FeatNotify extends FeatureGroup {
     // ---- commands (work profile) ----
     public static final String STATUS = "plus.notifyStatus";
-    public static final String BREAK_THROUGH = "plus.breakThrough";     // words (text or list); none = read
+    public static final String BREAK_THROUGH = "plus.breakThrough";     // words (text or list); returns only a count
+    public static final String BREAK_THROUGH_LIST = "plus.breakThroughList"; // the names and words: private
     public static final String DIGEST = "plus.digest";                  // on, all, packages, times (all optional)
     public static final String DIGEST_APP = "plus.digestApp";           // package, on
     public static final String AWAY = "plus.away";                      // on, text, when, groups, all, packages
     public static final String AWAY_APP = "plus.awayApp";               // package, on
+    public static final String AWAY_OFF = "plus.awayOff";               // switches the answer off, nothing else
     public static final String WORK_HOURS = "plus.workHours";           // days, from, to (all optional)
     public static final String AWAY_LOG = "plus.awayLog";               // names of chats answered: private
     public static final String WATCH_REPLIES = "plus.watchReplies";     // on
@@ -67,9 +69,11 @@ public final class FeatNotify extends FeatureGroup {
 
     @Override
     public Set<String> dangerousCommands() {
-        // The names of the chats that were answered; unfreezing or granting permissions to an app;
-        // letting a work app draw over other apps
-        return new HashSet<>(Arrays.asList(AWAY_LOG, CALL_FIX, MAIN_CALL_FIX));
+        // The names of the chats that were answered and the list of important people; messages
+        // sent in the user's name (the after-hours answer: switching it on, its text, its apps);
+        // unfreezing or granting permissions to an app; letting a work app draw over other apps.
+        // Switching the answer off stays open to everyone: plus.awayOff.
+        return new HashSet<>(Arrays.asList(AWAY_LOG, BREAK_THROUGH_LIST, AWAY, AWAY_APP, CALL_FIX, MAIN_CALL_FIX));
     }
 
     @Override
@@ -93,6 +97,9 @@ public final class FeatNotify extends FeatureGroup {
                 return true;
             case ACTION_READ:
                 if (!Utility.isProfileOwner(context)) WatchRelay.onRead(context, intent);
+                return true;
+            case NotifyMedia.ACTION_BUTTON:
+                if (!Utility.isProfileOwner(context)) NotifyMedia.onButton(context, intent);
                 return true;
             default:
                 return false;
@@ -236,12 +243,9 @@ public final class FeatNotify extends FeatureGroup {
         return out;
     }
 
-    // "09:30", "9", or minutes of the day as a number; -1 if not a time
+    // "09:30", or a plain number for a full hour ("9" or 9, as automation apps send it); -1 if not
+    // a time. Plain numbers are hours everywhere in this group (digest times and work hours alike).
     public static int minuteOf(Object v) {
-        if (v instanceof Integer) {
-            int m = (Integer) v;
-            return m >= 0 && m < 24 * 60 ? m : -1;
-        }
         if (v == null) return -1;
         String s = String.valueOf(v).trim();
         try {
@@ -281,6 +285,13 @@ public final class FeatNotify extends FeatureGroup {
                     }
                     Plus.putArray(PREF_BREAK, a);
                 }
+                // Names of the user's important contacts: only a count here. The list itself is
+                // plus.breakThroughList, which needs "delete or expose data".
+                Bundle r = PlusCommands.ok();
+                r.putInt("count", words().size());
+                return r;
+            }
+            case BREAK_THROUGH_LIST: {
                 Bundle r = PlusCommands.ok();
                 r.putStringArray("words", Plus.toArray(words()));
                 return r;
@@ -348,6 +359,10 @@ public final class FeatNotify extends FeatureGroup {
                 if (args.containsKey("on")) Plus.store().setBoolean(NotifyAway.PREF_ON, args.getBoolean("on"));
                 return status(context);
             }
+            case AWAY_OFF:
+                // Stopping messages in the user's name is always allowed, unlike starting them
+                Plus.store().setBoolean(NotifyAway.PREF_ON, false);
+                return status(context);
             case WORK_HOURS: {
                 int mask = -2, from = -2, to = -2;
                 if (args.containsKey("days")) {
@@ -426,7 +441,8 @@ public final class FeatNotify extends FeatureGroup {
         r.putBoolean("link", Link.available());
         r.putBoolean("relay", Plus.store().getBoolean(WorkNotificationService.PREF_RELAY, false));
         r.putBoolean("watchReplies", Plus.store().getBoolean(PREF_REPLIES, false));
-        r.putStringArray("words", Plus.toArray(words()));
+        // Only how many: the names are private (plus.breakThroughList)
+        r.putInt("wordCount", words().size());
 
         r.putBoolean("digestSupported", NotifyDigest.supported());
         r.putBoolean("digestOn", NotifyDigest.on());

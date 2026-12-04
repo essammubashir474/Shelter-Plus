@@ -118,9 +118,8 @@ public class WorkNotificationService extends NotificationListenerService {
                     NotifyReply.remember(sbn.getKey(), n);
                     d.putBoolean("canReply", true);
                     d.putParcelable("back", NotifyReply.messenger(this));
-                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
-                        d.putBoolean("group", e.getBoolean(Notification.EXTRA_IS_GROUP_CONVERSATION));
-                    }
+                    // The same rules as the after-hours answer (also on Android 8.1 and older)
+                    d.putBoolean("group", Boolean.TRUE.equals(NotifyAway.groupChat(this, pkg, e)));
                 }
                 if (!Link.send("notification", d)) DebugLog.d("Watch relay: no link to the main profile");
             }

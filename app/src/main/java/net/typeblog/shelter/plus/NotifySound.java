@@ -98,10 +98,38 @@ public final class NotifySound {
         return out;
     }
 
-    // Set one sound of the work profile; an empty uri means silent
+    private static String name(int type) {
+        return type == RingtoneManager.TYPE_RINGTONE ? "ringtone"
+                : type == RingtoneManager.TYPE_ALARM ? "alarm" : "notification";
+    }
+
+    // A sound's address as this profile compares it: without this profile's own user number
+    // (Android adds "10@" to addresses of the profile's own files) and without query extras
+    private static String plain(Uri uri) {
+        if (uri == null) return "";
+        String authority = uri.getAuthority();
+        String own = android.os.Process.myUserHandle().hashCode() + "@";
+        if (authority != null && authority.startsWith(own)) authority = authority.substring(own.length());
+        return uri.getScheme() + "://" + authority + uri.getPath();
+    }
+
+    // Did Android really store this sound? It quietly ignores a sound it cannot open from the
+    // work profile (for example a file of the personal profile).
+    private static boolean stored(Context context, int type, Uri wanted) {
+        try {
+            return plain(wanted).equals(plain(RingtoneManager.getActualDefaultRingtoneUri(context, type)));
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    // Set one sound of the work profile; an empty uri means silent. Use a sound of the work
+    // profile's own list (plus.workSounds): an address read in the personal profile points at
+    // a different file here, or at none.
     static Bundle set(Context context, int type, String uriString) {
         if (!canWrite(context)) return PlusCommands.error(context.getString(net.typeblog.shelter.R.string.fn_sound_no_permission));
         Uri uri = uriString == null || uriString.isEmpty() ? null : Uri.parse(uriString);
+        List<String> notKept = new ArrayList<>();
         try {
             // While the work profile follows the personal sounds, reading gives the personal ones.
             // Setting one sound ends that for all three, so keep the other two as they sound now.
@@ -111,10 +139,15 @@ public final class NotifySound {
             Uri[] before = new Uri[others.length];
             for (int i = 0; i < others.length; i++) before[i] = RingtoneManager.getActualDefaultRingtoneUri(context, others[i]);
             RingtoneManager.setActualDefaultRingtoneUri(context, type, uri);
+            if (!stored(context, type, uri)) {
+                DebugLog.d("Work sound: Android did not take " + uri + " as the " + name(type));
+                return PlusCommands.error(context.getString(net.typeblog.shelter.R.string.fn_sound_not_taken));
+            }
             for (int i = 0; i < others.length; i++) {
-                if (before[i] != null && !before[i].equals(RingtoneManager.getActualDefaultRingtoneUri(context, others[i]))) {
-                    RingtoneManager.setActualDefaultRingtoneUri(context, others[i], before[i]);
-                }
+                if (before[i] == null || stored(context, others[i], before[i])) continue;
+                RingtoneManager.setActualDefaultRingtoneUri(context, others[i], before[i]);
+                // A personal file cannot be used here: that sound now is the work profile's own
+                if (!stored(context, others[i], before[i])) notKept.add(name(others[i]));
             }
         } catch (RuntimeException e) {
             DebugLog.e("Work sound: could not set it", e);
@@ -122,6 +155,7 @@ public final class NotifySound {
         }
         Bundle out = PlusCommands.ok();
         out.putString("title", uri == null ? "" : title(context, uri));
+        out.putStringArray("notKept", Plus.toArray(notKept));
         return out;
     }
 

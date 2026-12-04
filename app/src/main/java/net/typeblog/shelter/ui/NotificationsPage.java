@@ -217,7 +217,9 @@ public class NotificationsPage extends PlusPage {
 
     private void buildBreakThrough(PreferenceScreen screen, Bundle s) {
         PreferenceCategory cat = section(screen, R.string.fn_break);
-        String[] words = s.getStringArray("words");
+        // The names are private, so the status only counts them; this screen reads them itself
+        Bundle list = s.getInt("wordCount") > 0 ? workQuiet(FeatNotify.BREAK_THROUGH_LIST, null) : null;
+        String[] words = list != null && list.getBoolean("ok") ? list.getStringArray("words") : null;
         String joined = words == null ? "" : String.join(", ", words);
         item(cat, getString(R.string.fn_break_list), joined.isEmpty() ? getString(R.string.fn_break_none) : joined,
                 R.drawable.ic_p_contacts, () -> input(getString(R.string.fn_break_list), getString(R.string.fn_break_hint),
@@ -252,6 +254,18 @@ public class NotificationsPage extends PlusPage {
                 });
         item(cat, getString(R.string.fn_digest_apps), appsSummary(apps, all, chosen), R.drawable.ic_p_apps,
                 () -> chooseApps(getString(R.string.fn_digest_apps), all, chosen, FeatNotify.DIGEST));
+        // Shelter can only put a notification away after Android has sounded and shown it: the
+        // app's own notification settings can make it silent from the start
+        item(cat, R.string.fn_digest_silent, R.string.fn_digest_silent_desc, R.drawable.ic_p_notifications, () -> {
+            if (all || chosen.isEmpty()) {
+                pickOneWorkApp(getString(R.string.fn_digest_silent), this::openWorkAppNotifications);
+                return;
+            }
+            List<String> pkgs = new ArrayList<>(chosen);
+            String[] names = new String[pkgs.size()];
+            for (int i = 0; i < names.length; i++) names[i] = labelOf(apps, pkgs.get(i));
+            chooseOne(getString(R.string.fn_digest_silent), names, -1, which -> openWorkAppNotifications(pkgs.get(which)));
+        });
         int[] minutes = s.getIntArray("digestMinutes");
         item(cat, getString(R.string.fn_digest_times), timesText, R.drawable.ic_p_bedtime,
                 () -> editDigestTimes(minutes == null ? new int[0] : minutes));
@@ -266,6 +280,12 @@ public class NotificationsPage extends PlusPage {
                     + (parts.isEmpty() ? "" : "\n" + String.join("\n", parts)));
         }
         text(cat, getString(R.string.fn_digest_desc));
+    }
+
+    // The work app's notification settings, inside the work profile
+    private void openWorkAppNotifications(String pkg) {
+        expectReturn();
+        Utility.openWorkProfileSettings(requireContext(), "notifications", pkg);
     }
 
     private void editDigestTimes(int[] minutes) {
@@ -475,7 +495,25 @@ public class NotificationsPage extends PlusPage {
             return;
         }
         String current = mSound.getString(type, "");
-        inBackground(() -> workQuiet(FeatNotify.SOUND_LIST, args("type", type)), list -> {
+        android.content.Context app = requireContext().getApplicationContext();
+        inBackground(() -> {
+            Bundle list = workQuiet(FeatNotify.SOUND_LIST, args("type", type));
+            if (list == null) return null;
+            // The personal profile's sound, by name: its address means nothing in the work profile
+            // (another file there, or none), so it is offered as the work sound of the same name
+            try {
+                Uri personal = RingtoneManager.getActualDefaultRingtoneUri(app, "ringtone".equals(type)
+                        ? RingtoneManager.TYPE_RINGTONE : RingtoneManager.TYPE_NOTIFICATION);
+                android.media.Ringtone r = personal == null ? null : RingtoneManager.getRingtone(app, personal);
+                if (r != null) {
+                    list.putString("personalUri", personal.toString());
+                    list.putString("personalTitle", r.getTitle(app));
+                }
+            } catch (RuntimeException e) {
+                // Unreadable: not offered
+            }
+            return list;
+        }, list -> {
             String[] titles = list == null ? null : list.getStringArray("titles");
             String[] uris = list == null ? null : list.getStringArray("uris");
             if (titles == null || uris == null) {
@@ -486,16 +524,10 @@ public class NotificationsPage extends PlusPage {
             List<String> labels = new ArrayList<>(), values = new ArrayList<>();
             labels.add(getString(R.string.fn_sound_silent));
             values.add("");
-            Uri personal = null;
-            try {
-                personal = RingtoneManager.getActualDefaultRingtoneUri(requireContext(), "ringtone".equals(type)
-                        ? RingtoneManager.TYPE_RINGTONE : RingtoneManager.TYPE_NOTIFICATION);
-            } catch (RuntimeException e) {
-                // Unreadable
-            }
-            if (personal != null) {
-                labels.add(getString(R.string.fn_sound_personal));
-                values.add(personal.toString());
+            String same = sameSound(titles, uris, list.getString("personalTitle"), list.getString("personalUri"));
+            if (same != null) {
+                labels.add(getString(R.string.fn_sound_personal, list.getString("personalTitle")));
+                values.add(same);
             }
             int checked = -1;
             for (int i = 0; i < titles.length && i < uris.length; i++) {
@@ -504,14 +536,54 @@ public class NotificationsPage extends PlusPage {
                 if (uris[i].equals(current)) checked = labels.size() - 1;
             }
             chooseOne(getString("ringtone".equals(type) ? R.string.fn_sound_ringtone : R.string.fn_sound_notification),
-                    labels.toArray(new String[0]), checked, which -> {
-                        String uri = values.get(which);
-                        Bundle r = work(FeatNotify.SOUND_SET, args("type", type, "uri", uri));
-                        if (!succeeded(r)) return;
-                        if (!uri.isEmpty()) workQuiet(FeatNotify.SOUND_PLAY, args("uri", uri));
-                        refresh();
-                    });
+                    labels.toArray(new String[0]), checked, which -> setSound(type, values.get(which)));
         });
+    }
+
+    // The work profile's own sound with the personal sound's name (the same address preferred),
+    // or null when the work profile has no such sound (a file added in the personal profile)
+    private static String sameSound(String[] titles, String[] uris, String title, String uri) {
+        if (title == null || title.isEmpty()) return null;
+        String found = null;
+        for (int i = 0; i < titles.length && i < uris.length; i++) {
+            if (!title.equals(titles[i])) continue;
+            if (uris[i].equals(uri)) return uris[i];
+            if (found == null) found = uris[i];
+        }
+        return found;
+    }
+
+    // Setting a sound copies the file into the system's sound cache (up to three times): not
+    // on the main thread
+    private void setSound(String type, String uri) {
+        inBackground(() -> {
+            Bundle r = workQuiet(FeatNotify.SOUND_SET, args("type", type, "uri", uri));
+            if (r != null && r.getBoolean("ok") && !uri.isEmpty()) workQuiet(FeatNotify.SOUND_PLAY, args("uri", uri));
+            return r;
+        }, r -> {
+            if (r == null) {
+                toast(getString(R.string.plus_work_unreachable));
+                return;
+            }
+            if (!r.getBoolean("ok")) {
+                message(getString(R.string.fn_sound), r.getString("error", ""));
+                return;
+            }
+            String[] notKept = r.getStringArray("notKept");
+            if (notKept != null && notKept.length > 0) {
+                message(getString(R.string.fn_sound), getString(R.string.fn_sound_not_kept, soundNames(notKept)));
+            }
+            refresh();
+        });
+    }
+
+    private String soundNames(String[] types) {
+        List<String> names = new ArrayList<>();
+        for (String t : types) {
+            names.add(getString("ringtone".equals(t) ? R.string.fn_sound_name_ringtone
+                    : "alarm".equals(t) ? R.string.fn_sound_name_alarm : R.string.fn_sound_name_notification));
+        }
+        return String.join(", ", names);
     }
 
     // ---- 37: work media controls ----
@@ -520,6 +592,8 @@ public class NotificationsPage extends PlusPage {
         PreferenceCategory cat = section(screen, R.string.fn_media);
         toggle(cat, R.string.fn_media_on, R.string.fn_media_on_desc, R.drawable.ic_p_play, s.getBoolean("media"), value -> {
             Bundle r = work(FeatNotify.MEDIA, args("on", value));
+            // The player is a notification of the personal profile's Shelter
+            if (value) ensureNotifications(null);
             if (value && !SettingsManager.getInstance().getScreenshotSyncEnabled()) {
                 message(getString(R.string.fn_media), getString(R.string.notif_relay_needs_sync));
             }

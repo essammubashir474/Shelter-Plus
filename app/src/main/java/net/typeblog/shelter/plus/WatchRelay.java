@@ -156,7 +156,23 @@ public final class WatchRelay {
             reply.setSemanticAction(Notification.Action.SEMANTIC_ACTION_REPLY);
             read.setSemanticAction(Notification.Action.SEMANTIC_ACTION_MARK_AS_READ);
         }
+        // Android Auto only offers voice replies for buttons that open no screen. The framework
+        // has no setter for that: AndroidX (which Auto reads with) keeps it in the button's extras,
+        // and on Android 8.1 and older the kind of button too.
+        reply.addExtras(compatExtras(Notification.Action.SEMANTIC_ACTION_REPLY));
+        read.addExtras(compatExtras(Notification.Action.SEMANTIC_ACTION_MARK_AS_READ));
         b.addAction(reply.build()).addAction(read.build());
+    }
+
+    // NotificationCompat.Action's extras keys (androidx.core), written by hand
+    private static Bundle compatExtras(int semanticAction) {
+        Bundle x = new Bundle();
+        x.putBoolean("android.support.action.showsUserInterface", false);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+            // The values are the same as Notification.Action.SEMANTIC_ACTION_* (inlined constants)
+            x.putInt("android.support.action.semanticAction", semanticAction);
+        }
+        return x;
     }
 
     static void remove(Context context, Bundle d) {

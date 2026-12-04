@@ -23,11 +23,13 @@ What needs what:
 |---|---|---|
 | `plus.notifyStatus` | All settings of this group and what the digest holds | normal |
 | `plus.watchReplies` | Reply button on the copies for watches and Android Auto | normal |
-| `plus.breakThrough` | Read or set the break-through list | normal |
+| `plus.breakThrough` | Set the break-through list (answers only how many) | normal |
+| `plus.breakThroughList` | Read the break-through list | delete/expose |
 | `plus.digest` | Switch and set up the notification digest | normal |
 | `plus.digestApp` | Add or remove one app from the digest | normal |
-| `plus.away` | Switch and set up the after-hours answer | normal |
-| `plus.awayApp` | Add or remove one app from the after-hours answer | normal |
+| `plus.away` | Switch and set up the after-hours answer | delete/expose |
+| `plus.awayApp` | Add or remove one app from the after-hours answer | delete/expose |
+| `plus.awayOff` | Switch the after-hours answer off | normal |
 | `plus.workHours` | Set the work hours | normal |
 | `plus.awayLog` | The last chats that were answered | delete/expose |
 | `plus.callCheck` | Check why a work app's calls may not ring | normal |
@@ -57,7 +59,7 @@ Everything this group's part of the Notifications page shows.
 | `link` | boolean | The link to the personal side is up right now. |
 | `relay` | boolean | Work notifications are shown in the personal profile. |
 | `watchReplies` | boolean | The copies get a Reply button. |
-| `words` | text list | The break-through list. |
+| `wordCount` | whole number | How many names and words are on the break-through list (the list itself is private: `plus.breakThroughList`). |
 | `digestSupported` | boolean | Android 8 or later. |
 | `digestOn` | boolean | The digest is on. |
 | `digestAll` | boolean | All work apps are in the digest. |
@@ -115,12 +117,22 @@ Names and words that let a notification through while its app is muted (`plus.mu
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `words` | text or text list | no | The new list, separated by commas, semicolons or new lines. Replaces the old list; an empty text clears it. Without it the list is only read. At most 100 entries of up to 60 characters. |
+| `words` | text or text list | no | The new list, separated by commas, semicolons or new lines. Replaces the old list; an empty text clears it. Without it nothing changes. At most 100 entries of up to 60 characters. |
 
-**Returns:** `words` (text list). **Access:** normal.
+**Returns:** `count` (whole number: how many entries the list has now). The names themselves are not returned: they are the user's important contacts, so reading them is `plus.breakThroughList`. **Access:** normal.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.breakThrough --es words "Anna,urgent"
+```
+
+### `plus.breakThroughList`
+
+**Arguments:** none.
+**Returns:** `words` (text list: the break-through list).
+**Access:** delete/expose (names of contacts).
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.breakThroughList
 ```
 
 ---
@@ -128,6 +140,8 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 ## Notification digest
 
 Notifications of the chosen work apps are snoozed by Android (kept untouched, with their buttons) until the next delivery time; then they all come back and Shelter adds one quiet summary in the work profile. Calls, alarms, reminders, events, navigation, progress and ongoing notifications never wait, nor does anything that matches the break-through list. A notification that is already waiting comes back at the delivery time that was set when it arrived, even if the times change or the digest is switched off.
+
+A notification reader only learns about a notification after Android has already played its sound, vibrated and shown it on top, so each notification may still alert once before it is put away. To keep an app fully quiet, set its notification categories to "Silent" in its notification settings inside the work profile (the Notifications page has a row for that: "Make an app silent too").
 
 ### `plus.digest`
 
@@ -163,7 +177,11 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## After-hours answer
 
-Outside work hours (or all the time, while away), a chat message in a chosen work app is answered once with your text through the app's own Reply button. Each chat gets the answer at most once every 12 hours. Group chats are skipped unless allowed. Only apps whose notifications have a Reply button can answer. Nothing is sent during work hours (when `when` is `hours`).
+Outside work hours (or all the time, while away), a chat message in a chosen work app is answered once with your text through the app's own Reply button. Each chat gets the answer at most once every 12 hours. Only apps whose notifications have a Reply button can answer. Nothing is sent during work hours (when `when` is `hours`).
+
+Group chats are skipped unless allowed (`groups=true`). Without that permission only chats that the app marks as one-to-one get the answer: a chat notification (MessagingStyle) whose group flag is off, or, on Android 8.1 and older and for apps made for it, one without a conversation title. Notifications that do not say what kind of chat they are get no answer.
+
+These answers go out in the user's name, so `plus.away` and `plus.awayApp` need "Allow commands that can delete or expose data" (on the Notifications page, switching the answer on asks for a confirmation first). Switching it off is always allowed: `plus.awayOff`.
 
 ### `plus.away`
 
@@ -178,7 +196,7 @@ Every argument is optional; the ones given are changed.
 | `all` | boolean | no | All work apps (true) or only `packages`. |
 | `packages` | text list | no | The apps, comma-separated. Replaces the list. |
 
-**Returns:** the same keys as `plus.notifyStatus`. **Access:** normal.
+**Returns:** the same keys as `plus.notifyStatus`. **Access:** delete/expose (sends messages in your name; also needed to switch it off with this command: use `plus.awayOff` instead).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.away --ez on true --es when always --es text "On holiday until Monday" --es packages com.whatsapp
@@ -191,10 +209,21 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | `package` | text | yes | The app. |
 | `on` | boolean | yes | Add (true) or remove (false). |
 
-**Returns:** the same keys as `plus.notifyStatus`. **Access:** normal.
+**Returns:** the same keys as `plus.notifyStatus`. **Access:** delete/expose (sends messages in your name).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.awayApp --es package org.telegram.messenger --ez on true
+```
+
+### `plus.awayOff`
+
+Switches the after-hours answer off. Changes nothing else (text, apps and work hours stay for the next time).
+
+**Arguments:** none.
+**Returns:** the same keys as `plus.notifyStatus`. **Access:** normal.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.awayOff
 ```
 
 ### `plus.workHours`
@@ -204,8 +233,8 @@ Every argument is optional.
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `days` | whole number or text | no | 1 = Monday ... 64 = Sunday, added up (31 = Monday to Friday), or names like `mon,tue,wed,thu,fri`. |
-| `from` | text or whole number | no | Start, `09:00` (a plain number is a full hour). |
-| `to` | text or whole number | no | End, `17:00`. Earlier than `from` means the hours run past midnight. |
+| `from` | text or whole number | no | Start, `09:00`. A plain number is a full hour: `9` (as `--es` or `--ei`) means 09:00, as in the digest's `times`. |
+| `to` | text or whole number | no | End, `17:00` (or `17`). Earlier than `from` means the hours run past midnight. |
 
 **Returns:** the same keys as `plus.notifyStatus`. **Access:** normal.
 
@@ -313,9 +342,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `type` | text | yes | `notification` or `ringtone`. |
-| `uri` | text | yes | A sound address from `plus.workSounds`; empty = silent. |
+| `uri` | text | yes | A sound address from `plus.workSounds`; empty = silent. Use the work profile's own list: an address read in the personal profile (for example its current ringtone) points at a different file in the work profile, or at none. |
 
-**Returns:** `title` (text). Error when "Modify system settings" is missing. **Access:** normal.
+**Returns:** `title` (text), `notKept` (text list: `notification`, `ringtone` or `alarm`; the other sounds that could not stay as they sounded, because the personal profile's sound is one of its own files; usually empty). Shelter reads the sound back after setting it: when Android quietly ignored it (a file the work profile cannot open, or "Use personal profile sounds" still on where Android does not end it by itself), the answer is an error. Error also when "Modify system settings" is missing. **Access:** normal.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.setWorkSound --es type notification --es uri "content://media/internal/audio/media/42"
@@ -342,7 +371,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `plus.workMedia`
 
-Music, podcasts and videos playing in work apps appear as a media session of the personal profile, so launchers' media widgets and other players there show them, with play, pause, skip and seek. Needs the link.
+Music, podcasts and videos playing in work apps appear as a media session of the personal profile, with a media notification of its own ("Work media" channel), so the phone's media player (quick settings and lock screen on Android 11 and later), launchers' media widgets and other players there show them, with play, pause, skip and seek. Needs the link, and on Android 13 and later permission for Shelter's notifications in the personal profile. The player goes away when the work app stops playing, when the work profile's Shelter process ends (for example when the work profile is paused), or when it is swiped away while paused.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
