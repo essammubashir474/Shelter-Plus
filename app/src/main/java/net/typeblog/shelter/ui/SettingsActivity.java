@@ -64,6 +64,7 @@ public class SettingsActivity extends AppCompatActivity
             if (getSupportFragmentManager().getBackStackEntryCount() == 0 && isSettingsRoot) {
                 setTitle(R.string.settings);
             }
+            invalidateOptionsMenu();
         });
     }
 
@@ -96,6 +97,33 @@ public class SettingsActivity extends AppCompatActivity
                 .replace(R.id.settings_container, fragment)
                 .addToBackStack(null)
                 .commit();
+    }
+
+    // Shelter Plus: search across all settings (feature 86)
+    @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
+        android.view.MenuItem search = menu.add(0, R.id.settings_menu_search, 0, R.string.search_settings_title);
+        search.setIcon(R.drawable.ic_search_tinted_24dp);
+        search.setShowAsAction(android.view.MenuItem.SHOW_AS_ACTION_ALWAYS);
+        return true;
+    }
+
+    @Override
+    public boolean onPrepareOptionsMenu(android.view.Menu menu) {
+        android.view.MenuItem search = menu.findItem(R.id.settings_menu_search);
+        if (search != null) {
+            search.setVisible(!(getSupportFragmentManager().findFragmentById(R.id.settings_container) instanceof SearchPage));
+        }
+        return super.onPrepareOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull android.view.MenuItem item) {
+        if (item.getItemId() == R.id.settings_menu_search) {
+            openPage(new SearchPage());
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override

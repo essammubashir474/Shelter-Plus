@@ -647,7 +647,25 @@ public class MainActivity extends AppCompatActivity {
         inflater.inflate(R.menu.main_activity_menu, menu);
 
         // Initialize the search button
-        SearchView searchView = (SearchView) menu.findItem(R.id.main_menu_search).getActionView();
+        MenuItem searchItem = menu.findItem(R.id.main_menu_search);
+        // Shelter Plus: on the Plus tab the search button searches the settings instead of apps
+        searchItem.setOnActionExpandListener(new MenuItem.OnActionExpandListener() {
+            @Override
+            public boolean onMenuItemActionExpand(@NonNull MenuItem item) {
+                ViewPager2 pager = findViewById(R.id.main_pager);
+                if (pager != null && pager.getCurrentItem() == 2) {
+                    openPage("net.typeblog.shelter.ui.SearchPage", null);
+                    return false;
+                }
+                return true;
+            }
+
+            @Override
+            public boolean onMenuItemActionCollapse(@NonNull MenuItem item) {
+                return true;
+            }
+        });
+        SearchView searchView = (SearchView) searchItem.getActionView();
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {

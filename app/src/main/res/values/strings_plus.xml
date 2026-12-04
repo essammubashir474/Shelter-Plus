@@ -155,7 +155,7 @@
     <string name="quarantine_added">The app is in quarantine. It can still be opened from the Shelter tab or its icon; it then has internet while it is on screen.\n\nFreezing after leaving and the internet rule need \"usage access\" inside the work profile; Shelter asks for it on the Focus page if it is missing.</string>
     <string name="quarantine_release">Release</string>
     <string name="quarantine_release_desc">Take the app out of quarantine? Its permissions go back to asking, its internet is no longer cut and it is no longer frozen when you leave it.</string>
-    <string name="quarantine_access_desc">Without it Shelter cannot tell when an app is on screen: apps limited to "internet only while open" stay offline even while you use them, and incognito apps are not wiped.</string>
+    <string name="quarantine_access_desc">Without it Shelter cannot tell when an app is on screen: apps limited to \"internet only while open\" stay offline even while you use them, and incognito apps are not wiped.</string>
     <string name="quarantine_walls">Walls for single apps</string>
     <string name="quarantine_fg_net">Internet only while the app is open</string>
     <string name="quarantine_incognito">Incognito: wipe its data when you leave it</string>
@@ -717,6 +717,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">Block ads and trackers in work apps</string>
+    <string name="netplus_filter_cutoff">While the filter is on, work apps you cut off (blocked, outside their internet hours, or \"internet only while open\") can no longer look up any name, so new connections fail. A connection that was already open may keep working until it closes.</string>
     <string name="netplus_filter_desc">A list of about 80,000 advertising, tracking and malware domains that work apps can no longer reach</string>
     <string name="netplus_filter_confirm">Shelter becomes the VPN of the work profile, but only DNS lookups (the names apps ask for) pass through it; everything else goes straight to the internet. Names on the list get \"no such domain\"; the others are asked of your network\'s DNS server as before.\n\nThe work profile can have only one VPN: a VPN app you use inside the work profile is replaced while this is on. Apps that use their own encrypted DNS can get around it.\n\nThe list is the StevenBlack hosts list (MIT licence), built into the app.</string>
     <string name="netplus_filter_on">Switch on</string>
@@ -875,4 +876,9 @@
     <string name="files_open_downloads_desc">The Files app of the work profile, at Download</string>
     <string name="files_more">More</string>
     <string name="files_more_desc">\"Send to work / personal profile\" in every share menu, File Shuttle, copying a backup folder into the work profile and copying all work files out are under Work profile settings, Sharing between profiles, and Lock and security.</string>
+    <!-- Settings search (86) -->
+    <string name="search_settings_title">Search settings</string>
+    <string name="search_settings_hint">Search all settings and features</string>
+    <string name="search_settings_empty">Type a word, for example \"clipboard\", \"VPN\" or \"bedtime\".</string>
+    <string name="search_settings_none">Nothing found for \"%1$s\".</string>
 </resources>

@@ -73,6 +73,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             v.setPaddingRelative(0, 0, 0, insets.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
+        // Opened from the settings search: point at the row
+        SearchPage.highlight(this);
     }
 
     @Override
