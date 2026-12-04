@@ -5,6 +5,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
@@ -133,6 +134,17 @@ public class PowerPage extends PlusPage {
         PreferenceCategory shortcuts = section(screen, R.string.auto_shortcuts);
         item(shortcuts, R.string.auto_shortcut_make, R.string.auto_shortcut_make_desc, R.drawable.ic_p_home,
                 this::makeShortcut);
+
+        // ---- NFC tags for work apps ----
+        PreferenceCategory nfc = section(screen, R.string.auto_nfc);
+        if (!requireContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_NFC)) {
+            text(nfc, getString(R.string.auto_nfc_none));
+        } else {
+            text(nfc, getString(R.string.auto_nfc_desc));
+            Bundle n = workQuiet(FeatAuto.NFC, null);
+            toggle(nfc, R.string.auto_nfc_switch, R.string.auto_nfc_switch_desc, R.drawable.ic_p_contactless,
+                    n != null && n.getBoolean("on"), on -> succeeded(work(FeatAuto.NFC, args("on", on))));
+        }
 
         // ---- modes that change the phone ----
         PreferenceCategory phone = section(screen, R.string.auto_phone);
@@ -601,20 +613,22 @@ public class PowerPage extends PlusPage {
                     return;
             }
             confirm(getString(R.string.auto_share_import), what, getString(R.string.auto_share_import_yes), () -> {
-                Bundle r = "folder".equals(kind) ? main(FeatAuto.M_SETUP_IMPORT, args("code", code))
-                        : work(FeatAuto.SETUP_IMPORT, args("code", code));
-                if (r == null || !r.getBoolean("ok")) return;
-                switch (kind) {
-                    case "rule":
-                        message(getString(R.string.auto_share_import), getString(R.string.auto_share_done_rule));
-                        break;
-                    default:
-                        message(getString(R.string.auto_share_import), getString(R.string.auto_share_done_folder));
-                        break;
+                if ("folder".equals(kind)) {
+                    importDone(main(FeatAuto.M_SETUP_IMPORT, args("code", code)), R.string.auto_share_done_folder);
+                    return;
                 }
-                refresh();
+                // While a kids mode is on, only the owner may add a rule (asOwner asks)
+                asOwner(FeatAuto.SETUP_IMPORT, args("code", code),
+                        r -> importDone(r, R.string.auto_share_done_rule));
             });
         });
+    }
+
+    // An import went through: say so and show it
+    private void importDone(Bundle r, int doneText) {
+        if (r == null || !r.getBoolean("ok") || !isAdded()) return;
+        message(getString(R.string.auto_share_import), getString(doneText));
+        refresh();
     }
 
     // A mode's code may bring more than its apps: a schedule, kids mode, phone settings and app
@@ -659,24 +673,25 @@ public class PowerPage extends PlusPage {
         new AlertDialog.Builder(c)
                 .setTitle(R.string.auto_share_import)
                 .setView(scroll)
-                .setPositiveButton(R.string.auto_share_import_yes, (dialog, w) -> {
-                    Bundle r = work(FeatAuto.SETUP_IMPORT, args("code", code,
-                            "withSchedule", scheduleBox != null && scheduleBox.isChecked(),
-                            "withKids", kidsBox != null && kidsBox.isChecked(),
-                            "withPhone", phoneBox != null && phoneBox.isChecked(),
-                            "withFilters", filterBox != null && filterBox.isChecked()));
-                    if (r == null || !r.getBoolean("ok")) return;
-                    String done = getString(R.string.auto_share_done_mode, r.getString("name"), r.getInt("apps"),
-                            r.getInt("appsInCode"));
-                    String[] leftOut = r.getStringArray("leftOut");
-                    if (leftOut != null && leftOut.length > 0) {
-                        List<String> parts = new ArrayList<>();
-                        for (String s : leftOut) parts.add(partName(s));
-                        done += "\n\n" + getString(R.string.auto_share_left_out, String.join(", ", parts));
-                    }
-                    message(getString(R.string.auto_share_import), done);
-                    refresh();
-                })
+                .setPositiveButton(R.string.auto_share_import_yes, (dialog, w) ->
+                        // While a kids mode is on, only the owner may add a mode (asOwner asks)
+                        asOwner(FeatAuto.SETUP_IMPORT, args("code", code,
+                                "withSchedule", scheduleBox != null && scheduleBox.isChecked(),
+                                "withKids", kidsBox != null && kidsBox.isChecked(),
+                                "withPhone", phoneBox != null && phoneBox.isChecked(),
+                                "withFilters", filterBox != null && filterBox.isChecked()), r -> {
+                            if (r == null || !r.getBoolean("ok") || !isAdded()) return;
+                            String done = getString(R.string.auto_share_done_mode, r.getString("name"),
+                                    r.getInt("apps"), r.getInt("appsInCode"));
+                            String[] leftOut = r.getStringArray("leftOut");
+                            if (leftOut != null && leftOut.length > 0) {
+                                List<String> parts = new ArrayList<>();
+                                for (String s : leftOut) parts.add(partName(s));
+                                done += "\n\n" + getString(R.string.auto_share_left_out, String.join(", ", parts));
+                            }
+                            message(getString(R.string.auto_share_import), done);
+                            refresh();
+                        }))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }

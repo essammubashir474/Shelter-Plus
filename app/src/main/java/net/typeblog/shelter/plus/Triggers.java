@@ -1,7 +1,5 @@
 package net.typeblog.shelter.plus;
 
-import android.app.usage.UsageEvents;
-import android.app.usage.UsageStatsManager;
 import android.bluetooth.BluetoothDevice;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -18,21 +16,17 @@ import android.os.Looper;
 import android.os.PowerManager;
 
 import net.typeblog.shelter.util.DebugLog;
-import net.typeblog.shelter.util.FreezeAutomation;
-import net.typeblog.shelter.util.Utility;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-
-// Listeners the watcher holds while Plus needs them: shaking, and the events rules wait for
+// Listeners the watcher holds while Plus needs them: shaking, and the events rules wait for.
+// Which work apps are on screen (app_open, app_close, "only if this app is on screen") comes from
+// the watcher's own look: FeatAuto.wantsForeground() asks for it, and FeatAuto.onScreenChanged
+// passes it to Rules.
 public final class Triggers {
     // Broadcast when the phone network's country changes (TelephonyManager, Android 10 and later)
     private static final String ACTION_COUNTRY = "android.telephony.action.NETWORK_COUNTRY_CHANGED";
     // Old, still sent by most phones when a SIM goes in or out
     private static final String ACTION_SIM = "android.intent.action.SIM_STATE_CHANGED";
-    private static final long APP_POLL = 4000, STATE_POLL = 60_000L, PHONE_DELAY = 3000;
+    private static final long STATE_POLL = 60_000L, PHONE_DELAY = 3000;
 
     private final Context mContext;
     private final Handler mHandler = new Handler(Looper.getMainLooper());
@@ -42,7 +36,7 @@ public final class Triggers {
     // Written by the network callbacks (on a thread of ConnectivityManager) and by startWifi()
     private volatile boolean mWifiUp = false;
     // What the current registration listens for
-    private boolean mPhone = false, mApps = false, mStates = false;
+    private boolean mPhone = false, mStates = false;
 
     public Triggers(Context context) {
         mContext = context;
@@ -78,12 +72,8 @@ public final class Triggers {
                     startPolls();
                     break;
                 case Intent.ACTION_SCREEN_OFF:
+                    // (The watcher itself tells the app rules that every app was left.)
                     stopPolls();
-                    // Whatever was on screen has been left now
-                    if (mApps && ownAppPoll()) {
-                        mResumed.clear();
-                        Rules.onScreen(context, new HashSet<>());
-                    }
                     break;
                 case ACTION_COUNTRY:
                 case ACTION_SIM:
@@ -109,16 +99,13 @@ public final class Triggers {
 
         boolean rules = Rules.anyInWork();
         boolean phone = rules && Rules.usesPhone();
-        boolean usesApps = Rules.usesApps();
-        boolean apps = rules && usesApps;
         boolean states = rules && Rules.anyStateRule();
         // Nothing looks at the screen any more: what was last seen there would only get old
-        if (!usesApps) Rules.forgetScreen();
+        if (!Rules.usesApps()) Rules.forgetScreen();
         // Listen again when what is needed changed (a rule was added or removed)
-        if (mReceiving && (!rules || phone != mPhone || apps != mApps || states != mStates)) stopRules();
+        if (mReceiving && (!rules || phone != mPhone || states != mStates)) stopRules();
         if (rules && !mReceiving) {
             mPhone = phone;
-            mApps = apps;
             mStates = states;
             IntentFilter filter = new IntentFilter();
             filter.addAction(Intent.ACTION_POWER_CONNECTED);
@@ -126,7 +113,7 @@ public final class Triggers {
             filter.addAction(AudioManager.ACTION_HEADSET_PLUG);
             filter.addAction(BluetoothDevice.ACTION_ACL_CONNECTED);
             filter.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
-            if (phone || apps || states) {
+            if (phone || states) {
                 filter.addAction(Intent.ACTION_SCREEN_ON);
                 filter.addAction(Intent.ACTION_SCREEN_OFF);
             }
@@ -151,7 +138,7 @@ public final class Triggers {
                 phoneSoon();
             }
         }
-        // Whether the app rules need a look of their own may have changed too
+        // (Re)start the regular looks at the network and the conditions
         if (mReceiving && screenOn()) startPolls();
     }
 
@@ -267,12 +254,8 @@ public final class Triggers {
         return power == null || power.isInteractive();
     }
 
-    // The watcher itself reads which work apps are on screen while one of these features is on;
-    // otherwise app rules need a look of their own
-    private static boolean ownAppPoll() {
-        return !FreezeAutomation.watchesClosing() && !Watch.wantsForeground();
-    }
-
+    // The network and the "conditions" rules, about once a minute (battery level, battery saver
+    // and the like announce no change). Paused while the screen is off.
     private final Runnable mStatePoll = new Runnable() {
         @Override
         public void run() {
@@ -283,64 +266,13 @@ public final class Triggers {
         }
     };
 
-    private final Runnable mAppPoll = new Runnable() {
-        @Override
-        public void run() {
-            if (!screenOn()) return;
-            pollApps();
-            mHandler.postDelayed(this, APP_POLL);
-        }
-    };
-
     private void startPolls() {
         stopPolls();
         if (mPhone || mStates) mHandler.postDelayed(mStatePoll, STATE_POLL);
-        if (mApps && ownAppPoll()) mHandler.postDelayed(mAppPoll, APP_POLL);
     }
 
     private void stopPolls() {
         mHandler.removeCallbacks(mStatePoll);
-        mHandler.removeCallbacks(mAppPoll);
-    }
-
-    // Which work apps are on screen, from the usage log (needs usage access in the work profile)
-    private final Map<String, Set<String>> mResumed = new HashMap<>();
-    private long mLastQuery = 0;
-
-    private void pollApps() {
-        try {
-            if (!Utility.checkUsageStatsPermission(mContext)) return;
-            long now = System.currentTimeMillis();
-            long from = mLastQuery == 0 ? now - 2 * 3600 * 1000L : mLastQuery;
-            UsageEvents events = mContext.getSystemService(UsageStatsManager.class).queryEvents(from, now);
-            mLastQuery = now;
-            UsageEvents.Event event = new UsageEvents.Event();
-            while (events.hasNextEvent()) {
-                events.getNextEvent(event);
-                String pkg = event.getPackageName();
-                if (pkg == null) continue;
-                String activity = event.getClassName() == null ? "" : event.getClassName();
-                int type = event.getEventType();
-                if (type == UsageEvents.Event.ACTIVITY_RESUMED) {
-                    Set<String> set = mResumed.get(pkg);
-                    if (set == null) {
-                        set = new HashSet<>();
-                        mResumed.put(pkg, set);
-                    }
-                    set.add(activity);
-                } else if (type == UsageEvents.Event.ACTIVITY_PAUSED
-                        || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && type == UsageEvents.Event.ACTIVITY_STOPPED)) {
-                    Set<String> set = mResumed.get(pkg);
-                    if (set != null) {
-                        set.remove(activity);
-                        if (set.isEmpty()) mResumed.remove(pkg);
-                    }
-                }
-            }
-            Rules.onScreen(mContext, new HashSet<>(mResumed.keySet()));
-        } catch (RuntimeException e) {
-            DebugLog.e("Rules: could not read the usage log", e);
-        }
     }
 
     private void stopRules() {
@@ -363,8 +295,6 @@ public final class Triggers {
         }
         mWifi = null;
         mNetwork = null;
-        mResumed.clear();
-        mLastQuery = 0;
     }
 
     public void stop() {

@@ -1,12 +1,18 @@
 package net.typeblog.shelter.plus;
 
 import android.app.admin.DevicePolicyManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
+import android.nfc.NfcAdapter;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 
+import net.typeblog.shelter.R;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.Utility;
 
@@ -30,6 +36,7 @@ import java.util.Set;
 //   App settings editor (AutoConfigs), powers handed to other apps (delegation)
 //   Work folders and work shortcuts with their own name and colour (AutoFolders)
 //   Sharing a set-up as a code or QR code (AutoShare, QrCode)
+//   NFC tags read on the personal side may reach work apps (idea 79)
 public final class FeatAuto extends FeatureGroup {
     // Link kind: a mode with phone settings was switched on in the work profile
     public static final String LINK_PHONE = "auto_phone";
@@ -46,6 +53,10 @@ public final class FeatAuto extends FeatureGroup {
     public static final String DELEGATE = "plus.delegate";
     public static final String SETUP_EXPORT = "plus.setupExport";
     public static final String SETUP_IMPORT = "plus.setupImport";
+    public static final String NFC = "plus.nfcTags";
+
+    // Work profile: NFC tags may reach work apps (off by default)
+    static final String PREF_NFC = "plus_auto_nfc";
 
     public static final String M_FOLDERS = "main.folders";
     public static final String M_FOLDER_PUT = "main.folderPut";
@@ -72,27 +83,94 @@ public final class FeatAuto extends FeatureGroup {
         return out;
     }
 
+    // ---- access for automation apps ----
+
     @Override
     public Set<String> dangerousCommands() {
         // App settings can hold secrets (a VPN app's account) and can switch protections off;
-        // powers handed to an app can do anything Shelter can in their area; an imported set-up
-        // can change app settings and rules
-        return new HashSet<>(Arrays.asList(CFG_GET, CFG_SET, CFG_CLEAR, MODE_FILTER, DELEGATE, SETUP_IMPORT));
+        // powers handed to an app can do anything Shelter can in their area
+        return new HashSet<>(Arrays.asList(CFG_GET, CFG_SET, CFG_CLEAR, MODE_FILTER, DELEGATE));
     }
 
+    // Decided from the arguments only, the same on both sides (see FeatureGroup)
     @Override
-    public Set<String> wakingCommands() {
-        // A rule can unfreeze apps (unfreeze:<apps>, unfreeze_all, mode:<id>) at a moment its
-        // maker chooses, so making or changing one from another app is behind the app lock,
-        // like unfreezing directly. (The hook only sees the command's name, not its action.)
-        return Collections.singleton(PlusCommands.R_PUT);
+    public boolean isDangerous(String method, Bundle args) {
+        if (super.isDangerous(method, args)) return true;
+        switch (method) {
+            case SETUP_IMPORT:
+                // A mode's code can bring app settings (they can switch protections off or send
+                // an app to another server). Without them an import only adds a mode, or a rule
+                // that starts paused. Anything but a clear "false" counts as with them.
+                return args.containsKey("withFilters") && !Boolean.FALSE.equals(args.get("withFilters"));
+            case NFC:
+                // Letting tags into the work profile opens a door; reading the switch or closing
+                // the door is harmless
+                return args.containsKey("on") && !Boolean.FALSE.equals(args.get("on"));
+            default:
+                return false;
+        }
+    }
+
+    // What wakes (unfreezes) work apps later is behind the app lock, like unfreezing directly
+    @Override
+    public boolean wakesApps(String method, Bundle args) {
+        switch (method) {
+            case PlusCommands.R_PUT:
+                // A paused rule runs nothing. A switched-on one runs its action at a moment its
+                // maker chose.
+                if (Boolean.FALSE.equals(args.get("enabled"))) return false;
+                return ruleWakes(args.get("action"));
+            case SETUP_IMPORT:
+                return importWakes(args);
+            default:
+                return false;
+        }
+    }
+
+    // Does a rule's action wake apps? unfreeze:<apps> and unfreeze_all do, and so does
+    // mode:<id> (the mode's apps). Freezing does not, nor does a focus session (it only gives
+    // back the apps it froze itself, like plus.focusStart). Anything else counts as waking.
+    static boolean ruleWakes(Object action) {
+        if (!(action instanceof String)) return true;
+        String a = (String) action;
+        if (a.startsWith("freeze:") || "freeze_auto".equals(a) || "freeze_all".equals(a)) return false;
+        return !a.startsWith("focus:");
+    }
+
+    // plus.setupImport: a mode's schedule (only added with withSchedule=true) switches the mode
+    // on by itself later and wakes its apps. Imported rules start paused.
+    private static boolean importWakes(Bundle args) {
+        if (!args.containsKey("withSchedule") || Boolean.FALSE.equals(args.get("withSchedule"))) return false;
+        Object code = args.get("code");
+        JSONObject o = AutoShare.decode(code == null ? null : String.valueOf(code));
+        // Not a code: refused, nothing is added
+        if (o == null || !"mode".equals(o.optString("kind"))) return false;
+        JSONObject d = o.optJSONObject("data");
+        int minute = d.optInt("minute", -1), days = d.optInt("days", 0x7f);
+        return minute >= 0 && minute < 24 * 60 && days != 0;
+    }
+
+    // main.shortcut: "012345" is a colour, not the number 12345
+    @Override
+    public Set<String> textArgs() {
+        return Collections.singleton("color");
     }
 
     // ---- the work profile's watcher ----
 
+    // Rules about the phone network and "conditions" rules listen through Triggers, which lives
+    // in the watcher
     @Override
     public boolean wantsWatcher() {
-        return Rules.usesApps() || Rules.usesPhone() || Rules.anyStateRule();
+        return Rules.usesPhone() || Rules.anyStateRule();
+    }
+
+    // Rules about work apps (app_open, app_close, "only if this app is on screen") need to know
+    // what is on screen: the watcher then looks every 4 seconds while the screen is on (with
+    // usage access) and calls onScreenChanged. Rules.put and Rules.delete call Watch.sync.
+    @Override
+    public boolean wantsForeground() {
+        return Rules.usesApps();
     }
 
     @Override
@@ -111,11 +189,97 @@ public final class FeatAuto extends FeatureGroup {
         return false;
     }
 
-    // Main profile: something the work profile sent over the link. Needs a hook in Link.onEvent
-    // (unknown kinds to the feature groups); until then only Shelter's own screens and
-    // main.modePhone change the phone for a mode.
+    // ---- the link from the work profile ----
+
+    // Personal side: a mode with phone settings was switched in the work profile by a schedule,
+    // a rule, a tile, a link or plus.modeApply (Modes.apply sends it; Shelter's own Modes page
+    // changes the phone itself and sends nothing).
+    @Override
+    public boolean handleLinkEvent(Context context, String kind, Bundle data) {
+        if (!LINK_PHONE.equals(kind)) return false;
+        onLinkEvent(context, kind, data);
+        return true;
+    }
+
+    // The work side waits on the link: the phone is changed on the main thread, after it
     public void onLinkEvent(Context context, String kind, Bundle data) {
-        if (LINK_PHONE.equals(kind) && data != null) AutoPhone.apply(context, data.getString("phone"));
+        if (!LINK_PHONE.equals(kind) || data == null) return;
+        final String phone = data.getString("phone");
+        if (phone == null || phone.isEmpty()) return;
+        final Context app = context.getApplicationContext();
+        new Handler(Looper.getMainLooper()).post(() -> {
+            try {
+                AutoPhone.apply(app, phone);
+            } catch (RuntimeException e) {
+                DebugLog.e("Mode phone settings: could not apply", e);
+            }
+        });
+    }
+
+    // ---- NFC tags for work apps (idea 79) ----
+
+    // Addresses a tag may hold that work apps open: web addresses (a Home Assistant tag is
+    // https://www.home-assistant.io/tag/...) and an app's own record type (vnd.android.nfc)
+    private static final String[] NFC_SCHEMES = {"http", "https", "vnd.android.nfc"};
+
+    // Work profile: Shelter just put its own cross-profile filters back (it clears them all
+    // first). Cheap when the switch is off; adding a filter that is there is a no-op.
+    @Override
+    public void onPoliciesEnforced(Context context) {
+        if (Plus.store().getBoolean(PREF_NFC, false)) addNfcFilters(context);
+    }
+
+    // Android's NFC service hands a tag to the apps of the personal side. These filters let it
+    // offer the work apps that can open the tag too (only those: Android checks that a work app
+    // matches). A frozen work app does not match. Not every phone's NFC service looks across
+    // profiles.
+    static void addNfcFilters(Context context) {
+        DevicePolicyManager dpm = Plus.dpm(context);
+        ComponentName admin = Plus.admin(context);
+        int flag = DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED;
+        try {
+            // Tags with a type: text, a contact card, an app's own type
+            IntentFilter typed = new IntentFilter(NfcAdapter.ACTION_NDEF_DISCOVERED);
+            typed.addCategory(Intent.CATEGORY_DEFAULT);
+            typed.addDataType("*/*");
+            dpm.addCrossProfileIntentFilter(admin, typed, flag);
+            // Tags with an address
+            IntentFilter address = new IntentFilter(NfcAdapter.ACTION_NDEF_DISCOVERED);
+            address.addCategory(Intent.CATEGORY_DEFAULT);
+            for (String scheme : NFC_SCHEMES) address.addDataScheme(scheme);
+            dpm.addCrossProfileIntentFilter(admin, address, flag);
+            // Any other tag (apps that read the tag themselves: transit cards, door badges)
+            for (String action : new String[]{NfcAdapter.ACTION_TECH_DISCOVERED, NfcAdapter.ACTION_TAG_DISCOVERED}) {
+                IntentFilter other = new IntentFilter(action);
+                other.addCategory(Intent.CATEGORY_DEFAULT);
+                dpm.addCrossProfileIntentFilter(admin, other, flag);
+            }
+        } catch (IntentFilter.MalformedMimeTypeException | RuntimeException e) {
+            DebugLog.e("NFC tags: could not let tags reach work apps", e);
+        }
+    }
+
+    // Work profile: switch it on or off
+    private static Bundle setNfc(Context context, boolean on) {
+        boolean was = Plus.store().getBoolean(PREF_NFC, false);
+        Plus.store().setBoolean(PREF_NFC, on);
+        if (on) {
+            addNfcFilters(context);
+        } else if (was) {
+            // Android can only take every cross-profile filter away at once: Shelter puts its
+            // own back and asks the feature groups for theirs (onPoliciesEnforced), now without
+            // these
+            try {
+                Utility.enforceWorkProfilePolicies(context);
+            } catch (RuntimeException e) {
+                DebugLog.e("NFC tags: could not take the filters away", e);
+                return PlusCommands.error(String.valueOf(e.getMessage()));
+            }
+        }
+        DebugLog.d("NFC tags for work apps: " + (on ? "on" : "off"));
+        Bundle r = PlusCommands.ok();
+        r.putBoolean("on", on);
+        return r;
     }
 
     // ---- arguments ----
@@ -226,6 +390,10 @@ public final class FeatAuto extends FeatureGroup {
                 return AutoConfigs.set(context, pkg, "{}", false);
             }
             case MODE_FILTER: {
+                // A kids mode's app settings (SafeSearch, no incognito...) are part of what keeps
+                // it safe: while a kids mode is on, only the owner may change a mode's settings
+                Bundle refused = PlusCommands.kidsLocked(context, args, R.string.modes_kids_locked_change);
+                if (refused != null) return refused;
                 Modes.Mode m = mode(args);
                 if (m == null) return text(args, "id") == null && text(args, "name") == null ? missing("id")
                         : PlusCommands.error("Unknown mode");
@@ -252,6 +420,10 @@ public final class FeatAuto extends FeatureGroup {
                 return AutoShare.export(context, kind, id, withFilters);
             }
             case SETUP_IMPORT: {
+                // A new mode with a schedule, or a rule, could end a kids mode later: while one
+                // is on, only the owner may import (as for plus.modePut and plus.rulePut)
+                Bundle refused = PlusCommands.kidsLocked(context, args, R.string.modes_kids_locked_change);
+                if (refused != null) return refused;
                 String code = text(args, "code");
                 if (code == null) return missing("code");
                 // What a mode's code may bring besides its apps is only added when asked for;
@@ -259,6 +431,16 @@ public final class FeatAuto extends FeatureGroup {
                 return AutoShare.importWork(context, code, args.getBoolean("withSchedule", false),
                         args.getBoolean("withKids", false), args.getBoolean("withPhone", true),
                         args.getBoolean("withFilters", false));
+            }
+            case NFC: {
+                // Without "on": only the answer
+                if (args.containsKey("on")) {
+                    if (!(args.get("on") instanceof Boolean)) return PlusCommands.error("on must be true or false");
+                    return setNfc(context, args.getBoolean("on"));
+                }
+                Bundle r = PlusCommands.ok();
+                r.putBoolean("on", Plus.store().getBoolean(PREF_NFC, false));
+                return r;
             }
             default:
                 return null;

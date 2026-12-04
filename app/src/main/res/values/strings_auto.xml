@@ -3,9 +3,9 @@
 <resources>
     <!-- ==== Power tools page ==== -->
     <string name="auto_intro">Power tools for automation and the home screen. Everything here also works from MacroDroid, Tasker or adb (see the automation guide).</string>
-    <string name="auto_entry_desc">Work folders, shortcuts, app settings, powers for other apps, sharing set-ups</string>
+    <string name="auto_entry_desc">Work folders, shortcuts, NFC tags, app settings, powers for other apps, sharing set-ups</string>
     <string name="auto_not_here">Not in Shelter</string>
-    <string name="auto_not_here_desc">Place rules (they would need your location all the time; Wi-Fi rules or MacroDroid do this better), renaming the launcher\'s \"Work\" tab (there is no safe way for apps), and NFC tags for work apps (Android does not let Shelter keep such a forwarding in place yet).</string>
+    <string name="auto_not_here_desc">Place rules (they would need your location all the time; Wi-Fi rules or MacroDroid do this better), and renaming the launcher\'s \"Work\" tab (there is no safe way for apps).</string>
     <string name="auto_settings_missing">This phone has no such settings screen.</string>
     <string name="auto_access_given">Allowed</string>
     <string name="auto_access_give">Allow</string>
@@ -140,9 +140,16 @@
         <item>Grey</item>
     </string-array>
 
+    <!-- ==== NFC tags for work apps ==== -->
+    <string name="auto_nfc">NFC tags</string>
+    <string name="auto_nfc_desc">Let NFC tags reach work apps, for example a Home Assistant tag, or the badge of a door app. When the phone reads a tag that a work app can open, Android offers that app too. The work app must not be frozen. Some phones do not pass tags to the work profile at all: if nothing changes, yours is one of them.</string>
+    <string name="auto_nfc_switch">Let NFC tags reach work apps</string>
+    <string name="auto_nfc_switch_desc">Personal apps still get their tags. Off by default.</string>
+    <string name="auto_nfc_none">This phone has no NFC.</string>
+
     <!-- ==== Modes that change the phone ==== -->
     <string name="auto_phone">Modes that change the phone</string>
-    <string name="auto_phone_desc">A mode can also set the ringer, Do Not Disturb, the brightness and the media volume. Choose them in Modes: tap a mode, then \"Phone settings\". They change when you switch modes in Shelter (also on the Plus tab), or with the command main.modePhone. A switch made by a schedule or a rule inside the work profile cannot change them yet.</string>
+    <string name="auto_phone_desc">A mode can also set the ringer, Do Not Disturb, the brightness and the media volume. Choose them in Modes: tap a mode, then \"Phone settings\". They change when you switch modes in Shelter (also on the Plus tab), or with the command main.modePhone. A switch made by a schedule, a rule, a tile or another app changes them too, while Sync Work Screenshots is on (it carries the message from the work profile).</string>
     <string name="auto_phone_dnd">Do Not Disturb access</string>
     <string name="auto_phone_dnd_needed">Needed for Do Not Disturb and the silent ringer. Tap to allow Shelter.</string>
     <string name="auto_phone_write">Change system settings</string>
