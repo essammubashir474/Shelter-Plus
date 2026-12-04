@@ -4,17 +4,28 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.PowerManager;
+import android.os.SystemClock;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.services.IShelterService;
 import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.ShizukuHelper;
 import net.typeblog.shelter.util.Utility;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 
+import java.lang.ref.WeakReference;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 // Feature group: Contacts, files, two numbers, gig work and families (ideas 54-70 of list 3).
 // Commands of this group are named "plus.<name>" (work profile) or "main.<name>" (personal side).
@@ -55,6 +66,12 @@ public final class FeatLife extends FeatureGroup {
     public static final String M_P_RELEASE = "main.personalReleaseAll";
     public static final String M_P_CHECK = "main.personalCheck";
     public static final String M_HELPER = "main.helperShortcut";          // name, number
+    public static final String M_DRIVER_BATTERY = "main.driverBattery";   // package, on (optional)
+
+    // Actions of this group's alarms and broadcasts (PlusReceiver)
+    private static final String ACTION_PREFIX = "net.typeblog.shelter.plus.LIFE.";
+
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     @Override
     public Bundle handleWork(Context context, String method, Bundle args) {
@@ -134,6 +151,7 @@ public final class FeatLife extends FeatureGroup {
 
     @Override
     public Bundle handleMain(Context context, String method, Bundle args) {
+        if (args == null) args = new Bundle();
         switch (method) {
             case M_CONTACTS_CHOICE: {
                 // Read, or (with "keys" and/or "groups") replace, the chosen people and labels
@@ -150,11 +168,7 @@ public final class FeatLife extends FeatureGroup {
                 if (!LifeContacts.canRead(context)) return PlusCommands.error(context.getString(R.string.life_contacts_read_first));
                 try {
                     JSONArray contacts = LifeContacts.readChosen(context);
-                    Bundle a = new Bundle();
-                    a.putString("contacts", contacts.toString());
-                    a.putBoolean("replace", true);
-                    a.putBoolean("background", true);
-                    if (!sendToWork(context, CONTACTS_WRITE, a)) {
+                    if (!sendToWork(context, CONTACTS_WRITE, queuedWrite("contacts", contacts))) {
                         return PlusCommands.error(context.getString(R.string.work_profile_unreachable));
                     }
                     // When they were last sent; plus.contactsInfo tells when they were written
@@ -173,10 +187,7 @@ public final class FeatLife extends FeatureGroup {
                     int days = args.getInt("days", Plus.store().getInt(LifeBusy.PREF_DAYS, 14));
                     boolean allDay = args.getBoolean("allDay", Plus.store().getBoolean(LifeBusy.PREF_ALL_DAY, false));
                     JSONArray blocks = LifeBusy.readBlocks(context, days, allDay);
-                    Bundle a = new Bundle();
-                    a.putString("blocks", blocks.toString());
-                    a.putBoolean("background", true);
-                    if (!sendToWork(context, BUSY_WRITE, a)) {
+                    if (!sendToWork(context, BUSY_WRITE, queuedWrite("blocks", blocks))) {
                         return PlusCommands.error(context.getString(R.string.work_profile_unreachable));
                     }
                     Plus.store().setLong(LifeBusy.PREF_LAST, System.currentTimeMillis());
@@ -212,22 +223,26 @@ public final class FeatLife extends FeatureGroup {
                 LifePersonal.check(context);
                 return LifePersonal.get(context);
             case M_HELPER: {
-                // The automation API turns text made of digits only into a number, and a number
-                // has lost its leading 0 (07700 900123 would dial 7700900123). Rather no button
-                // than one that calls a wrong number.
+                // "number" is a text argument: sent as text (--es, or a JSON string) it arrives
+                // exactly as sent. Sent as a number (--ei, --el or a JSON number) it may have lost
+                // a leading 0 (07700 900123 would dial 7700900123). Rather no button than one that
+                // calls a wrong number.
                 Object number = args.get("number");
-                if (number instanceof Integer || number instanceof Long) {
+                if (number instanceof Number) {
                     return PlusCommands.error(context.getString(R.string.life_helper_number_as_text));
                 }
                 return LifeHelper.pinCallShortcut(context, args.getString("name"),
                         number == null ? null : String.valueOf(number));
             }
+            case M_DRIVER_BATTERY:
+                return driverBatteryCommand(context, args);
             default:
                 return null;
         }
     }
 
-    // A list argument: a JSON array (in "args"), or one text with commas
+    // A list argument: a JSON array (in "args"), or one text with commas. A single number is
+    // taken as text too ("groups" is not a text argument for every command, see textArgs()).
     private static String[] strings(Bundle args, String key) {
         Object v = args.get(key);
         if (v instanceof String[]) return (String[]) v;
@@ -235,6 +250,16 @@ public final class FeatLife extends FeatureGroup {
         String text = String.valueOf(v).trim();
         if (text.isEmpty()) return new String[0];
         return text.split("\\s*,\\s*");
+    }
+
+    // The arguments of plus.contactsWrite / plus.busyWrite for a copy that a background job in the
+    // work profile writes (plus.busyWrite always replaces; it does not read "replace")
+    private static Bundle queuedWrite(String key, JSONArray data) {
+        Bundle a = new Bundle();
+        a.putString(key, data.toString());
+        a.putBoolean("replace", true);
+        a.putBoolean("background", true);
+        return a;
     }
 
     // Personal side, for automation apps (the context is then an activity): run a command of this
@@ -264,35 +289,76 @@ public final class FeatLife extends FeatureGroup {
         return r;
     }
 
+    // ---- access (Api.access, Api.wakesApps) ----
+
+    // Always "delete or expose data", whatever the arguments
+    private static final Set<String> DANGEROUS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            // Delete or overwrite the copies (writing replaces or changes them at will)
+            CONTACTS_CLEAR, CONTACTS_WRITE, BUSY_CLEAR, BUSY_WRITE,
+            // Grant permissions; lift the "internet only while open" block and the limits
+            SIM_ALLOW, DRIVER_SETUP,
+            // Weaken the assisted space
+            ASSISTED_OFF,
+            // A kit names the apps "leave" removes with their data; leaving removes them
+            KIT_APPLY, KIT_LEAVE)));
+
+    // Unfreeze or unpause apps. Any change to bedtime can end it for some apps right away.
+    private static final Set<String> WAKING = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            DRIVER_SETUP, MORE_TIME, OPEN_LIMIT_REMOVE, M_P_MORE, M_P_RELEASE, M_P_LIMIT_REMOVE, M_P_BEDTIME)));
+
     @Override
     public Set<String> dangerousCommands() {
-        return new HashSet<>(Arrays.asList(
-                // Delete or overwrite the copies (writing replaces or changes them at will)
-                CONTACTS_CLEAR, CONTACTS_WRITE, BUSY_CLEAR, BUSY_WRITE,
-                // Choosing which personal contacts are copied into the work profile (any app with
-                // the contacts permission there can read them)
-                M_CONTACTS_CHOICE,
-                // Opens a way for work files into the personal profile
-                QUICK_SHARE,
-                // Grant permissions; lift the "internet only while open" block and the limits
-                SIM_ALLOW, DRIVER_SETUP,
-                // Weaken the assisted space
-                ASSISTED_OFF,
-                // A kit names the apps "leave" removes with their data; leaving removes them
-                KIT_APPLY, KIT_LEAVE));
+        return DANGEROUS;
+    }
+
+    @Override
+    public boolean isDangerous(String method, Bundle args) {
+        switch (method) {
+            case QUICK_SHARE:
+                // Showing the share entry opens a way for work files into the personal profile.
+                // Reading (no "on") and hiding (on=false) are harmless; anything else counts as
+                // showing.
+                return args.containsKey("on") && !Boolean.FALSE.equals(args.get("on"));
+            case M_CONTACTS_CHOICE:
+                // Choosing more people hands them to every work app that may read contacts. A
+                // change cannot be told from a narrowing here, so any change counts; reading the
+                // choice (opaque keys and label ids) is harmless.
+                return args.containsKey("keys") || args.containsKey("groups");
+            default:
+                return DANGEROUS.contains(method);
+        }
     }
 
     @Override
     public Set<String> wakingCommands() {
-        // Unfreeze or unpause apps. Any change to bedtime can end it for some apps right away.
-        return new HashSet<>(Arrays.asList(DRIVER_SETUP, MORE_TIME, OPEN_LIMIT_REMOVE, M_P_MORE, M_P_RELEASE,
-                M_P_LIMIT_REMOVE, M_P_BEDTIME));
+        return WAKING;
+    }
+
+    // JSON data sent as one text. ("number", "keys" and "contacts" are text for every command
+    // already. "groups" is not added: plus.away reads it as a switch, and this group takes a
+    // number there as one label id.)
+    private static final Set<String> TEXT = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "blocks", "kit")));
+
+    @Override
+    public Set<String> textArgs() {
+        return TEXT;
+    }
+
+    // Waits for Shizuku's answer, so it runs on a thread of its own when an automation app sends it
+    private static final Set<String> SLOW = Collections.singleton(M_DRIVER_BATTERY);
+
+    @Override
+    public Set<String> slowCommands() {
+        return SLOW;
     }
 
     // ---- work profile watcher: opens per day ----
 
+    // Opens per day count each time a limited app comes on screen: the watcher must follow the
+    // screen (needs usage access in the work profile). Focus.setOpenLimit calls Watch.sync.
     @Override
-    public boolean wantsWatcher() {
+    public boolean wantsForeground() {
         return !Focus.openLimits().isEmpty();
     }
 
@@ -308,6 +374,20 @@ public final class FeatLife extends FeatureGroup {
 
     // ---- alarms ----
 
+    // The personal side's alarms pause and give back personal apps through Shizuku, which answers
+    // a moment later. PlusReceiver holds these broadcasts open until onAlarm returns, so that
+    // Android does not stop Shelter before Shizuku has done it.
+    private static final Set<String> ASYNC = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            LifePersonal.ACTION_CHECK, LifePersonal.ACTION_MIDNIGHT, LifePersonal.ACTION_BED,
+            LifePersonal.ACTION_GIVE_BACK)));
+    // How long such an alarm waits for Shizuku (PlusReceiver lets go after 40 seconds anyway)
+    private static final long ASYNC_WAIT = 30_000L;
+
+    @Override
+    public Set<String> asyncAlarms() {
+        return ASYNC;
+    }
+
     @Override
     public void onReschedule(Context context) {
         // Work profile: copies that were cut short start again. Personal side: limits and bedtime.
@@ -317,11 +397,180 @@ public final class FeatLife extends FeatureGroup {
 
     @Override
     public boolean onAlarm(Context context, String action, Intent intent) {
-        if (!action.startsWith("net.typeblog.shelter.plus.LIFE.")) return false;
+        if (!action.startsWith(ACTION_PREFIX)) return false;
         if (Utility.isProfileOwner(context)) {
             if (LifeKit.ACTION_REMOVED.equals(action)) LifeKit.onRemoved(context, intent);
             return true;
         }
-        return LifePersonal.onAlarm(context, action);
+        if (Looper.myLooper() == Looper.getMainLooper()) return LifePersonal.onAlarm(context, action);
+        // One of ASYNC, on PlusReceiver's thread
+        return LifePersonal.onAlarmAndWait(context, action, ASYNC_WAIT);
+    }
+
+    // ---- keeping the copies up to date (personal side) ----
+
+    // "Keep them up to date": copy again when Shelter or the page opens and the last copy is older
+    public static final long AUTO_AFTER = 12 * 3600_000L;
+    // How long a copy waits for Shelter's main screen to reach the work profile
+    private static final long WORK_WAIT = 20_000L;
+    private static final AtomicBoolean sAutoCopying = new AtomicBoolean(false);
+    private static final Object GONE = new Object();
+
+    // Quick (settings and a permission check only), for the main thread
+    public static boolean contactsDue(Context context, long now) {
+        return Plus.store().getBoolean(LifeContacts.PREF_AUTO, false)
+                && now - Plus.store().getLong(LifeContacts.PREF_LAST, 0) > AUTO_AFTER
+                && !(Plus.getSet(LifeContacts.PREF_KEYS).isEmpty() && Plus.getSet(LifeContacts.PREF_GROUPS).isEmpty())
+                && LifeContacts.canRead(context);
+    }
+
+    public static boolean busyDue(Context context, long now) {
+        return Plus.store().getBoolean(LifeBusy.PREF_AUTO, false)
+                && now - Plus.store().getLong(LifeBusy.PREF_LAST, 0) > AUTO_AFTER
+                && LifeBusy.canRead(context);
+    }
+
+    // A copy started when the main screen opened is still under way (the page then waits)
+    public static boolean autoCopying() {
+        return sAutoCopying.get();
+    }
+
+    // Shelter's main screen came to the front: copy contacts and busy times again if they are due,
+    // so they stay up to date without opening the Second phone life page
+    @Override
+    public void onMainOpened(Activity activity) {
+        Context app = activity.getApplicationContext();
+        long now = System.currentTimeMillis();
+        boolean contacts = contactsDue(app, now), busy = busyDue(app, now);
+        if (!contacts && !busy) return;
+        if (!sAutoCopying.compareAndSet(false, true)) return;
+        WeakReference<Activity> screen = new WeakReference<>(activity);
+        new Thread(() -> {
+            try {
+                autoCopy(app, screen, contacts, busy);
+            } catch (RuntimeException e) {
+                DebugLog.e("Life: keeping the copies up to date failed", e);
+            } finally {
+                sAutoCopying.set(false);
+            }
+        }, "Life copies").start();
+    }
+
+    // On a thread of its own: wait until the main screen has reached the work profile, then read
+    // what is due here and hand it over; a background job there writes it. Nothing counts as
+    // copied unless it was handed over, so the next opening tries again.
+    private static void autoCopy(Context app, WeakReference<Activity> screen, boolean contacts, boolean busy) {
+        IShelterService work = waitForWork(screen);
+        if (work == null) return;
+        if (contacts) {
+            try {
+                Bundle r = work.call(CONTACTS_WRITE, queuedWrite("contacts", LifeContacts.readChosen(app)));
+                if (r != null && r.getBoolean("ok")) {
+                    Plus.store().setLong(LifeContacts.PREF_LAST, System.currentTimeMillis());
+                } else {
+                    DebugLog.d("Life: contacts not copied: " + (r == null ? "no answer" : r.getString("error")));
+                }
+            } catch (Exception e) {
+                DebugLog.e("Life: could not copy the contacts", e);
+            }
+        }
+        if (busy) {
+            try {
+                int days = Plus.store().getInt(LifeBusy.PREF_DAYS, 14);
+                boolean allDay = Plus.store().getBoolean(LifeBusy.PREF_ALL_DAY, false);
+                Bundle r = work.call(BUSY_WRITE, queuedWrite("blocks", LifeBusy.readBlocks(app, days, allDay)));
+                if (r != null && r.getBoolean("ok")) {
+                    Plus.store().setLong(LifeBusy.PREF_LAST, System.currentTimeMillis());
+                } else {
+                    DebugLog.d("Life: busy times not copied: " + (r == null ? "no answer" : r.getString("error")));
+                }
+            } catch (Exception e) {
+                DebugLog.e("Life: could not copy the busy times", e);
+            }
+        }
+    }
+
+    // The main screen's link to the work profile once it is there. Null if the screen closed
+    // first, or after WORK_WAIT (the work profile may be off).
+    private static IShelterService waitForWork(WeakReference<Activity> screen) {
+        long end = SystemClock.elapsedRealtime() + WORK_WAIT;
+        while (SystemClock.elapsedRealtime() < end) {
+            final Object[] answer = {null};
+            final CountDownLatch looked = new CountDownLatch(1);
+            MAIN.post(() -> {
+                try {
+                    Activity a = screen.get();
+                    answer[0] = a == null || a.isFinishing() || a.isDestroyed() ? GONE
+                            : net.typeblog.shelter.ui.LifePage.workServiceOf(a);
+                } finally {
+                    looked.countDown();
+                }
+            });
+            try {
+                if (looked.await(2, TimeUnit.SECONDS)) {
+                    if (answer[0] == GONE) return null;
+                    if (answer[0] instanceof IShelterService) return (IShelterService) answer[0];
+                }
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return null;
+            }
+        }
+        DebugLog.d("Life: the work profile was not reached, the copies wait for the next time");
+        return null;
+    }
+
+    // ---- battery saving for driver apps (personal side, Shizuku) ----
+
+    // Take an app off battery optimisation (on = true) or put it back, through Shizuku. Android
+    // keeps one list for both profiles, so this reaches the work copy too. Call on the main
+    // thread; done runs on the main thread.
+    public static void driverBattery(String pkg, boolean on, ShizukuHelper.InstallCallback done) {
+        ShizukuHelper.runInShell((on ? "battery exemption for " : "battery saving again for ") + pkg,
+                shell -> shell.setPowerAllowlisted(pkg, on), 30_000L, done);
+    }
+
+    // main.driverBattery. From an automation app it runs on a thread of its own (slowCommands)
+    // and waits for Shizuku's answer.
+    private static Bundle driverBatteryCommand(Context context, Bundle args) {
+        String pkg = args.getString("package");
+        if (pkg == null || pkg.trim().isEmpty()) return PlusCommands.error("Missing argument: package");
+        final String name = pkg.trim();
+        Object on = args.get("on");
+        if (on != null && !(on instanceof Boolean)) return PlusCommands.error("on must be true or false");
+        final boolean exempt = on == null || (Boolean) on;
+        if (!LifePersonal.shizukuReady()) {
+            return PlusCommands.error(context.getString(R.string.life_driver_battery_needs_shizuku));
+        }
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            // Not through the automation door (which uses a thread): cannot wait here
+            driverBattery(name, exempt, (ok, output) -> { });
+            Bundle r = PlusCommands.ok();
+            r.putBoolean("started", true);
+            return r;
+        }
+        final boolean[] worked = {false};
+        final String[] output = {""};
+        final CountDownLatch answered = new CountDownLatch(1);
+        MAIN.post(() -> driverBattery(name, exempt, (ok, out) -> {
+            worked[0] = ok;
+            output[0] = out == null ? "" : out.trim();
+            answered.countDown();
+        }));
+        try {
+            if (!answered.await(40, TimeUnit.SECONDS)) return PlusCommands.error("Shizuku did not answer");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return PlusCommands.error("Interrupted");
+        }
+        if (!worked[0]) {
+            return PlusCommands.error(context.getString(R.string.life_driver_battery_failed,
+                    output[0].isEmpty() ? "?" : output[0]));
+        }
+        Bundle r = PlusCommands.ok();
+        PowerManager power = context.getSystemService(PowerManager.class);
+        r.putBoolean("batteryUnrestricted", power != null && power.isIgnoringBatteryOptimizations(name));
+        return r;
     }
 }

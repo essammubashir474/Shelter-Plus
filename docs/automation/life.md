@@ -19,6 +19,11 @@ Lists can be sent as a JSON array inside the `args` extra (`--es args '{"keys":[
 for arguments ending in `packages`, as one text with commas. JSON data (`contacts`, `blocks`,
 `kit`) is sent as one text extra.
 
+Text arguments: `contacts`, `blocks`, `kit`, `keys` and `number` always stay text; Shelter never
+turns them into numbers or true/false. `groups` is not one of them (another command reads it as a
+switch), so a single label id sent as text may arrive as a number: this group takes it as the id
+all the same.
+
 All adb examples start with:
 
     adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity
@@ -33,6 +38,11 @@ Personal contacts you pick are copied into a plain address book inside the work 
 second WhatsApp shows names without seeing your whole address book. Shelter only ever changes or
 removes the copies it made itself.
 
+With "Keep them up to date" on (Second phone life page), Shelter copies the chosen contacts again
+when its main screen or that page opens and the last copy is older than 12 hours. This also
+applies to busy times. A background job in the work profile writes the copy, as for
+`main.contactsSync`.
+
 ### main.contactsChoice
 
 Reads, or replaces, which personal contacts are copied.
@@ -43,8 +53,9 @@ Reads, or replaces, which personal contacts are copied.
 | `groups` | list of text | no | Ids of contact labels (groups) whose members are copied (replaces the list) |
 
 Returns: `keys` (list), `groups` (list), `last` (ms, when they were last sent), `canRead` (Shelter
-may read contacts). Access: main side, delete or expose data (choosing more people hands them to
-every work app that may read contacts; reading the choice is behind the same switch).
+may read contacts). Access: main side. Reading (no `keys`, no `groups`) is normal. With `keys` or
+`groups` it is delete or expose data: choosing more people hands them to every work app that may
+read contacts, and any change counts, also one that chooses fewer.
 
     am start ... --es command main.contactsChoice
 
@@ -153,9 +164,10 @@ that only Shelter's own permissions open).
 |---|---|---|---|
 | `on` | boolean | no | Show (true) or hide (false) the share entry |
 
-Returns: `on`, `target` (the Quick Share package found on this phone, empty if none). Access:
-delete or expose data (it opens a way for work files into the personal profile; the whole command
-is behind this switch, also for reading and hiding).
+Returns: `on`, `target` (the Quick Share package found on this phone, empty if none). Refused with
+*on must be true or false* for any other value of `on`. Access: reading (no `on`) and hiding
+(`on` false) are normal; showing it (`on` true) is delete or expose data, because it opens a way
+for work files into the personal profile.
 
     am start ... --es command plus.quickShare --ez on true
 
@@ -207,7 +219,8 @@ Returns: `label`, `frozen`, `paused`, `autoFreeze` (Shelter's automation may fre
 
 Does what the profile owner can for a driver app: unfreezes and unpauses it, sets "never freeze
 automatically", lifts Shelter's daily limits on it, gives it background internet and allows its
-notifications. Location "all the time" and the battery exemption stay the user's to switch on.
+notifications. Location "all the time" stays the user's to switch on. The battery exemption needs
+Shizuku: `main.driverBattery` (Shelter's page does both when Shizuku is running).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -218,6 +231,23 @@ Returns: the same keys as `plus.driverCheck`, after the changes. Access: delete 
 lock.
 
     am start ... --es command plus.driverSetup --es package com.ubercab.driver
+
+### main.driverBattery
+
+Takes an app off battery optimisation ("Unrestricted"), or puts it back, through Shizuku. Android
+keeps one list for both profiles, so this reaches the work copy of the app (and a personal copy of
+the same app, if there is one). Shizuku must be running and must allow Shelter.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `package` | text | yes | The app |
+| `on` | boolean | no (true) | true: no battery optimisation; false: optimised again |
+
+The answer comes once Shizuku has done it (a few seconds at most). Returns: `batteryUnrestricted`
+(the app is off battery optimisation now). Refused when Shizuku is not ready, or with what Shizuku
+said if it failed. Access: main side, normal.
+
+    am start ... --es command main.driverBattery --es package com.ubercab.driver
 
 ---
 
@@ -281,6 +311,10 @@ there before it and stay). Access: delete or expose data.
 The result of `plus.focus` also carries `openLimits` (package -> opens a day), `opensToday`,
 `bonusMinutes` and `bonusOpens` (extra minutes and opens granted for today).
 
+Opens are counted when a limited app comes on screen: while any opens-per-day limit is set, the
+work profile's watcher follows which app is on screen. That needs usage access for Shelter in the
+work profile; without it no open is counted.
+
 ### plus.openLimit
 
 | Argument | Type | Required | Meaning |
@@ -323,7 +357,9 @@ Returns: `unpaused`, `bonusMinutes`, `bonusOpens`. Access: app lock.
 ## Personal apps: limits and bedtime (needs Shizuku)
 
 Personal apps are paused through Shizuku. Shizuku must be running and must allow Shelter; time is
-counted from the personal profile's usage access.
+counted from the personal profile's usage access. Shelter's own alarms (the next look, midnight,
+bedtime, giving apps back) wait up to 30 seconds for Shizuku's answer before they let Android stop
+Shelter again; if Shizuku does not answer, the next alarm tries again.
 
 ### main.personalLimits
 
@@ -439,7 +475,7 @@ in (the person still presses call).
 
 Send `number` as text: a text extra (`--es number 07700900123`) or a JSON string in `args`
 (`{"number":"07700900123"}`) stays exactly as sent, leading 0 included. Sent as a number (`--ei`,
-`--el`, or a JSON number such as `{"number":7700900123}`) it has lost any leading 0, so it is
+`--el`, or any JSON number such as `{"number":7700900123}`) it may have lost a leading 0, so it is
 refused rather than put on a button that calls the wrong person.
 
 Returns: `ok`. Access: main side, normal.
