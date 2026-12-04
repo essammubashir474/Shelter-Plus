@@ -59,6 +59,18 @@ public class ShelterDeviceAdminReceiver extends DeviceAdminReceiver {
         if (Utility.isProfileOwner(context)) net.typeblog.shelter.plus.FeatSafety.onPasswordSucceeded(context);
     }
 
+    // Shelter Plus, network log (idea 38): Android has a new batch of the work apps' lookups and
+    // connections ready (Android 12+ for a work profile). Fetch it now instead of waiting for the
+    // next 45-minute check. The fetch runs on its own thread, and does nothing if the log is off.
+    @Override
+    public void onNetworkLogsAvailable(Context context, Intent intent, long batchToken, int networkLogsCount) {
+        try {
+            if (Utility.isProfileOwner(context)) net.typeblog.shelter.plus.NetActivity.collectAsync(context);
+        } catch (RuntimeException e) {
+            net.typeblog.shelter.util.DebugLog.e("Network log: could not start fetching batch " + batchToken, e);
+        }
+    }
+
     @Override
     public void onProfileProvisioningComplete(Context context, Intent intent) {
         super.onProfileProvisioningComplete(context, intent);

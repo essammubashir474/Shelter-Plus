@@ -143,6 +143,8 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
                     expectReturn();
                     Utility.openWorkProfileSettings(requireContext(), "notifications", mPackage);
                 });
+        // Set-up and trust: "Report how an app behaves", with this app already chosen
+        addAction(about, R.string.manage_report, R.string.guide_report_desc, this::reportApp);
 
         // A keyboard has to be switched on inside the work profile before it can be used there
         final String imeId = keyboardId(mPackage);
@@ -274,6 +276,95 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
             for (int i = 0; i < permissions.size(); i++) {
                 addPermission(category, permissions.get(i), labels.get(i), states.get(i), granted.get(i) != 0);
             }
+        }
+    }
+
+    // ---- "Report how this app behaves" (the guide group's report, FeatGuide.REPORT_URL) ----
+    // Nothing is sent from here: the work profile writes the report, the user sees it, then either
+    // copies it and opens GitHub's empty form, or opens a form that already holds the text.
+
+    private void reportApp() {
+        String[] labels = {getString(R.string.guide_report_works), getString(R.string.guide_report_fails),
+                getString(R.string.guide_report_fix)};
+        String[] values = {"works", "fails", "fix"};
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.guide_report_how)
+                .setSingleChoiceItems(labels, -1, (dialog, which) -> {
+                    dialog.dismiss();
+                    askReportNote(values[which]);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void askReportNote(final String result) {
+        if (!isAdded()) return;
+        android.widget.EditText edit = new android.widget.EditText(requireContext());
+        edit.setHint(R.string.guide_report_note_hint);
+        edit.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(requireContext());
+        frame.setPadding(pad, pad / 2, pad, 0);
+        frame.addView(edit);
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.guide_report_note)
+                .setView(frame)
+                .setPositiveButton(android.R.string.ok, (dialog, which) ->
+                        showReport(result, edit.getText().toString().trim()))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void showReport(String result, String note) {
+        if (!isAdded()) return;
+        Bundle args = packageArgs();
+        args.putString("result", result);
+        args.putString("note", note);
+        Bundle r = call(net.typeblog.shelter.plus.FeatGuide.REPORT_URL, args, true);
+        if (!succeeded(r)) return;
+        final String url = r.getString("url");
+        final String form = r.getString("formUrl");
+        final String text = r.getString("text");
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.guide_report_preview)
+                .setMessage(getString(R.string.guide_report_preview_desc) + "\n\n"
+                        + r.getString("title") + "\n\n" + r.getString("body"))
+                // The private way: the text only goes where the user pastes it
+                .setPositiveButton(R.string.guide_report_copy_open, (dialog, which) -> {
+                    copyReport(text);
+                    toast(getString(R.string.guide_report_copied));
+                    openReportUrl(form);
+                })
+                // The quick way: the link itself carries the text to GitHub
+                .setNeutralButton(R.string.guide_report_open_filled, (dialog, which) -> openReportUrl(url))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void copyReport(String text) {
+        android.content.ClipboardManager clipboard =
+                requireContext().getSystemService(android.content.ClipboardManager.class);
+        if (clipboard == null || text == null) return;
+        try {
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText(getString(R.string.guide_report), text));
+        } catch (RuntimeException e) {
+            // Nothing to paste then; the form still opens
+        }
+    }
+
+    private void openReportUrl(String url) {
+        if (url == null || !isAdded()) return;
+        expectReturn();
+        try {
+            startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+        } catch (RuntimeException e) {
+            // Nothing opened: the user is not leaving
+            MainActivity.endOperation();
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.guide_no_browser)
+                    .setMessage(url)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
         }
     }
 

@@ -111,6 +111,45 @@ public class ServiceCommands {
         return bundle;
     }
 
+    // Sets the always-on VPN of the work profile without losing the apps the user allowed around
+    // its lockdown ("VPN exceptions", Android 10+). Android's 3-argument call empties that list,
+    // so the list in force now is passed on. It is kept when the VPN app changes too: the
+    // exceptions name work apps that may go online while the VPN is down, whatever app the VPN is.
+    // Never widened: nothing is added that is not allowed right now, the list only applies with
+    // lockdown on, apps that are gone and the VPN app itself are left out, and Shelter's own
+    // blocking VPN never gets exceptions.
+    public static void setAlwaysOnVpn(Context context, DevicePolicyManager dpm, ComponentName admin,
+                                      String pkg, boolean lockdown) throws PackageManager.NameNotFoundException {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || pkg == null || !lockdown
+                || pkg.equals(context.getPackageName())) {
+            dpm.setAlwaysOnVpnPackage(admin, pkg, lockdown);
+            return;
+        }
+        Set<String> keep = new HashSet<>();
+        try {
+            // null when lockdown is off right now: then there is nothing to keep
+            Set<String> now = dpm.getAlwaysOnVpnLockdownWhitelist(admin);
+            if (now != null) keep.addAll(now);
+        } catch (RuntimeException e) {
+            DebugLog.e("VPN: could not read the apps allowed around the lockdown", e);
+        }
+        keep.remove(pkg);
+        // Android refuses the whole call if one of them is not installed here (a frozen app
+        // counts as not installed); those drop out, which only makes the lockdown stricter
+        PackageManager pm = context.getPackageManager();
+        for (java.util.Iterator<String> it = keep.iterator(); it.hasNext(); ) {
+            String p = it.next();
+            try {
+                pm.getApplicationInfo(p, 0);
+            } catch (PackageManager.NameNotFoundException e) {
+                DebugLog.d("VPN: " + p + " is not installed or frozen, no longer allowed around the lockdown");
+                it.remove();
+            }
+        }
+        dpm.setAlwaysOnVpnPackage(admin, pkg, true, keep);
+        if (!keep.isEmpty()) DebugLog.d("VPN: kept " + keep.size() + " apps allowed around the lockdown");
+    }
+
     public static Bundle handle(Context context, String method, Bundle args) {
         if (args == null) args = new Bundle();
         try {
@@ -325,7 +364,7 @@ public class ServiceCommands {
                     context.stopService(new Intent(context, BlockVpnService.class));
                 }
                 try {
-                    dpm.setAlwaysOnVpnPackage(admin, pkg, pkg != null && args.getBoolean("lockdown"));
+                    setAlwaysOnVpn(context, dpm, admin, pkg, pkg != null && args.getBoolean("lockdown"));
                 } catch (PackageManager.NameNotFoundException e) {
                     return error("That app is not installed in the work profile");
                 } catch (UnsupportedOperationException e) {

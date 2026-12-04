@@ -276,11 +276,25 @@ public final class PlusCommands {
                         args.getString("activity"));
 
             case NET_DNS: {
+                boolean filterOn = Plus.store().getBoolean(DnsFilter.PREF_ON, false);
                 if (args.containsKey("soft")) {
-                    // Only the choice of how cut-off apps are blocked
-                    Plus.store().setBoolean(DnsFilter.PREF_SOFT_CUTOFF, args.getBoolean("soft"));
+                    // Only the choice of how cut-off apps are blocked. Either way weakens something
+                    // while the filter is on: "soft" lets cut-off apps reach servers they know the
+                    // address of, "not soft" pauses the filter (and SafeSearch) while apps are cut
+                    // off. So in a kids mode only the owner may change it.
+                    boolean soft = args.getBoolean("soft");
+                    if (filterOn && soft != Plus.store().getBoolean(DnsFilter.PREF_SOFT_CUTOFF, false)) {
+                        Bundle refused = kidsLocked(context, args);
+                        if (refused != null) return refused;
+                    }
+                    Plus.store().setBoolean(DnsFilter.PREF_SOFT_CUTOFF, soft);
                     String err = net.typeblog.shelter.services.BlockVpnService.apply(context);
                     return err != null ? error(err) : ok();
+                }
+                // Switching the filter off also ends SafeSearch and the adult lists
+                if (filterOn && !args.getBoolean("on")) {
+                    Bundle refused = kidsLocked(context, args);
+                    if (refused != null) return refused;
                 }
                 Plus.store().setBoolean(DnsFilter.PREF_ON, args.getBoolean("on"));
                 String err = net.typeblog.shelter.services.BlockVpnService.apply(context);
@@ -304,6 +318,14 @@ public final class PlusCommands {
                 String domain = args.getString("domain", "").toLowerCase();
                 String rule = args.getString("rule", "clear");
                 java.util.Set<String> allow = Plus.getSet(DnsFilter.PREF_ALLOW), block = Plus.getSet(DnsFilter.PREF_BLOCK);
+                // Letting a domain through, or taking away one the user blocked, could open an
+                // adult site: in a kids mode only the owner may
+                boolean opens = "allow".equals(rule) ? !allow.contains(domain)
+                        : !"block".equals(rule) && block.contains(domain);
+                if (opens) {
+                    Bundle refused = kidsLocked(context, args);
+                    if (refused != null) return refused;
+                }
                 allow.remove(domain);
                 block.remove(domain);
                 if ("allow".equals(rule)) allow.add(domain);
@@ -340,7 +362,9 @@ public final class PlusCommands {
                 String pkg = Plus.dpm(context).getAlwaysOnVpnPackage(Plus.admin(context));
                 if (pkg == null) return error(context.getString(net.typeblog.shelter.R.string.vpn_check_no_always_on));
                 try {
-                    Plus.dpm(context).setAlwaysOnVpnPackage(Plus.admin(context), pkg, args.getBoolean("on"));
+                    // Keeps the apps allowed around the lockdown (FeatNet's VPN exceptions)
+                    net.typeblog.shelter.services.ServiceCommands.setAlwaysOnVpn(context, Plus.dpm(context),
+                            Plus.admin(context), pkg, args.getBoolean("on"));
                 } catch (android.content.pm.PackageManager.NameNotFoundException e) {
                     return error(e.toString());
                 }
@@ -373,6 +397,17 @@ public final class PlusCommands {
             default:
                 return Features.handleMain(context, method, args);
         }
+    }
+
+    // As in FeatNet: while a kids mode is on, only the owner may weaken the filter. "owner" is set
+    // only by Shelter's own pages after the screen lock (Api.argsFrom strips it from other apps).
+    // Returns the refusal (ok=false, kidsLocked=true), or null if the change may go ahead.
+    private static Bundle kidsLocked(Context context, Bundle args) {
+        Modes.Mode current = Modes.find(Modes.current());
+        if (current == null || !current.kids || args.getBoolean("owner", false)) return null;
+        Bundle refused = error(context.getString(R.string.net_kids_locked));
+        refused.putBoolean("kidsLocked", true);
+        return refused;
     }
 
     static boolean hasListenerAccess(Context context) {

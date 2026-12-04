@@ -70,21 +70,45 @@ public class SendToProfileActivity extends Activity {
             DebugLog.e("Send to profile: could not read what was shared", e);
         }
 
+        // Only files the sharing app handed over itself, with a read grant: content:// addresses
+        // of other apps. Never a file path, one of Shelter's own files, another user's (profile's)
+        // files, or anything Shelter's own permissions open: otherwise any app could have Shelter
+        // carry files it cannot read itself into the other profile. Same check as Quick Share.
+        int refused = 0;
+        if (!mUris.isEmpty()) {
+            boolean granted = (intent.getFlags() & Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0;
+            for (Uri uri : new ArrayList<>(mUris)) {
+                if (granted && QuickShareActivity.handedOver(this, uri)) continue;
+                DebugLog.d("Send to profile: left out " + uri.getScheme() + "://" + uri.getAuthority());
+                mUris.remove(uri);
+                refused++;
+            }
+        }
+
         if (mUris.isEmpty() && mText == null) {
-            Toast.makeText(this, R.string.transfer_nothing, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, refused > 0 ? R.string.life_qs_refused : R.string.transfer_nothing,
+                    Toast.LENGTH_LONG).show();
             finish();
             return;
         }
+        if (refused > 0) Toast.makeText(this, R.string.life_qs_some_refused, Toast.LENGTH_LONG).show();
         // Clipboard-sized text only; this is not a way to move documents
         if (mText != null && mText.length() > 100_000) mText = mText.substring(0, 100_000);
 
         String what = mUris.isEmpty()
                 ? getString(R.string.transfer_what_text)
                 : getResources().getQuantityString(R.plurals.transfer_what_files, mUris.size(), mUris.size());
+        // Name the files, so the user sees what is about to be copied
+        StringBuilder names = new StringBuilder();
+        for (int i = 0; i < mUris.size() && i < 5; i++) {
+            String name = displayName(mUris.get(i));
+            names.append("\n· ").append(name == null ? "?" : name);
+        }
+        if (mUris.size() > 5) names.append("\n…");
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
                 .setTitle(mToWork ? R.string.send_to_work : R.string.send_to_personal)
                 .setMessage(getString(mUris.isEmpty() ? R.string.transfer_confirm_text
-                        : R.string.transfer_confirm_files, what, TransferReceiverActivity.FOLDER))
+                        : R.string.transfer_confirm_files, what, TransferReceiverActivity.FOLDER) + names)
                 .setNegativeButton(android.R.string.cancel, (dialog, which) -> finish())
                 .setOnCancelListener((dialog) -> finish());
 
