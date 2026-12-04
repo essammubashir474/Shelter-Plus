@@ -258,6 +258,8 @@ public class CommandActivity extends Activity {
 
     private void run() {
         DebugLog.d("API: " + mCommand + " (from another app)");
+        // A private event of this request may come back before its answer (Api.emit)
+        if (mPrivate) Api.privateRequestRuns(mCaller);
         if (mCommand.startsWith("main.")) {
             runMain();
             return;

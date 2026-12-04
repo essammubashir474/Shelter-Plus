@@ -629,11 +629,19 @@ public final class FeatLock extends FeatureGroup {
     // work profile is then locked together with the phone, so a caller that needs the phone's
     // own lock stricter (border mode) sets that itself on the parent profile
     // (DevicePolicyManager.getParentProfileInstance).
+    //
+    // Before Android 9 Shelter cannot tell one lock from two (separate() is null). Border mode's
+    // override is then applied anyway while the profile is secured: border mode puts the same
+    // times on the phone's own lock, so with one lock this changes nothing more, and with a lock
+    // of its own the work profile still locks after a minute without use. The Locking page's
+    // own settings stay off there, as before.
     private static void applyTimeouts(Context context, boolean ready) {
         DevicePolicyManager dpm = Plus.dpm(context);
         ComponentName admin = Plus.admin(context);
+        boolean borderOnly = !ready && Build.VERSION.SDK_INT < Build.VERSION_CODES.P && secure(context);
         try {
-            long want = ready ? stricter(idleMinutes() * 60_000L, Plus.store().getLong(STATE_BORDER_TIME, 0)) : 0;
+            long border = Plus.store().getLong(STATE_BORDER_TIME, 0);
+            long want = ready ? stricter(idleMinutes() * 60_000L, border) : borderOnly ? Math.max(border, 0) : 0;
             if (dpm.getMaximumTimeToLock(admin) != want) dpm.setMaximumTimeToLock(admin, want);
             Plus.store().setLong(STATE_IDLE, want);
         } catch (RuntimeException e) {
@@ -643,7 +651,8 @@ public final class FeatLock extends FeatureGroup {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             try {
                 long own = pinHours() > 0 ? pinHours() * HOUR_MS : 0;
-                long want = ready ? strongAuthValue(stricter(own, Plus.store().getLong(STATE_BORDER_STRONG, 0))) : 0;
+                long border = Plus.store().getLong(STATE_BORDER_STRONG, 0);
+                long want = ready ? strongAuthValue(stricter(own, border)) : borderOnly ? strongAuthValue(border) : 0;
                 if (dpm.getRequiredStrongAuthTimeout(admin) != want) dpm.setRequiredStrongAuthTimeout(admin, want);
                 Plus.store().setLong(STATE_PIN, want);
             } catch (RuntimeException e) {
@@ -657,7 +666,8 @@ public final class FeatLock extends FeatureGroup {
     // stricter of these and the Locking page's own settings applies; Android keeps the PIN
     // interval between 1 and 72 hours. Kept across restarts and put back by maintain(). Applied
     // only while the work profile has a lock of its own (see applyTimeouts(); ready() says
-    // whether it is now). Any thread.
+    // whether it is now), and before Android 9, where Shelter cannot tell, whenever the profile
+    // is secured. Any thread.
     public static void setBorderOverride(Context context, long maxTimeToLockMs, long strongAuthTimeoutMs) {
         if (!Utility.isProfileOwner(context)) return;
         synchronized (POLICY_LOCK) {

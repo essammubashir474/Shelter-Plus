@@ -152,16 +152,14 @@ public final class FeatNet extends FeatureGroup {
                 if (args.containsKey("list") && !Boolean.TRUE.equals(bool(args, "on"))) return true;
                 // Weekly updates: only switching them on is normal
                 return args.containsKey("auto") && !Boolean.TRUE.equals(bool(args, "auto"));
-            case DNS: {
-                // Only a family provider adds protection; another provider or "off" can take a
-                // family DNS away, and decides who sees every lookup
-                if (args.containsKey("provider")) {
-                    Object p = args.get("provider");
-                    if (!(p instanceof String) || !FAMILY_PROVIDERS.contains(((String) p).trim())) return true;
-                }
+            case DNS:
+                // Any provider: this side cannot see the one in use, so it cannot tell a step up
+                // from a step down. Even a family provider replaces a custom address (it may be a
+                // parent's own account, with stricter rules, and is lost) and decides who sees
+                // every lookup. Only reading, and strict=true, are normal.
+                if (args.containsKey("provider")) return true;
                 // strict=false lets lookups fall back to the network's DNS
                 return args.containsKey("strict") && !Boolean.TRUE.equals(bool(args, "strict"));
-            }
             case SAFE_SEARCH:
                 // Only the strongest settings are normal: "kids" or "moderate" can be a step down
                 if (args.containsKey("mode") && !"always".equals(args.get("mode"))) return true;

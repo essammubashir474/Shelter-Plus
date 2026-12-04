@@ -137,15 +137,20 @@ public final class FeatAuto extends FeatureGroup {
         return !a.startsWith("focus:");
     }
 
-    // plus.setupImport: a mode's schedule (only added with withSchedule=true) switches the mode
-    // on by itself later and wakes its apps. Imported rules start paused.
+    // plus.setupImport, a mode's code. Its apps are added to the new mode (those the work profile
+    // has, frozen ones too), and "No mode" (Modes.apply with "") unfreezes the apps of every mode:
+    // so a code with apps wakes them later, the same rule as plus.modePut with "apps". A mode's
+    // schedule (only added with withSchedule=true) switches the mode on by itself later and wakes
+    // its apps too. Imported rules start paused.
     private static boolean importWakes(Bundle args) {
-        if (!args.containsKey("withSchedule") || Boolean.FALSE.equals(args.get("withSchedule"))) return false;
         Object code = args.get("code");
         JSONObject o = AutoShare.decode(code == null ? null : String.valueOf(code));
         // Not a code: refused, nothing is added
         if (o == null || !"mode".equals(o.optString("kind"))) return false;
         JSONObject d = o.optJSONObject("data");
+        org.json.JSONArray apps = d.optJSONArray("apps");
+        if (apps != null && apps.length() > 0) return true;
+        if (!args.containsKey("withSchedule") || Boolean.FALSE.equals(args.get("withSchedule"))) return false;
         int minute = d.optInt("minute", -1), days = d.optInt("days", 0x7f);
         return minute >= 0 && minute < 24 * 60 && days != 0;
     }
@@ -233,10 +238,13 @@ public final class FeatAuto extends FeatureGroup {
     // offer the work apps that can open the tag too (only those: Android checks that a work app
     // matches). A frozen work app does not match. Not every phone's NFC service looks across
     // profiles.
+    // The way is personal to work only (FLAG_MANAGED_CAN_ACCESS_PARENT, like every other
+    // personal-to-work route of Shelter). The other flag would let work apps send these intents
+    // to personal apps instead, and do nothing for tags.
     static void addNfcFilters(Context context) {
         DevicePolicyManager dpm = Plus.dpm(context);
         ComponentName admin = Plus.admin(context);
-        int flag = DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED;
+        int flag = DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT;
         try {
             // Tags with a type: text, a contact card, an app's own type
             IntentFilter typed = new IntentFilter(NfcAdapter.ACTION_NDEF_DISCOVERED);

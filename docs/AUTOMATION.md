@@ -96,11 +96,11 @@ Choose it under Automation → Other apps → **Who may receive answers and even
 | **Everyone** (default) | One broadcast that **any app** on the phone can receive. Except answers to *delete/expose* commands: see below. | One broadcast any app can receive (except `net_public_ip`, see below). |
 | **Only the apps I choose** | Sent once to each chosen app, addressed to it (an explicit broadcast with its package name). No other app can receive it. | The same. |
 
-- The picker lists your personal apps that have an icon. Installed automation apps (MacroDroid, Tasker, Automate, Locale, Automagic, Llama, Easer, and other apps that run Locale or Tasker plug-ins, when they tell Android so in their manifest) are at the top and marked *automation app*; when nothing is chosen yet, they are ticked for you.
+- The picker lists your personal apps that have an icon. Installed automation apps Shelter knows by name (MacroDroid, Tasker, Automate, Locale, Automagic, Llama, Easer) are at the top and marked *automation app*; when nothing is chosen yet, they are ticked for you. Other apps that say in their manifest that they run Locale or Tasker plug-ins come next, marked *says it runs Tasker plug-ins*, and are never ticked for you: any app can say so, and a chosen app gets every answer and event.
 - Your macros do not change. MacroDroid's and Tasker's **Intent Received** trigger and Automate's **Broadcast receive** block get the addressed broadcasts just like the others. Only the app that reacts must be chosen.
 - With **Only the apps I choose** and no app chosen, no app gets answers or events at all.
 - **Answers to *delete/expose* commands never go to everyone.** With **Everyone**, such an answer goes only to the app that sent the command, as Android names it: the calling app when the command screen was started for a result, otherwise the app that started it. An intent that names a referrer of its own (the extra `android.intent.extra.REFERRER` or `android.intent.extra.REFERRER_NAME`) is not trusted for this. If Shelter cannot tell which app sent the command, the answer is not sent, and a notification asks you to choose your apps. With **Only the apps I choose**, such an answer goes to the chosen apps, like any other. This also covers refusals of those commands.
-- The event `net_public_ip` carries the answer of `plus.netPublicIp` (*delete/expose*), so it follows the same rule (`main.netPublicIp` sends no event: it answers with the address itself): with **Everyone** it goes only to the app that got a *delete/expose* answer in the last 5 minutes, or else is not sent (with the same notification).
+- The event `net_public_ip` carries the answer of `plus.netPublicIp` (*delete/expose*), so it follows the same rule (`main.netPublicIp` sends no event: it answers with the address itself): with **Everyone** it goes only to the app that last sent a *delete/expose* command (Shelter notes it as soon as the command passes its checks, so an event that comes back before the answer still finds it) or got such an answer, if that was in the last 5 minutes; otherwise it is not sent (with the same notification).
 - `main.apiReceivers` answers `caller`: the package name Shelter saw sending that command. Use it to find which app to choose.
 - adb cannot receive answers or events in any case.
 
@@ -531,7 +531,7 @@ How to read each entry:
 | [`main.recents`](automation/safety.md#mainrecents) | Keep Shelter out of the recent apps | normal with `on=true`, else delete/expose |
 | [`main.panicResponse`](automation/safety.md#mainpanicresponse) | What a connected panic app's signal does | delete/expose |
 | [`main.travelPack`](automation/safety.md#maintravelpack) | Travel mode: pack the app list and settings | normal; delete/expose with `replace=true` |
-| [`main.travelOpen`](automation/safety.md#maintravelopen) | Travel mode: open the packed file | normal |
+| [`main.travelOpen`](automation/safety.md#maintravelopen) | Travel mode: open the packed file | delete/expose |
 | [`main.travelDelete`](automation/safety.md#maintraveldelete) | Travel mode: delete the packed file | delete/expose |
 | **[Who can see in](automation/exposure.md)** | | |
 | [`plus.exposure`](automation/exposure.md#plusexposure) | What the work profile lets through, and every switch of the page | normal |
@@ -583,7 +583,7 @@ How to read each entry:
 | [`plus.wifiOnlyApp`](automation/net.md#pluswifionlyapp) | One app Wi-Fi only, or not | normal |
 | [`plus.netLists`](automation/net.md#plusnetlists) | Read or choose the filter lists, weekly updates | normal to read or add; delete/expose to take away; kids mode, owner only (taking a child-protection list away) |
 | [`plus.netListsUpdate`](automation/net.md#plusnetlistsupdate) | Download the chosen filter lists | normal |
-| [`plus.netDns`](automation/net.md#plusnetdns) | Encrypted DNS: choose a known provider, or off | normal to read or choose a family provider; delete/expose otherwise; kids mode, owner only (leaving a family DNS or a custom address) |
+| [`plus.netDns`](automation/net.md#plusnetdns) | Encrypted DNS: choose a known provider, or off | normal to read or send `strict=true`; delete/expose with any `provider`; kids mode, owner only (leaving a family DNS or a custom address) |
 | [`plus.netDnsCustom`](automation/net.md#plusnetdnscustom) | Encrypted DNS: any DNS-over-HTTPS address | delete/expose; kids mode, owner only (leaving a family DNS or a custom address) |
 | [`plus.netSafeSearch`](automation/net.md#plusnetsafesearch) | SafeSearch and YouTube restricted mode | normal to read or set the strongest; delete/expose otherwise; kids mode, owner only (loosening) |
 | [`plus.vpnExceptions`](automation/net.md#plusvpnexceptions) | Apps allowed around the VPN's kill switch | normal to read or clear; delete/expose to allow apps |
@@ -609,7 +609,7 @@ How to read each entry:
 | [`main.googleBack`](automation/appcare.md#maingoogleback) | Google apps back on the personal side (Shizuku) | normal |
 | [`plus.keepAlive`](automation/appcare.md#pluskeepalive) | The keep-alive list | normal |
 | [`plus.keepAliveSet`](automation/appcare.md#pluskeepaliveset) | Work apps that must never be stopped | normal |
-| [`main.background`](automation/appcare.md#mainbackground) | Battery setting of a work app: optimized, restricted or unrestricted (Shizuku) | normal |
+| [`main.background`](automation/appcare.md#mainbackground) | Battery setting of a work app: optimized, restricted or unrestricted (Shizuku) | normal; delete/expose with `mode=unrestricted` |
 | [`main.backgroundList`](automation/appcare.md#mainbackgroundlist) | What Shelter set for background use, wake locks and standby groups | normal |
 | [`main.standbyBucket`](automation/appcare.md#mainstandbybucket) | Put work apps into one of Android's standby groups (Shizuku) | normal |
 | [`main.stopWorkApps`](automation/appcare.md#mainstopworkapps) | Stop every work app at once, or the ones named (Shizuku) | normal |
@@ -639,7 +639,7 @@ How to read each entry:
 | [`plus.simAllowSms`](automation/life.md#plussimallowsms) | Give one work app its SMS and phone-state permissions | delete/expose |
 | [`plus.driverCheck`](automation/life.md#plusdrivercheck) | Checklist for a driver app | normal |
 | [`plus.driverSetup`](automation/life.md#plusdriversetup) | Set up a driver app | delete/expose, app lock |
-| [`main.driverBattery`](automation/life.md#maindriverbattery) | No battery limits for a driver app, or back to optimized (Shizuku) | normal |
+| [`main.driverBattery`](automation/life.md#maindriverbattery) | No battery limits for a work driver app, or back to optimized (Shizuku) | delete/expose |
 | [`plus.games`](automation/life.md#plusgames) | Games in the work profile | normal |
 | [`plus.kitApply`](automation/life.md#pluskitapply) | Set up a small-team kit | delete/expose |
 | [`plus.kitInfo`](automation/life.md#pluskitinfo) | The kit in use | normal |
@@ -679,7 +679,7 @@ How to read each entry:
 | [`main.shortcut`](automation/auto.md#mainshortcut) | A home-screen shortcut with its own name and colour | normal |
 | [`plus.nfcTags`](automation/auto.md#plusnfctags) | Let NFC tags reach work apps, or not | normal to read or switch off; switching on: delete/expose |
 | [`plus.setupExport`](automation/auto.md#plussetupexport) | A mode or rule as a code to share | normal |
-| [`plus.setupImport`](automation/auto.md#plussetupimport) | Add a mode or rule from a code | normal; delete/expose with `withFilters` (not `false`); app lock with `withSchedule=true` for a mode with a schedule; kids mode, owner only |
+| [`plus.setupImport`](automation/auto.md#plussetupimport) | Add a mode or rule from a code | normal; delete/expose with `withFilters` (not `false`); app lock for a mode with apps, and with `withSchedule=true` for a mode with a schedule; kids mode, owner only |
 | [`main.setupExport`](automation/auto.md#mainsetupexport) | A work folder as a code to share | normal |
 | [`main.setupImport`](automation/auto.md#mainsetupimport) | Add a work folder from a code | normal |
 | **[Set-up and trust](automation/guide.md)** | | |
@@ -2282,7 +2282,8 @@ Who may receive answers and events (see [Who receives answers and events](#who-r
 |---|---|---|
 | `only` | boolean | `true`: only the chosen apps get answers and events. `false`: everyone. |
 | `packages` | package list | The chosen apps. Kept while `only` is `false`, but then not used. |
-| `suggested` | package list | Installed automation apps Shelter suggests (MacroDroid, Tasker, Automate, Locale, Automagic, Llama, Easer, and other apps that run Locale or Tasker plug-ins, when their manifest says so). |
+| `suggested` | package list | Installed automation apps Shelter knows by name and suggests (MacroDroid, Tasker, Automate, Locale, Automagic, Llama, Easer). |
+| `pluginHosts` | package list | Other installed apps whose manifest says they run Locale or Tasker plug-ins. Not checked: any app can say so. Choose them only if you know them. |
 | `caller` | text | The package name Shelter saw sending this command; `""` if it could not tell. |
 
 **Access:** normal.

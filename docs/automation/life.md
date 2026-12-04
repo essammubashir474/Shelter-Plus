@@ -234,18 +234,30 @@ lock.
 
 ### main.driverBattery
 
-Takes an app off battery optimisation ("Unrestricted"), or puts it back, through Shizuku. Android
-keeps one list for both profiles, so this reaches the work copy of the app (and a personal copy of
-the same app, if there is one). Shizuku must be running and must allow Shelter.
+Takes a work app off battery optimisation ("Unrestricted"), or puts it back, through Shizuku.
+Android keeps one list for both profiles, so this reaches the work copy of the app (and a personal
+copy of the same app, if there is one). Shizuku must be running and must allow Shelter.
+
+- Only for apps installed in the work profile (on Android 7, also not frozen). Any other app is
+  refused.
+- `on=false` only takes away an exemption Shelter gave itself (with this command, or on Shelter's
+  driver page). An exemption the user chose in Settings stays: it may be meant for the personal
+  copy of the app. If App care also keeps the app unrestricted, use `main.background` with
+  `mode=default` instead.
+- An app that is exempt already is left as it is (`on=true` then changes nothing, and the
+  exemption does not become Shelter's).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `package` | text | yes | The app |
+| `package` | text | yes | The work app |
 | `on` | boolean | no (true) | true: no battery optimisation; false: optimised again |
 
 The answer comes once Shizuku has done it (a few seconds at most). Returns: `batteryUnrestricted`
-(the app is off battery optimisation now). Refused when Shizuku is not ready, or with what Shizuku
-said if it failed. Access: main side, normal.
+(the app is off battery optimisation now). Refused when the app is not in the work profile, when
+`on=false` would take away an exemption Shelter did not give, when Shizuku is not ready, or with
+what Shizuku said if it failed. Access: main side, delete or expose data (it changes a list for the
+whole phone without the dialog Android would show, and taking an exemption away can stop an app
+working in the background).
 
     am start ... --es command main.driverBattery --es package com.ubercab.driver
 

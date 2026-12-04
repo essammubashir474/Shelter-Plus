@@ -70,9 +70,11 @@ public final class FeatSafety extends FeatureGroup {
     // Dangerous whatever the arguments: they end a protective mode, can switch a protection off
     // or narrow it, delete data, or replace a setting whose old value the request cannot show
     // (the dead-man's switch also starts its count again, the duress code may stop working).
+    // Opening the travel file hands out what it holds (the work apps, the settings and the
+    // policies): its answer must never go to every app.
     private static final Set<String> DANGEROUS = new HashSet<>(Arrays.asList(
             RESTORE, BORDER_END, REPAIR_END, DEADMAN, INTRUDER_CLEAR, HIDE_AGAIN,
-            M_INTRUDER_CLEAR, M_DURESS, M_PANIC_RESPONSE, M_TRAVEL_DELETE));
+            M_INTRUDER_CLEAR, M_DURESS, M_PANIC_RESPONSE, M_TRAVEL_OPEN, M_TRAVEL_DELETE));
     // Commands that are harmless when they switch something on, and dangerous otherwise
     // (isDangerous): off weakens a protection or shows a hidden Shelter again
     private static final Set<String> SAFE_WHEN_ON = new HashSet<>(Arrays.asList(

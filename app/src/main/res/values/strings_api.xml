@@ -9,6 +9,7 @@
     <string name="api_receivers_sum_none">Only the apps you choose, but none is chosen: no app gets answers or events.</string>
     <string name="api_receivers_pick">Apps that may receive answers and events</string>
     <string name="api_receivers_suggested">%1$s (automation app)</string>
+    <string name="api_receivers_plugin_host">%1$s (says it runs Tasker plug-ins)</string>
     <string name="api_receivers_saved_none">No app is chosen: no app will get answers or events.</string>
     <string name="api_events_desc_receivers">Mode changes, focus sessions, apps frozen or unfrozen, limits reached, new apps, updates. They go to the apps set under \"Who may receive answers and events\". Events from the work profile need \"Sync Work Screenshots\".</string>
     <string name="api_private_title">An answer was not sent</string>

@@ -346,7 +346,10 @@ copy, and it comes first: an app that is exempt is not held back by `restricted`
 **Returns:** `pending=true`; then the event `appcare_done`. Errors at once: Shizuku not running or
 not allowed, no work profile. If only part of `unrestricted` worked (the app-ops but not the
 exemption), the app counts as `default` and the event names it.
-**Access:** main side, Shizuku.
+**Access:** main side, Shizuku. `mode=unrestricted` (or any mode other than `default` and
+`restricted`) also needs **Allow commands that can delete or expose data**: it puts the app on the battery exemption list of
+the whole phone without the dialog Android would show, and a personal copy of the app gets it too.
+`default` and `restricted` are normal.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.background --es packages com.example.a,com.example.b --es mode restricted

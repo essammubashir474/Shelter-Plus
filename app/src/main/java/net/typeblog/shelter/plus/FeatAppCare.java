@@ -256,6 +256,21 @@ public final class FeatAppCare extends FeatureGroup {
         return DANGEROUS;
     }
 
+    // main.background with "unrestricted" puts the app on Android's battery exemption list
+    // through Shizuku's shell, without the system dialog the user would see. Android keeps that
+    // list for the whole phone, so the personal copy of the app is exempt too. "default" and
+    // "restricted" only limit apps (and take away only what Shelter gave). Anything else counts
+    // as "unrestricted".
+    @Override
+    public boolean isDangerous(String method, Bundle args) {
+        if (DANGEROUS.contains(method)) return true;
+        if (M_BACKGROUND.equals(method)) {
+            String mode = word(args, "mode");
+            return !"default".equals(mode) && !"restricted".equals(mode);
+        }
+        return false;
+    }
+
     @Override
     public Set<String> wakingCommands() {
         return WAKING;

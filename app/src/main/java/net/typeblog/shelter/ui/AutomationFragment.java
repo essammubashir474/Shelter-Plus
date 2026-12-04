@@ -341,12 +341,15 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         }
     }
 
-    // Pick the apps that may receive: personal apps with an icon, the suggested automation apps
-    // first (ticked when nothing was chosen yet), and the apps already chosen
+    // Pick the apps that may receive: personal apps with an icon, the known automation apps
+    // first (ticked when nothing was chosen yet), then the apps that say they run Tasker
+    // plug-ins (any app can say so, so they are never ticked for the user), and the apps
+    // already chosen
     private void chooseReceivers(Runnable saved) {
         Context context = requireContext();
         PackageManager pm = context.getPackageManager();
         List<String> suggested = Api.suggestedReceivers(context);
+        List<String> hosts = Api.pluginHosts(context);
         Set<String> chosen = new LinkedHashSet<>(Arrays.asList(Api.receivers()));
         Map<String, String> labels = new HashMap<>();
         List<ResolveInfo> launchable = pm.queryIntentActivities(
@@ -358,11 +361,13 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
             }
         }
         for (String p : suggested) if (!labels.containsKey(p)) labels.put(p, appLabel(pm, p));
+        for (String p : hosts) if (!labels.containsKey(p)) labels.put(p, appLabel(pm, p));
         for (String p : chosen) if (!labels.containsKey(p)) labels.put(p, appLabel(pm, p));
         labels.remove(context.getPackageName());
 
         List<String> order = new ArrayList<>();
         for (String p : suggested) if (labels.containsKey(p)) order.add(p);
+        for (String p : hosts) if (labels.containsKey(p) && !order.contains(p)) order.add(p);
         List<String> others = new ArrayList<>(labels.keySet());
         others.removeAll(order);
         Collator collator = Collator.getInstance();
@@ -378,7 +383,10 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
             String p = order.get(i);
             String name = labels.get(p);
             if (sameName.get(name) > 1) name = name + " (" + p + ")";
-            items[i] = suggested.contains(p) ? getString(R.string.api_receivers_suggested, name) : name;
+            if (suggested.contains(p)) items[i] = getString(R.string.api_receivers_suggested, name);
+            else if (hosts.contains(p)) items[i] = getString(R.string.api_receivers_plugin_host, name);
+            else items[i] = name;
+            // Only the known automation apps are ticked for the user
             checked[i] = chosen.contains(p) || (chosen.isEmpty() && suggested.contains(p));
         }
         new AlertDialog.Builder(context)

@@ -32,7 +32,7 @@ Several settings here work **through Shelter's ad and tracker filter** (`plus.dn
 | [`plus.wifiOnlyApp`](#pluswifionlyapp) | One app Wi-Fi only, or not | normal |
 | [`plus.netLists`](#plusnetlists) | Read or choose the filter lists, weekly updates | normal to read or add; delete/expose to take away |
 | [`plus.netListsUpdate`](#plusnetlistsupdate) | Download the chosen filter lists | normal |
-| [`plus.netDns`](#plusnetdns) | Encrypted DNS: choose a known provider, or off | normal to read or choose a family provider; delete/expose otherwise |
+| [`plus.netDns`](#plusnetdns) | Encrypted DNS: choose a known provider, or off | normal to read or send `strict=true`; delete/expose with any `provider` |
 | [`plus.netDnsCustom`](#plusnetdnscustom) | Encrypted DNS: any DNS-over-HTTPS address | delete/expose |
 | [`plus.netSafeSearch`](#plusnetsafesearch) | SafeSearch and YouTube restricted mode | normal to read or set the strongest; delete/expose otherwise |
 | [`plus.vpnExceptions`](#plusvpnexceptions) | Apps allowed around the VPN's kill switch | normal to read or clear; delete/expose to allow apps |
@@ -145,7 +145,7 @@ Without `strict`, a failed encrypted lookup is asked of the network's DNS instea
 While a kids mode is on, leaving a family DNS (`cloudflare_family`, `adguard_family`, `cleanbrowsing_family`, or a custom address) for another provider or `off`, leaving a custom address for any provider (it may be a parent's own filtering account), or switching `strict` off while one is in use, is refused (`ok=false`, `kidsLocked=true`).
 
 **Returns:** `provider` (text: id, `custom`, or `""` = off), `name` (text), `url` (text), `strict` (boolean), `filterOn`, `filterRunning` (boolean), `answered`, `failed` (long numbers: encrypted lookups since the last change), `fellBack` (long number: lookups that went to the network's DNS instead), `lastError` (text), `providers`, `providerNames` (text lists).
-**Access:** normal to read, to choose a family provider (`cloudflare_family`, `adguard_family`, `cleanbrowsing_family`) and to send `strict=true`. Delete/expose for any other `provider` (another provider or `off` can take away a family DNS, and decides who sees every lookup) and for `strict` anything but `true`.
+**Access:** normal to read and to send only `strict=true`. Delete/expose for any `provider`, family providers included: Shelter decides from the arguments alone and cannot see which DNS is in use, and a new provider replaces a custom address (which may be a parent's own filtering account, with stricter rules, and is then lost), can take away a family DNS, and decides who sees every lookup. Also delete/expose for `strict` anything but `true`.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.netDns --es provider quad9

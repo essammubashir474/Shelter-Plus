@@ -172,19 +172,37 @@ public class SettingsBackup {
         while (keys.hasNext()) {
             String key = keys.next();
             if (!isWorkKey(key)) continue;
-            if (!full && apiPrivate(key)) continue;
             plus.put(key, all.get(key));
         }
-        if (!full && plus.has(PREF_MODES)) {
-            JSONObject item = plus.getJSONObject(PREF_MODES);
+        return full ? plus : withoutApiPrivate(plus);
+    }
+
+    // A copy of exported work settings (the json of plus.export, as kept in a travel file)
+    // without what other apps do not get: the keys above and each mode's app settings
+    public static JSONObject withoutApiPrivate(JSONObject plus) throws JSONException {
+        JSONObject out = new JSONObject();
+        java.util.Iterator<String> keys = plus.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            if (apiPrivate(key)) continue;
+            out.put(key, plus.get(key));
+        }
+        JSONObject item = out.optJSONObject(PREF_MODES);
+        if (item == null) {
+            // Not in the form Shelter writes: left out rather than passed on unchecked
+            out.remove(PREF_MODES);
+        } else {
+            // A copy, so that the one given is not changed
+            item = new JSONObject(item.toString());
             JSONArray modes = parseArray(item.optString("v", "[]"));
             for (int i = 0; i < modes.length(); i++) {
                 JSONObject m = modes.optJSONObject(i);
                 if (m != null) m.remove("filters");
             }
             item.put("v", modes.toString());
+            out.put(PREF_MODES, item);
         }
-        return plus;
+        return out;
     }
 
     private static boolean apiPrivate(String key) {

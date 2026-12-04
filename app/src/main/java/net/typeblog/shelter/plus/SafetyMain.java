@@ -654,7 +654,16 @@ public final class SafetyMain {
             r.putLong("time", o.optLong("time"));
             r.putStringArray("packages", pkgs.toArray(new String[0]));
             r.putStringArray("labels", labels.toArray(new String[0]));
-            r.putString("plus", o.has("plus") ? o.getJSONObject("plus").toString() : "");
+            // Shelter's own page packs every setting. Only that page ("fromUi", which other apps
+            // cannot send: Api.argsFrom removes it) gets the private ones back; other apps get
+            // what plus.export gives them.
+            boolean fromUi = args != null && args.getBoolean("fromUi", false);
+            String plus = "";
+            if (o.has("plus")) {
+                JSONObject p = o.getJSONObject("plus");
+                plus = (fromUi ? p : net.typeblog.shelter.util.SettingsBackup.withoutApiPrivate(p)).toString();
+            }
+            r.putString("plus", plus);
             r.putString("policies", o.has("policies") ? o.getJSONObject("policies").toString() : "");
             return r;
         } catch (AEADBadTagException e) {

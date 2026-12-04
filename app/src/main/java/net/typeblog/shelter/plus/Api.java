@@ -498,6 +498,7 @@ public final class Api {
     private static final int MAX_RECEIVERS = 32;
 
     // Automation apps that can receive answers and events, suggested in the picker when installed
+    // (and ticked there while no app is chosen)
     private static final String[] KNOWN_RECEIVERS = {
             "com.arlosoft.macrodroid",              // MacroDroid
             "net.dinglisch.android.taskerm",        // Tasker
@@ -506,7 +507,8 @@ public final class Api {
             "ch.gridvision.ppam.androidautomagic",  // Automagic
             "com.kebab.Llama",                      // Llama
             "ryey.easer"};                          // Easer
-    // Apps that run Locale (Tasker) plug-ins listen for this; they are suggested too
+    // Apps that run Locale (Tasker) plug-ins listen for this. Any app may: they are listed in the
+    // picker, but never ticked or marked as automation apps for the user (pluginHosts)
     private static final String LOCALE_REQUEST_QUERY = "com.twofortyfouram.locale.intent.action.REQUEST_QUERY";
 
     // Events that carry the answer of a delete/expose command, sent when the slow part is done
@@ -514,8 +516,8 @@ public final class Api {
     // of private answers.
     private static final Set<String> PRIVATE_EVENTS = new HashSet<>(Collections.singletonList("net_public_ip"));
 
-    // The app that last got a private answer with the "everyone" setting: a private event that
-    // follows within this time goes to it
+    // The app that last sent a private request that ran, or got a private answer, with the
+    // "everyone" setting: a private event that follows within this time goes to it
     private static final long PRIVATE_CALLER_MS = 5 * 60 * 1000L;
     private static String sPrivateCaller = null;
     private static long sPrivateCallerTime = 0;
@@ -574,11 +576,12 @@ public final class Api {
         r.putBoolean("only", receiversRestricted());
         r.putStringArray("packages", receivers());
         r.putStringArray("suggested", suggestedReceivers(context).toArray(new String[0]));
+        r.putStringArray("pluginHosts", pluginHosts(context).toArray(new String[0]));
         return r;
     }
 
-    // Installed personal apps that can receive answers and events: the known automation apps and
-    // the apps that run Locale plug-ins. Without Shelter itself.
+    // Installed personal apps that can receive answers and events and that Shelter suggests: the
+    // known automation apps, by package name. Without Shelter itself.
     public static List<String> suggestedReceivers(Context context) {
         PackageManager pm = context.getPackageManager();
         Set<String> out = new LinkedHashSet<>();
@@ -590,13 +593,23 @@ public final class Api {
                 // Not installed (or not visible to Shelter)
             }
         }
+        out.remove(context.getPackageName());
+        return new ArrayList<>(out);
+    }
+
+    // Other installed apps that say they run Locale (Tasker) plug-ins. Any app can say so in its
+    // manifest, so these are never suggested or chosen for the user: they get every answer and
+    // event once chosen.
+    public static List<String> pluginHosts(Context context) {
+        Set<String> out = new LinkedHashSet<>();
         try {
-            for (ResolveInfo info : pm.queryBroadcastReceivers(new Intent(LOCALE_REQUEST_QUERY), 0)) {
+            for (ResolveInfo info : context.getPackageManager().queryBroadcastReceivers(new Intent(LOCALE_REQUEST_QUERY), 0)) {
                 if (info.activityInfo != null) out.add(info.activityInfo.packageName);
             }
         } catch (RuntimeException e) {
-            // Only a suggestion
+            // Only a hint
         }
+        out.removeAll(Arrays.asList(KNOWN_RECEIVERS));
         out.remove(context.getPackageName());
         return new ArrayList<>(out);
     }
@@ -616,6 +629,14 @@ public final class Api {
         if (caller == null || caller.isEmpty()) return false;
         context.sendBroadcast(new Intent(out).setPackage(caller));
         return true;
+    }
+
+    // Main profile: a private request (isPrivateAnswer) passed every check and is about to run.
+    // Its caller is remembered now, not only once the answer is sent: the work side may send the
+    // private event that follows (net_public_ip) before its answer has come back here.
+    public static void privateRequestRuns(String caller) {
+        if (caller == null || caller.isEmpty() || receiversRestricted()) return;
+        rememberPrivateCaller(caller);
     }
 
     private static synchronized void rememberPrivateCaller(String caller) {

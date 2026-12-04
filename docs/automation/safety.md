@@ -7,7 +7,7 @@ Everything here is reached the same way as the rest of the automation API (see [
 Access levels, as in the main guide:
 
 - **normal**: needs "Let other apps control Shelter".
-- **delete/expose**: also needs "Allow commands that can delete or expose data". In this group that covers every request that can switch a protection off or narrow it (which apps an emergency hides, the triggers, the intruder alert, "hide again"), end a protective mode (border mode, repair-shop mode, an emergency's hiding), make a hidden Shelter visible again, or delete or replace data. Shelter looks at the arguments too: switching something on stays normal, switching it off needs this. So `plus.intruder`, `main.intruder`, `main.dialCode`, `main.hideIcon` and `main.recents` are normal with `on=true` and delete/expose otherwise; `plus.theft` is normal when it only switches triggers on; `plus.safetyApps` is normal with an empty list (every app); `main.travelPack` is normal unless `replace=true`. A missing or unclear value counts as the delete/expose case. Starting a protection (`plus.panic`, `plus.borderStart`, `plus.repairStart`) and the cover name stay normal.
+- **delete/expose**: also needs "Allow commands that can delete or expose data". In this group that covers every request that can switch a protection off or narrow it (which apps an emergency hides, the triggers, the intruder alert, "hide again"), end a protective mode (border mode, repair-shop mode, an emergency's hiding), make a hidden Shelter visible again, delete or replace data, or hand out what a passphrase protects (`main.travelOpen`). Shelter looks at the arguments too: switching something on stays normal, switching it off needs this. So `plus.intruder`, `main.intruder`, `main.dialCode`, `main.hideIcon` and `main.recents` are normal with `on=true` and delete/expose otherwise; `plus.theft` is normal when it only switches triggers on; `plus.safetyApps` is normal with an empty list (every app); `main.travelPack` is normal unless `replace=true`. A missing or unclear value counts as the delete/expose case. Starting a protection (`plus.panic`, `plus.borderStart`, `plus.repairStart`) and the cover name stay normal.
 - **app lock**: wakes work apps, so it shows the phone's unlock prompt first if "Lock work apps opened through Shelter" is on.
 
 Notes on arguments:
@@ -42,7 +42,7 @@ Notes on arguments:
 | [`main.recents`](#mainrecents) | Keep Shelter out of the recent apps | normal with `on=true`, else delete/expose |
 | [`main.panicResponse`](#mainpanicresponse) | What a connected panic app's signal does | delete/expose |
 | [`main.travelPack`](#maintravelpack) | Travel mode: pack the app list and settings | normal; delete/expose with `replace=true` |
-| [`main.travelOpen`](#maintravelopen) | Travel mode: open the packed file | normal |
+| [`main.travelOpen`](#maintravelopen) | Travel mode: open the packed file | delete/expose |
 | [`main.travelDelete`](#maintraveldelete) | Travel mode: delete the packed file | delete/expose |
 
 ---
@@ -119,7 +119,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Border and protest mode. In one step: fingerprint, face, iris and Smart Lock off for the phone's lock screen and for the work profile's own lock; the PIN is needed again after one minute without use and at least every hour; work notifications on the lock screen without their content (Shelter's "hide lock-screen notification content" switch); the chosen apps frozen; the work profile cold-locked. Everything it changes is put back by `plus.borderEnd`. Doing nothing if border mode is already on.
 
-The work profile's own two lock times (one minute, one hour) are handed to the [Locking](lock.md) settings, which keep them on top of their own until border mode ends, so the two never undo each other's changes. The phone's own lock times are set by border mode itself and put back when it ends. While border mode is on, Shelter puts its fingerprint block back whenever another switch has taken it away (each time Shelter's work side applies its policies, when the screen goes off, and every few hours).
+The work profile's own two lock times (one minute, one hour) are handed to the [Locking](lock.md) settings, which keep them on top of their own until border mode ends, so the two never undo each other's changes. They apply while the work profile has a lock of its own, and on Android 7 and 8 (where Shelter cannot tell) whenever a PIN, pattern or password guards the work profile. The phone's own lock times are set by border mode itself and put back when it ends. While border mode is on, Shelter puts its fingerprint block back whenever another switch has taken it away (each time Shelter's work side applies its policies, when the screen goes off, and every few hours).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -414,7 +414,8 @@ Travel mode, step 3: open the packed file. Shelter's page then restores the sett
 | `pack` | text | no | A packed file in Base64 (a saved copy). Default: the one kept inside Shelter. |
 
 **Returns:** `time` (time packed), `packages` (package list), `labels` (text list), `plus` (text: JSON for `plus.import`, or empty), `policies` (text: JSON object, or empty). Error *Wrong passphrase.* or *This is not a travel file of Shelter, or it is damaged.*
-**Access:** normal.
+Sent by an automation app, `plus` leaves out the private settings that `plus.export` also leaves out (the break-through list, a custom DNS address, the home country, each mode's app settings), even when Shelter's own page packed them. Only Shelter's page gets them back.
+**Access:** delete/expose: the answer holds what the passphrase protects (the work apps, the settings and the policies), so it never goes to every app (see "Who receives answers and events" in [../AUTOMATION.md](../AUTOMATION.md)).
 
 ```sh
 adb shell 'am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.travelOpen --es args "{\"passphrase\":\"correct horse battery\"}"'

@@ -636,7 +636,9 @@ public class SafetyPage extends PlusPage {
     }
 
     private void unpack(String pass, String pack) {
-        Bundle a = pack == null ? args("passphrase", pass) : args("passphrase", pass, "pack", pack);
+        // fromUi: this page gets every setting back, the private ones too (other apps do not)
+        Bundle a = pack == null ? args("passphrase", pass, "fromUi", true)
+                : args("passphrase", pass, "pack", pack, "fromUi", true);
         runSlow(FeatSafety.M_TRAVEL_OPEN, a, r -> rebuild(r));
     }
 

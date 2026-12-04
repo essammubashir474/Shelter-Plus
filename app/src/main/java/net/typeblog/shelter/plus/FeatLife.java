@@ -300,7 +300,12 @@ public final class FeatLife extends FeatureGroup {
             // Weaken the assisted space
             ASSISTED_OFF,
             // A kit names the apps "leave" removes with their data; leaving removes them
-            KIT_APPLY, KIT_LEAVE)));
+            KIT_APPLY, KIT_LEAVE,
+            // Through Shizuku's shell, without the system dialog the user would see: Android
+            // keeps one battery exemption list for the whole phone, so it reaches the personal
+            // copy of the app too (and taking one away can stop an app working in the
+            // background)
+            M_DRIVER_BATTERY)));
 
     // Unfreeze or unpause apps. Any change to bedtime can end it for some apps right away.
     private static final Set<String> WAKING = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
@@ -523,12 +528,44 @@ public final class FeatLife extends FeatureGroup {
 
     // ---- battery saving for driver apps (personal side, Shizuku) ----
 
+    // Personal side: the apps Shelter itself took off battery optimisation here. Shelter only
+    // gives back an exemption it gave: one the user chose in Settings may be meant for the
+    // personal copy of the app. Not "plus_": it describes this phone, not a setting to back up.
+    static final String PREF_DRIVER_EXEMPT = "life_driver_exempt";
+
     // Take an app off battery optimisation (on = true) or put it back, through Shizuku. Android
     // keeps one list for both profiles, so this reaches the work copy too. Call on the main
     // thread; done runs on the main thread.
     public static void driverBattery(String pkg, boolean on, ShizukuHelper.InstallCallback done) {
         ShizukuHelper.runInShell((on ? "battery exemption for " : "battery saving again for ") + pkg,
-                shell -> shell.setPowerAllowlisted(pkg, on), 30_000L, done);
+                shell -> shell.setPowerAllowlisted(pkg, on), 30_000L, (ok, output) -> {
+                    if (ok) {
+                        Set<String> given = Plus.getSet(PREF_DRIVER_EXEMPT);
+                        if (on) given.add(pkg);
+                        else given.remove(pkg);
+                        Plus.putSet(PREF_DRIVER_EXEMPT, given);
+                    }
+                    done.onResult(ok, output);
+                });
+    }
+
+    // Is the app installed in the work profile (frozen or not)? Asked through the launcher
+    // service, which may look into this user's own profiles. Android 7 can only tell for apps
+    // that are not frozen.
+    private static boolean inWorkProfile(Context context, String pkg) {
+        try {
+            android.os.UserHandle work = AppCareShell.workHandle(context);
+            android.content.pm.LauncherApps launcher = context.getSystemService(android.content.pm.LauncherApps.class);
+            if (work == null || launcher == null) return false;
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                android.content.pm.ApplicationInfo info = launcher.getApplicationInfo(pkg,
+                        android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES, work);
+                return info != null && (info.flags & android.content.pm.ApplicationInfo.FLAG_INSTALLED) != 0;
+            }
+            return launcher.isPackageEnabled(pkg, work);
+        } catch (android.content.pm.PackageManager.NameNotFoundException | RuntimeException e) {
+            return false;
+        }
     }
 
     // main.driverBattery. From an automation app it runs on a thread of its own (slowCommands)
@@ -540,6 +577,42 @@ public final class FeatLife extends FeatureGroup {
         Object on = args.get("on");
         if (on != null && !(on instanceof Boolean)) return PlusCommands.error("on must be true or false");
         final boolean exempt = on == null || (Boolean) on;
+        // Only for work apps (the driver apps this is for), never for any app of the phone
+        if (!inWorkProfile(context, name)) {
+            return PlusCommands.error(name + " is not an app of the work profile"
+                    + (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O ? " (or it is frozen)" : ""));
+        }
+        PowerManager power = context.getSystemService(PowerManager.class);
+        boolean exemptNow = power != null && power.isIgnoringBatteryOptimizations(name);
+        boolean ours = Plus.getSet(PREF_DRIVER_EXEMPT).contains(name);
+        if (exempt && exemptNow) {
+            // Exempt already (by the user in Settings, or by Shelter): nothing to do, and an
+            // exemption Shelter did not give does not become Shelter's to take away
+            Bundle r = PlusCommands.ok();
+            r.putBoolean("batteryUnrestricted", true);
+            return r;
+        }
+        if (!exempt) {
+            if (!exemptNow) {
+                // Optimised already (the user may have changed it in Settings): only forgotten
+                if (ours) {
+                    Set<String> given = Plus.getSet(PREF_DRIVER_EXEMPT);
+                    given.remove(name);
+                    Plus.putSet(PREF_DRIVER_EXEMPT, given);
+                }
+                Bundle r = PlusCommands.ok();
+                r.putBoolean("batteryUnrestricted", false);
+                return r;
+            }
+            if (!ours) {
+                return PlusCommands.error("Shelter only takes away a battery exemption it gave itself. "
+                        + "Change this app on its battery page in Settings.");
+            }
+            if ("unrestricted".equals(Plus.getObject(AppCareShell.PREF_BACKGROUND).optString(name))) {
+                return PlusCommands.error("App care keeps this app unrestricted too: "
+                        + "use main.background with mode=default");
+            }
+        }
         if (!LifePersonal.shizukuReady()) {
             return PlusCommands.error(context.getString(R.string.life_driver_battery_needs_shizuku));
         }
@@ -569,7 +642,6 @@ public final class FeatLife extends FeatureGroup {
                     output[0].isEmpty() ? "?" : output[0]));
         }
         Bundle r = PlusCommands.ok();
-        PowerManager power = context.getSystemService(PowerManager.class);
         r.putBoolean("batteryUnrestricted", power != null && power.isIgnoringBatteryOptimizations(name));
         return r;
     }
