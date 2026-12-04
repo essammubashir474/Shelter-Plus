@@ -90,7 +90,17 @@ public class ShizukuHelper {
         runInShell(what, action, TIMEOUT_MS, callback);
     }
 
+    // Runs that use the shell service right now (main thread only). They all share one service,
+    // so it is stopped only when the last of them ends: otherwise two commands in a row (or
+    // "Restrict several apps", which runs two) would stop the service under the second one.
+    private static int sRunning = 0;
+
     public static void runInShell(final String what, final ShellAction action, long timeout, InstallCallback callback) {
+        // On the main thread, so that starting and stopping the service never overlap
+        sHandler.post(() -> startInShell(what, action, timeout, callback));
+    }
+
+    private static void startInShell(final String what, final ShellAction action, long timeout, InstallCallback callback) {
         final Shizuku.UserServiceArgs args = new Shizuku.UserServiceArgs(
                 new ComponentName(BuildConfig.APPLICATION_ID, ShizukuShellService.class.getName()))
                 .daemon(false)
@@ -100,14 +110,16 @@ public class ShizukuHelper {
 
         // Whichever of "result", "service died" and "timeout" comes first wins
         final boolean[] finished = new boolean[]{false};
+        // Shizuku tells every connection again when another run binds: run the action once
+        final boolean[] started = new boolean[]{false};
         final ServiceConnection[] connection = new ServiceConnection[1];
         final InstallCallback once = (success, output) -> sHandler.post(() -> {
             if (finished[0]) return;
             finished[0] = true;
-            try {
-                Shizuku.unbindUserService(args, connection[0], true);
-            } catch (Throwable e) {
-                // The service may be gone already
+            sRunning--;
+            if (sRunning <= 0) {
+                sRunning = 0;
+                stopShell(args);
             }
             DebugLog.d("Shizuku " + what + " -> success=" + success + ", output=" + output);
             callback.onResult(success, output);
@@ -116,6 +128,8 @@ public class ShizukuHelper {
         connection[0] = new ServiceConnection() {
             @Override
             public void onServiceConnected(ComponentName name, IBinder binder) {
+                if (started[0] || finished[0]) return;
+                started[0] = true;
                 if (binder == null || !binder.pingBinder()) {
                     once.onResult(false, "Shizuku returned a dead service");
                     return;
@@ -145,11 +159,27 @@ public class ShizukuHelper {
             }
         };
 
+        sRunning++;
         try {
             Shizuku.bindUserService(args, connection[0]);
             sHandler.postDelayed(() -> once.onResult(false, "Timed out waiting for Shizuku"), timeout);
         } catch (Throwable e) {
             once.onResult(false, e.toString());
+        }
+    }
+
+    // Stops the shell service. Our connections to it are dropped first, so that a run starting
+    // right after this gets a new service instead of the one being stopped.
+    private static void stopShell(Shizuku.UserServiceArgs args) {
+        try {
+            Shizuku.unbindUserService(args, null, false);
+        } catch (Throwable e) {
+            // The service may be gone already
+        }
+        try {
+            Shizuku.unbindUserService(args, null, true);
+        } catch (Throwable e) {
+            // The service may be gone already
         }
     }
 }
