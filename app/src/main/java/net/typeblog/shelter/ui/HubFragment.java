@@ -145,16 +145,33 @@ public class HubFragment extends Fragment {
         return ((MainActivity) getActivity()).getService(true);
     }
 
+    // The summary asks the work profile about every app: off the main thread, so a profile with
+    // many apps cannot make the tab stutter
+    private static final java.util.concurrent.ExecutorService SUMMARY =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+    private boolean mSummaryLoading = false;
+
     void refreshSummary() {
         IShelterService work = work();
-        if (work == null) return;
-        try {
-            mSummary = work.call(PlusCommands.GET_SUMMARY, new Bundle());
-        } catch (Exception e) {
-            DebugLog.e("Hub: could not read the summary", e);
-            mSummary = null;
-        }
-        if (mList != null && mList.getAdapter() != null) mList.getAdapter().notifyItemChanged(0);
+        if (work == null || mSummaryLoading) return;
+        mSummaryLoading = true;
+        SUMMARY.execute(() -> {
+            Bundle summary;
+            try {
+                summary = work.call(PlusCommands.GET_SUMMARY, new Bundle());
+            } catch (Exception e) {
+                DebugLog.e("Hub: could not read the summary", e);
+                summary = null;
+            }
+            final Bundle result = summary;
+            android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+            main.post(() -> {
+                mSummaryLoading = false;
+                if (!isAdded()) return;
+                mSummary = result;
+                if (mList != null && mList.getAdapter() != null) mList.getAdapter().notifyItemChanged(0);
+            });
+        });
     }
 
     private void open(Card card) {

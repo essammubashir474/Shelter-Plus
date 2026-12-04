@@ -58,24 +58,55 @@ public class ActionActivity extends Activity {
         return new Intent(action).setComponent(new ComponentName(context, ActionActivity.class));
     }
 
+    // The request after turning a link into its action
+    private Intent mRequest;
+    // The person unlocked the phone for this request (needed to leave a kids mode)
+    private boolean mOwner = false;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        String action = getIntent().getAction();
-        if (PANIC.equals(action)) {
+        mRequest = getIntent();
+        if (PANIC.equals(mRequest.getAction())) {
             panic();
             return;
         }
+        // A link or an NFC tag: turn it into the action it names first, so the checks below see
+        // what it really does. Such requests count as coming from another app.
+        if (Intent.ACTION_VIEW.equals(mRequest.getAction())
+                || "android.nfc.action.NDEF_DISCOVERED".equals(mRequest.getAction())) {
+            mRequest = fromLink(mRequest.getData());
+            if (mRequest == null) {
+                finish();
+                return;
+            }
+        }
+        String action = mRequest.getAction();
+        boolean workSide = Utility.isProfileOwner(this);
+        // Switching modes and ending a focus session can wake work apps too
         boolean unfreezes = UNFREEZE_ALL.equals(action) || UNFREEZE_APP.equals(action)
-                || UNFREEZE_GROUP.equals(action);
-        if (unfreezes && !Utility.isProfileOwner(this)
+                || UNFREEZE_GROUP.equals(action) || SWITCH_MODE.equals(action) || FOCUS_END.equals(action);
+        boolean kids = SWITCH_MODE.equals(action) && net.typeblog.shelter.plus.PlusConditionsMain.kidsMode()
+                && net.typeblog.shelter.util.AppLock.isAvailable(this);
+        if (!workSide && kids) {
+            // Leaving a kids mode needs the owner, every time
+            net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.modes_kids_leave),
+                    this::ownerAndFinish, this::finish);
+            return;
+        }
+        if (unfreezes && !workSide
                 && net.typeblog.shelter.util.AppLock.isLaunchLocked()
                 && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()) {
             // Waking work apps is behind the same check as opening them
             net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_launch_title),
-                    this::handleAndFinish, this::finish);
+                    this::ownerAndFinish, this::finish);
             return;
         }
+        handleAndFinish();
+    }
+
+    private void ownerAndFinish() {
+        mOwner = true;
         handleAndFinish();
     }
 
@@ -118,9 +149,9 @@ public class ActionActivity extends Activity {
 
     private void handleAndFinish() {
         try {
-            handle(getIntent());
+            handle(mRequest);
         } catch (RuntimeException e) {
-            DebugLog.e("ActionActivity: failed to handle " + getIntent().getAction(), e);
+            DebugLog.e("ActionActivity: failed to handle " + mRequest.getAction(), e);
         } finally {
             finish();
         }
@@ -160,12 +191,6 @@ public class ActionActivity extends Activity {
     }
 
     private void handle(Intent intent) {
-        // A link or an NFC tag: turn it into the action it names (always "from another app")
-        if ((Intent.ACTION_VIEW.equals(intent.getAction()) || "android.nfc.action.NDEF_DISCOVERED".equals(intent.getAction()))) {
-            Intent mapped = fromLink(intent.getData());
-            if (mapped == null) return;
-            intent = mapped;
-        }
         String action = intent.getAction();
         if (action == null || Utility.isProfileOwner(this)) return;
         LocalStorageManager storage = LocalStorageManager.getInstance();
@@ -237,6 +262,7 @@ public class ActionActivity extends Activity {
             sent = run(ServiceCommands.SET_FROZEN, args, null);
         } else if (SWITCH_MODE.equals(action)) {
             args.putString("name", intent.getStringExtra(EXTRA_MODE) == null ? "" : intent.getStringExtra(EXTRA_MODE));
+            args.putBoolean("owner", mOwner);
             sent = run(net.typeblog.shelter.plus.PlusCommands.MODE_APPLY, args, null);
         } else if (FOCUS.equals(action)) {
             args.putInt("minutes", intent.getIntExtra(EXTRA_MINUTES, 25));

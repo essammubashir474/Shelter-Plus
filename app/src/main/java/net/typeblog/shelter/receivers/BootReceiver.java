@@ -28,6 +28,9 @@ public class BootReceiver extends BroadcastReceiver {
             }
             // Alarms do not survive a restart; this also handles "freeze after a restart"
             net.typeblog.shelter.util.FreezeAutomation.onBoot(context, Intent.ACTION_BOOT_COMPLETED.equals(action));
+        } else {
+            // Shelter Plus in the main profile: the daily update check (if switched on)
+            net.typeblog.shelter.plus.PlusReceiver.rescheduleAll(context);
         }
     }
 }

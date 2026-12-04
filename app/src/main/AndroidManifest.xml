@@ -16,6 +16,8 @@
          rule needs to hear about connected devices. Both are asked for only when used. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Bluetooth connect/disconnect broadcasts for rules on Android 7 to 11 -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <!-- Shelter Plus: writing shelterplus:// links to NFC tags -->
     <uses-permission android:name="android.permission.NFC" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
@@ -210,11 +212,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <!-- Shelter Plus: links such as shelterplus://freeze-all, for launchers and NFC tags.
-                 They obey the same "other apps may control Shelter" switch. -->
+                 They obey the same "other apps may control Shelter" switch. Not BROWSABLE: a web
+                 page must not be able to trigger them. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="shelterplus" />
             </intent-filter>
             <intent-filter>

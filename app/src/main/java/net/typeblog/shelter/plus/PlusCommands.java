@@ -73,7 +73,9 @@ public final class PlusCommands {
 
     // Switches the pages may set with SET_BOOL
     private static final Set<String> BOOLS = new HashSet<>(Arrays.asList(
-            Shake.PREF, Undo.PREF_ENABLED, Focus.PREF_WEEKLY, Quarantine.PREF_STRICT));
+            Shake.PREF, Undo.PREF_ENABLED, Focus.PREF_WEEKLY, Quarantine.PREF_STRICT,
+            // Read by the share entry inside the work profile, for photos sent out of it
+            net.typeblog.shelter.ui.QuarantinePage.PREF_STRIP_LOCATION));
 
     public static Bundle ok() {
         Bundle bundle = new Bundle();
@@ -130,6 +132,14 @@ public final class PlusCommands {
                     for (Modes.Mode m : Modes.all()) if (m.name.equalsIgnoreCase(name)) id = m.id;
                     if (!name.isEmpty() && id.isEmpty()) return error("No mode called " + name);
                 }
+                // Only the owner (who unlocked the phone in Shelter) may leave a kids mode; a
+                // tile, widget, link or automation app cannot
+                Modes.Mode current = Modes.find(Modes.current());
+                if (current != null && current.kids && !current.id.equals(id) && !args.getBoolean("owner", false)) {
+                    Bundle refused = error(context.getString(net.typeblog.shelter.R.string.modes_kids_locked));
+                    refused.putBoolean("kidsLocked", true);
+                    return refused;
+                }
                 return Modes.apply(context, id, args.getBoolean("automation", false));
             }
 
@@ -145,8 +155,12 @@ public final class PlusCommands {
                 if (pref == null) return error("Unknown list " + list);
                 return Quarantine.setInSet(context, pref, args.getString("package"), args.getBoolean("on"));
             }
-            case Q_GROUP:
-                return Quarantine.setDeniedGroup(context, args.getString("group"), args.getBoolean("denied"));
+            case Q_GROUP: {
+                Bundle r = Quarantine.setDeniedGroup(context, args.getString("group"), args.getBoolean("denied"));
+                // New apps are handled by the watcher while any profile-wide switch is on
+                Watch.sync(context);
+                return r;
+            }
             case Q_APP_GROUP: {
                 String pkg = args.getString("package");
                 String group = args.getString("group");
@@ -221,6 +235,12 @@ public final class PlusCommands {
                         args.getString("activity"));
 
             case NET_DNS: {
+                if (args.containsKey("soft")) {
+                    // Only the choice of how cut-off apps are blocked
+                    Plus.store().setBoolean(DnsFilter.PREF_SOFT_CUTOFF, args.getBoolean("soft"));
+                    String err = net.typeblog.shelter.services.BlockVpnService.apply(context);
+                    return err != null ? error(err) : ok();
+                }
                 Plus.store().setBoolean(DnsFilter.PREF_ON, args.getBoolean("on"));
                 String err = net.typeblog.shelter.services.BlockVpnService.apply(context);
                 if (err != null) {
@@ -234,6 +254,7 @@ public final class PlusCommands {
             case NET_LOG: {
                 Bundle r = DnsFilter.logBundle();
                 r.putBoolean("on", Plus.store().getBoolean(DnsFilter.PREF_ON, false));
+                r.putBoolean("soft", Plus.store().getBoolean(DnsFilter.PREF_SOFT_CUTOFF, false));
                 r.putStringArray("allow", Plus.toArray(Plus.getSet(DnsFilter.PREF_ALLOW)));
                 r.putStringArray("block", Plus.toArray(Plus.getSet(DnsFilter.PREF_BLOCK)));
                 return r;
@@ -322,7 +343,8 @@ public final class PlusCommands {
     private static Bundle summary(Context context) {
         Bundle result = ok();
         try {
-            Quarantine.handleNewApps(context);
+            // A backstop for the watcher, which normally handles new apps as they are installed
+            if (Watch.watchesNewApps()) Quarantine.handleNewApps(context);
         } catch (RuntimeException e) {
             DebugLog.e("Plus: could not look at new apps", e);
         }

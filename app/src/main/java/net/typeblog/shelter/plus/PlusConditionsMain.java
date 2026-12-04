@@ -12,6 +12,7 @@ public final class PlusConditionsMain {
 
     static final String PREF_MODE = "plus_state_mode";
     static final String PREF_FOCUS_UNTIL = "plus_state_focus_until";
+    static final String PREF_KIDS = "plus_state_kids";
 
     static final String PREF_MINUTES = "plus_state_minutes_today";
     static final String PREF_MINUTES_DAY = "plus_state_minutes_day";
@@ -20,6 +21,7 @@ public final class PlusConditionsMain {
     public static void onState(Context context, Bundle data) {
         Plus.store().setString(PREF_MODE, data.getString("mode", ""));
         Plus.store().setLong(PREF_FOCUS_UNTIL, data.getLong("focusUntil"));
+        if (data.containsKey("kids")) Plus.store().setBoolean(PREF_KIDS, data.getBoolean("kids"));
         if (data.containsKey("minutesToday")) {
             Plus.store().setLong(PREF_MINUTES, data.getLong("minutesToday"));
             Plus.store().setString(PREF_MINUTES_DAY, Plus.today());
@@ -50,6 +52,11 @@ public final class PlusConditionsMain {
 
     public static String mode() {
         return Plus.store().getString(PREF_MODE, "");
+    }
+
+    // Whether the work profile last reported a kids mode
+    public static boolean kidsMode() {
+        return Plus.store().getBoolean(PREF_KIDS, false);
     }
 
     public static long focusUntil() {

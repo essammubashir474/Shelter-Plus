@@ -116,16 +116,34 @@ public class BlockVpnService extends VpnService {
         java.util.Set<String> listSet = new java.util.HashSet<>();
         if (mode == MODE_LIST) listSet.addAll(java.util.Arrays.asList(storage.getStringList(PREF_LIST)));
         listSet.addAll(net.typeblog.shelter.plus.Watch.currentlyBlocked());
+        // Only apps that are installed here count
+        for (java.util.Iterator<String> it = listSet.iterator(); it.hasNext(); ) {
+            try {
+                getPackageManager().getPackageUid(it.next(), 0);
+            } catch (PackageManager.NameNotFoundException e) {
+                it.remove();
+            }
+        }
         String[] list = listSet.toArray(new String[0]);
-        closeTunnel();
         boolean dns = storage.getBoolean(net.typeblog.shelter.plus.DnsFilter.PREF_ON, false);
+        boolean soft = storage.getBoolean(net.typeblog.shelter.plus.DnsFilter.PREF_SOFT_CUTOFF, false);
         if (mode == MODE_OFF && list.length > 0) mode = MODE_LIST;
-        if ((mode == MODE_OFF && !dns) || !Utility.isProfileOwner(this)) return false;
+        if ((mode == MODE_OFF && !dns) || !Utility.isProfileOwner(this)) {
+            closeTunnel();
+            return false;
+        }
+        boolean cutOff = mode == MODE_ALL || list.length > 0;
 
-        // Shelter Plus: the ad and tracker filter. Only DNS lookups enter the tunnel; apps on the
-        // block list get "no such domain" for everything (unless the whole profile is cut off,
-        // which still drops all traffic)
-        if (dns && mode != MODE_ALL) {
+        // Shelter Plus: the ad and tracker filter. Only DNS lookups enter the tunnel. While apps
+        // are cut off from the internet, a real block needs the whole tunnel, so the filter
+        // pauses - unless the user chose to block those apps by refusing their lookups instead.
+        if (dns && mode != MODE_ALL && (!cutOff || soft)) {
+            if (mFilter != null && mTunnel != null) {
+                // Already filtering: only the apps without lookups changed
+                mFilter.setBlockedPackages(listSet);
+                DebugLog.d("Network block: filter keeps running, " + listSet.size() + " apps without any lookups");
+                return true;
+            }
             try {
                 Builder builder = new Builder()
                         .setSession(getString(R.string.net_block_session))
@@ -137,8 +155,11 @@ public class BlockVpnService extends VpnService {
                 } catch (PackageManager.NameNotFoundException e) {
                     // Cannot happen for our own package
                 }
-                mTunnel = builder.establish();
-                if (mTunnel == null) return false;
+                ParcelFileDescriptor fresh = builder.establish();
+                if (fresh == null) return false;
+                // The new tunnel is up: only now let go of the old one, so there is no gap
+                closeTunnel();
+                mTunnel = fresh;
                 mFilter = new net.typeblog.shelter.plus.DnsFilter(this, mTunnel, listSet);
                 mFilter.start();
                 DebugLog.d("Network block: ad and tracker filter active, " + listSet.size() + " apps without any lookups");
@@ -148,6 +169,7 @@ public class BlockVpnService extends VpnService {
                 return false;
             }
         }
+        if (dns) DebugLog.d("Network block: filter paused while apps are cut off");
 
         try {
             Builder builder = new Builder()
@@ -177,11 +199,13 @@ public class BlockVpnService extends VpnService {
                 }
                 if (count == 0) return false;
             }
-            mTunnel = builder.establish();
-            if (mTunnel == null) {
+            ParcelFileDescriptor fresh = builder.establish();
+            if (fresh == null) {
                 DebugLog.d("Network block: the system did not let Shelter become the VPN");
                 return false;
             }
+            closeTunnel();
+            mTunnel = fresh;
             // Nothing ever reads from the tunnel: what the blocked apps send simply goes nowhere
             DebugLog.d("Network block: active for " + (count < 0 ? "the whole profile" : count + " apps"));
             return true;

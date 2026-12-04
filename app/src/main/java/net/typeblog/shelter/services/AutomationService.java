@@ -210,6 +210,10 @@ public class AutomationService extends Service {
         IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_SCREEN_ON);
         registerReceiver(mScreenReceiver, filter);
+        // Shelter Plus: new work apps get "strict start" before they are first opened
+        IntentFilter packages = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
+        packages.addDataScheme("package");
+        registerReceiver(mPackageReceiver, packages);
         DebugLog.d("Automation: watcher started");
     }
 
@@ -221,6 +225,14 @@ public class AutomationService extends Service {
         return START_STICKY;
     }
 
+    private final android.content.BroadcastReceiver mPackageReceiver = new android.content.BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) return;
+            net.typeblog.shelter.plus.Watch.onPackageAdded(context);
+        }
+    };
+
     // Shake and the triggers of Plus rules (charging, headphones, Bluetooth, Wi-Fi)
     private final net.typeblog.shelter.plus.Triggers mTriggers = new net.typeblog.shelter.plus.Triggers(this);
 
@@ -231,6 +243,7 @@ public class AutomationService extends Service {
         mTriggers.stop();
         try {
             unregisterReceiver(mScreenReceiver);
+            unregisterReceiver(mPackageReceiver);
         } catch (RuntimeException e) {
             // Was never registered
         }

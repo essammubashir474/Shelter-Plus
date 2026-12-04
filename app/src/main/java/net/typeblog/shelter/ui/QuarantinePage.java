@@ -138,6 +138,8 @@ public class QuarantinePage extends PlusPage {
         toggle(send, R.string.quarantine_strip_location, R.string.quarantine_strip_location_desc, R.drawable.ic_p_privacy,
                 LocalStorageManager.getInstance().getBoolean(PREF_STRIP_LOCATION, true), value -> {
                     LocalStorageManager.getInstance().setBoolean(PREF_STRIP_LOCATION, value);
+                    // Photos sent from work apps go through the work profile's own copy of Shelter
+                    workQuiet(PlusCommands.SET_BOOL, args("key", PREF_STRIP_LOCATION, "value", value));
                     return true;
                 });
     }

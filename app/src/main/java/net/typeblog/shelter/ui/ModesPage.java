@@ -285,11 +285,13 @@ public class ModesPage extends PlusPage {
     }
 
     private static void doSwitch(Fragment f, String id) {
-        Bundle result = QuickActions.call(f, PlusCommands.MODE_APPLY, args("id", id));
+        // From Shelter's own screens: the person is the owner (leaving a kids mode asked first)
+        Bundle result = QuickActions.call(f, PlusCommands.MODE_APPLY, args("id", id, "owner", true));
         if (result == null || !result.getBoolean("ok") || f.getContext() == null) return;
         String name = result.getString("name", "");
         Bundle state = new Bundle();
         state.putString("mode", name);
+        state.putBoolean("kids", result.getBoolean("kids"));
         state.putLong("focusUntil", net.typeblog.shelter.plus.PlusConditionsMain.focusRunning() ? Long.MAX_VALUE : 0);
         net.typeblog.shelter.plus.PlusConditionsMain.onState(f.requireContext(), state);
         Toast.makeText(f.getContext(), name.isEmpty() ? f.getString(R.string.modes_switched_none)

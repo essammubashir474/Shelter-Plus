@@ -338,6 +338,12 @@ public class MainActivity extends AppCompatActivity {
             IBinder binder = extra.getBinder("service");
             mServiceWork = IShelterService.Stub.asInterface(binder);
             DebugLog.d("MainActivity: bound to the service in the work profile");
+            // A page a notification asked for before the work profile answered
+            if (mPendingPage != null) {
+                String page = mPendingPage;
+                mPendingPage = null;
+                getWindow().getDecorView().post(() -> openPage(page, null));
+            }
             try {
                 // Collect the log of the other profile in our own log file
                 mServiceWork.setLogSink(new ILogSink.Stub() {
@@ -439,14 +445,38 @@ public class MainActivity extends AppCompatActivity {
         // Shelter Plus: offer new personal apps for the work profile
         pager.postDelayed(this::askAboutNewApps, 1500);
         // Shelter Plus: opened from a notification that points at a page (e.g. an update)
-        String plusPage = getIntent().getStringExtra("plusPage");
-        if (plusPage != null && plusPage.startsWith("net.typeblog.shelter.ui.")) {
-            getIntent().removeExtra("plusPage");
-            pager.post(() -> openPage(plusPage, null));
-        }
+        pager.post(() -> openRequestedPage(getIntent()));
         // Shelter Plus: a crash last time? Offer to share what happened
         pager.postDelayed(() -> CrashReport.offer(this), 800);
         nav.setOnSelect(pager::setCurrentItem);
+    }
+
+    // Pages a notification may open (the launcher entry is exported, so nothing else)
+    private static final java.util.Set<String> NOTIFICATION_PAGES = new java.util.HashSet<>(java.util.Arrays.asList(
+            "net.typeblog.shelter.ui.UpdatesPage", "net.typeblog.shelter.ui.AppsPage"));
+
+    private String mPendingPage = null;
+
+    private void openRequestedPage(Intent intent) {
+        String plusPage = intent.getStringExtra("plusPage");
+        if (plusPage == null) return;
+        intent.removeExtra("plusPage");
+        if (!NOTIFICATION_PAGES.contains(plusPage)) return;
+        if (mServiceWork != null) {
+            openPage(plusPage, null);
+        } else {
+            mPendingPage = plusPage;
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // Already running (single task): a notification asking for a page arrives here
+        if (intent.getStringExtra("plusPage") != null) {
+            setIntent(intent);
+            openRequestedPage(intent);
+        }
     }
 
     private void askAboutNewApps() {

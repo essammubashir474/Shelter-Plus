@@ -25,7 +25,25 @@ public final class Watch {
                 || !Focus.limits().isEmpty()
                 || !Plus.store().getString(Focus.PREF_CAL_MODE, "").isEmpty()
                 || Shake.enabled()
-                || Rules.anyInWork();
+                || Rules.anyInWork()
+                || watchesNewApps();
+    }
+
+    // "Strict start" or a profile-wide permission switch: new apps must be handled the moment
+    // they are installed, before they are first opened
+    public static boolean watchesNewApps() {
+        return Plus.store().getBoolean(Quarantine.PREF_STRICT, false)
+                || !Plus.getSet(Quarantine.PREF_DENIED_GROUPS).isEmpty();
+    }
+
+    // A work app was installed (called by the watcher service)
+    public static void onPackageAdded(Context context) {
+        if (!watchesNewApps()) return;
+        try {
+            Quarantine.handleNewApps(context);
+        } catch (RuntimeException e) {
+            net.typeblog.shelter.util.DebugLog.e("Plus: could not handle a new app", e);
+        }
     }
 
     // Does any Plus feature need to know which app is on screen?

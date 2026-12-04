@@ -26,12 +26,29 @@ final class NetworkPlus {
         Bundle log = f.call(PlusCommands.NET_LOG, null, false);
         boolean on = log != null && log.getBoolean("on");
 
+        // How cut-off apps are blocked while the filter is on; shown with the filter
+        CheckBoxPreference soft = new CheckBoxPreference(f.requireContext());
+        soft.setPersistent(false);
+        soft.setTitle(R.string.netplus_soft_cutoff);
+        soft.setSummary(R.string.netplus_soft_cutoff_desc);
+        soft.setIconSpaceReserved(false);
+        soft.setChecked(log != null && log.getBoolean("soft"));
+        soft.setVisible(on);
+        soft.setOnPreferenceChangeListener((p, value) -> {
+            Bundle a = new Bundle();
+            a.putBoolean("soft", (Boolean) value);
+            Bundle r = f.call(PlusCommands.NET_DNS, a, true);
+            return r != null && r.getBoolean("ok");
+        });
+
         CheckBoxPreference filter = new CheckBoxPreference(f.requireContext());
         filter.setPersistent(false);
         filter.setTitle(R.string.netplus_filter);
         filter.setSummary(R.string.netplus_filter_desc);
         filter.setIconSpaceReserved(false);
         filter.setChecked(on);
+        // On, but not running: apps are cut off right now and have the VPN to themselves
+        if (on && !log.getBoolean("running")) filter.setSummary(R.string.netplus_filter_paused);
         filter.setOnPreferenceChangeListener((p, value) -> {
             boolean v = (Boolean) value;
             if (v) {
@@ -41,16 +58,25 @@ final class NetworkPlus {
                                 + f.getString(R.string.netplus_filter_cutoff))
                         .setPositiveButton(R.string.netplus_filter_on, (d, w) -> {
                             Bundle r = f.call(PlusCommands.NET_DNS, args("on", true), true);
-                            if (r != null && r.getBoolean("ok")) filter.setChecked(true);
+                            if (r != null && r.getBoolean("ok")) {
+                                filter.setChecked(true);
+                                soft.setVisible(true);
+                            }
                         })
                         .setNegativeButton(android.R.string.cancel, null)
                         .show();
                 return false;
             }
             Bundle r = f.call(PlusCommands.NET_DNS, args("on", false), true);
-            return r != null && r.getBoolean("ok");
+            boolean done = r != null && r.getBoolean("ok");
+            if (done) {
+                soft.setVisible(false);
+                filter.setSummary(R.string.netplus_filter_desc);
+            }
+            return done;
         });
         cat.addPreference(filter);
+        cat.addPreference(soft);
         f.addAction(cat, R.string.netlog_title, R.string.netplus_log_desc, () ->
                 ((SettingsActivity) f.requireActivity()).openPage(new NetworkLogPage()));
 

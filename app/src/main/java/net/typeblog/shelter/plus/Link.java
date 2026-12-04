@@ -37,6 +37,7 @@ public final class Link {
         Modes.Mode mode = Modes.find(Modes.current());
         data.putString("mode", mode == null ? "" : mode.name);
         data.putString("modeId", Modes.current());
+        data.putBoolean("kids", mode != null && mode.kids);
         data.putLong("focusUntil", Focus.sessionUntil());
         long ms = 0;
         for (Long v : Focus.usageToday(context).values()) ms += v;

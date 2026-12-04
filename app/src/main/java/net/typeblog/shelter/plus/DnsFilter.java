@@ -45,6 +45,9 @@ public final class DnsFilter {
     public static final String PREF_ON = "plus_dns_filter";
     public static final String PREF_ALLOW = "plus_dns_allow";   // user exceptions
     public static final String PREF_BLOCK = "plus_dns_block";   // user additions
+    // Keep the filter running while apps are cut off from the internet, blocking those apps only
+    // by refusing their lookups. Off: cut-off apps get a full block and the filter pauses.
+    public static final String PREF_SOFT_CUTOFF = "plus_dns_soft_cutoff";
     private static final String FALLBACK_DNS = "9.9.9.9";       // Quad9, only if the network has none
 
     private static volatile Set<String> sList = null;
@@ -137,8 +140,12 @@ public final class DnsFilter {
     private static volatile boolean sRunning = false;
     private final VpnService mVpn;
     private final ParcelFileDescriptor mTun;
-    private final Set<Integer> mBlockedUids;
-    private final ExecutorService mPool = Executors.newFixedThreadPool(6);
+    private volatile Set<Integer> mBlockedUids;
+    // Older Android only (no system resolver API): a few threads, and when lookups pile up the
+    // oldest are dropped instead of everything waiting
+    private final ExecutorService mPool = new java.util.concurrent.ThreadPoolExecutor(2, 6, 30,
+            java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.ArrayBlockingQueue<>(64),
+            new java.util.concurrent.ThreadPoolExecutor.DiscardOldestPolicy());
     private final Map<Integer, String> mNames = new HashMap<>();
     private FileOutputStream mOut;
     private volatile boolean mStopped = false;
@@ -147,15 +154,21 @@ public final class DnsFilter {
     public DnsFilter(VpnService vpn, ParcelFileDescriptor tun, Set<String> blockedPackages) {
         mVpn = vpn;
         mTun = tun;
-        mBlockedUids = new HashSet<>();
-        PackageManager pm = vpn.getPackageManager();
+        setBlockedPackages(blockedPackages);
+    }
+
+    // Apps that get no lookups at all; changed in place, without rebuilding the VPN
+    public void setBlockedPackages(Set<String> blockedPackages) {
+        Set<Integer> uids = new HashSet<>();
+        PackageManager pm = mVpn.getPackageManager();
         for (String pkg : blockedPackages) {
             try {
-                mBlockedUids.add(pm.getPackageUid(pkg, 0));
+                uids.add(pm.getPackageUid(pkg, 0));
             } catch (PackageManager.NameNotFoundException e) {
                 // Gone
             }
         }
+        mBlockedUids = uids;
     }
 
     public void start() {
@@ -233,7 +246,12 @@ public final class DnsFilter {
             return;
         }
         log(app, name, false);
-        mPool.execute(() -> forward(dns, dst, src, srcPort));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && forwardWithSystem(dns, dst, src, srcPort)) return;
+        try {
+            mPool.execute(() -> forward(dns, dst, src, srcPort));
+        } catch (java.util.concurrent.RejectedExecutionException e) {
+            // Stopping
+        }
     }
 
     private String appName(int uid) {
@@ -280,9 +298,53 @@ public final class DnsFilter {
         return r;
     }
 
+    // Android 10 and later: ask the system resolver of the real network. It uses that network's
+    // DNS servers and the user's Private DNS setting, exactly as if Shelter were not there.
+    @android.annotation.TargetApi(Build.VERSION_CODES.Q)
+    private boolean forwardWithSystem(byte[] dns, byte[] vpnDns, byte[] app, int appPort) {
+        Network network = underlying();
+        if (network == null) return false;
+        try {
+            android.net.DnsResolver.getInstance().rawQuery(network, dns, android.net.DnsResolver.FLAG_EMPTY,
+                    Runnable::run, null, new android.net.DnsResolver.Callback<byte[]>() {
+                        @Override
+                        public void onAnswer(@androidx.annotation.NonNull byte[] answer, int rcode) {
+                            reply(vpnDns, app, appPort, answer);
+                        }
+
+                        @Override
+                        public void onError(@androidx.annotation.NonNull android.net.DnsResolver.DnsException error) {
+                            // "Server failure": the app's resolver gives up or tries again at once
+                            reply(vpnDns, app, appPort, failure(dns));
+                        }
+                    });
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    // Shelter itself is left out of its VPN, so its default network is the real one
+    private Network underlying() {
+        ConnectivityManager cm = mVpn.getSystemService(ConnectivityManager.class);
+        Network n = cm.getActiveNetwork();
+        if (n == null) return null;
+        NetworkCapabilities caps = cm.getNetworkCapabilities(n);
+        if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return null;
+        return n;
+    }
+
+    static byte[] failure(byte[] query) {
+        byte[] r = blockedAnswer(query);
+        r[3] = (byte) 0x82;                         // RA=1, RCODE=2 (SERVFAIL)
+        return r;
+    }
+
     private void forward(byte[] dns, byte[] vpnDns, byte[] app, int appPort) {
         try (DatagramSocket socket = new DatagramSocket()) {
             mVpn.protect(socket);
+            Network network = underlying();
+            if (network != null) network.bindSocket(socket);
             socket.setSoTimeout(5000);
             socket.send(new DatagramPacket(dns, dns.length, upstream(), 53));
             byte[] buf = new byte[4096];
@@ -296,17 +358,16 @@ public final class DnsFilter {
         }
     }
 
-    // The network's own DNS server, as if Shelter were not there
+    // The DNS server of the network in use (the one the socket is bound to), as if Shelter were
+    // not there
     private InetAddress upstream() throws Exception {
         ConnectivityManager cm = mVpn.getSystemService(ConnectivityManager.class);
-        for (Network n : cm.getAllNetworks()) {
-            NetworkCapabilities caps = cm.getNetworkCapabilities(n);
-            if (caps == null || caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
-                    || !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) continue;
-            LinkProperties lp = cm.getLinkProperties(n);
-            if (lp == null) continue;
+        Network n = underlying();
+        LinkProperties lp = n == null ? null : cm.getLinkProperties(n);
+        if (lp != null) {
             List<InetAddress> servers = lp.getDnsServers();
             for (InetAddress a : servers) if (a instanceof Inet4Address) return a;
+            if (!servers.isEmpty()) return servers.get(0);
         }
         return InetAddress.getByName(FALLBACK_DNS);
     }
