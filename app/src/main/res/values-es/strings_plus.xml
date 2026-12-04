@@ -896,4 +896,15 @@
     <string name="look_simple_desc">La pestaña Plus muestra solo las funciones del día a día. Todo lo demás sigue en su sitio y vuelve cuando desactivas esto.</string>
     <string name="hub_show_all">Mostrar todas las funciones</string>
     <string name="hub_show_all_desc">La vista simple está activada. Toca para verlo todo.</string>
+    <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->
+    <string name="api_events">Avisar a las apps de automatización de lo que pasa</string>
+    <string name="api_events_desc">Cambios de modo, sesiones de concentración, apps suspendidas o reanudadas, límites alcanzados, apps nuevas, actualizaciones. Se envía como un broadcast que cualquier app puede recibir. Los eventos del perfil de trabajo necesitan \"Sincronizar capturas del trabajo\".</string>
+    <string name="api_dangerous">Permitir comandos que pueden borrar o exponer datos</string>
+    <string name="api_dangerous_desc">Borrar el perfil, borrar datos de apps, certificados, el historial de notificaciones, el registro del filtro y similares. Desactivado: las otras apps reciben \"no permitido\" para estos.</string>
+    <string name="api_dangerous_confirm">Cualquier app a la que dejes controlar Shelter podría entonces eliminar el perfil de trabajo, borrar los datos de las apps de trabajo, instalar certificados o leer tu historial de notificaciones de trabajo. Actívalo solo si confías en todas las apps de automatización de este teléfono.</string>
+    <string name="api_dangerous_yes">Permitir</string>
+    <string name="api_dangerous_off">Este comando puede borrar o exponer datos. Activa primero \"Permitir comandos que pueden borrar o exponer datos\" en Shelter (Automatización).</string>
+    <string name="api_lock_refused">No se respondió al bloqueo de Shelter</string>
+    <string name="api_docs">Todos los comandos para apps de automatización</string>
+    <string name="api_docs_desc">La lista completa con ejemplos para MacroDroid, Tasker y adb (abre GitHub)</string>
 </resources>

@@ -57,7 +57,7 @@
     <string name="freeze_all">اکٹھے منجمد کریں</string>
     <string name="create_freeze_all_shortcut">اکٹھے منجمد کرنے کا شارٹ کٹ بنائیں</string>
     <string name="freeze_all_shortcut">منجمد کریں</string>
-    <string name="install_app_to_profile">Install APK into Shelter</string>
+    <string name="install_app_to_profile">Shelter میں APK انسٹال کریں</string>
     <string name="install_app_to_profile_success">دفتری پروفائل میں ایپ کی انسٹالیشن مکمل ہو گئی۔</string>
     <string name="show_all">تمام ایپس دکھائیں</string>
     <string name="show_all_warning">فہرست سے چھپی ہوئی ایپس کے ساتھ چھیڑ چھاڑ کریش اور طرح طرح کے غیر متوقع رویے کا سبب بن سکتی ہے۔ تاہم، یہ سہولت تب کام آ سکتی ہے جب کمپنی کی تبدیل شدہ خراب ROMs بطور ڈیفالٹ دفتری پروفائل میں تمام ضروری سسٹم ایپس آن نہ کریں۔ اگر آپ جاری رکھیں تو ذمہ داری آپ کی اپنی ہے۔</string>
@@ -114,7 +114,7 @@
 
     <!-- Formats -->
     <string name="format_minutes">%d منٹ</string>
-    <string name="settings_shizuku_clone">Clone Apps Using Shizuku</string>
+    <string name="settings_shizuku_clone">Shizuku سے ایپس کلون کریں</string>
     <string name="settings_shizuku_clone_desc">سسٹم انسٹالر کے بغیر، Shizuku کے ذریعے انسٹال شدہ ایپ کو دوسری پروفائل کے لیے دستیاب کر کے ایپس کلون کریں۔ اگر آپ کے سسٹم کا انسٹالر دفتری پروفائل کے اندر بار بار تصدیق یا آپ کا پاس ورڈ مانگتا رہے اور کبھی مکمل نہ ہو (مثلاً Honor MagicOS) تو یہ استعمال کریں۔ اس کے لیے Shizuku کا چلنا ضروری ہے، اور یہ ADB / Shizuku کو دفتری پروفائل تک رسائی دیتا ہے۔</string>
     <string name="shizuku_not_running">Shelter کا Shizuku سے رابطہ نہیں ہو پا رہا۔ پہلے Shizuku شروع کریں۔ اگر یہ پہلے سے چل رہا ہے تو یہ Shelter کے بعد شروع ہوا تھا: اس سے جڑنے کے لیے Shelter دوبارہ شروع کریں۔ آپ اس کی جگہ سسٹم انسٹالر بھی استعمال کر سکتے ہیں۔</string>
     <string name="shizuku_restart_shelter">Shelter دوبارہ شروع کریں</string>
@@ -123,7 +123,7 @@
     <string name="shizuku_clone_failed">Shizuku کے ذریعے کلون ناکام ہو گیا:\n\n%s</string>
     <string name="shizuku_use_system_installer">سسٹم انسٹالر استعمال کریں</string>
     <string name="install_failed">کارروائی ناکام ہو گئی: %s</string>
-    <string name="settings_screenshot_sync">Sync Work Screenshots</string>
+    <string name="settings_screenshot_sync">دفتری اسکرین شاٹس سنک کریں</string>
     <string name="settings_screenshot_sync_desc">دفتری پروفائل کے اندر لیا گیا ہر اسکرین شاٹ مین پروفائل کی گیلری اور کلپ بورڈ میں کاپی کریں۔ جب یہ آن ہو، Shelter دونوں پروفائلز میں چلتا رہتا ہے اور ایک اطلاع دکھاتا ہے۔</string>
     <string name="screenshot_sync_needs_overlay">آپ کسی دوسری ایپ میں ہوں تب بھی اسکرین شاٹ مین پروفائل تک پہنچانے کے لیے، دفتری پروفائل والے Shelter کو <b>دیگر ایپس کے اوپر ڈسپلے</b> کی اجازت درکار ہے۔\n\nOK دبائیں، اگر فہرست میں <b>دفتری</b> ٹیب ہو تو اسے کھولیں، <b>Shelter</b> کو اجازت دیں، پھر واپس آ کر یہ ترتیب دوبارہ آن کریں۔</string>
     <string name="screenshot_sync_notification_title">اسکرین شاٹ سنک آن ہے</string>
@@ -201,7 +201,7 @@
     <string name="security_renamed">دفتری پروفائل کا نام بدل گیا</string>
     <string name="security_delete_profile">دفتری پروفائل حذف کریں</string>
     <string name="security_delete_profile_desc">پروفائل کو اس کے اندر کی ہر ایپ اور فائل سمیت ہٹا دیتا ہے۔</string>
-    <string name="security_delete_profile_warning">یہ دفتری پروفائل اور اس میں موجود سب کچھ حذف کر دیتا ہے: ایپس، ان کا ڈیٹا، تصاویر اور فائلیں۔ اسے واپس نہیں کیا جا سکتا۔\n\nجو کچھ رکھنا چاہتے ہیں پہلے باہر کاپی کر لیں: فائل منیجر سے (اس میں دفتری پروفائل کا ٹیب ہوتا ہے)، یا فائلیں “Send to personal profile” پر شیئر کر کے۔</string>
+    <string name="security_delete_profile_warning">یہ دفتری پروفائل اور اس میں موجود سب کچھ حذف کر دیتا ہے: ایپس، ان کا ڈیٹا، تصاویر اور فائلیں۔ اسے واپس نہیں کیا جا سکتا۔\n\nجو کچھ رکھنا چاہتے ہیں پہلے باہر کاپی کر لیں: فائل منیجر سے (اس میں دفتری پروفائل کا ٹیب ہوتا ہے)، یا فائلیں “ذاتی پروفائل میں بھیجیں” پر شیئر کر کے۔</string>
     <string name="security_delete_profile_continue">جاری رکھیں</string>
     <string name="security_delete_profile_confirm">کیا واقعی دفتری پروفائل ابھی حذف کرنی ہے؟</string>
     <string name="security_delete_profile_yes">حذف کریں</string>
@@ -328,7 +328,7 @@
     <string name="manage_updates">اپ ڈیٹس</string>
     <string name="manage_updates_shared">یہ وہی ایپ ہے جو آپ کی ذاتی پروفائل میں ہے، فون پر ایک ہی بار محفوظ۔ اپ ڈیٹ ہونے پر دونوں ایک ساتھ اپ ڈیٹ ہوتی ہیں۔ صرف ڈیٹا الگ ہوتا ہے۔</string>
     <string name="manage_updates_work_only">یہ ایپ صرف دفتری پروفائل میں ہے۔ یہ دفتری پروفائل کے اندر کے ایپ اسٹور سے، یا اس میں نیا ورژن انسٹال کر کے اپ ڈیٹ ہوتی ہے۔</string>
-    <string name="manage_app_info">System app info of the work copy</string>
+    <string name="manage_app_info">دفتری کاپی کی سسٹم ایپ معلومات</string>
     <string name="manage_app_info_desc">دفتری پروفائل والی کاپی کا اسٹوریج، بیٹری، اجازتیں اور زبردستی روکنا۔</string>
     <string name="manage_notifications">دفتری کاپی کی اطلاعات</string>
     <string name="manage_notifications_desc">دفتری پروفائل والی کاپی کی اطلاعات کی ترتیبات کھولتا ہے۔</string>
@@ -389,7 +389,7 @@
     <string name="automation_notification_title">خودکار منجمد کرنا آن ہے</string>
     <string name="automation_notification_desc">آٹومیشن کی ترتیب کے مطابق Shelter اسکرین بند ہونے یا کسی دفتری ایپ کو چھوڑے جانے پر نظر رکھ رہا ہے۔</string>
     <string name="automation_category_api">دوسری ایپس</string>
-    <string name="automation_api">Let other apps control Shelter</string>
+    <string name="automation_api">دوسری ایپس کو Shelter کنٹرول کرنے دیں</string>
     <string name="automation_api_desc">پھر MacroDroid، Tasker اور اس جیسی ایپس منجمد، غیر منجمد، کھول اور لاک کر سکتی ہیں۔ بطور ڈیفالٹ بند: جب یہ آن ہو، فون کی کوئی بھی ایپ یہ درخواستیں بھیج سکتی ہے۔</string>
     <string name="automation_api_help">MacroDroid یا Tasker سے اسے کیسے استعمال کریں</string>
     <string name="automation_api_help_desc">ایکشنز اور ان کے پیرامیٹرز کی فہرست۔</string>
@@ -433,12 +433,12 @@
     <string name="uninstall_guard_explanation">یہ کوئی حقوق نہیں مانگتا۔ یہ بس Android کو Shelter ان انسٹال کرنے سے روکتا ہے، جب تک آپ Shelter کی ترتیبات میں یہ تحفظ بند نہ کریں۔</string>
 
     <!-- Sending things to the other profile -->
-    <string name="send_to_work">Send to work profile</string>
-    <string name="send_to_personal">Send to personal profile</string>
+    <string name="send_to_work">دفتری پروفائل میں بھیجیں</string>
+    <string name="send_to_personal">ذاتی پروفائل میں بھیجیں</string>
     <string name="open_in_work">دفتری پروفائل میں کھولیں</string>
     <string name="open_in_personal">ذاتی پروفائل میں کھولیں</string>
     <string name="category_transfer">شیئر مینو میں Shelter</string>
-    <string name="transfer_share_entry">\"Send to work / personal profile\"</string>
+    <string name="transfer_share_entry">\"دفتری / ذاتی پروفائل میں بھیجیں\"</string>
     <string name="transfer_share_entry_desc">ہر ایپ کے شیئر مینو میں Shelter شامل کرتا ہے۔ فائلیں دوسری پروفائل کے Shelter فولڈر (Pictures، Movies، Music یا Download) میں محفوظ ہوتی ہیں، اور متن اس کے کلپ بورڈ میں جاتا ہے۔</string>
     <string name="transfer_link_entry">“دفتری / ذاتی پروفائل میں کھولیں”</string>
     <string name="transfer_link_entry_desc">ویب لنکس کے لیے شیئر مینو اور “اس کے ساتھ کھولیں” فہرستوں میں Shelter شامل کرتا ہے، تاکہ لنک دوسری پروفائل کے براؤزر میں کھل سکے۔ جب آپ صرف لنک پر ٹیپ کرتے ہیں تو Android سیدھا آپ کے ڈیفالٹ براؤزر میں جاتا ہے؛ یہ آپشن پانے کے لیے شیئر یا “اس کے ساتھ کھولیں” استعمال کریں۔</string>
@@ -471,7 +471,7 @@
     <!-- Sync options -->
     <string name="category_sync">دفتری پروفائل سے سنک</string>
     <string name="sync_recordings">اسکرین ریکارڈنگز بھی سنک کریں</string>
-    <string name="sync_recordings_desc">دفتری ایپس کے اندر بنی اسکرین ریکارڈنگز، اسکرین شاٹس کی طرح، آپ کی ذاتی پروفائل کے اسی فولڈر میں کاپی ہوتی ہیں۔ اس کے لیے “Sync Work Screenshots” کا آن ہونا ضروری ہے۔</string>
+    <string name="sync_recordings_desc">دفتری ایپس کے اندر بنی اسکرین ریکارڈنگز، اسکرین شاٹس کی طرح، آپ کی ذاتی پروفائل کے اسی فولڈر میں کاپی ہوتی ہیں۔ اس کے لیے “دفتری اسکرین شاٹس سنک کریں” کا آن ہونا ضروری ہے۔</string>
     <string name="sync_folders">سنک کرنے کے لیے مزید فولڈرز</string>
     <string name="sync_folders_desc">آپ کے چنے ہوئے فولڈرز میں نئی تصاویر اور ویڈیوز آپ کی ذاتی پروفائل کے اسی فولڈر میں کاپی ہوتی ہیں۔</string>
     <string name="sync_folders_none">دفتری پروفائل میں ابھی تصاویر یا ویڈیوز والا کوئی فولڈر نہیں۔</string>
@@ -486,7 +486,7 @@
     <string name="apk_install_failed">ایپ انسٹال نہیں ہو سکی</string>
     <string name="apk_install_no_apk">اس فائل میں کوئی APK نہیں۔</string>
     <string name="apk_install_not_apk">کوئی APK فائل، یا اسپلٹ APK بنڈل (.apks، .xapk، .apkm) منتخب کریں۔</string>
-    <string name="apk_install_bundle_needs_shizuku">اسپلٹ APK بنڈلز (.apks، .xapk، .apkm) صرف Shizuku کے ذریعے انسٹال ہو سکتے ہیں۔ Shizuku شروع کریں اور Shelter کی ترتیبات میں “Clone Apps Using Shizuku” آن کریں۔</string>
+    <string name="apk_install_bundle_needs_shizuku">اسپلٹ APK بنڈلز (.apks، .xapk، .apkm) صرف Shizuku کے ذریعے انسٹال ہو سکتے ہیں۔ Shizuku شروع کریں اور Shelter کی ترتیبات میں “Shizuku سے ایپس کلون کریں” آن کریں۔</string>
     <string name="personal_freeze">یہیں منجمد کریں (Shizuku)</string>
     <string name="personal_unfreeze">یہیں غیر منجمد کریں (Shizuku)</string>
     <string name="manage_keyboard">دفتری پروفائل میں کی بورڈ کے طور پر استعمال کریں</string>
@@ -536,7 +536,7 @@
     <string name="dashboard_sync_on">اسکرین شاٹ سنک: آن۔</string>
     <string name="dashboard_sync_off">اسکرین شاٹ سنک: بند۔</string>
     <string name="tools_whats_new">اس ورژن میں نیا کیا ہے</string>
-    <string name="whats_new_text">Shelter Plus، Essam کا بنایا ہوا Shelter ہے جس میں Honor / MagicOS کے لیے درستیاں شامل ہیں۔ ان درستیوں کے علاوہ یہ شامل کرتا ہے:\n\n• دفتری پروفائل کی شیئرنگ، رازداری، لاک اور نیٹ ورک کے لیے ترتیبات کے صفحات\n• سب غیر منجمد کرنا، کئی ایپس منتخب کرنا، گروپس، ایپس موقوف کرنا، ہر ایپ کا صفحہ اجازتوں کے اصولوں کے ساتھ\n• شیڈول پر، ری اسٹارٹ کے بعد، مقررہ وقت کے بعد یا اسکرین بند رہنے پر منجمد کرنا\n• فوری ترتیبات کے ٹائلز، آئیکن پر شارٹ کٹس، اور MacroDroid یا Tasker کے لیے ایکشنز\n• Shelter اور دفتری ایپس کھولنے کے لیے لاک، آئیکن کا بھیس، ان انسٹال ہونے سے تحفظ\n• شیئر مینو میں “Send to work / personal profile” اور لنکس دوسری پروفائل میں کھولنا\n• اسکرین ریکارڈنگز اور مزید فولڈرز کا سنک\n• Shizuku کے ساتھ: APK فائلیں اور اسپلٹ APK بنڈلز انسٹال کرنا، ذاتی ایپس منجمد کرنا، دفتری کی بورڈ بدلنا\n• دفتری ایپس کا انٹرنیٹ کاٹنا، ہر ایپ کا ڈیٹا استعمال\n• ان ترتیبات کا ایکسپورٹ اور امپورٹ\n\n1.9.1-honor6 میں نیا:\n\n• کسی ایپ کو چھوڑنے کے مقررہ وقت بعد اسے منجمد کرنا، ہر ایپ کے لیے الگ اصول\n• دفتری پروفائل کا استعمال شدہ اسٹوریج، کل اور ہر ایپ کا\n• یہ چننا کہ کون سی ذاتی ایپس دفتری اطلاعات پڑھ سکتی ہیں\n• MacroDroid اور Tasker کے لیے پلگ ان، چننے کی اسکرینوں اور تیار ترکیبوں کے ساتھ\n• “دفتری پروفائل میں میرا VPN سیٹ اپ کریں”\n• شارٹ کٹس: ہر منتخب ایپ کا ایک، اور ہوم اسکرین سے غائب ہونے والے واپس لانا\n• ذاتی ایپس دفتری فائلیں منتخب کر سکتی ہیں؛ ذاتی فولڈر دفتری پروفائل میں کاپی کرنا؛ ذاتی فولڈرز کو اس میں سنک کرنا\n• تمام دفتری فائلیں باہر کاپی کرنا، پروفائل حذف کرنے سے پہلے بھی\n• فائل شٹل جو خود سیٹ اپ ہو جاتا ہے\n• ایک تصدیق والا “دفتری پروفائل حذف کریں” ٹائل\n\n1.9.1-honor7 میں نیا:\n\n• ایپ کا نام اب Shelter Plus ہے\n• درست کیا گیا: دفتری ایپس کا ڈیٹا استعمال، VPN کی حالت، فائل شٹل سے فولڈرز حذف کرنا\n\nنیا: Plus ٹیب\n\n• موڈز (کام، ویک اینڈ، بچے) جو ایپس کے سیٹ بدلتے ہیں، ہاتھ سے، شیڈول پر یا اصولوں سے\n• فوکس سیشن، یومیہ حدیں، سونے کا وقت اور ہفتہ وار رپورٹ\n• ان ایپس کے لیے قرنطینہ جو ضروری ہیں مگر قابل بھروسہ نہیں: اجازتیں، صرف کھلی ہونے پر انٹرنیٹ، incognito، وقتی ایپس، ٹریکر اسکین\n• دو اکاؤنٹس، دوسری کاپی سے کوڈز، آپ کی گھڑی پر اطلاعات، خاموش ایپس اور ہسٹری\n• دفتری ایپس میں اشتہارات اور ٹریکرز کا فلٹر، لاگ کے ساتھ؛ ہر ایپ کے انٹرنیٹ اوقات؛ VPN چیک\n• فائلوں، ایپس اور انسٹالیشن کے مددگار، اصول، لنکس اور NFC ٹیگز، MacroDroid اور Tasker کے لیے شرط\n• اعداد و شمار اور کامیابیاں، تھیمز، فہرست کے انداز، سادہ منظر، پھوٹتا انڈا\n• ہیلتھ چیک، مدد کے صفحات، تمام ترتیبات میں تلاش\n• ایک ٹیپ سے GitHub سے اپ ڈیٹس (صرف جب آپ کہیں، یا روزانہ ایک بار اگر آپ یہ آن کریں)\n• نئی شکل اور آرٹ ورک، اور 12 مزید زبانیں\n\nاصل Shelter سے منتقل ہو رہے ہیں؟ Shelter Plus Switcher ایپ پہلے آپ کی دفتری ایپس کی فہرست محفوظ کر لیتی ہے۔\n\nپرانے ورژن سے اپ ڈیٹ کرنے کے بعد فون ایک بار ری اسٹارٹ کریں: تب تک Android لاک سے متعلق ترتیبات قبول نہیں کرتا۔</string>
+    <string name="whats_new_text">Shelter Plus، Essam کا بنایا ہوا Shelter ہے جس میں Honor / MagicOS کے لیے درستیاں شامل ہیں۔ ان درستیوں کے علاوہ یہ شامل کرتا ہے:\n\n• دفتری پروفائل کی شیئرنگ، رازداری، لاک اور نیٹ ورک کے لیے ترتیبات کے صفحات\n• سب غیر منجمد کرنا، کئی ایپس منتخب کرنا، گروپس، ایپس موقوف کرنا، ہر ایپ کا صفحہ اجازتوں کے اصولوں کے ساتھ\n• شیڈول پر، ری اسٹارٹ کے بعد، مقررہ وقت کے بعد یا اسکرین بند رہنے پر منجمد کرنا\n• فوری ترتیبات کے ٹائلز، آئیکن پر شارٹ کٹس، اور MacroDroid یا Tasker کے لیے ایکشنز\n• Shelter اور دفتری ایپس کھولنے کے لیے لاک، آئیکن کا بھیس، ان انسٹال ہونے سے تحفظ\n• شیئر مینو میں “دفتری / ذاتی پروفائل میں بھیجیں” اور لنکس دوسری پروفائل میں کھولنا\n• اسکرین ریکارڈنگز اور مزید فولڈرز کا سنک\n• Shizuku کے ساتھ: APK فائلیں اور اسپلٹ APK بنڈلز انسٹال کرنا، ذاتی ایپس منجمد کرنا، دفتری کی بورڈ بدلنا\n• دفتری ایپس کا انٹرنیٹ کاٹنا، ہر ایپ کا ڈیٹا استعمال\n• ان ترتیبات کا ایکسپورٹ اور امپورٹ\n\n1.9.1-honor6 میں نیا:\n\n• کسی ایپ کو چھوڑنے کے مقررہ وقت بعد اسے منجمد کرنا، ہر ایپ کے لیے الگ اصول\n• دفتری پروفائل کا استعمال شدہ اسٹوریج، کل اور ہر ایپ کا\n• یہ چننا کہ کون سی ذاتی ایپس دفتری اطلاعات پڑھ سکتی ہیں\n• MacroDroid اور Tasker کے لیے پلگ ان، چننے کی اسکرینوں اور تیار ترکیبوں کے ساتھ\n• “دفتری پروفائل میں میرا VPN سیٹ اپ کریں”\n• شارٹ کٹس: ہر منتخب ایپ کا ایک، اور ہوم اسکرین سے غائب ہونے والے واپس لانا\n• ذاتی ایپس دفتری فائلیں منتخب کر سکتی ہیں؛ ذاتی فولڈر دفتری پروفائل میں کاپی کرنا؛ ذاتی فولڈرز کو اس میں سنک کرنا\n• تمام دفتری فائلیں باہر کاپی کرنا، پروفائل حذف کرنے سے پہلے بھی\n• فائل شٹل جو خود سیٹ اپ ہو جاتا ہے\n• ایک تصدیق والا “دفتری پروفائل حذف کریں” ٹائل\n\n1.9.1-honor7 میں نیا:\n\n• ایپ کا نام اب Shelter Plus ہے\n• درست کیا گیا: دفتری ایپس کا ڈیٹا استعمال، VPN کی حالت، فائل شٹل سے فولڈرز حذف کرنا\n\nنیا: Plus ٹیب\n\n• موڈز (کام، ویک اینڈ، بچے) جو ایپس کے سیٹ بدلتے ہیں، ہاتھ سے، شیڈول پر یا اصولوں سے\n• فوکس سیشن، یومیہ حدیں، سونے کا وقت اور ہفتہ وار رپورٹ\n• ان ایپس کے لیے قرنطینہ جو ضروری ہیں مگر قابل بھروسہ نہیں: اجازتیں، صرف کھلی ہونے پر انٹرنیٹ، incognito، وقتی ایپس، ٹریکر اسکین\n• دو اکاؤنٹس، دوسری کاپی سے کوڈز، آپ کی گھڑی پر اطلاعات، خاموش ایپس اور ہسٹری\n• دفتری ایپس میں اشتہارات اور ٹریکرز کا فلٹر، لاگ کے ساتھ؛ ہر ایپ کے انٹرنیٹ اوقات؛ VPN چیک\n• فائلوں، ایپس اور انسٹالیشن کے مددگار، اصول، لنکس اور NFC ٹیگز، MacroDroid اور Tasker کے لیے شرط\n• اعداد و شمار اور کامیابیاں، تھیمز، فہرست کے انداز، سادہ منظر، پھوٹتا انڈا\n• ہیلتھ چیک، مدد کے صفحات، تمام ترتیبات میں تلاش\n• ایک ٹیپ سے GitHub سے اپ ڈیٹس (صرف جب آپ کہیں، یا روزانہ ایک بار اگر آپ یہ آن کریں)\n• نئی شکل اور آرٹ ورک، اور 12 مزید زبانیں\n\nاصل Shelter سے منتقل ہو رہے ہیں؟ Shelter Plus Switcher ایپ پہلے آپ کی دفتری ایپس کی فہرست محفوظ کر لیتی ہے۔\n\nپرانے ورژن سے اپ ڈیٹ کرنے کے بعد فون ایک بار ری اسٹارٹ کریں: تب تک Android لاک سے متعلق ترتیبات قبول نہیں کرتا۔</string>
     <string name="tools_category_backup">بیک اپ</string>
     <string name="tools_export">Shelter کی ترتیبات ایکسپورٹ کریں</string>
     <string name="tools_export_desc">آٹو فریز فہرست، گروپس، سوئچز، پابندیاں، آٹومیشن اور سنک کے آپشنز، ایک فائل میں۔ کوئی ایپ اور کوئی ایپ ڈیٹا نہیں۔</string>
@@ -656,7 +656,7 @@
     </plurals>
     <string name="recipes">تیار ترکیبیں</string>
     <string name="recipes_desc">MacroDroid اور Tasker کے لیے مثالیں، قدم بہ قدم۔</string>
-    <string name="recipes_text">MacroDroid میں Shelter یہاں ملتا ہے: Add action، Applications، “Tasker / Locale plugin”، Shelter۔ Tasker میں یہ Plugin، Shelter کے تحت ہے۔ کھلنے والی اسکرین پر چنیں کہ Shelter کیا کرے۔\n\n1. گھر سے نکلتے وقت دفتری ایپس منجمد کریں\nٹرگر: Wi-Fi SSID transition، گھر کے نیٹ ورک سے منقطع۔\nایکشن: Shelter، “ہر دفتری ایپ منجمد کریں”۔\n\n2. واپس آنے پر انہیں غیر منجمد کریں\nٹرگر: Wi-Fi SSID transition، گھر کے نیٹ ورک سے منسلک۔\nایکشن: Shelter، “سب کچھ غیر منجمد کریں”۔\n\n3. سونے کا وقت\nٹرگر: Day / time، روزانہ 23:00 بجے۔\nایکشن: Shelter، “آٹو فریز فہرست منجمد کریں اور لاک کریں”۔\n(Shelter یہ خود بھی کر سکتا ہے: آٹومیشن، “روزانہ اس وقت منجمد کریں”۔)\n\n4. بینکنگ ایپ جو صرف استعمال کے وقت جاگتی ہے\nٹرگر: Shortcut launched، یا MacroDroid کا فوری ترتیبات ٹائل۔\nایکشن: Shelter، “کوئی ایپ غیر منجمد کریں”، ایپ چنیں، “15 منٹ کے لیے”۔\n\n5. بیٹری کم ہونے پر گروپ منجمد کریں\nٹرگر: Battery level، 20 % سے کم۔\nایکشن: Shelter، “کوئی گروپ منجمد کریں”، گروپ چنیں۔\n\n6. اسکرین شاٹ سنک صرف چارجنگ کے دوران\nٹرگر: Power connected۔ ایکشن: Shelter، “اسکرین شاٹ سنک آن”۔\nدوسرا میکرو: Power disconnected، “اسکرین شاٹ سنک بند”۔\n\nان سب کے لیے “Let other apps control Shelter” آن ہونا چاہیے، اور Shelter کو “دیگر ایپس کے اوپر ڈسپلے” کی اجازت درکار ہے تاکہ یہ اسکرین پر نہ ہوتے ہوئے بھی کام کر سکے۔</string>
+    <string name="recipes_text">MacroDroid میں Shelter یہاں ملتا ہے: Add action، Applications، “Tasker / Locale plugin”، Shelter۔ Tasker میں یہ Plugin، Shelter کے تحت ہے۔ کھلنے والی اسکرین پر چنیں کہ Shelter کیا کرے۔\n\n1. گھر سے نکلتے وقت دفتری ایپس منجمد کریں\nٹرگر: Wi-Fi SSID transition، گھر کے نیٹ ورک سے منقطع۔\nایکشن: Shelter، “ہر دفتری ایپ منجمد کریں”۔\n\n2. واپس آنے پر انہیں غیر منجمد کریں\nٹرگر: Wi-Fi SSID transition، گھر کے نیٹ ورک سے منسلک۔\nایکشن: Shelter، “سب کچھ غیر منجمد کریں”۔\n\n3. سونے کا وقت\nٹرگر: Day / time، روزانہ 23:00 بجے۔\nایکشن: Shelter، “آٹو فریز فہرست منجمد کریں اور لاک کریں”۔\n(Shelter یہ خود بھی کر سکتا ہے: آٹومیشن، “روزانہ اس وقت منجمد کریں”۔)\n\n4. بینکنگ ایپ جو صرف استعمال کے وقت جاگتی ہے\nٹرگر: Shortcut launched، یا MacroDroid کا فوری ترتیبات ٹائل۔\nایکشن: Shelter، “کوئی ایپ غیر منجمد کریں”، ایپ چنیں، “15 منٹ کے لیے”۔\n\n5. بیٹری کم ہونے پر گروپ منجمد کریں\nٹرگر: Battery level، 20 % سے کم۔\nایکشن: Shelter، “کوئی گروپ منجمد کریں”، گروپ چنیں۔\n\n6. اسکرین شاٹ سنک صرف چارجنگ کے دوران\nٹرگر: Power connected۔ ایکشن: Shelter، “اسکرین شاٹ سنک آن”۔\nدوسرا میکرو: Power disconnected، “اسکرین شاٹ سنک بند”۔\n\nان سب کے لیے “دوسری ایپس کو Shelter کنٹرول کرنے دیں” آن ہونا چاہیے، اور Shelter کو “دیگر ایپس کے اوپر ڈسپلے” کی اجازت درکار ہے تاکہ یہ اسکرین پر نہ ہوتے ہوئے بھی کام کر سکے۔</string>
 
     <!-- Shortcuts that survive -->
     <string name="batch_shortcuts">ہر ایپ کا ایک شارٹ کٹ</string>
@@ -678,8 +678,8 @@
     <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
     <string name="category_sync_to_work">دفتری پروفائل میں</string>
     <string name="sync_to_work_folders">دفتری پروفائل میں سنک ہونے والے ذاتی فولڈرز</string>
-    <string name="sync_to_work_folders_desc">آپ کے چنے ہوئے فولڈرز میں نئی تصاویر اور ویڈیوز دفتری پروفائل کے اسی فولڈر میں کاپی ہوتی ہیں۔ اس کے لیے “Sync Work Screenshots” کا آن ہونا ضروری ہے۔</string>
-    <string name="sync_to_work_needs_sync">پہلے “Sync Work Screenshots” آن کریں۔ یہ دونوں پروفائلز کے درمیان وہ کنکشن کھلا رکھتا ہے جو یہاں استعمال ہوتا ہے۔</string>
+    <string name="sync_to_work_folders_desc">آپ کے چنے ہوئے فولڈرز میں نئی تصاویر اور ویڈیوز دفتری پروفائل کے اسی فولڈر میں کاپی ہوتی ہیں۔ اس کے لیے “دفتری اسکرین شاٹس سنک کریں” کا آن ہونا ضروری ہے۔</string>
+    <string name="sync_to_work_needs_sync">پہلے “دفتری اسکرین شاٹس سنک کریں” آن کریں۔ یہ دونوں پروفائلز کے درمیان وہ کنکشن کھلا رکھتا ہے جو یہاں استعمال ہوتا ہے۔</string>
     <string name="sync_to_work_permission">Shelter آپ کی تصاویر اور ویڈیوز نہیں دیکھ سکتا۔ اجازت دیں (سب کی، صرف کچھ منتخب کی نہیں)، پھر دوبارہ کوشش کریں۔</string>
     <string name="sync_to_work_none">آپ کی ذاتی پروفائل میں ابھی تصاویر یا ویڈیوز والا کوئی فولڈر نہیں۔</string>
     <string name="copy_folder">ذاتی فولڈر دفتری پروفائل میں کاپی کریں</string>

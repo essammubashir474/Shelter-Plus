@@ -562,7 +562,7 @@
     <string name="apps_updates_downloads">Download 資料夾中的更新</string>
     <string name="apps_updates_downloads_desc">你的 Download 資料夾中，只存在於工作資料夾的應用程式的較新 APK 檔案</string>
     <string name="apps_updates_needs_shizuku">這會透過 Shizuku 安裝。請啟動 Shizuku，並在設定中開啟「使用 Shizuku 克隆應用程式」。</string>
-    <string name="apps_updates_needs_files">Shelter 需要個人資料夾中的「所有檔案存取權」才能查看 Download 資料夾。請開啟文件穿梭（設定），它會要求這項權限；或使用「安裝 APK 到 Shelter」安裝更新。</string>
+    <string name="apps_updates_needs_files">Shelter 需要個人資料夾中的「所有檔案存取權」才能查看 Download 資料夾。請開啟檔案穿梭（設定），它會要求這項權限；或使用「安裝 APK 到 Shelter」安裝更新。</string>
     <string name="apps_updates_none">Download 資料夾中沒有只存在於工作資料夾的應用程式的較新 APK 檔案。</string>
     <string name="apps_updates_found">安裝更新</string>
 
@@ -673,8 +673,8 @@
     <string name="help_shizuku_desc">它是什麼，以及為什麼某些功能需要它</string>
     <string name="help_shizuku_text">Shizuku 是一款免費應用程式，能讓其他應用程式在你的許可下執行一些系統指令，而不需要 root。Shelter 用它來在不經過系統安裝程式的情況下克隆應用程式、將 APK 檔案安裝到工作資料夾、在工作資料夾內授予自己各種存取權，以及停用個人應用程式。\n\n在沒有 root 的情況下，Shizuku 需要透過「無線偵錯」啟動，這需要 Wi-Fi，而且每次重新啟動手機後都必須再啟動一次。</string>
     <string name="help_screenshots">兩個資料夾之間的螢幕截圖與檔案</string>
-    <string name="help_screenshots_desc">同步、分享、文件穿梭</string>
-    <string name="help_screenshots_text">• 「同步工作螢幕截圖」會將工作應用程式的螢幕截圖複製到你的相簿和剪貼簿。\n• 「傳送到工作 / 個人資料夾」會出現在每個分享選單中。\n• 文件穿梭會在每個資料夾的「檔案」應用程式中顯示另一個資料夾的檔案。\n• 「檔案」（Plus 分頁）新增了資料夾同步、移動資料夾，以及分享選單中的工作應用程式。</string>
+    <string name="help_screenshots_desc">同步、分享、檔案穿梭</string>
+    <string name="help_screenshots_text">• 「同步工作螢幕截圖」會將工作應用程式的螢幕截圖複製到你的相簿和剪貼簿。\n• 「傳送到工作 / 個人資料夾」會出現在每個分享選單中。\n• 檔案穿梭會在每個資料夾的「檔案」應用程式中顯示另一個資料夾的檔案。\n• 「檔案」（Plus 分頁）新增了資料夾同步、移動資料夾，以及分享選單中的工作應用程式。</string>
     <string name="help_switching">從原版 Shelter 轉移</string>
     <string name="help_switching_desc">如何轉移，同時盡量減少損失</string>
     <string name="help_switching_text">原版 Shelter 和 Shelter Plus 使用不同的金鑰簽署，因此 Android 無法將其中一個更新成另一個，而且工作資料夾屬於建立它的應用程式。\n\n1. 在原版 Shelter 中匯出工作應用程式清單（如果有這項功能），或自行記下；將需要的檔案從工作資料夾中複製出來。\n2. 移除工作資料夾（「設定」&gt;「帳戶」&gt;「工作資料夾」&gt;「移除」）。\n3. 解除安裝原版 Shelter，然後安裝 Shelter Plus。\n4. 設定好 Shelter Plus 後，前往「Plus」分頁 &gt;「應用程式與安裝」&gt;「依清單重建工作資料夾」，即可一次克隆清單上的所有應用程式。\n\n舊工作應用程式內的資料（聊天記錄、登入狀態）在沒有 root 的情況下，任何應用程式都無法搬移；請重新登入，或使用各應用程式自己的備份功能。</string>
@@ -869,7 +869,7 @@
     <string name="files_open_downloads">開啟工作資料夾的檔案</string>
     <string name="files_open_downloads_desc">工作資料夾的「檔案」應用程式，位於 Download</string>
     <string name="files_more">更多</string>
-    <string name="files_more_desc">每個分享選單中的「傳送到工作 / 個人資料夾」、文件穿梭、將備份資料夾複製到工作資料夾，以及將所有工作檔案複製出來，都位於「工作資料夾設定」&gt;「跨資料夾共用」和「鎖定與安全性」中。</string>
+    <string name="files_more_desc">每個分享選單中的「傳送到工作 / 個人資料夾」、檔案穿梭、將備份資料夾複製到工作資料夾，以及將所有工作檔案複製出來，都位於「工作資料夾設定」&gt;「跨資料夾共用」和「鎖定與安全性」中。</string>
 
     <!-- Settings search -->
     <string name="search_settings_title">搜尋設定</string>
@@ -884,4 +884,14 @@
     <string name="look_simple_desc">「Plus」分頁只會顯示日常功能。其他功能都會留在原處，關閉此選項後就會重新出現。</string>
     <string name="hub_show_all">顯示所有功能</string>
     <string name="hub_show_all_desc">簡易檢視已開啟。輕觸即可查看所有內容。</string>
+    <string name="api_events">通知自動化應用程式發生了什麼事</string>
+    <string name="api_events_desc">模式變更、專注時段、應用程式被凍結或解凍、達到使用限制、新應用程式、更新。以廣播形式傳送，任何應用程式都能接收。來自工作資料夾的事件需要開啟「同步工作螢幕截圖」。</string>
+    <string name="api_dangerous">允許可能刪除或洩漏資料的指令</string>
+    <string name="api_dangerous_desc">刪除工作資料夾、清除應用程式資料、憑證、通知記錄、過濾記錄等。關閉時，其他應用程式執行這些指令會收到「不允許」。</string>
+    <string name="api_dangerous_confirm">這樣一來，你允許控制 Shelter 的任何應用程式都能刪除工作資料夾、清除工作應用程式的資料、安裝憑證，或讀取你的工作通知記錄。只有在你信任這支手機上的每個自動化應用程式時，才開啟此選項。</string>
+    <string name="api_dangerous_yes">允許</string>
+    <string name="api_dangerous_off">此指令可能刪除或洩漏資料。請先在 Shelter（自動化）中開啟「允許可能刪除或洩漏資料的指令」。</string>
+    <string name="api_lock_refused">未通過 Shelter 的鎖定</string>
+    <string name="api_docs">自動化應用程式的所有指令</string>
+    <string name="api_docs_desc">完整清單，附 MacroDroid、Tasker 和 adb 範例（開啟 GitHub）</string>
 </resources>

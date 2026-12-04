@@ -416,7 +416,7 @@
     <string name="dual_compat">Apa yang berfungsi</string>
     <string name="dual_compat_list">Batasan salinan kerja yang diketahui</string>
     <string name="dual_compat_list_desc">Bank, pembayaran, jam tangan, mobil</string>
-    <string name="dual_compat_text">• Aplikasi yang memverifikasi lewat SMS (banyak aplikasi bank, UPI, dan pembayaran): salinan kerja tidak bisa membaca SMS. Ketik kodenya, gunakan \"Salin kode verifikasi\", atau simpan aplikasinya di profil pribadi.\n• Ketuk untuk membayar: Android hanya mengizinkan satu profil membayar dalam satu waktu; Setelan punya \"Rintisan Layanan Pembayaran\" untuk dompet di profil kerja.\n• Aplikasi jam tangan pintar di profil pribadi tidak melihat notifikasi kerja: gunakan \"Di jam tangan Anda\" di Notifikasi.\n• Android Auto dan layar mobil serupa hanya menampilkan aplikasi pribadi.\n• Beberapa aplikasi menolak berjalan di profil kerja mana pun dan memberitahukannya. Shelter tidak bisa mengubah hal itu.\n• Akun: setiap salinan masuk sendiri-sendiri. Keluar dari satu salinan tidak memengaruhi yang lain.</string>
+    <string name="dual_compat_text">• Aplikasi yang memverifikasi lewat SMS (banyak aplikasi bank, UPI, dan pembayaran): salinan kerja tidak bisa membaca SMS. Ketik kodenya, gunakan \"Salin kode verifikasi\", atau simpan aplikasinya di profil pribadi.\n• Ketuk untuk membayar: Android hanya mengizinkan satu profil membayar dalam satu waktu; Pengaturan punya \"Rintisan Layanan Pembayaran\" untuk dompet di profil kerja.\n• Aplikasi jam tangan pintar di profil pribadi tidak melihat notifikasi kerja: gunakan \"Di jam tangan Anda\" di Notifikasi.\n• Android Auto dan layar mobil serupa hanya menampilkan aplikasi pribadi.\n• Beberapa aplikasi menolak berjalan di profil kerja mana pun dan memberitahukannya. Shelter tidak bisa mengubah hal itu.\n• Akun: setiap salinan masuk sendiri-sendiri. Keluar dari satu salinan tidak memengaruhi yang lain.</string>
 
     <!-- Notifications -->
     <string name="notif_intro">Notifikasi aplikasi kerja: di jam tangan pintar Anda, dibisukan per aplikasi, dan disimpan dalam riwayat yang bisa dicari di ponsel Anda.</string>
@@ -427,8 +427,8 @@
     <string name="notif_watch">Di jam tangan Anda</string>
     <string name="notif_relay">Tampilkan notifikasi kerja di profil pribadi</string>
     <string name="notif_relay_desc">Aplikasi jam tangan, aplikasi mobil, dan pembaca lain di profil pribadi juga akan melihatnya. Mengetuk salah satunya akan membuka aplikasi kerja.</string>
-    <string name="notif_relay_needs_sync">Fitur ini memakai koneksi antara kedua profil yang dijaga tetap terbuka oleh \"Sinkronkan Screenshot Kerja\". Aktifkan juga fitur itu (Setelan), atau tidak ada yang diteruskan.</string>
-    <string name="notif_relay_no_link">Saat ini tidak ada koneksi ke profil pribadi. Aktifkan \"Sinkronkan Screenshot Kerja\" di Setelan.</string>
+    <string name="notif_relay_needs_sync">Fitur ini memakai koneksi antara kedua profil yang dijaga tetap terbuka oleh \"Sinkronkan Screenshot Kerja\". Aktifkan juga fitur itu (Pengaturan), atau tidak ada yang diteruskan.</string>
+    <string name="notif_relay_no_link">Saat ini tidak ada koneksi ke profil pribadi. Aktifkan \"Sinkronkan Screenshot Kerja\" di Pengaturan.</string>
     <string name="relay_channel">Notifikasi kerja (salinan)</string>
     <string name="relay_channel_desc">Salinan notifikasi kerja, untuk jam tangan dan pembaca lain di profil pribadi</string>
     <string name="relay_subtext">Kerja</string>
@@ -561,8 +561,8 @@
     <string name="apps_from_link_desc">Tempel alamat APK atau halaman unduhan; alamat itu dibuka di browser profil kerja, jadi unduhannya tersimpan di sana</string>
     <string name="apps_updates_downloads">Pembaruan di Download</string>
     <string name="apps_updates_downloads_desc">File APK yang lebih baru di folder Download Anda untuk aplikasi yang hanya ada di profil kerja</string>
-    <string name="apps_updates_needs_shizuku">Ini memasang melalui Shizuku. Mulai Shizuku dan aktifkan \"Kloning Aplikasi dengan Shizuku\" di Setelan.</string>
-    <string name="apps_updates_needs_files">Shelter perlu akses ke semua file di profil pribadi Anda untuk melihat isi Download. Aktifkan File Shuttle (Setelan), yang akan meminta akses itu, atau pasang pembaruan dengan \"Pasang APK ke Shelter\".</string>
+    <string name="apps_updates_needs_shizuku">Ini memasang melalui Shizuku. Mulai Shizuku dan aktifkan \"Kloning Aplikasi dengan Shizuku\" di Pengaturan.</string>
+    <string name="apps_updates_needs_files">Shelter perlu akses ke semua file di profil pribadi Anda untuk melihat isi Download. Aktifkan Penyimpanan Shuttle (Pengaturan), yang akan meminta akses itu, atau pasang pembaruan dengan \"Pasang APK ke Shelter\".</string>
     <string name="apps_updates_none">Tidak ada file APK yang lebih baru untuk aplikasi khusus kerja di Download.</string>
     <string name="apps_updates_found">Pasang pembaruan</string>
 
@@ -634,7 +634,7 @@
     <string name="health_listener">Akses notifikasi di profil kerja</string>
     <string name="health_listener_desc">Diperlukan untuk penerusan ke jam tangan dan aplikasi yang dibisukan, yang Anda pakai.</string>
     <string name="health_link">Koneksi antarprofil</string>
-    <string name="health_link_desc">Penerusan ke jam tangan memerlukan \"Sinkronkan Screenshot Kerja\" aktif (Setelan).</string>
+    <string name="health_link_desc">Penerusan ke jam tangan memerlukan \"Sinkronkan Screenshot Kerja\" aktif (Pengaturan).</string>
     <string name="health_notifications">Shelter boleh menampilkan notifikasi</string>
     <string name="health_notifications_desc">Kode, penerusan ke jam tangan, pembaruan, dan laporan ditampilkan sebagai notifikasi.</string>
     <string name="health_codes">Penerus kode punya akses notifikasi</string>
@@ -664,7 +664,7 @@
     <string name="help_freezing_text">Aplikasi yang dibekukan dimatikan sepenuhnya: tidak bisa berjalan, tidak bisa menampilkan notifikasi, dan hilang dari layar utama sampai Anda mencairkannya. Datanya tetap ada.\n\nAplikasi yang dijeda tetap punya ikon, tetapi tidak bisa dibuka dan tetap diam.\n\nMembekukan adalah cara terkuat di Android untuk menghentikan aplikasi melacak Anda atau menguras baterai di latar belakang.</string>
     <string name="help_cloning">Mengkloning aplikasi</string>
     <string name="help_cloning_desc">Memasukkan aplikasi ke profil kerja</string>
-    <string name="help_cloning_text">Mengkloning menaruh salinan kedua yang mandiri dari sebuah aplikasi di profil kerja. Kedua salinan adalah aplikasi yang sama dan disimpan sekali, tetapi masing-masing punya data sendiri dan bisa masuk dengan akun berbeda.\n\nDi ponsel yang penginstalnya menolak (beberapa ponsel Honor dan Huawei), aktifkan \"Kloning Aplikasi dengan Shizuku\" di Setelan.</string>
+    <string name="help_cloning_text">Mengkloning menaruh salinan kedua yang mandiri dari sebuah aplikasi di profil kerja. Kedua salinan adalah aplikasi yang sama dan disimpan sekali, tetapi masing-masing punya data sendiri dan bisa masuk dengan akun berbeda.\n\nDi ponsel yang penginstalnya menolak (beberapa ponsel Honor dan Huawei), aktifkan \"Kloning Aplikasi dengan Shizuku\" di Pengaturan.</string>
     <string name="help_guides">Panduan</string>
     <string name="help_keyboard">Keyboard di profil kerja</string>
     <string name="help_keyboard_desc">Aplikasi kerja memakai daftar keyboard sendiri</string>
@@ -673,8 +673,8 @@
     <string name="help_shizuku_desc">Apa itu dan mengapa beberapa fitur memerlukannya</string>
     <string name="help_shizuku_text">Shizuku adalah aplikasi gratis yang memungkinkan aplikasi lain menjalankan beberapa perintah sistem dengan izin Anda, tanpa root. Shelter memakainya untuk mengkloning aplikasi tanpa penginstal sistem, memasang file APK ke profil kerja, memberi dirinya sendiri akses di dalam profil kerja, dan mematikan aplikasi pribadi.\n\nTanpa root, Shizuku dimulai melalui Proses debug nirkabel, yang memerlukan Wi-Fi, dan harus dimulai lagi setiap kali ponsel dimulai ulang.</string>
     <string name="help_screenshots">Screenshot dan file antarprofil</string>
-    <string name="help_screenshots_desc">Sinkronisasi, berbagi, File Shuttle</string>
-    <string name="help_screenshots_text">• Sinkronkan Screenshot Kerja menyalin screenshot aplikasi kerja ke galeri dan papan klip Anda.\n• \"Kirim ke profil kerja / pribadi\" muncul di setiap menu berbagi.\n• File Shuttle menampilkan file setiap profil di aplikasi File milik profil lainnya.\n• File (tab Plus) menambahkan sinkronisasi folder, pemindahan folder, dan aplikasi kerja di menu berbagi.</string>
+    <string name="help_screenshots_desc">Sinkronisasi, berbagi, Penyimpanan Shuttle</string>
+    <string name="help_screenshots_text">• Sinkronkan Screenshot Kerja menyalin screenshot aplikasi kerja ke galeri dan papan klip Anda.\n• \"Kirim ke profil kerja / pribadi\" muncul di setiap menu berbagi.\n• Penyimpanan Shuttle menampilkan file setiap profil di aplikasi File milik profil lainnya.\n• File (tab Plus) menambahkan sinkronisasi folder, pemindahan folder, dan aplikasi kerja di menu berbagi.</string>
     <string name="help_switching">Pindah dari Shelter asli</string>
     <string name="help_switching_desc">Cara beralih tanpa kehilangan lebih dari yang perlu</string>
     <string name="help_switching_text">Shelter asli dan Shelter Plus ditandatangani dengan kunci berbeda, jadi Android tidak bisa memperbarui yang satu menjadi yang lain, dan profil kerja adalah milik aplikasi yang membuatnya.\n\n1. Di Shelter asli, ekspor daftar aplikasi kerja Anda jika fitur itu tersedia, atau catat daftarnya; salin file yang Anda butuhkan keluar dari profil kerja.\n2. Hapus profil kerja (Setelan, Akun, Profil kerja, Hapus).\n3. Copot Shelter asli dan pasang Shelter Plus.\n4. Siapkan Shelter Plus, lalu di tab Plus, Aplikasi dan pemasangan, \"Bangun ulang profil kerja dari daftar\" akan mengkloning semua yang ada di daftar Anda sekaligus.\n\nData di dalam aplikasi kerja lama (chat, login) tidak bisa dipindahkan oleh aplikasi mana pun tanpa root; masuk lagi atau gunakan fitur cadangan bawaan setiap aplikasi.</string>
@@ -869,7 +869,7 @@
     <string name="files_open_downloads">Buka file profil kerja</string>
     <string name="files_open_downloads_desc">Aplikasi File di profil kerja, di folder Download</string>
     <string name="files_more">Lainnya</string>
-    <string name="files_more_desc">\"Kirim ke profil kerja / pribadi\" di setiap menu berbagi, File Shuttle, menyalin folder cadangan ke profil kerja, dan menyalin semua file kerja keluar ada di Setelan profil kerja, Berbagi antarprofil, serta Kunci dan keamanan.</string>
+    <string name="files_more_desc">\"Kirim ke profil kerja / pribadi\" di setiap menu berbagi, Penyimpanan Shuttle, menyalin folder cadangan ke profil kerja, dan menyalin semua file kerja keluar ada di Setelan profil kerja, Berbagi antarprofil, serta Kunci dan keamanan.</string>
     <!-- Settings search (86) -->
     <string name="search_settings_title">Cari setelan</string>
     <string name="search_settings_hint">Cari semua setelan dan fitur</string>
@@ -883,4 +883,14 @@
     <string name="look_simple_desc">Tab Plus hanya menampilkan fitur sehari-hari. Semua yang lain tetap di tempatnya dan muncul lagi saat Anda menonaktifkan ini.</string>
     <string name="hub_show_all">Tampilkan semua fitur</string>
     <string name="hub_show_all_desc">Tampilan sederhana aktif. Ketuk untuk melihat semuanya.</string>
+    <string name="api_events">Beri tahu aplikasi otomatisasi apa yang terjadi</string>
+    <string name="api_events_desc">Perubahan mode, sesi fokus, aplikasi dibekukan atau dicairkan, batas tercapai, aplikasi baru, pembaruan. Dikirim sebagai siaran yang bisa diterima aplikasi apa pun. Peristiwa dari profil kerja memerlukan \"Sinkronkan Screenshot Kerja\".</string>
+    <string name="api_dangerous">Izinkan perintah yang bisa menghapus atau mengekspos data</string>
+    <string name="api_dangerous_desc">Menghapus profil, menghapus data aplikasi, sertifikat, riwayat notifikasi, log filter, dan sejenisnya. Nonaktif: aplikasi lain mendapat \"tidak diizinkan\" untuk perintah ini.</string>
+    <string name="api_dangerous_confirm">Aplikasi apa pun yang Anda izinkan mengontrol Shelter nantinya bisa menghapus profil kerja, menghapus data aplikasi kerja, memasang sertifikat, atau membaca riwayat notifikasi kerja Anda. Aktifkan ini hanya jika Anda memercayai setiap aplikasi otomatisasi di ponsel ini.</string>
+    <string name="api_dangerous_yes">Izinkan</string>
+    <string name="api_dangerous_off">Perintah ini bisa menghapus atau mengekspos data. Aktifkan dulu \"Izinkan perintah yang bisa menghapus atau mengekspos data\" di Shelter (Otomatisasi).</string>
+    <string name="api_lock_refused">Kunci Shelter tidak dibuka</string>
+    <string name="api_docs">Semua perintah untuk aplikasi otomatisasi</string>
+    <string name="api_docs_desc">Daftar lengkap dengan contoh untuk MacroDroid, Tasker, dan adb (membuka GitHub)</string>
 </resources>

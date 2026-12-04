@@ -889,4 +889,14 @@
     <string name="look_simple_desc">Plus sekmesi yalnızca günlük özellikleri gösterir. Diğer her şey yerinde kalır ve bunu kapattığınızda geri gelir.</string>
     <string name="hub_show_all">Tüm özellikleri göster</string>
     <string name="hub_show_all_desc">Basit görünüm açık. Her şeyi görmek için dokunun.</string>
+    <string name="api_events">Otomasyon uygulamalarına olanları bildir</string>
+    <string name="api_events_desc">Mod değişiklikleri, odak oturumları, dondurulan veya aktifleştirilen uygulamalar, dolan sınırlar, yeni uygulamalar, güncellemeler. Her uygulamanın alabileceği bir yayın olarak gönderilir. İş profilinden gelen olaylar için \"İş Ekran Görüntülerini Eşitle\" gerekir.</string>
+    <string name="api_dangerous">Veri silebilen veya açığa çıkarabilen komutlara izin ver</string>
+    <string name="api_dangerous_desc">Profili silme, uygulama verilerini temizleme, sertifikalar, bildirim geçmişi, filtre günlüğü ve benzerleri. Kapalıyken diğer uygulamalar bunlar için \"izin verilmiyor\" yanıtı alır.</string>
+    <string name="api_dangerous_confirm">Shelter\'ı kontrol etmesine izin verdiğiniz her uygulama bu durumda iş profilini silebilir, iş uygulamalarının verilerini temizleyebilir, sertifika yükleyebilir veya iş bildirimi geçmişinizi okuyabilir. Bunu yalnızca bu telefondaki her otomasyon uygulamasına güveniyorsanız açın.</string>
+    <string name="api_dangerous_yes">İzin ver</string>
+    <string name="api_dangerous_off">Bu komut veri silebilir veya açığa çıkarabilir. Önce Shelter\'da (Otomasyon) \"Veri silebilen veya açığa çıkarabilen komutlara izin ver\" seçeneğini açın.</string>
+    <string name="api_lock_refused">Shelter\'ın kilidi açılmadı</string>
+    <string name="api_docs">Otomasyon uygulamaları için tüm komutlar</string>
+    <string name="api_docs_desc">MacroDroid, Tasker ve adb için örneklerle tam liste (GitHub\'ı açar)</string>
 </resources>

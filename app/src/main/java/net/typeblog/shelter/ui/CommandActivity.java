@@ -29,6 +29,8 @@ public class CommandActivity extends Activity {
     private static final int REQUEST_WORK = 0x5e1;
 
     private String mCommand, mRequestId;
+    // The command as the caller named it (main.group runs setFrozen under the hood)
+    private String mAsked;
     private Bundle mArgs;
     private boolean mDone = false;
 
@@ -45,12 +47,14 @@ public class CommandActivity extends Activity {
         if (savedInstanceState != null) {
             // Recreated (rotation) while waiting: the answer still arrives here
             mCommand = savedInstanceState.getString("command");
+            mAsked = savedInstanceState.getString("asked", mCommand);
             mRequestId = savedInstanceState.getString("request");
             mArgs = savedInstanceState.getBundle("args");
             return;
         }
         Intent in = getIntent();
         mCommand = in.getStringExtra(Api.EXTRA_COMMAND);
+        mAsked = mCommand;
         mRequestId = in.getStringExtra(Api.EXTRA_REQUEST);
         if (Utility.isProfileOwner(this)) {
             // Automation apps talk to the personal side; it passes work commands on
@@ -88,6 +92,11 @@ public class CommandActivity extends Activity {
             default:
                 break;
         }
+        String invalid = Api.validate(mCommand, mArgs);
+        if (invalid != null) {
+            done(PlusCommands.error(invalid));
+            return;
+        }
         if (PlusCommands.MODE_APPLY.equals(mCommand)) mArgs.putBoolean("automation", true);
 
         // Leaving a kids mode needs the owner, every time
@@ -111,6 +120,7 @@ public class CommandActivity extends Activity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString("command", mCommand);
+        outState.putString("asked", mAsked);
         outState.putString("request", mRequestId);
         outState.putBundle("args", mArgs);
     }
@@ -197,6 +207,72 @@ public class CommandActivity extends Activity {
                 done(PlusCommands.ok());
                 return;
             }
+            case "main.launch": {
+                // Unfreeze a work app and open it, like its home-screen shortcut
+                Intent launch = new Intent(DummyActivity.PUBLIC_UNFREEZE_AND_LAUNCH);
+                launch.setComponent(new android.content.ComponentName(this, DummyActivity.class));
+                launch.putExtra("packageName", mArgs.getString("package"));
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                try {
+                    startActivity(launch);
+                    done(PlusCommands.ok());
+                } catch (RuntimeException e) {
+                    done(PlusCommands.error(e.toString()));
+                }
+                return;
+            }
+            case "main.groups": {
+                // The app groups (kept on the personal side) and their members
+                Bundle r = PlusCommands.ok();
+                String[] names = net.typeblog.shelter.util.AppGroups.names();
+                r.putStringArray("names", names);
+                Bundle members = new Bundle();
+                for (String n : names) members.putStringArray(n, net.typeblog.shelter.util.AppGroups.members(n));
+                r.putBundle("members", members);
+                done(r);
+                return;
+            }
+            case "main.group": {
+                // Freeze or unfreeze every app of a group
+                String name = mArgs.getString("name", "");
+                if (!net.typeblog.shelter.util.AppGroups.exists(name)) {
+                    done(PlusCommands.error(getString(R.string.api_no_such_group)));
+                    return;
+                }
+                mCommand = ServiceCommands.SET_FROZEN;
+                mArgs.putStringArray("packages", net.typeblog.shelter.util.AppGroups.members(name));
+                run();
+                return;
+            }
+            case "main.autoFreezeList": {
+                // Read, or (with "packages") replace, the Auto Freeze list
+                if (mArgs.containsKey("packages")) {
+                    String[] list = mArgs.getStringArray("packages");
+                    if (list == null) list = new String[0];
+                    storage.setStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, list);
+                    Bundle a = new Bundle();
+                    a.putStringArray(net.typeblog.shelter.util.FreezeAutomation.PREF_LIST, list);
+                    Utility.runInWorkProfile(this, ServiceCommands.SET_AUTOMATION, a, null);
+                }
+                Bundle r = PlusCommands.ok();
+                r.putStringArray("packages", storage.getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
+                done(r);
+                return;
+            }
+            case "main.setQuietMode": {
+                // Pause (enabled=true) or resume the work profile from the personal side, which
+                // also works while the work profile is paused
+                int workUser = -1;
+                android.os.UserManager um = getSystemService(android.os.UserManager.class);
+                for (android.os.UserHandle h : um.getUserProfiles()) {
+                    if (!h.equals(android.os.Process.myUserHandle())) workUser = h.hashCode();
+                }
+                Bundle a = new Bundle();
+                a.putBoolean("enabled", mArgs.getBoolean("enabled"));
+                a.putInt("userId", workUser);
+                done(ServiceCommands.handle(this, ServiceCommands.SET_QUIET_MODE, a));
+                return;
+            }
             case "main.updateCheck": {
                 new Thread(() -> {
                     Bundle r;
@@ -222,7 +298,7 @@ public class CommandActivity extends Activity {
     private void done(Bundle result) {
         if (mDone) return;
         mDone = true;
-        Api.sendResult(this, mCommand == null ? "" : mCommand, mRequestId, result);
+        Api.sendResult(this, mAsked == null ? "" : mAsked, mRequestId, result);
         finish();
     }
 }

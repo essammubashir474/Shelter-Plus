@@ -121,7 +121,9 @@ public final class Rules {
         }
         schedule(context);
         Watch.sync(context);
-        return PlusCommands.ok();
+        Bundle result = PlusCommands.ok();
+        result.putString("id", r.id);
+        return result;
     }
 
     static Bundle delete(Context context, String id) {

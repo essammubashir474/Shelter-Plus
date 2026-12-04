@@ -193,7 +193,7 @@
     <string name="quarantine_check_apk_desc">কে সাইন করেছে, আর আপনার কাছে থাকা অ্যাপের সঙ্গে মেলে কি না</string>
     <string name="quarantine_sending">প্রোফাইলের মধ্যে পাঠানো</string>
     <string name="quarantine_strip_location">ছবি থেকে লোকেশন সরান</string>
-    <string name="quarantine_strip_location_desc">“Send to work / personal profile” পাঠানোর পথে ছবি থেকে GPS অবস্থান ও ক্যামেরার তথ্য সরিয়ে দেয়</string>
+    <string name="quarantine_strip_location_desc">“অফিস / ব্যক্তিগত প্রোফাইলে পাঠান” পাঠানোর পথে ছবি থেকে GPS অবস্থান ও ক্যামেরার তথ্য সরিয়ে দেয়</string>
 
     <string name="group_camera">ক্যামেরা</string>
     <string name="group_microphone">মাইক্রোফোন</string>
@@ -422,7 +422,7 @@
     <string name="dual_compat">যা কাজ করে</string>
     <string name="dual_compat_list">অফিস কপির জানা সীমাবদ্ধতা</string>
     <string name="dual_compat_list_desc">ব্যাংক, পেমেন্ট, ঘড়ি, গাড়ি</string>
-    <string name="dual_compat_text">• যেসব অ্যাপ SMS দিয়ে যাচাই করে (অনেক ব্যাংক, UPI ও পেমেন্ট অ্যাপ): অফিস কপি SMS পড়তে পারে না। কোড টাইপ করুন, “যাচাইয়ের কোড কপি করুন” ব্যবহার করুন, অথবা অ্যাপটি ব্যক্তিগত প্রোফাইলে রাখুন।\n• ট্যাপ করে পেমেন্ট: Android একবারে শুধু একটি প্রোফাইলকে পেমেন্ট করতে দেয়; অফিস প্রোফাইলের ওয়ালেটের জন্য সেটিংসে একটি “Payment Service Stub” আছে।\n• ব্যক্তিগত প্রোফাইলের স্মার্টওয়াচ অ্যাপ অফিসের বিজ্ঞপ্তি দেখতে পায় না: বিজ্ঞপ্তি-তে “আপনার ঘড়িতে” ব্যবহার করুন।\n• Android Auto ও এমন গাড়ির স্ক্রিন শুধু ব্যক্তিগত অ্যাপ দেখায়।\n• কিছু অ্যাপ কোনো অফিস প্রোফাইলেই চলতে চায় না এবং তা জানিয়ে দেয়। Shelter-এর কিছুই এটা বদলাতে পারে না।\n• অ্যাকাউন্ট: প্রতিটি কপি আলাদাভাবে সাইন ইন করে। একটি থেকে সাইন আউট করলে অন্যটিতে কিছু হয় না।</string>
+    <string name="dual_compat_text">• যেসব অ্যাপ SMS দিয়ে যাচাই করে (অনেক ব্যাংক, UPI ও পেমেন্ট অ্যাপ): অফিস কপি SMS পড়তে পারে না। কোড টাইপ করুন, “যাচাইয়ের কোড কপি করুন” ব্যবহার করুন, অথবা অ্যাপটি ব্যক্তিগত প্রোফাইলে রাখুন।\n• ট্যাপ করে পেমেন্ট: Android একবারে শুধু একটি প্রোফাইলকে পেমেন্ট করতে দেয়; অফিস প্রোফাইলের ওয়ালেটের জন্য সেটিংসে একটি “পেমেন্ট পরিষেবার স্টাব” আছে।\n• ব্যক্তিগত প্রোফাইলের স্মার্টওয়াচ অ্যাপ অফিসের বিজ্ঞপ্তি দেখতে পায় না: বিজ্ঞপ্তি-তে “আপনার ঘড়িতে” ব্যবহার করুন।\n• Android Auto ও এমন গাড়ির স্ক্রিন শুধু ব্যক্তিগত অ্যাপ দেখায়।\n• কিছু অ্যাপ কোনো অফিস প্রোফাইলেই চলতে চায় না এবং তা জানিয়ে দেয়। Shelter-এর কিছুই এটা বদলাতে পারে না।\n• অ্যাকাউন্ট: প্রতিটি কপি আলাদাভাবে সাইন ইন করে। একটি থেকে সাইন আউট করলে অন্যটিতে কিছু হয় না।</string>
 
     <!-- Notifications -->
     <string name="notif_intro">অফিস অ্যাপের বিজ্ঞপ্তি: আপনার স্মার্টওয়াচে, অ্যাপ ধরে ধরে চুপ করানো, এবং আপনার ফোনে খোঁজা যায় এমন ইতিহাসে রাখা।</string>
@@ -433,8 +433,8 @@
     <string name="notif_watch">আপনার ঘড়িতে</string>
     <string name="notif_relay">ব্যক্তিগত প্রোফাইলে অফিসের বিজ্ঞপ্তি দেখান</string>
     <string name="notif_relay_desc">তখন ঘড়ির অ্যাপ, গাড়ির অ্যাপ ও ব্যক্তিগত প্রোফাইলের অন্য রিডাররাও সেগুলো দেখতে পায়। কোনোটিতে ট্যাপ করলে অফিস অ্যাপটি খোলে।</string>
-    <string name="notif_relay_needs_sync">এটি দুই প্রোফাইলের সেই সংযোগ ব্যবহার করে, যা “Sync Work Screenshots” খোলা রাখে। সেটিও চালু করুন (সেটিংস), নইলে কিছুই পাঠানো হবে না।</string>
-    <string name="notif_relay_no_link">এই মুহূর্তে ব্যক্তিগত প্রোফাইলের সঙ্গে কোনো সংযোগ নেই। সেটিংসে “Sync Work Screenshots” চালু করুন।</string>
+    <string name="notif_relay_needs_sync">এটি দুই প্রোফাইলের সেই সংযোগ ব্যবহার করে, যা “অফিসের স্ক্রিনশট সিঙ্ক করুন” খোলা রাখে। সেটিও চালু করুন (সেটিংস), নইলে কিছুই পাঠানো হবে না।</string>
+    <string name="notif_relay_no_link">এই মুহূর্তে ব্যক্তিগত প্রোফাইলের সঙ্গে কোনো সংযোগ নেই। সেটিংসে “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু করুন।</string>
     <string name="relay_channel">অফিসের বিজ্ঞপ্তি (কপি)</string>
     <string name="relay_channel_desc">অফিসের বিজ্ঞপ্তির কপি, ঘড়ি ও ব্যক্তিগত প্রোফাইলের অন্য রিডারদের জন্য</string>
     <string name="relay_subtext">অফিস</string>
@@ -473,7 +473,7 @@
     <string name="battery_open_app_info">Shelter-এর অ্যাপের তথ্য</string>
     <string name="battery_open_app_info_desc">Shelter-এর ব্যাটারি ও ব্যাকগ্রাউন্ড সেটিংস</string>
     <string name="battery_open_work_apps">অফিস অ্যাপ</string>
-    <string name="battery_open_work_apps_desc">Shelter ট্যাবে একটি অফিস অ্যাপের ম্যানেজ পেজ খুলুন, তারপর “System app info of the work copy”</string>
+    <string name="battery_open_work_apps_desc">Shelter ট্যাবে একটি অফিস অ্যাপের ম্যানেজ পেজ খুলুন, তারপর “অফিস কপির সিস্টেম অ্যাপ তথ্য”</string>
 
 
     <!-- Lists -->
@@ -568,8 +568,8 @@
     <string name="apps_from_link_desc">একটি APK বা ডাউনলোড পেজের ঠিকানা পেস্ট করুন; এটি অফিস প্রোফাইলের ব্রাউজারে খোলে, তাই ডাউনলোড সেখানেই হয়</string>
     <string name="apps_updates_downloads">Download-এ থাকা আপডেট</string>
     <string name="apps_updates_downloads_desc">যেসব অ্যাপ শুধু অফিস প্রোফাইলে আছে, সেগুলোর নতুন APK ফাইল আপনার Download ফোল্ডারে</string>
-    <string name="apps_updates_needs_shizuku">এটি Shizuku দিয়ে ইনস্টল করে। Shizuku চালু করুন এবং সেটিংসে “Clone Apps Using Shizuku” চালু করুন।</string>
-    <string name="apps_updates_needs_files">Download-এ দেখতে Shelter-এর আপনার ব্যক্তিগত প্রোফাইলের সব ফাইলের অ্যাক্সেস দরকার। ফাইল শাটল (সেটিংস) চালু করুন, যা এই অ্যাক্সেস চেয়ে নেয়, অথবা “Install APK into Shelter” দিয়ে আপডেটটি ইনস্টল করুন।</string>
+    <string name="apps_updates_needs_shizuku">এটি Shizuku দিয়ে ইনস্টল করে। Shizuku চালু করুন এবং সেটিংসে “Shizuku দিয়ে অ্যাপ ক্লোন করুন” চালু করুন।</string>
+    <string name="apps_updates_needs_files">Download-এ দেখতে Shelter-এর আপনার ব্যক্তিগত প্রোফাইলের সব ফাইলের অ্যাক্সেস দরকার। ফাইল শাটল (সেটিংস) চালু করুন, যা এই অ্যাক্সেস চেয়ে নেয়, অথবা “Shelter-এ APK ইনস্টল করুন” দিয়ে আপডেটটি ইনস্টল করুন।</string>
     <string name="apps_updates_none">Download-এ শুধু-অফিস অ্যাপের কোনো নতুন APK ফাইল নেই।</string>
     <string name="apps_updates_found">একটি আপডেট ইনস্টল করুন</string>
 
@@ -637,13 +637,13 @@
     <string name="health_restart_desc">আপডেটের পর কিছু লক সেটিংসের জন্য ফোনটি একবার রিস্টার্ট করতে হয়।</string>
     <string name="health_shizuku">Shizuku</string>
     <string name="health_shizuku_ok">চলছে।</string>
-    <string name="health_shizuku_off">“Clone Apps Using Shizuku” চালু আছে, কিন্তু Shizuku চলছে না। Shizuku অ্যাপে এটি চালু করুন (রিস্টার্টের পর চালু করতে Wi-Fi লাগে)।</string>
+    <string name="health_shizuku_off">“Shizuku দিয়ে অ্যাপ ক্লোন করুন” চালু আছে, কিন্তু Shizuku চলছে না। Shizuku অ্যাপে এটি চালু করুন (রিস্টার্টের পর চালু করতে Wi-Fi লাগে)।</string>
     <string name="health_usage">অফিস প্রোফাইলে ব্যবহারের অ্যাক্সেস</string>
     <string name="health_usage_desc">বেরোনোর পর ফ্রিজ, সীমা, কোয়ারেন্টাইন ও পরিসংখ্যানের জন্য দরকার।</string>
     <string name="health_listener">অফিস প্রোফাইলে বিজ্ঞপ্তির অ্যাক্সেস</string>
     <string name="health_listener_desc">ঘড়িতে বিজ্ঞপ্তি পাঠানো ও মিউট করা অ্যাপের জন্য দরকার, যা আপনি ব্যবহার করেন।</string>
     <string name="health_link">দুই প্রোফাইলের সংযোগ</string>
-    <string name="health_link_desc">ঘড়িতে বিজ্ঞপ্তি পাঠাতে “Sync Work Screenshots” চালু থাকা দরকার (সেটিংস)।</string>
+    <string name="health_link_desc">ঘড়িতে বিজ্ঞপ্তি পাঠাতে “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু থাকা দরকার (সেটিংস)।</string>
     <string name="health_notifications">Shelter বিজ্ঞপ্তি দেখাতে পারে</string>
     <string name="health_notifications_desc">কোড, ঘড়িতে পাঠানো বিজ্ঞপ্তি, আপডেট ও রিপোর্ট বিজ্ঞপ্তি হিসেবে দেখানো হয়।</string>
     <string name="health_codes">“অফিস অ্যাপের জন্য কোড”-এর বিজ্ঞপ্তির অ্যাক্সেস আছে</string>
@@ -674,7 +674,7 @@
     <string name="help_freezing_text">ফ্রিজ করা অ্যাপ পুরোপুরি বন্ধ থাকে: এটি চলতে পারে না, বিজ্ঞপ্তি দেখাতে পারে না এবং আনফ্রিজ না করা পর্যন্ত হোম স্ক্রিন থেকে উধাও থাকে। এর ডেটা থেকে যায়।\n\nপজ করা অ্যাপের আইকন থাকে, কিন্তু খোলা যায় না এবং চুপ থাকে।\n\nকোনো অ্যাপকে ব্যাকগ্রাউন্ডে আপনাকে ট্র্যাক করা বা ব্যাটারি খরচ করা থেকে আটকানোর জন্য Android-এ সবচেয়ে শক্ত উপায় হলো ফ্রিজ করা।</string>
     <string name="help_cloning">অ্যাপ ক্লোন করা</string>
     <string name="help_cloning_desc">অফিস প্রোফাইলে একটি অ্যাপ রাখা</string>
-    <string name="help_cloning_text">ক্লোন করলে অফিস প্রোফাইলে অ্যাপের একটি দ্বিতীয়, স্বাধীন কপি তৈরি হয়। দুটি কপি একই অ্যাপ, একবারই সংরক্ষিত, কিন্তু প্রতিটির নিজস্ব ডেটা থাকে এবং আলাদা অ্যাকাউন্ট দিয়ে সাইন ইন করা যায়।\n\nযেসব ফোনের ইনস্টলার রাজি হয় না (কিছু Honor ও Huawei ফোন), সেখানে সেটিংসে “Clone Apps Using Shizuku” চালু করুন।</string>
+    <string name="help_cloning_text">ক্লোন করলে অফিস প্রোফাইলে অ্যাপের একটি দ্বিতীয়, স্বাধীন কপি তৈরি হয়। দুটি কপি একই অ্যাপ, একবারই সংরক্ষিত, কিন্তু প্রতিটির নিজস্ব ডেটা থাকে এবং আলাদা অ্যাকাউন্ট দিয়ে সাইন ইন করা যায়।\n\nযেসব ফোনের ইনস্টলার রাজি হয় না (কিছু Honor ও Huawei ফোন), সেখানে সেটিংসে “Shizuku দিয়ে অ্যাপ ক্লোন করুন” চালু করুন।</string>
     <string name="help_guides">গাইড</string>
     <string name="help_keyboard">অফিস প্রোফাইলে কীবোর্ড</string>
     <string name="help_keyboard_desc">অফিস অ্যাপ নিজেদের কীবোর্ডের তালিকা ব্যবহার করে</string>
@@ -684,7 +684,7 @@
     <string name="help_shizuku_text">Shizuku একটি ফ্রি অ্যাপ, যা আপনার অনুমতি নিয়ে অন্য অ্যাপকে root ছাড়াই কিছু সিস্টেম কমান্ড চালাতে দেয়। Shelter এটি ব্যবহার করে সিস্টেম ইনস্টলার ছাড়া অ্যাপ ক্লোন করতে, অফিস প্রোফাইলে APK ফাইল ইনস্টল করতে, অফিস প্রোফাইলের ভেতরে নিজেকে প্রয়োজনীয় অ্যাক্সেস দিতে এবং ব্যক্তিগত অ্যাপ বন্ধ করতে।\n\nroot ছাড়া Shizuku চালু হয় ওয়্যারলেস ডিবাগিং দিয়ে, যার জন্য Wi-Fi লাগে, এবং প্রতিবার রিস্টার্টের পর আবার চালু করতে হয়।</string>
     <string name="help_screenshots">প্রোফাইলের মধ্যে স্ক্রিনশট ও ফাইল</string>
     <string name="help_screenshots_desc">সিঙ্ক, শেয়ার, ফাইল শাটল</string>
-    <string name="help_screenshots_text">• “Sync Work Screenshots” অফিস অ্যাপের স্ক্রিনশট আপনার গ্যালারি ও ক্লিপবোর্ডে কপি করে।\n• প্রতিটি শেয়ার মেনুতে “Send to work / personal profile” দেখা যায়।\n• ফাইল শাটল প্রতিটি প্রোফাইলের ফাইল অন্য প্রোফাইলের ফাইল অ্যাপে দেখায়।\n• ফাইল (Plus ট্যাব) যোগ করে ফোল্ডার সিঙ্ক, ফোল্ডার সরানো এবং শেয়ার মেনুতে অফিস অ্যাপ।</string>
+    <string name="help_screenshots_text">• “অফিসের স্ক্রিনশট সিঙ্ক করুন” অফিস অ্যাপের স্ক্রিনশট আপনার গ্যালারি ও ক্লিপবোর্ডে কপি করে।\n• প্রতিটি শেয়ার মেনুতে “অফিস / ব্যক্তিগত প্রোফাইলে পাঠান” দেখা যায়।\n• ফাইল শাটল প্রতিটি প্রোফাইলের ফাইল অন্য প্রোফাইলের ফাইল অ্যাপে দেখায়।\n• ফাইল (Plus ট্যাব) যোগ করে ফোল্ডার সিঙ্ক, ফোল্ডার সরানো এবং শেয়ার মেনুতে অফিস অ্যাপ।</string>
     <string name="help_switching">আসল Shelter থেকে আসছেন?</string>
     <string name="help_switching_desc">যতটা না হারালেই নয়, তার বেশি না হারিয়ে কীভাবে বদলাবেন</string>
     <string name="help_switching_text">আসল Shelter ও Shelter Plus আলাদা সাইনিং কী দিয়ে সাইন করা, তাই Android একটিকে আপডেট করে অন্যটি বানাতে পারে না, আর একটি অফিস প্রোফাইল সেই অ্যাপেরই, যেটি এটি তৈরি করেছে।\n\n১. আসল Shelter-এ সুযোগ থাকলে আপনার অফিস অ্যাপের তালিকা এক্সপোর্ট করুন, বা লিখে রাখুন; যেসব ফাইল লাগবে সেগুলো অফিস প্রোফাইল থেকে বাইরে কপি করুন।\n২. অফিস প্রোফাইল সরান (সেটিংস, অ্যাকাউন্ট, অফিস প্রোফাইল, সরান)।\n৩. আসল Shelter আনইনস্টল করে Shelter Plus ইনস্টল করুন।\n৪. Shelter Plus সেট আপ করুন, তারপর Plus ট্যাব, অ্যাপ ও ইনস্টল, “একটি তালিকা থেকে অফিস প্রোফাইল আবার তৈরি করুন” আপনার তালিকার সবকিছু একবারে ক্লোন করে।\n\nপুরোনো অফিস অ্যাপের ভেতরের ডেটা (চ্যাট, লগইন) root ছাড়া কোনো অ্যাপই সরাতে পারে না; আবার সাইন ইন করুন বা প্রতিটি অ্যাপের নিজস্ব ব্যাকআপ ব্যবহার করুন।</string>
@@ -712,7 +712,7 @@
     <string name="help_recipes">MacroDroid ও Tasker-এর রেসিপি</string>
     <string name="help_recipes_more">আরও রেসিপি</string>
     <string name="help_recipes_more_desc">Shelter-এর প্লাগইন ও শর্ত ব্যবহার করে কিছু আইডিয়া</string>
-    <string name="help_recipes_text">• অফিসে পৌঁছানো (Wi-Fi নেটওয়ার্ক): Shelter প্লাগইন, “Unfreeze a group”: কাজ। বেরোনো: “Freeze a group”।\n• গাড়ির Bluetooth যুক্ত হলে: অফিস প্রোফাইলে আপনার নেভিগেশন অ্যাপ আনফ্রিজ করুন।\n• ঘুমের সময় (সময় ২৩:০০): “Freeze the Auto Freeze list and lock”।\n• যতক্ষণ Shelter-এর শর্ত “একটি ফোকাস সেশন চলছে” সত্য: ডু নট ডিস্টার্ব চালু করুন।\n• যতক্ষণ Shelter-এর শর্ত “কাজ মোড চালু আছে”: রিংটোন ভাইব্রেটে দিন।\n• রাতে ফোন চার্জ হচ্ছে: সব অফিস অ্যাপ ফ্রিজ করুন; সকালে চার্জার খুললে: সব আনফ্রিজ করুন।\n\nShelter এগুলোর বেশিরভাগ নিজেও করতে পারে: অটোমেশন, নিয়ম।</string>
+    <string name="help_recipes_text">• অফিসে পৌঁছানো (Wi-Fi নেটওয়ার্ক): Shelter প্লাগইন, “একটি গ্রুপ আনফ্রিজ করুন”: কাজ। বেরোনো: “একটি গ্রুপ ফ্রিজ করুন”।\n• গাড়ির Bluetooth যুক্ত হলে: অফিস প্রোফাইলে আপনার নেভিগেশন অ্যাপ আনফ্রিজ করুন।\n• ঘুমের সময় (সময় ২৩:০০): “অটো ফ্রিজ তালিকা ফ্রিজ করে লক করুন”।\n• যতক্ষণ Shelter-এর শর্ত “একটি ফোকাস সেশন চলছে” সত্য: ডু নট ডিস্টার্ব চালু করুন।\n• যতক্ষণ Shelter-এর শর্ত “কাজ মোড চালু আছে”: রিংটোন ভাইব্রেটে দিন।\n• রাতে ফোন চার্জ হচ্ছে: সব অফিস অ্যাপ ফ্রিজ করুন; সকালে চার্জার খুললে: সব আনফ্রিজ করুন।\n\nShelter এগুলোর বেশিরভাগ নিজেও করতে পারে: অটোমেশন, নিয়ম।</string>
     <string name="help_community">কমিউনিটি</string>
     <string name="help_report_desc">একটি ফোন রিপোর্ট সংযুক্ত করে</string>
     <string name="help_contributors">কৃতজ্ঞতা</string>
@@ -816,7 +816,7 @@
     <string name="rules_note">যেসব ট্রিগার Shelter দেখতে পায় না (কোনো জায়গায় পৌঁছানো, ব্যক্তিগত প্রোফাইলের ক্যালেন্ডার, NFC ট্যাগ), সেগুলোর জন্য Shelter-এর প্লাগইনসহ MacroDroid বা Tasker, অথবা নিচের লিঙ্কগুলো ব্যবহার করুন।</string>
     <string name="links_title">Shelter-এর কাজ চালানোর লিঙ্ক</string>
     <string name="links_desc">হোম স্ক্রিন অ্যাপ, NFC ট্যাগ ও অটোমেশনের জন্য: shelterplus://…</string>
-    <string name="links_text">“Let other apps control Shelter” চালু থাকলে এই লিঙ্কগুলো কাজ করে:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (খালি নাম: কোনো মোড নেই)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE হলো অ্যাপের প্যাকেজের নাম, যা Shelter ট্যাবে এর নামের নিচে দেখা যায়।</string>
+    <string name="links_text">“অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন” চালু থাকলে এই লিঙ্কগুলো কাজ করে:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (খালি নাম: কোনো মোড নেই)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE হলো অ্যাপের প্যাকেজের নাম, যা Shelter ট্যাবে এর নামের নিচে দেখা যায়।</string>
     <string name="nfc_entry">একটি NFC ট্যাগে লিখুন</string>
     <string name="nfc_entry_desc">ফ্রিজ, আনফ্রিজ, ফোকাস বা মোড বদলাতে ট্যাগে ফোন ছোঁয়ান</string>
     <string-array name="nfc_actions">
@@ -831,7 +831,7 @@
     <string name="nfc_title">NFC ট্যাগ</string>
     <string name="nfc_none">এই ফোনে NFC নেই।</string>
     <string name="nfc_off">NFC বন্ধ আছে। কুইক সেটিংসে এটি চালু করুন, তারপর এটি আবার খুলুন।</string>
-    <string name="nfc_hold">“%1$s” লিখতে ফোনের পেছনে একটি NFC ট্যাগ ধরুন।\n\nপরে ট্যাগে ছোঁয়ালেই এটি চলবে, যতক্ষণ “Let other apps control Shelter” চালু থাকে।</string>
+    <string name="nfc_hold">“%1$s” লিখতে ফোনের পেছনে একটি NFC ট্যাগ ধরুন।\n\nপরে ট্যাগে ছোঁয়ালেই এটি চলবে, যতক্ষণ “অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন” চালু থাকে।</string>
     <string name="nfc_done">হয়ে গেছে। ট্যাগ তৈরি।</string>
     <string name="nfc_read_only">এই ট্যাগটি লক করা, এতে লেখা যায় না।</string>
     <string name="nfc_too_small">এই ট্যাগটি খুব ছোট।</string>
@@ -839,7 +839,7 @@
     <string name="nfc_failed">ট্যাগে লেখা যায়নি। স্থির করে ধরে আবার চেষ্টা করুন।</string>
     <string name="condition_entry">MacroDroid ও Tasker-এর জন্য শর্ত</string>
     <string name="condition_entry_desc">ওদের “একটি Shelter মোড চালু আছে” বা “একটি ফোকাস সেশন চলছে”-এর জন্য অপেক্ষা করতে দিন</string>
-    <string name="condition_entry_text">MacroDroid-এ একটি কনস্ট্রেইন্ট (বা Tasker-এ একটি স্টেট) যোগ করুন, যার ধরন “Tasker/Locale Plugin”, এবং “Shelter Plus-এর শর্ত” বাছুন। একটি মোড বাছুন, অথবা “একটি ফোকাস সেশন চলছে”।\n\nমোড বা ফোকাস সেশন বদলালে Shelter অটোমেশন অ্যাপকে জানিয়ে দেয়। Shelter-এর নিজের স্ক্রিনে করা পরিবর্তন সঙ্গে সঙ্গে পৌঁছায়; অন্য কোথাও করা পরিবর্তনের (সময়সূচি, নিয়ম, টাইল) জন্য “Sync Work Screenshots” যে সংযোগ খোলা রাখে সেটি লাগে।</string>
+    <string name="condition_entry_text">MacroDroid-এ একটি কনস্ট্রেইন্ট (বা Tasker-এ একটি স্টেট) যোগ করুন, যার ধরন “Tasker/Locale Plugin”, এবং “Shelter Plus-এর শর্ত” বাছুন। একটি মোড বাছুন, অথবা “একটি ফোকাস সেশন চলছে”।\n\nমোড বা ফোকাস সেশন বদলালে Shelter অটোমেশন অ্যাপকে জানিয়ে দেয়। Shelter-এর নিজের স্ক্রিনে করা পরিবর্তন সঙ্গে সঙ্গে পৌঁছায়; অন্য কোথাও করা পরিবর্তনের (সময়সূচি, নিয়ম, টাইল) জন্য “অফিসের স্ক্রিনশট সিঙ্ক করুন” যে সংযোগ খোলা রাখে সেটি লাগে।</string>
     <string name="condition_plugin_label">Shelter Plus-এর শর্ত</string>
     <string name="condition_title">Shelter Plus: সত্য যতক্ষণ…</string>
     <string name="condition_focus">একটি ফোকাস সেশন চলছে</string>
@@ -882,7 +882,7 @@
     <string name="files_open_downloads">অফিস প্রোফাইলের ফাইল খুলুন</string>
     <string name="files_open_downloads_desc">অফিস প্রোফাইলের ফাইল অ্যাপ, Download-এ</string>
     <string name="files_more">আরও</string>
-    <string name="files_more_desc">প্রতিটি শেয়ার মেনুতে “Send to work / personal profile”, ফাইল শাটল, একটি ব্যাকআপ ফোল্ডার অফিস প্রোফাইলে কপি করা এবং সব অফিস ফাইল বাইরে কপি করা — এগুলো আছে অফিস প্রোফাইলের সেটিংস-এ, প্রোফাইলের মধ্যে শেয়ারিং এবং লক ও নিরাপত্তা-র মধ্যে।</string>
+    <string name="files_more_desc">প্রতিটি শেয়ার মেনুতে “অফিস / ব্যক্তিগত প্রোফাইলে পাঠান”, ফাইল শাটল, একটি ব্যাকআপ ফোল্ডার অফিস প্রোফাইলে কপি করা এবং সব অফিস ফাইল বাইরে কপি করা — এগুলো আছে অফিস প্রোফাইলের সেটিংস-এ, প্রোফাইলের মধ্যে শেয়ারিং এবং লক ও নিরাপত্তা-র মধ্যে।</string>
 
     <!-- Settings search -->
     <string name="search_settings_title">সেটিংসে খুঁজুন</string>
@@ -898,4 +898,15 @@
     <string name="look_simple_desc">Plus ট্যাবে শুধু রোজকার ফিচারগুলো দেখায়। বাকি সব যেখানে আছে সেখানেই থাকে, আর এটি বন্ধ করলে আবার ফিরে আসে।</string>
     <string name="hub_show_all">সব ফিচার দেখান</string>
     <string name="hub_show_all_desc">সহজ ভিউ চালু আছে। সব দেখতে ট্যাপ করুন।</string>
+    <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->
+    <string name="api_events">অটোমেশন অ্যাপকে জানান কী ঘটছে</string>
+    <string name="api_events_desc">মোড বদল, ফোকাস সেশন, ফ্রিজ বা আনফ্রিজ হওয়া অ্যাপ, সীমায় পৌঁছানো, নতুন অ্যাপ, আপডেট। এটি একটি ব্রডকাস্ট হিসেবে পাঠানো হয়, যা যেকোনো অ্যাপ পেতে পারে। অফিস প্রোফাইলের ইভেন্টের জন্য “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু থাকতে হবে।</string>
+    <string name="api_dangerous">ডেটা মুছতে বা ফাঁস করতে পারে এমন কমান্ডের অনুমতি দিন</string>
+    <string name="api_dangerous_desc">প্রোফাইল মুছে ফেলা, অ্যাপের ডেটা মোছা, সার্টিফিকেট, বিজ্ঞপ্তির ইতিহাস, ফিল্টারের লগ ইত্যাদি। বন্ধ থাকলে অন্য অ্যাপ এগুলোর জন্য “অনুমতি নেই” পায়।</string>
+    <string name="api_dangerous_confirm">তখন যে অ্যাপকেই আপনি Shelter নিয়ন্ত্রণ করতে দেবেন, সেটি অফিস প্রোফাইল মুছে ফেলতে, অফিস অ্যাপের ডেটা মুছতে, সার্টিফিকেট ইনস্টল করতে বা আপনার অফিসের বিজ্ঞপ্তির ইতিহাস পড়তে পারবে। এই ফোনের প্রতিটি অটোমেশন অ্যাপে ভরসা থাকলে তবেই এটি চালু করুন।</string>
+    <string name="api_dangerous_yes">অনুমতি দিন</string>
+    <string name="api_dangerous_off">এই কমান্ড ডেটা মুছতে বা ফাঁস করতে পারে। আগে Shelter-এ (অটোমেশন) “ডেটা মুছতে বা ফাঁস করতে পারে এমন কমান্ডের অনুমতি দিন” চালু করুন।</string>
+    <string name="api_lock_refused">Shelter-এর লক খোলা হয়নি</string>
+    <string name="api_docs">অটোমেশন অ্যাপের জন্য সব কমান্ড</string>
+    <string name="api_docs_desc">MacroDroid, Tasker ও adb-এর জন্য উদাহরণসহ পুরো তালিকা (GitHub খোলে)</string>
 </resources>

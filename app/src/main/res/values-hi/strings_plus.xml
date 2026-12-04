@@ -192,7 +192,7 @@
     <string name="quarantine_check_apk_desc">इस पर किसने साइन किया, और क्या यह आपके पास मौजूद ऐप से मेल खाती है</string>
     <string name="quarantine_sending">प्रोफ़ाइलों के बीच भेजना</string>
     <string name="quarantine_strip_location">फ़ोटो से जगह की जानकारी हटाएं</string>
-    <string name="quarantine_strip_location_desc">“Send to work / personal profile” रास्ते में ही तस्वीरों से GPS लोकेशन और कैमरे की जानकारी हटा देता है</string>
+    <string name="quarantine_strip_location_desc">“वर्क / निजी प्रोफ़ाइल में भेजें” रास्ते में ही तस्वीरों से GPS लोकेशन और कैमरे की जानकारी हटा देता है</string>
 
     <string name="group_camera">कैमरा</string>
     <string name="group_microphone">माइक्रोफ़ोन</string>
@@ -419,7 +419,7 @@
     <string name="dual_compat">क्या काम करता है</string>
     <string name="dual_compat_list">वर्क कॉपी की जानी-मानी सीमाएं</string>
     <string name="dual_compat_list_desc">बैंक, पेमेंट, घड़ियां, कारें</string>
-    <string name="dual_compat_text">• SMS से पुष्टि करने वाले ऐप (कई बैंक, UPI और पेमेंट ऐप): वर्क कॉपी SMS नहीं पढ़ सकती। कोड टाइप करें, “वेरिफ़िकेशन कोड कॉपी करें” इस्तेमाल करें, या ऐप को निजी प्रोफ़ाइल में ही रखें।\n• टैप करके पेमेंट: Android एक समय में सिर्फ़ एक प्रोफ़ाइल से पेमेंट करने देता है; वर्क प्रोफ़ाइल के वॉलेट के लिए सेटिंग में “Payment Service Stub” है।\n• निजी प्रोफ़ाइल के स्मार्टवॉच ऐप वर्क सूचनाएं नहीं देखते: सूचनाएं में “आपकी घड़ी पर” इस्तेमाल करें।\n• Android Auto और ऐसी ही कार स्क्रीन सिर्फ़ निजी ऐप दिखाती हैं।\n• कुछ ऐप किसी भी वर्क प्रोफ़ाइल में चलने से मना कर देते हैं और यह बता देते हैं। Shelter इसमें कुछ नहीं बदल सकता।\n• अकाउंट: हर कॉपी अलग से साइन इन करती है। एक से साइन आउट करने पर दूसरी पर कोई असर नहीं पड़ता।</string>
+    <string name="dual_compat_text">• SMS से पुष्टि करने वाले ऐप (कई बैंक, UPI और पेमेंट ऐप): वर्क कॉपी SMS नहीं पढ़ सकती। कोड टाइप करें, “वेरिफ़िकेशन कोड कॉपी करें” इस्तेमाल करें, या ऐप को निजी प्रोफ़ाइल में ही रखें।\n• टैप करके पेमेंट: Android एक समय में सिर्फ़ एक प्रोफ़ाइल से पेमेंट करने देता है; वर्क प्रोफ़ाइल के वॉलेट के लिए सेटिंग में “पेमेंट सर्विस स्टब” है।\n• निजी प्रोफ़ाइल के स्मार्टवॉच ऐप वर्क सूचनाएं नहीं देखते: सूचनाएं में “आपकी घड़ी पर” इस्तेमाल करें।\n• Android Auto और ऐसी ही कार स्क्रीन सिर्फ़ निजी ऐप दिखाती हैं।\n• कुछ ऐप किसी भी वर्क प्रोफ़ाइल में चलने से मना कर देते हैं और यह बता देते हैं। Shelter इसमें कुछ नहीं बदल सकता।\n• अकाउंट: हर कॉपी अलग से साइन इन करती है। एक से साइन आउट करने पर दूसरी पर कोई असर नहीं पड़ता।</string>
 
     <!-- Notifications -->
     <string name="notif_intro">वर्क ऐप की सूचनाएं: आपकी स्मार्टवॉच पर, हर ऐप के लिए अलग से चुप, और आपके फ़ोन पर एक खोजे जा सकने वाले इतिहास में।</string>
@@ -430,8 +430,8 @@
     <string name="notif_watch">आपकी घड़ी पर</string>
     <string name="notif_relay">वर्क सूचनाएं निजी प्रोफ़ाइल में दिखाएं</string>
     <string name="notif_relay_desc">तब घड़ी वाले ऐप, कार वाले ऐप और निजी प्रोफ़ाइल के दूसरे रीडर भी इन्हें देख पाते हैं। किसी पर टैप करने से वर्क ऐप खुलता है।</string>
-    <string name="notif_relay_needs_sync">यह दोनों प्रोफ़ाइलों के बीच के उस कनेक्शन का इस्तेमाल करता है जिसे “Sync Work Screenshots” खुला रखता है। उसे भी चालू करें (सेटिंग), वरना कुछ भी आगे नहीं भेजा जाएगा।</string>
-    <string name="notif_relay_no_link">अभी निजी प्रोफ़ाइल से कोई कनेक्शन नहीं है। सेटिंग में “Sync Work Screenshots” चालू करें।</string>
+    <string name="notif_relay_needs_sync">यह दोनों प्रोफ़ाइलों के बीच के उस कनेक्शन का इस्तेमाल करता है जिसे “वर्क स्क्रीनशॉट सिंक करें” खुला रखता है। उसे भी चालू करें (सेटिंग), वरना कुछ भी आगे नहीं भेजा जाएगा।</string>
+    <string name="notif_relay_no_link">अभी निजी प्रोफ़ाइल से कोई कनेक्शन नहीं है। सेटिंग में “वर्क स्क्रीनशॉट सिंक करें” चालू करें।</string>
     <string name="relay_channel">वर्क सूचनाएं (कॉपी)</string>
     <string name="relay_channel_desc">वर्क सूचनाओं की कॉपी, घड़ियों और निजी प्रोफ़ाइल के दूसरे रीडर के लिए</string>
     <string name="relay_subtext">वर्क</string>
@@ -470,7 +470,7 @@
     <string name="battery_open_app_info">Shelter की ऐप जानकारी</string>
     <string name="battery_open_app_info_desc">Shelter की बैटरी और बैकग्राउंड सेटिंग</string>
     <string name="battery_open_work_apps">वर्क ऐप</string>
-    <string name="battery_open_work_apps_desc">Shelter टैब में किसी वर्क ऐप का मैनेज पेज खोलें, फिर “System app info of the work copy”</string>
+    <string name="battery_open_work_apps_desc">Shelter टैब में किसी वर्क ऐप का मैनेज पेज खोलें, फिर “वर्क कॉपी की सिस्टम ऐप जानकारी”</string>
 
     <!-- Lists -->
     <string name="list_banner_ok">ठीक है</string>
@@ -564,8 +564,8 @@
     <string name="apps_from_link_desc">किसी APK या डाउनलोड पेज का पता पेस्ट करें; यह वर्क प्रोफ़ाइल के ब्राउज़र में खुलता है, इसलिए डाउनलोड वहीं होता है</string>
     <string name="apps_updates_downloads">Download में अपडेट</string>
     <string name="apps_updates_downloads_desc">आपके Download फ़ोल्डर में उन ऐप की नई APK फ़ाइलें जो सिर्फ़ वर्क प्रोफ़ाइल में हैं</string>
-    <string name="apps_updates_needs_shizuku">यह Shizuku के ज़रिए इंस्टॉल करता है। Shizuku शुरू करें और सेटिंग में “Clone Apps Using Shizuku” चालू करें।</string>
-    <string name="apps_updates_needs_files">Download में देखने के लिए Shelter को आपकी निजी प्रोफ़ाइल की सभी फ़ाइलों का ऐक्सेस चाहिए। फ़ाइल शटल (सेटिंग) चालू करें, जो यह ऐक्सेस मांगता है, या अपडेट को “Install APK into Shelter” से इंस्टॉल करें।</string>
+    <string name="apps_updates_needs_shizuku">यह Shizuku के ज़रिए इंस्टॉल करता है। Shizuku शुरू करें और सेटिंग में “Shizuku से ऐप क्लोन करें” चालू करें।</string>
+    <string name="apps_updates_needs_files">Download में देखने के लिए Shelter को आपकी निजी प्रोफ़ाइल की सभी फ़ाइलों का ऐक्सेस चाहिए। फ़ाइल शटल (सेटिंग) चालू करें, जो यह ऐक्सेस मांगता है, या अपडेट को “Shelter में APK इंस्टॉल करें” से इंस्टॉल करें।</string>
     <string name="apps_updates_none">Download में सिर्फ़ वर्क प्रोफ़ाइल वाले ऐप के लिए कोई नई APK फ़ाइल नहीं है।</string>
     <string name="apps_updates_found">अपडेट इंस्टॉल करें</string>
 
@@ -632,13 +632,13 @@
     <string name="health_restart_desc">अपडेट के बाद, लॉक की कुछ सेटिंग के लिए फ़ोन को एक बार रीस्टार्ट करना पड़ता है।</string>
     <string name="health_shizuku">Shizuku</string>
     <string name="health_shizuku_ok">चल रहा है।</string>
-    <string name="health_shizuku_off">“Clone Apps Using Shizuku” चालू है, लेकिन Shizuku नहीं चल रहा। इसे Shizuku ऐप में शुरू करें (रीस्टार्ट के बाद इसे शुरू करने के लिए Wi-Fi चाहिए)।</string>
+    <string name="health_shizuku_off">“Shizuku से ऐप क्लोन करें” चालू है, लेकिन Shizuku नहीं चल रहा। इसे Shizuku ऐप में शुरू करें (रीस्टार्ट के बाद इसे शुरू करने के लिए Wi-Fi चाहिए)।</string>
     <string name="health_usage">वर्क प्रोफ़ाइल में यूसेज ऐक्सेस</string>
     <string name="health_usage_desc">छोड़ने के बाद फ़्रीज़ करने, सीमाओं, क्वारंटीन और आंकड़ों के लिए ज़रूरी।</string>
     <string name="health_listener">वर्क प्रोफ़ाइल में सूचना ऐक्सेस</string>
     <string name="health_listener_desc">घड़ी पर सूचनाएं भेजने और म्यूट किए गए ऐप के लिए ज़रूरी, जिन्हें आप इस्तेमाल करते हैं।</string>
     <string name="health_link">प्रोफ़ाइलों के बीच कनेक्शन</string>
-    <string name="health_link_desc">घड़ी पर सूचनाएं भेजने के लिए “Sync Work Screenshots” चालू होना चाहिए (सेटिंग)।</string>
+    <string name="health_link_desc">घड़ी पर सूचनाएं भेजने के लिए “वर्क स्क्रीनशॉट सिंक करें” चालू होना चाहिए (सेटिंग)।</string>
     <string name="health_notifications">Shelter सूचनाएं दिखा सकता है</string>
     <string name="health_notifications_desc">कोड, घड़ी वाली सूचनाएं, अपडेट और रिपोर्ट सूचनाओं के रूप में दिखते हैं।</string>
     <string name="health_codes">कोड कॉपी करने की सुविधा के पास सूचना ऐक्सेस है</string>
@@ -669,7 +669,7 @@
     <string name="help_freezing_text">फ़्रीज़ किया गया ऐप पूरी तरह बंद हो जाता है: यह चल नहीं सकता, सूचनाएं नहीं दिखा सकता और जब तक आप इसे अनफ़्रीज़ न करें, होम स्क्रीन से गायब रहता है। इसका डेटा बना रहता है।\n\nरोका गया ऐप अपना आइकन रखता है, लेकिन खुल नहीं सकता और चुप रहता है।\n\nकिसी ऐप को आपको ट्रैक करने या बैकग्राउंड में बैटरी खत्म करने से रोकने का Android पर सबसे मज़बूत तरीका फ़्रीज़ करना है।</string>
     <string name="help_cloning">ऐप क्लोन करना</string>
     <string name="help_cloning_desc">किसी ऐप को वर्क प्रोफ़ाइल में डालना</string>
-    <string name="help_cloning_text">क्लोन करने से वर्क प्रोफ़ाइल में किसी ऐप की दूसरी, अलग कॉपी आ जाती है। दोनों कॉपी एक ही ऐप हैं जो एक बार सेव होता है, लेकिन हर कॉपी का अपना डेटा होता है और वह किसी दूसरे अकाउंट से साइन इन कर सकती है।\n\nजिन फ़ोन का इंस्टॉलर मना कर देता है (कुछ Honor और Huawei फ़ोन), उन पर सेटिंग में “Clone Apps Using Shizuku” चालू करें।</string>
+    <string name="help_cloning_text">क्लोन करने से वर्क प्रोफ़ाइल में किसी ऐप की दूसरी, अलग कॉपी आ जाती है। दोनों कॉपी एक ही ऐप हैं जो एक बार सेव होता है, लेकिन हर कॉपी का अपना डेटा होता है और वह किसी दूसरे अकाउंट से साइन इन कर सकती है।\n\nजिन फ़ोन का इंस्टॉलर मना कर देता है (कुछ Honor और Huawei फ़ोन), उन पर सेटिंग में “Shizuku से ऐप क्लोन करें” चालू करें।</string>
     <string name="help_guides">गाइड</string>
     <string name="help_keyboard">वर्क प्रोफ़ाइल में कीबोर्ड</string>
     <string name="help_keyboard_desc">वर्क ऐप अपनी अलग कीबोर्ड सूची इस्तेमाल करते हैं</string>
@@ -679,7 +679,7 @@
     <string name="help_shizuku_text">Shizuku एक मुफ़्त ऐप है, जो दूसरे ऐप को आपकी अनुमति से, बिना रूट के, कुछ सिस्टम कमांड चलाने देता है। Shelter इसका इस्तेमाल सिस्टम इंस्टॉलर के बिना ऐप क्लोन करने, वर्क प्रोफ़ाइल में APK फ़ाइलें इंस्टॉल करने, वर्क प्रोफ़ाइल के अंदर खुद को ज़रूरी ऐक्सेस देने, और निजी ऐप बंद करने के लिए करता है।\n\nरूट के बिना, Shizuku वायरलेस डीबगिंग से शुरू होता है, जिसके लिए Wi-Fi चाहिए, और हर रीस्टार्ट के बाद इसे फिर से शुरू करना पड़ता है।</string>
     <string name="help_screenshots">प्रोफ़ाइलों के बीच स्क्रीनशॉट और फ़ाइलें</string>
     <string name="help_screenshots_desc">सिंक, शेयर, फ़ाइल शटल</string>
-    <string name="help_screenshots_text">• “Sync Work Screenshots” वर्क ऐप के स्क्रीनशॉट आपकी गैलरी और क्लिपबोर्ड में कॉपी करता है।\n• “Send to work / personal profile” हर शेयर मेन्यू में दिखता है।\n• फ़ाइल शटल हर प्रोफ़ाइल की फ़ाइलें दूसरी प्रोफ़ाइल के Files ऐप में दिखाता है।\n• फ़ाइलें (Plus टैब) फ़ोल्डर सिंक, फ़ोल्डर ले जाना और शेयर मेन्यू में वर्क ऐप जोड़ता है।</string>
+    <string name="help_screenshots_text">• “वर्क स्क्रीनशॉट सिंक करें” वर्क ऐप के स्क्रीनशॉट आपकी गैलरी और क्लिपबोर्ड में कॉपी करता है।\n• “वर्क / निजी प्रोफ़ाइल में भेजें” हर शेयर मेन्यू में दिखता है।\n• फ़ाइल शटल हर प्रोफ़ाइल की फ़ाइलें दूसरी प्रोफ़ाइल के Files ऐप में दिखाता है।\n• फ़ाइलें (Plus टैब) फ़ोल्डर सिंक, फ़ोल्डर ले जाना और शेयर मेन्यू में वर्क ऐप जोड़ता है।</string>
     <string name="help_switching">ओरिजनल Shelter से आ रहे हैं</string>
     <string name="help_switching_desc">ज़रूरत से ज़्यादा खोए बिना कैसे बदलें</string>
     <string name="help_switching_text">ओरिजनल Shelter और Shelter Plus अलग-अलग कुंजियों से साइन किए गए हैं, इसलिए Android एक को दूसरे में अपडेट नहीं कर सकता, और वर्क प्रोफ़ाइल उसी ऐप की होती है जिसने उसे बनाया।\n\n1. ओरिजनल Shelter में, अगर विकल्प हो तो अपने वर्क ऐप की सूची एक्सपोर्ट करें, या उन्हें लिख लें; जो फ़ाइलें चाहिए, उन्हें वर्क प्रोफ़ाइल से बाहर कॉपी करें।\n2. वर्क प्रोफ़ाइल हटाएं (सेटिंग, अकाउंट, वर्क प्रोफ़ाइल, हटाएं)।\n3. ओरिजनल Shelter अनइंस्टॉल करें और Shelter Plus इंस्टॉल करें।\n4. Shelter Plus सेट अप करें, फिर Plus टैब, ऐप और इंस्टॉल करना, “सूची से वर्क प्रोफ़ाइल दोबारा बनाएं” आपकी सूची के सभी ऐप एक बार में क्लोन कर देता है।\n\nपुराने वर्क ऐप के अंदर का डेटा (चैट, लॉगिन) बिना रूट के कोई भी ऐप नहीं ले जा सकता; फिर से साइन इन करें या हर ऐप का अपना बैकअप इस्तेमाल करें।</string>
@@ -707,7 +707,7 @@
     <string name="help_recipes">MacroDroid और Tasker के लिए नुस्खे</string>
     <string name="help_recipes_more">और नुस्खे</string>
     <string name="help_recipes_more_desc">Shelter के प्लगइन और शर्तों का इस्तेमाल करने वाले आइडिया</string>
-    <string name="help_recipes_text">• ऑफ़िस पहुंचने पर (Wi-Fi नेटवर्क): Shelter प्लगइन, “Unfreeze a group”: काम। निकलते समय: “Freeze a group”।\n• कार का Bluetooth जुड़ने पर: वर्क प्रोफ़ाइल में अपना नेविगेशन ऐप अनफ़्रीज़ करें।\n• सोने का समय (समय 23:00): “Freeze the Auto Freeze list and lock”।\n• जब तक Shelter की शर्त “फ़ोकस सेशन चल रहा है” सही है: “परेशान न करें” चालू करें।\n• जब तक Shelter की शर्त “मोड काम है” सही है: रिंगटोन को वाइब्रेट पर करें।\n• रात में फ़ोन चार्ज हो रहा हो: हर वर्क ऐप फ़्रीज़ करें; सुबह चार्जर हटाने पर: सब कुछ अनफ़्रीज़ करें।\n\nShelter इनमें से ज़्यादातर काम खुद भी कर सकता है: ऑटोमेशन, नियम।</string>
+    <string name="help_recipes_text">• ऑफ़िस पहुंचने पर (Wi-Fi नेटवर्क): Shelter प्लगइन, “एक ग्रुप अनफ़्रीज़ करें”: काम। निकलते समय: “एक ग्रुप फ़्रीज़ करें”।\n• कार का Bluetooth जुड़ने पर: वर्क प्रोफ़ाइल में अपना नेविगेशन ऐप अनफ़्रीज़ करें।\n• सोने का समय (समय 23:00): “ऑटो फ़्रीज़ सूची फ़्रीज़ करके लॉक करें”।\n• जब तक Shelter की शर्त “फ़ोकस सेशन चल रहा है” सही है: “परेशान न करें” चालू करें।\n• जब तक Shelter की शर्त “मोड काम है” सही है: रिंगटोन को वाइब्रेट पर करें।\n• रात में फ़ोन चार्ज हो रहा हो: हर वर्क ऐप फ़्रीज़ करें; सुबह चार्जर हटाने पर: सब कुछ अनफ़्रीज़ करें।\n\nShelter इनमें से ज़्यादातर काम खुद भी कर सकता है: ऑटोमेशन, नियम।</string>
     <string name="help_community">समुदाय</string>
     <string name="help_report_desc">फ़ोन रिपोर्ट के साथ</string>
     <string name="help_contributors">श्रेय</string>
@@ -809,7 +809,7 @@
     <string name="rules_note">जिन ट्रिगर को Shelter नहीं देख सकता (किसी जगह पहुंचना, निजी प्रोफ़ाइल का कैलेंडर, NFC टैग), उनके लिए Shelter के प्लगइन के साथ MacroDroid या Tasker, या नीचे दिए लिंक इस्तेमाल करें।</string>
     <string name="links_title">Shelter के काम चलाने वाले लिंक</string>
     <string name="links_desc">होम स्क्रीन ऐप, NFC टैग और ऑटोमेशन के लिए: shelterplus://…</string>
-    <string name="links_text">ये लिंक तब काम करते हैं, जब “Let other apps control Shelter” चालू हो:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (खाली नाम: कोई मोड नहीं)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE ऐप का पैकेज नाम है, जो Shelter टैब में उसके नाम के नीचे दिखता है। NAME मोड का नाम है, MINUTES मिनटों की संख्या।</string>
+    <string name="links_text">ये लिंक तब काम करते हैं, जब “दूसरे ऐप को Shelter नियंत्रित करने दें” चालू हो:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (खाली नाम: कोई मोड नहीं)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE ऐप का पैकेज नाम है, जो Shelter टैब में उसके नाम के नीचे दिखता है। NAME मोड का नाम है, MINUTES मिनटों की संख्या।</string>
     <string name="nfc_entry">NFC टैग लिखें</string>
     <string name="nfc_entry_desc">फ़्रीज़, अनफ़्रीज़, फ़ोकस या मोड बदलने के लिए टैग को फ़ोन से छुएं</string>
     <string-array name="nfc_actions">
@@ -824,7 +824,7 @@
     <string name="nfc_title">NFC टैग</string>
     <string name="nfc_none">इस फ़ोन में NFC नहीं है।</string>
     <string name="nfc_off">NFC बंद है। इसे क्विक सेटिंग में चालू करें, फिर इसे दोबारा खोलें।</string>
-    <string name="nfc_hold">“%1$s” लिखने के लिए किसी NFC टैग को फ़ोन के पीछे लगाएं।\n\nबाद में टैग को छूने पर यह चल जाएगा, बशर्ते “Let other apps control Shelter” चालू हो।</string>
+    <string name="nfc_hold">“%1$s” लिखने के लिए किसी NFC टैग को फ़ोन के पीछे लगाएं।\n\nबाद में टैग को छूने पर यह चल जाएगा, बशर्ते “दूसरे ऐप को Shelter नियंत्रित करने दें” चालू हो।</string>
     <string name="nfc_done">हो गया। टैग तैयार है।</string>
     <string name="nfc_read_only">यह टैग लॉक है और इस पर लिखा नहीं जा सकता।</string>
     <string name="nfc_too_small">यह टैग बहुत छोटा है।</string>
@@ -832,7 +832,7 @@
     <string name="nfc_failed">टैग पर लिखा नहीं जा सका। इसे स्थिर पकड़ें और फिर से कोशिश करें।</string>
     <string name="condition_entry">MacroDroid और Tasker के लिए शर्तें</string>
     <string name="condition_entry_desc">उन्हें “Shelter का कोई मोड चालू है” या “फ़ोकस सेशन चल रहा है” का इंतज़ार करने दें</string>
-    <string name="condition_entry_text">MacroDroid में एक कंस्ट्रेंट (या Tasker में एक स्टेट) जोड़ें, जिसका प्रकार “Tasker/Locale Plugin” हो, और “Shelter Plus की शर्त” चुनें। कोई मोड चुनें, या “फ़ोकस सेशन चल रहा है”।\n\nमोड या फ़ोकस सेशन बदलने पर Shelter ऑटोमेशन ऐप को बताता है। Shelter की अपनी स्क्रीन पर किए गए बदलाव तुरंत पहुंचते हैं; कहीं और किए गए बदलावों (शेड्यूल, नियम, टाइल) के लिए वह कनेक्शन चाहिए जिसे “Sync Work Screenshots” खुला रखता है।</string>
+    <string name="condition_entry_text">MacroDroid में एक कंस्ट्रेंट (या Tasker में एक स्टेट) जोड़ें, जिसका प्रकार “Tasker/Locale Plugin” हो, और “Shelter Plus की शर्त” चुनें। कोई मोड चुनें, या “फ़ोकस सेशन चल रहा है”।\n\nमोड या फ़ोकस सेशन बदलने पर Shelter ऑटोमेशन ऐप को बताता है। Shelter की अपनी स्क्रीन पर किए गए बदलाव तुरंत पहुंचते हैं; कहीं और किए गए बदलावों (शेड्यूल, नियम, टाइल) के लिए वह कनेक्शन चाहिए जिसे “वर्क स्क्रीनशॉट सिंक करें” खुला रखता है।</string>
     <string name="condition_plugin_label">Shelter Plus की शर्त</string>
     <string name="condition_title">Shelter Plus: तब तक सही, जब तक…</string>
     <string name="condition_focus">फ़ोकस सेशन चल रहा है</string>
@@ -875,7 +875,7 @@
     <string name="files_open_downloads">वर्क प्रोफ़ाइल की फ़ाइलें खोलें</string>
     <string name="files_open_downloads_desc">वर्क प्रोफ़ाइल का Files ऐप, Download पर</string>
     <string name="files_more">और</string>
-    <string name="files_more_desc">हर शेयर मेन्यू में “Send to work / personal profile”, फ़ाइल शटल, बैकअप फ़ोल्डर को वर्क प्रोफ़ाइल में कॉपी करना और सभी वर्क फ़ाइलों को बाहर कॉपी करना: ये सब वर्क प्रोफ़ाइल की सेटिंग में, प्रोफ़ाइलों के बीच शेयरिंग और लॉक और सुरक्षा के अंदर हैं।</string>
+    <string name="files_more_desc">हर शेयर मेन्यू में “वर्क / निजी प्रोफ़ाइल में भेजें”, फ़ाइल शटल, बैकअप फ़ोल्डर को वर्क प्रोफ़ाइल में कॉपी करना और सभी वर्क फ़ाइलों को बाहर कॉपी करना: ये सब वर्क प्रोफ़ाइल की सेटिंग में, प्रोफ़ाइलों के बीच शेयरिंग और लॉक और सुरक्षा के अंदर हैं।</string>
 
     <!-- Settings search -->
     <string name="search_settings_title">सेटिंग खोजें</string>
@@ -891,4 +891,15 @@
     <string name="look_simple_desc">Plus टैब पर सिर्फ़ रोज़ के काम की सुविधाएं दिखती हैं। बाकी सब अपनी जगह रहता है और इसे बंद करने पर वापस आ जाता है।</string>
     <string name="hub_show_all">सभी सुविधाएं दिखाएं</string>
     <string name="hub_show_all_desc">सरल व्यू चालू है। सब कुछ देखने के लिए टैप करें।</string>
+    <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->
+    <string name="api_events">ऑटोमेशन ऐप को बताएं कि क्या हो रहा है</string>
+    <string name="api_events_desc">मोड में बदलाव, फ़ोकस सेशन, फ़्रीज़ या अनफ़्रीज़ हुए ऐप, पूरी हुई सीमाएं, नए ऐप, अपडेट। यह एक ब्रॉडकास्ट के रूप में भेजा जाता है, जिसे कोई भी ऐप पा सकता है। वर्क प्रोफ़ाइल के इवेंट के लिए “वर्क स्क्रीनशॉट सिंक करें” चालू होना चाहिए।</string>
+    <string name="api_dangerous">डेटा मिटा या उजागर कर सकने वाले कमांड की अनुमति दें</string>
+    <string name="api_dangerous_desc">प्रोफ़ाइल मिटाना, ऐप डेटा साफ़ करना, सर्टिफ़िकेट, सूचनाओं का इतिहास, फ़िल्टर लॉग और ऐसे ही दूसरे काम। बंद होने पर दूसरे ऐप को इनके लिए “अनुमति नहीं” मिलता है।</string>
+    <string name="api_dangerous_confirm">तब हर वह ऐप जिसे आप Shelter नियंत्रित करने देते हैं, वर्क प्रोफ़ाइल मिटा सकता है, वर्क ऐप का डेटा साफ़ कर सकता है, सर्टिफ़िकेट इंस्टॉल कर सकता है या आपकी वर्क सूचनाओं का इतिहास पढ़ सकता है। इसे तभी चालू करें जब आपको इस फ़ोन के हर ऑटोमेशन ऐप पर भरोसा हो।</string>
+    <string name="api_dangerous_yes">अनुमति दें</string>
+    <string name="api_dangerous_off">यह कमांड डेटा मिटा या उजागर कर सकता है। पहले Shelter (ऑटोमेशन) में “डेटा मिटा या उजागर कर सकने वाले कमांड की अनुमति दें” चालू करें।</string>
+    <string name="api_lock_refused">Shelter का लॉक नहीं खोला गया</string>
+    <string name="api_docs">ऑटोमेशन ऐप के लिए हर कमांड</string>
+    <string name="api_docs_desc">MacroDroid, Tasker और adb के लिए उदाहरणों के साथ पूरी सूची (GitHub खुलता है)</string>
 </resources>

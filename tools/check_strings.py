@@ -52,6 +52,8 @@ def load(path):
     strings, plurals = {}, {}
     for el in tree.getroot():
         name = el.get("name")
+        if el.get("translatable") == "false":
+            continue
         if el.tag == "string":
             strings[name] = raw_text(el)
         elif el.tag == "plurals":

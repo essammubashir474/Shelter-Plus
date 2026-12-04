@@ -884,4 +884,14 @@
     <string name="look_simple_desc">Plus 标签页只显示日常功能。其他功能都留在原处，关闭此选项后就会重新显示。</string>
     <string name="hub_show_all">显示全部功能</string>
     <string name="hub_show_all_desc">简洁视图已开启。点按即可查看全部内容。</string>
+    <string name="api_events">告诉自动化应用发生了什么</string>
+    <string name="api_events_desc">模式切换、专注时段、应用被冻结或解冻、达到限额、新应用、更新。以广播形式发送，任何应用都能接收。来自工作资料的事件需要开启「同步工作截图」。</string>
+    <string name="api_dangerous">允许可能删除或泄露数据的命令</string>
+    <string name="api_dangerous_desc">删除工作资料、清除应用数据、证书、通知历史记录、过滤日志等。关闭时，其他应用执行这些命令会收到「不允许」。</string>
+    <string name="api_dangerous_confirm">这样一来，你允许控制 Shelter 的任何应用都可以删除工作资料、清除工作应用的数据、安装证书，或读取你的工作通知历史记录。只有在你信任这台手机上的每个自动化应用时，才开启此项。</string>
+    <string name="api_dangerous_yes">允许</string>
+    <string name="api_dangerous_off">此命令可能删除或泄露数据。请先在 Shelter（自动化）中开启「允许可能删除或泄露数据的命令」。</string>
+    <string name="api_lock_refused">未通过 Shelter 的锁</string>
+    <string name="api_docs">自动化应用的全部命令</string>
+    <string name="api_docs_desc">完整列表，附 MacroDroid、Tasker 和 adb 示例（打开 GitHub）</string>
 </resources>

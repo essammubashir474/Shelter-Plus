@@ -57,7 +57,7 @@
     <string name="freeze_all">একসঙ্গে ফ্রিজ</string>
     <string name="create_freeze_all_shortcut">একসঙ্গে ফ্রিজের শর্টকাট তৈরি করুন</string>
     <string name="freeze_all_shortcut">ফ্রিজ</string>
-    <string name="install_app_to_profile">Install APK into Shelter</string>
+    <string name="install_app_to_profile">Shelter-এ APK ইনস্টল করুন</string>
     <string name="install_app_to_profile_success">অফিস প্রোফাইলে অ্যাপ ইনস্টল শেষ হয়েছে।</string>
     <string name="show_all">সব অ্যাপ দেখান</string>
     <string name="show_all_warning">তালিকা থেকে লুকানো অ্যাপ নিয়ে নাড়াচাড়া করলে ক্র্যাশ এবং নানা রকম অপ্রত্যাশিত আচরণ হতে পারে। তবে নির্মাতার বদলানো ত্রুটিপূর্ণ ROM যখন ডিফল্টভাবে অফিস প্রোফাইলে সব দরকারি সিস্টেম অ্যাপ চালু করে না, তখন এই ফিচার কাজে লাগতে পারে। এগিয়ে গেলে দায়িত্ব আপনার।</string>
@@ -70,7 +70,7 @@
     <string name="settings_cross_profile_file_chooser_desc">চালু থাকলে আপনি প্রধান প্রোফাইল থেকে Shelter-এর ফাইল (এবং উল্টোটাও) ব্রাউজ / দেখা / বাছাই / কপি করতে পারবেন, তবে শুধু ডকুমেন্টস UI (লঞ্চারে যার নাম ফাইল বা ডকুমেন্টস) বা ডকুমেন্টস UI সমর্থন করে এমন অ্যাপের মাধ্যমে (ডকুমেন্টস UI-তে আপনি যে ফাইল বাছেন, শুধু সেগুলোতেই তারা সাময়িক অ্যাক্সেস পায়)। এতে ফাইল সিস্টেম আলাদাই থাকে।</string>
     <string name="settings_block_contacts_searching">পরিচিতি খোঁজা বন্ধ করুন</string>
     <string name="settings_block_contacts_searching_desc">প্রধান প্রোফাইল থেকে অফিস প্রোফাইলের পরিচিতিতে অ্যাক্সেস বন্ধ রাখুন।</string>
-    <string name="settings_payment_stub">Payment Service Stub</string>
+    <string name="settings_payment_stub">পেমেন্ট পরিষেবার স্টাব</string>
     <string name="settings_payment_stub_desc">প্রধান প্রোফাইলে একটি নকল NFC পেমেন্ট পরিষেবা চালু করে, যাতে সেটিংস - NFC-এর “কন্ট্যাক্টলেস পেমেন্ট” বিকল্পটি চালু হয় এবং আপনি অফিস প্রোফাইলের ভেতরের কোনো পেমেন্ট অ্যাপ বেছে নিতে পারেন। এটি Android-এর একটি বাগ এড়িয়ে যায়, যার কারণে প্রধান প্রোফাইলে কোনো পেমেন্ট অ্যাপ না থাকলে অফিস প্রোফাইলের পেমেন্ট অ্যাপ বেছে নেওয়া যায় না।</string>
     <string name="settings_services">পরিষেবা</string>
     <string name="settings_auto_freeze_service">অটো ফ্রিজ পরিষেবা</string>
@@ -114,7 +114,7 @@
 
     <!-- Formats -->
     <string name="format_minutes">%d মিনিট</string>
-    <string name="settings_shizuku_clone">Clone Apps Using Shizuku</string>
+    <string name="settings_shizuku_clone">Shizuku দিয়ে অ্যাপ ক্লোন করুন</string>
     <string name="settings_shizuku_clone_desc">সিস্টেম ইনস্টলার ছাড়াই, Shizuku দিয়ে ইনস্টল করা অ্যাপটিকে অন্য প্রোফাইলে উপলব্ধ করে অ্যাপ ক্লোন করুন। আপনার সিস্টেমের ইনস্টলার অফিস প্রোফাইলের ভেতরে বারবার নিশ্চিতকরণ বা পাসওয়ার্ড চাইলে এবং কখনও শেষ না হলে এটি ব্যবহার করুন (যেমন Honor MagicOS)। Shizuku চালু থাকতে হবে, এবং এটি ADB / Shizuku-কে অফিস প্রোফাইলে অ্যাক্সেস দেয়।</string>
     <string name="shizuku_not_running">Shelter, Shizuku-র নাগাল পাচ্ছে না। আগে Shizuku চালু করুন। এটি আগে থেকেই চললে, তা Shelter-এর পরে চালু হয়েছে: সংযোগের জন্য Shelter রিস্টার্ট করুন। চাইলে সিস্টেম ইনস্টলারও ব্যবহার করতে পারেন।</string>
     <string name="shizuku_restart_shelter">Shelter রিস্টার্ট করুন</string>
@@ -123,7 +123,7 @@
     <string name="shizuku_clone_failed">Shizuku দিয়ে ক্লোন ব্যর্থ হয়েছে:\n\n%s</string>
     <string name="shizuku_use_system_installer">সিস্টেম ইনস্টলার ব্যবহার করুন</string>
     <string name="install_failed">কাজটি ব্যর্থ হয়েছে: %s</string>
-    <string name="settings_screenshot_sync">Sync Work Screenshots</string>
+    <string name="settings_screenshot_sync">অফিসের স্ক্রিনশট সিঙ্ক করুন</string>
     <string name="settings_screenshot_sync_desc">অফিস প্রোফাইলের ভেতরে নেওয়া প্রতিটি স্ক্রিনশট প্রধান প্রোফাইলের গ্যালারি ও ক্লিপবোর্ডে কপি করুন। এটি চালু থাকলে Shelter দুই প্রোফাইলেই চলতে থাকে এবং একটি বিজ্ঞপ্তি দেখায়।</string>
     <string name="screenshot_sync_needs_overlay">আপনি অন্য অ্যাপে থাকার সময় প্রধান প্রোফাইলে স্ক্রিনশট পৌঁছে দিতে অফিস প্রোফাইলের Shelter-এর <b>অন্য অ্যাপের ওপরে দেখানো</b> অনুমতি দরকার।\n\n“ঠিক আছে” চাপুন, তালিকায় <b>অফিস</b> ট্যাব থাকলে সেটি খুলুন, <b>Shelter</b>-এর জন্য অনুমতি দিন, তারপর ফিরে এসে এই সেটিং আবার চালু করুন।</string>
     <string name="screenshot_sync_notification_title">স্ক্রিনশট সিঙ্ক চালু আছে</string>
@@ -201,7 +201,7 @@
     <string name="security_renamed">অফিস প্রোফাইলের নাম বদলানো হয়েছে</string>
     <string name="security_delete_profile">অফিস প্রোফাইল মুছে ফেলুন</string>
     <string name="security_delete_profile_desc">প্রোফাইলটি এর ভেতরের সব অ্যাপ ও ফাইলসহ সরিয়ে দেয়।</string>
-    <string name="security_delete_profile_warning">এতে অফিস প্রোফাইল ও এর ভেতরের সব কিছু মুছে যাবে: অ্যাপ, তাদের ডেটা, ছবি ও ফাইল। এটি আর ফেরানো যাবে না।\n\nযা রাখতে চান, আগে বাইরে কপি করে নিন: ফাইল ম্যানেজার দিয়ে (এতে অফিস প্রোফাইলের একটি ট্যাব আছে), অথবা ফাইলগুলো “Send to personal profile”-এ শেয়ার করে।</string>
+    <string name="security_delete_profile_warning">এতে অফিস প্রোফাইল ও এর ভেতরের সব কিছু মুছে যাবে: অ্যাপ, তাদের ডেটা, ছবি ও ফাইল। এটি আর ফেরানো যাবে না।\n\nযা রাখতে চান, আগে বাইরে কপি করে নিন: ফাইল ম্যানেজার দিয়ে (এতে অফিস প্রোফাইলের একটি ট্যাব আছে), অথবা ফাইলগুলো “ব্যক্তিগত প্রোফাইলে পাঠান”-এ শেয়ার করে।</string>
     <string name="security_delete_profile_continue">চালিয়ে যান</string>
     <string name="security_delete_profile_confirm">সত্যিই এখনই অফিস প্রোফাইল মুছে ফেলবেন?</string>
     <string name="security_delete_profile_yes">মুছে ফেলুন</string>
@@ -328,7 +328,7 @@
     <string name="manage_updates">আপডেট</string>
     <string name="manage_updates_shared">এটি আপনার ব্যক্তিগত প্রোফাইলের অ্যাপটিই, ফোনে একবারই সংরক্ষিত। আপডেট হলে দুটি একসঙ্গে আপডেট হয়। শুধু ডেটা আলাদা।</string>
     <string name="manage_updates_work_only">এই অ্যাপটি শুধু অফিস প্রোফাইলে আছে। অফিস প্রোফাইলের ভেতরের অ্যাপ স্টোর এটি আপডেট করে, অথবা এতে নতুন সংস্করণ ইনস্টল করেও আপডেট করা যায়।</string>
-    <string name="manage_app_info">System app info of the work copy</string>
+    <string name="manage_app_info">অফিস কপির সিস্টেম অ্যাপ তথ্য</string>
     <string name="manage_app_info_desc">অফিস প্রোফাইলের কপির স্টোরেজ, ব্যাটারি, অনুমতি ও ফোর্স স্টপ।</string>
     <string name="manage_notifications">অফিস কপির বিজ্ঞপ্তি</string>
     <string name="manage_notifications_desc">অফিস প্রোফাইলের কপির বিজ্ঞপ্তি সেটিংস খোলে।</string>
@@ -389,7 +389,7 @@
     <string name="automation_notification_title">স্বয়ংক্রিয় ফ্রিজ চালু আছে</string>
     <string name="automation_notification_desc">অটোমেশনে যেমন সেট করা আছে, সেই অনুযায়ী Shelter স্ক্রিন বন্ধ হওয়া বা কোনো অফিস অ্যাপ ছেড়ে যাওয়ার দিকে নজর রাখছে।</string>
     <string name="automation_category_api">অন্য অ্যাপ</string>
-    <string name="automation_api">Let other apps control Shelter</string>
+    <string name="automation_api">অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন</string>
     <string name="automation_api_desc">তখন MacroDroid, Tasker ও এমন অ্যাপ ফ্রিজ, আনফ্রিজ, খোলা ও লক করতে পারবে। ডিফল্টভাবে বন্ধ: চালু থাকলে ফোনের যেকোনো অ্যাপ এই অনুরোধ পাঠাতে পারে।</string>
     <string name="automation_api_help">MacroDroid বা Tasker থেকে কীভাবে ব্যবহার করবেন</string>
     <string name="automation_api_help_desc">কাজগুলোর তালিকা ও তাদের প্যারামিটার।</string>
@@ -433,12 +433,12 @@
     <string name="uninstall_guard_explanation">এতে কোনো অধিকার চাওয়া হয় না। এটি শুধু Android-কে দিয়ে Shelter আনইনস্টল আটকে রাখে, যতক্ষণ না আপনি Shelter-এর সেটিংসে সুরক্ষাটি বন্ধ করেন।</string>
 
     <!-- Sending things to the other profile -->
-    <string name="send_to_work">Send to work profile</string>
-    <string name="send_to_personal">Send to personal profile</string>
+    <string name="send_to_work">অফিস প্রোফাইলে পাঠান</string>
+    <string name="send_to_personal">ব্যক্তিগত প্রোফাইলে পাঠান</string>
     <string name="open_in_work">অফিস প্রোফাইলে খুলুন</string>
     <string name="open_in_personal">ব্যক্তিগত প্রোফাইলে খুলুন</string>
     <string name="category_transfer">শেয়ার মেনুতে Shelter</string>
-    <string name="transfer_share_entry">“Send to work / personal profile”</string>
+    <string name="transfer_share_entry">“অফিস / ব্যক্তিগত প্রোফাইলে পাঠান”</string>
     <string name="transfer_share_entry_desc">প্রতিটি অ্যাপের শেয়ার মেনুতে Shelter যোগ করে। ফাইলগুলো অন্য প্রোফাইলের Shelter ফোল্ডারে (Pictures, Movies, Music বা Download) সেভ হয়, টেক্সট যায় তার ক্লিপবোর্ডে।</string>
     <string name="transfer_link_entry">“অফিস / ব্যক্তিগত প্রোফাইলে খুলুন”</string>
     <string name="transfer_link_entry_desc">ওয়েব লিঙ্কের জন্য শেয়ার মেনু ও “এর মাধ্যমে খুলুন” তালিকায় Shelter যোগ করে, যাতে লিঙ্কটি অন্য প্রোফাইলের ব্রাউজারে খোলা যায়। শুধু লিঙ্কে ট্যাপ করলে Android সরাসরি আপনার ডিফল্ট ব্রাউজারে যায়; এই অপশন পেতে শেয়ার বা “এর মাধ্যমে খুলুন” ব্যবহার করুন।</string>
@@ -471,7 +471,7 @@
     <!-- Sync options -->
     <string name="category_sync">অফিস প্রোফাইল থেকে সিঙ্ক করা</string>
     <string name="sync_recordings">স্ক্রিন রেকর্ডিংও সিঙ্ক করুন</string>
-    <string name="sync_recordings_desc">অফিস অ্যাপে করা স্ক্রিন রেকর্ডিং স্ক্রিনশটের মতোই আপনার ব্যক্তিগত প্রোফাইলের একই ফোল্ডারে কপি হয়। “Sync Work Screenshots” চালু থাকতে হবে।</string>
+    <string name="sync_recordings_desc">অফিস অ্যাপে করা স্ক্রিন রেকর্ডিং স্ক্রিনশটের মতোই আপনার ব্যক্তিগত প্রোফাইলের একই ফোল্ডারে কপি হয়। “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু থাকতে হবে।</string>
     <string name="sync_folders">সিঙ্ক করার জন্য আরও ফোল্ডার</string>
     <string name="sync_folders_desc">আপনার বেছে নেওয়া ফোল্ডারের নতুন ছবি ও ভিডিও আপনার ব্যক্তিগত প্রোফাইলের একই ফোল্ডারে কপি হয়।</string>
     <string name="sync_folders_none">অফিস প্রোফাইলে এখনও ছবি বা ভিডিওসহ কোনো ফোল্ডার নেই।</string>
@@ -486,7 +486,7 @@
     <string name="apk_install_failed">অ্যাপটি ইনস্টল করা যায়নি</string>
     <string name="apk_install_no_apk">এই ফাইলের ভেতরে কোনো APK নেই।</string>
     <string name="apk_install_not_apk">একটি APK ফাইল বেছে নিন, অথবা একটি স্প্লিট APK বান্ডল (.apks, .xapk, .apkm)।</string>
-    <string name="apk_install_bundle_needs_shizuku">স্প্লিট APK বান্ডল (.apks, .xapk, .apkm) শুধু Shizuku দিয়ে ইনস্টল করা যায়। Shizuku চালু করুন এবং Shelter-এর সেটিংসে “Clone Apps Using Shizuku” চালু করুন।</string>
+    <string name="apk_install_bundle_needs_shizuku">স্প্লিট APK বান্ডল (.apks, .xapk, .apkm) শুধু Shizuku দিয়ে ইনস্টল করা যায়। Shizuku চালু করুন এবং Shelter-এর সেটিংসে “Shizuku দিয়ে অ্যাপ ক্লোন করুন” চালু করুন।</string>
     <string name="personal_freeze">এখানে ফ্রিজ করুন (Shizuku)</string>
     <string name="personal_unfreeze">এখানে আনফ্রিজ করুন (Shizuku)</string>
     <string name="manage_keyboard">অফিস প্রোফাইলে কীবোর্ড হিসেবে ব্যবহার করুন</string>
@@ -536,7 +536,7 @@
     <string name="dashboard_sync_on">স্ক্রিনশট সিঙ্ক: চালু।</string>
     <string name="dashboard_sync_off">স্ক্রিনশট সিঙ্ক: বন্ধ।</string>
     <string name="tools_whats_new">এই সংস্করণে নতুন কী</string>
-    <string name="whats_new_text">Shelter Plus হলো Honor / MagicOS-এর সমস্যার সমাধানসহ Shelter, তৈরি করেছেন Essam। এই সমাধানগুলোর পাশাপাশি এতে যোগ হয়েছে:\n\n• অফিস প্রোফাইলের শেয়ারিং, গোপনীয়তা, লক ও নেটওয়ার্কের জন্য সেটিংস পেজ\n• সব আনফ্রিজ, একাধিক অ্যাপ বাছাই, গ্রুপ, অ্যাপ পজ করা, অনুমতির নিয়মসহ প্রতিটি অ্যাপের আলাদা পেজ\n• সময়সূচি অনুযায়ী, রিস্টার্টের পর, নির্দিষ্ট সময় পরে বা স্ক্রিন বন্ধ থাকার পর ফ্রিজ\n• কুইক সেটিংস টাইল, আইকনের শর্টকাট, এবং MacroDroid বা Tasker-এর জন্য action\n• Shelter ও অফিস অ্যাপ খোলার জন্য লক, আইকনের ছদ্মবেশ, আনইনস্টল থেকে সুরক্ষা\n• শেয়ার মেনুতে “Send to work / personal profile” এবং অন্য প্রোফাইলে লিঙ্ক খোলা\n• স্ক্রিন রেকর্ডিং ও আরও ফোল্ডারের সিঙ্ক\n• Shizuku দিয়ে: APK ফাইল ও স্প্লিট APK বান্ডল ইনস্টল, ব্যক্তিগত অ্যাপ ফ্রিজ, অফিসের কীবোর্ড বদলানো\n• অফিস অ্যাপের ইন্টারনেট বন্ধ করা, প্রতিটি অ্যাপের ডেটা ব্যবহার\n• এই সেটিংসগুলোর এক্সপোর্ট ও ইমপোর্ট\n\n1.9.1-honor6-এ নতুন:\n\n• অ্যাপ ছেড়ে যাওয়ার নির্দিষ্ট সময় পরে ফ্রিজ, প্রতিটি অ্যাপের জন্য আলাদা নিয়মসহ\n• অফিস প্রোফাইলের ব্যবহৃত স্টোরেজ, মোট ও প্রতিটি অ্যাপের\n• কোন কোন ব্যক্তিগত অ্যাপ অফিসের বিজ্ঞপ্তি পড়তে পারবে, তা বেছে নেওয়া\n• পিকারসহ MacroDroid ও Tasker-এর জন্য একটি প্লাগইন, আর তৈরি রেসিপি\n• “অফিস প্রোফাইলে আমার VPN সেট আপ করুন”\n• শর্টকাট: প্রতিটি বাছাই করা অ্যাপের জন্য একটি, আর হোম স্ক্রিন থেকে হারিয়ে যাওয়াগুলো ফিরিয়ে আনা\n• ব্যক্তিগত অ্যাপ অফিসের ফাইল বাছতে পারে; একটি ব্যক্তিগত ফোল্ডার অফিস প্রোফাইলে কপি করা; ব্যক্তিগত ফোল্ডার এতে সিঙ্ক করা\n• সব অফিস ফাইল বাইরে কপি করা, প্রোফাইল মোছার আগেও\n• নিজে থেকে সেট আপ হয় এমন ফাইল শাটল\n• এক নিশ্চিতকরণেই কাজ করা “অফিস প্রোফাইল মুছুন” টাইল\n\n1.9.1-honor7-এ নতুন:\n\n• অ্যাপটির নাম এখন Shelter Plus\n• ঠিক করা হয়েছে: অফিস অ্যাপের ডেটা ব্যবহার, VPN-এর অবস্থা, ফাইল শাটল দিয়ে ফোল্ডার মোছা\n\nনতুন: Plus ট্যাব\n\n• মোড (কাজ, সপ্তাহান্ত, বাচ্চারা), যা হাতে, সময়সূচিতে বা নিয়ম অনুযায়ী অ্যাপের সেট বদলায়\n• ফোকাস সেশন, দৈনিক সীমা, ঘুমের সময় ও সাপ্তাহিক রিপোর্ট\n• যেসব অ্যাপ লাগবেই কিন্তু ভরসা নেই, তাদের জন্য কোয়ারেন্টাইন: অনুমতি, শুধু খোলা থাকলে ইন্টারনেট, ইনকগনিটো, একবার ব্যবহারের অ্যাপ, ট্র্যাকার স্ক্যান\n• দুটি অ্যাকাউন্ট, দ্বিতীয় কপি থেকে কোড, আপনার ঘড়িতে বিজ্ঞপ্তি, মিউট করা অ্যাপ ও একটি ইতিহাস\n• অফিস অ্যাপে বিজ্ঞাপন ও ট্র্যাকারের জন্য ফিল্টার, লগসহ; প্রতিটি অ্যাপের ইন্টারনেটের সময়; একটি VPN পরীক্ষা\n• ফাইল, অ্যাপ ও ইনস্টলের সহায়ক, নিয়ম, লিঙ্ক ও NFC ট্যাগ, MacroDroid ও Tasker-এর জন্য একটি শর্ত\n• পরিসংখ্যান ও অর্জন, থিম, তালিকার স্টাইল, সহজ ভিউ, ডিম ফোটা\n• স্বাস্থ্য পরীক্ষা, সাহায্যের পেজ, সব সেটিংসে খোঁজা\n• এক ট্যাপে GitHub থেকে আপডেট (শুধু আপনি চাইলে, বা চালু করলে দিনে একবার)\n• নতুন চেহারা ও ছবি, আর আরও ১২টি ভাষা\n\nমূল Shelter থেকে আসছেন? Shelter Plus Switcher অ্যাপ আগে আপনার অফিস অ্যাপের তালিকা সেভ করে রাখে।\n\nপুরোনো সংস্করণ থেকে আপডেট করার পর একবার ফোন রিস্টার্ট করুন: তার আগে Android লক-সংক্রান্ত সেটিংস মানতে চায় না।</string>
+    <string name="whats_new_text">Shelter Plus হলো Honor / MagicOS-এর সমস্যার সমাধানসহ Shelter, তৈরি করেছেন Essam। এই সমাধানগুলোর পাশাপাশি এতে যোগ হয়েছে:\n\n• অফিস প্রোফাইলের শেয়ারিং, গোপনীয়তা, লক ও নেটওয়ার্কের জন্য সেটিংস পেজ\n• সব আনফ্রিজ, একাধিক অ্যাপ বাছাই, গ্রুপ, অ্যাপ পজ করা, অনুমতির নিয়মসহ প্রতিটি অ্যাপের আলাদা পেজ\n• সময়সূচি অনুযায়ী, রিস্টার্টের পর, নির্দিষ্ট সময় পরে বা স্ক্রিন বন্ধ থাকার পর ফ্রিজ\n• কুইক সেটিংস টাইল, আইকনের শর্টকাট, এবং MacroDroid বা Tasker-এর জন্য action\n• Shelter ও অফিস অ্যাপ খোলার জন্য লক, আইকনের ছদ্মবেশ, আনইনস্টল থেকে সুরক্ষা\n• শেয়ার মেনুতে “অফিস / ব্যক্তিগত প্রোফাইলে পাঠান” এবং অন্য প্রোফাইলে লিঙ্ক খোলা\n• স্ক্রিন রেকর্ডিং ও আরও ফোল্ডারের সিঙ্ক\n• Shizuku দিয়ে: APK ফাইল ও স্প্লিট APK বান্ডল ইনস্টল, ব্যক্তিগত অ্যাপ ফ্রিজ, অফিসের কীবোর্ড বদলানো\n• অফিস অ্যাপের ইন্টারনেট বন্ধ করা, প্রতিটি অ্যাপের ডেটা ব্যবহার\n• এই সেটিংসগুলোর এক্সপোর্ট ও ইমপোর্ট\n\n1.9.1-honor6-এ নতুন:\n\n• অ্যাপ ছেড়ে যাওয়ার নির্দিষ্ট সময় পরে ফ্রিজ, প্রতিটি অ্যাপের জন্য আলাদা নিয়মসহ\n• অফিস প্রোফাইলের ব্যবহৃত স্টোরেজ, মোট ও প্রতিটি অ্যাপের\n• কোন কোন ব্যক্তিগত অ্যাপ অফিসের বিজ্ঞপ্তি পড়তে পারবে, তা বেছে নেওয়া\n• পিকারসহ MacroDroid ও Tasker-এর জন্য একটি প্লাগইন, আর তৈরি রেসিপি\n• “অফিস প্রোফাইলে আমার VPN সেট আপ করুন”\n• শর্টকাট: প্রতিটি বাছাই করা অ্যাপের জন্য একটি, আর হোম স্ক্রিন থেকে হারিয়ে যাওয়াগুলো ফিরিয়ে আনা\n• ব্যক্তিগত অ্যাপ অফিসের ফাইল বাছতে পারে; একটি ব্যক্তিগত ফোল্ডার অফিস প্রোফাইলে কপি করা; ব্যক্তিগত ফোল্ডার এতে সিঙ্ক করা\n• সব অফিস ফাইল বাইরে কপি করা, প্রোফাইল মোছার আগেও\n• নিজে থেকে সেট আপ হয় এমন ফাইল শাটল\n• এক নিশ্চিতকরণেই কাজ করা “অফিস প্রোফাইল মুছুন” টাইল\n\n1.9.1-honor7-এ নতুন:\n\n• অ্যাপটির নাম এখন Shelter Plus\n• ঠিক করা হয়েছে: অফিস অ্যাপের ডেটা ব্যবহার, VPN-এর অবস্থা, ফাইল শাটল দিয়ে ফোল্ডার মোছা\n\nনতুন: Plus ট্যাব\n\n• মোড (কাজ, সপ্তাহান্ত, বাচ্চারা), যা হাতে, সময়সূচিতে বা নিয়ম অনুযায়ী অ্যাপের সেট বদলায়\n• ফোকাস সেশন, দৈনিক সীমা, ঘুমের সময় ও সাপ্তাহিক রিপোর্ট\n• যেসব অ্যাপ লাগবেই কিন্তু ভরসা নেই, তাদের জন্য কোয়ারেন্টাইন: অনুমতি, শুধু খোলা থাকলে ইন্টারনেট, ইনকগনিটো, একবার ব্যবহারের অ্যাপ, ট্র্যাকার স্ক্যান\n• দুটি অ্যাকাউন্ট, দ্বিতীয় কপি থেকে কোড, আপনার ঘড়িতে বিজ্ঞপ্তি, মিউট করা অ্যাপ ও একটি ইতিহাস\n• অফিস অ্যাপে বিজ্ঞাপন ও ট্র্যাকারের জন্য ফিল্টার, লগসহ; প্রতিটি অ্যাপের ইন্টারনেটের সময়; একটি VPN পরীক্ষা\n• ফাইল, অ্যাপ ও ইনস্টলের সহায়ক, নিয়ম, লিঙ্ক ও NFC ট্যাগ, MacroDroid ও Tasker-এর জন্য একটি শর্ত\n• পরিসংখ্যান ও অর্জন, থিম, তালিকার স্টাইল, সহজ ভিউ, ডিম ফোটা\n• স্বাস্থ্য পরীক্ষা, সাহায্যের পেজ, সব সেটিংসে খোঁজা\n• এক ট্যাপে GitHub থেকে আপডেট (শুধু আপনি চাইলে, বা চালু করলে দিনে একবার)\n• নতুন চেহারা ও ছবি, আর আরও ১২টি ভাষা\n\nমূল Shelter থেকে আসছেন? Shelter Plus Switcher অ্যাপ আগে আপনার অফিস অ্যাপের তালিকা সেভ করে রাখে।\n\nপুরোনো সংস্করণ থেকে আপডেট করার পর একবার ফোন রিস্টার্ট করুন: তার আগে Android লক-সংক্রান্ত সেটিংস মানতে চায় না।</string>
     <string name="tools_category_backup">ব্যাকআপ</string>
     <string name="tools_export">Shelter-এর সেটিংস এক্সপোর্ট করুন</string>
     <string name="tools_export_desc">অটো ফ্রিজ তালিকা, গ্রুপ, সুইচ, বিধিনিষেধ, অটোমেশন ও সিঙ্কের অপশন, একটি ফাইলে। কোনো অ্যাপ বা অ্যাপের ডেটা নয়।</string>
@@ -656,7 +656,7 @@
     </plurals>
     <string name="recipes">তৈরি রেসিপি</string>
     <string name="recipes_desc">MacroDroid ও Tasker-এর জন্য উদাহরণ, ধাপে ধাপে।</string>
-    <string name="recipes_text">MacroDroid-এ Shelter পাবেন Add action, Applications, “Tasker / Locale plugin”, Shelter-এ। Tasker-এ এটি আছে Plugin, Shelter-এ। যে স্ক্রিন খোলে, সেখানে Shelter কী করবে তা বেছে নিন।\n\n১. বাড়ি থেকে বেরোলে অফিস অ্যাপ ফ্রিজ করুন\nট্রিগার: Wi-Fi SSID transition, বাড়ির নেটওয়ার্ক থেকে বিচ্ছিন্ন।\nঅ্যাকশন: Shelter, “সব অফিস অ্যাপ ফ্রিজ করুন”।\n\n২. ফিরে এলে সেগুলো আনফ্রিজ করুন\nট্রিগার: Wi-Fi SSID transition, বাড়ির নেটওয়ার্কে যুক্ত।\nঅ্যাকশন: Shelter, “সব আনফ্রিজ করুন”।\n\n৩. ঘুমের সময়\nট্রিগার: Day / time, প্রতিদিন ২৩:০০-এ।\nঅ্যাকশন: Shelter, “অটো ফ্রিজ তালিকা ফ্রিজ করে লক করুন”।\n(Shelter নিজেও এটি করতে পারে: অটোমেশন, “প্রতিদিন যে সময়ে ফ্রিজ হবে”।)\n\n৪. এমন ব্যাংকিং অ্যাপ, যা শুধু ব্যবহারের সময় জেগে থাকে\nট্রিগার: Shortcut launched, অথবা MacroDroid-এর একটি কুইক সেটিংস টাইল।\nঅ্যাকশন: Shelter, “একটি অ্যাপ আনফ্রিজ করুন”, অ্যাপটি বেছে নিন, “১৫ মিনিটের জন্য”।\n\n৫. ব্যাটারি কম হলে একটি গ্রুপ ফ্রিজ করুন\nট্রিগার: Battery level, ২০ শতাংশের নিচে।\nঅ্যাকশন: Shelter, “একটি গ্রুপ ফ্রিজ করুন”, গ্রুপটি বেছে নিন।\n\n৬. শুধু চার্জ হওয়ার সময় স্ক্রিনশট সিঙ্ক\nট্রিগার: Power connected। অ্যাকশন: Shelter, “স্ক্রিনশট সিঙ্ক চালু”।\nদ্বিতীয় ম্যাক্রো: Power disconnected, “স্ক্রিনশট সিঙ্ক বন্ধ”।\n\nএগুলোর সবগুলোর জন্য “Let other apps control Shelter” চালু থাকতে হবে, আর Shelter-এর “অন্য অ্যাপের ওপরে দেখানো” অনুমতি লাগবে, যাতে স্ক্রিনে না থাকা অবস্থাতেও এটি কাজ করতে পারে।</string>
+    <string name="recipes_text">MacroDroid-এ Shelter পাবেন Add action, Applications, “Tasker / Locale plugin”, Shelter-এ। Tasker-এ এটি আছে Plugin, Shelter-এ। যে স্ক্রিন খোলে, সেখানে Shelter কী করবে তা বেছে নিন।\n\n১. বাড়ি থেকে বেরোলে অফিস অ্যাপ ফ্রিজ করুন\nট্রিগার: Wi-Fi SSID transition, বাড়ির নেটওয়ার্ক থেকে বিচ্ছিন্ন।\nঅ্যাকশন: Shelter, “সব অফিস অ্যাপ ফ্রিজ করুন”।\n\n২. ফিরে এলে সেগুলো আনফ্রিজ করুন\nট্রিগার: Wi-Fi SSID transition, বাড়ির নেটওয়ার্কে যুক্ত।\nঅ্যাকশন: Shelter, “সব আনফ্রিজ করুন”।\n\n৩. ঘুমের সময়\nট্রিগার: Day / time, প্রতিদিন ২৩:০০-এ।\nঅ্যাকশন: Shelter, “অটো ফ্রিজ তালিকা ফ্রিজ করে লক করুন”।\n(Shelter নিজেও এটি করতে পারে: অটোমেশন, “প্রতিদিন যে সময়ে ফ্রিজ হবে”।)\n\n৪. এমন ব্যাংকিং অ্যাপ, যা শুধু ব্যবহারের সময় জেগে থাকে\nট্রিগার: Shortcut launched, অথবা MacroDroid-এর একটি কুইক সেটিংস টাইল।\nঅ্যাকশন: Shelter, “একটি অ্যাপ আনফ্রিজ করুন”, অ্যাপটি বেছে নিন, “১৫ মিনিটের জন্য”।\n\n৫. ব্যাটারি কম হলে একটি গ্রুপ ফ্রিজ করুন\nট্রিগার: Battery level, ২০ শতাংশের নিচে।\nঅ্যাকশন: Shelter, “একটি গ্রুপ ফ্রিজ করুন”, গ্রুপটি বেছে নিন।\n\n৬. শুধু চার্জ হওয়ার সময় স্ক্রিনশট সিঙ্ক\nট্রিগার: Power connected। অ্যাকশন: Shelter, “স্ক্রিনশট সিঙ্ক চালু”।\nদ্বিতীয় ম্যাক্রো: Power disconnected, “স্ক্রিনশট সিঙ্ক বন্ধ”।\n\nএগুলোর সবগুলোর জন্য “অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন” চালু থাকতে হবে, আর Shelter-এর “অন্য অ্যাপের ওপরে দেখানো” অনুমতি লাগবে, যাতে স্ক্রিনে না থাকা অবস্থাতেও এটি কাজ করতে পারে।</string>
 
     <!-- Shortcuts that survive -->
     <string name="batch_shortcuts">প্রতিটি অ্যাপের জন্য একটি শর্টকাট</string>
@@ -678,8 +678,8 @@
     <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
     <string name="category_sync_to_work">অফিস প্রোফাইলের ভেতরে</string>
     <string name="sync_to_work_folders">অফিস প্রোফাইলে সিঙ্ক করা ব্যক্তিগত ফোল্ডার</string>
-    <string name="sync_to_work_folders_desc">আপনার বেছে নেওয়া ফোল্ডারের নতুন ছবি ও ভিডিও অফিস প্রোফাইলের একই ফোল্ডারে কপি হয়। “Sync Work Screenshots” চালু থাকতে হবে।</string>
-    <string name="sync_to_work_needs_sync">আগে “Sync Work Screenshots” চালু করুন। এটি দুই প্রোফাইলের মধ্যে সেই সংযোগ রাখে, যা এখানে ব্যবহার হয়।</string>
+    <string name="sync_to_work_folders_desc">আপনার বেছে নেওয়া ফোল্ডারের নতুন ছবি ও ভিডিও অফিস প্রোফাইলের একই ফোল্ডারে কপি হয়। “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু থাকতে হবে।</string>
+    <string name="sync_to_work_needs_sync">আগে “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু করুন। এটি দুই প্রোফাইলের মধ্যে সেই সংযোগ রাখে, যা এখানে ব্যবহার হয়।</string>
     <string name="sync_to_work_permission">Shelter আপনার ছবি ও ভিডিও দেখতে পাচ্ছে না। অনুমতি দিন (সবগুলোর, শুধু কিছু বাছাই করা নয়), তারপর আবার চেষ্টা করুন।</string>
     <string name="sync_to_work_none">আপনার ব্যক্তিগত প্রোফাইলে এখনও ছবি বা ভিডিওসহ কোনো ফোল্ডার নেই।</string>
     <string name="copy_folder">একটি ব্যক্তিগত ফোল্ডার অফিস প্রোফাইলে কপি করুন</string>

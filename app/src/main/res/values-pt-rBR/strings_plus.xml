@@ -896,4 +896,15 @@
     <string name="look_simple_desc">A aba Plus mostra só os recursos do dia a dia. Todo o resto continua onde está e volta quando você desativa isto.</string>
     <string name="hub_show_all">Mostrar todos os recursos</string>
     <string name="hub_show_all_desc">A visualização simples está ativada. Toque para ver tudo.</string>
+    <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->
+    <string name="api_events">Avisar os apps de automação sobre o que acontece</string>
+    <string name="api_events_desc">Mudanças de modo, sessões de foco, apps suspensos ou reativados, limites atingidos, apps novos, atualizações. Enviado como um broadcast que qualquer app pode receber. Eventos do perfil de trabalho precisam de \"Sincronizar capturas de tela do trabalho\".</string>
+    <string name="api_dangerous">Permitir comandos que podem apagar ou expor dados</string>
+    <string name="api_dangerous_desc">Apagar o perfil, limpar dados de apps, certificados, o histórico de notificações, o registro do filtro e afins. Desativado: os outros apps recebem \"não permitido\" para esses comandos.</string>
+    <string name="api_dangerous_confirm">Qualquer app que você deixar controlar o Shelter poderá então excluir o perfil de trabalho, limpar os dados dos apps de trabalho, instalar certificados ou ler seu histórico de notificações de trabalho. Só ative isto se você confiar em todos os apps de automação deste celular.</string>
+    <string name="api_dangerous_yes">Permitir</string>
+    <string name="api_dangerous_off">Este comando pode apagar ou expor dados. Ative primeiro \"Permitir comandos que podem apagar ou expor dados\" no Shelter (Automação).</string>
+    <string name="api_lock_refused">O bloqueio do Shelter não foi respondido</string>
+    <string name="api_docs">Todos os comandos para apps de automação</string>
+    <string name="api_docs_desc">A lista completa com exemplos para MacroDroid, Tasker e adb (abre o GitHub)</string>
 </resources>

@@ -192,7 +192,7 @@
     <string name="quarantine_check_apk_desc">اس پر کس کے دستخط ہیں، اور کیا یہ آپ کے پاس موجود ایپ سے ملتی ہے</string>
     <string name="quarantine_sending">پروفائلز کے درمیان بھیجنا</string>
     <string name="quarantine_strip_location">تصاویر سے مقام ہٹائیں</string>
-    <string name="quarantine_strip_location_desc">“Send to work / personal profile” راستے میں تصاویر سے GPS مقام اور کیمرے کی تفصیلات ہٹا دیتا ہے</string>
+    <string name="quarantine_strip_location_desc">“دفتری / ذاتی پروفائل میں بھیجیں” راستے میں تصاویر سے GPS مقام اور کیمرے کی تفصیلات ہٹا دیتا ہے</string>
 
     <string name="group_camera">کیمرا</string>
     <string name="group_microphone">مائیکروفون</string>
@@ -419,7 +419,7 @@
     <string name="dual_compat">کیا کام کرتا ہے</string>
     <string name="dual_compat_list">دفتری کاپیوں کی معلوم حدود</string>
     <string name="dual_compat_list_desc">بینک، ادائیگیاں، گھڑیاں، گاڑیاں</string>
-    <string name="dual_compat_text">• جو ایپس SMS سے تصدیق کرتی ہیں (بہت سے بینک، UPI اور ادائیگی کی ایپس): دفتری کاپی SMS نہیں پڑھ سکتی۔ کوڈ ٹائپ کریں، “تصدیقی کوڈز کاپی کریں” استعمال کریں، یا ایپ کو ذاتی رکھیں۔\n• ٹیپ کر کے ادائیگی: Android ایک وقت میں صرف ایک پروفائل کو ادائیگی کرنے دیتا ہے؛ دفتری پروفائل میں والیٹس کے لیے ترتیبات میں “Payment Service Stub” موجود ہے۔\n• ذاتی پروفائل کی اسمارٹ واچ ایپس دفتری اطلاعات نہیں دیکھتیں: اطلاعات کے تحت “آپ کی گھڑی پر” استعمال کریں۔\n• Android Auto اور اس جیسی کار اسکرینز صرف ذاتی ایپس دکھاتی ہیں۔\n• کچھ ایپس کسی بھی دفتری پروفائل میں چلنے سے انکار کرتی ہیں اور یہ بتا دیتی ہیں۔ Shelter میں کوئی چیز اسے نہیں بدل سکتی۔\n• اکاؤنٹس: ہر کاپی الگ سے سائن ان ہوتی ہے۔ ایک سے سائن آؤٹ کرنے سے دوسری پر کوئی اثر نہیں پڑتا۔</string>
+    <string name="dual_compat_text">• جو ایپس SMS سے تصدیق کرتی ہیں (بہت سے بینک، UPI اور ادائیگی کی ایپس): دفتری کاپی SMS نہیں پڑھ سکتی۔ کوڈ ٹائپ کریں، “تصدیقی کوڈز کاپی کریں” استعمال کریں، یا ایپ کو ذاتی رکھیں۔\n• ٹیپ کر کے ادائیگی: Android ایک وقت میں صرف ایک پروفائل کو ادائیگی کرنے دیتا ہے؛ دفتری پروفائل میں والیٹس کے لیے ترتیبات میں “ادائیگی سروس اسٹب” موجود ہے۔\n• ذاتی پروفائل کی اسمارٹ واچ ایپس دفتری اطلاعات نہیں دیکھتیں: اطلاعات کے تحت “آپ کی گھڑی پر” استعمال کریں۔\n• Android Auto اور اس جیسی کار اسکرینز صرف ذاتی ایپس دکھاتی ہیں۔\n• کچھ ایپس کسی بھی دفتری پروفائل میں چلنے سے انکار کرتی ہیں اور یہ بتا دیتی ہیں۔ Shelter میں کوئی چیز اسے نہیں بدل سکتی۔\n• اکاؤنٹس: ہر کاپی الگ سے سائن ان ہوتی ہے۔ ایک سے سائن آؤٹ کرنے سے دوسری پر کوئی اثر نہیں پڑتا۔</string>
 
     <!-- Notifications -->
     <string name="notif_intro">دفتری ایپس کی اطلاعات: آپ کی اسمارٹ واچ پر، ایپ بہ ایپ خاموش، اور آپ کے فون پر قابلِ تلاش ہسٹری میں محفوظ۔</string>
@@ -430,8 +430,8 @@
     <string name="notif_watch">آپ کی گھڑی پر</string>
     <string name="notif_relay">دفتری اطلاعات ذاتی پروفائل میں دکھائیں</string>
     <string name="notif_relay_desc">پھر واچ ایپس، کار ایپس اور ذاتی پروفائل کے دوسرے ریڈرز بھی انہیں دیکھ سکتے ہیں۔ کسی پر ٹیپ کرنے سے دفتری ایپ کھلتی ہے۔</string>
-    <string name="notif_relay_needs_sync">یہ دونوں پروفائلز کے درمیان اس کنکشن کو استعمال کرتا ہے جسے “Sync Work Screenshots” کھلا رکھتا ہے۔ اسے بھی آن کریں (ترتیبات)، ورنہ کچھ آگے نہیں جائے گا۔</string>
-    <string name="notif_relay_no_link">ابھی ذاتی پروفائل سے کوئی کنکشن نہیں۔ ترتیبات میں “Sync Work Screenshots” آن کریں۔</string>
+    <string name="notif_relay_needs_sync">یہ دونوں پروفائلز کے درمیان اس کنکشن کو استعمال کرتا ہے جسے “دفتری اسکرین شاٹس سنک کریں” کھلا رکھتا ہے۔ اسے بھی آن کریں (ترتیبات)، ورنہ کچھ آگے نہیں جائے گا۔</string>
+    <string name="notif_relay_no_link">ابھی ذاتی پروفائل سے کوئی کنکشن نہیں۔ ترتیبات میں “دفتری اسکرین شاٹس سنک کریں” آن کریں۔</string>
     <string name="relay_channel">دفتری اطلاعات (کاپیاں)</string>
     <string name="relay_channel_desc">دفتری اطلاعات کی کاپیاں، گھڑیوں اور ذاتی پروفائل کے دوسرے ریڈرز کے لیے</string>
     <string name="relay_subtext">دفتر</string>
@@ -470,7 +470,7 @@
     <string name="battery_open_app_info">Shelter کی ایپ کی معلومات</string>
     <string name="battery_open_app_info_desc">Shelter کی بیٹری اور بیک گراؤنڈ ترتیبات</string>
     <string name="battery_open_work_apps">دفتری ایپس</string>
-    <string name="battery_open_work_apps_desc">Shelter ٹیب میں کسی دفتری ایپ کا انتظام والا صفحہ کھولیں، پھر “System app info of the work copy”</string>
+    <string name="battery_open_work_apps_desc">Shelter ٹیب میں کسی دفتری ایپ کا انتظام والا صفحہ کھولیں، پھر “دفتری کاپی کی سسٹم ایپ معلومات”</string>
 
     <!-- Lists -->
     <string name="list_banner_ok">سمجھ گیا</string>
@@ -564,8 +564,8 @@
     <string name="apps_from_link_desc">کسی APK یا ڈاؤن لوڈ صفحے کا پتا پیسٹ کریں؛ یہ دفتری پروفائل کے براؤزر میں کھلتا ہے، اس لیے ڈاؤن لوڈ وہیں پہنچتا ہے</string>
     <string name="apps_updates_downloads">Download میں اپ ڈیٹس</string>
     <string name="apps_updates_downloads_desc">آپ کے Download فولڈر میں ان ایپس کی نئی APK فائلیں جو صرف دفتری پروفائل میں ہیں</string>
-    <string name="apps_updates_needs_shizuku">یہ Shizuku کے ذریعے انسٹال ہوتا ہے۔ Shizuku شروع کریں اور ترتیبات میں “Clone Apps Using Shizuku” آن کریں۔</string>
-    <string name="apps_updates_needs_files">Download میں دیکھنے کے لیے Shelter کو آپ کی ذاتی پروفائل میں تمام فائلوں تک رسائی درکار ہے۔ فائل شٹل آن کریں (ترتیبات)، جو یہ رسائی مانگتا ہے، یا اپ ڈیٹ “Install APK into Shelter” سے انسٹال کریں۔</string>
+    <string name="apps_updates_needs_shizuku">یہ Shizuku کے ذریعے انسٹال ہوتا ہے۔ Shizuku شروع کریں اور ترتیبات میں “Shizuku سے ایپس کلون کریں” آن کریں۔</string>
+    <string name="apps_updates_needs_files">Download میں دیکھنے کے لیے Shelter کو آپ کی ذاتی پروفائل میں تمام فائلوں تک رسائی درکار ہے۔ فائل شٹل آن کریں (ترتیبات)، جو یہ رسائی مانگتا ہے، یا اپ ڈیٹ “Shelter میں APK انسٹال کریں” سے انسٹال کریں۔</string>
     <string name="apps_updates_none">Download میں صرف دفتری پروفائل والی ایپس کی کوئی نئی APK فائل نہیں۔</string>
     <string name="apps_updates_found">اپ ڈیٹ انسٹال کریں</string>
 
@@ -632,13 +632,13 @@
     <string name="health_restart_desc">اپ ڈیٹ کے بعد، کچھ لاک ترتیبات کے لیے فون کو ایک بار ری اسٹارٹ کرنا پڑتا ہے۔</string>
     <string name="health_shizuku">Shizuku</string>
     <string name="health_shizuku_ok">چل رہا ہے۔</string>
-    <string name="health_shizuku_off">“Clone Apps Using Shizuku” آن ہے، لیکن Shizuku نہیں چل رہا۔ اسے Shizuku ایپ میں شروع کریں (ری اسٹارٹ کے بعد اسے شروع ہونے کے لیے Wi-Fi چاہیے)۔</string>
+    <string name="health_shizuku_off">“Shizuku سے ایپس کلون کریں” آن ہے، لیکن Shizuku نہیں چل رہا۔ اسے Shizuku ایپ میں شروع کریں (ری اسٹارٹ کے بعد اسے شروع ہونے کے لیے Wi-Fi چاہیے)۔</string>
     <string name="health_usage">دفتری پروفائل میں استعمال تک رسائی</string>
     <string name="health_usage_desc">چھوڑنے کے بعد منجمد کرنے، حدوں، قرنطینہ اور اعداد و شمار کے لیے درکار۔</string>
     <string name="health_listener">دفتری پروفائل میں اطلاع تک رسائی</string>
     <string name="health_listener_desc">واچ ریلے اور خاموش ایپس کے لیے درکار، جو آپ استعمال کرتے ہیں۔</string>
     <string name="health_link">پروفائلز کے درمیان کنکشن</string>
-    <string name="health_link_desc">واچ ریلے کے لیے “Sync Work Screenshots” آن ہونا ضروری ہے (ترتیبات)۔</string>
+    <string name="health_link_desc">واچ ریلے کے لیے “دفتری اسکرین شاٹس سنک کریں” آن ہونا ضروری ہے (ترتیبات)۔</string>
     <string name="health_notifications">Shelter اطلاعات دکھا سکتا ہے</string>
     <string name="health_notifications_desc">کوڈز، واچ ریلے، اپ ڈیٹس اور رپورٹس اطلاعات کے طور پر دکھائی جاتی ہیں۔</string>
     <string name="health_codes">کوڈ ریلے کے پاس اطلاع تک رسائی ہے</string>
@@ -669,7 +669,7 @@
     <string name="help_freezing_text">منجمد ایپ مکمل طور پر بند ہو جاتی ہے: یہ چل نہیں سکتی، اطلاعات نہیں دکھا سکتی اور غیر منجمد کرنے تک ہوم اسکرین سے غائب رہتی ہے۔ اس کا ڈیٹا برقرار رہتا ہے۔\n\nموقوف ایپ کا آئیکن رہتا ہے لیکن وہ کھل نہیں سکتی اور خاموش رہتی ہے۔\n\nکسی ایپ کو آپ کو ٹریک کرنے یا بیک گراؤنڈ میں بیٹری ختم کرنے سے روکنے کا Android پر سب سے مضبوط طریقہ منجمد کرنا ہے۔</string>
     <string name="help_cloning">ایپس کلون کرنا</string>
     <string name="help_cloning_desc">کسی ایپ کو دفتری پروفائل میں ڈالنا</string>
-    <string name="help_cloning_text">کلون کرنے سے کسی ایپ کی دوسری، آزاد کاپی دفتری پروفائل میں آ جاتی ہے۔ دونوں کاپیاں ایک ہی ایپ ہیں جو ایک بار محفوظ ہوتی ہے، لیکن ہر ایک کا اپنا ڈیٹا ہوتا ہے اور وہ الگ اکاؤنٹ سے سائن ان ہو سکتی ہے۔\n\nجن فونز کا انسٹالر انکار کرتا ہے (کچھ Honor اور Huawei فون)، ان پر ترتیبات میں “Clone Apps Using Shizuku” آن کریں۔</string>
+    <string name="help_cloning_text">کلون کرنے سے کسی ایپ کی دوسری، آزاد کاپی دفتری پروفائل میں آ جاتی ہے۔ دونوں کاپیاں ایک ہی ایپ ہیں جو ایک بار محفوظ ہوتی ہے، لیکن ہر ایک کا اپنا ڈیٹا ہوتا ہے اور وہ الگ اکاؤنٹ سے سائن ان ہو سکتی ہے۔\n\nجن فونز کا انسٹالر انکار کرتا ہے (کچھ Honor اور Huawei فون)، ان پر ترتیبات میں “Shizuku سے ایپس کلون کریں” آن کریں۔</string>
     <string name="help_guides">گائیڈز</string>
     <string name="help_keyboard">دفتری پروفائل میں کی بورڈ</string>
     <string name="help_keyboard_desc">دفتری ایپس کی اپنی کی بورڈ فہرست ہوتی ہے</string>
@@ -679,7 +679,7 @@
     <string name="help_shizuku_text">Shizuku ایک مفت ایپ ہے جو دوسری ایپس کو آپ کی اجازت سے، روٹ کے بغیر، چند سسٹم کمانڈز چلانے دیتی ہے۔ Shelter اسے سسٹم انسٹالر کے بغیر ایپس کلون کرنے، APK فائلیں دفتری پروفائل میں انسٹال کرنے، دفتری پروفائل کے اندر خود کو رسائیاں دینے، اور ذاتی ایپس بند کرنے کے لیے استعمال کرتا ہے۔\n\nروٹ کے بغیر، Shizuku وائرلیس ڈیبگنگ کے ذریعے شروع ہوتا ہے، جس کے لیے Wi-Fi چاہیے، اور ہر ری اسٹارٹ کے بعد اسے دوبارہ شروع کرنا پڑتا ہے۔</string>
     <string name="help_screenshots">پروفائلز کے درمیان اسکرین شاٹس اور فائلیں</string>
     <string name="help_screenshots_desc">سنک، شیئر، فائل شٹل</string>
-    <string name="help_screenshots_text">• “Sync Work Screenshots” دفتری ایپس کے اسکرین شاٹس آپ کی گیلری اور کلپ بورڈ میں کاپی کرتا ہے۔\n• “Send to work / personal profile” ہر شیئر مینو میں نظر آتا ہے۔\n• فائل شٹل ہر پروفائل کی فائلیں دوسری پروفائل کی فائلز ایپ میں دکھاتا ہے۔\n• فائلیں (Plus ٹیب) فولڈر سنک، فولڈرز کی منتقلی اور شیئر مینو میں دفتری ایپس شامل کرتا ہے۔</string>
+    <string name="help_screenshots_text">• “دفتری اسکرین شاٹس سنک کریں” دفتری ایپس کے اسکرین شاٹس آپ کی گیلری اور کلپ بورڈ میں کاپی کرتا ہے۔\n• “دفتری / ذاتی پروفائل میں بھیجیں” ہر شیئر مینو میں نظر آتا ہے۔\n• فائل شٹل ہر پروفائل کی فائلیں دوسری پروفائل کی فائلز ایپ میں دکھاتا ہے۔\n• فائلیں (Plus ٹیب) فولڈر سنک، فولڈرز کی منتقلی اور شیئر مینو میں دفتری ایپس شامل کرتا ہے۔</string>
     <string name="help_switching">اصل Shelter سے آنا</string>
     <string name="help_switching_desc">کم سے کم نقصان کے ساتھ کیسے منتقل ہوں</string>
     <string name="help_switching_text">اصل Shelter اور Shelter Plus پر مختلف کیز سے دستخط ہیں، اس لیے Android ایک کو دوسرے میں اپ ڈیٹ نہیں کر سکتا، اور دفتری پروفائل اسی ایپ کی ہوتی ہے جس نے اسے بنایا۔\n\n1۔ اصل Shelter میں، اگر یہ سہولت ہو تو اپنی دفتری ایپس کی فہرست ایکسپورٹ کریں، یا انہیں نوٹ کر لیں؛ جو فائلیں چاہییں وہ دفتری پروفائل سے باہر کاپی کر لیں۔\n2۔ دفتری پروفائل ہٹائیں (ترتیبات، اکاؤنٹس، دفتری پروفائل، ہٹائیں)۔\n3۔ اصل Shelter ان انسٹال کریں اور Shelter Plus انسٹال کریں۔\n4۔ Shelter Plus سیٹ اپ کریں، پھر Plus ٹیب، ایپس اور انسٹالیشن، “فہرست سے دفتری پروفائل دوبارہ بنائیں” آپ کی فہرست کی ہر چیز ایک ساتھ کلون کر دیتا ہے۔\n\nپرانی دفتری ایپس کے اندر کا ڈیٹا (چیٹس، لاگ انز) کوئی بھی ایپ روٹ کے بغیر منتقل نہیں کر سکتی؛ دوبارہ سائن ان کریں یا ہر ایپ کا اپنا بیک اپ استعمال کریں۔</string>
@@ -707,7 +707,7 @@
     <string name="help_recipes">MacroDroid اور Tasker کے لیے ترکیبیں</string>
     <string name="help_recipes_more">مزید ترکیبیں</string>
     <string name="help_recipes_more_desc">Shelter کے پلگ ان اور شرائط استعمال کرنے والے آئیڈیاز</string>
-    <string name="help_recipes_text">• دفتر پہنچنا (Wi-Fi نیٹ ورک): Shelter پلگ ان، “Unfreeze a group”: کام۔ نکلنا: “Freeze a group”۔\n• گاڑی کا Bluetooth جڑ جائے: دفتری پروفائل میں اپنی نیویگیشن ایپ غیر منجمد کریں۔\n• سونے کا وقت (وقت 23:00): “Freeze the Auto Freeze list and lock”۔\n• جب تک Shelter کی شرط “فوکس سیشن جاری ہے” درست ہو: ڈسٹرب نہ کریں آن کریں۔\n• جب تک Shelter کی شرط “موڈ کام آن ہے” درست ہو: رنگ ٹون کو وائبریٹ پر کریں۔\n• رات کو فون چارج ہو رہا ہو: ہر دفتری ایپ منجمد کریں؛ صبح چارجر نکالا جائے: سب کچھ غیر منجمد کریں۔\n\nShelter ان میں سے زیادہ تر کام خود بھی کر سکتا ہے: آٹومیشن، اصول۔</string>
+    <string name="help_recipes_text">• دفتر پہنچنا (Wi-Fi نیٹ ورک): Shelter پلگ ان، “کوئی گروپ غیر منجمد کریں”: کام۔ نکلنا: “کوئی گروپ منجمد کریں”۔\n• گاڑی کا Bluetooth جڑ جائے: دفتری پروفائل میں اپنی نیویگیشن ایپ غیر منجمد کریں۔\n• سونے کا وقت (وقت 23:00): “آٹو فریز فہرست منجمد کریں اور لاک کریں”۔\n• جب تک Shelter کی شرط “فوکس سیشن جاری ہے” درست ہو: ڈسٹرب نہ کریں آن کریں۔\n• جب تک Shelter کی شرط “موڈ کام آن ہے” درست ہو: رنگ ٹون کو وائبریٹ پر کریں۔\n• رات کو فون چارج ہو رہا ہو: ہر دفتری ایپ منجمد کریں؛ صبح چارجر نکالا جائے: سب کچھ غیر منجمد کریں۔\n\nShelter ان میں سے زیادہ تر کام خود بھی کر سکتا ہے: آٹومیشن، اصول۔</string>
     <string name="help_community">کمیونٹی</string>
     <string name="help_report_desc">فون رپورٹ کے ساتھ</string>
     <string name="help_contributors">کریڈٹس</string>
@@ -809,7 +809,7 @@
     <string name="rules_note">ان ٹرگرز کے لیے جنہیں Shelter نہیں دیکھ سکتا (کسی جگہ پہنچنا، ذاتی پروفائل کا کیلنڈر، NFC ٹیگ)، Shelter کے پلگ ان کے ساتھ MacroDroid یا Tasker استعمال کریں، یا نیچے دیے گئے لنکس۔</string>
     <string name="links_title">وہ لنکس جو Shelter کے کام چلاتے ہیں</string>
     <string name="links_desc">ہوم اسکرین ایپس، NFC ٹیگز اور آٹومیشن کے لیے: shelterplus://…</string>
-    <string name="links_text">یہ لنکس تب کام کرتے ہیں جب “Let other apps control Shelter” آن ہو:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (خالی نام: کوئی موڈ نہیں)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE ایپ کا پیکیج نام ہے، جو Shelter ٹیب میں اس کے نام کے نیچے دکھایا جاتا ہے۔</string>
+    <string name="links_text">یہ لنکس تب کام کرتے ہیں جب “دوسری ایپس کو Shelter کنٹرول کرنے دیں” آن ہو:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (خالی نام: کوئی موڈ نہیں)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE ایپ کا پیکیج نام ہے، جو Shelter ٹیب میں اس کے نام کے نیچے دکھایا جاتا ہے۔</string>
     <string name="nfc_entry">NFC ٹیگ لکھیں</string>
     <string name="nfc_entry_desc">منجمد، غیر منجمد، فوکس یا موڈ بدلنے کے لیے ٹیگ کو فون سے چھوئیں</string>
     <string-array name="nfc_actions">
@@ -824,7 +824,7 @@
     <string name="nfc_title">NFC ٹیگ</string>
     <string name="nfc_none">اس فون میں NFC نہیں ہے۔</string>
     <string name="nfc_off">NFC بند ہے۔ اسے فوری ترتیبات میں آن کریں، پھر یہ دوبارہ کھولیں۔</string>
-    <string name="nfc_hold">NFC ٹیگ کو فون کی پشت سے لگائیں تاکہ اس پر “%1$s” لکھا جائے۔\n\nبعد میں ٹیگ کو چھونے سے یہ چلے گا، بشرطیکہ “Let other apps control Shelter” آن ہو۔</string>
+    <string name="nfc_hold">NFC ٹیگ کو فون کی پشت سے لگائیں تاکہ اس پر “%1$s” لکھا جائے۔\n\nبعد میں ٹیگ کو چھونے سے یہ چلے گا، بشرطیکہ “دوسری ایپس کو Shelter کنٹرول کرنے دیں” آن ہو۔</string>
     <string name="nfc_done">ہو گیا۔ ٹیگ تیار ہے۔</string>
     <string name="nfc_read_only">یہ ٹیگ لاک ہے اور اس پر لکھا نہیں جا سکتا۔</string>
     <string name="nfc_too_small">یہ ٹیگ بہت چھوٹا ہے۔</string>
@@ -832,7 +832,7 @@
     <string name="nfc_failed">ٹیگ پر لکھا نہیں جا سکا۔ اسے ساکن رکھیں اور دوبارہ کوشش کریں۔</string>
     <string name="condition_entry">MacroDroid اور Tasker کے لیے شرائط</string>
     <string name="condition_entry_desc">انہیں “Shelter کا کوئی موڈ آن ہے” یا “فوکس سیشن جاری ہے” کا انتظار کرنے دیں</string>
-    <string name="condition_entry_text">MacroDroid میں ایک پابندی (Constraint) شامل کریں (یا Tasker میں ایک State) جس کی قسم “Tasker/Locale Plugin” ہو، اور “Shelter Plus کی شرط” چنیں۔ کوئی موڈ چنیں، یا “فوکس سیشن جاری ہے”۔\n\nجب موڈ یا فوکس سیشن بدلے تو Shelter آٹومیشن ایپ کو بتاتا ہے۔ Shelter کی اپنی اسکرینز پر کی گئی تبدیلیاں فوراً پہنچ جاتی ہیں؛ کہیں اور کی گئی تبدیلیوں (شیڈول، اصول، ٹائلز) کے لیے وہ کنکشن درکار ہے جسے “Sync Work Screenshots” کھلا رکھتا ہے۔</string>
+    <string name="condition_entry_text">MacroDroid میں ایک پابندی (Constraint) شامل کریں (یا Tasker میں ایک State) جس کی قسم “Tasker/Locale Plugin” ہو، اور “Shelter Plus کی شرط” چنیں۔ کوئی موڈ چنیں، یا “فوکس سیشن جاری ہے”۔\n\nجب موڈ یا فوکس سیشن بدلے تو Shelter آٹومیشن ایپ کو بتاتا ہے۔ Shelter کی اپنی اسکرینز پر کی گئی تبدیلیاں فوراً پہنچ جاتی ہیں؛ کہیں اور کی گئی تبدیلیوں (شیڈول، اصول، ٹائلز) کے لیے وہ کنکشن درکار ہے جسے “دفتری اسکرین شاٹس سنک کریں” کھلا رکھتا ہے۔</string>
     <string name="condition_plugin_label">Shelter Plus کی شرط</string>
     <string name="condition_title">Shelter Plus: درست، جب تک…</string>
     <string name="condition_focus">فوکس سیشن جاری ہے</string>
@@ -875,7 +875,7 @@
     <string name="files_open_downloads">دفتری پروفائل کی فائلیں کھولیں</string>
     <string name="files_open_downloads_desc">دفتری پروفائل کی فائلز ایپ، Download پر</string>
     <string name="files_more">مزید</string>
-    <string name="files_more_desc">ہر شیئر مینو میں “Send to work / personal profile”، فائل شٹل، بیک اپ فولڈر کو دفتری پروفائل میں کاپی کرنا اور تمام دفتری فائلیں باہر کاپی کرنا، یہ سب دفتری پروفائل کی ترتیبات میں “پروفائلز کے درمیان شیئرنگ” اور “لاک اور سیکیورٹی” کے تحت ہیں۔</string>
+    <string name="files_more_desc">ہر شیئر مینو میں “دفتری / ذاتی پروفائل میں بھیجیں”، فائل شٹل، بیک اپ فولڈر کو دفتری پروفائل میں کاپی کرنا اور تمام دفتری فائلیں باہر کاپی کرنا، یہ سب دفتری پروفائل کی ترتیبات میں “پروفائلز کے درمیان شیئرنگ” اور “لاک اور سیکیورٹی” کے تحت ہیں۔</string>
     <!-- Settings search -->
     <string name="search_settings_title">ترتیبات میں تلاش کریں</string>
     <string name="search_settings_hint">تمام ترتیبات اور فیچرز میں تلاش کریں</string>
@@ -890,4 +890,15 @@
     <string name="look_simple_desc">Plus ٹیب صرف روزمرہ کے فیچرز دکھاتا ہے۔ باقی سب اپنی جگہ رہتا ہے اور جب آپ اسے بند کریں تو واپس آ جاتا ہے۔</string>
     <string name="hub_show_all">تمام فیچرز دکھائیں</string>
     <string name="hub_show_all_desc">سادہ منظر آن ہے۔ سب کچھ دیکھنے کے لیے ٹیپ کریں۔</string>
+    <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->
+    <string name="api_events">آٹومیشن ایپس کو بتائیں کہ کیا ہو رہا ہے</string>
+    <string name="api_events_desc">موڈ کی تبدیلیاں، فوکس سیشن، منجمد یا غیر منجمد ہونے والی ایپس، پوری ہونے والی حدیں، نئی ایپس، اپ ڈیٹس۔ یہ ایک براڈکاسٹ کے طور پر بھیجا جاتا ہے جسے کوئی بھی ایپ وصول کر سکتی ہے۔ دفتری پروفائل کے ایونٹس کے لیے “دفتری اسکرین شاٹس سنک کریں” کا آن ہونا ضروری ہے۔</string>
+    <string name="api_dangerous">ایسی کمانڈز کی اجازت دیں جو ڈیٹا حذف یا ظاہر کر سکتی ہیں</string>
+    <string name="api_dangerous_desc">پروفائل مٹانا، ایپ ڈیٹا صاف کرنا، سرٹیفکیٹس، اطلاعات کی ہسٹری، فلٹر کا لاگ اور اس جیسی چیزیں۔ بند ہو تو دوسری ایپس کو ان کے لیے “اجازت نہیں” ملتا ہے۔</string>
+    <string name="api_dangerous_confirm">پھر کوئی بھی ایپ جسے آپ Shelter کنٹرول کرنے دیں، دفتری پروفائل حذف کر سکتی ہے، دفتری ایپس کا ڈیٹا صاف کر سکتی ہے، سرٹیفکیٹس انسٹال کر سکتی ہے یا آپ کی دفتری اطلاعات کی ہسٹری پڑھ سکتی ہے۔ اسے صرف تب آن کریں جب آپ کو اس فون کی ہر آٹومیشن ایپ پر بھروسہ ہو۔</string>
+    <string name="api_dangerous_yes">اجازت دیں</string>
+    <string name="api_dangerous_off">یہ کمانڈ ڈیٹا حذف یا ظاہر کر سکتی ہے۔ پہلے Shelter (آٹومیشن) میں “ایسی کمانڈز کی اجازت دیں جو ڈیٹا حذف یا ظاہر کر سکتی ہیں” آن کریں۔</string>
+    <string name="api_lock_refused">Shelter کا لاک نہیں کھولا گیا</string>
+    <string name="api_docs">آٹومیشن ایپس کے لیے ہر کمانڈ</string>
+    <string name="api_docs_desc">MacroDroid، Tasker اور adb کے لیے مثالوں کے ساتھ مکمل فہرست (GitHub کھلتا ہے)</string>
 </resources>

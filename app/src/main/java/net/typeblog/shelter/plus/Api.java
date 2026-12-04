@@ -58,7 +58,15 @@ public final class Api {
             ServiceCommands.SET_PERMISSION_POLICY, ServiceCommands.SET_UNINSTALL_BLOCKED,
             ServiceCommands.RESCUE_FILES, ServiceCommands.RESCUE_CANCEL, ServiceCommands.SET_LISTENERS,
             PlusCommands.IMPORT, PlusCommands.Q_DISPOSABLE, PlusCommands.N_GET, PlusCommands.N_CLEAR,
-            PlusCommands.NET_LOG, PlusCommands.D_SET));
+            PlusCommands.NET_LOG, PlusCommands.D_SET,
+            // Can switch off protections (notification readers, screenshot and clipboard blocks),
+            // copy or delete work files, or grant permissions
+            ServiceCommands.SET_POLICY, ServiceCommands.SET_SYNC_OPTIONS));
+
+    // Arguments that stay text even when they look like a number or a boolean
+    private static final Set<String> TEXT_ARGS = new HashSet<>(Arrays.asList(
+            "name", "id", "package", "packages", "key", "domain", "group", "label", "activity",
+            "rule", "list", "permission", "confirm", "title", "text", "previous", "mode_name"));
 
     // Arguments only Shelter's own screens may set
     private static final String[] PRIVATE_ARGS = {"owner", "fromUi"};
@@ -72,6 +80,11 @@ public final class Api {
         // Making an app "incognito" wipes its data each time it is left
         if (PlusCommands.Q_SET_IN.equals(command) && "incognito".equals(args.getString("list"))
                 && args.getBoolean("on")) return Access.DANGEROUS;
+        // Granting a permission (denying or resetting is fine)
+        if (ServiceCommands.SET_PERMISSION.equals(command)
+                && args.getInt("state", 0) == android.app.admin.DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
+            return Access.DANGEROUS;
+        }
         if (command.startsWith("main.") || command.startsWith("plus.")) return Access.ALLOWED;
         // The original Shelter commands (all known ones; new ones are allowed by default)
         return Access.ALLOWED;
@@ -85,14 +98,63 @@ public final class Api {
             case PlusCommands.MODE_APPLY:
             case PlusCommands.F_END:
                 return true;
+            case ServiceCommands.ENABLE_SYSTEM_APPS:
+            case "main.launch":
+                return true;
             case ServiceCommands.SET_FROZEN:
             case ServiceCommands.FREEZE_SCOPE:
-                return args.containsKey("frozen") && !args.getBoolean("frozen");
+            case "main.group":
+                return !args.getBoolean("frozen", false);
             case ServiceCommands.SET_SUSPENDED:
-                return args.containsKey("suspended") && !args.getBoolean("suspended");
+                return !args.getBoolean("suspended", false);
             default:
                 return false;
         }
+    }
+
+    // Arguments a command cannot do without: a missing one must not quietly mean "false" (which
+    // would, for example, unfreeze instead of freeze). Returns an error message or null.
+    public static String validate(String command, Bundle args) {
+        switch (command) {
+            case ServiceCommands.SET_FROZEN:
+                return need(args, "packages", "frozen");
+            case ServiceCommands.SET_SUSPENDED:
+                return need(args, "packages", "suspended");
+            case ServiceCommands.FREEZE_SCOPE:
+                return need(args, "frozen");
+            case ServiceCommands.SET_POLICY:
+                return need(args, "key", "value");
+            case ServiceCommands.SET_PERMISSION:
+                return need(args, "package", "permission", "state");
+            case ServiceCommands.SET_QUIET_MODE:
+            case "main.setQuietMode":
+                return need(args, "enabled");
+            case ServiceCommands.WIPE_PROFILE:
+                // Deliberately spelled out, so it cannot happen by accident
+                return "WIPE".equals(args.getString("confirm")) ? null
+                        : "wipeProfile deletes the work profile: add the extra confirm=WIPE";
+            case PlusCommands.NET_DNS:
+                return args.containsKey("on") || args.containsKey("soft") ? null : "Missing argument: on";
+            case PlusCommands.NET_SCHEDULE:
+                return args.containsKey("packages") && args.getStringArray("packages") != null
+                        && args.getStringArray("packages").length > 0 ? need(args, "from", "to") : null;
+            case PlusCommands.MODE_PUT:
+                return args.getBundle("mode") == null ? "Missing argument: mode (a JSON object in args)" : null;
+            case PlusCommands.SET_BOOL:
+            case "main.setBool":
+                return need(args, "key", "value");
+            case "main.group":
+                return need(args, "name", "frozen");
+            case "main.launch":
+                return need(args, "package");
+            default:
+                return null;
+        }
+    }
+
+    private static String need(Bundle args, String... keys) {
+        for (String k : keys) if (!args.containsKey(k)) return "Missing argument: " + k;
+        return null;
     }
 
     public static boolean allowed() {
@@ -130,6 +192,18 @@ public final class Api {
             }
         }
         for (String p : PRIVATE_ARGS) args.remove(p);
+        // Automation apps often send everything as text: "true"/"false" become booleans and plain
+        // whole numbers become numbers, except for arguments that are names or ids
+        for (String key : new ArrayList<>(args.keySet())) {
+            Object v = args.get(key);
+            if (!(v instanceof String) || TEXT_ARGS.contains(key)) continue;
+            String t = ((String) v).trim();
+            if (t.equalsIgnoreCase("true") || t.equalsIgnoreCase("false")) {
+                args.putBoolean(key, Boolean.parseBoolean(t.toLowerCase()));
+            } else if (t.matches("-?\\d{1,9}")) {
+                args.putInt(key, Integer.parseInt(t));
+            }
+        }
         // Lists of packages given as one text
         for (String key : new ArrayList<>(args.keySet())) {
             Object v = args.get(key);
