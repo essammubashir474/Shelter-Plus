@@ -3,6 +3,10 @@ package net.typeblog.shelter.ui;
 import android.app.TimePickerDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.os.Bundle;
 import android.text.format.DateFormat;
 
@@ -13,11 +17,20 @@ import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.Api;
 import net.typeblog.shelter.services.ServiceCommands;
 import net.typeblog.shelter.util.FreezeAutomation;
 import net.typeblog.shelter.util.LocalStorageManager;
 
+import java.text.Collator;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 // Freezing that happens by itself, and control from other apps
 public class AutomationFragment extends WorkSettingsFragments.Base {
@@ -196,7 +209,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         CheckBoxPreference events = new CheckBoxPreference(requireContext());
         events.setPersistent(false);
         events.setTitle(R.string.api_events);
-        events.setSummary(R.string.api_events_desc);
+        events.setSummary(R.string.api_events_desc_receivers);
         events.setIconSpaceReserved(false);
         events.setChecked(LocalStorageManager.getInstance().getBoolean(net.typeblog.shelter.plus.Api.PREF_EVENTS, true));
         events.setOnPreferenceChangeListener((p, value) -> {
@@ -204,6 +217,26 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
             return true;
         });
         api.addPreference(events);
+
+        // Who may receive answers and events: everyone, or only the apps the user chooses
+        final Preference[] receivers = new Preference[1];
+        receivers[0] = addAction(api, R.string.api_receivers, 0, () -> {
+            String[] choices = {getString(R.string.api_receivers_everyone), getString(R.string.api_receivers_only)};
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.api_receivers)
+                    .setSingleChoiceItems(choices, Api.receiversRestricted() ? 1 : 0, (dialog, which) -> {
+                        dialog.dismiss();
+                        if (which == 0) {
+                            Api.setReceivers(false, null);
+                            receivers[0].setSummary(receiversLabel());
+                        } else {
+                            chooseReceivers(() -> receivers[0].setSummary(receiversLabel()));
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
+        receivers[0].setSummary(receiversLabel());
 
         CheckBoxPreference dangerous = new CheckBoxPreference(requireContext());
         dangerous.setPersistent(false);
@@ -285,6 +318,85 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                         .setMessage(R.string.condition_entry_text)
                         .setPositiveButton(android.R.string.ok, null)
                         .show());
+    }
+
+    // ---- who may receive answers and events (plus/Api.java) ----
+
+    private String receiversLabel() {
+        if (!Api.receiversRestricted()) return getString(R.string.api_receivers_sum_everyone);
+        String[] chosen = Api.receivers();
+        if (chosen.length == 0) return getString(R.string.api_receivers_sum_none);
+        PackageManager pm = requireContext().getPackageManager();
+        List<String> names = new ArrayList<>();
+        for (String p : chosen) names.add(appLabel(pm, p));
+        return getString(R.string.api_receivers_sum_only, String.join(", ", names));
+    }
+
+    private static String appLabel(PackageManager pm, String pkg) {
+        try {
+            return String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)));
+        } catch (PackageManager.NameNotFoundException e) {
+            // Uninstalled since: the package name still tells which app it was
+            return pkg;
+        }
+    }
+
+    // Pick the apps that may receive: personal apps with an icon, the suggested automation apps
+    // first (ticked when nothing was chosen yet), and the apps already chosen
+    private void chooseReceivers(Runnable saved) {
+        Context context = requireContext();
+        PackageManager pm = context.getPackageManager();
+        List<String> suggested = Api.suggestedReceivers(context);
+        Set<String> chosen = new LinkedHashSet<>(Arrays.asList(Api.receivers()));
+        Map<String, String> labels = new HashMap<>();
+        List<ResolveInfo> launchable = pm.queryIntentActivities(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0);
+        for (ResolveInfo info : launchable) {
+            String p = info.activityInfo.packageName;
+            if (!labels.containsKey(p)) {
+                labels.put(p, String.valueOf(pm.getApplicationLabel(info.activityInfo.applicationInfo)));
+            }
+        }
+        for (String p : suggested) if (!labels.containsKey(p)) labels.put(p, appLabel(pm, p));
+        for (String p : chosen) if (!labels.containsKey(p)) labels.put(p, appLabel(pm, p));
+        labels.remove(context.getPackageName());
+
+        List<String> order = new ArrayList<>();
+        for (String p : suggested) if (labels.containsKey(p)) order.add(p);
+        List<String> others = new ArrayList<>(labels.keySet());
+        others.removeAll(order);
+        Collator collator = Collator.getInstance();
+        others.sort((a, b) -> collator.compare(labels.get(a), labels.get(b)));
+        order.addAll(others);
+
+        // Two apps of the same name: show their package names too
+        Map<String, Integer> sameName = new HashMap<>();
+        for (String p : order) sameName.merge(labels.get(p), 1, Integer::sum);
+        String[] items = new String[order.size()];
+        final boolean[] checked = new boolean[order.size()];
+        for (int i = 0; i < order.size(); i++) {
+            String p = order.get(i);
+            String name = labels.get(p);
+            if (sameName.get(name) > 1) name = name + " (" + p + ")";
+            items[i] = suggested.contains(p) ? getString(R.string.api_receivers_suggested, name) : name;
+            checked[i] = chosen.contains(p) || (chosen.isEmpty() && suggested.contains(p));
+        }
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.api_receivers_pick)
+                .setMultiChoiceItems(items, checked, (d, i, on) -> checked[i] = on)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    List<String> picked = new ArrayList<>();
+                    for (int i = 0; i < order.size(); i++) if (checked[i]) picked.add(order.get(i));
+                    String error = Api.setReceivers(true, picked.toArray(new String[0]));
+                    if (error != null) {
+                        toast(error);
+                        return;
+                    }
+                    if (picked.isEmpty()) toast(getString(R.string.api_receivers_saved_none));
+                    saved.run();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private void writeNfcTag() {

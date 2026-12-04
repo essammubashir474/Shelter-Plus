@@ -58,12 +58,13 @@ Commands are received by Shelter in your **personal** profile. Most of them are 
 
 ### The switches
 
-All three are in Shelter Plus, **Automation** (the Automation card on the Plus tab; you can also search the settings for "Let other apps control Shelter"), section **Other apps**:
+All of these are in Shelter Plus, **Automation** (the Automation card on the Plus tab; you can also search the settings for "Let other apps control Shelter"), section **Other apps**:
 
 | Switch | Default | What it does |
 |---|---|---|
 | **Let other apps control Shelter** | off | The master switch. While it is off, every command is refused, no events are sent, and the older actions, links and plugin do nothing. |
 | **Tell automation apps what happens** | on | Sends the [events](#events). Only matters while the master switch is on. |
+| **Who may receive answers and events** | Everyone | **Everyone**: any app on the phone can read answers and events (as in earlier versions). **Only the apps I choose**: they go only to the apps you pick. Answers to *delete/expose* commands never go to everyone. See [Who receives answers and events](#who-receives-answers-and-events). |
 | **Allow commands that can delete or expose data** | off | Unlocks the commands marked *delete/expose* below. Turning it on asks for a confirmation. |
 
 Events from the work profile, and the mode/focus state that `main.status` reports, also need **Settings → Sync Work Screenshots** to be on. That setting keeps the direct connection between the two profiles open (Shelter calls it "the link"); without it, the work profile has no way to tell the personal side what happened.
@@ -73,7 +74,7 @@ Events from the work profile, and the mode/focus state that `main.status` report
 | Access | Meaning |
 |---|---|
 | **normal** | Runs as soon as "Let other apps control Shelter" is on. |
-| **delete/expose** | Also needs "Allow commands that can delete or expose data". Otherwise the answer is `ok=false` with the error *This command can delete or expose data. Turn on "Allow commands that can delete or expose data" in Shelter (Automation) first.* A few commands need it only for some arguments: `plus.dnsFilter` and `plus.vpnLockdown` when they switch something off (`on` anything but `true`), `plus.quarantineSetIn` when it makes an app incognito, `setPermission` when it grants a permission. |
+| **delete/expose** | Also needs "Allow commands that can delete or expose data". Otherwise the answer is `ok=false` with the error *This command can delete or expose data. Turn on "Allow commands that can delete or expose data" in Shelter (Automation) first.* A few commands need it only for some arguments: `plus.dnsFilter` and `plus.vpnLockdown` when they switch something off (`on` anything but `true`), `plus.quarantineSetIn` when it makes an app incognito, `setPermission` when it grants a permission. Their answers never go to everyone (see [Who receives answers and events](#who-receives-answers-and-events)). |
 | **never** | `setPref`, `storeFile`, `getSyncLink`: internal plumbing, always refused (*… is not available to other apps*). |
 | **app lock** | If **Lock work apps opened through Shelter** is on, commands that wake work apps first show the phone's own unlock prompt ("Unlock to open work apps"), unless the phone was unlocked for Shelter in the last minute. That covers commands that unfreeze, open or unpause apps, switch mode or end a focus session, and also commands that could wake apps later without asking: lifting a daily limit, giving a mode apps or a time of day, setting the calendar mode, making or changing a rule. If the prompt is dismissed, the answer is `ok=false` with *Shelter's lock was not answered*. Phones without a screen lock skip the prompt. |
 | **kids mode** | While a kids mode is on, only the owner can leave it or change what could end it. `plus.modeApply` asks for the phone's unlock prompt ("Leave kids mode"), and `plus.modePut`, `plus.modeDelete`, `plus.calendarMode`, `plus.rulePut` and `plus.import` ask for it too ("Kids mode is on: unlock to make this change"), every time; after the unlock Shelter sends the command on the owner's behalf. If the personal side did not know that a kids mode was on, it asks when the work profile refuses, and sends the command once more. Without the unlock the answer is `ok=false` with `kidsLocked=true`. On a phone without a screen lock these commands cannot get past a kids mode from another app at all; open Shelter. |
@@ -86,11 +87,28 @@ The core commands that wake apps (and may show the app-lock prompt) are: `unfree
 
 The arguments `owner` and `fromUi` are reserved for Shelter's own screens and are removed from every request.
 
+### Who receives answers and events
+
+Choose it under Automation → Other apps → **Who may receive answers and events**, or with [`main.setApiReceivers`](#mainsetapireceivers).
+
+| Choice | Answers | Events |
+|---|---|---|
+| **Everyone** (default) | One broadcast that **any app** on the phone can receive. Except answers to *delete/expose* commands: see below. | One broadcast any app can receive (except `net_public_ip`, see below). |
+| **Only the apps I choose** | Sent once to each chosen app, addressed to it (an explicit broadcast with its package name). No other app can receive it. | The same. |
+
+- The picker lists your personal apps that have an icon. Installed automation apps (MacroDroid, Tasker, Automate, Locale, Automagic, Llama, Easer, and other apps that run Locale or Tasker plug-ins, when they tell Android so in their manifest) are at the top and marked *automation app*; when nothing is chosen yet, they are ticked for you.
+- Your macros do not change. MacroDroid's and Tasker's **Intent Received** trigger and Automate's **Broadcast receive** block get the addressed broadcasts just like the others. Only the app that reacts must be chosen.
+- With **Only the apps I choose** and no app chosen, no app gets answers or events at all.
+- **Answers to *delete/expose* commands never go to everyone.** With **Everyone**, such an answer goes only to the app that sent the command, as Android names it: the calling app when the command screen was started for a result, otherwise the app that started it. An intent that names a referrer of its own (the extra `android.intent.extra.REFERRER` or `android.intent.extra.REFERRER_NAME`) is not trusted for this. If Shelter cannot tell which app sent the command, the answer is not sent, and a notification asks you to choose your apps. With **Only the apps I choose**, such an answer goes to the chosen apps, like any other. This also covers refusals of those commands.
+- The event `net_public_ip` carries the answer of `plus.netPublicIp` / `main.netPublicIp` (both *delete/expose*), so it follows the same rule: with **Everyone** it goes only to the app that got a *delete/expose* answer in the last 5 minutes, or else is not sent (with the same notification).
+- `main.apiReceivers` answers `caller`: the package name Shelter saw sending that command. Use it to find which app to choose.
+- adb cannot receive answers or events in any case.
+
 ### Privacy
 
 - While "Let other apps control Shelter" is on, **any app on the phone** can send commands. Shelter does not check who is asking. Leave *delete/expose* off unless you trust every app on the phone.
-- Results and events are **broadcasts any app can receive**. A result can contain your list of work apps, screen time per app, notification counts and so on. If you do not use events, switch off "Tell automation apps what happens".
-- Some answers are private or secret: the recovery code from `plus.lockRecoverySetup`, Android's network log (`plus.netActivity`), your public address (`plus.netPublicIp`). Those commands need delete/expose, but once sent, their answer can still be read by any app that listens. The answer of `main.exposure` (normal access) lists the apps that can see into the work profile.
+- With **Who may receive answers and events** set to **Everyone** (the default), results and events are **broadcasts any app can receive**. A result can contain your list of work apps, screen time per app, notification counts, the apps that can see into the work profile (`main.exposure`) and so on. Choose **Only the apps I choose** to keep them to your automation apps. If you do not use events, switch off "Tell automation apps what happens".
+- Some answers are private or secret: the recovery code from `plus.lockRecoverySetup`, Android's network log (`plus.netActivity`), your public address (`plus.netPublicIp`). Those commands need delete/expose, and their answers never go to everyone (see [above](#who-receives-answers-and-events)).
 
 ---
 
@@ -228,7 +246,7 @@ The reference uses these types:
 
 ## Getting the answer
 
-After every command Shelter sends one broadcast with the action **`net.typeblog.shelter.api.RESULT`**. It is sent even when the command was refused.
+After every command Shelter sends one broadcast with the action **`net.typeblog.shelter.api.RESULT`**. It is sent even when the command was refused. It goes to every app, or only to the apps you chose; the answer to a *delete/expose* command goes only to the app that sent it or to the chosen apps (see [Who receives answers and events](#who-receives-answers-and-events)).
 
 | Extra | Type | Meaning |
 |---|---|---|
@@ -269,7 +287,7 @@ A refused command: `ok=false`, `error="Shelter: control by other apps is switche
 
 ## Events
 
-Events are broadcasts with the action **`net.typeblog.shelter.api.EVENT`**. They are sent while both "Let other apps control Shelter" and "Tell automation apps what happens" are on.
+Events are broadcasts with the action **`net.typeblog.shelter.api.EVENT`**. They are sent while both "Let other apps control Shelter" and "Tell automation apps what happens" are on, to every app or only to the apps you chose (see [Who receives answers and events](#who-receives-answers-and-events)).
 
 Every event has:
 
@@ -312,7 +330,7 @@ The feature pages send these events too. Each is described on its page (linked i
 | [`notify_auto_replied`](automation/notify.md#events) | The after-hours answer was sent to a chat. | `package`, `label` (text) | yes |
 | [`notify_break_through`](automation/notify.md#events) | A notification came through because of the break-through list. | `package`, `label` (text) | yes |
 | [`net_lists_updated`](automation/net.md#events) | A download of filter lists finished. | `downloaded`, `domains` (whole numbers), `failed` (text) | yes |
-| [`net_public_ip`](automation/net.md#events) | A public-address lookup started by an automation app finished. | `side` (`work` or `personal`), `ok`, `error`, `ip`, `country`, `city`, `org`, `server` | yes for `work`, no for `personal` |
+| [`net_public_ip`](automation/net.md#events) | A public-address lookup started by an automation app finished. Never sent to everyone: see [Who receives answers and events](#who-receives-answers-and-events). | `side` (`work` or `personal`), `ok`, `error`, `ip`, `country`, `city`, `org`, `server` | yes for `work`, no for `personal` |
 | [`update_window_opened`](automation/appcare.md#events), `update_window_closed` | The update window woke the frozen apps, or froze them again. | `count`, and `until`, `manual` or `stillAwake` | yes |
 | [`template_applied`](automation/appcare.md#events) | The template for new apps was applied to an app. | `package` (text), `applied` (text list) | yes |
 | [`appcare_done`](automation/appcare.md#events) | A Shizuku command of App care that answered `pending=true` finished. | `command`, `ok`, `error`, `package` | no |
@@ -467,6 +485,8 @@ How to read each entry:
 | [`main.setBool`](#mainsetbool) | Personal-side switches | normal |
 | [`main.setTheme`](#mainsettheme) | Light / dark theme | normal |
 | [`main.updateCheck`](#mainupdatecheck) | Check for a new version | normal |
+| [`main.apiReceivers`](#mainapireceivers) | Who may receive answers and events | normal |
+| [`main.setApiReceivers`](#mainsetapireceivers) | Choose who may receive answers and events | delete/expose |
 | **[Locking](automation/lock.md)** | | |
 | [`plus.lockStatus`](automation/lock.md#pluslockstatus) | Everything the Locking page shows | normal |
 | [`plus.lockPrepare`](automation/lock.md#pluslockprepare) | Make Shelter's lock screens reachable from the personal side | normal |
@@ -2160,7 +2180,7 @@ adb shell 'am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/
 
 ### Updates and look (main.\*)
 
-These four are answered by Shelter in the personal profile and work even when the work profile is paused. The other personal-side commands are listed with their feature: [`main.launch`](#mainlaunch), [`main.groups`](#maingroups) and [`main.group`](#maingroup) under Apps and freezing, [`main.setQuietMode`](#mainsetquietmode) under Profile, policies and lock, [`main.autoFreezeList`](#mainautofreezelist) under Automation and schedules, and the rest on the [feature pages](#feature-pages-shelter-plus-21).
+These six are answered by Shelter in the personal profile and work even when the work profile is paused. The other personal-side commands are listed with their feature: [`main.launch`](#mainlaunch), [`main.groups`](#maingroups) and [`main.group`](#maingroup) under Apps and freezing, [`main.setQuietMode`](#mainsetquietmode) under Profile, policies and lock, [`main.autoFreezeList`](#mainautofreezelist) under Automation and schedules, and the rest on the [feature pages](#feature-pages-shelter-plus-21).
 
 #### `main.status`
 
@@ -2181,6 +2201,7 @@ Shelter's state as the personal side knows it.
 | `apiVersion` | whole number | `1` |
 | `dangerousAllowed` | boolean | "Allow commands that can delete or expose data" is on |
 | `eventsOn` | boolean | "Tell automation apps what happens" is on |
+| `receiversOnly` | boolean | "Who may receive answers and events" is set to "Only the apps I choose" |
 | `link` | boolean | "Sync Work Screenshots" is switched on (the setting, not whether the link is up right now) |
 
 `mode`, `kids`, `focus`, `focusUntil`, `minutesToday` and `notificationCounts` are the **last state the work profile reported over the link**. Without "Sync Work Screenshots" they can be out of date.
@@ -2242,6 +2263,45 @@ Ask the project's GitHub releases for the newest version (needs internet). It on
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.updateCheck
+```
+
+#### `main.apiReceivers`
+
+Who may receive answers and events (see [Who receives answers and events](#who-receives-answers-and-events)).
+
+**Arguments:** none.
+**Returns:**
+
+| Key | Type | Meaning |
+|---|---|---|
+| `only` | boolean | `true`: only the chosen apps get answers and events. `false`: everyone. |
+| `packages` | package list | The chosen apps. Kept while `only` is `false`, but then not used. |
+| `suggested` | package list | Installed automation apps Shelter suggests (MacroDroid, Tasker, Automate, Locale, Automagic, Llama, Easer, and other apps that run Locale or Tasker plug-ins, when their manifest says so). |
+| `caller` | text | The package name Shelter saw sending this command; `""` if it could not tell. |
+
+**Access:** normal.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.apiReceivers
+```
+
+#### `main.setApiReceivers`
+
+Choose who may receive answers and events. The same as the setting on the Automation page.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `packages` | package list | one of the two | The apps that may receive. Replaces the list; an empty list removes every app. Without it the list is kept. |
+| `only` | boolean | one of the two | `true`: only the chosen apps. `false`: everyone (as in earlier versions; the list is kept for later). Default `true`. |
+
+Send at least one of the two (otherwise *Missing argument: packages*). Package names must be real package names (*Not a package name: …*), at most 32. `only` must be `true` or `false` (*only must be true or false*).
+
+**Returns:** the same keys as [`main.apiReceivers`](#mainapireceivers), after the change. This answer already follows the new choice: after `only=true` it goes only to the chosen apps, so the app that sent the command gets it only if it is one of them. With `only=true` and an empty list, no app gets this answer or any later one.
+**Access:** delete/expose.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.setApiReceivers --es packages com.arlosoft.macrodroid,net.dinglisch.android.taskerm
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.setApiReceivers --ez only false
 ```
 
 ---
@@ -2532,12 +2592,15 @@ Switching the ad filter off, changing `soft`, allowing a domain, removing a bloc
 After an update Android sometimes keeps Shelter's old rights until the next restart.
 
 **Nothing happens and no result arrives**
+- If **Who may receive answers and events** is set to **Only the apps I choose**, the app that waits for the answer must be one of the chosen apps.
+- The answer to a *delete/expose* command never goes to everyone. With **Everyone**, it goes only to the app that sent the command; if Shelter could not tell which app that was, it shows the notification "An answer was not sent". Choose your automation app under **Who may receive answers and events** ([details](#who-receives-answers-and-events)).
 - Android only lets apps open screens from the background if they have **Display over other apps**. Give it to MacroDroid or Tasker (the COMMAND door is an activity they start). The plugin and the older actions need it for Shelter itself.
 - Android 14 and later hold back broadcasts to apps that are not running. MacroDroid and Tasker keep a notification (a foreground service) so they keep receiving results and events; do not switch that notification off, and exclude them from battery optimisation.
 - Check the log: `adb logcat -s Shelter` shows `API: <command> -> ok` or the error. Shelter also writes `Android/data/net.typeblog.shelter/files/shelter-debug.log` in the personal profile.
 
 **Events do not arrive**
 - "Let other apps control Shelter" and "Tell automation apps what happens" must both be on.
+- With **Only the apps I choose**, the app that listens must be one of the chosen apps.
 - Every event that starts in the work profile ("Needs the link" in the [events tables](#events)) needs **Settings → Sync Work Screenshots** on: it keeps the link between the profiles open and keeps Shelter running in both profiles (with a notification). `update_available` and the events from the personal side do not.
 - The work profile's Shelter must be running to notice things: `app_installed` only while its watcher runs, `limit_reached` only with limits and usage access in the work profile.
 - `main.status`, the condition plugin and the kids-mode check all use the last reported state; without the link they can be out of date.

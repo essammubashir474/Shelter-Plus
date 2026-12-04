@@ -1,9 +1,13 @@
 package net.typeblog.shelter.plus;
 
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.os.Bundle;
 
+import net.typeblog.shelter.R;
 import net.typeblog.shelter.services.ServiceCommands;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.LocalStorageManager;
@@ -14,8 +18,10 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -31,6 +37,10 @@ import java.util.Set;
 // Everything is refused unless "Let other apps control Shelter" is on. Commands that can delete
 // data, weaken security or expose private data also need "Allow commands that can delete or
 // expose data". A few internal commands are never available.
+//
+// Answers and events go to everyone (one broadcast any app can receive) or only to the apps the
+// user chose ("Who may receive answers and events"). Answers of the delete/expose commands never
+// go to everyone. See "who receives answers and events" below.
 public final class Api {
     private Api() {
     }
@@ -46,6 +56,14 @@ public final class Api {
     public static final String PREF_EXTERNAL = "allow_external_control";   // = ActionActivity.PREF_EXTERNAL_CONTROL
     public static final String PREF_DANGEROUS = "api_allow_dangerous";
     public static final String PREF_EVENTS = "api_events";
+    // Who may receive answers and events (personal profile): true = only the apps in
+    // PREF_RECEIVERS, false = everyone (the default, as before)
+    public static final String PREF_RECEIVERS_ONLY = "api_receivers_only";
+    public static final String PREF_RECEIVERS = "api_receivers";
+
+    // Read and set who may receive answers and events (answered by CommandActivity)
+    public static final String CMD_RECEIVERS = "main.apiReceivers";
+    public static final String CMD_SET_RECEIVERS = "main.setApiReceivers";
 
     // Internal plumbing, never from outside
     private static final Set<String> NEVER = new HashSet<>(Arrays.asList(
@@ -66,7 +84,9 @@ public final class Api {
             PlusCommands.EXPORT,
             // Takes the profile's one VPN slot (or empties it): ends Shelter's internet block and
             // its ad and tracker filter, or the user's own VPN
-            ServiceCommands.SET_ALWAYS_ON_VPN));
+            ServiceCommands.SET_ALWAYS_ON_VPN,
+            // Decides which apps can read every answer and event
+            CMD_SET_RECEIVERS));
 
     // Arguments that stay text even when they look like a number or a boolean (a PIN or a code
     // can start with 0). The feature groups add their own (FeatureGroup.textArgs).
@@ -202,6 +222,9 @@ public final class Api {
                 return need(args, "name", "frozen");
             case "main.launch":
                 return need(args, "package");
+            case CMD_SET_RECEIVERS:
+                return args.containsKey("packages") || args.containsKey("only") ? null
+                        : "Missing argument: packages";
             default:
                 return null;
         }
@@ -394,9 +417,18 @@ public final class Api {
         return String.valueOf(v);
     }
 
+    // Main profile: answer the automation app, judging by the command's name alone whether the
+    // answer is private. CommandActivity uses the long form below.
+    public static void sendResult(Context context, String command, String requestId, Bundle result) {
+        sendResult(context, command, requestId, result, isPrivateAnswer(command, null), null);
+    }
+
     // Main profile: answer the automation app. Simple values are also extras of their own, so
     // that MacroDroid's "Intent received" trigger can put them straight into variables.
-    public static void sendResult(Context context, String command, String requestId, Bundle result) {
+    // isPrivate: the answer must not go to everyone (isPrivateAnswer). caller: the package of
+    // the app that sent the command, as Android named it, or null when not known.
+    public static void sendResult(Context context, String command, String requestId, Bundle result,
+                                  boolean isPrivate, String caller) {
         if (result == null) result = PlusCommands.error("No answer");
         Intent out = new Intent(ACTION_RESULT);
         flatten(out, result);
@@ -406,8 +438,12 @@ public final class Api {
         out.putExtra("error", result.getString("error", ""));
         out.putExtra("json", toJson(result).toString());
         out.putExtra("api_version", VERSION);
-        context.sendBroadcast(out);
-        DebugLog.d("API: " + command + " -> " + (result.getBoolean("ok", false) ? "ok" : result.getString("error")));
+        boolean sent = deliver(context, out, isPrivate, caller);
+        if (isPrivate && sent && !receiversRestricted()) rememberPrivateCaller(caller);
+        // (No need to ask while other apps may not control Shelter at all)
+        if (!sent && allowed()) askToChoose(context, command);
+        DebugLog.d("API: " + command + " -> " + (result.getBoolean("ok", false) ? "ok" : result.getString("error"))
+                + (sent ? "" : " (not sent: private answer, and no app to send it to)"));
     }
 
     private static void flatten(Intent out, Bundle b) {
@@ -432,7 +468,7 @@ public final class Api {
         return out;
     }
 
-    // Main profile: tell automation apps that something happened (if they may know)
+    // Main profile: tell automation apps that something happened (if they may know). Any thread.
     public static void emit(Context context, String event, Bundle data) {
         if (!allowed() || !LocalStorageManager.getInstance().getBoolean(PREF_EVENTS, true)) return;
         Intent out = new Intent(ACTION_EVENT);
@@ -441,7 +477,171 @@ public final class Api {
         out.putExtra("json", toJson(data).toString());
         out.putExtra("time", System.currentTimeMillis());
         out.putExtra("api_version", VERSION);
-        context.sendBroadcast(out);
+        boolean isPrivate = PRIVATE_EVENTS.contains(event);
+        if (!deliver(context, out, isPrivate, isPrivate ? recentPrivateCaller() : null)) {
+            askToChoose(context, event);
+            DebugLog.d("API: event " + event + " not sent: private, and no app to send it to");
+        }
+    }
+
+    // ---- who receives answers and events ----
+    //
+    // Everyone (the default, as before): one broadcast that any app can receive.
+    // Only the apps the user chose: one broadcast per chosen app, addressed to it (setPackage),
+    // and nothing any other app can receive. The "Intent received" triggers of MacroDroid and
+    // Tasker (receivers registered while they run) get both kinds alike.
+    // Private answers (isPrivateAnswer) and private events never go to everyone. With the
+    // "everyone" setting they go only to the app that sent the command, when Android names it;
+    // otherwise they are not sent, and a notification asks the user to choose apps.
+
+    // The most apps one can choose: each answer and event is sent once per app
+    private static final int MAX_RECEIVERS = 32;
+
+    // Automation apps that can receive answers and events, suggested in the picker when installed
+    private static final String[] KNOWN_RECEIVERS = {
+            "com.arlosoft.macrodroid",              // MacroDroid
+            "net.dinglisch.android.taskerm",        // Tasker
+            "com.llamalab.automate",                // Automate
+            "com.twofortyfouram.locale",            // Locale
+            "ch.gridvision.ppam.androidautomagic",  // Automagic
+            "com.kebab.Llama",                      // Llama
+            "ryey.easer"};                          // Easer
+    // Apps that run Locale (Tasker) plug-ins listen for this; they are suggested too
+    private static final String LOCALE_REQUEST_QUERY = "com.twofortyfouram.locale.intent.action.REQUEST_QUERY";
+
+    // Events that carry the answer of a delete/expose command, sent when the slow part is done
+    // (plus.netPublicIp and main.netPublicIp). They follow the rule of private answers.
+    private static final Set<String> PRIVATE_EVENTS = new HashSet<>(Collections.singletonList("net_public_ip"));
+
+    // The app that last got a private answer with the "everyone" setting: a private event that
+    // follows within this time goes to it
+    private static final long PRIVATE_CALLER_MS = 5 * 60 * 1000L;
+    private static String sPrivateCaller = null;
+    private static long sPrivateCallerTime = 0;
+
+    // "An answer was not sent" (Shelter Plus core range of PlusNotify, personal side)
+    private static final int ID_NOT_SENT = 0x5e1720;
+
+    // Is the user's choice "only the apps I choose"?
+    public static boolean receiversRestricted() {
+        return LocalStorageManager.getInstance().getBoolean(PREF_RECEIVERS_ONLY, false);
+    }
+
+    // The chosen apps (kept also while everyone may receive)
+    public static String[] receivers() {
+        return LocalStorageManager.getInstance().getStringList(PREF_RECEIVERS);
+    }
+
+    // Saves who may receive. only: just the chosen apps (false: everyone). packages: the chosen
+    // apps, replacing the list (null keeps it). Returns an error, or null once saved.
+    public static String setReceivers(boolean only, String[] packages) {
+        LocalStorageManager storage = LocalStorageManager.getInstance();
+        if (packages != null) {
+            Set<String> clean = new LinkedHashSet<>();
+            for (String p : packages) {
+                String name = p == null ? "" : p.trim();
+                if (name.isEmpty()) continue;
+                if (!isPackageName(name)) return "Not a package name: " + name;
+                clean.add(name);
+            }
+            if (clean.size() > MAX_RECEIVERS) return "Choose at most " + MAX_RECEIVERS + " apps";
+            storage.setStringList(PREF_RECEIVERS, clean.toArray(new String[0]));
+        }
+        storage.setBoolean(PREF_RECEIVERS_ONLY, only);
+        return null;
+    }
+
+    // Android's rule: two or more parts joined by dots, each starting with a letter
+    static boolean isPackageName(String name) {
+        return name.matches("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+");
+    }
+
+    // Must the answer to this request stay away from everyone? Yes for every request of the
+    // delete/expose tier (access). args null: judged by the name, and the feature groups then
+    // count it as dangerous when in doubt.
+    public static boolean isPrivateAnswer(String command, Bundle args) {
+        try {
+            return access(command, args) == Access.DANGEROUS;
+        } catch (RuntimeException e) {
+            return true;
+        }
+    }
+
+    // The answer of main.apiReceivers (and of main.setApiReceivers)
+    public static Bundle receiversAnswer(Context context) {
+        Bundle r = PlusCommands.ok();
+        r.putBoolean("only", receiversRestricted());
+        r.putStringArray("packages", receivers());
+        r.putStringArray("suggested", suggestedReceivers(context).toArray(new String[0]));
+        return r;
+    }
+
+    // Installed personal apps that can receive answers and events: the known automation apps and
+    // the apps that run Locale plug-ins. Without Shelter itself.
+    public static List<String> suggestedReceivers(Context context) {
+        PackageManager pm = context.getPackageManager();
+        Set<String> out = new LinkedHashSet<>();
+        for (String p : KNOWN_RECEIVERS) {
+            try {
+                pm.getApplicationInfo(p, 0);
+                out.add(p);
+            } catch (PackageManager.NameNotFoundException e) {
+                // Not installed (or not visible to Shelter)
+            }
+        }
+        try {
+            for (ResolveInfo info : pm.queryBroadcastReceivers(new Intent(LOCALE_REQUEST_QUERY), 0)) {
+                if (info.activityInfo != null) out.add(info.activityInfo.packageName);
+            }
+        } catch (RuntimeException e) {
+            // Only a suggestion
+        }
+        out.remove(context.getPackageName());
+        return new ArrayList<>(out);
+    }
+
+    // Sends a result or event to whoever may have it. A private one never goes to everyone: with
+    // the "everyone" setting only to caller. Returns false when a private one had nowhere to go.
+    // (With "only the apps I choose" and none chosen nothing is sent, as the user chose.)
+    private static boolean deliver(Context context, Intent out, boolean isPrivate, String caller) {
+        if (receiversRestricted()) {
+            for (String p : receivers()) context.sendBroadcast(new Intent(out).setPackage(p));
+            return true;
+        }
+        if (!isPrivate) {
+            context.sendBroadcast(out);
+            return true;
+        }
+        if (caller == null || caller.isEmpty()) return false;
+        context.sendBroadcast(new Intent(out).setPackage(caller));
+        return true;
+    }
+
+    private static synchronized void rememberPrivateCaller(String caller) {
+        sPrivateCaller = caller;
+        sPrivateCallerTime = System.currentTimeMillis();
+    }
+
+    private static synchronized String recentPrivateCaller() {
+        long age = System.currentTimeMillis() - sPrivateCallerTime;
+        return age >= 0 && age < PRIVATE_CALLER_MS ? sPrivateCaller : null;
+    }
+
+    // A private answer or event could go to no app: ask the user to choose their automation apps
+    private static void askToChoose(Context context, String what) {
+        try {
+            Context app = context.getApplicationContext();
+            PendingIntent tap = null;
+            Intent open = app.getPackageManager().getLaunchIntentForPackage(app.getPackageName());
+            if (open != null) {
+                tap = PendingIntent.getActivity(app, 0, open,
+                        PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+            }
+            PlusNotify.post(app, ID_NOT_SENT, app.getString(R.string.api_private_title),
+                    app.getString(R.string.api_private_text, what == null ? "" : what), tap);
+        } catch (RuntimeException e) {
+            DebugLog.e("API: could not ask to choose apps", e);
+        }
     }
 
     // Work profile: work apps were frozen or unfrozen, by whatever part of Shelter
