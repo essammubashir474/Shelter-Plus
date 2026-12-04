@@ -55,7 +55,7 @@ public final class NotifySound {
             } catch (RuntimeException e) {
                 // Unreadable on this phone
             }
-            out.putString(name, uri == null ? "" : uri.toString());
+            out.putString(name, uri == null ? "" : withoutOwnUser(uri));
             out.putString(name + "Title", title(context, uri));
         }
         try {
@@ -113,6 +113,25 @@ public final class NotifySound {
         return uri.getScheme() + "://" + authority + uri.getPath();
     }
 
+    // A sound's address with this profile's user number in it ("content://11@media/..."). The
+    // phone's own sounds ("internal") have none, and Android then checks them in the personal
+    // profile, which the work profile may not open: it quietly keeps the old sound (seen on
+    // Android 16). With the number, it checks them here, where they come from.
+    private static Uri withOwnUser(Uri uri) {
+        if (uri == null || !"content".equals(uri.getScheme())) return uri;
+        String authority = uri.getEncodedAuthority();
+        if (authority == null || authority.contains("@")) return uri;
+        return uri.buildUpon().encodedAuthority(android.os.Process.myUserHandle().hashCode() + "@" + authority).build();
+    }
+
+    // The same address without this profile's user number, as plus.workSounds lists it
+    private static String withoutOwnUser(Uri uri) {
+        String own = android.os.Process.myUserHandle().hashCode() + "@";
+        String authority = uri.getEncodedAuthority();
+        if (authority == null || !authority.startsWith(own)) return uri.toString();
+        return uri.buildUpon().encodedAuthority(authority.substring(own.length())).build().toString();
+    }
+
     // Did Android really store this sound? It quietly ignores a sound it cannot open from the
     // work profile (for example a file of the personal profile).
     private static boolean stored(Context context, int type, Uri wanted) {
@@ -138,7 +157,8 @@ public final class NotifySound {
                     : new int[]{RingtoneManager.TYPE_NOTIFICATION, RingtoneManager.TYPE_ALARM};
             Uri[] before = new Uri[others.length];
             for (int i = 0; i < others.length; i++) before[i] = RingtoneManager.getActualDefaultRingtoneUri(context, others[i]);
-            RingtoneManager.setActualDefaultRingtoneUri(context, type, uri);
+            // uri is from this profile's own list (see above), so it may carry its user number
+            RingtoneManager.setActualDefaultRingtoneUri(context, type, withOwnUser(uri));
             if (!stored(context, type, uri)) {
                 DebugLog.d("Work sound: Android did not take " + uri + " as the " + name(type));
                 return PlusCommands.error(context.getString(net.typeblog.shelter.R.string.fn_sound_not_taken));
