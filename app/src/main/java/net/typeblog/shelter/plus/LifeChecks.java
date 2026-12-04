@@ -171,7 +171,8 @@ public final class LifeChecks {
     // What the profile owner can do for a driver app: wake it, lift Shelter's own limits on it,
     // let it reach the internet in the background and allow its notifications. Location "all the
     // time" and the battery exemption are the user's to switch on (Android 12 and later refuse
-    // them to a profile owner); the page sends the user there.
+    // them to a profile owner); the page sends the user there. With Shizuku, the personal side
+    // lifts battery saving itself (FeatLife.driverBattery, main.driverBattery).
     static Bundle driverSetup(Context context, String pkg) {
         Bundle check = driverCheck(context, pkg);
         if (!check.getBoolean("ok")) return check;
@@ -222,6 +223,8 @@ public final class LifeChecks {
         ComponentName c = new ComponentName(context.getPackageName(), QUICK_SHARE_ACTIVITY);
         PackageManager pm = context.getPackageManager();
         if (args.containsKey("on")) {
+            // Anything else than true or false is refused, not read as "hide"
+            if (!(args.get("on") instanceof Boolean)) return PlusCommands.error("on must be true or false");
             boolean on = args.getBoolean("on");
             try {
                 pm.setComponentEnabledSetting(c, on ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED

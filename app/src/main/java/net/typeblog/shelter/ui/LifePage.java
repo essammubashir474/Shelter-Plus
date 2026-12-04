@@ -24,8 +24,10 @@ import net.typeblog.shelter.plus.Features;
 import net.typeblog.shelter.plus.LifeBusy;
 import net.typeblog.shelter.plus.LifeContacts;
 import net.typeblog.shelter.plus.LifeKit;
+import net.typeblog.shelter.plus.LifePersonal;
 import net.typeblog.shelter.plus.Plus;
 import net.typeblog.shelter.plus.PlusCommands;
+import net.typeblog.shelter.services.IShelterService;
 import net.typeblog.shelter.services.ServiceCommands;
 import net.typeblog.shelter.util.AppLock;
 import net.typeblog.shelter.util.DebugLog;
@@ -52,8 +54,6 @@ public class LifePage extends PlusPage {
     // The modes the kids set-up made
     static final String PREF_KIDS_MODE = "life_kids_mode";
     static final String PREF_EVERYDAY_MODE = "life_everyday_mode";
-    // Copy again when the page opens, if the last copy is older than this
-    private static final long AUTO_AFTER = 12 * 3600_000L;
 
     private ActivityResultLauncher<String> mPermission;
     private Runnable mAfterPermission;
@@ -181,6 +181,12 @@ public class LifePage extends PlusPage {
         } else {
             action.run();
         }
+    }
+
+    // For FeatLife.onMainOpened: the main screen's link to the work profile (null until it is
+    // connected). Main thread only.
+    public static IShelterService workServiceOf(android.app.Activity activity) {
+        return activity instanceof MainActivity ? ((MainActivity) activity).getWorkService() : null;
     }
 
     // ---- contact bridge (idea 54) ----
@@ -345,17 +351,13 @@ public class LifePage extends PlusPage {
         });
     }
 
+    // "Keep them up to date", when the page opens. Shelter's main screen does the same when it
+    // opens (FeatLife.onMainOpened); a copy it started is not started twice.
     private void autoCopy() {
+        if (FeatLife.autoCopying()) return;
         long now = System.currentTimeMillis();
-        boolean contacts = Plus.store().getBoolean(LifeContacts.PREF_AUTO, false)
-                && now - Plus.store().getLong(LifeContacts.PREF_LAST, 0) > AUTO_AFTER
-                && LifeContacts.canRead(requireContext())
-                && !(Plus.getSet(LifeContacts.PREF_KEYS).isEmpty() && Plus.getSet(LifeContacts.PREF_GROUPS).isEmpty());
-        if (contacts) copyContacts(true);
-        boolean busy = Plus.store().getBoolean(LifeBusy.PREF_AUTO, false)
-                && now - Plus.store().getLong(LifeBusy.PREF_LAST, 0) > AUTO_AFTER
-                && LifeBusy.canRead(requireContext());
-        if (busy) copyBusy(true);
+        if (FeatLife.contactsDue(requireContext(), now)) copyContacts(true);
+        if (FeatLife.busyDue(requireContext(), now)) copyBusy(true);
     }
 
     // ---- busy blocks (idea 55) ----
@@ -496,7 +498,18 @@ public class LifePage extends PlusPage {
                 .setMessage(b.toString())
                 .setPositiveButton(R.string.life_driver_fix, (d, w) -> {
                     Bundle r = work(FeatLife.DRIVER_SETUP, args("package", pkg));
-                    if (r != null && r.getBoolean("ok")) driverChecklist(pkg);
+                    if (r == null || !r.getBoolean("ok")) return;
+                    // With Shizuku, battery saving goes too (Android keeps one list for both
+                    // profiles); without it, More opens the app's battery settings
+                    if (!r.getBoolean("batteryUnrestricted") && LifePersonal.shizukuReady()) {
+                        FeatLife.driverBattery(pkg, true, (ok, output) -> {
+                            if (!isAdded()) return;
+                            if (!ok) toast(getString(R.string.life_driver_battery_failed, output));
+                            driverChecklist(pkg);
+                        });
+                    } else {
+                        driverChecklist(pkg);
+                    }
                 })
                 .setNeutralButton(R.string.life_driver_more, (d, w) -> driverMore(pkg))
                 .setNegativeButton(android.R.string.cancel, null)
@@ -777,6 +790,8 @@ public class LifePage extends PlusPage {
         ArrayList<Bundle> modes = list.getParcelableArrayList("modes") == null ? new ArrayList<>()
                 : list.getParcelableArrayList("modes");
         Bundle kids = findMode(modes, PREF_KIDS_MODE, true);
+        // A kids mode is on now: changing modes then needs the owner (see applyKids)
+        final boolean kidsOn = kidsOn(modes, list.getString("current", ""));
         Set<String> before = new HashSet<>();
         if (kids != null && kids.getStringArray("apps") != null) before.addAll(Arrays.asList(kids.getStringArray("apps")));
         pickWorkApps(getString(R.string.life_kids_allowed), before, allowed -> {
@@ -794,20 +809,29 @@ public class LifePage extends PlusPage {
                     String[] down = {getString(R.string.life_kids_downtime_set), getString(R.string.life_kids_downtime_none)};
                     chooseOne(getString(R.string.life_kids_downtime), down, -1, d -> {
                         if (d == 1) {
-                            applyKids(modes, kids, allowed, hidden, daily, -1, -1);
+                            applyKids(modes, kids, allowed, hidden, daily, -1, -1, kidsOn);
                             return;
                         }
                         pickTime(getString(R.string.life_kids_downtime_from), 20 * 60, from ->
                                 pickTime(getString(R.string.life_kids_downtime_to), 7 * 60, to ->
-                                        applyKids(modes, kids, allowed, hidden, daily, from, to)));
+                                        applyKids(modes, kids, allowed, hidden, daily, from, to, kidsOn)));
                     });
                 });
             });
         });
     }
 
+    private static boolean kidsOn(ArrayList<Bundle> modes, String current) {
+        if (current == null || current.isEmpty()) return false;
+        for (Bundle m : modes) if (current.equals(m.getString("id", "")) && m.getBoolean("kids")) return true;
+        return false;
+    }
+
+    // kidsOn: a kids mode was on when the set-up started. Then the work side refuses every change
+    // of a mode (kidsLocked) unless the owner unlocks: asOwner asks for the phone's lock and sends
+    // the change on the owner's behalf. The later steps wait for its answer.
     private void applyKids(ArrayList<Bundle> modes, Bundle kids, Set<String> allowed, Set<String> hidden,
-                           int daily, int from, int to) {
+                           int daily, int from, int to, boolean kidsOn) {
         LocalStorageManager storage = LocalStorageManager.getInstance();
         // 1. The kids mode: only the allowed apps; leaving it needs the owner
         Bundle mode = kids != null ? new Bundle(kids) : new Bundle();
@@ -818,13 +842,16 @@ public class LifePage extends PlusPage {
         }
         mode.putBoolean("kids", true);
         mode.putStringArray("apps", allowed.toArray(new String[0]));
-        Bundle r = work(PlusCommands.MODE_PUT, args("mode", mode));
-        if (r == null || !r.getBoolean("ok")) return;
-        String kidsId = r.getString("id");
-        storage.setString(PREF_KIDS_MODE, kidsId);
-        // 2. An everyday mode with everything, so the hidden apps are frozen in kids mode and
-        //    come back when the owner leaves it
-        if (!hidden.isEmpty()) {
+        asOwner(PlusCommands.MODE_PUT, args("mode", mode), r -> {
+            if (!isAdded() || r == null || !r.getBoolean("ok")) return;
+            String kidsId = r.getString("id");
+            storage.setString(PREF_KIDS_MODE, kidsId);
+            // 2. An everyday mode with everything, so the hidden apps are frozen in kids mode and
+            //    come back when the owner leaves it
+            if (hidden.isEmpty()) {
+                finishKids(kidsId, allowed, daily, from, to);
+                return;
+            }
             Bundle everyday = findMode(modes, PREF_EVERYDAY_MODE, false);
             Bundle e = everyday != null ? new Bundle(everyday) : new Bundle();
             if (everyday == null) {
@@ -837,9 +864,23 @@ public class LifePage extends PlusPage {
             all.addAll(hidden);
             if (everyday != null && everyday.getStringArray("apps") != null) all.addAll(Arrays.asList(everyday.getStringArray("apps")));
             e.putStringArray("apps", all.toArray(new String[0]));
-            Bundle er = work(PlusCommands.MODE_PUT, args("mode", e));
-            if (er != null && er.getBoolean("ok")) storage.setString(PREF_EVERYDAY_MODE, er.getString("id"));
-        }
+            Bundle everydayArgs = args("mode", e);
+            // The owner has just unlocked for step 1 (or the phone has no lock to ask for, and
+            // asOwner acts for the owner anyway): do not ask a second time
+            if (kidsOn && (AppLock.recentlyUnlocked() || !AppLock.isAvailable(requireContext()))) {
+                everydayArgs.putBoolean("owner", true);
+            }
+            asOwner(PlusCommands.MODE_PUT, everydayArgs, er -> {
+                if (!isAdded()) return;
+                if (er != null && er.getBoolean("ok")) storage.setString(PREF_EVERYDAY_MODE, er.getString("id"));
+                finishKids(kidsId, allowed, daily, from, to);
+            });
+        });
+    }
+
+    // Steps 3 and 4 of the kids set-up, once its modes are saved
+    private void finishKids(String kidsId, Set<String> allowed, int daily, int from, int to) {
+        LocalStorageManager storage = LocalStorageManager.getInstance();
         // 3. A daily time for each allowed app
         if (daily > 0) for (String pkg : allowed) work(PlusCommands.F_LIMIT, args("package", pkg, "minutes", daily));
         // 4. Downtime: the daily freeze and unfreeze times, for the allowed apps as well

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.util.DebugLog;
@@ -20,6 +21,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import rikka.shizuku.Shizuku;
 
@@ -85,23 +88,80 @@ public final class LifePersonal {
         void done(boolean ok);
     }
 
+    // Shizuku calls under way: asked, and not answered yet. An alarm waits for them
+    // (onAlarmAndWait), so that Android does not stop Shelter before Shizuku has answered.
+    private static final Object sRunningLock = new Object();
+    private static int sRunning = 0;
+
+    private static void callStarted() {
+        synchronized (sRunningLock) {
+            sRunning++;
+        }
+    }
+
+    private static void callEnded() {
+        synchronized (sRunningLock) {
+            if (sRunning > 0) sRunning--;
+            sRunningLock.notifyAll();
+        }
+    }
+
+    // Not on the main thread: wait until no Shizuku call is under way, at most this long
+    private static void awaitCalls(long timeout) {
+        long end = SystemClock.elapsedRealtime() + timeout;
+        synchronized (sRunningLock) {
+            while (sRunning > 0) {
+                long left = end - SystemClock.elapsedRealtime();
+                if (left <= 0) {
+                    DebugLog.d("Personal limits: Shizuku is slow, the alarm lets go");
+                    return;
+                }
+                try {
+                    sRunningLock.wait(left);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+            }
+        }
+    }
+
     // Pause or unpause personal apps. Right after an alarm started Shelter, Shizuku hands over its
-    // connection a moment later: wait a few seconds for it.
+    // connection a moment later: wait a few seconds for it. done is called once, and the call
+    // counts as under way until then.
     static void suspend(Context context, Collection<String> pkgs, boolean suspended, Done done) {
         if (pkgs.isEmpty()) {
             if (done != null) done.done(true);
             return;
         }
+        callStarted();
+        final boolean[] over = {false};
+        final Done end = ok -> {
+            if (over[0]) return;
+            over[0] = true;
+            try {
+                if (done != null) done.done(ok);
+            } finally {
+                callEnded();
+            }
+        };
         final String[] list = pkgs.toArray(new String[0]);
         final int user = user();
-        Runnable run = () -> ShizukuHelper.runInShell((suspended ? "suspend " : "unsuspend ") + list.length + " personal app(s)",
-                shell -> shell.setPackagesSuspended(list, user, suspended), (ok, output) -> {
-                    if (!ok) DebugLog.d("Personal limits: " + output);
-                    if (done != null) done.done(ok);
-                });
+        Runnable run = () -> {
+            try {
+                ShizukuHelper.runInShell((suspended ? "suspend " : "unsuspend ") + list.length + " personal app(s)",
+                        shell -> shell.setPackagesSuspended(list, user, suspended), (ok, output) -> {
+                            if (!ok) DebugLog.d("Personal limits: " + output);
+                            end.done(ok);
+                        });
+            } catch (RuntimeException e) {
+                DebugLog.e("Personal limits: could not ask Shizuku", e);
+                end.done(false);
+            }
+        };
         if (ShizukuHelper.isAvailable()) {
             if (ShizukuHelper.hasPermission()) run.run();
-            else if (done != null) done.done(false);
+            else end.done(false);
             return;
         }
         final Handler handler = new Handler(Looper.getMainLooper());
@@ -112,13 +172,13 @@ public final class LifePersonal {
             finished[0] = true;
             removeListener(listener[0]);
             if (ShizukuHelper.hasPermission()) run.run();
-            else if (done != null) done.done(false);
+            else end.done(false);
         });
         try {
             Shizuku.addBinderReceivedListenerSticky(listener[0]);
         } catch (Throwable e) {
             finished[0] = true;
-            if (done != null) done.done(false);
+            end.done(false);
             return;
         }
         handler.postDelayed(() -> {
@@ -126,7 +186,7 @@ public final class LifePersonal {
             finished[0] = true;
             removeListener(listener[0]);
             DebugLog.d("Personal limits: Shizuku is not running");
-            if (done != null) done.done(false);
+            end.done(false);
         }, 8000);
     }
 
@@ -496,6 +556,32 @@ public final class LifePersonal {
             applyBedtime(context);
         }
         giveBackOwed(context);
+    }
+
+    // An alarm PlusReceiver holds open (FeatLife.asyncAlarms), on a thread of its own: handle it on
+    // the main thread as always, then wait (at most timeout ms in all) until Shizuku has answered
+    // what it asked. Returns whether the action is one of these alarms.
+    static boolean onAlarmAndWait(Context context, String action, long timeout) {
+        long end = SystemClock.elapsedRealtime() + timeout;
+        final boolean[] handled = {true};
+        final CountDownLatch ran = new CountDownLatch(1);
+        new Handler(Looper.getMainLooper()).post(() -> {
+            try {
+                handled[0] = onAlarm(context, action);
+            } catch (RuntimeException e) {
+                DebugLog.e("Personal limits: " + action + " failed", e);
+            } finally {
+                ran.countDown();
+            }
+        });
+        try {
+            if (!ran.await(timeout, TimeUnit.MILLISECONDS)) return true;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return true;
+        }
+        awaitCalls(end - SystemClock.elapsedRealtime());
+        return handled[0];
     }
 
     static boolean onAlarm(Context context, String action) {

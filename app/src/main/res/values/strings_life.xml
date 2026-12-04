@@ -24,7 +24,7 @@
     <string name="life_contacts_state">%1$d contacts in the work profile, copied %2$s</string>
     <string name="life_contacts_done">Contacts copied: %1$d new, %2$d updated, %3$d removed</string>
     <string name="life_contacts_auto">Keep them up to date</string>
-    <string name="life_contacts_auto_desc">Copies again when you open this page and the last copy is older than 12 hours. For a daily copy without opening Shelter, an automation app can run main.contactsSync.</string>
+    <string name="life_contacts_auto_desc">Copies again when you open Shelter or this page and the last copy is older than 12 hours. For a daily copy without opening Shelter, an automation app can run main.contactsSync.</string>
     <string name="life_contacts_remove">Remove the copies</string>
     <string name="life_contacts_remove_desc">Deletes the contacts Shelter copied into the work profile. Your personal contacts stay as they are.</string>
     <string name="life_contacts_remove_confirm">Delete the %1$d contacts Shelter copied into the work profile? Your personal contacts are not touched.</string>
@@ -46,7 +46,7 @@
     <string name="life_busy_all_day_on">Include all-day events</string>
     <string name="life_busy_all_day_off">Leave out all-day events</string>
     <string name="life_busy_auto">Keep them up to date</string>
-    <string name="life_busy_auto_desc">Copies again when you open this page and the last copy is older than 12 hours. An automation app can run main.busySync every day.</string>
+    <string name="life_busy_auto_desc">Copies again when you open Shelter or this page and the last copy is older than 12 hours. An automation app can run main.busySync every day.</string>
     <string name="life_busy_remove">Remove the busy times</string>
     <string name="life_busy_remove_desc">Deletes Shelter\'s busy calendar from the work profile</string>
     <string name="life_busy_remove_confirm">Delete Shelter\'s busy calendar and everything in it from the work profile? Your personal calendar is not touched.</string>
@@ -124,7 +124,9 @@
     <string name="life_driver_no_location">No location</string>
     <string name="life_driver_battery">Battery: not restricted</string>
     <string name="life_driver_no_battery">Battery saving may delay its pings</string>
-    <string name="life_driver_checklist_hint">Fix what Shelter can: wake it, never freeze it automatically, lift Shelter\'s limits, allow background internet and notifications. Location all the time, battery and the ping sound are yours to set in its settings (More).</string>
+    <string name="life_driver_checklist_hint">Fix what Shelter can: wake it, never freeze it automatically, lift Shelter\'s limits, allow background internet and notifications, and with Shizuku running, lift battery saving. Location all the time and the ping sound are yours to set in its settings (More), and so is battery without Shizuku.</string>
+    <string name="life_driver_battery_needs_shizuku">Shizuku is needed to change battery saving: start Shizuku and allow Shelter</string>
+    <string name="life_driver_battery_failed">Shizuku could not change battery saving: %1$s</string>
     <string name="life_driver_fix">Fix what Shelter can</string>
     <string name="life_driver_more">More</string>
     <string name="life_driver_open_location">Location: Allow all the time</string>
@@ -291,7 +293,7 @@
     <string name="life_helper_label">Call %1$s</string>
     <string name="life_helper_default_name">my helper</string>
     <string name="life_helper_bad_number">That is not a phone number</string>
-    <string name="life_helper_number_as_text">The number arrived as a plain number and may have lost a leading 0. Send it with its country code (for example +44 7700 900123) or with spaces, so that it stays text.</string>
+    <string name="life_helper_number_as_text">The number arrived as a number (--ei, --el or a JSON number) and may have lost a leading 0. Send it as text: --es number 07700900123, or a JSON string.</string>
     <string name="life_helper_unsupported">The home screen of this phone does not take buttons from apps</string>
 
     <!-- Make room for an employer's profile -->
