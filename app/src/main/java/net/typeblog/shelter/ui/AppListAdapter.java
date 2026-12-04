@@ -416,7 +416,11 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
         View view = inflater.inflate(mGrid ? R.layout.app_grid_item : R.layout.app_list_item, viewGroup, false);
         if (!mGrid && mCompact) {
             // Compact rows: one line, smaller icon
-            view.getLayoutParams().height = ListStyle.dp(viewGroup.getContext(), 56);
+            // At least this tall; taller with large text
+            view.setMinimumHeight(ListStyle.dp(viewGroup.getContext(), 56));
+            if (view instanceof androidx.constraintlayout.widget.ConstraintLayout) {
+                ((androidx.constraintlayout.widget.ConstraintLayout) view).setMinHeight(ListStyle.dp(viewGroup.getContext(), 56));
+            }
             View icon = view.findViewById(R.id.list_app_icon);
             icon.getLayoutParams().width = ListStyle.dp(viewGroup.getContext(), 36);
             icon.getLayoutParams().height = ListStyle.dp(viewGroup.getContext(), 36);
