@@ -178,10 +178,53 @@ public class ShizukuShellService extends IShizukuShell.Stub {
     @Override
     public String setQuietMode(int userId, boolean quiet) {
         if (userId <= 0) return "-1\nInvalid arguments";
-        // TODO(feature "real pause"): this process runs with shell identity, which holds
-        // MODIFY_QUIET_MODE. Implement with UserManager.requestQuietModeEnabled(quiet, user)
-        // (through reflection where needed); never "am stop-user", which is not the same thing.
-        return "-1\nNot implemented yet";
+        // This process has the shell's identity (MANAGE_USERS, MODIFY_QUIET_MODE) but no app
+        // context of its own, so the user service is called directly. Android checks that the
+        // package named in the call belongs to the caller: for the shell that is com.android.shell.
+        // Turning a profile back on still asks for its PIN if it has one: no flag skips that here.
+        try {
+            android.os.IBinder binder = (android.os.IBinder) Class.forName("android.os.ServiceManager")
+                    .getMethod("getService", String.class).invoke(null, "user");
+            if (binder == null) return "-1\nThe user service is not available";
+            Object um = Class.forName("android.os.IUserManager$Stub")
+                    .getMethod("asInterface", android.os.IBinder.class).invoke(null, binder);
+            // Android 9 and later: requestQuietModeEnabled(callingPackage, enable, userId, target[, flags]);
+            // Android 7 and 8: setQuietModeEnabled(userId, enable[, target])
+            java.lang.reflect.Method request = null, legacy = null;
+            for (java.lang.reflect.Method m : um.getClass().getMethods()) {
+                if (m.getName().equals("requestQuietModeEnabled")) request = m;
+                else if (m.getName().equals("setQuietModeEnabled")) legacy = m;
+            }
+            java.lang.reflect.Method method = request != null ? request : legacy;
+            if (method == null) return "-1\nThis Android version cannot pause a profile";
+            Class<?>[] types = method.getParameterTypes();
+            Object[] values = new Object[types.length];
+            boolean userGiven = false;
+            for (int i = 0; i < types.length; i++) {
+                if (types[i] == String.class) {
+                    values[i] = "com.android.shell";
+                } else if (types[i] == boolean.class) {
+                    values[i] = quiet;
+                } else if (types[i] == int.class) {
+                    // The first number is the user, a second one the flags (none)
+                    values[i] = userGiven ? 0 : userId;
+                    userGiven = true;
+                } else {
+                    // The IntentSender to start afterwards: none
+                    values[i] = null;
+                }
+            }
+            Object result = method.invoke(um, values);
+            // false: Android is asking for the profile's PIN before turning it on
+            return Boolean.FALSE.equals(result) ? "0\nconfirm" : "0\ndone";
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            Throwable cause = e.getCause() != null ? e.getCause() : e;
+            String hint = android.os.Process.myUid() == 0
+                    ? " (Shizuku runs as root here; pausing needs Shizuku started through wireless debugging or adb)" : "";
+            return "-1\n" + cause + hint;
+        } catch (Throwable e) {
+            return "-1\n" + e;
+        }
     }
 
     @Override
