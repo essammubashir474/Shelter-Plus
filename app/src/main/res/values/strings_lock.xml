@@ -142,7 +142,7 @@
     <string name="lockplus_rec_err_weak">Android did not accept the new PIN: it is too short or too simple for the strength the work profile requires.</string>
     <string name="lockplus_rec_err_weak_medium">At this strength a PIN needs at least 4 digits without repeated or consecutive runs such as 1111 or 1234; a password at least 4 characters.</string>
     <string name="lockplus_rec_err_weak_high">At this strength a PIN needs at least 8 digits without repeated or consecutive runs such as 1111 or 1234; a password at least 6 characters.</string>
-    <string name="lockplus_rec_err_pin_text">The new PIN arrived as a number, not as text. Shelter turns text of digits only into a number, which drops leading zeros (01234 would become 1234), so it is not used. Set a PIN of digits only on Shelter\'s recovery screen, or send a password that has a letter in it.</string>
+    <string name="lockplus_rec_err_pin_text">The new PIN arrived as a number (--ei, or a number in JSON), not as text. A number has lost any leading zeros (01234 is the number 1234), so it is not used. Send the PIN as text: --es pin 01234, or {\"pin\":\"01234\"} in args.</string>
     <string name="lockplus_rec_err_refused">Android did not accept the recovery code.</string>
     <string name="lockplus_rec_now_active">The recovery code is on.</string>
     <string name="lockplus_rec_still_inactive">The recovery code is not on yet. It switches on the next time you type the work PIN.</string>

@@ -27,10 +27,13 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 // Feature group: Locking and unlocking the profile (ideas 1-8 of list 3).
 // Commands of this group are named "plus.<name>" (work profile) or "main.<name>" (personal side).
@@ -47,6 +50,10 @@ import java.util.Set;
 // Almost everything here acts on the work profile's own lock. While the profile shares the
 // phone's lock ("one lock"), Android applies the same policies to the phone's lock screen, so
 // they are only put in place while the profile has a lock of its own (see ready()).
+//
+// This group is the only code that sets the work profile's idle timeout (setMaximumTimeToLock)
+// and PIN interval (setRequiredStrongAuthTimeout). Other parts that need them stricter for a
+// while (border mode) ask through setBorderOverride() / clearBorderOverride().
 public final class FeatLock extends FeatureGroup {
     // ---- commands, work profile ----
     public static final String STATUS = "plus.lockStatus";
@@ -87,9 +94,14 @@ public final class FeatLock extends FeatureGroup {
     static final String PREF_SUPPORT_TEXT = "plus_lock_support_text";
     static final String PREF_SUPPORT_LONG = "plus_lock_support_long";
     // What this group put in place itself, so it never takes away what another part set
+    // (STATE_IDLE and STATE_PIN: the timeouts now in place, own setting and override together)
     private static final String STATE_IDLE = "lockstate_idle";
     private static final String STATE_BIO = "lockstate_bio";
     private static final String STATE_PIN = "lockstate_pin";
+    // Stricter timeouts asked for by border mode (setBorderOverride), in milliseconds, 0 = none.
+    // "lockstate_" keeps them out of settings backups: they only describe the moment.
+    private static final String STATE_BORDER_TIME = "lockstate_border_time";
+    private static final String STATE_BORDER_STRONG = "lockstate_border_strong";
     private static final String STATE_SEPARATE = "lockstate_separate";
     private static final String STATE_COMPLEXITY = "lockstate_complexity";
     private static final String STATE_SUPPORT = "lockstate_support";
@@ -132,23 +144,53 @@ public final class FeatLock extends FeatureGroup {
 
     @Override
     public Set<String> wakingCommands() {
-        // A daily resume time turns the work profile back on later, without anyone asking
-        return new HashSet<>(Arrays.asList(M_RESUME, M_PAUSE_SCHEDULE));
+        // main.lockPauseSchedule wakes apps only with a resume time: see wakesApps()
+        return Collections.singleton(M_RESUME);
+    }
+
+    @Override
+    public boolean wakesApps(String method, Bundle args) {
+        if (M_PAUSE_SCHEDULE.equals(method)) {
+            // A daily resume time turns the work profile back on later, without anyone asking.
+            // Setting or removing the pause time, or removing the resume time (-1), wakes
+            // nothing. Anything that is not clearly -1 counts as a resume time.
+            if (!args.containsKey("resumeAt")) return false;
+            Integer resumeAt = integer(args, "resumeAt");
+            return resumeAt == null || resumeAt >= 0;
+        }
+        return super.wakesApps(method, args);
+    }
+
+    // Names that are text wherever this group uses them ("pin", "code" and "text" are already
+    // text in Shelter's core): a long text of digits only must not become a number
+    private static final Set<String> TEXT_ARGS = Collections.singleton("longText");
+
+    @Override
+    public Set<String> textArgs() {
+        return TEXT_ARGS;
+    }
+
+    // Pausing and resuming wait for Shizuku and its shell process. PlusReceiver runs these on a
+    // thread of its own and holds the broadcast while onAlarm waits for the answer.
+    private static final Set<String> ASYNC_ALARMS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            ACTION_PAUSE, ACTION_RESUME, ACTION_RESUME_NOW, ACTION_PAUSE_CHECK)));
+
+    @Override
+    public Set<String> asyncAlarms() {
+        return ASYNC_ALARMS;
     }
 
     @Override
     public Bundle handleWork(Context context, String method, Bundle args) {
-        // Every feature command of every group passes here first, right after Shelter's start-up
-        // has reset the lock-screen switches and the cross-profile filters: put them back
-        maintain(context, false);
         if (method == null || !method.startsWith("plus.lock")) return null;
         if (args == null) args = new Bundle();
-        // Any command of this group: Shelter's lock screens stay reachable from the personal side
-        addEntryFilter(context);
         switch (method) {
             case STATUS:
                 return status(context);
             case PREPARE:
+                // Shelter puts the way in back each time it rebuilds its policies
+                // (onPoliciesEnforced); this is an extra check before opening a lock screen
+                addEntryFilter(context);
                 return PlusCommands.ok();
             case LOCK_NOW: {
                 Boolean cold = bool(args, "cold");
@@ -177,8 +219,10 @@ public final class FeatLock extends FeatureGroup {
                 String code = string(args, "code");
                 if (code == null) return PlusCommands.error("Missing argument: code");
                 if (!args.containsKey("pin") || args.get("pin") == null) return PlusCommands.error("Missing argument: pin");
-                // Shelter's API turns digit-only text into a number, which drops leading zeros
-                // (01234 would become 1234) and would set a PIN the user never chose
+                // "pin" is a text argument: sent as text (--es pin 01234, or {"pin":"01234"} in
+                // args) it arrives exactly as typed. A PIN sent as a number (--ei, or a JSON
+                // number) may have lost leading zeros (01234 is the number 1234), so it is
+                // refused rather than setting a PIN the user never chose.
                 if (!(args.get("pin") instanceof String)) return PlusCommands.error(context.getString(R.string.lockplus_rec_err_pin_text));
                 return recover(context, code, args.getString("pin"));
             }
@@ -214,18 +258,21 @@ public final class FeatLock extends FeatureGroup {
     }
 
     @Override
-    public boolean wantsWatcher() {
-        // "Lock when I leave the work apps" needs to know what is on screen
+    public boolean wantsForeground() {
+        // "Lock when I leave the work apps" needs to know which work app is on screen
+        // (onScreenChanged). This also starts the watcher; setStrong() calls Watch.sync when the
+        // setting changes. No ticks are needed while the screen is off: the screen going off
+        // already counts as leaving, and a later lock is an alarm.
         return leaveMinutes() >= 0;
     }
 
-    private static long sLastTickMaintain = 0;
-
     @Override
-    public void onTick(Context context, long now) {
-        if (now - sLastTickMaintain < 60_000L) return;
-        sLastTickMaintain = now;
-        maintain(context, true);
+    public void onPoliciesEnforced(Context context) {
+        // Shelter has just rebuilt its cross-profile filters, which removes the way from the
+        // personal side to Shelter's lock screens: put it back (adding one that exists does
+        // nothing). Then check the lock settings, at most every 10 seconds (see maintain()).
+        addEntryFilter(context);
+        maintain(context, false);
     }
 
     // Was a work app on screen at the last look? Only leaving one counts as leaving.
@@ -274,23 +321,25 @@ public final class FeatLock extends FeatureGroup {
             case ACTION_KEEP:
                 if (work) maintain(context, true);
                 return true;
+            // These four run on a thread of their own (asyncAlarms) and wait for the answer
             case ACTION_PAUSE:
                 if (!work) {
-                    startBackgroundPause(context, true);
+                    // Tomorrow's alarm first, in case Android stops Shelter while it waits
                     schedulePause(context);
+                    waitForAnswer(done -> startBackgroundPause(context, true, done));
                 }
                 return true;
             case ACTION_RESUME:
                 if (!work) {
-                    startBackgroundPause(context, false);
                     schedulePause(context);
+                    waitForAnswer(done -> startBackgroundPause(context, false, done));
                 }
                 return true;
             case ACTION_RESUME_NOW:
-                if (!work) startBackgroundPause(context, false);
+                if (!work) waitForAnswer(done -> startBackgroundPause(context, false, done));
                 return true;
             case ACTION_PAUSE_CHECK:
-                if (!work) checkBackgroundPause(context);
+                if (!work) waitForAnswer(done -> checkBackgroundPause(context, done));
                 return true;
             default:
                 return false;
@@ -389,6 +438,16 @@ public final class FeatLock extends FeatureGroup {
         } catch (RuntimeException e) {
             // Unknown
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                r.putLong("strongAuthTimeout", dpm.getRequiredStrongAuthTimeout(admin));
+            } catch (RuntimeException e) {
+                // Unknown
+            }
+        }
+        // Border mode's stricter timeouts, if any (0 = none)
+        r.putLong("borderMaxTimeToLock", Plus.store().getLong(STATE_BORDER_TIME, 0));
+        r.putLong("borderStrongAuthTimeout", Plus.store().getLong(STATE_BORDER_STRONG, 0));
         return r;
     }
 
@@ -407,32 +466,42 @@ public final class FeatLock extends FeatureGroup {
     // Work profile: putting the policies in place
     // =========================================================================================
 
+    // Held while the policies are checked or changed: onPoliciesEnforced may come on a binder
+    // thread while the main thread does the same
+    private static final Object POLICY_LOCK = new Object();
     private static long sLastMaintain = 0;
 
-    // Puts back what Shelter's start-up may have reset. Each request from the personal side
-    // starts with it (DummyActivity): it rebuilds the cross-profile filters, which removes the
-    // way to Shelter's lock screens, and sets the lock-screen switches afresh, which drops "no
-    // fingerprint or face". Those two are cheap and are put back every time; everything else at
-    // most every 10 seconds unless forced.
-    // Public so that Shelter's start-up itself can call it once it has reset them.
+    // Brings the policies in line with the switches: from onPoliciesEnforced (each time Shelter's
+    // work side opens a screen), the page, alarms, a restart and before every lock. "No
+    // fingerprint or face" is checked every time (cheap, and other parts of Shelter change the
+    // same lock-screen flags); everything else at most every 10 seconds unless forced.
     public static void maintain(Context context, boolean force) {
-        long now = SystemClock.elapsedRealtime();
-        boolean full = force || now - sLastMaintain >= 10_000L;
         try {
-            keepBiometricsOff(context);
-            if (full || recoverySet()) addEntryFilter(context);
-            if (full) {
-                sLastMaintain = now;
-                applyPolicies(context);
+            synchronized (POLICY_LOCK) {
+                long now = SystemClock.elapsedRealtime();
+                boolean full = force || now - sLastMaintain >= 10_000L;
+                if (full) {
+                    sLastMaintain = now;
+                    applyPolicies(context);
+                } else {
+                    keepBiometricsOff(context);
+                }
             }
         } catch (RuntimeException e) {
             DebugLog.e("Lock: could not apply the lock settings", e);
         }
     }
 
-    // Brings the device policies in line with the switches. What this group never set itself it
-    // never takes away, so other parts of Shelter may use the same policies.
+    // Brings the device policies in line with the switches. Apart from the two timeouts (this
+    // group is their only owner), what this group never set itself it never takes away, so
+    // other parts of Shelter may use the same policies.
     static void applyPolicies(Context context) {
+        synchronized (POLICY_LOCK) {
+            applyPoliciesLocked(context);
+        }
+    }
+
+    private static void applyPoliciesLocked(Context context) {
         DevicePolicyManager dpm = Plus.dpm(context);
         ComponentName admin = Plus.admin(context);
         boolean ready = ready(context);
@@ -453,37 +522,11 @@ public final class FeatLock extends FeatureGroup {
             }
         }
 
-        // Lock after N minutes without use: the profile's own timeout. With "one lock" it would
-        // limit the phone's screen timeout instead, so only with a lock of its own.
-        try {
-            long want = ready ? idleMinutes() * 60_000L : 0;
-            long applied = Plus.store().getLong(STATE_IDLE, 0);
-            if (want > 0 && dpm.getMaximumTimeToLock(admin) != want) {
-                dpm.setMaximumTimeToLock(admin, want);
-            } else if (want == 0 && applied > 0) {
-                dpm.setMaximumTimeToLock(admin, 0);
-            }
-            Plus.store().setLong(STATE_IDLE, want);
-        } catch (RuntimeException e) {
-            DebugLog.e("Lock: could not set the idle timeout", e);
-        }
+        // Lock after N minutes without use, and the PIN at least every N hours
+        applyTimeouts(context, ready);
 
         // Fingerprint and face: off for the work lock (and work apps)
         applyBiometrics(context, ready);
-
-        // The PIN at least every N hours, even when fingerprint or face are used
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            try {
-                long want = ready && pinHours() > 0 ? pinHours() * 3600_000L : 0;
-                long applied = Plus.store().getLong(STATE_PIN, 0);
-                if (want != applied || (want > 0 && dpm.getRequiredStrongAuthTimeout(admin) != want)) {
-                    dpm.setRequiredStrongAuthTimeout(admin, want);
-                }
-                Plus.store().setLong(STATE_PIN, want);
-            } catch (RuntimeException e) {
-                DebugLog.e("Lock: could not set the strong-auth timeout", e);
-            }
-        }
 
         // How strong the work PIN must be
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -551,9 +594,96 @@ public final class FeatLock extends FeatureGroup {
         applyBiometrics(context, ready(context));
     }
 
+    // ---- the two timeouts: this group's own settings and border mode's override ----
+
+    private static final long HOUR_MS = 3600_000L;
+
+    // The stricter of two limits where 0 (or less) means "no limit": the smaller one above 0
+    static long stricter(long a, long b) {
+        if (a <= 0) return Math.max(b, 0);
+        if (b <= 0) return a;
+        return Math.min(a, b);
+    }
+
+    // Android keeps the PIN interval between 1 hour and 72 hours (its default) and stores it
+    // that way; 0 means "Android's default"
+    private static long strongAuthValue(long ms) {
+        if (ms <= 0) return 0;
+        return Math.max(HOUR_MS, Math.min(72 * HOUR_MS, ms));
+    }
+
+    // Is border mode asking for stricter timeouts right now?
+    static boolean borderOverrideActive() {
+        return Plus.store().getLong(STATE_BORDER_TIME, 0) > 0 || Plus.store().getLong(STATE_BORDER_STRONG, 0) > 0;
+    }
+
+    // The work profile's idle timeout and PIN interval: the stricter of this group's own setting
+    // and border mode's override. This group is the only code that sets them on the work
+    // profile, so the value in place must be exactly this; anything else (left over, or set by
+    // an older version of Shelter) is put right.
+    //
+    // Only while the work profile has a lock of its own (ready). With "one lock" Android would
+    // apply both to the phone's own lock screen instead: the idle timeout would shorten the
+    // phone's screen timeout, and the PIN interval would apply to unlocking the phone. Then
+    // both are cleared here (the override stays stored and comes back with an own lock). The
+    // work profile is then locked together with the phone, so a caller that needs the phone's
+    // own lock stricter (border mode) sets that itself on the parent profile
+    // (DevicePolicyManager.getParentProfileInstance).
+    private static void applyTimeouts(Context context, boolean ready) {
+        DevicePolicyManager dpm = Plus.dpm(context);
+        ComponentName admin = Plus.admin(context);
+        try {
+            long want = ready ? stricter(idleMinutes() * 60_000L, Plus.store().getLong(STATE_BORDER_TIME, 0)) : 0;
+            if (dpm.getMaximumTimeToLock(admin) != want) dpm.setMaximumTimeToLock(admin, want);
+            Plus.store().setLong(STATE_IDLE, want);
+        } catch (RuntimeException e) {
+            DebugLog.e("Lock: could not set the idle timeout", e);
+        }
+        // The PIN at least every N hours, even when fingerprint or face are used (Android 8+)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                long own = pinHours() > 0 ? pinHours() * HOUR_MS : 0;
+                long want = ready ? strongAuthValue(stricter(own, Plus.store().getLong(STATE_BORDER_STRONG, 0))) : 0;
+                if (dpm.getRequiredStrongAuthTimeout(admin) != want) dpm.setRequiredStrongAuthTimeout(admin, want);
+                Plus.store().setLong(STATE_PIN, want);
+            } catch (RuntimeException e) {
+                DebugLog.e("Lock: could not set the strong-auth timeout", e);
+            }
+        }
+    }
+
+    // For border mode (FeatSafety), work profile: make the idle timeout and the PIN interval at
+    // most these (milliseconds; 0 = no override for that one) until clearBorderOverride(). The
+    // stricter of these and the Locking page's own settings applies; Android keeps the PIN
+    // interval between 1 and 72 hours. Kept across restarts and put back by maintain(). Applied
+    // only while the work profile has a lock of its own (see applyTimeouts(); ready() says
+    // whether it is now). Any thread.
+    public static void setBorderOverride(Context context, long maxTimeToLockMs, long strongAuthTimeoutMs) {
+        if (!Utility.isProfileOwner(context)) return;
+        synchronized (POLICY_LOCK) {
+            Plus.store().setLong(STATE_BORDER_TIME, Math.max(0, maxTimeToLockMs));
+            Plus.store().setLong(STATE_BORDER_STRONG, Math.max(0, strongAuthTimeoutMs));
+            applyTimeouts(context, ready(context));
+        }
+        DebugLog.d("Lock: border mode timeouts " + maxTimeToLockMs + " ms, PIN every " + strongAuthTimeoutMs + " ms");
+        scheduleKeep(context);
+    }
+
+    // Border mode ended: the Locking page's own settings (or none) apply again. Any thread.
+    public static void clearBorderOverride(Context context) {
+        if (!Utility.isProfileOwner(context)) return;
+        synchronized (POLICY_LOCK) {
+            Plus.store().remove(STATE_BORDER_TIME);
+            Plus.store().remove(STATE_BORDER_STRONG);
+            applyTimeouts(context, ready(context));
+        }
+        DebugLog.d("Lock: border mode timeouts cleared");
+        scheduleKeep(context);
+    }
+
     // Lets the personal side open ui/LockRecoveryActivity in the work profile. Shelter's start-up
-    // clears every cross-profile filter, so this is repeated often; adding an existing one is a
-    // no-op for the system.
+    // clears every cross-profile filter; onPoliciesEnforced puts this one back right after, and
+    // it is added again before each lock. Adding an existing one is a no-op for the system.
     static void addEntryFilter(Context context) {
         try {
             IntentFilter filter = new IntentFilter(ACTION_TOOLS);
@@ -564,13 +694,17 @@ public final class FeatLock extends FeatureGroup {
         }
     }
 
-    // A light, non-waking check every half hour while something needs keeping in place
+    // A light, non-waking check every half hour while something needs keeping in place: "no
+    // fingerprint or face" (other parts of Shelter change the same lock-screen flags, for example
+    // when border mode ends), and border mode's timeouts (they wait for an own work lock). The
+    // way to the lock screens needs no check: onPoliciesEnforced puts it back each time it is
+    // removed.
     static void scheduleKeep(Context context) {
         try {
             PendingIntent pi = Plus.alarmIntent(context, ACTION_KEEP, null, CODE_KEEP);
             AlarmManager am = context.getSystemService(AlarmManager.class);
             if (am == null) return;
-            boolean needed = Plus.store().getBoolean(PREF_NO_BIO, false) || recoverySet();
+            boolean needed = Plus.store().getBoolean(PREF_NO_BIO, false) || borderOverrideActive();
             if (needed) {
                 am.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + AlarmManager.INTERVAL_HALF_HOUR,
                         AlarmManager.INTERVAL_HALF_HOUR, pi);
@@ -593,9 +727,11 @@ public final class FeatLock extends FeatureGroup {
         if (cold && Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return context.getString(R.string.lockplus_err_android, "8");
         }
-        // Lock with every switch in place (Shelter's start-up may have just reset "no fingerprint
-        // or face"), and keep the recovery screen reachable once the profile is locked
+        // Lock with every switch in place (another part of Shelter may have just changed the
+        // lock-screen flags), and make sure the recovery screen can be reached once the profile
+        // is locked: after that, nothing can put the way in back until the work PIN is typed
         maintain(context, true);
+        addEntryFilter(context);
         Bundle event = new Bundle();
         event.putString("reason", reason);
         event.putBoolean("cold", cold);
@@ -1369,18 +1505,53 @@ public final class FeatLock extends FeatureGroup {
         Api.emit(app, "work_pause_failed", b);
     }
 
-    // From an alarm or the notification. The work goes on after the broadcast has been handled
-    // (Shizuku, then its shell process, answer later), and Android may freeze or stop a process
-    // that has nothing else to do in the meantime. So a check comes a minute later: if nothing
-    // has answered by then, it tries once more, and then tells the user.
+    // From an alarm or the notification. Shizuku, then its shell process, answer later. These
+    // actions are in asyncAlarms(), so PlusReceiver holds the broadcast while onAlarm waits for
+    // the answer on a thread of its own (waitForAnswer), and Android keeps Shelter running
+    // meanwhile. The hold has a time limit, and Android may stop Shelter after it, so the
+    // progress is written down and a check comes a minute later: if nothing has answered by
+    // then, it tries once more, and then tells the user.
     private static final long PAUSE_CHECK_DELAY = 60_000L;
+    // A little less than PlusReceiver lets a broadcast be held; long enough for Shizuku to come
+    // up (8 s at most, whenShizukuReady) and for the shell to answer (20 s at most, viaShizuku)
+    private static final long PAUSE_WAIT = PlusReceiver.ASYNC_LIMIT - 5_000L;
 
-    private static void startBackgroundPause(Context context, boolean quiet) {
+    interface Job {
+        void start(Runnable finished);
+    }
+
+    // Starts a job that answers later on the main thread (as it always ran) and, on
+    // PlusReceiver's own thread, waits until it calls finished (or PAUSE_WAIT has passed).
+    // Called on the main thread, it does not wait.
+    private static void waitForAnswer(Job job) {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            job.start(() -> { });
+            return;
+        }
+        CountDownLatch latch = new CountDownLatch(1);
+        new Handler(Looper.getMainLooper()).post(() -> {
+            try {
+                job.start(latch::countDown);
+            } catch (RuntimeException e) {
+                DebugLog.e("Lock: could not pause or resume the work profile", e);
+                latch.countDown();
+            }
+        });
+        try {
+            if (!latch.await(PAUSE_WAIT, TimeUnit.MILLISECONDS)) {
+                DebugLog.d("Lock: no answer yet, the check alarm will look again");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private static void startBackgroundPause(Context context, boolean quiet, Runnable finished) {
         Context app = context.getApplicationContext();
         Plus.store().setString(PREF_PAUSE_PENDING, quiet ? "pause" : "resume");
         Plus.store().setInt(PREF_PAUSE_TRIES, 1);
         Plus.setAlarm(app, System.currentTimeMillis() + PAUSE_CHECK_DELAY, pauseCheckAlarm(app));
-        backgroundPause(app, quiet);
+        backgroundPause(app, quiet, finished);
     }
 
     private static PendingIntent pauseCheckAlarm(Context context) {
@@ -1393,15 +1564,19 @@ public final class FeatLock extends FeatureGroup {
         Plus.cancelAlarm(app, pauseCheckAlarm(app));
     }
 
-    private static void checkBackgroundPause(Context context) {
+    private static void checkBackgroundPause(Context context, Runnable finished) {
         Context app = context.getApplicationContext();
         String pending = Plus.store().getString(PREF_PAUSE_PENDING, "");
-        if (pending == null || pending.isEmpty()) return;
+        if (pending == null || pending.isEmpty()) {
+            finished.run();
+            return;
+        }
         boolean quiet = "pause".equals(pending);
         if (isPaused(app) == quiet) {
             // Done, only the answer was lost: show what the answer would have shown
             pauseAnswered(app);
             afterPause(app, quiet, true, (ok, message) -> { });
+            finished.run();
             return;
         }
         int tries = Plus.store().getInt(PREF_PAUSE_TRIES, 1);
@@ -1409,25 +1584,29 @@ public final class FeatLock extends FeatureGroup {
             DebugLog.d("Lock: no answer to " + pending + " the work profile, trying again");
             Plus.store().setInt(PREF_PAUSE_TRIES, tries + 1);
             Plus.setAlarm(app, System.currentTimeMillis() + PAUSE_CHECK_DELAY, pauseCheckAlarm(app));
-            backgroundPause(app, quiet);
+            backgroundPause(app, quiet, finished);
             return;
         }
         pauseAnswered(app);
         notifyFailed(app, quiet, app.getString(R.string.lockplus_pause_err_no_answer));
+        finished.run();
     }
 
-    // The process may have just started, and Shizuku hands over its connection a moment later
-    private static void backgroundPause(Context context, boolean quiet) {
+    // The process may have just started, and Shizuku hands over its connection a moment later.
+    // finished runs once the answer has been handled, whatever it was.
+    private static void backgroundPause(Context context, boolean quiet, Runnable finished) {
         Context app = context.getApplicationContext();
         UserHandle work = workProfile(app);
         if (work == null) {
             pauseAnswered(app);
+            finished.run();
             return;
         }
         Boolean direct = tryDirect(app, work, quiet);
         if (direct != null) {
             pauseAnswered(app);
             afterPause(app, quiet, direct, (ok, message) -> { });
+            finished.run();
             return;
         }
         whenShizukuReady(() -> {
@@ -1435,11 +1614,13 @@ public final class FeatLock extends FeatureGroup {
             if (err != null) {
                 pauseAnswered(app);
                 notifyFailed(app, quiet, err);
+                finished.run();
                 return;
             }
             viaShizuku(app, work, quiet, (ok, message) -> {
                 pauseAnswered(app);
                 if (!ok) notifyFailed(app, quiet, message);
+                finished.run();
             });
         });
     }
