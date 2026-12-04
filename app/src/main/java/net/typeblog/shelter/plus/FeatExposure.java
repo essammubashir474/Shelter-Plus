@@ -91,6 +91,7 @@ public final class FeatExposure extends FeatureGroup {
     public static final String M_EXPOSURE = "main.exposure";
     public static final String M_WATCH = "main.exposureWatch";
     public static final String M_CHECK = "main.exposureCheckNow";
+    public static final String M_EVENTS = "main.exposureEvents";
     public static final String M_STALKERWARE = "main.stalkerwareCheck";
     public static final String M_LEAKS = "main.leakCheck";
     public static final String M_PLAN = "main.safetyPlan";
@@ -110,6 +111,8 @@ public final class FeatExposure extends FeatureGroup {
 
     // ---- what is kept, personal side ----
     static final String PREF_WATCH = "exposure_watch";
+    static final String PREF_WATCH_BY_SHIELD = "exposure_watch_by_shield"; // only the scam shield wants the alert
+    static final String PREF_EVENTS = "exposure_events";           // events may name what was found
     static final String PREF_SEEN = "exposure_seen";               // "kind:package" already known
     static final String PREF_LAST_CHECK = "exposure_last_check";
     static final String PREF_PKG_SEQ = "exposure_pkg_seq";          // "boot count:sequence" of the last app scan
@@ -196,6 +199,8 @@ public final class FeatExposure extends FeatureGroup {
                 return watch(context, args);
             case M_CHECK:
                 return checkCommand(context, args);
+            case M_EVENTS:
+                return events(args);
             case M_STALKERWARE:
                 return stalkerwareCommand(context);
             case M_LEAKS:
@@ -213,9 +218,10 @@ public final class FeatExposure extends FeatureGroup {
 
     @Override
     public Set<String> dangerousCommands() {
-        // Each of these can also switch a protection off (and so let something see in again)
+        // Each of these can also switch a protection off (and so let something see in again);
+        // M_EVENTS can make the alert's finds readable by every app on the phone
         return new HashSet<>(Arrays.asList(SCAM_SHIELD, KEYBOARD_GUARD, A11Y_LOCK, AI_SHIELD, PASSWORD_POLICY,
-                LOCAL_NETWORK, BT_CONTACTS, M_WATCH, M_CONTACTS_SEARCH));
+                LOCAL_NETWORK, BT_CONTACTS, M_WATCH, M_EVENTS, M_CONTACTS_SEARCH));
     }
 
     // Work profile: the local network switch has to see new apps as they arrive
@@ -236,7 +242,23 @@ public final class FeatExposure extends FeatureGroup {
         ChangedPackages changed = pm.getChangedPackages(Plus.store().getInt(PREF_LOCALNET_SEQ, 0));
         if (changed == null) return;
         Plus.store().setInt(PREF_LOCALNET_SEQ, changed.getSequenceNumber());
-        for (String pkg : changed.getPackageNames()) denyLocalNetwork(context, pkg);
+        final List<String> packages = changed.getPackageNames();
+        if (packages.isEmpty()) return;
+        // The ticks run on the main thread; listing the apps is slower, so it is done aside
+        final Context app = context.getApplicationContext();
+        new Thread(() -> {
+            try {
+                // Only the apps the first pass looks at too (Plus.userApps): not the system's own
+                // apps and not Play services or WebView, which other apps need to reach nearby devices
+                Set<String> eligible = new HashSet<>();
+                for (ApplicationInfo info : Plus.userApps(app)) eligible.add(info.packageName);
+                for (String pkg : packages) {
+                    if (eligible.contains(pkg)) denyLocalNetwork(app, pkg);
+                }
+            } catch (RuntimeException e) {
+                DebugLog.e("Exposure: local network switch could not look at new apps", e);
+            }
+        }).start();
     }
 
     @Override
@@ -1087,8 +1109,10 @@ public final class FeatExposure extends FeatureGroup {
         return PlusCommands.ok();
     }
 
-    // Personal side: the existing "block contacts searching" setting, which Shelter re-applies in
-    // the work profile every time it opens there. on = personal apps may search work contacts.
+    // Personal side: the existing "block contacts searching" setting. Shelter hands it to the work
+    // profile at once (SettingsManager opens Shelter there for a moment, which applies it; Android
+    // may ask to switch work apps on while they are paused) and applies it again every time it
+    // opens there. on = personal apps may search work contacts.
     private static Bundle contactsSearch(Bundle args) {
         Boolean on = bool(args, "on");
         if (on == null) return missing("on");
@@ -1225,6 +1249,7 @@ public final class FeatExposure extends FeatureGroup {
             r.putBoolean("keyboardInternet", hasInternet(context, kb));
         }
         r.putBoolean("watch", Plus.store().getBoolean(PREF_WATCH, false));
+        r.putBoolean("events", Plus.store().getBoolean(PREF_EVENTS, false));
         r.putLong("lastCheck", Plus.store().getLong(PREF_LAST_CHECK, 0));
         r.putLong("listUpdated", Plus.store().getLong(PREF_STALKER_TIME, 0));
         r.putInt("listSize", Plus.store().getInt(PREF_STALKER_SIZE, 0));
@@ -1235,17 +1260,30 @@ public final class FeatExposure extends FeatureGroup {
     // Personal side: the spyware and remote-access alert
     // ------------------------------------------------------------------------------------------
 
+    // "shield" (optional): the call comes from the scam shield. On: remember that the shield
+    // switched the alert on (if it was off). Off: switch it off only if the shield had switched it on.
     private static Bundle watch(Context context, Bundle args) {
         Boolean on = bool(args, "on");
         if (on == null) return missing("on");
+        boolean byShield = Boolean.TRUE.equals(bool(args, "shield"));
+        final boolean was = Plus.store().getBoolean(PREF_WATCH, false);
+        boolean shieldOwns = Plus.store().getBoolean(PREF_WATCH_BY_SHIELD, false);
+        if (!on && byShield && !shieldOwns) {
+            // You had the alert on before the shield (or switched it on yourself since): it stays
+            Bundle r = PlusCommands.ok();
+            r.putBoolean("on", was);
+            return r;
+        }
+        Plus.store().setBoolean(PREF_WATCH_BY_SHIELD, on && byShield && (!was || shieldOwns));
         Plus.store().setBoolean(PREF_WATCH, on);
         if (on) {
-            // What is there now is known; only what comes later is news. Then start watching.
-            // (Looking at every app may take a moment: not on the main thread.)
+            // Just switched on: what is there now is known, only what comes later is news.
+            // Already on: nothing is swallowed, anything still waiting is reported now.
+            // Then (keep) watching. Looking at every app may take a moment: not on the main thread.
             final Context app = context.getApplicationContext();
             Runnable start = () -> {
                 try {
-                    check(app, false);
+                    check(app, was, true);
                 } catch (RuntimeException e) {
                     DebugLog.e("Exposure watch: the first look failed", e);
                 }
@@ -1281,16 +1319,21 @@ public final class FeatExposure extends FeatureGroup {
         return now;
     }
 
-    // Compare with what was there last time; tell the user about what is new. Returns the new.
-    static synchronized List<Bundle> check(Context context, boolean alert) {
+    // Compare with what was there last time. Returns what is new.
+    // alert: tell the user about what is new (and remember it as known).
+    // record: remember what is there now as known, so it is not news again. A check that neither
+    // alerts nor records only looks: it can never swallow an alert that is still to come.
+    static synchronized List<Bundle> check(Context context, boolean alert, boolean record) {
         Map<String, Bundle> now = snapshot(context);
         Set<String> seen = Plus.getSet(PREF_SEEN);
         List<Bundle> fresh = new ArrayList<>();
         for (Map.Entry<String, Bundle> e : now.entrySet()) {
             if (!seen.contains(e.getKey())) fresh.add(e.getValue());
         }
-        // Forget what went away, so that it counts as news if it comes back
-        Plus.putSet(PREF_SEEN, now.keySet());
+        if (alert || record) {
+            // Forget what went away, so that it counts as news if it comes back
+            Plus.putSet(PREF_SEEN, now.keySet());
+        }
         Plus.store().setLong(PREF_LAST_CHECK, System.currentTimeMillis());
         if (alert) {
             for (Bundle b : fresh) alert(context, b);
@@ -1300,27 +1343,52 @@ public final class FeatExposure extends FeatureGroup {
     }
 
     // Check now. From Shelter's page (a background thread) this answers with what is new; from an
-    // automation app (main thread) it answers at once with started=true, sends "exposure_alert"
-    // for each new find (while the alert is on) and "exposure_checked" when done.
+    // automation app (main thread) it answers at once with started=true and sends
+    // "exposure_checked" when done.
     // "alert" (optional): notify about what is new; by default only while the alert is on.
-    // Shelter's page shows the finds itself and says alert=false.
+    // Shelter's page shows the finds itself and says alert=false (and fromUi, which other apps
+    // cannot send): the user has seen them, so they count as known. For anyone else a check
+    // without an alert only looks; otherwise it could silence the alert that is still to come.
     private static Bundle checkCommand(Context context, Bundle args) {
         Boolean asked = bool(args, "alert");
         final boolean alert = asked != null ? asked : Plus.store().getBoolean(PREF_WATCH, false);
+        final boolean record = alert || (args != null && args.getBoolean("fromUi", false));
         if (Looper.myLooper() == Looper.getMainLooper()) {
             final Context app = context.getApplicationContext();
-            new Thread(() -> Api.emit(app, "exposure_checked", checkNow(app, alert))).start();
+            new Thread(() -> Api.emit(app, "exposure_checked",
+                    forEvent(checkNow(app, alert, record), "new"))).start();
             Bundle r = PlusCommands.ok();
             r.putBoolean("started", true);
             return r;
         }
-        return checkNow(context, alert);
+        return checkNow(context, alert, record);
     }
 
-    static Bundle checkNow(Context context, boolean alert) {
+    // What automation apps hear about a check. Events are broadcasts that every app on the phone
+    // can receive, spyware included: the names of finds go out only if the user switched that on.
+    private static Bundle forEvent(Bundle result, String listKey) {
+        Bundle ev = new Bundle(result);
+        if (!Plus.store().getBoolean(PREF_EVENTS, false)) {
+            ev.remove(listKey);
+            ev.remove("labels");
+        }
+        return ev;
+    }
+
+    // Personal side: may the events of this group name what was found? (Off by default.)
+    private static Bundle events(Bundle args) {
+        Boolean on = bool(args, "on");
+        if (on == null) return missing("on");
+        Plus.store().setBoolean(PREF_EVENTS, on);
+        Bundle r = PlusCommands.ok();
+        r.putBoolean("on", on);
+        return r;
+    }
+
+    static Bundle checkNow(Context context, boolean alert, boolean record) {
         List<Bundle> fresh;
         try {
-            fresh = check(context, alert);
+            fresh = check(context, alert, record);
         } catch (RuntimeException e) {
             DebugLog.e("Exposure: the check failed", e);
             return PlusCommands.error(e.toString());
@@ -1376,6 +1444,9 @@ public final class FeatExposure extends FeatureGroup {
         }
         if (door.getBoolean("suspicious")) text = text + "\n" + context.getString(R.string.exposure_alert_hidden);
         notifyAlert(context, ID_ALERT + ((kind + pkg).hashCode() & 0xfff), title, text, tap);
+        // Every app on the phone can receive events, the spyware too: it could learn that it was
+        // found and warn whoever installed it. So only if the user asked for these events.
+        if (!Plus.store().getBoolean(PREF_EVENTS, false)) return;
         Bundle ev = new Bundle();
         ev.putString("kind", kind);
         ev.putString("package", pkg);
@@ -1403,8 +1474,9 @@ public final class FeatExposure extends FeatureGroup {
             if (tap != null) {
                 b.setContentIntent(PendingIntent.getActivity(context, id, tap.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags));
             }
+            // Shelter's main screen (MainActivity opens only the pages it lists from a notification,
+            // and "Who can see in" is not one of them)
             Intent open = new Intent().setClassName(context, "net.typeblog.shelter.ui.MainScreenActivity")
-                    .putExtra("plusPage", "net.typeblog.shelter.ui.ExposurePage")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             b.addAction(new Notification.Action.Builder(null, context.getString(R.string.exposure_alert_open),
                     PendingIntent.getActivity(context, id + 0x1000, open, flags)).build());
@@ -1471,7 +1543,7 @@ public final class FeatExposure extends FeatureGroup {
             new Thread(() -> {
                 boolean on = Plus.store().getBoolean(PREF_WATCH, false);
                 try {
-                    if (on && !Utility.isProfileOwner(context)) check(context, true);
+                    if (on && !Utility.isProfileOwner(context)) check(context, true, true);
                 } catch (RuntimeException e) {
                     DebugLog.e("Exposure watch: the check failed", e);
                 }
@@ -1686,7 +1758,8 @@ public final class FeatExposure extends FeatureGroup {
     private static Bundle stalkerwareCommand(Context context) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             final Context app = context.getApplicationContext();
-            new Thread(() -> Api.emit(app, "stalkerware_checked", stalkerwareCheck(app))).start();
+            new Thread(() -> Api.emit(app, "stalkerware_checked",
+                    forEvent(stalkerwareCheck(app), "matches"))).start();
             Bundle r = PlusCommands.ok();
             r.putBoolean("started", true);
             return r;

@@ -103,6 +103,9 @@
     <string name="exposure_stalker_clean">None of your apps is on the stalkerware list. Entries compared: %1$d.</string>
     <string name="exposure_stalker_found">On the stalkerware list: %1$s.\n\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service first.</string>
     <string name="exposure_list_failed">Could not fetch the list: %1$s</string>
+    <string name="exposure_events">Tell automation apps what was found</string>
+    <string name="exposure_events_desc">Automation apps such as MacroDroid get an event with the name of each new find. Off: they only learn how many were found when they ask for a check.</string>
+    <string name="exposure_events_confirm">Automation events are messages that every app on this phone can receive, spyware included. With this on, an app the alert finds can learn that Shelter found it, and warn whoever installed it.\n\nSwitch this on only if an automation has to react to the name of a find.</string>
     <string name="exposure_alert_note">Alerts are notifications: anyone holding your phone may see them. Apps on the stalkerware list are checked only after you fetched the list once.</string>
     <string name="exposure_alert_channel">Safety alerts</string>
     <string name="exposure_alert_open">Open Shelter</string>
@@ -221,7 +224,7 @@
     <string name="exposure_leak_search">Work contacts in personal apps</string>
     <string name="exposure_leak_search_ok">Personal apps cannot find work contacts</string>
     <string name="exposure_leak_search_bad">Personal apps (the dialer, messages) can find work contacts. Tap to stop that.</string>
-    <string name="exposure_leak_search_done">Done. It applies the next time the work profile opens.</string>
+    <string name="exposure_leak_search_done">Done. Personal apps can no longer search work contacts.</string>
     <string name="exposure_leaks_cannot">What Android always shows</string>
     <string name="exposure_leaks_cannot_desc">Shelter cannot hide these: the Work tab or briefcase badges in the app drawer while work apps are not frozen, the Work apps tile in quick settings, the work profile in Settings (accounts, storage, battery), and the briefcase on work notifications. Pausing the work profile hides most of them for as long as it is paused.</string>
 

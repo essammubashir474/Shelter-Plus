@@ -163,7 +163,10 @@ public class ExposurePage extends PlusPage {
                     if (value) scamOn(m);
                     else confirm(getString(R.string.exposure_scam_off_title), getString(R.string.exposure_scam_off_desc),
                             getString(R.string.exposure_switch_off), () -> {
-                                work(FeatExposure.SCAM_SHIELD, args("on", false));
+                                if (ok(work(FeatExposure.SCAM_SHIELD, args("on", false)))) {
+                                    // The alarm too, but only if the shield switched it on
+                                    main(FeatExposure.M_WATCH, args("on", false, "shield", true));
+                                }
                                 refresh();
                             });
                     return false;
@@ -212,7 +215,7 @@ public class ExposurePage extends PlusPage {
                     };
                     if (checked[1]) {
                         ensureNotifications(() -> {
-                            main(FeatExposure.M_WATCH, args("on", true));
+                            main(FeatExposure.M_WATCH, args("on", true, "shield", true));
                             done.run();
                         });
                     } else {
@@ -254,7 +257,8 @@ public class ExposurePage extends PlusPage {
                 : getString(R.string.exposure_never_checked), R.drawable.ic_p_search, () -> {
             final Context app = requireContext().getApplicationContext();
             toast(getString(R.string.exposure_checking));
-            background(() -> mainCommand(app, FeatExposure.M_CHECK, args("alert", false)), r -> {
+            // fromUi: the finds are shown here, so they count as known (other apps cannot say this)
+            background(() -> mainCommand(app, FeatExposure.M_CHECK, args("alert", false, "fromUi", true)), r -> {
                 if (!ok(r)) return;
                 List<Bundle> fresh = list(r, "new");
                 message(getString(R.string.exposure_check_now), fresh.isEmpty() ? getString(R.string.exposure_nothing_new)
@@ -268,6 +272,19 @@ public class ExposurePage extends PlusPage {
                         : getString(R.string.exposure_stalker_desc), R.drawable.ic_p_download,
                 () -> confirm(getString(R.string.exposure_stalker), getString(R.string.exposure_stalker_confirm),
                         getString(R.string.exposure_stalker_go), this::stalkerwareCheck));
+        // Only of use to people with automation apps: shown while other apps may control Shelter
+        if (net.typeblog.shelter.plus.Api.allowed() || m.getBoolean("events")) {
+            toggle(alert, R.string.exposure_events, R.string.exposure_events_desc, R.drawable.ic_p_link,
+                    m.getBoolean("events"), value -> {
+                        if (!value) return ok(main(FeatExposure.M_EVENTS, args("on", false)));
+                        confirm(getString(R.string.exposure_events), getString(R.string.exposure_events_confirm),
+                                getString(R.string.exposure_switch_on), () -> {
+                                    main(FeatExposure.M_EVENTS, args("on", true));
+                                    refresh();
+                                });
+                        return false;
+                    });
+        }
         text(alert, getString(R.string.exposure_alert_note));
     }
 

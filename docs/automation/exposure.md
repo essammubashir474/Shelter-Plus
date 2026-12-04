@@ -5,7 +5,8 @@ Commands of the **Who can see in** page (`plus/FeatExposure.java`). They work li
 - `plus.*` commands run in the **work profile**; `main.*` commands are answered by the **personal side** itself.
 - **Access** says what has to be allowed in Shelter (Automation, section Other apps):
   - **normal**: "Let other apps control Shelter" is enough.
-  - **delete/expose**: also needs "Allow commands that can delete or expose data". Every command that can switch a protection off is in this group, even when you only want to switch it on.
+  - **delete/expose**: also needs "Allow commands that can delete or expose data". The commands that switch a protection on or off are in this group, even when you only want to switch it on. One exception: [`plus.bankingApps`](#plusbankingapps) is normal access, so any app allowed to control Shelter can empty or change the list of apps [`plus.freezeBanking`](#plusfreezebanking) freezes (it switches nothing off by itself). [`main.exposureCheckNow`](#mainexposurechecknow) is normal access too, but it cannot silence the alert: a check from another app that posts no notification only looks and marks nothing as known.
+- Answers (`net.typeblog.shelter.api.RESULT`) and events (`net.typeblog.shelter.api.EVENT`) are broadcasts that other apps on the phone can receive as well, so the answer of [`main.exposure`](#mainexposure) can be read by more than the app that asked. The alert's own events name nothing unless you switch that on with [`main.exposureEvents`](#mainexposureevents).
 - Switches (`on`, `done`, `autofill`, the AI keys…) take `true` / `false` (also `1`/`0`, `yes`/`no`, `on`/`off`). A missing required switch is refused with *Missing argument: on (true or false)*; nothing is ever read as "false" by accident.
 - Package lists may be a JSON array in `args`, a string array extra (`--esa`) or one text with commas.
 - Lists of objects (for example the apps in `main.exposure`) are only in the result's `json` extra.
@@ -30,6 +31,7 @@ Commands of the **Who can see in** page (`plus/FeatExposure.java`). They work li
 | [`main.exposure`](#mainexposure) | personal | Apps on the personal side that can see in | normal |
 | [`main.exposureWatch`](#mainexposurewatch) | personal | Spyware and remote-access alert on or off | delete/expose |
 | [`main.exposureCheckNow`](#mainexposurechecknow) | personal | Look for anything new now | normal |
+| [`main.exposureEvents`](#mainexposureevents) | personal | Events may name what was found, or not | delete/expose |
 | [`main.stalkerwareCheck`](#mainstalkerwarecheck) | personal | Fetch the public stalkerware list and check every app | normal |
 | [`main.leakCheck`](#mainleakcheck) | personal | Where Shelter gives itself away on the personal side | normal |
 | [`main.safetyPlan`](#mainsafetyplan) | personal | The safety plan's state | normal |
@@ -93,7 +95,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Switch the scam shield on or off. On: work apps show black to screen sharing and recording (and screenshots of them are blocked), installs from outside an app store are blocked in the work profile, and, if asked, the accessibility lock is set and Android 15's scan for deceptive apps is allowed in the work profile. Off: undoes only what the shield itself switched on; switches you had set yourself stay.
 
-The alarm for screen-sharing apps runs on the personal side: switch it on with [`main.exposureWatch`](#mainexposurewatch).
+The alarm for screen-sharing apps runs on the personal side: switch it on with [`main.exposureWatch`](#mainexposurewatch) `on=true shield=true`, and off again together with the shield with `on=false shield=true` (that switches the alert off only if the shield had switched it on). Shelter's page does both for you.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -119,7 +121,7 @@ Read or replace the list of banking apps (work apps that [`plus.freezeBanking`](
 | `packages` | package list | no | The new list (replaces the old one; an empty list clears it). Without it, the list is only read. |
 
 **Returns:** `packages` (text list).
-**Access:** normal.
+**Access:** normal, also for changing or emptying the list. Any app allowed to control Shelter can therefore change which apps `plus.freezeBanking` freezes, or leave it nothing to freeze.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.bankingApps --es packages com.example.bank,com.example.pay
@@ -232,7 +234,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `plus.localNetwork`
 
-Android 17: refuse work apps the permission to find and talk to devices on the home network (cameras, TVs, printers). Applies to every app in the work profile that asks for Android 17's local network permission, and to apps installed later (Shelter's watcher looks for new apps every half minute while this is on). Off gives back only what this switch took.
+Android 17: refuse work apps the permission to find and talk to devices on the home network (cameras, TVs, printers). Applies to every app you put in the work profile that asks for Android 17's local network permission, and to apps installed or updated later (Shelter's watcher looks for them every half minute while this is on). The system's own apps, Google Play services and WebView are left alone: other apps need them to cast and to find nearby devices. Off gives back only what this switch took.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -294,7 +296,7 @@ The apps on the personal side that can see into work apps.
 | `suspicious` | boolean | Not a system app, and no icon or hidden: how spyware hides. |
 | `note` | text | Stalkerware only: the name on the list and how it matched (`package` or `certificate`). |
 
-Also: `keyboard`, `keyboardLabel` (text), `keyboardInternet` (boolean): the personal keyboard; `watch` (boolean): the alert is on; `lastCheck`, `listUpdated` (times in ms, `0` = never); `listSize` (whole number: packages on the fetched list).
+Also: `keyboard`, `keyboardLabel` (text), `keyboardInternet` (boolean): the personal keyboard; `watch` (boolean): the alert is on; `events` (boolean): events may name what was found (see [`main.exposureEvents`](#mainexposureevents)); `lastCheck`, `listUpdated` (times in ms, `0` = never); `listSize` (whole number: packages on the fetched list).
 **Access:** normal.
 
 ```sh
@@ -303,13 +305,14 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `main.exposureWatch`
 
-Switch the spyware and remote-access alert on or off. While it is on, Shelter looks within seconds of a change to accessibility services, notification access or keyboards, and every half hour for device admins and new apps, and posts a notification (channel "Safety alerts") for anything new that is not part of the system, a screen-sharing app, or an app on the stalkerware list (once the list was fetched). What is there when you switch it on counts as known.
+Switch the spyware and remote-access alert on or off. While it is on, Shelter looks within seconds of a change to accessibility services, notification access or keyboards, and every half hour for device admins and new apps, and posts a notification (channel "Safety alerts") for anything new that is not part of the system, a screen-sharing app, or an app on the stalkerware list (once the list was fetched). What is there when you switch it on counts as known. Sending `on=true` while the alert is already on loses nothing: anything new that was not reported yet is reported right away.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `on` | boolean | yes | `true` on, `false` off. |
+| `shield` | boolean | no | `true`: the call is the [scam shield](#plusscamshield)'s alarm. With `on=true` Shelter remembers that the shield switched the alert on (only if it was off). With `on=false` the alert is switched off only if the shield had switched it on; otherwise it stays on. Default `false`. |
 
-**Returns:** `on` (boolean).
+**Returns:** `on` (boolean: whether the alert is on now).
 **Access:** delete/expose (switching it off stops the alarms). On Android 13+ the notifications also need Shelter's notification permission on the personal side.
 
 ```sh
@@ -318,17 +321,37 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `main.exposureCheckNow`
 
-Look now for anything new since the last look. From an automation app this answers at once with `started=true` and sends the event `exposure_checked` when done.
+Look now for anything new since the last time the alert (or Shelter's page) looked. From an automation app this answers at once with `started=true` and sends the event `exposure_checked` when done.
+
+With a notification (`alert=true`, the default while the alert is on), the finds count as known afterwards, as with the alert's own checks. Without one (`alert=false`), the check only looks: nothing is marked as known, so the alert still reports the finds later. This way no other app can silence the alert.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `alert` | boolean | no | Post a notification for each new find. Default: only while the alert is on. |
 
-**Returns:** `started` (boolean). The event `exposure_checked` carries `ok`, `newCount` (whole number), `labels` (text: the new apps, comma-joined) and `new` (list of objects as in `main.exposure`, in `json`).
+**Returns:** `started` (boolean). The event `exposure_checked` carries `ok`, `error` (if the check failed) and `newCount` (whole number). Only while [`main.exposureEvents`](#mainexposureevents) is on does it also carry `labels` (text: the new apps, comma-joined) and `new` (list of objects as in `main.exposure`, in `json`). To find out which apps they are without that, ask [`main.exposure`](#mainexposure).
 **Access:** normal.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.exposureCheckNow --ez alert true
+```
+
+### `main.exposureEvents`
+
+Whether the events of this page may name what was found. Events are broadcasts that every app on the phone can receive, spyware included: an app the alert finds could learn that Shelter found it and warn whoever installed it. So this is off unless you switch it on.
+
+- Off (the default): no `exposure_alert` events; `exposure_checked` and `stalkerware_checked` carry only counts.
+- On: `exposure_alert` for each new find, and the names and lists in `exposure_checked` and `stalkerware_checked` (see [Events](#events)).
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `on` | boolean | yes | `true`: events name the finds. `false`: they do not. |
+
+**Returns:** `on` (boolean).
+**Access:** delete/expose (switching it on exposes what the alert finds to every app).
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.exposureEvents --ez on false
 ```
 
 ### `main.stalkerwareCheck`
@@ -336,7 +359,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 Download the public stalkerware list of the Echap association from github.com (`AssoEchap/stalkerware-indicators`, file `ioc.yaml`) and compare it with every app on the personal side, by package name and by signing certificate. Nothing about the phone is sent. The list is kept, so the alert can use it later offline. This is the only command of the group that uses the internet, and only when called.
 
 **Arguments:** none.
-**Returns:** `started=true` at once. The event `stalkerware_checked` follows with `ok`, `error` (if the list could not be fetched), `listSize` (whole number), `count` (whole number: matches), `labels` (text: the matching apps, comma-joined) and `matches` (list of objects as in `main.exposure`, in `json`).
+**Returns:** `started=true` at once. The event `stalkerware_checked` follows with `ok`, `error` (if the list could not be fetched), `listSize` (whole number) and `count` (whole number: matches). Only while [`main.exposureEvents`](#mainexposureevents) is on does it also carry `labels` (text: the matching apps, comma-joined) and `matches` (list of objects as in `main.exposure`, in `json`); without that, the matches are in the `stalkerware` list of [`main.exposure`](#mainexposure).
 **Access:** normal.
 
 ```sh
@@ -385,7 +408,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `main.workContactsSearch`
 
-Whether personal apps (the dialer, messages) may search contacts stored in the work profile. This is Shelter's "Block contacts searching" setting; it takes effect in the work profile the next time Shelter opens there (right away when called from Shelter's screens).
+Whether personal apps (the dialer, messages) may search contacts stored in the work profile. This is Shelter's "Block contacts searching" setting. It is applied in the work profile right away, by Shelter's screens and by this command alike: Shelter opens itself in the work profile for a moment to do it. If the work profile is paused, Android may first ask whether to switch work apps on.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -404,11 +427,13 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Sent as `net.typeblog.shelter.api.EVENT` broadcasts while "Let other apps control Shelter" and "Tell automation apps what happens" are on. All three start on the personal side, so they do **not** need the link (Sync Work Screenshots).
 
+These broadcasts reach every app on the phone that listens for them, not only your automation app. That is why the names of finds are only sent while [`main.exposureEvents`](#mainexposureevents) is on (it is off by default; Shelter's page has the same switch, "Tell automation apps what was found").
+
 | `event` | When | Extras |
 |---|---|---|
-| `exposure_alert` | The alert ([`main.exposureWatch`](#mainexposurewatch)) found something new; one event per find, together with its notification. Also sent by `main.exposureCheckNow` with `alert=true`. | `kind` (text: `accessibility`, `listener`, `admin`, `keyboard`, `remote` or `stalkerware`), `package`, `label` (text), `suspicious` (boolean) |
-| `exposure_checked` | A `main.exposureCheckNow` sent by an automation app finished. | `ok`, `newCount`, `labels`; `new` in `json` |
-| `stalkerware_checked` | A `main.stalkerwareCheck` sent by an automation app finished. | `ok`, `error`, `listSize`, `count`, `labels`; `matches` in `json` |
+| `exposure_alert` | Only while `main.exposureEvents` is on: the alert ([`main.exposureWatch`](#mainexposurewatch)) found something new; one event per find, together with its notification. Also sent by `main.exposureCheckNow` with `alert=true`. | `kind` (text: `accessibility`, `listener`, `admin`, `keyboard`, `remote` or `stalkerware`), `package`, `label` (text), `suspicious` (boolean) |
+| `exposure_checked` | A `main.exposureCheckNow` sent by an automation app finished. | `ok`, `error`, `newCount`; while `main.exposureEvents` is on also `labels`, and `new` in `json` |
+| `stalkerware_checked` | A `main.stalkerwareCheck` sent by an automation app finished. | `ok`, `error`, `listSize`, `count`; while `main.exposureEvents` is on also `labels`, and `matches` in `json` |
 
 ## Recipe: a scam call
 
