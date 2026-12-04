@@ -56,6 +56,7 @@ public class ScreenshotReceiverActivity extends Activity {
             try {
                 IScreenshotLink.Stub.asInterface(extra.getBinder("link"))
                         .register(ScreenshotSinkService.getSink(this));
+                ScreenshotSinkService.setWorkLink(getApplicationContext(), extra.getBinder("link"));
                 ScreenshotSinkService.startIfEnabled(this);
             } catch (Exception e) {
                 DebugLog.e("Screenshot sync: could not set up the direct link", e);

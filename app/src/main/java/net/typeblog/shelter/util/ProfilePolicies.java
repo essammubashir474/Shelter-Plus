@@ -24,6 +24,7 @@ public class ProfilePolicies {
     public static final String LINKS_WORK_TO_PERSONAL_WEB = "links_work_to_personal_web";
     public static final String LINKS_WORK_TO_PERSONAL_OTHER = "links_work_to_personal_other";
     public static final String LINKS_PERSONAL_TO_WORK_OTHER = "links_personal_to_work_other";
+    public static final String PICK_WORK_FROM_PERSONAL = "pick_work_from_personal";
     public static final String BLOCK_CALLER_ID = "block_caller_id";
     public static final String ALLOW_BLUETOOTH_SHARING = "allow_bluetooth_sharing";
     public static final String BLOCK_NOTIFICATION_LISTENERS = "block_notification_listeners";
@@ -43,7 +44,7 @@ public class ProfilePolicies {
     public static final String[] ALL = new String[]{
             BLOCK_CLIPBOARD_OUT, SHARE_WORK_TO_PERSONAL, SHARE_PERSONAL_TO_WORK,
             LINKS_WORK_TO_PERSONAL_WEB,
-            LINKS_WORK_TO_PERSONAL_OTHER, LINKS_PERSONAL_TO_WORK_OTHER,
+            LINKS_WORK_TO_PERSONAL_OTHER, LINKS_PERSONAL_TO_WORK_OTHER, PICK_WORK_FROM_PERSONAL,
             BLOCK_CALLER_ID, ALLOW_BLUETOOTH_SHARING, BLOCK_NOTIFICATION_LISTENERS,
             BLOCK_SCREENSHOTS, BLOCK_CAMERA, BLOCK_LOCATION, BLOCK_ADD_ACCOUNTS,
             BLOCK_INSTALL_APPS, BLOCK_UNINSTALL_APPS, BLOCK_UNKNOWN_SOURCES, BLOCK_PRINTING,
@@ -109,7 +110,8 @@ public class ProfilePolicies {
     public static boolean isIntentFilterPolicy(String key) {
         return SHARE_WORK_TO_PERSONAL.equals(key) || SHARE_PERSONAL_TO_WORK.equals(key)
                 || LINKS_WORK_TO_PERSONAL_WEB.equals(key)
-                || LINKS_WORK_TO_PERSONAL_OTHER.equals(key) || LINKS_PERSONAL_TO_WORK_OTHER.equals(key);
+                || LINKS_WORK_TO_PERSONAL_OTHER.equals(key) || LINKS_PERSONAL_TO_WORK_OTHER.equals(key)
+                || PICK_WORK_FROM_PERSONAL.equals(key);
     }
 
     private static void restriction(DevicePolicyManager dpm, ComponentName admin, String restriction, boolean on) {

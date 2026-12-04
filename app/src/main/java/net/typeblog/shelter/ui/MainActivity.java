@@ -346,6 +346,10 @@ public class MainActivity extends AppCompatActivity {
                 // Give the work profile a direct line for screenshots and keep our end alive
                 try {
                     mServiceWork.setScreenshotSink(ScreenshotSinkService.getSink(this));
+                    // ...and take the work profile's end, for the folders synced the other way
+                    android.os.Bundle link = mServiceWork.call(
+                            net.typeblog.shelter.services.ServiceCommands.GET_SYNC_LINK, null);
+                    if (link != null) ScreenshotSinkService.setWorkLink(getApplicationContext(), link.getBinder("link"));
                     ScreenshotSinkService.startIfEnabled(this);
                 } catch (RemoteException | RuntimeException e) {
                     DebugLog.e("Could not set up the screenshot link", e);

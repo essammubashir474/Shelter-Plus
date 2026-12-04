@@ -62,6 +62,20 @@ public class ScreenshotSinkService extends Service {
         return sSink;
     }
 
+    // The work profile's end, for sending pictures the other way (see PersonalFolderSync)
+    private static volatile IScreenshotLink sWorkLink = null;
+
+    public static void setWorkLink(Context context, IBinder link) {
+        if (link == null) return;
+        sWorkLink = IScreenshotLink.Stub.asInterface(link);
+        net.typeblog.shelter.util.PersonalFolderSync.onLinkChanged(context);
+    }
+
+    public static IScreenshotLink getWorkLink() {
+        IScreenshotLink link = sWorkLink;
+        return link != null && link.asBinder().isBinderAlive() ? link : null;
+    }
+
     // Start keeping the process alive if this is the main profile and the feature is on.
     // Must be called while the app is allowed to start a foreground service (from an activity).
     public static void startIfEnabled(Context context) {
@@ -98,6 +112,7 @@ public class ScreenshotSinkService extends Service {
                 startForeground(NOTIFICATION_ID, notification);
             }
             DebugLog.d("Screenshot receiver service started");
+            net.typeblog.shelter.util.PersonalFolderSync.start(this);
         } catch (RuntimeException e) {
             DebugLog.e("Screenshot receiver service could not go to the foreground", e);
             stopSelf();
@@ -106,7 +121,15 @@ public class ScreenshotSinkService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        // The folder choice may have changed
+        net.typeblog.shelter.util.PersonalFolderSync.start(this);
         return START_STICKY;
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        net.typeblog.shelter.util.PersonalFolderSync.stop(this);
     }
 
     @Nullable

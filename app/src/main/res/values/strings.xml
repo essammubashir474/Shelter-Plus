@@ -678,4 +678,40 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="tools_shortcuts_missing">%1$d of your %2$d shortcuts are no longer on the home screen:</string>
     <string name="tools_shortcuts_restore">Put them back</string>
     <string name="tools_shortcuts_forget">Forget them</string>
+
+    <!-- Picking work files from personal apps -->
+    <string name="policy_pick_work_from_personal">Personal apps may pick work files</string>
+    <string name="policy_pick_work_from_personal_desc">When a personal app asks you to choose a file (attach, upload), the system\'s file picker also offers the files of the work profile under its \"Work\" tab. Only the file you pick is handed over.</string>
+
+    <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
+    <string name="category_sync_to_work">Into the work profile</string>
+    <string name="sync_to_work_folders">Personal folders synced into the work profile</string>
+    <string name="sync_to_work_folders_desc">New photos and videos in the folders you pick are copied to the same folder of the work profile. Needs \"Sync Work Screenshots\" to be on.</string>
+    <string name="sync_to_work_needs_sync">Switch on \"Sync Work Screenshots\" first. It keeps the connection between the two profiles that this uses.</string>
+    <string name="sync_to_work_permission">Shelter cannot see your photos and videos. Allow it (all of them, not a selection), then try again.</string>
+    <string name="sync_to_work_none">There are no folders with photos or videos in your personal profile yet.</string>
+    <string name="copy_folder">Copy a personal folder into the work profile</string>
+    <string name="copy_folder_desc">Once, with everything in it. For example the backup folder of a chat app, so that its copy in the work profile can restore from it.</string>
+    <string name="copy_folder_access">To put the files at the same place in the work profile (%1$s), Shelter needs \"access to all files\" there. Without it, pictures, videos and music go to their usual folders and everything else to Download/Shelter.</string>
+    <string name="copy_folder_give_access">Give access</string>
+    <string name="copy_folder_anyway">Copy anyway</string>
+    <string name="copy_folder_running">Copying…</string>
+    <string name="copy_folder_done">Copied: %1$d. Failed: %2$d.\n\nTheyare in the work profile under %3$s. Files that were there already with the same size were left alone.</string>
+    <string name="access_all_files">On the next screen, allow Shelter (the one with the work badge) access to all files.</string>
+    <string name="rescue">Copy all work files to my personal storage</string>
+    <string name="rescue_desc">Pictures, downloads and other files of the work profile. Do this before deleting the profile. What apps keep inside themselves (chats, logins) cannot be copied by anyone.</string>
+    <string name="rescue_first">Copy files out first</string>
+    <string name="rescue_access">With \"access to all files\" inside the work profile, Shelter can copy every file. Without it, only pictures and videos.</string>
+    <string name="rescue_media_only">Pictures and videos only</string>
+    <string name="rescue_running">Copying work files…</string>
+    <string name="rescue_done">Copied: %1$d. Failed: %2$d.\n\nThey are in your personal storage under %3$s, in the same folders they had in the work profile.</string>
+    <string name="rescue_done_media_only">Only pictures and videos were copied, because Shelter has no access to all files in the work profile.</string>
+    <string name="shuttle_setup_title">File Shuttle setup</string>
+    <string name="shuttle_step">Step %1$d of %2$d</string>
+    <string name="shuttle_step_files_personal">Allow Shelter access to all files in your personal profile. On the next screen, switch it on.</string>
+    <string name="shuttle_step_files_work">Allow Shelter access to all files in the work profile. On the next screen, switch it on for Shelter (the one with the work badge).</string>
+    <string name="shuttle_step_overlay_personal">Allow Shelter to display over other apps in your personal profile. File Shuttle needs it to answer while Shelter is not on screen.</string>
+    <string name="shuttle_step_overlay_work">Allow Shelter to display over other apps in the work profile. On the next screen, pick Shelter (the one with the work badge) and switch it on.</string>
+    <string name="shuttle_setup_done">File Shuttle is on. The Files app now shows \"Shelter\" as a place in each profile; it holds the other profile\'s files.</string>
+    <string name="shuttle_setup_shizuku">Giving Shelter what it needs through Shizuku…</string>
 </resources>

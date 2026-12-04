@@ -62,12 +62,21 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
 
         PreferenceCategory backup = addCategory(screen, R.string.tools_category_backup);
         addAction(backup, R.string.tools_export, R.string.tools_export_desc,
-                () -> mExportSettings.launch("shelter-settings.json"));
+                () -> {
+                    expectReturn();
+                    mExportSettings.launch("shelter-settings.json");
+                });
         addAction(backup, R.string.tools_import, R.string.tools_import_desc,
-                () -> mImportSettings.launch(new String[]{
-                        "application/json", "application/octet-stream", "text/plain"}));
+                () -> {
+                    expectReturn();
+                    mImportSettings.launch(new String[]{
+                            "application/json", "application/octet-stream", "text/plain"});
+                });
         addAction(backup, R.string.tools_export_apps, R.string.tools_export_apps_desc,
-                () -> mExportApps.launch("shelter-work-apps.txt"));
+                () -> {
+                    expectReturn();
+                    mExportApps.launch("shelter-work-apps.txt");
+                });
 
         PreferenceCategory help = addCategory(screen, R.string.tools_category_help);
         addAction(help, R.string.tools_notifications, R.string.tools_notifications_desc,
@@ -75,7 +84,7 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
         addAction(help, R.string.tools_watch, R.string.tools_watch_desc,
                 () -> showText(R.string.tools_watch, R.string.tools_watch_text));
         addAction(help, R.string.tools_quiet, R.string.tools_quiet_desc,
-                () -> Utility.openWorkProfileSettings(requireContext(), "notifications", null));
+                () -> openWorkSettings("notifications"));
         addAction(help, R.string.tools_share_log, R.string.tools_share_log_desc, this::shareLog);
     }
 
@@ -403,9 +412,9 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
                 .setTitle(R.string.tools_notifications)
                 .setMessage(R.string.tools_notifications_text)
                 .setPositiveButton(R.string.tools_notifications_battery,
-                        (dialog, which) -> Utility.openWorkProfileSettings(requireContext(), "battery", null))
+                        (dialog, which) -> openWorkSettings("battery"))
                 .setNeutralButton(R.string.tools_notifications_settings,
-                        (dialog, which) -> Utility.openWorkProfileSettings(requireContext(), "settings", null))
+                        (dialog, which) -> openWorkSettings("settings"))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }

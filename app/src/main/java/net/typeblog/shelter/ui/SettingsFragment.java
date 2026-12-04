@@ -153,6 +153,142 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         // Update all preferences that may change when returning
         // i.e. preferences that open another dialog for picking
         updateAutoFreezeDelay();
+
+        // Back from a settings screen the File Shuttle setup sent the user to
+        if (mShuttleSetupWaiting) {
+            mShuttleSetupWaiting = false;
+            MainActivity.endOperation();
+            continueShuttleSetup();
+        }
+    }
+
+    private boolean mSyncTriedShizuku = false;
+
+    // ---- File Shuttle setup ----
+    private boolean mShuttleSetupWaiting = false;
+    private boolean mShuttleTriedShizuku = false;
+
+    // {text of the step, access name, in the work profile?}
+    private java.util.List<Object[]> missingShuttleSteps() {
+        java.util.List<Object[]> steps = new java.util.ArrayList<>();
+        boolean workFiles = false, workOverlay = false;
+        try {
+            workFiles = mServiceWork.hasAllFileAccessPermission();
+            workOverlay = mServiceWork.hasSystemAlertPermission();
+        } catch (RemoteException | RuntimeException e) {
+            DebugLog.e("File Shuttle setup: the work profile did not answer", e);
+        }
+        if (!Utility.checkAllFileAccessPermission())
+            steps.add(new Object[]{R.string.shuttle_step_files_personal, "all_files", false});
+        if (!workFiles)
+            steps.add(new Object[]{R.string.shuttle_step_files_work, "all_files", true});
+        if (!Utility.checkSystemAlertPermission(getContext()))
+            steps.add(new Object[]{R.string.shuttle_step_overlay_personal, "overlay", false});
+        if (!workOverlay)
+            steps.add(new Object[]{R.string.shuttle_step_overlay_work, "overlay", true});
+        return steps;
+    }
+
+    private void continueShuttleSetup() {
+        if (!isAdded()) return;
+        final java.util.List<Object[]> steps = missingShuttleSteps();
+        if (steps.isEmpty()) {
+            if (!mManager.getCrossProfileFileChooserEnabled()) {
+                mManager.setCrossProfileFileChooserEnabled(true);
+                mPrefCrossProfileFileChooser.setChecked(true);
+                new AlertDialog.Builder(getContext())
+                        .setTitle(R.string.shuttle_setup_title)
+                        .setMessage(R.string.shuttle_setup_done)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+            }
+            return;
+        }
+
+        // With Shizuku nothing has to be switched on by hand
+        if (!mShuttleTriedShizuku && mManager.getShizukuCloneEnabled() && ShizukuHelper.isAvailable()) {
+            mShuttleTriedShizuku = true;
+            ShizukuHelper.requestPermission((granted) -> {
+                if (!isAdded()) return;
+                if (!granted) {
+                    continueShuttleSetup();
+                    return;
+                }
+                android.widget.Toast.makeText(getContext(), R.string.shuttle_setup_shizuku,
+                        android.widget.Toast.LENGTH_SHORT).show();
+                grantShuttleSteps(steps);
+            });
+            return;
+        }
+
+        final Object[] step = steps.get(0);
+        // Four steps in total; the ones already done count as done
+        int number = 4 - steps.size() + 1;
+        new AlertDialog.Builder(getContext())
+                .setTitle(getString(R.string.shuttle_setup_title) + ": " + getString(R.string.shuttle_step, number, 4))
+                .setMessage((int) step[0])
+                .setPositiveButton(R.string.access_open_settings, (dialog, which) -> {
+                    mShuttleSetupWaiting = true;
+                    // Not the user leaving Shelter: keep the connection to the work profile
+                    MainActivity.beginOperation();
+                    openAccessSettings((String) step[1], (boolean) step[2]);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    // Everything that is missing in one go: binding the Shizuku service again right after it
+    // has been released fails, so all of it is asked for through a single connection
+    private void grantShuttleSteps(final java.util.List<Object[]> steps) {
+        if (!isAdded()) return;
+        final java.util.List<String> accesses = new java.util.ArrayList<>();
+        final java.util.List<Integer> users = new java.util.ArrayList<>();
+        try {
+            for (Object[] step : steps) {
+                if ((boolean) step[2]) {
+                    mServiceWork.setShellAccessAllowed(true);
+                    users.add(mServiceWork.getUserId());
+                } else {
+                    users.add(android.os.Process.myUid() / 100000);
+                }
+                accesses.add((String) step[1]);
+            }
+        } catch (RemoteException | RuntimeException e) {
+            continueShuttleSetup();
+            return;
+        }
+        ShizukuHelper.runInShell("grant what File Shuttle needs", (shell) -> {
+            String last = "0" + '\n';
+            for (int i = 0; i < accesses.size(); i++) {
+                last = shell.grantOwnAccess(accesses.get(i), users.get(i));
+                if (!last.startsWith("0")) return last;
+            }
+            return last;
+        }, (success, output) -> continueShuttleSetup());
+    }
+
+    // The screen where one access is switched on, for Shelter in this or in the work profile
+    private void openAccessSettings(String access, boolean inWorkProfile) {
+        if (inWorkProfile) {
+            Utility.openWorkProfileSettings(getContext(), access, null);
+            return;
+        }
+        Uri self = Uri.parse("package:" + getContext().getPackageName());
+        Intent specific = "overlay".equals(access)
+                ? new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, self)
+                : new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, self);
+        try {
+            startActivity(specific);
+        } catch (RuntimeException e) {
+            // The phone only has the list of all apps
+            try {
+                startActivity(new Intent("overlay".equals(access) ? Settings.ACTION_MANAGE_OVERLAY_PERMISSION
+                        : Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
+            } catch (RuntimeException e2) {
+                android.widget.Toast.makeText(getContext(), R.string.settings_screen_unavailable,
+                        android.widget.Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     private void updateAutoFreezeDelay() {
@@ -176,37 +312,15 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             }
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                // Request all files permission on R and beyond
-                boolean hasPermission = ensureSpecialAccessPermission(() -> {
-                    try {
-                        return mServiceWork.hasAllFileAccessPermission() && Utility.checkAllFileAccessPermission();
-                    } catch (RemoteException e) {
-                        return false;
-                    }
-                }, R.string.request_storage_manager, Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
-
-                if (!hasPermission) {
-                    return false;
-                }
-
-                // Also needs system alert window permission
-                // because File Shuttle needs to start activities in the background
-                // We cannot do the same notification trick as in initial setup
-                // because it would be too annoying having to click a notification
-                // every time a user tries to use File Shuttle.
-                // NOTE: Enabling this permission may mask some bugs with background
-                // activities. Always test with this disabled.
-                hasPermission = ensureSpecialAccessPermission(() -> {
-                    try {
-                        return mServiceWork.hasSystemAlertPermission() && Utility.checkSystemAlertPermission(getContext());
-                    } catch (RemoteException e) {
-                        return false;
-                    }
-                }, R.string.request_system_alert, Settings.ACTION_MANAGE_OVERLAY_PERMISSION);
-
-                if (!hasPermission) {
-                    return false;
-                }
+                // File Shuttle needs access to all files and "display over other apps" (it has
+                // to start something in the other profile while Shelter is not on screen), in
+                // both profiles. The setup walks through whatever is missing, one step at a
+                // time, and switches File Shuttle on at the end.
+                // NOTE: The overlay permission may mask bugs with background activities.
+                // Always test with it disabled.
+                mShuttleTriedShizuku = false;
+                continueShuttleSetup();
+                return mManager.getCrossProfileFileChooserEnabled();
             }
 
             mManager.setCrossProfileFileChooserEnabled(true);
@@ -250,7 +364,30 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
                 if (enabled && !mServiceWork.hasSystemAlertPermission()) {
                     // The Shelter inside the work profile has to start something in the main
                     // profile while the user is in another app. Android only lets apps with this
-                    // permission do that. Take the user straight to it.
+                    // permission do that. With Shizuku Shelter takes it itself; otherwise take
+                    // the user straight to it.
+                    if (!mSyncTriedShizuku && mManager.getShizukuCloneEnabled() && ShizukuHelper.isAvailable()) {
+                        mSyncTriedShizuku = true;
+                        mServiceWork.setShellAccessAllowed(true);
+                        final int userId = mServiceWork.getUserId();
+                        ShizukuHelper.requestPermission((granted) -> {
+                            if (!isAdded()) return;
+                            if (!granted) {
+                                onPreferenceChange(mPrefScreenshotSync, true);
+                                return;
+                            }
+                            ShizukuHelper.runInShell("grant overlay access to user " + userId,
+                                    (shell) -> shell.grantOwnAccess("overlay", userId), (success, output) -> {
+                                        if (!isAdded()) return;
+                                        // Second pass: goes through now, or explains what is missing
+                                        if (onPreferenceChange(mPrefScreenshotSync, true)) {
+                                            mPrefScreenshotSync.setChecked(true);
+                                        }
+                                    });
+                        });
+                        return false;
+                    }
+                    mSyncTriedShizuku = false;
                     new AlertDialog.Builder(getContext())
                             .setMessage(R.string.screenshot_sync_needs_overlay)
                             .setPositiveButton(android.R.string.ok,

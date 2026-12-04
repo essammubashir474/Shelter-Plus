@@ -74,6 +74,20 @@ public class WorkSettingsFragments {
         public void onResume() {
             super.onResume();
             requireActivity().setTitle(getTitle());
+            if (mExpectingReturn) {
+                mExpectingReturn = false;
+                MainActivity.endOperation();
+            }
+        }
+
+        // Shelter drops its connection to the work profile when the user leaves it. A system
+        // screen this page opens itself (a file picker, a permission switch) is not the user
+        // leaving: say so before opening one, or whatever follows the return has nobody to talk to.
+        private boolean mExpectingReturn = false;
+
+        protected void expectReturn() {
+            mExpectingReturn = true;
+            MainActivity.beginOperation();
         }
 
         // Run a command in the work profile. Returns null when it could not even be delivered.
@@ -147,6 +161,7 @@ public class WorkSettingsFragments {
         }
 
         protected void openWorkSettings(String target) {
+            expectReturn();
             Utility.openWorkProfileSettings(requireContext(), target, null);
         }
 
@@ -301,6 +316,19 @@ public class WorkSettingsFragments {
                         : String.join(", ", chosen));
                 addSyncSwitch(syncCategory, "delete", sync.getBoolean("delete"),
                         R.string.sync_delete, R.string.sync_delete_desc, !sync.getBoolean("allFiles"));
+
+                // ---- the other direction ----
+                PreferenceCategory toWork = addCategory(screen, R.string.category_sync_to_work);
+                mToWorkPref = addAction(toWork, R.string.sync_to_work_folders, 0, this::chooseFoldersToWork);
+                updateToWorkSummary();
+                addAction(toWork, R.string.copy_folder, R.string.copy_folder_desc, () -> {
+                    try {
+                        expectReturn();
+                        mPickFolder.launch(null);
+                    } catch (RuntimeException e) {
+                        toast(getString(R.string.settings_screen_unavailable));
+                    }
+                });
             }
 
             // ---- Shelter's own entries in share menus ----
@@ -320,6 +348,9 @@ public class WorkSettingsFragments {
             addPolicy(share, ProfilePolicies.SHARE_PERSONAL_TO_WORK,
                     R.string.policy_share_personal_to_work, R.string.policy_share_personal_to_work_desc);
 
+            addPolicy(share, ProfilePolicies.PICK_WORK_FROM_PERSONAL,
+                    R.string.policy_pick_work_from_personal, R.string.policy_pick_work_from_personal_desc);
+
             PreferenceCategory links = addCategory(screen, R.string.category_links);
             addPolicy(links, ProfilePolicies.LINKS_WORK_TO_PERSONAL_WEB,
                     R.string.policy_links_work_to_personal_web, R.string.policy_links_work_to_personal_web_desc);
@@ -335,6 +366,194 @@ public class WorkSettingsFragments {
                     R.string.policy_allow_bluetooth_sharing, R.string.policy_allow_bluetooth_sharing_desc);
             mListenersPref = addAction(other, R.string.listeners_title, 0, this::chooseListeners);
             updateListenersSummary();
+        }
+
+        // ---- personal folders that are copied into the work profile as new files appear ----
+        private Preference mToWorkPref = null;
+        private final ActivityResultLauncher<String[]> mMediaPermission = registerForActivityResult(
+                new ActivityResultContracts.RequestMultiplePermissions(), (result) -> {
+                    if (net.typeblog.shelter.util.PersonalFolderSync.hasPermission(requireContext())) {
+                        chooseFoldersToWork();
+                    } else {
+                        toast(getString(R.string.sync_to_work_permission));
+                    }
+                });
+
+        private void updateToWorkSummary() {
+            String[] chosen = net.typeblog.shelter.util.PersonalFolderSync.folders();
+            mToWorkPref.setSummary(chosen.length == 0 ? getString(R.string.sync_to_work_folders_desc)
+                    : String.join(", ", chosen));
+        }
+
+        private void chooseFoldersToWork() {
+            if (!net.typeblog.shelter.util.SettingsManager.getInstance().getScreenshotSyncEnabled()) {
+                toast(getString(R.string.sync_to_work_needs_sync));
+                return;
+            }
+            if (!net.typeblog.shelter.util.PersonalFolderSync.hasPermission(requireContext())) {
+                expectReturn();
+                mMediaPermission.launch(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU
+                        ? new String[]{android.Manifest.permission.READ_MEDIA_IMAGES,
+                        android.Manifest.permission.READ_MEDIA_VIDEO}
+                        : new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE});
+                return;
+            }
+            final java.util.List<String> chosen = new java.util.ArrayList<>(
+                    java.util.Arrays.asList(net.typeblog.shelter.util.PersonalFolderSync.folders()));
+            final java.util.ArrayList<String> items = new java.util.ArrayList<>(java.util.Arrays.asList(
+                    net.typeblog.shelter.util.PersonalFolderSync.availableFolders(requireContext())));
+            for (String folder : chosen) if (!items.contains(folder)) items.add(folder);
+            if (items.isEmpty()) {
+                toast(getString(R.string.sync_to_work_none));
+                return;
+            }
+            final boolean[] checked = new boolean[items.size()];
+            for (int i = 0; i < checked.length; i++) checked[i] = chosen.contains(items.get(i));
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.sync_to_work_folders)
+                    .setMultiChoiceItems(items.toArray(new String[0]), checked,
+                            (dialog, which, isChecked) -> checked[which] = isChecked)
+                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                        java.util.ArrayList<String> selection = new java.util.ArrayList<>();
+                        for (int i = 0; i < checked.length; i++) if (checked[i]) selection.add(items.get(i));
+                        net.typeblog.shelter.util.PersonalFolderSync.setFolders(requireContext(),
+                                selection.toArray(new String[0]));
+                        // The line to the work profile, and the service that watches the folders
+                        Bundle link = call(ServiceCommands.GET_SYNC_LINK, null, false);
+                        if (link != null) {
+                            net.typeblog.shelter.services.ScreenshotSinkService.setWorkLink(
+                                    requireContext().getApplicationContext(), link.getBinder("link"));
+                        }
+                        net.typeblog.shelter.services.ScreenshotSinkService.startIfEnabled(requireContext());
+                        updateToWorkSummary();
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+
+        // ---- copy one personal folder into the work profile, once ----
+        private final ActivityResultLauncher<Uri> mPickFolder = registerForActivityResult(
+                new ActivityResultContracts.OpenDocumentTree(), this::onFolderPicked);
+
+        private void onFolderPicked(final Uri tree) {
+            if (tree == null) return;
+            // "primary:Android/media/com.example/Backups" -> the same place in the work profile
+            String id = android.provider.DocumentsContract.getTreeDocumentId(tree);
+            final String base;
+            if (id != null && id.startsWith("primary:") && id.length() > "primary:".length()) {
+                base = id.substring("primary:".length());
+            } else {
+                // Another storage (SD card, USB) or the top of the storage: keep it together
+                String name = id == null ? "" : id.substring(id.indexOf(':') + 1);
+                base = net.typeblog.shelter.util.FileStore.FALLBACK + (name.isEmpty() ? "Copied" : name);
+            }
+            Bundle sync = call(ServiceCommands.GET_SYNC_OPTIONS, null, false);
+            boolean allFiles = sync != null && sync.getBoolean("allFiles");
+            if (!allFiles) {
+                // Only with this access can Shelter put files at the same place in the work
+                // profile, which is the point for an app's backup folder
+                new AlertDialog.Builder(requireContext())
+                        .setMessage(getString(R.string.copy_folder_access, base))
+                        .setPositiveButton(R.string.copy_folder_give_access, (dialog, which) ->
+                                requestWorkAccess("all_files", R.string.access_all_files, () -> copyFolder(tree, base)))
+                        .setNeutralButton(R.string.copy_folder_anyway, (dialog, which) -> copyFolder(tree, base))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+                return;
+            }
+            copyFolder(tree, base);
+        }
+
+        private void copyFolder(final Uri tree, final String base) {
+            final android.app.ProgressDialog progress = new android.app.ProgressDialog(requireContext());
+            progress.setMessage(getString(R.string.copy_folder_running));
+            progress.setCancelable(false);
+            final boolean[] cancelled = new boolean[]{false};
+            progress.setButton(android.content.DialogInterface.BUTTON_NEGATIVE, getString(android.R.string.cancel),
+                    (dialog, which) -> cancelled[0] = true);
+            progress.show();
+            final Context context = requireContext().getApplicationContext();
+            new Thread(() -> {
+                final int[] counts = new int[2]; // copied, failed
+                try {
+                    copyTree(context, tree, android.provider.DocumentsContract.getTreeDocumentId(tree),
+                            base.endsWith("/") ? base : base + "/", counts, cancelled, progress, 0);
+                } catch (Exception e) {
+                    DebugLog.e("Copy folder: stopped", e);
+                }
+                DebugLog.d("Copy folder: " + counts[0] + " copied, " + counts[1] + " failed, into " + base);
+                android.app.Activity activity = getActivity();
+                if (activity == null) return;
+                activity.runOnUiThread(() -> {
+                    try {
+                        progress.dismiss();
+                    } catch (RuntimeException e) {
+                        // The window is gone already
+                    }
+                    if (!isAdded()) return;
+                    new AlertDialog.Builder(requireContext())
+                            .setMessage(getString(R.string.copy_folder_done, counts[0], counts[1], base))
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show();
+                });
+            }, "CopyFolder").start();
+        }
+
+        // One folder of the picked tree, and the folders below it
+        private void copyTree(final Context context, final Uri tree, String documentId, String path,
+                              final int[] counts, boolean[] cancelled, final android.app.ProgressDialog progress,
+                              int depth) {
+            if (depth > 24) return;
+            Uri children = android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(tree, documentId);
+            java.util.ArrayList<String[]> entries = new java.util.ArrayList<>(); // id, name, mime
+            try (android.database.Cursor cursor = context.getContentResolver().query(children, new String[]{
+                    android.provider.DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                    android.provider.DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                    android.provider.DocumentsContract.Document.COLUMN_MIME_TYPE}, null, null, null)) {
+                while (cursor != null && cursor.moveToNext()) {
+                    entries.add(new String[]{cursor.getString(0), cursor.getString(1), cursor.getString(2)});
+                }
+            } catch (RuntimeException e) {
+                DebugLog.e("Copy folder: could not list " + path, e);
+                return;
+            }
+            for (String[] entry : entries) {
+                if (cancelled[0]) return;
+                if (android.provider.DocumentsContract.Document.MIME_TYPE_DIR.equals(entry[2])) {
+                    copyTree(context, tree, entry[0], path + entry[1] + "/", counts, cancelled, progress, depth + 1);
+                    continue;
+                }
+                final Uri document = android.provider.DocumentsContract.buildDocumentUriUsingTree(tree, entry[0]);
+                net.typeblog.shelter.util.IUriOpener.Stub opener = new net.typeblog.shelter.util.IUriOpener.Stub() {
+                    @Override
+                    public android.os.ParcelFileDescriptor openFile(String mode) {
+                        try {
+                            return context.getContentResolver().openFileDescriptor(document, "r");
+                        } catch (Exception e) {
+                            return null;
+                        }
+                    }
+                };
+                Bundle args = new Bundle();
+                args.putBinder("opener", opener);
+                args.putString("name", entry[1]);
+                args.putString("mime", entry[2]);
+                args.putString("path", path);
+                boolean stored = false;
+                try {
+                    Bundle result = mWork.call(ServiceCommands.STORE_FILE, args);
+                    stored = result != null && result.getBoolean("ok");
+                } catch (RemoteException | RuntimeException e) {
+                    DebugLog.e("Copy folder: the work profile did not answer for " + entry[1], e);
+                }
+                counts[stored ? 0 : 1]++;
+                final int done = counts[0] + counts[1];
+                android.app.Activity activity = getActivity();
+                if (activity != null && done % 5 == 0) {
+                    activity.runOnUiThread(() -> progress.setMessage(
+                            getString(R.string.copy_folder_running) + " " + done));
+                }
+            }
         }
 
         // ---- which personal apps may read the notifications of work apps ----
@@ -537,6 +756,7 @@ public class WorkSettingsFragments {
             PreferenceCategory profile = addCategory(screen, R.string.category_profile);
             addAction(profile, R.string.security_rename_profile, R.string.security_rename_profile_desc,
                     this::renameProfile);
+            addAction(profile, R.string.rescue, R.string.rescue_desc, this::rescueFiles);
             addAction(profile, R.string.security_delete_profile, R.string.security_delete_profile_desc,
                     this::deleteProfile);
 
@@ -580,6 +800,7 @@ public class WorkSettingsFragments {
                     intent.putExtra(android.app.admin.DevicePolicyManager.EXTRA_ADD_EXPLANATION,
                             getString(R.string.uninstall_guard_explanation));
                     try {
+                        expectReturn();
                         startActivity(intent);
                     } catch (RuntimeException e) {
                         toast(getString(R.string.settings_screen_unavailable));
@@ -695,6 +916,80 @@ public class WorkSettingsFragments {
                     .show();
         }
 
+        // ---- copy everything in the work profile's storage to the personal storage ----
+        public static final String RESCUE_FOLDER = "Download/Shelter rescue/";
+
+        private void rescueFiles() {
+            Bundle sync = call(ServiceCommands.GET_SYNC_OPTIONS, null, true);
+            if (!succeeded(sync)) return;
+            if (sync.getBoolean("allFiles")) {
+                startRescue();
+                return;
+            }
+            new AlertDialog.Builder(requireContext())
+                    .setMessage(R.string.rescue_access)
+                    .setPositiveButton(R.string.copy_folder_give_access, (dialog, which) ->
+                            requestWorkAccess("all_files", R.string.access_all_files, this::startRescue))
+                    .setNeutralButton(R.string.rescue_media_only, (dialog, which) -> startRescue())
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+
+        private void startRescue() {
+            final android.app.ProgressDialog progress = new android.app.ProgressDialog(requireContext());
+            progress.setMessage(getString(R.string.rescue_running));
+            progress.setCancelable(false);
+            progress.setProgressStyle(android.app.ProgressDialog.STYLE_HORIZONTAL);
+            progress.setIndeterminate(true);
+            progress.setButton(android.content.DialogInterface.BUTTON_NEGATIVE, getString(android.R.string.cancel),
+                    (dialog, which) -> call(ServiceCommands.RESCUE_CANCEL, null, false));
+            final Context context = requireContext().getApplicationContext();
+            final android.app.Activity activity = requireActivity();
+            net.typeblog.shelter.services.IFileReceiver.Stub receiver = new net.typeblog.shelter.services.IFileReceiver.Stub() {
+                @Override
+                public boolean store(net.typeblog.shelter.util.IUriOpener opener, String name, String mime,
+                                     String relativePath) {
+                    try {
+                        return net.typeblog.shelter.util.FileStore.store(context, opener, name, mime,
+                                RESCUE_FOLDER + (relativePath == null ? "" : relativePath), false, true);
+                    } catch (Exception e) {
+                        DebugLog.e("Rescue: could not store " + name, e);
+                        return false;
+                    }
+                }
+
+                @Override
+                public void progress(final int done, final int total) {
+                    activity.runOnUiThread(() -> {
+                        progress.setIndeterminate(false);
+                        progress.setMax(total);
+                        progress.setProgress(done);
+                    });
+                }
+
+                @Override
+                public void finished(final int copied, final int failed, final boolean mediaOnly) {
+                    activity.runOnUiThread(() -> {
+                        try {
+                            progress.dismiss();
+                        } catch (RuntimeException e) {
+                            // The window is gone already
+                        }
+                        if (!isAdded()) return;
+                        new AlertDialog.Builder(requireContext())
+                                .setTitle(R.string.rescue)
+                                .setMessage(getString(R.string.rescue_done, copied, failed, RESCUE_FOLDER)
+                                        + (mediaOnly ? "\n\n" + getString(R.string.rescue_done_media_only) : ""))
+                                .setPositiveButton(android.R.string.ok, null)
+                                .show();
+                    });
+                }
+            };
+            Bundle args = new Bundle();
+            args.putBinder("receiver", receiver);
+            if (succeeded(call(ServiceCommands.RESCUE_FILES, args, true))) progress.show();
+        }
+
         private void deleteProfile() {
             // Two deliberate steps: this cannot be undone
             new AlertDialog.Builder(requireContext())
@@ -718,16 +1013,7 @@ public class WorkSettingsFragments {
                                     })
                                     .setNegativeButton(android.R.string.cancel, null)
                                     .show())
-                    .setNeutralButton(R.string.security_delete_profile_files, (dialog, which) -> {
-                        // The system's file manager, which has a tab for the work profile
-                        try {
-                            Intent files = new Intent(Intent.ACTION_VIEW);
-                            files.setDataAndType(null, "vnd.android.document/root");
-                            startActivity(files);
-                        } catch (RuntimeException e) {
-                            toast(getString(R.string.settings_screen_unavailable));
-                        }
-                    })
+                    .setNeutralButton(R.string.rescue_first, (dialog, which) -> rescueFiles())
                     .setNegativeButton(android.R.string.cancel, null)
                     .show();
         }
@@ -806,7 +1092,10 @@ public class WorkSettingsFragments {
 
             PreferenceCategory certs = addCategory(screen, R.string.category_certificates);
             addAction(certs, R.string.network_install_ca, R.string.network_install_ca_desc,
-                    () -> mPickCert.launch(new String[]{"*/*"}));
+                    () -> {
+                        expectReturn();
+                        mPickCert.launch(new String[]{"*/*"});
+                    });
             mCertPref = addAction(certs, R.string.network_installed_ca, 0, this::showCerts);
             updateCertSummary();
         }

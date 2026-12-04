@@ -101,9 +101,15 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         about.addPreference(storage);
 
         addAction(about, R.string.manage_app_info, R.string.manage_app_info_desc,
-                () -> Utility.openWorkProfileSettings(requireContext(), "app_details", mPackage));
+                () -> {
+                    expectReturn();
+                    Utility.openWorkProfileSettings(requireContext(), "app_details", mPackage);
+                });
         addAction(about, R.string.manage_notifications, R.string.manage_notifications_desc,
-                () -> Utility.openWorkProfileSettings(requireContext(), "notifications", mPackage));
+                () -> {
+                    expectReturn();
+                    Utility.openWorkProfileSettings(requireContext(), "notifications", mPackage);
+                });
 
         // A keyboard has to be switched on inside the work profile before it can be used there
         final String imeId = keyboardId(mPackage);
@@ -114,7 +120,7 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         // A password manager has to be chosen inside the work profile separately
         if (isAutofillService(mPackage)) {
             addAction(about, R.string.manage_autofill, R.string.manage_autofill_desc,
-                    () -> Utility.openWorkProfileSettings(requireContext(), "autofill", null));
+                    () -> openWorkSettings("autofill"));
         }
 
         // ---- state ----
@@ -267,7 +273,7 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         if (!shizuku) {
             // The manual way: the work profile's own keyboard list
             toast(getString(R.string.manage_keyboard_manual));
-            Utility.openWorkProfileSettings(requireContext(), "keyboard", null);
+            openWorkSettings("keyboard");
             return;
         }
         net.typeblog.shelter.util.ShizukuHelper.requestPermission((granted) -> {

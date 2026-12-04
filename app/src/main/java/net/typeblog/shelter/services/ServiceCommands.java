@@ -74,6 +74,10 @@ public class ServiceCommands {
     public static final String GET_DATA_USAGE = "getDataUsage";
     public static final String SET_APP_RULE = "setAppRule";
     public static final String GET_STORAGE = "getStorage";
+    public static final String STORE_FILE = "storeFile";
+    public static final String RESCUE_FILES = "rescueFiles";
+    public static final String RESCUE_CANCEL = "rescueCancel";
+    public static final String GET_SYNC_LINK = "getSyncLink";
     public static final String GET_LISTENERS = "getNotificationListeners";
     public static final String SET_LISTENERS = "setNotificationListeners";
 
@@ -141,6 +145,8 @@ public class ServiceCommands {
             }
             case SET_QUIET_MODE:
                 return setQuietMode(context, args.getBoolean("enabled"), args.getInt("userId", -1));
+            case STORE_FILE:
+                return storeFile(context, args);
             default:
                 return error("Only available inside the work profile: " + method);
         }
@@ -499,6 +505,37 @@ public class ServiceCommands {
             case GET_STORAGE:
                 return getStorage(context, pm, args.getString("package"));
 
+            case STORE_FILE:
+                return storeFile(context, args);
+
+            case RESCUE_FILES: {
+                android.os.IBinder receiver = args.getBinder("receiver");
+                if (receiver == null) return error("No receiver");
+                boolean allFiles = net.typeblog.shelter.util.FileStore.hasAllFilesAccess();
+                if (!allFiles) {
+                    // Without access to all files, pictures and videos are what can be read
+                    Utility.grantSelfMediaPermissions(context);
+                }
+                if (!net.typeblog.shelter.util.FileRescue.start(context,
+                        IFileReceiver.Stub.asInterface(receiver), args.getBoolean("countOnly"))) {
+                    return error("Already copying");
+                }
+                Bundle result = ok();
+                result.putBoolean("allFiles", allFiles);
+                return result;
+            }
+
+            case RESCUE_CANCEL:
+                net.typeblog.shelter.util.FileRescue.cancel();
+                return ok();
+
+            case GET_SYNC_LINK: {
+                // The Binder through which the main profile hands pictures to this profile
+                Bundle result = ok();
+                result.putBinder("link", ScreenshotSyncService.getLink(context));
+                return result;
+            }
+
             case GET_LISTENERS: {
                 Bundle result = ok();
                 result.putBoolean("restricted", ProfilePolicies.get(ProfilePolicies.BLOCK_NOTIFICATION_LISTENERS));
@@ -589,8 +626,7 @@ public class ServiceCommands {
                 result.putBoolean("recordings", storage.getBoolean(ScreenshotSyncService.PREF_RECORDINGS, false));
                 result.putBoolean("delete", storage.getBoolean(ScreenshotSyncService.PREF_DELETE_ORIGINAL, false));
                 result.putStringArray("folders", storage.getStringList(ScreenshotSyncService.PREF_FOLDERS));
-                result.putBoolean("allFiles", Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
-                        && android.os.Environment.isExternalStorageManager());
+                result.putBoolean("allFiles", net.typeblog.shelter.util.FileStore.hasAllFilesAccess());
                 // The folders that currently hold pictures or videos in this profile
                 java.util.TreeSet<String> available = new java.util.TreeSet<>();
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -799,6 +835,22 @@ public class ServiceCommands {
             return error("That app is not installed in the work profile");
         } catch (java.io.IOException | RuntimeException e) {
             return error(e.toString());
+        }
+    }
+
+    // A file handed over from the other profile, to be stored in this one
+    private static Bundle storeFile(Context context, Bundle args) {
+        android.os.IBinder opener = args.getBinder("opener");
+        if (opener == null) return error("Nothing to read from");
+        try {
+            net.typeblog.shelter.util.FileStore.store(context,
+                    net.typeblog.shelter.util.IUriOpener.Stub.asInterface(opener),
+                    args.getString("name"), args.getString("mime"), args.getString("path"),
+                    false, args.getBoolean("skipExisting", true));
+            return ok();
+        } catch (Exception e) {
+            DebugLog.e("Could not store " + args.getString("name"), e);
+            return error(e.getMessage() == null ? e.toString() : e.getMessage());
         }
     }
 

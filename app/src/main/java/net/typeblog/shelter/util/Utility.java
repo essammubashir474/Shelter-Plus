@@ -87,6 +87,18 @@ public class Utility {
             DebugLog.e("Could not grant " + permission + " to ourselves", e);
         }
     }
+    // Reading the pictures and videos of the work profile (profile owner only)
+    public static void grantSelfMediaPermissions(Context context) {
+        DevicePolicyManager manager = context.getSystemService(DevicePolicyManager.class);
+        ComponentName adminComponent = new ComponentName(context.getApplicationContext(), ShelterDeviceAdminReceiver.class);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            grantSelfPermission(context, manager, adminComponent, android.Manifest.permission.READ_MEDIA_IMAGES);
+            grantSelfPermission(context, manager, adminComponent, android.Manifest.permission.READ_MEDIA_VIDEO);
+        } else {
+            grantSelfPermission(context, manager, adminComponent, android.Manifest.permission.READ_EXTERNAL_STORAGE);
+        }
+    }
+
     // Determine if the current app is the owner of the current profile
     // TODO: Replace all occurrences of duplicated code to call this function instead
     public static boolean isProfileOwner(Context context) {
@@ -334,6 +346,23 @@ public class Utility {
                     filter.addDataScheme(entry[1]);
                     manager.addCrossProfileIntentFilter(adminComponent, filter, otherFlags);
                 }
+            }
+        }
+
+        // Personal apps picking a file ("attach", "upload"): let the system's picker offer the
+        // files of the work profile as well. Work apps can pick personal files by default.
+        if (ProfilePolicies.get(ProfilePolicies.PICK_WORK_FROM_PERSONAL)) {
+            for (String action : new String[]{Intent.ACTION_GET_CONTENT, Intent.ACTION_OPEN_DOCUMENT}) {
+                IntentFilter pickFilter = new IntentFilter(action);
+                pickFilter.addCategory(Intent.CATEGORY_DEFAULT);
+                pickFilter.addCategory(Intent.CATEGORY_OPENABLE);
+                try {
+                    pickFilter.addDataType("*/*");
+                } catch (IntentFilter.MalformedMimeTypeException ignored) {
+                    // Cannot happen for this constant
+                }
+                manager.addCrossProfileIntentFilter(adminComponent, pickFilter,
+                        DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
             }
         }
 

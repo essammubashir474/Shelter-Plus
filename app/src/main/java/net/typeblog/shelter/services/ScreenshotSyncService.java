@@ -66,12 +66,36 @@ public class ScreenshotSyncService extends Service {
         DebugLog.d("Screenshot sync: direct link to the main profile " + (sink != null ? "established" : "cleared"));
     }
 
+    private static volatile Context sAppContext = null;
+
     private static final IScreenshotLink.Stub sLink = new IScreenshotLink.Stub() {
         @Override
         public void register(IScreenshotSink sink) {
             setSink(sink);
         }
+
+        // The other direction: a picture or video of the main profile for this profile
+        @Override
+        public boolean store(IUriOpener opener, String name, String mime, String relativePath) {
+            Context context = sAppContext;
+            if (context == null) return false;
+            try {
+                // Through MediaStore, which records Shelter as the owner: scan() below skips
+                // such files, so nothing bounces back and forth between the profiles
+                net.typeblog.shelter.util.FileStore.store(context, opener, name, mime, relativePath, true, false);
+                DebugLog.d("Sync: stored " + name + " from the main profile in " + relativePath);
+                return true;
+            } catch (Exception e) {
+                DebugLog.e("Sync: could not store " + name + " from the main profile", e);
+                return false;
+            }
+        }
     };
+
+    public static IBinder getLink(Context context) {
+        sAppContext = context.getApplicationContext();
+        return sLink;
+    }
 
     private static boolean hasLiveSink() {
         IScreenshotSink sink = sSink;
@@ -123,6 +147,7 @@ public class ScreenshotSyncService extends Service {
     public void onCreate() {
         super.onCreate();
         sRunning = true;
+        sAppContext = getApplicationContext();
 
         android.app.Notification notification = Utility.buildNotification(this,
                 getString(R.string.app_name),
@@ -261,7 +286,8 @@ public class ScreenshotSyncService extends Service {
                         MediaStore.MediaColumns.DISPLAY_NAME,
                         MediaStore.MediaColumns.MIME_TYPE,
                         MediaStore.MediaColumns.RELATIVE_PATH,
-                        MediaStore.MediaColumns.IS_PENDING},
+                        MediaStore.MediaColumns.IS_PENDING,
+                        MediaStore.MediaColumns.OWNER_PACKAGE_NAME},
                 queryArgs, null)) {
             if (cursor == null) return false;
             while (cursor.moveToNext()) {
@@ -277,8 +303,9 @@ public class ScreenshotSyncService extends Service {
                     break;
                 }
 
-                // What Shelter itself put here ("Send to work profile") is never sent back
-                boolean received = isReceivedFolder(path);
+                // What Shelter itself put here ("Send to work profile", or the folder sync from
+                // the main profile) is never sent back
+                boolean received = isReceivedFolder(path) || getPackageName().equals(cursor.getString(5));
                 boolean screenshot = !video && !received && isScreenshot(name, path);
                 boolean wanted = screenshot
                         || (!received && video && recordings && isScreenRecording(name, path))
