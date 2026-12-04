@@ -1,6 +1,9 @@
 package net.typeblog.shelter.plus;
 
 import android.app.Notification;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -228,6 +231,23 @@ public class WorkNotificationService extends NotificationListenerService {
     }
 
     private static volatile WorkNotificationService sSelf = null;
+
+    // After a restart Android does not always bind this listener again (seen on Android 16: the
+    // work profile unlocks, the listener stays unbound), and then muting, the digest, the relay
+    // and the history stop until Shelter is updated. Turning the component off and on again
+    // makes Android bind it. Only when access is granted and the listener is not connected.
+    public static void rebindIfLost(Context context) {
+        if (sConnected || !Utility.isProfileOwner(context) || !PlusCommands.hasListenerAccess(context)) return;
+        ComponentName me = new ComponentName(context, WorkNotificationService.class);
+        PackageManager pm = context.getPackageManager();
+        try {
+            pm.setComponentEnabledSetting(me, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+            pm.setComponentEnabledSetting(me, PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP);
+            DebugLog.d("Work notifications: the listener was not bound after the start, asked Android to bind it again");
+        } catch (RuntimeException e) {
+            DebugLog.e("Work notifications: could not ask Android to bind the listener again", e);
+        }
+    }
 
     @Override
     public void onCreate() {
