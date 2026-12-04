@@ -76,9 +76,10 @@ public class NetworkLogPage extends PlusPage {
         String[] options = {getString(R.string.netlog_rule_allow), getString(R.string.netlog_rule_block),
                 getString(R.string.netlog_rule_clear)};
         String[] values = {"allow", "block", "clear"};
-        chooseOne(domain, options, -1, which -> {
-            work(PlusCommands.NET_RULE, args("domain", domain, "rule", values[which]));
-            refresh();
-        });
+        // Letting a domain through, or no longer blocking one, needs the owner while a kids mode
+        // is on: the work side refuses it (kidsLocked), then Shelter asks for the phone's lock and
+        // sends it again on the owner's behalf. Nothing changes if the lock is not passed.
+        chooseOne(domain, options, -1, which ->
+                asOwner(PlusCommands.NET_RULE, args("domain", domain, "rule", values[which]), r -> refresh()));
     }
 }

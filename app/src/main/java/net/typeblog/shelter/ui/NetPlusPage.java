@@ -12,7 +12,6 @@ import net.typeblog.shelter.plus.FeatNet;
 import net.typeblog.shelter.plus.NetLists;
 import net.typeblog.shelter.plus.Plus;
 import net.typeblog.shelter.plus.PlusCommands;
-import net.typeblog.shelter.util.AppLock;
 
 import java.text.DateFormat;
 import java.util.ArrayList;
@@ -70,25 +69,10 @@ public class NetPlusPage extends PlusPage {
 
     // A change that may weaken a child protection (SafeSearch, an adult list, a family DNS).
     // While a kids mode is on, the work side refuses it (kidsLocked); then the owner unlocks, as
-    // for leaving the kids mode, and it is sent again on the owner's behalf.
-    private void mayLower(String method, Bundle a, Done done) {
-        Bundle r = workQuiet(method, a);
-        if (r != null && r.getBoolean("kidsLocked")) {
-            Runnable asOwner = () -> {
-                a.putBoolean("owner", true);
-                done.done(work(method, a));
-            };
-            if (getActivity() != null && AppLock.isAvailable(requireContext())) {
-                AppLock.authenticate(requireActivity(), getString(R.string.modes_kids_leave), asOwner, this::refresh);
-            } else {
-                // No screen lock to ask for: as before, Shelter's own screens act for the owner
-                asOwner.run();
-            }
-            return;
-        }
-        if (r == null) toast(getString(R.string.plus_work_unreachable));
-        else if (!ok(r)) toast(getString(R.string.command_failed, r.getString("error")));
-        done.done(r);
+    // for leaving the kids mode, and it is sent again on the owner's behalf (PlusPage.asOwner).
+    // done is not called if the lock is not passed: nothing changed then.
+    private void mayLower(String method, Bundle a, Answer done) {
+        asOwner(method, a, done);
     }
 
     @Override
@@ -427,15 +411,20 @@ public class NetPlusPage extends PlusPage {
                         refresh();
                     });
                 }));
-        // Setting the VPN again (or switching lockdown from elsewhere) makes Android forget them
-        Set<String> saved = set(v, "saved");
-        if (now.isEmpty() && !saved.isEmpty()) {
-            item(cat, getString(R.string.netx_exc_again), labels(apps, saved, 4), R.drawable.ic_p_undo,
+        // Setting the VPN again keeps the exceptions. Android only forgets them when lockdown is
+        // switched off, and leaves out apps that were frozen then: offer those again (only the
+        // ones that can be allowed now, so the row goes away once they are)
+        Set<String> dropped = set(v, "dropped");
+        if (!dropped.isEmpty()) {
+            Set<String> again = new HashSet<>(now);
+            again.addAll(dropped);
+            item(cat, getString(R.string.netx_exc_again),
+                    getString(R.string.netx_exc_again_desc, labels(apps, dropped, 4)), R.drawable.ic_p_undo,
                     () -> confirm(getString(R.string.netx_exc_again),
-                            getString(R.string.netx_exc_confirm, labels(apps, saved, 6), label)
+                            getString(R.string.netx_exc_confirm, labels(apps, dropped, 6), label)
                                     + (lockdown ? "" : "\n\n" + getString(R.string.netx_exc_confirm_lockdown)),
                             getString(R.string.netx_exc_allow), () -> {
-                                work(FeatNet.VPN_EXCEPTIONS, args("packages", Plus.toArray(saved), "lockdown", true));
+                                work(FeatNet.VPN_EXCEPTIONS, args("packages", Plus.toArray(again), "lockdown", true));
                                 refresh();
                             }));
         }

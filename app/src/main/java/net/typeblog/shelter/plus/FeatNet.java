@@ -103,10 +103,16 @@ public final class FeatNet extends FeatureGroup {
         return null;
     }
 
-    // Providers that block adult sites themselves. A custom address counts too: it may be a
-    // parent's own filtering account (such as NextDNS with parental control).
-    private static final Set<String> FAMILY_DNS = new HashSet<>(Arrays.asList(
-            "cloudflare_family", "adguard_family", "cleanbrowsing_family", "custom"));
+    // Providers that block adult sites themselves
+    private static final Set<String> FAMILY_PROVIDERS = new HashSet<>(Arrays.asList(
+            "cloudflare_family", "adguard_family", "cleanbrowsing_family"));
+    // The same, and a custom address: it may be a parent's own filtering account (such as
+    // NextDNS with parental control)
+    private static final Set<String> FAMILY_DNS = new HashSet<>(FAMILY_PROVIDERS);
+
+    static {
+        FAMILY_DNS.add("custom");
+    }
 
     // Lists that block adult sites
     public static final Set<String> ADULT_LISTS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
@@ -118,20 +124,92 @@ public final class FeatNet extends FeatureGroup {
 
     // ---- the feature group ----
 
+    // Always dangerous, whatever the arguments
     private static final Set<String> DANGEROUS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
             ACTIVITY,          // hands out which servers work apps talked to
             ACTIVITY_CLEAR,    // deletes that log
-            VPN_EXCEPTIONS,    // lets apps go around the VPN's kill switch
-            DNS,               // can take away a family DNS, and decides who sees every lookup
             DNS_CUSTOM,        // could send every lookup to someone else's server
-            LISTS,             // can take away the adult list
-            SAFE_SEARCH,       // can switch a child protection off
             PUBLIC_IP,         // hands out the work profile's public address and place,
             MAIN_PUBLIC_IP))); // even when the personal side hides its own behind a VPN
 
     @Override
     public Set<String> dangerousCommands() {
         return DANGEROUS;
+    }
+
+    // Reading, and changes that only add protection, are normal. A change that can take
+    // protection away is dangerous. Decided from the arguments only (the other profile must come
+    // to the same answer), so a change counts as taking protection away whenever it could,
+    // whatever is set now. Anything unexpected counts as dangerous.
+    @Override
+    public boolean isDangerous(String method, Bundle args) {
+        if (DANGEROUS.contains(method)) return true;
+        switch (method) {
+            case LISTS:
+                // "lists" replaces the choice, so it can take a list away
+                if (args.containsKey("lists")) return true;
+                // One list: only adding it is normal
+                if (args.containsKey("list") && !Boolean.TRUE.equals(bool(args, "on"))) return true;
+                // Weekly updates: only switching them on is normal
+                return args.containsKey("auto") && !Boolean.TRUE.equals(bool(args, "auto"));
+            case DNS: {
+                // Only a family provider adds protection; another provider or "off" can take a
+                // family DNS away, and decides who sees every lookup
+                if (args.containsKey("provider")) {
+                    Object p = args.get("provider");
+                    if (!(p instanceof String) || !FAMILY_PROVIDERS.contains(((String) p).trim())) return true;
+                }
+                // strict=false lets lookups fall back to the network's DNS
+                return args.containsKey("strict") && !Boolean.TRUE.equals(bool(args, "strict"));
+            }
+            case SAFE_SEARCH:
+                // Only the strongest settings are normal: "kids" or "moderate" can be a step down
+                if (args.containsKey("mode") && !"always".equals(args.get("mode"))) return true;
+                return args.containsKey("youtube") && !"strict".equals(args.get("youtube"));
+            case VPN_EXCEPTIONS:
+                // Apps allowed around the VPN's kill switch, or lockdown off, weaken it. Reading,
+                // or taking every exception away, does not.
+                if (args.containsKey("packages") && !noPackages(args)) return true;
+                return args.containsKey("lockdown") && !Boolean.TRUE.equals(bool(args, "lockdown"));
+            default:
+                return false;
+        }
+    }
+
+    // An empty list of packages, of a type list() reads
+    private static boolean noPackages(Bundle args) {
+        Object v = args.get("packages");
+        if (!(v instanceof String[] || v instanceof ArrayList || v instanceof String)) return false;
+        return list(args, "packages").isEmpty();
+    }
+
+    // Names, ids and levels: never numbers or switches ("provider", "url", "list" and "mode" are
+    // text for every command already)
+    private static final Set<String> TEXT = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "lists", "youtube")));
+
+    @Override
+    public Set<String> textArgs() {
+        return TEXT;
+    }
+
+    // Asks a server on the internet (up to about half a minute when one does not answer): runs on
+    // a thread of its own, and the automation app gets the address in the answer
+    private static final Set<String> SLOW = Collections.unmodifiableSet(new HashSet<>(Collections.singletonList(
+            MAIN_PUBLIC_IP)));
+
+    @Override
+    public Set<String> slowCommands() {
+        return SLOW;
+    }
+
+    // The network log check: many calls to Android and a file write
+    private static final Set<String> ASYNC = Collections.unmodifiableSet(new HashSet<>(Collections.singletonList(
+            NetActivity.ACTION)));
+
+    @Override
+    public Set<String> asyncAlarms() {
+        return ASYNC;
     }
 
     @Override
@@ -220,8 +298,18 @@ public final class FeatNet extends FeatureGroup {
     public boolean onAlarm(Context context, String action, Intent intent) {
         if (NetActivity.ACTION.equals(action)) {
             if (Utility.isProfileOwner(context)) {
-                NetActivity.collectAsync(context);
+                // The next check first: Android may stop the process during this one
                 NetActivity.schedule(context);
+                // In asyncAlarms(): on a thread of its own, the broadcast held until done
+                if (onMainThread()) {
+                    NetActivity.collectAsync(context);
+                } else {
+                    try {
+                        NetActivity.collect(context, 0);
+                    } catch (RuntimeException e) {
+                        DebugLog.e("Network log: fetching failed", e);
+                    }
+                }
             }
             return true;
         }
@@ -267,14 +355,10 @@ public final class FeatNet extends FeatureGroup {
     }
 
     // Like leaving a kids mode: while one is on, only the owner may weaken a child protection.
-    // "owner" is set only by Shelter's own pages, after the app lock; other apps cannot send it.
-    // Returns the refusal, or null if the change may go ahead.
+    // "owner" is set only by Shelter's own pages, after the phone's lock; other apps cannot send
+    // it. Returns the refusal (kidsLocked=true), or null if the change may go ahead.
     private static Bundle kidsLocked(Context context, Bundle args) {
-        Modes.Mode current = Modes.find(Modes.current());
-        if (current == null || !current.kids || args.getBoolean("owner", false)) return null;
-        Bundle refused = PlusCommands.error(context.getString(R.string.modes_kids_locked));
-        refused.putBoolean("kidsLocked", true);
-        return refused;
+        return PlusCommands.kidsLocked(context, args, R.string.netx_kids_locked);
     }
 
     // Only Shelter's own pages (which send "fromUi") get the last public address and the Private
@@ -307,7 +391,7 @@ public final class FeatNet extends FeatureGroup {
             // From an automation app the command runs on the main thread: fetch in the background,
             // the new entries are there next time
             if (onMainThread()) NetActivity.collectAsync(context);
-            else fresh = NetActivity.collect(context);
+            else fresh = NetActivity.collect(context, 0);
         }
         int limit = args.getInt("limit", 100);
         Bundle r = NetActivity.state(context, Math.max(1, Math.min(limit, 1000)), args.getString("package"));
@@ -414,10 +498,27 @@ public final class FeatNet extends FeatureGroup {
         List<String> sorted = new ArrayList<>(now);
         Collections.sort(sorted);
         r.putStringArray("packages", sorted.toArray(new String[0]));
-        // What the user chose earlier; the system forgets it when the VPN is set again
+        // What the user chose last. Setting the VPN again keeps the exceptions in force
+        // (ServiceCommands.setAlwaysOnVpn), but Android forgets them when lockdown goes off, and
+        // apps that were frozen or not installed then drop out.
         List<String> saved = new ArrayList<>(Plus.getSet(PREF_VPN_EXCEPTIONS));
         Collections.sort(saved);
         r.putStringArray("saved", saved.toArray(new String[0]));
+        // Of those, the ones not in force that could be allowed again now
+        List<String> dropped = new ArrayList<>();
+        if (vpn != null && !vpn.equals(context.getPackageName())) {
+            for (String p : saved) {
+                if (now.contains(p) || p.equals(vpn)) continue;
+                try {
+                    // Frozen or not installed: Android would refuse it
+                    context.getPackageManager().getApplicationInfo(p, 0);
+                    dropped.add(p);
+                } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+                    // Not now
+                }
+            }
+        }
+        r.putStringArray("dropped", dropped.toArray(new String[0]));
         return r;
     }
 
@@ -450,11 +551,13 @@ public final class FeatNet extends FeatureGroup {
     }
 
     // Does the change take away a DNS that blocks adult sites? Going from a family provider (or a
-    // custom address) to one that is not, to another custom address, or letting lookups fall
-    // back to the network's own DNS.
+    // custom address) to one that is not, to another custom address, from a custom address to
+    // any provider (it may be a parent's own account, with stricter rules than a family
+    // provider), or letting lookups fall back to the network's own DNS.
     private static boolean lowersDns(String now, String next, boolean otherCustom, Boolean strict) {
         if (!FAMILY_DNS.contains(now)) return false;
         if (!FAMILY_DNS.contains(next) || otherCustom) return true;
+        if ("custom".equals(now) && !"custom".equals(next)) return true;
         return strict != null && !strict && Plus.store().getBoolean(DnsFilter.PREF_DOH_STRICT, false);
     }
 
@@ -731,8 +834,10 @@ public final class FeatNet extends FeatureGroup {
     }
 
     // The public address, as a server on the internet sees this profile. Asks a server, so it
-    // runs only when the user (or their automation) asks; from an automation app the command runs
-    // on the main thread, so the answer then comes as the event "net_public_ip".
+    // runs only when the user (or their automation) asks. Off the main thread it answers when
+    // done (main.netPublicIp from an automation app: slowCommands). On the main thread (the work
+    // side's plus.netPublicIp from an automation app) the answer comes later, as the event
+    // "net_public_ip".
     private static Bundle publicIpCommand(Context context, boolean work) {
         if (!onMainThread()) return publicIp(context, work);
         Context app = context.getApplicationContext();

@@ -10,6 +10,7 @@
     <string name="netx_filter_off">The ad and tracker filter is off</string>
     <string name="netx_filter_off_desc">Tap to switch it on. Filter lists, encrypted DNS and SafeSearch work through it.</string>
     <string name="netx_filter_lists_summary">Blocks the domains on your chosen lists: %1$s</string>
+    <string name="netx_kids_locked">Kids mode is on. Only the owner can loosen this protection: change it in Shelter, which asks for the screen lock.</string>
 
     <!-- 39: Wi-Fi only -->
     <string name="netx_wifi">Wi-Fi only</string>
@@ -130,7 +131,8 @@
     <string name="netx_exc_confirm">%1$s will reach the internet directly whenever %2$s is not connected, without its protection.</string>
     <string name="netx_exc_confirm_lockdown">Lockdown will be turned on: every other work app is blocked while the VPN is down.</string>
     <string name="netx_exc_allow">Allow</string>
-    <string name="netx_exc_again">Apply your exceptions again</string>
+    <string name="netx_exc_again">Allow your apps again</string>
+    <string name="netx_exc_again_desc">No longer allowed: %1$s. Android forgets the apps when lockdown is switched off, and leaves out apps that were frozen when the VPN was set.</string>
     <string name="netx_exc_needs_lockdown">Exceptions only work with lockdown on. Send lockdown=true as well.</string>
 
     <!-- 38: Android's network log -->
