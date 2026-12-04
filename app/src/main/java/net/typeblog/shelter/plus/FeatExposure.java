@@ -13,7 +13,6 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.ChangedPackages;
 import android.content.pm.PackageInfo;
@@ -369,7 +368,6 @@ public final class FeatExposure extends FeatureGroup {
     public void onProcessStart(Context context) {
         if (!Utility.isProfileOwner(context)) return;
         if (wantsWatcher()) catchUpLocalNetworkAside(context);
-        watchCallerIdSwitch(context);
     }
 
     @Override
@@ -1325,34 +1323,6 @@ public final class FeatExposure extends FeatureGroup {
         } catch (RuntimeException e) {
             DebugLog.e("Exposure: could not put back the apps that may show work names on calls", e);
         }
-    }
-
-    // ProfilePolicies.set(BLOCK_CALLER_ID) writes the caller-ID value without calling
-    // onPoliciesEnforced (Shelter's settings page, the setPolicy command, a team kit...). Watch the
-    // stored switch instead and put the list back a moment later, once set() has written its own
-    // value. The key is how ProfilePolicies stores the switch ("policy_" + its name) in Shelter's
-    // preferences file ("prefs", see LocalStorageManager).
-    private static final String CALLER_ID_KEY = "policy_" + ProfilePolicies.BLOCK_CALLER_ID;
-    // Held here: Android keeps only a weak reference to preference listeners
-    private static SharedPreferences.OnSharedPreferenceChangeListener sCallerIdWatch;
-
-    private static synchronized void watchCallerIdSwitch(Context context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || sCallerIdWatch != null) return;
-        final Context app = context.getApplicationContext();
-        final Handler main = new Handler(Looper.getMainLooper());
-        final Runnable again = () -> {
-            try {
-                applyContactsPolicies(app);
-            } catch (RuntimeException e) {
-                DebugLog.e("Exposure: could not put back the caller ID list", e);
-            }
-        };
-        sCallerIdWatch = (prefs, key) -> {
-            if (!CALLER_ID_KEY.equals(key) || Plus.getSet(PREF_CALLERID_APPS).isEmpty()) return;
-            main.removeCallbacks(again);
-            main.postDelayed(again, 1500);
-        };
-        app.getSharedPreferences("prefs", Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(sCallerIdWatch);
     }
 
     private static void contactsState(Context context, Bundle r) {

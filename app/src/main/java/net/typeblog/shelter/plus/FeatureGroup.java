@@ -253,8 +253,10 @@ public abstract class FeatureGroup {
     //   on to it.
     // - Calls that would enforce the policies again from inside this hook (for example
     //   ProfilePolicies.set of a sharing switch) do not call it again.
-    // - Not called after ProfilePolicies.set(...) of a single switch that is not about sharing or
-    //   links (for example BLOCK_CALLER_ID): put your policy back yourself if you change one.
+    // - Also called after ProfilePolicies.set(...) of the caller ID switch (BLOCK_CALLER_ID), which
+    //   rewrites Android's caller ID list as a whole. Not called after set(...) of another single
+    //   switch that is not about sharing or links (for example BLOCK_CAMERA): put your policy
+    //   back yourself if you change one.
     // - Lock-screen flags (setKeyguardDisabledFeatures): Shelter only sets or clears its own bit
     //   (KEYGUARD_DISABLE_UNREDACTED_NOTIFICATIONS) and keeps the others. Do the same: read the
     //   flags, change only your bits.

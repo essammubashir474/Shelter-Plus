@@ -93,6 +93,11 @@ public class ProfilePolicies {
             LocalStorageManager.getInstance().setBoolean(PREF_PREFIX + key, previous);
             apply(context, key);
         }
+        // Caller ID is written as a whole (Android 14+: one allow or block list), which drops
+        // the apps the feature groups let through: let them put theirs back
+        // (FeatureGroup.onPoliciesEnforced). The sharing and link switches already do this
+        // through Utility.enforceWorkProfilePolicies.
+        if (BLOCK_CALLER_ID.equals(key)) net.typeblog.shelter.plus.Features.onPoliciesEnforced(context);
         return error;
     }
 
