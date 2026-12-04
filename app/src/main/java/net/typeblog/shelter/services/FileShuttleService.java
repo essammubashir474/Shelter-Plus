@@ -22,6 +22,7 @@ import androidx.annotation.Nullable;
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.ShelterApplication;
 import net.typeblog.shelter.util.CrossProfileDocumentsProvider;
+import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.Utility;
 
 import java.io.File;
@@ -180,8 +181,35 @@ public class FileShuttleService extends Service {
         public String deleteFile(String path) {
             resetSuicideTask();
             File f = new File(resolvePath(path));
-            f.delete();
+            // A plain delete() leaves folders with anything in them untouched, without a word
+            if (!deleteRecursively(f)) {
+                DebugLog.d("File Shuttle could not delete everything in " + f.getAbsolutePath());
+            }
             return f.getParentFile().getAbsolutePath();
+        }
+
+        // Do not follow links out of the folder being deleted
+        private boolean isLink(File f) {
+            try {
+                File parent = f.getParentFile();
+                File inRealParent = parent == null ? f : new File(parent.getCanonicalFile(), f.getName());
+                return !inRealParent.getCanonicalFile().equals(inRealParent.getAbsoluteFile());
+            } catch (IOException e) {
+                return true;
+            }
+        }
+
+        private boolean deleteRecursively(File f) {
+            boolean ok = true;
+            if (f.isDirectory() && !isLink(f)) {
+                File[] children = f.listFiles();
+                if (children != null) {
+                    for (File child : children) {
+                        ok &= deleteRecursively(child);
+                    }
+                }
+            }
+            return f.delete() && ok;
         }
 
         @Override
