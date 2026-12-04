@@ -1,10 +1,9 @@
 package net.typeblog.shelter.ui;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.appcompat.app.AlertDialog;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.util.LocalStorageManager;
@@ -39,6 +38,8 @@ public class PluginConditionActivity extends Activity {
         } catch (Exception e) {
             // No modes known yet
         }
+        // The framework dialog: this screen has a plain translucent theme, and the AppCompat
+        // dialog refuses to show without an AppCompat one
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.condition_title)
                 .setItems(labels.toArray(new String[0]), (d, which) -> {
@@ -48,7 +49,8 @@ public class PluginConditionActivity extends Activity {
                     setResult(RESULT_OK, new Intent().putExtra(EXTRA_BUNDLE, b).putExtra(EXTRA_BLURB, labels.get(which)));
                     finish();
                 })
-                .setOnCancelListener(d -> finish())
+                // However the dialog goes away (a choice, back, a tap outside), the screen goes too
+                .setOnDismissListener(d -> finish())
                 .show();
     }
 }

@@ -116,8 +116,22 @@ public class NotificationsPage extends PlusPage {
                 () -> ((SettingsActivity) requireActivity()).openPage(new BatteryGuidePage()));
         item(help, R.string.notif_settings, R.string.notif_settings_desc, R.drawable.ic_p_settings, () -> {
             expectReturn();
-            startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName()));
+            String self = requireContext().getPackageName();
+            try {
+                startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, self)
+                        // Android 7 knows this screen only by these older names
+                        .putExtra("app_package", self)
+                        .putExtra("app_uid", requireContext().getApplicationInfo().uid));
+            } catch (RuntimeException e) {
+                // No such screen on this phone: the app's own page has the notification switches
+                try {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            android.net.Uri.parse("package:" + self)));
+                } catch (RuntimeException e2) {
+                    // Nothing to open
+                }
+            }
         });
     }
 }

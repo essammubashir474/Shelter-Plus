@@ -1,9 +1,8 @@
 package net.typeblog.shelter.ui;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.os.Bundle;
-
-import androidx.appcompat.app.AlertDialog;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.plus.PlusConditionsMain;
@@ -41,6 +40,8 @@ public class ModeChooserActivity extends Activity {
             labels.add(getString(R.string.chooser_focus, 25));
             actions.add(() -> run(ActionActivity.FOCUS, null, 25));
         }
+        // The framework dialog: this screen has a plain translucent theme, and the AppCompat
+        // dialog refuses to show without an AppCompat one
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.chooser_title)
                 .setItems(labels.toArray(new String[0]), (d, which) -> actions.get(which).run())

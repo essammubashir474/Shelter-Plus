@@ -602,7 +602,14 @@
 
         <receiver
             android:name=".plus.PlusReceiver"
-            android:exported="false" />
+            android:exported="false">
+            <!-- Sent by the system (allowed although not exported, and exempt from the limits on
+                 implicit broadcasts): schedules are set again for the new clock or time zone -->
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Shelter Plus: verification codes for work apps (personal profile only) -->
         <service

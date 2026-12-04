@@ -38,6 +38,13 @@ public class PlusReceiver extends BroadcastReceiver {
                 Updater.onInstallResult(context, intent);
                 return;
             }
+            if (Intent.ACTION_TIME_CHANGED.equals(action) || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
+                // Schedules are kept as moments in time: after the clock was set or the phone
+                // travelled to another time zone, work out again when "08:00" is
+                DebugLog.d("Plus: " + action + ", setting the alarms again");
+                rescheduleAll(context);
+                return;
+            }
             if (!Utility.isProfileOwner(context)) return;
             switch (action) {
                 case ACTION_UNDO:
@@ -75,6 +82,9 @@ public class PlusReceiver extends BroadcastReceiver {
                 case Quarantine.ACTION_DISPOSABLE:
                     Quarantine.checkDisposable(context);
                     break;
+                case Quarantine.ACTION_INCOGNITO:
+                    Quarantine.checkIncognito(context);
+                    break;
                 case Focus.ACTION_MIDNIGHT:
                     Focus.onMidnight(context);
                     break;
@@ -98,15 +108,20 @@ public class PlusReceiver extends BroadcastReceiver {
         }
     }
 
-    // After a reboot or an update every alarm is gone
+    // After a reboot or an update every alarm is gone; after a clock or time zone change they are
+    // at the wrong time of day
     public static void rescheduleAll(Context context) {
         try {
             if (!Utility.isProfileOwner(context)) {
+                // The personal profile only has the daily update check, which has no time of day
                 Updater.schedule(context);
                 return;
             }
             Modes.schedule(context);
             Quarantine.scheduleDisposable(context);
+            Quarantine.scheduleIncognito(context);
+            // The midnight alarm may have been missed (work profile paused, phone off)
+            Focus.releaseIfNewDay(context);
             Focus.scheduleMidnight(context);
             Focus.scheduleWeekly(context);
             Rules.schedule(context);

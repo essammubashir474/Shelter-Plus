@@ -61,16 +61,22 @@ public final class ApkCheck {
         return result;
     }
 
+    // What to ask the package manager for to learn the signers. Android 9 only reads the
+    // certificates of an APK file (getPackageArchiveInfo) when asked for the old "signatures"
+    // too; without them signingInfo stays empty and nothing would ever match.
     @SuppressWarnings("deprecation")
-    private static int flags() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? PackageManager.GET_SIGNING_CERTIFICATES
+    static int signerFlags() {
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P) {
+            return PackageManager.GET_SIGNING_CERTIFICATES | PackageManager.GET_SIGNATURES;
+        }
+        return Build.VERSION.SDK_INT > Build.VERSION_CODES.P ? PackageManager.GET_SIGNING_CERTIFICATES
                 : PackageManager.GET_SIGNATURES;
     }
 
     public static Result checkFile(Context context, File file) {
         Result r = new Result();
         PackageManager pm = context.getPackageManager();
-        PackageInfo info = pm.getPackageArchiveInfo(file.getAbsolutePath(), flags());
+        PackageInfo info = pm.getPackageArchiveInfo(file.getAbsolutePath(), signerFlags());
         if (info == null) {
             r.error = context.getString(R.string.apk_check_not_apk);
             return r;
@@ -83,7 +89,7 @@ public final class ApkCheck {
         r.versionCode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? info.getLongVersionCode() : info.versionCode;
         r.signers = signersOf(info);
         try {
-            PackageInfo installed = pm.getPackageInfo(info.packageName, flags() | PackageManager.MATCH_UNINSTALLED_PACKAGES);
+            PackageInfo installed = pm.getPackageInfo(info.packageName, signerFlags() | PackageManager.MATCH_UNINSTALLED_PACKAGES);
             // Any certificate in common counts (signing key rotation keeps the old one in history)
             Set<String> common = new HashSet<>(r.signers);
             common.retainAll(signersOf(installed));
