@@ -663,7 +663,12 @@ public final class AppCareShell {
         return Plus.getSet(PREF_MOVED);
     }
 
-    public static Set<String> personalCopies() {
-        return Plus.getSet(PREF_COPIES);
+    // The switched-off copies the bank fix made. A copy the user uninstalled since is forgotten.
+    public static Set<String> personalCopies(Context context) {
+        Set<String> copies = Plus.getSet(PREF_COPIES);
+        Set<String> there = new HashSet<>();
+        for (String p : copies) if (installedHere(context, p)) there.add(p);
+        if (there.size() != copies.size()) Plus.putSet(PREF_COPIES, there);
+        return there;
     }
 }

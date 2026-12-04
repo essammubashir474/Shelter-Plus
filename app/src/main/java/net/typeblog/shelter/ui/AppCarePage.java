@@ -657,7 +657,7 @@ public class AppCarePage extends PlusPage {
                         });
             }
         }
-        Set<String> copies = AppCareShell.personalCopies();
+        Set<String> copies = AppCareShell.personalCopies(requireContext());
         item(s, getString(R.string.appcare_fix_bank), getString(R.string.appcare_fix_bank_desc),
                 R.drawable.ic_p_dual, () -> pickOneWorkApp(getString(R.string.appcare_fix_bank), pkg -> {
                     String label = CloneHelper.label(requireContext(), pkg);
