@@ -684,6 +684,8 @@ public final class GuidePacks {
 
     static final String ACTION_TRIP = "net.typeblog.shelter.plus.GUIDE.TRIP";
     private static final long TRIP_CHECK_EVERY = 3 * 3600_000L;
+    // After a restart, an update or a change of the clock or time zone (FeatGuide.onReschedule)
+    static final long TRIP_CHECK_SOON = 60_000L;
 
     static String tripActiveKey(String id) {
         return "guide_trip_active_" + id;
@@ -789,12 +791,17 @@ public final class GuidePacks {
     }
 
     static void scheduleTrips(Context context) {
+        scheduleTrips(context, TRIP_CHECK_EVERY);
+    }
+
+    // The next look in "delay" milliseconds (replaces the one planned)
+    static void scheduleTrips(Context context, long delay) {
         PendingIntent pi = Plus.alarmIntent(context, ACTION_TRIP, null, 0);
         AlarmManager am = context.getSystemService(AlarmManager.class);
         if (am == null) return;
         am.cancel(pi);
         // A few hours late does not matter; no exact alarm needed
-        if (anyTripAuto()) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + TRIP_CHECK_EVERY, pi);
+        if (anyTripAuto()) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + delay, pi);
     }
 
     // Where is the phone? Start a trip in its country, end it back home.
