@@ -1,3 +1,43 @@
+1.9.1-honor5 (fork, not published yet)
+===
+
+Tested on an Android 16 emulator. The parts that depend on a phone maker's own software (Honor's installer and battery manager) are noted as such.
+
+Work profile settings (Settings > Work profile)
+- Sharing between profiles: clipboard out of the profile, share menu per direction, web links, map / mail / phone links per direction, caller ID, Bluetooth sharing, notification access of personal apps.
+- Privacy and restrictions: screenshots, camera, location, printing, lock screen notification content, accounts, installing and uninstalling, unknown sources, a profile-wide rule for permission requests, Android backup.
+- Lock and security: shortcut to the work lock, lock now, wipe after wrong attempts, rename and delete the profile.
+- Network: always-on VPN, CA certificates, cutting the whole profile or chosen apps off from the internet, VPN status of both profiles, data usage per work app.
+
+Apps
+- Unfreeze All; selecting several apps to freeze, unfreeze, pause, group, clone or uninstall; groups; pausing (suspending) as an alternative to freezing; sort and filter; "Turn On System Apps"; "Move to Work Profile"; next steps after cloning; an explanation of freezing.
+- A Manage page per work app: version and update behaviour, system App info and notifications of the work copy, pause, restart, reset data, uninstall protection, calendar sharing, permission rules, keyboard and password manager helpers.
+- Apps that are not actually in the work profile are no longer listed there.
+
+Automation
+- Unfreeze for a set time; freeze after a restart, at a time of day, or when the screen has been off; unfreeze at a time of day.
+- Quick Settings tiles, shortcuts on the launcher icon, a home screen widget with the work apps.
+- Actions other apps (MacroDroid, Tasker) can send; off unless switched on.
+
+Security of Shelter itself
+- Optional lock on Shelter and on opening work apps (fingerprint, face or screen lock), optional disguise of the launcher icon, optional protection against uninstalling.
+
+Moving things between profiles
+- "Send to work profile" / "Send to personal profile" in share menus (files, text, optional move), "Open in work / personal profile" for links.
+- The screenshot sync can also carry screen recordings and chosen folders and can keep a single copy.
+
+Shizuku
+- Install APK files and split APK bundles (.apks, .xapk, .apkm) into the work profile, freeze personal apps, switch the work keyboard in one tap.
+
+Other
+- Overview page, export and import of Shelter's settings, export of the work app list, help for late notifications and smartwatches, sharing the debug log.
+- The setup failure page explains the usual causes and how to create the profile from a computer; Shelter connects to a profile made that way.
+- Fixed: the app list jumped when the selection bar appeared.
+
+Notes
+- After updating from an older version, restart the phone once. Until then Android refuses lock now, the wipe threshold and hiding lock screen notification content.
+- Not possible on an unrooted phone and therefore not included: pausing the whole profile the way the system does (freezing everything is offered instead), granting camera / microphone / location to an app on the user's behalf, cloning without any confirmation and without Shizuku, reconnecting a reinstalled Shelter to a profile that was set up by a previous installation.
+
 1.9.1-honor4 (fork)
 ===
 
