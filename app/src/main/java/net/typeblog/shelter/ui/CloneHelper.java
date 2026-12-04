@@ -159,7 +159,7 @@ final class CloneHelper {
                 for (String p : pkgs) {
                     String r = shell.installExisting(p, target);
                     out.append(p).append(": ").append(r).append('\n');
-                    if (r != null && r.contains("installed for user")) cloned.add(p);
+                    if (ShizukuHelper.installExistingWorked(r)) cloned.add(p);
                     else failed.add(p);
                 }
                 return out.toString();

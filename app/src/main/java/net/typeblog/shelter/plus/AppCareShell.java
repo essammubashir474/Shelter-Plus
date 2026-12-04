@@ -260,7 +260,7 @@ public final class AppCareShell {
         runSteps(context, "move " + pkg, (shell, log) -> {
             String r = shell.installExisting(pkg, work);
             log.append(r).append('\n');
-            if (!worked(r) || !r.contains("installed for user")) {
+            if (!ShizukuHelper.installExistingWorked(r)) {
                 return context.getString(R.string.appcare_move_failed_work, outputOf(r));
             }
             r = shell.setAppEnabled(pkg, work, true);
@@ -318,7 +318,7 @@ public final class AppCareShell {
             for (String p : google) {
                 String r = shell.installExisting(p, work);
                 log.append(r).append('\n');
-                if (!worked(r) || !r.contains("installed for user")) {
+                if (!ShizukuHelper.installExistingWorked(r)) {
                     return context.getString(R.string.appcare_move_failed_work, p + ": " + outputOf(r));
                 }
                 r = shell.setAppEnabled(p, work, true);
@@ -645,7 +645,7 @@ public final class AppCareShell {
         runSteps(context, "personal copy " + pkg, (shell, log) -> {
             String r = shell.installExisting(pkg, me);
             log.append(r).append('\n');
-            if (!worked(r) || !r.contains("installed for user")) return outputOf(r);
+            if (!ShizukuHelper.installExistingWorked(r)) return outputOf(r);
             r = shell.setAppEnabled(pkg, me, false);
             log.append(r);
             return worked(r) ? null : outputOf(r);

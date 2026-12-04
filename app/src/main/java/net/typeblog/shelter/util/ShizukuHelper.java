@@ -85,6 +85,17 @@ public class ShizukuHelper {
                 (shell) -> shell.installExisting(packageName, userId), callback);
     }
 
+    // Did "pm install-existing" work? result: IShizukuShell.installExisting's "exit code\noutput".
+    // Android 10 and later (Shelter passes --wait there) answer "Installing package ... Received
+    // intent for package install" and give the outcome only in the exit code; older versions
+    // answer "Package ... installed for user".
+    public static boolean installExistingWorked(String result) {
+        if (result == null || !(result.startsWith("0\n") || result.equals("0"))) return false;
+        String lower = result.toLowerCase(java.util.Locale.ROOT);
+        if (lower.contains("exception") || lower.contains("failure") || lower.contains("error")) return false;
+        return lower.contains("installed for user") || lower.contains("received intent for package install");
+    }
+
     // Binds the shell service, runs one action in it and reports the outcome on the main thread
     public static void runInShell(final String what, final ShellAction action, InstallCallback callback) {
         runInShell(what, action, TIMEOUT_MS, callback);
