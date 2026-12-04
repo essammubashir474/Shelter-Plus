@@ -696,7 +696,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="copy_folder_give_access">Give access</string>
     <string name="copy_folder_anyway">Copy anyway</string>
     <string name="copy_folder_running">Copying…</string>
-    <string name="copy_folder_done">Copied: %1$d. Failed: %2$d.\n\nTheyare in the work profile under %3$s. Files that were there already with the same size were left alone.</string>
+    <string name="copy_folder_done">Copied: %1$d. Failed: %2$d.\n\nThey are in the work profile under %3$s. Files that were there already with the same size were left alone.</string>
     <string name="access_all_files">On the next screen, allow Shelter (the one with the work badge) access to all files.</string>
     <string name="rescue">Copy all work files to my personal storage</string>
     <string name="rescue_desc">Pictures, downloads and other files of the work profile. Do this before deleting the profile. What apps keep inside themselves (chats, logins) cannot be copied by anyone.</string>
