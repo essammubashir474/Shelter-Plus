@@ -727,6 +727,9 @@ public final class FeatSafety extends FeatureGroup {
         } catch (RuntimeException e) {
             DebugLog.e("Border mode: could not hand the work lock times back", e);
         }
+        // The bits taken off above may include ones the Locking group wants on ("no fingerprint
+        // or face" switched on during border mode): let it put its own back now
+        FeatLock.maintain(context, true);
         // The phone's own lock: only border mode sets these, so its saved values go back
         try {
             if (s.has("parentLockWas")) {
