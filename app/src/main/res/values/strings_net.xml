@@ -107,6 +107,7 @@
     <string name="netx_safe_kids">Only while a kids mode is on</string>
     <string name="netx_safe_active">Active right now</string>
     <string name="netx_safe_inactive">Not active right now (no kids mode is on)</string>
+    <string name="netx_safe_paused">Not active right now: the filter is not running (it pauses, for example, while apps are cut off from the internet)</string>
     <string name="netx_safe_off_confirm">Search results and videos in work apps will no longer be filtered.</string>
     <string name="netx_safe_off_yes">Switch off</string>
     <string name="netx_safe_youtube">YouTube</string>
@@ -114,7 +115,7 @@
     <string name="netx_safe_yt_moderate">Moderate restricted mode</string>
     <string name="netx_safe_yt_off">Not restricted</string>
     <string name="netx_safe_adult">Also block adult sites</string>
-    <string name="netx_safe_adult_desc">Adds the HaGeZi adult list to the filter (downloaded when you switch this on)</string>
+    <string name="netx_safe_adult_desc">Adds the HaGeZi adult list to the filter (downloaded when you switch this on). Switching it off removes every adult list.</string>
     <string name="netx_safe_note">Forces SafeSearch on Google, Bing and DuckDuckGo and restricted mode on YouTube, in browsers and apps of the work profile, by answering their names with the providers\' own safe addresses. Answers already remembered by apps may take a few minutes to change. A browser that uses its own encrypted DNS can get around it: the \"Encrypted DNS servers\" filter list stops that.</string>
     <string name="netx_log_safe">SafeSearch: sent to %1$s</string>
 

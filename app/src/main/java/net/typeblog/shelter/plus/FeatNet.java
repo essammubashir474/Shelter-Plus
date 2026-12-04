@@ -103,14 +103,31 @@ public final class FeatNet extends FeatureGroup {
         return null;
     }
 
+    // Providers that block adult sites themselves. A custom address counts too: it may be a
+    // parent's own filtering account (such as NextDNS with parental control).
+    private static final Set<String> FAMILY_DNS = new HashSet<>(Arrays.asList(
+            "cloudflare_family", "adguard_family", "cleanbrowsing_family", "custom"));
+
+    // Lists that block adult sites
+    public static final Set<String> ADULT_LISTS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            NetLists.NSFW, "oisd_nsfw_small")));
+    // Lists that protect children: the adult lists, and the list of encrypted DNS servers that
+    // apps could otherwise use to go around the filter (and so around SafeSearch)
+    private static final Set<String> KIDS_LISTS = new HashSet<>(Arrays.asList(
+            NetLists.NSFW, "oisd_nsfw_small", "hagezi_doh"));
+
     // ---- the feature group ----
 
     private static final Set<String> DANGEROUS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
             ACTIVITY,          // hands out which servers work apps talked to
             ACTIVITY_CLEAR,    // deletes that log
             VPN_EXCEPTIONS,    // lets apps go around the VPN's kill switch
+            DNS,               // can take away a family DNS, and decides who sees every lookup
             DNS_CUSTOM,        // could send every lookup to someone else's server
-            SAFE_SEARCH)));    // can switch a child protection off
+            LISTS,             // can take away the adult list
+            SAFE_SEARCH,       // can switch a child protection off
+            PUBLIC_IP,         // hands out the work profile's public address and place,
+            MAIN_PUBLIC_IP))); // even when the personal side hides its own behind a VPN
 
     @Override
     public Set<String> dangerousCommands() {
@@ -170,7 +187,7 @@ public final class FeatNet extends FeatureGroup {
             case SAFE_SEARCH:
                 return safeSearch(context, args);
             case SEE:
-                return seeWork(context);
+                return withoutPrivate(seeWork(context), args);
             case PUBLIC_IP:
                 return publicIpCommand(context, true);
             default:
@@ -182,7 +199,7 @@ public final class FeatNet extends FeatureGroup {
     public Bundle handleMain(Context context, String method, Bundle args) {
         switch (method) {
             case MAIN_SEE:
-                return see(context, false);
+                return withoutPrivate(see(context, false), args);
             case MAIN_PUBLIC_IP:
                 return publicIpCommand(context, false);
             default:
@@ -247,6 +264,28 @@ public final class FeatNet extends FeatureGroup {
 
     private static boolean onMainThread() {
         return Looper.myLooper() == Looper.getMainLooper();
+    }
+
+    // Like leaving a kids mode: while one is on, only the owner may weaken a child protection.
+    // "owner" is set only by Shelter's own pages, after the app lock; other apps cannot send it.
+    // Returns the refusal, or null if the change may go ahead.
+    private static Bundle kidsLocked(Context context, Bundle args) {
+        Modes.Mode current = Modes.find(Modes.current());
+        if (current == null || !current.kids || args.getBoolean("owner", false)) return null;
+        Bundle refused = PlusCommands.error(context.getString(R.string.modes_kids_locked));
+        refused.putBoolean("kidsLocked", true);
+        return refused;
+    }
+
+    // Only Shelter's own pages (which send "fromUi") get the last public address and the Private
+    // DNS server name; other apps only learn whether Private DNS is on
+    private static Bundle withoutPrivate(Bundle r, Bundle args) {
+        if (args.getBoolean("fromUi", false)) return r;
+        for (String key : new String[]{"lastIp", "lastCountry", "lastCity", "lastOrg", "lastServer", "lastIpTime",
+                "privateDnsServer"}) {
+            r.remove(key);
+        }
+        return r;
     }
 
     private static String describe(Exception e) {
@@ -386,22 +425,37 @@ public final class FeatNet extends FeatureGroup {
 
     private static Bundle dns(Context context, Bundle args) {
         Boolean strict = bool(args, "strict");
-        if (strict != null) Plus.store().setBoolean(DnsFilter.PREF_DOH_STRICT, strict);
         String id = args.getString("provider");
+        Provider p = null;
+        boolean off = false;
         if (id != null) {
             id = id.trim();
-            if (id.isEmpty() || id.equalsIgnoreCase("off") || id.equalsIgnoreCase("network")) {
-                Plus.store().setString(DnsFilter.PREF_DOH, "");
-                Plus.store().setString(DnsFilter.PREF_DOH_URL, "");
-            } else {
-                Provider p = provider(id);
+            off = id.isEmpty() || id.equalsIgnoreCase("off") || id.equalsIgnoreCase("network");
+            if (!off) {
+                p = provider(id);
                 if (p == null) return PlusCommands.error("Unknown provider " + id + ". Known: " + providerIds());
-                Plus.store().setString(DnsFilter.PREF_DOH, p.id);
-                Plus.store().setString(DnsFilter.PREF_DOH_URL, p.url);
             }
+        }
+        String now = Plus.store().getString(DnsFilter.PREF_DOH, "");
+        String next = id == null ? now : off ? "" : p.id;
+        Bundle refused = lowersDns(now, next, false, strict) ? kidsLocked(context, args) : null;
+        if (refused != null) return refused;
+        if (strict != null) Plus.store().setBoolean(DnsFilter.PREF_DOH_STRICT, strict);
+        if (id != null) {
+            Plus.store().setString(DnsFilter.PREF_DOH, off ? "" : p.id);
+            Plus.store().setString(DnsFilter.PREF_DOH_URL, off ? "" : p.url);
             DnsFilter.resetDohStats();
         }
         return dnsState(context);
+    }
+
+    // Does the change take away a DNS that blocks adult sites? Going from a family provider (or a
+    // custom address) to one that is not, to another custom address, or letting lookups fall
+    // back to the network's own DNS.
+    private static boolean lowersDns(String now, String next, boolean otherCustom, Boolean strict) {
+        if (!FAMILY_DNS.contains(now)) return false;
+        if (!FAMILY_DNS.contains(next) || otherCustom) return true;
+        return strict != null && !strict && Plus.store().getBoolean(DnsFilter.PREF_DOH_STRICT, false);
     }
 
     private static String providerIds() {
@@ -423,6 +477,11 @@ public final class FeatNet extends FeatureGroup {
             return PlusCommands.error(context.getString(R.string.netx_dns_custom_bad));
         }
         Boolean strict = bool(args, "strict");
+        // Another address than the one in use: it may not filter what the old one did
+        String now = Plus.store().getString(DnsFilter.PREF_DOH, "");
+        boolean other = !url.equals(Plus.store().getString(DnsFilter.PREF_DOH_URL, ""));
+        Bundle refused = lowersDns(now, "custom", other, strict) ? kidsLocked(context, args) : null;
+        if (refused != null) return refused;
         if (strict != null) Plus.store().setBoolean(DnsFilter.PREF_DOH_STRICT, strict);
         Plus.store().setString(DnsFilter.PREF_DOH, "custom");
         Plus.store().setString(DnsFilter.PREF_DOH_URL, url);
@@ -454,29 +513,45 @@ public final class FeatNet extends FeatureGroup {
     // ---- 42: filter lists ----
 
     private static Bundle lists(Context context, Bundle args) {
-        Boolean auto = bool(args, "auto");
-        if (auto != null) {
-            Plus.store().setBoolean(NetLists.PREF_AUTO, auto);
-            NetLists.schedule(context);
-        }
+        Set<String> before = new HashSet<>(NetLists.chosen());
+        Set<String> after = null;
         if (args.containsKey("lists")) {
             List<String> ids = list(args, "lists");
             for (String id : ids) {
                 if (NetLists.find(id) == null) return PlusCommands.error("Unknown list " + id);
             }
-            NetLists.setChosen(context, new HashSet<>(ids));
+            after = new HashSet<>(ids);
         }
         // One list on or off, without naming all the others
         String one = args.getString("list");
         Boolean on = bool(args, "on");
         if (one != null && on != null) {
             if (NetLists.find(one) == null) return PlusCommands.error("Unknown list " + one);
-            Set<String> now = new HashSet<>(NetLists.chosen());
-            if (on) now.add(one);
-            else now.remove(one);
-            NetLists.setChosen(context, now);
+            if (after == null) after = new HashSet<>(before);
+            if (on) after.add(one);
+            else after.remove(one);
         }
+        // Taking away a list that protects children
+        if (after != null) {
+            for (String id : KIDS_LISTS) {
+                if (!before.contains(id) || after.contains(id)) continue;
+                Bundle refused = kidsLocked(context, args);
+                if (refused != null) return refused;
+                break;
+            }
+        }
+        Boolean auto = bool(args, "auto");
+        if (auto != null) {
+            Plus.store().setBoolean(NetLists.PREF_AUTO, auto);
+            NetLists.schedule(context);
+        }
+        if (after != null) NetLists.setChosen(context, after);
         return NetLists.state(context);
+    }
+
+    private static boolean anyAdultList() {
+        for (String id : NetLists.chosen()) if (ADULT_LISTS.contains(id)) return true;
+        return false;
     }
 
     // ---- 43: SafeSearch ----
@@ -493,21 +568,22 @@ public final class FeatNet extends FeatureGroup {
         // Like leaving a kids mode: while one is on, only the owner may weaken this
         boolean lowering = ("off".equals(mode) && !"off".equals(Plus.store().getString(DnsFilter.PREF_SAFE, "off")))
                 || (yt != null && rank(yt) < rank(Plus.store().getString(DnsFilter.PREF_SAFE_YT, "strict")));
-        Modes.Mode current = Modes.find(Modes.current());
-        if (lowering && current != null && current.kids && !args.getBoolean("owner", false)) {
-            Bundle refused = PlusCommands.error(context.getString(R.string.modes_kids_locked));
-            refused.putBoolean("kidsLocked", true);
-            return refused;
-        }
+        Bundle refused = lowering ? kidsLocked(context, args) : null;
+        if (refused != null) return refused;
         if (mode != null) Plus.store().setString(DnsFilter.PREF_SAFE, mode);
         if (yt != null) Plus.store().setString(DnsFilter.PREF_SAFE_YT, yt);
         Bundle r = PlusCommands.ok();
         r.putString("mode", Plus.store().getString(DnsFilter.PREF_SAFE, "off"));
         r.putString("youtube", Plus.store().getString(DnsFilter.PREF_SAFE_YT, "strict"));
-        r.putBoolean("active", DnsFilter.safeSearchActive());
+        boolean running = DnsFilter.isRunning();
+        // Applies: always, or a kids mode is on. Active: applies and the filter is running (it
+        // pauses while apps are cut off from the internet), so lookups are answered with it.
+        boolean applies = DnsFilter.safeSearchActive();
+        r.putBoolean("applies", applies);
+        r.putBoolean("active", running && applies);
         r.putBoolean("filterOn", Plus.store().getBoolean(DnsFilter.PREF_ON, false));
-        r.putBoolean("filterRunning", DnsFilter.isRunning());
-        r.putBoolean("adultList", NetLists.chosen().contains(NetLists.NSFW));
+        r.putBoolean("filterRunning", running);
+        r.putBoolean("adultList", anyAdultList());
         return r;
     }
 
@@ -584,7 +660,11 @@ public final class FeatNet extends FeatureGroup {
         r.putBoolean("filterRunning", filter);
         if (filter) {
             // Every work app's traffic belongs to Shelter's VPN (only lookups go through it), so
-            // to work apps the network looks like a VPN, with Shelter's filter as DNS server
+            // to work apps the network looks like a VPN, with Shelter's filter as DNS server.
+            // "metered" and "transport" stay those of the real network: Android gives a VPN the
+            // transports of the network underneath, and Shelter's VPN is not metered by itself
+            // (BlockVpnService.notMetered; before Android 10 a VPN always was), so it is exactly
+            // as metered as that network.
             r.putBoolean("vpn", true);
             r.putString("vpnBy", "shelter");
             r.putStringArray("networkDns", r.getStringArray("dns"));

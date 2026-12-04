@@ -43,12 +43,25 @@ final class NetActivity {
     private static final String PREF_TOKEN = "net_activity_token";   // last batch fetched
     private static final String PREF_BOOT = "net_activity_boot";     // batches count anew after a restart
     private static final String PREF_FETCHED = "net_activity_fetched";
+    private static final String PREF_EMPTY = "net_activity_empty";   // fetches in a row that found nothing
     private static final String FILE = "net_activity.json";
     private static final int MAX = 3000;
     private static final long EVERY = 45 * 60_000L;
 
-    // Newest first; read from storage the first time
+    // Android keeps at most this many batches it has not handed out (NetworkLoggingHandler's
+    // MAX_BATCHES) and drops the oldest when more wait
+    private static final int KEPT = 5;
+    // How far past the last batch fetched to look: every time a little way, now and then far
+    private static final int NEAR = 40, FAR = 1000;
+
+    // FETCH lets one fetch run at a time (many binder calls, building the new log). LOG guards
+    // the log in memory, only for a moment, so reading it never waits for a fetch. FILE_LOCK
+    // keeps writing and deleting the saved log apart.
+    private static final Object FETCH = new Object(), LOG = new Object(), FILE_LOCK = new Object();
+    // Newest first; read from storage the first time. Never changed in place, only replaced.
     private static JSONArray sEvents = null;
+    // Counts up when the log is deleted, so a fetch that ran meanwhile does not bring it back
+    private static int sGeneration = 0;
 
     static boolean supported() {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
@@ -70,6 +83,7 @@ final class NetActivity {
             if (on && !isOn(context)) {
                 // Android numbers the batches from the start again
                 Plus.store().setLong(PREF_TOKEN, 0);
+                Plus.store().setInt(PREF_EMPTY, 0);
                 Plus.store().setInt(PREF_BOOT, bootCount(context));
             }
             Plus.dpm(context).setNetworkLoggingEnabled(Plus.admin(context), on);
@@ -89,65 +103,111 @@ final class NetActivity {
         }
     }
 
-    // Fetch the batches Android has ready. Binder calls and a file write: never on the main
+    // Fetch the batches Android has ready. Many binder calls and a file write: never on the main
     // thread. Returns how many new entries arrived.
-    static synchronized int collect(Context context) {
-        if (!isOn(context)) return 0;
-        // After a restart Android counts the batches from 1 again
-        int boot = bootCount(context);
-        long last = Plus.store().getLong(PREF_TOKEN, 0);
-        if (boot != Plus.store().getInt(PREF_BOOT, -1)) {
-            last = 0;
-            Plus.store().setInt(PREF_BOOT, boot);
-        }
-        List<NetworkEvent> fresh = new ArrayList<>();
-        long found = fetchFrom(context, last, fresh);
-        if (found == last && last > 0) {
-            // Nothing after the last batch: perhaps the numbering started again (logging was
-            // switched off and on). Batches fetched a moment ago may still be there, so only a
-            // highest number below the last one means a new count.
-            List<NetworkEvent> again = new ArrayList<>();
-            long top = fetchFrom(context, 0, again);
-            if (top > 0 && top < last) {
-                found = top;
-                fresh.addAll(again);
+    static int collect(Context context) {
+        synchronized (FETCH) {
+            if (!isOn(context)) return 0;
+            int generation;
+            synchronized (LOG) {
+                generation = sGeneration;
             }
+            // After a restart Android counts the batches from 1 again
+            int boot = bootCount(context);
+            long last = Plus.store().getLong(PREF_TOKEN, 0);
+            int empty = Plus.store().getInt(PREF_EMPTY, 0);
+            if (boot != Plus.store().getInt(PREF_BOOT, -1)) {
+                last = 0;
+                empty = 0;
+                Plus.store().setInt(PREF_BOOT, boot);
+            }
+            List<NetworkEvent> fresh = new ArrayList<>();
+            // Normally the next batch is there, or none yet
+            long found = fetchRun(context, last, last + 1, last + 1, 1, fresh);
+            // Not there: batches may have been dropped since the last fetch (more than 5 waited).
+            // What Android still keeps then is 5 batches in a row a little further on.
+            if (found < 0) found = fetchRun(context, last, last + KEPT, last + NEAR, KEPT, fresh);
+            if (found < 0) {
+                // Now and then, after fetches in a row that found nothing (2, 4, 8, 16 ...),
+                // look much further: very many batches may have come since, or the numbering
+                // started again
+                int run = empty + 1;
+                if (run >= 2 && (run & (run - 1)) == 0) found = deepSearch(context, last, fresh);
+            }
+            Plus.store().setLong(PREF_TOKEN, found < 0 ? last : found);
+            Plus.store().setInt(PREF_EMPTY, found < 0 ? empty + 1 : 0);
+            Plus.store().setLong(PREF_FETCHED, System.currentTimeMillis());
+            if (fresh.isEmpty()) return 0;
+            add(context, fresh, generation);
+            DebugLog.d("Network log: " + fresh.size() + " new entries, up to batch " + found);
+            return fresh.size();
         }
-        Plus.store().setLong(PREF_TOKEN, found);
-        Plus.store().setLong(PREF_FETCHED, System.currentTimeMillis());
-        if (fresh.isEmpty()) return 0;
-        add(context, fresh);
-        DebugLog.d("Network log: " + fresh.size() + " new entries");
-        return fresh.size();
     }
 
-    // Batches have tokens 1, 2, 3 ... Android keeps the last few; one may be missing if it was
-    // dropped. Returns the last token found.
-    private static long fetchFrom(Context context, long last, List<NetworkEvent> into) {
-        long token = last;
-        int misses = 0;
-        for (long t = last + 1; misses < 3 && t < last + 60; t++) {
-            List<NetworkEvent> batch = null;
-            try {
-                batch = Plus.dpm(context).retrieveNetworkLogs(Plus.admin(context), t);
-            } catch (RuntimeException e) {
-                DebugLog.e("Network log: could not fetch batch " + t, e);
-            }
-            if (batch == null) {
-                misses++;
-                continue;
-            }
-            misses = 0;
-            token = t;
-            into.addAll(batch);
+    private static long deepSearch(Context context, long last, List<NetworkEvent> into) {
+        long found = fetchRun(context, last, last + NEAR + KEPT, last + FAR, KEPT, into);
+        if (found >= 0 || last <= 0) return found;
+        // Perhaps the numbering started again (Android's service restarted). Batches fetched a
+        // moment ago may still be there, so only a newest token below the last one means a new
+        // count.
+        List<NetworkEvent> again = new ArrayList<>();
+        long top = fetchRun(context, 0, 1, 1, 1, again);
+        if (top < 0) top = fetchRun(context, 0, KEPT, Math.min(last - 1, FAR), KEPT, again);
+        if (top > 0 && top < last) {
+            into.addAll(again);
+            return top;
         }
-        return token;
+        return -1;
     }
 
-    private static void add(Context context, List<NetworkEvent> fresh) {
+    // Batches have tokens 1, 2, 3 ... Android keeps at most the 5 newest it has not handed out,
+    // and lets go of handed-out ones a few minutes later, so what is there is always a run of
+    // tokens in a row. Probes `from`, `from + step` ... up to `to` (a step of at most 5 cannot
+    // jump over a run of 5); at the first batch found, fetches the whole run around it, but
+    // nothing at or below `after`. Returns the newest token fetched, or -1 if none was found.
+    private static long fetchRun(Context context, long after, long from, long to, int step, List<NetworkEvent> into) {
+        for (long t = Math.max(from, after + 1); t <= to; t += step) {
+            List<NetworkEvent> hit = batch(context, t);
+            if (hit == null) continue;
+            // The older batches of the run, then this one, then the newer ones
+            for (long o = t - 1; o > after && o > t - KEPT; o--) {
+                List<NetworkEvent> b = batch(context, o);
+                if (b == null) break;
+                into.addAll(b);
+            }
+            into.addAll(hit);
+            long top = t;
+            for (long n = t + 1; n <= t + 100; n++) {
+                List<NetworkEvent> b = batch(context, n);
+                if (b == null) break;
+                into.addAll(b);
+                top = n;
+            }
+            return top;
+        }
+        return -1;
+    }
+
+    private static List<NetworkEvent> batch(Context context, long token) {
+        try {
+            return Plus.dpm(context).retrieveNetworkLogs(Plus.admin(context), token);
+        } catch (RuntimeException e) {
+            DebugLog.e("Network log: could not fetch batch " + token, e);
+            return null;
+        }
+    }
+
+    // Builds the new log without holding the lock, then swaps it in. `generation`: as when the
+    // fetch began; if the log was deleted since, what was fetched goes with it.
+    private static void add(Context context, List<NetworkEvent> fresh, int generation) {
         JSONArray old = events(context);
-        // Addresses to names, from the lookups, so a connection can show whom it went to
+        // Addresses to names, from the lookups, so a connection can show whom it went to; then
+        // from the connections saved last (only the newest few hundred)
         Map<String, String> names = new HashMap<>();
+        for (int i = Math.min(old.length(), 500) - 1; i >= 0; i--) {
+            JSONObject o = old.optJSONObject(i);
+            if (o != null && "connect".equals(o.optString("k")) && o.has("h")) names.put(o.optString("a"), o.optString("h"));
+        }
         for (NetworkEvent e : fresh) {
             if (!(e instanceof DnsEvent)) continue;
             DnsEvent d = (DnsEvent) e;
@@ -173,7 +233,6 @@ final class NetActivity {
                     o.put("a", address);
                     o.put("n", c.getPort());
                     String host = names.get(address);
-                    if (host == null) host = knownName(old, address);
                     if (host != null) o.put("h", host);
                 } else {
                     continue;
@@ -185,59 +244,75 @@ final class NetActivity {
             DebugLog.e("Network log: could not add entries", e);
             return;
         }
-        sEvents = out;
-        save(context, out);
-    }
-
-    // The name an address was looked up as earlier (only the last few hundred lookups)
-    private static String knownName(JSONArray old, String address) {
-        for (int i = 0; i < old.length() && i < 500; i++) {
-            JSONObject o = old.optJSONObject(i);
-            if (o != null && "connect".equals(o.optString("k")) && address.equals(o.optString("a")) && o.has("h")) {
-                return o.optString("h");
-            }
+        synchronized (LOG) {
+            // Deleted meanwhile: what was fetched before that goes too
+            if (generation != sGeneration) return;
+            sEvents = out;
         }
-        return null;
+        save(context, out, generation);
     }
 
-    static synchronized JSONArray events(Context context) {
-        if (sEvents != null) return sEvents;
-        File f = new File(context.getFilesDir(), FILE);
-        JSONArray a = new JSONArray();
-        if (f.isFile()) {
-            try (FileInputStream in = new FileInputStream(f)) {
-                byte[] buf = new byte[(int) f.length()];
-                int off = 0;
-                while (off < buf.length) {
-                    int n = in.read(buf, off, buf.length - off);
-                    if (n < 0) break;
-                    off += n;
+    // The saved log. Reading the file the first time holds only FILE_LOCK (always taken before
+    // LOG, never the other way round).
+    static JSONArray events(Context context) {
+        synchronized (LOG) {
+            if (sEvents != null) return sEvents;
+        }
+        synchronized (FILE_LOCK) {
+            synchronized (LOG) {
+                if (sEvents != null) return sEvents;
+            }
+            File f = new File(context.getFilesDir(), FILE);
+            JSONArray a = new JSONArray();
+            if (f.isFile()) {
+                try (FileInputStream in = new FileInputStream(f)) {
+                    byte[] buf = new byte[(int) f.length()];
+                    int off = 0;
+                    while (off < buf.length) {
+                        int n = in.read(buf, off, buf.length - off);
+                        if (n < 0) break;
+                        off += n;
+                    }
+                    a = new JSONArray(new String(buf, 0, off, StandardCharsets.UTF_8));
+                } catch (IOException | JSONException e) {
+                    DebugLog.e("Network log: could not read the saved log", e);
                 }
-                a = new JSONArray(new String(buf, 0, off, StandardCharsets.UTF_8));
-            } catch (IOException | JSONException e) {
-                DebugLog.e("Network log: could not read the saved log", e);
+            }
+            synchronized (LOG) {
+                if (sEvents == null) sEvents = a;
+                return sEvents;
             }
         }
-        sEvents = a;
-        return a;
     }
 
-    private static void save(Context context, JSONArray a) {
-        File f = new File(context.getFilesDir(), FILE);
-        File tmp = new File(context.getFilesDir(), FILE + ".tmp");
-        try (FileOutputStream out = new FileOutputStream(tmp)) {
-            out.write(a.toString().getBytes(StandardCharsets.UTF_8));
-        } catch (IOException e) {
-            DebugLog.e("Network log: could not save", e);
-            return;
+    private static void save(Context context, JSONArray a, int generation) {
+        byte[] bytes = a.toString().getBytes(StandardCharsets.UTF_8);
+        synchronized (FILE_LOCK) {
+            synchronized (LOG) {
+                if (generation != sGeneration) return;
+            }
+            File f = new File(context.getFilesDir(), FILE);
+            File tmp = new File(context.getFilesDir(), FILE + ".tmp");
+            try (FileOutputStream out = new FileOutputStream(tmp)) {
+                out.write(bytes);
+            } catch (IOException e) {
+                DebugLog.e("Network log: could not save", e);
+                return;
+            }
+            if (!tmp.renameTo(f)) DebugLog.d("Network log: could not replace the saved log");
         }
-        if (!tmp.renameTo(f)) DebugLog.d("Network log: could not replace the saved log");
     }
 
-    static synchronized void clear(Context context) {
-        sEvents = new JSONArray();
-        //noinspection ResultOfMethodCallIgnored
-        new File(context.getFilesDir(), FILE).delete();
+    // Does not wait for a fetch: one that is running throws its entries away
+    static void clear(Context context) {
+        synchronized (LOG) {
+            sEvents = new JSONArray();
+            sGeneration++;
+        }
+        synchronized (FILE_LOCK) {
+            //noinspection ResultOfMethodCallIgnored
+            new File(context.getFilesDir(), FILE).delete();
+        }
     }
 
     static void collectAsync(Context context) {

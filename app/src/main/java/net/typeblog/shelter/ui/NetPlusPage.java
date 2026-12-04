@@ -12,7 +12,6 @@ import net.typeblog.shelter.plus.FeatNet;
 import net.typeblog.shelter.plus.NetLists;
 import net.typeblog.shelter.plus.Plus;
 import net.typeblog.shelter.plus.PlusCommands;
-import net.typeblog.shelter.plus.PlusConditionsMain;
 import net.typeblog.shelter.util.AppLock;
 
 import java.text.DateFormat;
@@ -69,6 +68,29 @@ public class NetPlusPage extends PlusPage {
         return Plus.setOf(b == null ? null : b.getStringArray(key));
     }
 
+    // A change that may weaken a child protection (SafeSearch, an adult list, a family DNS).
+    // While a kids mode is on, the work side refuses it (kidsLocked); then the owner unlocks, as
+    // for leaving the kids mode, and it is sent again on the owner's behalf.
+    private void mayLower(String method, Bundle a, Done done) {
+        Bundle r = workQuiet(method, a);
+        if (r != null && r.getBoolean("kidsLocked")) {
+            Runnable asOwner = () -> {
+                a.putBoolean("owner", true);
+                done.done(work(method, a));
+            };
+            if (getActivity() != null && AppLock.isAvailable(requireContext())) {
+                AppLock.authenticate(requireActivity(), getString(R.string.modes_kids_leave), asOwner, this::refresh);
+            } else {
+                // No screen lock to ask for: as before, Shelter's own screens act for the owner
+                asOwner.run();
+            }
+            return;
+        }
+        if (r == null) toast(getString(R.string.plus_work_unreachable));
+        else if (!ok(r)) toast(getString(R.string.command_failed, r.getString("error")));
+        done.done(r);
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
         Bundle lists = work(FeatNet.LISTS, null);
@@ -83,7 +105,7 @@ public class NetPlusPage extends PlusPage {
         buildWifi(screen, apps);
         buildLists(screen, lists, filterOn);
         buildDns(screen, filterOn);
-        buildSafeSearch(screen, filterOn);
+        buildSafeSearch(screen, lists, filterOn);
         buildExceptions(screen, apps);
         buildActivity(screen);
         buildSee(screen);
@@ -175,14 +197,19 @@ public class NetPlusPage extends PlusPage {
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     ArrayList<String> sel = new ArrayList<>();
                     for (int i = 0; i < ids.length; i++) if (checked[i]) sel.add(ids[i]);
-                    Bundle r = work(FeatNet.LISTS, args("lists", sel.toArray(new String[0])));
-                    if (!ok(r)) return;
-                    // Newly chosen lists that are not on the phone yet: offer to fetch them now
-                    boolean[] there = r.getBooleanArray("downloaded"), on = r.getBooleanArray("chosen");
-                    boolean missing = false;
-                    if (there != null && on != null) for (int i = 0; i < there.length; i++) missing |= on[i] && !there[i];
-                    if (missing) confirmDownload(r, true);
-                    else refresh();
+                    // Taking away the adult list needs the owner while a kids mode is on
+                    mayLower(FeatNet.LISTS, args("lists", sel.toArray(new String[0])), r -> {
+                        if (!ok(r)) {
+                            refresh();
+                            return;
+                        }
+                        // Newly chosen lists that are not on the phone yet: offer to fetch them now
+                        boolean[] there = r.getBooleanArray("downloaded"), on = r.getBooleanArray("chosen");
+                        boolean missing = false;
+                        if (there != null && on != null) for (int i = 0; i < there.length; i++) missing |= on[i] && !there[i];
+                        if (missing) confirmDownload(r, true);
+                        else refresh();
+                    });
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
@@ -244,8 +271,12 @@ public class NetPlusPage extends PlusPage {
                 : getString(R.string.netx_dns_using, d.getString("name", ""));
         item(cat, getString(R.string.netx_dns_server), summary, R.drawable.ic_p_lock, () -> chooseDns(filterOn));
         if (!provider.isEmpty()) {
-            toggle(cat, R.string.netx_dns_strict, R.string.netx_dns_strict_desc, 0, d.getBoolean("strict"),
-                    v -> ok(work(FeatNet.DNS, args("strict", v))));
+            toggle(cat, R.string.netx_dns_strict, R.string.netx_dns_strict_desc, 0, d.getBoolean("strict"), v -> {
+                if (v) return ok(work(FeatNet.DNS, args("strict", true)));
+                // Falling back to the network's DNS goes around a family DNS
+                mayLower(FeatNet.DNS, args("strict", false), r -> refresh());
+                return false;
+            });
             String stats = getString(R.string.netx_dns_stats, d.getLong("answered"), d.getLong("failed"));
             String error = d.getString("lastError", "");
             if (!error.isEmpty() && d.getLong("failed") > 0) stats += "\n" + getString(R.string.netx_dns_last_error, error);
@@ -264,14 +295,15 @@ public class NetPlusPage extends PlusPage {
         }
         rows[n + 1] = getString(R.string.netx_dns_choice_nextdns);
         rows[n + 2] = getString(R.string.netx_dns_choice_custom);
+        // Leaving a family DNS needs the owner while a kids mode is on
         chooseOne(getString(R.string.netx_dns_server), rows, -1, which -> {
             if (which == 0) {
-                work(FeatNet.DNS, args("provider", "off"));
-                refresh();
+                mayLower(FeatNet.DNS, args("provider", "off"), r -> refresh());
             } else if (which <= n) {
-                Bundle r = work(FeatNet.DNS, args("provider", FeatNet.PROVIDERS[which - 1].id));
-                if (ok(r) && !filterOn) switchFilterOn();
-                else refresh();
+                mayLower(FeatNet.DNS, args("provider", FeatNet.PROVIDERS[which - 1].id), r -> {
+                    if (ok(r) && !filterOn) switchFilterOn();
+                    else refresh();
+                });
             } else if (which == n + 1) {
                 input(getString(R.string.netx_dns_choice_nextdns), getString(R.string.netx_dns_nextdns_hint), null, false, id -> {
                     if (!id.matches("[A-Za-z0-9]{1,32}")) {
@@ -294,9 +326,10 @@ public class NetPlusPage extends PlusPage {
     }
 
     private void setCustomDns(String url, boolean filterOn) {
-        Bundle r = work(FeatNet.DNS_CUSTOM, args("url", url));
-        if (ok(r) && !filterOn) switchFilterOn();
-        else refresh();
+        mayLower(FeatNet.DNS_CUSTOM, args("url", url), r -> {
+            if (ok(r) && !filterOn) switchFilterOn();
+            else refresh();
+        });
     }
 
     // ---- 43: SafeSearch ----
@@ -304,7 +337,7 @@ public class NetPlusPage extends PlusPage {
     private static final String[] SAFE_MODES = {"off", "always", "kids"};
     private static final String[] YT_LEVELS = {"strict", "moderate", "off"};
 
-    private void buildSafeSearch(PreferenceScreen screen, boolean filterOn) {
+    private void buildSafeSearch(PreferenceScreen screen, Bundle lists, boolean filterOn) {
         PreferenceCategory cat = section(screen, R.string.netx_safe);
         Bundle s = workQuiet(FeatNet.SAFE_SEARCH, null);
         if (!ok(s)) return;
@@ -314,29 +347,38 @@ public class NetPlusPage extends PlusPage {
                 getString(R.string.netx_safe_yt_off)};
         int mode = Math.max(0, Arrays.asList(SAFE_MODES).indexOf(s.getString("mode", "off")));
         int yt = Math.max(0, Arrays.asList(YT_LEVELS).indexOf(s.getString("youtube", "strict")));
-        String modeSummary = modeLabels[mode] + (mode != 0 && filterOn
-                ? "\n" + getString(s.getBoolean("active") ? R.string.netx_safe_active : R.string.netx_safe_inactive) : "");
+        // In effect, set but paused with the filter (apps cut off), or waiting for a kids mode
+        int state = s.getBoolean("active") ? R.string.netx_safe_active
+                : s.getBoolean("applies") ? R.string.netx_safe_paused : R.string.netx_safe_inactive;
+        String modeSummary = modeLabels[mode] + (mode != 0 && filterOn ? "\n" + getString(state) : "");
         item(cat, getString(R.string.netx_safe_mode), modeSummary, R.drawable.ic_p_kids,
                 () -> chooseOne(getString(R.string.netx_safe_mode), modeLabels, mode, which -> {
                     if (which == 0 && mode != 0) {
                         confirm(getString(R.string.netx_safe_mode), getString(R.string.netx_safe_off_confirm),
-                                getString(R.string.netx_safe_off_yes), () -> setSafe(args("mode", "off"), true));
+                                getString(R.string.netx_safe_off_yes), () -> setSafe(args("mode", "off")));
                     } else {
-                        setSafe(args("mode", SAFE_MODES[which]), false);
+                        setSafe(args("mode", SAFE_MODES[which]));
                         if (which != 0 && !filterOn) switchFilterOn();
                     }
                 }));
         if (mode != 0) {
             item(cat, getString(R.string.netx_safe_youtube), ytLabels[yt], R.drawable.ic_p_play,
                     () -> chooseOne(getString(R.string.netx_safe_youtube), ytLabels, yt,
-                            which -> setSafe(args("youtube", YT_LEVELS[which]), which > yt)));
+                            which -> setSafe(args("youtube", YT_LEVELS[which]))));
         }
         boolean adult = s.getBoolean("adultList");
         toggle(cat, R.string.netx_safe_adult, R.string.netx_safe_adult_desc, R.drawable.ic_p_hidden, adult, v -> {
             if (!v) {
-                work(FeatNet.LISTS, args("list", NetLists.NSFW, "on", false));
-                refresh();
-                return true;
+                // Off: every adult list goes, the other chosen lists stay
+                ArrayList<String> keep = new ArrayList<>();
+                String[] ids = lists.getStringArray("ids");
+                boolean[] chosen = lists.getBooleanArray("chosen");
+                if (ids == null || chosen == null) return false;
+                for (int i = 0; i < ids.length; i++) {
+                    if (chosen[i] && !FeatNet.ADULT_LISTS.contains(ids[i])) keep.add(ids[i]);
+                }
+                mayLower(FeatNet.LISTS, args("lists", keep.toArray(new String[0])), r -> refresh());
+                return false;
             }
             Bundle r = work(FeatNet.LISTS, args("list", NetLists.NSFW, "on", true));
             if (ok(r)) confirmDownload(r, true);
@@ -347,17 +389,8 @@ public class NetPlusPage extends PlusPage {
     }
 
     // Weakening it while a kids mode is on needs the owner, as leaving the kids mode does
-    private void setSafe(Bundle a, boolean lowering) {
-        Runnable go = () -> {
-            a.putBoolean("owner", true);
-            work(FeatNet.SAFE_SEARCH, a);
-            refresh();
-        };
-        if (lowering && PlusConditionsMain.kidsMode() && getActivity() != null && AppLock.isAvailable(requireContext())) {
-            AppLock.authenticate(requireActivity(), getString(R.string.modes_kids_leave), go, () -> { });
-        } else {
-            go.run();
-        }
+    private void setSafe(Bundle a) {
+        mayLower(FeatNet.SAFE_SEARCH, a, r -> refresh());
     }
 
     // ---- 40: exceptions to the VPN's kill switch ----
@@ -450,7 +483,8 @@ public class NetPlusPage extends PlusPage {
         android.content.Context app = requireContext().getApplicationContext();
         background(() -> {
             Bundle both = new Bundle();
-            both.putBundle("work", workQuiet(FeatNet.SEE, null));
+            // Shelter's own page also gets the last public address and the Private DNS name
+            both.putBundle("work", workQuiet(FeatNet.SEE, args("fromUi", true)));
             both.putBundle("personal", FeatNet.see(app, false));
             return both;
         }, both -> {

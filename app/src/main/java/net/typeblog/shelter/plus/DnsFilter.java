@@ -264,6 +264,11 @@ public final class DnsFilter {
         }
     }
 
+    // A lookup sent to the network's DNS without trying the encrypted server (it failed a moment ago)
+    private static synchronized void dohSkipped() {
+        sDohFallback++;
+    }
+
     // ---- the running filter ----
     private static volatile boolean sRunning = false;
     private final VpnService mVpn;
@@ -573,11 +578,30 @@ public final class DnsFilter {
         }
     }
 
+    // After a failed encrypted lookup, and unless the user chose "never fall back", lookups go
+    // straight to the network's DNS for a minute. A network that silently drops the encrypted
+    // server's traffic would otherwise make every lookup wait for the timeout first, and the few
+    // lookup threads would fall far behind.
+    private static final long DOH_PAUSE = 60_000;
+    private volatile long mDohPausedUntil = 0;
+    private volatile String mDohPausedFor = null;
+
     private void resolve(byte[] query, Answer answer) {
         String doh = Plus.store().getString(PREF_DOH_URL, "");
         if (doh != null && !doh.isEmpty()) {
             boolean strict = Plus.store().getBoolean(PREF_DOH_STRICT, false);
+            if (!strict && dohPaused(doh)) {
+                dohSkipped();
+                plain(query, answer, false);
+                return;
+            }
             execute(() -> {
+                // Waited in the queue while another lookup found the server unreachable
+                if (!strict && dohPaused(doh)) {
+                    dohSkipped();
+                    if (!mStopped) plain(query, answer, true);
+                    return;
+                }
                 String[] error = new String[1];
                 byte[] r = askDoh(doh, query, error);
                 if (r != null) {
@@ -587,12 +611,21 @@ public final class DnsFilter {
                 }
                 dohResult(false, error[0], !strict);
                 if (mStopped) return;
-                if (strict) answer.done(null);
-                else plain(query, answer, true);
+                if (strict) {
+                    answer.done(null);
+                } else {
+                    mDohPausedFor = doh;
+                    mDohPausedUntil = SystemClock.elapsedRealtime() + DOH_PAUSE;
+                    plain(query, answer, true);
+                }
             });
             return;
         }
         plain(query, answer, false);
+    }
+
+    private boolean dohPaused(String doh) {
+        return doh.equals(mDohPausedFor) && SystemClock.elapsedRealtime() < mDohPausedUntil;
     }
 
     // The network's own DNS
@@ -668,7 +701,8 @@ public final class DnsFilter {
             URL url = new URL(endpoint);
             Network network = dohNetwork();
             c = (HttpURLConnection) (network != null ? network.openConnection(url) : url.openConnection());
-            c.setConnectTimeout(5000);
+            // A short wait for the connection: an unreachable server should not hold up lookups
+            c.setConnectTimeout(3000);
             c.setReadTimeout(5000);
             c.setUseCaches(false);
             c.setDoOutput(true);
