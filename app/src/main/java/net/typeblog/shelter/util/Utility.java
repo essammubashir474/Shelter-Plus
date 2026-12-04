@@ -423,6 +423,9 @@ public class Utility {
             setComponent(context, UI + "OpenInPersonal", work && links);
             // The widget belongs on the personal home screen only
             setComponent(context, "net.typeblog.shelter.receivers.WorkAppsWidget", !work);
+            // ...and so does the plugin for automation apps
+            setComponent(context, UI + "PluginEditActivity", !work);
+            setComponent(context, "net.typeblog.shelter.receivers.PluginFireReceiver", !work);
         } catch (RuntimeException e) {
             DebugLog.e("Could not update the share menu entries", e);
         }

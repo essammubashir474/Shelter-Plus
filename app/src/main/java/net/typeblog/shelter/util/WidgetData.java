@@ -76,6 +76,19 @@ public class WidgetData {
     // The Auto Freeze list if there is one (those are the apps opened through Shelter),
     // otherwise every app the user installed in the work profile
     public static List<Entry> entries() {
+        List<Entry> all = allEntries();
+        List<String> autoFreeze = Arrays.asList(LocalStorageManager.getInstance()
+                .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
+        if (autoFreeze.isEmpty()) return all;
+        List<Entry> chosen = new ArrayList<>();
+        for (Entry entry : all) {
+            if (autoFreeze.contains(entry.packageName)) chosen.add(entry);
+        }
+        return chosen.isEmpty() ? all : chosen;
+    }
+
+    // Every app the user installed in the work profile, as of the last time the list was open
+    public static List<Entry> allEntries() {
         List<Entry> all = new ArrayList<>();
         try {
             JSONArray array = new JSONArray(LocalStorageManager.getInstance().getString(PREF_APPS, "[]"));
@@ -89,14 +102,7 @@ public class WidgetData {
         } catch (Exception e) {
             DebugLog.e("Widget: could not read the app list", e);
         }
-        List<String> autoFreeze = Arrays.asList(LocalStorageManager.getInstance()
-                .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
-        if (autoFreeze.isEmpty()) return all;
-        List<Entry> chosen = new ArrayList<>();
-        for (Entry entry : all) {
-            if (autoFreeze.contains(entry.packageName)) chosen.add(entry);
-        }
-        return chosen.isEmpty() ? all : chosen;
+        return all;
     }
 
     // Tell placed widgets that their content changed

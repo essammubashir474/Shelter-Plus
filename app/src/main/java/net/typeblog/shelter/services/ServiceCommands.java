@@ -74,6 +74,8 @@ public class ServiceCommands {
     public static final String GET_DATA_USAGE = "getDataUsage";
     public static final String SET_APP_RULE = "setAppRule";
     public static final String GET_STORAGE = "getStorage";
+    public static final String GET_LISTENERS = "getNotificationListeners";
+    public static final String SET_LISTENERS = "setNotificationListeners";
 
     // Values of GET_INSTALL_STATES
     public static final int STATE_UNKNOWN = 0;
@@ -496,6 +498,30 @@ public class ServiceCommands {
 
             case GET_STORAGE:
                 return getStorage(context, pm, args.getString("package"));
+
+            case GET_LISTENERS: {
+                Bundle result = ok();
+                result.putBoolean("restricted", ProfilePolicies.get(ProfilePolicies.BLOCK_NOTIFICATION_LISTENERS));
+                result.putStringArray("packages",
+                        LocalStorageManager.getInstance().getStringList(ProfilePolicies.PREF_LISTENER_ALLOWED));
+                return result;
+            }
+
+            case SET_LISTENERS: {
+                // Which personal apps may read the notifications of work apps: all of them, or
+                // only the ones listed (none, if the list is empty)
+                String[] packages = args.getStringArray("packages");
+                String[] previous = LocalStorageManager.getInstance().getStringList(ProfilePolicies.PREF_LISTENER_ALLOWED);
+                LocalStorageManager.getInstance().setStringList(ProfilePolicies.PREF_LISTENER_ALLOWED,
+                        packages == null ? new String[0] : packages);
+                String err = ProfilePolicies.set(context, ProfilePolicies.BLOCK_NOTIFICATION_LISTENERS,
+                        args.getBoolean("restricted"));
+                if (err != null) {
+                    LocalStorageManager.getInstance().setStringList(ProfilePolicies.PREF_LISTENER_ALLOWED, previous);
+                    return error(err);
+                }
+                return ok();
+            }
 
             case SET_AUTOMATION: {
                 net.typeblog.shelter.util.FreezeAutomation.setSettings(context, args);

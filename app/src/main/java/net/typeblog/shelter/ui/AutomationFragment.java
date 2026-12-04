@@ -192,6 +192,18 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         });
         api.addPreference(external);
 
+        addAction(api, R.string.recipes, R.string.recipes_desc, () ->
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.recipes)
+                        .setMessage(R.string.recipes_text)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .setNeutralButton(R.string.automation_api_copy, (dialog, which) -> {
+                            ClipboardManager clipboard = requireContext().getSystemService(ClipboardManager.class);
+                            clipboard.setPrimaryClip(ClipData.newPlainText("Shelter",
+                                    getString(R.string.recipes_text)));
+                        })
+                        .show());
+
         addAction(api, R.string.automation_api_help, R.string.automation_api_help_desc, () ->
                 new AlertDialog.Builder(requireContext())
                         .setTitle(R.string.automation_api_help)

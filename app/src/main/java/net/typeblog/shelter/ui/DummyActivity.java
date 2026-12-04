@@ -609,6 +609,19 @@ public class DummyActivity extends Activity {
         finish();
     }
 
+    // The system's install prompt opens on top of this activity, which pauses it
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (mProgressListener != null) mProgressListener.setCovered(true);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mProgressListener != null) mProgressListener.setCovered(false);
+    }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();
@@ -796,7 +809,10 @@ public class DummyActivity extends Activity {
             net.typeblog.shelter.services.ServiceCommands.FREEZE_AND_LOCK,
             net.typeblog.shelter.services.ServiceCommands.TIMED_UNFREEZE,
             net.typeblog.shelter.services.ServiceCommands.LOCK_NOW,
-            net.typeblog.shelter.services.ServiceCommands.SET_SCREENSHOT_SYNC);
+            net.typeblog.shelter.services.ServiceCommands.SET_SCREENSHOT_SYNC,
+            // Sent only by the "Delete work profile" tile, after its confirmation. Like every
+            // request that arrives here it carries the signature only Shelter itself can make.
+            net.typeblog.shelter.services.ServiceCommands.WIPE_PROFILE);
 
     private void actionRunCommand() {
         if (mIsProfileOwner) {

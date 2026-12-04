@@ -333,8 +333,101 @@ public class WorkSettingsFragments {
                     R.string.policy_block_caller_id, R.string.policy_block_caller_id_desc);
             addPolicy(other, ProfilePolicies.ALLOW_BLUETOOTH_SHARING,
                     R.string.policy_allow_bluetooth_sharing, R.string.policy_allow_bluetooth_sharing_desc);
-            addPolicy(other, ProfilePolicies.BLOCK_NOTIFICATION_LISTENERS,
-                    R.string.policy_block_notification_listeners, R.string.policy_block_notification_listeners_desc);
+            mListenersPref = addAction(other, R.string.listeners_title, 0, this::chooseListeners);
+            updateListenersSummary();
+        }
+
+        // ---- which personal apps may read the notifications of work apps ----
+        private Preference mListenersPref = null;
+
+        private void updateListenersSummary() {
+            Bundle state = call(ServiceCommands.GET_LISTENERS, null, false);
+            if (!succeeded(state)) return;
+            String[] packages = state.getStringArray("packages");
+            int count = packages == null ? 0 : packages.length;
+            if (!state.getBoolean("restricted")) {
+                mListenersPref.setSummary(R.string.listeners_all);
+            } else if (count == 0) {
+                mListenersPref.setSummary(R.string.listeners_none);
+            } else {
+                mListenersPref.setSummary(getResources().getQuantityString(R.plurals.listeners_some, count, count));
+            }
+        }
+
+        private void setListeners(boolean restricted, String[] packages) {
+            Bundle args = new Bundle();
+            args.putBoolean("restricted", restricted);
+            args.putStringArray("packages", packages);
+            if (succeeded(call(ServiceCommands.SET_LISTENERS, args, true))) {
+                mPolicies.putBoolean(ProfilePolicies.BLOCK_NOTIFICATION_LISTENERS, restricted);
+                updateListenersSummary();
+            }
+        }
+
+        private void chooseListeners() {
+            Bundle state = call(ServiceCommands.GET_LISTENERS, null, true);
+            if (!succeeded(state)) return;
+            final java.util.List<String> allowed = new java.util.ArrayList<>();
+            if (state.getStringArray("packages") != null) {
+                allowed.addAll(java.util.Arrays.asList(state.getStringArray("packages")));
+            }
+            int selected = !state.getBoolean("restricted") ? 0 : (allowed.isEmpty() ? 1 : 2);
+            String[] choices = new String[]{getString(R.string.listeners_all),
+                    getString(R.string.listeners_none), getString(R.string.listeners_choose)};
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.listeners_title)
+                    .setSingleChoiceItems(choices, selected, (dialog, which) -> {
+                        dialog.dismiss();
+                        if (which == 0) {
+                            setListeners(false, allowed.toArray(new String[0]));
+                        } else if (which == 1) {
+                            setListeners(true, new String[0]);
+                        } else {
+                            chooseListenerApps(allowed);
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+
+        // The personal apps that can read notifications at all (watch apps, launchers and so on)
+        private void chooseListenerApps(java.util.List<String> allowed) {
+            android.content.pm.PackageManager pm = requireContext().getPackageManager();
+            final java.util.ArrayList<String> packages = new java.util.ArrayList<>();
+            final java.util.ArrayList<String> labels = new java.util.ArrayList<>();
+            try {
+                for (android.content.pm.ResolveInfo info : pm.queryIntentServices(
+                        new Intent("android.service.notification.NotificationListenerService"), 0)) {
+                    String pkg = info.serviceInfo.packageName;
+                    if (packages.contains(pkg)) continue;
+                    // System apps are allowed by Android whatever the list says
+                    if ((info.serviceInfo.applicationInfo.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0) continue;
+                    packages.add(pkg);
+                    labels.add(info.serviceInfo.applicationInfo.loadLabel(pm).toString());
+                }
+            } catch (RuntimeException e) {
+                DebugLog.e("Could not list the notification readers", e);
+            }
+            if (packages.isEmpty()) {
+                new AlertDialog.Builder(requireContext())
+                        .setMessage(R.string.listeners_no_apps)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+                return;
+            }
+            final boolean[] checked = new boolean[packages.size()];
+            for (int i = 0; i < checked.length; i++) checked[i] = allowed.contains(packages.get(i));
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.listeners_choose)
+                    .setMultiChoiceItems(labels.toArray(new String[0]), checked,
+                            (dialog, which, isChecked) -> checked[which] = isChecked)
+                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                        java.util.ArrayList<String> selection = new java.util.ArrayList<>();
+                        for (int i = 0; i < checked.length; i++) if (checked[i]) selection.add(packages.get(i));
+                        setListeners(true, selection.toArray(new String[0]));
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
         }
     }
 
@@ -657,6 +750,7 @@ public class WorkSettingsFragments {
         protected void build(PreferenceScreen screen) {
             PreferenceCategory vpn = addCategory(screen, R.string.category_vpn);
             mVpnPref = addAction(vpn, R.string.network_always_on_vpn, 0, this::chooseVpn);
+            addAction(vpn, R.string.vpn_helper, R.string.vpn_helper_desc, this::vpnHelper);
             addAction(vpn, R.string.network_vpn_settings, R.string.network_vpn_settings_desc,
                     () -> openWorkSettings("vpn"));
             updateVpnSummary();
@@ -809,6 +903,144 @@ public class WorkSettingsFragments {
                     .setTitle(R.string.net_data_usage)
                     .setMessage(text.toString().trim())
                     .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        }
+
+        // ---- "Set up my VPN in the work profile": bring the VPN app of the personal side over ----
+        private void vpnHelper() {
+            final android.content.pm.PackageManager pm = requireContext().getPackageManager();
+            Bundle work = call(ServiceCommands.LIST_VPN_APPS, null, true);
+            if (!succeeded(work)) return;
+            final ArrayList<String> inWork = work.getStringArrayList("packages") == null
+                    ? new ArrayList<>() : work.getStringArrayList("packages");
+
+            final ArrayList<android.content.pm.ApplicationInfo> apps = new ArrayList<>();
+            final ArrayList<String> labels = new ArrayList<>();
+            try {
+                for (android.content.pm.ResolveInfo info : pm.queryIntentServices(new Intent("android.net.VpnService"), 0)) {
+                    android.content.pm.ApplicationInfo app = info.serviceInfo.applicationInfo;
+                    if (app.packageName.equals(requireContext().getPackageName())) continue;
+                    boolean known = false;
+                    for (android.content.pm.ApplicationInfo other : apps) known |= other.packageName.equals(app.packageName);
+                    if (known) continue;
+                    apps.add(app);
+                    labels.add(app.loadLabel(pm) + (inWork.contains(app.packageName)
+                            ? " " + getString(R.string.vpn_helper_already) : ""));
+                }
+            } catch (RuntimeException e) {
+                DebugLog.e("Could not list the VPN apps", e);
+            }
+            if (apps.isEmpty()) {
+                new AlertDialog.Builder(requireContext())
+                        .setMessage(R.string.vpn_helper_none)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+                return;
+            }
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.vpn_helper_pick)
+                    .setItems(labels.toArray(new String[0]), (dialog, which) -> {
+                        android.content.pm.ApplicationInfo app = apps.get(which);
+                        String label = app.loadLabel(pm).toString();
+                        if (inWork.contains(app.packageName)) {
+                            vpnHelperFinish(app.packageName, label);
+                        } else {
+                            vpnHelperClone(app, label);
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+
+        private void vpnHelperClone(final android.content.pm.ApplicationInfo app, final String label) {
+            boolean shizuku = net.typeblog.shelter.util.SettingsManager.getInstance().getShizukuCloneEnabled()
+                    && net.typeblog.shelter.util.ShizukuHelper.isAvailable()
+                    && (app.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) == 0;
+            if (shizuku) {
+                net.typeblog.shelter.util.ShizukuHelper.requestPermission((allowed) -> {
+                    if (!isAdded()) return;
+                    if (!allowed) {
+                        vpnHelperCloneWithInstaller(app, label);
+                        return;
+                    }
+                    final int userId;
+                    try {
+                        mWork.setShellAccessAllowed(true);
+                        userId = mWork.getUserId();
+                    } catch (RemoteException | RuntimeException e) {
+                        toast(getString(R.string.work_profile_unreachable));
+                        return;
+                    }
+                    toast(getString(R.string.shizuku_cloning, label));
+                    net.typeblog.shelter.util.ShizukuHelper.installExisting(app.packageName, userId, (success, output) -> {
+                        if (!isAdded()) return;
+                        if (success) {
+                            vpnHelperFinish(app.packageName, label);
+                        } else {
+                            vpnHelperCloneWithInstaller(app, label);
+                        }
+                    });
+                });
+            } else {
+                vpnHelperCloneWithInstaller(app, label);
+            }
+        }
+
+        // The ordinary way of cloning: Android's installer asks for confirmation
+        private void vpnHelperCloneWithInstaller(final android.content.pm.ApplicationInfo app, final String label) {
+            try {
+                net.typeblog.shelter.util.ApplicationInfoWrapper wrapper =
+                        new net.typeblog.shelter.util.ApplicationInfoWrapper(app)
+                                .loadLabel(requireContext().getPackageManager(), app);
+                MainActivity.beginOperation();
+                mWork.installApp(wrapper, new net.typeblog.shelter.services.IAppInstallCallback.Stub() {
+                    @Override
+                    public void callback(int result) {
+                        MainActivity.endOperation();
+                        android.app.Activity activity = getActivity();
+                        if (activity == null) return;
+                        activity.runOnUiThread(() -> {
+                            if (!isAdded()) return;
+                            if (result == android.app.Activity.RESULT_OK) {
+                                vpnHelperFinish(app.packageName, label);
+                            } else {
+                                toast(getString(R.string.vpn_helper_clone_failed, label));
+                            }
+                        });
+                    }
+                });
+            } catch (RemoteException | RuntimeException e) {
+                MainActivity.endOperation();
+                DebugLog.e("Could not clone " + app.packageName, e);
+                toast(getString(R.string.vpn_helper_clone_failed, label));
+            }
+        }
+
+        // The app is in the work profile: what is left is signing in there and keeping it on
+        private void vpnHelperFinish(final String pkg, String label) {
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(label)
+                    .setMessage(getString(R.string.vpn_helper_next, label))
+                    .setPositiveButton(R.string.vpn_helper_open, (dialog, which) -> {
+                        Intent launch = new Intent(DummyActivity.PUBLIC_UNFREEZE_AND_LAUNCH);
+                        launch.setComponent(new android.content.ComponentName(requireContext(), DummyActivity.class));
+                        launch.putExtra("packageName", pkg);
+                        try {
+                            startActivity(launch);
+                        } catch (RuntimeException e) {
+                            toast(getString(R.string.work_profile_unreachable));
+                        }
+                    })
+                    .setNeutralButton(R.string.vpn_helper_always_on, (dialog, which) -> {
+                        Bundle args = new Bundle();
+                        args.putString("package", pkg);
+                        args.putBoolean("lockdown", false);
+                        if (succeeded(call(ServiceCommands.SET_ALWAYS_ON_VPN, args, true))) {
+                            toast(getString(R.string.vpn_helper_always_on_done, label));
+                        }
+                        updateVpnSummary();
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
                     .show();
         }
 

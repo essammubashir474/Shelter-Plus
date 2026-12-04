@@ -607,4 +607,62 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="tools_storage_total">Data of work apps: %1$s</string>
     <string name="tools_storage_files">Files (pictures, downloads and the like): %1$s</string>
     <string name="tools_storage_line">data %1$s, cache %2$s</string>
+
+    <!-- Notification readers, panic tile, setup check, VPN helper, plugin, recipes -->
+    <string name="listeners_title">Personal apps that may read work notifications</string>
+    <string name="listeners_all">Every app you gave notification access</string>
+    <string name="listeners_none">None</string>
+    <string name="listeners_choose">Only the apps I pick</string>
+    <plurals name="listeners_some">
+        <item quantity="one">Only %d app</item>
+        <item quantity="other">Only %d apps</item>
+    </plurals>
+    <string name="listeners_no_apps">No app in your personal profile can read notifications. Install your watch or companion app there first, then pick it here.</string>
+    <string name="tile_panic">Delete work profile</string>
+    <string name="panic_confirm">This deletes the work profile and everything in it right now: apps, their data, photos and files. It cannot be undone.</string>
+    <string name="setup_check_title">What Shelter found on this phone:</string>
+    <string name="setup_check_no_feature">- The phone\'s software does not include work profiles at all. No app can add one.</string>
+    <string name="setup_check_other_profile">- There is already another profile: a work profile, the phone maker\'s cloned apps (\"App twin\", \"Dual apps\"), or a private space. Android allows one work profile, and several phones do not allow one next to their own app cloning. Remove that profile or switch off the app cloning, then try again.</string>
+    <string name="setup_check_secondary_user">- You are signed in as an additional user of this phone. A work profile can only be added by the main user.</string>
+    <string name="setup_check_refused">- Android refuses to create a work profile here and gives no reason. A device management app, or the phone maker, may have switched it off.</string>
+    <string name="setup_check_nothing">- Nothing that would explain it. The setup may have been cancelled, or the phone\'s own setup screen failed.</string>
+    <string name="vpn_helper">Set up my VPN in the work profile</string>
+    <string name="vpn_helper_desc">The work profile does not use the VPN of your personal apps. This brings your VPN app over and keeps it on.</string>
+    <string name="vpn_helper_pick">Your VPN app</string>
+    <string name="vpn_helper_already">(already in the work profile)</string>
+    <string name="vpn_helper_none">No VPN app is installed in your personal profile. Install one there first, or install one straight into the work profile.</string>
+    <string name="vpn_helper_clone_failed">\"%s\" could not be cloned. Clone it from the Personal tab, then come back here.</string>
+    <string name="vpn_helper_next">\"%1$s\" is in the work profile. Two steps are left:\n\n1. Open it there once, sign in and connect. It is a separate copy with its own settings.\n\n2. Make it the always-on VPN, so Android starts it by itself and work apps never run without it.</string>
+    <string name="vpn_helper_open">Open it</string>
+    <string name="vpn_helper_always_on">Make always-on</string>
+    <string name="vpn_helper_always_on_done">\"%s\" is now the always-on VPN of the work profile.</string>
+    <string name="plugin_label">Shelter</string>
+    <string name="plugin_no_profile">Shelter has no work profile yet. Open Shelter and set it up first.</string>
+    <string name="plugin_enable_question">Other apps are not allowed to control Shelter yet. Allow it? You can switch it off again in Shelter under Settings, Automation.</string>
+    <string name="plugin_enable_yes">Allow</string>
+    <string name="plugin_overlay_needed">To act while Shelter is not on screen, Shelter needs the permission \"Display over other apps\". Android does not let an app reach its work profile from the background without it.</string>
+    <string name="plugin_continue_anyway">Skip</string>
+    <string name="plugin_choose_action">What should Shelter do?</string>
+    <string name="plugin_freeze_all">Freeze the Auto Freeze list</string>
+    <string name="plugin_unfreeze_all">Unfreeze everything</string>
+    <string name="plugin_freeze_everything">Freeze every work app</string>
+    <string name="plugin_freeze_and_lock">Freeze the Auto Freeze list and lock</string>
+    <string name="plugin_lock">Lock</string>
+    <string name="plugin_freeze_app">Freeze an app</string>
+    <string name="plugin_unfreeze_app">Unfreeze an app</string>
+    <string name="plugin_launch_app">Unfreeze and open an app</string>
+    <string name="plugin_freeze_group">Freeze a group</string>
+    <string name="plugin_unfreeze_group">Unfreeze a group</string>
+    <string name="plugin_sync_on">Screenshot sync on</string>
+    <string name="plugin_sync_off">Screenshot sync off</string>
+    <string name="plugin_no_apps">Shelter does not know your work apps yet. Open Shelter once, look at the Shelter tab, then try again.</string>
+    <string name="plugin_no_groups">There are no groups yet. Make one in Shelter: select apps, then \"Add to group\".</string>
+    <string name="plugin_unfreeze_for_good">Until it is frozen again</string>
+    <plurals name="plugin_unfreeze_minutes">
+        <item quantity="one">for %d minute</item>
+        <item quantity="other">for %d minutes</item>
+    </plurals>
+    <string name="recipes">Ready-made recipes</string>
+    <string name="recipes_desc">Examples for MacroDroid and Tasker, step by step.</string>
+    <string name="recipes_text">In MacroDroid, Shelter is under Add action, Applications, \"Tasker / Locale plugin\", Shelter. In Tasker it is under Plugin, Shelter. Pick what Shelter should do on the screen that opens.\n\n1. Freeze work apps when you leave home\nTrigger: Wi-Fi SSID transition, disconnected from your home network.\nAction: Shelter, \"Freeze every work app\".\n\n2. Unfreeze them when you are back\nTrigger: Wi-Fi SSID transition, connected to your home network.\nAction: Shelter, \"Unfreeze everything\".\n\n3. Bedtime\nTrigger: Day / time, every day at 23:00.\nAction: Shelter, \"Freeze the Auto Freeze list and lock\".\n(Shelter can also do this by itself: Automation, \"Freeze every day at\".)\n\n4. A banking app that is only awake while you use it\nTrigger: Shortcut launched, or a Quick Settings tile of MacroDroid.\nAction: Shelter, \"Unfreeze an app\", pick the app, \"for 15 minutes\".\n\n5. Freeze a group when the battery is low\nTrigger: Battery level below 20 %.\nAction: Shelter, \"Freeze a group\", pick the group.\n\n6. Screenshot sync only while charging\nTrigger: Power connected. Action: Shelter, \"Screenshot sync on\".\nSecond macro: Power disconnected, \"Screenshot sync off\".\n\nFor all of these, \"Let other apps control Shelter\" has to be on, and Shelter needs \"Display over other apps\" so that it can act while it is not on screen.</string>
 </resources>

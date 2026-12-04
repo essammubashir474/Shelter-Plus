@@ -99,6 +99,37 @@ public class SetupWizardActivity extends AppCompatActivity {
         finish();
     }
 
+    // What this phone says about why a work profile cannot be created, most specific first
+    String diagnose() {
+        StringBuilder text = new StringBuilder(getString(R.string.setup_check_title));
+        String line = System.lineSeparator();
+        boolean found = false;
+        try {
+            if (!getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_MANAGED_USERS)) {
+                text.append(line).append(getString(R.string.setup_check_no_feature));
+                found = true;
+            }
+            int profiles = getSystemService(android.os.UserManager.class).getUserProfiles().size();
+            if (profiles > 1) {
+                text.append(line).append(getString(R.string.setup_check_other_profile));
+                found = true;
+            }
+            if (!getSystemService(android.os.UserManager.class).isSystemUser()) {
+                text.append(line).append(getString(R.string.setup_check_secondary_user));
+                found = true;
+            }
+            if (!found && !mPolicyManager.isProvisioningAllowed(
+                    DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE)) {
+                text.append(line).append(getString(R.string.setup_check_refused));
+                found = true;
+            }
+        } catch (RuntimeException e) {
+            // Whatever could be found out is shown
+        }
+        if (!found) text.append(line).append(getString(R.string.setup_check_nothing));
+        return text.toString();
+    }
+
     private void setupProfile() {
         if (!mPolicyManager.isProvisioningAllowed(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE)) {
             switchToFragment(new FailedFragment(), false);
@@ -446,7 +477,7 @@ public class SetupWizardActivity extends AppCompatActivity {
             // What usually blocks it, and how to finish the job from a computer
             TextView tv = view.findViewById(R.id.setup_wizard_generic_text);
             String gap = System.lineSeparator() + System.lineSeparator();
-            tv.setText(getString(R.string.setup_wizard_failed_text) + gap
+            tv.setText(mActivity.diagnose() + gap + getString(R.string.setup_wizard_failed_text) + gap
                     + getString(R.string.setup_manual_title) + gap + getString(R.string.setup_manual_text));
             tv.setTextIsSelectable(true);
         }

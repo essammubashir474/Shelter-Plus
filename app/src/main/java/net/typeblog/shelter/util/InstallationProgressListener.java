@@ -46,8 +46,25 @@ public class InstallationProgressListener extends PackageInstaller.SessionCallba
         mOnCancel = onCancel;
     }
 
+    // The system's own install prompt is a small window on top of us. While it is up, our box
+    // would show through behind it and compete for attention, so it steps aside.
+    public void setCovered(boolean covered) {
+        try {
+            if (covered) {
+                mDialog.hide();
+            } else if (!mDismissed) {
+                mDialog.show();
+            }
+        } catch (RuntimeException e) {
+            // The owning activity is gone already
+        }
+    }
+
+    private boolean mDismissed = false;
+
     // Stop listening and remove the dialog; safe to call more than once
     public void dismiss() {
+        mDismissed = true;
         try {
             mPi.unregisterSessionCallback(this);
         } catch (RuntimeException e) {

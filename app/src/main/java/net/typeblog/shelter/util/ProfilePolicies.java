@@ -51,6 +51,8 @@ public class ProfilePolicies {
     };
 
     private static final String PREF_PREFIX = "policy_";
+    // The personal apps that may still read work notifications while BLOCK_NOTIFICATION_LISTENERS is on
+    public static final String PREF_LISTENER_ALLOWED = "notification_listener_allowed";
 
     private static boolean isKnown(String key) {
         for (String k : ALL) if (k.equals(key)) return true;
@@ -187,9 +189,12 @@ public class ProfilePolicies {
                     break;
                 case BLOCK_NOTIFICATION_LISTENERS:
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        // An empty list leaves only the system's own listeners; null allows all
-                        dpm.setPermittedCrossProfileNotificationListeners(admin,
-                                value ? new ArrayList<>() : null);
+                        // null allows every personal app; a list allows the apps on it (and the
+                        // system's own listeners), so an empty one blocks them all
+                        dpm.setPermittedCrossProfileNotificationListeners(admin, value
+                                ? new ArrayList<>(java.util.Arrays.asList(LocalStorageManager.getInstance()
+                                        .getStringList(PREF_LISTENER_ALLOWED)))
+                                : null);
                     } else if (value) {
                         return "Needs Android 8 or later";
                     }

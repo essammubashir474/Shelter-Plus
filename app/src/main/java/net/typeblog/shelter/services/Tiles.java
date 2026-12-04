@@ -27,6 +27,19 @@ public class Tiles {
 
         @Override
         public void onClick() {
+            if (needsUnlock() && isLocked()) {
+                unlockAndRun(this::start);
+            } else {
+                start();
+            }
+        }
+
+        // Whether the phone has to be unlocked before the tile does anything
+        protected boolean needsUnlock() {
+            return false;
+        }
+
+        private void start() {
             try {
                 Intent intent = ActionActivity.intent(this, action())
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -76,6 +89,18 @@ public class Tiles {
             tile.setState(SettingsManager.getInstance().getScreenshotSyncEnabled()
                     ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
             tile.updateTile();
+        }
+    }
+
+    public static class Panic extends Base {
+        @Override
+        protected String action() {
+            return ActionActivity.PANIC;
+        }
+
+        @Override
+        protected boolean needsUnlock() {
+            return true;
         }
     }
 

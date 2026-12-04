@@ -21,6 +21,19 @@ public class TestReceiver extends BroadcastReceiver {
         if (args.containsKey("package_list")) {
             args.putStringArray("packages", args.getString("package_list").split(","));
         }
+        if ("pluginFire".equals(method)) {
+            // What an automation app sends when a Shelter plugin action runs
+            Bundle bundle = new Bundle();
+            for (String key : new String[]{"action", "package", "group"}) {
+                if (args.containsKey(key)) bundle.putString(key, args.getString(key));
+            }
+            if (args.containsKey("minutes")) bundle.putInt("minutes", args.getInt("minutes"));
+            context.sendBroadcast(new Intent("com.twofortyfouram.locale.intent.action.FIRE_SETTING")
+                    .setClassName(context, "net.typeblog.shelter.receivers.PluginFireReceiver")
+                    .putExtra("com.twofortyfouram.locale.intent.extra.BUNDLE", bundle));
+            setResultData("sent");
+            return;
+        }
         Bundle result = ServiceCommands.handle(context, method, args);
         StringBuilder sb = new StringBuilder();
         for (String key : result.keySet()) {

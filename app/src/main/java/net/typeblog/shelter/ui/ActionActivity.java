@@ -38,6 +38,9 @@ public class ActionActivity extends Activity {
     public static final String SCREENSHOT_SYNC_OFF = PREFIX + "SCREENSHOT_SYNC_OFF";
     public static final String SCREENSHOT_SYNC_TOGGLE = PREFIX + "SCREENSHOT_SYNC_TOGGLE";
 
+    // Only from Shelter's own tile, never from other apps: delete the work profile
+    public static final String PANIC = "net.typeblog.shelter.internal.PANIC";
+
     // Extras
     public static final String EXTRA_PACKAGE = "package";
     public static final String EXTRA_GROUP = "group";
@@ -54,6 +57,10 @@ public class ActionActivity extends Activity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         String action = getIntent().getAction();
+        if (PANIC.equals(action)) {
+            panic();
+            return;
+        }
         boolean unfreezes = UNFREEZE_ALL.equals(action) || UNFREEZE_APP.equals(action)
                 || UNFREEZE_GROUP.equals(action);
         if (unfreezes && !Utility.isProfileOwner(this)
@@ -65,6 +72,43 @@ public class ActionActivity extends Activity {
             return;
         }
         handleAndFinish();
+    }
+
+    // The "Delete work profile" tile. One confirmation, and Shelter's own lock first if it is on.
+    private void panic() {
+        boolean internal = getIntent().getComponent() != null
+                && ActionActivity.class.getName().equals(getIntent().getComponent().getClassName());
+        if (!internal || Utility.isProfileOwner(this)
+                || !LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_HAS_SETUP)) {
+            if (internal) toast(R.string.work_profile_not_found);
+            finish();
+            return;
+        }
+        if (net.typeblog.shelter.util.AppLock.isShelterLocked()
+                && net.typeblog.shelter.util.AppLock.isAvailable(this)) {
+            net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_title),
+                    this::confirmPanic, this::finish);
+        } else {
+            confirmPanic();
+        }
+    }
+
+    private void confirmPanic() {
+        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.security_delete_profile)
+                .setMessage(R.string.panic_confirm)
+                .setPositiveButton(R.string.security_delete_profile_yes, (dialog, which) -> {
+                    DebugLog.d("ActionActivity: deleting the work profile (tile)");
+                    if (Utility.runInWorkProfile(this, ServiceCommands.WIPE_PROFILE, null, null)) {
+                        LocalStorageManager.getInstance().setBoolean(LocalStorageManager.PREF_HAS_SETUP, false);
+                        toast(R.string.security_profile_deleted);
+                    } else {
+                        toast(R.string.work_profile_unreachable);
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .setOnDismissListener((dialog) -> finish())
+                .show();
     }
 
     private void handleAndFinish() {
