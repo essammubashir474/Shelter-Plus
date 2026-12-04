@@ -152,8 +152,9 @@ public class LockPlusPage extends PlusPage {
             labels[i] = IDLE_CHOICES[i] == 0 ? getString(R.string.lockplus_choice_off) : minutes(IDLE_CHOICES[i]);
             if (IDLE_CHOICES[i] == current) checked = i;
         }
+        // lockStrong, not lockIdle: on this page the user may also switch it off or make it later
         chooseOne(getString(R.string.lockplus_idle), labels, checked, which -> {
-            if (ok(work(FeatLock.IDLE, args("minutes", IDLE_CHOICES[which])))) refresh();
+            if (ok(work(FeatLock.STRONG, args("idleMinutes", IDLE_CHOICES[which])))) refresh();
         });
     }
 
@@ -167,7 +168,7 @@ public class LockPlusPage extends PlusPage {
         }
         chooseOne(getString(R.string.lockplus_leave), labels, checked, which -> {
             int minutes = LEAVE_CHOICES[which];
-            Bundle r = work(FeatLock.ON_LEAVE, args("minutes", minutes));
+            Bundle r = work(FeatLock.STRONG, args("leaveMinutes", minutes));
             if (!ok(r)) return;
             if (minutes >= 0 && !r.getBoolean("usageAccess")) {
                 // The watcher needs to see which app is on screen
@@ -194,7 +195,7 @@ public class LockPlusPage extends PlusPage {
                         message(getString(R.string.lockplus_cold_leave), getString(R.string.lockplus_cold_leave_first));
                         return false;
                     }
-                    return ok(work(FeatLock.ON_LEAVE, args("minutes", leave, "cold", value)));
+                    return ok(work(FeatLock.STRONG, args("leaveCold", value)));
                 });
         text(c, getString(R.string.lockplus_cold_desc));
     }
@@ -549,7 +550,7 @@ public class LockPlusPage extends PlusPage {
         item(c, R.string.lockplus_support_edit, R.string.lockplus_support_edit_desc, R.drawable.ic_p_tune, () ->
                 input(getString(R.string.lockplus_support_edit), getString(R.string.lockplus_support_edit_hint),
                         s.getBoolean("supportCustom") ? s.getString("supportText") : "", false, text -> {
-                            if (ok(work(FeatLock.SUPPORT, args("on", true, "text", text)))) refresh();
+                            if (ok(work(FeatLock.SUPPORT_TEXT, args("on", true, "text", text)))) refresh();
                         }));
     }
 }

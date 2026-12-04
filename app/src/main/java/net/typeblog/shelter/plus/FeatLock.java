@@ -27,7 +27,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -63,6 +62,7 @@ public final class FeatLock extends FeatureGroup {
     public static final String RECOVER = "plus.lockRecover";
     public static final String BIO_CHECK = "plus.lockBiometricCheck";
     public static final String SUPPORT = "plus.lockSupport";
+    public static final String SUPPORT_TEXT = "plus.lockSupportText";
 
     // ---- commands, personal profile ----
     public static final String M_PAUSE = "main.lockPause";
@@ -103,6 +103,10 @@ public final class FeatLock extends FeatureGroup {
     static final String PREF_PAUSE_AT = "plus_lock_pause_at";           // minute of day, -1 = off
     static final String PREF_RESUME_AT = "plus_lock_resume_at";
     private static final String PREF_WORK_USER = "lock_work_user";
+    // A pause or resume started from an alarm or the notification that has not answered yet:
+    // "pause", "resume" or empty, and how many tries it has had
+    private static final String PREF_PAUSE_PENDING = "lock_pause_pending";
+    private static final String PREF_PAUSE_TRIES = "lock_pause_tries";
 
     // ---- alarms and notifications ----
     static final String ACTION_LEAVE = "net.typeblog.shelter.plus.FeatLock.LEAVE";
@@ -110,8 +114,9 @@ public final class FeatLock extends FeatureGroup {
     static final String ACTION_PAUSE = "net.typeblog.shelter.plus.FeatLock.PAUSE";
     static final String ACTION_RESUME = "net.typeblog.shelter.plus.FeatLock.RESUME";
     static final String ACTION_RESUME_NOW = "net.typeblog.shelter.plus.FeatLock.RESUME_NOW";
+    static final String ACTION_PAUSE_CHECK = "net.typeblog.shelter.plus.FeatLock.PAUSE_CHECK";
     private static final int CODE_LEAVE = 0x10c1, CODE_KEEP = 0x10c2, CODE_PAUSE = 0x10c3,
-            CODE_RESUME = 0x10c4, CODE_RESUME_NOW = 0x10c5;
+            CODE_RESUME = 0x10c4, CODE_RESUME_NOW = 0x10c5, CODE_PAUSE_CHECK = 0x10c6;
     static final int ID_PAUSED = 0x5e2100;
     static final int ID_PAUSE_FAILED = 0x5e2101;
 
@@ -119,20 +124,22 @@ public final class FeatLock extends FeatureGroup {
 
     @Override
     public Set<String> dangerousCommands() {
-        // Can switch protections off (lockStrong), hand out the recovery code (setup), or set a
-        // new work PIN (recover)
-        return new HashSet<>(Arrays.asList(STRONG, REC_SETUP, RECOVER));
+        // Can switch protections off (lockStrong), hand out the recovery code (setup), set a new
+        // work PIN (recover), throw away the only way back in (remove), or put any text into
+        // Android's own "blocked by your admin" messages (supportText)
+        return new HashSet<>(Arrays.asList(STRONG, REC_SETUP, RECOVER, REC_REMOVE, SUPPORT_TEXT));
     }
 
     @Override
     public Set<String> wakingCommands() {
-        return Collections.singleton(M_RESUME);
+        // A daily resume time turns the work profile back on later, without anyone asking
+        return new HashSet<>(Arrays.asList(M_RESUME, M_PAUSE_SCHEDULE));
     }
 
     @Override
     public Bundle handleWork(Context context, String method, Bundle args) {
-        // Every feature command of every group passes here first: a cheap moment to put back
-        // what Shelter's start-up resets (see maintain())
+        // Every feature command of every group passes here first, right after Shelter's start-up
+        // has reset the lock-screen switches and the cross-profile filters: put them back
         maintain(context, false);
         if (method == null || !method.startsWith("plus.lock")) return null;
         if (args == null) args = new Bundle();
@@ -167,15 +174,20 @@ public final class FeatLock extends FeatureGroup {
                 return recoveryCheck(context, code);
             }
             case RECOVER: {
-                String code = string(args, "code"), pin = string(args, "pin");
+                String code = string(args, "code");
                 if (code == null) return PlusCommands.error("Missing argument: code");
-                if (pin == null) return PlusCommands.error("Missing argument: pin");
-                return recover(context, code, pin);
+                if (!args.containsKey("pin") || args.get("pin") == null) return PlusCommands.error("Missing argument: pin");
+                // Shelter's API turns digit-only text into a number, which drops leading zeros
+                // (01234 would become 1234) and would set a PIN the user never chose
+                if (!(args.get("pin") instanceof String)) return PlusCommands.error(context.getString(R.string.lockplus_rec_err_pin_text));
+                return recover(context, code, args.getString("pin"));
             }
             case BIO_CHECK:
                 return biometricCheck(context);
             case SUPPORT:
                 return setSupport(context, args);
+            case SUPPORT_TEXT:
+                return setSupportText(context, args);
             default:
                 return null;
         }
@@ -264,18 +276,21 @@ public final class FeatLock extends FeatureGroup {
                 return true;
             case ACTION_PAUSE:
                 if (!work) {
-                    backgroundPause(context, true);
+                    startBackgroundPause(context, true);
                     schedulePause(context);
                 }
                 return true;
             case ACTION_RESUME:
                 if (!work) {
-                    backgroundPause(context, false);
+                    startBackgroundPause(context, false);
                     schedulePause(context);
                 }
                 return true;
             case ACTION_RESUME_NOW:
-                if (!work) backgroundPause(context, false);
+                if (!work) startBackgroundPause(context, false);
+                return true;
+            case ACTION_PAUSE_CHECK:
+                if (!work) checkBackgroundPause(context);
                 return true;
             default:
                 return false;
@@ -363,7 +378,9 @@ public final class FeatLock extends FeatureGroup {
         r.putBoolean("passwordSufficientKnown", sufficient >= 0);
         r.putBoolean("passwordSufficient", sufficient != 0);
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) r.putInt("passwordComplexity", dpm.getPasswordComplexity());
+            // Android 10 and 11 let only apps with REQUEST_PASSWORD_COMPLEXITY ask; from 12 on a
+            // profile owner may too
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) r.putInt("passwordComplexity", dpm.getPasswordComplexity());
         } catch (RuntimeException e) {
             // Unknown
         }
@@ -375,9 +392,10 @@ public final class FeatLock extends FeatureGroup {
         return r;
     }
 
-    // Does the current work lock meet the strength chosen here? 1 yes, 0 no, -1 unknown
+    // Does the current work lock meet the strength chosen here? 1 yes, 0 no, -1 unknown.
+    // Android 12 and later (see status()); the strength itself can only be chosen there.
     private static int passwordSufficient(Context context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return -1;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return -1;
         try {
             return Plus.dpm(context).getPasswordComplexity() >= complexityValue(complexity()) ? 1 : 0;
         } catch (RuntimeException e) {
@@ -391,15 +409,22 @@ public final class FeatLock extends FeatureGroup {
 
     private static long sLastMaintain = 0;
 
-    // Puts back what Shelter's start-up may have reset (it rebuilds the cross-profile filters and
-    // the lock-screen switches whenever it starts), at most every 10 seconds unless forced
-    static void maintain(Context context, boolean force) {
+    // Puts back what Shelter's start-up may have reset. Each request from the personal side
+    // starts with it (DummyActivity): it rebuilds the cross-profile filters, which removes the
+    // way to Shelter's lock screens, and sets the lock-screen switches afresh, which drops "no
+    // fingerprint or face". Those two are cheap and are put back every time; everything else at
+    // most every 10 seconds unless forced.
+    // Public so that Shelter's start-up itself can call it once it has reset them.
+    public static void maintain(Context context, boolean force) {
         long now = SystemClock.elapsedRealtime();
-        if (!force && now - sLastMaintain < 10_000L) return;
-        sLastMaintain = now;
+        boolean full = force || now - sLastMaintain >= 10_000L;
         try {
-            applyPolicies(context);
-            addEntryFilter(context);
+            keepBiometricsOff(context);
+            if (full || recoverySet()) addEntryFilter(context);
+            if (full) {
+                sLastMaintain = now;
+                applyPolicies(context);
+            }
         } catch (RuntimeException e) {
             DebugLog.e("Lock: could not apply the lock settings", e);
         }
@@ -444,20 +469,7 @@ public final class FeatLock extends FeatureGroup {
         }
 
         // Fingerprint and face: off for the work lock (and work apps)
-        try {
-            boolean want = ready && Plus.store().getBoolean(PREF_NO_BIO, false);
-            boolean applied = Plus.store().getBoolean(STATE_BIO, false);
-            int flags = dpm.getKeyguardDisabledFeatures(admin);
-            int bio = biometricFlags();
-            if (want && (flags & bio) != bio) {
-                dpm.setKeyguardDisabledFeatures(admin, flags | bio);
-            } else if (!want && applied && (flags & bio) != 0) {
-                dpm.setKeyguardDisabledFeatures(admin, flags & ~bio);
-            }
-            Plus.store().setBoolean(STATE_BIO, want);
-        } catch (RuntimeException e) {
-            DebugLog.e("Lock: could not set the fingerprint switch", e);
-        }
+        applyBiometrics(context, ready);
 
         // The PIN at least every N hours, even when fingerprint or face are used
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -512,6 +524,33 @@ public final class FeatLock extends FeatureGroup {
         }
     }
 
+    // Fingerprint and face for the work lock and work apps. Only this group's own bit is changed:
+    // the other lock-screen switches belong to other parts of Shelter.
+    private static void applyBiometrics(Context context, boolean ready) {
+        try {
+            DevicePolicyManager dpm = Plus.dpm(context);
+            ComponentName admin = Plus.admin(context);
+            boolean want = ready && Plus.store().getBoolean(PREF_NO_BIO, false);
+            boolean applied = Plus.store().getBoolean(STATE_BIO, false);
+            int flags = dpm.getKeyguardDisabledFeatures(admin);
+            int bio = biometricFlags();
+            if (want && (flags & bio) != bio) {
+                dpm.setKeyguardDisabledFeatures(admin, flags | bio);
+            } else if (!want && applied && (flags & bio) != 0) {
+                dpm.setKeyguardDisabledFeatures(admin, flags & ~bio);
+            }
+            Plus.store().setBoolean(STATE_BIO, want);
+        } catch (RuntimeException e) {
+            DebugLog.e("Lock: could not set the fingerprint switch", e);
+        }
+    }
+
+    // The quick version for every request: asks Android nothing unless the switch is in use
+    private static void keepBiometricsOff(Context context) {
+        if (!Plus.store().getBoolean(PREF_NO_BIO, false) && !Plus.store().getBoolean(STATE_BIO, false)) return;
+        applyBiometrics(context, ready(context));
+    }
+
     // Lets the personal side open ui/LockRecoveryActivity in the work profile. Shelter's start-up
     // clears every cross-profile filter, so this is repeated often; adding an existing one is a
     // no-op for the system.
@@ -554,8 +593,9 @@ public final class FeatLock extends FeatureGroup {
         if (cold && Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return context.getString(R.string.lockplus_err_android, "8");
         }
-        // Keep the recovery screen reachable once the profile is locked
-        addEntryFilter(context);
+        // Lock with every switch in place (Shelter's start-up may have just reset "no fingerprint
+        // or face"), and keep the recovery screen reachable once the profile is locked
+        maintain(context, true);
         Bundle event = new Bundle();
         event.putString("reason", reason);
         event.putBoolean("cold", cold);
@@ -596,21 +636,22 @@ public final class FeatLock extends FeatureGroup {
         if (err != null) DebugLog.d("Lock: not locked after leaving: " + err);
     }
 
+    // plus.lockIdle: like plus.lockHarden with idleMinutes, so it can only make the lock stronger
+    // (sooner, or on). Switching it off or making it later needs plus.lockStrong.
     private static Bundle setIdle(Context context, Bundle args) {
         Integer minutes = integer(args, "minutes");
         if (minutes == null) return PlusCommands.error(args.containsKey("minutes")
                 ? "minutes must be a whole number" : "Missing argument: minutes");
         if (minutes < 0 || minutes > 24 * 60) return PlusCommands.error("minutes must be between 0 and 1440");
-        if (minutes > 0 && !ready(context)) return PlusCommands.error(context.getString(R.string.lockplus_err_own_lock));
-        Plus.store().setInt(PREF_IDLE, minutes);
-        // Should the profile go back to "one lock", the timeout would limit the phone's screen
-        if (minutes > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Plus.store().setBoolean(PREF_SEPARATE, true);
-        applyPolicies(context);
-        Bundle r = PlusCommands.ok();
-        r.putInt("minutes", minutes);
+        Bundle a = new Bundle();
+        a.putInt("idleMinutes", minutes);
+        Bundle r = setStrong(context, a, false);
+        if (r.getBoolean("ok")) r.putInt("minutes", idleMinutes());
         return r;
     }
 
+    // plus.lockOnLeave: like plus.lockHarden with leaveMinutes and leaveCold, so it can only make
+    // the lock stronger. Switching it off, a longer time or no cold lock needs plus.lockStrong.
     private static Bundle setOnLeave(Context context, Bundle args) {
         Integer minutes = integer(args, "minutes");
         if (minutes == null) return PlusCommands.error(args.containsKey("minutes")
@@ -618,22 +659,25 @@ public final class FeatLock extends FeatureGroup {
         if (minutes < -1 || minutes > 24 * 60) return PlusCommands.error("minutes must be between -1 and 1440");
         Boolean cold = bool(args, "cold");
         if (args.containsKey("cold") && cold == null) return PlusCommands.error("cold must be true or false");
-        if (minutes >= 0 && !ready(context)) return PlusCommands.error(context.getString(R.string.lockplus_err_own_lock));
-        if (Boolean.TRUE.equals(cold) && Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            return PlusCommands.error(context.getString(R.string.lockplus_err_android, "8"));
+        Bundle a = new Bundle();
+        a.putInt("leaveMinutes", minutes);
+        if (cold != null) a.putBoolean("leaveCold", cold);
+        Bundle r = setStrong(context, a, false);
+        if (r.getBoolean("ok")) {
+            r.putInt("minutes", leaveMinutes());
+            r.putBoolean("cold", Plus.store().getBoolean(PREF_LEAVE_COLD, false));
         }
-        Plus.store().setInt(PREF_LEAVE, minutes);
-        if (cold != null) Plus.store().setBoolean(PREF_LEAVE_COLD, cold);
-        if (minutes >= 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Plus.store().setBoolean(PREF_SEPARATE, true);
-        if (minutes < 0) Plus.cancelAlarm(context, leaveAlarm(context));
-        sWorkWasOnScreen = false;
-        applyPolicies(context);
-        Watch.sync(context);
-        Bundle r = PlusCommands.ok();
-        r.putInt("minutes", minutes);
-        r.putBoolean("cold", Plus.store().getBoolean(PREF_LEAVE_COLD, false));
-        r.putBoolean("usageAccess", Utility.checkUsageStatsPermission(context));
         return r;
+    }
+
+    // Idle lock: 0 is off, otherwise fewer minutes is stronger
+    private static boolean weakerIdle(int want, int current) {
+        return current > 0 && (want == 0 || want > current);
+    }
+
+    // Lock on leaving: -1 is off, 0 right away, otherwise fewer minutes is stronger
+    private static boolean weakerLeave(int want, int current) {
+        return current >= 0 && (want < 0 || want > current);
     }
 
     // =========================================================================================
@@ -665,7 +709,9 @@ public final class FeatLock extends FeatureGroup {
         return hours <= 0 ? 72 : hours;
     }
 
-    // allowWeaker = false: only makes the lock stronger (safe for any automation app)
+    // Every setting of the work lock in one place: plus.lockHarden (allowWeaker = false: only
+    // makes the lock stronger, safe for any automation app), plus.lockStrong (either way), and
+    // through them plus.lockIdle and plus.lockOnLeave.
     private static Bundle setStrong(Context context, Bundle args, boolean allowWeaker) {
         // Read and check every argument first, so nothing is half applied
         Boolean separate = bool(args, "separate");
@@ -680,8 +726,18 @@ public final class FeatLock extends FeatureGroup {
         Integer pinHours = integer(args, "pinHours");
         if (args.containsKey("pinHours") && pinHours == null) return PlusCommands.error("pinHours must be a whole number");
         if (pinHours != null && (pinHours < 0 || pinHours > 72)) return PlusCommands.error("pinHours must be between 0 and 72");
-        if (separate == null && biometrics == null && complexity == null && pinHours == null) {
-            return PlusCommands.error("Nothing to change: give separate, biometrics, complexity or pinHours");
+        Integer idle = integer(args, "idleMinutes");
+        if (args.containsKey("idleMinutes") && idle == null) return PlusCommands.error("idleMinutes must be a whole number");
+        if (idle != null && (idle < 0 || idle > 24 * 60)) return PlusCommands.error("idleMinutes must be between 0 and 1440");
+        Integer leave = integer(args, "leaveMinutes");
+        if (args.containsKey("leaveMinutes") && leave == null) return PlusCommands.error("leaveMinutes must be a whole number");
+        if (leave != null && (leave < -1 || leave > 24 * 60)) return PlusCommands.error("leaveMinutes must be between -1 and 1440");
+        Boolean leaveCold = bool(args, "leaveCold");
+        if (args.containsKey("leaveCold") && leaveCold == null) return PlusCommands.error("leaveCold must be true or false");
+        if (separate == null && biometrics == null && complexity == null && pinHours == null
+                && idle == null && leave == null && leaveCold == null) {
+            return PlusCommands.error("Nothing to change: give separate, biometrics, complexity, pinHours, "
+                    + "idleMinutes, leaveMinutes or leaveCold");
         }
 
         boolean curSeparate = Plus.store().getBoolean(PREF_SEPARATE, false);
@@ -692,6 +748,11 @@ public final class FeatLock extends FeatureGroup {
             if (biometrics != null && biometrics && curNoBio) return PlusCommands.error(weaker);
             if (complexity != null && complexityRank(complexity) < complexityRank(complexity())) return PlusCommands.error(weaker);
             if (pinHours != null && effectiveHours(pinHours) > effectiveHours(pinHours())) return PlusCommands.error(weaker);
+            if (idle != null && weakerIdle(idle, idleMinutes())) return PlusCommands.error(weaker);
+            if (leave != null && weakerLeave(leave, leaveMinutes())) return PlusCommands.error(weaker);
+            if (Boolean.FALSE.equals(leaveCold) && Plus.store().getBoolean(PREF_LEAVE_COLD, false)) {
+                return PlusCommands.error(weaker);
+            }
         }
 
         if (Boolean.FALSE.equals(separate)) {
@@ -699,7 +760,9 @@ public final class FeatLock extends FeatureGroup {
             boolean noBio = biometrics != null ? !biometrics : curNoBio;
             String cx = complexity != null ? complexity : complexity();
             int hours = pinHours != null ? pinHours : pinHours();
-            if (idleMinutes() > 0 || leaveMinutes() >= 0 || noBio || !"none".equals(cx) || hours > 0) {
+            int newIdle = idle != null ? idle : idleMinutes();
+            int newLeave = leave != null ? leave : leaveMinutes();
+            if (newIdle > 0 || newLeave >= 0 || noBio || !"none".equals(cx) || hours > 0) {
                 return PlusCommands.error(context.getString(R.string.lockplus_err_separate_needed));
             }
         }
@@ -712,26 +775,45 @@ public final class FeatLock extends FeatureGroup {
         if (pinHours != null && pinHours > 0 && Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return PlusCommands.error(context.getString(R.string.lockplus_err_android, "8"));
         }
+        if (Boolean.TRUE.equals(leaveCold) && Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return PlusCommands.error(context.getString(R.string.lockplus_err_android, "8"));
+        }
         // These would reach the phone's own lock screen while the profile shares the phone's lock
+        // (the idle timeout would limit the phone's screen timeout, lockNow() lock the phone)
         boolean tightening = Boolean.FALSE.equals(biometrics)
                 || (complexity != null && !"none".equals(complexity))
-                || (pinHours != null && pinHours > 0);
+                || (pinHours != null && pinHours > 0)
+                || (idle != null && idle > 0)
+                || (leave != null && leave >= 0);
         if (tightening && !ready(context)) return PlusCommands.error(context.getString(R.string.lockplus_err_own_lock));
 
         if (separate != null) Plus.store().setBoolean(PREF_SEPARATE, separate);
         if (biometrics != null) Plus.store().setBoolean(PREF_NO_BIO, !biometrics);
         if (complexity != null) Plus.store().setString(PREF_COMPLEXITY, complexity);
         if (pinHours != null) Plus.store().setInt(PREF_PIN_HOURS, pinHours);
+        if (idle != null) Plus.store().setInt(PREF_IDLE, idle);
+        if (leave != null) {
+            Plus.store().setInt(PREF_LEAVE, leave);
+            if (leave < 0) Plus.cancelAlarm(context, leaveAlarm(context));
+            sWorkWasOnScreen = false;
+        }
+        if (leaveCold != null) Plus.store().setBoolean(PREF_LEAVE_COLD, leaveCold);
         // With any of these on, the profile must keep its own lock
         if (tightening && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Plus.store().setBoolean(PREF_SEPARATE, true);
         applyPolicies(context);
         scheduleKeep(context);
+        // The watcher runs while "lock when I leave" is on
+        if (leave != null) Watch.sync(context);
 
         Bundle r = PlusCommands.ok();
         r.putBoolean("separate", Plus.store().getBoolean(PREF_SEPARATE, false));
         r.putBoolean("biometrics", !Plus.store().getBoolean(PREF_NO_BIO, false));
         r.putString("complexity", complexity());
         r.putInt("pinHours", pinHours());
+        r.putInt("idleMinutes", idleMinutes());
+        r.putInt("leaveMinutes", leaveMinutes());
+        r.putBoolean("leaveCold", Plus.store().getBoolean(PREF_LEAVE_COLD, false));
+        r.putBoolean("usageAccess", Utility.checkUsageStatsPermission(context));
         int sufficient = passwordSufficient(context);
         r.putBoolean("passwordSufficientKnown", sufficient >= 0);
         r.putBoolean("passwordSufficient", sufficient != 0);
@@ -932,10 +1014,9 @@ public final class FeatLock extends FeatureGroup {
         try {
             boolean done = Plus.dpm(context).resetPasswordWithToken(Plus.admin(context), pin,
                     token(salt, normalize(code)), 0);
-            if (!done) return PlusCommands.error(context.getString(R.string.lockplus_rec_err_rejected));
-        } catch (IllegalArgumentException e) {
-            // Too short or too simple for the strength the profile requires
-            return PlusCommands.error(context.getString(R.string.lockplus_rec_err_weak));
+            // Android answers "false" (it does not throw) when the PIN is too short or too simple
+            // for the strength the profile requires; the code and token were checked above
+            if (!done) return PlusCommands.error(rejectedPin(context));
         } catch (RuntimeException e) {
             DebugLog.e("Lock: could not reset the work PIN", e);
             return PlusCommands.error(context.getString(R.string.lockplus_rec_err_rejected) + " (" + e.getMessage() + ")");
@@ -945,6 +1026,37 @@ public final class FeatLock extends FeatureGroup {
         DebugLog.d("Lock: the work PIN was reset with the recovery code");
         Api.workEvent("work_pin_recovered", null);
         return PlusCommands.ok();
+    }
+
+    // Why Android may have refused a new PIN: the strength the work profile requires, if any
+    private static String rejectedPin(Context context) {
+        DevicePolicyManager dpm = Plus.dpm(context);
+        String complexity = "none";
+        boolean required = false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            try {
+                int c = dpm.getRequiredPasswordComplexity();
+                if (c == DevicePolicyManager.PASSWORD_COMPLEXITY_HIGH) complexity = "high";
+                else if (c == DevicePolicyManager.PASSWORD_COMPLEXITY_MEDIUM) complexity = "medium";
+                else if (c == DevicePolicyManager.PASSWORD_COMPLEXITY_LOW) complexity = "low";
+                required = c != DevicePolicyManager.PASSWORD_COMPLEXITY_NONE;
+            } catch (RuntimeException e) {
+                // Unknown
+            }
+        }
+        try {
+            // The older kind of requirement (quality, minimum length), from any part of Shelter
+            ComponentName admin = Plus.admin(context);
+            required |= dpm.getPasswordQuality(admin) > DevicePolicyManager.PASSWORD_QUALITY_UNSPECIFIED
+                    || dpm.getPasswordMinimumLength(admin) > 0;
+        } catch (RuntimeException e) {
+            // Unknown
+        }
+        if (!required) return context.getString(R.string.lockplus_rec_err_rejected);
+        String text = context.getString(R.string.lockplus_rec_err_weak);
+        if ("high".equals(complexity)) text += " " + context.getString(R.string.lockplus_rec_err_weak_high);
+        else if ("medium".equals(complexity)) text += " " + context.getString(R.string.lockplus_rec_err_weak_medium);
+        return text;
     }
 
     private static String hex(byte[] bytes) {
@@ -1069,16 +1181,36 @@ public final class FeatLock extends FeatureGroup {
         return custom == null || custom.isEmpty() ? context.getString(R.string.lockplus_support_long_default) : custom;
     }
 
+    // plus.lockSupport: only switches the texts on and off. Android shows them as coming from the
+    // system or "your admin", so choosing their words is plus.lockSupportText's job (delete/expose
+    // access): any app could otherwise put a phishing message there.
     private static Bundle setSupport(Context context, Bundle args) {
         Boolean on = bool(args, "on");
         if (on == null) return PlusCommands.error(args.containsKey("on") ? "on must be true or false" : "Missing argument: on");
-        String text = string(args, "text"), longText = string(args, "longText");
-        if (text != null && text.trim().length() > 200) return PlusCommands.error("text can have at most 200 characters");
-        if (text != null) Plus.store().setString(PREF_SUPPORT_TEXT, text.trim());
-        if (longText != null) Plus.store().setString(PREF_SUPPORT_LONG, longText.trim());
+        if (args.containsKey("text") || args.containsKey("longText")) {
+            return PlusCommands.error("text and longText are set with plus.lockSupportText");
+        }
         Plus.store().setBoolean(PREF_SUPPORT, on);
         applyPolicies(context);
         Bundle r = PlusCommands.ok();
+        r.putString("text", shortText(context).toString());
+        return r;
+    }
+
+    // plus.lockSupportText: the user's own words (empty = Shelter's), and optionally on / off
+    private static Bundle setSupportText(Context context, Bundle args) {
+        String text = string(args, "text"), longText = string(args, "longText");
+        if (text == null && longText == null) return PlusCommands.error("Missing argument: text or longText");
+        Boolean on = bool(args, "on");
+        if (args.containsKey("on") && on == null) return PlusCommands.error("on must be true or false");
+        if (text != null && text.trim().length() > 200) return PlusCommands.error("text can have at most 200 characters");
+        if (longText != null && longText.trim().length() > 2000) return PlusCommands.error("longText can have at most 2000 characters");
+        if (text != null) Plus.store().setString(PREF_SUPPORT_TEXT, text.trim());
+        if (longText != null) Plus.store().setString(PREF_SUPPORT_LONG, longText.trim());
+        if (on != null) Plus.store().setBoolean(PREF_SUPPORT, on);
+        applyPolicies(context);
+        Bundle r = PlusCommands.ok();
+        r.putBoolean("on", Plus.store().getBoolean(PREF_SUPPORT, false));
         r.putString("text", shortText(context).toString());
         return r;
     }
@@ -1237,24 +1369,76 @@ public final class FeatLock extends FeatureGroup {
         Api.emit(app, "work_pause_failed", b);
     }
 
-    // From an alarm or the notification: the process may have just started, and Shizuku hands
-    // over its connection a moment later
+    // From an alarm or the notification. The work goes on after the broadcast has been handled
+    // (Shizuku, then its shell process, answer later), and Android may freeze or stop a process
+    // that has nothing else to do in the meantime. So a check comes a minute later: if nothing
+    // has answered by then, it tries once more, and then tells the user.
+    private static final long PAUSE_CHECK_DELAY = 60_000L;
+
+    private static void startBackgroundPause(Context context, boolean quiet) {
+        Context app = context.getApplicationContext();
+        Plus.store().setString(PREF_PAUSE_PENDING, quiet ? "pause" : "resume");
+        Plus.store().setInt(PREF_PAUSE_TRIES, 1);
+        Plus.setAlarm(app, System.currentTimeMillis() + PAUSE_CHECK_DELAY, pauseCheckAlarm(app));
+        backgroundPause(app, quiet);
+    }
+
+    private static PendingIntent pauseCheckAlarm(Context context) {
+        return Plus.alarmIntent(context, ACTION_PAUSE_CHECK, null, CODE_PAUSE_CHECK);
+    }
+
+    // An answer came (either way): nothing left to check
+    private static void pauseAnswered(Context app) {
+        Plus.store().setString(PREF_PAUSE_PENDING, "");
+        Plus.cancelAlarm(app, pauseCheckAlarm(app));
+    }
+
+    private static void checkBackgroundPause(Context context) {
+        Context app = context.getApplicationContext();
+        String pending = Plus.store().getString(PREF_PAUSE_PENDING, "");
+        if (pending == null || pending.isEmpty()) return;
+        boolean quiet = "pause".equals(pending);
+        if (isPaused(app) == quiet) {
+            // Done, only the answer was lost: show what the answer would have shown
+            pauseAnswered(app);
+            afterPause(app, quiet, true, (ok, message) -> { });
+            return;
+        }
+        int tries = Plus.store().getInt(PREF_PAUSE_TRIES, 1);
+        if (tries < 2) {
+            DebugLog.d("Lock: no answer to " + pending + " the work profile, trying again");
+            Plus.store().setInt(PREF_PAUSE_TRIES, tries + 1);
+            Plus.setAlarm(app, System.currentTimeMillis() + PAUSE_CHECK_DELAY, pauseCheckAlarm(app));
+            backgroundPause(app, quiet);
+            return;
+        }
+        pauseAnswered(app);
+        notifyFailed(app, quiet, app.getString(R.string.lockplus_pause_err_no_answer));
+    }
+
+    // The process may have just started, and Shizuku hands over its connection a moment later
     private static void backgroundPause(Context context, boolean quiet) {
         Context app = context.getApplicationContext();
         UserHandle work = workProfile(app);
-        if (work == null) return;
+        if (work == null) {
+            pauseAnswered(app);
+            return;
+        }
         Boolean direct = tryDirect(app, work, quiet);
         if (direct != null) {
+            pauseAnswered(app);
             afterPause(app, quiet, direct, (ok, message) -> { });
             return;
         }
         whenShizukuReady(() -> {
             String err = shizukuProblem(app);
             if (err != null) {
+                pauseAnswered(app);
                 notifyFailed(app, quiet, err);
                 return;
             }
             viaShizuku(app, work, quiet, (ok, message) -> {
+                pauseAnswered(app);
                 if (!ok) notifyFailed(app, quiet, message);
             });
         });

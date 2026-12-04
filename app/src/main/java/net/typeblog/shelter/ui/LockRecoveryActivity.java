@@ -2,7 +2,10 @@ package net.typeblog.shelter.ui;
 
 import android.app.KeyguardManager;
 import android.app.admin.DevicePolicyManager;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
@@ -30,14 +33,26 @@ import java.util.List;
 //   "recover"  set a new work PIN with the recovery code
 //   "confirm"  type the work PIN once, which switches a new recovery code on
 //   "enroll"   add a fingerprint for the work profile
-// The activity may show while the work profile is locked (showWhenLocked): that is the whole
-// point of the recovery screen, and it can do nothing without the recovery code. It never shows
-// over the phone's own lock screen, and inside the work profile it only answers Shelter's own
-// signed requests. In the personal profile it is the target of the "Forgot work PIN" home-screen
-// shortcut and only passes the request on.
+// The activity may open while the work profile is locked: that is the whole point of the
+// recovery screen, and it can do nothing without the recovery code. Android lets it past the work
+// lock only because the manifest marks it showWhenLocked; once it is open, that is switched off
+// again, so it never shows over the phone's own lock screen (it does not open there either, and
+// the recovery screen closes when the screen goes off). Inside the work profile it only answers
+// Shelter's own signed requests. In the personal profile it is the target of the "Forgot work
+// PIN" home-screen shortcut and only passes the request on.
 public class LockRecoveryActivity extends AppCompatActivity {
     private static final int REQUEST_CONFIRM = 1;
     private boolean mBusy = false;
+    private AlertDialog mDialog = null;
+
+    // The recovery code is typed in clear: the screen goes off, the screen closes
+    private final BroadcastReceiver mScreenOff = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            close();
+        }
+    };
+    private boolean mScreenOffRegistered = false;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -45,12 +60,14 @@ public class LockRecoveryActivity extends AppCompatActivity {
         // Neither the code nor the new PIN may end up in a screenshot or the recents preview
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
 
-        KeyguardManager km = getSystemService(KeyguardManager.class);
-        if (km != null && km.isKeyguardLocked()) {
+        if (keyguardLocked()) {
             // Over the phone's lock screen: never
             finish();
             return;
         }
+        // The manifest's showWhenLocked has done its job (getting past the work lock when this
+        // was started); from now on the phone's lock screen covers this like any other app
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) setShowWhenLocked(false);
         String mode = getIntent().getStringExtra("mode");
         if (mode == null) mode = "recover";
 
@@ -90,6 +107,52 @@ public class LockRecoveryActivity extends AppCompatActivity {
             default:
                 recover();
                 break;
+        }
+    }
+
+    private boolean keyguardLocked() {
+        KeyguardManager km = getSystemService(KeyguardManager.class);
+        return km != null && km.isKeyguardLocked();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Belt and braces: never on top of the phone's lock screen
+        if (keyguardLocked()) close();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Stopped because the phone is locking (rather than because the user looked at another
+        // app): close, so the code typed so far is gone
+        if (mDialog != null) {
+            android.os.PowerManager power = getSystemService(android.os.PowerManager.class);
+            if (keyguardLocked() || (power != null && !power.isInteractive())) close();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (mScreenOffRegistered) {
+            try {
+                unregisterReceiver(mScreenOff);
+            } catch (RuntimeException e) {
+                // Already gone
+            }
+            mScreenOffRegistered = false;
+        }
+        if (mDialog != null && mDialog.isShowing()) mDialog.dismiss();
+        super.onDestroy();
+    }
+
+    // Closes the recovery screen (its dialog finishes the activity)
+    private void close() {
+        if (mDialog != null && mDialog.isShowing()) {
+            mDialog.dismiss();
+        } else if (!isFinishing()) {
+            finish();
         }
     }
 
@@ -201,6 +264,13 @@ public class LockRecoveryActivity extends AppCompatActivity {
                 .create();
         if (dialog.getWindow() != null) dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         dialog.setOnDismissListener(d -> finish());
+        mDialog = dialog;
+        try {
+            registerReceiver(mScreenOff, new IntentFilter(Intent.ACTION_SCREEN_OFF));
+            mScreenOffRegistered = true;
+        } catch (RuntimeException e) {
+            DebugLog.e("LockRecoveryActivity: could not watch the screen", e);
+        }
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (mBusy) return;
             String newPin = pin.getText().toString();

@@ -6,6 +6,8 @@ Commands of the feature group **FeatLock** (`plus/FeatLock.java`), shown in Shel
 
 **Arguments sent as text.** Shelter turns `true`/`false` and plain numbers into booleans and numbers. A switch may also be sent as `1`/`0`, `yes`/`no` or `on`/`off`.
 
+**Stronger with normal access, weaker only with delete/expose.** `plus.lockIdle`, `plus.lockOnLeave` and `plus.lockHarden` can only make the work lock stronger; a value that would make it weaker (switching auto-lock off, a longer time, no cold lock, fingerprint allowed again…) is refused with *This would make the work lock weaker…*. `plus.lockStrong` takes the same settings and may change them either way, so it needs "Allow commands that can delete or expose data". Shelter's own Locking page can always change them.
+
 ## At a glance
 
 | Command | What it does | Access |
@@ -13,20 +15,21 @@ Commands of the feature group **FeatLock** (`plus/FeatLock.java`), shown in Shel
 | [`plus.lockStatus`](#pluslockstatus) | Everything the Locking page shows | normal |
 | [`plus.lockPrepare`](#pluslockprepare) | Makes Shelter's lock screens reachable from the personal side | normal |
 | [`plus.lockNow`](#pluslocknow) | Lock the work profile now, optionally cold | normal |
-| [`plus.lockIdle`](#pluslockidle) | Lock after N minutes without use | normal |
-| [`plus.lockOnLeave`](#pluslockonleave) | Lock when the user leaves the work apps | normal |
+| [`plus.lockIdle`](#pluslockidle) | Lock after N minutes without use (on or sooner only) | normal |
+| [`plus.lockOnLeave`](#pluslockonleave) | Lock when the user leaves the work apps (on, sooner or cold only) | normal |
 | [`plus.lockHarden`](#pluslockharden) | Make the work lock stronger (never weaker) | normal |
-| [`plus.lockStrong`](#pluslockstrong) | Change the stronger-lock settings either way | delete/expose |
+| [`plus.lockStrong`](#pluslockstrong) | Change any work-lock setting either way | delete/expose |
 | [`plus.lockRecoverySetup`](#pluslockrecoverysetup) | Make a new recovery code | delete/expose |
 | [`plus.lockRecoveryCheck`](#pluslockrecoverycheck) | Is this the right recovery code? | normal |
 | [`plus.lockRecover`](#pluslockrecover) | Set a new work PIN with the recovery code | delete/expose |
-| [`plus.lockRecoveryRemove`](#pluslockrecoveryremove) | Remove the recovery code | normal |
+| [`plus.lockRecoveryRemove`](#pluslockrecoveryremove) | Remove the recovery code | delete/expose |
 | [`plus.lockBiometricCheck`](#pluslockbiometriccheck) | Why work apps do (not) offer fingerprint unlock | normal |
-| [`plus.lockSupport`](#pluslocksupport) | Texts of Android's "blocked by your admin" messages | normal |
+| [`plus.lockSupport`](#pluslocksupport) | Switch Shelter's texts for "blocked by your admin" on or off | normal |
+| [`plus.lockSupportText`](#pluslocksupporttext) | Your own words for those texts | delete/expose |
 | [`main.lockPause`](#mainlockpause) | Pause the whole work profile (Shizuku) | normal |
 | [`main.lockResume`](#mainlockresume) | Turn the work profile back on | normal, app lock |
 | [`main.lockPauseStatus`](#mainlockpausestatus) | Is it paused; is Shizuku ready; the daily times | normal |
-| [`main.lockPauseSchedule`](#mainlockpauseschedule) | Pause / turn on every day at a time | normal |
+| [`main.lockPauseSchedule`](#mainlockpauseschedule) | Pause / turn on every day at a time | normal, app lock |
 | [`main.lockOpen`](#mainlockopen) | Open a lock or settings screen | normal |
 
 ---
@@ -56,8 +59,8 @@ The state of the work lock and of every switch on the Locking page.
 | `biometrics` | boolean | `false` = fingerprint and face are off for the work profile |
 | `complexity` | text | `none`, `low`, `medium` or `high` |
 | `pinHours` | whole number | 0 = Android's default (72 hours) |
-| `passwordSufficientKnown`, `passwordSufficient` | boolean | Whether the current work PIN meets `complexity` (Android 10 and later) |
-| `passwordComplexity` | whole number | Android's rating of the current work PIN (Android 10 and later) |
+| `passwordSufficientKnown`, `passwordSufficient` | boolean | Whether the current work PIN meets `complexity` (Android 12 and later; before that `passwordSufficientKnown` is `false`) |
+| `passwordComplexity` | whole number | Android's rating of the current work PIN (Android 12 and later; missing before that) |
 | `maximumTimeToLock` | long number | The idle timeout in effect, in milliseconds |
 | `support`, `supportText`, `supportCustom` | boolean, text, boolean | `plus.lockSupport` state and the short text in use |
 | `recoverySet`, `recoveryActive` | boolean | A recovery code exists; Android has switched it on |
@@ -81,7 +84,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.lockNow`
 
-Lock the work profile now. The phone stays unlocked; work apps ask for the work PIN again.
+Lock the work profile now. The phone stays unlocked; work apps ask for the work PIN again. Shelter first puts back every switch of this page that its own start-up may have reset (for example "no fingerprint or face"), so the lock is as strong as set.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -96,14 +99,14 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.lockIdle`
 
-Lock the work profile after N minutes without touching a work app (Android's own profile timeout; nothing of Shelter needs to run).
+Lock the work profile after N minutes without touching a work app (Android's own profile timeout; nothing of Shelter needs to run). This command only switches it on or makes it sooner; to switch it off or make it later, use [`plus.lockStrong`](#pluslockstrong) with `idleMinutes`.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `minutes` | whole number | yes | 1-1440, or 0 to switch it off |
+| `minutes` | whole number | yes | 1-1440. 0 (off) or more minutes than now is refused while it is on. |
 
-**Returns:** `minutes`.
-**Access:** normal. Needs the work profile's own lock (to switch it on).
+**Returns:** `minutes`, and everything `plus.lockHarden` returns.
+**Access:** normal. Needs the work profile's own lock.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockIdle --ei minutes 5
@@ -111,15 +114,15 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.lockOnLeave`
 
-Lock the work profile when the user leaves the work apps: another app comes to the front or the screen goes off. Uses Shelter's work-app watcher (it shows a notification while it runs) and needs usage access for Shelter inside the work profile. Shelter's own screens do not count as work apps.
+Lock the work profile when the user leaves the work apps: another app comes to the front or the screen goes off. Uses Shelter's work-app watcher (it shows a notification while it runs) and needs usage access for Shelter inside the work profile. Shelter's own screens do not count as work apps. This command only switches it on, makes it sooner or makes it cold; to switch it off, make it later or stop the cold lock, use [`plus.lockStrong`](#pluslockstrong) with `leaveMinutes` and `leaveCold`.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `minutes` | whole number | yes | -1 = off, 0 = right away (within a few seconds), or minutes after leaving (up to 1440). Coming back to a work app before then cancels it. |
-| `cold` | boolean | no | `true`: lock cold (see `plus.lockNow`). Unchanged if left out. |
+| `minutes` | whole number | yes | 0 = right away (within a few seconds), or minutes after leaving (up to 1440). Coming back to a work app before then cancels it. -1 (off) or more minutes than now is refused while it is on. |
+| `cold` | boolean | no | `true`: lock cold (see `plus.lockNow`). Unchanged if left out; `false` is refused while it is on. |
 
-**Returns:** `minutes`, `cold`, `usageAccess` (boolean: if `false`, nothing will happen until Shelter has usage access in the work profile).
-**Access:** normal. Needs the work profile's own lock (to switch it on).
+**Returns:** `minutes`, `cold`, `usageAccess` (boolean: if `false`, nothing will happen until Shelter has usage access in the work profile), and everything `plus.lockHarden` returns.
+**Access:** normal. Needs the work profile's own lock.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockOnLeave --ei minutes 1
@@ -135,9 +138,12 @@ Make the work lock stronger. Each argument is optional, but give at least one; a
 | `biometrics` | boolean | no | `false`: fingerprint and face cannot unlock the work profile, and work apps cannot use them either |
 | `complexity` | text | no | Required strength of the work PIN: `none`, `low`, `medium`, `high` (Android 12 and later). Android asks for a stronger PIN only when it is next changed. |
 | `pinHours` | whole number | no | Ask for the work PIN at least every N hours (1-72) even when fingerprint or face is used; 0 = Android's default of 72 hours (Android 8 and later) |
+| `idleMinutes` | whole number | no | Lock after N minutes without use, 1-1440; 0 = off (as `plus.lockIdle`) |
+| `leaveMinutes` | whole number | no | Lock on leaving the work apps: 0 = right away, N minutes after, -1 = off (as `plus.lockOnLeave`) |
+| `leaveCold` | boolean | no | Leaving cold-locks (Android 8 and later) |
 
-**Returns:** `separate`, `biometrics`, `complexity`, `pinHours` (the settings now), `passwordSufficientKnown`, `passwordSufficient`.
-**Access:** normal. `biometrics=false`, a `complexity` other than `none` and `pinHours` above 0 need the work profile's own lock, and also switch on `separate`.
+**Returns:** `separate`, `biometrics`, `complexity`, `pinHours`, `idleMinutes`, `leaveMinutes`, `leaveCold` (the settings now), `usageAccess`, `passwordSufficientKnown`, `passwordSufficient`.
+**Access:** normal. `biometrics=false`, a `complexity` other than `none`, `pinHours` above 0, `idleMinutes` above 0 and `leaveMinutes` of 0 or more need the work profile's own lock, and also switch on `separate`.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockHarden --ez biometrics false --ei pinHours 4
@@ -145,12 +151,12 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.lockStrong`
 
-Same arguments and answer as `plus.lockHarden`, but the settings may also be made weaker (fingerprint allowed again, a lower strength, a longer interval, `separate=false`). `separate=false` is refused while auto-lock, leaving-lock or any stronger-lock setting is on, because they would then reach the phone's own lock screen.
+Same arguments and answer as `plus.lockHarden`, but the settings may also be made weaker: fingerprint allowed again, a lower strength, a longer interval, `separate=false`, auto-lock off or later (`idleMinutes`), lock on leaving off or later (`leaveMinutes`), no cold lock (`leaveCold=false`). `separate=false` is refused while auto-lock, leaving-lock or any stronger-lock setting stays on, because they would then reach the phone's own lock screen. Shelter's own Locking page uses this command.
 
 **Access:** delete/expose (it can switch protections off).
 
 ```sh
-adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockStrong --ez biometrics true
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockStrong --ez biometrics true --ei idleMinutes 0 --ei leaveMinutes -1
 ```
 
 #### `plus.lockRecoverySetup`
@@ -187,21 +193,21 @@ Set a new work PIN (or password) with the recovery code. This is what Shelter's 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `code` | text | yes | The recovery code |
-| `pin` | text | yes | The new PIN (digits only) or password, at least 4 characters, and as strong as `complexity` requires. A PIN starting with `0` cannot be sent through an automation app: Shelter turns digit-only text into a number. |
+| `pin` | text | yes | The new password, at least 4 characters, and as strong as `complexity` requires. It must arrive as text: Shelter's API turns text of digits only into a number (which would drop leading zeros, so `01234` would become `1234`), and such a `pin` is refused rather than setting a PIN nobody chose. A PIN of digits only can therefore not be set through an automation app; use the recovery screen for that. |
 
-**Returns:** nothing extra. Errors: wrong code, waiting, code never switched on, PIN rejected as too simple.
+**Returns:** nothing extra. Errors: wrong code, waiting, code never switched on, `pin` not text, PIN rejected (when the work profile requires a strength, the error says so and, for `medium` and `high`, what the PIN needs).
 **Access:** delete/expose. Sends `work_pin_recovered`.
 
 ```sh
-adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockRecover --es code ABCD-EFGH-JKMN-PQRS-TVWX --es pin 482916
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockRecover --es code ABCD-EFGH-JKMN-PQRS-TVWX --es pin Tulip4829
 ```
 
 #### `plus.lockRecoveryRemove`
 
-Remove the recovery code (Android forgets the token).
+Remove the recovery code (Android forgets the token). If the work PIN is then forgotten, the only way out is to delete the work profile and everything in it.
 
 **Arguments:** none. **Returns:** nothing extra.
-**Access:** normal.
+**Access:** delete/expose (it throws away the only way back in).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockRecoveryRemove
@@ -230,19 +236,34 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.lockSupport`
 
-When one of Shelter's switches blocks something, Android shows "blocked by your IT admin". With this on, the message explains that the user manages the work profile in Shelter (Android 7 and later). The long text appears in Settings, under the device admin apps.
+When one of Shelter's switches blocks something, Android shows "blocked by your IT admin". With this on, the message explains that the user manages the work profile in Shelter (Android 7 and later). The long text appears in Settings, under the device admin apps. This command only switches the texts on or off; the words are chosen with [`plus.lockSupportText`](#pluslocksupporttext).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `on` | boolean | yes | Show Shelter's texts (`false`: Android's own) |
-| `text` | text | no | Your own short text, at most 200 characters; empty = Shelter's |
-| `longText` | text | no | Your own long text; empty = Shelter's |
+| `on` | boolean | yes | Show Shelter's texts, or the user's own if set (`false`: Android's own) |
 
-**Returns:** `text` (the short text in use).
+**Returns:** `text` (the short text in use). `text` or `longText` as arguments are refused.
 **Access:** normal.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockSupport --ez on true
+```
+
+#### `plus.lockSupportText`
+
+Your own words for the "blocked by your admin" texts. Android shows them as coming from the system or "your admin", which is why choosing them needs delete/expose access: otherwise any app could put a misleading message there.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `text` | text | one of the two | The short text, at most 200 characters; empty = Shelter's |
+| `longText` | text | one of the two | The long text, at most 2000 characters; empty = Shelter's |
+| `on` | boolean | no | Also switch the texts on or off. Unchanged if left out. |
+
+**Returns:** `on` (boolean), `text` (the short text in use).
+**Access:** delete/expose.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockSupportText --es text "Turned off on purpose, see Shelter" --ez on true
 ```
 
 ---
@@ -287,7 +308,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.lockPauseSchedule`
 
-Pause and/or turn the work profile back on every day at a time. Needs Shizuku running at that time; if it is not, Shelter shows a notification instead.
+Pause and/or turn the work profile back on every day at a time. Needs Shizuku running at that time; if it is not, Shelter shows a notification instead. If Shizuku has not answered a minute later (Android may stop Shelter in the background), Shelter tries once more, then shows a notification.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -295,7 +316,7 @@ Pause and/or turn the work profile back on every day at a time. Needs Shizuku ru
 | `resumeAt` | whole number | one of the two | Minute of the day, or -1 for off. With a separate work lock Android asks for the work PIN at that time. |
 
 **Returns:** `pauseAt`, `resumeAt` (now in effect).
-**Access:** normal.
+**Access:** normal, app lock (a resume time turns the work profile back on later, so this is behind the same check as `main.lockResume`, even when only `pauseAt` is given).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.lockPauseSchedule --ei pauseAt 1320 --ei resumeAt 420
