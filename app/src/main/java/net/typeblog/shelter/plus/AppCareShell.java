@@ -63,9 +63,12 @@ public final class AppCareShell {
     // ...and Meta's hidden preinstall services just go off
     static final String[] META = {"com.facebook.appmanager", "com.facebook.services", "com.facebook.system"};
 
-    // Never switched off on the personal side: calls, messages, the keyboard and the like
+    // Never switched off on the personal side: calls, messages, the keyboard and the like. Also
+    // emergency alerts and the SIM toolkit: they only work on the personal side, so a copy in the
+    // profile would never get an alert or the SIM's menus.
     private static final String[] NEVER_MOVE_WORDS = {"dialer", "incall", "telecom", "phone", "contacts", "mms",
-            "messag", "keyboard", "input", "camera", "clock", "shizuku"};
+            "messag", "keyboard", "input", "camera", "clock", "shizuku", "cellbroadcast", "emergency", "cmas",
+            ".stk"};
 
     // Android's three battery settings of an app. "default": "Optimized", Android's normal
     // setting; "restricted": "Restricted", it only runs while in use; "unrestricted":
