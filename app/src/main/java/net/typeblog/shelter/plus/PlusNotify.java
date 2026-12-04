@@ -22,6 +22,7 @@ import net.typeblog.shelter.R;
 //     114514 (0x01bf52)   ShelterDeviceAdminReceiver
 //     tag "relay" + hash  WatchRelay (P): a tag of its own, cannot clash with plain ids
 //   Shelter Plus core: 0x5e1700 - 0x5e17ff, below (ID_UNDO ... ID_ACHIEVEMENT)
+//     0x5e1720            API answer not sent (Api.ID_NOT_SENT, P)
 //     0x5e1800 + hash     ID_LIMIT, per app            0x5e1900 + hash   ID_DISPOSABLE, per app
 //   Feature groups: use fixed ids from your own range for new notifications
 //     FeatLock      0x5e2100 - 0x5e21ff   (0x5e2100 paused P, 0x5e2101 pause failed P)

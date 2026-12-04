@@ -214,8 +214,11 @@ public class WorkNotificationService extends NotificationListenerService {
         WorkNotificationService self = sSelf;
         if (self == null) return counts;
         try {
+            String own = self.getPackageName();
             for (StatusBarNotification sbn : self.getActiveNotifications()) {
                 if ((sbn.getNotification().flags & Notification.FLAG_GROUP_SUMMARY) != 0) continue;
+                // Shelter's own (the watcher, disguised copies...) are not a work app's
+                if (own.equals(sbn.getPackageName())) continue;
                 counts.putInt(sbn.getPackageName(), counts.getInt(sbn.getPackageName()) + 1);
             }
         } catch (RuntimeException e) {
