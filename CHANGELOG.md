@@ -1,3 +1,45 @@
+Next release: the Plus tab
+===
+
+Tested on an Android 16 emulator (debug and release build). Not tested on a real phone yet. Shelter Plus now has an internet permission, used only by the update check and the ad filter, both off until you use them (see "Internet access" in the README).
+
+A third tab, **Plus**, groups everything new by what you want to do. Search (the magnifier on the Plus tab, or in Settings) finds every setting.
+
+Every day
+- Modes: sets of work apps that switch together (work, weekend, kids...). By hand, from a Quick Settings tile or the widget, on a schedule, by a rule, by a `shelterplus://` link or an NFC tag. With Shizuku a mode can also switch personal apps. A kids mode locks Shelter, and only the owner can leave it.
+- Focus and screen time: focus sessions, daily limits per app (apps pause when the limit is reached and come back the next day), bedtime, a calendar mode, a weekly report, a 10-second countdown before unfreezing chosen apps.
+- Two accounts: a second copy of an app with a nickname, codes received by the second copy relayed to the personal side, a guide per app.
+- Notifications: work notifications mirrored for your watch, muting work apps, a history, unread counts on the widget.
+
+Protect
+- Quarantine and privacy: profile-wide and per-app switches for camera, microphone, location, contacts and more; "strict start" for newly installed apps (handled as they are installed); internet only while the app is open; incognito apps whose data is wiped two minutes after you leave them; disposable apps that uninstall themselves; a tracker scan of the app's code; location removed from photos sent between the profiles.
+- Network: a filter for ads and trackers in work apps (StevenBlack hosts list, about 80,000 domains, built in), a log of what work apps looked up with "always allow / always block", internet only at certain hours per app, and a VPN check. While apps are cut off from the internet they get a full block and the filter pauses (an option keeps filtering with a weaker, lookup-only block).
+
+Apps, files and automation
+- Rebuild the work profile from a list (Shelter's export or the Shelter Plus Switcher's list), offer new personal apps for the work profile, default apps for the work profile, updates of work apps found in Downloads, app details with install dates and trackers.
+- File helpers: downloads of the work profile, a .nomedia switch, sharing straight to a chosen app in the other profile.
+- Rules: when charging, on Wi-Fi, a Bluetooth device, headphones, a time or the screen turns on, switch a mode, freeze or unfreeze, start a focus session. Undo for automatic changes.
+- A condition for MacroDroid and Tasker ("mode is Work", "a focus session is running").
+
+You
+- Light and dark themes (dark uses soft greys), wallpaper colours on Android 12+, grid or compact lists, swipe to freeze or open, greyed frozen apps, a simple view.
+- The hatching egg when an app is unfrozen, seasonal greetings, sounds and haptics, a calculator disguise with a code, a decoy screen.
+- Statistics and achievements.
+
+Help and settings
+- Health check, help pages with recipes, a crash report you can choose to share.
+- Updates: checks GitHub when you ask (or once a day if you switch it on) and installs the new version after Android's confirmation. Only an APK with the same package, the same signing key and a higher version is accepted.
+- Settings export and import now include the Shelter Plus settings of both profiles.
+- New artwork: app icon, disguise icon, Quick Settings and notification icons, hub cards, Pip the chick, medals and page pictures.
+- Plus features translated into 12 languages.
+
+Moving from the original Shelter
+- New helper app, Shelter Plus Switcher: saves the list of your work apps, guides you through backing up and removing the original Shelter, and links to the release. Shelter Plus then rebuilds the work profile from the list.
+
+Fixed along the way
+- Large system font sizes no longer cut off the names in the app lists.
+- Schedules keep their time of day across summer-time changes and are set again after a clock or time-zone change.
+
 1.9.1-honor7: Shelter Plus
 ===
 

@@ -131,6 +131,7 @@ final class SettingsIndex {
             new Entry("HelpPage", R.string.help_contributors, R.string.help_contributors_desc, R.string.hub_help, R.string.help_community),
             new Entry("LookPage", R.string.look_theme, 0, R.string.hub_look, 0),
             new Entry("LookPage", R.string.look_lists, 0, R.string.hub_look, 0),
+            new Entry("LookPage", R.string.look_simple, R.string.look_simple_desc, R.string.hub_look, R.string.look_lists),
             new Entry("LookPage", R.string.look_grid, R.string.look_grid_desc, R.string.hub_look, R.string.look_lists),
             new Entry("LookPage", R.string.look_compact, R.string.look_compact_desc, R.string.hub_look, R.string.look_lists),
             new Entry("LookPage", R.string.look_swipe, R.string.look_swipe_desc, R.string.hub_look, R.string.look_lists),

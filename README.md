@@ -24,8 +24,31 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
 - **Files**: "Send to work / personal profile" in share menus, sync of work screenshots, screen recordings and chosen folders to the personal profile and of chosen personal folders into the work profile, copying a personal folder (for example an app's backup folder) into the work profile, letting personal apps pick work files, copying all work files out before deleting the profile, a File Shuttle that sets itself up.
 - **With Shizuku**: cloning sideloaded apps, installing APK files and split APK bundles straight into the work profile, granting Shelter the special accesses it needs inside the profile, switching the work keyboard.
 - **Shelter itself**: an optional lock, a disguised icon, protection against uninstalling, export and import of its settings, home screen shortcuts that are checked and put back when the launcher loses them.
+- **The Plus tab** (next release, see the top of [CHANGELOG.md](CHANGELOG.md)):
+  - **Modes**: sets of work apps (and, with Shizuku, personal apps) that switch together, by hand, from a tile or widget, on a schedule, by a rule, by link or NFC tag. A kids mode only the owner can leave.
+  - **Focus and screen time**: focus sessions, daily limits per app, bedtime, a calendar mode, a weekly report, a countdown before unfreezing tempting apps.
+  - **Quarantine and privacy**: for apps you have to install but don't trust. Profile-wide and per-app permission switches, "strict start" for new apps, internet only while the app is open, incognito apps that are wiped after use, disposable apps that remove themselves, a tracker scan, removing photo location when sending.
+  - **Two accounts**: a second WhatsApp, Telegram or game account, nicknames, codes from the second copy relayed to the personal side.
+  - **Notifications**: work notifications on your watch, muting apps, a history, counts on the widget.
+  - **Network**: a filter for ads and trackers in work apps (the [StevenBlack hosts list](https://github.com/StevenBlack/hosts), built in) with a log of what it saw, internet only at certain hours per app, a VPN check.
+  - **Apps, files and automation**: rebuilding the work profile from a list, default apps, file helpers, rules (charging, Wi-Fi, Bluetooth, headphones, time), links and NFC tags, a condition for MacroDroid and Tasker.
+  - **Look and feel**: light and dark themes (wallpaper colours on Android 12+), grid and compact lists, swipe actions, a simple view, the hatching egg, a calculator disguise, seasonal greetings, statistics and achievements.
+  - **Help**: a health check, help pages and recipes, search across every setting, in-app updates from GitHub.
+  - Translated into Arabic, Bengali, Chinese (simplified and traditional), Hindi, Indonesian, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Urdu (the Plus features; machine-assisted, corrections welcome).
 
 Verified on the Honor phone (1.9.1-honor7): freezing after leaving an app and the rule per app, timed unfreeze, the plugin inside a real MacroDroid, File Shuttle setup and browsing, the Work tab in a personal app's file picker, copying a folder into the work profile, folder sync into the work profile, copying work files out, the "Delete work profile" and "Unfreeze All" tiles, storage and data usage, the VPN status, notification readers, restrictions, pausing, the shortcut check, installing an APK file into the work profile through Shizuku without any Honor prompt, and uninstalling a work app. Everything else was tested on the Android 16 emulator only. Not tested anywhere yet: the work profile lock settings on the phone, the VPN helper's "make always-on" step with a real VPN app, and the home screen widget on Honor's launcher.
+
+The Plus tab (next release) has been tested on the Android 16 emulator only, debug and release build, not yet on the Honor phone. NFC tags could not be tested (the emulator has no NFC).
+
+Internet access
+===
+
+Up to 1.9.1-honor7 Shelter Plus had no internet permission. From the next release it has one, for two features that are both off until you use them:
+
+- **Updates**: when you tap "Check for an update" (or switch on the daily check), Shelter Plus asks GitHub's API for the latest release of this repository and, if you tap Install, downloads the APK from this repository. It installs only an APK with the same package name, signed with the same key, and a higher version.
+- **The ad and tracker filter**: work apps' name lookups pass through Shelter Plus, which asks the network's own DNS server (or, on Android 10 and later, the system resolver, which respects Private DNS) for the names that are not blocked.
+
+Nothing else goes online, there is no analytics or crash upload, and crash reports are only shared if you choose to.
 
 What was broken and what changed
 ===
@@ -69,7 +92,9 @@ Get the APK from the [Releases](../../releases) page.
 2. Uninstall Shelter.
 3. Install the APK from this repository.
 
-For the same reason, later updates have to come from this repository, not from F-Droid.
+To make this easier, the release also has a small helper app, **Shelter Plus Switcher** (`switcher/`). Before you remove the original Shelter it saves the list of your work apps to a file and walks you through the steps; after setting up Shelter Plus, **Plus tab → Apps and installing → Rebuild the work profile from a list** puts the apps back. Data inside the work apps is not carried over: back it up with the apps' own backup first. Only unfrozen work apps can be seen by the helper.
+
+For the same reason, later updates have to come from this repository, not from F-Droid. Shelter Plus can check for them itself (Plus tab → Updates), or use [Obtainium](https://github.com/ImranR98/Obtainium).
 
 Updating from an earlier build of this fork (1.9.1-honor1 to honor4) works in place and keeps the work profile. Restart the phone once afterwards: until then Android refuses the lock-related settings.
 
@@ -179,6 +204,8 @@ cd Shelter-Plus
 - The Android SDK location goes in `local.properties` (`sdk.dir=...`).
 - For a signed release build, create `keystore.properties` in the project root with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Without it the release build is unsigned.
 - The version name comes from `git describe --tags`, so build from a clone with tags.
+- The Switcher helper is built without Gradle: `bash switcher/build.sh` (needs the Android SDK build tools 35 and platform 35).
+- The ad and tracker list is `app/src/main/assets/blocklist.txt` (StevenBlack hosts, MIT, see `blocklist-NOTICE.txt`). The settings search index (`SettingsIndex.java`) is generated by `python tools/gen_settings_index.py`; rerun it after adding settings. `python tools/check_strings.py <English file> <translated file>` checks a translation (placeholders, escaping, plurals).
 
 Uninstalling
 ===
@@ -188,7 +215,7 @@ Delete the work profile first (Settings → Users & accounts → Remove work pro
 Support Shelter Plus
 ===
 
-Shelter Plus is free and stays free. If it saves you a second phone or a few headaches, you can support the work on [GitHub Sponsors](https://github.com/sponsors/essammubashir474), once or monthly. The app has the same link under Settings → About → Support Shelter Plus; Shelter Plus itself never goes online, the link opens in your browser.
+Shelter Plus is free and stays free. If it saves you a second phone or a few headaches, you can support the work on [GitHub Sponsors](https://github.com/sponsors/essammubashir474), once or monthly. The app has the same link under Settings → About → Support Shelter Plus; the link opens in your browser, and Shelter Plus does not handle any payment itself.
 
 To support the original Shelter, see [Peter Cai's Patreon](https://www.patreon.com/PeterCxy).
 
