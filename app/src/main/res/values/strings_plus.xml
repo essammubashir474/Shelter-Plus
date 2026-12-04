@@ -902,4 +902,17 @@
     <string name="api_docs">Every command for automation apps</string>
     <string name="api_docs_desc">The full list with examples for MacroDroid, Tasker and adb (opens GitHub)</string>
     <string name="api_docs_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus/blob/honor-android17-fixes/docs/AUTOMATION.md</string>
+    <!-- Shelter Plus 2.1: new Plus tab cards (feature groups, see plus/Features.java) -->
+    <string name="hub_lockplus">Locking</string>
+    <string name="hub_lockplus_desc">Auto-lock, a stronger work lock, cold lock, pausing the profile</string>
+    <string name="hub_safety">Safety</string>
+    <string name="hub_safety_desc">Borders, repair shops, duress code, panic and theft</string>
+    <string name="hub_exposure">Who can see in</string>
+    <string name="hub_exposure_desc">Exposure check, spyware alert, keyboard and AI shields</string>
+    <string name="hub_life">Second phone life</string>
+    <string name="hub_life_desc">Contacts, busy times, gig work, families, older relatives</string>
+    <string name="hub_power">Power tools</string>
+    <string name="hub_power_desc">More rules, shortcuts, app settings, powers for other apps</string>
+    <string name="hub_guide">Set-up and trust</string>
+    <string name="hub_guide_desc">Set up by goal, country packs, phone checks, transparency</string>
 </resources>

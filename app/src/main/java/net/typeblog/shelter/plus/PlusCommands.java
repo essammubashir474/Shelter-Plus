@@ -355,7 +355,8 @@ public final class PlusCommands {
                 return Rules.delete(context, args.getString("id", ""));
 
             default:
-                return null;
+                // The feature groups (Features.java)
+                return Features.handleWork(context, method, args);
         }
     }
 
@@ -370,7 +371,7 @@ public final class PlusCommands {
                 return result;
             }
             default:
-                return null;
+                return Features.handleMain(context, method, args);
         }
     }
 

@@ -50,6 +50,33 @@
     <uses-permission android:name="com.android.permission.GET_INSTALLED_APPS"
         tools:ignore="CustomPermissionTypo" />
 
+    <!-- ==== Permissions of feature group FeatLock go between these lines ==== -->
+    <!-- ==== end of FeatLock permissions ==== -->
+
+    <!-- ==== Permissions of feature group FeatSafety go between these lines ==== -->
+    <!-- ==== end of FeatSafety permissions ==== -->
+
+    <!-- ==== Permissions of feature group FeatExposure go between these lines ==== -->
+    <!-- ==== end of FeatExposure permissions ==== -->
+
+    <!-- ==== Permissions of feature group FeatNotify go between these lines ==== -->
+    <!-- ==== end of FeatNotify permissions ==== -->
+
+    <!-- ==== Permissions of feature group FeatNet go between these lines ==== -->
+    <!-- ==== end of FeatNet permissions ==== -->
+
+    <!-- ==== Permissions of feature group FeatAppCare go between these lines ==== -->
+    <!-- ==== end of FeatAppCare permissions ==== -->
+
+    <!-- ==== Permissions of feature group FeatLife go between these lines ==== -->
+    <!-- ==== end of FeatLife permissions ==== -->
+
+    <!-- ==== Permissions of feature group FeatAuto go between these lines ==== -->
+    <!-- ==== end of FeatAuto permissions ==== -->
+
+    <!-- ==== Permissions of feature group FeatGuide go between these lines ==== -->
+    <!-- ==== end of FeatGuide permissions ==== -->
+
     <!-- For querying apps on Android R and later -->
     <queries>
         <intent>
@@ -648,6 +675,33 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <!-- ==== Feature group FeatLock: its components go between these lines ==== -->
+        <!-- ==== end of FeatLock ==== -->
+
+        <!-- ==== Feature group FeatSafety: its components go between these lines ==== -->
+        <!-- ==== end of FeatSafety ==== -->
+
+        <!-- ==== Feature group FeatExposure: its components go between these lines ==== -->
+        <!-- ==== end of FeatExposure ==== -->
+
+        <!-- ==== Feature group FeatNotify: its components go between these lines ==== -->
+        <!-- ==== end of FeatNotify ==== -->
+
+        <!-- ==== Feature group FeatNet: its components go between these lines ==== -->
+        <!-- ==== end of FeatNet ==== -->
+
+        <!-- ==== Feature group FeatAppCare: its components go between these lines ==== -->
+        <!-- ==== end of FeatAppCare ==== -->
+
+        <!-- ==== Feature group FeatLife: its components go between these lines ==== -->
+        <!-- ==== end of FeatLife ==== -->
+
+        <!-- ==== Feature group FeatAuto: its components go between these lines ==== -->
+        <!-- ==== end of FeatAuto ==== -->
+
+        <!-- ==== Feature group FeatGuide: its components go between these lines ==== -->
+        <!-- ==== end of FeatGuide ==== -->
 
     </application>
 

@@ -67,20 +67,26 @@ public class HubFragment extends Fragment {
         mRows.add(new Card(R.drawable.ic_p_focus, R.color.cat_focus, R.string.hub_focus, R.string.hub_focus_desc, P + "FocusPage"));
         mRows.add(new Card(R.drawable.ic_p_dual, R.color.cat_dual, R.string.hub_dual, R.string.hub_dual_desc, P + "DualPage"));
         mRows.add(new Card(R.drawable.ic_p_notifications, R.color.cat_notifications, R.string.hub_notifications, R.string.hub_notifications_desc, P + "NotificationsPage"));
+        mRows.add(new Card(R.drawable.ic_p_contacts, R.color.cat_dual, R.string.hub_life, R.string.hub_life_desc, P + "LifePage"));
         mRows.add(R.string.hub_section_protect);
         mRows.add(new Card(R.drawable.ic_p_quarantine, R.color.cat_quarantine, R.string.hub_quarantine, R.string.hub_quarantine_desc, P + "QuarantinePage"));
         mRows.add(new Card(R.drawable.ic_p_privacy, R.color.cat_work, R.string.hub_work_settings, R.string.hub_work_settings_desc, P + "WorkHubPage"));
         mRows.add(new Card(R.drawable.ic_p_network, R.color.cat_network, R.string.hub_network, R.string.hub_network_desc, P + "WorkSettingsFragments$NetworkFragment"));
+        mRows.add(new Card(R.drawable.ic_p_lock, R.color.cat_quarantine, R.string.hub_lockplus, R.string.hub_lockplus_desc, P + "LockPlusPage"));
+        mRows.add(new Card(R.drawable.ic_p_privacy, R.color.cat_quarantine, R.string.hub_safety, R.string.hub_safety_desc, P + "SafetyPage"));
+        mRows.add(new Card(R.drawable.ic_p_hidden, R.color.cat_work, R.string.hub_exposure, R.string.hub_exposure_desc, P + "ExposurePage"));
         mRows.add(R.string.hub_section_apps_files);
         mRows.add(new Card(R.drawable.ic_p_apps, R.color.cat_apps, R.string.hub_apps, R.string.hub_apps_desc, P + "AppsPage"));
         mRows.add(new Card(R.drawable.ic_p_files, R.color.cat_files, R.string.hub_files, R.string.hub_files_desc, P + "FilesPage"));
         mRows.add(new Card(R.drawable.ic_p_automation, R.color.cat_automation, R.string.hub_automation, R.string.hub_automation_desc, P + "AutomationFragment"));
+        mRows.add(new Card(R.drawable.ic_p_tune, R.color.cat_automation, R.string.hub_power, R.string.hub_power_desc, P + "PowerPage"));
         mRows.add(R.string.hub_section_you);
         mRows.add(new Card(R.drawable.ic_p_trophy, R.color.cat_stats, R.string.hub_stats, R.string.hub_stats_desc, P + "StatsPage"));
         mRows.add(new Card(R.drawable.ic_p_theme, R.color.cat_look, R.string.hub_look, R.string.hub_look_desc, P + "LookPage"));
         mRows.add(R.string.hub_section_help);
         mRows.add(new Card(R.drawable.ic_p_health, R.color.cat_health, R.string.hub_health, R.string.hub_health_desc, P + "HealthPage"));
         mRows.add(new Card(R.drawable.ic_p_help, R.color.cat_help, R.string.hub_help, R.string.hub_help_desc, P + "HelpPage"));
+        mRows.add(new Card(R.drawable.ic_p_language, R.color.cat_help, R.string.hub_guide, R.string.hub_guide_desc, P + "GuidePage"));
         mRows.add(new Card(R.drawable.ic_p_update, R.color.cat_update, R.string.hub_update, R.string.hub_update_desc, P + "UpdatesPage"));
         mRows.add(new Card(R.drawable.ic_p_settings, R.color.cat_help, R.string.hub_settings, R.string.hub_settings_desc, P + "SettingsFragment"));
         if (ListStyle.simple()) simplify();
@@ -89,7 +95,8 @@ public class HubFragment extends Fragment {
     // Simple view (feature 87): the everyday cards only, and a way back to everything
     private static final java.util.Set<String> ADVANCED = new java.util.HashSet<>(java.util.Arrays.asList(
             P + "WorkSettingsFragments$NetworkFragment", P + "FilesPage", P + "AutomationFragment",
-            P + "HealthPage", P + "StatsPage", P + "NotificationsPage"));
+            P + "HealthPage", P + "StatsPage", P + "NotificationsPage", P + "LockPlusPage",
+            P + "SafetyPage", P + "ExposurePage", P + "PowerPage", P + "GuidePage"));
 
     private void simplify() {
         List<Object> rows = new ArrayList<>();

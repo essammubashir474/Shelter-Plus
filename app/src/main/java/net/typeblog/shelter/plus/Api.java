@@ -88,6 +88,7 @@ public final class Api {
                 && args.getInt("state", 0) == android.app.admin.DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
             return Access.DANGEROUS;
         }
+        if (Features.isDangerous(command)) return Access.DANGEROUS;
         if (command.startsWith("main.") || command.startsWith("plus.")) return Access.ALLOWED;
         // The original Shelter commands (all known ones; new ones are allowed by default)
         return Access.ALLOWED;
@@ -111,7 +112,7 @@ public final class Api {
             case ServiceCommands.SET_SUSPENDED:
                 return !args.getBoolean("suspended", false);
             default:
-                return false;
+                return Features.wakesApps(command);
         }
     }
 

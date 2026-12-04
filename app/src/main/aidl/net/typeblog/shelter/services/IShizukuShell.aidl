@@ -23,4 +23,15 @@ interface IShizukuShell {
     // Gives Shelter itself (no other app) one of the special accesses a user would otherwise
     // have to switch on in Settings: "usage", "all_files" or "overlay". Runs "appops set".
     String grantOwnAccess(String access, int userId) = 5;
+
+    // Shelter Plus. Each runs one fixed command with checked arguments.
+    // Turns a profile off (quiet = true) or on, like the system's "Work apps" switch
+    String setQuietMode(int userId, boolean quiet) = 6;
+
+    // "appops set --user <user> <package> <op> <mode>" for one app; op and mode from a short list
+    String setAppOp(String packageName, int userId, String op, String mode) = 7;
+
+    // "pm suspend" / "pm unsuspend" for apps of the given user (personal apps cannot be paused
+    // by the profile owner)
+    String setPackagesSuspended(in String[] packages, int userId, boolean suspended) = 8;
 }

@@ -290,8 +290,11 @@ public class CommandActivity extends Activity {
                 }).start();
                 return;
             }
-            default:
-                done(PlusCommands.error("Unknown command " + mCommand));
+            default: {
+                // The feature groups (plus/Features.java)
+                Bundle r = net.typeblog.shelter.plus.Features.handleMain(this, mCommand, mArgs);
+                done(r != null ? r : PlusCommands.error("Unknown command " + mCommand));
+            }
         }
     }
 

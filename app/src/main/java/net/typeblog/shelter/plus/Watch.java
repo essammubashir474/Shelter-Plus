@@ -26,7 +26,8 @@ public final class Watch {
                 || !Plus.store().getString(Focus.PREF_CAL_MODE, "").isEmpty()
                 || Shake.enabled()
                 || Rules.anyInWork()
-                || watchesNewApps();
+                || watchesNewApps()
+                || Features.wantsWatcher();
     }
 
     // "Strict start" or a profile-wide permission switch: new apps must be handled the moment
@@ -64,6 +65,7 @@ public final class Watch {
 
     public static void onAppLeft(Context context, String pkg) {
         Quarantine.onAppLeft(context, pkg);
+        Features.onAppLeft(context, pkg);
     }
 
     public static void onScreenChanged(Context context, Set<String> onScreen) {
@@ -73,6 +75,7 @@ public final class Watch {
             sBlocked = blocked;
             BlockVpnService.apply(context);
         }
+        Features.onScreenChanged(context, sOnScreen);
     }
 
     public static Set<String> currentlyBlocked() {
@@ -91,6 +94,7 @@ public final class Watch {
             sLastCalendarCheck = now;
             Focus.checkCalendar(context);
         }
+        Features.onTick(context, now);
         // Keep the widget in the personal profile roughly up to date
         if (now - sLastState > 5 * 60_000L && Link.available()) {
             sLastState = now;

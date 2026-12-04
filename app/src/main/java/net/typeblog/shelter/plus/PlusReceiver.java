@@ -47,6 +47,8 @@ public class PlusReceiver extends BroadcastReceiver {
                 if (Utility.isProfileOwner(context)) net.typeblog.shelter.util.FreezeAutomation.apply(context);
                 return;
             }
+            // The feature groups (Features.java), in both profiles
+            if (Features.onAlarm(context, action, intent)) return;
             if (!Utility.isProfileOwner(context)) return;
             switch (action) {
                 case ACTION_UNDO:
@@ -117,8 +119,10 @@ public class PlusReceiver extends BroadcastReceiver {
             if (!Utility.isProfileOwner(context)) {
                 // The personal profile only has the daily update check, which has no time of day
                 Updater.schedule(context);
+                Features.onReschedule(context);
                 return;
             }
+            Features.onReschedule(context);
             Modes.schedule(context);
             Quarantine.scheduleDisposable(context);
             Quarantine.scheduleIncognito(context);

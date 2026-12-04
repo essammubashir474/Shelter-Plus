@@ -168,6 +168,43 @@ public class ShizukuShellService extends IShizukuShell.Stub {
         return run(java.util.Arrays.asList("ime", "set", "--user", String.valueOf(userId), imeId), null, 0);
     }
 
+    // Shelter Plus: app-ops that may be changed, and their modes
+    private static final java.util.Set<String> APP_OPS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "RUN_ANY_IN_BACKGROUND", "RUN_IN_BACKGROUND", "WAKE_LOCK", "START_FOREGROUND",
+            "SCHEDULE_EXACT_ALARM", "SYSTEM_ALERT_WINDOW", "GET_USAGE_STATS", "REQUEST_INSTALL_PACKAGES"));
+    private static final java.util.Set<String> APP_OP_MODES = new java.util.HashSet<>(java.util.Arrays.asList(
+            "allow", "ignore", "deny", "default", "foreground"));
+
+    @Override
+    public String setQuietMode(int userId, boolean quiet) {
+        if (userId <= 0) return "-1\nInvalid arguments";
+        // TODO(feature "real pause"): this process runs with shell identity, which holds
+        // MODIFY_QUIET_MODE. Implement with UserManager.requestQuietModeEnabled(quiet, user)
+        // (through reflection where needed); never "am stop-user", which is not the same thing.
+        return "-1\nNot implemented yet";
+    }
+
+    @Override
+    public String setAppOp(String packageName, int userId, String op, String mode) {
+        if (packageName == null || !PACKAGE_NAME.matcher(packageName).matches() || userId < 0
+                || !APP_OPS.contains(op) || !APP_OP_MODES.contains(mode)) {
+            return "-1\nInvalid arguments";
+        }
+        return run(java.util.Arrays.asList("appops", "set", "--user", String.valueOf(userId), packageName, op, mode), null, 0);
+    }
+
+    @Override
+    public String setPackagesSuspended(String[] packages, int userId, boolean suspended) {
+        if (packages == null || packages.length == 0 || userId < 0) return "-1\nInvalid arguments";
+        java.util.List<String> cmd = new java.util.ArrayList<>(java.util.Arrays.asList("pm",
+                suspended ? "suspend" : "unsuspend", "--user", String.valueOf(userId)));
+        for (String p : packages) {
+            if (p == null || !PACKAGE_NAME.matcher(p).matches()) return "-1\nInvalid arguments";
+            cmd.add(p);
+        }
+        return run(cmd, null, 0);
+    }
+
     @Override
     public String grantOwnAccess(String access, int userId) {
         if ("notification_listener".equals(access) && userId >= 0) {
