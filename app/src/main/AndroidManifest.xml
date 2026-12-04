@@ -859,6 +859,23 @@
         <!-- ==== end of FeatAuto ==== -->
 
         <!-- ==== Feature group FeatGuide: its components go between these lines ==== -->
+        <!-- The inspection tile: unfreezes a chosen work app for ten minutes and opens it -->
+        <service android:name=".plus.GuideTile"
+            android:label="@string/guide_tile"
+            android:icon="@drawable/ic_tile_unfreeze_all"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <!-- What the tile opens: the app lock if it is on, then the request to the work profile -->
+        <activity android:name=".ui.GuideInspectActivity"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|fontScale|locale|layoutDirection|keyboard|keyboardHidden|navigation"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="false" />
         <!-- ==== end of FeatGuide ==== -->
 
     </application>

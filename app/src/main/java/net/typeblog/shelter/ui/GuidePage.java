@@ -1,11 +1,20 @@
 package net.typeblog.shelter.ui;
 
+import android.os.Bundle;
+
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.FeatGuide;
 
-// Regions, set-up and trust (FeatGuide)
+// Regions, set-up and trust (FeatGuide): set-up by goal, country packs, phone checks, sharing
+// that keeps working, and what Shelter itself does
 public class GuidePage extends PlusPage {
+    // The translation guide (Weblate is not set up yet; the guide says how to help meanwhile)
+    static final String TRANSLATE_URL =
+            "https://github.com/essammubashir474/Shelter-Plus/blob/honor-android17-fixes/docs/TRANSLATING.md";
+
     @Override
     protected int getTitle() {
         return R.string.hub_guide;
@@ -16,8 +25,119 @@ public class GuidePage extends PlusPage {
         return R.color.cat_help;
     }
 
+    private SettingsActivity activity() {
+        return (SettingsActivity) requireActivity();
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.hub_guide_desc));
+        screen.addPreference(new ArtPreference(requireContext(), R.drawable.art_pip_think, 96));
+        text(screen, getString(R.string.guide_intro));
+
+        // ---- set-up by goal ----
+        PreferenceCategory goal = section(screen, R.string.guide_goal_section);
+        Bundle status = workQuiet(FeatGuide.GOAL, null);
+        String current = status != null && status.getBoolean("ok") ? status.getString("goal", "") : "";
+        String summary;
+        if (current.isEmpty()) {
+            summary = getString(R.string.guide_goal_none);
+        } else {
+            int[] progress = GuideGoalPage.progress(requireContext(), current, status);
+            summary = getString(R.string.guide_goal_progress, getString(GuideGoalPage.goalTitle(current)),
+                    progress[0], progress[1]);
+        }
+        item(goal, getString(R.string.guide_goal), summary, R.drawable.ic_p_sparkle,
+                () -> activity().openPage(new GuideGoalPage()));
+
+        // ---- country packs ----
+        PreferenceCategory packs = section(screen, R.string.guide_packs_section);
+        item(packs, R.string.guide_packs, R.string.guide_packs_desc, R.drawable.ic_p_language,
+                () -> activity().openPage(new GuidePacksPage()));
+
+        // ---- the phone ----
+        PreferenceCategory phone = section(screen, R.string.guide_phone_section);
+        item(phone, R.string.guide_kill, R.string.guide_kill_desc, R.drawable.ic_p_battery,
+                () -> activity().openPage(new BatteryGuidePage()));
+        item(phone, R.string.guide_a17, R.string.guide_a17_desc, R.drawable.ic_p_android,
+                () -> activity().openPage(new HealthPage()));
+        item(phone, R.string.guide_settings, R.string.guide_settings_desc, R.drawable.ic_p_settings,
+                () -> activity().openPage(new GuideSettingsPage()));
+
+        // ---- sharing that keeps working ----
+        buildKeeper(section(screen, R.string.guide_keep_section));
+
+        // ---- trust ----
+        PreferenceCategory trust = section(screen, R.string.guide_trust_section);
+        item(trust, R.string.guide_self, R.string.guide_self_desc, R.drawable.ic_p_privacy,
+                () -> activity().openPage(new GuideSelfPage()));
+        item(trust, R.string.guide_report, R.string.guide_report_desc, R.drawable.ic_p_link,
+                () -> GuideUi.reportApp(this));
+        item(trust, R.string.guide_translate, R.string.guide_translate_desc, R.drawable.ic_p_language,
+                () -> GuideUi.openUrl(this, TRANSLATE_URL));
+    }
+
+    // "Keep sharing settings from breaking" (idea 100)
+    private void buildKeeper(PreferenceCategory cat) {
+        Bundle s = workQuiet(FeatGuide.KEEPER, null);
+        if (s == null || !s.getBoolean("ok")) {
+            text(cat, getString(R.string.work_profile_unreachable));
+            return;
+        }
+        boolean on = s.getBoolean("on");
+        toggle(cat, R.string.guide_keep, R.string.guide_keep_desc, R.drawable.ic_p_sharing, on, value -> {
+            Bundle r = work(FeatGuide.KEEPER, args("on", value));
+            if (r == null || !r.getBoolean("ok")) return false;
+            getListView().post(this::refresh);
+            return true;
+        });
+        if (!on) return;
+        int calendar = length(s.getStringArray("calendar")), connected = length(s.getStringArray("connected")),
+                widgets = length(s.getStringArray("widgets"));
+        String kept = getString(R.string.guide_keep_kept, s.getBoolean("calendarAll")
+                ? getString(R.string.guide_keep_calendar_all) : String.valueOf(calendar), connected, widgets);
+        long last = s.getLong("lastCheck");
+        text(cat, kept + "\n" + getString(R.string.guide_keep_last, last == 0
+                ? getString(R.string.guide_never) : GuideUi.time(requireContext(), last)));
+        item(cat, R.string.guide_keep_check, R.string.guide_keep_check_desc, R.drawable.ic_p_update, () -> {
+            Bundle r = work(FeatGuide.KEEPER_CHECK, null);
+            if (r == null || !r.getBoolean("ok")) return;
+            String[] restored = r.getStringArray("restored");
+            message(getString(R.string.guide_keep_check), restored == null || restored.length == 0
+                    ? getString(R.string.guide_keep_all_fine) : String.join("\n", restored));
+            refresh();
+        });
+        item(cat, R.string.guide_keep_remember, R.string.guide_keep_remember_desc, R.drawable.ic_p_history, () ->
+                confirm(getString(R.string.guide_keep_remember), getString(R.string.guide_keep_remember_confirm),
+                        getString(R.string.guide_keep_remember_yes), () -> {
+                            work(FeatGuide.KEEPER_REMEMBER, null);
+                            refresh();
+                        }));
+        // What only the user can switch back on
+        if (s.getInt("calendarSwitch", -1) == 0) {
+            item(cat, getString(R.string.guide_keep_calendar_off), getString(R.string.guide_keep_calendar_off_desc),
+                    R.drawable.ic_p_settings, () -> GuideUi.openWorkScreen(this, "workProfile", null));
+        }
+        java.util.ArrayList<String> notConnected = s.getStringArrayList("notConnected");
+        if (notConnected != null) {
+            for (String pkg : notConnected) {
+                item(cat, getString(R.string.guide_keep_not_connected, net.typeblog.shelter.plus.Plus.label(requireContext(), pkg)),
+                        getString(R.string.guide_keep_not_connected_desc), R.drawable.ic_p_link,
+                        () -> GuideUi.openWorkScreen(this, "connected", pkg));
+            }
+        }
+        long[] times = s.getLongArray("logTimes");
+        String[] texts = s.getStringArray("logTexts");
+        if (times != null && texts != null && times.length > 0) {
+            StringBuilder b = new StringBuilder();
+            for (int i = 0; i < times.length && i < 5; i++) {
+                b.append(GuideUi.time(requireContext(), times[i])).append('\n').append(texts[i]).append("\n\n");
+            }
+            item(cat, getString(R.string.guide_keep_log), getString(R.string.guide_keep_log_desc, times.length),
+                    R.drawable.ic_p_history, () -> message(getString(R.string.guide_keep_log), b.toString().trim()));
+        }
+    }
+
+    private static int length(String[] a) {
+        return a == null ? 0 : a.length;
     }
 }

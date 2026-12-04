@@ -443,6 +443,9 @@ public class ServiceCommands {
                     packages.remove(pkg);
                 }
                 dpm.setCrossProfileCalendarPackages(admin, packages);
+                // The sharing keeper keeps this choice instead of putting the old one back
+                net.typeblog.shelter.plus.FeatGuide.sharingChangedByUser(context,
+                        net.typeblog.shelter.plus.FeatGuide.SHARING_CALENDAR, pkg, args.getBoolean("allowed"));
                 return ok();
             }
 

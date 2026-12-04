@@ -34,6 +34,8 @@ public class HelpPage extends PlusPage {
         text(screen, getString(R.string.help_intro));
 
         PreferenceCategory start = section(screen, R.string.help_start);
+        item(start, R.string.guide_goal, R.string.guide_goal_help_desc, R.drawable.ic_p_sparkle,
+                () -> ((SettingsActivity) requireActivity()).openPage(new GuideGoalPage()));
         item(start, R.string.help_tabs, R.string.help_tabs_desc, R.drawable.ic_p_home,
                 () -> message(getString(R.string.help_tabs), getString(R.string.help_tabs_text)));
         item(start, R.string.help_freezing, R.string.help_freezing_desc, R.drawable.ic_p_freeze,
@@ -74,6 +76,12 @@ public class HelpPage extends PlusPage {
         PreferenceCategory community = section(screen, R.string.help_community);
         item(community, R.string.health_report_issue, R.string.help_report_desc, R.drawable.ic_p_link,
                 () -> ((SettingsActivity) requireActivity()).openPage(new HealthPage()));
+        item(community, R.string.guide_report, R.string.guide_report_desc, R.drawable.ic_p_apps,
+                () -> GuideUi.reportApp(this));
+        item(community, R.string.guide_translate, R.string.guide_translate_desc, R.drawable.ic_p_language,
+                () -> GuideUi.openUrl(this, GuidePage.TRANSLATE_URL));
+        item(community, R.string.guide_self, R.string.guide_self_desc, R.drawable.ic_p_privacy,
+                () -> ((SettingsActivity) requireActivity()).openPage(new GuideSelfPage()));
         item(community, R.string.help_contributors, R.string.help_contributors_desc, R.drawable.ic_p_support,
                 () -> message(getString(R.string.help_contributors), getString(R.string.help_contributors_text)));
     }

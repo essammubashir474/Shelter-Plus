@@ -108,6 +108,9 @@ public class HealthPage extends PlusPage {
                 errors == 0 ? getString(R.string.health_errors_none) : getResources().getQuantityString(R.plurals.health_errors_some, errors, errors),
                 () -> ((SettingsActivity) requireActivity()).openPage(new ToolsFragment()));
 
+        // What Android 17 changed (idea 95)
+        if (reachable) buildAndroid17(section(screen, R.string.guide_a17_section));
+
         // A picture of the result: all good, something to fix, or no line to the work profile
         summary.addPreference(new ArtPreference(requireContext(), !reachable ? R.drawable.art_no_connection
                 : mProblems == 0 ? R.drawable.art_health_all_good : R.drawable.art_health_problems, 128));
@@ -135,6 +138,58 @@ public class HealthPage extends PlusPage {
                 message(getString(R.string.health_report_issue), uri.toString());
             }
         });
+    }
+
+    // ---- Android 17 (API level 37) ----
+
+    private void info(PreferenceCategory cat, String title, String detail, Runnable action) {
+        mReport.append("INFO ").append(title).append('\n');
+        item(cat, "ℹ  " + title, detail, 0, action);
+    }
+
+    private void buildAndroid17(PreferenceCategory cat) {
+        int sdk = Build.VERSION.SDK_INT;
+        if (sdk < 37) {
+            text(cat, getString(R.string.guide_a17_not_yet, Build.VERSION.RELEASE));
+            return;
+        }
+        Bundle a = workQuiet(net.typeblog.shelter.plus.FeatGuide.ANDROID_17, null);
+        if (a == null || !a.getBoolean("ok")) return;
+        // Local network: apps that asked for it and do not have it lose the home network
+        ArrayList<String> lan = a.getStringArrayList("localNetworkApps");
+        ArrayList<String> lanLabels = a.getStringArrayList("localNetworkLabels");
+        ArrayList<String> missing = a.getStringArrayList("localNetworkMissing");
+        if (lan == null || lan.isEmpty()) {
+            check(cat, true, getString(R.string.guide_a17_lan), getString(R.string.guide_a17_lan_none), null);
+        } else if (missing == null || missing.isEmpty()) {
+            check(cat, true, getString(R.string.guide_a17_lan), getString(R.string.guide_a17_lan_ok, lan.size()), null);
+        } else {
+            List<String> names = new ArrayList<>();
+            for (String p : missing) {
+                int i = lan.indexOf(p);
+                names.add(i >= 0 && lanLabels != null && i < lanLabels.size() ? lanLabels.get(i) : p);
+            }
+            String first = missing.get(0);
+            check(cat, false, getString(R.string.guide_a17_lan), getString(R.string.guide_a17_lan_missing, String.join(", ", names)),
+                    () -> GuideUi.openWorkScreen(this, "apps", first));
+        }
+        // Localhost between the profiles
+        info(cat, getString(R.string.guide_a17_localhost), getString(R.string.guide_a17_localhost_desc),
+                () -> ((SettingsActivity) requireActivity()).openPage(new FilesPage()));
+        // Certificates added to the work profile
+        int certs = a.getInt("caCerts");
+        if (certs > 0) {
+            info(cat, getString(R.string.guide_a17_certs), getResources().getQuantityString(R.plurals.guide_a17_certs_some, certs, certs), null);
+        } else {
+            check(cat, true, getString(R.string.guide_a17_certs), getString(R.string.guide_a17_certs_none), null);
+        }
+        // Android's own app lock
+        info(cat, getString(R.string.guide_a17_app_lock), getString(net.typeblog.shelter.util.AppLock.isLaunchLocked()
+                ? R.string.guide_a17_app_lock_on : R.string.guide_a17_app_lock_off), null);
+        int targets = a.getInt("appsTargeting17");
+        if (targets > 0) {
+            info(cat, getString(R.string.guide_a17_targets), getResources().getQuantityString(R.plurals.guide_a17_targets_some, targets, targets), null);
+        }
     }
 
     private int recentErrors() {
