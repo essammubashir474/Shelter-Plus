@@ -9,6 +9,7 @@ import net.typeblog.shelter.util.Utility;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -43,6 +44,8 @@ public final class FeatAppCare extends FeatureGroup {
     public static final String M_GOOGLE_BACK = "main.googleBack";
     public static final String M_BACKGROUND = "main.background";
     public static final String M_BACKGROUND_LIST = "main.backgroundList";
+    public static final String M_BUCKET = "main.standbyBucket";
+    public static final String M_STOP = "main.stopWorkApps";
     public static final String M_WAKELOCKS = "main.wakeLocks";
     public static final String M_COPY = "main.personalCopy";
     public static final String M_PAYMENT = "main.paymentStub";
@@ -52,12 +55,14 @@ public final class FeatAppCare extends FeatureGroup {
     // Shizuku commands answer at once with pending=true; the outcome follows as this event
     public static final String EVENT_DONE = "appcare_done";
 
+    // What the work side sends over the link (handleLinkEvent): the keep-alive list, and new
+    // apps for an app group of the main list
+    static final String LINK_KEEP = "appcare_keep";
+    static final String LINK_GROUP = "appcare_group";
+
     @Override
     public Bundle handleWork(Context context, String method, Bundle args) {
-        Bundle r = work(context, method, args);
-        // Any command of ours is a chance to listen for new apps again after a restart
-        if (r != null) AppCareTemplate.ensureListening(context);
-        return r;
+        return work(context, method, args == null ? new Bundle() : args);
     }
 
     private static Bundle work(Context context, String method, Bundle args) {
@@ -122,6 +127,9 @@ public final class FeatAppCare extends FeatureGroup {
 
     @Override
     public Bundle handleMain(Context context, String method, Bundle args) {
+        if (!method.startsWith("main.")) return null;
+        // Shelter's own pages may pass no arguments
+        if (args == null) args = new Bundle();
         // The Shizuku commands: say at once when Shizuku cannot be used
         if (SHIZUKU.contains(method)) {
             String problem = AppCareShell.notReady(context);
@@ -146,21 +154,46 @@ public final class FeatAppCare extends FeatureGroup {
             case M_GOOGLE_BACK:
                 return start(context, method, null, done -> AppCareShell.googleBack(app, done));
             case M_BACKGROUND: {
-                List<String> pkgs = new ArrayList<>();
-                if (args.getString("package") != null) pkgs.add(args.getString("package"));
-                String[] more = packages(args);
-                if (more != null) pkgs.addAll(Arrays.asList(more));
+                List<String> pkgs = packageOrPackages(args);
                 if (pkgs.isEmpty()) return PlusCommands.error("Missing argument: package (or packages)");
-                String mode = args.getString("mode");
-                if (mode == null) return PlusCommands.error("Missing argument: mode (default or restricted)");
+                String mode = word(args, "mode");
+                if (mode == null) return PlusCommands.error("Missing argument: mode (default, restricted or unrestricted)");
                 if (!Arrays.asList(AppCareShell.MODES).contains(mode)) {
-                    return PlusCommands.error("mode must be default or restricted");
+                    return PlusCommands.error("mode must be default, restricted or unrestricted");
                 }
                 return start(context, method, String.join(",", pkgs),
                         done -> AppCareShell.setBackground(app, pkgs, mode, done));
             }
             case M_BACKGROUND_LIST:
                 return AppCareShell.backgroundList();
+            case M_BUCKET: {
+                List<String> pkgs = packageOrPackages(args);
+                if (pkgs.isEmpty()) return PlusCommands.error("Missing argument: package (or packages)");
+                String bucket = word(args, "bucket");
+                if (bucket == null || !Arrays.asList(AppCareShell.BUCKETS).contains(bucket)) {
+                    return PlusCommands.error((bucket == null ? "Missing argument: bucket" : "Unknown bucket " + bucket)
+                            + " (active, working_set, frequent, rare or restricted)");
+                }
+                return start(context, method, String.join(",", pkgs),
+                        done -> AppCareShell.setStandbyBucket(app, pkgs, bucket, done));
+            }
+            case M_STOP: {
+                // The apps named, or every work app the user put there; never the keep-alive list
+                List<String> asked = packageOrPackages(args);
+                Set<String> skip = new HashSet<>(AppCareTemplate.list(args, "skipPackages"));
+                List<String> pkgs;
+                if (asked.isEmpty()) {
+                    pkgs = AppCareShell.stoppableWorkApps(context, skip);
+                } else {
+                    asked.removeAll(skip);
+                    pkgs = AppCareShell.mayStop(context, asked);
+                }
+                Bundle r = start(context, method, pkgs.isEmpty() ? null : String.join(",", pkgs),
+                        done -> AppCareShell.stopWorkApps(app, pkgs, done));
+                r.putStringArray("packages", pkgs.toArray(new String[0]));
+                r.putInt("count", pkgs.size());
+                return r;
+            }
             case M_WAKELOCKS: {
                 String pkg = args.getString("package");
                 Boolean on = bool(args, "on");
@@ -209,16 +242,14 @@ public final class FeatAppCare extends FeatureGroup {
     }
 
     private static final Set<String> SHIZUKU = new HashSet<>(Arrays.asList(M_MOVE, M_MOVE_BACK, M_GOOGLE,
-            M_GOOGLE_BACK, M_BACKGROUND, M_WAKELOCKS, M_COPY));
+            M_GOOGLE_BACK, M_BACKGROUND, M_BUCKET, M_STOP, M_WAKELOCKS, M_COPY));
 
     // Can switch off apps on the personal side, Google's among them
     private static final Set<String> DANGEROUS = new HashSet<>(Arrays.asList(M_MOVE, M_GOOGLE));
-    // Wake frozen or hidden apps. Setting the update window counts too: it can move the window
-    // to the next minute and drop its conditions, and the window wakes every frozen app.
-    // plus.fixTextSelection is not here: the only app it can show again is Xiaomi's text toolbar
-    // helper, which has no icon and holds no data of the user's.
-    private static final Set<String> WAKING = new HashSet<>(Arrays.asList(UW_OPEN, UW_SET, CLEAN_SHOW,
-            FIX_SYSTEM));
+    // Always wake frozen or hidden apps. plus.updateWindowSet depends on its arguments (see
+    // wakesApps). plus.fixTextSelection is not here: the only app it can show again is Xiaomi's
+    // text toolbar helper, which has no icon and holds no data of the user's.
+    private static final Set<String> WAKING = new HashSet<>(Arrays.asList(UW_OPEN, CLEAN_SHOW, FIX_SYSTEM));
 
     @Override
     public Set<String> dangerousCommands() {
@@ -230,8 +261,43 @@ public final class FeatAppCare extends FeatureGroup {
         return WAKING;
     }
 
+    // plus.updateWindowSet wakes apps unless it only reads or makes the window stricter: the
+    // window wakes every frozen app, and these settings decide when, for how long and which.
+    // Anything but a clear "on=false" or a clear "true" for wifi, charging and quiet counts.
+    @Override
+    public boolean wakesApps(String method, Bundle args) {
+        if (WAKING.contains(method)) return true;
+        if (!UW_SET.equals(method)) return false;
+        for (String k : new String[]{"start", "minutes", "skipPackages"}) {
+            if (args.containsKey(k)) return true;
+        }
+        if (args.containsKey("on") && !Boolean.FALSE.equals(args.get("on"))) return true;
+        for (String k : new String[]{"wifi", "charging", "quiet"}) {
+            if (args.containsKey(k) && !Boolean.TRUE.equals(args.get(k))) return true;
+        }
+        return false;
+    }
+
+    // An app group's name is a name, even when it looks like a number
+    private static final Set<String> TEXT = new HashSet<>(Collections.singletonList("appGroup"));
+
+    @Override
+    public Set<String> textArgs() {
+        return TEXT;
+    }
+
+    // Reads every app of the personal side
+    private static final Set<String> SLOW = new HashSet<>(Collections.singletonList(M_PERSONAL));
+
+    @Override
+    public Set<String> slowCommands() {
+        return SLOW;
+    }
+
     // The template hears of new apps only while the work profile's process runs; the watcher
-    // keeps it running
+    // keeps it running. It needs neither the screen's apps nor ticks while the screen is off.
+    // The update window's alarms stay on the main thread (no asyncAlarms): they change the same
+    // lists as the window's commands, and the main thread keeps them in order.
     @Override
     public boolean wantsWatcher() {
         return AppCareTemplate.on();
@@ -239,7 +305,30 @@ public final class FeatAppCare extends FeatureGroup {
 
     @Override
     public void onTick(Context context, long now) {
+        // In case listening failed when the process started; and the link may be open now
         AppCareTemplate.ensureListening(context);
+        AppCareTemplate.sendLater(context);
+    }
+
+    // Work side: the template listens for new apps from the moment the process starts, and
+    // catches up with the ones installed while no process ran
+    @Override
+    public void onProcessStart(Context context) {
+        if (AppCareTemplate.on() && Utility.isProfileOwner(context)) AppCareTemplate.onProcessStart(context);
+    }
+
+    // Personal side: what the work side sends over the link
+    @Override
+    public boolean handleLinkEvent(Context context, String kind, Bundle data) {
+        if (LINK_KEEP.equals(kind)) {
+            AppCareShell.rememberKeepAlive(data.getStringArray("packages"));
+            return true;
+        }
+        if (LINK_GROUP.equals(kind)) {
+            AppCareTemplate.joinGroup(data);
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -269,8 +358,10 @@ public final class FeatAppCare extends FeatureGroup {
             case AppCareTemplate.ACTION_CHECK:
                 if (!AppCareTemplate.on()) {
                     AppCareTemplate.sync(context);
-                } else if (AppCareTemplate.ensureListening(context)) {
-                    // The process had been restarted: make sure the watcher runs again too
+                } else {
+                    AppCareTemplate.ensureListening(context);
+                    // The watcher keeps the process, and so the receiver, alive: start it again if
+                    // Android stopped it (cheap when it runs)
                     Watch.sync(context);
                 }
                 return true;
@@ -346,6 +437,24 @@ public final class FeatAppCare extends FeatureGroup {
     static String[] packages(Bundle args) {
         if (!args.containsKey("packages")) return null;
         return AppCareTemplate.list(args, "packages").toArray(new String[0]);
+    }
+
+    // "package" and "packages" together
+    private static List<String> packageOrPackages(Bundle args) {
+        List<String> pkgs = new ArrayList<>();
+        String one = args.getString("package");
+        if (one != null && !one.trim().isEmpty()) pkgs.add(one.trim());
+        String[] more = packages(args);
+        if (more != null) for (String p : more) if (!pkgs.contains(p)) pkgs.add(p);
+        return pkgs;
+    }
+
+    // A choice from a short list of words ("restricted", "rare"), in any case; null when missing
+    private static String word(Bundle args, String key) {
+        Object v = args.get(key);
+        if (v == null) return null;
+        String t = String.valueOf(v).trim().toLowerCase(java.util.Locale.ROOT);
+        return t.isEmpty() ? null : t;
     }
 
     // "03:00" -> 180; a plain number is taken as minutes

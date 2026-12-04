@@ -68,16 +68,20 @@ public final class AppCareAdvice {
         }
     }
 
-    // The text to show before cloning these apps, or null when there is nothing to say
+    // The text to show before cloning these apps, or null when there is nothing to say. Used by
+    // the Plus pages and by the main app list (one app, or several picked at once).
     public static String adviceFor(Context context, List<String> packages) {
         if (!enabled() || packages == null) return null;
         StringBuilder apps = new StringBuilder();
+        int count = 0;
         for (String pkg : packages) {
             String how = how(context, pkg);
             if (how == null) continue;
             apps.append("• ").append(label(context, pkg)).append(": ").append(how).append('\n');
+            count++;
         }
-        if (apps.length() == 0) return null;
-        return context.getString(R.string.appcare_advice_text, apps.toString().trim());
+        if (count == 0) return null;
+        return context.getResources().getQuantityString(R.plurals.appcare_advice_text, count,
+                apps.toString().trim());
     }
 }

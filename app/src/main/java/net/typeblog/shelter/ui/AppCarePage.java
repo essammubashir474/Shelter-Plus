@@ -13,6 +13,7 @@ import net.typeblog.shelter.plus.AppCareAdvice;
 import net.typeblog.shelter.plus.AppCareShell;
 import net.typeblog.shelter.plus.FeatAppCare;
 import net.typeblog.shelter.plus.Features;
+import net.typeblog.shelter.util.AppGroups;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.ShizukuHelper;
 
@@ -54,6 +55,7 @@ public class AppCarePage extends PlusPage {
             return;
         }
         List<App> apps = workApps();
+        mApps = apps;
         text(screen, getString(R.string.appcare_intro));
         buildUpdates(screen, uw, apps);
         buildCleanUp(screen);
@@ -358,10 +360,18 @@ public class AppCarePage extends PlusPage {
 
     // ---- keep alive ----
 
+    // The keep-alive list as the work profile has it now ("stop all" leaves these apps alone),
+    // and the work apps, as the page was last built
+    private Set<String> mKeep = new HashSet<>();
+    private List<App> mApps = new ArrayList<>();
+
     private void buildKeepAlive(PreferenceScreen screen, List<App> apps) {
         PreferenceCategory s = section(screen, R.string.appcare_keep);
         Bundle k = workQuiet(FeatAppCare.KEEP_GET, null);
         Set<String> keep = setOf(k == null ? null : k.getStringArray("packages"));
+        mKeep = keep;
+        // This side keeps a copy, for "stop all work apps" sent by automation apps
+        if (k != null && k.getBoolean("ok")) AppCareShell.rememberKeepAlive(k.getStringArray("packages"));
         item(s, getString(R.string.appcare_keep_apps), keep.isEmpty() ? getString(R.string.appcare_none)
                 : labels(apps, keep, 4), R.drawable.ic_p_lock, () ->
                 pickWorkApps(getString(R.string.appcare_keep_apps), keep, chosen -> {
@@ -376,11 +386,23 @@ public class AppCarePage extends PlusPage {
             text(s, getString(k.getBoolean("supported") ? R.string.appcare_keep_refused : R.string.appcare_keep_needs_11));
         }
         if (!keep.isEmpty()) {
-            // Undoes "Restricted" only; "Unrestricted" is up to the user on Android's battery page
-            item(s, R.string.appcare_keep_background, R.string.appcare_keep_background_desc, R.drawable.ic_p_battery,
-                    () -> withShizuku(true, () -> AppCareShell.setBackground(requireContext(), new ArrayList<>(keep),
-                            "default", result(getString(R.string.appcare_done)))));
+            // Android's "Unrestricted": no battery optimization for them at all
+            boolean allFree = modeSet("unrestricted").containsAll(keep);
+            item(s, getString(R.string.appcare_keep_background), getString(allFree
+                            ? R.string.appcare_keep_background_on : R.string.appcare_keep_background_desc),
+                    R.drawable.ic_p_battery, () -> withShizuku(true, () -> AppCareShell.setBackground(requireContext(),
+                            new ArrayList<>(keep), "unrestricted", result(getString(R.string.appcare_done)))));
         }
+    }
+
+    // The work apps Shelter set to one battery setting (main.background)
+    private static Set<String> modeSet(String mode) {
+        Set<String> set = new HashSet<>();
+        Bundle modes = AppCareShell.backgroundList().getBundle("modes");
+        if (modes != null) {
+            for (String p : modes.keySet()) if (mode.equals(modes.getString(p))) set.add(p);
+        }
+        return set;
     }
 
     // ---- battery and background ----
@@ -389,22 +411,20 @@ public class AppCarePage extends PlusPage {
         PreferenceCategory s = section(screen, R.string.appcare_battery);
         text(s, getString(R.string.appcare_battery_intro));
         Bundle list = AppCareShell.backgroundList();
-        Bundle modes = list.getBundle("modes");
-        Set<String> restricted = new HashSet<>();
-        if (modes != null) {
-            for (String p : modes.keySet()) {
-                if ("restricted".equals(modes.getString(p))) restricted.add(p);
-            }
-        }
+        Set<String> restricted = modeSet("restricted"), unrestricted = modeSet("unrestricted");
         item(s, R.string.appcare_bg_one, R.string.appcare_bg_one_desc, R.drawable.ic_p_battery, () ->
                 pickOneWorkApp(getString(R.string.appcare_bg_one), pkg -> {
                     // In the order of AppCareShell.MODES
-                    String[] labels = {getString(R.string.appcare_bg_default), getString(R.string.appcare_bg_restricted)};
-                    int current = restricted.contains(pkg) ? 1 : 0;
+                    String[] labels = {getString(R.string.appcare_bg_default), getString(R.string.appcare_bg_restricted),
+                            getString(R.string.appcare_bg_unrestricted)};
+                    int current = restricted.contains(pkg) ? 1 : unrestricted.contains(pkg) ? 2 : 0;
                     chooseOne(labelOf(apps, pkg), labels, current, which -> withShizuku(true, () ->
                             AppCareShell.setBackground(requireContext(), java.util.Collections.singletonList(pkg),
                                     AppCareShell.MODES[which], result(getString(R.string.appcare_done)))));
                 }));
+        if (!unrestricted.isEmpty()) {
+            text(s, getString(R.string.appcare_bg_unrestricted_list, labels(apps, unrestricted, 4)));
+        }
         item(s, getString(R.string.appcare_bg_restrict_many), restricted.isEmpty()
                         ? getString(R.string.appcare_bg_restrict_many_desc) : labels(apps, restricted, 4),
                 R.drawable.ic_p_pause, () -> pickWorkApps(getString(R.string.appcare_bg_restrict_many), restricted, chosen -> {
@@ -441,6 +461,19 @@ public class AppCarePage extends PlusPage {
                     chooseOne(labelOf(apps, pkg), labels, wakeOff.contains(pkg) ? 1 : 0, which -> withShizuku(true, () ->
                             AppCareShell.setWakeLocks(requireContext(), pkg, which == 0, result(getString(R.string.appcare_done)))));
                 }));
+        Bundle buckets = list.getBundle("buckets");
+        item(s, R.string.appcare_bucket, R.string.appcare_bucket_desc, R.drawable.ic_p_timer, () ->
+                pickOneWorkApp(getString(R.string.appcare_bucket), pkg -> {
+                    // In the order of AppCareShell.BUCKETS
+                    String[] labels = {getString(R.string.appcare_bucket_active), getString(R.string.appcare_bucket_working_set),
+                            getString(R.string.appcare_bucket_frequent), getString(R.string.appcare_bucket_rare),
+                            getString(R.string.appcare_bucket_restricted)};
+                    int current = Arrays.asList(AppCareShell.BUCKETS).indexOf(buckets == null ? "" : buckets.getString(pkg, ""));
+                    chooseOne(labelOf(apps, pkg), labels, current, which -> withShizuku(true, () ->
+                            AppCareShell.setStandbyBucket(requireContext(), java.util.Collections.singletonList(pkg),
+                                    AppCareShell.BUCKETS[which], result(getString(R.string.appcare_done)))));
+                }));
+        item(s, R.string.appcare_stop_all, R.string.appcare_stop_all_desc, R.drawable.ic_p_apps, this::stopAll);
         item(s, R.string.appcare_battery_use, R.string.appcare_battery_use_desc, R.drawable.ic_p_stats, () -> {
             try {
                 startActivity(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY));
@@ -448,6 +481,21 @@ public class AppCarePage extends PlusPage {
                 message(getString(R.string.appcare_battery_use), getString(R.string.appcare_no_settings_page));
             }
         });
+    }
+
+    // Force-stop every work app the user put into the profile, except the keep-alive list
+    private void stopAll() {
+        List<String> stop = AppCareShell.stoppableWorkApps(requireContext(), mKeep);
+        if (stop.isEmpty()) {
+            message(getString(R.string.appcare_stop_all), getString(R.string.appcare_stop_none));
+            return;
+        }
+        int n = stop.size();
+        confirm(getString(R.string.appcare_stop_all),
+                getResources().getQuantityString(R.plurals.appcare_stop_confirm, n, n, labels(mApps, new HashSet<>(stop), 6)),
+                getString(R.string.appcare_stop_go), () -> withShizuku(true, () ->
+                        AppCareShell.stopWorkApps(requireContext(), stop,
+                                result(getResources().getQuantityString(R.plurals.appcare_stopped, n, n)))));
     }
 
     // ---- template for new apps ----
@@ -510,6 +558,16 @@ public class AppCarePage extends PlusPage {
                     Bundle r = work(FeatAppCare.TPL_SET, args("mute", value));
                     return r != null && r.getBoolean("ok");
                 });
+        String group = t.getString("appGroup", "");
+        int waiting = t.getInt("appGroupWaiting", 0);
+        String groupSummary = group.isEmpty() ? getString(R.string.appcare_tpl_group_none) : group;
+        if (!group.isEmpty() && waiting > 0) {
+            groupSummary += " · " + getResources().getQuantityString(R.plurals.appcare_tpl_group_waiting, waiting, waiting);
+        }
+        item(s, getString(R.string.appcare_tpl_group), groupSummary, R.drawable.ic_p_grid, () -> chooseGroup(group));
+        if (!group.isEmpty() && !net.typeblog.shelter.util.SettingsManager.getInstance().getScreenshotSyncEnabled()) {
+            text(s, getString(R.string.appcare_tpl_group_needs_link));
+        }
         item(s, R.string.appcare_tpl_apply, R.string.appcare_tpl_apply_desc, R.drawable.ic_p_tune, () ->
                 pickOneWorkApp(getString(R.string.appcare_tpl_apply), pkg -> {
                     Bundle r = work(FeatAppCare.TPL_APPLY, args("package", pkg));
@@ -520,6 +578,37 @@ public class AppCarePage extends PlusPage {
                     }
                 }));
         if (t.getBoolean("strictStart")) text(s, getString(R.string.appcare_tpl_strict_note));
+    }
+
+    // The app group of the main list new apps join: none, one of the groups, or a new one
+    private void chooseGroup(String current) {
+        String[] existing = AppGroups.names();
+        String[] labels = new String[existing.length + 2];
+        labels[0] = getString(R.string.appcare_tpl_group_none);
+        System.arraycopy(existing, 0, labels, 1, existing.length);
+        labels[labels.length - 1] = getString(R.string.group_new);
+        int found = Arrays.asList(existing).indexOf(current);
+        int checked = current.isEmpty() ? 0 : found >= 0 ? found + 1 : -1;
+        chooseOne(getString(R.string.appcare_tpl_group), labels, checked, which -> {
+            if (which == 0) {
+                setGroup("");
+            } else if (which <= existing.length) {
+                setGroup(existing[which - 1]);
+            } else {
+                input(getString(R.string.group_new), getString(R.string.group_name_hint), "", false, typed -> {
+                    String name = AppGroups.cleanName(typed);
+                    if (name.isEmpty()) return;
+                    // There at once, so it can be picked elsewhere too
+                    AppGroups.add(name, new ArrayList<>());
+                    setGroup(name);
+                });
+            }
+        });
+    }
+
+    private void setGroup(String name) {
+        work(FeatAppCare.TPL_SET, args("appGroup", name));
+        refresh();
     }
 
     private String freezeLabel(int rule) {
