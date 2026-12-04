@@ -694,7 +694,7 @@ final class SettingsIndex {
             new Entry("SettingsFragment", R.string.settings_about, 0, R.string.settings, 0),
             new Entry("SettingsFragment", R.string.settings_version, 0, R.string.settings, 0),
             new Entry("SettingsFragment", R.string.settings_fork, R.string.settings_fork_url, R.string.settings, 0),
-            new Entry("SettingsFragment", R.string.settings_donate, R.string.settings_donate_url, R.string.settings, 0),
+            new Entry("SettingsFragment", R.string.settings_donate, R.string.settings_donate_desc, R.string.settings, 0),
             new Entry("SettingsFragment", R.string.settings_original_project, R.string.settings_source_code_url, R.string.settings, 0),
             new Entry("SettingsFragment", R.string.settings_translate, R.string.settings_translate_url, R.string.settings, 0),
             new Entry("SettingsFragment", R.string.settings_bug_report, R.string.settings_bug_report_url, R.string.settings, 0),

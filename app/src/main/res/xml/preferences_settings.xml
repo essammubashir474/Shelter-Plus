@@ -127,7 +127,7 @@
         <androidx.preference.Preference
             android:key="settings_donate"
             android:title="@string/settings_donate"
-            android:summary="@string/settings_donate_url" />
+            android:summary="@string/settings_donate_desc" />
 
         <androidx.preference.Preference
             android:key="settings_source_code"

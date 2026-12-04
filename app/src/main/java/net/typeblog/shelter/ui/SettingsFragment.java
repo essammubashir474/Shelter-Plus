@@ -146,10 +146,10 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
                 .setOnPreferenceClickListener(this::openSummaryUrl);
         findPreference(SETTINGS_PATREON)
                 .setOnPreferenceClickListener(this::openSummaryUrl);
-        findPreference(SETTINGS_DONATE)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
-        // Hidden until the support pages exist
-        findPreference(SETTINGS_DONATE).setVisible(false);
+        findPreference(SETTINGS_DONATE).setOnPreferenceClickListener(pref -> {
+            showDonate();
+            return true;
+        });
         findPreference(SETTINGS_TRANSLATE)
                 .setOnPreferenceClickListener(this::openSummaryUrl);
 
@@ -346,6 +346,25 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
 
     private void updateAutoFreezeDelay() {
         mPrefAutoFreezeDelay.setSummary(getString(R.string.format_minutes, mManager.getAutoFreezeDelay() / 60));
+    }
+
+    // Where people can support Shelter Plus. The names are brands, so they are not translated.
+    private void showDonate() {
+        String[] names = {"Ko-fi", "Liberapay", "GitHub Sponsors"};
+        int[] urls = {R.string.settings_donate_kofi_url, R.string.settings_donate_liberapay_url,
+                R.string.settings_donate_url};
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.settings_donate)
+                .setItems(names, (d, which) -> {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(urls[which])));
+                    try {
+                        startActivity(intent);
+                    } catch (android.content.ActivityNotFoundException e) {
+                        // No browser: nothing to open the page with
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private boolean openSummaryUrl(Preference pref) {

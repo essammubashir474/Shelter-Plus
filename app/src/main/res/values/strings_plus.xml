@@ -931,5 +931,9 @@
     <string name="hub_power">Power tools</string>
     <string name="hub_power_desc">More rules, work folders, shortcuts, app settings</string>
     <string name="hub_guide">Set-up and trust</string>
+    <!-- About > Support Shelter Plus: where people can donate -->
+    <string name="settings_donate_desc">Buy me a coffee, or support it every month</string>
+    <string name="settings_donate_kofi_url" translatable="false">https://ko-fi.com/essam474</string>
+    <string name="settings_donate_liberapay_url" translatable="false">https://liberapay.com/essam474</string>
     <string name="hub_guide_desc">Set up by goal, country and trip packs, what Shelter does</string>
 </resources>
