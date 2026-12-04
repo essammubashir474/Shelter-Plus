@@ -677,6 +677,23 @@
         </service>
 
         <!-- ==== Feature group FeatLock: its components go between these lines ==== -->
+        <!-- Shelter's own lock screens in the work profile: the recovery code, typing the work
+             PIN once, adding a fingerprint. Shown even while the work profile is locked (that is
+             what the recovery screen is for); answers only Shelter's own signed requests. In the
+             personal profile it is the target of the "Forgot work PIN" home-screen shortcut. -->
+        <activity android:name=".ui.LockRecoveryActivity"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:showWhenLocked="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
+            android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
+            android:exported="true"
+            tools:targetApi="27">
+            <intent-filter>
+                <action android:name="net.typeblog.shelter.action.LOCK_TOOLS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <!-- ==== end of FeatLock ==== -->
 
         <!-- ==== Feature group FeatSafety: its components go between these lines ==== -->

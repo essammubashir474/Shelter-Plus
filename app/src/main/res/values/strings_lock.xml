@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: locking and unlocking the profile (plus/FeatLock.java, ui/LockPlusPage.java,
+     ui/LockRecoveryActivity.java) -->
+<resources>
+    <!-- ==== the page ==== -->
+    <string name="lockplus_intro">Lock the work profile sooner and more firmly, pause it completely, and get back in if you forget its PIN. Most of these need the work profile to have a lock of its own, not the same lock as the phone.</string>
+
+    <string name="lockplus_section_lock">Work lock</string>
+    <string name="lockplus_state_own">Own lock: on</string>
+    <string name="lockplus_state_own_desc">The work profile has its own PIN, pattern or password. Tap to change it.</string>
+    <string name="lockplus_state_shared">Same lock as the phone</string>
+    <string name="lockplus_state_shared_desc">Whoever unlocks the phone can open work apps. Tap to give the work profile a lock of its own.</string>
+    <string name="lockplus_state_none">No work lock yet</string>
+    <string name="lockplus_state_none_desc">Tap to set a PIN, pattern or password for the work profile.</string>
+    <string name="lockplus_state_unknown">Work profile lock</string>
+    <string name="lockplus_state_unknown_desc">Tap to set or change the work profile\'s own lock. Most settings on this page need Android 9 or later.</string>
+    <string name="lockplus_keep_separate">Always keep a separate work lock</string>
+    <string name="lockplus_keep_separate_desc">The work profile cannot be switched back to \"one lock\" with the phone. Turned on by itself when you use auto-lock or a stronger lock, because Android would otherwise apply those to the phone\'s lock too.</string>
+    <string name="lockplus_lock_now">Lock the work profile now</string>
+    <string name="lockplus_lock_now_desc">Work apps ask for the work PIN again. The phone stays unlocked.</string>
+    <string name="lockplus_locked">Work profile locked</string>
+    <string name="lockplus_need_own_title">The work profile needs its own lock</string>
+    <string name="lockplus_need_own_text">This only works while the work profile has a lock of its own. With \"one lock\", Android would apply it to the phone\'s lock screen instead (for example, lock the whole phone). Set a work lock first?</string>
+    <string name="lockplus_need_own_yes">Set a work lock</string>
+    <string name="lockplus_need_android9">This needs Android 9 or later: older versions do not tell apps whether the work profile has a lock of its own.</string>
+    <string name="lockplus_choice_off">Off</string>
+
+    <string name="lockplus_section_auto">Auto-lock</string>
+    <string name="lockplus_idle">Lock after a while without use</string>
+    <string name="lockplus_idle_on">After %1$s without touching a work app</string>
+    <string name="lockplus_idle_off">Off: the work profile locks when the phone locks</string>
+    <string name="lockplus_leave">Lock when I leave the work apps</string>
+    <string name="lockplus_leave_off">Off</string>
+    <string name="lockplus_leave_now">Right away</string>
+    <string name="lockplus_leave_after">%1$s after leaving</string>
+    <string name="lockplus_leave_access">Give Shelter usage access</string>
+    <string name="lockplus_leave_access_desc">Needed in the work profile to see when you leave its apps</string>
+    <string name="lockplus_leave_access_why">To lock the work profile when you leave its apps, the Shelter inside the work profile needs usage access: it shows which app is on screen. Switch it on for Shelter (with the work badge).</string>
+    <string name="lockplus_auto_desc">\"Without use\" is Android\'s own timer and needs nothing else. \"When I leave\" uses Shelter\'s work-app watcher, which shows a small notification while it runs; switching off the screen also counts as leaving. Shelter\'s own screens do not count as work apps.</string>
+
+    <string name="lockplus_section_cold">Cold lock</string>
+    <string name="lockplus_cold_now">Cold-lock now</string>
+    <string name="lockplus_cold_now_desc">Locks the work profile and drops the key to its storage, as after a restart</string>
+    <string name="lockplus_cold_leave">Cold lock when I leave</string>
+    <string name="lockplus_cold_leave_desc">\"Lock when I leave the work apps\" also drops the key. Work apps then stop each time you leave them, calls and music included.</string>
+    <string name="lockplus_cold_leave_first">Switch on \"Lock when I leave the work apps\" first.</string>
+    <string name="lockplus_cold_desc">After a cold lock the work profile\'s files stay encrypted until the work PIN is typed again, which protects them against phone extraction tools. Until then work apps are stopped: no notifications, alarms or messages from them, and the recovery code cannot be used. Needs a phone with file-based encryption (most phones since Android 10).</string>
+    <string name="lockplus_cold_confirm_title">Cold-lock the work profile?</string>
+    <string name="lockplus_cold_confirm_text">All work apps stop and send nothing until you type the work PIN again. Shelter closes, because it cannot reach the work profile until then.</string>
+    <string name="lockplus_cold_confirm_yes">Cold-lock</string>
+    <string name="lockplus_cold_done">Work profile cold-locked. Open a work app and type the work PIN to use it again.</string>
+
+    <string name="lockplus_section_strong">Stronger work lock</string>
+    <string name="lockplus_no_bio">No fingerprint or face for work</string>
+    <string name="lockplus_no_bio_desc">Only the work PIN opens the work profile, so nobody can open it with your finger. Work apps (banking, password managers) cannot use fingerprint or face either.</string>
+    <string name="lockplus_strength">Work PIN strength</string>
+    <string name="lockplus_strength_none">Any (no rule)</string>
+    <string name="lockplus_strength_low">Low: any PIN, pattern or password</string>
+    <string name="lockplus_strength_medium">Medium: PIN of 4 or more digits without repeats or sequences, or a password of 4 or more characters</string>
+    <string name="lockplus_strength_high">High: PIN of 8 or more digits without repeats or sequences, or a password of 6 or more characters</string>
+    <string name="lockplus_strength_too_weak">Your current work PIN is weaker than this. Tap \"Own lock\" above to change it.</string>
+    <string name="lockplus_strength_change_now">Your current work PIN is weaker than this. Android asks for a new one only when it is changed. Change it now?</string>
+    <string name="lockplus_strength_change_yes">Change it</string>
+    <string name="lockplus_pin_hours">Ask for the PIN at least every…</string>
+    <string name="lockplus_pin_hours_default">72 hours (Android\'s default)</string>
+    <plurals name="lockplus_pin_hours_every">
+        <item quantity="one">%1$d hour, even if fingerprint or face is used</item>
+        <item quantity="other">%1$d hours, even if fingerprint or face is used</item>
+    </plurals>
+
+    <string name="lockplus_section_pause">Pause the whole work profile (Shizuku)</string>
+    <string name="lockplus_shizuku_off">Shizuku is not running</string>
+    <string name="lockplus_shizuku_off_desc">Pausing the work profile needs Shizuku, started through wireless debugging. Start it in the Shizuku app, then come back.</string>
+    <string name="lockplus_shizuku_allow">Allow Shelter to use Shizuku</string>
+    <string name="lockplus_shizuku_allow_desc">Shizuku asks you once</string>
+    <string name="lockplus_pause_now">Pause the work profile now</string>
+    <string name="lockplus_pause_now_desc">Like the system\'s \"Work apps\" switch: work apps stop and send no notifications</string>
+    <string name="lockplus_pause_confirm">Work apps stop and send nothing until the work profile is turned on again; with a lock of its own, its files stay sealed until the work PIN is typed. Shelter closes, because it cannot reach the work profile while it is paused.</string>
+    <string name="lockplus_pause_yes">Pause</string>
+    <string name="lockplus_pause_at">Pause every day at</string>
+    <string name="lockplus_resume_at">Turn back on every day at</string>
+    <string name="lockplus_daily_at">Every day at %1$s</string>
+    <string name="lockplus_schedule_set">Choose a time</string>
+    <string name="lockplus_schedule_needs_shizuku">Saved. It only works while Shizuku is running and Shelter may use it; otherwise Shelter shows a notification at that time.</string>
+    <string name="lockplus_resume_at_note">Saved. If the work profile has its own lock, Android asks for the work PIN at that time before turning it on.</string>
+    <string name="lockplus_pause_desc">To turn the work profile back on: the \"Resume\" button in Shelter\'s notification, the system\'s \"Work apps\" switch, or opening any work app. If it has its own lock, Android asks for the work PIN first.</string>
+
+    <string name="lockplus_section_recovery">Recovery code</string>
+    <string name="lockplus_rec_setup">Set up a recovery code</string>
+    <string name="lockplus_rec_setup_desc">If you forget the work PIN, the code lets you set a new one instead of deleting the work profile</string>
+    <string name="lockplus_rec_setup_confirm">Shelter makes a code of 20 letters and digits and shows it once. Write it down and keep it away from the phone: with the code and your unlocked phone, anyone can set a new work PIN. Shelter does not keep the code. A new code replaces the old one.</string>
+    <string name="lockplus_rec_setup_yes">Make the code</string>
+    <string name="lockplus_rec_code_title">Your recovery code</string>
+    <string name="lockplus_rec_code_text">Write it down now. It is shown only this once.</string>
+    <string name="lockplus_rec_written">I wrote it down</string>
+    <string name="lockplus_rec_next">Next</string>
+    <string name="lockplus_rec_copy">Copy</string>
+    <string name="lockplus_rec_copied">Copied. Paste it into your password manager, then copy something else.</string>
+    <string name="lockplus_rec_activate_title">One more step</string>
+    <string name="lockplus_rec_activate_text">Android switches the code on after you type the work PIN once. Type it now? (It also happens the next time you unlock the work profile.)</string>
+    <string name="lockplus_rec_activate_yes">Type the work PIN</string>
+    <string name="lockplus_rec_on">Recovery code: on</string>
+    <string name="lockplus_rec_on_desc">If you forget the work PIN, open the recovery screen and type the code</string>
+    <string name="lockplus_rec_waiting">Recovery code: waiting for your work PIN</string>
+    <string name="lockplus_rec_waiting_desc">Tap and type the work PIN once, so Android switches the code on</string>
+    <string name="lockplus_rec_shortcut">Add \"Forgot work PIN\" to the home screen</string>
+    <string name="lockplus_rec_shortcut_desc">Opens the recovery screen even when Shelter itself cannot open because the work profile is locked</string>
+    <string name="lockplus_shortcut_label">Forgot work PIN</string>
+    <string name="lockplus_shortcut_unsupported">Your home screen app does not let Shelter add shortcuts. You can still reach the recovery screen from an automation app (command main.lockOpen with screen=recover).</string>
+    <string name="lockplus_rec_check">Check a recovery code</string>
+    <string name="lockplus_rec_check_desc">Tells you whether a code is the right one, without changing anything</string>
+    <string name="lockplus_rec_valid">This is the right code.</string>
+    <string name="lockplus_rec_invalid">This is not the right code.</string>
+    <string name="lockplus_rec_open">Open the recovery screen</string>
+    <string name="lockplus_rec_open_desc">The screen you would use after forgetting the work PIN. Going through with it sets a new work PIN.</string>
+    <string name="lockplus_rec_new">Make a new recovery code</string>
+    <string name="lockplus_rec_new_desc">The old code stops working</string>
+    <string name="lockplus_rec_remove">Remove the recovery code</string>
+    <string name="lockplus_rec_remove_desc">Nobody can then set a new work PIN without the old one</string>
+    <string name="lockplus_rec_remove_confirm">The code stops working. If you then forget the work PIN, the only way out is to delete the work profile and everything in it.</string>
+    <string name="lockplus_rec_remove_yes">Remove</string>
+    <string name="lockplus_rec_limits">The recovery screen works while the phone has not been restarted since the work profile was last unlocked. After a restart, a cold lock or a pause, Android keeps the work profile\'s storage sealed until its PIN is typed, and no app can get in. Wrong codes are slowed down after five tries.</string>
+
+    <!-- The recovery screen (inside the work profile) -->
+    <string name="lockplus_rec_title">Forgot your work PIN?</string>
+    <string name="lockplus_rec_screen_desc">Type your recovery code and a new PIN for the work profile.</string>
+    <string name="lockplus_rec_code_hint">Recovery code (XXXX-XXXX-XXXX-XXXX-XXXX)</string>
+    <string name="lockplus_rec_pin_hint">New work PIN</string>
+    <string name="lockplus_rec_pin_again_hint">New work PIN again</string>
+    <string name="lockplus_rec_letters">Use a password with letters</string>
+    <string name="lockplus_rec_change">Set new PIN</string>
+    <string name="lockplus_rec_working">Setting the new PIN…</string>
+    <string name="lockplus_rec_done">Done. Open a work app and type the new work PIN.</string>
+    <string name="lockplus_rec_err_mismatch">The two PINs are not the same.</string>
+    <string name="lockplus_rec_err_short">The new PIN needs at least 4 characters.</string>
+    <string name="lockplus_rec_err_format">A recovery code has 20 letters and digits.</string>
+    <string name="lockplus_rec_err_wrong">This is not the right recovery code.</string>
+    <string name="lockplus_rec_err_wait">Too many wrong codes. Try again in %1$d seconds.</string>
+    <string name="lockplus_rec_err_none">No recovery code is set up in this work profile.</string>
+    <string name="lockplus_rec_err_inactive">The recovery code was never switched on: the work PIN was not typed after it was made. It cannot be used.</string>
+    <string name="lockplus_rec_err_rejected">Android did not accept the new PIN.</string>
+    <string name="lockplus_rec_err_weak">Android did not accept the new PIN: it is too short or too simple for the strength the work profile requires.</string>
+    <string name="lockplus_rec_err_refused">Android did not accept the recovery code.</string>
+    <string name="lockplus_rec_now_active">The recovery code is on.</string>
+    <string name="lockplus_rec_still_inactive">The recovery code is not on yet. It switches on the next time you type the work PIN.</string>
+    <string name="lockplus_confirm_title">Switch the recovery code on</string>
+    <string name="lockplus_confirm_desc">Type the work PIN once</string>
+    <string name="lockplus_open_err">Shelter cannot open its screen in the work profile right now.</string>
+    <string name="lockplus_open_err_long">Shelter cannot open the recovery screen right now. It works while the phone has not been restarted since the work profile was last unlocked; after a restart, a cold lock or a pause, Android keeps the work profile sealed until its PIN is typed.</string>
+
+    <string name="lockplus_section_fingerprint">Fingerprint check</string>
+    <string name="lockplus_bio_check">Check fingerprint unlock for work apps</string>
+    <string name="lockplus_bio_check_desc">Finds out why banking apps or password managers in the work profile do not offer fingerprint unlock</string>
+    <string name="lockplus_bio_ok">Fingerprint unlock works for work apps. If one still does not offer it, switch it on in that app\'s own settings.</string>
+    <string name="lockplus_bio_shelter">Fingerprint and face are switched off for the work profile by Shelter (\"No fingerprint or face for work\"). That also keeps work apps from using them.</string>
+    <string name="lockplus_bio_no_lock">The work profile has no lock at all. Apps only offer fingerprint unlock when there is a PIN, pattern or password behind it.</string>
+    <string name="lockplus_bio_no_hardware">This phone has no fingerprint reader or face unlock that apps can use.</string>
+    <string name="lockplus_bio_weak_only">This phone\'s face or fingerprint unlock is rated \"weak\" by Android. Banking apps and password managers ask for \"strong\" biometrics and fall back to the PIN. A fingerprint usually counts as strong: add one if you only use face unlock.</string>
+    <string name="lockplus_bio_enroll_work">The work profile has a lock of its own, but no fingerprint of its own, so work apps cannot use one. Add a fingerprint for the work profile.</string>
+    <string name="lockplus_bio_enroll_phone">The work profile uses the phone\'s lock, and the phone has no fingerprint set up. Add one in the phone\'s settings.</string>
+    <string name="lockplus_bio_update">Android blocks fingerprint unlock until a security update for the fingerprint reader is installed. Look for a system update.</string>
+    <string name="lockplus_bio_unavailable">Fingerprint unlock is not available to work apps right now. Often the phone was just restarted or fingerprint was locked out after failed tries: unlock the phone with its PIN once. If it stays like this, check the phone\'s fingerprint settings.</string>
+    <string name="lockplus_bio_unavailable_separate">Fingerprint unlock is not available to work apps right now. With a separate work lock, some phones need the fingerprint added again for the work profile, or ask for the work PIN once after a restart.</string>
+    <string name="lockplus_bio_unknown">Android gave an answer Shelter does not know. Open the work lock settings to check fingerprint unlock there.</string>
+    <string name="lockplus_bio_old">This check needs Android 10 or later. Open the work lock settings to look at fingerprint unlock there.</string>
+    <string name="lockplus_bio_action_enroll">Add a fingerprint</string>
+    <string name="lockplus_bio_action_personal">Open phone settings</string>
+    <string name="lockplus_bio_action_shelter">Allow fingerprint again</string>
+    <string name="lockplus_bio_action_worklock">Open work lock settings</string>
+
+    <string name="lockplus_section_admin">\"Blocked by your admin\" messages</string>
+    <string name="lockplus_support">Explain blocked actions</string>
+    <string name="lockplus_support_desc">When a Shelter switch blocks something, Android says: \"%1$s\"</string>
+    <string name="lockplus_support_edit">Change the explanation</string>
+    <string name="lockplus_support_edit_desc">Your own short text, up to 200 characters. Leave it empty for Shelter\'s.</string>
+    <string name="lockplus_support_edit_hint">For example: Turned off on purpose, see Shelter</string>
+    <string name="lockplus_support_short_default">Turned off in Shelter Plus. You manage this work profile yourself: open Shelter to change it.</string>
+    <string name="lockplus_support_long_default">This work profile is managed by Shelter Plus, an app you installed and control yourself. Nobody else manages it. Messages that mention your \"admin\" or \"IT\" mean a switch that you turned on in Shelter.</string>
+
+    <!-- ==== messages of the commands ==== -->
+    <string name="lockplus_err_own_lock">The work profile needs a lock of its own for this (not the same lock as the phone). Set one in Shelter, Plus, Locking.</string>
+    <string name="lockplus_err_android">Needs Android %1$s or later</string>
+    <string name="lockplus_err_cold_unsupported">This phone cannot cold-lock: it does not use file-based encryption.</string>
+    <string name="lockplus_err_weaker">This would make the work lock weaker. Change it in Shelter, or use plus.lockStrong.</string>
+    <string name="lockplus_err_separate_needed">Auto-lock, cold lock on leaving, no-fingerprint, PIN strength and the PIN interval all need a separate work lock. Switch those off first.</string>
+
+    <string name="lockplus_pause_err_profile">No work profile found.</string>
+    <string name="lockplus_pause_err_shizuku">Pausing the work profile needs Shizuku, and it is not running.</string>
+    <string name="lockplus_pause_err_shizuku_allow">Shelter may not use Shizuku yet. Open Shelter, Plus, Locking and allow it.</string>
+    <string name="lockplus_pause_err_failed">Android did not pause or resume the work profile: %1$s</string>
+    <string name="lockplus_paused_title">Work profile paused</string>
+    <string name="lockplus_paused_text">Work apps are stopped and send no notifications.</string>
+    <string name="lockplus_paused_resume">Resume</string>
+    <string name="lockplus_resumed">Work profile on again</string>
+    <string name="lockplus_resume_asked">Android asks for the work PIN before turning the work profile on</string>
+    <string name="lockplus_pause_failed_title">Could not pause the work profile</string>
+    <string name="lockplus_resume_failed_title">Could not turn the work profile back on</string>
+</resources>
