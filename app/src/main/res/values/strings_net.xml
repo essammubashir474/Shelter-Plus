@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus, feature group "Network" (FeatNet, ideas 38-44 of list 3) -->
+<resources>
+    <!-- The page -->
+    <string name="netx_title">More network controls</string>
+    <string name="netx_entry_desc">Wi-Fi-only apps, filter lists, encrypted DNS, SafeSearch, VPN exceptions, Android\'s network log, and what work apps can see</string>
+    <string name="netx_intro">More control over how work apps reach the internet. Everything here stays on this phone: Shelter only goes online when you tap a button that says so.</string>
+    <string name="netx_needs_android">Needs Android %1$d or later.</string>
+    <string name="netx_needs_filter">Works through the ad and tracker filter (Network page, Shelter Plus section), which is off. Shelter offers to switch it on when you choose a setting here.</string>
+    <string name="netx_filter_off">The ad and tracker filter is off</string>
+    <string name="netx_filter_off_desc">Tap to switch it on. Filter lists, encrypted DNS and SafeSearch work through it.</string>
+    <string name="netx_filter_lists_summary">Blocks the domains on your chosen lists: %1$s</string>
+
+    <!-- 39: Wi-Fi only -->
+    <string name="netx_wifi">Wi-Fi only</string>
+    <string name="netx_wifi_apps">Apps that may use only Wi-Fi</string>
+    <string name="netx_wifi_apps_desc">None yet. Chosen apps can no longer use mobile data.</string>
+    <string name="netx_wifi_note">Android\'s own switch, so no VPN is needed. Chosen apps cannot use mobile data or a metered Wi-Fi (such as another phone\'s hotspot), not even while open. They update and sync on normal Wi-Fi.</string>
+    <string name="netx_wifi_failed">Android refused these apps: %1$s</string>
+
+    <!-- 42: filter lists -->
+    <string name="netx_lists">Filter lists</string>
+    <string name="netx_lists_choose">Choose the lists</string>
+    <string name="netx_lists_summary">%1$s. About %2$d domains in all.</string>
+    <string name="netx_lists_none">No list chosen: the filter blocks only the names you blocked yourself.</string>
+    <string name="netx_lists_not_yet">(not downloaded yet)</string>
+    <string name="netx_lists_about_count">(about %1$d domains)</string>
+    <string name="netx_lists_update">Download the lists</string>
+    <string name="netx_lists_update_desc">Fetch the newest version of the chosen lists</string>
+    <string name="netx_lists_updating">Downloading now…</string>
+    <string name="netx_lists_missing">Some chosen lists are not on the phone yet. Tap to download them.</string>
+    <string name="netx_lists_last">Last downloaded: %1$s. Tap to fetch them again.</string>
+    <string name="netx_lists_error">Problem last time: %1$s</string>
+    <string name="netx_lists_auto">Update every week</string>
+    <string name="netx_lists_auto_desc">Fetch new versions once a week, only while on Wi-Fi or another unmetered network</string>
+    <string name="netx_lists_download">Download</string>
+    <string name="netx_lists_download_confirm">Shelter downloads %1$d lists from %2$s. Only the lists are fetched; nothing about you is sent.</string>
+    <string name="netx_lists_download_size">That is roughly %1$d domains.</string>
+    <string name="netx_lists_started">Downloading. Shelter tells you when the lists are ready.</string>
+    <string name="netx_lists_running">A download is already running.</string>
+    <string name="netx_lists_none_chosen">None of the chosen lists needs downloading.</string>
+    <string name="netx_lists_too_big">This list is too big for the filter</string>
+    <string name="netx_lists_empty">The list was empty</string>
+    <string name="netx_lists_done_title">Filter lists are ready</string>
+    <string name="netx_lists_done_desc">%1$d lists downloaded. The filter uses them now.</string>
+    <string name="netx_lists_failed_title">Some filter lists could not be downloaded</string>
+
+    <string name="netx_list_stevenblack">StevenBlack (built in)</string>
+    <string name="netx_list_stevenblack_desc">Ads and malware. Comes with Shelter, no download.</string>
+    <string name="netx_list_hagezi_light">HaGeZi Light</string>
+    <string name="netx_list_hagezi_light_desc">Basic: ads, tracking, malware. Rarely breaks anything.</string>
+    <string name="netx_list_hagezi_multi">HaGeZi Normal</string>
+    <string name="netx_list_hagezi_multi_desc">More trackers and ads, still relaxed.</string>
+    <string name="netx_list_hagezi_pro">HaGeZi Pro</string>
+    <string name="netx_list_hagezi_pro_desc">Broad blocking of ads, tracking and telemetry. A popular choice.</string>
+    <string name="netx_list_hagezi_proplus">HaGeZi Pro++</string>
+    <string name="netx_list_hagezi_proplus_desc">Strict. Some sites and apps may stop working.</string>
+    <string name="netx_list_hagezi_tif">HaGeZi Threat Intelligence (mini)</string>
+    <string name="netx_list_hagezi_tif_desc">Phishing, scams and malware.</string>
+    <string name="netx_list_hagezi_fake">HaGeZi Fake</string>
+    <string name="netx_list_hagezi_fake_desc">Fake shops and scam sites.</string>
+    <string name="netx_list_hagezi_popup">HaGeZi Pop-up ads</string>
+    <string name="netx_list_hagezi_popup_desc">Pop-up and redirect ads.</string>
+    <string name="netx_list_hagezi_doh">HaGeZi Encrypted DNS servers</string>
+    <string name="netx_list_hagezi_doh_desc">Keeps work apps from going around the filter with their own encrypted DNS.</string>
+    <string name="netx_list_hagezi_nsfw">HaGeZi Adult</string>
+    <string name="netx_list_hagezi_nsfw_desc">Adult sites.</string>
+    <string name="netx_list_oisd_small">OISD small</string>
+    <string name="netx_list_oisd_small_desc">Mainly ads. Rarely breaks anything.</string>
+    <string name="netx_list_oisd_big">OISD big</string>
+    <string name="netx_list_oisd_big_desc">Ads, tracking, malware and phishing.</string>
+    <string name="netx_list_oisd_nsfw_small">OISD adult (small)</string>
+    <string name="netx_list_oisd_nsfw_small_desc">Adult sites among the most visited ones.</string>
+
+    <!-- 41: encrypted DNS -->
+    <string name="netx_dns">Encrypted DNS</string>
+    <string name="netx_dns_server">DNS server for work apps</string>
+    <string name="netx_dns_off">Your network\'s DNS, as before. Tap to choose an encrypted DNS server just for work apps.</string>
+    <string name="netx_dns_using">%1$s, encrypted (DNS over HTTPS). Personal apps keep their own DNS.</string>
+    <string name="netx_dns_choice_off">Your network\'s DNS (as before)</string>
+    <string name="netx_dns_choice_nextdns">NextDNS (your own configuration)…</string>
+    <string name="netx_dns_choice_custom">Another address…</string>
+    <string name="netx_dns_nextdns_hint">Configuration ID, such as abc123</string>
+    <string name="netx_dns_nextdns_bad">That does not look like a NextDNS configuration ID: letters and digits only.</string>
+    <string name="netx_dns_custom_bad">The address must start with https:// and name a server.</string>
+    <string name="netx_dns_custom_confirm">Every name a work app looks up will be sent to %1$s. Only use a server you trust.</string>
+    <string name="netx_dns_use">Use it</string>
+    <string name="netx_dns_strict">Never fall back to unencrypted DNS</string>
+    <string name="netx_dns_strict_desc">If the encrypted server cannot be reached, lookups fail instead of going to your network\'s DNS</string>
+    <string name="netx_dns_stats">Since the last change: %1$d lookups answered, %2$d failed.</string>
+    <string name="netx_dns_last_error">Last problem: %1$s</string>
+    <string name="netx_dns_quad9">Swiss non-profit, blocks known malware sites</string>
+    <string name="netx_dns_mullvad">No logs, no filtering</string>
+    <string name="netx_dns_mullvad_adblock">No logs, blocks ads and trackers</string>
+    <string name="netx_dns_cloudflare">Fast, no filtering</string>
+    <string name="netx_dns_cloudflare_family">Blocks malware and adult sites</string>
+    <string name="netx_dns_google">No filtering</string>
+    <string name="netx_dns_adguard">Blocks ads and trackers</string>
+    <string name="netx_dns_adguard_family">Blocks ads, trackers and adult sites, forces SafeSearch</string>
+    <string name="netx_dns_cleanbrowsing">Blocks adult sites, forces SafeSearch</string>
+
+    <!-- 43: SafeSearch -->
+    <string name="netx_safe">SafeSearch and family filter</string>
+    <string name="netx_safe_mode">SafeSearch</string>
+    <string name="netx_safe_off">Off</string>
+    <string name="netx_safe_always">Always on</string>
+    <string name="netx_safe_kids">Only while a kids mode is on</string>
+    <string name="netx_safe_active">Active right now</string>
+    <string name="netx_safe_inactive">Not active right now (no kids mode is on)</string>
+    <string name="netx_safe_off_confirm">Search results and videos in work apps will no longer be filtered.</string>
+    <string name="netx_safe_off_yes">Switch off</string>
+    <string name="netx_safe_youtube">YouTube</string>
+    <string name="netx_safe_yt_strict">Strict restricted mode</string>
+    <string name="netx_safe_yt_moderate">Moderate restricted mode</string>
+    <string name="netx_safe_yt_off">Not restricted</string>
+    <string name="netx_safe_adult">Also block adult sites</string>
+    <string name="netx_safe_adult_desc">Adds the HaGeZi adult list to the filter (downloaded when you switch this on)</string>
+    <string name="netx_safe_note">Forces SafeSearch on Google, Bing and DuckDuckGo and restricted mode on YouTube, in browsers and apps of the work profile, by answering their names with the providers\' own safe addresses. Answers already remembered by apps may take a few minutes to change. A browser that uses its own encrypted DNS can get around it: the \"Encrypted DNS servers\" filter list stops that.</string>
+    <string name="netx_log_safe">SafeSearch: sent to %1$s</string>
+
+    <!-- 40: exceptions to the VPN's kill switch -->
+    <string name="netx_exc">Exceptions to \"block connections without VPN\"</string>
+    <string name="netx_exc_no_vpn">The work profile has no always-on VPN app. Set one on the Network page first.</string>
+    <string name="netx_exc_no_vpn_desc">Needs a VPN app set as the work profile\'s always-on VPN (VPN section of the Network page). Then chosen apps can reach the internet even while the VPN is down, and everything else stays blocked.</string>
+    <string name="netx_exc_state_lockdown">%1$s is the always-on VPN with lockdown: without it, work apps cannot get online. Apps chosen below may go around it.</string>
+    <string name="netx_exc_state_no_lockdown">%1$s is the always-on VPN, without lockdown. Choosing apps below also turns lockdown on, so that every other app is blocked while the VPN is down.</string>
+    <string name="netx_exc_apps">Apps allowed without the VPN</string>
+    <string name="netx_exc_apps_desc">None. For a home camera app, a hotel Wi-Fi login, or a bank that refuses VPNs.</string>
+    <string name="netx_exc_confirm">%1$s will reach the internet directly whenever %2$s is not connected, without its protection.</string>
+    <string name="netx_exc_confirm_lockdown">Lockdown will be turned on: every other work app is blocked while the VPN is down.</string>
+    <string name="netx_exc_allow">Allow</string>
+    <string name="netx_exc_again">Apply your exceptions again</string>
+    <string name="netx_exc_needs_lockdown">Exceptions only work with lockdown on. Send lockdown=true as well.</string>
+
+    <!-- 38: Android's network log -->
+    <string name="netx_activity">Network log that keeps your VPN</string>
+    <string name="netx_activity_on">Record which servers work apps contact</string>
+    <string name="netx_activity_on_desc">Android\'s own log of names looked up and servers connected to. Needs no VPN, so your VPN app can stay.</string>
+    <string name="netx_activity_confirm">Android will record every name a work app looks up and every server it connects to, and hand the record to Shelter about every hour and a half. Shelter keeps the latest 3000 entries on this phone only.\n\nWhile it is on, the quick settings of the work profile may say that your organisation can see its network traffic: that organisation is you.</string>
+    <string name="netx_activity_start">Start recording</string>
+    <string name="netx_activity_open">Open the log</string>
+    <plurals name="netx_activity_count">
+        <item quantity="one">%1$d entry saved</item>
+        <item quantity="other">%1$d entries saved</item>
+    </plurals>
+    <plurals name="netx_activity_new">
+        <item quantity="one">%1$d new entry</item>
+        <item quantity="other">%1$d new entries</item>
+    </plurals>
+    <string name="netx_activity_title">Network log</string>
+    <string name="netx_activity_intro">Which names work apps looked up and which servers they connected to, as Android recorded it. Android hands the record over in batches, about every hour and a half, so the latest minutes are not here yet.</string>
+    <string name="netx_activity_status_on">Recording is on.</string>
+    <string name="netx_activity_status_off">Recording is off.</string>
+    <string name="netx_activity_fetching">Fetching new entries…</string>
+    <string name="netx_activity_fetched">Last fetched: %1$s</string>
+    <string name="netx_activity_never">Nothing fetched yet.</string>
+    <string name="netx_activity_fetch">Fetch new entries</string>
+    <string name="netx_activity_fetch_desc">Ask Android for the batches it has ready</string>
+    <string name="netx_activity_by_app">By app</string>
+    <string name="netx_activity_all_apps">Show all apps</string>
+    <string name="netx_activity_only_this">Only this app</string>
+    <string name="netx_activity_app_summary">%1$d lookups, %2$d connections</string>
+    <string name="netx_activity_latest">Latest</string>
+    <string name="netx_activity_kind_dns">looked up</string>
+    <string name="netx_activity_kind_dns_none">looked up, no answer</string>
+    <string name="netx_activity_kind_connect">connected</string>
+    <string name="netx_activity_empty">Nothing yet. Android hands over its first batch within about an hour and a half of work apps going online.</string>
+    <string name="netx_activity_manage">Manage</string>
+    <string name="netx_activity_clear">Clear the log</string>
+    <string name="netx_activity_clear_desc">Delete every saved entry</string>
+    <string name="netx_activity_clear_confirm">All saved entries will be deleted. This cannot be undone.</string>
+
+    <!-- 44: what work apps see -->
+    <string name="netx_see">What work apps see</string>
+    <string name="netx_see_check">Check the network</string>
+    <string name="netx_see_check_desc">VPN, DNS server and network as work apps and personal apps see them. Nothing is sent anywhere.</string>
+    <string name="netx_see_ip">Look up the public address</string>
+    <string name="netx_see_ip_desc">The address and country servers see, for work apps and for personal apps. Asks a server on the internet.</string>
+    <string name="netx_see_ip_confirm">Shelter asks ifconfig.co (or am.i.mullvad.net if that fails) once from the work profile and once from the personal side. Those servers see your public address, as every website does; nothing else is sent.</string>
+    <string name="netx_see_ip_go">Look it up</string>
+    <string name="netx_see_ip_asking">Asking…</string>
+    <string name="netx_see_ip_failed">Could not find out the public address (%1$s)</string>
+    <string name="netx_see_ip_same">Work apps and personal apps appear under the same address.</string>
+    <string name="netx_see_ip_different">Work apps and personal apps appear under different addresses.</string>
+    <string name="netx_see_ip_server">Answered by %1$s.</string>
+    <string name="netx_see_work">Work apps</string>
+    <string name="netx_see_personal">Personal apps</string>
+    <string name="netx_see_network">Network: %1$s</string>
+    <string name="netx_see_wifi">Wi-Fi</string>
+    <string name="netx_see_mobile">mobile data</string>
+    <string name="netx_see_ethernet">Ethernet</string>
+    <string name="netx_see_offline">not connected</string>
+    <string name="netx_see_other">other</string>
+    <string name="netx_see_metered">metered</string>
+    <string name="netx_see_roaming">roaming</string>
+    <string name="netx_see_vpn_no">VPN: none</string>
+    <string name="netx_see_vpn_yes">VPN: yes</string>
+    <string name="netx_see_vpn_app">VPN: yes, %1$s</string>
+    <string name="netx_see_vpn_shelter">VPN: yes, Shelter\'s own (filter or block)</string>
+    <string name="netx_see_lockdown">(with lockdown)</string>
+    <string name="netx_see_dns">DNS server: %1$s</string>
+    <string name="netx_see_dns_filter_network">(Shelter\'s filter, which asks your network\'s DNS)</string>
+    <string name="netx_see_dns_filter_doh">(Shelter\'s filter, which asks %1$s, encrypted)</string>
+    <string name="netx_see_private_dns">Private DNS: %1$s</string>
+    <string name="netx_see_private_dns_auto">Private DNS: automatic, in use</string>
+    <string name="netx_see_proxy">Proxy: %1$s</string>
+    <string name="netx_see_interfaces">VPN-like network interfaces any app can list: %1$s</string>
+    <string name="netx_see_none">none</string>
+    <string name="netx_see_unknown">unknown</string>
+    <string name="netx_see_safe_on">SafeSearch: active</string>
+    <string name="netx_see_safe_off">SafeSearch: chosen, but not active right now</string>
+    <string name="netx_see_last_ip">Last public address: %1$s (%2$s)</string>
+    <string name="netx_see_hint_shelter">Shelter\'s filter takes the work profile\'s VPN slot, so to work apps the network looks like a VPN. If a work app refuses to run with a VPN, switch the filter off and use the network log above instead: it needs no VPN.</string>
+    <string name="netx_see_hint_interfaces">Work apps do not use a VPN, but any app can see that a VPN interface (%1$s) exists on the phone, for example from a VPN in the personal profile. Apps that look for it can tell a VPN is on somewhere, even though their own traffic does not use it.</string>
+</resources>

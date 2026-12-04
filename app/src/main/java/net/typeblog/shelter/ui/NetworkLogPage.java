@@ -51,6 +51,8 @@ public class NetworkLogPage extends PlusPage {
 
         PreferenceCategory recent = section(screen, R.string.netlog_recent);
         ArrayList<String> apps = log.getStringArrayList("apps"), domains = log.getStringArrayList("domains");
+        // Where SafeSearch sent a lookup ("" for none)
+        ArrayList<String> notes = log.getStringArrayList("notes");
         long[] times = log.getLongArray("times");
         boolean[] blocked = log.getBooleanArray("blocked");
         DateFormat tf = DateFormat.getTimeInstance(DateFormat.MEDIUM);
@@ -59,8 +61,10 @@ public class NetworkLogPage extends PlusPage {
             for (int i = 0; i < domains.size() && shown < 150; i++) {
                 if (mOnlyBlocked && !blocked[i]) continue;
                 final String d = domains.get(i);
+                String note = notes != null && i < notes.size() ? notes.get(i) : "";
                 item(recent, (blocked[i] ? "⛔ " : "") + d,
-                        apps.get(i) + "  ·  " + tf.format(new Date(times[i])),
+                        apps.get(i) + "  ·  " + tf.format(new Date(times[i]))
+                                + (note.isEmpty() ? "" : "\n" + getString(R.string.netx_log_safe, note)),
                         0, () -> rule(d));
                 shown++;
             }
