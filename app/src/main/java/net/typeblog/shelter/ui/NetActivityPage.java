@@ -90,7 +90,10 @@ public class NetActivityPage extends PlusPage {
                 JSONObject e = events.getJSONObject(i);
                 boolean dns = "dns".equals(e.optString("kind"));
                 String host = e.optString("host");
-                String title = dns ? host : (host.isEmpty() ? "" : host + "  ") + e.optString("address") + ":" + e.optInt("port");
+                // An IPv6 address in brackets, so the port stays readable ("[::1]:443")
+                String address = e.optString("address");
+                if (address.contains(":")) address = "[" + address + "]";
+                String title = dns ? host : (host.isEmpty() ? "" : host + "  ") + address + ":" + e.optInt("port");
                 String label = labels.get(e.optString("package"));
                 String summary = (label != null ? label : e.optString("package")) + "  ·  "
                         + getString(dns ? (e.optBoolean("unanswered") ? R.string.netx_activity_kind_dns_none
