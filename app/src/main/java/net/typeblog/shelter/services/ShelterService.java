@@ -75,8 +75,11 @@ public class ShelterService extends Service {
                     return;
                 }
 
-                if (kill && mIsProfileOwner && ScreenshotSyncService.isRunning()) {
-                    // The screenshot sync lives in this process and is meant to keep running
+                if (kill && mIsProfileOwner && (ScreenshotSyncService.isRunning() || ScreenshotSyncService.sink() != null)) {
+                    // The screenshot sync lives in this process and is meant to keep running. So
+                    // does the link to the main profile: Shelter Plus sends work notifications,
+                    // work media and events through it, and a new process has no link until
+                    // Shelter is opened again.
                     return;
                 }
 
