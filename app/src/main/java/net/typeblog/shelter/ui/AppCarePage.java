@@ -192,9 +192,12 @@ public class AppCarePage extends PlusPage {
 
     private void buildCleanUp(PreferenceScreen screen) {
         PreferenceCategory s = section(screen, R.string.appcare_clean);
-        item(s, getString(R.string.appcare_clean_hide), getString(R.string.appcare_clean_hide_desc,
-                android.os.Build.MANUFACTURER == null ? "" : capital(android.os.Build.MANUFACTURER)),
-                R.drawable.ic_p_hidden, () -> loadPreinstalled(false));
+        String maker = android.os.Build.MANUFACTURER == null ? "" : android.os.Build.MANUFACTURER.trim();
+        // On a phone made by Google, "Google's and Google's" would read oddly
+        String hideDesc = maker.isEmpty() || maker.equalsIgnoreCase("google")
+                ? getString(R.string.appcare_clean_hide_desc_google)
+                : getString(R.string.appcare_clean_hide_desc, capital(maker));
+        item(s, getString(R.string.appcare_clean_hide), hideDesc, R.drawable.ic_p_hidden, () -> loadPreinstalled(false));
         item(s, R.string.appcare_clean_show, R.string.appcare_clean_show_desc, R.drawable.ic_p_undo,
                 () -> loadPreinstalled(true));
     }

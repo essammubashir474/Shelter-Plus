@@ -73,6 +73,8 @@
     <string name="appcare_clean">Clean up this profile</string>
     <string name="appcare_clean_hide">Hide preinstalled extras</string>
     <string name="appcare_clean_hide_desc">Android copies some of %1$s\'s and Google\'s apps into a new profile. Hide the ones you do not need there. Nothing is deleted.</string>
+    <!-- The same on phones made by Google -->
+    <string name="appcare_clean_hide_desc_google">Android copies some of Google\'s apps into a new profile. Hide the ones you do not need there. Nothing is deleted.</string>
     <string name="appcare_clean_choose">Hide in the work profile (%1$s)</string>
     <string name="appcare_clean_suggested">%1$s · suggested</string>
     <string name="appcare_clean_hide_button">Hide</string>
