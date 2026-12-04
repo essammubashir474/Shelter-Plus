@@ -1,6 +1,6 @@
 # Power tools: automation commands (FeatAuto)
 
-Commands of the feature group **FeatAuto** (Shelter Plus 2.1): more rule triggers and conditions, modes that change the phone, app settings and mode filters, powers for other apps, work folders, work shortcuts with their own name and colour, and sharing a set-up.
+Commands of the feature group **FeatAuto** (Shelter Plus 2.1): more rule triggers and conditions, modes that change the phone, app settings and mode filters, powers for other apps, work folders, work shortcuts with their own name and colour, NFC tags for work apps, and sharing a set-up.
 They are sent exactly like every other command (see [the automation guide](../AUTOMATION.md)): an activity intent `net.typeblog.shelter.api.COMMAND` to `net.typeblog.shelter/.ui.CommandActivity`, with the extra `command` and the arguments as extras (or as a JSON object in the extra `args`). The answer is the usual `net.typeblog.shelter.api.RESULT` broadcast.
 
 - `plus.*` commands run in the **work profile**, `main.*` commands on the **personal side**.
@@ -9,18 +9,25 @@ They are sent exactly like every other command (see [the automation guide](../AU
   - *needs "delete or expose data"*: also "Allow commands that can delete or expose data";
   - *main side*: answered by the personal side itself (the work profile does not need to be running).
   - *app lock*: asks for Shelter's app lock first (when "lock launching work apps" is set and Shelter was not unlocked a moment ago), like the commands that unfreeze apps.
-- Only `plus.rulePut` asks for the app lock: a rule can unfreeze apps (`unfreeze:<apps>`, `unfreeze_all`, `mode:<id>`) at a moment its maker chooses. The other commands here do not wake (unfreeze) apps.
+  - *kids mode*: while a kids mode is on, only the owner may send it (see [Kids mode](#kids-mode)).
+- Access looks at the arguments, not only at the command's name:
+  - `plus.rulePut` asks for the app lock only for a switched-on rule whose action can wake (unfreeze) apps later: `unfreeze:<apps>`, `unfreeze_all`, `mode:<id>`, or an action Shelter does not know. A paused rule (`enabled=false`), and the actions `freeze:<apps>`, `freeze_auto`, `freeze_all` and `focus:<minutes>`, need no app lock.
+  - `plus.setupImport` asks for the app lock when `withSchedule=true` and the code is a mode with a schedule (the mode then switches on by itself and wakes its apps). It needs "delete or expose data" only when `withFilters` is sent and is not `false`.
+  - `plus.nfcTags` needs "delete or expose data" only to switch the tags on (`on` anything but `false`); reading the switch or switching it off is normal.
+  - The other commands here do not wake (unfreeze) apps.
 
 ## Contents
 
 1. [Rules: new triggers, conditions and actions](#rules-new-triggers-conditions-and-actions)
 2. [Modes: phone settings and app settings](#modes-phone-settings-and-app-settings)
-3. [App settings (managed configurations)](#app-settings-managed-configurations)
-4. [Powers for other apps (delegation)](#powers-for-other-apps-delegation)
-5. [Work folders and shortcuts](#work-folders-and-shortcuts)
-6. [Sharing a set-up](#sharing-a-set-up)
-7. [Status](#status)
-8. [Events](#events)
+3. [Kids mode](#kids-mode)
+4. [App settings (managed configurations)](#app-settings-managed-configurations)
+5. [Powers for other apps (delegation)](#powers-for-other-apps-delegation)
+6. [Work folders and shortcuts](#work-folders-and-shortcuts)
+7. [NFC tags for work apps](#nfc-tags-for-work-apps)
+8. [Sharing a set-up](#sharing-a-set-up)
+9. [Status](#status)
+10. [Events](#events)
 
 ---
 
@@ -41,7 +48,7 @@ Rules keep using the core commands `plus.rules`, `plus.rulePut` and `plus.ruleDe
 | `sim_changed` | A SIM of another operator is put in (the SIM's operator and country changed) | none |
 | `conditions` | All of the rule's conditions **become** true together | none (needs `conditions`) |
 
-App triggers need **usage access for Shelter inside the work profile**. Network triggers need no permission; the country is unknown without signal (airplane mode), which is not counted as a change.
+App triggers need **usage access for Shelter inside the work profile**. While a switched-on rule uses an app trigger or an `app:` condition, Shelter's watcher in the work profile looks at which work apps are on screen every 4 seconds while the screen is on; turning the screen off counts as leaving every app. Network triggers need no permission; the country is unknown without signal (airplane mode), which is not counted as a change.
 On phones with two SIMs, switching the SIM used for mobile data also counts as `sim_changed`.
 
 ### New actions
@@ -81,7 +88,7 @@ On phones with two SIMs, switching the SIM used for mobile data also counts as `
 | `minute`, `enabled`, `id` | | | As in the guide. |
 
 **Returns:** `id`. Unknown triggers or conditions, and missing arguments, are refused with an error.
-**Access:** normal, plus the **app lock** (every `plus.rulePut`, whatever its action: a rule can unfreeze apps later without asking). While a **kids mode** is on, only the owner may add or change a rule (a rule could switch modes later): Shelter asks for the phone's unlock prompt, as for leaving the kids mode, and without it the answer is `ok=false`, `kidsLocked=true`.
+**Access:** normal. **App lock** when the rule is switched on (`enabled` missing or `true`) and its action is `unfreeze:<apps>`, `unfreeze_all`, `mode:<id>` or anything Shelter does not know: such a rule can wake apps later without asking. No app lock for a paused rule (`enabled=false`) or for `freeze:<apps>`, `freeze_auto`, `freeze_all` and `focus:<minutes>`. While a **kids mode** is on, only the owner may add or change a rule (a rule could switch modes later): Shelter asks for the phone's unlock prompt, as for leaving the kids mode, and without it the answer is `ok=false`, `kidsLocked=true`. See [Kids mode](#kids-mode) for what a rule may do once it is made.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.rulePut --es trigger app_open --es package com.example.bank --es action freeze:com.example.recorder
@@ -97,7 +104,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 `plus.modes` now also returns, for each mode, `phone` (text: JSON of its phone settings, `""` = none) and `filterPackages` (list of text: the apps whose settings the mode changes). The settings themselves can hold accounts or server addresses, so they are not in `plus.modes`: read them with `plus.appConfigGet` and its `mode` argument, which needs "delete or expose data". `plus.modeApply` also returns `phone`.
 A `plus.modePut` without `phone` keeps the phone settings the mode had. `plus.modePut` never changes a mode's app settings (a `filters` argument is ignored): use `plus.modeFilter`.
-`plus.modePut` asks for the app lock when the mode has `apps` or a time of day (`minute`): a rule, the calendar or the schedule can switch to it later and wake its apps. While a kids mode is on, `plus.modePut`, `plus.modeDelete`, `plus.calendarMode` and `plus.import` need the owner, like `plus.modeApply` (unlock prompt, else `kidsLocked=true`). `plus.export` sent by another app leaves out each mode's app settings, and `plus.import` then keeps the ones the mode already has.
+`plus.modePut` asks for the app lock when the mode has `apps` or a time of day (`minute`): a rule, the calendar or the schedule can switch to it later and wake its apps. While a kids mode is on, `plus.modePut`, `plus.modeDelete`, `plus.calendarMode`, `plus.rulePut` and `plus.import` need the owner, like `plus.modeApply` (unlock prompt, else `kidsLocked=true`); so do `plus.modeFilter` and `plus.setupImport` (see [Kids mode](#kids-mode)). `plus.export` sent by another app leaves out each mode's app settings, and `plus.import` then keeps the ones the mode already has.
 
 ### `plus.modePhoneSet`
 
@@ -120,8 +127,8 @@ Sets what a mode changes on the phone. Each setting may be `keep` to stop changi
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.modePhoneSet --es name Work --es ringer vibrate --es dnd priority
 ```
 
-The phone settings are changed by the personal side: when the mode is switched on Shelter's screens (Modes page, Plus tab), or with `main.modePhone`. A mode switched by a schedule, a rule or `plus.modeApply` does **not** change them yet: send `main.modePhone` after `plus.modeApply`.
-Do Not Disturb and the silent ringer need **Do Not Disturb access** for Shelter; the brightness needs **Modify system settings**. Both are given on the Power tools page.
+The phone settings are changed by the personal side. Shelter's screens (Modes page, Plus tab) change them as you switch. When a mode is switched inside the work profile by anything else (its schedule, a rule, a tile or widget, a link, or `plus.modeApply`), the work profile sends them to the personal side, which changes the phone a moment later. That message travels over the link between the profiles, so it needs **Sync Work Screenshots** to be on; without it, send `main.modePhone` after `plus.modeApply`.
+Do Not Disturb and the silent ringer need **Do Not Disturb access** for Shelter; the brightness needs **Modify system settings**. Both are given on the Power tools page. A part Shelter may not change is left as it is (see the debug log).
 
 ### `main.modePhone`
 
@@ -166,11 +173,22 @@ Sets (or removes) the app settings a mode gives one app while it is on ("mode fi
 | `config` | text (JSON object) or object in `args` | no | The settings, e.g. `{"IncognitoModeAvailability":1}`. Empty or missing: the mode stops changing this app. |
 
 **Returns:** `id` (the mode's id).
-**Access:** needs "delete or expose data" (app settings can switch protections off).
+**Access:** needs "delete or expose data" (app settings can switch protections off); kids mode: while a kids mode is on, the answer is `ok=false`, `kidsLocked=true` for any mode (a kids mode's app settings, such as SafeSearch, are part of what keeps it safe). Shelter's own app settings page asks for the owner's unlock instead.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.modeFilter --es name Kids --es package com.android.chrome --es config '{"IncognitoModeAvailability":1,"ForceGoogleSafeSearch":true}'
 ```
+
+---
+
+## Kids mode
+
+While a kids mode is on, only the owner (the person who knows the phone's screen lock) can leave it, or change what could end it later.
+
+- **Making or changing** what can switch modes needs the owner: `plus.modePut`, `plus.modeDelete`, `plus.calendarMode`, `plus.rulePut` and `plus.import` (Shelter shows the unlock prompt "Kids mode is on: unlock to make this change", then sends the command for the owner), and `plus.modeFilter` and `plus.setupImport` (from another app the answer is `ok=false`, `kidsLocked=true`, with *Kids mode is on. Only the owner can change modes, rules or the calendar mode, or bring back saved settings: unlock when Shelter asks.*; on Shelter's own Power tools and app settings pages, Shelter asks for the unlock).
+- **Schedules and rules the owner made may switch modes, and that includes ending a kids mode.** For example, a "School" kids mode that a schedule switches on at 8:00, and a rule or another mode's schedule that ends it at 16:00. This is on purpose: the owner set them up, and nobody can add or change them while the kids mode is on without the owner. A schedule or rule made earlier keeps working while the kids mode is on.
+- The calendar mode is different: it does not switch modes while a kids mode is on.
+- `plus.modeApply` from a tile, a widget, a link or another app cannot leave a kids mode without the owner's unlock.
 
 ---
 
@@ -365,12 +383,37 @@ Asks the home screen app for a shortcut that unfreezes and opens a work app, wit
 |---|---|---|---|
 | `package` | text | yes | The work app. |
 | `label` | text | no | The name on the home screen; default: the app's name. |
-| `color` | text | no | `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `grey`, `#RRGGBB`, or `none` (default: the app's own icon). |
+| `color` | text | no | `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `grey`, `#RRGGBB` (the `#` may be left out), or `none` (default: the app's own icon). Always read as text, so `012345` stays a colour. |
 
 **Returns:** nothing extra; an error if the home screen app cannot add shortcuts. **Access:** main side.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.shortcut --es package com.whatsapp --es label "WhatsApp Shop" --es color orange
+```
+
+---
+
+## NFC tags for work apps
+
+NFC tags are read by the phone's NFC service, which hands them to the apps of the personal side. With this switch on, Shelter lets the work profile's apps answer as well: when a tag is read that a work app can open (a Home Assistant tag, the badge of a door app, a transit card app), Android offers that work app too, or opens it if it is the only one. Personal apps still get their tags. Off by default; also on the Power tools page.
+
+- Only work apps that are **not frozen** can be offered.
+- Tags with a type (text, a contact card, an app's own type), tags with a web address (`http`, `https`) or an app's own record type (`vnd.android.nfc`), and tags that apps read themselves (`TECH_DISCOVERED`, `TAG_DISCOVERED`) are passed on. Tags with other kinds of addresses are not.
+- Some phones' NFC service never looks into the work profile: then nothing changes.
+- Shelter clears and puts back its cross-profile rules often (each time it opens in the work profile); this one is put back with them while the switch is on.
+
+### `plus.nfcTags`
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `on` | boolean | no | `true` lets tags reach work apps, `false` stops it. Leave out to only read the switch. |
+
+**Returns:** `on` (boolean: the switch now). Error *on must be true or false* for anything else.
+**Access:** normal to read or to switch off; switching on (`on` anything but `false`) needs "delete or expose data", because it lets something from outside into the work profile.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.nfcTags
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.nfcTags --ez on true
 ```
 
 ---
@@ -404,12 +447,15 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | `withFilters` | boolean | no | Mode codes: also add the app settings it sets while it is on. Default `false`. |
 
 **Returns:** `kind` (`mode` or `rule`), `id`; for a mode also `name`, `apps` (how many of its apps were found here), `appsInCode` and `leftOut` (list of text: what the code holds but was not added: `schedule`, `kids`, `phone`, `filters`).
-**Access:** needs "delete or expose data" (an imported mode can change app settings).
+**Access:** normal. Needs "delete or expose data" when `withFilters` is sent and is not `false` (app settings can switch protections off). **App lock** when `withSchedule=true` and the code is a mode with a schedule (the mode switches on by itself later and wakes its apps). **Kids mode:** while a kids mode is on, the answer is `ok=false`, `kidsLocked=true` (a new mode or rule could end the kids mode later); on Shelter's Power tools page, Shelter asks for the owner's unlock instead. `withSchedule`, `withKids`, `withPhone` and `withFilters` must be `true` or `false` (`--ez`, or `true`/`false` as text). Anything else is taken as if the argument were left out (so `withPhone` stays `true`), but counts as `true` for the access checks above.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.setupImport --es code "SHELTER-SETUP:1:eyJraW5kIjoi..."
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.setupImport --es code "SHELTER-SETUP:1:eyJraW5kIjoi..." --ez withSchedule true
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.setupImport --es code "SHELTER-SETUP:1:eyJraW5kIjoi..." --ez withFilters true
 ```
+
+The last one needs "delete or expose data".
 
 ### `main.setupExport`
 

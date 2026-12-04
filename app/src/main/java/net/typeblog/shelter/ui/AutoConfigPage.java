@@ -112,9 +112,15 @@ public class AutoConfigPage extends PlusPage {
                 () -> confirm(getString(mMode == null ? R.string.auto_cfg_clear : R.string.auto_cfg_clear_mode),
                         getString(mMode == null ? R.string.auto_cfg_clear_confirm : R.string.auto_cfg_clear_mode_confirm, mLabel),
                         getString(R.string.auto_cfg_apply), () -> {
-                            if (mMode == null) work(FeatAuto.CFG_CLEAR, args("package", mPkg));
-                            else work(FeatAuto.MODE_FILTER, args("id", mMode, "package", mPkg, "config", ""));
-                            refresh();
+                            if (mMode == null) {
+                                work(FeatAuto.CFG_CLEAR, args("package", mPkg));
+                                refresh();
+                            } else {
+                                // While a kids mode is on, only the owner may change a mode's
+                                // app settings (asOwner asks)
+                                asOwner(FeatAuto.MODE_FILTER, args("id", mMode, "package", mPkg, "config", ""),
+                                        r -> refresh());
+                            }
                         }));
         text(screen, getString(R.string.auto_cfg_note));
     }
@@ -202,21 +208,25 @@ public class AutoConfigPage extends PlusPage {
     private void setValues(JSONObject values, boolean merge) {
         if (mMode == null) {
             work(FeatAuto.CFG_SET, args("package", mPkg, "config", values.toString(), "merge", merge));
-        } else {
-            JSONObject filter = merge ? mValues : new JSONObject();
-            try {
-                java.util.Iterator<String> keys = values.keys();
-                while (keys.hasNext()) {
-                    String k = keys.next();
-                    if (values.get(k) == JSONObject.NULL) filter.remove(k);
-                    else filter.put(k, values.get(k));
-                }
-            } catch (JSONException e) {
-                return;
-            }
-            work(FeatAuto.MODE_FILTER, args("id", mMode, "package", mPkg, "config", filter.toString()));
+            refresh();
+            return;
         }
-        refresh();
+        // A copy: if the owner's unlock is not given, the page keeps what is really set
+        JSONObject filter;
+        try {
+            filter = merge ? new JSONObject(mValues.toString()) : new JSONObject();
+            java.util.Iterator<String> keys = values.keys();
+            while (keys.hasNext()) {
+                String k = keys.next();
+                if (values.get(k) == JSONObject.NULL) filter.remove(k);
+                else filter.put(k, values.get(k));
+            }
+        } catch (JSONException e) {
+            return;
+        }
+        // While a kids mode is on, only the owner may change a mode's app settings (asOwner asks)
+        asOwner(FeatAuto.MODE_FILTER, args("id", mMode, "package", mPkg, "config", filter.toString()),
+                r -> refresh());
     }
 
     private void setValue(String key, Object value) {
