@@ -104,7 +104,7 @@
     <string name="exposure_stalker_found">On the stalkerware list: %1$s.\n\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service first.</string>
     <string name="exposure_list_failed">Could not fetch the list: %1$s</string>
     <string name="exposure_events">Tell automation apps what was found</string>
-    <string name="exposure_events_desc">Automation apps such as MacroDroid get an event with the name of each new find. Off: they only learn how many were found when they ask for a check.</string>
+    <string name="exposure_events_desc">Automation apps such as MacroDroid get an event with the name of each new find, and the names of stalkerware finds when they ask. Off: they only learn how many were found.</string>
     <string name="exposure_events_confirm">Automation events are messages that every app on this phone can receive, spyware included. With this on, an app the alert finds can learn that Shelter found it, and warn whoever installed it.\n\nSwitch this on only if an automation has to react to the name of a find.</string>
     <string name="exposure_alert_note">Alerts are notifications: anyone holding your phone may see them. Apps on the stalkerware list are checked only after you fetched the list once.</string>
     <string name="exposure_alert_channel">Safety alerts</string>
@@ -303,4 +303,29 @@
     <string name="exposure_contacts_callerid_desc">Calls show names that are stored only in the work profile.</string>
     <string name="exposure_contacts_car">Share work contacts with the car</string>
     <string name="exposure_contacts_car_desc">Car kits and other Bluetooth devices may read work contacts.</string>
+    <string name="exposure_contacts_apps">Exceptions for single apps</string>
+    <string name="exposure_contacts_search_apps">Apps that may search anyway</string>
+    <string name="exposure_contacts_search_apps_desc">While search is switched off, these personal apps may still search work contacts</string>
+    <string name="exposure_contacts_callerid_apps">Apps that may show names anyway</string>
+    <string name="exposure_contacts_callerid_apps_desc">While names on calls are switched off, these personal apps may still show them</string>
+    <string name="exposure_contacts_apps_some">Allowed anyway: %1$s</string>
+    <string name="exposure_contacts_apps_note">Pick the phone app to see work names on calls, and the phone or messages app to find work contacts. The exceptions only count while the switch above them is off.</string>
+    <string name="exposure_phone_app">phone app</string>
+    <string name="exposure_sms_app">messages app</string>
+    <string name="exposure_no_personal_apps">No personal apps found.</string>
+    <string name="exposure_leak_callerid_some">Only the apps you picked show work names on calls: %1$s</string>
+    <string name="exposure_leak_search_some">Only the apps you picked can find work contacts: %1$s</string>
+
+    <!-- Disguised notifications -->
+    <string name="exposure_disguise">Disguised notifications</string>
+    <string name="exposure_disguise_apps">Apps to disguise</string>
+    <string name="exposure_disguise_apps_desc">Pick work apps whose notifications should only say \"New message\"</string>
+    <string name="exposure_disguise_title">New message</string>
+    <string name="exposure_disguise_channel">Disguised notifications</string>
+    <string name="exposure_disguise_channel_quiet">Disguised notifications, quiet</string>
+    <string name="exposure_disguise_access">Give Shelter notification access</string>
+    <string name="exposure_disguise_access_desc">Shelter needs it in the work profile to swap these notifications. Until then they show as they come.</string>
+    <string name="exposure_disguise_post">Let Shelter show notifications in the work profile</string>
+    <string name="exposure_disguise_post_desc">Shelter shows the neutral copies itself. Until it may, these notifications show as they come.</string>
+    <string name="exposure_disguise_note">Shelter swaps each notification of these apps for a neutral \"New message\" that opens the same place. Ongoing ones, calls and alarms stay as they are. The copy has no reply buttons, and it is not copied to the personal side, the watch or the history. Apps you muted or put in the digest are left to those. Nothing is lost: if Shelter cannot show the copy, the notification stays as it came.</string>
 </resources>

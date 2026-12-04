@@ -13,6 +13,7 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.ChangedPackages;
 import android.content.pm.PackageInfo;
@@ -22,9 +23,12 @@ import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.os.Looper;
 import android.os.UserManager;
 import android.provider.Settings;
+import android.service.notification.NotificationListenerService;
+import android.service.notification.StatusBarNotification;
 import android.view.accessibility.AccessibilityManager;
 import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
@@ -55,6 +59,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -65,8 +70,9 @@ import java.util.Set;
 // Commands of this group are named "plus.<name>" (work profile) or "main.<name>" (personal side).
 //
 // Work profile: the scam shield, the keyboard guard, the accessibility lock, the AI and
-// streaming shield, password managers, the local network switch, work contacts in the car, and
-// the work half of the exposure and leak checks.
+// streaming shield, password managers, the local network switch, work contacts (in the car, and
+// the personal apps that may still see them), disguised notifications, and the work half of the
+// exposure and leak checks.
 // Personal side: the other half of those checks, the spyware and remote-access alert (a job that
 // wakes up when accessibility, notification access or the keyboards change, and every half hour),
 // the public stalkerware list, the safety plan's own steps and the contacts search switch.
@@ -86,6 +92,8 @@ public final class FeatExposure extends FeatureGroup {
     public static final String LOCAL_NETWORK = "plus.localNetwork";
     public static final String BT_CONTACTS = "plus.bluetoothContacts";
     public static final String CALENDAR_HIDE = "plus.calendarHide";
+    public static final String CONTACTS_APPS = "plus.contactsApps";
+    public static final String DISGUISE = "plus.disguise";
 
     // ---- commands, personal side ----
     public static final String M_EXPOSURE = "main.exposure";
@@ -107,7 +115,13 @@ public final class FeatExposure extends FeatureGroup {
     static final String PREF_BANKING = "exposure_banking";
     static final String PREF_LOCALNET = "exposure_local_network";
     static final String PREF_LOCALNET_DENIED = "exposure_local_network_denied"; // apps this switch refused
-    static final String PREF_LOCALNET_SEQ = "exposure_local_network_seq";
+    static final String PREF_LOCALNET_SEQ = "exposure_local_network_seq";      // Android's change counter...
+    static final String PREF_LOCALNET_BOOT = "exposure_local_network_seq_boot"; // ...and the boot it counts in
+    // Android 14+: personal apps that may still search work contacts / show work names on calls
+    // while Shelter's switch blocks the others
+    static final String PREF_CONTACTS_APPS = "exposure_contacts_apps";
+    static final String PREF_CALLERID_APPS = "exposure_callerid_apps";
+    static final String PREF_DISGUISE = "exposure_disguise";                   // work apps whose notifications are disguised
 
     // ---- what is kept, personal side ----
     static final String PREF_WATCH = "exposure_watch";
@@ -152,6 +166,16 @@ public final class FeatExposure extends FeatureGroup {
     private static final String CHANNEL = "plus_alerts";
     private static final int ID_ALERT = 0x5e2000;   // + a hash of what the alert is about
 
+    // Disguised notifications (work profile): Shelter's neutral copies. Each copy's tag is
+    // DISGUISE_TAG + the original's key, so every original has its own copy.
+    private static final String CH_DISGUISE = "exposure_disguise";
+    private static final String CH_DISGUISE_QUIET = "exposure_disguise_quiet";
+    private static final String DISGUISE_TAG = "exposure_disguise:";
+    private static final int ID_DISGUISE = 0x5e3000;
+    private static final String EXTRA_DISGUISED = "net.typeblog.shelter.exposure.from";   // "package|group"
+    // Android drops new notifications of an app that already shows 50: leave room for Shelter's own
+    private static final int DISGUISE_ROOM = 40;
+
     // ------------------------------------------------------------------------------------------
     // The group's place in Shelter's core
     // ------------------------------------------------------------------------------------------
@@ -185,6 +209,10 @@ public final class FeatExposure extends FeatureGroup {
                 return bluetoothContacts(context, args);
             case CALENDAR_HIDE:
                 return calendarHide(context);
+            case CONTACTS_APPS:
+                return contactsApps(context, args);
+            case DISGUISE:
+                return disguise(context, args);
             default:
                 return null;
         }
@@ -194,7 +222,7 @@ public final class FeatExposure extends FeatureGroup {
     public Bundle handleMain(Context context, String method, Bundle args) {
         switch (method) {
             case M_EXPOSURE:
-                return personalReport(context);
+                return personalReport(context, fromUi(args));
             case M_WATCH:
                 return watch(context, args);
             case M_CHECK:
@@ -216,67 +244,162 @@ public final class FeatExposure extends FeatureGroup {
         }
     }
 
+    // Access for automation apps (Api.access). Decided from the command and its arguments only,
+    // as both profiles must come to the same answer. Reads and calls that only add protection are
+    // normal; anything that can take a protection away, let more apps see work data, or name what
+    // the alert found is "delete/expose". Anything unexpected counts as the dangerous case.
     @Override
-    public Set<String> dangerousCommands() {
-        // Each of these can also switch a protection off (and so let something see in again);
-        // M_EVENTS can make the alert's finds readable by every app on the phone
-        return new HashSet<>(Arrays.asList(SCAM_SHIELD, KEYBOARD_GUARD, A11Y_LOCK, AI_SHIELD, PASSWORD_POLICY,
-                LOCAL_NETWORK, BT_CONTACTS, M_WATCH, M_EVENTS, M_CONTACTS_SEARCH));
+    public boolean isDangerous(String method, Bundle args) {
+        switch (method) {
+            case SCAM_SHIELD:
+            case LOCAL_NETWORK:
+            case M_WATCH:
+                // Switching on only adds protection (the shield's "keep" list only matters for an
+                // accessibility lock it sets where there was none)
+                return !Boolean.TRUE.equals(args.get("on"));
+            case KEYBOARD_GUARD:
+            case A11Y_LOCK:
+                // On with what is allowed now is stricter; a list of packages may let new ones in
+                return !Boolean.TRUE.equals(args.get("on")) || hasItems(args, "packages");
+            case AI_SHIELD:
+                // true blocks; false hands the choice back to Android
+                for (String key : AI_KEYS) {
+                    if (args.containsKey(key) && !Boolean.TRUE.equals(args.get(key))) return true;
+                }
+                return false;
+            case PASSWORD_POLICY:
+                // Only "autofill=false" is plain protection; a passkey mode may widen the list
+                if (args.containsKey("mode")) return true;
+                return args.containsKey("autofill") && !Boolean.FALSE.equals(args.get("autofill"));
+            case BT_CONTACTS:
+            case M_CONTACTS_SEARCH:
+            case M_EVENTS:
+                // on=true lets work contacts out, or lets events name the alert's finds
+                return !Boolean.FALSE.equals(args.get("on"));
+            case BANKING_APPS:
+            case DISGUISE:
+                // Reading is fine; a new list can leave apps out (no freeze in a scam call, the
+                // full text of their notifications on the screen again)
+                return args.containsKey("packages");
+            case CONTACTS_APPS:
+                // Each app on these lists may see work contacts; emptying them is fine
+                return hasItems(args, "searchPackages") || hasItems(args, "callerIdPackages");
+            default:
+                return false;
+        }
     }
 
-    // Work profile: the local network switch has to see new apps as they arrive
+    // Does an argument name at least one package? (Anything that is not clearly empty counts.)
+    private static boolean hasItems(Bundle args, String key) {
+        if (!args.containsKey(key)) return false;
+        Object v = args.get(key);
+        if (v == null) return false;
+        if (v instanceof String) return !((String) v).trim().isEmpty();
+        if (v instanceof String[]) {
+            for (String s : (String[]) v) if (s != null && !s.trim().isEmpty()) return true;
+            return false;
+        }
+        if (v instanceof Collection) return !((Collection<?>) v).isEmpty();
+        return true;
+    }
+
+    // Shelter's own pages say fromUi (other apps cannot: Api.argsFrom removes it)
+    private static boolean fromUi(Bundle args) {
+        return args != null && args.getBoolean("fromUi", false);
+    }
+
+    // No slowCommands(): main.stalkerwareCheck and main.exposureCheckNow already answer other apps
+    // at once and report through an event. That is on purpose: an answer is a broadcast too, and
+    // the event leaves the names of finds out (forEvent). No textArgs(): the text arguments here
+    // are package names and step names, which never look like a number or true / false.
+
+    // Work profile: the local network switch has to hear about apps as they are installed
+    // (onPackageAdded only arrives while the watcher runs)
     @Override
     public boolean wantsWatcher() {
         return Build.VERSION.SDK_INT >= ANDROID_17 && Plus.store().getBoolean(PREF_LOCALNET, false);
     }
 
-    private static long sLastNewAppLook = 0;
-
+    // Work profile: a new or updated app. An update can add the local network permission, so
+    // both count. Safe to run twice.
     @Override
-    public void onTick(Context context, long now) {
-        if (!wantsWatcher() || now - sLastNewAppLook < 30_000L) return;
-        sLastNewAppLook = now;
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
-        PackageManager pm = context.getPackageManager();
-        // Only what changed since the last look: cheap enough to ask every half minute
-        ChangedPackages changed = pm.getChangedPackages(Plus.store().getInt(PREF_LOCALNET_SEQ, 0));
-        if (changed == null) return;
-        Plus.store().setInt(PREF_LOCALNET_SEQ, changed.getSequenceNumber());
-        final List<String> packages = changed.getPackageNames();
-        if (packages.isEmpty()) return;
-        // The ticks run on the main thread; listing the apps is slower, so it is done aside
+    public void onPackageAdded(Context context, String pkg, boolean replacing) {
+        if (!wantsWatcher()) return;
         final Context app = context.getApplicationContext();
         new Thread(() -> {
             try {
                 // Only the apps the first pass looks at too (Plus.userApps): not the system's own
                 // apps and not Play services or WebView, which other apps need to reach nearby devices
-                Set<String> eligible = new HashSet<>();
-                for (ApplicationInfo info : Plus.userApps(app)) eligible.add(info.packageName);
-                for (String pkg : packages) {
-                    if (eligible.contains(pkg)) denyLocalNetwork(app, pkg);
+                for (ApplicationInfo info : Plus.userApps(app)) {
+                    if (info.packageName.equals(pkg)) {
+                        denyLocalNetwork(app, pkg);
+                        break;
+                    }
                 }
             } catch (RuntimeException e) {
-                DebugLog.e("Exposure: local network switch could not look at new apps", e);
+                DebugLog.e("Exposure: local network switch could not look at " + pkg, e);
+            }
+        }).start();
+    }
+
+    private static long sLastLocalNetLook = 0;
+
+    // Work profile: installs are reported as they happen (onPackageAdded). Apps installed while
+    // the watcher was not running are caught up here: when the process starts, and about every
+    // half hour after that (only what changed since the last look is read).
+    @Override
+    public void onTick(Context context, long now) {
+        if (!wantsWatcher() || now - sLastLocalNetLook < 30 * 60_000L) return;
+        catchUpLocalNetworkAside(context);
+    }
+
+    private static void catchUpLocalNetworkAside(Context context) {
+        sLastLocalNetLook = System.currentTimeMillis();
+        final Context app = context.getApplicationContext();
+        new Thread(() -> {
+            try {
+                catchUpLocalNetwork(app);
+            } catch (RuntimeException e) {
+                DebugLog.e("Exposure: local network switch could not catch up", e);
             }
         }).start();
     }
 
     @Override
+    public void onProcessStart(Context context) {
+        if (!Utility.isProfileOwner(context)) return;
+        if (wantsWatcher()) catchUpLocalNetworkAside(context);
+        watchCallerIdSwitch(context);
+    }
+
+    @Override
     public void onReschedule(Context context) {
         if (Utility.isProfileOwner(context)) {
-            // After a reboot the change counter starts again from zero: look at every app once
-            if (wantsWatcher()) {
-                new Thread(() -> {
-                    try {
-                        applyLocalNetworkAll(context);
-                    } catch (RuntimeException e) {
-                        DebugLog.e("Exposure: local network switch could not be applied", e);
-                    }
-                }).start();
-            }
+            // After a reboot the change counter starts again from zero: the catch-up then looks
+            // at every app once
+            if (wantsWatcher()) catchUpLocalNetworkAside(context);
         } else if (Plus.store().getBoolean(PREF_WATCH, false)) {
             scheduleJobs(context);
         }
+    }
+
+    // Work profile: Shelter's core has just written its own all-or-nothing contacts and caller-ID
+    // values. Put the per-app exceptions back.
+    @Override
+    public void onPoliciesEnforced(Context context) {
+        applyContactsPolicies(context);
+    }
+
+    @Override
+    public boolean onNotificationPosted(Context context, StatusBarNotification sbn,
+                                        NotificationListenerService service) {
+        return disguiseIfChosen(context, sbn, service);
+    }
+
+    @Override
+    public void onNotificationRemoved(Context context, StatusBarNotification sbn,
+                                      NotificationListenerService service) {
+        sDisguised.remove(sbn.getKey());
     }
 
     // ------------------------------------------------------------------------------------------
@@ -383,8 +506,8 @@ public final class FeatExposure extends FeatureGroup {
         } else {
             r.putString("calendar", "none");
         }
-        r.putString("contactsSearch", contactsSearchState(dpm, admin));
-        r.putBoolean("callerIdBlocked", ProfilePolicies.get(ProfilePolicies.BLOCK_CALLER_ID));
+        contactsState(context, r);
+        disguiseState(context, r);
         try {
             r.putBoolean("bluetoothContactsBlocked", dpm.getBluetoothContactSharingDisabled(admin));
         } catch (RuntimeException e) {
@@ -441,23 +564,39 @@ public final class FeatExposure extends FeatureGroup {
         return r;
     }
 
+    // all, none or some, from an Android 14 package policy (null: the older on/off value decides)
+    private static String policyState(android.app.admin.PackagePolicy p, boolean blockedWithout) {
+        if (p == null) return blockedWithout ? "none" : "all";
+        boolean empty = p.getPackageNames().isEmpty();
+        if (p.getPolicyType() == android.app.admin.PackagePolicy.PACKAGE_POLICY_BLOCKLIST) {
+            return empty ? "all" : "some";
+        }
+        return empty && p.getPolicyType() == android.app.admin.PackagePolicy.PACKAGE_POLICY_ALLOWLIST
+                ? "none" : "some";
+    }
+
     // Who may search the work contacts from personal apps: all, none or some
     @SuppressWarnings("deprecation")
     private static String contactsSearchState(DevicePolicyManager dpm, ComponentName admin) {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                android.app.admin.PackagePolicy p = dpm.getManagedProfileContactsAccessPolicy();
-                if (p == null) return "all";
-                boolean empty = p.getPackageNames().isEmpty();
-                if (p.getPolicyType() == android.app.admin.PackagePolicy.PACKAGE_POLICY_BLOCKLIST) {
-                    return empty ? "all" : "some";
-                }
-                return empty && p.getPolicyType() == android.app.admin.PackagePolicy.PACKAGE_POLICY_ALLOWLIST
-                        ? "none" : "some";
+                return policyState(dpm.getManagedProfileContactsAccessPolicy(),
+                        SettingsManager.getInstance().getBlockContactsSearchingEnabled());
             }
             return dpm.getCrossProfileContactsSearchDisabled(admin) ? "none" : "all";
         } catch (RuntimeException e) {
             return "all";
+        }
+    }
+
+    // Which personal apps get work names on incoming calls: all, none or some
+    private static String callerIdState(DevicePolicyManager dpm) {
+        boolean blocked = ProfilePolicies.get(ProfilePolicies.BLOCK_CALLER_ID);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return blocked ? "none" : "all";
+        try {
+            return policyState(dpm.getManagedProfileCallerIdAccessPolicy(), blocked);
+        } catch (RuntimeException e) {
+            return blocked ? "none" : "all";
         }
     }
 
@@ -1046,13 +1185,39 @@ public final class FeatExposure extends FeatureGroup {
         }
     }
 
-    static void applyLocalNetworkAll(Context context) {
+    private static int bootCount(Context context) {
+        return Settings.Global.getInt(context.getContentResolver(), Settings.Global.BOOT_COUNT, -1);
+    }
+
+    // Every app once. The change counter is read first, so that an app installed while this runs
+    // is still seen by the next catch-up.
+    static synchronized void applyLocalNetworkAll(Context context) {
+        ChangedPackages before = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? context.getPackageManager().getChangedPackages(0) : null;
         for (ApplicationInfo info : Plus.userApps(context)) denyLocalNetwork(context, info.packageName);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            // Start counting changes from now
-            ChangedPackages now = context.getPackageManager().getChangedPackages(0);
-            if (now != null) Plus.store().setInt(PREF_LOCALNET_SEQ, now.getSequenceNumber());
+        if (before != null) {
+            Plus.store().setInt(PREF_LOCALNET_SEQ, before.getSequenceNumber());
+            Plus.store().setInt(PREF_LOCALNET_BOOT, bootCount(context));
         }
+    }
+
+    // Apps installed or updated since the last look. Android's change counter starts again at
+    // every boot, so after a reboot (or the first time) every app is looked at once.
+    static synchronized void catchUpLocalNetwork(Context context) {
+        if (Build.VERSION.SDK_INT < ANDROID_17 || !Plus.store().getBoolean(PREF_LOCALNET, false)) return;
+        int boot = bootCount(context);
+        if (boot < 0 || boot != Plus.store().getInt(PREF_LOCALNET_BOOT, -1)) {
+            applyLocalNetworkAll(context);
+            return;
+        }
+        ChangedPackages changed = context.getPackageManager().getChangedPackages(Plus.store().getInt(PREF_LOCALNET_SEQ, 0));
+        if (changed == null) return;   // nothing new
+        Set<String> eligible = new HashSet<>();
+        for (ApplicationInfo info : Plus.userApps(context)) eligible.add(info.packageName);
+        for (String pkg : changed.getPackageNames()) {
+            if (eligible.contains(pkg)) denyLocalNetwork(context, pkg);
+        }
+        Plus.store().setInt(PREF_LOCALNET_SEQ, changed.getSequenceNumber());
     }
 
     private static Bundle localNetwork(Context context, Bundle args) {
@@ -1106,7 +1271,114 @@ public final class FeatExposure extends FeatureGroup {
         } catch (RuntimeException e) {
             return PlusCommands.error(e.toString());
         }
+        // The guide group's sharing keeper keeps this choice instead of putting the old list back
+        FeatGuide.sharingChangedByUser(context, FeatGuide.SHARING_CALENDAR, null, false);
         return PlusCommands.ok();
+    }
+
+    // ---- Android 14+: personal apps that may still see work contacts ----
+    //
+    // Shelter's own switches ("Block contacts searching", "Show work names on incoming calls")
+    // are all or nothing, and the core writes them again each time it enforces its policies. While
+    // a switch blocks, the apps on these lists are let through anyway. While it allows, the lists
+    // do nothing. So a list can only ever let fewer apps see work contacts than the switch alone
+    // would when it is off; if the lists are lost for a moment, every app is blocked (never the
+    // other way round).
+
+    // Package names only: anything else is dropped
+    private static Set<String> packageSet(Bundle args, String key) {
+        Set<String> out = new HashSet<>();
+        for (String s : strings(args, key)) if (s.matches("[A-Za-z0-9_.]+")) out.add(s);
+        return out;
+    }
+
+    private static boolean samePolicy(android.app.admin.PackagePolicy p, int type, Set<String> packages) {
+        return p != null && p.getPolicyType() == type && p.getPackageNames().equals(packages);
+    }
+
+    // Put the lists back after the core wrote its own values. Cheap when nothing changed (two
+    // reads). Any thread; safe to call any number of times.
+    static synchronized void applyContactsPolicies(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || !Utility.isProfileOwner(context)) return;
+        DevicePolicyManager dpm = Plus.dpm(context);
+        int allow = android.app.admin.PackagePolicy.PACKAGE_POLICY_ALLOWLIST;
+        try {
+            if (SettingsManager.getInstance().getBlockContactsSearchingEnabled()) {
+                Set<String> apps = Plus.getSet(PREF_CONTACTS_APPS);
+                android.app.admin.PackagePolicy now = dpm.getManagedProfileContactsAccessPolicy();
+                // No list and no policy: Android's older on/off value blocks everyone already
+                if (!(apps.isEmpty() && now == null) && !samePolicy(now, allow, apps)) {
+                    dpm.setManagedProfileContactsAccessPolicy(new android.app.admin.PackagePolicy(allow, apps));
+                }
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Exposure: could not put back the apps that may search work contacts", e);
+        }
+        try {
+            if (ProfilePolicies.get(ProfilePolicies.BLOCK_CALLER_ID)) {
+                Set<String> apps = Plus.getSet(PREF_CALLERID_APPS);
+                android.app.admin.PackagePolicy now = dpm.getManagedProfileCallerIdAccessPolicy();
+                if (!(apps.isEmpty() && now == null) && !samePolicy(now, allow, apps)) {
+                    dpm.setManagedProfileCallerIdAccessPolicy(new android.app.admin.PackagePolicy(allow, apps));
+                }
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Exposure: could not put back the apps that may show work names on calls", e);
+        }
+    }
+
+    // ProfilePolicies.set(BLOCK_CALLER_ID) writes the caller-ID value without calling
+    // onPoliciesEnforced (Shelter's settings page, the setPolicy command, a team kit...). Watch the
+    // stored switch instead and put the list back a moment later, once set() has written its own
+    // value. The key is how ProfilePolicies stores the switch ("policy_" + its name) in Shelter's
+    // preferences file ("prefs", see LocalStorageManager).
+    private static final String CALLER_ID_KEY = "policy_" + ProfilePolicies.BLOCK_CALLER_ID;
+    // Held here: Android keeps only a weak reference to preference listeners
+    private static SharedPreferences.OnSharedPreferenceChangeListener sCallerIdWatch;
+
+    private static synchronized void watchCallerIdSwitch(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || sCallerIdWatch != null) return;
+        final Context app = context.getApplicationContext();
+        final Handler main = new Handler(Looper.getMainLooper());
+        final Runnable again = () -> {
+            try {
+                applyContactsPolicies(app);
+            } catch (RuntimeException e) {
+                DebugLog.e("Exposure: could not put back the caller ID list", e);
+            }
+        };
+        sCallerIdWatch = (prefs, key) -> {
+            if (!CALLER_ID_KEY.equals(key) || Plus.getSet(PREF_CALLERID_APPS).isEmpty()) return;
+            main.removeCallbacks(again);
+            main.postDelayed(again, 1500);
+        };
+        app.getSharedPreferences("prefs", Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(sCallerIdWatch);
+    }
+
+    private static void contactsState(Context context, Bundle r) {
+        DevicePolicyManager dpm = Plus.dpm(context);
+        r.putBoolean("contactsAppsAvailable", Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE);
+        r.putString("contactsSearch", contactsSearchState(dpm, Plus.admin(context)));
+        r.putBoolean("contactsSearchBlocked", SettingsManager.getInstance().getBlockContactsSearchingEnabled());
+        r.putStringArray("contactsSearchApps", array(Plus.getSet(PREF_CONTACTS_APPS)));
+        r.putString("callerId", callerIdState(dpm));
+        r.putBoolean("callerIdBlocked", ProfilePolicies.get(ProfilePolicies.BLOCK_CALLER_ID));
+        r.putStringArray("callerIdApps", array(Plus.getSet(PREF_CALLERID_APPS)));
+    }
+
+    // Read or replace the lists, and put them in place (also on a plain read: it puts back what
+    // something else may have overwritten)
+    private static Bundle contactsApps(Context context, Bundle args) {
+        boolean search = args.containsKey("searchPackages"), callerId = args.containsKey("callerIdPackages");
+        if ((search || callerId) && Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            return PlusCommands.error(needs(context, 14));
+        }
+        if (search) Plus.putSet(PREF_CONTACTS_APPS, packageSet(args, "searchPackages"));
+        if (callerId) Plus.putSet(PREF_CALLERID_APPS, packageSet(args, "callerIdPackages"));
+        applyContactsPolicies(context);
+        Bundle r = PlusCommands.ok();
+        contactsState(context, r);
+        return r;
     }
 
     // Personal side: the existing "block contacts searching" setting. Shelter hands it to the work
@@ -1124,6 +1396,302 @@ public final class FeatExposure extends FeatureGroup {
         Bundle r = PlusCommands.ok();
         r.putBoolean("on", on);
         return r;
+    }
+
+    // ------------------------------------------------------------------------------------------
+    // Work profile: disguised notifications. For the work apps you pick, Shelter swaps each
+    // notification for a neutral "New message" that opens the same place when tapped. Nothing is
+    // ever lost: the copy is posted first, and the original is only taken away once Android shows
+    // the copy. Whatever Shelter cannot copy safely stays as it came.
+    // ------------------------------------------------------------------------------------------
+
+    // Originals this group took away, until Android reports them gone (main thread only)
+    private static final Set<String> sDisguised = new LinkedHashSet<>();
+    // "package|group" -> when its last copy was posted (main thread only)
+    private static final Map<String, Long> sRecentCopies = new HashMap<>();
+
+    private static void disguiseState(Context context, Bundle r) {
+        r.putStringArray("disguiseApps", array(Plus.getSet(PREF_DISGUISE)));
+        r.putBoolean("notificationAccess", WorkNotificationService.sConnected);
+        r.putBoolean("disguiseCanPost", canPost(context, CH_DISGUISE, false));
+    }
+
+    private static Bundle disguise(Context context, Bundle args) {
+        if (args.containsKey("packages")) {
+            Set<String> apps = packageSet(args, "packages");
+            apps.remove(context.getPackageName());
+            Plus.putSet(PREF_DISGUISE, apps);
+        }
+        Bundle r = PlusCommands.ok();
+        Bundle state = new Bundle();
+        disguiseState(context, state);
+        r.putStringArray("packages", state.getStringArray("disguiseApps"));
+        r.putBoolean("notificationAccess", state.getBoolean("notificationAccess"));
+        r.putBoolean("canPost", state.getBoolean("disguiseCanPost"));
+        return r;
+    }
+
+    private static void disguiseChannels(Context context, NotificationManager nm) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        if (nm.getNotificationChannel(CH_DISGUISE) == null) {
+            nm.createNotificationChannel(new NotificationChannel(CH_DISGUISE,
+                    context.getString(R.string.exposure_disguise_channel), NotificationManager.IMPORTANCE_HIGH));
+        }
+        if (nm.getNotificationChannel(CH_DISGUISE_QUIET) == null) {
+            nm.createNotificationChannel(new NotificationChannel(CH_DISGUISE_QUIET,
+                    context.getString(R.string.exposure_disguise_channel_quiet), NotificationManager.IMPORTANCE_LOW));
+        }
+    }
+
+    // Will a notification of Shelter's on this channel be shown? create: make the channels first
+    // (a report only looks: a channel that does not exist yet is made, switched on, at first use)
+    private static boolean canPost(Context context, String channel, boolean create) {
+        try {
+            NotificationManager nm = context.getSystemService(NotificationManager.class);
+            if (!nm.areNotificationsEnabled()) return false;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && nm.areNotificationsPaused()) return false;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                if (create) disguiseChannels(context, nm);
+                NotificationChannel ch = nm.getNotificationChannel(channel);
+                if (ch == null) return !create;
+                if (ch.getImportance() == NotificationManager.IMPORTANCE_NONE) return false;
+            }
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    // Notifications Shelter leaves alone: ones that cannot be swiped away (calls, music, apps
+    // running in the background), alarms and timers, maps, downloads, bubbles, and Android's own
+    // bundle of an app's notifications
+    private static boolean disguisable(StatusBarNotification sbn) {
+        Notification n = sbn.getNotification();
+        if (n == null || !sbn.isClearable()) return false;
+        if ((n.flags & (Notification.FLAG_ONGOING_EVENT | Notification.FLAG_NO_CLEAR
+                | Notification.FLAG_FOREGROUND_SERVICE)) != 0) return false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && (n.flags & Notification.FLAG_BUBBLE) != 0) return false;
+        if (n.fullScreenIntent != null) return false;
+        if ("ranker_group".equals(sbn.getTag())) return false;
+        String c = n.category;
+        return !(Notification.CATEGORY_CALL.equals(c) || Notification.CATEGORY_ALARM.equals(c)
+                || Notification.CATEGORY_NAVIGATION.equals(c) || Notification.CATEGORY_TRANSPORT.equals(c)
+                || Notification.CATEGORY_PROGRESS.equals(c) || Notification.CATEGORY_SERVICE.equals(c));
+    }
+
+    // The hook (main thread). true: taken over, Shelter's other notification features skip it.
+    private static boolean disguiseIfChosen(Context context, StatusBarNotification sbn,
+                                            NotificationListenerService service) {
+        String pkg = sbn.getPackageName();
+        if (!Plus.getSet(PREF_DISGUISE).contains(pkg)) return false;
+        // Muted apps and apps in the digest are left to those features (a message that breaks
+        // through, or one the digest gives back, then shows as it came)
+        if (Plus.getSet(WorkNotificationService.PREF_MUTED).contains(pkg)) return false;
+        if (NotifyDigest.on() && NotifyDigest.appIncluded(pkg)) return false;
+        if (Plus.getObject(NotifyDigest.PREF_HELD).has(sbn.getKey())) return false;
+        if (!disguisable(sbn)) return false;
+        try {
+            if ((sbn.getNotification().flags & Notification.FLAG_GROUP_SUMMARY) != 0) {
+                return disguiseSummary(context, sbn, service);
+            }
+            return disguiseOne(context, sbn, service);
+        } catch (RuntimeException e) {
+            // Whatever went wrong, the original is still there unless the copy was posted
+            DebugLog.e("Exposure: could not disguise a notification of " + pkg, e);
+            return false;
+        }
+    }
+
+    // Other notifications of a summary's group (the ones Android takes away with the summary)
+    private static List<StatusBarNotification> groupOf(StatusBarNotification summary, NotificationListenerService service) {
+        List<StatusBarNotification> out = new ArrayList<>();
+        String group = summary.getNotification().getGroup();
+        StatusBarNotification[] active = service.getActiveNotifications();
+        if (group == null || active == null) return out;
+        for (StatusBarNotification other : active) {
+            if (other.getKey().equals(summary.getKey()) || !summary.getPackageName().equals(other.getPackageName())) continue;
+            Notification on = other.getNotification();
+            if (on == null || (on.flags & Notification.FLAG_GROUP_SUMMARY) != 0 || !group.equals(on.getGroup())) continue;
+            out.add(other);
+        }
+        return out;
+    }
+
+    private static boolean ongoing(StatusBarNotification sbn) {
+        return (sbn.getNotification().flags & Notification.FLAG_ONGOING_EVENT) != 0;
+    }
+
+    // A group's summary. Taking it away takes its whole group with it (except ongoing ones): so
+    // first every message of the group that is still shown as it came gets its copy. If one
+    // cannot, the summary stays.
+    private static boolean disguiseSummary(Context context, StatusBarNotification sbn,
+                                           NotificationListenerService service) {
+        String pkg = sbn.getPackageName();
+        String group = sbn.getNotification().getGroup();
+        if (group == null) return disguiseOne(context, sbn, service);
+        for (StatusBarNotification other : groupOf(sbn, service)) {
+            if (ongoing(other) || sDisguised.contains(other.getKey())) continue;
+            if (!disguisable(other) || !disguiseOne(context, other, service)) return false;
+        }
+        if (hasCopy(context, pkg, group, true)) {
+            // Its messages have their copies: the summary itself goes without one, once they show
+            remember(sbn.getKey());
+            takeAwayWhenShown(context, service, sbn.getKey(), null, sbn, 0);
+            return true;
+        }
+        // A summary with nothing under it is the news itself
+        return disguiseOne(context, sbn, service);
+    }
+
+    // Is a copy of this app's group shown? recent: also count one posted a moment ago, which
+    // Android may not list yet
+    private static boolean hasCopy(Context context, String pkg, String group, boolean recent) {
+        String from = pkg + "|" + group;
+        Long posted = sRecentCopies.get(from);
+        if (recent && posted != null && android.os.SystemClock.elapsedRealtime() - posted < 10_000L) return true;
+        for (StatusBarNotification mine : context.getSystemService(NotificationManager.class).getActiveNotifications()) {
+            if (mine.getTag() == null || !mine.getTag().startsWith(DISGUISE_TAG)) continue;
+            Bundle e = mine.getNotification().extras;
+            if (e != null && from.equals(e.getString(EXTRA_DISGUISED))) return true;
+        }
+        return false;
+    }
+
+    private static boolean copyShown(Context context, String tag) {
+        for (StatusBarNotification mine : context.getSystemService(NotificationManager.class).getActiveNotifications()) {
+            if (tag.equals(mine.getTag())) return true;
+        }
+        return false;
+    }
+
+    private static final Handler sMain = new Handler(Looper.getMainLooper());
+    private static final long[] SHOWN_CHECKS = {100, 300, 600, 1000};   // ms between looks
+
+    // Android posts a notification a moment after it is handed over. Take the original away only
+    // once its copy is really shown (copyTag), or, for a summary (copyTag null), once every
+    // message Android would take away with it has its copy shown. Otherwise, after about two
+    // seconds, the original stays: shown twice at worst, never lost.
+    private static void takeAwayWhenShown(Context context, NotificationListenerService service, String key,
+                                          String copyTag, StatusBarNotification summary, int attempt) {
+        final Context app = context.getApplicationContext();
+        sMain.postDelayed(() -> {
+            boolean ready;
+            try {
+                if (copyTag != null) {
+                    ready = copyShown(app, copyTag);
+                } else {
+                    ready = hasCopy(app, summary.getPackageName(), summary.getNotification().getGroup(), false);
+                    for (StatusBarNotification other : groupOf(summary, service)) {
+                        if (!ongoing(other) && !copyShown(app, DISGUISE_TAG + other.getKey())) ready = false;
+                    }
+                }
+                if (ready) {
+                    service.cancelNotification(key);
+                    return;
+                }
+            } catch (RuntimeException e) {
+                // The listener went away: the original stays
+                sDisguised.remove(key);
+                DebugLog.e("Exposure: a disguised notification stays as it came", e);
+                return;
+            }
+            if (attempt + 1 < SHOWN_CHECKS.length) {
+                takeAwayWhenShown(app, service, key, copyTag, summary, attempt + 1);
+            } else {
+                sDisguised.remove(key);
+                DebugLog.d("Exposure: the copy did not show; the original notification stays");
+            }
+        }, SHOWN_CHECKS[attempt]);
+    }
+
+    // Was the original quiet (no sound, no pop-up)? Then so is the copy.
+    @SuppressWarnings("deprecation")
+    private static boolean quiet(StatusBarNotification sbn, NotificationListenerService service) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                NotificationListenerService.Ranking rank = new NotificationListenerService.Ranking();
+                if (service.getCurrentRanking().getRanking(sbn.getKey(), rank)) {
+                    return rank.getImportance() <= NotificationManager.IMPORTANCE_LOW;
+                }
+            } catch (RuntimeException e) {
+                // Not known: as if it was not quiet
+            }
+            return false;
+        }
+        return sbn.getNotification().priority <= Notification.PRIORITY_LOW;
+    }
+
+    private static void remember(String key) {
+        sDisguised.add(key);
+        // Removals Android did not report (the listener was disconnected) must not pile up
+        Iterator<String> it = sDisguised.iterator();
+        while (sDisguised.size() > 500 && it.hasNext()) {
+            it.next();
+            it.remove();
+        }
+    }
+
+    // Post the neutral copy, then take the original away once the copy shows. Returns false (and
+    // leaves the original alone) if the copy cannot be shown.
+    @SuppressWarnings("deprecation")
+    private static boolean disguiseOne(Context context, StatusBarNotification sbn, NotificationListenerService service) {
+        Notification n = sbn.getNotification();
+        String pkg = sbn.getPackageName();
+        boolean quiet = quiet(sbn, service);
+        String channel = quiet ? CH_DISGUISE_QUIET : CH_DISGUISE;
+        if (!canPost(context, channel, true)) return false;
+        NotificationManager nm = context.getSystemService(NotificationManager.class);
+        String tag = DISGUISE_TAG + sbn.getKey();
+        // Android drops a new notification of an app that already shows 50; an update always fits
+        StatusBarNotification[] mine = nm.getActiveNotifications();
+        boolean shown = false;
+        for (StatusBarNotification s : mine) if (tag.equals(s.getTag())) shown = true;
+        if (!shown && mine.length >= DISGUISE_ROOM) return false;
+
+        Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Notification.Builder(context, channel)
+                : new Notification.Builder(context).setPriority(quiet ? Notification.PRIORITY_LOW : Notification.PRIORITY_HIGH)
+                .setDefaults(quiet ? 0 : Notification.DEFAULT_ALL);
+        b.setSmallIcon(R.drawable.ic_notification_white_24dp)
+                .setContentTitle(context.getString(R.string.exposure_disguise_title))
+                .setWhen(n.when != 0 ? n.when : sbn.getPostTime())
+                .setShowWhen(true)
+                .setAutoCancel(true)
+                .setOnlyAlertOnce((n.flags & Notification.FLAG_ONLY_ALERT_ONCE) != 0);
+        Bundle from = new Bundle();
+        from.putString(EXTRA_DISGUISED, pkg + "|" + n.getGroup());
+        b.addExtras(from);
+        PendingIntent tap = n.contentIntent;
+        if (tap == null) {
+            // No place of its own to open: the app itself
+            Intent launch = context.getPackageManager().getLaunchIntentForPackage(pkg);
+            if (launch != null) {
+                tap = PendingIntent.getActivity(context, pkg.hashCode(), launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            }
+        }
+        if (tap != null) b.setContentIntent(tap);
+        nm.notify(tag, ID_DISGUISE, b.build());
+        if (sRecentCopies.size() > 100) sRecentCopies.clear();
+        sRecentCopies.put(pkg + "|" + n.getGroup(), android.os.SystemClock.elapsedRealtime());
+
+        // The after-hours answer of the notifications group still answers chats of these apps
+        if (NotifyAway.on()) {
+            try {
+                Bundle e = n.extras == null ? new Bundle() : n.extras;
+                CharSequence title = e.getCharSequence(Notification.EXTRA_TITLE);
+                CharSequence body = e.getCharSequence(Notification.EXTRA_BIG_TEXT);
+                if (body == null || body.length() == 0) body = e.getCharSequence(Notification.EXTRA_TEXT);
+                NotifyAway.maybeReply(context, sbn, Plus.label(context, pkg),
+                        title == null ? "" : title.toString(), body == null ? "" : body.toString());
+            } catch (RuntimeException ex) {
+                DebugLog.e("Exposure: after-hours answer failed for a disguised notification", ex);
+            }
+        }
+
+        remember(sbn.getKey());
+        takeAwayWhenShown(context, service, sbn.getKey(), tag, null, 0);
+        return true;
     }
 
     // ------------------------------------------------------------------------------------------
@@ -1216,6 +1784,17 @@ public final class FeatExposure extends FeatureGroup {
             }
         }
         return out;
+    }
+
+    // full: for Shelter's own pages and checks. Answers to other apps are broadcasts that every app
+    // can read, spyware included: the stalkerware finds only go into them while the user lets this
+    // group name its finds (main.exposureEvents). Their number is always there.
+    private static Bundle personalReport(Context context, boolean full) {
+        Bundle r = personalReport(context);
+        ArrayList<Bundle> stalker = r.getParcelableArrayList("stalkerware");
+        r.putInt("stalkerwareCount", stalker == null ? 0 : stalker.size());
+        if (!full && !Plus.store().getBoolean(PREF_EVENTS, false)) r.remove("stalkerware");
+        return r;
     }
 
     private static Bundle personalReport(Context context) {
@@ -1474,9 +2053,9 @@ public final class FeatExposure extends FeatureGroup {
             if (tap != null) {
                 b.setContentIntent(PendingIntent.getActivity(context, id, tap.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags));
             }
-            // Shelter's main screen (MainActivity opens only the pages it lists from a notification,
-            // and "Who can see in" is not one of them)
+            // Shelter's "Who can see in" page (one of the pages MainActivity opens from a notification)
             Intent open = new Intent().setClassName(context, "net.typeblog.shelter.ui.MainScreenActivity")
+                    .putExtra("plusPage", "net.typeblog.shelter.ui.ExposurePage")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             b.addAction(new Notification.Action.Builder(null, context.getString(R.string.exposure_alert_open),
                     PendingIntent.getActivity(context, id + 0x1000, open, flags)).build());
