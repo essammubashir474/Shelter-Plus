@@ -832,7 +832,7 @@
     <string name="nfc_failed">Could not write the tag. Hold it still and try again.</string>
     <string name="condition_entry">Conditions for MacroDroid and Tasker</string>
     <string name="condition_entry_desc">Let them wait for \"a Shelter mode is on\" or \"a focus session is running\"</string>
-    <string name="condition_entry_text">In MacroDroid add a constraint (or in Tasker a state) of the kind \"Tasker/Locale Plugin\" and pick \"Shelter Plus condition\". Choose a mode, or \"a focus session is running\".\n\nShelter tells the automation app when the mode or the focus session changes; this uses the connection that \"Sync Work Screenshots\" keeps open, and changes made from Shelter\'s own screens.</string>
+    <string name="condition_entry_text">In MacroDroid add a constraint (or in Tasker a state) of the kind \"Tasker/Locale Plugin\" and pick \"Shelter Plus condition\". Choose a mode, or \"a focus session is running\".\n\nShelter tells the automation app when the mode or the focus session changes. Changes made on Shelter\'s own screens arrive at once; changes made elsewhere (schedules, rules, tiles) need the connection that \"Sync Work Screenshots\" keeps open.</string>
     <string name="condition_plugin_label">Shelter Plus condition</string>
     <string name="condition_title">Shelter Plus: true while…</string>
     <string name="condition_focus">a focus session is running</string>

@@ -14,7 +14,17 @@ import java.util.Map;
 public class SettingsBackup {
     public static final int FORMAT = 1;
 
-    private static boolean isExportable(String key) {
+    // Shelter Plus keys that are private (notification texts), secret (the calculator code),
+    // or only describe the moment (caches, running sessions, what the other profile reported)
+    private static final String[] PLUS_PRIVATE = {
+            "plus_notification_history", "plus_calc_code", "plus_state_", "plus_tracker_cache",
+            "plus_update_last_check", "plus_update_seen", "plus_mode_cache", "plus_known_personal_apps",
+            "plus_focus_until", "plus_focus_start", "plus_focus_frozen", "plus_limited_today",
+            "plus_calendar_active", "plus_calendar_previous", "plus_seen_apps", "plus_touched_",
+            "plus_banner_", "plus_disposable", "plus_mode_current", "plus_working_calculator"};
+
+    public static boolean isExportable(String key) {
+        for (String p : PLUS_PRIVATE) if (key.startsWith(p)) return false;
         return !(key.equals(LocalStorageManager.PREF_AUTH_KEY)
                 || key.equals(LocalStorageManager.PREF_IS_SETTING_UP)
                 || key.equals(LocalStorageManager.PREF_HAS_SETUP)
@@ -96,6 +106,29 @@ public class SettingsBackup {
             count++;
         }
         return count;
+    }
+
+    // ---- Shelter Plus settings kept inside the work profile (modes, limits, rules, ...) ----
+    public static JSONObject exportPlusWork() throws JSONException {
+        JSONObject all = exportMain();
+        JSONObject plus = new JSONObject();
+        java.util.Iterator<String> keys = all.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            if (key.startsWith("plus_")) plus.put(key, all.get(key));
+        }
+        return plus;
+    }
+
+    public static int importPlusWork(JSONObject plus) throws JSONException {
+        if (plus == null) return 0;
+        JSONObject only = new JSONObject();
+        java.util.Iterator<String> keys = plus.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            if (key.startsWith("plus_")) only.put(key, plus.get(key));
+        }
+        return importMain(only);
     }
 
     public static String[] toStringArray(JSONArray array) {

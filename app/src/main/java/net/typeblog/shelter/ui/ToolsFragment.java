@@ -262,6 +262,9 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
                         folders == null ? new String[0] : folders)));
                 work.put("sync", syncJson);
             }
+            // Shelter Plus: modes, limits, quarantine, rules and the rest kept in the work profile
+            Bundle plus = call(net.typeblog.shelter.plus.PlusCommands.EXPORT, null, false);
+            if (succeeded(plus)) work.put("plus", new JSONObject(plus.getString("json", "{}")));
             root.put("work", work);
 
             try (OutputStream out = requireContext().getContentResolver().openOutputStream(uri)) {
@@ -309,6 +312,12 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
         try {
             int count = SettingsBackup.importMain(root.optJSONObject("main"));
             JSONObject work = root.optJSONObject("work");
+            if (work != null && work.optJSONObject("plus") != null) {
+                Bundle args = new Bundle();
+                args.putString("json", work.optJSONObject("plus").toString());
+                Bundle r = call(net.typeblog.shelter.plus.PlusCommands.IMPORT, args, false);
+                if (succeeded(r)) count += r.getInt("count");
+            }
             if (work != null) {
                 JSONObject policies = work.optJSONObject("policies");
                 if (policies != null) {

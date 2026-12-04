@@ -25,6 +25,8 @@ public final class PlusCommands {
     public static final String LIST_APPS = "plus.listApps";
     public static final String SET_BOOL = "plus.setBool";
     public static final String STATS = "plus.stats";
+    public static final String EXPORT = "plus.export";          // -> json (string)
+    public static final String IMPORT = "plus.import";          // json (string) -> count
 
     public static final String MODES_LIST = "plus.modes";
     public static final String MODE_PUT = "plus.modePut";
@@ -93,6 +95,27 @@ public final class PlusCommands {
     // Commands that only make sense inside the work profile. Returns null for unknown ones.
     public static Bundle handleWork(Context context, String method, Bundle args) {
         switch (method) {
+            case EXPORT:
+                try {
+                    Bundle r = ok();
+                    r.putString("json", net.typeblog.shelter.util.SettingsBackup.exportPlusWork().toString());
+                    return r;
+                } catch (org.json.JSONException e) {
+                    return error(e.toString());
+                }
+            case IMPORT:
+                try {
+                    int count = net.typeblog.shelter.util.SettingsBackup.importPlusWork(
+                            new org.json.JSONObject(args.getString("json", "{}")));
+                    // Bring alarms, the watcher and the VPN in line with what was restored
+                    PlusReceiver.rescheduleAll(context);
+                    Watch.sync(context);
+                    Bundle r = ok();
+                    r.putInt("count", count);
+                    return r;
+                } catch (org.json.JSONException e) {
+                    return error(e.toString());
+                }
             case GET_SUMMARY:
                 return summary(context);
             case LIST_APPS:
