@@ -19,8 +19,9 @@ import java.util.Map;
 import java.util.Set;
 
 // Work profile: sees the notifications of work apps. Passes them to the personal profile for the
-// watch, silences muted apps, and keeps a short history. Needs notification access inside the
-// work profile, which Shelter can give itself through Shizuku.
+// watch (with a Reply button), silences muted apps (except for the break-through list), holds
+// them for the digest, answers chats after hours, and keeps a short history. Needs notification
+// access inside the work profile, which Shelter can give itself through Shizuku.
 public class WorkNotificationService extends NotificationListenerService {
     static final String PREF_RELAY = "plus_watch_relay";
     static final String PREF_MUTED = "plus_muted";
@@ -33,11 +34,14 @@ public class WorkNotificationService extends NotificationListenerService {
     @Override
     public void onListenerConnected() {
         sConnected = true;
+        // Work media controls follow the work apps' media sessions through this access
+        NotifyMedia.start(this);
     }
 
     @Override
     public void onListenerDisconnected() {
         sConnected = false;
+        NotifyMedia.stop(this);
     }
 
     private static String text(Bundle e, String key) {
@@ -53,18 +57,29 @@ public class WorkNotificationService extends NotificationListenerService {
             if (getPackageName().equals(pkg)) return;
             Notification n = sbn.getNotification();
             if (n == null) return;
-            // Muted apps: gone before anyone sees them
-            Set<String> muted = Plus.getSet(PREF_MUTED);
-            if (muted.contains(pkg)) {
-                cancelNotification(sbn.getKey());
-                return;
-            }
-            if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;
-            if ((n.flags & Notification.FLAG_ONGOING_EVENT) != 0) return;
+            // Calls: remember how they arrive, for the incoming call check
+            NotifyCallCheck.seen(this, sbn);
             Bundle e = n.extras == null ? new Bundle() : n.extras;
             String title = text(e, Notification.EXTRA_TITLE);
             String body = text(e, Notification.EXTRA_BIG_TEXT);
             if (body.isEmpty()) body = text(e, Notification.EXTRA_TEXT);
+            // Muted apps: gone before anyone sees them, unless it is from someone (or about
+            // something) on the break-through list
+            Set<String> muted = Plus.getSet(PREF_MUTED);
+            boolean brokeThrough = false;
+            if (muted.contains(pkg)) {
+                // Removing a group's summary removes the whole group: keep it while one of its
+                // messages came through
+                boolean keep = (n.flags & Notification.FLAG_GROUP_SUMMARY) != 0
+                        ? childShown(sbn) : FeatNotify.breaksThrough(n, title, body) != null;
+                if (!keep) {
+                    cancelNotification(sbn.getKey());
+                    return;
+                }
+                brokeThrough = (n.flags & Notification.FLAG_GROUP_SUMMARY) == 0;
+            }
+            if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;
+            if ((n.flags & Notification.FLAG_ONGOING_EVENT) != 0) return;
             if (title.isEmpty() && body.isEmpty()) return;
             // Apps post the same notification again for every small update (progress, a chat
             // that is being typed in...). If what it says did not change, it is not news.
@@ -73,9 +88,18 @@ public class WorkNotificationService extends NotificationListenerService {
             if (mLastText.size() > 500) mLastText.clear(); // removals were missed somewhere
             mLastText.put(sbn.getKey(), said);
             String label = Plus.label(this, pkg);
+            // Tell automation apps once per news, not for every update (the digest tells its own)
+            if (brokeThrough && !(NotifyDigest.on() && NotifyDigest.appIncluded(pkg))) FeatNotify.brokeThrough(pkg, label);
 
-            if (Plus.store().getBoolean(PREF_HISTORY_ON, true)) record(pkg, label, title, body, sbn.getPostTime());
+            // Outside work hours: the after-hours answer (also for notifications the digest holds)
+            NotifyAway.maybeReply(this, sbn, label, title, body);
+            // The digest holds it until the next delivery time, or this is one coming back
+            int digest = NotifyDigest.check(this, sbn, label, title, body);
+            if (digest != NotifyDigest.RETURNED && Plus.store().getBoolean(PREF_HISTORY_ON, true)) {
+                record(pkg, label, title, body, sbn.getPostTime());
+            }
             stateChanged();
+            if (digest == NotifyDigest.HELD) return;
             if (Plus.store().getBoolean(PREF_RELAY, false)) {
                 Bundle d = new Bundle();
                 d.putString("key", sbn.getKey());
@@ -84,11 +108,41 @@ public class WorkNotificationService extends NotificationListenerService {
                 d.putString("title", title);
                 d.putString("text", body);
                 d.putLong("when", sbn.getPostTime());
+                d.putString("category", n.category == null ? "" : n.category);
+                CharSequence chat = e.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE);
+                if (chat != null) d.putString("conversation", chat.toString());
+                Notification.Action reply = FeatNotify.repliesOn() ? NotifyReply.replyAction(n) : null;
+                if (reply != null) {
+                    // The copy gets a Reply button; answers come back through this line and may
+                    // only go to notifications that were passed over this way
+                    NotifyReply.remember(sbn.getKey(), n);
+                    d.putBoolean("canReply", true);
+                    d.putParcelable("back", NotifyReply.messenger(this));
+                    // The same rules as the after-hours answer (also on Android 8.1 and older)
+                    d.putBoolean("group", Boolean.TRUE.equals(NotifyAway.groupChat(this, pkg, e)));
+                }
                 if (!Link.send("notification", d)) DebugLog.d("Watch relay: no link to the main profile");
             }
         } catch (RuntimeException ex) {
             DebugLog.e("Work notifications: could not handle one", ex);
         }
+    }
+
+    // Is another notification of this one's group still shown? (Only possible with a
+    // break-through list: otherwise every notification of a muted app is gone.)
+    private boolean childShown(StatusBarNotification summary) {
+        if (FeatNotify.words().isEmpty()) return false;
+        try {
+            for (StatusBarNotification other : getActiveNotifications()) {
+                if (other.getKey().equals(summary.getKey())) continue;
+                if (!other.getPackageName().equals(summary.getPackageName())) continue;
+                if ((other.getNotification().flags & Notification.FLAG_GROUP_SUMMARY) != 0) continue;
+                if (summary.getGroupKey().equals(other.getGroupKey())) return true;
+            }
+        } catch (RuntimeException e) {
+            // Not connected
+        }
+        return false;
     }
 
     // What each notification shown right now says (by key), to tell updates from news
@@ -124,6 +178,7 @@ public class WorkNotificationService extends NotificationListenerService {
     @Override
     public void onNotificationRemoved(StatusBarNotification sbn) {
         mLastText.remove(sbn.getKey());
+        NotifyReply.forget(sbn.getKey());
         try {
             if (!Utility.isProfileOwner(this) || !Plus.store().getBoolean(PREF_RELAY, false)) return;
             Bundle d = new Bundle();

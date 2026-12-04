@@ -60,6 +60,10 @@
     <!-- ==== end of FeatExposure permissions ==== -->
 
     <!-- ==== Permissions of feature group FeatNotify go between these lines ==== -->
+    <!-- "A work sound": setting the work profile's notification sound and ringtone. A special
+         access the user switches on ("Modify system settings"); nothing happens without it -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
     <!-- ==== end of FeatNotify permissions ==== -->
 
     <!-- ==== Permissions of feature group FeatNet go between these lines ==== -->
@@ -770,6 +774,10 @@
         <!-- ==== end of FeatExposure ==== -->
 
         <!-- ==== Feature group FeatNotify: its components go between these lines ==== -->
+        <!-- Android Auto reads the copies of work chats aloud and takes spoken answers -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
         <!-- ==== end of FeatNotify ==== -->
 
         <!-- ==== Feature group FeatNet: its components go between these lines ==== -->
