@@ -680,6 +680,49 @@
         <!-- ==== end of FeatLock ==== -->
 
         <!-- ==== Feature group FeatSafety: its components go between these lines ==== -->
+        <!-- Holds no data: Android creates it when the process starts, which lets the safety
+             features listen again (theft signs, unlocks) after the process was restarted -->
+        <provider
+            android:name=".plus.SafetyInit"
+            android:authorities="${applicationId}.safetyinit"
+            android:exported="false" />
+
+        <!-- Dialling *#*#7435837#*#* ("SHELTER") opens Shelter. Off until switched on in
+             Shelter Plus, Safety; only ever switched on in the personal profile. -->
+        <receiver
+            android:name=".plus.SafetySecretCodeReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SECRET_CODE" />
+                <action android:name="android.telephony.action.SECRET_CODE" />
+                <data android:scheme="android_secret_code" android:host="7435837" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Installing the same version of Shelter over itself brings a hidden icon back -->
+        <receiver
+            android:name=".plus.SafetyUpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Answers panic apps (PanicKit: Ripple, PanicButton). Only the app the user connected
+             is obeyed; see ui/SafetyPanicActivity. -->
+        <activity
+            android:name=".ui.SafetyPanicActivity"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="info.guardianproject.panic.action.CONNECT" />
+                <action android:name="info.guardianproject.panic.action.DISCONNECT" />
+                <action android:name="info.guardianproject.panic.action.TRIGGER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <!-- ==== end of FeatSafety ==== -->
 
         <!-- ==== Feature group FeatExposure: its components go between these lines ==== -->

@@ -45,6 +45,20 @@ public class ShelterDeviceAdminReceiver extends DeviceAdminReceiver {
         });
     }
 
+    // Shelter Plus, Safety (intruder alert, too many wrong unlocks): a wrong PIN, pattern or
+    // password for the work profile's lock, or for the phone's when both share one lock.
+    // (Android 8+ calls the variant with a UserHandle, which by default lands here.)
+    @Override
+    public void onPasswordFailed(Context context, Intent intent) {
+        if (Utility.isProfileOwner(context)) net.typeblog.shelter.plus.FeatSafety.onPasswordFailed(context);
+    }
+
+    // Sent after an unlock that followed wrong attempts
+    @Override
+    public void onPasswordSucceeded(Context context, Intent intent) {
+        if (Utility.isProfileOwner(context)) net.typeblog.shelter.plus.FeatSafety.onPasswordSucceeded(context);
+    }
+
     @Override
     public void onProfileProvisioningComplete(Context context, Intent intent) {
         super.onProfileProvisioningComplete(context, intent);
