@@ -35,6 +35,7 @@
         android:visibility="gone" />
 
     <TextView
+        android:textAlignment="viewStart"
         android:id="@+id/hub_card_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -44,6 +45,7 @@
         android:textStyle="bold" />
 
     <TextView
+        android:textAlignment="viewStart"
         android:id="@+id/hub_card_desc"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
