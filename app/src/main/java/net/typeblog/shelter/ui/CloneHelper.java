@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.AppCareAdvice;
 import net.typeblog.shelter.plus.Stats;
 import net.typeblog.shelter.services.IAppInstallCallback;
 import net.typeblog.shelter.services.IShelterService;
@@ -72,8 +73,34 @@ final class CloneHelper {
         }
     }
 
-    // Warn about SMS apps first, then clone
+    // Say which apps hold two accounts by themselves, warn about SMS apps, then clone
     static void cloneWithChecks(PlusPage page, List<String> pkgs, Done done) {
+        adviseThen(page.requireContext(), pkgs, () -> {
+            if (page.isAdded()) checkSmsThenClone(page, pkgs, done);
+        });
+    }
+
+    // "Do you need a clone?": WhatsApp, Telegram, Instagram and others hold a second account by
+    // themselves. Runs "proceed" when there is nothing to say or the user still wants a clone.
+    static void adviseThen(Context context, List<String> pkgs, Runnable proceed) {
+        String advice = AppCareAdvice.adviceFor(context, pkgs);
+        if (advice == null) {
+            proceed.run();
+            return;
+        }
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.appcare_advice_title)
+                .setMessage(advice)
+                .setPositiveButton(R.string.appcare_advice_clone, (d, w) -> proceed.run())
+                .setNeutralButton(R.string.appcare_advice_stop_asking, (d, w) -> {
+                    AppCareAdvice.setEnabled(false);
+                    proceed.run();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private static void checkSmsThenClone(PlusPage page, List<String> pkgs, Done done) {
         Context context = page.requireContext();
         List<String> sms = smsApps(context, pkgs);
         if (sms.isEmpty()) {

@@ -70,6 +70,24 @@
     <!-- ==== end of FeatNet permissions ==== -->
 
     <!-- ==== Permissions of feature group FeatAppCare go between these lines ==== -->
+    <!-- No permission: only package visibility. App care looks at a few preinstalled packages
+         that have no launcher entry (and so are not covered by the MAIN query below): Meta's
+         preinstall services, Google Play's framework, Xiaomi's text toolbar helper. -->
+    <queries>
+        <package android:name="com.facebook.appmanager" />
+        <package android:name="com.facebook.services" />
+        <package android:name="com.facebook.system" />
+        <package android:name="com.google.android.gsf" />
+        <package android:name="com.google.android.gms" />
+        <package android:name="com.android.vending" />
+        <package android:name="com.miuix.editor" />
+        <package android:name="com.miui.msa.global" />
+        <package android:name="com.miui.analytics" />
+        <package android:name="com.netflix.partner.activation" />
+        <package android:name="com.amazon.appmanager" />
+        <package android:name="ru.oneme.app" />
+        <package android:name="ru.vk.store" />
+    </queries>
     <!-- ==== end of FeatAppCare permissions ==== -->
 
     <!-- ==== Permissions of feature group FeatLife go between these lines ==== -->

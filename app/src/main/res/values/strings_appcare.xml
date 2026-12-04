@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: app care (feature group FeatAppCare, ideas 45-53 of list 3) -->
+<resources>
+    <string name="appcare_title">App care</string>
+    <string name="appcare_entry">Updates, clean-up and battery</string>
+    <string name="appcare_entry_desc">Updates for frozen apps, hiding preinstalled extras, keep-alive, battery limits, a template for new apps and fixes for stubborn apps</string>
+    <string name="appcare_intro">Keep work apps up to date, tidy the profile, and stop apps from draining the battery. Items marked Shizuku need the Shizuku app running.</string>
+
+    <!-- general -->
+    <string name="appcare_none">None</string>
+    <string name="appcare_done">Done</string>
+    <string name="appcare_failed">That did not work</string>
+    <string name="appcare_working">Working on it…</string>
+    <string name="appcare_loading">Looking at the apps…</string>
+    <string name="appcare_shizuku">Shizuku</string>
+    <string name="appcare_shizuku_not_running">This needs Shizuku. Start it in the Shizuku app (after a restart it needs Wi-Fi to start), then try again.</string>
+    <string name="appcare_shizuku_no_permission">Shizuku has not allowed Shelter yet. Open this page in Shelter and allow it when Shizuku asks.</string>
+    <string name="appcare_no_work_profile">Shelter cannot find the work profile. Is it switched off?</string>
+    <string name="appcare_no_settings_page">This phone has no such settings page.</string>
+    <string name="appcare_not_installed_here">%1$s is not installed on the personal side.</string>
+
+    <!-- update window -->
+    <string name="appcare_updates">Updates for frozen apps</string>
+    <string name="appcare_uw_toggle">Update window every night</string>
+    <string name="appcare_uw_off">App stores skip frozen apps, so they never get updates. This wakes them for a while at night, then freezes them again.</string>
+    <string name="appcare_uw_when">%1$s for %2$s</string>
+    <string name="appcare_uw_cond_both">on Wi-Fi and while charging</string>
+    <string name="appcare_uw_cond_wifi">on Wi-Fi</string>
+    <string name="appcare_uw_cond_charging">while charging</string>
+    <string name="appcare_uw_cond_none">always</string>
+    <string name="appcare_uw_time">Time and length</string>
+    <string name="appcare_uw_length">How long?</string>
+    <string name="appcare_uw_wifi">Only on Wi-Fi</string>
+    <string name="appcare_uw_wifi_desc">Or another network that is not metered. If it is missing, Shelter looks again every 15 minutes for 3 hours.</string>
+    <string name="appcare_uw_charging">Only while charging</string>
+    <string name="appcare_uw_quiet">Keep them paused while awake</string>
+    <string name="appcare_uw_quiet_desc">They cannot be opened and stay silent while the window is open. Switch this off if your app store does not update paused apps.</string>
+    <string name="appcare_uw_skip">Leave these frozen</string>
+    <string name="appcare_uw_open_now">Open the window now</string>
+    <plurals name="appcare_uw_open_now_desc">
+        <item quantity="one">Wakes %d frozen app for the time set above, so you can update it in your app store</item>
+        <item quantity="other">Wakes %d frozen apps for the time set above, so you can update them in your app store</item>
+    </plurals>
+    <plurals name="appcare_uw_opened">
+        <item quantity="one">%1$d app is awake until %2$s. Open your app store in the work profile to update it now, or let the store update it by itself.</item>
+        <item quantity="other">%1$d apps are awake until %2$s. Open your app store in the work profile to update them now, or let the store update them by itself.</item>
+    </plurals>
+    <plurals name="appcare_uw_is_open">
+        <item quantity="one">Open until %1$s (%2$d app awake)</item>
+        <item quantity="other">Open until %1$s (%2$d apps awake)</item>
+    </plurals>
+    <string name="appcare_uw_close_now_desc">Tap to freeze them again now</string>
+    <plurals name="appcare_uw_still_awake">
+        <item quantity="one">%1$d app is in use right now. Shelter freezes it in 10 minutes.</item>
+        <item quantity="other">%1$d apps are in use right now. Shelter freezes them in 10 minutes.</item>
+    </plurals>
+    <string name="appcare_uw_nothing">No frozen apps to wake.</string>
+    <string name="appcare_uw_notify_title">Update window open</string>
+    <plurals name="appcare_uw_notify_text">
+        <item quantity="one">%1$d frozen work app can be updated until %2$s, then it is frozen again.</item>
+        <item quantity="other">%1$d frozen work apps can be updated until %2$s, then they are frozen again.</item>
+    </plurals>
+    <string name="appcare_uw_close_now">Freeze them now</string>
+    <string name="appcare_uw_last_opened">Last window: opened %1$s.</string>
+    <string name="appcare_uw_last_closed">Last window: closed %1$s.</string>
+    <string name="appcare_uw_last_wifi">Last window: skipped %1$s, there was no Wi-Fi.</string>
+    <string name="appcare_uw_last_charging">Last window: skipped %1$s, the phone was not charging.</string>
+    <string name="appcare_uw_last_nothing">Last window: %1$s, nothing was frozen.</string>
+    <string name="appcare_uw_last_restart">Last window: skipped %1$s, the phone restarted while it waited for Wi-Fi or charging.</string>
+    <string name="appcare_uw_note">When an app is actually updated is up to the store: Google Play looks for updates about once a day, F-Droid, Aurora and Obtainium on their own schedule. A longer window catches more updates.</string>
+
+    <!-- clean-up -->
+    <string name="appcare_clean">Clean up this profile</string>
+    <string name="appcare_clean_hide">Hide preinstalled extras</string>
+    <string name="appcare_clean_hide_desc">Android copies some of %1$s\'s and Google\'s apps into a new profile. Hide the ones you do not need there. Nothing is deleted.</string>
+    <string name="appcare_clean_choose">Hide in the work profile (%1$s)</string>
+    <string name="appcare_clean_suggested">%1$s · suggested</string>
+    <string name="appcare_clean_hide_button">Hide</string>
+    <plurals name="appcare_clean_hidden">
+        <item quantity="one">%1$d app hidden</item>
+        <item quantity="other">%1$d apps hidden</item>
+    </plurals>
+    <string name="appcare_clean_nothing">There are no preinstalled apps left to hide.</string>
+    <string name="appcare_clean_show">Bring back hidden apps</string>
+    <string name="appcare_clean_show_desc">Shows again what Shelter hid here</string>
+    <string name="appcare_clean_show_button">Show</string>
+    <string name="appcare_clean_show_all">Show all</string>
+    <string name="appcare_clean_none_hidden">Shelter has not hidden any preinstalled apps.</string>
+
+    <!-- personal side -->
+    <string name="appcare_personal">Preinstalled apps on the personal side</string>
+    <string name="appcare_personal_intro">For apps that came with the phone and cannot be uninstalled: run them only inside the work profile. Needs Shizuku.</string>
+    <string name="appcare_move">Move a preinstalled app into the profile</string>
+    <string name="appcare_move_desc">Turns its copy on in the work profile and switches the personal one off</string>
+    <string name="appcare_move_confirm">%1$s will be turned on in the work profile and switched off on the personal side. Its personal data stays, and you can switch it on again here at any time.</string>
+    <string name="appcare_move_go">Move</string>
+    <string name="appcare_moved">%1$s now runs only in the work profile</string>
+    <string name="appcare_moved_desc">Only in the work profile. Tap to switch the personal one on again.</string>
+    <string name="appcare_move_back">Switch on</string>
+    <string name="appcare_move_back_confirm">Switch %1$s on again on the personal side? The copy in the work profile stays; freeze or remove it there if you like.</string>
+    <string name="appcare_move_nothing">No preinstalled apps on the personal side can be moved.</string>
+    <string name="appcare_move_refused">Shelter does not switch this app off: the phone needs it on the personal side.</string>
+    <string name="appcare_move_failed_work">Could not turn it on in the work profile, so nothing was switched off. %1$s</string>
+    <string name="appcare_move_failed_personal">It is on in the work profile now, but could not be switched off on the personal side. %1$s</string>
+    <string name="appcare_google">Google only in the profile</string>
+    <string name="appcare_google_desc">Switches off Play services, the Play Store and Meta\'s hidden services on the personal side; Google keeps working in the work profile. Shizuku.</string>
+    <string name="appcare_google_on">On: Google is switched off on the personal side. Tap to switch it on again.</string>
+    <string name="appcare_google_warning">Play services, the Play Store and Meta\'s hidden services are switched off on the personal side. Google keeps working in the work profile.\n\nOn the personal side this stops: notifications of many apps (messengers may only get messages while open), signing in with Google, Google Maps inside other apps, Google Pay, Play Store updates and Find My Device. Some phones behave oddly without Play services.\n\nShelter first makes sure Google works in the profile. You can switch it back on here at any time.</string>
+    <string name="appcare_google_go">Switch off</string>
+    <string name="appcare_google_back">Switch on</string>
+    <string name="appcare_google_back_confirm">Switch Play services and the Play Store on again on the personal side?</string>
+    <string name="appcare_google_none">Neither Google Play nor Meta\'s services are on this phone.</string>
+    <string name="appcare_google_frozen_in_work">%1$s is frozen or switched off in the work profile, so nothing was switched off on the personal side. Turn it on there first (App care, Fix-ups, Apps that need Google Play), then try again.</string>
+
+    <!-- keep alive -->
+    <string name="appcare_keep">Keep alive</string>
+    <string name="appcare_keep_apps">Apps that must keep running</string>
+    <string name="appcare_keep_desc">For a driver app or a messenger: Android will not let them be force-stopped or their data cleared by accident, keeps them out of standby, and Shelter never freezes them by itself.</string>
+    <string name="appcare_keep_needs_11">The protection from Android needs Android 11 or later. Shelter still never freezes these apps by itself.</string>
+    <string name="appcare_keep_refused">This Android version lets only the owner of a company phone protect apps from being stopped. Shelter still never freezes these apps by itself.</string>
+    <string name="appcare_keep_background">Make sure they are not restricted</string>
+    <string name="appcare_keep_background_desc">Undoes Android\'s \"Restricted\" battery setting for these apps, if you or a battery saver set it. For no battery limits at all, choose \"Unrestricted\" on each app\'s battery page in the work profile\'s Settings. Shizuku.</string>
+
+    <!-- battery -->
+    <string name="appcare_battery">Battery and background</string>
+    <string name="appcare_battery_intro">Limit what work apps may do while you are not using them. Needs Shizuku.</string>
+    <string name="appcare_bg_one">Background use of one app</string>
+    <string name="appcare_bg_one_desc">Not restricted, or restricted</string>
+    <string name="appcare_bg_default">Not restricted (Android\'s normal setting)</string>
+    <string name="appcare_bg_restricted">Restricted: only while I use it</string>
+    <string name="appcare_bg_restrict_many">Restrict several apps</string>
+    <string name="appcare_bg_restrict_many_desc">Restricted apps only run while you use them; their messages may come late</string>
+    <string name="appcare_wakelocks">Stop an app from keeping the phone awake</string>
+    <string name="appcare_wakelocks_desc">Blocks its wake locks</string>
+    <string name="appcare_wakelocks_allow">Wake locks allowed</string>
+    <string name="appcare_wakelocks_block">Wake locks blocked</string>
+    <string name="appcare_battery_use">See battery use</string>
+    <string name="appcare_battery_use_desc">Android\'s battery page, which lists work apps too</string>
+
+    <!-- template -->
+    <string name="appcare_template">Template for new apps</string>
+    <string name="appcare_tpl_toggle">Use a template for new apps</string>
+    <string name="appcare_tpl_toggle_desc">Every app installed into the work profile from now on gets the settings below at once</string>
+    <string name="appcare_tpl_perms">Refuse permissions</string>
+    <string name="appcare_tpl_fgnet">Internet only while open</string>
+    <string name="appcare_tpl_fgnet_desc">No internet in the background</string>
+    <string name="appcare_tpl_quarantine">Quarantine</string>
+    <string name="appcare_tpl_quarantine_desc">Refuses camera, microphone, location, contacts and more, cuts the internet in the background, and freezes the app once you leave it</string>
+    <string name="appcare_tpl_freeze">Freeze after leaving</string>
+    <string name="appcare_tpl_freeze_none">No rule</string>
+    <string name="appcare_tpl_freeze_never">Never freeze it by itself</string>
+    <string name="appcare_tpl_freeze_now">As soon as I leave it</string>
+    <string name="appcare_tpl_freeze_after">%1$s after I leave it</string>
+    <string name="appcare_tpl_mute">Mute its notifications</string>
+    <string name="appcare_tpl_mute_desc">Notifications are not copied to the personal side</string>
+    <string name="appcare_tpl_apply">Apply to an app now</string>
+    <string name="appcare_tpl_apply_desc">For an app that is already in the profile</string>
+    <string name="appcare_tpl_empty">The template is empty: choose some settings first</string>
+    <string name="appcare_tpl_strict_note">Strict start (on the Quarantine page) is on too. Both apply to new apps.</string>
+
+    <!-- fix-ups -->
+    <string name="appcare_fix">Fix-ups for stubborn apps</string>
+    <string name="appcare_fix_intro">One-tap fixes for apps that misbehave in a work profile.</string>
+    <string name="appcare_fix_camera">Taking photos in work apps</string>
+    <string name="appcare_fix_gallery">Picking photos in work apps</string>
+    <string name="appcare_fix_browser">Opening links from work apps</string>
+    <string name="appcare_fix_dialer">Calling a number from work apps</string>
+    <string name="appcare_fix_inside">Fine: an app inside the profile does this</string>
+    <string name="appcare_fix_personal">Handed over to the personal side, which some apps do not survive. Tap to add the phone\'s own app to the profile.</string>
+    <string name="appcare_fix_none">No app in the profile can do this. Tap to add the phone\'s own app.</string>
+    <string name="appcare_fix_not_found">The phone has no app for this that could go into the profile.</string>
+    <string name="appcare_fix_play">Apps that need Google Play</string>
+    <string name="appcare_fix_play_desc">Tap to turn on the Play Store and Play services in the profile</string>
+    <string name="appcare_fix_play_ok">Fine: the Play Store and Play services are on in the profile</string>
+    <string name="appcare_fix_text">Text selection crashes work apps</string>
+    <string name="appcare_fix_text_desc">On Xiaomi HyperOS and MIUI 14: hides Xiaomi\'s text toolbar helper inside the profile, which crashes apps when you select text</string>
+    <string name="appcare_fix_text_absent">This phone does not have Xiaomi\'s text toolbar helper.</string>
+    <string name="appcare_fix_bank">App closes at once in the profile</string>
+    <string name="appcare_fix_bank_desc">Some banking apps only start if a copy exists on the personal side, even a switched-off one. Shelter puts that copy there and switches it off. Shizuku.</string>
+    <string name="appcare_fix_bank_confirm">Put a switched-off copy of %1$s on the personal side? It does not run and has no icon there. To remove it later, uninstall it in the personal Settings, under Apps.</string>
+    <string name="appcare_fix_bank_go">Add the copy</string>
+    <string name="appcare_fix_bank_done">The switched-off copy is in place. Open the app in the work profile again.</string>
+    <string name="appcare_fix_bank_copies">Switched-off copies: %1$s</string>
+    <string name="appcare_copy_exists">This app is already installed and on in the personal profile, so there is nothing to fix this way.</string>
+    <string name="appcare_fix_payment">Tap to pay with a work app</string>
+    <string name="appcare_fix_payment_desc">Turns on Shelter\'s payment stub on the personal side, so that Android lets you choose a work wallet under Contactless payments, and opens that page</string>
+    <string name="appcare_fix_payment_on">The payment stub is on. Tap to open Contactless payments.</string>
+
+    <!-- before cloning -->
+    <string name="appcare_clone">Before cloning</string>
+    <string name="appcare_advice_toggle">Say when an app holds two accounts by itself</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram and others can hold a second account without a clone. Shelter says so before cloning them.</string>
+    <string name="appcare_advice_title">Do you need a clone?</string>
+    <string name="appcare_advice_text">These apps can hold a second account by themselves:\n\n%1$s\n\nA copy in the work profile is still better if you want separate contacts for each account, to freeze one of them, or to keep the second account away from your personal files and photos.</string>
+    <string name="appcare_advice_clone">Clone anyway</string>
+    <string name="appcare_advice_stop_asking">Clone, do not ask again</string>
+    <string name="appcare_advice_whatsapp">two accounts in one app: Settings, the arrow next to your name, Add account (needs a second number)</string>
+    <string name="appcare_advice_telegram">up to three accounts (more with Premium): the menu, the arrow next to your name, Add account</string>
+    <string name="appcare_advice_instagram">up to five accounts: your profile, your user name at the top, Add account</string>
+    <string name="appcare_advice_threads">several accounts, switched from your profile</string>
+    <string name="appcare_advice_facebook">several accounts, switched from the menu</string>
+    <string name="appcare_advice_messenger">several accounts, switched in its settings</string>
+    <string name="appcare_advice_x">several accounts, switched from the account menu</string>
+    <string name="appcare_advice_tiktok">several accounts: your profile, your user name at the top, Add account</string>
+    <string name="appcare_advice_discord">several accounts: Settings, Switch accounts</string>
+    <string name="appcare_advice_reddit">several accounts, switched from the account menu</string>
+    <string name="appcare_advice_gmail">any number of accounts: tap your picture, Add another account</string>
+    <string name="appcare_advice_outlook">several accounts: Settings, Add account</string>
+    <string name="appcare_advice_slack">several workspaces and accounts in one app</string>
+    <string name="appcare_advice_teams">several accounts, personal and work ones together</string>
+</resources>
