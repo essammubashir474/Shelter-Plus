@@ -483,7 +483,8 @@ public class LockPlusPage extends PlusPage {
 
     // Opens one of Shelter's lock screens inside the work profile
     private void openTool(String mode) {
-        // Shelter's start-up closes the way in from the personal side; open it again first
+        // Make sure the way in from the personal side is there (Shelter puts it back each time
+        // it rebuilds its policies; this is a cheap extra check)
         workQuiet(FeatLock.PREPARE, null);
         Bundle r = Features.handleMain(requireActivity(), FeatLock.M_OPEN, args("screen", mode));
         if (ok(r)) {
