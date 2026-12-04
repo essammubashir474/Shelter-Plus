@@ -109,6 +109,7 @@ public class AppListFragment extends BaseFragment {
     // Views
     private RecyclerView mList = null;
     private AppListAdapter mAdapter = null;
+    private boolean mLoadedOnce = false;
     private SwipeRefreshLayout mSwipeRefresh = null;
 
     // Variable to store the current action mode object if any
@@ -175,10 +176,31 @@ public class AppListFragment extends BaseFragment {
         LocalBroadcastManager.getInstance(getContext())
                 .registerReceiver(mContextMenuClosedReceiver,
                         new IntentFilter(MainActivity.BROADCAST_CONTEXT_MENU_CLOSED));
+        refresh();
+    }
+
+    // Searching applies to both tabs, also the one that is not on screen (it is started but not
+    // resumed), so that each tab can show how many apps match
+    @Override
+    public void onStart() {
+        super.onStart();
         LocalBroadcastManager.getInstance(getContext())
                 .registerReceiver(mSearchReceiver,
                         new IntentFilter(MainActivity.BROADCAST_SEARCH_FILTER_CHANGED));
-        refresh();
+        // Loaded beside the visible tab (not yet resumed): fetch its list now, so a search can
+        // count its matches and switching to it is instant
+        if (!mLoadedOnce && !mRefreshing) refresh();
+        // A search that started before this tab existed
+        if (mAdapter != null && getActivity() instanceof MainActivity && !((MainActivity) getActivity()).mSearchQuery.isEmpty()) {
+            mAdapter.setSearchQuery(((MainActivity) getActivity()).mSearchQuery);
+        }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        LocalBroadcastManager.getInstance(getContext())
+                .unregisterReceiver(mSearchReceiver);
     }
 
     @Override
@@ -190,8 +212,6 @@ public class AppListFragment extends BaseFragment {
                 .unregisterReceiver(mRefreshReceiver);
         LocalBroadcastManager.getInstance(getContext())
                 .unregisterReceiver(mContextMenuClosedReceiver);
-        LocalBroadcastManager.getInstance(getContext())
-                .unregisterReceiver(mSearchReceiver);
     }
 
     @Nullable
@@ -489,6 +509,11 @@ public class AppListFragment extends BaseFragment {
                         applySortAndFilter();
                         mAdapter.setData(apps);
                         mRefreshing = false;
+                        mLoadedOnce = true;
+                        // Shelter Plus: the match count of a search, now that the list is here
+                        if (mAdapter != null && getActivity() instanceof MainActivity && !((MainActivity) getActivity()).mSearchQuery.isEmpty()) {
+                            ((MainActivity) getActivity()).setSearchCount(mIsRemote, mAdapter.getItemCount());
+                        }
                     });
                 }
             }, ((MainActivity) getActivity()).mShowAll);

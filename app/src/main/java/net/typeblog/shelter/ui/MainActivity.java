@@ -433,6 +433,9 @@ public class MainActivity extends AppCompatActivity {
                 return 3;
             }
         });
+        // Shelter Plus: the neighbouring tab is loaded too, so switching is instant and a search
+        // can count the matches of both profiles
+        pager.setOffscreenPageLimit(1);
         pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
@@ -495,6 +498,9 @@ public class MainActivity extends AppCompatActivity {
                 .setNegativeButton(R.string.apps_new_not_now, (d, w) -> AppsPage.rememberPersonalApps(this))
                 .show();
     }
+
+    // Shelter Plus: the search as typed, for a tab that appears later
+    String mSearchQuery = "";
 
     // Shelter Plus: while searching, each tab shows how many apps match
     void setSearchCount(boolean work, int count) {
@@ -704,6 +710,7 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public boolean onQueryTextChange(String newText) {
+                mSearchQuery = newText.toLowerCase().trim();
                 Intent intent = new Intent(BROADCAST_SEARCH_FILTER_CHANGED);
                 intent.putExtra("text", newText.toLowerCase().trim());
                 LocalBroadcastManager.getInstance(MainActivity.this)
