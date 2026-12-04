@@ -102,6 +102,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
                 .setOnPreferenceClickListener(this::openSummaryUrl);
         findPreference(SETTINGS_DONATE)
                 .setOnPreferenceClickListener(this::openSummaryUrl);
+        // Hidden until the support pages exist
+        findPreference(SETTINGS_DONATE).setVisible(false);
         findPreference(SETTINGS_TRANSLATE)
                 .setOnPreferenceClickListener(this::openSummaryUrl);
 

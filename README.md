@@ -216,7 +216,7 @@ Delete the work profile first (Settings → Users & accounts → Remove work pro
 Support Shelter Plus
 ===
 
-Shelter Plus is free and stays free. If it saves you a second phone or a few headaches, you can support the work on [GitHub Sponsors](https://github.com/sponsors/essammubashir474), once or monthly. The app has the same link under Settings → About → Support Shelter Plus; the link opens in your browser, and Shelter Plus does not handle any payment itself.
+Shelter Plus is free and stays free. A way to support its development is being set up and will be linked here.
 
 To support the original Shelter, see [Peter Cai's Patreon](https://www.patreon.com/PeterCxy).
 
