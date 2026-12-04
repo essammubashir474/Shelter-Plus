@@ -60,7 +60,13 @@ public class SettingsBackup {
     private static final String[] WORK_KEYS = {
             // Second phone life: the team kit in use, the restrictions it switched on, and the
             // apps that were there before it came (so leaving the job never removes those)
-            "life_kit", "life_kit_policies", "life_kit_keep"};
+            "life_kit", "life_kit_policies", "life_kit_keep",
+            // Who can see in: the banking apps, the apps whose notifications are disguised, and
+            // the personal apps that may still search work contacts or show work names on calls.
+            // Plain lists of apps: the contact lists are put in place each time Shelter enforces
+            // its policies, the others are read when needed. (The scam shield and local network
+            // switches are left out: restoring them would not apply their policies.)
+            "exposure_banking", "exposure_disguise", "exposure_contacts_apps", "exposure_callerid_apps"};
 
     private static boolean isWorkKey(String key) {
         if (key.startsWith("plus_")) return true;

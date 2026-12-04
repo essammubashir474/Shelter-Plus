@@ -131,9 +131,11 @@ public final class PlusCommands {
                 try {
                     int count = net.typeblog.shelter.util.SettingsBackup.importPlusWork(
                             new org.json.JSONObject(args.getString("json", "{}")));
-                    // Bring alarms, the watcher and the VPN in line with what was restored
+                    // Bring alarms, the watcher and the VPN in line with what was restored, and
+                    // let the groups put their policies in place (lists of apps, for one)
                     PlusReceiver.rescheduleAll(context);
                     Watch.sync(context);
+                    Features.onPoliciesEnforced(context);
                     Bundle r = ok();
                     r.putInt("count", count);
                     return r;
