@@ -110,6 +110,11 @@ public class AppsPage extends PlusPage {
         text(screen, getString(R.string.apps_intro));
         Set<String> inWork = workPackages();
 
+        // ---- app care: updates, clean-up, battery, template, fix-ups ----
+        PreferenceCategory care = section(screen, R.string.appcare_title);
+        item(care, R.string.appcare_entry, R.string.appcare_entry_desc, R.drawable.ic_p_tune,
+                () -> ((SettingsActivity) requireActivity()).openPage(new AppCarePage()));
+
         // ---- new apps ----
         PreferenceCategory fresh = section(screen, R.string.apps_new);
         List<String> newApps = newPersonalApps(requireContext());
