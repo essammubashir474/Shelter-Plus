@@ -1,4 +1,4 @@
-Next release: the Plus tab
+2.0.0: the Plus tab
 ===
 
 Tested on an Android 16 emulator (debug and release build). Not tested on a real phone yet. Shelter Plus now has an internet permission, used only by the update check and the ad filter, both off until you use them (see "Internet access" in the README).

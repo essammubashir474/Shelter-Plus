@@ -24,7 +24,7 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
 - **Files**: "Send to work / personal profile" in share menus, sync of work screenshots, screen recordings and chosen folders to the personal profile and of chosen personal folders into the work profile, copying a personal folder (for example an app's backup folder) into the work profile, letting personal apps pick work files, copying all work files out before deleting the profile, a File Shuttle that sets itself up.
 - **With Shizuku**: cloning sideloaded apps, installing APK files and split APK bundles straight into the work profile, granting Shelter the special accesses it needs inside the profile, switching the work keyboard.
 - **Shelter itself**: an optional lock, a disguised icon, protection against uninstalling, export and import of its settings, home screen shortcuts that are checked and put back when the launcher loses them.
-- **The Plus tab** (next release, see the top of [CHANGELOG.md](CHANGELOG.md)):
+- **The Plus tab** (2.0.0, see the top of [CHANGELOG.md](CHANGELOG.md)):
   - **Modes**: sets of work apps (and, with Shizuku, personal apps) that switch together, by hand, from a tile or widget, on a schedule, by a rule, by link or NFC tag. A kids mode only the owner can leave.
   - **Focus and screen time**: focus sessions, daily limits per app, bedtime, a calendar mode, a weekly report, a countdown before unfreezing tempting apps.
   - **Quarantine and privacy**: for apps you have to install but don't trust. Profile-wide and per-app permission switches, "strict start" for new apps, internet only while the app is open, incognito apps that are wiped after use, disposable apps that remove themselves, a tracker scan, removing photo location when sending.
@@ -39,12 +39,12 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
 
 Verified on the Honor phone (1.9.1-honor7): freezing after leaving an app and the rule per app, timed unfreeze, the plugin inside a real MacroDroid, File Shuttle setup and browsing, the Work tab in a personal app's file picker, copying a folder into the work profile, folder sync into the work profile, copying work files out, the "Delete work profile" and "Unfreeze All" tiles, storage and data usage, the VPN status, notification readers, restrictions, pausing, the shortcut check, installing an APK file into the work profile through Shizuku without any Honor prompt, and uninstalling a work app. Everything else was tested on the Android 16 emulator only. Not tested anywhere yet: the work profile lock settings on the phone, the VPN helper's "make always-on" step with a real VPN app, and the home screen widget on Honor's launcher.
 
-The Plus tab (next release) has been tested on the Android 16 emulator only, debug and release build, not yet on the Honor phone. NFC tags could not be tested (the emulator has no NFC).
+The Plus tab (2.0.0) has been tested on the Android 16 emulator, debug and release build; testing on the Honor phone is in progress. NFC tags could not be tested (the emulator has no NFC).
 
 Internet access
 ===
 
-Up to 1.9.1-honor7 Shelter Plus had no internet permission. From the next release it has one, for two features that are both off until you use them:
+Up to 1.9.1-honor7 Shelter Plus had no internet permission. From 2.0.0 it has one, for two features that are both off until you use them:
 
 - **Updates**: when you tap "Check for an update" (or switch on the daily check), Shelter Plus asks GitHub's API for the latest release of this repository and, if you tap Install, downloads the APK from this repository. It installs only an APK with the same package name, signed with the same key, and a higher version.
 - **The ad and tracker filter**: work apps' name lookups pass through Shelter Plus, which asks the network's own DNS server (or, on Android 10 and later, the system resolver, which respects Private DNS) for the names that are not blocked.
