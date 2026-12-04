@@ -33,6 +33,8 @@ final class GuideKillTest {
     private static final String P_OFF = "guide_kt_off";             // indexes due while the phone was off
     private static final String P_EXACT = "guide_kt_exact";
     private static final String P_STOPPED = "guide_kt_stopped";
+    private static final String P_BOOTS = "guide_kt_boots";         // the phone's start count seen last
+    private static final String P_BOOTED_AT = "guide_kt_booted_at"; // when the phone started, seen last
     private static final int ID_DONE = 0x5e6150;
 
     private static PendingIntent intent(Context context, int i) {
@@ -62,6 +64,9 @@ final class GuideKillTest {
         Plus.store().setString(P_OFF, "[]");
         Plus.store().setBoolean(P_EXACT, exactAllowed(context));
         Plus.store().remove(P_STOPPED);
+        // To tell a restart from an update later (see reschedule)
+        Plus.store().setInt(P_BOOTS, bootCount(context));
+        Plus.store().setLong(P_BOOTED_AT, now - SystemClock.elapsedRealtime());
         for (int i = 0; i < count; i++) Plus.setAlarm(context, planned(i), intent(context, i));
         DebugLog.d("Kill test: " + count + " checks every " + interval + " min");
         Bundle r = PlusCommands.ok();
@@ -114,20 +119,42 @@ final class GuideKillTest {
         }
     }
 
+    // How often the phone has started, or -1 if Android does not tell
+    private static int bootCount(Context context) {
+        try {
+            return android.provider.Settings.Global.getInt(context.getContentResolver(),
+                    android.provider.Settings.Global.BOOT_COUNT, -1);
+        } catch (RuntimeException e) {
+            return -1;
+        }
+    }
+
     // After a restart the alarms are gone: set the ones still to come, and note the ones that
-    // fell into the time the phone was off (those do not count against the phone)
+    // fell into the time the phone was off (those do not count against the phone).
+    // Shelter only starts again once the phone (or the work profile) is unlocked after a restart,
+    // so checks due between the restart and that unlock count as "phone off" too.
     static void reschedule(Context context) {
         int count = Plus.store().getInt(P_COUNT, 0);
         if (count == 0 || Plus.store().getLong(P_STOPPED, 0) > 0) return;
         long now = System.currentTimeMillis();
         long bootedAt = now - SystemClock.elapsedRealtime();
+        // Did the phone restart since the test started or since the last time this ran? (This
+        // also runs after an update or a clock change; checks missed then do count.)
+        int boots = bootCount(context);
+        int knownBoots = Plus.store().getInt(P_BOOTS, -1);
+        long knownBootedAt = Plus.store().getLong(P_BOOTED_AT, 0);
+        boolean restarted = boots >= 0 && knownBoots >= 0 ? boots != knownBoots
+                : Math.abs(bootedAt - knownBootedAt) > 5 * 60_000L;
+        Plus.store().setInt(P_BOOTS, boots);
+        Plus.store().setLong(P_BOOTED_AT, bootedAt);
+        long offUntil = restarted ? now : bootedAt;
         JSONObject fired = Plus.getObject(P_FIRED);
         JSONArray off = Plus.getArray(P_OFF);
         for (int i = 0; i < count; i++) {
             long at = planned(i);
             if (at > now) {
                 Plus.setAlarm(context, at, intent(context, i));
-            } else if (!fired.has(String.valueOf(i)) && at < bootedAt && !contains(off, i)) {
+            } else if (!fired.has(String.valueOf(i)) && at < offUntil && !contains(off, i)) {
                 off.put(i);
             }
         }

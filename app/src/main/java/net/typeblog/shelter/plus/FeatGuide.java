@@ -57,9 +57,19 @@ public final class FeatGuide extends FeatureGroup {
 
     private static final Set<String> DANGEROUS = new HashSet<>(Arrays.asList(
             // Gives permissions back to the pack's apps and takes them out of quarantine
-            PACK_UNDO));
+            PACK_UNDO,
+            // Puts back calendar sharing, connected apps and widget providers: more of the work
+            // profile becomes visible to personal apps
+            KEEPER_CHECK));
 
-    private static final Set<String> WAKING = new HashSet<>(Arrays.asList(INSPECT, TRIP_START));
+    // tripAuto is here because switching it on looks at the country at once, and a trip that
+    // starts unfreezes its apps. (The list goes by name only, so switching it off asks too.)
+    private static final Set<String> WAKING = new HashSet<>(Arrays.asList(INSPECT, TRIP_START, TRIP_AUTO));
+
+    // What Shelter's own sharing controls changed (see sharingChangedByUser)
+    public static final String SHARING_CALENDAR = "calendar";
+    public static final String SHARING_CONNECTED = "connected";
+    public static final String SHARING_WIDGETS = "widgets";
 
     // ---- arguments (automation apps may send text for anything) ----
 
@@ -274,6 +284,19 @@ public final class FeatGuide extends FeatureGroup {
         Uri uri = intent.getData();
         if (uri == null || uri.getLastPathSegment() == null) return null;
         return Uri.decode(uri.getLastPathSegment());
+    }
+
+    // Work profile: the user changed what is shared with the personal side on purpose, through
+    // Shelter's own controls (calendar access, connected apps, widgets). The sharing keeper keeps
+    // the new choice instead of putting the old one back at night. kind is one of SHARING_*;
+    // pkg the app switched (null: the whole list changed), on whether it is shared now.
+    public static void sharingChangedByUser(Context context, String kind, String pkg, boolean on) {
+        try {
+            GuideKeeper.userChanged(context, kind, pkg, on);
+        } catch (RuntimeException e) {
+            // Never break the sharing control itself
+            DebugLog.e("Keeper: could not note a sharing change", e);
+        }
     }
 
     // Run a work-profile command through Shelter's command screen in the work profile, so that

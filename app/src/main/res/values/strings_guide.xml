@@ -11,6 +11,7 @@
     <string name="guide_never">never</string>
     <string name="guide_unknown">unknown</string>
     <string name="guide_no_browser">No browser to open this link</string>
+    <string name="guide_loading">Loading…</string>
 
     <!-- ==== Set-up by goal ==== -->
     <string name="guide_goal">Set up by goal</string>
@@ -315,7 +316,7 @@
 
     <!-- ==== Keep sharing settings from breaking ==== -->
     <string name="guide_keep">Keep sharing settings from breaking</string>
-    <string name="guide_keep_desc">Once a day Shelter checks calendar sharing, connected apps and work widgets, and sets them again if the system dropped them</string>
+    <string name="guide_keep_desc">Once a day Shelter checks calendar sharing, connected apps and work widgets, and sets them again if the system dropped them. What you change with Shelter\'s own switches is kept as your new choice.</string>
     <string name="guide_keep_kept">Kept: calendar for %1$s · %2$d connected apps · widgets of %3$d work apps</string>
     <string name="guide_keep_calendar_all">every app</string>
     <string name="guide_keep_last">Last check: %1$s</string>
@@ -350,8 +351,10 @@
     <string name="guide_report_note">What happens, or the fix</string>
     <string name="guide_report_note_hint">Optional, a sentence or two</string>
     <string name="guide_report_preview">Your report</string>
-    <string name="guide_report_preview_desc">GitHub opens with this report filled in. Nothing is sent until you submit it there (you need a GitHub account).</string>
-    <string name="guide_report_open">Open GitHub</string>
+    <string name="guide_report_preview_desc">Copy and open: the report goes to your clipboard and GitHub opens an empty form, where you paste it. Open filled in: quicker, but the link itself carries this text to GitHub and into your browser\'s history, even if you never submit it. Either way it is only published when you submit it there (you need a GitHub account).</string>
+    <string name="guide_report_copy_open">Copy and open</string>
+    <string name="guide_report_open_filled">Open filled in</string>
+    <string name="guide_report_copied">Copied. Paste it into the form on GitHub; the first line is the title.</string>
     <string name="guide_translate">Help translate Shelter Plus</string>
     <string name="guide_translate_desc">Its translations were made with help from machines: correct them in your language</string>
 

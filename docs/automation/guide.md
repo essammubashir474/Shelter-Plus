@@ -26,7 +26,7 @@ Commands named `plus.guide.*` run in the work profile; `main.guide.*` run on the
 | `plus.guide.inspectApp` | Choose the app of the inspection tile | normal |
 | `plus.guide.tripStart` | Wake a trip pack's apps | normal, app lock |
 | `plus.guide.tripEnd` | Freeze a trip pack's apps | normal |
-| `plus.guide.tripAuto` | Switch a trip by the network's country | normal |
+| `plus.guide.tripAuto` | Switch a trip by the network's country | normal, app lock |
 | `plus.guide.goalSet` | Choose what the profile is for | normal |
 | `plus.guide.goal` | The goal and the state of its steps | normal |
 | `plus.guide.android17` | What Android 17 changed, for this profile | normal |
@@ -35,7 +35,7 @@ Commands named `plus.guide.*` run in the work profile; `main.guide.*` run on the
 | `plus.guide.reportUrl` | A ready GitHub issue about how an app behaves | normal |
 | `plus.guide.keeper` | Read or switch the sharing keeper | normal |
 | `plus.guide.keeperRemember` | Keep sharing as it is now | normal |
-| `plus.guide.keeperCheck` | Put back dropped sharing settings now | normal |
+| `plus.guide.keeperCheck` | Put back dropped sharing settings now | delete/expose |
 | `plus.guide.self` | Shelter's permissions and data use in the work profile | normal |
 | `plus.guide.history` | Record when Shelter goes online (work profile) | normal |
 | `plus.guide.killTestStart` | Start the overnight test in the work profile | normal |
@@ -104,7 +104,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.packUndo`
 
-Give back what the pack changed: permissions back to the apps' own asking (other Shelter rules such as quarantine or profile-wide switches still apply), the freeze rules they had, out of the quarantine the pack put them in, the domains it added.
+Give back what the pack changed: permissions back to the apps' own asking (other Shelter rules such as quarantine, profile-wide switches or another applied pack still apply), the freeze rules they had, out of the quarantine the pack put them in, the domains it added. Permissions you had refused yourself before the pack stay refused.
+
+While a pack is applied, Shelter's other permission switches (quarantine, the profile-wide switches) never give back what the pack refuses.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -184,6 +186,8 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Let Shelter start the trip when the mobile network is in the trip's country and end it when the network is home again. It looks every few hours and after a restart. Home is taken from the network when this is switched on, unless given.
 
+Switching it on (from off) forgets a trip you started or ended by hand and looks at the country at once, so the trip's apps may wake right away. Sending a new `country` or `home` while it is already on only changes the countries: a trip switched by hand stays as it is, and the next regular look decides.
+
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `on` | boolean | yes | Switch on or off. |
@@ -192,7 +196,7 @@ Let Shelter start the trip when the mobile network is in the trip's country and 
 | `home` | text | no | Two-letter code of home. |
 
 **Returns:** `tripActive`, `tripAuto`, `tripCountry`, `homeCountry`, `networkCountry`.
-**Access:** normal.
+**Access:** normal, app lock (it can wake the trip's apps; the lock is asked for with `on=false` too).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.guide.tripAuto --es pack trip --ez on true --es country jp --es home de
@@ -276,7 +280,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.reportUrl`
 
-A ready GitHub issue saying how a work app behaves in the work profile, with the app's version and the phone model. Nothing is sent: open the `url` and submit it there if you want.
+A ready GitHub issue saying how a work app behaves in the work profile, with the app's name, package, version, where it was installed from, the Android version and the phone model. Shelter itself sends nothing. Note that `url` carries the whole text in the link: opening it sends the text to GitHub and leaves it in the browser's history, even if the issue is never submitted (it is only published when submitted). For the private way, put `text` on the clipboard and open `formUrl`, the empty form.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -284,7 +288,7 @@ A ready GitHub issue saying how a work app behaves in the work profile, with the
 | `result` | text | yes | `works`, `fails` or `fix`. |
 | `note` | text | no | What happens, or the fix. |
 
-**Returns:** `url`, `title`, `body`, `label`.
+**Returns:** `url` (the form with the text in the link), `formUrl` (the empty form), `text` (title, a blank line, then the body), `title`, `body`, `label`.
 **Access:** normal.
 
 ```sh
@@ -295,7 +299,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.keeper`
 
-Without `on`: the keeper's state. With `on=true`: remember what is shared now (calendar sharing, connected apps, widgets of work apps) and check it once a day at night, putting back what the system dropped. With `on=false`: stop.
+Without `on`: the keeper's state. With `on=true`: remember what is shared now (calendar sharing, connected apps, widgets of work apps) and check it once a day at night, putting back what the system dropped. With `on=false`: stop and forget what was kept.
+
+While it is on, a change you make with Shelter's own sharing switches (calendar access of an app, connected apps, widgets of a work app) becomes part of what is kept, so it is not undone at night. Switching it on can share nothing new: it keeps what is shared at that moment.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -320,9 +326,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.keeperCheck`
 
-Check now and put back what is missing.
+Check now and put back what is missing. Error *The sharing keeper is off* when it is off.
 
-No arguments. **Returns:** as `plus.guide.keeper`, and `restored` (text list), `count`. **Access:** normal.
+No arguments. **Returns:** as `plus.guide.keeper`, and `restored` (text list), `count`. **Access:** delete/expose (putting sharing back lets personal apps see more of the work profile).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.guide.keeperCheck
@@ -361,7 +367,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## The overnight test
 
-The test sets a small timed check every `interval` minutes for `hours` hours and notes when each one really ran. Start it on both sides to compare work and personal apps. Checks that fell into a restart of the phone do not count.
+The test sets a small timed check every `interval` minutes for `hours` hours and notes when each one really ran. Start it on both sides to compare work and personal apps. Checks that fell into a restart of the phone do not count, up to the first unlock after it (Shelter cannot run before that).
 
 #### `plus.guide.killTestStart` / `main.guide.killTestStart`
 
@@ -391,7 +397,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 No arguments.
 
-**Returns:** `started`; once started also `start` (time), `interval`, `count`, `planned` and `ran` (times; 0 = has not run), `exact` (Shelter may use exact alarms), `stopped` (time or 0), `running`, `due` (checks whose time has come), `ranCount`, `late` (more than 5 minutes late, or 20 without exact alarms), `missed` (never ran, 10 minutes after their time), `phoneOff`, `maxLateMinutes`, `averageLateMinutes`.
+**Returns:** `started`; once started also `start` (time), `interval`, `count`, `planned` and `ran` (times; 0 = has not run), `exact` (Shelter may use exact alarms), `stopped` (time or 0), `running`, `due` (checks whose time has come), `ranCount`, `late` (more than 5 minutes late, or 20 without exact alarms), `missed` (never ran, 10 minutes after their time), `phoneOff` (due while the phone was off or not yet unlocked after a restart), `maxLateMinutes`, `averageLateMinutes`.
 **Access:** normal.
 
 ```sh

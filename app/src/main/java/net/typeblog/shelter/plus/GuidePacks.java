@@ -21,10 +21,12 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 // Country packs (ideas 86-89): guided set-ups that put existing Shelter features together for
@@ -180,22 +182,64 @@ public final class GuidePacks {
         }
     }
 
+    // The apps of one profile by the names they show. Reading every app's name is slow, so it is
+    // done at most once per look at the packs, and only if an app is not found by its package.
+    public static final class Lookup {
+        private final Context context;
+        private final boolean personal;
+        private Map<String, String> byName;   // name in lower case -> package
+
+        private Lookup(Context context, boolean personal) {
+            this.context = context;
+            this.personal = personal;
+        }
+
+        static Lookup work(Context context) {
+            return new Lookup(context, false);
+        }
+
+        // Personal profile: the apps the user could clone into the work profile
+        public static Lookup personal(Context context) {
+            return new Lookup(context, true);
+        }
+
+        String find(String[] labels) {
+            if (labels.length == 0) return null;
+            if (byName == null) {
+                byName = new HashMap<>();
+                PackageManager pm = context.getPackageManager();
+                List<ApplicationInfo> apps;
+                try {
+                    apps = personal ? personalCandidates(context) : Plus.userApps(context);
+                } catch (RuntimeException e) {
+                    DebugLog.e("Packs: could not list apps", e);
+                    apps = Collections.emptyList();
+                }
+                for (ApplicationInfo info : apps) {
+                    try {
+                        String label = pm.getApplicationLabel(info).toString().trim().toLowerCase(Locale.ROOT);
+                        // The first app with a name wins, as before
+                        if (!byName.containsKey(label)) byName.put(label, info.packageName);
+                    } catch (RuntimeException e) {
+                        // No name: skip it
+                    }
+                }
+            }
+            for (String l : labels) {
+                String pkg = byName.get(l.trim().toLowerCase(Locale.ROOT));
+                if (pkg != null) return pkg;
+            }
+            return null;
+        }
+    }
+
     // The package of a pack app in this profile, or null. Known package names first; then the
     // name the app shows (apps get new package names, and some are only on local stores).
-    public static String resolve(Context context, App app, List<ApplicationInfo> candidates) {
+    public static String resolve(Context context, App app, Lookup lookup) {
         PackageManager pm = context.getPackageManager();
         for (String p : app.pkgs) if (installed(pm, p)) return p;
-        if (app.labels.length == 0 || candidates == null) return null;
-        for (ApplicationInfo info : candidates) {
-            String label;
-            try {
-                label = pm.getApplicationLabel(info).toString().trim();
-            } catch (RuntimeException e) {
-                continue;
-            }
-            for (String l : app.labels) if (l.equalsIgnoreCase(label)) return info.packageName;
-        }
-        return null;
+        if (app.labels.length == 0 || lookup == null) return null;
+        return lookup.find(app.labels);
     }
 
     // Personal profile: the apps the user could open (the same list Shelter may see there)
@@ -220,12 +264,11 @@ public final class GuidePacks {
 
     // The packages of a pack in the work profile with their role: the pack's apps that are here,
     // then the apps the user added
-    private static List<String[]> members(Context context, Pack pack) {
+    private static List<String[]> members(Context context, Pack pack, Lookup lookup) {
         List<String[]> out = new ArrayList<>();
-        List<ApplicationInfo> candidates = Plus.userApps(context);
         Set<String> seen = new HashSet<>();
         for (App app : pack.apps) {
-            String pkg = resolve(context, app, candidates);
+            String pkg = resolve(context, app, lookup);
             if (pkg != null && seen.add(pkg)) out.add(new String[]{pkg, String.valueOf(app.role)});
         }
         PackageManager pm = context.getPackageManager();
@@ -245,9 +288,11 @@ public final class GuidePacks {
         int[] found = new int[PACKS.length];
         boolean[] done = new boolean[PACKS.length];
         boolean[] trips = new boolean[PACKS.length];
+        // One list of the profile's apps for every pack
+        Lookup lookup = Lookup.work(context);
         for (int i = 0; i < PACKS.length; i++) {
             ids[i] = PACKS[i].id;
-            found[i] = members(context, PACKS[i]).size();
+            found[i] = members(context, PACKS[i], lookup).size();
             done[i] = applied.has(PACKS[i].id);
             trips[i] = PACKS[i].trip != null && Plus.store().getBoolean(tripActiveKey(PACKS[i].id), false);
         }
@@ -264,14 +309,13 @@ public final class GuidePacks {
         Pack pack = find(id);
         if (pack == null) return PlusCommands.error("Unknown pack " + id);
         DevicePolicyManager dpm = Plus.dpm(context);
-        PackageManager pm = context.getPackageManager();
-        List<ApplicationInfo> candidates = Plus.userApps(context);
+        Lookup lookup = Lookup.work(context);
         int n = pack.apps.length;
         String[] pkgs = new String[n];
         int[] refused = new int[n], rules = new int[n];
         boolean[] frozen = new boolean[n];
         for (int i = 0; i < n; i++) {
-            String pkg = resolve(context, pack.apps[i], candidates);
+            String pkg = resolve(context, pack.apps[i], lookup);
             pkgs[i] = pkg == null ? "" : pkg;
             if (pkg == null) continue;
             frozen[i] = Plus.isFrozen(context, pkg);
@@ -396,16 +440,42 @@ public final class GuidePacks {
 
     static final String PREF_APPLIED = "plus_guide_applied";   // pack -> what it changed
 
+    private static String[] strings(JSONArray a) {
+        if (a == null) return NONE;
+        String[] s = new String[a.length()];
+        for (int i = 0; i < s.length; i++) s[i] = a.optString(i);
+        return s;
+    }
+
+    // The permission groups the applied packs refuse for an app. Quarantine counts these as
+    // refused by a rule (Quarantine.deniedGroupsFor), so that its own switches never hand them
+    // back while the pack is applied.
+    static Set<String> refusedByPacks(String pkg) {
+        Set<String> out = new HashSet<>();
+        JSONObject all = Plus.getObject(PREF_APPLIED);
+        for (Iterator<String> it = all.keys(); it.hasNext(); ) {
+            JSONObject record = all.optJSONObject(it.next());
+            JSONObject apps = record == null ? null : record.optJSONObject("apps");
+            JSONObject rec = apps == null ? null : apps.optJSONObject(pkg);
+            if (rec == null) continue;
+            JSONArray refuse = rec.has("refuse") ? rec.optJSONArray("refuse") : rec.optJSONArray("groups");
+            out.addAll(Arrays.asList(strings(refuse)));
+        }
+        return out;
+    }
+
     static Bundle apply(Context context, String id, boolean refuse, boolean freeze, boolean trackers) {
         Pack pack = find(id);
         if (pack == null) return PlusCommands.error("Unknown pack " + id);
-        List<String[]> members = members(context, pack);
+        List<String[]> members = members(context, pack, Lookup.work(context));
         JSONObject all = Plus.getObject(PREF_APPLIED);
         JSONObject record = all.optJSONObject(id);
         if (record == null) record = new JSONObject();
         JSONObject apps = record.optJSONObject("apps");
         if (apps == null) apps = new JSONObject();
         ArrayList<String> done = new ArrayList<>();
+        // Quarantined once the pack is saved, so that Quarantine already knows its refusals
+        List<String> toQuarantine = new ArrayList<>();
         boolean tripActive = pack.trip != null && Plus.store().getBoolean(tripActiveKey(id), false);
         try {
             for (String[] m : members) {
@@ -413,6 +483,15 @@ public final class GuidePacks {
                 int role = Integer.parseInt(m[1]);
                 JSONObject rec = apps.optJSONObject(pkg);
                 if (rec == null) rec = new JSONObject();
+                if ((refuse || role == INERT) && !rec.has("kept")) {
+                    // Refusals the app had before the pack that no rule of Quarantine made (the
+                    // user's own). Quarantine hands back what its rules took, so "undo" refuses
+                    // these again afterwards. Noted once, before the pack refuses anything.
+                    Set<String> kept = deniedGroups(context, pkg, refused(role));
+                    kept.removeAll(Plus.getSet("plus_touched_" + pkg));   // Quarantine's own (see Quarantine.enforce)
+                    kept.removeAll(refusedByPacks(pkg));                  // another pack's
+                    rec.put("kept", new JSONArray(kept));
+                }
                 if (refuse) {
                     String[] groups = refused(role);
                     // Only what the pack takes is given back by "undo": a group refused before
@@ -424,6 +503,8 @@ public final class GuidePacks {
                     JSONArray had = rec.optJSONArray("groups");
                     if (had != null) for (int i = 0; i < had.length(); i++) taken.add(had.optString(i));
                     rec.put("groups", new JSONArray(taken));
+                    // Everything the pack keeps refused while it is applied (refusedByPacks)
+                    rec.put("refuse", new JSONArray(Arrays.asList(groups)));
                 }
                 if (freeze && freezesAfterUse(role)) {
                     // Remember the rule it had, once, so that "undo" can bring it back
@@ -432,7 +513,7 @@ public final class GuidePacks {
                 }
                 if (role == INERT) {
                     if (!Plus.getSet(Quarantine.PREF_QUARANTINE).contains(pkg)) {
-                        Quarantine.setQuarantined(context, pkg, true);
+                        toQuarantine.add(pkg);
                         rec.put("quarantine", true);
                     }
                     Plus.setFrozen(context, Collections.singletonList(pkg), true);
@@ -466,6 +547,7 @@ public final class GuidePacks {
             return PlusCommands.error(e.toString());
         }
         Plus.putObject(PREF_APPLIED, all);
+        for (String pkg : toQuarantine) Quarantine.setQuarantined(context, pkg, true);
         Watch.sync(context);
         DebugLog.d("Packs: applied " + id + " to " + done);
         Bundle event = new Bundle();
@@ -489,21 +571,28 @@ public final class GuidePacks {
         JSONObject apps = record.optJSONObject("apps");
         ArrayList<String> undone = new ArrayList<>();
         PackageManager pm = context.getPackageManager();
+        // Forget the pack first: Quarantine keeps refusing what an applied pack refuses
+        all.remove(id);
+        Plus.putObject(PREF_APPLIED, all);
         if (apps != null) {
             for (Iterator<String> it = apps.keys(); it.hasNext(); ) {
                 String pkg = it.next();
                 JSONObject rec = apps.optJSONObject(pkg);
                 if (rec == null || !installed(pm, pkg)) continue;
-                JSONArray groups = rec.optJSONArray("groups");
-                if (groups != null) {
-                    String[] g = new String[groups.length()];
-                    for (int i = 0; i < g.length; i++) g[i] = groups.optString(i);
-                    Quarantine.setGroups(context, pkg, g, false);
-                }
+                // The user's own refusals from before the pack that are still in place
+                Set<String> kept = deniedGroups(context, pkg, strings(rec.optJSONArray("kept")));
+                Quarantine.setGroups(context, pkg, strings(rec.optJSONArray("groups")), false);
                 if (rec.optBoolean("quarantine")) Quarantine.setQuarantined(context, pkg, false);
                 if (rec.has("rule")) FreezeAutomation.setRule(context, pkg, rec.optInt("rule", FreezeAutomation.RULE_DEFAULT));
-                // Rules set elsewhere (quarantine, profile-wide switches) still apply
+                // Rules set elsewhere (quarantine, profile-wide switches, other packs) still apply
                 Quarantine.enforce(context, pkg);
+                if (!kept.isEmpty()) {
+                    // Quarantine may have handed them back with its own: refuse them again, as
+                    // the user's and not a rule's, so that no rule hands them back later
+                    Quarantine.setGroups(context, pkg, Plus.toArray(kept), true);
+                    Set<String> touched = Plus.getSet("plus_touched_" + pkg);
+                    if (touched.removeAll(kept)) Plus.putSet("plus_touched_" + pkg, touched);
+                }
                 undone.add(pkg);
             }
         }
@@ -518,8 +607,6 @@ public final class GuidePacks {
         if (!inspect.isEmpty() && inspect.equals(Plus.store().getString(PREF_INSPECT, ""))) {
             Plus.store().setString(PREF_INSPECT, "");
         }
-        all.remove(id);
-        Plus.putObject(PREF_APPLIED, all);
         Watch.sync(context);
         Bundle r = PlusCommands.ok();
         r.putStringArrayList("undone", undone);
@@ -651,7 +738,7 @@ public final class GuidePacks {
         Pack pack = find(id);
         if (pack == null || pack.trip == null) return PlusCommands.error("Not a trip pack: " + id);
         List<String> pkgs = new ArrayList<>();
-        for (String[] m : members(context, pack)) pkgs.add(m[0]);
+        for (String[] m : members(context, pack, Lookup.work(context))) pkgs.add(m[0]);
         List<String> changed = Plus.setFrozen(context, pkgs, !start);
         Plus.store().setBoolean(tripActiveKey(id), start);
         Bundle event = new Bundle();
@@ -683,11 +770,14 @@ public final class GuidePacks {
             String here = networkCountry(context);
             if (!here.isEmpty() && !here.equals(tripCountry(pack))) Plus.store().setString(PREF_HOME, here);
         }
+        boolean wasOn = Plus.store().getBoolean(tripAutoKey(id), false);
         Plus.store().setBoolean(tripAutoKey(id), on);
-        // Switching it on means: decide by the country from now on
-        if (on) Plus.store().remove(manualKey(id));
+        // Switching it on means: decide by the country from now on. A new country or home while
+        // it is on keeps a trip the user switched by hand, and waits for the next regular check.
+        boolean switchedOn = on && !wasOn;
+        if (switchedOn) Plus.store().remove(manualKey(id));
         scheduleTrips(context);
-        if (on) checkTrips(context);
+        if (switchedOn) checkTrips(context);
         Bundle r = PlusCommands.ok();
         putTrip(context, pack, r);
         return r;

@@ -21,8 +21,9 @@ import java.util.Set;
 
 // "Keep sharing settings from breaking" (idea 100). Work profile only. Once a day it compares
 // what the profile shares with the personal side (calendar, connected apps, widgets) with what
-// the user had when they switched this on, and sets again what the system has dropped. What
-// only the user can give (the calendar switch, the consent of a connected app) is reported.
+// the user had when they switched this on (and changed since in Shelter's own controls), and sets
+// again what the system has dropped. What only the user can give (the calendar switch, the
+// consent of a connected app) is reported.
 final class GuideKeeper {
     private GuideKeeper() {
     }
@@ -89,9 +90,56 @@ final class GuideKeeper {
 
     static Bundle set(Context context, boolean on) {
         Plus.store().setBoolean(PREF_ON, on);
+        // On: keep what is shared now. Off: forget it, so that an old list can never be put back
         if (on) Plus.putObject(PREF_KEEP, current(context));
+        else Plus.store().remove(PREF_KEEP);
         schedule(context);
         return status(context);
+    }
+
+    private static JSONArray toggled(JSONArray list, String pkg, boolean on) {
+        Set<String> s = set(list);
+        if (on) s.add(pkg);
+        else s.remove(pkg);
+        return array(s);
+    }
+
+    // The user changed sharing on purpose in Shelter (FeatGuide.sharingChangedByUser): keep the
+    // new choice. Only the part that changed is taken over, so that something the system dropped
+    // earlier is still put back.
+    static void userChanged(Context context, String kind, String pkg, boolean on) {
+        if (!on() || kind == null) return;
+        JSONObject keep = Plus.getObject(PREF_KEEP);
+        if (keep.length() == 0) return;
+        JSONObject now = current(context);
+        try {
+            switch (kind) {
+                case FeatGuide.SHARING_CALENDAR:
+                    if (!now.has("calendar")) return;
+                    if (pkg == null || keep.optBoolean("calendarAll") || now.optBoolean("calendarAll")) {
+                        // From "every app" to a list (or back): the whole new state is the choice
+                        keep.put("calendarAll", now.optBoolean("calendarAll"));
+                        keep.put("calendar", now.optJSONArray("calendar"));
+                    } else {
+                        keep.put("calendar", toggled(keep.optJSONArray("calendar"), pkg, on));
+                    }
+                    break;
+                case FeatGuide.SHARING_CONNECTED:
+                    if (pkg != null) keep.put("connected", toggled(keep.optJSONArray("connected"), pkg, on));
+                    else if (now.has("connected")) keep.put("connected", now.optJSONArray("connected"));
+                    break;
+                case FeatGuide.SHARING_WIDGETS:
+                    if (pkg != null) keep.put("widgets", toggled(keep.optJSONArray("widgets"), pkg, on));
+                    else if (now.has("widgets")) keep.put("widgets", now.optJSONArray("widgets"));
+                    break;
+                default:
+                    return;
+            }
+        } catch (JSONException e) {
+            return;
+        }
+        Plus.putObject(PREF_KEEP, keep);
+        DebugLog.d("Keeper: kept the user's change of " + kind + (pkg == null ? "" : " (" + pkg + ")"));
     }
 
     // Keep what is shared now (after the user changed it on purpose)
@@ -167,6 +215,8 @@ final class GuideKeeper {
 
     // Put back what was dropped. Returns what was put back (as text for the log).
     static Bundle check(Context context) {
+        // Switched off: nothing is kept, so nothing may be put back
+        if (!on()) return PlusCommands.error("The sharing keeper is off");
         Plus.store().setLong(P_LAST, System.currentTimeMillis());
         JSONObject keep = Plus.getObject(PREF_KEEP);
         if (keep.length() == 0) return status(context);

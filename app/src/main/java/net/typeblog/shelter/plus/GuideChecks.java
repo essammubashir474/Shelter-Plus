@@ -334,8 +334,10 @@ final class GuideChecks {
                 + Build.MANUFACTURER + " " + Build.MODEL;
     }
 
-    // A ready GitHub issue for the compatibility list. Nothing is sent: the user reads it in the
-    // browser and decides whether to submit it.
+    // A ready GitHub issue for the compatibility list. Shelter sends nothing itself. Two ways to
+    // hand it over: "url" carries the text in the link (so opening it sends the text to GitHub
+    // and into the browser's history, though it is only published when submitted); "formUrl" is
+    // the empty form, for the text pasted from the clipboard ("text").
     static Bundle reportUrl(Context context, String pkg, String result, String note) {
         if (pkg == null || pkg.isEmpty()) return PlusCommands.error("Missing argument: package");
         if (result == null || !RESULTS.contains(result)) return PlusCommands.error("result must be works, fails or fix");
@@ -363,11 +365,14 @@ final class GuideChecks {
         body.append("**Result:** ").append(word).append("\n\n");
         body.append("**What happens, or the fix:**\n").append(note == null || note.trim().isEmpty() ? "\n" : note.trim()).append("\n\n");
         body.append("**Phone:**\n").append(deviceInfo(context)).append('\n');
-        Uri uri = Uri.parse("https://github.com/" + Updater.REPO + "/issues/new").buildUpon()
+        String form = "https://github.com/" + Updater.REPO + "/issues/new";
+        Uri uri = Uri.parse(form).buildUpon()
                 .appendQueryParameter("title", title)
                 .appendQueryParameter("body", body.toString()).build();
         Bundle r = PlusCommands.ok();
         r.putString("url", uri.toString());
+        r.putString("formUrl", form);
+        r.putString("text", title + "\n\n" + body);
         r.putString("title", title);
         r.putString("body", body.toString());
         r.putString("label", label);

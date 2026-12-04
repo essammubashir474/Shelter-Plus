@@ -321,11 +321,13 @@ public class ShelterService extends Service {
         public boolean setCrossProfileWidgetProviderEnabled(String pkgName, boolean enabled) {
             if (!mIsProfileOwner)
                 throw new IllegalStateException("Cannot access cross-profile widget providers without being profile owner");
-            if (enabled) {
-                return mPolicyManager.addCrossProfileWidgetProvider(mAdminComponent, pkgName);
-            } else {
-                return mPolicyManager.removeCrossProfileWidgetProvider(mAdminComponent, pkgName);
-            }
+            boolean changed = enabled
+                    ? mPolicyManager.addCrossProfileWidgetProvider(mAdminComponent, pkgName)
+                    : mPolicyManager.removeCrossProfileWidgetProvider(mAdminComponent, pkgName);
+            // The sharing keeper keeps this choice instead of putting the old one back
+            net.typeblog.shelter.plus.FeatGuide.sharingChangedByUser(ShelterService.this,
+                    net.typeblog.shelter.plus.FeatGuide.SHARING_WIDGETS, pkgName, enabled);
+            return changed;
         }
 
         @Override
@@ -349,6 +351,9 @@ public class ShelterService extends Service {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R)
                 throw new IllegalStateException("Cross-profile packages support is only available on Android 11 and later");
             mPolicyManager.setCrossProfilePackages(mAdminComponent, new HashSet<>(packages));
+            // The sharing keeper keeps this list instead of putting the old one back
+            net.typeblog.shelter.plus.FeatGuide.sharingChangedByUser(ShelterService.this,
+                    net.typeblog.shelter.plus.FeatGuide.SHARING_CONNECTED, null, true);
         }
 
         @Override

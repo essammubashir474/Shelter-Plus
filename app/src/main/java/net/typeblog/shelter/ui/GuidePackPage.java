@@ -1,8 +1,10 @@
 package net.typeblog.shelter.ui;
 
+import android.content.Context;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 
 import androidx.appcompat.app.AlertDialog;
@@ -60,13 +62,52 @@ public class GuidePackPage extends PlusPage {
         }
     }
 
+    // Read off the main thread: the pack's state in the work profile, and for each app that is not
+    // there, its package in the personal profile (looking by name reads every app's name)
+    private Bundle mStatus;
+    private String[] mPersonal;
+    private boolean mLoading;
+
+    private void load(GuidePacks.Pack pack) {
+        if (mLoading) return;
+        mLoading = true;
+        Context context = requireContext().getApplicationContext();
+        new Thread(() -> {
+            Bundle s = workQuiet(FeatGuide.PACK, args("pack", pack.id));
+            String[] personal = new String[pack.apps.length];
+            String[] pkgs = s == null ? null : s.getStringArray("packages");
+            if (s != null && s.getBoolean("ok")) {
+                GuidePacks.Lookup lookup = GuidePacks.Lookup.personal(context);
+                for (int i = 0; i < pack.apps.length; i++) {
+                    if (pkgs != null && i < pkgs.length && !pkgs[i].isEmpty()) continue;
+                    personal[i] = GuidePacks.resolve(context, pack.apps[i], lookup);
+                }
+            }
+            new Handler(Looper.getMainLooper()).post(() -> {
+                mLoading = false;
+                // An empty answer shows "not reachable"
+                mStatus = s == null ? new Bundle() : s;
+                mPersonal = personal;
+                refresh();
+            });
+        }).start();
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
         GuidePacks.Pack pack = pack();
         if (pack == null) return;
         text(screen, getString(pack.text));
-        Bundle s = workQuiet(FeatGuide.PACK, args("pack", pack.id));
-        if (s == null || !s.getBoolean("ok")) {
+        Bundle s = mStatus;
+        if (s == null) {
+            text(screen, getString(R.string.guide_loading));
+            load(pack);
+            return;
+        }
+        // The next rebuild (after a change) reads again
+        mStatus = null;
+        String[] personal = mPersonal;
+        if (!s.getBoolean("ok")) {
             text(screen, getString(R.string.work_profile_unreachable));
             return;
         }
@@ -76,7 +117,6 @@ public class GuidePackPage extends PlusPage {
         String[] pkgs = s.getStringArray("packages");
         boolean[] frozen = s.getBooleanArray("frozen");
         int[] refused = s.getIntArray("refused");
-        List<ApplicationInfo> personal = null;
         for (int i = 0; i < pack.apps.length; i++) {
             GuidePacks.App app = pack.apps[i];
             String pkg = pkgs != null && i < pkgs.length ? pkgs[i] : "";
@@ -89,8 +129,7 @@ public class GuidePackPage extends PlusPage {
                 continue;
             }
             // Not in the work profile: in the personal one? Then it can be cloned.
-            if (personal == null) personal = GuidePacks.personalCandidates(requireContext());
-            String mine = GuidePacks.resolve(requireContext(), app, personal);
+            String mine = personal != null && i < personal.length ? personal[i] : null;
             if (mine != null) {
                 item(apps, app.name, getString(R.string.guide_pack_clone), R.drawable.ic_p_dual,
                         () -> CloneHelper.cloneWithChecks(this, Arrays.asList(mine), (ok, failed) -> CloneHelper.report(this, ok, failed)));

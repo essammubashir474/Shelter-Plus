@@ -63,6 +63,16 @@ final class GuideUi {
 
     // ---- "Report how an app behaves" (idea 97) ----
 
+    private static void copy(Context context, String text) {
+        android.content.ClipboardManager clipboard = context.getSystemService(android.content.ClipboardManager.class);
+        if (clipboard == null || text == null) return;
+        try {
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText(context.getString(R.string.guide_report), text));
+        } catch (RuntimeException e) {
+            // Nothing to paste then; the form still opens
+        }
+    }
+
     static void reportApp(PlusPage page) {
         page.pickOneWorkApp(page.getString(R.string.guide_report_pick), pkg -> {
             String[] labels = {page.getString(R.string.guide_report_works), page.getString(R.string.guide_report_fails),
@@ -75,11 +85,20 @@ final class GuideUi {
                                         "result", values[which], "note", note));
                                 if (r == null || !r.getBoolean("ok")) return;
                                 String url = r.getString("url");
+                                String form = r.getString("formUrl");
+                                String text = r.getString("text");
                                 new AlertDialog.Builder(page.requireContext())
                                         .setTitle(R.string.guide_report_preview)
                                         .setMessage(page.getString(R.string.guide_report_preview_desc) + "\n\n"
                                                 + r.getString("title") + "\n\n" + r.getString("body"))
-                                        .setPositiveButton(R.string.guide_report_open, (d, w) -> openUrl(page, url))
+                                        // The private way: the text only goes where the user pastes it
+                                        .setPositiveButton(R.string.guide_report_copy_open, (d, w) -> {
+                                            copy(page.requireContext(), text);
+                                            page.toast(page.getString(R.string.guide_report_copied));
+                                            openUrl(page, form);
+                                        })
+                                        // The quick way: the link itself carries the text to GitHub
+                                        .setNeutralButton(R.string.guide_report_open_filled, (d, w) -> openUrl(page, url))
                                         .setNegativeButton(android.R.string.cancel, null)
                                         .show();
                             }));

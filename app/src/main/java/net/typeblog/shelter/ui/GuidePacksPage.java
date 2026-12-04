@@ -3,6 +3,8 @@ package net.typeblog.shelter.ui;
 import android.content.ComponentName;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -11,6 +13,7 @@ import net.typeblog.shelter.R;
 import net.typeblog.shelter.plus.FeatGuide;
 import net.typeblog.shelter.plus.GuidePacks;
 import net.typeblog.shelter.plus.GuideTile;
+import net.typeblog.shelter.util.AppLock;
 import net.typeblog.shelter.util.LocalStorageManager;
 
 // Country and trip packs (ideas 86-89) and the inspection tile (87)
@@ -25,11 +28,42 @@ public class GuidePacksPage extends PlusPage {
         return R.color.cat_help;
     }
 
+    // Read off the main thread (looking for the packs' apps reads the work profile's app list)
+    private Bundle mList;
+    private String mInspectLabel = "";
+    private boolean mLoading;
+
+    private void load() {
+        if (mLoading) return;
+        mLoading = true;
+        new Thread(() -> {
+            Bundle list = workQuiet(FeatGuide.PACKS, null);
+            String label = "";
+            String app = list == null ? "" : list.getString("inspectApp", "");
+            if (!app.isEmpty()) label = labelOf(workApps(), app);
+            String inspectLabel = label;
+            new Handler(Looper.getMainLooper()).post(() -> {
+                mLoading = false;
+                // An empty answer shows "not reachable"
+                mList = list == null ? new Bundle() : list;
+                mInspectLabel = inspectLabel;
+                refresh();
+            });
+        }).start();
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
         text(screen, getString(R.string.guide_packs_intro));
-        Bundle list = workQuiet(FeatGuide.PACKS, null);
-        if (list == null || !list.getBoolean("ok")) {
+        Bundle list = mList;
+        if (list == null) {
+            text(screen, getString(R.string.guide_loading));
+            load();
+            return;
+        }
+        // The next rebuild (after a change) reads again
+        mList = null;
+        if (!list.getBoolean("ok")) {
             text(screen, getString(R.string.work_profile_unreachable));
             return;
         }
@@ -60,7 +94,7 @@ public class GuidePacksPage extends PlusPage {
         PreferenceCategory tile = section(screen, R.string.guide_inspect_section);
         text(tile, getString(R.string.guide_inspect_intro));
         String app = list.getString("inspectApp", "");
-        String label = app.isEmpty() ? "" : labelOf(workApps(), app);
+        String label = app.isEmpty() ? "" : mInspectLabel;
         // A pack may have chosen the app in the work profile: keep the tile's subtitle in step
         if (!label.equals(LocalStorageManager.getInstance().getString(GuideTile.PREF_LABEL, ""))) {
             LocalStorageManager.getInstance().setString(GuideTile.PREF_LABEL, label);
@@ -76,8 +110,19 @@ public class GuidePacksPage extends PlusPage {
                 }));
         if (!app.isEmpty()) {
             item(tile, R.string.guide_inspect_now, R.string.guide_inspect_now_desc, R.drawable.ic_p_unfreeze, () -> {
-                expectReturn();
-                FeatGuide.runInWork(requireActivity(), FeatGuide.INSPECT, new Bundle());
+                Runnable open = () -> {
+                    if (!isAdded()) return;
+                    expectReturn();
+                    if (!FeatGuide.runInWork(requireActivity(), FeatGuide.INSPECT, new Bundle())) {
+                        toast(getString(R.string.work_profile_unreachable));
+                    }
+                };
+                // Waking and opening a work app is behind the same check as everywhere else
+                if (AppLock.isLaunchLocked() && !AppLock.recentlyUnlocked()) {
+                    AppLock.authenticate(requireActivity(), getString(R.string.app_lock_launch_title), open, () -> { });
+                } else {
+                    open.run();
+                }
             });
             item(tile, R.string.guide_inspect_clear, 0, R.drawable.ic_p_delete, () -> {
                 work(FeatGuide.INSPECT_APP, args("package", ""));

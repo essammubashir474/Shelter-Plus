@@ -117,12 +117,13 @@ public final class Quarantine {
         return changed;
     }
 
-    // Groups refused for this app by any rule: profile-wide switches and quarantine
+    // Groups refused for this app by any rule: profile-wide switches, quarantine and country packs
     private static Set<String> deniedGroupsFor(String pkg) {
         Set<String> groups = new HashSet<>(Plus.getSet(PREF_DENIED_GROUPS));
         if (Plus.getSet(PREF_QUARANTINE).contains(pkg)) {
             for (String g : QUARANTINE_GROUPS) groups.add(g);
         }
+        groups.addAll(GuidePacks.refusedByPacks(pkg));
         return groups;
     }
 
