@@ -1,8 +1,8 @@
 <resources>
-    <string name="app_name" translatable="false">Shelter</string>
+    <string name="app_name" translatable="false">Shelter Plus</string>
     <string name="first_run_alert_cancel">Bye</string>
     <string name="first_run_alert_continue">Continue</string>
-    <string name="device_admin_label" translatable="false">Shelter</string>
+    <string name="device_admin_label" translatable="false">Shelter Plus</string>
     <string name="device_admin_desc">App Isolation Service</string>
     <string name="device_admin_explanation">Shelter needs to become Device Admin in order to perform its isolation tasks.</string>
     <string name="payment_stub_description">Payment Service Stub (DO NOT USE)</string>
@@ -82,7 +82,7 @@
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
     <string name="settings_source_code">Source Code</string>
-    <string name="settings_fork">Honor / MagicOS fix by Essam</string>
+    <string name="settings_fork">Shelter Plus by Essam</string>
     <string name="settings_fork_url" translatable="false">https://github.com/essammubashir474/Shelter-Honor-Fix</string>
     <string name="settings_original_project">Original Shelter by Peter Cai (PeterCxy)</string>
     <string name="settings_source_code_url" translatable="false">https://gitea.angry.im/PeterCxy/Shelter</string>
@@ -544,7 +544,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="dashboard_sync_on">Screenshot sync: on.</string>
     <string name="dashboard_sync_off">Screenshot sync: off.</string>
     <string name="tools_whats_new">What is new in this version</string>
-    <string name="whats_new_text">This version adds, on top of the Honor / MagicOS fixes:\n\n• Settings pages for sharing, privacy, lock and network of the work profile\n• Unfreeze all, selecting several apps, groups, pausing apps, a page per app with permission rules\n• Freezing on a schedule, after a restart, after a set time, or when the screen has been off\n• Quick Settings tiles, shortcuts on the icon, and actions for MacroDroid or Tasker\n• A lock for Shelter and for opening work apps, a disguise for the icon, protection against uninstalling\n• \"Send to work / personal profile\" in share menus and opening links in the other profile\n• Sync of screen recordings and more folders\n• With Shizuku: installing APK files and split APK bundles, freezing personal apps, switching the work keyboard\n• Cutting work apps off from the internet, data usage per app\n• Export and import of these settings\n\nNew in 1.9.1-honor6:\n\n• Freezing an app a set time after you leave it, with a rule per app\n• Storage used by the work profile, in total and per app\n• Choosing which personal apps may read work notifications\n• A plugin for MacroDroid and Tasker with pickers, and ready-made recipes\n• \"Set up my VPN in the work profile\"\n• Shortcuts: one per selected app, and putting back the ones the home screen lost\n• Personal apps may pick work files; copying a personal folder into the work profile; syncing personal folders into it\n• Copying all work files out, also before deleting the profile\n• File Shuttle that sets itself up\n• A \"Delete work profile\" tile with one confirmation\n\nAfter updating from an older version, restart the phone once: until then Android refuses the lock-related settings.</string>
+    <string name="whats_new_text">Shelter Plus is Shelter with fixes for Honor / MagicOS, by Essam. On top of those fixes it adds:\n\n• Settings pages for sharing, privacy, lock and network of the work profile\n• Unfreeze all, selecting several apps, groups, pausing apps, a page per app with permission rules\n• Freezing on a schedule, after a restart, after a set time, or when the screen has been off\n• Quick Settings tiles, shortcuts on the icon, and actions for MacroDroid or Tasker\n• A lock for Shelter and for opening work apps, a disguise for the icon, protection against uninstalling\n• \"Send to work / personal profile\" in share menus and opening links in the other profile\n• Sync of screen recordings and more folders\n• With Shizuku: installing APK files and split APK bundles, freezing personal apps, switching the work keyboard\n• Cutting work apps off from the internet, data usage per app\n• Export and import of these settings\n\nNew in 1.9.1-honor6:\n\n• Freezing an app a set time after you leave it, with a rule per app\n• Storage used by the work profile, in total and per app\n• Choosing which personal apps may read work notifications\n• A plugin for MacroDroid and Tasker with pickers, and ready-made recipes\n• \"Set up my VPN in the work profile\"\n• Shortcuts: one per selected app, and putting back the ones the home screen lost\n• Personal apps may pick work files; copying a personal folder into the work profile; syncing personal folders into it\n• Copying all work files out, also before deleting the profile\n• File Shuttle that sets itself up\n• A \"Delete work profile\" tile with one confirmation\n\nNew in 1.9.1-honor7:\n\n• The app is now called Shelter Plus\n• Fixed: data usage of work apps, the VPN status, deleting folders through File Shuttle\n\nAfter updating from an older version, restart the phone once: until then Android refuses the lock-related settings.</string>
     <string name="tools_category_backup">Backup</string>
     <string name="tools_export">Export Shelter\'s settings</string>
     <string name="tools_export_desc">Auto Freeze list, groups, switches, restrictions, automation and sync options, as one file. No apps and no app data.</string>
@@ -636,7 +636,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="vpn_helper_open">Open it</string>
     <string name="vpn_helper_always_on">Make always-on</string>
     <string name="vpn_helper_always_on_done">\"%s\" is now the always-on VPN of the work profile.</string>
-    <string name="plugin_label">Shelter</string>
+    <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">Shelter has no work profile yet. Open Shelter and set it up first.</string>
     <string name="plugin_enable_question">Other apps are not allowed to control Shelter yet. Allow it? You can switch it off again in Shelter under Settings, Automation.</string>
     <string name="plugin_enable_yes">Allow</string>

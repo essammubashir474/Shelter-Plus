@@ -1,12 +1,14 @@
-1.9.1-honor7 (fork, not published yet)
+1.9.1-honor7: Shelter Plus
 ===
+
+The fork is now called **Shelter Plus** (app name, About, plugin name). The package name stays `net.typeblog.shelter`, so it updates over earlier builds of this fork without touching the work profile.
 
 First round of tests on the real phone (Honor Win2, MagicOS 11 / Android 17). Fixed:
 - Network > "Data used by work apps" showed nothing: the system's data statistics also hold apps of the personal profile, and asking about those from inside the work profile failed.
 - Network > "VPN right now" always said "no VPN": Shelter was not allowed to read the network state. It now declares ACCESS_NETWORK_STATE (reading the state only, Shelter still has no internet access).
 - File Shuttle: deleting a folder that has anything in it did nothing (an upstream bug). Folders are now deleted with their contents.
 
-1.9.1-honor6 (fork, not published yet)
+1.9.1-honor6 (fork, first published with honor7)
 ===
 
 Tested on an Android 16 emulator, debug and release build. Not tested on a real phone yet.
@@ -40,7 +42,7 @@ Other
 Notes
 - Still not built: access to SD cards and USB sticks from the work profile (Android gives a profile owner no way), a fix for work app widgets on the home screen and for clones that refuse to uninstall (neither could be reproduced on the emulator), a tap-to-pay helper beyond the existing payment stub.
 
-1.9.1-honor5 (fork, not published yet)
+1.9.1-honor5 (fork, first published with honor7)
 ===
 
 Tested on an Android 16 emulator. The parts that depend on a phone maker's own software (Honor's installer and battery manager) are noted as such.

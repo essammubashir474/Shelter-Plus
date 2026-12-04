@@ -1,15 +1,31 @@
-Shelter — Honor / MagicOS fix
+Shelter Plus by Essam
 ===
 
-A fork of [Shelter](https://gitea.angry.im/PeterCxy/Shelter) by Peter Cai that makes it work on Honor phones running MagicOS 11 (Android 17).
+A fork of [Shelter](https://gitea.angry.im/PeterCxy/Shelter) by Peter Cai. Shelter uses Android's Work Profile to give you an isolated space to install or clone apps into. Shelter Plus makes it work on Honor phones running MagicOS 11 (Android 17) and adds a large set of features on top (see [What Shelter Plus adds](#what-shelter-plus-adds)).
 
-On that system the original app could not show the apps in the work profile, could not clone sideloaded apps, and often failed or closed right after creating the profile. This fork fixes those problems. Everything else is unchanged Shelter: an app that uses Android's Work Profile to give you an isolated space to install or clone apps into.
+On MagicOS the original app could not show the apps in the work profile, could not clone sideloaded apps, and often failed or closed right after creating the profile. Shelter Plus fixes those problems.
 
-**Fork and fixes by Essam.** Original app by Peter Cai (PeterCxy) and the Shelter contributors. See [Credits](#credits).
+**Shelter Plus by Essam.** Original app by Peter Cai (PeterCxy) and the Shelter contributors. See [Credits](#credits).
 
-Tested on: Honor Win2 (BRM-AN00), MagicOS 11.0 / Android 17, not rooted. It has not been tested on other devices.
+Tested on: Honor Win2 (BRM-AN00), MagicOS 11.0 / Android 17, not rooted, and on an Android 16 emulator. It has not been tested on other devices.
+
+Up to 1.9.1-honor4 this fork was called "Shelter — Honor / MagicOS fix". The app is still the package `net.typeblog.shelter`, so Shelter Plus installs over those builds and keeps your work profile.
 
 The original README is kept as [README.upstream.md](README.upstream.md).
+
+What Shelter Plus adds
+===
+
+The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (sections 1.9.1-honor5 to honor7). In short:
+
+- **Work profile settings** (Settings → Work profile): sharing between profiles (clipboard, share menu, web and map links, caller ID, Bluetooth, which personal apps may read work notifications), privacy and restrictions (screenshots, camera, location, printing, accounts, installing apps), lock and security (own lock for the profile, lock now, wipe after wrong attempts, rename, delete), network (always-on VPN, a helper that brings your VPN app into the profile, cutting work apps off the internet, VPN status, data usage per app).
+- **Apps**: Unfreeze All, selecting several apps at once, groups, pausing apps as an alternative to freezing, sort and filter, a Manage page per work app (storage, permissions, restart, reset, uninstall protection).
+- **Automation**: unfreeze for a set time; freeze at a time of day, after a restart, when the screen has been off, or a set time after you leave an app (with a rule per app); Quick Settings tiles; a home screen widget; a plugin for MacroDroid and Tasker, with ready-made recipes.
+- **Files**: "Send to work / personal profile" in share menus, sync of work screenshots, screen recordings and chosen folders to the personal profile and of chosen personal folders into the work profile, copying a personal folder (for example an app's backup folder) into the work profile, letting personal apps pick work files, copying all work files out before deleting the profile, a File Shuttle that sets itself up.
+- **With Shizuku**: cloning sideloaded apps, installing APK files and split APK bundles straight into the work profile, granting Shelter the special accesses it needs inside the profile, switching the work keyboard.
+- **Shelter itself**: an optional lock, a disguised icon, protection against uninstalling, export and import of its settings, home screen shortcuts that are checked and put back when the launcher loses them.
+
+Verified on the Honor phone (1.9.1-honor7): freezing after leaving an app and the rule per app, timed unfreeze, the plugin inside a real MacroDroid, File Shuttle setup and browsing, the Work tab in a personal app's file picker, copying a folder into the work profile, folder sync into the work profile, copying work files out, the "Delete work profile" and "Unfreeze All" tiles, storage and data usage, the VPN status, notification readers, restrictions, pausing, the shortcut check, installing an APK file into the work profile through Shizuku without any Honor prompt, and uninstalling a work app. Everything else was tested on the Android 16 emulator only. Not tested anywhere yet: the work profile lock settings on the phone, the VPN helper's "make always-on" step with a real VPN app, and the home screen widget on Honor's launcher.
 
 What was broken and what changed
 ===
@@ -55,6 +71,8 @@ Get the APK from the [Releases](../../releases) page.
 
 For the same reason, later updates have to come from this repository, not from F-Droid.
 
+Updating from an earlier build of this fork (1.9.1-honor1 to honor4) works in place and keeps the work profile. Restart the phone once afterwards: until then Android refuses the lock-related settings.
+
 On MagicOS the installer will warn that the app is "Not verified by Honor" and ask for your lock screen PIN. In the main profile that works normally.
 
 First-time setup on MagicOS
@@ -92,8 +110,8 @@ Copy and paste, and screenshots, between the two profiles
 - While the setting is on, Shelter keeps a small service running in both profiles, each with a notification. They come back by themselves after a reboot or an update.
 - Screenshots are passed over a direct connection between the two halves of Shelter, which shows nothing on screen. Setting that connection up uses Android's cross-profile forwarding, and Android then shows "You're using this app outside of your work profile" once. Expect that message once after a reboot or an update, or if the system killed Shelter in the main profile, not for every screenshot.
 - Only screenshots taken after you switch it on are copied, never older ones.
-- The copy is one-way, from the work profile to the main profile.
-- Restarting after a reboot is implemented but has only been exercised through an app update so far, and how MagicOS's own battery management treats the service over days is not known yet.
+- Screenshots go from the work profile to the main profile. Chosen personal folders can be synced the other way (Settings → Work profile → Sharing between profiles → Into the work profile).
+- It comes back by itself after a reboot (seen on the phone). How MagicOS's own battery management treats the service over days is not known yet.
 
 Using a cloned keyboard inside the work profile
 ===
@@ -116,7 +134,9 @@ Known limitations
 ===
 
 - **Shizuku needs Wi-Fi to start after a reboot.** Without root, Shizuku is started through Wireless debugging, and Android only enables Wireless debugging while the phone is connected to a Wi-Fi network. Once Shizuku is running it keeps working without Wi-Fi until the next reboot. This is a rule of Android, not of Shizuku or Shelter. After a reboot away from home, connecting to any Wi-Fi for a few seconds (another phone's hotspot counts) is enough to start it.
-- **"Install APK into Shelter" and the system installer fallback still loop on MagicOS for sideloaded apps.** That is Honor's installer. Install the app in the main profile first and clone it.
+- **Without Shizuku, "Install APK into Shelter" and the system installer fallback still loop on MagicOS for sideloaded apps.** That is Honor's installer. With **Clone Apps Using Shizuku** on, "Install APK into Shelter" installs through Shizuku instead and shows no Honor screen at all.
+- Some things Android does not allow a profile owner on an unrooted phone, so Shelter Plus does not offer them: SD cards and USB sticks inside the work profile, pausing the whole profile the way the system's own work switch does (freezing everything is offered instead), and reconnecting a reinstalled Shelter to a profile created by an earlier installation.
+- The MacroDroid / Tasker plugin can only act while Shelter is in the background if Shelter has **Display over other apps**; its setup screen asks for it.
 - **Cloning from the work profile to the main profile through Shizuku** uses the same command and should work, but was only exercised in the other direction.
 - Shelter still closes itself shortly after you leave it. That is the original design; it reopens in under a second.
 - The **Restart Shelter** button has been seen in its dialog but pressing it is untested.
@@ -168,7 +188,7 @@ Delete the work profile first (Settings → Users & accounts → Remove work pro
 Credits
 ===
 
-- **Fork and fixes: Essam** ([essammubashir474](https://github.com/essammubashir474)).
+- **Shelter Plus, its fixes and additions: Essam** ([essammubashir474](https://github.com/essammubashir474)).
 - **Shelter** is written by Peter Cai (PeterCxy) and its contributors. Original project: <https://gitea.angry.im/PeterCxy/Shelter>. All credit for the app itself belongs to them. Please do not send them reports about this fork; open an issue here instead.
 - The optional cloning method uses [Shizuku](https://github.com/RikkaApps/Shizuku) by RikkaApps through its public API.
 
