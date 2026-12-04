@@ -5,9 +5,13 @@ import android.app.PendingIntent;
 import android.app.admin.ConnectEvent;
 import android.app.admin.DnsEvent;
 import android.app.admin.NetworkEvent;
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 
 import net.typeblog.shelter.util.DebugLog;
@@ -27,13 +31,15 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 // A network log that keeps your VPN (idea 38 of list 3). Android itself can record which names
 // work apps look up and which servers they connect to, for the owner of a work profile (Android 12
 // and later). Unlike Shelter's DNS filter it needs no VPN, so a real VPN app can stay in the
-// profile. Android hands the record over in batches, about every hour and a half; Shelter fetches
-// them every so often and keeps the latest few thousand entries in its own storage. Nothing leaves
-// the phone.
+// profile. Android hands the record over in batches, about every hour and a half, and announces
+// each one (ShelterDeviceAdminReceiver.onNetworkLogsAvailable); Shelter fetches it then, checks
+// every few hours for batches whose announcement it missed, and keeps the latest few thousand
+// entries in its own storage. Nothing leaves the phone.
 public final class NetActivity {
     private NetActivity() {
     }
@@ -46,7 +52,10 @@ public final class NetActivity {
     private static final String PREF_EMPTY = "net_activity_empty";   // fetches in a row that found nothing
     private static final String FILE = "net_activity.json";
     private static final int MAX = 3000;
-    private static final long EVERY = 45 * 60_000L;
+    // The slow check, only for batches whose announcement was missed (the app was stopped, the
+    // profile was off or locked). Android keeps 5 batches of up to 90 minutes each, so a check
+    // every 4 hours still finds them.
+    private static final long EVERY = 4 * 3600_000L;
 
     // Android keeps at most this many batches it has not handed out (NetworkLoggingHandler's
     // MAX_BATCHES) and drops the oldest when more wait
@@ -104,8 +113,9 @@ public final class NetActivity {
     }
 
     // Fetch the batches Android has ready. Many binder calls and a file write: never on the main
-    // thread. Returns how many new entries arrived.
-    static int collect(Context context) {
+    // thread. batchToken: the batch Android announced, or 0 when not known (the slow check, a
+    // fetch the user asked for). Returns how many new entries arrived.
+    static int collect(Context context, long batchToken) {
         synchronized (FETCH) {
             if (!isOn(context)) return 0;
             int generation;
@@ -121,9 +131,28 @@ public final class NetActivity {
                 empty = 0;
                 Plus.store().setInt(PREF_BOOT, boot);
             }
+            // Announced, and fetched already (by the slow check, or a fetch the user asked for)
+            if (batchToken > 0 && batchToken == last) return 0;
             List<NetworkEvent> fresh = new ArrayList<>();
-            // Normally the next batch is there, or none yet
-            long found = fetchRun(context, last, last + 1, last + 1, 1, fresh);
+            long found = -1;
+            if (batchToken > last) {
+                // Android said which batch is newest: fetch it and the older ones it still keeps,
+                // no need to look for them
+                found = fetchRun(context, last, batchToken, batchToken, 1, fresh);
+            } else if (batchToken > 0) {
+                // Newest, yet below the last one fetched: Android counts from 1 again. Unless the
+                // announcement came late, after a fetch that took that batch and later ones: then
+                // the run goes on up to the last one fetched (as in deepSearch).
+                List<NetworkEvent> again = new ArrayList<>();
+                long top = fetchRun(context, 0, batchToken, batchToken, 1, again);
+                if (top > 0 && top < last) {
+                    fresh.addAll(again);
+                    found = top;
+                }
+            }
+            // Not announced (or gone again): look for it. Normally the next batch is there, or
+            // none yet.
+            if (found < 0) found = fetchRun(context, last, last + 1, last + 1, 1, fresh);
             // Not there: batches may have been dropped since the last fetch (more than 5 waited).
             // What Android still keeps then is 5 batches in a row a little further on.
             if (found < 0) found = fetchRun(context, last, last + KEPT, last + NEAR, KEPT, fresh);
@@ -315,19 +344,49 @@ public final class NetActivity {
         }
     }
 
+    // Fetch on a thread of its own, without knowing which batch is new
     public static void collectAsync(Context context) {
         Context app = context.getApplicationContext();
         new Thread(() -> {
             try {
-                collect(app);
+                collect(app, 0);
             } catch (RuntimeException e) {
                 DebugLog.e("Network log: fetching failed", e);
             }
         }, "NetActivity").start();
     }
 
-    // Fetch every 45 minutes while it is on, whenever the phone is awake anyway: Android keeps
-    // only the last few batches
+    // Android announced a new batch (DeviceAdminReceiver.onNetworkLogsAvailable, work profile
+    // only). Fetches exactly that batch and the ones before it, on a thread of its own. Holds the
+    // broadcast (goAsync) until done, or at most as long as PlusReceiver holds its own, so that
+    // Android does not freeze the process meanwhile. Call it from the receiver's callback.
+    public static void onLogsAvailable(BroadcastReceiver receiver, Context context, Intent intent, long batchToken) {
+        final BroadcastReceiver.PendingResult pending = receiver.goAsync();
+        final Context app = context.getApplicationContext();
+        final AtomicBoolean finished = new AtomicBoolean(false);
+        final Runnable finish = () -> {
+            if (pending == null || !finished.compareAndSet(false, true)) return;
+            try {
+                pending.finish();
+            } catch (RuntimeException e) {
+                // Already let go
+            }
+        };
+        long limit = intent != null && (intent.getFlags() & Intent.FLAG_RECEIVER_FOREGROUND) != 0
+                ? PlusReceiver.ASYNC_LIMIT_FOREGROUND : PlusReceiver.ASYNC_LIMIT;
+        new Handler(Looper.getMainLooper()).postDelayed(finish, limit);
+        new Thread(() -> {
+            try {
+                collect(app, batchToken);
+            } catch (RuntimeException e) {
+                DebugLog.e("Network log: could not fetch batch " + batchToken, e);
+            } finally {
+                finish.run();
+            }
+        }, "NetActivity").start();
+    }
+
+    // The slow check while it is on, whenever the phone is awake anyway (see EVERY)
     static void schedule(Context context) {
         PendingIntent pi = Plus.alarmIntent(context, ACTION, null, 0);
         AlarmManager am = context.getSystemService(AlarmManager.class);

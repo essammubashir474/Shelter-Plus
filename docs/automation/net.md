@@ -10,11 +10,15 @@ They are sent like every other command (see [AUTOMATION.md](../AUTOMATION.md)): 
 - **delete/expose**: also needs "Allow commands that can delete or expose data".
 - **main side**: answered by Shelter on the personal side; works while the work profile is paused.
 
+For `plus.netLists`, `plus.netDns`, `plus.netSafeSearch` and `plus.vpnExceptions` the access depends on the arguments: reading, and changes that only add protection, are normal; a change that could take protection away needs delete/expose. Shelter decides this from the arguments alone, not from what is set now, so for example `lists` (which replaces the whole choice) always needs delete/expose, even if it only adds a list. Each command's section says exactly which arguments count.
+
 None of these commands wake work apps, so none of them shows the app-lock prompt.
+
+The arguments `lists` and `youtube` always stay text (like `provider`, `url`, `list` and `mode`): Shelter never turns them into a number or a switch.
 
 Several settings here work **through Shelter's ad and tracker filter** (`plus.dnsFilter`): filter lists, encrypted DNS and SafeSearch only take effect while the filter is on. Their answers include `filterOn` so you can check.
 
-**Kids modes.** While a kids mode is on, a command that would weaken a child protection is refused with `ok=false` and `kidsLocked=true`, whatever access the automation app has: switching SafeSearch off or making YouTube less strict (`plus.netSafeSearch`), taking away the `hagezi_nsfw`, `oisd_nsfw_small` or `hagezi_doh` list (`plus.netLists`), and leaving a family DNS (`plus.netDns`, `plus.netDnsCustom`). The same goes for the filter itself: switching it off, or changing `soft` while it is on (`plus.dnsFilter`), and letting a domain through or removing a domain you blocked (`plus.dnsRule`); for these two, the owner leaves the kids mode first. Only the owner can do that, in Shelter (after the screen lock), as for leaving the kids mode. While the filter is on, setting or removing the always-on VPN (`setAlwaysOnVpn`) is refused too, because another VPN, or none, would end the filter.
+**Kids modes.** While a kids mode is on, a command that would weaken a child protection is refused with `ok=false` and `kidsLocked=true`, whatever access the automation app has: switching SafeSearch off or making YouTube less strict (`plus.netSafeSearch`), taking away the `hagezi_nsfw`, `oisd_nsfw_small` or `hagezi_doh` list (`plus.netLists`), and leaving a family DNS (`plus.netDns`, `plus.netDnsCustom`). The same goes for the filter itself: switching it off, or changing `soft` while it is on (`plus.dnsFilter`), and letting a domain through or removing a domain you blocked (`plus.dnsRule`). Only the owner can make these changes, in Shelter: on the "More network controls" page, the Network page (the filter and its "soft" switch) and the filter's log (rules per domain), Shelter asks for the screen lock, as for leaving the kids mode, and then makes the change. Other apps cannot. While the filter is on, setting or removing the always-on VPN (`setAlwaysOnVpn`) is refused too, because another VPN, or none, would end the filter.
 
 **The filter does not pause in a kids mode.** Outside a kids mode the filter pauses while apps are cut off from the internet (`setNetBlock`, `plus.netSchedule`, "internet only while open"), unless `soft` is on, because a full block needs the whole VPN. In a kids mode it keeps running whatever `soft` says: the cut-off apps then get the weaker block that `soft` describes (their lookups are refused), and every other work app stays filtered, with SafeSearch and the adult lists.
 
@@ -26,12 +30,12 @@ Several settings here work **through Shelter's ad and tracker filter** (`plus.dn
 |---|---|---|
 | [`plus.wifiOnly`](#pluswifionly) | Read or set the apps that may use only Wi-Fi | normal |
 | [`plus.wifiOnlyApp`](#pluswifionlyapp) | One app Wi-Fi only, or not | normal |
-| [`plus.netLists`](#plusnetlists) | Read or choose the filter lists, weekly updates | delete/expose |
+| [`plus.netLists`](#plusnetlists) | Read or choose the filter lists, weekly updates | normal to read or add; delete/expose to take away |
 | [`plus.netListsUpdate`](#plusnetlistsupdate) | Download the chosen filter lists | normal |
-| [`plus.netDns`](#plusnetdns) | Encrypted DNS: choose a known provider, or off | delete/expose |
+| [`plus.netDns`](#plusnetdns) | Encrypted DNS: choose a known provider, or off | normal to read or choose a family provider; delete/expose otherwise |
 | [`plus.netDnsCustom`](#plusnetdnscustom) | Encrypted DNS: any DNS-over-HTTPS address | delete/expose |
-| [`plus.netSafeSearch`](#plusnetsafesearch) | SafeSearch and YouTube restricted mode | delete/expose |
-| [`plus.vpnExceptions`](#plusvpnexceptions) | Apps allowed around the VPN's kill switch | delete/expose |
+| [`plus.netSafeSearch`](#plusnetsafesearch) | SafeSearch and YouTube restricted mode | normal to read or set the strongest; delete/expose otherwise |
+| [`plus.vpnExceptions`](#plusvpnexceptions) | Apps allowed around the VPN's kill switch | normal to read or clear; delete/expose to allow apps |
 | [`plus.netActivityOn`](#plusnetactivityon) | Android's network log on or off | normal |
 | [`plus.netActivity`](#plusnetactivity) | Read Android's network log | delete/expose |
 | [`plus.netActivityClear`](#plusnetactivityclear) | Delete the saved network log | delete/expose |
@@ -99,7 +103,7 @@ Read the lists, choose them, or switch weekly updates.
 Without arguments the state is only read. While a kids mode is on, taking away `hagezi_nsfw`, `oisd_nsfw_small` or `hagezi_doh` is refused (`ok=false`, `kidsLocked=true`); nothing is changed then, not even `auto`.
 
 **Returns:** `lists` (text list: chosen ids), `domains` (whole number: domains in the chosen lists that are on the phone), `auto` (boolean), `updating` (boolean: a download is running), `lastRun` (time of the last download, `0` = never), `lastError` (text), `filterOn` (boolean), and per list, in the same order: `ids`, `names` (text lists), `chosen`, `downloaded` *(json only)*, `counts`, `approx` (domains: actual / approximate) *(json only)*, `updated` (times) *(json only)*.
-**Access:** delete/expose (it can take away the adult list), also just to read.
+**Access:** normal to read, to add one list (`list` with `on=true`) and to switch weekly updates on (`auto=true`). Delete/expose for anything that could take protection away: `lists` (it replaces the whole choice, so it can drop a list), `list` with `on` anything but `true`, and `auto` anything but `true`.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.netLists --es lists stevenblack,hagezi_pro,hagezi_doh
@@ -138,10 +142,10 @@ Provider ids: `quad9`, `mullvad`, `mullvad_adblock`, `cloudflare`, `cloudflare_f
 
 Without `strict`, a failed encrypted lookup is asked of the network's DNS instead, and for the next minute lookups go straight to the network's DNS before the encrypted server is tried again (so a network that blocks it does not slow every lookup down).
 
-While a kids mode is on, leaving a family DNS (`cloudflare_family`, `adguard_family`, `cleanbrowsing_family`, or a custom address) for another provider or `off`, or switching `strict` off while one is in use, is refused (`ok=false`, `kidsLocked=true`).
+While a kids mode is on, leaving a family DNS (`cloudflare_family`, `adguard_family`, `cleanbrowsing_family`, or a custom address) for another provider or `off`, leaving a custom address for any provider (it may be a parent's own filtering account), or switching `strict` off while one is in use, is refused (`ok=false`, `kidsLocked=true`).
 
 **Returns:** `provider` (text: id, `custom`, or `""` = off), `name` (text), `url` (text), `strict` (boolean), `filterOn`, `filterRunning` (boolean), `answered`, `failed` (long numbers: encrypted lookups since the last change), `fellBack` (long number: lookups that went to the network's DNS instead), `lastError` (text), `providers`, `providerNames` (text lists).
-**Access:** delete/expose (it decides who sees every lookup, and can take away a family DNS), also just to read.
+**Access:** normal to read, to choose a family provider (`cloudflare_family`, `adguard_family`, `cleanbrowsing_family`) and to send `strict=true`. Delete/expose for any other `provider` (another provider or `off` can take away a family DNS, and decides who sees every lookup) and for `strict` anything but `true`.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.netDns --es provider quad9
@@ -181,7 +185,7 @@ Forces SafeSearch on Google, Bing and DuckDuckGo and restricted mode on YouTube 
 Without arguments the state is only read. While a kids mode is on, switching SafeSearch off or making YouTube less strict is refused (`ok=false`, `kidsLocked=true`): only the owner can do that, in Shelter.
 
 **Returns:** `mode`, `youtube` (text), `applies` (boolean: the mode asks for it now, that is `always`, or `kids` while a kids mode is on), `active` (boolean: lookups are answered with it right now, that is `applies` and the filter is running; the filter pauses while apps are cut off from the internet), `filterOn`, `filterRunning`, `adultList` (boolean: `hagezi_nsfw` or `oisd_nsfw_small` is chosen).
-**Access:** delete/expose (it can switch a child protection off).
+**Access:** normal to read, and to set the strongest settings: `mode=always`, `youtube=strict`. Delete/expose for any other `mode` or `youtube` (`kids`, `moderate` or `off` can be a step down from what is set).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.netSafeSearch --es mode always --es youtube moderate
@@ -193,15 +197,15 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `plus.vpnExceptions`
 
-With a VPN app as the work profile's always-on VPN and lockdown on, chosen work apps may still reach the internet directly while the VPN is down (Android 10 and later). Shelter keeps the exceptions in force when the always-on VPN or its lockdown is set again (`setAlwaysOnVpn`, `plus.vpnLockdown`), also when you choose another VPN app; apps that are frozen or removed by then drop out. Switching lockdown off ends them, and Android forgets them; `saved` keeps what you chose, so you can send it again. (`setAlwaysOnVpn`, and `plus.vpnLockdown` with `on=false`, need "delete or expose data" too.)
+With a VPN app as the work profile's always-on VPN and lockdown on, chosen work apps may still reach the internet directly while the VPN is down (Android 10 and later). Shelter keeps the exceptions in force when the always-on VPN or its lockdown is set again (`setAlwaysOnVpn`, `plus.vpnLockdown`, the VPN chooser on the Network page), also when you choose another VPN app; apps that are frozen or removed at that moment drop out. Switching lockdown off ends them, and Android forgets them. `saved` keeps what you chose last, and `dropped` lists the saved apps that are not in force but could be allowed again now, so you can send them again. Shelter's page offers this as "Allow your apps again". Shelter never puts them back by itself. (`setAlwaysOnVpn`, and `plus.vpnLockdown` with `on=false`, need "delete or expose data" too.)
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `packages` | package list | no | The apps allowed without the VPN. Replaces the list; an empty text clears it. Without it the state is only read. |
 | `lockdown` | boolean | no | Only used together with `packages`. `true` also turns lockdown on. `false` turns lockdown **off** (the VPN stays always-on, but work apps may then go online without it); this works only with an empty `packages`, because exceptions need lockdown: with lockdown off and apps given, the command is refused. Without it, lockdown stays as it is. |
 
-**Returns:** `supported` (boolean), `vpn` (text: the always-on VPN app, `""` if none), `vpnLabel` (text), `shelter` (boolean: Shelter's own filter/block holds the VPN slot; then exceptions are not possible), `lockdown` (boolean), `packages` (package list: exceptions in effect), `saved` (package list: the last exceptions you set).
-**Access:** delete/expose (apps go around the VPN's protection).
+**Returns:** `supported` (boolean), `vpn` (text: the always-on VPN app, `""` if none), `vpnLabel` (text), `shelter` (boolean: Shelter's own filter/block holds the VPN slot; then exceptions are not possible), `lockdown` (boolean), `packages` (package list: exceptions in effect), `saved` (package list: the last exceptions you set), `dropped` (package list: apps in `saved` that are not in effect and are installed and not frozen now; to allow them again, send `packages` with these and the ones in `packages`, and `lockdown=true`).
+**Access:** normal to read, and to take every exception away (`packages` empty, with `lockdown` left out or `true`). Delete/expose to allow any app (`packages` not empty: apps go around the VPN's protection) and for `lockdown` anything but `true`.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.vpnExceptions --es packages com.example.camera --ez lockdown true
@@ -211,7 +215,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Android's network log
 
-Android 12 and later record, for the owner of a work profile, each name a work app looks up and each server it connects to. Unlike the filter's log this needs no VPN, so a VPN app can stay in the profile. Android hands the record over in batches, about every 90 minutes (sooner when there is a lot of traffic); Shelter fetches each batch as soon as Android says it is ready, also every 45 minutes and when asked, and keeps the latest 3000 entries on the phone. Android keeps only the 5 newest batches: if more pile up between two fetches the oldest are lost, and Shelter goes on from the oldest one still there.
+Android 12 and later record, for the owner of a work profile, each name a work app looks up and each server it connects to. Unlike the filter's log this needs no VPN, so a VPN app can stay in the profile. Android hands the record over in batches, about every 90 minutes (sooner when there is a lot of traffic); Shelter fetches each batch as soon as Android says it is ready, and when asked. A slow check every 4 hours (whenever the phone is awake) catches batches whose announcement Shelter missed, for example while the work profile was off. Shelter keeps the latest 3000 entries on the phone. Android keeps only the 5 newest batches: if more pile up between two fetches the oldest are lost, and Shelter goes on from the oldest one still there.
 
 ### `plus.netActivityOn`
 
@@ -314,8 +318,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `main.netPublicIp`
 
-As `plus.netPublicIp`, for the personal side. Answers at once with `started=true` and the previous result; the new result comes as the event `net_public_ip` with `side` = `personal`.
+As `plus.netPublicIp`, for the personal side, but it answers with the new result when the lookup is done (usually within a few seconds; up to about half a minute when a server does not answer). No event is sent. Meanwhile Shelter's invisible command screen lets taps through.
 
+**Returns:** `side` (`personal`), `ip`, `country`, `city`, `org`, `server` (text). If both servers fail: `ok=false` and `error`.
 **Access:** delete/expose, main side. Uses the internet.
 
 ```sh
@@ -329,6 +334,6 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | `event` | When | Extras | Needs the link |
 |---|---|---|---|
 | `net_lists_updated` | A download of filter lists finished (by command, by tapping Download, or the weekly update). | `downloaded` (whole number: lists fetched), `domains` (whole number: domains in the chosen lists), `failed` (text, comma-joined list ids) | yes |
-| `net_public_ip` | A public-address lookup that an automation app started finished. | `side` (`work` or `personal`), `ok`, `error`, `ip`, `country`, `city`, `org`, `server` | yes for `work`, no for `personal` |
+| `net_public_ip` | A public-address lookup that an automation app started with `plus.netPublicIp` finished. (`main.netPublicIp` answers directly instead.) | `side` (`work`), `ok`, `error`, `ip`, `country`, `city`, `org`, `server` | yes |
 
 "Needs the link" means the event starts in the work profile and only reaches the personal side while **Settings → Sync Work Screenshots** is on.

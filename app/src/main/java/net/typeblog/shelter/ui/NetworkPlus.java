@@ -11,6 +11,7 @@ import net.typeblog.shelter.R;
 import net.typeblog.shelter.plus.FeatNet;
 import net.typeblog.shelter.plus.NetLists;
 import net.typeblog.shelter.plus.PlusCommands;
+import net.typeblog.shelter.util.AppLock;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -38,10 +39,12 @@ final class NetworkPlus {
         soft.setChecked(log != null && log.getBoolean("soft"));
         soft.setVisible(on);
         soft.setOnPreferenceChangeListener((p, value) -> {
-            Bundle a = new Bundle();
-            a.putBoolean("soft", (Boolean) value);
-            Bundle r = f.call(PlusCommands.NET_DNS, a, true);
-            return r != null && r.getBoolean("ok");
+            boolean v = (Boolean) value;
+            // Either way it loosens something while the filter is on: owner only in a kids mode
+            asOwner(f, PlusCommands.NET_DNS, args("soft", v), r -> {
+                if (r != null && r.getBoolean("ok")) soft.setChecked(v);
+            });
+            return false;
         });
 
         CheckBoxPreference filter = new CheckBoxPreference(f.requireContext());
@@ -73,14 +76,15 @@ final class NetworkPlus {
                         .show();
                 return false;
             }
-            Bundle r = f.call(PlusCommands.NET_DNS, args("on", false), true);
-            boolean done = r != null && r.getBoolean("ok");
-            if (done) {
+            // Off ends SafeSearch and the filter lists too: owner only in a kids mode
+            asOwner(f, PlusCommands.NET_DNS, args("on", false), r -> {
+                if (r == null || !r.getBoolean("ok")) return;
+                filter.setChecked(false);
                 soft.setVisible(false);
                 if (chosen != null) filter.setSummary(chosen);
                 else filter.setSummary(R.string.netplus_filter_desc);
-            }
-            return done;
+            });
+            return false;
         });
         cat.addPreference(filter);
         cat.addPreference(soft);
@@ -117,6 +121,37 @@ final class NetworkPlus {
         Bundle b = new Bundle();
         b.putBoolean(k, v);
         return b;
+    }
+
+    private interface Answer {
+        // The work side's answer, or null if it could not be reached
+        void done(Bundle result);
+    }
+
+    // As PlusPage.asOwner, for this page: a change the work side refuses while a kids mode is on
+    // (kidsLocked) is sent again on the owner's behalf after the phone's lock. Errors are shown.
+    // done is not called if the lock is not passed: nothing changed then.
+    private static void asOwner(WorkSettingsFragments.NetworkFragment f, String method, Bundle args, Answer done) {
+        Bundle a = new Bundle(args);
+        Bundle r = f.call(method, a, false);
+        if (r != null && r.getBoolean("kidsLocked", false)) {
+            Runnable send = () -> {
+                if (!f.isAdded()) return;
+                a.putBoolean("owner", true);
+                done.done(f.call(method, a, true));
+            };
+            if (f.getActivity() != null && AppLock.isAvailable(f.requireContext())) {
+                AppLock.authenticate(f.requireActivity(), f.getString(R.string.modes_kids_owner_title), send, () -> { });
+            } else {
+                // No screen lock to ask for: as for leaving a kids mode, Shelter's own screens
+                // act for the owner
+                send.run();
+            }
+            return;
+        }
+        if (r == null) f.toast(f.getString(R.string.work_profile_unreachable));
+        else if (!r.getBoolean("ok", false)) f.toast(f.getString(R.string.command_failed, r.getString("error")));
+        done.done(r);
     }
 
     private static void schedule(WorkSettingsFragments.NetworkFragment f) {
