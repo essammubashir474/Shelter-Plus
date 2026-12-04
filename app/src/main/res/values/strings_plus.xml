@@ -902,6 +902,21 @@
     <string name="api_docs">Every command for automation apps</string>
     <string name="api_docs_desc">The full list with examples for MacroDroid, Tasker and adb (opens GitHub)</string>
     <string name="api_docs_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus/blob/honor-android17-fixes/docs/AUTOMATION.md</string>
+    <!-- Settings redesign: section titles and short descriptions (the long ones show on a long press) -->
+    <string name="settings_section_freezing">Freezing and automation</string>
+    <string name="settings_section_between">Between your profiles</string>
+    <string name="settings_section_plus">Shelter Plus</string>
+    <string name="settings_page_automation_short">Schedules, after a restart, tiles and other apps</string>
+    <string name="settings_page_tools_short">What is set up, export and import, help</string>
+    <string name="settings_auto_freeze_service_short">Freeze apps opened with a shortcut when the screen locks</string>
+    <string name="settings_dont_freeze_foreground_short">Leave apps that are still on screen, such as music players</string>
+    <string name="settings_screenshot_sync_short">Work screenshots also land in your personal gallery</string>
+    <string name="settings_cross_profile_file_chooser_short">Browse and copy files of both profiles in the Files app</string>
+    <string name="settings_block_contacts_searching_short">Personal apps cannot look up work contacts</string>
+    <string name="settings_shizuku_clone_short">Clone apps without the system installer (needs Shizuku)</string>
+    <string name="settings_payment_stub_short">Lets you choose a work app for contactless payments</string>
+    <string name="settings_hold_hint">Tip: press and hold a setting to read all about it.</string>
+
     <!-- Shelter Plus 2.1: new Plus tab cards (feature groups, see plus/Features.java) -->
     <string name="hub_lockplus">Locking</string>
     <string name="hub_lockplus_desc">Auto-lock, a stronger work lock, cold lock, pausing the profile</string>

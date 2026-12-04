@@ -69,11 +69,10 @@ final class QuickActions {
         if (f.getContext() == null) return;
         Bundle state = call(f, PlusCommands.F_GET, null);
         if (state != null && state.getLong("focusUntil") > 0) {
-            new AlertDialog.Builder(f.requireContext())
-                    .setTitle(R.string.focus_running_title)
-                    .setMessage(f.getString(R.string.focus_running_desc,
-                            android.text.format.DateFormat.getTimeFormat(f.requireContext())
-                                    .format(new java.util.Date(state.getLong("focusUntil")))))
+            PlusDialogs.card(f.requireContext(), R.drawable.ic_p_focus, f.getString(R.string.focus_running_title),
+                            f.getString(R.string.focus_running_desc,
+                                    android.text.format.DateFormat.getTimeFormat(f.requireContext())
+                                            .format(new java.util.Date(state.getLong("focusUntil")))))
                     .setPositiveButton(R.string.focus_stop, (d, w) -> {
                         call(f, PlusCommands.F_END, null);
                         refresh(f);
@@ -84,10 +83,9 @@ final class QuickActions {
         }
         final int[] minutes = {15, 25, 45, 60, 90, 120};
         String[] labels = new String[minutes.length];
-        for (int i = 0; i < minutes.length; i++) labels[i] = f.getString(R.string.focus_for_minutes, minutes[i]);
-        new AlertDialog.Builder(f.requireContext())
-                .setTitle(R.string.focus_start_title)
-                .setItems(labels, (d, which) -> {
+        for (int i = 0; i < minutes.length; i++) labels[i] = PlusDialogs.duration(f.requireContext(), minutes[i]);
+        PlusDialogs.tiles(f.requireContext(), R.drawable.ic_p_focus, f.getString(R.string.focus_session_start),
+                f.getString(R.string.focus_session_start_desc), labels, which -> {
                     Bundle args = new Bundle();
                     args.putInt("minutes", minutes[which]);
                     Bundle result = call(f, PlusCommands.F_START, args);
@@ -96,9 +94,7 @@ final class QuickActions {
                                 minutes[which]), Toast.LENGTH_LONG).show();
                     }
                     refresh(f);
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+                });
     }
 
     static void chooseMode(Fragment f) {

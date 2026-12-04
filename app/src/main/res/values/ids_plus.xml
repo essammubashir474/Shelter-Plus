@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="settings_menu_search" type="id" />
+    <item name="settings_style_applied" type="id" />
 </resources>

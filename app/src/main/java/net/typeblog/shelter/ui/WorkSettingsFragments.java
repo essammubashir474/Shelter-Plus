@@ -68,6 +68,8 @@ public class WorkSettingsFragments {
                         v.setPaddingRelative(0, 0, 0, insets.bottom);
                         return WindowInsetsCompat.CONSUMED;
                     });
+            // Shelter Plus: cards, switches, readable descriptions
+            SettingsStyle.apply(this);
             // Opened from the settings search: point at the row
             SearchPage.highlight(this);
         }

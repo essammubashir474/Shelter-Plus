@@ -139,15 +139,17 @@ public class FocusPage extends PlusPage {
     }
 
     private void editLimit(List<App> apps, String pkg, int current) {
-        final int[] values = {15, 30, 45, 60, 90, 120, 180, 0};
+        final int[] values = {10, 15, 30, 45, 60, 90, 120, 180, 240};
         String[] labels = new String[values.length];
-        for (int i = 0; i < values.length; i++) {
-            labels[i] = values[i] == 0 ? getString(R.string.focus_limit_remove) : minutes(values[i]);
-        }
-        chooseOne(getString(R.string.focus_limit_for, labelOf(apps, pkg)), labels, -1, which -> {
-            work(PlusCommands.F_LIMIT, args("package", pkg, "minutes", values[which]));
-            refresh();
-        });
+        for (int i = 0; i < values.length; i++) labels[i] = minutes(values[i]);
+        PlusDialogs.tiles(requireContext(), R.drawable.ic_p_timer, getString(R.string.focus_limit_for, labelOf(apps, pkg)),
+                getString(R.string.focus_limit_add_desc), labels, which -> {
+                    work(PlusCommands.F_LIMIT, args("package", pkg, "minutes", values[which]));
+                    refresh();
+                }, current > 0 ? getString(R.string.focus_limit_remove) : null, () -> {
+                    work(PlusCommands.F_LIMIT, args("package", pkg, "minutes", 0));
+                    refresh();
+                });
     }
 
     private void editBedtime(int freezeAt, int unfreezeAt) {

@@ -1,36 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The main settings page. Icons, short descriptions and the full explanations (shown on a
+     long press) are set in SettingsFragment; the card look comes from SettingsStyle. -->
 <androidx.preference.PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <androidx.preference.PreferenceCategory
-        android:title="@string/settings_interaction">
-
-        <androidx.preference.CheckBoxPreference
-            android:key="settings_cross_profile_file_chooser"
-            android:title="@string/settings_cross_profile_file_chooser"
-            android:summary="@string/settings_cross_profile_file_chooser_desc" />
-
-        <androidx.preference.CheckBoxPreference
-            android:key="settings_block_contacts_searching"
-            android:title="@string/settings_block_contacts_searching"
-            android:summary="@string/settings_block_contacts_searching_desc" />
-
-        <androidx.preference.CheckBoxPreference
-            android:key="settings_payment_stub"
-            android:title="@string/settings_payment_stub"
-            android:summary="@string/settings_payment_stub_desc" />
-
-        <androidx.preference.CheckBoxPreference
-            android:key="settings_screenshot_sync"
-            android:title="@string/settings_screenshot_sync"
-            android:summary="@string/settings_screenshot_sync_desc" />
-
-        <androidx.preference.CheckBoxPreference
-            android:key="settings_shizuku_clone"
-            android:title="@string/settings_shizuku_clone"
-            android:summary="@string/settings_shizuku_clone_desc" />
-
-    </androidx.preference.PreferenceCategory>
+    <androidx.preference.Preference
+        android:key="settings_search"
+        android:title="@string/search_settings_title"
+        android:summary="@string/search_settings_hint" />
 
     <androidx.preference.PreferenceCategory
         android:title="@string/settings_work_profile">
@@ -59,27 +36,21 @@
             android:summary="@string/settings_page_network_desc"
             android:fragment="net.typeblog.shelter.ui.WorkSettingsFragments$NetworkFragment" />
 
-        <androidx.preference.Preference
-            android:key="settings_page_automation"
-            android:title="@string/settings_page_automation"
-            android:summary="@string/settings_page_automation_desc"
-            android:fragment="net.typeblog.shelter.ui.AutomationFragment" />
-
-        <androidx.preference.Preference
-            android:key="settings_page_tools"
-            android:title="@string/settings_page_tools"
-            android:summary="@string/settings_page_tools_desc"
-            android:fragment="net.typeblog.shelter.ui.ToolsFragment" />
-
     </androidx.preference.PreferenceCategory>
 
     <androidx.preference.PreferenceCategory
-        android:title="@string/settings_services">
+        android:title="@string/settings_section_freezing">
+
+        <androidx.preference.Preference
+            android:key="settings_page_automation"
+            android:title="@string/settings_page_automation"
+            android:summary="@string/settings_page_automation_short"
+            android:fragment="net.typeblog.shelter.ui.AutomationFragment" />
 
         <androidx.preference.CheckBoxPreference
             android:key="settings_auto_freeze_service"
             android:title="@string/settings_auto_freeze_service"
-            android:summary="@string/settings_auto_freeze_service_desc" />
+            android:summary="@string/settings_auto_freeze_service_short" />
 
         <androidx.preference.DropDownPreference
             android:dependency="settings_auto_freeze_service"
@@ -90,7 +61,54 @@
             android:dependency="settings_auto_freeze_service"
             android:key="settings_dont_freeze_foreground"
             android:title="@string/settings_dont_freeze_foreground"
-            android:summary="@string/settings_dont_freeze_foreground_desc" />
+            android:summary="@string/settings_dont_freeze_foreground_short" />
+
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        android:title="@string/settings_section_between">
+
+        <androidx.preference.CheckBoxPreference
+            android:key="settings_screenshot_sync"
+            android:title="@string/settings_screenshot_sync"
+            android:summary="@string/settings_screenshot_sync_short" />
+
+        <androidx.preference.CheckBoxPreference
+            android:key="settings_cross_profile_file_chooser"
+            android:title="@string/settings_cross_profile_file_chooser"
+            android:summary="@string/settings_cross_profile_file_chooser_short" />
+
+        <androidx.preference.CheckBoxPreference
+            android:key="settings_block_contacts_searching"
+            android:title="@string/settings_block_contacts_searching"
+            android:summary="@string/settings_block_contacts_searching_short" />
+
+        <androidx.preference.CheckBoxPreference
+            android:key="settings_shizuku_clone"
+            android:title="@string/settings_shizuku_clone"
+            android:summary="@string/settings_shizuku_clone_short" />
+
+        <androidx.preference.CheckBoxPreference
+            android:key="settings_payment_stub"
+            android:title="@string/settings_payment_stub"
+            android:summary="@string/settings_payment_stub_short" />
+
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        android:title="@string/settings_section_plus">
+
+        <androidx.preference.Preference
+            android:key="settings_page_look"
+            android:title="@string/hub_look"
+            android:summary="@string/hub_look_desc"
+            android:fragment="net.typeblog.shelter.ui.LookPage" />
+
+        <androidx.preference.Preference
+            android:key="settings_page_tools"
+            android:title="@string/settings_page_tools"
+            android:summary="@string/settings_page_tools_short"
+            android:fragment="net.typeblog.shelter.ui.ToolsFragment" />
 
     </androidx.preference.PreferenceCategory>
 

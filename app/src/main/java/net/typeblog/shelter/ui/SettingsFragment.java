@@ -73,13 +73,59 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             v.setPaddingRelative(0, 0, 0, insets.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
+        // Shelter Plus: cards, switches, readable descriptions
+        SettingsStyle.apply(this);
         // Opened from the settings search: point at the row
         SearchPage.highlight(this);
+    }
+
+    // Shelter Plus: coloured icon tiles for every row of this page, and the full explanation of
+    // the rows that show a short description (read on a long press)
+    private void decorate() {
+        Object[][] rows = {
+                {"settings_search", R.drawable.ic_p_search, R.color.cat_help, 0},
+                {"settings_page_sharing", R.drawable.ic_p_sharing, R.color.cat_work, 0},
+                {"settings_page_privacy", R.drawable.ic_p_privacy, R.color.cat_quarantine, 0},
+                {"settings_page_security", R.drawable.ic_p_lock, R.color.cat_update, 0},
+                {"settings_page_network", R.drawable.ic_p_network, R.color.cat_network, 0},
+                {"settings_page_automation", R.drawable.ic_p_automation, R.color.cat_automation, R.string.settings_page_automation_desc},
+                {SETTINGS_AUTO_FREEZE_SERVICE, R.drawable.ic_p_freeze, R.color.cat_files, R.string.settings_auto_freeze_service_desc},
+                {SETTINGS_AUTO_FREEZE_DELAY, R.drawable.ic_p_timer, R.color.cat_files, 0},
+                {SETTINGS_SKIP_FOREGROUND, R.drawable.ic_p_visibility, R.color.cat_files, R.string.settings_dont_freeze_foreground_desc},
+                {SETTINGS_SCREENSHOT_SYNC, R.drawable.ic_p_screenshot, R.color.cat_dual, R.string.settings_screenshot_sync_desc},
+                {SETTINGS_CROSS_PROFILE_FILE_CHOOSER, R.drawable.ic_p_folder_shared, R.color.cat_dual, R.string.settings_cross_profile_file_chooser_desc},
+                {SETTINGS_BLOCK_CONTACTS_SEARCHING, R.drawable.ic_p_person_off, R.color.cat_dual, R.string.settings_block_contacts_searching_desc},
+                {SETTINGS_SHIZUKU_CLONE, R.drawable.ic_p_copy, R.color.cat_dual, R.string.settings_shizuku_clone_desc},
+                {SETTINGS_PAYMENT_STUB, R.drawable.ic_p_contactless, R.color.cat_dual, R.string.settings_payment_stub_desc},
+                {"settings_page_look", R.drawable.ic_p_palette, R.color.cat_look, 0},
+                {"settings_page_tools", R.drawable.ic_p_backup, R.color.cat_help, R.string.settings_page_tools_desc},
+                {SETTINGS_VERSION, R.drawable.ic_p_about, R.color.cat_help, 0},
+                {SETTINGS_FORK, R.drawable.ic_p_sparkle, R.color.cat_stats, 0},
+                {SETTINGS_DONATE, R.drawable.ic_p_support, R.color.cat_support, 0},
+                {SETTINGS_SOURCE_CODE, R.drawable.ic_p_code, R.color.cat_help, 0},
+                {SETTINGS_TRANSLATE, R.drawable.ic_p_translate, R.color.cat_help, 0},
+                {SETTINGS_BUG_REPORT, R.drawable.ic_p_bug, R.color.cat_quarantine, 0},
+                {SETTINGS_PATREON, R.drawable.ic_p_favorite, R.color.cat_support, 0},
+        };
+        for (Object[] row : rows) {
+            androidx.preference.Preference p = findPreference((String) row[0]);
+            if (p == null) continue;
+            p.setIcon(SettingsStyle.tile(requireContext(), (Integer) row[1], (Integer) row[2]));
+            if ((Integer) row[3] != 0) p.getExtras().putCharSequence(SettingsStyle.EXTRA_DETAILS, getText((Integer) row[3]));
+        }
+        androidx.preference.Preference search = findPreference("settings_search");
+        if (search != null) {
+            search.setOnPreferenceClickListener(p -> {
+                ((SettingsActivity) requireActivity()).openPage(new SearchPage());
+                return true;
+            });
+        }
     }
 
     @Override
     public void onCreatePreferences(Bundle bundle, String s) {
         addPreferencesFromResource(R.xml.preferences_settings);
+        decorate();
         mServiceWork = ((SettingsActivity) requireActivity()).getWorkService();
 
         // Set the displayed version

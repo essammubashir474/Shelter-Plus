@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pop-up windows fill most of the width on phones (the window background adds the margins) -->
+    <item name="plus_dialog_min_width_major" format="fraction" type="dimen">80%</item>
+    <item name="plus_dialog_min_width_minor" format="fraction" type="dimen">100%</item>
+</resources>

@@ -13,7 +13,103 @@
         <item name="android:textColorSecondary">@color/colorTextSecondary</item>
         <item name="android:itemBackground">@color/colorPrimary</item>
         <item name="android:listViewStyle">@style/ListViewTheme</item>
-        <item name="android:alertDialogTheme">@style/AlertDialogTheme</item>
+        <!-- Shelter Plus: rounded pop-up windows with pill buttons -->
+        <item name="alertDialogTheme">@style/PlusDialog</item>
+        <item name="android:alertDialogTheme">@style/PlusDialog</item>
+        <!-- Shelter Plus: settings pages use switches instead of check boxes -->
+        <item name="preferenceTheme">@style/PlusPreferenceTheme</item>
+    </style>
+
+    <!-- Settings rows: titles wrap onto a second line instead of being cut off -->
+    <style name="PlusPreferenceTheme" parent="@style/PreferenceThemeOverlay">
+        <item name="checkBoxPreferenceStyle">@style/PlusCheckBoxPreference</item>
+        <item name="switchPreferenceCompatStyle">@style/PlusSwitchPreference</item>
+        <item name="dropdownPreferenceStyle">@style/PlusDropDownPreference</item>
+        <item name="editTextPreferenceStyle">@style/PlusEditTextPreference</item>
+    </style>
+
+    <style name="PlusCheckBoxPreference" parent="@style/Preference.CheckBoxPreference.Material">
+        <item name="android:widgetLayout">@layout/pref_switch_widget</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="PlusSwitchPreference" parent="@style/Preference.SwitchPreferenceCompat.Material">
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="PlusDropDownPreference" parent="@style/Preference.DropDown.Material">
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="PlusEditTextPreference" parent="@style/Preference.DialogPreference.EditTextPreference.Material">
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <!-- Pop-up windows -->
+    <style name="PlusDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPrimary">@color/colorAccent</item>
+        <item name="android:colorAccent">@color/colorAccent</item>
+        <item name="android:windowBackground">@drawable/plus_dialog_bg</item>
+        <item name="android:windowMinWidthMajor">@dimen/plus_dialog_min_width_major</item>
+        <item name="android:windowMinWidthMinor">@dimen/plus_dialog_min_width_minor</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+        <item name="android:textColorPrimary">@color/colorTextPrimary</item>
+        <item name="android:textColorSecondary">@color/colorTextSecondary</item>
+        <item name="textColorAlertDialogListItem">@color/colorTextPrimary</item>
+        <item name="dialogPreferredPadding">24dp</item>
+        <item name="android:windowTitleStyle">@style/PlusDialogTitle</item>
+        <item name="alertDialogStyle">@style/PlusAlertDialog</item>
+        <item name="buttonBarStyle">@style/PlusDialogButtonBar</item>
+        <item name="buttonBarPositiveButtonStyle">@style/PlusDialogButton.Filled</item>
+        <item name="buttonBarNegativeButtonStyle">@style/PlusDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/PlusDialogButton</item>
+        <item name="android:buttonBarStyle">@style/PlusDialogButtonBar</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/PlusDialogButton.Filled</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/PlusDialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/PlusDialogButton</item>
+    </style>
+
+    <style name="PlusAlertDialog" parent="AlertDialog.AppCompat">
+        <item name="listItemLayout">@layout/plus_dialog_item</item>
+        <item name="singleChoiceItemLayout">@layout/plus_dialog_single</item>
+        <item name="multiChoiceItemLayout">@layout/plus_dialog_multi</item>
+    </style>
+
+    <style name="PlusDialogTitle" parent="RtlOverlay.DialogWindowTitle.AppCompat">
+        <item name="android:textAppearance">@style/PlusDialogTitleText</item>
+    </style>
+
+    <style name="PlusDialogTitleText" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textSize">21sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+    </style>
+
+    <style name="PlusDialogButtonBar" parent="Widget.AppCompat.ButtonBar.AlertDialog">
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="PlusDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:background">@drawable/plus_btn_text</item>
+        <item name="android:textColor">@color/plus_btn_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:minWidth">72dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="PlusDialogButton.Filled">
+        <item name="android:background">@drawable/plus_btn_filled</item>
+        <item name="android:textColor">@android:color/white</item>
     </style>
 
     <style name="AppTheme.Override" parent="AppTheme.Base">
