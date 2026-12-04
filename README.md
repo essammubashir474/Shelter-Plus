@@ -9,7 +9,7 @@ On MagicOS the original app could not show the apps in the work profile, could n
 
 Tested on: Honor Win2 (BRM-AN00), MagicOS 11.0 / Android 17, not rooted, and on an Android 16 emulator. It has not been tested on other devices.
 
-Up to 1.9.1-honor4 this fork was called "Shelter — Honor / MagicOS fix". The app is still the package `net.typeblog.shelter`, so Shelter Plus installs over those builds and keeps your work profile.
+Up to 1.9.1-honor4 this fork was called "Shelter — Honor / MagicOS fix", and this repository was `Shelter-Honor-Fix` (old links redirect here). The app is still the package `net.typeblog.shelter`, so Shelter Plus installs over those builds and keeps your work profile.
 
 The original README is kept as [README.upstream.md](README.upstream.md).
 
@@ -170,8 +170,8 @@ Building from source
 ===
 
 ```
-git clone --recurse-submodules https://github.com/essammubashir474/Shelter-Honor-Fix.git
-cd Shelter-Honor-Fix
+git clone --recurse-submodules https://github.com/essammubashir474/Shelter-Plus.git
+cd Shelter-Plus
 ./gradlew assembleRelease
 ```
 

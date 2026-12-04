@@ -101,7 +101,7 @@ Notes
 1.9.1-honor1 (fork)
 ===
 
-Changes of the Honor / MagicOS fork (https://github.com/essammubashir474/Shelter-Honor-Fix), based on upstream master after 1.9.1. Fixes by Essam.
+Changes of the Honor / MagicOS fork (https://github.com/essammubashir474/Shelter-Plus), based on upstream master after 1.9.1. Fixes by Essam.
 
 - Fixed the empty work profile list on ROMs that put the list of installed apps behind `com.android.permission.GET_INSTALLED_APPS` (MagicOS, MIUI and others): Shelter grants it to itself inside the profile and requests it in the main profile.
 - New optional setting "Clone Apps Using Shizuku" that clones without the system installer, for ROMs whose installer loops inside the work profile.
