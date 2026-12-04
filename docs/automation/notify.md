@@ -322,7 +322,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## A work sound
 
-The work profile can have its own notification sound and ringtone. Changing them needs **"Modify system settings" for the Shelter of the work profile**. On the Notifications page, "Work notification sound" takes care of it: with Shizuku running and allowed, Shelter switches it on itself; otherwise it opens that switch in the work profile. Setting a sound ends "Use personal profile sounds" for the work profile; the other sounds keep sounding as before.
+The work profile can have its own notification sound and ringtone. Changing them needs **"Modify system settings" for the Shelter of the work profile**. On the Notifications page, "Work notification sound" takes care of it: with Shizuku running and allowed, Shelter switches it on itself; otherwise it opens that switch in the work profile. Setting a sound ends "Use personal profile sounds" for the work profile; the other sounds keep sounding as before. Some Android versions (Android 16, for one) do not end it by themselves: then `plus.setWorkSound` answers with an error until "Use personal profile sounds" is switched off in the phone's sound settings.
 
 ### `plus.workSound`
 
