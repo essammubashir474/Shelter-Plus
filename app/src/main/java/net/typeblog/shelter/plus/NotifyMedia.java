@@ -161,11 +161,9 @@ public final class NotifyMedia {
         PlaybackState state = c == null ? null : c.getPlaybackState();
         if (c == null || state == null || state.getState() == PlaybackState.STATE_NONE
                 || state.getState() == PlaybackState.STATE_STOPPED || state.getState() == PlaybackState.STATE_ERROR) {
-            d.putString("feat", "media_gone");
-            Link.send("notification", d);
+            Link.send(FeatNotify.LINK_MEDIA_GONE, d);
             return;
         }
-        d.putString("feat", "media");
         d.putString("package", c.getPackageName());
         d.putString("label", Plus.label(context, c.getPackageName()));
         MediaMetadata m = c.getMetadata();
@@ -190,7 +188,7 @@ public final class NotifyMedia {
         d.putLong("updated", state.getLastPositionUpdateTime());
         d.putLong("actions", state.getActions());
         d.putParcelable("back", NotifyReply.messenger(context));
-        Link.send("notification", d);
+        Link.send(FeatNotify.LINK_MEDIA, d);
     }
 
     private static String text(MediaMetadata m, String key, String fallback) {
@@ -257,11 +255,11 @@ public final class NotifyMedia {
     private static IBinder sWatched;
     private static IBinder.DeathRecipient sDeath;
 
-    // Personal side: what plays in the work profile changed
-    static void onEvent(Context context, Bundle d) {
+    // Personal side: what plays in the work profile changed; gone = nothing plays any more
+    static void onEvent(Context context, Bundle d, boolean gone) {
         sMain.post(() -> {
             try {
-                if ("media_gone".equals(d.getString("feat"))) {
+                if (gone) {
                     release();
                     return;
                 }

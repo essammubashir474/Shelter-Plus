@@ -479,19 +479,34 @@ public class NotificationsPage extends PlusPage {
         return title == null || title.isEmpty() ? getString(R.string.fn_sound_silent) : title;
     }
 
+    // Set while the user may be switching on "Modify system settings": look again on return
+    private boolean mSoundRecheck = false;
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (!mSoundRecheck) return;
+        mSoundRecheck = false;
+        inBackground(() -> workQuiet(FeatNotify.SOUND, null), r -> {
+            if (r == null || !r.getBoolean("ok")) return;
+            // Never back to "not allowed" when Shizuku has just allowed it meanwhile
+            if (mSound != null && mSound.getBoolean("canWrite") && !r.getBoolean("canWrite")) return;
+            mSound = r;
+        });
+    }
+
     private void chooseSound(String type) {
         if (mSound == null) return;
         if (!mSound.getBoolean("canWrite")) {
-            // Android only lets an app change sounds with "Modify system settings"
-            new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.fn_sound)
-                    .setMessage(R.string.fn_sound_permission)
-                    .setPositiveButton(R.string.access_open_settings, (d, w) -> {
-                        expectReturn();
-                        Utility.openWorkProfileSettings(requireContext(), "app_details", requireContext().getPackageName());
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
+            // Android only lets an app change sounds with "Modify system settings" for the
+            // work profile's Shelter: Shelter takes it itself through Shizuku, or explains and
+            // opens that switch
+            mSoundRecheck = true;
+            requestWorkAccess("write_settings", R.string.fn_sound_permission, () -> {
+                mSoundRecheck = false;
+                if (mSound != null) mSound.putBoolean("canWrite", true);
+                chooseSound(type);
+            });
             return;
         }
         String current = mSound.getString(type, "");

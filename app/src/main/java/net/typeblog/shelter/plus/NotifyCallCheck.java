@@ -144,7 +144,8 @@ public final class NotifyCallCheck {
             } else {
                 boolean allowed = opAllows(context, "android:use_full_screen_intent", app.uid, pkg,
                         "android.permission.USE_FULL_SCREEN_INTENT");
-                r.add("full_screen", allowed ? "ok" : "bad", allowed ? null : "open_notifications", null);
+                // Fixed through Shizuku (main.callFix), or on the app's own full-screen switch
+                r.add("full_screen", allowed ? "ok" : "bad", allowed ? null : "full_screen", null);
             }
         }
 

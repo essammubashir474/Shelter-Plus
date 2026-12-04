@@ -154,11 +154,10 @@ public final class NotifyReply {
                     DebugLog.d("Replies: answer from the personal side " + (sent ? "sent" : "could not be sent"));
                     if (!sent) {
                         Bundle d = new Bundle();
-                        d.putString("feat", "reply_failed");
                         d.putString("key", key);
                         d.putString("label", data.getString("label", ""));
                         d.putString("package", data.getString("package", ""));
-                        Link.send("notification", d);
+                        Link.send(FeatNotify.LINK_REPLY_FAILED, d);
                     }
                     break;
                 }

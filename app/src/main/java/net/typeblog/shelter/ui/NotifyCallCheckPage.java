@@ -230,6 +230,7 @@ public class NotifyCallCheckPage extends PlusPage {
             }
             case "background":
             case "overlay":
+            case "full_screen":
                 fixWithShizuku(pkg, fix);
                 break;
             case "open_notifications":
@@ -272,31 +273,39 @@ public class NotifyCallCheckPage extends PlusPage {
         }
     }
 
-    // Background and overlay are app ops: only the shell can set them for another app. Without
-    // Shizuku the app's own settings page in the work profile is the way.
+    // Background, overlay and full-screen notifications are app ops: only the shell can set them
+    // for another app. Without Shizuku the user switches them on in the work profile: the app's
+    // own full-screen switch, or the app's page for the other two.
     private void fixWithShizuku(String pkg, String fix) {
+        boolean fullScreen = "full_screen".equals(fix);
+        String manual = fullScreen ? "full_screen" : "app_details";
         boolean shizuku = net.typeblog.shelter.util.SettingsManager.getInstance().getShizukuCloneEnabled()
                 && ShizukuHelper.isAvailable();
         if (!shizuku) {
-            message(getString(R.string.fn_call_manual_title), getString(R.string.fn_call_manual_desc));
-            openWork("app_details", pkg);
+            // The full-screen switch speaks for itself; the app's page needs a word on where to look
+            if (!fullScreen) message(getString(R.string.fn_call_manual_title), getString(R.string.fn_call_manual_desc));
+            openWork(manual, pkg);
             return;
         }
         ShizukuHelper.requestPermission(allowed -> {
             if (!isAdded()) return;
             if (!allowed) {
-                openWork("app_details", pkg);
+                openWork(manual, pkg);
                 return;
             }
             int user = FeatNotify.workUserId(requireContext());
-            String op = "background".equals(fix) ? "RUN_ANY_IN_BACKGROUND" : "SYSTEM_ALERT_WINDOW";
+            String op = FeatNotify.callFixOp(fix);
+            if (user < 0 || op == null) {
+                openWork(manual, pkg);
+                return;
+            }
             ShizukuHelper.runInShell("call check " + fix, shell -> shell.setAppOp(pkg, user, op, "allow"), (success, output) -> {
                 if (!isAdded()) return;
                 if (success) {
                     toast(getString(R.string.fn_call_fixed));
                     recheck();
                 } else {
-                    openWork("app_details", pkg);
+                    openWork(manual, pkg);
                 }
             });
         });
