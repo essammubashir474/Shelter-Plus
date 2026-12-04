@@ -10,7 +10,9 @@ import java.util.Map;
 
 // Shelter's own settings as one JSON document: the preferences of the main profile (Auto Freeze
 // list, groups, switches) and what the work profile holds (policies, automation, sync options).
-// Never contains the key the two Shelter instances trust each other with, and no lock settings.
+// Never contains the key the two Shelter instances trust each other with, no lock settings, and
+// no secrets (calculator and duress codes, the work PIN recovery code's check value); passphrases
+// and tokens are never stored as settings in the first place.
 public class SettingsBackup {
     public static final int FORMAT = 1;
 
@@ -21,10 +23,54 @@ public class SettingsBackup {
             "plus_update_last_check", "plus_update_seen", "plus_mode_cache", "plus_known_personal_apps",
             "plus_focus_until", "plus_focus_start", "plus_focus_frozen", "plus_limited_today",
             "plus_calendar_active", "plus_calendar_previous", "plus_seen_apps", "plus_touched_",
-            "plus_banner_", "plus_disposable", "plus_mode_current", "plus_working_calculator"};
+            "plus_banner_", "plus_disposable", "plus_mode_current", "plus_working_calculator",
+            // Second phone life: today's opens and extra time
+            "plus_limits_today",
+            // Power tools: what rules last saw, and app settings saved while a mode changed them
+            "plus_rules_state", "plus_rules_last_", "plus_auto_cfg_saved",
+            // ...and, on the personal side, a copy of each mode's phone settings
+            "plus_auto_mode_phone"};
+
+    // Keys of the feature groups (other than plus_) that are secret, private, or only describe
+    // the moment. Matched from the start of the key, like PLUS_PRIVATE. Never in a backup.
+    private static final String[] GROUP_PRIVATE = {
+            // Locking: the recovery code's check value and salt (a secret), its tries, what the
+            // policies were set to, and the state of a pause
+            "lockrec_", "lockstate_", "lock_work_user", "lock_pause_",
+            // Second phone life: caches and what is paused or copied right now
+            "life_contacts_map", "life_busy_calendar", "life_contacts_last", "life_busy_last",
+            "life_contacts_work_last", "life_busy_work_last", "life_p_limited", "life_p_bonus",
+            "life_p_bed_paused", "life_p_bed_skip", "life_p_give_back", "life_kit_label_", "life_job_error_",
+            // Who can see in: what the checks found (names apps) and what the shield changed
+            "exposure_seen", "exposure_last_check", "exposure_pkg_seq", "exposure_stalker_",
+            "exposure_scam_set_", "exposure_scam_cp_before", "exposure_local_network_denied",
+            "exposure_local_network_seq", "exposure_watch_by_shield",
+            // Notifications: chats answered and notifications held (private), calls seen
+            "fn_",
+            // Network: the network log's place in Android's batches, list downloads, public address
+            "net_activity_", "net_lists_", "net_last_public_ip",
+            // App care: what the update window and the template did last
+            "appcare_uw_", "appcare_tpl_",
+            // Set-up and trust: logs of going online, the overnight test, the sharing keeper's
+            // log, and whether a trip is on right now
+            "guide_history", "guide_kt_", "guide_keep_last", "guide_keep_log", "guide_trip_active_",
+            "guide_trip_manual_"};
+
+    // Keys of the work profile kept by name, beside the plus_ ones
+    private static final String[] WORK_KEYS = {
+            // Second phone life: the team kit in use, the restrictions it switched on, and the
+            // apps that were there before it came (so leaving the job never removes those)
+            "life_kit", "life_kit_policies", "life_kit_keep"};
+
+    private static boolean isWorkKey(String key) {
+        if (key.startsWith("plus_")) return true;
+        for (String k : WORK_KEYS) if (k.equals(key)) return true;
+        return false;
+    }
 
     public static boolean isExportable(String key) {
         for (String p : PLUS_PRIVATE) if (key.startsWith(p)) return false;
+        for (String p : GROUP_PRIVATE) if (key.startsWith(p)) return false;
         return !(key.equals(LocalStorageManager.PREF_AUTH_KEY)
                 || key.equals(LocalStorageManager.PREF_IS_SETTING_UP)
                 || key.equals(LocalStorageManager.PREF_HAS_SETUP)
@@ -115,7 +161,7 @@ public class SettingsBackup {
         java.util.Iterator<String> keys = all.keys();
         while (keys.hasNext()) {
             String key = keys.next();
-            if (key.startsWith("plus_")) plus.put(key, all.get(key));
+            if (isWorkKey(key)) plus.put(key, all.get(key));
         }
         return plus;
     }
@@ -126,7 +172,7 @@ public class SettingsBackup {
         java.util.Iterator<String> keys = plus.keys();
         while (keys.hasNext()) {
             String key = keys.next();
-            if (key.startsWith("plus_")) only.put(key, plus.get(key));
+            if (isWorkKey(key)) only.put(key, plus.get(key));
         }
         return importMain(only);
     }

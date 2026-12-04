@@ -656,6 +656,9 @@ public class AppListFragment extends BaseFragment {
                         mode.finish();
                         if (usable.isEmpty()) {
                             Toast.makeText(getContext(), R.string.batch_nothing_to_do, Toast.LENGTH_SHORT).show();
+                        } else if (isInstall && !mIsRemote) {
+                            // Into the work profile: "Do you need a clone?" first, once for all
+                            cloneToWorkAfterAdvice(usable, () -> startQueue(usable, true));
                         } else {
                             startQueue(usable, isInstall);
                         }
@@ -761,21 +764,27 @@ public class AppListFragment extends BaseFragment {
         if (mSelectedApp == null) return false;
 
         switch (item.getItemId()) {
-            case MENU_ITEM_CLONE:
-                if (Utility.isMIUI() && !mSelectedApp.isSystem()) {
-                    // Cannot clone non-system apps on MIUI
-                    // Keep this variable intact when showing the dialog
-                    final ApplicationInfoWrapper selectedApp = mSelectedApp;
-                    new AlertDialog.Builder(getContext())
-                            .setMessage(R.string.miui_cannot_clone)
-                            .setPositiveButton(android.R.string.ok, null)
-                            .setNegativeButton(R.string.continue_anyway, (diag, button) ->
-                                    installOrUninstall(selectedApp, true))
-                            .show();
-                } else {
-                    installOrUninstall(mSelectedApp, true);
-                }
+            case MENU_ITEM_CLONE: {
+                // Keep this variable intact while dialogs are shown
+                final ApplicationInfoWrapper selectedApp = mSelectedApp;
+                Runnable clone = () -> {
+                    if (Utility.isMIUI() && !selectedApp.isSystem()) {
+                        // Cannot clone non-system apps on MIUI
+                        new AlertDialog.Builder(getContext())
+                                .setMessage(R.string.miui_cannot_clone)
+                                .setPositiveButton(android.R.string.ok, null)
+                                .setNegativeButton(R.string.continue_anyway, (diag, button) ->
+                                        installOrUninstall(selectedApp, true))
+                                .show();
+                    } else {
+                        installOrUninstall(selectedApp, true);
+                    }
+                };
+                // Into the work profile (with Shizuku or the installer): "Do you need a clone?" first
+                if (mIsRemote) clone.run();
+                else cloneToWorkAfterAdvice(java.util.Collections.singletonList(selectedApp), clone);
                 return true;
+            }
             case MENU_ITEM_UNINSTALL:
                 installOrUninstall(mSelectedApp, false);
                 return true;
@@ -920,6 +929,17 @@ public class AppListFragment extends BaseFragment {
         }
 
         return super.onContextItemSelected(item);
+    }
+
+    // "Do you need a clone?" (App care): WhatsApp, Telegram and others hold a second account by
+    // themselves. Says so before they are cloned into the work profile, as the Plus pages do; runs
+    // "proceed" right away when there is nothing to say.
+    private void cloneToWorkAfterAdvice(List<ApplicationInfoWrapper> apps, Runnable proceed) {
+        List<String> pkgs = new ArrayList<>();
+        for (ApplicationInfoWrapper app : apps) pkgs.add(app.getPackageName());
+        CloneHelper.adviseThen(requireContext(), pkgs, () -> {
+            if (isAdded()) proceed.run();
+        });
     }
 
     void installOrUninstall(final ApplicationInfoWrapper app, final boolean isInstall) {

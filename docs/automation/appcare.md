@@ -536,7 +536,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.cloneAdviceSet`
 
-Switch the "Do you need a clone?" question before cloning on or off.
+Switch the "Do you need a clone?" question before cloning on or off. Shelter asks it before cloning into the work profile from the Plus pages and from the main app list (one app or several, with Shizuku or Android's installer).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|

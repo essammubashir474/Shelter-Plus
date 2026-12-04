@@ -944,6 +944,20 @@ public class DummyActivity extends Activity {
             case "settings":
                 candidates.add(new Intent(android.provider.Settings.ACTION_SETTINGS));
                 break;
+            case "write_settings":
+                // "Modify system settings" for Shelter itself (a work sound, a mode's brightness)
+                candidates.add(new Intent(android.provider.Settings.ACTION_MANAGE_WRITE_SETTINGS, self));
+                candidates.add(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, self));
+                break;
+            case "full_screen": {
+                // "Full-screen notifications" of one app (Android 14+): what a call screen needs
+                Uri app = Uri.parse("package:" + (pkg != null ? pkg : getPackageName()));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    candidates.add(new Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, app));
+                }
+                candidates.add(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app));
+                break;
+            }
             default:
                 break;
         }

@@ -34,7 +34,7 @@ import java.util.Map;
 // profile. Android hands the record over in batches, about every hour and a half; Shelter fetches
 // them every so often and keeps the latest few thousand entries in its own storage. Nothing leaves
 // the phone.
-final class NetActivity {
+public final class NetActivity {
     private NetActivity() {
     }
 
@@ -315,7 +315,7 @@ final class NetActivity {
         }
     }
 
-    static void collectAsync(Context context) {
+    public static void collectAsync(Context context) {
         Context app = context.getApplicationContext();
         new Thread(() -> {
             try {

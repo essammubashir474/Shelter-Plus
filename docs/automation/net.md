@@ -14,7 +14,7 @@ None of these commands wake work apps, so none of them shows the app-lock prompt
 
 Several settings here work **through Shelter's ad and tracker filter** (`plus.dnsFilter`): filter lists, encrypted DNS and SafeSearch only take effect while the filter is on. Their answers include `filterOn` so you can check.
 
-**Kids modes.** While a kids mode is on, a command that would weaken a child protection is refused with `ok=false` and `kidsLocked=true`, whatever access the automation app has: switching SafeSearch off or making YouTube less strict (`plus.netSafeSearch`), taking away the `hagezi_nsfw`, `oisd_nsfw_small` or `hagezi_doh` list (`plus.netLists`), and leaving a family DNS (`plus.netDns`, `plus.netDnsCustom`). Only the owner can do that, in Shelter (after the screen lock), as for leaving the kids mode.
+**Kids modes.** While a kids mode is on, a command that would weaken a child protection is refused with `ok=false` and `kidsLocked=true`, whatever access the automation app has: switching SafeSearch off or making YouTube less strict (`plus.netSafeSearch`), taking away the `hagezi_nsfw`, `oisd_nsfw_small` or `hagezi_doh` list (`plus.netLists`), and leaving a family DNS (`plus.netDns`, `plus.netDnsCustom`). The same goes for the filter itself: switching it off, or changing `soft` while it is on (`plus.dnsFilter`), and letting a domain through or removing a domain you blocked (`plus.dnsRule`); for these two, the owner leaves the kids mode first. Only the owner can do that, in Shelter (after the screen lock), as for leaving the kids mode.
 
 ## At a glance
 
@@ -189,7 +189,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `plus.vpnExceptions`
 
-With a VPN app as the work profile's always-on VPN and lockdown on, chosen work apps may still reach the internet directly while the VPN is down (Android 10 and later). Android forgets the exceptions when the always-on VPN is set again; `saved` keeps what you chose, so you can send it again.
+With a VPN app as the work profile's always-on VPN and lockdown on, chosen work apps may still reach the internet directly while the VPN is down (Android 10 and later). Shelter keeps the exceptions in force when the always-on VPN or its lockdown is set again (`setAlwaysOnVpn`, `plus.vpnLockdown`), also when you choose another VPN app; apps that are frozen or removed by then drop out. Switching lockdown off ends them, and Android forgets them; `saved` keeps what you chose, so you can send it again.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -207,7 +207,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Android's network log
 
-Android 12 and later record, for the owner of a work profile, each name a work app looks up and each server it connects to. Unlike the filter's log this needs no VPN, so a VPN app can stay in the profile. Android hands the record over in batches, about every 90 minutes (sooner when there is a lot of traffic); Shelter fetches them every 45 minutes and when asked, and keeps the latest 3000 entries on the phone. Android keeps only the 5 newest batches: if more pile up between two fetches the oldest are lost, and Shelter goes on from the oldest one still there.
+Android 12 and later record, for the owner of a work profile, each name a work app looks up and each server it connects to. Unlike the filter's log this needs no VPN, so a VPN app can stay in the profile. Android hands the record over in batches, about every 90 minutes (sooner when there is a lot of traffic); Shelter fetches each batch as soon as Android says it is ready, also every 45 minutes and when asked, and keeps the latest 3000 entries on the phone. Android keeps only the 5 newest batches: if more pile up between two fetches the oldest are lost, and Shelter goes on from the oldest one still there.
 
 ### `plus.netActivityOn`
 

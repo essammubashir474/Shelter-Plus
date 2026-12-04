@@ -15,7 +15,9 @@ import java.util.regex.Pattern;
 // This class does NOT run inside the Shelter process. Shizuku starts it in a process of its own
 // that carries the shell (ADB) identity, which is allowed to make an already installed
 // application available to another user / profile without going through the system installer UI.
-// The interface is intentionally narrow: it can do exactly that one thing.
+// The interface is intentionally narrow: each method runs one fixed command, with every argument
+// checked first (package names against a strict pattern, other values against short lists), and
+// nothing is ever handed to a shell to interpret. There is no way to uninstall an app here.
 @Keep
 public class ShizukuShellService extends IShizukuShell.Stub {
     private static final Pattern PACKAGE_NAME = Pattern.compile("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+");
@@ -168,10 +170,15 @@ public class ShizukuShellService extends IShizukuShell.Stub {
         return run(java.util.Arrays.asList("ime", "set", "--user", String.valueOf(userId), imeId), null, 0);
     }
 
-    // Shelter Plus: app-ops that may be changed, and their modes
+    // Shelter Plus: app-ops that may be changed, and their modes. The names are the ones
+    // "appops set" knows (AppOpsManager's short names). USE_FULL_SCREEN_INTENT is the call
+    // screen of Android 14+; WRITE_SETTINGS ("Modify system settings") only for Shelter itself.
     private static final java.util.Set<String> APP_OPS = new java.util.HashSet<>(java.util.Arrays.asList(
             "RUN_ANY_IN_BACKGROUND", "RUN_IN_BACKGROUND", "WAKE_LOCK", "START_FOREGROUND",
-            "SCHEDULE_EXACT_ALARM", "SYSTEM_ALERT_WINDOW", "GET_USAGE_STATS", "REQUEST_INSTALL_PACKAGES"));
+            "SCHEDULE_EXACT_ALARM", "SYSTEM_ALERT_WINDOW", "GET_USAGE_STATS", "REQUEST_INSTALL_PACKAGES",
+            "USE_FULL_SCREEN_INTENT", "WRITE_SETTINGS"));
+    private static final java.util.Set<String> OWN_ONLY_APP_OPS = new java.util.HashSet<>(java.util.Collections.singletonList(
+            "WRITE_SETTINGS"));
     private static final java.util.Set<String> APP_OP_MODES = new java.util.HashSet<>(java.util.Arrays.asList(
             "allow", "ignore", "deny", "default", "foreground"));
 
@@ -230,10 +237,62 @@ public class ShizukuShellService extends IShizukuShell.Stub {
     @Override
     public String setAppOp(String packageName, int userId, String op, String mode) {
         if (packageName == null || !PACKAGE_NAME.matcher(packageName).matches() || userId < 0
-                || !APP_OPS.contains(op) || !APP_OP_MODES.contains(mode)) {
+                || !APP_OPS.contains(op) || !APP_OP_MODES.contains(mode)
+                || (OWN_ONLY_APP_OPS.contains(op) && !OWN_PACKAGE.equals(packageName))) {
             return "-1\nInvalid arguments";
         }
         return run(java.util.Arrays.asList("appops", "set", "--user", String.valueOf(userId), packageName, op, mode), null, 0);
+    }
+
+    private static final String OWN_PACKAGE = net.typeblog.shelter.BuildConfig.APPLICATION_ID;
+
+    // Apps that are never stopped: Shelter itself (its filter, alarms and safety features would
+    // stop with it), Shizuku (this very process), and the core of the system
+    private static final java.util.Set<String> NEVER_STOP = new java.util.HashSet<>(java.util.Arrays.asList(
+            OWN_PACKAGE, "moe.shizuku.privileged.api", "com.android.systemui", "com.android.phone",
+            "com.android.shell", "com.android.settings"));
+
+    @Override
+    public String forceStop(String packageName, int userId) {
+        if (packageName == null || !PACKAGE_NAME.matcher(packageName).matches() || userId < 0
+                || NEVER_STOP.contains(packageName)) {
+            return "-1\nInvalid arguments";
+        }
+        return run(java.util.Arrays.asList("am", "force-stop", "--user", String.valueOf(userId), packageName), null, 0);
+    }
+
+    // The names "am set-standby-bucket" takes. "never" is left out: it is for apps never used.
+    private static final java.util.Set<String> STANDBY_BUCKETS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "active", "working_set", "frequent", "rare", "restricted"));
+
+    @Override
+    public String setStandbyBucket(String packageName, int userId, String bucket) {
+        if (packageName == null || !PACKAGE_NAME.matcher(packageName).matches() || userId < 0
+                || bucket == null || !STANDBY_BUCKETS.contains(bucket)) {
+            return "-1\nInvalid arguments";
+        }
+        // Shelter's own alarms and jobs must keep running
+        if (OWN_PACKAGE.equals(packageName) && !"active".equals(bucket) && !"working_set".equals(bucket)) {
+            return "-1\nInvalid arguments";
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return "-1\nNeeds Android 9 or later";
+        if ("restricted".equals(bucket) && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            return "-1\nThe restricted bucket needs Android 11 or later";
+        }
+        return run(java.util.Arrays.asList("am", "set-standby-bucket", "--user", String.valueOf(userId),
+                packageName, bucket), null, 0);
+    }
+
+    @Override
+    public String setPowerAllowlisted(String packageName, boolean on) {
+        if (packageName == null || !PACKAGE_NAME.matcher(packageName).matches()) {
+            return "-1\nInvalid arguments";
+        }
+        String result = run(java.util.Arrays.asList("cmd", "deviceidle", "whitelist",
+                (on ? "+" : "-") + packageName), null, 0);
+        // Exits with 0 even when it did not know the app
+        if (result.startsWith("0\n") && result.contains("Unknown package")) return "1\n" + result.substring(2);
+        return result;
     }
 
     @Override
@@ -263,6 +322,9 @@ public class ShizukuShellService extends IShizukuShell.Stub {
             op = "MANAGE_EXTERNAL_STORAGE";
         } else if ("overlay".equals(access)) {
             op = "SYSTEM_ALERT_WINDOW";
+        } else if ("write_settings".equals(access)) {
+            // "Modify system settings", for a work sound or a mode's brightness
+            op = "WRITE_SETTINGS";
         } else {
             return "-1\nInvalid arguments";
         }
