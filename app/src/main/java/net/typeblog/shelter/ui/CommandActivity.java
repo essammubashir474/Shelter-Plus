@@ -37,6 +37,10 @@ public class CommandActivity extends Activity {
     private String mAsked;
     private Bundle mArgs;
     private boolean mDone = false;
+    // The app that sent the command, as Android names it (null: not known), and whether the
+    // answer must not go to everyone (a delete/expose command): see Api.sendResult
+    private String mCaller;
+    private boolean mPrivate = false;
 
     // Switches of the personal side that automation apps may flip (main.setBool)
     private static final Set<String> MAIN_BOOLS = new HashSet<>(Arrays.asList(
@@ -77,6 +81,8 @@ public class CommandActivity extends Activity {
         final android.content.Context app = getApplicationContext();
         final String asked = mAsked == null ? "" : mAsked;
         final String request = mRequestId;
+        final boolean isPrivate = mPrivate;
+        final String caller = mCaller;
         final Handler main = new Handler(Looper.getMainLooper());
         new Thread(() -> {
             Bundle r;
@@ -94,7 +100,7 @@ public class CommandActivity extends Activity {
                     waiting.done(answer);
                 } else {
                     // Nobody on screen waits for it: answer the automation app from here
-                    Api.sendResult(app, asked, request, answer);
+                    Api.sendResult(app, asked, request, answer, isPrivate, caller);
                     if (sSlowSent.size() > 20) sSlowSent.clear();
                     sSlowSent.add(token);
                 }
@@ -133,6 +139,9 @@ public class CommandActivity extends Activity {
             mArgs = savedInstanceState.getBundle("args");
             mSlowToken = savedInstanceState.getString("slow");
             mOwnerAsked = savedInstanceState.getBoolean("ownerAsked", false);
+            mCaller = savedInstanceState.getString("caller");
+            // Unknown: the safe side
+            mPrivate = savedInstanceState.getBoolean("private", true);
             if (mSlowToken != null) {
                 if (sSlowSent.remove(mSlowToken)) {
                     // Answered while the screen was being recreated
@@ -152,6 +161,9 @@ public class CommandActivity extends Activity {
         mCommand = in.getStringExtra(Api.EXTRA_COMMAND);
         mAsked = mCommand;
         mRequestId = in.getStringExtra(Api.EXTRA_REQUEST);
+        mCaller = callerPackage();
+        // By the name until the arguments are known (then again below)
+        mPrivate = Api.isPrivateAnswer(mCommand, null);
         if (Utility.isProfileOwner(this)) {
             // Automation apps talk to the personal side; it passes work commands on
             finish();
@@ -172,6 +184,8 @@ public class CommandActivity extends Activity {
             done(PlusCommands.error(e.getMessage()));
             return;
         }
+        // Judged once, on the request as it came (later steps add arguments of their own)
+        mPrivate = Api.isPrivateAnswer(mCommand, mArgs);
         switch (Api.access(mCommand, mArgs)) {
             case UNKNOWN:
                 done(PlusCommands.error("No command given (extra \"command\")"));
@@ -218,6 +232,28 @@ public class CommandActivity extends Activity {
         outState.putBundle("args", mArgs);
         outState.putString("slow", mSlowToken);
         outState.putBoolean("ownerAsked", mOwnerAsked);
+        outState.putString("caller", mCaller);
+        outState.putBoolean("private", mPrivate);
+    }
+
+    // The app that sent this command, as Android names it: the caller when this screen was
+    // started for a result, otherwise the app that started it. Not when the intent names a
+    // referrer itself (any app can write that). null: not known.
+    private String callerPackage() {
+        try {
+            String calling = getCallingPackage();
+            if (calling != null && !calling.isEmpty()) return calling;
+            Intent in = getIntent();
+            if (in.hasExtra(Intent.EXTRA_REFERRER) || in.hasExtra(Intent.EXTRA_REFERRER_NAME)) return null;
+            android.net.Uri referrer = getReferrer();
+            if (referrer != null && "android-app".equals(referrer.getScheme())) {
+                String host = referrer.getHost();
+                if (host != null && !host.isEmpty()) return host;
+            }
+        } catch (RuntimeException e) {
+            DebugLog.d("API: could not tell which app sent the command: " + e);
+        }
+        return null;
     }
 
     private void run() {
@@ -288,7 +324,43 @@ public class CommandActivity extends Activity {
                 r.putInt("apiVersion", Api.VERSION);
                 r.putBoolean("dangerousAllowed", Api.dangerousAllowed());
                 r.putBoolean("eventsOn", storage.getBoolean(Api.PREF_EVENTS, true));
+                r.putBoolean("receiversOnly", Api.receiversRestricted());
                 r.putBoolean("link", net.typeblog.shelter.util.SettingsManager.getInstance().getScreenshotSyncEnabled());
+                done(r);
+                return;
+            }
+            case Api.CMD_RECEIVERS: {
+                // Who may receive answers and events, and which app Shelter saw sending this
+                Bundle r = Api.receiversAnswer(this);
+                r.putString("caller", mCaller == null ? "" : mCaller);
+                done(r);
+                return;
+            }
+            case Api.CMD_SET_RECEIVERS: {
+                // only: just the chosen apps (default when packages are given) or everyone.
+                // packages: the chosen apps, replacing the list (without it the list is kept).
+                Object only = mArgs.get("only");
+                if (only != null && !(only instanceof Boolean)) {
+                    done(PlusCommands.error("only must be true or false"));
+                    return;
+                }
+                String[] list = null;
+                if (mArgs.containsKey("packages")) {
+                    Object value = mArgs.get("packages");
+                    if (!(value instanceof String[])) {
+                        done(PlusCommands.error("packages must be a list of package names"));
+                        return;
+                    }
+                    list = (String[]) value;
+                }
+                String error = Api.setReceivers(only == null || (Boolean) only, list);
+                if (error != null) {
+                    done(PlusCommands.error(error));
+                    return;
+                }
+                // The answer already follows the new choice
+                Bundle r = Api.receiversAnswer(this);
+                r.putString("caller", mCaller == null ? "" : mCaller);
                 done(r);
                 return;
             }
@@ -420,7 +492,7 @@ public class CommandActivity extends Activity {
     private void done(Bundle result) {
         if (mDone) return;
         mDone = true;
-        Api.sendResult(this, mAsked == null ? "" : mAsked, mRequestId, result);
+        Api.sendResult(this, mAsked == null ? "" : mAsked, mRequestId, result, mPrivate, mCaller);
         finish();
     }
 }
