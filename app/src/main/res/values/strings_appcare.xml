@@ -177,7 +177,7 @@
     <string name="appcare_tpl_freeze_now">As soon as I leave it</string>
     <string name="appcare_tpl_freeze_after">%1$s after I leave it</string>
     <string name="appcare_tpl_mute">Mute its notifications</string>
-    <string name="appcare_tpl_mute_desc">Notifications are not copied to the personal side</string>
+    <string name="appcare_tpl_mute_desc">Its notifications disappear as they come (Muted work apps on the Notifications page)</string>
     <string name="appcare_tpl_group">Add to an app group</string>
     <string name="appcare_tpl_group_none">No group</string>
     <plurals name="appcare_tpl_group_waiting">

@@ -136,8 +136,8 @@ without one (Meta's preinstall services, Xiaomi's ad service), and whatever Shel
 
 **Arguments:** none.
 **Returns:** `brand` (text: the phone maker), and lists of the same length: `packages`, `labels`,
-`recommended` (booleans: suggested for hiding), `hidden` (booleans: hidden now),
-`hiddenByShelter` (booleans). Suggestions come first.
+`recommended` (boolean list, *json only*: suggested for hiding), `hidden` (boolean list, *json
+only*: hidden now), `hiddenByShelter` (boolean list, *json only*). Suggestions come first.
 **Access:** normal.
 
 ```sh
@@ -186,11 +186,13 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Preinstalled apps of the personal side that could run only in the work profile: system apps with
 an icon, plus apps people often want out (MAX, RuStore, Facebook and its services, and others).
-Calls, messages, keyboards, launchers and the like are never listed.
+Calls, messages, keyboards, launchers and the like are never listed, nor are emergency alerts and
+the SIM toolkit (they only work on the personal side). `main.moveIntoProfile` refuses them too.
 
 **Arguments:** none.
-**Returns:** lists of the same length: `packages`, `labels`, `enabled` (booleans: on, on the
-personal side), `moved` (booleans: moved by Shelter), `suggested` (booleans); and `googleOff`
+**Returns:** lists of the same length: `packages`, `labels`, `enabled` (boolean list, *json only*:
+on, on the personal side), `moved` (boolean list, *json only*: moved by Shelter), `suggested`
+(boolean list, *json only*); and `googleOff`
 (package list: what `main.googleOnlyInProfile` switched off).
 **Access:** main side. It reads every app of the personal side, so it runs on a thread of its own
 and the answer can take a moment; the screen does not block taps meanwhile.
@@ -376,7 +378,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Put work apps into one of Android's standby groups (`am set-standby-bucket`), which decide how
 often an app may run jobs and alarms and use the network in the background. Android moves an app
-up again when it is used, and down over time, so this lasts until then. Android 9 or later.
+up again when it is used, and down over time, so this lasts until then. Android 9 or later. Apps on
+the keep-alive list (`plus.keepAliveSet`) stay in Android's exempt group: for them this changes
+nothing, even though the event says `ok=true`.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -479,7 +483,7 @@ Change the template. Only the arguments given are changed; the answer is the sam
 | `fgNet` | boolean | no | Internet only while the app is open. |
 | `quarantine` | boolean | no | Put the app in quarantine (see `plus.quarantineSet`). |
 | `freezeAfter` | whole number | no | Auto Freeze rule: -1 none, -2 never, or minutes after leaving (0 = at once). |
-| `mute` | boolean | no | Do not copy its notifications to the personal side. |
+| `mute` | boolean | no | Put the app on the muted list (as `plus.mute`): its notifications are removed the moment they appear. |
 | `appGroup` | text | no | The app group of Shelter's main list that new apps join (at most 60 characters; if no group has that name yet, it is made when the first app arrives). Empty: none. Always text, even when it looks like a number. |
 
 **Access:** normal.
@@ -533,7 +537,9 @@ Turn on, inside the work profile, the phone's own app for one kind of request (A
 |---|---|---|---|
 | `kind` | text | yes | `camera` (taking photos and videos), `gallery` (picking photos), `browser` (opening links), `dialer` (calling a number), `play` (Play Store, Play services, services framework). |
 
-**Returns:** `count` (whole number: apps turned on), `fixed` (boolean), `state` (text, as in
+**Returns:** `count` (whole number: what Android turned on or showed again; for `camera`, `gallery`,
+`browser` and `dialer` one app counts once for each kind of request it handles, so the camera app
+may count 2), `fixed` (boolean), `state` (text, as in
 `plus.fixups`; not for `play`), `failed` (package list: still frozen or not in the profile; only
 for `play`).
 **Access:** wakes apps: behind Shelter's app lock (it can unfreeze apps of the profile).
