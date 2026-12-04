@@ -1,5 +1,6 @@
 package net.typeblog.shelter.plus;
 
+import android.app.Application;
 import android.app.KeyguardManager;
 import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
@@ -66,18 +67,32 @@ public final class FeatSafety extends FeatureGroup {
     public static final String M_TRAVEL_OPEN = "main.travelOpen";    // passphrase
     public static final String M_TRAVEL_DELETE = "main.travelDelete";
 
-    // Everything that can switch a protection off or narrow it, end a protective mode, make a
-    // hidden Shelter visible again, or delete data. The automation API decides by the command's
-    // name alone, so commands whose "on" form is harmless (hideIcon, dialCode, recents) are on
-    // this list for the sake of their "off" form.
+    // Dangerous whatever the arguments: they end a protective mode, can switch a protection off
+    // or narrow it, delete data, or replace a setting whose old value the request cannot show
+    // (the dead-man's switch also starts its count again, the duress code may stop working).
     private static final Set<String> DANGEROUS = new HashSet<>(Arrays.asList(
-            APPS, RESTORE, BORDER_END, REPAIR_END, THEFT, DEADMAN, INTRUDER, INTRUDER_CLEAR, HIDE_AGAIN,
-            M_INTRUDER, M_INTRUDER_CLEAR, M_DURESS, M_DIAL, M_HIDE_ICON, M_RECENTS, M_PANIC_RESPONSE,
-            // Replaces the packed file, which may be the only record of the work profile
-            M_TRAVEL_PACK, M_TRAVEL_DELETE));
+            RESTORE, BORDER_END, REPAIR_END, DEADMAN, INTRUDER_CLEAR, HIDE_AGAIN,
+            M_INTRUDER_CLEAR, M_DURESS, M_PANIC_RESPONSE, M_TRAVEL_DELETE));
+    // Commands that are harmless when they switch something on, and dangerous otherwise
+    // (isDangerous): off weakens a protection or shows a hidden Shelter again
+    private static final Set<String> SAFE_WHEN_ON = new HashSet<>(Arrays.asList(
+            INTRUDER, M_INTRUDER, M_DIAL, M_HIDE_ICON, M_RECENTS));
 
     private static final Set<String> WAKING = new HashSet<>(Arrays.asList(
             BORDER_END, REPAIR_END, RESTORE));
+
+    // Arguments of this group that are always text (code, passphrase, reason and response are
+    // text for every command already, see Api)
+    private static final Set<String> TEXT = new HashSet<>(Arrays.asList(
+            "level", "plus", "policies", "pack"));
+
+    // Deriving the travel file's key takes a few seconds
+    private static final Set<String> SLOW = new HashSet<>(Arrays.asList(
+            M_TRAVEL_PACK, M_TRAVEL_OPEN));
+
+    // The three-hourly check may freeze many apps or delete the profile (dead-man's switch)
+    private static final Set<String> ASYNC = new HashSet<>(Arrays.asList(
+            SafetyWatch.ACTION_CHECK));
 
     // ---- settings (work profile) ----
     static final String PREF_APPS = "plus_safety_apps";
@@ -124,13 +139,62 @@ public final class FeatSafety extends FeatureGroup {
         return DANGEROUS;
     }
 
+    // Decided from the command and its arguments only (both profiles must agree). Anything
+    // unexpected counts as dangerous.
+    @Override
+    public boolean isDangerous(String method, Bundle args) {
+        if (DANGEROUS.contains(method)) return true;
+        if (SAFE_WHEN_ON.contains(method)) return !bool(args, "on", false);
+        switch (method) {
+            case APPS: {
+                // An empty list means every app: the most an emergency can hide. Any other list
+                // may be shorter than the one it replaces.
+                Object p = args.get("packages");
+                return !(p instanceof String[] && ((String[]) p).length == 0);
+            }
+            case THEFT: {
+                // Switching triggers on is harmless; off is not. A number of wrong unlocks may be
+                // higher than the one it replaces, so it always counts.
+                if (args.containsKey("unlocks")) return true;
+                boolean any = false;
+                for (String k : new String[]{"sim", "airplane", "usb"}) {
+                    if (!args.containsKey(k)) continue;
+                    if (!bool(args, k, false)) return true;
+                    any = true;
+                }
+                return !any;
+            }
+            case M_TRAVEL_PACK:
+                // Without replace=true it never touches an existing packed file
+                return bool(args, "replace", false);
+            default:
+                return false;
+        }
+    }
+
     @Override
     public Set<String> wakingCommands() {
         return WAKING;
     }
 
+    @Override
+    public Set<String> textArgs() {
+        return TEXT;
+    }
+
+    @Override
+    public Set<String> slowCommands() {
+        return SLOW;
+    }
+
+    @Override
+    public Set<String> asyncAlarms() {
+        return ASYNC;
+    }
+
     // The theft triggers, the dead-man's switch and border mode need a live process in the work
-    // profile: what they listen for is only announced to apps that are running
+    // profile: what they listen for is only announced to apps that are running. The receiver
+    // itself catches screen-off, so no ticks are needed while the screen is off.
     @Override
     public boolean wantsWatcher() {
         try {
@@ -140,11 +204,34 @@ public final class FeatSafety extends FeatureGroup {
         }
     }
 
+    // Both profiles, once per process. A restarted process has lost its receivers.
+    @Override
+    public void onProcessStart(Context context) {
+        if (Utility.isProfileOwner(context)) {
+            // Listen again for theft signs and unlocks, if they are on
+            SafetyWatch.sync(context);
+            // Keep the quiet way in open for the duress code and panic apps (in the background)
+            SafetyRoute.ensureSoon(context, 0);
+        } else if (context instanceof Application) {
+            // Keep Shelter's screens out of the recent apps, if that is on
+            SafetyMain.onProcessStart((Application) context);
+        }
+    }
+
+    // Work profile: Shelter has just rebuilt its cross-profile filters and lock-screen flags
+    @Override
+    public void onPoliciesEnforced(Context context) {
+        // The quiet way in for the duress code and panic apps was cleared with the other filters
+        SafetyRoute.addNow(context);
+        // Another switch may have taken border mode's lock-screen bits away
+        reassertBorder(context);
+    }
+
+    // Work profile: the slow tick (about once a minute while the screen is on, see wantsWatcher),
+    // or every few seconds when another feature watches the screen
     @Override
     public void onTick(Context context, long now) {
         SafetyWatch.tick(context);
-        // Ticks only run in the work profile
-        SafetyRoute.nowAndThen(context);
         lockIfPending(context);
     }
 
@@ -152,7 +239,7 @@ public final class FeatSafety extends FeatureGroup {
     public void onReschedule(Context context) {
         if (Utility.isProfileOwner(context)) {
             SafetyWatch.sync(context);
-            SafetyRoute.ensureSoon(context, 3000);
+            SafetyRoute.ensureSoon(context, 0);
             reassertBorder(context);
             lockIfPending(context);
             checkDeadman(context);
@@ -161,6 +248,7 @@ public final class FeatSafety extends FeatureGroup {
         }
     }
 
+    // On a thread of its own (asyncAlarms)
     @Override
     public boolean onAlarm(Context context, String action, Intent intent) {
         if (!SafetyWatch.ACTION_CHECK.equals(action)) return false;
@@ -528,7 +616,7 @@ public final class FeatSafety extends FeatureGroup {
             }
 
             // 2. Work notifications on the lock screen without their content (Shelter's own
-            // switch, so its page shows the truth). It sets the profile's lock features anew.
+            // switch, so its page shows the truth). It only changes its own lock-screen bit.
             boolean wasHidden = ProfilePolicies.get(ProfilePolicies.HIDE_LOCKSCREEN_NOTIFICATIONS);
             s.put("notifWas", wasHidden);
             if (!wasHidden) {
@@ -547,29 +635,36 @@ public final class FeatSafety extends FeatureGroup {
                 failed.add("workBiometrics");
             }
 
-            // 4. The PIN is needed again after a minute without use...
+            // 4. The PIN is needed again after a minute without use, and at least every hour
+            // (Android 8+), whatever else could keep the phone open. The work profile's own
+            // lock times belong to the Locking group, which keeps this on top of its settings
+            // until border mode ends (so the two never undo each other).
             try {
-                long work = dpm.getMaximumTimeToLock(admin);
-                s.put("lockWas", work);
-                if (work == 0 || work > 60_000L) dpm.setMaximumTimeToLock(admin, 60_000L);
+                FeatLock.setBorderOverride(context, 60_000L,
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? HOUR : 0);
+            } catch (RuntimeException e) {
+                DebugLog.e("Border mode: lock times of the work profile", e);
+                failed.add("timeToLock");
+            }
+            // Marks a border mode whose work lock times the Locking group holds
+            s.put("override", true);
+            // The phone's own lock (only border mode sets these): put back when it ends
+            try {
                 DevicePolicyManager parent = dpm.getParentProfileInstance(admin);
                 long phone = parent.getMaximumTimeToLock(admin);
                 s.put("parentLockWas", phone);
                 if (phone == 0 || phone > 60_000L) parent.setMaximumTimeToLock(admin, 60_000L);
             } catch (RuntimeException e) {
-                DebugLog.e("Border mode: time to lock", e);
-                failed.add("timeToLock");
+                DebugLog.e("Border mode: time to lock of the phone", e);
+                if (!failed.contains("timeToLock")) failed.add("timeToLock");
             }
-            // ...and at least every hour, whatever else could keep the phone open (Android 8+)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 try {
-                    s.put("strongWas", dpm.getRequiredStrongAuthTimeout(admin));
-                    dpm.setRequiredStrongAuthTimeout(admin, HOUR);
                     DevicePolicyManager parent = dpm.getParentProfileInstance(admin);
                     s.put("parentStrongWas", parent.getRequiredStrongAuthTimeout(admin));
                     parent.setRequiredStrongAuthTimeout(admin, HOUR);
                 } catch (RuntimeException e) {
-                    DebugLog.e("Border mode: strong authentication timeout", e);
+                    DebugLog.e("Border mode: strong authentication timeout of the phone", e);
                     failed.add("strongAuth");
                 }
             }
@@ -588,8 +683,6 @@ public final class FeatSafety extends FeatureGroup {
         Api.workEvent("border_mode", ev);
         SafetyWatch.sync(context);
         Watch.sync(context);
-        // The notification switch rebuilt Shelter's cross-profile filters
-        SafetyRoute.ensureSoon(context, 500);
         flush(context);
         // 6. Lock, dropping the key to the profile's storage
         if (lock) lockProfile(context, 1500);
@@ -616,7 +709,7 @@ public final class FeatSafety extends FeatureGroup {
         } catch (RuntimeException e) {
             DebugLog.e("Border mode: could not give the phone's biometrics back", e);
         }
-        // The notification switch first: it sets the profile's lock features anew
+        // The notification switch (it only changes its own lock-screen bit)
         if (!s.optBoolean("notifWas", true)) {
             ProfilePolicies.set(context, ProfilePolicies.HIDE_LOCKSCREEN_NOTIFICATIONS, false);
         }
@@ -626,22 +719,27 @@ public final class FeatSafety extends FeatureGroup {
         } catch (RuntimeException e) {
             DebugLog.e("Border mode: could not give the work biometrics back", e);
         }
+        // The work profile's lock times: the Locking group's own settings apply again
         try {
-            if (s.has("lockWas")) dpm.setMaximumTimeToLock(admin, s.optLong("lockWas", 0));
+            FeatLock.clearBorderOverride(context);
+        } catch (RuntimeException e) {
+            DebugLog.e("Border mode: could not hand the work lock times back", e);
+        }
+        // The phone's own lock: only border mode sets these, so its saved values go back
+        try {
             if (s.has("parentLockWas")) {
                 dpm.getParentProfileInstance(admin).setMaximumTimeToLock(admin, s.optLong("parentLockWas", 0));
             }
         } catch (RuntimeException e) {
-            DebugLog.e("Border mode: could not restore the time to lock", e);
+            DebugLog.e("Border mode: could not restore the phone's time to lock", e);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             try {
-                if (s.has("strongWas")) dpm.setRequiredStrongAuthTimeout(admin, s.optLong("strongWas", 0));
                 if (s.has("parentStrongWas")) {
                     dpm.getParentProfileInstance(admin).setRequiredStrongAuthTimeout(admin, s.optLong("parentStrongWas", 0));
                 }
             } catch (RuntimeException e) {
-                DebugLog.e("Border mode: could not restore the strong authentication timeout", e);
+                DebugLog.e("Border mode: could not restore the phone's strong authentication timeout", e);
             }
         }
         List<String> changed = Plus.setFrozen(context, Plus.getSet(S_BORDER_FROZEN), false);
@@ -653,16 +751,33 @@ public final class FeatSafety extends FeatureGroup {
         Api.workEvent("border_mode", ev);
         SafetyWatch.sync(context);
         Watch.sync(context);
-        SafetyRoute.ensureSoon(context, 500);
         Bundle r = PlusCommands.ok();
         r.putInt("count", changed.size());
         return r;
     }
 
-    // Shelter's other switches set the work profile's lock features from scratch when Shelter
-    // starts; while border mode is on, put the biometrics block back
+    // While border mode is on, keep its biometrics block in place: another switch (the Locking
+    // group's fingerprint switch, for one) may clear the same bits. Called after Shelter enforces
+    // its policies, on screen-off, by the alarm and when the page loads. Any thread; cheap.
     static void reassertBorder(Context context) {
         JSONObject s = Plus.getObject(S_BORDER);
+        if (!s.has("since")) return;
+        // Started by an older Shelter, which set the work lock times itself: hand them to the
+        // Locking group now, so that the end of border mode gives them back
+        if (!s.has("override")) {
+            try {
+                FeatLock.setBorderOverride(context, 60_000L,
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? HOUR : 0);
+            } catch (RuntimeException e) {
+                DebugLog.e("Border mode: could not hand the work lock times over", e);
+            }
+            try {
+                s.put("override", true);
+                Plus.putObject(S_BORDER, s);
+            } catch (JSONException e) {
+                // Cannot happen with this value
+            }
+        }
         int bits = s.optInt("workAdded", 0);
         if (bits == 0) return;
         try {
@@ -973,7 +1088,6 @@ public final class FeatSafety extends FeatureGroup {
             }
         }
         SafetyWatch.sync(context);
-        SafetyRoute.ensureSoon(context, 500);
         reassertBorder(context);
         Bundle r = PlusCommands.ok();
         Set<String> chosen = Plus.getSet(PREF_APPS);

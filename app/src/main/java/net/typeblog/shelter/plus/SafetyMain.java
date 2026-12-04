@@ -25,7 +25,6 @@ import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.Utility;
 
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -193,38 +192,15 @@ public final class SafetyMain {
 
     // ---- arguments that must stay exactly as typed ----
 
-    // The automation API turns text that looks like a number or a switch into one ("0911" becomes
-    // 911, "true" becomes true), which would change a code or a passphrase. For those, read the
-    // text the automation app sent: the "args" JSON first (it wins over the other extras), then
-    // the extra of that name. Returns null if the argument is missing; throws
-    // IllegalArgumentException if it was not sent as text (a number cannot keep leading zeros).
+    // Codes, passphrases and packed files (code, passphrase, pack) are never turned into numbers
+    // by the automation API (Api.TEXT_ARGS and FeatSafety.textArgs), so text sent as text arrives
+    // exactly as typed, leading zeros included. Returns null if the argument is missing; throws
+    // IllegalArgumentException if it was sent as a number (--ei, or a JSON number), which has
+    // already lost any leading zeros.
     static String text(Context context, Bundle args, String key) {
         if (!args.containsKey(key)) return null;
         Object v = args.get(key);
-        // Shelter's own pages pass text as it is
         if (v instanceof String) return (String) v;
-        if (context instanceof net.typeblog.shelter.ui.CommandActivity) {
-            Intent in = ((Activity) context).getIntent();
-            Bundle extras = in == null ? null : in.getExtras();
-            if (extras != null) {
-                String json = extras.getString(Api.EXTRA_ARGS);
-                Object sent = null;
-                boolean inJson = false;
-                if (json != null && !json.trim().isEmpty()) {
-                    try {
-                        JSONObject o = new JSONObject(json);
-                        if (o.has(key)) {
-                            inJson = true;
-                            sent = o.get(key);
-                        }
-                    } catch (JSONException e) {
-                        // The API has already refused it
-                    }
-                }
-                if (!inJson) sent = extras.get(key);
-                if (sent instanceof String) return (String) sent;
-            }
-        }
         throw new IllegalArgumentException(key + " must be sent as text (--es " + key
                 + ", or a JSON string inside args): as a number it would lose its leading zeros");
     }
@@ -548,7 +524,8 @@ public final class SafetyMain {
         }
     }
 
-    // Once per process (SafetyInit): keep Shelter's screens out of the recent apps if wanted
+    // Once per process (FeatSafety.onProcessStart): keep Shelter's screens out of the recent
+    // apps if wanted
     static void onProcessStart(Application app) {
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
