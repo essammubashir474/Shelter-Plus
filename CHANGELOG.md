@@ -26,6 +26,11 @@ You
 - The hatching egg when an app is unfrozen, seasonal greetings, sounds and haptics, a calculator disguise with a code, a decoy screen.
 - Statistics and achievements.
 
+Automation for every feature
+- Every command of Shelter and Shelter Plus can be run by MacroDroid, Tasker, Automate or adb through one documented door (`net.typeblog.shelter.api.COMMAND`), and the answer comes back as a broadcast that automation apps can put into variables. Events tell them when the mode changes, a focus session starts or ends, apps are frozen or unfrozen, a limit is reached, an app is installed or an update is out.
+- Safety: nothing works unless "Let other apps control Shelter" is on; commands that can delete or expose data need their own switch; waking apps asks for the app lock; leaving a kids mode needs the owner.
+- Full reference with examples: docs/AUTOMATION.md; ready-made MacroDroid macros in docs/macros.
+
 Help and settings
 - Health check, help pages with recipes, a crash report you can choose to share.
 - Updates: checks GitHub when you ask (or once a day if you switch it on) and installs the new version after Android's confirmation. Only an APK with the same package, the same signing key and a higher version is accepted.
