@@ -216,7 +216,12 @@ Delete the work profile first (Settings → Users & accounts → Remove work pro
 Support Shelter Plus
 ===
 
-Shelter Plus is free and stays free. A way to support its development is being set up and will be linked here.
+Shelter Plus is free and stays free, with no ads and no trackers. If it helps you, you can support its development:
+
+- [Buy me a coffee on Ko-fi](https://ko-fi.com/essam474) (one-time or monthly, card or PayPal)
+- [Donate on Liberapay](https://liberapay.com/essam474) (weekly, monthly or yearly)
+
+Thank you!
 
 To support the original Shelter, see [Peter Cai's Patreon](https://www.patreon.com/PeterCxy).
 
