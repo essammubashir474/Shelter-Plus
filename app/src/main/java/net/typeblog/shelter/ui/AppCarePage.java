@@ -177,6 +177,9 @@ public class AppCarePage extends PlusPage {
             case "nothing_frozen":
                 res = R.string.appcare_uw_last_nothing;
                 break;
+            case "skipped_restart":
+                res = R.string.appcare_uw_last_restart;
+                break;
             default:
                 return null;
         }
@@ -305,8 +308,13 @@ public class AppCarePage extends PlusPage {
                                 AppCareShell.googleBack(requireContext(), result(getString(R.string.appcare_done)))));
             } else {
                 confirm(getString(R.string.appcare_google), getString(R.string.appcare_google_warning),
-                        getString(R.string.appcare_google_go), () -> withShizuku(true, () ->
-                                AppCareShell.googleOnlyInProfile(requireContext(), result(getString(R.string.appcare_done)))));
+                        getString(R.string.appcare_google_go), () -> withShizuku(true, () -> {
+                            // Google must work in the profile first: turn the three on there, and
+                            // unfreeze them if they were frozen. Shelter checks again before
+                            // anything goes off on the personal side.
+                            work(FeatAppCare.FIX_SYSTEM, args("kind", "play"));
+                            AppCareShell.googleOnlyInProfile(requireContext(), result(getString(R.string.appcare_done)));
+                        }));
             }
         });
     }
@@ -368,9 +376,10 @@ public class AppCarePage extends PlusPage {
             text(s, getString(k.getBoolean("supported") ? R.string.appcare_keep_refused : R.string.appcare_keep_needs_11));
         }
         if (!keep.isEmpty()) {
+            // Undoes "Restricted" only; "Unrestricted" is up to the user on Android's battery page
             item(s, R.string.appcare_keep_background, R.string.appcare_keep_background_desc, R.drawable.ic_p_battery,
                     () -> withShizuku(true, () -> AppCareShell.setBackground(requireContext(), new ArrayList<>(keep),
-                            "allowed", result(getString(R.string.appcare_done)))));
+                            "default", result(getString(R.string.appcare_done)))));
         }
     }
 
@@ -381,18 +390,17 @@ public class AppCarePage extends PlusPage {
         text(s, getString(R.string.appcare_battery_intro));
         Bundle list = AppCareShell.backgroundList();
         Bundle modes = list.getBundle("modes");
-        Set<String> restricted = new HashSet<>(), allowed = new HashSet<>();
+        Set<String> restricted = new HashSet<>();
         if (modes != null) {
             for (String p : modes.keySet()) {
                 if ("restricted".equals(modes.getString(p))) restricted.add(p);
-                if ("allowed".equals(modes.getString(p))) allowed.add(p);
             }
         }
         item(s, R.string.appcare_bg_one, R.string.appcare_bg_one_desc, R.drawable.ic_p_battery, () ->
                 pickOneWorkApp(getString(R.string.appcare_bg_one), pkg -> {
-                    String[] labels = {getString(R.string.appcare_bg_default), getString(R.string.appcare_bg_restricted),
-                            getString(R.string.appcare_bg_allowed)};
-                    int current = restricted.contains(pkg) ? 1 : allowed.contains(pkg) ? 2 : 0;
+                    // In the order of AppCareShell.MODES
+                    String[] labels = {getString(R.string.appcare_bg_default), getString(R.string.appcare_bg_restricted)};
+                    int current = restricted.contains(pkg) ? 1 : 0;
                     chooseOne(labelOf(apps, pkg), labels, current, which -> withShizuku(true, () ->
                             AppCareShell.setBackground(requireContext(), java.util.Collections.singletonList(pkg),
                                     AppCareShell.MODES[which], result(getString(R.string.appcare_done)))));
@@ -425,7 +433,6 @@ public class AppCarePage extends PlusPage {
                         });
                     });
                 }));
-        if (!allowed.isEmpty()) text(s, getString(R.string.appcare_bg_allowed_list, labels(apps, allowed, 6)));
         Set<String> wakeOff = setOf(list.getStringArray("wakeLocksOff"));
         item(s, getString(R.string.appcare_wakelocks), wakeOff.isEmpty() ? getString(R.string.appcare_wakelocks_desc)
                 : labels(apps, wakeOff, 4), R.drawable.ic_p_bedtime, () ->

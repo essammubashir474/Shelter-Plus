@@ -60,6 +60,7 @@ final class AppCareWindow {
     static final String LAST_SKIPPED_WIFI = "skipped_wifi";
     static final String LAST_SKIPPED_CHARGING = "skipped_charging";
     static final String LAST_NOTHING = "nothing_frozen";
+    static final String LAST_SKIPPED_LATE = "skipped_restart";   // the phone was off past the 3 hours
 
     static boolean on() {
         return Plus.store().getBoolean(PREF_ON, false);
@@ -121,6 +122,25 @@ final class AppCareWindow {
         Plus.cancelAlarm(context, daily);
         if (on()) {
             Plus.setAlarm(context, Plus.nextTimeOfDay(Plus.store().getInt(PREF_START, DEFAULT_START)), daily);
+            // Tonight's window was waiting for Wi-Fi or charging when the phone restarted (or
+            // Shelter was updated): the retry alarm is gone, so look again in a minute
+            long first = Plus.store().getLong(PREF_FIRST_TRY, 0);
+            long now = System.currentTimeMillis();
+            if (first > 0 && !isOpen()) {
+                if (first > now) {
+                    // The clock was set back: the 3 hours start again
+                    first = now;
+                    Plus.store().setLong(PREF_FIRST_TRY, now);
+                }
+                if (now - first < RETRY_FOR) {
+                    Plus.setAlarm(context, now + 60_000L, Plus.alarmIntent(context, ACTION_RETRY, null, 0));
+                } else {
+                    // Too late for tonight
+                    Plus.cancelAlarm(context, Plus.alarmIntent(context, ACTION_RETRY, null, 0));
+                    Plus.store().setLong(PREF_FIRST_TRY, 0);
+                    remember(LAST_SKIPPED_LATE);
+                }
+            }
         } else {
             Plus.cancelAlarm(context, Plus.alarmIntent(context, ACTION_RETRY, null, 0));
             Plus.store().setLong(PREF_FIRST_TRY, 0);
@@ -146,6 +166,8 @@ final class AppCareWindow {
 
     static void onRetry(Context context) {
         if (!on()) return;
+        // A retry that outlived its night (tonight's look ended already): nothing to do
+        if (Plus.store().getLong(PREF_FIRST_TRY, 0) <= 0) return;
         tryOpen(context);
     }
 
@@ -214,6 +236,9 @@ final class AppCareWindow {
         }
         Plus.store().setLong(PREF_UNTIL, until);
         Plus.setAlarm(context, until, Plus.alarmIntent(context, ACTION_CLOSE, null, 0));
+        // Opened (by hand, too): tonight's wait for Wi-Fi or charging is over
+        Plus.store().setLong(PREF_FIRST_TRY, 0);
+        Plus.cancelAlarm(context, Plus.alarmIntent(context, ACTION_RETRY, null, 0));
         remember(LAST_OPENED);
         DebugLog.d("Update window: woke " + changed.size() + " app(s) until " + until + (manual ? " (by hand)" : ""));
 

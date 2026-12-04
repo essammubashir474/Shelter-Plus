@@ -1,8 +1,12 @@
 package net.typeblog.shelter.plus;
 
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
-import android.content.pm.ChangedPackages;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -11,9 +15,12 @@ import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.FreezeAutomation;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 // Work profile: a template for new apps. Every app newly installed into the profile gets the
 // chosen settings at once: permissions refused, internet only while open, quarantine, a freeze
@@ -32,10 +39,6 @@ final class AppCareTemplate {
     // State (not in backups)
     static final String PREF_SEEN = "appcare_tpl_seen";              // apps that are not new
     static final String PREF_LAST = "appcare_tpl_last";              // the last apps it was applied to
-
-    // Sequence number of the package manager's change log; it starts again after every boot
-    private static int sSequence = -1;
-    private static long sLastFullLook = 0;
 
     static boolean on() {
         return Plus.store().getBoolean(PREF_ON, false);
@@ -79,7 +82,9 @@ final class AppCareTemplate {
             // The apps already there are not new
             if (on && !on()) seed(context);
             Plus.store().setBoolean(PREF_ON, on);
+            // The watcher keeps the process running, so that the receiver stays
             Watch.sync(context);
+            sync(context);
         }
         return get(context);
     }
@@ -152,29 +157,127 @@ final class AppCareTemplate {
         return r;
     }
 
-    // ---- noticing new apps (the watcher ticks every few seconds while the screen is on) ----
+    // ---- noticing new apps ----
+    // Android announces a new app only to processes that are running. While the template is on,
+    // Shelter's watcher keeps the work profile's process running (FeatAppCare.wantsWatcher), and
+    // the receiver below hears of the app the moment it is installed, before it is first opened.
+    // No usage access is needed. If the process was restarted in between, listening starts again
+    // at the next reboot, update, command, watcher tick or check (every 15 minutes while the
+    // phone is in use), and the apps that came in the meantime get the template then.
 
-    static void onTick(Context context, long now) {
-        if (!on()) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            // The package manager keeps a log of changed packages: cheap to ask every tick
-            PackageManager pm = context.getPackageManager();
-            ChangedPackages changed = pm.getChangedPackages(Math.max(sSequence, 0));
-            boolean first = sSequence < 0;
-            if (changed != null) sSequence = changed.getSequenceNumber();
-            else if (first) sSequence = 0;
-            if (first) {
-                lookAtAll(context);
-            } else if (changed != null) {
-                lookAt(context, changed.getPackageNames());
-            }
-        } else if (now - sLastFullLook > 60_000L) {
-            lookAtAll(context);
+    static final String ACTION_CHECK = "net.typeblog.shelter.plus.APPCARE.TPL_CHECK";
+
+    private static BroadcastReceiver sReceiver = null;
+    // One app after the other, and never on the main thread
+    private static final ExecutorService sWorker = Executors.newSingleThreadExecutor();
+
+    // Listen or stop listening, as the setting says (after a change, a reboot or an update)
+    static void sync(Context context) {
+        Context app = context.getApplicationContext();
+        if (on()) {
+            ensureListening(app);
+            scheduleCheck(app, true);
+        } else {
+            stopListening(app);
+            scheduleCheck(app, false);
         }
     }
 
-    static void lookAtAll(Context context) {
-        sLastFullLook = System.currentTimeMillis();
+    // Make sure the receiver is there. Returns true if it had to be registered again; then apps
+    // may have come while nobody listened, and they are looked at now.
+    static boolean ensureListening(Context context) {
+        if (!on()) return false;
+        Context app = context.getApplicationContext();
+        synchronized (AppCareTemplate.class) {
+            if (sReceiver != null) return false;
+            IntentFilter filter = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
+            filter.addAction(Intent.ACTION_PACKAGE_FULLY_REMOVED);
+            filter.addDataScheme("package");
+            BroadcastReceiver receiver = new NewApps();
+            try {
+                // Only the system sends these, so the receiver need not be open to other apps
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    app.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
+                } else {
+                    app.registerReceiver(receiver, filter);
+                }
+                sReceiver = receiver;
+            } catch (RuntimeException e) {
+                DebugLog.e("Template: could not listen for new apps", e);
+                return false;
+            }
+        }
+        DebugLog.d("Template: listening for new apps");
+        later(() -> lookAtAll(app));
+        return true;
+    }
+
+    private static void stopListening(Context app) {
+        synchronized (AppCareTemplate.class) {
+            if (sReceiver == null) return;
+            try {
+                app.unregisterReceiver(sReceiver);
+            } catch (RuntimeException e) {
+                // Was not registered any more
+            }
+            sReceiver = null;
+        }
+    }
+
+    // A check every 15 minutes, only while the phone is in use (it does not wake the phone)
+    private static void scheduleCheck(Context app, boolean on) {
+        AlarmManager am = app.getSystemService(AlarmManager.class);
+        if (am == null) return;
+        PendingIntent pi = Plus.alarmIntent(app, ACTION_CHECK, null, 0);
+        am.cancel(pi);
+        if (on) {
+            am.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + AlarmManager.INTERVAL_FIFTEEN_MINUTES,
+                    AlarmManager.INTERVAL_FIFTEEN_MINUTES, pi);
+        }
+    }
+
+    private static void later(Runnable work) {
+        sWorker.execute(() -> {
+            try {
+                work.run();
+            } catch (RuntimeException e) {
+                DebugLog.e("Template: could not look at new apps", e);
+            }
+        });
+    }
+
+    private static final class NewApps extends BroadcastReceiver {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent.getData() == null) return;
+            String pkg = intent.getData().getSchemeSpecificPart();
+            if (pkg == null || pkg.isEmpty()) return;
+            boolean removed = Intent.ACTION_PACKAGE_FULLY_REMOVED.equals(intent.getAction());
+            // An update of an app that is already there is not a new app
+            if (!removed && intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) return;
+            Context app = context.getApplicationContext();
+            PendingResult result = goAsync();
+            sWorker.execute(() -> {
+                try {
+                    if (removed) {
+                        // Installing it again later counts as new
+                        Set<String> seen = Plus.getSet(PREF_SEEN);
+                        if (seen.remove(pkg)) Plus.putSet(PREF_SEEN, seen);
+                    } else if (on()) {
+                        // Unfreezing an app also arrives as "added"; lookAt skips apps it knows
+                        lookAt(app, Collections.singletonList(pkg));
+                    }
+                } catch (RuntimeException e) {
+                    DebugLog.e("Template: could not handle " + pkg, e);
+                } finally {
+                    result.finish();
+                }
+            });
+        }
+    }
+
+    // Runs on sWorker
+    private static void lookAtAll(Context context) {
         List<String> all = new ArrayList<>();
         for (ApplicationInfo info : Plus.userApps(context)) all.add(info.packageName);
         lookAt(context, all);

@@ -66,6 +66,7 @@
     <string name="appcare_uw_last_wifi">Last window: skipped %1$s, there was no Wi-Fi.</string>
     <string name="appcare_uw_last_charging">Last window: skipped %1$s, the phone was not charging.</string>
     <string name="appcare_uw_last_nothing">Last window: %1$s, nothing was frozen.</string>
+    <string name="appcare_uw_last_restart">Last window: skipped %1$s, the phone restarted while it waited for Wi-Fi or charging.</string>
     <string name="appcare_uw_note">When an app is actually updated is up to the store: Google Play looks for updates about once a day, F-Droid, Aurora and Obtainium on their own schedule. A longer window catches more updates.</string>
 
     <!-- clean-up -->
@@ -109,6 +110,7 @@
     <string name="appcare_google_back">Switch on</string>
     <string name="appcare_google_back_confirm">Switch Play services and the Play Store on again on the personal side?</string>
     <string name="appcare_google_none">Neither Google Play nor Meta\'s services are on this phone.</string>
+    <string name="appcare_google_frozen_in_work">%1$s is frozen or switched off in the work profile, so nothing was switched off on the personal side. Turn it on there first (App care, Fix-ups, Apps that need Google Play), then try again.</string>
 
     <!-- keep alive -->
     <string name="appcare_keep">Keep alive</string>
@@ -116,20 +118,18 @@
     <string name="appcare_keep_desc">For a driver app or a messenger: Android will not let them be force-stopped or their data cleared by accident, keeps them out of standby, and Shelter never freezes them by itself.</string>
     <string name="appcare_keep_needs_11">The protection from Android needs Android 11 or later. Shelter still never freezes these apps by itself.</string>
     <string name="appcare_keep_refused">This Android version lets only the owner of a company phone protect apps from being stopped. Shelter still never freezes these apps by itself.</string>
-    <string name="appcare_keep_background">Also allow them in the background</string>
-    <string name="appcare_keep_background_desc">Lifts battery limits on background work for these apps. Shizuku.</string>
+    <string name="appcare_keep_background">Make sure they are not restricted</string>
+    <string name="appcare_keep_background_desc">Undoes Android\'s \"Restricted\" battery setting for these apps, if you or a battery saver set it. For no battery limits at all, choose \"Unrestricted\" on each app\'s battery page in the work profile\'s Settings. Shizuku.</string>
 
     <!-- battery -->
     <string name="appcare_battery">Battery and background</string>
     <string name="appcare_battery_intro">Limit what work apps may do while you are not using them. Needs Shizuku.</string>
     <string name="appcare_bg_one">Background use of one app</string>
-    <string name="appcare_bg_one_desc">Default, restricted, or allowed</string>
-    <string name="appcare_bg_default">Default (Android decides)</string>
+    <string name="appcare_bg_one_desc">Not restricted, or restricted</string>
+    <string name="appcare_bg_default">Not restricted (Android\'s normal setting)</string>
     <string name="appcare_bg_restricted">Restricted: only while I use it</string>
-    <string name="appcare_bg_allowed">Allowed in the background</string>
     <string name="appcare_bg_restrict_many">Restrict several apps</string>
     <string name="appcare_bg_restrict_many_desc">Restricted apps only run while you use them; their messages may come late</string>
-    <string name="appcare_bg_allowed_list">Allowed in the background: %1$s</string>
     <string name="appcare_wakelocks">Stop an app from keeping the phone awake</string>
     <string name="appcare_wakelocks_desc">Blocks its wake locks</string>
     <string name="appcare_wakelocks_allow">Wake locks allowed</string>

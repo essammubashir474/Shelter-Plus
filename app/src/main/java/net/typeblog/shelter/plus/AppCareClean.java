@@ -342,10 +342,16 @@ final class AppCareClean {
             for (String pkg : PLAY) {
                 try {
                     dpm.enableSystemApp(admin, pkg);
-                    dpm.setApplicationHidden(admin, pkg, false);
-                    count++;
                 } catch (RuntimeException e) {
+                    // Not a system app on this phone, or there already: unfreezing may still help
                     DebugLog.e("Fix-up: could not turn on " + pkg, e);
+                }
+                try {
+                    if (dpm.isApplicationHidden(admin, pkg)) dpm.setApplicationHidden(admin, pkg, false);
+                    if (Plus.isFrozen(context, pkg)) failed.add(pkg);
+                    else count++;
+                } catch (RuntimeException e) {
+                    DebugLog.e("Fix-up: could not unfreeze " + pkg, e);
                     failed.add(pkg);
                 }
             }

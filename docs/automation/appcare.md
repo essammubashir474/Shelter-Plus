@@ -23,8 +23,12 @@ owner has no say over the personal side or over another app's battery settings.
   `main.background`, `main.wakeLocks`) also need the shell to be let into the work profile. Shelter
   does that when you use them from its own page, or when **Settings › Clone apps using Shizuku** is
   on. Otherwise Shizuku reports that it may not access the work profile.
-* They answer at once with `ok=true`, `pending=true`, `event=appcare_done`. The outcome follows as
-  the event **`appcare_done`** (see *Events* below).
+* If the command ends before it reaches Shizuku (a check failed: the app is not there, Shelter
+  does not switch it off, no work profile, nothing to do), the answer is final: an error, or
+  `ok=true` without `pending`. No event follows.
+* Otherwise the answer is `ok=true`, `pending=true`, `event=appcare_done`, and the outcome follows
+  later as the event **`appcare_done`** (see *Events* below). So wait for the event only after an
+  answer with `pending=true`.
 
 ---
 
@@ -42,7 +46,9 @@ The update window's settings and state.
 **Returns:** `on` (boolean), `start` (minute of day), `minutes` (whole number: length),
 `wifi`, `charging`, `quiet` (booleans), `skipPackages` (package list), `open` (boolean: open right
 now), `until` (time: when it closes, 0 if closed), `awake` (whole number: apps it woke),
-`last` (text: `opened`, `closed`, `skipped_wifi`, `skipped_charging`, `nothing_frozen` or empty),
+`last` (text: `opened`, `closed`, `skipped_wifi`, `skipped_charging`, `nothing_frozen`,
+`skipped_restart` (the phone restarted while it waited for Wi-Fi or charging, and the 3 hours
+were over) or empty),
 `lastAt` (time), `frozenNow` (whole number: frozen apps it would wake), `nextAt` (time of the next
 nightly window, 0 if off).
 **Access:** normal.
@@ -67,9 +73,11 @@ Change the update window. Only the arguments given are changed; the answer is th
 | `skipPackages` | package list | no | Apps that are never woken for updates (replaces the list). |
 
 If Wi-Fi or charging is missing when the window should open, Shelter looks again every 15
-minutes for 3 hours, then skips that night.
+minutes for 3 hours, then skips that night. If the phone restarts in those 3 hours, Shelter looks
+again a minute after the restart.
 
-**Access:** normal.
+**Access:** wakes apps: behind Shelter's app lock (it asks first when the lock is on), every time,
+because these settings decide when every frozen app is woken.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.updateWindowSet --ez on true --es start 02:30 --ei minutes 180
@@ -194,8 +202,9 @@ nothing is switched off.
 |---|---|---|---|
 | `package` | text | yes | The app. |
 
-**Returns:** `pending=true`; then the event `appcare_done`. Errors: Shizuku not running or not
-allowed.
+**Returns:** `pending=true`; then the event `appcare_done`. Errors at once: Shizuku not running or
+not allowed, the app is not on the personal side, Shelter does not switch this app off, no work
+profile.
 **Access:** main side, Shizuku; needs **Allow commands that can delete or expose data** (it
 switches off apps on the personal side).
 
@@ -227,8 +236,14 @@ Meta's hidden preinstall services (`com.facebook.appmanager`, `com.facebook.serv
 On the personal side this stops notifications of many apps, signing in with Google, Google Pay,
 Play Store updates and Find My Device.
 
+Before anything goes off, Shelter checks that each of the three is installed, not frozen and
+switched on in the work profile. The shell cannot unfreeze apps of the profile, so if one of
+them is frozen there, the command fails with an error (in the event) and nothing is switched
+off: run `plus.fixSystemApps` with `kind=play` first. Shelter's own page does that by itself.
+
 **Arguments:** none.
-**Returns:** `pending=true`; then the event `appcare_done`.
+**Returns:** `pending=true`; then the event `appcare_done`. Errors at once: Shizuku not running or
+not allowed, no work profile, neither Google Play nor Meta's services on the phone.
 **Access:** main side, Shizuku; needs **Allow commands that can delete or expose data**.
 
 ```sh
@@ -241,7 +256,8 @@ Switch on again what `main.googleOnlyInProfile` switched off (and any of the Pla
 services and the services framework that is off on the personal side).
 
 **Arguments:** none.
-**Returns:** `pending=true`; then the event `appcare_done`.
+**Returns:** `pending=true`; then the event `appcare_done`. When nothing is off, `ok=true` at once
+without `pending`.
 **Access:** main side, Shizuku.
 
 ```sh
@@ -290,20 +306,24 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.background`
 
-Set how much a work app may do in the background. `restricted` is Android's *Restricted* battery
+Set whether a work app may run in the background. `restricted` is Android's *Restricted* battery
 setting (app-ops `RUN_ANY_IN_BACKGROUND` and `RUN_IN_BACKGROUND` set to `ignore`): the app only
-runs while you use it. `allowed` sets them to `allow`; `default` gives the decision back to
-Android.
+runs while you use it. `default` sets both to `allow`, Android's own default for them (the
+*Optimized* setting): it undoes *Restricted*, whoever set it. Android's *Unrestricted* (no battery
+optimization at all) is a separate system list that Shelter cannot change; choose it on the app's
+battery page in the work profile's Settings. An app that is *Unrestricted* there stays so after
+`default`.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | no* | One app. |
 | `packages` | package list | no* | Several apps. |
-| `mode` | text | yes | `default`, `restricted` or `allowed`. |
+| `mode` | text | yes | `default` or `restricted`. |
 
 \* At least one of the two.
 
-**Returns:** `pending=true`; then the event `appcare_done`.
+**Returns:** `pending=true`; then the event `appcare_done`. Errors at once: Shizuku not running or
+not allowed, no work profile.
 **Access:** main side, Shizuku.
 
 ```sh
@@ -316,7 +336,8 @@ What Shelter set with `main.background` and `main.wakeLocks` (Android does not t
 app's current setting).
 
 **Arguments:** none.
-**Returns:** `modes` (object, *json only*: `{ "<package>": "restricted" | "allowed" }`),
+**Returns:** `modes` (object, *json only*: `{ "<package>": "restricted" }`; apps set back to
+`default` are not listed),
 `wakeLocksOff` (package list).
 **Access:** main side.
 
@@ -331,9 +352,10 @@ Allow or block a work app's wake locks (app-op `WAKE_LOCK`), so it cannot keep t
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `package` | text | yes | The app. |
-| `on` | boolean | yes | `true`: allowed (Android's default); `false`: blocked. |
+| `on` | boolean | yes | `true`: allowed (app-op set to `allow`, Android's default); `false`: blocked. |
 
-**Returns:** `pending=true`; then the event `appcare_done`.
+**Returns:** `pending=true`; then the event `appcare_done`. Errors at once: Shizuku not running or
+not allowed, no work profile.
 **Access:** main side, Shizuku.
 
 ```sh
@@ -344,9 +366,12 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Template for new apps
 
-Every app newly installed into the work profile gets the template's settings at once. New apps
-are noticed by Shelter's watcher in the work profile within seconds while the screen is on, and
-otherwise when the watcher next starts.
+Every app newly installed into the work profile gets the template's settings at once. While the
+template is on, Shelter's watcher keeps Shelter running in the work profile (with its
+notification), and Shelter hears of a new app the moment Android installs it, before it is first
+opened. Usage access is not needed. If Android stopped Shelter in between, apps installed in the
+meantime get the template when Shelter runs again: after a reboot or an update, at the next
+command, or at a check every 15 minutes while the phone is in use.
 
 #### `plus.template`
 
@@ -426,8 +451,9 @@ Turn on, inside the work profile, the phone's own app for one kind of request (A
 | `kind` | text | yes | `camera` (taking photos and videos), `gallery` (picking photos), `browser` (opening links), `dialer` (calling a number), `play` (Play Store, Play services, services framework). |
 
 **Returns:** `count` (whole number: apps turned on), `fixed` (boolean), `state` (text, as in
-`plus.fixups`; not for `play`), `failed` (package list; only for `play`).
-**Access:** normal.
+`plus.fixups`; not for `play`), `failed` (package list: still frozen or not in the profile; only
+for `play`).
+**Access:** wakes apps: behind Shelter's app lock (it can unfreeze apps of the profile).
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.fixSystemApps --es kind camera
@@ -444,7 +470,8 @@ the work profile (`on=true`) or shows it again.
 | `on` | boolean | yes | `true`: the fix is on (helper hidden). |
 
 **Returns:** `on` (boolean). Error when the phone has no such helper.
-**Access:** normal.
+**Access:** normal. `on=false` shows the helper again, but it has no icon and holds none of your
+data, so it is not behind the app lock.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.fixTextSelection --ez on true
@@ -461,8 +488,8 @@ Settings, under Apps.
 |---|---|---|---|
 | `package` | text | yes | The work app. |
 
-**Returns:** `pending=true`; then the event `appcare_done`. Error when the app is already on, on
-the personal side.
+**Returns:** `pending=true`; then the event `appcare_done`. Errors at once: Shizuku not running or
+not allowed, the app is already on, on the personal side.
 **Access:** main side, Shizuku.
 
 ```sh

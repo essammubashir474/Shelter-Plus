@@ -54,6 +54,13 @@ public final class FeatAppCare extends FeatureGroup {
 
     @Override
     public Bundle handleWork(Context context, String method, Bundle args) {
+        Bundle r = work(context, method, args);
+        // Any command of ours is a chance to listen for new apps again after a restart
+        if (r != null) AppCareTemplate.ensureListening(context);
+        return r;
+    }
+
+    private static Bundle work(Context context, String method, Bundle args) {
         switch (method) {
             case UW_GET:
                 return AppCareWindow.get(context);
@@ -120,27 +127,24 @@ public final class FeatAppCare extends FeatureGroup {
             String problem = AppCareShell.notReady(context);
             if (problem != null) return PlusCommands.error(problem);
         }
+        Context app = context.getApplicationContext();
         switch (method) {
             case M_PERSONAL:
                 return AppCareShell.personalList(context);
             case M_MOVE: {
                 String pkg = args.getString("package");
                 if (pkg == null) return PlusCommands.error("Missing argument: package");
-                AppCareShell.moveIntoProfile(context.getApplicationContext(), pkg, report(context, method, pkg));
-                return pending();
+                return start(context, method, pkg, done -> AppCareShell.moveIntoProfile(app, pkg, done));
             }
             case M_MOVE_BACK: {
                 String pkg = args.getString("package");
                 if (pkg == null) return PlusCommands.error("Missing argument: package");
-                AppCareShell.moveBack(context.getApplicationContext(), pkg, report(context, method, pkg));
-                return pending();
+                return start(context, method, pkg, done -> AppCareShell.moveBack(app, pkg, done));
             }
             case M_GOOGLE:
-                AppCareShell.googleOnlyInProfile(context.getApplicationContext(), report(context, method, null));
-                return pending();
+                return start(context, method, null, done -> AppCareShell.googleOnlyInProfile(app, done));
             case M_GOOGLE_BACK:
-                AppCareShell.googleBack(context.getApplicationContext(), report(context, method, null));
-                return pending();
+                return start(context, method, null, done -> AppCareShell.googleBack(app, done));
             case M_BACKGROUND: {
                 List<String> pkgs = new ArrayList<>();
                 if (args.getString("package") != null) pkgs.add(args.getString("package"));
@@ -148,13 +152,12 @@ public final class FeatAppCare extends FeatureGroup {
                 if (more != null) pkgs.addAll(Arrays.asList(more));
                 if (pkgs.isEmpty()) return PlusCommands.error("Missing argument: package (or packages)");
                 String mode = args.getString("mode");
-                if (mode == null) return PlusCommands.error("Missing argument: mode (default, restricted or allowed)");
+                if (mode == null) return PlusCommands.error("Missing argument: mode (default or restricted)");
                 if (!Arrays.asList(AppCareShell.MODES).contains(mode)) {
-                    return PlusCommands.error("mode must be default, restricted or allowed");
+                    return PlusCommands.error("mode must be default or restricted");
                 }
-                AppCareShell.setBackground(context.getApplicationContext(), pkgs, mode,
-                        report(context, method, String.join(",", pkgs)));
-                return pending();
+                return start(context, method, String.join(",", pkgs),
+                        done -> AppCareShell.setBackground(app, pkgs, mode, done));
             }
             case M_BACKGROUND_LIST:
                 return AppCareShell.backgroundList();
@@ -163,14 +166,12 @@ public final class FeatAppCare extends FeatureGroup {
                 Boolean on = bool(args, "on");
                 if (pkg == null) return PlusCommands.error("Missing argument: package");
                 if (on == null) return PlusCommands.error("Missing argument: on (true = allowed)");
-                AppCareShell.setWakeLocks(context.getApplicationContext(), pkg, on, report(context, method, pkg));
-                return pending();
+                return start(context, method, pkg, done -> AppCareShell.setWakeLocks(app, pkg, on, done));
             }
             case M_COPY: {
                 String pkg = args.getString("package");
                 if (pkg == null) return PlusCommands.error("Missing argument: package");
-                AppCareShell.personalCopy(context.getApplicationContext(), pkg, report(context, method, pkg));
-                return pending();
+                return start(context, method, pkg, done -> AppCareShell.personalCopy(app, pkg, done));
             }
             case M_PAYMENT: {
                 Boolean on = bool(args, "on");
@@ -212,8 +213,12 @@ public final class FeatAppCare extends FeatureGroup {
 
     // Can switch off apps on the personal side, Google's among them
     private static final Set<String> DANGEROUS = new HashSet<>(Arrays.asList(M_MOVE, M_GOOGLE));
-    // Wake frozen or hidden apps
-    private static final Set<String> WAKING = new HashSet<>(Arrays.asList(UW_OPEN, CLEAN_SHOW));
+    // Wake frozen or hidden apps. Setting the update window counts too: it can move the window
+    // to the next minute and drop its conditions, and the window wakes every frozen app.
+    // plus.fixTextSelection is not here: the only app it can show again is Xiaomi's text toolbar
+    // helper, which has no icon and holds no data of the user's.
+    private static final Set<String> WAKING = new HashSet<>(Arrays.asList(UW_OPEN, UW_SET, CLEAN_SHOW,
+            FIX_SYSTEM));
 
     @Override
     public Set<String> dangerousCommands() {
@@ -225,7 +230,8 @@ public final class FeatAppCare extends FeatureGroup {
         return WAKING;
     }
 
-    // The template notices new apps through the watcher
+    // The template hears of new apps only while the work profile's process runs; the watcher
+    // keeps it running
     @Override
     public boolean wantsWatcher() {
         return AppCareTemplate.on();
@@ -233,7 +239,7 @@ public final class FeatAppCare extends FeatureGroup {
 
     @Override
     public void onTick(Context context, long now) {
-        AppCareTemplate.onTick(context, now);
+        AppCareTemplate.ensureListening(context);
     }
 
     @Override
@@ -242,8 +248,8 @@ public final class FeatAppCare extends FeatureGroup {
         AppCareWindow.schedule(context);
         // After a restore or an update: hand the keep-alive list to Android again
         if (!Plus.getSet(AppCareKeep.PREF_KEEP).isEmpty()) AppCareKeep.apply(context);
-        // New apps that came while the watcher was not running
-        if (AppCareTemplate.on()) AppCareTemplate.lookAtAll(context);
+        // Listen for new apps again, and catch up with the ones that came in the meantime
+        AppCareTemplate.sync(context);
     }
 
     @Override
@@ -260,6 +266,14 @@ public final class FeatAppCare extends FeatureGroup {
             case AppCareWindow.ACTION_CLOSE:
                 AppCareWindow.close(context, false);
                 return true;
+            case AppCareTemplate.ACTION_CHECK:
+                if (!AppCareTemplate.on()) {
+                    AppCareTemplate.sync(context);
+                } else if (AppCareTemplate.ensureListening(context)) {
+                    // The process had been restarted: make sure the watcher runs again too
+                    Watch.sync(context);
+                }
+                return true;
             default:
                 return true;
         }
@@ -267,7 +281,33 @@ public final class FeatAppCare extends FeatureGroup {
 
     // ---- helpers ----
 
-    private static Bundle pending() {
+    private interface ShellAction {
+        void run(AppCareShell.Done done);
+    }
+
+    // Starts a Shizuku command. If it ends before it reaches Shizuku (a check failed, or there
+    // was nothing to do), that outcome is the answer and no event follows. Otherwise the answer
+    // says pending, and the outcome follows as the event appcare_done.
+    private static Bundle start(Context context, String command, String pkg, ShellAction action) {
+        AppCareShell.Done report = report(context, command, pkg);
+        final Object lock = new Object();
+        final boolean[] answered = {false};
+        final Bundle[] early = {null};
+        action.run((ok, message) -> {
+            synchronized (lock) {
+                if (!answered[0]) {
+                    DebugLog.d("AppCare: " + command + " -> " + ok + " " + message + " (at once)");
+                    early[0] = ok ? PlusCommands.ok() : PlusCommands.error(
+                            message == null || message.isEmpty() ? "Failed" : message);
+                    return;
+                }
+            }
+            report.done(ok, message);
+        });
+        synchronized (lock) {
+            answered[0] = true;
+            if (early[0] != null) return early[0];
+        }
         Bundle r = PlusCommands.ok();
         r.putBoolean("pending", true);
         r.putString("event", EVENT_DONE);

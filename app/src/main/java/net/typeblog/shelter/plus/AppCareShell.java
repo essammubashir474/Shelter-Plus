@@ -3,6 +3,7 @@ package net.typeblog.shelter.plus;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.LauncherApps;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.Build;
@@ -61,7 +62,10 @@ public final class AppCareShell {
     private static final String[] NEVER_MOVE_WORDS = {"dialer", "incall", "telecom", "phone", "contacts", "mms",
             "messag", "keyboard", "input", "camera", "clock", "shizuku"};
 
-    public static final String[] MODES = {"default", "restricted", "allowed"};
+    // "default": not restricted (Android's normal setting, "Optimized"); "restricted": Android's
+    // "Restricted". Android's "Unrestricted" (no battery optimization at all) is a system list
+    // that the shell commands Shelter may run do not reach; it is set on the app's battery page.
+    public static final String[] MODES = {"default", "restricted"};
 
     // ---- users ----
 
@@ -114,6 +118,20 @@ public final class AppCareShell {
             context.getPackageManager().getApplicationInfo(pkg, PackageManager.MATCH_DISABLED_COMPONENTS);
             return true;
         } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
+    // Installed, not frozen (hidden) and switched on in the given profile of this user. Asked
+    // through the launcher service, which may look into this user's own profiles.
+    private static boolean usableInProfile(Context context, String pkg, int user) {
+        try {
+            LauncherApps launcher = context.getSystemService(LauncherApps.class);
+            // The handle of any app id in that user (Android 7's public way to get one)
+            UserHandle handle = UserHandle.getUserHandleForUid(user * 100000 + android.os.Process.myUid() % 100000);
+            return launcher != null && launcher.isPackageEnabled(pkg, handle);
+        } catch (RuntimeException e) {
+            DebugLog.e("AppCare: could not look at " + pkg + " in the profile", e);
             return false;
         }
     }
@@ -226,7 +244,9 @@ public final class AppCareShell {
             if (!worked(r) || !r.contains("installed for user")) {
                 return context.getString(R.string.appcare_move_failed_work, outputOf(r));
             }
-            log.append(shell.setAppEnabled(pkg, work, true)).append('\n');
+            r = shell.setAppEnabled(pkg, work, true);
+            log.append(r).append('\n');
+            if (!worked(r)) return context.getString(R.string.appcare_move_failed_work, outputOf(r));
             r = shell.setAppEnabled(pkg, me, false);
             log.append(r);
             if (!worked(r)) return context.getString(R.string.appcare_move_failed_personal, outputOf(r));
@@ -282,7 +302,17 @@ public final class AppCareShell {
                 if (!worked(r) || !r.contains("installed for user")) {
                     return context.getString(R.string.appcare_move_failed_work, p + ": " + outputOf(r));
                 }
-                log.append(shell.setAppEnabled(p, work, true)).append('\n');
+                r = shell.setAppEnabled(p, work, true);
+                log.append(r).append('\n');
+                if (!worked(r)) return context.getString(R.string.appcare_move_failed_work, p + ": " + outputOf(r));
+            }
+            // "installed" is also the answer for an app that is there but frozen (hidden) in the
+            // profile, which the shell cannot undo: look at each one before anything goes off
+            for (String p : google) {
+                if (!usableInProfile(context, p, work)) {
+                    log.append(p).append(" is frozen or off in the profile");
+                    return context.getString(R.string.appcare_google_frozen_in_work, Plus.label(context, p));
+                }
             }
             // 2. Off on this side (the Store first, Play services last)
             StringBuilder failed = new StringBuilder();
@@ -348,20 +378,16 @@ public final class AppCareShell {
 
     // ---- background limits of work apps ----
 
+    // Android's own default for both background app-ops is "allow" (what Settings writes for
+    // "Optimized"). The app-op mode "default" would be stored as it is and count as restricted,
+    // so it is never written.
     private static String opMode(String mode) {
-        switch (mode) {
-            case "restricted":
-                return "ignore";
-            case "allowed":
-                return "allow";
-            default:
-                return "default";
-        }
+        return "restricted".equals(mode) ? "ignore" : "allow";
     }
 
     public static void setBackground(Context context, List<String> packages, String mode, Done done) {
         if (!Arrays.asList(MODES).contains(mode)) {
-            done.done(false, "mode must be default, restricted or allowed");
+            done.done(false, "mode must be default or restricted");
             return;
         }
         int work = workUser(context);
@@ -407,7 +433,8 @@ public final class AppCareShell {
             return;
         }
         runSteps(context, "wake locks " + pkg, (shell, log) -> {
-            String r = shell.setAppOp(pkg, work, "WAKE_LOCK", allowed ? "default" : "ignore");
+            // "allow" is Android's own default for wake locks (the mode "default" would be stored)
+            String r = shell.setAppOp(pkg, work, "WAKE_LOCK", allowed ? "allow" : "ignore");
             log.append(r);
             return worked(r) ? null : outputOf(r);
         }, (ok, message) -> {
