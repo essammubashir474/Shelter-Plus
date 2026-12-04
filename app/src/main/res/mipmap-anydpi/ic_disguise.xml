@@ -1,23 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The icon Shelter can hide behind: a plain calculator -->
+<!-- The disguise icon for Android 7 (scripts/import_art.py) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#37474F"
-        android:pathData="M0,0h108v108h-108z" />
+        android:pathData="M0,0L108,0L108,108L0,108Z"
+        android:fillColor="#E0F2F1" />
     <path
-        android:fillColor="#ECEFF1"
-        android:pathData="M36,30h36a4,4 0,0 1,4 4v40a4,4 0,0 1,-4 4h-36a4,4 0,0 1,-4 -4v-40a4,4 0,0 1,4 -4z" />
+        android:pathData="M40,22L68,22Q77,22 77,31L77,77Q77,86 68,86L40,86Q31,86 31,77L31,31Q31,22 40,22Z"
+        android:fillColor="#1B2B2E" />
     <path
-        android:fillColor="#80CBC4"
-        android:pathData="M38,35h32v10h-32z" />
+        android:pathData="M41,25L67,25C70.866,25 74,28.134 74,32L74,75C74,78.866 70.866,82 67,82L41,82C37.134,82 34,78.866 34,75L34,32C34,28.134 37.134,25 41,25Z"
+        android:fillColor="#004D40" />
     <path
-        android:fillColor="#546E7A"
-        android:pathData="M38,50h8v6h-8zM50,50h8v6h-8zM62,50h8v6h-8zM38,59h8v6h-8zM50,59h8v6h-8zM38,68h8v6h-8zM50,68h8v6h-8z" />
+        android:pathData="M40,29L68,29C69.657,29 71,30.343 71,32L71,38C71,39.657 69.657,41 68,41L40,41C38.343,41 37,39.657 37,38L37,32C37,30.343 38.343,29 40,29Z"
+        android:fillColor="#E0F2F1" />
     <path
-        android:fillColor="#FF8A65"
-        android:pathData="M62,59h8v15h-8z" />
+        android:pathData="M42,32L59,32C59.552,32 60,32.448 60,33L60,33C60,33.552 59.552,34 59,34L42,34C41.448,34 41,33.552 41,33L41,33C41,32.448 41.448,32 42,32Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M39.5,47L42.5,47C43.881,47 45,48.119 45,49.5L45,52.5C45,53.881 43.881,55 42.5,55L39.5,55C38.119,55 37,53.881 37,52.5L37,49.5C37,48.119 38.119,47 39.5,47Z"
+        android:fillColor="#F7FBFA" />
+    <path
+        android:pathData="M52.5,47L55.5,47C56.881,47 58,48.119 58,49.5L58,52.5C58,53.881 56.881,55 55.5,55L52.5,55C51.119,55 50,53.881 50,52.5L50,49.5C50,48.119 51.119,47 52.5,47Z"
+        android:fillColor="#F7FBFA" />
+    <path
+        android:pathData="M65.5,47L68.5,47C69.881,47 71,48.119 71,49.5L71,52.5C71,53.881 69.881,55 68.5,55L65.5,55C64.119,55 63,53.881 63,52.5L63,49.5C63,48.119 64.119,47 65.5,47Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M39.5,59L42.5,59C43.881,59 45,60.119 45,61.5L45,64.5C45,65.881 43.881,67 42.5,67L39.5,67C38.119,67 37,65.881 37,64.5L37,61.5C37,60.119 38.119,59 39.5,59Z"
+        android:fillColor="#F7FBFA" />
+    <path
+        android:pathData="M52.5,59L55.5,59C56.881,59 58,60.119 58,61.5L58,64.5C58,65.881 56.881,67 55.5,67L52.5,67C51.119,67 50,65.881 50,64.5L50,61.5C50,60.119 51.119,59 52.5,59Z"
+        android:fillColor="#F7FBFA" />
+    <path
+        android:pathData="M65.5,59L68.5,59C69.881,59 71,60.119 71,61.5L71,76.5C71,77.881 69.881,79 68.5,79L65.5,79C64.119,79 63,77.881 63,76.5L63,61.5C63,60.119 64.119,59 65.5,59Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M39.5,71L55.5,71C56.881,71 58,72.119 58,73.5L58,76.5C58,77.881 56.881,79 55.5,79L39.5,79C38.119,79 37,77.881 37,76.5L37,73.5C37,72.119 38.119,71 39.5,71Z"
+        android:fillColor="#F7FBFA" />
 </vector>

@@ -26,6 +26,14 @@
             android:importantForAccessibility="no" />
     </FrameLayout>
 
+    <!-- The card's own illustration (design/assets/04-hub-cards), shown instead of the circle -->
+    <ImageView
+        android:id="@+id/hub_card_art"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/hub_card_title"
         android:layout_width="match_parent"

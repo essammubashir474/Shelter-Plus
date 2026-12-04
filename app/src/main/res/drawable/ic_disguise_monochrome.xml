@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/02-disguise-icon/ic_disguise_monochrome.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M40,22L68,22Q77,22 77,31L77,77Q77,86 68,86L40,86Q31,86 31,77L31,31Q31,22 40,22ZM40,29Q37,29 37,32L37,38Q37,41 40,41L68,41Q71,41 71,38L71,32Q71,29 68,29ZM39.5,47Q37,47 37,49.5L37,52.5Q37,55 39.5,55L42.5,55Q45,55 45,52.5L45,49.5Q45,47 42.5,47ZM52.5,47Q50,47 50,49.5L50,52.5Q50,55 52.5,55L55.5,55Q58,55 58,52.5L58,49.5Q58,47 55.5,47ZM65.5,47Q63,47 63,49.5L63,52.5Q63,55 65.5,55L68.5,55Q71,55 71,52.5L71,49.5Q71,47 68.5,47ZM39.5,59Q37,59 37,61.5L37,64.5Q37,67 39.5,67L42.5,67Q45,67 45,64.5L45,61.5Q45,59 42.5,59ZM52.5,59Q50,59 50,61.5L50,64.5Q50,67 52.5,67L55.5,67Q58,67 58,64.5L58,61.5Q58,59 55.5,59ZM65.5,59Q63,59 63,61.5L63,76.5Q63,79 65.5,79L68.5,79Q71,79 71,76.5L71,61.5Q71,59 68.5,59ZM39.5,71Q37,71 37,73.5L37,76.5Q37,79 39.5,79L55.5,79Q58,79 58,76.5L58,73.5Q58,71 55.5,71Z"
+        android:fillColor="#000000" />
+</vector>

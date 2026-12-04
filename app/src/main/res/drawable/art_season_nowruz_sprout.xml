@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/06-mascot/season_nowruz_sprout.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M190,209C190,210.657 179.255,212 166,212C152.745,212 142,210.657 142,209C142,207.343 152.745,206 166,206C179.255,206 190,207.343 190,209Z"
+        android:fillColor="#004D40"
+        android:fillAlpha="0.14" />
+    <path
+        android:pathData="M165,191Q165,177 160,164M164,183Q171,178 174,167M166,184Q159,178 153,174"
+        android:strokeColor="#00796B"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M161,172Q147,171 148,159Q160,157 161,172Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M169,176Q166,161 180,157Q183,170 169,176Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M160,181Q145,182 143,172Q153,169 160,181Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M141,187Q166,181 190,186Q188,205 171,208L158,208Q144,203 141,187Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M142,190Q170,195 187,188Q184,200 172,204Q157,207 148,198Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M190,187C190,189.596 178.807,191.7 165,191.7C151.193,191.7 140,189.596 140,187C140,184.404 151.193,182.3 165,182.3C178.807,182.3 190,184.404 190,187Z"
+        android:fillColor="#E0F2F1" />
+    <path
+        android:pathData="M183,186C183,187.27 174.941,188.3 165,188.3C155.059,188.3 147,187.27 147,186C147,184.73 155.059,183.7 165,183.7C174.941,183.7 183,184.73 183,186Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M165,188L165,179"
+        android:strokeColor="#00796B"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

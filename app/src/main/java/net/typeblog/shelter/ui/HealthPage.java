@@ -108,6 +108,9 @@ public class HealthPage extends PlusPage {
                 errors == 0 ? getString(R.string.health_errors_none) : getResources().getQuantityString(R.plurals.health_errors_some, errors, errors),
                 () -> ((SettingsActivity) requireActivity()).openPage(new ToolsFragment()));
 
+        // A picture of the result: all good, something to fix, or no line to the work profile
+        summary.addPreference(new ArtPreference(requireContext(), !reachable ? R.drawable.art_no_connection
+                : mProblems == 0 ? R.drawable.art_health_all_good : R.drawable.art_health_problems, 128));
         if (mProblems == 0) {
             item(summary, getString(R.string.health_all_good), getString(R.string.health_all_good_desc), R.drawable.ic_p_health, null);
         } else {

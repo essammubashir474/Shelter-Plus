@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/04-hub-cards/card_network.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:pathData="M49,7.6C64,7.6 79,15.6 86,29.6C93,43.6 91,61.6 83,74.6C75,86.6 64,91.6 48,91.6C34,91.6 20,86.6 12,74.6C4,62.6 4,44.6 10,31.6C17,16.6 31,7.6 49,7.6Z"
+        android:fillColor="#0D534F" />
+    <path
+        android:pathData="M49,6C64,6 79,14 86,28C93,42 91,60 83,73C75,85 64,90 48,90C34,90 20,85 12,73C4,61 4,43 10,30C17,15 31,6 49,6Z"
+        android:fillColor="#00897B" />
+    <path
+        android:pathData="M15,31C19,22 27,15 36,12"
+        android:strokeColor="#A8D7D2"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M42.4,10.8C42.4,11.573 41.773,12.2 41,12.2C40.227,12.2 39.6,11.573 39.6,10.8C39.6,10.027 40.227,9.4 41,9.4C41.773,9.4 42.4,10.027 42.4,10.8Z"
+        android:fillColor="#A8D7D2" />
+    <path
+        android:pathData="M65.8,46C65.8,58.15 55.95,68 43.8,68C31.65,68 21.8,58.15 21.8,46C21.8,33.85 31.65,24 43.8,24C55.95,24 65.8,33.85 65.8,46Z"
+        android:fillColor="#0D534F" />
+    <path
+        android:pathData="M65.8,43.5C65.8,55.65 55.95,65.5 43.8,65.5C31.65,65.5 21.8,55.65 21.8,43.5C21.8,31.35 31.65,21.5 43.8,21.5C55.95,21.5 65.8,31.35 65.8,43.5Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M61.6,43.5C61.6,53.331 53.631,61.3 43.8,61.3C33.969,61.3 26,53.331 26,43.5C26,33.669 33.969,25.7 43.8,25.7C53.631,25.7 61.6,33.669 61.6,43.5Z"
+        android:fillColor="#A8D7D2" />
+    <path
+        android:pathData="M43,26Q25.7,43.2 43,61M45,26Q62.2,43.2 45,61M26.3,43.5L61,43.5M29.6,34.7Q43.8,39.8 58,34.7M29.3,52.7Q43.8,47.6 58,52.7"
+        android:strokeColor="#00897B"
+        android:strokeWidth="2.35"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M62,45Q67,48.6 75,49.7L74.5,57C74,65.3 68.8,70.2 62,73.5Q50,67.8 49.8,57L49,49.8Q57,48.6 62,45Z"
+        android:fillColor="#0D534F" />
+    <path
+        android:pathData="M55.9,58.8L60.4,63.3L68.1,55.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

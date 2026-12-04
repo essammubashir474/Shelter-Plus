@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/06-mascot/season_new_year_confetti.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M188.003,40.583L188.003,40.583C189.539,39.962 191.288,40.704 191.909,42.24L194.905,49.658C195.526,51.194 194.784,52.942 193.248,53.563L193.248,53.563C191.711,54.184 189.963,53.442 189.342,51.905L186.345,44.488C185.725,42.952 186.467,41.203 188.003,40.583Z"
+        android:fillColor="#FF7A59" />
+    <path
+        android:pathData="M55.163,84.343L55.163,84.343C56.739,84.855 57.601,86.547 57.089,88.123L54.617,95.731C54.105,97.307 52.413,98.169 50.837,97.657L50.837,97.657C49.261,97.145 48.399,95.453 48.911,93.877L51.383,86.269C51.895,84.693 53.587,83.831 55.163,84.343Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M210.605,110.2L210.769,110.315C211.764,111.011 212.006,112.383 211.309,113.379L207.524,118.785C206.827,119.78 205.455,120.022 204.46,119.325L204.296,119.21C203.301,118.514 203.059,117.142 203.756,116.146L207.541,110.74C208.238,109.745 209.61,109.503 210.605,110.2Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M145.091,22.752L145.091,22.752C146.057,22.217 147.274,22.566 147.81,23.532L151.204,29.654C151.739,30.62 151.39,31.838 150.424,32.373L150.424,32.373C149.458,32.909 148.241,32.56 147.705,31.593L144.312,25.471C143.776,24.505 144.125,23.288 145.091,22.752Z"
+        android:fillColor="#F5A623" />
+    <path
+        android:pathData="M45,128C45,129.657 43.657,131 42,131C40.343,131 39,129.657 39,128C39,126.343 40.343,125 42,125C43.657,125 45,126.343 45,128Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M215.5,69C215.5,70.933 213.933,72.5 212,72.5C210.067,72.5 208.5,70.933 208.5,69C208.5,67.067 210.067,65.5 212,65.5C213.933,65.5 215.5,67.067 215.5,69Z"
+        android:fillColor="#4DB6AC" />
+    <path
+        android:pathData="M173,66Q175,57 185,61Q192,65 196,59Q199,54 196,49Q202,50 203,56Q205,63 197,69Q190,73 183,68Q178,66 177,71Z"
+        android:fillColor="#FF7A59" />
+    <path
+        android:pathData="M49,55Q57,55 57,62Q56,68 61,69"
+        android:strokeColor="#FFC94D"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

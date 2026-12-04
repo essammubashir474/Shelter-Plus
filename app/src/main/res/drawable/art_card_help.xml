@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus artwork: design/assets/04-hub-cards/card_help.svg (scripts/import_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:pathData="M49,7.6C64,7.6 79,15.6 86,29.6C93,43.6 91,61.6 83,74.6C75,86.6 64,91.6 48,91.6C34,91.6 20,86.6 12,74.6C4,62.6 4,44.6 10,31.6C17,16.6 31,7.6 49,7.6Z"
+        android:fillColor="#32474F" />
+    <path
+        android:pathData="M49,6C64,6 79,14 86,28C93,42 91,60 83,73C75,85 64,90 48,90C34,90 20,85 12,73C4,61 4,43 10,30C17,15 31,6 49,6Z"
+        android:fillColor="#546E7A" />
+    <path
+        android:pathData="M15,31C19,22 27,15 36,12"
+        android:strokeColor="#C5CED2"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M42.4,10.8C42.4,11.573 41.773,12.2 41,12.2C40.227,12.2 39.6,11.573 39.6,10.8C39.6,10.027 40.227,9.4 41,9.4C41.773,9.4 42.4,10.027 42.4,10.8Z"
+        android:fillColor="#C5CED2" />
+    <path
+        android:pathData="M73,50.5C73,64.307 61.807,75.5 48,75.5C34.193,75.5 23,64.307 23,50.5C23,36.693 34.193,25.5 48,25.5C61.807,25.5 73,36.693 73,50.5Z"
+        android:fillColor="#32474F" />
+    <path
+        android:pathData="M73,48C73,61.807 61.807,73 48,73C34.193,73 23,61.807 23,48C23,34.193 34.193,23 48,23C61.807,23 73,34.193 73,48Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M27.1,34.6Q30,29.6 35.8,26.3L41.2,36.6Q37.7,38.3 36.1,41Z"
+        android:fillColor="#C5CED2" />
+    <path
+        android:pathData="M59.7,25.9Q66,29.2 69,34.7L59.8,41Q57.5,37.7 54.5,36Z"
+        android:fillColor="#546E7A" />
+    <path
+        android:pathData="M69.5,60.7Q65.6,66.9 60.5,69.5L55,59.3Q58,57.5 59.9,54.5Z"
+        android:fillColor="#C5CED2" />
+    <path
+        android:pathData="M35,69.4Q29.3,66 26.4,60.6L36.4,54.5Q38.1,57.6 41.2,59.1Z"
+        android:fillColor="#546E7A" />
+    <path
+        android:pathData="M61,49.2C61,56.38 55.18,62.2 48,62.2C40.82,62.2 35,56.38 35,49.2C35,42.02 40.82,36.2 48,36.2C55.18,36.2 61,42.02 61,49.2Z"
+        android:fillColor="#32474F" />
+    <path
+        android:pathData="M59.8,47.7C59.8,54.217 54.517,59.5 48,59.5C41.483,59.5 36.2,54.217 36.2,47.7C36.2,41.183 41.483,35.9 48,35.9C54.517,35.9 59.8,41.183 59.8,47.7Z"
+        android:fillColor="#546E7A" />
+    <path
+        android:pathData="M25.2,43.5Q25.7,38.8 28,35.1"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
