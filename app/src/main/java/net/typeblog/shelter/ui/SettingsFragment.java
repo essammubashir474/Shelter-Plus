@@ -202,6 +202,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     @Override
     public void onResume() {
         super.onResume();
+        // Also when the settings search opened this page on top of itself
+        requireActivity().setTitle(R.string.settings);
 
         // Update all preferences that may change when returning
         // i.e. preferences that open another dialog for picking
