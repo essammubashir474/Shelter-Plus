@@ -48,12 +48,38 @@ public final class Updater {
         public long apkSize;
     }
 
-    // "1.9.1-honor7" -> 7, "1.9.1-honor7-3-gabc" -> 7 (+ a fraction for dev builds)
-    static double rank(String version) {
-        if (version == null) return -1;
-        Matcher m = Pattern.compile("honor(\\d+)").matcher(version);
-        if (!m.find()) return -1;
-        return Integer.parseInt(m.group(1)) + (version.matches(".*honor\\d+-\\d+-g.*") ? 0.5 : 0);
+    // Compares release names by their numbers, in order: "1.9.1-honor7" is 1, 9, 1, 7 and
+    // "2.0.0-plus1" is 2, 0, 0, 1, so any naming that keeps counting up works. A build made after
+    // a release ("1.9.1-honor7-3-gabc123", from git describe) ranks just above that release.
+    // Returns < 0, 0 or > 0 like compareTo.
+    static int compareVersions(String a, String b) {
+        java.util.List<Long> x = numbers(a), y = numbers(b);
+        for (int i = 0; i < Math.max(x.size(), y.size()); i++) {
+            long p = i < x.size() ? x.get(i) : 0, q = i < y.size() ? y.get(i) : 0;
+            if (p != q) return p < q ? -1 : 1;
+        }
+        return Boolean.compare(isDevBuild(a), isDevBuild(b));
+    }
+
+    private static final Pattern DEV_SUFFIX = Pattern.compile("-\\d+-g[0-9a-f]+(-dirty)?$");
+
+    private static boolean isDevBuild(String version) {
+        return version != null && (DEV_SUFFIX.matcher(version).find() || version.endsWith("-dirty"));
+    }
+
+    private static java.util.List<Long> numbers(String version) {
+        java.util.List<Long> out = new java.util.ArrayList<>();
+        if (version == null) return out;
+        String main = DEV_SUFFIX.matcher(version).replaceFirst("").replaceFirst("-dirty$", "");
+        Matcher m = Pattern.compile("\\d+").matcher(main);
+        while (m.find() && out.size() < 8) {
+            try {
+                out.add(Long.parseLong(m.group()));
+            } catch (NumberFormatException e) {
+                out.add(Long.MAX_VALUE);
+            }
+        }
+        return out;
     }
 
     public static String currentVersion(Context context) {
@@ -65,7 +91,8 @@ public final class Updater {
     }
 
     public static boolean isNewer(Context context, Release r) {
-        return r != null && rank(r.tag) > rank(currentVersion(context));
+        return r != null && r.tag != null && !r.tag.isEmpty()
+                && compareVersions(r.tag, currentVersion(context)) > 0;
     }
 
     // Network: call from a background thread
