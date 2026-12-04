@@ -1,0 +1,897 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Shelter Plus, round 2. Kept apart from strings.xml so translators can find them. ===== -->
+
+    <!-- Plus tab -->
+    <string name="fragment_plus">Plus</string>
+    <string name="hub_title">Shelter Plus</string>
+    <string name="hub_status_unknown">Відкрийте вкладку Shelter один раз, щоб під\'єднатися до робочого профілю.</string>
+    <string name="hub_status_apps">Робочих програм: %1$d, заморожено: %2$d</string>
+    <string name="hub_status_paused">Призупинено: %1$d</string>
+    <string name="hub_status_mode">Режим: %1$s</string>
+    <string name="hub_status_focus">Сеанс фокусування до %1$s</string>
+    <string name="hub_status_quarantine">Програм у карантині: %1$d</string>
+    <string name="hub_action_freeze_all">Заморозити все</string>
+    <string name="hub_action_unfreeze_all">Розморозити все</string>
+    <string name="hub_action_focus">Фокус</string>
+    <string name="hub_action_mode">Змінити режим</string>
+    <string name="hub_section_everyday">Щодня</string>
+    <string name="hub_section_protect">Захист</string>
+    <string name="hub_section_apps_files">Програми і файли</string>
+    <string name="hub_section_you">Ви</string>
+    <string name="hub_section_help">Довідка і налаштування</string>
+    <string name="hub_modes">Режими</string>
+    <string name="hub_modes_desc">Робота, вихідні, діти: набори програм, що вмикаються разом</string>
+    <string name="hub_focus">Фокус і екранний час</string>
+    <string name="hub_focus_desc">Ліміти, сеанси фокусування, час сну, звіт за тиждень</string>
+    <string name="hub_dual">Два акаунти</string>
+    <string name="hub_dual_desc">Другий акаунт WhatsApp, Telegram чи в грі</string>
+    <string name="hub_notifications">Сповіщення</string>
+    <string name="hub_notifications_desc">На годиннику, приглушені програми, історія</string>
+    <string name="hub_quarantine">Карантин і приватність</string>
+    <string name="hub_quarantine_desc">Відгородіть програми, яким не довіряєте</string>
+    <string name="hub_work_settings">Налаштування робочого профілю</string>
+    <string name="hub_work_settings_desc">Обмін, приватність, блокування, інструменти</string>
+    <string name="hub_network">Мережа</string>
+    <string name="hub_network_desc">VPN, блокування, фільтр реклами, трафік</string>
+    <string name="hub_apps">Програми і встановлення</string>
+    <string name="hub_apps_desc">Відновлення, магазини програм, програми за замовчуванням</string>
+    <string name="hub_files">Файли</string>
+    <string name="hub_files_desc">Синхронізація, надсилання, переміщення, порятунок</string>
+    <string name="hub_automation">Автоматизація</string>
+    <string name="hub_automation_desc">Правила, розклади, MacroDroid і Tasker</string>
+    <string name="hub_stats">Статистика і досягнення</string>
+    <string name="hub_stats_desc">Що Shelter зробив для вас</string>
+    <string name="hub_look">Вигляд і стиль</string>
+    <string name="hub_look_desc">Тема, вигляд списків, розваги</string>
+    <string name="hub_health">Перевірка стану</string>
+    <string name="hub_health_desc">Перевірте все й виправте одним дотиком</string>
+    <string name="hub_help">Довідка і поради</string>
+    <string name="hub_help_desc">Посібники, рецепти, що взагалі можливо</string>
+    <string name="hub_update">Оновлення</string>
+    <string name="hub_update_desc">Перевірити, чи є нова версія</string>
+    <string name="hub_settings">Усі налаштування</string>
+    <string name="hub_settings_desc">Кожен перемикач Shelter</string>
+
+    <!-- Shared -->
+    <string name="plus_none_chosen">Поки нічого</string>
+    <string name="plus_and_more">і ще %1$d</string>
+    <string name="plus_no_work_apps">У робочому профілі ще немає програм. Спершу клонуйте кілька з вкладки «Основний».</string>
+    <string name="plus_work_unreachable">Shelter зараз не може зв\'язатися з робочим профілем. Поверніться назад і відкрийте цю сторінку знову.</string>
+    <string name="plus_minutes_short">%1$d хв</string>
+    <string name="plus_hours_short">%1$d год</string>
+    <string name="plus_hours_minutes_short">%1$d год %2$d хв</string>
+    <string name="plus_channel">Shelter Plus</string>
+    <string name="plus_notifications_needed">Сповіщення вимкнено</string>
+    <string name="plus_notifications_needed_desc">Ця функція працює через сповіщення, а Shelter заборонено їх показувати. Дозвольте сповіщення для Shelter Plus у системних налаштуваннях (Інформація про програму, Сповіщення).</string>
+    <plurals name="plus_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дні</item>
+        <item quantity="many">%1$d днів</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string-array name="weekdays">
+        <item>Понеділок</item>
+        <item>Вівторок</item>
+        <item>Середа</item>
+        <item>Четвер</item>
+        <item>П\'ятниця</item>
+        <item>Субота</item>
+        <item>Неділя</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+        <item>Нд</item>
+    </string-array>
+
+    <!-- Undo -->
+    <string name="undo_title">Shelter змінив ваші програми</string>
+    <string name="undo_frozen">Заморожено програм: %1$d.</string>
+    <string name="undo_unfrozen">Розморожено програм: %1$d.</string>
+    <string name="undo_both">Заморожено програм: %1$d, розморожено: %2$d.</string>
+    <string name="undo_action">Скасувати</string>
+
+    <!-- Modes -->
+    <string name="modes_title">Режими</string>
+    <string name="modes_intro">Режим — це набір робочих програм, які пов\'язані між собою. Перемикання на режим розморожує його програми й заморожує програми інших ваших режимів. Програм, що не входять у жоден режим, це ніколи не стосується. Android дозволяє лише один робочий профіль, і режими — найближча заміна кільком.</string>
+    <string name="modes_now">Зараз</string>
+    <string name="modes_current">Поточний режим: %1$s</string>
+    <string name="modes_current_desc">Торкніться, щоб змінити</string>
+    <string name="modes_none">Без режиму (усі програми всіх режимів відкриті)</string>
+    <string name="modes_yours">Ваші режими</string>
+    <string name="modes_none_yet">У вас ще немає режимів. Створіть перший через «Новий режим».</string>
+    <string name="modes_create">Створити режим</string>
+    <string name="modes_new">Новий режим</string>
+    <string name="modes_new_desc">Почніть із пропозиції або дайте власну назву</string>
+    <string-array name="modes_presets">
+        <item>Робота</item>
+        <item>Вихідні</item>
+        <item>Подорож</item>
+        <item>Діти</item>
+        <item>Щось інше…</item>
+    </string-array>
+    <string name="modes_name">Назва режиму</string>
+    <string name="modes_name_hint">Наприклад: Спортзал</string>
+    <string name="modes_apps_title">Робочі програми режиму «%1$s»</string>
+    <string name="modes_personal_title">Особисті програми режиму «%1$s»</string>
+    <string name="modes_personal_count">Також особистих програм: %1$d</string>
+    <string name="modes_personal_needs_shizuku">Особисті програми можна вимикати й вмикати, лише коли запущено Shizuku. Робочі програми працюють і без нього.</string>
+    <string name="modes_scheduled_at">Вмикається о %1$s, %2$s</string>
+    <string name="modes_kids_on">Дитячий режим: Shelter блокується, а щоб вийти з режиму, потрібен ваш відбиток пальця або блокування екрана</string>
+    <string name="modes_switch_now">Увімкнути цей режим зараз</string>
+    <string name="modes_edit_apps">Вибрати його робочі програми</string>
+    <string name="modes_edit_personal">Вибрати його особисті програми (із Shizuku)</string>
+    <string name="modes_edit_schedule">Вмикати самостійно в певний час</string>
+    <string name="modes_kids_turn_on">Зробити дитячим режимом</string>
+    <string name="modes_kids_turn_off">Більше не дитячий режим</string>
+    <string name="modes_rename">Перейменувати</string>
+    <string name="modes_delete">Видалити</string>
+    <string name="modes_delete_desc">Видалити режим «%1$s»? Його програми залишаться такими, як зараз.</string>
+    <string name="modes_schedule_set">Вибрати час і дні</string>
+    <string name="modes_schedule_off">Не вмикати самостійно</string>
+    <string name="modes_schedule_days">У які дні?</string>
+    <string name="modes_every_day">щодня</string>
+    <string name="modes_weekdays">з понеділка по п\'ятницю</string>
+    <string name="modes_weekends">у суботу й неділю</string>
+    <string name="modes_switch_title">Увімкнути режим</string>
+    <string name="modes_switched">Режим: %1$s</string>
+    <string name="modes_switched_none">Без режиму: усі програми режимів відкриті</string>
+    <string name="modes_kids_leave">Вийти з дитячого режиму</string>
+    <string name="modes_more">Інші способи перемикання</string>
+    <string name="modes_more_desc">Режими також можна перемикати з вкладки Plus, плиткою швидких налаштувань «Режим Shelter», правилами (Автоматизація), календарним правилом (Фокус), а також через MacroDroid або Tasker.</string>
+    <string name="modes_private_space">Режими, робочий профіль і Приватний простір</string>
+    <string name="modes_private_space_desc">Коли Приватний простір Android — кращий вибір</string>
+    <string name="modes_private_space_text">В Android 15 і новіших є Приватний простір: другий прихований простір, який має власне блокування і зникає зі списку програм. Ним можна користуватися поряд із робочим профілем.\n\n• Робочий профіль (Shelter) — для програм, якими ви користуєтеся часто: вони працюють далі, показують сповіщення, їх можна заморожувати за розкладом, і вони можуть обмінюватися файлами з особистими програмами.\n• Приватний простір — для програм, про які ніхто не має знати: поки він заблокований, вони повністю приховані, але водночас зупинені й мовчать.\n• Режими дають кілька наборів усередині того одного робочого профілю, який дозволяє Android.\n\nПриватний простір є в Налаштуваннях, «Безпека й конфіденційність», «Приватний простір» (назва трохи відрізняється в різних виробників). Він є не на кожному телефоні.</string>
+
+    <!-- Quarantine -->
+    <string name="quarantine_intro">Деякі програми доводиться встановлювати, хоч ви їм і не довіряєте: державний месенджер, суперзастосунок, програму для знайомств чи ставок. Робочий профіль уже тримає їх подалі від ваших особистих програм. Ці перемикачі роблять стіну ще товщою.</string>
+    <string name="quarantine_apps">Програми в карантині</string>
+    <string name="quarantine_app_desc">Без камери, мікрофона, геолокації, контактів, телефону, SMS, пристроїв поблизу й датчиків. Без інтернету у фоні. Заморожується одразу після виходу. Торкніться, щоб звільнити.</string>
+    <string name="quarantine_add">Помістити програму в карантин</string>
+    <string name="quarantine_add_desc">Забирає її дозволи, вимикає їй інтернет у фоні й заморожує її, коли ви з неї виходите</string>
+    <string name="quarantine_added">Програма в карантині. Її все ще можна відкрити з вкладки Shelter або значком; поки вона на екрані, у неї є інтернет.\n\nЗаморожування після виходу й правило для інтернету потребують «доступу до даних про використання» в робочому профілі; якщо його немає, Shelter попросить про нього на сторінці «Фокус».</string>
+    <string name="quarantine_release">Звільнити</string>
+    <string name="quarantine_release_desc">Вивести програму з карантину? Вона знову запитуватиме дозволи, інтернет їй більше не вимикатиметься, і вона не заморожуватиметься після виходу.</string>
+    <string name="quarantine_access_desc">Без нього Shelter не знає, коли програма на екрані: програми з обмеженням «інтернет лише коли програма відкрита» лишаються без мережі навіть під час використання, а дані програм в режимі інкогніто не стираються.</string>
+    <string name="quarantine_walls">Стіни для окремих програм</string>
+    <string name="quarantine_fg_net">Інтернет лише коли програма відкрита</string>
+    <string name="quarantine_incognito">Інкогніто: стирати її дані після виходу</string>
+    <string name="quarantine_disposable">Одноразова: видалити в певну дату</string>
+    <string name="quarantine_disposable_until">%1$s: до %2$s</string>
+    <string name="quarantine_disposable_when">Видалити %1$s через</string>
+    <string name="quarantine_disposable_keep">Залишити (без дати)</string>
+    <string name="quarantine_walls_note">Їм потрібен «доступ до даних про використання» в робочому профілі, щоб знати, яка програма на екрані. Поки Shelter стежить, він показує невелике сповіщення.</string>
+    <string name="quarantine_switches">Перемикачі для всіх робочих програм</string>
+    <string name="quarantine_mic">Без мікрофона</string>
+    <string name="quarantine_nearby">Без пристроїв поблизу (пошук Bluetooth і Wi-Fi)</string>
+    <string name="quarantine_sensors">Без датчиків тіла</string>
+    <string name="quarantine_activity">Без фізичної активності</string>
+    <string name="quarantine_contacts">Без контактів</string>
+    <string name="quarantine_calendar">Без календаря</string>
+    <string name="quarantine_notifications">Без сповіщень</string>
+    <string name="quarantine_switches_note">Для камери й геолокації є окремі перемикачі: Налаштування робочого профілю, «Конфіденційність і обмеження».</string>
+    <string name="quarantine_strict">Суворий старт для нових програм</string>
+    <string name="quarantine_strict_desc">Програми, які відтепер встановлюються чи клонуються в робочий профіль, починають без доступу до камери, мікрофона, геолокації й контактів. Пізніше їх можна дозволити по одному.</string>
+    <string name="quarantine_lockdown">Дзвінки, SMS і USB</string>
+    <string name="policy_block_outgoing_calls">Блокувати вихідні дзвінки з робочих програм</string>
+    <string name="policy_block_outgoing_calls_desc">Робочі програми не можуть здійснювати телефонні дзвінки.</string>
+    <string name="quarantine_lockdown_note">Блокування SMS і передавання файлів через USB теж пробували: Android дозволяє це лише на телефонах, які належать компанії. Ваші SMS робочі програми й так прочитати не можуть.</string>
+    <string name="quarantine_inspect">Придивитися ближче</string>
+    <string name="quarantine_overview">Що можуть використовувати робочі програми</string>
+    <string name="quarantine_overview_desc">Кожна робоча програма та її дозволи, заборона одним дотиком</string>
+    <string name="quarantine_trackers">Трекери в робочих програмах</string>
+    <string name="quarantine_trackers_desc">Рекламні й аналітичні бібліотеки, вбудовані в кожну програму</string>
+    <string name="quarantine_online">Хто сьогодні користувався інтернетом</string>
+    <string name="quarantine_online_desc">Робочі програми, які сьогодні надсилали чи отримували дані</string>
+    <string name="quarantine_online_explain">Android рахує дані блоками приблизно по дві години, тож тут показано сьогоднішній день, а не цю секунду.</string>
+    <string name="quarantine_online_none">Сьогодні жодна робоча програма не користувалася інтернетом.</string>
+    <string name="quarantine_check_apk">Перевірити файл APK</string>
+    <string name="quarantine_check_apk_desc">Хто його підписав і чи збігається він із вашою програмою</string>
+    <string name="quarantine_sending">Надсилання між профілями</string>
+    <string name="quarantine_strip_location">Видаляти геолокацію з фото</string>
+    <string name="quarantine_strip_location_desc">«Надіслати в робочий / особистий профіль» дорогою видаляє з фото GPS-координати й дані камери</string>
+
+    <string name="group_camera">камера</string>
+    <string name="group_microphone">мікрофон</string>
+    <string name="group_location">геолокація</string>
+    <string name="group_contacts">контакти</string>
+    <string name="group_phone">телефон</string>
+    <string name="group_sms">SMS</string>
+    <string name="group_nearby">пристрої поблизу</string>
+    <string name="group_sensors">датчики тіла</string>
+    <string name="group_activity">фізична активність</string>
+    <string name="group_calendar">календар</string>
+    <string name="group_media">фото й файли</string>
+    <string name="group_notifications">сповіщення</string>
+
+    <string name="permissions_intro">Що просила кожна робоча програма. «Дозволено» — програма може користуватися цим зараз, «запитує» — спершу спитає вас, «заборонено» — Shelter відмовляє від вашого імені. Торкніться програми, щоб змінити, що їй заборонено.</string>
+    <string name="permissions_apps">Робочі програми</string>
+    <string name="permissions_granted">Дозволено: %1$s</string>
+    <string name="permissions_ask">Запитує: %1$s</string>
+    <string name="permissions_refused">Заборонено: %1$s</string>
+    <string name="permissions_nothing">Не просить нічого чутливого</string>
+    <string name="permissions_refuse_title">Заборонити для %1$s</string>
+
+    <string name="trackers_intro">Shelter офлайн шукає всередині кожної робочої програми назви класів відомих бібліотек реклами, аналітики й звітів про збої. Він показує, що вбудовано, а не те, чи програма користується цим прямо зараз. Перша перевірка займає трохи часу.</string>
+    <string name="trackers_scanning">Перевіряємо робочі програми…</string>
+    <string name="trackers_found">Програми з трекерами</string>
+    <string name="trackers_none_found">У ваших робочих програмах немає відомих трекерів.</string>
+    <string name="trackers_clean">Відомих трекерів немає</string>
+    <plurals name="trackers_app_title">
+        <item quantity="one">%1$s: %2$d трекер</item>
+        <item quantity="few">%1$s: %2$d трекери</item>
+        <item quantity="many">%1$s: %2$d трекерів</item>
+        <item quantity="other">%1$s: %2$d трекера</item>
+    </plurals>
+    <string name="trackers_ads">Реклама: %1$s</string>
+    <string name="trackers_stats">Аналітика й профілювання: %1$s</string>
+    <string name="trackers_crash">Звіти про збої: %1$s</string>
+    <string name="trackers_next">Що можна зробити</string>
+    <string name="trackers_next_desc">Помістіть програму з багатьма трекерами в карантин, дайте їй інтернет лише тоді, коли вона відкрита, або ввімкніть фільтр реклами й трекерів на сторінці «Мережа».</string>
+
+    <string name="apk_check_not_apk">Це не файл програми Android (APK).</string>
+    <string name="apk_check_app">%1$s\n%2$s, версія %3$s</string>
+    <string name="apk_check_signer">Підпис (SHA-256):</string>
+    <string name="apk_check_not_installed">Цієї програми ще немає на вашому телефоні, тож нема з чим порівняти. Якщо можете, звірте відбиток вище з сайтом розробника.</string>
+    <string name="apk_check_same_signer">Підписано тим самим розробником, що й вашу копію.</string>
+    <string name="apk_check_older">Це старіша версія, ніж ваша.</string>
+    <string name="apk_check_different_signer">Увага: підписано не тим, хто підписав вашу копію. Цей файл не від того самого розробника, або його змінили. Android не встановить його поверх вашої копії.</string>
+
+    <string name="disposable_removed_title">%1$s видалено</string>
+    <string name="disposable_removed_desc">Настала її дата. Вона була одноразовою.</string>
+    <string name="disposable_frozen_title">%1$s заморожено</string>
+    <string name="disposable_confirm_desc">Настала її дата. Тепер вона заморожена. Торкніться тут, щоб видалити її назавжди (Android попросить підтвердити).</string>
+    <string name="disposable_frozen_desc">Настала її дата, але Android не дозволив Shelter видалити її без запиту. Видаліть її з вкладки Shelter, коли захочете.</string>
+
+    <!-- Focus -->
+    <string name="focus_intro">Заморожування — найсильніше «не відкривай це», яке є в Android. Ці інструменти використовують його, щоб повернути вам ваш час.</string>
+    <string name="focus_access">Потрібен доступ до даних про використання</string>
+    <string name="focus_access_give">Надати Shelter доступ до даних про використання</string>
+    <string name="focus_access_desc">Ліміти, календарне правило, статистика й прибирання потребують «доступу до даних про використання» в робочому профілі. Якщо запущено Shizuku, Shelter надасть його собі сам.</string>
+    <string name="focus_session">Сеанс фокусування</string>
+    <string name="focus_session_start">Почати сеанс фокусування</string>
+    <string name="focus_session_start_desc">На певний час заморожує список «Автозаморожування», а потім повертає програми</string>
+    <string name="focus_session_running">Фокус до %1$s</string>
+    <string name="focus_session_stop_desc">Торкніться, щоб завершити раніше</string>
+    <string name="focus_start_title">Фокус на</string>
+    <string name="focus_for_minutes">%1$d хв</string>
+    <string name="focus_started">Заморожено програм: %1$d, на %2$d хв.</string>
+    <string name="focus_nothing_to_freeze">Нема чого заморожувати: спершу додайте програми до списку «Автозаморожування» (довге натискання на програму на вкладці Shelter).</string>
+    <string name="focus_running_title">Триває сеанс фокусування</string>
+    <string name="focus_running_desc">До %1$s.</string>
+    <string name="focus_stop">Завершити зараз</string>
+    <string name="focus_keep">Продовжити</string>
+    <string name="focus_done_title">Сеанс фокусування завершено</string>
+    <string name="focus_done_desc">Програми повернулися (%1$d). Чудова робота.</string>
+    <string name="focus_limits">Щоденні ліміти</string>
+    <string name="focus_limit_add">Додати щоденний ліміт</string>
+    <string name="focus_limit_add_desc">Коли час вичерпано, програма призупиняється до опівночі</string>
+    <string name="focus_limit_for">Щоденний ліміт для %1$s</string>
+    <string name="focus_limit_remove">Без ліміту</string>
+    <string name="focus_limit_summary">Ліміт %1$s на день, сьогодні використано %2$s</string>
+    <string name="focus_limit_reached_today">Сьогодні вичерпано: призупинено до опівночі</string>
+    <string name="limit_reached_title">Час для %1$s вийшов</string>
+    <string name="limit_reached_desc">Ваш ліміт на сьогодні (%1$d хв) вичерпано. Програму призупинено до опівночі.</string>
+    <string name="focus_friction">Розморожування із затримкою</string>
+    <string name="focus_friction_apps">Програми, що змушують чекати</string>
+    <string name="focus_friction_desc">Коли ви розморожуєте одну з них у Shelter, він просить спершу зачекати десять секунд. Цього досить, щоб передумати.</string>
+    <string name="focus_bedtime">Час сну</string>
+    <string name="focus_bedtime_times">Заморожувати вночі, розморожувати вранці</string>
+    <string name="focus_bedtime_off">Вимкнено</string>
+    <string name="focus_bedtime_on">Заморожує о %1$s, розморожує о %2$s (список «Автозаморожування»)</string>
+    <string name="focus_bedtime_set">Вибрати час</string>
+    <string name="focus_bedtime_clear">Вимкнути</string>
+    <string name="focus_bedtime_freeze_at">Заморожувати о</string>
+    <string name="focus_bedtime_unfreeze_at">Розморожувати о</string>
+    <string name="focus_bedtime_skip">Пропустити сьогодні</string>
+    <string name="focus_bedtime_skip_desc">Сьогодні вночі нічого не заморожується; завтра все як зазвичай</string>
+    <string name="focus_calendar">Під час зустрічей</string>
+    <string name="focus_calendar_mode">Режим під час події робочого календаря</string>
+    <string name="focus_calendar_off">Вимкнено</string>
+    <string name="focus_calendar_desc">Поки триває подія в календарі робочого профілю, Shelter вмикає цей режим, а потім повертає попередній. Події з позначкою «Вільний» і події на весь день не враховуються.</string>
+    <string name="focus_looking_back">Підсумки</string>
+    <string name="focus_weekly">Звіт за тиждень</string>
+    <string name="focus_weekly_desc">У неділю ввечері: ваш час у робочих програмах за тиждень</string>
+    <string name="weekly_title">Ваш тиждень у робочих програмах</string>
+    <string name="weekly_desc">Усього %1$d год %2$d хв. Найбільше: %3$s.</string>
+    <string name="focus_today">Час у робочих програмах сьогодні</string>
+    <string name="focus_today_desc">По програмах, від опівночі</string>
+    <string name="focus_week">Час у робочих програмах за тиждень</string>
+    <string name="focus_week_desc">По програмах, останні 7 днів</string>
+    <string name="focus_usage_total">Усього: %1$s</string>
+    <string name="focus_usage_none">Поки нічого.</string>
+    <string name="focus_cleanup">Що можна прибрати</string>
+    <string name="focus_cleanup_desc">Робочі програми, які ви не відкривали місяць</string>
+    <string name="focus_cleanup_found">Не відкривалися 30 днів</string>
+    <string name="focus_cleanup_freeze">Заморозити їх</string>
+    <string name="focus_cleanup_none">Кожну робочу програму відкривали за останні 30 днів.</string>
+
+    <!-- Statistics -->
+    <string name="stats_intro">Рахується лише на вашому телефоні. Нічого нікуди не надсилається.</string>
+    <string name="stats_numbers">Цифри</string>
+    <string name="stats_since">Підрахунок триває з %1$s</string>
+    <string name="stats_nothing_yet">Поки нічого не пораховано. Заморозьте програму або почніть сеанс фокусування.</string>
+    <string name="stats_freezes">Заморожено програм</string>
+    <string name="stats_unfreezes">Розморожено програм</string>
+    <string name="stats_focus_minutes">Хвилин у сеансах фокусування</string>
+    <string name="stats_focus_sessions">Сеанси фокусування</string>
+    <string name="stats_mode_switches">Перемикання режимів</string>
+    <string name="stats_clones">Клоновано програм</string>
+    <string name="stats_limits">Досягнуто щоденних лімітів</string>
+    <string name="stats_quarantined">Поміщено в карантин</string>
+    <string name="stats_files">Передано файлів</string>
+    <string name="stats_blocked">Заблоковано реклами й трекерів</string>
+    <string name="stats_shakes">Струшування</string>
+    <string name="stats_achievements">Досягнення</string>
+    <string name="stats_achievements_count">Досягнення: %1$d з %2$d</string>
+    <string name="stats_unlocked">Отримано</string>
+    <string name="stats_week">Час у робочих програмах, останні 7 днів</string>
+    <string name="stats_data_week">Трафік робочих програм, останні 7 днів</string>
+    <string name="ach_first_freeze">Перше заморожування</string>
+    <string name="ach_first_freeze_desc">Уперше заморозьте програму</string>
+    <string name="ach_freezer">Морозильник</string>
+    <string name="ach_freezer_desc">Заморозьте програми 100 разів</string>
+    <string name="ach_ice_age">Льодовиковий період</string>
+    <string name="ach_ice_age_desc">Заморозьте програми 1000 разів</string>
+    <string name="ach_first_focus">Глибокий вдих</string>
+    <string name="ach_first_focus_desc">Завершіть свій перший сеанс фокусування</string>
+    <string name="ach_deep_work">Глибока робота</string>
+    <string name="ach_deep_work_desc">Проведіть 10 годин у сеансах фокусування</string>
+    <string name="ach_shapeshifter">Перевертень</string>
+    <string name="ach_shapeshifter_desc">Перемкніть режими 10 разів</string>
+    <string name="ach_collector">Колекціонер</string>
+    <string name="ach_collector_desc">Клонуйте 5 програм</string>
+    <string name="ach_quarantine">Вартовий</string>
+    <string name="ach_quarantine_desc">Помістіть програму в карантин</string>
+    <string name="ach_limit">На сьогодні досить</string>
+    <string name="ach_limit_desc">Досягніть щоденного ліміту</string>
+    <string name="ach_courier">Кур\'єр</string>
+    <string name="ach_courier_desc">Передайте 10 файлів між профілями</string>
+    <string name="ach_wall">Велика стіна</string>
+    <string name="ach_wall_desc">Заблокуйте 1000 запитів до реклами й трекерів</string>
+    <string name="ach_shake">Струснути, але не змішувати</string>
+    <string name="ach_shake_desc">Заморозьте програми, струснувши телефон</string>
+
+    <!-- Seasons -->
+    <string name="season_ramadan">Рамадан Карім</string>
+    <string name="season_eid">Ід Мубарак</string>
+    <string name="season_lunar_new_year">З Місячним Новим роком</string>
+    <string name="season_diwali">Зі святом Дівалі</string>
+    <string name="season_nowruz">Зі святом Новруз</string>
+    <string name="season_christmas">З Різдвом</string>
+    <string name="season_new_year">З Новим роком</string>
+
+    <!-- Work hub -->
+    <string name="work_hub_intro">Усе, що змінює сам робочий профіль: що може переходити між профілями, що можуть робити робочі програми, як профіль блокується, його мережа й огляд.</string>
+
+    <!-- Code relay -->
+    <string name="code_copied">Код %1$s скопійовано. Вставте його в програму, яка його просила.</string>
+    <string name="code_relay_label">Shelter Plus: коди для робочих програм</string>
+    <string name="code_found_title">Код %1$s</string>
+    <string name="code_found_desc">Від %1$s. Скопіюйте його, а потім вставте в робочу програму, яка на нього чекає.</string>
+    <string name="code_copy">Копіювати</string>
+
+    <!-- Cloning from Plus pages -->
+    <string name="clone_sms_title">Потрібні SMS?</string>
+    <string name="clone_sms_desc">%1$s може читати SMS. Android ніколи не дозволяє програмам у робочому профілі читати SMS, тож код підтвердження з SMS там не підставиться сам. Увімкніть «Коди для робочих програм» (Два акаунти), щоб копіювати коди вручну, або тримайте банківські й платіжні програми в особистому профілі.</string>
+    <string name="clone_sms_anyway">Однаково клонувати</string>
+    <plurals name="clone_done">
+        <item quantity="one">%1$d програма тепер у робочому профілі.</item>
+        <item quantity="few">%1$d програми тепер у робочому профілі.</item>
+        <item quantity="many">%1$d програм тепер у робочому профілі.</item>
+        <item quantity="other">%1$d програми тепер у робочому профілі.</item>
+    </plurals>
+    <string name="clone_some_failed">Не клоновано</string>
+
+    <!-- Two accounts -->
+    <string name="dual_intro">Робочий профіль — це другий простір із власною копією кожної програми. У цій копії можна ввійти з іншим акаунтом: другий номер WhatsApp, робочий Instagram, другий ігровий акаунт, другий акаунт водія.</string>
+    <string name="dual_whatsapp">Другий WhatsApp</string>
+    <string name="dual_whatsapp_missing">Спершу встановіть WhatsApp або WhatsApp Business в особистому профілі.</string>
+    <string name="dual_step_clone">1. Додайте %1$s у робочий профіль</string>
+    <string name="dual_step_clone_desc">Торкніться, щоб клонувати. Вашого особистого WhatsApp це не торкнеться.</string>
+    <string name="dual_step_done">1. %1$s у робочому профілі</string>
+    <string name="dual_step_done_desc">Відкривайте його з вкладки Shelter або значком із робочою позначкою.</string>
+    <string name="dual_step_verify">2. Підтвердіть другий номер</string>
+    <string name="dual_step_verify_desc">WhatsApp надсилає код через SMS або дзвінком. Робоча копія не може читати SMS, тож введіть код самі або ввімкніть «Коди для робочих програм» нижче, щоб отримати кнопку «Копіювати».</string>
+    <string name="dual_step_notify">3. Дозвольте її сповіщення</string>
+    <string name="dual_step_notify_desc">Під час першого запуску робоча копія просить дозволу на сповіщення. Якщо повідомлення приходять із запізненням, див. «Сповіщення», «Налаштування батареї для вашого телефона».</string>
+    <string name="dual_codes">Коди для робочих програм</string>
+    <string name="dual_code_relay">Копіювати коди підтвердження</string>
+    <string name="dual_code_relay_desc">Коли в особистий профіль приходить повідомлення з кодом, Shelter показує кнопку «Копіювати». Вставте код у робочу програму.</string>
+    <string name="dual_code_access">Щоб бачити вхідні коди, Shelter потрібен доступ до сповіщень в особистому профілі. На наступному екрані ввімкніть «Shelter Plus: коди для робочих програм».</string>
+    <string name="dual_code_open_settings">Відкрити налаштування</string>
+    <string name="dual_code_no_access">Немає доступу до сповіщень, тому коди поки не знаходяться.</string>
+    <string name="dual_code_privacy">Shelter лише шукає код у кожному новому сповіщенні, нічого не зберігає й нікуди не надсилає. Для цього йому не потрібен інтернет.</string>
+    <string name="dual_sets">Готові набори</string>
+    <string name="dual_set_messaging">Месенджери</string>
+    <string name="dual_set_social">Соцмережі й знайомства</string>
+    <string name="dual_set_driver">Водії й доставка</string>
+    <string name="dual_set_games">Ігри</string>
+    <string name="dual_set_none">Жодну з них не встановлено в особистому профілі</string>
+    <string name="dual_set_all_there">Усі ваші вже є в робочому профілі</string>
+    <string name="dual_set_offer">Можна додати: %1$s</string>
+    <string name="dual_clone_chosen">Клонувати</string>
+    <string name="dual_labels">Як розрізнити дві копії</string>
+    <string name="dual_label_add">Дати робочій копії назву</string>
+    <string name="dual_label_add_desc">Показується біля її назви в Shelter, наприклад «WhatsApp (магазин)»</string>
+    <string name="dual_label_for">Назва для %1$s</string>
+    <string name="dual_label_hint">Наприклад: магазин</string>
+    <string name="dual_label_shown">Показується як «(%1$s)»</string>
+    <string name="dual_compat">Що працює</string>
+    <string name="dual_compat_list">Відомі обмеження робочих копій</string>
+    <string name="dual_compat_list_desc">Банки, платежі, годинники, авто</string>
+    <string name="dual_compat_text">• Програми, що підтверджують вхід через SMS (багато банків, UPI та платіжних програм): робоча копія не може читати SMS. Введіть код самі, скористайтеся «Копіювати коди підтвердження» або тримайте програму в особистому профілі.\n• Безконтактна оплата: Android дозволяє платити лише з одного профілю водночас; у Налаштуваннях є «Заглушка платіжного сервісу» для гаманців у робочому профілі.\n• Програми для смарт-годинників в особистому профілі не бачать робочих сповіщень: скористайтеся «На годиннику» в розділі «Сповіщення».\n• Android Auto та подібні автомобільні екрани показують лише особисті програми.\n• Деякі програми відмовляються працювати в будь-якому робочому профілі й прямо про це кажуть. Shelter цього змінити не може.\n• Акаунти: у кожній копії вхід окремий. Вихід з однієї не зачіпає іншу.</string>
+
+    <!-- Notifications -->
+    <string name="notif_intro">Сповіщення робочих програм: на смарт-годиннику, приглушені для окремих програм і збережені в історії з пошуком на вашому телефоні.</string>
+    <string name="notif_access">Потрібен доступ до сповіщень</string>
+    <string name="notif_access_give">Надати Shelter доступ до сповіщень у робочому профілі</string>
+    <string name="notif_access_desc">Якщо запущено Shizuku, Shelter зробить це сам</string>
+    <string name="notif_access_explain">На наступному екрані ввімкніть «Shelter Plus: робочі сповіщення» (той пункт, що з робочою позначкою).</string>
+    <string name="notif_watch">На годиннику</string>
+    <string name="notif_relay">Показувати робочі сповіщення в особистому профілі</string>
+    <string name="notif_relay_desc">Тоді їх бачать і програми для годинників, автомобілів та інші програми особистого профілю, що читають сповіщення. Дотик до сповіщення відкриває робочу програму.</string>
+    <string name="notif_relay_needs_sync">Для цього потрібне з\'єднання між двома профілями, яке тримає відкритим «Синхронізувати робочі знімки екрана». Увімкніть і його (Налаштування), інакше нічого не передаватиметься.</string>
+    <string name="notif_relay_no_link">Зараз немає з\'єднання з особистим профілем. Увімкніть «Синхронізувати робочі знімки екрана» в Налаштуваннях.</string>
+    <string name="relay_channel">Робочі сповіщення (копії)</string>
+    <string name="relay_channel_desc">Копії робочих сповіщень для годинників та інших програм особистого профілю, що читають сповіщення</string>
+    <string name="relay_subtext">Робоче</string>
+    <string name="work_listener_label">Shelter Plus: робочі сповіщення</string>
+    <string name="notif_mute">Приглушити програми</string>
+    <string name="notif_mute_apps">Приглушені робочі програми</string>
+    <string name="notif_mute_desc">Їхні сповіщення зникають одразу, як надходять, а самі програми працюють далі. Заморожування теж робить їх тихими, але й зупиняє їх.</string>
+    <string name="notif_history">Історія</string>
+    <string name="notif_history_keep">Вести історію</string>
+    <string name="notif_history_keep_desc">Останні 200 робочих сповіщень, лише на цьому телефоні</string>
+    <string name="notif_search">Пошук в історії</string>
+    <string name="notif_search_desc">Знайдіть сповіщення, яке ви змахнули</string>
+    <string name="notif_search_for">Показано: «%1$s». Торкніться, щоб змінити.</string>
+    <string name="notif_search_hint">Слово зі сповіщення</string>
+    <string name="notif_history_empty">Поки нічого.</string>
+    <string name="notif_history_no_access">Історія почне вестися, щойно Shelter отримає доступ до сповіщень у робочому профілі.</string>
+    <string name="notif_history_clear">Очистити історію</string>
+    <string name="notif_help">Сповіщення запізнюються або не приходять</string>
+    <string name="notif_battery">Налаштування батареї для вашого телефона</string>
+    <string name="notif_battery_desc">Щоб система не присипляла робочі програми</string>
+    <string name="notif_settings">Власні сповіщення Shelter</string>
+    <string name="notif_settings_desc">Вимкніть ті, які вам не потрібні</string>
+
+    <string name="battery_intro">Багато телефонів зупиняють програми у фоні, щоб заощадити батарею. Тоді робочі програми отримують повідомлення із запізненням або не отримують зовсім. Дозвольте Shelter і важливим робочим програмам працювати у фоні в обох профілях.</string>
+    <string name="battery_your_phone">На вашому %1$s</string>
+    <string name="battery_honor">Налаштування, Батарея, Запуск програм: знайдіть Shelter і робочі програми (ті, що з позначкою-портфелем), вимкніть «Керувати автоматично» й дозвольте автозапуск, вторинний запуск і роботу у фоні.</string>
+    <string name="battery_xiaomi">Налаштування, Програми, Керування програмами: відкрийте Shelter і кожну важливу робочу програму, увімкніть «Автозапуск», а для «Економія заряду» виберіть «Без обмежень».</string>
+    <string name="battery_samsung">Налаштування, Батарея, Обмеження використання у фоновому режимі: додайте Shelter і робочі програми до «Програми, що ніколи не переходять у режим сну» й переконайтеся, що «Переводити невикористовувані програми в режим сну» їх не зачіпає.</string>
+    <string name="battery_oppo">Налаштування, Батарея, Керування батареєю програм (або Додаткові налаштування): дозвольте фонову активність і автозапуск для Shelter і робочих програм.</string>
+    <string name="battery_vivo">Налаштування, Батарея, Керування енергоспоживанням у фоні: дозвольте високе енергоспоживання у фоні для Shelter і робочих програм.</string>
+    <string name="battery_pixel">Налаштування, Додатки, Shelter (і кожна робоча програма), Використання заряду батареї додатком: виберіть «Без обмежень».</string>
+    <string name="battery_other">Пошукайте в Налаштуваннях, у розділах «Батарея» або «Програми», пункти на зразок «фонова активність», «автозапуск» чи «оптимізація батареї» й дозвольте це для Shelter і робочих програм в обох профілях.</string>
+    <string name="battery_open">Відкрити налаштування</string>
+    <string name="battery_open_optimization">Оптимізація батареї</string>
+    <string name="battery_open_optimization_desc">Список, де програмам дозволяють працювати без обмежень</string>
+    <string name="battery_open_app_info">Інформація про програму Shelter</string>
+    <string name="battery_open_app_info_desc">Налаштування батареї й фонової роботи Shelter</string>
+    <string name="battery_open_work_apps">Робочі програми</string>
+    <string name="battery_open_work_apps_desc">Відкрийте сторінку керування робочою програмою на вкладці Shelter, а потім «Системна інформація про робочу копію»</string>
+
+    <!-- Lists -->
+    <string name="list_banner_ok">Зрозуміло</string>
+    <string name="list_banner_main">Ваші особисті програми. Торкніться програми, щоб додати її копію в робочий профіль, або щоб побачити інші дії.</string>
+    <string name="list_banner_work">Програми в робочому профілі (ті, що з позначкою-портфелем). Торкніться програми, щоб заморозити, відкрити її або керувати нею.</string>
+    <string name="list_banner_work_swipe">Програми в робочому профілі (ті, що з позначкою-портфелем). Торкніться програми, щоб побачити дії; проведіть ліворуч, щоб заморозити чи розморозити, праворуч — щоб відкрити.</string>
+    <string name="swipe_open">Відкрити</string>
+    <string name="swipe_freeze">Заморозити</string>
+    <string name="swipe_unfreeze">Розморозити</string>
+    <string name="swipe_cannot_open">Ця програма не має екрана, який можна відкрити.</string>
+    <string name="friction_title">Розморозити %1$s?</string>
+    <string name="friction_wait">Ви вирішили зачекати перед цією програмою. %1$d…</string>
+    <string name="friction_ready">Досі хочете? Тоді вперед.</string>
+    <string name="friction_go">Розморозити</string>
+    <string name="friction_skip">Залишити замороженою</string>
+
+    <!-- Look and feel -->
+    <string name="look_intro">Налаштуйте вигляд і поведінку Shelter на свій смак.</string>
+    <string name="look_theme">Тема</string>
+    <string name="look_theme_mode">Світла чи темна</string>
+    <string-array name="look_themes">
+        <item>Як у системі</item>
+        <item>Світла</item>
+        <item>Темна</item>
+    </string-array>
+    <string name="look_theme_note">В Android 12 і новіших Shelter бере кольори з ваших шпалер. Темна тема використовує м\'які темно-сірі відтінки, тож картки й кнопки добре видно.</string>
+    <string name="look_lists">Списки програм</string>
+    <string name="look_grid">Сітка значків</string>
+    <string name="look_grid_desc">Як у меню програм, а не список</string>
+    <string name="look_compact">Компактні рядки</string>
+    <string name="look_compact_desc">Менші рядки без назви пакета, щоб бачити більше програм одразу</string>
+    <string name="look_swipe">Дії змахуванням</string>
+    <string name="look_swipe_desc">Проведіть ліворуч, щоб заморозити чи розморозити, праворуч — щоб відкрити</string>
+    <string name="look_grey">Сірі значки для заморожених програм</string>
+    <string name="look_grey_desc">Заморожені й призупинені програми виглядають відповідно</string>
+    <string name="look_banners">Знову показувати підказки над списками</string>
+    <string name="look_banners_desc">Короткі пояснення, які ви закрили кнопкою «Зрозуміло»</string>
+    <string name="look_banners_done">Вони з\'являться знову, коли Shelter відкриється наступного разу.</string>
+    <string name="look_lists_note">Зміни в списках буде видно, коли Shelter відкриється наступного разу.</string>
+    <string name="look_fun">Розваги</string>
+    <string name="look_egg">Яйце, що вилуплюється</string>
+    <string name="look_egg_desc">Коли ви розморожуєте програму, з\'являється маленьке яйце</string>
+    <string name="look_haptics">Вібрація</string>
+    <string name="look_haptics_desc">Коротка вібрація, коли ви змахуєте чи заморожуєте</string>
+    <string name="look_sounds">Клацання</string>
+    <string name="look_sounds_desc">Тихе клацання, коли ви змахуєте</string>
+    <string name="look_seasonal">Святкові привітання</string>
+    <string name="look_seasonal_desc">Рамадан, Ід, Дівалі, Місячний Новий рік, Новруз, Різдво, Новий рік на вкладці Plus</string>
+    <string name="look_shake">Струсніть, щоб заморозити</string>
+    <string name="look_shake_desc">Двічі сильно струсніть телефон, щоб заморозити список «Автозаморожування». Скасувати можна зі сповіщення.</string>
+    <string name="look_disguise">Маскування</string>
+    <string name="look_calculator">Маскування — справжній калькулятор</string>
+    <string name="look_calculator_desc">Коли Shelter замасковано («Блокування і безпека»), його значок відкриває справжній калькулятор. Введіть свій код і «=», щоб відкрити Shelter.</string>
+    <string name="look_calc_code">Секретний код</string>
+    <string name="look_calc_code_hint">Щонайменше 3 цифри</string>
+    <string name="look_calc_code_short">Використайте щонайменше 3 цифри.</string>
+    <string name="look_calc_code_change">Торкніться, щоб змінити</string>
+    <string name="look_decoy">Приманка для сторонніх</string>
+    <string name="look_decoy_desc">Якщо хтось не пройде блокування Shelter, то побачить звичайний калькулятор замість зачинених дверей</string>
+    <string name="look_disguise_note">Саме маскування вмикається в Налаштуваннях робочого профілю: «Блокування і безпека», «Сам Shelter».</string>
+    <string name="calc_error">Помилка</string>
+
+    <!-- Apps and installing -->
+    <string name="apps_intro">Як додавати програми в робочий профіль і тримати їх у порядку.</string>
+    <string name="apps_new">Нові особисті програми</string>
+    <string name="apps_new_found">Нових програм відтоді, як ви дивилися востаннє: %1$d</string>
+    <string name="apps_new_not_now">Не зараз</string>
+    <string name="apps_ask_new">Питати про нові програми</string>
+    <string name="apps_ask_new_desc">Коли ви відкриваєте Shelter після встановлення програми, він пропонує додати її й у робочий профіль</string>
+    <string name="apps_new_dialog_title">Нові програми</string>
+    <string name="apps_new_dialog">Ви встановили %1$s. Додати копію і в робочий профіль?</string>
+    <string name="apps_new_dialog_show">Показати</string>
+    <string name="apps_rebuild">Відновити робочий профіль зі списку</string>
+    <string name="apps_rebuild_file">Вибрати список програм</string>
+    <string name="apps_rebuild_file_desc">Список, який експортує Shelter («Огляд, резервна копія і довідка»), список перемикача Shelter Plus або будь-який текст із назвами пакетів. Усе зі списку, що встановлено в особистому профілі, буде клоновано.</string>
+    <string name="apps_rebuild_nothing">Усе зі списку вже є в робочому профілі.</string>
+    <string name="apps_rebuild_missing">Ці програми є в списку, але не встановлені в особистому профілі. Спершу встановіть їх (або встановіть одразу в робочий профіль):</string>
+    <string name="apps_rebuild_continue">Клонувати решту</string>
+    <string name="apps_defaults">Програми за замовчуванням у робочому профілі</string>
+    <string name="apps_default_browser">Браузер для посилань у робочих програмах</string>
+    <string name="apps_default_mail">Поштова програма</string>
+    <string name="apps_default_maps">Програма карт</string>
+    <string name="apps_default_ask">Питати щоразу (вирішує Android)</string>
+    <string name="apps_default_none">У робочому профілі ще немає програми такого типу.</string>
+    <string name="apps_stores">Магазини програм у робочому профілі</string>
+    <string name="apps_store_there">Уже в робочому профілі</string>
+    <string name="apps_store_clone">Встановлено в особистому профілі: торкніться, щоб клонувати</string>
+    <string name="apps_store_get">Не встановлено: торкніться, щоб відкрити його сайт у браузері робочого профілю</string>
+    <string name="apps_install">Встановлення</string>
+    <string name="apps_from_link">Встановити за посиланням</string>
+    <string name="apps_from_link_desc">Вставте адресу APK або сторінки завантаження; вона відкриється в браузері робочого профілю, тож файл завантажиться туди</string>
+    <string name="apps_updates_downloads">Оновлення в Download</string>
+    <string name="apps_updates_downloads_desc">Новіші файли APK у папці Download для програм, які є лише в робочому профілі</string>
+    <string name="apps_updates_needs_shizuku">Встановлення відбувається через Shizuku. Запустіть Shizuku й увімкніть «Клонувати програми через Shizuku» в Налаштуваннях.</string>
+    <string name="apps_updates_needs_files">Щоб зазирнути в Download, Shelter потрібен доступ до всіх файлів в особистому профілі. Увімкніть «Перенесення файлів» (Налаштування), яке про нього попросить, або встановіть оновлення через «Встановити APK у Shelter».</string>
+    <string name="apps_updates_none">У Download немає новіших файлів APK для програм, які є лише в робочому профілі.</string>
+    <string name="apps_updates_found">Встановити оновлення</string>
+
+    <!-- Updates -->
+    <string name="update_intro">Shelter Plus оновлюється на GitHub. Він може шукати нову версію і встановлювати її за вас.</string>
+    <string name="update_this">Цей телефон</string>
+    <string name="update_installed">Встановлено: %1$s</string>
+    <string name="update_check">Перевірити оновлення</string>
+    <string name="update_check_desc">Запитує в GitHub найновішу версію</string>
+    <string name="update_checking">Перевіряємо…</string>
+    <string name="update_latest">У вас найновіша версія</string>
+    <string name="update_latest_desc">Найновіша на GitHub — %1$s. Торкніться, щоб перевірити знову.</string>
+    <string name="update_new">Вийшла версія %1$s</string>
+    <string name="update_new_desc">Торкніться, щоб завантажити й встановити. Робочий профіль і налаштування збережуться.</string>
+    <string name="update_whats_new">Що нового</string>
+    <string name="update_error">Не вдалося перевірити: %1$s</string>
+    <string name="update_no_apk">У цьому випуску ще немає файлу програми. Спробуйте пізніше.</string>
+    <string name="update_confirm">Завантажити %1$s з GitHub і встановити? Android покаже екран встановлення, підтвердьте там. Shelter ненадовго закриється й повернеться.</string>
+    <string name="update_install">Завантажити й встановити</string>
+    <string name="update_downloading">Завантаження…</string>
+    <string name="update_installing">Передаємо інсталятору Android…</string>
+    <string name="update_wrong_file">Завантажений файл — не Shelter Plus. Нічого не встановлено.</string>
+    <string name="update_wrong_signer">Завантажений файл не підписаний розробником Shelter Plus. Нічого не встановлено.</string>
+    <string name="update_not_newer">Завантажена версія не новіша за вашу. Нічого не встановлено.</string>
+    <string name="update_failed_title">Оновлення не встановилося</string>
+    <string name="update_ready_title">Оновлення готове</string>
+    <string name="update_tap_to_install">Торкніться, щоб встановити.</string>
+    <string name="update_available_title">Вийшов Shelter Plus %1$s</string>
+    <string name="update_available_desc">Торкніться, щоб побачити, що нового, і встановити.</string>
+    <string name="update_auto_title">Автоматично</string>
+    <string name="update_auto">Перевіряти раз на день</string>
+    <string name="update_auto_desc">Сповіщення повідомить, коли вийде нова версія. Якщо вимкнено, Shelter перевіряє, лише коли ви натискаєте «Перевірити оновлення».</string>
+    <string name="update_other">Інші способи</string>
+    <string name="update_obtainium">Оновлення через Obtainium</string>
+    <string name="update_obtainium_desc">Obtainium — безкоштовна програма, яка оновлює програми з GitHub</string>
+    <string name="update_obtainium_missing">Obtainium не встановлено. Відкрити сторінку завантаження?</string>
+    <string name="update_obtainium_get">Відкрити</string>
+    <string name="update_releases">Усі випуски</string>
+    <string name="update_releases_desc">Відкрити сторінку випусків у браузері</string>
+    <string name="update_privacy">Shelter Plus виходить в інтернет лише для цього, лише на github.com і лише коли ви натискаєте «Перевірити оновлення» або якщо ввімкнули щоденну перевірку. Завантажений файл встановлюється, тільки якщо його підписав той самий розробник, що й вашу програму.</string>
+
+    <!-- Crash report -->
+    <string name="crash_title">Минулого разу Shelter Plus аварійно зупинився</string>
+    <string name="crash_desc">Перепрошуємо. На телефоні є короткий звіт про те, що пішло не так. Поділитися ним (наприклад, електронною поштою чи на GitHub), щоб це виправили? У ньому лише помилка й модель вашого телефона, більше нічого.</string>
+    <string name="crash_share">Поділитися звітом</string>
+    <string name="crash_ignore">Ні, дякую</string>
+
+    <!-- Health check -->
+    <string name="health_summary">Результат</string>
+    <string name="health_checks">Перевірки</string>
+    <string name="health_tap_to_fix">Торкніться, щоб виправити.</string>
+    <string name="health_all_good">Усе гаразд</string>
+    <string name="health_all_good_desc">Shelter Plus має все потрібне для функцій, якими ви користуєтеся.</string>
+    <plurals name="health_problems">
+        <item quantity="one">%1$d пункт потребує вашої уваги</item>
+        <item quantity="few">%1$d пункти потребують вашої уваги</item>
+        <item quantity="many">%1$d пунктів потребують вашої уваги</item>
+        <item quantity="other">%1$d пункту потребують вашої уваги</item>
+    </plurals>
+    <string name="health_problems_desc">Торкніться позначених рядків нижче, щоб виправити.</string>
+    <string name="health_recheck">Перевірити знову</string>
+    <string name="health_profile">Робочий профіль</string>
+    <string name="health_profile_ok">Shelter керує робочим профілем і має до нього доступ.</string>
+    <string name="health_profile_bad">Shelter не може зв\'язатися з робочим профілем. Відкрийте вкладку Shelter один раз або перезапустіть телефон.</string>
+    <string name="health_restart">Перезапуск не очікується</string>
+    <string name="health_restart_desc">Після оновлення деякі налаштування блокування потребують одного перезапуску телефона.</string>
+    <string name="health_shizuku">Shizuku</string>
+    <string name="health_shizuku_ok">Працює.</string>
+    <string name="health_shizuku_off">«Клонувати програми через Shizuku» увімкнено, але Shizuku не запущено. Запустіть його в програмі Shizuku (після перезапуску телефона для цього потрібен Wi-Fi).</string>
+    <string name="health_usage">Доступ до даних про використання в робочому профілі</string>
+    <string name="health_usage_desc">Потрібен для заморожування після виходу, лімітів, карантину й статистики.</string>
+    <string name="health_listener">Доступ до сповіщень у робочому профілі</string>
+    <string name="health_listener_desc">Потрібен для передавання на годинник і приглушених програм, якими ви користуєтеся.</string>
+    <string name="health_link">З\'єднання між профілями</string>
+    <string name="health_link_desc">Для передавання на годинник потрібно ввімкнути «Синхронізувати робочі знімки екрана» (Налаштування).</string>
+    <string name="health_notifications">Shelter може показувати сповіщення</string>
+    <string name="health_notifications_desc">Коди, передавання на годинник, оновлення й звіти показуються як сповіщення.</string>
+    <string name="health_codes">Передавання кодів має доступ до сповіщень</string>
+    <string name="health_codes_desc">Без нього коди підтвердження не знаходяться.</string>
+    <string name="health_battery">Батарея: Shelter може працювати у фоні</string>
+    <string name="health_battery_desc">Інакше система може зупиняти Shelter, і автоматизація спрацьовуватиме із запізненням.</string>
+    <string name="health_errors">Помилки за останню добу</string>
+    <string name="health_errors_none">Немає.</string>
+    <plurals name="health_errors_some">
+        <item quantity="one">%1$d помилка в журналі Shelter. Якщо щось не працює, поділіться журналом («Огляд, резервна копія і довідка»).</item>
+        <item quantity="few">%1$d помилки в журналі Shelter. Якщо щось не працює, поділіться журналом («Огляд, резервна копія і довідка»).</item>
+        <item quantity="many">%1$d помилок у журналі Shelter. Якщо щось не працює, поділіться журналом («Огляд, резервна копія і довідка»).</item>
+        <item quantity="other">%1$d помилки в журналі Shelter. Якщо щось не працює, поділіться журналом («Огляд, резервна копія і довідка»).</item>
+    </plurals>
+    <string name="health_report">Як отримати допомогу</string>
+    <string name="health_share">Поділитися звітом про телефон</string>
+    <string name="health_share_desc">Результати вище, модель телефона й версія Android — для звіту про помилку</string>
+    <string name="health_report_issue">Повідомити про проблему на GitHub</string>
+    <string name="health_report_issue_desc">Відкриває в браузері новий запит (issue), де вже вказано модель вашого телефона</string>
+
+    <!-- Help -->
+    <string name="hub_tip">Порада: %1$s</string>
+    <string name="help_intro">Як працює Shelter Plus, простими словами.</string>
+    <string name="help_start">Початок роботи</string>
+    <string name="help_tabs">Три вкладки</string>
+    <string name="help_tabs_desc">Основний, Shelter і Plus</string>
+    <string name="help_tabs_text">• Основний: ваші звичайні програми. Торкніться програми, щоб додати її копію в робочий профіль.\n• Shelter: програми в робочому профілі, позначені маленьким портфелем. Торкніться програми, щоб заморозити, відкрити її або керувати нею.\n• Plus: усе, що додає Shelter Plus, згруповане за тим, що ви хочете зробити.\n\nРобочий профіль — це окремий простір: його програми мають власні дані, акаунти й файли.</string>
+    <string name="help_freezing">Що робить заморожування</string>
+    <string name="help_freezing_desc">І чим воно відрізняється від призупинення</string>
+    <string name="help_freezing_text">Заморожена програма повністю вимкнена: вона не може працювати, не може показувати сповіщення і зникає з головного екрана, доки ви її не розморозите. Її дані зберігаються.\n\nПризупинена програма зберігає значок, але її не можна відкрити, і вона мовчить.\n\nЗаморожування — найнадійніший спосіб в Android не дати програмі стежити за вами чи розряджати батарею у фоні.</string>
+    <string name="help_cloning">Клонування програм</string>
+    <string name="help_cloning_desc">Як додати програму в робочий профіль</string>
+    <string name="help_cloning_text">Клонування додає в робочий профіль другу, незалежну копію програми. Обидві копії — це та сама програма, збережена один раз, але кожна має власні дані, і в кожній можна ввійти з іншим акаунтом.\n\nНа телефонах, де інсталятор відмовляє (деякі Honor і Huawei), увімкніть «Клонувати програми через Shizuku» в Налаштуваннях.</string>
+    <string name="help_guides">Посібники</string>
+    <string name="help_keyboard">Клавіатура в робочому профілі</string>
+    <string name="help_keyboard_desc">Робочі програми мають власний список клавіатур</string>
+    <string name="help_keyboard_text">Клонуйте програму-клавіатуру в робочий профіль, а потім: Налаштування, Система, Мови та введення, Робочий профіль, Робоча клавіатура: увімкніть її й виберіть у робочій програмі. Із Shizuku це зробить за вас помічник клавіатури на сторінці керування програмою-клавіатурою.</string>
+    <string name="help_shizuku">Shizuku</string>
+    <string name="help_shizuku_desc">Що це таке і навіщо він деяким функціям</string>
+    <string name="help_shizuku_text">Shizuku — безкоштовна програма, яка з вашого дозволу дає іншим програмам виконувати кілька системних команд без root. Shelter використовує його, щоб клонувати програми без системного інсталятора, встановлювати файли APK у робочий профіль, надавати собі доступи всередині робочого профілю й вимикати особисті програми.\n\nБез root Shizuku запускається через «Налагодження через Wi-Fi», для якого потрібен Wi-Fi, і його треба запускати знову після кожного перезапуску телефона.</string>
+    <string name="help_screenshots">Знімки екрана й файли між профілями</string>
+    <string name="help_screenshots_desc">Синхронізація, обмін, «Перенесення файлів»</string>
+    <string name="help_screenshots_text">• «Синхронізувати робочі знімки екрана» копіює знімки екрана робочих програм у вашу галерею й буфер обміну.\n• «Надіслати в робочий / особистий профіль» з\'являється в кожному меню «Поділитися».\n• «Перенесення файлів» показує файли кожного профілю в програмі «Файли» іншого профілю.\n• «Файли» (вкладка Plus) додає синхронізацію папок, переміщення папок і робочі програми в меню «Поділитися».</string>
+    <string name="help_switching">Перехід з оригінального Shelter</string>
+    <string name="help_switching_desc">Як перейти, втративши не більше, ніж доведеться</string>
+    <string name="help_switching_text">Оригінальний Shelter і Shelter Plus підписані різними ключами, тому Android не може оновити один до іншого, а робочий профіль належить програмі, яка його створила.\n\n1. В оригінальному Shelter експортуйте список робочих програм, якщо він це вміє, або запишіть їх; скопіюйте потрібні файли з робочого профілю.\n2. Видаліть робочий профіль (Налаштування, Облікові записи, Робочий профіль, Видалити).\n3. Видаліть оригінальний Shelter і встановіть Shelter Plus.\n4. Налаштуйте Shelter Plus, а потім вкладка Plus, «Програми і встановлення», «Відновити робочий профіль зі списку» за один раз клонує все з вашого списку.\n\nДані всередині старих робочих програм (чати, входи в акаунти) без root не може перенести жодна програма; увійдіть знову або скористайтеся резервним копіюванням самої програми.</string>
+    <string name="help_limits">Чого Android не дозволяє</string>
+    <string name="help_limits_desc">Щоб ви не шукали цього марно</string>
+    <string name="help_limits_text">• Більше одного робочого профілю: Android дозволяє лише один. Режими — найближча заміна.\n• SMS у робочому профілі: ніколи, на Android 11 і новіших. Скористайтеся передаванням кодів.\n• Переміщення програми разом із її даними між профілями: потрібен root.\n• SD-карти й USB-накопичувачі в робочому профілі: не на телефоні, що належить вам.\n• Призупинення всього профілю, як системним перемикачем робочих програм: натомість пропонується заморозити все.\n• Блокування SMS чи передавання файлів через USB для робочих програм: лише на телефонах, що належать компанії.</string>
+    <string name="help_tips">Поради</string>
+    <string name="help_tips_show">Порада на вкладці Plus</string>
+    <string name="help_tips_show_desc">Щодня інша</string>
+    <string name="help_tips_all">Прочитати всі поради</string>
+    <string-array name="plus_tips">
+        <item>Проведіть по робочій програмі ліворуч, щоб заморозити її, праворуч — щоб відкрити.</item>
+        <item>Довго натискайте на програми, щоб вибрати кілька й разом заморозити, клонувати чи згрупувати їх.</item>
+        <item>Режим перемикає цілі набори програм: спробуйте «Робота» в будні й «Вихідні» в суботу.</item>
+        <item>Помістіть нав\'язану чи ненадійну програму в карантин: вона втратить камеру, мікрофон, геолокацію й інтернет у фоні.</item>
+        <item>Увімкніть «Копіювати коди підтвердження», щоб підтвердити другий WhatsApp у робочому профілі.</item>
+        <item>Ваш годинник може показувати робочі сповіщення: «Сповіщення», «Показувати робочі сповіщення в особистому профілі».</item>
+        <item>Щоденний ліміт призупиняє програму до опівночі, щойно її час вичерпано.</item>
+        <item>Струсніть телефон, щоб заморозити список «Автозаморожування» (увімкніть це в розділі «Вигляд і стиль»).</item>
+        <item>Діліться в «WhatsApp (робочий)» прямо з меню «Поділитися»: «Файли», «Робочі програми в меню „Поділитися“».</item>
+        <item>Перевірка стану знаходить і виправляє більшість проблем налаштування одним дотиком.</item>
+        <item>Одноразові програми видаляються самі в певну дату: зручно для програм подій, готелів чи паркування.</item>
+        <item>Перевірка трекерів показує, в яких робочих програмах є рекламні й аналітичні бібліотеки.</item>
+    </string-array>
+    <string name="help_recipes">Рецепти для MacroDroid і Tasker</string>
+    <string name="help_recipes_more">Більше рецептів</string>
+    <string name="help_recipes_more_desc">Ідеї з плагіном і умовами Shelter</string>
+    <string name="help_recipes_text">• Прихід в офіс (мережа Wi-Fi): плагін Shelter, «Розморозити групу»: Робота. Вихід: «Заморозити групу».\n• Під\'єднався Bluetooth автомобіля: розморозьте навігатор у робочому профілі.\n• Час сну (час 23:00): «Заморозити список автозаморожування і заблокувати».\n• Поки умова Shelter «триває сеанс фокусування» істинна: увімкніть «Не турбувати».\n• Поки виконується умова Shelter «увімкнено режим „Робота“»: перемкніть дзвінок на вібрацію.\n• Телефон заряджається вночі: заморозьте всі робочі програми; відключено від зарядки вранці: розморозьте все.\n\nБільшість із цього Shelter уміє й сам: «Автоматизація», «Правила».</string>
+    <string name="help_community">Спільнота</string>
+    <string name="help_report_desc">Зі звітом про телефон</string>
+    <string name="help_contributors">Подяки</string>
+    <string name="help_contributors_desc">Люди й проєкти, що стоять за Shelter Plus</string>
+    <string name="help_contributors_text">• Shelter Plus, його виправлення й доповнення: Essam.\n• Shelter, програма, на якій побудовано Shelter Plus: Peter Cai (PeterCxy) і учасники проєкту Shelter.\n• Переклади Shelter: волонтери на Weblate.\n• Shizuku: RikkaApps.\n• Значки: Material Symbols від Google (Apache License 2.0).\n\nShelter Plus — вільне програмне забезпечення під ліцензією GPL 3.0, як і Shelter.</string>
+
+    <!-- Network -->
+    <string name="netplus_category">Shelter Plus</string>
+    <string name="netplus_filter">Блокувати рекламу й трекери в робочих програмах</string>
+    <string name="netplus_filter_cutoff">Поки фільтр увімкнено, робочі програми, яким ви відрізали інтернет (заблоковані, поза своїми годинами інтернету або з обмеженням «інтернет лише коли програма відкрита»), більше не можуть шукати жодних імен, тож нові з\'єднання не встановлюються. Уже відкрите з\'єднання може працювати, доки не закриється.</string>
+    <string name="netplus_filter_desc">Список приблизно з 80 000 рекламних, стежувальних і шкідливих доменів, до яких робочі програми більше не дістануться</string>
+    <string name="netplus_filter_confirm">Shelter стає VPN робочого профілю, але через нього проходять лише DNS-запити (імена, які запитують програми); усе інше йде прямо в інтернет. На імена зі списку приходить відповідь «такого домену немає»; решта, як і раніше, запитується в DNS-сервера вашої мережі.\n\nРобочий профіль може мати лише один VPN: VPN-програма, якою ви користуєтеся в робочому профілі, буде замінена, поки це ввімкнено. Програми з власним зашифрованим DNS можуть це обійти.\n\nСписок — це список хостів StevenBlack (ліцензія MIT), вбудований у програму.</string>
+    <string name="netplus_filter_on">Увімкнути</string>
+    <string name="netplus_log_desc">Які робочі програми що запитували і що було заблоковано</string>
+    <string name="netplus_schedule">Інтернет лише в певні години</string>
+    <string name="netplus_schedule_desc">Вибрані робочі програми втрачають інтернет у заданий проміжок часу, наприклад уночі</string>
+    <string name="netplus_schedule_apps">Які програми?</string>
+    <string name="netplus_schedule_from">Без інтернету з</string>
+    <string name="netplus_schedule_to">до</string>
+    <string name="netplus_schedule_saved">Збережено. Щоб вимкнути, не вибирайте жодної програми.</string>
+    <string name="netlog_title">Що бачив фільтр</string>
+    <string name="netlog_intro">Заблоковано: %1$d. Дозволено: %2$d. Торкніться імені, щоб завжди дозволяти чи завжди блокувати його.</string>
+    <string name="netlog_not_running">Фільтр вимкнено. Під час останньої роботи заблоковано: %1$d, дозволено: %2$d.</string>
+    <string name="netlog_only_blocked">Показувати лише заблоковане</string>
+    <string name="netlog_exceptions">Ваші винятки</string>
+    <string name="netlog_allowed_always">Завжди дозволено</string>
+    <string name="netlog_blocked_always">Завжди заблоковано</string>
+    <string name="netlog_recent">Останні запити</string>
+    <string name="netlog_empty">Поки нічого. Відкрийте робочу програму.</string>
+    <string name="netlog_rule_allow">Завжди дозволяти</string>
+    <string name="netlog_rule_block">Завжди блокувати</string>
+    <string name="netlog_rule_clear">Як у списку</string>
+    <string name="vpn_check">Перевірка VPN</string>
+    <string name="vpn_check_desc">Чи справді робочі програми працюють через ваш VPN?</string>
+    <string name="vpn_check_active">Зараз робочі програми працюють через VPN.</string>
+    <string name="vpn_check_inactive">Зараз робочі програми не працюють через жоден VPN.</string>
+    <string name="vpn_check_no_always_on">Для робочого профілю не задано постійно ввімкнений VPN. Якщо ви користуєтеся там VPN, зробіть його постійно ввімкненим (розділ VPN вище), щоб він сам відновлювався.</string>
+    <string name="vpn_check_shelter">Shelter сам займає місце VPN робочого профілю (блокування чи фільтрування). VPN-програмою там водночас користуватися не можна.</string>
+    <string name="vpn_check_no_lockdown">%1$s — постійно ввімкнений VPN, але без блокування з\'єднань без VPN: поки він перепідключається, робочі програми можуть виходити в інтернет без нього. Увімкніть блокування, щоб закрити цю шпарину.</string>
+    <string name="vpn_check_good">%1$s — постійно ввімкнений VPN із блокуванням з\'єднань без VPN: без нього робочі програми не можуть вийти в інтернет.</string>
+    <string name="vpn_check_lockdown">Блокувати з\'єднання без VPN</string>
+    <string name="vpn_check_lockdown_done">Блокування з\'єднань без VPN увімкнено.</string>
+
+    <!-- Manage page -->
+    <string name="manage_dates">Встановлення й оновлення</string>
+    <string name="manage_dates_line">Встановлено %1$s, востаннє оновлено %2$s</string>
+    <string name="manage_trackers_tap">Торкніться, щоб пошукати рекламні й аналітичні бібліотеки</string>
+    <string name="manage_trackers_none">Відомих трекерів немає</string>
+
+    <!-- Tile and widget -->
+    <string name="tile_mode">Режим Shelter</string>
+    <string name="chooser_title">Shelter Plus</string>
+    <string name="chooser_focus">Фокус на %1$d хв</string>
+    <string name="chooser_focus_end">Завершити сеанс фокусування</string>
+    <string name="widget_plus_label">Стан Shelter Plus</string>
+    <string name="widget_plus_description">Ваш режим, фокус і час у робочих програмах сьогодні, зі швидкими кнопками</string>
+    <string name="widget_plus_mode">Режим: %1$s</string>
+    <string name="widget_plus_no_mode">Без режиму</string>
+    <string name="widget_plus_focus">Фокус до %1$s</string>
+    <string name="widget_plus_today">Робочі програми сьогодні: %1$d год %2$d хв</string>
+    <string name="widget_plus_hint">Оновлюється, коли ввімкнено з\'єднання для синхронізації знімків екрана</string>
+    <string name="widget_plus_switch">Режим</string>
+
+    <!-- Rules, links, NFC, conditions -->
+    <string name="automation_category_plus">Shelter Plus</string>
+    <string name="rules_title">Правила</string>
+    <string name="rules_entry_desc">«Коли станеться це, зроби те» без іншої програми</string>
+    <string name="rules_intro">Правила працюють у робочому профілі. Поки правило на щось чекає, Shelter показує невелике сповіщення.</string>
+    <string name="rules_yours">Ваші правила</string>
+    <string name="rules_none">Правил ще немає.</string>
+    <string name="rules_add">Додати правило</string>
+    <string name="rules_add_desc">Виберіть подію, а потім що має зробити Shelter</string>
+    <string name="rules_when">Коли</string>
+    <string name="rules_then">Тоді</string>
+    <string name="rule_when_then">Коли %1$s: %2$s</string>
+    <string name="rule_paused_prefix">(призупинено) </string>
+    <string name="rule_charging_on">телефон починає заряджатися</string>
+    <string name="rule_charging_off">телефон перестає заряджатися</string>
+    <string name="rule_wifi_on">під\'єднується Wi-Fi</string>
+    <string name="rule_wifi_off">від\'єднується Wi-Fi</string>
+    <string name="rule_bt_on">під\'єднується пристрій Bluetooth</string>
+    <string name="rule_bt_off">від\'єднується пристрій Bluetooth</string>
+    <string name="rule_headset_on">під\'єднано навушники</string>
+    <string name="rule_headset_off">від\'єднано навушники</string>
+    <string name="rule_screen_on">вмикається екран</string>
+    <string name="rule_time">настає певний час доби</string>
+    <string name="rule_time_at">на годиннику %1$s</string>
+    <string name="rule_do_freeze_auto">заморозити список «Автозаморожування»</string>
+    <string name="rule_do_freeze_all">заморозити всі робочі програми</string>
+    <string name="rule_do_unfreeze_all">розморозити всі робочі програми</string>
+    <string name="rule_do_mode">увімкнути режим «%1$s»</string>
+    <string name="rule_do_focus">почати сеанс фокусування на %1$s хв</string>
+    <string name="rule_pause">Призупинити це правило</string>
+    <string name="rule_resume">Відновити це правило</string>
+    <string name="rule_delete">Видалити це правило</string>
+    <string name="rules_undo">Скасування</string>
+    <string name="rules_undo_switch">Пропонувати скасування</string>
+    <string name="rules_undo_desc">Коли правило, перемикання режиму чи струшування змінили ваші програми, сповіщення протягом хвилини дає змогу це скасувати</string>
+    <string name="rules_note">Для подій, яких Shelter не бачить (прибуття в певне місце, календар особистого профілю, мітка NFC), скористайтеся MacroDroid або Tasker із плагіном Shelter чи посиланнями нижче.</string>
+    <string name="links_title">Посилання, що запускають дії Shelter</string>
+    <string name="links_desc">Для програм головного екрана, міток NFC та автоматизації: shelterplus://…</string>
+    <string name="links_text">Ці посилання працюють, коли ввімкнено «Дозволити іншим програмам керувати Shelter»:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (порожнє NAME: без режиму)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE — назва пакета програми, яку видно під її назвою на вкладці Shelter. NAME — назва режиму, MINUTES — кількість хвилин.</string>
+    <string name="nfc_entry">Записати мітку NFC</string>
+    <string name="nfc_entry_desc">Торкніться мітки телефоном, щоб заморозити, розморозити, почати фокус чи змінити режим</string>
+    <string-array name="nfc_actions">
+        <item>Заморозити список «Автозаморожування»</item>
+        <item>Розморозити всі робочі програми</item>
+        <item>Заблокувати робочий профіль</item>
+        <item>Почати 25-хвилинний сеанс фокусування</item>
+        <item>Завершити сеанс фокусування</item>
+        <item>Увімкнути режим…</item>
+    </string-array>
+    <string name="nfc_mode_name">Назва режиму</string>
+    <string name="nfc_title">Мітка NFC</string>
+    <string name="nfc_none">На цьому телефоні немає NFC.</string>
+    <string name="nfc_off">NFC вимкнено. Увімкніть його у швидких налаштуваннях, а потім відкрийте це знову.</string>
+    <string name="nfc_hold">Прикладіть мітку NFC до задньої панелі телефона, щоб записати на неї «%1$s».\n\nПізніше дотик до мітки виконуватиме цю дію, якщо ввімкнено «Дозволити іншим програмам керувати Shelter».</string>
+    <string name="nfc_done">Готово. Мітка готова до роботи.</string>
+    <string name="nfc_read_only">Ця мітка заблокована, на неї не можна нічого записати.</string>
+    <string name="nfc_too_small">Ця мітка замала.</string>
+    <string name="nfc_unsupported">Такий тип міток не підтримується. Добре працюють NTAG213 і більші.</string>
+    <string name="nfc_failed">Не вдалося записати мітку. Тримайте її нерухомо й спробуйте ще раз.</string>
+    <string name="condition_entry">Умови для MacroDroid і Tasker</string>
+    <string name="condition_entry_desc">Нехай вони чекають на «увімкнено режим Shelter» або «триває сеанс фокусування»</string>
+    <string name="condition_entry_text">У MacroDroid додайте обмеження (у Tasker — стан) типу «Tasker/Locale Plugin» і виберіть «Умова Shelter Plus». Виберіть режим або «триває сеанс фокусування».\n\nShelter повідомляє програму автоматизації, коли змінюється режим чи сеанс фокусування; для цього потрібне з\'єднання, яке тримає відкритим «Синхронізувати робочі знімки екрана», а враховуються зміни, зроблені на екранах самого Shelter.</string>
+    <string name="condition_plugin_label">Умова Shelter Plus</string>
+    <string name="condition_title">Shelter Plus: істинно, поки…</string>
+    <string name="condition_focus">триває сеанс фокусування</string>
+    <string name="condition_no_mode">не ввімкнено жодного режиму</string>
+    <string name="condition_mode">увімкнено режим «%1$s»</string>
+
+    <!-- Files -->
+    <string name="files_intro">Переміщення файлів між двома профілями.</string>
+    <string name="files_sync">Синхронізація</string>
+    <string name="files_sync_settings">Налаштування синхронізації</string>
+    <string name="files_sync_settings_desc">Знімки екрана, записи екрана й папки, в обох напрямках</string>
+    <string name="files_sync_status">Що синхронізувалося нещодавно</string>
+    <string name="files_sync_status_desc">Останні копії, із журналу Shelter</string>
+    <string name="files_sync_none">Ще нічого не синхронізовано.</string>
+    <string name="files_share">Меню «Поділитися»</string>
+    <string name="files_share_targets">Робочі програми в меню «Поділитися»</string>
+    <string name="files_share_targets_desc">Вони з\'являються як «WhatsApp (робочий)» тощо в меню «Поділитися» особистих програм. Якщо поділитися з однією з них, файл потрапить у робочий профіль і відкриється в цій програмі.</string>
+    <string name="files_share_label">%1$s (робочий)</string>
+    <string name="files_move">Великі переміщення</string>
+    <string name="files_copy_many">Копіювати кілька папок у робочий профіль</string>
+    <string name="files_copy_many_desc">Вибирайте папки одну за одною; кожна потрапить у те саме місце в робочому профілі</string>
+    <string name="files_move_many">Перемістити кілька папок у робочий профіль</string>
+    <string name="files_move_many_desc">Як копіювання, але кожен файл видаляється з особистого профілю, щойно він безпечно опиниться в робочому профілі</string>
+    <string name="files_nomedia">Не показувати скопійовані файли в галереї</string>
+    <string name="files_nomedia_desc">Додає файл «.nomedia» у кожну папку, скопійовану в робочий профіль, щоб галереї там її пропускали</string>
+    <plurals name="files_folders_chosen">
+        <item quantity="one">Вибрано %1$d папку.</item>
+        <item quantity="few">Вибрано %1$d папки.</item>
+        <item quantity="many">Вибрано %1$d папок.</item>
+        <item quantity="other">Вибрано %1$d папки.</item>
+    </plurals>
+    <string name="files_add_folder">Додати ще</string>
+    <string name="files_copy_now">Копіювати</string>
+    <string name="files_move_now">Перемістити</string>
+    <string name="files_copied">Скопійовано: %1$d. Не вдалося: %2$d.</string>
+    <string name="files_moved">Переміщено: %1$d. Не вдалося: %2$d (вони залишилися на місці).</string>
+    <string name="files_shortcuts">Ярлики</string>
+    <string name="files_downloads_shortcut">Додати «Робочі завантаження» на головний екран</string>
+    <string name="files_downloads_shortcut_desc">Відкриває папку Download робочого профілю одним дотиком</string>
+    <string name="files_downloads_label">Робочі завантаження</string>
+    <string name="files_shortcut_unsupported">Ваша програма головного екрана не приймає ярлики від інших програм.</string>
+    <string name="files_open_downloads">Відкрити файли робочого профілю</string>
+    <string name="files_open_downloads_desc">Програма «Файли» робочого профілю, у папці Download</string>
+    <string name="files_more">Більше</string>
+    <string name="files_more_desc">«Надіслати в робочий / особистий профіль» у кожному меню «Поділитися», «Перенесення файлів», копіювання папки резервної копії в робочий профіль і копіювання всіх робочих файлів назовні — у Налаштуваннях робочого профілю: «Обмін між профілями» та «Блокування і безпека».</string>
+
+    <!-- Settings search -->
+    <string name="search_settings_title">Пошук налаштувань</string>
+    <string name="search_settings_hint">Шукати в усіх налаштуваннях і функціях</string>
+    <string name="search_settings_empty">Введіть слово, наприклад «буфер обміну», «VPN» або «час сну».</string>
+    <string name="search_settings_none">Нічого не знайдено за запитом «%1$s».</string>
+</resources>

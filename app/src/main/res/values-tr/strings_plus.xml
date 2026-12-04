@@ -1,0 +1,884 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Shelter Plus, round 2. Kept apart from strings.xml so translators can find them. ===== -->
+
+    <!-- Plus tab -->
+    <string name="fragment_plus">Plus</string>
+    <string name="hub_title">Shelter Plus</string>
+    <string name="hub_status_unknown">İş profiline bağlanmak için İş Profili sekmesini bir kez açın.</string>
+    <string name="hub_status_apps">%1$d iş uygulaması, %2$d dondurulmuş</string>
+    <string name="hub_status_paused">%1$d duraklatılmış</string>
+    <string name="hub_status_mode">Mod: %1$s</string>
+    <string name="hub_status_focus">Odak oturumu %1$s saatine kadar</string>
+    <string name="hub_status_quarantine">Karantinada %1$d uygulama</string>
+    <string name="hub_action_freeze_all">Tümünü dondur</string>
+    <string name="hub_action_unfreeze_all">Tümünü aktifleştir</string>
+    <string name="hub_action_focus">Odak</string>
+    <string name="hub_action_mode">Mod değiştir</string>
+    <string name="hub_section_everyday">Her gün</string>
+    <string name="hub_section_protect">Koruma</string>
+    <string name="hub_section_apps_files">Uygulamalar ve dosyalar</string>
+    <string name="hub_section_you">Siz</string>
+    <string name="hub_section_help">Yardım ve ayarlar</string>
+    <string name="hub_modes">Modlar</string>
+    <string name="hub_modes_desc">İş, hafta sonu, çocuklar: birlikte değişen uygulama setleri</string>
+    <string name="hub_focus">Odak ve ekran süresi</string>
+    <string name="hub_focus_desc">Sınırlar, odak oturumları, uyku vakti, haftalık rapor</string>
+    <string name="hub_dual">İki hesap</string>
+    <string name="hub_dual_desc">İkinci bir WhatsApp, Telegram veya oyun hesabı</string>
+    <string name="hub_notifications">Bildirimler</string>
+    <string name="hub_notifications_desc">Saatinizde, sessize alınan uygulamalar, geçmiş</string>
+    <string name="hub_quarantine">Karantina ve gizlilik</string>
+    <string name="hub_quarantine_desc">Güvenmediğiniz uygulamaların önüne duvar örün</string>
+    <string name="hub_work_settings">İş profili ayarları</string>
+    <string name="hub_work_settings_desc">Paylaşım, gizlilik, kilit, araçlar</string>
+    <string name="hub_network">Ağ</string>
+    <string name="hub_network_desc">VPN, engelleme, reklam filtresi, veri kullanımı</string>
+    <string name="hub_apps">Uygulamalar ve yükleme</string>
+    <string name="hub_apps_desc">Yeniden kurma, uygulama mağazaları, varsayılan uygulamalar</string>
+    <string name="hub_files">Dosyalar</string>
+    <string name="hub_files_desc">Eşitleyin, gönderin, taşıyın, kurtarın</string>
+    <string name="hub_automation">Otomasyon</string>
+    <string name="hub_automation_desc">Kurallar, zamanlamalar, MacroDroid ve Tasker</string>
+    <string name="hub_stats">İstatistikler ve başarımlar</string>
+    <string name="hub_stats_desc">Shelter\'ın sizin için yaptıkları</string>
+    <string name="hub_look">Görünüm</string>
+    <string name="hub_look_desc">Tema, liste stili, eğlenceli ekstralar</string>
+    <string name="hub_health">Sağlık kontrolü</string>
+    <string name="hub_health_desc">Her şeyi test edin, tek dokunuşla düzeltin</string>
+    <string name="hub_help">Yardım ve ipuçları</string>
+    <string name="hub_help_desc">Rehberler, tarifler, neler mümkün</string>
+    <string name="hub_update">Güncellemeler</string>
+    <string name="hub_update_desc">Yeni bir sürüm var mı bakın</string>
+    <string name="hub_settings">Tüm ayarlar</string>
+    <string name="hub_settings_desc">Shelter\'ın tüm anahtarları</string>
+
+    <!-- Shared -->
+    <string name="plus_none_chosen">Henüz yok</string>
+    <string name="plus_and_more">ve %1$d tane daha</string>
+    <string name="plus_no_work_apps">İş profilinde henüz uygulama yok. Önce Ana Profil sekmesinden birkaç uygulama klonlayın.</string>
+    <string name="plus_work_unreachable">Shelter şu anda iş profiline ulaşamıyor. Geri dönüp bu sayfayı yeniden açın.</string>
+    <string name="plus_minutes_short">%1$d dk</string>
+    <string name="plus_hours_short">%1$d sa</string>
+    <string name="plus_hours_minutes_short">%1$d sa %2$d dk</string>
+    <string name="plus_channel">Shelter Plus</string>
+    <string name="plus_notifications_needed">Bildirimler kapalı</string>
+    <string name="plus_notifications_needed_desc">Bu özellik bir bildirim göstererek çalışır, ancak Shelter\'ın bildirim göstermesine izin verilmiyor. Sistem ayarlarından (Uygulama bilgileri, Bildirimler) Shelter Plus için bildirimlere izin verin.</string>
+    <plurals name="plus_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <string-array name="weekdays">
+        <item>Pazartesi</item>
+        <item>Salı</item>
+        <item>Çarşamba</item>
+        <item>Perşembe</item>
+        <item>Cuma</item>
+        <item>Cumartesi</item>
+        <item>Pazar</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Pzt</item>
+        <item>Sal</item>
+        <item>Çar</item>
+        <item>Per</item>
+        <item>Cum</item>
+        <item>Cmt</item>
+        <item>Paz</item>
+    </string-array>
+
+    <!-- Undo -->
+    <string name="undo_title">Shelter uygulamalarınızı değiştirdi</string>
+    <string name="undo_frozen">%1$d uygulama donduruldu.</string>
+    <string name="undo_unfrozen">%1$d uygulama aktifleştirildi.</string>
+    <string name="undo_both">%1$d uygulama donduruldu, %2$d uygulama aktifleştirildi.</string>
+    <string name="undo_action">Geri al</string>
+
+    <!-- Modes -->
+    <string name="modes_title">Modlar</string>
+    <string name="modes_intro">Mod, birlikte kullanılan iş uygulamalarından oluşan bir settir. Bir moda geçtiğinizde o modun uygulamaları aktifleştirilir, diğer modlarınızın uygulamaları dondurulur. Hiçbir modda olmayan uygulamalara asla dokunulmaz. Android yalnızca bir iş profiline izin verir; modlar birden fazla iş profiline sahip olmaya en yakın çözümdür.</string>
+    <string name="modes_now">Şu anda</string>
+    <string name="modes_current">Geçerli mod: %1$s</string>
+    <string name="modes_current_desc">Değiştirmek için dokunun</string>
+    <string name="modes_none">Mod yok (tüm modların tüm uygulamaları açık)</string>
+    <string name="modes_yours">Modlarınız</string>
+    <string name="modes_none_yet">Henüz hiç modunuz yok. \"Yeni mod\" ile bir tane oluşturun.</string>
+    <string name="modes_create">Mod oluşturun</string>
+    <string name="modes_new">Yeni mod</string>
+    <string name="modes_new_desc">Bir öneriyle başlayın ya da kendi adınızı verin</string>
+    <string-array name="modes_presets">
+        <item>İş</item>
+        <item>Hafta sonu</item>
+        <item>Seyahat</item>
+        <item>Çocuklar</item>
+        <item>Başka bir şey…</item>
+    </string-array>
+    <string name="modes_name">Modun adı</string>
+    <string name="modes_name_hint">Örneğin: Spor salonu</string>
+    <string name="modes_apps_title">\"%1$s\" modunun iş uygulamaları</string>
+    <string name="modes_personal_title">\"%1$s\" modunun kişisel uygulamaları</string>
+    <string name="modes_personal_count">Ayrıca %1$d kişisel uygulama</string>
+    <string name="modes_personal_needs_shizuku">Kişisel uygulamalar yalnızca Shizuku çalışırken kapatılıp açılabilir. İş uygulamaları için buna gerek yoktur.</string>
+    <string name="modes_scheduled_at">%1$s saatinde açılır (%2$s)</string>
+    <string name="modes_kids_on">Çocuk modu: Shelter kendini kilitler ve moddan çıkmak için parmak iziniz veya ekran kilidiniz gerekir</string>
+    <string name="modes_switch_now">Şimdi bu moda geç</string>
+    <string name="modes_edit_apps">İş uygulamalarını seçin</string>
+    <string name="modes_edit_personal">Kişisel uygulamalarını seçin (Shizuku ile)</string>
+    <string name="modes_edit_schedule">Belirli bir saatte kendiliğinden açılsın</string>
+    <string name="modes_kids_turn_on">Çocuk modu yap</string>
+    <string name="modes_kids_turn_off">Artık çocuk modu olmasın</string>
+    <string name="modes_rename">Yeniden adlandır</string>
+    <string name="modes_delete">Sil</string>
+    <string name="modes_delete_desc">\"%1$s\" modu silinsin mi? Uygulamaları şu anki hâlleriyle kalır.</string>
+    <string name="modes_schedule_set">Saat ve gün seçin</string>
+    <string name="modes_schedule_off">Kendiliğinden geçiş yapmasın</string>
+    <string name="modes_schedule_days">Hangi günler?</string>
+    <string name="modes_every_day">her gün</string>
+    <string name="modes_weekdays">Pazartesi–Cuma</string>
+    <string name="modes_weekends">Cumartesi ve Pazar</string>
+    <string name="modes_switch_title">Şu moda geç</string>
+    <string name="modes_switched">Mod: %1$s</string>
+    <string name="modes_switched_none">Mod yok: tüm mod uygulamaları açık</string>
+    <string name="modes_kids_leave">Çocuk modundan çık</string>
+    <string name="modes_more">Geçiş yapmanın diğer yolları</string>
+    <string name="modes_more_desc">Modları ayrıca Plus sekmesinden, \"Shelter modu\" Hızlı Ayarlar kutucuğundan, kurallardan (Otomasyon), takvim kuralından (Odak) ve MacroDroid ya da Tasker üzerinden değiştirebilirsiniz.</string>
+    <string name="modes_private_space">Modlar, iş profili ve Özel Alan</string>
+    <string name="modes_private_space_desc">Android\'in Özel Alanı ne zaman daha iyi bir seçim olur</string>
+    <string name="modes_private_space_text">Android 15 ve sonraki sürümlerde bir Özel Alan bulunur: kendi kilidiyle kilitlenen ve uygulama listesinden kaybolan, gizli ikinci bir alan. İş profiliyle birlikte kullanılabilir.\n\n• Sık kullandığınız uygulamalar için iş profilini (Shelter) kullanın: çalışmaya devam ederler, bildirim gösterirler, bir zamanlamaya göre dondurulabilirler ve kişisel uygulamalarınızla dosya paylaşabilirler.\n• Kimsenin bilmemesi gereken uygulamalar için Özel Alan\'ı kullanın: kilitliyken onları tamamen gizler, ancak kilitli kaldığı sürece uygulamaları durur ve sessiz kalır.\n• Modlar, Android\'in izin verdiği tek iş profilinin içinde size birden fazla set sunar.\n\nÖzel Alan\'ı Ayarlar, Güvenlik ve gizlilik, Özel Alan altında bulabilirsiniz (adı telefon üreticisine göre biraz değişebilir). Her telefonda bulunmaz.</string>
+
+    <!-- Quarantine -->
+    <string name="quarantine_intro">Bazı uygulamaları yüklemek zorundasınız ama onlara güvenmiyorsunuz: bir devlet mesajlaşma uygulaması, bir süper uygulama, bir flört ya da bahis uygulaması. İş profili onları zaten kişisel uygulamalarınızdan uzak tutar. Bu anahtarlar duvarı daha da kalınlaştırır.</string>
+    <string name="quarantine_apps">Karantinadaki uygulamalar</string>
+    <string name="quarantine_app_desc">Kamera, mikrofon, konum, kişiler, telefon, SMS, yakındaki cihazlar veya sensörler yok. Arka planda internet yok. Uygulamadan çıkar çıkmaz dondurulur. Serbest bırakmak için dokunun.</string>
+    <string name="quarantine_add">Bir uygulamayı karantinaya al</string>
+    <string name="quarantine_add_desc">İzinlerini reddeder, arka planda internetini keser ve uygulamadan çıktığınızda onu dondurur</string>
+    <string name="quarantine_added">Uygulama karantinada. Yine de İş Profili sekmesinden veya simgesinden açılabilir; ekrandayken internete erişebilir.\n\nÇıkınca dondurma ve internet kuralı için iş profilinde \"kullanım erişimi\" gerekir; eksikse Shelter bunu Odak sayfasında ister.</string>
+    <string name="quarantine_release">Serbest bırak</string>
+    <string name="quarantine_release_desc">Uygulama karantinadan çıkarılsın mı? İzinleri yeniden sorulur, interneti artık kesilmez ve çıktığınızda artık dondurulmaz.</string>
+    <string name="quarantine_access_desc">Bu erişim olmadan Shelter bir uygulamanın ne zaman ekranda olduğunu bilemez: \"yalnızca açıkken internet\" ile sınırlanan uygulamalar siz kullanırken bile çevrimdışı kalır ve gizli moddaki uygulamaların verileri silinmez.</string>
+    <string name="quarantine_walls">Tek tek uygulamalar için duvarlar</string>
+    <string name="quarantine_fg_net">Yalnızca uygulama açıkken internet</string>
+    <string name="quarantine_incognito">Gizli mod: çıkınca verilerini sil</string>
+    <string name="quarantine_disposable">Tek kullanımlık: belirli bir tarihte kaldır</string>
+    <string name="quarantine_disposable_until">%1$s: %2$s tarihine kadar</string>
+    <string name="quarantine_disposable_when">%1$s ne zaman kaldırılsın?</string>
+    <string name="quarantine_disposable_keep">Kalsın (tarih yok)</string>
+    <string name="quarantine_walls_note">Bunlar, hangi uygulamanın ekranda olduğunu bilmek için iş profilinde \"kullanım erişimi\" gerektirir. Shelter izleme yaparken küçük bir bildirim gösterir.</string>
+    <string name="quarantine_switches">Tüm iş uygulamaları için anahtarlar</string>
+    <string name="quarantine_mic">Mikrofon yok</string>
+    <string name="quarantine_nearby">Yakındaki cihazlar yok (Bluetooth ve Wi-Fi taraması)</string>
+    <string name="quarantine_sensors">Vücut sensörleri yok</string>
+    <string name="quarantine_activity">Fiziksel aktivite yok</string>
+    <string name="quarantine_contacts">Kişiler yok</string>
+    <string name="quarantine_calendar">Takvim yok</string>
+    <string name="quarantine_notifications">Bildirim yok</string>
+    <string name="quarantine_switches_note">Kamera ve konumun kendi anahtarları İş profili ayarları, Gizlilik ve kısıtlamalar altındadır.</string>
+    <string name="quarantine_strict">Yeni uygulamalar için sıkı başlangıç</string>
+    <string name="quarantine_strict_desc">Bundan sonra iş profiline yüklenen veya klonlanan uygulamalar kamera, mikrofon, konum ve kişiler reddedilmiş olarak başlar. Bunlara daha sonra tek tek izin verebilirsiniz.</string>
+    <string name="quarantine_lockdown">Aramalar, SMS ve USB</string>
+    <string name="policy_block_outgoing_calls">İş uygulamalarından giden aramaları engelle</string>
+    <string name="policy_block_outgoing_calls_desc">İş uygulamaları telefon araması başlatamaz.</string>
+    <string name="quarantine_lockdown_note">SMS ve USB dosya aktarımını engellemek de denendi: Android buna yalnızca bir şirkete ait telefonlarda izin veriyor. İş uygulamaları zaten SMS\'lerinizi okuyamaz.</string>
+    <string name="quarantine_inspect">Daha yakından bakın</string>
+    <string name="quarantine_overview">İş uygulamaları neleri kullanabilir</string>
+    <string name="quarantine_overview_desc">Her iş uygulaması ve izinleri, tek dokunuşla reddedilebilir</string>
+    <string name="quarantine_trackers">İş uygulamalarındaki izleyiciler</string>
+    <string name="quarantine_trackers_desc">Her uygulamaya yerleştirilmiş reklam ve analiz kütüphaneleri</string>
+    <string name="quarantine_online">Bugün kimler internet kullandı</string>
+    <string name="quarantine_online_desc">Bugün veri gönderen veya alan iş uygulamaları</string>
+    <string name="quarantine_online_explain">Android verileri yaklaşık ikişer saatlik bloklar hâlinde sayar, bu yüzden burada bu anı değil, bugünü görürsünüz.</string>
+    <string name="quarantine_online_none">Bugün hiçbir iş uygulaması internet kullanmadı.</string>
+    <string name="quarantine_check_apk">Bir APK dosyasını kontrol et</string>
+    <string name="quarantine_check_apk_desc">Kim imzalamış ve sizdeki uygulamayla eşleşiyor mu</string>
+    <string name="quarantine_sending">Profiller arasında gönderme</string>
+    <string name="quarantine_strip_location">Fotoğraflardan konumu kaldır</string>
+    <string name="quarantine_strip_location_desc">\"İş / kişisel profile gönder\", resimlerdeki GPS konumunu ve kamera bilgilerini aktarım sırasında kaldırır</string>
+
+    <string name="group_camera">kamera</string>
+    <string name="group_microphone">mikrofon</string>
+    <string name="group_location">konum</string>
+    <string name="group_contacts">kişiler</string>
+    <string name="group_phone">telefon</string>
+    <string name="group_sms">SMS</string>
+    <string name="group_nearby">yakındaki cihazlar</string>
+    <string name="group_sensors">vücut sensörleri</string>
+    <string name="group_activity">fiziksel aktivite</string>
+    <string name="group_calendar">takvim</string>
+    <string name="group_media">fotoğraflar ve dosyalar</string>
+    <string name="group_notifications">bildirimler</string>
+
+    <string name="permissions_intro">Her iş uygulamasının istedikleri. \"İzin verildi\", uygulamanın bunu şu anda kullanabileceği; \"soruyor\", önce size soracağı; \"reddedildi\" ise Shelter\'ın bunu sizin adınıza reddettiği anlamına gelir. Neyin reddedileceğini değiştirmek için bir uygulamaya dokunun.</string>
+    <string name="permissions_apps">İş uygulamaları</string>
+    <string name="permissions_granted">İzin verildi: %1$s</string>
+    <string name="permissions_ask">Soruyor: %1$s</string>
+    <string name="permissions_refused">Reddedildi: %1$s</string>
+    <string name="permissions_nothing">Hassas hiçbir şey istemiyor</string>
+    <string name="permissions_refuse_title">%1$s için reddedilecekler</string>
+
+    <string name="trackers_intro">Shelter, bilinen reklam, analiz ve çökme raporlama kütüphanelerinin sınıf adlarını her iş uygulamasının içinde çevrimdışı olarak arar. Uygulamanın bunları şu anda kullanıp kullanmadığını değil, içinde neyin bulunduğunu gösterir. Tarama ilk seferde biraz sürer.</string>
+    <string name="trackers_scanning">İş uygulamaları taranıyor…</string>
+    <string name="trackers_found">İzleyici içeren uygulamalar</string>
+    <string name="trackers_none_found">İş uygulamalarınızda bilinen bir izleyici yok.</string>
+    <string name="trackers_clean">Bilinen izleyici yok</string>
+    <plurals name="trackers_app_title">
+        <item quantity="one">%1$s: %2$d izleyici</item>
+        <item quantity="other">%1$s: %2$d izleyici</item>
+    </plurals>
+    <string name="trackers_ads">Reklam: %1$s</string>
+    <string name="trackers_stats">Analiz ve profilleme: %1$s</string>
+    <string name="trackers_crash">Çökme raporları: %1$s</string>
+    <string name="trackers_next">Neler yapabilirsiniz</string>
+    <string name="trackers_next_desc">İzleyicilerle dolu bir uygulamayı karantinaya alın, ona yalnızca açıkken internet verin veya Ağ sayfasında reklam ve izleyici filtresini açın.</string>
+
+    <string name="apk_check_not_apk">Bu bir Android uygulama (APK) dosyası değil.</string>
+    <string name="apk_check_app">%1$s\n%2$s, sürüm %3$s</string>
+    <string name="apk_check_signer">İmzalayan (SHA-256):</string>
+    <string name="apk_check_not_installed">Bu uygulama henüz telefonunuzda yok, bu yüzden karşılaştırılacak bir şey yok. Mümkünse yukarıdaki parmak izini geliştiricinin web sitesindekiyle karşılaştırın.</string>
+    <string name="apk_check_same_signer">Sizdeki kopyayla aynı geliştirici tarafından imzalanmış.</string>
+    <string name="apk_check_older">Sizdekinden daha eski bir sürüm.</string>
+    <string name="apk_check_different_signer">Uyarı: sizdeki kopyadan farklı biri tarafından imzalanmış. Bu dosya aynı geliştiriciden gelmiyor ya da değiştirilmiş. Android bunu sizdeki kopyanın üzerine yüklemez.</string>
+
+    <string name="disposable_removed_title">%1$s kaldırıldı</string>
+    <string name="disposable_removed_desc">Tarihi gelmişti. Tek kullanımlıktı.</string>
+    <string name="disposable_frozen_title">%1$s donduruldu</string>
+    <string name="disposable_confirm_desc">Tarihi geldi. Şu anda dondurulmuş durumda. Tamamen kaldırmak için buraya dokunun (Android onaylamanızı ister).</string>
+    <string name="disposable_frozen_desc">Tarihi geldi, ancak Android, Shelter\'ın onu sormadan kaldırmasına izin vermedi. Dilediğiniz zaman İş Profili sekmesinden kaldırabilirsiniz.</string>
+
+    <!-- Focus -->
+    <string name="focus_intro">Dondurma, Android\'deki en güçlü \"bunu açma\" yöntemidir. Bu araçlar, zamanınızı size geri vermek için onu kullanır.</string>
+    <string name="focus_access">Kullanım erişimi gerekli</string>
+    <string name="focus_access_give">Shelter\'a kullanım erişimi verin</string>
+    <string name="focus_access_desc">Sınırlar, takvim kuralı, istatistikler ve temizlik için iş profilinde \"kullanım erişimi\" gerekir. Shizuku çalışıyorsa Shelter bu erişimi kendine verir.</string>
+    <string name="focus_session">Odak oturumu</string>
+    <string name="focus_session_start">Odak oturumu başlat</string>
+    <string name="focus_session_start_desc">Otomatik Dondur listesini bir süreliğine dondurur, sonra uygulamaları geri verir</string>
+    <string name="focus_session_running">%1$s saatine kadar odak</string>
+    <string name="focus_session_stop_desc">Erken bitirmek için dokunun</string>
+    <string name="focus_start_title">Odak süresi</string>
+    <string name="focus_for_minutes">%1$d dakika</string>
+    <string name="focus_started">%1$d uygulama %2$d dakikalığına donduruldu.</string>
+    <string name="focus_nothing_to_freeze">Dondurulacak bir şey yok: önce Otomatik Dondur listesine uygulama ekleyin (İş Profili sekmesinde bir uygulamaya uzun basın).</string>
+    <string name="focus_running_title">Odak oturumu sürüyor</string>
+    <string name="focus_running_desc">%1$s saatine kadar.</string>
+    <string name="focus_stop">Şimdi bitir</string>
+    <string name="focus_keep">Devam et</string>
+    <string name="focus_done_title">Odak oturumu bitti</string>
+    <string name="focus_done_desc">%1$d uygulama geri döndü. Tebrikler!</string>
+    <string name="focus_limits">Günlük sınırlar</string>
+    <string name="focus_limit_add">Günlük sınır ekle</string>
+    <string name="focus_limit_add_desc">Süre dolduğunda uygulama gece yarısına kadar duraklatılır</string>
+    <string name="focus_limit_for">%1$s için günlük sınır</string>
+    <string name="focus_limit_remove">Sınır yok</string>
+    <string name="focus_limit_summary">Günlük sınır %1$s, bugün %2$s kullanıldı</string>
+    <string name="focus_limit_reached_today">Bugünlük süre doldu: gece yarısına kadar duraklatıldı</string>
+    <string name="limit_reached_title">%1$s için süre doldu</string>
+    <string name="limit_reached_desc">Bugünkü %1$d dakikalık sınırınız doldu. Uygulama gece yarısına kadar duraklatıldı.</string>
+    <string name="focus_friction">Beklemeli aktifleştirme</string>
+    <string name="focus_friction_apps">Sizi bekleten uygulamalar</string>
+    <string name="focus_friction_desc">Bunlardan birini Shelter\'da aktifleştirdiğinizde önce on saniye beklemeniz istenir. Fikrinizi değiştirmeye yeter.</string>
+    <string name="focus_bedtime">Uyku vakti</string>
+    <string name="focus_bedtime_times">Gece dondur, sabah aktifleştir</string>
+    <string name="focus_bedtime_off">Kapalı</string>
+    <string name="focus_bedtime_on">%1$s saatinde dondurur, %2$s saatinde aktifleştirir (Otomatik Dondur listesi)</string>
+    <string name="focus_bedtime_set">Saatleri seçin</string>
+    <string name="focus_bedtime_clear">Kapat</string>
+    <string name="focus_bedtime_freeze_at">Dondurma saati</string>
+    <string name="focus_bedtime_unfreeze_at">Aktifleştirme saati</string>
+    <string name="focus_bedtime_skip">Bu geceyi atla</string>
+    <string name="focus_bedtime_skip_desc">Bu gece hiçbir şey dondurulmaz; yarın her zamanki gibi çalışır</string>
+    <string name="focus_calendar">Toplantılar sırasında</string>
+    <string name="focus_calendar_mode">İş takviminde bir etkinlik sürerken kullanılacak mod</string>
+    <string name="focus_calendar_off">Kapalı</string>
+    <string name="focus_calendar_desc">İş profilindeki bir takvimde bir etkinlik sürerken Shelter bu moda geçer ve etkinlik bitince geri döner. \"Müsait\" olarak işaretlenen etkinlikler ve tüm gün süren etkinlikler sayılmaz.</string>
+    <string name="focus_looking_back">Geriye bakış</string>
+    <string name="focus_weekly">Haftalık rapor</string>
+    <string name="focus_weekly_desc">Pazar akşamları: bu hafta iş uygulamalarında geçirdiğiniz süre</string>
+    <string name="weekly_title">İş uygulamalarında haftanız</string>
+    <string name="weekly_desc">Toplam %1$d sa %2$d dk. En çok: %3$s.</string>
+    <string name="focus_today">Bugün iş uygulamalarında geçen süre</string>
+    <string name="focus_today_desc">Uygulama başına, gece yarısından beri</string>
+    <string name="focus_week">Bu hafta iş uygulamalarında geçen süre</string>
+    <string name="focus_week_desc">Uygulama başına, son 7 gün</string>
+    <string name="focus_usage_total">Toplam: %1$s</string>
+    <string name="focus_usage_none">Henüz bir şey yok.</string>
+    <string name="focus_cleanup">Temizlik önerileri</string>
+    <string name="focus_cleanup_desc">Bir aydır açmadığınız iş uygulamaları</string>
+    <string name="focus_cleanup_found">30 gündür açılmadı</string>
+    <string name="focus_cleanup_freeze">Bunları dondur</string>
+    <string name="focus_cleanup_none">Tüm iş uygulamaları son 30 gün içinde kullanıldı.</string>
+
+    <!-- Statistics -->
+    <string name="stats_intro">Yalnızca telefonunuzda sayılır. Hiçbir yere bir şey gönderilmez.</string>
+    <string name="stats_numbers">Sayılar</string>
+    <string name="stats_since">%1$s tarihinden beri sayılıyor</string>
+    <string name="stats_nothing_yet">Henüz bir şey sayılmadı. Bir uygulamayı dondurun veya bir odak oturumu başlatın.</string>
+    <string name="stats_freezes">Dondurulan uygulamalar</string>
+    <string name="stats_unfreezes">Aktifleştirilen uygulamalar</string>
+    <string name="stats_focus_minutes">Odak oturumlarında geçen dakikalar</string>
+    <string name="stats_focus_sessions">Odak oturumları</string>
+    <string name="stats_mode_switches">Mod değişiklikleri</string>
+    <string name="stats_clones">Klonlanan uygulamalar</string>
+    <string name="stats_limits">Dolan günlük sınırlar</string>
+    <string name="stats_quarantined">Karantinaya alınan uygulamalar</string>
+    <string name="stats_files">Profiller arasında gönderilen dosyalar</string>
+    <string name="stats_blocked">Engellenen reklam ve izleyiciler</string>
+    <string name="stats_shakes">Sallamalar</string>
+    <string name="stats_achievements">Başarımlar</string>
+    <string name="stats_achievements_count">Başarımlar: %1$d / %2$d</string>
+    <string name="stats_unlocked">Kazanıldı</string>
+    <string name="stats_week">İş uygulamalarında geçen süre, son 7 gün</string>
+    <string name="stats_data_week">İş uygulamalarının veri kullanımı, son 7 gün</string>
+    <string name="ach_first_freeze">İlk dondurma</string>
+    <string name="ach_first_freeze_desc">Bir uygulamayı ilk kez dondurun</string>
+    <string name="ach_freezer">Dondurucu</string>
+    <string name="ach_freezer_desc">Uygulamaları 100 kez dondurun</string>
+    <string name="ach_ice_age">Buzul çağı</string>
+    <string name="ach_ice_age_desc">Uygulamaları 1000 kez dondurun</string>
+    <string name="ach_first_focus">Derin bir nefes</string>
+    <string name="ach_first_focus_desc">İlk odak oturumunuzu tamamlayın</string>
+    <string name="ach_deep_work">Derin çalışma</string>
+    <string name="ach_deep_work_desc">Odak oturumlarında 10 saat geçirin</string>
+    <string name="ach_shapeshifter">Şekil değiştiren</string>
+    <string name="ach_shapeshifter_desc">10 kez mod değiştirin</string>
+    <string name="ach_collector">Koleksiyoncu</string>
+    <string name="ach_collector_desc">5 uygulama klonlayın</string>
+    <string name="ach_quarantine">Kapı bekçisi</string>
+    <string name="ach_quarantine_desc">Bir uygulamayı karantinaya alın</string>
+    <string name="ach_limit">Bugünlük bu kadar</string>
+    <string name="ach_limit_desc">Bir günlük sınırı doldurun</string>
+    <string name="ach_courier">Kurye</string>
+    <string name="ach_courier_desc">Profiller arasında 10 dosya gönderin</string>
+    <string name="ach_wall">Çin Seddi</string>
+    <string name="ach_wall_desc">1000 reklam ve izleyici sorgusunu engelleyin</string>
+    <string name="ach_shake">Çalkalanmış, karıştırılmamış</string>
+    <string name="ach_shake_desc">Telefonu sallayarak uygulamaları dondurun</string>
+
+    <!-- Seasons -->
+    <string name="season_ramadan">Hayırlı Ramazanlar</string>
+    <string name="season_eid">Bayramınız mübarek olsun</string>
+    <string name="season_lunar_new_year">Mutlu Ay Yeni Yılı</string>
+    <string name="season_diwali">Mutlu Diwali</string>
+    <string name="season_nowruz">Nevruzunuz kutlu olsun</string>
+    <string name="season_christmas">Mutlu Noeller</string>
+    <string name="season_new_year">Yeni yılınız kutlu olsun</string>
+
+    <!-- Work hub -->
+    <string name="work_hub_intro">İş profilinin kendisini değiştiren her şey: profiller arasında neyin geçebileceği, iş uygulamalarının neler yapabileceği, profilin nasıl kilitlendiği, ağı ve genel bakış.</string>
+
+    <!-- Code relay -->
+    <string name="code_copied">%1$s kodu kopyalandı. Kodu isteyen uygulamaya yapıştırın.</string>
+    <string name="code_relay_label">Shelter Plus: iş uygulamaları için kodlar</string>
+    <string name="code_found_title">Kod: %1$s</string>
+    <string name="code_found_desc">Gönderen: %1$s. Kopyalayın, ardından kodu bekleyen iş uygulamasına yapıştırın.</string>
+    <string name="code_copy">Kopyala</string>
+
+    <!-- Cloning from Plus pages -->
+    <string name="clone_sms_title">SMS gerekiyor mu?</string>
+    <string name="clone_sms_desc">%1$s kısa mesajları okuyabiliyor. Android, iş profilindeki uygulamaların SMS okumasına asla izin vermez; bu yüzden SMS ile gelen doğrulama kodu orada kendiliğinden doldurulmaz. Kodları elle kopyalamak için \"İş uygulamaları için kodlar\" özelliğini açın (İki hesap) ya da bankacılık ve ödeme uygulamalarını kişisel profilinizde tutun.</string>
+    <string name="clone_sms_anyway">Yine de klonla</string>
+    <plurals name="clone_done">
+        <item quantity="one">%1$d uygulama artık iş profilinde.</item>
+        <item quantity="other">%1$d uygulama artık iş profilinde.</item>
+    </plurals>
+    <string name="clone_some_failed">Klonlanamadı</string>
+
+    <!-- Two accounts -->
+    <string name="dual_intro">İş profili, her uygulamanın kendi kopyasının bulunduğu ikinci bir alandır. Bu kopya farklı bir hesapla oturum açabilir: ikinci bir WhatsApp numarası, bir iş Instagram\'ı, ikinci bir oyun hesabı, ikinci bir sürücü hesabı.</string>
+    <string name="dual_whatsapp">İkinci bir WhatsApp</string>
+    <string name="dual_whatsapp_missing">Önce kişisel profilinize WhatsApp veya WhatsApp Business yükleyin.</string>
+    <string name="dual_step_clone">1. %1$s uygulamasını iş profiline ekleyin</string>
+    <string name="dual_step_clone_desc">Klonlamak için dokunun. Kişisel WhatsApp\'ınıza dokunulmaz.</string>
+    <string name="dual_step_done">1. %1$s iş profilinde</string>
+    <string name="dual_step_done_desc">İş Profili sekmesinden veya iş rozetli simgesinden açın.</string>
+    <string name="dual_step_verify">2. İkinci numarayı doğrulayın</string>
+    <string name="dual_step_verify_desc">WhatsApp, SMS veya arama ile bir kod gönderir. İş kopyası SMS okuyamaz; kodu kendiniz yazın ya da bir Kopyala düğmesi için aşağıdaki \"İş uygulamaları için kodlar\" özelliğini açın.</string>
+    <string name="dual_step_notify">3. Bildirimlerine izin verin</string>
+    <string name="dual_step_notify_desc">İş kopyası ilk açılışta bildirim izni ister. Mesajlar geç gelirse Bildirimler, Pil ayarları bölümüne bakın.</string>
+    <string name="dual_codes">İş uygulamaları için kodlar</string>
+    <string name="dual_code_relay">Doğrulama kodlarını kopyala</string>
+    <string name="dual_code_relay_desc">Kişisel profilinize kod içeren bir mesaj geldiğinde Shelter bir \"Kopyala\" düğmesi gösterir. Kodu iş uygulamasına yapıştırın.</string>
+    <string name="dual_code_access">Gelen kodları görebilmek için Shelter\'ın kişisel profilinizde bildirim erişimine ihtiyacı var. Sonraki ekranda \"Shelter Plus: iş uygulamaları için kodlar\" seçeneğini açın.</string>
+    <string name="dual_code_open_settings">Ayarı aç</string>
+    <string name="dual_code_no_access">Bildirim erişimi eksik, bu yüzden henüz kod bulunamıyor.</string>
+    <string name="dual_code_privacy">Shelter yalnızca her yeni bildirimde bir kod arar, hiçbir şey saklamaz ve hiçbir yere bir şey göndermez. Bunun için internet erişimi yoktur.</string>
+    <string name="dual_sets">Hazır setler</string>
+    <string name="dual_set_messaging">Mesajlaşma</string>
+    <string name="dual_set_social">Sosyal medya ve flört</string>
+    <string name="dual_set_driver">Sürücüler ve teslimat</string>
+    <string name="dual_set_games">Oyunlar</string>
+    <string name="dual_set_none">Bunların hiçbiri kişisel profilinizde yüklü değil</string>
+    <string name="dual_set_all_there">Sizdekilerin hepsi zaten iş profilinde</string>
+    <string name="dual_set_offer">Eklenebilir: %1$s</string>
+    <string name="dual_clone_chosen">Klonla</string>
+    <string name="dual_labels">İki kopyayı ayırt etme</string>
+    <string name="dual_label_add">Bir iş kopyasına ad verin</string>
+    <string name="dual_label_add_desc">Shelter\'da adının yanında gösterilir, örneğin \"WhatsApp (dükkan)\"</string>
+    <string name="dual_label_for">%1$s için ad</string>
+    <string name="dual_label_hint">Örneğin: dükkan</string>
+    <string name="dual_label_shown">\"(%1$s)\" olarak gösterilir</string>
+    <string name="dual_compat">Neler çalışır</string>
+    <string name="dual_compat_list">İş kopyalarının bilinen sınırları</string>
+    <string name="dual_compat_list_desc">Bankalar, ödemeler, saatler, arabalar</string>
+    <string name="dual_compat_text">• SMS ile doğrulama yapan uygulamalar (birçok banka, UPI ve ödeme uygulaması): iş kopyası SMS okuyamaz. Kodu yazın, \"Doğrulama kodlarını kopyala\" özelliğini kullanın veya uygulamayı kişisel profilde tutun.\n• Temassız ödeme: Android aynı anda yalnızca bir profilin ödeme yapmasına izin verir; iş profilindeki cüzdanlar için Ayarlar\'da bir \"Ödeme Hizmeti Taslağı\" bulunur.\n• Kişisel profildeki akıllı saat uygulamaları iş bildirimlerini görmez: Bildirimler altındaki \"Saatinizde\" bölümünü kullanın.\n• Android Auto ve benzeri araç ekranları yalnızca kişisel uygulamaları gösterir.\n• Bazı uygulamalar hiçbir iş profilinde çalışmayı kabul etmez ve bunu söyler. Shelter bunu değiştiremez.\n• Hesaplar: her kopya kendi başına oturum açar. Birinden çıkış yapmak diğerini etkilemez.</string>
+
+    <!-- Notifications -->
+    <string name="notif_intro">İş uygulamalarının bildirimleri: akıllı saatinizde, uygulama uygulama sessize alınmış ve telefonunuzda aranabilir bir geçmişte saklanmış.</string>
+    <string name="notif_access">Bildirim erişimi gerekli</string>
+    <string name="notif_access_give">Shelter\'a iş profilinde bildirim erişimi verin</string>
+    <string name="notif_access_desc">Shizuku çalışıyorsa Shelter bunu kendisi yapar</string>
+    <string name="notif_access_explain">Sonraki ekranda \"Shelter Plus: iş bildirimleri\" seçeneğini açın (iş rozetli olanı).</string>
+    <string name="notif_watch">Saatinizde</string>
+    <string name="notif_relay">İş bildirimlerini kişisel profilde göster</string>
+    <string name="notif_relay_desc">Böylece saat uygulamaları, araç uygulamaları ve kişisel profildeki diğer okuyucular da onları görür. Birine dokunmak iş uygulamasını açar.</string>
+    <string name="notif_relay_needs_sync">Bu özellik, \"İş Ekran Görüntülerini Eşitle\" özelliğinin açık tuttuğu iki profil arasındaki bağlantıyı kullanır. Onu da açın (Ayarlar), aksi hâlde hiçbir şey aktarılmaz.</string>
+    <string name="notif_relay_no_link">Şu anda kişisel profille bağlantı yok. Ayarlar\'da \"İş Ekran Görüntülerini Eşitle\" seçeneğini açın.</string>
+    <string name="relay_channel">İş bildirimleri (kopyalar)</string>
+    <string name="relay_channel_desc">Saatler ve kişisel profildeki diğer okuyucular için iş bildirimlerinin kopyaları</string>
+    <string name="relay_subtext">İş</string>
+    <string name="work_listener_label">Shelter Plus: iş bildirimleri</string>
+    <string name="notif_mute">Uygulamaları sessize al</string>
+    <string name="notif_mute_apps">Sessize alınan iş uygulamaları</string>
+    <string name="notif_mute_desc">Bildirimleri geldiği anda kaybolur, uygulamalar ise çalışmaya devam eder. Dondurmak da onları susturur ama aynı zamanda durdurur.</string>
+    <string name="notif_history">Geçmiş</string>
+    <string name="notif_history_keep">Geçmişi sakla</string>
+    <string name="notif_history_keep_desc">Son 200 iş bildirimi, yalnızca bu telefonda</string>
+    <string name="notif_search">Geçmişte ara</string>
+    <string name="notif_search_desc">Kaydırıp kapattığınız bir bildirimi bulun</string>
+    <string name="notif_search_for">Gösterilen: \"%1$s\". Değiştirmek için dokunun.</string>
+    <string name="notif_search_hint">Bildirimdeki bir kelime</string>
+    <string name="notif_history_empty">Henüz bir şey yok.</string>
+    <string name="notif_history_no_access">Geçmiş, Shelter iş profilinde bildirim erişimi aldığında başlar.</string>
+    <string name="notif_history_clear">Geçmişi temizle</string>
+    <string name="notif_help">Geç gelen veya eksik bildirimler</string>
+    <string name="notif_battery">Telefonunuz için pil ayarları</string>
+    <string name="notif_battery_desc">Sistem iş uygulamalarını uyutmasın diye</string>
+    <string name="notif_settings">Shelter\'ın kendi bildirimleri</string>
+    <string name="notif_settings_desc">İstemediklerinizi sessize alın</string>
+
+    <string name="battery_intro">Birçok telefon pil tasarrufu için arka plandaki uygulamaları durdurur. Bu durumda iş uygulamaları mesajlarını geç alır ya da hiç almaz. Shelter\'a ve önemli iş uygulamalarınıza her iki profilde de arka planda çalışma izni verin.</string>
+    <string name="battery_your_phone">%1$s cihazınızda</string>
+    <string name="battery_honor">Ayarlar, Pil, Uygulama başlatma: Shelter\'ı ve iş uygulamalarını (evrak çantası rozetli olanlar) bulun, \"Otomatik olarak yönet\" seçeneğini kapatın ve otomatik başlatmaya, ikincil başlatmaya ve arka planda çalışmaya izin verin.</string>
+    <string name="battery_xiaomi">Ayarlar, Uygulamalar, Uygulamaları yönet: Shelter\'ı ve her önemli iş uygulamasını açın, Otomatik başlatmayı açın ve Pil tasarrufunu \"Kısıtlama yok\" olarak ayarlayın.</string>
+    <string name="battery_samsung">Ayarlar, Pil, Arka plan kullanım sınırları: Shelter\'ı ve iş uygulamalarınızı \"Hiç uyumayan uygulamalar\" listesine ekleyin ve \"Kullanılmayan uygulamaları uyku moduna al\" seçeneğinin onları etkilemediğinden emin olun.</string>
+    <string name="battery_oppo">Ayarlar, Pil, Uygulama pil yönetimi (veya Diğer ayarlar): Shelter ve iş uygulamalarınız için arka plan etkinliğine ve otomatik başlatmaya izin verin.</string>
+    <string name="battery_vivo">Ayarlar, Pil, Arka plan güç tüketimi yönetimi: Shelter ve iş uygulamalarınız için yüksek arka plan güç kullanımına izin verin.</string>
+    <string name="battery_pixel">Ayarlar, Uygulamalar, Shelter (ve her iş uygulaması), Uygulama pil kullanımı: \"Kısıtlanmamış\" seçeneğini seçin.</string>
+    <string name="battery_other">Ayarlar\'da Pil veya Uygulamalar altında \"arka plan etkinliği\", \"otomatik başlatma\" ya da \"pil optimizasyonu\" seçeneklerini arayın ve her iki profilde de Shelter ile iş uygulamalarınız için izin verin.</string>
+    <string name="battery_open">Ayarları aç</string>
+    <string name="battery_open_optimization">Pil optimizasyonu</string>
+    <string name="battery_open_optimization_desc">Uygulamaların kısıtlamasız çalışmasına izin verilen liste</string>
+    <string name="battery_open_app_info">Shelter\'ın uygulama bilgileri</string>
+    <string name="battery_open_app_info_desc">Shelter\'ın pil ve arka plan ayarları</string>
+    <string name="battery_open_work_apps">İş uygulamaları</string>
+    <string name="battery_open_work_apps_desc">İş Profili sekmesinde bir iş uygulamasının Yönet sayfasını açın, ardından \"İş kopyasının sistem uygulama bilgileri\" seçeneğine dokunun</string>
+
+    <!-- Lists -->
+    <string name="list_banner_ok">Anladım</string>
+    <string name="list_banner_main">Kişisel uygulamalarınız. İş profiline bir kopyasını koymak veya daha fazla seçenek için birine dokunun.</string>
+    <string name="list_banner_work">İş profilindeki uygulamalar (evrak çantası rozetli olanlar). Dondurmak, açmak veya yönetmek için birine dokunun.</string>
+    <string name="list_banner_work_swipe">İş profilindeki uygulamalar (evrak çantası rozetli olanlar). Seçenekleri için birine dokunun; dondurmak veya aktifleştirmek için sola, açmak için sağa kaydırın.</string>
+    <string name="swipe_open">Aç</string>
+    <string name="swipe_freeze">Dondur</string>
+    <string name="swipe_unfreeze">Aktifleştir</string>
+    <string name="swipe_cannot_open">Bu uygulamanın açılacak bir ekranı yok.</string>
+    <string name="friction_title">%1$s aktifleştirilsin mi?</string>
+    <string name="friction_wait">Bu uygulama için beklemeyi seçtiniz. %1$d…</string>
+    <string name="friction_ready">Hâlâ istiyor musunuz? O zaman buyurun.</string>
+    <string name="friction_go">Aktifleştir</string>
+    <string name="friction_skip">Dondurulmuş kalsın</string>
+
+    <!-- Look and feel -->
+    <string name="look_intro">Shelter\'ın görünümünü ve hissini zevkinize göre ayarlayın.</string>
+    <string name="look_theme">Tema</string>
+    <string name="look_theme_mode">Açık veya koyu</string>
+    <string-array name="look_themes">
+        <item>Sistemi takip et</item>
+        <item>Açık</item>
+        <item>Koyu</item>
+    </string-array>
+    <string name="look_theme_note">Android 12 ve sonraki sürümlerde Shelter renklerini duvar kağıdınızdan alır. Koyu mod yumuşak koyu griler kullanır, böylece kartlar ve düğmeler kolayca görünür kalır.</string>
+    <string name="look_lists">Uygulama listeleri</string>
+    <string name="look_grid">Simge ızgarası</string>
+    <string name="look_grid_desc">Liste yerine bir uygulama çekmecesi gibi</string>
+    <string name="look_compact">Kompakt satırlar</string>
+    <string name="look_compact_desc">Aynı anda daha fazla uygulama görmek için paket adı olmadan daha küçük satırlar</string>
+    <string name="look_swipe">Kaydırma işlemleri</string>
+    <string name="look_swipe_desc">Dondurmak veya aktifleştirmek için sola, açmak için sağa kaydırın</string>
+    <string name="look_grey">Dondurulmuş uygulamalar için gri simgeler</string>
+    <string name="look_grey_desc">Dondurulmuş ve duraklatılmış uygulamalar da öyle görünsün</string>
+    <string name="look_banners">Listelerin üstündeki ipuçlarını yeniden göster</string>
+    <string name="look_banners_desc">\"Anladım\" ile kapattığınız kısa açıklamalar</string>
+    <string name="look_banners_done">Shelter bir sonraki açılışında yeniden gösterilecekler.</string>
+    <string name="look_lists_note">Listelerdeki değişiklikler Shelter bir sonraki açıldığında görünür.</string>
+    <string name="look_fun">Eğlence</string>
+    <string name="look_egg">Çatlayan yumurta</string>
+    <string name="look_egg_desc">Bir uygulamayı aktifleştirdiğinizde küçük bir yumurta belirir</string>
+    <string name="look_haptics">Titreşim</string>
+    <string name="look_haptics_desc">Kaydırdığınızda veya dondurduğunuzda kısa bir titreşim</string>
+    <string name="look_sounds">Tıklamalar</string>
+    <string name="look_sounds_desc">Kaydırdığınızda yumuşak bir tık sesi</string>
+    <string name="look_seasonal">Bayram ve kutlama tebrikleri</string>
+    <string name="look_seasonal_desc">Plus sekmesinde Ramazan, Bayram, Diwali, Ay Yeni Yılı, Nevruz, Noel ve Yeni Yıl</string>
+    <string name="look_shake">Sallayarak dondur</string>
+    <string name="look_shake_desc">Otomatik Dondur listesini dondurmak için telefonu iki kez kuvvetlice sallayın. Bildirimden geri alabilirsiniz.</string>
+    <string name="look_disguise">Kamuflaj</string>
+    <string name="look_calculator">Kamuflaj, çalışan bir hesap makinesi olsun</string>
+    <string name="look_calculator_desc">Shelter kamufle edildiğinde (Kilit ve güvenlik), simgesi gerçek bir hesap makinesi açar. Shelter\'ı açmak için kodunuzu yazıp \"=\" tuşuna basın.</string>
+    <string name="look_calc_code">Gizli kod</string>
+    <string name="look_calc_code_hint">En az 3 rakam</string>
+    <string name="look_calc_code_short">En az 3 rakam kullanın.</string>
+    <string name="look_calc_code_change">Değiştirmek için dokunun</string>
+    <string name="look_decoy">Yabancılar için tuzak</string>
+    <string name="look_decoy_desc">Biri Shelter\'ın kilidini açamazsa kapalı bir kapı yerine sıradan bir hesap makinesiyle karşılaşır</string>
+    <string name="look_disguise_note">Kamuflajın kendisini İş profili ayarları, Kilit ve güvenlik, Shelter\'ın kendisi altından açın.</string>
+    <string name="calc_error">Hata</string>
+
+    <!-- Apps and installing -->
+    <string name="apps_intro">Uygulamaları iş profiline almak ve düzenli tutmak.</string>
+    <string name="apps_new">Yeni kişisel uygulamalar</string>
+    <string name="apps_new_found">Son baktığınızdan beri %1$d yeni uygulama</string>
+    <string name="apps_new_not_now">Şimdi değil</string>
+    <string name="apps_ask_new">Yeni uygulamaları sor</string>
+    <string name="apps_ask_new_desc">Bir uygulama yükledikten sonra Shelter\'ı açtığınızda, onu iş profiline de eklemeyi önerir</string>
+    <string name="apps_new_dialog_title">Yeni uygulamalar</string>
+    <string name="apps_new_dialog">Şunu yüklediniz: %1$s. İş profiline de bir kopyası eklensin mi?</string>
+    <string name="apps_new_dialog_show">Göster</string>
+    <string name="apps_rebuild">İş profilini bir listeden yeniden kur</string>
+    <string name="apps_rebuild_file">Bir uygulama listesi seçin</string>
+    <string name="apps_rebuild_file_desc">Shelter\'ın dışa aktardığı liste (Genel bakış, yedekleme ve yardım), Shelter Plus geçiş aracının listesi veya paket adları içeren herhangi bir metin. Listede olup kişisel profilinizde yüklü olan her şey klonlanır.</string>
+    <string name="apps_rebuild_nothing">Listedeki her şey zaten iş profilinde.</string>
+    <string name="apps_rebuild_missing">Bu uygulamalar listede var ama kişisel profilinizde yüklü değil. Önce onları yükleyin (ya da doğrudan iş profiline yükleyin):</string>
+    <string name="apps_rebuild_continue">Diğerlerini klonla</string>
+    <string name="apps_defaults">İş profilindeki varsayılan uygulamalar</string>
+    <string name="apps_default_browser">İş uygulamalarındaki bağlantılar için tarayıcı</string>
+    <string name="apps_default_mail">E-posta uygulaması</string>
+    <string name="apps_default_maps">Harita uygulaması</string>
+    <string name="apps_default_ask">Her seferinde sor (Android karar verir)</string>
+    <string name="apps_default_none">İş profilinde henüz bu türde bir uygulama yok.</string>
+    <string name="apps_stores">İş profilindeki uygulama mağazaları</string>
+    <string name="apps_store_there">Zaten iş profilinde</string>
+    <string name="apps_store_clone">Kişisel profilinizde yüklü: klonlamak için dokunun</string>
+    <string name="apps_store_get">Yüklü değil: web sitesini iş profilinin tarayıcısında açmak için dokunun</string>
+    <string name="apps_install">Yükleme</string>
+    <string name="apps_from_link">Bir bağlantıdan yükle</string>
+    <string name="apps_from_link_desc">Bir APK dosyasının veya indirme sayfasının adresini yapıştırın; iş profilinin tarayıcısında açılır, böylece indirilen dosya oraya kaydedilir</string>
+    <string name="apps_updates_downloads">İndirilenler klasöründeki güncellemeler</string>
+    <string name="apps_updates_downloads_desc">İndirilenler klasörünüzde, yalnızca iş profilinde bulunan uygulamalar için daha yeni APK dosyaları</string>
+    <string name="apps_updates_needs_shizuku">Bu, Shizuku üzerinden yükleme yapar. Shizuku\'yu başlatın ve Ayarlar\'da \"Uygulamaları Shizuku ile Klonla\" seçeneğini açın.</string>
+    <string name="apps_updates_needs_files">Shelter\'ın İndirilenler klasörüne bakabilmesi için kişisel profilinizdeki tüm dosyalara erişmesi gerekir. Bu izni isteyen Dosya Köprüsü\'nü açın (Ayarlar) ya da güncellemeyi \"İş profiline APK dosyası kurun\" ile yükleyin.</string>
+    <string name="apps_updates_none">İndirilenler klasöründe, yalnızca iş profilinde bulunan uygulamalar için daha yeni APK dosyası yok.</string>
+    <string name="apps_updates_found">Bir güncelleme yükle</string>
+
+    <!-- Updates -->
+    <string name="update_intro">Shelter Plus, GitHub üzerinden güncellenir. Yeni bir sürüm olup olmadığına bakıp sizin için yükleyebilir.</string>
+    <string name="update_this">Bu telefon</string>
+    <string name="update_installed">Yüklü: %1$s</string>
+    <string name="update_check">Güncellemeleri denetle</string>
+    <string name="update_check_desc">GitHub\'a en yeni sürümü sorar</string>
+    <string name="update_checking">Denetleniyor…</string>
+    <string name="update_latest">En yeni sürümü kullanıyorsunuz</string>
+    <string name="update_latest_desc">GitHub\'daki en yeni sürüm: %1$s. Yeniden denetlemek için dokunun.</string>
+    <string name="update_new">%1$s sürümü çıktı</string>
+    <string name="update_new_desc">İndirip yüklemek için dokunun. İş profiliniz ve ayarlarınız korunur.</string>
+    <string name="update_whats_new">Yenilikler</string>
+    <string name="update_error">Denetlenemedi: %1$s</string>
+    <string name="update_no_apk">Bu sürümde henüz bir uygulama dosyası yok. Daha sonra yeniden deneyin.</string>
+    <string name="update_confirm">%1$s sürümü GitHub\'dan indirilip yüklensin mi? Android kendi yükleme ekranını gösterir; orada onaylayın. Shelter bir anlığına kapanıp geri gelir.</string>
+    <string name="update_install">İndir ve yükle</string>
+    <string name="update_downloading">İndiriliyor…</string>
+    <string name="update_installing">Android\'in yükleyicisine aktarılıyor…</string>
+    <string name="update_wrong_file">İndirilen dosya Shelter Plus değil. Hiçbir şey yüklenmedi.</string>
+    <string name="update_wrong_signer">İndirilen dosya Shelter Plus geliştiricisi tarafından imzalanmamış. Hiçbir şey yüklenmedi.</string>
+    <string name="update_not_newer">İndirilen dosya sizdekinden daha yeni değil. Hiçbir şey yüklenmedi.</string>
+    <string name="update_failed_title">Güncelleme yüklenemedi</string>
+    <string name="update_ready_title">Güncelleme hazır</string>
+    <string name="update_tap_to_install">Yüklemek için dokunun.</string>
+    <string name="update_available_title">Shelter Plus %1$s çıktı</string>
+    <string name="update_available_desc">Yenilikleri görmek ve yüklemek için dokunun.</string>
+    <string name="update_auto_title">Otomatik</string>
+    <string name="update_auto">Günde bir kez denetle</string>
+    <string name="update_auto_desc">Yeni bir sürüm çıktığında bir bildirimle haber verilir. Kapalıysa Shelter yalnızca \"Güncellemeleri denetle\" seçeneğine dokunduğunuzda denetler.</string>
+    <string name="update_other">Diğer yollar</string>
+    <string name="update_obtainium">Güncellemeleri Obtainium ile alın</string>
+    <string name="update_obtainium_desc">Obtainium, GitHub\'daki uygulamaları güncel tutan ücretsiz bir uygulamadır</string>
+    <string name="update_obtainium_missing">Obtainium yüklü değil. İndirme sayfası açılsın mı?</string>
+    <string name="update_obtainium_get">Aç</string>
+    <string name="update_releases">Tüm sürümler</string>
+    <string name="update_releases_desc">Sürümler sayfasını tarayıcınızda açar</string>
+    <string name="update_privacy">Shelter Plus yalnızca bunun için, yalnızca github.com adresine ve yalnızca \"Güncellemeleri denetle\" seçeneğine dokunduğunuzda ya da günlük denetimi açtıysanız internete bağlanır. İndirilen bir dosya yalnızca sizdeki uygulamayla aynı geliştirici tarafından imzalanmışsa yüklenir.</string>
+
+    <!-- Crash report -->
+    <string name="crash_title">Shelter Plus geçen sefer durdu</string>
+    <string name="crash_desc">Bunun için üzgünüz. Neyin ters gittiğine dair kısa bir rapor telefonunuzda duruyor. Düzeltilebilmesi için paylaşır mısınız (örneğin e-postayla veya GitHub\'da)? Raporda yalnızca hata ve telefon modeliniz bulunur, başka bir şey yok.</string>
+    <string name="crash_share">Raporu paylaş</string>
+    <string name="crash_ignore">Hayır, teşekkürler</string>
+
+    <!-- Health check -->
+    <string name="health_summary">Sonuç</string>
+    <string name="health_checks">Kontroller</string>
+    <string name="health_tap_to_fix">Düzeltmek için dokunun.</string>
+    <string name="health_all_good">Her şey yolunda görünüyor</string>
+    <string name="health_all_good_desc">Shelter Plus, kullandığınız özellikler için gereken her şeye sahip.</string>
+    <plurals name="health_problems">
+        <item quantity="one">%1$d konu ilginizi bekliyor</item>
+        <item quantity="other">%1$d konu ilginizi bekliyor</item>
+    </plurals>
+    <string name="health_problems_desc">Düzeltmek için aşağıda işaretli satırlara dokunun.</string>
+    <string name="health_recheck">Yeniden kontrol et</string>
+    <string name="health_profile">İş profili</string>
+    <string name="health_profile_ok">Shelter iş profilini yönetiyor ve ona ulaşabiliyor.</string>
+    <string name="health_profile_bad">Shelter iş profiline ulaşamıyor. İş Profili sekmesini bir kez açın veya telefonu yeniden başlatın.</string>
+    <string name="health_restart">Bekleyen yeniden başlatma yok</string>
+    <string name="health_restart_desc">Bir güncellemeden sonra bazı kilit ayarları için telefonun bir kez yeniden başlatılması gerekir.</string>
+    <string name="health_shizuku">Shizuku</string>
+    <string name="health_shizuku_ok">Çalışıyor.</string>
+    <string name="health_shizuku_off">\"Uygulamaları Shizuku ile Klonla\" açık, ancak Shizuku çalışmıyor. Shizuku uygulamasından başlatın (yeniden başlatmadan sonra başlaması için Wi-Fi gerekir).</string>
+    <string name="health_usage">İş profilinde kullanım erişimi</string>
+    <string name="health_usage_desc">Çıkınca dondurma, sınırlar, karantina ve istatistikler için gerekli.</string>
+    <string name="health_listener">İş profilinde bildirim erişimi</string>
+    <string name="health_listener_desc">Kullandığınız saat aktarımı ve sessize alınan uygulamalar için gerekli.</string>
+    <string name="health_link">Profiller arası bağlantı</string>
+    <string name="health_link_desc">Saat aktarımı için \"İş Ekran Görüntülerini Eşitle\" seçeneğinin açık olması gerekir (Ayarlar).</string>
+    <string name="health_notifications">Shelter bildirim gösterebiliyor</string>
+    <string name="health_notifications_desc">Kodlar, saat aktarımı, güncellemeler ve raporlar bildirim olarak gösterilir.</string>
+    <string name="health_codes">Kod aktarımının bildirim erişimi var</string>
+    <string name="health_codes_desc">Bu erişim olmadan doğrulama kodu bulunamaz.</string>
+    <string name="health_battery">Pil: Shelter arka planda çalışabiliyor</string>
+    <string name="health_battery_desc">Aksi hâlde sistem Shelter\'ı durdurabilir ve otomasyon gecikir.</string>
+    <string name="health_errors">Son bir gündeki hatalar</string>
+    <string name="health_errors_none">Yok.</string>
+    <plurals name="health_errors_some">
+        <item quantity="one">Shelter\'ın günlüğünde %1$d hata var. Bir şey çalışmıyorsa günlüğü paylaşın (Genel bakış, yedekleme ve yardım).</item>
+        <item quantity="other">Shelter\'ın günlüğünde %1$d hata var. Bir şey çalışmıyorsa günlüğü paylaşın (Genel bakış, yedekleme ve yardım).</item>
+    </plurals>
+    <string name="health_report">Yardım alma</string>
+    <string name="health_share">Telefon raporu paylaş</string>
+    <string name="health_share_desc">Hata bildirimi için yukarıdaki sonuçlar, telefon modeliniz ve Android sürümünüz</string>
+    <string name="health_report_issue">GitHub\'da bir sorun bildirin</string>
+    <string name="health_report_issue_desc">Tarayıcınızda, telefon modeliniz önceden doldurulmuş yeni bir sorun kaydı açar</string>
+
+    <!-- Help -->
+    <string name="hub_tip">İpucu: %1$s</string>
+    <string name="help_intro">Shelter Plus nasıl çalışır, sade bir dille.</string>
+    <string name="help_start">Başlarken</string>
+    <string name="help_tabs">Üç sekme</string>
+    <string name="help_tabs_desc">Ana Profil, İş Profili ve Plus</string>
+    <string name="help_tabs_text">• Ana Profil: normal uygulamalarınız. İş profiline bir kopyasını koymak için birine dokunun.\n• İş Profili: iş profilindeki, küçük bir evrak çantasıyla işaretli uygulamalar. Dondurmak, açmak veya yönetmek için birine dokunun.\n• Plus: Shelter Plus\'ın eklediği her şey, ne yapmak istediğinize göre gruplanmış.\n\nİş profili ayrı bir alandır: uygulamalarının kendi verileri, hesapları ve dosyaları vardır.</string>
+    <string name="help_freezing">Dondurma ne yapar</string>
+    <string name="help_freezing_desc">Ve duraklatmadan farkı</string>
+    <string name="help_freezing_text">Dondurulmuş bir uygulama tamamen kapatılır: siz aktifleştirene kadar çalışamaz, bildirim gösteremez ve ana ekrandan kaybolur. Verileri korunur.\n\nDuraklatılmış bir uygulama simgesini korur, ancak açılamaz ve sessiz kalır.\n\nDondurma, bir uygulamanın arka planda sizi izlemesini veya pilinizi tüketmesini durdurmanın Android\'deki en güçlü yoludur.</string>
+    <string name="help_cloning">Uygulamaları klonlama</string>
+    <string name="help_cloning_desc">Bir uygulamayı iş profiline koymak</string>
+    <string name="help_cloning_text">Klonlama, bir uygulamanın ikinci ve bağımsız bir kopyasını iş profiline koyar. İki kopya da tek bir kez depolanan aynı uygulamadır, ancak her birinin kendi verileri vardır ve farklı bir hesapla oturum açabilir.\n\nYükleyicisi bunu reddeden telefonlarda (bazı Honor ve Huawei telefonlar) Ayarlar\'da \"Uygulamaları Shizuku ile Klonla\" seçeneğini açın.</string>
+    <string name="help_guides">Rehberler</string>
+    <string name="help_keyboard">İş profilinde klavye</string>
+    <string name="help_keyboard_desc">İş uygulamaları kendi klavye listesini kullanır</string>
+    <string name="help_keyboard_text">Klavye uygulamasını iş profiline klonlayın, ardından: Ayarlar, Sistem, Diller ve giriş, İş profili, İş klavyesi: klavyeyi açın ve bir iş uygulamasında seçin. Shizuku varsa bir klavye uygulamasının Yönet sayfasındaki klavye yardımcısı bunu sizin yerinize yapar.</string>
+    <string name="help_shizuku">Shizuku</string>
+    <string name="help_shizuku_desc">Nedir ve bazı özellikler neden ona ihtiyaç duyar</string>
+    <string name="help_shizuku_text">Shizuku, root gerekmeden, sizin izninizle diğer uygulamaların birkaç sistem komutu çalıştırmasını sağlayan ücretsiz bir uygulamadır. Shelter onu sistem yükleyicisi olmadan uygulama klonlamak, iş profiline APK dosyası yüklemek, iş profilinde kendine erişim izinleri vermek ve kişisel uygulamaları kapatmak için kullanır.\n\nRoot olmadan Shizuku, Wi-Fi gerektiren Kablosuz hata ayıklama üzerinden başlatılır ve her yeniden başlatmadan sonra tekrar başlatılması gerekir.</string>
+    <string name="help_screenshots">Profiller arasında ekran görüntüleri ve dosyalar</string>
+    <string name="help_screenshots_desc">Eşitleme, paylaşma, Dosya Köprüsü</string>
+    <string name="help_screenshots_text">• İş Ekran Görüntülerini Eşitle, iş uygulamalarının ekran görüntülerini galerinize ve panonuza kopyalar.\n• \"İş / kişisel profile gönder\" her paylaşım menüsünde görünür.\n• Dosya Köprüsü, her profilin dosyalarını diğerinin Dosyalar uygulamasında gösterir.\n• Dosyalar (Plus sekmesi); klasör eşitleme, klasör taşıma ve paylaşım menüsünde iş uygulamaları ekler.</string>
+    <string name="help_switching">Orijinal Shelter\'dan geçiş</string>
+    <string name="help_switching_desc">Gerekenden fazlasını kaybetmeden nasıl geçilir</string>
+    <string name="help_switching_text">Orijinal Shelter ve Shelter Plus farklı anahtarlarla imzalanmıştır; bu yüzden Android birini diğerine güncelleyemez ve bir iş profili, onu oluşturan uygulamaya aittir.\n\n1. Orijinal Shelter\'da, sunuyorsa iş uygulamalarınızın listesini dışa aktarın ya da not alın; ihtiyacınız olan dosyaları iş profilinden dışarı kopyalayın.\n2. İş profilini kaldırın (Ayarlar, Hesaplar, İş profili, Kaldır).\n3. Orijinal Shelter\'ı kaldırın ve Shelter Plus\'ı yükleyin.\n4. Shelter Plus\'ı kurun; ardından Plus sekmesi, Uygulamalar ve yükleme, \"İş profilini bir listeden yeniden kur\" listenizdeki her şeyi tek seferde klonlar.\n\nEski iş uygulamalarının içindeki veriler (sohbetler, oturumlar) root olmadan hiçbir uygulama tarafından taşınamaz; yeniden oturum açın veya her uygulamanın kendi yedeğini kullanın.</string>
+    <string name="help_limits">Android\'in izin vermedikleri</string>
+    <string name="help_limits_desc">Boşuna aramayın diye</string>
+    <string name="help_limits_text">• Birden fazla iş profili: Android yalnızca bir taneye izin verir. Modlar buna en yakın çözümdür.\n• İş profilinde SMS: Android 11 ve sonrasında asla. Kod aktarımını kullanın.\n• Bir uygulamayı verileriyle birlikte profiller arasında taşımak: root gerekir.\n• İş profilinde SD kartlar ve USB bellekler: size ait bir telefonda olmaz.\n• Sistemin iş anahtarı gibi tüm profili duraklatmak: bunun yerine her şeyi dondurma seçeneği sunulur.\n• İş uygulamaları için SMS veya USB dosya aktarımını engellemek: yalnızca şirkete ait telefonlarda.</string>
+    <string name="help_tips">İpuçları</string>
+    <string name="help_tips_show">Plus sekmesinde bir ipucu</string>
+    <string name="help_tips_show_desc">Her gün farklı bir tane</string>
+    <string name="help_tips_all">Tüm ipuçlarını oku</string>
+    <string-array name="plus_tips">
+        <item>Bir iş uygulamasını dondurmak için sola, açmak için sağa kaydırın.</item>
+        <item>Birkaç uygulamayı seçip hepsini birden dondurmak, klonlamak veya gruplamak için uzun basın.</item>
+        <item>Bir mod, uygulama setlerini topluca değiştirir: hafta içi İş, cumartesileri Hafta sonu modunu deneyin.</item>
+        <item>Zorunlu ya da güvenilmeyen bir uygulamayı karantinaya alın: kamera, mikrofon ve konum erişimini, arka planda da internetini kaybeder.</item>
+        <item>İş profilindeki ikinci bir WhatsApp\'ı doğrulamak için \"Doğrulama kodlarını kopyala\" özelliğini açın.</item>
+        <item>Saatiniz iş bildirimlerini gösterebilir: Bildirimler, \"İş bildirimlerini kişisel profilde göster\".</item>
+        <item>Günlük sınır, süresi dolan uygulamayı gece yarısına kadar duraklatır.</item>
+        <item>Otomatik Dondur listenizi dondurmak için telefonu sallayın (Görünüm altından açın).</item>
+        <item>Doğrudan paylaşım menüsünden \"WhatsApp (iş)\" uygulamasına paylaşın: Dosyalar, Paylaşım menüsünde iş uygulamaları.</item>
+        <item>Sağlık kontrolü, kurulum sorunlarının çoğunu bulur ve tek dokunuşla düzeltir.</item>
+        <item>Tek kullanımlık uygulamalar belirli bir tarihte kendini kaldırır: etkinlik, otel veya otopark uygulamaları için kullanışlıdır.</item>
+        <item>İzleyici taraması, hangi iş uygulamalarının reklam ve analiz kütüphaneleri taşıdığını gösterir.</item>
+    </string-array>
+    <string name="help_recipes">MacroDroid ve Tasker için tarifler</string>
+    <string name="help_recipes_more">Daha fazla tarif</string>
+    <string name="help_recipes_more_desc">Shelter\'ın eklentisini ve koşullarını kullanan fikirler</string>
+    <string name="help_recipes_text">• Ofise varış (Wi-Fi ağı): Shelter eklentisi, \"Bir grubu aktifleştir\": İş. Ayrılırken: \"Bir grubu dondur\".\n• Aracın Bluetooth bağlantısı kuruldu: iş profilindeki navigasyon uygulamanızı aktifleştirin.\n• Uyku vakti (saat 23:00): \"Otomatik Dondur listesini dondur ve kilitle\".\n• Shelter\'ın \"bir odak oturumu sürüyor\" koşulu doğruyken: Rahatsız Etmeyin modunu açın.\n• Shelter\'ın \"İş modu açık\" koşulu doğruyken: zil sesinizi titreşime alın.\n• Telefon gece şarj olurken: tüm iş uygulamalarını dondurun; sabah şarjdan çıkarılınca: her şeyi aktifleştirin.\n\nShelter bunların çoğunu tek başına da yapabilir: Otomasyon, Kurallar.</string>
+    <string name="help_community">Topluluk</string>
+    <string name="help_report_desc">Telefon raporu ekli olarak</string>
+    <string name="help_contributors">Emeği geçenler</string>
+    <string name="help_contributors_desc">Shelter Plus\'ın arkasındaki insanlar ve projeler</string>
+    <string name="help_contributors_text">• Shelter Plus, düzeltmeleri ve eklemeleri: Essam.\n• Shelter Plus\'ın temel aldığı uygulama Shelter: Peter Cai (PeterCxy) ve Shelter\'a katkıda bulunanlar.\n• Shelter çevirileri: Weblate\'teki gönüllüler.\n• Shizuku: RikkaApps.\n• Simgeler: Google\'ın Material Symbols seti (Apache Lisansı 2.0).\n\nShelter Plus, Shelter gibi GPL 3.0 lisanslı özgür bir yazılımdır.</string>
+
+    <!-- Network -->
+    <string name="netplus_category">Shelter Plus</string>
+    <string name="netplus_filter">İş uygulamalarında reklam ve izleyicileri engelle</string>
+    <string name="netplus_filter_cutoff">Filtre açıkken internetini kestiğiniz iş uygulamaları (engellenenler, internet saatleri dışındakiler veya \"yalnızca açıkken internet\" olanlar) artık hiçbir adı sorgulayamaz, bu yüzden yeni bağlantılar kurulamaz. Önceden açılmış bir bağlantı, kapanana kadar çalışmaya devam edebilir.</string>
+    <string name="netplus_filter_desc">İş uygulamalarının artık erişemeyeceği, yaklaşık 80.000 reklam, izleme ve kötü amaçlı yazılım alan adından oluşan bir liste</string>
+    <string name="netplus_filter_confirm">Shelter iş profilinin VPN\'i olur, ancak içinden yalnızca DNS sorguları (uygulamaların sorduğu adlar) geçer; geri kalan her şey doğrudan internete gider. Listedeki adlara \"böyle bir alan adı yok\" yanıtı verilir; diğerleri her zamanki gibi ağınızın DNS sunucusuna sorulur.\n\nİş profilinin yalnızca bir VPN\'i olabilir: bu özellik açıkken iş profilinde kullandığınız bir VPN uygulamasının yerini alır. Kendi şifreli DNS\'ini kullanan uygulamalar bunu atlatabilir.\n\nListe, uygulamaya gömülü StevenBlack hosts listesidir (MIT lisansı).</string>
+    <string name="netplus_filter_on">Aç</string>
+    <string name="netplus_log_desc">Hangi iş uygulaması neyi sorguladı ve neler engellendi</string>
+    <string name="netplus_schedule">Yalnızca belirli saatlerde internet</string>
+    <string name="netplus_schedule_desc">Seçilen iş uygulamaları iki saat arasında, örneğin gece, internetsiz kalır</string>
+    <string name="netplus_schedule_apps">Hangi uygulamalar?</string>
+    <string name="netplus_schedule_from">İnternetin kesileceği saat</string>
+    <string name="netplus_schedule_to">İnternetin geri geleceği saat</string>
+    <string name="netplus_schedule_saved">Kaydedildi. Kapatmak için hiçbir uygulama seçmeyin.</string>
+    <string name="netlog_title">Filtrenin gördükleri</string>
+    <string name="netlog_intro">Şu ana kadar engellenen: %1$d. İzin verilen: %2$d. Her zaman izin vermek veya her zaman engellemek için bir ada dokunun.</string>
+    <string name="netlog_not_running">Filtre kapalı. Son çalıştığından beri engellenen: %1$d, izin verilen: %2$d.</string>
+    <string name="netlog_only_blocked">Yalnızca engellenenleri göster</string>
+    <string name="netlog_exceptions">İstisnalarınız</string>
+    <string name="netlog_allowed_always">Her zaman izin verilenler</string>
+    <string name="netlog_blocked_always">Her zaman engellenenler</string>
+    <string name="netlog_recent">Son sorgular</string>
+    <string name="netlog_empty">Henüz bir şey yok. Bir iş uygulaması açın.</string>
+    <string name="netlog_rule_allow">Her zaman izin ver</string>
+    <string name="netlog_rule_block">Her zaman engelle</string>
+    <string name="netlog_rule_clear">Listeye uy</string>
+    <string name="vpn_check">VPN kontrolü</string>
+    <string name="vpn_check_desc">İş uygulamaları gerçekten VPN\'inizin arkasında mı?</string>
+    <string name="vpn_check_active">Şu anda iş uygulamaları bir VPN üzerinden geçiyor.</string>
+    <string name="vpn_check_inactive">Şu anda iş uygulamaları hiçbir VPN üzerinden geçmiyor.</string>
+    <string name="vpn_check_no_always_on">İş profili için ayarlanmış, her zaman açık bir VPN yok. Orada bir VPN kullanıyorsanız, kendiliğinden geri gelmesi için onu her zaman açık olarak ayarlayın (yukarıdaki VPN bölümü).</string>
+    <string name="vpn_check_shelter">İş profilinin VPN yerini Shelter\'ın kendisi kullanıyor (engelleme veya filtreleme). Aynı anda orada bir VPN uygulaması kullanılamaz.</string>
+    <string name="vpn_check_no_lockdown">%1$s her zaman açık VPN olarak ayarlı, ancak kilitleme kapalı: VPN yeniden bağlanırken iş uygulamaları onsuz internete erişebilir. Bu açığı kapatmak için kilitlemeyi açın.</string>
+    <string name="vpn_check_good">%1$s, kilitleme açıkken her zaman açık VPN: iş uygulamaları onsuz internete çıkamaz.</string>
+    <string name="vpn_check_lockdown">Kilitlemeyi aç</string>
+    <string name="vpn_check_lockdown_done">Kilitleme açık.</string>
+
+    <!-- Manage page -->
+    <string name="manage_dates">Yüklenme ve güncellenme</string>
+    <string name="manage_dates_line">Yüklenme: %1$s, son güncelleme: %2$s</string>
+    <string name="manage_trackers_tap">Reklam ve analiz kütüphanelerini aramak için dokunun</string>
+    <string name="manage_trackers_none">Bilinen izleyici yok</string>
+
+    <!-- Tile and widget -->
+    <string name="tile_mode">Shelter modu</string>
+    <string name="chooser_title">Shelter Plus</string>
+    <string name="chooser_focus">%1$d dakika odaklan</string>
+    <string name="chooser_focus_end">Odak oturumunu bitir</string>
+    <string name="widget_plus_label">Shelter Plus durumu</string>
+    <string name="widget_plus_description">Modunuz, odak oturumunuz ve bugün iş uygulamalarında geçen süre, hızlı düğmelerle</string>
+    <string name="widget_plus_mode">Mod: %1$s</string>
+    <string name="widget_plus_no_mode">Mod yok</string>
+    <string name="widget_plus_focus">%1$s saatine kadar odak</string>
+    <string name="widget_plus_today">Bugün iş uygulamaları: %1$d sa %2$d dk</string>
+    <string name="widget_plus_hint">Ekran görüntüsü eşitleme bağlantısı açıkken güncellenir</string>
+    <string name="widget_plus_switch">Mod</string>
+
+    <!-- Rules, links, NFC, conditions -->
+    <string name="automation_category_plus">Shelter Plus</string>
+    <string name="rules_title">Kurallar</string>
+    <string name="rules_entry_desc">\"Bu olduğunda şunu yap\", başka bir uygulama olmadan</string>
+    <string name="rules_intro">Kurallar iş profilinin içinde çalışır. Bir kural bir şeyin olmasını beklerken Shelter küçük bir bildirim gösterir.</string>
+    <string name="rules_yours">Kurallarınız</string>
+    <string name="rules_none">Henüz kural yok.</string>
+    <string name="rules_add">Kural ekle</string>
+    <string name="rules_add_desc">Ne olacağını, ardından Shelter\'ın ne yapacağını seçin</string>
+    <string name="rules_when">Ne olduğunda?</string>
+    <string name="rules_then">Ne yapılsın?</string>
+    <string name="rule_when_then">Kural: %1$s, %2$s</string>
+    <string name="rule_paused_prefix">(duraklatıldı) </string>
+    <string name="rule_charging_on">telefon şarj olmaya başladığında</string>
+    <string name="rule_charging_off">telefon şarj olmayı bıraktığında</string>
+    <string name="rule_wifi_on">Wi-Fi bağlandığında</string>
+    <string name="rule_wifi_off">Wi-Fi bağlantısı kesildiğinde</string>
+    <string name="rule_bt_on">bir Bluetooth cihazı bağlandığında</string>
+    <string name="rule_bt_off">bir Bluetooth cihazının bağlantısı kesildiğinde</string>
+    <string name="rule_headset_on">kulaklık takıldığında</string>
+    <string name="rule_headset_off">kulaklık çıkarıldığında</string>
+    <string name="rule_screen_on">ekran açıldığında</string>
+    <string name="rule_time">belirli bir saat geldiğinde</string>
+    <string name="rule_time_at">saat %1$s olduğunda</string>
+    <string name="rule_do_freeze_auto">Otomatik Dondur listesini dondur</string>
+    <string name="rule_do_freeze_all">tüm iş uygulamalarını dondur</string>
+    <string name="rule_do_unfreeze_all">tüm iş uygulamalarını aktifleştir</string>
+    <string name="rule_do_mode">\"%1$s\" moduna geç</string>
+    <string name="rule_do_focus">%1$s dakikalık bir odak oturumu başlat</string>
+    <string name="rule_pause">Bu kuralı duraklat</string>
+    <string name="rule_resume">Bu kuralı sürdür</string>
+    <string name="rule_delete">Bu kuralı sil</string>
+    <string name="rules_undo">Geri al</string>
+    <string name="rules_undo_switch">Geri almayı öner</string>
+    <string name="rules_undo_desc">Bir kural, mod değişikliği veya sallama uygulamalarınızı değiştirdikten sonra, bir bildirim bir dakika boyunca bunu geri almanızı sağlar</string>
+    <string name="rules_note">Shelter\'ın göremediği tetikleyiciler için (bir yere varmak, kişisel profildeki bir takvim, bir NFC etiketi) Shelter\'ın eklentisiyle birlikte MacroDroid veya Tasker\'ı ya da aşağıdaki bağlantıları kullanın.</string>
+    <string name="links_title">Shelter işlemlerini çalıştıran bağlantılar</string>
+    <string name="links_desc">Ana ekran uygulamaları, NFC etiketleri ve otomasyon için: shelterplus://…</string>
+    <string name="links_text">Bu bağlantılar \"Diğer uygulamalar Shelter\'ı kontrol edebilsin\" açıkken çalışır:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PAKET\nshelterplus://unfreeze/PAKET\nshelterplus://launch/PAKET\nshelterplus://mode/AD (boş ad: mod yok)\nshelterplus://focus/DAKİKA\nshelterplus://focus-end\n\nPAKET, uygulamanın paket adıdır; İş Profili sekmesinde uygulamanın adının altında gösterilir.</string>
+    <string name="nfc_entry">NFC etiketi yaz</string>
+    <string name="nfc_entry_desc">Dondurmak, aktifleştirmek, odaklanmak veya mod değiştirmek için etikete telefonunuzla dokunun</string>
+    <string-array name="nfc_actions">
+        <item>Otomatik Dondur listesini dondur</item>
+        <item>Tüm iş uygulamalarını aktifleştir</item>
+        <item>İş profilini kilitle</item>
+        <item>25 dakikalık bir odak oturumu başlat</item>
+        <item>Odak oturumunu bitir</item>
+        <item>Bir moda geç…</item>
+    </string-array>
+    <string name="nfc_mode_name">Modun adı</string>
+    <string name="nfc_title">NFC etiketi</string>
+    <string name="nfc_none">Bu telefonda NFC yok.</string>
+    <string name="nfc_off">NFC kapalı. Hızlı ayarlardan açın, ardından burayı yeniden açın.</string>
+    <string name="nfc_hold">Etikete \"%1$s\" yazmak için bir NFC etiketini telefonun arkasına tutun.\n\n\"Diğer uygulamalar Shelter\'ı kontrol edebilsin\" açık olduğu sürece, daha sonra etikete dokunmak bu işlemi çalıştırır.</string>
+    <string name="nfc_done">Tamam. Etiket hazır.</string>
+    <string name="nfc_read_only">Bu etiket kilitli ve üzerine yazılamaz.</string>
+    <string name="nfc_too_small">Bu etiket çok küçük.</string>
+    <string name="nfc_unsupported">Bu tür etiket desteklenmiyor. NTAG213 veya daha büyükleri iyi çalışır.</string>
+    <string name="nfc_failed">Etikete yazılamadı. Sabit tutup yeniden deneyin.</string>
+    <string name="condition_entry">MacroDroid ve Tasker için koşullar</string>
+    <string name="condition_entry_desc">\"Bir Shelter modu açık\" veya \"bir odak oturumu sürüyor\" durumunu beklesinler</string>
+    <string name="condition_entry_text">MacroDroid\'de \"Tasker/Locale Plugin\" türünde bir kısıtlama (Tasker\'da ise bir durum) ekleyin ve \"Shelter Plus koşulu\" seçeneğini seçin. Bir mod ya da \"bir odak oturumu sürüyor\" seçeneğini seçin.\n\nShelter, mod veya odak oturumu değiştiğinde otomasyon uygulamasına haber verir; bunun için \"İş Ekran Görüntülerini Eşitle\" özelliğinin açık tuttuğu bağlantıyı kullanır ve Shelter\'ın kendi ekranlarından yapılan değişiklikleri bildirir.</string>
+    <string name="condition_plugin_label">Shelter Plus koşulu</string>
+    <string name="condition_title">Shelter Plus: şu durumda doğru…</string>
+    <string name="condition_focus">bir odak oturumu sürüyor</string>
+    <string name="condition_no_mode">hiçbir mod açık değil</string>
+    <string name="condition_mode">\"%1$s\" modu açık</string>
+
+    <!-- Files -->
+    <string name="files_intro">Dosyaları iki profil arasında taşıma.</string>
+    <string name="files_sync">Eşitleme</string>
+    <string name="files_sync_settings">Eşitleme ayarları</string>
+    <string name="files_sync_settings_desc">Ekran görüntüleri, kayıtlar ve klasörler, iki yönde</string>
+    <string name="files_sync_status">Son eşitlenenler</string>
+    <string name="files_sync_status_desc">Shelter\'ın günlüğünden son kopyalar</string>
+    <string name="files_sync_none">Henüz hiçbir şey eşitlenmedi.</string>
+    <string name="files_share">Paylaşım menüsü</string>
+    <string name="files_share_targets">Paylaşım menüsünde iş uygulamaları</string>
+    <string name="files_share_targets_desc">Kişisel uygulamaların paylaşım menüsünde \"WhatsApp (iş)\" gibi görünürler. Birine paylaşmak dosyayı iş profiline gönderir ve o uygulamayı dosyayla birlikte açar.</string>
+    <string name="files_share_label">%1$s (iş)</string>
+    <string name="files_move">Daha büyük taşımalar</string>
+    <string name="files_copy_many">Birkaç klasörü iş profiline kopyala</string>
+    <string name="files_copy_many_desc">Klasörleri birbiri ardına seçin; her biri iş profilinde aynı yere gider</string>
+    <string name="files_move_many">Birkaç klasörü iş profiline taşı</string>
+    <string name="files_move_many_desc">Kopyalamak gibi, ancak her dosya iş profiline güvenle ulaştıktan sonra kişisel profilinizden silinir</string>
+    <string name="files_nomedia">Kopyalanan dosyaları galeriden uzak tut</string>
+    <string name="files_nomedia_desc">İş profiline kopyalanan her klasöre bir \".nomedia\" dosyası koyar, böylece oradaki galeri uygulamaları o klasörü atlar</string>
+    <plurals name="files_folders_chosen">
+        <item quantity="one">%1$d klasör seçildi.</item>
+        <item quantity="other">%1$d klasör seçildi.</item>
+    </plurals>
+    <string name="files_add_folder">Bir tane daha ekle</string>
+    <string name="files_copy_now">Kopyala</string>
+    <string name="files_move_now">Taşı</string>
+    <string name="files_copied">Kopyalanan: %1$d. Başarısız: %2$d.</string>
+    <string name="files_moved">Taşınan: %1$d. Başarısız: %2$d (bunlar yerinde kaldı).</string>
+    <string name="files_shortcuts">Kısayollar</string>
+    <string name="files_downloads_shortcut">Ana ekrana \"İş indirmeleri\" ekle</string>
+    <string name="files_downloads_shortcut_desc">İş profilinin İndirilenler klasörünü tek dokunuşla açar</string>
+    <string name="files_downloads_label">İş indirmeleri</string>
+    <string name="files_shortcut_unsupported">Ana ekran uygulamanız diğer uygulamalardan gelen kısayolları kabul etmiyor.</string>
+    <string name="files_open_downloads">İş profilinin dosyalarını aç</string>
+    <string name="files_open_downloads_desc">İş profilinin Dosyalar uygulaması, İndirilenler klasöründe</string>
+    <string name="files_more">Daha fazla</string>
+    <string name="files_more_desc">Her paylaşım menüsündeki \"İş / kişisel profile gönder\", Dosya Köprüsü, bir yedek klasörünü iş profiline kopyalama ve tüm iş dosyalarını dışarı kopyalama; İş profili ayarları altında, Profiller arası paylaşım ile Kilit ve güvenlik bölümlerindedir.</string>
+    <!-- Settings search (86) -->
+    <string name="search_settings_title">Ayarlarda ara</string>
+    <string name="search_settings_hint">Tüm ayarlarda ve özelliklerde arayın</string>
+    <string name="search_settings_empty">Bir kelime yazın, örneğin \"pano\", \"VPN\" veya \"uyku vakti\".</string>
+    <string name="search_settings_none">\"%1$s\" için sonuç bulunamadı.</string>
+</resources>

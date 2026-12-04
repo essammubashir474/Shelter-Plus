@@ -1,0 +1,890 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Shelter Plus, round 2. Kept apart from strings.xml so translators can find them. ===== -->
+
+    <!-- Plus tab -->
+    <string name="fragment_plus">Plus</string>
+    <string name="hub_title">Shelter Plus</string>
+    <string name="hub_status_unknown">Abre la pestaña Shelter una vez para conectar con el perfil de trabajo.</string>
+    <string name="hub_status_apps">%1$d apps de trabajo, %2$d suspendidas</string>
+    <string name="hub_status_paused">%1$d en pausa</string>
+    <string name="hub_status_mode">Modo: %1$s</string>
+    <string name="hub_status_focus">Sesión de concentración hasta las %1$s</string>
+    <string name="hub_status_quarantine">%1$d apps en cuarentena</string>
+    <string name="hub_action_freeze_all">Suspender todas</string>
+    <string name="hub_action_unfreeze_all">Reanudar todas</string>
+    <string name="hub_action_focus">Concentrarse</string>
+    <string name="hub_action_mode">Cambiar de modo</string>
+    <string name="hub_section_everyday">Día a día</string>
+    <string name="hub_section_protect">Protección</string>
+    <string name="hub_section_apps_files">Apps y archivos</string>
+    <string name="hub_section_you">Tú</string>
+    <string name="hub_section_help">Ayuda y ajustes</string>
+    <string name="hub_modes">Modos</string>
+    <string name="hub_modes_desc">Trabajo, fin de semana, niños: grupos de apps que cambian juntas</string>
+    <string name="hub_focus">Concentración y tiempo de uso</string>
+    <string name="hub_focus_desc">Límites, sesiones de concentración, hora de dormir, informe semanal</string>
+    <string name="hub_dual">Dos cuentas</string>
+    <string name="hub_dual_desc">Una segunda cuenta de WhatsApp, Telegram o de un juego</string>
+    <string name="hub_notifications">Notificaciones</string>
+    <string name="hub_notifications_desc">En tu reloj, apps silenciadas, historial</string>
+    <string name="hub_quarantine">Cuarentena y privacidad</string>
+    <string name="hub_quarantine_desc">Aísla las apps en las que no confías</string>
+    <string name="hub_work_settings">Ajustes del perfil de trabajo</string>
+    <string name="hub_work_settings_desc">Compartir, privacidad, bloqueo, herramientas</string>
+    <string name="hub_network">Red</string>
+    <string name="hub_network_desc">VPN, bloqueo, filtro de anuncios, uso de datos</string>
+    <string name="hub_apps">Apps e instalación</string>
+    <string name="hub_apps_desc">Reconstruir, tiendas de apps, apps predeterminadas</string>
+    <string name="hub_files">Archivos</string>
+    <string name="hub_files_desc">Sincronizar, enviar, mover, rescatar</string>
+    <string name="hub_automation">Automatización</string>
+    <string name="hub_automation_desc">Reglas, horarios, MacroDroid y Tasker</string>
+    <string name="hub_stats">Estadísticas y logros</string>
+    <string name="hub_stats_desc">Lo que Shelter ha hecho por ti</string>
+    <string name="hub_look">Apariencia</string>
+    <string name="hub_look_desc">Tema, estilo de lista, extras divertidos</string>
+    <string name="hub_health">Diagnóstico</string>
+    <string name="hub_health_desc">Revísalo todo y arréglalo con un toque</string>
+    <string name="hub_help">Ayuda y consejos</string>
+    <string name="hub_help_desc">Guías, recetas, qué se puede hacer</string>
+    <string name="hub_update">Actualizaciones</string>
+    <string name="hub_update_desc">Buscar una versión nueva</string>
+    <string name="hub_settings">Todos los ajustes</string>
+    <string name="hub_settings_desc">Cada interruptor de Shelter</string>
+
+    <!-- Shared -->
+    <string name="plus_none_chosen">Nada todavía</string>
+    <string name="plus_and_more">y %1$d más</string>
+    <string name="plus_no_work_apps">Todavía no hay apps en el perfil de trabajo. Primero clona algunas desde la pestaña Principal.</string>
+    <string name="plus_work_unreachable">Shelter no puede conectar con el perfil de trabajo ahora mismo. Vuelve atrás y abre esta página de nuevo.</string>
+    <string name="plus_minutes_short">%1$d min</string>
+    <string name="plus_hours_short">%1$d h</string>
+    <string name="plus_hours_minutes_short">%1$d h %2$d min</string>
+    <string name="plus_channel">Shelter Plus</string>
+    <string name="plus_notifications_needed">Las notificaciones están desactivadas</string>
+    <string name="plus_notifications_needed_desc">Esta función se basa en mostrar una notificación, y Shelter no tiene permiso para mostrar ninguna. Permite las notificaciones de Shelter Plus en los ajustes del sistema (Información de la app, Notificaciones).</string>
+    <plurals name="plus_days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="many">%1$d días</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string-array name="weekdays">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miércoles</item>
+        <item>Jueves</item>
+        <item>Viernes</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Lun</item>
+        <item>Mar</item>
+        <item>Mié</item>
+        <item>Jue</item>
+        <item>Vie</item>
+        <item>Sáb</item>
+        <item>Dom</item>
+    </string-array>
+
+    <!-- Undo -->
+    <string name="undo_title">Shelter cambió tus apps</string>
+    <string name="undo_frozen">Se suspendieron %1$d apps.</string>
+    <string name="undo_unfrozen">Se reanudaron %1$d apps.</string>
+    <string name="undo_both">Se suspendieron %1$d apps y se reanudaron %2$d.</string>
+    <string name="undo_action">Deshacer</string>
+
+    <!-- Modes -->
+    <string name="modes_title">Modos</string>
+    <string name="modes_intro">Un modo es un grupo de apps de trabajo que van juntas. Al cambiar a un modo, se reanudan sus apps y se suspenden las de tus otros modos. Las apps que no están en ningún modo nunca se tocan. Android solo permite un perfil de trabajo, y los modos son lo más parecido a tener varios.</string>
+    <string name="modes_now">Ahora mismo</string>
+    <string name="modes_current">Modo actual: %1$s</string>
+    <string name="modes_current_desc">Toca para cambiar</string>
+    <string name="modes_none">Sin modo (todas las apps de todos los modos disponibles)</string>
+    <string name="modes_yours">Tus modos</string>
+    <string name="modes_none_yet">Aún no tienes modos. Crea uno con \"Nuevo modo\".</string>
+    <string name="modes_create">Crear un modo</string>
+    <string name="modes_new">Nuevo modo</string>
+    <string name="modes_new_desc">Empieza con una sugerencia o ponle tu propio nombre</string>
+    <string-array name="modes_presets">
+        <item>Trabajo</item>
+        <item>Fin de semana</item>
+        <item>Viaje</item>
+        <item>Niños</item>
+        <item>Otra cosa…</item>
+    </string-array>
+    <string name="modes_name">Nombre del modo</string>
+    <string name="modes_name_hint">Por ejemplo: Gimnasio</string>
+    <string name="modes_apps_title">Apps de trabajo de \"%1$s\"</string>
+    <string name="modes_personal_title">Apps personales de \"%1$s\"</string>
+    <string name="modes_personal_count">Además, %1$d apps personales</string>
+    <string name="modes_personal_needs_shizuku">Las apps personales solo se pueden desactivar y activar mientras Shizuku está en ejecución. Las apps de trabajo funcionan sin él.</string>
+    <string name="modes_scheduled_at">Se activa a las %1$s, %2$s</string>
+    <string name="modes_kids_on">Modo niños: Shelter se bloquea solo, y para salir del modo hace falta tu huella o el bloqueo de pantalla</string>
+    <string name="modes_switch_now">Cambiar a este modo ahora</string>
+    <string name="modes_edit_apps">Elegir sus apps de trabajo</string>
+    <string name="modes_edit_personal">Elegir sus apps personales (con Shizuku)</string>
+    <string name="modes_edit_schedule">Activarlo solo a una hora</string>
+    <string name="modes_kids_turn_on">Convertirlo en modo niños</string>
+    <string name="modes_kids_turn_off">Quitar el modo niños</string>
+    <string name="modes_rename">Cambiar nombre</string>
+    <string name="modes_delete">Eliminar</string>
+    <string name="modes_delete_desc">¿Eliminar el modo \"%1$s\"? Sus apps se quedan como están ahora.</string>
+    <string name="modes_schedule_set">Elegir hora y días</string>
+    <string name="modes_schedule_off">No activarlo solo</string>
+    <string name="modes_schedule_days">¿Qué días?</string>
+    <string name="modes_every_day">todos los días</string>
+    <string name="modes_weekdays">de lunes a viernes</string>
+    <string name="modes_weekends">sábado y domingo</string>
+    <string name="modes_switch_title">Cambiar a</string>
+    <string name="modes_switched">Modo: %1$s</string>
+    <string name="modes_switched_none">Sin modo: todas las apps de los modos están disponibles</string>
+    <string name="modes_kids_leave">Salir del modo niños</string>
+    <string name="modes_more">Más formas de cambiar</string>
+    <string name="modes_more_desc">También puedes cambiar de modo desde la pestaña Plus, el ajuste rápido \"Modo de Shelter\", las reglas (Automatización), la regla del calendario (Concentración) y MacroDroid o Tasker.</string>
+    <string name="modes_private_space">Modos, perfil de trabajo y Espacio privado</string>
+    <string name="modes_private_space_desc">Cuándo es mejor el Espacio privado de Android</string>
+    <string name="modes_private_space_text">Android 15 y posteriores tienen un Espacio privado: un segundo espacio oculto con su propio bloqueo que desaparece de la lista de apps. Se puede usar junto al perfil de trabajo.\n\n• Usa el perfil de trabajo (Shelter) para las apps que usas a menudo: siguen funcionando, muestran notificaciones, se pueden suspender con un horario y pueden compartir archivos con tus apps personales.\n• Usa el Espacio privado para las apps que nadie debe saber que tienes: las oculta por completo mientras está bloqueado, pero sus apps se detienen y no avisan de nada mientras está bloqueado.\n• Los modos te dan varios grupos dentro del único perfil de trabajo que permite Android.\n\nEncontrarás el Espacio privado en Ajustes, Seguridad y privacidad, Espacio privado (el nombre cambia un poco según el fabricante). No todos los teléfonos lo tienen.</string>
+
+    <!-- Quarantine -->
+    <string name="quarantine_intro">Hay apps que tienes que instalar aunque no te fíes de ellas: una mensajería estatal, una superapp, una app de citas o de apuestas. El perfil de trabajo ya las mantiene lejos de tus apps personales. Estos interruptores hacen el muro más grueso.</string>
+    <string name="quarantine_apps">Apps en cuarentena</string>
+    <string name="quarantine_app_desc">Sin cámara, micrófono, ubicación, contactos, teléfono, SMS, dispositivos cercanos ni sensores. Sin internet en segundo plano. Se suspende en cuanto la dejas. Toca para liberarla.</string>
+    <string name="quarantine_add">Poner una app en cuarentena</string>
+    <string name="quarantine_add_desc">Rechaza sus permisos, le corta internet en segundo plano y la suspende cuando la dejas</string>
+    <string name="quarantine_added">La app está en cuarentena. Aún se puede abrir desde la pestaña Shelter o con su icono; entonces tiene internet mientras está en pantalla.\n\nLa suspensión al salir y la regla de internet necesitan \"acceso a datos de uso\" dentro del perfil de trabajo; Shelter lo pide en la página Concentración si falta.</string>
+    <string name="quarantine_release">Liberar</string>
+    <string name="quarantine_release_desc">¿Sacar la app de la cuarentena? Sus permisos vuelven a pedirse, ya no se le corta internet y ya no se suspende cuando la dejas.</string>
+    <string name="quarantine_access_desc">Sin él, Shelter no sabe cuándo una app está en pantalla: las apps limitadas a \"internet solo mientras está abierta\" se quedan sin conexión incluso mientras las usas, y no se borran los datos de las apps de incógnito.</string>
+    <string name="quarantine_walls">Muros para apps concretas</string>
+    <string name="quarantine_fg_net">Internet solo mientras la app está abierta</string>
+    <string name="quarantine_incognito">Incógnito: borrar sus datos al salir</string>
+    <string name="quarantine_disposable">Desechable: eliminarla en una fecha</string>
+    <string name="quarantine_disposable_until">%1$s: hasta el %2$s</string>
+    <string name="quarantine_disposable_when">Eliminar %1$s después de</string>
+    <string name="quarantine_disposable_keep">Conservarla (sin fecha)</string>
+    <string name="quarantine_walls_note">Estas opciones necesitan \"acceso a datos de uso\" dentro del perfil de trabajo para saber qué app está en pantalla. Shelter muestra una pequeña notificación mientras vigila.</string>
+    <string name="quarantine_switches">Interruptores para todas las apps de trabajo</string>
+    <string name="quarantine_mic">Sin micrófono</string>
+    <string name="quarantine_nearby">Sin dispositivos cercanos (búsqueda por Bluetooth y Wi-Fi)</string>
+    <string name="quarantine_sensors">Sin sensores corporales</string>
+    <string name="quarantine_activity">Sin actividad física</string>
+    <string name="quarantine_contacts">Sin contactos</string>
+    <string name="quarantine_calendar">Sin calendario</string>
+    <string name="quarantine_notifications">Sin notificaciones</string>
+    <string name="quarantine_switches_note">La cámara y la ubicación tienen sus propios interruptores en Ajustes del perfil de trabajo, Privacidad y restricciones.</string>
+    <string name="quarantine_strict">Inicio estricto para apps nuevas</string>
+    <string name="quarantine_strict_desc">Las apps que se instalen o se clonen en el perfil de trabajo a partir de ahora empiezan con la cámara, el micrófono, la ubicación y los contactos rechazados. Puedes permitirlos uno a uno más tarde.</string>
+    <string name="quarantine_lockdown">Llamadas, SMS y USB</string>
+    <string name="policy_block_outgoing_calls">Bloquear las llamadas salientes de las apps de trabajo</string>
+    <string name="policy_block_outgoing_calls_desc">Las apps de trabajo no pueden hacer llamadas.</string>
+    <string name="quarantine_lockdown_note">También se intentó bloquear los SMS y la transferencia de archivos por USB: Android solo lo permite en teléfonos de empresa. De todos modos, las apps de trabajo no pueden leer tus SMS.</string>
+    <string name="quarantine_inspect">Mirar más de cerca</string>
+    <string name="quarantine_overview">Qué pueden usar las apps de trabajo</string>
+    <string name="quarantine_overview_desc">Cada app de trabajo y sus permisos, que puedes rechazar con un toque</string>
+    <string name="quarantine_trackers">Rastreadores en apps de trabajo</string>
+    <string name="quarantine_trackers_desc">Bibliotecas de publicidad y analítica integradas en cada app</string>
+    <string name="quarantine_online">Quién usó internet hoy</string>
+    <string name="quarantine_online_desc">Apps de trabajo que enviaron o recibieron datos hoy</string>
+    <string name="quarantine_online_explain">Android cuenta los datos en bloques de unas dos horas, así que esto muestra el día de hoy, no este segundo.</string>
+    <string name="quarantine_online_none">Ninguna app de trabajo usó internet hoy.</string>
+    <string name="quarantine_check_apk">Comprobar un archivo APK</string>
+    <string name="quarantine_check_apk_desc">Quién lo firmó y si coincide con la app que tienes</string>
+    <string name="quarantine_sending">Enviar entre los perfiles</string>
+    <string name="quarantine_strip_location">Quitar la ubicación de las fotos</string>
+    <string name="quarantine_strip_location_desc">\"Enviar al perfil de trabajo / personal\" quita la posición GPS y los datos de la cámara de las imágenes por el camino</string>
+
+    <string name="group_camera">cámara</string>
+    <string name="group_microphone">micrófono</string>
+    <string name="group_location">ubicación</string>
+    <string name="group_contacts">contactos</string>
+    <string name="group_phone">teléfono</string>
+    <string name="group_sms">SMS</string>
+    <string name="group_nearby">dispositivos cercanos</string>
+    <string name="group_sensors">sensores corporales</string>
+    <string name="group_activity">actividad física</string>
+    <string name="group_calendar">calendario</string>
+    <string name="group_media">fotos y archivos</string>
+    <string name="group_notifications">notificaciones</string>
+
+    <string name="permissions_intro">Lo que pidió cada app de trabajo. \"Permitido\" significa que la app puede usarlo ahora, \"pregunta\" que te preguntará primero y \"rechazado\" que Shelter lo rechaza por ti. Toca una app para cambiar qué se rechaza.</string>
+    <string name="permissions_apps">Apps de trabajo</string>
+    <string name="permissions_granted">Permitido: %1$s</string>
+    <string name="permissions_ask">Pregunta: %1$s</string>
+    <string name="permissions_refused">Rechazado: %1$s</string>
+    <string name="permissions_nothing">No pide nada delicado</string>
+    <string name="permissions_refuse_title">Rechazar para %1$s</string>
+
+    <string name="trackers_intro">Shelter busca dentro de cada app de trabajo los nombres de clase de bibliotecas conocidas de publicidad, analítica e informes de errores, sin conexión. Muestra lo que lleva integrado, no si la app lo está usando ahora mismo. El análisis tarda un poco la primera vez.</string>
+    <string name="trackers_scanning">Analizando las apps de trabajo…</string>
+    <string name="trackers_found">Apps con rastreadores</string>
+    <string name="trackers_none_found">No hay rastreadores conocidos en tus apps de trabajo.</string>
+    <string name="trackers_clean">Sin rastreadores conocidos</string>
+    <plurals name="trackers_app_title">
+        <item quantity="one">%1$s: %2$d rastreador</item>
+        <item quantity="many">%1$s: %2$d rastreadores</item>
+        <item quantity="other">%1$s: %2$d rastreadores</item>
+    </plurals>
+    <string name="trackers_ads">Publicidad: %1$s</string>
+    <string name="trackers_stats">Analítica y perfiles: %1$s</string>
+    <string name="trackers_crash">Informes de errores: %1$s</string>
+    <string name="trackers_next">Qué puedes hacer</string>
+    <string name="trackers_next_desc">Pon en cuarentena una app llena de rastreadores, dale internet solo mientras está abierta o activa el filtro de anuncios y rastreadores en la página Red.</string>
+
+    <string name="apk_check_not_apk">Esto no es un archivo de app de Android (APK).</string>
+    <string name="apk_check_app">%1$s\n%2$s, versión %3$s</string>
+    <string name="apk_check_signer">Firmado con (SHA-256):</string>
+    <string name="apk_check_not_installed">Esta app aún no está en tu teléfono, así que no hay nada con qué comparar. Si puedes, compara la huella de arriba con la web del desarrollador.</string>
+    <string name="apk_check_same_signer">Firmado por el mismo desarrollador que la copia que tienes.</string>
+    <string name="apk_check_older">Es una versión más antigua que la que tienes.</string>
+    <string name="apk_check_different_signer">Atención: lo firmó alguien distinto al de la copia que tienes. Este archivo no viene del mismo desarrollador o se ha modificado. Android no lo instalará encima de tu copia.</string>
+
+    <string name="disposable_removed_title">Se eliminó %1$s</string>
+    <string name="disposable_removed_desc">Le llegó su fecha. Era desechable.</string>
+    <string name="disposable_frozen_title">Se suspendió %1$s</string>
+    <string name="disposable_confirm_desc">Le llegó su fecha. Ahora está suspendida. Toca aquí para eliminarla definitivamente (Android te pedirá que lo confirmes).</string>
+    <string name="disposable_frozen_desc">Le llegó su fecha, pero Android no dejó que Shelter la eliminara sin preguntar. Desinstálala desde la pestaña Shelter cuando quieras.</string>
+
+    <!-- Focus -->
+    <string name="focus_intro">Suspender es el \"no abras esto\" más fuerte que existe en Android. Estas herramientas lo usan para devolverte tu tiempo.</string>
+    <string name="focus_access">Se necesita acceso a datos de uso</string>
+    <string name="focus_access_give">Dar a Shelter acceso a datos de uso</string>
+    <string name="focus_access_desc">Los límites, la regla del calendario, las estadísticas y la limpieza necesitan \"acceso a datos de uso\" dentro del perfil de trabajo. Si Shizuku está en ejecución, Shelter se lo da a sí mismo.</string>
+    <string name="focus_session">Sesión de concentración</string>
+    <string name="focus_session_start">Iniciar una sesión de concentración</string>
+    <string name="focus_session_start_desc">Suspende la lista de suspensión automática durante un rato y luego te devuelve las apps</string>
+    <string name="focus_session_running">Concentración hasta las %1$s</string>
+    <string name="focus_session_stop_desc">Toca para terminarla antes</string>
+    <string name="focus_start_title">Concentrarse durante</string>
+    <string name="focus_for_minutes">%1$d minutos</string>
+    <string name="focus_started">%1$d apps suspendidas durante %2$d minutos.</string>
+    <string name="focus_nothing_to_freeze">No hay nada que suspender: primero añade apps a la lista de suspensión automática (mantén pulsada una app en la pestaña Shelter).</string>
+    <string name="focus_running_title">Sesión de concentración en curso</string>
+    <string name="focus_running_desc">Hasta las %1$s.</string>
+    <string name="focus_stop">Terminar ahora</string>
+    <string name="focus_keep">Seguir</string>
+    <string name="focus_done_title">Sesión de concentración terminada</string>
+    <string name="focus_done_desc">%1$d apps han vuelto. ¡Bien hecho!</string>
+    <string name="focus_limits">Límites diarios</string>
+    <string name="focus_limit_add">Añadir un límite diario</string>
+    <string name="focus_limit_add_desc">Cuando se acaba el tiempo, la app queda en pausa hasta medianoche</string>
+    <string name="focus_limit_for">Límite diario para %1$s</string>
+    <string name="focus_limit_remove">Sin límite</string>
+    <string name="focus_limit_summary">Límite de %1$s al día; hoy llevas %2$s</string>
+    <string name="focus_limit_reached_today">Agotado por hoy: en pausa hasta medianoche</string>
+    <string name="limit_reached_title">Se acabó el tiempo de %1$s</string>
+    <string name="limit_reached_desc">Tu límite de %1$d minutos para hoy se ha agotado. La app está en pausa hasta medianoche.</string>
+    <string name="focus_friction">Reanudar con espera</string>
+    <string name="focus_friction_apps">Apps que te hacen esperar</string>
+    <string name="focus_friction_desc">Cuando reanudas una de estas en Shelter, te pide que esperes diez segundos antes. Lo justo para cambiar de idea.</string>
+    <string name="focus_bedtime">Hora de dormir</string>
+    <string name="focus_bedtime_times">Suspender por la noche, reanudar por la mañana</string>
+    <string name="focus_bedtime_off">Desactivado</string>
+    <string name="focus_bedtime_on">Suspende a las %1$s y reanuda a las %2$s (la lista de suspensión automática)</string>
+    <string name="focus_bedtime_set">Elegir las horas</string>
+    <string name="focus_bedtime_clear">Desactivar</string>
+    <string name="focus_bedtime_freeze_at">Suspender a las</string>
+    <string name="focus_bedtime_unfreeze_at">Reanudar a las</string>
+    <string name="focus_bedtime_skip">Saltar esta noche</string>
+    <string name="focus_bedtime_skip_desc">Esta noche no se suspende nada; mañana funciona como siempre</string>
+    <string name="focus_calendar">Durante las reuniones</string>
+    <string name="focus_calendar_mode">Modo mientras dura un evento del calendario de trabajo</string>
+    <string name="focus_calendar_off">Desactivado</string>
+    <string name="focus_calendar_desc">Mientras dura un evento de un calendario del perfil de trabajo, Shelter cambia a este modo y después vuelve. Los eventos marcados como \"disponible\" y los de todo el día no cuentan.</string>
+    <string name="focus_looking_back">Mirando atrás</string>
+    <string name="focus_weekly">Informe semanal</string>
+    <string name="focus_weekly_desc">Los domingos por la tarde: tu tiempo en apps de trabajo esta semana</string>
+    <string name="weekly_title">Tu semana en apps de trabajo</string>
+    <string name="weekly_desc">%1$d h %2$d min en total. La que más: %3$s.</string>
+    <string name="focus_today">Tiempo en apps de trabajo hoy</string>
+    <string name="focus_today_desc">Por app, desde medianoche</string>
+    <string name="focus_week">Tiempo en apps de trabajo esta semana</string>
+    <string name="focus_week_desc">Por app, los últimos 7 días</string>
+    <string name="focus_usage_total">Total: %1$s</string>
+    <string name="focus_usage_none">Nada todavía.</string>
+    <string name="focus_cleanup">Sugerencias de limpieza</string>
+    <string name="focus_cleanup_desc">Apps de trabajo que no has abierto en un mes</string>
+    <string name="focus_cleanup_found">Sin abrir en 30 días</string>
+    <string name="focus_cleanup_freeze">Suspender estas</string>
+    <string name="focus_cleanup_none">Todas las apps de trabajo se usaron en los últimos 30 días.</string>
+
+    <!-- Statistics -->
+    <string name="stats_intro">Se cuenta solo en tu teléfono. No se envía nada a ningún sitio.</string>
+    <string name="stats_numbers">Cifras</string>
+    <string name="stats_since">Contando desde el %1$s</string>
+    <string name="stats_nothing_yet">Aún no se ha contado nada. Suspende una app o inicia una sesión de concentración.</string>
+    <string name="stats_freezes">Apps suspendidas</string>
+    <string name="stats_unfreezes">Apps reanudadas</string>
+    <string name="stats_focus_minutes">Minutos en sesiones de concentración</string>
+    <string name="stats_focus_sessions">Sesiones de concentración</string>
+    <string name="stats_mode_switches">Cambios de modo</string>
+    <string name="stats_clones">Apps clonadas</string>
+    <string name="stats_limits">Límites diarios alcanzados</string>
+    <string name="stats_quarantined">Apps puestas en cuarentena</string>
+    <string name="stats_files">Archivos enviados al otro perfil</string>
+    <string name="stats_blocked">Anuncios y rastreadores bloqueados</string>
+    <string name="stats_shakes">Sacudidas</string>
+    <string name="stats_achievements">Logros</string>
+    <string name="stats_achievements_count">Logros: %1$d de %2$d</string>
+    <string name="stats_unlocked">Desbloqueado</string>
+    <string name="stats_week">Tiempo en apps de trabajo, últimos 7 días</string>
+    <string name="stats_data_week">Datos de las apps de trabajo, últimos 7 días</string>
+    <string name="ach_first_freeze">Primera suspensión</string>
+    <string name="ach_first_freeze_desc">Suspende una app por primera vez</string>
+    <string name="ach_freezer">Congelador</string>
+    <string name="ach_freezer_desc">Suspende apps 100 veces</string>
+    <string name="ach_ice_age">Edad de hielo</string>
+    <string name="ach_ice_age_desc">Suspende apps 1000 veces</string>
+    <string name="ach_first_focus">Respira hondo</string>
+    <string name="ach_first_focus_desc">Termina tu primera sesión de concentración</string>
+    <string name="ach_deep_work">Trabajo profundo</string>
+    <string name="ach_deep_work_desc">Pasa 10 horas en sesiones de concentración</string>
+    <string name="ach_shapeshifter">Cambiaformas</string>
+    <string name="ach_shapeshifter_desc">Cambia de modo 10 veces</string>
+    <string name="ach_collector">Coleccionista</string>
+    <string name="ach_collector_desc">Clona 5 apps</string>
+    <string name="ach_quarantine">Guardián</string>
+    <string name="ach_quarantine_desc">Pon una app en cuarentena</string>
+    <string name="ach_limit">Suficiente por hoy</string>
+    <string name="ach_limit_desc">Alcanza un límite diario</string>
+    <string name="ach_courier">Mensajero</string>
+    <string name="ach_courier_desc">Envía 10 archivos entre los perfiles</string>
+    <string name="ach_wall">Gran muralla</string>
+    <string name="ach_wall_desc">Bloquea 1000 consultas de anuncios y rastreadores</string>
+    <string name="ach_shake">Agitado, no revuelto</string>
+    <string name="ach_shake_desc">Suspende apps agitando el teléfono</string>
+
+    <!-- Seasons -->
+    <string name="season_ramadan">Ramadán Kareem</string>
+    <string name="season_eid">Eid Mubarak</string>
+    <string name="season_lunar_new_year">Feliz Año Nuevo Lunar</string>
+    <string name="season_diwali">Feliz Diwali</string>
+    <string name="season_nowruz">Feliz Nowruz</string>
+    <string name="season_christmas">Feliz Navidad</string>
+    <string name="season_new_year">Feliz Año Nuevo</string>
+
+    <!-- Work hub -->
+    <string name="work_hub_intro">Todo lo que cambia el propio perfil de trabajo: qué puede pasar de un perfil a otro, qué pueden hacer las apps de trabajo, cómo se bloquea el perfil, su red y el resumen.</string>
+
+    <!-- Code relay -->
+    <string name="code_copied">Código %1$s copiado. Pégalo en la app que lo pidió.</string>
+    <string name="code_relay_label">Shelter Plus: códigos para apps de trabajo</string>
+    <string name="code_found_title">Código %1$s</string>
+    <string name="code_found_desc">De %1$s. Cópialo y pégalo en la app de trabajo que lo está esperando.</string>
+    <string name="code_copy">Copiar</string>
+
+    <!-- Cloning from Plus pages -->
+    <string name="clone_sms_title">¿Necesita SMS?</string>
+    <string name="clone_sms_desc">%1$s puede leer mensajes de texto. Android nunca deja que las apps del perfil de trabajo lean SMS, así que una verificación por SMS no se rellenará sola allí. Activa \"Códigos para apps de trabajo\" (Dos cuentas) para copiar los códigos a mano, o deja las apps de bancos y pagos en tu perfil personal.</string>
+    <string name="clone_sms_anyway">Clonar igualmente</string>
+    <plurals name="clone_done">
+        <item quantity="one">%1$d app está ahora en el perfil de trabajo.</item>
+        <item quantity="many">%1$d apps están ahora en el perfil de trabajo.</item>
+        <item quantity="other">%1$d apps están ahora en el perfil de trabajo.</item>
+    </plurals>
+    <string name="clone_some_failed">Sin clonar</string>
+
+    <!-- Two accounts -->
+    <string name="dual_intro">El perfil de trabajo es un segundo espacio con su propia copia de cada app. Esa copia puede iniciar sesión con otra cuenta: un segundo número de WhatsApp, un Instagram del trabajo, una segunda cuenta de un juego, una segunda cuenta de conductor.</string>
+    <string name="dual_whatsapp">Un segundo WhatsApp</string>
+    <string name="dual_whatsapp_missing">Primero instala WhatsApp o WhatsApp Business en tu perfil personal.</string>
+    <string name="dual_step_clone">1. Pon %1$s en el perfil de trabajo</string>
+    <string name="dual_step_clone_desc">Toca para clonarlo. Tu WhatsApp personal no se toca.</string>
+    <string name="dual_step_done">1. %1$s está en el perfil de trabajo</string>
+    <string name="dual_step_done_desc">Ábrelo desde la pestaña Shelter o con su icono con la insignia de trabajo.</string>
+    <string name="dual_step_verify">2. Verifica el segundo número</string>
+    <string name="dual_step_verify_desc">WhatsApp envía un código por SMS o con una llamada. La copia de trabajo no puede leer SMS, así que escribe el código tú mismo o activa \"Códigos para apps de trabajo\" más abajo para tener un botón Copiar.</string>
+    <string name="dual_step_notify">3. Permite sus notificaciones</string>
+    <string name="dual_step_notify_desc">La copia de trabajo pide permiso para las notificaciones la primera vez que se abre. Si los mensajes llegan tarde, consulta Notificaciones, Ajustes de batería del teléfono.</string>
+    <string name="dual_codes">Códigos para apps de trabajo</string>
+    <string name="dual_code_relay">Copiar códigos de verificación</string>
+    <string name="dual_code_relay_desc">Cuando llega a tu perfil personal un mensaje con un código, Shelter muestra un botón \"Copiar\". Pega el código en la app de trabajo.</string>
+    <string name="dual_code_access">Shelter necesita acceso a notificaciones en tu perfil personal para ver los códigos que llegan. En la siguiente pantalla, activa \"Shelter Plus: códigos para apps de trabajo\".</string>
+    <string name="dual_code_open_settings">Abrir el ajuste</string>
+    <string name="dual_code_no_access">Falta el acceso a notificaciones, así que aún no se encuentra ningún código.</string>
+    <string name="dual_code_privacy">Shelter solo busca un código en cada notificación nueva, no guarda nada y no envía nada a ningún sitio. Para esto no usa internet.</string>
+    <string name="dual_sets">Grupos listos</string>
+    <string name="dual_set_messaging">Mensajería</string>
+    <string name="dual_set_social">Redes sociales y citas</string>
+    <string name="dual_set_driver">Conductores y repartos</string>
+    <string name="dual_set_games">Juegos</string>
+    <string name="dual_set_none">Ninguna de estas está instalada en tu perfil personal</string>
+    <string name="dual_set_all_there">Todas las tuyas ya están en el perfil de trabajo</string>
+    <string name="dual_set_offer">Se pueden añadir: %1$s</string>
+    <string name="dual_clone_chosen">Clonar</string>
+    <string name="dual_labels">Distinguir las dos copias</string>
+    <string name="dual_label_add">Ponerle un nombre a una copia de trabajo</string>
+    <string name="dual_label_add_desc">Se muestra junto a su nombre en Shelter, por ejemplo \"WhatsApp (tienda)\"</string>
+    <string name="dual_label_for">Nombre para %1$s</string>
+    <string name="dual_label_hint">Por ejemplo: tienda</string>
+    <string name="dual_label_shown">Se muestra como \"(%1$s)\"</string>
+    <string name="dual_compat">Qué funciona</string>
+    <string name="dual_compat_list">Límites conocidos de las copias de trabajo</string>
+    <string name="dual_compat_list_desc">Bancos, pagos, relojes, coches</string>
+    <string name="dual_compat_text">• Apps que verifican por SMS (muchos bancos, UPI y apps de pago): la copia de trabajo no puede leer SMS. Escribe el código, usa \"Copiar códigos de verificación\" o deja la app en el perfil personal.\n• Pagar acercando el teléfono: Android solo deja pagar a un perfil a la vez; Ajustes tiene un \"Servicio de pago ficticio\" para monederos del perfil de trabajo.\n• Las apps de reloj inteligente del perfil personal no ven las notificaciones de trabajo: usa \"En tu reloj\" en Notificaciones.\n• Android Auto y otras pantallas de coche parecidas solo muestran apps personales.\n• Algunas apps se niegan a funcionar en cualquier perfil de trabajo y lo dicen. Nada en Shelter puede cambiar eso.\n• Cuentas: cada copia inicia sesión por su cuenta. Cerrar sesión en una no afecta a la otra.</string>
+
+    <!-- Notifications -->
+    <string name="notif_intro">Notificaciones de las apps de trabajo: en tu reloj inteligente, silenciadas app por app y guardadas en un historial con búsqueda en tu teléfono.</string>
+    <string name="notif_access">Se necesita acceso a notificaciones</string>
+    <string name="notif_access_give">Dar a Shelter acceso a notificaciones en el perfil de trabajo</string>
+    <string name="notif_access_desc">Si Shizuku está en ejecución, Shelter lo hace solo</string>
+    <string name="notif_access_explain">En la siguiente pantalla, activa \"Shelter Plus: notificaciones de trabajo\" (la que tiene la insignia de trabajo).</string>
+    <string name="notif_watch">En tu reloj</string>
+    <string name="notif_relay">Mostrar notificaciones de trabajo en el perfil personal</string>
+    <string name="notif_relay_desc">Así también las ven las apps de reloj, las del coche y otros lectores del perfil personal. Al tocar una se abre la app de trabajo.</string>
+    <string name="notif_relay_needs_sync">Esto usa la conexión entre los dos perfiles que \"Sincronizar capturas del trabajo\" mantiene abierta. Actívalo también (Ajustes), o no se pasará nada.</string>
+    <string name="notif_relay_no_link">Ahora mismo no hay conexión con el perfil personal. Activa \"Sincronizar capturas del trabajo\" en Ajustes.</string>
+    <string name="relay_channel">Notificaciones de trabajo (copias)</string>
+    <string name="relay_channel_desc">Copias de las notificaciones de trabajo, para relojes y otros lectores del perfil personal</string>
+    <string name="relay_subtext">Trabajo</string>
+    <string name="work_listener_label">Shelter Plus: notificaciones de trabajo</string>
+    <string name="notif_mute">Silenciar apps</string>
+    <string name="notif_mute_apps">Apps de trabajo silenciadas</string>
+    <string name="notif_mute_desc">Sus notificaciones desaparecen en cuanto llegan, mientras las apps siguen funcionando. Suspenderlas también las silencia, pero además las detiene.</string>
+    <string name="notif_history">Historial</string>
+    <string name="notif_history_keep">Guardar un historial</string>
+    <string name="notif_history_keep_desc">Las últimas 200 notificaciones de trabajo, solo en este teléfono</string>
+    <string name="notif_search">Buscar en el historial</string>
+    <string name="notif_search_desc">Encuentra una notificación que descartaste</string>
+    <string name="notif_search_for">Mostrando: \"%1$s\". Toca para cambiar.</string>
+    <string name="notif_search_hint">Una palabra de la notificación</string>
+    <string name="notif_history_empty">Nada todavía.</string>
+    <string name="notif_history_no_access">El historial empieza cuando Shelter tenga acceso a notificaciones en el perfil de trabajo.</string>
+    <string name="notif_history_clear">Borrar el historial</string>
+    <string name="notif_help">Notificaciones que llegan tarde o no llegan</string>
+    <string name="notif_battery">Ajustes de batería del teléfono</string>
+    <string name="notif_battery_desc">Para que el sistema no duerma las apps de trabajo</string>
+    <string name="notif_settings">Notificaciones de Shelter</string>
+    <string name="notif_settings_desc">Silencia las que no quieras</string>
+
+    <string name="battery_intro">Muchos teléfonos detienen apps en segundo plano para ahorrar batería. Entonces las apps de trabajo reciben sus mensajes tarde o nunca. Da a Shelter y a tus apps de trabajo importantes permiso para funcionar en segundo plano, en los dos perfiles.</string>
+    <string name="battery_your_phone">En tu %1$s</string>
+    <string name="battery_honor">Ajustes, Batería, Inicio de aplicaciones: busca Shelter y las apps de trabajo (las que tienen la insignia del maletín), desactiva \"Gestionar automáticamente\" y permite el inicio automático, el inicio secundario y la ejecución en segundo plano.</string>
+    <string name="battery_xiaomi">Ajustes, Aplicaciones, Administrar aplicaciones: abre Shelter y cada app de trabajo importante, activa Inicio automático y pon Ahorro de batería en \"Sin restricciones\".</string>
+    <string name="battery_samsung">Ajustes, Batería, Límites de uso en segundo plano: añade Shelter y tus apps de trabajo a \"Aplicaciones que nunca se suspenden\" y asegúrate de que \"Poner aplicaciones no usadas en suspensión\" no las incluya.</string>
+    <string name="battery_oppo">Ajustes, Batería, Gestión de batería de aplicaciones (o Más ajustes): permite la actividad en segundo plano y el inicio automático para Shelter y tus apps de trabajo.</string>
+    <string name="battery_vivo">Ajustes, Batería, Gestión del consumo en segundo plano: permite un consumo alto en segundo plano para Shelter y tus apps de trabajo.</string>
+    <string name="battery_pixel">Ajustes, Aplicaciones, Shelter (y cada app de trabajo), Uso de batería de la aplicación: elige \"Sin restricciones\".</string>
+    <string name="battery_other">Busca en Ajustes, Batería o Aplicaciones algo como \"actividad en segundo plano\", \"inicio automático\" u \"optimización de batería\", y permítelo para Shelter y tus apps de trabajo, en los dos perfiles.</string>
+    <string name="battery_open">Abrir los ajustes</string>
+    <string name="battery_open_optimization">Optimización de batería</string>
+    <string name="battery_open_optimization_desc">La lista donde se permite a las apps funcionar sin restricciones</string>
+    <string name="battery_open_app_info">Información de la app de Shelter</string>
+    <string name="battery_open_app_info_desc">Ajustes de batería y segundo plano de Shelter</string>
+    <string name="battery_open_work_apps">Apps de trabajo</string>
+    <string name="battery_open_work_apps_desc">Abre la página Gestionar de una app de trabajo en la pestaña Shelter y luego \"Información de la app de la copia de trabajo\"</string>
+
+    <!-- Lists -->
+    <string name="list_banner_ok">Entendido</string>
+    <string name="list_banner_main">Tus apps personales. Toca una para poner una copia en el perfil de trabajo, o para ver más.</string>
+    <string name="list_banner_work">Apps del perfil de trabajo (las que tienen la insignia del maletín). Toca una para suspenderla, abrirla o gestionarla.</string>
+    <string name="list_banner_work_swipe">Apps del perfil de trabajo (las que tienen la insignia del maletín). Toca una para ver sus opciones; desliza a la izquierda para suspenderla o reanudarla, y a la derecha para abrirla.</string>
+    <string name="swipe_open">Abrir</string>
+    <string name="swipe_freeze">Suspender</string>
+    <string name="swipe_unfreeze">Reanudar</string>
+    <string name="swipe_cannot_open">Esta app no tiene ninguna pantalla que abrir.</string>
+    <string name="friction_title">¿Reanudar %1$s?</string>
+    <string name="friction_wait">Elegiste esperar antes de abrir esta. %1$d…</string>
+    <string name="friction_ready">¿Aún la quieres? Adelante.</string>
+    <string name="friction_go">Reanudar</string>
+    <string name="friction_skip">Dejarla suspendida</string>
+
+    <!-- Look and feel -->
+    <string name="look_intro">Haz que Shelter se vea y se sienta como te gusta.</string>
+    <string name="look_theme">Tema</string>
+    <string name="look_theme_mode">Claro u oscuro</string>
+    <string-array name="look_themes">
+        <item>Seguir al sistema</item>
+        <item>Claro</item>
+        <item>Oscuro</item>
+    </string-array>
+    <string name="look_theme_note">En Android 12 y posteriores, Shelter toma sus colores de tu fondo de pantalla. El modo oscuro usa grises oscuros suaves, para que las tarjetas y los botones se vean bien.</string>
+    <string name="look_lists">Listas de apps</string>
+    <string name="look_grid">Cuadrícula de iconos</string>
+    <string name="look_grid_desc">Como un cajón de apps en lugar de una lista</string>
+    <string name="look_compact">Filas compactas</string>
+    <string name="look_compact_desc">Filas más pequeñas sin el nombre del paquete, para ver más apps a la vez</string>
+    <string name="look_swipe">Acciones al deslizar</string>
+    <string name="look_swipe_desc">Desliza a la izquierda para suspender o reanudar, a la derecha para abrir</string>
+    <string name="look_grey">Iconos grises para apps suspendidas</string>
+    <string name="look_grey_desc">Las apps suspendidas y en pausa se ven como tal</string>
+    <string name="look_banners">Volver a mostrar los consejos sobre las listas</string>
+    <string name="look_banners_desc">Las explicaciones cortas que cerraste con \"Entendido\"</string>
+    <string name="look_banners_done">Se mostrarán de nuevo la próxima vez que abras Shelter.</string>
+    <string name="look_lists_note">Los cambios en las listas se verán la próxima vez que abras Shelter.</string>
+    <string name="look_fun">Diversión</string>
+    <string name="look_egg">Huevo que eclosiona</string>
+    <string name="look_egg_desc">Aparece un huevito cuando reanudas una app</string>
+    <string name="look_haptics">Vibración</string>
+    <string name="look_haptics_desc">Una vibración corta al deslizar o suspender</string>
+    <string name="look_sounds">Clics</string>
+    <string name="look_sounds_desc">Un clic suave al deslizar</string>
+    <string name="look_seasonal">Felicitaciones festivas</string>
+    <string name="look_seasonal_desc">Ramadán, Eid, Diwali, Año Nuevo Lunar, Nowruz, Navidad y Año Nuevo en la pestaña Plus</string>
+    <string name="look_shake">Agitar para suspender</string>
+    <string name="look_shake_desc">Agita el teléfono con fuerza dos veces para suspender la lista de suspensión automática. Puedes deshacerlo desde la notificación.</string>
+    <string name="look_disguise">Disfraz</string>
+    <string name="look_calculator">El disfraz es una calculadora que funciona</string>
+    <string name="look_calculator_desc">Cuando Shelter está disfrazado (Bloqueo y seguridad), su icono abre una calculadora de verdad. Escribe tu código y \"=\" para abrir Shelter.</string>
+    <string name="look_calc_code">Código secreto</string>
+    <string name="look_calc_code_hint">Al menos 3 cifras</string>
+    <string name="look_calc_code_short">Usa al menos 3 cifras.</string>
+    <string name="look_calc_code_change">Toca para cambiarlo</string>
+    <string name="look_decoy">Señuelo para desconocidos</string>
+    <string name="look_decoy_desc">Si alguien falla el bloqueo de Shelter, ve una calculadora normal en lugar de una puerta cerrada</string>
+    <string name="look_disguise_note">El disfraz se activa en Ajustes del perfil de trabajo, Bloqueo y seguridad, Shelter en sí.</string>
+    <string name="calc_error">Error</string>
+
+    <!-- Apps and installing -->
+    <string name="apps_intro">Llevar apps al perfil de trabajo y mantenerlas en orden.</string>
+    <string name="apps_new">Apps personales nuevas</string>
+    <string name="apps_new_found">%1$d apps nuevas desde la última vez que miraste</string>
+    <string name="apps_new_not_now">Ahora no</string>
+    <string name="apps_ask_new">Preguntar por las apps nuevas</string>
+    <string name="apps_ask_new_desc">Cuando abres Shelter después de instalar una app, te ofrece ponerla también en el perfil de trabajo</string>
+    <string name="apps_new_dialog_title">Apps nuevas</string>
+    <string name="apps_new_dialog">Instalaste %1$s. ¿Poner también una copia en el perfil de trabajo?</string>
+    <string name="apps_new_dialog_show">Mostrar</string>
+    <string name="apps_rebuild">Reconstruir el perfil de trabajo desde una lista</string>
+    <string name="apps_rebuild_file">Elegir una lista de apps</string>
+    <string name="apps_rebuild_file_desc">La lista que exporta Shelter (Resumen, copia de seguridad y ayuda), la lista del selector de Shelter Plus o cualquier texto con nombres de paquete. Se clona todo lo de la lista que esté instalado en tu perfil personal.</string>
+    <string name="apps_rebuild_nothing">Todo lo de la lista ya está en el perfil de trabajo.</string>
+    <string name="apps_rebuild_missing">Estas apps están en la lista, pero no están instaladas en tu perfil personal. Instálalas primero (o instálalas directamente en el perfil de trabajo):</string>
+    <string name="apps_rebuild_continue">Clonar las demás</string>
+    <string name="apps_defaults">Apps predeterminadas en el perfil de trabajo</string>
+    <string name="apps_default_browser">Navegador para los enlaces de las apps de trabajo</string>
+    <string name="apps_default_mail">App de correo</string>
+    <string name="apps_default_maps">App de mapas</string>
+    <string name="apps_default_ask">Preguntar cada vez (decide Android)</string>
+    <string name="apps_default_none">Aún no hay ninguna app de este tipo en el perfil de trabajo.</string>
+    <string name="apps_stores">Tiendas de apps en el perfil de trabajo</string>
+    <string name="apps_store_there">Ya está en el perfil de trabajo</string>
+    <string name="apps_store_clone">Instalada en tu perfil personal: toca para clonarla</string>
+    <string name="apps_store_get">No instalada: toca para abrir su web en el navegador del perfil de trabajo</string>
+    <string name="apps_install">Instalación</string>
+    <string name="apps_from_link">Instalar desde un enlace</string>
+    <string name="apps_from_link_desc">Pega la dirección de un APK o de una página de descarga; se abre en el navegador del perfil de trabajo, así la descarga acaba allí</string>
+    <string name="apps_updates_downloads">Actualizaciones en Download</string>
+    <string name="apps_updates_downloads_desc">Archivos APK más nuevos en tu carpeta Download para apps que solo están en el perfil de trabajo</string>
+    <string name="apps_updates_needs_shizuku">Esto instala a través de Shizuku. Inicia Shizuku y activa \"Clonar apps con Shizuku\" en Ajustes.</string>
+    <string name="apps_updates_needs_files">Shelter necesita acceso a todos los archivos de tu perfil personal para mirar en Download. Activa la Pasarela de archivos (Ajustes), que lo pide, o instala la actualización con \"Instalar APK dentro de Shelter\".</string>
+    <string name="apps_updates_none">No hay archivos APK más nuevos en Download para apps que solo están en el perfil de trabajo.</string>
+    <string name="apps_updates_found">Instalar una actualización</string>
+
+    <!-- Updates -->
+    <string name="update_intro">Shelter Plus se actualiza en GitHub. Puede buscar una versión nueva e instalártela.</string>
+    <string name="update_this">Este teléfono</string>
+    <string name="update_installed">Instalada: %1$s</string>
+    <string name="update_check">Buscar actualizaciones</string>
+    <string name="update_check_desc">Pregunta a GitHub cuál es la versión más nueva</string>
+    <string name="update_checking">Comprobando…</string>
+    <string name="update_latest">Tienes la versión más nueva</string>
+    <string name="update_latest_desc">La más nueva en GitHub es la %1$s. Toca para volver a comprobar.</string>
+    <string name="update_new">Ya está disponible la versión %1$s</string>
+    <string name="update_new_desc">Toca para descargarla e instalarla. Tu perfil de trabajo y tus ajustes se conservan.</string>
+    <string name="update_whats_new">Novedades</string>
+    <string name="update_error">No se pudo comprobar: %1$s</string>
+    <string name="update_no_apk">Esta versión aún no tiene el archivo de la app. Inténtalo más tarde.</string>
+    <string name="update_confirm">¿Descargar %1$s de GitHub e instalarla? Android mostrará su pantalla de instalación; confirma allí. Shelter se cerrará un momento y volverá.</string>
+    <string name="update_install">Descargar e instalar</string>
+    <string name="update_downloading">Descargando…</string>
+    <string name="update_installing">Pasándola al instalador de Android…</string>
+    <string name="update_wrong_file">La descarga no es Shelter Plus. No se instaló nada.</string>
+    <string name="update_wrong_signer">La descarga no está firmada por el desarrollador de Shelter Plus. No se instaló nada.</string>
+    <string name="update_not_newer">La descarga no es más nueva que la versión que tienes. No se instaló nada.</string>
+    <string name="update_failed_title">La actualización no se instaló</string>
+    <string name="update_ready_title">Actualización lista</string>
+    <string name="update_tap_to_install">Toca para instalarla.</string>
+    <string name="update_available_title">Ya está disponible Shelter Plus %1$s</string>
+    <string name="update_available_desc">Toca para ver las novedades e instalarla.</string>
+    <string name="update_auto_title">Automáticamente</string>
+    <string name="update_auto">Comprobar una vez al día</string>
+    <string name="update_auto_desc">Una notificación te avisa cuando hay una versión nueva. Desactivado: Shelter solo comprueba cuando tocas \"Buscar actualizaciones\".</string>
+    <string name="update_other">Otras formas</string>
+    <string name="update_obtainium">Recibir actualizaciones con Obtainium</string>
+    <string name="update_obtainium_desc">Obtainium es una app gratuita que mantiene al día las apps de GitHub</string>
+    <string name="update_obtainium_missing">Obtainium no está instalado. ¿Abrir su página de descarga?</string>
+    <string name="update_obtainium_get">Abrir</string>
+    <string name="update_releases">Todas las versiones</string>
+    <string name="update_releases_desc">Abre la página de versiones en tu navegador</string>
+    <string name="update_privacy">Shelter Plus solo se conecta a internet para esto, solo a github.com y solo cuando tocas \"Buscar actualizaciones\" o si activaste la comprobación diaria. Una descarga solo se instala si está firmada por el mismo desarrollador que la app que tienes.</string>
+
+    <!-- Crash report -->
+    <string name="crash_title">Shelter Plus se detuvo la última vez</string>
+    <string name="crash_desc">Lo sentimos. En tu teléfono hay un breve informe de lo que falló. ¿Quieres compartirlo (por ejemplo, por correo o en GitHub) para que se pueda arreglar? Contiene el error y el modelo de tu teléfono, nada más.</string>
+    <string name="crash_share">Compartir el informe</string>
+    <string name="crash_ignore">No, gracias</string>
+
+    <!-- Health check -->
+    <string name="health_summary">Resultado</string>
+    <string name="health_checks">Comprobaciones</string>
+    <string name="health_tap_to_fix">Toca para arreglarlo.</string>
+    <string name="health_all_good">Todo parece estar bien</string>
+    <string name="health_all_good_desc">Shelter Plus tiene lo que necesita para las funciones que usas.</string>
+    <plurals name="health_problems">
+        <item quantity="one">%1$d cosa necesita tu atención</item>
+        <item quantity="many">%1$d cosas necesitan tu atención</item>
+        <item quantity="other">%1$d cosas necesitan tu atención</item>
+    </plurals>
+    <string name="health_problems_desc">Toca las filas marcadas de abajo para arreglarlas.</string>
+    <string name="health_recheck">Volver a comprobar</string>
+    <string name="health_profile">Perfil de trabajo</string>
+    <string name="health_profile_ok">Shelter gestiona el perfil de trabajo y puede conectar con él.</string>
+    <string name="health_profile_bad">Shelter no puede conectar con el perfil de trabajo. Abre la pestaña Shelter una vez o reinicia el teléfono.</string>
+    <string name="health_restart">Ningún reinicio pendiente</string>
+    <string name="health_restart_desc">Después de una actualización, algunos ajustes de bloqueo necesitan que reinicies el teléfono una vez.</string>
+    <string name="health_shizuku">Shizuku</string>
+    <string name="health_shizuku_ok">En ejecución.</string>
+    <string name="health_shizuku_off">\"Clonar apps con Shizuku\" está activado, pero Shizuku no está en ejecución. Inícialo en la app Shizuku (después de reiniciar, necesita Wi-Fi para iniciarse).</string>
+    <string name="health_usage">Acceso a datos de uso en el perfil de trabajo</string>
+    <string name="health_usage_desc">Necesario para suspender al salir, los límites, la cuarentena y las estadísticas.</string>
+    <string name="health_listener">Acceso a notificaciones en el perfil de trabajo</string>
+    <string name="health_listener_desc">Necesario para el reenvío al reloj y las apps silenciadas, que usas.</string>
+    <string name="health_link">Conexión entre los perfiles</string>
+    <string name="health_link_desc">El reenvío al reloj necesita \"Sincronizar capturas del trabajo\" activado (Ajustes).</string>
+    <string name="health_notifications">Shelter puede mostrar notificaciones</string>
+    <string name="health_notifications_desc">Los códigos, el reenvío al reloj, las actualizaciones y los informes se muestran como notificaciones.</string>
+    <string name="health_codes">El reenvío de códigos tiene acceso a notificaciones</string>
+    <string name="health_codes_desc">Sin él no se encuentra ningún código de verificación.</string>
+    <string name="health_battery">Batería: Shelter puede funcionar en segundo plano</string>
+    <string name="health_battery_desc">Si no, el sistema puede detener Shelter y la automatización llega tarde.</string>
+    <string name="health_errors">Errores en el último día</string>
+    <string name="health_errors_none">Ninguno.</string>
+    <plurals name="health_errors_some">
+        <item quantity="one">%1$d error en el registro de Shelter. Comparte el registro (Resumen, copia de seguridad y ayuda) si algo no funciona.</item>
+        <item quantity="many">%1$d errores en el registro de Shelter. Comparte el registro (Resumen, copia de seguridad y ayuda) si algo no funciona.</item>
+        <item quantity="other">%1$d errores en el registro de Shelter. Comparte el registro (Resumen, copia de seguridad y ayuda) si algo no funciona.</item>
+    </plurals>
+    <string name="health_report">Pedir ayuda</string>
+    <string name="health_share">Compartir un informe del teléfono</string>
+    <string name="health_share_desc">Los resultados de arriba, el modelo de tu teléfono y la versión de Android, para un informe de errores</string>
+    <string name="health_report_issue">Informar de un problema en GitHub</string>
+    <string name="health_report_issue_desc">Abre una incidencia nueva en tu navegador, con el modelo de tu teléfono ya rellenado</string>
+
+    <!-- Help -->
+    <string name="hub_tip">Consejo: %1$s</string>
+    <string name="help_intro">Cómo funciona Shelter Plus, en palabras sencillas.</string>
+    <string name="help_start">Primeros pasos</string>
+    <string name="help_tabs">Las tres pestañas</string>
+    <string name="help_tabs_desc">Principal, Shelter y Plus</string>
+    <string name="help_tabs_text">• Principal: tus apps normales. Toca una para poner una copia en el perfil de trabajo.\n• Shelter: las apps del perfil de trabajo, marcadas con un pequeño maletín. Toca una para suspenderla, abrirla o gestionarla.\n• Plus: todo lo que añade Shelter Plus, agrupado según lo que quieras hacer.\n\nEl perfil de trabajo es un espacio aparte: sus apps tienen sus propios datos, cuentas y archivos.</string>
+    <string name="help_freezing">Qué hace suspender</string>
+    <string name="help_freezing_desc">Y en qué se diferencia de pausar</string>
+    <string name="help_freezing_text">Una app suspendida está completamente desactivada: no puede ejecutarse, no puede mostrar notificaciones y desaparece de la pantalla de inicio hasta que la reanudes. Sus datos se conservan.\n\nUna app en pausa mantiene su icono, pero no se puede abrir y no avisa de nada.\n\nSuspender es la forma más fuerte que hay en Android de impedir que una app te rastree o gaste batería en segundo plano.</string>
+    <string name="help_cloning">Clonar apps</string>
+    <string name="help_cloning_desc">Poner una app en el perfil de trabajo</string>
+    <string name="help_cloning_text">Clonar pone una segunda copia independiente de una app en el perfil de trabajo. Las dos copias son la misma app guardada una sola vez, pero cada una tiene sus propios datos y puede iniciar sesión con otra cuenta.\n\nEn los teléfonos cuyo instalador se niega (algunos Honor y Huawei), activa \"Clonar apps con Shizuku\" en Ajustes.</string>
+    <string name="help_guides">Guías</string>
+    <string name="help_keyboard">Un teclado en el perfil de trabajo</string>
+    <string name="help_keyboard_desc">Las apps de trabajo usan su propia lista de teclados</string>
+    <string name="help_keyboard_text">Clona la app de teclado en el perfil de trabajo y luego ve a Ajustes, Sistema, Idiomas e introducción de texto, Perfil de trabajo, Teclado de trabajo: actívalo y elígelo en una app de trabajo. Con Shizuku, el asistente de teclado de la página Gestionar de una app de teclado lo hace por ti.</string>
+    <string name="help_shizuku">Shizuku</string>
+    <string name="help_shizuku_desc">Qué es y por qué algunas funciones lo necesitan</string>
+    <string name="help_shizuku_text">Shizuku es una app gratuita que permite a otras apps ejecutar algunos comandos del sistema con tu permiso, sin root. Shelter lo usa para clonar apps sin el instalador del sistema, para instalar archivos APK en el perfil de trabajo, para darse a sí mismo accesos dentro del perfil de trabajo y para desactivar apps personales.\n\nSin root, Shizuku se inicia mediante la depuración inalámbrica, que necesita Wi-Fi, y hay que volver a iniciarlo después de cada reinicio.</string>
+    <string name="help_screenshots">Capturas y archivos entre los perfiles</string>
+    <string name="help_screenshots_desc">Sincronizar, compartir, Pasarela de archivos</string>
+    <string name="help_screenshots_text">• Sincronizar capturas del trabajo copia las capturas de pantalla de las apps de trabajo a tu galería y a tu portapapeles.\n• \"Enviar al perfil de trabajo / personal\" aparece en todos los menús de compartir.\n• La Pasarela de archivos muestra los archivos de cada perfil en la app Archivos del otro.\n• Archivos (pestaña Plus) añade la sincronización de carpetas, mover carpetas y las apps de trabajo en el menú de compartir.</string>
+    <string name="help_switching">Si vienes del Shelter original</string>
+    <string name="help_switching_desc">Cómo cambiar sin perder más de lo necesario</string>
+    <string name="help_switching_text">El Shelter original y Shelter Plus están firmados con claves distintas, así que Android no puede actualizar uno al otro, y un perfil de trabajo pertenece a la app que lo creó.\n\n1. En el Shelter original, exporta la lista de tus apps de trabajo si tiene esa opción, o apúntalas; copia fuera del perfil de trabajo los archivos que necesites.\n2. Elimina el perfil de trabajo (Ajustes, Cuentas, Perfil de trabajo, Eliminar).\n3. Desinstala el Shelter original e instala Shelter Plus.\n4. Configura Shelter Plus y luego, en la pestaña Plus, Apps e instalación, \"Reconstruir el perfil de trabajo desde una lista\" clona todo lo de tu lista de una vez.\n\nNinguna app puede mover sin root los datos de las antiguas apps de trabajo (chats, sesiones iniciadas); vuelve a iniciar sesión o usa la copia de seguridad de cada app.</string>
+    <string name="help_limits">Lo que Android no permite</string>
+    <string name="help_limits_desc">Para que no lo busques</string>
+    <string name="help_limits_text">• Más de un perfil de trabajo: Android permite uno. Los modos son lo más parecido.\n• SMS en el perfil de trabajo: nunca, en Android 11 y posteriores. Usa el reenvío de códigos.\n• Mover una app junto con sus datos entre perfiles: necesita root.\n• Tarjetas SD y memorias USB dentro del perfil de trabajo: no en un teléfono que es tuyo.\n• Pausar todo el perfil como el interruptor de trabajo del sistema: en su lugar se ofrece suspenderlo todo.\n• Bloquear los SMS o la transferencia de archivos por USB para las apps de trabajo: solo en teléfonos de empresa.</string>
+    <string name="help_tips">Consejos</string>
+    <string name="help_tips_show">Un consejo en la pestaña Plus</string>
+    <string name="help_tips_show_desc">Uno distinto cada día</string>
+    <string name="help_tips_all">Leer todos los consejos</string>
+    <string-array name="plus_tips">
+        <item>Desliza una app de trabajo a la izquierda para suspenderla y a la derecha para abrirla.</item>
+        <item>Mantén pulsadas las apps para seleccionar varias y suspenderlas, clonarlas o agruparlas a la vez.</item>
+        <item>Un modo cambia grupos enteros de apps: prueba Trabajo entre semana y Fin de semana los sábados.</item>
+        <item>Pon en cuarentena una app impuesta o poco fiable: pierde la cámara, el micrófono y la ubicación, y su internet en segundo plano.</item>
+        <item>Activa \"Copiar códigos de verificación\" para verificar un segundo WhatsApp en el perfil de trabajo.</item>
+        <item>Tu reloj puede mostrar las notificaciones de trabajo: Notificaciones, \"Mostrar notificaciones de trabajo en el perfil personal\".</item>
+        <item>Un límite diario pone una app en pausa hasta medianoche cuando se acaba su tiempo.</item>
+        <item>Agita el teléfono para suspender tu lista de suspensión automática (actívalo en Apariencia).</item>
+        <item>Comparte con \"WhatsApp (trabajo)\" directamente desde el menú de compartir: Archivos, Apps de trabajo en el menú de compartir.</item>
+        <item>El Diagnóstico encuentra y arregla con un toque la mayoría de los problemas de configuración.</item>
+        <item>Las apps desechables se eliminan solas en una fecha: útil para apps de eventos, hoteles o aparcamientos.</item>
+        <item>El análisis de rastreadores muestra qué apps de trabajo llevan bibliotecas de publicidad y analítica.</item>
+    </string-array>
+    <string name="help_recipes">Recetas para MacroDroid y Tasker</string>
+    <string name="help_recipes_more">Más recetas</string>
+    <string name="help_recipes_more_desc">Ideas que usan el plugin y las condiciones de Shelter</string>
+    <string name="help_recipes_text">• Al llegar a la oficina (red Wi-Fi): plugin de Shelter, \"Reanudar un grupo\": Trabajo. Al salir: \"Suspender un grupo\".\n• Bluetooth del coche conectado: reanuda tu app de navegación en el perfil de trabajo.\n• Hora de dormir (hora 23:00): \"Suspender la lista de suspensión automática y bloquear\".\n• Mientras la condición de Shelter \"Sesión de concentración en curso\" sea verdadera: activa No molestar.\n• Mientras se cumpla la condición de Shelter \"El modo es Trabajo\": pon el tono de llamada en vibración.\n• Teléfono cargando por la noche: suspende todas las apps de trabajo; desenchufado por la mañana: reanúdalo todo.\n\nShelter también puede hacer la mayoría de esto solo: Automatización, Reglas.</string>
+    <string name="help_community">Comunidad</string>
+    <string name="help_report_desc">Con un informe del teléfono adjunto</string>
+    <string name="help_contributors">Créditos</string>
+    <string name="help_contributors_desc">Las personas y los proyectos detrás de Shelter Plus</string>
+    <string name="help_contributors_text">• Shelter Plus, sus correcciones y novedades: Essam.\n• Shelter, la app en la que se basa Shelter Plus: Peter Cai (PeterCxy) y los colaboradores de Shelter.\n• Traducciones de Shelter: los voluntarios de Weblate.\n• Shizuku: RikkaApps.\n• Iconos: Material Symbols de Google (Apache License 2.0).\n\nShelter Plus es software libre bajo la GPL 3.0, como Shelter.</string>
+
+    <!-- Network -->
+    <string name="netplus_category">Shelter Plus</string>
+    <string name="netplus_filter">Bloquear anuncios y rastreadores en las apps de trabajo</string>
+    <string name="netplus_filter_cutoff">Mientras el filtro está activado, las apps de trabajo a las que cortas la conexión (bloqueadas, fuera de su horario de internet o con \"internet solo mientras está abierta\") ya no pueden buscar ningún nombre, así que las conexiones nuevas fallan. Una conexión que ya estaba abierta puede seguir funcionando hasta que se cierre.</string>
+    <string name="netplus_filter_desc">Una lista de unos 80.000 dominios de publicidad, rastreo y malware a los que las apps de trabajo ya no pueden llegar</string>
+    <string name="netplus_filter_confirm">Shelter se convierte en la VPN del perfil de trabajo, pero solo pasan por ella las consultas DNS (los nombres que piden las apps); todo lo demás va directo a internet. Los nombres de la lista reciben \"no existe ese dominio\"; los demás se consultan al servidor DNS de tu red como antes.\n\nEl perfil de trabajo solo puede tener una VPN: mientras esto esté activado, se sustituye cualquier app de VPN que uses dentro del perfil de trabajo. Las apps que usan su propio DNS cifrado pueden saltárselo.\n\nLa lista es la lista de hosts de StevenBlack (licencia MIT), incluida en la app.</string>
+    <string name="netplus_filter_on">Activar</string>
+    <string name="netplus_log_desc">Qué apps de trabajo consultaron qué, y qué se bloqueó</string>
+    <string name="netplus_schedule">Internet solo a ciertas horas</string>
+    <string name="netplus_schedule_desc">Las apps de trabajo que elijas pierden internet entre dos horas, por ejemplo por la noche</string>
+    <string name="netplus_schedule_apps">¿Qué apps?</string>
+    <string name="netplus_schedule_from">Sin internet desde las</string>
+    <string name="netplus_schedule_to">hasta las</string>
+    <string name="netplus_schedule_saved">Guardado. No elijas ninguna app para desactivarlo.</string>
+    <string name="netlog_title">Lo que vio el filtro</string>
+    <string name="netlog_intro">Bloqueadas hasta ahora: %1$d. Permitidas: %2$d. Toca un nombre para permitirlo o bloquearlo siempre.</string>
+    <string name="netlog_not_running">El filtro está desactivado. Bloqueadas: %1$d, permitidas: %2$d desde la última vez que funcionó.</string>
+    <string name="netlog_only_blocked">Mostrar solo lo bloqueado</string>
+    <string name="netlog_exceptions">Tus excepciones</string>
+    <string name="netlog_allowed_always">Siempre permitidos</string>
+    <string name="netlog_blocked_always">Siempre bloqueados</string>
+    <string name="netlog_recent">Últimas consultas</string>
+    <string name="netlog_empty">Nada todavía. Abre una app de trabajo.</string>
+    <string name="netlog_rule_allow">Permitir siempre</string>
+    <string name="netlog_rule_block">Bloquear siempre</string>
+    <string name="netlog_rule_clear">Seguir la lista</string>
+    <string name="vpn_check">Comprobación de VPN</string>
+    <string name="vpn_check_desc">¿Las apps de trabajo están realmente detrás de tu VPN?</string>
+    <string name="vpn_check_active">Ahora mismo, las apps de trabajo pasan por una VPN.</string>
+    <string name="vpn_check_inactive">Ahora mismo, las apps de trabajo no pasan por ninguna VPN.</string>
+    <string name="vpn_check_no_always_on">No hay ninguna VPN siempre activa configurada para el perfil de trabajo. Si usas una VPN allí, configúrala como siempre activa (sección VPN de arriba) para que vuelva sola.</string>
+    <string name="vpn_check_shelter">Shelter ocupa el hueco de VPN del perfil de trabajo (bloqueo o filtro). No se puede usar una app de VPN allí al mismo tiempo.</string>
+    <string name="vpn_check_no_lockdown">%1$s es la VPN siempre activa, pero no bloquea las conexiones sin VPN: mientras se reconecta, las apps de trabajo pueden llegar a internet sin ella. Activa el bloqueo para cerrar ese hueco.</string>
+    <string name="vpn_check_good">%1$s es la VPN siempre activa y bloquea las conexiones sin VPN: las apps de trabajo no pueden conectarse a internet sin ella.</string>
+    <string name="vpn_check_lockdown">Bloquear conexiones sin VPN</string>
+    <string name="vpn_check_lockdown_done">Las conexiones sin VPN están bloqueadas.</string>
+
+    <!-- Manage page -->
+    <string name="manage_dates">Instalación y actualización</string>
+    <string name="manage_dates_line">Instalada el %1$s, actualizada por última vez el %2$s</string>
+    <string name="manage_trackers_tap">Toca para buscar bibliotecas de publicidad y analítica</string>
+    <string name="manage_trackers_none">Sin rastreadores conocidos</string>
+
+    <!-- Tile and widget -->
+    <string name="tile_mode">Modo de Shelter</string>
+    <string name="chooser_title">Shelter Plus</string>
+    <string name="chooser_focus">Concentrarse %1$d minutos</string>
+    <string name="chooser_focus_end">Terminar la sesión de concentración</string>
+    <string name="widget_plus_label">Estado de Shelter Plus</string>
+    <string name="widget_plus_description">Tu modo, la concentración y el tiempo en apps de trabajo hoy, con botones rápidos</string>
+    <string name="widget_plus_mode">Modo: %1$s</string>
+    <string name="widget_plus_no_mode">Sin modo</string>
+    <string name="widget_plus_focus">Concentración hasta las %1$s</string>
+    <string name="widget_plus_today">Apps de trabajo hoy: %1$d h %2$d min</string>
+    <string name="widget_plus_hint">Se actualiza cuando la conexión de la sincronización de capturas está activada</string>
+    <string name="widget_plus_switch">Modo</string>
+
+    <!-- Rules, links, NFC, conditions -->
+    <string name="automation_category_plus">Shelter Plus</string>
+    <string name="rules_title">Reglas</string>
+    <string name="rules_entry_desc">\"Cuando pase esto, haz aquello\", sin otra app</string>
+    <string name="rules_intro">Las reglas funcionan dentro del perfil de trabajo. Shelter muestra una pequeña notificación mientras una regla espera a que pase algo.</string>
+    <string name="rules_yours">Tus reglas</string>
+    <string name="rules_none">Aún no hay reglas.</string>
+    <string name="rules_add">Añadir una regla</string>
+    <string name="rules_add_desc">Elige qué pasa y luego qué debe hacer Shelter</string>
+    <string name="rules_when">Cuando</string>
+    <string name="rules_then">Entonces</string>
+    <string name="rule_when_then">Cuando %1$s: %2$s</string>
+    <string name="rule_paused_prefix">(en pausa) </string>
+    <string name="rule_charging_on">el teléfono empieza a cargar</string>
+    <string name="rule_charging_off">el teléfono deja de cargar</string>
+    <string name="rule_wifi_on">se conecta el Wi-Fi</string>
+    <string name="rule_wifi_off">se desconecta el Wi-Fi</string>
+    <string name="rule_bt_on">se conecta un dispositivo Bluetooth</string>
+    <string name="rule_bt_off">se desconecta un dispositivo Bluetooth</string>
+    <string name="rule_headset_on">se conectan unos auriculares</string>
+    <string name="rule_headset_off">se desconectan los auriculares</string>
+    <string name="rule_screen_on">se enciende la pantalla</string>
+    <string name="rule_time">llega una hora del día</string>
+    <string name="rule_time_at">el reloj marca las %1$s</string>
+    <string name="rule_do_freeze_auto">suspender la lista de suspensión automática</string>
+    <string name="rule_do_freeze_all">suspender todas las apps de trabajo</string>
+    <string name="rule_do_unfreeze_all">reanudar todas las apps de trabajo</string>
+    <string name="rule_do_mode">cambiar al modo \"%1$s\"</string>
+    <string name="rule_do_focus">iniciar una sesión de concentración de %1$s minutos</string>
+    <string name="rule_pause">Pausar esta regla</string>
+    <string name="rule_resume">Reanudar esta regla</string>
+    <string name="rule_delete">Eliminar esta regla</string>
+    <string name="rules_undo">Deshacer</string>
+    <string name="rules_undo_switch">Ofrecer deshacer</string>
+    <string name="rules_undo_desc">Después de que una regla, un cambio de modo o una sacudida cambie tus apps, una notificación te permite deshacerlo durante un minuto</string>
+    <string name="rules_note">Para los desencadenantes que Shelter no puede ver (llegar a un lugar, un calendario del perfil personal, una etiqueta NFC), usa MacroDroid o Tasker con el plugin de Shelter, o los enlaces de abajo.</string>
+    <string name="links_title">Enlaces que ejecutan acciones de Shelter</string>
+    <string name="links_desc">Para apps de pantalla de inicio, etiquetas NFC y automatización: shelterplus://…</string>
+    <string name="links_text">Estos enlaces funcionan cuando \"Permitir que otras apps controlen Shelter\" está activado:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PAQUETE\nshelterplus://unfreeze/PAQUETE\nshelterplus://launch/PAQUETE\nshelterplus://mode/NOMBRE (nombre vacío: sin modo)\nshelterplus://focus/MINUTOS\nshelterplus://focus-end\n\nPAQUETE es el nombre del paquete de la app, que aparece bajo su nombre en la pestaña Shelter.</string>
+    <string name="nfc_entry">Escribir una etiqueta NFC</string>
+    <string name="nfc_entry_desc">Toca la etiqueta con el teléfono para suspender, reanudar, concentrarte o cambiar de modo</string>
+    <string-array name="nfc_actions">
+        <item>Suspender la lista de suspensión automática</item>
+        <item>Reanudar todas las apps de trabajo</item>
+        <item>Bloquear el perfil de trabajo</item>
+        <item>Iniciar una sesión de concentración de 25 minutos</item>
+        <item>Terminar la sesión de concentración</item>
+        <item>Cambiar a un modo…</item>
+    </string-array>
+    <string name="nfc_mode_name">Nombre del modo</string>
+    <string name="nfc_title">Etiqueta NFC</string>
+    <string name="nfc_none">Este teléfono no tiene NFC.</string>
+    <string name="nfc_off">El NFC está desactivado. Actívalo en los ajustes rápidos y vuelve a abrir esto.</string>
+    <string name="nfc_hold">Acerca una etiqueta NFC a la parte trasera del teléfono para escribir \"%1$s\" en ella.\n\nDespués, al tocar la etiqueta se ejecuta la acción, siempre que \"Permitir que otras apps controlen Shelter\" esté activado.</string>
+    <string name="nfc_done">Listo. La etiqueta está preparada.</string>
+    <string name="nfc_read_only">Esta etiqueta está bloqueada y no se puede escribir.</string>
+    <string name="nfc_too_small">Esta etiqueta es demasiado pequeña.</string>
+    <string name="nfc_unsupported">Este tipo de etiqueta no es compatible. Las NTAG213 o más grandes funcionan bien.</string>
+    <string name="nfc_failed">No se pudo escribir la etiqueta. Mantenla quieta e inténtalo de nuevo.</string>
+    <string name="condition_entry">Condiciones para MacroDroid y Tasker</string>
+    <string name="condition_entry_desc">Haz que esperen a \"un modo de Shelter está activo\" o \"hay una sesión de concentración en curso\"</string>
+    <string name="condition_entry_text">En MacroDroid añade una restricción (o en Tasker un estado) del tipo \"Tasker/Locale Plugin\" y elige \"Condición de Shelter Plus\". Elige un modo o \"hay una sesión de concentración en curso\".\n\nShelter avisa a la app de automatización cuando cambia el modo o la sesión de concentración; para ello usa la conexión que \"Sincronizar capturas del trabajo\" mantiene abierta, y cuenta los cambios hechos desde las propias pantallas de Shelter.</string>
+    <string name="condition_plugin_label">Condición de Shelter Plus</string>
+    <string name="condition_title">Shelter Plus: verdadero mientras…</string>
+    <string name="condition_focus">hay una sesión de concentración en curso</string>
+    <string name="condition_no_mode">no hay ningún modo activo</string>
+    <string name="condition_mode">el modo \"%1$s\" está activo</string>
+
+    <!-- Files -->
+    <string name="files_intro">Mover archivos entre los dos perfiles.</string>
+    <string name="files_sync">Sincronización</string>
+    <string name="files_sync_settings">Ajustes de sincronización</string>
+    <string name="files_sync_settings_desc">Capturas, grabaciones y carpetas, en ambas direcciones</string>
+    <string name="files_sync_status">Lo último que se sincronizó</string>
+    <string name="files_sync_status_desc">Las últimas copias, según el registro de Shelter</string>
+    <string name="files_sync_none">Aún no se ha sincronizado nada.</string>
+    <string name="files_share">Menú de compartir</string>
+    <string name="files_share_targets">Apps de trabajo en el menú de compartir</string>
+    <string name="files_share_targets_desc">Aparecen como \"WhatsApp (trabajo)\", etc., en el menú de compartir de las apps personales. Al compartir con una, el archivo se envía al perfil de trabajo y esa app se abre con él.</string>
+    <string name="files_share_label">%1$s (trabajo)</string>
+    <string name="files_move">Movimientos más grandes</string>
+    <string name="files_copy_many">Copiar varias carpetas al perfil de trabajo</string>
+    <string name="files_copy_many_desc">Elige una carpeta tras otra; cada una va al mismo sitio en el perfil de trabajo</string>
+    <string name="files_move_many">Mover varias carpetas al perfil de trabajo</string>
+    <string name="files_move_many_desc">Como copiar, pero cada archivo se borra de tu perfil personal en cuanto está a salvo en el perfil de trabajo</string>
+    <string name="files_nomedia">Mantener los archivos copiados fuera de la galería</string>
+    <string name="files_nomedia_desc">Pone un archivo \".nomedia\" en cada carpeta copiada al perfil de trabajo, para que las apps de galería de allí la ignoren</string>
+    <plurals name="files_folders_chosen">
+        <item quantity="one">%1$d carpeta elegida.</item>
+        <item quantity="many">%1$d carpetas elegidas.</item>
+        <item quantity="other">%1$d carpetas elegidas.</item>
+    </plurals>
+    <string name="files_add_folder">Añadir otra</string>
+    <string name="files_copy_now">Copiar</string>
+    <string name="files_move_now">Mover</string>
+    <string name="files_copied">Copiados: %1$d. Fallidos: %2$d.</string>
+    <string name="files_moved">Movidos: %1$d. Fallidos: %2$d (se quedaron donde estaban).</string>
+    <string name="files_shortcuts">Accesos directos</string>
+    <string name="files_downloads_shortcut">Poner \"Descargas de trabajo\" en la pantalla de inicio</string>
+    <string name="files_downloads_shortcut_desc">Abre la carpeta Download del perfil de trabajo con un toque</string>
+    <string name="files_downloads_label">Descargas de trabajo</string>
+    <string name="files_shortcut_unsupported">Tu app de pantalla de inicio no acepta accesos directos de otras apps.</string>
+    <string name="files_open_downloads">Abrir los archivos del perfil de trabajo</string>
+    <string name="files_open_downloads_desc">La app Archivos del perfil de trabajo, en Download</string>
+    <string name="files_more">Más</string>
+    <string name="files_more_desc">\"Enviar al perfil de trabajo / personal\" en todos los menús de compartir, la Pasarela de archivos, copiar una carpeta de copia de seguridad al perfil de trabajo y sacar todos los archivos de trabajo están en Ajustes del perfil de trabajo, Compartir entre perfiles y Bloqueo y seguridad.</string>
+    <!-- Settings search (86) -->
+    <string name="search_settings_title">Buscar en los ajustes</string>
+    <string name="search_settings_hint">Buscar en todos los ajustes y funciones</string>
+    <string name="search_settings_empty">Escribe una palabra, por ejemplo \"portapapeles\", \"VPN\" u \"hora de dormir\".</string>
+    <string name="search_settings_none">No se encontró nada para \"%1$s\".</string>
+</resources>

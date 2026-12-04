@@ -1,0 +1,907 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Shelter Plus, round 2 — Arabic ===== -->
+
+    <!-- Plus tab -->
+    <string name="fragment_plus">Plus</string>
+    <string name="hub_title">Shelter Plus</string>
+    <string name="hub_status_unknown">افتح تبويب Shelter مرة واحدة للاتصال بالملف الشخصي للعمل.</string>
+    <string name="hub_status_apps">تطبيقات العمل: %1$d، المجمّدة: %2$d</string>
+    <string name="hub_status_paused">متوقفة مؤقتًا: %1$d</string>
+    <string name="hub_status_mode">الوضع: %1$s</string>
+    <string name="hub_status_focus">جلسة تركيز حتى %1$s</string>
+    <string name="hub_status_quarantine">تطبيقات في الحجر: %1$d</string>
+    <string name="hub_action_freeze_all">تجميد الكل</string>
+    <string name="hub_action_unfreeze_all">إلغاء تجميد الكل</string>
+    <string name="hub_action_focus">تركيز</string>
+    <string name="hub_action_mode">تبديل الوضع</string>
+    <string name="hub_section_everyday">كل يوم</string>
+    <string name="hub_section_protect">الحماية</string>
+    <string name="hub_section_apps_files">التطبيقات والملفات</string>
+    <string name="hub_section_you">أنت</string>
+    <string name="hub_section_help">المساعدة والإعدادات</string>
+    <string name="hub_modes">الأوضاع</string>
+    <string name="hub_modes_desc">العمل، عطلة نهاية الأسبوع، الأطفال: مجموعات تطبيقات تتبدّل معًا</string>
+    <string name="hub_focus">التركيز ووقت الشاشة</string>
+    <string name="hub_focus_desc">حدود، جلسات تركيز، وقت النوم، تقرير أسبوعي</string>
+    <string name="hub_dual">حسابان</string>
+    <string name="hub_dual_desc">حساب ثانٍ على WhatsApp أو Telegram أو في لعبة</string>
+    <string name="hub_notifications">الإشعارات</string>
+    <string name="hub_notifications_desc">على ساعتك، تطبيقات مكتومة، السجل</string>
+    <string name="hub_quarantine">الحجر والخصوصية</string>
+    <string name="hub_quarantine_desc">اعزل التطبيقات التي لا تثق بها</string>
+    <string name="hub_work_settings">إعدادات الملف الشخصي للعمل</string>
+    <string name="hub_work_settings_desc">المشاركة، الخصوصية، القفل، الأدوات</string>
+    <string name="hub_network">الشبكة</string>
+    <string name="hub_network_desc">VPN، الحظر، فلتر الإعلانات، استهلاك البيانات</string>
+    <string name="hub_apps">التطبيقات والتثبيت</string>
+    <string name="hub_apps_desc">إعادة البناء، متاجر التطبيقات، التطبيقات التلقائية</string>
+    <string name="hub_files">الملفات</string>
+    <string name="hub_files_desc">مزامنة، إرسال، نقل، إنقاذ</string>
+    <string name="hub_automation">الأتمتة</string>
+    <string name="hub_automation_desc">قواعد، جداول، MacroDroid وTasker</string>
+    <string name="hub_stats">الإحصاءات والإنجازات</string>
+    <string name="hub_stats_desc">ما فعله Shelter من أجلك</string>
+    <string name="hub_look">المظهر والإحساس</string>
+    <string name="hub_look_desc">السمة، شكل القوائم، إضافات ممتعة</string>
+    <string name="hub_health">فحص السلامة</string>
+    <string name="hub_health_desc">افحص كل شيء وأصلحه بنقرة واحدة</string>
+    <string name="hub_help">المساعدة والنصائح</string>
+    <string name="hub_help_desc">أدلة، وصفات، ما هو ممكن</string>
+    <string name="hub_update">التحديثات</string>
+    <string name="hub_update_desc">ابحث عن إصدار جديد</string>
+    <string name="hub_settings">كل الإعدادات</string>
+    <string name="hub_settings_desc">كل مفتاح في Shelter</string>
+
+    <!-- Shared -->
+    <string name="plus_none_chosen">لا شيء بعد</string>
+    <string name="plus_and_more">و%1$d غيرها</string>
+    <string name="plus_no_work_apps">لا توجد تطبيقات في الملف الشخصي للعمل بعد. استنسخ بعضها من تبويب «الرئيسية» أولًا.</string>
+    <string name="plus_work_unreachable">لا يستطيع Shelter الوصول إلى الملف الشخصي للعمل الآن. ارجع وافتح هذه الصفحة مرة أخرى.</string>
+    <string name="plus_minutes_short">%1$d د</string>
+    <string name="plus_hours_short">%1$d س</string>
+    <string name="plus_hours_minutes_short">%1$d س %2$d د</string>
+    <string name="plus_channel">Shelter Plus</string>
+    <string name="plus_notifications_needed">الإشعارات متوقفة</string>
+    <string name="plus_notifications_needed_desc">تعمل هذه الميزة بعرض إشعار، وShelter غير مسموح له بعرض أي إشعار. اسمح بإشعارات Shelter Plus في إعدادات النظام (معلومات التطبيق، الإشعارات).</string>
+    <plurals name="plus_days">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+    <string-array name="weekdays">
+        <item>الاثنين</item>
+        <item>الثلاثاء</item>
+        <item>الأربعاء</item>
+        <item>الخميس</item>
+        <item>الجمعة</item>
+        <item>السبت</item>
+        <item>الأحد</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>اثنين</item>
+        <item>ثلاثاء</item>
+        <item>أربعاء</item>
+        <item>خميس</item>
+        <item>جمعة</item>
+        <item>سبت</item>
+        <item>أحد</item>
+    </string-array>
+
+    <!-- Undo -->
+    <string name="undo_title">غيّر Shelter تطبيقاتك</string>
+    <string name="undo_frozen">تم تجميد التطبيقات: %1$d.</string>
+    <string name="undo_unfrozen">تم إلغاء تجميد التطبيقات: %1$d.</string>
+    <string name="undo_both">تم تجميد %1$d وإلغاء تجميد %2$d من التطبيقات.</string>
+    <string name="undo_action">تراجع</string>
+
+    <!-- Modes -->
+    <string name="modes_title">الأوضاع</string>
+    <string name="modes_intro">الوضع مجموعة من تطبيقات العمل التي تنتمي إلى بعضها. التبديل إلى وضع ما يلغي تجميد تطبيقاته ويجمّد تطبيقات أوضاعك الأخرى. التطبيقات التي ليست في أي وضع لا تُمسّ أبدًا. يسمح Android بملف شخصي واحد فقط للعمل، والأوضاع هي أقرب شيء إلى امتلاك عدة ملفات.</string>
+    <string name="modes_now">الآن</string>
+    <string name="modes_current">الوضع الحالي: %1$s</string>
+    <string name="modes_current_desc">انقر للتبديل</string>
+    <string name="modes_none">بلا وضع (كل تطبيقات كل الأوضاع مفتوحة)</string>
+    <string name="modes_yours">أوضاعك</string>
+    <string name="modes_none_yet">ليس لديك أي وضع بعد. أنشئ واحدًا عبر «وضع جديد».</string>
+    <string name="modes_create">إنشاء وضع</string>
+    <string name="modes_new">وضع جديد</string>
+    <string name="modes_new_desc">ابدأ من اقتراح أو اختر له اسمًا من عندك</string>
+    <string-array name="modes_presets">
+        <item>العمل</item>
+        <item>عطلة نهاية الأسبوع</item>
+        <item>السفر</item>
+        <item>الأطفال</item>
+        <item>شيء آخر…</item>
+    </string-array>
+    <string name="modes_name">اسم الوضع</string>
+    <string name="modes_name_hint">مثلًا: النادي الرياضي</string>
+    <string name="modes_apps_title">تطبيقات العمل في «%1$s»</string>
+    <string name="modes_personal_title">التطبيقات الشخصية في «%1$s»</string>
+    <string name="modes_personal_count">وأيضًا تطبيقات شخصية: %1$d</string>
+    <string name="modes_personal_needs_shizuku">لا يمكن إيقاف التطبيقات الشخصية وتشغيلها إلا أثناء عمل Shizuku. تطبيقات العمل تعمل بدونه.</string>
+    <string name="modes_scheduled_at">يعمل تلقائيًا في %1$s، %2$s</string>
+    <string name="modes_kids_on">وضع الأطفال: يقفل Shelter نفسه، والخروج من الوضع يحتاج إلى بصمتك أو قفل الشاشة</string>
+    <string name="modes_switch_now">التبديل إلى هذا الوضع الآن</string>
+    <string name="modes_edit_apps">اختر تطبيقات العمل فيه</string>
+    <string name="modes_edit_personal">اختر تطبيقاته الشخصية (مع Shizuku)</string>
+    <string name="modes_edit_schedule">التشغيل تلقائيًا في وقت محدد</string>
+    <string name="modes_kids_turn_on">اجعله وضعًا للأطفال</string>
+    <string name="modes_kids_turn_off">لم يعد وضعًا للأطفال</string>
+    <string name="modes_rename">إعادة التسمية</string>
+    <string name="modes_delete">حذف</string>
+    <string name="modes_delete_desc">هل تريد حذف الوضع «%1$s»؟ تبقى تطبيقاته على حالها الآن.</string>
+    <string name="modes_schedule_set">اختر الوقت والأيام</string>
+    <string name="modes_schedule_off">لا تبدّل تلقائيًا</string>
+    <string name="modes_schedule_days">في أي أيام؟</string>
+    <string name="modes_every_day">كل يوم</string>
+    <string name="modes_weekdays">من الاثنين إلى الجمعة</string>
+    <string name="modes_weekends">السبت والأحد</string>
+    <string name="modes_switch_title">التبديل إلى</string>
+    <string name="modes_switched">الوضع: %1$s</string>
+    <string name="modes_switched_none">بلا وضع: كل تطبيقات الأوضاع مفتوحة</string>
+    <string name="modes_kids_leave">الخروج من وضع الأطفال</string>
+    <string name="modes_more">طرق أخرى للتبديل</string>
+    <string name="modes_more_desc">يمكنك أيضًا تبديل الأوضاع من تبويب Plus، ومن مربع الإعدادات السريعة «وضع Shelter»، ومن القواعد (الأتمتة)، وقاعدة التقويم (التركيز)، ومن MacroDroid أو Tasker.</string>
+    <string name="modes_private_space">الأوضاع والملف الشخصي للعمل والمساحة الخاصة</string>
+    <string name="modes_private_space_desc">متى تكون «المساحة الخاصة» في Android هي الخيار الأفضل</string>
+    <string name="modes_private_space_text">في Android 15 والإصدارات الأحدث توجد «مساحة خاصة»: مساحة ثانية مخفية تُقفل بقفلها الخاص وتختفي من قائمة التطبيقات. يمكن استخدامها بجانب الملف الشخصي للعمل.\n\n• استخدم الملف الشخصي للعمل (Shelter) للتطبيقات التي تستخدمها كثيرًا: تبقى تعمل، وتعرض الإشعارات، ويمكن تجميدها حسب جدول، ويمكنها مشاركة الملفات مع تطبيقاتك الشخصية.\n• استخدم المساحة الخاصة للتطبيقات التي لا يجب أن يعرف أحد أنها لديك: تخفيها تمامًا أثناء قفلها، لكن تطبيقاتها تتوقف وتبقى صامتة ما دامت مقفلة.\n• الأوضاع تمنحك عدة مجموعات داخل الملف الشخصي الوحيد للعمل الذي يسمح به Android.\n\nتجد المساحة الخاصة في الإعدادات، الأمان والخصوصية، المساحة الخاصة (يختلف الاسم قليلًا بين الشركات المصنّعة). ليست موجودة في كل الهواتف.</string>
+
+    <!-- Quarantine -->
+    <string name="quarantine_intro">بعض التطبيقات مضطر لتثبيتها لكنك لا تثق بها: تطبيق مراسلة حكومي، أو تطبيق شامل، أو تطبيق مواعدة أو مراهنات. الملف الشخصي للعمل يبعدها أصلًا عن تطبيقاتك الشخصية. هذه المفاتيح تجعل الجدار أسمك.</string>
+    <string name="quarantine_apps">التطبيقات في الحجر</string>
+    <string name="quarantine_app_desc">لا كاميرا ولا ميكروفون ولا موقع ولا جهات اتصال ولا هاتف ولا SMS ولا أجهزة قريبة ولا مستشعرات. لا إنترنت في الخلفية. يُجمَّد فور خروجك منه. انقر للإفراج عنه.</string>
+    <string name="quarantine_add">وضع تطبيق في الحجر</string>
+    <string name="quarantine_add_desc">يرفض أذوناته، ويقطع عنه الإنترنت في الخلفية، ويجمّده عند خروجك منه</string>
+    <string name="quarantine_added">التطبيق الآن في الحجر. لا يزال بإمكانك فتحه من تبويب Shelter أو من أيقونته، وسيكون لديه إنترنت ما دام على الشاشة.\n\nالتجميد بعد الخروج وقاعدة الإنترنت يحتاجان إلى «الوصول إلى بيانات الاستخدام» داخل الملف الشخصي للعمل؛ سيطلبه Shelter في صفحة التركيز إن لم يكن موجودًا.</string>
+    <string name="quarantine_release">إفراج</string>
+    <string name="quarantine_release_desc">هل تريد إخراج التطبيق من الحجر؟ ستعود أذوناته إلى «السؤال أولًا»، ولن يُقطع عنه الإنترنت، ولن يُجمَّد بعد الآن عند خروجك منه.</string>
+    <string name="quarantine_access_desc">بدونه لا يعرف Shelter متى يكون التطبيق على الشاشة: التطبيقات المقيّدة بـ«الإنترنت فقط أثناء فتحه» تبقى بلا اتصال حتى وأنت تستخدمها، وتطبيقات التصفح المتخفي لا تُمسح بياناتها.</string>
+    <string name="quarantine_walls">جدران لتطبيقات بعينها</string>
+    <string name="quarantine_fg_net">الإنترنت فقط أثناء فتح التطبيق</string>
+    <string name="quarantine_incognito">تصفح متخفٍّ: امسح بياناته عند الخروج منه</string>
+    <string name="quarantine_disposable">مؤقت: احذفه في تاريخ محدد</string>
+    <string name="quarantine_disposable_until">%1$s: حتى %2$s</string>
+    <string name="quarantine_disposable_when">حذف %1$s بعد</string>
+    <string name="quarantine_disposable_keep">إبقاؤه (بلا تاريخ)</string>
+    <string name="quarantine_walls_note">تحتاج هذه إلى «الوصول إلى بيانات الاستخدام» داخل الملف الشخصي للعمل لتعرف أي تطبيق على الشاشة. يُبقي Shelter إشعارًا صغيرًا أثناء المراقبة.</string>
+    <string name="quarantine_switches">مفاتيح لكل تطبيقات العمل</string>
+    <string name="quarantine_mic">بلا ميكروفون</string>
+    <string name="quarantine_nearby">بلا أجهزة قريبة (البحث عبر Bluetooth وWi-Fi)</string>
+    <string name="quarantine_sensors">بلا أجهزة استشعار الجسم</string>
+    <string name="quarantine_activity">بلا نشاط بدني</string>
+    <string name="quarantine_contacts">بلا جهات اتصال</string>
+    <string name="quarantine_calendar">بلا تقويم</string>
+    <string name="quarantine_notifications">بلا إشعارات</string>
+    <string name="quarantine_switches_note">للكاميرا والموقع مفاتيح خاصة بهما في إعدادات الملف الشخصي للعمل، الخصوصية والقيود.</string>
+    <string name="quarantine_strict">بداية صارمة للتطبيقات الجديدة</string>
+    <string name="quarantine_strict_desc">التطبيقات التي تُثبَّت أو تُستنسخ في الملف الشخصي للعمل من الآن تبدأ والكاميرا والميكروفون والموقع وجهات الاتصال مرفوضة. يمكنك السماح بها واحدًا تلو الآخر لاحقًا.</string>
+    <string name="quarantine_lockdown">المكالمات وSMS وUSB</string>
+    <string name="policy_block_outgoing_calls">حظر المكالمات الصادرة من تطبيقات العمل</string>
+    <string name="policy_block_outgoing_calls_desc">لا تستطيع تطبيقات العمل إجراء مكالمات هاتفية.</string>
+    <string name="quarantine_lockdown_note">جرّبنا أيضًا حظر SMS ونقل الملفات عبر USB: لا يسمح Android بذلك إلا في الهواتف التي تملكها شركة. وعلى كل حال لا تستطيع تطبيقات العمل قراءة رسائل SMS.</string>
+    <string name="quarantine_inspect">نظرة أقرب</string>
+    <string name="quarantine_overview">ما الذي يحق لتطبيقات العمل استخدامه</string>
+    <string name="quarantine_overview_desc">كل تطبيق عمل وأذوناته، ويمكن رفضها بنقرة واحدة</string>
+    <string name="quarantine_trackers">المتتبِّعات في تطبيقات العمل</string>
+    <string name="quarantine_trackers_desc">مكتبات الإعلانات والتحليلات المدمجة في كل تطبيق</string>
+    <string name="quarantine_online">من استخدم الإنترنت اليوم</string>
+    <string name="quarantine_online_desc">تطبيقات العمل التي أرسلت أو استقبلت بيانات اليوم</string>
+    <string name="quarantine_online_explain">يحسب Android البيانات في فترات تقارب الساعتين، لذلك يعرض هذا اليوم كله، لا هذه اللحظة.</string>
+    <string name="quarantine_online_none">لم يستخدم أي تطبيق عمل الإنترنت اليوم.</string>
+    <string name="quarantine_check_apk">فحص ملف APK</string>
+    <string name="quarantine_check_apk_desc">من وقّعه، وهل يطابق التطبيق الموجود لديك</string>
+    <string name="quarantine_sending">الإرسال بين الملفين</string>
+    <string name="quarantine_strip_location">إزالة الموقع من الصور</string>
+    <string name="quarantine_strip_location_desc">«Send to work / personal profile» يزيل موقع GPS وتفاصيل الكاميرا من الصور أثناء الإرسال</string>
+
+    <string name="group_camera">الكاميرا</string>
+    <string name="group_microphone">الميكروفون</string>
+    <string name="group_location">الموقع</string>
+    <string name="group_contacts">جهات الاتصال</string>
+    <string name="group_phone">الهاتف</string>
+    <string name="group_sms">SMS</string>
+    <string name="group_nearby">الأجهزة القريبة</string>
+    <string name="group_sensors">أجهزة استشعار الجسم</string>
+    <string name="group_activity">النشاط البدني</string>
+    <string name="group_calendar">التقويم</string>
+    <string name="group_media">الصور والملفات</string>
+    <string name="group_notifications">الإشعارات</string>
+
+    <string name="permissions_intro">ما طلبه كل تطبيق عمل. «مسموح» يعني أن التطبيق يمكنه استخدامه الآن، و«يسأل» يعني أنه سيسألك أولًا، و«مرفوض» يعني أن Shelter يرفضه نيابةً عنك. انقر على تطبيق لتغيير ما يُرفض.</string>
+    <string name="permissions_apps">تطبيقات العمل</string>
+    <string name="permissions_granted">مسموح: %1$s</string>
+    <string name="permissions_ask">يسأل: %1$s</string>
+    <string name="permissions_refused">مرفوض: %1$s</string>
+    <string name="permissions_nothing">لا يطلب شيئًا حساسًا</string>
+    <string name="permissions_refuse_title">الرفض لـ %1$s</string>
+
+    <string name="trackers_intro">يبحث Shelter داخل كل تطبيق عمل عن أسماء الفئات البرمجية لمكتبات الإعلانات والتحليلات وتقارير الأعطال المعروفة، دون اتصال. يعرض ما هو مدمج فيه، لا ما إذا كان التطبيق يستخدمه الآن. يستغرق الفحص لحظة في المرة الأولى.</string>
+    <string name="trackers_scanning">جارٍ فحص تطبيقات العمل…</string>
+    <string name="trackers_found">تطبيقات فيها متتبِّعات</string>
+    <string name="trackers_none_found">لا متتبِّعات معروفة في تطبيقات العمل لديك.</string>
+    <string name="trackers_clean">لا متتبِّعات معروفة</string>
+    <plurals name="trackers_app_title">
+        <item quantity="zero">%1$s: %2$d متتبِّع</item>
+        <item quantity="one">%1$s: متتبِّع واحد</item>
+        <item quantity="two">%1$s: متتبِّعان</item>
+        <item quantity="few">%1$s: %2$d متتبِّعات</item>
+        <item quantity="many">%1$s: %2$d متتبِّعًا</item>
+        <item quantity="other">%1$s: %2$d متتبِّع</item>
+    </plurals>
+    <string name="trackers_ads">الإعلانات: %1$s</string>
+    <string name="trackers_stats">التحليلات وبناء الملفات التعريفية: %1$s</string>
+    <string name="trackers_crash">تقارير الأعطال: %1$s</string>
+    <string name="trackers_next">ما يمكنك فعله</string>
+    <string name="trackers_next_desc">ضع التطبيق المليء بالمتتبِّعات في الحجر، أو اسمح له بالإنترنت فقط أثناء فتحه، أو شغّل فلتر الإعلانات والمتتبِّعات في صفحة الشبكة.</string>
+
+    <string name="apk_check_not_apk">هذا ليس ملف تطبيق Android (APK).</string>
+    <string name="apk_check_app">%1$s\n%2$s، الإصدار %3$s</string>
+    <string name="apk_check_signer">موقَّع بـ (SHA-256):</string>
+    <string name="apk_check_not_installed">هذا التطبيق ليس على هاتفك بعد، فلا يوجد ما نقارن به. إن أمكن، طابِق البصمة أعلاه مع موقع المطوّر.</string>
+    <string name="apk_check_same_signer">موقَّع من المطوّر نفسه الذي وقّع النسخة الموجودة لديك.</string>
+    <string name="apk_check_older">إصداره أقدم من الإصدار الموجود لديك.</string>
+    <string name="apk_check_different_signer">تحذير: موقَّع من جهة غير التي وقّعت النسخة الموجودة لديك. هذا الملف ليس من المطوّر نفسه، أو تم تعديله. لن يثبّته Android فوق نسختك.</string>
+
+    <string name="disposable_removed_title">تم حذف %1$s</string>
+    <string name="disposable_removed_desc">حان موعده. كان مؤقتًا.</string>
+    <string name="disposable_frozen_title">تم تجميد %1$s</string>
+    <string name="disposable_confirm_desc">حان موعده. وهو مجمّد الآن. انقر هنا لحذفه نهائيًا (سيطلب Android تأكيدك).</string>
+    <string name="disposable_frozen_desc">حان موعده، لكن Android لم يسمح لـ Shelter بحذفه دون سؤال. أزل تثبيته من تبويب Shelter متى شئت.</string>
+
+    <!-- Focus -->
+    <string name="focus_intro">التجميد هو أقوى «لا تفتح هذا» موجود في Android. هذه الأدوات تستخدمه لتعيد إليك وقتك.</string>
+    <string name="focus_access">مطلوب الوصول إلى بيانات الاستخدام</string>
+    <string name="focus_access_give">امنح Shelter الوصول إلى بيانات الاستخدام</string>
+    <string name="focus_access_desc">الحدود وقاعدة التقويم والإحصاءات والتنظيف تحتاج إلى «الوصول إلى بيانات الاستخدام» داخل الملف الشخصي للعمل. عندما يكون Shizuku قيد التشغيل، يمنحه Shelter لنفسه.</string>
+    <string name="focus_session">جلسة تركيز</string>
+    <string name="focus_session_start">بدء جلسة تركيز</string>
+    <string name="focus_session_start_desc">يجمّد قائمة التجميد التلقائي لبعض الوقت، ثم يعيد إليك التطبيقات</string>
+    <string name="focus_session_running">تركيز حتى %1$s</string>
+    <string name="focus_session_stop_desc">انقر لإنهائها مبكرًا</string>
+    <string name="focus_start_title">التركيز لمدة</string>
+    <string name="focus_for_minutes">%1$d دقيقة</string>
+    <string name="focus_started">تم تجميد التطبيقات (%1$d) لمدة %2$d دقيقة.</string>
+    <string name="focus_nothing_to_freeze">لا شيء لتجميده: أضف تطبيقات إلى قائمة التجميد التلقائي أولًا (اضغط مطولًا على تطبيق في تبويب Shelter).</string>
+    <string name="focus_running_title">جلسة التركيز جارية</string>
+    <string name="focus_running_desc">حتى %1$s.</string>
+    <string name="focus_stop">إنهاؤها الآن</string>
+    <string name="focus_keep">متابعة</string>
+    <string name="focus_done_title">انتهت جلسة التركيز</string>
+    <string name="focus_done_desc">عادت التطبيقات (%1$d). أحسنت.</string>
+    <string name="focus_limits">الحدود اليومية</string>
+    <string name="focus_limit_add">إضافة حد يومي</string>
+    <string name="focus_limit_add_desc">عند انتهاء الوقت، يُوقَف التطبيق مؤقتًا حتى منتصف الليل</string>
+    <string name="focus_limit_for">الحد اليومي لـ %1$s</string>
+    <string name="focus_limit_remove">بلا حد</string>
+    <string name="focus_limit_summary">الحد %1$s يوميًا، استُخدم اليوم %2$s</string>
+    <string name="focus_limit_reached_today">انتهى وقت اليوم: متوقف مؤقتًا حتى منتصف الليل</string>
+    <string name="limit_reached_title">انتهى الوقت لـ %1$s</string>
+    <string name="limit_reached_desc">انتهى حدك اليومي البالغ %1$d دقيقة. التطبيق متوقف مؤقتًا حتى منتصف الليل.</string>
+    <string name="focus_friction">إلغاء التجميد مع مهلة</string>
+    <string name="focus_friction_apps">تطبيقات تجعلك تنتظر</string>
+    <string name="focus_friction_desc">عندما تلغي تجميد أحد هذه التطبيقات في Shelter، يطلب منك الانتظار عشر ثوانٍ أولًا. وقت كافٍ لتغيّر رأيك.</string>
+    <string name="focus_bedtime">وقت النوم</string>
+    <string name="focus_bedtime_times">التجميد ليلًا، وإلغاء التجميد صباحًا</string>
+    <string name="focus_bedtime_off">متوقف</string>
+    <string name="focus_bedtime_on">يجمّد في %1$s، ويلغي التجميد في %2$s (قائمة التجميد التلقائي)</string>
+    <string name="focus_bedtime_set">اختر الأوقات</string>
+    <string name="focus_bedtime_clear">إيقاف</string>
+    <string name="focus_bedtime_freeze_at">التجميد في</string>
+    <string name="focus_bedtime_unfreeze_at">إلغاء التجميد في</string>
+    <string name="focus_bedtime_skip">تخطي الليلة</string>
+    <string name="focus_bedtime_skip_desc">لن يُجمَّد شيء الليلة؛ وغدًا يعمل كالمعتاد</string>
+    <string name="focus_calendar">أثناء الاجتماعات</string>
+    <string name="focus_calendar_mode">الوضع أثناء حدث في تقويم العمل</string>
+    <string name="focus_calendar_off">متوقف</string>
+    <string name="focus_calendar_desc">أثناء حدث جارٍ في تقويم من تقويمات الملف الشخصي للعمل، ينتقل Shelter إلى هذا الوضع ثم يعود بعده. الأحداث المعلَّمة «متاح» والأحداث التي تستغرق اليوم كله لا تُحتسب.</string>
+    <string name="focus_looking_back">نظرة إلى الوراء</string>
+    <string name="focus_weekly">التقرير الأسبوعي</string>
+    <string name="focus_weekly_desc">مساء كل أحد: وقتك في تطبيقات العمل هذا الأسبوع</string>
+    <string name="weekly_title">أسبوعك في تطبيقات العمل</string>
+    <string name="weekly_desc">المجموع %1$d س %2$d د. الأكثر: %3$s.</string>
+    <string name="focus_today">الوقت في تطبيقات العمل اليوم</string>
+    <string name="focus_today_desc">لكل تطبيق، منذ منتصف الليل</string>
+    <string name="focus_week">الوقت في تطبيقات العمل هذا الأسبوع</string>
+    <string name="focus_week_desc">لكل تطبيق، آخر 7 أيام</string>
+    <string name="focus_usage_total">المجموع: %1$s</string>
+    <string name="focus_usage_none">لا شيء بعد.</string>
+    <string name="focus_cleanup">اقتراحات التنظيف</string>
+    <string name="focus_cleanup_desc">تطبيقات العمل التي لم تفتحها منذ شهر</string>
+    <string name="focus_cleanup_found">لم تُفتح منذ 30 يومًا</string>
+    <string name="focus_cleanup_freeze">تجميد هذه</string>
+    <string name="focus_cleanup_none">كل تطبيقات العمل استُخدمت في آخر 30 يومًا.</string>
+
+    <!-- Statistics -->
+    <string name="stats_intro">تُحسب على هاتفك فقط. لا يُرسل أي شيء إلى أي مكان.</string>
+    <string name="stats_numbers">الأرقام</string>
+    <string name="stats_since">العدّ منذ %1$s</string>
+    <string name="stats_nothing_yet">لم يُحسب شيء بعد. جمّد تطبيقًا أو ابدأ جلسة تركيز.</string>
+    <string name="stats_freezes">تطبيقات جُمّدت</string>
+    <string name="stats_unfreezes">تطبيقات أُلغي تجميدها</string>
+    <string name="stats_focus_minutes">دقائق في جلسات التركيز</string>
+    <string name="stats_focus_sessions">جلسات التركيز</string>
+    <string name="stats_mode_switches">مرات تبديل الوضع</string>
+    <string name="stats_clones">تطبيقات استُنسخت</string>
+    <string name="stats_limits">حدود يومية بُلغت</string>
+    <string name="stats_quarantined">تطبيقات وُضعت في الحجر</string>
+    <string name="stats_files">ملفات أُرسلت بين الملفين</string>
+    <string name="stats_blocked">إعلانات ومتتبِّعات حُظرت</string>
+    <string name="stats_shakes">مرات الهز</string>
+    <string name="stats_achievements">الإنجازات</string>
+    <string name="stats_achievements_count">الإنجازات: %1$d من %2$d</string>
+    <string name="stats_unlocked">مفتوح</string>
+    <string name="stats_week">الوقت في تطبيقات العمل، آخر 7 أيام</string>
+    <string name="stats_data_week">بيانات تطبيقات العمل، آخر 7 أيام</string>
+    <string name="ach_first_freeze">أول تجميد</string>
+    <string name="ach_first_freeze_desc">جمّد تطبيقًا لأول مرة</string>
+    <string name="ach_freezer">الفريزر</string>
+    <string name="ach_freezer_desc">جمّد التطبيقات 100 مرة</string>
+    <string name="ach_ice_age">العصر الجليدي</string>
+    <string name="ach_ice_age_desc">جمّد التطبيقات 1000 مرة</string>
+    <string name="ach_first_focus">نفَس عميق</string>
+    <string name="ach_first_focus_desc">أنهِ أول جلسة تركيز لك</string>
+    <string name="ach_deep_work">عمل عميق</string>
+    <string name="ach_deep_work_desc">اقضِ 10 ساعات في جلسات التركيز</string>
+    <string name="ach_shapeshifter">متقلّب الأشكال</string>
+    <string name="ach_shapeshifter_desc">بدّل الأوضاع 10 مرات</string>
+    <string name="ach_collector">الجامع</string>
+    <string name="ach_collector_desc">استنسخ 5 تطبيقات</string>
+    <string name="ach_quarantine">حارس البوابة</string>
+    <string name="ach_quarantine_desc">ضع تطبيقًا في الحجر</string>
+    <string name="ach_limit">يكفي لليوم</string>
+    <string name="ach_limit_desc">ابلغ حدًا يوميًا</string>
+    <string name="ach_courier">ساعي البريد</string>
+    <string name="ach_courier_desc">أرسل 10 ملفات بين الملفين</string>
+    <string name="ach_wall">السور العظيم</string>
+    <string name="ach_wall_desc">احظر 1000 طلب بحث عن إعلانات ومتتبِّعات</string>
+    <string name="ach_shake">مهزوز لا مخلوط</string>
+    <string name="ach_shake_desc">جمّد التطبيقات بهز الهاتف</string>
+
+    <!-- Seasons -->
+    <string name="season_ramadan">رمضان كريم</string>
+    <string name="season_eid">عيد مبارك</string>
+    <string name="season_lunar_new_year">سنة قمرية جديدة سعيدة</string>
+    <string name="season_diwali">ديوالي سعيد</string>
+    <string name="season_nowruz">نوروز سعيد</string>
+    <string name="season_christmas">عيد ميلاد مجيد</string>
+    <string name="season_new_year">سنة جديدة سعيدة</string>
+
+    <!-- Work hub -->
+    <string name="work_hub_intro">كل ما يغيّر الملف الشخصي للعمل نفسه: ما الذي يمكن أن ينتقل بين الملفين، وما الذي يمكن لتطبيقات العمل فعله، وكيف يُقفل الملف، وشبكته، والنظرة العامة.</string>
+
+    <!-- Code relay -->
+    <string name="code_copied">تم نسخ الرمز %1$s. الصقه في التطبيق الذي طلبه.</string>
+    <string name="code_relay_label">Shelter Plus: رموز لتطبيقات العمل</string>
+    <string name="code_found_title">الرمز %1$s</string>
+    <string name="code_found_desc">من %1$s. انسخه، ثم الصقه في تطبيق العمل الذي ينتظره.</string>
+    <string name="code_copy">نسخ</string>
+
+    <!-- Cloning from Plus pages -->
+    <string name="clone_sms_title">يحتاج إلى SMS؟</string>
+    <string name="clone_sms_desc">يستطيع %1$s قراءة الرسائل النصية. لا يسمح Android أبدًا للتطبيقات في الملف الشخصي للعمل بقراءة رسائل SMS، لذلك لن يُملأ رمز التحقق عبر SMS تلقائيًا هناك. شغّل «رموز لتطبيقات العمل» (حسابان) لنسخ الرموز يدويًا، أو أبقِ تطبيقات البنوك والدفع في ملفك الشخصي.</string>
+    <string name="clone_sms_anyway">الاستنساخ على أي حال</string>
+    <plurals name="clone_done">
+        <item quantity="zero">أصبح %1$d تطبيق في الملف الشخصي للعمل.</item>
+        <item quantity="one">أصبح تطبيق واحد في الملف الشخصي للعمل.</item>
+        <item quantity="two">أصبح تطبيقان في الملف الشخصي للعمل.</item>
+        <item quantity="few">أصبحت %1$d تطبيقات في الملف الشخصي للعمل.</item>
+        <item quantity="many">أصبح %1$d تطبيقًا في الملف الشخصي للعمل.</item>
+        <item quantity="other">أصبح %1$d تطبيق في الملف الشخصي للعمل.</item>
+    </plurals>
+    <string name="clone_some_failed">لم يتم استنساخها</string>
+
+    <!-- Two accounts -->
+    <string name="dual_intro">الملف الشخصي للعمل مساحة ثانية فيها نسخة خاصة بها من كل تطبيق. يمكن لهذه النسخة تسجيل الدخول بحساب مختلف: رقم WhatsApp ثانٍ، أو Instagram للعمل، أو حساب ثانٍ في لعبة، أو حساب سائق ثانٍ.</string>
+    <string name="dual_whatsapp">WhatsApp ثانٍ</string>
+    <string name="dual_whatsapp_missing">ثبّت WhatsApp أو WhatsApp Business في ملفك الشخصي أولًا.</string>
+    <string name="dual_step_clone">1. ضع %1$s في الملف الشخصي للعمل</string>
+    <string name="dual_step_clone_desc">انقر لاستنساخه. لن يُمسّ WhatsApp الشخصي لديك.</string>
+    <string name="dual_step_done">1. ‏%1$s موجود في الملف الشخصي للعمل</string>
+    <string name="dual_step_done_desc">افتحه من تبويب Shelter أو من أيقونته التي تحمل شارة العمل.</string>
+    <string name="dual_step_verify">2. تحقّق من الرقم الثاني</string>
+    <string name="dual_step_verify_desc">يرسل WhatsApp رمزًا عبر SMS أو مكالمة. نسخة العمل لا تستطيع قراءة SMS، فاكتب الرمز بنفسك، أو شغّل «رموز لتطبيقات العمل» أدناه لتحصل على زر نسخ.</string>
+    <string name="dual_step_notify">3. اسمح بإشعاراته</string>
+    <string name="dual_step_notify_desc">تطلب نسخة العمل إذن الإشعارات عند أول تشغيل. إذا تأخرت الرسائل، فانظر الإشعارات، إعدادات البطارية.</string>
+    <string name="dual_codes">رموز لتطبيقات العمل</string>
+    <string name="dual_code_relay">نسخ رموز التحقق</string>
+    <string name="dual_code_relay_desc">عندما تصل رسالة فيها رمز إلى ملفك الشخصي، يعرض Shelter زر «نسخ». الصق الرمز في تطبيق العمل.</string>
+    <string name="dual_code_access">يحتاج Shelter إلى الوصول إلى الإشعارات في ملفك الشخصي ليرى الرموز الواردة. في الشاشة التالية، شغّل «Shelter Plus: رموز لتطبيقات العمل».</string>
+    <string name="dual_code_open_settings">فتح الإعداد</string>
+    <string name="dual_code_no_access">الوصول إلى الإشعارات غير ممنوح، لذلك لم يُعثر على أي رموز بعد.</string>
+    <string name="dual_code_privacy">يبحث Shelter فقط عن رمز في كل إشعار جديد، ولا يحتفظ بشيء ولا يرسل شيئًا إلى أي مكان. ولا يستخدم الإنترنت لهذا.</string>
+    <string name="dual_sets">مجموعات جاهزة</string>
+    <string name="dual_set_messaging">المراسلة</string>
+    <string name="dual_set_social">التواصل الاجتماعي والمواعدة</string>
+    <string name="dual_set_driver">السائقون والتوصيل</string>
+    <string name="dual_set_games">الألعاب</string>
+    <string name="dual_set_none">لا شيء من هذه مثبّت في ملفك الشخصي</string>
+    <string name="dual_set_all_there">كل ما لديك منها موجود أصلًا في الملف الشخصي للعمل</string>
+    <string name="dual_set_offer">يمكن إضافة: %1$s</string>
+    <string name="dual_clone_chosen">استنساخ</string>
+    <string name="dual_labels">التمييز بين النسختين</string>
+    <string name="dual_label_add">إعطاء نسخة العمل اسمًا</string>
+    <string name="dual_label_add_desc">يظهر بجانب اسمها في Shelter، مثلًا «WhatsApp (المتجر)»</string>
+    <string name="dual_label_for">اسم لـ %1$s</string>
+    <string name="dual_label_hint">مثلًا: المتجر</string>
+    <string name="dual_label_shown">يظهر هكذا: «(%1$s)»</string>
+    <string name="dual_compat">ما الذي يعمل</string>
+    <string name="dual_compat_list">حدود معروفة لنسخ العمل</string>
+    <string name="dual_compat_list_desc">البنوك، الدفع، الساعات، السيارات</string>
+    <string name="dual_compat_text">• التطبيقات التي تتحقق عبر SMS (كثير من البنوك وتطبيقات الدفع): نسخة العمل لا تستطيع قراءة SMS. اكتب الرمز، أو استخدم «نسخ رموز التحقق»، أو أبقِ التطبيق في الملف الشخصي.\n• الدفع باللمس: يسمح Android لملف واحد فقط بالدفع في كل مرة؛ وفي الإعدادات يوجد «Payment Service Stub» للمحافظ في الملف الشخصي للعمل.\n• تطبيقات الساعات الذكية في الملف الشخصي لا ترى إشعارات العمل: استخدم «على ساعتك» ضمن الإشعارات.\n• Android Auto وشاشات السيارات المشابهة تعرض التطبيقات الشخصية فقط.\n• بعض التطبيقات ترفض العمل في أي ملف شخصي للعمل وتخبرك بذلك. لا شيء في Shelter يمكنه تغيير ذلك.\n• الحسابات: كل نسخة تسجّل الدخول وحدها. تسجيل الخروج من إحداهما لا يمسّ الأخرى.</string>
+
+    <!-- Notifications -->
+    <string name="notif_intro">إشعارات تطبيقات العمل: على ساعتك الذكية، ومكتومة تطبيقًا تطبيقًا، ومحفوظة في سجل قابل للبحث على هاتفك.</string>
+    <string name="notif_access">مطلوب الوصول إلى الإشعارات</string>
+    <string name="notif_access_give">امنح Shelter الوصول إلى الإشعارات في الملف الشخصي للعمل</string>
+    <string name="notif_access_desc">عندما يكون Shizuku قيد التشغيل، يفعل Shelter ذلك بنفسه</string>
+    <string name="notif_access_explain">في الشاشة التالية، شغّل «Shelter Plus: إشعارات العمل» (الذي يحمل شارة العمل).</string>
+    <string name="notif_watch">على ساعتك</string>
+    <string name="notif_relay">عرض إشعارات العمل في الملف الشخصي</string>
+    <string name="notif_relay_desc">عندها تراها أيضًا تطبيقات الساعات والسيارات وغيرها من القارئات في الملف الشخصي. النقر على أحدها يفتح تطبيق العمل.</string>
+    <string name="notif_relay_needs_sync">يستخدم هذا الاتصال بين الملفين الذي يُبقيه «Sync Work Screenshots» مفتوحًا. شغّله أيضًا (الإعدادات)، وإلا فلن يُنقل شيء.</string>
+    <string name="notif_relay_no_link">لا يوجد اتصال بالملف الشخصي الآن. شغّل «Sync Work Screenshots» في الإعدادات.</string>
+    <string name="relay_channel">إشعارات العمل (نسخ)</string>
+    <string name="relay_channel_desc">نسخ من إشعارات العمل، للساعات وغيرها من القارئات في الملف الشخصي</string>
+    <string name="relay_subtext">العمل</string>
+    <string name="work_listener_label">Shelter Plus: إشعارات العمل</string>
+    <string name="notif_mute">كتم التطبيقات</string>
+    <string name="notif_mute_apps">تطبيقات العمل المكتومة</string>
+    <string name="notif_mute_desc">تختفي إشعاراتها فور وصولها، بينما تبقى التطبيقات تعمل. تجميدها يُسكتها أيضًا، لكنه يوقفها كذلك.</string>
+    <string name="notif_history">السجل</string>
+    <string name="notif_history_keep">الاحتفاظ بسجل</string>
+    <string name="notif_history_keep_desc">آخر 200 إشعار عمل، على هذا الهاتف فقط</string>
+    <string name="notif_search">البحث في السجل</string>
+    <string name="notif_search_desc">اعثر على إشعار أزلته بالسحب</string>
+    <string name="notif_search_for">المعروض: «%1$s». انقر للتغيير.</string>
+    <string name="notif_search_hint">كلمة من الإشعار</string>
+    <string name="notif_history_empty">لا شيء بعد.</string>
+    <string name="notif_history_no_access">يبدأ السجل بمجرد حصول Shelter على الوصول إلى الإشعارات في الملف الشخصي للعمل.</string>
+    <string name="notif_history_clear">مسح السجل</string>
+    <string name="notif_help">إشعارات متأخرة أو مفقودة</string>
+    <string name="notif_battery">إعدادات البطارية لهاتفك</string>
+    <string name="notif_battery_desc">حتى لا يُدخل النظام تطبيقات العمل في وضع السكون</string>
+    <string name="notif_settings">إشعارات Shelter نفسه</string>
+    <string name="notif_settings_desc">أسكِت ما لا تريده منها</string>
+
+    <string name="battery_intro">كثير من الهواتف توقف التطبيقات في الخلفية لتوفير البطارية. فتصل رسائل تطبيقات العمل متأخرة أو لا تصل أبدًا. امنح Shelter وتطبيقات العمل المهمة إذن العمل في الخلفية، في كلا الملفين.</string>
+    <string name="battery_your_phone">على هاتفك %1$s</string>
+    <string name="battery_honor">الإعدادات، البطارية، تشغيل التطبيقات: ابحث عن Shelter وتطبيقات العمل (التي تحمل شارة الحقيبة)، وأوقف «الإدارة تلقائيًا» واسمح بالتشغيل التلقائي والتشغيل الثانوي والعمل في الخلفية.</string>
+    <string name="battery_xiaomi">الإعدادات، التطبيقات، إدارة التطبيقات: افتح Shelter وكل تطبيق عمل مهم، وشغّل «التشغيل التلقائي»، واضبط «توفير البطارية» على «بلا قيود».</string>
+    <string name="battery_samsung">الإعدادات، البطارية، حدود الاستخدام في الخلفية: أضف Shelter وتطبيقات العمل إلى «التطبيقات التي لا تدخل في وضع السكون أبدًا»، وتأكد أن «وضع التطبيقات غير المستخدمة في السكون» لا يشملها.</string>
+    <string name="battery_oppo">الإعدادات، البطارية، إدارة بطارية التطبيقات (أو مزيد من الإعدادات): اسمح بالنشاط في الخلفية والتشغيل التلقائي لـ Shelter وتطبيقات العمل.</string>
+    <string name="battery_vivo">الإعدادات، البطارية، إدارة استهلاك الطاقة في الخلفية: اسمح باستهلاك عالٍ للطاقة في الخلفية لـ Shelter وتطبيقات العمل.</string>
+    <string name="battery_pixel">الإعدادات، التطبيقات، Shelter (وكل تطبيق عمل)، استخدام التطبيق للبطارية: اختر «غير مقيَّد».</string>
+    <string name="battery_other">ابحث في الإعدادات، البطارية أو التطبيقات عن «النشاط في الخلفية» أو «التشغيل التلقائي» أو «تحسين البطارية»، واسمح به لـ Shelter وتطبيقات العمل، في كلا الملفين.</string>
+    <string name="battery_open">فتح الإعدادات</string>
+    <string name="battery_open_optimization">تحسين البطارية</string>
+    <string name="battery_open_optimization_desc">القائمة التي يُسمح فيها للتطبيقات بالعمل دون قيود</string>
+    <string name="battery_open_app_info">معلومات تطبيق Shelter</string>
+    <string name="battery_open_app_info_desc">إعدادات البطارية والخلفية لـ Shelter</string>
+    <string name="battery_open_work_apps">تطبيقات العمل</string>
+    <string name="battery_open_work_apps_desc">افتح صفحة «إدارة» لتطبيق العمل في تبويب Shelter، ثم «System app info of the work copy»</string>
+
+    <!-- Lists -->
+    <string name="list_banner_ok">حسنًا</string>
+    <string name="list_banner_main">تطبيقاتك الشخصية. انقر على أحدها لوضع نسخة منه في الملف الشخصي للعمل، أو للمزيد.</string>
+    <string name="list_banner_work">التطبيقات في الملف الشخصي للعمل (التي تحمل شارة الحقيبة). انقر على أحدها لتجميده أو فتحه أو إدارته.</string>
+    <string name="list_banner_work_swipe">التطبيقات في الملف الشخصي للعمل (التي تحمل شارة الحقيبة). انقر على أحدها لرؤية خياراته؛ اسحب لليسار للتجميد أو إلغاء التجميد، ولليمين لفتحه.</string>
+    <string name="swipe_open">فتح</string>
+    <string name="swipe_freeze">تجميد</string>
+    <string name="swipe_unfreeze">إلغاء التجميد</string>
+    <string name="swipe_cannot_open">ليس لهذا التطبيق شاشة يمكن فتحها.</string>
+    <string name="friction_title">إلغاء تجميد %1$s؟</string>
+    <string name="friction_wait">اخترت أن تنتظر قبل هذا التطبيق. %1$d…</string>
+    <string name="friction_ready">ما زلت تريده؟ إذن تفضّل.</string>
+    <string name="friction_go">إلغاء التجميد</string>
+    <string name="friction_skip">إبقاؤه مجمّدًا</string>
+
+    <!-- Look and feel -->
+    <string name="look_intro">اجعل Shelter يبدو ويعمل كما تحب.</string>
+    <string name="look_theme">السمة</string>
+    <string name="look_theme_mode">فاتح أو داكن</string>
+    <string-array name="look_themes">
+        <item>حسب النظام</item>
+        <item>فاتح</item>
+        <item>داكن</item>
+    </string-array>
+    <string name="look_theme_note">في Android 12 والإصدارات الأحدث، يأخذ Shelter ألوانه من خلفية الشاشة. يستخدم الوضع الداكن درجات رمادية داكنة هادئة، فتبقى البطاقات والأزرار واضحة.</string>
+    <string name="look_lists">قوائم التطبيقات</string>
+    <string name="look_grid">شبكة أيقونات</string>
+    <string name="look_grid_desc">مثل درج التطبيقات بدلًا من قائمة</string>
+    <string name="look_compact">صفوف مدمجة</string>
+    <string name="look_compact_desc">صفوف أصغر بلا اسم الحزمة، لترى تطبيقات أكثر دفعة واحدة</string>
+    <string name="look_swipe">إجراءات السحب</string>
+    <string name="look_swipe_desc">اسحب لليسار للتجميد أو إلغاء التجميد، ولليمين للفتح</string>
+    <string name="look_grey">أيقونات رمادية للتطبيقات المجمّدة</string>
+    <string name="look_grey_desc">التطبيقات المجمّدة والمتوقفة مؤقتًا يظهر عليها ذلك</string>
+    <string name="look_banners">إظهار النصائح أعلى القوائم مجددًا</string>
+    <string name="look_banners_desc">الشروح القصيرة التي أغلقتها بـ«حسنًا»</string>
+    <string name="look_banners_done">ستظهر مجددًا في المرة القادمة التي يُفتح فيها Shelter.</string>
+    <string name="look_lists_note">تظهر تغييرات القوائم في المرة القادمة التي يُفتح فيها Shelter.</string>
+    <string name="look_fun">متعة</string>
+    <string name="look_egg">بيضة تفقس</string>
+    <string name="look_egg_desc">تظهر بيضة صغيرة عندما تلغي تجميد تطبيق</string>
+    <string name="look_haptics">الاهتزاز</string>
+    <string name="look_haptics_desc">اهتزاز قصير عند السحب أو التجميد</string>
+    <string name="look_sounds">نقرات</string>
+    <string name="look_sounds_desc">صوت نقرة خفيف عند السحب</string>
+    <string name="look_seasonal">تهاني المناسبات</string>
+    <string name="look_seasonal_desc">رمضان، العيد، ديوالي، السنة القمرية الجديدة، نوروز، عيد الميلاد، رأس السنة في تبويب Plus</string>
+    <string name="look_shake">الهز للتجميد</string>
+    <string name="look_shake_desc">هزّ الهاتف بقوة مرتين لتجميد قائمة التجميد التلقائي. يمكنك التراجع من الإشعار.</string>
+    <string name="look_disguise">التمويه</string>
+    <string name="look_calculator">التمويه آلة حاسبة تعمل فعلًا</string>
+    <string name="look_calculator_desc">عندما يكون Shelter مموّهًا (القفل والأمان)، تفتح أيقونته آلة حاسبة حقيقية. اكتب رمزك ثم «=» لفتح Shelter.</string>
+    <string name="look_calc_code">الرمز السري</string>
+    <string name="look_calc_code_hint">3 أرقام على الأقل</string>
+    <string name="look_calc_code_short">استخدم 3 أرقام على الأقل.</string>
+    <string name="look_calc_code_change">انقر لتغييره</string>
+    <string name="look_decoy">طُعم للغرباء</string>
+    <string name="look_decoy_desc">إذا فشل أحدهم في فتح قفل Shelter، تظهر له آلة حاسبة عادية بدلًا من باب مغلق</string>
+    <string name="look_disguise_note">شغّل التمويه نفسه من إعدادات الملف الشخصي للعمل، القفل والأمان، Shelter نفسه.</string>
+    <string name="calc_error">خطأ</string>
+
+    <!-- Apps and installing -->
+    <string name="apps_intro">إدخال التطبيقات إلى الملف الشخصي للعمل والحفاظ على ترتيبها.</string>
+    <string name="apps_new">تطبيقات شخصية جديدة</string>
+    <string name="apps_new_found">تطبيقات جديدة منذ آخر مرة: %1$d</string>
+    <string name="apps_new_not_now">ليس الآن</string>
+    <string name="apps_ask_new">السؤال عن التطبيقات الجديدة</string>
+    <string name="apps_ask_new_desc">عندما تفتح Shelter بعد تثبيت تطبيق، يعرض عليك وضعه في الملف الشخصي للعمل أيضًا</string>
+    <string name="apps_new_dialog_title">تطبيقات جديدة</string>
+    <string name="apps_new_dialog">لقد ثبّت %1$s. هل تريد وضع نسخة في الملف الشخصي للعمل أيضًا؟</string>
+    <string name="apps_new_dialog_show">أرني</string>
+    <string name="apps_rebuild">إعادة بناء الملف الشخصي للعمل من قائمة</string>
+    <string name="apps_rebuild_file">اختر قائمة تطبيقات</string>
+    <string name="apps_rebuild_file_desc">القائمة التي يصدّرها Shelter (نظرة عامة ونسخ احتياطي ومساعدة)، أو قائمة أداة الانتقال في Shelter Plus، أو أي نص يحتوي على أسماء حزم. كل ما فيها مثبّت في ملفك الشخصي سيُستنسخ.</string>
+    <string name="apps_rebuild_nothing">كل ما في القائمة موجود أصلًا في الملف الشخصي للعمل.</string>
+    <string name="apps_rebuild_missing">هذه التطبيقات في القائمة لكنها غير مثبّتة في ملفك الشخصي. ثبّتها أولًا (أو ثبّتها مباشرة في الملف الشخصي للعمل):</string>
+    <string name="apps_rebuild_continue">استنساخ البقية</string>
+    <string name="apps_defaults">التطبيقات التلقائية في الملف الشخصي للعمل</string>
+    <string name="apps_default_browser">المتصفح للروابط في تطبيقات العمل</string>
+    <string name="apps_default_mail">تطبيق البريد</string>
+    <string name="apps_default_maps">تطبيق الخرائط</string>
+    <string name="apps_default_ask">السؤال في كل مرة (يقرر Android)</string>
+    <string name="apps_default_none">لا يوجد تطبيق من هذا النوع في الملف الشخصي للعمل بعد.</string>
+    <string name="apps_stores">متاجر التطبيقات في الملف الشخصي للعمل</string>
+    <string name="apps_store_there">موجود أصلًا في الملف الشخصي للعمل</string>
+    <string name="apps_store_clone">مثبّت في ملفك الشخصي: انقر لاستنساخه</string>
+    <string name="apps_store_get">غير مثبّت: انقر لفتح موقعه في متصفح الملف الشخصي للعمل</string>
+    <string name="apps_install">التثبيت</string>
+    <string name="apps_from_link">التثبيت من رابط</string>
+    <string name="apps_from_link_desc">الصق عنوان ملف APK أو صفحة تنزيل؛ سيُفتح في متصفح الملف الشخصي للعمل، فيصل التنزيل إلى هناك</string>
+    <string name="apps_updates_downloads">التحديثات في مجلد Download</string>
+    <string name="apps_updates_downloads_desc">ملفات APK أحدث في مجلد Download لتطبيقات موجودة في الملف الشخصي للعمل فقط</string>
+    <string name="apps_updates_needs_shizuku">يتم التثبيت عبر Shizuku. شغّل Shizuku وفعّل «Clone Apps Using Shizuku» في الإعدادات.</string>
+    <string name="apps_updates_needs_files">يحتاج Shelter إلى الوصول إلى كل الملفات في ملفك الشخصي ليبحث في مجلد Download. شغّل مكوك الملفات (الإعدادات)، فهو يطلب هذا الإذن، أو ثبّت التحديث عبر «تثبيت APK في Shelter».</string>
+    <string name="apps_updates_none">لا توجد في مجلد Download ملفات APK أحدث لتطبيقات العمل وحدها.</string>
+    <string name="apps_updates_found">تثبيت تحديث</string>
+
+    <!-- Updates -->
+    <string name="update_intro">يُحدَّث Shelter Plus على GitHub. يمكنه البحث عن إصدار جديد وتثبيته لك.</string>
+    <string name="update_this">هذا الهاتف</string>
+    <string name="update_installed">المثبّت: %1$s</string>
+    <string name="update_check">البحث عن تحديث</string>
+    <string name="update_check_desc">يسأل GitHub عن أحدث إصدار</string>
+    <string name="update_checking">جارٍ البحث…</string>
+    <string name="update_latest">لديك أحدث إصدار</string>
+    <string name="update_latest_desc">أحدث إصدار على GitHub هو %1$s. انقر للبحث مجددًا.</string>
+    <string name="update_new">صدر الإصدار %1$s</string>
+    <string name="update_new_desc">انقر لتنزيله وتثبيته. يبقى الملف الشخصي للعمل وإعداداتك كما هي.</string>
+    <string name="update_whats_new">ما الجديد</string>
+    <string name="update_error">تعذّر البحث: %1$s</string>
+    <string name="update_no_apk">هذا الإصدار لا يحتوي على ملف التطبيق بعد. حاول لاحقًا.</string>
+    <string name="update_confirm">هل تريد تنزيل %1$s من GitHub وتثبيته؟ سيعرض Android شاشة التثبيت؛ أكِّد هناك. سيُغلق Shelter للحظة ثم يعود.</string>
+    <string name="update_install">التنزيل والتثبيت</string>
+    <string name="update_downloading">جارٍ التنزيل…</string>
+    <string name="update_installing">جارٍ تسليمه إلى أداة التثبيت في Android…</string>
+    <string name="update_wrong_file">الملف الذي تم تنزيله ليس Shelter Plus. لم يُثبَّت شيء.</string>
+    <string name="update_wrong_signer">الملف الذي تم تنزيله ليس موقَّعًا من مطوّر Shelter Plus. لم يُثبَّت شيء.</string>
+    <string name="update_not_newer">الملف الذي تم تنزيله ليس أحدث مما لديك. لم يُثبَّت شيء.</string>
+    <string name="update_failed_title">لم يُثبَّت التحديث</string>
+    <string name="update_ready_title">التحديث جاهز</string>
+    <string name="update_tap_to_install">انقر لتثبيته.</string>
+    <string name="update_available_title">صدر Shelter Plus %1$s</string>
+    <string name="update_available_desc">انقر لترى ما الجديد وتثبّته.</string>
+    <string name="update_auto_title">تلقائيًا</string>
+    <string name="update_auto">البحث مرة يوميًا</string>
+    <string name="update_auto_desc">يخبرك إشعار عند صدور إصدار جديد. عند الإيقاف: لا يبحث Shelter إلا عندما تنقر «البحث».</string>
+    <string name="update_other">طرق أخرى</string>
+    <string name="update_obtainium">الحصول على التحديثات عبر Obtainium</string>
+    <string name="update_obtainium_desc">Obtainium تطبيق مجاني يُبقي التطبيقات القادمة من GitHub محدَّثة</string>
+    <string name="update_obtainium_missing">Obtainium غير مثبّت. هل تريد فتح صفحة تنزيله؟</string>
+    <string name="update_obtainium_get">فتح</string>
+    <string name="update_releases">كل الإصدارات</string>
+    <string name="update_releases_desc">فتح صفحة الإصدارات في متصفحك</string>
+    <string name="update_privacy">لا يتصل Shelter Plus بالإنترنت إلا لهذا الغرض، وفقط بموقع github.com، وفقط عندما تنقر «البحث» أو إذا شغّلت البحث اليومي. لا يُثبَّت أي ملف إلا إذا كان موقَّعًا من المطوّر نفسه الذي وقّع التطبيق الموجود لديك.</string>
+
+    <!-- Crash report -->
+    <string name="crash_title">توقف Shelter Plus في المرة السابقة</string>
+    <string name="crash_desc">نأسف لذلك. يوجد على هاتفك تقرير قصير بما حدث. هل تريد مشاركته (مثلًا عبر البريد أو على GitHub) حتى يُصلَح؟ يحتوي على الخطأ وطراز هاتفك فقط، لا شيء غير ذلك.</string>
+    <string name="crash_share">مشاركة التقرير</string>
+    <string name="crash_ignore">لا، شكرًا</string>
+
+    <!-- Health check -->
+    <string name="health_summary">النتيجة</string>
+    <string name="health_checks">الفحوص</string>
+    <string name="health_tap_to_fix">انقر لإصلاحه.</string>
+    <string name="health_all_good">كل شيء يبدو جيدًا</string>
+    <string name="health_all_good_desc">لدى Shelter Plus كل ما يحتاجه للميزات التي تستخدمها.</string>
+    <plurals name="health_problems">
+        <item quantity="zero">%1$d أمر يحتاج إلى انتباهك</item>
+        <item quantity="one">أمر واحد يحتاج إلى انتباهك</item>
+        <item quantity="two">أمران يحتاجان إلى انتباهك</item>
+        <item quantity="few">%1$d أمور تحتاج إلى انتباهك</item>
+        <item quantity="many">%1$d أمرًا يحتاج إلى انتباهك</item>
+        <item quantity="other">%1$d أمر يحتاج إلى انتباهك</item>
+    </plurals>
+    <string name="health_problems_desc">انقر على الصفوف المعلَّمة أدناه لإصلاحها.</string>
+    <string name="health_recheck">الفحص مجددًا</string>
+    <string name="health_profile">الملف الشخصي للعمل</string>
+    <string name="health_profile_ok">يدير Shelter الملف الشخصي للعمل ويمكنه الوصول إليه.</string>
+    <string name="health_profile_bad">لا يستطيع Shelter الوصول إلى الملف الشخصي للعمل. افتح تبويب Shelter مرة واحدة، أو أعد تشغيل الهاتف.</string>
+    <string name="health_restart">لا توجد إعادة تشغيل معلّقة</string>
+    <string name="health_restart_desc">بعد التحديث، تحتاج بعض إعدادات القفل إلى إعادة تشغيل الهاتف مرة واحدة.</string>
+    <string name="health_shizuku">Shizuku</string>
+    <string name="health_shizuku_ok">قيد التشغيل.</string>
+    <string name="health_shizuku_off">«Clone Apps Using Shizuku» مفعّل، لكن Shizuku لا يعمل. شغّله من تطبيق Shizuku (بعد إعادة تشغيل الهاتف يحتاج إلى Wi-Fi ليبدأ).</string>
+    <string name="health_usage">الوصول إلى بيانات الاستخدام في الملف الشخصي للعمل</string>
+    <string name="health_usage_desc">مطلوب للتجميد بعد الخروج، والحدود، والحجر، والإحصاءات.</string>
+    <string name="health_listener">الوصول إلى الإشعارات في الملف الشخصي للعمل</string>
+    <string name="health_listener_desc">مطلوب لنقل الإشعارات إلى الساعة وللتطبيقات المكتومة، وأنت تستخدمهما.</string>
+    <string name="health_link">الاتصال بين الملفين</string>
+    <string name="health_link_desc">نقل الإشعارات إلى الساعة يحتاج إلى تفعيل «Sync Work Screenshots» (الإعدادات).</string>
+    <string name="health_notifications">يمكن لـ Shelter عرض الإشعارات</string>
+    <string name="health_notifications_desc">الرموز ونقل الإشعارات إلى الساعة والتحديثات والتقارير تظهر كلها كإشعارات.</string>
+    <string name="health_codes">نقل الرموز لديه وصول إلى الإشعارات</string>
+    <string name="health_codes_desc">بدونه لن يُعثر على أي رموز تحقق.</string>
+    <string name="health_battery">البطارية: يمكن لـ Shelter العمل في الخلفية</string>
+    <string name="health_battery_desc">وإلا فقد يوقف النظام Shelter، وتتأخر الأتمتة.</string>
+    <string name="health_errors">الأخطاء في آخر يوم</string>
+    <string name="health_errors_none">لا شيء.</string>
+    <plurals name="health_errors_some">
+        <item quantity="zero">%1$d خطأ في سجل Shelter. شارك السجل (نظرة عامة ونسخ احتياطي ومساعدة) إذا كان شيء لا يعمل.</item>
+        <item quantity="one">خطأ واحد في سجل Shelter. شارك السجل (نظرة عامة ونسخ احتياطي ومساعدة) إذا كان شيء لا يعمل.</item>
+        <item quantity="two">خطآن في سجل Shelter. شارك السجل (نظرة عامة ونسخ احتياطي ومساعدة) إذا كان شيء لا يعمل.</item>
+        <item quantity="few">%1$d أخطاء في سجل Shelter. شارك السجل (نظرة عامة ونسخ احتياطي ومساعدة) إذا كان شيء لا يعمل.</item>
+        <item quantity="many">%1$d خطأً في سجل Shelter. شارك السجل (نظرة عامة ونسخ احتياطي ومساعدة) إذا كان شيء لا يعمل.</item>
+        <item quantity="other">%1$d خطأ في سجل Shelter. شارك السجل (نظرة عامة ونسخ احتياطي ومساعدة) إذا كان شيء لا يعمل.</item>
+    </plurals>
+    <string name="health_report">الحصول على مساعدة</string>
+    <string name="health_share">مشاركة تقرير عن الهاتف</string>
+    <string name="health_share_desc">النتائج أعلاه، وطراز هاتفك، وإصدار Android، لتقرير عن خطأ</string>
+    <string name="health_report_issue">الإبلاغ عن مشكلة على GitHub</string>
+    <string name="health_report_issue_desc">يفتح بلاغًا جديدًا في متصفحك، وفيه طراز هاتفك مكتوب مسبقًا</string>
+
+    <!-- Help -->
+    <string name="hub_tip">نصيحة: %1$s</string>
+    <string name="help_intro">كيف يعمل Shelter Plus، بكلمات بسيطة.</string>
+    <string name="help_start">البداية</string>
+    <string name="help_tabs">التبويبات الثلاثة</string>
+    <string name="help_tabs_desc">الرئيسية وShelter وPlus</string>
+    <string name="help_tabs_text">• الرئيسية: تطبيقاتك العادية. انقر على أحدها لوضع نسخة منه في الملف الشخصي للعمل.\n• Shelter: التطبيقات في الملف الشخصي للعمل، وعليها حقيبة صغيرة. انقر على أحدها لتجميده أو فتحه أو إدارته.\n• Plus: كل ما يضيفه Shelter Plus، مرتبًا حسب ما تريد فعله.\n\nالملف الشخصي للعمل مساحة منفصلة: لتطبيقاته بياناتها وحساباتها وملفاتها الخاصة.</string>
+    <string name="help_freezing">ماذا يفعل التجميد</string>
+    <string name="help_freezing_desc">وكيف يختلف عن الإيقاف المؤقت</string>
+    <string name="help_freezing_text">التطبيق المجمّد متوقف تمامًا: لا يمكنه العمل، ولا عرض الإشعارات، ويختفي من الشاشة الرئيسية حتى تلغي تجميده. تبقى بياناته محفوظة.\n\nالتطبيق المتوقف مؤقتًا يحتفظ بأيقونته لكن لا يمكن فتحه ويبقى صامتًا.\n\nالتجميد هو أقوى طريقة في Android لمنع تطبيق من تتبّعك أو من استنزاف البطارية في الخلفية.</string>
+    <string name="help_cloning">استنساخ التطبيقات</string>
+    <string name="help_cloning_desc">وضع تطبيق في الملف الشخصي للعمل</string>
+    <string name="help_cloning_text">الاستنساخ يضع نسخة ثانية مستقلة من التطبيق في الملف الشخصي للعمل. النسختان هما التطبيق نفسه مخزّنًا مرة واحدة، لكن لكل منهما بياناتها، ويمكنها تسجيل الدخول بحساب مختلف.\n\nفي الهواتف التي ترفض أداة التثبيت فيها ذلك (بعض هواتف Honor وHuawei)، فعّل «Clone Apps Using Shizuku» في الإعدادات.</string>
+    <string name="help_guides">الأدلة</string>
+    <string name="help_keyboard">لوحة مفاتيح في الملف الشخصي للعمل</string>
+    <string name="help_keyboard_desc">تطبيقات العمل تستخدم قائمة لوحات مفاتيح خاصة بها</string>
+    <string name="help_keyboard_text">استنسخ تطبيق لوحة المفاتيح في الملف الشخصي للعمل، ثم: الإعدادات، النظام، اللغات والإدخال، الملف الشخصي للعمل، لوحة مفاتيح العمل: فعّلها واخترها في أحد تطبيقات العمل. مع Shizuku، يقوم مساعد لوحة المفاتيح في صفحة «إدارة» لتطبيق لوحة المفاتيح بذلك عنك.</string>
+    <string name="help_shizuku">Shizuku</string>
+    <string name="help_shizuku_desc">ما هو، ولماذا تحتاج إليه بعض الميزات</string>
+    <string name="help_shizuku_text">Shizuku تطبيق مجاني يتيح لتطبيقات أخرى تنفيذ بعض أوامر النظام بإذنك، دون روت. يستخدمه Shelter لاستنساخ التطبيقات دون أداة التثبيت في النظام، ولتثبيت ملفات APK في الملف الشخصي للعمل، ولمنح نفسه صلاحيات وصول داخل الملف الشخصي للعمل، ولإيقاف التطبيقات الشخصية.\n\nدون روت، يُشغَّل Shizuku عبر «تصحيح الأخطاء اللاسلكي»، الذي يحتاج إلى Wi-Fi، ويجب تشغيله مجددًا بعد كل إعادة تشغيل للهاتف.</string>
+    <string name="help_screenshots">لقطات الشاشة والملفات بين الملفين</string>
+    <string name="help_screenshots_desc">المزامنة، المشاركة، مكوك الملفات</string>
+    <string name="help_screenshots_text">• «Sync Work Screenshots» ينسخ لقطات شاشة تطبيقات العمل إلى معرض الصور والحافظة.\n• «Send to work / personal profile» يظهر في كل قائمة مشاركة.\n• مكوك الملفات يعرض ملفات كل ملف شخصي في تطبيق الملفات للملف الآخر.\n• الملفات (تبويب Plus) يضيف مزامنة المجلدات ونقل المجلدات وتطبيقات العمل في قائمة المشاركة.</string>
+    <string name="help_switching">الانتقال من Shelter الأصلي</string>
+    <string name="help_switching_desc">كيف تنتقل دون أن تخسر أكثر مما يجب</string>
+    <string name="help_switching_text">Shelter الأصلي وShelter Plus موقّعان بمفتاحين مختلفين، لذلك لا يستطيع Android تحديث أحدهما إلى الآخر، والملف الشخصي للعمل يتبع التطبيق الذي أنشأه.\n\n1. في Shelter الأصلي، صدِّر قائمة تطبيقات العمل إن كان يتيح ذلك، أو دوّنها؛ وانسخ الملفات التي تحتاجها إلى خارج الملف الشخصي للعمل.\n2. احذف الملف الشخصي للعمل (الإعدادات، الحسابات، الملف الشخصي للعمل، إزالة).\n3. أزل تثبيت Shelter الأصلي وثبّت Shelter Plus.\n4. أعِدّ Shelter Plus، ثم من تبويب Plus، التطبيقات والتثبيت، «إعادة بناء الملف الشخصي للعمل من قائمة» يستنسخ كل ما في قائمتك دفعة واحدة.\n\nالبيانات داخل تطبيقات العمل القديمة (المحادثات وتسجيلات الدخول) لا يمكن لأي تطبيق نقلها دون روت؛ سجّل الدخول مجددًا أو استخدم النسخ الاحتياطي الخاص بكل تطبيق.</string>
+    <string name="help_limits">ما لا يسمح به Android</string>
+    <string name="help_limits_desc">حتى لا تبحث عنه</string>
+    <string name="help_limits_text">• أكثر من ملف شخصي للعمل: يسمح Android بملف واحد. الأوضاع هي أقرب بديل.\n• رسائل SMS في الملف الشخصي للعمل: أبدًا، في Android 11 والإصدارات الأحدث. استخدم نقل الرموز.\n• نقل تطبيق مع بياناته بين الملفين: يحتاج إلى روت.\n• بطاقات SD وذاكرات USB داخل الملف الشخصي للعمل: غير متاحة لهاتف تملكه أنت.\n• إيقاف الملف كله مؤقتًا مثل مفتاح العمل في النظام: يُعرض بدلًا منه تجميد كل شيء.\n• حظر SMS أو نقل الملفات عبر USB لتطبيقات العمل: فقط في الهواتف التي تملكها شركة.</string>
+    <string name="help_tips">نصائح</string>
+    <string name="help_tips_show">نصيحة في تبويب Plus</string>
+    <string name="help_tips_show_desc">نصيحة مختلفة كل يوم</string>
+    <string name="help_tips_all">قراءة كل النصائح</string>
+    <string-array name="plus_tips">
+        <item>اسحب تطبيق عمل لليسار لتجميده، ولليمين لفتحه.</item>
+        <item>اضغط مطولًا على التطبيقات لتحديد عدة تطبيقات وتجميدها أو استنساخها أو تجميعها دفعة واحدة.</item>
+        <item>الوضع يبدّل مجموعات كاملة من التطبيقات: جرّب «العمل» في أيام الأسبوع و«عطلة نهاية الأسبوع» يوم السبت.</item>
+        <item>ضع التطبيق المفروض عليك أو غير الموثوق في الحجر: يفقد الكاميرا والميكروفون والموقع، والإنترنت في الخلفية.</item>
+        <item>شغّل «نسخ رموز التحقق» لتتحقق من WhatsApp ثانٍ في الملف الشخصي للعمل.</item>
+        <item>يمكن لساعتك عرض إشعارات العمل: الإشعارات، «عرض إشعارات العمل في الملف الشخصي».</item>
+        <item>الحد اليومي يوقف التطبيق مؤقتًا حتى منتصف الليل بمجرد انتهاء وقته.</item>
+        <item>هزّ الهاتف لتجميد قائمة التجميد التلقائي (فعّل ذلك من المظهر والإحساس).</item>
+        <item>شارك إلى «WhatsApp (العمل)» مباشرة من قائمة المشاركة: الملفات، تطبيقات العمل في قائمة المشاركة.</item>
+        <item>فحص السلامة يجد معظم مشكلات الإعداد ويصلحها بنقرة واحدة.</item>
+        <item>التطبيقات المؤقتة تحذف نفسها في تاريخ محدد: مفيدة لتطبيقات الفعاليات أو الفنادق أو المواقف.</item>
+        <item>فحص المتتبِّعات يُظهر أي تطبيقات العمل تحتوي على مكتبات إعلانات وتحليلات.</item>
+    </string-array>
+    <string name="help_recipes">وصفات لـ MacroDroid وTasker</string>
+    <string name="help_recipes_more">مزيد من الوصفات</string>
+    <string name="help_recipes_more_desc">أفكار تستخدم إضافة Shelter وشروطه</string>
+    <string name="help_recipes_text">• الوصول إلى المكتب (شبكة Wi-Fi): إضافة Shelter، «Unfreeze a group»: العمل. وعند المغادرة: «Freeze a group».\n• اتصال Bluetooth السيارة: ألغِ تجميد تطبيق الملاحة في الملف الشخصي للعمل.\n• وقت النوم (الساعة 23:00): «Freeze the Auto Freeze list and lock».\n• ما دام شرط Shelter «جلسة تركيز جارية» صحيحًا: شغّل «عدم الإزعاج».\n• ما دام شرط Shelter «الوضع هو العمل» صحيحًا: حوّل نغمة الرنين إلى الاهتزاز.\n• الهاتف يُشحن ليلًا: جمّد كل تطبيقات العمل؛ وعند فصله صباحًا: ألغِ تجميد كل شيء.\n\nيستطيع Shelter أيضًا فعل معظم هذا وحده: الأتمتة، القواعد.</string>
+    <string name="help_community">المجتمع</string>
+    <string name="help_report_desc">مع إرفاق تقرير عن الهاتف</string>
+    <string name="help_contributors">شكر وتقدير</string>
+    <string name="help_contributors_desc">الأشخاص والمشاريع وراء Shelter Plus</string>
+    <string name="help_contributors_text">• Shelter Plus وإصلاحاته وإضافاته: Essam.\n• Shelter، التطبيق الذي بُني عليه Shelter Plus: Peter Cai (PeterCxy) والمساهمون في Shelter.\n• ترجمات Shelter: المتطوعون على Weblate.\n• Shizuku: RikkaApps.\n• الأيقونات: Material Symbols من Google (رخصة Apache 2.0).\n\nShelter Plus برنامج حر بموجب رخصة GPL 3.0، مثل Shelter.</string>
+
+    <!-- Network -->
+    <string name="netplus_category">Shelter Plus</string>
+    <string name="netplus_filter">حظر الإعلانات والمتتبِّعات في تطبيقات العمل</string>
+    <string name="netplus_filter_desc">قائمة بنحو 80,000 نطاق للإعلانات والتتبّع والبرمجيات الضارة، لن تتمكن تطبيقات العمل من الوصول إليها بعد الآن</string>
+    <string name="netplus_filter_cutoff">ما دام الفلتر يعمل، فإن تطبيقات العمل التي قطعت عنها الإنترنت (المحظورة، أو خارج ساعات الإنترنت الخاصة بها، أو «الإنترنت فقط أثناء فتحه») لا يمكنها البحث عن أي اسم، فتفشل الاتصالات الجديدة. أما الاتصال المفتوح مسبقًا فقد يستمر في العمل حتى يُغلق.</string>
+    <string name="netplus_filter_confirm">يصبح Shelter شبكة VPN للملف الشخصي للعمل، لكن لا يمر عبره إلا استعلامات DNS (الأسماء التي تطلبها التطبيقات)؛ وكل ما عدا ذلك يذهب مباشرة إلى الإنترنت. الأسماء الموجودة في القائمة تحصل على «لا يوجد نطاق بهذا الاسم»؛ والبقية تُسأل لخادم DNS في شبكتك كما كان من قبل.\n\nلا يمكن أن يكون للملف الشخصي للعمل إلا VPN واحد: إذا كنت تستخدم تطبيق VPN داخل الملف الشخصي للعمل، فسيُستبدل ما دام هذا مفعّلًا. التطبيقات التي تستخدم DNS مشفّرًا خاصًا بها يمكنها تجاوزه.\n\nالقائمة هي قائمة StevenBlack hosts (رخصة MIT)، مدمجة في التطبيق.</string>
+    <string name="netplus_filter_on">تشغيل</string>
+    <string name="netplus_log_desc">أي تطبيقات العمل بحثت عن ماذا، وما الذي حُظر</string>
+    <string name="netplus_schedule">الإنترنت في ساعات محددة فقط</string>
+    <string name="netplus_schedule_desc">تطبيقات عمل تختارها تفقد الإنترنت بين وقتين، مثلًا ليلًا</string>
+    <string name="netplus_schedule_apps">أي تطبيقات؟</string>
+    <string name="netplus_schedule_from">بلا إنترنت من</string>
+    <string name="netplus_schedule_to">حتى</string>
+    <string name="netplus_schedule_saved">تم الحفظ. لإيقافه، لا تختر أي تطبيق.</string>
+    <string name="netlog_title">ما رآه الفلتر</string>
+    <string name="netlog_intro">المحظور حتى الآن: %1$d. المسموح: %2$d. انقر على اسم للسماح به دائمًا أو حظره دائمًا.</string>
+    <string name="netlog_not_running">الفلتر متوقف. المحظور: %1$d، المسموح: %2$d منذ آخر تشغيل.</string>
+    <string name="netlog_only_blocked">إظهار المحظور فقط</string>
+    <string name="netlog_exceptions">استثناءاتك</string>
+    <string name="netlog_allowed_always">مسموح دائمًا</string>
+    <string name="netlog_blocked_always">محظور دائمًا</string>
+    <string name="netlog_recent">أحدث عمليات البحث</string>
+    <string name="netlog_empty">لا شيء بعد. افتح أحد تطبيقات العمل.</string>
+    <string name="netlog_rule_allow">السماح دائمًا</string>
+    <string name="netlog_rule_block">الحظر دائمًا</string>
+    <string name="netlog_rule_clear">اتباع القائمة</string>
+    <string name="vpn_check">فحص VPN</string>
+    <string name="vpn_check_desc">هل تطبيقات العمل فعلًا خلف VPN الخاص بك؟</string>
+    <string name="vpn_check_active">حاليًا، تمر تطبيقات العمل عبر VPN.</string>
+    <string name="vpn_check_inactive">حاليًا، لا تمر تطبيقات العمل عبر أي VPN.</string>
+    <string name="vpn_check_no_always_on">لم يُضبط VPN دائم التشغيل للملف الشخصي للعمل. إذا كنت تستخدم VPN هناك، فاضبطه على «التشغيل الدائم» (قسم VPN أعلاه) ليعود من تلقاء نفسه.</string>
+    <string name="vpn_check_shelter">Shelter نفسه يشغل خانة VPN في الملف الشخصي للعمل (للحظر أو الفلترة). لا يمكن استخدام تطبيق VPN هناك في الوقت نفسه.</string>
+    <string name="vpn_check_no_lockdown">‏%1$s هو VPN الدائم التشغيل، لكن دون الإغلاق الكامل: أثناء إعادة اتصاله، يمكن لتطبيقات العمل الوصول إلى الإنترنت بدونه. فعّل الإغلاق الكامل لسد هذه الثغرة.</string>
+    <string name="vpn_check_good">‏%1$s هو VPN الدائم التشغيل مع الإغلاق الكامل: لا تستطيع تطبيقات العمل الاتصال بالإنترنت بدونه.</string>
+    <string name="vpn_check_lockdown">تفعيل الإغلاق الكامل</string>
+    <string name="vpn_check_lockdown_done">الإغلاق الكامل مفعّل.</string>
+
+    <!-- Manage page -->
+    <string name="manage_dates">التثبيت والتحديث</string>
+    <string name="manage_dates_line">ثُبّت في %1$s، وآخر تحديث في %2$s</string>
+    <string name="manage_trackers_tap">انقر للبحث عن مكتبات الإعلانات والتحليلات</string>
+    <string name="manage_trackers_none">لا متتبِّعات معروفة</string>
+
+    <!-- Tile and widget -->
+    <string name="tile_mode">وضع Shelter</string>
+    <string name="chooser_title">Shelter Plus</string>
+    <string name="chooser_focus">تركيز لمدة %1$d دقيقة</string>
+    <string name="chooser_focus_end">إنهاء جلسة التركيز</string>
+    <string name="widget_plus_label">حالة Shelter Plus</string>
+    <string name="widget_plus_description">وضعك، والتركيز، ووقتك في تطبيقات العمل اليوم، مع أزرار سريعة</string>
+    <string name="widget_plus_mode">الوضع: %1$s</string>
+    <string name="widget_plus_no_mode">بلا وضع</string>
+    <string name="widget_plus_focus">تركيز حتى %1$s</string>
+    <string name="widget_plus_today">تطبيقات العمل اليوم: %1$d س %2$d د</string>
+    <string name="widget_plus_hint">يتحدّث عندما يكون رابط مزامنة لقطات الشاشة مفعّلًا</string>
+    <string name="widget_plus_switch">الوضع</string>
+
+    <!-- Rules, links, NFC, conditions -->
+    <string name="automation_category_plus">Shelter Plus</string>
+    <string name="rules_title">القواعد</string>
+    <string name="rules_entry_desc">«عندما يحدث هذا، افعل ذلك»، دون تطبيق آخر</string>
+    <string name="rules_intro">تعمل القواعد داخل الملف الشخصي للعمل. يُبقي Shelter إشعارًا صغيرًا ما دامت هناك قاعدة تنتظر حدوث شيء ما.</string>
+    <string name="rules_yours">قواعدك</string>
+    <string name="rules_none">لا قواعد بعد.</string>
+    <string name="rules_add">إضافة قاعدة</string>
+    <string name="rules_add_desc">اختر ما يحدث، ثم ما يجب أن يفعله Shelter</string>
+    <string name="rules_when">عندما</string>
+    <string name="rules_then">عندها</string>
+    <string name="rule_when_then">عندما %1$s: %2$s</string>
+    <string name="rule_paused_prefix">(متوقفة مؤقتًا) </string>
+    <string name="rule_charging_on">يبدأ الهاتف بالشحن</string>
+    <string name="rule_charging_off">يتوقف الهاتف عن الشحن</string>
+    <string name="rule_wifi_on">يتصل Wi-Fi</string>
+    <string name="rule_wifi_off">ينقطع Wi-Fi</string>
+    <string name="rule_bt_on">يتصل جهاز Bluetooth</string>
+    <string name="rule_bt_off">ينقطع جهاز Bluetooth</string>
+    <string name="rule_headset_on">تُوصَل سماعات الرأس</string>
+    <string name="rule_headset_off">تُفصَل سماعات الرأس</string>
+    <string name="rule_screen_on">تُضاء الشاشة</string>
+    <string name="rule_time">يحين وقت محدد من اليوم</string>
+    <string name="rule_time_at">تكون الساعة %1$s</string>
+    <string name="rule_do_freeze_auto">جمّد قائمة التجميد التلقائي</string>
+    <string name="rule_do_freeze_all">جمّد كل تطبيقات العمل</string>
+    <string name="rule_do_unfreeze_all">ألغِ تجميد كل تطبيقات العمل</string>
+    <string name="rule_do_mode">انتقل إلى الوضع «%1$s»</string>
+    <string name="rule_do_focus">ابدأ جلسة تركيز مدتها %1$s دقيقة</string>
+    <string name="rule_pause">إيقاف هذه القاعدة مؤقتًا</string>
+    <string name="rule_resume">استئناف هذه القاعدة</string>
+    <string name="rule_delete">حذف هذه القاعدة</string>
+    <string name="rules_undo">تراجع</string>
+    <string name="rules_undo_switch">عرض خيار التراجع</string>
+    <string name="rules_undo_desc">بعد أن تغيّر قاعدة أو تبديل وضع أو هزة تطبيقاتك، يتيح لك إشعار التراجع عن ذلك لمدة دقيقة</string>
+    <string name="rules_note">للمحفّزات التي لا يستطيع Shelter رؤيتها (الوصول إلى مكان، أو تقويم في الملف الشخصي، أو شريحة NFC)، استخدم MacroDroid أو Tasker مع إضافة Shelter، أو الروابط أدناه.</string>
+    <string name="links_title">روابط تنفّذ إجراءات Shelter</string>
+    <string name="links_desc">لتطبيقات الشاشة الرئيسية وشرائح NFC والأتمتة: shelterplus://…</string>
+    <string name="links_text">تعمل هذه الروابط بعد تفعيل «Let other apps control Shelter»:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (اسم فارغ: بلا وضع)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE هو اسم حزمة التطبيق، ويظهر تحت اسمه في تبويب Shelter. وNAME اسم الوضع، وMINUTES عدد الدقائق.</string>
+    <string name="nfc_entry">كتابة شريحة NFC</string>
+    <string name="nfc_entry_desc">المس الشريحة بهاتفك للتجميد أو إلغاء التجميد أو التركيز أو تبديل الوضع</string>
+    <string-array name="nfc_actions">
+        <item>تجميد قائمة التجميد التلقائي</item>
+        <item>إلغاء تجميد كل تطبيقات العمل</item>
+        <item>قفل الملف الشخصي للعمل</item>
+        <item>بدء جلسة تركيز مدتها 25 دقيقة</item>
+        <item>إنهاء جلسة التركيز</item>
+        <item>التبديل إلى وضع…</item>
+    </string-array>
+    <string name="nfc_mode_name">اسم الوضع</string>
+    <string name="nfc_title">شريحة NFC</string>
+    <string name="nfc_none">هذا الهاتف لا يدعم NFC.</string>
+    <string name="nfc_off">NFC متوقف. فعّله من الإعدادات السريعة، ثم افتح هذا مجددًا.</string>
+    <string name="nfc_hold">قرّب شريحة NFC من ظهر الهاتف لكتابة «%1$s» عليها.\n\nلمس الشريحة لاحقًا ينفّذه، ما دام «Let other apps control Shelter» مفعّلًا.</string>
+    <string name="nfc_done">تم. الشريحة جاهزة.</string>
+    <string name="nfc_read_only">هذه الشريحة مقفلة ولا يمكن الكتابة عليها.</string>
+    <string name="nfc_too_small">هذه الشريحة صغيرة جدًا.</string>
+    <string name="nfc_unsupported">هذا النوع من الشرائح غير مدعوم. شرائح NTAG213 أو الأكبر منها تعمل جيدًا.</string>
+    <string name="nfc_failed">تعذّرت الكتابة على الشريحة. أمسكها ثابتة وحاول مجددًا.</string>
+    <string name="condition_entry">شروط لـ MacroDroid وTasker</string>
+    <string name="condition_entry_desc">اجعلها تنتظر «وضع Shelter مفعّل» أو «جلسة تركيز جارية»</string>
+    <string name="condition_entry_text">في MacroDroid أضف قيدًا (Constraint)، أو في Tasker حالة (State)، من نوع «Tasker/Locale Plugin» واختر «شرط Shelter Plus». اختر وضعًا، أو «جلسة تركيز جارية».\n\nيُخبر Shelter تطبيق الأتمتة عندما يتغيّر الوضع أو جلسة التركيز؛ ويستخدم لذلك الاتصال الذي يُبقيه «Sync Work Screenshots» مفتوحًا، إضافة إلى التغييرات التي تتم من شاشات Shelter نفسه.</string>
+    <string name="condition_plugin_label">شرط Shelter Plus</string>
+    <string name="condition_title">Shelter Plus: صحيح ما دام…</string>
+    <string name="condition_focus">جلسة تركيز جارية</string>
+    <string name="condition_no_mode">لا يوجد وضع مفعّل</string>
+    <string name="condition_mode">الوضع «%1$s» مفعّل</string>
+
+    <!-- Files -->
+    <string name="files_intro">نقل الملفات بين الملفين الشخصيين.</string>
+    <string name="files_sync">المزامنة</string>
+    <string name="files_sync_settings">إعدادات المزامنة</string>
+    <string name="files_sync_settings_desc">لقطات الشاشة والتسجيلات والمجلدات، في الاتجاهين</string>
+    <string name="files_sync_status">ما تمت مزامنته مؤخرًا</string>
+    <string name="files_sync_status_desc">آخر النسخ، من سجل Shelter</string>
+    <string name="files_sync_none">لم تتم مزامنة شيء بعد.</string>
+    <string name="files_share">قائمة المشاركة</string>
+    <string name="files_share_targets">تطبيقات العمل في قائمة المشاركة</string>
+    <string name="files_share_targets_desc">تظهر باسم «WhatsApp (العمل)» وما شابه في قائمة المشاركة للتطبيقات الشخصية. المشاركة إلى أحدها ترسل الملف إلى الملف الشخصي للعمل وتفتح ذلك التطبيق به.</string>
+    <string name="files_share_label">%1$s (العمل)</string>
+    <string name="files_move">عمليات نقل أكبر</string>
+    <string name="files_copy_many">نسخ عدة مجلدات إلى الملف الشخصي للعمل</string>
+    <string name="files_copy_many_desc">اختر المجلدات واحدًا تلو الآخر؛ كل منها يذهب إلى المكان نفسه في الملف الشخصي للعمل</string>
+    <string name="files_move_many">نقل عدة مجلدات إلى الملف الشخصي للعمل</string>
+    <string name="files_move_many_desc">مثل النسخ، لكن كل ملف يُحذف من ملفك الشخصي بمجرد وصوله بأمان إلى الملف الشخصي للعمل</string>
+    <string name="files_nomedia">إبعاد الملفات المنسوخة عن معرض الصور</string>
+    <string name="files_nomedia_desc">يضع ملف «.nomedia» في كل مجلد يُنسخ إلى الملف الشخصي للعمل، فتتخطاه تطبيقات المعرض هناك</string>
+    <plurals name="files_folders_chosen">
+        <item quantity="zero">تم اختيار %1$d مجلد.</item>
+        <item quantity="one">تم اختيار مجلد واحد.</item>
+        <item quantity="two">تم اختيار مجلدين.</item>
+        <item quantity="few">تم اختيار %1$d مجلدات.</item>
+        <item quantity="many">تم اختيار %1$d مجلدًا.</item>
+        <item quantity="other">تم اختيار %1$d مجلد.</item>
+    </plurals>
+    <string name="files_add_folder">إضافة مجلد آخر</string>
+    <string name="files_copy_now">نسخ</string>
+    <string name="files_move_now">نقل</string>
+    <string name="files_copied">المنسوخ: %1$d. الفاشل: %2$d.</string>
+    <string name="files_moved">المنقول: %1$d. الفاشل: %2$d (بقيت في مكانها).</string>
+    <string name="files_shortcuts">الاختصارات</string>
+    <string name="files_downloads_shortcut">وضع «تنزيلات العمل» على الشاشة الرئيسية</string>
+    <string name="files_downloads_shortcut_desc">يفتح مجلد Download في الملف الشخصي للعمل بنقرة واحدة</string>
+    <string name="files_downloads_label">تنزيلات العمل</string>
+    <string name="files_shortcut_unsupported">تطبيق الشاشة الرئيسية لديك لا يقبل اختصارات من تطبيقات أخرى.</string>
+    <string name="files_open_downloads">فتح ملفات الملف الشخصي للعمل</string>
+    <string name="files_open_downloads_desc">تطبيق الملفات في الملف الشخصي للعمل، على مجلد Download</string>
+    <string name="files_more">المزيد</string>
+    <string name="files_more_desc">«Send to work / personal profile» في كل قائمة مشاركة، ومكوك الملفات، ونسخ مجلد نسخ احتياطي إلى الملف الشخصي للعمل، ونسخ كل ملفات العمل إلى الخارج: كلها في إعدادات الملف الشخصي للعمل، المشاركة بين الملفين، والقفل والأمان.</string>
+    <string name="search_settings_title">البحث في الإعدادات</string>
+    <string name="search_settings_hint">ابحث في كل الإعدادات والميزات</string>
+    <string name="search_settings_empty">اكتب كلمة، مثلًا «الحافظة» أو «VPN» أو «وقت النوم».</string>
+    <string name="search_settings_none">لم يُعثر على شيء لـ «%1$s».</string>
+</resources>

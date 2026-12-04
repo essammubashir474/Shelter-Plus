@@ -1,0 +1,878 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Shelter Plus, round 2. Kept apart from strings.xml so translators can find them. ===== -->
+
+    <!-- Plus tab -->
+    <string name="fragment_plus">Plus</string>
+    <string name="hub_title">Shelter Plus</string>
+    <string name="hub_status_unknown">Buka tab Shelter sekali untuk terhubung ke profil kerja.</string>
+    <string name="hub_status_apps">%1$d aplikasi kerja, %2$d dibekukan</string>
+    <string name="hub_status_paused">%1$d dijeda</string>
+    <string name="hub_status_mode">Mode: %1$s</string>
+    <string name="hub_status_focus">Sesi fokus sampai %1$s</string>
+    <string name="hub_status_quarantine">%1$d aplikasi dalam karantina</string>
+    <string name="hub_action_freeze_all">Bekukan semua</string>
+    <string name="hub_action_unfreeze_all">Cairkan semua</string>
+    <string name="hub_action_focus">Fokus</string>
+    <string name="hub_action_mode">Ganti mode</string>
+    <string name="hub_section_everyday">Sehari-hari</string>
+    <string name="hub_section_protect">Perlindungan</string>
+    <string name="hub_section_apps_files">Aplikasi dan file</string>
+    <string name="hub_section_you">Anda</string>
+    <string name="hub_section_help">Bantuan dan setelan</string>
+    <string name="hub_modes">Mode</string>
+    <string name="hub_modes_desc">Kerja, akhir pekan, anak-anak: set aplikasi yang berganti bersama</string>
+    <string name="hub_focus">Fokus dan waktu layar</string>
+    <string name="hub_focus_desc">Batas, sesi fokus, waktu tidur, laporan mingguan</string>
+    <string name="hub_dual">Dua akun</string>
+    <string name="hub_dual_desc">Akun WhatsApp, Telegram, atau game kedua</string>
+    <string name="hub_notifications">Notifikasi</string>
+    <string name="hub_notifications_desc">Di jam tangan Anda, aplikasi yang dibisukan, riwayat</string>
+    <string name="hub_quarantine">Karantina dan privasi</string>
+    <string name="hub_quarantine_desc">Pisahkan aplikasi yang tidak Anda percayai</string>
+    <string name="hub_work_settings">Setelan profil kerja</string>
+    <string name="hub_work_settings_desc">Berbagi, privasi, kunci, alat</string>
+    <string name="hub_network">Jaringan</string>
+    <string name="hub_network_desc">VPN, pemblokiran, filter iklan, penggunaan data</string>
+    <string name="hub_apps">Aplikasi dan pemasangan</string>
+    <string name="hub_apps_desc">Bangun ulang, toko aplikasi, aplikasi default</string>
+    <string name="hub_files">File</string>
+    <string name="hub_files_desc">Sinkronkan, kirim, pindahkan, selamatkan</string>
+    <string name="hub_automation">Otomatisasi</string>
+    <string name="hub_automation_desc">Aturan, jadwal, MacroDroid, dan Tasker</string>
+    <string name="hub_stats">Statistik dan pencapaian</string>
+    <string name="hub_stats_desc">Apa saja yang sudah Shelter lakukan untuk Anda</string>
+    <string name="hub_look">Tampilan dan nuansa</string>
+    <string name="hub_look_desc">Tema, gaya daftar, ekstra seru</string>
+    <string name="hub_health">Pemeriksaan kesehatan</string>
+    <string name="hub_health_desc">Uji semuanya, perbaiki dengan sekali ketuk</string>
+    <string name="hub_help">Bantuan dan tips</string>
+    <string name="hub_help_desc">Panduan, resep, apa saja yang bisa dilakukan</string>
+    <string name="hub_update">Pembaruan</string>
+    <string name="hub_update_desc">Periksa versi baru</string>
+    <string name="hub_settings">Semua setelan</string>
+    <string name="hub_settings_desc">Semua sakelar Shelter</string>
+
+    <!-- Shared -->
+    <string name="plus_none_chosen">Belum ada</string>
+    <string name="plus_and_more">dan %1$d lainnya</string>
+    <string name="plus_no_work_apps">Belum ada aplikasi di profil kerja. Kloning beberapa dari tab Utama terlebih dahulu.</string>
+    <string name="plus_work_unreachable">Shelter tidak dapat menjangkau profil kerja saat ini. Kembali, lalu buka halaman ini lagi.</string>
+    <string name="plus_minutes_short">%1$d mnt</string>
+    <string name="plus_hours_short">%1$d jam</string>
+    <string name="plus_hours_minutes_short">%1$d jam %2$d mnt</string>
+    <string name="plus_channel">Shelter Plus</string>
+    <string name="plus_notifications_needed">Notifikasi nonaktif</string>
+    <string name="plus_notifications_needed_desc">Fitur ini bekerja dengan menampilkan notifikasi, dan Shelter tidak diizinkan menampilkan notifikasi apa pun. Izinkan notifikasi untuk Shelter Plus di setelan sistem (Info aplikasi, Notifikasi).</string>
+    <plurals name="plus_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <string-array name="weekdays">
+        <item>Senin</item>
+        <item>Selasa</item>
+        <item>Rabu</item>
+        <item>Kamis</item>
+        <item>Jumat</item>
+        <item>Sabtu</item>
+        <item>Minggu</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Sen</item>
+        <item>Sel</item>
+        <item>Rab</item>
+        <item>Kam</item>
+        <item>Jum</item>
+        <item>Sab</item>
+        <item>Min</item>
+    </string-array>
+
+    <!-- Undo -->
+    <string name="undo_title">Shelter mengubah aplikasi Anda</string>
+    <string name="undo_frozen">%1$d aplikasi dibekukan.</string>
+    <string name="undo_unfrozen">%1$d aplikasi dicairkan.</string>
+    <string name="undo_both">%1$d aplikasi dibekukan dan %2$d dicairkan.</string>
+    <string name="undo_action">Urungkan</string>
+
+    <!-- Modes -->
+    <string name="modes_title">Mode</string>
+    <string name="modes_intro">Mode adalah sekumpulan aplikasi kerja yang saling terkait. Beralih ke suatu mode akan mencairkan aplikasinya dan membekukan aplikasi dari mode Anda yang lain. Aplikasi yang tidak masuk mode mana pun tidak pernah disentuh. Android hanya mengizinkan satu profil kerja, dan mode adalah cara terdekat untuk memiliki beberapa.</string>
+    <string name="modes_now">Saat ini</string>
+    <string name="modes_current">Mode saat ini: %1$s</string>
+    <string name="modes_current_desc">Ketuk untuk beralih</string>
+    <string name="modes_none">Tanpa mode (semua aplikasi dari semua mode terbuka)</string>
+    <string name="modes_yours">Mode Anda</string>
+    <string name="modes_none_yet">Anda belum punya mode. Buat dengan \"Mode baru\".</string>
+    <string name="modes_create">Buat mode</string>
+    <string name="modes_new">Mode baru</string>
+    <string name="modes_new_desc">Mulai dari saran atau beri nama sendiri</string>
+    <string-array name="modes_presets">
+        <item>Kerja</item>
+        <item>Akhir pekan</item>
+        <item>Perjalanan</item>
+        <item>Anak-anak</item>
+        <item>Lainnya…</item>
+    </string-array>
+    <string name="modes_name">Nama mode</string>
+    <string name="modes_name_hint">Contoh: Gym</string>
+    <string name="modes_apps_title">Aplikasi kerja \"%1$s\"</string>
+    <string name="modes_personal_title">Aplikasi pribadi \"%1$s\"</string>
+    <string name="modes_personal_count">Juga %1$d aplikasi pribadi</string>
+    <string name="modes_personal_needs_shizuku">Aplikasi pribadi hanya bisa dimatikan dan dinyalakan saat Shizuku berjalan. Aplikasi kerja tetap bisa tanpa Shizuku.</string>
+    <string name="modes_scheduled_at">Aktif pukul %1$s, %2$s</string>
+    <string name="modes_kids_on">Mode anak: Shelter mengunci dirinya, dan keluar dari mode ini memerlukan sidik jari atau kunci layar Anda</string>
+    <string name="modes_switch_now">Beralih ke mode ini sekarang</string>
+    <string name="modes_edit_apps">Pilih aplikasi kerjanya</string>
+    <string name="modes_edit_personal">Pilih aplikasi pribadinya (dengan Shizuku)</string>
+    <string name="modes_edit_schedule">Aktif sendiri pada waktu tertentu</string>
+    <string name="modes_kids_turn_on">Jadikan mode anak</string>
+    <string name="modes_kids_turn_off">Bukan mode anak lagi</string>
+    <string name="modes_rename">Ganti nama</string>
+    <string name="modes_delete">Hapus</string>
+    <string name="modes_delete_desc">Hapus mode \"%1$s\"? Aplikasinya tetap seperti sekarang.</string>
+    <string name="modes_schedule_set">Pilih waktu dan hari</string>
+    <string name="modes_schedule_off">Jangan beralih sendiri</string>
+    <string name="modes_schedule_days">Pada hari apa?</string>
+    <string name="modes_every_day">setiap hari</string>
+    <string name="modes_weekdays">Senin sampai Jumat</string>
+    <string name="modes_weekends">Sabtu dan Minggu</string>
+    <string name="modes_switch_title">Beralih ke</string>
+    <string name="modes_switched">Mode: %1$s</string>
+    <string name="modes_switched_none">Tanpa mode: semua aplikasi mode terbuka</string>
+    <string name="modes_kids_leave">Keluar dari mode anak</string>
+    <string name="modes_more">Cara lain untuk beralih</string>
+    <string name="modes_more_desc">Anda juga bisa beralih mode dari tab Plus, kotak Setelan Cepat \"Mode Shelter\", aturan (Otomatisasi), aturan kalender (Fokus), serta MacroDroid atau Tasker.</string>
+    <string name="modes_private_space">Mode, profil kerja, dan Ruang Privasi</string>
+    <string name="modes_private_space_desc">Kapan Ruang Privasi Android jadi pilihan yang lebih baik</string>
+    <string name="modes_private_space_text">Android 15 dan yang lebih baru punya Ruang Privasi: ruang tersembunyi kedua yang terkunci dengan kuncinya sendiri dan hilang dari daftar aplikasi. Ruang ini bisa dipakai berdampingan dengan profil kerja.\n\n• Gunakan profil kerja (Shelter) untuk aplikasi yang sering Anda pakai: aplikasinya tetap berjalan, menampilkan notifikasi, bisa dibekukan sesuai jadwal, dan bisa berbagi file dengan aplikasi pribadi Anda.\n• Gunakan Ruang Privasi untuk aplikasi yang tidak boleh diketahui orang lain: aplikasinya tersembunyi sepenuhnya saat terkunci, tetapi aplikasinya juga berhenti dan diam selama terkunci.\n• Mode memberi Anda beberapa set di dalam satu-satunya profil kerja yang diizinkan Android.\n\nRuang Privasi ada di Setelan, Keamanan dan privasi, Ruang Privasi (namanya sedikit berbeda antarprodusen ponsel). Tidak semua ponsel memilikinya.</string>
+
+    <!-- Quarantine -->
+    <string name="quarantine_intro">Ada aplikasi yang harus Anda pasang tetapi tidak Anda percayai: messenger milik negara, super-app, aplikasi kencan atau taruhan. Profil kerja sudah menjauhkannya dari aplikasi pribadi Anda. Sakelar ini mempertebal temboknya.</string>
+    <string name="quarantine_apps">Aplikasi dalam karantina</string>
+    <string name="quarantine_app_desc">Tanpa kamera, mikrofon, lokasi, kontak, telepon, SMS, perangkat sekitar, atau sensor. Tanpa internet di latar belakang. Langsung dibekukan setelah Anda keluar. Ketuk untuk melepaskan.</string>
+    <string name="quarantine_add">Masukkan aplikasi ke karantina</string>
+    <string name="quarantine_add_desc">Menolak izinnya, memutus internetnya di latar belakang, dan membekukannya saat Anda keluar</string>
+    <string name="quarantine_added">Aplikasi kini dalam karantina. Aplikasi masih bisa dibuka dari tab Shelter atau ikonnya; selama tampil di layar, aplikasi mendapat internet.\n\nPembekuan setelah keluar dan aturan internet memerlukan \"akses penggunaan\" di dalam profil kerja; Shelter memintanya di halaman Fokus jika belum ada.</string>
+    <string name="quarantine_release">Lepaskan</string>
+    <string name="quarantine_release_desc">Keluarkan aplikasi dari karantina? Izinnya kembali bertanya, internetnya tidak lagi diputus, dan aplikasi tidak lagi dibekukan saat Anda keluar.</string>
+    <string name="quarantine_access_desc">Tanpa akses ini Shelter tidak tahu kapan aplikasi tampil di layar: aplikasi yang dibatasi \"internet hanya saat terbuka\" tetap offline meski sedang Anda pakai, dan data aplikasi samaran tidak dihapus.</string>
+    <string name="quarantine_walls">Tembok untuk aplikasi tertentu</string>
+    <string name="quarantine_fg_net">Internet hanya saat aplikasi terbuka</string>
+    <string name="quarantine_incognito">Samaran: hapus datanya saat Anda keluar</string>
+    <string name="quarantine_disposable">Sekali pakai: hapus pada tanggal tertentu</string>
+    <string name="quarantine_disposable_until">%1$s: sampai %2$s</string>
+    <string name="quarantine_disposable_when">Hapus %1$s setelah</string>
+    <string name="quarantine_disposable_keep">Simpan (tanpa tanggal)</string>
+    <string name="quarantine_walls_note">Fitur ini memerlukan \"akses penggunaan\" di dalam profil kerja untuk mengetahui aplikasi mana yang tampil di layar. Shelter menampilkan notifikasi kecil selama memantau.</string>
+    <string name="quarantine_switches">Sakelar untuk semua aplikasi kerja</string>
+    <string name="quarantine_mic">Tanpa mikrofon</string>
+    <string name="quarantine_nearby">Tanpa perangkat sekitar (pemindaian Bluetooth dan Wi-Fi)</string>
+    <string name="quarantine_sensors">Tanpa sensor tubuh</string>
+    <string name="quarantine_activity">Tanpa aktivitas fisik</string>
+    <string name="quarantine_contacts">Tanpa kontak</string>
+    <string name="quarantine_calendar">Tanpa kalender</string>
+    <string name="quarantine_notifications">Tanpa notifikasi</string>
+    <string name="quarantine_switches_note">Kamera dan lokasi punya sakelar sendiri di Setelan profil kerja, Privasi dan pembatasan.</string>
+    <string name="quarantine_strict">Awal ketat untuk aplikasi baru</string>
+    <string name="quarantine_strict_desc">Mulai sekarang, aplikasi yang dipasang atau dikloning ke profil kerja dimulai dengan kamera, mikrofon, lokasi, dan kontak ditolak. Anda bisa mengizinkannya satu per satu nanti.</string>
+    <string name="quarantine_lockdown">Panggilan, SMS, dan USB</string>
+    <string name="policy_block_outgoing_calls">Blokir panggilan keluar dari aplikasi kerja</string>
+    <string name="policy_block_outgoing_calls_desc">Aplikasi kerja tidak bisa memulai panggilan telepon.</string>
+    <string name="quarantine_lockdown_note">Memblokir SMS dan transfer file USB juga sudah dicoba: Android hanya mengizinkannya di ponsel milik perusahaan. Lagi pula, aplikasi kerja memang tidak bisa membaca SMS Anda.</string>
+    <string name="quarantine_inspect">Lihat lebih dekat</string>
+    <string name="quarantine_overview">Apa yang boleh dipakai aplikasi kerja</string>
+    <string name="quarantine_overview_desc">Semua aplikasi kerja dan izinnya, bisa ditolak dengan sekali ketuk</string>
+    <string name="quarantine_trackers">Pelacak di aplikasi kerja</string>
+    <string name="quarantine_trackers_desc">Pustaka iklan dan analitik yang tertanam di setiap aplikasi</string>
+    <string name="quarantine_online">Siapa yang memakai internet hari ini</string>
+    <string name="quarantine_online_desc">Aplikasi kerja yang mengirim atau menerima data hari ini</string>
+    <string name="quarantine_online_explain">Android menghitung data dalam blok sekitar dua jam, jadi ini menampilkan hari ini, bukan detik ini.</string>
+    <string name="quarantine_online_none">Tidak ada aplikasi kerja yang memakai internet hari ini.</string>
+    <string name="quarantine_check_apk">Periksa file APK</string>
+    <string name="quarantine_check_apk_desc">Siapa yang menandatanganinya, dan apakah cocok dengan aplikasi yang Anda punya</string>
+    <string name="quarantine_sending">Mengirim antarprofil</string>
+    <string name="quarantine_strip_location">Hapus lokasi dari foto</string>
+    <string name="quarantine_strip_location_desc">\"Kirim ke profil kerja / pribadi\" menghapus posisi GPS dan detail kamera dari gambar selama pengiriman</string>
+
+    <string name="group_camera">kamera</string>
+    <string name="group_microphone">mikrofon</string>
+    <string name="group_location">lokasi</string>
+    <string name="group_contacts">kontak</string>
+    <string name="group_phone">telepon</string>
+    <string name="group_sms">SMS</string>
+    <string name="group_nearby">perangkat sekitar</string>
+    <string name="group_sensors">sensor tubuh</string>
+    <string name="group_activity">aktivitas fisik</string>
+    <string name="group_calendar">kalender</string>
+    <string name="group_media">foto dan file</string>
+    <string name="group_notifications">notifikasi</string>
+
+    <string name="permissions_intro">Apa yang diminta setiap aplikasi kerja. \"Diizinkan\" berarti aplikasi boleh memakainya sekarang, \"bertanya\" berarti aplikasi akan bertanya dulu kepada Anda, \"ditolak\" berarti Shelter menolaknya atas nama Anda. Ketuk aplikasi untuk mengubah apa yang ditolak.</string>
+    <string name="permissions_apps">Aplikasi kerja</string>
+    <string name="permissions_granted">Diizinkan: %1$s</string>
+    <string name="permissions_ask">Bertanya: %1$s</string>
+    <string name="permissions_refused">Ditolak: %1$s</string>
+    <string name="permissions_nothing">Tidak meminta hal yang sensitif</string>
+    <string name="permissions_refuse_title">Tolak untuk %1$s</string>
+
+    <string name="trackers_intro">Shelter mencari nama kelas pustaka iklan, analitik, dan laporan error yang dikenal di dalam setiap aplikasi kerja, secara offline. Hasilnya menunjukkan apa yang tertanam, bukan apakah aplikasi sedang memakainya. Pemindaian pertama butuh waktu sebentar.</string>
+    <string name="trackers_scanning">Memindai aplikasi kerja…</string>
+    <string name="trackers_found">Aplikasi dengan pelacak</string>
+    <string name="trackers_none_found">Tidak ada pelacak yang dikenal di aplikasi kerja Anda.</string>
+    <string name="trackers_clean">Tidak ada pelacak yang dikenal</string>
+    <plurals name="trackers_app_title">
+        <item quantity="other">%1$s: %2$d pelacak</item>
+    </plurals>
+    <string name="trackers_ads">Iklan: %1$s</string>
+    <string name="trackers_stats">Analitik dan pembuatan profil: %1$s</string>
+    <string name="trackers_crash">Laporan error: %1$s</string>
+    <string name="trackers_next">Yang bisa Anda lakukan</string>
+    <string name="trackers_next_desc">Masukkan aplikasi yang penuh pelacak ke karantina, beri internet hanya saat terbuka, atau aktifkan filter iklan dan pelacak di halaman Jaringan.</string>
+
+    <string name="apk_check_not_apk">Ini bukan file aplikasi Android (APK).</string>
+    <string name="apk_check_app">%1$s\n%2$s, versi %3$s</string>
+    <string name="apk_check_signer">Ditandatangani dengan (SHA-256):</string>
+    <string name="apk_check_not_installed">Aplikasi ini belum ada di ponsel Anda, jadi tidak ada pembandingnya. Jika bisa, cocokkan sidik jari di atas dengan yang ada di situs web pengembang.</string>
+    <string name="apk_check_same_signer">Ditandatangani oleh pengembang yang sama dengan salinan yang Anda punya.</string>
+    <string name="apk_check_older">Ini versi yang lebih lama dari yang Anda punya.</string>
+    <string name="apk_check_different_signer">Peringatan: ditandatangani oleh pihak lain, bukan oleh pengembang salinan yang Anda punya. File ini tidak berasal dari pengembang yang sama, atau sudah diubah. Android tidak akan memasangnya untuk menimpa salinan Anda.</string>
+
+    <string name="disposable_removed_title">%1$s telah dihapus</string>
+    <string name="disposable_removed_desc">Tanggalnya sudah tiba. Aplikasi ini sekali pakai.</string>
+    <string name="disposable_frozen_title">%1$s telah dibekukan</string>
+    <string name="disposable_confirm_desc">Tanggalnya sudah tiba. Aplikasi ini sekarang dibekukan. Ketuk di sini untuk menghapusnya selamanya (Android akan meminta konfirmasi Anda).</string>
+    <string name="disposable_frozen_desc">Tanggalnya sudah tiba, tetapi Android tidak mengizinkan Shelter menghapusnya tanpa bertanya. Copot pemasangannya dari tab Shelter kapan saja Anda mau.</string>
+
+    <!-- Focus -->
+    <string name="focus_intro">Membekukan adalah cara \"jangan buka ini\" terkuat di Android. Alat-alat ini memakainya untuk mengembalikan waktu Anda.</string>
+    <string name="focus_access">Perlu akses penggunaan</string>
+    <string name="focus_access_give">Beri Shelter akses penggunaan</string>
+    <string name="focus_access_desc">Batas, aturan kalender, statistik, dan saran bersih-bersih memerlukan \"akses penggunaan\" di dalam profil kerja. Jika Shizuku berjalan, Shelter memberikannya sendiri.</string>
+    <string name="focus_session">Sesi fokus</string>
+    <string name="focus_session_start">Mulai sesi fokus</string>
+    <string name="focus_session_start_desc">Membekukan daftar Bekukan Otomatis untuk sementara, lalu mengembalikan aplikasinya</string>
+    <string name="focus_session_running">Fokus sampai %1$s</string>
+    <string name="focus_session_stop_desc">Ketuk untuk mengakhirinya lebih awal</string>
+    <string name="focus_start_title">Fokus selama</string>
+    <string name="focus_for_minutes">%1$d menit</string>
+    <string name="focus_started">%1$d aplikasi dibekukan selama %2$d menit.</string>
+    <string name="focus_nothing_to_freeze">Tidak ada yang bisa dibekukan: tambahkan aplikasi ke daftar Bekukan Otomatis dulu (tekan lama aplikasi di tab Shelter).</string>
+    <string name="focus_running_title">Sesi fokus berjalan</string>
+    <string name="focus_running_desc">Sampai %1$s.</string>
+    <string name="focus_stop">Akhiri sekarang</string>
+    <string name="focus_keep">Lanjutkan</string>
+    <string name="focus_done_title">Sesi fokus selesai</string>
+    <string name="focus_done_desc">%1$d aplikasi sudah kembali. Kerja bagus.</string>
+    <string name="focus_limits">Batas harian</string>
+    <string name="focus_limit_add">Tambahkan batas harian</string>
+    <string name="focus_limit_add_desc">Saat waktunya habis, aplikasi dijeda sampai tengah malam</string>
+    <string name="focus_limit_for">Batas harian untuk %1$s</string>
+    <string name="focus_limit_remove">Tanpa batas</string>
+    <string name="focus_limit_summary">Batas %1$s sehari, terpakai %2$s hari ini</string>
+    <string name="focus_limit_reached_today">Habis untuk hari ini: dijeda sampai tengah malam</string>
+    <string name="limit_reached_title">Waktu habis untuk %1$s</string>
+    <string name="limit_reached_desc">Batas %1$d menit Anda untuk hari ini sudah habis. Aplikasi dijeda sampai tengah malam.</string>
+    <string name="focus_friction">Cairkan dengan hambatan</string>
+    <string name="focus_friction_apps">Aplikasi yang membuat Anda menunggu</string>
+    <string name="focus_friction_desc">Saat Anda mencairkan salah satu aplikasi ini di Shelter, Anda diminta menunggu sepuluh detik dulu. Cukup untuk berubah pikiran.</string>
+    <string name="focus_bedtime">Waktu tidur</string>
+    <string name="focus_bedtime_times">Bekukan di malam hari, cairkan di pagi hari</string>
+    <string name="focus_bedtime_off">Nonaktif</string>
+    <string name="focus_bedtime_on">Membekukan pukul %1$s, mencairkan pukul %2$s (daftar Bekukan Otomatis)</string>
+    <string name="focus_bedtime_set">Pilih waktunya</string>
+    <string name="focus_bedtime_clear">Nonaktifkan</string>
+    <string name="focus_bedtime_freeze_at">Bekukan pukul</string>
+    <string name="focus_bedtime_unfreeze_at">Cairkan pukul</string>
+    <string name="focus_bedtime_skip">Lewati malam ini</string>
+    <string name="focus_bedtime_skip_desc">Malam ini tidak ada yang dibekukan; besok berjalan seperti biasa</string>
+    <string name="focus_calendar">Saat rapat</string>
+    <string name="focus_calendar_mode">Mode saat acara kalender kerja berlangsung</string>
+    <string name="focus_calendar_off">Nonaktif</string>
+    <string name="focus_calendar_desc">Selama acara di kalender profil kerja berlangsung, Shelter beralih ke mode ini lalu kembali setelahnya. Acara bertanda \"luang\" dan acara sepanjang hari tidak dihitung.</string>
+    <string name="focus_looking_back">Kilas balik</string>
+    <string name="focus_weekly">Laporan mingguan</string>
+    <string name="focus_weekly_desc">Setiap Minggu malam: waktu Anda di aplikasi kerja minggu ini</string>
+    <string name="weekly_title">Minggu Anda di aplikasi kerja</string>
+    <string name="weekly_desc">Total %1$d jam %2$d mnt. Terbanyak: %3$s.</string>
+    <string name="focus_today">Waktu di aplikasi kerja hari ini</string>
+    <string name="focus_today_desc">Per aplikasi, sejak tengah malam</string>
+    <string name="focus_week">Waktu di aplikasi kerja minggu ini</string>
+    <string name="focus_week_desc">Per aplikasi, 7 hari terakhir</string>
+    <string name="focus_usage_total">Total: %1$s</string>
+    <string name="focus_usage_none">Belum ada.</string>
+    <string name="focus_cleanup">Saran bersih-bersih</string>
+    <string name="focus_cleanup_desc">Aplikasi kerja yang tidak Anda buka selama sebulan</string>
+    <string name="focus_cleanup_found">Tidak dibuka selama 30 hari</string>
+    <string name="focus_cleanup_freeze">Bekukan aplikasi ini</string>
+    <string name="focus_cleanup_none">Semua aplikasi kerja dipakai dalam 30 hari terakhir.</string>
+
+    <!-- Statistics -->
+    <string name="stats_intro">Dihitung hanya di ponsel Anda. Tidak ada yang dikirim ke mana pun.</string>
+    <string name="stats_numbers">Angka</string>
+    <string name="stats_since">Dihitung sejak %1$s</string>
+    <string name="stats_nothing_yet">Belum ada yang dihitung. Bekukan aplikasi atau mulai sesi fokus.</string>
+    <string name="stats_freezes">Aplikasi dibekukan</string>
+    <string name="stats_unfreezes">Aplikasi dicairkan</string>
+    <string name="stats_focus_minutes">Menit dalam sesi fokus</string>
+    <string name="stats_focus_sessions">Sesi fokus</string>
+    <string name="stats_mode_switches">Pergantian mode</string>
+    <string name="stats_clones">Aplikasi dikloning</string>
+    <string name="stats_limits">Batas harian tercapai</string>
+    <string name="stats_quarantined">Aplikasi dikarantina</string>
+    <string name="stats_files">File dikirim antarprofil</string>
+    <string name="stats_blocked">Iklan dan pelacak diblokir</string>
+    <string name="stats_shakes">Guncangan</string>
+    <string name="stats_achievements">Pencapaian</string>
+    <string name="stats_achievements_count">Pencapaian: %1$d dari %2$d</string>
+    <string name="stats_unlocked">Terbuka</string>
+    <string name="stats_week">Waktu di aplikasi kerja, 7 hari terakhir</string>
+    <string name="stats_data_week">Data aplikasi kerja, 7 hari terakhir</string>
+    <string name="ach_first_freeze">Pembekuan pertama</string>
+    <string name="ach_first_freeze_desc">Bekukan aplikasi untuk pertama kalinya</string>
+    <string name="ach_freezer">Si Pembeku</string>
+    <string name="ach_freezer_desc">Bekukan aplikasi 100 kali</string>
+    <string name="ach_ice_age">Zaman es</string>
+    <string name="ach_ice_age_desc">Bekukan aplikasi 1000 kali</string>
+    <string name="ach_first_focus">Tarik napas</string>
+    <string name="ach_first_focus_desc">Selesaikan sesi fokus pertama Anda</string>
+    <string name="ach_deep_work">Kerja mendalam</string>
+    <string name="ach_deep_work_desc">Habiskan 10 jam dalam sesi fokus</string>
+    <string name="ach_shapeshifter">Pengubah wujud</string>
+    <string name="ach_shapeshifter_desc">Ganti mode 10 kali</string>
+    <string name="ach_collector">Kolektor</string>
+    <string name="ach_collector_desc">Kloning 5 aplikasi</string>
+    <string name="ach_quarantine">Penjaga gerbang</string>
+    <string name="ach_quarantine_desc">Masukkan aplikasi ke karantina</string>
+    <string name="ach_limit">Cukup untuk hari ini</string>
+    <string name="ach_limit_desc">Capai batas harian</string>
+    <string name="ach_courier">Kurir</string>
+    <string name="ach_courier_desc">Kirim 10 file antarprofil</string>
+    <string name="ach_wall">Tembok besar</string>
+    <string name="ach_wall_desc">Blokir 1000 pencarian iklan dan pelacak</string>
+    <string name="ach_shake">Dikocok, bukan diaduk</string>
+    <string name="ach_shake_desc">Bekukan aplikasi dengan mengguncang ponsel</string>
+
+    <!-- Seasons -->
+    <string name="season_ramadan">Marhaban ya Ramadan</string>
+    <string name="season_eid">Selamat Hari Raya</string>
+    <string name="season_lunar_new_year">Selamat Tahun Baru Imlek</string>
+    <string name="season_diwali">Selamat Diwali</string>
+    <string name="season_nowruz">Selamat Nowruz</string>
+    <string name="season_christmas">Selamat Natal</string>
+    <string name="season_new_year">Selamat Tahun Baru</string>
+
+    <!-- Work hub -->
+    <string name="work_hub_intro">Semua yang mengubah profil kerja itu sendiri: apa yang boleh melintas antarprofil, apa yang boleh dilakukan aplikasi kerja, cara profil dikunci, jaringannya, dan ringkasannya.</string>
+
+    <!-- Code relay -->
+    <string name="code_copied">Kode %1$s disalin. Tempelkan di aplikasi yang memintanya.</string>
+    <string name="code_relay_label">Shelter Plus: kode untuk aplikasi kerja</string>
+    <string name="code_found_title">Kode %1$s</string>
+    <string name="code_found_desc">Dari %1$s. Salin, lalu tempelkan di aplikasi kerja yang sedang menunggunya.</string>
+    <string name="code_copy">Salin</string>
+
+    <!-- Cloning from Plus pages -->
+    <string name="clone_sms_title">Perlu SMS?</string>
+    <string name="clone_sms_desc">%1$s bisa membaca SMS. Android tidak pernah mengizinkan aplikasi di profil kerja membaca SMS, jadi verifikasi lewat SMS tidak akan terisi otomatis di sana. Aktifkan \"Kode untuk aplikasi kerja\" (Dua akun) untuk menyalin kode secara manual, atau simpan aplikasi bank dan pembayaran di profil pribadi Anda.</string>
+    <string name="clone_sms_anyway">Tetap kloning</string>
+    <plurals name="clone_done">
+        <item quantity="other">%1$d aplikasi kini ada di profil kerja.</item>
+    </plurals>
+    <string name="clone_some_failed">Tidak dikloning</string>
+
+    <!-- Two accounts -->
+    <string name="dual_intro">Profil kerja adalah ruang kedua dengan salinan sendiri dari setiap aplikasi. Salinan itu bisa masuk dengan akun berbeda: nomor WhatsApp kedua, Instagram kerja, akun game kedua, akun pengemudi kedua.</string>
+    <string name="dual_whatsapp">WhatsApp kedua</string>
+    <string name="dual_whatsapp_missing">Pasang WhatsApp atau WhatsApp Business di profil pribadi Anda terlebih dahulu.</string>
+    <string name="dual_step_clone">1. Masukkan %1$s ke profil kerja</string>
+    <string name="dual_step_clone_desc">Ketuk untuk mengkloningnya. WhatsApp pribadi Anda tidak disentuh.</string>
+    <string name="dual_step_done">1. %1$s sudah ada di profil kerja</string>
+    <string name="dual_step_done_desc">Buka dari tab Shelter atau dari ikonnya yang berlencana kerja.</string>
+    <string name="dual_step_verify">2. Verifikasi nomor kedua</string>
+    <string name="dual_step_verify_desc">WhatsApp mengirim kode lewat SMS atau panggilan. Salinan kerja tidak bisa membaca SMS, jadi ketik kodenya sendiri, atau aktifkan \"Kode untuk aplikasi kerja\" di bawah untuk mendapatkan tombol Salin.</string>
+    <string name="dual_step_notify">3. Izinkan notifikasinya</string>
+    <string name="dual_step_notify_desc">Salinan kerja meminta izin notifikasi saat pertama kali dibuka. Jika pesan datang terlambat, lihat Notifikasi, Setelan baterai.</string>
+    <string name="dual_codes">Kode untuk aplikasi kerja</string>
+    <string name="dual_code_relay">Salin kode verifikasi</string>
+    <string name="dual_code_relay_desc">Saat pesan berisi kode masuk di profil pribadi Anda, Shelter menampilkan tombol \"Salin\". Tempelkan kodenya di aplikasi kerja.</string>
+    <string name="dual_code_access">Shelter perlu akses notifikasi di profil pribadi Anda untuk melihat kode yang masuk. Di layar berikutnya, aktifkan \"Shelter Plus: kode untuk aplikasi kerja\".</string>
+    <string name="dual_code_open_settings">Buka setelan</string>
+    <string name="dual_code_no_access">Akses notifikasi belum ada, jadi belum ada kode yang ditemukan.</string>
+    <string name="dual_code_privacy">Shelter hanya mencari kode di setiap notifikasi baru, tidak menyimpan apa pun, dan tidak mengirim apa pun ke mana pun. Shelter tidak memakai internet untuk ini.</string>
+    <string name="dual_sets">Set siap pakai</string>
+    <string name="dual_set_messaging">Perpesanan</string>
+    <string name="dual_set_social">Sosial dan kencan</string>
+    <string name="dual_set_driver">Pengemudi dan pengiriman</string>
+    <string name="dual_set_games">Game</string>
+    <string name="dual_set_none">Tidak satu pun terpasang di profil pribadi Anda</string>
+    <string name="dual_set_all_there">Semua milik Anda sudah ada di profil kerja</string>
+    <string name="dual_set_offer">Bisa ditambahkan: %1$s</string>
+    <string name="dual_clone_chosen">Kloning</string>
+    <string name="dual_labels">Membedakan kedua salinan</string>
+    <string name="dual_label_add">Beri nama untuk salinan kerja</string>
+    <string name="dual_label_add_desc">Ditampilkan di samping namanya di Shelter, misalnya \"WhatsApp (toko)\"</string>
+    <string name="dual_label_for">Nama untuk %1$s</string>
+    <string name="dual_label_hint">Contoh: toko</string>
+    <string name="dual_label_shown">Ditampilkan sebagai \"(%1$s)\"</string>
+    <string name="dual_compat">Apa yang berfungsi</string>
+    <string name="dual_compat_list">Batasan salinan kerja yang diketahui</string>
+    <string name="dual_compat_list_desc">Bank, pembayaran, jam tangan, mobil</string>
+    <string name="dual_compat_text">• Aplikasi yang memverifikasi lewat SMS (banyak aplikasi bank, UPI, dan pembayaran): salinan kerja tidak bisa membaca SMS. Ketik kodenya, gunakan \"Salin kode verifikasi\", atau simpan aplikasinya di profil pribadi.\n• Ketuk untuk membayar: Android hanya mengizinkan satu profil membayar dalam satu waktu; Setelan punya \"Rintisan Layanan Pembayaran\" untuk dompet di profil kerja.\n• Aplikasi jam tangan pintar di profil pribadi tidak melihat notifikasi kerja: gunakan \"Di jam tangan Anda\" di Notifikasi.\n• Android Auto dan layar mobil serupa hanya menampilkan aplikasi pribadi.\n• Beberapa aplikasi menolak berjalan di profil kerja mana pun dan memberitahukannya. Shelter tidak bisa mengubah hal itu.\n• Akun: setiap salinan masuk sendiri-sendiri. Keluar dari satu salinan tidak memengaruhi yang lain.</string>
+
+    <!-- Notifications -->
+    <string name="notif_intro">Notifikasi aplikasi kerja: di jam tangan pintar Anda, dibisukan per aplikasi, dan disimpan dalam riwayat yang bisa dicari di ponsel Anda.</string>
+    <string name="notif_access">Perlu akses notifikasi</string>
+    <string name="notif_access_give">Beri Shelter akses notifikasi di profil kerja</string>
+    <string name="notif_access_desc">Jika Shizuku berjalan, Shelter melakukannya sendiri</string>
+    <string name="notif_access_explain">Di layar berikutnya, aktifkan \"Shelter Plus: notifikasi kerja\" (yang berlencana kerja).</string>
+    <string name="notif_watch">Di jam tangan Anda</string>
+    <string name="notif_relay">Tampilkan notifikasi kerja di profil pribadi</string>
+    <string name="notif_relay_desc">Aplikasi jam tangan, aplikasi mobil, dan pembaca lain di profil pribadi juga akan melihatnya. Mengetuk salah satunya akan membuka aplikasi kerja.</string>
+    <string name="notif_relay_needs_sync">Fitur ini memakai koneksi antara kedua profil yang dijaga tetap terbuka oleh \"Sinkronkan Screenshot Kerja\". Aktifkan juga fitur itu (Setelan), atau tidak ada yang diteruskan.</string>
+    <string name="notif_relay_no_link">Saat ini tidak ada koneksi ke profil pribadi. Aktifkan \"Sinkronkan Screenshot Kerja\" di Setelan.</string>
+    <string name="relay_channel">Notifikasi kerja (salinan)</string>
+    <string name="relay_channel_desc">Salinan notifikasi kerja, untuk jam tangan dan pembaca lain di profil pribadi</string>
+    <string name="relay_subtext">Kerja</string>
+    <string name="work_listener_label">Shelter Plus: notifikasi kerja</string>
+    <string name="notif_mute">Bisukan aplikasi</string>
+    <string name="notif_mute_apps">Aplikasi kerja yang dibisukan</string>
+    <string name="notif_mute_desc">Notifikasinya langsung hilang begitu datang, sementara aplikasinya tetap berjalan. Membekukannya juga membuatnya diam, tetapi sekaligus menghentikannya.</string>
+    <string name="notif_history">Riwayat</string>
+    <string name="notif_history_keep">Simpan riwayat</string>
+    <string name="notif_history_keep_desc">200 notifikasi kerja terakhir, hanya di ponsel ini</string>
+    <string name="notif_search">Cari di riwayat</string>
+    <string name="notif_search_desc">Temukan notifikasi yang sudah Anda geser</string>
+    <string name="notif_search_for">Menampilkan: \"%1$s\". Ketuk untuk mengubah.</string>
+    <string name="notif_search_hint">Kata dari notifikasi</string>
+    <string name="notif_history_empty">Belum ada.</string>
+    <string name="notif_history_no_access">Riwayat dimulai setelah Shelter punya akses notifikasi di profil kerja.</string>
+    <string name="notif_history_clear">Hapus riwayat</string>
+    <string name="notif_help">Notifikasi terlambat atau hilang</string>
+    <string name="notif_battery">Setelan baterai untuk ponsel Anda</string>
+    <string name="notif_battery_desc">Agar sistem tidak menidurkan aplikasi kerja</string>
+    <string name="notif_settings">Notifikasi Shelter sendiri</string>
+    <string name="notif_settings_desc">Bisukan yang tidak Anda inginkan</string>
+
+    <string name="battery_intro">Banyak ponsel menghentikan aplikasi di latar belakang untuk menghemat baterai. Akibatnya aplikasi kerja menerima pesan terlambat atau tidak sama sekali. Izinkan Shelter dan aplikasi kerja penting Anda berjalan di latar belakang, di kedua profil.</string>
+    <string name="battery_your_phone">Di %1$s Anda</string>
+    <string name="battery_honor">Setelan, Baterai, Peluncuran aplikasi: cari Shelter dan aplikasi kerja (yang berlencana koper), nonaktifkan \"Kelola secara otomatis\", lalu izinkan peluncuran otomatis, peluncuran sekunder, dan berjalan di latar belakang.</string>
+    <string name="battery_xiaomi">Setelan, Aplikasi, Kelola aplikasi: buka Shelter dan setiap aplikasi kerja penting, aktifkan Mulai otomatis, lalu setel Penghemat baterai ke \"Tanpa batasan\".</string>
+    <string name="battery_samsung">Setelan, Baterai, Batas penggunaan latar belakang: tambahkan Shelter dan aplikasi kerja Anda ke \"Aplikasi yang tidak pernah tidur\", dan pastikan \"Tidurkan aplikasi yang tidak dipakai\" tidak mengenainya.</string>
+    <string name="battery_oppo">Setelan, Baterai, Manajemen baterai aplikasi (atau Setelan lainnya): izinkan aktivitas latar belakang dan peluncuran otomatis untuk Shelter dan aplikasi kerja Anda.</string>
+    <string name="battery_vivo">Setelan, Baterai, Manajemen konsumsi daya latar belakang: izinkan penggunaan daya latar belakang yang tinggi untuk Shelter dan aplikasi kerja Anda.</string>
+    <string name="battery_pixel">Setelan, Aplikasi, Shelter (dan setiap aplikasi kerja), Penggunaan baterai aplikasi: pilih \"Tidak dibatasi\".</string>
+    <string name="battery_other">Cari \"aktivitas latar belakang\", \"mulai otomatis\", atau \"pengoptimalan baterai\" di Setelan, Baterai, atau Aplikasi, lalu izinkan untuk Shelter dan aplikasi kerja Anda, di kedua profil.</string>
+    <string name="battery_open">Buka setelan</string>
+    <string name="battery_open_optimization">Pengoptimalan baterai</string>
+    <string name="battery_open_optimization_desc">Daftar tempat aplikasi diizinkan berjalan tanpa batasan</string>
+    <string name="battery_open_app_info">Info aplikasi Shelter</string>
+    <string name="battery_open_app_info_desc">Setelan baterai dan latar belakang Shelter</string>
+    <string name="battery_open_work_apps">Aplikasi kerja</string>
+    <string name="battery_open_work_apps_desc">Buka halaman Kelola aplikasi kerja di tab Shelter, lalu \"Info aplikasi sistem salinan kerja\"</string>
+
+    <!-- Lists -->
+    <string name="list_banner_ok">Mengerti</string>
+    <string name="list_banner_main">Aplikasi pribadi Anda. Ketuk salah satunya untuk menaruh salinannya di profil kerja, atau untuk opsi lainnya.</string>
+    <string name="list_banner_work">Aplikasi di profil kerja (yang berlencana koper). Ketuk salah satunya untuk membekukan, membuka, atau mengelolanya.</string>
+    <string name="list_banner_work_swipe">Aplikasi di profil kerja (yang berlencana koper). Ketuk salah satunya untuk melihat opsinya; geser ke kiri untuk membekukan atau mencairkan, ke kanan untuk membukanya.</string>
+    <string name="swipe_open">Buka</string>
+    <string name="swipe_freeze">Bekukan</string>
+    <string name="swipe_unfreeze">Cairkan</string>
+    <string name="swipe_cannot_open">Aplikasi ini tidak punya layar untuk dibuka.</string>
+    <string name="friction_title">Cairkan %1$s?</string>
+    <string name="friction_wait">Anda memilih untuk menunggu dulu sebelum mencairkan aplikasi ini. %1$d…</string>
+    <string name="friction_ready">Masih mau? Silakan lanjutkan.</string>
+    <string name="friction_go">Cairkan</string>
+    <string name="friction_skip">Biarkan tetap beku</string>
+
+    <!-- Look and feel -->
+    <string name="look_intro">Atur tampilan dan nuansa Shelter sesuai selera Anda.</string>
+    <string name="look_theme">Tema</string>
+    <string name="look_theme_mode">Terang atau gelap</string>
+    <string-array name="look_themes">
+        <item>Ikuti sistem</item>
+        <item>Terang</item>
+        <item>Gelap</item>
+    </string-array>
+    <string name="look_theme_note">Di Android 12 dan yang lebih baru, Shelter mengambil warnanya dari wallpaper Anda. Mode gelap memakai abu-abu gelap yang lembut, jadi kartu dan tombol tetap mudah dilihat.</string>
+    <string name="look_lists">Daftar aplikasi</string>
+    <string name="look_grid">Kisi ikon</string>
+    <string name="look_grid_desc">Seperti laci aplikasi, bukan daftar</string>
+    <string name="look_compact">Baris ringkas</string>
+    <string name="look_compact_desc">Baris lebih kecil tanpa nama paket, agar lebih banyak aplikasi terlihat sekaligus</string>
+    <string name="look_swipe">Tindakan geser</string>
+    <string name="look_swipe_desc">Geser ke kiri untuk membekukan atau mencairkan, ke kanan untuk membuka</string>
+    <string name="look_grey">Ikon abu-abu untuk aplikasi beku</string>
+    <string name="look_grey_desc">Aplikasi yang dibekukan dan dijeda terlihat sesuai keadaannya</string>
+    <string name="look_banners">Tampilkan lagi tips di atas daftar</string>
+    <string name="look_banners_desc">Penjelasan singkat yang Anda tutup dengan \"Mengerti\"</string>
+    <string name="look_banners_done">Tips akan muncul lagi saat Shelter dibuka berikutnya.</string>
+    <string name="look_lists_note">Perubahan pada daftar terlihat saat Shelter dibuka berikutnya.</string>
+    <string name="look_fun">Seru-seruan</string>
+    <string name="look_egg">Telur menetas</string>
+    <string name="look_egg_desc">Telur kecil muncul saat Anda mencairkan aplikasi</string>
+    <string name="look_haptics">Getaran</string>
+    <string name="look_haptics_desc">Getaran singkat saat Anda menggeser atau membekukan</string>
+    <string name="look_sounds">Bunyi klik</string>
+    <string name="look_sounds_desc">Klik lembut saat Anda menggeser</string>
+    <string name="look_seasonal">Ucapan hari raya</string>
+    <string name="look_seasonal_desc">Ramadan, Hari Raya, Diwali, Imlek, Nowruz, Natal, Tahun Baru di tab Plus</string>
+    <string name="look_shake">Guncang untuk membekukan</string>
+    <string name="look_shake_desc">Guncang ponsel dengan kuat dua kali untuk membekukan daftar Bekukan Otomatis. Anda bisa mengurungkannya dari notifikasi.</string>
+    <string name="look_disguise">Penyamaran</string>
+    <string name="look_calculator">Penyamarannya berupa kalkulator yang berfungsi</string>
+    <string name="look_calculator_desc">Saat Shelter disamarkan (Kunci dan keamanan), ikonnya membuka kalkulator sungguhan. Ketik kode Anda lalu \"=\" untuk membuka Shelter.</string>
+    <string name="look_calc_code">Kode rahasia</string>
+    <string name="look_calc_code_hint">Minimal 3 digit</string>
+    <string name="look_calc_code_short">Gunakan minimal 3 digit.</string>
+    <string name="look_calc_code_change">Ketuk untuk mengubahnya</string>
+    <string name="look_decoy">Umpan untuk orang asing</string>
+    <string name="look_decoy_desc">Jika seseorang gagal membuka kunci Shelter, mereka mendapat kalkulator biasa, bukan pintu tertutup</string>
+    <string name="look_disguise_note">Aktifkan penyamarannya di Setelan profil kerja, Kunci dan keamanan, Shelter sendiri.</string>
+    <string name="calc_error">Error</string>
+
+    <!-- Apps and installing -->
+    <string name="apps_intro">Memasukkan aplikasi ke profil kerja dan menjaganya tetap rapi.</string>
+    <string name="apps_new">Aplikasi pribadi baru</string>
+    <string name="apps_new_found">%1$d aplikasi baru sejak terakhir Anda melihat</string>
+    <string name="apps_new_not_now">Jangan sekarang</string>
+    <string name="apps_ask_new">Tanyakan tentang aplikasi baru</string>
+    <string name="apps_ask_new_desc">Saat Anda membuka Shelter setelah memasang aplikasi, Shelter menawarkan untuk memasukkannya juga ke profil kerja</string>
+    <string name="apps_new_dialog_title">Aplikasi baru</string>
+    <string name="apps_new_dialog">Anda memasang %1$s. Taruh salinannya juga di profil kerja?</string>
+    <string name="apps_new_dialog_show">Tunjukkan</string>
+    <string name="apps_rebuild">Bangun ulang profil kerja dari daftar</string>
+    <string name="apps_rebuild_file">Pilih daftar aplikasi</string>
+    <string name="apps_rebuild_file_desc">Daftar yang diekspor Shelter (Ringkasan, cadangan, dan bantuan), daftar dari alat peralihan Shelter Plus, atau teks apa pun yang berisi nama paket. Semua yang ada di daftar dan terpasang di profil pribadi Anda akan dikloning.</string>
+    <string name="apps_rebuild_nothing">Semua yang ada di daftar sudah ada di profil kerja.</string>
+    <string name="apps_rebuild_missing">Aplikasi ini ada di daftar tetapi tidak terpasang di profil pribadi Anda. Pasang dulu (atau pasang langsung di profil kerja):</string>
+    <string name="apps_rebuild_continue">Kloning yang lain</string>
+    <string name="apps_defaults">Aplikasi default di profil kerja</string>
+    <string name="apps_default_browser">Browser untuk link di aplikasi kerja</string>
+    <string name="apps_default_mail">Aplikasi email</string>
+    <string name="apps_default_maps">Aplikasi peta</string>
+    <string name="apps_default_ask">Tanya setiap kali (Android yang menentukan)</string>
+    <string name="apps_default_none">Belum ada aplikasi jenis ini di profil kerja.</string>
+    <string name="apps_stores">Toko aplikasi di profil kerja</string>
+    <string name="apps_store_there">Sudah ada di profil kerja</string>
+    <string name="apps_store_clone">Terpasang di profil pribadi Anda: ketuk untuk mengkloningnya</string>
+    <string name="apps_store_get">Belum terpasang: ketuk untuk membuka situs webnya di browser profil kerja</string>
+    <string name="apps_install">Pemasangan</string>
+    <string name="apps_from_link">Pasang dari link</string>
+    <string name="apps_from_link_desc">Tempel alamat APK atau halaman unduhan; alamat itu dibuka di browser profil kerja, jadi unduhannya tersimpan di sana</string>
+    <string name="apps_updates_downloads">Pembaruan di Download</string>
+    <string name="apps_updates_downloads_desc">File APK yang lebih baru di folder Download Anda untuk aplikasi yang hanya ada di profil kerja</string>
+    <string name="apps_updates_needs_shizuku">Ini memasang melalui Shizuku. Mulai Shizuku dan aktifkan \"Kloning Aplikasi dengan Shizuku\" di Setelan.</string>
+    <string name="apps_updates_needs_files">Shelter perlu akses ke semua file di profil pribadi Anda untuk melihat isi Download. Aktifkan File Shuttle (Setelan), yang akan meminta akses itu, atau pasang pembaruan dengan \"Pasang APK ke Shelter\".</string>
+    <string name="apps_updates_none">Tidak ada file APK yang lebih baru untuk aplikasi khusus kerja di Download.</string>
+    <string name="apps_updates_found">Pasang pembaruan</string>
+
+    <!-- Updates -->
+    <string name="update_intro">Shelter Plus diperbarui di GitHub. Shelter Plus bisa mencari versi baru dan memasangnya untuk Anda.</string>
+    <string name="update_this">Ponsel ini</string>
+    <string name="update_installed">Terpasang: %1$s</string>
+    <string name="update_check">Periksa pembaruan</string>
+    <string name="update_check_desc">Menanyakan versi terbaru ke GitHub</string>
+    <string name="update_checking">Memeriksa…</string>
+    <string name="update_latest">Anda memakai versi terbaru</string>
+    <string name="update_latest_desc">Versi terbaru di GitHub adalah %1$s. Ketuk untuk memeriksa lagi.</string>
+    <string name="update_new">Versi %1$s sudah tersedia</string>
+    <string name="update_new_desc">Ketuk untuk mengunduh dan memasangnya. Profil kerja dan setelan Anda tetap ada.</string>
+    <string name="update_whats_new">Yang baru</string>
+    <string name="update_error">Tidak dapat memeriksa: %1$s</string>
+    <string name="update_no_apk">Rilis ini belum punya file aplikasi. Coba lagi nanti.</string>
+    <string name="update_confirm">Unduh %1$s dari GitHub dan pasang? Android akan menampilkan layar pemasangannya; konfirmasikan di sana. Shelter akan tertutup sebentar lalu kembali.</string>
+    <string name="update_install">Unduh dan pasang</string>
+    <string name="update_downloading">Mengunduh…</string>
+    <string name="update_installing">Menyerahkannya ke penginstal Android…</string>
+    <string name="update_wrong_file">Unduhan ini bukan Shelter Plus. Tidak ada yang dipasang.</string>
+    <string name="update_wrong_signer">Unduhan ini tidak ditandatangani oleh pengembang Shelter Plus. Tidak ada yang dipasang.</string>
+    <string name="update_not_newer">Unduhan ini tidak lebih baru dari yang Anda punya. Tidak ada yang dipasang.</string>
+    <string name="update_failed_title">Pembaruan tidak terpasang</string>
+    <string name="update_ready_title">Pembaruan siap</string>
+    <string name="update_tap_to_install">Ketuk untuk memasangnya.</string>
+    <string name="update_available_title">Shelter Plus %1$s sudah tersedia</string>
+    <string name="update_available_desc">Ketuk untuk melihat yang baru dan memasangnya.</string>
+    <string name="update_auto_title">Otomatis</string>
+    <string name="update_auto">Periksa sekali sehari</string>
+    <string name="update_auto_desc">Notifikasi memberi tahu Anda saat ada versi baru. Jika nonaktif, Shelter hanya memeriksa saat Anda mengetuk \"Periksa\".</string>
+    <string name="update_other">Cara lain</string>
+    <string name="update_obtainium">Dapatkan pembaruan dengan Obtainium</string>
+    <string name="update_obtainium_desc">Obtainium adalah aplikasi gratis yang menjaga aplikasi dari GitHub tetap terbaru</string>
+    <string name="update_obtainium_missing">Obtainium belum terpasang. Buka halaman unduhannya?</string>
+    <string name="update_obtainium_get">Buka</string>
+    <string name="update_releases">Semua rilis</string>
+    <string name="update_releases_desc">Buka halaman rilis di browser Anda</string>
+    <string name="update_privacy">Shelter Plus hanya online untuk ini, hanya ke github.com, dan hanya saat Anda mengetuk \"Periksa\" atau mengaktifkan pemeriksaan harian. Unduhan hanya dipasang jika ditandatangani oleh pengembang yang sama dengan aplikasi yang Anda punya.</string>
+
+    <!-- Crash report -->
+    <string name="crash_title">Shelter Plus berhenti terakhir kali</string>
+    <string name="crash_desc">Mohon maaf. Laporan singkat tentang apa yang salah tersimpan di ponsel Anda. Bagikan (misalnya lewat email atau di GitHub) agar bisa diperbaiki? Laporan ini berisi error dan model ponsel Anda, tidak lebih.</string>
+    <string name="crash_share">Bagikan laporan</string>
+    <string name="crash_ignore">Tidak, terima kasih</string>
+
+    <!-- Health check -->
+    <string name="health_summary">Hasil</string>
+    <string name="health_checks">Pemeriksaan</string>
+    <string name="health_tap_to_fix">Ketuk untuk memperbaikinya.</string>
+    <string name="health_all_good">Semuanya terlihat baik</string>
+    <string name="health_all_good_desc">Shelter Plus punya semua yang dibutuhkan untuk fitur yang Anda pakai.</string>
+    <plurals name="health_problems">
+        <item quantity="other">%1$d hal perlu perhatian Anda</item>
+    </plurals>
+    <string name="health_problems_desc">Ketuk baris bertanda di bawah untuk memperbaikinya.</string>
+    <string name="health_recheck">Periksa lagi</string>
+    <string name="health_profile">Profil kerja</string>
+    <string name="health_profile_ok">Shelter mengelola profil kerja dan bisa menjangkaunya.</string>
+    <string name="health_profile_bad">Shelter tidak dapat menjangkau profil kerja. Buka tab Shelter sekali, atau mulai ulang ponsel.</string>
+    <string name="health_restart">Tidak ada mulai ulang yang tertunda</string>
+    <string name="health_restart_desc">Setelah pembaruan, beberapa setelan kunci memerlukan satu kali mulai ulang ponsel.</string>
+    <string name="health_shizuku">Shizuku</string>
+    <string name="health_shizuku_ok">Berjalan.</string>
+    <string name="health_shizuku_off">\"Kloning Aplikasi dengan Shizuku\" aktif, tetapi Shizuku tidak berjalan. Mulai Shizuku di aplikasi Shizuku (setelah ponsel dimulai ulang, Shizuku perlu Wi-Fi untuk dimulai).</string>
+    <string name="health_usage">Akses penggunaan di profil kerja</string>
+    <string name="health_usage_desc">Diperlukan untuk pembekuan setelah keluar, batas, karantina, dan statistik.</string>
+    <string name="health_listener">Akses notifikasi di profil kerja</string>
+    <string name="health_listener_desc">Diperlukan untuk penerusan ke jam tangan dan aplikasi yang dibisukan, yang Anda pakai.</string>
+    <string name="health_link">Koneksi antarprofil</string>
+    <string name="health_link_desc">Penerusan ke jam tangan memerlukan \"Sinkronkan Screenshot Kerja\" aktif (Setelan).</string>
+    <string name="health_notifications">Shelter boleh menampilkan notifikasi</string>
+    <string name="health_notifications_desc">Kode, penerusan ke jam tangan, pembaruan, dan laporan ditampilkan sebagai notifikasi.</string>
+    <string name="health_codes">Penerus kode punya akses notifikasi</string>
+    <string name="health_codes_desc">Tanpa akses ini, tidak ada kode verifikasi yang ditemukan.</string>
+    <string name="health_battery">Baterai: Shelter boleh berjalan di latar belakang</string>
+    <string name="health_battery_desc">Jika tidak, sistem bisa menghentikan Shelter, dan otomatisasi berjalan terlambat.</string>
+    <string name="health_errors">Error dalam sehari terakhir</string>
+    <string name="health_errors_none">Tidak ada.</string>
+    <plurals name="health_errors_some">
+        <item quantity="other">%1$d error di log Shelter. Bagikan log (Ringkasan, cadangan, dan bantuan) jika ada yang tidak berfungsi.</item>
+    </plurals>
+    <string name="health_report">Mendapatkan bantuan</string>
+    <string name="health_share">Bagikan laporan ponsel</string>
+    <string name="health_share_desc">Hasil di atas, model ponsel, dan versi Android Anda, untuk laporan bug</string>
+    <string name="health_report_issue">Laporkan masalah di GitHub</string>
+    <string name="health_report_issue_desc">Membuka issue baru di browser Anda, dengan model ponsel Anda sudah terisi</string>
+
+    <!-- Help -->
+    <string name="hub_tip">Tips: %1$s</string>
+    <string name="help_intro">Cara kerja Shelter Plus, dengan kata-kata sederhana.</string>
+    <string name="help_start">Memulai</string>
+    <string name="help_tabs">Tiga tab</string>
+    <string name="help_tabs_desc">Utama, Shelter, dan Plus</string>
+    <string name="help_tabs_text">• Utama: aplikasi biasa Anda. Ketuk salah satunya untuk menaruh salinannya di profil kerja.\n• Shelter: aplikasi di profil kerja, ditandai dengan koper kecil. Ketuk salah satunya untuk membekukan, membuka, atau mengelolanya.\n• Plus: semua yang ditambahkan Shelter Plus, dikelompokkan menurut apa yang ingin Anda lakukan.\n\nProfil kerja adalah ruang terpisah: aplikasinya punya data, akun, dan file sendiri.</string>
+    <string name="help_freezing">Apa yang dilakukan pembekuan</string>
+    <string name="help_freezing_desc">Dan apa bedanya dengan menjeda</string>
+    <string name="help_freezing_text">Aplikasi yang dibekukan dimatikan sepenuhnya: tidak bisa berjalan, tidak bisa menampilkan notifikasi, dan hilang dari layar utama sampai Anda mencairkannya. Datanya tetap ada.\n\nAplikasi yang dijeda tetap punya ikon, tetapi tidak bisa dibuka dan tetap diam.\n\nMembekukan adalah cara terkuat di Android untuk menghentikan aplikasi melacak Anda atau menguras baterai di latar belakang.</string>
+    <string name="help_cloning">Mengkloning aplikasi</string>
+    <string name="help_cloning_desc">Memasukkan aplikasi ke profil kerja</string>
+    <string name="help_cloning_text">Mengkloning menaruh salinan kedua yang mandiri dari sebuah aplikasi di profil kerja. Kedua salinan adalah aplikasi yang sama dan disimpan sekali, tetapi masing-masing punya data sendiri dan bisa masuk dengan akun berbeda.\n\nDi ponsel yang penginstalnya menolak (beberapa ponsel Honor dan Huawei), aktifkan \"Kloning Aplikasi dengan Shizuku\" di Setelan.</string>
+    <string name="help_guides">Panduan</string>
+    <string name="help_keyboard">Keyboard di profil kerja</string>
+    <string name="help_keyboard_desc">Aplikasi kerja memakai daftar keyboard sendiri</string>
+    <string name="help_keyboard_text">Kloning aplikasi keyboard ke profil kerja, lalu: Setelan, Sistem, Bahasa dan input, Profil kerja, Keyboard kerja: aktifkan keyboard itu dan pilih di aplikasi kerja. Dengan Shizuku, pembantu keyboard di halaman Kelola aplikasi keyboard akan melakukannya untuk Anda.</string>
+    <string name="help_shizuku">Shizuku</string>
+    <string name="help_shizuku_desc">Apa itu dan mengapa beberapa fitur memerlukannya</string>
+    <string name="help_shizuku_text">Shizuku adalah aplikasi gratis yang memungkinkan aplikasi lain menjalankan beberapa perintah sistem dengan izin Anda, tanpa root. Shelter memakainya untuk mengkloning aplikasi tanpa penginstal sistem, memasang file APK ke profil kerja, memberi dirinya sendiri akses di dalam profil kerja, dan mematikan aplikasi pribadi.\n\nTanpa root, Shizuku dimulai melalui Proses debug nirkabel, yang memerlukan Wi-Fi, dan harus dimulai lagi setiap kali ponsel dimulai ulang.</string>
+    <string name="help_screenshots">Screenshot dan file antarprofil</string>
+    <string name="help_screenshots_desc">Sinkronisasi, berbagi, File Shuttle</string>
+    <string name="help_screenshots_text">• Sinkronkan Screenshot Kerja menyalin screenshot aplikasi kerja ke galeri dan papan klip Anda.\n• \"Kirim ke profil kerja / pribadi\" muncul di setiap menu berbagi.\n• File Shuttle menampilkan file setiap profil di aplikasi File milik profil lainnya.\n• File (tab Plus) menambahkan sinkronisasi folder, pemindahan folder, dan aplikasi kerja di menu berbagi.</string>
+    <string name="help_switching">Pindah dari Shelter asli</string>
+    <string name="help_switching_desc">Cara beralih tanpa kehilangan lebih dari yang perlu</string>
+    <string name="help_switching_text">Shelter asli dan Shelter Plus ditandatangani dengan kunci berbeda, jadi Android tidak bisa memperbarui yang satu menjadi yang lain, dan profil kerja adalah milik aplikasi yang membuatnya.\n\n1. Di Shelter asli, ekspor daftar aplikasi kerja Anda jika fitur itu tersedia, atau catat daftarnya; salin file yang Anda butuhkan keluar dari profil kerja.\n2. Hapus profil kerja (Setelan, Akun, Profil kerja, Hapus).\n3. Copot Shelter asli dan pasang Shelter Plus.\n4. Siapkan Shelter Plus, lalu di tab Plus, Aplikasi dan pemasangan, \"Bangun ulang profil kerja dari daftar\" akan mengkloning semua yang ada di daftar Anda sekaligus.\n\nData di dalam aplikasi kerja lama (chat, login) tidak bisa dipindahkan oleh aplikasi mana pun tanpa root; masuk lagi atau gunakan fitur cadangan bawaan setiap aplikasi.</string>
+    <string name="help_limits">Yang tidak diizinkan Android</string>
+    <string name="help_limits_desc">Agar Anda tidak perlu mencarinya</string>
+    <string name="help_limits_text">• Lebih dari satu profil kerja: Android hanya mengizinkan satu. Mode adalah cara terdekat.\n• SMS di profil kerja: tidak pernah, di Android 11 dan yang lebih baru. Gunakan penerus kode.\n• Memindahkan aplikasi beserta datanya antarprofil: memerlukan root.\n• Kartu SD dan flashdisk USB di dalam profil kerja: tidak bisa untuk ponsel milik pribadi.\n• Menjeda seluruh profil seperti tombol aplikasi kerja milik sistem: sebagai gantinya ditawarkan pembekuan semua aplikasi.\n• Memblokir SMS atau transfer file USB untuk aplikasi kerja: hanya di ponsel milik perusahaan.</string>
+    <string name="help_tips">Tips</string>
+    <string name="help_tips_show">Tips di tab Plus</string>
+    <string name="help_tips_show_desc">Berbeda setiap hari</string>
+    <string name="help_tips_all">Baca semua tips</string>
+    <string-array name="plus_tips">
+        <item>Geser aplikasi kerja ke kiri untuk membekukannya, ke kanan untuk membukanya.</item>
+        <item>Tekan lama aplikasi untuk memilih beberapa sekaligus, lalu membekukan, mengkloning, atau mengelompokkannya.</item>
+        <item>Mode mengganti seluruh set aplikasi: coba Kerja di hari kerja dan Akhir pekan di hari Sabtu.</item>
+        <item>Masukkan aplikasi yang terpaksa dipasang atau tidak tepercaya ke karantina: aplikasi itu kehilangan kamera, mikrofon, lokasi, dan internetnya di latar belakang.</item>
+        <item>Aktifkan \"Salin kode verifikasi\" untuk memverifikasi WhatsApp kedua di profil kerja.</item>
+        <item>Jam tangan Anda bisa menampilkan notifikasi kerja: Notifikasi, \"Tampilkan notifikasi kerja di profil pribadi\".</item>
+        <item>Batas harian menjeda aplikasi sampai tengah malam setelah waktunya habis.</item>
+        <item>Guncang ponsel untuk membekukan daftar Bekukan Otomatis Anda (aktifkan di Tampilan dan nuansa).</item>
+        <item>Bagikan ke \"WhatsApp (kerja)\" langsung dari menu berbagi: File, Aplikasi kerja di menu berbagi.</item>
+        <item>Pemeriksaan kesehatan menemukan dan memperbaiki sebagian besar masalah penyiapan dengan sekali ketuk.</item>
+        <item>Aplikasi sekali pakai menghapus dirinya sendiri pada tanggal tertentu: praktis untuk aplikasi acara, hotel, atau parkir.</item>
+        <item>Pemindaian pelacak menunjukkan aplikasi kerja mana yang membawa pustaka iklan dan analitik.</item>
+    </string-array>
+    <string name="help_recipes">Resep untuk MacroDroid dan Tasker</string>
+    <string name="help_recipes_more">Resep lainnya</string>
+    <string name="help_recipes_more_desc">Ide yang memakai plugin dan kondisi Shelter</string>
+    <string name="help_recipes_text">• Tiba di kantor (jaringan Wi-Fi): plugin Shelter, \"Cairkan grup\": Kerja. Saat pergi: \"Bekukan grup\".\n• Bluetooth mobil tersambung: cairkan aplikasi navigasi Anda di profil kerja.\n• Waktu tidur (pukul 23.00): \"Bekukan daftar Bekukan Otomatis dan kunci\".\n• Selama kondisi Shelter \"sesi fokus sedang berjalan\" bernilai benar: aktifkan Jangan Ganggu.\n• Selama kondisi Shelter \"mode Kerja aktif\": ubah nada dering ke getar.\n• Ponsel diisi daya di malam hari: bekukan semua aplikasi kerja; dicabut di pagi hari: cairkan semuanya.\n\nShelter juga bisa melakukan sebagian besar hal ini sendiri: Otomatisasi, Aturan.</string>
+    <string name="help_community">Komunitas</string>
+    <string name="help_report_desc">Dengan laporan ponsel terlampir</string>
+    <string name="help_contributors">Kredit</string>
+    <string name="help_contributors_desc">Orang dan proyek di balik Shelter Plus</string>
+    <string name="help_contributors_text">• Shelter Plus, perbaikan dan tambahannya: Essam.\n• Shelter, aplikasi yang menjadi dasar Shelter Plus: Peter Cai (PeterCxy) dan para kontributor Shelter.\n• Terjemahan Shelter: para relawan di Weblate.\n• Shizuku: RikkaApps.\n• Ikon: Material Symbols oleh Google (Apache License 2.0).\n\nShelter Plus adalah perangkat lunak bebas di bawah GPL 3.0, seperti Shelter.</string>
+
+    <!-- Network -->
+    <string name="netplus_category">Shelter Plus</string>
+    <string name="netplus_filter">Blokir iklan dan pelacak di aplikasi kerja</string>
+    <string name="netplus_filter_cutoff">Selama filter aktif, aplikasi kerja yang Anda putus (diblokir, di luar jam internetnya, atau \"internet hanya saat terbuka\") tidak bisa lagi mencari nama apa pun, jadi koneksi baru gagal. Koneksi yang sudah terbuka mungkin tetap berfungsi sampai tertutup.</string>
+    <string name="netplus_filter_desc">Daftar sekitar 80.000 domain iklan, pelacakan, dan malware yang tidak bisa lagi dijangkau aplikasi kerja</string>
+    <string name="netplus_filter_confirm">Shelter menjadi VPN profil kerja, tetapi hanya pencarian DNS (nama yang diminta aplikasi) yang melewatinya; semua yang lain langsung ke internet. Nama yang ada di daftar mendapat jawaban \"domain tidak ada\"; yang lain ditanyakan ke server DNS jaringan Anda seperti biasa.\n\nProfil kerja hanya bisa punya satu VPN: aplikasi VPN yang Anda pakai di dalam profil kerja akan tergantikan selama fitur ini aktif. Aplikasi yang memakai DNS terenkripsinya sendiri bisa melewatinya.\n\nDaftarnya adalah daftar hosts StevenBlack (lisensi MIT), yang tertanam di dalam aplikasi.</string>
+    <string name="netplus_filter_on">Aktifkan</string>
+    <string name="netplus_log_desc">Aplikasi kerja mana mencari apa, dan apa yang diblokir</string>
+    <string name="netplus_schedule">Internet hanya pada jam tertentu</string>
+    <string name="netplus_schedule_desc">Aplikasi kerja yang dipilih kehilangan internet di antara dua waktu, misalnya di malam hari</string>
+    <string name="netplus_schedule_apps">Aplikasi yang mana?</string>
+    <string name="netplus_schedule_from">Tanpa internet dari</string>
+    <string name="netplus_schedule_to">sampai</string>
+    <string name="netplus_schedule_saved">Tersimpan. Untuk menonaktifkannya, jangan pilih aplikasi apa pun.</string>
+    <string name="netlog_title">Yang dilihat filter</string>
+    <string name="netlog_intro">Diblokir sejauh ini: %1$d. Diizinkan: %2$d. Ketuk nama untuk selalu mengizinkan atau selalu memblokirnya.</string>
+    <string name="netlog_not_running">Filter nonaktif. Diblokir: %1$d, diizinkan: %2$d sejak terakhir berjalan.</string>
+    <string name="netlog_only_blocked">Hanya tampilkan yang diblokir</string>
+    <string name="netlog_exceptions">Pengecualian Anda</string>
+    <string name="netlog_allowed_always">Selalu diizinkan</string>
+    <string name="netlog_blocked_always">Selalu diblokir</string>
+    <string name="netlog_recent">Pencarian terbaru</string>
+    <string name="netlog_empty">Belum ada. Buka aplikasi kerja.</string>
+    <string name="netlog_rule_allow">Selalu izinkan</string>
+    <string name="netlog_rule_block">Selalu blokir</string>
+    <string name="netlog_rule_clear">Ikuti daftar</string>
+    <string name="vpn_check">Cek VPN</string>
+    <string name="vpn_check_desc">Apakah aplikasi kerja benar-benar berada di balik VPN Anda?</string>
+    <string name="vpn_check_active">Saat ini, aplikasi kerja melewati VPN.</string>
+    <string name="vpn_check_inactive">Saat ini, aplikasi kerja tidak melewati VPN apa pun.</string>
+    <string name="vpn_check_no_always_on">Belum ada VPN selalu aktif yang disetel untuk profil kerja. Jika Anda memakai VPN di sana, setel sebagai selalu aktif (bagian VPN di atas) agar tersambung kembali dengan sendirinya.</string>
+    <string name="vpn_check_shelter">Shelter sendiri menempati slot VPN profil kerja (pemblokiran atau pemfilteran). Aplikasi VPN tidak bisa dipakai di sana pada saat yang sama.</string>
+    <string name="vpn_check_no_lockdown">%1$s adalah VPN selalu aktif, tetapi tanpa penguncian: selama menyambung ulang, aplikasi kerja bisa menjangkau internet tanpa VPN. Aktifkan penguncian untuk menutup celah itu.</string>
+    <string name="vpn_check_good">%1$s adalah VPN selalu aktif dengan penguncian: aplikasi kerja tidak bisa online tanpanya.</string>
+    <string name="vpn_check_lockdown">Aktifkan penguncian</string>
+    <string name="vpn_check_lockdown_done">Penguncian aktif.</string>
+
+    <!-- Manage page -->
+    <string name="manage_dates">Dipasang dan diperbarui</string>
+    <string name="manage_dates_line">Dipasang pada %1$s, terakhir diperbarui pada %2$s</string>
+    <string name="manage_trackers_tap">Ketuk untuk mencari pustaka iklan dan analitik</string>
+    <string name="manage_trackers_none">Tidak ada pelacak yang dikenal</string>
+
+    <!-- Tile and widget -->
+    <string name="tile_mode">Mode Shelter</string>
+    <string name="chooser_title">Shelter Plus</string>
+    <string name="chooser_focus">Fokus selama %1$d menit</string>
+    <string name="chooser_focus_end">Akhiri sesi fokus</string>
+    <string name="widget_plus_label">Status Shelter Plus</string>
+    <string name="widget_plus_description">Mode, fokus, dan waktu Anda di aplikasi kerja hari ini, dengan tombol cepat</string>
+    <string name="widget_plus_mode">Mode: %1$s</string>
+    <string name="widget_plus_no_mode">Tanpa mode</string>
+    <string name="widget_plus_focus">Fokus sampai %1$s</string>
+    <string name="widget_plus_today">Aplikasi kerja hari ini: %1$d jam %2$d mnt</string>
+    <string name="widget_plus_hint">Diperbarui saat koneksi sinkronisasi screenshot aktif</string>
+    <string name="widget_plus_switch">Mode</string>
+
+    <!-- Rules, links, NFC, conditions -->
+    <string name="automation_category_plus">Shelter Plus</string>
+    <string name="rules_title">Aturan</string>
+    <string name="rules_entry_desc">\"Saat ini terjadi, lakukan itu\", tanpa aplikasi lain</string>
+    <string name="rules_intro">Aturan berjalan di dalam profil kerja. Shelter menampilkan notifikasi kecil selama ada aturan yang menunggu sesuatu terjadi.</string>
+    <string name="rules_yours">Aturan Anda</string>
+    <string name="rules_none">Belum ada aturan.</string>
+    <string name="rules_add">Tambahkan aturan</string>
+    <string name="rules_add_desc">Pilih apa yang terjadi, lalu apa yang harus dilakukan Shelter</string>
+    <string name="rules_when">Saat</string>
+    <string name="rules_then">Lalu</string>
+    <string name="rule_when_then">Saat %1$s: %2$s</string>
+    <string name="rule_paused_prefix">(dijeda) </string>
+    <string name="rule_charging_on">ponsel mulai diisi daya</string>
+    <string name="rule_charging_off">ponsel berhenti diisi daya</string>
+    <string name="rule_wifi_on">Wi-Fi tersambung</string>
+    <string name="rule_wifi_off">Wi-Fi terputus</string>
+    <string name="rule_bt_on">perangkat Bluetooth tersambung</string>
+    <string name="rule_bt_off">perangkat Bluetooth terputus</string>
+    <string name="rule_headset_on">headphone dicolokkan</string>
+    <string name="rule_headset_off">headphone dicabut</string>
+    <string name="rule_screen_on">layar menyala</string>
+    <string name="rule_time">waktu tertentu tiba</string>
+    <string name="rule_time_at">pukul %1$s</string>
+    <string name="rule_do_freeze_auto">bekukan daftar Bekukan Otomatis</string>
+    <string name="rule_do_freeze_all">bekukan semua aplikasi kerja</string>
+    <string name="rule_do_unfreeze_all">cairkan semua aplikasi kerja</string>
+    <string name="rule_do_mode">beralih ke mode \"%1$s\"</string>
+    <string name="rule_do_focus">mulai sesi fokus %1$s menit</string>
+    <string name="rule_pause">Jeda aturan ini</string>
+    <string name="rule_resume">Lanjutkan aturan ini</string>
+    <string name="rule_delete">Hapus aturan ini</string>
+    <string name="rules_undo">Urungkan</string>
+    <string name="rules_undo_switch">Tawarkan untuk mengurungkan</string>
+    <string name="rules_undo_desc">Setelah aturan, pergantian mode, atau guncangan mengubah aplikasi Anda, notifikasi memungkinkan Anda mengurungkannya selama satu menit</string>
+    <string name="rules_note">Untuk pemicu yang tidak bisa dilihat Shelter (tiba di suatu tempat, kalender profil pribadi, tag NFC), gunakan MacroDroid atau Tasker dengan plugin Shelter, atau link di bawah.</string>
+    <string name="links_title">Link yang menjalankan tindakan Shelter</string>
+    <string name="links_desc">Untuk aplikasi layar utama, tag NFC, dan otomatisasi: shelterplus://…</string>
+    <string name="links_text">Link ini berfungsi setelah \"Izinkan aplikasi lain mengontrol Shelter\" aktif:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PAKET\nshelterplus://unfreeze/PAKET\nshelterplus://launch/PAKET\nshelterplus://mode/NAMA (nama kosong: tanpa mode)\nshelterplus://focus/MENIT\nshelterplus://focus-end\n\nPAKET adalah nama paket aplikasi, yang ditampilkan di bawah namanya di tab Shelter.</string>
+    <string name="nfc_entry">Tulis tag NFC</string>
+    <string name="nfc_entry_desc">Sentuhkan tag ke ponsel Anda untuk membekukan, mencairkan, fokus, atau beralih mode</string>
+    <string-array name="nfc_actions">
+        <item>Bekukan daftar Bekukan Otomatis</item>
+        <item>Cairkan semua aplikasi kerja</item>
+        <item>Kunci profil kerja</item>
+        <item>Mulai sesi fokus 25 menit</item>
+        <item>Akhiri sesi fokus</item>
+        <item>Beralih ke mode…</item>
+    </string-array>
+    <string name="nfc_mode_name">Nama mode</string>
+    <string name="nfc_title">Tag NFC</string>
+    <string name="nfc_none">Ponsel ini tidak punya NFC.</string>
+    <string name="nfc_off">NFC nonaktif. Aktifkan di Setelan Cepat, lalu buka ini lagi.</string>
+    <string name="nfc_hold">Dekatkan tag NFC ke bagian belakang ponsel untuk menulis \"%1$s\" ke dalamnya.\n\nMenyentuh tag ini nanti akan menjalankannya, selama \"Izinkan aplikasi lain mengontrol Shelter\" aktif.</string>
+    <string name="nfc_done">Selesai. Tag sudah siap.</string>
+    <string name="nfc_read_only">Tag ini terkunci dan tidak bisa ditulisi.</string>
+    <string name="nfc_too_small">Tag ini terlalu kecil.</string>
+    <string name="nfc_unsupported">Jenis tag ini tidak didukung. NTAG213 atau yang lebih besar berfungsi dengan baik.</string>
+    <string name="nfc_failed">Tidak dapat menulis tag. Tahan tag tanpa bergerak dan coba lagi.</string>
+    <string name="condition_entry">Kondisi untuk MacroDroid dan Tasker</string>
+    <string name="condition_entry_desc">Biarkan keduanya menunggu \"mode Shelter aktif\" atau \"sesi fokus sedang berjalan\"</string>
+    <string name="condition_entry_text">Di MacroDroid, tambahkan batasan (atau di Tasker, status) jenis \"Tasker/Locale Plugin\" lalu pilih \"Kondisi Shelter Plus\". Pilih mode, atau \"sesi fokus sedang berjalan\".\n\nShelter memberi tahu aplikasi otomatisasi saat mode atau sesi fokus berubah; ini memakai koneksi yang dijaga tetap terbuka oleh \"Sinkronkan Screenshot Kerja\", dan berlaku untuk perubahan yang dibuat dari layar Shelter sendiri.</string>
+    <string name="condition_plugin_label">Kondisi Shelter Plus</string>
+    <string name="condition_title">Shelter Plus: benar selama…</string>
+    <string name="condition_focus">sesi fokus sedang berjalan</string>
+    <string name="condition_no_mode">tidak ada mode yang aktif</string>
+    <string name="condition_mode">mode \"%1$s\" aktif</string>
+
+    <!-- Files -->
+    <string name="files_intro">Memindahkan file antara kedua profil.</string>
+    <string name="files_sync">Sinkronisasi</string>
+    <string name="files_sync_settings">Setelan sinkronisasi</string>
+    <string name="files_sync_settings_desc">Screenshot, rekaman, dan folder, di kedua arah</string>
+    <string name="files_sync_status">Apa yang baru disinkronkan</string>
+    <string name="files_sync_status_desc">Salinan terakhir, dari log Shelter</string>
+    <string name="files_sync_none">Belum ada yang disinkronkan.</string>
+    <string name="files_share">Menu berbagi</string>
+    <string name="files_share_targets">Aplikasi kerja di menu berbagi</string>
+    <string name="files_share_targets_desc">Aplikasi ini muncul sebagai \"WhatsApp (kerja)\" dan seterusnya di menu berbagi aplikasi pribadi. Berbagi ke salah satunya mengirim file ke profil kerja dan membuka aplikasi itu dengan file tersebut.</string>
+    <string name="files_share_label">%1$s (kerja)</string>
+    <string name="files_move">Pemindahan lebih besar</string>
+    <string name="files_copy_many">Salin beberapa folder ke profil kerja</string>
+    <string name="files_copy_many_desc">Pilih satu per satu folder; masing-masing masuk ke tempat yang sama di profil kerja</string>
+    <string name="files_move_many">Pindahkan beberapa folder ke profil kerja</string>
+    <string name="files_move_many_desc">Seperti menyalin, tetapi setiap file dihapus dari profil pribadi Anda setelah aman berada di profil kerja</string>
+    <string name="files_nomedia">Jauhkan file salinan dari galeri</string>
+    <string name="files_nomedia_desc">Menaruh file \".nomedia\" di setiap folder yang disalin ke profil kerja, agar aplikasi galeri di sana melewatinya</string>
+    <plurals name="files_folders_chosen">
+        <item quantity="other">%1$d folder dipilih.</item>
+    </plurals>
+    <string name="files_add_folder">Tambah lagi</string>
+    <string name="files_copy_now">Salin</string>
+    <string name="files_move_now">Pindahkan</string>
+    <string name="files_copied">Disalin: %1$d. Gagal: %2$d.</string>
+    <string name="files_moved">Dipindahkan: %1$d. Gagal: %2$d (file tersebut tetap di tempatnya).</string>
+    <string name="files_shortcuts">Pintasan</string>
+    <string name="files_downloads_shortcut">Taruh \"Unduhan kerja\" di layar utama</string>
+    <string name="files_downloads_shortcut_desc">Membuka folder Download profil kerja dengan sekali ketuk</string>
+    <string name="files_downloads_label">Unduhan kerja</string>
+    <string name="files_shortcut_unsupported">Aplikasi layar utama Anda tidak menerima pintasan dari aplikasi lain.</string>
+    <string name="files_open_downloads">Buka file profil kerja</string>
+    <string name="files_open_downloads_desc">Aplikasi File di profil kerja, di folder Download</string>
+    <string name="files_more">Lainnya</string>
+    <string name="files_more_desc">\"Kirim ke profil kerja / pribadi\" di setiap menu berbagi, File Shuttle, menyalin folder cadangan ke profil kerja, dan menyalin semua file kerja keluar ada di Setelan profil kerja, Berbagi antarprofil, serta Kunci dan keamanan.</string>
+    <!-- Settings search (86) -->
+    <string name="search_settings_title">Cari setelan</string>
+    <string name="search_settings_hint">Cari semua setelan dan fitur</string>
+    <string name="search_settings_empty">Ketik sebuah kata, misalnya \"papan klip\", \"VPN\", atau \"waktu tidur\".</string>
+    <string name="search_settings_none">Tidak ada hasil untuk \"%1$s\".</string>
+</resources>
