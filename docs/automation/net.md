@@ -14,7 +14,11 @@ None of these commands wake work apps, so none of them shows the app-lock prompt
 
 Several settings here work **through Shelter's ad and tracker filter** (`plus.dnsFilter`): filter lists, encrypted DNS and SafeSearch only take effect while the filter is on. Their answers include `filterOn` so you can check.
 
-**Kids modes.** While a kids mode is on, a command that would weaken a child protection is refused with `ok=false` and `kidsLocked=true`, whatever access the automation app has: switching SafeSearch off or making YouTube less strict (`plus.netSafeSearch`), taking away the `hagezi_nsfw`, `oisd_nsfw_small` or `hagezi_doh` list (`plus.netLists`), and leaving a family DNS (`plus.netDns`, `plus.netDnsCustom`). The same goes for the filter itself: switching it off, or changing `soft` while it is on (`plus.dnsFilter`), and letting a domain through or removing a domain you blocked (`plus.dnsRule`); for these two, the owner leaves the kids mode first. Only the owner can do that, in Shelter (after the screen lock), as for leaving the kids mode.
+**Kids modes.** While a kids mode is on, a command that would weaken a child protection is refused with `ok=false` and `kidsLocked=true`, whatever access the automation app has: switching SafeSearch off or making YouTube less strict (`plus.netSafeSearch`), taking away the `hagezi_nsfw`, `oisd_nsfw_small` or `hagezi_doh` list (`plus.netLists`), and leaving a family DNS (`plus.netDns`, `plus.netDnsCustom`). The same goes for the filter itself: switching it off, or changing `soft` while it is on (`plus.dnsFilter`), and letting a domain through or removing a domain you blocked (`plus.dnsRule`); for these two, the owner leaves the kids mode first. Only the owner can do that, in Shelter (after the screen lock), as for leaving the kids mode. While the filter is on, setting or removing the always-on VPN (`setAlwaysOnVpn`) is refused too, because another VPN, or none, would end the filter.
+
+**The filter does not pause in a kids mode.** Outside a kids mode the filter pauses while apps are cut off from the internet (`setNetBlock`, `plus.netSchedule`, "internet only while open"), unless `soft` is on, because a full block needs the whole VPN. In a kids mode it keeps running whatever `soft` says: the cut-off apps then get the weaker block that `soft` describes (their lookups are refused), and every other work app stays filtered, with SafeSearch and the adult lists.
+
+**Switching protection off.** These core commands need "delete or expose data" (besides the kids-mode rule above): `plus.dnsFilter` with `on` anything but `true`; `plus.vpnLockdown` with `on` anything but `true` (lockdown off lets every work app go online outside the VPN, which is more than any exception does; `on` is now required); and every `setAlwaysOnVpn` (it takes the profile's one VPN slot, or empties it, which ends Shelter's internet block and filter or your own VPN).
 
 ## At a glance
 
@@ -189,7 +193,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `plus.vpnExceptions`
 
-With a VPN app as the work profile's always-on VPN and lockdown on, chosen work apps may still reach the internet directly while the VPN is down (Android 10 and later). Shelter keeps the exceptions in force when the always-on VPN or its lockdown is set again (`setAlwaysOnVpn`, `plus.vpnLockdown`), also when you choose another VPN app; apps that are frozen or removed by then drop out. Switching lockdown off ends them, and Android forgets them; `saved` keeps what you chose, so you can send it again.
+With a VPN app as the work profile's always-on VPN and lockdown on, chosen work apps may still reach the internet directly while the VPN is down (Android 10 and later). Shelter keeps the exceptions in force when the always-on VPN or its lockdown is set again (`setAlwaysOnVpn`, `plus.vpnLockdown`), also when you choose another VPN app; apps that are frozen or removed by then drop out. Switching lockdown off ends them, and Android forgets them; `saved` keeps what you chose, so you can send it again. (`setAlwaysOnVpn`, and `plus.vpnLockdown` with `on=false`, need "delete or expose data" too.)
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|

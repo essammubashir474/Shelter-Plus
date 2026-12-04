@@ -61,7 +61,12 @@ public final class Api {
             PlusCommands.NET_LOG, PlusCommands.D_SET,
             // Can switch off protections (notification readers, screenshot and clipboard blocks),
             // copy or delete work files, or grant permissions
-            ServiceCommands.SET_POLICY, ServiceCommands.SET_SYNC_OPTIONS));
+            ServiceCommands.SET_POLICY, ServiceCommands.SET_SYNC_OPTIONS,
+            // Hands out every Plus setting of the work profile (modes, rules, lists of apps...)
+            PlusCommands.EXPORT,
+            // Takes the profile's one VPN slot (or empties it): ends Shelter's internet block and
+            // its ad and tracker filter, or the user's own VPN
+            ServiceCommands.SET_ALWAYS_ON_VPN));
 
     // Arguments that stay text even when they look like a number or a boolean (a PIN or a code
     // can start with 0). The feature groups add their own (FeatureGroup.textArgs).
@@ -90,6 +95,11 @@ public final class Api {
         // filter lists go with it). Anything but a clear "on" counts as off.
         if (PlusCommands.NET_DNS.equals(command) && args.containsKey("on")
                 && !Boolean.TRUE.equals(args.get("on"))) {
+            return Access.DANGEROUS;
+        }
+        // Switching the VPN's lockdown off lets every work app go online outside the VPN while it
+        // is down. Anything but a clear "on" counts as off.
+        if (PlusCommands.NET_LOCKDOWN.equals(command) && !Boolean.TRUE.equals(args.get("on"))) {
             return Access.DANGEROUS;
         }
         // Making an app "incognito" wipes its data each time it is left
@@ -135,9 +145,19 @@ public final class Api {
                 // No limit (0, or no number of minutes) gives a paused app back at once
                 return args.getInt("minutes", 0) <= 0;
             case PlusCommands.MODE_PUT: {
-                // A mode with a time of day switches itself on later, waking its apps then
-                Bundle mode = args.getBundle("mode");
-                return mode != null && mode.getInt("minute", -1) >= 0;
+                // A mode with a time of day switches itself on later, waking its apps then. A
+                // mode's apps also wake when a rule or the calendar switches to it, and this side
+                // cannot see which modes those use: so any list of apps counts too.
+                Object mode = args.get("mode");
+                if (!(mode instanceof Bundle)) return true;
+                Bundle m = (Bundle) mode;
+                return m.containsKey("apps") || m.getInt("minute", -1) >= 0;
+            }
+            case PlusCommands.F_CALENDAR: {
+                // The calendar mode is switched on at each work event, waking its apps then.
+                // Only switching it off ("" or no mode) needs no lock.
+                Object mode = args.get("mode");
+                return mode != null && !String.valueOf(mode).trim().isEmpty();
             }
             default:
                 return false;
@@ -167,6 +187,9 @@ public final class Api {
                         : "wipeProfile deletes the work profile: add the extra confirm=WIPE";
             case PlusCommands.NET_DNS:
                 return args.containsKey("on") || args.containsKey("soft") ? null : "Missing argument: on";
+            case PlusCommands.NET_LOCKDOWN:
+                // A missing "on" would quietly mean "off"
+                return need(args, "on");
             case PlusCommands.NET_SCHEDULE:
                 return args.containsKey("packages") && args.getStringArray("packages") != null
                         && args.getStringArray("packages").length > 0 ? need(args, "from", "to") : null;

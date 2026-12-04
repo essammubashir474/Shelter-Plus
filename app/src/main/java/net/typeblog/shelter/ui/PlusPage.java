@@ -166,6 +166,39 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         return call(method, args == null ? new Bundle() : args, false);
     }
 
+    protected interface Answer {
+        // result: the work side's answer, or null if it could not be reached
+        void done(Bundle result);
+    }
+
+    // A change that only the owner may make while a kids mode is on (modes, rules, the calendar
+    // mode): the work side then refuses it with kidsLocked. Asks for the phone's lock, as for
+    // leaving a kids mode, and sends it again on the owner's behalf. Errors are shown as by
+    // work(). after is not called if the lock is not answered.
+    protected void asOwner(String method, Bundle args, Answer after) {
+        // A copy: "owner" must not stay in a bundle the page keeps using
+        Bundle a = args == null ? new Bundle() : new Bundle(args);
+        Bundle r = workQuiet(method, a);
+        if (r != null && r.getBoolean("kidsLocked", false)) {
+            Runnable send = () -> {
+                a.putBoolean("owner", true);
+                after.done(work(method, a));
+            };
+            if (getActivity() != null && net.typeblog.shelter.util.AppLock.isAvailable(requireContext())) {
+                net.typeblog.shelter.util.AppLock.authenticate(requireActivity(),
+                        getString(R.string.modes_kids_owner_title), send, () -> { });
+            } else {
+                // No screen lock to ask for: as for leaving a kids mode, Shelter's own screens
+                // act for the owner
+                send.run();
+            }
+            return;
+        }
+        if (r == null) toast(getString(R.string.work_profile_unreachable));
+        else if (!r.getBoolean("ok", false)) toast(getString(R.string.command_failed, r.getString("error")));
+        after.done(r);
+    }
+
     protected static Bundle args(Object... keyValues) {
         Bundle bundle = new Bundle();
         for (int i = 0; i + 1 < keyValues.length; i += 2) {

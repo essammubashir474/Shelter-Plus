@@ -305,17 +305,19 @@ public class RulesPage extends PlusPage {
 
     private void save(Bundle rule) {
         if (!rule.containsKey("enabled")) rule.putBoolean("enabled", true);
-        Bundle r = work(PlusCommands.R_PUT, rule);
-        refresh();
-        if (r == null || !r.getBoolean("ok")) return;
-        String trigger = rule.getString("trigger", "");
-        // Rules about apps read the work profile's usage log
-        if (trigger.startsWith("app_")) {
-            Bundle st = workQuiet(FeatAuto.STATUS, null);
-            if (st != null && !st.getBoolean("usageAccess")) {
-                requestWorkAccess("usage", R.string.auto_rule_usage_needed, this::refresh);
+        // While a kids mode is on, only the owner may add or change rules (asOwner asks)
+        asOwner(PlusCommands.R_PUT, rule, r -> {
+            refresh();
+            if (r == null || !r.getBoolean("ok")) return;
+            String trigger = rule.getString("trigger", "");
+            // Rules about apps read the work profile's usage log
+            if (trigger.startsWith("app_")) {
+                Bundle st = workQuiet(FeatAuto.STATUS, null);
+                if (st != null && !st.getBoolean("usageAccess")) {
+                    requestWorkAccess("usage", R.string.auto_rule_usage_needed, this::refresh);
+                }
             }
-        }
+        });
     }
 
     // ---- conditions ----
@@ -438,8 +440,7 @@ public class RulesPage extends PlusPage {
             switch (which) {
                 case 0:
                     rule.putBoolean("enabled", !enabled);
-                    work(PlusCommands.R_PUT, rule);
-                    refresh();
+                    asOwner(PlusCommands.R_PUT, rule, r -> refresh());
                     break;
                 case 1:
                     editConditions(rule);

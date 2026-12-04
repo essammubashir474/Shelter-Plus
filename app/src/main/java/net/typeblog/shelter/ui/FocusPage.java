@@ -155,8 +155,9 @@ public class FocusPage extends PlusPage {
             labels[0] = getString(R.string.focus_calendar_off);
             for (int i = 0; i < modeList.size(); i++) labels[i + 1] = modeList.get(i).getString("name");
             chooseOne(getString(R.string.focus_calendar_mode), labels, -1, which -> {
-                work(PlusCommands.F_CALENDAR, args("mode", which == 0 ? "" : modeList.get(which - 1).getString("id")));
-                refresh();
+                // While a kids mode is on, only the owner may change it (asOwner asks)
+                asOwner(PlusCommands.F_CALENDAR, args("mode", which == 0 ? "" : modeList.get(which - 1).getString("id")),
+                        result -> refresh());
             });
         });
         text(cal, getString(R.string.focus_calendar_desc));

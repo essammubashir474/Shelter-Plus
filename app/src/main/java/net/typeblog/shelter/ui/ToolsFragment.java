@@ -263,7 +263,10 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
                 work.put("sync", syncJson);
             }
             // Shelter Plus: modes, limits, quarantine, rules and the rest kept in the work profile
-            Bundle plus = call(net.typeblog.shelter.plus.PlusCommands.EXPORT, null, false);
+            // Everything, private settings included: this is the user's own backup file
+            Bundle exportArgs = new Bundle();
+            exportArgs.putBoolean("fromUi", true);
+            Bundle plus = call(net.typeblog.shelter.plus.PlusCommands.EXPORT, exportArgs, false);
             if (succeeded(plus)) work.put("plus", new JSONObject(plus.getString("json", "{}")));
             root.put("work", work);
 
@@ -303,20 +306,36 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.tools_import)
                 .setMessage(R.string.tools_import_confirm)
-                .setPositiveButton(R.string.tools_import_button, (dialog, which) -> applyImport(root))
+                .setPositiveButton(R.string.tools_import_button, (dialog, which) -> importAsOwner(root))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
-    private void applyImport(JSONObject root) {
+    // Bringing back the Plus settings while a kids mode is on needs the owner (the work side
+    // refuses it otherwise): ask for the phone's lock first, as for leaving a kids mode. Without
+    // a screen lock, Shelter's own screens act for the owner.
+    private void importAsOwner(JSONObject root) {
+        boolean lock = net.typeblog.shelter.util.AppLock.isAvailable(requireContext());
+        if (lock && net.typeblog.shelter.plus.PlusConditionsMain.kidsMode()) {
+            net.typeblog.shelter.util.AppLock.authenticate(requireActivity(),
+                    getString(R.string.modes_kids_owner_title), () -> applyImport(root, true), () -> { });
+        } else {
+            applyImport(root, !lock);
+        }
+    }
+
+    private void applyImport(JSONObject root, boolean owner) {
         try {
             int count = SettingsBackup.importMain(root.optJSONObject("main"));
             JSONObject work = root.optJSONObject("work");
             if (work != null && work.optJSONObject("plus") != null) {
                 Bundle args = new Bundle();
                 args.putString("json", work.optJSONObject("plus").toString());
+                args.putBoolean("owner", owner);
                 Bundle r = call(net.typeblog.shelter.plus.PlusCommands.IMPORT, args, false);
                 if (succeeded(r)) count += r.getInt("count");
+                // A kids mode is on, which this side did not know: say why the Plus part was left out
+                else if (r != null && r.getBoolean("kidsLocked")) toast(r.getString("error"));
             }
             if (work != null) {
                 JSONObject policies = work.optJSONObject("policies");

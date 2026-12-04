@@ -193,7 +193,7 @@ Set a new work PIN (or password) with the recovery code. This is what Shelter's 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `code` | text | yes | The recovery code |
-| `pin` | text | yes | The new password, at least 4 characters, and as strong as `complexity` requires. It must arrive as text: Shelter's API turns text of digits only into a number (which would drop leading zeros, so `01234` would become `1234`), and such a `pin` is refused rather than setting a PIN nobody chose. A PIN of digits only can therefore not be set through an automation app; use the recovery screen for that. |
+| `pin` | text | yes | The new password, at least 4 characters, and as strong as `complexity` requires. Send it as text: a text extra (`--es pin 01234`) or a JSON string in `args` (`{"pin":"01234"}`) stays exactly as sent, so a PIN of digits only, leading zeros included, works. Sent as a number (`--ei`, or a JSON number such as `{"pin":1234}`) it is refused rather than setting a PIN nobody chose, because a number has lost any leading zeros. |
 
 **Returns:** nothing extra. Errors: wrong code, waiting, code never switched on, `pin` not text, PIN rejected (when the work profile requires a strength, the error says so and, for `medium` and `high`, what the PIN needs).
 **Access:** delete/expose. Sends `work_pin_recovered`.

@@ -391,7 +391,7 @@ An earlier packed file is only replaced with `replace=true`: it may be the only 
 | `passphrase` | text | yes | At least 8 characters. Must be sent as text. |
 | `packages` | package list | yes | The work apps (`packages` of `plus.listApps`). |
 | `labels` | text list | no | Their names, in the same order (`labels` of `plus.listApps`). |
-| `plus` | text | no | The `json` of `plus.export`. |
+| `plus` | text | no | The `json` of `plus.export`. Sent by an automation app, `plus.export` needs "delete or expose data" and leaves out a few private settings (the break-through list, a custom DNS address, the home country, each mode's app settings), so a file packed this way does not bring those back. |
 | `policies` | text | no | A JSON object of policy switches (`policies` of `getPolicies`). |
 | `replace` | boolean | no | `true`: replace a packed file that exists already. Without it that is an error. |
 

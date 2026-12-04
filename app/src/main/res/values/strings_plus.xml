@@ -717,7 +717,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">Block ads and trackers in work apps</string>
-    <string name="netplus_filter_cutoff">Apps you cut off from the internet (blocked, outside their internet hours, or \"internet only while open\") need Shelter\'s VPN for a full block. While any are cut off, the filter pauses; you can change that below.</string>
+    <string name="netplus_filter_cutoff">Apps you cut off from the internet (blocked, outside their internet hours, or \"internet only while open\") need Shelter\'s VPN for a full block. While any are cut off, the filter pauses; you can change that below. In a kids mode the filter never pauses: cut-off apps then get the weaker block described below.</string>
     <string name="netplus_filter_desc">A list of about 80,000 advertising, tracking and malware domains that work apps can no longer reach</string>
     <string name="netplus_filter_confirm">Shelter becomes the VPN of the work profile, but only DNS lookups (the names apps ask for) pass through it; everything else goes straight to the internet. Names on the list get \"no such domain\"; the others are asked of your network\'s DNS server as before.\n\nThe work profile can have only one VPN: a VPN app you use inside the work profile is replaced while this is on. Apps that use their own encrypted DNS can get around it.\n\nThe list is the StevenBlack hosts list (MIT licence), built into the app.</string>
     <string name="netplus_filter_on">Switch on</string>
@@ -882,6 +882,8 @@
     <string name="search_settings_empty">Type a word, for example \"clipboard\", \"VPN\" or \"bedtime\".</string>
     <string name="search_settings_none">Nothing found for \"%1$s\".</string>
     <string name="modes_kids_locked">Kids mode is on. Only the owner can switch modes: open Shelter and unlock it.</string>
+    <string name="modes_kids_locked_change">Kids mode is on. Only the owner can change modes, rules or the calendar mode, or bring back saved settings: unlock when Shelter asks.</string>
+    <string name="modes_kids_owner_title">Kids mode is on: unlock to make this change</string>
     <string name="netplus_filter_paused">Paused right now: apps are cut off from the internet and get a full block</string>
     <string name="netplus_soft_cutoff">Keep filtering while apps are cut off</string>
     <string name="netplus_soft_cutoff_desc">Cut-off apps are then only kept from looking up names, which is a weaker block: they can still reach servers by fixed address, through their own encrypted DNS, by a name a work app looked up shortly before, or over a connection that was already open.</string>

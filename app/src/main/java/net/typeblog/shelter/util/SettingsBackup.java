@@ -154,16 +154,50 @@ public class SettingsBackup {
         return count;
     }
 
+    // Work profile keys that Shelter's own backups keep, but other apps do not get through
+    // plus.export: reading them on their own needs "delete or expose data" (the people and words
+    // that break through, a custom DNS address that is often an account, the home country).
+    private static final String[] PLUS_API_PRIVATE = {
+            "plus_notify_break", "plus_net_doh_url", "plus_guide_home_country"};
+    private static final String PREF_MODES = "plus_modes";   // = Modes.PREF_MODES
+
     // ---- Shelter Plus settings kept inside the work profile (modes, limits, rules, ...) ----
-    public static JSONObject exportPlusWork() throws JSONException {
+    // full: everything, for Shelter's own backup screens. Otherwise (automation apps) without the
+    // keys above and without the app settings of each mode ("filters": they can hold accounts or
+    // server addresses), which Shelter's pages and plus.modes also never show.
+    public static JSONObject exportPlusWork(boolean full) throws JSONException {
         JSONObject all = exportMain();
         JSONObject plus = new JSONObject();
         java.util.Iterator<String> keys = all.keys();
         while (keys.hasNext()) {
             String key = keys.next();
-            if (isWorkKey(key)) plus.put(key, all.get(key));
+            if (!isWorkKey(key)) continue;
+            if (!full && apiPrivate(key)) continue;
+            plus.put(key, all.get(key));
+        }
+        if (!full && plus.has(PREF_MODES)) {
+            JSONObject item = plus.getJSONObject(PREF_MODES);
+            JSONArray modes = parseArray(item.optString("v", "[]"));
+            for (int i = 0; i < modes.length(); i++) {
+                JSONObject m = modes.optJSONObject(i);
+                if (m != null) m.remove("filters");
+            }
+            item.put("v", modes.toString());
         }
         return plus;
+    }
+
+    private static boolean apiPrivate(String key) {
+        for (String p : PLUS_API_PRIVATE) if (key.startsWith(p)) return true;
+        return false;
+    }
+
+    private static JSONArray parseArray(String text) {
+        try {
+            return new JSONArray(text);
+        } catch (JSONException e) {
+            return new JSONArray();
+        }
     }
 
     public static int importPlusWork(JSONObject plus) throws JSONException {
@@ -174,7 +208,32 @@ public class SettingsBackup {
             String key = keys.next();
             if (isWorkKey(key)) only.put(key, plus.get(key));
         }
+        keepModeFilters(only);
         return importMain(only);
+    }
+
+    // A mode imported without its app settings (an export made by another app leaves them out)
+    // keeps the ones the mode with the same id has here
+    private static void keepModeFilters(JSONObject only) throws JSONException {
+        JSONObject item = only.optJSONObject(PREF_MODES);
+        if (item == null || !"s".equals(item.optString("t"))) return;
+        JSONArray here = parseArray(LocalStorageManager.getInstance().getString(PREF_MODES, "[]"));
+        java.util.Map<String, String> filters = new java.util.HashMap<>();
+        for (int i = 0; i < here.length(); i++) {
+            JSONObject m = here.optJSONObject(i);
+            if (m != null && !m.optString("filters", "").isEmpty()) {
+                filters.put(m.optString("id"), m.optString("filters"));
+            }
+        }
+        if (filters.isEmpty()) return;
+        JSONArray modes = parseArray(item.optString("v", "[]"));
+        for (int i = 0; i < modes.length(); i++) {
+            JSONObject m = modes.optJSONObject(i);
+            if (m == null || m.has("filters")) continue;
+            String kept = filters.get(m.optString("id"));
+            if (kept != null) m.put("filters", kept);
+        }
+        item.put("v", modes.toString());
     }
 
     public static String[] toStringArray(JSONArray array) {

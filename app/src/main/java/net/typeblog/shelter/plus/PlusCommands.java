@@ -115,13 +115,19 @@ public final class PlusCommands {
             }
             case EXPORT:
                 try {
+                    // Shelter's own backup screens get everything; other apps get the settings
+                    // without the private ones (see SettingsBackup.exportPlusWork)
                     Bundle r = ok();
-                    r.putString("json", net.typeblog.shelter.util.SettingsBackup.exportPlusWork().toString());
+                    r.putString("json", net.typeblog.shelter.util.SettingsBackup.exportPlusWork(
+                            args.getBoolean("fromUi", false)).toString());
                     return r;
                 } catch (org.json.JSONException e) {
                     return error(e.toString());
                 }
             case IMPORT:
+                // Could replace the kids mode itself, its rules and the filter's settings
+                Bundle importRefused = kidsLocked(context, args, R.string.modes_kids_locked_change);
+                if (importRefused != null) return importRefused;
                 try {
                     int count = net.typeblog.shelter.util.SettingsBackup.importPlusWork(
                             new org.json.JSONObject(args.getString("json", "{}")));
@@ -161,9 +167,15 @@ public final class PlusCommands {
             case MODES_LIST:
                 return Modes.list();
             case MODE_PUT:
-                return Modes.put(context, args);
-            case MODE_DELETE:
-                return Modes.delete(context, args.getString("id", ""));
+            case MODE_DELETE: {
+                // While a kids mode is on, only the owner may change or delete modes: taking the
+                // kids mark off, deleting the kids mode, giving it more apps, or giving another
+                // mode a time of day would all end the kids mode without the owner
+                Bundle refused = kidsLocked(context, args, R.string.modes_kids_locked_change);
+                if (refused != null) return refused;
+                return MODE_PUT.equals(method) ? Modes.put(context, args)
+                        : Modes.delete(context, args.getString("id", ""));
+            }
             case MODE_APPLY: {
                 // By name (links, automation apps) or by id (Shelter's own pages)
                 String id = args.getString("id", "");
@@ -229,8 +241,12 @@ public final class PlusCommands {
                 return Focus.unused(context, args.getInt("days", 30));
             case F_USAGE:
                 return Focus.usage(context, args.getInt("days", 1));
-            case F_CALENDAR:
+            case F_CALENDAR: {
+                // The calendar switches modes by itself: in a kids mode, only the owner may set it
+                Bundle refused = kidsLocked(context, args, R.string.modes_kids_locked_change);
+                if (refused != null) return refused;
                 return Focus.setCalendarMode(context, args.getString("mode"));
+            }
 
             case T_SCAN:
                 return Trackers.scanAll(context);
@@ -373,8 +389,12 @@ public final class PlusCommands {
 
             case R_LIST:
                 return Rules.list();
-            case R_PUT:
+            case R_PUT: {
+                // A rule can switch modes and unfreeze apps later: in a kids mode, owner only
+                Bundle refused = kidsLocked(context, args, R.string.modes_kids_locked_change);
+                if (refused != null) return refused;
                 return Rules.put(context, args);
+            }
             case R_DELETE:
                 return Rules.delete(context, args.getString("id", ""));
 
@@ -403,9 +423,13 @@ public final class PlusCommands {
     // only by Shelter's own pages after the screen lock (Api.argsFrom strips it from other apps).
     // Returns the refusal (ok=false, kidsLocked=true), or null if the change may go ahead.
     private static Bundle kidsLocked(Context context, Bundle args) {
-        Modes.Mode current = Modes.find(Modes.current());
-        if (current == null || !current.kids || args.getBoolean("owner", false)) return null;
-        Bundle refused = error(context.getString(R.string.net_kids_locked));
+        return kidsLocked(context, args, R.string.net_kids_locked);
+    }
+
+    // The same with another message. Work profile only.
+    public static Bundle kidsLocked(Context context, Bundle args, int message) {
+        if (!Modes.kidsOn() || (args != null && args.getBoolean("owner", false))) return null;
+        Bundle refused = error(context.getString(message));
         refused.putBoolean("kidsLocked", true);
         return refused;
     }

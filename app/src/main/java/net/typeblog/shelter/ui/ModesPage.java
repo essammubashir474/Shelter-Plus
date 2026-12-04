@@ -125,17 +125,18 @@ public class ModesPage extends PlusPage {
         mode.putBoolean("kids", kids);
         mode.putInt("minute", -1);
         mode.putInt("days", 0x7f);
-        Bundle result = work(PlusCommands.MODE_PUT, args("mode", mode));
-        if (result == null || !result.getBoolean("ok")) return;
-        mode.putString("id", result.getString("id"));
-        refresh();
-        // The next step is always choosing the apps
-        chooseApps(mode);
+        // While a kids mode is on, changing modes needs the owner (asOwner asks)
+        asOwner(PlusCommands.MODE_PUT, args("mode", mode), result -> {
+            if (result == null || !result.getBoolean("ok")) return;
+            mode.putString("id", result.getString("id"));
+            refresh();
+            // The next step is always choosing the apps
+            chooseApps(mode);
+        });
     }
 
     private void save(Bundle mode) {
-        work(PlusCommands.MODE_PUT, args("mode", mode));
-        refresh();
+        asOwner(PlusCommands.MODE_PUT, args("mode", mode), result -> refresh());
     }
 
     private void chooseApps(Bundle mode) {
@@ -182,8 +183,7 @@ public class ModesPage extends PlusPage {
         labels.add(getString(R.string.modes_delete));
         actions.add(() -> confirm(getString(R.string.modes_delete), getString(R.string.modes_delete_desc,
                 mode.getString("name")), getString(R.string.modes_delete), () -> {
-            work(PlusCommands.MODE_DELETE, args("id", mode.getString("id")));
-            refresh();
+            asOwner(PlusCommands.MODE_DELETE, args("id", mode.getString("id")), result -> refresh());
         }));
         new AlertDialog.Builder(requireContext())
                 .setTitle(mode.getString("name"))

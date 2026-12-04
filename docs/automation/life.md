@@ -435,11 +435,12 @@ in (the person still presses call).
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `name` | text | no ("my helper") | Who is called |
-| `number` | text | yes | The phone number, with its country code (`+44...`) or with spaces |
+| `number` | text | yes | The phone number, sent as text |
 
-The automation API turns text made only of digits into a number, which loses a leading 0
-(`07700900123` would become `7700900123`). Such a number is refused rather than put on a button
-that calls the wrong person: send it as `+447700900123` or `07700 900123`.
+Send `number` as text: a text extra (`--es number 07700900123`) or a JSON string in `args`
+(`{"number":"07700900123"}`) stays exactly as sent, leading 0 included. Sent as a number (`--ei`,
+`--el`, or a JSON number such as `{"number":7700900123}`) it has lost any leading 0, so it is
+refused rather than put on a button that calls the wrong person.
 
 Returns: `ok`. Access: main side, normal.
 

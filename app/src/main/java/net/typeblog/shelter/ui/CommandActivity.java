@@ -45,6 +45,15 @@ public class CommandActivity extends Activity {
             net.typeblog.shelter.plus.Seasons.PREF, Updater.PREF_AUTO, QuarantinePage.PREF_STRIP_LOCATION,
             Api.PREF_EVENTS));
 
+    // Commands that only the owner may send while a kids mode is on: they switch modes, or could
+    // end the kids mode later (a changed or deleted mode, the calendar mode, a rule, an import).
+    // The work side refuses them (kidsLocked) unless the owner unlocked the phone first.
+    private static final Set<String> KIDS_OWNER = new HashSet<>(Arrays.asList(
+            PlusCommands.MODE_APPLY, PlusCommands.MODE_PUT, PlusCommands.MODE_DELETE,
+            PlusCommands.F_CALENDAR, PlusCommands.R_PUT, PlusCommands.IMPORT));
+    // The owner was already asked for this request
+    private boolean mOwnerAsked = false;
+
     // ---- slow commands (main.updateCheck, FeatureGroup.slowCommands) ----
     // They run on a thread of their own. The answer goes to whichever copy of this screen is
     // waiting for it (Android may recreate the screen meanwhile); if none is, it is sent from
@@ -91,6 +100,19 @@ public class CommandActivity extends Activity {
                 }
             });
         }, "Shelter API").start();
+        letTouchesThrough();
+    }
+
+    // A slow command can take up to a minute. This screen stays meanwhile (it keeps Shelter
+    // running at full speed), but it must not take the user's taps: they go to the app below.
+    // Android 12 and later only let taps through another app's window when it is fully
+    // transparent, so it is made so. Back still closes it; the answer is then sent anyway.
+    private void letTouchesThrough() {
+        android.view.Window window = getWindow();
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+        android.view.WindowManager.LayoutParams params = window.getAttributes();
+        params.alpha = 0f;
+        window.setAttributes(params);
     }
 
     @Override
@@ -110,6 +132,7 @@ public class CommandActivity extends Activity {
             mRequestId = savedInstanceState.getString("request");
             mArgs = savedInstanceState.getBundle("args");
             mSlowToken = savedInstanceState.getString("slow");
+            mOwnerAsked = savedInstanceState.getBoolean("ownerAsked", false);
             if (mSlowToken != null) {
                 if (sSlowSent.remove(mSlowToken)) {
                     // Answered while the screen was being recreated
@@ -117,6 +140,7 @@ public class CommandActivity extends Activity {
                     finish();
                 } else if (sSlowRunning.contains(mSlowToken)) {
                     sSlowWaiting.put(mSlowToken, this);
+                    letTouchesThrough();
                 } else {
                     // Shelter was restarted meanwhile: the work was lost
                     done(PlusCommands.error("Shelter was restarted before the answer was ready. Send the command again."));
@@ -171,12 +195,9 @@ public class CommandActivity extends Activity {
         }
         if (PlusCommands.MODE_APPLY.equals(mCommand)) mArgs.putBoolean("automation", true);
 
-        // Leaving a kids mode needs the owner, every time
-        if (PlusCommands.MODE_APPLY.equals(mCommand) && PlusConditionsMain.kidsMode() && AppLock.isAvailable(this)) {
-            AppLock.authenticate(this, getString(R.string.modes_kids_leave), () -> {
-                mArgs.putBoolean("owner", true);
-                run();
-            }, () -> done(PlusCommands.error(getString(R.string.api_lock_refused))));
+        // Leaving a kids mode, or changing what could end it, needs the owner, every time
+        if (KIDS_OWNER.contains(mCommand) && PlusConditionsMain.kidsMode() && AppLock.isAvailable(this)) {
+            askOwner(null);
             return;
         }
         // Waking work apps is behind the same check as opening them
@@ -196,6 +217,7 @@ public class CommandActivity extends Activity {
         outState.putString("request", mRequestId);
         outState.putBundle("args", mArgs);
         outState.putString("slow", mSlowToken);
+        outState.putBoolean("ownerAsked", mOwnerAsked);
     }
 
     private void run() {
@@ -227,7 +249,27 @@ public class CommandActivity extends Activity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode != REQUEST_WORK) return;
         Bundle result = data != null ? data.getBundleExtra("result") : null;
+        // The work side knows best whether a kids mode is on (this side's copy can be old):
+        // if it refused for that reason, ask the owner and send the command once more
+        if (result != null && result.getBoolean("kidsLocked", false) && KIDS_OWNER.contains(mCommand)
+                && !mOwnerAsked && !isFinishing() && AppLock.isAvailable(this)) {
+            askOwner(result);
+            return;
+        }
         done(result != null ? result : PlusCommands.error(getString(R.string.work_profile_unreachable)));
+    }
+
+    // Shelter's lock for a command only the owner may send in a kids mode; then sends it on the
+    // owner's behalf. refused: the work side's answer to give if the lock is not answered (null:
+    // "the lock was not answered").
+    private void askOwner(@Nullable Bundle refused) {
+        mOwnerAsked = true;
+        String title = getString(PlusCommands.MODE_APPLY.equals(mCommand)
+                ? R.string.modes_kids_leave : R.string.modes_kids_owner_title);
+        AppLock.authenticate(this, title, () -> {
+            mArgs.putBoolean("owner", true);
+            run();
+        }, () -> done(refused != null ? refused : PlusCommands.error(getString(R.string.api_lock_refused))));
     }
 
     // ---- commands the personal side answers itself ----

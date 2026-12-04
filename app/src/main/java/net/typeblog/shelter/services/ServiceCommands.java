@@ -357,6 +357,13 @@ public class ServiceCommands {
 
             case SET_ALWAYS_ON_VPN: {
                 String pkg = args.getString("package");
+                // In a kids mode, Shelter's ad and tracker filter (with SafeSearch and the adult
+                // lists) is the profile's VPN: another VPN, or none, would end it. Owner only.
+                if (LocalStorageManager.getInstance().getBoolean(net.typeblog.shelter.plus.DnsFilter.PREF_ON, false)) {
+                    Bundle refused = net.typeblog.shelter.plus.PlusCommands.kidsLocked(context, args,
+                            net.typeblog.shelter.R.string.net_kids_locked);
+                    if (refused != null) return refused;
+                }
                 // A real VPN replaces Shelter's internet block: the profile has one VPN slot
                 if (LocalStorageManager.getInstance().getInt(BlockVpnService.PREF_MODE, BlockVpnService.MODE_OFF)
                         != BlockVpnService.MODE_OFF) {
@@ -726,7 +733,13 @@ public class ServiceCommands {
                 LocalStorageManager storage = LocalStorageManager.getInstance();
                 int oldMode = storage.getInt(BlockVpnService.PREF_MODE, BlockVpnService.MODE_OFF);
                 String[] oldList = storage.getStringList(BlockVpnService.PREF_LIST);
-                if (args.containsKey("mode")) storage.setInt(BlockVpnService.PREF_MODE, args.getInt("mode"));
+                if (args.containsKey("mode")) {
+                    // "mode" stays text when an automation app sends it as text ("2"): read both.
+                    // Anything else is refused, never taken as 0 (which would end the block).
+                    int newMode = netBlockMode(args.get("mode"));
+                    if (newMode < 0) return error("mode must be 0 (off), 1 (the listed apps) or 2 (all work apps)");
+                    storage.setInt(BlockVpnService.PREF_MODE, newMode);
+                }
                 if (args.containsKey("packages")) {
                     String[] packages = args.getStringArray("packages");
                     storage.setStringList(BlockVpnService.PREF_LIST, packages == null ? new String[0] : packages);
@@ -906,6 +919,25 @@ public class ServiceCommands {
             DebugLog.e("Could not store " + args.getString("name"), e);
             return error(e.getMessage() == null ? e.toString() : e.getMessage());
         }
+    }
+
+    // The block mode of setNetBlock (a number, or text holding one), or -1 if it is none of
+    // BlockVpnService.MODE_OFF, MODE_LIST, MODE_ALL
+    private static int netBlockMode(Object value) {
+        int mode;
+        if (value instanceof Integer) {
+            mode = (Integer) value;
+        } else if (value instanceof String) {
+            try {
+                mode = Integer.parseInt(((String) value).trim());
+            } catch (NumberFormatException e) {
+                return -1;
+            }
+        } else {
+            return -1;
+        }
+        return mode == BlockVpnService.MODE_OFF || mode == BlockVpnService.MODE_LIST
+                || mode == BlockVpnService.MODE_ALL ? mode : -1;
     }
 
     private static boolean isVpnActive(Context context) {

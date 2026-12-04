@@ -155,6 +155,22 @@ public final class Modes {
         return Plus.store().getString(PREF_CURRENT, "");
     }
 
+    // Is the mode that is on now a kids mode? Work profile only.
+    public static boolean kidsOn() {
+        Mode m = find(current());
+        return m != null && m.kids;
+    }
+
+    // While a kids mode is on, Shelter's ad and tracker filter keeps running even when apps are
+    // cut off from the internet (BlockVpnService). When a kids mode starts or ends, build
+    // Shelter's VPN again so that this takes effect.
+    private static void kidsChanged(Context context, boolean wasKids) {
+        if (kidsOn() == wasKids) return;
+        if (!Plus.store().getBoolean(DnsFilter.PREF_ON, false)) return;
+        String err = net.typeblog.shelter.services.BlockVpnService.apply(context);
+        if (err != null) DebugLog.d("Modes: could not update the filter for the kids mode: " + err);
+    }
+
     // ---- commands ----
 
     static Bundle list() {
@@ -177,6 +193,8 @@ public final class Modes {
     // withFilters: take the mode's "filters" from the arguments (mode filters, imports)
     static Bundle put(Context context, Bundle args, boolean withFilters) {
         Bundle in = args.getBundle("mode");
+        if (in == null) return PlusCommands.error("Missing argument: mode (a JSON object in args)");
+        boolean wasKids = kidsOn();
         Mode mode = Mode.fromBundle(in);
         if (!withFilters) mode.filters = "";
         if (mode.id == null || mode.id.isEmpty()) mode.id = Long.toString(System.currentTimeMillis(), 36);
@@ -200,12 +218,14 @@ public final class Modes {
             AutoConfigs.applyModeFilters(context, mode);
         }
         schedule(context);
+        kidsChanged(context, wasKids);
         Bundle result = PlusCommands.ok();
         result.putString("id", mode.id);
         return result;
     }
 
     static Bundle delete(Context context, String id) {
+        boolean wasKids = kidsOn();
         List<Mode> modes = all();
         List<Mode> kept = new ArrayList<>();
         for (Mode m : modes) if (!m.id.equals(id)) kept.add(m);
@@ -214,7 +234,25 @@ public final class Modes {
         // App settings the deleted mode changed go back to what they were
         AutoConfigs.applyModeFilters(context, find(current()));
         schedule(context);
+        kidsChanged(context, wasKids);
         return PlusCommands.ok();
+    }
+
+    // No mode any more, without what apply("") does (unfreeze every app of every mode): only the
+    // apps given are frozen and unfrozen. The calendar uses this to put back what a work event
+    // changed when no mode was on before it.
+    static void leave(Context context, Set<String> freeze, Set<String> unfreeze) {
+        boolean wasKids = kidsOn();
+        List<String> frozen = Plus.setFrozen(context, freeze, true);
+        List<String> unfrozen = Plus.setFrozen(context, unfreeze, false);
+        // The app settings the mode changed go back to what they were
+        AutoConfigs.applyModeFilters(context, null);
+        Undo.offer(context, frozen, unfrozen);
+        Plus.store().setString(PREF_CURRENT, "");
+        Stats.count(Stats.MODE_SWITCHES, 1);
+        DebugLog.d("Modes: switched to none (" + unfrozen.size() + " unfrozen, " + frozen.size() + " frozen)");
+        PlusConditions.changed(context);
+        kidsChanged(context, wasKids);
     }
 
     // Switch to a mode ("" = no mode: unfreeze every app of every mode).
@@ -230,6 +268,7 @@ public final class Modes {
         Mode target = null;
         for (Mode m : modes) if (m.id.equals(id)) target = m;
         if (!id.isEmpty() && target == null) return PlusCommands.error("Unknown mode");
+        boolean wasKids = kidsOn();
 
         Set<String> managed = new HashSet<>(), managedPersonal = new HashSet<>();
         for (Mode m : modes) {
@@ -260,6 +299,7 @@ public final class Modes {
         String phone = target == null ? "" : target.phone;
         result.putString("phone", phone);
         PlusConditions.changed(context);
+        kidsChanged(context, wasKids);
         if (tellMain && (!personalOn.isEmpty() || !personalOff.isEmpty())) {
             Bundle personal = new Bundle();
             personal.putStringArray("on", Plus.toArray(personalOn));

@@ -127,6 +127,18 @@ public class BlockVpnService extends VpnService {
         String[] list = listSet.toArray(new String[0]);
         boolean dns = storage.getBoolean(net.typeblog.shelter.plus.DnsFilter.PREF_ON, false);
         boolean soft = storage.getBoolean(net.typeblog.shelter.plus.DnsFilter.PREF_SOFT_CUTOFF, false);
+        // In a kids mode the filter (with SafeSearch and the adult lists) must never pause, or
+        // cutting off one app would let every other app look up any site. Cut-off apps then get
+        // the weaker block of refused lookups instead. (Modes rebuilds this when a kids mode
+        // starts or ends.)
+        if (dns && !soft) {
+            try {
+                soft = net.typeblog.shelter.plus.Modes.kidsOn();
+            } catch (RuntimeException e) {
+                // The user's own choice then
+                DebugLog.e("Network block: could not tell whether a kids mode is on", e);
+            }
+        }
         if (mode == MODE_OFF && list.length > 0) mode = MODE_LIST;
         if ((mode == MODE_OFF && !dns) || !Utility.isProfileOwner(this)) {
             closeTunnel();

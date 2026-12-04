@@ -46,6 +46,11 @@ public final class Focus {
     static final String PREF_CAL_MODE = "plus_calendar_mode";
     static final String PREF_CAL_PREVIOUS = "plus_calendar_previous";
     static final String PREF_CAL_ACTIVE = "plus_calendar_active";
+    // What the switch at the start of an event changed, to put back exactly that at its end.
+    // (Named after PREF_CAL_ACTIVE, so that backups leave them out like it.)
+    static final String PREF_CAL_SWITCHED = "plus_calendar_active_switched";
+    static final String PREF_CAL_WOKE = "plus_calendar_active_woke";
+    static final String PREF_CAL_FROZE = "plus_calendar_active_froze";
     static final String ACTION_MIDNIGHT = "net.typeblog.shelter.plus.MIDNIGHT";
     static final String ACTION_FOCUS_END = "net.typeblog.shelter.plus.FOCUS_END";
     static final String ACTION_WEEKLY = "net.typeblog.shelter.plus.WEEKLY";
@@ -674,13 +679,56 @@ public final class Focus {
         boolean active = Plus.store().getBoolean(PREF_CAL_ACTIVE, false);
         boolean busy = inCalendarEvent(context);
         if (busy && !active) {
-            Plus.store().setString(PREF_CAL_PREVIOUS, Modes.current());
+            String current = Modes.current();
+            Plus.store().setString(PREF_CAL_PREVIOUS, current);
             Plus.store().setBoolean(PREF_CAL_ACTIVE, true);
+            Plus.store().setBoolean(PREF_CAL_SWITCHED, false);
+            Modes.Mode target = Modes.find(mode);
+            // The mode is gone, or already on: nothing to switch, nothing to put back later
+            if (target == null || mode.equals(current)) return;
+            // Only the owner may leave a kids mode
+            if (Modes.kidsOn()) {
+                DebugLog.d("Focus: a calendar event started, but a kids mode is on: no switch");
+                return;
+            }
+            // Remember what the switch changes: the mode's apps that are frozen now, and the
+            // apps of the other modes that are not
+            Set<String> woke = new HashSet<>(), froze = new HashSet<>();
+            for (Modes.Mode m : Modes.all()) {
+                for (String pkg : m.apps) {
+                    boolean frozen = Plus.isFrozen(context, pkg);
+                    if (target.apps.contains(pkg)) {
+                        if (frozen) woke.add(pkg);
+                    } else if (!frozen) {
+                        froze.add(pkg);
+                    }
+                }
+            }
+            Plus.putSet(PREF_CAL_WOKE, woke);
+            Plus.putSet(PREF_CAL_FROZE, froze);
             Modes.apply(context, mode, true);
+            Plus.store().setBoolean(PREF_CAL_SWITCHED, true);
             DebugLog.d("Focus: a calendar event started");
         } else if (!busy && active) {
             Plus.store().setBoolean(PREF_CAL_ACTIVE, false);
-            Modes.apply(context, Plus.store().getString(PREF_CAL_PREVIOUS, ""), true);
+            // (true for an event that started before this was written down)
+            if (!Plus.store().getBoolean(PREF_CAL_SWITCHED, true)) return;
+            Plus.store().setBoolean(PREF_CAL_SWITCHED, false);
+            // Someone switched modes during the event: leave their choice alone
+            if (!mode.equals(Modes.current())) {
+                DebugLog.d("Focus: the calendar event is over; the mode was changed meanwhile, so it stays");
+                return;
+            }
+            String previous = Plus.store().getString(PREF_CAL_PREVIOUS, "");
+            if (!previous.isEmpty() && Modes.find(previous) != null) {
+                Modes.apply(context, previous, true);
+            } else {
+                // No mode was on before. Switching to "no mode" would unfreeze every app of every
+                // mode: put back only what the event changed
+                Modes.leave(context, Plus.getSet(PREF_CAL_WOKE), Plus.getSet(PREF_CAL_FROZE));
+            }
+            Plus.putSet(PREF_CAL_WOKE, Collections.emptySet());
+            Plus.putSet(PREF_CAL_FROZE, Collections.emptySet());
             DebugLog.d("Focus: the calendar event is over");
         }
     }

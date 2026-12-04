@@ -81,7 +81,7 @@ On phones with two SIMs, switching the SIM used for mobile data also counts as `
 | `minute`, `enabled`, `id` | | | As in the guide. |
 
 **Returns:** `id`. Unknown triggers or conditions, and missing arguments, are refused with an error.
-**Access:** normal, plus the **app lock** (every `plus.rulePut`, whatever its action: a rule can unfreeze apps later without asking).
+**Access:** normal, plus the **app lock** (every `plus.rulePut`, whatever its action: a rule can unfreeze apps later without asking). While a **kids mode** is on, only the owner may add or change a rule (a rule could switch modes later): Shelter asks for the phone's unlock prompt, as for leaving the kids mode, and without it the answer is `ok=false`, `kidsLocked=true`.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.rulePut --es trigger app_open --es package com.example.bank --es action freeze:com.example.recorder
@@ -97,6 +97,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 `plus.modes` now also returns, for each mode, `phone` (text: JSON of its phone settings, `""` = none) and `filterPackages` (list of text: the apps whose settings the mode changes). The settings themselves can hold accounts or server addresses, so they are not in `plus.modes`: read them with `plus.appConfigGet` and its `mode` argument, which needs "delete or expose data". `plus.modeApply` also returns `phone`.
 A `plus.modePut` without `phone` keeps the phone settings the mode had. `plus.modePut` never changes a mode's app settings (a `filters` argument is ignored): use `plus.modeFilter`.
+`plus.modePut` asks for the app lock when the mode has `apps` or a time of day (`minute`): a rule, the calendar or the schedule can switch to it later and wake its apps. While a kids mode is on, `plus.modePut`, `plus.modeDelete`, `plus.calendarMode` and `plus.import` need the owner, like `plus.modeApply` (unlock prompt, else `kidsLocked=true`). `plus.export` sent by another app leaves out each mode's app settings, and `plus.import` then keeps the ones the mode already has.
 
 ### `plus.modePhoneSet`
 
