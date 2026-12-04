@@ -27,7 +27,7 @@ What needs what:
 | `plus.breakThroughList` | Read the break-through list | delete/expose |
 | `plus.digest` | Switch and set up the notification digest | normal |
 | `plus.digestApp` | Add or remove one app from the digest | normal |
-| `plus.away` | Switch and set up the after-hours answer | delete/expose (normal when it only switches the answer off) |
+| `plus.away` | Switch and set up the after-hours answer | delete/expose (normal to read, or when it only switches the answer off) |
 | `plus.awayApp` | Add or remove one app from the after-hours answer | delete/expose to add, normal to remove |
 | `plus.awayOff` | Switch the after-hours answer off | normal |
 | `plus.workHours` | Set the work hours | normal |

@@ -8,7 +8,7 @@ Commands of the **Who can see in** page (`plus/FeatExposure.java`). They work li
   - **delete/expose**: also needs "Allow commands that can delete or expose data".
   - Shelter looks at the arguments, not only at the command. Reading, and switching a protection **on**, is normal access. Switching a protection off, letting more apps see work data, changing a list, or anything Shelter cannot tell apart from that (a missing or unclear `on`, for example) needs delete/expose. Each command below says which values count. Send switches as `true` / `false` (`--ez`, or the text `true` / `false`): other spellings such as `1` or `yes` still work, but may count as delete/expose.
   - [`main.exposureCheckNow`](#mainexposurechecknow) is normal access, but it cannot silence the alert: a check from another app that posts no notification only looks and marks nothing as known.
-- Answers (`net.typeblog.shelter.api.RESULT`) and events (`net.typeblog.shelter.api.EVENT`) are broadcasts that other apps on the phone can receive as well, not only the app that asked. So nothing here names what the alert or the stalkerware check found unless you allow that with [`main.exposureEvents`](#mainexposureevents): not the events, and not the answer of [`main.exposure`](#mainexposure). The other lists of `main.exposure` (accessibility services, keyboards…) are in every answer.
+- With **Who may receive answers and events** set to **Everyone** (the default; see [the guide](../AUTOMATION.md#who-receives-answers-and-events)), answers (`net.typeblog.shelter.api.RESULT`) and events (`net.typeblog.shelter.api.EVENT`) are broadcasts that other apps on the phone can receive as well, not only the app that asked. So nothing here names what the alert or the stalkerware check found unless you allow that with [`main.exposureEvents`](#mainexposureevents): not the events, and not the answer of [`main.exposure`](#mainexposure). The other lists of `main.exposure` (accessibility services, keyboards…) are in every answer.
 - Switches (`on`, `done`, `autofill`, the AI keys…) take `true` / `false` (also `1`/`0`, `yes`/`no`, `on`/`off`). A missing required switch is refused with *Missing argument: on (true or false)*; nothing is ever read as "false" by accident.
 - Package lists may be a JSON array in `args`, a string array extra (`--esa`) or one text with commas.
 - Lists of objects (for example the apps in `main.exposure`) are only in the result's `json` extra.
@@ -401,7 +401,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `main.exposureEvents`
 
-Whether the events of this page, and the answer of [`main.exposure`](#mainexposure), may name what was found. Events and answers are broadcasts that every app on the phone can receive, spyware included: an app the alert finds could learn that Shelter found it and warn whoever installed it. So this is off unless you switch it on.
+Whether the events of this page, and the answer of [`main.exposure`](#mainexposure), may name what was found. With **Who may receive answers and events** set to **Everyone** (the default), events and answers are broadcasts that every app on the phone can receive, spyware included: an app the alert finds could learn that Shelter found it and warn whoever installed it. So this is off unless you switch it on.
 
 - Off (the default): no `exposure_alert` events; `exposure_checked` and `stalkerware_checked` carry only counts; `main.exposure` has no `stalkerware` list (only `stalkerwareCount`).
 - On: `exposure_alert` for each new find, the names and lists in `exposure_checked` and `stalkerware_checked` (see [Events](#events)), and the `stalkerware` list in `main.exposure`.
@@ -492,7 +492,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Sent as `net.typeblog.shelter.api.EVENT` broadcasts while "Let other apps control Shelter" and "Tell automation apps what happens" are on. All three start on the personal side, so they do **not** need the link (Sync Work Screenshots).
 
-These broadcasts reach every app on the phone that listens for them, not only your automation app. That is why the names of finds are only sent while [`main.exposureEvents`](#mainexposureevents) is on (it is off by default; Shelter's page has the same switch, "Tell automation apps what was found").
+With **Who may receive answers and events** set to **Everyone** (the default), these broadcasts reach every app on the phone that listens for them, not only your automation app. That is why the names of finds are only sent while [`main.exposureEvents`](#mainexposureevents) is on (it is off by default; Shelter's page has the same switch, "Tell automation apps what was found").
 
 The work-profile parts of this page ([`plus.disguise`](#plusdisguise), the [contacts exceptions](#pluscontactsapps), the [local network switch](#pluslocalnetwork)) send no events.
 

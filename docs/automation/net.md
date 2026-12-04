@@ -300,7 +300,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 The public address and country servers see for the work profile. Asks `ifconfig.co` (or `am.i.mullvad.net` if that fails), which sees your address as every website does. From an automation app the answer comes later, as the event `net_public_ip`; the command itself answers at once with `started=true` and the previous result: `lastIp`, `lastCountry`, `lastCity`, `lastOrg`, `lastServer` (text), `lastIpTime` (time, `0` = never).
 
 No arguments. **Returns** (from Shelter's own page, or in the event): `side` (`work`), `ip`, `country`, `city`, `org` (the network operator), `server` (text).
-**Access:** delete/expose (your address and rough location, even when the personal side hides its own behind a VPN; results and events are broadcasts other apps can receive). Uses the internet.
+**Access:** delete/expose (your address and rough location, even when the personal side hides its own behind a VPN). The answer and the event never go to everyone: see [Who receives answers and events](../AUTOMATION.md#who-receives-answers-and-events). Uses the internet.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.netPublicIp
@@ -334,6 +334,6 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | `event` | When | Extras | Needs the link |
 |---|---|---|---|
 | `net_lists_updated` | A download of filter lists finished (by command, by tapping Download, or the weekly update). | `downloaded` (whole number: lists fetched), `domains` (whole number: domains in the chosen lists), `failed` (text, comma-joined list ids) | yes |
-| `net_public_ip` | A public-address lookup that an automation app started with `plus.netPublicIp` finished. (`main.netPublicIp` answers directly instead.) | `side` (`work`), `ok`, `error`, `ip`, `country`, `city`, `org`, `server` | yes |
+| `net_public_ip` | A public-address lookup that an automation app started with `plus.netPublicIp` finished. (`main.netPublicIp` answers directly instead.) Never sent to everyone: it goes only where the answer of `plus.netPublicIp` went (see [Who receives answers and events](../AUTOMATION.md#who-receives-answers-and-events)). | `side` (`work`), `ok`, `error`, `ip`, `country`, `city`, `org`, `server` | yes |
 
 "Needs the link" means the event starts in the work profile and only reaches the personal side while **Settings → Sync Work Screenshots** is on.

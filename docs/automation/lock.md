@@ -169,7 +169,7 @@ Make a new recovery code for a forgotten work PIN (Android 8.1 and later, needs 
 
 **Arguments:** none.
 **Returns:** `code` (text, 20 letters and digits in groups of four), `active` (boolean).
-**Access:** delete/expose. **The result broadcast contains the code**, and any app on the phone can receive result broadcasts; prefer Shelter's own page.
+**Access:** delete/expose. **The result broadcast contains the code.** Like every answer to a delete/expose command, it never goes to everyone: only to the app that sent the command, or to the apps you chose (see [Who receives answers and events](../AUTOMATION.md#who-receives-answers-and-events)). Still, prefer Shelter's own page.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.lockRecoverySetup

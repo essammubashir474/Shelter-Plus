@@ -510,7 +510,8 @@ public final class Api {
     private static final String LOCALE_REQUEST_QUERY = "com.twofortyfouram.locale.intent.action.REQUEST_QUERY";
 
     // Events that carry the answer of a delete/expose command, sent when the slow part is done
-    // (plus.netPublicIp and main.netPublicIp). They follow the rule of private answers.
+    // (plus.netPublicIp; main.netPublicIp answers with the address itself). They follow the rule
+    // of private answers.
     private static final Set<String> PRIVATE_EVENTS = new HashSet<>(Collections.singletonList("net_public_ip"));
 
     // The app that last got a private answer with the "everyone" setting: a private event that
