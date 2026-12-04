@@ -459,6 +459,8 @@ public class CommandActivity extends Activity {
                     // If this fails, the work profile gets the list the next time the Automation
                     // page opens
                     toWork(ServiceCommands.SET_AUTOMATION, a);
+                    // The home screen widget shows the Auto Freeze list when there is one
+                    net.typeblog.shelter.util.WidgetData.refresh(this);
                 }
                 Bundle r = PlusCommands.ok();
                 r.putStringArray("packages", storage.getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
