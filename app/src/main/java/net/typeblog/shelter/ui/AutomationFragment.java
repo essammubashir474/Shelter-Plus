@@ -266,6 +266,8 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         PreferenceCategory plus = addCategory(screen, R.string.automation_category_plus);
         addAction(plus, R.string.rules_title, R.string.rules_entry_desc, () ->
                 ((SettingsActivity) requireActivity()).openPage(new RulesPage()));
+        addAction(plus, R.string.hub_power, R.string.auto_entry_desc, () ->
+                ((SettingsActivity) requireActivity()).openPage(new PowerPage()));
         addAction(plus, R.string.links_title, R.string.links_desc, () ->
                 new AlertDialog.Builder(requireContext())
                         .setTitle(R.string.links_title)

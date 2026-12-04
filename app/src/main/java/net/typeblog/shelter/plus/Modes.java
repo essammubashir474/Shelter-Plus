@@ -34,6 +34,12 @@ public final class Modes {
         public boolean kids;
         // Schedule: minute of day (-1 = none) and days (bit 0 = Monday ... bit 6 = Sunday)
         public int minute = -1, days = 0x7f;
+        // What the mode also changes on the phone (personal side: ringer, Do Not Disturb,
+        // brightness, media volume), as JSON; see AutoPhone. "" = nothing.
+        public String phone = "";
+        // App settings the mode changes while it is on ("mode filters"): JSON object of
+        // package -> settings; see AutoConfigs. "" = none.
+        public String filters = "";
 
         JSONObject toJson() throws JSONException {
             JSONObject o = new JSONObject();
@@ -45,6 +51,8 @@ public final class Modes {
             o.put("kids", kids);
             o.put("minute", minute);
             o.put("days", days);
+            if (!phone.isEmpty()) o.put("phone", phone);
+            if (!filters.isEmpty()) o.put("filters", filters);
             return o;
         }
 
@@ -60,6 +68,8 @@ public final class Modes {
             m.kids = o.optBoolean("kids", false);
             m.minute = o.optInt("minute", -1);
             m.days = o.optInt("days", 0x7f);
+            m.phone = o.optString("phone", "");
+            m.filters = o.optString("filters", "");
             return m;
         }
 
@@ -73,6 +83,8 @@ public final class Modes {
             b.putBoolean("kids", kids);
             b.putInt("minute", minute);
             b.putInt("days", days);
+            b.putString("phone", phone);
+            b.putString("filters", filters);
             return b;
         }
 
@@ -86,6 +98,8 @@ public final class Modes {
             m.kids = b.getBoolean("kids");
             m.minute = b.getInt("minute", -1);
             m.days = b.getInt("days", 0x7f);
+            m.phone = b.getString("phone", "");
+            m.filters = b.getString("filters", "");
             return m;
         }
     }
@@ -137,18 +151,24 @@ public final class Modes {
     }
 
     static Bundle put(Context context, Bundle args) {
-        Mode mode = Mode.fromBundle(args.getBundle("mode"));
+        Bundle in = args.getBundle("mode");
+        Mode mode = Mode.fromBundle(in);
         if (mode.id == null || mode.id.isEmpty()) mode.id = Long.toString(System.currentTimeMillis(), 36);
         List<Mode> modes = all();
         boolean replaced = false;
         for (int i = 0; i < modes.size(); i++) {
             if (modes.get(i).id.equals(mode.id)) {
+                // A mode sent without its phone settings or app settings keeps the ones it had
+                if (in == null || !in.containsKey("phone")) mode.phone = modes.get(i).phone;
+                if (in == null || !in.containsKey("filters")) mode.filters = modes.get(i).filters;
                 modes.set(i, mode);
                 replaced = true;
             }
         }
         if (!replaced) modes.add(mode);
         save(modes);
+        // The mode that is on now: its changed app settings take effect right away
+        if (mode.id.equals(current())) AutoConfigs.applyModeFilters(context, mode);
         schedule(context);
         Bundle result = PlusCommands.ok();
         result.putString("id", mode.id);
@@ -161,6 +181,8 @@ public final class Modes {
         for (Mode m : modes) if (!m.id.equals(id)) kept.add(m);
         save(kept);
         if (id.equals(current())) Plus.store().setString(PREF_CURRENT, "");
+        // App settings the deleted mode changed go back to what they were
+        AutoConfigs.applyModeFilters(context, find(current()));
         schedule(context);
         return PlusCommands.ok();
     }
@@ -189,6 +211,8 @@ public final class Modes {
         toFreeze.removeAll(wanted);
         List<String> unfrozen = Plus.setFrozen(context, wanted, false);
         List<String> frozen = Plus.setFrozen(context, toFreeze, true);
+        // Mode filters: the app settings of the new mode, and the old ones back for the rest
+        AutoConfigs.applyModeFilters(context, target);
         if (byAutomation) Undo.offer(context, frozen, unfrozen);
         Plus.store().setString(PREF_CURRENT, id);
         Stats.count(Stats.MODE_SWITCHES, 1);
@@ -203,6 +227,8 @@ public final class Modes {
         result.putStringArray("personalOff", Plus.toArray(personalOff));
         result.putBoolean("kids", target != null && target.kids);
         result.putString("name", target == null ? "" : target.name);
+        String phone = target == null ? "" : target.phone;
+        result.putString("phone", phone);
         PlusConditions.changed(context);
         if (tellMain && (!personalOn.isEmpty() || !personalOff.isEmpty())) {
             Bundle personal = new Bundle();
@@ -211,6 +237,13 @@ public final class Modes {
             if (!Link.send("personal_apps", personal)) {
                 DebugLog.d("Modes: personal apps not switched (no link to the main profile)");
             }
+        }
+        // The phone settings of the mode are changed by the personal side (see FeatAuto.onLinkEvent)
+        if (tellMain && !phone.isEmpty()) {
+            Bundle b = new Bundle();
+            b.putString("phone", phone);
+            b.putString("name", target.name);
+            Link.send(FeatAuto.LINK_PHONE, b);
         }
         return result;
     }

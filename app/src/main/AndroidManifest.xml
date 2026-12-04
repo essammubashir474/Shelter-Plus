@@ -72,6 +72,12 @@
     <!-- ==== end of FeatLife permissions ==== -->
 
     <!-- ==== Permissions of feature group FeatAuto go between these lines ==== -->
+    <!-- Modes that change the phone: Do Not Disturb and the silent ringer (the user allows it
+         in Android's settings), and the brightness ("Modify system settings", also allowed by
+         the user). Only used when a mode has such settings. -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
     <!-- ==== end of FeatAuto permissions ==== -->
 
     <!-- ==== Permissions of feature group FeatGuide go between these lines ==== -->
@@ -698,6 +704,15 @@
         <!-- ==== end of FeatLife ==== -->
 
         <!-- ==== Feature group FeatAuto: its components go between these lines ==== -->
+        <!-- A folder of work apps over the home screen, opened by its home-screen shortcut.
+             Exported for launchers of Android 7, which start shortcuts themselves; it only
+             shows the folder, and opening an app goes through DummyActivity and its lock. -->
+        <activity android:name=".ui.WorkFolderActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="true" />
         <!-- ==== end of FeatAuto ==== -->
 
         <!-- ==== Feature group FeatGuide: its components go between these lines ==== -->

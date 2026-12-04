@@ -9,6 +9,8 @@ import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.AutoPhone;
+import net.typeblog.shelter.plus.FeatAuto;
 import net.typeblog.shelter.plus.PlusCommands;
 import net.typeblog.shelter.util.AppLock;
 import net.typeblog.shelter.util.DebugLog;
@@ -36,6 +38,16 @@ public class ModesPage extends PlusPage {
 
     private ArrayList<Bundle> mModes = new ArrayList<>();
     private String mCurrent = "";
+    private boolean mShown = false;
+
+    // Back from a page or screen opened from here (app settings of a mode, an access switch):
+    // read the modes again, so that a later change does not save what was there before
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mShown) refresh();
+        mShown = true;
+    }
 
     @Override
     protected void build(PreferenceScreen screen) {
@@ -44,6 +56,8 @@ public class ModesPage extends PlusPage {
                 ? new ArrayList<>() : result.getParcelableArrayList("modes");
         mCurrent = result == null ? "" : result.getString("current", "");
         cacheForTile(mModes, mCurrent);
+        // For main.modePhone: the phone settings of each mode, readable without the work profile
+        AutoPhone.cache(mModes);
         List<App> apps = workApps();
 
         text(screen, getString(R.string.modes_intro));
@@ -70,6 +84,13 @@ public class ModesPage extends PlusPage {
                         days(m.getInt("days", 0x7f))));
             }
             if (m.getBoolean("kids")) summary.append("\n").append(getString(R.string.modes_kids_on));
+            String phone = phoneSummary(m.getString("phone", ""));
+            if (phone != null) summary.append("\n").append(getString(R.string.auto_mode_phone_summary, phone));
+            int filtered = filterCount(m.getString("filters", ""));
+            if (filtered > 0) {
+                summary.append("\n").append(getResources().getQuantityString(R.plurals.auto_mode_filters_summary,
+                        filtered, filtered));
+            }
             int icon = m.getBoolean("kids") ? R.drawable.ic_p_kids : R.drawable.ic_p_modes;
             item(list, (m.getString("id").equals(mCurrent) ? "● " : "") + m.getString("name"), summary,
                     icon, () -> editMode(m));
@@ -127,54 +148,147 @@ public class ModesPage extends PlusPage {
     }
 
     private void editMode(Bundle mode) {
-        String[] actions = {
-                getString(R.string.modes_switch_now),
-                getString(R.string.modes_edit_apps),
-                getString(R.string.modes_edit_personal),
-                getString(R.string.modes_edit_schedule),
-                getString(mode.getBoolean("kids") ? R.string.modes_kids_turn_off : R.string.modes_kids_turn_on),
-                getString(R.string.modes_rename),
-                getString(R.string.modes_delete)};
+        List<String> labels = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
+        labels.add(getString(R.string.modes_switch_now));
+        actions.add(() -> switchTo(this, mode.getString("id")));
+        labels.add(getString(R.string.modes_edit_apps));
+        actions.add(() -> chooseApps(mode));
+        labels.add(getString(R.string.modes_edit_personal));
+        actions.add(() -> choosePersonal(mode));
+        labels.add(getString(R.string.modes_edit_schedule));
+        actions.add(() -> chooseSchedule(mode));
+        // Shelter Plus 2.1: what else the mode changes, and sharing it
+        labels.add(getString(R.string.auto_mode_phone));
+        actions.add(() -> phoneSettings(mode));
+        labels.add(getString(R.string.auto_mode_filters));
+        actions.add(() -> PowerPage.chooseConfigApp(this, mode.getString("id"), mode.getString("name")));
+        labels.add(getString(mode.getBoolean("kids") ? R.string.modes_kids_turn_off : R.string.modes_kids_turn_on));
+        actions.add(() -> {
+            mode.putBoolean("kids", !mode.getBoolean("kids"));
+            save(mode);
+        });
+        labels.add(getString(R.string.modes_rename));
+        actions.add(() -> input(getString(R.string.modes_rename), getString(R.string.modes_name_hint),
+                mode.getString("name"), false, name -> {
+                    if (!name.isEmpty()) {
+                        mode.putString("name", name);
+                        save(mode);
+                    }
+                }));
+        labels.add(getString(R.string.auto_share_this));
+        actions.add(() -> {
+            Bundle code = work(FeatAuto.SETUP_EXPORT, args("kind", "mode", "id", mode.getString("id")));
+            if (code != null && code.getBoolean("ok")) PowerPage.showCode(this, mode.getString("name"), code.getString("code"));
+        });
+        labels.add(getString(R.string.modes_delete));
+        actions.add(() -> confirm(getString(R.string.modes_delete), getString(R.string.modes_delete_desc,
+                mode.getString("name")), getString(R.string.modes_delete), () -> {
+            work(PlusCommands.MODE_DELETE, args("id", mode.getString("id")));
+            refresh();
+        }));
         new AlertDialog.Builder(requireContext())
                 .setTitle(mode.getString("name"))
-                .setItems(actions, (d, which) -> {
-                    switch (which) {
-                        case 0:
-                            switchTo(this, mode.getString("id"));
-                            break;
-                        case 1:
-                            chooseApps(mode);
-                            break;
-                        case 2:
-                            choosePersonal(mode);
-                            break;
-                        case 3:
-                            chooseSchedule(mode);
-                            break;
-                        case 4:
-                            mode.putBoolean("kids", !mode.getBoolean("kids"));
-                            save(mode);
-                            break;
-                        case 5:
-                            input(getString(R.string.modes_rename), getString(R.string.modes_name_hint),
-                                    mode.getString("name"), false, name -> {
-                                        if (!name.isEmpty()) {
-                                            mode.putString("name", name);
-                                            save(mode);
-                                        }
-                                    });
-                            break;
-                        case 6:
-                            confirm(getString(R.string.modes_delete), getString(R.string.modes_delete_desc,
-                                    mode.getString("name")), getString(R.string.modes_delete), () -> {
-                                work(PlusCommands.MODE_DELETE, args("id", mode.getString("id")));
-                                refresh();
-                            });
-                            break;
-                    }
-                })
+                .setItems(labels.toArray(new String[0]), (d, which) -> actions.get(which).run())
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
+    }
+
+    // ---- what a mode changes on the phone (ringer, Do Not Disturb, brightness, media volume) ----
+
+    private String phoneSummary(String json) {
+        org.json.JSONObject o = AutoPhone.parse(json);
+        if (o.length() == 0) return null;
+        List<String> parts = new ArrayList<>();
+        if (o.has("ringer")) parts.add(ringerLabel(o.optString("ringer")));
+        if (o.has("dnd")) parts.add(getString(R.string.auto_phone_dnd_is, dndLabel(o.optString("dnd"))));
+        if (o.has("brightness")) parts.add(o.optInt("brightness") < 0 ? getString(R.string.auto_phone_brightness_auto)
+                : getString(R.string.auto_phone_brightness_is, o.optInt("brightness")));
+        if (o.has("media")) parts.add(getString(R.string.auto_phone_media_is, o.optInt("media")));
+        return String.join(", ", parts);
+    }
+
+    private static int filterCount(String json) {
+        try {
+            return json == null || json.isEmpty() ? 0 : new org.json.JSONObject(json).length();
+        } catch (org.json.JSONException e) {
+            return 0;
+        }
+    }
+
+    private String ringerLabel(String v) {
+        String[] labels = getResources().getStringArray(R.array.auto_ringer_choices);
+        int i = java.util.Arrays.asList(AutoPhone.RINGER).indexOf(v);
+        return i < 0 ? v : labels[i + 1];
+    }
+
+    private String dndLabel(String v) {
+        String[] labels = getResources().getStringArray(R.array.auto_dnd_choices);
+        int i = java.util.Arrays.asList(AutoPhone.DND).indexOf(v);
+        return i < 0 ? v : labels[i + 1];
+    }
+
+    private void phoneSettings(Bundle mode) {
+        org.json.JSONObject o = AutoPhone.parse(mode.getString("phone", ""));
+        String keep = getString(R.string.auto_phone_keep);
+        String[] rows = {
+                getString(R.string.auto_phone_row_ringer, o.has("ringer") ? ringerLabel(o.optString("ringer")) : keep),
+                getString(R.string.auto_phone_row_dnd, o.has("dnd") ? dndLabel(o.optString("dnd")) : keep),
+                getString(R.string.auto_phone_row_brightness, !o.has("brightness") ? keep : o.optInt("brightness") < 0
+                        ? getString(R.string.auto_phone_brightness_auto) : o.optInt("brightness") + "%"),
+                getString(R.string.auto_phone_row_media, o.has("media") ? o.optInt("media") + "%" : keep)};
+        new AlertDialog.Builder(requireContext())
+                .setTitle(getString(R.string.auto_mode_phone_title, mode.getString("name")))
+                .setItems(rows, (d, which) -> phoneSetting(mode, which))
+                .setPositiveButton(R.string.auto_phone_done, null)
+                .show();
+    }
+
+    private void phoneSetting(Bundle mode, int row) {
+        String id = mode.getString("id");
+        String key;
+        String[] labels;
+        Object[] values;
+        switch (row) {
+            case 0:
+                key = "ringer";
+                labels = getResources().getStringArray(R.array.auto_ringer_choices);
+                values = new Object[]{"keep", "normal", "vibrate", "silent"};
+                break;
+            case 1:
+                key = "dnd";
+                labels = getResources().getStringArray(R.array.auto_dnd_choices);
+                values = new Object[]{"keep", "off", "priority", "alarms", "none"};
+                break;
+            case 2:
+                key = "brightness";
+                labels = getResources().getStringArray(R.array.auto_brightness_choices);
+                values = new Object[]{"keep", -1, 10, 25, 50, 75, 100};
+                break;
+            default:
+                key = "media";
+                labels = getResources().getStringArray(R.array.auto_media_choices);
+                values = new Object[]{"keep", 0, 25, 50, 75, 100};
+                break;
+        }
+        chooseOne(getString(R.string.auto_mode_phone_title, mode.getString("name")), labels, -1, which -> {
+                    Bundle r = work(FeatAuto.MODE_PHONE_SET, args("id", id, key, values[which]));
+                    if (r == null || !r.getBoolean("ok")) return;
+                    String phone = r.getString("phone", "");
+                    mode.putString("phone", "{}".equals(phone) ? "" : phone);
+                    refresh();
+                    // The access this needs on the phone, asked for right away
+                    List<String> missing = AutoPhone.missing(requireContext(), phone);
+                    if (missing.contains("dnd")) {
+                        confirm(getString(R.string.auto_phone_dnd), getString(R.string.auto_phone_dnd_ask),
+                                getString(R.string.auto_access_give), () -> PowerPage.openDndAccess(this));
+                    } else if (missing.contains("write_settings")) {
+                        confirm(getString(R.string.auto_phone_write), getString(R.string.auto_phone_write_ask),
+                                getString(R.string.auto_access_give), () -> PowerPage.openWriteSettings(this));
+                    } else {
+                        phoneSettings(mode);
+                    }
+                });
     }
 
     private void choosePersonal(Bundle mode) {
@@ -301,6 +415,9 @@ public class ModesPage extends PlusPage {
             LocalStorageManager.getInstance().setBoolean(AppLock.PREF_LOCK_SHELTER, true);
         }
         applyPersonal(f, result.getStringArray("personalOn"), result.getStringArray("personalOff"));
+        // What the mode changes on the phone (ringer, Do Not Disturb, brightness, media volume)
+        List<String> failed = AutoPhone.apply(f.requireContext(), result.getString("phone", ""));
+        if (!failed.isEmpty()) Toast.makeText(f.getContext(), R.string.auto_phone_partly, Toast.LENGTH_LONG).show();
         if (f instanceof PlusPage) ((PlusPage) f).refresh();
         if (f.getActivity() instanceof MainActivity) ((MainActivity) f.getActivity()).refreshLists();
     }

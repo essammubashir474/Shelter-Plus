@@ -1,16 +1,25 @@
 package net.typeblog.shelter.ui;
 
+import android.content.Context;
 import android.os.Bundle;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.FeatAuto;
 import net.typeblog.shelter.plus.PlusCommands;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
 
-// "When this happens, do that" without another app (feature 77), and undo (78)
+// "When this happens, do that" without another app (feature 77), and undo (78). Shelter Plus
+// 2.1: rules for when a work app opens or closes, for the phone network (country, roaming, SIM),
+// with conditions ("only if"), and rules that fire when their conditions become true.
 public class RulesPage extends PlusPage {
     @Override
     protected int getTitle() {
@@ -23,63 +32,170 @@ public class RulesPage extends PlusPage {
     }
 
     static final String[] TRIGGERS = {"charging_on", "charging_off", "wifi_on", "wifi_off", "bt_on", "bt_off",
-            "headset_on", "headset_off", "screen_on", "time"};
+            "headset_on", "headset_off", "screen_on", "time", "app_open", "app_close", "roaming_on", "roaming_off",
+            "country_in", "country_out", "country_changed", "sim_changed", "conditions"};
     static final int[] TRIGGER_LABELS = {R.string.rule_charging_on, R.string.rule_charging_off, R.string.rule_wifi_on,
             R.string.rule_wifi_off, R.string.rule_bt_on, R.string.rule_bt_off, R.string.rule_headset_on,
-            R.string.rule_headset_off, R.string.rule_screen_on, R.string.rule_time};
+            R.string.rule_headset_off, R.string.rule_screen_on, R.string.rule_time, R.string.auto_rule_app_open,
+            R.string.auto_rule_app_close, R.string.auto_rule_roaming_on, R.string.auto_rule_roaming_off,
+            R.string.auto_rule_country_in, R.string.auto_rule_country_out, R.string.auto_rule_country_changed,
+            R.string.auto_rule_sim_changed, R.string.auto_rule_conditions};
 
-    private String triggerLabel(String trigger, int minute) {
-        for (int i = 0; i < TRIGGERS.length; i++) {
-            if (TRIGGERS[i].equals(trigger)) {
-                return "time".equals(trigger) ? getString(R.string.rule_time_at, timeOfDay(Math.max(0, minute)))
-                        : getString(TRIGGER_LABELS[i]);
-            }
+    // ---- describing rules (also used by the Power tools page) ----
+
+    private static String appName(List<App> apps, String pkg) {
+        if (apps != null) for (App a : apps) if (a.pkg.equals(pkg)) return a.label;
+        return pkg;
+    }
+
+    private static String modeName(Context c, ArrayList<Bundle> modes, String id) {
+        if (id == null || id.isEmpty()) return c.getString(R.string.modes_none);
+        for (Bundle m : modes) if (id.equals(m.getString("id"))) return m.getString("name");
+        return "?";
+    }
+
+    private static String appNames(List<App> apps, String list) {
+        List<String> names = new ArrayList<>();
+        for (String p : list.split(",")) if (!p.trim().isEmpty()) names.add(appName(apps, p.trim()));
+        return String.join(", ", names);
+    }
+
+    static String triggerLabel(Context c, String trigger, String arg, int minute, List<App> apps) {
+        if (trigger == null) return "?";
+        switch (trigger) {
+            case "time":
+                return c.getString(R.string.rule_time_at, PlusPage.timeOfDay(Math.max(0, minute)));
+            case "app_open":
+                return c.getString(R.string.auto_rule_app_open_x, appName(apps, arg));
+            case "app_close":
+                return c.getString(R.string.auto_rule_app_close_x, appName(apps, arg));
+            case "country_in":
+                return c.getString(R.string.auto_rule_country_in_x, arg.toUpperCase(Locale.ROOT));
+            case "country_out":
+                return c.getString(R.string.auto_rule_country_out_x, arg.toUpperCase(Locale.ROOT));
+            case "conditions":
+                return c.getString(R.string.auto_rule_conditions_short);
+            default:
+                break;
         }
+        for (int i = 0; i < TRIGGERS.length; i++) if (TRIGGERS[i].equals(trigger)) return c.getString(TRIGGER_LABELS[i]);
         return trigger;
     }
+
+    static String actionLabel(Context c, String action, ArrayList<Bundle> modes, List<App> apps) {
+        if (action == null) return "?";
+        if (action.startsWith("mode:")) return c.getString(R.string.rule_do_mode, modeName(c, modes, action.substring(5)));
+        if (action.startsWith("focus:")) return c.getString(R.string.rule_do_focus, action.substring(6));
+        if (action.startsWith("freeze:")) return c.getString(R.string.auto_rule_do_freeze, appNames(apps, action.substring(7)));
+        if (action.startsWith("unfreeze:")) return c.getString(R.string.auto_rule_do_unfreeze, appNames(apps, action.substring(9)));
+        switch (action) {
+            case "freeze_auto":
+                return c.getString(R.string.rule_do_freeze_auto);
+            case "freeze_all":
+                return c.getString(R.string.rule_do_freeze_all);
+            case "unfreeze_all":
+                return c.getString(R.string.rule_do_unfreeze_all);
+            default:
+                return action;
+        }
+    }
+
+    static String conditionLabel(Context c, String condition, ArrayList<Bundle> modes, List<App> apps) {
+        boolean not = condition.startsWith("!");
+        String s = not ? condition.substring(1) : condition;
+        switch (s) {
+            case "charging":
+                return c.getString(not ? R.string.auto_cond_not_charging : R.string.auto_cond_charging);
+            case "wifi":
+                return c.getString(not ? R.string.auto_cond_not_wifi : R.string.auto_cond_wifi);
+            case "headset":
+                return c.getString(not ? R.string.auto_cond_not_headset : R.string.auto_cond_headset);
+            case "bt_audio":
+                return c.getString(not ? R.string.auto_cond_not_bt_audio : R.string.auto_cond_bt_audio);
+            case "power_saver":
+                return c.getString(not ? R.string.auto_cond_not_power_saver : R.string.auto_cond_power_saver);
+            case "roaming":
+                return c.getString(not ? R.string.auto_cond_not_roaming : R.string.auto_cond_roaming);
+            default:
+                break;
+        }
+        String text;
+        try {
+            if (s.startsWith("battery_below:")) {
+                text = c.getString(R.string.auto_cond_battery_below, Integer.parseInt(s.substring(14)));
+            } else if (s.startsWith("between:")) {
+                String[] parts = s.substring(8).split("-");
+                text = c.getString(R.string.auto_cond_between, PlusPage.timeOfDay(Integer.parseInt(parts[0])),
+                        PlusPage.timeOfDay(Integer.parseInt(parts[1])));
+            } else if (s.startsWith("days:")) {
+                text = c.getString(R.string.auto_cond_days, days(c, Integer.parseInt(s.substring(5))));
+            } else if (s.startsWith("country:")) {
+                text = c.getString(R.string.auto_cond_country, s.substring(8).toUpperCase(Locale.ROOT));
+            } else if (s.startsWith("mode:")) {
+                text = s.length() == 5 ? c.getString(R.string.auto_cond_no_mode)
+                        : c.getString(R.string.auto_cond_mode, modeName(c, modes, s.substring(5)));
+            } else if (s.startsWith("app:")) {
+                text = c.getString(R.string.auto_cond_app, appName(apps, s.substring(4)));
+            } else {
+                text = s;
+            }
+        } catch (RuntimeException e) {
+            text = s;
+        }
+        return not ? c.getString(R.string.auto_cond_not, text) : text;
+    }
+
+    private static String days(Context c, int mask) {
+        String[] names = c.getResources().getStringArray(R.array.weekdays_short);
+        List<String> chosen = new ArrayList<>();
+        for (int i = 0; i < 7; i++) if ((mask & (1 << i)) != 0) chosen.add(names[i]);
+        return String.join(", ", chosen);
+    }
+
+    static String describe(Context c, Bundle r, ArrayList<Bundle> modes, List<App> apps) {
+        String text = c.getString(R.string.rule_when_then,
+                triggerLabel(c, r.getString("trigger"), r.getString("arg", ""), r.getInt("minute", -1), apps),
+                actionLabel(c, r.getString("action"), modes, apps));
+        return (r.getBoolean("enabled", true) ? "" : c.getString(R.string.rule_paused_prefix)) + text;
+    }
+
+    static String conditionsSummary(Context c, Bundle r, ArrayList<Bundle> modes, List<App> apps) {
+        String[] conditions = r.getStringArray("conditions");
+        if (conditions == null || conditions.length == 0) return null;
+        List<String> parts = new ArrayList<>();
+        for (String s : conditions) parts.add(conditionLabel(c, s, modes, apps));
+        return c.getString("conditions".equals(r.getString("trigger")) ? R.string.auto_rule_when_all
+                : R.string.auto_rule_only_if, String.join(c.getString(R.string.auto_rule_and), parts));
+    }
+
+    // ---- the page ----
+
+    private ArrayList<Bundle> mModes = new ArrayList<>();
+    private List<App> mApps = new ArrayList<>();
 
     private ArrayList<Bundle> modes() {
         Bundle r = workQuiet(PlusCommands.MODES_LIST, null);
         return r == null || r.getParcelableArrayList("modes") == null ? new ArrayList<>() : r.getParcelableArrayList("modes");
     }
 
-    private String actionLabel(String action, ArrayList<Bundle> modes) {
-        if (action == null) return "?";
-        if (action.startsWith("mode:")) {
-            String id = action.substring(5);
-            for (Bundle m : modes) if (m.getString("id").equals(id)) return getString(R.string.rule_do_mode, m.getString("name"));
-            return getString(R.string.rule_do_mode, "?");
-        }
-        if (action.startsWith("focus:")) return getString(R.string.rule_do_focus, action.substring(6));
-        switch (action) {
-            case "freeze_auto":
-                return getString(R.string.rule_do_freeze_auto);
-            case "freeze_all":
-                return getString(R.string.rule_do_freeze_all);
-            case "unfreeze_all":
-                return getString(R.string.rule_do_unfreeze_all);
-            default:
-                return action;
-        }
-    }
-
     @Override
     protected void build(PreferenceScreen screen) {
         text(screen, getString(R.string.rules_intro));
-        ArrayList<Bundle> modes = modes();
+        mModes = modes();
+        mApps = workApps();
         Bundle list = work(PlusCommands.R_LIST, null);
         ArrayList<Bundle> rules = list == null || list.getParcelableArrayList("rules") == null
                 ? new ArrayList<>() : list.getParcelableArrayList("rules");
 
         PreferenceCategory cat = section(screen, R.string.rules_yours);
         if (rules.isEmpty()) text(cat, getString(R.string.rules_none));
+        Context c = requireContext();
         for (Bundle r : rules) {
-            String title = getString(R.string.rule_when_then, triggerLabel(r.getString("trigger"), r.getInt("minute", -1)),
-                    actionLabel(r.getString("action"), modes));
-            item(cat, (r.getBoolean("enabled", true) ? "" : getString(R.string.rule_paused_prefix)) + title, null,
+            item(cat, describe(c, r, mModes, mApps), conditionsSummary(c, r, mModes, mApps),
                     R.drawable.ic_p_automation, () -> edit(r));
         }
-        item(cat, R.string.rules_add, R.string.rules_add_desc, R.drawable.ic_p_sparkle, () -> pickTrigger(new Bundle(), modes));
+        item(cat, R.string.rules_add, R.string.rules_add_desc, R.drawable.ic_p_sparkle, () -> pickTrigger(new Bundle()));
+        if (!rules.isEmpty()) text(cat, getString(R.string.auto_rules_tap_hint));
 
         PreferenceCategory undo = section(screen, R.string.rules_undo);
         Bundle q = workQuiet(PlusCommands.Q_GET, null);
@@ -88,26 +204,71 @@ public class RulesPage extends PlusPage {
                     Bundle res = work(PlusCommands.SET_BOOL, args("key", "plus_undo", "value", value));
                     return res != null && res.getBoolean("ok");
                 });
-        text(screen, getString(R.string.rules_note));
+        text(screen, getString(R.string.auto_rules_note));
     }
 
-    private void pickTrigger(Bundle rule, ArrayList<Bundle> modes) {
+    // ---- making a rule ----
+
+    private void pickTrigger(Bundle rule) {
         String[] labels = new String[TRIGGERS.length];
         for (int i = 0; i < TRIGGERS.length; i++) labels[i] = getString(TRIGGER_LABELS[i]);
         chooseOne(getString(R.string.rules_when), labels, -1, which -> {
-            rule.putString("trigger", TRIGGERS[which]);
-            if ("time".equals(TRIGGERS[which])) {
-                pickTime(getString(R.string.rule_time), 8 * 60, minute -> {
-                    rule.putInt("minute", minute);
-                    pickAction(rule, modes);
-                });
-            } else {
-                pickAction(rule, modes);
+            String trigger = TRIGGERS[which];
+            rule.putString("trigger", trigger);
+            switch (trigger) {
+                case "time":
+                    pickTime(getString(R.string.rule_time), 8 * 60, minute -> {
+                        rule.putInt("minute", minute);
+                        pickAction(rule);
+                    });
+                    break;
+                case "app_open":
+                case "app_close":
+                    pickOneWorkApp(labels[which], pkg -> {
+                        rule.putString("arg", pkg);
+                        pickAction(rule);
+                    });
+                    break;
+                case "country_in":
+                case "country_out":
+                    pickCountry(getString(TRIGGER_LABELS[which]), iso -> {
+                        rule.putString("arg", iso);
+                        pickAction(rule);
+                    });
+                    break;
+                case "conditions":
+                    addCondition(rule, () -> moreConditions(rule, () -> pickAction(rule)));
+                    break;
+                default:
+                    pickAction(rule);
+                    break;
             }
         });
     }
 
-    private void pickAction(Bundle rule, ArrayList<Bundle> modes) {
+    // "Add another condition, or go on?"
+    private void moreConditions(Bundle rule, Runnable then) {
+        String[] options = {getString(R.string.auto_cond_add_another), getString(R.string.auto_cond_continue)};
+        chooseOne(getString(R.string.auto_cond_more), options, -1, which -> {
+            if (which == 0) addCondition(rule, () -> moreConditions(rule, then));
+            else then.run();
+        });
+    }
+
+    private void pickCountry(String title, StringAction done) {
+        Bundle st = workQuiet(FeatAuto.STATUS, null);
+        String now = st == null ? "" : st.getString("country", "");
+        input(title, getString(R.string.auto_country_hint), now.toUpperCase(Locale.ROOT), false, t -> {
+            String iso = t.trim().toLowerCase(Locale.ROOT);
+            if (!iso.matches("[a-z]{2}")) {
+                message(title, getString(R.string.auto_country_bad));
+                return;
+            }
+            done.done(iso);
+        });
+    }
+
+    private void pickAction(Bundle rule) {
         ArrayList<String> labels = new ArrayList<>(), values = new ArrayList<>();
         labels.add(getString(R.string.rule_do_freeze_auto));
         values.add("freeze_auto");
@@ -115,7 +276,11 @@ public class RulesPage extends PlusPage {
         values.add("freeze_all");
         labels.add(getString(R.string.rule_do_unfreeze_all));
         values.add("unfreeze_all");
-        for (Bundle m : modes) {
+        labels.add(getString(R.string.auto_rule_do_freeze_some));
+        values.add("freeze:");
+        labels.add(getString(R.string.auto_rule_do_unfreeze_some));
+        values.add("unfreeze:");
+        for (Bundle m : mModes) {
             labels.add(getString(R.string.rule_do_mode, m.getString("name")));
             values.add("mode:" + m.getString("id"));
         }
@@ -124,24 +289,176 @@ public class RulesPage extends PlusPage {
             values.add("focus:" + min);
         }
         chooseOne(getString(R.string.rules_then), labels.toArray(new String[0]), -1, which -> {
-            rule.putString("action", values.get(which));
-            rule.putBoolean("enabled", true);
-            work(PlusCommands.R_PUT, rule);
-            refresh();
+            String action = values.get(which);
+            if (action.equals("freeze:") || action.equals("unfreeze:")) {
+                pickWorkApps(labels.get(which), new HashSet<>(), chosen -> {
+                    if (chosen.isEmpty()) return;
+                    rule.putString("action", action + String.join(",", chosen));
+                    save(rule);
+                });
+            } else {
+                rule.putString("action", action);
+                save(rule);
+            }
         });
+    }
+
+    private void save(Bundle rule) {
+        if (!rule.containsKey("enabled")) rule.putBoolean("enabled", true);
+        Bundle r = work(PlusCommands.R_PUT, rule);
+        refresh();
+        if (r == null || !r.getBoolean("ok")) return;
+        String trigger = rule.getString("trigger", "");
+        // Rules about apps read the work profile's usage log
+        if (trigger.startsWith("app_")) {
+            Bundle st = workQuiet(FeatAuto.STATUS, null);
+            if (st != null && !st.getBoolean("usageAccess")) {
+                requestWorkAccess("usage", R.string.auto_rule_usage_needed, this::refresh);
+            }
+        }
+    }
+
+    // ---- conditions ----
+
+    private void addCondition(Bundle rule, Runnable then) {
+        String[] choices = getResources().getStringArray(R.array.auto_condition_choices);
+        chooseOne(getString(R.string.auto_cond_add), choices, -1, which -> {
+            StringAction add = cond -> {
+                ArrayList<String> list = new ArrayList<>();
+                String[] now = rule.getStringArray("conditions");
+                if (now != null) list.addAll(Arrays.asList(now));
+                if (!list.contains(cond)) list.add(cond);
+                rule.putStringArray("conditions", list.toArray(new String[0]));
+                then.run();
+            };
+            switch (which) {
+                case 0: add.done("charging"); break;
+                case 1: add.done("!charging"); break;
+                case 2: add.done("wifi"); break;
+                case 3: add.done("!wifi"); break;
+                case 4: add.done("headset"); break;
+                case 5: add.done("bt_audio"); break;
+                case 6: add.done("power_saver"); break;
+                case 7: add.done("!power_saver"); break;
+                case 8:
+                    input(choices[which], getString(R.string.auto_cond_percent_hint), "20", true, t -> {
+                        try {
+                            int p = Integer.parseInt(t.trim());
+                            if (p > 0 && p <= 100) add.done("battery_below:" + p);
+                        } catch (NumberFormatException e) {
+                            // Nothing added
+                        }
+                    });
+                    break;
+                case 9:
+                    pickTime(getString(R.string.auto_cond_from), 18 * 60, from ->
+                            pickTime(getString(R.string.auto_cond_to), 23 * 60, to -> {
+                                if (from != to) add.done("between:" + from + "-" + to);
+                            }));
+                    break;
+                case 10: {
+                    String[] dayNames = getResources().getStringArray(R.array.weekdays);
+                    boolean[] checked = new boolean[7];
+                    for (int i = 0; i < 5; i++) checked[i] = true;
+                    new AlertDialog.Builder(requireContext())
+                            .setTitle(choices[which])
+                            .setMultiChoiceItems(dayNames, checked, (d, i, c) -> checked[i] = c)
+                            .setPositiveButton(android.R.string.ok, (d, w) -> {
+                                int mask = 0;
+                                for (int i = 0; i < 7; i++) if (checked[i]) mask |= 1 << i;
+                                if (mask != 0) add.done("days:" + mask);
+                            })
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                    break;
+                }
+                case 11: add.done("roaming"); break;
+                case 12: add.done("!roaming"); break;
+                case 13:
+                case 14:
+                    pickCountry(choices[which], iso -> add.done((which == 14 ? "!" : "") + "country:" + iso));
+                    break;
+                case 15:
+                case 16: {
+                    String[] names = new String[mModes.size() + 1];
+                    names[0] = getString(R.string.modes_none);
+                    for (int i = 0; i < mModes.size(); i++) names[i + 1] = mModes.get(i).getString("name");
+                    chooseOne(choices[which], names, -1, m -> add.done((which == 16 ? "!" : "") + "mode:"
+                            + (m == 0 ? "" : mModes.get(m - 1).getString("id"))));
+                    break;
+                }
+                case 17:
+                    pickOneWorkApp(choices[which], pkg -> add.done("app:" + pkg));
+                    break;
+                default:
+                    break;
+            }
+        });
+    }
+
+    // The "only if" list of a saved rule: untick to remove, or add more
+    private void editConditions(Bundle rule) {
+        String[] now = rule.getStringArray("conditions");
+        List<String> list = new ArrayList<>(now == null ? new ArrayList<>() : Arrays.asList(now));
+        String[] labels = new String[list.size()];
+        boolean[] checked = new boolean[list.size()];
+        Context c = requireContext();
+        for (int i = 0; i < list.size(); i++) {
+            labels[i] = conditionLabel(c, list.get(i), mModes, mApps);
+            checked[i] = true;
+        }
+        Runnable keepChecked = () -> {
+            List<String> kept = new ArrayList<>();
+            for (int i = 0; i < list.size(); i++) if (checked[i]) kept.add(list.get(i));
+            rule.putStringArray("conditions", kept.toArray(new String[0]));
+        };
+        AlertDialog.Builder b = new AlertDialog.Builder(c)
+                .setTitle("conditions".equals(rule.getString("trigger")) ? R.string.auto_rule_conditions_title
+                        : R.string.auto_rule_only_if_title)
+                .setPositiveButton(R.string.auto_cond_save, (d, w) -> {
+                    keepChecked.run();
+                    save(rule);
+                })
+                .setNeutralButton(R.string.auto_cond_add, (d, w) -> {
+                    keepChecked.run();
+                    addCondition(rule, () -> editConditions(rule));
+                })
+                .setNegativeButton(android.R.string.cancel, null);
+        if (list.isEmpty()) b.setMessage(R.string.auto_cond_none);
+        else b.setMultiChoiceItems(labels, checked, (d, which, isChecked) -> checked[which] = isChecked);
+        b.show();
     }
 
     private void edit(Bundle rule) {
         boolean enabled = rule.getBoolean("enabled", true);
-        String[] options = {getString(enabled ? R.string.rule_pause : R.string.rule_resume), getString(R.string.rule_delete)};
+        String[] options = {getString(enabled ? R.string.rule_pause : R.string.rule_resume),
+                getString(R.string.auto_rule_edit_conditions), getString(R.string.auto_share_this),
+                getString(R.string.rule_delete)};
         chooseOne(getString(R.string.rules_title), options, -1, which -> {
-            if (which == 0) {
-                rule.putBoolean("enabled", !enabled);
-                work(PlusCommands.R_PUT, rule);
-            } else {
-                work(PlusCommands.R_DELETE, args("id", rule.getString("id")));
+            switch (which) {
+                case 0:
+                    rule.putBoolean("enabled", !enabled);
+                    work(PlusCommands.R_PUT, rule);
+                    refresh();
+                    break;
+                case 1:
+                    editConditions(rule);
+                    break;
+                case 2: {
+                    Bundle code = work(FeatAuto.SETUP_EXPORT, args("kind", "rule", "id", rule.getString("id")));
+                    if (code != null && code.getBoolean("ok")) {
+                        PowerPage.showCode(this, describe(requireContext(), rule, mModes, mApps), code.getString("code"));
+                    }
+                    break;
+                }
+                default:
+                    confirm(getString(R.string.rule_delete), describe(requireContext(), rule, mModes, mApps),
+                            getString(R.string.rule_delete), () -> {
+                                work(PlusCommands.R_DELETE, args("id", rule.getString("id")));
+                                refresh();
+                            });
+                    break;
             }
-            refresh();
         });
     }
 }
