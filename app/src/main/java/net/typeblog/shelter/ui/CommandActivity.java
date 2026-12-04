@@ -395,7 +395,7 @@ public class CommandActivity extends Activity {
                     Bundle a = new Bundle();
                     a.putString("key", key);
                     a.putBoolean("value", value);
-                    Utility.runInWorkProfile(this, PlusCommands.SET_BOOL, a, null);
+                    toWork(PlusCommands.SET_BOOL, a);
                 }
                 done(PlusCommands.ok());
                 return;
@@ -456,7 +456,9 @@ public class CommandActivity extends Activity {
                     storage.setStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, list);
                     Bundle a = new Bundle();
                     a.putStringArray(net.typeblog.shelter.util.FreezeAutomation.PREF_LIST, list);
-                    Utility.runInWorkProfile(this, ServiceCommands.SET_AUTOMATION, a, null);
+                    // If this fails, the work profile gets the list the next time the Automation
+                    // page opens
+                    toWork(ServiceCommands.SET_AUTOMATION, a);
                 }
                 Bundle r = PlusCommands.ok();
                 r.putStringArray("packages", storage.getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
@@ -503,6 +505,23 @@ public class CommandActivity extends Activity {
                 Bundle r = net.typeblog.shelter.plus.Features.handleMain(this, mCommand, mArgs);
                 done(r != null ? r : PlusCommands.error("Unknown command " + mCommand));
             }
+        }
+    }
+
+    // Hands a command to the work profile as an automation request, without waiting for its
+    // answer: the work side checks it like one. (Utility.runInWorkProfile only gets the few
+    // commands of the tiles and shortcuts through.)
+    private void toWork(String method, Bundle args) {
+        try {
+            Intent work = new Intent(DummyActivity.RUN_COMMAND);
+            Utility.transferIntentToProfile(this, work);
+            work.putExtra("method", method);
+            work.putExtra("args", args);
+            work.putExtra("quiet", true);
+            Utility.attachLink(this, work);
+            startActivity(work);
+        } catch (RuntimeException e) {
+            DebugLog.e("API: could not hand " + method + " to the work profile", e);
         }
     }
 
