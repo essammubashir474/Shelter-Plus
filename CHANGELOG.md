@@ -1,3 +1,37 @@
+1.9.1-honor6 (fork, not published yet)
+===
+
+Tested on an Android 16 emulator, debug and release build. Not tested on a real phone yet.
+
+Freezing
+- Freeze an app a set time after it was left (Automation), and a rule per app on its Manage page: follow the general settings, never freeze automatically, or its own delay. Needs "usage access" inside the work profile.
+- "Keep only one copy" of synced screenshots is confirmed working.
+
+Files between the profiles
+- Sharing > "Personal apps may pick work files": the system file picker of a personal app shows the work profile's files under its Work tab.
+- "Copy a personal folder into the work profile": once, with everything in it, to the same place in the work profile. Meant for an app's backup folder, so that its copy in the work profile can restore from it.
+- "Personal folders synced into the work profile": new pictures and videos, the same way the existing sync works in the other direction. A folder can be synced both ways; files Shelter stored itself are not sent back.
+- "Copy all work files to my personal storage" (Lock and security), also offered before the profile is deleted. They land in Download/Shelter rescue.
+- File Shuttle sets itself up: in one tap with Shizuku, otherwise step by step, opening the exact settings screen and carrying on when you are back.
+
+Automation
+- Plugin for apps that speak the Locale plugin protocol (MacroDroid, Tasker): Shelter shows up among their plugin actions with pickers for the action, the app, the group and the time. Acting from the background needs "Display over other apps" for Shelter.
+- Ready-made recipes.
+- "Delete work profile" tile: one confirmation, and Shelter's own lock first if it is on. The phone has to be unlocked.
+
+Other
+- Choose which personal apps may read work notifications: all, none, or a list.
+- "Set up my VPN in the work profile": clones the VPN app of the personal profile and makes it the always-on VPN.
+- Storage used by the work profile, in total and per app.
+- Shortcuts: "One shortcut per app" for a selection; Tools > "Home screen shortcuts" finds the ones the home screen lost and puts them back.
+- With Shizuku, Shelter gives itself the special accesses it needs inside the work profile (usage access, all files, display over other apps) instead of sending you to Settings.
+- The setup failure page says what it found on the phone (no work profile support, another profile in the way, an additional user).
+- The "Installing" box steps aside while Android's own install prompt is on top.
+- Fixed: after coming back from a system screen opened from a settings page (file picker, permission screen), the page had lost its connection to the work profile.
+
+Notes
+- Still not built: access to SD cards and USB sticks from the work profile (Android gives a profile owner no way), a fix for work app widgets on the home screen and for clones that refuse to uninstall (neither could be reproduced on the emulator), a tap-to-pay helper beyond the existing payment stub.
+
 1.9.1-honor5 (fork, not published yet)
 ===
 
