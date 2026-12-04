@@ -37,6 +37,8 @@ PATTERNS = [
     re.compile(r"\btoggle\(\s*(\w+),\s*(?:getString\()?" + S + r"\)?,\s*" + ARG),
     re.compile(r"\brow\(\s*(\w+),\s*" + S + r",\s*" + ARG),
     re.compile(r"addEntrySwitch\(\s*(\w+),\s*[^,]+,\s*\"[^\"]*\",\s*\w+,\s*" + S + r",\s*" + ARG),
+    # ExposurePage: contactsApps(section, chosen, "argument", R.string.title, R.string.summary)
+    re.compile(r"\bcontactsApps\(\s*(\w+),\s*[^,]+,\s*\"[^\"]*\",\s*" + S + r",\s*" + ARG),
 ]
 FIXED = re.compile(r"\s*(?:getString\()?R\.string\.(\w+)\s*$")
 SECTIONS = [
