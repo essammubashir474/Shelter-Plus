@@ -167,4 +167,21 @@ public class ShizukuShellService extends IShizukuShell.Stub {
         if (failed(enabled)) return enabled;
         return run(java.util.Arrays.asList("ime", "set", "--user", String.valueOf(userId), imeId), null, 0);
     }
+
+    @Override
+    public String grantOwnAccess(String access, int userId) {
+        final String op;
+        if ("usage".equals(access)) {
+            op = "GET_USAGE_STATS";
+        } else if ("all_files".equals(access)) {
+            op = "MANAGE_EXTERNAL_STORAGE";
+        } else if ("overlay".equals(access)) {
+            op = "SYSTEM_ALERT_WINDOW";
+        } else {
+            return "-1\nInvalid arguments";
+        }
+        if (userId < 0) return "-1\nInvalid arguments";
+        return run(java.util.Arrays.asList("appops", "set", "--user", String.valueOf(userId),
+                net.typeblog.shelter.BuildConfig.APPLICATION_ID, op, "allow"), null, 0);
+    }
 }

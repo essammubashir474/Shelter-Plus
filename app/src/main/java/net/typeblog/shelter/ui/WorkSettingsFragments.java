@@ -149,6 +149,55 @@ public class WorkSettingsFragments {
         protected void openWorkSettings(String target) {
             Utility.openWorkProfileSettings(requireContext(), target, null);
         }
+
+        // A few features need a special access for the Shelter inside the work profile ("usage",
+        // "all_files" or "overlay"). With Shizuku Shelter takes it itself and "granted" runs;
+        // otherwise the user is shown why and sent to the settings screen where it is switched on.
+        protected void requestWorkAccess(final String access, final int explanation, final Runnable granted) {
+            boolean shizuku = net.typeblog.shelter.util.SettingsManager.getInstance().getShizukuCloneEnabled()
+                    && net.typeblog.shelter.util.ShizukuHelper.isAvailable();
+            if (!shizuku) {
+                showAccessDialog(access, explanation);
+                return;
+            }
+            net.typeblog.shelter.util.ShizukuHelper.requestPermission((allowed) -> {
+                if (!isAdded()) return;
+                if (!allowed) {
+                    showAccessDialog(access, explanation);
+                    return;
+                }
+                final int userId;
+                try {
+                    mWork.setShellAccessAllowed(true);
+                    userId = mWork.getUserId();
+                } catch (RemoteException | RuntimeException e) {
+                    toast(getString(R.string.work_profile_unreachable));
+                    return;
+                }
+                net.typeblog.shelter.util.ShizukuHelper.runInShell("grant " + access + " access",
+                        (shell) -> shell.grantOwnAccess(access, userId), (success, output) -> {
+                            if (!isAdded()) return;
+                            if (success) {
+                                toast(getString(R.string.access_granted));
+                                if (granted != null) granted.run();
+                            } else {
+                                showAccessDialog(access, explanation);
+                            }
+                        });
+            });
+        }
+
+        private void showAccessDialog(final String access, int explanation) {
+            new AlertDialog.Builder(requireContext())
+                    .setMessage(explanation)
+                    .setPositiveButton(R.string.access_open_settings, (dialog, which) -> openWorkSettings(access))
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+
+        protected static String size(Context context, long bytes) {
+            return android.text.format.Formatter.formatShortFileSize(context, bytes);
+        }
     }
 
     // ------------------------------------------------------------------------------------------

@@ -72,6 +72,8 @@ public class ServiceCommands {
     public static final String GET_NET_BLOCK = "getNetBlock";
     public static final String SET_NET_BLOCK = "setNetBlock";
     public static final String GET_DATA_USAGE = "getDataUsage";
+    public static final String SET_APP_RULE = "setAppRule";
+    public static final String GET_STORAGE = "getStorage";
 
     // Values of GET_INSTALL_STATES
     public static final int STATE_UNKNOWN = 0;
@@ -476,8 +478,24 @@ public class ServiceCommands {
             case GET_AUTOMATION: {
                 Bundle result = ok();
                 result.putBundle("settings", net.typeblog.shelter.util.FreezeAutomation.getSettings());
+                result.putBoolean("usageAccess", Utility.checkUsageStatsPermission(context));
                 return result;
             }
+
+            case SET_APP_RULE: {
+                String pkg = args.getString("package");
+                int rule = args.getInt("rule", net.typeblog.shelter.util.FreezeAutomation.RULE_DEFAULT);
+                if (pkg == null || rule < net.typeblog.shelter.util.FreezeAutomation.RULE_NEVER) {
+                    return error("Invalid arguments");
+                }
+                net.typeblog.shelter.util.FreezeAutomation.setRule(context, pkg, rule);
+                Bundle result = ok();
+                result.putBoolean("usageAccess", Utility.checkUsageStatsPermission(context));
+                return result;
+            }
+
+            case GET_STORAGE:
+                return getStorage(context, pm, args.getString("package"));
 
             case SET_AUTOMATION: {
                 net.typeblog.shelter.util.FreezeAutomation.setSettings(context, args);
@@ -645,6 +663,14 @@ public class ServiceCommands {
             Set<String> calendar = dpm.getCrossProfileCalendarPackages(admin);
             result.putBoolean("calendarAllowed", calendar != null && calendar.contains(pkg));
         }
+        result.putInt("autoRule", net.typeblog.shelter.util.FreezeAutomation.getRule(pkg));
+        result.putBoolean("usageAccess", Utility.checkUsageStatsPermission(context));
+        Bundle storage = getStorage(context, pm, pkg);
+        if (storage.getBoolean("ok")) {
+            result.putLong("storageApp", storage.getLong("app"));
+            result.putLong("storageData", storage.getLong("data"));
+            result.putLong("storageCache", storage.getLong("cache"));
+        }
 
         ArrayList<String> names = new ArrayList<>();
         ArrayList<String> labels = new ArrayList<>();
@@ -673,6 +699,81 @@ public class ServiceCommands {
         result.putIntegerArrayList("permissionStates", states);
         result.putIntegerArrayList("permissionGranted", granted);
         return result;
+    }
+
+    // Storage used inside this profile: by one app, or (package == null) by every app that
+    // takes up a noticeable amount, largest first. Android only tells an app with "usage access".
+    private static Bundle getStorage(Context context, PackageManager pm, String onlyPackage) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return error("Needs Android 8 or later");
+        if (!Utility.checkUsageStatsPermission(context)) {
+            Bundle result = error("Shelter needs usage access inside the work profile for this");
+            result.putBoolean("needsUsageAccess", true);
+            return result;
+        }
+        android.app.usage.StorageStatsManager stats =
+                context.getSystemService(android.app.usage.StorageStatsManager.class);
+        java.util.UUID volume = android.os.storage.StorageManager.UUID_DEFAULT;
+        UserHandle user = android.os.Process.myUserHandle();
+        try {
+            if (onlyPackage != null) {
+                android.app.usage.StorageStats one = stats.queryStatsForPackage(volume, onlyPackage, user);
+                Bundle result = ok();
+                result.putLong("app", one.getAppBytes());
+                result.putLong("data", one.getDataBytes() - one.getCacheBytes());
+                result.putLong("cache", one.getCacheBytes());
+                return result;
+            }
+
+            final ArrayList<String> labels = new ArrayList<>();
+            final ArrayList<long[]> sizes = new ArrayList<>(); // {app, data, cache}
+            for (ApplicationInfo info : pm.getInstalledApplications(PackageManager.MATCH_DISABLED_COMPONENTS)) {
+                try {
+                    android.app.usage.StorageStats one = stats.queryStatsForPackage(volume, info.packageName, user);
+                    long data = one.getDataBytes() - one.getCacheBytes();
+                    boolean system = (info.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
+                    // The code of an app that also exists in the personal profile is stored once
+                    // for the whole phone; what belongs to this profile is its data and cache.
+                    // System apps with next to nothing would only pad the list.
+                    if (system && data + one.getCacheBytes() < 1024 * 1024) continue;
+                    labels.add(pm.getApplicationLabel(info).toString());
+                    sizes.add(new long[]{one.getAppBytes(), data, one.getCacheBytes()});
+                } catch (PackageManager.NameNotFoundException | java.io.IOException | RuntimeException e) {
+                    // Frozen or half-removed apps are not always answered for
+                }
+            }
+            Integer[] order = new Integer[labels.size()];
+            for (int i = 0; i < order.length; i++) order[i] = i;
+            java.util.Arrays.sort(order, (a, b) -> Long.compare(
+                    sizes.get(b)[1] + sizes.get(b)[2], sizes.get(a)[1] + sizes.get(a)[2]));
+            ArrayList<String> sortedLabels = new ArrayList<>();
+            long[] app = new long[order.length], data = new long[order.length], cache = new long[order.length];
+            long totalData = 0;
+            for (int i = 0; i < order.length; i++) {
+                sortedLabels.add(labels.get(order[i]));
+                app[i] = sizes.get(order[i])[0];
+                data[i] = sizes.get(order[i])[1];
+                cache[i] = sizes.get(order[i])[2];
+                totalData += data[i] + cache[i];
+            }
+            Bundle result = ok();
+            result.putStringArrayList("labels", sortedLabels);
+            result.putLongArray("app", app);
+            result.putLongArray("data", data);
+            result.putLongArray("cache", cache);
+            result.putLong("total", totalData);
+            try {
+                // Pictures, downloads and other files in the profile's shared storage
+                android.app.usage.ExternalStorageStats files = stats.queryExternalStatsForUser(volume, user);
+                result.putLong("files", files.getTotalBytes());
+            } catch (java.io.IOException | RuntimeException e) {
+                // Unknown
+            }
+            return result;
+        } catch (PackageManager.NameNotFoundException e) {
+            return error("That app is not installed in the work profile");
+        } catch (java.io.IOException | RuntimeException e) {
+            return error(e.toString());
+        }
     }
 
     private static boolean isVpnActive(Context context) {

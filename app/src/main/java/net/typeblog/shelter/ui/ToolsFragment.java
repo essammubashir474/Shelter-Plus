@@ -54,6 +54,7 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
     protected void build(PreferenceScreen screen) {
         PreferenceCategory overview = addCategory(screen, R.string.tools_category_overview);
         addAction(overview, R.string.tools_dashboard, R.string.tools_dashboard_desc, this::showDashboard);
+        addAction(overview, R.string.tools_storage, R.string.tools_storage_desc, this::showStorage);
         addAction(overview, R.string.tools_whats_new, 0,
                 () -> showText(R.string.tools_whats_new, R.string.whats_new_text));
 
@@ -134,6 +135,40 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
 
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.tools_dashboard)
+                .setMessage(text.toString())
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    private void showStorage() {
+        Bundle result = call(ServiceCommands.GET_STORAGE, null, false);
+        if (result != null && result.getBoolean("needsUsageAccess")) {
+            requestWorkAccess("usage", R.string.access_usage_storage, this::showStorage);
+            return;
+        }
+        if (!succeeded(result)) {
+            toast(result == null ? getString(R.string.work_profile_unreachable)
+                    : getString(R.string.command_failed, result.getString("error")));
+            return;
+        }
+        java.util.ArrayList<String> labels = result.getStringArrayList("labels");
+        long[] data = result.getLongArray("data");
+        long[] cache = result.getLongArray("cache");
+        StringBuilder text = new StringBuilder();
+        text.append(getString(R.string.tools_storage_total, size(requireContext(), result.getLong("total"))));
+        if (result.containsKey("files")) {
+            text.append("\n").append(getString(R.string.tools_storage_files,
+                    size(requireContext(), result.getLong("files"))));
+        }
+        text.append("\n");
+        for (int i = 0; labels != null && data != null && cache != null && i < labels.size() && i < 40; i++) {
+            if (data[i] + cache[i] < 100 * 1024) break;
+            text.append("\n").append(labels.get(i)).append("\n    ")
+                    .append(getString(R.string.tools_storage_line,
+                            size(requireContext(), data[i]), size(requireContext(), cache[i])));
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.tools_storage)
                 .setMessage(text.toString())
                 .setPositiveButton(android.R.string.ok, null)
                 .show();

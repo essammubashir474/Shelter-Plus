@@ -394,8 +394,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
         <item quantity="other">%d minutes</item>
     </plurals>
     <string name="automation_timing_hint">On some phones Android runs these a few minutes late while the phone is idle. \"Screen off\" shows a silent Shelter notification inside the work profile, which is what lets it notice the screen.</string>
-    <string name="automation_notification_title">Watching the screen</string>
-    <string name="automation_notification_desc">Shelter freezes your work apps after the screen has been off for the time you set.</string>
+    <string name="automation_notification_title">Automatic freezing is on</string>
+    <string name="automation_notification_desc">Shelter is watching for the screen going off or a work app being left, as set under Automation.</string>
     <string name="automation_category_api">Other apps</string>
     <string name="automation_api">Let other apps control Shelter</string>
     <string name="automation_api_desc">MacroDroid, Tasker and similar apps can then freeze, unfreeze, launch and lock. Off by default: while it is on, any app on the phone can send these requests.</string>
@@ -581,4 +581,30 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="security_delete_profile_files">Open work files</string>
     <string name="setup_manual_title">Setting it up by hand</string>
     <string name="setup_manual_text">What usually blocks the automatic setup: a work profile that already exists, the phone\'s own \"App twin\" / \"dual apps\" or private space, or a phone maker that removed work profiles.\n\nWith a computer and USB debugging the profile can be created by hand:\n\nadb shell pm create-user --profileOf 0 --managed Shelter\n(it prints a number; use it as N below)\n\nadb shell pm install-existing --user N net.typeblog.shelter\n\nadb shell dpm set-profile-owner --user N net.typeblog.shelter/.receivers.ShelterDeviceAdminReceiver\n\nadb shell am start-user N\n\nadb shell am start --user N -n net.typeblog.shelter/.ui.DummyActivity -a net.typeblog.shelter.action.FINALIZE_PROVISION\n\nThen open Shelter again: it finds the profile and connects to it.</string>
+
+    <!-- Freeze after leaving an app, per-app rules, storage -->
+    <string name="automation_close">Freeze an app after you leave it</string>
+    <string name="automation_close_now">Right away</string>
+    <string name="automation_close_hint">Leaving means switching to another app, going to the home screen or turning the screen off. \"Right away\" waits about ten seconds, so that a share sheet or a permission question does not count. Each app can have its own rule on its Manage page.</string>
+    <string name="access_open_settings">Open settings</string>
+    <string name="access_granted">Access switched on through Shizuku.</string>
+    <string name="access_usage_close">To notice that a work app was left, Shelter needs \"usage access\" inside the work profile. On the next screen, pick Shelter (the one with the work badge) and allow it.</string>
+    <string name="access_usage_storage">Android only tells an app with \"usage access\" how much storage other apps use. On the next screen, pick Shelter (the one with the work badge) and allow it.</string>
+    <string name="access_usage_missing">Not working yet: Shelter has no usage access in the work profile. Tap to choose again and allow it.</string>
+    <string name="manage_rule">Automatic freezing of this app</string>
+    <string name="manage_rule_default">Follows the Automation settings</string>
+    <string name="manage_rule_never">Never frozen automatically</string>
+    <string name="manage_rule_now">Frozen right after you leave it</string>
+    <plurals name="manage_rule_minutes">
+        <item quantity="one">Frozen %d minute after you leave it</item>
+        <item quantity="other">Frozen %d minutes after you leave it</item>
+    </plurals>
+    <string name="manage_storage">Storage in the work profile</string>
+    <string name="manage_storage_line">Data %1$s, cache %2$s. The app itself is %3$s and is stored once for both profiles.</string>
+    <string name="manage_storage_needs_access">Tap to let Shelter read this (needs usage access in the work profile).</string>
+    <string name="tools_storage">Storage used by the work profile</string>
+    <string name="tools_storage_desc">In total and per app.</string>
+    <string name="tools_storage_total">Data of work apps: %1$s</string>
+    <string name="tools_storage_files">Files (pictures, downloads and the like): %1$s</string>
+    <string name="tools_storage_line">data %1$s, cache %2$s</string>
 </resources>

@@ -1,13 +1,18 @@
 package net.typeblog.shelter.services;
 
 import android.app.Service;
+import android.app.usage.UsageEvents;
+import android.app.usage.UsageStatsManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
+import android.os.PowerManager;
 
 import androidx.annotation.Nullable;
 
@@ -17,29 +22,138 @@ import net.typeblog.shelter.util.FreezeAutomation;
 import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.Utility;
 
-// Runs inside the work profile while "freeze after the screen has been off for N minutes" is
-// switched on. Screen on / off is only announced to apps that are running, so something has to
-// be: this service does nothing but listen for those two events.
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+// Runs inside the work profile while one of the rules that need a running process is switched on:
+// - "freeze after the screen has been off for N minutes": screen on / off is only announced to
+//   apps that are running;
+// - "freeze an app N minutes after it was left": nobody announces that at all, so this service
+//   reads the profile's usage log every few seconds while the screen is on (needs "usage access").
 public class AutomationService extends Service {
     private static final int NOTIFICATION_ID = 0xe49c3;
+    private static final long POLL_INTERVAL = 4000;
+    // How far back the first look goes, to learn what is on screen right now
+    private static final long FIRST_LOOK_BACK = 2 * 3600 * 1000L;
 
-    // Start or stop the service so that it matches the setting
+    private static boolean wantsScreenRule() {
+        return LocalStorageManager.getInstance().getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1) >= 0;
+    }
+
+    // Start or stop the service so that it matches the settings
     public static void sync(Context context) {
         try {
             if (!Utility.isProfileOwner(context)) return;
-            boolean wanted = LocalStorageManager.getInstance()
-                    .getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1) >= 0;
+            boolean wanted = wantsScreenRule() || FreezeAutomation.watchesClosing();
             Intent intent = new Intent(context, AutomationService.class);
+            if (!wantsScreenRule()) FreezeAutomation.cancelScreenOff(context);
             if (!wanted) {
                 context.stopService(intent);
-                FreezeAutomation.cancelScreenOff(context);
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 context.startForegroundService(intent);
             } else {
                 context.startService(intent);
             }
         } catch (RuntimeException e) {
-            DebugLog.e("Could not start the screen watcher", e);
+            DebugLog.e("Could not start the automation watcher", e);
+        }
+    }
+
+    // ---- which work apps are on screen ----
+    // Feeds usage events into "package -> activities currently resumed"
+    private static void track(UsageEvents events, Map<String, Set<String>> resumed) {
+        UsageEvents.Event event = new UsageEvents.Event();
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event);
+            String pkg = event.getPackageName();
+            if (pkg == null) continue;
+            String activity = event.getClassName() == null ? "" : event.getClassName();
+            int type = event.getEventType();
+            if (type == UsageEvents.Event.ACTIVITY_RESUMED) {
+                Set<String> set = resumed.get(pkg);
+                if (set == null) {
+                    set = new HashSet<>();
+                    resumed.put(pkg, set);
+                }
+                set.add(activity);
+            } else if (type == UsageEvents.Event.ACTIVITY_PAUSED
+                    || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && type == UsageEvents.Event.ACTIVITY_STOPPED)) {
+                Set<String> set = resumed.get(pkg);
+                if (set != null) {
+                    set.remove(activity);
+                    if (set.isEmpty()) resumed.remove(pkg);
+                }
+            }
+        }
+    }
+
+    // A one-off look, for callers outside the service. Without usage access the answer is "no".
+    public static boolean isOnScreen(Context context, String pkg) {
+        try {
+            if (!Utility.checkUsageStatsPermission(context)) return false;
+            PowerManager power = context.getSystemService(PowerManager.class);
+            if (power != null && !power.isInteractive()) return false;
+            long now = System.currentTimeMillis();
+            Map<String, Set<String>> resumed = new HashMap<>();
+            track(context.getSystemService(UsageStatsManager.class).queryEvents(now - FIRST_LOOK_BACK, now), resumed);
+            return resumed.containsKey(pkg);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final Map<String, Set<String>> mResumed = new HashMap<>();
+    private Set<String> mOnScreen = new HashSet<>();
+    private long mLastQuery = 0;
+    private boolean mPolling = false;
+    private boolean mWarnedNoAccess = false;
+
+    private final Runnable mPoll = new Runnable() {
+        @Override
+        public void run() {
+            mPolling = false;
+            poll();
+            schedulePoll();
+        }
+    };
+
+    private void schedulePoll() {
+        if (mPolling || !FreezeAutomation.watchesClosing()) return;
+        PowerManager power = getSystemService(PowerManager.class);
+        // Nothing changes hands while the screen is off; the screen-on event restarts this
+        if (power != null && !power.isInteractive()) return;
+        mPolling = true;
+        mHandler.postDelayed(mPoll, POLL_INTERVAL);
+    }
+
+    private void poll() {
+        try {
+            if (!Utility.checkUsageStatsPermission(this)) {
+                if (!mWarnedNoAccess) {
+                    mWarnedNoAccess = true;
+                    DebugLog.d("Automation: no usage access, cannot tell when an app is left");
+                }
+                return;
+            }
+            mWarnedNoAccess = false;
+            long now = System.currentTimeMillis();
+            long from = mLastQuery == 0 ? now - FIRST_LOOK_BACK : mLastQuery;
+            track(getSystemService(UsageStatsManager.class).queryEvents(from, now), mResumed);
+            mLastQuery = now;
+
+            Set<String> onScreen = new HashSet<>(mResumed.keySet());
+            for (String pkg : mOnScreen) {
+                if (!onScreen.contains(pkg)) FreezeAutomation.onAppLeft(this, pkg);
+            }
+            for (String pkg : onScreen) {
+                FreezeAutomation.onAppOpened(this, pkg);
+            }
+            mOnScreen = onScreen;
+        } catch (RuntimeException e) {
+            DebugLog.e("Automation: could not read the usage log", e);
         }
     }
 
@@ -47,10 +161,20 @@ public class AutomationService extends Service {
         @Override
         public void onReceive(Context context, Intent intent) {
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
-                FreezeAutomation.armScreenOff(context);
+                if (wantsScreenRule()) FreezeAutomation.armScreenOff(context);
+                // Whatever was on screen has been left now
+                if (FreezeAutomation.watchesClosing()) {
+                    mHandler.removeCallbacks(mPoll);
+                    mPolling = false;
+                    poll();
+                    for (String pkg : mOnScreen) FreezeAutomation.onAppLeft(context, pkg);
+                    mOnScreen = new HashSet<>();
+                    mResumed.clear();
+                }
             } else {
                 // Back in use before the time was up
                 FreezeAutomation.cancelScreenOff(context);
+                schedulePoll();
             }
         }
     };
@@ -71,17 +195,20 @@ public class AutomationService extends Service {
         IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_SCREEN_ON);
         registerReceiver(mScreenReceiver, filter);
-        DebugLog.d("Automation: watching the screen");
+        DebugLog.d("Automation: watcher started");
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        // Settings may have changed
+        schedulePoll();
         return START_STICKY;
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
+        mHandler.removeCallbacks(mPoll);
         try {
             unregisterReceiver(mScreenReceiver);
         } catch (RuntimeException e) {

@@ -19,4 +19,8 @@ interface IShizukuShell {
 
     // Runs "ime enable" and "ime set" so that the keyboard is switched on and selected for the user
     String enableKeyboard(String imeId, int userId) = 4;
+
+    // Gives Shelter itself (no other app) one of the special accesses a user would otherwise
+    // have to switch on in Settings: "usage", "all_files" or "overlay". Runs "appops set".
+    String grantOwnAccess(String access, int userId) = 5;
 }

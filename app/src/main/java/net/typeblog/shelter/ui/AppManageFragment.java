@@ -75,6 +75,31 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         updates.setSelectable(false);
         about.addPreference(updates);
 
+        Preference storage = new Preference(requireContext());
+        storage.setTitle(R.string.manage_storage);
+        storage.setIconSpaceReserved(false);
+        if (details.containsKey("storageData")) {
+            storage.setSummary(getString(R.string.manage_storage_line,
+                    size(requireContext(), details.getLong("storageData")),
+                    size(requireContext(), details.getLong("storageCache")),
+                    size(requireContext(), details.getLong("storageApp"))));
+            storage.setSelectable(false);
+        } else {
+            storage.setSummary(R.string.manage_storage_needs_access);
+            storage.setOnPreferenceClickListener((p) -> {
+                requestWorkAccess("usage", R.string.access_usage_storage, () -> {
+                    Bundle again = call(ServiceCommands.GET_STORAGE, packageArgs(), true);
+                    if (!succeeded(again)) return;
+                    storage.setSummary(getString(R.string.manage_storage_line,
+                            size(requireContext(), again.getLong("data")),
+                            size(requireContext(), again.getLong("cache")),
+                            size(requireContext(), again.getLong("app"))));
+                });
+                return true;
+            });
+        }
+        about.addPreference(storage);
+
         addAction(about, R.string.manage_app_info, R.string.manage_app_info_desc,
                 () -> Utility.openWorkProfileSettings(requireContext(), "app_details", mPackage));
         addAction(about, R.string.manage_notifications, R.string.manage_notifications_desc,
@@ -152,6 +177,38 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
                 return succeeded(call(ServiceCommands.SET_CALENDAR_ALLOWED, args, true));
             });
         }
+
+        // ---- this app's own rule for the freeze automation ----
+        final int[] ruleValues = new int[]{net.typeblog.shelter.util.FreezeAutomation.RULE_DEFAULT,
+                net.typeblog.shelter.util.FreezeAutomation.RULE_NEVER, 0, 1, 5, 15, 30, 60};
+        final int[] currentRule = new int[]{details.getInt("autoRule",
+                net.typeblog.shelter.util.FreezeAutomation.RULE_DEFAULT)};
+        final boolean[] usageAccess = new boolean[]{details.getBoolean("usageAccess")};
+        final Preference[] rule = new Preference[1];
+        rule[0] = addAction(state, R.string.manage_rule, 0, () -> {
+            String[] choices = new String[ruleValues.length];
+            int selected = 0;
+            for (int i = 0; i < ruleValues.length; i++) {
+                choices[i] = ruleLabel(ruleValues[i]);
+                if (ruleValues[i] == currentRule[0]) selected = i;
+            }
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.manage_rule)
+                    .setSingleChoiceItems(choices, selected, (dialog, which) -> {
+                        dialog.dismiss();
+                        Bundle args = packageArgs();
+                        args.putInt("rule", ruleValues[which]);
+                        if (!succeeded(call(ServiceCommands.SET_APP_RULE, args, true))) return;
+                        currentRule[0] = ruleValues[which];
+                        rule[0].setSummary(ruleLabel(ruleValues[which]));
+                        if (ruleValues[which] >= 0 && !usageAccess[0]) {
+                            requestWorkAccess("usage", R.string.access_usage_close, () -> usageAccess[0] = true);
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
+        rule[0].setSummary(ruleLabel(currentRule[0]));
 
         List<String> groups = AppGroups.groupsOf(mPackage);
         if (!groups.isEmpty()) {
@@ -234,6 +291,13 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
                                 : getString(R.string.command_failed, output));
                     });
         });
+    }
+
+    private String ruleLabel(int rule) {
+        if (rule == net.typeblog.shelter.util.FreezeAutomation.RULE_NEVER) return getString(R.string.manage_rule_never);
+        if (rule == 0) return getString(R.string.manage_rule_now);
+        if (rule > 0) return getResources().getQuantityString(R.plurals.manage_rule_minutes, rule, rule);
+        return getString(R.string.manage_rule_default);
     }
 
     private boolean isInstalledInThisProfile(String pkg) {

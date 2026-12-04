@@ -32,7 +32,15 @@ public class FreezeAutomation {
     public static final String PREF_SCHEDULE_FREEZE = "auto_schedule_freeze";     // minute of day, -1 = off
     public static final String PREF_SCHEDULE_UNFREEZE = "auto_schedule_unfreeze"; // minute of day, -1 = off
     public static final String PREF_SCREEN_OFF_MINUTES = "auto_screen_off_minutes"; // -1 = off
+    public static final String PREF_CLOSE_MINUTES = "auto_close_minutes";   // after leaving the app; -1 = off
     private static final String PREF_TIMED_PREFIX = "auto_timed_";          // + package = time to freeze at
+    private static final String PREF_CLOSED_PREFIX = "auto_closed_";        // + package = time to freeze at
+    private static final String PREF_RULE_PREFIX = "auto_rule_";            // + package = RULE_* or minutes
+
+    // Per-app rule: follow the general settings, never freeze by itself, or freeze this many
+    // minutes after the app was left (whatever the general settings say)
+    public static final int RULE_DEFAULT = -1;
+    public static final int RULE_NEVER = -2;
 
     public static final int SCOPE_LIST = 0;      // the apps marked for Auto Freeze
     public static final int SCOPE_ALL_USER = 1;  // every app the user installed into the profile
@@ -41,6 +49,7 @@ public class FreezeAutomation {
     public static final String ACTION_SCHEDULE_FREEZE = "net.typeblog.shelter.automation.SCHEDULE_FREEZE";
     public static final String ACTION_SCHEDULE_UNFREEZE = "net.typeblog.shelter.automation.SCHEDULE_UNFREEZE";
     public static final String ACTION_SCREEN_OFF = "net.typeblog.shelter.automation.SCREEN_OFF";
+    public static final String ACTION_CLOSED = "net.typeblog.shelter.automation.CLOSED";
 
     private static LocalStorageManager storage() {
         return LocalStorageManager.getInstance();
@@ -81,6 +90,57 @@ public class FreezeAutomation {
         return result.toArray(new String[0]);
     }
 
+    // ---- per-app rules ----
+    public static int getRule(String pkg) {
+        return storage().getInt(PREF_RULE_PREFIX + pkg, RULE_DEFAULT);
+    }
+
+    public static void setRule(Context context, String pkg, int rule) {
+        if (rule == RULE_DEFAULT) {
+            storage().remove(PREF_RULE_PREFIX + pkg);
+        } else {
+            storage().setInt(PREF_RULE_PREFIX + pkg, rule);
+        }
+        if (rule == RULE_NEVER) cancelClosed(context, pkg);
+        apply(context);
+    }
+
+    private static List<String> packagesWithOwnDelay() {
+        List<String> result = new ArrayList<>();
+        for (Map.Entry<String, ?> entry : storage().getAll().entrySet()) {
+            if (!entry.getKey().startsWith(PREF_RULE_PREFIX) || !(entry.getValue() instanceof Integer)) continue;
+            if ((Integer) entry.getValue() >= 0) result.add(entry.getKey().substring(PREF_RULE_PREFIX.length()));
+        }
+        return result;
+    }
+
+    // What the automation freezes by itself: the scope, minus the apps marked "never"
+    public static String[] autoPackages(Context context) {
+        List<String> result = new ArrayList<>();
+        for (String pkg : scopePackages(context)) {
+            if (getRule(pkg) != RULE_NEVER) result.add(pkg);
+        }
+        return result.toArray(new String[0]);
+    }
+
+    // Minutes after which the app is frozen once it has been left; -1 = not at all
+    public static int closeDelay(Context context, String pkg) {
+        int rule = getRule(pkg);
+        if (rule == RULE_NEVER) return -1;
+        if (rule >= 0) return rule;
+        int general = storage().getInt(PREF_CLOSE_MINUTES, -1);
+        if (general < 0) return -1;
+        for (String candidate : scopePackages(context)) {
+            if (candidate.equals(pkg)) return general;
+        }
+        return -1;
+    }
+
+    // Does anything need the watcher that notices apps being left?
+    public static boolean watchesClosing() {
+        return storage().getInt(PREF_CLOSE_MINUTES, -1) >= 0 || !packagesWithOwnDelay().isEmpty();
+    }
+
     // Returns how many apps changed state
     public static int setFrozen(Context context, String[] packages, boolean frozen) {
         if (packages == null) return 0;
@@ -107,6 +167,7 @@ public class FreezeAutomation {
         bundle.putInt(PREF_SCHEDULE_FREEZE, storage().getInt(PREF_SCHEDULE_FREEZE, -1));
         bundle.putInt(PREF_SCHEDULE_UNFREEZE, storage().getInt(PREF_SCHEDULE_UNFREEZE, -1));
         bundle.putInt(PREF_SCREEN_OFF_MINUTES, storage().getInt(PREF_SCREEN_OFF_MINUTES, -1));
+        bundle.putInt(PREF_CLOSE_MINUTES, storage().getInt(PREF_CLOSE_MINUTES, -1));
         bundle.putStringArray(PREF_LIST, storage().getStringList(PREF_LIST));
         return bundle;
     }
@@ -121,6 +182,8 @@ public class FreezeAutomation {
             storage().setInt(PREF_SCHEDULE_UNFREEZE, args.getInt(PREF_SCHEDULE_UNFREEZE));
         if (args.containsKey(PREF_SCREEN_OFF_MINUTES))
             storage().setInt(PREF_SCREEN_OFF_MINUTES, args.getInt(PREF_SCREEN_OFF_MINUTES));
+        if (args.containsKey(PREF_CLOSE_MINUTES))
+            storage().setInt(PREF_CLOSE_MINUTES, args.getInt(PREF_CLOSE_MINUTES));
         if (args.containsKey(PREF_LIST)) {
             String[] list = args.getStringArray(PREF_LIST);
             storage().setStringList(PREF_LIST, list == null ? new String[0] : list);
@@ -185,15 +248,21 @@ public class FreezeAutomation {
 
             long now = System.currentTimeMillis();
             for (Map.Entry<String, ?> entry : storage().getAll().entrySet()) {
-                if (!entry.getKey().startsWith(PREF_TIMED_PREFIX) || !(entry.getValue() instanceof Long)) continue;
-                String pkg = entry.getKey().substring(PREF_TIMED_PREFIX.length());
+                boolean timed = entry.getKey().startsWith(PREF_TIMED_PREFIX);
+                boolean closed = entry.getKey().startsWith(PREF_CLOSED_PREFIX);
+                if ((!timed && !closed) || !(entry.getValue() instanceof Long)) continue;
+                String pkg = entry.getKey().substring(
+                        (timed ? PREF_TIMED_PREFIX : PREF_CLOSED_PREFIX).length());
                 long time = (Long) entry.getValue();
-                if (time <= now) {
+                if (closed && closeDelay(context, pkg) < 0) {
+                    // The rule that asked for this is gone
+                    cancelClosed(context, pkg);
+                } else if (time <= now) {
                     // Its time passed while nothing was running (phone off, for example)
                     storage().remove(entry.getKey());
                     setFrozen(context, new String[]{pkg}, true);
                 } else {
-                    setAlarm(context, time, pending(context, ACTION_TIMED, pkg));
+                    setAlarm(context, time, pending(context, timed ? ACTION_TIMED : ACTION_CLOSED, pkg));
                 }
             }
 
@@ -214,9 +283,37 @@ public class FreezeAutomation {
 
     // The app was frozen or removed by other means; forget its timer
     public static void cancelTimed(Context context, String pkg) {
+        cancelClosed(context, pkg);
         if (!storage().contains(PREF_TIMED_PREFIX + pkg)) return;
         storage().remove(PREF_TIMED_PREFIX + pkg);
         cancelAlarm(context, pending(context, ACTION_TIMED, pkg));
+    }
+
+    // ---- "freeze when the app has been left" (driven by AutomationService) ----
+    // The app is no longer on screen: freeze it after its delay, unless it comes back
+    public static void onAppLeft(Context context, String pkg) {
+        int minutes = closeDelay(context, pkg);
+        if (minutes < 0 || storage().contains(PREF_CLOSED_PREFIX + pkg)) return;
+        // An app that is unfrozen "for N minutes" keeps that promise
+        if (storage().contains(PREF_TIMED_PREFIX + pkg)) return;
+        // "Right away" still leaves a moment: a share sheet or a permission question briefly
+        // covers the app without the app having been left
+        long time = System.currentTimeMillis() + Math.max(minutes * 60_000L, 10_000L);
+        storage().setLong(PREF_CLOSED_PREFIX + pkg, time);
+        setAlarm(context, time, pending(context, ACTION_CLOSED, pkg));
+        DebugLog.d("Automation: " + pkg + " was left, freezing in "
+                + (minutes == 0 ? "a moment" : minutes + " min"));
+    }
+
+    // The app is on screen again
+    public static void onAppOpened(Context context, String pkg) {
+        cancelClosed(context, pkg);
+    }
+
+    public static void cancelClosed(Context context, String pkg) {
+        if (!storage().contains(PREF_CLOSED_PREFIX + pkg)) return;
+        storage().remove(PREF_CLOSED_PREFIX + pkg);
+        cancelAlarm(context, pending(context, ACTION_CLOSED, pkg));
     }
 
     public static void armScreenOff(Context context) {
@@ -242,8 +339,22 @@ public class FreezeAutomation {
                 DebugLog.d("Automation: time is up for " + pkg + " (frozen: " + (count > 0) + ")");
                 break;
             }
+            case ACTION_CLOSED: {
+                String pkg = intent.getData() == null ? null : intent.getData().getSchemeSpecificPart();
+                if (pkg == null) return;
+                storage().remove(PREF_CLOSED_PREFIX + pkg);
+                // The watcher cancels this when the app is opened again; if the watcher was not
+                // running at that moment, look for ourselves before freezing an app in use
+                if (AutomationService.isOnScreen(context, pkg)) {
+                    DebugLog.d("Automation: " + pkg + " is in use again, not freezing it");
+                    return;
+                }
+                int count = setFrozen(context, new String[]{pkg}, true);
+                DebugLog.d("Automation: " + pkg + " was left long enough (frozen: " + (count > 0) + ")");
+                break;
+            }
             case ACTION_SCHEDULE_FREEZE: {
-                int count = setFrozen(context, scopePackages(context), true);
+                int count = setFrozen(context, autoPackages(context), true);
                 DebugLog.d("Automation: scheduled freeze, " + count + " apps frozen");
                 armDaily(context, PREF_SCHEDULE_FREEZE, ACTION_SCHEDULE_FREEZE);
                 break;
@@ -255,7 +366,7 @@ public class FreezeAutomation {
                 break;
             }
             case ACTION_SCREEN_OFF: {
-                int count = setFrozen(context, scopePackages(context), true);
+                int count = setFrozen(context, autoPackages(context), true);
                 DebugLog.d("Automation: the screen has been off long enough, " + count + " apps frozen");
                 break;
             }
@@ -264,7 +375,7 @@ public class FreezeAutomation {
 
     public static void onBoot(Context context, boolean isBoot) {
         if (isBoot && storage().getBoolean(PREF_ON_BOOT, false)) {
-            int count = setFrozen(context, scopePackages(context), true);
+            int count = setFrozen(context, autoPackages(context), true);
             DebugLog.d("Automation: freeze after restart, " + count + " apps frozen");
         }
         apply(context);

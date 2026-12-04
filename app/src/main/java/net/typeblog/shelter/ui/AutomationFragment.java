@@ -22,6 +22,13 @@ import java.util.Calendar;
 // Freezing that happens by itself, and control from other apps
 public class AutomationFragment extends WorkSettingsFragments.Base {
     private Bundle mSettings = new Bundle();
+    private boolean mUsageAccess = false;
+
+    private String closeLabel(int minutes) {
+        if (minutes < 0) return getString(R.string.automation_off);
+        if (minutes == 0) return getString(R.string.automation_close_now);
+        return getResources().getQuantityString(R.plurals.automation_minutes, minutes, minutes);
+    }
 
     @Override
     protected int getTitle() {
@@ -68,6 +75,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         if (succeeded(result) && result.getBundle("settings") != null) {
             mSettings = result.getBundle("settings");
         }
+        mUsageAccess = result != null && result.getBoolean("usageAccess");
 
         PreferenceCategory what = addCategory(screen, R.string.automation_category_what);
         final Preference[] scope = new Preference[1];
@@ -130,6 +138,38 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                     .show();
         });
         screenOff[0].setSummary(screenOffLabel(mSettings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1)));
+
+        final int[] closeChoices = new int[]{-1, 0, 1, 5, 15, 30, 60};
+        final Preference[] onClose = new Preference[1];
+        onClose[0] = addAction(when, R.string.automation_close, 0, () -> {
+            String[] choices = new String[closeChoices.length];
+            int selected = 0;
+            int current = mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1);
+            for (int i = 0; i < closeChoices.length; i++) {
+                choices[i] = closeLabel(closeChoices[i]);
+                if (closeChoices[i] == current) selected = i;
+            }
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.automation_close)
+                    .setSingleChoiceItems(choices, selected, (dialog, which) -> {
+                        dialog.dismiss();
+                        if (!push(FreezeAutomation.PREF_CLOSE_MINUTES, closeChoices[which])) return;
+                        onClose[0].setSummary(closeLabel(closeChoices[which]));
+                        if (closeChoices[which] >= 0 && !mUsageAccess) {
+                            requestWorkAccess("usage", R.string.access_usage_close, () -> mUsageAccess = true);
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
+        onClose[0].setSummary(closeLabel(mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1))
+                + (mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1) >= 0 && !mUsageAccess
+                ? "\n" + getString(R.string.access_usage_missing) : ""));
+        Preference closeHint = new Preference(requireContext());
+        closeHint.setSummary(R.string.automation_close_hint);
+        closeHint.setIconSpaceReserved(false);
+        closeHint.setSelectable(false);
+        when.addPreference(closeHint);
 
         Preference timing = new Preference(requireContext());
         timing.setSummary(R.string.automation_timing_hint);
