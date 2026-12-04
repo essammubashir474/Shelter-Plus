@@ -305,7 +305,7 @@ public class CommandActivity extends Activity {
 
     // Shelter's lock for a command only the owner may send in a kids mode; then sends it on the
     // owner's behalf. refused: the work side's answer to give if the lock is not answered (null:
-    // "the lock was not answered").
+    // a refusal made here, with kidsLocked=true like the work side's).
     private void askOwner(@Nullable Bundle refused) {
         mOwnerAsked = true;
         String title = getString(PlusCommands.MODE_APPLY.equals(mCommand)
@@ -313,7 +313,16 @@ public class CommandActivity extends Activity {
         AppLock.authenticate(this, title, () -> {
             mArgs.putBoolean("owner", true);
             run();
-        }, () -> done(refused != null ? refused : PlusCommands.error(getString(R.string.api_lock_refused))));
+        }, () -> {
+            if (refused != null) {
+                done(refused);
+                return;
+            }
+            Bundle r = PlusCommands.error(getString(PlusCommands.MODE_APPLY.equals(mCommand)
+                    ? R.string.modes_kids_locked : R.string.api_lock_refused));
+            r.putBoolean("kidsLocked", true);
+            done(r);
+        });
     }
 
     // ---- commands the personal side answers itself ----
