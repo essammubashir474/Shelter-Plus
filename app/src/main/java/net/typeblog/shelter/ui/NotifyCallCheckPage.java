@@ -1,0 +1,304 @@
+package net.typeblog.shelter.ui;
+
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.text.format.DateUtils;
+
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceScreen;
+
+import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.FeatNotify;
+import net.typeblog.shelter.util.ShizukuHelper;
+import net.typeblog.shelter.util.Utility;
+
+// Incoming call check (idea 32 of list 3): why a messenger in the work profile rings without a
+// call screen, or not at all, and the fix for each cause. The checks run in the work profile
+// (FeatNotify.CALL_CHECK); this page only shows them.
+public class NotifyCallCheckPage extends PlusPage {
+    private static final String ARG_PACKAGE = "package";
+
+    public static NotifyCallCheckPage forApp(String pkg) {
+        NotifyCallCheckPage page = new NotifyCallCheckPage();
+        Bundle b = new Bundle();
+        b.putString(ARG_PACKAGE, pkg);
+        page.setArguments(b);
+        return page;
+    }
+
+    @Override
+    protected int getTitle() {
+        return R.string.fn_call_title;
+    }
+
+    @Override
+    protected int pageColor() {
+        return R.color.cat_notifications;
+    }
+
+    private Bundle mResult;
+    private boolean mChecking = false, mRecheck = false;
+
+    private String pkg() {
+        return getArguments() == null ? "" : getArguments().getString(ARG_PACKAGE, "");
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Back from a settings screen this page opened: look again
+        if (mRecheck) {
+            mRecheck = false;
+            recheck();
+        }
+    }
+
+    private void recheck() {
+        mResult = null;
+        refresh();
+    }
+
+    @Override
+    protected void build(PreferenceScreen screen) {
+        if (mResult == null) {
+            text(screen, getString(R.string.fn_call_checking));
+            if (mChecking) return;
+            mChecking = true;
+            String pkg = pkg();
+            // A dozen questions to the work profile: not on the main thread
+            new Thread(() -> {
+                Bundle r = workQuiet(FeatNotify.CALL_CHECK, args("package", pkg));
+                android.app.Activity a = getActivity();
+                if (a == null) return;
+                a.runOnUiThread(() -> {
+                    mChecking = false;
+                    if (!isAdded()) return;
+                    mResult = r != null ? r : net.typeblog.shelter.plus.PlusCommands.error(getString(R.string.plus_work_unreachable));
+                    refresh();
+                });
+            }).start();
+            return;
+        }
+        if (!mResult.getBoolean("ok")) {
+            text(screen, mResult.getString("error", getString(R.string.plus_work_unreachable)));
+            item(screen, R.string.fn_call_again, 0, R.drawable.ic_p_undo, this::recheck);
+            return;
+        }
+        String label = mResult.getString("label", pkg());
+        int problems = mResult.getInt("problems");
+        text(screen, problems == 0 ? getString(R.string.fn_call_intro_fine, label)
+                : getResources().getQuantityString(R.plurals.fn_call_intro_problems, problems, label, problems));
+
+        String[] ids = arr("checks"), states = arr("states"), fixes = arr("fixes"), details = arr("details");
+        PreferenceCategory bad = null, warn = null, ok = null, info = null;
+        for (int i = 0; i < ids.length && i < states.length; i++) {
+            String state = states[i];
+            PreferenceCategory into;
+            switch (state) {
+                case "bad":
+                    if (bad == null) bad = section(screen, R.string.fn_call_bad);
+                    into = bad;
+                    break;
+                case "warn":
+                    if (warn == null) warn = section(screen, R.string.fn_call_warn);
+                    into = warn;
+                    break;
+                case "ok":
+                    if (ok == null) ok = section(screen, R.string.fn_call_ok);
+                    into = ok;
+                    break;
+                default:
+                    if (info == null) info = section(screen, R.string.fn_call_info);
+                    into = info;
+                    break;
+            }
+            String fix = i < fixes.length ? fixes[i] : "";
+            String detail = i < details.length ? details[i] : "";
+            String[] text = describe(ids[i], state, detail, label);
+            item(into, text[0], text[1], icon(ids[i]), fix.isEmpty() ? null : () -> fix(fix));
+        }
+        PreferenceCategory again = section(screen, R.string.fn_call_more);
+        item(again, R.string.fn_call_again, R.string.fn_call_again_desc, R.drawable.ic_p_undo, this::recheck);
+    }
+
+    private String[] arr(String key) {
+        String[] a = mResult.getStringArray(key);
+        return a == null ? new String[0] : a;
+    }
+
+    private static int icon(String id) {
+        switch (id) {
+            case "frozen":
+                return R.drawable.ic_p_freeze;
+            case "paused":
+                return R.drawable.ic_p_pause;
+            case "muted":
+            case "notifications":
+                return R.drawable.ic_p_notifications;
+            case "digest":
+                return R.drawable.ic_p_schedule;
+            case "full_screen":
+                return R.drawable.ic_p_lock;
+            case "background":
+            case "battery":
+                return R.drawable.ic_p_battery;
+            case "overlay":
+                return R.drawable.ic_p_apps;
+            case "dnd":
+                return R.drawable.ic_p_bedtime;
+            case "call_channel":
+            case "ringer":
+                return R.drawable.ic_p_tune;
+            default:
+                return R.drawable.ic_p_help;
+        }
+    }
+
+    // Title and summary of one check
+    private String[] describe(String id, String state, String detail, String label) {
+        boolean good = "ok".equals(state);
+        switch (id) {
+            case "frozen":
+                return good ? two(R.string.fn_chk_frozen_ok, 0) : two(R.string.fn_chk_frozen_bad, R.string.fn_chk_frozen_bad_desc);
+            case "paused":
+                return good ? two(R.string.fn_chk_paused_ok, 0) : two(R.string.fn_chk_paused_bad, R.string.fn_chk_paused_bad_desc);
+            case "muted":
+                return good ? two(R.string.fn_chk_muted_ok, 0) : two(R.string.fn_chk_muted_bad, R.string.fn_chk_muted_bad_desc);
+            case "digest":
+                return two(R.string.fn_chk_digest, R.string.fn_chk_digest_desc);
+            case "notifications":
+                return good ? two(R.string.fn_chk_notif_ok, 0) : two(R.string.fn_chk_notif_bad, R.string.fn_chk_notif_bad_desc);
+            case "full_screen":
+                if ("not_asked".equals(detail)) return two(R.string.fn_chk_fsi_none, R.string.fn_chk_fsi_none_desc);
+                return good ? two(R.string.fn_chk_fsi_ok, R.string.fn_chk_fsi_ok_desc) : two(R.string.fn_chk_fsi_bad, R.string.fn_chk_fsi_bad_desc);
+            case "call_channel": {
+                if ("never".equals(detail)) return two(R.string.fn_chk_channel_never, R.string.fn_chk_channel_never_desc);
+                String[] parts = detail.split("\\|");
+                if (parts.length == 2) {
+                    return new String[]{getString(R.string.fn_chk_channel_seen), getString(R.string.fn_chk_channel_seen_desc, ago(parts[1]))};
+                }
+                String channel = parts.length > 0 ? parts[0] : "";
+                String when = parts.length > 2 ? ago(parts[2]) : "";
+                if (good) return new String[]{getString(R.string.fn_chk_channel_ok), getString(R.string.fn_chk_channel_ok_desc, channel, when)};
+                if ("bad".equals(state)) return new String[]{getString(R.string.fn_chk_channel_off), getString(R.string.fn_chk_channel_off_desc, channel)};
+                return new String[]{getString(R.string.fn_chk_channel_low), getString(R.string.fn_chk_channel_low_desc, channel)};
+            }
+            case "background":
+                return two(R.string.fn_chk_background_bad, R.string.fn_chk_background_bad_desc);
+            case "battery":
+                return good ? two(R.string.fn_chk_battery_ok, 0) : two(R.string.fn_chk_battery_warn, R.string.fn_chk_battery_warn_desc);
+            case "overlay":
+                return good ? two(R.string.fn_chk_overlay_ok, 0) : two(R.string.fn_chk_overlay_warn, R.string.fn_chk_overlay_warn_desc);
+            case "ringer":
+                if (good) return two(R.string.fn_chk_ringer_ok, 0);
+                if ("vibrate".equals(detail)) return two(R.string.fn_chk_ringer_vibrate, R.string.fn_chk_ringer_desc);
+                return two(R.string.fn_chk_ringer_silent, R.string.fn_chk_ringer_desc);
+            case "dnd":
+                return good ? two(R.string.fn_chk_dnd_ok, 0) : two(R.string.fn_chk_dnd_on, R.string.fn_chk_dnd_on_desc);
+            case "maker":
+                return new String[]{getString(R.string.fn_chk_maker, detail.isEmpty() ? Build.MANUFACTURER : detail),
+                        getString(R.string.fn_chk_maker_desc)};
+            default:
+                return new String[]{id, state};
+        }
+    }
+
+    private String[] two(int title, int summary) {
+        return new String[]{getString(title), summary == 0 ? null : getString(summary)};
+    }
+
+    private String ago(String millis) {
+        try {
+            return DateUtils.getRelativeTimeSpanString(Long.parseLong(millis)).toString();
+        } catch (NumberFormatException e) {
+            return "";
+        }
+    }
+
+    private void fix(String fix) {
+        String pkg = pkg();
+        switch (fix) {
+            case "unfreeze":
+            case "unpause":
+            case "unmute":
+            case "notifications": {
+                Bundle r = work(FeatNotify.CALL_FIX, args("package", pkg, "fix", fix));
+                if (succeeded(r)) recheck();
+                break;
+            }
+            case "background":
+            case "overlay":
+                fixWithShizuku(pkg, fix);
+                break;
+            case "open_notifications":
+                openWork("notifications", pkg);
+                break;
+            case "open_battery":
+                openWork("battery", null);
+                break;
+            case "open_sound":
+                openPersonal(new Intent(Settings.ACTION_SOUND_SETTINGS));
+                break;
+            case "open_dnd":
+                // Settings.ACTION_ZEN_MODE_PRIORITY_SETTINGS; a sound settings screen if missing
+                openPersonal(new Intent("android.settings.ZEN_MODE_PRIORITY_SETTINGS"));
+                break;
+            case "guide":
+                ((SettingsActivity) requireActivity()).openPage(new BatteryGuidePage());
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void openWork(String target, String pkg) {
+        mRecheck = true;
+        expectReturn();
+        Utility.openWorkProfileSettings(requireContext(), target, pkg);
+    }
+
+    private void openPersonal(Intent intent) {
+        mRecheck = true;
+        try {
+            startActivity(intent);
+        } catch (RuntimeException e) {
+            try {
+                startActivity(new Intent(Settings.ACTION_SOUND_SETTINGS));
+            } catch (RuntimeException e2) {
+                toast(getString(R.string.settings_screen_unavailable));
+            }
+        }
+    }
+
+    // Background and overlay are app ops: only the shell can set them for another app. Without
+    // Shizuku the app's own settings page in the work profile is the way.
+    private void fixWithShizuku(String pkg, String fix) {
+        boolean shizuku = net.typeblog.shelter.util.SettingsManager.getInstance().getShizukuCloneEnabled()
+                && ShizukuHelper.isAvailable();
+        if (!shizuku) {
+            message(getString(R.string.fn_call_manual_title), getString(R.string.fn_call_manual_desc));
+            openWork("app_details", pkg);
+            return;
+        }
+        ShizukuHelper.requestPermission(allowed -> {
+            if (!isAdded()) return;
+            if (!allowed) {
+                openWork("app_details", pkg);
+                return;
+            }
+            int user = FeatNotify.workUserId(requireContext());
+            String op = "background".equals(fix) ? "RUN_ANY_IN_BACKGROUND" : "SYSTEM_ALERT_WINDOW";
+            ShizukuHelper.runInShell("call check " + fix, shell -> shell.setAppOp(pkg, user, op, "allow"), (success, output) -> {
+                if (!isAdded()) return;
+                if (success) {
+                    toast(getString(R.string.fn_call_fixed));
+                    recheck();
+                } else {
+                    openWork("app_details", pkg);
+                }
+            });
+        });
+    }
+}

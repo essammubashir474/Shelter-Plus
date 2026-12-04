@@ -1,27 +1,39 @@
 package net.typeblog.shelter.ui;
 
 import android.content.Intent;
+import android.media.RingtoneManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 
+import androidx.appcompat.app.AlertDialog;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.plus.FeatNotify;
 import net.typeblog.shelter.plus.PlusCommands;
 import net.typeblog.shelter.util.SettingsManager;
+import net.typeblog.shelter.util.Utility;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.text.DateFormat;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.function.Consumer;
 
-// Work notifications (features 34-39)
+// Work notifications (features 34-39 of list 1; ideas 31-37 of list 3: replies from the watch,
+// who may break through, the digest, the after-hours answer, the call check, a work sound and
+// work media controls). Everything a row does is a command of FeatNotify, so automation apps
+// can do the same.
 public class NotificationsPage extends PlusPage {
     @Override
     protected int getTitle() {
@@ -42,6 +54,9 @@ public class NotificationsPage extends PlusPage {
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
+        // The newer features; missing when the work profile still runs an older Shelter
+        Bundle s = workQuiet(FeatNotify.STATUS, null);
+        if (s != null && !s.getBoolean("ok")) s = null;
         List<App> apps = workApps();
         text(screen, getString(R.string.notif_intro));
 
@@ -49,6 +64,7 @@ public class NotificationsPage extends PlusPage {
             PreferenceCategory access = section(screen, R.string.notif_access);
             item(access, R.string.notif_access_give, R.string.notif_access_desc, R.drawable.ic_p_privacy,
                     () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
+            text(access, getString(R.string.fn_access_needed_by));
         }
 
         // ---- watch ----
@@ -62,10 +78,20 @@ public class NotificationsPage extends PlusPage {
             return r != null && r.getBoolean("ok");
         });
         if (n.getBoolean("relay") && !n.getBoolean("link")) text(watch, getString(R.string.notif_relay_no_link));
+        if (s != null) {
+            boolean relay = n.getBoolean("relay");
+            toggle(watch, R.string.fn_replies, R.string.fn_replies_desc, R.drawable.ic_p_sms, s.getBoolean("watchReplies"), value -> {
+                Bundle r = work(FeatNotify.WATCH_REPLIES, args("on", value));
+                if (value && !relay) message(getString(R.string.fn_replies), getString(R.string.fn_replies_needs_relay));
+                return succeeded(r);
+            });
+            item(watch, R.string.fn_car, R.string.fn_car_desc, R.drawable.ic_p_help,
+                    () -> message(getString(R.string.fn_car), getString(R.string.fn_car_explain)));
+        }
 
         // ---- muted ----
         PreferenceCategory mute = section(screen, R.string.notif_mute);
-        Set<String> muted = new HashSet<>(Arrays.asList(n.getStringArray("muted") == null ? new String[0] : n.getStringArray("muted")));
+        Set<String> muted = set(n.getStringArray("muted"));
         item(mute, getString(R.string.notif_mute_apps), labels(apps, muted, 4), R.drawable.ic_p_notifications, () ->
                 pickWorkApps(getString(R.string.notif_mute_apps), muted, chosen -> {
                     for (String p : chosen) if (!muted.contains(p)) work(PlusCommands.N_MUTE, args("package", p, "on", true));
@@ -73,6 +99,15 @@ public class NotificationsPage extends PlusPage {
                     refresh();
                 }));
         text(mute, getString(R.string.notif_mute_desc));
+
+        if (s != null) {
+            buildBreakThrough(screen, s);
+            buildDigest(screen, s, apps);
+            buildAway(screen, s, apps);
+            buildCallCheck(screen);
+            buildSound(screen);
+            buildMedia(screen, s, n.getBoolean("link"));
+        }
 
         // ---- history ----
         PreferenceCategory hist = section(screen, R.string.notif_history);
@@ -105,10 +140,12 @@ public class NotificationsPage extends PlusPage {
             // Broken history shows as empty
         }
         if (shown == 0) text(hist, getString(n.getBoolean("access") ? R.string.notif_history_empty : R.string.notif_history_no_access));
-        else item(hist, R.string.notif_history_clear, 0, R.drawable.ic_p_delete, () -> {
-            work(PlusCommands.N_CLEAR, null);
-            refresh();
-        });
+        else item(hist, R.string.notif_history_clear, 0, R.drawable.ic_p_delete, () ->
+                confirm(getString(R.string.notif_history_clear), getString(R.string.fn_history_clear_confirm),
+                        getString(R.string.notif_history_clear), () -> {
+                            work(PlusCommands.N_CLEAR, null);
+                            refresh();
+                        }));
 
         // ---- help ----
         PreferenceCategory help = section(screen, R.string.notif_help);
@@ -133,5 +170,361 @@ public class NotificationsPage extends PlusPage {
                 }
             }
         });
+    }
+
+    private static Set<String> set(String[] values) {
+        return new HashSet<>(Arrays.asList(values == null ? new String[0] : values));
+    }
+
+    // Ask the work profile something slow off the main thread, then continue on it
+    private void inBackground(Callable<Bundle> task, Consumer<Bundle> then) {
+        new Thread(() -> {
+            Bundle r;
+            try {
+                r = task.call();
+            } catch (Exception e) {
+                r = null;
+            }
+            final Bundle result = r;
+            android.app.Activity a = getActivity();
+            if (a != null) a.runOnUiThread(() -> {
+                if (isAdded()) then.accept(result);
+            });
+        }).start();
+    }
+
+    // All work apps, or the ones picked
+    private void chooseApps(CharSequence title, boolean all, Set<String> chosen, String command) {
+        String[] options = {getString(R.string.fn_apps_all), getString(R.string.fn_apps_some)};
+        chooseOne(title, options, all ? 0 : 1, which -> {
+            if (which == 0) {
+                work(command, args("all", true));
+                refresh();
+                return;
+            }
+            pickWorkApps(title, chosen, picked -> {
+                work(command, args("all", false, "packages", picked.toArray(new String[0])));
+                refresh();
+            });
+        });
+    }
+
+    private String appsSummary(List<App> apps, boolean all, Set<String> chosen) {
+        return all ? getString(R.string.fn_apps_all) : labels(apps, chosen, 4);
+    }
+
+    // ---- 34: who may break through ----
+
+    private void buildBreakThrough(PreferenceScreen screen, Bundle s) {
+        PreferenceCategory cat = section(screen, R.string.fn_break);
+        String[] words = s.getStringArray("words");
+        String joined = words == null ? "" : String.join(", ", words);
+        item(cat, getString(R.string.fn_break_list), joined.isEmpty() ? getString(R.string.fn_break_none) : joined,
+                R.drawable.ic_p_contacts, () -> input(getString(R.string.fn_break_list), getString(R.string.fn_break_hint),
+                        joined, false, t -> {
+                            work(FeatNotify.BREAK_THROUGH, args("words", t));
+                            refresh();
+                        }));
+        text(cat, getString(R.string.fn_break_desc));
+    }
+
+    // ---- 35: notification digest ----
+
+    private void buildDigest(PreferenceScreen screen, Bundle s, List<App> apps) {
+        PreferenceCategory cat = section(screen, R.string.fn_digest);
+        if (!s.getBoolean("digestSupported")) {
+            text(cat, getString(R.string.fn_digest_needs_oreo));
+            return;
+        }
+        String[] times = s.getStringArray("digestTimes");
+        String timesText = times == null || times.length == 0 ? getString(R.string.plus_none_chosen) : String.join(", ", times);
+        boolean all = s.getBoolean("digestAll");
+        Set<String> chosen = set(s.getStringArray("digestApps"));
+        toggle(cat, getString(R.string.fn_digest_on), getString(R.string.fn_digest_on_desc, timesText),
+                R.drawable.ic_p_schedule, s.getBoolean("digestOn"), value -> {
+                    if (value && !all && chosen.isEmpty()) {
+                        message(getString(R.string.fn_digest), getString(R.string.fn_digest_pick_first));
+                        return false;
+                    }
+                    // The summary is a notification of the work profile's Shelter, which holds that
+                    // permission as the profile owner already
+                    return succeeded(work(FeatNotify.DIGEST, args("on", value)));
+                });
+        item(cat, getString(R.string.fn_digest_apps), appsSummary(apps, all, chosen), R.drawable.ic_p_apps,
+                () -> chooseApps(getString(R.string.fn_digest_apps), all, chosen, FeatNotify.DIGEST));
+        int[] minutes = s.getIntArray("digestMinutes");
+        item(cat, getString(R.string.fn_digest_times), timesText, R.drawable.ic_p_bedtime,
+                () -> editDigestTimes(minutes == null ? new int[0] : minutes));
+        int held = s.getInt("digestHeld");
+        if (held > 0) {
+            long next = s.getLong("digestNext");
+            Bundle byApp = s.getBundle("digestHeldApps");
+            List<String> parts = new ArrayList<>();
+            if (byApp != null) for (String k : byApp.keySet()) parts.add(getString(R.string.fn_digest_line, k, byApp.getInt(k)));
+            text(cat, getResources().getQuantityString(R.plurals.fn_digest_waiting, held, held,
+                    android.text.format.DateFormat.getTimeFormat(requireContext()).format(new Date(next)))
+                    + (parts.isEmpty() ? "" : "\n" + String.join("\n", parts)));
+        }
+        text(cat, getString(R.string.fn_digest_desc));
+    }
+
+    private void editDigestTimes(int[] minutes) {
+        List<Integer> list = new ArrayList<>();
+        for (int m : minutes) list.add(m);
+        String[] labels = new String[list.size() + 1];
+        for (int i = 0; i < list.size(); i++) labels[i] = timeOfDay(list.get(i));
+        labels[list.size()] = getString(R.string.fn_digest_time_add);
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.fn_digest_times)
+                .setItems(labels, (d, which) -> {
+                    if (which == list.size()) {
+                        if (list.size() >= 6) {
+                            message(getString(R.string.fn_digest_times), getString(R.string.fn_digest_times_max));
+                            return;
+                        }
+                        pickTime(getString(R.string.fn_digest_time_add), 18 * 60, m -> {
+                            list.add(m);
+                            saveDigestTimes(list);
+                        });
+                        return;
+                    }
+                    String[] options = {getString(R.string.fn_digest_time_change), getString(R.string.fn_digest_time_remove)};
+                    chooseOne(labels[which], options, -1, what -> {
+                        if (what == 0) {
+                            pickTime(labels[which], list.get(which), m -> {
+                                list.set(which, m);
+                                saveDigestTimes(list);
+                            });
+                        } else if (list.size() <= 1) {
+                            message(getString(R.string.fn_digest_times), getString(R.string.fn_digest_times_min));
+                        } else {
+                            list.remove(which);
+                            saveDigestTimes(list);
+                        }
+                    });
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void saveDigestTimes(List<Integer> list) {
+        List<String> parts = new ArrayList<>();
+        for (int m : list) parts.add(timeOfDay(m));
+        work(FeatNotify.DIGEST, args("times", String.join(",", parts)));
+        refresh();
+    }
+
+    // ---- 36: after-hours auto-reply ----
+
+    private String days(int mask) {
+        if (mask == 0x7f) return getString(R.string.modes_every_day);
+        if (mask == 0x1f) return getString(R.string.modes_weekdays);
+        if (mask == 0x60) return getString(R.string.modes_weekends);
+        String[] names = getResources().getStringArray(R.array.weekdays_short);
+        List<String> chosen = new ArrayList<>();
+        for (int i = 0; i < 7; i++) if ((mask & (1 << i)) != 0) chosen.add(names[i]);
+        return chosen.isEmpty() ? getString(R.string.plus_none_chosen) : String.join(", ", chosen);
+    }
+
+    private void buildAway(PreferenceScreen screen, Bundle s, List<App> apps) {
+        PreferenceCategory cat = section(screen, R.string.fn_away);
+        boolean always = "always".equals(s.getString("awayWhen"));
+        String hours = getString(R.string.fn_away_hours_value, days(s.getInt("workDays")),
+                s.getString("workFrom", ""), s.getString("workTo", ""));
+        boolean all = s.getBoolean("awayAll");
+        Set<String> chosen = set(s.getStringArray("awayApps"));
+        String text = s.getString("awayText", "");
+        toggle(cat, getString(R.string.fn_away_on), always ? getString(R.string.fn_away_on_always)
+                : getString(R.string.fn_away_on_hours, hours), R.drawable.ic_p_sms, s.getBoolean("awayOn"), value -> {
+            if (!value) return succeeded(work(FeatNotify.AWAY, args("on", false)));
+            if (!all && chosen.isEmpty()) {
+                message(getString(R.string.fn_away), getString(R.string.fn_away_pick_first));
+                return false;
+            }
+            // Messages going out in the user's name: say so plainly first
+            confirm(getString(R.string.fn_away), getString(R.string.fn_away_confirm, text, appsSummary(apps, all, chosen)),
+                    getString(R.string.fn_away_confirm_yes), () -> {
+                        work(FeatNotify.AWAY, args("on", true));
+                        refresh();
+                    });
+            return false;
+        });
+        item(cat, getString(R.string.fn_away_text), text, R.drawable.ic_p_list,
+                () -> input(getString(R.string.fn_away_text), getString(R.string.fn_away_text_hint), text, false, t -> {
+                    if (t.isEmpty()) return;
+                    work(FeatNotify.AWAY, args("text", t));
+                    refresh();
+                }));
+        item(cat, getString(R.string.fn_away_when), getString(always ? R.string.fn_away_when_always : R.string.fn_away_when_hours),
+                R.drawable.ic_p_schedule, () -> chooseOne(getString(R.string.fn_away_when),
+                        new String[]{getString(R.string.fn_away_when_hours), getString(R.string.fn_away_when_always)},
+                        always ? 1 : 0, which -> {
+                            work(FeatNotify.AWAY, args("when", which == 1 ? "always" : "hours"));
+                            refresh();
+                        }));
+        item(cat, getString(R.string.fn_away_hours), hours, R.drawable.ic_p_work, () -> editWorkHours(s));
+        item(cat, getString(R.string.fn_away_apps), appsSummary(apps, all, chosen), R.drawable.ic_p_apps,
+                () -> chooseApps(getString(R.string.fn_away_apps), all, chosen, FeatNotify.AWAY));
+        toggle(cat, R.string.fn_away_groups, R.string.fn_away_groups_desc, R.drawable.ic_p_contacts,
+                s.getBoolean("awayGroups"), value -> succeeded(work(FeatNotify.AWAY, args("groups", value))));
+        int today = s.getInt("awayToday");
+        item(cat, getString(R.string.fn_away_log), getResources().getQuantityString(R.plurals.fn_away_log_today, today, today),
+                R.drawable.ic_p_history, this::showAwayLog);
+        text(cat, getString(R.string.fn_away_desc));
+    }
+
+    private void editWorkHours(Bundle s) {
+        int from = FeatNotify.minuteOf(s.getString("workFrom", "09:00"));
+        int to = FeatNotify.minuteOf(s.getString("workTo", "17:00"));
+        pickTime(getString(R.string.fn_away_hours_from), from, newFrom -> pickTime(getString(R.string.fn_away_hours_to), to, newTo -> {
+            String[] dayNames = getResources().getStringArray(R.array.weekdays);
+            boolean[] checked = new boolean[7];
+            int mask = s.getInt("workDays", 0x1f);
+            for (int i = 0; i < 7; i++) checked[i] = (mask & (1 << i)) != 0;
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.fn_away_hours_days)
+                    .setMultiChoiceItems(dayNames, checked, (d, i, c) -> checked[i] = c)
+                    .setPositiveButton(android.R.string.ok, (d, w) -> {
+                        int days = 0;
+                        for (int i = 0; i < 7; i++) if (checked[i]) days |= 1 << i;
+                        work(FeatNotify.WORK_HOURS, args("days", days, "from", timeOfDay(newFrom), "to", timeOfDay(newTo)));
+                        refresh();
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }));
+    }
+
+    private void showAwayLog() {
+        Bundle r = work(FeatNotify.AWAY_LOG, null);
+        if (!succeeded(r)) return;
+        StringBuilder b = new StringBuilder();
+        try {
+            JSONArray items = new JSONArray(r.getString("items", "[]"));
+            DateFormat df = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT);
+            for (int i = 0; i < items.length(); i++) {
+                JSONObject o = items.getJSONObject(i);
+                if (b.length() > 0) b.append("\n\n");
+                b.append(getString(R.string.fn_away_log_line, o.optString("c"), o.optString("l"), df.format(new Date(o.optLong("w")))));
+            }
+        } catch (Exception e) {
+            // Shown as empty
+        }
+        message(getString(R.string.fn_away_log), b.length() == 0 ? getString(R.string.fn_away_log_empty) : b.toString());
+    }
+
+    // ---- 32: incoming call check ----
+
+    private void buildCallCheck(PreferenceScreen screen) {
+        PreferenceCategory cat = section(screen, R.string.fn_call);
+        item(cat, R.string.fn_call_check, R.string.fn_call_check_desc, R.drawable.ic_p_health,
+                () -> pickOneWorkApp(getString(R.string.fn_call_check), pkg ->
+                        ((SettingsActivity) requireActivity()).openPage(NotifyCallCheckPage.forApp(pkg))));
+    }
+
+    // ---- 33: a work sound ----
+
+    private Bundle mSound;
+
+    private void buildSound(PreferenceScreen screen) {
+        PreferenceCategory cat = section(screen, R.string.fn_sound);
+        Preference notification = item(cat, getString(R.string.fn_sound_notification), getString(R.string.fn_sound_loading),
+                R.drawable.ic_p_notifications, () -> chooseSound("notification"));
+        Preference ringtone = item(cat, getString(R.string.fn_sound_ringtone), getString(R.string.fn_sound_loading),
+                R.drawable.ic_p_tune, () -> chooseSound("ringtone"));
+        item(cat, R.string.fn_sound_system, R.string.fn_sound_system_desc, R.drawable.ic_p_settings, () -> {
+            try {
+                startActivity(new Intent(Settings.ACTION_SOUND_SETTINGS));
+            } catch (RuntimeException e) {
+                toast(getString(R.string.settings_screen_unavailable));
+            }
+        });
+        text(cat, getString(R.string.fn_sound_desc));
+        // Looking up the sounds' names reads the media store: not on the main thread
+        inBackground(() -> workQuiet(FeatNotify.SOUND, null), r -> {
+            mSound = r != null && r.getBoolean("ok") ? r : null;
+            if (mSound == null) {
+                notification.setSummary(getString(R.string.plus_work_unreachable));
+                ringtone.setSummary(getString(R.string.plus_work_unreachable));
+                return;
+            }
+            String follows = mSound.containsKey("followsPersonal") && mSound.getBoolean("followsPersonal")
+                    ? "\n" + getString(R.string.fn_sound_follows) : "";
+            notification.setSummary(soundName(mSound.getString("notificationTitle", "")) + follows);
+            ringtone.setSummary(soundName(mSound.getString("ringtoneTitle", "")) + follows);
+        });
+    }
+
+    private String soundName(String title) {
+        return title == null || title.isEmpty() ? getString(R.string.fn_sound_silent) : title;
+    }
+
+    private void chooseSound(String type) {
+        if (mSound == null) return;
+        if (!mSound.getBoolean("canWrite")) {
+            // Android only lets an app change sounds with "Modify system settings"
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.fn_sound)
+                    .setMessage(R.string.fn_sound_permission)
+                    .setPositiveButton(R.string.access_open_settings, (d, w) -> {
+                        expectReturn();
+                        Utility.openWorkProfileSettings(requireContext(), "app_details", requireContext().getPackageName());
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+            return;
+        }
+        String current = mSound.getString(type, "");
+        inBackground(() -> workQuiet(FeatNotify.SOUND_LIST, args("type", type)), list -> {
+            String[] titles = list == null ? null : list.getStringArray("titles");
+            String[] uris = list == null ? null : list.getStringArray("uris");
+            if (titles == null || uris == null) {
+                toast(getString(R.string.plus_work_unreachable));
+                return;
+            }
+            // First "silent", then the personal profile's sound, then the phone's sounds
+            List<String> labels = new ArrayList<>(), values = new ArrayList<>();
+            labels.add(getString(R.string.fn_sound_silent));
+            values.add("");
+            Uri personal = null;
+            try {
+                personal = RingtoneManager.getActualDefaultRingtoneUri(requireContext(), "ringtone".equals(type)
+                        ? RingtoneManager.TYPE_RINGTONE : RingtoneManager.TYPE_NOTIFICATION);
+            } catch (RuntimeException e) {
+                // Unreadable
+            }
+            if (personal != null) {
+                labels.add(getString(R.string.fn_sound_personal));
+                values.add(personal.toString());
+            }
+            int checked = -1;
+            for (int i = 0; i < titles.length && i < uris.length; i++) {
+                labels.add(titles[i]);
+                values.add(uris[i]);
+                if (uris[i].equals(current)) checked = labels.size() - 1;
+            }
+            chooseOne(getString("ringtone".equals(type) ? R.string.fn_sound_ringtone : R.string.fn_sound_notification),
+                    labels.toArray(new String[0]), checked, which -> {
+                        String uri = values.get(which);
+                        Bundle r = work(FeatNotify.SOUND_SET, args("type", type, "uri", uri));
+                        if (!succeeded(r)) return;
+                        if (!uri.isEmpty()) workQuiet(FeatNotify.SOUND_PLAY, args("uri", uri));
+                        refresh();
+                    });
+        });
+    }
+
+    // ---- 37: work media controls ----
+
+    private void buildMedia(PreferenceScreen screen, Bundle s, boolean link) {
+        PreferenceCategory cat = section(screen, R.string.fn_media);
+        toggle(cat, R.string.fn_media_on, R.string.fn_media_on_desc, R.drawable.ic_p_play, s.getBoolean("media"), value -> {
+            Bundle r = work(FeatNotify.MEDIA, args("on", value));
+            if (value && !SettingsManager.getInstance().getScreenshotSyncEnabled()) {
+                message(getString(R.string.fn_media), getString(R.string.notif_relay_needs_sync));
+            }
+            return succeeded(r);
+        });
+        if (s.getBoolean("media") && !link) text(cat, getString(R.string.notif_relay_no_link));
     }
 }
