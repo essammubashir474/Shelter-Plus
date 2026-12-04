@@ -107,6 +107,9 @@ public class ProfilePolicies {
             String error = apply(context, key);
             if (error != null) DebugLog.d("Policy " + key + " could not be applied: " + error);
         }
+        // Shelter Plus: the feature groups put back what these may have changed
+        // (FeatureGroup.onPoliciesEnforced)
+        net.typeblog.shelter.plus.Features.onPoliciesEnforced(context);
     }
 
     // The policies that are implemented as cross-profile intent filters, which can only be
@@ -189,11 +192,15 @@ public class ProfilePolicies {
                 case BLOCK_CAMERA:
                     dpm.setCameraDisabled(admin, value);
                     break;
-                case HIDE_LOCKSCREEN_NOTIFICATIONS:
-                    dpm.setKeyguardDisabledFeatures(admin, value
-                            ? DevicePolicyManager.KEYGUARD_DISABLE_UNREDACTED_NOTIFICATIONS
-                            : DevicePolicyManager.KEYGUARD_DISABLE_FEATURES_NONE);
+                case HIDE_LOCKSCREEN_NOTIFICATIONS: {
+                    // Only this switch's own bit: the other lock-screen flags belong to other
+                    // features (no fingerprint for work apps, border mode) and must stay as they are
+                    int flags = dpm.getKeyguardDisabledFeatures(admin);
+                    int bit = DevicePolicyManager.KEYGUARD_DISABLE_UNREDACTED_NOTIFICATIONS;
+                    int want = value ? (flags | bit) : (flags & ~bit);
+                    if (want != flags) dpm.setKeyguardDisabledFeatures(admin, want);
                     break;
+                }
                 case BLOCK_CALLER_ID:
                     setCallerIdBlocked(dpm, admin, value);
                     break;

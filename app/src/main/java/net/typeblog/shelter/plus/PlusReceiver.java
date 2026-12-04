@@ -5,9 +5,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInstaller;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.Utility;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 // Alarms and notification buttons of the Plus features, in both profiles
 public class PlusReceiver extends BroadcastReceiver {
@@ -47,7 +51,12 @@ public class PlusReceiver extends BroadcastReceiver {
                 if (Utility.isProfileOwner(context)) net.typeblog.shelter.util.FreezeAutomation.apply(context);
                 return;
             }
-            // The feature groups (Features.java), in both profiles
+            // The feature groups (Features.java), in both profiles. Actions a group listed in
+            // asyncAlarms() run on a thread of their own.
+            if (Features.isAsyncAlarm(action)) {
+                runAsync(context, action, intent);
+                return;
+            }
             if (Features.onAlarm(context, action, intent)) return;
             if (!Utility.isProfileOwner(context)) return;
             switch (action) {
@@ -110,6 +119,46 @@ public class PlusReceiver extends BroadcastReceiver {
         } catch (RuntimeException e) {
             DebugLog.e("Plus: could not handle " + action, e);
         }
+    }
+
+    // How long a feature group's alarm may hold the broadcast. Android gives a broadcast 60
+    // seconds in the background and 10 in the foreground before it reports the app as not
+    // responding; stay well below that.
+    static final long ASYNC_LIMIT = 40_000L;
+    static final long ASYNC_LIMIT_FOREGROUND = 8_000L;
+
+    // Run a feature group's alarm on a thread of its own, holding the broadcast (goAsync) until
+    // it returns or the time is up, whichever comes first
+    private void runAsync(Context context, String action, Intent intent) {
+        final PendingResult pending = goAsync();
+        final Context app = context.getApplicationContext();
+        final AtomicBoolean finished = new AtomicBoolean(false);
+        final Handler main = new Handler(Looper.getMainLooper());
+        final Runnable finish = () -> {
+            if (!finished.compareAndSet(false, true)) return;
+            try {
+                pending.finish();
+            } catch (RuntimeException e) {
+                // Already let go
+            }
+        };
+        long limit = (intent.getFlags() & Intent.FLAG_RECEIVER_FOREGROUND) != 0
+                ? ASYNC_LIMIT_FOREGROUND : ASYNC_LIMIT;
+        main.postDelayed(() -> {
+            if (!finished.get()) {
+                DebugLog.d("Plus: " + action + " is taking long, letting the broadcast go");
+                finish.run();
+            }
+        }, limit);
+        new Thread(() -> {
+            try {
+                if (!Features.onAlarm(app, action, intent)) DebugLog.d("Plus: nobody handled " + action);
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: could not handle " + action, e);
+            } finally {
+                finish.run();
+            }
+        }, "Shelter alarm").start();
     }
 
     // After a reboot or an update every alarm is gone; after a clock or time zone change they are

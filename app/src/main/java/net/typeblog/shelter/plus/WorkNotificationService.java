@@ -59,6 +59,9 @@ public class WorkNotificationService extends NotificationListenerService {
             if (n == null) return;
             // Calls: remember how they arrive, for the incoming call check
             NotifyCallCheck.seen(this, sbn);
+            // The feature groups first (FeatureGroup.onNotificationPosted): one that takes the
+            // notification over handles it alone, and nothing below happens to it
+            if (Features.onNotificationPosted(this, sbn, this)) return;
             Bundle e = n.extras == null ? new Bundle() : n.extras;
             String title = text(e, Notification.EXTRA_TITLE);
             String body = text(e, Notification.EXTRA_BIG_TEXT);
@@ -180,7 +183,10 @@ public class WorkNotificationService extends NotificationListenerService {
         mLastText.remove(sbn.getKey());
         NotifyReply.forget(sbn.getKey());
         try {
-            if (!Utility.isProfileOwner(this) || !Plus.store().getBoolean(PREF_RELAY, false)) return;
+            if (!Utility.isProfileOwner(this)) return;
+            // The feature groups (FeatureGroup.onNotificationRemoved), not for Shelter's own
+            if (!getPackageName().equals(sbn.getPackageName())) Features.onNotificationRemoved(this, sbn, this);
+            if (!Plus.store().getBoolean(PREF_RELAY, false)) return;
             Bundle d = new Bundle();
             d.putString("key", sbn.getKey());
             Link.send("notification_removed", d);

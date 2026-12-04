@@ -63,10 +63,13 @@ public final class Api {
             // copy or delete work files, or grant permissions
             ServiceCommands.SET_POLICY, ServiceCommands.SET_SYNC_OPTIONS));
 
-    // Arguments that stay text even when they look like a number or a boolean
+    // Arguments that stay text even when they look like a number or a boolean (a PIN or a code
+    // can start with 0). The feature groups add their own (FeatureGroup.textArgs).
     private static final Set<String> TEXT_ARGS = new HashSet<>(Arrays.asList(
             "name", "id", "package", "packages", "key", "domain", "group", "label", "activity",
-            "list", "permission", "confirm", "title", "text", "previous", "mode_name", "mode"));
+            "list", "permission", "confirm", "title", "text", "previous", "mode_name", "mode",
+            "pin", "code", "passphrase", "number", "url", "provider", "country", "home", "note",
+            "reason", "response", "keys", "contacts"));
 
     // Arguments that are switches: they must arrive as true or false
     private static final String[] BOOL_ARGS = {"frozen", "suspended", "enabled", "on", "soft", "all", "value"};
@@ -76,10 +79,19 @@ public final class Api {
 
     public enum Access {ALLOWED, DANGEROUS, NEVER, UNKNOWN}
 
+    // Checked on the personal side (CommandActivity) and again on the work side (DummyActivity)
+    // for work commands. The feature groups can only make a request stricter.
     public static Access access(String command, Bundle args) {
         if (command == null || command.isEmpty()) return Access.UNKNOWN;
+        if (args == null) args = new Bundle();
         if (NEVER.contains(command)) return Access.NEVER;
         if (DANGEROUS.contains(command)) return Access.DANGEROUS;
+        // Switching the ad and tracker filter off takes its protection away (SafeSearch and the
+        // filter lists go with it). Anything but a clear "on" counts as off.
+        if (PlusCommands.NET_DNS.equals(command) && args.containsKey("on")
+                && !Boolean.TRUE.equals(args.get("on"))) {
+            return Access.DANGEROUS;
+        }
         // Making an app "incognito" wipes its data each time it is left
         if (PlusCommands.Q_SET_IN.equals(command) && "incognito".equals(args.getString("list"))
                 && args.getBoolean("on")) return Access.DANGEROUS;
@@ -88,14 +100,22 @@ public final class Api {
                 && args.getInt("state", 0) == android.app.admin.DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
             return Access.DANGEROUS;
         }
-        if (Features.isDangerous(command)) return Access.DANGEROUS;
+        // The feature groups (FeatureGroup.isDangerous), for their commands and the core ones
+        if (Features.isDangerous(command, args)) return Access.DANGEROUS;
         if (command.startsWith("main.") || command.startsWith("plus.")) return Access.ALLOWED;
         // The original Shelter commands (all known ones; new ones are allowed by default)
         return Access.ALLOWED;
     }
 
-    // Does the command wake (unfreeze, unpause) work apps? Then it is behind the app lock
+    // Does the command wake (unfreeze, unpause) work apps? Then it is behind the app lock.
+    // The feature groups (FeatureGroup.wakesApps) can add to this, never take away.
     public static boolean wakesApps(String command, Bundle args) {
+        if (command == null) return false;
+        if (args == null) args = new Bundle();
+        return coreWakesApps(command, args) || Features.wakesApps(command, args);
+    }
+
+    private static boolean coreWakesApps(String command, Bundle args) {
         switch (command) {
             case ServiceCommands.UNFREEZE_ALL:
             case ServiceCommands.TIMED_UNFREEZE:
@@ -111,8 +131,16 @@ public final class Api {
                 return !args.getBoolean("frozen", false);
             case ServiceCommands.SET_SUSPENDED:
                 return !args.getBoolean("suspended", false);
+            case PlusCommands.F_LIMIT:
+                // No limit (0, or no number of minutes) gives a paused app back at once
+                return args.getInt("minutes", 0) <= 0;
+            case PlusCommands.MODE_PUT: {
+                // A mode with a time of day switches itself on later, waking its apps then
+                Bundle mode = args.getBundle("mode");
+                return mode != null && mode.getInt("minute", -1) >= 0;
+            }
             default:
-                return Features.wakesApps(command);
+                return false;
         }
     }
 
@@ -202,10 +230,11 @@ public final class Api {
         }
         for (String p : PRIVATE_ARGS) args.remove(p);
         // Automation apps often send everything as text: "true"/"false" become booleans and plain
-        // whole numbers become numbers, except for arguments that are names or ids
+        // whole numbers become numbers, except for arguments that are names, ids or codes
+        Set<String> text = textArgs();
         for (String key : new ArrayList<>(args.keySet())) {
             Object v = args.get(key);
-            if (!(v instanceof String) || TEXT_ARGS.contains(key)) continue;
+            if (!(v instanceof String) || text.contains(key)) continue;
             String t = ((String) v).trim();
             if (t.equalsIgnoreCase("true") || t.equalsIgnoreCase("false")) {
                 args.putBoolean(key, Boolean.parseBoolean(t.toLowerCase()));
@@ -236,6 +265,16 @@ public final class Api {
             }
         }
         return args;
+    }
+
+    // The core's text arguments and the feature groups' (but never a switch: those must become
+    // true or false)
+    private static Set<String> textArgs() {
+        Set<String> text = new HashSet<>(TEXT_ARGS);
+        for (String name : Features.textArgs()) {
+            if (name != null && !Arrays.asList(BOOL_ARGS).contains(name)) text.add(name);
+        }
+        return text;
     }
 
     static String[] splitList(String s) {

@@ -63,8 +63,9 @@ public final class Link {
         }, (success, output) -> DebugLog.d("Modes: personal apps -> " + success + " " + output));
     }
 
-    // Main profile: what arrived
+    // Main profile: what arrived. Runs on a binder thread while the work side waits.
     public static Bundle onEvent(Context context, String kind, Bundle data) {
+        if (kind == null) return new Bundle();
         try {
             switch (kind) {
                 case "notification":
@@ -83,6 +84,8 @@ public final class Link {
                     personalApps(data.getStringArray("on"), data.getStringArray("off"));
                     break;
                 default:
+                    // The feature groups (FeatureGroup.handleLinkEvent): the first that knows it
+                    if (!Features.onLinkEvent(context, kind, data)) DebugLog.d("Link: nobody handles " + kind);
                     break;
             }
         } catch (RuntimeException e) {
