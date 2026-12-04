@@ -1,10 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="first_run_alert">您正在使用 Shelter。\n\n这个应用依赖于 Android 的 <b>工作用户</b> 功能来隔离 App。如果你使用的厂商 / 自定义 ROM 破坏了这个功能 (如 MIUI)，您应该立即 <b>退出</b> 并且 <b>停止使用</b> 本应用。\n\n如果你选择继续，Shelter 将为您初始化工作用户。\n\n如果您是开发者并且希望将 Shelter 带到那些目前不能使用的 ROM 上，欢迎您提交 Pull Request。本应用的开发者对您在不兼容的 ROM 上运行该 App 带来的任何后果 <b>不负任何责任</b>。\n\n您将需要通过点击通知来完成初始化过程，请确保您的设备<b>没有开启</b>免打扰模式。</string>
     <string name="first_run_alert_cancel">再见</string>
     <string name="first_run_alert_continue">继续</string>
     <string name="device_admin_desc">App 隔离服务</string>
     <string name="device_admin_explanation">Shelter 需要成为设备管理员才能正常进行 App 隔离等操作。</string>
+    <string name="payment_stub_description">支付服务占位（请勿使用）</string>
+
+    <!-- Setup Wizard -->
+    <string name="setup_wizard_welcome">欢迎来到 Shelter</string>
+    <string name="setup_wizard_welcome_text">Shelter 是一个帮助你在独立的资料中运行其他 App 的应用程序。它基于 Android 的<b>工作资料</b>功能实现。
+\n
+\n点击 \"下一步\"，我们将向你提供更多关于 Shelter 的信息，并带领你完成设置。
+\n
+\n我们建议你仔细阅读以下所有的页面。</string>
+    <string name="setup_wizard_permissions">关于权限的说明</string>
+    <string name="setup_wizard_permissions_text">默认情况下，Shelter不会要求任何单独的权限。然而，一旦你继续进行设置过程，Shelter将尝试设置一个工作资料，并成为此资料的<b>资料管理员</b>。
+\n
+\n这将授予Shelter在资料内的大量权限，与设备管理员的权限相当，尽管只限于资料内。为了实现Shelter的大部分功能，成为资料管理员是必要的。
+\n
+\nShelter 的一些高级功能可能需要工作资料<b>之外</b>的更多权限。当需要时，Shelter将在你启用相应的功能时单独要求这些权限。</string>
+    <string name="setup_wizard_compatibility">兼容性</string>
+    <string name="setup_wizard_compatibility_text">Shelter是在类似AOSP的安卓衍生品上开发和测试的。这包括AOSP（安卓开源项目），谷歌安卓（在Pixels上），以及<b>大多数基于AOSP的开源定制ROM</b>，如LineageOS。如果你的手机正在运行上面列出的安卓衍生品之一，那么恭喜你！Shelter很可能会在你的设备上正常工作。
+\n
+\n一些设备供应商在安卓代码库中引入了非常具有侵略性的定制，导致冲突、不兼容和意外行为。一些定制的ROM也会引入破坏兼容性的变化，但一般来说，与手机供应商引入的不兼容问题相比，这些情况更少发生。
+\n
+\nShelter只是一个进入系统所提供的工作资料功能的接口。如果系统提供的功能是坏的或不标准的，<b>Shelter不可能自己神奇地解决这个问题</b>。如果你目前使用的是供应商修改过的Android版本，而该版本已知会破坏工作资料，<b>你已经被警告了</b>。你可以继续进行，但不能保证Shelter在这些情况下的行为是正常的。</string>
+    <string name="setup_wizard_ready">准备好？</string>
+    <string name="setup_wizard_ready_text">我们现在已准备好为您设置 Shelter。如果您的设备运行的是 Android 7 或更低版本，请首先确保您的设备<b>没有</b>处于请勿打扰模式，因为稍后您需要<b>点击通知</b>来完成设置过程。
+\n
+\n准备好后，单击“下一步”开始设置过程。</string>
+    <string name="setup_wizard_please_wait">请稍等…</string>
+    <string name="setup_wizard_please_wait_text">我们正在尝试初始化工作资料并在您的设备上设置 Shelter。</string>
+    <string name="setup_wizard_failed">安装失败</string>
+    <string name="setup_wizard_failed_text">我们很遗憾地通知您，我们无法为您设置Shelter。
+\n
+\n如果您的设备已经有工作资料，无论是之前安装的Shelter所创建或者其他应用程序创建，您都必须在设置 -&gt; 帐户中删除该资料，然后 Shelter 才能继续。
+\n
+\n如果您没有手动取消设置，那么失败的最常见原因是系统被大量修改，或者 Shelter 与其他工作资料管理器之间存在冲突。 不幸的是，我们对此无能为力。
+\n
+\n单击下一步退出。</string>
+    <string name="setup_wizard_action_required">需要采取的行动</string>
+    <string name="setup_wizard_action_required_text">您现在应该会看到来自 Shelter 的通知。<b>请点击该通知</b>以完成设置过程。
+\n
+\n如果您没有看到通知，请确保您的设备未处于“请勿打扰”模式并尝试下拉通知中心。
+\n
+\n要重置 Shelter 并重新开始，您可以在设置中清除 Shelter 的数据。</string>
+
     <!-- Notifications -->
     <string name="notifications_important">Shelter 重要通知</string>
     <string name="finish_provision_title">点击这里完成 Shelter 初始化</string>
@@ -14,14 +55,16 @@
     <string name="service_auto_freeze_title">自动冻结等待中</string>
     <string name="service_auto_freeze_desc">Shelter 将会在您下次锁屏时自动冻结使用 \"解冻并运行\" 启动的应用。</string>
     <string name="service_auto_freeze_now">立刻冻结</string>
+    <string name="app_installing">正在安装……</string>
+
     <!-- Main UI -->
     <string name="fragment_profile_main">主用户</string>
     <string name="fragment_profile_work">Shelter</string>
     <string name="list_item_disabled">[已冻结] %s</string>
     <string name="batch_operation">批量操作</string>
+
     <!-- App Context Menu -->
-    <string name="search">搜索</string>
-    <string name="clone_to_work_profile">克隆到 Shelter (工作用户)</string>
+    <string name="clone_to_work_profile">克隆到 Shelter (工作资料)</string>
     <string name="clone_to_main_profile">克隆到主用户</string>
     <string name="uninstall_app">卸载</string>
     <string name="freeze_app">冻结</string>
@@ -31,20 +74,28 @@
     <string name="unfreeze_and_launch">解冻并运行</string>
     <string name="auto_freeze">自动冻结</string>
     <string name="allow_cross_profile_widgets">允许在主用户中创建小工具</string>
+    <string name="allow_cross_profile_interaction">允许跨资料交互</string>
+
     <!-- Action Bar Options Menu -->
+    <string name="search">搜索</string>
     <string name="freeze_all">批量冻结</string>
     <string name="create_freeze_all_shortcut">创建批量冻结快捷方式</string>
     <string name="freeze_all_shortcut">冻结</string>
     <string name="install_app_to_profile">安装 APK 到 Shelter</string>
-    <string name="install_app_to_profile_success">已成功在工作用户内安装 APK。</string>
+    <string name="install_app_to_profile_success">已成功在工作资料内安装 APK。</string>
     <string name="show_all">显示全部应用</string>
-    <string name="show_all_warning">对列表中默认隐藏的应用执行操作可能导致崩溃以及其他各种无法预料的行为。但是，当您的手机厂商没有正确在工作用户中开启所有必要的系统组件应用的时候，这个功能可以帮助您解决问题。如果您选择继续，您确保您了解您在做什么，Shelter 无法提供任何保证。</string>
+    <string name="show_all_warning">对列表中默认隐藏的应用执行操作可能导致崩溃以及其他各种无法预料的行为。但是，当您的手机厂商没有正确在工作资料中开启所有必要的系统组件应用的时候，这个功能可以帮助您解决问题。如果您选择继续，您确保您了解您在做什么，Shelter 无法提供任何保证。</string>
     <string name="documents_ui">打开文件管理器</string>
+
     <!-- Settings Options -->
     <string name="settings">设置</string>
     <string name="settings_interaction">交互</string>
     <string name="settings_cross_profile_file_chooser">文件穿梭</string>
     <string name="settings_cross_profile_file_chooser_desc">打开以后，您将可以且仅可以从系统的 Documents UI (启动器上的名称为 文件 或 下载) 或支持 Documents UI 的 APP 中 浏览 / 查看 / 选择 / 复制 Shelter 内的文件到主用户，反之亦然。这不会影响对文件系统的隔离。即使是支持 Documents UI 的 App 也只能临时获取您选择的文件的访问权限。</string>
+    <string name="settings_block_contacts_searching">阻止访问联系人</string>
+    <string name="settings_block_contacts_searching_desc">阻止主用户中的应用访问工作资料的联系人资料。</string>
+    <string name="settings_payment_stub">支付服务占位</string>
+    <string name="settings_payment_stub_desc">在主用户中启用一个虚假的 NFC 支付服务，让「设置 → NFC」下的「感应式付款」选项变为可用，从而可以选择工作资料中的支付应用。这绕过了 Android 的一个错误：如果主用户中没有支付应用，就无法选择工作资料中的支付应用。</string>
     <string name="settings_services">服务</string>
     <string name="settings_auto_freeze_service">自动冻结服务</string>
     <string name="settings_auto_freeze_service_desc">在您锁屏时，自动冻结您通过 \"解冻并运行\" 启动的应用。</string>
@@ -54,72 +105,611 @@
     <string name="settings_about">关于</string>
     <string name="settings_version">版本</string>
     <string name="settings_source_code">源代码</string>
+    <string name="settings_fork">Shelter Plus，作者 Essam</string>
+    <string name="settings_original_project">原版 Shelter，作者 Peter Cai (PeterCxy)</string>
+    <string name="settings_translate">翻译</string>
     <string name="settings_bug_report">Bug 报告</string>
+    <string name="settings_donate">支持 Shelter Plus</string>
+
     <!-- Toast Long Texts -->
-    <string name="device_admin_toast">Shelter 必须拥有设备管理员权限以正常工作，请再试一次</string>
-    <string name="provision_still_pending">正在为您准备 Shelter, 请稍候 …</string>
     <string name="provision_finished">Shelter 已初始化完成，正在启动 Shelter。如果 Shelter 没有自动启动，请您从启动器手动启动它。</string>
     <string name="msg_device_unsupported">权限不足 / 设备不兼容</string>
-    <string name="work_profile_not_found">工作用户不可用，请重新启动 Shelter 以重新初始化。</string>
-    <string name="work_profile_provision_failed">无法创建工作用户，您可以重启 Shelter 并再试一次。</string>
+    <string name="work_profile_not_found">工作资料不可用，请重新启动 Shelter 以重新初始化。</string>
+    <string name="work_profile_provision_failed">无法创建工作资料，您可以重启 Shelter 并再试一次。</string>
     <string name="work_mode_disabled">工作模式 (Work Mode) 已被您关闭，请开启后再启动 Shelter。</string>
     <string name="clone_success">应用 \"%s\" 克隆成功</string>
     <string name="uninstall_success">应用 \"%s\" 卸载成功</string>
     <string name="freeze_success">应用 \"%s\" 冻结成功</string>
     <string name="unfreeze_success">应用 \"%s\" 解冻成功</string>
-    <string name="clone_fail_system_app">无法将系统应用克隆到 Shelter 无权管理的用户下。</string>
-    <string name="uninstall_fail_system_app">无法在 Shelter 无权管理的用户中卸载系统应用。</string>
+    <string name="clone_fail_system_app">无法将系统应用克隆到 Shelter 无权管理的资料中。</string>
+    <string name="uninstall_fail_system_app">无法在 Shelter 无权管理的资料中卸载系统应用。</string>
     <string name="unsupported_launcher">无法在您的启动器上添加快捷方式，请联系开发者。</string>
     <string name="app_context_menu_title">%s 可用操作</string>
     <string name="freeze_all_success">所有在 \"自动冻结\" 列表中的应用都已经冻结成功。</string>
     <string name="shortcut_create_success">快捷方式已创建。</string>
     <string name="request_usage_stats">Shelter 需要 <b>使用情况数据</b> 来做这件事。请在按 \"确定\" 后出现的窗口中，对 <b>两个</b> Shelter都打开此权限。如果没有全部打开，该功能将无法正确运作。</string>
     <string name="launch_app_fail">无法启动没有用户界面的应用 %s。</string>
+    <string name="request_storage_manager">文件穿梭需要访问 <b>全部文件</b> 的权限。请在接下来的对话框中对 <b>两个 Shelter</b> (工作资料内 / 外) 都启用该权限。</string>
+    <string name="request_system_alert">文件穿梭需要 <b>悬浮窗</b> 权限才能在 Shelter 不在运行时正常启动。请在接下来的对话框中对 <b>两个 Shelter</b> (工作资料内 / 外) 都打开该权限。</string>
+
     <!-- MIUI -->
     <string name="miui_cannot_clone">目前无法在 MIUI 上克隆非系统应用。请先克隆您的系统应用商店 (如 <b>Play Store</b>) 然后从克隆的应用商店中安装应用。</string>
     <string name="continue_anyway">无视并继续</string>
-    <string name="app_installing">正在安装……</string>
-    <string name="request_storage_manager">File Shuttle 需要访问 <b>全部文件</b> 的权限。请在接下来的对话框中对 <b>两个 Shelter</b> (工作用户内 / 外) 都启用该权限。</string>
-    <string name="request_system_alert">File Shuttle 需要 <b>悬浮窗</b> 权限才能在 Shelter 不在运行时正常启动。请在接下来的对话框中对 <b>两个 Shelter</b> (工作用户内 / 外) 都打开该权限。</string>
-    <string name="settings_translate">翻译</string>
-    <string name="settings_block_contacts_searching">阻止访问联系人</string>
-    <string name="settings_block_contacts_searching_desc">阻止主用户中的应用访问工作用户的联系人资料。</string>
-    <string name="setup_wizard_welcome">欢迎来到 Shelter</string>
-    <string name="setup_wizard_permissions">关于权限的说明</string>
-    <string name="setup_wizard_please_wait">请稍等…</string>
-    <string name="setup_wizard_please_wait_text">我们正在尝试初始化工作档案并在您的设备上设置 Shelter。</string>
-    <string name="setup_wizard_failed">安装失败</string>
-    <string name="setup_wizard_action_required">需要采取的行动</string>
-    <string name="setup_wizard_ready_text">我们现在已准备好为您设置 Shelter。如果您的设备运行的是 Android 7 或更低版本，请首先确保您的设备是 <b> 不是 </b> 请勿打扰模式，因为您需要 <b> 点击通知 </b> 稍后完成设置过程。
-\n
-\n准备好后，单击“下一步”开始设置过程。</string>
-    <string name="setup_wizard_compatibility">兼容性</string>
-    <string name="setup_wizard_ready">准备好？</string>
-    <string name="setup_wizard_permissions_text">默认情况下，Shelter不会要求任何个人权限。然而，一旦你继续进行设置过程，Shelter将尝试设置一个工作档案，并成为此档案的<b>档案管理员</b>。
-\n
-\n这将授予Shelter在配置文件内的大量权限，与设备管理员的权限相当，尽管只限于配置文件内。为了实现Shelter的大部分功能成为档案管理员是必要的。
-\n
-\nShelter 的一些高级功能可能需要更多权限<b>外部</b>工作资料。当需要时，Shelter将在你启用相应的功能时单独要求这些权限。</string>
-    <string name="setup_wizard_failed_text">我们很遗憾地通知您，我们无法为您设置Shelter。
-\n
-\n如果您的设备已经有工作配置文件，无论是之前安装的Shelter所创建或者其他应用程序创建，您都必须在设置 -&gt; 帐户中删除该配置文件，然后 Shelter 才能继续。
-\n
-\n如果您没有手动取消设置，那么失败的最常见原因是系统被大量修改，或者 Shelter 与其他工作配置文件管理器之间存在冲突。 不幸的是，我们对此无能为力。
-\n
-\n单击下一步退出。</string>
-    <string name="setup_wizard_compatibility_text">Shelter是在类似AOSP的安卓衍生品上开发和测试的。这包括AOSP（安卓开源项目），谷歌安卓（在Pixels上），以及<b>大多数基于AOSP的开源定制ROM</b>，如LineageOS。如果你的手机正在运行上面列出的安卓衍生品之一，那么恭喜你！Shelter可能会正常工作。
-\n
-\nShelter可能会在你的设备上正确工作。 一些设备供应商在安卓代码库中引入了非常具有侵略性的定制，导致冲突、不兼容和意外行为。一些定制的ROM也会引入破坏兼容性的变化，但一般来说，与手机供应商引入的不兼容问题相比，这些情况更少发生。
-\n
-\nSheler只是一个进入系统所提供的工作档案功能的接口。如果系统提供的功能是坏的或不标准的，<b>Shelter不可能自己神奇地解决这个问题</b>。如果你目前使用的是供应商修改过的Android版本，而该版本已知会破坏工作档案，<b>你已经被警告了</b>。你可以继续进行，但不能保证Shelter在这些情况下的行为是正常的。</string>
-    <string name="setup_wizard_welcome_text">Shelter 是一个帮助你在独立的配置文件中运行其他 App 的应用程序。它基于 Android 的<b>工作档案</b>功能实现。
-\n
-\n点击 \"下一步\"，我们将向你提供更多关于 Shelter 的信息，并带领你完成设置。
-\n
-\n我们建议你仔细阅读以下所有的页面。</string>
-    <string name="setup_wizard_action_required_text">您现在应该会看到来自 Shelter 的通知。 <b> 请点击该通知 </b> 完成设置过程。
-\n
-\n如果您没有看到通知，请确保您的设备未处于“请勿打扰”模式并尝试下拉通知中心。
-\n
-\n要重置 Shelter 并重新开始，您可以在设置中清除 Shelter 的数据。</string>
+
+    <!-- Formats -->
+    <string name="format_minutes">%d 分钟</string>
+    <string name="settings_shizuku_clone">使用 Shizuku 克隆应用</string>
+    <string name="settings_shizuku_clone_desc">通过 Shizuku 让已安装的应用在另一个资料中可用，从而完成克隆，无需系统安装程序。如果你的系统安装程序在工作资料中不断要求确认或输入密码，却始终无法完成（例如 Honor MagicOS），请使用此选项。需要 Shizuku 正在运行，并会允许 ADB / Shizuku 访问工作资料。</string>
+    <string name="shizuku_not_running">Shelter 无法连接到 Shizuku。请先启动 Shizuku。如果它已经在运行，说明它是在 Shelter 之后启动的：请重启 Shelter 以连接它。你也可以改用系统安装程序。</string>
+    <string name="shizuku_restart_shelter">重启 Shelter</string>
+    <string name="shizuku_permission_denied">Shelter 未获准使用 Shizuku。</string>
+    <string name="shizuku_cloning">正在通过 Shizuku 克隆「%s」…</string>
+    <string name="shizuku_clone_failed">通过 Shizuku 克隆失败：\n\n%s</string>
+    <string name="shizuku_use_system_installer">使用系统安装程序</string>
+    <string name="install_failed">操作失败：%s</string>
+    <string name="settings_screenshot_sync">同步工作截图</string>
+    <string name="settings_screenshot_sync_desc">把在工作资料中截取的每张截图复制到个人资料的相册和剪贴板。开启期间，Shelter 会在两个资料中保持运行，并显示一条通知。</string>
+    <string name="screenshot_sync_needs_overlay">为了在你使用其他应用时把截图交给个人资料，工作资料中的 Shelter 需要<b>「显示在其他应用的上层」</b>权限。\n\n点按「确定」，如果列表中有<b>「工作」</b>标签页就打开它，为 <b>Shelter</b> 开启该权限，然后返回并重新开启此设置。</string>
+    <string name="screenshot_sync_notification_title">截图同步已开启</string>
+    <string name="screenshot_sync_notification_desc">工作截图会被复制到你个人资料的相册和剪贴板。</string>
+    <string name="settings_screen_unavailable">你的设备上没有这个设置界面。</string>
+    <string name="settings_work_profile">工作资料</string>
+    <string name="settings_page_sharing">资料间共享</string>
+    <string name="settings_page_sharing_desc">剪贴板、分享菜单、链接、来电显示</string>
+    <string name="settings_page_privacy">隐私与限制</string>
+    <string name="settings_page_privacy_desc">截图、相机、位置信息、安装、备份</string>
+    <string name="settings_page_security">锁定与安全</string>
+    <string name="settings_page_security_desc">工作资料锁屏、解锁失败后删除、重命名或删除资料</string>
+    <string name="settings_page_network">网络</string>
+    <string name="settings_page_network_desc">始终开启的 VPN、证书</string>
+    <string name="command_failed">操作没有成功：%s</string>
+    <string name="work_profile_unreachable">Shelter 暂时无法连接工作资料。请关闭 Shelter 后重新打开。</string>
+    <string name="category_clipboard">剪贴板</string>
+    <string name="category_share_menu">分享菜单</string>
+    <string name="category_links">链接</string>
+    <string name="category_other_sharing">其他</string>
+    <string name="category_work_apps_may">工作资料内部</string>
+    <string name="category_lockdown">限制</string>
+    <string name="category_backup">备份</string>
+    <string name="category_work_lock">工作资料锁屏</string>
+    <string name="category_profile">资料本身</string>
+    <string name="category_vpn">VPN</string>
+    <string name="category_certificates">证书</string>
+    <string name="policy_block_clipboard_out">禁止在外部粘贴工作内容</string>
+    <string name="policy_block_clipboard_out_desc">在工作应用中复制的内容将无法粘贴到个人应用中。从个人应用复制到工作应用仍然可以。</string>
+    <string name="policy_share_work_to_personal">工作应用可以分享到个人应用</string>
+    <string name="policy_share_work_to_personal_desc">个人应用会出现在工作应用的分享菜单中。</string>
+    <string name="policy_share_personal_to_work">个人应用可以分享到工作应用</string>
+    <string name="policy_share_personal_to_work_desc">工作应用会出现在个人应用的分享菜单中。关闭后，工作应用也将无法选取属于个人应用的文件。</string>
+    <string name="policy_links_work_to_personal_web">网页链接：从工作到个人</string>
+    <string name="policy_links_work_to_personal_web_desc">在工作应用中点按的网页链接可以在个人浏览器中打开。只有当工作资料没有自己的浏览器时，Android 才提供此功能。</string>
+    <string name="policy_links_work_to_personal_other">地图、邮件和电话链接：从工作到个人</string>
+    <string name="policy_links_personal_to_work_other">地图、邮件和电话链接：从个人到工作</string>
+    <string name="policy_links_other_desc">地址、电子邮件地址、电话号码和短信链接。</string>
+    <string name="policy_block_caller_id">在来电显示中隐藏工作联系人</string>
+    <string name="policy_block_caller_id_desc">来电时不再显示仅保存在工作资料中的联系人姓名。</string>
+    <string name="policy_allow_bluetooth_sharing">允许工作应用通过蓝牙分享</string>
+    <string name="policy_allow_bluetooth_sharing_desc">除非在这里允许，否则 Android 会在工作资料中阻止此操作。</string>
+    <string name="policy_block_notification_listeners">不让个人应用读取工作通知</string>
+    <string name="policy_block_notification_listeners_desc">拥有通知使用权的个人应用（例如手表应用）将无法再看到工作通知。</string>
+    <string name="policy_block_screenshots">禁止截图</string>
+    <string name="policy_block_screenshots_desc">无法对工作应用截图或录屏。这也会停止截图同步，因为已经没有可同步的内容。</string>
+    <string name="policy_block_camera">关闭相机</string>
+    <string name="policy_block_camera_desc">所有工作应用都无法使用相机。</string>
+    <string name="policy_block_location">关闭位置信息</string>
+    <string name="policy_block_location_desc">所有工作应用都无法读取你的位置。</string>
+    <string name="policy_block_printing">禁止打印</string>
+    <string name="policy_hide_lockscreen_notifications">在锁屏上隐藏工作通知的内容</string>
+    <string name="policy_hide_lockscreen_notifications_desc">锁屏上只显示收到了通知，不显示具体内容。</string>
+    <string name="policy_block_add_accounts">禁止添加账号</string>
+    <string name="policy_block_add_accounts_desc">无法在工作资料中添加或移除任何账号。</string>
+    <string name="policy_block_install_apps">禁止安装应用</string>
+    <string name="policy_block_install_apps_desc">在你关闭此项之前，无法向工作资料安装或克隆任何应用。</string>
+    <string name="policy_block_uninstall_apps">禁止卸载应用</string>
+    <string name="policy_block_uninstall_apps_desc">在你关闭此项之前，无法从工作资料中移除任何应用。</string>
+    <string name="policy_block_unknown_sources">禁止从应用商店以外安装</string>
+    <string name="policy_block_unknown_sources_desc">这也会阻止通过系统安装程序克隆。通过 Shizuku 克隆仍然可以。</string>
+    <string name="policy_backup_service">工作资料的 Android 备份</string>
+    <string name="policy_backup_service_desc">在这类资料中，Android 默认关闭备份。开启后是否真的会备份内容，取决于你手机的备份服务。</string>
+    <string name="security_set_work_lock">为工作资料设置单独的锁屏</string>
+    <string name="security_set_work_lock_desc">打开系统界面，为工作应用选择单独的 PIN 码、图案或密码。</string>
+    <string name="security_lock_now">立即锁定工作资料</string>
+    <string name="security_lock_now_desc">用工作资料锁屏锁住工作应用。如果工作资料没有自己的锁屏，则会改为锁定整部手机。</string>
+    <string name="security_locked">工作资料已锁定</string>
+    <string name="security_wipe_after_failures">多次解锁失败后删除工作资料</string>
+    <string name="security_wipe_never">永不</string>
+    <string name="security_wipe_after_n">工作资料锁屏输错 %d 次后</string>
+    <string name="security_rename_profile">重命名工作资料</string>
+    <string name="security_rename_profile_desc">Android 在设置中为它显示的名称。</string>
+    <string name="security_rename_profile_hint">新名称</string>
+    <string name="security_renamed">工作资料已重命名</string>
+    <string name="security_delete_profile">删除工作资料</string>
+    <string name="security_delete_profile_desc">删除该资料及其中的所有应用和文件。</string>
+    <string name="security_delete_profile_warning">这会删除工作资料及其中的一切：应用、应用数据、照片和文件。此操作无法撤销。\n\n请先把想保留的东西复制出来：使用文件管理器（它有工作资料标签页），或者把文件分享到「发送到个人资料」。</string>
+    <string name="security_delete_profile_continue">继续</string>
+    <string name="security_delete_profile_confirm">确定现在删除工作资料吗？</string>
+    <string name="security_delete_profile_yes">删除</string>
+    <string name="security_profile_deleted">工作资料已删除</string>
+    <string name="network_always_on_vpn">工作资料的始终开启的 VPN</string>
+    <string name="network_always_on_vpn_off">关闭</string>
+    <string name="network_always_on_vpn_on">%s</string>
+    <string name="network_always_on_vpn_on_lockdown">%s，未连接时不允许任何流量</string>
+    <string name="network_no_vpn_apps">工作资料中没有 VPN 应用。工作资料有自己的 VPN，与个人资料的 VPN 相互独立。请先把你的 VPN 应用克隆到工作资料中。</string>
+    <string name="network_vpn_lockdown_question">在此 VPN 未连接时，屏蔽工作应用的所有流量吗？</string>
+    <string name="network_vpn_lockdown_yes">无 VPN 时屏蔽</string>
+    <string name="network_vpn_lockdown_no">无 VPN 时允许</string>
+    <string name="network_vpn_settings">工作资料的 VPN 设置</string>
+    <string name="network_vpn_settings_desc">打开工作资料的系统设置界面。</string>
+    <string name="network_install_ca">安装 CA 证书</string>
+    <string name="network_install_ca_desc">选择一个证书文件（PEM 或 DER）。之后工作应用会信任它。</string>
+    <string name="network_installed_ca">已安装的证书</string>
+    <plurals name="network_ca_count">
+        <item quantity="other">%d 个证书</item>
+    </plurals>
+    <string name="network_no_ca">尚未安装任何证书。</string>
+    <string name="network_remove_all_ca">全部移除</string>
+    <string name="network_ca_too_large">该文件太大，不可能是证书。</string>
+    <string name="network_ca_installed">已安装：%s</string>
+
+    <!-- App management -->
+    <string name="list_item_suspended">[已暂停] %s</string>
+    <string name="list_item_not_installed">[未开启] %s</string>
+    <string name="unfreeze_all">全部解冻</string>
+    <string name="groups">分组</string>
+    <string name="groups_empty">还没有分组。在 Shelter 标签页中长按一个应用，选中应该放在一起的应用，然后选择「添加到分组」。之后就可以一次性冻结或解冻整个分组。</string>
+    <plurals name="group_entry">
+        <item quantity="other">%1$s（%2$d 个应用）</item>
+    </plurals>
+    <string name="group_new">新建分组…</string>
+    <string name="group_name_hint">名称，例如「银行」</string>
+    <string name="group_added">已添加到「%s」</string>
+    <string name="group_freeze">冻结分组</string>
+    <string name="group_unfreeze">解冻分组</string>
+    <string name="group_members">此分组中的应用</string>
+    <string name="group_delete">删除分组</string>
+    <string name="group_deleted">已删除分组「%s」。其中的应用未受影响。</string>
+    <string name="sort_filter">排序与筛选</string>
+    <string name="sort_title">排序</string>
+    <string name="filter_title">显示</string>
+    <string-array name="sort_modes">
+        <item>按名称，已冻结的排在后面</item>
+        <item>按名称</item>
+        <item>按名称，已冻结的排在前面</item>
+        <item>最近安装或更新的排在前面</item>
+    </string-array>
+    <string-array name="filter_modes">
+        <item>所有应用</item>
+        <item>仅已冻结的应用</item>
+        <item>未冻结的应用</item>
+        <item>仅已暂停的应用</item>
+        <item>你安装的应用（不含系统应用）</item>
+    </string-array>
+    <string name="essentials">开启系统应用</string>
+    <string name="essentials_title">工作资料中缺少的应用</string>
+    <string name="essentials_turn_on">开启</string>
+    <string name="essentials_all_on">常用的系统应用（文件、相机、相册、通讯录、浏览器、日历、时钟、电话、键盘）已在工作资料中开启。</string>
+    <string name="essentials_none">在这部手机上没有找到常用类型的系统应用。</string>
+    <plurals name="essentials_done">
+        <item quantity="other">已在工作资料中开启 %d 个应用</item>
+    </plurals>
+    <string name="essential_files">文件</string>
+    <string name="essential_camera">相机</string>
+    <string name="essential_gallery">相册</string>
+    <string name="essential_contacts">通讯录</string>
+    <string name="essential_browser">浏览器</string>
+    <string name="essential_calendar">日历</string>
+    <string name="essential_clock">时钟</string>
+    <string name="essential_phone">电话</string>
+    <string name="essential_settings">设置</string>
+    <string name="essential_keyboard">键盘</string>
+    <string name="freeze_help">冻结有什么作用</string>
+    <string name="freeze_help_text">已冻结：应用被彻底关闭。它无法运行、无法自行启动、无法显示通知或使用流量，图标也会从主屏幕上消失。不会删除任何东西：解冻后一切照旧。这比「强行停止」更彻底，因为应用可以自行重新启动来撤销强行停止。\n\n已暂停：应用同样无法运行或发出通知，但它的图标、小部件和设置都保留在原处。图标会变灰，打开时会显示一条提示。如果你不希望主屏幕每次都被打乱，就用这个。\n\n自动冻结：你标记的应用会在屏幕锁定后自动冻结。\n\n已冻结或已暂停的应用收不到消息。不要冻结你需要接收消息的应用。</string>
+    <string name="batch_select_all">全选</string>
+    <string name="batch_freeze">冻结</string>
+    <string name="batch_unfreeze">解冻</string>
+    <string name="batch_suspend">暂停（保留图标）</string>
+    <string name="batch_unsuspend">恢复</string>
+    <string name="batch_add_to_group">添加到分组…</string>
+    <string name="batch_auto_freeze">加入自动冻结</string>
+    <string name="batch_nothing_to_do">所选应用都无法这样处理（系统应用无法移除）。</string>
+    <plurals name="batch_frozen">
+        <item quantity="other">已冻结 %d 个应用</item>
+    </plurals>
+    <plurals name="batch_unfrozen">
+        <item quantity="other">已解冻 %d 个应用</item>
+    </plurals>
+    <plurals name="batch_suspended">
+        <item quantity="other">已暂停 %d 个应用</item>
+    </plurals>
+    <plurals name="batch_unsuspended">
+        <item quantity="other">已恢复 %d 个应用</item>
+    </plurals>
+    <plurals name="batch_auto_freeze_done">
+        <item quantity="other">已将 %d 个应用加入自动冻结</item>
+    </plurals>
+    <string name="suspend_app">暂停（保留图标）</string>
+    <string name="unsuspend_app">恢复</string>
+    <string name="manage_app">管理…</string>
+    <string name="move_to_work_profile">移到工作资料</string>
+    <string name="move_to_work_profile_desc">「%s」会被克隆到工作资料中，然后 Android 会询问是否从个人资料中卸载它。\n\n只有应用本身会被移动，数据无法移动：工作资料中的副本从零开始，个人副本的数据会在卸载时被删除。</string>
+    <string name="next_steps_title">「%s」已在工作资料中</string>
+    <string name="next_step_shortcut">在主屏幕上添加快捷方式</string>
+    <string name="next_step_manage">检查它的权限和设置</string>
+    <string name="next_step_keyboard">在工作资料中把它用作键盘</string>
+    <string name="next_steps_done">完成</string>
+    <string name="next_steps_never">不再显示</string>
+    <string name="manage_unavailable">在工作资料中找不到此应用。</string>
+    <string name="manage_about">关于</string>
+    <string name="manage_version">%1$s\n版本 %2$s</string>
+    <string name="manage_updates">更新</string>
+    <string name="manage_updates_shared">这与你个人资料中的应用是同一个应用，在手机上只存储一份。它更新时，两边会一起更新。只有数据是分开的。</string>
+    <string name="manage_updates_work_only">此应用只存在于工作资料中。它由工作资料内的应用商店更新，或者通过向工作资料安装更新的版本来更新。</string>
+    <string name="manage_app_info">工作副本的系统应用信息</string>
+    <string name="manage_app_info_desc">工作资料中副本的存储、电池、权限和强行停止。</string>
+    <string name="manage_notifications">工作副本的通知</string>
+    <string name="manage_notifications_desc">打开工作资料中副本的通知设置。</string>
+    <string name="manage_state">控制</string>
+    <string name="manage_is_frozen">此应用已冻结</string>
+    <string name="manage_is_frozen_desc">请先在应用列表中解冻它，才能暂停或重启它。</string>
+    <string name="manage_suspended">已暂停</string>
+    <string name="manage_suspended_desc">应用无法打开，也不会发出任何通知，但会保留图标、小部件和设置。</string>
+    <string name="manage_suspend_refused">Android 不允许暂停此应用。</string>
+    <string name="manage_restart">重启应用</string>
+    <string name="manage_restart_desc">停止应用正在运行的一切。下次打开时它会全新启动。</string>
+    <string name="manage_restart_done">已停止「%s」</string>
+    <string name="manage_reset">重置应用</string>
+    <string name="manage_reset_desc">删除工作资料中副本的数据。个人副本不受影响。</string>
+    <string name="manage_reset_confirm">要删除「%s」在工作资料中的所有数据吗？该副本的账号、设置和文件都会丢失。此操作无法撤销。</string>
+    <string name="manage_reset_button">删除数据</string>
+    <string name="manage_reset_done">正在删除「%s」的数据</string>
+    <string name="manage_uninstall_blocked">防止卸载</string>
+    <string name="manage_uninstall_blocked_desc">在你关闭此项之前，工作资料中的副本无法被卸载。</string>
+    <string name="manage_calendar">在个人资料中显示它的工作日历</string>
+    <string name="manage_calendar_desc">适用于日历应用：让个人资料中的同一应用显示工作资料中的日程。</string>
+    <string name="manage_permissions">权限</string>
+    <string name="manage_permissions_hint">替应用做决定，而不是等它来询问。Android 允许 Shelter 拒绝任何权限，但不允许它授予相机、麦克风、位置信息或身体传感器权限：这些仍需在应用询问时由你自己允许。</string>
+    <string name="permission_state_default">让应用询问</string>
+    <string name="permission_state_granted">始终允许</string>
+    <string name="permission_state_denied">始终拒绝</string>
+    <string name="permission_now_granted">当前已允许</string>
+    <string name="permission_now_denied">当前未允许</string>
+    <string name="permission_policy">工作应用请求权限时</string>
+    <string name="permission_policy_prompt">询问我（默认）</string>
+    <string name="permission_policy_deny">自动拒绝</string>
+    <string name="permission_policy_grant">自动允许（相机、麦克风、位置信息和传感器除外）</string>
+
+    <!-- Automation -->
+    <string name="settings_page_automation">自动化</string>
+    <string name="settings_page_automation_desc">按计划、重启后或屏幕关闭一段时间后冻结；图块、快捷方式以及由其他应用控制。</string>
+    <string name="automation_category_what">冻结哪些应用</string>
+    <string name="automation_scope">自动化作用的应用</string>
+    <plurals name="automation_scope_list">
+        <item quantity="other">自动冻结列表（%d 个应用）</item>
+    </plurals>
+    <string name="automation_scope_all">你在工作资料中安装的所有应用</string>
+    <string name="automation_scope_hint">在 Shelter 标签页中，通过应用的菜单把它加入自动冻结列表。系统应用和正在使用的键盘永远不会被自动冻结。</string>
+    <string name="automation_category_when">何时</string>
+    <string name="automation_on_boot">重启后冻结</string>
+    <string name="automation_on_boot_desc">手机开机后，在你打开 Shelter 之前，上述功能都不会运行。</string>
+    <string name="automation_schedule_freeze">每天冻结的时间</string>
+    <string name="automation_schedule_unfreeze">每天解冻的时间</string>
+    <string name="automation_screen_off">屏幕关闭多久后冻结</string>
+    <string name="automation_off">关闭</string>
+    <string name="automation_switch_off">关闭</string>
+    <plurals name="automation_minutes">
+        <item quantity="other">%d 分钟</item>
+    </plurals>
+    <string name="automation_timing_hint">在某些手机上，手机闲置时 Android 会把这些操作推迟几分钟执行。「屏幕关闭」会在工作资料中显示一条静默的 Shelter 通知，正是靠它才能察觉屏幕的状态。</string>
+    <string name="automation_notification_title">自动冻结已开启</string>
+    <string name="automation_notification_desc">Shelter 正按「自动化」中的设置，留意屏幕关闭或离开工作应用。</string>
+    <string name="automation_category_api">其他应用</string>
+    <string name="automation_api">允许其他应用控制 Shelter</string>
+    <string name="automation_api_desc">开启后，MacroDroid、Tasker 等应用就可以冻结、解冻、启动和锁定。默认关闭：开启期间，手机上的任何应用都能发送这些请求。</string>
+    <string name="automation_api_help">如何在 MacroDroid 或 Tasker 中使用</string>
+    <string name="automation_api_help_desc">操作列表及其参数。</string>
+    <string name="automation_api_copy">复制</string>
+    <string name="automation_api_text">发送一个目标为「Activity」的 Intent，包名 net.typeblog.shelter，类名 net.typeblog.shelter.ui.ApiActivity，操作为以下之一：\n\nnet.typeblog.shelter.api.FREEZE_ALL\n（自动冻结列表）\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n（你在工作资料中安装的所有应用，正在使用的键盘除外）\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra「package」（文本）：应用的包名。UNFREEZE_APP 还可接收「minutes」（整数），在这段时间后再次冻结该应用。\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra「group」（文本）：分组名称。\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
+    <string name="api_not_allowed">Shelter：其他应用的控制已关闭（设置 → 自动化）。</string>
+    <string name="api_no_such_group">Shelter：没有这个名称的分组。</string>
+    <string name="api_unfrozen">已解冻 %d 个应用</string>
+    <string name="api_frozen">已冻结 %d 个应用</string>
+    <string name="api_screenshot_sync_on">截图同步已开启</string>
+    <string name="api_screenshot_sync_off">截图同步已关闭</string>
+    <string name="shortcut_freeze_and_lock">全部冻结并锁定</string>
+    <string name="shortcut_freeze_and_lock_short">冻结并锁定</string>
+    <string name="tile_screenshot_sync">工作截图同步</string>
+    <string name="timed_unfreeze">限时解冻…</string>
+    <string name="timed_unfreeze_title">解冻「%s」的时长</string>
+    <string name="timed_unfreeze_done">「%s」已解冻，到时会自动重新冻结</string>
+    <string-array name="timed_unfreeze_choices">
+        <item>15 分钟</item>
+        <item>1 小时</item>
+        <item>4 小时</item>
+        <item>12 小时</item>
+    </string-array>
+
+    <!-- Lock, disguise, uninstall protection -->
+    <string name="category_shelter_itself">Shelter 本身</string>
+    <string name="app_lock_title">解锁 Shelter</string>
+    <string name="app_lock_launch_title">解锁以打开工作应用</string>
+    <string name="app_lock_subtitle">使用指纹、面容或屏幕锁</string>
+    <string name="app_lock_shelter">锁定 Shelter</string>
+    <string name="app_lock_shelter_desc">打开 Shelter 前要求验证指纹、面容或屏幕锁。</string>
+    <string name="app_lock_launch">锁定通过 Shelter 打开的工作应用</string>
+    <string name="app_lock_launch_desc">在快捷方式、图块或其他应用解冻或打开工作应用之前要求验证。配合自动冻结，这就相当于应用锁：已冻结的应用无法通过其他任何方式打开。</string>
+    <string name="app_lock_unavailable">请先为手机设置屏幕锁。Shelter 使用的是手机自带的验证。</string>
+    <string name="disguise">在主屏幕上伪装 Shelter</string>
+    <string name="disguise_desc">在桌面上把 Shelter 显示为带计算器图标的「计算器」。系统的应用列表仍会显示它的真实名称，伪装期间图标上的快捷方式会被隐藏。</string>
+    <string name="disguise_changed">完成。Shelter 现在会关闭：请从它的新图标重新打开。桌面可能需要几秒钟才会显示变化，主屏幕上的图标可能需要重新放置。</string>
+    <string name="disguise_label">计算器</string>
+    <string name="uninstall_guard">防止 Shelter 被卸载</string>
+    <string name="uninstall_guard_desc">如果不小心从个人资料中卸载了 Shelter，工作资料就会失去它的管理者。开启后，Android 会拒绝卸载 Shelter。Shelter 不会因此获得任何额外权限。</string>
+    <string name="uninstall_guard_explanation">这不需要任何权限。它只会让 Android 拒绝卸载 Shelter，直到你在 Shelter 的设置中关闭保护。</string>
+
+    <!-- Sending things to the other profile -->
+    <string name="send_to_work">发送到工作资料</string>
+    <string name="send_to_personal">发送到个人资料</string>
+    <string name="open_in_work">在工作资料中打开</string>
+    <string name="open_in_personal">在个人资料中打开</string>
+    <string name="category_transfer">分享菜单中的 Shelter</string>
+    <string name="transfer_share_entry">「发送到工作资料 / 个人资料」</string>
+    <string name="transfer_share_entry_desc">把 Shelter 添加到每个应用的分享菜单中。文件会保存到另一个资料的 Shelter 文件夹（Pictures、Movies、Music 或 Download），文本会放到它的剪贴板。</string>
+    <string name="transfer_link_entry">「在工作资料 / 个人资料中打开」</string>
+    <string name="transfer_link_entry_desc">把 Shelter 添加到网页链接的分享菜单和「打开方式」列表中，以便在另一个资料的浏览器中打开链接。直接点按链接时，Android 会直接打开你的默认浏览器；要看到这个选项，请使用「分享」或「打开方式」。</string>
+    <string name="transfer_nothing">此次分享中没有 Shelter 可以发送的内容。</string>
+    <string name="transfer_what_text">这段文本</string>
+    <plurals name="transfer_what_files">
+        <item quantity="other">%d 个文件</item>
+    </plurals>
+    <string name="transfer_confirm_files">把 %1$s 复制到另一个资料的「%2$s」文件夹吗？</string>
+    <string name="transfer_confirm_text">把 %1$s 放到另一个资料的剪贴板上吗？</string>
+    <string name="transfer_delete_originals">之后删除原件（移动）</string>
+    <string name="transfer_send">发送</string>
+    <string name="transfer_sending">正在发送…</string>
+    <string name="transfer_receiving">正在接收…</string>
+    <string name="transfer_text_received">已复制到此资料的剪贴板</string>
+    <string name="transfer_needs_android_10">接收文件需要 Android 10 或更高版本。</string>
+    <plurals name="transfer_received">
+        <item quantity="other">已将 %1$d 个文件保存到「%2$s」文件夹</item>
+    </plurals>
+    <string name="transfer_received_partly">已保存 %1$d 个文件（共 %2$d 个）。其余文件无法读取。</string>
+    <plurals name="transfer_delete_failed">
+        <item quantity="other">有 %d 个原件无法删除：它们的来源应用不允许这样做。</item>
+    </plurals>
+    <string name="open_link_none">这里没有可以打开的网页链接。</string>
+    <string name="open_link_no_browser">此资料中没有可用来打开链接的浏览器。</string>
+
+    <!-- Sync options -->
+    <string name="category_sync">从工作资料同步</string>
+    <string name="sync_recordings">同时同步录屏</string>
+    <string name="sync_recordings_desc">在工作应用中录制的屏幕录像会像截图一样，复制到个人资料的同一文件夹。需要开启「同步工作截图」。</string>
+    <string name="sync_folders">更多要同步的文件夹</string>
+    <string name="sync_folders_desc">你所选文件夹中的新照片和视频会复制到个人资料的同一文件夹。</string>
+    <string name="sync_folders_none">工作资料中还没有包含照片或视频的文件夹。</string>
+    <string name="sync_delete">只保留一份</string>
+    <string name="sync_delete_desc">副本到达个人资料后，删除工作资料中的那一份。</string>
+    <string name="sync_delete_needs_access">只有当 Shelter 拥有工作资料中的「所有文件访问权限」时，Android 才允许它删除其他应用拍摄的图片。在你允许之前，两份都会保留。</string>
+    <string name="sync_delete_open_settings">打开该设置</string>
+
+    <!-- Shizuku extras -->
+    <string name="apk_install_preparing">正在读取文件…</string>
+    <string name="apk_install_installing">正在安装到工作资料…</string>
+    <string name="apk_install_failed">无法安装该应用</string>
+    <string name="apk_install_no_apk">此文件中没有 APK。</string>
+    <string name="apk_install_not_apk">请选择 APK 文件，或拆分 APK 安装包（.apks、.xapk、.apkm）。</string>
+    <string name="apk_install_bundle_needs_shizuku">拆分 APK 安装包（.apks、.xapk、.apkm）只能通过 Shizuku 安装。请启动 Shizuku，并在 Shelter 的设置中开启「使用 Shizuku 克隆应用」。</string>
+    <string name="personal_freeze">在此冻结（Shizuku）</string>
+    <string name="personal_unfreeze">在此解冻（Shizuku）</string>
+    <string name="manage_keyboard">在工作资料中用作键盘</string>
+    <string name="manage_keyboard_desc">开启此键盘并为工作应用选用它。Shizuku 运行时会自动完成；否则会打开工作资料的键盘列表。</string>
+    <string name="manage_keyboard_manual">请在此列表中开启该键盘，然后把它选为工作键盘。</string>
+    <string name="manage_keyboard_done">「%s」现在是工作资料的键盘</string>
+
+    <!-- Internet block, VPN status, data usage -->
+    <string name="category_internet">工作应用的网络</string>
+    <string name="net_vpn_status">当前 VPN 状态</string>
+    <string name="net_vpn_status_desc">个人资料：%1$s。工作资料：%2$s。</string>
+    <string name="net_vpn_on">使用 VPN</string>
+    <string name="net_vpn_off">未使用 VPN</string>
+    <string name="net_vpn_warning">你的个人应用通过 VPN 上网，工作应用却没有。工作资料有自己的 VPN：个人资料中的 VPN 覆盖不到它。</string>
+    <string name="net_block_all">切断整个工作资料的网络</string>
+    <string name="net_block_all_desc">在你关闭此项之前，所有工作应用都无法联网。Shelter 通过充当该资料的 VPN 来实现这一点，因此无法与工作资料中的真实 VPN 同时使用。</string>
+    <string name="net_block_apps">禁止所选工作应用联网</string>
+    <string name="net_block_apps_desc">只有你选择的应用会断网。使用同一个 VPN 位置。</string>
+    <plurals name="net_block_apps_count">
+        <item quantity="other">%d 个应用无法联网</item>
+    </plurals>
+    <string name="net_block_session">Shelter 断网</string>
+    <string name="net_block_notification_title">断网已开启</string>
+    <string name="net_block_notification_desc">Shelter 正在阻止你选择的工作应用联网。</string>
+    <string name="network_always_on_vpn_block">关闭（VPN 位置已被 Shelter 的断网功能占用）</string>
+    <string name="net_data_usage">工作应用的流量使用</string>
+    <string name="net_data_usage_desc">按应用统计，最近 30 天。</string>
+    <string name="net_data_usage_none">最近 30 天内没有工作应用使用过流量。</string>
+    <string name="net_data_usage_line">Wi-Fi %1$s · 移动数据 %2$s</string>
+
+    <!-- Overview, backup and help -->
+    <string name="settings_page_tools">概览、备份与帮助</string>
+    <string name="settings_page_tools_desc">已设置的内容、Shelter 设置的导出与导入，以及通知延迟的帮助。</string>
+    <string name="tools_category_overview">概览</string>
+    <string name="tools_dashboard">工作资料一览</string>
+    <string name="tools_dashboard_desc">应用、锁定、限制、网络和同步。</string>
+    <string name="dashboard_apps">应用：工作资料中已安装 %1$d 个（含系统应用），已冻结 %2$d 个，已暂停 %3$d 个。</string>
+    <string name="dashboard_auto_freeze">自动冻结列表：%1$d 个应用。分组：%2$d 个。</string>
+    <string name="dashboard_lock_unified">锁定：工作资料使用手机的屏幕锁。</string>
+    <string name="dashboard_lock_separate">锁定：工作资料有自己的锁屏。</string>
+    <string name="dashboard_policies">与默认值不同的限制：%1$d 项。自动冻结规则：%2$d 条。</string>
+    <string name="dashboard_net_all">网络：整个工作资料已断网。</string>
+    <string name="dashboard_net_some">网络：部分工作应用已被禁止联网。</string>
+    <string name="dashboard_vpn">网络：始终开启的 VPN 为 %s。</string>
+    <string name="dashboard_net_normal">网络：工作应用使用普通连接，没有自己的 VPN。</string>
+    <string name="dashboard_sync_on">截图同步：开启。</string>
+    <string name="dashboard_sync_off">截图同步：关闭。</string>
+    <string name="tools_whats_new">此版本的新功能</string>
+    <string name="whats_new_text">Shelter Plus 是 Essam 修复了 Honor / MagicOS 问题的 Shelter。在这些修复之外，它还新增了：\n\n• 工作资料的共享、隐私、锁定和网络设置页面\n• 全部解冻、多选应用、分组、暂停应用、每个应用的权限规则页面\n• 按计划、重启后、指定时间后或屏幕关闭一段时间后冻结\n• 快捷设置图块、图标上的快捷方式，以及供 MacroDroid 或 Tasker 使用的操作\n• Shelter 锁和工作应用打开锁、图标伪装、防卸载保护\n• 分享菜单中的「发送到工作资料 / 个人资料」，以及在另一个资料中打开链接\n• 同步录屏和更多文件夹\n• 配合 Shizuku：安装 APK 文件和拆分 APK 安装包、冻结个人应用、切换工作键盘\n• 切断工作应用的网络、按应用统计流量\n• 导出和导入这些设置\n\n1.9.1-honor6 新增：\n\n• 离开应用一段时间后冻结它，每个应用可单独设定规则\n• 工作资料占用的存储空间，总计及按应用\n• 选择哪些个人应用可以读取工作通知\n• 带选择器的 MacroDroid 和 Tasker 插件，以及现成的配方\n• 「在工作资料中设置我的 VPN」\n• 快捷方式：每个所选应用一个，并可找回主屏幕上丢失的快捷方式\n• 个人应用可以选取工作文件；把个人文件夹复制到工作资料；把个人文件夹同步到工作资料\n• 把所有工作文件复制出来，删除资料前也可以\n• 能自动完成设置的文件穿梭\n• 只需确认一次的「删除工作资料」图块\n\n1.9.1-honor7 新增：\n\n• 应用现在叫做 Shelter Plus\n• 已修复：工作应用的流量统计、VPN 状态、通过文件穿梭删除文件夹\n\n新增：Plus 标签页\n\n• 模式（工作、周末、儿童），可手动、按计划或按规则切换成组的应用\n• 专注时段、每日限额、就寝时间和每周报告\n• 隔离那些不得不用却信不过的应用：权限、仅在打开时联网、无痕、一次性应用、追踪器扫描\n• 双开账号、从第二个副本获取验证码、手表通知、静音应用和通知历史\n• 工作应用的广告和追踪器过滤（带日志）；每个应用的联网时段；VPN 检查\n• 文件、应用和安装助手，规则，链接和 NFC 标签，MacroDroid 和 Tasker 条件\n• 统计与成就、主题、列表样式、简洁视图、破壳蛋\n• 健康检查、帮助页面、全部设置搜索\n• 一键从 GitHub 更新（仅在你要求时，或开启后每天一次）\n• 全新的外观和插图，以及新增的 12 种语言\n\n要从原版 Shelter 迁移？Shelter Plus Switcher 应用会先保存你的工作应用列表。\n\n从旧版本更新后，请重启一次手机：在此之前，Android 会拒绝与锁定相关的设置。</string>
+    <string name="tools_category_backup">备份</string>
+    <string name="tools_export">导出 Shelter 的设置</string>
+    <string name="tools_export_desc">自动冻结列表、分组、开关、限制、自动化和同步选项，保存为一个文件。不含应用和应用数据。</string>
+    <string name="tools_export_done">已保存</string>
+    <string name="tools_import">导入设置</string>
+    <string name="tools_import_desc">从在此处导出的文件导入。</string>
+    <string name="tools_import_invalid">这不是 Shelter 导出的设置文件。</string>
+    <string name="tools_import_confirm">此文件中的设置将替换当前设置，包括对工作资料的限制。Shelter 锁和工作资料锁屏不受影响。</string>
+    <string name="tools_import_button">导入</string>
+    <string name="tools_import_done">已导入 %d 项设置</string>
+    <string name="tools_export_apps">导出工作应用列表</string>
+    <string name="tools_export_apps_desc">一个文本文件，列出你在工作资料中安装的应用，可作为换新手机时的清单。应用数据无法导出。</string>
+    <string name="tools_category_help">帮助</string>
+    <string name="tools_notifications">工作通知延迟或收不到</string>
+    <string name="tools_notifications_desc">需要检查的内容，以及直达工作资料中相应界面的快捷入口。</string>
+    <string name="tools_notifications_text">1. 已冻结或已暂停的应用收不到任何东西。这正是冻结的用途。\n\n2. 省电：在工作资料中，每个应用都有自己的电池设置。请把该应用设为不受限制 / 手动管理（在 Honor 上还要为它设置「应用启动管理」）。下方按钮会打开工作资料的电池列表。\n\n3. 工作资料必须处于开启状态：如果在快捷设置中暂停了工作应用，其中的一切都不会运行。\n\n4. 某些推送服务还需要工作资料中也有应用商店或 Play 服务。</string>
+    <string name="tools_notifications_battery">电池列表</string>
+    <string name="tools_notifications_settings">工作设置</string>
+    <string name="tools_watch">智能手表与工作通知</string>
+    <string name="tools_watch_desc">为什么工作资料中的手表应用什么都看不到，以及可行的替代方法。</string>
+    <string name="tools_watch_text">Android 不允许工作资料中的应用读取通知，所以装在那里的手表应用什么也显示不了。\n\n可行的方法：把手表应用留在个人资料中。拥有通知使用权的个人应用也能看到工作通知，除非在「资料间共享」中开启了「不让个人应用读取工作通知」。保持该项关闭，工作通知就能到达手表。</string>
+    <string name="tools_quiet">Shelter 在工作资料中的通知</string>
+    <string name="tools_quiet_desc">打开工作资料中 Shelter 的通知设置，可以在那里将其静音或隐藏。</string>
+    <string name="tools_share_log">分享调试日志</string>
+    <string name="tools_share_log_desc">通过你选择的应用发送 Shelter 的日志文件，用于排查问题。其中只列出应用名称和 Shelter 执行过的操作，不含你应用内部的任何内容。</string>
+    <string name="tools_share_log_empty">还没有日志。</string>
+
+    <!-- Widget and small helpers -->
+    <string name="widget_label">Shelter 工作应用</string>
+    <string name="widget_description">你的工作应用。点按一个即可解冻并打开它。</string>
+    <string name="widget_empty">打开一次 Shelter，这里就会显示你的工作应用。</string>
+    <string name="manage_autofill">在工作资料中用作密码管理器</string>
+    <string name="manage_autofill_desc">工作资料有自己的自动填充设置。这会打开它，以便你在那里选择应用。</string>
+    <string name="security_delete_profile_files">打开工作文件</string>
+    <string name="setup_manual_title">手动设置</string>
+    <string name="setup_manual_text">通常导致自动设置失败的原因：已经存在一个工作资料、手机自带的「应用分身」/「双开应用」或私密空间，或者手机厂商移除了工作资料功能。\n\n借助电脑和 USB 调试，可以手动创建资料：\n\nadb shell pm create-user --profileOf 0 --managed Shelter\n（它会输出一个数字；在下面用它代替 N）\n\nadb shell pm install-existing --user N net.typeblog.shelter\n\nadb shell dpm set-profile-owner --user N net.typeblog.shelter/.receivers.ShelterDeviceAdminReceiver\n\nadb shell am start-user N\n\nadb shell am start --user N -n net.typeblog.shelter/.ui.DummyActivity -a net.typeblog.shelter.action.FINALIZE_PROVISION\n\n然后重新打开 Shelter：它会找到该资料并连接。</string>
+
+    <!-- Freeze after leaving an app, per-app rules, storage -->
+    <string name="automation_close">离开应用后冻结它</string>
+    <string name="automation_close_now">立即</string>
+    <string name="automation_close_hint">「离开」指切换到其他应用、返回主屏幕或关闭屏幕。「立即」会等待大约十秒，这样分享面板或权限询问不会被算作离开。每个应用都可以在它的管理页面上设置自己的规则。</string>
+    <string name="access_open_settings">打开设置</string>
+    <string name="access_granted">已通过 Shizuku 开启访问权限。</string>
+    <string name="access_usage_close">为了察觉你离开了某个工作应用，Shelter 需要工作资料中的「使用情况访问权限」。在下一个界面中，选择 Shelter（带工作标志的那个）并允许。</string>
+    <string name="access_usage_storage">Android 只会把其他应用占用的存储空间告诉拥有「使用情况访问权限」的应用。在下一个界面中，选择 Shelter（带工作标志的那个）并允许。</string>
+    <string name="access_usage_missing">尚未生效：Shelter 在工作资料中没有使用情况访问权限。点按以重新选择并允许。</string>
+    <string name="manage_rule">此应用的自动冻结</string>
+    <string name="manage_rule_default">遵循「自动化」设置</string>
+    <string name="manage_rule_never">永不自动冻结</string>
+    <string name="manage_rule_now">离开后立即冻结</string>
+    <plurals name="manage_rule_minutes">
+        <item quantity="other">离开 %d 分钟后冻结</item>
+    </plurals>
+    <string name="manage_storage">工作资料中的存储空间</string>
+    <string name="manage_storage_line">数据 %1$s，缓存 %2$s。应用本身占 %3$s，两个资料共用一份。</string>
+    <string name="manage_storage_needs_access">点按以让 Shelter 读取这些信息（需要工作资料中的使用情况访问权限）。</string>
+    <string name="tools_storage">工作资料占用的存储空间</string>
+    <string name="tools_storage_desc">总计及按应用。</string>
+    <string name="tools_storage_total">工作应用的数据：%1$s</string>
+    <string name="tools_storage_files">文件（图片、下载内容等）：%1$s</string>
+    <string name="tools_storage_line">数据 %1$s，缓存 %2$s</string>
+
+    <!-- Notification readers, panic tile, setup check, VPN helper, plugin, recipes -->
+    <string name="listeners_title">可以读取工作通知的个人应用</string>
+    <string name="listeners_all">你授予了通知使用权的所有应用</string>
+    <string name="listeners_none">无</string>
+    <string name="listeners_choose">仅我选择的应用</string>
+    <plurals name="listeners_some">
+        <item quantity="other">仅 %d 个应用</item>
+    </plurals>
+    <string name="listeners_no_apps">你的个人资料中没有可以读取通知的应用。请先在那里安装你的手表或配套应用，然后在这里选择它。</string>
+    <string name="tile_panic">删除工作资料</string>
+    <string name="panic_confirm">这会立即删除工作资料及其中的一切：应用、应用数据、照片和文件。此操作无法撤销。</string>
+    <string name="setup_check_title">Shelter 在这部手机上发现：</string>
+    <string name="setup_check_no_feature">- 手机系统完全不包含工作资料功能。任何应用都无法添加。</string>
+    <string name="setup_check_other_profile">- 已经存在另一个资料：工作资料、手机厂商的应用分身（「应用分身」「双开应用」）或私密空间。Android 只允许一个工作资料，而有些手机不允许它与自家的应用分身并存。请移除那个资料或关闭应用分身，然后重试。</string>
+    <string name="setup_check_secondary_user">- 你是以这部手机的其他用户身份登录的。只有主用户才能添加工作资料。</string>
+    <string name="setup_check_refused">- Android 拒绝在此创建工作资料，且未给出原因。可能是设备管理应用或手机厂商关闭了这项功能。</string>
+    <string name="setup_check_nothing">- 没有发现能解释原因的情况。可能是设置被取消了，或者手机自身的设置界面出错了。</string>
+    <string name="vpn_helper">在工作资料中设置我的 VPN</string>
+    <string name="vpn_helper_desc">工作资料不会使用你个人应用的 VPN。这会把你的 VPN 应用带过去，并让它保持开启。</string>
+    <string name="vpn_helper_pick">你的 VPN 应用</string>
+    <string name="vpn_helper_already">（已在工作资料中）</string>
+    <string name="vpn_helper_none">你的个人资料中没有安装 VPN 应用。请先在那里安装一个，或者直接安装到工作资料中。</string>
+    <string name="vpn_helper_clone_failed">无法克隆「%s」。请在「主用户」标签页中克隆它，然后回到这里。</string>
+    <string name="vpn_helper_next">「%1$s」已在工作资料中。还剩两步：\n\n1. 在那里打开它一次，登录并连接。它是一个独立的副本，有自己的设置。\n\n2. 把它设为始终开启的 VPN，这样 Android 会自动启动它，工作应用也永远不会在没有它的情况下运行。</string>
+    <string name="vpn_helper_open">打开它</string>
+    <string name="vpn_helper_always_on">设为始终开启</string>
+    <string name="vpn_helper_always_on_done">「%s」现在是工作资料的始终开启的 VPN。</string>
+    <string name="plugin_label">Shelter Plus</string>
+    <string name="plugin_no_profile">Shelter 还没有工作资料。请先打开 Shelter 完成设置。</string>
+    <string name="plugin_enable_question">其他应用目前还不能控制 Shelter。要允许吗？之后可以在 Shelter 的「设置 → 自动化」中再次关闭。</string>
+    <string name="plugin_enable_yes">允许</string>
+    <string name="plugin_overlay_needed">为了在不显示在屏幕上时也能执行操作，Shelter 需要「显示在其他应用的上层」权限。没有它，Android 不允许应用在后台访问自己的工作资料。</string>
+    <string name="plugin_continue_anyway">跳过</string>
+    <string name="plugin_choose_action">Shelter 要做什么？</string>
+    <string name="plugin_freeze_all">冻结自动冻结列表</string>
+    <string name="plugin_unfreeze_all">全部解冻</string>
+    <string name="plugin_freeze_everything">冻结所有工作应用</string>
+    <string name="plugin_freeze_and_lock">冻结自动冻结列表并锁定</string>
+    <string name="plugin_lock">锁定</string>
+    <string name="plugin_freeze_app">冻结一个应用</string>
+    <string name="plugin_unfreeze_app">解冻一个应用</string>
+    <string name="plugin_launch_app">解冻并打开一个应用</string>
+    <string name="plugin_freeze_group">冻结一个分组</string>
+    <string name="plugin_unfreeze_group">解冻一个分组</string>
+    <string name="plugin_sync_on">开启截图同步</string>
+    <string name="plugin_sync_off">关闭截图同步</string>
+    <string name="plugin_no_apps">Shelter 还不知道你有哪些工作应用。请打开一次 Shelter，看一下 Shelter 标签页，然后重试。</string>
+    <string name="plugin_no_groups">还没有分组。请在 Shelter 中创建一个：选中应用，然后点「添加到分组」。</string>
+    <string name="plugin_unfreeze_for_good">直到再次被冻结</string>
+    <plurals name="plugin_unfreeze_minutes">
+        <item quantity="other">%d 分钟</item>
+    </plurals>
+    <string name="recipes">现成的配方</string>
+    <string name="recipes_desc">MacroDroid 和 Tasker 的分步示例。</string>
+    <string name="recipes_text">在 MacroDroid 中，Shelter 位于「添加动作」→「应用程序」→「Tasker / Locale plugin」→ Shelter。在 Tasker 中位于「插件」→ Shelter。在打开的界面中选择 Shelter 要做什么。\n\n1. 离家时冻结工作应用\n触发器：Wi-Fi SSID 变化，断开家庭网络。\n动作：Shelter，「冻结所有工作应用」。\n\n2. 回家后解冻它们\n触发器：Wi-Fi SSID 变化，连接到家庭网络。\n动作：Shelter，「全部解冻」。\n\n3. 就寝时间\n触发器：日期 / 时间，每天 23:00。\n动作：Shelter，「冻结自动冻结列表并锁定」。\n（Shelter 自己也能做到：「自动化」→「每天冻结的时间」。）\n\n4. 只在使用时才唤醒的银行应用\n触发器：快捷方式启动，或 MacroDroid 的快捷设置图块。\n动作：Shelter，「解冻一个应用」，选择应用，「15 分钟」。\n\n5. 电量低时冻结一个分组\n触发器：电量低于 20%。\n动作：Shelter，「冻结一个分组」，选择分组。\n\n6. 仅在充电时同步截图\n触发器：连接电源。动作：Shelter，「开启截图同步」。\n第二个宏：断开电源，「关闭截图同步」。\n\n以上所有配方都需要开启「允许其他应用控制 Shelter」，并且 Shelter 需要「显示在其他应用的上层」权限，才能在不显示在屏幕上时执行操作。</string>
+
+    <!-- Shortcuts that survive -->
+    <string name="batch_shortcuts">每个应用一个快捷方式</string>
+    <string name="tools_shortcuts">主屏幕快捷方式</string>
+    <string name="tools_shortcuts_desc">检查你创建的快捷方式是否还在，并找回丢失的快捷方式。</string>
+    <string name="tools_shortcuts_none">自安装此版本以来，Shelter 还没有创建过快捷方式。从现在起创建的快捷方式都会记录在这里。</string>
+    <plurals name="tools_shortcuts_all_there">
+        <item quantity="other">全部 %d 个快捷方式仍在主屏幕上。</item>
+    </plurals>
+    <string name="tools_shortcuts_missing">你的 %2$d 个快捷方式中有 %1$d 个已不在主屏幕上：</string>
+    <string name="tools_shortcuts_restore">找回它们</string>
+    <string name="tools_shortcuts_forget">忘记它们</string>
+
+    <!-- Picking work files from personal apps -->
+    <string name="policy_pick_work_from_personal">个人应用可以选取工作文件</string>
+    <string name="policy_pick_work_from_personal_desc">当个人应用让你选择文件（添加附件、上传）时，系统的文件选择器也会在「工作」标签页下提供工作资料中的文件。只有你选择的文件会被交出。</string>
+
+    <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
+    <string name="category_sync_to_work">同步到工作资料</string>
+    <string name="sync_to_work_folders">同步到工作资料的个人文件夹</string>
+    <string name="sync_to_work_folders_desc">你所选文件夹中的新照片和视频会复制到工作资料的同一文件夹。需要开启「同步工作截图」。</string>
+    <string name="sync_to_work_needs_sync">请先开启「同步工作截图」。此功能要用到它保持的两个资料之间的连接。</string>
+    <string name="sync_to_work_permission">Shelter 无法看到你的照片和视频。请允许访问（全部，而不是部分照片），然后重试。</string>
+    <string name="sync_to_work_none">你的个人资料中还没有包含照片或视频的文件夹。</string>
+    <string name="copy_folder">把个人文件夹复制到工作资料</string>
+    <string name="copy_folder_desc">一次性复制，包括其中的所有内容。例如聊天应用的备份文件夹，这样它在工作资料中的副本就能从中恢复。</string>
+    <string name="copy_folder_access">为了把文件放到工作资料中的相同位置（%1$s），Shelter 需要在那里拥有「所有文件访问权限」。没有它，图片、视频和音乐会放到各自的常规文件夹，其他内容放到 Download/Shelter。</string>
+    <string name="copy_folder_give_access">授予权限</string>
+    <string name="copy_folder_anyway">仍然复制</string>
+    <string name="copy_folder_running">正在复制…</string>
+    <string name="copy_folder_done">已复制：%1$d。失败：%2$d。\n\n它们位于工作资料中的 %3$s。已存在且大小相同的文件保持不变。</string>
+    <string name="access_all_files">在下一个界面中，允许 Shelter（带工作标志的那个）访问所有文件。</string>
+    <string name="rescue">把所有工作文件复制到我的个人存储空间</string>
+    <string name="rescue_desc">工作资料中的图片、下载内容和其他文件。请在删除资料前执行。应用保存在自身内部的内容（聊天记录、登录信息）任何人都无法复制。</string>
+    <string name="rescue_first">先把文件复制出来</string>
+    <string name="rescue_access">拥有工作资料中的「所有文件访问权限」时，Shelter 可以复制每一个文件。没有它，只能复制图片和视频。</string>
+    <string name="rescue_media_only">仅图片和视频</string>
+    <string name="rescue_running">正在复制工作文件…</string>
+    <string name="rescue_done">已复制：%1$d。失败：%2$d。\n\n它们位于你个人存储空间中的 %3$s，文件夹结构与在工作资料中时相同。</string>
+    <string name="rescue_done_media_only">只复制了图片和视频，因为 Shelter 没有工作资料中的所有文件访问权限。</string>
+    <string name="shuttle_setup_title">文件穿梭设置</string>
+    <string name="shuttle_step">第 %1$d 步，共 %2$d 步</string>
+    <string name="shuttle_step_files_personal">允许 Shelter 访问你个人资料中的所有文件。在下一个界面中开启它。</string>
+    <string name="shuttle_step_files_work">允许 Shelter 访问工作资料中的所有文件。在下一个界面中，为 Shelter（带工作标志的那个）开启它。</string>
+    <string name="shuttle_step_overlay_personal">允许 Shelter 在你的个人资料中显示在其他应用的上层。文件穿梭需要它，才能在 Shelter 不在屏幕上时作出响应。</string>
+    <string name="shuttle_step_overlay_work">允许 Shelter 在工作资料中显示在其他应用的上层。在下一个界面中，选择 Shelter（带工作标志的那个）并开启。</string>
+    <string name="shuttle_setup_done">文件穿梭已开启。「文件」应用现在会在每个资料中显示一个名为「Shelter」的位置，里面是另一个资料的文件。</string>
+    <string name="shuttle_setup_shizuku">正在通过 Shizuku 为 Shelter 授予所需的一切…</string>
 </resources>

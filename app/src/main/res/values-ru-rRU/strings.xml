@@ -1,23 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="first_run_alert">Сейчас Shelter будет настроен.
-\n
-\nЭто приложение зависит от реализации <b>Рабочего профиля</b> системой Android для изоляции приложений. Если ваш производитель / кастомная прошивка не поддерживают эту функцию или сломали ее (как, например, MIUI), вам следует <b>ВЫЙТИ</b> и <b>НЕ ИСПОЛЬЗОВАТЬ</b> это приложение.
-\n
-\nЕсли вы продолжите, Shelter настроит Рабочий профиль для вас.
-\n
-\nЕсли вы являетесь разработчиком и хотели бы сделать так, чтобы Shelter работал на этих сломаных прошивках, таких как MIUI, - пулл реквесты в Git с удовольствием принимаются. Разработчик приложения не несет <b>АБСОЛЮТНО НИКАКОЙ ОТВЕТСТВЕННОСТИ</b> если вы сломаете ваше устройство с несовместимой прошивкой.
-\n
-\nВам нужно будет кликнуть на оповещение для успешного завершения установки, убедитесь, что устройство находится <b>НЕ</b> в режиме \"Не беспокоить\".</string>
     <string name="first_run_alert_cancel">Выйти</string>
     <string name="first_run_alert_continue">Продолжить</string>
     <string name="device_admin_desc">Служба изоляции приложений</string>
     <string name="device_admin_explanation">Shelter требуется стать администратором устройства, чтобы управлять изоляцией.</string>
+    <string name="payment_stub_description">Заглушка платёжных сервисов (НЕ ИСПОЛЬЗОВАТЬ)</string>
+
+    <!-- Setup Wizard -->
+    <string name="setup_wizard_welcome">Добро пожаловать в Shelter</string>
+    <string name="setup_wizard_welcome_text">Shelter – это приложение, которое поможет вам запускать другие приложения в изолированном профиле. Для этого используется функция Android <b>Рабочий профиль</b>.
+\n
+\nНажмите \"Далее\", чтобы узнать дополнительную информацию о Shelter и выполнить установку.
+\n
+\nМы рекомендуем вам внимательно прочитать все следующие страницы.</string>
+    <string name="setup_wizard_permissions">Пару слов о разрешениях</string>
+    <string name="setup_wizard_permissions_text">По умолчанию Shelter не запрашивает никаких разрешений для себя. Однако, как только вы продолжите процесс настройки, Shelter попытается установить рабочий профиль и, следовательно, стать <b>менеджером профиля</b>.
+\n
+\nЭто даст Shelter обширный список прав внутри профиля, сравнимый с правами администратора устройства, хотя и ограниченный профилем. Быть менеджером профиля необходимо для большинства функций Shelter.
+\n
+\nНекоторые расширенные функции Shelter могут потребовать дополнительных разрешений <b>за пределами</b> рабочего профиля. При необходимости Shelter запросит эти разрешения отдельно, когда вы включите соответствующие функции.</string>
+    <string name="setup_wizard_compatibility">Совместимость</string>
+    <string name="setup_wizard_compatibility_text">Shelter разрабатывается и тестируется на AOSP-подобных системах Android. Они включают в себя AOSP (Android Open Source Project), Google Android (на устройствах Pixel) и <b>большинство пользовательских ROM с открытым исходным кодом на базе AOSP</b>, таких как LineageOS. Если на вашем устройстве установлена одна из вышеперечисленных систем Android, поздравляем! Shelter скорее всего будет правильно работать на вашем устройстве.
+\n
+\nНекоторые производители устройств вносят очень серьёзные изменения в кодовую базу Android, что приводит к конфликтам, несовместимости и неожиданному поведению. В некоторые пользовательские ROM также могут вноситься изменения, нарушающие совместимость, но, как правило, это более редкие случаи по сравнению с несовместимостью, вносимой производителем устройства.
+\n
+\nShelter – это всего лишь интерфейс к функции рабочего профиля, предоставляемой системой. Если функция, предоставляемая системой, не работает или реализована нестандартно, <b>Shelter не сможет волшебным образом решить проблему самостоятельно</b>. Если вы используете модифицированную производителем версию Android, про которую известно, что в ней нарушены рабочие профили, <b>вас предупредили</b>. Вы можете продолжить установку в любом случае, но нет никакой гарантии, что Shelter будет работать правильно в этих обстоятельствах.</string>
+    <string name="setup_wizard_ready">Готовы?</string>
+    <string name="setup_wizard_ready_text">Приготовления к установке Shelter выполнены. Если ваше устройство работает на Android 7 и ниже, пожалуйста, убедитесь, что оно <b>не</b> в режиме \"Не беспокоить\". Вам позже потребуется <b>нажать на уведомление</b> для завершения процесса настройки.
+\n
+\nНажмите \"Далее\", чтобы начать процесс настройки.</string>
+    <string name="setup_wizard_please_wait">Подождите…</string>
+    <string name="setup_wizard_please_wait_text">Выполняется инициализация рабочего профиля и настройка Shelter на вашем устройстве.</string>
+    <string name="setup_wizard_failed">Установка не выполнена</string>
+    <string name="setup_wizard_failed_text">К сожалению, установить Shelter невозможно.
+\n
+\nЕсли на вашем устройстве уже был рабочий профиль от предыдущей установки Shelter или от другого приложения, вам придётся удалить этот профиль через «Настройки → Учётная запись», прежде чем Shelter сможет начать работу.
+\n
+\nИли же, если вы сами не отменили установку, то причина сбоя чаще всего кроется в сильно модифицированной системе или конфликтом между Shelter и другими менеджерами рабочих профилей. К сожалению, мы мало что можем с этим поделать.
+\n
+\nНажмите \"Далее\", чтобы выйти.</string>
+    <string name="setup_wizard_action_required">Требуется действие</string>
+    <string name="setup_wizard_action_required_text">Сейчас вы должны увидеть уведомление от Shelter. <b>Нажмите на это уведомление</b>, чтобы завершить процесс установки.
+\n
+\nЕсли вы не видите уведомление, убедитесь, что ваше устройство не находится в режиме \"Не беспокоить\", и попробуйте открыть панель уведомлений.
+\n
+\nЧтобы попробовать начать всё сначала, вы можете очистить данные Shelter в настройках приложения.</string>
+
+    <!-- Notifications -->
+    <string name="notifications_important">Shelter: важное</string>
+    <string name="finish_provision_title">Нажмите, чтобы завершить настройку Shelter</string>
+    <string name="finish_provision_desc">Поздравляем! Вы в одном шаге от завершения настройки Shelter.</string>
     <string name="service_title">Служба Shelter</string>
     <string name="service_desc">Shelter запущен …</string>
+    <string name="service_auto_freeze_title">Ожидание автозаморозки</string>
+    <string name="service_auto_freeze_desc">Shelter автоматически заморозит приложения, запущенные с помощью \"Разморозить и запустить\" при следующей блокировке экрана.</string>
+    <string name="service_auto_freeze_now">Заморозить</string>
+    <string name="app_installing">Установка...</string>
+
+    <!-- Main UI -->
     <string name="fragment_profile_main">Основной</string>
     <string name="fragment_profile_work">Shelter</string>
     <string name="list_item_disabled">[Заморожено] %s</string>
+    <string name="batch_operation">Выбрать несколько</string>
+
+    <!-- App Context Menu -->
     <string name="clone_to_work_profile">Клонировать в Shelter</string>
     <string name="clone_to_main_profile">Клонировать в осн. профиль</string>
     <string name="uninstall_app">Удалить</string>
@@ -27,17 +73,46 @@
     <string name="create_unfreeze_shortcut">Ярлык разморозки и запуска</string>
     <string name="unfreeze_and_launch">Разморозить и запустить</string>
     <string name="auto_freeze">Автозаморозка</string>
+    <string name="allow_cross_profile_widgets">Виджеты в осн. профиле</string>
+    <string name="allow_cross_profile_interaction">Разрешить работу между профилями</string>
+
+    <!-- Action Bar Options Menu -->
+    <string name="search">Поиск</string>
     <string name="freeze_all">Групповая заморозка</string>
     <string name="create_freeze_all_shortcut">Ярлык групповой заморозки</string>
     <string name="freeze_all_shortcut">Заморозить</string>
+    <string name="install_app_to_profile">Установить APK в Shelter</string>
+    <string name="install_app_to_profile_success">Приложение установлено в рабочий профиль.</string>
+    <string name="show_all">Все приложения</string>
+    <string name="show_all_warning">Управление скрытыми в списке приложениями может привести к разного рода нестабильностям и сбоям, однако эта функция может оказаться полезной в случаях, когда в некачественно настроенных производителем прошивках не включены все необходимые системные приложения в рабочем профиле по умолчанию. Продолжайте на свой страх и риск.</string>
+    <string name="documents_ui">Открыть проводник</string>
+
+    <!-- Settings Options -->
     <string name="settings">Настройки</string>
+    <string name="settings_interaction">Взаимодействие</string>
+    <string name="settings_cross_profile_file_chooser">Перенос файлов</string>
+    <string name="settings_cross_profile_file_chooser_desc">Если включено, вы сможете искать/просматривать/выбирать/копировать файлы в Shelter из рабочего профиля и обратно ТОЛЬКО через системный менеджер файлов (он называется \"Файлы\" или \"Документы\" на вашем устройстве) или через приложения, поддерживающие Documents UI (с помощью них возможно получить лишь временный доступ к файлам), при этом изоляция файловой системы останется нетронутой.</string>
+    <string name="settings_block_contacts_searching">Не отслеживать контакты</string>
+    <string name="settings_block_contacts_searching_desc">Запретить получение доступа к контактам рабочего профиля из основного профиля.</string>
+    <string name="settings_payment_stub">Заглушка платёжных сервисов</string>
+    <string name="settings_payment_stub_desc">Чтобы получить возможность выбрать платёжное приложение внутри рабочего профиля в Настройки - NFC, включите фальшивый платёжный сервис NFC в основном профиле. Это временное решение ошибки Android, из-за которой невозможно выбрать платёжное приложение внутри рабочего профиля, если в основном профиле таких нет.</string>
+    <string name="settings_services">Службы</string>
+    <string name="settings_auto_freeze_service">Служба автозаморозки</string>
+    <string name="settings_auto_freeze_service_desc">При блокировке экрана автоматически замораживать приложения, запущенные с помощью ярлыка \"Разморозить и запустить\".</string>
+    <string name="settings_auto_freeze_delay">Задержка автозаморозки</string>
+    <string name="settings_dont_freeze_foreground">Пропускать активные приложения</string>
+    <string name="settings_dont_freeze_foreground_desc">Не замораживать приложение на переднем плане при блокировке экрана. Это может быть полезно для приложений типа аудиопроигрывателя, но вам придётся вручную замораживать их через ярлык \"Групповая заморозка\".</string>
     <string name="settings_about">О программе</string>
     <string name="settings_version">Версия</string>
     <string name="settings_source_code">Исходный код</string>
+    <string name="settings_fork">Shelter Plus от Essam</string>
+    <string name="settings_original_project">Оригинальный Shelter от Peter Cai (PeterCxy)</string>
+    <string name="settings_translate">Перевод</string>
     <string name="settings_bug_report">Отслеживание проблем</string>
-    <string name="device_admin_toast">Вам необходимо дать Shelter права Администратора устройства для правильной работы. Пожалуйста, попробуйте снова.</string>
-    <string name="provision_still_pending">Пожалуйста подождите пока мы подготавливаем профиль Shelter для вас …</string>
-    <string name="provision_finished">Настройка Shelter завершена. Перезапускам Shelter. Если Shelter не откроется сам, запустите его из вашего лаучнера.</string>
+    <string name="settings_donate">Поддержать Shelter Plus</string>
+
+    <!-- Toast Long Texts -->
+    <string name="provision_finished">Настройка Shelter завершена. Перезапускаем Shelter. Если Shelter не откроется сам, запустите его из вашего лаунчера.</string>
     <string name="msg_device_unsupported">Доступ запрещён или устройство не поддерживается</string>
     <string name="work_profile_not_found">Рабочий профиль не найден. Перезапустите приложение, чтобы пересоздать профиль.</string>
     <string name="work_profile_provision_failed">Невозможно создать рабочий профиль. Вы можете попробовать снова, перезапустив Shelter.</string>
@@ -52,79 +127,643 @@
     <string name="app_context_menu_title">Операции для %s</string>
     <string name="freeze_all_success">Все приложения в списке автозаморозки были успешно заморожены.</string>
     <string name="shortcut_create_success">Ярлык создан в вашем лаунчере.</string>
-    <string name="miui_cannot_clone">Клонирование несистемных приложений в другой профиль в данный момент невозможно на MIUI. Пожалуйста, клонируйте магазин приложений вашей системы (например, <b>Play Маркет</b>) в ваш другой профиль и установите приложения оттуда.</string>
-    <string name="finish_provision_title">Нажмите, чтобы завершить настройку Shelter</string>
-    <string name="app_installing">Установка...</string>
-    <string name="allow_cross_profile_widgets">Виджеты в осн. профиле</string>
-    <string name="search">Поиск</string>
-    <string name="service_auto_freeze_title">Ожидание автозаморозки</string>
-    <string name="service_auto_freeze_now">Заморозить</string>
-    <string name="batch_operation">Выбрать несколько</string>
-    <string name="show_all">Все приложения</string>
-    <string name="settings_cross_profile_file_chooser">Перенос файлов</string>
-    <string name="documents_ui">Открыть проводник</string>
-    <string name="settings_interaction">Взаимодействие</string>
-    <string name="settings_auto_freeze_service">Служба автозаморозки</string>
-    <string name="settings_auto_freeze_service_desc">При блокировке экрана автоматически замораживать приложения, запущенные с помощью ярлыка \"Разморозить и запустить\".</string>
-    <string name="settings_auto_freeze_delay">Задержка автозаморозки</string>
-    <string name="request_storage_manager">Shelter необходим доступ ко <b>всем файлам</b> для переноса файлов. Пожалуйста, дайте разрешение приложениям Shelter в <b>ОБОИХ</b> профилях (основном и рабочем) в диалогах, которые появятся после того, как вы нажмёте \"OK\".</string>
-    <string name="settings_services">Службы</string>
-    <string name="continue_anyway">Всё равно продолжить</string>
-    <string name="notifications_important">Shelter: важное</string>
-    <string name="finish_provision_desc">Поздравляем! Вы в одном шаге от завершения настройки Shelter.</string>
-    <string name="install_app_to_profile">Установить APK в Shelter</string>
-    <string name="install_app_to_profile_success">Приложение установлено в рабочий профиль.</string>
-    <string name="settings_block_contacts_searching">Не отслеживать контакты</string>
-    <string name="settings_translate">Перевод</string>
-    <string name="settings_block_contacts_searching_desc">Запретить получение доступа к контактам рабочего профиля из основного профиля.</string>
-    <string name="settings_cross_profile_file_chooser_desc">Если включено, вы сможете искать/просматривать/выбирать/копировать файлы в Shelter из рабочего профиля и обратно ТОЛЬКО через системный менеджер файлов (он называется \"Файлы\" или \"Документы\" на вашем устройстве) или через приложения, поддерживающие Documents UI (с помощью них возможно получить лишь временный доступ к файлам), при этом изоляция файловой системы останется нетронутой.</string>
-    <string name="show_all_warning">Управление скрытыми в списке приложениями может привести к разного рода нестабильностям и сбоям, однако эта функция может оказаться полезной в случаях, когда в некачественно настроенных производителем прошивках не включены все необходимые системные приложения в рабочем профиле по умолчанию. Продолжайте на свой страх и риск.</string>
-    <string name="settings_dont_freeze_foreground">Пропускать активные приложения</string>
-    <string name="settings_dont_freeze_foreground_desc">Не замораживать приложение на переднем плане при блокировке экрана. Это может быть полезно для приложений типа аудиопроигрывателя, но вам придётся вручную замораживать их через ярлык \"Групповая заморозка\".</string>
-    <string name="request_system_alert">Shelter необходимо разрешение на <b>отображение поверх других приложений</b> для того, чтобы функция переноса файлов работала корректно. Пожалуйста, дайте разрешение приложениям Shelter в <b>ОБОИХ</b> профилях (основном и рабочем) в диалогах, которые появятся после того, как вы нажмёте \"OK\". Это разрешение необходимо для того, чтобы перенос файлов мог работать в фоновом режиме.</string>
     <string name="request_usage_stats">Для этого Shelter необходим доступ к <b>истории использования приложений</b>. Пожалуйста, дайте разрешение приложениям Shelter в <b>ОБОИХ</b> профилях (основном и рабочем) в диалогах, которые появятся после того, как вы нажмёте \"OK\". В противном случае эта возможность не будет работать правильно.</string>
     <string name="launch_app_fail">Невозможно запустить приложение %s, так как оно не имеет графического интерфейса.</string>
-    <string name="service_auto_freeze_desc">Shelter автоматически заморозит приложения, запущенные с помощью \"Разморозить и запустить\" при следующей блокировке экрана.</string>
-    <string name="setup_wizard_welcome">Добро пожаловать в Shelter</string>
-    <string name="setup_wizard_permissions">Пару слов о разрешениях</string>
-    <string name="setup_wizard_compatibility">Совместимость</string>
-    <string name="setup_wizard_failed">Установка не выполнена</string>
-    <string name="setup_wizard_action_required">Требуется действие</string>
-    <string name="setup_wizard_ready">Готовы?</string>
-    <string name="setup_wizard_please_wait">Подождите…</string>
-    <string name="setup_wizard_please_wait_text">Выполняется инициализация рабочего профиля и настройка Shelter на вашем устройстве.</string>
-    <string name="setup_wizard_ready_text">Приготовления к установке Shelter выполнены. Если ваше устройство работает на Android 7 и ниже, пожалуйста, убедитесь, что оно <b>не</b> в режиме \"Не беспокоить\". Вам позже потребуется <b>нажать на уведомление</b> для завершения процесса настройки.
-\n
-\nНажмите \"Далее\", чтобы начать процесс настройки.</string>
-    <string name="setup_wizard_welcome_text">Shelter – это приложение, которое поможет вам запускать другие приложения в изолированном профиле. Для этого используется функция Android <b>Рабочий профиль</b>.
-\n
-\nНажмите \"Далее\", чтобы узнать дополнительную информацию о Shelter и выполнить установку.
-\n
-\nМы рекомендуем вам внимательно прочитать все следующие страницы.</string>
-    <string name="setup_wizard_failed_text">К сожалению, установить Shelter невозможно.
-\n
-\nЕсли на вашем устройстве уже был рабочий профиль от предыдущей установки Shelter или от другого приложения, вам придётся удалить этот профиль через «Настройки → Учётная запись», прежде чем Shelter сможет начать работу.
-\n
-\nИли же, если вы сами не отменили установку, то причина сбоя чаще всего кроется в сильно модифицированной системе или конфликтом между Shelter и другими менеджерами рабочих профилей. К сожалению, мы мало что можем с этим поделать.
-\n
-\nНажмите \"Далее\", чтобы выйти.</string>
-    <string name="setup_wizard_action_required_text">Сейчас вы должны увидеть уведомление от Shelter. <b>Нажмите на это уведомление</b>, чтобы завершить процесс установки.
-\n
-\nЕсли вы не видите уведомление, убедитесь, что ваше устройство не находится в режиме \"Не беспокоить\", и попробуйте открыть панель уведомлений.
-\n
-\nЧтобы попробовать начать всё сначала, вы можете очистить данные Shelter в настройках приложения.</string>
-    <string name="setup_wizard_permissions_text">По умолчанию Shelter не запрашивает никаких разрешений для себя. Однако, как только вы продолжите процесс настройки, Shelter попытается установить рабочий профиль и, следовательно, стать <b>менеджером профиля</b>.
-\n
-\nЭто даст Shelter обширный список прав внутри профиля, сравнимый с правами администратора устройства, хотя и ограниченный профилем. Быть менеджером профиля необходимо для большинства функций Shelter.
-\n
-\nНекоторые расширенные функции Shelter могут потребовать дополнительных разрешений <b>за пределами</b> рабочего профиля. При необходимости Shelter запросит эти разрешения отдельно, когда вы включите соответствующие функции.</string>
-    <string name="setup_wizard_compatibility_text">Shelter разрабатывается и тестируется на AOSP-подобных системах Android. Они включают в себя AOSP (Android Open Source Project), Google Android (на устройствах Pixel) и <b>большинство пользовательских ROM с открытым исходным кодом на базе AOSP</b>, таких как LineageOS. Если на вашем устройстве установлена одна из вышеперечисленных систем Android, поздравляем! Shelter скорее всего будет правильно работать на вашем устройстве.
-\n
-\nНекоторые производители устройств вносят очень серьёзные изменения в кодовую базу Android, что приводит к конфликтам, несовместимости и неожиданному поведению. В некоторые пользовательские ROM также могут вноситься изменения, нарушающие совместимость, но, как правило, это более редкие случаи по сравнению с несовместимостью, вносимой производителем устройства.
-\n
-\nShelter – это всего лишь интерфейс к функции рабочего профиля, предоставляемой системой. Если функция, предоставляемая системой, не работает или реализована нестандартно, <b>Shelter не сможет волшебным образом решить проблему самостоятельно</b>. Если вы используете модифицированную производителем версию Android, про которую известно, что в ней нарушены рабочие профили, <b>вас предупредили</b>. Вы можете продолжить установку в любом случае, но нет никакой гарантии, что Shelter будет работать правильно в этих обстоятельствах.</string>
-    <string name="payment_stub_description">Заглушка платёжных сервисов (НЕ ИСПОЛЬЗОВАТЬ)</string>
-    <string name="allow_cross_profile_interaction">Разрешить работу между профилями</string>
-    <string name="settings_payment_stub_desc">Чтобы получить возможность выбрать платёжное приложение внутри рабочего профиля в Настройки - NFC, включите фальшивый платёжный сервис NFC в основном профиле. Это временное решение ошибки Android, из-за которой невозможно выбрать платёжное приложение внутри рабочего профиля, если в основном профиле таких нет.</string>
-    <string name="settings_payment_stub">Заглушка платёжных сервисов</string>
+    <string name="request_storage_manager">Shelter необходим доступ ко <b>всем файлам</b> для переноса файлов. Пожалуйста, дайте разрешение приложениям Shelter в <b>ОБОИХ</b> профилях (основном и рабочем) в диалогах, которые появятся после того, как вы нажмёте \"OK\".</string>
+    <string name="request_system_alert">Shelter необходимо разрешение на <b>отображение поверх других приложений</b> для того, чтобы функция переноса файлов работала корректно. Пожалуйста, дайте разрешение приложениям Shelter в <b>ОБОИХ</b> профилях (основном и рабочем) в диалогах, которые появятся после того, как вы нажмёте \"OK\". Это разрешение необходимо для того, чтобы перенос файлов мог работать в фоновом режиме.</string>
+
+    <!-- MIUI -->
+    <string name="miui_cannot_clone">Клонирование несистемных приложений в другой профиль в данный момент невозможно на MIUI. Пожалуйста, клонируйте магазин приложений вашей системы (например, <b>Play Маркет</b>) в ваш другой профиль и установите приложения оттуда.</string>
+    <string name="continue_anyway">Всё равно продолжить</string>
+
+    <!-- Formats -->
+    <string name="format_minutes">%d мин</string>
+    <string name="settings_shizuku_clone">Клонировать приложения через Shizuku</string>
+    <string name="settings_shizuku_clone_desc">Клонировать приложения, делая уже установленное приложение доступным в другом профиле через Shizuku, без системного установщика. Используйте это, если системный установщик в рабочем профиле постоянно просит подтверждение или ваш пароль и так и не завершает установку (например, Honor MagicOS). Нужен запущенный Shizuku; ADB / Shizuku получает доступ к рабочему профилю.</string>
+    <string name="shizuku_not_running">Shelter не может связаться с Shizuku. Сначала запустите Shizuku. Если он уже работает, значит, он был запущен после Shelter: перезапустите Shelter, чтобы подключиться к нему. Можно также воспользоваться системным установщиком.</string>
+    <string name="shizuku_restart_shelter">Перезапустить Shelter</string>
+    <string name="shizuku_permission_denied">Shelter не получил разрешения на использование Shizuku.</string>
+    <string name="shizuku_cloning">Клонирование «%s» через Shizuku…</string>
+    <string name="shizuku_clone_failed">Не удалось клонировать через Shizuku:\n\n%s</string>
+    <string name="shizuku_use_system_installer">Системный установщик</string>
+    <string name="install_failed">Операция не удалась: %s</string>
+    <string name="settings_screenshot_sync">Синхронизация рабочих скриншотов</string>
+    <string name="settings_screenshot_sync_desc">Копировать каждый скриншот, сделанный в рабочем профиле, в галерею и буфер обмена основного профиля. Пока это включено, Shelter работает в обоих профилях и показывает уведомление.</string>
+    <string name="screenshot_sync_needs_overlay">Чтобы передавать скриншот в основной профиль, пока вы в другом приложении, Shelter в рабочем профиле нужно разрешение <b>«Поверх других приложений»</b>.\n\nНажмите «OK», откройте вкладку <b>«Рабочие»</b>, если она есть в списке, разрешите это для <b>Shelter</b>, затем вернитесь и снова включите эту настройку.</string>
+    <string name="screenshot_sync_notification_title">Синхронизация скриншотов включена</string>
+    <string name="screenshot_sync_notification_desc">Рабочие скриншоты копируются в вашу основную галерею и буфер обмена.</string>
+    <string name="settings_screen_unavailable">Этот экран настроек недоступен на вашем устройстве.</string>
+    <string name="settings_work_profile">Рабочий профиль</string>
+    <string name="settings_page_sharing">Обмен между профилями</string>
+    <string name="settings_page_sharing_desc">Буфер обмена, меню «Поделиться», ссылки, определитель номера</string>
+    <string name="settings_page_privacy">Конфиденциальность и ограничения</string>
+    <string name="settings_page_privacy_desc">Скриншоты, камера, местоположение, установка, резервное копирование</string>
+    <string name="settings_page_security">Блокировка и безопасность</string>
+    <string name="settings_page_security_desc">Блокировка рабочего профиля, удаление после неверных попыток, переименование или удаление профиля</string>
+    <string name="settings_page_network">Сеть</string>
+    <string name="settings_page_network_desc">Постоянный VPN, сертификаты</string>
+    <string name="command_failed">Не получилось: %s</string>
+    <string name="work_profile_unreachable">Shelter сейчас не может связаться с рабочим профилем. Закройте Shelter и откройте его снова.</string>
+    <string name="category_clipboard">Буфер обмена</string>
+    <string name="category_share_menu">Меню «Поделиться»</string>
+    <string name="category_links">Ссылки</string>
+    <string name="category_other_sharing">Другое</string>
+    <string name="category_work_apps_may">Внутри рабочего профиля</string>
+    <string name="category_lockdown">Запреты</string>
+    <string name="category_backup">Резервное копирование</string>
+    <string name="category_work_lock">Блокировка рабочего профиля</string>
+    <string name="category_profile">Профиль</string>
+    <string name="category_vpn">VPN</string>
+    <string name="category_certificates">Сертификаты</string>
+    <string name="policy_block_clipboard_out">Запретить вставку рабочего содержимого снаружи</string>
+    <string name="policy_block_clipboard_out_desc">То, что вы копируете в рабочем приложении, больше нельзя вставить в личное приложение. Копирование из личного в рабочее продолжает работать.</string>
+    <string name="policy_share_work_to_personal">Рабочие приложения могут делиться с личными</string>
+    <string name="policy_share_work_to_personal_desc">Личные приложения появляются в меню «Поделиться» рабочих приложений.</string>
+    <string name="policy_share_personal_to_work">Личные приложения могут делиться с рабочими</string>
+    <string name="policy_share_personal_to_work_desc">Рабочие приложения появляются в меню «Поделиться» личных приложений. Если выключено, рабочие приложения также не смогут выбирать файлы, принадлежащие личным приложениям.</string>
+    <string name="policy_links_work_to_personal_web">Веб-ссылки: из рабочего в личный</string>
+    <string name="policy_links_work_to_personal_web_desc">Веб-ссылка, нажатая в рабочем приложении, может открыться в личном браузере. Android предлагает это, только пока в рабочем профиле нет своего браузера.</string>
+    <string name="policy_links_work_to_personal_other">Ссылки на карты, почту и телефон: из рабочего в личный</string>
+    <string name="policy_links_personal_to_work_other">Ссылки на карты, почту и телефон: из личного в рабочий</string>
+    <string name="policy_links_other_desc">Адреса, адреса электронной почты, номера телефонов и ссылки на SMS.</string>
+    <string name="policy_block_caller_id">Скрыть рабочие контакты от определителя номера</string>
+    <string name="policy_block_caller_id_desc">При входящих вызовах больше не показываются имена, сохранённые только в рабочем профиле.</string>
+    <string name="policy_allow_bluetooth_sharing">Разрешить передачу по Bluetooth из рабочих приложений</string>
+    <string name="policy_allow_bluetooth_sharing_desc">Android запрещает это в рабочем профиле, если не разрешить здесь.</string>
+    <string name="policy_block_notification_listeners">Скрывать рабочие уведомления от личных приложений</string>
+    <string name="policy_block_notification_listeners_desc">Личные приложения с доступом к уведомлениям (например, приложения для часов) больше не видят рабочие уведомления.</string>
+    <string name="policy_block_screenshots">Запретить скриншоты</string>
+    <string name="policy_block_screenshots_desc">Рабочие приложения нельзя заснять или записать. Это также останавливает синхронизацию скриншотов, ведь синхронизировать будет нечего.</string>
+    <string name="policy_block_camera">Отключить камеру</string>
+    <string name="policy_block_camera_desc">Ни одно рабочее приложение не может использовать камеру.</string>
+    <string name="policy_block_location">Отключить местоположение</string>
+    <string name="policy_block_location_desc">Ни одно рабочее приложение не может узнать ваше местоположение.</string>
+    <string name="policy_block_printing">Запретить печать</string>
+    <string name="policy_hide_lockscreen_notifications">Скрывать содержимое рабочих уведомлений на экране блокировки</string>
+    <string name="policy_hide_lockscreen_notifications_desc">Экран блокировки показывает, что что-то пришло, но не что именно.</string>
+    <string name="policy_block_add_accounts">Запретить добавление аккаунтов</string>
+    <string name="policy_block_add_accounts_desc">Ни один аккаунт нельзя добавить в рабочий профиль или удалить из него.</string>
+    <string name="policy_block_install_apps">Запретить установку приложений</string>
+    <string name="policy_block_install_apps_desc">Ничего нельзя установить или клонировать в рабочий профиль, пока вы это не выключите.</string>
+    <string name="policy_block_uninstall_apps">Запретить удаление приложений</string>
+    <string name="policy_block_uninstall_apps_desc">Ни одно приложение нельзя удалить из рабочего профиля, пока вы это не выключите.</string>
+    <string name="policy_block_unknown_sources">Запретить установку не из магазина приложений</string>
+    <string name="policy_block_unknown_sources_desc">Также запрещает клонирование через системный установщик. Клонирование через Shizuku продолжает работать.</string>
+    <string name="policy_backup_service">Резервное копирование Android для рабочего профиля</string>
+    <string name="policy_backup_service_desc">В таком профиле Android держит резервное копирование выключенным. Будет ли что-то сохраняться после включения, зависит от службы резервного копирования вашего телефона.</string>
+    <string name="security_set_work_lock">Отдельная блокировка для рабочего профиля</string>
+    <string name="security_set_work_lock_desc">Открывает системный экран, где можно выбрать отдельный PIN-код, графический ключ или пароль для рабочих приложений.</string>
+    <string name="security_lock_now">Заблокировать рабочий профиль сейчас</string>
+    <string name="security_lock_now_desc">Закрывает рабочие приложения блокировкой рабочего профиля. Если у рабочего профиля нет своей блокировки, вместо этого блокируется весь телефон.</string>
+    <string name="security_locked">Рабочий профиль заблокирован</string>
+    <string name="security_wipe_after_failures">Удалять рабочий профиль после неверных попыток разблокировки</string>
+    <string name="security_wipe_never">Никогда</string>
+    <string name="security_wipe_after_n">После %d неверных попыток разблокировки рабочего профиля</string>
+    <string name="security_rename_profile">Переименовать рабочий профиль</string>
+    <string name="security_rename_profile_desc">Название, которое Android показывает для него в настройках.</string>
+    <string name="security_rename_profile_hint">Новое название</string>
+    <string name="security_renamed">Рабочий профиль переименован</string>
+    <string name="security_delete_profile">Удалить рабочий профиль</string>
+    <string name="security_delete_profile_desc">Удаляет профиль со всеми приложениями и файлами в нём.</string>
+    <string name="security_delete_profile_warning">Это удалит рабочий профиль и всё, что в нём есть: приложения, их данные, фото и файлы. Отменить это нельзя.\n\nСначала скопируйте всё, что хотите сохранить: файловым менеджером (в нём есть вкладка рабочего профиля) или отправив файлы через «Отправить в личный профиль».</string>
+    <string name="security_delete_profile_continue">Продолжить</string>
+    <string name="security_delete_profile_confirm">Действительно удалить рабочий профиль сейчас?</string>
+    <string name="security_delete_profile_yes">Удалить</string>
+    <string name="security_profile_deleted">Рабочий профиль удалён</string>
+    <string name="network_always_on_vpn">Постоянный VPN для рабочего профиля</string>
+    <string name="network_always_on_vpn_off">Выключен</string>
+    <string name="network_always_on_vpn_on">%s</string>
+    <string name="network_always_on_vpn_on_lockdown">%s, без него трафика нет</string>
+    <string name="network_no_vpn_apps">В рабочем профиле нет VPN-приложения. У рабочего профиля свой VPN, отдельный от личного. Сначала клонируйте своё VPN-приложение в рабочий профиль.</string>
+    <string name="network_vpn_lockdown_question">Блокировать весь трафик рабочих приложений, когда этот VPN не подключён?</string>
+    <string name="network_vpn_lockdown_yes">Блокировать без VPN</string>
+    <string name="network_vpn_lockdown_no">Разрешить без VPN</string>
+    <string name="network_vpn_settings">Настройки VPN рабочего профиля</string>
+    <string name="network_vpn_settings_desc">Открывает системный экран для рабочего профиля.</string>
+    <string name="network_install_ca">Установить сертификат ЦС</string>
+    <string name="network_install_ca_desc">Выберите файл сертификата (PEM или DER). Рабочие приложения будут ему доверять.</string>
+    <string name="network_installed_ca">Установленные сертификаты</string>
+    <plurals name="network_ca_count">
+        <item quantity="one">%d сертификат</item>
+        <item quantity="few">%d сертификата</item>
+        <item quantity="many">%d сертификатов</item>
+        <item quantity="other">%d сертификата</item>
+    </plurals>
+    <string name="network_no_ca">Сертификаты не установлены.</string>
+    <string name="network_remove_all_ca">Удалить все</string>
+    <string name="network_ca_too_large">Этот файл слишком большой для сертификата.</string>
+    <string name="network_ca_installed">Установлен: %s</string>
+
+    <!-- App management -->
+    <string name="list_item_suspended">[Приостановлено] %s</string>
+    <string name="list_item_not_installed">[Не включено] %s</string>
+    <string name="unfreeze_all">Разморозить все</string>
+    <string name="groups">Группы</string>
+    <string name="groups_empty">Групп пока нет. На вкладке «Shelter» нажмите и удерживайте приложение, отметьте приложения, которые должны быть вместе, и выберите «Добавить в группу». Потом группу можно заморозить или разморозить одним действием.</string>
+    <plurals name="group_entry">
+        <item quantity="one">%1$s (%2$d приложение)</item>
+        <item quantity="few">%1$s (%2$d приложения)</item>
+        <item quantity="many">%1$s (%2$d приложений)</item>
+        <item quantity="other">%1$s (%2$d приложения)</item>
+    </plurals>
+    <string name="group_new">Новая группа…</string>
+    <string name="group_name_hint">Название, например «Банки»</string>
+    <string name="group_added">Добавлено в «%s»</string>
+    <string name="group_freeze">Заморозить группу</string>
+    <string name="group_unfreeze">Разморозить группу</string>
+    <string name="group_members">Приложения в этой группе</string>
+    <string name="group_delete">Удалить группу</string>
+    <string name="group_deleted">Группа «%s» удалена. Её приложения не затронуты.</string>
+    <string name="sort_filter">Сортировка и фильтр</string>
+    <string name="sort_title">Порядок</string>
+    <string name="filter_title">Показывать</string>
+    <string-array name="sort_modes">
+        <item>По названию, замороженные в конце</item>
+        <item>По названию</item>
+        <item>По названию, замороженные в начале</item>
+        <item>Сначала недавно установленные или обновлённые</item>
+    </string-array>
+    <string-array name="filter_modes">
+        <item>Все приложения</item>
+        <item>Только замороженные</item>
+        <item>Незамороженные приложения</item>
+        <item>Только приостановленные</item>
+        <item>Установленные вами (без системных)</item>
+    </string-array>
+    <string name="essentials">Включить системные приложения</string>
+    <string name="essentials_title">Нет в рабочем профиле</string>
+    <string name="essentials_turn_on">Включить</string>
+    <string name="essentials_all_on">Обычные системные приложения (файлы, камера, галерея, контакты, браузер, календарь, часы, телефон, клавиатура) уже включены в рабочем профиле.</string>
+    <string name="essentials_none">На этом телефоне не найдено системных приложений обычных видов.</string>
+    <plurals name="essentials_done">
+        <item quantity="one">В рабочем профиле включено %d приложение</item>
+        <item quantity="few">В рабочем профиле включено %d приложения</item>
+        <item quantity="many">В рабочем профиле включено %d приложений</item>
+        <item quantity="other">В рабочем профиле включено %d приложения</item>
+    </plurals>
+    <string name="essential_files">Файлы</string>
+    <string name="essential_camera">Камера</string>
+    <string name="essential_gallery">Галерея</string>
+    <string name="essential_contacts">Контакты</string>
+    <string name="essential_browser">Браузер</string>
+    <string name="essential_calendar">Календарь</string>
+    <string name="essential_clock">Часы</string>
+    <string name="essential_phone">Телефон</string>
+    <string name="essential_settings">Настройки</string>
+    <string name="essential_keyboard">Клавиатура</string>
+    <string name="freeze_help">Что делает заморозка</string>
+    <string name="freeze_help_text">ЗАМОРОЖЕНО: приложение полностью выключено. Оно не может работать, запускаться само, показывать уведомления или расходовать трафик, а его значок исчезает с главного экрана. Ничего не удаляется: разморозьте его, и всё вернётся. Это сильнее, чем «Остановить», ведь приложение может отменить остановку, снова запустив себя.\n\nПРИОСТАНОВЛЕНО: приложение тоже не может работать и присылать уведомления, но его значок, виджеты и настройки остаются на месте. Значок становится серым, а при открытии показывается предупреждение. Используйте это, если не хотите, чтобы главный экран каждый раз перестраивался.\n\nАВТОЗАМОРОЗКА: отмеченные вами приложения автоматически замораживаются после блокировки экрана.\n\nЗамороженное или приостановленное приложение не получает сообщений. Не замораживайте то, от чего ждёте вестей.</string>
+    <string name="batch_select_all">Выбрать все</string>
+    <string name="batch_freeze">Заморозить</string>
+    <string name="batch_unfreeze">Разморозить</string>
+    <string name="batch_suspend">Приостановить (оставить значки)</string>
+    <string name="batch_unsuspend">Возобновить</string>
+    <string name="batch_add_to_group">Добавить в группу…</string>
+    <string name="batch_auto_freeze">Добавить в автозаморозку</string>
+    <string name="batch_nothing_to_do">Ни одно из выбранных приложений нельзя обработать таким способом (системные приложения нельзя удалить).</string>
+    <plurals name="batch_frozen">
+        <item quantity="one">Заморожено %d приложение</item>
+        <item quantity="few">Заморожено %d приложения</item>
+        <item quantity="many">Заморожено %d приложений</item>
+        <item quantity="other">Заморожено %d приложения</item>
+    </plurals>
+    <plurals name="batch_unfrozen">
+        <item quantity="one">Разморожено %d приложение</item>
+        <item quantity="few">Разморожено %d приложения</item>
+        <item quantity="many">Разморожено %d приложений</item>
+        <item quantity="other">Разморожено %d приложения</item>
+    </plurals>
+    <plurals name="batch_suspended">
+        <item quantity="one">Приостановлено %d приложение</item>
+        <item quantity="few">Приостановлено %d приложения</item>
+        <item quantity="many">Приостановлено %d приложений</item>
+        <item quantity="other">Приостановлено %d приложения</item>
+    </plurals>
+    <plurals name="batch_unsuspended">
+        <item quantity="one">Возобновлено %d приложение</item>
+        <item quantity="few">Возобновлено %d приложения</item>
+        <item quantity="many">Возобновлено %d приложений</item>
+        <item quantity="other">Возобновлено %d приложения</item>
+    </plurals>
+    <plurals name="batch_auto_freeze_done">
+        <item quantity="one">В автозаморозку добавлено %d приложение</item>
+        <item quantity="few">В автозаморозку добавлено %d приложения</item>
+        <item quantity="many">В автозаморозку добавлено %d приложений</item>
+        <item quantity="other">В автозаморозку добавлено %d приложения</item>
+    </plurals>
+    <string name="suspend_app">Приостановить (оставить значок)</string>
+    <string name="unsuspend_app">Возобновить</string>
+    <string name="manage_app">Управление…</string>
+    <string name="move_to_work_profile">Переместить в рабочий профиль</string>
+    <string name="move_to_work_profile_desc">«%s» будет клонировано в рабочий профиль, а затем Android предложит удалить его из личного профиля.\n\nПеремещается только приложение. Его данные перенести нельзя: копия в рабочем профиле начинает с нуля, а данные личной копии удаляются вместе с ней.</string>
+    <string name="next_steps_title">«%s» в рабочем профиле</string>
+    <string name="next_step_shortcut">Добавить ярлык на главный экран</string>
+    <string name="next_step_manage">Проверить его разрешения и настройки</string>
+    <string name="next_step_keyboard">Использовать как клавиатуру в рабочем профиле</string>
+    <string name="next_steps_done">Готово</string>
+    <string name="next_steps_never">Больше не показывать</string>
+    <string name="manage_unavailable">Это приложение не найдено в рабочем профиле.</string>
+    <string name="manage_about">О приложении</string>
+    <string name="manage_version">%1$s\nВерсия %2$s</string>
+    <string name="manage_updates">Обновления</string>
+    <string name="manage_updates_shared">Это то же приложение, что и в личном профиле, оно хранится на телефоне один раз. Когда оно обновляется, обновляются обе копии. Раздельны только данные.</string>
+    <string name="manage_updates_work_only">Это приложение есть только в рабочем профиле. Оно обновляется магазином приложений внутри рабочего профиля или установкой в него более новой версии.</string>
+    <string name="manage_app_info">Системные сведения о рабочей копии</string>
+    <string name="manage_app_info_desc">Память, батарея, разрешения и принудительная остановка для копии в рабочем профиле.</string>
+    <string name="manage_notifications">Уведомления рабочей копии</string>
+    <string name="manage_notifications_desc">Открывает настройки уведомлений копии в рабочем профиле.</string>
+    <string name="manage_state">Управление</string>
+    <string name="manage_is_frozen">Приложение заморожено</string>
+    <string name="manage_is_frozen_desc">Разморозьте его в списке приложений, чтобы приостановить или перезапустить.</string>
+    <string name="manage_suspended">Приостановлено</string>
+    <string name="manage_suspended_desc">Приложение нельзя открыть, и оно молчит, но сохраняет значок, виджеты и настройки.</string>
+    <string name="manage_suspend_refused">Android не разрешает приостановить это приложение.</string>
+    <string name="manage_restart">Перезапустить приложение</string>
+    <string name="manage_restart_desc">Останавливает всё, что выполняет приложение. При следующем открытии оно запустится с чистого листа.</string>
+    <string name="manage_restart_done">«%s» остановлено</string>
+    <string name="manage_reset">Сбросить приложение</string>
+    <string name="manage_reset_desc">Удаляет данные копии в рабочем профиле. Личная копия не затрагивается.</string>
+    <string name="manage_reset_confirm">Удалить все данные «%s» в рабочем профиле? Аккаунты, настройки и файлы этой копии будут потеряны. Отменить это нельзя.</string>
+    <string name="manage_reset_button">Удалить данные</string>
+    <string name="manage_reset_done">Данные «%s» удаляются</string>
+    <string name="manage_uninstall_blocked">Защитить от удаления</string>
+    <string name="manage_uninstall_blocked_desc">Копию в рабочем профиле нельзя удалить, пока вы это не выключите.</string>
+    <string name="manage_calendar">Показывать его рабочий календарь в личном профиле</string>
+    <string name="manage_calendar_desc">Для приложений-календарей: позволяет тому же приложению в личном профиле показывать события рабочего профиля.</string>
+    <string name="manage_permissions">Разрешения</string>
+    <string name="manage_permissions_hint">Решайте за приложение, вместо того чтобы отвечать на его запросы. Android позволяет Shelter запретить любое разрешение, но не выдать доступ к камере, микрофону, местоположению или датчикам на теле: их вы по-прежнему разрешаете сами, когда приложение спросит.</string>
+    <string name="permission_state_default">Пусть приложение спрашивает</string>
+    <string name="permission_state_granted">Всегда разрешать</string>
+    <string name="permission_state_denied">Всегда запрещать</string>
+    <string name="permission_now_granted">сейчас разрешено</string>
+    <string name="permission_now_denied">сейчас не разрешено</string>
+    <string name="permission_policy">Когда рабочее приложение запрашивает разрешение</string>
+    <string name="permission_policy_prompt">Спрашивать меня (обычно)</string>
+    <string name="permission_policy_deny">Запрещать автоматически</string>
+    <string name="permission_policy_grant">Разрешать автоматически (кроме камеры, микрофона, местоположения и датчиков)</string>
+
+    <!-- Automation -->
+    <string name="settings_page_automation">Автоматизация</string>
+    <string name="settings_page_automation_desc">Заморозка по расписанию, после перезагрузки или когда экран выключен; плитки, ярлыки и управление из других приложений.</string>
+    <string name="automation_category_what">Что замораживается</string>
+    <string name="automation_scope">Приложения, на которые действует автоматизация</string>
+    <plurals name="automation_scope_list">
+        <item quantity="one">Список автозаморозки (%d приложение)</item>
+        <item quantity="few">Список автозаморозки (%d приложения)</item>
+        <item quantity="many">Список автозаморозки (%d приложений)</item>
+        <item quantity="other">Список автозаморозки (%d приложения)</item>
+    </plurals>
+    <string name="automation_scope_all">Все приложения, которые вы установили в рабочий профиль</string>
+    <string name="automation_scope_hint">Добавить приложение в список автозаморозки можно из его меню на вкладке «Shelter». Системные приложения и используемая клавиатура никогда не замораживаются автоматически.</string>
+    <string name="automation_category_when">Когда</string>
+    <string name="automation_on_boot">Замораживать после перезагрузки</string>
+    <string name="automation_on_boot_desc">После включения телефона ничего из перечисленного выше не работает, пока вы не откроете Shelter.</string>
+    <string name="automation_schedule_freeze">Замораживать каждый день в</string>
+    <string name="automation_schedule_unfreeze">Размораживать каждый день в</string>
+    <string name="automation_screen_off">Замораживать, когда экран выключен дольше чем</string>
+    <string name="automation_off">Выкл.</string>
+    <string name="automation_switch_off">Выключить</string>
+    <plurals name="automation_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минуты</item>
+    </plurals>
+    <string name="automation_timing_hint">На некоторых телефонах Android выполняет это с опозданием на несколько минут, пока телефон бездействует. Для «Экран выключен» Shelter показывает беззвучное уведомление в рабочем профиле — именно благодаря ему он замечает выключение экрана.</string>
+    <string name="automation_notification_title">Автоматическая заморозка включена</string>
+    <string name="automation_notification_desc">Shelter следит за выключением экрана или уходом из рабочего приложения, как задано в разделе «Автоматизация».</string>
+    <string name="automation_category_api">Другие приложения</string>
+    <string name="automation_api">Разрешить другим приложениям управлять Shelter</string>
+    <string name="automation_api_desc">Тогда MacroDroid, Tasker и подобные приложения смогут замораживать, размораживать, запускать и блокировать. По умолчанию выключено: пока это включено, любое приложение на телефоне может отправлять такие запросы.</string>
+    <string name="automation_api_help">Как использовать из MacroDroid или Tasker</string>
+    <string name="automation_api_help_desc">Список действий и их параметров.</string>
+    <string name="automation_api_copy">Копировать</string>
+    <string name="automation_api_text">Отправьте интент с целью «Activity» в пакет net.typeblog.shelter, класс net.typeblog.shelter.ui.ApiActivity, с одним из этих действий:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(список автозаморозки)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(все приложения, установленные вами в рабочий профиль, кроме используемой клавиатуры)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra «package» (текст): имя пакета приложения. UNFREEZE_APP также принимает «minutes» (целое число), чтобы снова заморозить приложение через это время.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra «group» (текст): название группы.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
+    <string name="api_not_allowed">Shelter: управление другими приложениями выключено (Настройки, Автоматизация).</string>
+    <string name="api_no_such_group">Shelter: группы с таким названием нет.</string>
+    <string name="api_unfrozen">Разморожено приложений: %d</string>
+    <string name="api_frozen">Заморожено приложений: %d</string>
+    <string name="api_screenshot_sync_on">Синхронизация скриншотов включена</string>
+    <string name="api_screenshot_sync_off">Синхронизация скриншотов выключена</string>
+    <string name="shortcut_freeze_and_lock">Заморозить всё и заблокировать</string>
+    <string name="shortcut_freeze_and_lock_short">Заморозка и блок.</string>
+    <string name="tile_screenshot_sync">Рабочие скриншоты</string>
+    <string name="timed_unfreeze">Разморозить на…</string>
+    <string name="timed_unfreeze_title">Разморозить «%s» на</string>
+    <string name="timed_unfreeze_done">«%s» разморожено и само заморозится снова</string>
+    <string-array name="timed_unfreeze_choices">
+        <item>15 минут</item>
+        <item>1 час</item>
+        <item>4 часа</item>
+        <item>12 часов</item>
+    </string-array>
+
+    <!-- Lock, disguise, uninstall protection -->
+    <string name="category_shelter_itself">Сам Shelter</string>
+    <string name="app_lock_title">Разблокируйте Shelter</string>
+    <string name="app_lock_launch_title">Разблокируйте, чтобы открыть рабочие приложения</string>
+    <string name="app_lock_subtitle">Используйте отпечаток пальца, лицо или блокировку экрана</string>
+    <string name="app_lock_shelter">Блокировать Shelter</string>
+    <string name="app_lock_shelter_desc">Запрашивать отпечаток пальца, лицо или блокировку экрана перед открытием Shelter.</string>
+    <string name="app_lock_launch">Блокировать рабочие приложения, открываемые через Shelter</string>
+    <string name="app_lock_launch_desc">Спрашивать, прежде чем ярлык, плитка или другое приложение разморозит или откроет рабочее приложение. Вместе с автозаморозкой это работает как блокировка приложений: замороженное приложение нельзя открыть никаким другим способом.</string>
+    <string name="app_lock_unavailable">Сначала установите блокировку экрана на телефоне. Shelter использует собственную проверку телефона.</string>
+    <string name="disguise">Замаскировать Shelter на главном экране</string>
+    <string name="disguise_desc">Показывает Shelter в лаунчере как «Калькулятор» со значком калькулятора. В системном списке приложений по-прежнему видно настоящее название, а ярлыки на значке скрыты, пока включена маскировка.</string>
+    <string name="disguise_changed">Готово. Shelter сейчас закроется: откройте его снова через новый значок. Лаунчеру может понадобиться несколько секунд, чтобы показать изменение, а значок на главном экране, возможно, придётся разместить заново.</string>
+    <string name="disguise_label">Калькулятор</string>
+    <string name="uninstall_guard">Защитить Shelter от удаления</string>
+    <string name="uninstall_guard_desc">Если случайно удалить Shelter из личного профиля, рабочий профиль останется без менеджера. Пока это включено, Android отказывается удалять Shelter. Никаких дополнительных прав Shelter от этого не получает.</string>
+    <string name="uninstall_guard_explanation">Это не требует никаких прав. Android просто будет отказываться удалять Shelter, пока вы не выключите защиту в настройках Shelter.</string>
+
+    <!-- Sending things to the other profile -->
+    <string name="send_to_work">Отправить в рабочий профиль</string>
+    <string name="send_to_personal">Отправить в личный профиль</string>
+    <string name="open_in_work">Открыть в рабочем профиле</string>
+    <string name="open_in_personal">Открыть в личном профиле</string>
+    <string name="category_transfer">Shelter в меню «Поделиться»</string>
+    <string name="transfer_share_entry">«Отправить в рабочий / личный профиль»</string>
+    <string name="transfer_share_entry_desc">Добавляет Shelter в меню «Поделиться» каждого приложения. Файлы сохраняются в папку Shelter другого профиля (Pictures, Movies, Music или Download), текст попадает в его буфер обмена.</string>
+    <string name="transfer_link_entry">«Открыть в рабочем / личном профиле»</string>
+    <string name="transfer_link_entry_desc">Добавляет Shelter в меню «Поделиться» и в списки «Открыть с помощью» для веб-ссылок, чтобы открыть ссылку в браузере другого профиля. Если просто нажать на ссылку, Android сразу открывает браузер по умолчанию; чтобы увидеть этот пункт, используйте «Поделиться» или «Открыть с помощью».</string>
+    <string name="transfer_nothing">Здесь нет ничего, что Shelter может отправить.</string>
+    <string name="transfer_what_text">текст</string>
+    <plurals name="transfer_what_files">
+        <item quantity="one">%d файл</item>
+        <item quantity="few">%d файла</item>
+        <item quantity="many">%d файлов</item>
+        <item quantity="other">%d файла</item>
+    </plurals>
+    <string name="transfer_confirm_files">Скопировать %1$s в папку «%2$s» другого профиля?</string>
+    <string name="transfer_confirm_text">Поместить %1$s в буфер обмена другого профиля?</string>
+    <string name="transfer_delete_originals">Затем удалить оригиналы (переместить)</string>
+    <string name="transfer_send">Отправить</string>
+    <string name="transfer_sending">Отправка…</string>
+    <string name="transfer_receiving">Получение…</string>
+    <string name="transfer_text_received">Скопировано в буфер обмена этого профиля</string>
+    <string name="transfer_needs_android_10">Для получения файлов нужен Android 10 или новее.</string>
+    <plurals name="transfer_received">
+        <item quantity="one">%1$d файл сохранён в папке «%2$s»</item>
+        <item quantity="few">%1$d файла сохранено в папке «%2$s»</item>
+        <item quantity="many">%1$d файлов сохранено в папке «%2$s»</item>
+        <item quantity="other">%1$d файла сохранено в папке «%2$s»</item>
+    </plurals>
+    <string name="transfer_received_partly">Сохранено файлов: %1$d из %2$d. Остальные не удалось прочитать.</string>
+    <plurals name="transfer_delete_failed">
+        <item quantity="one">%d оригинал не удалось удалить: приложение, из которого он получен, этого не позволяет.</item>
+        <item quantity="few">%d оригинала не удалось удалить: приложение, из которого они получены, этого не позволяет.</item>
+        <item quantity="many">%d оригиналов не удалось удалить: приложение, из которого они получены, этого не позволяет.</item>
+        <item quantity="other">%d оригинала не удалось удалить: приложение, из которого они получены, этого не позволяет.</item>
+    </plurals>
+    <string name="open_link_none">Здесь нет веб-ссылки, которую можно открыть.</string>
+    <string name="open_link_no_browser">В этом профиле нет браузера, чтобы открыть ссылку.</string>
+
+    <!-- Sync options -->
+    <string name="category_sync">Синхронизация из рабочего профиля</string>
+    <string name="sync_recordings">Синхронизировать и записи экрана</string>
+    <string name="sync_recordings_desc">Записи экрана, сделанные в рабочих приложениях, копируются в ту же папку личного профиля, как и скриншоты. Нужно, чтобы «Синхронизация рабочих скриншотов» была включена.</string>
+    <string name="sync_folders">Другие папки для синхронизации</string>
+    <string name="sync_folders_desc">Новые фото и видео в выбранных папках копируются в ту же папку личного профиля.</string>
+    <string name="sync_folders_none">В рабочем профиле пока нет папок с фото или видео.</string>
+    <string name="sync_delete">Хранить только одну копию</string>
+    <string name="sync_delete_desc">Удалять копию в рабочем профиле, как только она попала в личный профиль.</string>
+    <string name="sync_delete_needs_access">Android позволяет Shelter удалять снимки, сделанные другими приложениями, только если у Shelter есть доступ ко всем файлам в рабочем профиле. Пока вы это не разрешите, сохраняются обе копии.</string>
+    <string name="sync_delete_open_settings">Открыть настройку</string>
+
+    <!-- Shizuku extras -->
+    <string name="apk_install_preparing">Чтение файла…</string>
+    <string name="apk_install_installing">Установка в рабочий профиль…</string>
+    <string name="apk_install_failed">Не удалось установить приложение</string>
+    <string name="apk_install_no_apk">В этом файле нет APK.</string>
+    <string name="apk_install_not_apk">Выберите файл APK или набор split APK (.apks, .xapk, .apkm).</string>
+    <string name="apk_install_bundle_needs_shizuku">Наборы split APK (.apks, .xapk, .apkm) можно установить только через Shizuku. Запустите Shizuku и включите «Клонировать приложения через Shizuku» в настройках Shelter.</string>
+    <string name="personal_freeze">Заморозить здесь (Shizuku)</string>
+    <string name="personal_unfreeze">Разморозить здесь (Shizuku)</string>
+    <string name="manage_keyboard">Использовать как клавиатуру в рабочем профиле</string>
+    <string name="manage_keyboard_desc">Включает эту клавиатуру и выбирает её для рабочих приложений. Если запущен Shizuku, это делается за вас; иначе откроется список клавиатур рабочего профиля.</string>
+    <string name="manage_keyboard_manual">Включите клавиатуру в этом списке, затем выберите её как рабочую клавиатуру.</string>
+    <string name="manage_keyboard_done">«%s» теперь клавиатура рабочего профиля</string>
+
+    <!-- Internet block, VPN status, data usage -->
+    <string name="category_internet">Интернет для рабочих приложений</string>
+    <string name="net_vpn_status">VPN сейчас</string>
+    <string name="net_vpn_status_desc">Личный профиль: %1$s. Рабочий профиль: %2$s.</string>
+    <string name="net_vpn_on">через VPN</string>
+    <string name="net_vpn_off">без VPN</string>
+    <string name="net_vpn_warning">Ваши личные приложения работают через VPN, а рабочие — нет. У рабочего профиля свой VPN: VPN личного профиля его не охватывает.</string>
+    <string name="net_block_all">Отключить интернет для всего рабочего профиля</string>
+    <string name="net_block_all_desc">Ни одно рабочее приложение не сможет выйти в сеть, пока вы это не выключите. Shelter делает это, выступая в роли VPN профиля, поэтому это нельзя совмещать с настоящим VPN в рабочем профиле.</string>
+    <string name="net_block_apps">Блокировать интернет для выбранных рабочих приложений</string>
+    <string name="net_block_apps_desc">Соединения лишаются только выбранные вами приложения. Используется тот же слот VPN.</string>
+    <plurals name="net_block_apps_count">
+        <item quantity="one">%d приложение без интернета</item>
+        <item quantity="few">%d приложения без интернета</item>
+        <item quantity="many">%d приложений без интернета</item>
+        <item quantity="other">%d приложения без интернета</item>
+    </plurals>
+    <string name="net_block_session">Блокировка интернета Shelter</string>
+    <string name="net_block_notification_title">Блокировка интернета включена</string>
+    <string name="net_block_notification_desc">Shelter не пускает в сеть выбранные вами рабочие приложения.</string>
+    <string name="network_always_on_vpn_block">Выключен (слот VPN занят блокировкой интернета Shelter)</string>
+    <string name="net_data_usage">Трафик рабочих приложений</string>
+    <string name="net_data_usage_desc">По приложениям, за последние 30 дней.</string>
+    <string name="net_data_usage_none">Ни одно рабочее приложение не расходовало трафик за последние 30 дней.</string>
+    <string name="net_data_usage_line">Wi-Fi %1$s · мобильная сеть %2$s</string>
+
+    <!-- Overview, backup and help -->
+    <string name="settings_page_tools">Обзор, резервная копия и помощь</string>
+    <string name="settings_page_tools_desc">Что настроено, экспорт и импорт настроек Shelter и помощь при запаздывающих уведомлениях.</string>
+    <string name="tools_category_overview">Обзор</string>
+    <string name="tools_dashboard">Рабочий профиль: краткий обзор</string>
+    <string name="tools_dashboard_desc">Приложения, блокировка, ограничения, сеть и синхронизация.</string>
+    <string name="dashboard_apps">Приложения: установлено в рабочем профиле — %1$d (включая системные), заморожено — %2$d, приостановлено — %3$d.</string>
+    <string name="dashboard_auto_freeze">Список автозаморозки: приложений — %1$d. Групп: %2$d.</string>
+    <string name="dashboard_lock_unified">Блокировка: рабочий профиль использует блокировку экрана телефона.</string>
+    <string name="dashboard_lock_separate">Блокировка: у рабочего профиля своя блокировка.</string>
+    <string name="dashboard_policies">Ограничений изменено по сравнению со стандартными: %1$d. Правил автоматической заморозки: %2$d.</string>
+    <string name="dashboard_net_all">Сеть: интернет отключён для всего рабочего профиля.</string>
+    <string name="dashboard_net_some">Сеть: интернет заблокирован для некоторых рабочих приложений.</string>
+    <string name="dashboard_vpn">Сеть: постоянный VPN %s.</string>
+    <string name="dashboard_net_normal">Сеть: рабочие приложения используют обычное подключение, без собственного VPN.</string>
+    <string name="dashboard_sync_on">Синхронизация скриншотов: вкл.</string>
+    <string name="dashboard_sync_off">Синхронизация скриншотов: выкл.</string>
+    <string name="tools_whats_new">Что нового в этой версии</string>
+    <string name="whats_new_text">Shelter Plus — это Shelter с исправлениями для Honor / MagicOS от Essam. Помимо этих исправлений, он добавляет:\n\n• Страницы настроек обмена, конфиденциальности, блокировки и сети рабочего профиля\n• Разморозку всего, выбор нескольких приложений, группы, приостановку приложений, страницу для каждого приложения с правилами разрешений\n• Заморозку по расписанию, после перезагрузки, через заданное время или когда экран выключен\n• Плитки быстрых настроек, ярлыки на значке и действия для MacroDroid или Tasker\n• Блокировку Shelter и открытия рабочих приложений, маскировку значка, защиту от удаления\n• «Отправить в рабочий / личный профиль» в меню «Поделиться» и открытие ссылок в другом профиле\n• Синхронизацию записей экрана и других папок\n• С Shizuku: установку файлов APK и наборов split APK, заморозку личных приложений, смену рабочей клавиатуры\n• Отключение рабочих приложений от интернета, трафик по приложениям\n• Экспорт и импорт этих настроек\n\nНовое в 1.9.1-honor6:\n\n• Заморозка приложения через заданное время после выхода из него, с правилом для каждого приложения\n• Память, занятая рабочим профилем, всего и по приложениям\n• Выбор личных приложений, которые могут читать рабочие уведомления\n• Плагин для MacroDroid и Tasker с выбором из списков и готовые рецепты\n• «Настроить мой VPN в рабочем профиле»\n• Ярлыки: по одному на каждое выбранное приложение и возврат тех, что пропали с главного экрана\n• Личные приложения могут выбирать рабочие файлы; копирование личной папки в рабочий профиль; синхронизация личных папок в него\n• Копирование всех рабочих файлов наружу, в том числе перед удалением профиля\n• «Перенос файлов», который настраивается сам\n• Плитка «Удалить рабочий профиль» с одним подтверждением\n\nНовое в 1.9.1-honor7:\n\n• Приложение теперь называется Shelter Plus\n• Исправлено: трафик рабочих приложений, статус VPN, удаление папок через «Перенос файлов»\n\nНовое: вкладка Plus\n\n• Режимы (работа, выходные, дети), которые переключают наборы приложений вручную, по расписанию или по правилам\n• Сеансы фокусировки, дневные лимиты, время сна и отчёт за неделю\n• Карантин для приложений, которые нужны, но которым вы не доверяете: разрешения, интернет только пока приложение открыто, инкогнито, одноразовые приложения, поиск трекеров\n• Два аккаунта, коды из второй копии, уведомления на часах, заглушённые приложения и история\n• Фильтр рекламы и трекеров в рабочих приложениях с журналом; часы интернета для каждого приложения; проверка VPN\n• Помощники для файлов, приложений и установки, правила, ссылки и NFC-метки, условие для MacroDroid и Tasker\n• Статистика и достижения, темы, стили списков, простой вид, вылупляющееся яйцо\n• Проверка состояния, страницы помощи, поиск по всем настройкам\n• Обновления с GitHub одним нажатием (только по вашему запросу или раз в день, если это включить)\n• Новый внешний вид и оформление, а также ещё 12 языков\n\nПереходите с оригинального Shelter? Приложение Shelter Plus Switcher сначала сохранит список ваших рабочих приложений.\n\nПосле обновления со старой версии один раз перезагрузите телефон: до этого Android отклоняет настройки, связанные с блокировкой.</string>
+    <string name="tools_category_backup">Резервная копия</string>
+    <string name="tools_export">Экспортировать настройки Shelter</string>
+    <string name="tools_export_desc">Список автозаморозки, группы, переключатели, ограничения, автоматизация и параметры синхронизации — одним файлом. Без приложений и их данных.</string>
+    <string name="tools_export_done">Сохранено</string>
+    <string name="tools_import">Импортировать настройки</string>
+    <string name="tools_import_desc">Из файла, экспортированного здесь.</string>
+    <string name="tools_import_invalid">Это не файл настроек, экспортированный Shelter.</string>
+    <string name="tools_import_confirm">Настройки из этого файла заменят текущие, включая ограничения рабочего профиля. Блокировка Shelter и блокировка рабочего профиля не затрагиваются.</string>
+    <string name="tools_import_button">Импортировать</string>
+    <string name="tools_import_done">Импортировано настроек: %d</string>
+    <string name="tools_export_apps">Экспортировать список рабочих приложений</string>
+    <string name="tools_export_apps_desc">Текстовый файл с приложениями, установленными вами в рабочий профиль, — как список для нового телефона. Данные приложений экспортировать нельзя.</string>
+    <string name="tools_category_help">Помощь</string>
+    <string name="tools_notifications">Рабочие уведомления приходят поздно или не приходят</string>
+    <string name="tools_notifications_desc">Что проверить, с переходами на нужные экраны внутри рабочего профиля.</string>
+    <string name="tools_notifications_text">1. Замороженное или приостановленное приложение ничего не получает. Именно для этого и нужна заморозка.\n\n2. Экономия батареи: в рабочем профиле у каждого приложения своя настройка батареи. Установите для приложения «Без ограничений» / ручное управление (а на Honor ещё и «Запуск приложений» для него). Кнопка ниже открывает список батареи рабочего профиля.\n\n3. Рабочий профиль должен быть включён: если рабочие приложения приостановлены из быстрых настроек, в нём ничего не работает.\n\n4. Некоторым push-сервисам нужен магазин приложений или сервисы Play также и в рабочем профиле.</string>
+    <string name="tools_notifications_battery">Список батареи</string>
+    <string name="tools_notifications_settings">Рабочие настройки</string>
+    <string name="tools_watch">Смарт-часы и рабочие уведомления</string>
+    <string name="tools_watch_desc">Почему приложение для часов в рабочем профиле ничего не видит и что работает вместо этого.</string>
+    <string name="tools_watch_text">Android не позволяет приложению в рабочем профиле читать уведомления. Поэтому установленное там приложение для часов ничего не показывает.\n\nЧто работает: оставьте приложение для часов в личном профиле. Android позволяет личным приложениям с доступом к уведомлениям видеть и рабочие уведомления, если в разделе «Обмен между профилями» не включено «Скрывать рабочие уведомления от личных приложений». Оставьте это выключенным, и рабочие уведомления дойдут до часов.</string>
+    <string name="tools_quiet">Собственные уведомления Shelter в рабочем профиле</string>
+    <string name="tools_quiet_desc">Открывает настройки уведомлений Shelter в рабочем профиле, где их можно сделать беззвучными или скрыть.</string>
+    <string name="tools_share_log">Поделиться журналом отладки</string>
+    <string name="tools_share_log_desc">Отправляет файл журнала Shelter через выбранное вами приложение — для поиска проблем. В нём перечислены названия приложений и действия Shelter, ничего изнутри ваших приложений.</string>
+    <string name="tools_share_log_empty">Журнала пока нет.</string>
+
+    <!-- Widget and small helpers -->
+    <string name="widget_label">Рабочие приложения Shelter</string>
+    <string name="widget_description">Ваши рабочие приложения. Нажмите на приложение, чтобы разморозить и открыть его.</string>
+    <string name="widget_empty">Откройте Shelter один раз, чтобы здесь появились ваши рабочие приложения.</string>
+    <string name="manage_autofill">Использовать как менеджер паролей в рабочем профиле</string>
+    <string name="manage_autofill_desc">У рабочего профиля своя настройка автозаполнения. Эта кнопка открывает её, чтобы вы выбрали там приложение.</string>
+    <string name="security_delete_profile_files">Открыть рабочие файлы</string>
+    <string name="setup_manual_title">Настройка вручную</string>
+    <string name="setup_manual_text">Что обычно мешает автоматической настройке: уже существующий рабочий профиль, собственные «Приложение-двойник» / «Двойные приложения» или личное пространство телефона либо производитель, убравший рабочие профили.\n\nС компьютером и отладкой по USB профиль можно создать вручную:\n\nadb shell pm create-user --profileOf 0 --managed Shelter\n(команда выведет число; используйте его ниже вместо N)\n\nadb shell pm install-existing --user N net.typeblog.shelter\n\nadb shell dpm set-profile-owner --user N net.typeblog.shelter/.receivers.ShelterDeviceAdminReceiver\n\nadb shell am start-user N\n\nadb shell am start --user N -n net.typeblog.shelter/.ui.DummyActivity -a net.typeblog.shelter.action.FINALIZE_PROVISION\n\nЗатем снова откройте Shelter: он найдёт профиль и подключится к нему.</string>
+
+    <!-- Freeze after leaving an app, per-app rules, storage -->
+    <string name="automation_close">Замораживать приложение после выхода из него</string>
+    <string name="automation_close_now">Сразу</string>
+    <string name="automation_close_hint">Выход — это переключение на другое приложение, переход на главный экран или выключение экрана. «Сразу» ждёт около десяти секунд, чтобы меню «Поделиться» или запрос разрешения не считались выходом. У каждого приложения может быть своё правило на его странице «Управление».</string>
+    <string name="access_open_settings">Открыть настройки</string>
+    <string name="access_granted">Доступ включён через Shizuku.</string>
+    <string name="access_usage_close">Чтобы замечать уход из рабочего приложения, Shelter нужен «доступ к истории использования» в рабочем профиле. На следующем экране выберите Shelter (тот, что с пометкой рабочего профиля) и разрешите доступ.</string>
+    <string name="access_usage_storage">Android сообщает, сколько памяти занимают другие приложения, только приложению с «доступом к истории использования». На следующем экране выберите Shelter (тот, что с пометкой рабочего профиля) и разрешите доступ.</string>
+    <string name="access_usage_missing">Пока не работает: у Shelter нет доступа к истории использования в рабочем профиле. Нажмите, чтобы выбрать снова и разрешить его.</string>
+    <string name="manage_rule">Автоматическая заморозка этого приложения</string>
+    <string name="manage_rule_default">Как в настройках «Автоматизация»</string>
+    <string name="manage_rule_never">Никогда не замораживается автоматически</string>
+    <string name="manage_rule_now">Замораживается сразу после выхода из него</string>
+    <plurals name="manage_rule_minutes">
+        <item quantity="one">Замораживается через %d минуту после выхода из него</item>
+        <item quantity="few">Замораживается через %d минуты после выхода из него</item>
+        <item quantity="many">Замораживается через %d минут после выхода из него</item>
+        <item quantity="other">Замораживается через %d минуты после выхода из него</item>
+    </plurals>
+    <string name="manage_storage">Память в рабочем профиле</string>
+    <string name="manage_storage_line">Данные %1$s, кеш %2$s. Само приложение занимает %3$s и хранится один раз для обоих профилей.</string>
+    <string name="manage_storage_needs_access">Нажмите, чтобы Shelter мог это прочитать (нужен доступ к истории использования в рабочем профиле).</string>
+    <string name="tools_storage">Память, занятая рабочим профилем</string>
+    <string name="tools_storage_desc">Всего и по приложениям.</string>
+    <string name="tools_storage_total">Данные рабочих приложений: %1$s</string>
+    <string name="tools_storage_files">Файлы (фото, загрузки и т. п.): %1$s</string>
+    <string name="tools_storage_line">данные %1$s, кеш %2$s</string>
+
+    <!-- Notification readers, panic tile, setup check, VPN helper, plugin, recipes -->
+    <string name="listeners_title">Личные приложения, которые могут читать рабочие уведомления</string>
+    <string name="listeners_all">Все приложения с доступом к уведомлениям</string>
+    <string name="listeners_none">Никакие</string>
+    <string name="listeners_choose">Только выбранные мной</string>
+    <plurals name="listeners_some">
+        <item quantity="one">Только %d приложение</item>
+        <item quantity="few">Только %d приложения</item>
+        <item quantity="many">Только %d приложений</item>
+        <item quantity="other">Только %d приложения</item>
+    </plurals>
+    <string name="listeners_no_apps">Ни одно приложение в личном профиле не может читать уведомления. Сначала установите туда приложение для часов или приложение-компаньон, затем выберите его здесь.</string>
+    <string name="tile_panic">Удалить рабочий профиль</string>
+    <string name="panic_confirm">Это немедленно удалит рабочий профиль и всё, что в нём есть: приложения, их данные, фото и файлы. Отменить это нельзя.</string>
+    <string name="setup_check_title">Что Shelter обнаружил на этом телефоне:</string>
+    <string name="setup_check_no_feature">- В программном обеспечении телефона вообще нет рабочих профилей. Ни одно приложение не может их добавить.</string>
+    <string name="setup_check_other_profile">- Уже есть другой профиль: рабочий профиль, клоны приложений от производителя («Приложение-двойник», «Двойные приложения») или личное пространство. Android разрешает только один рабочий профиль, а некоторые телефоны не допускают его рядом со своим клонированием приложений. Удалите этот профиль или выключите клонирование приложений и попробуйте снова.</string>
+    <string name="setup_check_secondary_user">- Вы вошли как дополнительный пользователь этого телефона. Рабочий профиль может добавить только основной пользователь.</string>
+    <string name="setup_check_refused">- Android отказывается создавать здесь рабочий профиль и не называет причину. Возможно, его отключило приложение для управления устройством или производитель телефона.</string>
+    <string name="setup_check_nothing">- Ничего, что могло бы это объяснить. Возможно, настройка была отменена или не сработал собственный экран настройки телефона.</string>
+    <string name="vpn_helper">Настроить мой VPN в рабочем профиле</string>
+    <string name="vpn_helper_desc">Рабочий профиль не использует VPN ваших личных приложений. Эта функция переносит ваше VPN-приложение и держит его включённым.</string>
+    <string name="vpn_helper_pick">Ваше VPN-приложение</string>
+    <string name="vpn_helper_already">(уже в рабочем профиле)</string>
+    <string name="vpn_helper_none">В личном профиле не установлено ни одного VPN-приложения. Сначала установите его туда или установите прямо в рабочий профиль.</string>
+    <string name="vpn_helper_clone_failed">Не удалось клонировать «%s». Клонируйте его на вкладке «Основной», затем вернитесь сюда.</string>
+    <string name="vpn_helper_next">«%1$s» в рабочем профиле. Осталось два шага:\n\n1. Откройте его там один раз, войдите и подключитесь. Это отдельная копия со своими настройками.\n\n2. Сделайте его постоянным VPN, чтобы Android сам запускал его и рабочие приложения никогда не работали без него.</string>
+    <string name="vpn_helper_open">Открыть</string>
+    <string name="vpn_helper_always_on">Сделать постоянным</string>
+    <string name="vpn_helper_always_on_done">«%s» теперь постоянный VPN рабочего профиля.</string>
+    <string name="plugin_label">Shelter Plus</string>
+    <string name="plugin_no_profile">У Shelter ещё нет рабочего профиля. Сначала откройте Shelter и настройте его.</string>
+    <string name="plugin_enable_question">Другим приложениям пока не разрешено управлять Shelter. Разрешить? Это можно снова выключить в Shelter: «Настройки», «Автоматизация».</string>
+    <string name="plugin_enable_yes">Разрешить</string>
+    <string name="plugin_overlay_needed">Чтобы действовать, когда его нет на экране, Shelter нужно разрешение «Поверх других приложений». Без него Android не даёт приложению обращаться к своему рабочему профилю из фона.</string>
+    <string name="plugin_continue_anyway">Пропустить</string>
+    <string name="plugin_choose_action">Что должен сделать Shelter?</string>
+    <string name="plugin_freeze_all">Заморозить список автозаморозки</string>
+    <string name="plugin_unfreeze_all">Разморозить всё</string>
+    <string name="plugin_freeze_everything">Заморозить все рабочие приложения</string>
+    <string name="plugin_freeze_and_lock">Заморозить список автозаморозки и заблокировать</string>
+    <string name="plugin_lock">Заблокировать</string>
+    <string name="plugin_freeze_app">Заморозить приложение</string>
+    <string name="plugin_unfreeze_app">Разморозить приложение</string>
+    <string name="plugin_launch_app">Разморозить и открыть приложение</string>
+    <string name="plugin_freeze_group">Заморозить группу</string>
+    <string name="plugin_unfreeze_group">Разморозить группу</string>
+    <string name="plugin_sync_on">Синхронизация скриншотов вкл.</string>
+    <string name="plugin_sync_off">Синхронизация скриншотов выкл.</string>
+    <string name="plugin_no_apps">Shelter пока не знает ваших рабочих приложений. Откройте Shelter один раз, загляните на вкладку «Shelter», затем попробуйте снова.</string>
+    <string name="plugin_no_groups">Групп пока нет. Создайте группу в Shelter: отметьте приложения, затем «Добавить в группу».</string>
+    <string name="plugin_unfreeze_for_good">Пока не будет заморожено снова</string>
+    <plurals name="plugin_unfreeze_minutes">
+        <item quantity="one">на %d минуту</item>
+        <item quantity="few">на %d минуты</item>
+        <item quantity="many">на %d минут</item>
+        <item quantity="other">на %d минуты</item>
+    </plurals>
+    <string name="recipes">Готовые рецепты</string>
+    <string name="recipes_desc">Примеры для MacroDroid и Tasker, шаг за шагом.</string>
+    <string name="recipes_text">В MacroDroid Shelter находится в разделе «Добавить действие», «Приложения», «Tasker / Locale plugin», Shelter. В Tasker — «Плагин», Shelter. На открывшемся экране выберите, что должен сделать Shelter.\n\n1. Замораживать рабочие приложения, когда вы уходите из дома\nТриггер: изменение Wi-Fi SSID, отключение от домашней сети.\nДействие: Shelter, «Заморозить все рабочие приложения».\n\n2. Размораживать их, когда вы вернулись\nТриггер: изменение Wi-Fi SSID, подключение к домашней сети.\nДействие: Shelter, «Разморозить всё».\n\n3. Время сна\nТриггер: день / время, каждый день в 23:00.\nДействие: Shelter, «Заморозить список автозаморозки и заблокировать».\n(Shelter умеет это и сам: «Автоматизация», «Замораживать каждый день в».)\n\n4. Банковское приложение, которое активно, только пока вы им пользуетесь\nТриггер: запуск ярлыка или плитка быстрых настроек MacroDroid.\nДействие: Shelter, «Разморозить приложение», выберите приложение, «на 15 минут».\n\n5. Заморозить группу при низком заряде\nТриггер: уровень заряда ниже 20 %.\nДействие: Shelter, «Заморозить группу», выберите группу.\n\n6. Синхронизация скриншотов только во время зарядки\nТриггер: питание подключено. Действие: Shelter, «Синхронизация скриншотов вкл.».\nВторой макрос: питание отключено, «Синхронизация скриншотов выкл.».\n\nДля всего этого должно быть включено «Разрешить другим приложениям управлять Shelter», а Shelter нужно разрешение «Поверх других приложений», чтобы действовать, когда его нет на экране.</string>
+
+    <!-- Shortcuts that survive -->
+    <string name="batch_shortcuts">По ярлыку на каждое приложение</string>
+    <string name="tools_shortcuts">Ярлыки на главном экране</string>
+    <string name="tools_shortcuts_desc">Проверить, на месте ли созданные вами ярлыки, и вернуть пропавшие.</string>
+    <string name="tools_shortcuts_none">Shelter не создавал ярлыков с момента установки этой версии. Ярлыки, созданные с этого момента, будут запоминаться здесь.</string>
+    <plurals name="tools_shortcuts_all_there">
+        <item quantity="one">Ваш ярлык по-прежнему на главном экране (%d).</item>
+        <item quantity="few">Все %d ярлыка по-прежнему на главном экране.</item>
+        <item quantity="many">Все %d ярлыков по-прежнему на главном экране.</item>
+        <item quantity="other">Все %d ярлыка по-прежнему на главном экране.</item>
+    </plurals>
+    <string name="tools_shortcuts_missing">Ярлыков пропало с главного экрана: %1$d из %2$d:</string>
+    <string name="tools_shortcuts_restore">Вернуть их</string>
+    <string name="tools_shortcuts_forget">Забыть их</string>
+
+    <!-- Picking work files from personal apps -->
+    <string name="policy_pick_work_from_personal">Личные приложения могут выбирать рабочие файлы</string>
+    <string name="policy_pick_work_from_personal_desc">Когда личное приложение просит выбрать файл (вложение, загрузка), системный выбор файлов также показывает файлы рабочего профиля на вкладке «Рабочие». Передаётся только выбранный вами файл.</string>
+
+    <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
+    <string name="category_sync_to_work">В рабочий профиль</string>
+    <string name="sync_to_work_folders">Личные папки, синхронизируемые в рабочий профиль</string>
+    <string name="sync_to_work_folders_desc">Новые фото и видео в выбранных папках копируются в ту же папку рабочего профиля. Нужно, чтобы «Синхронизация рабочих скриншотов» была включена.</string>
+    <string name="sync_to_work_needs_sync">Сначала включите «Синхронизация рабочих скриншотов». Она поддерживает связь между двумя профилями, которая здесь используется.</string>
+    <string name="sync_to_work_permission">Shelter не видит ваши фото и видео. Разрешите доступ (ко всем, а не к выбранным), затем попробуйте снова.</string>
+    <string name="sync_to_work_none">В личном профиле пока нет папок с фото или видео.</string>
+    <string name="copy_folder">Скопировать личную папку в рабочий профиль</string>
+    <string name="copy_folder_desc">Один раз, со всем содержимым. Например, папку резервных копий мессенджера, чтобы его копия в рабочем профиле могла из неё восстановиться.</string>
+    <string name="copy_folder_access">Чтобы положить файлы в то же место в рабочем профиле (%1$s), Shelter нужен там «доступ ко всем файлам». Без него фото, видео и музыка попадут в свои обычные папки, а всё остальное — в Download/Shelter.</string>
+    <string name="copy_folder_give_access">Дать доступ</string>
+    <string name="copy_folder_anyway">Всё равно копировать</string>
+    <string name="copy_folder_running">Копирование…</string>
+    <string name="copy_folder_done">Скопировано: %1$d. С ошибкой: %2$d.\n\nОни находятся в рабочем профиле в %3$s. Файлы, которые уже были там с тем же размером, не тронуты.</string>
+    <string name="access_all_files">На следующем экране разрешите Shelter (тому, что с пометкой рабочего профиля) доступ ко всем файлам.</string>
+    <string name="rescue">Скопировать все рабочие файлы в личное хранилище</string>
+    <string name="rescue_desc">Фото, загрузки и другие файлы рабочего профиля. Сделайте это перед удалением профиля. То, что приложения хранят внутри себя (чаты, входы в аккаунты), не может скопировать никто.</string>
+    <string name="rescue_first">Сначала скопировать файлы</string>
+    <string name="rescue_access">С «доступом ко всем файлам» в рабочем профиле Shelter может скопировать каждый файл. Без него — только фото и видео.</string>
+    <string name="rescue_media_only">Только фото и видео</string>
+    <string name="rescue_running">Копирование рабочих файлов…</string>
+    <string name="rescue_done">Скопировано: %1$d. С ошибкой: %2$d.\n\nОни находятся в личном хранилище в %3$s, в тех же папках, что и в рабочем профиле.</string>
+    <string name="rescue_done_media_only">Скопированы только фото и видео, потому что у Shelter нет доступа ко всем файлам в рабочем профиле.</string>
+    <string name="shuttle_setup_title">Настройка «Переноса файлов»</string>
+    <string name="shuttle_step">Шаг %1$d из %2$d</string>
+    <string name="shuttle_step_files_personal">Разрешите Shelter доступ ко всем файлам в личном профиле. На следующем экране включите его.</string>
+    <string name="shuttle_step_files_work">Разрешите Shelter доступ ко всем файлам в рабочем профиле. На следующем экране включите его для Shelter (того, что с пометкой рабочего профиля).</string>
+    <string name="shuttle_step_overlay_personal">Разрешите Shelter показываться поверх других приложений в личном профиле. «Переносу файлов» это нужно, чтобы отвечать, когда Shelter нет на экране.</string>
+    <string name="shuttle_step_overlay_work">Разрешите Shelter показываться поверх других приложений в рабочем профиле. На следующем экране выберите Shelter (тот, что с пометкой рабочего профиля) и включите.</string>
+    <string name="shuttle_setup_done">«Перенос файлов» включён. Приложение «Файлы» теперь показывает «Shelter» как место в каждом профиле; там лежат файлы другого профиля.</string>
+    <string name="shuttle_setup_shizuku">Выдача Shelter всего необходимого через Shizuku…</string>
 </resources>

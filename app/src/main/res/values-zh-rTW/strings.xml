@@ -1,68 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_services">服務</string>
-    <string name="settings_auto_freeze_service">自動凍結服務</string>
-    <string name="settings_auto_freeze_service_desc">在您鎖屏時，自動凍結您通過 \"解凍並運行\" 啓動的應用。</string>
-    <string name="settings_auto_freeze_delay">凍結延時</string>
-    <string name="settings_about">關於</string>
-    <string name="settings_version">版本</string>
-    <string name="settings_source_code">源代碼</string>
-    <string name="settings_translate">翻譯</string>
-    <string name="settings_bug_report">Bug 報告</string>
-    <string name="device_admin_toast">您必須授予「裝置管理員」權限才能使 Shelter 正常工作。請重試。</string>
-    <string name="provision_still_pending">我們正在爲您準備 Shelter 帳戶，請稍候……</string>
-    <string name="msg_device_unsupported">權限不足 / 設備不兼容</string>
-    <string name="work_profile_not_found">工作用戶不可用，請重新啓動 Shelter 以重新初始化。</string>
-    <string name="work_profile_provision_failed">無法創建工作用戶，您可以重啓 Shelter 並再試一次。</string>
-    <string name="uninstall_success">應用 \"%s\" 卸載成功</string>
-    <string name="clone_success">應用 \"%s\" 克隆成功</string>
-    <string name="freeze_success">應用 \"%s\" 凍結成功</string>
-    <string name="unfreeze_success">應用 \"%s\" 解凍成功</string>
-    <string name="clone_fail_system_app">無法將系統應用克隆到 Shelter 無權管理的用戶下。</string>
-    <string name="uninstall_fail_system_app">無法在 Shelter 無權管理的用戶中卸載系統應用。</string>
-    <string name="app_context_menu_title">%s 可用操作</string>
-    <string name="freeze_all_success">所有在 \"自動凍結\" 列表中的應用都已經凍結成功。</string>
-    <string name="launch_app_fail">無法啓動沒有用戶界面的應用 %s。</string>
-    <string name="miui_cannot_clone">目前無法在 MIUI 上克隆非系統應用。請先克隆您的系統應用商店 (如 <b>Play Store</b>) 然後從克隆的應用商店中安裝應用。</string>
-    <string name="continue_anyway">無視並繼續</string>
-    <string name="show_all_warning">對列表中默認隱藏的應用執行操作可能導致崩潰以及其他各種無法預料的行爲。但是，當您的手機廠商沒有正確在工作用戶中開啓所有必要的系統組件應用的時候，這個功能可以幫助您解決問題。如果您選擇繼續，您確保您瞭解您在做什麼，Shelter 無法提供任何保證。</string>
-    <string name="provision_finished">Shelter 已初始化完成，正在啓動 Shelter。如果 Shelter 沒有自動啓動，請您從啓動器手動啓動它。</string>
-    <string name="settings_dont_freeze_foreground">跳過前臺應用</string>
-    <string name="first_run_alert">您即將開始設定 Shelter。 
-\n 
-\n此應用程式基於 Android 的 <b>工作資料夾</b> 功能以隔離應用程式。如果您正在使用的廠商/客製化 ROM 破壞了此功能（如 MIUI），您應該立即 <b>退出</b> 並 <b>不要</b> 使用此應用程式。 
-\n 
-\n如果您選擇繼續，Shelter 將爲您創建工作資料夾。 
-\n 
-\n如果您是開發者並希望使 Shelter 在 MIUI 等不相容的 ROM 上工作，歡迎提交 pull request。如果您的裝置在運行不相容的 ROM 時損毀，開發者將 <b>不承擔任何責任</b> 。 
-\n 
-\n您將在完成設定後收到一則通知，請確定您的裝置 <b>不在</b> 勿擾模式中。</string>
-    <string name="settings_cross_profile_file_chooser_desc">打開以後，您將可以且僅可以從系統的 Documents UI (啓動器上的名稱爲 文件 或 下載) 或支持 Documents UI 的 APP 中 瀏覽 / 查看 / 選擇 / 複製 Shelter 內的文件到主用戶，反之亦然。這不會影響對文件系統的隔離。即使是支持 Documents UI 的 App 也只能臨時獲取您選擇的文件的訪問權限。</string>
-    <string name="settings_dont_freeze_foreground_desc">在您鎖屏的時候，不要凍結前臺應用 (鎖屏時仍有可見窗口的應用)。這主要用於音樂播放器等 App，但您將需要在使用完成後手動使用 \"批量凍結\" 快捷方式凍結它們。</string>
-    <string name="work_mode_disabled">工作模式 (Work Mode) 已被您關閉，請開啓後再啓動 Shelter。</string>
-    <string name="shortcut_create_success">快捷方式已創建。</string>
-    <string name="request_usage_stats">Shelter 需要 <b>使用情況數據</b> 來做這件事。請在按 \"確定\" 後出現的窗口中，對 <b>兩個</b> Shelter都打開此權限。如果沒有全部打開，該功能將無法正確運作。</string>
-    <string name="request_storage_manager">File Shuttle 需要訪問 <b>全部文件</b> 的權限。請在接下來的對話框中對 <b>兩個 Shelter</b> (工作用戶內 / 外) 都啓用該權限。</string>
-    <string name="request_system_alert">File Shuttle 需要 <b>懸浮窗</b> 權限才能在 Shelter 不在運行時正常啓動。請在接下來的對話框中對 <b>兩個 Shelter</b> (工作用戶內 / 外) 都打開該權限。</string>
-    <string name="batch_operation">批量操作</string>
-    <string name="clone_to_work_profile">克隆到 Shelter (工作用戶)</string>
-    <string name="unsupported_launcher">無法在您的啓動器上添加快捷方式，請聯繫開發者。</string>
     <string name="first_run_alert_cancel">再見</string>
     <string name="first_run_alert_continue">繼續</string>
     <string name="device_admin_desc">App 隔離服務</string>
     <string name="device_admin_explanation">Shelter 需要成爲設備管理員才能正常進行 App 隔離等操作。</string>
+    <string name="payment_stub_description">付款服務佔位程式（請勿使用）</string>
+
+    <!-- Setup Wizard -->
+    <string name="setup_wizard_welcome">歡迎來到 Shelter</string>
+    <string name="setup_wizard_welcome_text">Shelter 是一個幫助你在獨立的資料夾中運行其他 App 的應用程序。它基於 Android 的<b>工作資料夾</b>功能實現。
+\n
+\n點擊 \"下一步\"，我們將向你提供更多關於 Shelter 的信息，並帶領你完成設置。
+\n
+\n我們建議你仔細閱讀以下所有的頁面。</string>
+    <string name="setup_wizard_permissions">關於權限的說明</string>
+    <string name="setup_wizard_permissions_text">默認情況下，Shelter不會要求任何單獨的權限。然而，一旦你繼續進行設置過程，Shelter將嘗試設置一個工作資料夾，併成爲此資料夾的<b>資料夾管理員</b>。
+\n
+\n這將授予Shelter在資料夾內的大量權限，與設備管理員的權限相當，儘管只限於資料夾內。爲了實現Shelter的大部分功能，成爲資料夾管理員是必要的。
+\n
+\nShelter 的一些高級功能可能需要工作資料夾<b>之外</b>的更多權限。當需要時，Shelter將在你啓用相應的功能時單獨要求這些權限。</string>
+    <string name="setup_wizard_compatibility">兼容性</string>
+    <string name="setup_wizard_compatibility_text">Shelter是在類似AOSP的安卓衍生品上開發和測試的。這包括AOSP（安卓開源項目），谷歌安卓（在Pixels上），以及<b>大多數基於AOSP的開源定製ROM</b>，如LineageOS。如果你的手機正在運行上面列出的安卓衍生品之一，那麼恭喜你！Shelter很可能會在你的設備上正常工作。
+\n
+\n一些設備供應商在安卓代碼庫中引入了非常具有侵略性的定製，導致衝突、不兼容和意外行爲。一些定製的ROM也會引入破壞兼容性的變化，但一般來說，與手機供應商引入的不兼容問題相比，這些情況更少發生。
+\n
+\nShelter只是一個進入系統所提供的工作資料夾功能的接口。如果系統提供的功能是壞的或不標準的，<b>Shelter不可能自己神奇地解決這個問題</b>。如果你目前使用的是供應商修改過的Android版本，而該版本已知會破壞工作資料夾，<b>你已經被警告了</b>。你可以繼續進行，但不能保證Shelter在這些情況下的行爲是正常的。</string>
+    <string name="setup_wizard_ready">準備好？</string>
+    <string name="setup_wizard_ready_text">我們現在已準備好爲您設置 Shelter。如果您的設備運行的是 Android 7 或更低版本，請首先確保您的設備<b>沒有</b>處於請勿打擾模式，因爲稍後您需要<b>點擊通知</b>來完成設置過程。
+\n
+\n準備好後，單擊“下一步”開始設置過程。</string>
+    <string name="setup_wizard_please_wait">請稍等…</string>
+    <string name="setup_wizard_please_wait_text">我們正在嘗試初始化工作資料夾並在您的設備上設置 Shelter。</string>
+    <string name="setup_wizard_failed">安裝失敗</string>
+    <string name="setup_wizard_failed_text">我們很遺憾地通知您，我們無法爲您設置Shelter。
+\n
+\n如果您的設備已經有工作資料夾，無論是之前安裝的Shelter所創建或者其他應用程序創建，您都必須在設置 -&gt; 帳戶中刪除該資料夾，然後 Shelter 才能繼續。
+\n
+\n如果您沒有手動取消設置，那麼失敗的最常見原因是系統被大量修改，或者 Shelter 與其他工作資料夾管理器之間存在衝突。 不幸的是，我們對此無能爲力。
+\n
+\n單擊下一步退出。</string>
+    <string name="setup_wizard_action_required">需要採取的行動</string>
+    <string name="setup_wizard_action_required_text">您現在應該會看到來自 Shelter 的通知。<b>請點擊該通知</b>以完成設置過程。
+\n
+\n如果您沒有看到通知，請確保您的設備未處於“請勿打擾”模式並嘗試下拉通知中心。
+\n
+\n要重置 Shelter 並重新開始，您可以在設置中清除 Shelter 的數據。</string>
+
+    <!-- Notifications -->
+    <string name="notifications_important">Shelter 重要通知</string>
     <string name="finish_provision_title">點擊這裏完成 Shelter 初始化</string>
     <string name="finish_provision_desc">您距離使用 Shelter 僅有一步之遙。</string>
     <string name="service_title">Shelter 服務</string>
     <string name="service_desc">Shelter 正在運行 …</string>
     <string name="service_auto_freeze_title">自動凍結等待中</string>
+    <string name="service_auto_freeze_desc">Shelter 將會在您下次鎖屏時自動凍結使用 \"解凍並運行\" 啓動的應用。</string>
     <string name="service_auto_freeze_now">立刻凍結</string>
     <string name="app_installing">正在安裝……</string>
+
+    <!-- Main UI -->
     <string name="fragment_profile_main">主用戶</string>
-    <string name="list_item_disabled">[已凍結] %s</string>
-    <string name="service_auto_freeze_desc">Shelter 將會在您下次鎖屏時自動凍結使用 \"解凍並運行\" 啓動的應用。</string>
     <string name="fragment_profile_work">Shelter</string>
-    <string name="notifications_important">Shelter 重要通知</string>
+    <string name="list_item_disabled">[已凍結] %s</string>
+    <string name="batch_operation">批量操作</string>
+
+    <!-- App Context Menu -->
+    <string name="clone_to_work_profile">克隆到 Shelter (工作資料夾)</string>
     <string name="clone_to_main_profile">克隆到主用戶</string>
     <string name="uninstall_app">卸載</string>
     <string name="freeze_app">凍結</string>
@@ -72,55 +74,642 @@
     <string name="unfreeze_and_launch">解凍並運行</string>
     <string name="auto_freeze">自動凍結</string>
     <string name="allow_cross_profile_widgets">允許在主用戶中創建小工具</string>
+    <string name="allow_cross_profile_interaction">允許跨資料夾互動</string>
+
+    <!-- Action Bar Options Menu -->
     <string name="search">搜索</string>
     <string name="freeze_all">批量凍結</string>
+    <string name="create_freeze_all_shortcut">創建批量凍結快捷方式</string>
     <string name="freeze_all_shortcut">凍結</string>
     <string name="install_app_to_profile">安裝 APK 到 Shelter</string>
-    <string name="install_app_to_profile_success">已成功在工作用戶內安裝 APK。</string>
+    <string name="install_app_to_profile_success">已成功在工作資料夾內安裝 APK。</string>
     <string name="show_all">顯示全部應用</string>
+    <string name="show_all_warning">對列表中默認隱藏的應用執行操作可能導致崩潰以及其他各種無法預料的行爲。但是，當您的手機廠商沒有正確在工作資料夾中開啓所有必要的系統組件應用的時候，這個功能可以幫助您解決問題。如果您選擇繼續，您確保您瞭解您在做什麼，Shelter 無法提供任何保證。</string>
     <string name="documents_ui">打開文件管理器</string>
+
+    <!-- Settings Options -->
     <string name="settings">設置</string>
     <string name="settings_interaction">交互</string>
     <string name="settings_cross_profile_file_chooser">文件穿梭</string>
-    <string name="create_freeze_all_shortcut">創建批量凍結快捷方式</string>
+    <string name="settings_cross_profile_file_chooser_desc">打開以後，您將可以且僅可以從系統的 Documents UI (啓動器上的名稱爲 文件 或 下載) 或支持 Documents UI 的 APP 中 瀏覽 / 查看 / 選擇 / 複製 Shelter 內的文件到主用戶，反之亦然。這不會影響對文件系統的隔離。即使是支持 Documents UI 的 App 也只能臨時獲取您選擇的文件的訪問權限。</string>
     <string name="settings_block_contacts_searching">阻止訪問聯繫人</string>
-    <string name="settings_block_contacts_searching_desc">阻止主用戶中的應用訪問工作用戶的聯繫人資料。</string>
-    <string name="setup_wizard_welcome">歡迎來到 Shelter</string>
-    <string name="setup_wizard_welcome_text">Shelter 是一個幫助你在獨立的配置文件中運行其他 App 的應用程序。它基於 Android 的<b>工作檔案</b>功能實現。
-\n
-\n點擊 \"下一步\"，我們將向你提供更多關於 Shelter 的信息，並帶領你完成設置。
-\n
-\n我們建議你仔細閱讀以下所有的頁面。</string>
-    <string name="setup_wizard_permissions_text">默認情況下，Shelter不會要求任何個人權限。然而，一旦你繼續進行設置過程，Shelter將嘗試設置一個工作檔案，併成爲此檔案的<b>檔案管理員</b>。
-\n
-\n這將授予Shelter在配置文件內的大量權限，與設備管理員的權限相當，儘管只限於配置文件內。爲了實現Shelter的大部分功能成爲檔案管理員是必要的。
-\n
-\nShelter 的一些高級功能可能需要更多權限<b>外部</b>工作資料。當需要時，Shelter將在你啓用相應的功能時單獨要求這些權限。</string>
-    <string name="setup_wizard_compatibility_text">Shelter是在類似AOSP的安卓衍生品上開發和測試的。這包括AOSP（安卓開源項目），谷歌安卓（在Pixels上），以及<b>大多數基於AOSP的開源定製ROM</b>，如LineageOS。如果你的手機正在運行上面列出的安卓衍生品之一，那麼恭喜你！Shelter可能會正常工作。
-\n
-\nShelter可能會在你的設備上正確工作。 一些設備供應商在安卓代碼庫中引入了非常具有侵略性的定製，導致衝突、不兼容和意外行爲。一些定製的ROM也會引入破壞兼容性的變化，但一般來說，與手機供應商引入的不兼容問題相比，這些情況更少發生。
-\n
-\nSheler只是一個進入系統所提供的工作檔案功能的接口。如果系統提供的功能是壞的或不標準的，<b>Shelter不可能自己神奇地解決這個問題</b>。如果你目前使用的是供應商修改過的Android版本，而該版本已知會破壞工作檔案，<b>你已經被警告了</b>。你可以繼續進行，但不能保證Shelter在這些情況下的行爲是正常的。</string>
-    <string name="setup_wizard_action_required_text">您現在應該會看到來自 Shelter 的通知。 <b> 請點擊該通知 </b> 完成設置過程。
-\n
-\n如果您沒有看到通知，請確保您的設備未處於“請勿打擾”模式並嘗試下拉通知中心。
-\n
-\n要重置 Shelter 並重新開始，您可以在設置中清除 Shelter 的數據。</string>
-    <string name="setup_wizard_permissions">關於權限的說明</string>
-    <string name="setup_wizard_compatibility">兼容性</string>
-    <string name="setup_wizard_failed">安裝失敗</string>
-    <string name="setup_wizard_please_wait_text">我們正在嘗試初始化工作檔案並在您的設備上設置 Shelter。</string>
-    <string name="setup_wizard_please_wait">請稍等…</string>
-    <string name="setup_wizard_ready">準備好？</string>
-    <string name="setup_wizard_ready_text">我們現在已準備好爲您設置 Shelter。如果您的設備運行的是 Android 7 或更低版本，請首先確保您的設備是 <b> 不是 </b> 請勿打擾模式，因爲您需要 <b> 點擊通知 </b> 稍後完成設置過程。
-\n
-\n準備好後，單擊“下一步”開始設置過程。</string>
-    <string name="setup_wizard_failed_text">我們很遺憾地通知您，我們無法爲您設置Shelter。
-\n
-\n如果您的設備已經有工作配置文件，無論是之前安裝的Shelter所創建或者其他應用程序創建，您都必須在設置 -&gt; 帳戶中刪除該配置文件，然後 Shelter 才能繼續。
-\n
-\n如果您沒有手動取消設置，那麼失敗的最常見原因是系統被大量修改，或者 Shelter 與其他工作配置文件管理器之間存在衝突。 不幸的是，我們對此無能爲力。
-\n
-\n單擊下一步退出。</string>
-    <string name="setup_wizard_action_required">需要採取的行動</string>
+    <string name="settings_block_contacts_searching_desc">阻止主用戶中的應用訪問工作資料夾的聯繫人資料。</string>
+    <string name="settings_payment_stub">付款服務佔位程式</string>
+    <string name="settings_payment_stub_desc">在主用戶中啟用一個虛擬的 NFC 付款服務，讓「設定 > NFC」下的「感應付款」選項變為可用，以便選擇工作資料夾中的付款應用程式。這可以繞過 Android 的一個錯誤：如果主用戶中沒有付款應用程式，就無法選擇工作資料夾中的付款應用程式。</string>
+    <string name="settings_services">服務</string>
+    <string name="settings_auto_freeze_service">自動凍結服務</string>
+    <string name="settings_auto_freeze_service_desc">在您鎖屏時，自動凍結您通過 \"解凍並運行\" 啓動的應用。</string>
+    <string name="settings_auto_freeze_delay">凍結延時</string>
+    <string name="settings_dont_freeze_foreground">跳過前臺應用</string>
+    <string name="settings_dont_freeze_foreground_desc">在您鎖屏的時候，不要凍結前臺應用 (鎖屏時仍有可見窗口的應用)。這主要用於音樂播放器等 App，但您將需要在使用完成後手動使用 \"批量凍結\" 快捷方式凍結它們。</string>
+    <string name="settings_about">關於</string>
+    <string name="settings_version">版本</string>
+    <string name="settings_source_code">源代碼</string>
+    <string name="settings_fork">Shelter Plus，作者 Essam</string>
+    <string name="settings_original_project">原版 Shelter，作者 Peter Cai (PeterCxy)</string>
+    <string name="settings_translate">翻譯</string>
+    <string name="settings_bug_report">Bug 報告</string>
+    <string name="settings_donate">支持 Shelter Plus</string>
+
+    <!-- Toast Long Texts -->
+    <string name="provision_finished">Shelter 已初始化完成，正在啓動 Shelter。如果 Shelter 沒有自動啓動，請您從啓動器手動啓動它。</string>
+    <string name="msg_device_unsupported">權限不足 / 設備不兼容</string>
+    <string name="work_profile_not_found">工作資料夾不可用，請重新啓動 Shelter 以重新初始化。</string>
+    <string name="work_profile_provision_failed">無法創建工作資料夾，您可以重啓 Shelter 並再試一次。</string>
+    <string name="work_mode_disabled">工作模式 (Work Mode) 已被您關閉，請開啓後再啓動 Shelter。</string>
+    <string name="clone_success">應用 \"%s\" 克隆成功</string>
+    <string name="uninstall_success">應用 \"%s\" 卸載成功</string>
+    <string name="freeze_success">應用 \"%s\" 凍結成功</string>
+    <string name="unfreeze_success">應用 \"%s\" 解凍成功</string>
+    <string name="clone_fail_system_app">無法將系統應用克隆到 Shelter 無權管理的資料夾中。</string>
+    <string name="uninstall_fail_system_app">無法在 Shelter 無權管理的資料夾中卸載系統應用。</string>
+    <string name="unsupported_launcher">無法在您的啓動器上添加快捷方式，請聯繫開發者。</string>
+    <string name="app_context_menu_title">%s 可用操作</string>
+    <string name="freeze_all_success">所有在 \"自動凍結\" 列表中的應用都已經凍結成功。</string>
+    <string name="shortcut_create_success">快捷方式已創建。</string>
+    <string name="request_usage_stats">Shelter 需要 <b>使用情況數據</b> 來做這件事。請在按 \"確定\" 後出現的窗口中，對 <b>兩個</b> Shelter都打開此權限。如果沒有全部打開，該功能將無法正確運作。</string>
+    <string name="launch_app_fail">無法啓動沒有用戶界面的應用 %s。</string>
+    <string name="request_storage_manager">文件穿梭需要訪問 <b>全部文件</b> 的權限。請在接下來的對話框中對 <b>兩個 Shelter</b> (工作資料夾內 / 外) 都啓用該權限。</string>
+    <string name="request_system_alert">文件穿梭需要 <b>懸浮窗</b> 權限才能在 Shelter 不在運行時正常啓動。請在接下來的對話框中對 <b>兩個 Shelter</b> (工作資料夾內 / 外) 都打開該權限。</string>
+
+    <!-- MIUI -->
+    <string name="miui_cannot_clone">目前無法在 MIUI 上克隆非系統應用。請先克隆您的系統應用商店 (如 <b>Play Store</b>) 然後從克隆的應用商店中安裝應用。</string>
+    <string name="continue_anyway">無視並繼續</string>
+
+    <!-- Formats -->
+    <string name="format_minutes">%d 分鐘</string>
+    <string name="settings_shizuku_clone">使用 Shizuku 克隆應用程式</string>
+    <string name="settings_shizuku_clone_desc">透過 Shizuku 讓已安裝的應用程式在另一個資料夾中可用，藉此完成克隆，不需要系統安裝程式。如果你的系統安裝程式在工作資料夾中不斷要求確認或輸入密碼，卻始終無法完成（例如 Honor MagicOS），請使用這個選項。需要 Shizuku 正在執行，並會允許 ADB / Shizuku 存取工作資料夾。</string>
+    <string name="shizuku_not_running">Shelter 無法連線到 Shizuku。請先啟動 Shizuku。如果它已經在執行，表示它是在 Shelter 之後才啟動的：請重新啟動 Shelter 以連線到它。你也可以改用系統安裝程式。</string>
+    <string name="shizuku_restart_shelter">重新啟動 Shelter</string>
+    <string name="shizuku_permission_denied">Shelter 未獲准使用 Shizuku。</string>
+    <string name="shizuku_cloning">正在透過 Shizuku 克隆「%s」…</string>
+    <string name="shizuku_clone_failed">透過 Shizuku 克隆失敗：\n\n%s</string>
+    <string name="shizuku_use_system_installer">使用系統安裝程式</string>
+    <string name="install_failed">操作失敗：%s</string>
+    <string name="settings_screenshot_sync">同步工作螢幕截圖</string>
+    <string name="settings_screenshot_sync_desc">將在工作資料夾中拍攝的每張螢幕截圖複製到個人資料夾的相簿和剪貼簿。開啟期間，Shelter 會在兩個資料夾中保持執行，並顯示一則通知。</string>
+    <string name="screenshot_sync_needs_overlay">為了在你使用其他應用程式時將螢幕截圖交給個人資料夾，工作資料夾中的 Shelter 需要<b>「在其他應用程式上層顯示」</b>權限。\n\n輕觸「確定」，如果清單中有<b>「工作」</b>分頁就開啟它，為 <b>Shelter</b> 開啟這項權限，然後返回並重新開啟這個設定。</string>
+    <string name="screenshot_sync_notification_title">螢幕截圖同步已開啟</string>
+    <string name="screenshot_sync_notification_desc">工作螢幕截圖會複製到你個人資料夾的相簿和剪貼簿。</string>
+    <string name="settings_screen_unavailable">你的裝置上沒有這個設定畫面。</string>
+    <string name="settings_work_profile">工作資料夾</string>
+    <string name="settings_page_sharing">跨資料夾共用</string>
+    <string name="settings_page_sharing_desc">剪貼簿、分享選單、連結、來電顯示</string>
+    <string name="settings_page_privacy">隱私與限制</string>
+    <string name="settings_page_privacy_desc">螢幕截圖、相機、位置、安裝、備份</string>
+    <string name="settings_page_security">鎖定與安全性</string>
+    <string name="settings_page_security_desc">工作資料夾鎖定、解鎖失敗後刪除、重新命名或刪除資料夾</string>
+    <string name="settings_page_network">網路</string>
+    <string name="settings_page_network_desc">永久連線的 VPN、憑證</string>
+    <string name="command_failed">操作沒有成功：%s</string>
+    <string name="work_profile_unreachable">Shelter 目前無法連線到工作資料夾。請關閉 Shelter 後重新開啟。</string>
+    <string name="category_clipboard">剪貼簿</string>
+    <string name="category_share_menu">分享選單</string>
+    <string name="category_links">連結</string>
+    <string name="category_other_sharing">其他</string>
+    <string name="category_work_apps_may">工作資料夾內部</string>
+    <string name="category_lockdown">限制</string>
+    <string name="category_backup">備份</string>
+    <string name="category_work_lock">工作資料夾鎖定</string>
+    <string name="category_profile">資料夾本身</string>
+    <string name="category_vpn">VPN</string>
+    <string name="category_certificates">憑證</string>
+    <string name="policy_block_clipboard_out">禁止在外部貼上工作內容</string>
+    <string name="policy_block_clipboard_out_desc">在工作應用程式中複製的內容將無法貼到個人應用程式中。從個人應用程式複製到工作應用程式仍然可以。</string>
+    <string name="policy_share_work_to_personal">工作應用程式可以分享到個人應用程式</string>
+    <string name="policy_share_work_to_personal_desc">個人應用程式會出現在工作應用程式的分享選單中。</string>
+    <string name="policy_share_personal_to_work">個人應用程式可以分享到工作應用程式</string>
+    <string name="policy_share_personal_to_work_desc">工作應用程式會出現在個人應用程式的分享選單中。關閉後，工作應用程式也將無法選取屬於個人應用程式的檔案。</string>
+    <string name="policy_links_work_to_personal_web">網頁連結：從工作到個人</string>
+    <string name="policy_links_work_to_personal_web_desc">在工作應用程式中輕觸的網頁連結可以在個人瀏覽器中開啟。只有在工作資料夾沒有自己的瀏覽器時，Android 才會提供這個功能。</string>
+    <string name="policy_links_work_to_personal_other">地圖、郵件和電話連結：從工作到個人</string>
+    <string name="policy_links_personal_to_work_other">地圖、郵件和電話連結：從個人到工作</string>
+    <string name="policy_links_other_desc">地址、電子郵件地址、電話號碼和簡訊連結。</string>
+    <string name="policy_block_caller_id">在來電顯示中隱藏工作聯絡人</string>
+    <string name="policy_block_caller_id_desc">來電時不再顯示只儲存在工作資料夾中的聯絡人名稱。</string>
+    <string name="policy_allow_bluetooth_sharing">允許工作應用程式透過藍牙分享</string>
+    <string name="policy_allow_bluetooth_sharing_desc">除非在這裡允許，否則 Android 會在工作資料夾中封鎖這項操作。</string>
+    <string name="policy_block_notification_listeners">不讓個人應用程式讀取工作通知</string>
+    <string name="policy_block_notification_listeners_desc">擁有通知存取權的個人應用程式（例如手錶應用程式）將無法再看到工作通知。</string>
+    <string name="policy_block_screenshots">禁止螢幕截圖</string>
+    <string name="policy_block_screenshots_desc">無法對工作應用程式螢幕截圖或螢幕錄影。這也會停止螢幕截圖同步，因為已經沒有可同步的內容。</string>
+    <string name="policy_block_camera">關閉相機</string>
+    <string name="policy_block_camera_desc">所有工作應用程式都無法使用相機。</string>
+    <string name="policy_block_location">關閉位置資訊</string>
+    <string name="policy_block_location_desc">所有工作應用程式都無法讀取你的位置。</string>
+    <string name="policy_block_printing">禁止列印</string>
+    <string name="policy_hide_lockscreen_notifications">在螢幕鎖定畫面上隱藏工作通知的內容</string>
+    <string name="policy_hide_lockscreen_notifications_desc">螢幕鎖定畫面只會顯示收到了通知，不會顯示具體內容。</string>
+    <string name="policy_block_add_accounts">禁止新增帳號</string>
+    <string name="policy_block_add_accounts_desc">無法在工作資料夾中新增或移除任何帳號。</string>
+    <string name="policy_block_install_apps">禁止安裝應用程式</string>
+    <string name="policy_block_install_apps_desc">在你關閉這個選項之前，無法在工作資料夾中安裝或克隆任何應用程式。</string>
+    <string name="policy_block_uninstall_apps">禁止解除安裝應用程式</string>
+    <string name="policy_block_uninstall_apps_desc">在你關閉這個選項之前，無法從工作資料夾中移除任何應用程式。</string>
+    <string name="policy_block_unknown_sources">禁止從應用程式商店以外安裝</string>
+    <string name="policy_block_unknown_sources_desc">這也會封鎖透過系統安裝程式克隆。透過 Shizuku 克隆仍然可以。</string>
+    <string name="policy_backup_service">工作資料夾的 Android 備份</string>
+    <string name="policy_backup_service_desc">在這類資料夾中，Android 預設會關閉備份。開啟後是否真的會備份內容，取決於你手機的備份服務。</string>
+    <string name="security_set_work_lock">為工作資料夾設定專屬的鎖定方式</string>
+    <string name="security_set_work_lock_desc">開啟系統畫面，為工作應用程式選擇另外的 PIN 碼、解鎖圖案或密碼。</string>
+    <string name="security_lock_now">立即鎖定工作資料夾</string>
+    <string name="security_lock_now_desc">用工作資料夾鎖定來鎖住工作應用程式。如果工作資料夾沒有自己的鎖定方式，則會改為鎖定整支手機。</string>
+    <string name="security_locked">工作資料夾已鎖定</string>
+    <string name="security_wipe_after_failures">多次解鎖失敗後刪除工作資料夾</string>
+    <string name="security_wipe_never">永不</string>
+    <string name="security_wipe_after_n">工作資料夾鎖定輸入錯誤 %d 次後</string>
+    <string name="security_rename_profile">重新命名工作資料夾</string>
+    <string name="security_rename_profile_desc">Android 在設定中為它顯示的名稱。</string>
+    <string name="security_rename_profile_hint">新名稱</string>
+    <string name="security_renamed">工作資料夾已重新命名</string>
+    <string name="security_delete_profile">刪除工作資料夾</string>
+    <string name="security_delete_profile_desc">刪除這個資料夾及其中的所有應用程式和檔案。</string>
+    <string name="security_delete_profile_warning">這會刪除工作資料夾及其中的一切：應用程式、應用程式資料、相片和檔案。這項操作無法復原。\n\n請先將想保留的東西複製出來：使用檔案管理員（它有工作資料夾分頁），或將檔案分享到「傳送到個人資料夾」。</string>
+    <string name="security_delete_profile_continue">繼續</string>
+    <string name="security_delete_profile_confirm">確定現在要刪除工作資料夾嗎？</string>
+    <string name="security_delete_profile_yes">刪除</string>
+    <string name="security_profile_deleted">工作資料夾已刪除</string>
+    <string name="network_always_on_vpn">工作資料夾的永久連線 VPN</string>
+    <string name="network_always_on_vpn_off">關閉</string>
+    <string name="network_always_on_vpn_on">%s</string>
+    <string name="network_always_on_vpn_on_lockdown">%s，未連線時不允許任何流量</string>
+    <string name="network_no_vpn_apps">工作資料夾中沒有 VPN 應用程式。工作資料夾有自己的 VPN，與個人資料夾的 VPN 各自獨立。請先將你的 VPN 應用程式克隆到工作資料夾中。</string>
+    <string name="network_vpn_lockdown_question">在這個 VPN 未連線時，封鎖工作應用程式的所有流量嗎？</string>
+    <string name="network_vpn_lockdown_yes">未連線 VPN 時封鎖</string>
+    <string name="network_vpn_lockdown_no">未連線 VPN 時允許</string>
+    <string name="network_vpn_settings">工作資料夾的 VPN 設定</string>
+    <string name="network_vpn_settings_desc">開啟工作資料夾的系統設定畫面。</string>
+    <string name="network_install_ca">安裝 CA 憑證</string>
+    <string name="network_install_ca_desc">選擇一個憑證檔案（PEM 或 DER）。之後工作應用程式會信任它。</string>
+    <string name="network_installed_ca">已安裝的憑證</string>
+    <plurals name="network_ca_count">
+        <item quantity="other">%d 個憑證</item>
+    </plurals>
+    <string name="network_no_ca">尚未安裝任何憑證。</string>
+    <string name="network_remove_all_ca">全部移除</string>
+    <string name="network_ca_too_large">這個檔案太大，不可能是憑證。</string>
+    <string name="network_ca_installed">已安裝：%s</string>
+
+    <!-- App management -->
+    <string name="list_item_suspended">[已暫停] %s</string>
+    <string name="list_item_not_installed">[未開啟] %s</string>
+    <string name="unfreeze_all">全部解凍</string>
+    <string name="groups">群組</string>
+    <string name="groups_empty">還沒有群組。在 Shelter 分頁中長按應用程式，選取應該放在一起的應用程式，然後選擇「新增至群組」。之後就能一次凍結或解凍整個群組。</string>
+    <plurals name="group_entry">
+        <item quantity="other">%1$s（%2$d 個應用程式）</item>
+    </plurals>
+    <string name="group_new">新增群組…</string>
+    <string name="group_name_hint">名稱，例如「銀行」</string>
+    <string name="group_added">已新增至「%s」</string>
+    <string name="group_freeze">凍結群組</string>
+    <string name="group_unfreeze">解凍群組</string>
+    <string name="group_members">這個群組中的應用程式</string>
+    <string name="group_delete">刪除群組</string>
+    <string name="group_deleted">已刪除群組「%s」。其中的應用程式不受影響。</string>
+    <string name="sort_filter">排序與篩選</string>
+    <string name="sort_title">排序</string>
+    <string name="filter_title">顯示</string>
+    <string-array name="sort_modes">
+        <item>依名稱，已凍結的排在後面</item>
+        <item>依名稱</item>
+        <item>依名稱，已凍結的排在前面</item>
+        <item>最近安裝或更新的排在前面</item>
+    </string-array>
+    <string-array name="filter_modes">
+        <item>所有應用程式</item>
+        <item>僅已凍結的應用程式</item>
+        <item>未凍結的應用程式</item>
+        <item>僅已暫停的應用程式</item>
+        <item>你安裝的應用程式（不含系統應用程式）</item>
+    </string-array>
+    <string name="essentials">開啟系統應用程式</string>
+    <string name="essentials_title">工作資料夾中缺少的應用程式</string>
+    <string name="essentials_turn_on">開啟</string>
+    <string name="essentials_all_on">常用的系統應用程式（檔案、相機、相簿、聯絡人、瀏覽器、日曆、時鐘、電話、鍵盤）已在工作資料夾中開啟。</string>
+    <string name="essentials_none">在這支手機上找不到常用類型的系統應用程式。</string>
+    <plurals name="essentials_done">
+        <item quantity="other">已在工作資料夾中開啟 %d 個應用程式</item>
+    </plurals>
+    <string name="essential_files">檔案</string>
+    <string name="essential_camera">相機</string>
+    <string name="essential_gallery">相簿</string>
+    <string name="essential_contacts">聯絡人</string>
+    <string name="essential_browser">瀏覽器</string>
+    <string name="essential_calendar">日曆</string>
+    <string name="essential_clock">時鐘</string>
+    <string name="essential_phone">電話</string>
+    <string name="essential_settings">設定</string>
+    <string name="essential_keyboard">鍵盤</string>
+    <string name="freeze_help">凍結有什麼作用</string>
+    <string name="freeze_help_text">已凍結：應用程式會被完全關閉。它無法執行、無法自行啟動、無法顯示通知或使用數據，圖示也會從主畫面上消失。不會刪除任何東西：解凍後一切照舊。這比「強制停止」更徹底，因為應用程式可以自行重新啟動來抵銷強制停止。\n\n已暫停：應用程式同樣無法執行或發出通知，但它的圖示、小工具和設定都會保留在原處。圖示會變灰，開啟時會顯示一則提示。如果你不希望主畫面每次都被打亂，就使用這個。\n\n自動凍結：你標記的應用程式會在螢幕鎖定後自動凍結。\n\n已凍結或已暫停的應用程式收不到訊息。不要凍結你需要接收訊息的應用程式。</string>
+    <string name="batch_select_all">全選</string>
+    <string name="batch_freeze">凍結</string>
+    <string name="batch_unfreeze">解凍</string>
+    <string name="batch_suspend">暫停（保留圖示）</string>
+    <string name="batch_unsuspend">繼續</string>
+    <string name="batch_add_to_group">新增至群組…</string>
+    <string name="batch_auto_freeze">加入自動凍結</string>
+    <string name="batch_nothing_to_do">所選的應用程式都無法這樣處理（系統應用程式無法移除）。</string>
+    <plurals name="batch_frozen">
+        <item quantity="other">已凍結 %d 個應用程式</item>
+    </plurals>
+    <plurals name="batch_unfrozen">
+        <item quantity="other">已解凍 %d 個應用程式</item>
+    </plurals>
+    <plurals name="batch_suspended">
+        <item quantity="other">已暫停 %d 個應用程式</item>
+    </plurals>
+    <plurals name="batch_unsuspended">
+        <item quantity="other">已繼續 %d 個應用程式</item>
+    </plurals>
+    <plurals name="batch_auto_freeze_done">
+        <item quantity="other">已將 %d 個應用程式加入自動凍結</item>
+    </plurals>
+    <string name="suspend_app">暫停（保留圖示）</string>
+    <string name="unsuspend_app">繼續</string>
+    <string name="manage_app">管理…</string>
+    <string name="move_to_work_profile">移至工作資料夾</string>
+    <string name="move_to_work_profile_desc">「%s」會被克隆到工作資料夾中，接著 Android 會詢問是否從個人資料夾中解除安裝它。\n\n只有應用程式本身會被移動，資料無法移動：工作資料夾中的副本會從零開始，個人副本的資料會在解除安裝時被刪除。</string>
+    <string name="next_steps_title">「%s」已在工作資料夾中</string>
+    <string name="next_step_shortcut">在主畫面上新增捷徑</string>
+    <string name="next_step_manage">檢查它的權限和設定</string>
+    <string name="next_step_keyboard">在工作資料夾中將它用作鍵盤</string>
+    <string name="next_steps_done">完成</string>
+    <string name="next_steps_never">不要再顯示</string>
+    <string name="manage_unavailable">在工作資料夾中找不到這個應用程式。</string>
+    <string name="manage_about">關於</string>
+    <string name="manage_version">%1$s\n版本 %2$s</string>
+    <string name="manage_updates">更新</string>
+    <string name="manage_updates_shared">這與你個人資料夾中的應用程式是同一個應用程式，在手機上只儲存一次。它更新時，兩邊會一起更新。只有資料是分開的。</string>
+    <string name="manage_updates_work_only">這個應用程式只存在於工作資料夾中。它會由工作資料夾內的應用程式商店更新，或透過在工作資料夾中安裝較新的版本來更新。</string>
+    <string name="manage_app_info">工作副本的系統應用程式資訊</string>
+    <string name="manage_app_info_desc">工作資料夾中副本的儲存空間、電池、權限和強制停止。</string>
+    <string name="manage_notifications">工作副本的通知</string>
+    <string name="manage_notifications_desc">開啟工作資料夾中副本的通知設定。</string>
+    <string name="manage_state">控制</string>
+    <string name="manage_is_frozen">這個應用程式已凍結</string>
+    <string name="manage_is_frozen_desc">請先在應用程式清單中解凍它，才能暫停或重新啟動它。</string>
+    <string name="manage_suspended">已暫停</string>
+    <string name="manage_suspended_desc">應用程式無法開啟，也不會發出任何通知，但會保留圖示、小工具和設定。</string>
+    <string name="manage_suspend_refused">Android 不允許暫停這個應用程式。</string>
+    <string name="manage_restart">重新啟動應用程式</string>
+    <string name="manage_restart_desc">停止應用程式正在執行的一切。下次開啟時，它會重新乾淨地啟動。</string>
+    <string name="manage_restart_done">已停止「%s」</string>
+    <string name="manage_reset">重設應用程式</string>
+    <string name="manage_reset_desc">刪除工作資料夾中副本的資料。個人副本不受影響。</string>
+    <string name="manage_reset_confirm">要刪除「%s」在工作資料夾中的所有資料嗎？該副本的帳號、設定和檔案都會遺失。這項操作無法復原。</string>
+    <string name="manage_reset_button">刪除資料</string>
+    <string name="manage_reset_done">正在刪除「%s」的資料</string>
+    <string name="manage_uninstall_blocked">防止解除安裝</string>
+    <string name="manage_uninstall_blocked_desc">在你關閉這個選項之前，工作資料夾中的副本無法被解除安裝。</string>
+    <string name="manage_calendar">在個人資料夾中顯示它的工作日曆</string>
+    <string name="manage_calendar_desc">適用於日曆應用程式：讓個人資料夾中的同一個應用程式顯示工作資料夾中的活動。</string>
+    <string name="manage_permissions">權限</string>
+    <string name="manage_permissions_hint">替應用程式做決定，而不是等它來詢問。Android 允許 Shelter 拒絕任何權限，但不允許它授予相機、麥克風、位置或身體感應器權限：這些仍需在應用程式詢問時由你自己允許。</string>
+    <string name="permission_state_default">讓應用程式詢問</string>
+    <string name="permission_state_granted">一律允許</string>
+    <string name="permission_state_denied">一律拒絕</string>
+    <string name="permission_now_granted">目前已允許</string>
+    <string name="permission_now_denied">目前未允許</string>
+    <string name="permission_policy">工作應用程式要求權限時</string>
+    <string name="permission_policy_prompt">詢問我（預設）</string>
+    <string name="permission_policy_deny">自動拒絕</string>
+    <string name="permission_policy_grant">自動允許（相機、麥克風、位置和感應器除外）</string>
+
+    <!-- Automation -->
+    <string name="settings_page_automation">自動化</string>
+    <string name="settings_page_automation_desc">依排程、重新啟動後或螢幕關閉一段時間後凍結；圖塊、捷徑，以及由其他應用程式控制。</string>
+    <string name="automation_category_what">要凍結哪些應用程式</string>
+    <string name="automation_scope">自動化套用的應用程式</string>
+    <plurals name="automation_scope_list">
+        <item quantity="other">「自動凍結」清單（%d 個應用程式）</item>
+    </plurals>
+    <string name="automation_scope_all">你在工作資料夾中安裝的所有應用程式</string>
+    <string name="automation_scope_hint">在 Shelter 分頁中，透過應用程式的選單將它加入「自動凍結」清單。系統應用程式和目前使用中的鍵盤永遠不會被自動凍結。</string>
+    <string name="automation_category_when">何時</string>
+    <string name="automation_on_boot">重新啟動後凍結</string>
+    <string name="automation_on_boot_desc">手機開機後，在你開啟 Shelter 之前，上述功能都不會執行。</string>
+    <string name="automation_schedule_freeze">每天凍結的時間</string>
+    <string name="automation_schedule_unfreeze">每天解凍的時間</string>
+    <string name="automation_screen_off">螢幕關閉多久後凍結</string>
+    <string name="automation_off">關閉</string>
+    <string name="automation_switch_off">關閉</string>
+    <plurals name="automation_minutes">
+        <item quantity="other">%d 分鐘</item>
+    </plurals>
+    <string name="automation_timing_hint">在某些手機上，當手機閒置時，Android 會將這些操作延後幾分鐘執行。「螢幕關閉」會在工作資料夾中顯示一則靜音的 Shelter 通知，正是靠它才能察覺螢幕狀態。</string>
+    <string name="automation_notification_title">自動凍結已開啟</string>
+    <string name="automation_notification_desc">Shelter 正依照「自動化」中的設定，留意螢幕關閉或離開工作應用程式。</string>
+    <string name="automation_category_api">其他應用程式</string>
+    <string name="automation_api">允許其他應用程式控制 Shelter</string>
+    <string name="automation_api_desc">開啟後，MacroDroid、Tasker 等應用程式就能凍結、解凍、啟動和鎖定。預設關閉：開啟期間，手機上的任何應用程式都能傳送這些要求。</string>
+    <string name="automation_api_help">如何在 MacroDroid 或 Tasker 中使用</string>
+    <string name="automation_api_help_desc">動作清單及其參數。</string>
+    <string name="automation_api_copy">複製</string>
+    <string name="automation_api_text">傳送一個目標為「Activity」的 Intent，套件 net.typeblog.shelter，類別 net.typeblog.shelter.ui.ApiActivity，動作為以下其中之一：\n\nnet.typeblog.shelter.api.FREEZE_ALL\n（「自動凍結」清單）\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n（你在工作資料夾中安裝的所有應用程式，目前使用中的鍵盤除外）\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra「package」（文字）：應用程式的套件名稱。UNFREEZE_APP 也可接收「minutes」（整數），在這段時間後再次凍結該應用程式。\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra「group」（文字）：群組名稱。\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
+    <string name="api_not_allowed">Shelter：其他應用程式的控制已關閉（設定 > 自動化）。</string>
+    <string name="api_no_such_group">Shelter：沒有這個名稱的群組。</string>
+    <string name="api_unfrozen">已解凍 %d 個應用程式</string>
+    <string name="api_frozen">已凍結 %d 個應用程式</string>
+    <string name="api_screenshot_sync_on">螢幕截圖同步已開啟</string>
+    <string name="api_screenshot_sync_off">螢幕截圖同步已關閉</string>
+    <string name="shortcut_freeze_and_lock">全部凍結並鎖定</string>
+    <string name="shortcut_freeze_and_lock_short">凍結並鎖定</string>
+    <string name="tile_screenshot_sync">工作螢幕截圖同步</string>
+    <string name="timed_unfreeze">限時解凍…</string>
+    <string name="timed_unfreeze_title">解凍「%s」的時間長度</string>
+    <string name="timed_unfreeze_done">「%s」已解凍，時間到了會自動重新凍結</string>
+    <string-array name="timed_unfreeze_choices">
+        <item>15 分鐘</item>
+        <item>1 小時</item>
+        <item>4 小時</item>
+        <item>12 小時</item>
+    </string-array>
+
+    <!-- Lock, disguise, uninstall protection -->
+    <string name="category_shelter_itself">Shelter 本身</string>
+    <string name="app_lock_title">解鎖 Shelter</string>
+    <string name="app_lock_launch_title">解鎖以開啟工作應用程式</string>
+    <string name="app_lock_subtitle">使用指紋、臉部或螢幕鎖定</string>
+    <string name="app_lock_shelter">鎖定 Shelter</string>
+    <string name="app_lock_shelter_desc">開啟 Shelter 前要求驗證指紋、臉部或螢幕鎖定。</string>
+    <string name="app_lock_launch">鎖定透過 Shelter 開啟的工作應用程式</string>
+    <string name="app_lock_launch_desc">在捷徑、圖塊或其他應用程式解凍或開啟工作應用程式之前要求驗證。搭配自動凍結，這就相當於應用程式鎖：已凍結的應用程式無法透過其他任何方式開啟。</string>
+    <string name="app_lock_unavailable">請先為手機設定螢幕鎖定。Shelter 使用的是手機本身的驗證。</string>
+    <string name="disguise">在主畫面上偽裝 Shelter</string>
+    <string name="disguise_desc">在主畫面應用程式中將 Shelter 顯示為帶有計算機圖示的「計算機」。系統的應用程式清單仍會顯示它的真實名稱，偽裝期間圖示上的捷徑會被隱藏。</string>
+    <string name="disguise_changed">完成。Shelter 現在會關閉：請從它的新圖示重新開啟。主畫面應用程式可能需要幾秒鐘才會顯示變更，主畫面上的圖示可能需要重新放置。</string>
+    <string name="disguise_label">計算機</string>
+    <string name="uninstall_guard">防止 Shelter 被解除安裝</string>
+    <string name="uninstall_guard_desc">如果不小心從個人資料夾中解除安裝 Shelter，工作資料夾就會失去它的管理者。開啟後，Android 會拒絕解除安裝 Shelter。Shelter 不會因此獲得任何額外權限。</string>
+    <string name="uninstall_guard_explanation">這不需要任何權限。它只會讓 Android 拒絕解除安裝 Shelter，直到你在 Shelter 的設定中關閉保護。</string>
+
+    <!-- Sending things to the other profile -->
+    <string name="send_to_work">傳送到工作資料夾</string>
+    <string name="send_to_personal">傳送到個人資料夾</string>
+    <string name="open_in_work">在工作資料夾中開啟</string>
+    <string name="open_in_personal">在個人資料夾中開啟</string>
+    <string name="category_transfer">分享選單中的 Shelter</string>
+    <string name="transfer_share_entry">「傳送到工作 / 個人資料夾」</string>
+    <string name="transfer_share_entry_desc">將 Shelter 加入每個應用程式的分享選單。檔案會儲存到另一個資料夾的 Shelter 資料夾（Pictures、Movies、Music 或 Download），文字會放到它的剪貼簿。</string>
+    <string name="transfer_link_entry">「在工作 / 個人資料夾中開啟」</string>
+    <string name="transfer_link_entry_desc">將 Shelter 加入網頁連結的分享選單和「開啟方式」清單，以便在另一個資料夾的瀏覽器中開啟連結。直接輕觸連結時，Android 會直接開啟你的預設瀏覽器；如要看到這個項目，請使用「分享」或「開啟方式」。</string>
+    <string name="transfer_nothing">這次分享中沒有 Shelter 可以傳送的內容。</string>
+    <string name="transfer_what_text">這段文字</string>
+    <plurals name="transfer_what_files">
+        <item quantity="other">%d 個檔案</item>
+    </plurals>
+    <string name="transfer_confirm_files">要將 %1$s 複製到另一個資料夾的「%2$s」資料夾嗎？</string>
+    <string name="transfer_confirm_text">要將 %1$s 放到另一個資料夾的剪貼簿上嗎？</string>
+    <string name="transfer_delete_originals">之後刪除原始檔案（移動）</string>
+    <string name="transfer_send">傳送</string>
+    <string name="transfer_sending">正在傳送…</string>
+    <string name="transfer_receiving">正在接收…</string>
+    <string name="transfer_text_received">已複製到這個資料夾的剪貼簿</string>
+    <string name="transfer_needs_android_10">接收檔案需要 Android 10 以上版本。</string>
+    <plurals name="transfer_received">
+        <item quantity="other">已將 %1$d 個檔案儲存到「%2$s」資料夾</item>
+    </plurals>
+    <string name="transfer_received_partly">已儲存 %1$d 個檔案（共 %2$d 個）。其餘檔案無法讀取。</string>
+    <plurals name="transfer_delete_failed">
+        <item quantity="other">有 %d 個原始檔案無法刪除：它們的來源應用程式不允許這麼做。</item>
+    </plurals>
+    <string name="open_link_none">這裡沒有可以開啟的網頁連結。</string>
+    <string name="open_link_no_browser">這個資料夾中沒有可用來開啟連結的瀏覽器。</string>
+
+    <!-- Sync options -->
+    <string name="category_sync">從工作資料夾同步</string>
+    <string name="sync_recordings">一併同步螢幕錄影</string>
+    <string name="sync_recordings_desc">在工作應用程式中錄製的螢幕錄影會像螢幕截圖一樣，複製到個人資料夾的同一個資料夾。需要開啟「同步工作螢幕截圖」。</string>
+    <string name="sync_folders">更多要同步的資料夾</string>
+    <string name="sync_folders_desc">你所選資料夾中的新相片和影片會複製到個人資料夾的同一個資料夾。</string>
+    <string name="sync_folders_none">工作資料夾中還沒有含相片或影片的資料夾。</string>
+    <string name="sync_delete">只保留一份</string>
+    <string name="sync_delete_desc">副本抵達個人資料夾後，刪除工作資料夾中的那一份。</string>
+    <string name="sync_delete_needs_access">只有在 Shelter 擁有工作資料夾中的「所有檔案存取權」時，Android 才允許它刪除其他應用程式拍攝的圖片。在你允許之前，兩份都會保留。</string>
+    <string name="sync_delete_open_settings">開啟該設定</string>
+
+    <!-- Shizuku extras -->
+    <string name="apk_install_preparing">正在讀取檔案…</string>
+    <string name="apk_install_installing">正在安裝到工作資料夾…</string>
+    <string name="apk_install_failed">無法安裝這個應用程式</string>
+    <string name="apk_install_no_apk">這個檔案中沒有 APK。</string>
+    <string name="apk_install_not_apk">請選擇 APK 檔案，或分割 APK 套件（.apks、.xapk、.apkm）。</string>
+    <string name="apk_install_bundle_needs_shizuku">分割 APK 套件（.apks、.xapk、.apkm）只能透過 Shizuku 安裝。請啟動 Shizuku，並在 Shelter 的設定中開啟「使用 Shizuku 克隆應用程式」。</string>
+    <string name="personal_freeze">在此凍結（Shizuku）</string>
+    <string name="personal_unfreeze">在此解凍（Shizuku）</string>
+    <string name="manage_keyboard">在工作資料夾中用作鍵盤</string>
+    <string name="manage_keyboard_desc">開啟這個鍵盤並為工作應用程式選用它。Shizuku 執行時會自動完成；否則會開啟工作資料夾的鍵盤清單。</string>
+    <string name="manage_keyboard_manual">請在這個清單中開啟該鍵盤，然後將它選為工作鍵盤。</string>
+    <string name="manage_keyboard_done">「%s」現在是工作資料夾的鍵盤</string>
+
+    <!-- Internet block, VPN status, data usage -->
+    <string name="category_internet">工作應用程式的網路</string>
+    <string name="net_vpn_status">目前的 VPN 狀態</string>
+    <string name="net_vpn_status_desc">個人資料夾：%1$s。工作資料夾：%2$s。</string>
+    <string name="net_vpn_on">使用 VPN</string>
+    <string name="net_vpn_off">未使用 VPN</string>
+    <string name="net_vpn_warning">你的個人應用程式透過 VPN 上網，工作應用程式卻沒有。工作資料夾有自己的 VPN：個人資料夾中的 VPN 涵蓋不到它。</string>
+    <string name="net_block_all">切斷整個工作資料夾的網路</string>
+    <string name="net_block_all_desc">在你關閉這個選項之前，所有工作應用程式都無法連網。Shelter 是透過充當該資料夾的 VPN 來做到這一點，因此無法與工作資料夾中的真正 VPN 同時使用。</string>
+    <string name="net_block_apps">封鎖所選工作應用程式的網路</string>
+    <string name="net_block_apps_desc">只有你選擇的應用程式會斷網。使用同一個 VPN 位置。</string>
+    <plurals name="net_block_apps_count">
+        <item quantity="other">%d 個應用程式無法連網</item>
+    </plurals>
+    <string name="net_block_session">Shelter 網路封鎖</string>
+    <string name="net_block_notification_title">網路封鎖已開啟</string>
+    <string name="net_block_notification_desc">Shelter 正在阻止你選擇的工作應用程式連網。</string>
+    <string name="network_always_on_vpn_block">關閉（VPN 位置已被 Shelter 的網路封鎖功能占用）</string>
+    <string name="net_data_usage">工作應用程式的數據用量</string>
+    <string name="net_data_usage_desc">依應用程式統計，最近 30 天。</string>
+    <string name="net_data_usage_none">最近 30 天內沒有工作應用程式使用過數據。</string>
+    <string name="net_data_usage_line">Wi-Fi %1$s · 行動數據 %2$s</string>
+
+    <!-- Overview, backup and help -->
+    <string name="settings_page_tools">總覽、備份與說明</string>
+    <string name="settings_page_tools_desc">已設定的內容、Shelter 設定的匯出與匯入，以及通知延遲的說明。</string>
+    <string name="tools_category_overview">總覽</string>
+    <string name="tools_dashboard">工作資料夾一覽</string>
+    <string name="tools_dashboard_desc">應用程式、鎖定、限制、網路和同步。</string>
+    <string name="dashboard_apps">應用程式：工作資料夾中已安裝 %1$d 個（含系統應用程式），已凍結 %2$d 個，已暫停 %3$d 個。</string>
+    <string name="dashboard_auto_freeze">「自動凍結」清單：%1$d 個應用程式。群組：%2$d 個。</string>
+    <string name="dashboard_lock_unified">鎖定：工作資料夾使用手機的螢幕鎖定。</string>
+    <string name="dashboard_lock_separate">鎖定：工作資料夾有自己的鎖定方式。</string>
+    <string name="dashboard_policies">與預設值不同的限制：%1$d 項。自動凍結規則：%2$d 條。</string>
+    <string name="dashboard_net_all">網路：整個工作資料夾已斷網。</string>
+    <string name="dashboard_net_some">網路：部分工作應用程式已被封鎖網路。</string>
+    <string name="dashboard_vpn">網路：永久連線的 VPN 為 %s。</string>
+    <string name="dashboard_net_normal">網路：工作應用程式使用一般連線，沒有自己的 VPN。</string>
+    <string name="dashboard_sync_on">螢幕截圖同步：開啟。</string>
+    <string name="dashboard_sync_off">螢幕截圖同步：關閉。</string>
+    <string name="tools_whats_new">這個版本的新功能</string>
+    <string name="whats_new_text">Shelter Plus 是 Essam 修正了 Honor / MagicOS 問題的 Shelter。除了這些修正之外，它還新增了：\n\n• 工作資料夾的共用、隱私、鎖定和網路設定頁面\n• 全部解凍、選取多個應用程式、群組、暫停應用程式、每個應用程式的權限規則頁面\n• 依排程、重新啟動後、指定時間後或螢幕關閉一段時間後凍結\n• 快速設定圖塊、圖示上的捷徑，以及供 MacroDroid 或 Tasker 使用的動作\n• Shelter 鎖定和工作應用程式開啟鎖定、圖示偽裝、防止解除安裝\n• 分享選單中的「傳送到工作 / 個人資料夾」，以及在另一個資料夾中開啟連結\n• 同步螢幕錄影和更多資料夾\n• 搭配 Shizuku：安裝 APK 檔案和分割 APK 套件、凍結個人應用程式、切換工作鍵盤\n• 切斷工作應用程式的網路、依應用程式統計數據用量\n• 匯出和匯入這些設定\n\n1.9.1-honor6 新增：\n\n• 離開應用程式一段時間後凍結它，每個應用程式可設定各自的規則\n• 工作資料夾占用的儲存空間，總計及依應用程式\n• 選擇哪些個人應用程式可以讀取工作通知\n• 附選擇器的 MacroDroid 和 Tasker 外掛程式，以及現成的食譜\n• 「在工作資料夾中設定我的 VPN」\n• 捷徑：每個所選應用程式一個，並能找回主畫面上遺失的捷徑\n• 個人應用程式可以選取工作檔案；將個人資料夾複製到工作資料夾；將個人資料夾同步到工作資料夾\n• 將所有工作檔案複製出來，刪除資料夾前也可以\n• 能自動完成設定的文件穿梭\n• 只需確認一次的「刪除工作資料夾」圖塊\n\n1.9.1-honor7 新增：\n\n• 應用程式現在叫做 Shelter Plus\n• 已修正：工作應用程式的數據用量、VPN 狀態、透過文件穿梭刪除資料夾\n\n新增：Plus 分頁\n\n• 模式（工作、週末、兒童），可手動、依排程或依規則切換成組的應用程式\n• 專注時段、每日限制、就寢時間和每週報告\n• 隔離那些不得不用卻信不過的應用程式：權限、僅在開啟時連網、無痕、拋棄式應用程式、追蹤器掃描\n• 雙帳號、從第二個副本取得驗證碼、手錶通知、靜音的應用程式和通知記錄\n• 工作應用程式的廣告和追蹤器過濾（附記錄）；每個應用程式的連網時段；VPN 檢查\n• 檔案、應用程式和安裝小幫手，規則，連結和 NFC 標籤，MacroDroid 和 Tasker 條件\n• 統計與成就、主題、清單樣式、簡易檢視、破殼蛋\n• 健康檢查、說明頁面、搜尋所有設定\n• 一鍵從 GitHub 更新（只在你要求時，或開啟後每天一次）\n• 全新的外觀和插圖，以及新增的 12 種語言\n\n要從原版 Shelter 轉移過來嗎？Shelter Plus Switcher 應用程式會先儲存你的工作應用程式清單。\n\n從舊版本更新後，請重新啟動手機一次：在此之前，Android 會拒絕與鎖定相關的設定。</string>
+    <string name="tools_category_backup">備份</string>
+    <string name="tools_export">匯出 Shelter 的設定</string>
+    <string name="tools_export_desc">「自動凍結」清單、群組、開關、限制、自動化和同步選項，儲存為一個檔案。不含應用程式和應用程式資料。</string>
+    <string name="tools_export_done">已儲存</string>
+    <string name="tools_import">匯入設定</string>
+    <string name="tools_import_desc">從在這裡匯出的檔案匯入。</string>
+    <string name="tools_import_invalid">這不是 Shelter 匯出的設定檔。</string>
+    <string name="tools_import_confirm">這個檔案中的設定將取代目前的設定，包括對工作資料夾的限制。Shelter 鎖定和工作資料夾鎖定不受影響。</string>
+    <string name="tools_import_button">匯入</string>
+    <string name="tools_import_done">已匯入 %d 項設定</string>
+    <string name="tools_export_apps">匯出工作應用程式清單</string>
+    <string name="tools_export_apps_desc">一個文字檔，列出你在工作資料夾中安裝的應用程式，可作為換新手機時的檢查清單。應用程式資料無法匯出。</string>
+    <string name="tools_category_help">說明</string>
+    <string name="tools_notifications">工作通知延遲或收不到</string>
+    <string name="tools_notifications_desc">需要檢查的項目，以及直達工作資料夾中相應畫面的捷徑。</string>
+    <string name="tools_notifications_text">1. 已凍結或已暫停的應用程式收不到任何東西。這正是凍結的用途。\n\n2. 節省電力：在工作資料夾中，每個應用程式都有自己的電池設定。請將該應用程式設為不受限制 / 手動管理（在 Honor 上還要為它設定「應用程式啟動」）。下方按鈕會開啟工作資料夾的電池清單。\n\n3. 工作資料夾必須處於開啟狀態：如果在快速設定中暫停了工作應用程式，其中的一切都不會執行。\n\n4. 某些推播服務還需要工作資料夾中也有應用程式商店或 Play 服務。</string>
+    <string name="tools_notifications_battery">電池清單</string>
+    <string name="tools_notifications_settings">工作設定</string>
+    <string name="tools_watch">智慧手錶與工作通知</string>
+    <string name="tools_watch_desc">為什麼工作資料夾中的手錶應用程式什麼都看不到，以及可行的替代做法。</string>
+    <string name="tools_watch_text">Android 不允許工作資料夾中的應用程式讀取通知，所以裝在那裡的手錶應用程式什麼也顯示不了。\n\n可行的做法：將手錶應用程式留在個人資料夾中。擁有通知存取權的個人應用程式也能看到工作通知，除非在「跨資料夾共用」中開啟了「不讓個人應用程式讀取工作通知」。保持該選項關閉，工作通知就能傳到手錶。</string>
+    <string name="tools_quiet">Shelter 在工作資料夾中的通知</string>
+    <string name="tools_quiet_desc">開啟工作資料夾中 Shelter 的通知設定，可以在那裡將通知設為靜音或隱藏。</string>
+    <string name="tools_share_log">分享偵錯記錄</string>
+    <string name="tools_share_log_desc">透過你選擇的應用程式傳送 Shelter 的記錄檔，用於排解問題。其中只列出應用程式名稱和 Shelter 執行過的操作，不含你應用程式內部的任何內容。</string>
+    <string name="tools_share_log_empty">還沒有記錄。</string>
+
+    <!-- Widget and small helpers -->
+    <string name="widget_label">Shelter 工作應用程式</string>
+    <string name="widget_description">你的工作應用程式。輕觸任一應用程式即可解凍並開啟它。</string>
+    <string name="widget_empty">開啟 Shelter 一次，這裡就會顯示你的工作應用程式。</string>
+    <string name="manage_autofill">在工作資料夾中用作密碼管理工具</string>
+    <string name="manage_autofill_desc">工作資料夾有自己的自動填入設定。這會開啟該設定，讓你在那裡選擇應用程式。</string>
+    <string name="security_delete_profile_files">開啟工作檔案</string>
+    <string name="setup_manual_title">手動設定</string>
+    <string name="setup_manual_text">通常導致自動設定失敗的原因：已經有一個工作資料夾、手機內建的「應用程式分身」/「雙開應用程式」或私人空間，或手機製造商移除了工作資料夾功能。\n\n藉助電腦和 USB 偵錯，可以手動建立資料夾：\n\nadb shell pm create-user --profileOf 0 --managed Shelter\n（它會輸出一個數字；在下面用它取代 N）\n\nadb shell pm install-existing --user N net.typeblog.shelter\n\nadb shell dpm set-profile-owner --user N net.typeblog.shelter/.receivers.ShelterDeviceAdminReceiver\n\nadb shell am start-user N\n\nadb shell am start --user N -n net.typeblog.shelter/.ui.DummyActivity -a net.typeblog.shelter.action.FINALIZE_PROVISION\n\n然後重新開啟 Shelter：它會找到該資料夾並連線。</string>
+
+    <!-- Freeze after leaving an app, per-app rules, storage -->
+    <string name="automation_close">離開應用程式後凍結它</string>
+    <string name="automation_close_now">立即</string>
+    <string name="automation_close_hint">「離開」指的是切換到其他應用程式、返回主畫面或關閉螢幕。「立即」會等待大約十秒，這樣分享面板或權限詢問就不會被算作離開。每個應用程式都可以在它的管理頁面上設定自己的規則。</string>
+    <string name="access_open_settings">開啟設定</string>
+    <string name="access_granted">已透過 Shizuku 開啟存取權。</string>
+    <string name="access_usage_close">為了察覺你離開了某個工作應用程式，Shelter 需要工作資料夾內的「使用狀況存取權」。請在下一個畫面中選擇 Shelter（帶有工作標誌的那一個）並允許。</string>
+    <string name="access_usage_storage">Android 只會將其他應用程式占用的儲存空間告訴擁有「使用狀況存取權」的應用程式。請在下一個畫面中選擇 Shelter（帶有工作標誌的那一個）並允許。</string>
+    <string name="access_usage_missing">尚未生效：Shelter 在工作資料夾中沒有使用狀況存取權。輕觸即可重新選擇並允許。</string>
+    <string name="manage_rule">這個應用程式的自動凍結</string>
+    <string name="manage_rule_default">依照「自動化」設定</string>
+    <string name="manage_rule_never">永不自動凍結</string>
+    <string name="manage_rule_now">離開後立即凍結</string>
+    <plurals name="manage_rule_minutes">
+        <item quantity="other">離開 %d 分鐘後凍結</item>
+    </plurals>
+    <string name="manage_storage">工作資料夾中的儲存空間</string>
+    <string name="manage_storage_line">資料 %1$s，快取 %2$s。應用程式本身占用 %3$s，兩個資料夾共用一份。</string>
+    <string name="manage_storage_needs_access">輕觸即可讓 Shelter 讀取這些資訊（需要工作資料夾內的使用狀況存取權）。</string>
+    <string name="tools_storage">工作資料夾占用的儲存空間</string>
+    <string name="tools_storage_desc">總計及依應用程式。</string>
+    <string name="tools_storage_total">工作應用程式的資料：%1$s</string>
+    <string name="tools_storage_files">檔案（圖片、下載內容等）：%1$s</string>
+    <string name="tools_storage_line">資料 %1$s，快取 %2$s</string>
+
+    <!-- Notification readers, panic tile, setup check, VPN helper, plugin, recipes -->
+    <string name="listeners_title">可以讀取工作通知的個人應用程式</string>
+    <string name="listeners_all">你授予通知存取權的所有應用程式</string>
+    <string name="listeners_none">無</string>
+    <string name="listeners_choose">僅限我選擇的應用程式</string>
+    <plurals name="listeners_some">
+        <item quantity="other">僅限 %d 個應用程式</item>
+    </plurals>
+    <string name="listeners_no_apps">你的個人資料夾中沒有可以讀取通知的應用程式。請先在那裡安裝你的手錶或配套應用程式，然後在這裡選擇它。</string>
+    <string name="tile_panic">刪除工作資料夾</string>
+    <string name="panic_confirm">這會立即刪除工作資料夾及其中的一切：應用程式、應用程式資料、相片和檔案。這項操作無法復原。</string>
+    <string name="setup_check_title">Shelter 在這支手機上發現：</string>
+    <string name="setup_check_no_feature">- 手機的軟體完全不包含工作資料夾功能。任何應用程式都無法新增。</string>
+    <string name="setup_check_other_profile">- 已經有另一個資料夾：工作資料夾、手機製造商的應用程式分身（「應用程式分身」、「雙開應用程式」）或私人空間。Android 只允許一個工作資料夾，而有些手機不允許它與自家的應用程式分身並存。請移除那個資料夾或關閉應用程式分身，然後再試一次。</string>
+    <string name="setup_check_secondary_user">- 你是以這支手機的其他使用者身分登入。只有主要使用者才能新增工作資料夾。</string>
+    <string name="setup_check_refused">- Android 拒絕在此建立工作資料夾，且沒有說明原因。可能是裝置管理應用程式或手機製造商關閉了這項功能。</string>
+    <string name="setup_check_nothing">- 沒有發現能解釋原因的情況。可能是設定被取消了，或手機本身的設定畫面發生錯誤。</string>
+    <string name="vpn_helper">在工作資料夾中設定我的 VPN</string>
+    <string name="vpn_helper_desc">工作資料夾不會使用你個人應用程式的 VPN。這會將你的 VPN 應用程式帶過去，並讓它保持開啟。</string>
+    <string name="vpn_helper_pick">你的 VPN 應用程式</string>
+    <string name="vpn_helper_already">（已在工作資料夾中）</string>
+    <string name="vpn_helper_none">你的個人資料夾中沒有安裝 VPN 應用程式。請先在那裡安裝一個，或直接安裝到工作資料夾中。</string>
+    <string name="vpn_helper_clone_failed">無法克隆「%s」。請在「主用戶」分頁中克隆它，然後再回到這裡。</string>
+    <string name="vpn_helper_next">「%1$s」已在工作資料夾中。還剩兩個步驟：\n\n1. 在那裡開啟它一次，登入並連線。它是一個獨立的副本，有自己的設定。\n\n2. 將它設為永久連線的 VPN，讓 Android 自動啟動它，工作應用程式也就永遠不會在沒有它的情況下執行。</string>
+    <string name="vpn_helper_open">開啟</string>
+    <string name="vpn_helper_always_on">設為永久連線</string>
+    <string name="vpn_helper_always_on_done">「%s」現在是工作資料夾的永久連線 VPN。</string>
+    <string name="plugin_label">Shelter Plus</string>
+    <string name="plugin_no_profile">Shelter 還沒有工作資料夾。請先開啟 Shelter 完成設定。</string>
+    <string name="plugin_enable_question">其他應用程式目前還不能控制 Shelter。要允許嗎？之後可以在 Shelter 的「設定 > 自動化」中再次關閉。</string>
+    <string name="plugin_enable_yes">允許</string>
+    <string name="plugin_overlay_needed">為了在 Shelter 不在螢幕上時也能執行動作，Shelter 需要「在其他應用程式上層顯示」權限。沒有它，Android 不允許應用程式在背景存取自己的工作資料夾。</string>
+    <string name="plugin_continue_anyway">略過</string>
+    <string name="plugin_choose_action">要讓 Shelter 做什麼？</string>
+    <string name="plugin_freeze_all">凍結「自動凍結」清單</string>
+    <string name="plugin_unfreeze_all">全部解凍</string>
+    <string name="plugin_freeze_everything">凍結所有工作應用程式</string>
+    <string name="plugin_freeze_and_lock">凍結自動凍結清單並鎖定</string>
+    <string name="plugin_lock">鎖定</string>
+    <string name="plugin_freeze_app">凍結應用程式</string>
+    <string name="plugin_unfreeze_app">解凍應用程式</string>
+    <string name="plugin_launch_app">解凍並開啟應用程式</string>
+    <string name="plugin_freeze_group">凍結群組</string>
+    <string name="plugin_unfreeze_group">解凍群組</string>
+    <string name="plugin_sync_on">開啟螢幕截圖同步</string>
+    <string name="plugin_sync_off">關閉螢幕截圖同步</string>
+    <string name="plugin_no_apps">Shelter 還不知道你有哪些工作應用程式。請開啟 Shelter 一次，看一下 Shelter 分頁，然後再試一次。</string>
+    <string name="plugin_no_groups">還沒有群組。請在 Shelter 中建立一個：選取應用程式，然後選擇「新增至群組」。</string>
+    <string name="plugin_unfreeze_for_good">直到再次被凍結</string>
+    <plurals name="plugin_unfreeze_minutes">
+        <item quantity="other">%d 分鐘</item>
+    </plurals>
+    <string name="recipes">現成的食譜</string>
+    <string name="recipes_desc">MacroDroid 和 Tasker 的逐步範例。</string>
+    <string name="recipes_text">在 MacroDroid 中，Shelter 位於「新增動作」>「應用程式」>「Tasker / Locale plugin」> Shelter。在 Tasker 中位於「外掛程式」> Shelter。請在開啟的畫面中選擇 Shelter 要做什麼。\n\n1. 離開家時凍結工作應用程式\n觸發條件：Wi-Fi SSID 變化，與家中網路中斷連線。\n動作：Shelter，「凍結所有工作應用程式」。\n\n2. 回家後解凍它們\n觸發條件：Wi-Fi SSID 變化，連上家中網路。\n動作：Shelter，「全部解凍」。\n\n3. 就寢時間\n觸發條件：日期 / 時間，每天 23:00。\n動作：Shelter，「凍結自動凍結清單並鎖定」。\n（Shelter 自己也能做到：「自動化」>「每天凍結的時間」。）\n\n4. 只在使用時才喚醒的銀行應用程式\n觸發條件：啟動捷徑，或 MacroDroid 的快速設定圖塊。\n動作：Shelter，「解凍應用程式」，選擇應用程式，「15 分鐘」。\n\n5. 電量低時凍結群組\n觸發條件：電量低於 20%。\n動作：Shelter，「凍結群組」，選擇群組。\n\n6. 只在充電時同步螢幕截圖\n觸發條件：連接電源。動作：Shelter，「開啟螢幕截圖同步」。\n第二個巨集：中斷電源，「關閉螢幕截圖同步」。\n\n以上所有食譜都需要開啟「允許其他應用程式控制 Shelter」，而且 Shelter 需要「在其他應用程式上層顯示」權限，才能在不在螢幕上時執行動作。</string>
+
+    <!-- Shortcuts that survive -->
+    <string name="batch_shortcuts">每個應用程式一個捷徑</string>
+    <string name="tools_shortcuts">主畫面捷徑</string>
+    <string name="tools_shortcuts_desc">檢查你建立的捷徑是否還在，並找回遺失的捷徑。</string>
+    <string name="tools_shortcuts_none">自安裝這個版本以來，Shelter 還沒有建立過捷徑。從現在起建立的捷徑都會記錄在這裡。</string>
+    <plurals name="tools_shortcuts_all_there">
+        <item quantity="other">全部 %d 個捷徑都還在主畫面上。</item>
+    </plurals>
+    <string name="tools_shortcuts_missing">你的 %2$d 個捷徑中有 %1$d 個已不在主畫面上：</string>
+    <string name="tools_shortcuts_restore">找回它們</string>
+    <string name="tools_shortcuts_forget">忘記它們</string>
+
+    <!-- Picking work files from personal apps -->
+    <string name="policy_pick_work_from_personal">個人應用程式可以選取工作檔案</string>
+    <string name="policy_pick_work_from_personal_desc">當個人應用程式要求你選擇檔案（附加、上傳）時，系統的檔案選擇器也會在「工作」分頁下提供工作資料夾中的檔案。只有你選擇的檔案會被交出。</string>
+
+    <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
+    <string name="category_sync_to_work">同步到工作資料夾</string>
+    <string name="sync_to_work_folders">同步到工作資料夾的個人資料夾</string>
+    <string name="sync_to_work_folders_desc">你所選資料夾中的新相片和影片會複製到工作資料夾的同一個資料夾。需要開啟「同步工作螢幕截圖」。</string>
+    <string name="sync_to_work_needs_sync">請先開啟「同步工作螢幕截圖」。這項功能要用到它保持開啟的兩個資料夾間連線。</string>
+    <string name="sync_to_work_permission">Shelter 無法看到你的相片和影片。請允許存取（全部，而不是部分相片），然後再試一次。</string>
+    <string name="sync_to_work_none">你的個人資料夾中還沒有含相片或影片的資料夾。</string>
+    <string name="copy_folder">將個人資料夾複製到工作資料夾</string>
+    <string name="copy_folder_desc">一次性複製，包含其中的所有內容。例如聊天應用程式的備份資料夾，這樣它在工作資料夾中的副本就能從中還原。</string>
+    <string name="copy_folder_access">為了將檔案放到工作資料夾中的相同位置（%1$s），Shelter 需要在那裡擁有「所有檔案存取權」。沒有它，圖片、影片和音樂會放到各自的一般資料夾，其他內容則放到 Download/Shelter。</string>
+    <string name="copy_folder_give_access">授予存取權</string>
+    <string name="copy_folder_anyway">仍要複製</string>
+    <string name="copy_folder_running">正在複製…</string>
+    <string name="copy_folder_done">已複製：%1$d。失敗：%2$d。\n\n它們位於工作資料夾中的 %3$s。已存在且大小相同的檔案維持不變。</string>
+    <string name="access_all_files">請在下一個畫面中，允許 Shelter（帶有工作標誌的那一個）存取所有檔案。</string>
+    <string name="rescue">將所有工作檔案複製到我的個人儲存空間</string>
+    <string name="rescue_desc">工作資料夾中的圖片、下載內容和其他檔案。請在刪除資料夾前執行。應用程式保存在自身內部的內容（聊天記錄、登入資訊）任何人都無法複製。</string>
+    <string name="rescue_first">先將檔案複製出來</string>
+    <string name="rescue_access">擁有工作資料夾內的「所有檔案存取權」時，Shelter 可以複製每一個檔案。沒有它，就只能複製圖片和影片。</string>
+    <string name="rescue_media_only">僅圖片和影片</string>
+    <string name="rescue_running">正在複製工作檔案…</string>
+    <string name="rescue_done">已複製：%1$d。失敗：%2$d。\n\n它們位於你個人儲存空間中的 %3$s，資料夾結構與在工作資料夾中時相同。</string>
+    <string name="rescue_done_media_only">只複製了圖片和影片，因為 Shelter 沒有工作資料夾內的所有檔案存取權。</string>
+    <string name="shuttle_setup_title">文件穿梭設定</string>
+    <string name="shuttle_step">第 %1$d 步，共 %2$d 步</string>
+    <string name="shuttle_step_files_personal">允許 Shelter 存取你個人資料夾中的所有檔案。請在下一個畫面中開啟它。</string>
+    <string name="shuttle_step_files_work">允許 Shelter 存取工作資料夾中的所有檔案。請在下一個畫面中，為 Shelter（帶有工作標誌的那一個）開啟它。</string>
+    <string name="shuttle_step_overlay_personal">允許 Shelter 在你的個人資料夾中顯示在其他應用程式上層。文件穿梭需要它，才能在 Shelter 不在螢幕上時作出回應。</string>
+    <string name="shuttle_step_overlay_work">允許 Shelter 在工作資料夾中顯示在其他應用程式上層。請在下一個畫面中選擇 Shelter（帶有工作標誌的那一個）並開啟。</string>
+    <string name="shuttle_setup_done">文件穿梭已開啟。「檔案」應用程式現在會在每個資料夾中顯示一個名為「Shelter」的位置，裡面是另一個資料夾的檔案。</string>
+    <string name="shuttle_setup_shizuku">正在透過 Shizuku 授予 Shelter 所需的一切…</string>
 </resources>
