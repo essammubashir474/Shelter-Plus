@@ -107,6 +107,11 @@
             android:summary="@string/settings_fork_url" />
 
         <androidx.preference.Preference
+            android:key="settings_donate"
+            android:title="@string/settings_donate"
+            android:summary="@string/settings_donate_url" />
+
+        <androidx.preference.Preference
             android:key="settings_source_code"
             android:title="@string/settings_original_project"
             android:summary="@string/settings_source_code_url" />

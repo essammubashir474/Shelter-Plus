@@ -185,6 +185,13 @@ Uninstalling
 
 Delete the work profile first (Settings → Users & accounts → Remove work profile), then uninstall Shelter normally.
 
+Support Shelter Plus
+===
+
+Shelter Plus is free and stays free. If it saves you a second phone or a few headaches, you can support the work on [GitHub Sponsors](https://github.com/sponsors/essammubashir474), once or monthly. The app has the same link under Settings → About → Support Shelter Plus; Shelter Plus itself never goes online, the link opens in your browser.
+
+To support the original Shelter, see [Peter Cai's Patreon](https://www.patreon.com/PeterCxy).
+
 Credits
 ===
 
