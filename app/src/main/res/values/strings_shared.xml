@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shelter Plus: texts of shared screens and commands that tie the feature groups together -->
 <resources>
-    <string name="net_kids_locked">Kids mode is on. Only the owner can switch the filter off or loosen it: leave kids mode in Shelter first.</string>
+    <string name="net_kids_locked">Kids mode is on. Only the owner can switch the filter off or loosen it: change it in Shelter, which asks for the screen lock.</string>
     <string name="manage_report">Report how this app behaves</string>
 </resources>

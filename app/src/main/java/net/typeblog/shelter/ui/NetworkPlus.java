@@ -123,15 +123,16 @@ final class NetworkPlus {
         return b;
     }
 
-    private interface Answer {
+    interface Answer {
         // The work side's answer, or null if it could not be reached
         void done(Bundle result);
     }
 
-    // As PlusPage.asOwner, for this page: a change the work side refuses while a kids mode is on
-    // (kidsLocked) is sent again on the owner's behalf after the phone's lock. Errors are shown.
-    // done is not called if the lock is not passed: nothing changed then.
-    private static void asOwner(WorkSettingsFragments.NetworkFragment f, String method, Bundle args, Answer done) {
+    // As PlusPage.asOwner, for the Network page (also its VPN chooser): a change the work side
+    // refuses while a kids mode is on (kidsLocked) is sent again on the owner's behalf after the
+    // phone's lock. Errors are shown. done is not called if the lock is not passed: nothing
+    // changed then.
+    static void asOwner(WorkSettingsFragments.NetworkFragment f, String method, Bundle args, Answer done) {
         Bundle a = new Bundle(args);
         Bundle r = f.call(method, a, false);
         if (r != null && r.getBoolean("kidsLocked", false)) {

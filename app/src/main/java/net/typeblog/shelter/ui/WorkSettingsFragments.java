@@ -1331,10 +1331,13 @@ public class WorkSettingsFragments {
                         Bundle args = new Bundle();
                         args.putString("package", pkg);
                         args.putBoolean("lockdown", false);
-                        if (succeeded(call(ServiceCommands.SET_ALWAYS_ON_VPN, args, true))) {
-                            toast(getString(R.string.vpn_helper_always_on_done, label));
-                        }
-                        updateVpnSummary();
+                        // While a kids mode keeps the filter on, only the owner may change the
+                        // VPN: asOwner asks for the phone's lock
+                        NetworkPlus.asOwner(this, ServiceCommands.SET_ALWAYS_ON_VPN, args, r -> {
+                            if (!isAdded()) return;
+                            if (succeeded(r)) toast(getString(R.string.vpn_helper_always_on_done, label));
+                            updateVpnSummary();
+                        });
                     })
                     .setNegativeButton(android.R.string.cancel, null)
                     .show();
@@ -1393,8 +1396,11 @@ public class WorkSettingsFragments {
             Bundle args = new Bundle();
             args.putString("package", pkg);
             args.putBoolean("lockdown", lockdown);
-            call(ServiceCommands.SET_ALWAYS_ON_VPN, args, true);
-            updateVpnSummary();
+            // While a kids mode keeps the filter on, only the owner may change the VPN: asOwner
+            // asks for the phone's lock
+            NetworkPlus.asOwner(this, ServiceCommands.SET_ALWAYS_ON_VPN, args, r -> {
+                if (isAdded()) updateVpnSummary();
+            });
         }
 
         private void updateCertSummary() {
