@@ -1,9 +1,13 @@
 package net.typeblog.shelter;
 
 import android.app.Application;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.UserManager;
 
 import net.typeblog.shelter.services.FileShuttleService;
 import net.typeblog.shelter.services.ScreenshotSyncService;
@@ -27,6 +31,53 @@ public class ShelterApplication extends Application {
         ScreenshotSyncService.startIfEnabled(this);
         net.typeblog.shelter.plus.Plus.init(this);
         net.typeblog.shelter.ui.LookPage.applyTheme();
+        // Shelter Plus: the feature groups, once per process (FeatureGroup.onProcessStart)
+        startFeatureGroups();
+    }
+
+    // The feature groups read their settings, which are only readable once the profile has been
+    // unlocked after a reboot: until then, wait for that moment
+    private void startFeatureGroups() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                UserManager um = getSystemService(UserManager.class);
+                if (um != null && !um.isUserUnlocked()) {
+                    BroadcastReceiver unlocked = new BroadcastReceiver() {
+                        @Override
+                        public void onReceive(Context context, Intent intent) {
+                            try {
+                                unregisterReceiver(this);
+                            } catch (RuntimeException e) {
+                                // Gone already
+                            }
+                            runFeatureGroups();
+                        }
+                    };
+                    IntentFilter filter = new IntentFilter(Intent.ACTION_USER_UNLOCKED);
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        registerReceiver(unlocked, filter, Context.RECEIVER_NOT_EXPORTED);
+                    } else {
+                        registerReceiver(unlocked, filter);
+                    }
+                    return;
+                }
+            }
+            runFeatureGroups();
+        } catch (RuntimeException e) {
+            DebugLog.e("Plus: could not start the feature groups", e);
+        }
+    }
+
+    private boolean mFeatureGroupsStarted = false;
+
+    private void runFeatureGroups() {
+        if (mFeatureGroupsStarted) return;
+        mFeatureGroupsStarted = true;
+        try {
+            net.typeblog.shelter.plus.Features.onProcessStart(this);
+        } catch (RuntimeException e) {
+            DebugLog.e("Plus: could not start the feature groups", e);
+        }
     }
 
     public void bindShelterService(ServiceConnection conn, boolean foreground) {

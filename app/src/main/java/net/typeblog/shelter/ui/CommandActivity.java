@@ -3,6 +3,8 @@ package net.typeblog.shelter.ui;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -19,7 +21,9 @@ import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.Utility;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 // The door for automation apps (MacroDroid, Tasker, Automate, adb): runs one command of the
@@ -41,6 +45,61 @@ public class CommandActivity extends Activity {
             net.typeblog.shelter.plus.Seasons.PREF, Updater.PREF_AUTO, QuarantinePage.PREF_STRIP_LOCATION,
             Api.PREF_EVENTS));
 
+    // ---- slow commands (main.updateCheck, FeatureGroup.slowCommands) ----
+    // They run on a thread of their own. The answer goes to whichever copy of this screen is
+    // waiting for it (Android may recreate the screen meanwhile); if none is, it is sent from
+    // here. All of this is touched on the main thread only.
+    private static final Map<String, CommandActivity> sSlowWaiting = new HashMap<>();
+    // Still working on these
+    private static final Set<String> sSlowRunning = new HashSet<>();
+    // Answers already sent while no screen was waiting (a recreated screen then just closes)
+    private static final Set<String> sSlowSent = new HashSet<>();
+    private String mSlowToken = null;
+
+    private interface SlowWork {
+        Bundle run() throws Exception;
+    }
+
+    private void runSlow(SlowWork work) {
+        final String token = java.util.UUID.randomUUID().toString();
+        mSlowToken = token;
+        sSlowWaiting.put(token, this);
+        sSlowRunning.add(token);
+        final android.content.Context app = getApplicationContext();
+        final String asked = mAsked == null ? "" : mAsked;
+        final String request = mRequestId;
+        final Handler main = new Handler(Looper.getMainLooper());
+        new Thread(() -> {
+            Bundle r;
+            try {
+                r = work.run();
+            } catch (Exception e) {
+                DebugLog.e("API: " + asked + " failed", e);
+                r = PlusCommands.error(e.toString());
+            }
+            final Bundle answer = r != null ? r : PlusCommands.error("Unknown command " + asked);
+            main.post(() -> {
+                sSlowRunning.remove(token);
+                CommandActivity waiting = sSlowWaiting.remove(token);
+                if (waiting != null && !waiting.isDestroyed()) {
+                    waiting.done(answer);
+                } else {
+                    // Nobody on screen waits for it: answer the automation app from here
+                    Api.sendResult(app, asked, request, answer);
+                    if (sSlowSent.size() > 20) sSlowSent.clear();
+                    sSlowSent.add(token);
+                }
+            });
+        }, "Shelter API").start();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Never keep a closed screen around; a recreated one takes over (see onCreate)
+        if (mSlowToken != null && sSlowWaiting.get(mSlowToken) == this) sSlowWaiting.remove(mSlowToken);
+    }
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -50,6 +109,19 @@ public class CommandActivity extends Activity {
             mAsked = savedInstanceState.getString("asked", mCommand);
             mRequestId = savedInstanceState.getString("request");
             mArgs = savedInstanceState.getBundle("args");
+            mSlowToken = savedInstanceState.getString("slow");
+            if (mSlowToken != null) {
+                if (sSlowSent.remove(mSlowToken)) {
+                    // Answered while the screen was being recreated
+                    mDone = true;
+                    finish();
+                } else if (sSlowRunning.contains(mSlowToken)) {
+                    sSlowWaiting.put(mSlowToken, this);
+                } else {
+                    // Shelter was restarted meanwhile: the work was lost
+                    done(PlusCommands.error("Shelter was restarted before the answer was ready. Send the command again."));
+                }
+            }
             return;
         }
         Intent in = getIntent();
@@ -123,6 +195,7 @@ public class CommandActivity extends Activity {
         outState.putString("asked", mAsked);
         outState.putString("request", mRequestId);
         outState.putBundle("args", mArgs);
+        outState.putString("slow", mSlowToken);
     }
 
     private void run() {
@@ -274,24 +347,28 @@ public class CommandActivity extends Activity {
                 return;
             }
             case "main.updateCheck": {
-                new Thread(() -> {
-                    Bundle r;
-                    try {
-                        Updater.Release release = Updater.fetchLatest();
-                        r = PlusCommands.ok();
-                        r.putString("latest", release.tag);
-                        r.putString("installed", Updater.currentVersion(this));
-                        r.putBoolean("newer", Updater.isNewer(this, release));
-                    } catch (Exception e) {
-                        r = PlusCommands.error(e.toString());
-                    }
-                    final Bundle answer = r;
-                    runOnUiThread(() -> done(answer));
-                }).start();
+                final android.content.Context app = getApplicationContext();
+                runSlow(() -> {
+                    Updater.Release release = Updater.fetchLatest();
+                    Bundle r = PlusCommands.ok();
+                    r.putString("latest", release.tag);
+                    r.putString("installed", Updater.currentVersion(app));
+                    r.putBoolean("newer", Updater.isNewer(app, release));
+                    return r;
+                });
                 return;
             }
             default: {
-                // The feature groups (plus/Features.java)
+                // The feature groups (plus/Features.java). Slow ones run on a thread of their own
+                // and get the Application, not this screen (FeatureGroup.slowCommands).
+                if (net.typeblog.shelter.plus.Features.isSlowCommand(mCommand)) {
+                    final android.content.Context app = getApplicationContext();
+                    final String command = mCommand;
+                    // A copy: the screen may save its own while the thread works
+                    final Bundle args = new Bundle(mArgs);
+                    runSlow(() -> net.typeblog.shelter.plus.Features.handleMain(app, command, args));
+                    return;
+                }
                 Bundle r = net.typeblog.shelter.plus.Features.handleMain(this, mCommand, mArgs);
                 done(r != null ? r : PlusCommands.error("Unknown command " + mCommand));
             }

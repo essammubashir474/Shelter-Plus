@@ -10,6 +10,38 @@ import android.os.Build;
 import net.typeblog.shelter.R;
 
 // Notifications of the Plus features, in a channel of their own so they can be silenced apart
+//
+// Notification ids. Each profile has its own set (a work-side id never replaces a personal-side
+// one), but within a profile two features with the same id replace each other's notification.
+// Reserved ranges, with what uses them today (W = work side, P = personal side):
+//
+//   Shelter's core
+//     0x049a11            ShelterService (W, P)              0x05c4ee  ScreenshotSyncService (W)
+//     0x05c4ef            ScreenshotSinkService (P)          0x0e49c0  FreezeService
+//     0x0e49c3            AutomationService (W)              0x0e49c4  BlockVpnService (W)
+//     114514 (0x01bf52)   ShelterDeviceAdminReceiver
+//     tag "relay" + hash  WatchRelay (P): a tag of its own, cannot clash with plain ids
+//   Shelter Plus core: 0x5e1700 - 0x5e17ff, below (ID_UNDO ... ID_ACHIEVEMENT)
+//     0x5e1800 + hash     ID_LIMIT, per app            0x5e1900 + hash   ID_DISPOSABLE, per app
+//   Feature groups: use fixed ids from your own range for new notifications
+//     FeatLock      0x5e2100 - 0x5e21ff   (0x5e2100 paused P, 0x5e2101 pause failed P)
+//     FeatSafety    0x5afe00 - 0x5afeff   (0x5afe01 - 0x5afe04, both sides)
+//     FeatExposure  0x5e2000 - 0x5e20ff   (0x5e2000 + hash: safety alerts P)
+//     FeatNotify    0x5e1a00 - 0x5e1aff   (0x5e1a00 digest W, 0x5e1a10 reply failed P,
+//                                          0x5e1a20 work media player P)
+//     FeatNet       0x5e2a00 - 0x5e2aff   (0x5e2a01 filter lists W)
+//     FeatAppCare   0x5e2b00 - 0x5e2bff   (today it uses 0x5e1a01, update window W, which is
+//                                          inside FeatNotify's range: move it when you next touch it)
+//     FeatLife      0x5e2c00 - 0x5e2cff   (today: 0x5e1a00 + hash personal limits P, which starts
+//                                          inside FeatNotify's range; 0x5e1b00 + hash team kit W)
+//     FeatAuto      0x5e2d00 - 0x5e2dff   (none yet)
+//     FeatGuide     0x5e6100 - 0x5e61ff   (0x5e6140 + 0..63 trips W, 0x5e6150 overnight test,
+//                                          0x5e6160 sharing keeper W: the trip range covers the
+//                                          other two; no pack id lands on them today)
+//
+// "base + hash" ids (base + String.hashCode()) can land anywhere in the whole int range, so they
+// can clash with any id, very rarely. For a notification per app or per item, prefer
+// NotificationManager.notify(tag, id, ...) with a tag of your own.
 public final class PlusNotify {
     private PlusNotify() {
     }

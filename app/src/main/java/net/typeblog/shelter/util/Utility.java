@@ -371,6 +371,10 @@ public class Utility {
                 SettingsManager.getInstance().getBlockContactsSearchingEnabled());
 
         manager.setProfileEnabled(adminComponent);
+
+        // Shelter Plus: every filter was cleared above, the feature groups' own ones too. Let them
+        // put theirs back (FeatureGroup.onPoliciesEnforced).
+        net.typeblog.shelter.plus.Features.onPoliciesEnforced(context);
     }
 
     public static void enforceUserRestrictions(Context context) {

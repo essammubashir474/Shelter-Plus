@@ -1,15 +1,21 @@
 package net.typeblog.shelter.plus;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.SystemClock;
+import android.service.notification.NotificationListenerService;
+import android.service.notification.StatusBarNotification;
 
 import net.typeblog.shelter.util.DebugLog;
 
+import java.util.HashSet;
 import java.util.Set;
 
 // The feature groups of Shelter Plus 2.1 and later, each in its own class so they can grow side
-// by side. Shelter's core (PlusCommands, Api, Watch, PlusReceiver) asks every group in turn.
+// by side. Shelter's core (PlusCommands, Api, Watch, PlusReceiver, Link, ...) asks every group in
+// turn. What each hook means, and when it is called, is written down in FeatureGroup.java.
 public final class Features {
     private Features() {
     }
@@ -25,6 +31,12 @@ public final class Features {
             new FeatAuto(),       // automation, home screen, power users
             new FeatGuide(),      // regions, set-up and trust
     };
+
+    private static String name(FeatureGroup g) {
+        return g.getClass().getSimpleName();
+    }
+
+    // ---- commands ----
 
     static Bundle handleWork(Context context, String method, Bundle args) {
         for (FeatureGroup g : GROUPS) {
@@ -42,27 +54,113 @@ public final class Features {
         return null;
     }
 
-    static boolean isDangerous(String method) {
-        for (FeatureGroup g : GROUPS) if (g.dangerousCommands().contains(method)) return true;
+    // Does any group find this request dangerous? A group that fails to answer counts as "yes".
+    static boolean isDangerous(String method, Bundle args) {
+        Bundle a = args == null ? new Bundle() : args;
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.isDangerous(method, a)) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " could not tell whether " + method + " is dangerous", e);
+                return true;
+            }
+        }
         return false;
     }
 
-    static boolean wakesApps(String method) {
-        for (FeatureGroup g : GROUPS) if (g.wakingCommands().contains(method)) return true;
+    // Does any group say this request wakes work apps? A group that fails to answer counts as "yes".
+    static boolean wakesApps(String method, Bundle args) {
+        Bundle a = args == null ? new Bundle() : args;
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.wakesApps(method, a)) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " could not tell whether " + method + " wakes apps", e);
+                return true;
+            }
+        }
         return false;
     }
+
+    // Argument names every group wants kept as text
+    static Set<String> textArgs() {
+        Set<String> all = new HashSet<>();
+        for (FeatureGroup g : GROUPS) {
+            try {
+                all.addAll(g.textArgs());
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " text arguments failed", e);
+            }
+        }
+        return all;
+    }
+
+    // Personal side: is this a command CommandActivity should run on a thread of its own?
+    public static boolean isSlowCommand(String method) {
+        if (method == null) return false;
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.slowCommands().contains(method)) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " slow commands failed", e);
+            }
+        }
+        return false;
+    }
+
+    // ---- the work profile's watcher ----
 
     static boolean wantsWatcher() {
-        for (FeatureGroup g : GROUPS) if (g.wantsWatcher()) return true;
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.wantsWatcher()) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " wantsWatcher failed", e);
+            }
+        }
         return false;
     }
 
+    static boolean wantsForeground() {
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.wantsForeground()) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " wantsForeground failed", e);
+            }
+        }
+        return false;
+    }
+
+    static boolean wantsTicksWhileScreenOff() {
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.wantsTicksWhileScreenOff()) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " wantsTicksWhileScreenOff failed", e);
+            }
+        }
+        return false;
+    }
+
+    // The fast look (every few seconds): every group
     static void onTick(Context context, long now) {
         for (FeatureGroup g : GROUPS) {
             try {
                 g.onTick(context, now);
             } catch (RuntimeException e) {
-                DebugLog.e("Plus: " + g.getClass().getSimpleName() + " tick failed", e);
+                DebugLog.e("Plus: " + name(g) + " tick failed", e);
+            }
+        }
+    }
+
+    // The slow tick (about once a minute): only the groups that asked for the watcher
+    static void onSlowTick(Context context, long now) {
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.wantsWatcher() || g.wantsForeground()) g.onTick(context, now);
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " slow tick failed", e);
             }
         }
     }
@@ -72,7 +170,7 @@ public final class Features {
             try {
                 g.onScreenChanged(context, onScreen);
             } catch (RuntimeException e) {
-                DebugLog.e("Plus: " + g.getClass().getSimpleName() + " screen change failed", e);
+                DebugLog.e("Plus: " + name(g) + " screen change failed", e);
             }
         }
     }
@@ -82,17 +180,39 @@ public final class Features {
             try {
                 g.onAppLeft(context, pkg);
             } catch (RuntimeException e) {
-                DebugLog.e("Plus: " + g.getClass().getSimpleName() + " app-left failed", e);
+                DebugLog.e("Plus: " + name(g) + " app-left failed", e);
             }
         }
     }
+
+    static void onPackageAdded(Context context, String pkg, boolean replacing) {
+        for (FeatureGroup g : GROUPS) {
+            try {
+                g.onPackageAdded(context, pkg, replacing);
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " could not handle the new app " + pkg, e);
+            }
+        }
+    }
+
+    static void onPackageRemoved(Context context, String pkg) {
+        for (FeatureGroup g : GROUPS) {
+            try {
+                g.onPackageRemoved(context, pkg);
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " could not handle the removed app " + pkg, e);
+            }
+        }
+    }
+
+    // ---- alarms and starts ----
 
     static void onReschedule(Context context) {
         for (FeatureGroup g : GROUPS) {
             try {
                 g.onReschedule(context);
             } catch (RuntimeException e) {
-                DebugLog.e("Plus: " + g.getClass().getSimpleName() + " reschedule failed", e);
+                DebugLog.e("Plus: " + name(g) + " reschedule failed", e);
             }
         }
     }
@@ -102,10 +222,116 @@ public final class Features {
             try {
                 if (g.onAlarm(context, action, intent)) return true;
             } catch (RuntimeException e) {
-                DebugLog.e("Plus: " + g.getClass().getSimpleName() + " alarm failed", e);
+                DebugLog.e("Plus: " + name(g) + " alarm failed", e);
                 return true;
             }
         }
         return false;
+    }
+
+    // Is this a PlusReceiver action whose onAlarm runs on a thread of its own?
+    static boolean isAsyncAlarm(String action) {
+        if (action == null) return false;
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.asyncAlarms().contains(action)) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " async alarms failed", e);
+            }
+        }
+        return false;
+    }
+
+    // Called once per process by ShelterApplication, once the profile's storage is unlocked
+    public static void onProcessStart(Context context) {
+        for (FeatureGroup g : GROUPS) {
+            try {
+                g.onProcessStart(context);
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " process start failed", e);
+            }
+        }
+    }
+
+    // ---- the work profile's policies ----
+
+    // Set while the groups are putting their policies back on this thread: if one of them makes
+    // Shelter enforce its policies again, the groups are not asked a second time (no endless loop)
+    private static final ThreadLocal<Boolean> sEnforcing = new ThreadLocal<>();
+
+    public static void onPoliciesEnforced(Context context) {
+        if (Boolean.TRUE.equals(sEnforcing.get())) return;
+        sEnforcing.set(true);
+        try {
+            for (FeatureGroup g : GROUPS) {
+                try {
+                    g.onPoliciesEnforced(context);
+                } catch (RuntimeException e) {
+                    DebugLog.e("Plus: " + name(g) + " could not put its policies back", e);
+                }
+            }
+        } finally {
+            sEnforcing.remove();
+        }
+    }
+
+    // ---- the link from the work profile ----
+
+    // Personal side: a kind the core does not know. True if a group took it.
+    static boolean onLinkEvent(Context context, String kind, Bundle data) {
+        Bundle d = data == null ? new Bundle() : data;
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.handleLinkEvent(context, kind, d)) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " could not handle the link event " + kind, e);
+            }
+        }
+        return false;
+    }
+
+    // ---- work notifications ----
+
+    // True if a group took the notification over
+    static boolean onNotificationPosted(Context context, StatusBarNotification sbn,
+                                        NotificationListenerService service) {
+        for (FeatureGroup g : GROUPS) {
+            try {
+                if (g.onNotificationPosted(context, sbn, service)) return true;
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " could not handle a notification", e);
+            }
+        }
+        return false;
+    }
+
+    static void onNotificationRemoved(Context context, StatusBarNotification sbn,
+                                      NotificationListenerService service) {
+        for (FeatureGroup g : GROUPS) {
+            try {
+                g.onNotificationRemoved(context, sbn, service);
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " could not handle a removed notification", e);
+            }
+        }
+    }
+
+    // ---- Shelter's main screen ----
+
+    private static final long MAIN_OPENED_EVERY = 60_000L;
+    private static long sLastMainOpened = -1;
+
+    // Personal side, main thread: at most once a minute
+    public static void onMainOpened(Activity activity) {
+        long now = SystemClock.elapsedRealtime();
+        if (sLastMainOpened >= 0 && now - sLastMainOpened < MAIN_OPENED_EVERY) return;
+        sLastMainOpened = now;
+        for (FeatureGroup g : GROUPS) {
+            try {
+                g.onMainOpened(activity);
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " could not handle the main screen opening", e);
+            }
+        }
     }
 }

@@ -32,6 +32,8 @@ import java.util.Set;
 //   apps that are running;
 // - "freeze an app N minutes after it was left": nobody announces that at all, so this service
 //   reads the profile's usage log every few seconds while the screen is on (needs "usage access").
+// Shelter Plus and its feature groups use it the same way (plus/Watch.java; the exact timing of
+// every call is written down in plus/FeatureGroup.java).
 public class AutomationService extends Service {
     private static final int NOTIFICATION_ID = 0xe49c3;
     private static final long POLL_INTERVAL = 4000;
@@ -130,6 +132,48 @@ public class AutomationService extends Service {
         mHandler.postDelayed(mPoll, POLL_INTERVAL);
     }
 
+    // Shelter Plus: the feature groups that want the watcher get a tick about once a minute, also
+    // without usage access or when nobody watches the foreground (see FeatureGroup.java). Paused
+    // while the screen is off, unless a group asks for it; no wake lock either way.
+    private boolean mSlowTicking = false;
+
+    private final Runnable mSlowTick = new Runnable() {
+        @Override
+        public void run() {
+            mSlowTicking = false;
+            try {
+                if (slowTickWanted()) net.typeblog.shelter.plus.Watch.slowTick(AutomationService.this);
+            } catch (RuntimeException e) {
+                DebugLog.e("Automation: slow tick failed", e);
+            }
+            scheduleSlowTick();
+        }
+    };
+
+    // A group wants ticks, and the screen is on (or a group wants them in the dark too)
+    private boolean slowTickWanted() {
+        if (!net.typeblog.shelter.plus.Watch.groupsWantTicks()) return false;
+        PowerManager power = getSystemService(PowerManager.class);
+        return power == null || power.isInteractive()
+                || net.typeblog.shelter.plus.Watch.ticksWhileScreenOff();
+    }
+
+    private void scheduleSlowTick() {
+        if (mSlowTicking) return;
+        try {
+            if (!slowTickWanted()) return;
+            mSlowTicking = true;
+            mHandler.postDelayed(mSlowTick, net.typeblog.shelter.plus.Watch.slowTickDelay());
+        } catch (RuntimeException e) {
+            DebugLog.e("Automation: could not plan the slow tick", e);
+        }
+    }
+
+    private void stopSlowTick() {
+        mHandler.removeCallbacks(mSlowTick);
+        mSlowTicking = false;
+    }
+
     private static boolean watchesForeground() {
         return FreezeAutomation.watchesClosing() || net.typeblog.shelter.plus.Watch.wantsForeground();
     }
@@ -185,11 +229,14 @@ public class AutomationService extends Service {
                     mResumed.clear();
                     net.typeblog.shelter.plus.Watch.onScreenChanged(context, mOnScreen);
                 }
+                // No slow ticks in the dark unless a feature group needs them
+                if (!net.typeblog.shelter.plus.Watch.ticksWhileScreenOff()) stopSlowTick();
             } else {
                 // Back in use before the time was up
                 FreezeAutomation.cancelScreenOff(context);
                 net.typeblog.shelter.plus.Rules.fire(context, "screen_on");
                 schedulePoll();
+                scheduleSlowTick();
             }
         }
     };
@@ -210,8 +257,11 @@ public class AutomationService extends Service {
         IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_SCREEN_ON);
         registerReceiver(mScreenReceiver, filter);
-        // Shelter Plus: new work apps get "strict start" before they are first opened
+        // Shelter Plus: new work apps get "strict start" before they are first opened; the feature
+        // groups hear of installs, updates and removals
+        net.typeblog.shelter.plus.Watch.startPackageWatch(this);
         IntentFilter packages = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
+        packages.addAction(Intent.ACTION_PACKAGE_REMOVED);
         packages.addDataScheme("package");
         registerReceiver(mPackageReceiver, packages);
         DebugLog.d("Automation: watcher started");
@@ -221,6 +271,7 @@ public class AutomationService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         // Settings may have changed
         schedulePoll();
+        scheduleSlowTick();
         mTriggers.sync();
         return START_STICKY;
     }
@@ -228,6 +279,13 @@ public class AutomationService extends Service {
     private final android.content.BroadcastReceiver mPackageReceiver = new android.content.BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
+            if (Intent.ACTION_PACKAGE_ADDED.equals(intent.getAction())) onAdded(context, intent);
+            // The feature groups: real installs, updates and removals (not freezing)
+            net.typeblog.shelter.plus.Watch.onPackageBroadcast(context, intent);
+        }
+
+        // Shelter's own handling of a new app
+        private void onAdded(Context context, Intent intent) {
             if (intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) return;
             if (intent.getData() != null) {
                 String pkg = intent.getData().getSchemeSpecificPart();
@@ -256,6 +314,8 @@ public class AutomationService extends Service {
     public void onDestroy() {
         super.onDestroy();
         mHandler.removeCallbacks(mPoll);
+        stopSlowTick();
+        net.typeblog.shelter.plus.Watch.stopPackageWatch();
         mTriggers.stop();
         try {
             unregisterReceiver(mScreenReceiver);

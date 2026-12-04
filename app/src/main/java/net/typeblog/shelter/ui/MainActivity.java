@@ -198,6 +198,20 @@ public class MainActivity extends AppCompatActivity {
             SettingsManager.getInstance().applyAll();
             // Initialize the app (start by binding the services)
             bindServices();
+            // Shelter Plus: the first time in front after the lock was passed
+            mainOpened();
+        }
+    }
+
+    // Shelter Plus: tell the feature groups the main screen is in front
+    // (FeatureGroup.onMainOpened; at most once a minute, only past Shelter's lock and once set up)
+    private void mainOpened() {
+        if (!mUnlocked || isFinishing() || isDestroyed() || mRestarting) return;
+        if (!mStorage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)) return;
+        try {
+            net.typeblog.shelter.plus.Features.onMainOpened(this);
+        } catch (RuntimeException e) {
+            DebugLog.e("MainActivity: feature groups failed on opening", e);
         }
     }
 
@@ -454,9 +468,22 @@ public class MainActivity extends AppCompatActivity {
         nav.setOnSelect(pager::setCurrentItem);
     }
 
-    // Pages a notification may open (the launcher entry is exported, so nothing else)
+    // Pages a notification may open (the launcher entry is exported, so nothing else: only pages
+    // listed here, never other classes). A notification asks for one with the extra "plusPage"
+    // (the full class name) on an intent for MainScreenActivity.
     private static final java.util.Set<String> NOTIFICATION_PAGES = new java.util.HashSet<>(java.util.Arrays.asList(
-            "net.typeblog.shelter.ui.UpdatesPage", "net.typeblog.shelter.ui.AppsPage"));
+            "net.typeblog.shelter.ui.UpdatesPage", "net.typeblog.shelter.ui.AppsPage",
+            // The main page of each Shelter Plus feature group
+            "net.typeblog.shelter.ui.LockPlusPage",        // FeatLock
+            "net.typeblog.shelter.ui.SafetyPage",          // FeatSafety
+            "net.typeblog.shelter.ui.ExposurePage",        // FeatExposure (its safety alerts)
+            "net.typeblog.shelter.ui.NotificationsPage",   // FeatNotify
+            "net.typeblog.shelter.ui.NetPlusPage",         // FeatNet
+            "net.typeblog.shelter.ui.AppCarePage",         // FeatAppCare
+            "net.typeblog.shelter.ui.LifePage",            // FeatLife
+            "net.typeblog.shelter.ui.PowerPage",           // FeatAuto
+            "net.typeblog.shelter.ui.GuidePage",           // FeatGuide
+            "net.typeblog.shelter.ui.BatteryGuidePage"));  // FeatGuide: the overnight test's result
 
     private String mPendingPage = null;
 
@@ -635,7 +662,9 @@ public class MainActivity extends AppCompatActivity {
                     | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             finish();
             startActivity(intent);
+            return;
         }
+        mainOpened();
     }
 
     @Override
