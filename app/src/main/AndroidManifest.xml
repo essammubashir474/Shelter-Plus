@@ -762,6 +762,11 @@
         <!-- ==== end of FeatSafety ==== -->
 
         <!-- ==== Feature group FeatExposure: its components go between these lines ==== -->
+        <!-- The spyware and remote-access alert (personal side): runs when accessibility, -->
+        <!-- notification access or the keyboards change, and every half hour -->
+        <service android:name=".plus.FeatExposure$Job"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
         <!-- ==== end of FeatExposure ==== -->
 
         <!-- ==== Feature group FeatNotify: its components go between these lines ==== -->
