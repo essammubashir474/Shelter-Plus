@@ -209,9 +209,10 @@ public abstract class FeatureGroup {
     // - Check the side with Utility.isProfileOwner(context): only list settings kept on this side
     //   about apps of this side (never a list of the other profile's apps).
     // - Shelter takes the app out of each of them when Android says it was fully removed from
-    //   this profile (not for an update; not when it is frozen or paused, such apps are still
-    //   installed), whether the watcher runs or not, and every 12 hours or so it takes out every
-    //   app they name that is no longer installed.
+    //   this profile, data and all (not for an update; not when it is frozen or paused, such
+    //   apps are still installed; not when it is archived or uninstalled with "keep app data"),
+    //   whether the watcher runs or not. Once, after the update that brought this, it also took
+    //   out every app they named that was no longer installed.
     // - A name is a JSON list of package names (Plus.putSet: the package is taken out), a JSON
     //   object whose keys are package names (Plus.putObject: the key is removed), or a prefix
     //   ending with "*" (the setting "<prefix><package>" is removed). Entries that are not plain

@@ -272,8 +272,8 @@ public final class Features {
 
     // Called once per process by ShelterApplication, once the profile's storage is unlocked
     public static void onProcessStart(Context context) {
-        // Shelter's own: forget the settings of apps uninstalled while it was not listening
-        // (at most every 12 hours, in the background)
+        // Shelter's own: once, forget the settings of apps uninstalled before it listened (in the
+        // background; returns at once when that is done)
         try {
             AppLeftovers.sweepSoon(context);
         } catch (RuntimeException e) {
