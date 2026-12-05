@@ -29,7 +29,7 @@
     <string name="guide_goal_done_of">%1$d of %2$d done. Tap to choose another goal.</string>
     <string name="guide_goal_change">Tap to choose another goal.</string>
     <string name="guide_goal_hint">Steps marked • have nothing to tick: look at them whenever you like.</string>
-    <string name="guide_goal_strict_on">Done: new apps in the work profile now start with camera, microphone, location and contacts refused (\"strict start\"). You can switch it off in Quarantine and privacy.</string>
+    <string name="guide_goal_strict_on">Done: new apps in the work profile now start with camera, microphone, location and contacts refused (\"strict start\"). You can switch it off in Untrusted apps.</string>
     <string name="guide_goal_second">A second account of an app</string>
     <string name="guide_goal_second_desc">A second WhatsApp, Telegram or game, with its own keyboard and passwords</string>
     <string name="guide_goal_untrusted">An app I do not trust</string>
@@ -40,6 +40,37 @@
     <string name="guide_goal_work_desc">Work apps with their own lock, hours and notifications</string>
     <string name="guide_goal_privacy">Privacy</string>
     <string name="guide_goal_privacy_desc">Fewer trackers, fewer permissions, a private keyboard</string>
+    <!-- max 32: the goal of someone who only wants to look around -->
+    <string name="guide_goal_explore">Just looking around</string>
+    <!-- max 70 -->
+    <string name="guide_goal_explore_desc">A few first steps to see what the work profile can do</string>
+
+    <!-- The checklist of a goal (GuideGoalPage) -->
+    <!-- max 90: hero of the goal page while no goal is chosen -->
+    <string name="guide_goal_lead">What will you use the work profile for?</string>
+    <!-- max 14: hero button; shows the goals again -->
+    <string name="guide_goal_hero_change">Change goal</string>
+    <!-- max 28: section of the checklist: the first step not done -->
+    <string name="guide_goal_next">Next step</string>
+    <!-- max 28: section of the checklist: the other steps not done -->
+    <string name="guide_goal_todo">Still to do</string>
+    <!-- max 28: section of the checklist: steps with nothing to tick -->
+    <string name="guide_goal_optional">Optional</string>
+    <!-- max 28: section of the checklist: steps done -->
+    <string name="guide_goal_done">Done</string>
+    <!-- max 20: state of the folded "Done" section -->
+    <plurals name="guide_goal_n_steps">
+        <item quantity="one">%d step</item>
+        <item quantity="other">%d steps</item>
+    </plurals>
+    <!-- max 70: summary of the strict-start step when choosing the goal switched it on -->
+    <string name="guide_goal_strict_on_short">Turned on for you: new apps get no camera, microphone or location</string>
+    <!-- max 160: explanation behind the (i) of the "Optional" section -->
+    <string name="guide_goal_optional_note">These steps have nothing to tick. Look at them whenever you like.</string>
+    <!-- max 32: last row of the checklist; opens Help at "Getting started" -->
+    <string name="guide_goal_words">Words Shelter uses</string>
+    <!-- max 70 -->
+    <string name="guide_goal_words_desc">Work profile, freeze, pause, mode: what they mean</string>
 
     <string name="guide_step_dual">Clone the app into the work profile</string>
     <string name="guide_step_dual_desc">Two Accounts: WhatsApp, Telegram and other apps in one tap</string>
@@ -78,6 +109,25 @@
     <string name="guide_step_permissions_desc">Refuse a permission to every work app at once</string>
     <string name="guide_step_self">See what Shelter itself does</string>
     <string name="guide_step_self_desc">Its permissions, and every time it goes online</string>
+    <!-- Steps of "Just looking around" -->
+    <!-- max 32 -->
+    <string name="guide_step_freeze">Freeze an app</string>
+    <!-- max 70 -->
+    <string name="guide_step_freeze_desc">It stops completely until you open it again. Nothing is deleted.</string>
+    <!-- max 160: card of the freeze step -->
+    <string name="guide_step_freeze_how">On the Work tab, tap an app and choose Freeze. A frozen app cannot run or send notifications. Open it again whenever you like.</string>
+    <!-- max 20: button of that card -->
+    <string name="guide_step_freeze_open">Open Work tab</string>
+    <!-- max 32 -->
+    <string name="guide_step_help">Learn the words Shelter uses</string>
+    <!-- max 70 -->
+    <string name="guide_step_help_desc">What freeze, pause and mode mean, in plain words</string>
+    <!-- max 160: card of the step "Put the apps into the work profile" -->
+    <string name="guide_step_apps_how">On the Personal tab, tap an app to copy it into the work profile. The copy gets a briefcase on its icon.</string>
+    <!-- max 20: button of that card -->
+    <string name="guide_step_apps_open">Open Personal tab</string>
+    <!-- max 20: second button of that card; opens the Apps page (install from a link or a file) -->
+    <string name="guide_step_apps_other">Other ways</string>
 
     <!-- ==== Country packs ==== -->
     <string name="guide_packs">Country and trip packs</string>
@@ -220,7 +270,7 @@
     <string name="guide_inspect_add_desc">Android asks you to confirm</string>
     <string name="guide_inspect_add_manual">To add the tile: pull down quick settings twice, tap the pencil and drag \"Show app for 10 min\" up.</string>
     <string name="guide_inspect_added_already">The tile is already in quick settings</string>
-    <string name="guide_inspect_none">Choose the app the tile shows first: Shelter, Plus, Set-up and trust, Country and trip packs.</string>
+    <string name="guide_inspect_none">Choose the app the tile shows first: Shelter, Plus, Set-up guide, Country and trip packs.</string>
     <string name="guide_store_missing">The work profile has no app store or browser to open this</string>
 
     <!-- ==== Your phone ==== -->
@@ -240,7 +290,7 @@
     <string name="guide_kt_start_yes">Start</string>
     <string name="guide_kt_started">Test running until %1$s</string>
     <string name="guide_kt_running">Running until %1$s</string>
-    <string name="guide_kt_running_desc">Results so far are below</string>
+    <string name="guide_kt_running_desc">Results so far:</string>
     <string name="guide_kt_stop">Stop the test</string>
     <string name="guide_kt_personal">Personal profile</string>
     <string name="guide_kt_work">Work profile</string>
@@ -272,7 +322,7 @@
     <string name="guide_kt_work_worse">Work apps fared worse than personal ones. Phones treat the work profile separately: give the work apps the same battery settings, in the work profile\'s own settings too.</string>
     <string name="guide_kt_fix">What to change on your %1$s:</string>
     <string name="guide_kt_done_title">The overnight test is done</string>
-    <string name="guide_kt_done_desc">Open Shelter, Plus, Set-up and trust, \"Is my phone stopping work apps?\" to see the results.</string>
+    <string name="guide_kt_done_desc">Open Shelter, Plus, Set-up guide, \"Is my phone stopping work apps?\" to see the results.</string>
     <string name="guide_kt_work_battery">Battery settings of the work profile</string>
     <string name="guide_kt_work_battery_desc">The work profile\'s own list of apps allowed to run in the background</string>
 
@@ -299,8 +349,8 @@
     <string name="guide_a17_app_lock_off">Newer phones can lock single apps themselves. Shelter has its own lock for work apps opened through it: Settings, Lock.</string>
     <string name="guide_a17_targets">Apps built for Android 17</string>
     <plurals name="guide_a17_targets_some">
-        <item quantity="one">%d work app is built for Android 17: the changes above apply to it in full.</item>
-        <item quantity="other">%d work apps are built for Android 17: the changes above apply to them in full.</item>
+        <item quantity="one">%d work app is built for Android 17: these changes apply to it in full.</item>
+        <item quantity="other">%d work apps are built for Android 17: these changes apply to them in full.</item>
     </plurals>
 
     <!-- The profile's own settings -->
@@ -349,7 +399,7 @@
     <!-- ==== Keep sharing settings from breaking ==== -->
     <string name="guide_keep">Keep sharing settings from breaking</string>
     <string name="guide_keep_desc">Once a day Shelter checks calendar sharing, connected apps and work widgets, and sets them again if the system dropped them. What you change with Shelter\'s own switches is kept as your new choice.</string>
-    <!-- %1$s: the parts below, joined with " · " -->
+    <!-- %1$s: the parts listed next, joined with " · " -->
     <string name="guide_keep_kept">Kept: %1$s</string>
     <string name="guide_keep_kept_nothing">Nothing is shared yet, so there is nothing to keep.</string>
     <string name="guide_keep_calendar_all">calendar for every app</string>
@@ -387,7 +437,7 @@
     <string name="guide_keep_restored_connected">Connected apps: %1$s is allowed again</string>
     <string name="guide_keep_restored_widget">Widgets: %1$s may be on your home screen again</string>
     <string name="guide_keep_notify_title">Shelter put sharing settings back</string>
-    <string name="guide_keep_notify_hint">Switched one off on purpose? Shelter, Plus, Set-up and trust: \"Keep what is shared now\".</string>
+    <string name="guide_keep_notify_hint">Switched one off on purpose? Shelter, Plus, Set-up guide: \"Keep what is shared now\".</string>
 
     <!-- ==== Trust ==== -->
     <string name="guide_report">Report how an app behaves</string>

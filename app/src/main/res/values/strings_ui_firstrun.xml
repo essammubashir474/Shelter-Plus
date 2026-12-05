@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: the first run after the set-up wizard (ui/FirstRun.java): a welcome card, then
+     "what is the work profile for?" as six tiles. Also the names of the tabs of the main screen.
+     Each text has a length budget for translators: "max N" is the most characters that fit. -->
+<resources>
+    <!-- ==== the tabs at the bottom of the main screen ==== -->
+    <!-- max 14: tab with the apps of the personal side (the user's own apps) -->
+    <string name="tab_personal">Personal</string>
+    <!-- max 14: tab with the apps in the work profile (the apps with a briefcase) -->
+    <string name="tab_work">Work</string>
+
+    <!-- ==== the welcome card, shown once when the set-up wizard has finished ==== -->
+    <!-- max 40: title of the welcome card -->
+    <string name="welcome_title">Your phone now has a work profile</string>
+    <!-- max 160: text of the welcome card -->
+    <string name="welcome_text">Apps with a briefcase live there, apart from your own apps. You can switch them off whenever you like. What will you use it for?</string>
+    <!-- max 14: button of the welcome card; shows the six goals -->
+    <string name="welcome_choose">Choose</string>
+    <!-- max 90: text under the title of the goal tiles -->
+    <string name="welcome_goal_text">You get a short list of steps. You can change this at any time.</string>
+
+    <!-- ==== the goal tiles (six tiles in two columns) ==== -->
+    <!-- max 14: tile. A second copy of an app (a second WhatsApp, a second game account) -->
+    <string name="guide_goal_second_short">Second account</string>
+    <!-- max 14: tile. An app the user does not trust -->
+    <string name="guide_goal_untrusted_short">Untrusted app</string>
+    <!-- max 14: tile. Apps for the user's children -->
+    <string name="guide_goal_kids_short">Kids</string>
+    <!-- max 14: tile. Apps for the user's job -->
+    <string name="guide_goal_work_short">Work</string>
+    <!-- max 14: tile. Fewer trackers and permissions -->
+    <string name="guide_goal_privacy_short">Privacy</string>
+    <!-- max 14: tile. No goal in mind yet: the user only wants to look around -->
+    <string name="guide_goal_explore_short">Just looking</string>
+</resources>

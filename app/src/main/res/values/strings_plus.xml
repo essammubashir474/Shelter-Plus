@@ -5,7 +5,7 @@
     <!-- Plus tab -->
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
-    <string name="hub_status_unknown">Open the Shelter tab once to connect to the work profile.</string>
+    <string name="hub_status_unknown">Open the Work tab once to connect to the work profile.</string>
     <string name="hub_status_apps">%1$d work apps, %2$d frozen</string>
     <string name="hub_status_paused">%1$d paused</string>
     <string name="hub_status_mode">Mode: %1$s</string>
@@ -56,7 +56,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">None yet</string>
     <string name="plus_and_more">and %1$d more</string>
-    <string name="plus_no_work_apps">There are no apps in the work profile yet. Clone some from the Main tab first.</string>
+    <string name="plus_no_work_apps">There are no apps in the work profile yet. Clone some from the Personal tab first.</string>
     <string name="plus_work_unreachable">Shelter cannot reach the work profile right now. Go back and open this page again.</string>
     <string name="plus_minutes_short">%1$d min</string>
     <string name="plus_hours_short">%1$d h</string>
@@ -157,7 +157,7 @@
     <string name="quarantine_app_desc">No camera, microphone, location, contacts, phone, SMS, nearby devices or sensors. No internet in the background. Frozen right after you leave it. Tap to release.</string>
     <string name="quarantine_add">Put an app in quarantine</string>
     <string name="quarantine_add_desc">Refuses its permissions, cuts its internet in the background and freezes it when you leave it</string>
-    <string name="quarantine_added">The app is in quarantine. It can still be opened from the Shelter tab or its icon; it then has internet while it is on screen.\n\nFreezing after leaving and the internet rule need \"usage access\" inside the work profile; Shelter asks for it on the Focus page if it is missing.</string>
+    <string name="quarantine_added">The app is in quarantine. It can still be opened from the Work tab or its icon; it then has internet while it is on screen.\n\nFreezing after leaving and the internet rule need \"usage access\" inside the work profile; Shelter asks for it on the Focus page if it is missing.</string>
     <string name="quarantine_release">Release</string>
     <string name="quarantine_release_desc">Take the app out of quarantine? Its permissions go back to asking, its internet is no longer cut and it is no longer frozen when you leave it.</string>
     <string name="quarantine_access_desc">Without it Shelter cannot tell when an app is on screen: apps limited to \"internet only while open\" stay offline even while you use them, and incognito apps are not wiped.</string>
@@ -247,7 +247,7 @@
     <string name="disposable_removed_desc">Its date had come. It was disposable.</string>
     <string name="disposable_frozen_title">%1$s was frozen</string>
     <string name="disposable_confirm_desc">Its date had come. It is frozen now. Tap here to remove it for good (Android asks you to confirm).</string>
-    <string name="disposable_frozen_desc">Its date had come, but Android did not let Shelter remove it without asking. Uninstall it from the Shelter tab when you like.</string>
+    <string name="disposable_frozen_desc">Its date had come, but Android did not let Shelter remove it without asking. Uninstall it from the Work tab when you like.</string>
 
     <!-- Focus -->
     <string name="focus_intro">Freezing is the strongest \"do not open this\" there is on Android. These tools use it to give you your time back.</string>
@@ -262,7 +262,7 @@
     <string name="focus_start_title">Focus for</string>
     <string name="focus_for_minutes">%1$d minutes</string>
     <string name="focus_started">%1$d apps frozen for %2$d minutes.</string>
-    <string name="focus_nothing_to_freeze">Nothing to freeze: add apps to the Auto Freeze list first (long-press an app in the Shelter tab).</string>
+    <string name="focus_nothing_to_freeze">Nothing to freeze: add apps to the Auto Freeze list first (long-press an app in the Work tab).</string>
     <string name="focus_running_title">Focus session running</string>
     <string name="focus_running_desc">Until %1$s.</string>
     <string name="focus_stop">End it now</string>
@@ -394,7 +394,7 @@
     <string name="dual_step_clone">1. Put %1$s in the work profile</string>
     <string name="dual_step_clone_desc">Tap to clone it. Your personal WhatsApp is not touched.</string>
     <string name="dual_step_done">1. %1$s is in the work profile</string>
-    <string name="dual_step_done_desc">Open it from the Shelter tab or its icon with the work badge.</string>
+    <string name="dual_step_done_desc">Open it from the Work tab or its icon with the work badge.</string>
     <string name="dual_step_verify">2. Verify the second number</string>
     <string name="dual_step_verify_desc">WhatsApp sends a code by SMS or a call. The work copy cannot read SMS, so type the code yourself, or turn on \"Codes for work apps\" on this page to get a Copy button.</string>
     <string name="dual_step_notify">3. Allow its notifications</string>
@@ -475,7 +475,7 @@
     <string name="battery_open_app_info">Shelter\'s app info</string>
     <string name="battery_open_app_info_desc">Battery and background settings of Shelter</string>
     <string name="battery_open_work_apps">Work apps</string>
-    <string name="battery_open_work_apps_desc">Open a work app\'s Manage page in the Shelter tab, then \"System app info of the work copy\"</string>
+    <string name="battery_open_work_apps_desc">Open a work app\'s Manage page in the Work tab, then \"System app info of the work copy\"</string>
 
     <!-- Lists -->
     <string name="list_banner_ok">Got it</string>
@@ -632,7 +632,7 @@
     <string name="health_recheck">Check again</string>
     <string name="health_profile">Work profile</string>
     <string name="health_profile_ok">Shelter manages the work profile and can reach it.</string>
-    <string name="health_profile_bad">Shelter cannot reach the work profile. Open the Shelter tab once, or restart the phone.</string>
+    <string name="health_profile_bad">Shelter cannot reach the work profile. Open the Work tab once, or restart the phone.</string>
     <string name="health_restart">No restart pending</string>
     <string name="health_restart_desc">After an update, some lock settings need one restart of the phone.</string>
     <string name="health_shizuku">Shizuku</string>
@@ -814,7 +814,7 @@
     <string name="rules_note">For triggers Shelter cannot see (arriving at a place, a calendar of the personal profile, an NFC tag), use MacroDroid or Tasker with Shelter\'s plugin, or the links that run Shelter actions.</string>
     <string name="links_title">Links that run Shelter actions</string>
     <string name="links_desc">For home screen apps, NFC tags and automation: shelterplus://…</string>
-    <string name="links_text">These links work once \"Let other apps control Shelter\" is on:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (empty name: no mode)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE is the app\'s package name, shown under its name in the Shelter tab.</string>
+    <string name="links_text">These links work once \"Let other apps control Shelter\" is on:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (empty name: no mode)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE is the app\'s package name, shown under its name in the Work tab.</string>
     <string name="nfc_entry">Write an NFC tag</string>
     <string name="nfc_entry_desc">Touch the tag with your phone to freeze, unfreeze, focus or switch mode</string>
     <string-array name="nfc_actions">

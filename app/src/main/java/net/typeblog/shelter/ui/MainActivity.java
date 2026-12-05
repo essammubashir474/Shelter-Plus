@@ -225,10 +225,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupWizardCb(Boolean result) {
-        if (result)
+        if (result) {
+            // Shelter Plus: a set-up that just succeeded gets the welcome and simple view (only
+            // here, so it never shows to people who had Shelter before)
+            FirstRun.markFreshInstall();
             init();
-        else
+        } else {
             finish();
+        }
     }
 
     private void bindServices() {
@@ -412,8 +416,9 @@ public class MainActivity extends AppCompatActivity {
         ViewPager2 pager = findViewById(R.id.main_pager);
         PillNavBar nav = findViewById(R.id.main_bottom_navigation);
         if (nav.getChildCount() == 0) {
-            nav.addItem(R.drawable.ic_home, R.string.fragment_profile_main);
-            nav.addItem(R.drawable.ic_work, R.string.fragment_profile_work);
+            // "Personal" and "Work" where this language has them, else the old "Main" and "Shelter"
+            nav.addItem(R.drawable.ic_home, ShortText.pick(this, R.string.tab_personal, R.string.fragment_profile_main));
+            nav.addItem(R.drawable.ic_work, ShortText.pick(this, R.string.tab_work, R.string.fragment_profile_work));
             nav.addItem(R.drawable.ic_p_sparkle, R.string.fragment_plus);
         }
         // Keep the floating bar above the system's gesture or button bar
@@ -459,13 +464,32 @@ public class MainActivity extends AppCompatActivity {
         // Shelter Plus: sideways swipes on an app belong to the app (freeze / open); tabs are
         // switched with the bar at the bottom
         pager.setUserInputEnabled(!ListStyle.swipe() || ListStyle.grid());
-        // Shelter Plus: offer new personal apps for the work profile
-        pager.postDelayed(this::askAboutNewApps, 1500);
+        if (FirstRun.welcomePending()) {
+            // Shelter Plus: just set up: the welcome, and nothing else asks for attention now
+            pager.postDelayed(() -> FirstRun.maybeWelcome(this), 600);
+        } else {
+            // Shelter Plus: offer new personal apps for the work profile
+            pager.postDelayed(this::askAboutNewApps, 1500);
+        }
         // Shelter Plus: opened from a notification that points at a page (e.g. an update)
         pager.post(() -> openRequestedPage(getIntent()));
         // Shelter Plus: a crash last time? Offer to share what happened
         pager.postDelayed(() -> CrashReport.offer(this), 800);
         nav.setOnSelect(pager::setCurrentItem);
+        // Shelter Plus: a page asked for a tab before the tabs existed
+        openRequestedTab();
+    }
+
+    // Shelter Plus: a settings page asked for a tab (FirstRun.openTab(), "Open Work tab")
+    private void openRequestedTab() {
+        if (mStorage == null) return;
+        int tab = mStorage.getInt(FirstRun.PREF_OPEN_TAB, -1);
+        if (tab < 0) return;
+        ViewPager2 pager = findViewById(R.id.main_pager);
+        // No tabs yet: buildView() comes back here
+        if (pager == null || pager.getAdapter() == null) return;
+        mStorage.remove(FirstRun.PREF_OPEN_TAB);
+        showTab(tab);
     }
 
     // Pages a notification may open (the launcher entry is exported, so nothing else: only pages
@@ -674,6 +698,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         mainOpened();
+        openRequestedTab();
     }
 
     @Override

@@ -243,7 +243,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="list_item_not_installed">[Not turned on] %s</string>
     <string name="unfreeze_all">Unfreeze All</string>
     <string name="groups">Groups</string>
-    <string name="groups_empty">There are no groups yet. In the Shelter tab, long-press an app, select the apps that belong together and choose \"Add to group\". A group can then be frozen or unfrozen in one go.</string>
+    <string name="groups_empty">There are no groups yet. In the Work tab, long-press an app, select the apps that belong together and choose \"Add to group\". A group can then be frozen or unfrozen in one go.</string>
     <plurals name="group_entry">
         <item quantity="one">%1$s (%2$d app)</item>
         <item quantity="other">%1$s (%2$d apps)</item>
@@ -382,10 +382,10 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
         <item quantity="other">The Auto Freeze list (%d apps)</item>
     </plurals>
     <string name="automation_scope_all">Every app you installed in the work profile</string>
-    <string name="automation_scope_hint">Add an app to the Auto Freeze list from its menu in the Shelter tab. System apps and the keyboard in use are never frozen automatically.</string>
+    <string name="automation_scope_hint">Add an app to the Auto Freeze list from its menu in the Work tab. System apps and the keyboard in use are never frozen automatically.</string>
     <string name="automation_category_when">When</string>
     <string name="automation_on_boot">Freeze after a restart</string>
-    <string name="automation_on_boot_desc">Nothing of the above runs after the phone has been switched on until you open it.</string>
+    <string name="automation_on_boot_desc">None of this runs after a restart until you open Shelter.</string>
     <string name="automation_schedule_freeze">Freeze every day at</string>
     <string name="automation_schedule_unfreeze">Unfreeze every day at</string>
     <string name="automation_screen_off">Freeze when the screen has been off for</string>
@@ -659,7 +659,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="plugin_unfreeze_group">Unfreeze a group</string>
     <string name="plugin_sync_on">Screenshot sync on</string>
     <string name="plugin_sync_off">Screenshot sync off</string>
-    <string name="plugin_no_apps">Shelter does not know your work apps yet. Open Shelter once, look at the Shelter tab, then try again.</string>
+    <string name="plugin_no_apps">Shelter does not know your work apps yet. Open Shelter once, look at the Work tab, then try again.</string>
     <string name="plugin_no_groups">There are no groups yet. Make one in Shelter: select apps, then \"Add to group\".</string>
     <string name="plugin_unfreeze_for_good">Until it is frozen again</string>
     <plurals name="plugin_unfreeze_minutes">

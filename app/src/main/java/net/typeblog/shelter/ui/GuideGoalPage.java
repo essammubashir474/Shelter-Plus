@@ -4,6 +4,8 @@ import android.content.Context;
 import android.os.Bundle;
 import android.os.PowerManager;
 
+import androidx.core.text.BidiFormatter;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -12,12 +14,24 @@ import net.typeblog.shelter.plus.FeatGuide;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
-// Set-up by goal (idea 94): what is the profile for? Each goal is a short list of steps, each
-// with what is done already and one tap to do the rest. Choosing a goal also switches on what
-// needs no choice of the user's ("strict start" for untrusted apps and privacy).
+// Set-up by goal (idea 94): what is the work profile for? Each goal is a short checklist: the
+// next step, the steps still to do, optional ones and the ones done, each with one tap to the
+// one section it needs. Choosing a goal also switches on what needs no choice of the user's
+// ("strict start" for untrusted apps and privacy).
 public class GuideGoalPage extends PlusPage {
-    static final String[] GOALS = {"second", "untrusted", "kids", "work", "privacy"};
+    static final String[] GOALS = {"second", "untrusted", "kids", "work", "privacy", "explore"};
+
+    // Argument (String, a goal): set this goal on arrival (from the first-run goal tiles)
+    static final String ARG_SET_GOAL = "setGoal";
+    // Argument (boolean): choosing the goal switched strict start on (kept across a rebuild)
+    private static final String ARG_STRICT_APPLIED = "goalStrictApplied";
+
+    private boolean mStrictApplied = false;
+    private boolean mAway = false;
+    private int mDoneCount = 0;
+    private String mGoal = "";
 
     @Override
     protected int getTitle() {
@@ -26,7 +40,28 @@ public class GuideGoalPage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_help;
+        return R.color.cat_guide;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_sparkle;
+    }
+
+    // No goal yet: the goals. With a goal: what is left to do; "Done" and "Your goal" fold.
+    @Override
+    protected int[] openSections() {
+        if (mGoal.isEmpty()) return new int[]{R.string.guide_goal_yours};
+        return new int[]{R.string.guide_goal_next, R.string.guide_goal_steps, R.string.guide_goal_optional};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.guide_goal_done) {
+            return getResources().getQuantityString(R.plurals.guide_goal_n_steps, mDoneCount, mDoneCount);
+        }
+        if (section == R.string.guide_goal_yours && !mGoal.isEmpty()) return getText(goalTitle(mGoal));
+        return null;
     }
 
     static int goalTitle(String goal) {
@@ -39,6 +74,8 @@ public class GuideGoalPage extends PlusPage {
                 return R.string.guide_goal_kids;
             case "work":
                 return R.string.guide_goal_work;
+            case "explore":
+                return R.string.guide_goal_explore;
             default:
                 return R.string.guide_goal_privacy;
         }
@@ -54,8 +91,53 @@ public class GuideGoalPage extends PlusPage {
                 return R.string.guide_goal_kids_desc;
             case "work":
                 return R.string.guide_goal_work_desc;
+            case "explore":
+                return R.string.guide_goal_explore_desc;
             default:
                 return R.string.guide_goal_privacy_desc;
+        }
+    }
+
+    // The goal's short name, for tiles and the Plus tab's progress card (at most 14 characters)
+    static CharSequence goalTile(Context c, String goal) {
+        int tile;
+        switch (goal) {
+            case "second":
+                tile = R.string.guide_goal_second_short;
+                break;
+            case "untrusted":
+                tile = R.string.guide_goal_untrusted_short;
+                break;
+            case "kids":
+                tile = R.string.guide_goal_kids_short;
+                break;
+            case "work":
+                tile = R.string.guide_goal_work_short;
+                break;
+            case "explore":
+                tile = R.string.guide_goal_explore_short;
+                break;
+            default:
+                tile = R.string.guide_goal_privacy_short;
+                break;
+        }
+        return ShortText.pick(c, tile, goalTitle(goal));
+    }
+
+    private static int goalIcon(String goal) {
+        switch (goal) {
+            case "second":
+                return R.drawable.ic_p_dual;
+            case "untrusted":
+                return R.drawable.ic_p_quarantine;
+            case "kids":
+                return R.drawable.ic_p_kids;
+            case "work":
+                return R.drawable.ic_p_work;
+            case "explore":
+                return R.drawable.ic_p_sparkle;
+            default:
+                return R.drawable.ic_p_privacy;
         }
     }
 
@@ -71,6 +153,8 @@ public class GuideGoalPage extends PlusPage {
                 return new String[]{"apps", "lock", "modes", "notify", "keyboard", "passwords"};
             case "privacy":
                 return new String[]{"filter", "strict", "permissions", "keyboard", "trackers", "self"};
+            case "explore":
+                return new String[]{"apps", "freeze", "modes", "help"};
             default:
                 return new String[0];
         }
@@ -82,6 +166,8 @@ public class GuideGoalPage extends PlusPage {
             case "dual":
             case "apps":
                 return s.getInt("apps") > 0 ? 1 : 0;
+            case "freeze":
+                return s.getInt("frozen") > 0 ? 1 : 0;
             case "codes":
                 return net.typeblog.shelter.plus.CodeRelay.enabled() ? 1 : 0;
             case "keyboard":
@@ -113,6 +199,7 @@ public class GuideGoalPage extends PlusPage {
             case "permissions":
                 return s.getInt("deniedGroups") > 0 ? 1 : 0;
             default:
+                // trackers, self, help
                 return -1;
         }
     }
@@ -135,6 +222,8 @@ public class GuideGoalPage extends PlusPage {
                 return R.string.guide_step_dual;
             case "apps":
                 return R.string.guide_step_apps;
+            case "freeze":
+                return R.string.guide_step_freeze;
             case "codes":
                 return R.string.guide_step_codes;
             case "keyboard":
@@ -165,6 +254,8 @@ public class GuideGoalPage extends PlusPage {
                 return R.string.guide_step_filter;
             case "permissions":
                 return R.string.guide_step_permissions;
+            case "help":
+                return R.string.guide_step_help;
             default:
                 return R.string.guide_step_self;
         }
@@ -176,6 +267,8 @@ public class GuideGoalPage extends PlusPage {
                 return R.string.guide_step_dual_desc;
             case "apps":
                 return R.string.guide_step_apps_desc;
+            case "freeze":
+                return R.string.guide_step_freeze_desc;
             case "codes":
                 return R.string.guide_step_codes_desc;
             case "keyboard":
@@ -206,6 +299,8 @@ public class GuideGoalPage extends PlusPage {
                 return R.string.guide_step_filter_desc;
             case "permissions":
                 return R.string.guide_step_permissions_desc;
+            case "help":
+                return R.string.guide_step_help_desc;
             default:
                 return R.string.guide_step_self_desc;
         }
@@ -217,6 +312,8 @@ public class GuideGoalPage extends PlusPage {
                 return R.drawable.ic_p_dual;
             case "apps":
                 return R.drawable.ic_p_apps;
+            case "freeze":
+                return R.drawable.ic_p_freeze;
             case "codes":
                 return R.drawable.ic_p_sms;
             case "keyboard":
@@ -246,6 +343,7 @@ public class GuideGoalPage extends PlusPage {
             case "permissions":
                 return R.drawable.ic_p_privacy;
             default:
+                // self, help
                 return R.drawable.ic_p_help;
         }
     }
@@ -254,14 +352,31 @@ public class GuideGoalPage extends PlusPage {
         return (SettingsActivity) requireActivity();
     }
 
+    // Each step opens exactly the one section it needs
     private void run(String step) {
         switch (step) {
             case "dual":
+                openSection(activity(), DualPage.class, R.string.dual_whatsapp);
+                break;
             case "codes":
-                activity().openPage(new DualPage());
+                openSection(activity(), DualPage.class, R.string.dual_codes);
                 break;
             case "apps":
-                activity().openPage(new AppsPage());
+                PlusDialogs.card(requireContext(), R.drawable.ic_p_apps, pageColor(),
+                                getString(R.string.guide_step_apps), getString(R.string.guide_step_apps_how))
+                        .setPositiveButton(R.string.guide_step_apps_open,
+                                (d, w) -> FirstRun.openTab(requireActivity(), 0))
+                        .setNeutralButton(R.string.guide_step_apps_other, (d, w) -> activity().openPage(new AppsPage()))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+                break;
+            case "freeze":
+                PlusDialogs.card(requireContext(), R.drawable.ic_p_freeze, pageColor(),
+                                getString(R.string.guide_step_freeze), getString(R.string.guide_step_freeze_how))
+                        .setPositiveButton(R.string.guide_step_freeze_open,
+                                (d, w) -> FirstRun.openTab(requireActivity(), 1))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
                 break;
             case "keyboard":
                 GuideUi.openWorkScreen(this, "keyboard", null);
@@ -270,15 +385,17 @@ public class GuideGoalPage extends PlusPage {
                 GuideUi.openWorkScreen(this, "passwords", null);
                 break;
             case "notify":
-                activity().openPage(new NotificationsPage());
+                openSection(activity(), NotificationsPage.class, R.string.notif_watch);
                 break;
             case "battery":
                 activity().openPage(new BatteryGuidePage());
                 break;
             case "quarantine":
+                openSection(activity(), QuarantinePage.class, R.string.quarantine_apps);
+                break;
             case "strict":
             case "permissions":
-                activity().openPage(new QuarantinePage());
+                openSection(activity(), QuarantinePage.class, R.string.quarantine_switches);
                 break;
             case "usage":
                 requestWorkAccess("usage", R.string.access_usage_close, this::refresh);
@@ -288,16 +405,19 @@ public class GuideGoalPage extends PlusPage {
                 break;
             case "kids":
             case "modes":
-                activity().openPage(new ModesPage());
+                openSection(activity(), ModesPage.class, R.string.modes_yours);
                 break;
             case "limits":
-                activity().openPage(new FocusPage());
+                openSection(activity(), FocusPage.class, R.string.focus_limits);
                 break;
             case "lock":
                 GuideUi.openWorkScreen(this, "lock", null);
                 break;
             case "filter":
-                activity().openPage(new WorkSettingsFragments.NetworkFragment());
+                openSection(activity(), WorkSettingsFragments.NetworkFragment.class, R.string.netplus_category);
+                break;
+            case "help":
+                openSection(activity(), HelpPage.class, R.string.help_start);
                 break;
             default:
                 activity().openPage(new GuideSelfPage());
@@ -305,68 +425,160 @@ public class GuideGoalPage extends PlusPage {
         }
     }
 
+    // Sets the goal; what it switched on shows in its step, without a pop-up
+    private void setGoal(String goal) {
+        Bundle r = work(FeatGuide.GOAL_SET, args("goal", goal));
+        if (r == null || !r.getBoolean("ok")) return;
+        noteApplied(r);
+        refresh();
+    }
+
+    private void noteApplied(Bundle r) {
+        ArrayList<String> applied = r.getStringArrayList("applied");
+        if (applied == null || !applied.contains("strictStart")) return;
+        mStrictApplied = true;
+        if (getArguments() != null) getArguments().putBoolean(ARG_STRICT_APPLIED, true);
+    }
+
     private void chooseGoal(String current) {
         String[] labels = new String[GOALS.length];
-        for (int i = 0; i < GOALS.length; i++) labels[i] = getString(goalTitle(GOALS[i]));
-        chooseOne(getString(R.string.guide_goal_choose), labels, Arrays.asList(GOALS).indexOf(current), which -> {
-            Bundle r = work(FeatGuide.GOAL_SET, args("goal", GOALS[which]));
-            if (r == null || !r.getBoolean("ok")) return;
-            ArrayList<String> applied = r.getStringArrayList("applied");
-            if (applied != null && applied.contains("strictStart")) {
-                message(getString(goalTitle(GOALS[which])), getString(R.string.guide_goal_strict_on));
-            }
+        for (int i = 0; i < GOALS.length; i++) labels[i] = goalTile(requireContext(), GOALS[i]).toString();
+        chooseOne(getString(R.string.guide_goal_choose), labels, Arrays.asList(GOALS).indexOf(current),
+                which -> setGoal(GOALS[which]));
+    }
+
+    // Steps done meanwhile tick off when the page comes back
+    @Override
+    public void onPause() {
+        super.onPause();
+        mAway = true;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mAway) {
+            mAway = false;
             refresh();
-        });
+        }
     }
 
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.guide_goal_intro));
+        Bundle arguments = getArguments();
+        if (arguments != null) {
+            mStrictApplied |= arguments.getBoolean(ARG_STRICT_APPLIED, false);
+            // Arriving from the goal tiles: set the goal once
+            String chosen = arguments.getString(ARG_SET_GOAL);
+            if (chosen != null) {
+                arguments.remove(ARG_SET_GOAL);
+                Bundle fromIntent = requireActivity().getIntent().getBundleExtra("args");
+                if (fromIntent != null) fromIntent.remove(ARG_SET_GOAL);
+                Bundle r = work(FeatGuide.GOAL_SET, args("goal", chosen));
+                if (r != null && r.getBoolean("ok")) noteApplied(r);
+            }
+        }
+
+        mGoal = "";
+        mDoneCount = 0;
         Bundle s = workQuiet(FeatGuide.GOAL, null);
         if (s == null || !s.getBoolean("ok")) {
+            hero(screen, R.string.guide_goal_lead, R.string.guide_goal_intro);
             text(screen, getString(R.string.work_profile_unreachable));
             return;
         }
         String goal = s.getString("goal", "");
-        PreferenceCategory yours = section(screen, R.string.guide_goal_yours);
+        mGoal = goal;
         if (goal.isEmpty()) {
-            item(yours, getString(R.string.guide_goal_choose), getString(R.string.guide_goal_choose_desc),
-                    R.drawable.ic_p_sparkle, () -> chooseGoal(goal));
-            // The goals at a glance
+            hero(screen, R.string.guide_goal_lead, R.string.guide_goal_intro).art(0);
+            // The goals, one tap each
+            PreferenceCategory yours = section(screen, R.string.guide_goal_yours);
             for (String g : GOALS) {
-                item(yours, getString(goalTitle(g)), getString(goalDesc(g)), 0, () -> {
-                    Bundle r = work(FeatGuide.GOAL_SET, args("goal", g));
-                    if (r == null || !r.getBoolean("ok")) return;
-                    ArrayList<String> applied = r.getStringArrayList("applied");
-                    if (applied != null && applied.contains("strictStart")) {
-                        message(getString(goalTitle(g)), getString(R.string.guide_goal_strict_on));
-                    }
-                    refresh();
-                });
+                item(yours, getString(goalTitle(g)), getString(goalDesc(g)), goalIcon(g), () -> setGoal(g));
             }
             return;
         }
-        int[] p = progress(requireContext(), goal, s);
-        item(yours, getString(goalTitle(goal)), getString(goalDesc(goal)) + "\n"
-                        + (p[1] == 0 ? getString(R.string.guide_goal_change)
-                        : getString(R.string.guide_goal_done_of, p[0], p[1])), R.drawable.ic_p_sparkle,
-                () -> chooseGoal(goal));
 
-        PreferenceCategory steps = section(screen, R.string.guide_goal_steps);
-        int n = 0;
-        boolean anyDot = false;
-        for (String step : steps(goal)) {
-            n++;
-            int d = done(requireContext(), step, s);
-            if (d != 1 && d != 0) anyDot = true;
-            String mark = d == 1 ? "✔  " : d == 0 ? n + ".  " : "•  ";
-            String summary = getString(stepDesc(step));
-            if ("keyboard".equals(step) && d == 1) {
-                summary = getString(R.string.guide_step_keyboard_now, s.getString("keyboardLabel", ""));
-            }
-            item(steps, mark + getString(stepTitle(step)), summary, stepIcon(step), () -> run(step));
+        Context c = requireContext();
+        int[] p = progress(c, goal, s);
+        HeroPreference h = hero(screen, getText(goalDesc(goal)), getText(R.string.guide_goal_intro));
+        h.art(0);
+        if (p[1] > 0) {
+            h.status(getString(R.string.plus_step_left, p[0], p[1]),
+                    p[0] >= p[1] ? HeroPreference.TONE_GOOD : HeroPreference.TONE_NORMAL);
+            h.progress(p[0], p[1]);
         }
-        // Explains the dot: only when a step shows one
-        if (anyDot) text(steps, getString(R.string.guide_goal_hint));
+        h.button(getString(R.string.guide_goal_hero_change), () -> chooseGoal(goal));
+
+        List<String> todo = new ArrayList<>(), optional = new ArrayList<>(), finished = new ArrayList<>();
+        for (String step : steps(goal)) {
+            int d = done(c, step, s);
+            if (d == 1) finished.add(step);
+            else if (d == 0) todo.add(step);
+            else optional.add(step);
+        }
+        mDoneCount = finished.size();
+
+        // Sections are only made when they have steps: an empty one would show a bare title
+        // when the page is not folded
+        // The next step, its symbol on a tile in the page's colour
+        if (!todo.isEmpty()) {
+            PreferenceCategory next = section(screen, R.string.guide_goal_next);
+            String first = todo.get(0);
+            Preference row = item(next, getString(stepTitle(first)), getString(stepDesc(first)),
+                    stepIcon(first), () -> run(first));
+            row.setIcon(SettingsStyle.tile(c, stepIcon(first), pageColor()));
+        }
+        // The other steps still to do (the section "Steps" of old, so links to it still work)
+        if (todo.size() > 1) {
+            PreferenceCategory rest = section(screen, R.string.guide_goal_steps, R.string.guide_goal_todo);
+            for (int i = 1; i < todo.size(); i++) {
+                String step = todo.get(i);
+                item(rest, getString(stepTitle(step)), getString(stepDesc(step)), stepIcon(step), () -> run(step));
+            }
+        }
+        // Steps with nothing to tick
+        if (!optional.isEmpty()) {
+            PreferenceCategory opt = section(screen, R.string.guide_goal_optional);
+            for (String step : optional) {
+                Preference row = item(opt, getString(stepTitle(step)),
+                        getString(R.string.plus_optional) + " · " + getString(stepDesc(step)), stepIcon(step),
+                        () -> run(step));
+                mark(row, MARK_INFO);
+            }
+            note(opt, getText(R.string.guide_goal_optional_note));
+        }
+        // Done, folded: "3 steps" in the list of the page's other sections
+        if (!finished.isEmpty()) {
+            PreferenceCategory doneSection = section(screen, R.string.guide_goal_done);
+            for (String step : finished) {
+                Preference row = item(doneSection, getString(stepTitle(step)), doneSummary(step, s),
+                        stepIcon(step), () -> run(step));
+                if ("strict".equals(step) && mStrictApplied) details(row, R.string.guide_goal_strict_on);
+                mark(row, MARK_OK);
+            }
+        }
+        // The goal itself: another one at any time
+        PreferenceCategory yours = section(screen, R.string.guide_goal_yours);
+        item(yours, getString(R.string.guide_goal_choose), getString(R.string.guide_goal_choose_desc),
+                R.drawable.ic_p_sparkle, () -> chooseGoal(goal));
+        // Last: the words Shelter uses (the goal "Just looking around" has it as a step)
+        if (!Arrays.asList(steps(goal)).contains("help")) {
+            item(screen, getString(R.string.guide_goal_words), getString(R.string.guide_goal_words_desc),
+                    R.drawable.ic_p_help, () -> openSection(activity(), HelpPage.class, R.string.help_start));
+        }
+    }
+
+    // The summary of a step that is done: says so in words (next to the check mark)
+    private CharSequence doneSummary(String step, Bundle s) {
+        if ("strict".equals(step) && mStrictApplied) return getText(R.string.guide_goal_strict_on_short);
+        if ("keyboard".equals(step)) {
+            String label = s.getString("keyboardLabel", "");
+            if (!label.isEmpty()) {
+                return getString(R.string.plus_done) + " · " + getString(R.string.guide_step_keyboard_now,
+                        BidiFormatter.getInstance().unicodeWrap(label));
+            }
+        }
+        return getText(R.string.plus_done);
     }
 }
