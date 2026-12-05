@@ -1,15 +1,18 @@
 """Generate ui/SettingsIndex.java: every setting, section and page the search page can find.
 
-Usage: python -I gen_settings_index.py   (run from anywhere; rerun after adding settings)
+Usage: python -I tools/gen_settings_index.py   (run from anywhere; rerun after adding settings)
 
 It reads the settings pages and picks up the rows they create with a fixed string resource:
-addAction / addPolicy / addCategory (work settings), item / toggle / row / section (Plus pages),
-pref.setTitle(R.string.x) + pref.setSummary(R.string.y) statements, the hub cards and
+addAction / addPolicy / addCategory (work settings), item / toggle / row / link / section (Plus
+pages), pref.setTitle(R.string.x) + pref.setSummary(R.string.y) statements, the hub cards and
 preferences_settings.xml. A row whose summary changes (not a fixed string) is found with its
 title only. Strings with placeholders are left out. Page classes nested in a page
 (ExposurePage$CheckPage) count as pages of their own. Strings come from every
 res/values/strings*.xml file.
+
+The scanner (collect()) is shared with tools/list_sections.py and tools/check_ui_text.py.
 """
+import glob
 import os
 import re
 import xml.etree.ElementTree as ET
@@ -36,33 +39,44 @@ PATTERNS = [
     re.compile(r"\bitem\(\s*(\w+),\s*(?:getString\()?" + S + r"\)?,\s*" + ARG),
     re.compile(r"\btoggle\(\s*(\w+),\s*(?:getString\()?" + S + r"\)?,\s*" + ARG),
     re.compile(r"\brow\(\s*(\w+),\s*" + S + r",\s*" + ARG),
+    # link(group, R.string.title, R.string.summary, icon, Page.class, R.string.section)
+    re.compile(r"\blink\(\s*(\w+),\s*" + S + r",\s*" + ARG),
     re.compile(r"addEntrySwitch\(\s*(\w+),\s*[^,]+,\s*\"[^\"]*\",\s*\w+,\s*" + S + r",\s*" + ARG),
     # ExposurePage: contactsApps(section, chosen, "argument", R.string.title, R.string.summary)
     re.compile(r"\bcontactsApps\(\s*(\w+),\s*[^,]+,\s*\"[^\"]*\",\s*" + S + r",\s*" + ARG),
 ]
 FIXED = re.compile(r"\s*(?:getString\()?R\.string\.(\w+)\s*$")
+# A section's title id, then ")" or "," (the 3-argument form passes a short title after it:
+# section(g, R.string.x, R.string.x_short), addCategory(s, R.string.x, R.string.x_short))
+SECTION_CALL = r"(?:section|addCategory)\(\s*\w+\s*,\s*(?:getString\()?" + S + r"\)?\s*[,)]"
 SECTIONS = [
-    re.compile(r"addCategory\(\s*\w+,\s*" + S + r"\)"),
-    re.compile(r"\bsection\(\s*\w+,\s*(?:getString\()?" + S + r"\)?\)"),
+    re.compile(r"addCategory\(\s*\w+\s*,\s*" + S + r"\s*[,)]"),
+    re.compile(r"\bsection\(\s*\w+\s*,\s*(?:getString\()?" + S + r"\)?\s*[,)]"),
 ]
 # PreferenceCategory apps = section(screen, R.string.x): rows added to "apps" are in it
-ASSIGNED = re.compile(r"\b(\w+)\s*=\s*(?:\w+\.)?(?:section|addCategory)\(\s*\w+,\s*(?:getString\()?" + S + r"\)?\)")
+ASSIGNED = re.compile(r"\b(\w+)\s*=\s*(?:\w+\.)?" + SECTION_CALL)
 # buildBorder(section(screen, R.string.safety_border), ...): the rows of buildBorder are in it
-SECTION_ARG = re.compile(r"\b(\w+)\(\s*(?:section|addCategory)\(\s*\w+,\s*(?:getString\()?" + S + r"\)?\)")
+SECTION_ARG = re.compile(r"\b(\w+)\(\s*" + SECTION_CALL)
 SET_TITLE = re.compile(r"^\s*(\w+)\.setTitle\(" + S + r"\);", re.M)
 METHOD = re.compile(r"^[ \t]+(?:(?:public|protected|private|static|final|synchronized|abstract)\s+)*"
                     r"([\w.<>\[\]]+(?:<[^>()]*>)?)\s+(\w+)\s*\(([^;{}]*?)\)\s*(?:throws\s+[\w.,\s]+)?\{", re.M)
 NOT_METHODS = {"if", "for", "while", "switch", "catch", "synchronized", "return", "new", "else", "try"}
 NESTED = re.compile(r"^[ \t]+public static class (\w+) extends (\w+)", re.M)
+# The parts of WorkSettingsFragments.java: one page class each
+WSF_SPLIT = re.compile(r"public static class (\w+) extends (?:Base|PlusPage)\b")
+# Hub cards. The old form: new Card(icon, color, R.string.title, R.string.desc, P + "Page"...)
+# The new form (spec 3.3): new Card(icon, color, title, titleShort, desc, descShort, P + "Page", group),
+# where a short id may be 0
+CARD_OLD = re.compile(r"new Card\(\s*[^,()]+,\s*[^,()]+,\s*" + S + r",\s*" + S + r",\s*P \+ \"([\w$]+)\"")
+CARD_NEW = re.compile(r"new Card\(\s*[^,()]+,\s*[^,()]+,\s*" + S + r",\s*(?:R\.string\.(\w+)|0),\s*"
+                      + S + r",\s*(?:R\.string\.(\w+)|0),\s*P \+ \"([\w$]+)\"")
 
 
 def strings():
+    """name -> English text of every <string> in res/values/strings*.xml."""
     out = {}
-    folder = os.path.join(RES, "values")
-    for name in sorted(os.listdir(folder)):
-        if not (name.startswith("strings") and name.endswith(".xml")):
-            continue
-        for el in ET.parse(os.path.join(folder, name)).getroot():
+    for path in sorted(glob.glob(os.path.join(RES, "values", "strings*.xml"))):
+        for el in ET.parse(path).getroot():
             if el.tag == "string":
                 out[el.get("name")] = "".join(el.itertext())
     return out
@@ -126,7 +140,8 @@ def methods(code):
     return out
 
 
-def scan(code, page, title_of, entries, known):
+def scan(code, page, title_of, records):
+    """Adds (page, kind, title, summary, section) records: kind is "section" or "row"."""
     m = re.search(r"int getTitle\(\)\s*\{\s*return\s+" + S, code)
     if m and page not in title_of:
         title_of[page] = m.group(1)
@@ -150,6 +165,8 @@ def scan(code, page, title_of, entries, known):
     bodies = methods(code)
 
     def section_of(pos, var):
+        # The outermost method around the row (a row in an anonymous class still belongs to
+        # the method that made the section)
         around = [b for b in bodies if b[0] <= pos < b[1]]
         start, end, name, params = min(around) if around else (0, len(code), None, "")
         if var:
@@ -160,41 +177,70 @@ def scan(code, page, title_of, entries, known):
             # ...or handed to the method: buildBorder(section(screen, R.string.safety_border))
             if name and re.search(r"\b" + re.escape(var) + r"\b", params):
                 return handed.get(name)
+            # ...or the method is a builder of one section, whatever the row is added to
+            if name in handed:
+                return handed[name]
             # ...or kept in a field that only ever holds one section
             made = {t for p, v, t in assigned if v == var}
             return made.pop() if len(made) == 1 else None
-        # Rows not added through a helper: the last section made above them in the same method
+        # Rows not added through a helper: the last section made above them in the same method,
+        # else the section the method builds
         above = [t for p, t in sections if start <= p < pos]
-        return above[-1] if above else None
+        if above:
+            return above[-1]
+        return handed.get(name) if name else None
 
     for pos, kind, title, summary, var in sorted(found):
         if kind == "section":
-            entries.append((page, title, None, None))
+            records.append((page, "section", title, None, None))
         else:
-            entries.append((page, title, summary, section_of(pos, var)))
+            records.append((page, "row", title, summary, section_of(pos, var)))
 
 
-def main():
-    known = strings()
-    title_of, entries = {}, []
+def page_sources(include_skipped=False):
+    """(page, code, outer page) for every page the search knows, in file order. Nested page
+    classes (ExposurePage$CheckPage) come right after their outer page. include_skipped: also
+    the pages search cannot open (they need arguments), for tools/list_sections.py."""
+    out = []
     for f in sorted(os.listdir(UI)):
         if not f.endswith(".java") or f == "SettingsIndex.java":
             continue
         code = open(os.path.join(UI, f), encoding="utf-8").read()
         cls = f[:-5]
         if f in HELPERS:
-            scan(code, HELPERS[f], title_of, entries, known)
+            out.append((HELPERS[f], code, None))
         elif f == "WorkSettingsFragments.java":
-            parts = re.split(r"public static class (\w+) extends Base", code)
+            parts = WSF_SPLIT.split(code)
             for i in range(1, len(parts), 2):
-                scan(parts[i + 1], "WorkSettingsFragments$" + parts[i], title_of, entries, known)
-        elif cls not in SKIP and re.search(r"extends (PlusPage|WorkSettingsFragments\.Base)\b", code):
+                out.append(("WorkSettingsFragments$" + parts[i], parts[i + 1], None))
+        elif (cls not in SKIP or (include_skipped and cls != "PlusPage")) and re.search(r"extends (PlusPage|WorkSettingsFragments\.Base)\b", code):
             own, nested = split_nested(code, cls)
-            scan(own, cls, title_of, entries, known)
+            out.append((cls, own, None))
             for page, part in nested:
-                scan(part, page, title_of, entries, known)
-                if page not in title_of and cls in title_of:
-                    title_of[page] = title_of[cls]
+                out.append((page, part, cls))
+    return out
+
+
+def hub_cards():
+    """(page, title, desc, titleShort, descShort) of the Plus tab's cards (short ids may be None)."""
+    hub = open(os.path.join(UI, "HubFragment.java"), encoding="utf-8").read()
+    out = []
+    for m in CARD_NEW.finditer(hub):
+        out.append((m.group(5), m.group(1), m.group(3), m.group(2), m.group(4)))
+    for m in CARD_OLD.finditer(hub):
+        out.append((m.group(3), m.group(1), m.group(2), None, None))
+    return out
+
+
+def collect(include_skipped=False):
+    """Scan everything. Returns (strings, title_of, records): records are
+    (page, kind, title, summary, section) with kind "section", "row" or "card"."""
+    known = strings()
+    title_of, records = {}, []
+    for page, code, outer in page_sources(include_skipped):
+        scan(code, page, title_of, records)
+        if outer and page not in title_of and outer in title_of:
+            title_of[page] = title_of[outer]
 
     # Root settings page from XML
     ns = "{http://schemas.android.com/apk/res/android}"
@@ -202,18 +248,25 @@ def main():
         t = (el.get(ns + "title") or "")
         if t.startswith("@string/"):
             s = el.get(ns + "summary") or ""
-            entries.append(("SettingsFragment", t[8:], s[8:] if s.startswith("@string/") else None, None))
+            records.append(("SettingsFragment", "row", t[8:], s[8:] if s.startswith("@string/") else None, None))
     title_of["SettingsFragment"] = "settings"
 
-    # Hub cards: the page itself, with the card's description
-    hub = open(os.path.join(UI, "HubFragment.java"), encoding="utf-8").read()
-    cards = re.findall(r"new Card\([^;]*?" + S + r",\s*" + S + r",\s*P \+ \"([\w$]+)\"", hub)
-    for title, desc, page in cards:
-        entries.insert(0, (page, title, desc, None))
+    # Hub cards: the page itself, with the card's description; a card with a short title is
+    # found by both titles
+    cards = []
+    for page, title, desc, title_short, desc_short in hub_cards():
+        cards.append((page, "card", title, desc, None))
+        if title_short:
+            cards.append((page, "card", title_short, desc_short or desc, None))
         title_of.setdefault(page, title)
+    records[:0] = list(reversed(cards))
+    return known, title_of, records
 
+
+def main():
+    known, title_of, records = collect()
     seen, seen_text, rows = set(), set(), []
-    for page, title, summary, section in entries:
+    for page, kind, title, summary, section in records:
         if title not in known or "%" in known[title]:
             continue
         # No placeholders, and no stand-ins such as "…" that the page replaces once it knows more
