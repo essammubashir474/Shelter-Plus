@@ -686,6 +686,22 @@
     <string name="health_codes_desc">Shelter needs notification access to find login codes.</string>
     <string name="health_battery">Running in the background</string>
     <string name="health_battery_desc">Without it, Android may stop Shelter, and automation runs late.</string>
+    <!-- Health check: what a row with a green tick says when its feature is on and fine. The
+         _desc texts of the same rows are for a check that needs a fix. -->
+    <!-- max 70 -->
+    <string name="health_restart_ok">No restart is needed.</string>
+    <!-- max 80 -->
+    <string name="health_usage_ok">Allowed, for freezing after leaving, limits, untrusted apps and statistics.</string>
+    <!-- max 70 -->
+    <string name="health_listener_ok">Allowed, for the watch alerts and muted apps you use.</string>
+    <!-- max 70 -->
+    <string name="health_link_ok">Connected, so watch alerts keep coming.</string>
+    <!-- max 70 -->
+    <string name="health_notifications_ok">Allowed, for codes, watch alerts, updates and reports.</string>
+    <!-- max 70 -->
+    <string name="health_codes_ok">Allowed, so Shelter can find login codes.</string>
+    <!-- max 70 -->
+    <string name="health_battery_ok">Allowed, so Shelter keeps running and automation is on time.</string>
     <string name="health_errors">Errors in the last day</string>
     <string name="health_errors_none">None.</string>
     <plurals name="health_errors_some">
