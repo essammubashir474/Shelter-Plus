@@ -648,6 +648,7 @@
     <string name="health_restart_fix">请重启一次手机，然后再检查一次。</string>
     <string name="health_shizuku">Shizuku</string>
     <string name="health_shizuku_ok">运行中。</string>
+    <string name="health_not_needed">你使用的功能不需要它。</string>
     <string name="health_shizuku_off">「使用 Shizuku 复制应用」已开启，但 Shizuku 没有运行。请在 Shizuku 应用中启动它。手机重启后，Shizuku 需要 Wi-Fi 才能启动。</string>
     <string name="health_shizuku_off_short">Shizuku 没有运行。点按即可打开并启动它。</string>
     <string name="health_usage">了解你使用了哪些工作应用</string>

@@ -628,6 +628,7 @@
     <string name="health_restart_desc">अपडेट के बाद, लॉक की कुछ सेटिंग के लिए फ़ोन को एक बार रीस्टार्ट करना पड़ता है।</string>
     <string name="health_shizuku">Shizuku</string>
     <string name="health_shizuku_ok">चल रहा है।</string>
+    <string name="health_not_needed">आप जो सुविधाएं इस्तेमाल करते हैं, उनके लिए ज़रूरी नहीं।</string>
     <string name="health_shizuku_off">“Shizuku से ऐप कॉपी करें” चालू है, लेकिन Shizuku नहीं चल रहा। इसे Shizuku ऐप में शुरू करें। फ़ोन रीस्टार्ट होने के बाद Shizuku को शुरू होने के लिए Wi-Fi चाहिए।</string>
     <string name="health_shizuku_off_short">Shizuku नहीं चल रहा है। इसे खोलकर चालू करने के लिए टैप करें।</string>
     <string name="health_usage">यह देखना कि आप कौन-से वर्क ऐप इस्तेमाल करते हैं</string>

@@ -628,6 +628,7 @@
     <string name="health_restart_desc">اپ ڈیٹ کے بعد، کچھ لاک ترتیبات کے لیے فون کو ایک بار ری اسٹارٹ کرنا پڑتا ہے۔</string>
     <string name="health_shizuku">Shizuku</string>
     <string name="health_shizuku_ok">چل رہا ہے۔</string>
+    <string name="health_not_needed">آپ جو فیچرز استعمال کرتے ہیں ان کے لیے درکار نہیں۔</string>
     <string name="health_shizuku_off">“Shizuku سے ایپس کاپی کریں” آن ہے، لیکن Shizuku نہیں چل رہا۔ اسے Shizuku ایپ میں شروع کریں۔ فون ری اسٹارٹ ہونے کے بعد Shizuku کو شروع ہونے کے لیے Wi-Fi چاہیے۔</string>
     <string name="health_shizuku_off_short">ابھی Shizuku نہیں چل رہا۔ اسے کھول کر شروع کرنے کے لیے ٹیپ کریں۔</string>
     <string name="health_usage">یہ دیکھنا کہ آپ کون سی دفتری ایپس استعمال کرتے ہیں</string>

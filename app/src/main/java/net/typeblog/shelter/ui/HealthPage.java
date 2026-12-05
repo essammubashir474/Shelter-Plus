@@ -144,6 +144,12 @@ public class HealthPage extends PlusPage {
         ((SettingsActivity) requireActivity()).openPage(settings);
     }
 
+    // What a passed check says when the feature it is for is off. Where that is not translated
+    // yet, the row's old text.
+    private String notNeeded(int oldText) {
+        return getString(ShortText.pickRes(requireContext(), R.string.health_not_needed, oldText));
+    }
+
     // "Everything looks good", or how many things need a fix
     private CharSequence result() {
         if (mProblems == 0) return getString(R.string.health_all_good);
@@ -176,8 +182,11 @@ public class HealthPage extends PlusPage {
         // Shizuku
         boolean shizukuWanted = SettingsManager.getInstance().getShizukuCloneEnabled();
         boolean shizukuRunning = ShizukuHelper.isAvailable();
-        if (shizukuRunning || !shizukuWanted) {
+        if (shizukuRunning) {
             check(checks, true, getString(R.string.health_shizuku), getString(R.string.health_shizuku_ok), null);
+        } else if (!shizukuWanted) {
+            // Not running and nothing asks for it: fine, but "Running." would not be true
+            check(checks, true, getString(R.string.health_shizuku), notNeeded(R.string.health_shizuku_ok), null);
         } else {
             boolean shortText = ShortText.translated(requireContext(), R.string.health_shizuku_off_short)
                     || !ShortText.translated(requireContext(), R.string.health_shizuku_off);
@@ -195,10 +204,15 @@ public class HealthPage extends PlusPage {
         boolean listenerWanted = notif != null && (notif.getBoolean("relay")
                 || (notif.getStringArray("muted") != null && notif.getStringArray("muted").length > 0));
         boolean listener = notif != null && notif.getBoolean("access");
-        check(checks, !listenerWanted || listener, getString(R.string.health_listener), getString(R.string.health_listener_desc),
+        // A check for a feature that is off passes, and says so: "Needed for …, which you use"
+        // or "Needs … on in Settings" beside a green tick is not true for someone who uses none
+        // of it
+        check(checks, !listenerWanted || listener, getString(R.string.health_listener),
+                listenerWanted ? getString(R.string.health_listener_desc) : notNeeded(R.string.health_listener_desc),
                 () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
         boolean relay = notif != null && notif.getBoolean("relay");
-        check(checks, !relay || notif.getBoolean("link"), getString(R.string.health_link), getString(R.string.health_link_desc),
+        check(checks, !relay || notif.getBoolean("link"), getString(R.string.health_link),
+                relay ? getString(R.string.health_link_desc) : notNeeded(R.string.health_link_desc),
                 this::openScreenshotSetting);
 
         // The personal side
@@ -208,7 +222,7 @@ public class HealthPage extends PlusPage {
                 () -> ensureNotifications(this::refresh));
         boolean codeWanted = CodeRelay.enabled();
         check(checks, !codeWanted || CodeRelay.hasAccess(requireContext()), getString(R.string.health_codes),
-                getString(R.string.health_codes_desc), () -> {
+                codeWanted ? getString(R.string.health_codes_desc) : notNeeded(R.string.health_codes_desc), () -> {
                     expectReturn();
                     startActivity(CodeRelay.accessSettings(requireContext()));
                 });

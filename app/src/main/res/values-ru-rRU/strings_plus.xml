@@ -641,6 +641,7 @@
     <string name="health_restart_desc">После обновления некоторым настройкам блокировки нужна одна перезагрузка телефона.</string>
     <string name="health_shizuku">Shizuku</string>
     <string name="health_shizuku_ok">Работает.</string>
+    <string name="health_not_needed">Не требуется для функций, которыми вы пользуетесь.</string>
     <string name="health_shizuku_off">«Копировать приложения через Shizuku» включено, но Shizuku не запущен. Запустите его в приложении Shizuku. После перезагрузки телефона Shizuku нужен Wi-Fi для запуска.</string>
     <string name="health_shizuku_off_short">Shizuku не запущен. Нажмите, чтобы открыть и запустить его.</string>
     <string name="health_usage">Видеть, какими рабочими приложениями вы пользуетесь</string>
