@@ -125,6 +125,8 @@ public class NotificationsPage extends PlusPage {
             Preference need = needs(screen, R.string.plus_needs_notif_title, R.string.plus_needs_notif_why,
                     () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
             details(need, getString(R.string.notif_access_desc) + "\n\n" + getString(R.string.fn_access_needed_by));
+            // The search still finds it by its old title
+            need.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(R.string.notif_access_give));
         }
 
         // ---- watch ----

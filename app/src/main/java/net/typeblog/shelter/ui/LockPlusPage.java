@@ -191,9 +191,11 @@ public class LockPlusPage extends PlusPage {
                     () -> openWorkSettings("lock")), R.string.lockplus_need_own_text);
         }
         if (s.getInt("leaveMinutes") >= 0 && !s.getBoolean("usageAccess")) {
-            details(needs(screen, R.string.plus_needs_usage_title, R.string.plus_needs_usage_why,
-                    () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh)),
-                    R.string.lockplus_leave_access_desc);
+            Preference need = needs(screen, R.string.plus_needs_usage_title, R.string.plus_needs_usage_why,
+                    () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
+            details(need, R.string.lockplus_leave_access_desc);
+            // The search still finds it by its old title
+            need.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(R.string.lockplus_leave_access));
         }
     }
 

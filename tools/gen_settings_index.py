@@ -4,7 +4,8 @@ Usage: python -I tools/gen_settings_index.py   (run from anywhere; rerun after a
 
 It reads the settings pages and picks up the rows they create with a fixed string resource:
 addAction / addPolicy / addCategory (work settings), item / toggle / row / link / section (Plus
-pages), pref.setTitle(R.string.x) + pref.setSummary(R.string.y) statements, the hub cards and
+pages), pref.setTitle(R.string.x) + pref.setSummary(R.string.y) statements, the old titles that
+needs() rows keep for the search (EXTRA_SEARCH_TITLE), the hub cards and
 preferences_settings.xml. A row whose summary changes (not a fixed string) is found with its
 title only. Strings with placeholders are left out. Page classes nested in a page
 (ExposurePage$CheckPage) count as pages of their own. Strings come from every
@@ -44,6 +45,10 @@ PATTERNS = [
     re.compile(r"addEntrySwitch\(\s*(\w+),\s*[^,]+,\s*\"[^\"]*\",\s*\w+,\s*" + S + r",\s*" + ARG),
     # ExposurePage: contactsApps(section, chosen, "argument", R.string.title, R.string.summary)
     re.compile(r"\bcontactsApps\(\s*(\w+),\s*[^,]+,\s*\"[^\"]*\",\s*" + S + r",\s*" + ARG),
+    # A needs() row that replaced an old row keeps the old title for the search (no summary):
+    # need.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(R.string.title))
+    re.compile(r"\b(\w+)\.getExtras\(\)\.putCharSequence\(\s*EXTRA_SEARCH_TITLE,\s*(?:getText|getString)\(\s*"
+               + S + r"\s*\)\s*\)()"),
 ]
 FIXED = re.compile(r"\s*(?:getString\()?R\.string\.(\w+)\s*$")
 # A section's title id, then ")" or "," (the 3-argument form passes a short title after it:
