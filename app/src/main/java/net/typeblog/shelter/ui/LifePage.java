@@ -165,12 +165,12 @@ public class LifePage extends PlusPage {
                 () -> ((SettingsActivity) requireActivity()).openPage(new DualPage()));
 
         List<App> apps = workApps();
-        buildDriver(section(screen, R.string.life_driver), apps);
+        buildDriver(iconSection(screen, R.string.life_driver, R.drawable.ic_p_work), apps);
         buildKit(section(screen, R.string.life_kit));
-        buildGames(section(screen, R.string.life_games));
-        buildFamilies(section(screen, R.string.life_families));
+        buildGames(iconSection(screen, R.string.life_games, R.drawable.ic_p_dual));
+        buildFamilies(iconSection(screen, R.string.life_families, R.drawable.ic_p_kids));
         buildAssisted(section(screen, R.string.life_assisted));
-        buildRoom(section(screen, R.string.life_room));
+        buildRoom(iconSection(screen, R.string.life_room, R.drawable.ic_p_backup));
 
         if (!mAutoChecked && reachable) {
             mAutoChecked = true;
@@ -179,6 +179,13 @@ public class LifePage extends PlusPage {
     }
 
     // ---- small helpers ----
+
+    // A section with its own icon in "More on this page" (not its first row's)
+    private PreferenceCategory iconSection(PreferenceScreen screen, int title, int icon) {
+        PreferenceCategory c = section(screen, title);
+        c.getExtras().putInt(EXTRA_ICON, icon);
+        return c;
+    }
 
     // "5 minutes ago, 10:20 AM" (the time as the phone's 12/24-hour setting says); under a
     // minute (or a clock that moved back) "just now", not "0 minutes ago"
@@ -552,8 +559,10 @@ public class LifePage extends PlusPage {
                     refresh();
                     driverChecklist(pkg);
                 }));
-        // To read before relying on a second copy of a driver app
-        warning(driver, getString(R.string.life_driver_warning));
+        // To read before relying on a second copy of a driver app: in red once one is set up,
+        // else behind the section's (i)
+        if (count > 0) warning(driver, getString(R.string.life_driver_warning));
+        else note(driver, getString(R.string.life_driver_warning));
     }
 
     // A checklist in words, not marks: the things to fix first, then the ones that are fine
@@ -891,10 +900,10 @@ public class LifePage extends PlusPage {
     // ---- families (ideas 66 and 67) ----
 
     private void buildFamilies(PreferenceCategory families) {
+        item(families, R.string.life_kids_setup, R.string.life_kids_setup_desc, R.drawable.ic_p_kids, this::kidsSetup);
         Preference clash = item(families, R.string.life_parents_clash, R.string.life_parents_clash_desc, R.drawable.ic_p_help,
                 () -> longMessage(getString(R.string.life_parents_clash), getString(R.string.life_parents_clash_text)));
         retitle(clash, R.string.life_parents_clash_short);
-        item(families, R.string.life_kids_setup, R.string.life_kids_setup_desc, R.drawable.ic_p_kids, this::kidsSetup);
         Preference time = item(families, R.string.life_kids_time, R.string.life_kids_time_desc, R.drawable.ic_p_focus,
                 () -> ((SettingsActivity) requireActivity()).openPage(new FocusPage()));
         retitle(time, R.string.life_kids_time_short);
@@ -1132,7 +1141,7 @@ public class LifePage extends PlusPage {
     private void buildRoom(PreferenceCategory room) {
         note(room, getString(R.string.life_room_intro));
         item(room, R.string.life_room_list, R.string.life_room_list_desc, R.string.life_room_list_desc_short,
-                R.drawable.ic_p_list, () -> {
+                R.drawable.ic_p_download, () -> {
                     expectReturn();
                     mSaveList.launch(getString(R.string.life_room_file_name));
                 });
