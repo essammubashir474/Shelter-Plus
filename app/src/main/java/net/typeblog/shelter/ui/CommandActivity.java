@@ -99,6 +99,47 @@ public class CommandActivity extends Activity {
     private long mWorkSentAt = 0;
     private static final Map<String, CommandActivity> sWorkWaiting = new HashMap<>();
 
+    // One trip to the work profile at a time from this process. A request still on its way there
+    // (through Android's ForwardIntentToManagedProfile) is dropped when the next command screen
+    // starts its own, so two commands sent close together lost one of them. A screen sends its
+    // work request only once the one before was answered or ran out of time (WORK_DEADLINE); the
+    // others wait in line, each for its own answer. Main thread only.
+    // The token of the work request on its way (null: none)
+    private static String sWorkBusyToken = null;
+    // The screen picked to send next, between the end of the one before and its run()
+    private static CommandActivity sWorkReserved = null;
+    private static final ArrayList<CommandActivity> sWorkLine = new ArrayList<>();
+
+    // Whether this screen may send its work request now; if not, it waits in line
+    private boolean mayGoToWork() {
+        if (sWorkBusyToken != null || (sWorkReserved != null && sWorkReserved != this)) {
+            if (!sWorkLine.contains(this)) sWorkLine.add(this);
+            DebugLog.d("API: " + mCommand + " waits until the work profile answered the command before");
+            // The wait can last until the one before runs out of time: taps go to the app below
+            letTouchesThrough();
+            return false;
+        }
+        sWorkLine.remove(this);
+        if (sWorkReserved == this) sWorkReserved = null;
+        return true;
+    }
+
+    // This screen is done with the work profile (token: its request that ended, or null): the next
+    // screen in line sends its own
+    private void releaseWork(@Nullable String token) {
+        sWorkLine.remove(this);
+        if (sWorkReserved == this) sWorkReserved = null;
+        if (token != null && token.equals(sWorkBusyToken)) sWorkBusyToken = null;
+        if (sWorkBusyToken != null || sWorkReserved != null) return;
+        while (!sWorkLine.isEmpty()) {
+            CommandActivity next = sWorkLine.remove(0);
+            if (next.isDestroyed() || next.isFinishing() || next.mDone) continue;
+            sWorkReserved = next;
+            next.mHandler.post(next::run);
+            return;
+        }
+    }
+
     // A work request is signed, and the work side accepts it only until the signature runs out
     // (AuthenticationUtility.SIGNATURE_VALIDITY after it was sent). If the work profile is locked,
     // Android first shows its PIN screen: this screen's request then comes back empty, and the
@@ -208,13 +249,25 @@ public class CommandActivity extends Activity {
         // Never keep a closed screen around; a recreated one takes over (see onCreate)
         if (mSlowToken != null && sSlowWaiting.get(mSlowToken) == this) sSlowWaiting.remove(mSlowToken);
         if (mWorkToken != null && sWorkWaiting.get(mWorkToken) == this) sWorkWaiting.remove(mWorkToken);
+        // Still waiting in line for another command's trip to the work profile
+        boolean queued = sWorkLine.contains(this) || sWorkReserved == this;
+        if (isChangingConfigurations()) {
+            // Recreated: the new screen keeps the request on its way, and takes this one's place
+            // in line (onCreate)
+            sWorkLine.remove(this);
+            if (sWorkReserved == this) sWorkReserved = null;
+        } else {
+            // Gone: the next command in line goes to the work profile
+            releaseWork(mWorkToken);
+        }
         // Closed for good (Back) with requests still waiting their turn: each gets an answer.
         // (Android may not let a screen that is gone start new ones.) A screen that is only
         // recreated keeps them (onSaveInstanceState).
         if (isFinishing() && !isChangingConfigurations()) {
             // Closed while the work profile had not answered (Back while Android's work PIN
-            // screen was up, for example): its answer could no longer find this screen
-            if (!mDone && mWorkToken != null) {
+            // screen was up, for example), or before its turn came: its answer could no longer
+            // find this screen
+            if (!mDone && (mWorkToken != null || queued)) {
                 mDone = true;
                 try {
                     Api.sendResult(getApplicationContext(), mAsked == null ? "" : mAsked, mRequestId,
@@ -292,6 +345,11 @@ public class CommandActivity extends Activity {
                     // Shelter was restarted meanwhile: the work was lost
                     done(PlusCommands.error("Shelter was restarted before the answer was ready. Send the command again."));
                 }
+            }
+            // Was waiting for another command's trip to the work profile: back in line
+            if (savedInstanceState.getBoolean("workQueued", false) && mWorkToken == null && mSlowToken == null
+                    && mCommand != null && mArgs != null) {
+                run();
             }
             return;
         }
@@ -498,6 +556,7 @@ public class CommandActivity extends Activity {
         outState.putInt("workCode", mWorkCode);
         outState.putLong("workSentAt", mWorkSentAt);
         outState.putBoolean("workEmpty", mWorkEmpty);
+        outState.putBoolean("workQueued", sWorkLine.contains(this) || sWorkReserved == this);
         outState.putParcelableArrayList("queue", new ArrayList<>(mQueue));
         outState.putStringArrayList("queueCallers", new ArrayList<>(mQueueCallers));
     }
@@ -533,6 +592,8 @@ public class CommandActivity extends Activity {
             runMain();
             return;
         }
+        // Another command's trip to the work profile first (releaseWork() runs this again)
+        if (mDone || !mayGoToWork()) return;
         Intent work = new Intent(DummyActivity.RUN_COMMAND);
         try {
             Utility.transferIntentToProfile(this, work);
@@ -546,6 +607,7 @@ public class CommandActivity extends Activity {
         Utility.attachLink(this, work);
         forgetWork();
         mWorkToken = java.util.UUID.randomUUID().toString();
+        sWorkBusyToken = mWorkToken;
         sWorkSeq = (sWorkSeq + 1) % 1000;
         mWorkCode = REQUEST_WORK + sWorkSeq;
         sWorkWaiting.put(mWorkToken, this);
@@ -554,7 +616,9 @@ public class CommandActivity extends Activity {
         try {
             startActivityForResult(work, mWorkCode);
         } catch (RuntimeException e) {
+            String token = mWorkToken;
             forgetWork();
+            releaseWork(token);
             done(PlusCommands.error(getString(R.string.work_profile_unreachable)));
             return;
         }
@@ -611,7 +675,10 @@ public class CommandActivity extends Activity {
 
     // The work side's answer (null: none came)
     private void workAnswered(@Nullable Bundle result) {
+        String token = mWorkToken;
         forgetWork();
+        // The next command in line may go to the work profile now
+        releaseWork(token);
         if (mDone) return;
         // The work side knows best whether a kids mode is on (this side's copy can be old):
         // if it refused for that reason, ask the owner and send the command once more
@@ -871,7 +938,9 @@ public class CommandActivity extends Activity {
     private void done(Bundle result) {
         if (mDone) return;
         mDone = true;
+        String token = mWorkToken;
         forgetWork();
+        releaseWork(token);
         Api.sendResult(this, mAsked == null ? "" : mAsked, mRequestId, result, mPrivate, mCaller);
         afterAnswer();
     }
