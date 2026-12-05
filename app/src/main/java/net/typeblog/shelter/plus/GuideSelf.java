@@ -48,6 +48,9 @@ final class GuideSelf {
                     perms.add(info.requestedPermissions[i]);
                     granted[i] = info.requestedPermissionsFlags != null
                             && (info.requestedPermissionsFlags[i] & PackageInfo.REQUESTED_PERMISSION_GRANTED) != 0;
+                    // Special access is switched in Settings, not granted like a permission
+                    Boolean special = specialAccess(context, info.requestedPermissions[i]);
+                    if (special != null) granted[i] = special;
                 }
             }
         } catch (PackageManager.NameNotFoundException e) {
@@ -93,6 +96,27 @@ final class GuideSelf {
         r.putLongArray("historyReceived", received);
         r.putStringArray("historyWhy", why);
         return r;
+    }
+
+    // Whether Shelter has a special access the user switches in Settings ("Install unknown apps",
+    // "Display over other apps", usage access, "All files access"), or null for other permissions
+    private static Boolean specialAccess(Context context, String permission) {
+        try {
+            switch (permission) {
+                case "android.permission.REQUEST_INSTALL_PACKAGES":
+                    return android.os.Build.VERSION.SDK_INT >= 26 ? context.getPackageManager().canRequestPackageInstalls() : null;
+                case "android.permission.SYSTEM_ALERT_WINDOW":
+                    return android.provider.Settings.canDrawOverlays(context);
+                case "android.permission.PACKAGE_USAGE_STATS":
+                    return Utility.checkUsageStatsPermission(context);
+                case "android.permission.MANAGE_EXTERNAL_STORAGE":
+                    return android.os.Build.VERSION.SDK_INT >= 30 ? android.os.Environment.isExternalStorageManager() : null;
+                default:
+                    return null;
+            }
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     static Bundle setHistory(Context context, boolean on) {
