@@ -208,8 +208,9 @@ final class NetworkPlus {
         boolean active = r.getBoolean("vpnActive");
         StringBuilder b = new StringBuilder();
         boolean ours = f.requireContext().getPackageName().equals(always);
-        // Shelter leaves itself out of its own VPN, so from here that VPN never looks active
-        if (!ours) b.append(f.getString(active ? R.string.vpn_check_active : R.string.vpn_check_inactive)).append("\n\n");
+        // Shelter's own filter or block counts as active, but it carries no traffic anywhere: the
+        // text about Shelter's slot below says what it is
+        if (!ours && r.getString("shelterVpn", "").isEmpty()) b.append(f.getString(active ? R.string.vpn_check_active : R.string.vpn_check_inactive)).append("\n\n");
         if (always.isEmpty()) {
             b.append(f.getString(R.string.vpn_check_no_always_on));
         } else if (f.requireContext().getPackageName().equals(always)) {

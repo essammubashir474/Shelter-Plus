@@ -30,6 +30,18 @@ public class BlockVpnService extends VpnService {
     private ParcelFileDescriptor mTunnel = null;
     private static BlockVpnService sRunning = null;
 
+    // What Shelter's own VPN does right now: UP_FILTER (the ad and tracker filter, every work app
+    // but Shelter is in it), UP_BLOCK (apps are cut off), or "" (no tunnel). Shelter leaves
+    // itself out of its own VPN, so its own network never shows this VPN: ask here instead.
+    public static final String UP_FILTER = "filter";
+    public static final String UP_BLOCK = "block";
+    private static volatile String sUp = "";
+
+    // Work profile: UP_FILTER, UP_BLOCK or ""
+    public static String ownVpn() {
+        return sUp;
+    }
+
     void rebuild() {
         // apply() may run on a binder thread, for a call from Shelter in the main profile (the
         // Modes page switching a kids mode on or off). Android then checks the VPN's apps in the
@@ -184,6 +196,7 @@ public class BlockVpnService extends VpnService {
                 mTunnel = fresh;
                 mFilter = new net.typeblog.shelter.plus.DnsFilter(this, mTunnel, listSet);
                 mFilter.start();
+                sUp = UP_FILTER;
                 DebugLog.d("Network block: ad and tracker filter active, " + listSet.size() + " apps without any lookups");
                 return true;
             } catch (RuntimeException e) {
@@ -229,6 +242,7 @@ public class BlockVpnService extends VpnService {
             }
             closeTunnel();
             mTunnel = fresh;
+            sUp = UP_BLOCK;
             // Nothing ever reads from the tunnel: what the blocked apps send simply goes nowhere
             DebugLog.d("Network block: active for " + (count < 0 ? "the whole profile" : count + " apps"));
             return true;
@@ -255,6 +269,7 @@ public class BlockVpnService extends VpnService {
     }
 
     private void closeTunnel() {
+        sUp = "";
         if (mFilter != null) {
             mFilter.stop();
             mFilter = null;

@@ -129,9 +129,11 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Encrypted DNS
 
-Work apps' lookups go from Shelter's filter to a DNS-over-HTTPS server instead of the network's DNS, while the personal side keeps its own DNS. Takes effect while the filter is on.
+Work apps' lookups go from Shelter's filter to an encrypted DNS server instead of the network's DNS, while the personal side keeps its own DNS. Takes effect while the filter is on.
 
 Provider ids: `quad9`, `mullvad`, `mullvad_adblock`, `cloudflare`, `cloudflare_family`, `google`, `adguard`, `adguard_family`, `cleanbrowsing_family`.
+
+All providers are asked with DNS over HTTPS, except **Quad9, which is asked with DNS over TLS** (port 853 of `dns.quad9.net`; `url` is then `tls://dns.quad9.net`). Quad9's DNS-over-HTTPS servers answer `HTTP 505` to HTTP/1.1, the only kind Android's own HTTP client speaks. If you chose Quad9 before this change, Shelter uses the new way by itself: you do not need to choose it again. Some networks block port 853; then Quad9 lookups fail like any unreachable server (see `strict` below).
 
 ### `plus.netDns`
 
@@ -144,7 +146,7 @@ Without `strict`, a failed encrypted lookup is asked of the network's DNS instea
 
 While a kids mode is on, leaving a family DNS (`cloudflare_family`, `adguard_family`, `cleanbrowsing_family`, or a custom address) for another provider or `off`, leaving a custom address for any provider (it may be a parent's own filtering account), or switching `strict` off while one is in use, is refused (`ok=false`, `kidsLocked=true`).
 
-**Returns:** `provider` (text: id, `custom`, or `""` = off), `name` (text), `url` (text), `strict` (boolean), `filterOn`, `filterRunning` (boolean), `answered`, `failed` (long numbers: encrypted lookups since the last change), `fellBack` (long number: lookups that went to the network's DNS instead), `lastError` (text), `providers`, `providerNames` (text lists).
+**Returns:** `provider` (text: id, `custom`, or `""` = off), `name` (text), `url` (text: the address Shelter asks, `https://…` for DNS over HTTPS or `tls://…` for DNS over TLS; for a known provider always its current address), `strict` (boolean), `filterOn`, `filterRunning` (boolean), `answered`, `failed` (long numbers: encrypted lookups since the last change), `fellBack` (long number: lookups that went to the network's DNS instead), `lastError` (text), `providers`, `providerNames` (text lists). The counters and `lastError` only count lookups sent to the server in use now: a lookup still on its way to the previous server when you switch is not counted. A DNS-over-HTTPS server that only takes HTTP/2 shows `lastError` *HTTP 505: the server only takes HTTP/2, which Shelter cannot use here*.
 **Access:** normal to read and to send only `strict=true`. Delete/expose for any `provider`, family providers included: Shelter decides from the arguments alone and cannot see which DNS is in use, and a new provider replaces a custom address (which may be a parent's own filtering account, with stricter rules, and is then lost), can take away a family DNS, and decides who sees every lookup. Also delete/expose for `strict` anything but `true`.
 
 ```sh
@@ -153,7 +155,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `plus.netDnsCustom`
 
-Any DNS-over-HTTPS address, such as NextDNS (`https://dns.nextdns.io/<your id>`). Every lookup of every work app goes to that server, which is why this needs the delete/expose switch.
+Any DNS-over-HTTPS address, such as NextDNS (`https://dns.nextdns.io/<your id>`). Every lookup of every work app goes to that server, which is why this needs the delete/expose switch. The server must take HTTP/1.1 (Quad9's DNS-over-HTTPS address does not: choose `quad9` with `plus.netDns` instead).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -203,6 +205,8 @@ With a VPN app as the work profile's always-on VPN and lockdown on, chosen work 
 |---|---|---|---|
 | `packages` | package list | no | The apps allowed without the VPN. Replaces the list; an empty text clears it. Without it the state is only read. |
 | `lockdown` | boolean | no | Only used together with `packages`. `true` also turns lockdown on. `false` turns lockdown **off** (the VPN stays always-on, but work apps may then go online without it); this works only with an empty `packages`, because exceptions need lockdown: with lockdown off and apps given, the command is refused. Without it, lockdown stays as it is. |
+
+Without a VPN app in the slot (no always-on VPN, or Shelter's own filter or internet block, which never uses lockdown), no app is allowed around a VPN, so an empty `packages` (with `lockdown` left out or `false`) answers `ok=true`: there is nothing left to take away, and `saved` is emptied too, so those apps are not offered again later. Allowing apps or `lockdown=true` is refused then: *The work profile has no always-on VPN app. Set one on the Network page first.*, or, while Shelter holds the slot, *Shelter's own filter or internet block holds the work profile's VPN slot. It never uses lockdown, so no app needs an exception. To use exceptions, set a VPN app as the always-on VPN on the Network page.*
 
 **Returns:** `supported` (boolean), `vpn` (text: the always-on VPN app, `""` if none), `vpnLabel` (text), `shelter` (boolean: Shelter's own filter/block holds the VPN slot; then exceptions are not possible), `lockdown` (boolean), `packages` (package list: exceptions in effect), `saved` (package list: the last exceptions you set), `dropped` (package list: apps in `saved` that are not in effect and are installed and not frozen now; to allow them again, send `packages` with these and the ones in `packages`, and `lockdown=true`).
 **Access:** normal to read, and to take every exception away (`packages` empty, with `lockdown` left out or `true`). Delete/expose to allow any app (`packages` not empty: apps go around the VPN's protection) and for `lockdown` anything but `true`.

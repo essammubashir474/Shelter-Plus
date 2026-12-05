@@ -82,8 +82,11 @@ public final class FeatNet extends FeatureGroup {
 
     // Well-known public DNS-over-HTTPS services. NextDNS and any other address go through
     // plus.netDnsCustom, because they could send every lookup to someone's own account.
+    // Quad9 is asked over TLS (DnsFilter.TLS_PREFIX): its DNS-over-HTTPS servers answer
+    // "HTTP 505" to HTTP/1.1, the only kind Android's own HTTP client speaks. Those who chose
+    // Quad9 before get the new address by itself (DnsFilter.endpoint()).
     public static final Provider[] PROVIDERS = {
-            new Provider("quad9", "Quad9", "https://dns.quad9.net/dns-query", R.string.netx_dns_quad9),
+            new Provider("quad9", "Quad9", DnsFilter.TLS_PREFIX + "dns.quad9.net", R.string.netx_dns_quad9),
             new Provider("mullvad", "Mullvad", "https://dns.mullvad.net/dns-query", R.string.netx_dns_mullvad),
             new Provider("mullvad_adblock", "Mullvad (ad blocking)", "https://adblock.dns.mullvad.net/dns-query",
                     R.string.netx_dns_mullvad_adblock),
@@ -453,10 +456,18 @@ public final class FeatNet extends FeatureGroup {
         } catch (RuntimeException e) {
             return PlusCommands.error(describe(e));
         }
-        if (args.containsKey("packages")) {
-            if (vpn == null || vpn.equals(context.getPackageName())) {
-                return PlusCommands.error(context.getString(R.string.netx_exc_no_vpn));
+        boolean ours = context.getPackageName().equals(vpn);
+        if (args.containsKey("packages") && (vpn == null || ours)) {
+            // No VPN app holds the slot (none, or Shelter's own filter or block, which never uses
+            // lockdown), so no app is allowed around one. Taking every exception away is then
+            // already done: forget the saved choice too, so it is not offered again later.
+            // Allowing apps, or lockdown, needs a VPN app.
+            Boolean wantLockdown = bool(args, "lockdown");
+            if (!list(args, "packages").isEmpty() || Boolean.TRUE.equals(wantLockdown)) {
+                return PlusCommands.error(context.getString(ours ? R.string.netx_exc_shelter_vpn : R.string.netx_exc_no_vpn));
             }
+            Plus.putSet(PREF_VPN_EXCEPTIONS, new HashSet<>());
+        } else if (args.containsKey("packages")) {
             Boolean wantLockdown = bool(args, "lockdown");
             boolean lock = wantLockdown != null ? wantLockdown : lockdown;
             // Only apps that are installed here; the system refuses the whole list otherwise
@@ -484,7 +495,7 @@ public final class FeatNet extends FeatureGroup {
         r.putBoolean("supported", true);
         r.putString("vpn", vpn == null ? "" : vpn);
         r.putString("vpnLabel", vpn == null ? "" : Plus.label(context, vpn));
-        r.putBoolean("shelter", context.getPackageName().equals(vpn));
+        r.putBoolean("shelter", ours);
         r.putBoolean("lockdown", lockdown);
         Set<String> now = new HashSet<>();
         try {
@@ -504,7 +515,7 @@ public final class FeatNet extends FeatureGroup {
         r.putStringArray("saved", saved.toArray(new String[0]));
         // Of those, the ones not in force that could be allowed again now
         List<String> dropped = new ArrayList<>();
-        if (vpn != null && !vpn.equals(context.getPackageName())) {
+        if (vpn != null && !ours) {
             for (String p : saved) {
                 if (now.contains(p) || p.equals(vpn)) continue;
                 try {
@@ -580,7 +591,7 @@ public final class FeatNet extends FeatureGroup {
         Boolean strict = bool(args, "strict");
         // Another address than the one in use: it may not filter what the old one did
         String now = Plus.store().getString(DnsFilter.PREF_DOH, "");
-        boolean other = !url.equals(Plus.store().getString(DnsFilter.PREF_DOH_URL, ""));
+        boolean other = !url.equals(DnsFilter.endpoint());
         Bundle refused = lowersDns(now, "custom", other, strict) ? kidsLocked(context, args) : null;
         if (refused != null) return refused;
         if (strict != null) Plus.store().setBoolean(DnsFilter.PREF_DOH_STRICT, strict);
@@ -593,7 +604,8 @@ public final class FeatNet extends FeatureGroup {
     private static Bundle dnsState(Context context) {
         Bundle r = PlusCommands.ok();
         r.putString("provider", Plus.store().getString(DnsFilter.PREF_DOH, ""));
-        String url = Plus.store().getString(DnsFilter.PREF_DOH_URL, "");
+        // The address really asked (a known provider's current one)
+        String url = DnsFilter.endpoint();
         r.putString("url", url);
         Provider p = provider(Plus.store().getString(DnsFilter.PREF_DOH, ""));
         r.putString("name", p != null ? p.name : url);
@@ -770,7 +782,7 @@ public final class FeatNet extends FeatureGroup {
             r.putString("vpnBy", "shelter");
             r.putStringArray("networkDns", r.getStringArray("dns"));
             r.putStringArray("dns", new String[]{DnsFilter.DNS_IP});
-            String doh = Plus.store().getString(DnsFilter.PREF_DOH_URL, "");
+            String doh = DnsFilter.endpoint();
             r.putString("upstream", doh.isEmpty() ? "" : doh);
         } else if (context.getPackageName().equals(always)
                 && Plus.store().getInt(BlockVpnService.PREF_MODE, BlockVpnService.MODE_OFF) == BlockVpnService.MODE_ALL) {

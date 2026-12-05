@@ -1298,7 +1298,7 @@ The work profile has **one VPN slot**. Shelter's internet block, ad filter, "int
 VPN apps in the work profile and the current always-on VPN.
 
 **Arguments:** none.
-**Returns:** `packages`, `labels` (text lists), `current` (text: the always-on VPN app; missing if none or if it is Shelter's own block), `blockActive` (boolean: Shelter's own block holds the slot), `lockdown` (boolean, Android 10+).
+**Returns:** `packages`, `labels` (text lists), `current` (text: the always-on VPN app; missing if none or if it is Shelter's own block), `currentLabel` (text: that app's name, or its package name if it cannot be read; missing with `current`), `blockActive` (boolean: Shelter's own block holds the slot), `lockdown` (boolean, Android 10+).
 **Access:** normal.
 
 ```sh
@@ -1328,7 +1328,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 Shelter's internet block settings.
 
 **Arguments:** none.
-**Returns:** `mode` (whole number: `0` off, `1` only the listed apps, `2` every app), `packages` (text list), `vpnActive` (boolean: a VPN is active right now).
+**Returns:** `mode` (whole number: `0` off, `1` only the listed apps, `2` every app), `packages` (text list), `vpnActive` (boolean: a VPN is up in the work profile right now; Shelter's own filter or internet block counts), `shelterVpn` (text: `filter` while Shelter's ad and tracker filter holds the VPN slot, `block` while its internet block does, `""` if Shelter's own VPN is not up; neither carries work apps' traffic anywhere, so `vpnActive=true` with `shelterVpn` set means there is no real VPN).
 **Access:** normal.
 
 ```sh
@@ -1371,7 +1371,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 Is the work profile's VPN set up to come back by itself?
 
 **Arguments:** none.
-**Returns:** `alwaysOn` (text: the always-on VPN app, `""` if none), `lockdown` (boolean, Android 10+), `vpnActive` (boolean).
+**Returns:** `alwaysOn` (text: the always-on VPN app, `""` if none), `lockdown` (boolean, Android 10+), `vpnActive` (boolean: a VPN is up in the work profile right now; Shelter's own filter or internet block counts), `shelterVpn` (text: `filter`, `block` or `""`, as in [`getNetBlock`](#getnetblock)).
 **Access:** normal.
 
 ```sh

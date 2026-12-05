@@ -348,6 +348,17 @@ public class ServiceCommands {
                 String currentVpn = dpm.getAlwaysOnVpnPackage(admin);
                 boolean ownBlock = context.getPackageName().equals(currentVpn);
                 result.putString("current", ownBlock ? null : currentVpn);
+                if (currentVpn != null && !ownBlock) {
+                    // The name the app shows; frozen apps count too
+                    String label = currentVpn;
+                    try {
+                        label = pm.getApplicationInfo(currentVpn, PackageManager.MATCH_UNINSTALLED_PACKAGES)
+                                .loadLabel(pm).toString();
+                    } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+                        // The package name then
+                    }
+                    result.putString("currentLabel", label);
+                }
                 result.putBoolean("blockActive", ownBlock);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     result.putBoolean("lockdown", dpm.isAlwaysOnVpnLockdownEnabled(admin));
@@ -726,6 +737,8 @@ public class ServiceCommands {
                 result.putStringArray("packages",
                         LocalStorageManager.getInstance().getStringList(BlockVpnService.PREF_LIST));
                 result.putBoolean("vpnActive", isVpnActive(context));
+                // "filter", "block" or "": whether that VPN is Shelter's own, and what it does
+                result.putString("shelterVpn", BlockVpnService.ownVpn());
                 return result;
             }
 
@@ -940,7 +953,15 @@ public class ServiceCommands {
                 || mode == BlockVpnService.MODE_ALL ? mode : -1;
     }
 
-    private static boolean isVpnActive(Context context) {
+    // Work profile: is a VPN up in this profile right now, Shelter's own filter or block included?
+    // Shelter leaves itself out of its own VPN, so its own network only shows another app's VPN;
+    // its own is asked of BlockVpnService.
+    public static boolean isVpnActive(Context context) {
+        return !BlockVpnService.ownVpn().isEmpty() || isOtherVpnActive(context);
+    }
+
+    // A VPN of another app covers Shelter's own traffic right now
+    private static boolean isOtherVpnActive(Context context) {
         try {
             android.net.ConnectivityManager cm = context.getSystemService(android.net.ConnectivityManager.class);
             android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());

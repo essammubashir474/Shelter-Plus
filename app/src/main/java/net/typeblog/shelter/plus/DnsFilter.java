@@ -16,8 +16,10 @@ import android.system.OsConstants;
 import net.typeblog.shelter.util.DebugLog;
 
 import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.DatagramPacket;
@@ -26,6 +28,7 @@ import java.net.HttpURLConnection;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.net.URL;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -35,9 +38,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.regex.Pattern;
+
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLPeerUnverifiedException;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
 // The ad and tracker filter for work apps (feature 70) and its log (71). Shelter's VPN for the
 // work profile routes only one made-up address into itself: the DNS server it tells work apps to
@@ -237,6 +246,22 @@ public final class DnsFilter {
 
     // ---- encrypted DNS (idea 41) ----
 
+    // An address that starts with this is asked with DNS over TLS (RFC 7858): "tls://host" or
+    // "tls://host:port" (853 by default). Everything else is a DNS-over-HTTPS address.
+    public static final String TLS_PREFIX = "tls://";
+
+    // The encrypted DNS server in use, or "" for the network's own DNS. For a known provider its
+    // current address (FeatNet.PROVIDERS), not the one stored when it was chosen: a provider whose
+    // address had to change (Quad9 no longer answers DNS over HTTPS on HTTP/1.1) keeps working
+    // for those who chose it earlier, and after a restored backup.
+    public static String endpoint() {
+        String id = Plus.store().getString(PREF_DOH, "");
+        FeatNet.Provider p = FeatNet.provider(id);
+        if (p != null) return p.url;
+        String url = Plus.store().getString(PREF_DOH_URL, "");
+        return url == null ? "" : url;
+    }
+
     private static long sDohOk = 0, sDohFailed = 0, sDohFallback = 0;
     private static String sDohError = "";
 
@@ -254,7 +279,10 @@ public final class DnsFilter {
         sDohError = "";
     }
 
-    private static synchronized void dohResult(boolean ok, String error, boolean fellBack) {
+    // The counters are about the server in use now (reset when it changes): a lookup still on its
+    // way to the server used before is not counted, it would be counted against the new one
+    private static synchronized void dohResult(String server, boolean ok, String error, boolean fellBack) {
+        if (!server.equals(endpoint())) return;
         if (ok) {
             sDohOk++;
         } else {
@@ -265,8 +293,8 @@ public final class DnsFilter {
     }
 
     // A lookup sent to the network's DNS without trying the encrypted server (it failed a moment ago)
-    private static synchronized void dohSkipped() {
-        sDohFallback++;
+    private static synchronized void dohSkipped(String server) {
+        if (server.equals(endpoint())) sDohFallback++;
     }
 
     // ---- the running filter ----
@@ -322,6 +350,7 @@ public final class DnsFilter {
         sRunning = false;
         mPool.shutdownNow();
         if (mReader != null) mReader.interrupt();
+        closeAllDot();
     }
 
     private void readLoop() {
@@ -587,29 +616,29 @@ public final class DnsFilter {
     private volatile String mDohPausedFor = null;
 
     private void resolve(byte[] query, Answer answer) {
-        String doh = Plus.store().getString(PREF_DOH_URL, "");
-        if (doh != null && !doh.isEmpty()) {
+        String doh = endpoint();
+        if (!doh.isEmpty()) {
             boolean strict = Plus.store().getBoolean(PREF_DOH_STRICT, false);
             if (!strict && dohPaused(doh)) {
-                dohSkipped();
+                dohSkipped(doh);
                 plain(query, answer, false);
                 return;
             }
             execute(() -> {
                 // Waited in the queue while another lookup found the server unreachable
                 if (!strict && dohPaused(doh)) {
-                    dohSkipped();
+                    dohSkipped(doh);
                     if (!mStopped) plain(query, answer, true);
                     return;
                 }
                 String[] error = new String[1];
-                byte[] r = askDoh(doh, query, error);
+                byte[] r = doh.startsWith(TLS_PREFIX) ? askDot(doh, query, error) : askDoh(doh, query, error);
                 if (r != null) {
-                    dohResult(true, null, false);
+                    dohResult(doh, true, null, false);
                     answer.done(r);
                     return;
                 }
-                dohResult(false, error[0], !strict);
+                dohResult(doh, false, error[0], !strict);
                 if (mStopped) return;
                 if (strict) {
                     answer.done(null);
@@ -715,7 +744,9 @@ public final class DnsFilter {
             }
             int code = c.getResponseCode();
             if (code != 200) {
-                error[0] = "HTTP " + code;
+                // 505: the server no longer takes HTTP/1.1, the only kind Android's own HTTP
+                // client speaks (Quad9 did this; Shelter now asks Quad9 over TLS instead)
+                error[0] = code == 505 ? "HTTP 505: the server only takes HTTP/2, which Shelter cannot use here" : "HTTP " + code;
                 c.disconnect();
                 return null;
             }
@@ -735,6 +766,185 @@ public final class DnsFilter {
             if (c != null) c.disconnect();
             return null;
         }
+    }
+
+    // ---- DNS over TLS (RFC 7858) ----
+    // For servers that no longer answer DNS over HTTPS in a way Android's own HTTP client can use
+    // (Quad9). Each question goes over a TLS connection as a two-byte length and the question;
+    // the answer comes back the same way. Connections are kept for the next lookups while the
+    // server keeps them open: seen from a PC, Quad9 kept one idle for 10 seconds, not for 25.
+
+    private static final int DOT_PORT = 853;
+    private static final long DOT_IDLE = 10_000;
+    private static final int DOT_KEEP = 4;
+
+    private static final class DotConnection {
+        final String host;
+        final int port;
+        final Network network;
+        final SSLSocket socket;
+        long lastUsed;
+
+        DotConnection(String host, int port, Network network, SSLSocket socket) {
+            this.host = host;
+            this.port = port;
+            this.network = network;
+            this.socket = socket;
+        }
+    }
+
+    // Open connections not in use, the most recently used last
+    private final ArrayDeque<DotConnection> mDotIdle = new ArrayDeque<>();
+
+    // endpoint: "tls://host" or "tls://host:port"
+    private byte[] askDot(String endpoint, byte[] query, String[] error) {
+        String host = endpoint.substring(TLS_PREFIX.length());
+        int port = DOT_PORT;
+        int colon = host.indexOf(':');
+        if (colon >= 0) {
+            try {
+                port = Integer.parseInt(host.substring(colon + 1));
+            } catch (NumberFormatException e) {
+                port = -1;
+            }
+            host = host.substring(0, colon);
+        }
+        if (host.isEmpty() || port <= 0 || port > 65535) {
+            error[0] = "Bad address: " + endpoint;
+            return null;
+        }
+        Network network = dohNetwork();
+        // A kept connection first. The server may have closed it meanwhile: then once more on a
+        // new one.
+        DotConnection kept = takeDot(host, port, network);
+        if (kept != null) {
+            try {
+                byte[] r = exchange(kept, query);
+                keepDot(kept);
+                return r;
+            } catch (IOException | RuntimeException e) {
+                closeDot(kept);
+            }
+        }
+        DotConnection fresh = null;
+        try {
+            fresh = openDot(host, port, network);
+            byte[] r = exchange(fresh, query);
+            keepDot(fresh);
+            return r;
+        } catch (Exception e) {
+            if (fresh != null) closeDot(fresh);
+            error[0] = e.getClass().getSimpleName() + (e.getMessage() != null ? ": " + e.getMessage() : "");
+            return null;
+        }
+    }
+
+    private static DotConnection openDot(String host, int port, Network network) throws IOException {
+        InetAddress[] addresses = network != null ? network.getAllByName(host) : InetAddress.getAllByName(host);
+        IOException last = null;
+        // Two addresses at most (such as IPv6, then IPv4): an unreachable server should not hold
+        // up lookups for long
+        for (int i = 0; i < addresses.length && i < 2; i++) {
+            Socket plain = new Socket();
+            try {
+                if (network != null) network.bindSocket(plain);
+                plain.connect(new InetSocketAddress(addresses[i], port), 3000);
+                plain.setSoTimeout(5000);
+                // The name is passed on, so the server knows which certificate to show (SNI)
+                SSLSocket socket = (SSLSocket) ((SSLSocketFactory) SSLSocketFactory.getDefault())
+                        .createSocket(plain, host, port, true);
+                socket.setSoTimeout(5000);
+                socket.startHandshake();
+                // SSLSocket checks the certificate, but not that it was made out to this name
+                if (!HttpsURLConnection.getDefaultHostnameVerifier().verify(host, socket.getSession())) {
+                    throw new SSLPeerUnverifiedException("The server's certificate is not for " + host);
+                }
+                return new DotConnection(host, port, network, socket);
+            } catch (IOException e) {
+                try {
+                    plain.close();
+                } catch (IOException ignored) {
+                    // Already closed
+                }
+                last = e;
+            }
+        }
+        throw last != null ? last : new java.net.UnknownHostException(host);
+    }
+
+    // One question, one answer. A connection that failed is never used again, so an answer that
+    // comes late can never be taken for the answer to the next question.
+    private static byte[] exchange(DotConnection c, byte[] query) throws IOException {
+        byte[] framed = new byte[query.length + 2];
+        framed[0] = (byte) (query.length >> 8);
+        framed[1] = (byte) query.length;
+        System.arraycopy(query, 0, framed, 2, query.length);
+        OutputStream out = c.socket.getOutputStream();
+        out.write(framed);
+        out.flush();
+        DataInputStream in = new DataInputStream(c.socket.getInputStream());
+        int length = in.readUnsignedShort();
+        if (length < 12) throw new IOException("Bad answer");
+        byte[] r = new byte[length];
+        in.readFully(r);
+        if (r[0] != query[0] || r[1] != query[1]) throw new IOException("Answer to another question");
+        return r;
+    }
+
+    private DotConnection takeDot(String host, int port, Network network) {
+        long now = SystemClock.elapsedRealtime();
+        List<DotConnection> old = new ArrayList<>();
+        DotConnection found = null;
+        synchronized (mDotIdle) {
+            while (!mDotIdle.isEmpty()) {
+                DotConnection c = mDotIdle.pollLast();
+                if (now - c.lastUsed < DOT_IDLE && c.port == port && c.host.equals(host)
+                        && Objects.equals(c.network, network)) {
+                    found = c;
+                    break;
+                }
+                // Idle too long (the ones before it even longer), or for another server or network
+                old.add(c);
+            }
+        }
+        for (DotConnection c : old) closeDot(c);
+        return found;
+    }
+
+    private void keepDot(DotConnection c) {
+        c.lastUsed = SystemClock.elapsedRealtime();
+        DotConnection extra = null;
+        synchronized (mDotIdle) {
+            if (mStopped) {
+                extra = c;
+            } else {
+                mDotIdle.addLast(c);
+                if (mDotIdle.size() > DOT_KEEP) extra = mDotIdle.pollFirst();
+            }
+        }
+        if (extra != null) closeDot(extra);
+    }
+
+    private static void closeDot(DotConnection c) {
+        try {
+            c.socket.close();
+        } catch (IOException e) {
+            // Already closed
+        }
+    }
+
+    private void closeAllDot() {
+        List<DotConnection> all;
+        synchronized (mDotIdle) {
+            all = new ArrayList<>(mDotIdle);
+            mDotIdle.clear();
+        }
+        if (all.isEmpty()) return;
+        // Closing a TLS connection says goodbye over the network: not on the caller's thread,
+        // which may be the main thread
+        new Thread(() -> {
+            for (DotConnection c : all) closeDot(c);
+        }, "DnsFilterDot").start();
     }
 
     // Each Network object has its own pool of open connections: keep using the same one while

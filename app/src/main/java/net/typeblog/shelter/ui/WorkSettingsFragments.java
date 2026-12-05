@@ -26,6 +26,7 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.services.BlockVpnService;
 import net.typeblog.shelter.services.IShelterService;
 import net.typeblog.shelter.services.ServiceCommands;
 import net.typeblog.shelter.util.DebugLog;
@@ -1068,11 +1069,17 @@ public class WorkSettingsFragments {
             } catch (RuntimeException e) {
                 DebugLog.e("Could not tell whether a VPN is active", e);
             }
-            boolean workVpn = block != null && block.getBoolean("vpnActive") && mBlockMode == 0;
+            // Shelter's own filter or block may hold the work profile's VPN slot: say so, it is not
+            // a VPN that carries the work apps' traffic anywhere
+            String ownVpn = block == null ? "" : block.getString("shelterVpn", "");
+            boolean workVpn = block != null && block.getBoolean("vpnActive") && ownVpn.isEmpty();
+            int workState = BlockVpnService.UP_FILTER.equals(ownVpn) ? R.string.net_vpn_shelter_filter
+                    : BlockVpnService.UP_BLOCK.equals(ownVpn) ? R.string.net_vpn_shelter_block
+                    : workVpn ? R.string.net_vpn_on : R.string.net_vpn_off;
             status.setTitle(R.string.net_vpn_status);
             status.setSummary(getString(R.string.net_vpn_status_desc,
                     getString(personalVpn ? R.string.net_vpn_on : R.string.net_vpn_off),
-                    getString(workVpn ? R.string.net_vpn_on : R.string.net_vpn_off))
+                    getString(workState))
                     + (personalVpn && !workVpn ? "\n" + getString(R.string.net_vpn_warning) : ""));
             internet.addPreference(status);
 
@@ -1353,9 +1360,10 @@ public class WorkSettingsFragments {
             } else if (current == null) {
                 mVpnPref.setSummary(R.string.network_always_on_vpn_off);
             } else {
+                // The app's name; the package name only if the work side could not tell it
                 mVpnPref.setSummary(getString(result.getBoolean("lockdown")
                         ? R.string.network_always_on_vpn_on_lockdown
-                        : R.string.network_always_on_vpn_on, current));
+                        : R.string.network_always_on_vpn_on, result.getString("currentLabel", current)));
             }
         }
 
