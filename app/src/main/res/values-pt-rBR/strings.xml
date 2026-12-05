@@ -727,7 +727,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
         <item quantity="other">Todos os %d atalhos ainda estão na tela inicial.</item>
     </plurals>
     <plurals name="tools_shortcuts_missing_n">
-        <item quantity="one">Este atalho não está mais na tela inicial:</item>
+        <item quantity="one">%d atalho não está mais na tela inicial:</item>
         <item quantity="many">Estes %d atalhos não estão mais na tela inicial:</item>
         <item quantity="other">Estes %d atalhos não estão mais na tela inicial:</item>
     </plurals>

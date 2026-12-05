@@ -583,7 +583,8 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
     static CharSequence linksDesc(Context c) {
         String s = c.getString(R.string.links_desc);
         String link = "shelterplus://…";
-        return s.replace(link, "⁦" + link + "⁩");
+        // (U+2066 and U+2069, written as numbers: the marks themselves are invisible in the source)
+        return s.replace(link, String.valueOf((char) 0x2066) + link + (char) 0x2069);
     }
 
     private void addTime(PreferenceCategory category, int title, final String key, final int defaultMinute, int icon) {
