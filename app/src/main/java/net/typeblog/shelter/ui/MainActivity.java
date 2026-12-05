@@ -629,7 +629,7 @@ public class MainActivity extends AppCompatActivity {
         for (String p : fresh) names.add(CloneHelper.label(this, p));
         new AlertDialog.Builder(this)
                 .setTitle(R.string.apps_new_dialog_title)
-                .setMessage(getString(R.string.apps_new_dialog, String.join(", ", names)))
+                .setMessage(getString(R.string.apps_new_dialog, ShortText.join(this, names)))
                 .setPositiveButton(R.string.apps_new_dialog_show, (d, w) -> openPage("net.typeblog.shelter.ui.AppsPage", null))
                 .setNegativeButton(R.string.apps_new_not_now, (d, w) -> AppsPage.rememberPersonalApps(this))
                 .show();

@@ -315,9 +315,10 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         for (App app : apps) if (pkgs.contains(app.pkg)) names.add(app.label);
         if (names.isEmpty()) return getString(R.string.plus_none_chosen);
         if (names.size() > max) {
-            return String.join(", ", names.subList(0, max)) + " " + getString(R.string.plus_and_more, names.size() - max);
+            return ShortText.join(requireContext(), names.subList(0, max)) + " "
+                    + getString(R.string.plus_and_more, names.size() - max);
         }
-        return String.join(", ", names);
+        return ShortText.join(requireContext(), names);
     }
 
     protected void pickWorkApps(CharSequence title, Set<String> preselected, SetAction done) {
