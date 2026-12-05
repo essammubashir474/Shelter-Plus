@@ -27,8 +27,8 @@
     <string name="notifications_important">Shelter গুরুত্বপূর্ণ</string>
     <string name="finish_provision_title">Shelter সেট আপ শেষ করতে এখানে ক্লিক করুন</string>
     <string name="finish_provision_desc">অভিনন্দন! Shelter সেট আপ শেষ করতে আর মাত্র একটি ক্লিক বাকি।</string>
-    <string name="service_title">Shelter পরিষেবা</string>
-    <string name="service_desc">Shelter এখন চলছে…</string>
+    <string name="service_title">Shelter Plus খোলা আছে</string>
+    <string name="service_desc">Shelter Plus বন্ধ করলে এই বিজ্ঞপ্তি চলে যাবে।</string>
     <string name="service_auto_freeze_title">অটো ফ্রিজ বাকি আছে</string>
     <string name="service_auto_freeze_desc">“আনফ্রিজ করে খুলুন” দিয়ে খোলা অ্যাপগুলো স্ক্রিন লক হলে আবার ফ্রিজ হয়ে যায়।</string>
     <string name="service_auto_freeze_now">এখনই ফ্রিজ করুন</string>

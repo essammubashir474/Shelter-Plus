@@ -7,8 +7,8 @@
     <string name="notifications_important">Importante (Shelter)</string>
     <string name="finish_provision_title">Clique aqui para concluir a configuração do Shelter</string>
     <string name="finish_provision_desc">Parabéns! Você está a um clique para concluir a configuração do Shelter.</string>
-    <string name="service_title">Serviço do Shelter</string>
-    <string name="service_desc">O Shelter está funcionando …</string>
+    <string name="service_title">O Shelter Plus está aberto</string>
+    <string name="service_desc">Esta notificação some quando você fecha o Shelter Plus.</string>
     <string name="service_auto_freeze_title">Auto-Suspensão pendente</string>
     <string name="service_auto_freeze_desc">Os apps que você abriu com \"Reativar e abrir\" são suspensos de novo quando a tela é bloqueada.</string>
     <string name="service_auto_freeze_now">Suspender agora</string>

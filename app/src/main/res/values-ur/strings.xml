@@ -27,8 +27,8 @@
     <string name="notifications_important">Shelter اہم</string>
     <string name="finish_provision_title">Shelter کا سیٹ اپ مکمل کرنے کے لیے یہاں کلک کریں</string>
     <string name="finish_provision_desc">مبارک ہو! Shelter کا سیٹ اپ مکمل ہونے میں بس ایک کلک باقی ہے۔</string>
-    <string name="service_title">Shelter سروس</string>
-    <string name="service_desc">Shelter اب چل رہا ہے…</string>
+    <string name="service_title">Shelter Plus کھلا ہے</string>
+    <string name="service_desc">Shelter Plus بند کرنے پر یہ اطلاع ہٹ جاتی ہے۔</string>
     <string name="service_auto_freeze_title">آٹو فریز زیر التوا</string>
     <string name="service_auto_freeze_desc">“غیر منجمد کریں اور کھولیں” سے کھولی گئی ایپس اسکرین لاک ہونے پر دوبارہ منجمد ہو جاتی ہیں۔</string>
     <string name="service_auto_freeze_now">ابھی منجمد کریں</string>

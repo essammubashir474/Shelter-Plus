@@ -31,8 +31,8 @@
     <string name="notifications_important">Shelter Penting</string>
     <string name="finish_provision_title">Klik di sini untuk menyelesaikan penyiapan Shelter</string>
     <string name="finish_provision_desc">Selamat! Anda hanya perlu satu klik untuk menyelesaikan penyiapan Shelter.</string>
-    <string name="service_title">Layanan Shelter</string>
-    <string name="service_desc">Shelter sekarang berjalan …</string>
+    <string name="service_title">Shelter Plus sedang terbuka</string>
+    <string name="service_desc">Notifikasi ini hilang saat Anda menutup Shelter Plus.</string>
     <string name="service_auto_freeze_title">Pembekuan otomatis tertunda</string>
     <string name="service_auto_freeze_desc">Aplikasi yang Anda buka dengan \"Cairkan dan buka\" dibekukan lagi saat layar terkunci.</string>
     <string name="service_auto_freeze_now">Bekukan Sekarang</string>

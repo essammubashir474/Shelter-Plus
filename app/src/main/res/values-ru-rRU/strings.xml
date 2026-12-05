@@ -27,8 +27,8 @@
     <string name="notifications_important">Shelter: важное</string>
     <string name="finish_provision_title">Нажмите, чтобы завершить настройку Shelter</string>
     <string name="finish_provision_desc">Поздравляем! Вы в одном шаге от завершения настройки Shelter.</string>
-    <string name="service_title">Служба Shelter</string>
-    <string name="service_desc">Shelter запущен…</string>
+    <string name="service_title">Shelter Plus открыт</string>
+    <string name="service_desc">Это уведомление исчезнет, когда вы закроете Shelter Plus.</string>
     <string name="service_auto_freeze_title">Ожидание автозаморозки</string>
     <string name="service_auto_freeze_desc">Приложения, которые вы открыли через «Разморозить и открыть», снова замораживаются при блокировке экрана.</string>
     <string name="service_auto_freeze_now">Заморозить</string>

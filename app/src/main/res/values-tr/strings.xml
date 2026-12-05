@@ -21,8 +21,8 @@
     <string name="device_admin_explanation">İzolasyon hizmetinin çalışabilmesi için Shelter\'ı Cihaz Yöneticisi yap.</string>
     <string name="setup_wizard_failed">Kurulum tamamlanamadı</string>
     <string name="notifications_important">Shelter (Önemli)</string>
-    <string name="service_title">Shelter Hizmeti</string>
-    <string name="service_desc">Shelter şu an çalışıyor…</string>
+    <string name="service_title">Shelter Plus açık</string>
+    <string name="service_desc">Shelter Plus\'ı kapattığınızda bu bildirim kaybolur.</string>
     <string name="uninstall_app">Kaldır</string>
     <string name="app_installing">Yükleniyor...</string>
     <string name="freeze_app">Dondur</string>

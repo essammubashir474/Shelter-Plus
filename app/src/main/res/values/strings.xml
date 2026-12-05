@@ -29,8 +29,9 @@
     <string name="notifications_important">Shelter Important</string>
     <string name="finish_provision_title">Click here to finish setting up Shelter</string>
     <string name="finish_provision_desc">Congratulations! You are one click away from finishing setting up Shelter.</string>
-    <string name="service_title">Shelter Service</string>
-    <string name="service_desc">Shelter is now running &#8230;</string>
+    <!-- The notification the work profile shows while Shelter Plus is open -->
+    <string name="service_title">Shelter Plus is open</string>
+    <string name="service_desc">This notification goes away when you close Shelter Plus.</string>
     <string name="service_auto_freeze_title">Auto Freeze pending</string>
     <string name="service_auto_freeze_desc">Apps you opened with \"Unfreeze and open\" freeze again when the screen locks.</string>
     <string name="service_auto_freeze_now">Freeze Now</string>

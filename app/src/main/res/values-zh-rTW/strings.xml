@@ -27,8 +27,8 @@
     <string name="notifications_important">Shelter 重要通知</string>
     <string name="finish_provision_title">輕觸這裡完成 Shelter 設定</string>
     <string name="finish_provision_desc">恭喜！只要再輕觸一下，就能完成 Shelter 的設定。</string>
-    <string name="service_title">Shelter 服務</string>
-    <string name="service_desc">Shelter 正在執行…</string>
+    <string name="service_title">Shelter Plus 已開啟</string>
+    <string name="service_desc">關閉 Shelter Plus 後，這則通知就會消失。</string>
     <string name="service_auto_freeze_title">自動凍結等待中</string>
     <string name="service_auto_freeze_desc">你用「解凍並開啟」開啟的應用程式會在螢幕鎖定時再次凍結。</string>
     <string name="service_auto_freeze_now">立即凍結</string>

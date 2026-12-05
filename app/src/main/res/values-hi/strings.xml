@@ -27,8 +27,8 @@
     <string name="notifications_important">Shelter ज़रूरी</string>
     <string name="finish_provision_title">Shelter का सेटअप पूरा करने के लिए यहां क्लिक करें</string>
     <string name="finish_provision_desc">बधाई हो! Shelter का सेटअप पूरा होने में बस एक क्लिक बाकी है।</string>
-    <string name="service_title">Shelter सेवा</string>
-    <string name="service_desc">Shelter अब चल रहा है…</string>
+    <string name="service_title">Shelter Plus खुला है</string>
+    <string name="service_desc">Shelter Plus बंद करने पर यह सूचना हट जाती है।</string>
     <string name="service_auto_freeze_title">ऑटो फ़्रीज़ बाकी है</string>
     <string name="service_auto_freeze_desc">\"अनफ़्रीज़ करें और खोलें\" से खोले गए ऐप स्क्रीन लॉक होने पर फिर से फ़्रीज़ हो जाते हैं।</string>
     <string name="service_auto_freeze_now">अभी फ़्रीज़ करें</string>

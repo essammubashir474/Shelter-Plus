@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_title">Servicio Shelter</string>
-    <string name="service_desc">Shelter se está ejecutando…</string>
+    <string name="service_title">Shelter Plus está abierto</string>
+    <string name="service_desc">Esta notificación desaparece cuando cierras Shelter Plus.</string>
     <string name="service_auto_freeze_title">Suspensión automática pendiente</string>
     <string name="first_run_alert_cancel">Adiós</string>
     <string name="first_run_alert_continue">Continuar</string>
