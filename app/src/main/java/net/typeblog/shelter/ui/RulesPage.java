@@ -251,16 +251,19 @@ public class RulesPage extends PlusPage {
                 HeroPreference.TONE_NORMAL)
                 .button(getString(R.string.rules_hero_add), () -> pickTrigger(new Bundle()));
 
-        // No rules: the hero says so already
-        PreferenceCategory cat = section(screen, R.string.rules_yours);
-        Context c = requireContext();
-        for (Bundle r : rules) {
-            // A paused rule says so in its title, and shows the pause symbol
-            item(cat, describe(c, r, mModes, mApps), conditionsSummary(c, r, mModes, mApps),
-                    r.getBoolean("enabled", true) ? R.drawable.ic_p_automation : R.drawable.ic_p_pause, () -> edit(r));
+        // No rules: the hero says so already, and its button adds the first one (no section with
+        // an "Add a rule" row right under the same button)
+        if (!rules.isEmpty()) {
+            PreferenceCategory cat = section(screen, R.string.rules_yours);
+            Context c = requireContext();
+            for (Bundle r : rules) {
+                // A paused rule says so in its title, and shows the pause symbol
+                item(cat, describe(c, r, mModes, mApps), conditionsSummary(c, r, mModes, mApps),
+                        r.getBoolean("enabled", true) ? R.drawable.ic_p_automation : R.drawable.ic_p_pause, () -> edit(r));
+            }
+            item(cat, R.string.rules_add, R.string.rules_add_desc, R.drawable.ic_p_sparkle, () -> pickTrigger(new Bundle()));
+            note(cat, getString(R.string.auto_rules_tap_hint));
         }
-        item(cat, R.string.rules_add, R.string.rules_add_desc, R.drawable.ic_p_sparkle, () -> pickTrigger(new Bundle()));
-        if (!rules.isEmpty()) note(cat, getString(R.string.auto_rules_tap_hint));
 
         PreferenceCategory undo = section(screen, R.string.rules_undo);
         Bundle q = workQuiet(PlusCommands.Q_GET, null);
