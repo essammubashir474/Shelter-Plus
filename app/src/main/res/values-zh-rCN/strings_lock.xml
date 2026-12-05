@@ -35,6 +35,7 @@
     <string name="lockplus_locked">工作资料已锁定</string>
     <string name="lockplus_need_own_title">工作资料需要独立的锁屏</string>
     <string name="lockplus_need_own_text">只有工作资料有自己的锁屏时，这项功能才有效。如果与手机共用「一个锁」，Android 会把它应用到手机的锁屏上（比如锁定整部手机）。要先设置工作锁屏吗？</string>
+    <string name="lockplus_need_own_why">只要工作资料与手机用同一个锁屏，或者没有锁屏，Android 就会把这些设置应用到手机的锁屏上（比如锁定整部手机）。本页顶部的「设置 PIN 码」可以为工作资料设置独立的锁屏。</string>
     <string name="lockplus_need_own_yes">设置工作锁屏</string>
     <string name="lockplus_need_android9">这需要 Android 9 或更高版本：旧版本不会告诉应用工作资料是否有自己的锁屏。</string>
     <string name="lockplus_choice_off">关闭</string>
@@ -52,7 +53,7 @@
     <string name="lockplus_leave_access">授予 Shelter 使用情况访问权限</string>
     <string name="lockplus_leave_access_desc">工作资料中需要此权限，才能知道你何时离开它的应用</string>
     <string name="lockplus_leave_access_why">要在你离开工作应用时锁定工作资料，工作资料中的 Shelter 需要「使用情况访问权限」：它能显示屏幕上是哪个应用。请为 Shelter（带工作标志的那个）开启此权限。</string>
-    <string name="lockplus_auto_desc">「一段时间不用」使用 Android 自带的计时器，不需要其他条件。「离开时」使用 Shelter 的工作应用监视器，运行时会显示一条小通知；关闭屏幕也算离开。Shelter 自己的界面不算工作应用。</string>
+    <string name="lockplus_auto_desc">「一段时间不用后锁定」使用 Android 自带的计时器，不需要其他条件。「离开工作应用时锁定」使用 Shelter 的工作应用监视器，运行时会显示一条小通知；关闭屏幕也算离开。Shelter 自己的界面不算工作应用。</string>
 
     <string name="lockplus_section_cold">深度锁定</string>
     <string name="lockplus_cold_now">立即深度锁定</string>

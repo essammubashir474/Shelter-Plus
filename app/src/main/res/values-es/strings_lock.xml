@@ -35,6 +35,7 @@
     <string name="lockplus_locked">Perfil de trabajo bloqueado</string>
     <string name="lockplus_need_own_title">El perfil de trabajo necesita su propio bloqueo</string>
     <string name="lockplus_need_own_text">Esto solo funciona si el perfil de trabajo tiene su propio bloqueo. Con \"un solo bloqueo\", Android lo aplicaría a la pantalla de bloqueo del teléfono (por ejemplo, bloquearía todo el teléfono). ¿Poner antes un bloqueo de trabajo?</string>
+    <string name="lockplus_need_own_why">Mientras el perfil de trabajo use el mismo bloqueo que el teléfono, o no tenga bloqueo, Android aplicaría estos ajustes a la pantalla de bloqueo del teléfono (por ejemplo, bloquearía todo el teléfono). \"Poner un PIN\", arriba en esta página, le da al perfil de trabajo su propio bloqueo.</string>
     <string name="lockplus_need_own_yes">Poner un bloqueo de trabajo</string>
     <string name="lockplus_need_android9">Esto necesita Android 9 o posterior: las versiones anteriores no dicen a las apps si el perfil de trabajo tiene su propio bloqueo.</string>
     <string name="lockplus_choice_off">Desactivado</string>
@@ -52,7 +53,7 @@
     <string name="lockplus_leave_access">Dar a Shelter acceso a datos de uso</string>
     <string name="lockplus_leave_access_desc">Necesario en el perfil de trabajo para saber cuándo sales de sus apps</string>
     <string name="lockplus_leave_access_why">Para bloquear el perfil de trabajo cuando sales de sus apps, el Shelter del perfil de trabajo necesita acceso a datos de uso: muestra qué app está en pantalla. Actívalo para Shelter (el que tiene la insignia de trabajo).</string>
-    <string name="lockplus_auto_desc">\"Sin uso\" es el temporizador del propio Android y no necesita nada más. \"Al salir\" usa el vigilante de apps de trabajo de Shelter, que muestra una pequeña notificación mientras funciona; apagar la pantalla también cuenta como salir. Las pantallas de Shelter no cuentan como apps de trabajo.</string>
+    <string name="lockplus_auto_desc">\"Bloquear tras un rato sin uso\" es el temporizador del propio Android y no necesita nada más. \"Bloquear al salir de las apps de trabajo\" usa el vigilante de apps de trabajo de Shelter, que muestra una pequeña notificación mientras funciona; apagar la pantalla también cuenta como salir. Las pantallas de Shelter no cuentan como apps de trabajo.</string>
 
     <string name="lockplus_section_cold">Bloqueo profundo</string>
     <string name="lockplus_cold_now">Bloquear a fondo ahora</string>

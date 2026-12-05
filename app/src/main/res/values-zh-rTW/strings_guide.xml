@@ -77,7 +77,7 @@
     <string name="guide_step_battery">保持執行</string>
     <string name="guide_step_battery_desc">讓訊息準時送達</string>
     <string name="guide_step_quarantine">把應用程式隔離起來</string>
-    <string name="guide_step_quarantine_desc">隔離區：拒絕權限、僅在開啟時連網、離開後凍結</string>
+    <string name="guide_step_quarantine_desc">不信任的應用程式：拒絕權限、僅在開啟時連網、離開後凍結</string>
     <string name="guide_step_quarantine_desc_short">沒有權限，而且僅在開啟時連網</string>
     <string name="guide_step_strict">新應用程式從嚴開始</string>
     <string name="guide_step_strict_desc">新應用程式一開始就會被拒絕使用相機、麥克風、位置和聯絡人</string>
@@ -135,7 +135,7 @@
     <string name="guide_pack_cn">中國</string>
     <string name="guide_pack_cn_desc">WeChat、Alipay 和反詐應用程式，無法存取你的資料</string>
     <string name="guide_pack_cn_antifraud_app">反詐應用程式（國家反詐中心）</string>
-    <string name="guide_pack_cn_text">適合需要使用 WeChat（微信）、Alipay（支付寶）或「國家反詐中心」應用程式的人。在工作資料夾中，它們看不到你個人的聯絡人、相片或應用程式。套組會拒絕它們存取聯絡人和位置，在使用 Alipay 後凍結它，並讓反詐應用程式保持安裝但不起作用：已凍結、在隔離區中、所有權限都被拒絕。需要出示時，快速設定中的「顯示應用程式 10 分鐘」圖塊會將它解凍十分鐘。</string>
+    <string name="guide_pack_cn_text">適合需要使用 WeChat（微信）、Alipay（支付寶）或「國家反詐中心」應用程式的人。在工作資料夾中，它們看不到你個人的聯絡人、相片或應用程式。套組會拒絕它們存取聯絡人和位置，在使用 Alipay 後凍結它，並讓反詐應用程式保持安裝但處於休眠：已凍結、被視為不信任的應用程式、所有權限都被拒絕。需要出示時，快速設定中的「顯示應用程式 10 分鐘」圖塊會將它解凍十分鐘。</string>
     <string name="guide_pack_cn_tile">從快速設定將反詐應用程式解凍十分鐘</string>
     <string name="guide_pack_ir">伊朗</string>
     <string name="guide_pack_ir_desc">Eitaa、Bale 和 Rubika，與你的個人資料分開</string>
@@ -157,7 +157,7 @@
     <string name="guide_role_service">拒絕大部分權限；離開 5 分鐘後凍結</string>
     <string name="guide_role_store">拒絕所有權限；離開 5 分鐘後凍結</string>
     <string name="guide_role_id">保留相機和 NFC，其餘拒絕；離開 5 分鐘後凍結</string>
-    <string name="guide_role_inert">保留但不起作用：已凍結、在隔離區中、所有權限都被拒絕</string>
+    <string name="guide_role_inert">已安裝但處於休眠：已凍結、視為不信任的應用程式、所有權限都被拒絕</string>
     <string name="guide_role_travel">保留位置，拒絕聯絡人；旅行開始前保持休眠</string>
 
     <string name="guide_pack_apps">應用程式</string>
@@ -190,7 +190,7 @@
     </plurals>
     <string name="guide_pack_undo">復原套組</string>
     <string name="guide_pack_undo_desc">歸還權限，並恢復原本的凍結方式</string>
-    <string name="guide_pack_undo_confirm">套組中的應用程式會取回權限（它們可以再次要求）、離開隔離區，並恢復原本的凍結方式。要復原嗎？</string>
+    <string name="guide_pack_undo_confirm">套組中的應用程式會取回權限（它們可以再次要求）、不再被視為不信任的應用程式，並恢復原本的凍結方式。要復原嗎？</string>
     <string name="guide_pack_undo_yes">復原</string>
     <string name="guide_pack_undone_none">已復原。工作資料夾中目前沒有這個套組的任何應用程式。</string>
     <plurals name="guide_pack_undone">

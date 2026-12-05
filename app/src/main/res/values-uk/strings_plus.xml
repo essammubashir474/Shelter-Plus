@@ -236,7 +236,7 @@
     <string name="trackers_stats">Аналітика й профілювання: %1$s</string>
     <string name="trackers_crash">Звіти про збої: %1$s</string>
     <string name="trackers_next">Що можна зробити</string>
-    <string name="trackers_next_desc">Додайте програму з багатьма трекерами до ненадійних (карантин відгородить її), дайте їй інтернет лише тоді, коли вона відкрита, або ввімкніть фільтр реклами й трекерів на сторінці «Інтернет і реклама».</string>
+    <string name="trackers_next_desc">Додайте програму з багатьма трекерами до ненадійних, дайте їй інтернет лише тоді, коли вона відкрита, або ввімкніть фільтр реклами й трекерів на сторінці «Інтернет і реклама».</string>
 
     <string name="apk_check_not_apk">Це не файл програми Android (APK).</string>
     <string name="apk_check_app">%1$s\n%2$s, версія %3$s</string>
@@ -671,7 +671,7 @@
 
     <!-- Help -->
     <string name="hub_tip">Порада: %1$s</string>
-    <string name="help_intro">Як працює Shelter Plus, простими словами.</string>
+    <string name="help_intro">Як працює Shelter Plus.</string>
     <string name="help_start">Початок роботи</string>
     <string name="help_tabs">Три вкладки</string>
     <string name="help_tabs_desc">Основний, Shelter і Plus</string>
@@ -935,7 +935,7 @@
     <string name="hub_lockplus">Блокування й пауза</string>
     <string name="hub_lockplus_desc">Автоблокування, надійніше робоче блокування, пауза, код відновлення PIN</string>
     <string name="hub_safety">Надзвичайні ситуації</string>
-    <string name="hub_safety_desc">Режим кордону, тривожна кнопка, тригери крадіжки, код примусу</string>
+    <string name="hub_safety_desc">Режим кордону, тривожна кнопка, крадіжка й вилучення, екстрений код</string>
     <string name="hub_exposure">Хто може зазирнути</string>
     <string name="hub_exposure_desc">Сигнал про шпигунські програми, захист від шахраїв, клавіатур і ШІ</string>
     <string name="hub_life">Помічники на щодень</string>

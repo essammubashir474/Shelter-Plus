@@ -247,7 +247,7 @@
     <string name="trackers_next">O que você pode fazer</string>
     <string name="trackers_next_status">Isolar apps, cortar a internet, bloquear anúncios</string>
     <string name="trackers_not_checked">Não foi possível verificar: %1$s</string>
-    <string name="trackers_next_desc">Adicione um app cheio de rastreadores aos seus apps não confiáveis (a quarentena o isola), dê internet a ele só enquanto está aberto ou ative o filtro de anúncios e rastreadores na página Internet e anúncios.</string>
+    <string name="trackers_next_desc">Adicione um app cheio de rastreadores aos seus apps não confiáveis, dê internet a ele só enquanto está aberto ou ative o filtro de anúncios e rastreadores na página Internet e anúncios.</string>
 
     <string name="apk_check_not_apk">Este não é um arquivo de app Android (APK).</string>
     <string name="apk_check_app">%1$s\n%2$s, versão %3$s</string>
@@ -699,7 +699,7 @@
 
     <!-- Help -->
     <string name="hub_tip">Dica: %1$s</string>
-    <string name="help_intro">Como o Shelter Plus funciona, em palavras simples.</string>
+    <string name="help_intro">Como o Shelter Plus funciona.</string>
     <string name="help_start">Primeiros passos</string>
     <string name="help_tabs">As três abas</string>
     <string name="help_tabs_desc">Principal, Shelter e Plus</string>
@@ -973,7 +973,7 @@
     <string name="hub_lockplus">Bloqueio e pausa</string>
     <string name="hub_lockplus_desc">Bloqueio automático e mais forte, pausa, código de recuperação do PIN</string>
     <string name="hub_safety">Emergências</string>
-    <string name="hub_safety_desc">Modo fronteira, botão de pânico, gatilhos de roubo, código de coação</string>
+    <string name="hub_safety_desc">Modo fronteira, botão de pânico, roubo e apreensão, código de emergência</string>
     <string name="hub_exposure">Quem pode espiar</string>
     <string name="hub_exposure_desc">Alerta de spyware, escudo contra golpes, proteção do teclado e da IA</string>
     <string name="hub_life">Ajuda no dia a dia</string>

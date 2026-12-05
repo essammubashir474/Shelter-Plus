@@ -35,6 +35,7 @@
     <string name="lockplus_locked">工作資料夾已鎖定</string>
     <string name="lockplus_need_own_title">工作資料夾需要獨立的鎖定</string>
     <string name="lockplus_need_own_text">只有在工作資料夾有自己的鎖定時才能使用。如果「共用一個鎖定」，Android 會改為套用到手機的螢幕鎖定畫面（例如鎖定整支手機）。要先設定工作鎖定嗎？</string>
+    <string name="lockplus_need_own_why">只要工作資料夾與手機使用相同的鎖定，或沒有鎖定，Android 就會改為把這些設定套用到手機的螢幕鎖定畫面（例如鎖定整支手機）。本頁頂端的「設定工作 PIN」可以為工作資料夾設定獨立的鎖定。</string>
     <string name="lockplus_need_own_yes">設定工作鎖定</string>
     <string name="lockplus_need_android9">這需要 Android 9 以上版本：舊版本不會告訴應用程式工作資料夾是否有自己的鎖定。</string>
     <string name="lockplus_choice_off">關閉</string>
@@ -52,7 +53,7 @@
     <string name="lockplus_leave_access">授予 Shelter 使用狀況存取權</string>
     <string name="lockplus_leave_access_desc">工作資料夾中需要這項權限，才能知道你何時離開其中的應用程式</string>
     <string name="lockplus_leave_access_why">若要在你離開工作應用程式時鎖定工作資料夾，工作資料夾中的 Shelter 需要使用狀況存取權：它能看出畫面上是哪個應用程式。請為 Shelter（帶有工作標誌的那個）開啟這項權限。</string>
-    <string name="lockplus_auto_desc">「未使用」用的是 Android 自己的計時器，不需要其他設定。「離開時」用的是 Shelter 的工作應用程式監控程式，執行時會顯示一則小通知；關閉螢幕也算離開。Shelter 自己的畫面不算工作應用程式。</string>
+    <string name="lockplus_auto_desc">「一段時間未使用後鎖定」用的是 Android 自己的計時器，不需要其他設定。「離開工作應用程式時鎖定」用的是 Shelter 的工作應用程式監控程式，執行時會顯示一則小通知；關閉螢幕也算離開。Shelter 自己的畫面不算工作應用程式。</string>
 
     <string name="lockplus_section_cold">深度鎖定</string>
     <string name="lockplus_cold_now">立即深度鎖定</string>
