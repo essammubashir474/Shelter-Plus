@@ -74,9 +74,9 @@ public class SafetyPage extends PlusPage {
         super.onCreate(savedInstanceState);
     }
 
-    // The three things to do in an emergency and your emergency list are open. So is every state
-    // that is on right now and matters (hidden apps, border or repair-shop mode, "if I don't
-    // unlock for days", a packed trip): it is never folded away.
+    // What to do in an emergency and your emergency list are open. So is every state that is on
+    // right now and matters (hidden apps, "if I don't unlock for days", a packed trip): it is
+    // never folded away. Border and repair-shop mode are started and ended in "In an emergency".
     @Override
     protected int[] openSections() {
         Bundle w = mWorkState != null ? mWorkState : new Bundle(), m = mMainState;
@@ -84,8 +84,6 @@ public class SafetyPage extends PlusPage {
         if (nonNull(w.getStringArray("frozenBySafety")).length > 0) open.add(R.string.safety_hidden_now);
         open.add(R.string.safety_emergency);
         open.add(R.string.safety_apps);
-        if (w.getBoolean("border")) open.add(R.string.safety_border);
-        if (w.getBoolean("repair")) open.add(R.string.safety_repair);
         if (w.getInt("deadmanDays") > 0) open.add(R.string.safety_deadman);
         if (m.getBoolean("travel")) open.add(R.string.safety_travel);
         return ids(open);
@@ -101,12 +99,6 @@ public class SafetyPage extends PlusPage {
     protected CharSequence sectionStatus(int section, PreferenceCategory category) {
         Bundle w = mWorkState, m = mMainState;
         if (w == null) return null;
-        if (section == R.string.safety_border) {
-            return getString(w.getBoolean("border") ? R.string.safety_status_border : R.string.plus_off);
-        }
-        if (section == R.string.safety_repair) {
-            return getString(w.getBoolean("repair") ? R.string.safety_status_repair : R.string.plus_off);
-        }
         if (section == R.string.safety_panic) {
             String app = m.getString("panicApp", "");
             if (app.isEmpty()) return getString(R.string.safety_panic_status_none);
@@ -205,8 +197,9 @@ public class SafetyPage extends PlusPage {
             details(row, getResources().getQuantityString(R.plurals.safety_hidden_back_desc_n, n, n));
         }
 
-        // ---- the three things to do in an emergency (the same as the rows in their sections) ----
-        buildEmergency(section(screen, R.string.safety_emergency), w, m);
+        // ---- what to do in an emergency: border and repair-shop mode live only here; hiding
+        // the apps is the button on the card at the top ----
+        buildEmergency(section(screen, R.string.safety_emergency), w, m, frozen.length > 0);
 
         // ---- your emergency list: what "hide the apps" means ----
         PreferenceCategory what = section(screen, R.string.safety_apps);
@@ -214,12 +207,13 @@ public class SafetyPage extends PlusPage {
                 ? getString(R.string.safety_apps_all) : labels(apps, chosen, 4), R.drawable.ic_p_hidden, () -> chooseApps(chosen));
         note(what, getString(R.string.safety_apps_desc));
 
-        buildBorder(section(screen, R.string.safety_border), w);
         buildPanic(section(screen, R.string.safety_panic), m);
-        buildTheft(section(screen, R.string.safety_theft), w);
+        PreferenceCategory theft = section(screen, R.string.safety_theft);
+        // Its own symbol under "More on this page" (its first row is the SIM card)
+        theft.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_privacy);
+        buildTheft(theft, w);
         buildIntruder(section(screen, R.string.safety_intruder), w, m);
         buildDuress(section(screen, R.string.safety_duress), m);
-        buildRepair(section(screen, R.string.safety_repair), w, m);
         buildHideAgain(section(screen, R.string.safety_hide_again), w, m, apps);
         buildDial(section(screen, R.string.safety_dial), m);
         buildTravel(section(screen, R.string.safety_travel), m);
@@ -248,21 +242,42 @@ public class SafetyPage extends PlusPage {
         }
     }
 
-    private void buildEmergency(PreferenceCategory s, Bundle w, Bundle m) {
-        item(s, R.string.safety_panic_now, R.string.safety_panic_now_desc, R.string.safety_panic_now_desc_short,
-                R.drawable.ic_p_freeze, this::panicNow);
-        if (w.getBoolean("border")) {
-            item(s, getString(R.string.safety_border_end), getString(R.string.safety_on_since, when(w.getLong("borderSince"))),
+    // Border and repair-shop mode are started and ended only here, so no row shows twice. Hiding
+    // the apps is the button on the card at the top; its row is here only while the card shows
+    // another button (apps hidden, a mode on).
+    private void buildEmergency(PreferenceCategory s, Bundle w, Bundle m, boolean hidden) {
+        boolean border = w.getBoolean("border"), repair = w.getBoolean("repair");
+        if (hidden || border || repair) {
+            item(s, R.string.safety_panic_now, R.string.safety_panic_now_desc, R.string.safety_panic_now_desc_short,
+                    R.drawable.ic_p_freeze, this::panicNow);
+        }
+        if (border) {
+            String since = when(w.getLong("borderSince"));
+            Preference p = item(s, getString(R.string.safety_border_on, since),
+                    ShortText.pick(requireContext(), R.string.safety_on_since, R.string.safety_border_end_desc, since),
                     R.drawable.ic_p_unfreeze, () -> border(w));
+            details(p, R.string.safety_border_end_desc);
+            // "End border mode": the time is in the summary; the search still finds the old title
+            p.getExtras().putInt(EXTRA_TITLE_RES, R.string.safety_border_on);
+            retitle(p, R.string.safety_border_end);
         } else {
             item(s, R.string.safety_border_start, R.string.safety_border_start_desc, R.drawable.ic_p_lock, () -> border(w));
         }
-        if (w.getBoolean("repair")) {
-            item(s, getString(R.string.safety_repair_on_short), getString(R.string.safety_on_since, when(w.getLong("repairSince"))),
+        if (repair) {
+            String since = when(w.getLong("repairSince"));
+            Preference p = item(s, getString(R.string.safety_repair_on, since),
+                    ShortText.pick(requireContext(), R.string.safety_on_since, R.string.safety_repair_end_desc, since),
                     R.drawable.ic_p_unfreeze, () -> repair(w, m));
+            details(p, R.string.safety_repair_end_desc);
+            // "End repair-shop mode": the time is in the summary; the search still finds the old title
+            p.getExtras().putInt(EXTRA_TITLE_RES, R.string.safety_repair_on);
+            retitle(p, R.string.safety_repair_on_short);
         } else {
-            item(s, R.string.safety_repair_start, R.string.safety_repair_start_desc, R.drawable.ic_p_settings, () -> repair(w, m));
+            item(s, R.string.safety_repair_start, R.string.safety_repair_start_desc, WaitingIcons.BUILD, () -> repair(w, m));
         }
+        // What the two modes are for, behind the section's (i)
+        note(s, getString(R.string.safety_border_desc));
+        note(s, getString(R.string.safety_repair_desc));
     }
 
     // After the current click has been handled
@@ -335,22 +350,6 @@ public class SafetyPage extends PlusPage {
                 });
     }
 
-    private void buildBorder(PreferenceCategory s, Bundle w) {
-        if (w.getBoolean("border")) {
-            String since = when(w.getLong("borderSince"));
-            Preference p = item(s, getString(R.string.safety_border_on, since),
-                    ShortText.pick(requireContext(), R.string.safety_on_since, R.string.safety_border_end_desc, since),
-                    R.drawable.ic_p_unfreeze, () -> border(w));
-            details(p, R.string.safety_border_end_desc);
-            // "End border mode": the time is in the summary; the search still finds the old title
-            p.getExtras().putInt(EXTRA_TITLE_RES, R.string.safety_border_on);
-            retitle(p, R.string.safety_border_end);
-        } else {
-            item(s, R.string.safety_border_start, R.string.safety_border_start_desc, R.drawable.ic_p_lock, () -> border(w));
-        }
-        note(s, getString(R.string.safety_border_desc));
-    }
-
     // ---- panic ----
 
     // Freezes the emergency list and locks, as a panic signal would
@@ -361,9 +360,9 @@ public class SafetyPage extends PlusPage {
                 });
     }
 
+    // Panic apps and what their signal does. Hiding the apps by hand is the card's button (or a
+    // row of "In an emergency").
     private void buildPanic(PreferenceCategory s, Bundle m) {
-        item(s, R.string.safety_panic_now, R.string.safety_panic_now_desc, R.string.safety_panic_now_desc_short,
-                R.drawable.ic_p_freeze, this::panicNow);
         String app = m.getString("panicApp", "");
         String response = m.getString("panicResponse", "freeze");
         Context c = requireContext();
@@ -413,12 +412,12 @@ public class SafetyPage extends PlusPage {
 
     private void buildTheft(PreferenceCategory s, Bundle w) {
         note(s, getString(R.string.safety_theft_intro));
-        toggle(s, R.string.safety_theft_sim, R.string.safety_theft_sim_desc, R.drawable.ic_p_sms,
+        toggle(s, R.string.safety_theft_sim, R.string.safety_theft_sim_desc, WaitingIcons.SIM_CARD,
                 w.getBoolean("theftSim"), v -> theft("sim", v));
         toggle(s, R.string.safety_theft_airplane, R.string.safety_theft_airplane_desc, R.drawable.ic_p_network,
                 w.getBoolean("theftAirplane"), v -> theft("airplane", v));
         toggle(s, R.string.safety_theft_usb, R.string.safety_theft_usb_desc, R.string.safety_theft_usb_desc_short,
-                R.drawable.ic_p_android, w.getBoolean("theftUsb"), v -> theft("usb", v));
+                WaitingIcons.USB, w.getBoolean("theftUsb"), v -> theft("usb", v));
         final int[] values = {0, 3, 5, 10};
         int unlocks = w.getInt("theftUnlocks");
         String[] labels = new String[values.length];
@@ -590,22 +589,6 @@ public class SafetyPage extends PlusPage {
                 });
     }
 
-    private void buildRepair(PreferenceCategory s, Bundle w, Bundle m) {
-        if (w.getBoolean("repair")) {
-            String since = when(w.getLong("repairSince"));
-            Preference p = item(s, getString(R.string.safety_repair_on, since),
-                    ShortText.pick(requireContext(), R.string.safety_on_since, R.string.safety_repair_end_desc, since),
-                    R.drawable.ic_p_unfreeze, () -> repair(w, m));
-            details(p, R.string.safety_repair_end_desc);
-            // "End repair-shop mode": the time is in the summary; the search still finds the old title
-            p.getExtras().putInt(EXTRA_TITLE_RES, R.string.safety_repair_on);
-            retitle(p, R.string.safety_repair_on_short);
-        } else {
-            item(s, R.string.safety_repair_start, R.string.safety_repair_start_desc, R.drawable.ic_p_settings, () -> repair(w, m));
-        }
-        note(s, getString(R.string.safety_repair_desc));
-    }
-
     // ---- hide again when you leave ----
 
     private void buildHideAgain(PreferenceCategory s, Bundle w, Bundle m, List<App> apps) {
@@ -635,7 +618,7 @@ public class SafetyPage extends PlusPage {
     private void buildDial(PreferenceCategory s, Bundle m) {
         String number = m.getString("dialNumber", "");
         boolean on = m.getBoolean("dialCode");
-        toggle(s, getString(R.string.safety_dial_on, number), getString(R.string.safety_dial_on_desc), R.drawable.ic_p_link,
+        toggle(s, getString(R.string.safety_dial_on, number), getString(R.string.safety_dial_on_desc), WaitingIcons.DIALPAD,
                 on, v -> {
                     if (!succeeded(main(FeatSafety.M_DIAL, args("on", v)))) return false;
                     if (v) {

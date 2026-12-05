@@ -24,8 +24,9 @@
     <string name="safety_hero_back">Bring back</string>
     <!-- max 14: button on the Emergencies page; ends border mode or repair-shop mode -->
     <string name="safety_hero_end">End</string>
-    <!-- max 14: button on the Emergencies page; freezes the apps on the emergency list and locks -->
-    <string name="safety_hero_hide">Hide apps now</string>
+    <!-- max 20: button on the Emergencies page; freezes the apps on the emergency list and locks.
+         The same words as safety_panic_now: one action, one name -->
+    <string name="safety_hero_hide">Hide apps and lock</string>
     <!-- max 40: put before how long a mode has been on. %1$s: a date and time -->
     <string name="safety_on_since">On since %1$s</string>
     <!-- max 40: added to a state when a trigger deletes the work profile instead of hiding apps -->
@@ -61,7 +62,7 @@
     <string name="safety_apps_title">Apps to hide in an emergency</string>
     <string name="safety_apps_all">All your work apps</string>
     <string name="safety_apps_choose">Only the apps I choose</string>
-    <string name="safety_apps_desc">Border mode, the panic button, the theft triggers, the duress code and repair-shop mode freeze these apps. Frozen apps vanish from the launcher and cannot run until they are unfrozen. The keyboard you type with is never frozen.</string>
+    <string name="safety_apps_desc">Border mode, the panic button, the theft triggers, the emergency code and repair-shop mode freeze these apps. Frozen apps vanish from the launcher and cannot run until they are unfrozen. The keyboard you type with is never frozen.</string>
 
     <!-- Border and protest mode -->
     <string name="safety_border">Border and protest mode</string>
@@ -79,7 +80,7 @@
 
     <!-- Panic button -->
     <string name="safety_panic">Panic button</string>
-    <string name="safety_panic_now">Hide the apps and lock now</string>
+    <string name="safety_panic_now">Hide apps and lock</string>
     <string name="safety_panic_now_desc">The same as a panic signal from another app</string>
     <!-- max 70 -->
     <string name="safety_panic_now_desc_short">Freezes your emergency list and locks work apps</string>
@@ -115,7 +116,7 @@
     <string name="safety_wipe_title">Delete the work profile?</string>
     <string name="safety_wipe_yes">Yes, delete everything</string>
     <string name="safety_wipe_panic_confirm">When the connected panic app sends its signal, the work profile and everything in it (apps, their data, photos and files) will be deleted at once, without another question. It cannot be undone.</string>
-    <string name="safety_wipe_duress_confirm">When the duress code is typed, the work profile and everything in it (apps, their data, photos and files) will be deleted at once, without another question. It cannot be undone.</string>
+    <string name="safety_wipe_duress_confirm">When the emergency code is typed, the work profile and everything in it (apps, their data, photos and files) will be deleted at once, without another question. It cannot be undone.</string>
     <plurals name="safety_wipe_deadman_confirm_n">
         <item quantity="one">If the phone is not unlocked for %1$d day, the work profile and everything in it will be deleted. Shelter warns a day before. It cannot be undone.</item>
         <item quantity="other">If the phone is not unlocked for %1$d days, the work profile and everything in it will be deleted. Shelter warns a day before. It cannot be undone.</item>
@@ -143,7 +144,7 @@
     <string name="safety_reason_usb">a computer was connected while locked</string>
     <string name="safety_reason_unlocks">too many wrong unlocks</string>
     <string name="safety_reason_deadman">no unlock for days</string>
-    <string name="safety_reason_duress">the duress code</string>
+    <string name="safety_reason_duress">the emergency code</string>
     <string name="safety_reason_panic">the panic button</string>
     <string name="safety_reason_panicapp">a panic app\'s signal</string>
     <string name="safety_reaction_notice_title">Shelter hid your work apps</string>
@@ -177,12 +178,12 @@
     <string name="safety_intruder_notice_main">Failed attempts to open Shelter: %1$d, the last one %2$s.</string>
 
     <!-- Duress code -->
-    <string name="safety_duress">Duress code</string>
+    <string name="safety_duress">Emergency code</string>
     <string name="safety_duress_calc_first">Set up the calculator disguise first</string>
     <!-- max 32: shorter safety_duress_calc_first -->
     <string name="safety_duress_calc_first_short">Set up the calculator first</string>
-    <string name="safety_duress_calc_first_desc">The duress code works in the calculator (Look, Disguise)</string>
-    <string name="safety_duress_code">Duress code</string>
+    <string name="safety_duress_calc_first_desc">The emergency code works in the calculator (Look, Disguise)</string>
+    <string name="safety_duress_code">Emergency code</string>
     <string name="safety_duress_code_set">Set. Tap to change or remove it.</string>
     <!-- max 70: the duress code is set (also the state of its section) -->
     <string name="safety_duress_code_set_short">Set</string>
@@ -190,7 +191,7 @@
     <string name="safety_duress_change">Change it</string>
     <string name="safety_duress_remove">Remove it</string>
     <!-- max 40: question before the duress code is removed -->
-    <string name="safety_duress_remove_title">Remove the duress code?</string>
+    <string name="safety_duress_remove_title">Remove the emergency code?</string>
     <!-- max 160 -->
     <string name="safety_duress_remove_text">Typing it in the calculator will no longer hide your apps.</string>
     <!-- max 40: state of the Duress code section while the calculator disguise is not set up -->
@@ -198,13 +199,13 @@
     <!-- max 32: row that opens the calculator disguise in Look and feel -->
     <string name="safety_duress_link">Calculator disguise</string>
     <!-- max 70 -->
-    <string name="safety_duress_link_desc">Where you set the calculator and its real code</string>
+    <string name="safety_duress_link_desc">Set up the calculator and its real code</string>
     <string name="safety_duress_hint">3 to 15 digits, not the real code</string>
     <string name="safety_duress_does">When it is typed</string>
-    <string name="safety_duress_desc">If someone makes you open the calculator, type the duress code and \"=\" instead of the real one. The calculator just shows the number, while in the background the apps are hidden and the work profile locked (or deleted, if you chose that). When the work profile shares the phone\'s lock, locking it would turn the whole screen off, so it is locked the next time the screen goes off instead. It only works in Shelter\'s calculator: the phone\'s own lock screen never tells apps what was typed.</string>
+    <string name="safety_duress_desc">If someone makes you open the calculator, type the emergency code and \"=\" instead of the real one. The calculator just shows the number, while in the background the apps are hidden and the work profile locked (or deleted, if you chose that). When the work profile shares the phone\'s lock, locking it would turn the whole screen off, so it is locked the next time the screen goes off instead. It only works in Shelter\'s calculator: the phone\'s own lock screen never tells apps what was typed.</string>
     <string name="safety_duress_needs_calculator">Set the calculator\'s own code first (Shelter Plus, Look, Disguise).</string>
-    <string name="safety_duress_short">The duress code must be 3 to 15 digits.</string>
-    <string name="safety_duress_same">The duress code must differ from the calculator\'s code.</string>
+    <string name="safety_duress_short">The emergency code must be 3 to 15 digits.</string>
+    <string name="safety_duress_same">The emergency code must differ from the calculator\'s code.</string>
 
     <!-- Repair-shop mode -->
     <string name="safety_repair">Repair-shop mode</string>
@@ -291,7 +292,7 @@
     <string name="safety_travel_delete_profile">Delete the work profile</string>
     <string name="safety_travel_delete_profile_desc">Opens Shelter\'s own two-step delete, which offers to copy files out first</string>
     <!-- max 70 -->
-    <string name="safety_travel_delete_profile_desc_short">Shelter\'s own delete, which offers to copy files out first</string>
+    <string name="safety_travel_delete_profile_desc_short">Deletes all work apps. You can copy your files out first</string>
     <string name="safety_travel_unpack">Rebuild after the trip</string>
     <string name="safety_travel_unpack_desc">Once the work profile is set up again: apps, settings, and a list of accounts to sign in to</string>
     <!-- max 70 -->
@@ -319,7 +320,7 @@
 
     <!-- If I don't unlock for days (was: dead-man's switch) -->
     <string name="safety_deadman">If I don\'t unlock for days</string>
-    <string name="safety_deadman_days">If the phone is not unlocked for</string>
+    <string name="safety_deadman_days">Days without unlocking</string>
     <string name="safety_deadman_then">Then</string>
     <string name="safety_deadman_desc">Unlocking the phone, or opening this page, resets the count. Shelter warns a day before, and acts only once the warning has been up for half a day. Needs Shelter\'s background helper in the work profile. After a restart the work profile stays encrypted until it is unlocked, so it is safe meanwhile.</string>
     <string name="safety_deadman_warning_title">Unlock your phone soon</string>
@@ -327,8 +328,8 @@
     <string name="safety_deadman_warning_wipe">Your phone has not been unlocked for a long time. Unlock it within a day, or Shelter deletes the work profile (set on Shelter\'s Emergencies page).</string>
 
     <!-- Name shown as manager (was: cover name) -->
-    <string name="safety_cover">Name shown as manager</string>
-    <string name="safety_cover_name">Name of the organisation</string>
+    <string name="safety_cover">Company name</string>
+    <string name="safety_cover_name">Company name Android shows</string>
     <string name="safety_cover_none">None</string>
     <string name="safety_cover_hint">For example: Northwind Logistics</string>
     <string name="safety_cover_desc">Android shows this name as the manager of the work profile (\"managed by …\" in its settings), so the profile reads as an ordinary work profile. Leave it empty to remove it.</string>
