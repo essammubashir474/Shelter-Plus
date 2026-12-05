@@ -592,7 +592,6 @@
     <string name="update_this">這支手機</string>
     <string name="update_installed">已安裝：%1$s</string>
     <string name="update_check">檢查更新</string>
-    <string name="update_check_desc">向 GitHub 查詢最新版本</string>
     <string name="update_checking">正在檢查…</string>
     <string name="update_latest">你使用的是最新版本</string>
     <string name="update_latest_desc">GitHub 上的最新版本是 %1$s。輕觸即可再次檢查。</string>

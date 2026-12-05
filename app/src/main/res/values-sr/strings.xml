@@ -73,7 +73,6 @@
     <string name="settings_about">О апликацији</string>
     <string name="settings_version">Верзија</string>
     <string name="settings_source_code">Изворни код</string>
-    <string name="settings_translate">Превод</string>
     <string name="settings_bug_report">Пријава грешке / Праћење проблема</string>
     <string name="provision_finished">Подешавање Шелтера је завршено. Сада поново покрећемо Шелтер. Ако се Шелтер није покренуо аутоматски, можете га поново покренути из покретача.</string>
     <string name="msg_device_unsupported">Дозвола је одбијена или уређај није подржан</string>

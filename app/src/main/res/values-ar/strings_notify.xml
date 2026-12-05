@@ -124,9 +124,7 @@
     <string name="fn_call_warn">تستحق نظرة</string>
     <string name="fn_call_ok">كل شيء سليم</string>
     <string name="fn_call_info">من المفيد معرفته</string>
-    <string name="fn_call_more">المزيد</string>
     <string name="fn_call_again">الفحص مجددًا</string>
-    <string name="fn_call_again_desc">بعد أي تغيير، أو بعد مكالمة تجريبية</string>
     <string name="fn_call_fixed">تم</string>
     <string name="fn_call_needs_shizuku">يحتاج هذا إلى تشغيل Shizuku والسماح به لـ Shelter.</string>
     <string name="fn_call_manual_title">غيّره في إعدادات التطبيق</string>
@@ -192,7 +190,6 @@
     <string name="fn_sound_name_notification">صوت الإشعارات</string>
     <string name="fn_sound_name_ringtone">نغمة الرنين</string>
     <string name="fn_sound_name_alarm">صوت المنبّه</string>
-    <string name="fn_sound_follows">يتبع أصوات الملف الشخصي</string>
     <string name="fn_sound_system">إعدادات الصوت في الهاتف</string>
     <string name="fn_sound_system_desc">في بعض الهواتف يوجد هناك «أصوات الملف الشخصي للعمل»</string>
     <string name="fn_sound_desc">اعرف من أي جانب جاءت الرسالة: تطبيقات العمل التي تستخدم الصوت الافتراضي تشغّل هذا الصوت. إذا كان الملف الشخصي للعمل يستخدم أصوات الملف الشخصي، فأوقف «استخدام أصوات الملف الشخصي» في إعدادات الصوت بالهاتف أولًا: بعض الهواتف لا توقفه من تلقاء نفسها.</string>

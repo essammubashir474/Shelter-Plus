@@ -583,7 +583,6 @@
     <string name="update_this">Этот телефон</string>
     <string name="update_installed">Установлено: %1$s</string>
     <string name="update_check">Проверить обновления</string>
-    <string name="update_check_desc">Узнаёт у GitHub самую новую версию</string>
     <string name="update_checking">Проверка…</string>
     <string name="update_latest">У вас самая новая версия</string>
     <string name="update_latest_desc">Самая новая на GitHub — %1$s. Нажмите, чтобы проверить ещё раз.</string>

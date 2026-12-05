@@ -541,7 +541,6 @@
     <string name="guide_perm_apps_why">کچھ فونز (MIUI، MagicOS) ایپس کی فہرست اس اجازت کے پیچھے چھپاتے ہیں؛ آپ کی ایپس دکھانے کے لیے Shelter کو یہ چاہیے</string>
     <string name="guide_perm_shizuku">Shizuku</string>
     <string name="guide_perm_shizuku_why">صرف اگر آپ Shizuku استعمال کریں: ان اضافی سہولتوں کے لیے جنہیں اس کی ضرورت ہے، جیسے بغیر پوچھے کلون کرنا</string>
-    <string name="guide_packs_open">تیار سیٹ اپ</string>
     <string name="guide_lock_phone_first">پہلے Android فون کا اسکرین لاک مانگتا ہے۔ اس کے بعد آپ دفتری ایپس کو ان کا اپنا لاک دے سکتے ہیں۔</string>
     <string name="guide_screen_apps_work_tab">پھر اوپر دفتری ٹیب پر ٹیپ کریں۔</string>
     <string name="guide_listeners_missing">آپ کے فون میں دفتری ایپس کے لیے ایسی کوئی اسکرین نہیں۔ اس کی جگہ Shelter کا اطلاعات والا صفحہ یہ رسائی مانگ سکتا ہے۔</string>

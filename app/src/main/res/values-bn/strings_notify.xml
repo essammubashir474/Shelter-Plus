@@ -106,9 +106,7 @@
     <string name="fn_call_warn">একবার দেখে নিন</string>
     <string name="fn_call_ok">সব ঠিক আছে</string>
     <string name="fn_call_info">জেনে রাখুন</string>
-    <string name="fn_call_more">আরও</string>
     <string name="fn_call_again">আবার পরীক্ষা করুন</string>
-    <string name="fn_call_again_desc">কিছু বদলানোর পর, বা পরীক্ষামূলক কলের পর</string>
     <string name="fn_call_fixed">হয়ে গেছে</string>
     <string name="fn_call_needs_shizuku">এর জন্য Shizuku লাগবে, চালু অবস্থায় এবং Shelter-কে অনুমতি দেওয়া।</string>
     <string name="fn_call_manual_title">অ্যাপের সেটিংসে বদলান</string>
@@ -174,7 +172,6 @@
     <string name="fn_sound_name_notification">বিজ্ঞপ্তির শব্দ</string>
     <string name="fn_sound_name_ringtone">রিংটোন</string>
     <string name="fn_sound_name_alarm">অ্যালার্মের শব্দ</string>
-    <string name="fn_sound_follows">ব্যক্তিগত প্রোফাইলের শব্দ মেনে চলে</string>
     <string name="fn_sound_system">ফোনের শব্দের সেটিংস</string>
     <string name="fn_sound_system_desc">কিছু ফোনে সেখানে “Work profile sounds” (অফিস প্রোফাইলের শব্দ) থাকে</string>
     <string name="fn_sound_desc">শুনেই বুঝুন মেসেজ কোন দিক থেকে এল: ডিফল্ট শব্দ ব্যবহার করা অফিস অ্যাপ এটি বাজায়। অফিস প্রোফাইল ব্যক্তিগত প্রোফাইলের শব্দ ব্যবহার করলে আগে ফোনের শব্দের সেটিংসে “Use personal profile sounds” (ব্যক্তিগত প্রোফাইলের শব্দ ব্যবহার করুন) বন্ধ করুন: কিছু ফোন নিজে থেকে এটি বন্ধ করে না।</string>

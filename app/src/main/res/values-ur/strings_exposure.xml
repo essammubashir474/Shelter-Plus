@@ -66,7 +66,6 @@
     <string name="exposure_door_remote_desc">کسی اور کو یہ فون دیکھنے یا چلانے دیتی ہے۔ اگر آپ اسے استعمال نہیں کرتے تو ان انسٹال کرنے کے لیے ٹیپ کریں۔</string>
     <string name="exposure_door_stalker_app">معلوم جاسوسی ایپ: %1$s</string>
     <string name="exposure_stalker_advice">یہ ایپ جاسوسی ایپس کی عوامی فہرست میں ہے۔ ہو سکتا ہے کوئی اس کے ذریعے اس فون پر نظر رکھ رہا ہو۔\n\nاسے ہٹانے سے انسٹال کرنے والے کو خبر ہو سکتی ہے۔ اگر آپ کو خطرہ ہو سکتا ہے تو ہٹانے سے پہلے کسی مددگار ادارے سے بات کریں، اور تب تک نجی چیزیں دفتری پروفائل کے اندر رکھیں۔</string>
-    <string name="exposure_personal_kb">آپ کا ذاتی کی بورڈ</string>
     <string name="exposure_screen_block">اسکرین شیئرنگ میں دفتری ایپس کالی دکھیں</string>
     <string name="exposure_screen_block_desc">اسکرین شیئرنگ، ریکارڈنگ اور اسکرین شاٹس میں دفتری ایپس نہیں آ سکتیں</string>
     <string name="exposure_widgets">ذاتی ہوم اسکرین پر دفتری ویجٹس</string>

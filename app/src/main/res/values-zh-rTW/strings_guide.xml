@@ -4,7 +4,6 @@
     <!-- ==== 頁面 ==== -->
     <string name="guide_intro">依你的需要設定工作資料夾，確認手機能讓它正常運作，並看看 Shelter 本身做了什麼。</string>
     <string name="guide_packs_section">國家與旅行</string>
-    <string name="guide_packs_open">現成的設定組合</string>
     <string name="guide_phone_section">你的手機</string>
     <string name="guide_keep_section">兩個資料夾之間的共用</string>
     <string name="guide_trust_section">信任</string>

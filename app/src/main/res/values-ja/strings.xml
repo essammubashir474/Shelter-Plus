@@ -40,7 +40,6 @@
     <string name="settings_about">このアプリについて</string>
     <string name="settings_version">バージョン</string>
     <string name="settings_source_code">ソースコード</string>
-    <string name="settings_translate">翻訳</string>
     <string name="settings_interaction">対話型</string>
     <string name="settings_auto_freeze_delay">自動凍結する時間</string>
     <string name="show_all_warning">リストから非表示になっているアプリを操作すると、クラッシュや予期せぬ動作を引き起こす可能性があります。この機能は、ベンダーによって欠陥のあるカスタマイズされたROMがデフォルトで作業プロファイルで必要なシステムアプリをすべて有効にしていない場合に便利です。自己責任で続行してください。</string>

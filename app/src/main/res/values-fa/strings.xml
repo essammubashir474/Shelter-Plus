@@ -94,7 +94,6 @@
     <string name="settings_about">درباره</string>
     <string name="settings_version">نسخه</string>
     <string name="settings_source_code">سورس کد</string>
-    <string name="settings_translate">ترجمه</string>
     <string name="settings_bug_report">گزارش مشکلات / ردیاب مشکلات</string>
     <string name="provision_finished">راه‌اندازی شلتر انجام شد. اکنون شلتر را ریستارت میکنیم. اگر برنامه به طور خودکار باز نشد، دوباره آن را باز کنید.</string>
     <string name="msg_device_unsupported">نبود دسترسی یا دستگار ناسازگار</string>

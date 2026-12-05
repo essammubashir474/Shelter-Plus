@@ -573,7 +573,6 @@
     <string name="update_this">یہ فون</string>
     <string name="update_installed">انسٹال شدہ: %1$s</string>
     <string name="update_check">اپ ڈیٹ کی جانچ کریں</string>
-    <string name="update_check_desc">GitHub سے تازہ ترین ورژن پوچھتا ہے</string>
     <string name="update_checking">جانچ ہو رہی ہے…</string>
     <string name="update_latest">آپ کے پاس تازہ ترین ورژن ہے</string>
     <string name="update_latest_desc">GitHub پر تازہ ترین %1$s ہے۔ دوبارہ جانچنے کے لیے ٹیپ کریں۔</string>

@@ -70,7 +70,6 @@
     <string name="exposure_door_remote_desc">किसी दूसरे व्यक्ति को यह फ़ोन देखने या चलाने देता है। अगर आप इसे इस्तेमाल नहीं करते, तो अनइंस्टॉल करने के लिए टैप करें।</string>
     <string name="exposure_door_stalker_app">जाना-माना जासूसी ऐप: %1$s</string>
     <string name="exposure_stalker_advice">यह ऐप जासूसी ऐप की सार्वजनिक सूची में है। हो सकता है कोई इससे इस फ़ोन पर नज़र रख रहा हो।\n\nइसे हटाने से इसे इंस्टॉल करने वाले को चेतावनी मिल सकती है। अगर आप खतरे में हो सकते हैं, तो हटाने से पहले किसी सहायता सेवा से बात करें, और तब तक निजी चीज़ें वर्क प्रोफ़ाइल के अंदर रखें।</string>
-    <string name="exposure_personal_kb">आपका निजी कीबोर्ड</string>
     <string name="exposure_screen_block">स्क्रीन शेयरिंग में वर्क ऐप काले दिखें</string>
     <string name="exposure_screen_block_desc">स्क्रीन शेयरिंग, रिकॉर्डिंग और स्क्रीनशॉट वर्क ऐप को कैप्चर नहीं कर सकते</string>
     <string name="exposure_widgets">निजी होम स्क्रीन पर वर्क विजेट</string>

@@ -65,7 +65,6 @@
     <string name="settings_version">Versión</string>
     <string name="settings_source_code">Código fuente</string>
     <string name="settings_source_code_desc">La app en la que se basa Shelter Plus</string>
-    <string name="settings_translate">Traducir</string>
     <string name="settings_translate_desc">Corrige el texto en tu idioma</string>
     <string name="settings_bug_report">Informar de un problema</string>
     <string name="shortcut_create_success">Acceso directo creado en tu lanzador de aplicaciones.</string>

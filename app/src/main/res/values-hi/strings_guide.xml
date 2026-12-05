@@ -541,7 +541,6 @@
     <string name="guide_perm_apps_why">कुछ फ़ोन (MIUI, MagicOS) ऐप की सूची इस अनुमति के पीछे छिपाते हैं; आपके ऐप दिखाने के लिए Shelter को इसकी ज़रूरत है</string>
     <string name="guide_perm_shizuku">Shizuku</string>
     <string name="guide_perm_shizuku_why">सिर्फ़ अगर आप Shizuku इस्तेमाल करते हैं: उन अतिरिक्त सुविधाओं के लिए जिन्हें इसकी ज़रूरत है, जैसे बिना पूछे क्लोन करना</string>
-    <string name="guide_packs_open">तैयार सेटअप</string>
     <string name="guide_lock_phone_first">Android पहले फ़ोन का स्क्रीन लॉक मांगता है। उसके बाद आप वर्क ऐप को उनका अपना लॉक दे सकते हैं।</string>
     <string name="guide_screen_apps_work_tab">फिर ऊपर वर्क टैब पर टैप करें।</string>
     <string name="guide_listeners_missing">आपके फ़ोन में वर्क ऐप के लिए ऐसी कोई स्क्रीन नहीं है। इसके बजाय Shelter का सूचनाएं पेज यह ऐक्सेस मांग सकता है।</string>

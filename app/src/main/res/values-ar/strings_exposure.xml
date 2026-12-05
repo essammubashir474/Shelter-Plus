@@ -74,7 +74,6 @@
     <string name="exposure_door_remote_desc">يتيح لشخص آخر رؤية هذا الهاتف أو التحكم فيه. انقر لإلغاء تثبيته إن كنت لا تستخدمه.</string>
     <string name="exposure_door_stalker_app">تطبيق تجسس معروف: %1$s</string>
     <string name="exposure_stalker_advice">هذا التطبيق موجود في القائمة العامة لتطبيقات التجسس. قد يراقب أحدٌ هذا الهاتف من خلاله.\n\nإزالته قد تنبّه الشخص الذي ثبّته. إن كنت قد تكون في خطر، فتحدّث إلى خدمة دعم قبل إزالته، واحتفظ بأشيائك الخاصة داخل الملف الشخصي للعمل في الأثناء.</string>
-    <string name="exposure_personal_kb">لوحة مفاتيحك الشخصية</string>
     <string name="exposure_screen_block">مشاركة الشاشة ترى تطبيقات العمل سوداء</string>
     <string name="exposure_screen_block_desc">لا يمكن لمشاركة الشاشة أو التسجيل أو لقطات الشاشة التقاط تطبيقات العمل</string>
     <string name="exposure_widgets">أدوات العمل على الشاشة الرئيسية الشخصية</string>

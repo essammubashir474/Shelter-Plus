@@ -104,9 +104,7 @@
     <string name="fn_call_warn">ایک نظر دیکھ لیں</string>
     <string name="fn_call_ok">سب ٹھیک ہے</string>
     <string name="fn_call_info">جاننا اچھا ہے</string>
-    <string name="fn_call_more">مزید</string>
     <string name="fn_call_again">دوبارہ جانچیں</string>
-    <string name="fn_call_again_desc">کسی تبدیلی، یا ٹیسٹ کال کے بعد</string>
     <string name="fn_call_fixed">ہو گیا</string>
     <string name="fn_call_needs_shizuku">اس کے لیے Shizuku چاہیے، جو چل رہا ہو اور Shelter کو اجازت دے چکا ہو۔</string>
     <string name="fn_call_manual_title">اسے ایپ کی ترتیبات میں بدلیں</string>
@@ -172,7 +170,6 @@
     <string name="fn_sound_name_notification">اطلاع کی آواز</string>
     <string name="fn_sound_name_ringtone">رنگ ٹون</string>
     <string name="fn_sound_name_alarm">الارم کی آواز</string>
-    <string name="fn_sound_follows">ذاتی پروفائل کی آوازوں کے مطابق</string>
     <string name="fn_sound_system">فون کی آواز کی ترتیبات</string>
     <string name="fn_sound_system_desc">کچھ فونز میں وہاں “دفتری پروفائل کی آوازیں” کا آپشن ہوتا ہے</string>
     <string name="fn_sound_desc">سن کر جانیں کہ پیغام کس طرف سے آیا: جو دفتری ایپس ڈیفالٹ آواز استعمال کرتی ہیں، وہ یہ آواز بجاتی ہیں۔ اگر دفتری پروفائل ذاتی پروفائل کی آوازیں استعمال کرتی ہے تو پہلے فون کی آواز کی ترتیبات میں “ذاتی پروفائل کی آوازیں استعمال کریں” بند کریں: کچھ فون اسے خود بند نہیں کرتے۔</string>

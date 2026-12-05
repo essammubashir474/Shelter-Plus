@@ -104,9 +104,7 @@
     <string name="fn_call_warn">Bakmaya değer</string>
     <string name="fn_call_ok">Her şey yolunda</string>
     <string name="fn_call_info">Bilmekte fayda var</string>
-    <string name="fn_call_more">Daha fazla</string>
     <string name="fn_call_again">Yeniden kontrol et</string>
-    <string name="fn_call_again_desc">Bir değişiklikten veya deneme aramasından sonra</string>
     <string name="fn_call_fixed">Tamamlandı</string>
     <string name="fn_call_needs_shizuku">Bunun için Shizuku\'nun çalışıyor olması ve Shelter\'a izin vermesi gerekir.</string>
     <string name="fn_call_manual_title">Uygulamanın ayarlarından değiştir</string>
@@ -172,7 +170,6 @@
     <string name="fn_sound_name_notification">bildirim sesi</string>
     <string name="fn_sound_name_ringtone">zil sesi</string>
     <string name="fn_sound_name_alarm">alarm sesi</string>
-    <string name="fn_sound_follows">Kişisel profilin seslerini izler</string>
     <string name="fn_sound_system">Telefonun ses ayarları</string>
     <string name="fn_sound_system_desc">Bazı telefonlarda orada \"İş profili sesleri\" bulunur</string>
     <string name="fn_sound_desc">Mesajın hangi taraftan geldiğini duyun: varsayılan sesi kullanan iş uygulamaları bu sesi çalar. İş profili kişisel profilin seslerini kullanıyorsa önce telefonun ses ayarlarında \"Kişisel profil seslerini kullan\" seçeneğini kapatın: bazı telefonlar bunu kendiliğinden kapatmaz.</string>

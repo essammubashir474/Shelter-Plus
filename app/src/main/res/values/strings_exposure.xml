@@ -70,7 +70,6 @@
     <string name="exposure_door_remote_desc">Lets another person see or control this phone. Tap to uninstall it if you do not use it.</string>
     <string name="exposure_door_stalker_app">Known spy app: %1$s</string>
     <string name="exposure_stalker_advice">This app is on the public list of spy apps. Someone may be watching this phone with it.\n\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service before you remove it, and keep private things inside the work profile meanwhile.</string>
-    <string name="exposure_personal_kb">Your personal keyboard</string>
     <string name="exposure_screen_block">Screen sharing sees black over work apps</string>
     <string name="exposure_screen_block_desc">Screen sharing, recording and screenshots cannot capture work apps</string>
     <string name="exposure_widgets">Work widgets on the personal home screen</string>

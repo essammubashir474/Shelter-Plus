@@ -575,7 +575,6 @@
     <string name="update_this">Bu telefon</string>
     <string name="update_installed">Yüklü: %1$s</string>
     <string name="update_check">Güncellemeleri denetle</string>
-    <string name="update_check_desc">GitHub\'a en yeni sürümü sorar</string>
     <string name="update_checking">Denetleniyor…</string>
     <string name="update_latest">En yeni sürümü kullanıyorsunuz</string>
     <string name="update_latest_desc">GitHub\'daki en yeni sürüm: %1$s. Yeniden denetlemek için dokunun.</string>

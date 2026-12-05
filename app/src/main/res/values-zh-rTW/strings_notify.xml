@@ -101,9 +101,7 @@
     <string name="fn_call_warn">值得一看</string>
     <string name="fn_call_ok">一切正常</string>
     <string name="fn_call_info">值得知道</string>
-    <string name="fn_call_more">更多</string>
     <string name="fn_call_again">再檢查一次</string>
-    <string name="fn_call_again_desc">在變更設定或測試來電之後</string>
     <string name="fn_call_fixed">完成</string>
     <string name="fn_call_needs_shizuku">這需要 Shizuku 正在執行，並已允許 Shelter 使用。</string>
     <string name="fn_call_manual_title">在應用程式的設定中變更</string>
@@ -169,7 +167,6 @@
     <string name="fn_sound_name_notification">通知音效</string>
     <string name="fn_sound_name_ringtone">鈴聲</string>
     <string name="fn_sound_name_alarm">鬧鐘音效</string>
-    <string name="fn_sound_follows">跟隨個人資料夾的音效</string>
     <string name="fn_sound_system">手機的音效設定</string>
     <string name="fn_sound_system_desc">有些手機在那裡有「工作資料夾音效」</string>
     <string name="fn_sound_desc">聽音效就知道訊息來自哪一邊：使用預設音效的工作應用程式會播放這個音效。如果工作資料夾使用個人資料夾的音效，請先在手機的音效設定中關閉「使用個人資料夾音效」：有些手機不會自動關閉。</string>

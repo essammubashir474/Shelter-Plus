@@ -70,7 +70,6 @@
     <string name="exposure_door_remote_desc">Başka birinin bu telefonu görmesini veya kontrol etmesini sağlar. Kullanmıyorsanız kaldırmak için dokunun.</string>
     <string name="exposure_door_stalker_app">Bilinen casus uygulama: %1$s</string>
     <string name="exposure_stalker_advice">Bu uygulama herkese açık casus uygulama listesinde. Biri bu telefonu onunla izliyor olabilir.\n\nOnu kaldırmak, yükleyen kişiyi uyarabilir. Tehlikede olabilirseniz kaldırmadan önce bir destek hizmetiyle konuşun ve bu arada özel şeylerinizi iş profilinde tutun.</string>
-    <string name="exposure_personal_kb">Kişisel klavyeniz</string>
     <string name="exposure_screen_block">Ekran paylaşımında iş uygulamaları siyah görünsün</string>
     <string name="exposure_screen_block_desc">Ekran paylaşımı, ekran kaydı ve ekran görüntüleri iş uygulamalarını yakalayamaz</string>
     <string name="exposure_widgets">Kişisel ana ekranda iş widget\'ları</string>

@@ -70,7 +70,6 @@
     <string name="exposure_door_remote_desc">এটি দিয়ে অন্য কেউ এই ফোন দেখতে বা নিয়ন্ত্রণ করতে পারে। ব্যবহার না করলে আনইনস্টল করতে ট্যাপ করুন।</string>
     <string name="exposure_door_stalker_app">পরিচিত স্পাই অ্যাপ: %1$s</string>
     <string name="exposure_stalker_advice">এই অ্যাপটি স্পাই অ্যাপের পাবলিক তালিকায় আছে। কেউ হয়তো এটি দিয়ে এই ফোনে নজর রাখছে।\n\nএটি সরালে যে ইনস্টল করেছে, সে সতর্ক হয়ে যেতে পারে। আপনি বিপদে থাকতে পারলে সরানোর আগে কোনো সহায়তা সংস্থার সঙ্গে কথা বলুন, আর ততক্ষণ গোপন জিনিস অফিস প্রোফাইলের ভেতরে রাখুন।</string>
-    <string name="exposure_personal_kb">আপনার ব্যক্তিগত কীবোর্ড</string>
     <string name="exposure_screen_block">স্ক্রিন শেয়ারিংয়ে অফিস অ্যাপ কালো দেখায়</string>
     <string name="exposure_screen_block_desc">স্ক্রিন শেয়ারিং, রেকর্ডিং আর স্ক্রিনশটে অফিস অ্যাপ ধরা পড়ে না</string>
     <string name="exposure_widgets">ব্যক্তিগত হোম স্ক্রিনে অফিসের উইজেট</string>

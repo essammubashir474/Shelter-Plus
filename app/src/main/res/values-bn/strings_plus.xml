@@ -606,7 +606,6 @@
     <string name="update_this">এই ফোন</string>
     <string name="update_installed">ইনস্টল করা আছে: %1$s</string>
     <string name="update_check">আপডেট আছে কি না দেখুন</string>
-    <string name="update_check_desc">GitHub-এর কাছে সর্বশেষ সংস্করণ জানতে চায়</string>
     <string name="update_checking">দেখা হচ্ছে…</string>
     <string name="update_latest">আপনার কাছে সর্বশেষ সংস্করণ আছে</string>
     <string name="update_latest_desc">GitHub-এ সর্বশেষ হলো %1$s। আবার দেখতে ট্যাপ করুন।</string>

@@ -108,9 +108,7 @@
     <string name="fn_call_warn">Worth a look</string>
     <string name="fn_call_ok">All good</string>
     <string name="fn_call_info">Good to know</string>
-    <string name="fn_call_more">More</string>
     <string name="fn_call_again">Check again</string>
-    <string name="fn_call_again_desc">After a change, or after a test call</string>
     <string name="fn_call_fixed">Done</string>
     <string name="fn_call_needs_shizuku">This needs Shizuku, running and allowed for Shelter.</string>
     <string name="fn_call_manual_title">Change it in the app\'s settings</string>
@@ -176,7 +174,6 @@
     <string name="fn_sound_name_notification">notification sound</string>
     <string name="fn_sound_name_ringtone">ringtone</string>
     <string name="fn_sound_name_alarm">alarm sound</string>
-    <string name="fn_sound_follows">Follows the personal profile\'s sounds</string>
     <string name="fn_sound_system">The phone\'s sound settings</string>
     <string name="fn_sound_system_desc">Some phones have \"Work profile sounds\" there</string>
     <string name="fn_sound_desc">Hear which side a message came from: work apps that use the default sound play this one. If the work profile uses the personal profile\'s sounds, switch \"Use personal profile sounds\" off in the phone\'s sound settings first: some phones do not switch it off by themselves.</string>

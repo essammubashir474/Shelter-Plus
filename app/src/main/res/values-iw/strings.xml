@@ -84,7 +84,6 @@
     <string name="settings_dont_freeze_foreground">דלג על אפליקציות חזית</string>
     <string name="settings_about">אודות</string>
     <string name="settings_version">גירסה</string>
-    <string name="settings_translate">תרגם</string>
     <string name="settings_bug_report">דוח באגים / מעקב אחר בעיות</string>
     <string name="work_profile_provision_failed">לא ניתן להקצות פרופיל עבודה. תוכל לנסות שוב על ידי הפעלה מחדש של Shelter.</string>
     <string name="uninstall_success">היישום \"%s\" הוסר בהצלחה</string>

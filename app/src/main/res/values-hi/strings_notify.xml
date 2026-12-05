@@ -104,9 +104,7 @@
     <string name="fn_call_warn">देखने लायक</string>
     <string name="fn_call_ok">सब ठीक है</string>
     <string name="fn_call_info">जानने लायक</string>
-    <string name="fn_call_more">और</string>
     <string name="fn_call_again">फिर से जांचें</string>
-    <string name="fn_call_again_desc">कोई बदलाव करने के बाद, या टेस्ट कॉल के बाद</string>
     <string name="fn_call_fixed">हो गया</string>
     <string name="fn_call_needs_shizuku">इसके लिए Shizuku चाहिए: वह चल रहा हो और Shelter को उसकी अनुमति हो।</string>
     <string name="fn_call_manual_title">इसे ऐप की सेटिंग में बदलें</string>
@@ -172,7 +170,6 @@
     <string name="fn_sound_name_notification">सूचना की आवाज़</string>
     <string name="fn_sound_name_ringtone">रिंगटोन</string>
     <string name="fn_sound_name_alarm">अलार्म की आवाज़</string>
-    <string name="fn_sound_follows">निजी प्रोफ़ाइल की आवाज़ों के हिसाब से</string>
     <string name="fn_sound_system">फ़ोन की आवाज़ सेटिंग</string>
     <string name="fn_sound_system_desc">कुछ फ़ोन में वहां “वर्क प्रोफ़ाइल की आवाज़ें” सेटिंग होती है</string>
     <string name="fn_sound_desc">सुनकर जानें कि मैसेज किस तरफ़ से आया: डिफ़ॉल्ट आवाज़ इस्तेमाल करने वाले वर्क ऐप यह आवाज़ बजाते हैं। अगर वर्क प्रोफ़ाइल निजी प्रोफ़ाइल की आवाज़ें इस्तेमाल करती है, तो पहले फ़ोन की आवाज़ सेटिंग में “निजी प्रोफ़ाइल की आवाज़ें इस्तेमाल करें” बंद करें: कुछ फ़ोन इसे खुद बंद नहीं करते।</string>

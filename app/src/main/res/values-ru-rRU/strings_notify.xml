@@ -114,9 +114,7 @@
     <string name="fn_call_warn">Стоит проверить</string>
     <string name="fn_call_ok">Всё в порядке</string>
     <string name="fn_call_info">Полезно знать</string>
-    <string name="fn_call_more">Ещё</string>
     <string name="fn_call_again">Проверить снова</string>
-    <string name="fn_call_again_desc">После изменений или тестового звонка</string>
     <string name="fn_call_fixed">Готово</string>
     <string name="fn_call_needs_shizuku">Для этого нужен Shizuku: запущенный и с разрешением для Shelter.</string>
     <string name="fn_call_manual_title">Измените это в настройках приложения</string>
@@ -182,7 +180,6 @@
     <string name="fn_sound_name_notification">звук уведомлений</string>
     <string name="fn_sound_name_ringtone">мелодия звонка</string>
     <string name="fn_sound_name_alarm">звук будильника</string>
-    <string name="fn_sound_follows">Звуки как в личном профиле</string>
     <string name="fn_sound_system">Настройки звука телефона</string>
     <string name="fn_sound_system_desc">На некоторых телефонах там есть «Звуки рабочего профиля»</string>
     <string name="fn_sound_desc">Сразу слышно, из какого профиля сообщение: рабочие приложения со звуком по умолчанию будут играть этот. Если рабочий профиль использует звуки личного, сначала выключите «Использовать звуки личного профиля» в настройках звука телефона: некоторые телефоны не выключают это сами.</string>

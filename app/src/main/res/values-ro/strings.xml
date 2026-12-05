@@ -8,7 +8,6 @@
     <string name="settings_about">Despre</string>
     <string name="settings_version">Versiune</string>
     <string name="settings_source_code">Codul Sursa</string>
-    <string name="settings_translate">Traducere</string>
     <string name="settings_bug_report">Raportare eroare / Urmarirea erorilor</string>
     <string name="device_admin_toast">Trebuie sa permiteti permisiunea de Administrator Dispozitiv pentru ca Shelter sa funcționeze. Va rugam sa incercati din nou.</string>
     <string name="provision_still_pending">Va rugam sa asteptati in timp ce va pregătim profilul Shelter pentru dvs. …</string>

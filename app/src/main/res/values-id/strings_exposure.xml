@@ -69,7 +69,6 @@
     <string name="exposure_door_remote_desc">Memungkinkan orang lain melihat atau mengendalikan ponsel ini. Ketuk untuk mencopotnya jika tidak Anda pakai.</string>
     <string name="exposure_door_stalker_app">Aplikasi mata-mata yang dikenal: %1$s</string>
     <string name="exposure_stalker_advice">Aplikasi ini ada di daftar publik aplikasi mata-mata. Mungkin ada yang mengawasi ponsel ini dengannya.\n\nMenghapusnya bisa memberi tahu orang yang memasangnya. Jika Anda mungkin dalam bahaya, bicarakan dengan layanan pendampingan sebelum menghapusnya, dan sementara itu simpan hal-hal pribadi di dalam profil kerja.</string>
-    <string name="exposure_personal_kb">Keyboard pribadi Anda</string>
     <string name="exposure_screen_block">Berbagi layar hanya melihat hitam di aplikasi kerja</string>
     <string name="exposure_screen_block_desc">Berbagi layar, perekaman, dan screenshot tidak bisa menangkap aplikasi kerja</string>
     <string name="exposure_widgets">Widget kerja di layar utama pribadi</string>

@@ -77,7 +77,6 @@
     <string name="settings_block_contacts_searching">Ocultar contatos de trabalho dos apps pessoais</string>
     <string name="settings_block_contacts_searching_desc">Negar o acesso do perfil principal aos contatos no perfil de trabalho.</string>
     <string name="settings_source_code_desc">O app em que o Shelter Plus se baseia</string>
-    <string name="settings_translate">Traduzir</string>
     <string name="settings_translate_desc">Corrija o texto no seu idioma</string>
     <string name="settings_bug_report">Relatar um problema</string>
     <string name="request_storage_manager">O Shelter precisa ter acesso a <b>Todos os arquivos</b> para poder usar a Transferência de arquivos. Ative a permissão para <b>AMBOS</b> (Pessoal / Trabalho) apps do Shelter que aparecerão no diálogo após clicar no \"Ok\".</string>

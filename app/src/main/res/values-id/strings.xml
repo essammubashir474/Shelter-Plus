@@ -65,7 +65,6 @@
     <string name="settings_version">Versi</string>
     <string name="settings_source_code">Kode Sumber</string>
     <string name="settings_source_code_desc">Aplikasi yang menjadi dasar Shelter Plus</string>
-    <string name="settings_translate">Terjemah</string>
     <string name="settings_translate_desc">Perbaiki teks dalam bahasa Anda</string>
     <string name="settings_bug_report">Laporkan masalah</string>
     <string name="provision_finished">Profil kerja Anda sudah siap. Jika Shelter Plus tidak terbuka sendiri, buka dari layar utama.</string>

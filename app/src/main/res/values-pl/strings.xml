@@ -55,7 +55,6 @@
     <string name="settings_about">O aplikacji</string>
     <string name="settings_version">Wersja</string>
     <string name="settings_source_code">Kod źródłowy</string>
-    <string name="settings_translate">Przetłumacz</string>
     <string name="settings_bug_report">Zgłaszanie / śledzenie błędów</string>
     <string name="device_admin_toast">Aby Shelter działał, musisz nadać uprawnienia Administratora. Spróbuj ponownie.</string>
     <string name="provision_still_pending">Proszę poczekać, podczas gdy przygotowujemy dla Ciebie profil Shelter…</string>

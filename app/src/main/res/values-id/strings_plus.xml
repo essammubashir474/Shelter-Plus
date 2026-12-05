@@ -592,7 +592,6 @@
     <string name="update_this">Ponsel ini</string>
     <string name="update_installed">Terpasang: %1$s</string>
     <string name="update_check">Periksa pembaruan</string>
-    <string name="update_check_desc">Menanyakan versi terbaru ke GitHub</string>
     <string name="update_checking">Memeriksa…</string>
     <string name="update_latest">Anda memakai versi terbaru</string>
     <string name="update_latest_desc">Versi terbaru di GitHub adalah %1$s. Ketuk untuk memeriksa lagi.</string>

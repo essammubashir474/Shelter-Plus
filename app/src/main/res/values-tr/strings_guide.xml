@@ -541,7 +541,6 @@
     <string name="guide_perm_shizuku_why">Yalnızca Shizuku kullanıyorsanız: ona ihtiyaç duyan ekstralar için, örneğin onay sormadan klonlama</string>
 
     <!-- Shelter Plus: yeni metinler -->
-    <string name="guide_packs_open">Hazır kurulumlar</string>
     <string name="guide_pack_cn_antifraud_app">Dolandırıcılıkla mücadele uygulaması (Ulusal Dolandırıcılıkla Mücadele Merkezi)</string>
     <string name="guide_inspect_status_none">Henüz uygulama seçilmedi</string>
     <string name="guide_lock_phone_first">Android önce telefon için bir ekran kilidi ister. Ardından iş uygulamalarına ayrı bir kilit verebilirsiniz.</string>

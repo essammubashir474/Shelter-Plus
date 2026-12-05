@@ -111,9 +111,7 @@
     <string name="fn_call_warn">Vale conferir</string>
     <string name="fn_call_ok">Tudo certo</string>
     <string name="fn_call_info">Bom saber</string>
-    <string name="fn_call_more">Mais</string>
     <string name="fn_call_again">Verificar de novo</string>
-    <string name="fn_call_again_desc">Depois de uma mudança ou de uma chamada de teste</string>
     <string name="fn_call_fixed">Pronto</string>
     <string name="fn_call_needs_shizuku">Isto precisa do Shizuku rodando e com permissão para o Shelter.</string>
     <string name="fn_call_manual_title">Mude nas configurações do app</string>
@@ -179,7 +177,6 @@
     <string name="fn_sound_name_notification">som de notificação</string>
     <string name="fn_sound_name_ringtone">toque</string>
     <string name="fn_sound_name_alarm">som do alarme</string>
-    <string name="fn_sound_follows">Segue os sons do perfil pessoal</string>
     <string name="fn_sound_system">Configurações de som do celular</string>
     <string name="fn_sound_system_desc">Alguns celulares têm \"Sons do perfil de trabalho\" lá</string>
     <string name="fn_sound_desc">Saiba de que lado veio uma mensagem: os apps de trabalho que usam o som padrão tocam este. Se o perfil de trabalho usa os sons do perfil pessoal, desative primeiro \"Usar sons do perfil pessoal\" nas configurações de som do celular: alguns celulares não desativam isso sozinhos.</string>

@@ -24,7 +24,6 @@
     <string name="settings_about">Σχετικά με την εφαρμογή</string>
     <string name="settings_version">Έκδοση</string>
     <string name="settings_source_code">Πηγαίος κώδικας</string>
-    <string name="settings_translate">Μετάφραση</string>
     <string name="msg_device_unsupported">Άρνηση αδειοδότησης ή μη υποστηριζόμενη συσκευή</string>
     <string name="work_profile_provision_failed">Αποτυχία φόρτωσης του Προφίλ Εργασίας. Προσπάθησε ξανά επανεκκινώντας το Shelter.</string>
     <string name="clone_success">Η εφαρμογή \"%s\" κλωνοποιήθηκε επιτυχώς</string>

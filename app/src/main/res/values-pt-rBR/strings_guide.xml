@@ -3,7 +3,6 @@
     <!-- A página -->
     <string name="guide_intro">Configure o perfil de trabalho para o que você precisa, confira se o seu celular o mantém funcionando e veja o que o próprio Shelter faz.</string>
     <string name="guide_packs_section">Países e viagens</string>
-    <string name="guide_packs_open">Configurações prontas</string>
     <string name="guide_phone_section">Seu celular</string>
     <string name="guide_keep_section">Compartilhamento entre os perfis</string>
     <string name="guide_trust_section">Confiança</string>

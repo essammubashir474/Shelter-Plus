@@ -91,7 +91,6 @@
     <string name="settings_source_code">Исходный код</string>
     <string name="settings_fork">Shelter Plus от Essam</string>
     <string name="settings_original_project">Оригинальный Shelter от Peter Cai (PeterCxy)</string>
-    <string name="settings_translate">Перевод</string>
     <string name="settings_bug_report">Сообщить о проблеме</string>
     <string name="settings_bug_report_desc">Расскажите, что пошло не так</string>
     <string name="settings_fork_desc">Код этого приложения на GitHub</string>

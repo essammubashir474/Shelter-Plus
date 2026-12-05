@@ -9,7 +9,6 @@
     <string name="settings_cross_profile_file_chooser">ఫైల్ షట్ల్</string>
     <string name="app_installing">ఇన్‌స్టాల్ చేయబడుతోంది...</string>
     <string name="msg_device_unsupported">అనుమతి నిరాకరించబడింది లేదా మద్దతు పొందని పరికరం</string>
-    <string name="settings_translate">అనువాదం</string>
     <string name="setup_wizard_please_wait">దయచేసి వేచి ఉండండి…</string>
     <string name="list_item_disabled">[ఫ్రోజెన్] %s</string>
     <string name="setup_wizard_ready_text">మేము ఇప్పుడు మీ కోసం షెల్టర్‌ని సెటప్ చేయడానికి సిద్ధంగా ఉన్నాము. మీ పరికరం Android 7 లేదా అంతకంటే తక్కువగా నడుస్తోంటే, మొదట మీ పరికరం \"Do Not Disturb\" మోడ్‌లో లేదని నిర్ధారించుకోండి, ఎందుకంటే మీరు సెటప్ ప్రక్రియను పూర్తి చేయడానికి తర్వాత ఒక నోటిఫికేషన్‌పై క్లిక్ చేయాలి.

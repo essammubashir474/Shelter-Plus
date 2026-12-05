@@ -4,7 +4,6 @@
     <!-- ==== 页面 ==== -->
     <string name="guide_intro">按你的需要设置工作资料，检查手机能否让它正常运行，并看看 Shelter 自己做了什么。</string>
     <string name="guide_packs_section">国家/地区和旅行</string>
-    <string name="guide_packs_open">现成的配置</string>
     <string name="guide_phone_section">你的手机</string>
     <string name="guide_keep_section">资料间共享</string>
     <string name="guide_trust_section">信任</string>

@@ -65,7 +65,6 @@
     <string name="exposure_door_remote_desc">讓別人能看到或控制這支手機。如果你沒有在用，輕觸即可解除安裝。</string>
     <string name="exposure_door_stalker_app">已知的間諜應用程式：%1$s</string>
     <string name="exposure_stalker_advice">這個應用程式在公開的間諜應用程式清單上。可能有人正透過它監看這支手機。\n\n移除它可能會驚動安裝它的人。如果你可能有危險，請先向支援服務機構求助再移除，在那之前把私人內容放在工作資料夾中。</string>
-    <string name="exposure_personal_kb">你的個人鍵盤</string>
     <string name="exposure_screen_block">螢幕分享時工作應用程式顯示黑畫面</string>
     <string name="exposure_screen_block_desc">螢幕分享、螢幕錄影和螢幕截圖都無法擷取工作應用程式</string>
     <string name="exposure_widgets">個人主畫面上的工作小工具</string>

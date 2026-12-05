@@ -4,7 +4,6 @@
     <!-- ==== পেজ ==== -->
     <string name="guide_intro">আপনার যা দরকার সেই মতো অফিস প্রোফাইল সেট আপ করুন, আপনার ফোন এটিকে চালু রাখে কি না দেখুন, আর Shelter নিজে কী করে তা জানুন।</string>
     <string name="guide_packs_section">দেশ ও ভ্রমণ</string>
-    <string name="guide_packs_open">তৈরি সেটআপ</string>
     <string name="guide_phone_section">আপনার ফোন</string>
     <string name="guide_keep_section">প্রোফাইলের মধ্যে শেয়ারিং</string>
     <string name="guide_trust_section">ভরসা</string>

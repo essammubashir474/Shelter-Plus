@@ -612,7 +612,6 @@
     <string name="update_this">Este teléfono</string>
     <string name="update_installed">Instalada: %1$s</string>
     <string name="update_check">Buscar actualizaciones</string>
-    <string name="update_check_desc">Pregunta a GitHub cuál es la versión más nueva</string>
     <string name="update_checking">Comprobando…</string>
     <string name="update_latest">Tienes la versión más nueva</string>
     <string name="update_latest_desc">La más nueva en GitHub es la %1$s. Toca para volver a comprobar.</string>

@@ -101,9 +101,7 @@
     <string name="fn_call_warn">Perlu dilihat</string>
     <string name="fn_call_ok">Semua baik</string>
     <string name="fn_call_info">Perlu diketahui</string>
-    <string name="fn_call_more">Lainnya</string>
     <string name="fn_call_again">Periksa lagi</string>
-    <string name="fn_call_again_desc">Setelah ada perubahan, atau setelah panggilan uji</string>
     <string name="fn_call_fixed">Selesai</string>
     <string name="fn_call_needs_shizuku">Ini memerlukan Shizuku yang berjalan dan diizinkan untuk Shelter.</string>
     <string name="fn_call_manual_title">Ubah di setelan aplikasi</string>
@@ -169,7 +167,6 @@
     <string name="fn_sound_name_notification">suara notifikasi</string>
     <string name="fn_sound_name_ringtone">nada dering</string>
     <string name="fn_sound_name_alarm">suara alarm</string>
-    <string name="fn_sound_follows">Mengikuti suara profil pribadi</string>
     <string name="fn_sound_system">Setelan suara ponsel</string>
     <string name="fn_sound_system_desc">Beberapa ponsel punya \"Suara profil kerja\" di sana</string>
     <string name="fn_sound_desc">Ketahui dari sisi mana pesan datang: aplikasi kerja yang memakai suara default memutar suara ini. Jika profil kerja memakai suara profil pribadi, nonaktifkan dulu \"Gunakan suara profil pribadi\" di setelan suara ponsel: beberapa ponsel tidak menonaktifkannya sendiri.</string>

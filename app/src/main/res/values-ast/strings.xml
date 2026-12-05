@@ -86,7 +86,6 @@
     <string name="settings_about">Tocante a</string>
     <string name="settings_version">Versión</string>
     <string name="settings_source_code">Códigu fonte</string>
-    <string name="settings_translate">Traducción</string>
     <string name="settings_bug_report">Rastrexador de fallos</string>
     <string name="work_mode_disabled">Paez que desactivesti\'l perfil de trabayu mentanto s\'aniciaba Shelter. Si actives el perfil agora, volvi aniciar Shelter.</string>
     <string name="clone_success">L\'aplicación «%s» clonóse con ésitu</string>

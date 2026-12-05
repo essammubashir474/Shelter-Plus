@@ -101,9 +101,7 @@
     <string name="fn_call_warn">值得一看</string>
     <string name="fn_call_ok">一切正常</string>
     <string name="fn_call_info">值得了解</string>
-    <string name="fn_call_more">更多</string>
     <string name="fn_call_again">重新检查</string>
-    <string name="fn_call_again_desc">更改设置后，或测试来电后</string>
     <string name="fn_call_fixed">完成</string>
     <string name="fn_call_needs_shizuku">这需要 Shizuku 正在运行，并已允许 Shelter 使用。</string>
     <string name="fn_call_manual_title">在应用设置中更改</string>
@@ -169,7 +167,6 @@
     <string name="fn_sound_name_notification">通知提示音</string>
     <string name="fn_sound_name_ringtone">铃声</string>
     <string name="fn_sound_name_alarm">闹钟提示音</string>
-    <string name="fn_sound_follows">跟随个人资料的提示音</string>
     <string name="fn_sound_system">手机的声音设置</string>
     <string name="fn_sound_system_desc">有些手机在那里提供「工作资料提示音」</string>
     <string name="fn_sound_desc">一听就知道消息来自哪一边：使用默认提示音的工作应用会播放这个提示音。如果工作资料使用个人资料的提示音，请先在手机的声音设置中关闭「使用个人资料提示音」：有些手机不会自动关闭它。</string>

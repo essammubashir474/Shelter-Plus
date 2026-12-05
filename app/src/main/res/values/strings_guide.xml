@@ -4,8 +4,6 @@
     <!-- ==== The page ==== -->
     <string name="guide_intro">Set the work profile up for what you need, check that your phone keeps it working, and see what Shelter itself does.</string>
     <string name="guide_packs_section">Countries and trips</string>
-    <!-- max 32: the row under "Countries and trips" that opens the country and trip packs -->
-    <string name="guide_packs_open">Ready-made set-ups</string>
     <string name="guide_phone_section">Your phone</string>
     <string name="guide_keep_section">Sharing between the profiles</string>
     <string name="guide_trust_section">Trust</string>

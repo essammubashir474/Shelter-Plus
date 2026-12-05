@@ -612,7 +612,6 @@
     <string name="update_this">Este celular</string>
     <string name="update_installed">Instalada: %1$s</string>
     <string name="update_check">Procurar atualização</string>
-    <string name="update_check_desc">Pergunta ao GitHub qual é a versão mais nova</string>
     <string name="update_checking">Verificando…</string>
     <string name="update_latest">Você tem a versão mais nova</string>
     <string name="update_latest_desc">A mais nova no GitHub é a %1$s. Toque para verificar de novo.</string>

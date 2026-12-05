@@ -42,7 +42,6 @@
     <string name="settings_dont_freeze_foreground">Tralascia le app in primo piano</string>
     <string name="settings_version">Versione</string>
     <string name="settings_source_code">Codice sorgente</string>
-    <string name="settings_translate">Traduci</string>
     <string name="provision_still_pending">Attendi mentre Shelter prepara il profilo per te …</string>
     <string name="msg_device_unsupported">Autorizzazione negata o dispositivo non supportato</string>
     <string name="work_profile_not_found">Profilo di lavoro non trovato. Si prega di riavviare l\'app per ricreare il profilo.</string>

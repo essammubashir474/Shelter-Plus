@@ -573,7 +573,6 @@
     <string name="update_this">यह फ़ोन</string>
     <string name="update_installed">इंस्टॉल है: %1$s</string>
     <string name="update_check">अपडेट देखें</string>
-    <string name="update_check_desc">GitHub से सबसे नया वर्शन पूछता है</string>
     <string name="update_checking">देखा जा रहा है…</string>
     <string name="update_latest">आपके पास सबसे नया वर्शन है</string>
     <string name="update_latest_desc">GitHub पर सबसे नया %1$s है। फिर से देखने के लिए टैप करें।</string>

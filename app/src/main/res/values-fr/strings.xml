@@ -71,7 +71,6 @@
     <string name="clone_fail_system_app">Impossible de cloner des applications système vers un profil sur lequel Shelter n\'a aucun contrôle.</string>
     <string name="uninstall_fail_system_app">Impossible de désinstaller les applications système dans un profil sur lequel Shelter n\'a aucun contrôle.</string>
     <string name="documents_ui">Ouvrir la Navigation de Documents</string>
-    <string name="settings_translate">Traduire</string>
     <string name="unsupported_launcher">Impossible d\'ajouter de raccourcis à votre lanceur d\'applications. Veuillez contacter le développeur pour plus d\'informations.</string>
     <string name="first_run_alert_cancel">Au revoir</string>
     <string name="device_admin_explanation">Shelter à besoin de devenir Administrateur d\'Appareil pour pouvoir executer les tâches d\'isolation.</string>

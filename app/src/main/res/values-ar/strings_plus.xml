@@ -589,7 +589,6 @@
     <string name="update_this">هذا الهاتف</string>
     <string name="update_installed">المثبّت: %1$s</string>
     <string name="update_check">البحث عن تحديث</string>
-    <string name="update_check_desc">يسأل GitHub عن أحدث إصدار</string>
     <string name="update_checking">جارٍ البحث…</string>
     <string name="update_latest">لديك أحدث إصدار</string>
     <string name="update_latest_desc">أحدث إصدار على GitHub هو %1$s. انقر للبحث مجددًا.</string>

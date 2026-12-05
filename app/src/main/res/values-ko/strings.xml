@@ -37,7 +37,6 @@
     <string name="settings_auto_freeze_delay">자동 비활성화 대기 시간</string>
     <string name="settings_dont_freeze_foreground">포어그라운드 실행 중인 앱 제외하기</string>
     <string name="settings_version">버전</string>
-    <string name="settings_translate">번역</string>
     <string name="settings_bug_report">버그 제보 / 이슈 추적 시스템</string>
     <string name="work_profile_not_found">직장 프로필을 찾을 수 없습니다. 프로필을 다시 구성하려면 앱을 다시 실행해 주세요.</string>
     <string name="provision_finished">Shelter의 설정 작업이 완료되어 Shelter를 다시 시작합니다. Shelter가 자동으로 시작되지 않을 경우 홈 화면에서 수동으로 Shelter를 실행해 주세요.</string>

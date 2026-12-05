@@ -611,7 +611,6 @@
     <string name="update_this">This phone</string>
     <string name="update_installed">Installed: %1$s</string>
     <string name="update_check">Check for an update</string>
-    <string name="update_check_desc">Asks GitHub for the newest version</string>
     <string name="update_checking">Checking…</string>
     <string name="update_latest">You have the newest version</string>
     <string name="update_latest_desc">The newest on GitHub is %1$s. Tap to check again.</string>

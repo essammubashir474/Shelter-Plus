@@ -90,7 +90,6 @@
     <string name="settings_fork_desc">这个应用的代码（GitHub）</string>
     <string name="settings_original_project">原版 Shelter，作者 Peter Cai (PeterCxy)</string>
     <string name="settings_source_code_desc">Shelter Plus 所基于的应用</string>
-    <string name="settings_translate">翻译</string>
     <string name="settings_translate_desc">改进你所用语言的文字</string>
     <string name="settings_bug_report">报告问题</string>
     <string name="settings_bug_report_desc">告诉我们出了什么问题</string>

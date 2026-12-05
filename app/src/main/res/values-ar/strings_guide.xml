@@ -618,7 +618,6 @@
     <string name="guide_perm_apps_why">بعض الهواتف (MIUI وMagicOS) تخفي قائمة التطبيقات خلف هذا الإذن؛ يحتاج إليه Shelter لعرض تطبيقاتك</string>
     <string name="guide_perm_shizuku">Shizuku</string>
     <string name="guide_perm_shizuku_why">فقط إن كنت تستخدم Shizuku: للإضافات التي تحتاج إليه، مثل الاستنساخ دون طلب تأكيد</string>
-    <string name="guide_packs_open">إعدادات جاهزة</string>
     <string name="guide_lock_phone_first">يطلب Android أولًا قفل شاشة للهاتف. بعد ذلك يمكنك منح تطبيقات العمل قفلها الخاص.</string>
     <string name="guide_screen_apps_work_tab">ثم انقر على تبويب «العمل» في الأعلى.</string>
     <string name="guide_listeners_missing">لا توجد في هاتفك شاشة كهذه لتطبيقات العمل. يمكن لصفحة «الإشعارات» في Shelter طلب هذا الوصول بدلًا منها.</string>

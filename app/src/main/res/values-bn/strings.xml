@@ -91,7 +91,6 @@
     <string name="settings_fork_desc">এই অ্যাপের কোড, GitHub-এ</string>
     <string name="settings_original_project">Peter Cai (PeterCxy)-এর মূল Shelter</string>
     <string name="settings_source_code_desc">যে অ্যাপের ওপর Shelter Plus তৈরি</string>
-    <string name="settings_translate">অনুবাদ করুন</string>
     <string name="settings_translate_desc">আপনার ভাষার লেখা ঠিক করুন</string>
     <string name="settings_bug_report">সমস্যা জানান</string>
     <string name="settings_bug_report_desc">কী সমস্যা হয়েছে, আমাদের জানান</string>

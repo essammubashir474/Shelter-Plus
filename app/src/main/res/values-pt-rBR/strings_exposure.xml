@@ -71,7 +71,6 @@
     <string name="exposure_door_remote_desc">Permite que outra pessoa veja ou controle este celular. Toque para desinstalar se você não usa esse app.</string>
     <string name="exposure_door_stalker_app">App espião conhecido: %1$s</string>
     <string name="exposure_stalker_advice">Este app está na lista pública de apps espiões. Alguém pode estar vigiando este celular com ele.\n\nRemovê-lo pode alertar quem o instalou. Se você pode estar em perigo, converse com um serviço de apoio antes de removê-lo e, enquanto isso, mantenha as coisas privadas dentro do perfil de trabalho.</string>
-    <string name="exposure_personal_kb">Seu teclado pessoal</string>
     <string name="exposure_screen_block">Compartilhar a tela mostra preto nos apps de trabalho</string>
     <string name="exposure_screen_block_desc">O compartilhamento de tela, a gravação e as capturas de tela não captam os apps de trabalho</string>
     <string name="exposure_widgets">Widgets de trabalho na tela inicial pessoal</string>

@@ -579,7 +579,6 @@
     <string name="guide_perm_shizuku_why">Лише якщо ви користуєтеся Shizuku: для додаткових функцій, яким він потрібен, як-от клонування без запиту</string>
 
     <!-- Shelter Plus: нові тексти -->
-    <string name="guide_packs_open">Готові налаштування</string>
     <string name="guide_pack_cn_antifraud_app">Програма проти шахрайства (Національний центр протидії шахрайству)</string>
     <string name="guide_inspect_status_none">Програму ще не вибрано</string>
     <string name="guide_lock_phone_first">Спершу Android попросить налаштувати блокування екрана телефона. Після цього можна дати робочим програмам власне блокування.</string>
