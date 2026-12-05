@@ -16,7 +16,10 @@
     <!-- ==== Set-up by goal ==== -->
     <string name="guide_goal">Set up by goal</string>
     <string name="guide_goal_none">Tell Shelter what the profile is for, and get the steps for it</string>
-    <string name="guide_goal_progress">%1$s: %2$d of %3$d steps done</string>
+    <plurals name="guide_goal_progress">
+        <item quantity="one">%1$s: %2$d of %3$d step done</item>
+        <item quantity="other">%1$s: %2$d of %3$d steps done</item>
+    </plurals>
     <string name="guide_goal_help_desc">What is the profile for? Get the steps for it, with what is done already</string>
     <string name="guide_goal_intro">Tell Shelter what the work profile is for. You get a short list of steps, with what is done already and one tap for the rest.</string>
     <string name="guide_goal_yours">Your goal</string>
@@ -24,6 +27,7 @@
     <string name="guide_goal_choose_desc">You can change it at any time; nothing is undone when you do</string>
     <string name="guide_goal_steps">Steps</string>
     <string name="guide_goal_done_of">%1$d of %2$d done. Tap to choose another goal.</string>
+    <string name="guide_goal_change">Tap to choose another goal.</string>
     <string name="guide_goal_hint">Steps marked • have nothing to tick: look at them whenever you like.</string>
     <string name="guide_goal_strict_on">Done: new apps in the work profile now start with camera, microphone, location and contacts refused (\"strict start\"). You can switch it off in Quarantine and privacy.</string>
     <string name="guide_goal_second">A second account of an app</string>
@@ -81,8 +85,15 @@
     <string name="guide_packs_intro">A pack sets up apps that people in a country are often asked to install, so they live in the work profile with as little access as possible. A pack never installs or removes anything, and you can undo it.</string>
     <string name="guide_packs_countries">Countries</string>
     <string name="guide_packs_trips">Trips</string>
-    <string name="guide_pack_found">%1$d of %2$d apps in the work profile</string>
-    <string name="guide_pack_found_custom">%1$d apps chosen</string>
+    <plurals name="guide_pack_found">
+        <item quantity="one">%1$d of %2$d app in the work profile</item>
+        <item quantity="other">%1$d of %2$d apps in the work profile</item>
+    </plurals>
+    <string name="guide_pack_found_custom_none">No apps chosen yet</string>
+    <plurals name="guide_pack_found_custom">
+        <item quantity="one">%1$d app chosen</item>
+        <item quantity="other">%1$d apps chosen</item>
+    </plurals>
     <string name="guide_pack_applied_short">set up</string>
     <string name="guide_trip_on_short">trip on</string>
 
@@ -150,6 +161,7 @@
     <string name="guide_pack_undo_desc">Give the permissions back and freeze as before</string>
     <string name="guide_pack_undo_confirm">The pack\'s apps get their permissions back (they can ask for them again), come out of quarantine and freeze as they did before. Undo?</string>
     <string name="guide_pack_undo_yes">Undo</string>
+    <string name="guide_pack_undone_none">Undone. None of the pack\'s apps is in the work profile now.</string>
     <plurals name="guide_pack_undone">
         <item quantity="one">Undone for %d app</item>
         <item quantity="other">Undone for %d apps</item>
@@ -234,11 +246,26 @@
     <string name="guide_kt_work">Work profile</string>
     <string name="guide_kt_work_none">No result from the work profile</string>
     <string name="guide_kt_none_due">no check was due yet</string>
-    <string name="guide_kt_missed">%1$d of %2$d checks never ran: the phone stopped Shelter</string>
-    <string name="guide_kt_late">%1$d of %2$d checks ran late, up to %3$d min</string>
-    <string name="guide_kt_fine">all %1$d checks ran on time (at most %2$d min late)</string>
-    <string name="guide_kt_detail">%1$d of %2$d checks ran, %3$d min late on average</string>
-    <string name="guide_kt_off">%1$d checks fell into a restart of the phone and do not count</string>
+    <plurals name="guide_kt_missed">
+        <item quantity="one">%1$d of %2$d check never ran: the phone stopped Shelter</item>
+        <item quantity="other">%1$d of %2$d checks never ran: the phone stopped Shelter</item>
+    </plurals>
+    <plurals name="guide_kt_late">
+        <item quantity="one">%1$d of %2$d check ran late, up to %3$d min</item>
+        <item quantity="other">%1$d of %2$d checks ran late, up to %3$d min</item>
+    </plurals>
+    <plurals name="guide_kt_fine">
+        <item quantity="one">the check ran on time (at most %2$d min late)</item>
+        <item quantity="other">all %1$d checks ran on time (at most %2$d min late)</item>
+    </plurals>
+    <plurals name="guide_kt_detail">
+        <item quantity="one">%1$d of %2$d check ran, %3$d min late on average</item>
+        <item quantity="other">%1$d of %2$d checks ran, %3$d min late on average</item>
+    </plurals>
+    <plurals name="guide_kt_off">
+        <item quantity="one">%1$d check fell into a restart of the phone and does not count</item>
+        <item quantity="other">%1$d checks fell into a restart of the phone and do not count</item>
+    </plurals>
     <string name="guide_kt_inexact">Shelter may not use exact alarms here, so Android may hold checks back by up to 20 minutes.</string>
     <string name="guide_kt_work_worse">Work apps fared worse than personal ones. Phones treat the work profile separately: give the work apps the same battery settings, in the work profile\'s own settings too.</string>
     <string name="guide_kt_fix">What to change on your %1$s:</string>
@@ -252,7 +279,10 @@
     <string name="guide_a17_not_yet">Your phone runs Android %1$s. These checks matter once it gets Android 17.</string>
     <string name="guide_a17_lan">Local network permission</string>
     <string name="guide_a17_lan_none">No work app asks to reach devices on your home network</string>
-    <string name="guide_a17_lan_ok">The %1$d work apps that asked to reach your home network may do so</string>
+    <plurals name="guide_a17_lan_ok">
+        <item quantity="one">The work app that asked to reach your home network may do so</item>
+        <item quantity="other">The %1$d work apps that asked to reach your home network may do so</item>
+    </plurals>
     <string name="guide_a17_lan_missing">These work apps asked to reach devices on your home network (printers, TVs, cameras) and may not: %1$s. Tap to open the first one\'s permissions.</string>
     <string name="guide_a17_localhost">Apps talking across the profiles over \"localhost\"</string>
     <string name="guide_a17_localhost_desc">Android 17 no longer lets an app in one profile reach a server that an app in the other profile runs on this phone. If a sharing app stopped connecting, use Shelter\'s Files and \"Send to\" instead. Tap to open Files.</string>
@@ -317,8 +347,22 @@
     <!-- ==== Keep sharing settings from breaking ==== -->
     <string name="guide_keep">Keep sharing settings from breaking</string>
     <string name="guide_keep_desc">Once a day Shelter checks calendar sharing, connected apps and work widgets, and sets them again if the system dropped them. What you change with Shelter\'s own switches is kept as your new choice.</string>
-    <string name="guide_keep_kept">Kept: calendar for %1$s · %2$d connected apps · widgets of %3$d work apps</string>
-    <string name="guide_keep_calendar_all">every app</string>
+    <!-- %1$s: the parts below, joined with " · " -->
+    <string name="guide_keep_kept">Kept: %1$s</string>
+    <string name="guide_keep_kept_nothing">Nothing is shared yet, so there is nothing to keep.</string>
+    <string name="guide_keep_calendar_all">calendar for every app</string>
+    <plurals name="guide_keep_kept_calendar">
+        <item quantity="one">calendar for %1$d app</item>
+        <item quantity="other">calendar for %1$d apps</item>
+    </plurals>
+    <plurals name="guide_keep_kept_connected">
+        <item quantity="one">%1$d connected app</item>
+        <item quantity="other">%1$d connected apps</item>
+    </plurals>
+    <plurals name="guide_keep_kept_widgets">
+        <item quantity="one">widgets of %1$d work app</item>
+        <item quantity="other">widgets of %1$d work apps</item>
+    </plurals>
     <string name="guide_keep_last">Last check: %1$s</string>
     <string name="guide_keep_check">Check now</string>
     <string name="guide_keep_check_desc">Put back whatever is missing</string>
@@ -332,7 +376,10 @@
     <string name="guide_keep_not_connected">%1$s is no longer connected</string>
     <string name="guide_keep_not_connected_desc">Only you can connect it again. Tap to open its page.</string>
     <string name="guide_keep_log">What Shelter put back</string>
-    <string name="guide_keep_log_desc">%1$d times so far</string>
+    <plurals name="guide_keep_log_desc">
+        <item quantity="one">Once so far</item>
+        <item quantity="other">%1$d times so far</item>
+    </plurals>
     <string name="guide_keep_restored_calendar_all">Calendar: every personal app may show work events again</string>
     <string name="guide_keep_restored_calendar">Calendar: %1$s may show work events again</string>
     <string name="guide_keep_restored_connected">Connected apps: %1$s is allowed again</string>

@@ -61,6 +61,11 @@
     <string name="plus_minutes_short">%1$d min</string>
     <string name="plus_hours_short">%1$d h</string>
     <string name="plus_hours_minutes_short">%1$d h %2$d min</string>
+    <string name="plus_just_now">just now</string>
+    <plurals name="plus_minutes_ago">
+        <item quantity="one">%1$d minute ago</item>
+        <item quantity="other">%1$d minutes ago</item>
+    </plurals>
     <string name="plus_channel">Shelter Plus</string>
     <string name="plus_notifications_needed">Notifications are off</string>
     <string name="plus_notifications_needed_desc">This feature works by showing a notification, and Shelter is not allowed to show any. Allow notifications for Shelter Plus in the system settings (App info, Notifications).</string>

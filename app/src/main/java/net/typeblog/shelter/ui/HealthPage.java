@@ -162,7 +162,7 @@ public class HealthPage extends PlusPage {
         if (lan == null || lan.isEmpty()) {
             check(cat, true, getString(R.string.guide_a17_lan), getString(R.string.guide_a17_lan_none), null);
         } else if (missing == null || missing.isEmpty()) {
-            check(cat, true, getString(R.string.guide_a17_lan), getString(R.string.guide_a17_lan_ok, lan.size()), null);
+            check(cat, true, getString(R.string.guide_a17_lan), getResources().getQuantityString(R.plurals.guide_a17_lan_ok, lan.size(), lan.size()), null);
         } else {
             List<String> names = new ArrayList<>();
             for (String p : missing) {

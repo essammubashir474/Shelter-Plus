@@ -45,6 +45,7 @@
         <item quantity="one">%1$d app is awake until %2$s. Open your app store in the work profile to update it now, or let the store update it by itself.</item>
         <item quantity="other">%1$d apps are awake until %2$s. Open your app store in the work profile to update them now, or let the store update them by itself.</item>
     </plurals>
+    <string name="appcare_uw_is_open_none">Open until %1$s</string>
     <plurals name="appcare_uw_is_open">
         <item quantity="one">Open until %1$s (%2$d app awake)</item>
         <item quantity="other">Open until %1$s (%2$d apps awake)</item>
@@ -78,6 +79,7 @@
     <string name="appcare_clean_choose">Hide in the work profile (%1$s)</string>
     <string name="appcare_clean_suggested">%1$s · suggested</string>
     <string name="appcare_clean_hide_button">Hide</string>
+    <string name="appcare_clean_hidden_none">No app was hidden</string>
     <plurals name="appcare_clean_hidden">
         <item quantity="one">%1$d app hidden</item>
         <item quantity="other">%1$d apps hidden</item>

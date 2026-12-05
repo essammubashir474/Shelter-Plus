@@ -43,8 +43,10 @@ public class GuidePage extends PlusPage {
             summary = getString(R.string.guide_goal_none);
         } else {
             int[] progress = GuideGoalPage.progress(requireContext(), current, status);
-            summary = getString(R.string.guide_goal_progress, getString(GuideGoalPage.goalTitle(current)),
-                    progress[0], progress[1]);
+            // No step to tick ("0 of 0 steps done"): just the goal
+            summary = progress[1] == 0 ? getString(GuideGoalPage.goalTitle(current))
+                    : getResources().getQuantityString(R.plurals.guide_goal_progress, progress[1],
+                    getString(GuideGoalPage.goalTitle(current)), progress[0], progress[1]);
         }
         item(goal, getString(R.string.guide_goal), summary, R.drawable.ic_p_sparkle,
                 () -> activity().openPage(new GuideGoalPage()));
@@ -93,8 +95,14 @@ public class GuidePage extends PlusPage {
         if (!on) return;
         int calendar = length(s.getStringArray("calendar")), connected = length(s.getStringArray("connected")),
                 widgets = length(s.getStringArray("widgets"));
-        String kept = getString(R.string.guide_keep_kept, s.getBoolean("calendarAll")
-                ? getString(R.string.guide_keep_calendar_all) : String.valueOf(calendar), connected, widgets);
+        // Only what is there: "calendar for 0" or "0 connected apps" says nothing
+        java.util.List<String> parts = new java.util.ArrayList<>();
+        if (s.getBoolean("calendarAll")) parts.add(getString(R.string.guide_keep_calendar_all));
+        else if (calendar > 0) parts.add(getResources().getQuantityString(R.plurals.guide_keep_kept_calendar, calendar, calendar));
+        if (connected > 0) parts.add(getResources().getQuantityString(R.plurals.guide_keep_kept_connected, connected, connected));
+        if (widgets > 0) parts.add(getResources().getQuantityString(R.plurals.guide_keep_kept_widgets, widgets, widgets));
+        String kept = parts.isEmpty() ? getString(R.string.guide_keep_kept_nothing)
+                : getString(R.string.guide_keep_kept, String.join(" · ", parts));
         long last = s.getLong("lastCheck");
         text(cat, kept + "\n" + getString(R.string.guide_keep_last, last == 0
                 ? getString(R.string.guide_never) : GuideUi.time(requireContext(), last)));
@@ -132,7 +140,8 @@ public class GuidePage extends PlusPage {
             for (int i = 0; i < times.length && i < 5; i++) {
                 b.append(GuideUi.time(requireContext(), times[i])).append('\n').append(texts[i]).append("\n\n");
             }
-            item(cat, getString(R.string.guide_keep_log), getString(R.string.guide_keep_log_desc, times.length),
+            item(cat, getString(R.string.guide_keep_log),
+                    getResources().getQuantityString(R.plurals.guide_keep_log_desc, times.length, times.length),
                     R.drawable.ic_p_history, () -> message(getString(R.string.guide_keep_log), b.toString().trim()));
         }
     }

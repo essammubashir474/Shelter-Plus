@@ -123,7 +123,8 @@ public class AppCarePage extends PlusPage {
             String until = android.text.format.DateFormat.getTimeFormat(requireContext())
                     .format(new java.util.Date(uw.getLong("until")));
             int awake = uw.getInt("awake");
-            item(s, getResources().getQuantityString(R.plurals.appcare_uw_is_open, awake, until, awake),
+            item(s, awake == 0 ? getString(R.string.appcare_uw_is_open_none, until)
+                            : getResources().getQuantityString(R.plurals.appcare_uw_is_open, awake, until, awake),
                     getString(R.string.appcare_uw_close_now_desc), R.drawable.ic_p_freeze, () -> {
                         Bundle r = work(FeatAppCare.UW_CLOSE, null);
                         int busy = r == null ? 0 : r.getInt("stillAwake");
@@ -135,8 +136,8 @@ public class AppCarePage extends PlusPage {
                     });
         } else {
             int frozen = uw.getInt("frozenNow");
-            item(s, getString(R.string.appcare_uw_open_now),
-                    getResources().getQuantityString(R.plurals.appcare_uw_open_now_desc, frozen, frozen),
+            item(s, getString(R.string.appcare_uw_open_now), frozen == 0 ? getString(R.string.appcare_uw_nothing)
+                            : getResources().getQuantityString(R.plurals.appcare_uw_open_now_desc, frozen, frozen),
                     R.drawable.ic_p_unfreeze, () -> {
                         if (frozen == 0) {
                             message(getString(R.string.appcare_uw_open_now), getString(R.string.appcare_uw_nothing));
@@ -160,8 +161,7 @@ public class AppCarePage extends PlusPage {
 
     private String lastWindow(String last, long at) {
         if (last.isEmpty() || at <= 0) return null;
-        String when = android.text.format.DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(),
-                android.text.format.DateUtils.MINUTE_IN_MILLIS).toString();
+        String when = ago(at);
         int res;
         switch (last) {
             case "opened":
@@ -250,7 +250,8 @@ public class AppCarePage extends PlusPage {
                     if (res != null && res.getBoolean("ok")) {
                         String[] done = res.getStringArray("hidden");
                         int n = done == null ? 0 : done.length;
-                        toast(getResources().getQuantityString(R.plurals.appcare_clean_hidden, n, n));
+                        toast(n == 0 ? getString(R.string.appcare_clean_hidden_none)
+                                : getResources().getQuantityString(R.plurals.appcare_clean_hidden, n, n));
                     }
                     refresh();
                 })

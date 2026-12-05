@@ -78,9 +78,12 @@ public class GuidePacksPage extends PlusPage {
             if (pack == null) continue;
             StringBuilder state = new StringBuilder(getString(pack.summary)).append('\n');
             if (pack.apps.length > 0) {
-                state.append(getString(R.string.guide_pack_found, found[i], pack.apps.length));
+                state.append(getResources().getQuantityString(R.plurals.guide_pack_found, pack.apps.length,
+                        found[i], pack.apps.length));
+            } else if (found[i] == 0) {
+                state.append(getString(R.string.guide_pack_found_custom_none));
             } else {
-                state.append(getString(R.string.guide_pack_found_custom, found[i]));
+                state.append(getResources().getQuantityString(R.plurals.guide_pack_found_custom, found[i], found[i]));
             }
             if (applied[i]) state.append(" · ").append(getString(R.string.guide_pack_applied_short));
             if (trips[i]) state.append(" · ").append(getString(R.string.guide_trip_on_short));

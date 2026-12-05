@@ -13,6 +13,8 @@ import net.typeblog.shelter.R;
 import net.typeblog.shelter.plus.FeatGuide;
 import net.typeblog.shelter.plus.Features;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 // Battery settings per phone maker, so the system does not stop work apps (feature 39)
@@ -124,15 +126,20 @@ public class BatteryGuidePage extends PlusPage {
         if (due == 0) {
             verdict = getString(R.string.guide_kt_none_due);
         } else if (missed > 0) {
-            verdict = "⚠  " + getString(R.string.guide_kt_missed, missed, due);
+            verdict = "⚠  " + getResources().getQuantityString(R.plurals.guide_kt_missed, due, missed, due);
         } else if (late > 0) {
-            verdict = "⚠  " + getString(R.string.guide_kt_late, late, due, maxLate);
+            verdict = "⚠  " + getResources().getQuantityString(R.plurals.guide_kt_late, due, late, due, maxLate);
         } else {
-            verdict = "✔  " + getString(R.string.guide_kt_fine, ran, maxLate);
+            verdict = "✔  " + getResources().getQuantityString(R.plurals.guide_kt_fine, ran, ran, maxLate);
         }
-        StringBuilder detail = new StringBuilder(getString(R.string.guide_kt_detail, ran, due, r.getInt("averageLateMinutes")));
-        if (off > 0) detail.append('\n').append(getString(R.string.guide_kt_off, off));
-        if (!r.getBoolean("exact", true)) detail.append('\n').append(getString(R.string.guide_kt_inexact));
-        item(cat, side + ": " + verdict, detail.toString(), icon, null);
+        List<String> detail = new ArrayList<>();
+        // "0 of 0 checks ran" says nothing before the first check
+        if (due > 0) {
+            detail.add(getResources().getQuantityString(R.plurals.guide_kt_detail, due, ran, due,
+                    r.getInt("averageLateMinutes")));
+        }
+        if (off > 0) detail.add(getResources().getQuantityString(R.plurals.guide_kt_off, off, off));
+        if (!r.getBoolean("exact", true)) detail.add(getString(R.string.guide_kt_inexact));
+        item(cat, side + ": " + verdict, detail.isEmpty() ? null : String.join("\n", detail), icon, null);
     }
 }

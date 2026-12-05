@@ -125,7 +125,7 @@ public class NotificationsPage extends PlusPage {
         int shown = 0;
         try {
             JSONArray items = new JSONArray(n.getString("items", "[]"));
-            DateFormat df = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT);
+            DateFormat df = clockFormat(requireContext(), "yMd", false);
             for (int i = 0; i < items.length() && shown < 60; i++) {
                 JSONObject o = items.getJSONObject(i);
                 String title = o.optString("t"), body = o.optString("b"), label = o.optString("l");
@@ -238,8 +238,10 @@ public class NotificationsPage extends PlusPage {
             text(cat, getString(R.string.fn_digest_needs_oreo));
             return;
         }
-        String[] times = s.getStringArray("digestTimes");
-        String timesText = times == null || times.length == 0 ? getString(R.string.plus_none_chosen) : String.join(", ", times);
+        int[] minutes = s.getIntArray("digestMinutes");
+        List<String> shown = new ArrayList<>();
+        if (minutes != null) for (int m : minutes) shown.add(timeOfDay(m));
+        String timesText = shown.isEmpty() ? getString(R.string.plus_none_chosen) : String.join(", ", shown);
         boolean all = s.getBoolean("digestAll");
         Set<String> chosen = set(s.getStringArray("digestApps"));
         toggle(cat, getString(R.string.fn_digest_on), getString(R.string.fn_digest_on_desc, timesText),
@@ -266,7 +268,6 @@ public class NotificationsPage extends PlusPage {
             for (int i = 0; i < names.length; i++) names[i] = labelOf(apps, pkgs.get(i));
             chooseOne(getString(R.string.fn_digest_silent), names, -1, which -> openWorkAppNotifications(pkgs.get(which)));
         });
-        int[] minutes = s.getIntArray("digestMinutes");
         item(cat, getString(R.string.fn_digest_times), timesText, R.drawable.ic_p_bedtime,
                 () -> editDigestTimes(minutes == null ? new int[0] : minutes));
         int held = s.getInt("digestHeld");
@@ -329,7 +330,7 @@ public class NotificationsPage extends PlusPage {
 
     private void saveDigestTimes(List<Integer> list) {
         List<String> parts = new ArrayList<>();
-        for (int m : list) parts.add(timeOfDay(m));
+        for (int m : list) parts.add(FeatNotify.hhmm(m));
         work(FeatNotify.DIGEST, args("times", String.join(",", parts)));
         refresh();
     }
@@ -346,11 +347,17 @@ public class NotificationsPage extends PlusPage {
         return chosen.isEmpty() ? getString(R.string.plus_none_chosen) : String.join(", ", chosen);
     }
 
+    // "HH:mm" from the work side, shown as the phone's 12/24-hour setting says
+    private String shownTime(String hhmm) {
+        int minute = FeatNotify.minuteOf(hhmm);
+        return minute < 0 ? hhmm : timeOfDay(minute);
+    }
+
     private void buildAway(PreferenceScreen screen, Bundle s, List<App> apps) {
         PreferenceCategory cat = section(screen, R.string.fn_away);
         boolean always = "always".equals(s.getString("awayWhen"));
         String hours = getString(R.string.fn_away_hours_value, days(s.getInt("workDays")),
-                s.getString("workFrom", ""), s.getString("workTo", ""));
+                shownTime(s.getString("workFrom", "")), shownTime(s.getString("workTo", "")));
         boolean all = s.getBoolean("awayAll");
         Set<String> chosen = set(s.getStringArray("awayApps"));
         String text = s.getString("awayText", "");
@@ -407,7 +414,7 @@ public class NotificationsPage extends PlusPage {
                     .setPositiveButton(android.R.string.ok, (d, w) -> {
                         int days = 0;
                         for (int i = 0; i < 7; i++) if (checked[i]) days |= 1 << i;
-                        work(FeatNotify.WORK_HOURS, args("days", days, "from", timeOfDay(newFrom), "to", timeOfDay(newTo)));
+                        work(FeatNotify.WORK_HOURS, args("days", days, "from", FeatNotify.hhmm(newFrom), "to", FeatNotify.hhmm(newTo)));
                         refresh();
                     })
                     .setNegativeButton(android.R.string.cancel, null)
@@ -421,7 +428,7 @@ public class NotificationsPage extends PlusPage {
         StringBuilder b = new StringBuilder();
         try {
             JSONArray items = new JSONArray(r.getString("items", "[]"));
-            DateFormat df = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT);
+            DateFormat df = clockFormat(requireContext(), "yMd", false);
             for (int i = 0; i < items.length(); i++) {
                 JSONObject o = items.getJSONObject(i);
                 if (b.length() > 0) b.append("\n\n");

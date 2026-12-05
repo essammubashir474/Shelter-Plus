@@ -220,11 +220,18 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         return (ArrayList<String>) value;
     }
 
-    // Rebuild the page after a change
+    // Rebuild the page after a change. The rows are rebuilt inside the screen the list already
+    // shows: a new screen would give the list a new adapter, and it would jump back to the top.
+    // This way the list only hears "everything changed" and keeps its place.
     protected void refresh() {
         if (!isAdded()) return;
-        PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(requireContext());
-        setPreferenceScreen(screen);
+        PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            screen = getPreferenceManager().createPreferenceScreen(requireContext());
+            setPreferenceScreen(screen);
+        } else {
+            screen.removeAll();
+        }
         build(screen);
     }
 
@@ -366,8 +373,43 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         return m == 0 ? getString(R.string.plus_hours_short, h) : getString(R.string.plus_hours_minutes_short, h, m);
     }
 
-    protected static String timeOfDay(int minuteOfDay) {
-        return String.format(java.util.Locale.getDefault(), "%02d:%02d", minuteOfDay / 60, minuteOfDay % 60);
+    // How long ago: "just now", "5 minutes ago", then Android's own "2 hours ago", "Yesterday"...
+    protected String ago(long at) {
+        long now = System.currentTimeMillis();
+        long diff = now - at;
+        // Under a minute (or a clock that moved back) reads "just now", not "0 minutes ago"
+        if (diff < 60_000L) return getString(R.string.plus_just_now);
+        if (diff < 60 * 60_000L) {
+            int m = (int) (diff / 60_000L);
+            return getResources().getQuantityString(R.plurals.plus_minutes_ago, m, m);
+        }
+        return android.text.format.DateUtils.getRelativeTimeSpanString(at, now,
+                android.text.format.DateUtils.MINUTE_IN_MILLIS).toString();
+    }
+
+    // A time of day ("22:00" or "10:00 PM"), as the phone's 12/24-hour setting says. Only for
+    // showing: commands take "HH:mm" (FeatNotify.hhmm) or minutes of the day.
+    protected String timeOfDay(int minuteOfDay) {
+        return timeOfDay(requireContext(), minuteOfDay);
+    }
+
+    static String timeOfDay(Context context, int minuteOfDay) {
+        int m = ((minuteOfDay % (24 * 60)) + 24 * 60) % (24 * 60);
+        java.text.DateFormat format = android.text.format.DateFormat.getTimeFormat(context);
+        // UTC, so a daylight saving change today cannot move the time shown
+        format.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+        return format.format(new java.util.Date(m * 60_000L));
+    }
+
+    // A date-and-time format whose time follows the phone's 12/24-hour setting (java.text's own
+    // formats only follow the language). date: the date part as a getBestDateTimePattern
+    // skeleton: "" for none, "yMd" short, "yMMMd" medium.
+    static java.text.DateFormat clockFormat(Context context, String date, boolean seconds) {
+        java.util.Locale locale = java.util.Locale.getDefault();
+        String skeleton = date + (android.text.format.DateFormat.is24HourFormat(context) ? "Hm" : "hm")
+                + (seconds ? "s" : "");
+        return new java.text.SimpleDateFormat(
+                android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton), locale);
     }
 
     protected void pickTime(CharSequence title, int initialMinuteOfDay, IntAction done) {

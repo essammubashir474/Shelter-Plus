@@ -64,7 +64,7 @@ public class RulesPage extends PlusPage {
         if (trigger == null) return "?";
         switch (trigger) {
             case "time":
-                return c.getString(R.string.rule_time_at, PlusPage.timeOfDay(Math.max(0, minute)));
+                return c.getString(R.string.rule_time_at, PlusPage.timeOfDay(c, Math.max(0, minute)));
             case "app_open":
                 return c.getString(R.string.auto_rule_app_open_x, appName(apps, arg));
             case "app_close":
@@ -125,8 +125,8 @@ public class RulesPage extends PlusPage {
                 text = c.getString(R.string.auto_cond_battery_below, Integer.parseInt(s.substring(14)));
             } else if (s.startsWith("between:")) {
                 String[] parts = s.substring(8).split("-");
-                text = c.getString(R.string.auto_cond_between, PlusPage.timeOfDay(Integer.parseInt(parts[0])),
-                        PlusPage.timeOfDay(Integer.parseInt(parts[1])));
+                text = c.getString(R.string.auto_cond_between, PlusPage.timeOfDay(c, Integer.parseInt(parts[0])),
+                        PlusPage.timeOfDay(c, Integer.parseInt(parts[1])));
             } else if (s.startsWith("days:")) {
                 text = c.getString(R.string.auto_cond_days, days(c, Integer.parseInt(s.substring(5))));
             } else if (s.startsWith("country:")) {

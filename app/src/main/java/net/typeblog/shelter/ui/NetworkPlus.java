@@ -178,6 +178,7 @@ final class NetworkPlus {
                         return;
                     }
                     int from = current.getInt("from", 22 * 60), to = current.getInt("to", 7 * 60);
+                    boolean clock24 = android.text.format.DateFormat.is24HourFormat(f.requireContext());
                     new android.app.TimePickerDialog(f.requireContext(), (v1, h1, m1) ->
                             new android.app.TimePickerDialog(f.requireContext(), (v2, h2, m2) -> {
                                 Bundle a = new Bundle();
@@ -186,11 +187,11 @@ final class NetworkPlus {
                                 a.putInt("to", h2 * 60 + m2);
                                 Bundle r = f.call(PlusCommands.NET_SCHEDULE, a, true);
                                 if (r != null && r.getBoolean("ok")) f.toast(f.getString(R.string.netplus_schedule_saved));
-                            }, Math.max(0, to) / 60, Math.max(0, to) % 60, true) {
+                            }, Math.max(0, to) / 60, Math.max(0, to) % 60, clock24) {
                                 {
                                     setTitle(R.string.netplus_schedule_to);
                                 }
-                            }.show(), Math.max(0, from) / 60, Math.max(0, from) % 60, true) {
+                            }.show(), Math.max(0, from) / 60, Math.max(0, from) % 60, clock24) {
                         {
                             setTitle(R.string.netplus_schedule_from);
                         }

@@ -348,14 +348,17 @@ public class GuideGoalPage extends PlusPage {
         }
         int[] p = progress(requireContext(), goal, s);
         item(yours, getString(goalTitle(goal)), getString(goalDesc(goal)) + "\n"
-                        + getString(R.string.guide_goal_done_of, p[0], p[1]), R.drawable.ic_p_sparkle,
+                        + (p[1] == 0 ? getString(R.string.guide_goal_change)
+                        : getString(R.string.guide_goal_done_of, p[0], p[1])), R.drawable.ic_p_sparkle,
                 () -> chooseGoal(goal));
 
         PreferenceCategory steps = section(screen, R.string.guide_goal_steps);
         int n = 0;
+        boolean anyDot = false;
         for (String step : steps(goal)) {
             n++;
             int d = done(requireContext(), step, s);
+            if (d != 1 && d != 0) anyDot = true;
             String mark = d == 1 ? "✔  " : d == 0 ? n + ".  " : "•  ";
             String summary = getString(stepDesc(step));
             if ("keyboard".equals(step) && d == 1) {
@@ -363,6 +366,7 @@ public class GuideGoalPage extends PlusPage {
             }
             item(steps, mark + getString(stepTitle(step)), summary, stepIcon(step), () -> run(step));
         }
-        text(steps, getString(R.string.guide_goal_hint));
+        // Explains the dot: only when a step shows one
+        if (anyDot) text(steps, getString(R.string.guide_goal_hint));
     }
 }
