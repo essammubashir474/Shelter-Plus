@@ -758,15 +758,16 @@ public final class GuidePacks {
     static Bundle tripAuto(Context context, String id, boolean on, String country, String home) {
         Pack pack = find(id);
         if (pack == null || pack.trip == null) return PlusCommands.error("Not a trip pack: " + id);
-        if (country != null && !country.trim().isEmpty()) {
-            String c = country.trim().toLowerCase(Locale.ROOT);
-            if (!c.matches("[a-z]{2}")) return PlusCommands.error("country must be a two-letter code such as cn");
-            Plus.store().setString(tripCountryKey(id), c);
+        // Check everything before changing anything: a refused command changes nothing
+        String c = country == null ? "" : country.trim().toLowerCase(Locale.ROOT);
+        String h = home == null ? "" : home.trim().toLowerCase(Locale.ROOT);
+        if (!c.isEmpty() && !c.matches("[a-z]{2}")) return PlusCommands.error("country must be a two-letter code such as cn");
+        if (!h.isEmpty() && !h.matches("[a-z]{2}")) return PlusCommands.error("home must be a two-letter code");
+        if (on && c.isEmpty() && tripCountry(pack).isEmpty()) {
+            return PlusCommands.error("Choose the country of the trip first (argument country)");
         }
-        if (on && tripCountry(pack).isEmpty()) return PlusCommands.error("Choose the country of the trip first (argument country)");
-        if (home != null && !home.trim().isEmpty()) {
-            String h = home.trim().toLowerCase(Locale.ROOT);
-            if (!h.matches("[a-z]{2}")) return PlusCommands.error("home must be a two-letter code");
+        if (!c.isEmpty()) Plus.store().setString(tripCountryKey(id), c);
+        if (!h.isEmpty()) {
             Plus.store().setString(PREF_HOME, h);
         } else if (on && Plus.store().getString(PREF_HOME, "").isEmpty()) {
             // Home is where the phone is when this is switched on (unless that is the trip country)
