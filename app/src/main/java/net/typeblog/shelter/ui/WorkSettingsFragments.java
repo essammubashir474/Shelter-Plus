@@ -506,7 +506,7 @@ public class WorkSettingsFragments {
         // An explanation kept off the page: shown by the section's (i), or added to the hero's
         // Learn more when group is the screen
         protected Preference note(PreferenceGroup group, CharSequence text) {
-            Preference p = new Preference(requireContext());
+            Preference p = new InfoPreference(requireContext());
             p.setPersistent(false);
             p.setSummary(text);
             p.setSelectable(false);
@@ -2270,7 +2270,8 @@ public class WorkSettingsFragments {
                 mBlocked.addAll(java.util.Arrays.asList(block.getStringArray("packages")));
             }
 
-            Preference status = new Preference(requireContext());
+            // Only shows the state: InfoPreference keeps its title in the normal colour
+            Preference status = new InfoPreference(requireContext());
             status.setPersistent(false);
             withIcon(this, status, R.drawable.ic_p_privacy);
             status.setSelectable(false);
