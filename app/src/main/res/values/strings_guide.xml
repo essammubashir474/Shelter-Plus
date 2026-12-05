@@ -12,6 +12,14 @@
     <string name="guide_unknown">unknown</string>
     <string name="guide_no_browser">No browser to open this link</string>
     <string name="guide_loading">Loading…</string>
+    <!-- max 90: hero of the Set-up guide page -->
+    <string name="guide_lead">Set Shelter up for what you need, step by step.</string>
+    <!-- max 40: hero status of the Set-up guide page while no goal is chosen -->
+    <string name="guide_status_none">No goal yet</string>
+    <!-- max 14: hero button: back to the goal's checklist -->
+    <string name="guide_hero_continue">Continue</string>
+    <!-- max 14: hero button: opens the goals -->
+    <string name="guide_hero_choose">Choose a goal</string>
 
     <!-- ==== Set-up by goal ==== -->
     <string name="guide_goal">Set up by goal</string>
@@ -132,6 +140,8 @@
     <!-- ==== Country packs ==== -->
     <string name="guide_packs">Country and trip packs</string>
     <string name="guide_packs_desc">One-tap set-ups for the apps people are asked to use in some countries, and for trips</string>
+    <!-- max 70 -->
+    <string name="guide_packs_desc_short">Set-ups for apps some countries or trips need</string>
     <string name="guide_packs_intro">A pack sets up apps that people in a country are often asked to install, so they live in the work profile with as little access as possible. A pack never installs or removes anything, and you can undo it.</string>
     <string name="guide_packs_countries">Countries</string>
     <string name="guide_packs_trips">Trips</string>
@@ -281,6 +291,18 @@
     <string name="guide_settings">The work profile\'s own settings</string>
     <string name="guide_settings_desc">Accounts, keyboard, notifications, default apps, storage, Google</string>
 
+    <!-- The battery page (BatteryGuidePage) -->
+    <!-- max 90: hero of the battery page -->
+    <string name="battery_lead">Make sure messages from work apps arrive on time.</string>
+    <!-- max 40: hero status: Android lets Shelter run in the background -->
+    <string name="battery_status_ok">Shelter may run in the background</string>
+    <!-- max 40: hero status: battery saving may stop Shelter -->
+    <string name="battery_status_bad">Your phone may stop Shelter</string>
+    <!-- max 14: hero button; opens the phone's battery optimization list -->
+    <string name="battery_hero_fix">Allow</string>
+    <!-- max 70 -->
+    <string name="battery_open_work_apps_desc_short">Work tab: tap an app, Manage, then System app info</string>
+
     <!-- The overnight test (on the battery page) -->
     <string name="guide_kt_section">Test it overnight</string>
     <string name="guide_kt_intro">Shelter runs a small check every half hour for eight hours, in both profiles, and notes how late the phone let each one run. Use the phone as usual and look here in the morning.</string>
@@ -324,6 +346,8 @@
     <string name="guide_kt_done_title">The overnight test is done</string>
     <string name="guide_kt_done_desc">Open Shelter, Plus, Set-up guide, \"Is my phone stopping work apps?\" to see the results.</string>
     <string name="guide_kt_work_battery">Battery settings of the work profile</string>
+    <!-- max 32 -->
+    <string name="guide_kt_work_battery_short">Work profile battery settings</string>
     <string name="guide_kt_work_battery_desc">The work profile\'s own list of apps allowed to run in the background</string>
 
     <!-- Android 17 (in the health check) -->
@@ -355,6 +379,8 @@
 
     <!-- The profile's own settings -->
     <string name="guide_settings_intro">Each row opens the work profile\'s own copy of a settings screen, also on phones that hide these screens or grey them out.</string>
+    <!-- max 90: hero of the page "The work profile's own settings" -->
+    <string name="guide_settings_lead">Open the work profile\'s own copy of a settings screen.</string>
     <string name="guide_settings_you">Accounts and security</string>
     <string name="guide_settings_apps">Apps</string>
     <string name="guide_settings_privacy">Privacy and access</string>
@@ -393,12 +419,18 @@
     <string name="guide_screen_connected_desc">Apps allowed to talk across the profiles</string>
     <string name="guide_screen_profile">Work profile settings</string>
     <string name="guide_screen_profile_desc">The profile\'s own page, with sharing switches such as the work calendar</string>
+    <!-- max 70 -->
+    <string name="guide_screen_profile_desc_short">Its own page, with switches like the work calendar</string>
     <string name="guide_screen_home">All settings</string>
     <string name="guide_screen_home_desc">The work profile\'s settings app</string>
 
     <!-- ==== Keep sharing settings from breaking ==== -->
     <string name="guide_keep">Keep sharing settings from breaking</string>
     <string name="guide_keep_desc">Once a day Shelter checks calendar sharing, connected apps and work widgets, and sets them again if the system dropped them. What you change with Shelter\'s own switches is kept as your new choice.</string>
+    <!-- max 32: switch title -->
+    <string name="guide_keep_short">Keep sharing working</string>
+    <!-- max 70 -->
+    <string name="guide_keep_desc_short">Puts calendar, widget and app sharing back if Android drops it</string>
     <!-- %1$s: the parts listed next, joined with " · " -->
     <string name="guide_keep_kept">Kept: %1$s</string>
     <string name="guide_keep_kept_nothing">Nothing is shared yet, so there is nothing to keep.</string>
@@ -424,6 +456,8 @@
     <string name="guide_keep_remember_confirm">Shelter will keep sharing exactly as it is now, and forget what it kept before. Something you switched off on purpose is then no longer put back.</string>
     <string name="guide_keep_remember_yes">Keep this</string>
     <string name="guide_keep_calendar_off">\"Show work calendar events\" is off</string>
+    <!-- max 32 -->
+    <string name="guide_keep_calendar_off_short">Work calendar events are hidden</string>
     <string name="guide_keep_calendar_off_desc">Only you can switch it on. Tap to open the work profile\'s settings.</string>
     <string name="guide_keep_not_connected">%1$s is no longer connected</string>
     <string name="guide_keep_not_connected_desc">Only you can connect it again. Tap to open its page.</string>
@@ -442,6 +476,8 @@
     <!-- ==== Trust ==== -->
     <string name="guide_report">Report how an app behaves</string>
     <string name="guide_report_desc">Works, fails or needs a fix in the work profile: add it to the list on GitHub</string>
+    <!-- max 70 -->
+    <string name="guide_report_desc_short">Tell others whether it works in the work profile</string>
     <string name="guide_report_pick">Which app?</string>
     <string name="guide_report_how">How does it behave in the work profile?</string>
     <string name="guide_report_works">It works</string>
@@ -456,20 +492,34 @@
     <string name="guide_report_copied">Copied. Paste it into the form on GitHub; the first line is the title.</string>
     <string name="guide_translate">Help translate Shelter Plus</string>
     <string name="guide_translate_desc">Its translations were made with help from machines: correct them in your language</string>
+    <!-- max 70 -->
+    <string name="guide_translate_desc_short">Fix the machine-made text in your language</string>
 
     <!-- What Shelter Plus itself does -->
     <string name="guide_self">What Shelter Plus itself does</string>
     <string name="guide_self_desc">Its permissions and why, and every time it goes online</string>
     <string name="guide_self_intro">Shelter is a guest on your phone with a lot of power over the work profile. Here is what it holds, and what it does with the internet.</string>
+    <!-- max 90: hero of the page "What Shelter Plus itself does" -->
+    <string name="guide_self_lead">What Shelter can do on your phone, and when it goes online.</string>
+    <!-- max 40: hero status: no daily update check, filter off -->
+    <string name="guide_self_status_ask">Goes online only when you ask</string>
+    <!-- max 40: hero status: the daily update check is on, the filter is off -->
+    <string name="guide_self_status_daily">Goes online once a day, for updates</string>
+    <!-- max 40: hero status: the ad and tracker filter is on -->
+    <string name="guide_self_status_filter">Online for the ad filter and updates</string>
     <string name="guide_self_online">Going online</string>
     <string name="guide_self_update">Update check</string>
     <string name="guide_self_update_auto">Once a day and when you ask; asks GitHub (api.github.com) for the newest version. Last time: %1$s</string>
     <string name="guide_self_update_manual">Only when you ask; asks GitHub (api.github.com) for the newest version. Last time: %1$s</string>
     <string name="guide_self_filter">Ad and tracker filter (work profile)</string>
+    <!-- max 32 -->
+    <string name="guide_self_filter_short">Ad and tracker filter</string>
     <string name="guide_self_filter_on">On: passes the lookups of work apps to your network\'s DNS server (Quad9 if the network has none). Passed on since it started: %1$d, blocked: %2$d</string>
     <string name="guide_self_filter_off">Off: Shelter makes no lookups for work apps</string>
     <string name="guide_self_nothing_else">Nothing else</string>
     <string name="guide_self_nothing_else_desc">No analytics, no ads, no crash uploads. Reports and logs leave the phone only when you share them yourself.</string>
+    <!-- max 70 -->
+    <string name="guide_self_nothing_else_desc_short">No analytics, ads or crash uploads. Logs go only where you send them.</string>
     <string name="guide_self_traffic">Data Shelter used</string>
     <string name="guide_self_personal">Personal profile</string>
     <string name="guide_self_work">Work profile</string>
@@ -478,6 +528,8 @@
     <string name="guide_self_history">History</string>
     <string name="guide_self_history_on">Record when Shelter goes online</string>
     <string name="guide_self_history_on_desc">Every few hours Shelter notes whether its data counters grew, in both profiles. Stays on the phone.</string>
+    <!-- max 70 -->
+    <string name="guide_self_history_on_desc_short">Notes when Shelter used data. The list stays on the phone.</string>
     <string name="guide_self_history_empty">Nothing yet: Shelter has not gone online since recording started.</string>
     <string name="guide_self_row_personal">Personal: %1$s to %2$s</string>
     <string name="guide_self_row_work">Work: %1$s to %2$s</string>
@@ -488,6 +540,8 @@
     <string name="guide_self_permissions">Permissions</string>
     <string name="guide_self_owner">Manager of the work profile</string>
     <string name="guide_self_owner_desc">Shelter created the work profile and manages it: it can freeze apps, refuse permissions and set rules there. It has no such power in your personal profile.</string>
+    <!-- max 70 -->
+    <string name="guide_self_owner_desc_short">It runs the work profile. It has no such power over your own apps.</string>
     <string name="guide_self_source">Every permission is also listed, with a comment, in AndroidManifest.xml in Shelter Plus\'s source code on GitHub.</string>
     <string name="guide_perm_on">allowed</string>
     <string name="guide_perm_off">not allowed</string>
