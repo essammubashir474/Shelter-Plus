@@ -71,7 +71,12 @@ public class GuideSettingsPage extends PlusPage {
             if (tabs) Toast.makeText(requireContext(), R.string.guide_screen_apps_work_tab, Toast.LENGTH_LONG).show();
             GuideUi.openWorkScreen(this, "apps", null);
         });
-        if (tabs) all.setSummary(getString(R.string.guide_screen_apps_desc) + " " + getString(R.string.guide_screen_apps_work_tab));
+        // The description is not a sentence (no full stop of its own, in any language): the hint
+        // goes on a line of its own, and the row is shown whole so the hint is not cut off
+        if (tabs) {
+            all.setSummary(getString(R.string.guide_screen_apps_desc) + "\n" + getString(R.string.guide_screen_apps_work_tab));
+            all.getExtras().putBoolean(EXTRA_KEEP, true);
+        }
         row(apps, R.string.guide_screen_defaults, R.string.guide_screen_defaults_desc, R.drawable.ic_p_home, "defaults");
         row(apps, R.string.guide_screen_keyboard, R.string.guide_screen_keyboard_desc, R.drawable.ic_p_keyboard, "keyboard");
         row(apps, R.string.guide_screen_notifications, R.string.guide_screen_notifications_desc, R.drawable.ic_p_notifications, "notifications");
