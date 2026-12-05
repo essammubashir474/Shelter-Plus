@@ -161,6 +161,7 @@ public class StatsPage extends PlusPage {
             note(time, getString(R.string.focus_access_desc));
         } else if (names == null || names.isEmpty() || ms == null) {
             text(time, getString(R.string.focus_usage_none));
+            mTopTime = getString(R.string.focus_usage_none);
         } else {
             for (int i = 0; i < Math.min(8, names.size()); i++) {
                 item(time, names.get(i), bar(ms[i], ms[0]) + "  " + minutes((int) (ms[i] / 60_000L)),
