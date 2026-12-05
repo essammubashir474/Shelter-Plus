@@ -1,7 +1,9 @@
 package net.typeblog.shelter.ui;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 
+import androidx.core.text.BidiFormatter;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -25,6 +27,32 @@ public class StatsPage extends PlusPage {
     @Override
     protected int pageColor() {
         return R.color.cat_stats;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_trophy;
+    }
+
+    // The same name as the card on the Plus tab
+    @Override
+    protected CharSequence titleText() {
+        return ShortText.pick(requireContext(), R.string.hub_stats_short, R.string.hub_stats);
+    }
+
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.stats_numbers, R.string.stats_achievements};
+    }
+
+    // The folded weeks: the top app and its share, instead of a bar
+    private CharSequence mTopTime = null, mTopData = null;
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.stats_week) return mTopTime;
+        if (section == R.string.stats_data_week) return mTopData;
+        return null;
     }
 
     // Achievement (by its title) -> its medal, earned and locked (design/assets/08-achievements)
@@ -59,6 +87,8 @@ public class StatsPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
+        mTopTime = null;
+        mTopData = null;
         Bundle w = workQuiet(PlusCommands.STATS, null);
         Bundle work = w == null ? new Bundle() : w.getBundle("stats");
         Bundle main = Stats.all();
@@ -66,7 +96,16 @@ public class StatsPage extends PlusPage {
         long[] totals = new long[Stats.ALL.length];
         for (int i = 0; i < Stats.ALL.length; i++) totals[i] = work.getLong(Stats.ALL[i]) + main.getLong(Stats.ALL[i]);
 
-        text(screen, getString(R.string.stats_intro));
+        // What the page is for, and what Shelter did: how often it froze an app
+        HeroPreference hero = hero(screen, R.string.stats_intro, 0);
+        long freezes = 0;
+        for (int i = 0; i < Stats.ALL.length; i++) if (Stats.FREEZES.equals(Stats.ALL[i])) freezes = totals[i];
+        if (freezes > 0) {
+            int n = (int) Math.min(Integer.MAX_VALUE, freezes);
+            hero.status(getResources().getQuantityString(R.plurals.stats_status_frozen, n, n), HeroPreference.TONE_GOOD);
+        } else {
+            hero.status(getString(R.string.stats_status_none), HeroPreference.TONE_NORMAL);
+        }
         long since = Math.min(nz(work.getLong(Stats.FIRST_USE)), nz(main.getLong(Stats.FIRST_USE)));
         PreferenceCategory numbers = section(screen, R.string.stats_numbers);
         if (since != Long.MAX_VALUE) {
@@ -90,15 +129,18 @@ public class StatsPage extends PlusPage {
             for (int i = 0; i < Stats.ALL.length; i++) if (Stats.ALL[i].equals(a.counter)) value = totals[i];
             boolean done = value >= a.target;
             if (done) unlocked++;
+            // The state first, in words: "Unlocked", or how far it is
             String progress = done ? getString(R.string.stats_unlocked)
                     : bar(value, a.target) + "  " + value + " / " + a.target;
             int medal = medal(a.title, done);
-            Preference row = item(ach, (done ? "★ " : "☆ ") + getString(a.title), getString(a.desc) + "\n" + progress,
-                    medal == 0 && done ? R.drawable.ic_p_trophy : 0, null);
+            Preference row = item(ach, getString(a.title), TextUtils.concat(progress, " · ", getString(a.desc)),
+                    0, null);
             if (medal != 0) {
                 // The medal keeps its own colours (grey and locked until earned)
                 row.setIcon(medal);
                 row.setIconSpaceReserved(true);
+            } else {
+                mark(row, done ? MARK_OK : MARK_OFF);
             }
         }
         ach.setTitle(getString(R.string.stats_achievements_count, unlocked, Stats.ACHIEVEMENTS.length));
@@ -108,8 +150,12 @@ public class StatsPage extends PlusPage {
         Bundle usage = workQuiet(PlusCommands.F_USAGE, args("days", 7));
         ArrayList<String> names = usage == null ? null : usage.getStringArrayList("labels");
         long[] ms = usage == null ? null : usage.getLongArray("millis");
+        BidiFormatter bidi = BidiFormatter.getInstance();
         if (usage != null && usage.getBoolean("noAccess")) {
-            text(time, getString(R.string.focus_access_desc));
+            // The missing access is a row under the hero; the explanation stays behind the (i)
+            needs(screen, R.string.plus_needs_usage_title, R.string.plus_needs_usage_why,
+                    () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
+            note(time, getString(R.string.focus_access_desc));
         } else if (names == null || names.isEmpty() || ms == null) {
             text(time, getString(R.string.focus_usage_none));
         } else {
@@ -117,6 +163,7 @@ public class StatsPage extends PlusPage {
                 item(time, names.get(i), bar(ms[i], ms[0]) + "  " + minutes((int) (ms[i] / 60_000L)),
                         R.drawable.ic_p_history, null);
             }
+            mTopTime = TextUtils.concat(bidi.unicodeWrap(names.get(0)), " · ", minutes((int) (ms[0] / 60_000L)));
         }
         // Data, same week
         Bundle data = workQuiet(ServiceCommands.GET_DATA_USAGE, args("days", 7));
@@ -131,6 +178,8 @@ public class StatsPage extends PlusPage {
                         + android.text.format.Formatter.formatShortFileSize(requireContext(), wifi[i] + mobile[i]),
                         R.drawable.ic_p_network, null);
             }
+            mTopData = TextUtils.concat(bidi.unicodeWrap(dataNames.get(0)), " · ",
+                    android.text.format.Formatter.formatShortFileSize(requireContext(), wifi[0] + mobile[0]));
         }
     }
 
