@@ -89,9 +89,9 @@
 
     <!-- Undo -->
     <string name="undo_title">Shelter changed your apps</string>
-    <string name="undo_frozen">%1$d apps were frozen.</string>
-    <string name="undo_unfrozen">%1$d apps were unfrozen.</string>
-    <string name="undo_both">%1$d apps were frozen and %2$d unfrozen.</string>
+    <string name="undo_frozen">Apps frozen: %1$d.</string>
+    <string name="undo_unfrozen">Apps unfrozen: %1$d.</string>
+    <string name="undo_both">Apps frozen: %1$d. Apps unfrozen: %2$d.</string>
     <string name="undo_action">Undo</string>
 
     <!-- Modes -->
