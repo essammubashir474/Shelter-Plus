@@ -143,6 +143,8 @@
     <!-- max 70 -->
     <string name="guide_packs_desc_short">Set-ups for apps some countries or trips need</string>
     <string name="guide_packs_intro">A pack sets up apps that people in a country are often asked to install, so they live in the work profile with as little access as possible. A pack never installs or removes anything, and you can undo it.</string>
+    <!-- max 90: hero of the page "Country and trip packs" -->
+    <string name="guide_packs_lead">Ready-made set-ups for apps some countries ask you to use.</string>
     <string name="guide_packs_countries">Countries</string>
     <string name="guide_packs_trips">Trips</string>
     <plurals name="guide_pack_found">
@@ -228,6 +230,8 @@
     </plurals>
     <string name="guide_pack_usage">Allow usage access</string>
     <string name="guide_pack_usage_desc">Freezing after use needs usage access for Shelter in the work profile. Tap to allow it.</string>
+    <!-- max 70 -->
+    <string name="guide_pack_usage_desc_short">Needed to freeze the apps after you use them</string>
 
     <string name="guide_pack_vpn">VPN in the work profile</string>
     <string name="guide_vpn_none">No VPN in the work profile</string>

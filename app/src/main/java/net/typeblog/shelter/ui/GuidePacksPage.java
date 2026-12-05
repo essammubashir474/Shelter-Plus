@@ -25,7 +25,17 @@ public class GuidePacksPage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_help;
+        return R.color.cat_guide;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_language;
+    }
+
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.guide_packs_countries, R.string.guide_packs_trips};
     }
 
     // Read off the main thread (looking for the packs' apps reads the work profile's app list)
@@ -47,6 +57,7 @@ public class GuidePacksPage extends PlusPage {
                 // An empty answer shows "not reachable"
                 mList = list == null ? new Bundle() : list;
                 mInspectLabel = inspectLabel;
+                // Rebuilds the rows and arranges the page again (states of folded sections)
                 refresh();
             });
         }).start();
@@ -54,7 +65,7 @@ public class GuidePacksPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.guide_packs_intro));
+        hero(screen, R.string.guide_packs_lead, R.string.guide_packs_intro);
         Bundle list = mList;
         if (list == null) {
             text(screen, getString(R.string.guide_loading));
@@ -95,7 +106,7 @@ public class GuidePacksPage extends PlusPage {
 
         // ---- the inspection tile ----
         PreferenceCategory tile = section(screen, R.string.guide_inspect_section);
-        text(tile, getString(R.string.guide_inspect_intro));
+        note(tile, getString(R.string.guide_inspect_intro));
         String app = list.getString("inspectApp", "");
         String label = app.isEmpty() ? "" : mInspectLabel;
         // A pack may have chosen the app in the work profile: keep the tile's subtitle in step
