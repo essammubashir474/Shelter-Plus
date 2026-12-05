@@ -146,6 +146,20 @@
         <item name="android:textColorPrimary">@color/colorAccentText</item>
     </style>
 
+    <!-- The set-up wizard: the library's look in the brand teal (header, progress bar), with a
+         light button bar whose buttons are teal -->
+    <style name="PlusSetupWizard" parent="SuwThemeMaterial.Light">
+        <item name="colorAccent">@color/colorAccentSetupWizard</item>
+        <item name="android:colorAccent">@color/colorAccentSetupWizard</item>
+        <item name="android:indeterminateTint">@color/colorAccentSetupWizard</item>
+        <item name="suwNavBarTheme">@style/PlusSetupWizardNavBar</item>
+    </style>
+
+    <style name="PlusSetupWizardNavBar" parent="SuwNavBarThemeLight">
+        <item name="suwNavBarBackgroundColor">#FFF1F9F8</item>
+        <item name="suwNavBarTextColor">@color/colorAccentSetupWizard</item>
+    </style>
+
     <!-- For DummyActivity -->
     <style name="Theme.AppCompat.Translucent.NoTitleBar" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowNoTitle">true</item>

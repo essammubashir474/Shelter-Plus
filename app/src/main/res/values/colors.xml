@@ -5,7 +5,9 @@
     <!-- The accent for text and symbols on the page (not for fills with white text): the same
          in light mode, a lighter shade in dark mode so it stays readable -->
     <color name="colorAccentText">@color/colorAccent</color>
-    <color name="colorAccentSetupWizard">#FFC107</color>
+    <!-- The set-up wizard: the brand teal everywhere (not the wallpaper's colour), dark enough
+         for the white title on it. One value for light, dark and Android 12 and later. -->
+    <color name="colorAccentSetupWizard">#00796B</color>
     <color name="colorNavigationBar">#E0F2F1</color>
     <color name="colorNavigationIconTint">@color/colorAccent</color>
     <color name="colorNavigationIconTintSelected">@color/colorTextPrimary</color>

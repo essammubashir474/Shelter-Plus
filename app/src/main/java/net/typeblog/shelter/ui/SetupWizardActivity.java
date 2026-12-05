@@ -260,7 +260,11 @@ public class SetupWizardActivity extends AppCompatActivity {
             View view = inflater.inflate(getLayoutResource(), container, false);
             mWizard = view.findViewById(R.id.wizard);
             mWizard.getNavigationBar().setNavigationBarListener(this);
-            mWizard.setLayoutBackground(ContextCompat.getDrawable(inflater.getContext(), R.color.colorAccent));
+            // The brand teal, not the wallpaper's colour (colorAccent follows it on Android 12+)
+            mWizard.setLayoutBackground(ContextCompat.getDrawable(inflater.getContext(), R.color.colorAccentSetupWizard));
+            // "Next" and "Back" as written, like every other button of the app
+            mWizard.getNavigationBar().getNextButton().setAllCaps(false);
+            mWizard.getNavigationBar().getBackButton().setAllCaps(false);
             return view;
         }
 
@@ -317,6 +321,8 @@ public class SetupWizardActivity extends AppCompatActivity {
             super.onViewCreated(view, savedInstanceState);
             mWizard.setHeaderText(R.string.setup_wizard_welcome);
             mWizard.getNavigationBar().getBackButton().setVisibility(View.GONE);
+            // The app's own icon greets the user
+            view.findViewById(R.id.setup_wizard_icon).setVisibility(View.VISIBLE);
         }
     }
 
