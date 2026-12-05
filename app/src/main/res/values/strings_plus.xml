@@ -528,7 +528,7 @@
     <string name="look_swipe">Swipe actions</string>
     <string name="look_swipe_desc">Swipe left to freeze or unfreeze, right to open</string>
     <string name="look_grey">Grey icons for frozen apps</string>
-    <string name="look_grey_desc">Frozen and paused apps look the part</string>
+    <string name="look_grey_desc">Frozen and paused apps show in grey</string>
     <string name="look_banners">Show the tips on the app lists again</string>
     <string name="look_banners_desc">The short explanations you dismissed with \"Got it\"</string>
     <string name="look_banners_done">They show again the next time Shelter opens.</string>
@@ -596,7 +596,7 @@
     <string name="apps_updates_found">Install an update</string>
 
     <!-- Updates -->
-    <string name="update_intro">Shelter Plus is updated on GitHub. It can look for a new version and install it for you.</string>
+    <string name="update_intro">New versions of Shelter Plus come out on GitHub. It can find and install them for you.</string>
     <string name="update_this">This phone</string>
     <string name="update_installed">Installed: %1$s</string>
     <string name="update_check">Check for an update</string>
@@ -625,6 +625,7 @@
     <string name="update_auto">Check once a day</string>
     <string name="update_auto_desc">A notification tells you when there is a new version. Off: Shelter only checks when you tap \"Check\".</string>
     <string name="update_other">Other ways</string>
+    <string name="update_other_status">Obtainium or the releases page</string>
     <string name="update_obtainium">Get updates with Obtainium</string>
     <string name="update_obtainium_desc">Obtainium is a free app that keeps apps from GitHub up to date</string>
     <string name="update_obtainium_missing">Obtainium is not installed. Open its download page?</string>
@@ -707,10 +708,10 @@
     <string name="help_screenshots_desc">Sync, share, File Shuttle</string>
     <string name="help_screenshots_text">• \"Copy work screenshots\" puts screenshots of work apps in your gallery and clipboard.\n• \"Send to work / personal profile\" appears in every share menu.\n• File Shuttle shows each profile\'s files in the other one\'s Files app.\n• Files (Plus tab) adds folder sync, moving folders and work apps in the share menu.</string>
     <string name="help_switching">Coming from the original Shelter</string>
-    <string name="help_switching_desc">How to switch without losing more than you must</string>
+    <string name="help_switching_desc">Move over and keep your apps and data</string>
     <string name="help_switching_text">The original Shelter and Shelter Plus are signed with different keys, so Android cannot update one into the other, and a work profile belongs to the app that created it.\n\n1. In the original Shelter, export the list of your work apps if it offers that, or note them; copy the files you need out of the work profile.\n2. Remove the work profile (Settings, Accounts, Work profile, Remove).\n3. Uninstall the original Shelter and install Shelter Plus.\n4. Set up Shelter Plus, then Plus tab, Apps, \"Rebuild the work profile from a list\" clones everything on your list in one go.\n\nThe data inside the old work apps (chats, logins) cannot be moved by any app without root; sign in again or use each app\'s own backup.</string>
     <string name="help_limits">What Android does not allow</string>
-    <string name="help_limits_desc">So you do not search for it</string>
+    <string name="help_limits_desc">Things Shelter cannot do, and why</string>
     <string name="help_limits_text">• More than one work profile: Android allows one. Modes are the closest thing.\n• SMS in the work profile: never, on Android 11 and later. Use the code relay.\n• Moving an app together with its data between profiles: needs root.\n• SD cards and USB sticks inside the work profile: not for a phone you own.\n• Pausing the whole profile like the system\'s work switch: freezing everything is offered instead.\n• Blocking SMS or USB file transfer for work apps: only on company-owned phones.</string>
     <string name="help_tips">Tips</string>
     <string name="help_tips_show">A tip on the Plus tab</string>
@@ -731,11 +732,13 @@
         <item>The tracker scan shows which work apps carry advertising and analytics libraries.</item>
     </string-array>
     <string name="help_recipes">Recipes for MacroDroid and Tasker</string>
-    <string name="help_recipes_more">More recipes</string>
+    <string name="help_recipes_more">Ready-made automation ideas</string>
+    <string name="help_recipes_status">Ideas for automation apps</string>
+    <string name="help_community_status">Report a problem, translate, credits</string>
     <string name="help_recipes_more_desc">Ideas that use Shelter\'s plugin and conditions</string>
     <string name="help_recipes_text">• Arriving at the office (Wi-Fi network): Shelter plugin, \"Unfreeze a group\": Work. Leaving: \"Freeze a group\".\n• Car Bluetooth connected: unfreeze your navigation app in the work profile.\n• Bedtime (time 23:00): \"Freeze the Auto Freeze list and lock\".\n• While Shelter\'s condition \"Focus session running\" is true: turn on Do Not Disturb.\n• While Shelter\'s condition \"Mode is Work\": switch your ringtone to vibrate.\n• Phone charging at night: freeze every work app; unplugged in the morning: unfreeze everything.\n\nShelter can also do most of these alone: Automation, Rules.</string>
     <string name="help_community">Community</string>
-    <string name="help_report_desc">With a phone report attached</string>
+    <string name="help_report_desc">Opens Health check. Send the report from there</string>
     <string name="help_contributors">Credits</string>
     <string name="help_contributors_desc">The people and projects behind Shelter Plus</string>
     <string name="help_contributors_text">• Shelter Plus, its fixes and additions: Essam.\n• Shelter, the app Shelter Plus is built on: Peter Cai (PeterCxy) and the Shelter contributors.\n• Translations of Shelter: the volunteers on Weblate.\n• Shizuku: RikkaApps.\n• Icons: Material Symbols by Google (Apache License 2.0).\n\nShelter Plus is free software under the GPL 3.0, like Shelter.</string>

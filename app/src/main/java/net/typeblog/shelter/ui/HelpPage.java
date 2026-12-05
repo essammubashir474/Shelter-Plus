@@ -38,6 +38,14 @@ public class HelpPage extends PlusPage {
         return new int[]{R.string.help_start, R.string.help_guides};
     }
 
+    // The folded sections say what is in them (not their first row's text)
+    @Override
+    protected CharSequence sectionStatus(int section, androidx.preference.PreferenceCategory category) {
+        if (section == R.string.help_community) return getString(R.string.help_community_status);
+        if (section == R.string.help_recipes) return getString(R.string.help_recipes_status);
+        return null;
+    }
+
     // Today's tip for the Plus tab, or null
     static String tipOfTheDay(android.content.Context context) {
         if (!LocalStorageManager.getInstance().getBoolean(PREF_TIPS, true)) return null;
@@ -99,7 +107,7 @@ public class HelpPage extends PlusPage {
                 () -> longMessage(getString(R.string.term_title), glossary(requireContext())));
 
         PreferenceCategory guides = section(screen, R.string.help_guides);
-        item(guides, R.string.help_keyboard, R.string.help_keyboard_desc, R.drawable.ic_p_tune,
+        item(guides, R.string.help_keyboard, R.string.help_keyboard_desc, R.drawable.ic_p_keyboard,
                 guide(R.string.help_keyboard, R.string.help_keyboard_text));
         item(guides, R.string.help_shizuku, R.string.help_shizuku_desc, R.drawable.ic_p_android,
                 guide(R.string.help_shizuku, R.string.help_shizuku_text));

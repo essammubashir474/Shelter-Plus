@@ -75,6 +75,10 @@ final class SettingsStyle {
                     Preference p = itemAt(list, list.getChildAdapterPosition(view));
                     boolean index = p != null && WorkSettingsFragments.Base.intExtra(p,
                             WorkSettingsFragments.Base.EXTRA_INDEX) != 0;
+                    // Rows marked to keep (data, a promise) are never cut either
+                    if (p != null && WorkSettingsFragments.Base.flag(p, WorkSettingsFragments.Base.EXTRA_KEEP)) {
+                        paragraph = true;
+                    }
                     summary.setMaxLines(paragraph ? Integer.MAX_VALUE : index ? 2 : SUMMARY_LINES);
                     summary.setEllipsize(paragraph ? null : TextUtils.TruncateAt.END);
                 }

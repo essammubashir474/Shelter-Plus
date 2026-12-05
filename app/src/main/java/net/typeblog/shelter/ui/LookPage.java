@@ -101,9 +101,9 @@ public class LookPage extends PlusPage {
                     return true;
                 });
         toggle(lists, R.string.look_grid, R.string.look_grid_desc, R.drawable.ic_p_grid, ListStyle.grid(), local(ListStyle.PREF_GRID));
-        toggle(lists, R.string.look_compact, R.string.look_compact_desc, R.drawable.ic_p_list, ListStyle.compact(), local(ListStyle.PREF_COMPACT));
-        toggle(lists, R.string.look_swipe, R.string.look_swipe_desc, R.drawable.ic_p_tune, ListStyle.swipe(), local(ListStyle.PREF_SWIPE));
-        toggle(lists, R.string.look_grey, R.string.look_grey_desc, R.drawable.ic_p_freeze, ListStyle.grey(), local(ListStyle.PREF_GREY));
+        toggle(lists, R.string.look_compact, R.string.look_compact_desc, R.drawable.ic_p_density, ListStyle.compact(), local(ListStyle.PREF_COMPACT));
+        toggle(lists, R.string.look_swipe, R.string.look_swipe_desc, R.drawable.ic_p_swipe, ListStyle.swipe(), local(ListStyle.PREF_SWIPE));
+        toggle(lists, R.string.look_grey, R.string.look_grey_desc, R.drawable.ic_p_palette, ListStyle.grey(), local(ListStyle.PREF_GREY));
         retitle(item(lists, R.string.look_banners, R.string.look_banners_desc, R.drawable.ic_p_help, () -> {
             store().setBoolean(ListStyle.PREF_BANNER_MAIN, false);
             store().setBoolean(ListStyle.PREF_BANNER_WORK, false);
@@ -114,12 +114,12 @@ public class LookPage extends PlusPage {
         // ---- fun ----
         PreferenceCategory fun = section(screen, R.string.look_fun);
         toggle(fun, R.string.look_egg, R.string.look_egg_desc, R.drawable.ic_p_sparkle, ListStyle.egg(), local(ListStyle.PREF_EGG));
-        toggle(fun, R.string.look_haptics, R.string.look_haptics_desc, R.drawable.ic_p_tune,
+        toggle(fun, R.string.look_haptics, R.string.look_haptics_desc, R.drawable.ic_p_vibration,
                 store().getBoolean(ListStyle.PREF_HAPTICS, true), local(ListStyle.PREF_HAPTICS));
-        toggle(fun, R.string.look_sounds, R.string.look_sounds_desc, R.drawable.ic_p_tune,
+        toggle(fun, R.string.look_sounds, R.string.look_sounds_desc, R.drawable.ic_p_volume,
                 store().getBoolean(ListStyle.PREF_SOUNDS, false), local(ListStyle.PREF_SOUNDS));
         toggle(fun, R.string.look_seasonal, R.string.look_seasonal_desc, R.string.look_seasonal_desc_short,
-                R.drawable.ic_p_sparkle, store().getBoolean(Seasons.PREF, true), local(Seasons.PREF));
+                R.drawable.ic_p_celebration, store().getBoolean(Seasons.PREF, true), local(Seasons.PREF));
         Bundle q = workQuiet(PlusCommands.Q_GET, null);
         toggle(fun, R.string.look_shake, R.string.look_shake_desc, R.string.look_shake_desc_short, R.drawable.ic_p_freeze,
                 q != null && q.getBoolean("shake"), value -> {
