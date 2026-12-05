@@ -487,7 +487,7 @@ public final class PlusCommands {
         for (ApplicationInfo info : Plus.userApps(context)) {
             // Android Device Policy runs the profile for an employer: not an app to pick
             if (Plus.DEVICE_POLICY.equals(info.packageName)) continue;
-            rows.add(new Object[]{info.packageName, pm.getApplicationLabel(info).toString(),
+            rows.add(new Object[]{info.packageName, net.typeblog.shelter.util.AppLocales.label(pm, info).toString(),
                     Plus.isFrozen(context, info.packageName), Plus.isPaused(context, info.packageName)});
         }
         rows.sort((a, b) -> ((String) a[1]).compareToIgnoreCase((String) b[1]));

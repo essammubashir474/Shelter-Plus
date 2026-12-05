@@ -1713,7 +1713,7 @@ public final class FeatExposure extends FeatureGroup {
         boolean visible = true, system = false, noIcon = false;
         try {
             ApplicationInfo info = pm.getApplicationInfo(pkg, 0);
-            label = pm.getApplicationLabel(info).toString();
+            label = net.typeblog.shelter.util.AppLocales.label(pm,info).toString();
             if (label.isEmpty() || label.equals(pkg)) label = serviceLabel(pm, pkg, label);
             system = isSystem(info);
             noIcon = pm.getLaunchIntentForPackage(pkg) == null;

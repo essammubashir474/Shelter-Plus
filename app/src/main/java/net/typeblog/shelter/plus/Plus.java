@@ -180,7 +180,8 @@ public final class Plus {
     public static String label(Context context, String pkg) {
         try {
             PackageManager pm = context.getPackageManager();
-            return pm.getApplicationLabel(pm.getApplicationInfo(pkg, PackageManager.MATCH_UNINSTALLED_PACKAGES)).toString();
+            return net.typeblog.shelter.util.AppLocales.label(pm,
+                    pm.getApplicationInfo(pkg, PackageManager.MATCH_UNINSTALLED_PACKAGES)).toString();
         } catch (PackageManager.NameNotFoundException e) {
             return pkg;
         }

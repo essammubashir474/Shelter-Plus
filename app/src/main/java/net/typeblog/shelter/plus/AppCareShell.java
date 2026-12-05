@@ -214,7 +214,7 @@ public final class AppCareShell {
             boolean system = (info.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
             if (!suggested && !moved.contains(pkg) && (!system || !withIcon.contains(pkg))) continue;
             if (home.contains(pkg) || neverMove(context, pkg)) continue;
-            rows.add(new Object[]{pkg, pm.getApplicationLabel(info).toString(), info.enabled,
+            rows.add(new Object[]{pkg, net.typeblog.shelter.util.AppLocales.label(pm,info).toString(), info.enabled,
                     moved.contains(pkg), suggested});
         }
         rows.sort((a, b) -> {

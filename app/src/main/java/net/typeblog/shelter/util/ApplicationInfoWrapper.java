@@ -56,7 +56,9 @@ public class ApplicationInfoWrapper implements Parcelable {
 
     public ApplicationInfoWrapper loadLabel(PackageManager pm, ApplicationInfo info) {
         try {
-            mLabel = pm.getApplicationLabel(info).toString();
+            // In Shelter's own language, also when the work profile lists its apps with no
+            // screen open (AppLocales)
+            mLabel = AppLocales.label(pm, info).toString();
         } catch (RuntimeException e) {
             // Resources of a half-installed / broken package may fail to load
             mLabel = null;

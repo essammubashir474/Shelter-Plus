@@ -62,7 +62,7 @@ public final class AppCareAdvice {
     private static String label(Context context, String pkg) {
         try {
             PackageManager pm = context.getPackageManager();
-            return pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
+            return net.typeblog.shelter.util.AppLocales.label(pm,pm.getApplicationInfo(pkg, 0)).toString();
         } catch (PackageManager.NameNotFoundException e) {
             return pkg;
         }

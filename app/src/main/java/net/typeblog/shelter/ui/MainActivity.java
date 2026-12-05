@@ -394,7 +394,9 @@ public class MainActivity extends AppCompatActivity {
             mServiceWork = IShelterService.Stub.asInterface(binder);
             DebugLog.d("MainActivity: bound to the service in the work profile");
             // The work copy speaks the language chosen for this copy (Android 13+)
-            net.typeblog.shelter.util.AppLocales.pushToWork(this, mServiceWork);
+            // (and lists its apps again once it has taken a new one)
+            net.typeblog.shelter.util.AppLocales.pushToWork(this, mServiceWork, () ->
+                    LocalBroadcastManager.getInstance(this).sendBroadcast(new Intent(AppListFragment.BROADCAST_REFRESH)));
             // A page a notification asked for before the work profile answered
             if (mPendingPage != null) {
                 String page = mPendingPage;

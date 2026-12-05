@@ -311,7 +311,7 @@ public final class Quarantine {
         for (ApplicationInfo info : Plus.addedApps(context)) {
             Bundle app = new Bundle();
             app.putString("package", info.packageName);
-            app.putString("label", pm.getApplicationLabel(info).toString());
+            app.putString("label", net.typeblog.shelter.util.AppLocales.label(pm,info).toString());
             ArrayList<String> granted = new ArrayList<>(), refused = new ArrayList<>(), ask = new ArrayList<>();
             Set<String> requested = Plus.setOf(requested(context, info.packageName));
             for (Map.Entry<String, String[]> group : GROUPS.entrySet()) {

@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
@@ -420,9 +421,19 @@ public class ShelterService extends Service {
         DebugLog.d("ShelterService created (profile owner: " + mIsProfileOwner + ")");
     }
 
+    // What this service says (the names of work apps it lists, the texts it sends to the other
+    // side, its notification) comes in Shelter's own language where the user gave it one. With
+    // no screen open, Android lets this process fall back to the phone's language (AppLocales).
+    @Override
+    public Resources getResources() {
+        return net.typeblog.shelter.util.AppLocales.resources(this, super.getResources());
+    }
+
     @Nullable
     @Override
     public IBinder onBind(Intent intent) {
+        // Shelter was just opened: the language it should answer in
+        net.typeblog.shelter.util.AppLocales.refresh(this);
         if (intent.getBooleanExtra("foreground", false)) {
             setForeground();
         }
@@ -442,6 +453,7 @@ public class ShelterService extends Service {
         // all clients have disconnected.
         // This helps to ensure no notification is left when the Shelter activity
         // is closed.
+        mForeground = false;
         stopForeground(true);
         return false;
     }
@@ -450,11 +462,34 @@ public class ShelterService extends Service {
         return mIsProfileOwner && mPolicyManager.isApplicationHidden(mAdminComponent, packageName);
     }
 
+    // True while this service shows its notification
+    private volatile boolean mForeground = false;
+
     private void setForeground() {
-        startForeground(NOTIFICATION_ID, Utility.buildNotification(this,
+        mForeground = true;
+        startForeground(NOTIFICATION_ID, foregroundNotification());
+    }
+
+    private android.app.Notification foregroundNotification() {
+        return Utility.buildNotification(this,
                 getString(R.string.app_name),
                 getString(R.string.service_title),
                 getString(R.string.service_desc),
-                R.drawable.ic_notification_white_24dp));
+                R.drawable.ic_notification_white_24dp);
+    }
+
+    // Shelter's language changed while the notification is up: write it again in the new one.
+    // (It used to keep the old language until Shelter was closed and opened again.)
+    void languageChanged() {
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+            if (!mForeground) return;
+            try {
+                // The same id replaces the text and keeps the service as it is
+                getSystemService(android.app.NotificationManager.class)
+                        .notify(NOTIFICATION_ID, foregroundNotification());
+            } catch (RuntimeException e) {
+                DebugLog.e("Could not show the notification in the new language", e);
+            }
+        });
     }
 }

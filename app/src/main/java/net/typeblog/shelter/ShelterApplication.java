@@ -6,8 +6,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Build;
 import android.os.UserManager;
+
+import androidx.annotation.NonNull;
 
 import net.typeblog.shelter.services.FileShuttleService;
 import net.typeblog.shelter.services.ScreenshotSyncService;
@@ -27,12 +31,28 @@ public class ShelterApplication extends Application {
         LocalStorageManager.initialize(this);
         SettingsManager.initialize(this);
         DebugLog.initialize(this);
+        // Shelter's own language, for the texts made while no screen is open (see getResources())
+        net.typeblog.shelter.util.AppLocales.refresh(this);
         // Whatever woke this process up, make sure the screenshot sync is running if it should be
         ScreenshotSyncService.startIfEnabled(this);
         net.typeblog.shelter.plus.Plus.init(this);
         net.typeblog.shelter.ui.LookPage.applyTheme();
         // Shelter Plus: the feature groups, once per process (FeatureGroup.onProcessStart)
         startFeatureGroups();
+    }
+
+    // Texts read through the application (notifications, toasts, what the work side answers)
+    // come in Shelter's own language where the user gave it one, also while no screen is open
+    // and Android has let the process fall back to the phone's language (util/AppLocales)
+    @Override
+    public Resources getResources() {
+        return net.typeblog.shelter.util.AppLocales.resources(this, super.getResources());
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        net.typeblog.shelter.util.AppLocales.refresh(this);
     }
 
     // The feature groups read their settings, which are only readable once the profile has been

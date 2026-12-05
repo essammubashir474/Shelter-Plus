@@ -219,7 +219,10 @@ public class ServiceCommands {
             case SET_APP_LOCALES: {
                 // The same language as the personal copy (util/AppLocales)
                 Bundle result = ok();
-                result.putBoolean("changed", net.typeblog.shelter.util.AppLocales.apply(context, args.getString("tags", "")));
+                boolean changed = net.typeblog.shelter.util.AppLocales.apply(context, args.getString("tags", ""));
+                result.putBoolean("changed", changed);
+                // The notification that is up right now was written in the old language
+                if (changed && context instanceof ShelterService) ((ShelterService) context).languageChanged();
                 return result;
             }
 
@@ -888,7 +891,7 @@ public class ServiceCommands {
                     // for the whole phone; what belongs to this profile is its data and cache.
                     // System apps with next to nothing would only pad the list.
                     if (system && data + one.getCacheBytes() < 1024 * 1024) continue;
-                    labels.add(pm.getApplicationLabel(info).toString());
+                    labels.add(net.typeblog.shelter.util.AppLocales.label(pm,info).toString());
                     sizes.add(new long[]{one.getAppBytes(), data, one.getCacheBytes()});
                 } catch (PackageManager.NameNotFoundException | java.io.IOException | RuntimeException e) {
                     // Frozen or half-removed apps are not always answered for
@@ -1037,7 +1040,7 @@ public class ServiceCommands {
             if (names == null || names.length == 0) continue; // system buckets (tethering, removed apps)
             String label = names[0];
             try {
-                label = pm.getApplicationLabel(pm.getApplicationInfo(names[0], 0)).toString();
+                label = net.typeblog.shelter.util.AppLocales.label(pm,pm.getApplicationInfo(names[0], 0)).toString();
             } catch (PackageManager.NameNotFoundException | RuntimeException e) {
                 // The package name will do
             }
