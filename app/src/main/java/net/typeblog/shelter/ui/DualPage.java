@@ -354,8 +354,8 @@ public class DualPage extends PlusPage {
                         ArrayList<String> given = r.getStringArrayList("allowed");
                         ArrayList<String> refused = r.getStringArrayList("refused");
                         message(label, getString(R.string.life_sim_allow_result,
-                                given == null || given.isEmpty() ? "-" : String.join(", ", given),
-                                refused == null || refused.isEmpty() ? "-" : String.join(", ", refused)));
+                                given == null || given.isEmpty() ? "-" : ShortText.join(requireContext(), given),
+                                refused == null || refused.isEmpty() ? "-" : ShortText.join(requireContext(), refused)));
                         refresh();
                     }));
         }
@@ -397,7 +397,7 @@ public class DualPage extends PlusPage {
     private String names(List<String> pkgs) {
         List<String> n = new ArrayList<>();
         for (String p : pkgs) n.add(CloneHelper.label(requireContext(), p));
-        return String.join(", ", n);
+        return ShortText.join(requireContext(), n);
     }
 
     private void chooseAndClone(String title, List<String> pkgs) {

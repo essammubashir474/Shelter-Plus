@@ -620,17 +620,16 @@ public final class Focus {
         ArrayList<String> labels = usage.getStringArrayList("labels");
         long total = 0;
         if (ms != null) for (long m : ms) total += m;
-        StringBuilder top = new StringBuilder();
+        List<String> top = new ArrayList<>();
         if (labels != null && ms != null) {
             for (int i = 0; i < Math.min(3, labels.size()); i++) {
-                if (top.length() > 0) top.append(", ");
-                top.append(labels.get(i)).append(" ").append(ms[i] / 3_600_000L).append("h")
-                        .append((ms[i] / 60_000L) % 60).append("m");
+                top.add(labels.get(i) + " " + (ms[i] / 3_600_000L) + "h" + ((ms[i] / 60_000L) % 60) + "m");
             }
         }
+        // (a list the user reads: joined in the user's language)
         PlusNotify.post(context, PlusNotify.ID_WEEKLY, context.getString(R.string.weekly_title),
                 context.getString(R.string.weekly_desc, total / 3_600_000L, (total / 60_000L) % 60,
-                        top.length() == 0 ? "-" : top.toString()), null);
+                        top.isEmpty() ? "-" : net.typeblog.shelter.ui.ShortText.join(context, top)), null);
         scheduleWeekly(context);
     }
 

@@ -228,7 +228,7 @@ public class AutoConfigPage extends PlusPage {
             JSONArray a = (JSONArray) v;
             List<String> names = new ArrayList<>();
             for (int i = 0; i < a.length(); i++) names.add(choiceLabel(entry, a.optString(i)));
-            return names.isEmpty() ? getString(R.string.auto_cfg_nothing) : String.join(", ", names);
+            return names.isEmpty() ? getString(R.string.auto_cfg_nothing) : ShortText.join(requireContext(), names);
         }
         if (v instanceof JSONArray) return getResources().getQuantityString(R.plurals.auto_cfg_items, ((JSONArray) v).length(),
                 ((JSONArray) v).length());

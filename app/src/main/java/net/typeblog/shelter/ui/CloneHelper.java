@@ -113,7 +113,7 @@ final class CloneHelper {
         for (String p : sms) names.add(label(context, p));
         new AlertDialog.Builder(context)
                 .setTitle(R.string.clone_sms_title)
-                .setMessage(context.getString(R.string.clone_sms_desc, String.join(", ", names)))
+                .setMessage(context.getString(R.string.clone_sms_desc, ShortText.join(context, names)))
                 .setPositiveButton(R.string.clone_sms_anyway, (d, w) -> clone(page, pkgs, done))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
@@ -214,7 +214,7 @@ final class CloneHelper {
         } else {
             List<String> names = new ArrayList<>();
             for (String p : failed) names.add(label(context, p));
-            page.message(context.getString(R.string.clone_some_failed), String.join(", ", names));
+            page.message(context.getString(R.string.clone_some_failed), ShortText.join(context, names));
         }
         page.refresh();
     }

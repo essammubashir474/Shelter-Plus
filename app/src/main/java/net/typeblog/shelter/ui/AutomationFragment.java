@@ -456,7 +456,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         PackageManager pm = requireContext().getPackageManager();
         List<String> names = new ArrayList<>();
         for (String p : chosen) names.add(appLabel(pm, p));
-        return getString(R.string.api_receivers_sum_only, String.join(", ", names));
+        return getString(R.string.api_receivers_sum_only, ShortText.join(requireContext(), names));
     }
 
     private static String appLabel(PackageManager pm, String pkg) {

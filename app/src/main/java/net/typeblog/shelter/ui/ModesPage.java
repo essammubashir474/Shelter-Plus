@@ -274,7 +274,7 @@ public class ModesPage extends PlusPage {
         if (o.has("brightness")) parts.add(o.optInt("brightness") < 0 ? f.getString(R.string.auto_phone_brightness_auto)
                 : f.getString(R.string.auto_phone_brightness_is, o.optInt("brightness")));
         if (o.has("media")) parts.add(f.getString(R.string.auto_phone_media_is, o.optInt("media")));
-        return parts.isEmpty() ? null : String.join(", ", parts);
+        return parts.isEmpty() ? null : ShortText.join(f.requireContext(), parts);
     }
 
     private String ringerLabel(String v) {
@@ -438,7 +438,7 @@ public class ModesPage extends PlusPage {
         String[] names = f.getResources().getStringArray(R.array.weekdays_short);
         List<String> chosen = new ArrayList<>();
         for (int i = 0; i < 7; i++) if ((mask & (1 << i)) != 0) chosen.add(names[i]);
-        return String.join(", ", chosen);
+        return ShortText.join(f.requireContext(), chosen);
     }
 
     private void pickAndSwitch() {

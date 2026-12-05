@@ -739,7 +739,7 @@ public class PowerPage extends PlusPage {
                             if (leftOut != null && leftOut.length > 0) {
                                 List<String> parts = new ArrayList<>();
                                 for (String s : leftOut) parts.add(partName(s));
-                                done += "\n\n" + getString(R.string.auto_share_left_out, String.join(", ", parts));
+                                done += "\n\n" + getString(R.string.auto_share_left_out, ShortText.join(requireContext(), parts));
                             }
                             message(getString(R.string.auto_share_import), done);
                             refresh();

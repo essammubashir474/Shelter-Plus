@@ -321,7 +321,7 @@ public class NotificationsPage extends PlusPage {
         // The names are private, so the status only counts them; this screen reads them itself
         Bundle list = s.getInt("wordCount") > 0 ? workQuiet(FeatNotify.BREAK_THROUGH_LIST, null) : null;
         String[] words = list != null && list.getBoolean("ok") ? list.getStringArray("words") : null;
-        String joined = words == null ? "" : String.join(", ", words);
+        String joined = words == null ? "" : ShortText.join(requireContext(), words);
         mBreakCount = words != null ? words.length : s.getInt("wordCount");
         item(cat, getString(R.string.fn_break_list), joined.isEmpty() ? getString(R.string.fn_break_none) : joined,
                 R.drawable.ic_p_contacts, () -> input(getString(R.string.fn_break_list), getString(R.string.fn_break_hint),
@@ -344,7 +344,7 @@ public class NotificationsPage extends PlusPage {
         int[] minutes = s.getIntArray("digestMinutes");
         List<String> shown = new ArrayList<>();
         if (minutes != null) for (int m : minutes) shown.add(timeOfDay(m));
-        String timesText = shown.isEmpty() ? getString(R.string.plus_none_chosen) : String.join(", ", shown);
+        String timesText = shown.isEmpty() ? getString(R.string.plus_none_chosen) : ShortText.join(requireContext(), shown);
         mDigestStatus = s.getBoolean("digestOn") ? timesText : getString(R.string.plus_off);
         boolean all = s.getBoolean("digestAll");
         Set<String> chosen = set(s.getStringArray("digestApps"));
@@ -454,7 +454,7 @@ public class NotificationsPage extends PlusPage {
         String[] names = getResources().getStringArray(R.array.weekdays_short);
         List<String> chosen = new ArrayList<>();
         for (int i = 0; i < 7; i++) if ((mask & (1 << i)) != 0) chosen.add(names[i]);
-        return chosen.isEmpty() ? getString(R.string.plus_none_chosen) : String.join(", ", chosen);
+        return chosen.isEmpty() ? getString(R.string.plus_none_chosen) : ShortText.join(requireContext(), chosen);
     }
 
     // "HH:mm" from the work side, shown as the phone's 12/24-hour setting says
@@ -736,7 +736,7 @@ public class NotificationsPage extends PlusPage {
             names.add(getString("ringtone".equals(t) ? R.string.fn_sound_name_ringtone
                     : "alarm".equals(t) ? R.string.fn_sound_name_alarm : R.string.fn_sound_name_notification));
         }
-        return String.join(", ", names);
+        return ShortText.join(requireContext(), names);
     }
 
     // ---- 37: work media controls ----

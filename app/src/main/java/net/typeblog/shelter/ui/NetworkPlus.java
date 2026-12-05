@@ -126,7 +126,7 @@ final class NetworkPlus {
         }
         if (onlyBuiltIn && on.size() == 1) return null;
         return on.isEmpty() ? f.getString(R.string.netx_lists_none)
-                : f.getString(R.string.netx_filter_lists_summary, String.join(", ", on));
+                : f.getString(R.string.netx_filter_lists_summary, ShortText.join(f.requireContext(), on));
     }
 
     private static Bundle args(String k, boolean v) {

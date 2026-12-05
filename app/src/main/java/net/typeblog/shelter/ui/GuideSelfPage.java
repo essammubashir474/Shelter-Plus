@@ -162,7 +162,7 @@ public class GuideSelfPage extends PlusPage {
                     if ("filter".equals(w)) reasons.add(getString(R.string.guide_self_why_filter));
                 }
                 String reason = reasons.isEmpty() ? getString(R.string.guide_self_why_unknown)
-                        : getString(R.string.guide_self_why, String.join(", ", reasons));
+                        : getString(R.string.guide_self_why, ShortText.join(requireContext(), reasons));
                 item(history, getString((Boolean) r[5] ? R.string.guide_self_row_work : R.string.guide_self_row_personal,
                                 GuideUi.time(context, (Long) r[0]), GuideUi.clock(context, (Long) r[1])),
                         getString(R.string.guide_self_bytes, GuideUi.size(context, (Long) r[2]), GuideUi.size(context, (Long) r[3]))

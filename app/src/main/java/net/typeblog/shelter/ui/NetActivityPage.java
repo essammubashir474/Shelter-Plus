@@ -110,15 +110,13 @@ public class NetActivityPage extends PlusPage {
                 appsShown++;
                 JSONArray hosts = app.optJSONArray("hosts");
                 JSONArray counts = app.optJSONArray("hostCounts");
-                StringBuilder top = new StringBuilder();
-                for (int k = 0; hosts != null && k < hosts.length() && k < 3; k++) {
-                    if (k > 0) top.append(", ");
-                    top.append(hosts.optString(k));
-                }
+                java.util.List<String> top = new java.util.ArrayList<>();
+                for (int k = 0; hosts != null && k < hosts.length() && k < 3; k++) top.add(hosts.optString(k));
                 int lookups = app.optInt("lookups"), connections = app.optInt("connections");
-                String summary = getResources().getQuantityString(R.plurals.netx_activity_lookups, lookups, lookups)
-                        + ", " + getResources().getQuantityString(R.plurals.netx_activity_connections, connections, connections)
-                        + (top.length() > 0 ? "\n" + top : "");
+                String summary = ShortText.join(requireContext(), java.util.Arrays.asList(
+                        getResources().getQuantityString(R.plurals.netx_activity_lookups, lookups, lookups),
+                        getResources().getQuantityString(R.plurals.netx_activity_connections, connections, connections)))
+                        + (top.isEmpty() ? "" : "\n" + ShortText.join(requireContext(), top));
                 item(byApp, label, summary, 0, () -> showHosts(label, pkg, hosts, counts));
             }
             if (byApp != null && apps.length() > appsShown) {

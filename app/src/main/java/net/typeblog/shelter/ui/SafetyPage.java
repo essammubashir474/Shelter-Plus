@@ -347,7 +347,7 @@ public class SafetyPage extends PlusPage {
                     ArrayList<String> failed = r.getStringArrayList("failed");
                     String text = getString(R.string.safety_border_started, r.getInt("count"));
                     if (failed != null && !failed.isEmpty()) {
-                        text += "\n\n" + getString(R.string.safety_border_partly, String.join(", ", failed));
+                        text += "\n\n" + getString(R.string.safety_border_partly, ShortText.join(requireContext(), failed));
                     }
                     message(getString(R.string.safety_border), text);
                     refresh();
@@ -904,7 +904,7 @@ public class SafetyPage extends PlusPage {
         if (!failed.isEmpty()) {
             List<String> names = new ArrayList<>();
             for (String p : failed) names.add(CloneHelper.label(requireContext(), p));
-            b.append(getString(R.string.safety_travel_not_copied, String.join(", ", names))).append("\n\n");
+            b.append(getString(R.string.safety_travel_not_copied, ShortText.join(requireContext(), names))).append("\n\n");
         }
         b.append(getString(R.string.safety_travel_checklist, settings)).append("\n\n").append(String.join("\n", signIn));
         message(getString(R.string.safety_travel_rebuild), b.toString());

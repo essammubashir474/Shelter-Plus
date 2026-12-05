@@ -91,10 +91,10 @@ public class RulesPage extends PlusPage {
         return "?";
     }
 
-    private static String appNames(List<App> apps, String list) {
+    private static String appNames(Context c, List<App> apps, String list) {
         List<String> names = new ArrayList<>();
         for (String p : list.split(",")) if (!p.trim().isEmpty()) names.add(appName(apps, p.trim()));
-        return String.join(", ", names);
+        return ShortText.join(c, names);
     }
 
     static String triggerLabel(Context c, String trigger, String arg, int minute, List<App> apps) {
@@ -123,8 +123,8 @@ public class RulesPage extends PlusPage {
         if (action == null) return "?";
         if (action.startsWith("mode:")) return c.getString(R.string.rule_do_mode, modeName(c, modes, action.substring(5)));
         if (action.startsWith("focus:")) return c.getString(R.string.rule_do_focus, action.substring(6));
-        if (action.startsWith("freeze:")) return c.getString(R.string.auto_rule_do_freeze, appNames(apps, action.substring(7)));
-        if (action.startsWith("unfreeze:")) return c.getString(R.string.auto_rule_do_unfreeze, appNames(apps, action.substring(9)));
+        if (action.startsWith("freeze:")) return c.getString(R.string.auto_rule_do_freeze, appNames(c, apps, action.substring(7)));
+        if (action.startsWith("unfreeze:")) return c.getString(R.string.auto_rule_do_unfreeze, appNames(c, apps, action.substring(9)));
         switch (action) {
             case "freeze_auto":
                 return c.getString(R.string.rule_do_freeze_auto);
@@ -186,7 +186,7 @@ public class RulesPage extends PlusPage {
         String[] names = c.getResources().getStringArray(R.array.weekdays_short);
         List<String> chosen = new ArrayList<>();
         for (int i = 0; i < 7; i++) if ((mask & (1 << i)) != 0) chosen.add(names[i]);
-        return String.join(", ", chosen);
+        return ShortText.join(c, chosen);
     }
 
     static String describe(Context c, Bundle r, ArrayList<Bundle> modes, List<App> apps) {

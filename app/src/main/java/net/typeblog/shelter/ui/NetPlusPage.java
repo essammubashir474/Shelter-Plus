@@ -182,7 +182,7 @@ public class NetPlusPage extends PlusPage {
         int domains = lists.getInt("domains");
         String summary = on.isEmpty() ? getString(R.string.netx_lists_none)
                 : getResources().getQuantityString(R.plurals.netx_lists_summary_n, domains,
-                        String.join(", ", on), java.text.NumberFormat.getIntegerInstance(
+                        ShortText.join(requireContext(), on), java.text.NumberFormat.getIntegerInstance(
                                 getResources().getConfiguration().getLocales().get(0)).format(domains));
         item(cat, getString(R.string.netx_lists_choose), summary, R.drawable.ic_p_list, () -> chooseLists(lists));
 
@@ -267,7 +267,7 @@ public class NetPlusPage extends PlusPage {
             return;
         }
         String text = getResources().getQuantityString(R.plurals.netx_lists_download_confirm, count, count,
-                String.join(", ", hosts))
+                ShortText.join(requireContext(), hosts))
                 + (domains > 0 ? " " + getResources().getQuantityString(R.plurals.netx_lists_download_size_n, domains, domains) : "");
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.netx_lists_update)
@@ -595,7 +595,7 @@ public class NetPlusPage extends PlusPage {
                 if ("shelter".equals(w.getString("vpnBy"))) b.append("\n\n").append(getString(R.string.netx_see_hint_shelter));
                 String[] ifaces = w.getStringArray("vpnInterfaces");
                 if (ifaces != null && ifaces.length > 0 && !w.getBoolean("vpn")) {
-                    b.append("\n\n").append(getString(R.string.netx_see_hint_interfaces, String.join(", ", ifaces)));
+                    b.append("\n\n").append(getString(R.string.netx_see_hint_interfaces, ShortText.join(requireContext(), ifaces)));
                 }
             }
             message(getString(R.string.netx_see_check), b.toString());
@@ -608,9 +608,11 @@ public class NetPlusPage extends PlusPage {
         int t = "wifi".equals(transport) ? R.string.netx_see_wifi : "mobile".equals(transport) ? R.string.netx_see_mobile
                 : "ethernet".equals(transport) ? R.string.netx_see_ethernet : "none".equals(transport)
                 ? R.string.netx_see_offline : R.string.netx_see_other;
-        b.append("• ").append(getString(R.string.netx_see_network, getString(t)));
-        if (s.getBoolean("metered")) b.append(", ").append(getString(R.string.netx_see_metered));
-        if (s.getBoolean("roaming")) b.append(", ").append(getString(R.string.netx_see_roaming));
+        List<String> network = new ArrayList<>();
+        network.add(getString(R.string.netx_see_network, getString(t)));
+        if (s.getBoolean("metered")) network.add(getString(R.string.netx_see_metered));
+        if (s.getBoolean("roaming")) network.add(getString(R.string.netx_see_roaming));
+        b.append("• ").append(ShortText.join(requireContext(), network));
         b.append("\n• ");
         String by = s.getString("vpnBy", "");
         if (!s.getBoolean("vpn")) b.append(getString(R.string.netx_see_vpn_no));
@@ -623,7 +625,7 @@ public class NetPlusPage extends PlusPage {
         }
         String[] dns = s.getStringArray("dns");
         b.append("\n• ").append(getString(R.string.netx_see_dns, dns == null || dns.length == 0
-                ? getString(R.string.netx_see_unknown) : String.join(", ", dns)));
+                ? getString(R.string.netx_see_unknown) : ShortText.join(requireContext(), dns)));
         if (work && s.getBoolean("filterRunning")) {
             String up = s.getString("upstream", "");
             b.append(" ").append(up.isEmpty() ? getString(R.string.netx_see_dns_filter_network)
@@ -639,7 +641,7 @@ public class NetPlusPage extends PlusPage {
         }
         String[] ifaces = s.getStringArray("vpnInterfaces");
         b.append("\n• ").append(getString(R.string.netx_see_interfaces, ifaces == null || ifaces.length == 0
-                ? getString(R.string.netx_see_none) : String.join(", ", ifaces)));
+                ? getString(R.string.netx_see_none) : ShortText.join(requireContext(), ifaces)));
         if (work && !"off".equals(s.getString("safeSearch", "off"))) {
             b.append("\n• ").append(getString(s.getBoolean("safeSearchActive") ? R.string.netx_see_safe_on
                     : R.string.netx_see_safe_off));
@@ -652,14 +654,15 @@ public class NetPlusPage extends PlusPage {
         return b.toString();
     }
 
-    private static String place(String ip, String country, String city, String org) {
+    // "203.0.113.7 (Berlin, Germany), Example Net"
+    private String place(String ip, String country, String city, String org) {
         StringBuilder b = new StringBuilder(ip == null ? "" : ip);
         List<String> parts = new ArrayList<>();
         if (city != null && !city.isEmpty()) parts.add(city);
         if (country != null && !country.isEmpty()) parts.add(country);
-        if (!parts.isEmpty()) b.append(" (").append(String.join(", ", parts)).append(")");
-        if (org != null && !org.isEmpty()) b.append(", ").append(org);
-        return b.toString();
+        if (!parts.isEmpty()) b.append(" (").append(ShortText.join(requireContext(), parts)).append(")");
+        if (org == null || org.isEmpty()) return b.toString();
+        return ShortText.join(requireContext(), java.util.Arrays.asList(b.toString(), org));
     }
 
     private void ipNow() {

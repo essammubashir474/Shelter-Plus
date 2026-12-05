@@ -250,7 +250,7 @@ public class AppsPage extends PlusPage {
     private String names(List<String> pkgs) {
         List<String> n = new ArrayList<>();
         for (String p : pkgs) n.add(CloneHelper.label(requireContext(), p));
-        return String.join(", ", n);
+        return ShortText.join(requireContext(), n);
     }
 
     private void chooseAndClone(String title, List<String> pkgs, boolean remember) {

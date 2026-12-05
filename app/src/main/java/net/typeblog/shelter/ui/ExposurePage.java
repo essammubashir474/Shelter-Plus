@@ -140,10 +140,10 @@ public class ExposurePage extends PlusPage {
         return out;
     }
 
-    static String names(List<Bundle> doors) {
+    static String names(Context c, List<Bundle> doors) {
         List<String> n = new ArrayList<>();
         for (Bundle b : doors) n.add(b.getString("label", b.getString("package", "")));
-        return String.join(", ", n);
+        return ShortText.join(c, n);
     }
 
     // Open a screen of the system settings on this (personal) side
@@ -351,7 +351,7 @@ public class ExposurePage extends PlusPage {
                 if (!ok(r)) return;
                 List<Bundle> fresh = list(r, "new");
                 message(getString(R.string.exposure_check_now), fresh.isEmpty() ? getString(R.string.exposure_nothing_new)
-                        : getString(R.string.exposure_new_found, names(fresh)));
+                        : getString(R.string.exposure_new_found, names(requireContext(), fresh)));
                 refresh();
             });
         });
@@ -403,9 +403,17 @@ public class ExposurePage extends PlusPage {
                 return;
             }
             int count = r.getInt("count");
+            // The names as a list in this language ("labels" is the answer's plain-comma form)
+            ArrayList<Bundle> matches = r.getParcelableArrayList("matches");
+            String found = r.getString("labels", "");
+            if (matches != null && !matches.isEmpty()) {
+                List<String> names = new ArrayList<>();
+                for (Bundle b : matches) names.add(b.getString("label", b.getString("package", "")));
+                found = ShortText.join(requireContext(), names);
+            }
             message(getString(R.string.exposure_stalker), count == 0
                     ? getString(R.string.exposure_stalker_clean, r.getInt("listSize"))
-                    : getString(R.string.exposure_stalker_found, r.getString("labels", "")));
+                    : getString(R.string.exposure_stalker_found, found));
             refresh();
         });
     }
@@ -466,7 +474,7 @@ public class ExposurePage extends PlusPage {
             int at = Arrays.asList(pkgs).indexOf(choice.get(i));
             checked[i] = guard ? allowed.contains(choice.get(i)) : enabled[at];
         }
-        String builtIn = always.isEmpty() ? getString(R.string.exposure_none_word) : String.join(", ", always);
+        String builtIn = always.isEmpty() ? getString(R.string.exposure_none_word) : ShortText.join(requireContext(), always);
         AlertDialog.Builder b = new AlertDialog.Builder(requireContext());
         if (choice.isEmpty()) {
             // Nothing to choose: the guard keeps future keyboards out
@@ -526,7 +534,7 @@ public class ExposurePage extends PlusPage {
                     if (!value) return ok(work(FeatExposure.A11Y_LOCK, args("on", false)));
                     List<Bundle> on = userOnes(m, "accessibility");
                     String now = on.isEmpty() ? getString(R.string.exposure_a11y_lock_none_on)
-                            : getString(R.string.exposure_a11y_lock_some_on, names(on));
+                            : getString(R.string.exposure_a11y_lock_some_on, names(requireContext(), on));
                     confirm(getString(R.string.exposure_a11y_lock), getString(R.string.exposure_a11y_lock_confirm, now),
                             getString(R.string.exposure_switch_on), () -> {
                                 List<String> keep = new ArrayList<>();
@@ -613,7 +621,7 @@ public class ExposurePage extends PlusPage {
     String packageLabels(Set<String> packages) {
         List<String> out = new ArrayList<>();
         for (String p : packages) out.add(net.typeblog.shelter.plus.Plus.label(requireContext(), p));
-        return String.join(", ", out);
+        return ShortText.join(requireContext(), out);
     }
 
     private void choosePasskeys() {
@@ -824,7 +832,7 @@ public class ExposurePage extends PlusPage {
                 }
                 n.add(label);
             }
-            return String.join(", ", n);
+            return ShortText.join(requireContext(), n);
         }
 
         private void doors(PreferenceGroup group, Bundle m, String key, int title, int what, int icon, Intent settings) {

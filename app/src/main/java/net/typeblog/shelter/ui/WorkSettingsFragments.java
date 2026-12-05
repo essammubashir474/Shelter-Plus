@@ -1440,14 +1440,14 @@ public class WorkSettingsFragments {
                                     chosen.clear();
                                     chosen.addAll(selection);
                                     folders[0].setSummary(chosen.isEmpty() ? getString(R.string.sync_folders_desc)
-                                            : String.join(", ", chosen));
+                                            : ShortText.join(requireContext(), chosen));
                                 }
                             })
                             .setNegativeButton(android.R.string.cancel, null)
                             .show();
                 });
                 folders[0].setSummary(chosen.isEmpty() ? getString(R.string.sync_folders_desc)
-                        : String.join(", ", chosen));
+                        : ShortText.join(requireContext(), chosen));
                 withIcon(this, folders[0], R.drawable.ic_p_folder_shared);
                 addSyncSwitch(syncCategory, "delete", sync.getBoolean("delete"),
                         R.string.sync_delete, R.string.sync_delete_desc, 0, R.drawable.ic_p_delete,
@@ -1524,7 +1524,7 @@ public class WorkSettingsFragments {
         private void updateToWorkSummary() {
             String[] chosen = net.typeblog.shelter.util.PersonalFolderSync.folders();
             mToWorkPref.setSummary(chosen.length == 0 ? getString(R.string.sync_to_work_folders_desc)
-                    : String.join(", ", chosen));
+                    : ShortText.join(requireContext(), chosen));
         }
 
         private void chooseFoldersToWork() {

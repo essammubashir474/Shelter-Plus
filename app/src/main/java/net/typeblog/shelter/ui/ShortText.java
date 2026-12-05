@@ -12,7 +12,7 @@ import java.util.Locale;
 // a new, shorter text gets a new key ("x_short", "page_lead"). pick() shows the new text where
 // this language has it (or where the old text is not translated either), and the old, longer
 // text otherwise, so a row is never half in English.
-final class ShortText {
+public final class ShortText {
     private ShortText() {
     }
 
@@ -69,12 +69,13 @@ final class ShortText {
     }
 
     // A list in this language's way: "Phone, SMS, Photos" in English, with "،" in Arabic,
-    // "、" in Chinese (R.string.plus_list_separator)
-    static String join(Context c, Iterable<? extends CharSequence> items) {
+    // "、" in Chinese (R.string.plus_list_separator). Public for the texts the work side writes
+    // (plus/), which are shown as they are.
+    public static String join(Context c, Iterable<? extends CharSequence> items) {
         return TextUtils.join(separator(c), items);
     }
 
-    static String join(Context c, CharSequence[] items) {
+    public static String join(Context c, CharSequence[] items) {
         return TextUtils.join(separator(c), items);
     }
 

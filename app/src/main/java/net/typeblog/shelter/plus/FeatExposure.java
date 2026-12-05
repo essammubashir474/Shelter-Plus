@@ -454,10 +454,11 @@ public final class FeatExposure extends FeatureGroup {
                 == PackageManager.PERMISSION_GRANTED;
     }
 
+    // Names for a sentence the user reads, as a list in the user's language
     private static String labels(Context context, Collection<String> packages) {
         List<String> names = new ArrayList<>();
         for (String p : packages) names.add(Plus.label(context, p));
-        return String.join(", ", names);
+        return net.typeblog.shelter.ui.ShortText.join(context, names);
     }
 
     private static String needs(Context context, int android) {
