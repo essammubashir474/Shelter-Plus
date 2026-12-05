@@ -5,7 +5,6 @@ import android.os.Bundle;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -37,6 +36,37 @@ public class QuarantinePage extends PlusPage {
         return R.color.cat_quarantine;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_quarantine;
+    }
+
+    // The apps in quarantine; the walls, switches and the rest are listed under "More on this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.quarantine_apps};
+    }
+
+    // States worked out by build(), for "More on this page"
+    private boolean mStrict = false;
+    private int mRefused = 0;
+    private int mWalls = 0;
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.quarantine_switches && mStrict) {
+            return getResources().getQuantityString(R.plurals.quarantine_switches_status, mRefused, mRefused);
+        }
+        if (section == R.string.quarantine_walls) {
+            return mWalls > 0 ? getResources().getQuantityString(R.plurals.quarantine_walls_status, mWalls, mWalls)
+                    : getString(R.string.plus_none_chosen);
+        }
+        return null;
+    }
+
+    // Section 4, rule 7: an open section lists at most this many; the rest are on its own screen
+    private static final int LIST_MAX = 5;
+
     private ActivityResultLauncher<String[]> mPickApk;
 
     @Override
@@ -51,9 +81,15 @@ public class QuarantinePage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
-        screen.addPreference(new ArtPreference(requireContext(), R.drawable.art_quarantine, 120));
+        mStrict = false;
+        mRefused = 0;
+        mWalls = 0;
+        // The page's picture now sits in the card at the top
+        HeroPreference hero = hero(screen, R.string.quarantine_lead, R.string.quarantine_intro)
+                .art(R.drawable.art_quarantine);
         Bundle q = work(PlusCommands.Q_GET, null);
         if (q == null || !q.getBoolean("ok")) {
+            hero.status(getString(R.string.plus_work_unreachable_short), HeroPreference.TONE_ALERT);
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
@@ -64,41 +100,60 @@ public class QuarantinePage extends PlusPage {
         Set<String> denied = set(q.getStringArray("deniedGroups"));
         Bundle disposable = q.getBundle("disposable");
 
-        text(screen, getString(R.string.quarantine_intro));
+        int n = quarantined.size();
+        hero.status(n > 0 ? getResources().getQuantityString(R.plurals.quarantine_status_n, n, n)
+                : getString(R.string.quarantine_status_none), HeroPreference.TONE_NORMAL);
+        hero.button(getString(R.string.quarantine_hero_add), () -> addApp(apps));
+
+        // Freezing on leaving, the internet rule and incognito need usage access
         if (!q.getBoolean("usageAccess") && (!quarantined.isEmpty() || !fgNet.isEmpty() || !incognito.isEmpty())) {
-            PreferenceCategory access = section(screen, R.string.focus_access);
-            item(access, R.string.focus_access_give, R.string.quarantine_access_desc, R.drawable.ic_p_privacy,
+            androidx.preference.Preference need = needs(screen, R.string.plus_needs_usage_title,
+                    R.string.plus_needs_usage_why,
                     () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
+            details(need, R.string.quarantine_access_desc);
+            // The search still finds it by its old title
+            need.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(R.string.focus_access_give));
         }
 
         // ---- quarantine ----
         PreferenceCategory qc = section(screen, R.string.quarantine_apps);
+        int shown = 0;
+        boolean cap = mOnly == 0 && quarantined.size() > LIST_MAX;
         for (String pkg : quarantined) {
-            item(qc, labelOf(apps, pkg), getString(R.string.quarantine_app_desc), R.drawable.ic_p_quarantine,
+            if (cap && shown == LIST_MAX) break;
+            shown++;
+            // "Walled off" on each app; what that means is its details (long press, the (i))
+            androidx.preference.Preference row = item(qc, labelOf(apps, pkg), null, R.drawable.ic_p_quarantine,
                     () -> confirm(labelOf(apps, pkg), getString(R.string.quarantine_release_desc),
                             getString(R.string.quarantine_release), () -> {
                                 work(PlusCommands.Q_SET, args("package", pkg, "on", false));
                                 refresh();
                             }));
+            summary(row, R.string.quarantine_app_desc, R.string.quarantine_app_short);
         }
-        item(qc, R.string.quarantine_add, R.string.quarantine_add_desc, R.drawable.ic_p_sparkle, () ->
-                pickOneWorkApp(getString(R.string.quarantine_add), pkg -> {
-                    work(PlusCommands.Q_SET, args("package", pkg, "on", true));
-                    refresh();
-                    message(labelOf(apps, pkg), getString(R.string.quarantine_added));
-                }));
+        if (cap) {
+            item(qc, getResources().getQuantityString(R.plurals.plus_show_all_n, n, n), null, R.drawable.ic_p_list,
+                    () -> openSection(R.string.quarantine_apps));
+        }
+        item(qc, R.string.quarantine_add, R.string.quarantine_add_desc, R.string.quarantine_add_desc_short,
+                R.drawable.ic_p_sparkle, () -> addApp(apps));
 
         // ---- per-app walls ----
         PreferenceCategory walls = section(screen, R.string.quarantine_walls);
-        item(walls, getString(R.string.quarantine_fg_net), labels(apps, fgNet, 3), R.drawable.ic_p_network,
-                () -> pickWorkApps(getString(R.string.quarantine_fg_net), fgNet, chosen -> updateSet("fgNet", fgNet, chosen)));
-        item(walls, getString(R.string.quarantine_incognito), labels(apps, incognito, 3), R.drawable.ic_p_hidden,
+        Set<String> walled = new HashSet<>(fgNet);
+        walled.addAll(incognito);
+        if (disposable != null) walled.addAll(disposable.keySet());
+        mWalls = walled.size();
+        retitle(item(walls, getString(R.string.quarantine_fg_net), labels(apps, fgNet, 3), R.drawable.ic_p_network,
+                () -> pickWorkApps(getString(R.string.quarantine_fg_net), fgNet, chosen -> updateSet("fgNet", fgNet, chosen))),
+                R.string.quarantine_fg_net_short);
+        retitle(item(walls, getString(R.string.quarantine_incognito), labels(apps, incognito, 3), R.drawable.ic_p_hidden,
                 () -> pickWorkApps(getString(R.string.quarantine_incognito), incognito,
-                        chosen -> updateSet("incognito", incognito, chosen)));
+                        chosen -> updateSet("incognito", incognito, chosen))), R.string.quarantine_incognito_short);
         String disposableText = disposable == null || disposable.isEmpty() ? getString(R.string.plus_none_chosen)
                 : describeDisposable(apps, disposable);
         item(walls, getString(R.string.quarantine_disposable), disposableText, R.drawable.ic_p_delete, () -> editDisposable(apps, disposable));
-        text(walls, getString(R.string.quarantine_walls_note));
+        note(walls, getString(R.string.quarantine_walls_note));
 
         // ---- profile-wide switches ----
         PreferenceCategory sw = section(screen, R.string.quarantine_switches);
@@ -109,17 +164,26 @@ public class QuarantinePage extends PlusPage {
         addGroupSwitch(sw, denied, "contacts", R.string.quarantine_contacts, R.drawable.ic_p_contacts);
         addGroupSwitch(sw, denied, "calendar", R.string.quarantine_calendar, R.drawable.ic_p_schedule);
         addGroupSwitch(sw, denied, "notifications", R.string.quarantine_notifications, R.drawable.ic_p_notifications);
-        text(sw, getString(R.string.quarantine_switches_note));
-        toggle(sw, R.string.quarantine_strict, R.string.quarantine_strict_desc, R.drawable.ic_p_privacy,
-                q.getBoolean("strict"), value -> {
+        for (String g : new String[]{"microphone", "nearby", "sensors", "activity", "contacts", "calendar", "notifications"}) {
+            if (denied.contains(g)) mRefused++;
+        }
+        // Camera and location have their own switches: a row that goes there (the old
+        // explanation is its details)
+        details(link(sw, R.string.quarantine_link_camera, R.string.quarantine_link_camera_desc, R.drawable.ic_p_privacy,
+                WorkSettingsFragments.PrivacyFragment.class, R.string.category_work_apps_may),
+                R.string.quarantine_switches_note);
+        mStrict = q.getBoolean("strict");
+        toggle(sw, R.string.quarantine_strict, R.string.quarantine_strict_desc, R.string.quarantine_strict_desc_short,
+                R.drawable.ic_p_privacy, mStrict, value -> {
                     Bundle r = work(PlusCommands.SET_BOOL, args("key", "plus_strict_new", "value", value));
                     return r != null && r.getBoolean("ok");
                 });
 
         // ---- calls, SMS, USB ----
         PreferenceCategory lock = section(screen, R.string.quarantine_lockdown);
-        addPolicy(lock, ProfilePolicies.BLOCK_OUTGOING_CALLS, R.string.policy_block_outgoing_calls, R.string.policy_block_outgoing_calls_desc);
-        text(lock, getString(R.string.quarantine_lockdown_note));
+        retitle(addPolicy(lock, ProfilePolicies.BLOCK_OUTGOING_CALLS, R.string.policy_block_outgoing_calls,
+                R.string.policy_block_outgoing_calls_desc), R.string.policy_block_outgoing_calls_short);
+        note(lock, getString(R.string.quarantine_lockdown_note));
 
         // ---- looking closer ----
         PreferenceCategory look = section(screen, R.string.quarantine_inspect);
@@ -135,13 +199,23 @@ public class QuarantinePage extends PlusPage {
 
         // ---- sending across ----
         PreferenceCategory send = section(screen, R.string.quarantine_sending);
-        toggle(send, R.string.quarantine_strip_location, R.string.quarantine_strip_location_desc, R.drawable.ic_p_privacy,
+        toggle(send, R.string.quarantine_strip_location, R.string.quarantine_strip_location_desc,
+                R.string.quarantine_strip_location_desc_short, R.drawable.ic_p_privacy,
                 LocalStorageManager.getInstance().getBoolean(PREF_STRIP_LOCATION, true), value -> {
                     LocalStorageManager.getInstance().setBoolean(PREF_STRIP_LOCATION, value);
                     // Photos sent from work apps go through the work profile's own copy of Shelter
                     workQuiet(PlusCommands.SET_BOOL, args("key", PREF_STRIP_LOCATION, "value", value));
                     return true;
                 });
+    }
+
+    // Puts a work app in quarantine (the hero's button and the "Put an app in quarantine" row)
+    private void addApp(List<App> apps) {
+        pickOneWorkApp(getString(R.string.quarantine_add), pkg -> {
+            work(PlusCommands.Q_SET, args("package", pkg, "on", true));
+            refresh();
+            message(labelOf(apps, pkg), getString(R.string.quarantine_added));
+        });
     }
 
     private void addGroupSwitch(PreferenceCategory parent, Set<String> denied, String group, int title, int icon) {
@@ -171,7 +245,10 @@ public class QuarantinePage extends PlusPage {
             final int[] days = {1, 3, 7, 14, 30, 0};
             String[] labels = new String[days.length];
             for (int i = 0; i < days.length; i++) {
-                labels[i] = days[i] == 0 ? getString(R.string.quarantine_disposable_keep)
+                // Short labels, so the choices fit as tiles
+                labels[i] = days[i] == 0
+                        ? ShortText.pick(requireContext(), R.string.quarantine_disposable_keep_tile,
+                        R.string.quarantine_disposable_keep).toString()
                         : getResources().getQuantityString(R.plurals.plus_days, days[i], days[i]);
             }
             chooseOne(getString(R.string.quarantine_disposable_when, labelOf(apps, pkg)), labels, -1, which -> {
@@ -203,10 +280,6 @@ public class QuarantinePage extends PlusPage {
     private void onApkPicked(Uri uri) {
         if (uri == null) return;
         ApkCheck.Result r = ApkCheck.checkUri(requireContext(), uri);
-        new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.quarantine_check_apk)
-                .setMessage(ApkCheck.describe(requireContext(), r))
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
+        message(getString(R.string.quarantine_check_apk), ApkCheck.describe(requireContext(), r));
     }
 }
