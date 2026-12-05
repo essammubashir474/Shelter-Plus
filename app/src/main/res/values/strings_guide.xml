@@ -4,7 +4,7 @@
     <!-- ==== The page ==== -->
     <string name="guide_intro">Set the work profile up for what you need, check that your phone keeps it working, and see what Shelter itself does.</string>
     <string name="guide_packs_section">Countries and trips</string>
-    <!-- The row under "Countries and trips" that opens the country and trip packs -->
+    <!-- max 32: the row under "Countries and trips" that opens the country and trip packs -->
     <string name="guide_packs_open">Ready-made set-ups</string>
     <string name="guide_phone_section">Your phone</string>
     <string name="guide_keep_section">Sharing between the profiles</string>
@@ -414,7 +414,7 @@
     <string name="guide_lock_phone_first">Android asks for a phone screen lock first. After that you can give work apps their own lock.</string>
     <string name="guide_screen_apps">All work apps</string>
     <string name="guide_screen_apps_desc">App info, storage and permissions of each work app</string>
-    <!-- Added to "All work apps" on Android 14 and later (its list opens on the Personal tab), and shown when it opens -->
+    <!-- max 40: added to "All work apps" on Android 14 and later (its list opens on the Personal tab), and shown when it opens -->
     <string name="guide_screen_apps_work_tab">Then tap the Work tab at the top.</string>
     <string name="guide_screen_defaults">Default apps</string>
     <string name="guide_screen_defaults_desc">Browser and other defaults inside the work profile</string>
@@ -532,14 +532,14 @@
     <string name="guide_self_status_filter_only">Online only for the ad filter</string>
     <string name="guide_self_online">Going online</string>
     <string name="guide_self_update">Update check</string>
-    <!-- First line of the update check row. %1$s: a date and time, or "never" -->
+    <!-- max 40: first line of the update check row. %1$s: a date and time, or "never" -->
     <string name="guide_self_last_check">Last check: %1$s</string>
     <string name="guide_self_update_how_auto">Once a day, and when you tap Check for an update</string>
     <string name="guide_self_update_how_manual">Only when you tap Check for an update. Shelter asks GitHub for the newest version</string>
     <string name="guide_self_filter">Ad and tracker filter (work profile)</string>
     <!-- max 32 -->
     <string name="guide_self_filter_short">Ad and tracker filter</string>
-    <!-- First line of the filter row while it is on: how many lookups it checked and blocked -->
+    <!-- max 40: first line of the filter row while it is on: how many lookups it checked and blocked -->
     <string name="guide_self_filter_counts">Checked: %1$d, blocked: %2$d</string>
     <string name="guide_self_filter_how">On. Shelter checks which websites work apps try to reach and blocks ads and trackers. It uses your network\'s own server, or Quad9 if there is none</string>
     <string name="guide_self_filter_off">Off: Shelter makes no lookups for work apps</string>
