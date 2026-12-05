@@ -282,7 +282,7 @@
     <string name="auto_cfg_intro">The settings %1$s offers. A change takes effect the next time the app reads its settings, often when it is opened again.</string>
     <string name="auto_cfg_mode_intro">What the mode \"%2$s\" changes in %1$s while it is on. When the mode ends, the settings go back to what they were.</string>
     <!-- max 90: hero of the app settings page. %1$s: the app's name -->
-    <string name="auto_cfg_lead">Settings %1$s lets Shelter set for it.</string>
+    <string name="auto_cfg_lead">Settings of %1$s that Shelter can change for you.</string>
     <!-- max 90: hero of the app settings page of a mode. %1$s: the app's name, %2$s: the mode's name -->
     <string name="auto_cfg_mode_lead">Settings of %1$s that the mode \"%2$s\" changes.</string>
     <!-- max 40: hero status: how many settings are set -->
@@ -292,8 +292,10 @@
     </plurals>
     <!-- max 40: hero status while none is set -->
     <string name="auto_cfg_status_none">Nothing set yet</string>
+    <!-- max 40: hero status for an app that has no settings Shelter can change -->
+    <string name="auto_cfg_status_empty">No settings to change</string>
     <string name="auto_cfg_filter_active">A mode is changing some of these right now; they go back when it ends.</string>
-    <string name="auto_cfg_empty">This app declares no settings.</string>
+    <string name="auto_cfg_empty">This app has no settings that Shelter can change.</string>
     <string name="auto_cfg_quick">Quick set-up</string>
     <string name="auto_cfg_safer">Safer browsing</string>
     <string name="auto_cfg_safer_desc">Incognito off, SafeSearch and YouTube\'s restricted mode on, adult sites filtered (whichever of these the app offers)</string>

@@ -93,14 +93,16 @@ public class AutoConfigPage extends PlusPage {
             mValues = modeFilter();
         }
 
+        // An app with no settings: say only that (not "Nothing set yet" as well)
+        if (mSchema.length() == 0) {
+            hero.status(getString(R.string.auto_cfg_status_empty), HeroPreference.TONE_NORMAL);
+            text(screen, getString(R.string.auto_cfg_empty));
+            return;
+        }
         hero.status(mValues.length() == 0 ? getString(R.string.auto_cfg_status_none)
                 : getResources().getQuantityString(R.plurals.auto_cfg_status_n, mValues.length(), mValues.length()),
                 HeroPreference.TONE_NORMAL);
         if (filterActive) text(screen, getString(R.string.auto_cfg_filter_active));
-        if (mSchema.length() == 0) {
-            text(screen, getString(R.string.auto_cfg_empty));
-            return;
-        }
 
         JSONObject preset = saferBrowsing();
         if (preset.length() > 0) {
