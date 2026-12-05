@@ -254,7 +254,7 @@
     <string name="netx_see_safe_on">SafeSearch: ativo</string>
     <string name="netx_see_safe_off">SafeSearch: escolhido, mas inativo agora</string>
     <string name="netx_see_last_ip">Último endereço público: %1$s (%2$s)</string>
-    <string name="netx_see_hint_shelter">O filtro do Shelter ocupa a vaga de VPN do perfil de trabalho, então, para os apps de trabalho, a rede parece uma VPN. Se um app de trabalho se recusar a funcionar com VPN, desative o filtro e use \"Registro de rede que mantém sua VPN\" nesta página: ele não precisa de VPN.</string>
+    <string name="netx_see_hint_shelter">O filtro do Shelter ocupa a vaga de VPN do perfil de trabalho, então, para os apps de trabalho, a rede parece uma VPN. Se um app de trabalho se recusar a funcionar com VPN, desative o filtro e use \"Registro de rede (funciona com a VPN)\" nesta página: ele não precisa de VPN.</string>
     <string name="netx_see_hint_interfaces">Os apps de trabalho não usam VPN, mas qualquer app pode ver que existe uma interface de VPN (%1$s) no celular, por exemplo de uma VPN no perfil pessoal. Apps que procuram isso conseguem saber que há uma VPN ativa em algum lugar, mesmo que o tráfego deles não passe por ela.</string>
 
     <!-- Textos curtos das páginas de rede -->

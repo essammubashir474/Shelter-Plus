@@ -4,7 +4,7 @@
     <string name="first_run_alert_continue">繼續</string>
     <string name="device_admin_desc">應用程式隔離服務</string>
     <string name="device_admin_explanation">Shelter 需要成為裝置管理員，才能執行隔離工作。</string>
-    <string name="payment_stub_description">付款服務佔位程式（請勿使用）</string>
+    <string name="payment_stub_description">Shelter Plus 輔助服務（無法用於付款）</string>
 
     <!-- Setup Wizard -->
     <string name="setup_wizard_welcome">歡迎使用 Shelter Plus</string>
@@ -29,7 +29,7 @@
     <string name="service_title">Shelter 服務</string>
     <string name="service_desc">Shelter 正在執行…</string>
     <string name="service_auto_freeze_title">自動凍結等待中</string>
-    <string name="service_auto_freeze_desc">下次螢幕鎖定時，Shelter 會自動凍結透過「解凍並開啟」開啟的應用程式。</string>
+    <string name="service_auto_freeze_desc">你用「解凍並開啟」開啟的應用程式會在螢幕鎖定時再次凍結。</string>
     <string name="service_auto_freeze_now">立即凍結</string>
     <string name="app_installing">正在安裝…</string>
 
@@ -74,7 +74,7 @@
     <string name="settings_payment_stub_desc">在主用戶中啟用一個虛擬的 NFC 付款服務，讓「設定 > NFC」下的「感應付款」選項變為可用，以便選擇工作資料夾中的付款應用程式。這可以繞過 Android 的一個錯誤：如果主用戶中沒有付款應用程式，就無法選擇工作資料夾中的付款應用程式。</string>
     <string name="settings_services">服務</string>
     <string name="settings_auto_freeze_service">螢幕鎖定時自動凍結</string>
-    <string name="settings_auto_freeze_service_desc">螢幕鎖定時，自動凍結透過「解凍並開啟」捷徑開啟的應用程式。</string>
+    <string name="settings_auto_freeze_service_desc">螢幕鎖定時，「自動凍結」清單中你用「解凍並開啟」或主畫面捷徑開啟的應用程式會再次凍結。</string>
     <string name="settings_auto_freeze_delay">自動凍結前等待</string>
     <plurals name="auto_freeze_delay_minutes">
         <item quantity="other">%d 分鐘</item>
@@ -402,7 +402,7 @@
     <plurals name="automation_minutes">
         <item quantity="other">%d 分鐘</item>
     </plurals>
-    <string name="automation_timing_hint">在某些手機上，當手機閒置時，Android 會將這些操作延後幾分鐘執行。「螢幕關閉」會在工作資料夾中顯示一則靜音的 Shelter 通知，正是靠它才能察覺螢幕狀態。</string>
+    <string name="automation_timing_hint">在某些手機上，當手機閒置時，Android 會將這些操作延後幾分鐘執行。「螢幕關閉後凍結」會在工作資料夾中顯示一則靜音的 Shelter 通知，正是靠它才能察覺螢幕狀態。</string>
     <string name="automation_notification_title">自動凍結已開啟</string>
     <string name="automation_notification_desc">Shelter 正依照「自動化」中的設定，留意螢幕關閉或離開工作應用程式。</string>
     <string name="automation_category_api">其他應用程式</string>
@@ -562,7 +562,7 @@
     <string name="dashboard_sync_off">螢幕截圖同步：關閉。</string>
     <string name="tools_whats_new">這個版本的新功能</string>
     <string name="tools_whats_new_desc">這個版本有哪些變更</string>
-    <string name="whats_new_text">Shelter Plus 是 Essam 修正了 Honor / MagicOS 問題的 Shelter。除了這些修正之外，它還新增了：\n\n• 工作資料夾的共用、隱私、鎖定和網路設定頁面\n• 全部解凍、選取多個應用程式、群組、暫停應用程式、每個應用程式的權限規則頁面\n• 依排程、重新啟動後、指定時間後或螢幕關閉一段時間後凍結\n• 快速設定圖塊、圖示上的捷徑，以及供 MacroDroid 或 Tasker 使用的動作\n• Shelter 鎖定和工作應用程式開啟鎖定、圖示偽裝、防止解除安裝\n• 分享選單中的「傳送到工作 / 個人資料夾」，以及在另一個資料夾中開啟連結\n• 同步螢幕錄影和更多資料夾\n• 搭配 Shizuku：安裝 APK 檔案和分割 APK 套件、凍結個人應用程式、切換工作鍵盤\n• 切斷工作應用程式的網路、依應用程式統計數據用量\n• 匯出和匯入這些設定\n\n1.9.1-honor6 新增：\n\n• 離開應用程式一段時間後凍結它，每個應用程式可設定各自的規則\n• 工作資料夾占用的儲存空間，總計及依應用程式\n• 選擇哪些個人應用程式可以讀取工作通知\n• 附選擇器的 MacroDroid 和 Tasker 外掛程式，以及現成的範例\n• 「在工作資料夾中設定我的 VPN」\n• 捷徑：每個所選應用程式一個，並能找回主畫面上遺失的捷徑\n• 個人應用程式可以選取工作檔案；將個人資料夾複製到工作資料夾；將個人資料夾同步到工作資料夾\n• 將所有工作檔案複製出來，刪除資料夾前也可以\n• 能自動完成設定的檔案穿梭\n• 只需確認一次的「刪除工作資料夾」圖塊\n\n1.9.1-honor7 新增：\n\n• 應用程式現在叫做 Shelter Plus\n• 已修正：工作應用程式的數據用量、VPN 狀態、透過檔案穿梭刪除資料夾\n\n新增：「Plus」分頁\n\n• 模式（工作、週末、兒童），可手動、依排程或依規則切換成組的應用程式\n• 專注時段、每日限制、就寢時間和每週報告\n• 隔離那些不得不用卻信不過的應用程式：權限、僅在開啟時連網、無痕、拋棄式應用程式、追蹤器掃描\n• 雙帳號、從第二個副本取得驗證碼、手錶通知、靜音的應用程式和通知記錄\n• 工作應用程式的廣告和追蹤器過濾（附記錄）；每個應用程式的連網時段；VPN 檢查\n• 檔案、應用程式和安裝小幫手，規則，連結和 NFC 標籤，MacroDroid 和 Tasker 條件\n• 統計與成就、主題、清單樣式、簡易檢視、破殼蛋\n• 健康檢查、說明頁面、搜尋所有設定\n• 一鍵從 GitHub 更新（只在你要求時，或開啟後每天一次）\n• 全新的外觀和插圖，以及新增的 12 種語言\n\n要從原版 Shelter 轉移過來嗎？Shelter Plus Switcher 應用程式會先儲存你的工作應用程式清單。\n\n從舊版本更新後，請重新啟動手機一次：在此之前，Android 會拒絕與鎖定相關的設定。</string>
+    <string name="whats_new_text">Shelter Plus 是 Essam 修正了 Honor / MagicOS 問題的 Shelter。除了這些修正之外，它還新增了：\n\n• 工作資料夾的共用、隱私、鎖定和網路設定頁面\n• 全部解凍、選取多個應用程式、群組、暫停應用程式、每個應用程式的權限規則頁面\n• 依排程、重新啟動後、指定時間後或螢幕關閉一段時間後凍結\n• 快速設定圖塊、圖示上的捷徑，以及供 MacroDroid 或 Tasker 使用的動作\n• Shelter 鎖定和工作應用程式開啟鎖定、圖示偽裝、防止解除安裝\n• 分享選單中的「傳送到工作 / 個人資料夾」，以及在另一個資料夾中開啟連結\n• 同步螢幕錄影和更多資料夾\n• 搭配 Shizuku：安裝 APK 檔案和分割 APK 套件、凍結個人應用程式、切換工作鍵盤\n• 切斷工作應用程式的網路、依應用程式統計數據用量\n• 匯出和匯入這些設定\n\n1.9.1-honor6 新增：\n\n• 離開應用程式一段時間後凍結它，每個應用程式可設定各自的規則\n• 工作資料夾占用的儲存空間，總計及依應用程式\n• 選擇哪些個人應用程式可以讀取工作通知\n• 附選擇器的 MacroDroid 和 Tasker 外掛程式，以及現成的範例\n• 「在工作資料夾中設定我的 VPN」\n• 捷徑：每個所選應用程式一個，並能找回主畫面上遺失的捷徑\n• 個人應用程式可以選取工作檔案；將個人資料夾複製到工作資料夾；將個人資料夾同步到工作資料夾\n• 將所有工作檔案複製出來，刪除資料夾前也可以\n• 能自動完成設定的檔案穿梭\n• 只需確認一次的「刪除工作資料夾」圖塊\n\n1.9.1-honor7 新增：\n\n• 應用程式現在叫做 Shelter Plus\n• 已修正：工作應用程式的數據用量、VPN 狀態、透過檔案穿梭刪除資料夾\n\n新增：「Plus」分頁\n\n• 模式（工作、週末、兒童），可手動、依排程或依規則切換成組的應用程式\n• 專注時段、每日限制、就寢時間和每週報告\n• 不信任的應用程式，針對那些不得不用卻信不過的應用程式：權限、僅在開啟時連網、無痕、拋棄式應用程式、追蹤器掃描\n• 雙帳號、從第二個副本取得驗證碼、手錶通知、靜音的應用程式和通知記錄\n• 工作應用程式的廣告和追蹤器過濾（附記錄）；每個應用程式的連網時段；VPN 檢查\n• 檔案、應用程式和安裝小幫手，規則，連結和 NFC 標籤，MacroDroid 和 Tasker 條件\n• 統計與成就、主題、清單樣式、簡易檢視、破殼蛋\n• 健康檢查、說明頁面、搜尋所有設定\n• 一鍵從 GitHub 更新（只在你要求時，或開啟後每天一次）\n• 全新的外觀和插圖，以及新增的 12 種語言\n\n要從原版 Shelter 轉移過來嗎？Shelter Plus Switcher 應用程式會先儲存你的工作應用程式清單。\n\n從舊版本更新後，請重新啟動手機一次：在此之前，Android 會拒絕與鎖定相關的設定。</string>
     <string name="tools_category_backup">備份</string>
     <string name="tools_export">匯出 Shelter 的設定</string>
     <string name="tools_export_desc">「自動凍結」清單、群組、開關、限制、自動化和同步選項，儲存為一個檔案。不含應用程式和應用程式資料。</string>
@@ -682,7 +682,7 @@
     </plurals>
     <string name="recipes">現成的範例</string>
     <string name="recipes_desc">MacroDroid 和 Tasker 的逐步範例</string>
-    <string name="recipes_text">在 MacroDroid 中，Shelter 位於「新增動作」>「應用程式」>「Tasker / Locale plugin」> Shelter。在 Tasker 中位於「外掛程式」> Shelter。請在開啟的畫面中選擇 Shelter 要做什麼。\n\n1. 離開家時凍結工作應用程式\n觸發條件：Wi-Fi SSID 變化，與家中網路中斷連線。\n動作：Shelter，「凍結所有工作應用程式」。\n\n2. 回家後解凍它們\n觸發條件：Wi-Fi SSID 變化，連上家中網路。\n動作：Shelter，「全部解凍」。\n\n3. 就寢時間\n觸發條件：日期 / 時間，每天 23:00。\n動作：Shelter，「凍結自動凍結清單並鎖定」。\n（Shelter 自己也能做到：「自動化」>「每天凍結的時間」。）\n\n4. 只在使用時才喚醒的銀行應用程式\n觸發條件：啟動捷徑，或 MacroDroid 的快速設定圖塊。\n動作：Shelter，「解凍應用程式」，選擇應用程式，「15 分鐘」。\n\n5. 電量低時凍結群組\n觸發條件：電量低於 20%。\n動作：Shelter，「凍結群組」，選擇群組。\n\n6. 只在充電時同步螢幕截圖\n觸發條件：連接電源。動作：Shelter，「開啟螢幕截圖同步」。\n第二個巨集：中斷電源，「關閉螢幕截圖同步」。\n\n以上所有範例都需要開啟「允許其他應用程式控制 Shelter」，而且 Shelter 需要「顯示在其他應用程式上層」權限，才能在不在螢幕上時執行動作。</string>
+    <string name="recipes_text">在 MacroDroid 中，Shelter 位於「新增動作」>「應用程式」>「Tasker / Locale plugin」> Shelter。在 Tasker 中位於「外掛程式」> Shelter。請在開啟的畫面中選擇 Shelter 要做什麼。\n\n1. 離開家時凍結工作應用程式\n觸發條件：Wi-Fi SSID 變化，與家中網路中斷連線。\n動作：Shelter，「凍結所有工作應用程式」。\n\n2. 回家後解凍它們\n觸發條件：Wi-Fi SSID 變化，連上家中網路。\n動作：Shelter，「全部解凍」。\n\n3. 就寢時間\n觸發條件：日期 / 時間，每天 23:00。\n動作：Shelter，「凍結自動凍結清單並鎖定」。\n（Shelter 自己也能做到：「自動化」>「每天凍結」。）\n\n4. 只在使用時才喚醒的銀行應用程式\n觸發條件：啟動捷徑，或 MacroDroid 的快速設定圖塊。\n動作：Shelter，「解凍應用程式」，選擇應用程式，「15 分鐘」。\n\n5. 電量低時凍結群組\n觸發條件：電量低於 20%。\n動作：Shelter，「凍結群組」，選擇群組。\n\n6. 只在充電時同步螢幕截圖\n觸發條件：連接電源。動作：Shelter，「開啟螢幕截圖同步」。\n第二個巨集：中斷電源，「關閉螢幕截圖同步」。\n\n以上所有範例都需要開啟「允許其他應用程式控制 Shelter」，而且 Shelter 需要「顯示在其他應用程式上層」權限，才能在不在螢幕上時執行動作。</string>
 
     <!-- Shortcuts that survive -->
     <string name="batch_shortcuts">每個應用程式一個捷徑</string>

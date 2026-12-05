@@ -80,7 +80,7 @@
     <string name="guide_step_battery">Mantenerlo en marcha</string>
     <string name="guide_step_battery_desc">Para que los mensajes lleguen a tiempo</string>
     <string name="guide_step_quarantine">Aislar la app</string>
-    <string name="guide_step_quarantine_desc">Cuarentena: permisos rechazados, internet solo mientras está abierta, suspendida al salir</string>
+    <string name="guide_step_quarantine_desc">Apps no fiables: permisos rechazados, internet solo mientras está abierta, suspendida al salir</string>
     <string name="guide_step_quarantine_desc_short">Sin permisos y con internet solo mientras está abierta</string>
     <string name="guide_step_strict">Inicio estricto para apps nuevas</string>
     <string name="guide_step_strict_desc">Las apps nuevas empiezan con la cámara, el micrófono, la ubicación y los contactos rechazados</string>
@@ -142,7 +142,7 @@
     <string name="guide_pack_cn">China</string>
     <string name="guide_pack_cn_desc">WeChat, Alipay y la app antifraude, sin acceso a tus datos</string>
     <string name="guide_pack_cn_antifraud_app">App antifraude (Centro Nacional Antifraude)</string>
-    <string name="guide_pack_cn_text">Para quien necesita WeChat, Alipay o la app del Centro Nacional Antifraude. En el perfil de trabajo no pueden ver tus contactos, fotos ni apps personales. El paquete les rechaza los contactos y la ubicación, suspende Alipay después de usarla y mantiene la app antifraude instalada pero inerte: suspendida, en cuarentena y con todos los permisos rechazados. El ajuste rápido \"Mostrar app 10 min\" la reanuda diez minutos cuando tengas que enseñarla.</string>
+    <string name="guide_pack_cn_text">Para quien necesita WeChat, Alipay o la app del Centro Nacional Antifraude. En el perfil de trabajo no pueden ver tus contactos, fotos ni apps personales. El paquete les rechaza los contactos y la ubicación, suspende Alipay después de usarla y mantiene la app antifraude instalada pero dormida: suspendida, tratada como no fiable y con todos los permisos rechazados. El ajuste rápido \"Mostrar app 10 min\" la reanuda diez minutos cuando tengas que enseñarla.</string>
     <string name="guide_pack_cn_tile">Reanudar la app antifraude diez minutos desde los ajustes rápidos</string>
     <string name="guide_pack_ir">Irán</string>
     <string name="guide_pack_ir_desc">Eitaa, Bale y Rubika, lejos de tus datos personales</string>
@@ -164,7 +164,7 @@
     <string name="guide_role_service">La mayoría de los permisos rechazados; se suspende 5 minutos después de salir</string>
     <string name="guide_role_store">Todos los permisos rechazados; se suspende 5 minutos después de salir</string>
     <string name="guide_role_id">Cámara y NFC permitidos, el resto rechazado; se suspende 5 minutos después de salir</string>
-    <string name="guide_role_inert">Presente pero inerte: suspendida, en cuarentena, todos los permisos rechazados</string>
+    <string name="guide_role_inert">Instalada pero dormida: suspendida, tratada como no fiable, todos los permisos rechazados</string>
     <string name="guide_role_travel">Ubicación permitida, contactos rechazados; dormida hasta que empieza el viaje</string>
 
     <string name="guide_pack_apps">Apps</string>
@@ -201,7 +201,7 @@
     </plurals>
     <string name="guide_pack_undo">Deshacer el paquete</string>
     <string name="guide_pack_undo_desc">Devolver los permisos y suspender como antes</string>
-    <string name="guide_pack_undo_confirm">Las apps del paquete recuperan sus permisos (pueden volver a pedirlos), salen de la cuarentena y se suspenden como antes. ¿Deshacer?</string>
+    <string name="guide_pack_undo_confirm">Las apps del paquete recuperan sus permisos (pueden volver a pedirlos), dejan de tratarse como no fiables y se suspenden como antes. ¿Deshacer?</string>
     <string name="guide_pack_undo_yes">Deshacer</string>
     <string name="guide_pack_undone_none">Deshecho. Ninguna app del paquete está ahora en el perfil de trabajo.</string>
     <plurals name="guide_pack_undone">

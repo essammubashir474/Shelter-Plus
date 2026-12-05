@@ -225,7 +225,7 @@
     <string name="netx_see_safe_on">安全搜尋：生效中</string>
     <string name="netx_see_safe_off">安全搜尋：已選擇，但目前未生效</string>
     <string name="netx_see_last_ip">上次的公開 IP 位址：%1$s（%2$s）</string>
-    <string name="netx_see_hint_shelter">Shelter 的過濾器占用了工作資料夾的 VPN 位置，所以對工作應用程式來說，網路看起來就像 VPN。如果某個工作應用程式在有 VPN 時拒絕執行，請關閉過濾器，改用本頁的「不占用 VPN 的網路記錄」：它不需要 VPN。</string>
+    <string name="netx_see_hint_shelter">Shelter 的過濾器占用了工作資料夾的 VPN 位置，所以對工作應用程式來說，網路看起來就像 VPN。如果某個工作應用程式在有 VPN 時拒絕執行，請關閉過濾器，改用本頁的「網路記錄（可與你的 VPN 並用）」：它不需要 VPN。</string>
     <string name="netx_see_hint_interfaces">工作應用程式沒有使用 VPN，但任何應用程式都能看到手機上有 VPN 介面（%1$s），例如來自個人資料夾的 VPN。會檢查這點的應用程式能看出某處開著 VPN，即使它們自己的流量並沒有經過它。</string>
 
     <string name="net_lead">封鎖廣告和追蹤器，或切斷工作應用程式的網路。</string>

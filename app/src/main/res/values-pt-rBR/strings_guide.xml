@@ -80,7 +80,7 @@
     <string name="guide_step_battery">Manter funcionando</string>
     <string name="guide_step_battery_desc">Para as mensagens chegarem na hora</string>
     <string name="guide_step_quarantine">Isolar o app</string>
-    <string name="guide_step_quarantine_desc">Quarentena: permissões recusadas, internet só enquanto está aberto, suspenso quando você sai</string>
+    <string name="guide_step_quarantine_desc">Apps não confiáveis: permissões recusadas, internet só enquanto está aberto, suspenso quando você sai</string>
     <string name="guide_step_quarantine_desc_short">Sem permissões e on-line só enquanto está aberto</string>
     <string name="guide_step_strict">Início restrito para apps novos</string>
     <string name="guide_step_strict_desc">Apps novos começam sem câmera, microfone, localização e contatos</string>
@@ -142,7 +142,7 @@
     <string name="guide_pack_cn">China</string>
     <string name="guide_pack_cn_desc">WeChat, Alipay e o app antifraude, sem acesso aos seus dados</string>
     <string name="guide_pack_cn_antifraud_app">App antifraude (Centro Nacional Antifraude)</string>
-    <string name="guide_pack_cn_text">Para quem precisa do WeChat, Alipay ou do app do Centro Nacional Antifraude. No perfil de trabalho, eles não veem seus contatos, fotos ou apps pessoais. O pacote recusa a eles contatos e localização, suspende o Alipay depois do uso e mantém o app antifraude instalado, mas inerte: suspenso, em quarentena, com todas as permissões recusadas. O bloco \"Mostrar app por 10 min\" nas Configurações rápidas o reativa por dez minutos quando você precisar mostrá-lo.</string>
+    <string name="guide_pack_cn_text">Para quem precisa do WeChat, Alipay ou do app do Centro Nacional Antifraude. No perfil de trabalho, eles não veem seus contatos, fotos ou apps pessoais. O pacote recusa a eles contatos e localização, suspende o Alipay depois do uso e mantém o app antifraude instalado, mas dormindo: suspenso, tratado como não confiável, com todas as permissões recusadas. O bloco \"Mostrar app por 10 min\" nas Configurações rápidas o reativa por dez minutos quando você precisar mostrá-lo.</string>
     <string name="guide_pack_cn_tile">Reativar o app antifraude por dez minutos pelas Configurações rápidas</string>
     <string name="guide_pack_ir">Irã</string>
     <string name="guide_pack_ir_desc">Eitaa, Bale e Rubika, longe dos seus dados pessoais</string>
@@ -164,7 +164,7 @@
     <string name="guide_role_service">A maioria das permissões recusada; suspenso 5 minutos depois que você sai dele</string>
     <string name="guide_role_store">Todas as permissões recusadas; suspenso 5 minutos depois que você sai dele</string>
     <string name="guide_role_id">Câmera e NFC mantidos, o resto recusado; suspenso 5 minutos depois que você sai dele</string>
-    <string name="guide_role_inert">Presente, mas inerte: suspenso, em quarentena, todas as permissões recusadas</string>
+    <string name="guide_role_inert">Instalado, mas dormindo: suspenso, tratado como não confiável, todas as permissões recusadas</string>
     <string name="guide_role_travel">Localização mantida, contatos recusados; dormindo até a viagem começar</string>
 
     <string name="guide_pack_apps">Apps</string>
@@ -201,7 +201,7 @@
     </plurals>
     <string name="guide_pack_undo">Desfazer o pacote</string>
     <string name="guide_pack_undo_desc">Devolver as permissões e suspender como antes</string>
-    <string name="guide_pack_undo_confirm">Os apps do pacote recebem as permissões de volta (eles podem pedi-las de novo), saem da quarentena e são suspensos como antes. Desfazer?</string>
+    <string name="guide_pack_undo_confirm">Os apps do pacote recebem as permissões de volta (eles podem pedi-las de novo), deixam de ser tratados como não confiáveis e são suspensos como antes. Desfazer?</string>
     <string name="guide_pack_undo_yes">Desfazer</string>
     <string name="guide_pack_undone_none">Desfeito. Nenhum app do pacote está no perfil de trabalho agora.</string>
     <plurals name="guide_pack_undone">

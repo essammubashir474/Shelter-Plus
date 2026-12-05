@@ -247,7 +247,7 @@
     <string name="trackers_next">Qué puedes hacer</string>
     <string name="trackers_next_status">Aislar apps, cortar internet, bloquear anuncios</string>
     <string name="trackers_not_checked">No se pudo revisar: %1$s</string>
-    <string name="trackers_next_desc">Añade una app llena de rastreadores a tus apps no fiables (su cuarentena la aísla), dale internet solo mientras está abierta o activa el filtro de anuncios y rastreadores en la página Internet y anuncios.</string>
+    <string name="trackers_next_desc">Añade una app llena de rastreadores a tus apps no fiables, dale internet solo mientras está abierta o activa el filtro de anuncios y rastreadores en la página Internet y anuncios.</string>
 
     <string name="apk_check_not_apk">Esto no es un archivo de app de Android (APK).</string>
     <string name="apk_check_app">%1$s\n%2$s, versión %3$s</string>
@@ -699,7 +699,7 @@
 
     <!-- Help -->
     <string name="hub_tip">Consejo: %1$s</string>
-    <string name="help_intro">Cómo funciona Shelter Plus, en palabras sencillas.</string>
+    <string name="help_intro">Cómo funciona Shelter Plus.</string>
     <string name="help_start">Primeros pasos</string>
     <string name="help_tabs">Las tres pestañas</string>
     <string name="help_tabs_desc">Principal, Shelter y Plus</string>
@@ -974,7 +974,7 @@
     <string name="hub_lockplus">Bloqueo y pausa</string>
     <string name="hub_lockplus_desc">Bloqueo automático, bloqueo de trabajo más fuerte, pausa, recuperar el PIN</string>
     <string name="hub_safety">Emergencias</string>
-    <string name="hub_safety_desc">Modo frontera, botón de pánico, señales de robo, código de coacción</string>
+    <string name="hub_safety_desc">Modo frontera, botón de pánico, robo y confiscación, código de emergencia</string>
     <string name="hub_exposure">Quién puede mirar dentro</string>
     <string name="hub_exposure_desc">Alerta de apps espía, escudo antiestafas, escudos de teclado e IA</string>
     <string name="hub_life">Ayudas del día a día</string>

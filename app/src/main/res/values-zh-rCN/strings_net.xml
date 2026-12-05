@@ -234,7 +234,7 @@
     <string name="netx_see_safe_on">安全搜索：已生效</string>
     <string name="netx_see_safe_off">安全搜索：已选择，但目前未生效</string>
     <string name="netx_see_last_ip">上次的公网 IP 地址：%1$s（%2$s）</string>
-    <string name="netx_see_hint_shelter">Shelter 的过滤器占用了工作资料的 VPN 位置，所以在工作应用看来，网络就像一个 VPN。如果某个工作应用在有 VPN 时拒绝运行，请关闭过滤器，改用本页的「保留你的 VPN 的网络日志」：它不需要 VPN。</string>
+    <string name="netx_see_hint_shelter">Shelter 的过滤器占用了工作资料的 VPN 位置，所以在工作应用看来，网络就像一个 VPN。如果某个工作应用在有 VPN 时拒绝运行，请关闭过滤器，改用本页的「网络日志（可与你的 VPN 同时使用）」：它不需要 VPN。</string>
     <string name="netx_see_hint_interfaces">工作应用没有使用 VPN，但任何应用都能看到手机上存在一个 VPN 接口（%1$s），例如来自个人资料中的 VPN。查找它的应用能知道某处开着 VPN，尽管它们自己的流量并不经过它。</string>
 
     <!-- Plus 标签页的「网络与广告」卡片 -->

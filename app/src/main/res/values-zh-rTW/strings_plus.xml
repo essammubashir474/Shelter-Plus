@@ -237,7 +237,7 @@
     <string name="trackers_next">你可以怎麼做</string>
     <string name="trackers_next_status">隔離應用程式、斷網、封鎖廣告</string>
     <string name="trackers_not_checked">無法檢查：%1$s</string>
-    <string name="trackers_next_desc">將追蹤器很多的應用程式加入不信任的應用程式（隔離區會把它隔開）、只讓它在開啟時連網，或在「網路與廣告」頁面開啟廣告與追蹤器過濾器。</string>
+    <string name="trackers_next_desc">將追蹤器很多的應用程式加入不信任的應用程式、只讓它在開啟時連網，或在「網路與廣告」頁面開啟廣告與追蹤器過濾器。</string>
 
     <string name="apk_check_not_apk">這不是 Android 應用程式（APK）檔案。</string>
     <string name="apk_check_app">%1$s\n%2$s，版本 %3$s</string>
@@ -675,7 +675,7 @@
 
     <!-- Help -->
     <string name="hub_tip">提示：%1$s</string>
-    <string name="help_intro">用淺白的文字說明 Shelter Plus 如何運作。</string>
+    <string name="help_intro">Shelter Plus 如何運作。</string>
     <string name="help_start">入門</string>
     <string name="help_tabs">三個分頁</string>
     <string name="help_tabs_desc">主用戶、Shelter 和 Plus</string>
@@ -944,7 +944,7 @@
     <string name="hub_lockplus">鎖定與暫停</string>
     <string name="hub_lockplus_desc">自動鎖定、加強工作鎖定、暫停、PIN 復原碼</string>
     <string name="hub_safety">緊急狀況</string>
-    <string name="hub_safety_desc">邊境模式、緊急按鈕、失竊觸發條件、脅迫代碼</string>
+    <string name="hub_safety_desc">邊境模式、緊急按鈕、失竊與扣押、緊急代碼</string>
     <string name="hub_exposure">誰能窺看</string>
     <string name="hub_exposure_desc">間諜軟體警示、防詐護盾、鍵盤與 AI 防護</string>
     <string name="hub_life">生活小幫手</string>
