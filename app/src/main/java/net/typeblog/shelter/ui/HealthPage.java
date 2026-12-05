@@ -163,8 +163,9 @@ public class HealthPage extends PlusPage {
         // The work profile itself
         Bundle status = workQuiet(ServiceCommands.GET_STATUS, null);
         boolean reachable = status != null && status.getBoolean("ok");
-        String profileText = getString(reachable ? R.string.health_profile_ok : R.string.health_profile_bad);
-        check(checks, reachable && status.getBoolean("profileOwner"), getString(R.string.health_profile),
+        boolean profileOk = reachable && status.getBoolean("profileOwner");
+        String profileText = getString(profileOk ? R.string.health_profile_ok : R.string.health_profile_bad);
+        check(checks, profileOk, getString(R.string.health_profile),
                 profileText, () -> message(getString(R.string.health_profile), profileText));
         Bundle policies = workQuiet(ServiceCommands.GET_POLICIES, null);
         boolean restartNeeded = policies != null && !policies.getBoolean("ok")
@@ -293,7 +294,7 @@ public class HealthPage extends PlusPage {
                 names.add(i >= 0 && lanLabels != null && i < lanLabels.size() ? lanLabels.get(i) : p);
             }
             String first = missing.get(0);
-            check(cat, false, getString(R.string.guide_a17_lan), getString(R.string.guide_a17_lan_missing, String.join(", ", names)),
+            check(cat, false, getString(R.string.guide_a17_lan), getString(R.string.guide_a17_lan_missing, ShortText.join(requireContext(), names)),
                     () -> GuideUi.openWorkScreen(this, "apps", first));
         }
         // Localhost between the profiles
