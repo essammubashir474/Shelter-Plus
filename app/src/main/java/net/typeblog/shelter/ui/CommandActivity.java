@@ -7,6 +7,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.os.Messenger;
+import android.os.SystemClock;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -18,6 +19,7 @@ import net.typeblog.shelter.plus.PlusConditionsMain;
 import net.typeblog.shelter.plus.Updater;
 import net.typeblog.shelter.services.ServiceCommands;
 import net.typeblog.shelter.util.AppLock;
+import net.typeblog.shelter.util.AuthenticationUtility;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.Utility;
@@ -93,7 +95,18 @@ public class CommandActivity extends Activity {
     // instead (DummyActivity.EXTRA_REPLY). Main thread only.
     private String mWorkToken = null;
     private int mWorkCode = -1;
+    // When the work request was sent (SystemClock.elapsedRealtime()): see WORK_DEADLINE
+    private long mWorkSentAt = 0;
     private static final Map<String, CommandActivity> sWorkWaiting = new HashMap<>();
+
+    // A work request is signed, and the work side accepts it only until the signature runs out
+    // (AuthenticationUtility.SIGNATURE_VALIDITY after it was sent). If the work profile is locked,
+    // Android first shows its PIN screen: this screen's request then comes back empty, and the
+    // work side answers through the reply channel once the PIN is typed (or refuses the request
+    // because the PIN took too long, and says so). If the PIN screen is closed, nothing comes
+    // back at all. So whatever has not come by this time will not come any more, and the caller
+    // is told then (watchWork()). The extra time is for the work side to run the command.
+    private static final long WORK_DEADLINE = AuthenticationUtility.SIGNATURE_VALIDITY + 15_000L;
     private static Messenger sReplyChannel = null;
 
     private static Messenger replyChannel() {
@@ -199,6 +212,17 @@ public class CommandActivity extends Activity {
         // (Android may not let a screen that is gone start new ones.) A screen that is only
         // recreated keeps them (onSaveInstanceState).
         if (isFinishing() && !isChangingConfigurations()) {
+            // Closed while the work profile had not answered (Back while Android's work PIN
+            // screen was up, for example): its answer could no longer find this screen
+            if (!mDone && mWorkToken != null) {
+                mDone = true;
+                try {
+                    Api.sendResult(getApplicationContext(), mAsked == null ? "" : mAsked, mRequestId,
+                            PlusCommands.error(getString(R.string.api_work_no_answer)), mPrivate, mCaller);
+                } catch (RuntimeException e) {
+                    DebugLog.e("API: could not answer a request", e);
+                }
+            }
             while (!mQueue.isEmpty()) {
                 notRun(mQueue.remove(0), mQueueCallers.remove(0), "Shelter was closed before this command ran. Send it again.");
             }
@@ -248,9 +272,12 @@ public class CommandActivity extends Activity {
             // The work side's answer may still come through the reply channel
             if (mWorkToken != null) {
                 sWorkWaiting.put(mWorkToken, this);
+                mWorkSentAt = savedInstanceState.getLong("workSentAt", SystemClock.elapsedRealtime());
                 if (savedInstanceState.getBoolean("workEmpty", false)) {
                     mWorkEmpty = true;
                     waitForReply();
+                } else {
+                    watchWork();
                 }
             }
             if (mSlowToken != null) {
@@ -469,6 +496,7 @@ public class CommandActivity extends Activity {
         outState.putBoolean("done", mDone);
         outState.putString("work", mWorkToken);
         outState.putInt("workCode", mWorkCode);
+        outState.putLong("workSentAt", mWorkSentAt);
         outState.putBoolean("workEmpty", mWorkEmpty);
         outState.putParcelableArrayList("queue", new ArrayList<>(mQueue));
         outState.putStringArrayList("queueCallers", new ArrayList<>(mQueueCallers));
@@ -528,7 +556,24 @@ public class CommandActivity extends Activity {
         } catch (RuntimeException e) {
             forgetWork();
             done(PlusCommands.error(getString(R.string.work_profile_unreachable)));
+            return;
         }
+        mWorkSentAt = SystemClock.elapsedRealtime();
+        watchWork();
+    }
+
+    // The caller always gets an answer: if the work side's has not come by WORK_DEADLINE, it
+    // will not come (see there). Runs on the main thread even while this screen is behind
+    // Android's PIN screen.
+    private void watchWork() {
+        final String token = mWorkToken;
+        if (token == null) return;
+        long left = mWorkSentAt + WORK_DEADLINE - SystemClock.elapsedRealtime();
+        mHandler.postDelayed(() -> {
+            if (!token.equals(mWorkToken) || mDone) return;
+            DebugLog.d("API: no answer from the work profile for " + mCommand);
+            workAnswered(PlusCommands.error(getString(R.string.api_work_no_answer)));
+        }, Math.max(0, left));
     }
 
     // The activity result came without an answer
@@ -541,8 +586,9 @@ public class CommandActivity extends Activity {
         if (mWorkToken == null || requestCode != mWorkCode) return;
         Bundle result = data != null ? data.getBundleExtra("result") : null;
         if (result == null) {
-            // Nothing came back. If the work side took the request on a screen that was busy, its
-            // answer comes through the reply channel: give it a moment before saying it failed.
+            // Nothing came back. If the work side took the request on a screen that was busy, or
+            // Android showed the work PIN screen (or "turn on work apps") first, its answer comes
+            // through the reply channel: wait for it before saying it failed.
             mWorkEmpty = true;
             waitForReply();
             return;
@@ -550,12 +596,17 @@ public class CommandActivity extends Activity {
         workAnswered(result);
     }
 
-    // Up to 6 seconds: the work profile's process may still be starting
+    // Until WORK_DEADLINE (watchWork()), and at least 6 seconds: the work profile's process may
+    // still be starting. This screen lets taps through meanwhile, as for slow commands.
     private void waitForReply() {
+        letTouchesThrough();
         final String token = mWorkToken;
+        if (token == null) return;
+        long left = mWorkSentAt + WORK_DEADLINE - SystemClock.elapsedRealtime();
         mHandler.postDelayed(() -> {
-            if (token != null && token.equals(mWorkToken) && !mDone) workAnswered(null);
-        }, 6000);
+            if (!token.equals(mWorkToken) || mDone) return;
+            workAnswered(PlusCommands.error(getString(R.string.api_work_no_answer)));
+        }, Math.max(6000, left));
     }
 
     // The work side's answer (null: none came)

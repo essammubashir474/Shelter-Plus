@@ -272,6 +272,13 @@ After every command Shelter sends one broadcast with the action **`net.typeblog.
 
 Lists of numbers or booleans, nested objects and lists of objects are **only in `json`**; the reference marks them *(json only)*. Labels and names can themselves contain commas, so for those prefer `json` too. An empty list may be missing as an extra; `json` always has it.
 
+**A locked or paused work profile.** If the work profile has a lock of its own and it is locked, Android shows the work PIN screen before a work command can run (a paused work profile shows "Turn on work apps?" instead). Shelter's command screen lets taps through while it waits.
+- Type the PIN (or turn the work profile on) within **30 seconds** of sending the command: the command then runs and answers as usual.
+- If it takes longer, the command does not run. The answer is `ok=false` with *The work profile was locked too long, so the command did not run. …* Shelter only accepts a request from its personal side for 30 seconds; this check stays.
+- If the PIN screen is closed, or the work profile stays paused, no answer comes from the work profile. Shelter then answers about 45 seconds after the command with `ok=false` and *The work profile did not answer in time, so the command may not have run. …* The same answer comes if the command screen is closed (Back) before the work profile answered.
+
+To avoid the PIN screen, unlock the work profile first, for example by opening a work app, then send the command.
+
 **Slow commands.** A few personal-side commands wait for something slow: Shizuku (`main.callFix`, `main.driverBattery`), a server on the internet (`main.updateCheck`, `main.netPublicIp`), deriving a key (`main.travelPack`, `main.travelOpen`) or reading every personal app (`main.personalPreinstalled`). They run in the background and answer once they are done, up to about a minute later. Meanwhile Shelter's command screen lets taps through, and the answer still arrives if Android recreates that screen.
 
 ### MacroDroid
@@ -381,7 +388,7 @@ How to read each entry:
 - **Arguments**: name, [type](#argument-types), whether it is required, meaning.
 - **Returns**: the keys of the result besides `ok` and `error`. *(json only)* = not a separate extra, read it from `json`.
 - **Access**: see [Setup and safety](#what-is-refused-and-when-shelter-asks-first).
-- Commands without a `main.` prefix run inside the work profile. If the work profile is paused or unreachable, they fail with *Shelter cannot reach the work profile right now. Close Shelter and open it again.* `main.` commands are answered by the personal side (`main.launch` and `main.group` then pass the work on to the work profile).
+- Commands without a `main.` prefix run inside the work profile. If the work profile is locked or paused, Android asks for the work PIN or to turn it on first (see [A locked or paused work profile](#getting-the-answer)). If the work profile cannot be reached at all, they fail with *Shelter cannot reach the work profile right now. Close Shelter and open it again.* `main.` commands are answered by the personal side (`main.launch` and `main.group` then pass the work on to the work profile).
 - Errors from Android itself come back as text, for example `android.content.pm.PackageManager$NameNotFoundException: com.example.app` for an app that is not installed.
 - Settings for single apps are forgotten when the app is uninstalled from its profile, so they do not come back if it is installed again. In the work profile: quarantine, `fgNet`, incognito, disposable, the muted list, Auto Freeze rules (`setAppRule`) and pending freezes, daily limits, opens per day, `friction`, internet hours apps, the digest and after-hours apps, the update window's skipped apps, and the permission groups quarantine rules refused (an app installed again also counts as new for strict start and the template). On the personal side: limits and bedtime of personal apps. Frozen or paused apps are still installed and keep them. So do apps whose data Android kept: archived apps (Android 15 and later, archived from Settings or by the Play Store) and apps uninstalled with "keep app data". They get their settings back with their data when you restore or install them again. Lists the personal side keeps about work apps (the Auto Freeze list, app groups, modes, rules) are not changed. The first time this version starts, Shelter also clears, once, the settings of apps it finds no longer installed, left over from older versions.
 
@@ -2597,7 +2604,13 @@ A required argument was not sent, or its name is misspelled. Argument names are 
 It was sent with a type Shelter could not use, so its default applied ([How arguments are built](#sending-a-command)). Text `true`/`false`, whole numbers and millisecond times are converted, and required switches accept `1`/`0` and `yes`/`no`; decimal numbers are not converted. The `args` JSON avoids all of this.
 
 **"Shelter cannot reach the work profile right now. Close Shelter and open it again."**
-The work profile is paused ("Work apps" off), still starting, or the request was cancelled. Turn work apps on, or send [`main.setQuietMode`](#mainsetquietmode) with `enabled` = `false` (if Android lets Shelter do it). If the work profile has its own lock, Android may ask for it first.
+The command could not be handed to the work profile, or the work profile did not accept it as coming from Shelter. Open Shelter once: it connects its two sides again. If the work profile is paused ("Work apps" off), turn work apps on, or send [`main.setQuietMode`](#mainsetquietmode) with `enabled` = `false` (if Android lets Shelter do it).
+
+**"The work profile was locked too long, so the command did not run. …"**
+Android showed the work PIN screen first, and the PIN was typed more than 30 seconds after the command was sent. Unlock the work profile first (open a work app, for example), then send the command again. See [A locked or paused work profile](#getting-the-answer).
+
+**"The work profile did not answer in time, so the command may not have run. …"**
+No answer came from the work profile within about 45 seconds: the work PIN screen or "Turn on work apps?" was closed, the work profile stayed paused, or the command screen was closed first. Unlock the work profile or turn it on, then send the command again.
 
 **"Work profile not found. …"**
 Shelter has not finished setting up the work profile on this phone.

@@ -8,6 +8,8 @@ import android.hardware.biometrics.BiometricPrompt;
 import android.os.Build;
 import android.os.CancellationSignal;
 
+import androidx.annotation.RequiresApi;
+
 import net.typeblog.shelter.R;
 
 // Asks for the fingerprint, face or screen lock of the phone before Shelter shows its contents
@@ -42,11 +44,16 @@ public class AppLock {
     // Runs onSuccess after the user has proven who they are (or right away if the check is not
     // possible on this phone any more, e.g. the screen lock was removed), onFailure otherwise
     public static void authenticate(Activity activity, String title, Runnable onSuccess, Runnable onFailure) {
-        if (!isAvailable(activity)) {
+        // (isAvailable() is false before Android 9 as well; said here again so that lint sees it)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || !isAvailable(activity)) {
             onSuccess.run();
             return;
         }
+        prompt(activity, title, onSuccess, onFailure);
+    }
 
+    @RequiresApi(Build.VERSION_CODES.P)
+    private static void prompt(Activity activity, String title, Runnable onSuccess, Runnable onFailure) {
         try {
             BiometricPrompt.Builder builder = new BiometricPrompt.Builder(activity)
                     .setTitle(title)

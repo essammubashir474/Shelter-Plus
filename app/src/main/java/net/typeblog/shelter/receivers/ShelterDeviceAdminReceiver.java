@@ -53,7 +53,8 @@ public class ShelterDeviceAdminReceiver extends DeviceAdminReceiver {
         if (Utility.isProfileOwner(context)) net.typeblog.shelter.plus.FeatSafety.onPasswordFailed(context);
     }
 
-    // Sent after an unlock that followed wrong attempts
+    // Sent after an unlock that followed wrong attempts, from the phone's lock screen. Not from
+    // the work PIN prompt: FeatSafety.checkUnlocked() notices that unlock instead.
     @Override
     public void onPasswordSucceeded(Context context, Intent intent) {
         if (Utility.isProfileOwner(context)) net.typeblog.shelter.plus.FeatSafety.onPasswordSucceeded(context);

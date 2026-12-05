@@ -8,6 +8,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.DeadObjectException;
 import android.os.RemoteException;
 import android.text.InputType;
 import android.text.SpannableString;
@@ -246,9 +247,33 @@ public class WorkSettingsFragments {
                 return result;
             } catch (RemoteException | RuntimeException e) {
                 DebugLog.e("Could not reach the work profile for " + method, e);
-                if (reportErrors) toast(getString(R.string.work_profile_unreachable));
+                // A dead link is mended by itself: SettingsActivity says so and reopens the page
+                if (!workLost(e) && reportErrors) toast(getString(R.string.work_profile_unreachable));
                 return null;
             }
+        }
+
+        // Set once workLost() found the link dead: the window is about to close
+        protected volatile boolean mLinkLost = false;
+
+        // Whether a failed call to the work profile failed because the link to it is dead: the
+        // work profile's process ended (an emergency cold lock restarts the work profile, for
+        // example). A link cannot be made again from here. SettingsActivity then closes this
+        // window, has the main screen connect again and opens this page again
+        // (SettingsActivity.workLost()). Any thread.
+        protected boolean workLost(Exception e) {
+            boolean dead;
+            try {
+                dead = e instanceof DeadObjectException
+                        || (mWork != null && !mWork.asBinder().isBinderAlive());
+            } catch (RuntimeException ignored) {
+                dead = false;
+            }
+            if (!dead) return false;
+            mLinkLost = true;
+            android.app.Activity activity = getActivity();
+            if (activity instanceof SettingsActivity) ((SettingsActivity) activity).workLost();
+            return true;
         }
 
         protected boolean succeeded(Bundle result) {
@@ -355,7 +380,7 @@ public class WorkSettingsFragments {
                     mWork.setShellAccessAllowed(true);
                     userId = mWork.getUserId();
                 } catch (RemoteException | RuntimeException e) {
-                    toast(getString(R.string.work_profile_unreachable));
+                    if (!workLost(e)) toast(getString(R.string.work_profile_unreachable));
                     return;
                 }
                 net.typeblog.shelter.util.ShizukuHelper.runInShell("grant " + access + " access",
@@ -2050,7 +2075,7 @@ public class WorkSettingsFragments {
                     }
                 }, false);
             } catch (RemoteException | RuntimeException e) {
-                toast(getString(R.string.work_profile_unreachable));
+                if (!workLost(e)) toast(getString(R.string.work_profile_unreachable));
             }
         }
 
@@ -2172,7 +2197,7 @@ public class WorkSettingsFragments {
                         mWork.setShellAccessAllowed(true);
                         userId = mWork.getUserId();
                     } catch (RemoteException | RuntimeException e) {
-                        toast(getString(R.string.work_profile_unreachable));
+                        if (!workLost(e)) toast(getString(R.string.work_profile_unreachable));
                         return;
                     }
                     toast(getString(R.string.shizuku_cloning, label));

@@ -266,6 +266,8 @@ public class TransferReceiverActivity extends Activity {
     }
 
     private Uri store(IUriOpener opener, String name, String mime) throws Exception {
+        // receive() never gets here before Android 10; said here again so that lint sees it
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) throw new IllegalStateException("Needs Android 10");
         name = sanitize(name);
         if (mime == null || mime.isEmpty()) mime = "application/octet-stream";
         ContentResolver resolver = getContentResolver();

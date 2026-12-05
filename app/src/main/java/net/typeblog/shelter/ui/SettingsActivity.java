@@ -1,7 +1,9 @@
 package net.typeblog.shelter.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -13,6 +15,7 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.services.IShelterService;
+import net.typeblog.shelter.util.DebugLog;
 
 public class SettingsActivity extends AppCompatActivity
         implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
@@ -29,8 +32,13 @@ public class SettingsActivity extends AppCompatActivity
         Bundle extras = getIntent().getParcelableExtra("extras");
         IBinder binder = extras != null ? extras.getBinder("profile_service") : null;
         if (binder == null || !binder.pingBinder()) {
-            // Nothing in here works without the work profile; let MainActivity reconnect
-            finish();
+            // Nothing in here works without the work profile; let MainActivity reconnect, and
+            // open the page asked for once it has
+            if (binder != null) {
+                reconnect(requestedPage(), requestedArgs());
+            } else {
+                finish();
+            }
             return;
         }
         mServiceWork = IShelterService.Stub.asInterface(binder);
@@ -76,6 +84,79 @@ public class SettingsActivity extends AppCompatActivity
 
     IShelterService getWorkService() {
         return mServiceWork;
+    }
+
+    // ---- the link to the work profile died ----
+    // The pages talk to the work profile through one Binder, handed over by MainActivity. It dies
+    // with the work profile's process: an emergency cold lock (panic, border, repair, the duress
+    // code, a panic app) restarts the work profile, for example. A new link can only come from
+    // the work profile itself, as an activity result (DummyActivity.START_SERVICE), and the main
+    // screen sets up much more around it (KillerService, the app lists, the log). So this window
+    // closes and the main screen reconnects, which asks for the work PIN if needed, and then
+    // opens the page that was showing again (MainActivity.reopenPage()).
+
+    private final android.os.Handler mHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private boolean mWorkLost = false;
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // The work profile may have restarted while this window was in the background
+        if (mServiceWork != null && !mWorkLost && !mServiceWork.asBinder().pingBinder()) workLost();
+    }
+
+    // A page found the link dead (WorkSettingsFragments.Base.workLost()). Any thread; once only.
+    void workLost() {
+        // After the current click has been handled: the page may still be busy with its answer
+        mHandler.post(() -> {
+            if (mWorkLost || isFinishing() || isDestroyed()) return;
+            // The page on screen, with what it was opened with (a single section, an app...)
+            Fragment page = getSupportFragmentManager().findFragmentById(R.id.settings_container);
+            if (page != null) {
+                Bundle args = page.getArguments();
+                reconnect(page.getClass().getName(), args == null ? null : new Bundle(args));
+            } else {
+                reconnect(requestedPage(), requestedArgs());
+            }
+        });
+    }
+
+    // Close this window, have the main screen connect again and open this page again
+    private void reconnect(String page, @Nullable Bundle args) {
+        mWorkLost = true;
+        DebugLog.d("SettingsActivity: the link to the work profile is dead, reconnecting for " + page);
+        MainActivity.reopenPage(page, args);
+        Toast.makeText(this, R.string.work_profile_reconnecting, Toast.LENGTH_LONG).show();
+        if (isTaskRoot()) {
+            // The main screen is gone already (it closes itself in the background): start it.
+            // Otherwise it is right below this window, and connects again by itself once it is
+            // back in front and finds its own link dead (MainActivity.onResume()). Starting it
+            // from here would clear it from under itself, and its end would stop the services
+            // the new one just connected to.
+            Intent main = new Intent(this, MainScreenActivity.class);
+            main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            startActivity(main);
+        }
+        finish();
+    }
+
+    // The page this window was opened for (see onCreate())
+    private String requestedPage() {
+        if ("manage".equals(getIntent().getStringExtra("page"))) return AppManageFragment.class.getName();
+        String page = getIntent().getStringExtra("page");
+        return page != null ? page : SettingsFragment.class.getName();
+    }
+
+    @Nullable
+    private Bundle requestedArgs() {
+        if ("manage".equals(getIntent().getStringExtra("page"))) {
+            Bundle args = new Bundle();
+            args.putString("package", getIntent().getStringExtra("package"));
+            args.putString("label", getIntent().getStringExtra("label"));
+            return args;
+        }
+        return getIntent().getBundleExtra("args");
     }
 
     @Override

@@ -119,6 +119,8 @@ public final class FeatSafety extends FeatureGroup {
     static final String S_INTRUDERS_SEEN = "plus_state_safety_intruders_seen";
     static final String S_FAILS = "plus_state_safety_fails";
     static final String S_FAIL_AT = "plus_state_safety_fail_at";
+    // A wrong unlock of this count came while the work profile was locked (see checkUnlocked)
+    static final String S_FAIL_LOCKED = "plus_state_safety_fail_locked";
     static final String S_LAST_SEEN = "plus_state_safety_last_seen";
     static final String S_DEADMAN_WARNED = "plus_state_safety_deadman_warned";
     // The duress code with one lock for phone and profile: cold-lock when the screen next goes off
@@ -235,6 +237,7 @@ public final class FeatSafety extends FeatureGroup {
     public void onTick(Context context, long now) {
         SafetyWatch.tick(context);
         lockIfPending(context);
+        checkUnlocked(context);
     }
 
     @Override
@@ -260,6 +263,7 @@ public final class FeatSafety extends FeatureGroup {
             reassertBorder(context);
             lockIfPending(context);
             SafetyWatch.checkStates(context);
+            checkUnlocked(context);
             checkDeadman(context);
         }
         return true;
@@ -878,9 +882,11 @@ public final class FeatSafety extends FeatureGroup {
             // an hour without wrong tries, in case that unlock went unnoticed (a fingerprint or
             // face does not reach onPasswordSucceeded)
             if (last == 0 || now < last || now - last > FAIL_GAP) fails = 0;
+            boolean lockedBefore = fails > 0 && Plus.store().getBoolean(S_FAIL_LOCKED, false);
             fails++;
             Plus.store().setInt(S_FAILS, fails);
             Plus.store().setLong(S_FAIL_AT, now);
+            Plus.store().setBoolean(S_FAIL_LOCKED, lockedBefore || workLocked(context));
             if (Plus.store().getBoolean(PREF_INTRUDER, false)) {
                 addIntruder("unlock", 1);
                 Bundle ev = new Bundle();
@@ -896,6 +902,9 @@ public final class FeatSafety extends FeatureGroup {
         }
     }
 
+    // Android sends this (ACTION_PASSWORD_SUCCEEDED) only for a right PIN typed after wrong ones,
+    // and only from the unlock screens that report it: the phone's lock screen does, the work
+    // PIN prompt does not (see checkUnlocked)
     public static void onPasswordSucceeded(Context context) {
         try {
             onUnlocked(context);
@@ -904,13 +913,47 @@ public final class FeatSafety extends FeatureGroup {
         }
     }
 
+    // Is the work profile's own lock (or, with one lock for both, the phone's) closed right now?
+    // Asked in the work profile, Android answers for the work profile's lock.
+    private static boolean workLocked(Context context) {
+        KeyguardManager keyguard = context.getSystemService(KeyguardManager.class);
+        try {
+            return keyguard != null && keyguard.isDeviceLocked();
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    // A right work PIN does not always reach onPasswordSucceeded. The work PIN prompt (shown by
+    // Android's system UI, the BiometricPrompt credential screen on Android 10 and later) tells
+    // the device admin about each wrong PIN (onPasswordFailed), but a right one only marks the
+    // work profile as unlocked and does not report a successful attempt, and the phone's
+    // ACTION_USER_PRESENT (SafetyWatch) only comes for the phone's own lock screen. So after a
+    // wrong work PIN the count stayed up, through any number of right ones. If a wrong unlock came while the work profile was locked, and now
+    // both the work profile and the phone are open, the right PIN (or a fingerprint) has been
+    // given since: the owner is back. Checked on the watcher's tick (about once a minute while
+    // the screen is on, which the theft trigger keeps going), by its alarm and when the Safety
+    // page or plus.safety asks. Work profile only.
+    static void checkUnlocked(Context context) {
+        try {
+            if (Plus.store().getInt(S_FAILS, 0) <= 0 || !Plus.store().getBoolean(S_FAIL_LOCKED, false)) return;
+            if (locked(context) || workLocked(context)) return;
+            DebugLog.d("Safety: the work profile was unlocked after a wrong unlock, counting starts again");
+            onUnlocked(context);
+        } catch (RuntimeException e) {
+            DebugLog.e("Safety: could not check for an unlock", e);
+        }
+    }
+
     // The owner is back: the phone (or the work profile) was unlocked
     static void onUnlocked(Context context) {
         Plus.store().setLong(S_LAST_SEEN, System.currentTimeMillis());
         // A fingerprint unlock after wrong tries does not reach onPasswordSucceeded: the phone's
-        // unlock (ACTION_USER_PRESENT, SafetyWatch) resets the count as well
+        // unlock (ACTION_USER_PRESENT, SafetyWatch) resets the count as well, and the work
+        // profile's own lock is checked by checkUnlocked()
         Plus.store().setInt(S_FAILS, 0);
         Plus.store().remove(S_FAIL_AT);
+        Plus.store().remove(S_FAIL_LOCKED);
         if (Plus.store().getLong(S_DEADMAN_WARNED, 0) > 0) {
             Plus.store().remove(S_DEADMAN_WARNED);
             PlusNotify.cancel(context, ID_DEADMAN);
@@ -1093,6 +1136,7 @@ public final class FeatSafety extends FeatureGroup {
         }
         SafetyWatch.sync(context);
         reassertBorder(context);
+        checkUnlocked(context);
         Bundle r = PlusCommands.ok();
         Set<String> chosen = Plus.getSet(PREF_APPS);
         r.putStringArray("protectedApps", Plus.toArray(chosen));

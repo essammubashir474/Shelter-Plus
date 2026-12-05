@@ -1,5 +1,6 @@
 package net.typeblog.shelter.ui;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -108,6 +109,10 @@ final class SettingsStyle {
         return true;
     }
 
+    // PreferenceGroupAdapter is marked as the preference library's own, but it is public and is
+    // the adapter of every preference list; it is the only way from a row to its Preference. The
+    // library's version is fixed in build.gradle, so it cannot change under us.
+    @SuppressLint("RestrictedApi")
     private static Preference itemAt(RecyclerView list, int position) {
         if (position == RecyclerView.NO_POSITION || !(list.getAdapter() instanceof PreferenceGroupAdapter)) return null;
         PreferenceGroupAdapter a = (PreferenceGroupAdapter) list.getAdapter();

@@ -1475,7 +1475,7 @@ public final class FeatLock extends FeatureGroup {
         if (quiet) {
             PlusNotify.postWithAction(app, ID_PAUSED, app.getString(R.string.lockplus_paused_title),
                     app.getString(R.string.lockplus_paused_text), app.getString(R.string.lockplus_paused_resume),
-                    Plus.alarmIntent(app, ACTION_RESUME_NOW, null, CODE_RESUME_NOW), 0);
+                    resumeButton(app), 0);
             Api.emit(app, "work_paused", null);
             done.done(true, app.getString(R.string.lockplus_paused_title));
         } else {
@@ -1483,6 +1483,26 @@ public final class FeatLock extends FeatureGroup {
             Api.emit(app, finished ? "work_resumed" : "work_resume_asked", null);
             done.done(true, app.getString(finished ? R.string.lockplus_resumed : R.string.lockplus_resume_asked));
         }
+    }
+
+    // The "Resume" button of the paused notice. Resuming opens Android's work PIN screen, and a
+    // button that sends a broadcast leaves the notification shade open: the PIN screen then
+    // opens behind it and nothing seems to happen (since Android 12 an app may no longer close
+    // the shade itself). A button that opens an activity makes Android close the shade. So it
+    // opens ui.ActionActivity (RESUME_WORK), which sends the broadcast the button used to send
+    // (resumeFromNotice()) and is gone at once.
+    private static PendingIntent resumeButton(Context context) {
+        Intent intent = net.typeblog.shelter.ui.ActionActivity.intent(context,
+                        net.typeblog.shelter.ui.ActionActivity.RESUME_WORK)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+        return PendingIntent.getActivity(context, CODE_RESUME_NOW, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    // For ui.ActionActivity (RESUME_WORK): resume as the paused notice's button always did. As a
+    // broadcast, so PlusReceiver keeps Shelter running until Shizuku has answered (asyncAlarms).
+    public static void resumeFromNotice(Context context) {
+        context.sendBroadcast(new Intent(context, PlusReceiver.class).setAction(ACTION_RESUME_NOW));
     }
 
     // From an automation app: what can be checked at once is answered at once, the rest by event

@@ -263,6 +263,9 @@ public class ScreenshotSyncService extends Service {
     // Look for pictures (or videos) newer than the last one we handled.
     // Returns true if one of them is still being written and has to be looked at again.
     private boolean scan(Uri collection, String lastIdPref, boolean video) {
+        // Never runs before Android 10 (the service only starts if isSupported()); said here so
+        // that lint sees it
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false;
         LocalStorageManager storage = LocalStorageManager.getInstance();
         long lastId = storage.getLong(lastIdPref, 0);
         int sent = 0;

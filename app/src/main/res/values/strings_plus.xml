@@ -58,6 +58,8 @@
     <string name="plus_and_more">and %1$d more</string>
     <string name="plus_no_work_apps">There are no apps in the work profile yet. Clone some from the Personal tab first.</string>
     <string name="plus_work_unreachable">Shelter cannot reach the work profile right now. Go back and open this page again.</string>
+    <!-- A toast when the work profile restarted (after an emergency lock, for example) while a page was open -->
+    <string name="work_profile_reconnecting">Connecting to the work profile again. This page opens again after that.</string>
     <string name="plus_minutes_short">%1$d min</string>
     <string name="plus_hours_short">%1$d h</string>
     <string name="plus_hours_minutes_short">%1$d h %2$d min</string>
@@ -906,6 +908,10 @@
     <string name="api_dangerous_yes">Allow</string>
     <string name="api_dangerous_off">This command can delete or expose data. Turn on \"Allow commands that can delete or expose data\" in Shelter (Automation) first.</string>
     <string name="api_lock_refused">Shelter\'s lock was not answered</string>
+    <!-- Answers to a command from an automation app. The work PIN was typed more than 30 seconds after the command was sent. -->
+    <string name="api_work_locked_too_long">The work profile was locked too long, so the command did not run. Unlock the work profile first, then send the command again.</string>
+    <!-- Answers to a command from an automation app. Nothing came back from the work profile, for example because its PIN screen was closed. -->
+    <string name="api_work_no_answer">The work profile did not answer in time, so the command may not have run. If the work profile is locked or paused, unlock it or turn it on first. Then send the command again.</string>
     <string name="api_docs">Every command for automation apps</string>
     <string name="api_docs_desc">The full list with examples for MacroDroid, Tasker and adb (opens GitHub)</string>
     <string name="api_docs_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus/blob/honor-android17-fixes/docs/AUTOMATION.md</string>
