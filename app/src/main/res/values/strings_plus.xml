@@ -59,7 +59,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">None yet</string>
     <string name="plus_and_more">and %1$d more</string>
-    <string name="plus_no_work_apps">There are no apps in the work profile yet. Clone some from the Personal tab first.</string>
+    <string name="plus_no_work_apps">There are no apps in the work profile yet. Copy some from the Personal tab first.</string>
     <string name="plus_work_unreachable">Shelter cannot reach the work profile right now. Go back and open this page again.</string>
     <!-- A toast when the work profile restarted (after an emergency lock, for example) while a page was open -->
     <string name="work_profile_reconnecting">Connecting to the work profile again. This page opens again after that.</string>
@@ -187,7 +187,7 @@
     <string name="quarantine_notifications">No notifications</string>
     <string name="quarantine_switches_note">Camera and location have their own switches under Work profile settings, Privacy and restrictions.</string>
     <string name="quarantine_strict">Strict start for new apps</string>
-    <string name="quarantine_strict_desc">Apps installed or cloned into the work profile from now on start with camera, microphone, location and contacts refused. You can allow them one by one later.</string>
+    <string name="quarantine_strict_desc">Apps installed or copied into the work profile from now on start with camera, microphone, location and contacts refused. You can allow them one by one later.</string>
     <string name="quarantine_lockdown">Phone calls</string>
     <string name="policy_block_outgoing_calls">Block outgoing calls from work apps</string>
     <string name="policy_block_outgoing_calls_desc">Work apps cannot start phone calls</string>
@@ -346,7 +346,7 @@
     <string name="stats_focus_minutes">Minutes in focus sessions</string>
     <string name="stats_focus_sessions">Focus sessions</string>
     <string name="stats_mode_switches">Mode switches</string>
-    <string name="stats_clones">Apps cloned</string>
+    <string name="stats_clones">Apps copied</string>
     <string name="stats_limits">Daily limits reached</string>
     <string name="stats_quarantined">Untrusted apps walled off</string>
     <string name="stats_files">Files sent across</string>
@@ -370,7 +370,7 @@
     <string name="ach_shapeshifter">Shapeshifter</string>
     <string name="ach_shapeshifter_desc">Switch modes 10 times</string>
     <string name="ach_collector">Collector</string>
-    <string name="ach_collector_desc">Clone 5 apps</string>
+    <string name="ach_collector_desc">Copy 5 apps</string>
     <string name="ach_quarantine">Gatekeeper</string>
     <string name="ach_quarantine_desc">Wall off an untrusted app</string>
     <string name="ach_limit">Enough for today</string>
@@ -404,19 +404,19 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">Needs SMS?</string>
     <string name="clone_sms_desc">%1$s can read text messages. Android never lets apps in the work profile read SMS, so a verification by SMS will not fill itself in there. Turn on \"Codes for work apps\" (Two accounts) to copy codes by hand, or keep banking and payment apps in your personal profile.</string>
-    <string name="clone_sms_anyway">Clone anyway</string>
+    <string name="clone_sms_anyway">Copy anyway</string>
     <plurals name="clone_done">
         <item quantity="one">%1$d app is now in the work profile.</item>
         <item quantity="other">%1$d apps are now in the work profile.</item>
     </plurals>
-    <string name="clone_some_failed">Not cloned</string>
+    <string name="clone_some_failed">Not copied</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">The work profile is a second space with its own copy of each app. That copy can sign in with a different account: a second WhatsApp number, a work Instagram, a second game account, a second driver account.</string>
     <string name="dual_whatsapp">A second WhatsApp</string>
     <string name="dual_whatsapp_missing">Install WhatsApp or WhatsApp Business in your personal profile first</string>
     <string name="dual_step_clone">1. Put %1$s in the work profile</string>
-    <string name="dual_step_clone_desc">Tap to clone it. Your personal WhatsApp is not touched.</string>
+    <string name="dual_step_clone_desc">Tap to copy it there. Your personal WhatsApp is not touched.</string>
     <string name="dual_step_done">1. %1$s is in the work profile</string>
     <string name="dual_step_done_desc">Open it from the Work tab or its icon with the work badge.</string>
     <string name="dual_step_verify">2. Verify the second number</string>
@@ -440,7 +440,7 @@
     <string name="dual_set_none_all">None of the apps in these sets is on your phone yet.</string>
     <string name="dual_set_all_there">All of yours are already in the work profile</string>
     <string name="dual_set_offer">Can be added: %1$s</string>
-    <string name="dual_clone_chosen">Clone</string>
+    <string name="dual_clone_chosen">Copy apps</string>
     <string name="dual_labels">Telling the two copies apart</string>
     <!-- max 50: state of the "Telling the two copies apart" section -->
     <string name="dual_labels_status">Names and shortcuts for the second copy</string>
@@ -582,10 +582,10 @@
     <string name="apps_new_dialog_show">Show me</string>
     <string name="apps_rebuild">Rebuild the work profile from a list</string>
     <string name="apps_rebuild_file">Pick a list of apps</string>
-    <string name="apps_rebuild_file_desc">The list Shelter exports (Overview, backup and help), the list saved by the Shelter Plus Switcher app (for moving from the original Shelter), or any text with package names. Everything on it that is installed in your personal profile is cloned.</string>
+    <string name="apps_rebuild_file_desc">The list Shelter exports (Overview, backup and help), the list saved by the Shelter Plus Switcher app (for moving from the original Shelter), or any text with package names. Everything on it that is installed in your personal profile is copied to the work profile.</string>
     <string name="apps_rebuild_nothing">Everything on the list is already in the work profile.</string>
     <string name="apps_rebuild_missing">These apps are on the list but not installed in your personal profile. Install them first (or install them in the work profile directly):</string>
-    <string name="apps_rebuild_continue">Clone the others</string>
+    <string name="apps_rebuild_continue">Copy the others</string>
     <string name="apps_defaults">Default apps in the work profile</string>
     <string name="apps_default_browser">Browser for links in work apps</string>
     <string name="apps_default_mail">Mail app</string>
@@ -594,7 +594,7 @@
     <string name="apps_default_none">No app of this kind is in the work profile yet.</string>
     <string name="apps_stores">App stores in the work profile</string>
     <string name="apps_store_there">Already in the work profile</string>
-    <string name="apps_store_clone">Installed in your personal profile: tap to clone it</string>
+    <string name="apps_store_clone">Installed in your personal profile: tap to copy it to the work profile</string>
     <string name="apps_store_get">Not installed: tap to open its website in the work profile\'s browser</string>
     <string name="apps_install">Installing</string>
     <string name="apps_from_link">Install from a link</string>
@@ -708,22 +708,22 @@
     <string name="help_freezing">What freezing does</string>
     <string name="help_freezing_desc">And how it differs from pausing</string>
     <string name="help_freezing_text">A frozen app is switched off completely: it cannot run, cannot show notifications and disappears from the home screen until you unfreeze it. Its data stays.\n\nA paused app keeps its icon but cannot be opened and stays silent.\n\nFreezing is the strongest way on Android to stop an app from tracking you or draining the battery in the background.</string>
-    <string name="help_cloning">Cloning apps</string>
+    <string name="help_cloning">Copying apps</string>
     <string name="help_cloning_desc">Putting an app into the work profile</string>
-    <string name="help_cloning_text">Cloning puts a second, independent copy of an app into the work profile. Both copies are the same app stored once, but each has its own data and can sign in with a different account.\n\nOn phones whose installer refuses (some Honor and Huawei phones), switch on \"Copy apps with Shizuku\" in Settings.</string>
+    <string name="help_cloning_text">Copying an app puts a second, independent copy of it into the work profile. Both copies are the same app stored once, but each has its own data and can sign in with a different account.\n\nOn phones whose installer refuses (some Honor and Huawei phones), switch on \"Copy apps with Shizuku\" in Settings.</string>
     <string name="help_guides">Guides</string>
     <string name="help_keyboard">A keyboard in the work profile</string>
     <string name="help_keyboard_desc">Work apps use their own keyboard list</string>
-    <string name="help_keyboard_text">Clone the keyboard app into the work profile, then: Settings, System, Languages and input, Work profile, Work keyboard: switch it on and choose it in a work app. With Shizuku, the keyboard helper on a keyboard app\'s Manage page does it for you.</string>
+    <string name="help_keyboard_text">Copy the keyboard app into the work profile, then: Settings, System, Languages and input, Work profile, Work keyboard: switch it on and choose it in a work app. With Shizuku, the keyboard helper on a keyboard app\'s Manage page does it for you.</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">What it is and why some features need it</string>
-    <string name="help_shizuku_text">Shizuku is a free app that lets other apps run a few system commands with your permission, without root. Shelter uses it to clone apps without the system installer, to install APK files into the work profile, to give itself accesses inside the work profile, and to switch personal apps off.\n\nWithout root, Shizuku is started through Wireless debugging, which needs Wi-Fi, and has to be started again after every restart.</string>
+    <string name="help_shizuku_text">Shizuku is a free app that lets other apps run a few system commands with your permission, without root. Shelter uses it to copy apps without the system installer, to install APK files into the work profile, to give itself accesses inside the work profile, and to switch personal apps off.\n\nWithout root, Shizuku is started through Wireless debugging, which needs Wi-Fi, and has to be started again after every restart.</string>
     <string name="help_screenshots">Screenshots and files between the profiles</string>
     <string name="help_screenshots_desc">Sync, share, File Shuttle</string>
     <string name="help_screenshots_text">• \"Copy work screenshots\" puts screenshots of work apps in your gallery and clipboard.\n• \"Send to work / personal profile\" appears in every share menu.\n• File Shuttle shows each profile\'s files in the other one\'s Files app.\n• Files (Plus tab) adds folder sync, moving folders and work apps in the share menu.</string>
     <string name="help_switching">Coming from the original Shelter</string>
     <string name="help_switching_desc">Move over and keep your apps and data</string>
-    <string name="help_switching_text">The original Shelter and Shelter Plus are signed with different keys, so Android cannot update one into the other, and a work profile belongs to the app that created it.\n\n1. In the original Shelter, export the list of your work apps if it offers that, or note them; copy the files you need out of the work profile.\n2. Remove the work profile (Settings, Accounts, Work profile, Remove).\n3. Uninstall the original Shelter and install Shelter Plus.\n4. Set up Shelter Plus, then Plus tab, Apps, \"Rebuild the work profile from a list\" clones everything on your list in one go.\n\nThe data inside the old work apps (chats, logins) cannot be moved by any app without root; sign in again or use each app\'s own backup.</string>
+    <string name="help_switching_text">The original Shelter and Shelter Plus are signed with different keys, so Android cannot update one into the other, and a work profile belongs to the app that created it.\n\n1. In the original Shelter, export the list of your work apps if it offers that, or note them; copy the files you need out of the work profile.\n2. Remove the work profile (Settings, Accounts, Work profile, Remove).\n3. Uninstall the original Shelter and install Shelter Plus.\n4. Set up Shelter Plus, then Plus tab, Apps, \"Rebuild the work profile from a list\" copies every app on your list in one go.\n\nThe data inside the old work apps (chats, logins) cannot be moved by any app without root; sign in again or use each app\'s own backup.</string>
     <string name="help_limits">What Android does not allow</string>
     <string name="help_limits_desc">Things Shelter cannot do, and why</string>
     <string name="help_limits_text">• More than one work profile: Android allows one. Modes are the closest thing.\n• SMS in the work profile: never, on Android 11 and later. Use the code relay.\n• Moving an app together with its data between profiles: needs root.\n• SD cards and USB sticks inside the work profile: not for a phone you own.\n• Pausing the whole profile like the system\'s work switch: freezing everything is offered instead.\n• Blocking SMS or USB file transfer for work apps: only on company-owned phones.</string>
@@ -733,7 +733,7 @@
     <string name="help_tips_all">Read all tips</string>
     <string-array name="plus_tips">
         <item>Swipe a work app left to freeze it, right to open it.</item>
-        <item>Long-press apps to select several and freeze, clone or group them at once.</item>
+        <item>Long-press apps to select several and freeze, copy or group them at once.</item>
         <item>A mode switches whole sets of apps: try Work on weekdays and Weekend on Saturdays.</item>
         <item>Add an app you must have but do not trust to Untrusted apps: it loses camera, microphone and location, and its internet in the background.</item>
         <item>Turn on \"Copy verification codes\" to verify a second WhatsApp in the work profile.</item>

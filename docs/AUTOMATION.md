@@ -644,8 +644,8 @@ How to read each entry:
 | [`plus.fixTextSelection`](automation/appcare.md#plusfixtextselection) | Fix text selection crashes on Xiaomi phones | normal |
 | [`main.personalCopy`](automation/appcare.md#mainpersonalcopy) | A switched-off personal copy that some bank apps need (Shizuku) | normal |
 | [`main.paymentStub`](automation/appcare.md#mainpaymentstub) | Read or set the payment stub | normal |
-| [`main.cloneAdvice`](automation/appcare.md#maincloneadvice) | Does an app need a clone at all? | normal |
-| [`main.cloneAdviceSet`](automation/appcare.md#maincloneadviceset) | The "Do you need a clone?" question on or off | normal |
+| [`main.cloneAdvice`](automation/appcare.md#maincloneadvice) | Does an app need a copy in the work profile at all? | normal |
+| [`main.cloneAdviceSet`](automation/appcare.md#maincloneadviceset) | The "Do you need a copy?" question on or off | normal |
 | **[Life helpers](automation/life.md)** | | |
 | [`main.contactsChoice`](automation/life.md#maincontactschoice) | Read or choose the personal contacts copied for work apps | normal to read; delete/expose with `keys` or `groups` |
 | [`main.contactsSync`](automation/life.md#maincontactssync) | Copy the chosen contacts into the work profile now | normal |
@@ -2373,7 +2373,7 @@ Filter lists, encrypted DNS and SafeSearch work through the ad and tracker filte
 
 #### App care
 
-Plus → Apps → Updates, clean-up and battery: an update window that wakes frozen apps so the store can update them, hiding preinstalled extras, moving preinstalled apps into the work profile, keeping messengers alive, stopping every work app at once, battery settings and standby groups, a template for new apps (it can also put new apps into an app group), fix-ups for the camera, browser and other system apps, and "Do you need a clone?". Several `main.*` commands use Shizuku and answer `pending=true` first, then send the event `appcare_done`. Reference: [docs/automation/appcare.md](automation/appcare.md).
+Plus → Apps → Updates, clean-up and battery: an update window that wakes frozen apps so the store can update them, hiding preinstalled extras, moving preinstalled apps into the work profile, keeping messengers alive, stopping every work app at once, battery settings and standby groups, a template for new apps (it can also put new apps into an app group), fix-ups for the camera, browser and other system apps, and "Do you need a copy?". Several `main.*` commands use Shizuku and answer `pending=true` first, then send the event `appcare_done`. Reference: [docs/automation/appcare.md](automation/appcare.md).
 
 #### Life helpers
 
@@ -2399,7 +2399,7 @@ These can be done on Shelter's screens but have no command (or only a partial on
 |---|---|
 | Create, rename or edit app groups (`main.groups` lists them, `main.group` freezes them) | Work tab only |
 | Share-menu and link entries of the **personal** profile ("Send to work profile", "Open in work profile") | Settings screen only |
-| Install / clone apps into the work profile, install an APK, uninstall a work app, "Two accounts" | Personal and Work tabs / Plus tab |
+| Install / copy apps into the work profile, install an APK, uninstall a work app, "Two accounts" | Personal and Work tabs / Plus tab |
 | Install a CA certificate | Work profile settings (the command needs raw bytes) |
 | Cross-profile widgets, connected apps | Shelter screens |
 | File Shuttle, sending or moving files and folders, folder sync from personal to work, file rescue | Files page |

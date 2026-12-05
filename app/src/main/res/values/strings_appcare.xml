@@ -231,17 +231,17 @@
     <string name="appcare_fix_payment_on">Ready. Tap to open Contactless payments.</string>
 
     <!-- before cloning -->
-    <string name="appcare_clone">Before cloning</string>
+    <string name="appcare_clone">Before copying</string>
     <string name="appcare_advice_toggle">Say when an app holds two accounts by itself</string>
-    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram and others can hold a second account without a clone. Shelter says so before cloning them.</string>
-    <string name="appcare_advice_title">Do you need a clone?</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram and others can hold a second account without a copy in the work profile. Shelter says so before copying them.</string>
+    <string name="appcare_advice_title">Do you need a copy?</string>
     <plurals name="appcare_advice_text">
         <item quantity="one">This app can hold a second account by itself:\n\n%1$s\n\nA copy in the work profile is still better if you want separate contacts for each account, to freeze one of them, or to keep the second account away from your personal files and photos.</item>
         <item quantity="other">These apps can hold a second account by themselves:\n\n%1$s\n\nA copy in the work profile is still better if you want separate contacts for each account, to freeze one of them, or to keep the second account away from your personal files and photos.</item>
     </plurals>
-    <string name="appcare_advice_clone">Clone anyway</string>
-    <string name="appcare_advice_stop_asking">Clone, do not ask again</string>
-    <string name="appcare_advice_off">Shelter will not ask again. To switch it back on: Plus, Apps, Updates, clean-up and battery, Before cloning.</string>
+    <string name="appcare_advice_clone">Copy anyway</string>
+    <string name="appcare_advice_stop_asking">Copy, do not ask again</string>
+    <string name="appcare_advice_off">Shelter will not ask again. To switch it back on: Plus, Apps, Updates, clean-up and battery, Before copying.</string>
     <string name="appcare_advice_whatsapp">two accounts in one app: Settings, the arrow next to your name, Add account (needs a second number)</string>
     <string name="appcare_advice_telegram">up to three accounts (more with Premium): the menu, the arrow next to your name, Add account</string>
     <string name="appcare_advice_instagram">up to five accounts: your profile, your user name at the top, Add account</string>
@@ -302,9 +302,9 @@
     <!-- max 70 -->
     <string name="appcare_fix_bank_desc_short">Some bank apps need a copy on the personal side. Needs Shizuku</string>
     <!-- max 32: switch title (long version: "Say when an app holds two accounts by itself") -->
-    <string name="appcare_advice_toggle_short">Tell me if a clone is not needed</string>
+    <string name="appcare_advice_toggle_short">Tell me if a copy is not needed</string>
     <!-- max 70 -->
-    <string name="appcare_advice_toggle_desc_short">Many chat apps can hold a second account without a clone</string>
+    <string name="appcare_advice_toggle_desc_short">Many chat apps can hold a second account without a copy of the app</string>
 
     <!-- Apps -->
     <!-- max 40: state on the Apps page. %d: personal apps installed lately that are not in the

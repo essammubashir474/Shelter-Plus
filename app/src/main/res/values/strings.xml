@@ -122,11 +122,11 @@
     <string name="work_profile_not_found">Work profile not found. Please restart the app to re-provision the profile.</string>
     <string name="work_profile_provision_failed">Cannot provision work profile. You may try again by restarting Shelter.</string>
     <string name="work_mode_disabled">It looks like you have disabled Work Mode while starting Shelter. If you have enabled it now, please start Shelter again.</string>
-    <string name="clone_success">Application \"%s\" cloned successfully</string>
+    <string name="clone_success">Application \"%s\" copied successfully</string>
     <string name="uninstall_success">Application \"%s\" uninstalled successfully</string>
     <string name="freeze_success">Application \"%s\" frozen successfully</string>
     <string name="unfreeze_success">Application \"%s\" unfrozen successfully</string>
-    <string name="clone_fail_system_app">Cannot clone system apps to a profile that Shelter has no control of.</string>
+    <string name="clone_fail_system_app">Cannot copy system apps to a profile that Shelter has no control of.</string>
     <string name="uninstall_fail_system_app">Cannot uninstall system apps in a profile that Shelter has no control of.</string>
     <string name="unsupported_launcher">Cannot add shortcuts to your launcher. Please contact the developer for more information.</string>
     <string name="app_context_menu_title">What to do with %s</string>
@@ -138,17 +138,17 @@
     <string name="request_system_alert">Shelter needs to <b>Draw over Other Apps</b> in order for File Shuttle to function correctly. Please enable the permission for <b>BOTH OF THE TWO </b> (Personal / Work) Shelter apps shown in the dialog after you press \"Ok\". This permission is used to start File Shuttle services in the background.</string>
 
     <!-- MIUI -->
-    <string name="miui_cannot_clone">Cloning non-system apps to another profile is currently not possible on MIUI. Please clone your system\'s app store (e.g. <b>Play Store</b>) into the other profile and then install apps from there.</string>
+    <string name="miui_cannot_clone">Copying non-system apps to another profile is currently not possible on MIUI. Please copy your system\'s app store (e.g. <b>Play Store</b>) into the other profile and then install apps from there.</string>
     <string name="continue_anyway">Continue anyway</string>
 
     <!-- Formats -->
     <string name="settings_shizuku_clone">Copy apps with Shizuku</string>
-    <string name="settings_shizuku_clone_desc">Clone apps by making the installed app available to the other profile through Shizuku, without the system installer. Use this if the installer of your system keeps asking for confirmation or your password inside the work profile and never finishes (e.g. Honor MagicOS). Requires Shizuku to be running, and allows ADB / Shizuku to access the work profile.</string>
+    <string name="settings_shizuku_clone_desc">Copy apps by making the installed app available to the other profile through Shizuku, without the system installer. Use this if the installer of your system keeps asking for confirmation or your password inside the work profile and never finishes (e.g. Honor MagicOS). Requires Shizuku to be running, and allows ADB / Shizuku to access the work profile.</string>
     <string name="shizuku_not_running">Shelter cannot reach Shizuku. Start Shizuku first. If it is running already, it was started after Shelter: restart Shelter to connect to it. You can also use the system installer instead.</string>
     <string name="shizuku_restart_shelter">Restart Shelter</string>
     <string name="shizuku_permission_denied">Shelter was not allowed to use Shizuku.</string>
-    <string name="shizuku_cloning">Cloning \"%s\" through Shizuku…</string>
-    <string name="shizuku_clone_failed">Cloning through Shizuku failed:\n\n%s</string>
+    <string name="shizuku_cloning">Copying \"%s\" through Shizuku…</string>
+    <string name="shizuku_clone_failed">Copying the app through Shizuku failed:\n\n%s</string>
     <string name="shizuku_use_system_installer">Use system installer</string>
     <string name="install_failed">The operation failed: %s</string>
     <string name="settings_screenshot_sync">Copy work screenshots</string>
@@ -224,11 +224,11 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="policy_block_add_accounts">Block adding accounts</string>
     <string name="policy_block_add_accounts_desc">No account can be added to or removed from the work profile</string>
     <string name="policy_block_install_apps">Block installing apps</string>
-    <string name="policy_block_install_apps_desc">Nothing can be installed or cloned into the work profile until you switch this off</string>
+    <string name="policy_block_install_apps_desc">Nothing can be installed or copied into the work profile until you switch this off</string>
     <string name="policy_block_uninstall_apps">Block uninstalling apps</string>
     <string name="policy_block_uninstall_apps_desc">No app can be removed from the work profile until you switch this off</string>
     <string name="policy_block_unknown_sources">Block installs from outside an app store</string>
-    <string name="policy_block_unknown_sources_desc">Also blocks cloning through the system installer. Cloning through Shizuku keeps working.</string>
+    <string name="policy_block_unknown_sources_desc">Also blocks copying apps through the system installer. Copying with Shizuku keeps working.</string>
     <string name="policy_backup_service">Android backup for the work profile</string>
     <string name="policy_backup_service_desc">Android keeps its backup switched off in a profile like this. Whether anything is backed up after switching it on depends on the backup service of your phone.</string>
     <!-- max 70 -->
@@ -259,7 +259,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="network_always_on_vpn_off">Off</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">%s, no traffic without it</string>
-    <string name="network_no_vpn_apps">There is no VPN app in the work profile. The work profile has its own VPN, separate from the personal one. Clone your VPN app into the work profile first.</string>
+    <string name="network_no_vpn_apps">There is no VPN app in the work profile. The work profile has its own VPN, separate from the personal one. Copy your VPN app into the work profile first.</string>
     <string name="network_vpn_lockdown_question">Block all traffic of work apps whenever this VPN is not connected?</string>
     <string name="network_vpn_lockdown_yes">Block without VPN</string>
     <string name="network_vpn_lockdown_no">Allow without VPN</string>
@@ -369,7 +369,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="unsuspend_app">Resume</string>
     <string name="manage_app">Manage…</string>
     <string name="move_to_work_profile">Move to the work profile</string>
-    <string name="move_to_work_profile_desc">\"%s\" will be cloned into the work profile, and then Android will ask to uninstall it from your personal profile.\n\nOnly the app moves. Its data cannot be moved: the copy in the work profile starts empty, and the data of the personal copy is deleted when it is uninstalled.</string>
+    <string name="move_to_work_profile_desc">\"%s\" will be copied into the work profile, and then Android will ask to uninstall it from your personal profile.\n\nOnly the app moves. Its data cannot be moved: the copy in the work profile starts empty, and the data of the personal copy is deleted when it is uninstalled.</string>
     <string name="next_steps_title">\"%s\" is in the work profile</string>
     <string name="next_step_shortcut">Add a shortcut to the home screen</string>
     <string name="next_step_manage">Review its permissions and settings</string>
@@ -705,7 +705,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="panic_confirm">This deletes the work profile and everything in it right now: apps, their data, photos and files. It cannot be undone.</string>
     <string name="setup_check_title">What Shelter found on this phone:</string>
     <string name="setup_check_no_feature">- The phone\'s software does not include work profiles at all. No app can add one.</string>
-    <string name="setup_check_other_profile">- There is already another profile: a work profile, the phone maker\'s cloned apps (\"App twin\", \"Dual apps\"), or a private space. Android allows one work profile, and several phones do not allow one next to their own app cloning. Remove that profile or switch off the app cloning, then try again.</string>
+    <string name="setup_check_other_profile">- There is already another profile: a work profile, the phone maker\'s own copies of apps (\"App twin\", \"Dual apps\"), or a private space. Android allows one work profile, and several phones do not allow one next to their own app copies. Remove that profile or switch off the phone\'s app copies, then try again.</string>
     <string name="setup_check_secondary_user">- You are signed in as an additional user of this phone. A work profile can only be added by the main user.</string>
     <string name="setup_check_refused">- Android refuses to create a work profile here and gives no reason. A device management app, or the phone maker, may have switched it off.</string>
     <string name="setup_check_nothing">- Nothing that would explain it. The setup may have been cancelled, or the phone\'s own setup screen failed.</string>
@@ -714,7 +714,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="vpn_helper_pick">Your VPN app</string>
     <string name="vpn_helper_already">(already in the work profile)</string>
     <string name="vpn_helper_none">No VPN app is installed in your personal profile. Install one there first, or install one straight into the work profile.</string>
-    <string name="vpn_helper_clone_failed">\"%s\" could not be cloned. Clone it from the Personal tab, then come back here.</string>
+    <string name="vpn_helper_clone_failed">\"%s\" could not be copied to the work profile. Copy it from the Personal tab, then come back here.</string>
     <string name="vpn_helper_next">\"%1$s\" is in the work profile. Two steps are left:\n\n1. Open it there once, sign in and connect. It is a separate copy with its own settings.\n\n2. Make it the always-on VPN, so Android starts it by itself and work apps never run without it.</string>
     <string name="vpn_helper_open">Open it</string>
     <string name="vpn_helper_always_on">Make always-on</string>
