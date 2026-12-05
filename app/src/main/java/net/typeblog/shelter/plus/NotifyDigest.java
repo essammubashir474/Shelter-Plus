@@ -220,11 +220,15 @@ public final class NotifyDigest {
     static synchronized void deliver(Context context) {
         long now = System.currentTimeMillis();
         JSONObject held = Plus.getObject(PREF_HELD);
+        // An app may take a held notification away while it waits (Shelter is not told): count
+        // only the ones Android still has, shown or still snoozed. null: cannot tell, count all.
+        java.util.Set<String> present = WorkNotificationService.presentKeys();
         Map<String, Integer> byApp = new LinkedHashMap<>();
         int total = 0;
         Iterator<String> keys = held.keys();
         while (keys.hasNext()) {
-            JSONObject o = held.optJSONObject(keys.next());
+            String key = keys.next();
+            JSONObject o = held.optJSONObject(key);
             if (o == null || o.optBoolean("c")) continue;
             long back = o.optLong("r");
             // Due now, or due earlier and not summed up yet (the phone was off at that time)
@@ -234,6 +238,7 @@ public final class NotifyDigest {
             } catch (org.json.JSONException e) {
                 // Counted twice at worst
             }
+            if (present != null && !present.contains(key)) continue;
             String l = o.optString("l", o.optString("p"));
             Integer before = byApp.get(l);
             byApp.put(l, before == null ? 1 : before + 1);

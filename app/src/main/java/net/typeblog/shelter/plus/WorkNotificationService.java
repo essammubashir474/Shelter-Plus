@@ -230,6 +230,27 @@ public class WorkNotificationService extends NotificationListenerService {
         return counts;
     }
 
+    // Keys of the work notifications Android still has, shown or snoozed (the digest's held
+    // ones), or null when that cannot be told (the listener is not connected)
+    static Set<String> presentKeys() {
+        WorkNotificationService self = sSelf;
+        if (self == null || !sConnected) return null;
+        try {
+            StatusBarNotification[] active = self.getActiveNotifications();
+            if (active == null) return null;
+            StatusBarNotification[] snoozed = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O
+                    ? self.getSnoozedNotifications() : new StatusBarNotification[0];
+            if (snoozed == null) return null;
+            Set<String> keys = new java.util.HashSet<>();
+            for (StatusBarNotification sbn : active) keys.add(sbn.getKey());
+            for (StatusBarNotification sbn : snoozed) keys.add(sbn.getKey());
+            return keys;
+        } catch (RuntimeException e) {
+            // Not connected after all
+            return null;
+        }
+    }
+
     private static volatile WorkNotificationService sSelf = null;
 
     // After a restart Android does not always bind this listener again (seen on Android 16: the
