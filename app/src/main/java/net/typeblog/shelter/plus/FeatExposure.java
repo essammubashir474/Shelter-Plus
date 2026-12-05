@@ -1731,6 +1731,22 @@ public final class FeatExposure extends FeatureGroup {
         return out;
     }
 
+    // The keyboards that are switched on. Apps that target Android 14 or later may no longer read
+    // the setting itself (Android throws), so ask the keyboard service; the setting is only a
+    // fallback for older phones.
+    private static List<String> enabledKeyboards(Context context) {
+        List<String> out = new ArrayList<>();
+        try {
+            for (InputMethodInfo info : context.getSystemService(InputMethodManager.class).getEnabledInputMethodList()) {
+                if (!out.contains(info.getPackageName())) out.add(info.getPackageName());
+            }
+        } catch (RuntimeException e) {
+            // Try the setting below
+        }
+        if (out.isEmpty()) out.addAll(packagesOf(components(context, Settings.Secure.ENABLED_INPUT_METHODS, ":")));
+        return out;
+    }
+
     private static List<String> activeAdmins(Context context) {
         List<String> out = new ArrayList<>();
         try {
@@ -1774,8 +1790,7 @@ public final class FeatExposure extends FeatureGroup {
         r.putParcelableArrayList("listeners", doors(context, "listener",
                 packagesOf(components(context, "enabled_notification_listeners", ":"))));
         r.putParcelableArrayList("admins", doors(context, "admin", activeAdmins(context)));
-        r.putParcelableArrayList("keyboards", doors(context, "keyboard",
-                packagesOf(components(context, Settings.Secure.ENABLED_INPUT_METHODS, ":"))));
+        r.putParcelableArrayList("keyboards", doors(context, "keyboard", enabledKeyboards(context)));
         r.putParcelableArrayList("remote", doors(context, "remote", installedRemoteApps(context)));
         ArrayList<Bundle> stalker = new ArrayList<>();
         for (String line : Plus.getSet(PREF_STALKER_FOUND)) {
