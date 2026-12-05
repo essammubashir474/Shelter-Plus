@@ -34,6 +34,14 @@ public class WorkNotificationService extends NotificationListenerService {
 
     static volatile boolean sConnected = false;
 
+    // What is made from here (the digest, the after-hours answer, the notices of the feature
+    // groups) comes in Shelter's own language where the user gave it one, also while no screen
+    // is open (util/AppLocales)
+    @Override
+    public android.content.res.Resources getResources() {
+        return net.typeblog.shelter.util.AppLocales.resources(this, super.getResources());
+    }
+
     @Override
     public void onListenerConnected() {
         sConnected = true;

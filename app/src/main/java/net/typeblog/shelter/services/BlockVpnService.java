@@ -108,6 +108,13 @@ public class BlockVpnService extends VpnService {
         }
     }
 
+    // The notification and the name of the VPN come in Shelter's own language where the user
+    // gave it one, also while no screen is open (AppLocales)
+    @Override
+    public android.content.res.Resources getResources() {
+        return net.typeblog.shelter.util.AppLocales.resources(this, super.getResources());
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         android.app.Notification notification = Utility.buildNotification(this,

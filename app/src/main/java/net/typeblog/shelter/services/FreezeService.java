@@ -148,6 +148,13 @@ public class FreezeService extends Service {
         return null;
     }
 
+    // The notification comes in Shelter's own language where the user gave it one, also while
+    // no screen is open (AppLocales)
+    @Override
+    public android.content.res.Resources getResources() {
+        return net.typeblog.shelter.util.AppLocales.resources(this, super.getResources());
+    }
+
     private void setForeground() {
         Notification notification = Utility.buildNotification(this,
                 getString(R.string.service_auto_freeze_title),

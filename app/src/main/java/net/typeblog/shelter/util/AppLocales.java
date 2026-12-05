@@ -119,9 +119,19 @@ public final class AppLocales {
         return !now.isEmpty() && now.get(0).equals(own.get(0)) ? null : own;
     }
 
+    // For a broadcast receiver named in the manifest. Android hands its onReceive() a bare
+    // context, not the application, so a text read from it comes in the phone's language while
+    // no screen is open. The application reads the same text in Shelter's own language
+    // (ShelterApplication.getResources()), so such a receiver works with the application.
+    public static Context appContext(Context context) {
+        Context app = context == null ? null : context.getApplicationContext();
+        return app != null ? app : context;
+    }
+
     // The resources Shelter's texts are read from: "normal" (the caller's own) while they speak
     // the app's language or the app has none, else the same resources in the app's language.
-    // For getResources() of the application and of the service that answers the other side.
+    // For getResources() of the application and of every service that makes a text (its
+    // notification, what it answers the other side): a service is a context of its own.
     public static Resources resources(Context context, Resources normal) {
         try {
             LocaleList own = missing(normal);

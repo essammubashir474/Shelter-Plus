@@ -102,6 +102,13 @@ public class ScreenshotSinkService extends Service {
         context.stopService(new Intent(context, ScreenshotSinkService.class));
     }
 
+    // The notification comes in Shelter's own language where the user gave it one, also while
+    // no screen is open (AppLocales)
+    @Override
+    public android.content.res.Resources getResources() {
+        return net.typeblog.shelter.util.AppLocales.resources(this, super.getResources());
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
