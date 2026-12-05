@@ -699,7 +699,7 @@
 
     <!-- Help -->
     <string name="hub_tip">Tip: %1$s</string>
-    <string name="help_intro">How Shelter Plus works, in plain words.</string>
+    <string name="help_intro">How Shelter Plus works.</string>
     <string name="help_start">Getting started</string>
     <string name="help_tabs">The three tabs</string>
     <string name="help_tabs_desc">Main, Shelter and Plus</string>
