@@ -211,7 +211,9 @@ Returns: `allowed`, `refused` (lists of permission names). Access: delete or exp
 
 Returns: `label`, `frozen`, `paused`, `autoFreeze` (Shelter's automation may freeze it), `limited`
 (has a daily limit), `internetOnlyOpen`, `location`, `wantsBackgroundLocation`,
-`backgroundLocation`, `notifications`, `batteryUnrestricted`. Access: normal.
+`backgroundLocation`, `wantsNotifications` (the app asks for notifications; always true before
+Android 13), `notifications` (allowed; also true when `wantsNotifications` is false, because
+there is nothing to allow), `batteryUnrestricted`. Access: normal.
 
     am start ... --es command plus.driverCheck --es package com.ubercab.driver
 
@@ -219,7 +221,7 @@ Returns: `label`, `frozen`, `paused`, `autoFreeze` (Shelter's automation may fre
 
 Does what the profile owner can for a driver app: unfreezes and unpauses it, sets "never freeze
 automatically", lifts Shelter's daily limits on it, gives it background internet and allows its
-notifications. Location "all the time" stays the user's to switch on. The battery exemption needs
+notifications (if it asks for them). Location "all the time" stays the user's to switch on. The battery exemption needs
 Shizuku: `main.driverBattery` (Shelter's page does both when Shizuku is running).
 
 | Argument | Type | Required | Meaning |

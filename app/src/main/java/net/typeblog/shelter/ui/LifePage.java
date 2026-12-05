@@ -486,7 +486,12 @@ public class LifePage extends PlusPage {
         b.append(line(!c.getBoolean("autoFreeze"), R.string.life_driver_no_autofreeze, R.string.life_driver_autofreeze)).append('\n');
         b.append(line(!c.getBoolean("limited"), R.string.life_driver_no_limit, R.string.life_driver_limit)).append('\n');
         b.append(line(!c.getBoolean("internetOnlyOpen"), R.string.life_driver_net, R.string.life_driver_no_net)).append('\n');
-        b.append(line(c.getBoolean("notifications"), R.string.life_driver_notifications, R.string.life_driver_no_notifications)).append('\n');
+        if (c.getBoolean("wantsNotifications", true)) {
+            b.append(line(c.getBoolean("notifications"), R.string.life_driver_notifications, R.string.life_driver_no_notifications)).append('\n');
+        } else {
+            // It does not ask for notifications: nothing to allow
+            b.append("✓ ").append(getString(R.string.life_driver_notifications_unused)).append('\n');
+        }
         if (c.getBoolean("wantsBackgroundLocation")) {
             b.append(line(c.getBoolean("backgroundLocation"), R.string.life_driver_location_always,
                     c.getBoolean("location") ? R.string.life_driver_location_open : R.string.life_driver_no_location)).append('\n');

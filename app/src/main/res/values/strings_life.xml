@@ -139,6 +139,7 @@
     <string name="life_driver_no_net">Internet only while open: pings cannot arrive</string>
     <string name="life_driver_notifications">Notifications allowed</string>
     <string name="life_driver_no_notifications">Notifications not allowed</string>
+    <string name="life_driver_notifications_unused">Notifications: not used by this app</string>
     <string name="life_driver_location_always">Location all the time</string>
     <string name="life_driver_location_open">Location only while it is open</string>
     <string name="life_driver_location">Location allowed</string>
