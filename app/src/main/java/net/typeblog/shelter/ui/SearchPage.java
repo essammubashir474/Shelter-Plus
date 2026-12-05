@@ -42,6 +42,8 @@ import java.util.Locale;
 public class SearchPage extends Fragment {
     public static final String ARG_QUERY = "query";
     static final String ARG_HIGHLIGHT = "highlight";
+    // int, a section's title id (0: none): pointed at when the row itself is not on the page
+    static final String ARG_HIGHLIGHT_SECTION = "highlight_section";
 
     private static final class Hit {
         final SettingsIndex.Entry entry;
@@ -222,6 +224,8 @@ public class SearchPage extends Fragment {
         args.putInt(ARG_HIGHLIGHT, h.entry.title);
         page.setArguments(args);
         if (getActivity() instanceof SettingsActivity) ((SettingsActivity) getActivity()).openPage(page);
+        // Where to point when the page does not show that row right now
+        args.putInt(ARG_HIGHLIGHT_SECTION, h.entry.section);
     }
 
     private final class Adapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -291,10 +295,16 @@ public class SearchPage extends Fragment {
         int id = args.getInt(ARG_HIGHLIGHT);
         args.remove(ARG_HIGHLIGHT);
         String title = f.getString(id);
-        tryHighlight(f, title, 0);
+        int section = args.getInt(ARG_HIGHLIGHT_SECTION, 0);
+        tryHighlight(f, title, section == 0 ? null : f.getString(section), 0);
+        args.remove(ARG_HIGHLIGHT_SECTION);
     }
 
-    private static void tryHighlight(PreferenceFragmentCompat f, String title, int attempt) {
+    // section: the title of the row's section, or null. A page shows some rows only once
+    // something is set up ("Freeze banking apps now" needs banking apps): when the row is still
+    // missing on the second look, its section is opened and flashed instead, while the row is
+    // looked for a little longer.
+    private static void tryHighlight(PreferenceFragmentCompat f, String title, String section, int attempt) {
         if (f.getView() == null || attempt > 4) return;
         f.getView().postDelayed(() -> {
             if (!f.isAdded() || f.getPreferenceScreen() == null) return;
@@ -302,12 +312,14 @@ public class SearchPage extends Fragment {
             // in the list), then look again once the list has caught up
             if (f instanceof WorkSettingsFragments.Base
                     && ((WorkSettingsFragments.Base) f).reveal(findAny(f.getPreferenceScreen(), title))) {
-                tryHighlight(f, title, attempt);
+                tryHighlight(f, title, section, attempt);
                 return;
             }
             Preference p = find(f.getPreferenceScreen(), title);
             if (p == null) {
-                tryHighlight(f, title, attempt + 1);
+                boolean pointAtSection = section != null && attempt >= 1 && !section.equals(title);
+                if (pointAtSection) tryHighlight(f, section, null, 0);
+                tryHighlight(f, title, pointAtSection ? null : section, attempt + 1);
                 return;
             }
             RecyclerView list = f.getListView();

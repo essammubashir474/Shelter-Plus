@@ -638,6 +638,7 @@ public class WorkSettingsFragments {
             if (page == null) return;
             Bundle args = getArguments() != null ? new Bundle(getArguments()) : new Bundle();
             args.remove(SearchPage.ARG_HIGHLIGHT);
+            args.remove(SearchPage.ARG_HIGHLIGHT_SECTION);
             page.setArguments(args);
             openSection(page, section);
         }
