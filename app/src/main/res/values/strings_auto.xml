@@ -21,8 +21,12 @@
     <string name="automation_api_desc_short">MacroDroid and Tasker can freeze, unfreeze, open apps and lock</string>
     <!-- max 32 -->
     <string name="api_events_short">Tell other apps what happens</string>
+    <!-- max 70 -->
+    <string name="api_events_desc_receivers_short">Automation apps hear when modes, focus or frozen apps change</string>
     <!-- max 32 -->
     <string name="api_receivers_short">Who may get answers</string>
+    <!-- max 70 -->
+    <string name="api_dangerous_desc_short">Wiping, clearing app data, certificates, notification history</string>
     <!-- max 32 -->
     <string name="api_dangerous_short">Allow risky commands</string>
     <!-- max 40: title of the confirmation before allowing them -->

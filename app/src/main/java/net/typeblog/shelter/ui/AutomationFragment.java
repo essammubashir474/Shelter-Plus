@@ -313,7 +313,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         events.setTitle(R.string.api_events);
         events.getExtras().putInt(EXTRA_TITLE_RES, R.string.api_events);
         retitle(events, R.string.api_events_short);
-        events.setSummary(R.string.api_events_desc_receivers);
+        summary(events, R.string.api_events_desc_receivers, R.string.api_events_desc_receivers_short);
         events.setIconSpaceReserved(false);
         events.setChecked(LocalStorageManager.getInstance().getBoolean(net.typeblog.shelter.plus.Api.PREF_EVENTS, true));
         events.setOnPreferenceChangeListener((p, value) -> {
@@ -348,7 +348,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         dangerous.setTitle(R.string.api_dangerous);
         dangerous.getExtras().putInt(EXTRA_TITLE_RES, R.string.api_dangerous);
         retitle(dangerous, R.string.api_dangerous_short);
-        dangerous.setSummary(R.string.api_dangerous_desc);
+        summary(dangerous, R.string.api_dangerous_desc, R.string.api_dangerous_desc_short);
         dangerous.setIconSpaceReserved(false);
         dangerous.setChecked(net.typeblog.shelter.plus.Api.dangerousAllowed());
         dangerous.setOnPreferenceChangeListener((p, value) -> {
