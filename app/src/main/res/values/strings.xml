@@ -426,7 +426,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="settings_page_automation">Automation</string>
     <string name="settings_page_automation_desc">Freeze on a schedule, after a restart or when the screen has been off; tiles, shortcuts and control from other apps.</string>
     <string name="automation_category_what">What gets frozen</string>
-    <string name="automation_scope">Apps the automation acts on</string>
+    <string name="automation_scope">Which apps freeze</string>
     <plurals name="automation_scope_list">
         <item quantity="one">The Auto Freeze list (%d app)</item>
         <item quantity="other">The Auto Freeze list (%d apps)</item>
@@ -435,9 +435,9 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="automation_scope_hint">Add an app to the Auto Freeze list from its menu in the Work tab. System apps and the keyboard in use are never frozen automatically.</string>
     <string name="automation_category_when">When</string>
     <string name="automation_on_boot">Freeze after a restart</string>
-    <string name="automation_on_boot_desc">None of this runs after a restart until you open Shelter.</string>
-    <string name="automation_schedule_freeze">Freeze every day at</string>
-    <string name="automation_schedule_unfreeze">Unfreeze every day at</string>
+    <string name="automation_on_boot_desc">Freezes your apps when the phone starts. Without this, nothing freezes until you open Shelter</string>
+    <string name="automation_schedule_freeze">Freeze every day</string>
+    <string name="automation_schedule_unfreeze">Unfreeze every day</string>
     <string name="automation_screen_off">Freeze when the screen has been off for</string>
     <string name="automation_off">Off</string>
     <string name="automation_switch_off">Switch off</string>
@@ -452,7 +452,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="automation_api">Let other apps control Shelter</string>
     <string name="automation_api_desc">MacroDroid, Tasker and similar apps can then freeze, unfreeze, launch and lock. Off by default: while it is on, any app on the phone can send these requests.</string>
     <string name="automation_api_help">How to use it from MacroDroid or Tasker</string>
-    <string name="automation_api_help_desc">The list of actions and their parameters.</string>
+    <string name="automation_api_help_desc">Each action, and what to fill in for it</string>
     <string name="automation_api_copy">Copy</string>
     <string name="automation_api_text">Send an intent with target \"Activity\" to package net.typeblog.shelter, class net.typeblog.shelter.ui.ApiActivity, with one of these actions:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(the Auto Freeze list)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(every app you installed in the work profile, except the keyboard in use)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (text): the app\'s package name. UNFREEZE_APP also takes \"minutes\" (whole number) to freeze it again after that time.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (text): the group\'s name.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: control by other apps is switched off (Settings, Automation).</string>
@@ -745,7 +745,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
         <item quantity="other">for %d minutes</item>
     </plurals>
     <string name="recipes">Ready-made recipes</string>
-    <string name="recipes_desc">Examples for MacroDroid and Tasker, step by step.</string>
+    <string name="recipes_desc">Examples for MacroDroid and Tasker, step by step</string>
     <string name="recipes_text">In MacroDroid, Shelter is under Add action, Applications, \"Tasker / Locale plugin\", Shelter. In Tasker it is under Plugin, Shelter. Pick what Shelter should do on the screen that opens.\n\n1. Freeze work apps when you leave home\nTrigger: Wi-Fi SSID transition, disconnected from your home network.\nAction: Shelter, \"Freeze every work app\".\n\n2. Unfreeze them when you are back\nTrigger: Wi-Fi SSID transition, connected to your home network.\nAction: Shelter, \"Unfreeze everything\".\n\n3. Bedtime\nTrigger: Day / time, every day at 23:00.\nAction: Shelter, \"Freeze the Auto Freeze list and lock\".\n(Shelter can also do this by itself: Automation, \"Freeze every day at\".)\n\n4. A banking app that is only awake while you use it\nTrigger: Shortcut launched, or a Quick Settings tile of MacroDroid.\nAction: Shelter, \"Unfreeze an app\", pick the app, \"for 15 minutes\".\n\n5. Freeze a group when the battery is low\nTrigger: Battery level below 20 %.\nAction: Shelter, \"Freeze a group\", pick the group.\n\n6. Screenshot sync only while charging\nTrigger: Power connected. Action: Shelter, \"Screenshot sync on\".\nSecond macro: Power disconnected, \"Screenshot sync off\".\n\nFor all of these, \"Let other apps control Shelter\" has to be on, and Shelter needs \"Display over other apps\" so that it can act while it is not on screen.</string>
 
     <!-- Shortcuts that survive -->

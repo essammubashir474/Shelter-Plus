@@ -3,6 +3,7 @@ package net.typeblog.shelter.ui;
 import android.os.Bundle;
 import android.text.TextUtils;
 
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -33,7 +34,7 @@ public class GuidePage extends PlusPage {
 
     @Override
     protected int[] openSections() {
-        return new int[]{R.string.guide_goal_section, R.string.guide_phone_section};
+        return new int[]{R.string.guide_packs_section, R.string.guide_phone_section};
     }
 
     private SettingsActivity activity() {
@@ -63,35 +64,30 @@ public class GuidePage extends PlusPage {
         HeroPreference hero = hero(screen, R.string.guide_lead, R.string.guide_intro);
         hero.art(R.drawable.art_pip_think);
 
-        // ---- set-up by goal ----
-        PreferenceCategory goal = section(screen, R.string.guide_goal_section);
+        // ---- set-up by goal: the hero's button (Choose a goal, Continue) opens it ----
         Bundle status = workQuiet(FeatGuide.GOAL, null);
         String current = status != null && status.getBoolean("ok") ? status.getString("goal", "") : "";
-        String summary;
         Runnable openGoal = () -> activity().openPage(new GuideGoalPage());
         if (current.isEmpty()) {
-            summary = getString(R.string.guide_goal_none);
             hero.status(getString(R.string.guide_status_none), HeroPreference.TONE_NORMAL)
                     .button(getString(R.string.guide_hero_choose), openGoal);
         } else {
             int[] progress = GuideGoalPage.progress(requireContext(), current, status);
-            // No step to tick ("0 of 0 steps done"): just the goal
-            summary = progress[1] == 0 ? getString(GuideGoalPage.goalTitle(current))
-                    : getResources().getQuantityString(R.plurals.guide_goal_progress, progress[1],
-                    getString(GuideGoalPage.goalTitle(current)), progress[0], progress[1]);
             CharSequence name = GuideGoalPage.goalTile(requireContext(), current);
+            // No step to tick ("0 of 0 steps done"): just the goal
             hero.status(progress[1] == 0 ? name
                             : TextUtils.concat(name, " · ", getString(R.string.plus_step_left, progress[0], progress[1])),
                     progress[1] > 0 && progress[0] >= progress[1] ? HeroPreference.TONE_GOOD : HeroPreference.TONE_NORMAL)
                     .button(getString(R.string.guide_hero_continue), openGoal);
             if (progress[1] > 0) hero.progress(progress[0], progress[1]);
         }
-        item(goal, getString(R.string.guide_goal), summary, R.drawable.ic_p_sparkle, openGoal);
 
-        // ---- country packs ----
+        // ---- country packs (the row is not called as its section is) ----
         PreferenceCategory packs = section(screen, R.string.guide_packs_section);
-        item(packs, R.string.guide_packs, R.string.guide_packs_desc, R.string.guide_packs_desc_short,
+        Preference packsRow = item(packs, R.string.guide_packs_open, R.string.guide_packs_desc, R.string.guide_packs_desc_short,
                 R.drawable.ic_p_language, () -> activity().openPage(new GuidePacksPage()));
+        // The search still finds it by the packs' name
+        packsRow.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(R.string.guide_packs));
 
         // ---- the phone ----
         PreferenceCategory phone = section(screen, R.string.guide_phone_section);
@@ -113,7 +109,7 @@ public class GuidePage extends PlusPage {
         item(trust, R.string.guide_report, R.string.guide_report_desc, R.string.guide_report_desc_short,
                 R.drawable.ic_p_link, () -> GuideUi.reportApp(this));
         item(trust, R.string.guide_translate, R.string.guide_translate_desc, R.string.guide_translate_desc_short,
-                R.drawable.ic_p_language, () -> GuideUi.openUrl(this, TRANSLATE_URL));
+                R.drawable.ic_p_translate, () -> GuideUi.openUrl(this, TRANSLATE_URL));
     }
 
     // "Keep sharing settings from breaking" (idea 100)

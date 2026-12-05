@@ -251,8 +251,8 @@ public class RulesPage extends PlusPage {
                 HeroPreference.TONE_NORMAL)
                 .button(getString(R.string.rules_hero_add), () -> pickTrigger(new Bundle()));
 
+        // No rules: the hero says so already
         PreferenceCategory cat = section(screen, R.string.rules_yours);
-        if (rules.isEmpty()) text(cat, getString(R.string.rules_none));
         Context c = requireContext();
         for (Bundle r : rules) {
             // A paused rule says so in its title, and shows the pause symbol

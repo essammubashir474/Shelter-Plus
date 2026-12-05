@@ -3,7 +3,6 @@
 <resources>
     <!-- الصفحة -->
     <string name="guide_intro">أعِدّ الملف الشخصي للعمل لما تحتاجه، وتأكد أن هاتفك يُبقيه يعمل، واطّلع على ما يفعله Shelter نفسه.</string>
-    <string name="guide_goal_section">الإعداد</string>
     <string name="guide_packs_section">الدول والرحلات</string>
     <string name="guide_phone_section">هاتفك</string>
     <string name="guide_keep_section">المشاركة بين الملفين</string>
@@ -544,11 +543,8 @@
     <string name="guide_self_status_filter">متصل لفلتر الإعلانات والتحديثات</string>
     <string name="guide_self_online">الاتصال بالإنترنت</string>
     <string name="guide_self_update">البحث عن تحديثات</string>
-    <string name="guide_self_update_auto">مرة يوميًا وعندما تطلب؛ يسأل GitHub (api.github.com) عن أحدث إصدار. آخر مرة: %1$s</string>
-    <string name="guide_self_update_manual">فقط عندما تطلب؛ يسأل GitHub (api.github.com) عن أحدث إصدار. آخر مرة: %1$s</string>
     <string name="guide_self_filter">فلتر الإعلانات والمتتبِّعات (الملف الشخصي للعمل)</string>
     <string name="guide_self_filter_short">فلتر الإعلانات والمتتبِّعات</string>
-    <string name="guide_self_filter_on">مفعّل: يمرّر عمليات البحث لتطبيقات العمل إلى خادم DNS في شبكتك (Quad9 إن لم يكن للشبكة خادم). مُرِّر منذ بدئه: %1$d، محظور: %2$d</string>
     <string name="guide_self_filter_off">متوقف: لا يجري Shelter أي عمليات بحث لتطبيقات العمل</string>
     <string name="guide_self_nothing_else">لا شيء آخر</string>
     <string name="guide_self_nothing_else_desc">لا تحليلات، ولا إعلانات، ولا رفع لتقارير الأعطال. التقارير والسجلات لا تغادر الهاتف إلا عندما تشاركها بنفسك.</string>

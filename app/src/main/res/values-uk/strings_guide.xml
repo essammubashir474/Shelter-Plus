@@ -2,7 +2,6 @@
 <resources>
     <!-- Сторінка -->
     <string name="guide_intro">Налаштуйте робочий профіль під свої потреби, перевірте, що телефон не заважає йому працювати, і подивіться, що робить сам Shelter.</string>
-    <string name="guide_goal_section">Налаштування</string>
     <string name="guide_packs_section">Країни й подорожі</string>
     <string name="guide_phone_section">Ваш телефон</string>
     <string name="guide_keep_section">Обмін між профілями</string>
@@ -505,11 +504,8 @@
     <string name="guide_self_status_filter">Онлайн для фільтра реклами й оновлень</string>
     <string name="guide_self_online">Вихід в інтернет</string>
     <string name="guide_self_update">Перевірка оновлень</string>
-    <string name="guide_self_update_auto">Раз на день і на ваш запит; запитує в GitHub (api.github.com) найновішу версію. Востаннє: %1$s</string>
-    <string name="guide_self_update_manual">Лише на ваш запит; запитує в GitHub (api.github.com) найновішу версію. Востаннє: %1$s</string>
     <string name="guide_self_filter">Фільтр реклами й трекерів (робочий профіль)</string>
     <string name="guide_self_filter_short">Фільтр реклами й трекерів</string>
-    <string name="guide_self_filter_on">Увімкнено: передає DNS-запити робочих програм DNS-серверу вашої мережі (Quad9, якщо в мережі його немає). Передано від запуску: %1$d, заблоковано: %2$d</string>
     <string name="guide_self_filter_off">Вимкнено: Shelter не робить DNS-запитів для робочих програм</string>
     <string name="guide_self_nothing_else">Більше нічого</string>
     <string name="guide_self_nothing_else_desc">Ні аналітики, ні реклами, ні надсилання звітів про збої. Звіти й журнали залишають телефон, лише коли ви самі ними ділитеся.</string>

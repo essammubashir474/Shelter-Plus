@@ -35,8 +35,8 @@
     <string name="plus_n_of_m_on">%1$d of %2$d on</string>
     <!-- max 28: a section whose settings this phone cannot use -->
     <string name="plus_not_on_phone">Not on this phone</string>
-    <!-- max 20: put before the state of a section that needs the Shizuku app -->
-    <string name="plus_needs_shizuku">Needs Shizuku</string>
+    <!-- max 28: put before the state of a section that needs the Shizuku app -->
+    <string name="plus_needs_shizuku">Needs the free Shizuku app</string>
     <!-- max 24: %1$s: an Android version, like 15 -->
     <string name="plus_needs_android">Needs Android %1$s</string>
 

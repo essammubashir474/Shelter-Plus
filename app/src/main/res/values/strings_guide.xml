@@ -3,8 +3,9 @@
 <resources>
     <!-- ==== The page ==== -->
     <string name="guide_intro">Set the work profile up for what you need, check that your phone keeps it working, and see what Shelter itself does.</string>
-    <string name="guide_goal_section">Set-up</string>
     <string name="guide_packs_section">Countries and trips</string>
+    <!-- max 32: the row under "Countries and trips" that opens the country and trip packs -->
+    <string name="guide_packs_open">Ready-made set-ups</string>
     <string name="guide_phone_section">Your phone</string>
     <string name="guide_keep_section">Sharing between the profiles</string>
     <string name="guide_trust_section">Trust</string>
@@ -22,7 +23,7 @@
     <string name="guide_hero_choose">Choose a goal</string>
 
     <!-- ==== Set-up by goal ==== -->
-    <string name="guide_goal">Set up by goal</string>
+    <string name="guide_goal">Set-up guide</string>
     <string name="guide_goal_none">Tell Shelter what the profile is for, and get the steps for it</string>
     <plurals name="guide_goal_progress">
         <item quantity="one">%1$s: %2$d of %3$d step done</item>
@@ -135,7 +136,7 @@
     <!-- max 32 -->
     <string name="guide_step_help">Learn the words Shelter uses</string>
     <!-- max 70 -->
-    <string name="guide_step_help_desc">What freeze, pause and mode mean, in plain words</string>
+    <string name="guide_step_help_desc">What freeze, pause and mode mean</string>
     <!-- max 160: card of the step "Put the apps into the work profile" -->
     <string name="guide_step_apps_how">On the Personal tab, tap an app to copy it into the work profile. The copy gets a briefcase on its icon.</string>
     <!-- max 20: button of that card -->
@@ -150,7 +151,7 @@
     <string name="guide_packs_desc_short">Set-ups for apps some countries or trips need</string>
     <string name="guide_packs_intro">A pack sets up apps that people in a country are often asked to install, so they live in the work profile with as little access as possible. A pack never installs or removes anything, and you can undo it.</string>
     <!-- max 90: hero of the page "Country and trip packs" -->
-    <string name="guide_packs_lead">Ready-made set-ups for apps some countries ask you to use.</string>
+    <string name="guide_packs_lead">Ready-made set-ups for apps some countries or trips need.</string>
     <string name="guide_packs_countries">Countries</string>
     <string name="guide_packs_trips">Trips</string>
     <plurals name="guide_pack_found">
@@ -166,23 +167,25 @@
     <string name="guide_trip_on_short">trip on</string>
 
     <string name="guide_pack_ru">Russia</string>
-    <string name="guide_pack_ru_desc">MAX, Gosuslugi and RuStore, kept apart</string>
+    <string name="guide_pack_ru_desc">MAX, Gosuslugi and RuStore, away from your personal data</string>
     <string name="guide_pack_ru_text">For people who need MAX, Gosuslugi or RuStore. In the work profile these apps cannot see your personal contacts, photos or apps. The pack refuses them contacts and location, keeps calls and notifications of MAX working, freezes Gosuslugi and RuStore five minutes after you leave them, and checks that the work profile has no VPN (your personal VPN does not reach work apps). If you want, it also adds the analytics services of VK\'s app kits to Shelter\'s filter.</string>
     <string name="guide_pack_cn">China</string>
-    <string name="guide_pack_cn_desc">WeChat, Alipay and the anti-fraud app, with permissions refused</string>
-    <string name="guide_pack_cn_text">For people who need WeChat, Alipay or the National Anti-Fraud Center app. In the work profile they cannot see your personal contacts, photos or apps. The pack refuses them contacts and location, freezes Alipay after use, and keeps the anti-fraud app installed but inert: frozen, in quarantine, every permission refused. The inspection tile unfreezes it for ten minutes when you need to show it.</string>
+    <string name="guide_pack_cn_desc">WeChat, Alipay and the anti-fraud app, with no access to your data</string>
+    <!-- The anti-fraud app of the China pack, as listed on its page; the Chinese name stays as it is -->
+    <string name="guide_pack_cn_antifraud_app">Anti-fraud app (National Anti-Fraud Center)</string>
+    <string name="guide_pack_cn_text">For people who need WeChat, Alipay or the National Anti-Fraud Center app. In the work profile they cannot see your personal contacts, photos or apps. The pack refuses them contacts and location, freezes Alipay after use, and keeps the anti-fraud app installed but inert: frozen, in quarantine, every permission refused. The \"Show app for 10 min\" tile in quick settings unfreezes it for ten minutes when you need to show it.</string>
     <string name="guide_pack_cn_tile">Unfreeze the anti-fraud app for ten minutes from quick settings</string>
     <string name="guide_pack_ir">Iran</string>
-    <string name="guide_pack_ir_desc">Eitaa, Bale and Rubika, kept apart</string>
+    <string name="guide_pack_ir_desc">Eitaa, Bale and Rubika, away from your personal data</string>
     <string name="guide_pack_ir_text">For people who need Eitaa, Bale or Rubika for banking, school or services. In the work profile they cannot see your personal contacts, photos or apps. The pack refuses them contacts, location, call logs and SMS, keeps messages and calls of Eitaa and Bale working, freezes Rubika after use, and shows whether a VPN runs in the work profile.</string>
-    <string name="guide_pack_vn">Vietnam: VNeID</string>
-    <string name="guide_pack_vn_desc">The ID app, with NFC and the camera checked</string>
+    <string name="guide_pack_vn">Vietnam</string>
+    <string name="guide_pack_vn_desc">VNeID, the ID app. Checks the card reader and camera.</string>
     <string name="guide_pack_vn_text">For people who need VNeID. It reads the chip of your ID card over NFC and takes a photo, so the pack keeps the camera, checks that NFC works, refuses contacts, location, the microphone and the rest, and freezes VNeID after use. Shelter finds VNeID by its name; if it is not found, add it below.</string>
     <string name="guide_pack_gulf">UAE and Saudi Arabia</string>
     <string name="guide_pack_gulf_desc">BOTIM, ToTok, UAE PASS, Tawakkalna, Absher</string>
     <string name="guide_pack_gulf_text">For the calling and government apps used in the United Arab Emirates and Saudi Arabia. The calling apps keep calls and notifications, but get neither your contacts (add people by their number) nor your location. The government apps are frozen after use.</string>
     <string name="guide_pack_trip_cn">Trip to China</string>
-    <string name="guide_pack_trip_cn_desc">WeChat, Alipay, DiDi and Amap for the trip, asleep at home</string>
+    <string name="guide_pack_trip_cn_desc">WeChat, Alipay, DiDi and Amap. Frozen until you travel.</string>
     <string name="guide_pack_trip_cn_text">Apps for a trip to China. They keep location (for maps and rides) but get no contacts, and stay frozen until the trip starts. Switch the trip on yourself, or let Shelter switch it on when the phone is in China and off when it is home again.</string>
     <string name="guide_pack_trip">Your own trip</string>
     <string name="guide_pack_trip_desc">The apps you need abroad, for any country</string>
@@ -209,11 +212,11 @@
     <string name="guide_pack_extra_remove">Take this app out of the pack? Its settings stay as they are.</string>
     <string name="guide_pack_extra_remove_yes">Take it out</string>
     <string name="guide_pack_add">Add another app</string>
-    <string name="guide_pack_add_desc">An app of the work profile that should be part of this pack</string>
+    <string name="guide_pack_add_desc">Add a work app to this pack</string>
     <string name="guide_pack_setup">Set it up</string>
     <string name="guide_pack_apply">Set up the apps</string>
     <string name="guide_pack_apply_again">Set up again</string>
-    <string name="guide_pack_apply_desc">Refuse permissions and freeze after use, for the apps found in the work profile</string>
+    <string name="guide_pack_apply_desc">Block their access to your data and freeze them after use</string>
     <string name="guide_pack_applied_at">Set up on %1$s. Tap after adding apps.</string>
     <string name="guide_pack_apply_yes">Set up</string>
     <string name="guide_pack_opt_refuse">Refuse the permissions listed for each app</string>
@@ -280,7 +283,9 @@
 
     <!-- The inspection tile -->
     <string name="guide_tile">Show app for 10 min</string>
-    <string name="guide_inspect_section">Inspection tile</string>
+    <string name="guide_inspect_section">Show an app for 10 minutes</string>
+    <!-- max 40: that section folded, while no app is chosen for the tile -->
+    <string name="guide_inspect_status_none">No app chosen yet</string>
     <string name="guide_inspect_intro">When someone asks to see an app, the tile in quick settings unfreezes it in the work profile for ten minutes and opens it. Shelter freezes it again afterwards.</string>
     <string name="guide_inspect_app">App the tile shows</string>
     <string name="guide_inspect_now">Show it now</string>
@@ -352,7 +357,7 @@
     </plurals>
     <string name="guide_kt_inexact">Shelter may not use exact alarms here, so Android may hold checks back by up to 20 minutes.</string>
     <string name="guide_kt_work_worse">Work apps fared worse than personal ones. Phones treat the work profile separately: give the work apps the same battery settings, in the work profile\'s own settings too.</string>
-    <string name="guide_kt_fix">What to change on your %1$s:</string>
+    <string name="guide_kt_fix">What to change on your %1$s phone:</string>
     <string name="guide_kt_done_title">The overnight test is done</string>
     <string name="guide_kt_done_desc">Open Shelter, Plus, Set-up guide, \"Is my phone stopping work apps?\" to see the results.</string>
     <string name="guide_kt_work_battery">Battery settings of the work profile</string>
@@ -389,7 +394,7 @@
     <!-- The profile's own settings -->
     <string name="guide_settings_intro">Each row opens the work profile\'s own copy of a settings screen, also on phones that hide these screens or grey them out.</string>
     <!-- max 90: hero of the page "The work profile's own settings" -->
-    <string name="guide_settings_lead">Open the work profile\'s own copy of a settings screen.</string>
+    <string name="guide_settings_lead">Open the work profile\'s own settings, one screen at a time.</string>
     <string name="guide_settings_you">Accounts and security</string>
     <string name="guide_settings_apps">Apps</string>
     <string name="guide_settings_privacy">Privacy and access</string>
@@ -404,8 +409,12 @@
     <string name="guide_screen_passwords_desc">Which password manager fills in work apps</string>
     <string name="guide_screen_lock">Work lock</string>
     <string name="guide_screen_lock_desc">A separate PIN or pattern for the work profile</string>
+    <!-- Shown before opening "Work lock" on a phone that has no screen lock -->
+    <string name="guide_lock_phone_first">Android asks for a phone screen lock first. After that you can give work apps their own lock.</string>
     <string name="guide_screen_apps">All work apps</string>
     <string name="guide_screen_apps_desc">App info, storage and permissions of each work app</string>
+    <!-- max 40: added to "All work apps" on Android 14 and later (its list opens on the Personal tab), and shown when it opens -->
+    <string name="guide_screen_apps_work_tab">Then tap the Work tab at the top.</string>
     <string name="guide_screen_defaults">Default apps</string>
     <string name="guide_screen_defaults_desc">Browser and other defaults inside the work profile</string>
     <string name="guide_screen_keyboard">Keyboard</string>
@@ -414,7 +423,7 @@
     <string name="guide_screen_notifications_desc">Notification settings of the work apps</string>
     <string name="guide_screen_storage">Storage</string>
     <string name="guide_screen_storage_desc">How much space the work profile uses</string>
-    <string name="guide_screen_battery">Battery optimisation</string>
+    <string name="guide_screen_battery">Battery optimization</string>
     <string name="guide_screen_battery_desc">Which work apps may run in the background</string>
     <string name="guide_screen_location">Location</string>
     <string name="guide_screen_location_desc">Location access of work apps</string>
@@ -424,12 +433,14 @@
     <string name="guide_screen_usage_desc">Work apps that may see which apps you use</string>
     <string name="guide_screen_listeners">Notification access</string>
     <string name="guide_screen_listeners_desc">Work apps that may read notifications (watch apps)</string>
+    <!-- When the work profile's "Notification access" screen closed at once; Open settings follows -->
+    <string name="guide_listeners_missing">Your phone has no such screen for work apps. Shelter\'s Notifications page can ask for this access instead.</string>
     <string name="guide_screen_connected">Connected work and personal apps</string>
     <string name="guide_screen_connected_desc">Apps allowed to talk across the profiles</string>
     <string name="guide_screen_profile">Work profile settings</string>
     <string name="guide_screen_profile_desc">The profile\'s own page, with sharing switches such as the work calendar</string>
     <!-- max 70 -->
-    <string name="guide_screen_profile_desc_short">Its own page, with switches like the work calendar</string>
+    <string name="guide_screen_profile_desc_short">Sharing switches, like work events in your calendar</string>
     <string name="guide_screen_home">All settings</string>
     <string name="guide_screen_home_desc">The work profile\'s settings app</string>
 
@@ -505,8 +516,8 @@
     <string name="guide_translate_desc_short">Fix the machine-made text in your language</string>
 
     <!-- What Shelter Plus itself does -->
-    <string name="guide_self">What Shelter Plus itself does</string>
-    <string name="guide_self_desc">Its permissions and why, and every time it goes online</string>
+    <string name="guide_self">What Shelter itself does</string>
+    <string name="guide_self_desc">What Shelter may do, and when it goes online</string>
     <string name="guide_self_intro">Shelter is a guest on your phone with a lot of power over the work profile. Here is what it holds, and what it does with the internet.</string>
     <!-- max 90: hero of the page "What Shelter Plus itself does" -->
     <string name="guide_self_lead">What Shelter can do on your phone, and when it goes online.</string>
@@ -516,20 +527,28 @@
     <string name="guide_self_status_daily">Goes online once a day, for updates</string>
     <!-- max 40: hero status: the ad and tracker filter is on -->
     <string name="guide_self_status_filter">Online for the ad filter and updates</string>
+    <!-- max 40: hero status: the ad and tracker filter is on, no daily update check -->
+    <string name="guide_self_status_filter_only">Online only for the ad filter</string>
     <string name="guide_self_online">Going online</string>
     <string name="guide_self_update">Update check</string>
-    <string name="guide_self_update_auto">Once a day and when you ask; asks GitHub (api.github.com) for the newest version. Last time: %1$s</string>
-    <string name="guide_self_update_manual">Only when you ask; asks GitHub (api.github.com) for the newest version. Last time: %1$s</string>
+    <!-- max 40: first line of the update check row. %1$s: a date and time, or "never" -->
+    <string name="guide_self_last_check">Last check: %1$s</string>
+    <string name="guide_self_update_how_auto">Once a day, and when you tap Check for an update</string>
+    <string name="guide_self_update_how_manual">Only when you tap Check for an update. Shelter asks GitHub for the newest version</string>
     <string name="guide_self_filter">Ad and tracker filter (work profile)</string>
     <!-- max 32 -->
     <string name="guide_self_filter_short">Ad and tracker filter</string>
-    <string name="guide_self_filter_on">On: passes the lookups of work apps to your network\'s DNS server (Quad9 if the network has none). Passed on since it started: %1$d, blocked: %2$d</string>
+    <!-- max 40: first line of the filter row while it is on: how many lookups it checked and blocked -->
+    <string name="guide_self_filter_counts">Checked: %1$d, blocked: %2$d</string>
+    <string name="guide_self_filter_how">On. Shelter checks which websites work apps try to reach and blocks ads and trackers. It uses your network\'s own server, or Quad9 if there is none</string>
     <string name="guide_self_filter_off">Off: Shelter makes no lookups for work apps</string>
     <string name="guide_self_nothing_else">Nothing else</string>
     <string name="guide_self_nothing_else_desc">No analytics, no ads, no crash uploads. Reports and logs leave the phone only when you share them yourself.</string>
     <!-- max 70 -->
     <string name="guide_self_nothing_else_desc_short">No analytics, ads or crash uploads. Logs go only where you send them.</string>
     <string name="guide_self_traffic">Data Shelter used</string>
+    <!-- max 40: "Data Shelter used" folded. %1$s, %2$s: amounts of data, like 2.1 MB -->
+    <string name="guide_self_traffic_status">Personal: %1$s · Work: %2$s</string>
     <string name="guide_self_personal">Personal profile</string>
     <string name="guide_self_work">Work profile</string>
     <string name="guide_self_bytes">Sent %1$s, received %2$s</string>
@@ -550,11 +569,11 @@
     <string name="guide_self_owner">Manager of the work profile</string>
     <string name="guide_self_owner_desc">Shelter created the work profile and manages it: it can freeze apps, refuse permissions and set rules there. It has no such power in your personal profile.</string>
     <!-- max 70 -->
-    <string name="guide_self_owner_desc_short">It runs the work profile. It has no such power over your own apps.</string>
+    <string name="guide_self_owner_desc_short">Shelter runs the work profile. It cannot control your personal apps.</string>
     <string name="guide_self_source">Every permission is also listed, with a comment, in AndroidManifest.xml in Shelter Plus\'s source code on GitHub.</string>
     <string name="guide_perm_on">allowed</string>
     <string name="guide_perm_off">not allowed</string>
-    <string name="guide_perm_state_both">Personal profile: %1$s · work profile: %2$s</string>
+    <string name="guide_perm_state_both">Personal: %1$s · Work: %2$s</string>
     <string name="guide_perm_state_personal_on">Allowed</string>
     <string name="guide_perm_state_personal_off">Not allowed</string>
     <string name="guide_perm_other_why">%1$s, used by a feature or a library of Shelter</string>

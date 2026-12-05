@@ -100,7 +100,7 @@
     <string name="life_qs_some_refused">Some items were left out: Shelter only passes on files that the sharing app hands over itself.</string>
 
     <!-- Two numbers -->
-    <string name="life_two">Two numbers, bank and UPI apps</string>
+    <string name="life_two">Second numbers and bank apps</string>
     <string name="life_two_open">Second account of an app</string>
     <string name="life_two_open_desc">A second WhatsApp, codes sent by SMS, a second number, and bank apps that check the SIM</string>
     <string name="life_number">A second number</string>
@@ -137,11 +137,11 @@
     <!-- Driver set-up -->
     <string name="life_driver">Gig work: driver set-up</string>
     <string name="life_driver_intro">Ride-hailing and delivery apps must keep running, know where you are and ring loudly. Tap an app to see what may stop its pings.</string>
-    <string name="life_driver_none">No driver or delivery app is in the work profile yet. Add yours with Add a driver app.</string>
+    <string name="life_driver_none">No driver or delivery app in the work profile yet.</string>
     <string name="life_driver_check_desc">Check what may stop its ride and order requests</string>
     <string name="life_driver_add">Add a driver app</string>
     <string name="life_driver_add_desc">Any work app you take jobs with</string>
-    <string name="life_driver_warning">Some platforms block accounts that run in a cloned or second copy of their app, or one account on two phones. Use each account in one place only, and read the platform\'s rules before you rely on a second copy.</string>
+    <string name="life_driver_warning">Some apps block an account that is used in two places. Use each account in one place only.</string>
     <string name="life_driver_awake">Not frozen or paused</string>
     <string name="life_driver_asleep">Frozen or paused: it cannot receive anything</string>
     <string name="life_driver_no_autofreeze">Never frozen by Shelter\'s automation</string>
@@ -272,7 +272,7 @@
     <string name="life_opens_today">today %1$d of %2$d</string>
     <string name="life_opens_none_left">No opens left today.</string>
     <string name="life_opens_add">Add a limit on opens</string>
-    <string name="life_opens_add_desc">Allow an app a number of opens a day, instead of minutes</string>
+    <string name="life_opens_add_desc">Let an app open only a few times a day</string>
     <string name="life_opens_for">Opens a day for %1$s</string>
     <string name="life_opens_remove">No limit on opens</string>
     <string name="life_opens_desc">Coming back within a minute counts as the same visit. One open too many and the app is paused until midnight. Needs usage access, like the daily limits.</string>
@@ -287,8 +287,8 @@
     <!-- Personal apps -->
     <string name="life_p">Personal apps (with Shizuku)</string>
     <string name="life_p_desc">Daily limits and bedtime for apps outside the work profile. Shelter pauses them through Shizuku, the same way as the system\'s own app timers. Paused apps come back through Shizuku too: if Shizuku stops (after a restart), they stay paused until it runs again.</string>
-    <string name="life_p_shizuku_missing">Shizuku is not running</string>
-    <string name="life_p_shizuku_missing_desc">Needed to pause personal apps</string>
+    <string name="life_p_shizuku_missing">Start the Shizuku app</string>
+    <string name="life_p_shizuku_missing_desc">Shelter needs it to pause personal apps</string>
     <string name="life_p_shizuku_text">Shelter manages the work profile, but it has no say over personal apps. Shizuku, a free app, lends Shelter the rights to pause them. Install Shizuku, start it (Wireless debugging or a computer), then come back here.</string>
     <string name="life_p_shizuku_allow">Allow Shelter to use Shizuku</string>
     <string name="life_p_shizuku_allow_desc">Shizuku asks you once</string>
@@ -374,9 +374,9 @@
     <!-- max 50 -->
     <string name="life_contacts_status_none">Let a second WhatsApp see only people you pick</string>
     <!-- max 42: shown after "On · " or "Off · " -->
-    <string name="life_busy_status">Shows you as busy in work calendars</string>
+    <string name="life_busy_status">Others see when you are busy</string>
     <!-- max 42: shown after "On · " or "Off · " -->
-    <string name="life_qs_status">Send files with Quick Share from work apps</string>
+    <string name="life_qs_status">Send files to phones nearby</string>
     <!-- max 50: %d: driver and delivery apps in the work profile -->
     <plurals name="life_driver_status_n">
         <item quantity="one">%d driver app</item>
@@ -397,7 +397,7 @@
 
     <!-- Shorter row texts -->
     <!-- max 70 -->
-    <string name="life_two_open_desc_short">A second WhatsApp, SMS codes, a second number</string>
+    <string name="life_two_open_desc_short">Another WhatsApp, SMS codes, an extra number</string>
     <!-- max 70 -->
     <string name="life_contacts_auto_desc_short">Copies changes when you open Shelter, at most twice a day</string>
     <!-- max 70 -->

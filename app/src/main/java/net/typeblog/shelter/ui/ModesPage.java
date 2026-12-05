@@ -41,10 +41,10 @@ public class ModesPage extends PlusPage {
         return R.drawable.ic_p_modes;
     }
 
-    // What is on now and your modes; the other ways to switch are listed under "More on this page"
+    // A short page: your modes and the Private Space note stay open (the hero's button switches)
     @Override
     protected int[] openSections() {
-        return new int[]{R.string.modes_now, R.string.modes_yours};
+        return new int[]{R.string.modes_yours, R.string.modes_more};
     }
 
     // A mode's name inside a sentence, whichever way its letters run
@@ -92,13 +92,6 @@ public class ModesPage extends PlusPage {
             if (mModes.isEmpty()) hero.button(getString(R.string.modes_new), this::newMode);
             else hero.button(getString(R.string.modes_hero_switch), this::pickAndSwitch);
         }
-
-        PreferenceCategory now = section(screen, R.string.modes_now);
-        String shownName = currentName != null ? currentName
-                : ShortText.pick(requireContext(), R.string.modes_none_tile, R.string.modes_none).toString();
-        androidx.preference.Preference current = item(now, getString(R.string.modes_current, shownName), null,
-                R.drawable.ic_p_modes, () -> pickAndSwitch());
-        summary(current, R.string.modes_current_desc, R.string.modes_current_desc_short);
 
         PreferenceCategory list = section(screen, R.string.modes_yours);
         if (mModes.isEmpty()) text(list, getString(R.string.modes_none_yet));
@@ -148,7 +141,7 @@ public class ModesPage extends PlusPage {
 
         PreferenceCategory more = section(screen, R.string.modes_more);
         note(more, getString(R.string.modes_more_desc));
-        retitle(item(more, R.string.modes_private_space, R.string.modes_private_space_desc, R.drawable.ic_p_help,
+        retitle(item(more, R.string.modes_private_space, R.string.modes_private_space_desc, R.drawable.ic_p_hidden,
                 () -> message(getString(R.string.modes_private_space), getString(R.string.modes_private_space_text))),
                 R.string.modes_private_space_short);
     }

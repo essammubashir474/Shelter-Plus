@@ -41,39 +41,48 @@ public class GuideSelfPage extends PlusPage {
     // Permissions listed before "Show all" (the whole list on its own screen)
     private static final int PERMISSIONS_SHOWN = 5;
 
-    // Permission -> what it is called and why Shelter has it
+    // Permission -> what it is called, why Shelter has it, and its symbol
     private static final Map<String, int[]> WHY = new HashMap<>();
 
-    private static void why(String permission, int title, int reason) {
-        WHY.put(permission, new int[]{title, reason});
+    private static void why(String permission, int title, int reason, int icon) {
+        WHY.put(permission, new int[]{title, reason, icon});
     }
 
     static {
-        why("android.permission.INTERNET", R.string.guide_perm_internet, R.string.guide_perm_internet_why);
-        why("android.permission.ACCESS_NETWORK_STATE", R.string.guide_perm_network_state, R.string.guide_perm_network_state_why);
-        why("android.permission.REQUEST_INSTALL_PACKAGES", R.string.guide_perm_install, R.string.guide_perm_install_why);
-        why("android.permission.REQUEST_DELETE_PACKAGES", R.string.guide_perm_delete, R.string.guide_perm_delete_why);
-        why("android.permission.READ_CALENDAR", R.string.guide_perm_calendar, R.string.guide_perm_calendar_why);
-        why("android.permission.BLUETOOTH_CONNECT", R.string.guide_perm_bluetooth, R.string.guide_perm_bluetooth_why);
-        why("android.permission.BLUETOOTH", R.string.guide_perm_bluetooth, R.string.guide_perm_bluetooth_why);
-        why("android.permission.NFC", R.string.guide_perm_nfc, R.string.guide_perm_nfc_why);
-        why("android.permission.FOREGROUND_SERVICE", R.string.guide_perm_foreground, R.string.guide_perm_foreground_why);
-        why("android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED", R.string.guide_perm_foreground, R.string.guide_perm_foreground_why);
-        why("android.permission.FOREGROUND_SERVICE_SPECIAL_USE", R.string.guide_perm_foreground, R.string.guide_perm_foreground_why);
-        why("com.android.launcher.permission.INSTALL_SHORTCUT", R.string.guide_perm_shortcut, R.string.guide_perm_shortcut_why);
-        why("android.permission.MANAGE_EXTERNAL_STORAGE", R.string.guide_perm_all_files, R.string.guide_perm_all_files_why);
-        why("android.permission.READ_EXTERNAL_STORAGE", R.string.guide_perm_storage, R.string.guide_perm_storage_why);
-        why("android.permission.WRITE_EXTERNAL_STORAGE", R.string.guide_perm_storage, R.string.guide_perm_storage_why);
-        why("android.permission.READ_MEDIA_IMAGES", R.string.guide_perm_media, R.string.guide_perm_media_why);
-        why("android.permission.READ_MEDIA_VIDEO", R.string.guide_perm_media, R.string.guide_perm_media_why);
-        why("android.permission.SYSTEM_ALERT_WINDOW", R.string.guide_perm_overlay, R.string.guide_perm_overlay_why);
-        why("android.permission.PACKAGE_USAGE_STATS", R.string.guide_perm_usage, R.string.guide_perm_usage_why);
-        why("android.permission.POST_NOTIFICATIONS", R.string.guide_perm_notifications, R.string.guide_perm_notifications_why);
-        why("android.permission.RECEIVE_BOOT_COMPLETED", R.string.guide_perm_boot, R.string.guide_perm_boot_why);
-        why("android.permission.USE_BIOMETRIC", R.string.guide_perm_biometric, R.string.guide_perm_biometric_why);
-        why("android.permission.USE_EXACT_ALARM", R.string.guide_perm_alarm, R.string.guide_perm_alarm_why);
-        why("com.android.permission.GET_INSTALLED_APPS", R.string.guide_perm_apps, R.string.guide_perm_apps_why);
-        why("moe.shizuku.manager.permission.API_V23", R.string.guide_perm_shizuku, R.string.guide_perm_shizuku_why);
+        why("android.permission.INTERNET", R.string.guide_perm_internet, R.string.guide_perm_internet_why, R.drawable.ic_p_network);
+        why("android.permission.ACCESS_NETWORK_STATE", R.string.guide_perm_network_state, R.string.guide_perm_network_state_why, R.drawable.ic_p_wifi);
+        why("android.permission.REQUEST_INSTALL_PACKAGES", R.string.guide_perm_install, R.string.guide_perm_install_why, R.drawable.ic_p_download);
+        why("android.permission.REQUEST_DELETE_PACKAGES", R.string.guide_perm_delete, R.string.guide_perm_delete_why, R.drawable.ic_p_delete);
+        why("android.permission.READ_CALENDAR", R.string.guide_perm_calendar, R.string.guide_perm_calendar_why, R.drawable.ic_p_schedule);
+        why("android.permission.BLUETOOTH_CONNECT", R.string.guide_perm_bluetooth, R.string.guide_perm_bluetooth_why, R.drawable.ic_p_watch);
+        why("android.permission.BLUETOOTH", R.string.guide_perm_bluetooth, R.string.guide_perm_bluetooth_why, R.drawable.ic_p_watch);
+        why("android.permission.NFC", R.string.guide_perm_nfc, R.string.guide_perm_nfc_why, R.drawable.ic_p_contactless);
+        why("android.permission.FOREGROUND_SERVICE", R.string.guide_perm_foreground, R.string.guide_perm_foreground_why, R.drawable.ic_p_privacy);
+        why("android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED", R.string.guide_perm_foreground, R.string.guide_perm_foreground_why, R.drawable.ic_p_privacy);
+        why("android.permission.FOREGROUND_SERVICE_SPECIAL_USE", R.string.guide_perm_foreground, R.string.guide_perm_foreground_why, R.drawable.ic_p_privacy);
+        why("com.android.launcher.permission.INSTALL_SHORTCUT", R.string.guide_perm_shortcut, R.string.guide_perm_shortcut_why, R.drawable.ic_p_home);
+        why("android.permission.MANAGE_EXTERNAL_STORAGE", R.string.guide_perm_all_files, R.string.guide_perm_all_files_why, R.drawable.ic_p_files);
+        why("android.permission.READ_EXTERNAL_STORAGE", R.string.guide_perm_storage, R.string.guide_perm_storage_why, R.drawable.ic_p_files);
+        why("android.permission.WRITE_EXTERNAL_STORAGE", R.string.guide_perm_storage, R.string.guide_perm_storage_why, R.drawable.ic_p_files);
+        why("android.permission.READ_MEDIA_IMAGES", R.string.guide_perm_media, R.string.guide_perm_media_why, R.drawable.ic_p_files);
+        why("android.permission.READ_MEDIA_VIDEO", R.string.guide_perm_media, R.string.guide_perm_media_why, R.drawable.ic_p_files);
+        why("android.permission.SYSTEM_ALERT_WINDOW", R.string.guide_perm_overlay, R.string.guide_perm_overlay_why, R.drawable.ic_p_privacy);
+        why("android.permission.PACKAGE_USAGE_STATS", R.string.guide_perm_usage, R.string.guide_perm_usage_why, R.drawable.ic_p_stats);
+        why("android.permission.POST_NOTIFICATIONS", R.string.guide_perm_notifications, R.string.guide_perm_notifications_why, R.drawable.ic_p_notifications);
+        why("android.permission.RECEIVE_BOOT_COMPLETED", R.string.guide_perm_boot, R.string.guide_perm_boot_why, R.drawable.ic_p_update);
+        why("android.permission.USE_BIOMETRIC", R.string.guide_perm_biometric, R.string.guide_perm_biometric_why, R.drawable.ic_p_fingerprint);
+        why("android.permission.USE_EXACT_ALARM", R.string.guide_perm_alarm, R.string.guide_perm_alarm_why, R.drawable.ic_p_timer);
+        why("com.android.permission.GET_INSTALLED_APPS", R.string.guide_perm_apps, R.string.guide_perm_apps_why, R.drawable.ic_p_apps);
+        why("moe.shizuku.manager.permission.API_V23", R.string.guide_perm_shizuku, R.string.guide_perm_shizuku_why, R.drawable.ic_p_android);
+    }
+
+    // "Data Shelter used" folded: both profiles in one line (worked out by build())
+    private CharSequence mTrafficStatus = null;
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.guide_self_traffic) return mTrafficStatus;
+        return null;
     }
 
     @Override
@@ -86,21 +95,22 @@ public class GuideSelfPage extends PlusPage {
         // When Shelter goes online, in a few words
         boolean filterOn = haveWork && work.getBoolean("filterOn");
         boolean daily = mine != null && mine.getBoolean("autoUpdate");
-        hero.status(getString(filterOn ? R.string.guide_self_status_filter
+        hero.status(getString(filterOn ? (daily ? R.string.guide_self_status_filter : R.string.guide_self_status_filter_only)
                 : daily ? R.string.guide_self_status_daily : R.string.guide_self_status_ask), HeroPreference.TONE_NORMAL);
 
-        // ---- going online ----
+        // ---- going online: each row's state on its first line (the rest may be cut) ----
         PreferenceCategory online = section(screen, R.string.guide_self_online);
         if (mine != null) {
             long last = mine.getLong("lastUpdateCheck");
-            item(online, getString(R.string.guide_self_update), getString(mine.getBoolean("autoUpdate")
-                            ? R.string.guide_self_update_auto : R.string.guide_self_update_manual,
-                    last == 0 ? getString(R.string.guide_never) : GuideUi.time(context, last)),
+            item(online, getString(R.string.guide_self_update),
+                    getString(R.string.guide_self_last_check, last == 0 ? getString(R.string.guide_never) : GuideUi.time(context, last))
+                            + "\n" + getString(daily ? R.string.guide_self_update_how_auto : R.string.guide_self_update_how_manual),
                     R.drawable.ic_p_update, () -> ((SettingsActivity) requireActivity()).openPage(new UpdatesPage()));
         }
         if (haveWork) {
             retitle(item(online, getString(R.string.guide_self_filter), work.getBoolean("filterOn")
-                            ? getString(R.string.guide_self_filter_on, work.getLong("filterForwarded"), work.getLong("filterBlocked"))
+                            ? getString(R.string.guide_self_filter_counts, work.getLong("filterForwarded"), work.getLong("filterBlocked"))
+                            + "\n" + getString(R.string.guide_self_filter_how)
                             : getString(R.string.guide_self_filter_off), R.drawable.ic_p_dns,
                     () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.NetworkFragment())),
                     R.string.guide_self_filter_short);
@@ -110,6 +120,12 @@ public class GuideSelfPage extends PlusPage {
 
         // ---- traffic since the phone started ----
         PreferenceCategory traffic = section(screen, R.string.guide_self_traffic);
+        mTrafficStatus = null;
+        if (mine != null && haveWork) {
+            mTrafficStatus = getString(R.string.guide_self_traffic_status,
+                    GuideUi.size(context, mine.getLong("sent") + mine.getLong("received")),
+                    GuideUi.size(context, work.getLong("sent") + work.getLong("received")));
+        }
         if (mine != null) {
             item(traffic, getString(R.string.guide_self_personal), getString(R.string.guide_self_bytes,
                     GuideUi.size(context, mine.getLong("sent")), GuideUi.size(context, mine.getLong("received"))),
@@ -189,7 +205,8 @@ public class GuideSelfPage extends PlusPage {
                         : getString(R.string.guide_perm_state_both,
                         getString(here ? R.string.guide_perm_on : R.string.guide_perm_off),
                         getString(workGranted[wi] ? R.string.guide_perm_on : R.string.guide_perm_off));
-                item(perms, title, reason + "\n" + state, 0, null);
+                // The state first: it is what a cut summary must keep
+                item(perms, title, state + "\n" + reason, w != null ? w[2] : R.drawable.ic_p_privacy, null);
             }
         }
         note(perms, getString(R.string.guide_self_source));

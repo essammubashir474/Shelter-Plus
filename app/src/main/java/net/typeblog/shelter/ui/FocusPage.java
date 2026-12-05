@@ -45,12 +45,19 @@ public class FocusPage extends PlusPage {
     private int mOpensCount = 0;
     private CharSequence mBedStatus = null;
     private CharSequence mPersonalStatus = null;
+    private boolean mSessionRunning = false;
 
-    // The session and the daily limits; bedtime too while it is set, so "Skip tonight" is one tap
+    // The daily limits; the session while one runs (for its Stop row; otherwise the hero's
+    // "Start focus" button is enough); bedtime too while it is set, so "Skip tonight" is one tap
     @Override
     protected int[] openSections() {
-        return mBedtimeSet ? new int[]{R.string.focus_session, R.string.focus_limits, R.string.focus_bedtime}
-                : new int[]{R.string.focus_session, R.string.focus_limits};
+        List<Integer> open = new ArrayList<>();
+        if (mSessionRunning) open.add(R.string.focus_session);
+        open.add(R.string.focus_limits);
+        if (mBedtimeSet) open.add(R.string.focus_bedtime);
+        int[] ids = new int[open.size()];
+        for (int i = 0; i < ids.length; i++) ids[i] = open.get(i);
+        return ids;
     }
 
     @Override
@@ -100,6 +107,7 @@ public class FocusPage extends PlusPage {
         mOpensCount = 0;
         mBedStatus = null;
         mPersonalStatus = null;
+        mSessionRunning = false;
         HeroPreference hero = hero(screen, R.string.focus_lead, R.string.focus_intro);
         Bundle f = work(PlusCommands.F_GET, null);
         if (f == null || !f.getBoolean("ok")) {
@@ -113,6 +121,7 @@ public class FocusPage extends PlusPage {
         long until = f.getLong("focusUntil");
         Bundle l = f.getBundle("limits");
         int limitCount = l == null ? 0 : l.size();
+        mSessionRunning = until > 0;
         if (until > 0) {
             hero.status(getString(R.string.focus_status_until, clock(until)), HeroPreference.TONE_GOOD);
             hero.button(getString(R.string.focus_hero_stop), this::endSession);
@@ -372,6 +381,8 @@ public class FocusPage extends PlusPage {
     }
 
     private void buildPersonal(PreferenceCategory personal) {
+        // Its own icon under "More on this page" (not its first row's)
+        personal.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_android);
         // "Needs Shizuku" before its state under "More on this page"
         tag(personal, R.string.plus_needs_shizuku);
         note(personal, getString(R.string.life_p_desc));
@@ -380,7 +391,7 @@ public class FocusPage extends PlusPage {
         if (!p.getBoolean("shizuku")) {
             // "Needs Shizuku" (the section's tag) says it all
             mPersonalStatus = "";
-            item(personal, R.string.life_p_shizuku_missing, R.string.life_p_shizuku_missing_desc, R.drawable.ic_p_help,
+            item(personal, R.string.life_p_shizuku_missing, R.string.life_p_shizuku_missing_desc, R.drawable.ic_p_android,
                     () -> message(getString(R.string.life_p_shizuku_missing), getString(R.string.life_p_shizuku_text)));
             return;
         }

@@ -180,6 +180,11 @@ public class LifePage extends PlusPage {
 
     // ---- small helpers ----
 
+    // A section's own icon in "More on this page" (not its first row's)
+    private static void sectionIcon(PreferenceCategory section, int icon) {
+        section.getExtras().putInt(EXTRA_ICON, icon);
+    }
+
     // "5 minutes ago, 10:20 AM" (the time as the phone's 12/24-hour setting says); under a
     // minute (or a clock that moved back) "just now", not "0 minutes ago"
     private String when(long time) {
@@ -533,6 +538,7 @@ public class LifePage extends PlusPage {
     }
 
     private void buildDriver(PreferenceCategory driver, List<App> apps) {
+        sectionIcon(driver, R.drawable.ic_p_work);
         note(driver, getString(R.string.life_driver_intro));
         Set<String> known = driverApps();
         int count = 0;
@@ -552,8 +558,10 @@ public class LifePage extends PlusPage {
                     refresh();
                     driverChecklist(pkg);
                 }));
-        // To read before relying on a second copy of a driver app
-        warning(driver, getString(R.string.life_driver_warning));
+        // To read before relying on a second copy of a driver app: in red once one is set up,
+        // else behind the section's (i)
+        if (count > 0) warning(driver, getString(R.string.life_driver_warning));
+        else note(driver, getString(R.string.life_driver_warning));
     }
 
     // A checklist in words, not marks: the things to fix first, then the ones that are fine
@@ -858,6 +866,7 @@ public class LifePage extends PlusPage {
     // ---- games in both spaces (idea 63) ----
 
     private void buildGames(PreferenceCategory games) {
+        sectionIcon(games, R.drawable.ic_p_dual);
         Bundle g = workQuiet(FeatLife.GAMES, null);
         ArrayList<String> pkgs = g == null ? null : g.getStringArrayList("packages");
         ArrayList<String> labels = g == null ? null : g.getStringArrayList("labels");
@@ -891,10 +900,11 @@ public class LifePage extends PlusPage {
     // ---- families (ideas 66 and 67) ----
 
     private void buildFamilies(PreferenceCategory families) {
+        sectionIcon(families, R.drawable.ic_p_kids);
+        item(families, R.string.life_kids_setup, R.string.life_kids_setup_desc, R.drawable.ic_p_kids, this::kidsSetup);
         Preference clash = item(families, R.string.life_parents_clash, R.string.life_parents_clash_desc, R.drawable.ic_p_help,
                 () -> longMessage(getString(R.string.life_parents_clash), getString(R.string.life_parents_clash_text)));
         retitle(clash, R.string.life_parents_clash_short);
-        item(families, R.string.life_kids_setup, R.string.life_kids_setup_desc, R.drawable.ic_p_kids, this::kidsSetup);
         Preference time = item(families, R.string.life_kids_time, R.string.life_kids_time_desc, R.drawable.ic_p_focus,
                 () -> ((SettingsActivity) requireActivity()).openPage(new FocusPage()));
         retitle(time, R.string.life_kids_time_short);
@@ -1130,9 +1140,10 @@ public class LifePage extends PlusPage {
     // In the order they are done: save the list, copy the files out and remove the profile, or
     // use Private Space instead
     private void buildRoom(PreferenceCategory room) {
+        sectionIcon(room, R.drawable.ic_p_backup);
         note(room, getString(R.string.life_room_intro));
         item(room, R.string.life_room_list, R.string.life_room_list_desc, R.string.life_room_list_desc_short,
-                R.drawable.ic_p_list, () -> {
+                R.drawable.ic_p_download, () -> {
                     expectReturn();
                     mSaveList.launch(getString(R.string.life_room_file_name));
                 });

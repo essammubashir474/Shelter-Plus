@@ -2,7 +2,6 @@
 <resources>
     <!-- ==== पेज ==== -->
     <string name="guide_intro">वर्क प्रोफ़ाइल को अपनी ज़रूरत के हिसाब से सेट करें, जांचें कि आपका फ़ोन इसे चालू रखता है, और देखें कि Shelter खुद क्या करता है।</string>
-    <string name="guide_goal_section">सेटअप</string>
     <string name="guide_packs_section">देश और यात्राएं</string>
     <string name="guide_phone_section">आपका फ़ोन</string>
     <string name="guide_keep_section">प्रोफ़ाइलों के बीच शेयरिंग</string>
@@ -467,11 +466,8 @@
     <string name="guide_self_status_filter">विज्ञापन फ़िल्टर और अपडेट के लिए ऑनलाइन</string>
     <string name="guide_self_online">ऑनलाइन जाना</string>
     <string name="guide_self_update">अपडेट जांच</string>
-    <string name="guide_self_update_auto">दिन में एक बार और जब आप कहें; GitHub (api.github.com) से सबसे नया वर्शन पूछता है। पिछली बार: %1$s</string>
-    <string name="guide_self_update_manual">सिर्फ़ जब आप कहें; GitHub (api.github.com) से सबसे नया वर्शन पूछता है। पिछली बार: %1$s</string>
     <string name="guide_self_filter">विज्ञापन और ट्रैकर फ़िल्टर (वर्क प्रोफ़ाइल)</string>
     <string name="guide_self_filter_short">विज्ञापन और ट्रैकर फ़िल्टर</string>
-    <string name="guide_self_filter_on">चालू: वर्क ऐप के लुकअप आपके नेटवर्क के DNS सर्वर को भेजता है (नेटवर्क में कोई न हो, तो Quad9)। शुरू होने से अब तक भेजे गए: %1$d, ब्लॉक किए गए: %2$d</string>
     <string name="guide_self_filter_off">बंद: Shelter वर्क ऐप के लिए कोई लुकअप नहीं करता</string>
     <string name="guide_self_nothing_else">और कुछ नहीं</string>
     <string name="guide_self_nothing_else_desc">कोई एनालिटिक्स नहीं, कोई विज्ञापन नहीं, कोई क्रैश अपलोड नहीं। रिपोर्ट और लॉग फ़ोन से तभी बाहर जाते हैं, जब आप खुद उन्हें शेयर करें।</string>

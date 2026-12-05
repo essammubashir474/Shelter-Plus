@@ -2,7 +2,6 @@
 <resources>
     <!-- ==== Halaman ==== -->
     <string name="guide_intro">Siapkan profil kerja sesuai kebutuhan Anda, pastikan ponsel Anda membiarkannya tetap berfungsi, dan lihat apa yang dilakukan Shelter sendiri.</string>
-    <string name="guide_goal_section">Penyiapan</string>
     <string name="guide_packs_section">Negara dan perjalanan</string>
     <string name="guide_phone_section">Ponsel Anda</string>
     <string name="guide_keep_section">Berbagi antarprofil</string>
@@ -448,11 +447,8 @@
     <string name="guide_self_status_filter">Online untuk filter iklan dan pembaruan</string>
     <string name="guide_self_online">Saat online</string>
     <string name="guide_self_update">Cek pembaruan</string>
-    <string name="guide_self_update_auto">Sekali sehari dan saat Anda meminta; menanyakan versi terbaru ke GitHub (api.github.com). Terakhir: %1$s</string>
-    <string name="guide_self_update_manual">Hanya saat Anda meminta; menanyakan versi terbaru ke GitHub (api.github.com). Terakhir: %1$s</string>
     <string name="guide_self_filter">Filter iklan dan pelacak (profil kerja)</string>
     <string name="guide_self_filter_short">Filter iklan dan pelacak</string>
-    <string name="guide_self_filter_on">Aktif: meneruskan pencarian DNS aplikasi kerja ke server DNS jaringan Anda (Quad9 jika jaringan tidak punya). Diteruskan sejak dimulai: %1$d, diblokir: %2$d</string>
     <string name="guide_self_filter_off">Nonaktif: Shelter tidak melakukan pencarian DNS untuk aplikasi kerja</string>
     <string name="guide_self_nothing_else">Tidak ada yang lain</string>
     <string name="guide_self_nothing_else_desc">Tanpa analitik, tanpa iklan, tanpa unggahan laporan error. Laporan dan log hanya keluar dari ponsel saat Anda sendiri membagikannya.</string>

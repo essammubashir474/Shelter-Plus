@@ -153,7 +153,7 @@
     <string name="modes_switched">Mode: %1$s</string>
     <string name="modes_switched_none">No mode: all mode apps are open</string>
     <string name="modes_kids_leave">Leave kids mode</string>
-    <string name="modes_more">More ways to switch</string>
+    <string name="modes_more">Or use Private Space</string>
     <string name="modes_more_desc">You can also switch modes from the Plus tab, the Quick Settings tile \"Shelter mode\", rules (Automation), the calendar rule (Focus), and MacroDroid or Tasker.</string>
     <string name="modes_private_space">Modes, work profile and Private Space</string>
     <string name="modes_private_space_desc">When Android\'s Private Space is the better choice</string>
@@ -270,7 +270,7 @@
     <string name="focus_access_desc">Limits, the calendar rule, statistics and clean-up need \"usage access\" inside the work profile. With Shizuku running, Shelter gives it to itself.</string>
     <string name="focus_session">Focus session</string>
     <string name="focus_session_start">Start a focus session</string>
-    <string name="focus_session_start_desc">Freezes the Auto Freeze list for a while, then gives the apps back</string>
+    <string name="focus_session_start_desc">Freezes the apps on your Auto Freeze list for a while, then unfreezes them</string>
     <string name="focus_session_running">Focus until %1$s</string>
     <string name="focus_session_stop_desc">Tap to end it early</string>
     <string name="focus_start_title">Focus for</string>
@@ -302,7 +302,7 @@
         <item quantity="one">Your limit of %1$d minute for today is used up. The app is paused until midnight.</item>
         <item quantity="other">Your limit of %1$d minutes for today is used up. The app is paused until midnight.</item>
     </plurals>
-    <string name="focus_friction">Unfreeze with friction</string>
+    <string name="focus_friction">Wait before opening</string>
     <string name="focus_friction_apps">Apps that make you wait</string>
     <string name="focus_friction_desc">When you unfreeze one of these in Shelter, it asks you to wait ten seconds first. Enough to change your mind.</string>
     <string name="focus_bedtime">Bedtime</string>
@@ -489,14 +489,15 @@
     <string name="notif_settings_desc">Silence the ones you do not want</string>
 
     <string name="battery_intro">Many phones stop apps in the background to save battery. Work apps then get their messages late or not at all. Give Shelter and your important work apps permission to run in the background, in both profiles.</string>
-    <string name="battery_your_phone">On your %1$s</string>
-    <string name="battery_honor">Settings, Battery, App launch: find Shelter and the work apps (the ones with the briefcase badge), switch off \"Manage automatically\" and allow auto-launch, secondary launch and running in the background.</string>
-    <string name="battery_xiaomi">Settings, Apps, Manage apps: open Shelter and each important work app, turn on Autostart, and set Battery saver to \"No restrictions\".</string>
-    <string name="battery_samsung">Settings, Battery, Background usage limits: add Shelter and your work apps to \"Never sleeping apps\", and make sure \"Put unused apps to sleep\" does not catch them.</string>
-    <string name="battery_oppo">Settings, Battery, App battery management (or More settings): allow background activity and auto launch for Shelter and your work apps.</string>
-    <string name="battery_vivo">Settings, Battery, Background power consumption management: allow high background power use for Shelter and your work apps.</string>
-    <string name="battery_pixel">Settings, Apps, Shelter (and each work app), App battery usage: choose \"Unrestricted\".</string>
-    <string name="battery_other">Look in Settings, Battery or Apps for \"background activity\", \"auto start\" or \"battery optimization\", and allow it for Shelter and your work apps, in both profiles.</string>
+    <!-- A section title. %1$s: the phone maker, like Samsung or Google Pixel -->
+    <string name="battery_your_phone">On your %1$s phone</string>
+    <string name="battery_honor">Open Settings › Battery › App launch. Find Shelter and each work app (they have a briefcase badge). Turn off Manage automatically, then allow Auto-launch, Secondary launch and Run in background.</string>
+    <string name="battery_xiaomi">Open Settings › Apps › Manage apps › Shelter. Turn on Autostart and set Battery saver to No restrictions. Do the same for each important work app.</string>
+    <string name="battery_samsung">Open Settings › Battery › Background usage limits › Never sleeping apps and add Shelter and your work apps. Then check that Put unused apps to sleep does not catch them.</string>
+    <string name="battery_oppo">Open Settings › Battery › App battery management (or More settings). Allow background activity and auto launch for Shelter. Do the same for each work app.</string>
+    <string name="battery_vivo">Open Settings › Battery › Background power consumption management. Allow high background power use for Shelter. Do the same for each work app.</string>
+    <string name="battery_pixel">Open Settings › Apps › Shelter › App battery usage and choose Unrestricted. Do the same for each work app.</string>
+    <string name="battery_other">Look in Settings › Battery or Settings › Apps for background activity, auto start or battery optimization. Allow it for Shelter and your work apps, in both profiles.</string>
     <string name="battery_open">Open the settings</string>
     <string name="battery_open_optimization">Battery optimization</string>
     <string name="battery_open_optimization_desc">The list where apps are allowed to run unrestricted</string>
@@ -825,7 +826,7 @@
     <string name="rules_entry_desc">\"When this happens, do that\", without another app</string>
     <string name="rules_intro">Rules run inside the work profile. Shelter keeps a small notification while a rule is waiting for something to happen.</string>
     <string name="rules_yours">Your rules</string>
-    <string name="rules_none">No rules yet.</string>
+    <string name="rules_none">No rules yet</string>
     <string name="rules_add">Add a rule</string>
     <string name="rules_add_desc">Pick what happens, then what Shelter should do</string>
     <string name="rules_when">When</string>
@@ -956,7 +957,7 @@
     <!-- Answers to a command from an automation app. Nothing came back from the work profile, for example because its PIN screen was closed. -->
     <string name="api_work_no_answer">The work profile did not answer in time, so the command may not have run. If the work profile is locked or paused, unlock it or turn it on first. Then send the command again.</string>
     <string name="api_docs">Every command for automation apps</string>
-    <string name="api_docs_desc">The full list with examples for MacroDroid, Tasker and adb (opens GitHub)</string>
+    <string name="api_docs_desc">Every command, with examples (opens a web page)</string>
     <string name="api_docs_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus/blob/honor-android17-fixes/docs/AUTOMATION.md</string>
     <!-- Settings redesign: section titles and short descriptions (the long ones show on a long press) -->
     <string name="settings_section_freezing">Freezing and automation</string>

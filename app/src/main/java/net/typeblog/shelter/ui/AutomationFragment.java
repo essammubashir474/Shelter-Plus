@@ -184,9 +184,11 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         mUsageAccess = result != null && result.getBoolean("usageAccess");
 
         // ---- the card on top: how many apps freeze by themselves ----
-        // The lead where this language has it, else the card's translated description
+        // The lead where this language has it, else the card's translated description; the
+        // page's whole description behind Learn more
         HeroPreference hero = hero(screen,
-                ShortText.pick(requireContext(), R.string.automation_lead, R.string.hub_automation_desc), null);
+                ShortText.pick(requireContext(), R.string.automation_lead, R.string.hub_automation_desc),
+                getText(R.string.settings_page_automation_desc));
         boolean anyTrigger = mSettings.getBoolean(FreezeAutomation.PREF_ON_BOOT, false)
                 || mSettings.getInt(FreezeAutomation.PREF_SCHEDULE_FREEZE, -1) >= 0
                 || mSettings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1) >= 0
@@ -223,7 +225,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         onBoot.setPersistent(false);
         onBoot.setTitle(R.string.automation_on_boot);
         onBoot.setSummary(R.string.automation_on_boot_desc);
-        onBoot.setIconSpaceReserved(false);
+        withIcon(onBoot, R.drawable.ic_p_update);
         onBoot.setChecked(mSettings.getBoolean(FreezeAutomation.PREF_ON_BOOT, false));
         onBoot.setOnPreferenceChangeListener((p, value) -> {
             Bundle args = new Bundle();
@@ -235,8 +237,10 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         });
         when.addPreference(onBoot);
 
-        addTime(when, R.string.automation_schedule_freeze, FreezeAutomation.PREF_SCHEDULE_FREEZE, 23 * 60);
-        addTime(when, R.string.automation_schedule_unfreeze, FreezeAutomation.PREF_SCHEDULE_UNFREEZE, 7 * 60);
+        addTime(when, R.string.automation_schedule_freeze, FreezeAutomation.PREF_SCHEDULE_FREEZE, 23 * 60,
+                R.drawable.ic_p_freeze);
+        addTime(when, R.string.automation_schedule_unfreeze, FreezeAutomation.PREF_SCHEDULE_UNFREEZE, 7 * 60,
+                R.drawable.ic_p_unfreeze);
 
         final int[] minuteChoices = new int[]{-1, 1, 5, 15, 30, 60, 120};
         final Preference[] screenOff = new Preference[1];
@@ -260,7 +264,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                     .show();
         });
         screenOff[0].setSummary(screenOffLabel(mSettings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1)));
-        retitle(screenOff[0], R.string.automation_screen_off_short);
+        retitle(withIcon(screenOff[0], R.drawable.ic_p_visibility), R.string.automation_screen_off_short);
 
         final int[] closeChoices = new int[]{-1, 0, 1, 5, 15, 30, 60};
         final Preference[] onClose = new Preference[1];
@@ -290,6 +294,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         });
         // Missing usage access: the row on top says so (spelled out in its details)
         onClose[0].setSummary(closeLabel(mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1)));
+        withIcon(onClose[0], R.drawable.ic_p_timer);
         // Explanations behind the (i) of "When"
         note(when, getText(R.string.automation_close_hint));
         note(when, getText(R.string.automation_timing_hint));
@@ -310,15 +315,17 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                     .show();
         });
         scope[0].setSummary(scopeLabel(mSettings.getInt(FreezeAutomation.PREF_SCOPE, 0)));
+        withIcon(scope[0], R.drawable.ic_p_apps);
         note(what, getText(R.string.automation_scope_hint));
 
         // ---- other apps ----
         PreferenceCategory api = addCategory(screen, R.string.automation_category_api);
+        sectionIcon(api, R.drawable.ic_p_link);
         CheckBoxPreference external = new CheckBoxPreference(requireContext());
         external.setPersistent(false);
         external.setTitle(R.string.automation_api);
         summary(external, R.string.automation_api_desc, R.string.automation_api_desc_short);
-        external.setIconSpaceReserved(false);
+        withIcon(external, R.drawable.ic_p_automation);
         external.setChecked(LocalStorageManager.getInstance()
                 .getBoolean(ActionActivity.PREF_EXTERNAL_CONTROL, false));
         external.setOnPreferenceChangeListener((p, value) -> {
@@ -336,7 +343,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         events.getExtras().putInt(EXTRA_TITLE_RES, R.string.api_events);
         retitle(events, R.string.api_events_short);
         summary(events, R.string.api_events_desc_receivers, R.string.api_events_desc_receivers_short);
-        events.setIconSpaceReserved(false);
+        withIcon(events, R.drawable.ic_p_notifications);
         events.setChecked(LocalStorageManager.getInstance().getBoolean(net.typeblog.shelter.plus.Api.PREF_EVENTS, true));
         events.setOnPreferenceChangeListener((p, value) -> {
             LocalStorageManager.getInstance().setBoolean(net.typeblog.shelter.plus.Api.PREF_EVENTS, (boolean) value);
@@ -354,16 +361,18 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                         dialog.dismiss();
                         if (which == 0) {
                             Api.setReceivers(false, null);
-                            receivers[0].setSummary(receiversLabel());
+                            showReceivers(receivers[0]);
                         } else {
-                            chooseReceivers(() -> receivers[0].setSummary(receiversLabel()));
+                            chooseReceivers(() -> showReceivers(receivers[0]));
                         }
                     })
                     .setNegativeButton(android.R.string.cancel, null)
                     .show();
         });
-        receivers[0].setSummary(receiversLabel());
-        retitle(receivers[0], R.string.api_receivers_short);
+        showReceivers(receivers[0]);
+        retitle(withIcon(receivers[0], R.drawable.ic_p_privacy), R.string.api_receivers_short);
+        // Its safety note is never put away by itself
+        receivers[0].getExtras().putBoolean(EXTRA_KEEP, true);
 
         CheckBoxPreference dangerous = new CheckBoxPreference(requireContext());
         dangerous.setPersistent(false);
@@ -371,7 +380,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         dangerous.getExtras().putInt(EXTRA_TITLE_RES, R.string.api_dangerous);
         retitle(dangerous, R.string.api_dangerous_short);
         summary(dangerous, R.string.api_dangerous_desc, R.string.api_dangerous_desc_short);
-        dangerous.setIconSpaceReserved(false);
+        withIcon(dangerous, R.drawable.ic_p_warning);
         dangerous.setChecked(net.typeblog.shelter.plus.Api.dangerousAllowed());
         dangerous.setOnPreferenceChangeListener((p, value) -> {
             if (!(boolean) value) {
@@ -393,37 +402,52 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         });
         api.addPreference(dangerous);
 
-        retitle(addAction(api, R.string.api_docs, R.string.api_docs_desc, () -> {
+        retitle(withIcon(addAction(api, R.string.api_docs, R.string.api_docs_desc, () -> {
             try {
                 startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
                         android.net.Uri.parse(getString(R.string.api_docs_url))));
             } catch (RuntimeException e) {
                 toast(getString(R.string.api_docs_url));
             }
-        }), R.string.api_docs_short);
+        }), R.drawable.ic_p_code), R.string.api_docs_short);
 
-        addAction(api, R.string.recipes, R.string.recipes_desc, () -> longText(R.string.recipes, R.string.recipes_text));
+        withIcon(addAction(api, R.string.recipes, R.string.recipes_desc,
+                () -> longText(R.string.recipes, R.string.recipes_text)), R.drawable.ic_p_list);
 
-        retitle(addAction(api, R.string.automation_api_help, R.string.automation_api_help_desc, () ->
-                longText(R.string.automation_api_help, R.string.automation_api_text)), R.string.automation_api_help_short);
+        retitle(withIcon(addAction(api, R.string.automation_api_help, R.string.automation_api_help_desc, () ->
+                        longText(R.string.automation_api_help, R.string.automation_api_text)), R.drawable.ic_p_help),
+                R.string.automation_api_help_short);
 
         // ---- Shelter Plus ----
         PreferenceCategory plus = addCategory(screen, R.string.automation_category_plus,
                 R.string.automation_category_plus_short);
-        addAction(plus, R.string.rules_title, R.string.rules_entry_desc, () ->
-                ((SettingsActivity) requireActivity()).openPage(new RulesPage()));
-        addAction(plus, R.string.hub_power, R.string.auto_entry_desc, R.string.auto_entry_desc_short, () ->
-                ((SettingsActivity) requireActivity()).openPage(new PowerPage()));
-        addAction(plus, R.string.links_title, R.string.links_desc, () -> longText(R.string.links_title, R.string.links_text));
-        addAction(plus, R.string.nfc_entry, R.string.nfc_entry_desc, this::writeNfcTag);
-        retitle(addAction(plus, R.string.condition_entry, R.string.condition_entry_desc, () ->
+        sectionIcon(plus, R.drawable.ic_p_code);
+        withIcon(addAction(plus, R.string.rules_title, R.string.rules_entry_desc, () ->
+                ((SettingsActivity) requireActivity()).openPage(new RulesPage())), R.drawable.ic_p_automation);
+        withIcon(addAction(plus, R.string.hub_power, R.string.auto_entry_desc, R.string.auto_entry_desc_short, () ->
+                ((SettingsActivity) requireActivity()).openPage(new PowerPage())), R.drawable.ic_p_tune);
+        Preference links = withIcon(addAction(plus, R.string.links_title, R.string.links_desc,
+                () -> longText(R.string.links_title, R.string.links_text)), R.drawable.ic_p_link);
+        links.setSummary(linksDesc(requireContext()));
+        withIcon(addAction(plus, R.string.nfc_entry, R.string.nfc_entry_desc, this::writeNfcTag), R.drawable.ic_p_contactless);
+        retitle(withIcon(addAction(plus, R.string.condition_entry, R.string.condition_entry_desc, () ->
                 PlusDialogs.scrollCard(requireContext(), pageIcon(), pageColor(), getString(R.string.condition_entry),
                                 getText(R.string.condition_entry_text))
                         .setPositiveButton(android.R.string.ok, null)
-                        .show()), R.string.condition_entry_short);
+                        .show()), R.drawable.ic_p_check), R.string.condition_entry_short);
     }
 
     // ---- who may receive answers and events (plus/Api.java) ----
+
+    // "Everyone": a short summary, the whole safety note as the row's details
+    private void showReceivers(Preference row) {
+        if (!Api.receiversRestricted()) {
+            summary(row, R.string.api_receivers_sum_everyone, R.string.api_receivers_sum_everyone_short);
+        } else {
+            row.setSummary(receiversLabel());
+            details(row, (CharSequence) null);
+        }
+    }
 
     private String receiversLabel() {
         if (!Api.receiversRestricted()) return getString(R.string.api_receivers_sum_everyone);
@@ -541,7 +565,28 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                 .putExtra("uri", uri).putExtra("label", label));
     }
 
-    private void addTime(PreferenceCategory category, int title, final String key, final int defaultMinute) {
+    // A row's symbol in this page's colour (also shown in its long-press card)
+    private <T extends Preference> T withIcon(T p, int icon) {
+        p.setIcon(icon(icon));
+        p.setIconSpaceReserved(true);
+        p.getExtras().putInt(EXTRA_ICON, icon);
+        return p;
+    }
+
+    // A section's own symbol under "More on this page" (not its first row's)
+    private static void sectionIcon(PreferenceCategory section, int icon) {
+        section.getExtras().putInt(EXTRA_ICON, icon);
+    }
+
+    // shelterplus://… kept left to right inside a right-to-left sentence (Arabic, Urdu): a
+    // left-to-right isolate around it
+    static CharSequence linksDesc(Context c) {
+        String s = c.getString(R.string.links_desc);
+        String link = "shelterplus://…";
+        return s.replace(link, "⁦" + link + "⁩");
+    }
+
+    private void addTime(PreferenceCategory category, int title, final String key, final int defaultMinute, int icon) {
         final Preference[] pref = new Preference[1];
         pref[0] = addAction(category, title, 0, () -> {
             final int current = mSettings.getInt(key, -1);
@@ -557,5 +602,6 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
             dialog.show();
         });
         pref[0].setSummary(timeLabel(mSettings.getInt(key, -1)));
+        withIcon(pref[0], icon);
     }
 }

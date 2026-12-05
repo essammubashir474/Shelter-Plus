@@ -143,6 +143,25 @@ public final class Plus {
         return result;
     }
 
+    // Apps that come with a new work profile (updated system apps, so userApps() lists them):
+    // Android Device Policy, the Play Store and the profile's set-up app. The user did not put
+    // them there.
+    public static final String DEVICE_POLICY = "com.google.android.apps.work.clouddpc";
+    private static final Set<String> PROFILE_INFRA = new HashSet<>(java.util.Arrays.asList(
+            DEVICE_POLICY, "com.android.vending", "com.android.managedprovisioning"));
+
+    // The apps a person added to this profile, for counting them ("2 work apps", "No work apps
+    // yet", the goal's "put the apps into the work profile"): userApps() without the apps that
+    // come with every work profile. Features that look after every app (trackers, quarantine)
+    // keep using userApps().
+    public static List<ApplicationInfo> addedApps(Context context) {
+        List<ApplicationInfo> result = new ArrayList<>();
+        for (ApplicationInfo info : userApps(context)) {
+            if (!PROFILE_INFRA.contains(info.packageName)) result.add(info);
+        }
+        return result;
+    }
+
     // Freezing these breaks every other app silently; Plus features never offer them
     private static final Set<String> CRITICAL = new HashSet<>(java.util.Arrays.asList(
             "com.google.android.gms", "com.google.android.gsf", "com.google.android.webview",

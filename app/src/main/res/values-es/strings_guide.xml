@@ -2,7 +2,6 @@
 <resources>
     <!-- La página -->
     <string name="guide_intro">Configura el perfil de trabajo para lo que necesitas, comprueba que tu teléfono lo deja funcionar y mira qué hace el propio Shelter.</string>
-    <string name="guide_goal_section">Configuración</string>
     <string name="guide_packs_section">Países y viajes</string>
     <string name="guide_phone_section">Tu teléfono</string>
     <string name="guide_keep_section">Compartir entre los perfiles</string>
@@ -486,11 +485,8 @@
     <string name="guide_self_status_filter">En línea: filtro y actualizaciones</string>
     <string name="guide_self_online">Conexiones a internet</string>
     <string name="guide_self_update">Comprobación de actualizaciones</string>
-    <string name="guide_self_update_auto">Una vez al día y cuando lo pides; pregunta a GitHub (api.github.com) por la versión más reciente. Última vez: %1$s</string>
-    <string name="guide_self_update_manual">Solo cuando lo pides; pregunta a GitHub (api.github.com) por la versión más reciente. Última vez: %1$s</string>
     <string name="guide_self_filter">Filtro de anuncios y rastreadores (perfil de trabajo)</string>
     <string name="guide_self_filter_short">Filtro de anuncios</string>
-    <string name="guide_self_filter_on">Activado: pasa las consultas de las apps de trabajo al servidor DNS de tu red (Quad9 si la red no tiene). Pasadas desde que empezó: %1$d, bloqueadas: %2$d</string>
     <string name="guide_self_filter_off">Desactivado: Shelter no hace consultas para las apps de trabajo</string>
     <string name="guide_self_nothing_else">Nada más</string>
     <string name="guide_self_nothing_else_desc">Sin analítica, sin anuncios, sin envío de errores. Los informes y registros solo salen del teléfono cuando los compartes tú.</string>

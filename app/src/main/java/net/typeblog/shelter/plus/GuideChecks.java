@@ -64,7 +64,8 @@ final class GuideChecks {
     static Bundle goalStatus(Context context) {
         Bundle r = PlusCommands.ok();
         r.putString("goal", Plus.store().getString(PREF_GOAL, ""));
-        List<ApplicationInfo> apps = Plus.userApps(context);
+        // Only the apps the user put there count as "apps in the work profile"
+        List<ApplicationInfo> apps = Plus.addedApps(context);
         r.putInt("apps", apps.size());
         int frozen = 0;
         for (ApplicationInfo info : apps) if (Plus.isFrozen(context, info.packageName)) frozen++;

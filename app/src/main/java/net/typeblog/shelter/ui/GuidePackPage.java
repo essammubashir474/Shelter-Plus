@@ -50,7 +50,7 @@ public class GuidePackPage extends PlusPage {
     @Override
     protected int pageIcon() {
         GuidePacks.Pack p = pack();
-        return p != null && p.trip != null ? R.drawable.ic_p_wifi : R.drawable.ic_p_language;
+        return p != null && p.trip != null ? R.drawable.ic_p_flight : R.drawable.ic_p_language;
     }
 
     // An active trip is never folded away
@@ -157,6 +157,8 @@ public class GuidePackPage extends PlusPage {
         int inWork = 0;
         for (int i = 0; i < pack.apps.length; i++) {
             GuidePacks.App app = pack.apps[i];
+            // The app's name in this language where it has one ("Anti-fraud app")
+            String name = app.displayName(requireContext());
             String pkg = pkgs != null && i < pkgs.length ? pkgs[i] : "";
             if (!pkg.isEmpty()) {
                 inWork++;
@@ -164,20 +166,20 @@ public class GuidePackPage extends PlusPage {
                 if (frozen[i]) state.append(" · ").append(getString(R.string.guide_pack_frozen));
                 if (refused[i] > 0) state.append(" · ").append(getResources().getQuantityString(R.plurals.guide_pack_refused, refused[i], refused[i]));
                 state.append('\n').append(roleText(this, app.role));
-                mark(item(apps, app.name, state.toString(), R.drawable.ic_p_work, null), MARK_OK);
+                mark(item(apps, name, state.toString(), R.drawable.ic_p_work, null), MARK_OK);
                 continue;
             }
             // Not in the work profile: in the personal one? Then it can be cloned.
             String mine = personal != null && i < personal.length ? personal[i] : null;
             if (mine != null) {
-                item(apps, app.name, getString(R.string.guide_pack_clone), R.drawable.ic_p_dual,
+                item(apps, name, getString(R.string.guide_pack_clone), R.drawable.ic_p_dual,
                         () -> CloneHelper.cloneWithChecks(this, Arrays.asList(mine), (ok, failed) -> CloneHelper.report(this, ok, failed)));
             } else if (app.firstPackage() != null) {
                 String store = app.firstPackage();
-                item(apps, app.name, getString(R.string.guide_pack_get), R.drawable.ic_p_download,
+                item(apps, name, getString(R.string.guide_pack_get), R.drawable.ic_p_download,
                         () -> GuideUi.openWorkStore(this, store));
             } else {
-                item(apps, app.name, getString(R.string.guide_pack_get_manual), R.drawable.ic_p_download, null);
+                item(apps, name, getString(R.string.guide_pack_get_manual), R.drawable.ic_p_download, null);
             }
         }
         String[] extras = s.getStringArray("extras");
@@ -236,9 +238,11 @@ public class GuidePackPage extends PlusPage {
         if (pack.nfcCheck) buildIdCheck(section(screen, R.string.guide_pack_id_check), s);
         if (pack.trip != null) buildTrip(section(screen, R.string.guide_trip_section), pack, s);
         if ("cn".equals(pack.id)) {
+            // Straight to the tile's own settings on the packs page
             PreferenceCategory tile = section(screen, R.string.guide_inspect_section);
-            item(tile, R.string.guide_inspect_section, R.string.guide_pack_cn_tile, R.drawable.ic_p_widgets,
-                    () -> ((SettingsActivity) requireActivity()).openPage(new GuidePacksPage()));
+            tile.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_widgets);
+            item(tile, R.string.guide_inspect_add, R.string.guide_pack_cn_tile, R.drawable.ic_p_widgets,
+                    () -> openSection((SettingsActivity) requireActivity(), GuidePacksPage.class, R.string.guide_inspect_section));
         }
     }
 

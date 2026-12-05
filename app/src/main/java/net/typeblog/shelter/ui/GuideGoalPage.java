@@ -394,8 +394,9 @@ public class GuideGoalPage extends PlusPage {
                                 getString(R.string.guide_step_apps), getString(R.string.guide_step_apps_how))
                         .setPositiveButton(R.string.guide_step_apps_open,
                                 (d, w) -> FirstRun.openTab(requireActivity(), 0))
-                        .setNeutralButton(R.string.guide_step_apps_other, (d, w) -> activity().openPage(new AppsPage()))
-                        .setNegativeButton(android.R.string.cancel, null)
+                        // Stacked buttons run positive, negative, neutral: Cancel comes last
+                        .setNegativeButton(R.string.guide_step_apps_other, (d, w) -> activity().openPage(new AppsPage()))
+                        .setNeutralButton(android.R.string.cancel, null)
                         .show();
                 break;
             case "freeze":
@@ -566,13 +567,11 @@ public class GuideGoalPage extends PlusPage {
             PreferenceCategory rest = section(screen, R.string.guide_goal_steps, R.string.guide_goal_todo);
             for (int i = 1; i < todo.size(); i++) stepRow(rest, todo.get(i));
         }
-        // Steps with nothing to tick
+        // Steps with nothing to tick (the section's title says they are optional)
         if (!optional.isEmpty()) {
             PreferenceCategory opt = section(screen, R.string.guide_goal_optional);
             for (String step : optional) {
-                Preference row = stepRow(opt, step);
-                row.setSummary(getString(R.string.plus_optional) + " · " + row.getSummary());
-                mark(row, MARK_INFO);
+                mark(stepRow(opt, step), MARK_INFO);
             }
             note(opt, getText(R.string.guide_goal_optional_note));
         }

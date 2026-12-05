@@ -2,7 +2,6 @@
 <resources>
     <!-- A página -->
     <string name="guide_intro">Configure o perfil de trabalho para o que você precisa, confira se o seu celular o mantém funcionando e veja o que o próprio Shelter faz.</string>
-    <string name="guide_goal_section">Configuração</string>
     <string name="guide_packs_section">Países e viagens</string>
     <string name="guide_phone_section">Seu celular</string>
     <string name="guide_keep_section">Compartilhamento entre os perfis</string>
@@ -486,11 +485,8 @@
     <string name="guide_self_status_filter">On-line para o filtro e atualizações</string>
     <string name="guide_self_online">Uso da internet</string>
     <string name="guide_self_update">Verificação de atualizações</string>
-    <string name="guide_self_update_auto">Uma vez por dia e quando você pede; consulta o GitHub (api.github.com) sobre a versão mais nova. Última vez: %1$s</string>
-    <string name="guide_self_update_manual">Só quando você pede; consulta o GitHub (api.github.com) sobre a versão mais nova. Última vez: %1$s</string>
     <string name="guide_self_filter">Filtro de anúncios e rastreadores (perfil de trabalho)</string>
     <string name="guide_self_filter_short">Filtro de anúncios</string>
-    <string name="guide_self_filter_on">Ativado: passa as consultas dos apps de trabalho para o servidor DNS da sua rede (o Quad9, se a rede não tiver um). Repassadas desde o início: %1$d, bloqueadas: %2$d</string>
     <string name="guide_self_filter_off">Desativado: o Shelter não faz consultas para os apps de trabalho</string>
     <string name="guide_self_nothing_else">Nada mais</string>
     <string name="guide_self_nothing_else_desc">Sem análises, sem anúncios, sem envio de relatórios de falha. Relatórios e registros só saem do celular quando você mesmo os compartilha.</string>
