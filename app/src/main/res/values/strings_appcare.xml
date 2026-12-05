@@ -297,8 +297,6 @@
     <string name="appcare_advice_toggle_desc_short">Many chat apps can hold a second account without a clone</string>
 
     <!-- Apps -->
-    <!-- max 22: title of the Apps page; the same text as the Apps card on the Plus tab -->
-    <string name="apps_title_short">Apps</string>
     <!-- max 40: state on the Apps page. %d: personal apps installed lately that are not in the
          work profile yet -->
     <plurals name="apps_status_new">

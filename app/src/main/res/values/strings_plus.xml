@@ -925,17 +925,17 @@
     <string name="settings_hold_hint">Tip: press and hold a setting to read all about it.</string>
 
     <!-- Shelter Plus 2.1: new Plus tab cards (feature groups, see plus/Features.java) -->
-    <string name="hub_lockplus">Locking</string>
+    <string name="hub_lockplus">Lock and pause</string>
     <string name="hub_lockplus_desc">Auto-lock, stronger work lock, pause, PIN recovery code</string>
-    <string name="hub_safety">Safety</string>
+    <string name="hub_safety">Emergencies</string>
     <string name="hub_safety_desc">Border mode, panic button, theft triggers, duress code</string>
     <string name="hub_exposure">Who can see in</string>
     <string name="hub_exposure_desc">Spyware alert, scam shield, keyboard and AI shields</string>
-    <string name="hub_life">Second phone life</string>
+    <string name="hub_life">Life helpers</string>
     <string name="hub_life_desc">Contacts, busy times, Quick Share, driver apps, families</string>
     <string name="hub_power">Power tools</string>
     <string name="hub_power_desc">More rules, work folders, shortcuts, app settings</string>
-    <string name="hub_guide">Set-up and trust</string>
+    <string name="hub_guide">Set-up guide</string>
     <!-- About > Support Shelter Plus: where people can donate -->
     <string name="settings_donate_desc">Buy me a coffee, or support it every month</string>
     <string name="settings_donate_kofi_url" translatable="false">https://ko-fi.com/essam474</string>

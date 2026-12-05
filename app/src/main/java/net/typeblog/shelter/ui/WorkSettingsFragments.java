@@ -202,6 +202,18 @@ public class WorkSettingsFragments {
                 mExpectingReturn = false;
                 MainActivity.endOperation();
             }
+            if (mSectionAway) {
+                mSectionAway = false;
+                onBackFromSection();
+            }
+        }
+
+        // Set while one of this page's sections is open on its own screen (openSection(int))
+        private boolean mSectionAway = false;
+
+        // Back from one of this page's sections on its own screen. PlusPage rebuilds itself,
+        // so the states in "More on this page" follow what was changed there.
+        protected void onBackFromSection() {
         }
 
         // The title bar: the section's name on a single-section screen, else the page's title
@@ -573,6 +585,7 @@ public class WorkSettingsFragments {
             Bundle args = getArguments() != null ? new Bundle(getArguments()) : new Bundle();
             args.remove(SearchPage.ARG_HIGHLIGHT);
             page.setArguments(args);
+            mSectionAway = true;
             ((SettingsActivity) getActivity()).openPage(only(page, section));
         }
 
@@ -1825,7 +1838,7 @@ public class WorkSettingsFragments {
         // The same text as this page's card on the Plus tab ("Internet and ads")
         @Override
         protected CharSequence titleText() {
-            return ShortText.pick(requireContext(), R.string.net_title_short, R.string.settings_page_network);
+            return ShortText.pick(requireContext(), R.string.hub_network_short, R.string.settings_page_network);
         }
 
         @Override

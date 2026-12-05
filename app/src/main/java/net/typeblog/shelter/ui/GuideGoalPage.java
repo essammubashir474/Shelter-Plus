@@ -216,7 +216,8 @@ public class GuideGoalPage extends PlusPage {
         return new int[]{done, total};
     }
 
-    private static int stepTitle(String step) {
+    // The name of a step (also on the Plus tab's progress card, as "Next: ...")
+    static int stepTitle(String step) {
         switch (step) {
             case "dual":
                 return R.string.guide_step_dual;
@@ -417,12 +418,17 @@ public class GuideGoalPage extends PlusPage {
                 openSection(activity(), WorkSettingsFragments.NetworkFragment.class, R.string.netplus_category);
                 break;
             case "help":
-                openSection(activity(), HelpPage.class, R.string.help_start);
+                showGlossary();
                 break;
             default:
                 activity().openPage(new GuideSelfPage());
                 break;
         }
+    }
+
+    // "Words Shelter uses": the glossary of Help and tips, in a card that scrolls
+    private void showGlossary() {
+        longMessage(getString(R.string.term_title), HelpPage.glossary(requireContext()));
     }
 
     // Sets the goal; what it switched on shows in its step, without a pop-up
@@ -564,8 +570,8 @@ public class GuideGoalPage extends PlusPage {
                 R.drawable.ic_p_sparkle, () -> chooseGoal(goal));
         // Last: the words Shelter uses (the goal "Just looking around" has it as a step)
         if (!Arrays.asList(steps(goal)).contains("help")) {
-            item(screen, getString(R.string.guide_goal_words), getString(R.string.guide_goal_words_desc),
-                    R.drawable.ic_p_help, () -> openSection(activity(), HelpPage.class, R.string.help_start));
+            item(screen, getString(R.string.term_title), getString(R.string.term_title_desc),
+                    R.drawable.ic_p_help, this::showGlossary);
         }
     }
 

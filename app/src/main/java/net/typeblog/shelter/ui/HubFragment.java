@@ -566,38 +566,14 @@ public class HubFragment extends Fragment {
 
     // ---- the card under the header ----
 
-    // The name of a step of the set-up guide (as GuideGoalPage shows it); 0 when unknown
-    private static int stepName(String step) {
-        switch (step) {
-            case "dual": return R.string.guide_step_dual;
-            case "apps": return R.string.guide_step_apps;
-            case "codes": return R.string.guide_step_codes;
-            case "keyboard": return R.string.guide_step_keyboard;
-            case "passwords": return R.string.guide_step_passwords;
-            case "notify": return R.string.guide_step_notify;
-            case "battery": return R.string.guide_step_battery;
-            case "quarantine": return R.string.guide_step_quarantine;
-            case "strict": return R.string.guide_step_strict;
-            case "usage": return R.string.guide_step_usage;
-            case "trackers": return R.string.guide_step_trackers;
-            case "kids": return R.string.guide_step_kids;
-            case "limits": return R.string.guide_step_limits;
-            case "lock": return R.string.guide_step_lock;
-            case "modes": return R.string.guide_step_modes;
-            case "filter": return R.string.guide_step_filter;
-            case "permissions": return R.string.guide_step_permissions;
-            case "self": return R.string.guide_step_self;
-            default: return 0;
-        }
-    }
-
-    // The first step of the goal that is not done; 0 when none or unknown
+    // The name of the first step of the goal that is not done (as GuideGoalPage shows it);
+    // 0 when none or unknown
     private int nextStep(Context c) {
         String goal = goal();
         Bundle guide = mSummary != null ? mSummary.getBundle("guide") : null;
         if (goal.isEmpty() || guide == null) return 0;
         for (String step : GuideGoalPage.steps(goal)) {
-            if (GuideGoalPage.done(c, step, guide) == 0) return stepName(step);
+            if (GuideGoalPage.done(c, step, guide) == 0) return GuideGoalPage.stepTitle(step);
         }
         return 0;
     }
@@ -618,7 +594,8 @@ public class HubFragment extends Fragment {
         Runnable primaryAction = null, secondaryAction = null, tap = null;
         switch (notice.kind) {
             case NOTICE_PROGRESS: {
-                title.setText(GuideGoalPage.goalTitle(goal()));
+                // The goal's short name, as on its tile
+                title.setText(GuideGoalPage.goalTile(c, goal()));
                 int next = nextStep(c);
                 text.setText(p == null ? null : next != 0
                         ? c.getString(R.string.hub_progress, p[0], p[1], c.getString(next))

@@ -241,12 +241,29 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         return (ArrayList<String>) value;
     }
 
+    // How often the page was rebuilt (so a page that rebuilt itself on its return is not rebuilt twice)
+    private int mRefreshes = 0;
+
+    // Back from one of this page's sections on its own screen: a setting changed there also
+    // shows in "More on this page" here. This runs after the page's own onResume(), and only
+    // when that did not rebuild the page already.
+    @Override
+    protected void onBackFromSection() {
+        final int before = mRefreshes;
+        android.view.View view = getView();
+        if (view == null) return;
+        view.post(() -> {
+            if (isAdded() && mRefreshes == before) refresh();
+        });
+    }
+
     // Rebuild the page after a change. The rows are rebuilt inside the screen the list already
     // shows: a new screen would give the list a new adapter, and it would jump back to the top.
     // This way the list only hears "everything changed" and keeps its place. The page stays
     // as it was arranged: on the same single section, folded or showing everything.
     protected void refresh() {
         if (!isAdded()) return;
+        mRefreshes++;
         PreferenceScreen screen = getPreferenceScreen();
         if (screen == null) {
             screen = getPreferenceManager().createPreferenceScreen(requireContext());

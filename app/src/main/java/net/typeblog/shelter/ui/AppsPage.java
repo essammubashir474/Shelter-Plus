@@ -55,7 +55,7 @@ public class AppsPage extends PlusPage {
     // The same text as the Apps card on the Plus tab
     @Override
     protected CharSequence titleText() {
-        return ShortText.pick(requireContext(), R.string.apps_title_short, R.string.hub_apps);
+        return ShortText.pick(requireContext(), R.string.hub_apps_short, R.string.hub_apps);
     }
 
     // The everyday sections; the others are listed under "More on this page"

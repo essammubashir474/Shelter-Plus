@@ -49,6 +49,12 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         return R.string.settings_page_automation;
     }
 
+    // The same name as the Plus tab card, "Auto-freeze and rules"
+    @Override
+    protected CharSequence titleText() {
+        return ShortText.pick(requireContext(), R.string.hub_automation_short, R.string.settings_page_automation);
+    }
+
     @Override
     protected int pageColor() {
         return R.color.cat_automation;

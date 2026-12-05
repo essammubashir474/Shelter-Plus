@@ -75,10 +75,6 @@
     <string name="guide_goal_strict_on_short">Turned on for you: new apps get no camera, microphone or location</string>
     <!-- max 160: explanation behind the (i) of the "Optional" section -->
     <string name="guide_goal_optional_note">These steps have nothing to tick. Look at them whenever you like.</string>
-    <!-- max 32: last row of the checklist; opens Help at "Getting started" -->
-    <string name="guide_goal_words">Words Shelter uses</string>
-    <!-- max 70 -->
-    <string name="guide_goal_words_desc">Work profile, freeze, pause, mode: what they mean</string>
 
     <string name="guide_step_dual">Clone the app into the work profile</string>
     <string name="guide_step_dual_desc">Two Accounts: WhatsApp, Telegram and other apps in one tap</string>

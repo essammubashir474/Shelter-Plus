@@ -239,8 +239,6 @@
          budget: "max N" is the most characters that fit. ==== -->
 
     <!-- The Plus tab's "Internet and ads" card: the work profile's network page -->
-    <!-- max 22: title of the page; the same text as its card on the Plus tab -->
-    <string name="net_title_short">Internet and ads</string>
     <!-- max 90: the sentence at the top of the page -->
     <string name="net_lead">Block ads and trackers, or cut work apps off the internet.</string>
     <!-- max 20: state on that page (and on More network controls) -->

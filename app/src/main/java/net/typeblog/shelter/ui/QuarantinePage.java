@@ -31,6 +31,12 @@ public class QuarantinePage extends PlusPage {
         return R.string.hub_quarantine;
     }
 
+    // The same name as the Plus tab card, "Untrusted apps"
+    @Override
+    protected CharSequence titleText() {
+        return ShortText.pick(requireContext(), R.string.hub_quarantine_short, R.string.hub_quarantine);
+    }
+
     @Override
     protected int pageColor() {
         return R.color.cat_quarantine;
