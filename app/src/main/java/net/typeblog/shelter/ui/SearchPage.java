@@ -57,7 +57,9 @@ public class SearchPage extends Fragment {
             summary = e.summary == R.string.links_desc ? AutomationFragment.linksDesc(c).toString()
                     : e.summary != 0 ? c.getString(e.summary) : "";
             String section = e.section != 0 ? c.getString(e.section) : "";
-            String pageTitle = e.pageTitle != 0 ? c.getString(e.pageTitle) : "";
+            // The page of all settings is named as its own title says ("All settings")
+            String pageTitle = e.pageTitle == R.string.settings ? SettingsFragment.title(c).toString()
+                    : e.pageTitle != 0 ? c.getString(e.pageTitle) : "";
             page = section.isEmpty() || pageTitle.isEmpty() ? pageTitle + section
                     : c.getString(R.string.search_crumb, pageTitle, section);
             haystack = fold(title + " " + summary + " " + pageTitle + " " + section);
@@ -222,10 +224,10 @@ public class SearchPage extends Fragment {
                 .instantiate(requireContext().getClassLoader(), "net.typeblog.shelter.ui." + h.entry.page);
         Bundle args = new Bundle();
         args.putInt(ARG_HIGHLIGHT, h.entry.title);
-        page.setArguments(args);
-        if (getActivity() instanceof SettingsActivity) ((SettingsActivity) getActivity()).openPage(page);
         // Where to point when the page does not show that row right now
         args.putInt(ARG_HIGHLIGHT_SECTION, h.entry.section);
+        page.setArguments(args);
+        if (getActivity() instanceof SettingsActivity) ((SettingsActivity) getActivity()).openPage(page);
     }
 
     private final class Adapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -293,11 +295,11 @@ public class SearchPage extends Fragment {
         Bundle args = f.getArguments();
         if (args == null || args.getInt(ARG_HIGHLIGHT, 0) == 0) return;
         int id = args.getInt(ARG_HIGHLIGHT);
-        args.remove(ARG_HIGHLIGHT);
-        String title = f.getString(id);
         int section = args.getInt(ARG_HIGHLIGHT_SECTION, 0);
-        tryHighlight(f, title, section == 0 ? null : f.getString(section), 0);
+        args.remove(ARG_HIGHLIGHT);
         args.remove(ARG_HIGHLIGHT_SECTION);
+        String title = f.getString(id);
+        tryHighlight(f, title, section == 0 ? null : f.getString(section), 0);
     }
 
     // section: the title of the row's section, or null. A page shows some rows only once

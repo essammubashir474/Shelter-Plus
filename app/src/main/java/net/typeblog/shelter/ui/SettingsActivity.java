@@ -80,7 +80,7 @@ public class SettingsActivity extends AppCompatActivity
                 .commit();
         getSupportFragmentManager().addOnBackStackChangedListener(() -> {
             if (getSupportFragmentManager().getBackStackEntryCount() == 0 && isSettingsRoot) {
-                setTitle(R.string.settings);
+                setTitle(SettingsFragment.title(this));
             }
             invalidateOptionsMenu();
         });

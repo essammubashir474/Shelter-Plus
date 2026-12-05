@@ -79,6 +79,12 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         SearchPage.highlight(this);
     }
 
+    // The page's name: "All settings", as on its row on the Plus tab (where this language has
+    // that text; else the old "Settings")
+    static CharSequence title(Context context) {
+        return ShortText.pick(context, R.string.hub_settings, R.string.settings);
+    }
+
     // Shelter Plus: coloured icon tiles for every row of this page, and the full explanation of
     // the rows that show a short description (read on a long press)
     private void decorate() {
@@ -112,6 +118,23 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             if (p == null) continue;
             p.setIcon(SettingsStyle.tile(requireContext(), (Integer) row[1], (Integer) row[2]));
             if ((Integer) row[3] != 0) p.getExtras().putCharSequence(SettingsStyle.EXTRA_DETAILS, getText((Integer) row[3]));
+        }
+        // The same name as the page the row opens and as its card on the Plus tab ("Auto Freeze
+        // and rules"); the search still finds it by the old one
+        androidx.preference.Preference automation = findPreference("settings_page_automation");
+        if (automation != null && ShortText.pickRes(requireContext(), R.string.hub_automation_short,
+                R.string.settings_page_automation) == R.string.hub_automation_short) {
+            automation.getExtras().putCharSequence(WorkSettingsFragments.Base.EXTRA_SEARCH_TITLE,
+                    getText(R.string.settings_page_automation));
+            automation.setTitle(R.string.hub_automation_short);
+        }
+        // Section titles start at the edge of the cards, as on every other page (they started
+        // above the rows' text, further in)
+        androidx.preference.PreferenceScreen screen = getPreferenceScreen();
+        for (int i = 0; screen != null && i < screen.getPreferenceCount(); i++) {
+            if (screen.getPreference(i) instanceof androidx.preference.PreferenceCategory) {
+                screen.getPreference(i).setIconSpaceReserved(false);
+            }
         }
         androidx.preference.Preference search = findPreference("settings_search");
         if (search != null) {
@@ -230,7 +253,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     public void onResume() {
         super.onResume();
         // Also when the settings search opened this page on top of itself
-        requireActivity().setTitle(R.string.settings);
+        requireActivity().setTitle(title(requireContext()));
 
         // Update all preferences that may change when returning
         // i.e. preferences that open another dialog for picking
