@@ -46,12 +46,60 @@ public class NotificationsPage extends PlusPage {
         return R.color.cat_notifications;
     }
 
-    private String mSearch = "";
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_notifications;
+    }
+
+    // The everyday sections; the others are listed under "More on this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.notif_watch, R.string.notif_mute};
+    }
+
+    // The search in the history; kept in the arguments of the history's own screen
+    private static final String ARG_SEARCH = "notif_search";
+    // How many history entries the page itself shows; the history's own screen shows them all
+    private static final int HISTORY_ON_PAGE = 5, HISTORY_MAX = 60;
+
+    private String mSearch = null;
+
+    // The states of the folded sections, worked out by build()
+    private boolean mHistoryOn = false;
+    private int mHistorySaved = 0, mBreakCount = 0;
+    private CharSequence mDigestStatus = null, mAwayStatus = null;
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.notif_history) {
+            return mHistoryOn ? getResources().getQuantityString(R.plurals.notif_history_status_n, mHistorySaved, mHistorySaved)
+                    : getString(R.string.plus_off);
+        }
+        if (section == R.string.fn_break) {
+            return mBreakCount == 0 ? getString(R.string.fn_break_status_none)
+                    : getResources().getQuantityString(R.plurals.fn_break_status_n, mBreakCount, mBreakCount);
+        }
+        if (section == R.string.fn_digest) return mDigestStatus;
+        if (section == R.string.fn_away) return mAwayStatus;
+        return null;
+    }
+
+    // A summary made from a format string: the shorter one where this language has it, the
+    // long one then kept as the row's details
+    private Preference formatSummary(Preference p, int shortRes, int longRes, Object... formatArgs) {
+        int shown = ShortText.pickRes(requireContext(), shortRes, longRes);
+        p.setSummary(getString(shown, formatArgs));
+        if (shown != longRes) details(p, getString(longRes, formatArgs));
+        return p;
+    }
 
     @Override
     protected void build(PreferenceScreen screen) {
+        if (mSearch == null) mSearch = getArguments() == null ? "" : getArguments().getString(ARG_SEARCH, "");
+        HeroPreference hero = hero(screen, R.string.notif_lead, R.string.notif_intro);
         Bundle n = work(PlusCommands.N_GET, null);
         if (n == null || !n.getBoolean("ok")) {
+            hero.status(getString(R.string.plus_work_unreachable_short), HeroPreference.TONE_ALERT);
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
@@ -59,18 +107,23 @@ public class NotificationsPage extends PlusPage {
         Bundle s = workQuiet(FeatNotify.STATUS, null);
         if (s != null && !s.getBoolean("ok")) s = null;
         List<App> apps = workApps();
-        text(screen, getString(R.string.notif_intro));
+        Set<String> muted = set(n.getStringArray("muted"));
+        String watchState = getString(n.getBoolean("relay") ? R.string.notif_status_watch_on : R.string.notif_status_watch_off);
+        hero.status(muted.isEmpty() ? watchState : watchState + " · "
+                + getResources().getQuantityString(R.plurals.notif_status_muted, muted.size(), muted.size()),
+                HeroPreference.TONE_NORMAL);
 
+        // Notification access for the work profile's Shelter: a row under the hero until given
         if (!n.getBoolean("access")) {
-            PreferenceCategory access = section(screen, R.string.notif_access);
-            item(access, R.string.notif_access_give, R.string.notif_access_desc, R.drawable.ic_p_privacy,
+            Preference need = needs(screen, R.string.plus_needs_notif_title, R.string.plus_needs_notif_why,
                     () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
-            text(access, getString(R.string.fn_access_needed_by));
+            details(need, getString(R.string.notif_access_desc) + "\n\n" + getString(R.string.fn_access_needed_by));
         }
 
         // ---- watch ----
         PreferenceCategory watch = section(screen, R.string.notif_watch);
-        toggle(watch, R.string.notif_relay, R.string.notif_relay_desc, R.drawable.ic_p_watch, n.getBoolean("relay"), value -> {
+        CheckBoxPreference relayPref = toggle(watch, R.string.notif_relay, R.string.notif_relay_desc,
+                R.string.notif_relay_desc_short, R.drawable.ic_p_watch, n.getBoolean("relay"), value -> {
             Bundle r = work(PlusCommands.N_SET, args("key", "relay", "value", value));
             if (value) ensureNotifications(null);
             if (value && !SettingsManager.getInstance().getScreenshotSyncEnabled()) {
@@ -78,10 +131,12 @@ public class NotificationsPage extends PlusPage {
             }
             return r != null && r.getBoolean("ok");
         });
+        retitle(relayPref, R.string.notif_relay_short);
         if (n.getBoolean("relay") && !n.getBoolean("link")) text(watch, getString(R.string.notif_relay_no_link));
         if (s != null) {
             boolean relay = n.getBoolean("relay");
-            toggle(watch, R.string.fn_replies, R.string.fn_replies_desc, R.drawable.ic_p_sms, s.getBoolean("watchReplies"), value -> {
+            toggle(watch, R.string.fn_replies, R.string.fn_replies_desc, R.string.fn_replies_desc_short,
+                    R.drawable.ic_p_sms, s.getBoolean("watchReplies"), value -> {
                 Bundle r = work(FeatNotify.WATCH_REPLIES, args("on", value));
                 if (value && !relay) message(getString(R.string.fn_replies), getString(R.string.fn_replies_needs_relay));
                 return succeeded(r);
@@ -92,14 +147,13 @@ public class NotificationsPage extends PlusPage {
 
         // ---- muted ----
         PreferenceCategory mute = section(screen, R.string.notif_mute);
-        Set<String> muted = set(n.getStringArray("muted"));
         item(mute, getString(R.string.notif_mute_apps), labels(apps, muted, 4), R.drawable.ic_p_notifications, () ->
                 pickWorkApps(getString(R.string.notif_mute_apps), muted, chosen -> {
                     for (String p : chosen) if (!muted.contains(p)) work(PlusCommands.N_MUTE, args("package", p, "on", true));
                     for (String p : muted) if (!chosen.contains(p)) work(PlusCommands.N_MUTE, args("package", p, "on", false));
                     refresh();
                 }));
-        text(mute, getString(R.string.notif_mute_desc));
+        note(mute, getString(R.string.notif_mute_desc));
 
         if (s != null) {
             buildBreakThrough(screen, s);
@@ -111,7 +165,10 @@ public class NotificationsPage extends PlusPage {
         }
 
         // ---- history ----
+        // Folded on the page: its own screen (this page showing only this section) is the
+        // history page, with the whole list
         PreferenceCategory hist = section(screen, R.string.notif_history);
+        mHistoryOn = n.getBoolean("history");
         toggle(hist, R.string.notif_history_keep, R.string.notif_history_keep_desc, R.drawable.ic_p_history,
                 n.getBoolean("history"), value -> {
                     Bundle r = work(PlusCommands.N_SET, args("key", "history", "value", value));
@@ -123,30 +180,42 @@ public class NotificationsPage extends PlusPage {
                     mSearch = t;
                     refresh();
                 }));
-        int shown = 0;
+        int limit = mOnly == R.string.notif_history ? HISTORY_MAX : HISTORY_ON_PAGE;
+        int shown = 0, found = 0;
+        mHistorySaved = 0;
         try {
             JSONArray items = new JSONArray(n.getString("items", "[]"));
+            mHistorySaved = items.length();
             DateFormat df = clockFormat(requireContext(), "yMd", false);
-            for (int i = 0; i < items.length() && shown < 60; i++) {
+            for (int i = 0; i < items.length() && found < HISTORY_MAX; i++) {
                 JSONObject o = items.getJSONObject(i);
                 String title = o.optString("t"), body = o.optString("b"), label = o.optString("l");
                 if (!mSearch.isEmpty()) {
                     String all = (label + " " + title + " " + body).toLowerCase();
                     if (!all.contains(mSearch.toLowerCase())) continue;
                 }
+                found++;
+                if (shown >= limit) continue;
                 item(hist, label + ": " + title, body + "\n" + df.format(new Date(o.optLong("w"))), 0, null);
                 shown++;
             }
         } catch (Exception e) {
             // Broken history shows as empty
         }
-        if (shown == 0) text(hist, getString(n.getBoolean("access") ? R.string.notif_history_empty : R.string.notif_history_no_access));
-        else item(hist, R.string.notif_history_clear, 0, R.drawable.ic_p_delete, () ->
-                confirm(getString(R.string.notif_history_clear), getString(R.string.fn_history_clear_confirm),
-                        getString(R.string.notif_history_clear), () -> {
-                            work(PlusCommands.N_CLEAR, null);
-                            refresh();
-                        }));
+        if (shown == 0) {
+            text(hist, getString(n.getBoolean("access") ? R.string.notif_history_empty : R.string.notif_history_no_access));
+        } else {
+            if (found > shown) {
+                item(hist, getResources().getQuantityString(R.plurals.plus_show_all_n, found, found), null,
+                        R.drawable.ic_p_list, this::openHistory);
+            }
+            item(hist, R.string.notif_history_clear, 0, R.drawable.ic_p_delete, () ->
+                    confirmDanger(getString(R.string.notif_history_clear), getString(R.string.fn_history_clear_confirm),
+                            getString(R.string.notif_history_clear), () -> {
+                                work(PlusCommands.N_CLEAR, null);
+                                refresh();
+                            }));
+        }
 
         // ---- help ----
         PreferenceCategory help = section(screen, R.string.notif_help);
@@ -175,6 +244,16 @@ public class NotificationsPage extends PlusPage {
 
     private static Set<String> set(String[] values) {
         return new HashSet<>(Arrays.asList(values == null ? new String[0] : values));
+    }
+
+    // The history on its own screen, with the whole list and the same search
+    private void openHistory() {
+        if (!(getActivity() instanceof SettingsActivity)) return;
+        NotificationsPage page = new NotificationsPage();
+        Bundle args = new Bundle();
+        args.putString(ARG_SEARCH, mSearch == null ? "" : mSearch);
+        page.setArguments(args);
+        ((SettingsActivity) getActivity()).openPage(only(page, R.string.notif_history));
     }
 
     // Ask the work profile something slow off the main thread, then continue on it
@@ -222,13 +301,14 @@ public class NotificationsPage extends PlusPage {
         Bundle list = s.getInt("wordCount") > 0 ? workQuiet(FeatNotify.BREAK_THROUGH_LIST, null) : null;
         String[] words = list != null && list.getBoolean("ok") ? list.getStringArray("words") : null;
         String joined = words == null ? "" : String.join(", ", words);
+        mBreakCount = words != null ? words.length : s.getInt("wordCount");
         item(cat, getString(R.string.fn_break_list), joined.isEmpty() ? getString(R.string.fn_break_none) : joined,
                 R.drawable.ic_p_contacts, () -> input(getString(R.string.fn_break_list), getString(R.string.fn_break_hint),
                         joined, false, t -> {
                             work(FeatNotify.BREAK_THROUGH, args("words", t));
                             refresh();
                         }));
-        text(cat, getString(R.string.fn_break_desc));
+        note(cat, getString(R.string.fn_break_desc));
     }
 
     // ---- 35: notification digest ----
@@ -237,15 +317,17 @@ public class NotificationsPage extends PlusPage {
         PreferenceCategory cat = section(screen, R.string.fn_digest);
         if (!s.getBoolean("digestSupported")) {
             text(cat, getString(R.string.fn_digest_needs_oreo));
+            mDigestStatus = getString(R.string.plus_needs_android, "8");
             return;
         }
         int[] minutes = s.getIntArray("digestMinutes");
         List<String> shown = new ArrayList<>();
         if (minutes != null) for (int m : minutes) shown.add(timeOfDay(m));
         String timesText = shown.isEmpty() ? getString(R.string.plus_none_chosen) : String.join(", ", shown);
+        mDigestStatus = s.getBoolean("digestOn") ? timesText : getString(R.string.plus_off);
         boolean all = s.getBoolean("digestAll");
         Set<String> chosen = set(s.getStringArray("digestApps"));
-        toggle(cat, getString(R.string.fn_digest_on), getString(R.string.fn_digest_on_desc, timesText),
+        CheckBoxPreference digestOn = toggle(cat, getString(R.string.fn_digest_on), null,
                 R.drawable.ic_p_schedule, s.getBoolean("digestOn"), value -> {
                     if (value && !all && chosen.isEmpty()) {
                         message(getString(R.string.fn_digest), getString(R.string.fn_digest_pick_first));
@@ -255,11 +337,14 @@ public class NotificationsPage extends PlusPage {
                     // permission as the profile owner already
                     return succeeded(work(FeatNotify.DIGEST, args("on", value)));
                 });
+        formatSummary(digestOn, R.string.fn_digest_on_desc_short, R.string.fn_digest_on_desc, timesText);
+        retitle(digestOn, R.string.fn_digest_on_short);
         item(cat, getString(R.string.fn_digest_apps), appsSummary(apps, all, chosen), R.drawable.ic_p_apps,
                 () -> chooseApps(getString(R.string.fn_digest_apps), all, chosen, FeatNotify.DIGEST));
         // Shelter can only put a notification away after Android has sounded and shown it: the
         // app's own notification settings can make it silent from the start
-        item(cat, R.string.fn_digest_silent, R.string.fn_digest_silent_desc, R.drawable.ic_p_notifications, () -> {
+        item(cat, R.string.fn_digest_silent, R.string.fn_digest_silent_desc, R.string.fn_digest_silent_desc_short,
+                R.drawable.ic_p_notifications, () -> {
             if (all || chosen.isEmpty()) {
                 pickOneWorkApp(getString(R.string.fn_digest_silent), this::openWorkAppNotifications);
                 return;
@@ -277,12 +362,14 @@ public class NotificationsPage extends PlusPage {
             Bundle byApp = s.getBundle("digestHeldApps");
             List<String> parts = new ArrayList<>();
             if (byApp != null) for (String k : byApp.keySet()) parts.add(getString(R.string.fn_digest_line, k, byApp.getInt(k)));
-            text(cat, getResources().getQuantityString(next <= 0 || android.text.format.DateUtils.isToday(next)
+            // What waits right now: a state, so it stays on the page however long the list
+            Preference waiting = text(cat, getResources().getQuantityString(next <= 0 || android.text.format.DateUtils.isToday(next)
                             ? R.plurals.fn_digest_waiting : R.plurals.fn_digest_waiting_tomorrow, held, held,
                     android.text.format.DateFormat.getTimeFormat(requireContext()).format(new Date(next)))
                     + (parts.isEmpty() ? "" : "\n" + String.join("\n", parts)));
+            waiting.getExtras().putBoolean(EXTRA_KEEP, true);
         }
-        text(cat, getString(R.string.fn_digest_desc));
+        note(cat, getString(R.string.fn_digest_desc));
     }
 
     // The work app's notification settings, inside the work profile
@@ -363,6 +450,7 @@ public class NotificationsPage extends PlusPage {
         boolean all = s.getBoolean("awayAll");
         Set<String> chosen = set(s.getStringArray("awayApps"));
         String text = s.getString("awayText", "");
+        mAwayStatus = getString(s.getBoolean("awayOn") ? R.string.plus_on : R.string.plus_off);
         // The groups toggle below saves without rebuilding the page, so the confirmation reads
         // its current state rather than the status loaded with the page
         CheckBoxPreference[] groupsPref = new CheckBoxPreference[1];
@@ -399,12 +487,12 @@ public class NotificationsPage extends PlusPage {
         item(cat, getString(R.string.fn_away_hours), hours, R.drawable.ic_p_work, () -> editWorkHours(s));
         item(cat, getString(R.string.fn_away_apps), appsSummary(apps, all, chosen), R.drawable.ic_p_apps,
                 () -> chooseApps(getString(R.string.fn_away_apps), all, chosen, FeatNotify.AWAY));
-        groupsPref[0] = toggle(cat, R.string.fn_away_groups, R.string.fn_away_groups_desc, R.drawable.ic_p_contacts,
-                s.getBoolean("awayGroups"), value -> succeeded(work(FeatNotify.AWAY, args("groups", value))));
+        groupsPref[0] = toggle(cat, R.string.fn_away_groups, R.string.fn_away_groups_desc, R.string.fn_away_groups_desc_short,
+                R.drawable.ic_p_contacts, s.getBoolean("awayGroups"), value -> succeeded(work(FeatNotify.AWAY, args("groups", value))));
         int today = s.getInt("awayToday");
         item(cat, getString(R.string.fn_away_log), getResources().getQuantityString(R.plurals.fn_away_log_today, today, today),
                 R.drawable.ic_p_history, this::showAwayLog);
-        text(cat, getString(R.string.fn_away_desc));
+        note(cat, getString(R.string.fn_away_desc));
     }
 
     private void editWorkHours(Bundle s) {
@@ -473,19 +561,22 @@ public class NotificationsPage extends PlusPage {
                 toast(getString(R.string.settings_screen_unavailable));
             }
         });
-        text(cat, getString(R.string.fn_sound_desc));
+        note(cat, getString(R.string.fn_sound_desc));
         // Looking up the sounds' names reads the media store: not on the main thread
         inBackground(() -> workQuiet(FeatNotify.SOUND, null), r -> {
             mSound = r != null && r.getBoolean("ok") ? r : null;
             if (mSound == null) {
-                notification.setSummary(getString(R.string.plus_work_unreachable));
-                ringtone.setSummary(getString(R.string.plus_work_unreachable));
+                notification.setSummary(getString(R.string.plus_work_unreachable_short));
+                ringtone.setSummary(getString(R.string.plus_work_unreachable_short));
+                rearrange();
                 return;
             }
             String follows = mSound.containsKey("followsPersonal") && mSound.getBoolean("followsPersonal")
-                    ? "\n" + getString(R.string.fn_sound_follows) : "";
+                    ? " · " + getString(R.string.fn_sound_follows) : "";
             notification.setSummary(soundName(mSound.getString("notificationTitle", "")) + follows);
             ringtone.setSummary(soundName(mSound.getString("ringtoneTitle", "")) + follows);
+            // The section's state under "More on this page" is the sound's name
+            rearrange();
         });
     }
 
@@ -619,7 +710,8 @@ public class NotificationsPage extends PlusPage {
 
     private void buildMedia(PreferenceScreen screen, Bundle s, boolean link) {
         PreferenceCategory cat = section(screen, R.string.fn_media);
-        toggle(cat, R.string.fn_media_on, R.string.fn_media_on_desc, R.drawable.ic_p_play, s.getBoolean("media"), value -> {
+        CheckBoxPreference media = toggle(cat, R.string.fn_media_on, R.string.fn_media_on_desc, R.string.fn_media_on_desc_short,
+                R.drawable.ic_p_play, s.getBoolean("media"), value -> {
             Bundle r = work(FeatNotify.MEDIA, args("on", value));
             // The player is a notification of the personal profile's Shelter
             if (value) ensureNotifications(null);
@@ -628,6 +720,7 @@ public class NotificationsPage extends PlusPage {
             }
             return succeeded(r);
         });
+        retitle(media, R.string.fn_media_on_short);
         if (s.getBoolean("media") && !link) text(cat, getString(R.string.notif_relay_no_link));
     }
 }

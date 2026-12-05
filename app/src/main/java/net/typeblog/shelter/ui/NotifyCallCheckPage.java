@@ -5,6 +5,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 
+import androidx.core.text.BidiFormatter;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -37,8 +38,29 @@ public class NotifyCallCheckPage extends PlusPage {
         return R.color.cat_notifications;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_health;
+    }
+
+    // What needs a fix is open; what is fine is listed under "More on this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.fn_call_bad, R.string.fn_call_warn};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.fn_call_ok && mPassed > 0) {
+            return getResources().getQuantityString(R.plurals.fn_call_status_ok_n, mPassed, mPassed);
+        }
+        return null;
+    }
+
     private Bundle mResult;
     private boolean mChecking = false, mRecheck = false;
+    // Checks that found nothing wrong
+    private int mPassed = 0;
 
     private String pkg() {
         return getArguments() == null ? "" : getArguments().getString(ARG_PACKAGE, "");
@@ -61,8 +83,10 @@ public class NotifyCallCheckPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
+        HeroPreference hero = hero(screen, getText(R.string.fn_call_lead), null);
+        mPassed = 0;
         if (mResult == null) {
-            text(screen, getString(R.string.fn_call_checking));
+            hero.status(getString(R.string.fn_call_checking), HeroPreference.TONE_NORMAL);
             if (mChecking) return;
             mChecking = true;
             String pkg = pkg();
@@ -80,14 +104,20 @@ public class NotifyCallCheckPage extends PlusPage {
             }).start();
             return;
         }
+        hero.button(getString(R.string.fn_call_hero_again), this::recheck);
         if (!mResult.getBoolean("ok")) {
+            hero.status(getString(R.string.fn_call_status_failed), HeroPreference.TONE_ALERT);
             text(screen, mResult.getString("error", getString(R.string.plus_work_unreachable)));
             item(screen, R.string.fn_call_again, 0, R.drawable.ic_p_undo, this::recheck);
             return;
         }
-        String label = mResult.getString("label", pkg());
+        String label = BidiFormatter.getInstance().unicodeWrap(mResult.getString("label", pkg()));
         int problems = mResult.getInt("problems");
-        text(screen, problems == 0 ? getString(R.string.fn_call_intro_fine, label)
+        // The verdict in a few words; the whole sentence is behind Learn more
+        hero.status(problems == 0 ? getString(R.string.fn_call_status_fine, label)
+                        : getResources().getQuantityString(R.plurals.fn_call_status_problems, problems, label, problems),
+                problems == 0 ? HeroPreference.TONE_GOOD : HeroPreference.TONE_ALERT);
+        hero.learnMore(problems == 0 ? getString(R.string.fn_call_intro_fine, label)
                 : getResources().getQuantityString(R.plurals.fn_call_intro_problems, problems, label, problems));
 
         String[] ids = arr("checks"), states = arr("states"), fixes = arr("fixes"), details = arr("details");
@@ -107,6 +137,7 @@ public class NotifyCallCheckPage extends PlusPage {
                 case "ok":
                     if (ok == null) ok = section(screen, R.string.fn_call_ok);
                     into = ok;
+                    mPassed++;
                     break;
                 default:
                     if (info == null) info = section(screen, R.string.fn_call_info);
