@@ -2327,15 +2327,30 @@ public class WorkSettingsFragments {
                 toast(getString(R.string.network_no_ca));
                 return;
             }
-            new AlertDialog.Builder(requireContext())
+            AlertDialog list = new AlertDialog.Builder(requireContext())
                     .setTitle(R.string.network_installed_ca)
                     .setItems(subjects.toArray(new String[0]), null)
-                    .setNegativeButton(R.string.network_remove_all_ca, (dialog, which) -> {
+                    .setNegativeButton(R.string.network_remove_all_ca, (dialog, which) -> confirmRemoveCerts())
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            // The button that removes is red too
+            android.widget.Button remove = list.getButton(AlertDialog.BUTTON_NEGATIVE);
+            if (remove != null) remove.setTextColor(PlusDialogs.accentText(requireContext(), PlusDialogs.DANGER));
+        }
+
+        // Removing every certificate cannot be taken back here: the red window, as for the other
+        // things that delete or remove (PlusPage.confirmDanger)
+        private void confirmRemoveCerts() {
+            if (!isAdded()) return;
+            AlertDialog shown = PlusDialogs.card(requireContext(), R.drawable.ic_p_warning, PlusDialogs.DANGER,
+                            getString(R.string.network_remove_all_ca_title), getString(R.string.network_remove_all_ca_confirm))
+                    .setPositiveButton(R.string.network_remove_all_ca, (d, w) -> {
                         call(ServiceCommands.REMOVE_CA_CERTS, null, true);
                         updateCertSummary();
                     })
-                    .setPositiveButton(android.R.string.ok, null)
+                    .setNegativeButton(android.R.string.cancel, null)
                     .show();
+            PlusDialogs.danger(shown);
         }
 
         private void onCertPicked(Uri uri) {

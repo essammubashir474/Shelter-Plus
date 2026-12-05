@@ -238,6 +238,9 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     </plurals>
     <string name="network_no_ca">No certificate has been installed.</string>
     <string name="network_remove_all_ca">Remove all</string>
+    <!-- The red window before all certificates of the work profile are removed -->
+    <string name="network_remove_all_ca_title">Remove all certificates?</string>
+    <string name="network_remove_all_ca_confirm">Work apps will stop trusting them. Apps that need them, such as a work VPN or work email, may stop connecting. To get one back, install its file again.</string>
     <string name="network_ca_too_large">That file is too large to be a certificate.</string>
     <string name="network_ca_installed">Installed: %s</string>
 
