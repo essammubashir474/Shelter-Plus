@@ -66,8 +66,17 @@ public class NotificationsPage extends PlusPage {
 
     // The states of the folded sections, worked out by build()
     private boolean mHistoryOn = false;
-    private int mHistorySaved = 0, mBreakCount = 0;
+    private int mHistorySaved = 0, mBreakCount = 0, mMutedCount = 0;
     private CharSequence mDigestStatus = null, mAwayStatus = null;
+
+    // The hero's state: whether work notifications reach the watch, and how many apps are muted
+    private void showState(boolean relay) {
+        if (mHero == null) return;
+        String watchState = getString(relay ? R.string.notif_status_watch_on : R.string.notif_status_watch_off);
+        mHero.status(mMutedCount == 0 ? watchState : watchState + " · "
+                        + getResources().getQuantityString(R.plurals.notif_status_muted, mMutedCount, mMutedCount),
+                HeroPreference.TONE_NORMAL);
+    }
 
     @Override
     protected CharSequence sectionStatus(int section, PreferenceCategory category) {
@@ -108,10 +117,8 @@ public class NotificationsPage extends PlusPage {
         if (s != null && !s.getBoolean("ok")) s = null;
         List<App> apps = workApps();
         Set<String> muted = set(n.getStringArray("muted"));
-        String watchState = getString(n.getBoolean("relay") ? R.string.notif_status_watch_on : R.string.notif_status_watch_off);
-        hero.status(muted.isEmpty() ? watchState : watchState + " · "
-                + getResources().getQuantityString(R.plurals.notif_status_muted, muted.size(), muted.size()),
-                HeroPreference.TONE_NORMAL);
+        mMutedCount = muted.size();
+        showState(n.getBoolean("relay"));
 
         // Notification access for the work profile's Shelter: a row under the hero until given
         if (!n.getBoolean("access")) {
@@ -129,7 +136,9 @@ public class NotificationsPage extends PlusPage {
             if (value && !SettingsManager.getInstance().getScreenshotSyncEnabled()) {
                 message(getString(R.string.notif_relay), getString(R.string.notif_relay_needs_sync));
             }
-            return r != null && r.getBoolean("ok");
+            boolean done = r != null && r.getBoolean("ok");
+            if (done) showState(value);
+            return done;
         });
         retitle(relayPref, R.string.notif_relay_short);
         if (n.getBoolean("relay") && !n.getBoolean("link")) text(watch, getString(R.string.notif_relay_no_link));
@@ -172,7 +181,12 @@ public class NotificationsPage extends PlusPage {
         toggle(hist, R.string.notif_history_keep, R.string.notif_history_keep_desc, R.drawable.ic_p_history,
                 n.getBoolean("history"), value -> {
                     Bundle r = work(PlusCommands.N_SET, args("key", "history", "value", value));
-                    return r != null && r.getBoolean("ok");
+                    boolean done = r != null && r.getBoolean("ok");
+                    if (done) {
+                        mHistoryOn = value;
+                        rearrange();
+                    }
+                    return done;
                 });
         item(hist, getString(R.string.notif_search), mSearch.isEmpty() ? getString(R.string.notif_search_desc)
                 : getString(R.string.notif_search_for, mSearch), R.drawable.ic_p_search, () ->
