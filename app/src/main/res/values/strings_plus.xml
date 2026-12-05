@@ -193,6 +193,7 @@
     <string name="policy_block_outgoing_calls_desc">Work apps cannot start phone calls</string>
     <string name="quarantine_lockdown_note">Blocking SMS and USB file transfer was tried too: Android allows those only on phones a company owns. Work apps cannot read your SMS anyway.</string>
     <string name="quarantine_inspect">Look closer</string>
+    <!-- max 50: state of the "Look closer" section in "More on this page" -->
     <string name="quarantine_inspect_status">Permissions, trackers and internet use</string>
     <string name="quarantine_overview">What work apps may use</string>
     <string name="quarantine_overview_desc">Every work app and what it may use. Refuse in one tap</string>
@@ -242,7 +243,9 @@
     <string name="trackers_stats">Analytics and profiling: %1$s</string>
     <string name="trackers_crash">Crash reports: %1$s</string>
     <string name="trackers_next">What you can do</string>
+    <!-- max 50: state of the "What you can do" section in "More on this page" -->
     <string name="trackers_next_status">Wall off apps, cut the internet, block ads</string>
+    <!-- max 200: %1$s: names of apps whose files could not be read -->
     <string name="trackers_not_checked">Could not check: %1$s</string>
     <string name="trackers_next_desc">Add a tracker-heavy app to your untrusted apps (its quarantine walls it off), give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page.</string>
 
@@ -433,11 +436,13 @@
     <string name="dual_set_driver">Drivers and delivery</string>
     <string name="dual_set_games">Games</string>
     <string name="dual_set_none">None of these apps is on your phone</string>
+    <!-- max 90 -->
     <string name="dual_set_none_all">None of the apps in these sets is on your phone yet.</string>
     <string name="dual_set_all_there">All of yours are already in the work profile</string>
     <string name="dual_set_offer">Can be added: %1$s</string>
     <string name="dual_clone_chosen">Clone</string>
     <string name="dual_labels">Telling the two copies apart</string>
+    <!-- max 50: state of the "Telling the two copies apart" section -->
     <string name="dual_labels_status">Names and shortcuts for the second copy</string>
     <string name="dual_label_add">Give a work copy a name</string>
     <string name="dual_label_add_desc">Shown next to its name in Shelter, for example \"WhatsApp (shop)\"</string>
@@ -630,6 +635,7 @@
     <string name="update_auto">Check once a day</string>
     <string name="update_auto_desc">A notification tells you when there is a new version. Off: Shelter only checks when you tap \"Check\".</string>
     <string name="update_other">Other ways</string>
+    <!-- max 50: state of the "Other ways" section -->
     <string name="update_other_status">Obtainium or the releases page</string>
     <string name="update_obtainium">Get updates with Obtainium</string>
     <string name="update_obtainium_desc">Obtainium is a free app that keeps apps from GitHub up to date</string>
@@ -660,6 +666,7 @@
     <string name="health_profile_bad">Shelter cannot reach the work profile. Open the Work tab once, or restart the phone.</string>
     <string name="health_restart">Restart after an update</string>
     <string name="health_restart_desc">After an update, some lock settings need one restart of the phone.</string>
+    <!-- max 120: a window -->
     <string name="health_restart_fix">Restart your phone once. Then check again.</string>
     <string name="health_shizuku">Shizuku</string>
     <string name="health_shizuku_ok">Running.</string>
@@ -738,7 +745,9 @@
     </string-array>
     <string name="help_recipes">Recipes for MacroDroid and Tasker</string>
     <string name="help_recipes_more">Ready-made automation ideas</string>
+    <!-- max 50: state of the Recipes section in "More on this page" -->
     <string name="help_recipes_status">Ideas for automation apps</string>
+    <!-- max 50: state of the Community section in "More on this page" -->
     <string name="help_community_status">Report a problem, translate, credits</string>
     <string name="help_recipes_more_desc">Ideas that use Shelter\'s plugin and conditions</string>
     <string name="help_recipes_text">• Arriving at the office (Wi-Fi network): Shelter plugin, \"Unfreeze a group\": Work. Leaving: \"Freeze a group\".\n• Car Bluetooth connected: unfreeze your navigation app in the work profile.\n• Bedtime (time 23:00): \"Freeze the Auto Freeze list and lock\".\n• While Shelter\'s condition \"Focus session running\" is true: turn on Do Not Disturb.\n• While Shelter\'s condition \"Mode is Work\": switch your ringtone to vibrate.\n• Phone charging at night: freeze every work app; unplugged in the morning: unfreeze everything.\n\nShelter can also do most of these alone: Automation, Rules.</string>
@@ -787,7 +796,9 @@
 
     <!-- Manage page -->
     <string name="manage_dates">Installed and updated</string>
-    <string name="manage_dates_line">Installed on %1$s, last updated on %2$s</string>
+    <string name="manage_dates_line">Added to the work profile on %1$s · App updated on %2$s</string>
+    <!-- max 70: %1$s: a date -->
+    <string name="manage_dates_added">Added to the work profile on %1$s</string>
     <string name="manage_trackers_tap">Tap to look for advertising and analytics libraries</string>
     <string name="manage_trackers_none">No known trackers</string>
 
@@ -905,6 +916,7 @@
     <string name="files_copied">Copied: %1$d. Failed: %2$d.</string>
     <string name="files_moved">Moved: %1$d. Failed: %2$d (those stayed where they were).</string>
     <string name="files_shortcuts">Shortcuts</string>
+    <!-- max 50: state of the Shortcuts section in "More on this page" -->
     <string name="files_shortcuts_status">Work downloads on your home screen</string>
     <string name="files_downloads_shortcut">Put \"Work downloads\" on the home screen</string>
     <string name="files_downloads_shortcut_desc">Opens the Download folder of the work profile in one tap</string>
@@ -977,7 +989,9 @@
     <string name="settings_donate_desc">Buy me a coffee, or support it every month</string>
     <string name="settings_donate_kofi_url" translatable="false">https://ko-fi.com/essam474</string>
     <string name="settings_donate_liberapay_url" translatable="false">https://liberapay.com/essam474</string>
+    <!-- max 40: under "Ko-fi" in the support window -->
     <string name="settings_donate_kofi_desc">One-time gift</string>
+    <!-- max 40: under "Liberapay" in the support window -->
     <string name="settings_donate_liberapay_desc">Small monthly gift</string>
     <string name="hub_guide_desc">Set up by goal, country and trip packs, what Shelter does</string>
 </resources>

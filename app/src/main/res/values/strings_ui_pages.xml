@@ -131,7 +131,7 @@
 
     <!-- ==== What work apps may use (permissions) ==== -->
     <!-- max 90 -->
-    <string name="permissions_lead">Tap an app to stop it using your camera, contacts and more.</string>
+    <string name="permissions_lead">Choose an app to stop it using your camera, contacts and more.</string>
     <!-- max 24: title bar of the page "What work apps may use" -->
     <string name="permissions_title_short">App permissions</string>
     <!-- max 40: hero status -->

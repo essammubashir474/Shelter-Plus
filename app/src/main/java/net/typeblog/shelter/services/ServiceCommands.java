@@ -800,6 +800,7 @@ public class ServiceCommands {
         result.putBoolean("hidden", dpm.isApplicationHidden(admin, pkg));
         result.putBoolean("suspended", (info.applicationInfo.flags & ApplicationInfo.FLAG_SUSPENDED) != 0);
         result.putBoolean("system", (info.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0);
+        result.putBoolean("updatedSystem", (info.applicationInfo.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0);
         result.putBoolean("uninstallBlocked", dpm.isUninstallBlocked(admin, pkg));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             Set<String> calendar = dpm.getCrossProfileCalendarPackages(admin);

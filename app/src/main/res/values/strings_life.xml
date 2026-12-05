@@ -113,7 +113,9 @@
     <string name="life_sim_intro">Many bank, wallet and payment apps (UPI apps in India, for example) tie your account to the SIM by sending an SMS from the phone. Inside a work profile that SMS often cannot be sent, and setup fails.</string>
     <string name="life_sim_blocked">This phone does not let the work profile send SMS at all. Keep these apps in the personal profile.</string>
     <string name="life_sim_none">No app in the work profile asks to send SMS.</string>
+    <!-- max 70 -->
     <string name="life_sim_no_banks">No bank app in the work profile checks the SIM</string>
+    <!-- max 40: a row that lists the other apps that may send SMS -->
     <string name="life_sim_others">Other apps that can send SMS</string>
     <string name="life_sim_links">Send their SMS from the personal Messages app</string>
     <string name="life_sim_links_desc">Text message, phone, map and e-mail links from work apps open in personal apps. Apps that ask the Messages app to send their check then work: you press send in the personal Messages app, from the SIM.</string>

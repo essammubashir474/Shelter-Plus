@@ -145,6 +145,7 @@
     <string name="appcare_bucket_rare">Rare: hardly used, held back a lot</string>
     <string name="appcare_bucket_restricted">Restricted: held back the most (Android 11 or later)</string>
     <string name="appcare_bucket_too_old">This needs Android 9 or later, and Android 11 or later for the restricted group.</string>
+    <!-- max 200: a window. %1$s: an app's name -->
     <string name="appcare_bucket_kept_alive">%1$s is under Keep alive, so Android lets it run whenever it wants. Take it out of Keep alive first.</string>
     <string name="appcare_stop_all">Stop all work apps</string>
     <string name="appcare_stop_all_desc">Closes the apps you put into the work profile, except the ones under Keep alive. Needs Shizuku.</string>
