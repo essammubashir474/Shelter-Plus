@@ -94,8 +94,7 @@
 
     <!-- Görünüm -->
     <string name="look_lists_short">Listeler ve sayfalar</string>
-    <string name="look_simple_short">Sade Plus sekmesi</string>
-    <string name="look_simple_desc_v2">Plus sekmesindeki gruplar daraltılmış başlar</string>
+    <string name="look_simple_desc_v2">Listelerde yalnızca adlar; Plus sekmesindeki gruplar daraltılmış başlar</string>
     <string name="look_fold">Uzun sayfaları daralt</string>
     <string name="look_fold_desc">Önce ana ayarları, gerisini liste olarak göster</string>
     <string name="look_banners_short">Liste ipuçlarını yeniden göster</string>

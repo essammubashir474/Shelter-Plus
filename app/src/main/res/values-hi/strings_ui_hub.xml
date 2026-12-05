@@ -94,8 +94,7 @@
 
     <!-- रंग-रूप -->
     <string name="look_lists_short">सूचियां और पेज</string>
-    <string name="look_simple_short">सरल Plus टैब</string>
-    <string name="look_simple_desc_v2">Plus टैब पर ग्रुप समेटे हुए शुरू होते हैं</string>
+    <string name="look_simple_desc_v2">सूचियों में सिर्फ़ ऐप के नाम; Plus टैब के ग्रुप समेटे हुए शुरू होते हैं</string>
     <string name="look_fold">लंबे पेज समेटें</string>
     <string name="look_fold_desc">पहले मुख्य सेटिंग दिखाएं, बाकी सूची के रूप में</string>
     <string name="look_banners_short">सूची की टिप्स फिर दिखाएं</string>

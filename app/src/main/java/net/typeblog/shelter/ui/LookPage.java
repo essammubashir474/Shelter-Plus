@@ -83,15 +83,14 @@ public class LookPage extends PlusPage {
 
         // ---- lists, the Plus tab and the pages ----
         PreferenceCategory lists = section(screen, R.string.look_lists, R.string.look_lists_short);
-        // Simple view now folds the Plus tab's groups: the old description (fewer cards) is not
-        // kept as the details where the new one is shown
+        // Simple view: the app lists show names only and the Plus tab's groups start folded.
+        // The old description (fewer cards) is not kept as the details where the new one is shown.
         CheckBoxPreference simple = toggle(lists, R.string.look_simple, R.string.look_simple_desc,
                 R.string.look_simple_desc_v2, R.drawable.ic_p_home, ListStyle.simple(), local(ListStyle.PREF_SIMPLE));
         if (ShortText.pickRes(requireContext(), R.string.look_simple_desc_v2, R.string.look_simple_desc)
                 == R.string.look_simple_desc_v2) {
             details(simple, (CharSequence) null);
         }
-        retitle(simple, R.string.look_simple_short);
         // Fold long pages: the main settings of a page first, the rest listed under it
         toggle(lists, R.string.look_fold, R.string.look_fold_desc, R.drawable.ic_p_list,
                 store().getBoolean(PREF_FOLD, true), value -> {

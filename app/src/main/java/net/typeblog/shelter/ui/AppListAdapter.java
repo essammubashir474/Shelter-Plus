@@ -268,7 +268,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     private boolean mGrid = false;
     private boolean mCompact = false;
 
-    void setStyle(boolean remote, boolean grid, boolean compact) {
+    void setStyle(boolean remote, boolean grid, boolean compact, boolean namesOnly) {
         mRemote = remote;
         mGrid = grid;
         mCompact = compact;
@@ -276,11 +276,14 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
 
     ApplicationInfoWrapper getItem(int position) {
         return position >= 0 && position < mList.size() ? mList.get(position) : null;
+    // Rows show the app's name without its package name (simple view)
+    private boolean mNamesOnly = false;
     }
     private boolean mMultiSelectMode = false;
     private List<Integer> mSelectedIndices = new ArrayList<>();
 
     AppListAdapter(IShelterService service, Drawable defaultIcon) {
+        mNamesOnly = namesOnly;
         mService = service;
         mDefaultIcon = defaultIcon;
     }
@@ -442,3 +445,15 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
         holder.setIndex(-1);
     }
 }
+        } else if (!mGrid && mNamesOnly) {
+            // Simple view: the app's name alone, in the middle of the row. The technical name
+            // under it (com.example.app) tells a new user nothing; the app's page still shows it.
+            view.findViewById(R.id.list_app_package).setVisibility(View.GONE);
+            View title = view.findViewById(R.id.list_app_title);
+            if (title.getLayoutParams() instanceof androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) {
+                androidx.constraintlayout.widget.ConstraintLayout.LayoutParams lp =
+                        (androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) title.getLayoutParams();
+                lp.bottomToBottom = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID;
+                lp.bottomMargin = lp.topMargin;
+                title.setLayoutParams(lp);
+            }

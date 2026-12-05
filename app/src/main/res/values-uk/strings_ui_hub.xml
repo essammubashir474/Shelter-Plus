@@ -98,8 +98,7 @@
 
     <!-- Вигляд і стиль -->
     <string name="look_lists_short">Списки й сторінки</string>
-    <string name="look_simple_short">Проста вкладка Plus</string>
-    <string name="look_simple_desc_v2">Групи на вкладці Plus спершу згорнуті</string>
+    <string name="look_simple_desc_v2">У списках лише назви програм; групи на вкладці Plus спершу згорнуті</string>
     <string name="look_fold">Згортати довгі сторінки</string>
     <string name="look_fold_desc">Спершу головні налаштування, решта — списком</string>
     <string name="look_banners_short">Знову показувати підказки</string>

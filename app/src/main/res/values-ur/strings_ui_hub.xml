@@ -93,8 +93,7 @@
 
     <!-- شکل و صورت -->
     <string name="look_lists_short">فہرستیں اور صفحات</string>
-    <string name="look_simple_short">سادہ Plus ٹیب</string>
-    <string name="look_simple_desc_v2">شروع میں Plus ٹیب کے گروپس سمٹے رہتے ہیں</string>
+    <string name="look_simple_desc_v2">فہرستوں میں صرف ایپس کے نام؛ Plus ٹیب کے گروپس شروع میں سمٹے رہتے ہیں</string>
     <string name="look_fold">لمبے صفحات سمیٹیں</string>
     <string name="look_fold_desc">پہلے اہم ترتیبات دکھائیں، باقی فہرست کی صورت میں</string>
     <string name="look_banners_short">فہرست کی تجاویز دوبارہ دکھائیں</string>

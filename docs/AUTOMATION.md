@@ -2261,7 +2261,7 @@ Switches kept in the personal profile.
 | `plus_haptics` | Vibration |
 | `plus_sounds` | Clicks |
 | `plus_egg` | Hatching egg |
-| `plus_simple_view` | Simple view of the Plus tab |
+| `plus_simple_view` | Simple view: app lists show names only, the groups of the Plus tab start folded |
 | `plus_seasonal` | Festival greetings |
 | `plus_update_auto` | Updates page: check once a day (needed for `update_available`) |
 | `plus_strip_location` | Untrusted apps page: remove the location from photos (sets the work profile's copy too) |

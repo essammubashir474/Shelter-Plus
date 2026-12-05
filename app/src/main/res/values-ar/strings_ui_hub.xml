@@ -101,8 +101,7 @@
 
     <!-- المظهر والإحساس -->
     <string name="look_lists_short">القوائم والصفحات</string>
-    <string name="look_simple_short">تبويب Plus مبسّط</string>
-    <string name="look_simple_desc_v2">تبدأ المجموعات في تبويب Plus مطوية</string>
+    <string name="look_simple_desc_v2">تعرض قوائم التطبيقات الأسماء فقط، وتبدأ مجموعات تبويب Plus مطوية</string>
     <string name="look_fold">طي الصفحات الطويلة</string>
     <string name="look_fold_desc">عرض الإعدادات الرئيسية أولًا، والباقي كقائمة</string>
     <string name="look_banners_short">إظهار نصائح القوائم مجددًا</string>

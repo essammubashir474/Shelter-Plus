@@ -92,8 +92,7 @@
 
     <!-- Tampilan dan nuansa -->
     <string name="look_lists_short">Daftar dan halaman</string>
-    <string name="look_simple_short">Tab Plus sederhana</string>
-    <string name="look_simple_desc_v2">Grup di tab Plus mulai dalam keadaan terlipat</string>
+    <string name="look_simple_desc_v2">Daftar aplikasi hanya berisi nama; grup di tab Plus mulai terlipat</string>
     <string name="look_fold">Lipat halaman panjang</string>
     <string name="look_fold_desc">Tampilkan setelan utama dulu, sisanya sebagai daftar</string>
     <string name="look_banners_short">Tampilkan lagi tips daftar</string>

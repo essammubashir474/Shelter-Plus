@@ -167,10 +167,8 @@
     <!-- ==== Look and feel ==== -->
     <!-- max 32: section title (was "App lists") -->
     <string name="look_lists_short">Lists and pages</string>
-    <!-- max 32: switch title (was "Simple view") -->
-    <string name="look_simple_short">Simple Plus tab</string>
-    <!-- max 70: what the simple Plus tab does now -->
-    <string name="look_simple_desc_v2">Groups on the Plus tab start folded</string>
+    <!-- max 70: what the switch "Simple view" does now -->
+    <string name="look_simple_desc_v2">App lists show names only, and groups on the Plus tab start folded</string>
     <!-- max 32: switch title -->
     <string name="look_fold">Fold long pages</string>
     <!-- max 70 -->

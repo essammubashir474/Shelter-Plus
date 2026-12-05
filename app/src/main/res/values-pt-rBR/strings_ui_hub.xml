@@ -96,8 +96,7 @@
 
     <!-- Aparência -->
     <string name="look_lists_short">Listas e páginas</string>
-    <string name="look_simple_short">Aba Plus simples</string>
-    <string name="look_simple_desc_v2">Os grupos da aba Plus começam recolhidos</string>
+    <string name="look_simple_desc_v2">Listas de apps só com nomes; os grupos da aba Plus começam recolhidos</string>
     <string name="look_fold">Recolher páginas longas</string>
     <string name="look_fold_desc">Mostrar primeiro as principais configurações e o resto como lista</string>
     <string name="look_banners_short">Mostrar as dicas de novo</string>

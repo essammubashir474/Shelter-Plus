@@ -91,8 +91,7 @@
 
     <!-- 外觀與體驗 -->
     <string name="look_lists_short">清單與頁面</string>
-    <string name="look_simple_short">簡易「Plus」分頁</string>
-    <string name="look_simple_desc_v2">「Plus」分頁上的群組一開始會收合</string>
+    <string name="look_simple_desc_v2">應用程式清單只顯示名稱，「Plus」分頁上的群組一開始會收合</string>
     <string name="look_fold">收合長頁面</string>
     <string name="look_fold_desc">先顯示主要設定，其餘以清單呈現</string>
     <string name="look_banners_short">再次顯示清單提示</string>

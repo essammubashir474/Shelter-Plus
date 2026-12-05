@@ -93,8 +93,7 @@
 
     <!-- চেহারা ও অনুভূতি -->
     <string name="look_lists_short">তালিকা ও পেজ</string>
-    <string name="look_simple_short">সহজ Plus ট্যাব</string>
-    <string name="look_simple_desc_v2">Plus ট্যাবের গ্রুপগুলো ভাঁজ করা অবস্থায় শুরু হয়</string>
+    <string name="look_simple_desc_v2">অ্যাপের তালিকায় শুধু নাম দেখায়, আর Plus ট্যাবের গ্রুপ ভাঁজ করা থাকে</string>
     <string name="look_fold">লম্বা পেজ ভাঁজ করুন</string>
     <string name="look_fold_desc">আগে মূল সেটিংস, বাকিগুলো তালিকায় দেখান</string>
     <string name="look_banners_short">তালিকার টিপস আবার দেখান</string>

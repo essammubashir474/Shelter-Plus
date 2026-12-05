@@ -98,8 +98,7 @@
 
     <!-- Внешний вид -->
     <string name="look_lists_short">Списки и страницы</string>
-    <string name="look_simple_short">Простая вкладка «Plus»</string>
-    <string name="look_simple_desc_v2">Группы на вкладке «Plus» сначала свёрнуты</string>
+    <string name="look_simple_desc_v2">В списках только названия; группы на вкладке «Plus» сначала свёрнуты</string>
     <string name="look_fold">Сворачивать длинные страницы</string>
     <string name="look_fold_desc">Сначала главные настройки, остальное списком</string>
     <string name="look_banners_short">Снова показывать подсказки</string>

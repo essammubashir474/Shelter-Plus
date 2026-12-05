@@ -237,7 +237,7 @@ public class AppListFragment extends BaseFragment {
             }
         });
         applySortAndFilter();
-        mAdapter.setStyle(mIsRemote, ListStyle.grid(), ListStyle.compact());
+        mAdapter.setStyle(mIsRemote, ListStyle.grid(), ListStyle.compact(), ListStyle.simple());
         mList.setAdapter(mAdapter);
         int widthDp = getResources().getConfiguration().screenWidthDp;
         if (ListStyle.grid()) {

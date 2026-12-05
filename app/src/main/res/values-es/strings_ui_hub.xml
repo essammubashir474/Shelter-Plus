@@ -96,8 +96,7 @@
 
     <!-- Apariencia -->
     <string name="look_lists_short">Listas y páginas</string>
-    <string name="look_simple_short">Pestaña Plus simple</string>
-    <string name="look_simple_desc_v2">Los grupos de la pestaña Plus empiezan plegados</string>
+    <string name="look_simple_desc_v2">Listas de apps solo con nombres; los grupos de Plus empiezan plegados</string>
     <string name="look_fold">Plegar páginas largas</string>
     <string name="look_fold_desc">Muestra primero los ajustes principales y el resto como lista</string>
     <string name="look_banners_short">Volver a mostrar consejos</string>
