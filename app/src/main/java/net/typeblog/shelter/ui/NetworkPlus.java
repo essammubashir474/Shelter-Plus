@@ -39,7 +39,7 @@ final class NetworkPlus {
         soft.getExtras().putInt(WorkSettingsFragments.Base.EXTRA_TITLE_RES, R.string.netplus_soft_cutoff);
         f.summary(soft, R.string.netplus_soft_cutoff_desc, R.string.netplus_soft_cutoff_desc_short);
         f.retitle(soft, R.string.netplus_soft_cutoff_short);
-        soft.setIconSpaceReserved(false);
+        WorkSettingsFragments.withIcon(f, soft, R.drawable.ic_p_tune);
         soft.setChecked(log != null && log.getBoolean("soft"));
         soft.setVisible(on);
         soft.setOnPreferenceChangeListener((p, value) -> {
@@ -57,7 +57,7 @@ final class NetworkPlus {
         filter.getExtras().putInt(WorkSettingsFragments.Base.EXTRA_TITLE_RES, R.string.netplus_filter);
         f.summary(filter, R.string.netplus_filter_desc, R.string.netplus_filter_desc_short);
         f.retitle(filter, R.string.netplus_filter_short);
-        filter.setIconSpaceReserved(false);
+        WorkSettingsFragments.withIcon(f, filter, R.drawable.ic_p_dns);
         filter.setChecked(on);
         // Which lists it uses, once the user chose others than the built-in one
         String chosen = listsSummary(f, f.call(FeatNet.LISTS, null, false));
@@ -96,16 +96,18 @@ final class NetworkPlus {
         });
         cat.addPreference(filter);
         cat.addPreference(soft);
-        f.addAction(cat, R.string.netlog_title, R.string.netplus_log_desc, () ->
-                ((SettingsActivity) f.requireActivity()).openPage(new NetworkLogPage()));
+        WorkSettingsFragments.withIcon(f, f.addAction(cat, R.string.netlog_title, R.string.netplus_log_desc, () ->
+                ((SettingsActivity) f.requireActivity()).openPage(new NetworkLogPage())), R.drawable.ic_p_search);
 
-        f.addAction(cat, R.string.netplus_schedule, R.string.netplus_schedule_desc, R.string.netplus_schedule_desc_short,
-                () -> schedule(f));
-        f.addAction(cat, R.string.vpn_check, R.string.vpn_check_desc, () -> vpnCheck(f));
+        WorkSettingsFragments.withIcon(f, f.addAction(cat, R.string.netplus_schedule, R.string.netplus_schedule_desc,
+                R.string.netplus_schedule_desc_short, () -> schedule(f)), R.drawable.ic_p_schedule);
+        WorkSettingsFragments.withIcon(f, f.addAction(cat, R.string.vpn_check, R.string.vpn_check_desc, () -> vpnCheck(f)),
+                R.drawable.ic_p_privacy);
         // List 3: Wi-Fi-only apps, filter lists, encrypted DNS, SafeSearch, VPN exceptions,
         // Android's network log, what work apps see
-        f.addAction(cat, R.string.netx_title, R.string.netx_entry_desc, R.string.netx_entry_desc_short, () ->
-                ((SettingsActivity) f.requireActivity()).openPage(new NetPlusPage()));
+        WorkSettingsFragments.withIcon(f, f.addAction(cat, R.string.netx_title, R.string.netx_entry_desc,
+                R.string.netx_entry_desc_short, () -> ((SettingsActivity) f.requireActivity()).openPage(new NetPlusPage())),
+                R.drawable.ic_p_settings);
         return on;
     }
 

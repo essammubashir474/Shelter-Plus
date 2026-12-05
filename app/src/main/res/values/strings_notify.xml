@@ -60,6 +60,8 @@
     <string name="fn_away">After-hours answer</string>
     <string name="fn_away_on">Answer work chats automatically</string>
     <string name="fn_away_on_hours">Outside work hours (%1$s), chats in the chosen apps get your answer once.</string>
+    <!-- max 70: the same without the hours (the Work hours row shows them) -->
+    <string name="fn_away_on_hours_short">Outside work hours, chats in the chosen apps get your answer once</string>
     <string name="fn_away_on_always">You are away: chats in the chosen apps get your answer once, at any time.</string>
     <string name="fn_away_text">Your answer</string>
     <string name="fn_away_text_hint">I\'m off work now and will answer tomorrow.</string>
@@ -85,6 +87,8 @@
         <item quantity="one">%d answer sent today. Tap to see the last ones.</item>
         <item quantity="other">%d answers sent today. Tap to see the last ones.</item>
     </plurals>
+    <!-- max 70: the same while no answer was sent today -->
+    <string name="fn_away_log_none_today">None sent today. Tap to see the last ones.</string>
     <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
     <string name="fn_away_log_empty">No answers sent yet.</string>
     <string name="fn_away_desc">Works with apps whose notifications have a Reply button (WhatsApp, Telegram, Signal, Teams, Slack and most chat apps). Nothing is sent while you are at work.</string>
@@ -102,7 +106,7 @@
     </plurals>
     <string name="fn_call_bad">Problems</string>
     <string name="fn_call_warn">Worth a look</string>
-    <string name="fn_call_ok">Fine</string>
+    <string name="fn_call_ok">All good</string>
     <string name="fn_call_info">Good to know</string>
     <string name="fn_call_more">More</string>
     <string name="fn_call_again">Check again</string>
@@ -131,7 +135,7 @@
     <string name="fn_chk_fsi_bad">Cannot show the call screen</string>
     <string name="fn_chk_fsi_bad_desc">Calls only show as a small notification. Tap to allow full-screen notifications for it.</string>
     <string name="fn_chk_fsi_none">Does not ask for the call screen</string>
-    <string name="fn_chk_fsi_none_desc">This app shows calls its own way.</string>
+    <string name="fn_chk_fsi_none_desc">This app shows calls its own way</string>
     <string name="fn_chk_channel_never">No call seen yet</string>
     <string name="fn_chk_channel_never_desc">Have someone call you on this app, then check again: Shelter then sees how its calls arrive.</string>
     <string name="fn_chk_channel_seen">A call was seen</string>
@@ -144,9 +148,9 @@
     <string name="fn_chk_channel_off_desc">Its last call came on the channel \"%1$s\", which is switched off. Tap and switch it on.</string>
     <string name="fn_chk_background_bad">Restricted in the background</string>
     <string name="fn_chk_background_bad_desc">Android stops it while it is not on screen, so calls do not arrive. Tap to lift the restriction.</string>
-    <string name="fn_chk_battery_ok">Not battery-optimised</string>
-    <string name="fn_chk_battery_warn">Battery-optimised</string>
-    <string name="fn_chk_battery_warn_desc">Calls may arrive late while the phone sleeps. Tap, find the app in the work profile\'s list and choose \"Don\'t optimise\".</string>
+    <string name="fn_chk_battery_ok">Not battery-optimized</string>
+    <string name="fn_chk_battery_warn">Battery saving may delay calls</string>
+    <string name="fn_chk_battery_warn_desc">Tap, find the app and choose \"Don\'t optimize\". Otherwise calls may come late while the phone sleeps.</string>
     <string name="fn_chk_overlay_ok">May appear on top of other apps</string>
     <string name="fn_chk_overlay_warn">May not appear on top of other apps</string>
     <string name="fn_chk_overlay_warn_desc">Some messengers need this to show their call screen. Tap to allow it.</string>
@@ -157,11 +161,11 @@
     <string name="fn_chk_dnd_ok">Do Not Disturb is off</string>
     <string name="fn_chk_dnd_on">Do Not Disturb is on</string>
     <string name="fn_chk_dnd_on_desc">Calls of work apps may stay silent unless the app is allowed through. Tap for the settings.</string>
-    <string name="fn_chk_maker">Battery rules of %1$s</string>
-    <string name="fn_chk_maker_desc">Phone makers add battery rules of their own that Android cannot report. Tap for the steps for your phone.</string>
+    <string name="fn_chk_maker">Extra battery rules on %1$s phones</string>
+    <string name="fn_chk_maker_desc">Tap for the steps for your phone. These rules can stop calls, and Android cannot see them.</string>
 
     <!-- 33: a work sound -->
-    <string name="fn_sound">A work sound</string>
+    <string name="fn_sound">Work sounds</string>
     <string name="fn_sound_notification">Work notification sound</string>
     <string name="fn_sound_ringtone">Work ringtone</string>
     <string name="fn_sound_loading">…</string>
@@ -226,7 +230,7 @@
     <!-- max 32: switch title (long version: "Deliver work notifications together") -->
     <string name="fn_digest_on_short">Deliver them together</string>
     <!-- max 70: %1$s: the delivery times, like "12:00, 18:00" -->
-    <string name="fn_digest_on_desc_short">Put away, then delivered together at %1$s</string>
+    <string name="fn_digest_on_desc_short">Held back, then shown together at %1$s</string>
     <!-- max 70 -->
     <string name="fn_digest_silent_desc_short">So its notifications stay quiet until they come together</string>
     <!-- max 70 -->
@@ -250,9 +254,14 @@
         <item quantity="one">%2$d thing to fix for %1$s</item>
         <item quantity="other">%2$d things to fix for %1$s</item>
     </plurals>
-    <!-- max 40: state of the "Fine" section of the call check. %d: checks that passed -->
+    <!-- max 40: state of the "All good" section of the call check. %d: checks that passed -->
     <plurals name="fn_call_status_ok_n">
         <item quantity="one">%d check passed</item>
         <item quantity="other">%d checks passed</item>
+    </plurals>
+    <!-- max 40: state of the "Good to know" section of the call check. %d: its rows -->
+    <plurals name="fn_call_info_n">
+        <item quantity="one">%d thing to know</item>
+        <item quantity="other">%d things to know</item>
     </plurals>
 </resources>

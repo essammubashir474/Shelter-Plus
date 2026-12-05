@@ -178,9 +178,12 @@ public class NetPlusPage extends PlusPage {
             if (!NetLists.BUILTIN.equals(ids[i])) anyDownloadable = true;
             if (!there[i]) missing = true;
         }
+        // The count with this language's digit grouping ("80,000"); the plural form follows the count
+        int domains = lists.getInt("domains");
         String summary = on.isEmpty() ? getString(R.string.netx_lists_none)
-                : getResources().getQuantityString(R.plurals.netx_lists_summary_n, lists.getInt("domains"),
-                        String.join(", ", on), lists.getInt("domains"));
+                : getResources().getQuantityString(R.plurals.netx_lists_summary_n, domains,
+                        String.join(", ", on), java.text.NumberFormat.getIntegerInstance(
+                                getResources().getConfiguration().getLocales().get(0)).format(domains));
         item(cat, getString(R.string.netx_lists_choose), summary, R.drawable.ic_p_list, () -> chooseLists(lists));
 
         if (anyDownloadable) {

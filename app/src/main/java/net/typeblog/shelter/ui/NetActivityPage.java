@@ -2,6 +2,7 @@ package net.typeblog.shelter.ui;
 
 import android.os.Bundle;
 
+import androidx.core.text.BidiFormatter;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -77,6 +78,14 @@ public class NetActivityPage extends PlusPage {
             fetchRow.setSummary(fetchState);
             details(fetchRow, R.string.netx_activity_fetch_desc);
         } else {
+            // Recording is off: the way to start it, right at the top (the same question as on
+            // the More network controls page)
+            item(screen, R.string.netx_activity_start, R.string.netx_activity_on_desc, R.string.netx_activity_on_desc_short,
+                    R.drawable.ic_p_history, () -> confirm(getString(R.string.netx_activity_on),
+                            getString(R.string.netx_activity_confirm), getString(R.string.netx_activity_start), () -> {
+                                work(FeatNet.ACTIVITY_ON, args("on", true));
+                                refresh();
+                            }));
             note(screen, fetchState);
         }
 
@@ -131,17 +140,22 @@ public class NetActivityPage extends PlusPage {
                 if (address.contains(":")) address = "[" + address + "]";
                 String title = dns ? host : (host.isEmpty() ? "" : host + "  ") + address + ":" + e.optInt("port");
                 String label = labels.get(e.optString("package"));
-                String summary = (label != null ? label : e.optString("package")) + "  ·  "
+                // Each part kept whole in its own direction, so a right-to-left language does not
+                // tear the time ("4:22 PM") apart from its PM sign
+                BidiFormatter bidi = BidiFormatter.getInstance();
+                String summary = bidi.unicodeWrap(label != null ? label : e.optString("package")) + "  ·  "
                         + getString(dns ? (e.optBoolean("unanswered") ? R.string.netx_activity_kind_dns_none
                         : R.string.netx_activity_kind_dns) : R.string.netx_activity_kind_connect)
-                        + "  ·  " + tf.format(new Date(e.optLong("time")));
+                        + "  ·  " + bidi.unicodeWrap(tf.format(new Date(e.optLong("time"))));
                 item(latest, title, summary, 0, null);
             }
             if (events.length() > limit) {
                 item(latest, getResources().getQuantityString(R.plurals.plus_show_all_n, events.length(), events.length()),
                         null, R.drawable.ic_p_list, () -> openSection(R.string.netx_activity_latest));
             }
-            if (events.length() == 0) text(latest, getString(R.string.netx_activity_empty));
+            if (events.length() == 0) {
+                text(latest, getString(on ? R.string.netx_activity_empty : R.string.netx_activity_empty_off));
+            }
         } catch (JSONException e) {
             text(screen, e.toString());
         }

@@ -10,7 +10,7 @@ Commands of the feature group **FeatLock** (`plus/FeatLock.java`), shown in Shel
 
 **Stronger with normal access, weaker only with delete/expose.** `plus.lockIdle`, `plus.lockOnLeave` and `plus.lockHarden` can only make the work lock stronger; a value that would make it weaker (switching auto-lock off, a longer time, no deep lock, fingerprint allowed again…) is refused with *This would make the work lock weaker…*. `plus.lockStrong` takes the same settings and may change them either way, so it needs "Allow commands that can delete or expose data". Shelter's own Lock and pause page can always change them.
 
-**Deep lock.** What Shelter's pages call a deep lock ("Deep-lock now", "Deep lock when I leave") is the `cold` lock of these commands (older versions of this guide called it a cold lock): Android also drops the key to the work profile's storage, as after a restart. The argument and answer names (`cold`, `leaveCold`, `coldLock`) stay as they are.
+**Deep lock.** What Shelter's pages call a deep lock ("Deep lock now", "Deep lock when I leave") is the `cold` lock of these commands (older versions of this guide called it a cold lock): Android also drops the key to the work profile's storage, as after a restart. The argument and answer names (`cold`, `leaveCold`, `coldLock`) stay as they are.
 
 **Border mode.** While border mode is on ([`plus.borderStart`](safety.md#plusborderstart)), it may ask for a shorter idle timeout and a shorter PIN interval for the work profile. The stricter of border mode's value and your own setting here is used. When border mode ends, your own settings (or none) apply again. The answers' `idleMinutes` and `pinHours` are always your own settings; `plus.lockStatus` also shows what is in effect (`maximumTimeToLock`, `strongAuthTimeout`) and what border mode asks for (`borderMaxTimeToLock`, `borderStrongAuthTimeout`). Like everything here, these only apply while the work profile has its own lock; with "one lock" the work profile locks together with the phone, and border mode sets the phone's own lock itself. Before Android 9, where Shelter cannot tell one lock from two, border mode's values are put on the work profile anyway while it has a PIN, pattern or password (with one lock they are the same as the phone's own, which border mode sets too); your own settings here still wait for Android 9.
 
@@ -96,7 +96,7 @@ Lock the work profile now. The phone stays unlocked; work apps ask for the work 
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `cold` | boolean | no | `true`: deep lock ("Deep-lock now"). Android also drops the key to the work profile's storage, as after a restart: work apps (Shelter's too) stop until the work PIN is typed, and the recovery code cannot be used until then. Android 8 and later, phones with file-based encryption. Default `false`. |
+| `cold` | boolean | no | `true`: deep lock ("Deep lock now"). Android also drops the key to the work profile's storage, as after a restart: work apps (Shelter's too) stop until the work PIN is typed, and the recovery code cannot be used until then. Android 8 and later, phones with file-based encryption. Default `false`. |
 
 **Returns:** nothing extra. After a deep lock the answer may not arrive, because the Shelter inside the work profile is stopped as well; the `work_locked` event is sent before that.
 **Access:** normal. Needs the work profile's own lock.

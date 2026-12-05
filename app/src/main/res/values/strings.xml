@@ -165,6 +165,12 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="settings_page_privacy_desc">Screenshots, camera, location, installs, backup</string>
     <string name="settings_page_security">Lock and security</string>
     <string name="settings_page_security_desc">Work lock, wipe protection, rename or delete the profile</string>
+    <!-- max 90: the sentence at the top of the Sharing between profiles page -->
+    <string name="sharing_lead">Choose what work and personal apps may share.</string>
+    <!-- max 90: the sentence at the top of the Privacy and restrictions page -->
+    <string name="privacy_lead">Choose what work apps may use.</string>
+    <!-- max 90: the sentence at the top of the Lock and security page -->
+    <string name="security_lead">Lock work apps and protect the work profile.</string>
     <string name="settings_page_network">Internet and ads</string>
     <string name="settings_page_network_desc">Ad filter, internet for work apps, VPN</string>
     <string name="command_failed">That did not work: %s</string>
@@ -182,42 +188,52 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="category_certificates">Certificates</string>
     <string name="policy_block_clipboard_out">Block pasting work content outside</string>
     <string name="policy_block_clipboard_out_desc">What you copy in a work app can no longer be pasted in a personal app. Copying from personal to work keeps working.</string>
+    <!-- max 70 -->
+    <string name="policy_block_clipboard_out_desc_short">Text copied in work apps cannot be pasted in personal apps</string>
     <string name="policy_share_work_to_personal">Work apps can share to personal apps</string>
-    <string name="policy_share_work_to_personal_desc">Personal apps appear in the share menu of work apps.</string>
+    <string name="policy_share_work_to_personal_desc">Personal apps appear in the share menu of work apps</string>
     <string name="policy_share_personal_to_work">Personal apps can share to work apps</string>
     <string name="policy_share_personal_to_work_desc">Work apps appear in the share menu of personal apps. When off, work apps also can no longer pick files that belong to personal apps.</string>
+    <!-- max 70 -->
+    <string name="policy_share_personal_to_work_desc_short">Work apps show up when you share from personal apps</string>
     <string name="policy_links_work_to_personal_web">Web links: work to personal</string>
     <string name="policy_links_work_to_personal_web_desc">A web link tapped in a work app can open in a personal browser. Android only offers this while the work profile has no browser of its own.</string>
+    <!-- max 70 -->
+    <string name="policy_links_work_to_personal_web_desc_short">Links in work apps can open in your personal browser</string>
     <string name="policy_links_work_to_personal_other">Maps, mail and phone links: work to personal</string>
     <string name="policy_links_personal_to_work_other">Maps, mail and phone links: personal to work</string>
-    <string name="policy_links_other_desc">Addresses, e-mail addresses, phone numbers and text message links.</string>
+    <string name="policy_links_other_desc">Addresses, email addresses, phone numbers and text message links</string>
     <string name="policy_block_caller_id">Hide work contacts from caller ID</string>
-    <string name="policy_block_caller_id_desc">Incoming calls no longer show names stored only in the work profile.</string>
+    <string name="policy_block_caller_id_desc">Incoming calls no longer show names stored only in the work profile</string>
     <string name="policy_allow_bluetooth_sharing">Allow Bluetooth sharing from work apps</string>
-    <string name="policy_allow_bluetooth_sharing_desc">Android blocks this in a work profile unless it is allowed here.</string>
+    <string name="policy_allow_bluetooth_sharing_desc">Android blocks this in a work profile unless it is allowed here</string>
     <string name="policy_block_notification_listeners">Keep work notifications from personal apps</string>
-    <string name="policy_block_notification_listeners_desc">Personal apps with notification access (watch apps, for example) no longer see work notifications.</string>
+    <string name="policy_block_notification_listeners_desc">Personal apps with notification access (watch apps, for example) no longer see work notifications</string>
     <string name="policy_block_screenshots">Block screenshots</string>
     <string name="policy_block_screenshots_desc">Work apps cannot be captured or recorded. This also stops the screenshot sync, since there is nothing to sync.</string>
+    <!-- max 70 -->
+    <string name="policy_block_screenshots_desc_short">Screenshots and screen recording cannot show work apps</string>
     <string name="policy_block_camera">Switch off the camera</string>
-    <string name="policy_block_camera_desc">No work app can use the camera.</string>
+    <string name="policy_block_camera_desc">No work app can use the camera</string>
     <string name="policy_block_location">Switch off location</string>
-    <string name="policy_block_location_desc">No work app can read your location.</string>
+    <string name="policy_block_location_desc">No work app can read your location</string>
     <string name="policy_block_printing">Block printing</string>
     <string name="policy_hide_lockscreen_notifications">Hide work notification content on the lock screen</string>
-    <string name="policy_hide_lockscreen_notifications_desc">The lock screen shows that something arrived, not what it says.</string>
+    <string name="policy_hide_lockscreen_notifications_desc">The lock screen shows that something arrived, not what it says</string>
     <string name="policy_block_add_accounts">Block adding accounts</string>
-    <string name="policy_block_add_accounts_desc">No account can be added to or removed from the work profile.</string>
+    <string name="policy_block_add_accounts_desc">No account can be added to or removed from the work profile</string>
     <string name="policy_block_install_apps">Block installing apps</string>
-    <string name="policy_block_install_apps_desc">Nothing can be installed or cloned into the work profile until you switch this off.</string>
+    <string name="policy_block_install_apps_desc">Nothing can be installed or cloned into the work profile until you switch this off</string>
     <string name="policy_block_uninstall_apps">Block uninstalling apps</string>
-    <string name="policy_block_uninstall_apps_desc">No app can be removed from the work profile until you switch this off.</string>
+    <string name="policy_block_uninstall_apps_desc">No app can be removed from the work profile until you switch this off</string>
     <string name="policy_block_unknown_sources">Block installs from outside an app store</string>
     <string name="policy_block_unknown_sources_desc">Also blocks cloning through the system installer. Cloning through Shizuku keeps working.</string>
     <string name="policy_backup_service">Android backup for the work profile</string>
     <string name="policy_backup_service_desc">Android keeps its backup switched off in a profile like this. Whether anything is backed up after switching it on depends on the backup service of your phone.</string>
+    <!-- max 70 -->
+    <string name="policy_backup_service_desc_short">Lets Android back up work apps, if your phone supports it</string>
     <string name="security_set_work_lock">Give the work profile its own lock</string>
-    <string name="security_set_work_lock_desc">Opens the system screen where you choose a separate PIN, pattern or password for work apps.</string>
+    <string name="security_set_work_lock_desc">Opens the system screen where you choose a separate PIN, pattern or password for work apps</string>
     <string name="security_lock_now">Lock the work profile now</string>
     <string name="security_lock_now_desc">Locks work apps behind the work lock. If the work profile has no lock of its own, this locks the whole phone instead.</string>
     <string name="security_locked">Work profile locked</string>
@@ -228,11 +244,11 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
         <item quantity="other">After %d wrong attempts on the work lock</item>
     </plurals>
     <string name="security_rename_profile">Rename the work profile</string>
-    <string name="security_rename_profile_desc">The name Android shows for it in settings.</string>
+    <string name="security_rename_profile_desc">The name Android shows for it in settings</string>
     <string name="security_rename_profile_hint">New name</string>
     <string name="security_renamed">Work profile renamed</string>
     <string name="security_delete_profile">Delete the work profile</string>
-    <string name="security_delete_profile_desc">Removes the profile with every app and file inside it.</string>
+    <string name="security_delete_profile_desc">Removes the profile with every app and file inside it</string>
     <string name="security_delete_profile_warning">This deletes the work profile and everything in it: apps, their data, photos and files. It cannot be undone.\n\nCopy out anything you want to keep first: with the file manager (it has a tab for the work profile), or by sharing files to \"Send to personal profile\".</string>
     <string name="security_delete_profile_continue">Continue</string>
     <string name="security_delete_profile_confirm">Really delete the work profile now?</string>
@@ -247,14 +263,16 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="network_vpn_lockdown_yes">Block without VPN</string>
     <string name="network_vpn_lockdown_no">Allow without VPN</string>
     <string name="network_vpn_settings">VPN settings of the work profile</string>
-    <string name="network_vpn_settings_desc">Opens the system screen for the work profile.</string>
-    <string name="network_install_ca">Install a CA certificate</string>
-    <string name="network_install_ca_desc">Pick a certificate file (PEM or DER). Work apps will then trust it.</string>
+    <string name="network_vpn_settings_desc">Opens the system screen for the work profile</string>
+    <string name="network_install_ca">Add a security certificate</string>
+    <string name="network_install_ca_desc">Only if your school or work asks for it. Work apps will trust it.</string>
     <string name="network_installed_ca">Installed certificates</string>
     <plurals name="network_ca_count">
         <item quantity="one">%d certificate</item>
         <item quantity="other">%d certificates</item>
     </plurals>
+    <!-- max 40: summary of Installed certificates (and the state of the Certificates section) when there are none -->
+    <string name="network_ca_none">No certificates yet</string>
     <string name="network_no_ca">No certificate has been installed.</string>
     <string name="network_remove_all_ca">Remove all</string>
     <!-- The red window before all certificates of the work profile are removed -->
@@ -460,16 +478,22 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="app_lock_launch_title">Unlock to open work apps</string>
     <string name="app_lock_subtitle">Use your fingerprint, face or screen lock</string>
     <string name="app_lock_shelter">Lock Shelter</string>
-    <string name="app_lock_shelter_desc">Ask for your fingerprint, face or screen lock before Shelter opens.</string>
+    <string name="app_lock_shelter_desc">Ask for your fingerprint, face or screen lock before Shelter opens</string>
     <string name="app_lock_launch">Lock work apps opened through Shelter</string>
     <string name="app_lock_launch_desc">Ask before a shortcut, tile or another app unfreezes or opens a work app. Together with Auto Freeze this works as an app lock: a frozen app cannot be opened any other way.</string>
+    <!-- max 70 -->
+    <string name="app_lock_launch_desc_short">Asks for your unlock before a shortcut or tile opens a work app</string>
     <string name="app_lock_unavailable">Set a screen lock on the phone first. Shelter uses the phone\'s own check.</string>
     <string name="disguise">Disguise Shelter on the home screen</string>
     <string name="disguise_desc">Shows Shelter as \"Calculator\" with a calculator icon in the launcher. The system\'s app list still shows its real name, and the shortcuts on the icon are hidden while disguised.</string>
+    <!-- max 70 -->
+    <string name="disguise_desc_short">Shows Shelter as a calculator on the home screen</string>
     <string name="disguise_changed">Done. Shelter closes now: open it again from its new icon. The launcher may need a few seconds to show the change, and an icon on your home screen may have to be placed again.</string>
     <string name="disguise_label">Calculator</string>
     <string name="uninstall_guard">Protect Shelter from being uninstalled</string>
     <string name="uninstall_guard_desc">Uninstalling Shelter from your personal profile by accident leaves the work profile without its manager. While this is on, Android refuses to uninstall Shelter. Shelter gets no extra rights from it.</string>
+    <!-- max 70 -->
+    <string name="uninstall_guard_desc_short">Stops Shelter from being uninstalled by mistake</string>
     <string name="uninstall_guard_explanation">This asks for no rights. It only makes Android refuse to uninstall Shelter until you switch the protection off in Shelter\'s settings.</string>
 
     <!-- Sending things to the other profile -->
@@ -478,10 +502,14 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="open_in_work">Open in work profile</string>
     <string name="open_in_personal">Open in personal profile</string>
     <string name="category_transfer">Shelter in share menus</string>
-    <string name="transfer_share_entry">\"Send to work / personal profile\"</string>
-    <string name="transfer_share_entry_desc">Adds Shelter to the share menu of every app. Files are saved into the Shelter folder of the other profile (Pictures, Movies, Music or Download), text goes to its clipboard.</string>
-    <string name="transfer_link_entry">\"Open in work / personal profile\"</string>
-    <string name="transfer_link_entry_desc">Adds Shelter to the share menu and to \"Open with\" lists for web links, to open a link in a browser of the other profile. When you simply tap a link, Android goes straight to your default browser; use Share or \"Open with\" to get this entry.</string>
+    <string name="transfer_share_entry">Add Shelter to share menus</string>
+    <string name="transfer_share_entry_desc">Adds \"Send to work / personal profile\" to the share menu of every app. Files are saved into the Shelter folder of the other profile (Pictures, Movies, Music or Download), text goes to its clipboard.</string>
+    <!-- max 70 -->
+    <string name="transfer_share_entry_desc_short">Send files and text to the other profile from any Share menu</string>
+    <string name="transfer_link_entry">Open links in the other profile</string>
+    <string name="transfer_link_entry_desc">Adds \"Open in work / personal profile\" to the share menu and to \"Open with\" lists for web links, to open a link in a browser of the other profile. When you simply tap a link, Android goes straight to your default browser; use Share or \"Open with\" to get this entry.</string>
+    <!-- max 70 -->
+    <string name="transfer_link_entry_desc_short">Open a web link in a browser of the other profile</string>
     <string name="transfer_nothing">There is nothing in this share that Shelter can send.</string>
     <string name="transfer_what_text">the text</string>
     <plurals name="transfer_what_files">
@@ -516,11 +544,13 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="category_sync">Synced from the work profile</string>
     <string name="sync_recordings">Sync screen recordings too</string>
     <string name="sync_recordings_desc">Screen recordings made inside work apps are copied to the same folder of your personal profile, like screenshots. Needs \"Copy work screenshots\" to be on.</string>
+    <!-- max 70 -->
+    <string name="sync_recordings_desc_short">Also copies screen recordings. Needs \"Copy work screenshots\" on</string>
     <string name="sync_folders">More folders to sync</string>
-    <string name="sync_folders_desc">New photos and videos in the folders you pick are copied to the same folder of your personal profile.</string>
+    <string name="sync_folders_desc">New photos and videos in the folders you pick are copied to the same folder of your personal profile</string>
     <string name="sync_folders_none">There are no folders with photos or videos in the work profile yet.</string>
     <string name="sync_delete">Keep only one copy</string>
-    <string name="sync_delete_desc">Remove the copy in the work profile once it has arrived in your personal profile.</string>
+    <string name="sync_delete_desc">Remove the copy in the work profile once it has arrived in your personal profile</string>
     <string name="sync_delete_needs_access">Android only lets Shelter remove pictures made by other apps if Shelter has access to all files inside the work profile. Until you allow that, both copies are kept.</string>
     <string name="sync_delete_open_settings">Open the setting</string>
 
@@ -550,7 +580,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="net_block_all">Cut internet for the whole work profile</string>
     <string name="net_block_all_desc">No work app can reach the network until you switch this off. Shelter does this by acting as the profile\'s VPN, so it cannot be combined with a real VPN inside the work profile.</string>
     <string name="net_block_apps">Block internet for chosen work apps</string>
-    <string name="net_block_apps_desc">Only the apps you pick lose their connection. Uses the same VPN slot.</string>
+    <string name="net_block_apps_desc">Only the apps you pick lose their connection. This uses the work VPN, like the ad filter.</string>
     <plurals name="net_block_apps_count">
         <item quantity="one">%d app has no internet</item>
         <item quantity="other">%d apps have no internet</item>
@@ -558,9 +588,11 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="net_block_session">Shelter internet block</string>
     <string name="net_block_notification_title">Internet block is on</string>
     <string name="net_block_notification_desc">Shelter keeps the work apps you chose off the network.</string>
-    <string name="network_always_on_vpn_block">Off (the VPN slot is used by Shelter\'s internet block)</string>
+    <string name="network_always_on_vpn_block">Off. Shelter\'s internet block is using it</string>
+    <!-- max 70: summary of the always-on VPN while Shelter's ad filter holds the work profile's VPN -->
+    <string name="network_always_on_vpn_filter">Off. Shelter\'s ad filter is using it</string>
     <string name="net_data_usage">Data used by work apps</string>
-    <string name="net_data_usage_desc">Per app, over the last 30 days.</string>
+    <string name="net_data_usage_desc">Per app, over the last 30 days</string>
     <string name="net_data_usage_none">No work app has used any data in the last 30 days.</string>
     <string name="net_data_usage_line">Wi-Fi %1$s · mobile %2$s</string>
 
@@ -736,6 +768,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <!-- Picking work files from personal apps -->
     <string name="policy_pick_work_from_personal">Personal apps may pick work files</string>
     <string name="policy_pick_work_from_personal_desc">When a personal app asks you to choose a file (attach, upload), the system\'s file picker also offers the files of the work profile under its \"Work\" tab. Only the file you pick is handed over.</string>
+    <!-- max 70 -->
+    <string name="policy_pick_work_from_personal_desc_short">Personal apps can attach a work file you pick</string>
 
     <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
     <string name="category_sync_to_work">Into the work profile</string>
@@ -746,6 +780,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="sync_to_work_none">There are no folders with photos or videos in your personal profile yet.</string>
     <string name="copy_folder">Copy a personal folder into the work profile</string>
     <string name="copy_folder_desc">Once, with everything in it. For example the backup folder of a chat app, so that its copy in the work profile can restore from it.</string>
+    <!-- max 70 -->
+    <string name="copy_folder_desc_short">Copy a folder once, for example a chat app\'s backup</string>
     <string name="copy_folder_access">To put the files at the same place in the work profile (%1$s), Shelter needs \"access to all files\" there. Without it, pictures, videos and music go to their usual folders and everything else to Download/Shelter.</string>
     <string name="copy_folder_give_access">Give access</string>
     <string name="copy_folder_anyway">Copy anyway</string>
@@ -754,6 +790,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="access_all_files">On the next screen, allow Shelter (the one with the work badge) access to all files.</string>
     <string name="rescue">Copy all work files to my personal storage</string>
     <string name="rescue_desc">Pictures, downloads and other files of the work profile. Do this before deleting the profile. What apps keep inside themselves (chats, logins) cannot be copied by anyone.</string>
+    <!-- max 70 -->
+    <string name="rescue_desc_short">Photos, downloads and other files. Do this before deleting the profile</string>
     <string name="rescue_first">Copy files out first</string>
     <string name="rescue_access">With \"access to all files\" inside the work profile, Shelter can copy every file. Without it, only pictures and videos.</string>
     <string name="rescue_media_only">Pictures and videos only</string>

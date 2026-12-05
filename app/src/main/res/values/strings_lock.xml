@@ -46,8 +46,10 @@
     <string name="lockplus_keep_separate_desc">The work profile cannot be switched back to \"one lock\" with the phone. Turned on by itself when you use auto-lock or a stronger lock, because Android would otherwise apply those to the phone\'s lock too.</string>
     <!-- max 70 -->
     <string name="lockplus_keep_separate_desc_short">Work apps can\'t go back to the phone\'s lock</string>
-    <string name="lockplus_lock_now">Lock the work profile now</string>
+    <string name="lockplus_lock_now">Lock work apps now</string>
     <string name="lockplus_lock_now_desc">Work apps ask for the work PIN again. The phone stays unlocked.</string>
+    <!-- max 70: summary of "Lock work apps now" while work apps use the same lock as the phone -->
+    <string name="lockplus_lock_now_needs_pin">Needs a work PIN first</string>
     <string name="lockplus_locked">Work profile locked</string>
     <string name="lockplus_need_own_title">The work profile needs its own lock</string>
     <string name="lockplus_need_own_text">This only works while the work profile has a lock of its own. With \"one lock\", Android would apply it to the phone\'s lock screen instead (for example, lock the whole phone). Set a work lock first?</string>
@@ -73,7 +75,7 @@
     <string name="lockplus_auto_desc">\"Without use\" is Android\'s own timer and needs nothing else. \"When I leave\" uses Shelter\'s work-app watcher, which shows a small notification while it runs; switching off the screen also counts as leaving. Shelter\'s own screens do not count as work apps.</string>
 
     <string name="lockplus_section_cold">Deep lock</string>
-    <string name="lockplus_cold_now">Deep-lock now</string>
+    <string name="lockplus_cold_now">Deep lock now</string>
     <string name="lockplus_cold_now_desc">Locks the work profile and drops the key to its storage, as after a restart</string>
     <!-- max 70 -->
     <string name="lockplus_cold_now_desc_short">Work apps stop until you type the work PIN</string>
@@ -113,7 +115,7 @@
     <string name="lockplus_strength_too_weak">Your work PIN is weaker than this. Change it with Own work lock.</string>
     <string name="lockplus_strength_change_now">Your current work PIN is weaker than this. Android asks for a new one only when it is changed. Change it now?</string>
     <string name="lockplus_strength_change_yes">Change it</string>
-    <string name="lockplus_pin_hours">Ask for the PIN at least every…</string>
+    <string name="lockplus_pin_hours">How often to ask for the work PIN</string>
     <string name="lockplus_pin_hours_default">72 hours (Android\'s default)</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="one">%1$d hour, even if fingerprint or face is used</item>
@@ -131,15 +133,16 @@
     <string name="lockplus_shizuku_off_desc_short">Start it in the Shizuku app, then come back</string>
     <string name="lockplus_shizuku_allow">Allow Shelter to use Shizuku</string>
     <string name="lockplus_shizuku_allow_desc">Shizuku asks you once</string>
-    <string name="lockplus_pause_now">Pause the work profile now</string>
+    <string name="lockplus_pause_now">Pause work apps now</string>
     <string name="lockplus_pause_now_desc">Like the system\'s \"Work apps\" switch: work apps stop and send no notifications</string>
     <!-- max 70 -->
     <string name="lockplus_pause_now_desc_short">Work apps stop and send no notifications</string>
     <string name="lockplus_pause_confirm">Work apps stop and send nothing until the work profile is turned on again; with a lock of its own, its files stay sealed until the work PIN is typed. Shelter closes, because it cannot reach the work profile while it is paused.</string>
     <string name="lockplus_pause_yes">Pause</string>
-    <string name="lockplus_pause_at">Pause every day at</string>
-    <string name="lockplus_resume_at">Turn back on every day at</string>
-    <string name="lockplus_daily_at">Every day at %1$s</string>
+    <string name="lockplus_pause_at">Pause every day</string>
+    <string name="lockplus_resume_at">Turn back on every day</string>
+    <!-- Summary of "Pause every day" and "Turn back on every day". %1$s: a time -->
+    <string name="lockplus_daily_at">At %1$s</string>
     <string name="lockplus_schedule_set">Choose a time</string>
     <string name="lockplus_schedule_needs_shizuku">Saved. It only works while Shizuku is running and Shelter may use it; otherwise Shelter shows a notification at that time.</string>
     <string name="lockplus_resume_at_note">Saved. If the work profile has its own lock, Android asks for the work PIN at that time before turning it on.</string>
@@ -148,6 +151,8 @@
     <string name="lockplus_pause_status_none">No daily pause</string>
     <!-- max 40: state of the Pause section with only a daily time to turn back on. %1$s: a time -->
     <string name="lockplus_pause_status_resume">Turns back on at %1$s</string>
+    <!-- max 40: state of the Pause section with a daily pause. %1$s: a time -->
+    <string name="lockplus_pause_status_at">Pauses every day at %1$s</string>
 
     <string name="lockplus_section_recovery">Recovery code</string>
     <!-- max 40: state of the Recovery code section without a code -->
@@ -260,15 +265,17 @@
     <string name="lockplus_bio_action_shelter">Allow fingerprint again</string>
     <string name="lockplus_bio_action_worklock">Open work lock settings</string>
 
-    <string name="lockplus_section_admin">Admin block messages</string>
+    <string name="lockplus_section_admin">Message when something is blocked</string>
     <string name="lockplus_support">Explain blocked actions</string>
     <string name="lockplus_support_desc">When a Shelter switch blocks something, Android says: \"%1$s\"</string>
-    <string name="lockplus_support_edit">Change the explanation</string>
-    <string name="lockplus_support_edit_desc">Your own short text, up to 200 characters. Leave it empty for Shelter\'s.</string>
     <!-- max 70 -->
-    <string name="lockplus_support_edit_desc_short">Your own short text, or empty for Shelter\'s</string>
+    <string name="lockplus_support_desc_short">Android shows your message when Shelter blocks something</string>
+    <string name="lockplus_support_edit">Change the message</string>
+    <string name="lockplus_support_edit_desc">Write your own message, up to 200 characters. Leave it empty for the usual one.</string>
+    <!-- max 70 -->
+    <string name="lockplus_support_edit_desc_short">Write your own message, or leave it empty for the usual one</string>
     <string name="lockplus_support_edit_hint">For example: Turned off on purpose, see Shelter</string>
-    <string name="lockplus_support_short_default">Turned off in Shelter Plus. You manage this work profile yourself: open Shelter to change it.</string>
+    <string name="lockplus_support_short_default">Turned off in Shelter. Open Shelter to change it.</string>
     <string name="lockplus_support_long_default">This work profile is managed by Shelter Plus, an app you installed and control yourself. Nobody else manages it. Messages that mention your \"admin\" or \"IT\" mean a switch that you turned on in Shelter.</string>
 
     <!-- ==== "Automate this page" (the menu of the Lock and pause page) ==== -->

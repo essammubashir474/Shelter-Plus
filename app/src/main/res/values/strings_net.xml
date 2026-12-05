@@ -22,10 +22,11 @@
     <!-- 42: filter lists -->
     <string name="netx_lists">Filter lists</string>
     <string name="netx_lists_choose">Choose the lists</string>
-    <!-- %1$s: the chosen lists, %2$d: domains (the form follows it) -->
+    <!-- %1$s: the chosen lists, %2$s: how many sites they block, a number written as this
+         language writes numbers ("80,000"; the form follows it) -->
     <plurals name="netx_lists_summary_n">
-        <item quantity="one">%1$s. About %2$d domain in all.</item>
-        <item quantity="other">%1$s. About %2$d domains in all.</item>
+        <item quantity="one">%1$s. Blocks about %2$s site.</item>
+        <item quantity="other">%1$s. Blocks about %2$s sites.</item>
     </plurals>
     <string name="netx_lists_none">No list chosen: the filter blocks only the names you blocked yourself.</string>
     <string name="netx_lists_not_yet">(not downloaded yet)</string>
@@ -162,7 +163,7 @@
     <string name="netx_exc_needs_lockdown">Exceptions only work with lockdown on. Send lockdown=true as well.</string>
 
     <!-- 38: Android's network log -->
-    <string name="netx_activity">Network log that keeps your VPN</string>
+    <string name="netx_activity">Network log (works with your VPN)</string>
     <string name="netx_activity_on">Record which servers work apps contact</string>
     <string name="netx_activity_on_desc">Android\'s own log of names looked up and servers connected to. Needs no VPN, so your VPN app can stay.</string>
     <string name="netx_activity_confirm">Android will record every name a work app looks up and every server it connects to, and hand the record to Shelter about every hour and a half. Shelter keeps the latest 3000 entries on this phone only.\n\nWhile it is on, the quick settings of the work profile may say that your organisation can see its network traffic: that organisation is you.</string>
@@ -201,6 +202,8 @@
     <string name="netx_activity_kind_dns_none">looked up, no answer</string>
     <string name="netx_activity_kind_connect">connected</string>
     <string name="netx_activity_empty">Nothing yet. Android hands over its first batch within about an hour and a half of work apps going online.</string>
+    <!-- max 70: shown in the Latest list while recording is off and nothing was saved -->
+    <string name="netx_activity_empty_off">Nothing here. Recording is off.</string>
     <string name="netx_activity_manage">Manage</string>
     <string name="netx_activity_clear">Clear the log</string>
     <string name="netx_activity_clear_desc">Delete every saved entry</string>
@@ -210,7 +213,7 @@
     <string name="netx_see">What work apps see</string>
     <string name="netx_see_check">Check the network</string>
     <string name="netx_see_check_desc">VPN, DNS server and network as work apps and personal apps see them. Nothing is sent anywhere.</string>
-    <string name="netx_see_ip">Look up the public address</string>
+    <string name="netx_see_ip">See your internet address</string>
     <string name="netx_see_ip_desc">The address and country servers see, for work apps and for personal apps. Asks a server on the internet.</string>
     <string name="netx_see_ip_confirm">Shelter asks ifconfig.co (or am.i.mullvad.net if that fails) once from the work profile and once from the personal side. Those servers see your public address, as every website does; nothing else is sent.</string>
     <string name="netx_see_ip_go">Look it up</string>
@@ -270,7 +273,7 @@
     <!-- max 32: switch title (long version: "Keep filtering while apps are cut off") -->
     <string name="netplus_soft_cutoff_short">Keep filtering cut-off apps</string>
     <!-- max 70 -->
-    <string name="netplus_soft_cutoff_desc_short">The filter keeps running, but cut-off apps get a weaker block</string>
+    <string name="netplus_soft_cutoff_desc_short">Ads stay blocked, but offline apps are not fully cut off</string>
     <!-- max 70 -->
     <string name="netplus_schedule_desc_short">Chosen apps go offline between two times, like at night</string>
     <!-- max 70 -->
@@ -304,7 +307,7 @@
     <!-- max 40: shown in that section while the work profile has no VPN app as always-on VPN -->
     <string name="netx_exc_status_no_vpn">Needs an always-on VPN app</string>
     <!-- max 40: shown in that section while Shelter's filter or block holds the VPN slot -->
-    <string name="netx_exc_status_shelter">Not while Shelter holds the VPN slot</string>
+    <string name="netx_exc_status_shelter">Off while Shelter\'s filter is on</string>
     <!-- max 70 -->
     <string name="netx_filter_off_desc_short">Filter lists, encrypted DNS and SafeSearch work through it</string>
     <!-- max 70 -->
@@ -322,7 +325,7 @@
     <!-- max 70 -->
     <string name="netx_see_check_desc_short">VPN, DNS and network, as work and personal apps see them</string>
     <!-- max 70 -->
-    <string name="netx_see_ip_desc_short">The address servers see. Asks a server on the internet</string>
+    <string name="netx_see_ip_desc_short">The address websites see. Asks one website once</string>
 
     <!-- Network log (Android's own) -->
     <!-- max 90: the sentence at the top of the page -->

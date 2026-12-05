@@ -2,6 +2,7 @@ package net.typeblog.shelter.ui;
 
 import android.os.Bundle;
 
+import androidx.core.text.BidiFormatter;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -92,7 +93,7 @@ public class NetworkLogPage extends PlusPage {
 
         PreferenceCategory recent = section(screen, R.string.netlog_recent);
         // In the section, so it is also on the list's own screen
-        toggle(recent, R.string.netlog_only_blocked, 0, R.drawable.ic_p_dns, mOnlyBlocked, v -> {
+        toggle(recent, R.string.netlog_only_blocked, 0, R.drawable.ic_p_visibility, mOnlyBlocked, v -> {
             mOnlyBlocked = v;
             refresh();
             return true;
@@ -118,10 +119,15 @@ public class NetworkLogPage extends PlusPage {
                 String state = stateWords
                         ? getString(blocked[i] ? R.string.netlog_state_blocked : R.string.netlog_state_allowed) + "  ·  "
                         : "";
-                Preference row = item(recent, d, state + apps.get(i) + "  ·  " + tf.format(new Date(times[i]))
+                // The app and the time each kept whole in their own direction, so a right-to-left
+                // language does not tear the time ("4:22 PM") apart from its PM sign
+                BidiFormatter bidi = BidiFormatter.getInstance();
+                Preference row = item(recent, d, state + bidi.unicodeWrap(apps.get(i)) + "  ·  "
+                                + bidi.unicodeWrap(tf.format(new Date(times[i])))
                                 + (note.isEmpty() ? "" : "\n" + getString(R.string.netx_log_safe, note)),
                         0, () -> rule(d));
-                mark(row, blocked[i] ? MARK_WARN : MARK_OFF);
+                // Let through: a clear check mark, not a faded one
+                mark(row, blocked[i] ? MARK_WARN : MARK_OK);
                 shown++;
             }
         }

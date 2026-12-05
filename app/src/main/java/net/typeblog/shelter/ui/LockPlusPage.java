@@ -111,7 +111,7 @@ public class LockPlusPage extends PlusPage {
             if (!p.getBoolean("shizuku")) return getString(R.string.lockplus_shizuku_off);
             if (!p.getBoolean("shizukuAllowed")) return getString(R.string.lockplus_shizuku_allow);
             int pauseAt = p.getInt("pauseAt", -1), resumeAt = p.getInt("resumeAt", -1);
-            if (pauseAt >= 0) return getString(R.string.lockplus_daily_at, timeOfDay(pauseAt));
+            if (pauseAt >= 0) return getString(R.string.lockplus_pause_status_at, timeOfDay(pauseAt));
             if (resumeAt >= 0) return getString(R.string.lockplus_pause_status_resume, timeOfDay(resumeAt));
             return getString(R.string.lockplus_pause_status_none);
         }
@@ -184,12 +184,11 @@ public class LockPlusPage extends PlusPage {
                 .button(getString(R.string.lockplus_hero_set), () -> openWorkSettings("lock"));
     }
 
-    // What is missing for this page to work: an own work lock, and usage access for "when I leave"
+    // What is missing for this page to work: usage access for "when I leave". A missing work
+    // lock is said by the card at the top (its button sets one); why it is needed is in its
+    // Learn more.
     private void buildNeeds(PreferenceScreen screen, Bundle s, boolean ready) {
-        if (!ready && s.getBoolean("separateKnown")) {
-            details(needs(screen, R.string.plus_needs_lock_title, R.string.plus_needs_lock_why,
-                    () -> openWorkSettings("lock")), R.string.lockplus_need_own_text);
-        }
+        if (!ready && s.getBoolean("separateKnown")) note(screen, getString(R.string.lockplus_need_own_text));
         if (s.getInt("leaveMinutes") >= 0 && !s.getBoolean("usageAccess")) {
             Preference need = needs(screen, R.string.plus_needs_usage_title, R.string.plus_needs_usage_why,
                     () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
@@ -230,7 +229,9 @@ public class LockPlusPage extends PlusPage {
                         return ok(r);
                     });
         }
-        item(c, R.string.lockplus_lock_now, R.string.lockplus_lock_now_desc, R.drawable.ic_p_lock, () -> ifReady(s, this::lockNow));
+        // Without a work lock of its own, tapping only offers to set one: say that instead
+        item(c, R.string.lockplus_lock_now, ready ? R.string.lockplus_lock_now_desc : R.string.lockplus_lock_now_needs_pin,
+                R.drawable.ic_p_lock, () -> ifReady(s, this::lockNow));
     }
 
     private void lockNow() {
@@ -274,7 +275,7 @@ public class LockPlusPage extends PlusPage {
         // Off: "Off", and what that means as the row's details
         if (idle <= 0) summary(idleRow, R.string.lockplus_idle_off, R.string.plus_off);
         int leave = s.getInt("leaveMinutes");
-        item(c, getString(R.string.lockplus_leave), leaveSummary(leave), R.drawable.ic_p_watch,
+        item(c, getString(R.string.lockplus_leave), leaveSummary(leave), R.drawable.ic_p_timer,
                 () -> ifReady(s, () -> chooseLeave(s)));
         // Usage access for "when I leave" is asked for under the hero (buildNeeds)
         note(c, getString(R.string.lockplus_auto_desc));
@@ -442,13 +443,17 @@ public class LockPlusPage extends PlusPage {
 
     private void buildPause(PreferenceScreen screen) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_pause);
-        tag(c, R.string.plus_needs_shizuku);
+        // Its own symbol under "More on this page"
+        c.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_pause);
         Bundle p = Features.handleMain(requireActivity(), FeatLock.M_PAUSE_STATUS, null);
         mPause = p;
         if (p == null) return;
+        // While Shizuku is not running, the section's state says so already ("Shizuku is not
+        // running"): no "Needs Shizuku" before it
+        if (p.getBoolean("shizuku")) tag(c, R.string.plus_needs_shizuku);
         if (!p.getBoolean("shizuku")) {
             item(c, R.string.lockplus_shizuku_off, R.string.lockplus_shizuku_off_desc, R.string.lockplus_shizuku_off_desc_short,
-                    R.drawable.ic_p_help, null);
+                    R.drawable.ic_p_warning, null);
         } else if (!p.getBoolean("shizukuAllowed")) {
             item(c, R.string.lockplus_shizuku_allow, R.string.lockplus_shizuku_allow_desc, R.drawable.ic_p_privacy,
                     () -> ShizukuHelper.requestPermission(granted -> refresh()));
@@ -651,14 +656,14 @@ public class LockPlusPage extends PlusPage {
     private void buildFingerprint(PreferenceScreen screen) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_fingerprint);
         retitle(item(c, R.string.lockplus_bio_check, R.string.lockplus_bio_check_desc, R.string.lockplus_bio_check_desc_short,
-                R.drawable.ic_p_search, this::checkBiometrics), R.string.lockplus_bio_check_short);
+                WaitingIcons.FINGERPRINT, this::checkBiometrics), R.string.lockplus_bio_check_short);
     }
 
     private void checkBiometrics() {
         Bundle r = work(FeatLock.BIO_CHECK, null);
         if (!ok(r) || !isAdded()) return;
         String action = r.getString("action");
-        AlertDialog.Builder b = PlusDialogs.card(requireContext(), R.drawable.ic_p_search, pageColor(),
+        AlertDialog.Builder b = PlusDialogs.card(requireContext(), WaitingIcons.FINGERPRINT, pageColor(),
                 getString(R.string.lockplus_bio_check), r.getString("text"));
         if (action == null) {
             b.setPositiveButton(android.R.string.ok, null);
@@ -697,8 +702,15 @@ public class LockPlusPage extends PlusPage {
 
     private void buildAdmin(PreferenceScreen screen, Bundle s) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_admin);
-        toggle(c, getString(R.string.lockplus_support), getString(R.string.lockplus_support_desc, s.getString("supportText", "")),
-                R.drawable.ic_p_support, s.getBoolean("support"), value -> ok(work(FeatLock.SUPPORT, args("on", value))));
+        // The short text where this language has it; the message itself is in the details
+        String full = getString(R.string.lockplus_support_desc, s.getString("supportText", ""));
+        boolean shorter = ShortText.pickRes(requireContext(), R.string.lockplus_support_desc_short,
+                R.string.lockplus_support_desc) == R.string.lockplus_support_desc_short;
+        Preference support = toggle(c, getString(R.string.lockplus_support),
+                shorter ? getString(R.string.lockplus_support_desc_short) : full,
+                R.drawable.ic_p_about, s.getBoolean("support"), value -> ok(work(FeatLock.SUPPORT, args("on", value))));
+        support.getExtras().putInt(EXTRA_TITLE_RES, R.string.lockplus_support);
+        if (shorter) details(support, full);
         item(c, R.string.lockplus_support_edit, R.string.lockplus_support_edit_desc, R.string.lockplus_support_edit_desc_short,
                 R.drawable.ic_p_tune, () ->
                         input(getString(R.string.lockplus_support_edit), getString(R.string.lockplus_support_edit_hint),

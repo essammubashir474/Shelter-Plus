@@ -54,13 +54,17 @@ public class NotifyCallCheckPage extends PlusPage {
         if (section == R.string.fn_call_ok && mPassed > 0) {
             return getResources().getQuantityString(R.plurals.fn_call_status_ok_n, mPassed, mPassed);
         }
+        // A count, not the first row's text (which makes no sense on its own)
+        if (section == R.string.fn_call_info && mInfo > 0) {
+            return getResources().getQuantityString(R.plurals.fn_call_info_n, mInfo, mInfo);
+        }
         return null;
     }
 
     private Bundle mResult;
     private boolean mChecking = false, mRecheck = false;
-    // Checks that found nothing wrong
-    private int mPassed = 0;
+    // Checks that found nothing wrong, and things worth knowing
+    private int mPassed = 0, mInfo = 0;
 
     private String pkg() {
         return getArguments() == null ? "" : getArguments().getString(ARG_PACKAGE, "");
@@ -85,6 +89,7 @@ public class NotifyCallCheckPage extends PlusPage {
     protected void build(PreferenceScreen screen) {
         HeroPreference hero = hero(screen, getText(R.string.fn_call_lead), null);
         mPassed = 0;
+        mInfo = 0;
         if (mResult == null) {
             hero.status(getString(R.string.fn_call_checking), HeroPreference.TONE_NORMAL);
             if (mChecking) return;
@@ -108,7 +113,7 @@ public class NotifyCallCheckPage extends PlusPage {
         if (!mResult.getBoolean("ok")) {
             hero.status(getString(R.string.fn_call_status_failed), HeroPreference.TONE_ALERT);
             text(screen, mResult.getString("error", getString(R.string.plus_work_unreachable)));
-            item(screen, R.string.fn_call_again, 0, R.drawable.ic_p_undo, this::recheck);
+            item(screen, R.string.fn_call_again, 0, R.drawable.ic_p_update, this::recheck);
             return;
         }
         String label = BidiFormatter.getInstance().unicodeWrap(mResult.getString("label", pkg()));
@@ -121,27 +126,32 @@ public class NotifyCallCheckPage extends PlusPage {
                 : getResources().getQuantityString(R.plurals.fn_call_intro_problems, problems, label, problems));
 
         String[] ids = arr("checks"), states = arr("states"), fixes = arr("fixes"), details = arr("details");
-        PreferenceCategory bad = null, warn = null, ok = null, info = null;
-        for (int i = 0; i < ids.length && i < states.length; i++) {
+        // The sections in a fixed order, what needs a fix first; only those with a check in them.
+        // "Check again" is the card's button.
+        int n = Math.min(ids.length, states.length);
+        java.util.Set<String> kinds = new java.util.HashSet<>();
+        for (int i = 0; i < n; i++) kinds.add(kind(states[i]));
+        PreferenceCategory bad = kinds.contains("bad") ? iconSection(screen, R.string.fn_call_bad, R.drawable.ic_p_warning) : null;
+        PreferenceCategory warn = kinds.contains("warn") ? iconSection(screen, R.string.fn_call_warn, R.drawable.ic_p_warning) : null;
+        PreferenceCategory info = kinds.contains("info") ? iconSection(screen, R.string.fn_call_info, R.drawable.ic_p_about) : null;
+        PreferenceCategory ok = kinds.contains("ok") ? iconSection(screen, R.string.fn_call_ok, R.drawable.ic_p_check) : null;
+        for (int i = 0; i < n; i++) {
             String state = states[i];
             PreferenceCategory into;
-            switch (state) {
+            switch (kind(state)) {
                 case "bad":
-                    if (bad == null) bad = section(screen, R.string.fn_call_bad);
                     into = bad;
                     break;
                 case "warn":
-                    if (warn == null) warn = section(screen, R.string.fn_call_warn);
                     into = warn;
                     break;
                 case "ok":
-                    if (ok == null) ok = section(screen, R.string.fn_call_ok);
                     into = ok;
                     mPassed++;
                     break;
                 default:
-                    if (info == null) info = section(screen, R.string.fn_call_info);
                     into = info;
+                    mInfo++;
                     break;
             }
             String fix = i < fixes.length ? fixes[i] : "";
@@ -149,8 +159,18 @@ public class NotifyCallCheckPage extends PlusPage {
             String[] text = describe(ids[i], state, detail, label);
             item(into, text[0], text[1], icon(ids[i]), fix.isEmpty() ? null : () -> fix(fix));
         }
-        PreferenceCategory again = section(screen, R.string.fn_call_more);
-        item(again, R.string.fn_call_again, R.string.fn_call_again_desc, R.drawable.ic_p_undo, this::recheck);
+    }
+
+    // Which section a check's state goes to: bad, warn, ok, or info for anything else
+    private static String kind(String state) {
+        return "bad".equals(state) || "warn".equals(state) || "ok".equals(state) ? state : "info";
+    }
+
+    // A section with its own symbol under "More on this page"
+    private PreferenceCategory iconSection(PreferenceScreen screen, int title, int icon) {
+        PreferenceCategory c = section(screen, title);
+        c.getExtras().putInt(EXTRA_ICON, icon);
+        return c;
     }
 
     private String[] arr(String key) {
@@ -180,7 +200,7 @@ public class NotifyCallCheckPage extends PlusPage {
                 return R.drawable.ic_p_bedtime;
             case "call_channel":
             case "ringer":
-                return R.drawable.ic_p_tune;
+                return R.drawable.ic_p_notifications;
             default:
                 return R.drawable.ic_p_help;
         }
