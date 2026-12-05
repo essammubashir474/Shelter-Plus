@@ -58,6 +58,8 @@
     <string name="plus_and_more">and %1$d more</string>
     <string name="plus_no_work_apps">There are no apps in the work profile yet. Clone some from the Personal tab first.</string>
     <string name="plus_work_unreachable">Shelter cannot reach the work profile right now. Go back and open this page again.</string>
+    <!-- A toast when the work profile restarted (after an emergency lock, for example) while a page was open -->
+    <string name="work_profile_reconnecting">Connecting to the work profile again. This page opens again after that.</string>
     <string name="plus_minutes_short">%1$d min</string>
     <string name="plus_hours_short">%1$d h</string>
     <string name="plus_hours_minutes_short">%1$d h %2$d min</string>

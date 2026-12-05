@@ -11,6 +11,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.RemoteException;
+import android.os.SystemClock;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.view.Menu;
@@ -360,7 +361,11 @@ public class MainActivity extends AppCompatActivity {
             if (mPendingPage != null) {
                 String page = mPendingPage;
                 mPendingPage = null;
+                sReopenPage = null;
                 getWindow().getDecorView().post(() -> openPage(page, null));
+            } else {
+                // The page of a settings window that lost its link (see reopenPage())
+                getWindow().getDecorView().post(this::openReopenedPage);
             }
             try {
                 // Collect the log of the other profile in our own log file
@@ -513,6 +518,34 @@ public class MainActivity extends AppCompatActivity {
             "net.typeblog.shelter.ui.BatteryGuidePage"));  // FeatGuide: the overnight test's result
 
     private String mPendingPage = null;
+
+    // A page of the settings window to open again once the work profile is reached. Set by
+    // SettingsActivity when its link to the work profile died (the work profile restarted after
+    // an emergency cold lock, for example): it closes, this screen connects again and opens the
+    // page the user was on. Kept in memory only, so nothing outside Shelter can ask for a page
+    // this way. Main thread only.
+    private static final long REOPEN_TIMEOUT = 5 * 60 * 1000;
+    private static String sReopenPage = null;
+    private static Bundle sReopenArgs = null;
+    private static long sReopenAt = 0;
+
+    static void reopenPage(String fragmentClass, @Nullable Bundle args) {
+        sReopenPage = fragmentClass;
+        sReopenArgs = args;
+        sReopenAt = SystemClock.elapsedRealtime();
+    }
+
+    private void openReopenedPage() {
+        String page = sReopenPage;
+        Bundle args = sReopenArgs;
+        sReopenPage = null;
+        sReopenArgs = null;
+        if (page == null || mServiceWork == null || isFinishing() || isDestroyed()) return;
+        // Not after the user gave up on the work PIN and came back much later
+        if (SystemClock.elapsedRealtime() - sReopenAt > REOPEN_TIMEOUT) return;
+        DebugLog.d("MainActivity: opening " + page + " again after reconnecting");
+        openPage(page, args);
+    }
 
     private void openRequestedPage(Intent intent) {
         String plusPage = intent.getStringExtra("plusPage");
@@ -699,6 +732,11 @@ public class MainActivity extends AppCompatActivity {
             finish();
             startActivity(intent);
             return;
+        }
+        // A settings window closed because its link died, while this screen's own link still
+        // works: open its page again right away
+        if (sReopenPage != null && mServiceWork != null) {
+            getWindow().getDecorView().post(this::openReopenedPage);
         }
         mainOpened();
         openRequestedTab();

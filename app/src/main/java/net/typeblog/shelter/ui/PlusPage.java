@@ -215,8 +215,10 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
             }
             return;
         }
-        if (r == null) toast(getString(R.string.work_profile_unreachable));
-        else if (!r.getBoolean("ok", false)) toast(getString(R.string.command_failed, r.getString("error")));
+        if (r == null) {
+            // A dead link is mended by itself (workLost())
+            if (!mLinkLost) toast(getString(R.string.work_profile_unreachable));
+        } else if (!r.getBoolean("ok", false)) toast(getString(R.string.command_failed, r.getString("error")));
         after.done(r);
     }
 
