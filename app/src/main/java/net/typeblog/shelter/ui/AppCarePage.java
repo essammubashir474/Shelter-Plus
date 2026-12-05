@@ -56,7 +56,7 @@ public class AppCarePage extends PlusPage {
     protected CharSequence sectionStatus(int section, PreferenceCategory category) {
         // Sections without a state of their own say what they are for
         if (section == R.string.appcare_clean) return getString(R.string.appcare_clean_hide);
-        if (section == R.string.appcare_fix) return getString(R.string.appcare_fix_intro);
+        if (section == R.string.appcare_fix) return getString(R.string.appcare_fix_status);
         if (section == R.string.appcare_template) return getString(mTemplateOn ? R.string.plus_on : R.string.plus_off);
         return null;
     }
@@ -116,7 +116,7 @@ public class AppCarePage extends PlusPage {
         PreferenceCategory s = section(screen, R.string.appcare_updates);
         int start = uw.getInt("start"), length = uw.getInt("minutes");
         boolean wifi = uw.getBoolean("wifi"), charging = uw.getBoolean("charging");
-        String when = getString(R.string.appcare_uw_when, timeOfDay(start), minutes(length));
+        String when = getString(R.string.appcare_uw_when, timeOfDay(start), duration(length));
         String conditions = wifi && charging ? getString(R.string.appcare_uw_cond_both)
                 : wifi ? getString(R.string.appcare_uw_cond_wifi)
                 : charging ? getString(R.string.appcare_uw_cond_charging) : getString(R.string.appcare_uw_cond_none);
@@ -133,7 +133,7 @@ public class AppCarePage extends PlusPage {
                     String[] labels = new String[WINDOW_LENGTHS.length];
                     int checked = -1;
                     for (int i = 0; i < WINDOW_LENGTHS.length; i++) {
-                        labels[i] = minutes(WINDOW_LENGTHS[i]);
+                        labels[i] = duration(WINDOW_LENGTHS[i]);
                         if (WINDOW_LENGTHS[i] == length) checked = i;
                     }
                     chooseOne(getString(R.string.appcare_uw_length), labels, checked, which -> {
@@ -204,6 +204,18 @@ public class AppCarePage extends PlusPage {
         note(s, getString(R.string.appcare_uw_note));
     }
 
+    // How long the apps stay awake for updates, in whole words of this language ("2 hours",
+    // "1 hour, 30 minutes"), not the short "2 h" of the other pages
+    private String duration(int minutes) {
+        int h = minutes / 60, m = minutes % 60;
+        android.icu.text.MeasureFormat format = android.icu.text.MeasureFormat.getInstance(
+                java.util.Locale.getDefault(), android.icu.text.MeasureFormat.FormatWidth.WIDE);
+        List<android.icu.util.Measure> parts = new ArrayList<>();
+        if (h > 0) parts.add(new android.icu.util.Measure(h, android.icu.util.MeasureUnit.HOUR));
+        if (m > 0 || h == 0) parts.add(new android.icu.util.Measure(m, android.icu.util.MeasureUnit.MINUTE));
+        return format.formatMeasures(parts.toArray(new android.icu.util.Measure[0]));
+    }
+
     private String lastWindow(String last, long at) {
         if (last.isEmpty() || at <= 0) return null;
         String when = ago(at);
@@ -242,7 +254,14 @@ public class AppCarePage extends PlusPage {
         String hideDesc = maker.isEmpty() || maker.equalsIgnoreCase("google")
                 ? getString(R.string.appcare_clean_hide_desc_google)
                 : getString(R.string.appcare_clean_hide_desc, capital(maker));
-        item(s, getString(R.string.appcare_clean_hide), hideDesc, R.drawable.ic_p_hidden, () -> loadPreinstalled(false));
+        // The short text where this language has it (it keeps "Nothing is deleted"), the long one
+        // then as the row's details
+        boolean hideShort = ShortText.translated(requireContext(), R.string.appcare_clean_hide_desc_short)
+                || !ShortText.translated(requireContext(), R.string.appcare_clean_hide_desc);
+        Preference hide = item(s, getString(R.string.appcare_clean_hide),
+                hideShort ? getString(R.string.appcare_clean_hide_desc_short) : hideDesc,
+                R.drawable.ic_p_hidden, () -> loadPreinstalled(false));
+        if (hideShort) details(hide, hideDesc);
         item(s, R.string.appcare_clean_show, R.string.appcare_clean_show_desc, R.drawable.ic_p_undo,
                 () -> loadPreinstalled(true));
     }
@@ -523,6 +542,12 @@ public class AppCarePage extends PlusPage {
         Bundle buckets = list.getBundle("buckets");
         item(s, R.string.appcare_bucket, R.string.appcare_bucket_desc, R.string.appcare_bucket_desc_short, R.drawable.ic_p_timer, () ->
                 pickOneWorkApp(getString(R.string.appcare_bucket), pkg -> {
+                    // Android keeps an app on the keep-alive list exempt: say so instead of a
+                    // group that would not hold
+                    if (!AppCareShell.keptAlive(java.util.Collections.singletonList(pkg)).isEmpty()) {
+                        message(labelOf(apps, pkg), getString(R.string.appcare_bucket_kept_alive, labelOf(apps, pkg)));
+                        return;
+                    }
                     // In the order of AppCareShell.BUCKETS
                     String[] labels = {getString(R.string.appcare_bucket_active), getString(R.string.appcare_bucket_working_set),
                             getString(R.string.appcare_bucket_frequent), getString(R.string.appcare_bucket_rare),
@@ -533,7 +558,7 @@ public class AppCarePage extends PlusPage {
                                     AppCareShell.BUCKETS[which], result(getString(R.string.appcare_done)))));
                 }));
         item(s, R.string.appcare_stop_all, R.string.appcare_stop_all_desc, R.string.appcare_stop_all_desc_short,
-                R.drawable.ic_p_apps, this::stopAll);
+                R.drawable.ic_p_pause, this::stopAll);
         item(s, R.string.appcare_battery_use, R.string.appcare_battery_use_desc, R.drawable.ic_p_stats, () -> {
             try {
                 startActivity(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY));
@@ -683,7 +708,7 @@ public class AppCarePage extends PlusPage {
     private String groupNames(Set<String> groups) {
         List<String> names = new ArrayList<>();
         for (int i = 0; i < GROUP_KEYS.length; i++) if (groups.contains(GROUP_KEYS[i])) names.add(getString(GROUP_LABELS[i]));
-        return capital(String.join(", ", names));
+        return capital(ShortText.join(requireContext(), names));
     }
 
     // ---- fix-ups ----
@@ -693,7 +718,7 @@ public class AppCarePage extends PlusPage {
         note(s, getString(R.string.appcare_fix_intro));
         Bundle f = workQuiet(FeatAppCare.FIX_GET, null);
         if (f != null && f.getBoolean("ok")) {
-            addFix(s, f, "camera", R.string.appcare_fix_camera, R.drawable.ic_p_widgets);
+            addFix(s, f, "camera", R.string.appcare_fix_camera, R.drawable.ic_p_camera);
             addFix(s, f, "gallery", R.string.appcare_fix_gallery, R.drawable.ic_p_files);
             addFix(s, f, "browser", R.string.appcare_fix_browser, R.drawable.ic_p_link);
             addFix(s, f, "dialer", R.string.appcare_fix_dialer, R.drawable.ic_p_contacts);
@@ -727,8 +752,7 @@ public class AppCarePage extends PlusPage {
         if (!copies.isEmpty()) text(s, getString(R.string.appcare_fix_bank_copies, names(copies)));
         Bundle stub = Features.handleMain(requireContext(), FeatAppCare.M_PAYMENT, new Bundle());
         boolean stubOn = stub != null && stub.getBoolean("on");
-        item(s, getString(R.string.appcare_fix_payment), getString(stubOn ? R.string.appcare_fix_payment_on
-                : R.string.appcare_fix_payment_desc), R.drawable.ic_p_sharing, () -> {
+        Preference payment = item(s, getString(R.string.appcare_fix_payment), null, R.drawable.ic_p_contactless, () -> {
             if (!stubOn) Features.handleMain(requireContext(), FeatAppCare.M_PAYMENT, args("on", true));
             try {
                 startActivity(new Intent(Settings.ACTION_NFC_PAYMENT_SETTINGS));
@@ -737,19 +761,22 @@ public class AppCarePage extends PlusPage {
             }
             refreshLater();
         });
+        if (stubOn) payment.setSummary(R.string.appcare_fix_payment_on);
+        else shortSummary(payment, R.string.appcare_fix_payment_desc_short, R.string.appcare_fix_payment_desc);
     }
 
     private void addFix(PreferenceCategory s, Bundle f, String kind, int title, int icon) {
         String state = f.getString(kind, "none");
-        int summary = "inside".equals(state) ? R.string.appcare_fix_inside
-                : "personal".equals(state) ? R.string.appcare_fix_personal : R.string.appcare_fix_none;
-        item(s, getString(title), getString(summary), icon, "inside".equals(state) ? null : () -> {
+        Preference row = item(s, getString(title), null, icon, "inside".equals(state) ? null : () -> {
             Bundle r = work(FeatAppCare.FIX_SYSTEM, args("kind", kind));
             if (r != null && r.getBoolean("ok")) {
                 toast(getString(r.getBoolean("fixed") ? R.string.appcare_done : R.string.appcare_fix_not_found));
             }
             refresh();
         });
+        // Handed to a personal app: the short text on each row, the reason once in the section's (i)
+        if ("personal".equals(state)) shortSummary(row, R.string.appcare_fix_personal_short, R.string.appcare_fix_personal);
+        else row.setSummary("inside".equals(state) ? R.string.appcare_fix_inside : R.string.appcare_fix_none);
     }
 
     // ---- before cloning ----
@@ -811,7 +838,7 @@ public class AppCarePage extends PlusPage {
     private String names(Set<String> pkgs) {
         List<String> n = new ArrayList<>();
         for (String p : pkgs) n.add(CloneHelper.label(requireContext(), p));
-        return String.join(", ", n);
+        return ShortText.join(requireContext(), n);
     }
 
     private static String capital(String s) {

@@ -174,8 +174,12 @@ public final class FeatAppCare extends FeatureGroup {
                     return PlusCommands.error((bucket == null ? "Missing argument: bucket" : "Unknown bucket " + bucket)
                             + " (active, working_set, frequent, rare or restricted)");
                 }
-                return start(context, method, String.join(",", pkgs),
+                // Apps on the keep-alive list stay exempt: they are left out and named in the answer
+                List<String> kept = AppCareShell.keptAlive(pkgs);
+                Bundle r = start(context, method, String.join(",", pkgs),
                         done -> AppCareShell.setStandbyBucket(app, pkgs, bucket, done));
+                r.putStringArray("keptAlive", kept.toArray(new String[0]));
+                return r;
             }
             case M_STOP: {
                 // The apps named, or every work app the user put there; never the keep-alive list
