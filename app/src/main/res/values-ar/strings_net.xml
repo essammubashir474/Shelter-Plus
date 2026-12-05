@@ -151,7 +151,7 @@
     <string name="netx_exc_needs_lockdown">لا تعمل الاستثناءات إلا مع تفعيل الإغلاق الكامل. أرسل lockdown=true أيضًا.</string>
 
     <!-- سجل الشبكة في Android -->
-    <string name="netx_activity">سجل شبكة يُبقي على VPN الخاص بك</string>
+    <string name="netx_activity">سجل الشبكة (يعمل مع VPN لديك)</string>
     <string name="netx_activity_on">تسجيل الخوادم التي تتصل بها تطبيقات العمل</string>
     <string name="netx_activity_on_desc">سجل Android نفسه للأسماء التي بُحث عنها والخوادم التي اتُّصل بها. لا يحتاج إلى VPN، فيمكن أن يبقى تطبيق VPN لديك.</string>
     <string name="netx_activity_confirm">سيسجّل Android كل اسم يبحث عنه تطبيق عمل وكل خادم يتصل به، ويسلّم السجل إلى Shelter كل ساعة ونصف تقريبًا. يحتفظ Shelter بآخر 3000 إدخال على هذا الهاتف فقط.\n\nما دام هذا مفعّلًا، قد تقول الإعدادات السريعة في الملف الشخصي للعمل إن مؤسستك يمكنها رؤية حركة الشبكة: هذه المؤسسة هي أنت.</string>
@@ -215,7 +215,7 @@
     <string name="netx_see">ما تراه تطبيقات العمل</string>
     <string name="netx_see_check">فحص الشبكة</string>
     <string name="netx_see_check_desc">حالة VPN وخادم DNS والشبكة كما تراها تطبيقات العمل والتطبيقات الشخصية. لا يُرسَل شيء إلى أي مكان.</string>
-    <string name="netx_see_ip">معرفة العنوان العام</string>
+    <string name="netx_see_ip">عرض عنوانك على الإنترنت</string>
     <string name="netx_see_ip_desc">العنوان والبلد اللذان تراهما الخوادم، لتطبيقات العمل وللتطبيقات الشخصية. يسأل خادمًا على الإنترنت.</string>
     <string name="netx_see_ip_confirm">يسأل Shelter موقع ifconfig.co (أو am.i.mullvad.net إن فشل) مرة من الملف الشخصي للعمل ومرة من الجانب الشخصي. ترى هذه الخوادم عنوانك العام، كما يراه كل موقع ويب؛ ولا يُرسَل أي شيء آخر.</string>
     <string name="netx_see_ip_go">البحث عنه</string>
@@ -263,7 +263,7 @@
     <string name="netplus_filter_short">حظر الإعلانات والمتتبِّعات</string>
     <string name="netplus_filter_desc_short">يحجب نحو 80,000 موقع للإعلانات والتتبّع والبرمجيات الضارة</string>
     <string name="netplus_soft_cutoff_short">مواصلة فلترة التطبيقات المقطوعة</string>
-    <string name="netplus_soft_cutoff_desc_short">يستمر الفلتر، لكن التطبيقات المقطوعة تحصل على حظر أضعف</string>
+    <string name="netplus_soft_cutoff_desc_short">تبقى الإعلانات محظورة، لكن التطبيقات المقطوعة لا تنقطع تمامًا</string>
     <string name="netplus_schedule_desc_short">تطبيقات تختارها تنقطع عن الإنترنت بين وقتين، مثلًا ليلًا</string>
     <string name="netx_entry_desc_short">تطبيقات Wi-Fi فقط، قوائم الفلتر، البحث الآمن، DNS مشفّر والمزيد</string>
     <string name="net_block_all_short">قطع الإنترنت عن كل تطبيقات العمل</string>
@@ -282,7 +282,7 @@
     <string name="netx_lead">تحكم دقيق في طريقة اتصال تطبيقات العمل بالإنترنت.</string>
     <string name="netx_exc_short">تطبيقات مسموح لها بدون VPN</string>
     <string name="netx_exc_status_no_vpn">يحتاج إلى تطبيق VPN دائم التشغيل</string>
-    <string name="netx_exc_status_shelter">غير متاح ما دام Shelter يشغل خانة VPN</string>
+    <string name="netx_exc_status_shelter">متوقف ما دام فلتر Shelter مفعّلًا</string>
     <string name="netx_filter_off_desc_short">قوائم الفلتر وDNS المشفّر والبحث الآمن تعمل عبره</string>
     <string name="netx_lists_auto_desc_short">أسبوعيًا، وفقط عبر Wi-Fi أو شبكة أخرى غير محدودة</string>
     <string name="netx_dns_strict_short">عدم استخدام DNS غير مشفّر أبدًا</string>
@@ -291,7 +291,7 @@
     <string name="netx_activity_on_desc_short">سجل Android نفسه. لا يحتاج إلى VPN، فيبقى VPN لديك</string>
     <string name="netx_safe_adult_desc_short">يضيف قائمة HaGeZi للبالغين إلى الفلتر</string>
     <string name="netx_see_check_desc_short">حالة VPN وDNS والشبكة كما تراها تطبيقات العمل والتطبيقات الشخصية</string>
-    <string name="netx_see_ip_desc_short">العنوان الذي تراه الخوادم. يسأل خادمًا على الإنترنت</string>
+    <string name="netx_see_ip_desc_short">العنوان الذي تراه المواقع. يسأل موقعًا واحدًا مرة واحدة</string>
 
     <!-- سجل الشبكة (من Android) -->
     <string name="netx_activity_lead">الخوادم التي تواصلت معها تطبيقات العمل.</string>
@@ -309,4 +309,37 @@
         <item quantity="many">%d استثناءً</item>
         <item quantity="other">%d استثناء</item>
     </plurals>
+    <plurals name="netx_lists_summary_n">
+        <item quantity="zero">القوائم: %1$s. المواقع المحظورة: نحو %2$s.</item>
+        <item quantity="one">القوائم: %1$s. المواقع المحظورة: نحو %2$s.</item>
+        <item quantity="two">القوائم: %1$s. المواقع المحظورة: نحو %2$s.</item>
+        <item quantity="few">القوائم: %1$s. المواقع المحظورة: نحو %2$s.</item>
+        <item quantity="many">القوائم: %1$s. المواقع المحظورة: نحو %2$s.</item>
+        <item quantity="other">القوائم: %1$s. المواقع المحظورة: نحو %2$s.</item>
+    </plurals>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="zero">(نحو %1$d نطاق)</item>
+        <item quantity="one">(نحو نطاق واحد)</item>
+        <item quantity="two">(نحو نطاقين)</item>
+        <item quantity="few">(نحو %1$d نطاقات)</item>
+        <item quantity="many">(نحو %1$d نطاقًا)</item>
+        <item quantity="other">(نحو %1$d نطاق)</item>
+    </plurals>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="zero">هذا نحو %1$d نطاق.</item>
+        <item quantity="one">هذا نحو نطاق واحد.</item>
+        <item quantity="two">هذا نحو نطاقين.</item>
+        <item quantity="few">هذا نحو %1$d نطاقات.</item>
+        <item quantity="many">هذا نحو %1$d نطاقًا.</item>
+        <item quantity="other">هذا نحو %1$d نطاق.</item>
+    </plurals>
+    <plurals name="netx_dns_stats_n">
+        <item quantity="zero">منذ آخر تغيير: أُجيب عن %1$d عملية بحث، وفشلت %2$d.</item>
+        <item quantity="one">منذ آخر تغيير: أُجيب عن عملية بحث واحدة، وفشلت %2$d.</item>
+        <item quantity="two">منذ آخر تغيير: أُجيب عن عمليتي بحث، وفشلت %2$d.</item>
+        <item quantity="few">منذ آخر تغيير: أُجيب عن %1$d عمليات بحث، وفشلت %2$d.</item>
+        <item quantity="many">منذ آخر تغيير: أُجيب عن %1$d عملية بحث، وفشلت %2$d.</item>
+        <item quantity="other">منذ آخر تغيير: أُجيب عن %1$d عملية بحث، وفشلت %2$d.</item>
+    </plurals>
+    <string name="netx_activity_empty_off">لا شيء هنا. التسجيل متوقف.</string>
 </resources>

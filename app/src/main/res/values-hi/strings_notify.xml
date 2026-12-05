@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">जवाब निजी प्रोफ़ाइल की कॉपी पर काम करते हैं। “वर्क सूचनाएं निजी प्रोफ़ाइल में दिखाएं” भी चालू करें।</string>
     <string name="fn_car">Android Auto और घड़ियां</string>
     <string name="fn_car_desc">क्या कहां काम करता है</string>
-    <string name="fn_car_explain">स्मार्टवॉच (Wear OS, Galaxy Watch, ज़्यादातर फ़िटनेस वॉच) कॉपी को उनके “जवाब दें” बटन के साथ दिखाती हैं।\n\nAndroid Auto उन्हें पढ़कर सुनाता है और आपको बोलकर जवाब देने देता है। यह सिर्फ़ Play Store से इंस्टॉल किए ऐप के मैसेज दिखाता है, इसलिए Shelter Plus के लिए Android Auto की डेवलपर सेटिंग में “Unknown sources” (अनजान सोर्स) चालू करें (उन्हें देखने के लिए उसके वर्शन नंबर पर दस बार टैप करें)।\n\nआपके जवाब वर्क ऐप के अपने “जवाब दें” बटन से जाते हैं, और सिर्फ़ तब, जब दोनों प्रोफ़ाइल जुड़ी हों (“वर्क स्क्रीनशॉट सिंक करें”)।</string>
+    <string name="fn_car_explain">स्मार्टवॉच (Wear OS, Galaxy Watch, ज़्यादातर फ़िटनेस वॉच) कॉपी को उनके “जवाब दें” बटन के साथ दिखाती हैं।\n\nAndroid Auto उन्हें पढ़कर सुनाता है और आपको बोलकर जवाब देने देता है। यह सिर्फ़ Play Store से इंस्टॉल किए ऐप के मैसेज दिखाता है, इसलिए Shelter Plus के लिए Android Auto की डेवलपर सेटिंग में “Unknown sources” (अनजान सोर्स) चालू करें (उन्हें देखने के लिए उसके वर्शन नंबर पर दस बार टैप करें)।\n\nआपके जवाब वर्क ऐप के अपने “जवाब दें” बटन से जाते हैं, और सिर्फ़ तब, जब दोनों प्रोफ़ाइल जुड़ी हों (“वर्क स्क्रीनशॉट कॉपी करें”)।</string>
     <string name="fn_reply_me">आप</string>
     <string name="fn_reply_label">जवाब दें</string>
     <string name="fn_reply_read">पढ़ा हुआ मार्क करें</string>
@@ -102,7 +102,7 @@
     </plurals>
     <string name="fn_call_bad">समस्याएं</string>
     <string name="fn_call_warn">देखने लायक</string>
-    <string name="fn_call_ok">ठीक है</string>
+    <string name="fn_call_ok">सब ठीक है</string>
     <string name="fn_call_info">जानने लायक</string>
     <string name="fn_call_more">और</string>
     <string name="fn_call_again">फिर से जांचें</string>
@@ -131,7 +131,7 @@
     <string name="fn_chk_fsi_bad">कॉल स्क्रीन नहीं दिखा सकता</string>
     <string name="fn_chk_fsi_bad_desc">कॉल सिर्फ़ एक छोटी सूचना के रूप में दिखती हैं। इसके लिए फ़ुल-स्क्रीन सूचनाओं की अनुमति देने के लिए टैप करें।</string>
     <string name="fn_chk_fsi_none">कॉल स्क्रीन नहीं मांगता</string>
-    <string name="fn_chk_fsi_none_desc">यह ऐप कॉल अपने तरीके से दिखाता है।</string>
+    <string name="fn_chk_fsi_none_desc">यह ऐप कॉल अपने तरीके से दिखाता है</string>
     <string name="fn_chk_channel_never">अभी कोई कॉल नहीं देखी गई</string>
     <string name="fn_chk_channel_never_desc">किसी से इस ऐप पर आपको कॉल करवाएं, फिर से जांचें: तब Shelter देख पाएगा कि इसकी कॉल कैसे आती हैं।</string>
     <string name="fn_chk_channel_seen">एक कॉल देखी गई</string>
@@ -145,8 +145,8 @@
     <string name="fn_chk_background_bad">बैकग्राउंड में पाबंदी है</string>
     <string name="fn_chk_background_bad_desc">जब यह स्क्रीन पर नहीं होता, Android इसे रोक देता है, इसलिए कॉल नहीं आतीं। पाबंदी हटाने के लिए टैप करें।</string>
     <string name="fn_chk_battery_ok">बैटरी ऑप्टिमाइज़ेशन नहीं</string>
-    <string name="fn_chk_battery_warn">बैटरी ऑप्टिमाइज़ेशन चालू</string>
-    <string name="fn_chk_battery_warn_desc">फ़ोन के सोते समय कॉल देर से आ सकती हैं। टैप करें, वर्क प्रोफ़ाइल की सूची में ऐप ढूंढें और “ऑप्टिमाइज़ न करें” चुनें।</string>
+    <string name="fn_chk_battery_warn">बैटरी बचत से कॉल देर से आ सकती हैं</string>
+    <string name="fn_chk_battery_warn_desc">टैप करें, ऐप ढूंढें और “ऑप्टिमाइज़ न करें” चुनें। वरना फ़ोन के सोते समय कॉल देर से आ सकती हैं।</string>
     <string name="fn_chk_overlay_ok">दूसरे ऐप के ऊपर दिख सकता है</string>
     <string name="fn_chk_overlay_warn">दूसरे ऐप के ऊपर नहीं दिख सकता</string>
     <string name="fn_chk_overlay_warn_desc">कुछ मैसेंजर को अपनी कॉल स्क्रीन दिखाने के लिए इसकी ज़रूरत होती है। अनुमति देने के लिए टैप करें।</string>
@@ -157,11 +157,11 @@
     <string name="fn_chk_dnd_ok">परेशान न करें बंद है</string>
     <string name="fn_chk_dnd_on">परेशान न करें चालू है</string>
     <string name="fn_chk_dnd_on_desc">वर्क ऐप की कॉल चुप रह सकती हैं, जब तक ऐप को छूट न दी गई हो। सेटिंग के लिए टैप करें।</string>
-    <string name="fn_chk_maker">%1$s के बैटरी नियम</string>
-    <string name="fn_chk_maker_desc">फ़ोन कंपनियां अपने बैटरी नियम जोड़ती हैं, जिनके बारे में Android नहीं बता सकता। अपने फ़ोन के कदम देखने के लिए टैप करें।</string>
+    <string name="fn_chk_maker">%1$s फ़ोन पर बैटरी के अतिरिक्त नियम</string>
+    <string name="fn_chk_maker_desc">अपने फ़ोन के कदम देखने के लिए टैप करें। ये नियम कॉल रोक सकते हैं, और Android इन्हें नहीं देख सकता।</string>
 
     <!-- वर्क आवाज़ -->
-    <string name="fn_sound">वर्क आवाज़</string>
+    <string name="fn_sound">वर्क आवाज़ें</string>
     <string name="fn_sound_notification">वर्क सूचना की आवाज़</string>
     <string name="fn_sound_ringtone">वर्क रिंगटोन</string>
     <string name="fn_sound_loading">…</string>
@@ -211,7 +211,7 @@
         <item quantity="other">%d नाम या शब्द</item>
     </plurals>
     <string name="fn_digest_on_short">इन्हें एक साथ दें</string>
-    <string name="fn_digest_on_desc_short">अलग रखी जाती हैं, फिर %1$s पर एक साथ आती हैं</string>
+    <string name="fn_digest_on_desc_short">रोकी जाती हैं, फिर %1$s पर एक साथ दिखती हैं</string>
     <string name="fn_digest_silent_desc_short">ताकि एक साथ आने तक इसकी सूचनाएं चुप रहें</string>
     <string name="fn_away_groups_desc_short">बंद: सिर्फ़ एक व्यक्ति वाली चैट को जवाब मिलता है</string>
     <string name="fn_media_on_short">निजी प्लेयर में वर्क म्यूज़िक</string>
@@ -228,5 +228,11 @@
     <plurals name="fn_call_status_ok_n">
         <item quantity="one">%d जांच पास हुई</item>
         <item quantity="other">%d जांच पास हुईं</item>
+    </plurals>
+    <string name="fn_away_on_hours_short">काम के घंटों के बाद, चुने गए ऐप की चैट को आपका जवाब एक बार मिलता है</string>
+    <string name="fn_away_log_none_today">आज कोई जवाब नहीं गया। पिछले जवाब देखने के लिए टैप करें।</string>
+    <plurals name="fn_call_info_n">
+        <item quantity="one">जानने लायक %d बात</item>
+        <item quantity="other">जानने लायक %d बातें</item>
     </plurals>
 </resources>

@@ -29,7 +29,7 @@
     <string name="lockplus_keep_separate">إبقاء قفل العمل منفصلًا دائمًا</string>
     <string name="lockplus_keep_separate_desc">لا يمكن إرجاع الملف الشخصي للعمل إلى «قفل واحد» مع الهاتف. يُفعَّل تلقائيًا عند استخدام القفل التلقائي أو قفل أقوى، لأن Android كان سيطبّقهما على قفل الهاتف أيضًا.</string>
     <string name="lockplus_keep_separate_desc_short">لا يمكن لتطبيقات العمل الرجوع إلى قفل الهاتف</string>
-    <string name="lockplus_lock_now">قفل الملف الشخصي للعمل الآن</string>
+    <string name="lockplus_lock_now">قفل تطبيقات العمل الآن</string>
     <string name="lockplus_lock_now_desc">تطلب تطبيقات العمل رمز PIN للعمل مجددًا. يبقى الهاتف غير مقفل.</string>
     <string name="lockplus_locked">تم قفل الملف الشخصي للعمل</string>
     <string name="lockplus_need_own_title">يحتاج الملف الشخصي للعمل إلى قفل خاص به</string>
@@ -85,7 +85,7 @@
     <string name="lockplus_strength_too_weak">رمز PIN للعمل لديك أضعف من هذا. غيّره من «قفل عمل خاص».</string>
     <string name="lockplus_strength_change_now">رمز PIN الحالي للعمل أضعف من هذا. لا يطلب Android رمزًا جديدًا إلا عند تغييره. هل تريد تغييره الآن؟</string>
     <string name="lockplus_strength_change_yes">تغييره</string>
-    <string name="lockplus_pin_hours">طلب رمز PIN مرة على الأقل كل…</string>
+    <string name="lockplus_pin_hours">كم مرة يُطلب رمز PIN للعمل</string>
     <string name="lockplus_pin_hours_default">72 ساعة (القيمة الافتراضية في Android)</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="zero">%1$d ساعة، حتى مع استخدام البصمة أو الوجه</item>
@@ -104,14 +104,14 @@
     <string name="lockplus_shizuku_off_desc_short">شغّله في تطبيق Shizuku ثم ارجع</string>
     <string name="lockplus_shizuku_allow">السماح لـ Shelter باستخدام Shizuku</string>
     <string name="lockplus_shizuku_allow_desc">يسألك Shizuku مرة واحدة</string>
-    <string name="lockplus_pause_now">إيقاف الملف الشخصي للعمل مؤقتًا الآن</string>
+    <string name="lockplus_pause_now">إيقاف تطبيقات العمل مؤقتًا الآن</string>
     <string name="lockplus_pause_now_desc">مثل مفتاح «تطبيقات العمل» في النظام: تتوقف تطبيقات العمل ولا ترسل إشعارات</string>
     <string name="lockplus_pause_now_desc_short">تتوقف تطبيقات العمل ولا ترسل إشعارات</string>
     <string name="lockplus_pause_confirm">تتوقف تطبيقات العمل ولا ترسل شيئًا حتى يُشغَّل الملف الشخصي للعمل مجددًا؛ وإن كان له قفل خاص، تبقى ملفاته مقفلة حتى يُكتب رمز PIN للعمل. سيُغلق Shelter، لأنه لا يستطيع الوصول إلى الملف الشخصي للعمل وهو متوقف مؤقتًا.</string>
     <string name="lockplus_pause_yes">إيقاف مؤقت</string>
-    <string name="lockplus_pause_at">الإيقاف المؤقت كل يوم في</string>
-    <string name="lockplus_resume_at">التشغيل مجددًا كل يوم في</string>
-    <string name="lockplus_daily_at">كل يوم في %1$s</string>
+    <string name="lockplus_pause_at">الإيقاف المؤقت كل يوم</string>
+    <string name="lockplus_resume_at">التشغيل مجددًا كل يوم</string>
+    <string name="lockplus_daily_at">في %1$s</string>
     <string name="lockplus_schedule_set">اختر وقتًا</string>
     <string name="lockplus_schedule_needs_shizuku">تم الحفظ. لا يعمل هذا إلا أثناء عمل Shizuku وإذا كان مسموحًا لـ Shelter باستخدامه؛ وإلا يعرض Shelter إشعارًا في ذلك الوقت.</string>
     <string name="lockplus_resume_at_note">تم الحفظ. إذا كان للملف الشخصي للعمل قفل خاص، فسيطلب Android رمز PIN للعمل في ذلك الوقت قبل تشغيله.</string>
@@ -215,14 +215,14 @@
     <string name="lockplus_bio_action_shelter">السماح بالبصمة مجددًا</string>
     <string name="lockplus_bio_action_worklock">فتح إعدادات قفل العمل</string>
 
-    <string name="lockplus_section_admin">رسائل الحظر</string>
+    <string name="lockplus_section_admin">رسالة عند حظر شيء ما</string>
     <string name="lockplus_support">شرح الإجراءات المحظورة</string>
     <string name="lockplus_support_desc">عندما يحظر مفتاح في Shelter شيئًا، يقول Android: «%1$s»</string>
-    <string name="lockplus_support_edit">تغيير الشرح</string>
-    <string name="lockplus_support_edit_desc">نصك القصير الخاص، حتى 200 حرف. اتركه فارغًا لاستخدام نص Shelter.</string>
-    <string name="lockplus_support_edit_desc_short">نصك القصير الخاص، أو اتركه فارغًا لنص Shelter</string>
+    <string name="lockplus_support_edit">تغيير الرسالة</string>
+    <string name="lockplus_support_edit_desc">اكتب رسالتك الخاصة، حتى 200 حرف. اتركها فارغة لاستخدام الرسالة المعتادة.</string>
+    <string name="lockplus_support_edit_desc_short">اكتب رسالتك الخاصة، أو اتركها فارغة للرسالة المعتادة</string>
     <string name="lockplus_support_edit_hint">مثلًا: أُوقف عمدًا، راجع Shelter</string>
-    <string name="lockplus_support_short_default">أُوقف في Shelter Plus. أنت من يدير هذا الملف الشخصي للعمل: افتح Shelter لتغييره.</string>
+    <string name="lockplus_support_short_default">أُوقف في Shelter. افتح Shelter لتغييره.</string>
     <string name="lockplus_support_long_default">يدير Shelter Plus هذا الملف الشخصي للعمل، وهو تطبيق ثبّتّه أنت وتتحكم فيه بنفسك. لا أحد غيرك يديره. الرسائل التي تذكر «المشرف» أو «قسم تقنية المعلومات» تعني مفتاحًا شغّلته أنت في Shelter.</string>
 
     <!-- ==== «أتمتة هذه الصفحة» ==== -->
@@ -247,4 +247,15 @@
     <string name="lockplus_resume_asked">يطلب Android رمز PIN للعمل قبل تشغيل الملف الشخصي للعمل</string>
     <string name="lockplus_pause_failed_title">تعذّر إيقاف الملف الشخصي للعمل مؤقتًا</string>
     <string name="lockplus_resume_failed_title">تعذّر تشغيل الملف الشخصي للعمل مجددًا</string>
+    <string name="lockplus_lock_now_needs_pin">يحتاج أولًا إلى رمز PIN للعمل</string>
+    <string name="lockplus_pause_status_at">يتوقف مؤقتًا كل يوم في %1$s</string>
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="zero">رموز خاطئة كثيرة. حاول مجددًا بعد %1$d ثانية.</item>
+        <item quantity="one">رموز خاطئة كثيرة. حاول مجددًا بعد ثانية واحدة.</item>
+        <item quantity="two">رموز خاطئة كثيرة. حاول مجددًا بعد ثانيتين.</item>
+        <item quantity="few">رموز خاطئة كثيرة. حاول مجددًا بعد %1$d ثوانٍ.</item>
+        <item quantity="many">رموز خاطئة كثيرة. حاول مجددًا بعد %1$d ثانية.</item>
+        <item quantity="other">رموز خاطئة كثيرة. حاول مجددًا بعد %1$d ثانية.</item>
+    </plurals>
+    <string name="lockplus_support_desc_short">يعرض Android رسالتك عندما يحظر Shelter شيئًا ما</string>
 </resources>

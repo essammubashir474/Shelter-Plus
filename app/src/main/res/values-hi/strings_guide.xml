@@ -16,7 +16,7 @@
     <string name="guide_hero_choose">लक्ष्य चुनें</string>
 
     <!-- ==== लक्ष्य के हिसाब से सेटअप ==== -->
-    <string name="guide_goal">लक्ष्य के हिसाब से सेटअप</string>
+    <string name="guide_goal">सेटअप गाइड</string>
     <string name="guide_goal_none">Shelter को बताएं कि प्रोफ़ाइल किस लिए है, और उसके कदम पाएं</string>
     <plurals name="guide_goal_progress">
         <item quantity="one">%1$s: %3$d में से %2$d कदम पूरा</item>
@@ -107,7 +107,7 @@
     <string name="guide_step_freeze_how">वर्क टैब पर किसी ऐप पर टैप करें और “फ़्रीज़ करें” चुनें। फ़्रीज़ ऐप न चल सकता है, न सूचनाएं भेज सकता है। जब चाहें इसे फिर से खोलें।</string>
     <string name="guide_step_freeze_open">वर्क टैब खोलें</string>
     <string name="guide_step_help">Shelter के शब्द समझें</string>
-    <string name="guide_step_help_desc">फ़्रीज़, रोकना और मोड का मतलब, आसान शब्दों में</string>
+    <string name="guide_step_help_desc">फ़्रीज़, रोकना और मोड का मतलब</string>
     <string name="guide_step_apps_how">निजी टैब पर किसी ऐप पर टैप करें, ताकि उसकी कॉपी वर्क प्रोफ़ाइल में जाए। कॉपी के आइकन पर ब्रीफ़केस लगता है।</string>
     <string name="guide_step_apps_open">निजी टैब खोलें</string>
     <string name="guide_step_apps_other">दूसरे तरीके</string>
@@ -117,7 +117,7 @@
     <string name="guide_packs_desc">कुछ देशों में लोगों से जिन ऐप को इस्तेमाल करने को कहा जाता है, उनके लिए और यात्राओं के लिए एक टैप वाले सेटअप</string>
     <string name="guide_packs_desc_short">उन ऐप के सेटअप जो कुछ देशों या यात्राओं में चाहिए</string>
     <string name="guide_packs_intro">पैक उन ऐप को सेट करता है जिन्हें किसी देश में लोगों से अक्सर इंस्टॉल करने को कहा जाता है, ताकि वे वर्क प्रोफ़ाइल में कम से कम ऐक्सेस के साथ रहें। पैक कभी कुछ इंस्टॉल नहीं करता, न कुछ हटाता है, और आप इसे पहले जैसा कर सकते हैं।</string>
-    <string name="guide_packs_lead">उन ऐप के लिए तैयार सेटअप जिन्हें कुछ देश इस्तेमाल करने को कहते हैं।</string>
+    <string name="guide_packs_lead">उन ऐप के लिए तैयार सेटअप जिनकी कुछ देशों या यात्राओं में ज़रूरत पड़ती है।</string>
     <string name="guide_packs_countries">देश</string>
     <string name="guide_packs_trips">यात्राएं</string>
     <plurals name="guide_pack_found">
@@ -133,23 +133,24 @@
     <string name="guide_trip_on_short">यात्रा चालू</string>
 
     <string name="guide_pack_ru">रूस</string>
-    <string name="guide_pack_ru_desc">MAX, Gosuslugi और RuStore, अलग रखे गए</string>
+    <string name="guide_pack_ru_desc">MAX, Gosuslugi और RuStore, आपके निजी डेटा से दूर</string>
     <string name="guide_pack_ru_text">उन लोगों के लिए जिन्हें MAX, Gosuslugi या RuStore चाहिए। वर्क प्रोफ़ाइल में ये ऐप आपके निजी संपर्क, फ़ोटो या ऐप नहीं देख सकते। पैक इन्हें संपर्क और जगह की जानकारी नहीं देता, MAX की कॉल और सूचनाएं चालू रखता है, Gosuslugi और RuStore को छोड़ने के पांच मिनट बाद फ़्रीज़ करता है, और जांचता है कि वर्क प्रोफ़ाइल में कोई VPN न हो (आपका निजी VPN वर्क ऐप तक नहीं पहुंचता)। आप चाहें, तो यह VK के ऐप किट की एनालिटिक्स सेवाओं को भी Shelter के फ़िल्टर में जोड़ देता है।</string>
     <string name="guide_pack_cn">चीन</string>
-    <string name="guide_pack_cn_desc">WeChat, Alipay और ऐंटी-फ़्रॉड ऐप, अनुमतियां नामंज़ूर</string>
-    <string name="guide_pack_cn_text">उन लोगों के लिए जिन्हें WeChat, Alipay या National Anti-Fraud Center ऐप चाहिए। वर्क प्रोफ़ाइल में ये आपके निजी संपर्क, फ़ोटो या ऐप नहीं देख सकते। पैक इन्हें संपर्क और जगह की जानकारी नहीं देता, इस्तेमाल के बाद Alipay को फ़्रीज़ करता है, और ऐंटी-फ़्रॉड ऐप को इंस्टॉल तो रखता है, पर बेअसर: फ़्रीज़, क्वारंटीन में, हर अनुमति नामंज़ूर। जब आपको इसे दिखाना हो, तो जांच टाइल इसे दस मिनट के लिए अनफ़्रीज़ कर देती है।</string>
+    <string name="guide_pack_cn_desc">WeChat, Alipay और ऐंटी-फ़्रॉड ऐप, आपके डेटा तक पहुंच के बिना</string>
+    <string name="guide_pack_cn_antifraud_app">ऐंटी-फ़्रॉड ऐप (National Anti-Fraud Center)</string>
+    <string name="guide_pack_cn_text">उन लोगों के लिए जिन्हें WeChat, Alipay या National Anti-Fraud Center ऐप चाहिए। वर्क प्रोफ़ाइल में ये आपके निजी संपर्क, फ़ोटो या ऐप नहीं देख सकते। पैक इन्हें संपर्क और जगह की जानकारी नहीं देता, इस्तेमाल के बाद Alipay को फ़्रीज़ करता है, और ऐंटी-फ़्रॉड ऐप को इंस्टॉल तो रखता है, पर बेअसर: फ़्रीज़, क्वारंटीन में, हर अनुमति नामंज़ूर। जब आपको इसे दिखाना हो, तो क्विक सेटिंग की “ऐप 10 मिनट दिखाएं” टाइल इसे दस मिनट के लिए अनफ़्रीज़ कर देती है।</string>
     <string name="guide_pack_cn_tile">क्विक सेटिंग से ऐंटी-फ़्रॉड ऐप को दस मिनट के लिए अनफ़्रीज़ करें</string>
     <string name="guide_pack_ir">ईरान</string>
-    <string name="guide_pack_ir_desc">Eitaa, Bale और Rubika, अलग रखे गए</string>
+    <string name="guide_pack_ir_desc">Eitaa, Bale और Rubika, आपके निजी डेटा से दूर</string>
     <string name="guide_pack_ir_text">उन लोगों के लिए जिन्हें बैंकिंग, स्कूल या सेवाओं के लिए Eitaa, Bale या Rubika चाहिए। वर्क प्रोफ़ाइल में ये आपके निजी संपर्क, फ़ोटो या ऐप नहीं देख सकते। पैक इन्हें संपर्क, जगह की जानकारी, कॉल लॉग और SMS नहीं देता, Eitaa और Bale के मैसेज और कॉल चालू रखता है, इस्तेमाल के बाद Rubika को फ़्रीज़ करता है, और दिखाता है कि वर्क प्रोफ़ाइल में कोई VPN चल रहा है या नहीं।</string>
-    <string name="guide_pack_vn">वियतनाम: VNeID</string>
-    <string name="guide_pack_vn_desc">ID ऐप, NFC और कैमरे की जांच के साथ</string>
+    <string name="guide_pack_vn">वियतनाम</string>
+    <string name="guide_pack_vn_desc">VNeID, पहचान वाला ऐप। कार्ड रीडर और कैमरा जांचता है।</string>
     <string name="guide_pack_vn_text">उन लोगों के लिए जिन्हें VNeID चाहिए। यह NFC से आपके ID कार्ड की चिप पढ़ता है और फ़ोटो लेता है, इसलिए पैक कैमरा रहने देता है, जांचता है कि NFC काम करता है, संपर्क, जगह की जानकारी, माइक्रोफ़ोन और बाकी सब नामंज़ूर करता है, और इस्तेमाल के बाद VNeID को फ़्रीज़ करता है। Shelter, VNeID को उसके नाम से ढूंढता है; अगर यह न मिले, तो इसे नीचे जोड़ें।</string>
     <string name="guide_pack_gulf">UAE और सऊदी अरब</string>
     <string name="guide_pack_gulf_desc">BOTIM, ToTok, UAE PASS, Tawakkalna, Absher</string>
     <string name="guide_pack_gulf_text">संयुक्त अरब अमीरात और सऊदी अरब में इस्तेमाल होने वाले कॉलिंग और सरकारी ऐप के लिए। कॉलिंग ऐप की कॉल और सूचनाएं चलती रहती हैं, पर उन्हें न आपके संपर्क मिलते हैं (लोगों को उनके नंबर से जोड़ें), न आपकी जगह की जानकारी। सरकारी ऐप इस्तेमाल के बाद फ़्रीज़ हो जाते हैं।</string>
     <string name="guide_pack_trip_cn">चीन की यात्रा</string>
-    <string name="guide_pack_trip_cn_desc">यात्रा के लिए WeChat, Alipay, DiDi और Amap, घर पर सोए हुए</string>
+    <string name="guide_pack_trip_cn_desc">WeChat, Alipay, DiDi और Amap। यात्रा तक फ़्रीज़।</string>
     <string name="guide_pack_trip_cn_text">चीन की यात्रा के लिए ऐप। इन्हें जगह की जानकारी मिलती है (मैप और राइड के लिए), पर संपर्क नहीं, और ये यात्रा शुरू होने तक फ़्रीज़ रहते हैं। यात्रा खुद चालू करें, या Shelter को इसे तब चालू करने दें जब फ़ोन चीन में हो, और तब बंद जब यह फिर घर पर हो।</string>
     <string name="guide_pack_trip">आपकी अपनी यात्रा</string>
     <string name="guide_pack_trip_desc">विदेश में जिन ऐप की ज़रूरत है, किसी भी देश के लिए</string>
@@ -176,11 +177,11 @@
     <string name="guide_pack_extra_remove">यह ऐप पैक से निकालें? इसकी सेटिंग जैसी हैं, वैसी ही रहेंगी।</string>
     <string name="guide_pack_extra_remove_yes">निकालें</string>
     <string name="guide_pack_add">एक और ऐप जोड़ें</string>
-    <string name="guide_pack_add_desc">वर्क प्रोफ़ाइल का कोई ऐप, जो इस पैक का हिस्सा होना चाहिए</string>
+    <string name="guide_pack_add_desc">इस पैक में कोई वर्क ऐप जोड़ें</string>
     <string name="guide_pack_setup">इसे सेट करें</string>
     <string name="guide_pack_apply">ऐप सेट करें</string>
     <string name="guide_pack_apply_again">फिर से सेट करें</string>
-    <string name="guide_pack_apply_desc">वर्क प्रोफ़ाइल में मिले ऐप के लिए अनुमतियां नामंज़ूर करें और इस्तेमाल के बाद फ़्रीज़ करें</string>
+    <string name="guide_pack_apply_desc">आपके डेटा तक इनकी पहुंच रोकें और इस्तेमाल के बाद इन्हें फ़्रीज़ करें</string>
     <string name="guide_pack_applied_at">%1$s को सेट किया गया। ऐप जोड़ने के बाद टैप करें।</string>
     <string name="guide_pack_apply_yes">सेट करें</string>
     <string name="guide_pack_opt_refuse">हर ऐप के लिए लिखी अनुमतियां नामंज़ूर करें</string>
@@ -246,7 +247,8 @@
 
     <!-- जांच टाइल -->
     <string name="guide_tile">ऐप 10 मिनट दिखाएं</string>
-    <string name="guide_inspect_section">जांच टाइल</string>
+    <string name="guide_inspect_section">कोई ऐप 10 मिनट के लिए दिखाएं</string>
+    <string name="guide_inspect_status_none">अभी कोई ऐप नहीं चुना</string>
     <string name="guide_inspect_intro">जब कोई किसी ऐप को देखना चाहे, तो क्विक सेटिंग की टाइल उसे वर्क प्रोफ़ाइल में दस मिनट के लिए अनफ़्रीज़ करके खोल देती है। बाद में Shelter उसे फिर से फ़्रीज़ कर देता है।</string>
     <string name="guide_inspect_app">टाइल में दिखने वाला ऐप</string>
     <string name="guide_inspect_now">अभी दिखाएं</string>
@@ -313,7 +315,7 @@
     </plurals>
     <string name="guide_kt_inexact">Shelter यहां सटीक अलार्म इस्तेमाल नहीं कर सकता, इसलिए Android जांचों को 20 मिनट तक रोक सकता है।</string>
     <string name="guide_kt_work_worse">वर्क ऐप का हाल निजी ऐप से बुरा रहा। फ़ोन वर्क प्रोफ़ाइल को अलग से संभालते हैं: वर्क ऐप को भी वही बैटरी सेटिंग दें, वर्क प्रोफ़ाइल की अपनी सेटिंग में भी।</string>
-    <string name="guide_kt_fix">आपके %1$s पर क्या बदलें:</string>
+    <string name="guide_kt_fix">अपने %1$s फ़ोन पर क्या बदलें:</string>
     <string name="guide_kt_done_title">रात भर का टेस्ट पूरा हो गया</string>
     <string name="guide_kt_done_desc">नतीजे देखने के लिए Shelter, Plus, सेटअप गाइड, “क्या मेरा फ़ोन वर्क ऐप को रोक रहा है?” खोलें।</string>
     <string name="guide_kt_work_battery">वर्क प्रोफ़ाइल की बैटरी सेटिंग</string>
@@ -322,7 +324,7 @@
 
     <!-- Android 17 (हेल्थ चेक में) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_lan">लोकल नेटवर्क की अनुमति</string>
+    <string name="guide_a17_lan">आपके Wi-Fi पर मौजूद डिवाइस</string>
     <string name="guide_a17_lan_none">कोई भी वर्क ऐप आपके घर के नेटवर्क के डिवाइस तक पहुंचना नहीं चाहता</string>
     <plurals name="guide_a17_lan_ok">
         <item quantity="one">जिस %1$d वर्क ऐप ने आपके घर के नेटवर्क तक पहुंचना चाहा, वह ऐसा कर सकता है</item>
@@ -348,7 +350,7 @@
 
     <!-- प्रोफ़ाइल की अपनी सेटिंग -->
     <string name="guide_settings_intro">हर लाइन किसी सेटिंग स्क्रीन की, वर्क प्रोफ़ाइल वाली अपनी कॉपी खोलती है, उन फ़ोन पर भी जो ये स्क्रीन छिपाते हैं या धुंधली कर देते हैं।</string>
-    <string name="guide_settings_lead">किसी सेटिंग स्क्रीन की, वर्क प्रोफ़ाइल वाली अपनी कॉपी खोलें।</string>
+    <string name="guide_settings_lead">वर्क प्रोफ़ाइल की अपनी सेटिंग खोलें, एक बार में एक स्क्रीन।</string>
     <string name="guide_settings_you">अकाउंट और सुरक्षा</string>
     <string name="guide_settings_apps">ऐप</string>
     <string name="guide_settings_privacy">निजता और ऐक्सेस</string>
@@ -387,7 +389,7 @@
     <string name="guide_screen_connected_desc">वे ऐप जिन्हें प्रोफ़ाइलों के आर-पार बात करने की अनुमति है</string>
     <string name="guide_screen_profile">वर्क प्रोफ़ाइल की सेटिंग</string>
     <string name="guide_screen_profile_desc">प्रोफ़ाइल का अपना पेज, वर्क कैलेंडर जैसे शेयरिंग स्विच के साथ</string>
-    <string name="guide_screen_profile_desc_short">इसका अपना पेज, वर्क कैलेंडर जैसे स्विच के साथ</string>
+    <string name="guide_screen_profile_desc_short">शेयरिंग वाले स्विच, जैसे आपके कैलेंडर में वर्क इवेंट</string>
     <string name="guide_screen_home">सभी सेटिंग</string>
     <string name="guide_screen_home_desc">वर्क प्रोफ़ाइल का सेटिंग ऐप</string>
 
@@ -457,8 +459,8 @@
     <string name="guide_translate_desc_short">अपनी भाषा में मशीन से बना टेक्स्ट ठीक करें</string>
 
     <!-- Shelter Plus खुद क्या करता है -->
-    <string name="guide_self">Shelter Plus खुद क्या करता है</string>
-    <string name="guide_self_desc">इसकी अनुमतियां और उनकी वजह, और हर बार जब यह ऑनलाइन जाता है</string>
+    <string name="guide_self">Shelter खुद क्या करता है</string>
+    <string name="guide_self_desc">Shelter क्या कर सकता है, और कब ऑनलाइन जाता है</string>
     <string name="guide_self_intro">Shelter आपके फ़ोन पर एक मेहमान है, जिसके पास वर्क प्रोफ़ाइल पर बहुत ताकत है। यहां देखें कि इसके पास क्या-क्या है, और यह इंटरनेट से क्या करता है।</string>
     <string name="guide_self_lead">Shelter आपके फ़ोन पर क्या कर सकता है, और कब ऑनलाइन जाता है।</string>
     <string name="guide_self_status_ask">सिर्फ़ आपके कहने पर ऑनलाइन जाता है</string>
@@ -491,11 +493,11 @@
     <string name="guide_self_permissions">अनुमतियां</string>
     <string name="guide_self_owner">वर्क प्रोफ़ाइल का मैनेजर</string>
     <string name="guide_self_owner_desc">Shelter ने वर्क प्रोफ़ाइल बनाई है और यही इसे मैनेज करता है: यह वहां ऐप फ़्रीज़ कर सकता है, अनुमतियां नामंज़ूर कर सकता है और नियम सेट कर सकता है। आपकी निजी प्रोफ़ाइल में इसके पास ऐसी कोई ताकत नहीं है।</string>
-    <string name="guide_self_owner_desc_short">यह वर्क प्रोफ़ाइल चलाता है। आपके अपने ऐप पर इसकी ऐसी कोई ताकत नहीं।</string>
+    <string name="guide_self_owner_desc_short">Shelter वर्क प्रोफ़ाइल चलाता है। यह आपके निजी ऐप को नियंत्रित नहीं कर सकता।</string>
     <string name="guide_self_source">हर अनुमति, एक टिप्पणी के साथ, GitHub पर Shelter Plus के सोर्स कोड में AndroidManifest.xml में भी लिखी है।</string>
     <string name="guide_perm_on">अनुमति है</string>
     <string name="guide_perm_off">अनुमति नहीं</string>
-    <string name="guide_perm_state_both">निजी प्रोफ़ाइल: %1$s · वर्क प्रोफ़ाइल: %2$s</string>
+    <string name="guide_perm_state_both">निजी: %1$s · वर्क: %2$s</string>
     <string name="guide_perm_state_personal_on">अनुमति है</string>
     <string name="guide_perm_state_personal_off">अनुमति नहीं</string>
     <string name="guide_perm_other_why">%1$s, Shelter की किसी सुविधा या लाइब्रेरी के लिए</string>
@@ -539,4 +541,15 @@
     <string name="guide_perm_apps_why">कुछ फ़ोन (MIUI, MagicOS) ऐप की सूची इस अनुमति के पीछे छिपाते हैं; आपके ऐप दिखाने के लिए Shelter को इसकी ज़रूरत है</string>
     <string name="guide_perm_shizuku">Shizuku</string>
     <string name="guide_perm_shizuku_why">सिर्फ़ अगर आप Shizuku इस्तेमाल करते हैं: उन अतिरिक्त सुविधाओं के लिए जिन्हें इसकी ज़रूरत है, जैसे बिना पूछे क्लोन करना</string>
+    <string name="guide_packs_open">तैयार सेटअप</string>
+    <string name="guide_lock_phone_first">Android पहले फ़ोन का स्क्रीन लॉक मांगता है। उसके बाद आप वर्क ऐप को उनका अपना लॉक दे सकते हैं।</string>
+    <string name="guide_screen_apps_work_tab">फिर ऊपर वर्क टैब पर टैप करें।</string>
+    <string name="guide_listeners_missing">आपके फ़ोन में वर्क ऐप के लिए ऐसी कोई स्क्रीन नहीं है। इसके बजाय Shelter का सूचनाएं पेज यह ऐक्सेस मांग सकता है।</string>
+    <string name="guide_self_status_filter_only">सिर्फ़ विज्ञापन फ़िल्टर के लिए ऑनलाइन</string>
+    <string name="guide_self_last_check">पिछली जांच: %1$s</string>
+    <string name="guide_self_update_how_auto">दिन में एक बार, और जब आप “अपडेट देखें” पर टैप करें</string>
+    <string name="guide_self_update_how_manual">सिर्फ़ जब आप “अपडेट देखें” पर टैप करें। Shelter GitHub से सबसे नया वर्शन पूछता है</string>
+    <string name="guide_self_filter_counts">जांची गईं: %1$d, ब्लॉक: %2$d</string>
+    <string name="guide_self_filter_how">चालू। Shelter देखता है कि वर्क ऐप किन वेबसाइटों तक पहुंचना चाहते हैं, और विज्ञापन व ट्रैकर ब्लॉक करता है। यह आपके नेटवर्क का अपना सर्वर इस्तेमाल करता है, या अगर वह न हो तो Quad9</string>
+    <string name="guide_self_traffic_status">निजी: %1$s · वर्क: %2$s</string>
 </resources>

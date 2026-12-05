@@ -10,6 +10,11 @@
     <string name="welcome_choose">चुनें</string>
     <string name="welcome_goal_text">आपको कदमों की एक छोटी सूची मिलेगी। इसे आप कभी भी बदल सकते हैं।</string>
 
+    <!-- क्या Shelter Plus सूचनाएं दिखाए? -->
+    <string name="welcome_notifications_title">सूचनाएं</string>
+    <string name="welcome_notifications">ऐप फ़्रीज़ होने पर या उन्हें आपकी ज़रूरत होने पर Shelter Plus आपको बताता है। सूचनाएं दिखाने की अनुमति दें?</string>
+    <string name="welcome_notifications_allow">अनुमति दें</string>
+
     <!-- लक्ष्य वाली टाइलें -->
     <string name="guide_goal_second_short">दूसरा अकाउंट</string>
     <string name="guide_goal_untrusted_short">शक वाला ऐप</string>

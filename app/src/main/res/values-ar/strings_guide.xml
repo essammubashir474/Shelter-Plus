@@ -17,7 +17,7 @@
     <string name="guide_hero_choose">اختيار هدف</string>
 
     <!-- الإعداد حسب الهدف -->
-    <string name="guide_goal">الإعداد حسب الهدف</string>
+    <string name="guide_goal">دليل الإعداد</string>
     <string name="guide_goal_none">أخبر Shelter بالغرض من الملف الشخصي، واحصل على خطواته</string>
     <plurals name="guide_goal_progress">
         <item quantity="zero">‏%1$s: تم %2$d من %3$d خطوة</item>
@@ -116,7 +116,7 @@
     <string name="guide_step_freeze_how">في تبويب «العمل»، انقر تطبيقًا واختر «تجميد». التطبيق المجمّد لا يعمل ولا يرسل إشعارات. افتحه مجددًا متى شئت.</string>
     <string name="guide_step_freeze_open">فتح تبويب «العمل»</string>
     <string name="guide_step_help">تعرّف على كلمات Shelter</string>
-    <string name="guide_step_help_desc">معنى التجميد والإيقاف المؤقت والوضع، بكلمات بسيطة</string>
+    <string name="guide_step_help_desc">معنى التجميد والإيقاف المؤقت والوضع</string>
     <string name="guide_step_apps_how">في تبويب «الشخصي»، انقر تطبيقًا لنسخه إلى الملف الشخصي للعمل. تحمل النسخة شارة الحقيبة على أيقونتها.</string>
     <string name="guide_step_apps_open">فتح تبويب «الشخصي»</string>
     <string name="guide_step_apps_other">طرق أخرى</string>
@@ -126,7 +126,7 @@
     <string name="guide_packs_desc">إعدادات بنقرة واحدة للتطبيقات التي يُطلب من الناس استخدامها في بعض الدول، وللرحلات</string>
     <string name="guide_packs_desc_short">إعدادات لتطبيقات تحتاجها بعض الدول أو الرحلات</string>
     <string name="guide_packs_intro">الحزمة تُعِدّ التطبيقات التي يُطلب غالبًا من الناس في بلد ما تثبيتها، لتبقى في الملف الشخصي للعمل بأقل وصول ممكن. الحزمة لا تثبّت أي شيء ولا تزيله أبدًا، ويمكنك التراجع عنها.</string>
-    <string name="guide_packs_lead">إعدادات جاهزة لتطبيقات تطلب منك بعض الدول استخدامها.</string>
+    <string name="guide_packs_lead">إعدادات جاهزة لتطبيقات تحتاج إليها بعض الدول أو الرحلات.</string>
     <string name="guide_packs_countries">الدول</string>
     <string name="guide_packs_trips">الرحلات</string>
     <plurals name="guide_pack_found">
@@ -150,23 +150,24 @@
     <string name="guide_trip_on_short">الرحلة مفعّلة</string>
 
     <string name="guide_pack_ru">روسيا</string>
-    <string name="guide_pack_ru_desc">‏MAX وGosuslugi وRuStore، معزولة</string>
+    <string name="guide_pack_ru_desc">‏MAX وGosuslugi وRuStore، بعيدًا عن بياناتك الشخصية</string>
     <string name="guide_pack_ru_text">لمن يحتاج إلى MAX أو Gosuslugi أو RuStore. في الملف الشخصي للعمل لا تستطيع هذه التطبيقات رؤية جهات اتصالك أو صورك أو تطبيقاتك الشخصية. ترفض الحزمة منحها جهات الاتصال والموقع، وتُبقي مكالمات MAX وإشعاراته تعمل، وتجمّد Gosuslugi وRuStore بعد خمس دقائق من خروجك منهما، وتتحقق من عدم وجود VPN في الملف الشخصي للعمل (أي VPN تشغّله في ملفك الشخصي لا يصل إلى تطبيقات العمل). وإن أردت، تضيف أيضًا خدمات التحليلات في مكتبات تطبيقات VK إلى فلتر Shelter.</string>
     <string name="guide_pack_cn">الصين</string>
-    <string name="guide_pack_cn_desc">‏WeChat وAlipay وتطبيق مكافحة الاحتيال، مع رفض الأذونات</string>
-    <string name="guide_pack_cn_text">لمن يحتاج إلى WeChat أو Alipay أو تطبيق المركز الوطني لمكافحة الاحتيال. في الملف الشخصي للعمل لا تستطيع رؤية جهات اتصالك أو صورك أو تطبيقاتك الشخصية. ترفض الحزمة منحها جهات الاتصال والموقع، وتجمّد Alipay بعد الاستخدام، وتُبقي تطبيق مكافحة الاحتيال مثبّتًا لكن خاملًا: مجمّدًا، وفي الحجر، وكل أذوناته مرفوضة. يلغي مربع الفحص تجميده لعشر دقائق عندما تحتاج إلى إظهاره.</string>
+    <string name="guide_pack_cn_desc">‏WeChat وAlipay وتطبيق مكافحة الاحتيال، دون وصول إلى بياناتك</string>
+    <string name="guide_pack_cn_antifraud_app">تطبيق مكافحة الاحتيال (المركز الوطني لمكافحة الاحتيال)</string>
+    <string name="guide_pack_cn_text">لمن يحتاج إلى WeChat أو Alipay أو تطبيق المركز الوطني لمكافحة الاحتيال. في الملف الشخصي للعمل لا تستطيع رؤية جهات اتصالك أو صورك أو تطبيقاتك الشخصية. ترفض الحزمة منحها جهات الاتصال والموقع، وتجمّد Alipay بعد الاستخدام، وتُبقي تطبيق مكافحة الاحتيال مثبّتًا لكن خاملًا: مجمّدًا، وفي الحجر، وكل أذوناته مرفوضة. يلغي مربع «إظهار التطبيق لـ 10 دقائق» في الإعدادات السريعة تجميده لعشر دقائق عندما تحتاج إلى إظهاره.</string>
     <string name="guide_pack_cn_tile">ألغِ تجميد تطبيق مكافحة الاحتيال لعشر دقائق من الإعدادات السريعة</string>
     <string name="guide_pack_ir">إيران</string>
-    <string name="guide_pack_ir_desc">‏Eitaa وBale وRubika، معزولة</string>
+    <string name="guide_pack_ir_desc">‏Eitaa وBale وRubika، بعيدًا عن بياناتك الشخصية</string>
     <string name="guide_pack_ir_text">لمن يحتاج إلى Eitaa أو Bale أو Rubika للبنوك أو المدرسة أو الخدمات. في الملف الشخصي للعمل لا تستطيع رؤية جهات اتصالك أو صورك أو تطبيقاتك الشخصية. ترفض الحزمة منحها جهات الاتصال والموقع وسجل المكالمات وSMS، وتُبقي رسائل Eitaa وBale ومكالماتهما تعمل، وتجمّد Rubika بعد الاستخدام، وتُظهر ما إذا كان VPN يعمل في الملف الشخصي للعمل.</string>
-    <string name="guide_pack_vn">فيتنام: VNeID</string>
-    <string name="guide_pack_vn_desc">تطبيق الهوية، مع فحص NFC والكاميرا</string>
+    <string name="guide_pack_vn">فيتنام</string>
+    <string name="guide_pack_vn_desc">‏VNeID، تطبيق الهوية. يفحص قارئ البطاقات والكاميرا.</string>
     <string name="guide_pack_vn_text">لمن يحتاج إلى VNeID. يقرأ التطبيق شريحة بطاقة هويتك عبر NFC ويلتقط صورة، لذلك تُبقي الحزمة الكاميرا، وتتحقق من عمل NFC، وترفض جهات الاتصال والموقع والميكروفون والباقي، وتجمّد VNeID بعد الاستخدام. يجد Shelter تطبيق VNeID باسمه؛ وإن لم يجده، فأضفه أدناه.</string>
     <string name="guide_pack_gulf">الإمارات والسعودية</string>
     <string name="guide_pack_gulf_desc">‏BOTIM، ToTok، UAE PASS، Tawakkalna، Absher</string>
     <string name="guide_pack_gulf_text">لتطبيقات الاتصال والتطبيقات الحكومية المستخدمة في الإمارات العربية المتحدة والسعودية. تحتفظ تطبيقات الاتصال بالمكالمات والإشعارات، لكنها لا تحصل على جهات اتصالك (أضف الأشخاص بأرقامهم) ولا على موقعك. وتُجمَّد التطبيقات الحكومية بعد الاستخدام.</string>
     <string name="guide_pack_trip_cn">رحلة إلى الصين</string>
-    <string name="guide_pack_trip_cn_desc">‏WeChat وAlipay وDiDi وAmap للرحلة، نائمة وأنت في بلدك</string>
+    <string name="guide_pack_trip_cn_desc">‏WeChat وAlipay وDiDi وAmap. مجمّدة حتى تسافر.</string>
     <string name="guide_pack_trip_cn_text">تطبيقات لرحلة إلى الصين. تحتفظ بالموقع (للخرائط وطلب السيارات) لكن بلا جهات اتصال، وتبقى مجمّدة حتى تبدأ الرحلة. شغّل الرحلة بنفسك، أو دع Shelter يشغّلها عندما يكون الهاتف في الصين ويوقفها عند عودته إلى بلدك.</string>
     <string name="guide_pack_trip">رحلتك الخاصة</string>
     <string name="guide_pack_trip_desc">التطبيقات التي تحتاجها في الخارج، لأي بلد</string>
@@ -197,11 +198,11 @@
     <string name="guide_pack_extra_remove">هل تريد إخراج هذا التطبيق من الحزمة؟ تبقى إعداداته كما هي.</string>
     <string name="guide_pack_extra_remove_yes">إخراجه</string>
     <string name="guide_pack_add">إضافة تطبيق آخر</string>
-    <string name="guide_pack_add_desc">تطبيق من الملف الشخصي للعمل يجب أن يكون جزءًا من هذه الحزمة</string>
+    <string name="guide_pack_add_desc">أضف تطبيق عمل إلى هذه الحزمة</string>
     <string name="guide_pack_setup">إعداد</string>
     <string name="guide_pack_apply">إعداد التطبيقات</string>
     <string name="guide_pack_apply_again">الإعداد مجددًا</string>
-    <string name="guide_pack_apply_desc">رفض الأذونات والتجميد بعد الاستخدام، للتطبيقات الموجودة في الملف الشخصي للعمل</string>
+    <string name="guide_pack_apply_desc">امنع وصولها إلى بياناتك وجمّدها بعد الاستخدام</string>
     <string name="guide_pack_applied_at">تم الإعداد في %1$s. انقر بعد إضافة تطبيقات.</string>
     <string name="guide_pack_apply_yes">إعداد</string>
     <string name="guide_pack_opt_refuse">رفض الأذونات المذكورة لكل تطبيق</string>
@@ -275,7 +276,8 @@
 
     <!-- مربع الفحص -->
     <string name="guide_tile">إظهار التطبيق لـ 10 دقائق</string>
-    <string name="guide_inspect_section">مربع الفحص</string>
+    <string name="guide_inspect_section">إظهار تطبيق لمدة 10 دقائق</string>
+    <string name="guide_inspect_status_none">لم تختر تطبيقًا بعد</string>
     <string name="guide_inspect_intro">عندما يطلب أحدهم رؤية تطبيق، يلغي المربع في الإعدادات السريعة تجميده في الملف الشخصي للعمل لعشر دقائق ويفتحه. ثم يجمّده Shelter مجددًا.</string>
     <string name="guide_inspect_app">التطبيق الذي يعرضه المربع</string>
     <string name="guide_inspect_now">إظهاره الآن</string>
@@ -362,7 +364,7 @@
     </plurals>
     <string name="guide_kt_inexact">لا يُسمح لـ Shelter باستخدام المنبّهات الدقيقة هنا، لذلك قد يؤخر Android الفحوص حتى 20 دقيقة.</string>
     <string name="guide_kt_work_worse">كانت نتائج تطبيقات العمل أسوأ من التطبيقات الشخصية. الهواتف تعامل الملف الشخصي للعمل بشكل منفصل: امنح تطبيقات العمل إعدادات البطارية نفسها، وفي الإعدادات الخاصة بالملف الشخصي للعمل أيضًا.</string>
-    <string name="guide_kt_fix">ما يجب تغييره في هاتفك %1$s:</string>
+    <string name="guide_kt_fix">ما يجب تغييره في هاتف %1$s لديك:</string>
     <string name="guide_kt_done_title">انتهى الاختبار الليلي</string>
     <string name="guide_kt_done_desc">افتح Shelter، Plus، دليل الإعداد، «هل يوقف هاتفي تطبيقات العمل؟» لترى النتائج.</string>
     <string name="guide_kt_work_battery">إعدادات البطارية للملف الشخصي للعمل</string>
@@ -371,7 +373,7 @@
 
     <!-- Android 17 في فحص السلامة -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_lan">إذن الشبكة المحلية</string>
+    <string name="guide_a17_lan">الأجهزة على شبكة Wi-Fi لديك</string>
     <string name="guide_a17_lan_none">لا يطلب أي تطبيق عمل الوصول إلى أجهزة على شبكتك المنزلية</string>
     <plurals name="guide_a17_lan_ok">
         <item quantity="zero">يمكن لتطبيقات العمل التي طلبت الوصول إلى شبكتك المنزلية (%1$d) فعل ذلك</item>
@@ -409,7 +411,7 @@
 
     <!-- الإعدادات الخاصة بالملف الشخصي للعمل -->
     <string name="guide_settings_intro">كل صف يفتح نسخة الملف الشخصي للعمل الخاصة من شاشة إعدادات، حتى في الهواتف التي تخفي هذه الشاشات أو تعطّلها.</string>
-    <string name="guide_settings_lead">افتح نسخة الملف الشخصي للعمل الخاصة من شاشة إعدادات.</string>
+    <string name="guide_settings_lead">افتح إعدادات الملف الشخصي للعمل الخاصة به، شاشة تلو الأخرى.</string>
     <string name="guide_settings_you">الحسابات والأمان</string>
     <string name="guide_settings_apps">التطبيقات</string>
     <string name="guide_settings_privacy">الخصوصية والوصول</string>
@@ -448,7 +450,7 @@
     <string name="guide_screen_connected_desc">التطبيقات المسموح لها بالتواصل بين الملفين</string>
     <string name="guide_screen_profile">إعدادات الملف الشخصي للعمل</string>
     <string name="guide_screen_profile_desc">صفحة الملف الخاصة، مع مفاتيح مشاركة مثل تقويم العمل</string>
-    <string name="guide_screen_profile_desc_short">صفحته الخاصة، مع مفاتيح مثل تقويم العمل</string>
+    <string name="guide_screen_profile_desc_short">مفاتيح المشاركة، مثل أحداث العمل في تقويمك</string>
     <string name="guide_screen_home">كل الإعدادات</string>
     <string name="guide_screen_home_desc">تطبيق الإعدادات في الملف الشخصي للعمل</string>
 
@@ -534,8 +536,8 @@
     <string name="guide_translate_desc_short">صحّح النص المترجم آليًا بلغتك</string>
 
     <!-- ما يفعله Shelter Plus نفسه -->
-    <string name="guide_self">ما يفعله Shelter Plus نفسه</string>
-    <string name="guide_self_desc">أذوناته ولماذا، وكل مرة يتصل فيها بالإنترنت</string>
+    <string name="guide_self">ما يفعله Shelter نفسه</string>
+    <string name="guide_self_desc">ما يُسمح لـ Shelter بفعله، ومتى يتصل بالإنترنت</string>
     <string name="guide_self_intro">يعمل Shelter كضيف على هاتفك، وله صلاحيات كبيرة على الملف الشخصي للعمل. إليك ما يملكه، وما يفعله بالإنترنت.</string>
     <string name="guide_self_lead">ما يستطيع Shelter فعله على هاتفك، ومتى يتصل بالإنترنت.</string>
     <string name="guide_self_status_ask">يتصل بالإنترنت فقط عندما تطلب</string>
@@ -568,11 +570,11 @@
     <string name="guide_self_permissions">الأذونات</string>
     <string name="guide_self_owner">مدير الملف الشخصي للعمل</string>
     <string name="guide_self_owner_desc">أنشأ Shelter الملف الشخصي للعمل ويديره: يمكنه تجميد التطبيقات ورفض الأذونات ووضع القواعد هناك. وليست لديه هذه الصلاحيات في ملفك الشخصي.</string>
-    <string name="guide_self_owner_desc_short">يدير الملف الشخصي للعمل. وليست له هذه الصلاحيات على تطبيقاتك.</string>
+    <string name="guide_self_owner_desc_short">يدير Shelter الملف الشخصي للعمل. ولا يمكنه التحكم في تطبيقاتك الشخصية.</string>
     <string name="guide_self_source">كل إذن مذكور أيضًا، مع تعليق، في AndroidManifest.xml ضمن الشفرة المصدرية لـ Shelter Plus على GitHub.</string>
     <string name="guide_perm_on">مسموح</string>
     <string name="guide_perm_off">غير مسموح</string>
-    <string name="guide_perm_state_both">الملف الشخصي: %1$s · الملف الشخصي للعمل: %2$s</string>
+    <string name="guide_perm_state_both">الشخصي: %1$s · العمل: %2$s</string>
     <string name="guide_perm_state_personal_on">مسموح</string>
     <string name="guide_perm_state_personal_off">غير مسموح</string>
     <string name="guide_perm_other_why">‏%1$s، تستخدمه ميزة أو مكتبة في Shelter</string>
@@ -616,4 +618,15 @@
     <string name="guide_perm_apps_why">بعض الهواتف (MIUI وMagicOS) تخفي قائمة التطبيقات خلف هذا الإذن؛ يحتاج إليه Shelter لعرض تطبيقاتك</string>
     <string name="guide_perm_shizuku">Shizuku</string>
     <string name="guide_perm_shizuku_why">فقط إن كنت تستخدم Shizuku: للإضافات التي تحتاج إليه، مثل الاستنساخ دون طلب تأكيد</string>
+    <string name="guide_packs_open">إعدادات جاهزة</string>
+    <string name="guide_lock_phone_first">يطلب Android أولًا قفل شاشة للهاتف. بعد ذلك يمكنك منح تطبيقات العمل قفلها الخاص.</string>
+    <string name="guide_screen_apps_work_tab">ثم انقر على تبويب «العمل» في الأعلى.</string>
+    <string name="guide_listeners_missing">لا توجد في هاتفك شاشة كهذه لتطبيقات العمل. يمكن لصفحة «الإشعارات» في Shelter طلب هذا الوصول بدلًا منها.</string>
+    <string name="guide_self_status_filter_only">متصل فقط لأجل فلتر الإعلانات</string>
+    <string name="guide_self_last_check">آخر فحص: %1$s</string>
+    <string name="guide_self_update_how_auto">مرة يوميًا، وعندما تنقر «البحث عن تحديث»</string>
+    <string name="guide_self_update_how_manual">فقط عندما تنقر «البحث عن تحديث». يسأل Shelter موقع GitHub عن أحدث إصدار</string>
+    <string name="guide_self_filter_counts">المفحوصة: %1$d، المحظورة: %2$d</string>
+    <string name="guide_self_filter_how">مفعّل. يفحص Shelter المواقع التي تحاول تطبيقات العمل الوصول إليها ويحظر الإعلانات والمتتبِّعات. يستخدم خادم شبكتك نفسها، أو Quad9 إن لم يوجد</string>
+    <string name="guide_self_traffic_status">الشخصي: %1$s · العمل: %2$s</string>
 </resources>

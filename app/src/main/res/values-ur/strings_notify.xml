@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">جواب ذاتی پروفائل والی کاپیوں پر کام کرتے ہیں۔ “دفتری اطلاعات ذاتی پروفائل میں دکھائیں” بھی آن کریں۔</string>
     <string name="fn_car">گھڑیاں اور Android Auto</string>
     <string name="fn_car_desc">کیا کہاں کام کرتا ہے</string>
-    <string name="fn_car_explain">اسمارٹ واچز (Wear OS، Galaxy Watch، زیادہ تر فٹنس واچز) کاپیاں ان کے “جواب دیں” بٹن کے ساتھ دکھاتی ہیں۔\n\nانہیں Android Auto بلند آواز سے پڑھتا ہے اور آپ کو آواز سے جواب دینے دیتا ہے۔ یہ صرف Play Store سے انسٹال ہونے والی ایپس کے پیغامات دکھاتا ہے، اس لیے Shelter Plus کے لیے Android Auto کی ڈویلپر ترتیبات میں “Unknown sources” (نامعلوم ذرائع) آن کریں (انہیں دیکھنے کے لیے اس کے ورژن نمبر پر دس بار ٹیپ کریں)۔\n\nآپ کے جواب دفتری ایپ کے اپنے “جواب دیں” بٹن سے جاتے ہیں، اور صرف تب جب دونوں پروفائلز جڑی ہوں (“دفتری اسکرین شاٹس سنک کریں”)۔</string>
+    <string name="fn_car_explain">اسمارٹ واچز (Wear OS، Galaxy Watch، زیادہ تر فٹنس واچز) کاپیاں ان کے “جواب دیں” بٹن کے ساتھ دکھاتی ہیں۔\n\nانہیں Android Auto بلند آواز سے پڑھتا ہے اور آپ کو آواز سے جواب دینے دیتا ہے۔ یہ صرف Play Store سے انسٹال ہونے والی ایپس کے پیغامات دکھاتا ہے، اس لیے Shelter Plus کے لیے Android Auto کی ڈویلپر ترتیبات میں “Unknown sources” (نامعلوم ذرائع) آن کریں (انہیں دیکھنے کے لیے اس کے ورژن نمبر پر دس بار ٹیپ کریں)۔\n\nآپ کے جواب دفتری ایپ کے اپنے “جواب دیں” بٹن سے جاتے ہیں، اور صرف تب جب دونوں پروفائلز جڑی ہوں (“دفتری اسکرین شاٹس کاپی کریں”)۔</string>
     <string name="fn_reply_me">آپ</string>
     <string name="fn_reply_label">جواب دیں</string>
     <string name="fn_reply_read">پڑھا ہوا نشان زد کریں</string>
@@ -102,7 +102,7 @@
     </plurals>
     <string name="fn_call_bad">مسائل</string>
     <string name="fn_call_warn">ایک نظر دیکھ لیں</string>
-    <string name="fn_call_ok">ٹھیک</string>
+    <string name="fn_call_ok">سب ٹھیک ہے</string>
     <string name="fn_call_info">جاننا اچھا ہے</string>
     <string name="fn_call_more">مزید</string>
     <string name="fn_call_again">دوبارہ جانچیں</string>
@@ -131,7 +131,7 @@
     <string name="fn_chk_fsi_bad">کال اسکرین نہیں دکھا سکتی</string>
     <string name="fn_chk_fsi_bad_desc">کالز صرف چھوٹی اطلاع کی طرح دکھتی ہیں۔ اس کے لیے فل اسکرین اطلاعات کی اجازت دینے کے لیے ٹیپ کریں۔</string>
     <string name="fn_chk_fsi_none">کال اسکرین نہیں مانگتی</string>
-    <string name="fn_chk_fsi_none_desc">یہ ایپ کالز اپنے طریقے سے دکھاتی ہے۔</string>
+    <string name="fn_chk_fsi_none_desc">یہ ایپ کالز اپنے طریقے سے دکھاتی ہے</string>
     <string name="fn_chk_channel_never">ابھی کوئی کال نظر نہیں آئی</string>
     <string name="fn_chk_channel_never_desc">کسی سے اس ایپ پر کال کروائیں، پھر دوبارہ جانچیں: تب Shelter دیکھ لیتا ہے کہ اس کی کالز کیسے آتی ہیں۔</string>
     <string name="fn_chk_channel_seen">ایک کال نظر آئی</string>
@@ -145,8 +145,8 @@
     <string name="fn_chk_background_bad">بیک گراؤنڈ میں محدود</string>
     <string name="fn_chk_background_bad_desc">اسکرین پر نہ ہو تو Android اسے روک دیتا ہے، اس لیے کالز نہیں آتیں۔ پابندی ہٹانے کے لیے ٹیپ کریں۔</string>
     <string name="fn_chk_battery_ok">بیٹری کی بہتر سازی نہیں</string>
-    <string name="fn_chk_battery_warn">بیٹری کی بہتر سازی آن ہے</string>
-    <string name="fn_chk_battery_warn_desc">فون سویا ہو تو کالز دیر سے آ سکتی ہیں۔ ٹیپ کریں، دفتری پروفائل کی فہرست میں ایپ ڈھونڈیں اور “بہتر نہ بنائیں” چنیں۔</string>
+    <string name="fn_chk_battery_warn">بیٹری کی بچت کالز میں دیر کر سکتی ہے</string>
+    <string name="fn_chk_battery_warn_desc">ٹیپ کریں، ایپ ڈھونڈیں اور “بہتر نہ بنائیں” چنیں۔ ورنہ فون سویا ہو تو کالز دیر سے آ سکتی ہیں۔</string>
     <string name="fn_chk_overlay_ok">دوسری ایپس کے اوپر آ سکتی ہے</string>
     <string name="fn_chk_overlay_warn">دوسری ایپس کے اوپر نہیں آ سکتی</string>
     <string name="fn_chk_overlay_warn_desc">کچھ میسنجرز کو کال اسکرین دکھانے کے لیے یہ چاہیے۔ اجازت دینے کے لیے ٹیپ کریں۔</string>
@@ -157,11 +157,11 @@
     <string name="fn_chk_dnd_ok">“ڈسٹرب نہ کریں” بند ہے</string>
     <string name="fn_chk_dnd_on">“ڈسٹرب نہ کریں” آن ہے</string>
     <string name="fn_chk_dnd_on_desc">دفتری ایپس کی کالز خاموش رہ سکتی ہیں، جب تک ایپ کو اجازت نہ ہو۔ ترتیبات کے لیے ٹیپ کریں۔</string>
-    <string name="fn_chk_maker">بیٹری کے اصول: %1$s</string>
-    <string name="fn_chk_maker_desc">فون بنانے والی کمپنیاں بیٹری کے اپنے اصول شامل کرتی ہیں جو Android نہیں بتا سکتا۔ آپ کے فون کے قدم دیکھنے کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_maker">بیٹری کے اضافی اصول (%1$s فونز)</string>
+    <string name="fn_chk_maker_desc">اپنے فون کے قدم دیکھنے کے لیے ٹیپ کریں۔ یہ اصول کالز روک سکتے ہیں، اور Android انہیں نہیں دیکھ سکتا۔</string>
 
     <!-- دفتری آواز -->
-    <string name="fn_sound">دفتری آواز</string>
+    <string name="fn_sound">دفتری آوازیں</string>
     <string name="fn_sound_notification">دفتری اطلاع کی آواز</string>
     <string name="fn_sound_ringtone">دفتری رنگ ٹون</string>
     <string name="fn_sound_loading">…</string>
@@ -211,7 +211,7 @@
         <item quantity="other">%d نام یا الفاظ</item>
     </plurals>
     <string name="fn_digest_on_short">اکٹھی پہنچائیں</string>
-    <string name="fn_digest_on_desc_short">الگ رکھی جاتی ہیں، پھر %1$s پر اکٹھی پہنچتی ہیں</string>
+    <string name="fn_digest_on_desc_short">روکی جاتی ہیں، پھر %1$s پر اکٹھی دکھائی جاتی ہیں</string>
     <string name="fn_digest_silent_desc_short">تاکہ اس کی اطلاعات اکٹھی آنے تک خاموش رہیں</string>
     <string name="fn_away_groups_desc_short">بند: صرف ایک شخص والی چیٹس کو جواب ملتا ہے</string>
     <string name="fn_media_on_short">ذاتی پلیئرز میں دفتری موسیقی</string>
@@ -229,5 +229,11 @@
     <plurals name="fn_call_status_ok_n">
         <item quantity="one">%d جانچ پاس ہوئی</item>
         <item quantity="other">%d جانچیں پاس ہوئیں</item>
+    </plurals>
+    <string name="fn_away_on_hours_short">کام کے اوقات کے بعد چنی گئی ایپس کی چیٹس کو آپ کا جواب ایک بار ملتا ہے</string>
+    <string name="fn_away_log_none_today">آج کوئی جواب نہیں گیا۔ پچھلے جواب دیکھنے کے لیے ٹیپ کریں۔</string>
+    <plurals name="fn_call_info_n">
+        <item quantity="one">جاننے کی %d بات</item>
+        <item quantity="other">جاننے کی %d باتیں</item>
     </plurals>
 </resources>

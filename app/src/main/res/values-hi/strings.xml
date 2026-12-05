@@ -7,20 +7,20 @@
     <string name="payment_stub_description">पेमेंट सर्विस स्टब (इस्तेमाल न करें)</string>
 
     <!-- Setup Wizard -->
-    <string name="setup_wizard_welcome">Shelter में आपका स्वागत है</string>
-    <string name="setup_wizard_welcome_text">Shelter एक ऐप है जो दूसरे ऐप को एक अलग प्रोफ़ाइल में चलाने में आपकी मदद करता है। इसके लिए यह Android की <b>वर्क प्रोफ़ाइल</b> सुविधा का इस्तेमाल करता है।\n\n\"आगे\" पर क्लिक करें, हम आपको Shelter के बारे में और जानकारी देंगे और सेटअप में कदम-दर-कदम आपका साथ देंगे।\n\nहमारा सुझाव है कि आप आगे के सभी पेज ध्यान से पढ़ें।</string>
-    <string name="setup_wizard_permissions">अनुमतियों के बारे में एक बात</string>
-    <string name="setup_wizard_permissions_text">डिफ़ॉल्ट रूप से Shelter कोई अलग अनुमति नहीं मांगेगा। लेकिन सेटअप शुरू करते ही Shelter एक वर्क प्रोफ़ाइल बनाने की कोशिश करेगा और इस तरह उस प्रोफ़ाइल का <b>प्रोफ़ाइल मैनेजर</b> बन जाएगा।\n\nइससे Shelter को प्रोफ़ाइल के अंदर बहुत सारी अनुमतियां मिल जाती हैं, लगभग डिवाइस एडमिन जैसी, पर सिर्फ़ उसी प्रोफ़ाइल तक सीमित। Shelter के ज़्यादातर काम के लिए प्रोफ़ाइल मैनेजर होना ज़रूरी है।\n\nShelter की कुछ एडवांस सुविधाओं को वर्क प्रोफ़ाइल के <b>बाहर</b> भी अनुमतियां चाहिए हो सकती हैं। ज़रूरत पड़ने पर, जब आप वे सुविधाएं चालू करेंगे, तब Shelter उन अनुमतियों को अलग से मांगेगा।</string>
-    <string name="setup_wizard_compatibility">अनुकूलता</string>
-    <string name="setup_wizard_compatibility_text">Shelter को AOSP जैसे Android वर्शन पर बनाया और टेस्ट किया गया है। इनमें AOSP (Android Open Source Project), Google Android (Pixel फ़ोन पर), और LineageOS जैसे <b>ज़्यादातर AOSP-आधारित ओपन-सोर्स कस्टम ROM</b> शामिल हैं। अगर आपका फ़ोन ऊपर दिए गए Android वर्शन में से किसी पर चलता है, तो बधाई हो! Shelter शायद आपके डिवाइस पर ठीक से काम करेगा।\n\nकुछ फ़ोन कंपनियां Android के कोड में बहुत ज़्यादा बदलाव करती हैं, जिससे टकराव, असंगति और अनचाहा व्यवहार होता है। कुछ कस्टम ROM भी अनुकूलता तोड़ने वाले बदलाव कर सकते हैं, लेकिन आम तौर पर ऐसा फ़ोन कंपनियों के बदलावों से होने वाली समस्याओं के मुकाबले कम होता है।\n\nShelter सिस्टम की वर्क प्रोफ़ाइल सुविधा का सिर्फ़ एक इंटरफ़ेस है। अगर सिस्टम की यह सुविधा खराब है या मानक के मुताबिक नहीं है, तो <b>Shelter जादू से इस समस्या को अपने-आप हल नहीं कर सकता</b>। अगर आप फ़ोन कंपनी के बदले हुए ऐसे Android वर्शन का इस्तेमाल कर रहे हैं जो वर्क प्रोफ़ाइल को खराब करने के लिए जाना जाता है, तो <b>आपको चेतावनी दी जा चुकी है</b>। आप फिर भी आगे बढ़ सकते हैं, लेकिन इसकी कोई गारंटी नहीं है कि ऐसी हालत में Shelter ठीक से काम करेगा।</string>
-    <string name="setup_wizard_ready">तैयार हैं?</string>
-    <string name="setup_wizard_ready_text">अब हम आपके लिए Shelter सेट करने को तैयार हैं। अगर आपका डिवाइस Android 7 या उससे पुराने वर्शन पर चलता है, तो पहले पक्का कर लें कि आपका डिवाइस \"परेशान न करें\" मोड में <b>नहीं</b> है, क्योंकि सेटअप पूरा करने के लिए बाद में आपको <b>एक सूचना पर क्लिक करना</b> होगा।\n\nजब आप तैयार हों, तो सेटअप शुरू करने के लिए \"आगे\" पर क्लिक करें।</string>
+    <string name="setup_wizard_welcome">Shelter Plus में आपका स्वागत है</string>
+    <string name="setup_wizard_welcome_text">Shelter Plus आपके फ़ोन पर एक अलग वर्क प्रोफ़ाइल बनाता है। जो ऐप आप वहां कॉपी करते हैं, वे आपके अपने ऐप से अलग चलते हैं। आप जब चाहें उन्हें बंद कर सकते हैं।\n\nअगले पेज बताते हैं कि क्या होगा। फिर Shelter Plus आपके लिए वर्क प्रोफ़ाइल सेट कर देता है।</string>
+    <string name="setup_wizard_permissions">Shelter Plus क्या कर सकता है</string>
+    <string name="setup_wizard_permissions_text">Shelter Plus वर्क प्रोफ़ाइल का मैनेजर बन जाता है। वर्क प्रोफ़ाइल के अंदर यह ऐप इंस्टॉल, फ़्रीज़ और सेट कर सकता है।\n\nआपके अपने ऐप पर इसे कोई अतिरिक्त अधिकार नहीं मिलता। कुछ अतिरिक्त सुविधाओं को और अनुमतियां चाहिए। जब आप वह सुविधा चालू करते हैं, तब Shelter Plus हर अनुमति अलग से मांगता है।</string>
+    <string name="setup_wizard_compatibility">क्या यह मेरे फ़ोन पर चलेगा?</string>
+    <string name="setup_wizard_compatibility_text">Shelter Plus, Android में पहले से मौजूद वर्क प्रोफ़ाइल का इस्तेमाल करता है। यह उन फ़ोन पर सबसे अच्छा चलता है जिनमें Android जैसा है वैसा ही रहता है, जैसे Pixel फ़ोन।\n\nकुछ फ़ोन कंपनियां Android को बदल देती हैं। तब कुछ चीज़ें शायद काम न करें, और Shelter Plus इसे ठीक नहीं कर सकता। अगर कुछ काम न करे, तो कृपया हमें बताएं।</string>
+    <string name="setup_wizard_ready">शुरू करने के लिए तैयार</string>
+    <string name="setup_wizard_ready_text">अब Shelter Plus वर्क प्रोफ़ाइल बनाएगा। इसमें एक मिनट लग सकता है।\n\nAndroid 7 पर पहले “परेशान न करें” बंद करें। आखिर में आपको एक सूचना पर टैप करना होगा।\n\nशुरू करने के लिए “आगे” पर टैप करें।</string>
     <string name="setup_wizard_please_wait">कृपया इंतज़ार करें…</string>
-    <string name="setup_wizard_please_wait_text">हम आपके डिवाइस पर वर्क प्रोफ़ाइल शुरू करने और Shelter सेट करने की कोशिश कर रहे हैं।</string>
+    <string name="setup_wizard_please_wait_text">वर्क प्रोफ़ाइल सेट हो रही है। इसमें एक मिनट लग सकता है।</string>
     <string name="setup_wizard_failed">सेटअप नहीं हो पाया</string>
-    <string name="setup_wizard_failed_text">हमें अफ़सोस है कि हम आपके लिए Shelter सेट नहीं कर पाए।\n\nअगर आपके डिवाइस पर पहले से कोई वर्क प्रोफ़ाइल थी, चाहे Shelter के पिछले इंस्टॉलेशन से या किसी दूसरे ऐप से, तो Shelter के आगे बढ़ने से पहले आपको उस प्रोफ़ाइल को सेटिंग -> अकाउंट में हटाना होगा।\n\nवरना, अगर आपने खुद सेटअप रद्द नहीं किया, तो इसकी सबसे आम वजह बहुत ज़्यादा बदला हुआ सिस्टम या Shelter और किसी दूसरे वर्क प्रोफ़ाइल मैनेजर के बीच टकराव होती है। अफ़सोस, इसमें हम ज़्यादा कुछ नहीं कर सकते।\n\nबाहर निकलने के लिए \"आगे\" पर क्लिक करें।</string>
-    <string name="setup_wizard_action_required">कार्रवाई ज़रूरी है</string>
-    <string name="setup_wizard_action_required_text">अब आपको Shelter की एक सूचना दिख रही होगी। सेटअप पूरा करने के लिए <b>कृपया उस सूचना पर क्लिक करें</b>।\n\nअगर आपको सूचना नहीं दिखती, तो पक्का करें कि आपका डिवाइस \"परेशान न करें\" मोड में नहीं है और सूचना केंद्र को नीचे खींचकर देखें।\n\nShelter को रीसेट करके फिर से शुरू करने के लिए, आप सेटिंग में Shelter का डेटा मिटा सकते हैं।</string>
+    <string name="setup_wizard_failed_text">Shelter Plus वर्क प्रोफ़ाइल नहीं बना पाया।\n\nक्या आपके फ़ोन में पहले से कोई वर्क प्रोफ़ाइल है, किसी दूसरे ऐप से या पिछले इंस्टॉल से? पहले उसे फ़ोन की सेटिंग में “अकाउंट” के तहत हटाएं।\n\nवरना हो सकता है फ़ोन खुद वर्क प्रोफ़ाइल को रोकता हो, या वर्क प्रोफ़ाइल मैनेज करने वाला कोई दूसरा ऐप बीच में आ रहा हो।\n\nबंद करने के लिए “आगे” पर टैप करें।</string>
+    <string name="setup_wizard_action_required">बस एक कदम और</string>
+    <string name="setup_wizard_action_required_text">Shelter Plus ने आपके फ़ोन पर एक सूचना दिखाई है। सेटअप पूरा करने के लिए उस पर टैप करें।\n\nसूचना नहीं दिखी? देखें कि “परेशान न करें” बंद है, और सूचना पैनल नीचे खींचें।\n\nफिर से शुरू करने के लिए, फ़ोन की सेटिंग में Shelter Plus का स्टोरेज मिटाएं।</string>
 
     <!-- Notifications -->
     <string name="notifications_important">Shelter ज़रूरी</string>
@@ -40,55 +40,61 @@
     <string name="batch_operation">एक साथ कई ऐप पर कार्रवाई</string>
 
     <!-- App Context Menu -->
-    <string name="clone_to_work_profile">Shelter (वर्क प्रोफ़ाइल) में क्लोन करें</string>
-    <string name="clone_to_main_profile">मुख्य प्रोफ़ाइल में क्लोन करें</string>
+    <string name="clone_to_work_profile">वर्क प्रोफ़ाइल में कॉपी करें</string>
+    <string name="clone_to_main_profile">निजी तरफ़ कॉपी करें</string>
     <string name="uninstall_app">अनइंस्टॉल करें</string>
     <string name="freeze_app">फ़्रीज़ करें</string>
     <string name="unfreeze_app">अनफ़्रीज़ करें</string>
     <string name="launch">खोलें</string>
-    <string name="create_unfreeze_shortcut">अनफ़्रीज़ करने और/या खोलने का शॉर्टकट बनाएं</string>
+    <string name="create_unfreeze_shortcut">होम स्क्रीन पर शॉर्टकट जोड़ें</string>
     <string name="unfreeze_and_launch">अनफ़्रीज़ करें और खोलें</string>
     <string name="auto_freeze">ऑटो फ़्रीज़</string>
-    <string name="allow_cross_profile_widgets">मुख्य प्रोफ़ाइल में विजेट की अनुमति दें</string>
-    <string name="allow_cross_profile_interaction">प्रोफ़ाइलों के बीच इंटरैक्शन की अनुमति दें</string>
+    <string name="allow_cross_profile_widgets">इसके विजेट निजी तरफ़ दिखाएं</string>
+    <string name="allow_cross_profile_interaction">इसकी दोनों कॉपी को आपस में बात करने दें</string>
 
     <!-- Action Bar Options Menu -->
     <string name="search">खोजें</string>
-    <string name="freeze_all">एक साथ फ़्रीज़ करें</string>
-    <string name="create_freeze_all_shortcut">एक साथ फ़्रीज़ करने का शॉर्टकट बनाएं</string>
+    <string name="freeze_all">मेरी सूची फ़्रीज़ करें</string>
+    <string name="create_freeze_all_shortcut">“मेरी सूची फ़्रीज़ करें” शॉर्टकट जोड़ें</string>
     <string name="freeze_all_shortcut">फ़्रीज़ करें</string>
-    <string name="install_app_to_profile">Shelter में APK इंस्टॉल करें</string>
+    <string name="install_app_to_profile">वर्क प्रोफ़ाइल में ऐप फ़ाइल इंस्टॉल करें</string>
     <string name="install_app_to_profile_success">वर्क प्रोफ़ाइल में ऐप इंस्टॉल हो गया।</string>
     <string name="show_all">सभी ऐप दिखाएं</string>
     <string name="show_all_warning">सूची से छिपे ऐप में बदलाव करने से ऐप क्रैश हो सकते हैं और हर तरह का अनचाहा व्यवहार हो सकता है। लेकिन यह सुविधा तब काम आ सकती है जब फ़ोन कंपनी के बदले हुए खराब ROM वर्क प्रोफ़ाइल में सभी ज़रूरी सिस्टम ऐप डिफ़ॉल्ट रूप से चालू नहीं करते। अगर आप आगे बढ़ते हैं, तो इसकी ज़िम्मेदारी आपकी है।</string>
-    <string name="documents_ui">Documents UI खोलें</string>
+    <string name="documents_ui">Files ऐप खोलें</string>
 
     <!-- Settings Options -->
     <string name="settings">सेटिंग</string>
     <string name="settings_interaction">इंटरैक्शन</string>
     <string name="settings_cross_profile_file_chooser">फ़ाइल शटल</string>
     <string name="settings_cross_profile_file_chooser_desc">चालू होने पर आप मुख्य प्रोफ़ाइल से Shelter की फ़ाइलें ब्राउज़ / देख / चुन / कॉपी कर पाएंगे, और इसका उल्टा भी, लेकिन सिर्फ़ Documents UI (आपके लॉन्चर पर Files या Documents नाम से) या Documents UI को सपोर्ट करने वाले ऐप के ज़रिए (उन्हें सिर्फ़ उन्हीं फ़ाइलों का अस्थायी ऐक्सेस मिलता है जो आप Documents UI में चुनते हैं), और फ़ाइल सिस्टम का अलगाव बना रहता है।</string>
-    <string name="settings_block_contacts_searching">संपर्क खोजना ब्लॉक करें</string>
+    <string name="settings_block_contacts_searching">वर्क संपर्क निजी ऐप से छिपाएं</string>
     <string name="settings_block_contacts_searching_desc">मुख्य प्रोफ़ाइल को वर्क प्रोफ़ाइल के संपर्कों तक पहुंचने न दें।</string>
-    <string name="settings_payment_stub">पेमेंट सर्विस स्टब</string>
+    <string name="settings_payment_stub">वर्क ऐप से टैप करके पेमेंट</string>
     <string name="settings_payment_stub_desc">मुख्य प्रोफ़ाइल में एक नकली NFC पेमेंट सेवा चालू करें, ताकि सेटिंग - NFC में \"कॉन्टैक्टलेस पेमेंट\" का विकल्प चालू हो जाए और आप वर्क प्रोफ़ाइल के अंदर का कोई पेमेंट ऐप चुन सकें। यह Android की उस गड़बड़ी का हल है जिसकी वजह से वर्क प्रोफ़ाइल के अंदर पेमेंट ऐप चुनना नामुमकिन होता है, अगर मुख्य प्रोफ़ाइल में कोई पेमेंट ऐप न हो।</string>
     <string name="settings_services">सेवाएं</string>
-    <string name="settings_auto_freeze_service">ऑटो फ़्रीज़ सेवा</string>
+    <string name="settings_auto_freeze_service">स्क्रीन लॉक होने पर ऑटो फ़्रीज़</string>
     <string name="settings_auto_freeze_service_desc">स्क्रीन लॉक होने पर, \"अनफ़्रीज़ करें और खोलें\" शॉर्टकट से खोले गए ऐप अपने-आप फ़्रीज़ करें।</string>
-    <string name="settings_auto_freeze_delay">ऑटो फ़्रीज़ में देरी</string>
-    <string name="settings_dont_freeze_foreground">सामने चल रहे ऐप छोड़ दें</string>
-    <string name="settings_dont_freeze_foreground_desc">स्क्रीन लॉक करते समय सामने चल रहे ऐप (जिनकी कोई स्क्रीन दिख रही हो) फ़्रीज़ न करें। यह म्यूज़िक प्लेयर जैसे ऐप के लिए काम का हो सकता है, लेकिन बाद में आपको उन्हें \"एक साथ फ़्रीज़ करने का शॉर्टकट\" से खुद फ़्रीज़ करना होगा।</string>
+    <string name="settings_auto_freeze_delay">ऑटो फ़्रीज़ से पहले इंतज़ार</string>
+    <plurals name="auto_freeze_delay_minutes">
+        <item quantity="one">%d मिनट</item>
+        <item quantity="other">%d मिनट</item>
+    </plurals>
+    <string name="auto_freeze_delay_none">तुरंत</string>
+    <string name="settings_needs_auto_freeze">पहले ऑटो फ़्रीज़ चालू करें</string>
+    <string name="settings_dont_freeze_foreground">स्क्रीन पर दिख रहे ऐप छोड़ दें</string>
+    <string name="settings_dont_freeze_foreground_desc">स्क्रीन लॉक करते समय सामने चल रहे ऐप (जिनकी कोई स्क्रीन दिख रही हो) फ़्रीज़ न करें। यह म्यूज़िक प्लेयर जैसे ऐप के लिए काम का हो सकता है, लेकिन बाद में आपको उन्हें “मेरी सूची फ़्रीज़ करें” शॉर्टकट से खुद फ़्रीज़ करना होगा।</string>
     <string name="settings_about">जानकारी</string>
     <string name="settings_version">वर्शन</string>
     <string name="settings_source_code">सोर्स कोड</string>
     <string name="settings_fork">Essam का Shelter Plus</string>
     <string name="settings_original_project">Peter Cai (PeterCxy) का मूल Shelter</string>
     <string name="settings_translate">अनुवाद करें</string>
-    <string name="settings_bug_report">बग रिपोर्ट / समस्या ट्रैकर</string>
+    <string name="settings_bug_report">समस्या बताएं</string>
     <string name="settings_donate">Shelter Plus को सपोर्ट करें</string>
 
     <!-- Toast Long Texts -->
-    <string name="provision_finished">Shelter का सेटअप पूरा हो गया। अब Shelter फिर से शुरू हो रहा है। अगर Shelter अपने-आप शुरू नहीं होता, तो आप इसे अपने लॉन्चर से फिर खोल सकते हैं।</string>
+    <string name="provision_finished">आपकी वर्क प्रोफ़ाइल तैयार है। अगर Shelter Plus अपने-आप नहीं खुलता, तो इसे होम स्क्रीन से खोलें।</string>
     <string name="msg_device_unsupported">अनुमति नहीं मिली या यह डिवाइस सपोर्ट नहीं करता</string>
     <string name="work_profile_not_found">वर्क प्रोफ़ाइल नहीं मिली। प्रोफ़ाइल फिर से बनाने के लिए कृपया ऐप रीस्टार्ट करें।</string>
     <string name="work_profile_provision_failed">वर्क प्रोफ़ाइल नहीं बन पाई। आप Shelter रीस्टार्ट करके फिर से कोशिश कर सकते हैं।</string>
@@ -100,7 +106,7 @@
     <string name="clone_fail_system_app">सिस्टम ऐप को ऐसी प्रोफ़ाइल में क्लोन नहीं किया जा सकता जिस पर Shelter का नियंत्रण नहीं है।</string>
     <string name="uninstall_fail_system_app">ऐसी प्रोफ़ाइल में सिस्टम ऐप अनइंस्टॉल नहीं किए जा सकते जिस पर Shelter का नियंत्रण नहीं है।</string>
     <string name="unsupported_launcher">आपके लॉन्चर में शॉर्टकट नहीं जोड़े जा सकते। ज़्यादा जानकारी के लिए कृपया डेवलपर से संपर्क करें।</string>
-    <string name="app_context_menu_title">%s के लिए कार्रवाइयां</string>
+    <string name="app_context_menu_title">%s का क्या करें</string>
     <string name="freeze_all_success">\"ऑटो फ़्रीज़\" सूची के सभी ऐप फ़्रीज़ हो गए।</string>
     <string name="shortcut_create_success">आपके लॉन्चर पर शॉर्टकट बन गया।</string>
     <string name="request_usage_stats">ऐसा करने के लिए Shelter को <b>यूसेज स्टैट्स</b> की अनुमति चाहिए। \"ठीक है\" दबाने के बाद दिखने वाले डायलॉग में Shelter के <b>दोनों ऐप</b> के लिए अनुमति चालू करें। ऐसा न करने पर यह सुविधा ठीक से काम नहीं करेगी।</string>
@@ -113,7 +119,7 @@
     <string name="continue_anyway">फिर भी जारी रखें</string>
 
     <!-- Formats -->
-    <string name="settings_shizuku_clone">Shizuku से ऐप क्लोन करें</string>
+    <string name="settings_shizuku_clone">Shizuku से ऐप कॉपी करें</string>
     <string name="settings_shizuku_clone_desc">सिस्टम इंस्टॉलर के बिना, इंस्टॉल किए गए ऐप को Shizuku के ज़रिए दूसरी प्रोफ़ाइल में उपलब्ध कराकर क्लोन करें। इसे तब इस्तेमाल करें जब आपके सिस्टम का इंस्टॉलर वर्क प्रोफ़ाइल के अंदर बार-बार पुष्टि या आपका पासवर्ड मांगता रहे और कभी पूरा न हो (जैसे Honor MagicOS)। इसके लिए Shizuku का चलना ज़रूरी है, और इससे ADB / Shizuku को वर्क प्रोफ़ाइल तक पहुंच मिलती है।</string>
     <string name="shizuku_not_running">Shelter, Shizuku तक नहीं पहुंच पा रहा। पहले Shizuku शुरू करें। अगर यह पहले से चल रहा है, तो इसे Shelter के बाद शुरू किया गया था: इससे जुड़ने के लिए Shelter रीस्टार्ट करें। आप इसकी जगह सिस्टम इंस्टॉलर भी इस्तेमाल कर सकते हैं।</string>
     <string name="shizuku_restart_shelter">Shelter रीस्टार्ट करें</string>
@@ -122,7 +128,7 @@
     <string name="shizuku_clone_failed">Shizuku के ज़रिए क्लोन नहीं हो पाया:\n\n%s</string>
     <string name="shizuku_use_system_installer">सिस्टम इंस्टॉलर इस्तेमाल करें</string>
     <string name="install_failed">यह काम नहीं हो पाया: %s</string>
-    <string name="settings_screenshot_sync">वर्क स्क्रीनशॉट सिंक करें</string>
+    <string name="settings_screenshot_sync">वर्क स्क्रीनशॉट कॉपी करें</string>
     <string name="settings_screenshot_sync_desc">वर्क प्रोफ़ाइल के अंदर लिया गया हर स्क्रीनशॉट मुख्य प्रोफ़ाइल की गैलरी और क्लिपबोर्ड में कॉपी करें। इसके चालू रहने तक Shelter दोनों प्रोफ़ाइलों में चलता रहता है और एक सूचना दिखाता है।</string>
     <string name="screenshot_sync_needs_overlay">जब आप किसी दूसरे ऐप में हों, तब स्क्रीनशॉट मुख्य प्रोफ़ाइल को देने के लिए वर्क प्रोफ़ाइल के अंदर वाले Shelter को <b>दूसरे ऐप के ऊपर दिखाएं</b> की अनुमति चाहिए।\n\nठीक है पर टैप करें, अगर सूची में <b>वर्क</b> टैब है तो उसे खोलें, <b>Shelter</b> के लिए अनुमति दें, फिर वापस आकर यह सेटिंग दोबारा चालू करें।</string>
     <string name="screenshot_sync_notification_title">स्क्रीनशॉट सिंक चालू है</string>
@@ -135,8 +141,8 @@
     <string name="settings_page_privacy_desc">स्क्रीनशॉट, कैमरा, जगह की जानकारी, इंस्टॉल, बैकअप</string>
     <string name="settings_page_security">लॉक और सुरक्षा</string>
     <string name="settings_page_security_desc">वर्क लॉक, गलत कोशिशों पर मिटाना, प्रोफ़ाइल का नाम बदलना या उसे मिटाना</string>
-    <string name="settings_page_network">नेटवर्क</string>
-    <string name="settings_page_network_desc">हमेशा चालू रहने वाला VPN, सर्टिफ़िकेट</string>
+    <string name="settings_page_network">इंटरनेट और विज्ञापन</string>
+    <string name="settings_page_network_desc">विज्ञापन फ़िल्टर, वर्क ऐप का इंटरनेट, VPN</string>
     <string name="command_failed">यह काम नहीं हुआ: %s</string>
     <string name="work_profile_unreachable">Shelter अभी वर्क प्रोफ़ाइल तक नहीं पहुंच पा रहा। Shelter बंद करके फिर से खोलें।</string>
     <string name="category_clipboard">क्लिपबोर्ड</string>
@@ -153,52 +159,52 @@
     <string name="policy_block_clipboard_out">वर्क कॉन्टेंट को बाहर पेस्ट करना ब्लॉक करें</string>
     <string name="policy_block_clipboard_out_desc">वर्क ऐप में कॉपी की गई चीज़ अब निजी ऐप में पेस्ट नहीं हो सकती। निजी से वर्क में कॉपी करना चलता रहता है।</string>
     <string name="policy_share_work_to_personal">वर्क ऐप निजी ऐप के साथ शेयर कर सकते हैं</string>
-    <string name="policy_share_work_to_personal_desc">वर्क ऐप के शेयर मेन्यू में निजी ऐप दिखते हैं।</string>
+    <string name="policy_share_work_to_personal_desc">वर्क ऐप के शेयर मेन्यू में निजी ऐप दिखते हैं</string>
     <string name="policy_share_personal_to_work">निजी ऐप वर्क ऐप के साथ शेयर कर सकते हैं</string>
     <string name="policy_share_personal_to_work_desc">निजी ऐप के शेयर मेन्यू में वर्क ऐप दिखते हैं। बंद होने पर वर्क ऐप निजी ऐप की फ़ाइलें भी नहीं चुन सकते।</string>
     <string name="policy_links_work_to_personal_web">वेब लिंक: वर्क से निजी</string>
     <string name="policy_links_work_to_personal_web_desc">वर्क ऐप में टैप किया गया वेब लिंक निजी ब्राउज़र में खुल सकता है। Android यह तभी देता है जब वर्क प्रोफ़ाइल में अपना कोई ब्राउज़र न हो।</string>
     <string name="policy_links_work_to_personal_other">मैप, मेल और फ़ोन लिंक: वर्क से निजी</string>
     <string name="policy_links_personal_to_work_other">मैप, मेल और फ़ोन लिंक: निजी से वर्क</string>
-    <string name="policy_links_other_desc">पते, ईमेल पते, फ़ोन नंबर और मैसेज वाले लिंक।</string>
+    <string name="policy_links_other_desc">पते, ईमेल पते, फ़ोन नंबर और मैसेज वाले लिंक</string>
     <string name="policy_block_caller_id">कॉलर ID से वर्क संपर्क छिपाएं</string>
-    <string name="policy_block_caller_id_desc">आने वाली कॉल पर अब वे नाम नहीं दिखते जो सिर्फ़ वर्क प्रोफ़ाइल में सेव हैं।</string>
+    <string name="policy_block_caller_id_desc">आने वाली कॉल पर अब वे नाम नहीं दिखते जो सिर्फ़ वर्क प्रोफ़ाइल में सेव हैं</string>
     <string name="policy_allow_bluetooth_sharing">वर्क ऐप से Bluetooth शेयरिंग की अनुमति दें</string>
-    <string name="policy_allow_bluetooth_sharing_desc">Android वर्क प्रोफ़ाइल में इसे ब्लॉक रखता है, जब तक यहां इसकी अनुमति न दी जाए।</string>
+    <string name="policy_allow_bluetooth_sharing_desc">Android वर्क प्रोफ़ाइल में इसे ब्लॉक रखता है, जब तक यहां इसकी अनुमति न दी जाए</string>
     <string name="policy_block_notification_listeners">वर्क सूचनाएं निजी ऐप से दूर रखें</string>
-    <string name="policy_block_notification_listeners_desc">सूचना ऐक्सेस वाले निजी ऐप (जैसे वॉच ऐप) अब वर्क सूचनाएं नहीं देख पाते।</string>
+    <string name="policy_block_notification_listeners_desc">सूचना ऐक्सेस वाले निजी ऐप (जैसे वॉच ऐप) अब वर्क सूचनाएं नहीं देख पाते</string>
     <string name="policy_block_screenshots">स्क्रीनशॉट ब्लॉक करें</string>
     <string name="policy_block_screenshots_desc">वर्क ऐप का स्क्रीनशॉट या रिकॉर्डिंग नहीं ली जा सकती। इससे स्क्रीनशॉट सिंक भी रुक जाता है, क्योंकि सिंक करने को कुछ होता ही नहीं।</string>
     <string name="policy_block_camera">कैमरा बंद करें</string>
-    <string name="policy_block_camera_desc">कोई भी वर्क ऐप कैमरा इस्तेमाल नहीं कर सकता।</string>
+    <string name="policy_block_camera_desc">कोई भी वर्क ऐप कैमरा इस्तेमाल नहीं कर सकता</string>
     <string name="policy_block_location">जगह की जानकारी बंद करें</string>
-    <string name="policy_block_location_desc">कोई भी वर्क ऐप आपकी जगह की जानकारी नहीं पढ़ सकता।</string>
+    <string name="policy_block_location_desc">कोई भी वर्क ऐप आपकी जगह की जानकारी नहीं पढ़ सकता</string>
     <string name="policy_block_printing">प्रिंट करना ब्लॉक करें</string>
     <string name="policy_hide_lockscreen_notifications">लॉक स्क्रीन पर वर्क सूचनाओं का कॉन्टेंट छिपाएं</string>
-    <string name="policy_hide_lockscreen_notifications_desc">लॉक स्क्रीन बताती है कि कुछ आया है, लेकिन उसमें क्या लिखा है, यह नहीं।</string>
+    <string name="policy_hide_lockscreen_notifications_desc">लॉक स्क्रीन बताती है कि कुछ आया है, लेकिन उसमें क्या लिखा है, यह नहीं</string>
     <string name="policy_block_add_accounts">अकाउंट जोड़ना ब्लॉक करें</string>
-    <string name="policy_block_add_accounts_desc">वर्क प्रोफ़ाइल में कोई अकाउंट जोड़ा या उससे हटाया नहीं जा सकता।</string>
+    <string name="policy_block_add_accounts_desc">वर्क प्रोफ़ाइल में कोई अकाउंट जोड़ा या उससे हटाया नहीं जा सकता</string>
     <string name="policy_block_install_apps">ऐप इंस्टॉल करना ब्लॉक करें</string>
-    <string name="policy_block_install_apps_desc">जब तक आप इसे बंद नहीं करते, वर्क प्रोफ़ाइल में कुछ भी इंस्टॉल या क्लोन नहीं किया जा सकता।</string>
+    <string name="policy_block_install_apps_desc">जब तक आप इसे बंद नहीं करते, वर्क प्रोफ़ाइल में कुछ भी इंस्टॉल या क्लोन नहीं किया जा सकता</string>
     <string name="policy_block_uninstall_apps">ऐप अनइंस्टॉल करना ब्लॉक करें</string>
-    <string name="policy_block_uninstall_apps_desc">जब तक आप इसे बंद नहीं करते, वर्क प्रोफ़ाइल से कोई ऐप हटाया नहीं जा सकता।</string>
+    <string name="policy_block_uninstall_apps_desc">जब तक आप इसे बंद नहीं करते, वर्क प्रोफ़ाइल से कोई ऐप हटाया नहीं जा सकता</string>
     <string name="policy_block_unknown_sources">ऐप स्टोर के बाहर से इंस्टॉल ब्लॉक करें</string>
     <string name="policy_block_unknown_sources_desc">सिस्टम इंस्टॉलर से क्लोन करना भी ब्लॉक हो जाता है। Shizuku के ज़रिए क्लोन करना चलता रहता है।</string>
     <string name="policy_backup_service">वर्क प्रोफ़ाइल के लिए Android बैकअप</string>
     <string name="policy_backup_service_desc">ऐसी प्रोफ़ाइल में Android अपना बैकअप बंद रखता है। इसे चालू करने के बाद कुछ बैकअप होगा या नहीं, यह आपके फ़ोन की बैकअप सेवा पर निर्भर करता है।</string>
     <string name="security_set_work_lock">वर्क प्रोफ़ाइल को उसका अपना लॉक दें</string>
-    <string name="security_set_work_lock_desc">सिस्टम की वह स्क्रीन खोलता है जहां आप वर्क ऐप के लिए अलग PIN, पैटर्न या पासवर्ड चुनते हैं।</string>
+    <string name="security_set_work_lock_desc">सिस्टम की वह स्क्रीन खोलता है जहां आप वर्क ऐप के लिए अलग PIN, पैटर्न या पासवर्ड चुनते हैं</string>
     <string name="security_lock_now">वर्क प्रोफ़ाइल अभी लॉक करें</string>
     <string name="security_lock_now_desc">वर्क ऐप को वर्क लॉक के पीछे बंद कर देता है। अगर वर्क प्रोफ़ाइल का अपना लॉक नहीं है, तो इसकी जगह पूरा फ़ोन लॉक हो जाता है।</string>
     <string name="security_locked">वर्क प्रोफ़ाइल लॉक हो गई</string>
     <string name="security_wipe_after_failures">गलत अनलॉक कोशिशों के बाद वर्क प्रोफ़ाइल मिटाएं</string>
     <string name="security_wipe_never">कभी नहीं</string>
     <string name="security_rename_profile">वर्क प्रोफ़ाइल का नाम बदलें</string>
-    <string name="security_rename_profile_desc">वह नाम जो Android सेटिंग में इसके लिए दिखाता है।</string>
+    <string name="security_rename_profile_desc">वह नाम जो Android सेटिंग में इसके लिए दिखाता है</string>
     <string name="security_rename_profile_hint">नया नाम</string>
     <string name="security_renamed">वर्क प्रोफ़ाइल का नाम बदल गया</string>
     <string name="security_delete_profile">वर्क प्रोफ़ाइल मिटाएं</string>
-    <string name="security_delete_profile_desc">प्रोफ़ाइल को उसके अंदर के हर ऐप और फ़ाइल के साथ हटा देता है।</string>
+    <string name="security_delete_profile_desc">प्रोफ़ाइल को उसके अंदर के हर ऐप और फ़ाइल के साथ हटा देता है</string>
     <string name="security_delete_profile_warning">इससे वर्क प्रोफ़ाइल और उसमें मौजूद सब कुछ मिट जाता है: ऐप, उनका डेटा, फ़ोटो और फ़ाइलें। इसे पहले जैसा नहीं किया जा सकता।\n\nजो कुछ रखना चाहते हैं, उसे पहले बाहर कॉपी कर लें: फ़ाइल मैनेजर से (इसमें वर्क प्रोफ़ाइल का एक टैब होता है), या फ़ाइलें \"निजी प्रोफ़ाइल में भेजें\" पर शेयर करके।</string>
     <string name="security_delete_profile_continue">जारी रखें</string>
     <string name="security_delete_profile_confirm">क्या सच में वर्क प्रोफ़ाइल अभी मिटानी है?</string>
@@ -213,9 +219,9 @@
     <string name="network_vpn_lockdown_yes">VPN के बिना ब्लॉक करें</string>
     <string name="network_vpn_lockdown_no">VPN के बिना अनुमति दें</string>
     <string name="network_vpn_settings">वर्क प्रोफ़ाइल की VPN सेटिंग</string>
-    <string name="network_vpn_settings_desc">वर्क प्रोफ़ाइल के लिए सिस्टम की स्क्रीन खोलता है।</string>
-    <string name="network_install_ca">CA सर्टिफ़िकेट इंस्टॉल करें</string>
-    <string name="network_install_ca_desc">कोई सर्टिफ़िकेट फ़ाइल (PEM या DER) चुनें। इसके बाद वर्क ऐप उस पर भरोसा करेंगे।</string>
+    <string name="network_vpn_settings_desc">वर्क प्रोफ़ाइल के लिए सिस्टम की स्क्रीन खोलता है</string>
+    <string name="network_install_ca">सुरक्षा सर्टिफ़िकेट जोड़ें</string>
+    <string name="network_install_ca_desc">सिर्फ़ तब, जब आपका स्कूल या ऑफ़िस कहे। वर्क ऐप उस पर भरोसा करेंगे।</string>
     <string name="network_installed_ca">इंस्टॉल किए गए सर्टिफ़िकेट</string>
     <plurals name="network_ca_count">
         <item quantity="one">%d सर्टिफ़िकेट</item>
@@ -260,7 +266,7 @@
         <item>सिर्फ़ रुके हुए ऐप</item>
         <item>आपके इंस्टॉल किए ऐप (सिस्टम ऐप नहीं)</item>
     </string-array>
-    <string name="essentials">सिस्टम ऐप चालू करें</string>
+    <string name="essentials">पहले से मौजूद ऐप चालू करें</string>
     <string name="essentials_title">वर्क प्रोफ़ाइल में मौजूद नहीं</string>
     <string name="essentials_turn_on">चालू करें</string>
     <string name="essentials_all_on">आम सिस्टम ऐप (फ़ाइलें, कैमरा, गैलरी, संपर्क, ब्राउज़र, कैलेंडर, घड़ी, फ़ोन, कीबोर्ड) वर्क प्रोफ़ाइल में पहले से चालू हैं।</string>
@@ -327,14 +333,14 @@
     <string name="manage_updates_shared">यह वही ऐप है जो आपकी निजी प्रोफ़ाइल में है, और फ़ोन पर एक ही बार सेव है। अपडेट होने पर दोनों एक साथ अपडेट होते हैं। सिर्फ़ डेटा अलग है।</string>
     <string name="manage_updates_work_only">यह ऐप सिर्फ़ वर्क प्रोफ़ाइल में है। यह वर्क प्रोफ़ाइल के अंदर के ऐप स्टोर से, या इसमें नया वर्शन इंस्टॉल करके अपडेट होता है।</string>
     <string name="manage_app_info">वर्क कॉपी की सिस्टम ऐप जानकारी</string>
-    <string name="manage_app_info_desc">वर्क प्रोफ़ाइल वाली कॉपी का स्टोरेज, बैटरी, अनुमतियां और ज़बरदस्ती रोकना।</string>
+    <string name="manage_app_info_desc">वर्क प्रोफ़ाइल वाली कॉपी का स्टोरेज, बैटरी, अनुमतियां और ज़बरदस्ती रोकना</string>
     <string name="manage_notifications">वर्क कॉपी की सूचनाएं</string>
-    <string name="manage_notifications_desc">वर्क प्रोफ़ाइल वाली कॉपी की सूचना सेटिंग खोलता है।</string>
+    <string name="manage_notifications_desc">वर्क प्रोफ़ाइल वाली कॉपी की सूचना सेटिंग खोलता है</string>
     <string name="manage_state">नियंत्रण</string>
     <string name="manage_is_frozen">यह ऐप फ़्रीज़ है</string>
     <string name="manage_is_frozen_desc">इसे रोकने या रीस्टार्ट करने के लिए पहले ऐप सूची से अनफ़्रीज़ करें।</string>
     <string name="manage_suspended">रुका हुआ</string>
-    <string name="manage_suspended_desc">ऐप खुल नहीं सकता और चुप रहता है, लेकिन इसका आइकन, विजेट और सेटिंग बने रहते हैं।</string>
+    <string name="manage_suspended_desc">ऐप खुल नहीं सकता और चुप रहता है, लेकिन इसका आइकन, विजेट और सेटिंग बने रहते हैं</string>
     <string name="manage_suspend_refused">Android इस ऐप को रोकने नहीं देता।</string>
     <string name="manage_restart">ऐप रीस्टार्ट करें</string>
     <string name="manage_restart_desc">ऐप जो कुछ भी चला रहा है, सब रोक देता है। अगली बार खोलने पर यह नए सिरे से शुरू होता है।</string>
@@ -345,7 +351,7 @@
     <string name="manage_reset_button">डेटा मिटाएं</string>
     <string name="manage_reset_done">\"%s\" का डेटा मिटाया जा रहा है</string>
     <string name="manage_uninstall_blocked">अनइंस्टॉल होने से बचाएं</string>
-    <string name="manage_uninstall_blocked_desc">जब तक आप इसे बंद नहीं करते, वर्क प्रोफ़ाइल वाली कॉपी अनइंस्टॉल नहीं की जा सकती।</string>
+    <string name="manage_uninstall_blocked_desc">जब तक आप इसे बंद नहीं करते, वर्क प्रोफ़ाइल वाली कॉपी अनइंस्टॉल नहीं की जा सकती</string>
     <string name="manage_calendar">निजी प्रोफ़ाइल में इसका वर्क कैलेंडर दिखाएं</string>
     <string name="manage_calendar_desc">कैलेंडर ऐप के लिए: आपकी निजी प्रोफ़ाइल का वही ऐप वर्क प्रोफ़ाइल के इवेंट दिखा सकता है।</string>
     <string name="manage_permissions">अनुमतियां</string>
@@ -364,7 +370,7 @@
     <string name="settings_page_automation">ऑटोमेशन</string>
     <string name="settings_page_automation_desc">शेड्यूल पर, रीस्टार्ट के बाद या स्क्रीन बंद रहने पर फ़्रीज़ करें; टाइल, शॉर्टकट और दूसरे ऐप से नियंत्रण।</string>
     <string name="automation_category_what">क्या फ़्रीज़ होगा</string>
-    <string name="automation_scope">ऑटोमेशन किन ऐप पर काम करे</string>
+    <string name="automation_scope">कौन-से ऐप फ़्रीज़ हों</string>
     <plurals name="automation_scope_list">
         <item quantity="one">ऑटो फ़्रीज़ सूची (%d ऐप)</item>
         <item quantity="other">ऑटो फ़्रीज़ सूची (%d ऐप)</item>
@@ -373,9 +379,9 @@
     <string name="automation_scope_hint">वर्क टैब में किसी ऐप के मेन्यू से उसे ऑटो फ़्रीज़ सूची में जोड़ें। सिस्टम ऐप और इस्तेमाल हो रहा कीबोर्ड कभी अपने-आप फ़्रीज़ नहीं होते।</string>
     <string name="automation_category_when">कब</string>
     <string name="automation_on_boot">रीस्टार्ट के बाद फ़्रीज़ करें</string>
-    <string name="automation_on_boot_desc">रीस्टार्ट के बाद, जब तक आप Shelter नहीं खोलते, इनमें से कुछ भी नहीं चलता।</string>
-    <string name="automation_schedule_freeze">हर दिन इस समय फ़्रीज़ करें</string>
-    <string name="automation_schedule_unfreeze">हर दिन इस समय अनफ़्रीज़ करें</string>
+    <string name="automation_on_boot_desc">फ़ोन चालू होने पर आपके ऐप फ़्रीज़ करता है। इसके बिना, जब तक आप Shelter नहीं खोलते, कुछ फ़्रीज़ नहीं होता</string>
+    <string name="automation_schedule_freeze">हर दिन फ़्रीज़ करें</string>
+    <string name="automation_schedule_unfreeze">हर दिन अनफ़्रीज़ करें</string>
     <string name="automation_screen_off">स्क्रीन इतनी देर बंद रहने पर फ़्रीज़ करें</string>
     <string name="automation_off">बंद</string>
     <string name="automation_switch_off">बंद करें</string>
@@ -390,7 +396,7 @@
     <string name="automation_api">दूसरे ऐप को Shelter नियंत्रित करने दें</string>
     <string name="automation_api_desc">तब MacroDroid, Tasker और ऐसे ऐप फ़्रीज़, अनफ़्रीज़, ऐप खोलने और लॉक करने का काम कर सकते हैं। डिफ़ॉल्ट रूप से बंद: चालू रहने पर फ़ोन का कोई भी ऐप ये अनुरोध भेज सकता है।</string>
     <string name="automation_api_help">MacroDroid या Tasker से इसे कैसे इस्तेमाल करें</string>
-    <string name="automation_api_help_desc">कार्रवाइयों और उनके पैरामीटर की सूची।</string>
+    <string name="automation_api_help_desc">हर कार्रवाई, और उसमें क्या भरना है</string>
     <string name="automation_api_copy">कॉपी करें</string>
     <string name="automation_api_text">Target \"Activity\" वाला एक intent पैकेज net.typeblog.shelter, क्लास net.typeblog.shelter.ui.ApiActivity पर भेजें, इनमें से किसी एक action के साथ:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(ऑटो फ़्रीज़ सूची)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(वर्क प्रोफ़ाइल में आपका इंस्टॉल किया हर ऐप, इस्तेमाल हो रहे कीबोर्ड को छोड़कर)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (टेक्स्ट): ऐप का पैकेज नाम। UNFREEZE_APP \"minutes\" (पूरी संख्या) भी लेता है, ताकि उतने समय बाद ऐप फिर से फ़्रीज़ हो जाए।\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (टेक्स्ट): ग्रुप का नाम।\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: दूसरे ऐप से नियंत्रण बंद है (सेटिंग, ऑटोमेशन)।</string>
@@ -416,7 +422,7 @@
     <string name="app_lock_launch_title">वर्क ऐप खोलने के लिए अनलॉक करें</string>
     <string name="app_lock_subtitle">अपना फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक इस्तेमाल करें</string>
     <string name="app_lock_shelter">Shelter लॉक करें</string>
-    <string name="app_lock_shelter_desc">Shelter खुलने से पहले आपका फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक मांगें।</string>
+    <string name="app_lock_shelter_desc">Shelter खुलने से पहले आपका फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक मांगें</string>
     <string name="app_lock_launch">Shelter से खोले गए वर्क ऐप लॉक करें</string>
     <string name="app_lock_launch_desc">कोई शॉर्टकट, टाइल या दूसरा ऐप जब किसी वर्क ऐप को अनफ़्रीज़ करे या खोले, उससे पहले पूछें। ऑटो फ़्रीज़ के साथ यह ऐप लॉक की तरह काम करता है: फ़्रीज़ ऐप को किसी और तरीके से खोला नहीं जा सकता।</string>
     <string name="app_lock_unavailable">पहले फ़ोन पर स्क्रीन लॉक सेट करें। Shelter फ़ोन की अपनी जांच इस्तेमाल करता है।</string>
@@ -434,10 +440,10 @@
     <string name="open_in_work">वर्क प्रोफ़ाइल में खोलें</string>
     <string name="open_in_personal">निजी प्रोफ़ाइल में खोलें</string>
     <string name="category_transfer">शेयर मेन्यू में Shelter</string>
-    <string name="transfer_share_entry">\"वर्क / निजी प्रोफ़ाइल में भेजें\"</string>
-    <string name="transfer_share_entry_desc">हर ऐप के शेयर मेन्यू में Shelter जोड़ता है। फ़ाइलें दूसरी प्रोफ़ाइल के Shelter फ़ोल्डर में सेव होती हैं (Pictures, Movies, Music या Download), टेक्स्ट उसके क्लिपबोर्ड में जाता है।</string>
-    <string name="transfer_link_entry">\"वर्क / निजी प्रोफ़ाइल में खोलें\"</string>
-    <string name="transfer_link_entry_desc">वेब लिंक के लिए शेयर मेन्यू और \"इससे खोलें\" सूचियों में Shelter जोड़ता है, ताकि लिंक दूसरी प्रोफ़ाइल के ब्राउज़र में खुल सके। लिंक पर सीधे टैप करने पर Android सीधे आपके डिफ़ॉल्ट ब्राउज़र पर जाता है; यह विकल्प पाने के लिए शेयर या \"इससे खोलें\" इस्तेमाल करें।</string>
+    <string name="transfer_share_entry">Shelter को शेयर मेन्यू में जोड़ें</string>
+    <string name="transfer_share_entry_desc">हर ऐप के शेयर मेन्यू में “वर्क / निजी प्रोफ़ाइल में भेजें” जोड़ता है। फ़ाइलें दूसरी प्रोफ़ाइल के Shelter फ़ोल्डर में सेव होती हैं (Pictures, Movies, Music या Download), टेक्स्ट उसके क्लिपबोर्ड में जाता है।</string>
+    <string name="transfer_link_entry">लिंक दूसरी प्रोफ़ाइल में खोलें</string>
+    <string name="transfer_link_entry_desc">वेब लिंक के लिए शेयर मेन्यू और \"इससे खोलें\" सूचियों में “वर्क / निजी प्रोफ़ाइल में खोलें” जोड़ता है, ताकि लिंक दूसरी प्रोफ़ाइल के ब्राउज़र में खुल सके। लिंक पर सीधे टैप करने पर Android सीधे आपके डिफ़ॉल्ट ब्राउज़र पर जाता है; यह विकल्प पाने के लिए शेयर या \"इससे खोलें\" इस्तेमाल करें।</string>
     <string name="transfer_nothing">इस शेयर में ऐसा कुछ नहीं है जिसे Shelter भेज सके।</string>
     <string name="transfer_what_text">टेक्स्ट</string>
     <plurals name="transfer_what_files">
@@ -466,12 +472,12 @@
     <!-- Sync options -->
     <string name="category_sync">वर्क प्रोफ़ाइल से सिंक किया गया</string>
     <string name="sync_recordings">स्क्रीन रिकॉर्डिंग भी सिंक करें</string>
-    <string name="sync_recordings_desc">वर्क ऐप में बनी स्क्रीन रिकॉर्डिंग, स्क्रीनशॉट की तरह, आपकी निजी प्रोफ़ाइल के उसी फ़ोल्डर में कॉपी होती हैं। इसके लिए \"वर्क स्क्रीनशॉट सिंक करें\" चालू होना चाहिए।</string>
+    <string name="sync_recordings_desc">वर्क ऐप में बनी स्क्रीन रिकॉर्डिंग, स्क्रीनशॉट की तरह, आपकी निजी प्रोफ़ाइल के उसी फ़ोल्डर में कॉपी होती हैं। इसके लिए “वर्क स्क्रीनशॉट कॉपी करें” चालू होना चाहिए।</string>
     <string name="sync_folders">सिंक करने के लिए और फ़ोल्डर</string>
-    <string name="sync_folders_desc">आपके चुने फ़ोल्डर की नई फ़ोटो और वीडियो आपकी निजी प्रोफ़ाइल के उसी फ़ोल्डर में कॉपी होते हैं।</string>
+    <string name="sync_folders_desc">आपके चुने फ़ोल्डर की नई फ़ोटो और वीडियो आपकी निजी प्रोफ़ाइल के उसी फ़ोल्डर में कॉपी होते हैं</string>
     <string name="sync_folders_none">वर्क प्रोफ़ाइल में अभी फ़ोटो या वीडियो वाला कोई फ़ोल्डर नहीं है।</string>
     <string name="sync_delete">सिर्फ़ एक कॉपी रखें</string>
-    <string name="sync_delete_desc">निजी प्रोफ़ाइल में पहुंचने के बाद वर्क प्रोफ़ाइल वाली कॉपी हटा दें।</string>
+    <string name="sync_delete_desc">निजी प्रोफ़ाइल में पहुंचने के बाद वर्क प्रोफ़ाइल वाली कॉपी हटा दें</string>
     <string name="sync_delete_needs_access">Android, Shelter को दूसरे ऐप की बनाई तस्वीरें तभी हटाने देता है जब Shelter के पास वर्क प्रोफ़ाइल की सभी फ़ाइलों का ऐक्सेस हो। जब तक आप इसकी अनुमति नहीं देते, दोनों कॉपी रखी जाती हैं।</string>
     <string name="sync_delete_open_settings">सेटिंग खोलें</string>
 
@@ -481,7 +487,7 @@
     <string name="apk_install_failed">ऐप इंस्टॉल नहीं हो पाया</string>
     <string name="apk_install_no_apk">इस फ़ाइल में कोई APK नहीं है।</string>
     <string name="apk_install_not_apk">कोई APK फ़ाइल चुनें, या स्प्लिट APK बंडल (.apks, .xapk, .apkm)।</string>
-    <string name="apk_install_bundle_needs_shizuku">स्प्लिट APK बंडल (.apks, .xapk, .apkm) सिर्फ़ Shizuku के ज़रिए इंस्टॉल हो सकते हैं। Shizuku शुरू करें और Shelter की सेटिंग में \"Shizuku से ऐप क्लोन करें\" चालू करें।</string>
+    <string name="apk_install_bundle_needs_shizuku">स्प्लिट APK बंडल (.apks, .xapk, .apkm) सिर्फ़ Shizuku के ज़रिए इंस्टॉल हो सकते हैं। Shizuku शुरू करें और Shelter की सेटिंग में “Shizuku से ऐप कॉपी करें” चालू करें।</string>
     <string name="personal_freeze">यहीं फ़्रीज़ करें (Shizuku)</string>
     <string name="personal_unfreeze">यहीं अनफ़्रीज़ करें (Shizuku)</string>
     <string name="manage_keyboard">वर्क प्रोफ़ाइल में कीबोर्ड के तौर पर इस्तेमाल करें</string>
@@ -501,7 +507,7 @@
     <string name="net_block_all">पूरी वर्क प्रोफ़ाइल का इंटरनेट काटें</string>
     <string name="net_block_all_desc">जब तक आप इसे बंद नहीं करते, कोई भी वर्क ऐप नेटवर्क तक नहीं पहुंच सकता। Shelter यह प्रोफ़ाइल का VPN बनकर करता है, इसलिए इसे वर्क प्रोफ़ाइल के अंदर किसी असली VPN के साथ नहीं चलाया जा सकता।</string>
     <string name="net_block_apps">चुने गए वर्क ऐप का इंटरनेट ब्लॉक करें</string>
-    <string name="net_block_apps_desc">सिर्फ़ आपके चुने ऐप का कनेक्शन कटता है। यह भी उसी VPN स्लॉट का इस्तेमाल करता है।</string>
+    <string name="net_block_apps_desc">सिर्फ़ आपके चुने ऐप का कनेक्शन कटता है। यह विज्ञापन फ़िल्टर की तरह वर्क VPN का इस्तेमाल करता है।</string>
     <plurals name="net_block_apps_count">
         <item quantity="one">%d ऐप का इंटरनेट बंद है</item>
         <item quantity="other">%d ऐप का इंटरनेट बंद है</item>
@@ -509,9 +515,10 @@
     <string name="net_block_session">Shelter इंटरनेट ब्लॉक</string>
     <string name="net_block_notification_title">इंटरनेट ब्लॉक चालू है</string>
     <string name="net_block_notification_desc">Shelter आपके चुने वर्क ऐप को नेटवर्क से दूर रखता है।</string>
-    <string name="network_always_on_vpn_block">बंद (VPN स्लॉट Shelter के इंटरनेट ब्लॉक के पास है)</string>
+    <string name="network_always_on_vpn_block">बंद। इसे Shelter का इंटरनेट ब्लॉक इस्तेमाल कर रहा है</string>
+    <string name="network_always_on_vpn_filter">बंद। इसे Shelter का विज्ञापन फ़िल्टर इस्तेमाल कर रहा है</string>
     <string name="net_data_usage">वर्क ऐप का इस्तेमाल किया गया डेटा</string>
-    <string name="net_data_usage_desc">हर ऐप का, पिछले 30 दिनों में।</string>
+    <string name="net_data_usage_desc">हर ऐप का, पिछले 30 दिनों में</string>
     <string name="net_data_usage_none">पिछले 30 दिनों में किसी वर्क ऐप ने कोई डेटा इस्तेमाल नहीं किया।</string>
     <string name="net_data_usage_line">Wi-Fi %1$s · मोबाइल %2$s</string>
 
@@ -520,7 +527,7 @@
     <string name="settings_page_tools_desc">क्या सेट है, Shelter की सेटिंग का एक्सपोर्ट और इंपोर्ट, और देर से आने वाली सूचनाओं के लिए मदद।</string>
     <string name="tools_category_overview">झलक</string>
     <string name="tools_dashboard">वर्क प्रोफ़ाइल एक नज़र में</string>
-    <string name="tools_dashboard_desc">ऐप, लॉक, पाबंदियां, नेटवर्क और सिंक।</string>
+    <string name="tools_dashboard_desc">ऐप, लॉक, पाबंदियां, नेटवर्क और सिंक</string>
     <string name="dashboard_apps">ऐप: वर्क प्रोफ़ाइल में %1$d इंस्टॉल (सिस्टम ऐप मिलाकर), %2$d फ़्रीज़, %3$d रुके हुए।</string>
     <string name="dashboard_lock_unified">लॉक: वर्क प्रोफ़ाइल फ़ोन का स्क्रीन लॉक इस्तेमाल करती है।</string>
     <string name="dashboard_lock_separate">लॉक: वर्क प्रोफ़ाइल का अपना लॉक है।</string>
@@ -538,7 +545,7 @@
     <string name="tools_export_desc">ऑटो फ़्रीज़ सूची, ग्रुप, स्विच, पाबंदियां, ऑटोमेशन और सिंक के विकल्प, एक फ़ाइल में। कोई ऐप और ऐप डेटा नहीं।</string>
     <string name="tools_export_done">सेव हो गया</string>
     <string name="tools_import">सेटिंग इंपोर्ट करें</string>
-    <string name="tools_import_desc">यहां से एक्सपोर्ट की गई फ़ाइल से।</string>
+    <string name="tools_import_desc">यहां से एक्सपोर्ट की गई फ़ाइल से</string>
     <string name="tools_import_invalid">यह Shelter से एक्सपोर्ट की गई सेटिंग फ़ाइल नहीं है।</string>
     <string name="tools_import_confirm">इस फ़ाइल की सेटिंग मौजूदा सेटिंग की जगह ले लेंगी, वर्क प्रोफ़ाइल की पाबंदियों समेत। Shelter के लॉक और वर्क लॉक को छुआ नहीं जाता।</string>
     <string name="tools_import_button">इंपोर्ट करें</string>
@@ -546,16 +553,16 @@
     <string name="tools_export_apps_desc">वर्क प्रोफ़ाइल में आपके इंस्टॉल किए ऐप वाली एक टेक्स्ट फ़ाइल, नए फ़ोन के लिए चेकलिस्ट के तौर पर। ऐप डेटा एक्सपोर्ट नहीं किया जा सकता।</string>
     <string name="tools_category_help">मदद</string>
     <string name="tools_notifications">वर्क सूचनाएं देर से आती हैं या आती ही नहीं</string>
-    <string name="tools_notifications_desc">क्या जांचें, वर्क प्रोफ़ाइल के अंदर की सही स्क्रीनों के शॉर्टकट के साथ।</string>
+    <string name="tools_notifications_desc">क्या जांचें, वर्क प्रोफ़ाइल के अंदर की सही स्क्रीनों के शॉर्टकट के साथ</string>
     <string name="tools_notifications_text">1. फ़्रीज़ या रुके हुए ऐप को कुछ नहीं मिलता। फ़्रीज़ करने का मकसद ही यही है।\n\n2. बैटरी सेविंग: वर्क प्रोफ़ाइल के अंदर हर ऐप की अपनी बैटरी सेटिंग होती है। ऐप को (और Honor पर उसके लिए \"ऐप लॉन्च\" को भी) बिना पाबंदी / हाथ से मैनेज पर सेट करें। नीचे का बटन वर्क प्रोफ़ाइल की बैटरी सूची खोलता है।\n\n3. वर्क प्रोफ़ाइल चालू होनी चाहिए: जब क्विक सेटिंग से वर्क ऐप रोके जाते हैं, तो उसमें कुछ नहीं चलता।\n\n4. कुछ पुश सेवाओं के लिए वर्क प्रोफ़ाइल में भी ऐप स्टोर या Play सेवाओं का होना ज़रूरी है।</string>
     <string name="tools_notifications_battery">बैटरी सूची</string>
     <string name="tools_notifications_settings">वर्क सेटिंग</string>
     <string name="tools_watch">स्मार्टवॉच और वर्क सूचनाएं</string>
-    <string name="tools_watch_desc">वर्क प्रोफ़ाइल के अंदर का वॉच ऐप कुछ क्यों नहीं देखता, और इसकी जगह क्या काम करता है।</string>
+    <string name="tools_watch_desc">वर्क प्रोफ़ाइल के अंदर का वॉच ऐप कुछ क्यों नहीं देखता, और इसकी जगह क्या काम करता है</string>
     <string name="tools_watch_text">Android वर्क प्रोफ़ाइल के अंदर के किसी ऐप को सूचनाएं पढ़ने नहीं देता। इसलिए वहां इंस्टॉल किया गया वॉच ऐप कुछ नहीं दिखाता।\n\nक्या काम करता है: वॉच ऐप को अपनी निजी प्रोफ़ाइल में रखें। Android सूचना ऐक्सेस वाले निजी ऐप को वर्क सूचनाएं भी देखने देता है, जब तक प्रोफ़ाइलों के बीच शेयरिंग में \"वर्क सूचनाएं निजी ऐप से दूर रखें\" चालू न हो। उसे बंद रखें, और वर्क सूचनाएं वॉच तक पहुंचेंगी।</string>
     <string name="tools_quiet">वर्क प्रोफ़ाइल में Shelter की अपनी सूचनाएं</string>
-    <string name="tools_quiet_desc">वर्क प्रोफ़ाइल के अंदर Shelter की सूचना सेटिंग खोलता है, जहां उन्हें साइलेंट किया या छिपाया जा सकता है।</string>
-    <string name="tools_share_log">डीबग लॉग शेयर करें</string>
+    <string name="tools_quiet_desc">वर्क प्रोफ़ाइल के अंदर Shelter की सूचना सेटिंग खोलता है, जहां उन्हें साइलेंट किया या छिपाया जा सकता है</string>
+    <string name="tools_share_log">Shelter का लॉग शेयर करें</string>
     <string name="tools_share_log_desc">समस्या ढूंढने के लिए Shelter की लॉग फ़ाइल आपके चुने ऐप से भेजता है। इसमें ऐप के नाम और Shelter ने क्या किया, यह होता है; आपके ऐप के अंदर का कुछ नहीं।</string>
     <string name="tools_share_log_empty">अभी कोई लॉग नहीं है।</string>
 
@@ -590,7 +597,7 @@
     <string name="manage_storage_line">डेटा %1$s, कैश %2$s। ऐप खुद %3$s का है और दोनों प्रोफ़ाइलों के लिए एक ही बार सेव है।</string>
     <string name="manage_storage_needs_access">Shelter को यह पढ़ने देने के लिए टैप करें (वर्क प्रोफ़ाइल में यूसेज ऐक्सेस चाहिए)।</string>
     <string name="tools_storage">वर्क प्रोफ़ाइल का इस्तेमाल किया स्टोरेज</string>
-    <string name="tools_storage_desc">कुल और हर ऐप का।</string>
+    <string name="tools_storage_desc">कुल और हर ऐप का</string>
     <string name="tools_storage_total">वर्क ऐप का डेटा: %1$s</string>
     <string name="tools_storage_files">फ़ाइलें (तस्वीरें, डाउनलोड वगैरह): %1$s</string>
     <string name="tools_storage_line">डेटा %1$s, कैश %2$s</string>
@@ -650,13 +657,13 @@
         <item quantity="other">%d मिनट के लिए</item>
     </plurals>
     <string name="recipes">तैयार नुस्खे</string>
-    <string name="recipes_desc">MacroDroid और Tasker के उदाहरण, कदम-दर-कदम।</string>
+    <string name="recipes_desc">MacroDroid और Tasker के उदाहरण, कदम-दर-कदम</string>
     <string name="recipes_text">MacroDroid में Shelter यहां है: Add action, Applications, \"Tasker / Locale plugin\", Shelter। Tasker में यह Plugin, Shelter में है। जो स्क्रीन खुलती है, उस पर चुनें कि Shelter क्या करे।\n\n1. घर से निकलने पर वर्क ऐप फ़्रीज़ करें\nट्रिगर: Wi-Fi SSID transition, घर के नेटवर्क से डिस्कनेक्ट।\nकार्रवाई: Shelter, \"हर वर्क ऐप फ़्रीज़ करें\"।\n\n2. वापस आने पर उन्हें अनफ़्रीज़ करें\nट्रिगर: Wi-Fi SSID transition, घर के नेटवर्क से कनेक्ट।\nकार्रवाई: Shelter, \"सब कुछ अनफ़्रीज़ करें\"।\n\n3. सोने का समय\nट्रिगर: Day / time, हर दिन 23:00 बजे।\nकार्रवाई: Shelter, \"ऑटो फ़्रीज़ सूची फ़्रीज़ करके लॉक करें\"।\n(Shelter यह खुद भी कर सकता है: ऑटोमेशन, \"हर दिन इस समय फ़्रीज़ करें\"।)\n\n4. बैंकिंग ऐप जो सिर्फ़ इस्तेमाल के दौरान जागता है\nट्रिगर: Shortcut launched, या MacroDroid की क्विक सेटिंग टाइल।\nकार्रवाई: Shelter, \"एक ऐप अनफ़्रीज़ करें\", ऐप चुनें, \"15 मिनट के लिए\"।\n\n5. बैटरी कम होने पर एक ग्रुप फ़्रीज़ करें\nट्रिगर: Battery level, 20 % से कम।\nकार्रवाई: Shelter, \"एक ग्रुप फ़्रीज़ करें\", ग्रुप चुनें।\n\n6. सिर्फ़ चार्जिंग के दौरान स्क्रीनशॉट सिंक\nट्रिगर: Power connected। कार्रवाई: Shelter, \"स्क्रीनशॉट सिंक चालू\"।\nदूसरा मैक्रो: Power disconnected, \"स्क्रीनशॉट सिंक बंद\"।\n\nइन सबके लिए \"दूसरे ऐप को Shelter नियंत्रित करने दें\" चालू होना चाहिए, और Shelter को \"दूसरे ऐप के ऊपर दिखाएं\" की अनुमति चाहिए, ताकि वह स्क्रीन पर न होने पर भी काम कर सके।</string>
 
     <!-- Shortcuts that survive -->
     <string name="batch_shortcuts">हर ऐप का एक शॉर्टकट</string>
     <string name="tools_shortcuts">होम स्क्रीन शॉर्टकट</string>
-    <string name="tools_shortcuts_desc">जांचें कि आपके बनाए शॉर्टकट अब भी मौजूद हैं या नहीं, और गायब शॉर्टकट वापस लाएं।</string>
+    <string name="tools_shortcuts_desc">जांचें कि आपके बनाए शॉर्टकट अब भी मौजूद हैं या नहीं, और गायब शॉर्टकट वापस लाएं</string>
     <string name="tools_shortcuts_none">इस वर्शन के इंस्टॉल होने के बाद से Shelter ने कोई शॉर्टकट नहीं बनाया है। अब से बनाए गए शॉर्टकट यहां याद रखे जाएंगे।</string>
     <plurals name="tools_shortcuts_all_there">
         <item quantity="one">आपका %d शॉर्टकट अब भी होम स्क्रीन पर है।</item>
@@ -672,8 +679,8 @@
     <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
     <string name="category_sync_to_work">वर्क प्रोफ़ाइल में</string>
     <string name="sync_to_work_folders">वर्क प्रोफ़ाइल में सिंक होने वाले निजी फ़ोल्डर</string>
-    <string name="sync_to_work_folders_desc">आपके चुने फ़ोल्डर की नई फ़ोटो और वीडियो वर्क प्रोफ़ाइल के उसी फ़ोल्डर में कॉपी होते हैं। इसके लिए \"वर्क स्क्रीनशॉट सिंक करें\" चालू होना चाहिए।</string>
-    <string name="sync_to_work_needs_sync">पहले \"वर्क स्क्रीनशॉट सिंक करें\" चालू करें। यह दोनों प्रोफ़ाइलों के बीच वह कनेक्शन बनाए रखता है जिसका यह इस्तेमाल करता है।</string>
+    <string name="sync_to_work_folders_desc">आपके चुने फ़ोल्डर की नई फ़ोटो और वीडियो वर्क प्रोफ़ाइल के उसी फ़ोल्डर में कॉपी होते हैं। इसके लिए “वर्क स्क्रीनशॉट कॉपी करें” चालू होना चाहिए।</string>
+    <string name="sync_to_work_needs_sync">पहले “वर्क स्क्रीनशॉट कॉपी करें” चालू करें। यह दोनों प्रोफ़ाइलों के बीच वह कनेक्शन बनाए रखता है जिसका यह इस्तेमाल करता है।</string>
     <string name="sync_to_work_permission">Shelter आपकी फ़ोटो और वीडियो नहीं देख पा रहा। इसे अनुमति दें (सभी की, कुछ चुनी हुई की नहीं), फिर दोबारा कोशिश करें।</string>
     <string name="sync_to_work_none">आपकी निजी प्रोफ़ाइल में अभी फ़ोटो या वीडियो वाला कोई फ़ोल्डर नहीं है।</string>
     <string name="copy_folder">निजी फ़ोल्डर को वर्क प्रोफ़ाइल में कॉपी करें</string>
@@ -700,4 +707,59 @@
     <string name="shuttle_step_overlay_work">Shelter को वर्क प्रोफ़ाइल में दूसरे ऐप के ऊपर दिखने दें। अगली स्क्रीन पर Shelter (वर्क बैज वाला) चुनें और इसे चालू करें।</string>
     <string name="shuttle_setup_done">फ़ाइल शटल चालू है। Files ऐप अब हर प्रोफ़ाइल में \"Shelter\" को एक जगह के तौर पर दिखाता है; उसमें दूसरी प्रोफ़ाइल की फ़ाइलें होती हैं।</string>
     <string name="shuttle_setup_shizuku">Shizuku के ज़रिए Shelter को ज़रूरी चीज़ें दी जा रही हैं…</string>
+    <string name="settings_fork_desc">इस ऐप का कोड, GitHub पर</string>
+    <string name="settings_source_code_desc">वह ऐप जिस पर Shelter Plus बना है</string>
+    <string name="settings_translate_desc">अपनी भाषा का टेक्स्ट ठीक करें</string>
+    <string name="settings_bug_report_desc">हमें बताएं कि क्या गड़बड़ हुई</string>
+    <string name="settings_patreon">मूल डेवलपर का Patreon</string>
+    <string name="settings_patreon_desc">Shelter बनाने वाले Peter Cai की मदद करें</string>
+    <string name="sharing_lead">चुनें कि वर्क और निजी ऐप क्या शेयर कर सकते हैं।</string>
+    <string name="privacy_lead">चुनें कि वर्क ऐप क्या इस्तेमाल कर सकते हैं।</string>
+    <string name="security_lead">वर्क ऐप लॉक करें और वर्क प्रोफ़ाइल को सुरक्षित रखें।</string>
+    <string name="policy_block_clipboard_out_desc_short">वर्क ऐप में कॉपी किया गया टेक्स्ट निजी ऐप में पेस्ट नहीं हो सकता</string>
+    <string name="policy_share_personal_to_work_desc_short">निजी ऐप से शेयर करते समय वर्क ऐप दिखते हैं</string>
+    <string name="policy_links_work_to_personal_web_desc_short">वर्क ऐप के लिंक आपके निजी ब्राउज़र में खुल सकते हैं</string>
+    <string name="policy_block_screenshots_desc_short">स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग में वर्क ऐप नहीं दिखते</string>
+    <string name="policy_backup_service_desc_short">अगर आपका फ़ोन सपोर्ट करे, तो Android वर्क ऐप का बैकअप ले सकता है</string>
+    <plurals name="security_wipe_after_tries">
+        <item quantity="one">वर्क लॉक पर %d गलत कोशिश के बाद</item>
+        <item quantity="other">वर्क लॉक पर %d गलत कोशिशों के बाद</item>
+    </plurals>
+    <string name="network_ca_none">अभी कोई सर्टिफ़िकेट नहीं</string>
+    <string name="network_remove_all_ca_title">सभी सर्टिफ़िकेट हटाएं?</string>
+    <string name="network_remove_all_ca_confirm">वर्क ऐप इन पर भरोसा करना बंद कर देंगे। जिन ऐप को इनकी ज़रूरत है, जैसे वर्क VPN या वर्क ईमेल, वे शायद कनेक्ट न हो पाएं। किसी को वापस लाने के लिए उसकी फ़ाइल फिर से इंस्टॉल करें।</string>
+    <string name="manage_updates_shared_short">यह वही ऐप है जो आपकी निजी तरफ़ है। सिर्फ़ डेटा अलग है</string>
+    <string name="manage_updates_work_only_short">सिर्फ़ वर्क प्रोफ़ाइल में है। वहां का ऐप स्टोर इसे अपडेट करता है</string>
+    <plurals name="manage_permissions_status_n">
+        <item quantity="one">%d अनुमति</item>
+        <item quantity="other">%d अनुमतियां</item>
+    </plurals>
+    <string name="app_lock_launch_desc_short">शॉर्टकट या टाइल से वर्क ऐप खुलने से पहले अनलॉक मांगता है</string>
+    <string name="disguise_desc_short">होम स्क्रीन पर Shelter को कैलकुलेटर की तरह दिखाता है</string>
+    <string name="uninstall_guard_desc_short">Shelter को गलती से अनइंस्टॉल होने से रोकता है</string>
+    <string name="transfer_share_entry_desc_short">किसी भी शेयर मेन्यू से फ़ाइलें और टेक्स्ट दूसरी प्रोफ़ाइल में भेजें</string>
+    <string name="transfer_link_entry_desc_short">वेब लिंक दूसरी प्रोफ़ाइल के ब्राउज़र में खोलें</string>
+    <plurals name="transfer_received_partly_n">
+        <item quantity="one">%2$d में से %1$d फ़ाइल सेव हुई। उसे पढ़ा नहीं जा सका।</item>
+        <item quantity="other">%2$d में से %1$d फ़ाइलें सेव हुईं। बाकी पढ़ी नहीं जा सकीं।</item>
+    </plurals>
+    <string name="sync_recordings_desc_short">स्क्रीन रिकॉर्डिंग भी कॉपी करता है। “वर्क स्क्रीनशॉट कॉपी करें” चालू होना चाहिए</string>
+    <string name="tools_lead">अपना सेटअप जांचें, अपनी सेटिंग सेव करें और मदद पाएं।</string>
+    <plurals name="dashboard_auto_freeze_n">
+        <item quantity="one">ऑटो फ़्रीज़ सूची: %1$d ऐप। ग्रुप: %2$d।</item>
+        <item quantity="other">ऑटो फ़्रीज़ सूची: %1$d ऐप। ग्रुप: %2$d।</item>
+    </plurals>
+    <string name="tools_whats_new_desc">इस वर्शन में क्या बदला</string>
+    <plurals name="tools_import_done_n">
+        <item quantity="one">%d सेटिंग इंपोर्ट हुई</item>
+        <item quantity="other">%d सेटिंग इंपोर्ट हुईं</item>
+    </plurals>
+    <string name="manage_storage_line_system">डेटा %1$s, कैश %2$s</string>
+    <plurals name="tools_shortcuts_missing_n">
+        <item quantity="one">यह %d शॉर्टकट अब होम स्क्रीन पर नहीं है:</item>
+        <item quantity="other">ये %d शॉर्टकट अब होम स्क्रीन पर नहीं हैं:</item>
+    </plurals>
+    <string name="policy_pick_work_from_personal_desc_short">निजी ऐप आपकी चुनी हुई वर्क फ़ाइल अटैच कर सकते हैं</string>
+    <string name="copy_folder_desc_short">कोई फ़ोल्डर एक बार कॉपी करें, जैसे किसी चैट ऐप का बैकअप</string>
+    <string name="rescue_desc_short">फ़ोटो, डाउनलोड और दूसरी फ़ाइलें। प्रोफ़ाइल मिटाने से पहले यह करें</string>
 </resources>

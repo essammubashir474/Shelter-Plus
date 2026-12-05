@@ -111,7 +111,7 @@
     <string name="life_qs_some_refused">تُرك بعض العناصر: لا ينقل Shelter إلا الملفات التي يسلّمها التطبيق المشارِك بنفسه.</string>
 
     <!-- رقمان -->
-    <string name="life_two">رقمان، وتطبيقات البنوك وUPI</string>
+    <string name="life_two">أرقام ثانية وتطبيقات البنوك</string>
     <string name="life_two_open">حساب ثانٍ لتطبيق</string>
     <string name="life_two_open_desc">نسخة ثانية من WhatsApp، ورموز تصل عبر SMS، ورقم ثانٍ، وتطبيقات بنوك تتحقق من شريحة SIM</string>
     <string name="life_number">رقم ثانٍ</string>
@@ -120,8 +120,8 @@
     <string name="life_number_text">يُبقي Android الهاتف ورسائل SMS الخاصة بشريحة SIM في الملف الشخصي. لا يمكن أن يكون للملف الشخصي للعمل رقم خاص به، لذلك يحتاج الحساب الثاني (WhatsApp أو Telegram أو Signal) إلى رقم ثانٍ من مكان آخر:\n\n1. شريحة SIM ثانية أو eSIM. معظم الهواتف تقبل شريحتين. سجّل الحساب الثاني بذلك الرقم: يصل الرمز إلى تطبيق الرسائل الشخصي، وتتيح لك ميزة نقل الرموز في Shelter («رموز لتطبيقات العمل» في صفحة «حسابان») نسخه إلى تطبيق العمل.\n\n2. رقم من تطبيق اتصال (خدمة أرقام عبر الإنترنت متاحة في بلدك) مثبّت في الملف الشخصي للعمل. يستقبل المكالمات والرسائل عبر الإنترنت، لذا يعمل هناك. بعض تطبيقات المراسلة ترفض هذه الأرقام.\n\n3. هاتف أرضي أو رقم قديم ما زلت تملكه: اختر «اتصل بي» بدلًا من SMS عند تسجيل التطبيق.\n\nيمكن لـ WhatsApp Business أيضًا استخدام هاتف أرضي. أبقِ الرقم فعّالًا: قد يستولي على الحساب من يحصل على الرقم بعدك.</string>
 
     <!-- ربط SIM -->
-    <string name="life_sim">تطبيقات البنوك وUPI التي تتحقق من SIM</string>
-    <string name="life_sim_intro">تربط كثير من تطبيقات UPI والمحافظ والبنوك حسابك بشريحة SIM بإرسال رسالة SMS من الهاتف. داخل الملف الشخصي للعمل غالبًا لا يمكن إرسال هذه الرسالة، فيفشل الإعداد.</string>
+    <string name="life_sim">تطبيقات البنوك والدفع التي تتحقق من شريحة SIM</string>
+    <string name="life_sim_intro">تربط كثير من تطبيقات البنوك والمحافظ والدفع (مثل تطبيقات UPI في الهند) حسابك بشريحة SIM بإرسال رسالة SMS من الهاتف. داخل الملف الشخصي للعمل غالبًا لا يمكن إرسال هذه الرسالة، فيفشل الإعداد.</string>
     <string name="life_sim_blocked">هذا الهاتف لا يسمح للملف الشخصي للعمل بإرسال SMS إطلاقًا. أبقِ هذه التطبيقات في الملف الشخصي.</string>
     <string name="life_sim_none">لا يوجد تطبيق في الملف الشخصي للعمل يطلب إرسال SMS.</string>
     <string name="life_sim_links">إرسال رسائل SMS من تطبيق الرسائل الشخصي</string>
@@ -144,11 +144,11 @@
     <!-- إعداد السائق -->
     <string name="life_driver">العمل الحر: إعداد السائق</string>
     <string name="life_driver_intro">يجب أن تبقى تطبيقات طلب السيارات والتوصيل قيد التشغيل، وأن تعرف مكانك، وأن ترن بصوت عالٍ. انقر على تطبيق لترى ما قد يوقف تنبيهاته.</string>
-    <string name="life_driver_none">لا يوجد تطبيق سائق أو توصيل في الملف الشخصي للعمل بعد. أضف تطبيقك من «إضافة تطبيق سائق».</string>
+    <string name="life_driver_none">لا يوجد تطبيق سائق أو توصيل في الملف الشخصي للعمل بعد.</string>
     <string name="life_driver_check_desc">تحقّق مما قد يمنع وصول طلبات الرحلات والتوصيل</string>
     <string name="life_driver_add">إضافة تطبيق سائق</string>
     <string name="life_driver_add_desc">أي تطبيق عمل تأخذ منه المهام</string>
-    <string name="life_driver_warning">بعض المنصات تحظر الحسابات التي تعمل في نسخة مستنسخة أو ثانية من تطبيقها، أو الحساب الواحد على هاتفين. استخدم كل حساب في مكان واحد فقط، واقرأ قواعد المنصة قبل أن تعتمد على نسخة ثانية.</string>
+    <string name="life_driver_warning">بعض التطبيقات تحظر الحساب المستخدَم في مكانين. استخدم كل حساب في مكان واحد فقط.</string>
     <string name="life_driver_awake">غير مجمّد ولا متوقف مؤقتًا</string>
     <string name="life_driver_asleep">مجمّد أو متوقف مؤقتًا: لا يمكنه استقبال أي شيء</string>
     <string name="life_driver_no_autofreeze">لا تجمّده أتمتة Shelter أبدًا</string>
@@ -287,7 +287,7 @@
     <string name="life_opens_today">اليوم %1$d من %2$d</string>
     <string name="life_opens_none_left">لم تتبقَّ مرات فتح اليوم.</string>
     <string name="life_opens_add">إضافة حد لمرات الفتح</string>
-    <string name="life_opens_add_desc">اسمح لتطبيق بعدد من مرات الفتح يوميًا، بدلًا من الدقائق</string>
+    <string name="life_opens_add_desc">اسمح لتطبيق بأن يُفتح بضع مرات فقط في اليوم</string>
     <string name="life_opens_for">مرات الفتح يوميًا لـ %1$s</string>
     <string name="life_opens_remove">بلا حد لمرات الفتح</string>
     <string name="life_opens_desc">العودة خلال دقيقة تُحتسب الزيارة نفسها. مرة فتح زائدة واحدة ويتوقف التطبيق مؤقتًا حتى منتصف الليل. يحتاج إلى الوصول إلى بيانات الاستخدام، مثل الحدود اليومية.</string>
@@ -306,8 +306,8 @@
     <!-- التطبيقات الشخصية -->
     <string name="life_p">التطبيقات الشخصية (عبر Shizuku)</string>
     <string name="life_p_desc">حدود يومية ووقت نوم للتطبيقات خارج الملف الشخصي للعمل. يوقفها Shelter مؤقتًا عبر Shizuku، بالطريقة نفسها التي تعمل بها مؤقتات التطبيقات في النظام. وتعود التطبيقات المتوقفة عبر Shizuku أيضًا: إذا توقف Shizuku (بعد إعادة التشغيل)، تبقى متوقفة حتى يعمل مجددًا.</string>
-    <string name="life_p_shizuku_missing">لا يعمل Shizuku</string>
-    <string name="life_p_shizuku_missing_desc">مطلوب لإيقاف التطبيقات الشخصية مؤقتًا</string>
+    <string name="life_p_shizuku_missing">شغّل تطبيق Shizuku</string>
+    <string name="life_p_shizuku_missing_desc">يحتاج إليه Shelter لإيقاف التطبيقات الشخصية مؤقتًا</string>
     <string name="life_p_shizuku_text">يدير Shelter الملف الشخصي للعمل، لكن لا سلطة له على التطبيقات الشخصية. يمنح Shizuku، وهو تطبيق مجاني، Shelter صلاحيات إيقافها مؤقتًا. ثبّت Shizuku، وشغّله («تصحيح الأخطاء اللاسلكي» أو عبر كمبيوتر)، ثم ارجع إلى هنا.</string>
     <string name="life_p_shizuku_allow">السماح لـ Shelter باستخدام Shizuku</string>
     <string name="life_p_shizuku_allow_desc">يسألك Shizuku مرة واحدة</string>
@@ -396,8 +396,8 @@
         <item quantity="other">%d جهة اتصال منسوخة</item>
     </plurals>
     <string name="life_contacts_status_none">دع WhatsApp الثاني يرى من تختارهم فقط</string>
-    <string name="life_busy_status">يظهرك مشغولًا في تقويمات العمل</string>
-    <string name="life_qs_status">أرسل ملفات العمل عبر Quick Share</string>
+    <string name="life_busy_status">يرى الآخرون متى تكون مشغولًا</string>
+    <string name="life_qs_status">أرسل الملفات إلى الهواتف القريبة</string>
     <plurals name="life_driver_status_n">
         <item quantity="zero">%d تطبيق سائق</item>
         <item quantity="one">تطبيق سائق واحد</item>
@@ -413,7 +413,7 @@
     <string name="life_assisted_status">مساحة أكثر أمانًا لتطبيقات البنوك</string>
     <string name="life_room_status">إذا احتاج عملك إلى الملف الشخصي للعمل</string>
 
-    <string name="life_two_open_desc_short">نسخة ثانية من WhatsApp، ورموز SMS، ورقم ثانٍ</string>
+    <string name="life_two_open_desc_short">نسخة أخرى من WhatsApp، ورموز SMS، ورقم إضافي</string>
     <string name="life_contacts_auto_desc_short">تنسخ التغييرات عند فتح Shelter، مرتين يوميًا على الأكثر</string>
     <string name="life_contacts_remove_desc_short">يحذف النسخ؛ وتبقى جهات اتصالك الشخصية</string>
     <string name="life_busy_auto_desc_short">تنسخ التغييرات عند فتح Shelter، مرتين يوميًا على الأكثر</string>
@@ -432,4 +432,38 @@
     <string name="life_check_fine">سليم:</string>
     <string name="life_kit_list_missing">لم يُثبَّت بعد:</string>
     <string name="life_kit_list_here">في الملف الشخصي للعمل:</string>
+    <plurals name="life_busy_options_desc_n">
+        <item quantity="zero">الأيام القادمة (%1$d)، دون أحداث طوال اليوم</item>
+        <item quantity="one">اليوم القادم، دون أحداث طوال اليوم</item>
+        <item quantity="two">اليومان القادمان، دون أحداث طوال اليوم</item>
+        <item quantity="few">الأيام القادمة (%1$d)، دون أحداث طوال اليوم</item>
+        <item quantity="many">الأيام القادمة (%1$d)، دون أحداث طوال اليوم</item>
+        <item quantity="other">الأيام القادمة (%1$d)، دون أحداث طوال اليوم</item>
+    </plurals>
+    <plurals name="life_busy_options_all_day_n">
+        <item quantity="zero">الأيام القادمة (%1$d)، مع أحداث طوال اليوم</item>
+        <item quantity="one">اليوم القادم، مع أحداث طوال اليوم</item>
+        <item quantity="two">اليومان القادمان، مع أحداث طوال اليوم</item>
+        <item quantity="few">الأيام القادمة (%1$d)، مع أحداث طوال اليوم</item>
+        <item quantity="many">الأيام القادمة (%1$d)، مع أحداث طوال اليوم</item>
+        <item quantity="other">الأيام القادمة (%1$d)، مع أحداث طوال اليوم</item>
+    </plurals>
+    <plurals name="life_busy_days_n">
+        <item quantity="zero">الأيام القادمة (%1$d)</item>
+        <item quantity="one">اليوم القادم</item>
+        <item quantity="two">اليومان القادمان</item>
+        <item quantity="few">الأيام القادمة (%1$d)</item>
+        <item quantity="many">الأيام القادمة (%1$d)</item>
+        <item quantity="other">الأيام القادمة (%1$d)</item>
+    </plurals>
+    <string name="life_sim_no_banks">لا يوجد تطبيق بنكي في الملف الشخصي للعمل يتحقق من شريحة SIM</string>
+    <string name="life_sim_others">تطبيقات أخرى يمكنها إرسال SMS</string>
+    <plurals name="life_more_minutes_n">
+        <item quantity="zero">%1$d دقيقة إضافية</item>
+        <item quantity="one">دقيقة إضافية واحدة</item>
+        <item quantity="two">دقيقتان إضافيتان</item>
+        <item quantity="few">%1$d دقائق إضافية</item>
+        <item quantity="many">%1$d دقيقة إضافية</item>
+        <item quantity="other">%1$d دقيقة إضافية</item>
+    </plurals>
 </resources>

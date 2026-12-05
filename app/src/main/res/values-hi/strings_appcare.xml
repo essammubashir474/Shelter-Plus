@@ -2,7 +2,7 @@
 <resources>
     <string name="appcare_title">ऐप की देखभाल</string>
     <string name="appcare_entry">अपडेट, सफ़ाई और बैटरी</string>
-    <string name="appcare_entry_desc">फ़्रीज़ ऐप के अपडेट, पहले से इंस्टॉल फ़ालतू ऐप छिपाना, चालू रखना, बैटरी की सीमाएं, नए ऐप के लिए टेम्पलेट और ज़िद्दी ऐप के लिए सुधार</string>
+    <string name="appcare_entry_desc">फ़्रीज़ ऐप के अपडेट, पहले से इंस्टॉल फ़ालतू ऐप छिपाना, ऐप को चालू रखना, बैटरी की सीमाएं, नए ऐप के लिए टेम्पलेट और ज़िद्दी ऐप के लिए सुधार</string>
     <string name="appcare_intro">वर्क ऐप को अपडेट रखें, प्रोफ़ाइल साफ़-सुथरी रखें और ऐप को बैटरी खाने से रोकें। “Shizuku चाहिए” वाली चीज़ें सिर्फ़ तभी काम करती हैं, जब Shizuku ऐप चल रहा हो।</string>
 
     <!-- सामान्य -->
@@ -20,7 +20,7 @@
 
     <!-- अपडेट का समय -->
     <string name="appcare_updates">फ़्रीज़ ऐप के अपडेट</string>
-    <string name="appcare_uw_toggle">हर रात अपडेट का समय</string>
+    <string name="appcare_uw_toggle">फ़्रीज़ ऐप के लिए रात में अपडेट</string>
     <string name="appcare_uw_off">ऐप स्टोर फ़्रीज़ ऐप को छोड़ देते हैं, इसलिए उन्हें कभी अपडेट नहीं मिलते। यह उन्हें रात में कुछ देर के लिए जगाता है, फिर दोबारा फ़्रीज़ कर देता है।</string>
     <string name="appcare_uw_when">%1$s पर, %2$s के लिए</string>
     <string name="appcare_uw_cond_both">Wi-Fi पर और चार्ज होते समय</string>
@@ -30,12 +30,12 @@
     <string name="appcare_uw_time">समय और अवधि</string>
     <string name="appcare_uw_length">कितनी देर?</string>
     <string name="appcare_uw_wifi">सिर्फ़ Wi-Fi पर</string>
-    <string name="appcare_uw_wifi_desc">या कोई और नेटवर्क, जिस पर डेटा की सीमा न हो। अगर ऐसा नेटवर्क न मिले, तो Shelter 3 घंटे तक हर 15 मिनट में फिर देखता है।</string>
+    <string name="appcare_uw_wifi_desc">या कोई और नेटवर्क, जिसके लिए आप हर GB का पैसा नहीं देते। अगर ऐसा नेटवर्क न मिले, तो Shelter 3 घंटे तक हर 15 मिनट में फिर देखता है।</string>
     <string name="appcare_uw_charging">सिर्फ़ चार्ज होते समय</string>
-    <string name="appcare_uw_quiet">जागने पर भी रोके रखें</string>
-    <string name="appcare_uw_quiet_desc">अपडेट का समय चलने तक इन्हें खोला नहीं जा सकता और ये चुप रहते हैं। अगर आपका ऐप स्टोर रुके हुए ऐप को अपडेट नहीं करता, तो इसे बंद करें।</string>
+    <string name="appcare_uw_quiet">अपडेट होते समय बंद रखें</string>
+    <string name="appcare_uw_quiet_desc">अपडेट के लिए जागे रहने तक इन्हें खोला नहीं जा सकता और ये चुप रहते हैं। अगर आपका ऐप स्टोर रुके हुए ऐप को अपडेट नहीं करता, तो इसे बंद करें।</string>
     <string name="appcare_uw_skip">इन्हें फ़्रीज़ ही रहने दें</string>
-    <string name="appcare_uw_open_now">अपडेट का समय अभी शुरू करें</string>
+    <string name="appcare_uw_open_now">अभी अपडेट के लिए जगाएं</string>
     <plurals name="appcare_uw_open_now_desc">
         <item quantity="one">%d फ़्रीज़ ऐप को अपडेट के समय के लिए जगाता है, ताकि आप उसे अपने ऐप स्टोर में अपडेट कर सकें</item>
         <item quantity="other">%d फ़्रीज़ ऐप को अपडेट के समय के लिए जगाता है, ताकि आप उन्हें अपने ऐप स्टोर में अपडेट कर सकें</item>
@@ -44,10 +44,10 @@
         <item quantity="one">%1$d ऐप %2$s तक जगा है। उसे अभी अपडेट करने के लिए वर्क प्रोफ़ाइल में अपना ऐप स्टोर खोलें, या स्टोर को खुद उसे अपडेट करने दें।</item>
         <item quantity="other">%1$d ऐप %2$s तक जगे हैं। उन्हें अभी अपडेट करने के लिए वर्क प्रोफ़ाइल में अपना ऐप स्टोर खोलें, या स्टोर को खुद उन्हें अपडेट करने दें।</item>
     </plurals>
-    <string name="appcare_uw_is_open_none">%1$s तक खुला</string>
+    <string name="appcare_uw_is_open_none">%1$s तक अपडेट के लिए जागे हैं</string>
     <plurals name="appcare_uw_is_open">
-        <item quantity="one">%1$s तक खुला (%2$d ऐप जगा है)</item>
-        <item quantity="other">%1$s तक खुला (%2$d ऐप जगे हैं)</item>
+        <item quantity="one">%1$s तक अपडेट के लिए जागा है (%2$d ऐप)</item>
+        <item quantity="other">%1$s तक अपडेट के लिए जागे हैं (%2$d ऐप)</item>
     </plurals>
     <string name="appcare_uw_close_now_desc">इन्हें अभी फिर से फ़्रीज़ करने के लिए टैप करें</string>
     <plurals name="appcare_uw_still_awake">
@@ -55,19 +55,19 @@
         <item quantity="other">%1$d ऐप अभी इस्तेमाल में हैं। Shelter उन्हें 10 मिनट में फ़्रीज़ कर देगा।</item>
     </plurals>
     <string name="appcare_uw_nothing">जगाने के लिए कोई फ़्रीज़ ऐप नहीं है।</string>
-    <string name="appcare_uw_notify_title">अपडेट का समय चल रहा है</string>
+    <string name="appcare_uw_notify_title">फ़्रीज़ ऐप अपडेट के लिए जागे हैं</string>
     <plurals name="appcare_uw_notify_text">
         <item quantity="one">%1$d फ़्रीज़ वर्क ऐप %2$s तक अपडेट हो सकता है, फिर उसे दोबारा फ़्रीज़ कर दिया जाएगा।</item>
         <item quantity="other">%1$d फ़्रीज़ वर्क ऐप %2$s तक अपडेट हो सकते हैं, फिर उन्हें दोबारा फ़्रीज़ कर दिया जाएगा।</item>
     </plurals>
     <string name="appcare_uw_close_now">इन्हें अभी फ़्रीज़ करें</string>
-    <string name="appcare_uw_last_opened">पिछला अपडेट समय: %1$s शुरू हुआ।</string>
-    <string name="appcare_uw_last_closed">पिछला अपडेट समय: %1$s खत्म हुआ।</string>
-    <string name="appcare_uw_last_wifi">पिछला अपडेट समय: %1$s छोड़ दिया गया, Wi-Fi नहीं था।</string>
-    <string name="appcare_uw_last_charging">पिछला अपडेट समय: %1$s छोड़ दिया गया, फ़ोन चार्ज नहीं हो रहा था।</string>
-    <string name="appcare_uw_last_nothing">पिछला अपडेट समय: %1$s, कोई ऐप फ़्रीज़ नहीं था।</string>
-    <string name="appcare_uw_last_restart">पिछला अपडेट समय: %1$s छोड़ दिया गया, Wi-Fi या चार्जिंग के इंतज़ार में फ़ोन रीस्टार्ट हो गया।</string>
-    <string name="appcare_uw_note">कोई ऐप असल में कब अपडेट होगा, यह स्टोर तय करता है: Google Play दिन में लगभग एक बार अपडेट देखता है, F-Droid, Aurora और Obtainium अपने हिसाब से। लंबा अपडेट समय ज़्यादा अपडेट पकड़ता है।</string>
+    <string name="appcare_uw_last_opened">पिछला अपडेट समय %1$s शुरू हुआ</string>
+    <string name="appcare_uw_last_closed">पिछला अपडेट समय %1$s खत्म हुआ</string>
+    <string name="appcare_uw_last_wifi">पिछला अपडेट समय %1$s छोड़ दिया गया: Wi-Fi नहीं था</string>
+    <string name="appcare_uw_last_charging">पिछला अपडेट समय %1$s छोड़ दिया गया: फ़ोन चार्ज नहीं हो रहा था</string>
+    <string name="appcare_uw_last_nothing">पिछला अपडेट समय %1$s: कोई ऐप फ़्रीज़ नहीं था</string>
+    <string name="appcare_uw_last_restart">पिछला अपडेट समय %1$s छोड़ दिया गया: Wi-Fi या चार्जिंग के इंतज़ार में फ़ोन रीस्टार्ट हो गया</string>
+    <string name="appcare_uw_note">कोई ऐप असल में कब अपडेट होगा, यह स्टोर तय करता है: Google Play दिन में लगभग एक बार अपडेट देखता है, F-Droid, Aurora और Obtainium अपने हिसाब से। ज़्यादा समय ज़्यादा अपडेट पकड़ता है।</string>
 
     <!-- सफ़ाई -->
     <string name="appcare_clean">इस प्रोफ़ाइल की सफ़ाई करें</string>
@@ -133,7 +133,7 @@
     <string name="appcare_bg_restricted">पाबंदी वाला: सिर्फ़ मेरे इस्तेमाल करते समय</string>
     <string name="appcare_bg_unrestricted">बिना पाबंदी: कोई बैटरी सीमा नहीं। उसी ऐप की निजी कॉपी को भी यही मिलता है।</string>
     <string name="appcare_bg_unrestricted_list">Shelter ने बिना पाबंदी किए: %1$s</string>
-    <string name="appcare_bucket">एक ऐप का स्टैंडबाय ग्रुप</string>
+    <string name="appcare_bucket">एक ऐप कितनी बार बैकग्राउंड में चल सकता है</string>
     <string name="appcare_bucket_desc">Android इसे बैकग्राउंड में कितनी बार चलने देता है। ऐप खोलने पर Android उसे फिर ऊपर ले जाता है, और समय के साथ नीचे। Android 9 या नया।</string>
     <string name="appcare_bucket_active">ऐक्टिव: जैसे अभी इस्तेमाल में हो</string>
     <string name="appcare_bucket_working_set">वर्किंग सेट: अक्सर इस्तेमाल होता है</string>
@@ -142,13 +142,13 @@
     <string name="appcare_bucket_restricted">पाबंदी वाला: सबसे ज़्यादा रोका जाता है (Android 11 या नया)</string>
     <string name="appcare_bucket_too_old">इसके लिए Android 9 या नया चाहिए, और पाबंदी वाले ग्रुप के लिए Android 11 या नया।</string>
     <string name="appcare_stop_all">सभी वर्क ऐप रोकें</string>
-    <string name="appcare_stop_all_desc">वर्क प्रोफ़ाइल में डाले गए ऐप को ज़बरदस्ती रोकता है, चालू रखने वाली सूची को छोड़कर। Shizuku।</string>
+    <string name="appcare_stop_all_desc">वर्क प्रोफ़ाइल में डाले गए ऐप बंद करता है, “चालू रखें” वाले ऐप को छोड़कर। Shizuku चाहिए।</string>
     <plurals name="appcare_stop_confirm">
-        <item quantity="one">%1$d वर्क ऐप अभी रोकें?\n\n%2$s\n\nजब तक आप इसे फिर से नहीं खोलते, यह रुका रहता है: तब तक इसे कोई मैसेज नहीं मिलता और यह बैकग्राउंड में कुछ नहीं करता। चालू रखने वाली सूची के ऐप चलते रहते हैं।</item>
-        <item quantity="other">%1$d वर्क ऐप अभी रोकें?\n\n%2$s\n\nजब तक आप इन्हें फिर से नहीं खोलते, ये रुके रहते हैं: तब तक इन्हें कोई मैसेज नहीं मिलता और ये बैकग्राउंड में कुछ नहीं करते। चालू रखने वाली सूची के ऐप चलते रहते हैं।</item>
+        <item quantity="one">%1$d वर्क ऐप अभी रोकें?\n\n%2$s\n\nजब तक आप इसे फिर से नहीं खोलते, यह रुका रहता है: तब तक इसे कोई मैसेज नहीं मिलता और यह बैकग्राउंड में कुछ नहीं करता। “चालू रखें” वाले ऐप चलते रहते हैं।</item>
+        <item quantity="other">%1$d वर्क ऐप अभी रोकें?\n\n%2$s\n\nजब तक आप इन्हें फिर से नहीं खोलते, ये रुके रहते हैं: तब तक इन्हें कोई मैसेज नहीं मिलता और ये बैकग्राउंड में कुछ नहीं करते। “चालू रखें” वाले ऐप चलते रहते हैं।</item>
     </plurals>
     <string name="appcare_stop_go">रोकें</string>
-    <string name="appcare_stop_none">रोकने के लिए कोई वर्क ऐप नहीं है। फ़्रीज़ ऐप चलते ही नहीं, और चालू रखने वाली सूची के ऐप को छुआ नहीं जाता।</string>
+    <string name="appcare_stop_none">रोकने के लिए कोई वर्क ऐप नहीं है। फ़्रीज़ ऐप चलते ही नहीं, और “चालू रखें” वाले ऐप को छुआ नहीं जाता।</string>
     <plurals name="appcare_stopped">
         <item quantity="one">%d वर्क ऐप रोका गया</item>
         <item quantity="other">%d वर्क ऐप रोके गए</item>
@@ -156,9 +156,9 @@
     <string name="appcare_bg_restrict_many">कई ऐप पर पाबंदी लगाएं</string>
     <string name="appcare_bg_restrict_many_desc">पाबंदी वाले ऐप सिर्फ़ आपके इस्तेमाल करते समय चलते हैं; उनके मैसेज देर से आ सकते हैं</string>
     <string name="appcare_wakelocks">किसी ऐप को फ़ोन जगाए रखने से रोकें</string>
-    <string name="appcare_wakelocks_desc">उसके वेक लॉक ब्लॉक करता है</string>
-    <string name="appcare_wakelocks_allow">वेक लॉक की अनुमति है</string>
-    <string name="appcare_wakelocks_block">वेक लॉक ब्लॉक हैं</string>
+    <string name="appcare_wakelocks_desc">अब यह फ़ोन को जगाए नहीं रख सकता</string>
+    <string name="appcare_wakelocks_allow">फ़ोन को जगाए रख सकता है</string>
+    <string name="appcare_wakelocks_block">फ़ोन को जगाए नहीं रख सकता</string>
     <string name="appcare_battery_use">बैटरी इस्तेमाल देखें</string>
     <string name="appcare_battery_use_desc">Android का बैटरी पेज, जिसमें वर्क ऐप भी दिखते हैं</string>
 
@@ -169,7 +169,7 @@
     <string name="appcare_tpl_perms">अनुमतियां नामंज़ूर करें</string>
     <string name="appcare_tpl_fgnet">सिर्फ़ खुला होने पर इंटरनेट</string>
     <string name="appcare_tpl_fgnet_desc">बैकग्राउंड में इंटरनेट नहीं</string>
-    <string name="appcare_tpl_quarantine">क्वारंटीन</string>
+    <string name="appcare_tpl_quarantine">बिना भरोसे वाला मानें</string>
     <string name="appcare_tpl_quarantine_desc">कैमरा, माइक्रोफ़ोन, जगह की जानकारी, संपर्क और भी बहुत कुछ नामंज़ूर करता है, बैकग्राउंड में इंटरनेट काटता है, और ऐप छोड़ते ही उसे फ़्रीज़ कर देता है</string>
     <string name="appcare_tpl_freeze">छोड़ने के बाद फ़्रीज़ करें</string>
     <string name="appcare_tpl_freeze_none">कोई नियम नहीं</string>
@@ -184,7 +184,7 @@
         <item quantity="one">%d ऐप कनेक्शन का इंतज़ार कर रहा है</item>
         <item quantity="other">%d ऐप कनेक्शन का इंतज़ार कर रहे हैं</item>
     </plurals>
-    <string name="appcare_tpl_group_needs_link">ऐप ग्रुप निजी तरफ़ रखे जाते हैं। नए ऐप अपने ग्रुप तक उस कनेक्शन से पहुंचते हैं, जिसे “वर्क स्क्रीनशॉट सिंक करें” खुला रखता है। जब तक यह बंद है, Shelter उन्हें याद रखता है और इसके चालू होते ही जोड़ देता है।</string>
+    <string name="appcare_tpl_group_needs_link">ऐप ग्रुप निजी तरफ़ रखे जाते हैं। नए ऐप अपने ग्रुप तक उस कनेक्शन से पहुंचते हैं, जिसे “वर्क स्क्रीनशॉट कॉपी करें” खुला रखता है। जब तक यह बंद है, Shelter उन्हें याद रखता है और इसके चालू होते ही जोड़ देता है।</string>
     <string name="appcare_tpl_apply">किसी ऐप पर अभी लागू करें</string>
     <string name="appcare_tpl_apply_desc">उस ऐप के लिए, जो पहले से प्रोफ़ाइल में है</string>
     <string name="appcare_tpl_empty">टेम्पलेट खाली है: पहले कुछ सेटिंग चुनें</string>
@@ -192,7 +192,8 @@
 
     <!-- सुधार -->
     <string name="appcare_fix">ज़िद्दी ऐप के लिए सुधार</string>
-    <string name="appcare_fix_intro">वर्क प्रोफ़ाइल में गड़बड़ करने वाले ऐप के लिए एक टैप वाले सुधार।</string>
+    <string name="appcare_fix_intro">वर्क प्रोफ़ाइल में गड़बड़ करने वाले ऐप के लिए एक टैप वाले सुधार। कुछ ऐप कोई काम निजी ऐप को सौंपते समय बिगड़ जाते हैं: उस काम के लिए फ़ोन का अपना ऐप प्रोफ़ाइल में डालें।</string>
+    <string name="appcare_fix_status">गड़बड़ ऐप के लिए एक टैप में सुधार</string>
     <string name="appcare_fix_camera">वर्क ऐप में फ़ोटो खींचना</string>
     <string name="appcare_fix_gallery">वर्क ऐप में फ़ोटो चुनना</string>
     <string name="appcare_fix_browser">वर्क ऐप से लिंक खोलना</string>
@@ -215,8 +216,9 @@
     <string name="appcare_fix_bank_copies">बंद कॉपियां: %1$s</string>
     <string name="appcare_copy_exists">यह ऐप निजी प्रोफ़ाइल में पहले से इंस्टॉल और चालू है, इसलिए इस तरीके से ठीक करने को कुछ नहीं है।</string>
     <string name="appcare_fix_payment">वर्क ऐप से टैप करके पेमेंट करें</string>
-    <string name="appcare_fix_payment_desc">निजी तरफ़ Shelter का पेमेंट स्टब चालू करता है, ताकि Android आपको Contactless payments (बिना छुए पेमेंट) में वर्क वॉलेट चुनने दे, और वह पेज खोलता है</string>
-    <string name="appcare_fix_payment_on">पेमेंट स्टब चालू है। Contactless payments खोलने के लिए टैप करें।</string>
+    <string name="appcare_fix_payment_desc">निजी तरफ़ Shelter का टैप करके पेमेंट वाला मददगार चालू करता है, ताकि Android आपको Contactless payments (बिना छुए पेमेंट) में वर्क वॉलेट चुनने दे, और वह पेज खोलता है</string>
+    <string name="appcare_fix_payment_desc_short">टैप करके पेमेंट के लिए वर्क वॉलेट चुनने देता है</string>
+    <string name="appcare_fix_payment_on">तैयार है। Contactless payments खोलने के लिए टैप करें।</string>
 
     <!-- क्लोन करने से पहले -->
     <string name="appcare_clone">क्लोन करने से पहले</string>
@@ -249,17 +251,17 @@
     <string name="appcare_lead">वर्क ऐप को अपडेट, साफ़-सुथरा और बैटरी पर हल्का रखें।</string>
     <string name="appcare_status_window">%1$s पर अपडेट</string>
     <string name="appcare_status_off">रात के अपडेट: बंद</string>
-    <string name="appcare_status_open">अपडेट का समय %1$s तक खुला</string>
-    <string name="appcare_uw_off_short">बंद: ऐप स्टोर फ़्रीज़ ऐप को छोड़ देते हैं</string>
-    <string name="appcare_uw_wifi_desc_short">या बिना डेटा सीमा वाला कोई नेटवर्क; Shelter 3 घंटे तक रुकता है</string>
-    <string name="appcare_uw_quiet_desc_short">अपडेट के समय में ये बंद और चुप रहते हैं</string>
+    <string name="appcare_status_open">%1$s तक अपडेट के लिए जागे हैं</string>
+    <string name="appcare_uw_off_short">बंद: फ़्रीज़ ऐप को अपडेट नहीं मिलते</string>
+    <string name="appcare_uw_wifi_desc_short">या कोई और नेटवर्क जिसके लिए आप हर GB का पैसा नहीं देते; Shelter 3 घंटे तक रुकता है</string>
+    <string name="appcare_uw_quiet_desc_short">अपडेट होते समय ये बंद और चुप रहते हैं</string>
     <string name="appcare_keep_background_desc_short">Android की “बिना पाबंदी” बैटरी सेटिंग। Shizuku चाहिए</string>
     <string name="appcare_move_short">पहले से इंस्टॉल ऐप ले जाएं</string>
     <string name="appcare_move_desc_short">इसे वर्क प्रोफ़ाइल में चलाता है और निजी वाला बंद करता है</string>
     <string name="appcare_google_desc_short">निजी तरफ़ Google बंद, वर्क प्रोफ़ाइल में चालू</string>
-    <string name="appcare_wakelocks_short">फ़ोन को जगाए रखना रोकें</string>
-    <string name="appcare_bucket_desc_short">Android इसे बैकग्राउंड में कितनी बार चलने देता है</string>
-    <string name="appcare_stop_all_desc_short">वर्क ऐप को ज़बरदस्ती रोकता है, चालू रखने वाली सूची छोड़कर</string>
+    <string name="appcare_wakelocks_short">ऐप को फ़ोन जगाए रखने से रोकें</string>
+    <string name="appcare_bucket_desc_short">कोई ऐप चुनें, फिर “ऐक्टिव” से “पाबंदी वाला” तक कोई ग्रुप</string>
+    <string name="appcare_stop_all_desc_short">सभी वर्क ऐप बंद करता है, उन्हें छोड़कर जिन्हें आप चालू रखते हैं</string>
     <string name="appcare_tpl_toggle_desc_short">नए वर्क ऐप को ये सेटिंग तुरंत मिल जाती हैं</string>
     <string name="appcare_tpl_quarantine_desc_short">कैमरा, जगह की जानकारी, संपर्क नहीं, और छोड़ते ही फ़्रीज़</string>
     <string name="appcare_tpl_mute_desc_short">इसकी सूचनाएं आते ही गायब हो जाती हैं</string>
@@ -281,14 +283,19 @@
     <string name="apps_status_none">वर्क प्रोफ़ाइल में अभी कोई ऐप नहीं</string>
     <string name="apps_hero_new">कॉपी करें</string>
     <string name="apps_new_found_short">पिछली बार देखने के बाद से नए</string>
-    <string name="appcare_entry_desc_short">अपडेट, सफ़ाई, बैटरी और ज़िद्दी ऐप के लिए सुधार</string>
+    <string name="appcare_entry_desc_short">ऐप को चालू भी रखता है और गड़बड़ ऐप ठीक करता है</string>
     <string name="apps_ask_new_desc_short">हर नए निजी ऐप को वर्क प्रोफ़ाइल में कॉपी करने का सुझाव देता है</string>
     <string name="apps_from_link_desc_short">इसे वर्क ब्राउज़र में खोलता है, ताकि डाउनलोड वहीं हो</string>
-    <string name="apps_updates_downloads_desc_short">सिर्फ़ वर्क प्रोफ़ाइल वाले ऐप के लिए Download में नए APK</string>
-    <string name="apps_rebuild_file_desc_short">Shelter या Switcher की सेव की हुई सूची से</string>
+    <string name="apps_updates_downloads_desc_short">Download में नई ऐप फ़ाइलें, सिर्फ़ वर्क प्रोफ़ाइल वाले ऐप के लिए</string>
+    <string name="apps_rebuild_file_desc_short">Shelter या Shelter Plus Switcher ऐप की सेव की हुई सूची</string>
+    <string name="apps_defaults_status">ब्राउज़र, मेल और मैप</string>
+    <string name="apps_rebuild_status">सेव की गई सूची से ऐप कॉपी करें</string>
     <plurals name="apps_stores_status_n">
         <item quantity="one">वर्क प्रोफ़ाइल में %d</item>
         <item quantity="other">वर्क प्रोफ़ाइल में %d</item>
     </plurals>
     <string name="apps_stores_status_none">वर्क प्रोफ़ाइल में अभी कोई नहीं</string>
+    <string name="appcare_clean_hide_desc_short">प्रोफ़ाइल में Android के डाले अतिरिक्त ऐप छिपाएं। कुछ भी मिटाया नहीं जाता</string>
+    <string name="appcare_bucket_kept_alive">%1$s “चालू रखें” में है, इसलिए Android इसे जब चाहे चलने देता है। पहले इसे “चालू रखें” से हटाएं।</string>
+    <string name="appcare_fix_personal_short">निजी ऐप खोलता है। यहां एक जोड़ने के लिए टैप करें</string>
 </resources>

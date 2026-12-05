@@ -39,9 +39,9 @@
     <string name="exposure_banking_none">अभी कोई बैंकिंग ऐप नहीं चुना गया।</string>
 
     <!-- झांकने की जांच -->
-    <string name="exposure_check">झांकने की जांच</string>
-    <string name="exposure_check_open">कौन झांक सकता है</string>
-    <string name="exposure_check_none">सिस्टम के बाहर का कोई ऐप निजी तरफ़ से अंदर नहीं झांक सकता</string>
+    <string name="exposure_check">झटपट जांच</string>
+    <string name="exposure_check_open">अंदर झांक सकने वाले ऐप</string>
+    <string name="exposure_check_none">आपके फ़ोन पर कोई भी अतिरिक्त ऐप आपके वर्क ऐप नहीं देख सकता</string>
     <plurals name="exposure_check_some">
         <item quantity="one">निजी तरफ़ का %d ऐप अंदर झांक सकता है। देखने के लिए टैप करें।</item>
         <item quantity="other">निजी तरफ़ के %d ऐप अंदर झांक सकते हैं। देखने के लिए टैप करें।</item>
@@ -49,30 +49,30 @@
     <string name="exposure_check_intro">निजी तरफ़ की हर वह चीज़ जो वर्क ऐप में झांक सकती है, और वर्क प्रोफ़ाइल क्या-क्या आने देती है। जानकारी और बंद करने का तरीका देखने के लिए किसी लाइन पर टैप करें।</string>
     <string name="exposure_check_personal">निजी तरफ़ के ऐप</string>
     <string name="exposure_check_work">वर्क प्रोफ़ाइल क्या-क्या आने देती है</string>
-    <string name="exposure_check_note">स्टॉकरवेयर और रिमोट व्यू ऐप ठीक इन्हीं दरवाज़ों से आते हैं। अगर कोई चीज़ आपने खुद सेट नहीं की, तो उसे बंद करें, लेकिन अगर किसी का ध्यान जा सकता है, तो पहले सुरक्षा योजना पढ़ें।</string>
+    <string name="exposure_check_note">जासूसी ऐप और स्क्रीन शेयरिंग ऐप ठीक इन्हीं दरवाज़ों से आते हैं। अगर कोई चीज़ आपने खुद सेट नहीं की, तो उसे बंद करें, लेकिन अगर किसी का ध्यान जा सकता है, तो पहले सुरक्षा योजना पढ़ें।</string>
     <string name="exposure_door_none">कोई नहीं</string>
-    <string name="exposure_door_only_system">सिर्फ़ सिस्टम के अपने: %1$s</string>
+    <string name="exposure_door_only_system">सिर्फ़ Android के अपने ऐप: %1$s</string>
     <string name="exposure_door_system">सिस्टम</string>
     <string name="exposure_door_no_icon">होम स्क्रीन पर कोई आइकन नहीं</string>
     <string name="exposure_door_invisible">दूसरे ऐप से छिपा हुआ</string>
-    <string name="exposure_door_a11y">सुलभता सेवाएं</string>
+    <string name="exposure_door_a11y">स्क्रीन नियंत्रित कर सकने वाले ऐप</string>
     <string name="exposure_door_a11y_what">ये स्क्रीन पर सब कुछ देखती हैं और आपकी जगह टैप कर सकती हैं, वर्क ऐप में भी। स्क्रीन रीडर को इनकी ज़रूरत होती है; स्पाइवेयर और बैंकिंग ट्रोजन को भी।</string>
     <string name="exposure_door_listeners">सूचना ऐक्सेस</string>
     <string name="exposure_door_listeners_what_open">ये हर सूचना का टेक्स्ट पढ़ते हैं। अभी ये वर्क सूचनाएं भी पढ़ सकते हैं।</string>
     <string name="exposure_door_listeners_what_closed">ये हर निजी सूचना का टेक्स्ट पढ़ते हैं। वर्क सूचनाएं इनसे दूर रखी जाती हैं (आपके अनुमति दिए ऐप को छोड़कर)।</string>
     <string name="exposure_fix_listeners">वर्क सूचनाएं इनसे दूर रखें</string>
     <string name="exposure_fix_listeners_desc">सूचना ऐक्सेस वाले निजी ऐप अब वर्क सूचनाएं नहीं देखते</string>
-    <string name="exposure_door_admins">डिवाइस एडमिन ऐप</string>
+    <string name="exposure_door_admins">फ़ोन मैनेज करने वाले ऐप</string>
     <string name="exposure_door_admins_what">ये फ़ोन लॉक कर सकते हैं, अनलॉक की नाकाम कोशिशें देख सकते हैं और अनइंस्टॉल होने से मना कर सकते हैं। Find My Device इसका इस्तेमाल करता है; स्पाइवेयर भी।</string>
     <string name="exposure_door_keyboards">निजी कीबोर्ड</string>
     <string name="exposure_door_keyboards_what">कीबोर्ड उससे टाइप की गई हर चीज़ देखता है। वर्क ऐप वर्क प्रोफ़ाइल का अपना कीबोर्ड इस्तेमाल करते हैं।</string>
     <string name="exposure_door_remote_app">स्क्रीन शेयरिंग ऐप: %1$s</string>
     <string name="exposure_door_remote_desc">किसी दूसरे व्यक्ति को यह फ़ोन देखने या चलाने देता है। अगर आप इसे इस्तेमाल नहीं करते, तो अनइंस्टॉल करने के लिए टैप करें।</string>
-    <string name="exposure_door_stalker_app">जाना-माना स्टॉकरवेयर: %1$s</string>
-    <string name="exposure_stalker_advice">यह ऐप स्टॉकरवेयर की सार्वजनिक सूची में है। हो सकता है कोई इससे इस फ़ोन पर नज़र रख रहा हो।\n\nइसे हटाने से इसे इंस्टॉल करने वाले को चेतावनी मिल सकती है। अगर आप खतरे में हो सकते हैं, तो हटाने से पहले किसी सहायता सेवा से बात करें, और तब तक निजी चीज़ें वर्क प्रोफ़ाइल के अंदर रखें।</string>
+    <string name="exposure_door_stalker_app">जाना-माना जासूसी ऐप: %1$s</string>
+    <string name="exposure_stalker_advice">यह ऐप जासूसी ऐप की सार्वजनिक सूची में है। हो सकता है कोई इससे इस फ़ोन पर नज़र रख रहा हो।\n\nइसे हटाने से इसे इंस्टॉल करने वाले को चेतावनी मिल सकती है। अगर आप खतरे में हो सकते हैं, तो हटाने से पहले किसी सहायता सेवा से बात करें, और तब तक निजी चीज़ें वर्क प्रोफ़ाइल के अंदर रखें।</string>
     <string name="exposure_personal_kb">आपका निजी कीबोर्ड</string>
     <string name="exposure_screen_block">स्क्रीन शेयरिंग में वर्क ऐप काले दिखें</string>
-    <string name="exposure_screen_block_desc">स्क्रीन शेयरिंग, रिकॉर्डिंग और स्क्रीनशॉट वर्क ऐप को कैप्चर नहीं कर सकते।</string>
+    <string name="exposure_screen_block_desc">स्क्रीन शेयरिंग, रिकॉर्डिंग और स्क्रीनशॉट वर्क ऐप को कैप्चर नहीं कर सकते</string>
     <string name="exposure_widgets">निजी होम स्क्रीन पर वर्क विजेट</string>
     <string name="exposure_widgets_some">%1$s के लिए अनुमति है</string>
     <string name="exposure_calendar">निजी ऐप में वर्क कैलेंडर</string>
@@ -82,31 +82,31 @@
     <string name="exposure_calendar_hide_desc">कोई भी निजी ऐप वर्क कैलेंडर के इवेंट नहीं दिखा पाएगा।</string>
     <string name="exposure_contacts_state">निजी ऐप से खोज सकते हैं: %1$s। आने वाली कॉल पर नाम: %2$s। कार के साथ शेयर: %3$s।</string>
     <string name="exposure_connected">जुड़े हुए वर्क और निजी ऐप</string>
-    <string name="exposure_connected_none">कोई भी ऐप दोनों प्रोफ़ाइलों के बीच नहीं जुड़ सकता</string>
+    <string name="exposure_connected_none">कोई भी ऐप आपकी वर्क और निजी तरफ़ को नहीं जोड़ता</string>
 
     <!-- स्पाइवेयर और रिमोट ऐक्सेस अलर्ट -->
-    <string name="exposure_alert">स्पाइवेयर और रिमोट ऐक्सेस अलर्ट</string>
+    <string name="exposure_alert">जासूसी ऐप अलर्ट</string>
     <string name="exposure_alert_switch">मुझे बताएं</string>
-    <string name="exposure_alert_switch_desc">जब किसी ऐप को सुलभता, सूचना ऐक्सेस या डिवाइस एडमिन अधिकार मिलें या वह कीबोर्ड बने, और जब कोई स्क्रीन शेयरिंग ऐप या जाना-माना स्टॉकरवेयर इंस्टॉल हो, तब आपको बताता है।</string>
+    <string name="exposure_alert_switch_desc">जब किसी ऐप को सुलभता, सूचना ऐक्सेस या डिवाइस एडमिन अधिकार मिलें या वह कीबोर्ड बने, और जब कोई स्क्रीन शेयरिंग ऐप या कोई जाना-माना जासूसी ऐप इंस्टॉल हो, तब आपको बताता है।</string>
     <string name="exposure_check_now">अभी जांचें</string>
     <string name="exposure_last_check">पिछली जांच: %1$s</string>
     <string name="exposure_never_checked">अभी तक नहीं जांचा गया</string>
     <string name="exposure_checking">जांच हो रही है…</string>
     <string name="exposure_nothing_new">पिछली जांच के बाद कुछ नया नहीं।</string>
     <string name="exposure_new_found">पिछली जांच के बाद नया: %1$s। जानकारी के लिए “कौन झांक सकता है” खोलें।</string>
-    <string name="exposure_stalker">स्टॉकरवेयर सूची से जांचें</string>
-    <string name="exposure_stalker_desc">आपके ऐप की तुलना स्टॉकरवेयर की एक सार्वजनिक सूची से करता है (github.com से डाउनलोड की गई)</string>
+    <string name="exposure_stalker">जाने-माने जासूसी ऐप खोजें</string>
+    <string name="exposure_stalker_desc">आपके ऐप की तुलना जासूसी ऐप की एक सार्वजनिक सूची से करता है (github.com से डाउनलोड की गई)</string>
     <string name="exposure_stalker_updated">%2$s को लाई गई, एंट्री: %1$d। फिर से लाने और जांचने के लिए टैप करें।</string>
     <string name="exposure_stalker_confirm">Shelter, Echap संस्था की सार्वजनिक सूची github.com से डाउनलोड करता है और उसकी तुलना इस फ़ोन के ऐप से करता है, नाम से और साइनिंग सर्टिफ़िकेट से। आपके फ़ोन के बारे में कुछ नहीं भेजा जाता। सूची सेव रहती है, ताकि अलर्ट बाद में बिना ऑनलाइन गए इसका इस्तेमाल कर सके।</string>
     <string name="exposure_stalker_go">डाउनलोड करें और जांचें</string>
     <string name="exposure_stalker_running">सूची लाई जा रही है और आपके ऐप जांचे जा रहे हैं…</string>
-    <string name="exposure_stalker_clean">आपका कोई भी ऐप स्टॉकरवेयर सूची में नहीं है। जांची गई एंट्री: %1$d।</string>
-    <string name="exposure_stalker_found">स्टॉकरवेयर सूची में: %1$s।\n\nइसे हटाने से इसे इंस्टॉल करने वाले को चेतावनी मिल सकती है। अगर आप खतरे में हो सकते हैं, तो पहले किसी सहायता सेवा से बात करें।</string>
+    <string name="exposure_stalker_clean">आपका कोई भी ऐप जासूसी ऐप की सूची में नहीं है। जांची गई एंट्री: %1$d।</string>
+    <string name="exposure_stalker_found">जासूसी ऐप की सूची में: %1$s।\n\nइसे हटाने से इसे इंस्टॉल करने वाले को चेतावनी मिल सकती है। अगर आप खतरे में हो सकते हैं, तो पहले किसी सहायता सेवा से बात करें।</string>
     <string name="exposure_list_failed">सूची नहीं लाई जा सकी: %1$s</string>
     <string name="exposure_events">ऑटोमेशन ऐप को बताएं कि क्या मिला</string>
-    <string name="exposure_events_desc">MacroDroid जैसे ऑटोमेशन ऐप को हर नई मिली चीज़ के नाम के साथ एक इवेंट मिलता है, और पूछने पर स्टॉकरवेयर के नाम भी। बंद होने पर उन्हें सिर्फ़ यह पता चलता है कि कितनी चीज़ें मिलीं।</string>
+    <string name="exposure_events_desc">MacroDroid जैसे ऐप को हर मिले ऐप का नाम मिलता है, और पूछने पर जाने-माने जासूसी ऐप के नाम भी। बंद होने पर उन्हें सिर्फ़ गिनती मिलती है।</string>
     <string name="exposure_events_confirm">ऑटोमेशन इवेंट ऐसे मैसेज हैं जो इस फ़ोन का हर ऐप पा सकता है, स्पाइवेयर भी। इसके चालू रहते, अलर्ट को जो ऐप मिलता है, उसे पता चल सकता है कि Shelter ने उसे ढूंढ लिया, और वह उसे इंस्टॉल करने वाले को चेतावनी दे सकता है।\n\nइसे तभी चालू करें जब किसी ऑटोमेशन को मिली चीज़ के नाम पर कुछ करना हो।</string>
-    <string name="exposure_alert_note">अलर्ट सूचनाएं होते हैं: आपका फ़ोन पकड़ने वाला कोई भी उन्हें देख सकता है। स्टॉकरवेयर सूची वाले ऐप तभी जांचे जाते हैं जब आप एक बार सूची ले आएं।</string>
+    <string name="exposure_alert_note">अलर्ट सूचनाओं के रूप में दिखते हैं, इसलिए आपका फ़ोन पकड़ने वाला कोई भी उन्हें देख सकता है। Shelter जासूसी ऐप की सूची वाले ऐप तभी ढूंढ सकता है जब आप एक बार सूची डाउनलोड कर लें।</string>
     <string name="exposure_alert_channel">सुरक्षा अलर्ट</string>
     <string name="exposure_alert_open">Shelter खोलें</string>
     <string name="exposure_alert_a11y_title">%1$s अब आपकी स्क्रीन देख और चला सकता है</string>
@@ -119,8 +119,8 @@
     <string name="exposure_alert_ime_text">कीबोर्ड उससे टाइप की गई हर चीज़ देखता है। अगर आपने इसे नहीं जोड़ा, तो कीबोर्ड सेटिंग में इसे बंद करें।</string>
     <string name="exposure_alert_remote_title">स्क्रीन शेयरिंग ऐप इंस्टॉल हुआ: %1$s</string>
     <string name="exposure_alert_remote_text">रिमोट ऐक्सेस ऐप किसी दूसरे व्यक्ति को यह फ़ोन देखने या चलाने देते हैं। किसी बैंक या सपोर्ट डेस्क को इसकी ज़रूरत नहीं होती; ठग इसे मांगते हैं। अगर फ़ोन पर किसी ने आपसे इसे इंस्टॉल करने को कहा, तो फ़ोन काटें और इसे अनइंस्टॉल करें।</string>
-    <string name="exposure_alert_stalker_title">%1$s जाना-माना स्टॉकरवेयर है</string>
-    <string name="exposure_alert_stalker_text">यह स्टॉकरवेयर की सार्वजनिक सूची में %1$s नाम से है। इसे हटाने से इसे इंस्टॉल करने वाले को चेतावनी मिल सकती है: अगर आप खतरे में हो सकते हैं, तो पहले किसी सहायता सेवा से बात करें।</string>
+    <string name="exposure_alert_stalker_title">%1$s जाना-माना जासूसी ऐप है</string>
+    <string name="exposure_alert_stalker_text">यह जासूसी ऐप की सार्वजनिक सूची में %1$s नाम से है। इसे हटाने से इसे इंस्टॉल करने वाले को चेतावनी मिल सकती है: अगर आप खतरे में हो सकते हैं, तो पहले किसी सहायता सेवा से बात करें।</string>
     <string name="exposure_alert_hidden">होम स्क्रीन पर इसका कोई आइकन नहीं है, स्पाइवेयर ऐसे ही छिपता है।</string>
 
     <!-- कीबोर्ड गार्ड -->
@@ -235,15 +235,15 @@
     <string name="exposure_plan_todo">करना है</string>
     <string name="exposure_plan_mark_done">हो गया मार्क करें</string>
     <string name="exposure_plan_mark_todo">अभी नहीं हुआ</string>
-    <string name="exposure_plan_lock">लॉक करें</string>
-    <string name="exposure_plan_own_lock">इसका अपना PIN</string>
-    <string name="exposure_plan_own_lock_why">वर्क प्रोफ़ाइल का अपना लॉक है, फ़ोन के लॉक से अलग, इसलिए फ़ोन का PIN जानना काफ़ी नहीं</string>
+    <string name="exposure_plan_lock">वर्क ऐप लॉक करें</string>
+    <string name="exposure_plan_own_lock">अलग वर्क PIN</string>
+    <string name="exposure_plan_own_lock_why">वर्क ऐप का अपना PIN है, इसलिए फ़ोन का PIN जानना काफ़ी नहीं</string>
     <string name="exposure_plan_lockscreen">लॉक स्क्रीन पर कुछ नहीं</string>
     <string name="exposure_plan_lockscreen_why">फ़ोन लॉक रहते वर्क सूचनाएं नहीं दिखातीं कि उनमें क्या लिखा है</string>
     <string name="exposure_plan_listeners">कोई साथ-साथ न पढ़े</string>
     <string name="exposure_plan_listeners_why">सूचना ऐक्सेस वाले निजी ऐप वर्क सूचनाएं नहीं पढ़ सकते</string>
     <string name="exposure_plan_hide">जल्दी छिपाने का तरीका</string>
-    <string name="exposure_plan_hide_why">आप जानते हैं कि जल्दी में प्रोफ़ाइल को कैसे गायब करना है</string>
+    <string name="exposure_plan_hide_why">आप जानते हैं कि जल्दी में वर्क ऐप कैसे छिपाने हैं</string>
     <string name="exposure_plan_hide_how">एक चुनें और अभी आज़माएं: क्विक सेटिंग की वर्क ऐप टाइल पूरी प्रोफ़ाइल रोक देती है; “हिलाकर फ़्रीज़ करें” वर्क ऐप फ़्रीज़ करता है; कैलकुलेटर का भेस Shelter को ही छिपा देता है।</string>
     <string name="exposure_plan_hide_open">भेस और हिलाना</string>
     <string name="exposure_plan_watch">कौन नज़र रख रहा है</string>
@@ -258,10 +258,10 @@
     <string name="exposure_plan_location_how">जांचें कि कौन देख सकता है कि आप कहां हैं: Google Maps में जगह शेयर करना, Find My Device या परिवार और ट्रैकिंग वाले दूसरे ऐप, और शेयर किए गए अकाउंट जो जगह का इतिहास रखते हैं। इन्हें बंद करने पर किसी का ध्यान जा सकता है; अपनी योजना को ध्यान में रखकर फ़ैसला करें।</string>
     <string name="exposure_plan_accounts_title">अकाउंट</string>
     <string name="exposure_plan_accounts">नए अकाउंट</string>
-    <string name="exposure_plan_accounts_why">प्रोफ़ाइल ऐसे अकाउंट इस्तेमाल करती है जिनके बारे में सिर्फ़ आप जानते हैं</string>
+    <string name="exposure_plan_accounts_why">वर्क ऐप ऐसे अकाउंट इस्तेमाल करते हैं जिनके बारे में सिर्फ़ आप जानते हैं</string>
     <string name="exposure_plan_accounts_how">ऐसे पासवर्ड के साथ नया ईमेल अकाउंट बनाएं जो कोई और न जानता हो, और उसे सिर्फ़ वर्क प्रोफ़ाइल के अंदर जोड़ें। वहां के ऐप के लिए उसी का इस्तेमाल करें, और दो-चरण वाला साइन-इन चालू करें, ऐसी चीज़ से जो सिर्फ़ आपके पास हो।</string>
     <string name="exposure_plan_cloud">कोई शेयर किया हुआ क्लाउड नहीं</string>
-    <string name="exposure_plan_cloud_why">प्रोफ़ाइल की फ़ोटो, मैसेज और बैकअप किसी शेयर किए गए अकाउंट में नहीं जाते</string>
+    <string name="exposure_plan_cloud_why">वर्क ऐप की फ़ोटो, मैसेज और बैकअप किसी शेयर किए गए अकाउंट में नहीं जाते</string>
     <string name="exposure_plan_cloud_how">प्रोफ़ाइल के अंदर परिवार या पार्टनर के साथ शेयर किए गए अकाउंट में साइन इन न करें, और वर्क ऐप का बैकअप ऐसे अकाउंट में न लें जिसे कोई और खोल सकता हो। Shelter वर्क प्रोफ़ाइल का Android बैकअप बंद रखता है, जब तक आप उसे चालू न करें।</string>
     <string name="exposure_plan_help">मदद</string>
     <string name="exposure_plan_support">किसी ऐसे व्यक्ति से बात करें जो मदद कर सके</string>
@@ -273,7 +273,7 @@
     <!-- पासवर्ड और पासकी -->
     <string name="exposure_pw">पासवर्ड और पासकी</string>
     <string name="exposure_pw_autofill">पासवर्ड मैनेजर वर्क ऐप में भर सकते हैं</string>
-    <string name="exposure_pw_autofill_desc">ऑटोफ़िल को वर्क प्रोफ़ाइल से पूरी तरह बाहर रखने के लिए बंद करें।</string>
+    <string name="exposure_pw_autofill_desc">ऑटोफ़िल को वर्क प्रोफ़ाइल से पूरी तरह बाहर रखने के लिए बंद करें</string>
     <string name="exposure_pw_passkeys">पासकी और पासवर्ड प्रोवाइडर</string>
     <string name="exposure_pw_any">वर्क प्रोफ़ाइल में कोई भी प्रोवाइडर इस्तेमाल हो सकता है</string>
     <string name="exposure_pw_only">सिर्फ़ %1$s और फ़ोन का अपना</string>
@@ -300,9 +300,9 @@
     <string name="exposure_contacts_search">निजी ऐप वर्क संपर्क खोज सकते हैं</string>
     <string name="exposure_contacts_search_desc">निजी तरफ़ का डायलर और मैसेज ऐप वर्क प्रोफ़ाइल में सेव संपर्क ढूंढ सकते हैं।</string>
     <string name="exposure_contacts_callerid">आने वाली कॉल पर वर्क नाम दिखाएं</string>
-    <string name="exposure_contacts_callerid_desc">कॉल पर वे नाम दिखते हैं जो सिर्फ़ वर्क प्रोफ़ाइल में सेव हैं।</string>
+    <string name="exposure_contacts_callerid_desc">कॉल पर वे नाम दिखते हैं जो सिर्फ़ वर्क प्रोफ़ाइल में सेव हैं</string>
     <string name="exposure_contacts_car">वर्क संपर्क कार के साथ शेयर करें</string>
-    <string name="exposure_contacts_car_desc">कार किट और दूसरे Bluetooth डिवाइस वर्क संपर्क पढ़ सकते हैं।</string>
+    <string name="exposure_contacts_car_desc">कार किट और दूसरे Bluetooth डिवाइस वर्क संपर्क पढ़ सकते हैं</string>
     <string name="exposure_contacts_apps">अलग-अलग ऐप के लिए छूट</string>
     <string name="exposure_contacts_search_apps">ऐप जो फिर भी खोज सकते हैं</string>
     <string name="exposure_contacts_search_apps_desc">खोज बंद रहने पर भी ये निजी ऐप वर्क संपर्क खोज सकते हैं</string>
@@ -347,26 +347,26 @@
         <item quantity="other">निजी तरफ़ के %d ऐप झांक सकते हैं</item>
     </plurals>
     <string name="exposure_alert_switch_desc_short">जब किसी ऐप को झांकने का रास्ता मिले या स्पाइवेयर आए, तो बताता है</string>
-    <string name="exposure_stalker_short">स्टॉकरवेयर सूची जांचें</string>
-    <string name="exposure_stalker_desc_short">आपके ऐप की तुलना स्टॉकरवेयर की सार्वजनिक सूची से करता है</string>
+    <string name="exposure_stalker_short">जाने-माने जासूसी ऐप खोजें</string>
+    <string name="exposure_stalker_desc_short">आपके ऐप की तुलना जासूसी ऐप की सार्वजनिक सूची से करता है</string>
     <plurals name="exposure_stalker_updated_short">
         <item quantity="one">सूची %2$s को लाई गई · %1$d एंट्री</item>
         <item quantity="other">सूची %2$s को लाई गई · %1$d एंट्री</item>
     </plurals>
-    <string name="exposure_events_short">ऑटोमेशन ऐप को नाम बताएं</string>
-    <string name="exposure_events_desc_short">ऑटोमेशन ऐप को हर मिली चीज़ का नाम मिलता है। बंद: सिर्फ़ गिनती।</string>
+    <string name="exposure_events_short">मिले ऐप के नाम शेयर करें</string>
+    <string name="exposure_events_desc_short">MacroDroid जैसे ऐप को हर ऐप का नाम मिलता है। बंद होने पर सिर्फ़ गिनती</string>
     <string name="exposure_scam_switch_desc_short">स्क्रीन शेयरिंग से वर्क ऐप छिपाता है और जोखिम वाले इंस्टॉल रोकता है</string>
     <string name="exposure_banking_freeze_desc_short">जब कोई देखते हुए आप पर बैंक ऐप खोलने का दबाव डाले</string>
     <string name="exposure_kb_guard_desc_short">वर्क ऐप सिर्फ़ आपके चुने कीबोर्ड इस्तेमाल कर सकते हैं</string>
-    <string name="exposure_a11y_lock_desc_short">पूरे फ़ोन पर कोई नई सुलभता सेवा नहीं</string>
+    <string name="exposure_a11y_lock_desc_short">कोई नया ऐप स्क्रीन नियंत्रित नहीं कर सकता</string>
     <string name="exposure_ai_capture_short">स्मार्ट फ़ीचर स्क्रीन न पढ़ें</string>
     <string name="exposure_ai_functions_short">AI एजेंट वर्क ऐप से बाहर रखें</string>
     <string name="exposure_ai_assist_desc_short">Circle to Search और असिस्टेंट वर्क ऐप नहीं पढ़ सकते</string>
-    <string name="exposure_ai_capture_desc_short">Android के ऑन-डिवाइस AI को वर्क ऐप से कुछ नहीं मिलता</string>
+    <string name="exposure_ai_capture_desc_short">Android का अपना AI वर्क ऐप नहीं पढ़ सकता</string>
     <string name="exposure_ai_suggestions_desc_short">वर्क ऐप में दिख रही चीज़ों से कोई सुझाव नहीं</string>
     <string name="exposure_ai_notif_stream_desc_short">वर्क सूचनाएं जुड़े हुए लैपटॉप पर नहीं जातीं</string>
     <string name="exposure_ai_app_stream_desc_short">वर्क ऐप जुड़े हुए लैपटॉप पर नहीं खुल सकते</string>
-    <string name="exposure_ai_functions_desc_short">निजी तरफ़ के AI एजेंट वर्क ऐप की दी चीज़ें इस्तेमाल नहीं कर सकते</string>
+    <string name="exposure_ai_functions_desc_short">निजी तरफ़ के AI हेल्पर वर्क ऐप इस्तेमाल नहीं कर सकते</string>
     <string name="exposure_disguise_access_desc_short">इन सूचनाओं को सादी सूचनाओं से बदलने के लिए ज़रूरी</string>
     <string name="exposure_disguise_post_short">Shelter को सूचनाएं दिखाने दें</string>
     <string name="exposure_disguise_post_desc_short">सादी कॉपी दिखाने के लिए ज़रूरी</string>
@@ -379,8 +379,8 @@
     <string name="exposure_contacts_search_short">निजी ऐप वर्क संपर्क खोजें</string>
     <string name="exposure_contacts_search_desc_short">निजी डायलर और मैसेज ऐप वर्क संपर्क ढूंढ सकते हैं</string>
     <string name="exposure_contacts_callerid_short">आने वाली कॉल पर वर्क नाम</string>
-    <string name="exposure_contacts_search_apps_desc_short">निजी ऐप जो इसके बंद रहने पर भी खोज सकते हैं</string>
-    <string name="exposure_contacts_callerid_apps_desc_short">निजी ऐप जो इसके बंद रहने पर भी नाम दिखा सकते हैं</string>
+    <string name="exposure_contacts_search_apps_desc_short">निजी ऐप जो खोज बंद होने पर भी वर्क संपर्क ढूंढ सकते हैं</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">निजी ऐप जो नाम बंद होने पर भी वर्क नाम दिखा सकते हैं</string>
 
     <!-- कौन झांक सकता है, पूरी सूची -->
     <string name="exposure_check_lead">वे ऐप जो आपके वर्क ऐप में झांक सकते हैं, और हर दरवाज़ा बंद करने का तरीका।</string>
@@ -388,7 +388,7 @@
     <string name="exposure_fix_listeners_desc_short">निजी ऐप अब वर्क सूचनाएं नहीं पढ़ सकते</string>
     <string name="exposure_screen_block_short">वर्क ऐप का स्क्रीन कैप्चर नहीं</string>
     <string name="exposure_widgets_short">होम स्क्रीन पर वर्क विजेट</string>
-    <string name="exposure_contacts_state_short">निजी खोज: %1$s · कॉल पर नाम: %2$s · कार: %3$s</string>
+    <string name="exposure_contacts_state_short">निजी ऐप को मिलते हैं: %1$s · कॉल पर नाम: %2$s · कार में: %3$s</string>
     <string name="exposure_door_remote_desc_short">किसी दूसरे व्यक्ति को यह फ़ोन देखने या चलाने देता है</string>
 
     <!-- लीक जांच -->

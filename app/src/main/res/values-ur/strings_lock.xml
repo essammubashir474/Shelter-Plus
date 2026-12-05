@@ -29,7 +29,7 @@
     <string name="lockplus_keep_separate">دفتری لاک ہمیشہ الگ رکھیں</string>
     <string name="lockplus_keep_separate_desc">دفتری پروفائل کو واپس فون کے ساتھ “ایک لاک” پر نہیں لایا جا سکتا۔ آٹو لاک یا زیادہ مضبوط لاک استعمال کرنے پر یہ خود آن ہو جاتا ہے، کیونکہ ورنہ Android انہیں فون کے لاک پر بھی لاگو کر دے گا۔</string>
     <string name="lockplus_keep_separate_desc_short">دفتری ایپس واپس فون کے لاک پر نہیں جا سکتیں</string>
-    <string name="lockplus_lock_now">دفتری پروفائل ابھی لاک کریں</string>
+    <string name="lockplus_lock_now">دفتری ایپس ابھی لاک کریں</string>
     <string name="lockplus_lock_now_desc">دفتری ایپس پھر سے دفتری PIN مانگیں گی۔ فون ان لاک ہی رہے گا۔</string>
     <string name="lockplus_locked">دفتری پروفائل لاک ہو گئی</string>
     <string name="lockplus_need_own_title">دفتری پروفائل کا اپنا لاک ہونا چاہیے</string>
@@ -85,7 +85,7 @@
     <string name="lockplus_strength_too_weak">آپ کا دفتری PIN اس سے کمزور ہے۔ اسے “اپنا دفتری لاک” سے بدلیں۔</string>
     <string name="lockplus_strength_change_now">آپ کا موجودہ دفتری PIN اس سے کمزور ہے۔ Android نیا PIN صرف تب مانگتا ہے جب اسے بدلا جائے۔ ابھی بدلیں؟</string>
     <string name="lockplus_strength_change_yes">بدلیں</string>
-    <string name="lockplus_pin_hours">کم از کم ہر اتنی دیر بعد PIN مانگیں…</string>
+    <string name="lockplus_pin_hours">دفتری PIN کتنی بار مانگا جائے</string>
     <string name="lockplus_pin_hours_default">72 گھنٹے (Android کا ڈیفالٹ)</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="one">%1$d گھنٹہ، چاہے فنگر پرنٹ یا چہرہ استعمال ہو</item>
@@ -100,14 +100,14 @@
     <string name="lockplus_shizuku_off_desc_short">اسے Shizuku ایپ میں شروع کریں، پھر واپس آئیں</string>
     <string name="lockplus_shizuku_allow">Shelter کو Shizuku استعمال کرنے دیں</string>
     <string name="lockplus_shizuku_allow_desc">ایک بار Shizuku آپ سے پوچھے گا</string>
-    <string name="lockplus_pause_now">دفتری پروفائل ابھی موقوف کریں</string>
+    <string name="lockplus_pause_now">دفتری ایپس ابھی موقوف کریں</string>
     <string name="lockplus_pause_now_desc">سسٹم کے “دفتری ایپس” سوئچ کی طرح: دفتری ایپس رک جاتی ہیں اور کوئی اطلاع نہیں بھیجتیں</string>
     <string name="lockplus_pause_now_desc_short">دفتری ایپس رک جاتی ہیں اور کوئی اطلاع نہیں بھیجتیں</string>
     <string name="lockplus_pause_confirm">دفتری پروفائل دوبارہ آن ہونے تک دفتری ایپس رکی رہیں گی اور کچھ نہیں بھیجیں گی؛ اگر اس کا اپنا لاک ہے تو دفتری PIN ڈالنے تک اس کی فائلیں بند رہیں گی۔ Shelter بند ہو جائے گا، کیونکہ موقوف ہونے پر وہ دفتری پروفائل تک نہیں پہنچ سکتا۔</string>
     <string name="lockplus_pause_yes">موقوف کریں</string>
-    <string name="lockplus_pause_at">روزانہ اس وقت موقوف کریں</string>
-    <string name="lockplus_resume_at">روزانہ اس وقت دوبارہ آن کریں</string>
-    <string name="lockplus_daily_at">روزانہ %1$s بجے</string>
+    <string name="lockplus_pause_at">روزانہ موقوف کریں</string>
+    <string name="lockplus_resume_at">روزانہ دوبارہ آن کریں</string>
+    <string name="lockplus_daily_at">%1$s بجے</string>
     <string name="lockplus_schedule_set">وقت چنیں</string>
     <string name="lockplus_schedule_needs_shizuku">محفوظ ہو گیا۔ یہ صرف تب کام کرتا ہے جب Shizuku چل رہا ہو اور Shelter اسے استعمال کر سکے؛ ورنہ اس وقت Shelter ایک اطلاع دکھاتا ہے۔</string>
     <string name="lockplus_resume_at_note">محفوظ ہو گیا۔ اگر دفتری پروفائل کا اپنا لاک ہے تو اس وقت آن کرنے سے پہلے Android دفتری PIN مانگے گا۔</string>
@@ -211,14 +211,14 @@
     <string name="lockplus_bio_action_shelter">فنگر پرنٹ کی دوبارہ اجازت دیں</string>
     <string name="lockplus_bio_action_worklock">دفتری لاک کی ترتیبات کھولیں</string>
 
-    <string name="lockplus_section_admin">ایڈمن بلاک کے پیغامات</string>
+    <string name="lockplus_section_admin">کچھ بلاک ہونے پر پیغام</string>
     <string name="lockplus_support">بلاک کیے گئے کاموں کی وضاحت</string>
     <string name="lockplus_support_desc">جب Shelter کا کوئی سوئچ کچھ بلاک کرتا ہے تو Android کہتا ہے: “%1$s”</string>
-    <string name="lockplus_support_edit">وضاحت بدلیں</string>
-    <string name="lockplus_support_edit_desc">آپ کا اپنا مختصر متن، 200 حروف تک۔ Shelter کا متن رکھنے کے لیے خالی چھوڑیں۔</string>
-    <string name="lockplus_support_edit_desc_short">آپ کا اپنا مختصر متن، یا Shelter کے متن کے لیے خالی</string>
+    <string name="lockplus_support_edit">پیغام بدلیں</string>
+    <string name="lockplus_support_edit_desc">اپنا پیغام لکھیں، 200 حروف تک۔ عام پیغام کے لیے خالی چھوڑیں۔</string>
+    <string name="lockplus_support_edit_desc_short">اپنا پیغام لکھیں، یا عام پیغام کے لیے خالی چھوڑیں</string>
     <string name="lockplus_support_edit_hint">مثلاً: جان بوجھ کر بند کیا گیا، Shelter دیکھیں</string>
-    <string name="lockplus_support_short_default">یہ Shelter Plus میں بند کیا گیا ہے۔ یہ دفتری پروفائل آپ خود سنبھالتے ہیں: بدلنے کے لیے Shelter کھولیں۔</string>
+    <string name="lockplus_support_short_default">یہ Shelter میں بند کیا گیا ہے۔ بدلنے کے لیے Shelter کھولیں۔</string>
     <string name="lockplus_support_long_default">یہ دفتری پروفائل Shelter Plus سنبھالتا ہے، ایک ایپ جو آپ نے خود انسٹال کی ہے اور خود کنٹرول کرتے ہیں۔ کوئی اور اسے نہیں سنبھالتا۔ جن پیغامات میں آپ کے “ایڈمن” یا “IT” کا ذکر ہو، ان کا مطلب وہ سوئچ ہے جو آپ نے Shelter میں آن کیا۔</string>
 
     <!-- "اس صفحے کی آٹومیشن" -->
@@ -243,4 +243,11 @@
     <string name="lockplus_resume_asked">دفتری پروفائل آن کرنے سے پہلے Android دفتری PIN مانگتا ہے</string>
     <string name="lockplus_pause_failed_title">دفتری پروفائل موقوف نہیں ہو سکی</string>
     <string name="lockplus_resume_failed_title">دفتری پروفائل دوبارہ آن نہیں ہو سکی</string>
+    <string name="lockplus_lock_now_needs_pin">پہلے دفتری PIN درکار ہے</string>
+    <string name="lockplus_pause_status_at">روزانہ %1$s بجے موقوف</string>
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="one">بہت زیادہ غلط کوڈز۔ %1$d سیکنڈ بعد دوبارہ کوشش کریں۔</item>
+        <item quantity="other">بہت زیادہ غلط کوڈز۔ %1$d سیکنڈ بعد دوبارہ کوشش کریں۔</item>
+    </plurals>
+    <string name="lockplus_support_desc_short">جب Shelter کچھ بلاک کرے تو Android آپ کا پیغام دکھاتا ہے</string>
 </resources>
