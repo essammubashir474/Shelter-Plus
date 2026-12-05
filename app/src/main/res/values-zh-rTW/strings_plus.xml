@@ -57,7 +57,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">尚未選擇</string>
     <string name="plus_and_more">以及另外 %1$d 個</string>
-    <string name="plus_no_work_apps">工作資料夾中還沒有應用程式。請先從「個人」分頁克隆一些應用程式。</string>
+    <string name="plus_no_work_apps">工作資料夾中還沒有應用程式。請先從「個人」分頁複製一些應用程式。</string>
     <string name="plus_work_unreachable">Shelter 目前無法連線到工作資料夾。請返回後再次開啟此頁面。</string>
     <string name="work_profile_reconnecting">正在重新連線到工作資料夾。連線後會重新開啟這個頁面。</string>
     <string name="plus_minutes_short">%1$d 分鐘</string>
@@ -181,7 +181,7 @@
     <string name="quarantine_notifications">禁用通知</string>
     <string name="quarantine_switches_note">相機和位置有各自的開關，位於「工作資料夾設定」&gt;「隱私與限制」。</string>
     <string name="quarantine_strict">新應用程式從嚴開始</string>
-    <string name="quarantine_strict_desc">從現在起安裝或克隆到工作資料夾的應用程式，一開始就會被拒絕使用相機、麥克風、位置和聯絡人。之後你可以逐一允許。</string>
+    <string name="quarantine_strict_desc">從現在起安裝或複製到工作資料夾的應用程式，一開始就會被拒絕使用相機、麥克風、位置和聯絡人。之後你可以逐一允許。</string>
     <string name="quarantine_lockdown">電話</string>
     <string name="policy_block_outgoing_calls">禁止工作應用程式撥出電話</string>
     <string name="policy_block_outgoing_calls_desc">工作應用程式無法撥打電話</string>
@@ -332,7 +332,7 @@
     <string name="stats_focus_minutes">專注時段分鐘數</string>
     <string name="stats_focus_sessions">專注時段</string>
     <string name="stats_mode_switches">模式切換</string>
-    <string name="stats_clones">克隆的應用程式</string>
+    <string name="stats_clones">複製的應用程式</string>
     <string name="stats_limits">達到每日限制</string>
     <string name="stats_quarantined">已隔離的不信任應用程式</string>
     <string name="stats_files">跨資料夾傳送的檔案</string>
@@ -356,7 +356,7 @@
     <string name="ach_shapeshifter">百變達人</string>
     <string name="ach_shapeshifter_desc">切換模式 10 次</string>
     <string name="ach_collector">收藏家</string>
-    <string name="ach_collector_desc">克隆 5 個應用程式</string>
+    <string name="ach_collector_desc">複製 5 個應用程式</string>
     <string name="ach_quarantine">守門人</string>
     <string name="ach_quarantine_desc">隔離一個不信任的應用程式</string>
     <string name="ach_limit">今天就到這裡</string>
@@ -390,18 +390,18 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">需要簡訊？</string>
     <string name="clone_sms_desc">%1$s 可以讀取簡訊。Android 絕不允許工作資料夾中的應用程式讀取簡訊，因此簡訊驗證碼在那裡不會自動填入。請開啟「工作應用程式的驗證碼」（雙帳號）以手動複製驗證碼，或將銀行和付款應用程式留在個人資料夾中。</string>
-    <string name="clone_sms_anyway">仍要克隆</string>
+    <string name="clone_sms_anyway">仍要複製</string>
     <plurals name="clone_done">
         <item quantity="other">%1$d 個應用程式已加入工作資料夾。</item>
     </plurals>
-    <string name="clone_some_failed">未克隆</string>
+    <string name="clone_some_failed">未複製</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">工作資料夾是第二個空間，每個應用程式在裡面都有自己的副本。這個副本可以登入不同的帳號：第二個 WhatsApp 號碼、工作用的 Instagram、第二個遊戲帳號、第二個司機帳號。</string>
     <string name="dual_whatsapp">第二個 WhatsApp</string>
     <string name="dual_whatsapp_missing">請先在個人資料夾中安裝 WhatsApp 或 WhatsApp Business</string>
     <string name="dual_step_clone">1. 將 %1$s 放入工作資料夾</string>
-    <string name="dual_step_clone_desc">輕觸即可克隆。你個人的 WhatsApp 不會受到影響。</string>
+    <string name="dual_step_clone_desc">輕觸即可將它複製過去。你個人的 WhatsApp 不會受到影響。</string>
     <string name="dual_step_done">1. %1$s 已在工作資料夾中</string>
     <string name="dual_step_done_desc">從「工作」分頁或帶有工作標誌的圖示開啟它。</string>
     <string name="dual_step_verify">2. 驗證第二個號碼</string>
@@ -424,7 +424,7 @@
     <string name="dual_set_none_all">你的手機上還沒有這些組合中的任何應用程式。</string>
     <string name="dual_set_all_there">你的這些應用程式都已在工作資料夾中</string>
     <string name="dual_set_offer">可新增：%1$s</string>
-    <string name="dual_clone_chosen">克隆</string>
+    <string name="dual_clone_chosen">複製應用程式</string>
     <string name="dual_labels">區分兩個副本</string>
     <string name="dual_labels_status">第二個副本的名稱和捷徑</string>
     <string name="dual_label_add">為工作副本命名</string>
@@ -563,10 +563,10 @@
     <string name="apps_new_dialog_show">給我看看</string>
     <string name="apps_rebuild">依清單重建工作資料夾</string>
     <string name="apps_rebuild_file">選擇應用程式清單</string>
-    <string name="apps_rebuild_file_desc">Shelter 匯出的清單（總覽、備份與說明）、Shelter Plus Switcher 應用程式儲存的清單（用於從原版 Shelter 轉移），或任何含有套件名稱的文字。清單上所有已安裝在你個人資料夾中的應用程式都會被克隆。</string>
+    <string name="apps_rebuild_file_desc">Shelter 匯出的清單（總覽、備份與說明）、Shelter Plus Switcher 應用程式儲存的清單（用於從原版 Shelter 轉移），或任何含有套件名稱的文字。清單上所有已安裝在你個人資料夾中的應用程式都會被複製到工作資料夾。</string>
     <string name="apps_rebuild_nothing">清單上的所有應用程式都已在工作資料夾中。</string>
     <string name="apps_rebuild_missing">這些應用程式在清單上，但沒有安裝在你的個人資料夾中。請先安裝它們（或直接安裝到工作資料夾中）：</string>
-    <string name="apps_rebuild_continue">克隆其他應用程式</string>
+    <string name="apps_rebuild_continue">複製其他應用程式</string>
     <string name="apps_defaults">工作資料夾中的預設應用程式</string>
     <string name="apps_default_browser">工作應用程式中開啟連結的瀏覽器</string>
     <string name="apps_default_mail">郵件應用程式</string>
@@ -575,7 +575,7 @@
     <string name="apps_default_none">工作資料夾中還沒有這類應用程式。</string>
     <string name="apps_stores">工作資料夾中的應用程式商店</string>
     <string name="apps_store_there">已在工作資料夾中</string>
-    <string name="apps_store_clone">已安裝在你的個人資料夾中：輕觸即可克隆</string>
+    <string name="apps_store_clone">已安裝在你的個人資料夾中：輕觸即可複製到工作資料夾</string>
     <string name="apps_store_get">未安裝：輕觸即可在工作資料夾的瀏覽器中開啟它的網站</string>
     <string name="apps_install">安裝</string>
     <string name="apps_from_link">從連結安裝</string>
@@ -663,6 +663,13 @@
     <string name="health_codes_desc">Shelter 需要通知存取權才能找到登入驗證碼。</string>
     <string name="health_battery">在背景執行</string>
     <string name="health_battery_desc">否則 Android 可能會停止 Shelter，自動化也會延遲執行。</string>
+    <string name="health_restart_ok">不需要重新啟動。</string>
+    <string name="health_usage_ok">已允許，用於離開後凍結、使用限制、不信任的應用程式和統計。</string>
+    <string name="health_listener_ok">已允許，用於你使用的手錶提醒和應用程式靜音功能。</string>
+    <string name="health_link_ok">已連線，手錶提醒會持續送達。</string>
+    <string name="health_notifications_ok">已允許，用於驗證碼、手錶提醒、更新和報告。</string>
+    <string name="health_codes_ok">已允許，Shelter 可以找到登入驗證碼。</string>
+    <string name="health_battery_ok">已允許，Shelter 會持續執行，自動化也會準時執行。</string>
     <string name="health_errors">過去一天的錯誤</string>
     <string name="health_errors_none">無。</string>
     <plurals name="health_errors_some">
@@ -684,22 +691,22 @@
     <string name="help_freezing">凍結的作用</string>
     <string name="help_freezing_desc">以及它和暫停有什麼不同</string>
     <string name="help_freezing_text">已凍結的應用程式會被完全停用：它無法執行、無法顯示通知，並會從主畫面上消失，直到你解凍它為止。它的資料會保留。\n\n已暫停的應用程式會保留圖示，但無法開啟，也不會發出任何通知。\n\n凍結是 Android 上阻止應用程式在背景追蹤你或耗電的最強力方式。</string>
-    <string name="help_cloning">克隆應用程式</string>
+    <string name="help_cloning">複製應用程式</string>
     <string name="help_cloning_desc">將應用程式放入工作資料夾</string>
-    <string name="help_cloning_text">克隆會在工作資料夾中放入一份獨立的應用程式副本。兩份副本是同一個應用程式，只儲存一次，但各自擁有自己的資料，並可以登入不同的帳號。\n\n如果手機的安裝程式拒絕安裝（部分 Honor 和華為手機），請在設定中開啟「使用 Shizuku 複製應用程式」。</string>
+    <string name="help_cloning_text">複製應用程式會在工作資料夾中放入它的第二份獨立副本。兩份副本是同一個應用程式，只儲存一次，但各自擁有自己的資料，並可以登入不同的帳號。\n\n如果手機的安裝程式拒絕安裝（部分 Honor 和華為手機），請在設定中開啟「使用 Shizuku 複製應用程式」。</string>
     <string name="help_guides">指南</string>
     <string name="help_keyboard">工作資料夾中的鍵盤</string>
     <string name="help_keyboard_desc">工作應用程式使用自己的鍵盤清單</string>
-    <string name="help_keyboard_text">將鍵盤應用程式克隆到工作資料夾中，然後前往「設定」&gt;「系統」&gt;「語言與輸入設定」&gt;「工作資料夾」&gt;「工作鍵盤」：開啟它，並在工作應用程式中選用它。如果有 Shizuku，鍵盤應用程式管理頁面上的鍵盤小幫手會替你完成這些步驟。</string>
+    <string name="help_keyboard_text">將鍵盤應用程式複製到工作資料夾中，然後前往「設定」&gt;「系統」&gt;「語言與輸入設定」&gt;「工作資料夾」&gt;「工作鍵盤」：開啟它，並在工作應用程式中選用它。如果有 Shizuku，鍵盤應用程式管理頁面上的鍵盤小幫手會替你完成這些步驟。</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">它是什麼，以及為什麼某些功能需要它</string>
-    <string name="help_shizuku_text">Shizuku 是一款免費應用程式，能讓其他應用程式在你的許可下執行一些系統指令，而不需要 root。Shelter 用它來在不經過系統安裝程式的情況下克隆應用程式、將 APK 檔案安裝到工作資料夾、在工作資料夾內授予自己各種存取權，以及停用個人應用程式。\n\n在沒有 root 的情況下，Shizuku 需要透過「無線偵錯」啟動，這需要 Wi-Fi，而且每次重新啟動手機後都必須再啟動一次。</string>
+    <string name="help_shizuku_text">Shizuku 是一款免費應用程式，能讓其他應用程式在你的許可下執行一些系統指令，而不需要 root。Shelter 用它來在不經過系統安裝程式的情況下複製應用程式、將 APK 檔案安裝到工作資料夾、在工作資料夾內授予自己各種存取權，以及停用個人應用程式。\n\n在沒有 root 的情況下，Shizuku 需要透過「無線偵錯」啟動，這需要 Wi-Fi，而且每次重新啟動手機後都必須再啟動一次。</string>
     <string name="help_screenshots">兩個資料夾之間的螢幕截圖與檔案</string>
     <string name="help_screenshots_desc">同步、分享、檔案穿梭</string>
     <string name="help_screenshots_text">• 「複製工作螢幕截圖」會將工作應用程式的螢幕截圖複製到你的相簿和剪貼簿。\n• 「傳送到工作 / 個人資料夾」會出現在每個分享選單中。\n• 檔案穿梭會在每個資料夾的「檔案」應用程式中顯示另一個資料夾的檔案。\n• 「檔案」（「Plus」分頁）新增了資料夾同步、移動資料夾，以及分享選單中的工作應用程式。</string>
     <string name="help_switching">從原版 Shelter 轉移</string>
     <string name="help_switching_desc">轉移過來，並保留你的應用程式和資料</string>
-    <string name="help_switching_text">原版 Shelter 和 Shelter Plus 使用不同的金鑰簽署，因此 Android 無法將其中一個更新成另一個，而且工作資料夾屬於建立它的應用程式。\n\n1. 在原版 Shelter 中匯出工作應用程式清單（如果有這項功能），或自行記下；將需要的檔案從工作資料夾中複製出來。\n2. 移除工作資料夾（「設定」&gt;「帳戶」&gt;「工作資料夾」&gt;「移除」）。\n3. 解除安裝原版 Shelter，然後安裝 Shelter Plus。\n4. 設定好 Shelter Plus 後，前往「Plus」分頁 &gt;「應用程式」&gt;「依清單重建工作資料夾」，即可一次克隆清單上的所有應用程式。\n\n舊工作應用程式內的資料（聊天記錄、登入狀態）在沒有 root 的情況下，任何應用程式都無法搬移；請重新登入，或使用各應用程式自己的備份功能。</string>
+    <string name="help_switching_text">原版 Shelter 和 Shelter Plus 使用不同的金鑰簽署，因此 Android 無法將其中一個更新成另一個，而且工作資料夾屬於建立它的應用程式。\n\n1. 在原版 Shelter 中匯出工作應用程式清單（如果有這項功能），或自行記下；將需要的檔案從工作資料夾中複製出來。\n2. 移除工作資料夾（「設定」&gt;「帳戶」&gt;「工作資料夾」&gt;「移除」）。\n3. 解除安裝原版 Shelter，然後安裝 Shelter Plus。\n4. 設定好 Shelter Plus 後，前往「Plus」分頁 &gt;「應用程式」&gt;「依清單重建工作資料夾」，即可一次複製清單上的所有應用程式。\n\n舊工作應用程式內的資料（聊天記錄、登入狀態）在沒有 root 的情況下，任何應用程式都無法搬移；請重新登入，或使用各應用程式自己的備份功能。</string>
     <string name="help_limits">Android 不允許的事</string>
     <string name="help_limits_desc">Shelter 做不到的事，以及原因</string>
     <string name="help_limits_text">• 多個工作資料夾：Android 只允許一個。模式是最接近的替代方案。\n• 工作資料夾中的簡訊：Android 11 以上版本完全不允許。請使用驗證碼轉發。\n• 在資料夾之間連同資料一起搬移應用程式：需要 root。\n• 在工作資料夾內使用 SD 卡和 USB 隨身碟：個人擁有的手機無法使用。\n• 像系統的工作開關一樣暫停整個資料夾：改為提供全部凍結。\n• 為工作應用程式封鎖簡訊或 USB 檔案傳輸：僅限公司擁有的手機。</string>
@@ -709,7 +716,7 @@
     <string name="help_tips_all">閱讀所有提示</string>
     <string-array name="plus_tips">
         <item>將工作應用程式向左滑動可凍結，向右滑動可開啟。</item>
-        <item>長按應用程式可選取多個，一次凍結、克隆或分組。</item>
+        <item>長按應用程式可選取多個，一次凍結、複製或分組。</item>
         <item>模式可以切換整組應用程式：試試平日用「工作」，星期六用「週末」。</item>
         <item>將必須安裝但不信任的應用程式加入「不信任的應用程式」：它會失去相機、麥克風和位置權限，以及背景網路。</item>
         <item>開啟「複製驗證碼」，即可在工作資料夾中驗證第二個 WhatsApp。</item>
@@ -911,7 +918,7 @@
     <string name="netplus_soft_cutoff">應用程式斷網時繼續過濾</string>
     <string name="netplus_soft_cutoff_desc">這樣一來，被切斷網路的應用程式只會無法查詢網域名稱，封鎖效果較弱：它們仍可透過固定位址、自有的加密 DNS、某個工作應用程式不久前剛查詢過的名稱，或已經建立的連線連上伺服器。</string>
     <string name="look_simple">簡易檢視</string>
-    <string name="look_simple_desc">「Plus」分頁只會顯示日常功能。其他功能都會留在原處，關閉此選項後就會重新出現。</string>
+    <string name="look_simple_desc">應用程式清單只顯示名稱，「Plus」分頁上的群組一開始是收合的。不會移除任何內容：關閉此選項即可再次看到所有內容。</string>
     <string name="hub_show_all">顯示所有功能</string>
     <string name="hub_show_all_desc">簡易檢視已開啟。輕觸即可查看所有內容。</string>
     <string name="api_events">通知自動化應用程式發生了什麼事</string>

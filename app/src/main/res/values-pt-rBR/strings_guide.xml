@@ -61,10 +61,10 @@
     <string name="guide_goal_strict_on_short">Ativado para você: apps novos sem câmera, microfone e localização</string>
     <string name="guide_goal_optional_note">Estes passos não têm nada para marcar. Veja-os quando quiser.</string>
 
-    <string name="guide_step_dual">Clonar o app no perfil de trabalho</string>
+    <string name="guide_step_dual">Copiar o app para o perfil de trabalho</string>
     <string name="guide_step_dual_desc">Duas contas: WhatsApp, Telegram e outros apps com um toque</string>
     <string name="guide_step_apps">Colocar os apps no perfil de trabalho</string>
-    <string name="guide_step_apps_desc">Clone-os dos seus apps pessoais ou instale-os de uma loja</string>
+    <string name="guide_step_apps_desc">Copie-os dos seus apps pessoais ou instale-os de uma loja</string>
     <string name="guide_step_codes">Códigos de verificação</string>
     <string name="guide_step_codes_desc">Apps de trabalho não leem SMS: deixe o Shelter mostrar o código das suas mensagens pessoais</string>
     <string name="guide_step_codes_desc_short">O Shelter mostra códigos SMS das suas mensagens pessoais</string>
@@ -175,7 +175,7 @@
         <item quantity="many">%d permissões recusadas</item>
         <item quantity="other">%d permissões recusadas</item>
     </plurals>
-    <string name="guide_pack_clone">No seu perfil pessoal. Toque para cloná-lo no perfil de trabalho.</string>
+    <string name="guide_pack_clone">No seu perfil pessoal. Toque para copiá-lo para o perfil de trabalho.</string>
     <string name="guide_pack_get">Não instalado. Toque para obtê-lo na loja de apps do perfil de trabalho.</string>
     <string name="guide_pack_get_manual">Não instalado. Instale-o pela loja de apps na aba Trabalho e depois volte.</string>
     <string name="guide_pack_extra">Adicionado por você. %1$s</string>
@@ -535,7 +535,7 @@
     <string name="guide_perm_network_state">Ver a rede</string>
     <string name="guide_perm_network_state_why">Para saber se uma VPN ou o Wi-Fi está ativado, para as configurações de rede e as regras</string>
     <string name="guide_perm_install">Instalar apps</string>
-    <string name="guide_perm_install_why">Para clonar apps no perfil de trabalho e instalar as atualizações do próprio Shelter</string>
+    <string name="guide_perm_install_why">Para copiar apps para o perfil de trabalho e instalar as atualizações do próprio Shelter</string>
     <string name="guide_perm_delete">Remover apps</string>
     <string name="guide_perm_delete_why">Para remover apps do perfil de trabalho quando você pede</string>
     <string name="guide_perm_calendar">Agenda</string>
@@ -569,5 +569,5 @@
     <string name="guide_perm_apps">Lista de apps</string>
     <string name="guide_perm_apps_why">Alguns celulares (MIUI, MagicOS) escondem a lista de apps atrás desta permissão; o Shelter precisa dela para mostrar seus apps</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">Só se você usar o Shizuku: para os extras que precisam dele, como clonar sem confirmação</string>
+    <string name="guide_perm_shizuku_why">Só se você usar o Shizuku: para os extras que precisam dele, como copiar apps sem confirmação</string>
 </resources>

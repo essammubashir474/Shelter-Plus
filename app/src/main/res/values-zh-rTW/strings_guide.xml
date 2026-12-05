@@ -58,10 +58,10 @@
     <string name="guide_goal_strict_on_short">已為你開啟：新應用程式無法使用相機、麥克風或位置</string>
     <string name="guide_goal_optional_note">這些步驟沒有可勾選的項目，隨時想看再看就好。</string>
 
-    <string name="guide_step_dual">將應用程式克隆到工作資料夾</string>
+    <string name="guide_step_dual">將應用程式複製到工作資料夾</string>
     <string name="guide_step_dual_desc">雙帳號：WhatsApp、Telegram 等應用程式，輕觸一下即可</string>
     <string name="guide_step_apps">把應用程式放進工作資料夾</string>
-    <string name="guide_step_apps_desc">從個人應用程式克隆，或從應用程式商店安裝</string>
+    <string name="guide_step_apps_desc">從個人應用程式複製，或從應用程式商店安裝</string>
     <string name="guide_step_codes">驗證碼</string>
     <string name="guide_step_codes_desc">工作應用程式無法讀取簡訊：讓 Shelter 顯示你個人訊息中的驗證碼</string>
     <string name="guide_step_codes_desc_short">Shelter 會顯示你個人訊息中的簡訊驗證碼</string>
@@ -166,7 +166,7 @@
     <plurals name="guide_pack_refused">
         <item quantity="other">已拒絕 %d 項權限</item>
     </plurals>
-    <string name="guide_pack_clone">在你的個人資料夾中。輕觸即可將它克隆到工作資料夾。</string>
+    <string name="guide_pack_clone">在你的個人資料夾中。輕觸即可將它複製到工作資料夾。</string>
     <string name="guide_pack_get">尚未安裝。輕觸即可從工作資料夾的應用程式商店取得。</string>
     <string name="guide_pack_get_manual">尚未安裝。請從「工作」分頁中的應用程式商店安裝，然後再回來。</string>
     <string name="guide_pack_extra">由你新增。%1$s</string>
@@ -498,7 +498,7 @@
     <string name="guide_perm_network_state">查看網路狀態</string>
     <string name="guide_perm_network_state_why">用來判斷 VPN 或 Wi-Fi 是否開啟，供網路設定和規則使用</string>
     <string name="guide_perm_install">安裝應用程式</string>
-    <string name="guide_perm_install_why">用來將應用程式克隆到工作資料夾，以及安裝 Shelter 本身的更新</string>
+    <string name="guide_perm_install_why">用來將應用程式複製到工作資料夾，以及安裝 Shelter 本身的更新</string>
     <string name="guide_perm_delete">移除應用程式</string>
     <string name="guide_perm_delete_why">在你要求時從工作資料夾移除應用程式</string>
     <string name="guide_perm_calendar">日曆</string>
@@ -532,5 +532,5 @@
     <string name="guide_perm_apps">應用程式清單</string>
     <string name="guide_perm_apps_why">部分手機（MIUI、MagicOS）把應用程式清單藏在這項權限後面；Shelter 需要它才能顯示你的應用程式</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">只在你使用 Shizuku 時：用於需要它的額外功能，例如不經提示直接克隆</string>
+    <string name="guide_perm_shizuku_why">只在你使用 Shizuku 時：用於需要它的額外功能，例如不經提示直接複製應用程式</string>
 </resources>

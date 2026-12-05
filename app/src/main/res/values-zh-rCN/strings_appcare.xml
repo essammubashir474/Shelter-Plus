@@ -216,16 +216,16 @@
     <string name="appcare_fix_payment_on">已就绪。点按即可打开「感应式付款」。</string>
 
     <!-- 克隆之前 -->
-    <string name="appcare_clone">克隆之前</string>
+    <string name="appcare_clone">复制之前</string>
     <string name="appcare_advice_toggle">应用本身支持双账号时提醒我</string>
-    <string name="appcare_advice_toggle_desc">WhatsApp、Telegram、Instagram 等应用无需克隆就能登录第二个账号。克隆它们之前，Shelter 会提醒你。</string>
-    <string name="appcare_advice_title">你需要克隆吗？</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp、Telegram、Instagram 等应用无需在工作资料中放一个副本，就能登录第二个账号。复制它们之前，Shelter 会提醒你。</string>
+    <string name="appcare_advice_title">你需要副本吗？</string>
     <plurals name="appcare_advice_text">
         <item quantity="other">以下应用本身就能登录第二个账号：\n\n%1$s\n\n不过，如果你想让每个账号有各自的联系人、冻结其中一个，或者让第二个账号远离你的个人文件和照片，在工作资料中放一个副本仍然更好。</item>
     </plurals>
-    <string name="appcare_advice_clone">仍然克隆</string>
-    <string name="appcare_advice_stop_asking">克隆，不再询问</string>
-    <string name="appcare_advice_off">Shelter 不会再询问。要重新开启：Plus 标签页 →「应用」→「更新、清理与电池」→「克隆之前」。</string>
+    <string name="appcare_advice_clone">仍然复制</string>
+    <string name="appcare_advice_stop_asking">复制，不再询问</string>
+    <string name="appcare_advice_off">Shelter 不会再询问。要重新开启：Plus 标签页 →「应用」→「更新、清理与电池」→「复制之前」。</string>
     <string name="appcare_advice_whatsapp">一个应用中两个账号：「设置」→ 你名字旁边的箭头 →「添加账号」（需要第二个号码）</string>
     <string name="appcare_advice_telegram">最多三个账号（Premium 可以更多）：菜单 → 你名字旁边的箭头 →「添加账号」</string>
     <string name="appcare_advice_instagram">最多五个账号：你的主页 → 顶部的用户名 →「添加账号」</string>
@@ -262,8 +262,8 @@
     <string name="appcare_fix_text_desc_short">小米 HyperOS 和 MIUI 14：选择文字时不再崩溃</string>
     <string name="appcare_fix_bank_short">应用一打开就关闭</string>
     <string name="appcare_fix_bank_desc_short">有些银行应用需要个人资料中有副本。需要 Shizuku</string>
-    <string name="appcare_advice_toggle_short">不需要克隆时提醒我</string>
-    <string name="appcare_advice_toggle_desc_short">许多聊天应用无需克隆就能登录第二个账号</string>
+    <string name="appcare_advice_toggle_short">不需要副本时提醒我</string>
+    <string name="appcare_advice_toggle_desc_short">许多聊天应用无需复制应用就能登录第二个账号</string>
 
     <!-- 应用 -->
     <plurals name="apps_status_new">

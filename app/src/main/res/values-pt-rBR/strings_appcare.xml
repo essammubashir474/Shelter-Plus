@@ -234,18 +234,18 @@
     <string name="appcare_fix_payment_on">Pronto. Toque para abrir Pagamentos por aproximação.</string>
 
     <!-- antes de clonar -->
-    <string name="appcare_clone">Antes de clonar</string>
+    <string name="appcare_clone">Antes de copiar</string>
     <string name="appcare_advice_toggle">Avisar quando um app aceita duas contas sozinho</string>
-    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram e outros aceitam uma segunda conta sem clone. O Shelter avisa isso antes de cloná-los.</string>
-    <string name="appcare_advice_title">Você precisa de um clone?</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram e outros aceitam uma segunda conta sem uma cópia no perfil de trabalho. O Shelter avisa isso antes de copiá-los.</string>
+    <string name="appcare_advice_title">Você precisa de uma cópia?</string>
     <plurals name="appcare_advice_text">
         <item quantity="one">Este app aceita uma segunda conta sozinho:\n\n%1$s\n\nUma cópia no perfil de trabalho ainda é melhor se você quiser contatos separados para cada conta, suspender uma delas ou manter a segunda conta longe dos seus arquivos e fotos pessoais.</item>
         <item quantity="many">Estes apps aceitam uma segunda conta sozinhos:\n\n%1$s\n\nUma cópia no perfil de trabalho ainda é melhor se você quiser contatos separados para cada conta, suspender uma delas ou manter a segunda conta longe dos seus arquivos e fotos pessoais.</item>
         <item quantity="other">Estes apps aceitam uma segunda conta sozinhos:\n\n%1$s\n\nUma cópia no perfil de trabalho ainda é melhor se você quiser contatos separados para cada conta, suspender uma delas ou manter a segunda conta longe dos seus arquivos e fotos pessoais.</item>
     </plurals>
-    <string name="appcare_advice_clone">Clonar mesmo assim</string>
-    <string name="appcare_advice_stop_asking">Clonar e não perguntar de novo</string>
-    <string name="appcare_advice_off">O Shelter não vai perguntar de novo. Para ativar de novo: Plus, Apps, Atualizações, limpeza e bateria, Antes de clonar.</string>
+    <string name="appcare_advice_clone">Copiar mesmo assim</string>
+    <string name="appcare_advice_stop_asking">Copiar e não perguntar de novo</string>
+    <string name="appcare_advice_off">O Shelter não vai perguntar de novo. Para ativar de novo: Plus, Apps, Atualizações, limpeza e bateria, Antes de copiar.</string>
     <string name="appcare_advice_whatsapp">duas contas em um app: Configurações, a seta ao lado do seu nome, Adicionar conta (precisa de um segundo número)</string>
     <string name="appcare_advice_telegram">até três contas (mais com o Premium): o menu, a seta ao lado do seu nome, Adicionar conta</string>
     <string name="appcare_advice_instagram">até cinco contas: seu perfil, seu nome de usuário no topo, Adicionar conta</string>
@@ -282,8 +282,8 @@
     <string name="appcare_fix_text_desc_short">Xiaomi HyperOS e MIUI 14: sem travar ao selecionar texto</string>
     <string name="appcare_fix_bank_short">O app fecha na hora</string>
     <string name="appcare_fix_bank_desc_short">Alguns bancos exigem uma cópia no lado pessoal. Precisa do Shizuku</string>
-    <string name="appcare_advice_toggle_short">Avisar se não precisar de clone</string>
-    <string name="appcare_advice_toggle_desc_short">Muitos apps de mensagens aceitam uma segunda conta sem clone</string>
+    <string name="appcare_advice_toggle_short">Avisar se não precisar de cópia</string>
+    <string name="appcare_advice_toggle_desc_short">Muitos apps de mensagens aceitam uma segunda conta sem copiar o app</string>
 
     <!-- Apps -->
     <plurals name="apps_status_new">

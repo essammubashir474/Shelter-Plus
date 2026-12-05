@@ -216,16 +216,16 @@
     <string name="appcare_fix_payment_on">已就緒。輕觸即可開啟「感應付款」。</string>
 
     <!-- 克隆之前 -->
-    <string name="appcare_clone">克隆之前</string>
+    <string name="appcare_clone">複製之前</string>
     <string name="appcare_advice_toggle">應用程式本身支援雙帳號時提醒我</string>
-    <string name="appcare_advice_toggle_desc">WhatsApp、Telegram、Instagram 等應用程式不需要克隆就能使用第二個帳號。Shelter 會在克隆它們之前告訴你。</string>
-    <string name="appcare_advice_title">你需要克隆嗎？</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp、Telegram、Instagram 等應用程式不需要在工作資料夾中放一份副本，就能使用第二個帳號。Shelter 會在複製它們之前告訴你。</string>
+    <string name="appcare_advice_title">你需要副本嗎？</string>
     <plurals name="appcare_advice_text">
         <item quantity="other">這些應用程式本身就能使用第二個帳號：\n\n%1$s\n\n不過，如果你希望每個帳號有各自的聯絡人、想凍結其中一個，或想讓第二個帳號遠離你的個人檔案和相片，在工作資料夾中放一份副本還是比較好。</item>
     </plurals>
-    <string name="appcare_advice_clone">仍要克隆</string>
-    <string name="appcare_advice_stop_asking">克隆，不再詢問</string>
-    <string name="appcare_advice_off">Shelter 不會再詢問。如要重新開啟：「Plus」分頁 &gt;「應用程式」&gt;「更新、清理與電池」&gt;「克隆之前」。</string>
+    <string name="appcare_advice_clone">仍要複製</string>
+    <string name="appcare_advice_stop_asking">複製，不再詢問</string>
+    <string name="appcare_advice_off">Shelter 不會再詢問。如要重新開啟：「Plus」分頁 &gt;「應用程式」&gt;「更新、清理與電池」&gt;「複製之前」。</string>
     <string name="appcare_advice_whatsapp">一個應用程式中兩個帳號：「設定」&gt; 你名字旁的箭頭 &gt;「新增帳號」（需要第二個電話號碼）</string>
     <string name="appcare_advice_telegram">最多三個帳號（Premium 可以更多）：選單 &gt; 你名字旁的箭頭 &gt;「新增帳號」</string>
     <string name="appcare_advice_instagram">最多五個帳號：你的個人檔案 &gt; 頂端的使用者名稱 &gt;「新增帳號」</string>
@@ -262,8 +262,8 @@
     <string name="appcare_fix_text_desc_short">小米 HyperOS 和 MIUI 14：選取文字時不再當機</string>
     <string name="appcare_fix_bank_short">應用程式立刻關閉</string>
     <string name="appcare_fix_bank_desc_short">有些銀行應用程式需要個人資料夾中的副本。需要 Shizuku</string>
-    <string name="appcare_advice_toggle_short">不需要克隆時提醒我</string>
-    <string name="appcare_advice_toggle_desc_short">許多聊天應用程式不需克隆就能使用第二個帳號</string>
+    <string name="appcare_advice_toggle_short">不需要副本時提醒我</string>
+    <string name="appcare_advice_toggle_desc_short">許多聊天應用程式不需複製應用程式就能使用第二個帳號</string>
 
     <!-- 簡短文字：應用程式 -->
     <plurals name="apps_status_new">
