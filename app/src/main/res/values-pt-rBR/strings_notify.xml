@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">As respostas funcionam nas cópias do perfil pessoal. Ative também \"Mostrar notificações de trabalho no perfil pessoal\".</string>
     <string name="fn_car">Android Auto e relógios</string>
     <string name="fn_car_desc">O que funciona onde</string>
-    <string name="fn_car_explain">Smartwatches (Wear OS, Galaxy Watch, a maioria dos relógios fitness) mostram as cópias com o botão Responder.\n\nO Android Auto lê as mensagens em voz alta e deixa você responder por voz. Ele só mostra mensagens de apps instalados pela Play Store, então, para o Shelter Plus, ative \"Fontes desconhecidas\" nas configurações para desenvolvedores do Android Auto (toque dez vezes no número da versão dele para vê-las).\n\nSuas respostas saem pelo próprio botão Responder do app de trabalho, e só enquanto os dois perfis estão conectados (\"Sincronizar capturas de tela do trabalho\").</string>
+    <string name="fn_car_explain">Smartwatches (Wear OS, Galaxy Watch, a maioria dos relógios fitness) mostram as cópias com o botão Responder.\n\nO Android Auto lê as mensagens em voz alta e deixa você responder por voz. Ele só mostra mensagens de apps instalados pela Play Store, então, para o Shelter Plus, ative \"Fontes desconhecidas\" nas configurações para desenvolvedores do Android Auto (toque dez vezes no número da versão dele para vê-las).\n\nSuas respostas saem pelo próprio botão Responder do app de trabalho, e só enquanto os dois perfis estão conectados (\"Copiar capturas de tela do trabalho\").</string>
     <string name="fn_reply_me">Você</string>
     <string name="fn_reply_label">Responder</string>
     <string name="fn_reply_read">Marcar como lida</string>
@@ -63,6 +63,7 @@
     <string name="fn_away">Resposta fora do expediente</string>
     <string name="fn_away_on">Responder conversas de trabalho automaticamente</string>
     <string name="fn_away_on_hours">Fora do horário de trabalho (%1$s), as conversas nos apps escolhidos recebem sua resposta uma vez.</string>
+    <string name="fn_away_on_hours_short">Fora do horário, conversas nos apps escolhidos recebem uma resposta</string>
     <string name="fn_away_on_always">Você está ausente: as conversas nos apps escolhidos recebem sua resposta uma vez, a qualquer hora.</string>
     <string name="fn_away_text">Sua resposta</string>
     <string name="fn_away_text_hint">Já saí do trabalho e respondo amanhã.</string>
@@ -89,6 +90,7 @@
         <item quantity="many">%d respostas enviadas hoje. Toque para ver as últimas.</item>
         <item quantity="other">%d respostas enviadas hoje. Toque para ver as últimas.</item>
     </plurals>
+    <string name="fn_away_log_none_today">Nenhuma enviada hoje. Toque para ver as últimas.</string>
     <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
     <string name="fn_away_log_empty">Nenhuma resposta enviada ainda.</string>
     <string name="fn_away_desc">Funciona com apps cujas notificações têm um botão Responder (WhatsApp, Telegram, Signal, Teams, Slack e a maioria dos apps de conversa). Nada é enviado enquanto você está no trabalho.</string>
@@ -107,7 +109,7 @@
     </plurals>
     <string name="fn_call_bad">Problemas</string>
     <string name="fn_call_warn">Vale conferir</string>
-    <string name="fn_call_ok">Em ordem</string>
+    <string name="fn_call_ok">Tudo certo</string>
     <string name="fn_call_info">Bom saber</string>
     <string name="fn_call_more">Mais</string>
     <string name="fn_call_again">Verificar de novo</string>
@@ -136,7 +138,7 @@
     <string name="fn_chk_fsi_bad">Não pode mostrar a tela de chamada</string>
     <string name="fn_chk_fsi_bad_desc">As chamadas só aparecem como uma notificação pequena. Toque para permitir notificações em tela cheia para ele.</string>
     <string name="fn_chk_fsi_none">Não pede a tela de chamada</string>
-    <string name="fn_chk_fsi_none_desc">Este app mostra as chamadas do jeito dele.</string>
+    <string name="fn_chk_fsi_none_desc">Este app mostra as chamadas do jeito dele</string>
     <string name="fn_chk_channel_never">Nenhuma chamada vista ainda</string>
     <string name="fn_chk_channel_never_desc">Peça para alguém ligar para você por este app e verifique de novo: assim o Shelter vê como as chamadas dele chegam.</string>
     <string name="fn_chk_channel_seen">Uma chamada foi vista</string>
@@ -150,8 +152,8 @@
     <string name="fn_chk_background_bad">Restrito em segundo plano</string>
     <string name="fn_chk_background_bad_desc">O Android o interrompe quando ele não está na tela, então as chamadas não chegam. Toque para tirar a restrição.</string>
     <string name="fn_chk_battery_ok">Sem otimização de bateria</string>
-    <string name="fn_chk_battery_warn">Com otimização de bateria</string>
-    <string name="fn_chk_battery_warn_desc">As chamadas podem chegar atrasadas enquanto o celular dorme. Toque, encontre o app na lista do perfil de trabalho e escolha \"Não otimizar\".</string>
+    <string name="fn_chk_battery_warn">A economia de bateria pode atrasar chamadas</string>
+    <string name="fn_chk_battery_warn_desc">Toque, encontre o app e escolha \"Não otimizar\". Senão, as chamadas podem chegar atrasadas enquanto o celular dorme.</string>
     <string name="fn_chk_overlay_ok">Pode aparecer sobre outros apps</string>
     <string name="fn_chk_overlay_warn">Não pode aparecer sobre outros apps</string>
     <string name="fn_chk_overlay_warn_desc">Alguns mensageiros precisam disso para mostrar a tela de chamada. Toque para permitir.</string>
@@ -162,11 +164,11 @@
     <string name="fn_chk_dnd_ok">O Não perturbe está desativado</string>
     <string name="fn_chk_dnd_on">O Não perturbe está ativado</string>
     <string name="fn_chk_dnd_on_desc">As chamadas de apps de trabalho podem ficar em silêncio, a menos que o app tenha permissão para passar. Toque para ver as configurações.</string>
-    <string name="fn_chk_maker">Regras de bateria de %1$s</string>
-    <string name="fn_chk_maker_desc">Os fabricantes adicionam regras de bateria próprias que o Android não consegue informar. Toque para ver os passos para o seu celular.</string>
+    <string name="fn_chk_maker">Regras extras de bateria em celulares %1$s</string>
+    <string name="fn_chk_maker_desc">Toque para ver os passos para o seu celular. Essas regras podem bloquear chamadas, e o Android não as vê.</string>
 
     <!-- Um som de trabalho -->
-    <string name="fn_sound">Um som de trabalho</string>
+    <string name="fn_sound">Sons de trabalho</string>
     <string name="fn_sound_notification">Som de notificação do trabalho</string>
     <string name="fn_sound_ringtone">Toque do trabalho</string>
     <string name="fn_sound_loading">…</string>
@@ -219,7 +221,7 @@
         <item quantity="other">%d nomes ou palavras</item>
     </plurals>
     <string name="fn_digest_on_short">Entregar juntas</string>
-    <string name="fn_digest_on_desc_short">Guardadas e depois entregues juntas às %1$s</string>
+    <string name="fn_digest_on_desc_short">Retidas e depois mostradas juntas às %1$s</string>
     <string name="fn_digest_silent_desc_short">Assim as notificações dele ficam quietas até chegarem juntas</string>
     <string name="fn_away_groups_desc_short">Desativado: só conversas com uma pessoa recebem a resposta</string>
     <string name="fn_media_on_short">Música do trabalho nos players</string>
@@ -238,5 +240,10 @@
         <item quantity="one">%d verificação aprovada</item>
         <item quantity="many">%d verificações aprovadas</item>
         <item quantity="other">%d verificações aprovadas</item>
+    </plurals>
+    <plurals name="fn_call_info_n">
+        <item quantity="one">%d coisa para saber</item>
+        <item quantity="many">%d coisas para saber</item>
+        <item quantity="other">%d coisas para saber</item>
     </plurals>
 </resources>

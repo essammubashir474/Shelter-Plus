@@ -21,8 +21,18 @@
     <!-- 42: listas de filtros -->
     <string name="netx_lists">Listas de filtros</string>
     <string name="netx_lists_choose">Elegir las listas</string>
+    <plurals name="netx_lists_summary_n">
+        <item quantity="one">%1$s. Bloquea cerca de %2$s sitio.</item>
+        <item quantity="many">%1$s. Bloquea cerca de %2$s sitios.</item>
+        <item quantity="other">%1$s. Bloquea cerca de %2$s sitios.</item>
+    </plurals>
     <string name="netx_lists_none">No hay ninguna lista elegida: el filtro solo bloquea los nombres que bloqueaste tú.</string>
     <string name="netx_lists_not_yet">(aún no descargada)</string>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="one">(cerca de %1$d dominio)</item>
+        <item quantity="many">(cerca de %1$d dominios)</item>
+        <item quantity="other">(cerca de %1$d dominios)</item>
+    </plurals>
     <string name="netx_lists_update">Descargar las listas</string>
     <string name="netx_lists_update_desc">Descarga la versión más reciente de las listas elegidas</string>
     <string name="netx_lists_updating">Descargando…</string>
@@ -36,6 +46,11 @@
         <item quantity="one">Shelter descarga %1$d lista de %2$s. Solo se descarga la lista; no se envía nada sobre ti.</item>
         <item quantity="many">Shelter descarga %1$d listas de %2$s. Solo se descargan las listas; no se envía nada sobre ti.</item>
         <item quantity="other">Shelter descarga %1$d listas de %2$s. Solo se descargan las listas; no se envía nada sobre ti.</item>
+    </plurals>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="one">Es cerca de %1$d dominio.</item>
+        <item quantity="many">Son cerca de %1$d dominios.</item>
+        <item quantity="other">Son cerca de %1$d dominios.</item>
     </plurals>
     <string name="netx_lists_started">Descargando. Shelter te avisa cuando las listas estén preparadas.</string>
     <string name="netx_lists_running">Ya hay una descarga en curso.</string>
@@ -93,6 +108,11 @@
     <string name="netx_dns_use">Usarlo</string>
     <string name="netx_dns_strict">No volver nunca al DNS sin cifrar</string>
     <string name="netx_dns_strict_desc">Si no se puede llegar al servidor cifrado, las consultas fallan en vez de ir al DNS de tu red</string>
+    <plurals name="netx_dns_stats_n">
+        <item quantity="one">Desde el último cambio: %1$d consulta respondida, %2$d con fallo.</item>
+        <item quantity="many">Desde el último cambio: %1$d consultas respondidas, %2$d con fallo.</item>
+        <item quantity="other">Desde el último cambio: %1$d consultas respondidas, %2$d con fallo.</item>
+    </plurals>
     <string name="netx_dns_last_error">Último problema: %1$s</string>
     <string name="netx_dns_error_http2">el servidor solo acepta HTTP/2, que Shelter no puede usar aquí</string>
     <string name="netx_dns_error_address">Dirección no válida: %1$s</string>
@@ -144,7 +164,7 @@
     <string name="netx_exc_needs_lockdown">Las excepciones solo funcionan con el bloqueo de conexiones sin VPN activado. Envía también lockdown=true.</string>
 
     <!-- 38: registro de red de Android -->
-    <string name="netx_activity">Registro de red que mantiene tu VPN</string>
+    <string name="netx_activity">Registro de red (funciona con tu VPN)</string>
     <string name="netx_activity_on">Registrar a qué servidores se conectan las apps de trabajo</string>
     <string name="netx_activity_on_desc">El registro propio de Android de los nombres consultados y los servidores a los que se conectan. No necesita VPN, así que tu app de VPN puede quedarse.</string>
     <string name="netx_activity_confirm">Android registrará cada nombre que consulte una app de trabajo y cada servidor al que se conecte, y le pasará el registro a Shelter más o menos cada hora y media. Shelter guarda las últimas 3000 entradas solo en este teléfono.\n\nMientras esté activado, los ajustes rápidos del perfil de trabajo pueden decir que tu organización puede ver su tráfico de red: esa organización eres tú.</string>
@@ -187,6 +207,7 @@
     <string name="netx_activity_kind_dns_none">consultó, sin respuesta</string>
     <string name="netx_activity_kind_connect">se conectó</string>
     <string name="netx_activity_empty">Aún no hay nada. Android entrega su primer lote más o menos una hora y media después de que las apps de trabajo se conecten.</string>
+    <string name="netx_activity_empty_off">Nada por aquí. El registro está desactivado.</string>
     <string name="netx_activity_manage">Gestionar</string>
     <string name="netx_activity_clear">Borrar el registro</string>
     <string name="netx_activity_clear_desc">Borra todas las entradas guardadas</string>
@@ -196,7 +217,7 @@
     <string name="netx_see">Lo que ven las apps de trabajo</string>
     <string name="netx_see_check">Comprobar la red</string>
     <string name="netx_see_check_desc">VPN, servidor DNS y red, tal como los ven las apps de trabajo y las personales. No se envía nada a ningún sitio.</string>
-    <string name="netx_see_ip">Consultar la dirección pública</string>
+    <string name="netx_see_ip">Ver tu dirección de internet</string>
     <string name="netx_see_ip_desc">La dirección y el país que ven los servidores, para las apps de trabajo y las personales. Pregunta a un servidor de internet.</string>
     <string name="netx_see_ip_confirm">Shelter pregunta a ifconfig.co (o a am.i.mullvad.net si falla) una vez desde el perfil de trabajo y otra desde el lado personal. Esos servidores ven tu dirección pública, como cualquier web; no se envía nada más.</string>
     <string name="netx_see_ip_go">Consultar</string>
@@ -244,7 +265,7 @@
     <string name="netplus_filter_short">Bloquear anuncios y rastreadores</string>
     <string name="netplus_filter_desc_short">Bloquea unos 80.000 sitios de anuncios, rastreo y malware</string>
     <string name="netplus_soft_cutoff_short">Seguir filtrando apps sin red</string>
-    <string name="netplus_soft_cutoff_desc_short">El filtro sigue activo; las apps sin red quedan peor bloqueadas</string>
+    <string name="netplus_soft_cutoff_desc_short">Bloquea anuncios, pero las apps sin red no quedan del todo cortadas</string>
     <string name="netplus_schedule_desc_short">Las apps elegidas pierden internet entre dos horas, como por la noche</string>
     <string name="netx_entry_desc_short">Solo Wi-Fi, listas de filtros, SafeSearch, DNS cifrado y más</string>
     <string name="net_block_all_short">Cortar internet a todas las apps</string>
@@ -263,7 +284,7 @@
     <string name="netx_lead">Control fino de cómo se conectan las apps de trabajo.</string>
     <string name="netx_exc_short">Apps permitidas sin la VPN</string>
     <string name="netx_exc_status_no_vpn">Necesita una app de VPN siempre activa</string>
-    <string name="netx_exc_status_shelter">No si Shelter ocupa el hueco de VPN</string>
+    <string name="netx_exc_status_shelter">Desactivado con el filtro de Shelter</string>
     <string name="netx_filter_off_desc_short">Las listas, el DNS cifrado y SafeSearch funcionan a través de él</string>
     <string name="netx_lists_auto_desc_short">Cada semana, y solo con Wi-Fi u otra red de uso no medido</string>
     <string name="netx_dns_strict_short">No usar nunca DNS sin cifrar</string>
@@ -272,7 +293,7 @@
     <string name="netx_activity_on_desc_short">El registro propio de Android. No necesita VPN, así que la tuya sigue</string>
     <string name="netx_safe_adult_desc_short">Añade la lista de adultos de HaGeZi al filtro</string>
     <string name="netx_see_check_desc_short">VPN, DNS y red, como los ven las apps de trabajo y las personales</string>
-    <string name="netx_see_ip_desc_short">La dirección que ven los servidores. Pregunta a un servidor externo</string>
+    <string name="netx_see_ip_desc_short">La dirección que ven los sitios web. Pregunta una vez a un sitio</string>
 
     <!-- Registro de red (el de Android) -->
     <string name="netx_activity_lead">A qué servidores se conectaron tus apps de trabajo.</string>

@@ -19,7 +19,7 @@
     <string name="plus_off">Nonaktif</string>
     <string name="plus_n_of_m_on">%1$d dari %2$d aktif</string>
     <string name="plus_not_on_phone">Tidak ada di ponsel ini</string>
-    <string name="plus_needs_shizuku">Perlu Shizuku</string>
+    <string name="plus_needs_shizuku">Perlu Shizuku (gratis)</string>
     <string name="plus_needs_android">Perlu Android %1$s</string>
 
     <!-- Baris untuk izin yang belum ada -->
@@ -46,4 +46,5 @@
     </plurals>
 
     <string name="search_crumb">%1$s › %2$s</string>
+    <string name="plus_list_separator">", "</string>
 </resources>

@@ -10,6 +10,11 @@
     <string name="welcome_choose">Elegir</string>
     <string name="welcome_goal_text">Recibes una lista corta de pasos. Puedes cambiarlo cuando quieras.</string>
 
+    <!-- Pregunta de notificaciones -->
+    <string name="welcome_notifications_title">Notificaciones</string>
+    <string name="welcome_notifications">Shelter Plus te avisa cuando se suspenden apps o cuando te necesitan. ¿Permitir notificaciones?</string>
+    <string name="welcome_notifications_allow">Permitir</string>
+
     <!-- Objetivos -->
     <string name="guide_goal_second_short">Segunda cuenta</string>
     <string name="guide_goal_untrusted_short">App no fiable</string>

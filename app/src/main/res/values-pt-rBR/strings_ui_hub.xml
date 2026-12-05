@@ -31,9 +31,9 @@
     <string name="hub_automation_desc_short">Suspenda com um timer ou o MacroDroid</string>
     <string name="hub_apps_desc_short">Adicione apps e mantenha-os atualizados</string>
     <string name="hub_power_desc_short">Atalhos, pastas e configurações de apps</string>
-    <string name="hub_work_settings_desc_short">O que pode passar entre os dois lados</string>
+    <string name="hub_work_settings_desc_short">Compartilhar, privacidade, trava e rede</string>
     <string name="hub_guide_desc_short">Passos para o que você precisa</string>
-    <string name="hub_help_desc_short">Como tudo funciona, em palavras simples</string>
+    <string name="hub_help_desc_short">Como tudo funciona</string>
     <string name="hub_health_desc_short">Está tudo funcionando?</string>
     <string name="hub_update_desc_short">Tenha a versão mais nova</string>
     <string name="hub_look_desc_short">Cores, layout e extras divertidos</string>
@@ -78,7 +78,7 @@
 
     <!-- Palavras do Shelter (o glossário, em Ajuda e dicas) -->
     <string name="term_title">Palavras do Shelter</string>
-    <string name="term_title_desc">Perfil de trabalho, suspensão, modos e mais, em palavras simples</string>
+    <string name="term_title_desc">Perfil de trabalho, suspensão, modos e mais</string>
     <string name="term_work_profile">Perfil de trabalho</string>
     <string name="term_work_profile_desc">O espaço separado para os apps de trabalho: os apps com uma maleta.</string>
     <string name="term_freeze">Suspender e reativar</string>
@@ -110,6 +110,11 @@
     <string name="look_status_calculator_on">Calculadora ativada</string>
 
     <!-- Suas estatísticas -->
+    <plurals name="stats_status_freezes">
+        <item quantity="one">Apps suspensos %d vez por você</item>
+        <item quantity="many">Apps suspensos %d vezes por você</item>
+        <item quantity="other">Apps suspensos %d vezes por você</item>
+    </plurals>
     <string name="stats_status_none">Nada contado ainda</string>
 
     <!-- Diagnóstico -->

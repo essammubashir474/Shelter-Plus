@@ -4,13 +4,14 @@
     <string name="api_receivers_everyone">Todos: cualquier app de este teléfono</string>
     <string name="api_receivers_only">Solo las apps que yo elija</string>
     <string name="api_receivers_sum_everyone">Todos: cualquier app de este teléfono puede leerlos. Las respuestas a comandos que pueden borrar o exponer datos solo van a la app que envió el comando.</string>
+    <string name="api_receivers_sum_everyone_short">Cualquier app de este teléfono</string>
     <string name="api_receivers_sum_only">Solo estas apps: %1$s</string>
     <string name="api_receivers_sum_none">Solo las apps que elijas, pero no has elegido ninguna: ninguna app recibe respuestas ni eventos.</string>
     <string name="api_receivers_pick">Apps que pueden recibir respuestas y eventos</string>
     <string name="api_receivers_suggested">%1$s (app de automatización)</string>
     <string name="api_receivers_plugin_host">%1$s (dice que ejecuta plugins de Tasker)</string>
     <string name="api_receivers_saved_none">No has elegido ninguna app: ninguna recibirá respuestas ni eventos.</string>
-    <string name="api_events_desc_receivers">Cambios de modo, sesiones de concentración, apps suspendidas o reanudadas, límites alcanzados, apps nuevas, actualizaciones. Van a las apps elegidas en \"Quién puede recibir respuestas y eventos\". Los eventos del perfil de trabajo necesitan \"Sincronizar capturas del trabajo\".</string>
+    <string name="api_events_desc_receivers">Cambios de modo, sesiones de concentración, apps suspendidas o reanudadas, límites alcanzados, apps nuevas, actualizaciones. Van a las apps elegidas en \"Quién puede recibir respuestas y eventos\". Los eventos del perfil de trabajo necesitan \"Copiar capturas del trabajo\".</string>
     <string name="api_private_title">No se envió una respuesta</string>
     <string name="api_private_text">%1$s puede exponer datos y Shelter no pudo saber qué app lo pidió, así que no envió la respuesta. Para recibir estas respuestas, elige tus apps de automatización: pestaña Plus, Autosuspender y reglas, Otras apps, \"Quién puede recibir respuestas\".</string>
 </resources>

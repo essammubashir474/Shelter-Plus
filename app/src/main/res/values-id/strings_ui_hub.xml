@@ -31,9 +31,9 @@
     <string name="hub_automation_desc_short">Bekukan terjadwal atau lewat MacroDroid</string>
     <string name="hub_apps_desc_short">Tambah aplikasi dan jaga tetap terbaru</string>
     <string name="hub_power_desc_short">Pintasan, folder, dan setelan aplikasi</string>
-    <string name="hub_work_settings_desc_short">Apa yang boleh lewat antara kedua sisi</string>
+    <string name="hub_work_settings_desc_short">Berbagi, privasi, kunci, dan jaringan</string>
     <string name="hub_guide_desc_short">Langkah untuk yang Anda butuhkan</string>
-    <string name="hub_help_desc_short">Cara kerjanya, dalam bahasa sederhana</string>
+    <string name="hub_help_desc_short">Cara kerjanya</string>
     <string name="hub_health_desc_short">Apakah semuanya berjalan baik?</string>
     <string name="hub_update_desc_short">Dapatkan versi terbaru</string>
     <string name="hub_look_desc_short">Warna, tata letak, dan ekstra seru</string>
@@ -74,7 +74,7 @@
 
     <!-- Istilah di Shelter -->
     <string name="term_title">Istilah di Shelter</string>
-    <string name="term_title_desc">Profil kerja, pembekuan, mode, dan lainnya, dengan bahasa sederhana</string>
+    <string name="term_title_desc">Profil kerja, pembekuan, mode, dan lainnya</string>
     <string name="term_work_profile">Profil kerja</string>
     <string name="term_work_profile_desc">Ruang terpisah untuk aplikasi kerja: aplikasi yang berlencana koper.</string>
     <string name="term_freeze">Bekukan dan cairkan</string>
@@ -106,6 +106,9 @@
     <string name="look_status_calculator_on">Kalkulator aktif</string>
 
     <!-- Statistik Anda -->
+    <plurals name="stats_status_freezes">
+        <item quantity="other">Aplikasi dibekukan %d kali untuk Anda</item>
+    </plurals>
     <string name="stats_status_none">Belum ada yang dihitung</string>
 
     <!-- Pemeriksaan kesehatan -->

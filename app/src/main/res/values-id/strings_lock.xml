@@ -29,8 +29,9 @@
     <string name="lockplus_keep_separate">Selalu pisahkan kunci kerja</string>
     <string name="lockplus_keep_separate_desc">Profil kerja tidak bisa dikembalikan ke \"satu kunci\" dengan ponsel. Aktif dengan sendirinya saat Anda memakai kunci otomatis atau kunci yang lebih kuat, karena jika tidak, Android juga akan menerapkannya ke kunci ponsel.</string>
     <string name="lockplus_keep_separate_desc_short">Aplikasi kerja tak bisa kembali memakai kunci ponsel</string>
-    <string name="lockplus_lock_now">Kunci profil kerja sekarang</string>
+    <string name="lockplus_lock_now">Kunci aplikasi kerja sekarang</string>
     <string name="lockplus_lock_now_desc">Aplikasi kerja meminta PIN kerja lagi. Ponsel tetap tidak terkunci.</string>
+    <string name="lockplus_lock_now_needs_pin">Perlu PIN kerja dulu</string>
     <string name="lockplus_locked">Profil kerja terkunci</string>
     <string name="lockplus_need_own_title">Profil kerja perlu kunci sendiri</string>
     <string name="lockplus_need_own_text">Ini hanya berfungsi selama profil kerja punya kunci sendiri. Dengan \"satu kunci\", Android akan menerapkannya ke layar kunci ponsel (misalnya, mengunci seluruh ponsel). Setel kunci kerja dulu?</string>
@@ -85,7 +86,7 @@
     <string name="lockplus_strength_too_weak">PIN kerja Anda lebih lemah dari ini. Ubah melalui Kunci kerja sendiri.</string>
     <string name="lockplus_strength_change_now">PIN kerja Anda saat ini lebih lemah dari ini. Android baru meminta PIN baru saat PIN diubah. Ubah sekarang?</string>
     <string name="lockplus_strength_change_yes">Ubah</string>
-    <string name="lockplus_pin_hours">Minta PIN setidaknya setiap…</string>
+    <string name="lockplus_pin_hours">Seberapa sering meminta PIN kerja</string>
     <string name="lockplus_pin_hours_default">72 jam (default Android)</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="other">%1$d jam, meski sidik jari atau wajah dipakai</item>
@@ -99,14 +100,14 @@
     <string name="lockplus_shizuku_off_desc_short">Mulai di aplikasi Shizuku, lalu kembali ke sini</string>
     <string name="lockplus_shizuku_allow">Izinkan Shelter memakai Shizuku</string>
     <string name="lockplus_shizuku_allow_desc">Shizuku bertanya sekali</string>
-    <string name="lockplus_pause_now">Jeda profil kerja sekarang</string>
+    <string name="lockplus_pause_now">Jeda aplikasi kerja sekarang</string>
     <string name="lockplus_pause_now_desc">Seperti sakelar \"Aplikasi kerja\" milik sistem: aplikasi kerja berhenti dan tidak mengirim notifikasi</string>
     <string name="lockplus_pause_now_desc_short">Aplikasi kerja berhenti dan tidak mengirim notifikasi</string>
     <string name="lockplus_pause_confirm">Aplikasi kerja berhenti dan tidak mengirim apa pun sampai profil kerja diaktifkan lagi; jika punya kunci sendiri, filenya tetap tersegel sampai PIN kerja diketik. Shelter akan tertutup, karena tidak bisa menjangkau profil kerja selama dijeda.</string>
     <string name="lockplus_pause_yes">Jeda</string>
-    <string name="lockplus_pause_at">Jeda setiap hari pukul</string>
-    <string name="lockplus_resume_at">Aktifkan lagi setiap hari pukul</string>
-    <string name="lockplus_daily_at">Setiap hari pukul %1$s</string>
+    <string name="lockplus_pause_at">Jeda setiap hari</string>
+    <string name="lockplus_resume_at">Aktifkan lagi setiap hari</string>
+    <string name="lockplus_daily_at">Pukul %1$s</string>
     <string name="lockplus_schedule_set">Pilih waktu</string>
     <string name="lockplus_schedule_needs_shizuku">Disimpan. Ini hanya berfungsi selama Shizuku berjalan dan Shelter boleh memakainya; jika tidak, Shelter menampilkan notifikasi pada waktu itu.</string>
     <string name="lockplus_resume_at_note">Disimpan. Jika profil kerja punya kunci sendiri, Android meminta PIN kerja pada waktu itu sebelum mengaktifkannya.</string>
@@ -114,6 +115,7 @@
     <string name="lockplus_pause_status_none">Tanpa jeda harian</string>
     <string name="lockplus_pause_status_resume">Aktif lagi pukul %1$s</string>
 
+    <string name="lockplus_pause_status_at">Dijeda setiap hari pukul %1$s</string>
     <string name="lockplus_section_recovery">Kode pemulihan</string>
     <string name="lockplus_rec_status_none">Belum disiapkan</string>
     <string name="lockplus_rec_status_waiting">Menunggu PIN kerja Anda</string>
@@ -173,6 +175,9 @@
     <string name="lockplus_rec_err_short">PIN baru minimal 4 karakter.</string>
     <string name="lockplus_rec_err_format">Kode pemulihan terdiri dari 20 huruf dan angka.</string>
     <string name="lockplus_rec_err_wrong">Ini bukan kode pemulihan yang benar.</string>
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="other">Terlalu banyak kode salah. Coba lagi dalam %1$d detik.</item>
+    </plurals>
     <string name="lockplus_rec_err_none">Belum ada kode pemulihan yang disiapkan di profil kerja ini.</string>
     <string name="lockplus_rec_err_inactive">Kode pemulihan tidak pernah diaktifkan: PIN kerja tidak diketik setelah kode dibuat. Kode ini tidak bisa dipakai.</string>
     <string name="lockplus_rec_err_rejected">Android tidak menerima PIN baru.</string>
@@ -210,14 +215,15 @@
     <string name="lockplus_bio_action_shelter">Izinkan sidik jari lagi</string>
     <string name="lockplus_bio_action_worklock">Buka setelan kunci kerja</string>
 
-    <string name="lockplus_section_admin">Pesan blokir admin</string>
+    <string name="lockplus_section_admin">Pesan saat sesuatu diblokir</string>
     <string name="lockplus_support">Jelaskan tindakan yang diblokir</string>
     <string name="lockplus_support_desc">Saat sakelar Shelter memblokir sesuatu, Android berkata: \"%1$s\"</string>
-    <string name="lockplus_support_edit">Ubah penjelasannya</string>
-    <string name="lockplus_support_edit_desc">Teks singkat Anda sendiri, hingga 200 karakter. Biarkan kosong untuk memakai teks Shelter.</string>
-    <string name="lockplus_support_edit_desc_short">Teks singkat Anda sendiri, atau kosong untuk teks Shelter</string>
+    <string name="lockplus_support_desc_short">Android menampilkan pesan Anda saat Shelter memblokir sesuatu</string>
+    <string name="lockplus_support_edit">Ubah pesannya</string>
+    <string name="lockplus_support_edit_desc">Tulis pesan Anda sendiri, hingga 200 karakter. Biarkan kosong untuk memakai pesan biasa.</string>
+    <string name="lockplus_support_edit_desc_short">Tulis pesan Anda, atau biarkan kosong untuk pesan biasa</string>
     <string name="lockplus_support_edit_hint">Contoh: Sengaja dinonaktifkan, lihat Shelter</string>
-    <string name="lockplus_support_short_default">Dinonaktifkan di Shelter Plus. Anda sendiri yang mengelola profil kerja ini: buka Shelter untuk mengubahnya.</string>
+    <string name="lockplus_support_short_default">Dinonaktifkan di Shelter. Buka Shelter untuk mengubahnya.</string>
     <string name="lockplus_support_long_default">Profil kerja ini dikelola oleh Shelter Plus, aplikasi yang Anda pasang dan kendalikan sendiri. Tidak ada orang lain yang mengelolanya. Pesan yang menyebut \"admin\" atau \"IT\" Anda berarti sakelar yang Anda aktifkan di Shelter.</string>
 
     <!-- ==== "Otomatiskan halaman ini" ==== -->

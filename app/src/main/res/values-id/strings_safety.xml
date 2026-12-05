@@ -13,7 +13,7 @@
     </plurals>
     <string name="safety_hero_back">Kembalikan</string>
     <string name="safety_hero_end">Akhiri</string>
-    <string name="safety_hero_hide">Sembunyikan</string>
+    <string name="safety_hero_hide">Sembunyikan, kunci</string>
     <string name="safety_on_since">Aktif sejak %1$s</string>
     <string name="safety_status_deletes">Menghapus profil kerja</string>
     <string name="safety_off">Nonaktif</string>
@@ -31,6 +31,9 @@
     </plurals>
     <string name="safety_hidden_by">Disembunyikan setelah %1$s (%2$s)</string>
     <string name="safety_hidden_back">Kembalikan aplikasinya</string>
+    <plurals name="safety_hidden_back_desc_n">
+        <item quantity="other">Mencairkan %1$d aplikasi lagi</item>
+    </plurals>
     <string name="safety_hidden_back_short">Mencairkan aplikasi yang disembunyikan setelah Anda aman</string>
     <string name="safety_hidden_back_confirm">Cairkan aplikasi ini lagi?\n\n%1$s</string>
 
@@ -39,7 +42,7 @@
     <string name="safety_apps_title">Aplikasi yang disembunyikan saat darurat</string>
     <string name="safety_apps_all">Semua aplikasi kerja Anda</string>
     <string name="safety_apps_choose">Hanya aplikasi yang saya pilih</string>
-    <string name="safety_apps_desc">Mode perbatasan, tombol panik, pemicu pencurian, kode paksaan, dan mode servis membekukan aplikasi ini. Aplikasi yang dibekukan hilang dari peluncur dan tidak bisa berjalan sampai dicairkan. Keyboard yang Anda pakai untuk mengetik tidak pernah dibekukan.</string>
+    <string name="safety_apps_desc">Mode perbatasan, tombol panik, pemicu pencurian, kode darurat, dan mode servis membekukan aplikasi ini. Aplikasi yang dibekukan hilang dari peluncur dan tidak bisa berjalan sampai dicairkan. Keyboard yang Anda pakai untuk mengetik tidak pernah dibekukan.</string>
 
     <!-- Mode perbatasan dan demo -->
     <string name="safety_border">Mode perbatasan dan demo</string>
@@ -57,7 +60,7 @@
 
     <!-- Tombol panik -->
     <string name="safety_panic">Tombol panik</string>
-    <string name="safety_panic_now">Sembunyikan aplikasi dan kunci sekarang</string>
+    <string name="safety_panic_now">Sembunyikan, kunci</string>
     <string name="safety_panic_now_desc">Sama seperti sinyal panik dari aplikasi lain</string>
     <string name="safety_panic_now_desc_short">Membekukan daftar darurat Anda dan mengunci aplikasi kerja</string>
     <string name="safety_panic_now_confirm">Bekukan aplikasi di daftar darurat Anda dan kunci aplikasi kerja? Anda bisa mengembalikannya di halaman ini.</string>
@@ -86,9 +89,12 @@
     <string name="safety_wipe_title">Hapus profil kerja?</string>
     <string name="safety_wipe_yes">Ya, hapus semuanya</string>
     <string name="safety_wipe_panic_confirm">Saat aplikasi panik yang terhubung mengirim sinyalnya, profil kerja beserta semua isinya (aplikasi, datanya, foto, dan file) akan langsung dihapus, tanpa pertanyaan lagi. Ini tidak bisa diurungkan.</string>
-    <string name="safety_wipe_duress_confirm">Saat kode paksaan diketik, profil kerja beserta semua isinya (aplikasi, datanya, foto, dan file) akan langsung dihapus, tanpa pertanyaan lagi. Ini tidak bisa diurungkan.</string>
+    <string name="safety_wipe_duress_confirm">Saat kode darurat diketik, profil kerja beserta semua isinya (aplikasi, datanya, foto, dan file) akan langsung dihapus, tanpa pertanyaan lagi. Ini tidak bisa diurungkan.</string>
 
     <!-- Pencurian dan penyitaan -->
+    <plurals name="safety_wipe_deadman_confirm_n">
+        <item quantity="other">Jika kunci ponsel tidak dibuka selama %1$d hari, profil kerja beserta semua isinya akan dihapus. Shelter memberi peringatan sehari sebelumnya. Ini tidak bisa diurungkan.</item>
+    </plurals>
     <string name="safety_theft">Pencurian dan penyitaan</string>
     <string name="safety_theft_intro">Selama ponsel terkunci, Shelter mengawasi tanda-tanda bahwa ponsel dipegang orang lain. Jika ada, Shelter menyembunyikan aplikasi di daftar darurat Anda, mengunci profil kerja, dan memberi tahu Anda setelah Anda membuka kunci berikutnya.</string>
     <string name="safety_theft_sim">Kartu SIM dilepas</string>
@@ -99,18 +105,24 @@
     <string name="safety_theft_usb_desc">Kabel USB ke komputer atau alat pembaca. Pengisi daya dinding tidak dihitung.</string>
     <string name="safety_theft_usb_desc_short">Kabel ke komputer. Pengisi daya dinding tidak dihitung.</string>
     <string name="safety_theft_unlocks">Terlalu banyak salah buka kunci</string>
+    <plurals name="safety_theft_after_tries">
+        <item quantity="other">Setelah %1$d percobaan gagal</item>
+    </plurals>
     <string name="safety_theft_desc">Hanya selama layar kunci tampil, kecuali salah buka kunci. Salah buka kunci dihitung berturut-turut: buka kunci di antaranya, atau satu jam tanpa percobaan salah, memulai hitungan dari awal. Pemantauan memerlukan pembantu latar belakang Shelter di profil kerja (yang menampilkan notifikasi di sana). Di ponsel yang menutup aplikasi untuk menghemat baterai, izinkan Shelter berjalan di latar belakang.</string>
     <string name="safety_reason_sim">kartu SIM dilepas</string>
     <string name="safety_reason_airplane">mode pesawat diaktifkan saat terkunci</string>
     <string name="safety_reason_usb">komputer terhubung saat terkunci</string>
     <string name="safety_reason_unlocks">terlalu banyak salah buka kunci</string>
     <string name="safety_reason_deadman">kunci tidak dibuka berhari-hari</string>
-    <string name="safety_reason_duress">kode paksaan</string>
+    <string name="safety_reason_duress">kode darurat</string>
     <string name="safety_reason_panic">tombol panik</string>
     <string name="safety_reason_panicapp">sinyal aplikasi panik</string>
     <string name="safety_reaction_notice_title">Shelter menyembunyikan aplikasi kerja Anda</string>
 
     <!-- Peringatan penyusup -->
+    <plurals name="safety_reaction_notice_text_n">
+        <item quantity="other">Karena %1$s (%2$s), %3$d aplikasi dibekukan dan profil kerja dikunci. Kembalikan di Shelter Plus, Darurat.</item>
+    </plurals>
     <string name="safety_intruder">Peringatan penyusup</string>
     <string name="safety_intruder_on">Catat percobaan gagal</string>
     <string name="safety_intruder_on_desc">Salah buka kunci, sidik jari yang tidak dikenali kunci Shelter, dan tebakan kode kalkulator. Anda diberi tahu setelah membuka kunci berikutnya.</string>
@@ -123,33 +135,36 @@
     <string name="safety_intruder_src_lock">Kunci Shelter: sidik jari atau wajah yang tidak dikenali</string>
     <string name="safety_intruder_src_calc">Kalkulator: kode salah</string>
     <string name="safety_intruder_src_unlock">PIN, pola, atau sandi salah (ponsel atau profil kerja)</string>
+    <plurals name="safety_intruder_times_n">
+        <item quantity="other">(%1$d kali)</item>
+    </plurals>
     <string name="safety_intruder_desc">Shelter tidak mengambil foto. Jika Anda ingin foto, aplikasi otomatisasi dengan akses kamera bisa bereaksi pada peristiwa \"intruder\" dari Shelter (lihat panduan otomatisasi).</string>
     <string name="safety_intruder_notice_title">Ada yang mencoba masuk</string>
     <string name="safety_intruder_notice_work">Percobaan buka kunci yang salah: %1$d, terakhir %2$s. Lihat Shelter Plus, Darurat.</string>
     <string name="safety_intruder_notice_main">Percobaan gagal membuka Shelter: %1$d, terakhir %2$s.</string>
 
-    <!-- Kode paksaan -->
-    <string name="safety_duress">Kode paksaan</string>
+    <!-- Kode darurat -->
+    <string name="safety_duress">Kode darurat</string>
     <string name="safety_duress_calc_first">Siapkan penyamaran kalkulator dulu</string>
     <string name="safety_duress_calc_first_short">Siapkan kalkulator dulu</string>
-    <string name="safety_duress_calc_first_desc">Kode paksaan berfungsi di kalkulator (Tampilan, Penyamaran)</string>
-    <string name="safety_duress_code">Kode paksaan</string>
+    <string name="safety_duress_calc_first_desc">Kode darurat berfungsi di kalkulator (Tampilan, Penyamaran)</string>
+    <string name="safety_duress_code">Kode darurat</string>
     <string name="safety_duress_code_set">Sudah disetel. Ketuk untuk mengubah atau menghapusnya.</string>
     <string name="safety_duress_code_set_short">Sudah disetel</string>
     <string name="safety_duress_code_unset">Belum disetel</string>
     <string name="safety_duress_change">Ubah</string>
     <string name="safety_duress_remove">Hapus</string>
-    <string name="safety_duress_remove_title">Hapus kode paksaan?</string>
+    <string name="safety_duress_remove_title">Hapus kode darurat?</string>
     <string name="safety_duress_remove_text">Mengetiknya di kalkulator tidak akan menyembunyikan aplikasi Anda lagi.</string>
     <string name="safety_duress_status_calc">Perlu penyamaran kalkulator</string>
     <string name="safety_duress_link">Penyamaran kalkulator</string>
-    <string name="safety_duress_link_desc">Tempat Anda menyetel kalkulator dan kode aslinya</string>
+    <string name="safety_duress_link_desc">Siapkan kalkulator dan kode aslinya</string>
     <string name="safety_duress_hint">3 sampai 15 digit, bukan kode asli</string>
     <string name="safety_duress_does">Saat diketik</string>
-    <string name="safety_duress_desc">Jika seseorang memaksa Anda membuka kalkulator, ketik kode paksaan dan \"=\" sebagai ganti kode asli. Kalkulator hanya menampilkan angkanya, sementara di latar belakang aplikasi disembunyikan dan profil kerja dikunci (atau dihapus, jika Anda memilihnya). Jika profil kerja memakai kunci ponsel, menguncinya akan mematikan seluruh layar, jadi profil dikunci saat layar mati berikutnya. Ini hanya berfungsi di kalkulator Shelter: layar kunci ponsel tidak pernah memberi tahu aplikasi apa yang diketik.</string>
+    <string name="safety_duress_desc">Jika seseorang memaksa Anda membuka kalkulator, ketik kode darurat dan \"=\" sebagai ganti kode asli. Kalkulator hanya menampilkan angkanya, sementara di latar belakang aplikasi disembunyikan dan profil kerja dikunci (atau dihapus, jika Anda memilihnya). Jika profil kerja memakai kunci ponsel, menguncinya akan mematikan seluruh layar, jadi profil dikunci saat layar mati berikutnya. Ini hanya berfungsi di kalkulator Shelter: layar kunci ponsel tidak pernah memberi tahu aplikasi apa yang diketik.</string>
     <string name="safety_duress_needs_calculator">Setel kode kalkulator sendiri dulu (Shelter Plus, Tampilan, Penyamaran).</string>
-    <string name="safety_duress_short">Kode paksaan harus 3 sampai 15 digit.</string>
-    <string name="safety_duress_same">Kode paksaan harus berbeda dari kode kalkulator.</string>
+    <string name="safety_duress_short">Kode darurat harus 3 sampai 15 digit.</string>
+    <string name="safety_duress_same">Kode darurat harus berbeda dari kode kalkulator.</string>
 
     <!-- Mode servis -->
     <string name="safety_repair">Mode servis</string>
@@ -213,11 +228,14 @@
     <string name="safety_travel_pack_replaces">Ini menggantikan file yang dikemas pada %1$s. Jika itu satu-satunya catatan profil kerja yang sudah Anda hapus, simpan salinannya dulu (atau bangun ulang darinya).</string>
     <string name="safety_travel_exists">Sudah ada file kemasan (dikemas pada %1$s). Mengemas lagi akan menggantikannya: kirim replace=true untuk melakukannya.</string>
     <string name="safety_travel_pack_go">Pilih frasa sandi</string>
+    <plurals name="safety_travel_packed_done_n">
+        <item quantity="other">Dikemas: %1$d aplikasi dan setelan Shelter.\n\nBerikutnya: salin file yang Anda perlukan, lalu hapus profil kerja.</item>
+    </plurals>
     <string name="safety_travel_save_copy">Simpan salinan</string>
     <string name="safety_travel_saved">Salinan disimpan</string>
     <string name="safety_travel_delete_profile">Hapus profil kerja</string>
     <string name="safety_travel_delete_profile_desc">Membuka penghapusan dua langkah milik Shelter, yang menawarkan untuk menyalin file keluar dulu</string>
-    <string name="safety_travel_delete_profile_desc_short">Penghapusan milik Shelter, yang menawarkan menyalin file dulu</string>
+    <string name="safety_travel_delete_profile_desc_short">Menghapus semua aplikasi kerja. Anda bisa menyalin file dulu</string>
     <string name="safety_travel_unpack">Bangun ulang setelah perjalanan</string>
     <string name="safety_travel_unpack_desc">Setelah profil kerja disiapkan lagi: aplikasi, setelan, dan daftar akun untuk masuk</string>
     <string name="safety_travel_unpack_desc_short">Aplikasi, setelan, dan daftar akun untuk masuk lagi</string>
@@ -244,7 +262,7 @@
 
     <!-- Jika saya tak membuka kunci berhari-hari -->
     <string name="safety_deadman">Jika saya tak membuka kunci berhari-hari</string>
-    <string name="safety_deadman_days">Jika kunci ponsel tidak dibuka selama</string>
+    <string name="safety_deadman_days">Hari tanpa membuka kunci</string>
     <string name="safety_deadman_then">Lalu</string>
     <string name="safety_deadman_desc">Membuka kunci ponsel, atau membuka halaman ini, mengulang hitungan. Shelter memperingatkan sehari sebelumnya, dan baru bertindak setelah peringatan tampil selama setengah hari. Memerlukan pembantu latar belakang Shelter di profil kerja. Setelah mulai ulang, profil kerja tetap terenkripsi sampai kuncinya dibuka, jadi aman selama itu.</string>
     <string name="safety_deadman_warning_title">Segera buka kunci ponsel Anda</string>
@@ -252,8 +270,8 @@
     <string name="safety_deadman_warning_wipe">Kunci ponsel Anda sudah lama tidak dibuka. Buka dalam satu hari, atau Shelter akan menghapus profil kerja (disetel di halaman Darurat Shelter).</string>
 
     <!-- Nama yang tampil sebagai pengelola -->
-    <string name="safety_cover">Nama yang tampil sebagai pengelola</string>
-    <string name="safety_cover_name">Nama organisasi</string>
+    <string name="safety_cover">Nama perusahaan</string>
+    <string name="safety_cover_name">Nama perusahaan yang ditampilkan Android</string>
     <string name="safety_cover_none">Tidak ada</string>
     <string name="safety_cover_hint">Contoh: Northwind Logistics</string>
     <string name="safety_cover_desc">Android menampilkan nama ini sebagai pengelola profil kerja (\"dikelola oleh …\" di setelannya), jadi profil terlihat seperti profil kerja biasa. Biarkan kosong untuk menghapusnya.</string>
