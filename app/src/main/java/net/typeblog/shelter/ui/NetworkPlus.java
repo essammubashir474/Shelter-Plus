@@ -121,7 +121,7 @@ final class NetworkPlus {
         boolean onlyBuiltIn = true;
         for (int i = 0; i < ids.length; i++) {
             if (!chosen[i]) continue;
-            on.add(names[i]);
+            on.add(NetLists.name(f.requireContext(), ids[i], names[i]));
             if (!NetLists.BUILTIN.equals(ids[i])) onlyBuiltIn = false;
         }
         if (onlyBuiltIn && on.size() == 1) return null;

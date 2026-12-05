@@ -553,6 +553,8 @@ public final class FeatNotify extends FeatureGroup {
 
         r.putBoolean("awayOn", NotifyAway.on());
         r.putString("awayText", NotifyAway.text(context));
+        // False while the answer is the built-in one: a screen then shows it in its own language
+        r.putBoolean("awayTextOwn", NotifyAway.ownText());
         r.putString("awayWhen", NotifyAway.always() ? "always" : "hours");
         r.putBoolean("awayGroups", Plus.store().getBoolean(NotifyAway.PREF_GROUPS, false));
         r.putBoolean("awayAll", Plus.store().getBoolean(NotifyAway.PREF_ALL, false));

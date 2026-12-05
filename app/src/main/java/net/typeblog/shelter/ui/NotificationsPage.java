@@ -470,7 +470,10 @@ public class NotificationsPage extends PlusPage {
                 shownTime(s.getString("workFrom", "")), shownTime(s.getString("workTo", "")));
         boolean all = s.getBoolean("awayAll");
         Set<String> chosen = set(s.getStringArray("awayApps"));
-        String text = s.getString("awayText", "");
+        // No answer of the user's own yet: the built-in one in this screen's language (the work
+        // copy, which sent "awayText", does not always speak it)
+        boolean ownText = s.getBoolean("awayTextOwn", true);
+        String text = ownText ? s.getString("awayText", "") : getString(R.string.fn_away_default);
         mAwayStatus = getString(s.getBoolean("awayOn") ? R.string.plus_on : R.string.plus_off);
         // The groups toggle below saves without rebuilding the page, so the confirmation reads
         // its current state rather than the status loaded with the page
@@ -492,7 +495,9 @@ public class NotificationsPage extends PlusPage {
             String groups = getString(groupsOn ? R.string.fn_away_confirm_groups : R.string.fn_away_confirm_no_groups);
             confirm(getString(R.string.fn_away), getString(R.string.fn_away_confirm, text, appsSummary(apps, all, chosen), groups),
                     getString(R.string.fn_away_confirm_yes), () -> {
-                        work(FeatNotify.AWAY, args("on", true));
+                        // What goes out is the text that was just confirmed: the built-in
+                        // answer is saved as shown here
+                        work(FeatNotify.AWAY, ownText ? args("on", true) : args("on", true, "text", text));
                         refresh();
                     });
             return false;

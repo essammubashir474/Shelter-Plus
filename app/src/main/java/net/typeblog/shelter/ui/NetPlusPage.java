@@ -174,7 +174,8 @@ public class NetPlusPage extends PlusPage {
         boolean anyDownloadable = false, missing = false;
         for (int i = 0; i < ids.length; i++) {
             if (!chosen[i]) continue;
-            on.add(names[i] + (there[i] ? "" : " " + getString(R.string.netx_lists_not_yet)));
+            on.add(NetLists.name(requireContext(), ids[i], names[i])
+                    + (there[i] ? "" : " " + getString(R.string.netx_lists_not_yet)));
             if (!NetLists.BUILTIN.equals(ids[i])) anyDownloadable = true;
             if (!there[i]) missing = true;
         }
@@ -220,7 +221,7 @@ public class NetPlusPage extends PlusPage {
             if (approx[i] > 0) {
                 about += " " + getResources().getQuantityString(R.plurals.netx_lists_about_count_n, approx[i], approx[i]);
             }
-            rows[i] = names[i] + "\n" + about;
+            rows[i] = (s == null ? names[i] : getString(s.name)) + "\n" + about;
         }
         boolean[] checked = chosen.clone();
         new AlertDialog.Builder(requireContext())

@@ -73,6 +73,7 @@ Everything this group's part of the Notifications page shows.
 | `digestHeldApps` | object | App name → how many of its notifications wait. |
 | `awayOn` | boolean | The after-hours answer is on. |
 | `awayText` | text | The answer. |
+| `awayTextOwn` | boolean | The answer is a text you wrote (false: the built-in answer, in the app's language). |
 | `awayWhen` | text | `hours` (outside work hours) or `always` (away). |
 | `awayGroups` | boolean | Group chats are answered too. |
 | `awayAll` | boolean | All work apps answer. |

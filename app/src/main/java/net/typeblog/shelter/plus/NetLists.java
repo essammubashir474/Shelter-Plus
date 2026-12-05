@@ -106,6 +106,14 @@ public final class NetLists {
         return null;
     }
 
+    // A list's name in the language of the screen that shows it. The names the work side sends
+    // are in the work copy's language, which is not always the screen's ("fallback": that name,
+    // for a list this side does not know).
+    public static String name(Context context, String id, String fallback) {
+        Source s = find(id);
+        return s == null ? fallback : context.getString(s.name);
+    }
+
     // ---- what the user chose ----
 
     // In the order of the catalogue. Nothing chosen yet: the built-in list, as before.

@@ -46,9 +46,19 @@ public final class NotifyAway {
         return Plus.store().getBoolean(PREF_ON, false);
     }
 
+    // The answer: the user's own text, or the built-in one in Shelter's language (read through
+    // the application, which keeps that language while no screen is open, see util/AppLocales)
     static String text(Context context) {
         String t = Plus.store().getString(PREF_TEXT, "");
-        return t == null || t.trim().isEmpty() ? context.getString(net.typeblog.shelter.R.string.fn_away_default) : t;
+        if (!(t == null || t.trim().isEmpty())) return t;
+        Context app = context.getApplicationContext();
+        return (app != null ? app : context).getString(net.typeblog.shelter.R.string.fn_away_default);
+    }
+
+    // True when the user wrote an answer of their own
+    static boolean ownText() {
+        String t = Plus.store().getString(PREF_TEXT, "");
+        return !(t == null || t.trim().isEmpty());
     }
 
     static boolean always() {
