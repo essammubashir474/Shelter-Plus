@@ -72,7 +72,7 @@
     <string name="lockplus_leave_access">Give Shelter usage access</string>
     <string name="lockplus_leave_access_desc">Needed in the work profile to see when you leave its apps</string>
     <string name="lockplus_leave_access_why">To lock the work profile when you leave its apps, the Shelter inside the work profile needs usage access: it shows which app is on screen. Switch it on for Shelter (with the work badge).</string>
-    <string name="lockplus_auto_desc">\"Without use\" is Android\'s own timer and needs nothing else. \"When I leave\" uses Shelter\'s work-app watcher, which shows a small notification while it runs; switching off the screen also counts as leaving. Shelter\'s own screens do not count as work apps.</string>
+    <string name="lockplus_auto_desc">\"Lock after a while without use\" is Android\'s own timer and needs nothing else. \"Lock when I leave the work apps\" uses Shelter\'s work-app watcher, which shows a small notification while it runs; switching off the screen also counts as leaving. Shelter\'s own screens do not count as work apps.</string>
 
     <string name="lockplus_section_cold">Deep lock</string>
     <string name="lockplus_cold_now">Deep lock now</string>

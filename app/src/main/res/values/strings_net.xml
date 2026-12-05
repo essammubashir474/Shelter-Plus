@@ -249,7 +249,7 @@
     <string name="netx_see_safe_on">SafeSearch: active</string>
     <string name="netx_see_safe_off">SafeSearch: chosen, but not active right now</string>
     <string name="netx_see_last_ip">Last public address: %1$s (%2$s)</string>
-    <string name="netx_see_hint_shelter">Shelter\'s filter takes the work profile\'s VPN slot, so to work apps the network looks like a VPN. If a work app refuses to run with a VPN, switch the filter off and use \"Network log that keeps your VPN\" on this page instead: it needs no VPN.</string>
+    <string name="netx_see_hint_shelter">Shelter\'s filter takes the work profile\'s VPN slot, so to work apps the network looks like a VPN. If a work app refuses to run with a VPN, switch the filter off and use \"Network log (works with your VPN)\" on this page instead: it needs no VPN.</string>
     <string name="netx_see_hint_interfaces">Work apps do not use a VPN, but any app can see that a VPN interface (%1$s) exists on the phone, for example from a VPN in the personal profile. Apps that look for it can tell a VPN is on somewhere, even though their own traffic does not use it.</string>
 
     <!-- ==== "make it simple": shorter texts of the network pages. Each text has a length

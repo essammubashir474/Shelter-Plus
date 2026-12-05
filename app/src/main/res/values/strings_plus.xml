@@ -247,7 +247,7 @@
     <string name="trackers_next_status">Wall off apps, cut the internet, block ads</string>
     <!-- max 200: %1$s: names of apps whose files could not be read -->
     <string name="trackers_not_checked">Could not check: %1$s</string>
-    <string name="trackers_next_desc">Add a tracker-heavy app to your untrusted apps (its quarantine walls it off), give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page.</string>
+    <string name="trackers_next_desc">Add a tracker-heavy app to your untrusted apps, give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page.</string>
 
     <string name="apk_check_not_apk">This is not an Android app (APK) file.</string>
     <string name="apk_check_app">%1$s\n%2$s, version %3$s</string>
@@ -978,7 +978,7 @@
     <string name="hub_lockplus">Lock and pause</string>
     <string name="hub_lockplus_desc">Auto-lock, stronger work lock, pause, PIN recovery code</string>
     <string name="hub_safety">Emergencies</string>
-    <string name="hub_safety_desc">Border mode, panic button, theft triggers, duress code</string>
+    <string name="hub_safety_desc">Border mode, panic button, theft and seizure, emergency code</string>
     <string name="hub_exposure">Who can see in</string>
     <string name="hub_exposure_desc">Spyware alert, scam shield, keyboard and AI shields</string>
     <string name="hub_life">Life helpers</string>

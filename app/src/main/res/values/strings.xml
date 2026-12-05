@@ -5,7 +5,7 @@
     <string name="device_admin_label" translatable="false">Shelter Plus</string>
     <string name="device_admin_desc">App Isolation Service</string>
     <string name="device_admin_explanation">Shelter needs to become Device Admin in order to perform its isolation tasks.</string>
-    <string name="payment_stub_description">Payment Service Stub (DO NOT USE)</string>
+    <string name="payment_stub_description">Shelter Plus helper (not for paying)</string>
 
     <!-- Setup Wizard -->
     <string name="setup_wizard_welcome">Welcome to Shelter Plus</string>
@@ -30,7 +30,7 @@
     <string name="service_title">Shelter Service</string>
     <string name="service_desc">Shelter is now running &#8230;</string>
     <string name="service_auto_freeze_title">Auto Freeze pending</string>
-    <string name="service_auto_freeze_desc">Shelter will auto-freeze apps launched from \"Unfreeze &amp; Launch\" on the next screen lock event.</string>
+    <string name="service_auto_freeze_desc">Apps you opened with \"Unfreeze and open\" freeze again when the screen locks.</string>
     <string name="service_auto_freeze_now">Freeze Now</string>
     <string name="app_installing">Installing...</string>
 
@@ -49,7 +49,7 @@
     <string name="launch">Open</string>
     <string name="create_unfreeze_shortcut">Add a home screen shortcut</string>
     <string name="unfreeze_and_launch">Unfreeze and open</string>
-    <string name="auto_freeze">Auto-freeze</string>
+    <string name="auto_freeze">Auto Freeze</string>
     <string name="allow_cross_profile_widgets">Show its widgets on the personal side</string>
     <string name="allow_cross_profile_interaction">Let its two copies talk to each other</string>
 
@@ -75,7 +75,7 @@
     <string name="settings_payment_stub_desc">Enable a fake NFC payment service in the main profile, so that the "contactless payments" option under Settings - NFC becomes enabled to allow you to choose a payment app inside the work profile. This works around an Android bug that makes it impossible to select a payment app inside the work profile if none is available in the main profile.</string>
     <string name="settings_services">Services</string>
     <string name="settings_auto_freeze_service">Auto Freeze when the screen locks</string>
-    <string name="settings_auto_freeze_service_desc">When the screen is locked, automatically freeze apps launched from \"Unfreeze &amp; Launch Shortcut\".</string>
+    <string name="settings_auto_freeze_service_desc">When the screen locks, apps on your Auto Freeze list that you opened with \"Unfreeze and open\" or a home screen shortcut freeze again.</string>
     <string name="settings_auto_freeze_delay">Wait before Auto Freeze</string>
     <!-- max 24: a choice and the state of "Wait before Auto Freeze" -->
     <plurals name="auto_freeze_delay_minutes">
@@ -342,7 +342,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="batch_suspend">Pause (keep icons)</string>
     <string name="batch_unsuspend">Resume</string>
     <string name="batch_add_to_group">Add to group…</string>
-    <string name="batch_auto_freeze">Add to auto-freeze</string>
+    <string name="batch_auto_freeze">Add to Auto Freeze</string>
     <string name="batch_nothing_to_do">None of the selected apps can be handled this way (system apps cannot be removed).</string>
     <plurals name="batch_frozen">
         <item quantity="one">%d app frozen</item>
@@ -445,7 +445,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
     </plurals>
-    <string name="automation_timing_hint">On some phones Android runs these a few minutes late while the phone is idle. \"Screen off\" shows a silent Shelter notification inside the work profile, which is what lets it notice the screen.</string>
+    <string name="automation_timing_hint">On some phones Android runs these a few minutes late while the phone is idle. \"Freeze after the screen is off\" shows a silent Shelter notification inside the work profile, which is what lets it notice the screen.</string>
     <string name="automation_notification_title">Automatic freezing is on</string>
     <string name="automation_notification_desc">Shelter is watching for the screen going off or a work app being left, as set under Automation.</string>
     <string name="automation_category_api">Other apps</string>
@@ -621,7 +621,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="tools_whats_new">What is new in this version</string>
     <!-- max 70 -->
     <string name="tools_whats_new_desc">What changed in this version</string>
-    <string name="whats_new_text">Shelter Plus is Shelter with fixes for Honor / MagicOS, by Essam. On top of those fixes it adds:\n\n• Settings pages for sharing, privacy, lock and network of the work profile\n• Unfreeze all, selecting several apps, groups, pausing apps, a page per app with permission rules\n• Freezing on a schedule, after a restart, after a set time, or when the screen has been off\n• Quick Settings tiles, shortcuts on the icon, and actions for MacroDroid or Tasker\n• A lock for Shelter and for opening work apps, a disguise for the icon, protection against uninstalling\n• \"Send to work / personal profile\" in share menus and opening links in the other profile\n• Sync of screen recordings and more folders\n• With Shizuku: installing APK files and split APK bundles, freezing personal apps, switching the work keyboard\n• Cutting work apps off from the internet, data usage per app\n• Export and import of these settings\n\nNew in 1.9.1-honor6:\n\n• Freezing an app a set time after you leave it, with a rule per app\n• Storage used by the work profile, in total and per app\n• Choosing which personal apps may read work notifications\n• A plugin for MacroDroid and Tasker with pickers, and ready-made recipes\n• \"Set up my VPN in the work profile\"\n• Shortcuts: one per selected app, and putting back the ones the home screen lost\n• Personal apps may pick work files; copying a personal folder into the work profile; syncing personal folders into it\n• Copying all work files out, also before deleting the profile\n• File Shuttle that sets itself up\n• A \"Delete work profile\" tile with one confirmation\n\nNew in 1.9.1-honor7:\n\n• The app is now called Shelter Plus\n• Fixed: data usage of work apps, the VPN status, deleting folders through File Shuttle\n\nNew: the Plus tab\n\n• Modes (work, weekend, kids) that switch sets of apps, by hand, on a schedule or by rules\n• Focus sessions, daily limits, bedtime and a weekly report\n• Quarantine for apps you must have but don\'t trust: permissions, internet only while open, incognito, disposable apps, a tracker scan\n• Two accounts, codes from the second copy, notifications on your watch, muted apps and a history\n• A filter for ads and trackers in work apps, with a log; internet hours per app; a VPN check\n• Files, apps and installing helpers, rules, links and NFC tags, a condition for MacroDroid and Tasker\n• Statistics and achievements, themes, list styles, a simple view, the hatching egg\n• A health check, help pages, search across all settings\n• Updates from GitHub with one tap (only when you ask, or once a day if you switch it on)\n• New look and artwork, and 12 more languages\n\nMoving from the original Shelter? The Shelter Plus Switcher app saves your list of work apps first.\n\nAfter updating from an older version, restart the phone once: until then Android refuses the lock-related settings.</string>
+    <string name="whats_new_text">Shelter Plus is Shelter with fixes for Honor / MagicOS, by Essam. On top of those fixes it adds:\n\n• Settings pages for sharing, privacy, lock and network of the work profile\n• Unfreeze all, selecting several apps, groups, pausing apps, a page per app with permission rules\n• Freezing on a schedule, after a restart, after a set time, or when the screen has been off\n• Quick Settings tiles, shortcuts on the icon, and actions for MacroDroid or Tasker\n• A lock for Shelter and for opening work apps, a disguise for the icon, protection against uninstalling\n• \"Send to work / personal profile\" in share menus and opening links in the other profile\n• Sync of screen recordings and more folders\n• With Shizuku: installing APK files and split APK bundles, freezing personal apps, switching the work keyboard\n• Cutting work apps off from the internet, data usage per app\n• Export and import of these settings\n\nNew in 1.9.1-honor6:\n\n• Freezing an app a set time after you leave it, with a rule per app\n• Storage used by the work profile, in total and per app\n• Choosing which personal apps may read work notifications\n• A plugin for MacroDroid and Tasker with pickers, and ready-made recipes\n• \"Set up my VPN in the work profile\"\n• Shortcuts: one per selected app, and putting back the ones the home screen lost\n• Personal apps may pick work files; copying a personal folder into the work profile; syncing personal folders into it\n• Copying all work files out, also before deleting the profile\n• File Shuttle that sets itself up\n• A \"Delete work profile\" tile with one confirmation\n\nNew in 1.9.1-honor7:\n\n• The app is now called Shelter Plus\n• Fixed: data usage of work apps, the VPN status, deleting folders through File Shuttle\n\nNew: the Plus tab\n\n• Modes (work, weekend, kids) that switch sets of apps, by hand, on a schedule or by rules\n• Focus sessions, daily limits, bedtime and a weekly report\n• Untrusted apps, for apps you must have but don\'t trust:permissions, internet only while open, incognito, disposable apps, a tracker scan\n• Two accounts, codes from the second copy, notifications on your watch, muted apps and a history\n• A filter for ads and trackers in work apps, with a log; internet hours per app; a VPN check\n• Files, apps and installing helpers, rules, links and NFC tags, a condition for MacroDroid and Tasker\n• Statistics and achievements, themes, list styles, a simple view, the hatching egg\n• A health check, help pages, search across all settings\n• Updates from GitHub with one tap (only when you ask, or once a day if you switch it on)\n• New look and artwork, and 12 more languages\n\nMoving from the original Shelter? The Shelter Plus Switcher app saves your list of work apps first.\n\nAfter updating from an older version, restart the phone once: until then Android refuses the lock-related settings.</string>
     <string name="tools_category_backup">Backup</string>
     <string name="tools_export">Export Shelter\'s settings</string>
     <string name="tools_export_desc">Auto Freeze list, groups, switches, restrictions, automation and sync options, as one file. No apps and no app data.</string>
@@ -746,7 +746,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     </plurals>
     <string name="recipes">Ready-made recipes</string>
     <string name="recipes_desc">Examples for MacroDroid and Tasker, step by step</string>
-    <string name="recipes_text">In MacroDroid, Shelter is under Add action, Applications, \"Tasker / Locale plugin\", Shelter. In Tasker it is under Plugin, Shelter. Pick what Shelter should do on the screen that opens.\n\n1. Freeze work apps when you leave home\nTrigger: Wi-Fi SSID transition, disconnected from your home network.\nAction: Shelter, \"Freeze every work app\".\n\n2. Unfreeze them when you are back\nTrigger: Wi-Fi SSID transition, connected to your home network.\nAction: Shelter, \"Unfreeze everything\".\n\n3. Bedtime\nTrigger: Day / time, every day at 23:00.\nAction: Shelter, \"Freeze the Auto Freeze list and lock\".\n(Shelter can also do this by itself: Automation, \"Freeze every day at\".)\n\n4. A banking app that is only awake while you use it\nTrigger: Shortcut launched, or a Quick Settings tile of MacroDroid.\nAction: Shelter, \"Unfreeze an app\", pick the app, \"for 15 minutes\".\n\n5. Freeze a group when the battery is low\nTrigger: Battery level below 20 %.\nAction: Shelter, \"Freeze a group\", pick the group.\n\n6. Screenshot sync only while charging\nTrigger: Power connected. Action: Shelter, \"Screenshot sync on\".\nSecond macro: Power disconnected, \"Screenshot sync off\".\n\nFor all of these, \"Let other apps control Shelter\" has to be on, and Shelter needs \"Display over other apps\" so that it can act while it is not on screen.</string>
+    <string name="recipes_text">In MacroDroid, Shelter is under Add action, Applications, \"Tasker / Locale plugin\", Shelter. In Tasker it is under Plugin, Shelter. Pick what Shelter should do on the screen that opens.\n\n1. Freeze work apps when you leave home\nTrigger: Wi-Fi SSID transition, disconnected from your home network.\nAction: Shelter, \"Freeze every work app\".\n\n2. Unfreeze them when you are back\nTrigger: Wi-Fi SSID transition, connected to your home network.\nAction: Shelter, \"Unfreeze everything\".\n\n3. Bedtime\nTrigger: Day / time, every day at 23:00.\nAction: Shelter, \"Freeze the Auto Freeze list and lock\".\n(Shelter can also do this by itself: Automation, \"Freeze every day\".)\n\n4. A banking app that is only awake while you use it\nTrigger: Shortcut launched, or a Quick Settings tile of MacroDroid.\nAction: Shelter, \"Unfreeze an app\", pick the app, \"for 15 minutes\".\n\n5. Freeze a group when the battery is low\nTrigger: Battery level below 20 %.\nAction: Shelter, \"Freeze a group\", pick the group.\n\n6. Screenshot sync only while charging\nTrigger: Power connected. Action: Shelter, \"Screenshot sync on\".\nSecond macro: Power disconnected, \"Screenshot sync off\".\n\nFor all of these, \"Let other apps control Shelter\" has to be on, and Shelter needs \"Display over other apps\" so that it can act while it is not on screen.</string>
 
     <!-- Shortcuts that survive -->
     <string name="batch_shortcuts">One shortcut per app</string>

@@ -99,7 +99,7 @@
     <string name="guide_step_battery">Keep it running</string>
     <string name="guide_step_battery_desc">So that messages arrive on time</string>
     <string name="guide_step_quarantine">Wall the app off</string>
-    <string name="guide_step_quarantine_desc">Quarantine: permissions refused, internet only while it is open, frozen when you leave</string>
+    <string name="guide_step_quarantine_desc">Untrusted apps: permissions refused, internet only while it is open, frozen when you leave</string>
     <!-- max 70: summary of a step of the set-up checklist; the long text stays as its details -->
     <string name="guide_step_quarantine_desc_short">No permissions, and online only while it is open</string>
     <string name="guide_step_strict">Strict start for new apps</string>
@@ -173,7 +173,7 @@
     <string name="guide_pack_cn_desc">WeChat, Alipay and the anti-fraud app, with no access to your data</string>
     <!-- The anti-fraud app of the China pack, as listed on its page; the Chinese name stays as it is -->
     <string name="guide_pack_cn_antifraud_app">Anti-fraud app (National Anti-Fraud Center)</string>
-    <string name="guide_pack_cn_text">For people who need WeChat, Alipay or the National Anti-Fraud Center app. In the work profile they cannot see your personal contacts, photos or apps. The pack refuses them contacts and location, freezes Alipay after use, and keeps the anti-fraud app installed but inert: frozen, in quarantine, every permission refused. The \"Show app for 10 min\" tile in quick settings unfreezes it for ten minutes when you need to show it.</string>
+    <string name="guide_pack_cn_text">For people who need WeChat, Alipay or the National Anti-Fraud Center app. In the work profile they cannot see your personal contacts, photos or apps. The pack refuses them contacts and location, freezes Alipay after use, and keeps the anti-fraud app installed but asleep: frozen, treated as untrusted, every permission refused. The \"Show app for 10 min\" tile in quick settings unfreezes it for ten minutes when you need to show it.</string>
     <string name="guide_pack_cn_tile">Unfreeze the anti-fraud app for ten minutes from quick settings</string>
     <string name="guide_pack_ir">Iran</string>
     <string name="guide_pack_ir_desc">Eitaa, Bale and Rubika, away from your personal data</string>
@@ -195,7 +195,7 @@
     <string name="guide_role_service">Most permissions refused; frozen 5 minutes after you leave it</string>
     <string name="guide_role_store">Every permission refused; frozen 5 minutes after you leave it</string>
     <string name="guide_role_id">Camera and NFC kept, the rest refused; frozen 5 minutes after you leave it</string>
-    <string name="guide_role_inert">Present but inert: frozen, in quarantine, every permission refused</string>
+    <string name="guide_role_inert">Installed but asleep: frozen, treated as untrusted, every permission refused</string>
     <string name="guide_role_travel">Location kept, contacts refused; asleep until the trip starts</string>
 
     <string name="guide_pack_apps">Apps</string>
@@ -230,7 +230,7 @@
     </plurals>
     <string name="guide_pack_undo">Undo the pack</string>
     <string name="guide_pack_undo_desc">Give the permissions back and freeze as before</string>
-    <string name="guide_pack_undo_confirm">The pack\'s apps get their permissions back (they can ask for them again), come out of quarantine and freeze as they did before. Undo?</string>
+    <string name="guide_pack_undo_confirm">The pack\'s apps get their permissions back (they can ask for them again), are no longer treated as untrusted and freeze as they did before. Undo?</string>
     <string name="guide_pack_undo_yes">Undo</string>
     <string name="guide_pack_undone_none">Undone. None of the pack\'s apps is in the work profile now.</string>
     <plurals name="guide_pack_undone">
