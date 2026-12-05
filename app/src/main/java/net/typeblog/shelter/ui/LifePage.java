@@ -180,7 +180,11 @@ public class LifePage extends PlusPage {
 
     // ---- small helpers ----
 
+    // "5 minutes ago, 10:20 AM" (the time as the phone's 12/24-hour setting says); under a
+    // minute (or a clock that moved back) "just now", not "0 minutes ago"
     private String when(long time) {
+        long diff = System.currentTimeMillis() - time;
+        if (diff < 60_000L) return getString(R.string.plus_just_now);
         return DateUtils.getRelativeDateTimeString(requireContext(), time, DateUtils.MINUTE_IN_MILLIS,
                 DateUtils.WEEK_IN_MILLIS, 0).toString();
     }
