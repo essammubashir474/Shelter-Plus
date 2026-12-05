@@ -190,6 +190,8 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Let Shelter start the trip when the mobile network is in the trip's country and end it when the network is home again. It looks every few hours, and about a minute after the phone restarts, Shelter is updated, or the clock or time zone changes. Home is taken from the network when this is switched on, unless given.
 
+Home and the trip's country must be different. A refused command changes nothing.
+
 Switching it on (from off) forgets a trip you started or ended by hand and looks at the country at once, so the trip's apps may wake right away. Sending a new `country` or `home` while it is already on only changes the countries: a trip switched by hand stays as it is, and the next regular look decides.
 
 | Argument | Type | Required | Meaning |
