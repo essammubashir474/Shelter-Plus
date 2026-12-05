@@ -16,7 +16,7 @@ import net.typeblog.shelter.plus.FeatGuide;
 public class GuidePage extends PlusPage {
     // The translation guide (Weblate is not set up yet; the guide says how to help meanwhile)
     static final String TRANSLATE_URL =
-            "https://github.com/essammubashir474/Shelter-Plus/blob/honor-android17-fixes/docs/TRANSLATING.md";
+            "https://github.com/essammubashir474/Shelter-Plus/blob/main/docs/TRANSLATING.md";
 
     @Override
     protected int getTitle() {
