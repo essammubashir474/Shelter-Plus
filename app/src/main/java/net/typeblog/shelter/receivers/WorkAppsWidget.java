@@ -27,6 +27,10 @@ public class WorkAppsWidget extends AppWidgetProvider {
             adapter.setData(Uri.parse("shelter-widget://" + id));
             views.setRemoteAdapter(R.id.widget_grid, adapter);
             views.setEmptyView(R.id.widget_grid, R.id.widget_empty);
+            // Its words in Shelter's own language (util/AppLocales): left to the layout, the home
+            // screen writes them in the phone's language
+            views.setTextViewText(R.id.widget_empty, net.typeblog.shelter.util.AppLocales.appContext(context)
+                    .getString(R.string.widget_empty));
 
             // Each cell fills in which app to open
             Intent launch = new Intent(DummyActivity.PUBLIC_UNFREEZE_AND_LAUNCH);

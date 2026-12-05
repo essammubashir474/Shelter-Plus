@@ -57,6 +57,10 @@ public class PlusWidget extends AppWidgetProvider {
             line.append(context.getString(R.string.widget_plus_today, minutes / 60, minutes % 60));
         }
         v.setTextViewText(R.id.widget_plus_line, line.length() == 0 ? context.getString(R.string.widget_plus_hint) : line);
+        // The buttons too: left to the layout, the home screen writes them in the phone's language
+        v.setTextViewText(R.id.widget_plus_mode_button, context.getString(R.string.widget_plus_switch));
+        v.setTextViewText(R.id.widget_plus_focus_button, context.getString(R.string.hub_action_focus));
+        v.setTextViewText(R.id.widget_plus_freeze_button, context.getString(R.string.hub_action_freeze_all));
         Intent chooser = new Intent(context, ModeChooserActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         v.setOnClickPendingIntent(R.id.widget_plus_mode_button, PendingIntent.getActivity(context, 0x5e20, chooser,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
