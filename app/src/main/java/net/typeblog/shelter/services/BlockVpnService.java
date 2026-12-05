@@ -31,7 +31,16 @@ public class BlockVpnService extends VpnService {
     private static BlockVpnService sRunning = null;
 
     void rebuild() {
-        if (!establish()) stopSelf();
+        // apply() may run on a binder thread, for a call from Shelter in the main profile (the
+        // Modes page switching a kids mode on or off). Android then checks the VPN's apps in the
+        // caller's user, which this profile may not look into, and the tunnel was not rebuilt.
+        // Our own identity is the right one here.
+        long token = android.os.Binder.clearCallingIdentity();
+        try {
+            if (!establish()) stopSelf();
+        } finally {
+            android.os.Binder.restoreCallingIdentity(token);
+        }
     }
 
     // Bring the VPN in line with the stored settings. Work profile only.
