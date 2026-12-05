@@ -4,38 +4,30 @@
     <string name="first_run_alert_continue">Lanjutkan</string>
     <string name="device_admin_explanation">Shelter harus menjadi Admin Perangkat untuk melakukan tugas isolasinya.</string>
     <string name="device_admin_desc">Layanan Isolasi Aplikasi</string>
-    <string name="setup_wizard_welcome">Selamat datang di Shelter</string>
-    <string name="setup_wizard_permissions">Sepatah kata tentang izin</string>
-    <string name="setup_wizard_welcome_text">Shelter adalah aplikasi untuk membantu Anda menjalankan aplikasi lain dalam profil yang terisolasi. Ia melakukannya dengan memanfaatkan fitur <b>profil kerja</b> Android.
-\n
-\nKlik \"Berikutnya\", dan kami akan memberi Anda informasi tentang Shelter dan petunjuk untuk menyelesaikan proses pengaturan.
-\n
-\nKami menyarankan Anda membaca semua halaman berikut dengan cermat.</string>
-    <string name="documents_ui">Buka Aplikasi Dokumen</string>
+    <string name="setup_wizard_welcome">Selamat datang di Shelter Plus</string>
+    <string name="setup_wizard_permissions">Yang boleh dilakukan Shelter Plus</string>
+    <string name="setup_wizard_welcome_text">Shelter Plus menaruh profil kerja terpisah di ponsel Anda. Aplikasi yang Anda salin ke sana berjalan terpisah dari aplikasi Anda sendiri. Anda bisa menonaktifkannya kapan saja.\n\nHalaman berikutnya menjelaskan apa yang terjadi. Lalu Shelter Plus menyiapkan profil kerja untuk Anda.</string>
+    <string name="documents_ui">Buka aplikasi File</string>
     <string name="settings">Pengaturan</string>
     <string name="settings_interaction">Interaksi</string>
     <string name="settings_cross_profile_file_chooser">File Shuttle</string>
     <string name="uninstall_fail_system_app">Tidak dapat mencopot pemasangan aplikasi sistem di profil yang tidak dapat dikontrol oleh Shelter.</string>
     <string name="auto_freeze">Bekukan Otomatis</string>
-    <string name="allow_cross_profile_widgets">Izinkan Widget di Profil Utama</string>
+    <string name="allow_cross_profile_widgets">Tampilkan widget-nya di sisi pribadi</string>
     <string name="search">Pencarian</string>
-    <string name="freeze_all">Bekukan Sekaligus</string>
-    <string name="create_freeze_all_shortcut">Buat Pintasan Bekukan Sekaligus</string>
+    <string name="freeze_all">Bekukan daftar</string>
+    <string name="create_freeze_all_shortcut">Tambahkan pintasan \"Bekukan daftar\"</string>
     <string name="freeze_all_shortcut">Bekukan</string>
-    <string name="install_app_to_profile">Pasang APK ke Shelter</string>
+    <string name="install_app_to_profile">Pasang file aplikasi di profil kerja</string>
     <string name="install_app_to_profile_success">Penginstalan aplikasi selesai di profil kerja.</string>
-    <string name="show_all">Lihat Semua Aplikasi</string>
-    <string name="setup_wizard_compatibility">Kesesuaian</string>
-    <string name="setup_wizard_ready">Siap?</string>
+    <string name="show_all">Lihat semua aplikasi</string>
+    <string name="setup_wizard_compatibility">Apakah akan berfungsi di ponsel saya?</string>
+    <string name="setup_wizard_ready">Siap dimulai</string>
     <string name="setup_wizard_please_wait">Harap tunggu…</string>
-    <string name="setup_wizard_please_wait_text">Kami mencoba menginisialisasi profil kerja dan menyiapkan Shelter di perangkat Anda.</string>
-    <string name="setup_wizard_failed">Penyiapan gagal</string>
-    <string name="setup_wizard_action_required">Diperlukan tindakan</string>
-    <string name="setup_wizard_action_required_text">Anda sekarang akan melihat notifikasi dari Shelter. <b>Ketuk notifikasi itu</b> untuk menyelesaikan proses penyiapan.
-\n
-\nJika Anda tidak melihat notifikasi, pastikan perangkat Anda tidak dalam mode Jangan Ganggu dan coba turunkan pusat notifikasi.
-\n
-\nUntuk menyetel ulang Shelter dan memulai kembali, Anda dapat menghapus data Shelter di Setelan.</string>
+    <string name="setup_wizard_please_wait_text">Menyiapkan profil kerja. Ini bisa memakan waktu satu menit.</string>
+    <string name="setup_wizard_failed">Penyiapan tidak berhasil</string>
+    <string name="setup_wizard_action_required">Satu langkah lagi</string>
+    <string name="setup_wizard_action_required_text">Shelter Plus telah memasang notifikasi di ponsel Anda. Ketuk notifikasi itu untuk menyelesaikan penyiapan.\n\nTidak ada notifikasi? Pastikan Jangan Ganggu nonaktif, lalu tarik ke bawah panel notifikasi.\n\nUntuk memulai dari awal, hapus penyimpanan Shelter Plus di Setelan ponsel.</string>
     <string name="notifications_important">Shelter Penting</string>
     <string name="finish_provision_title">Klik di sini untuk menyelesaikan penyiapan Shelter</string>
     <string name="finish_provision_desc">Selamat! Anda hanya perlu satu klik untuk menyelesaikan penyiapan Shelter.</string>
@@ -49,27 +41,34 @@
     <string name="fragment_profile_work">Shelter</string>
     <string name="list_item_disabled">[Dibekukan] %s</string>
     <string name="batch_operation">Operasi massal</string>
-    <string name="clone_to_work_profile">Salin ke Shelter (profil kerja)</string>
-    <string name="clone_to_main_profile">Salin ke profil utama</string>
+    <string name="clone_to_work_profile">Salin ke profil kerja</string>
+    <string name="clone_to_main_profile">Salin ke sisi pribadi</string>
     <string name="uninstall_app">Copot</string>
     <string name="freeze_app">Bekukan</string>
     <string name="unfreeze_app">Cairkan</string>
-    <string name="launch">Jalankan</string>
-    <string name="create_unfreeze_shortcut">Buat Pencairan dan/atau Luncurkan Pintasan</string>
-    <string name="unfreeze_and_launch">Cairkan dan Luncurkan</string>
-    <string name="settings_block_contacts_searching">Blokir Pencarian Kontak</string>
+    <string name="launch">Buka</string>
+    <string name="create_unfreeze_shortcut">Tambahkan pintasan ke layar utama</string>
+    <string name="unfreeze_and_launch">Cairkan dan buka</string>
+    <string name="settings_block_contacts_searching">Sembunyikan kontak kerja dari aplikasi pribadi</string>
     <string name="settings_block_contacts_searching_desc">Tolak akses dari profil utama ke kontak di dalam profil kerja.</string>
     <string name="settings_services">Layanan</string>
-    <string name="settings_auto_freeze_service">Layanan Pembekuan Otomatis</string>
+    <string name="settings_auto_freeze_service">Bekukan Otomatis saat layar terkunci</string>
     <string name="settings_auto_freeze_service_desc">Saat layar terkunci, secara otomatis bekukan aplikasi yang diluncurkan dari \"Pintasan Cairkan &amp; Luncurkan\".</string>
-    <string name="settings_auto_freeze_delay">Penundaan Pembekuan Otomatis</string>
-    <string name="settings_dont_freeze_foreground">Lewati Aplikasi Latar Depan</string>
+    <string name="settings_auto_freeze_delay">Tunggu sebelum Bekukan Otomatis</string>
+    <plurals name="auto_freeze_delay_minutes">
+        <item quantity="other">%d menit</item>
+    </plurals>
+    <string name="auto_freeze_delay_none">Langsung</string>
+    <string name="settings_needs_auto_freeze">Aktifkan Bekukan Otomatis dulu</string>
+    <string name="settings_dont_freeze_foreground">Biarkan aplikasi yang ada di layar</string>
     <string name="settings_about">Tentang</string>
     <string name="settings_version">Versi</string>
     <string name="settings_source_code">Kode Sumber</string>
+    <string name="settings_source_code_desc">Aplikasi yang menjadi dasar Shelter Plus</string>
     <string name="settings_translate">Terjemah</string>
-    <string name="settings_bug_report">Laporan Masalah / Pelacak Masalah</string>
-    <string name="provision_finished">Penyiapan Shelter selesai. Sekarang memulai kembali Shelter. Jika Shelter tidak memulai secara otomatis, Anda dapat meluncurkannya lagi dari peluncur.</string>
+    <string name="settings_translate_desc">Perbaiki teks dalam bahasa Anda</string>
+    <string name="settings_bug_report">Laporkan masalah</string>
+    <string name="provision_finished">Profil kerja Anda sudah siap. Jika Shelter Plus tidak terbuka sendiri, buka dari layar utama.</string>
     <string name="msg_device_unsupported">Izin ditolak atau Perangkat tidak didukung</string>
     <string name="work_profile_not_found">Profil kerja tidak ditemukan. Mulai ulang aplikasi untuk menyediakan ulang profil.</string>
     <string name="work_profile_provision_failed">Tidak dapat menyediakan profil kerja. Anda dapat mencoba lagi dengan memulai ulang Shelter.</string>
@@ -79,48 +78,36 @@
     <string name="unfreeze_success">Aplikasi \"%s\" berhasil dicairkan</string>
     <string name="clone_fail_system_app">Tidak dapat mengkloning aplikasi sistem ke profil yang tidak dapat dikontrol oleh Shelter.</string>
     <string name="unsupported_launcher">Tidak dapat menambahkan pintasan ke peluncur Anda. Hubungi pengembang untuk informasi lebih lanjut.</string>
-    <string name="app_context_menu_title">Operasi untuk %s</string>
+    <string name="app_context_menu_title">Apa yang ingin dilakukan dengan %s</string>
     <string name="freeze_all_success">Semua aplikasi dalam daftar \"Bekukan Otomatis\" telah berhasil dibekukan.</string>
     <string name="shortcut_create_success">Pintasan dibuat di peluncur Anda.</string>
     <string name="launch_app_fail">Tidak dapat meluncurkan aplikasi %s karena tidak memiliki GUI.</string>
     <string name="continue_anyway">Tetap lanjutkan</string>
-    <string name="setup_wizard_permissions_text">Secara bawaan, Shelter tidak akan meminta izin individu apa pun. Namun, setelah Anda melanjutkan proses penyiapan, Shelter akan mencoba menyiapkan profil kerja dan karenanya menjadi <b>pengelola profil</b> profil tersebut.
-\n
-\nIni akan memberi Shelter daftar panjang izin di dalam profil, sebanding dengan Admin Perangkat, meskipun terbatas pada profil. Menjadi pengelola profil diperlukan untuk sebagian besar fungsi Shelter.
-\n
-\nBeberapa fitur lanjutan Shelter mungkin memerlukan lebih banyak izin <b>di luar</b> profil kerja. Saat dibutuhkan, Shelter akan meminta izin tersebut secara terpisah saat Anda mengaktifkan fitur yang sesuai.</string>
-    <string name="setup_wizard_compatibility_text">Shelter dikembangkan dan diuji pada turunan Android mirip AOSP. Ini termasuk AOSP (Proyek Sumber Terbuka Android), Google Android (pada Piksel), dan <b>kebanyakan ROM kustom sumber terbuka berbasis AOSP</b> seperti LineageOS. Jika ponsel Anda menjalankan salah satu turunan Android yang tercantum di atas, selamat! Shelter mungkin akan berfungsi dengan benar di perangkat Anda.
-\n
-\nBeberapa vendor perangkat memperkenalkan penyesuaian yang sangat invasif ke dalam basis kode Android, yang mengakibatkan konflik, ketidakcocokan, dan perilaku yang tidak terduga. Beberapa ROM kustom juga dapat memperkenalkan perubahan yang merusak kompatibilitas, tetapi umumnya ini jarang terjadi dibandingkan dengan ketidakcocokan yang diperkenalkan oleh vendor ponsel.
-\n
-\nShelter hanyalah antarmuka ke fitur profil kerja yang disediakan oleh sistem. Jika fitur yang disediakan oleh sistem rusak atau tidak standar, <b>Shelter tidak dapat secara ajaib menyelesaikan masalahnya sendiri</b>. Jika saat ini Anda menggunakan versi Android modifikasi vendor yang diketahui dapat merusak profil kerja, <b>Anda telah diperingatkan</b>. Anda tetap dapat melanjutkan, tetapi tidak ada jaminan bahwa Shelter akan bertindak dengan benar dalam situasi seperti ini.</string>
-    <string name="setup_wizard_ready_text">Kami sekarang siap menyiapkan Shelter untuk Anda. Jika perangkat Anda menjalankan Android 7 atau lebih rendah, pertama-tama pastikan bahwa perangkat Anda <b>tidak</b> dalam mode Jangan Ganggu, karena nanti Anda harus <b>mengeklik pemberitahuan</b> untuk menyelesaikan proses penyetelan.
-\n
-\nSaat Anda siap, klik \"Berikutnya\" untuk memulai proses penyiapan.</string>
-    <string name="setup_wizard_failed_text">Dengan menyesal kami memberi tahu Anda bahwa kami tidak dapat menyiapkan Shelter untuk Anda.
-\n
-\nJika perangkat Anda sudah memiliki profil kerja, baik dari penginstalan Shelter sebelumnya atau dari aplikasi lain, Anda harus menghapus profil tersebut di Setelan -&gt; Akun sebelum Shelter dapat melanjutkan.
-\n
-\nJika tidak, jika Anda tidak membatalkan penyiapan secara manual, maka penyebab kegagalan biasanya karena sistem yang banyak dimodifikasi, atau konflik antara Shelter dan pengelola profil kerja lainnya. Sayangnya, tidak banyak yang bisa kami lakukan terkait hal ini.
-\n
-\nKlik \"Berikutnya\" untuk keluar.</string>
+    <string name="setup_wizard_permissions_text">Shelter Plus menjadi pengelola profil kerja. Di dalam profil kerja, Shelter Plus bisa memasang, membekukan, dan menyiapkan aplikasi.\n\nShelter Plus tidak mendapat hak tambahan atas aplikasi Anda sendiri. Beberapa fitur tambahan perlu izin lebih. Shelter Plus meminta setiap izin saat Anda mengaktifkan fitur itu.</string>
+    <string name="setup_wizard_compatibility_text">Shelter Plus memakai profil kerja bawaan Android. Shelter Plus paling baik berjalan di ponsel yang tidak mengubah Android, seperti ponsel Pixel.\n\nBeberapa produsen ponsel mengubah Android. Akibatnya, beberapa hal mungkin tidak berfungsi, dan Shelter Plus tidak bisa memperbaikinya. Jika ada yang tidak berfungsi, beri tahu kami.</string>
+    <string name="setup_wizard_ready_text">Shelter Plus sekarang akan membuat profil kerja. Ini bisa memakan waktu satu menit.\n\nDi Android 7, nonaktifkan Jangan Ganggu terlebih dahulu. Di akhir, Anda perlu mengetuk notifikasi.\n\nKetuk Berikutnya untuk memulai.</string>
+    <string name="setup_wizard_failed_text">Shelter Plus tidak bisa membuat profil kerja.\n\nApakah ponsel Anda sudah punya profil kerja, dari aplikasi lain atau pemasangan sebelumnya? Hapus dulu di Setelan ponsel, bagian Akun.\n\nJika tidak, ponsel itu sendiri mungkin memblokir profil kerja, atau aplikasi lain yang mengelola profil kerja mungkin menghalangi.\n\nKetuk Berikutnya untuk menutup.</string>
     <string name="show_all_warning">Memanipulasi aplikasi yang disembunyikan dari daftar dapat menyebabkan crash dan segala macam perilaku tak terduga. Namun, fitur ini dapat berguna saat ROM yang disesuaikan dengan vendor tidak mengaktifkan semua aplikasi sistem yang diperlukan di profil kerja secara default. Jika Anda melanjutkan, Anda sendirian.</string>
     <string name="settings_cross_profile_file_chooser_desc">Saat diaktifkan, Anda akan dapat menelusuri/melihat/memilih/menyalin file di Shelter dari profil utama dan sebaliknya, HANYA melalui UI Dokumen (bernama File atau Dokumen di peluncur Anda) atau aplikasi dengan dukungan UI Dokumen (mereka hanya mendapatkan akses sementara ke file yang Anda pilih di Documents UI), sementara masih berkaitan dengan isolasi sistem file.</string>
-    <string name="settings_dont_freeze_foreground_desc">JANGAN membekukan aplikasi latar depan (dengan aktivitas yang terlihat) saat Anda mengunci layar. Ini dapat berguna untuk aplikasi seperti pemutar musik, tetapi Anda harus membekukannya secara manual melalui \"Pintasan Bekukan Sekaligus\" setelahnya.</string>
+    <string name="settings_dont_freeze_foreground_desc">JANGAN membekukan aplikasi latar depan (dengan aktivitas yang terlihat) saat Anda mengunci layar. Ini dapat berguna untuk aplikasi seperti pemutar musik, tetapi Anda harus membekukannya secara manual melalui pintasan \"Bekukan daftar\" setelahnya.</string>
     <string name="work_mode_disabled">Sepertinya Anda telah menonaktifkan Mode Kerja saat memulai Shelter. Jika Anda telah mengaktifkannya sekarang, harap mulai kembali Shelter.</string>
     <string name="request_usage_stats">Shelter memerlukan izin <b>Statistik Penggunaan</b> untuk melakukan ini. Harap aktifkan izin untuk <b>KEDUA</b> aplikasi Shelter yang ditampilkan di dialog setelah Anda menekan \"Ok\". Gagal melakukannya akan menyebabkan fitur ini tidak berfungsi dengan baik.</string>
     <string name="request_storage_manager">Shelter memerlukan akses ke <b>Semua File</b> untuk File Shuttle. Harap aktifkan izin untuk <b>KEDUA</b> (Pribadi / Kerja) aplikasi Shelter yang ditampilkan dalam dialog setelah Anda menekan \"Ok\".</string>
     <string name="request_system_alert">Shelter harus <b>Draw over Other Apps</b> agar File Shuttle berfungsi dengan benar. Harap aktifkan izin untuk <b>KEDUA</b> (Pribadi / Kerja) aplikasi Shelter yang ditampilkan dalam dialog setelah Anda menekan \"Ok\". Izin ini digunakan untuk memulai layanan File Shuttle di latar belakang.</string>
     <string name="miui_cannot_clone">Mengkloning aplikasi non-sistem ke profil lain saat ini tidak dimungkinkan di MIUI. Kloning dulu toko aplikasi sistem Anda (misalnya <b>Play Store</b>) ke profil lain, lalu pasang aplikasi dari sana.</string>
     <string name="payment_stub_description">Rintisan Layanan Pembayaran (JANGAN GUNAKAN)</string>
-    <string name="settings_payment_stub">Rintisan Layanan Pembayaran</string>
+    <string name="settings_payment_stub">Bayar nirsentuh dengan aplikasi kerja</string>
     <string name="settings_payment_stub_desc">Aktifkan layanan pembayaran NFC palsu di profil utama, sehingga opsi pembayaran nirsentuh di bawah Setelan - NFC diaktifkan untuk memungkinkan Anda memilih aplikasi pembayaran di dalam profil kerja. Ini mengatasi bug Android yang membuat aplikasi pembayaran di dalam profil kerja tidak dapat dipilih jika tidak ada yang tersedia di profil utama.</string>
-    <string name="allow_cross_profile_interaction">Izinkan Interaksi Lintas Profil</string>
+    <string name="allow_cross_profile_interaction">Biarkan kedua salinannya saling terhubung</string>
 
     <string name="settings_fork">Shelter Plus oleh Essam</string>
+    <string name="settings_fork_desc">Kode aplikasi ini, di GitHub</string>
     <string name="settings_original_project">Shelter asli oleh Peter Cai (PeterCxy)</string>
+    <string name="settings_bug_report_desc">Beri tahu kami apa yang salah</string>
+    <string name="settings_patreon">Patreon pembuat aslinya</string>
+    <string name="settings_patreon_desc">Dukung Peter Cai, pembuat Shelter</string>
     <string name="settings_donate">Dukung Shelter Plus</string>
-    <string name="settings_shizuku_clone">Kloning Aplikasi dengan Shizuku</string>
+    <string name="settings_shizuku_clone">Salin aplikasi dengan Shizuku</string>
     <string name="settings_shizuku_clone_desc">Kloning aplikasi dengan membuat aplikasi yang terpasang tersedia untuk profil lain melalui Shizuku, tanpa penginstal sistem. Gunakan ini jika penginstal sistem Anda terus meminta konfirmasi atau sandi di dalam profil kerja dan tidak pernah selesai (misalnya Honor MagicOS). Shizuku harus berjalan, dan ADB / Shizuku jadi bisa mengakses profil kerja.</string>
     <string name="shizuku_not_running">Shelter tidak dapat menjangkau Shizuku. Mulai Shizuku terlebih dahulu. Jika sudah berjalan, Shizuku dimulai setelah Shelter: mulai ulang Shelter agar terhubung. Anda juga bisa memakai penginstal sistem.</string>
     <string name="shizuku_restart_shelter">Mulai ulang Shelter</string>
@@ -129,7 +116,7 @@
     <string name="shizuku_clone_failed">Kloning melalui Shizuku gagal:\n\n%s</string>
     <string name="shizuku_use_system_installer">Gunakan penginstal sistem</string>
     <string name="install_failed">Operasi gagal: %s</string>
-    <string name="settings_screenshot_sync">Sinkronkan Screenshot Kerja</string>
+    <string name="settings_screenshot_sync">Salin screenshot kerja</string>
     <string name="settings_screenshot_sync_desc">Salin setiap screenshot yang diambil di dalam profil kerja ke galeri dan papan klip profil utama. Selama aktif, Shelter tetap berjalan di kedua profil dan menampilkan notifikasi.</string>
     <string name="screenshot_sync_needs_overlay">Untuk menyerahkan screenshot ke profil utama saat Anda berada di aplikasi lain, Shelter di dalam profil kerja memerlukan izin <b>Tampilkan di atas aplikasi lain</b>.
 
@@ -144,8 +131,11 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="settings_page_privacy_desc">Screenshot, kamera, lokasi, pemasangan, cadangan</string>
     <string name="settings_page_security">Kunci dan keamanan</string>
     <string name="settings_page_security_desc">Kunci kerja, perlindungan penghapusan, ganti nama atau hapus profil</string>
-    <string name="settings_page_network">Jaringan</string>
-    <string name="settings_page_network_desc">VPN selalu aktif, sertifikat</string>
+    <string name="sharing_lead">Pilih apa yang boleh dibagikan aplikasi kerja dan pribadi.</string>
+    <string name="privacy_lead">Pilih apa yang boleh dipakai aplikasi kerja.</string>
+    <string name="security_lead">Kunci aplikasi kerja dan lindungi profil kerja.</string>
+    <string name="settings_page_network">Internet dan iklan</string>
+    <string name="settings_page_network_desc">Filter iklan, internet untuk aplikasi kerja, VPN</string>
     <string name="command_failed">Tidak berhasil: %s</string>
     <string name="work_profile_unreachable">Shelter tidak dapat menjangkau profil kerja saat ini. Tutup Shelter lalu buka lagi.</string>
     <string name="category_clipboard">Papan klip</string>
@@ -161,53 +151,61 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="category_certificates">Sertifikat</string>
     <string name="policy_block_clipboard_out">Blokir penempelan konten kerja di luar</string>
     <string name="policy_block_clipboard_out_desc">Apa yang Anda salin di aplikasi kerja tidak bisa lagi ditempel di aplikasi pribadi. Menyalin dari pribadi ke kerja tetap berfungsi.</string>
+    <string name="policy_block_clipboard_out_desc_short">Teks dari aplikasi kerja tidak bisa ditempel di aplikasi pribadi</string>
     <string name="policy_share_work_to_personal">Aplikasi kerja bisa berbagi ke aplikasi pribadi</string>
-    <string name="policy_share_work_to_personal_desc">Aplikasi pribadi muncul di menu berbagi aplikasi kerja.</string>
+    <string name="policy_share_work_to_personal_desc">Aplikasi pribadi muncul di menu berbagi aplikasi kerja</string>
     <string name="policy_share_personal_to_work">Aplikasi pribadi bisa berbagi ke aplikasi kerja</string>
     <string name="policy_share_personal_to_work_desc">Aplikasi kerja muncul di menu berbagi aplikasi pribadi. Jika nonaktif, aplikasi kerja juga tidak bisa lagi memilih file milik aplikasi pribadi.</string>
+    <string name="policy_share_personal_to_work_desc_short">Aplikasi kerja muncul saat Anda berbagi dari aplikasi pribadi</string>
     <string name="policy_links_work_to_personal_web">Link web: kerja ke pribadi</string>
     <string name="policy_links_work_to_personal_web_desc">Link web yang diketuk di aplikasi kerja bisa dibuka di browser pribadi. Android hanya menawarkan ini selama profil kerja tidak punya browser sendiri.</string>
+    <string name="policy_links_work_to_personal_web_desc_short">Link di aplikasi kerja bisa terbuka di browser pribadi Anda</string>
     <string name="policy_links_work_to_personal_other">Link peta, email, dan telepon: kerja ke pribadi</string>
     <string name="policy_links_personal_to_work_other">Link peta, email, dan telepon: pribadi ke kerja</string>
-    <string name="policy_links_other_desc">Alamat, alamat email, nomor telepon, dan link pesan teks.</string>
+    <string name="policy_links_other_desc">Alamat, alamat email, nomor telepon, dan link pesan teks</string>
     <string name="policy_block_caller_id">Sembunyikan kontak kerja dari ID penelepon</string>
-    <string name="policy_block_caller_id_desc">Panggilan masuk tidak lagi menampilkan nama yang hanya tersimpan di profil kerja.</string>
+    <string name="policy_block_caller_id_desc">Panggilan masuk tidak lagi menampilkan nama yang hanya tersimpan di profil kerja</string>
     <string name="policy_allow_bluetooth_sharing">Izinkan berbagi Bluetooth dari aplikasi kerja</string>
-    <string name="policy_allow_bluetooth_sharing_desc">Android memblokir ini di profil kerja kecuali diizinkan di sini.</string>
+    <string name="policy_allow_bluetooth_sharing_desc">Android memblokir ini di profil kerja kecuali diizinkan di sini</string>
     <string name="policy_block_notification_listeners">Jauhkan notifikasi kerja dari aplikasi pribadi</string>
-    <string name="policy_block_notification_listeners_desc">Aplikasi pribadi dengan akses notifikasi (misalnya aplikasi jam tangan) tidak lagi melihat notifikasi kerja.</string>
+    <string name="policy_block_notification_listeners_desc">Aplikasi pribadi dengan akses notifikasi (misalnya aplikasi jam tangan) tidak lagi melihat notifikasi kerja</string>
     <string name="policy_block_screenshots">Blokir screenshot</string>
     <string name="policy_block_screenshots_desc">Aplikasi kerja tidak bisa di-screenshot atau direkam. Ini juga menghentikan sinkronisasi screenshot, karena tidak ada yang bisa disinkronkan.</string>
+    <string name="policy_block_screenshots_desc_short">Screenshot dan rekaman layar tidak bisa menampilkan aplikasi kerja</string>
     <string name="policy_block_camera">Matikan kamera</string>
-    <string name="policy_block_camera_desc">Tidak ada aplikasi kerja yang bisa memakai kamera.</string>
+    <string name="policy_block_camera_desc">Tidak ada aplikasi kerja yang bisa memakai kamera</string>
     <string name="policy_block_location">Matikan lokasi</string>
-    <string name="policy_block_location_desc">Tidak ada aplikasi kerja yang bisa membaca lokasi Anda.</string>
+    <string name="policy_block_location_desc">Tidak ada aplikasi kerja yang bisa membaca lokasi Anda</string>
     <string name="policy_block_printing">Blokir pencetakan</string>
     <string name="policy_hide_lockscreen_notifications">Sembunyikan isi notifikasi kerja di layar kunci</string>
-    <string name="policy_hide_lockscreen_notifications_desc">Layar kunci menunjukkan bahwa ada sesuatu yang masuk, bukan isinya.</string>
+    <string name="policy_hide_lockscreen_notifications_desc">Layar kunci menunjukkan bahwa ada sesuatu yang masuk, bukan isinya</string>
     <string name="policy_block_add_accounts">Blokir penambahan akun</string>
-    <string name="policy_block_add_accounts_desc">Tidak ada akun yang bisa ditambahkan ke atau dihapus dari profil kerja.</string>
+    <string name="policy_block_add_accounts_desc">Tidak ada akun yang bisa ditambahkan ke atau dihapus dari profil kerja</string>
     <string name="policy_block_install_apps">Blokir pemasangan aplikasi</string>
-    <string name="policy_block_install_apps_desc">Tidak ada yang bisa dipasang atau dikloning ke profil kerja sampai Anda menonaktifkan ini.</string>
+    <string name="policy_block_install_apps_desc">Tidak ada yang bisa dipasang atau dikloning ke profil kerja sampai Anda menonaktifkan ini</string>
     <string name="policy_block_uninstall_apps">Blokir pencopotan aplikasi</string>
-    <string name="policy_block_uninstall_apps_desc">Tidak ada aplikasi yang bisa dihapus dari profil kerja sampai Anda menonaktifkan ini.</string>
+    <string name="policy_block_uninstall_apps_desc">Tidak ada aplikasi yang bisa dihapus dari profil kerja sampai Anda menonaktifkan ini</string>
     <string name="policy_block_unknown_sources">Blokir pemasangan dari luar toko aplikasi</string>
     <string name="policy_block_unknown_sources_desc">Juga memblokir kloning melalui penginstal sistem. Kloning melalui Shizuku tetap berfungsi.</string>
     <string name="policy_backup_service">Cadangan Android untuk profil kerja</string>
     <string name="policy_backup_service_desc">Android menonaktifkan cadangannya di profil seperti ini. Apakah ada yang dicadangkan setelah diaktifkan bergantung pada layanan cadangan ponsel Anda.</string>
+    <string name="policy_backup_service_desc_short">Izinkan Android mencadangkan aplikasi kerja, jika ponsel mendukung</string>
     <string name="security_set_work_lock">Beri profil kerja kuncinya sendiri</string>
-    <string name="security_set_work_lock_desc">Membuka layar sistem tempat Anda memilih PIN, pola, atau sandi terpisah untuk aplikasi kerja.</string>
+    <string name="security_set_work_lock_desc">Membuka layar sistem tempat Anda memilih PIN, pola, atau sandi terpisah untuk aplikasi kerja</string>
     <string name="security_lock_now">Kunci profil kerja sekarang</string>
     <string name="security_lock_now_desc">Mengunci aplikasi kerja di balik kunci kerja. Jika profil kerja tidak punya kunci sendiri, seluruh ponsel yang dikunci.</string>
     <string name="security_locked">Profil kerja terkunci</string>
     <string name="security_wipe_after_failures">Hapus profil kerja setelah salah membuka kunci</string>
     <string name="security_wipe_never">Tidak pernah</string>
+    <plurals name="security_wipe_after_tries">
+        <item quantity="other">Setelah %d percobaan salah pada kunci kerja</item>
+    </plurals>
     <string name="security_rename_profile">Ganti nama profil kerja</string>
-    <string name="security_rename_profile_desc">Nama yang ditampilkan Android untuk profil ini di setelan.</string>
+    <string name="security_rename_profile_desc">Nama yang ditampilkan Android untuk profil ini di setelan</string>
     <string name="security_rename_profile_hint">Nama baru</string>
     <string name="security_renamed">Nama profil kerja diganti</string>
     <string name="security_delete_profile">Hapus profil kerja</string>
-    <string name="security_delete_profile_desc">Menghapus profil beserta semua aplikasi dan file di dalamnya.</string>
+    <string name="security_delete_profile_desc">Menghapus profil beserta semua aplikasi dan file di dalamnya</string>
     <string name="security_delete_profile_warning">Ini menghapus profil kerja dan semua isinya: aplikasi, datanya, foto, dan file. Tindakan ini tidak bisa diurungkan.\n\nSalin dulu apa pun yang ingin Anda simpan: dengan pengelola file (ada tab untuk profil kerja), atau dengan membagikan file ke \"Kirim ke profil pribadi\".</string>
     <string name="security_delete_profile_continue">Lanjutkan</string>
     <string name="security_delete_profile_confirm">Yakin hapus profil kerja sekarang?</string>
@@ -222,22 +220,25 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="network_vpn_lockdown_yes">Blokir tanpa VPN</string>
     <string name="network_vpn_lockdown_no">Izinkan tanpa VPN</string>
     <string name="network_vpn_settings">Setelan VPN profil kerja</string>
-    <string name="network_vpn_settings_desc">Membuka layar sistem untuk profil kerja.</string>
-    <string name="network_install_ca">Pasang sertifikat CA</string>
-    <string name="network_install_ca_desc">Pilih file sertifikat (PEM atau DER). Aplikasi kerja kemudian akan memercayainya.</string>
+    <string name="network_vpn_settings_desc">Membuka layar sistem untuk profil kerja</string>
+    <string name="network_install_ca">Tambahkan sertifikat keamanan</string>
+    <string name="network_install_ca_desc">Hanya jika sekolah atau kantor Anda memintanya. Aplikasi kerja akan memercayainya.</string>
     <string name="network_installed_ca">Sertifikat terpasang</string>
     <plurals name="network_ca_count">
         <item quantity="other">%d sertifikat</item>
     </plurals>
+    <string name="network_ca_none">Belum ada sertifikat</string>
     <string name="network_no_ca">Belum ada sertifikat yang dipasang.</string>
     <string name="network_remove_all_ca">Hapus semua</string>
+    <string name="network_remove_all_ca_title">Hapus semua sertifikat?</string>
+    <string name="network_remove_all_ca_confirm">Aplikasi kerja tidak akan memercayainya lagi. Aplikasi yang memerlukannya, seperti VPN kerja atau email kerja, mungkin berhenti terhubung. Untuk memulihkannya, pasang lagi file-nya.</string>
     <string name="network_ca_too_large">File itu terlalu besar untuk sebuah sertifikat.</string>
     <string name="network_ca_installed">Terpasang: %s</string>
 
     <!-- App management -->
     <string name="list_item_suspended">[Dijeda] %s</string>
     <string name="list_item_not_installed">[Belum dinyalakan] %s</string>
-    <string name="unfreeze_all">Cairkan Semua</string>
+    <string name="unfreeze_all">Cairkan semua</string>
     <string name="groups">Grup</string>
     <string name="groups_empty">Belum ada grup. Di tab Kerja, tekan lama sebuah aplikasi, pilih aplikasi yang saling terkait, lalu pilih \"Tambahkan ke grup\". Grup itu kemudian bisa dibekukan atau dicairkan sekaligus.</string>
     <plurals name="group_entry">
