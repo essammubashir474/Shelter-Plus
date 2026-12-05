@@ -518,11 +518,21 @@ public class LifePage extends PlusPage {
                 .show();
     }
 
-    // What only the user can switch on, in the app's own settings inside the work profile
+    // What only the user can switch on, in the app's own settings inside the work profile. An app
+    // the user added by hand can be taken off the list again.
     private void driverMore(String pkg) {
-        String[] options = {getString(R.string.life_driver_open_location), getString(R.string.life_driver_open_battery),
-                getString(R.string.life_driver_open_sound)};
-        chooseOne(getString(R.string.life_driver_more), options, -1, which -> {
+        boolean added = Plus.getSet(PREF_DRIVER_APPS).contains(pkg);
+        List<String> options = new ArrayList<>(Arrays.asList(getString(R.string.life_driver_open_location),
+                getString(R.string.life_driver_open_battery), getString(R.string.life_driver_open_sound)));
+        if (added) options.add(getString(R.string.life_driver_forget));
+        chooseOne(getString(R.string.life_driver_more), options.toArray(new String[0]), -1, which -> {
+            if (which == 3) {
+                Set<String> mine = Plus.getSet(PREF_DRIVER_APPS);
+                mine.remove(pkg);
+                Plus.putSet(PREF_DRIVER_APPS, mine);
+                refresh();
+                return;
+            }
             expectReturn();
             net.typeblog.shelter.util.Utility.openWorkProfileSettings(requireContext(),
                     which == 2 ? "notifications" : "app_details", pkg);

@@ -153,6 +153,7 @@
     <string name="life_driver_open_location">Location: Allow all the time</string>
     <string name="life_driver_open_battery">Battery: Unrestricted</string>
     <string name="life_driver_open_sound">A different sound for its requests</string>
+    <string name="life_driver_forget">Take it off this list</string>
 
     <!-- Small-team kit -->
     <string name="life_kit">Small-team set-up kit</string>
