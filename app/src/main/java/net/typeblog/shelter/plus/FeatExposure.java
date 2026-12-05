@@ -552,13 +552,18 @@ public final class FeatExposure extends FeatureGroup {
         r.putBoolean("relay", Plus.store().getBoolean(WorkNotificationService.PREF_RELAY, false));
         r.putBoolean("backup", ProfilePolicies.get(ProfilePolicies.BACKUP_SERVICE));
         r.putBoolean("clipboardBlocked", ProfilePolicies.get(ProfilePolicies.BLOCK_CLIPBOARD_OUT));
-        // Counted as on the Plus tab: the apps the user put there. "Freeze them all" never
-        // freezes the Play Store or Device Policy, so counting those would keep this row marked.
-        int visible = 0;
+        // The work apps that show in the app drawer: the apps the user put into the profile (as
+        // counted on the Plus tab) that are not frozen. The leak check's "Freeze all" freezes
+        // exactly this list (ExposurePage), so its row clears. The keyboard in use is in neither:
+        // freezing it would leave every work app without a keyboard, so it could never be cleared.
+        String keyboard = r.getString("keyboard", "");
+        List<String> visible = new ArrayList<>();
         for (ApplicationInfo info : Plus.addedApps(context)) {
-            if (!Plus.isFrozen(context, info.packageName)) visible++;
+            if (info.packageName.equals(keyboard)) continue;
+            if (!Plus.isFrozen(context, info.packageName)) visible.add(info.packageName);
         }
-        r.putInt("visibleApps", visible);
+        r.putInt("visibleApps", visible.size());
+        r.putStringArray("visiblePackages", array(visible));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             try {
                 r.putBoolean("unifiedLock", dpm.isUsingUnifiedPassword(admin));

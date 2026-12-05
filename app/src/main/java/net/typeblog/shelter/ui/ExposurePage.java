@@ -1041,6 +1041,8 @@ public class ExposurePage extends PlusPage {
                     getString(R.string.exposure_leak_shortcuts_fix), R.drawable.ic_p_home,
                     () -> message(getString(R.string.exposure_leak_shortcuts), getString(R.string.exposure_leak_shortcuts_fix)));
             int visible = w.getInt("visibleApps");
+            // The apps this row counts: "Freeze all" freezes exactly these, so the row clears
+            final String[] visiblePackages = w.getStringArray("visiblePackages");
             int shownApps = Math.max(visible, 1);
             row(phone, R.string.exposure_leak_apps, visible == 0,
                     shortOr(R.string.exposure_leak_apps_ok_short, R.string.exposure_leak_apps_ok),
@@ -1048,7 +1050,11 @@ public class ExposurePage extends PlusPage {
                     getResources().getQuantityString(R.plurals.exposure_leak_apps_bad, shownApps, visible),
                     R.drawable.ic_p_freeze, () -> confirm(getString(R.string.exposure_leak_apps),
                             getString(R.string.exposure_leak_apps_fix), getString(R.string.exposure_freeze_all), () -> {
-                                work(ServiceCommands.FREEZE_SCOPE, args("all", true, "frozen", true));
+                                if (visiblePackages != null) {
+                                    work(ServiceCommands.SET_FROZEN, args("packages", visiblePackages, "frozen", true));
+                                } else {
+                                    work(ServiceCommands.FREEZE_SCOPE, args("all", true, "frozen", true));
+                                }
                                 refresh();
                             }));
 
