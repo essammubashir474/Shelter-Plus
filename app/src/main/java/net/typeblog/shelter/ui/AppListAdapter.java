@@ -196,7 +196,14 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
                 if (mIconCache.containsKey(info.getPackageName())) {
                     mIcon.setImageBitmap(mIconCache.get(info.getPackageName()));
                 } else {
-                    mIcon.setImageDrawable(mDefaultIcon);
+                    // While the icon is fetched again after a reload, the row keeps the one it
+                    // had (it used to flash Android's default icon for a moment)
+                    Bitmap before = mIconsBefore.get(info.getPackageName());
+                    if (before != null) {
+                        mIcon.setImageBitmap(before);
+                    } else {
+                        mIcon.setImageDrawable(mDefaultIcon);
+                    }
 
                     try {
                         mService.loadIcon(info, new ILoadIconCallback.Stub() {
@@ -256,6 +263,8 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     private int mSortMode = SORT_FROZEN_LAST;
     private int mFilterMode = FILTER_ALL;
     private Map<String, Bitmap> mIconCache = new HashMap<>();
+    // The icons of the list before its last reload (main thread only)
+    private final Map<String, Bitmap> mIconsBefore = new HashMap<>();
     private ContextMenuHandler mContextMenuHandler = null;
     private ActionModeHandler mActionModeHandler = null;
     private ActionModeCancelHandler mActionModeCancelHandler = null;
@@ -267,23 +276,23 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     private boolean mRemote = false;
     private boolean mGrid = false;
     private boolean mCompact = false;
+    // Rows show the app's name without its package name (simple view)
+    private boolean mNamesOnly = false;
 
     void setStyle(boolean remote, boolean grid, boolean compact, boolean namesOnly) {
         mRemote = remote;
         mGrid = grid;
         mCompact = compact;
+        mNamesOnly = namesOnly;
     }
 
     ApplicationInfoWrapper getItem(int position) {
         return position >= 0 && position < mList.size() ? mList.get(position) : null;
-    // Rows show the app's name without its package name (simple view)
-    private boolean mNamesOnly = false;
     }
     private boolean mMultiSelectMode = false;
     private List<Integer> mSelectedIndices = new ArrayList<>();
 
     AppListAdapter(IShelterService service, Drawable defaultIcon) {
-        mNamesOnly = namesOnly;
         mService = service;
         mDefaultIcon = defaultIcon;
     }
@@ -330,7 +339,15 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     void setData(List<ApplicationInfoWrapper> apps) {
         mOrigList.clear();
         mList.clear();
-        mIconCache.clear();
+        // Every icon is fetched again (an app may have been updated); until it arrives, a row
+        // shows the icon it had before. Only for the apps still on the list.
+        synchronized (AppListAdapter.class) {
+            mIconsBefore.putAll(mIconCache);
+            mIconCache.clear();
+        }
+        java.util.Set<String> listed = new java.util.HashSet<>();
+        for (ApplicationInfoWrapper app : apps) listed.add(app.getPackageName());
+        mIconsBefore.keySet().retainAll(listed);
         mOrigList.addAll(apps);
         notifyChange();
     }
@@ -428,6 +445,18 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
             icon.getLayoutParams().width = ListStyle.dp(viewGroup.getContext(), 36);
             icon.getLayoutParams().height = ListStyle.dp(viewGroup.getContext(), 36);
             view.findViewById(R.id.list_app_package).setVisibility(View.GONE);
+        } else if (!mGrid && mNamesOnly) {
+            // Simple view: the app's name alone, in the middle of the row. The technical name
+            // under it (com.example.app) tells a new user nothing; the app's page still shows it.
+            view.findViewById(R.id.list_app_package).setVisibility(View.GONE);
+            View title = view.findViewById(R.id.list_app_title);
+            if (title.getLayoutParams() instanceof androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) {
+                androidx.constraintlayout.widget.ConstraintLayout.LayoutParams lp =
+                        (androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) title.getLayoutParams();
+                lp.bottomToBottom = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID;
+                lp.bottomMargin = lp.topMargin;
+                title.setLayoutParams(lp);
+            }
         }
         ViewHolder vh = new ViewHolder(view);
         vh.setIndex(i);
@@ -445,15 +474,3 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
         holder.setIndex(-1);
     }
 }
-        } else if (!mGrid && mNamesOnly) {
-            // Simple view: the app's name alone, in the middle of the row. The technical name
-            // under it (com.example.app) tells a new user nothing; the app's page still shows it.
-            view.findViewById(R.id.list_app_package).setVisibility(View.GONE);
-            View title = view.findViewById(R.id.list_app_title);
-            if (title.getLayoutParams() instanceof androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) {
-                androidx.constraintlayout.widget.ConstraintLayout.LayoutParams lp =
-                        (androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) title.getLayoutParams();
-                lp.bottomToBottom = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID;
-                lp.bottomMargin = lp.topMargin;
-                title.setLayoutParams(lp);
-            }
