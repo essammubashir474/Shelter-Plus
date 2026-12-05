@@ -362,6 +362,11 @@ public class MainActivity extends AppCompatActivity {
                 mPendingPage = null;
                 getWindow().getDecorView().post(() -> openPage(page, null));
             }
+            if (net.typeblog.shelter.BuildConfig.DEBUG && mPendingDebugPage != null) {
+                Intent request = mPendingDebugPage;
+                mPendingDebugPage = null;
+                getWindow().getDecorView().post(() -> openDebugPage(request));
+            }
             try {
                 // Collect the log of the other profile in our own log file
                 mServiceWork.setLogSink(new ILogSink.Stub() {
@@ -481,6 +486,7 @@ public class MainActivity extends AppCompatActivity {
         nav.setOnSelect(pager::setCurrentItem);
         // Shelter Plus: a page asked for a tab before the tabs existed
         openRequestedTab();
+        if (net.typeblog.shelter.BuildConfig.DEBUG) openDebugTab(getIntent());
     }
 
     // Shelter Plus: a settings page asked for a tab (FirstRun.openTab(), "Open Work tab")
@@ -513,17 +519,56 @@ public class MainActivity extends AppCompatActivity {
             "net.typeblog.shelter.ui.BatteryGuidePage"));  // FeatGuide: the overnight test's result
 
     private String mPendingPage = null;
+    // Debug builds only: a page the screenshot sweep asked for before the work profile answered
+    private Intent mPendingDebugPage = null;
 
     private void openRequestedPage(Intent intent) {
         String plusPage = intent.getStringExtra("plusPage");
         if (plusPage == null) return;
         intent.removeExtra("plusPage");
+        if (net.typeblog.shelter.BuildConfig.DEBUG && intent.getBooleanExtra("debugAnyPage", false)) {
+            // Debug builds only (tools/ui_sweep.py through debug/TestReceiver "openPage"): any page
+            Intent request = new Intent(intent).putExtra("plusPage", plusPage);
+            if (mServiceWork != null) {
+                openDebugPage(request);
+            } else {
+                mPendingDebugPage = request;
+            }
+            return;
+        }
         if (!NOTIFICATION_PAGES.contains(plusPage)) return;
         if (mServiceWork != null) {
             openPage(plusPage, null);
         } else {
             mPendingPage = plusPage;
         }
+    }
+
+    // Debug builds only. "plusPage" is the full class name of any page, with an optional Bundle
+    // "args", or "manage" with "package" and "label" for the page of one work app.
+    private void openDebugPage(Intent request) {
+        if (!net.typeblog.shelter.BuildConfig.DEBUG || mServiceWork == null) return;
+        Intent intent = new Intent(this, SettingsActivity.class);
+        Bundle extras = new Bundle();
+        extras.putBinder("profile_service", mServiceWork.asBinder());
+        intent.putExtra("extras", extras);
+        intent.putExtra("page", request.getStringExtra("plusPage"));
+        Bundle args = request.getBundleExtra("args");
+        if (args != null) intent.putExtra("args", args);
+        intent.putExtra("package", request.getStringExtra("package"));
+        intent.putExtra("label", request.getStringExtra("label"));
+        startActivity(intent);
+    }
+
+    // Debug builds only: the extra "debugTab" (0 Personal, 1 Work, 2 Plus) picks the tab to show
+    private void openDebugTab(Intent intent) {
+        if (!net.typeblog.shelter.BuildConfig.DEBUG || !intent.hasExtra("debugTab")) return;
+        ViewPager2 pager = findViewById(R.id.main_pager);
+        // No tabs yet: buildView() comes back here
+        if (pager == null || pager.getAdapter() == null) return;
+        int tab = intent.getIntExtra("debugTab", -1);
+        intent.removeExtra("debugTab");
+        showTab(tab);
     }
 
     @Override
@@ -533,6 +578,10 @@ public class MainActivity extends AppCompatActivity {
         if (intent.getStringExtra("plusPage") != null) {
             setIntent(intent);
             openRequestedPage(intent);
+        }
+        if (net.typeblog.shelter.BuildConfig.DEBUG && intent.hasExtra("debugTab")) {
+            setIntent(intent);
+            openDebugTab(intent);
         }
     }
 

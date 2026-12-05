@@ -33,6 +33,43 @@ public class TestReceiver extends BroadcastReceiver {
                     net.typeblog.shelter.plus.Plus.admin(context), args.getString("package")));
             return;
         }
+        if ("openPage".equals(method)) {
+            // Open any page of the settings window (tools/ui_sweep.py). Main profile only:
+            //   --es page LookPage          a class in net.typeblog.shelter.ui (or a full name;
+            //                               nested ones as 'ExposurePage$CheckPage')
+            //   --es arg_pack cn            becomes the String "pack" in the page's arguments
+            //   --es page manage --es package <app> [--es label <name>]   the page of one work app
+            //   --ei tab 2                  the main screen's tab (0 Personal, 1 Work, 2 Plus)
+            // With neither page nor tab it just brings the main screen up.
+            Intent open = new Intent(context, net.typeblog.shelter.ui.MainScreenActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            String page = args.getString("page");
+            if (page != null) {
+                if (!"manage".equals(page) && !page.contains(".")) page = "net.typeblog.shelter.ui." + page;
+                open.putExtra("plusPage", page).putExtra("debugAnyPage", true);
+                Bundle pageArgs = new Bundle();
+                for (String key : args.keySet()) {
+                    if (key.startsWith("arg_")) pageArgs.putString(key.substring(4), args.getString(key));
+                }
+                if (!pageArgs.isEmpty()) open.putExtra("args", pageArgs);
+                if (args.containsKey("package")) open.putExtra("package", args.getString("package"));
+                if (args.containsKey("label")) open.putExtra("label", args.getString("label"));
+            }
+            if (args.containsKey("tab")) open.putExtra("debugTab", args.getInt("tab"));
+            context.startActivity(open);
+            setResultData("opened " + (page != null ? page : "main"));
+            return;
+        }
+        if ("prefBool".equals(method)) {
+            // Read (no "value") or set a stored on/off setting; tells what it was before, so a
+            // test can put it back ("unset": remove it again with prefRemove)
+            net.typeblog.shelter.util.LocalStorageManager store = net.typeblog.shelter.util.LocalStorageManager.getInstance();
+            String key = args.getString("key");
+            String before = store.contains(key) ? String.valueOf(store.getBoolean(key, false)) : "unset";
+            if (args.containsKey("value")) store.setBoolean(key, Boolean.parseBoolean(args.getString("value")));
+            setResultData("done " + key + " before=" + before);
+            return;
+        }
         if ("prefRemove".equals(method) || "prefString".equals(method) || "prefLong".equals(method)) {
             // Put a stored value back as it was before a test, without stopping Shelter
             net.typeblog.shelter.util.LocalStorageManager store = net.typeblog.shelter.util.LocalStorageManager.getInstance();
