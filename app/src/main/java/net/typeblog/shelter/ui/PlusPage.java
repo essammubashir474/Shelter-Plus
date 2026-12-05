@@ -99,8 +99,18 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         return category;
     }
 
+    // The same with the section's own symbol (shortTitle may be 0), shown on its row under
+    // "More on this page"; else that row borrows the symbol of the section's first row
+    protected PreferenceCategory section(PreferenceGroup parent, int title, int shortTitle, int icon) {
+        PreferenceCategory category = section(parent, title, shortTitle);
+        if (icon != 0) category.getExtras().putInt(EXTRA_ICON, icon);
+        return category;
+    }
+
+    // A row; without an action it only shows something (InfoPreference: its title keeps the
+    // normal colour instead of the pale one of a row that is off)
     protected Preference item(PreferenceGroup group, CharSequence title, CharSequence summary, int icon, Runnable action) {
-        Preference pref = new Preference(requireContext());
+        Preference pref = new InfoPreference(requireContext());
         pref.setPersistent(false);
         pref.setTitle(title);
         if (summary != null) pref.setSummary(summary);
@@ -135,7 +145,7 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
 
     // A plain explanation, not clickable
     protected Preference text(PreferenceGroup group, CharSequence text) {
-        Preference pref = new Preference(requireContext());
+        Preference pref = new InfoPreference(requireContext());
         pref.setPersistent(false);
         pref.setSummary(text);
         pref.setSelectable(false);
@@ -305,9 +315,10 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         for (App app : apps) if (pkgs.contains(app.pkg)) names.add(app.label);
         if (names.isEmpty()) return getString(R.string.plus_none_chosen);
         if (names.size() > max) {
-            return String.join(", ", names.subList(0, max)) + " " + getString(R.string.plus_and_more, names.size() - max);
+            return ShortText.join(requireContext(), names.subList(0, max)) + " "
+                    + getString(R.string.plus_and_more, names.size() - max);
         }
-        return String.join(", ", names);
+        return ShortText.join(requireContext(), names);
     }
 
     protected void pickWorkApps(CharSequence title, Set<String> preselected, SetAction done) {

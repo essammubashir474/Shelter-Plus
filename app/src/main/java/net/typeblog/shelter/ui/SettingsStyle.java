@@ -37,7 +37,12 @@ final class SettingsStyle {
     // the row is a short version of it
     static final String EXTRA_DETAILS = "plus_details";
 
-    private static final int SUMMARY_LINES = 3;
+    // How many lines of a description a row shows before "…": more with larger text, so the
+    // same words still fit
+    static int summaryLines(Context c) {
+        float scale = c.getResources().getConfiguration().fontScale;
+        return scale >= 1.3f ? 6 : scale >= 1.15f ? 5 : 3;
+    }
 
     static int pageColor(Context c) {
         int surface = ContextCompat.getColor(c, R.color.colorPrimary);
@@ -62,21 +67,29 @@ final class SettingsStyle {
         if (list.getTag(R.id.settings_style_applied) != null) return;
         list.setTag(R.id.settings_style_applied, Boolean.TRUE);
         list.addItemDecoration(new Cards(c));
+        final int summaryLines = summaryLines(c);
         list.addOnChildAttachStateChangeListener(new RecyclerView.OnChildAttachStateChangeListener() {
             @Override
             public void onChildViewAttachedToWindow(@NonNull View view) {
                 TextView summary = view.findViewById(android.R.id.summary);
                 TextView title = view.findViewById(android.R.id.title);
+                // A wrapped title starts on the same side as a short one (right-to-left too)
+                if (title != null) title.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
                 if (summary != null) {
-                    // Rows that are only a paragraph of text (no title) are always shown whole
+                    Preference p = itemAt(list, list.getChildAdapterPosition(view));
+                    // Shown whole: rows that are only a paragraph of text (no title), rows that
+                    // only show something and have no longer text behind a long press (their
+                    // description is all there is), and rows marked to keep their text (data)
                     boolean paragraph = title == null || title.getVisibility() != View.VISIBLE
                             || TextUtils.isEmpty(title.getText());
+                    boolean whole = paragraph || p != null && !(p instanceof PreferenceCategory)
+                            && (WorkSettingsFragments.Base.flag(p, WorkSettingsFragments.Base.EXTRA_KEEP)
+                            || !p.isSelectable() && !hasDetails(p));
                     // The state of a folded section ("More on this page") is one idea
-                    Preference p = itemAt(list, list.getChildAdapterPosition(view));
                     boolean index = p != null && WorkSettingsFragments.Base.intExtra(p,
                             WorkSettingsFragments.Base.EXTRA_INDEX) != 0;
-                    summary.setMaxLines(paragraph ? Integer.MAX_VALUE : index ? 2 : SUMMARY_LINES);
-                    summary.setEllipsize(paragraph ? null : TextUtils.TruncateAt.END);
+                    summary.setMaxLines(index ? 2 : whole ? Integer.MAX_VALUE : summaryLines);
+                    summary.setEllipsize(index || !whole ? TextUtils.TruncateAt.END : null);
                 }
                 view.setOnLongClickListener(v -> showDetails(f, list, v));
             }
@@ -85,6 +98,11 @@ final class SettingsStyle {
             public void onChildViewDetachedFromWindow(@NonNull View view) {
             }
         });
+    }
+
+    private static boolean hasDetails(Preference p) {
+        android.os.Bundle e = p.peekExtras();
+        return e != null && !TextUtils.isEmpty(e.getCharSequence(EXTRA_DETAILS));
     }
 
     // Long press: the whole description of a setting, which the row may show shortened

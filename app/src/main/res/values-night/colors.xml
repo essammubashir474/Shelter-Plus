@@ -2,7 +2,7 @@
 <resources>
     <color name="colorPrimary">#16191D</color>
     <color name="colorAccent">#009688</color>
-    <color name="colorAccentSetupWizard">#FFC107</color>
+    <color name="colorAccentText">#80CBC4</color>
     <color name="colorNavigationBar">#004D3F</color>
     <color name="colorNavigationIconTint">@color/colorTextPrimary</color>
     <color name="colorNavigationIconTintSelected">@color/colorAccent</color>

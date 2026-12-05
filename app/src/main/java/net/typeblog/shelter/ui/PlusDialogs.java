@@ -2,6 +2,7 @@ package net.typeblog.shelter.ui;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -131,10 +132,12 @@ final class PlusDialogs {
         return new AlertDialog.Builder(c).setView(header);
     }
 
-    // A ScrollView that takes at most part of the screen's height, so the buttons stay visible
+    // A ScrollView that takes at most part of the screen's height, so the buttons stay visible.
+    // When there is more than fits, its edges fade and show a thin line, so it is clear that it
+    // scrolls.
     private static ScrollView scroller(Context c, float share) {
         final int max = (int) (c.getResources().getDisplayMetrics().heightPixels * share);
-        return new ScrollView(c) {
+        ScrollView scroll = new ScrollView(c) {
             @Override
             protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
                 int mode = MeasureSpec.getMode(heightMeasureSpec), size = MeasureSpec.getSize(heightMeasureSpec);
@@ -142,6 +145,11 @@ final class PlusDialogs {
                 super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(cap, MeasureSpec.AT_MOST));
             }
         };
+        scroll.setVerticalFadingEdgeEnabled(true);
+        scroll.setFadingEdgeLength(ListStyle.dp(c, 32));
+        int edges = View.SCROLL_INDICATOR_TOP | View.SCROLL_INDICATOR_BOTTOM;
+        scroll.setScrollIndicators(edges, edges);
+        return scroll;
     }
 
     // A long text (an explanation, "Learn more", a section's (i)) under the same header, in a
@@ -260,7 +268,8 @@ final class PlusDialogs {
         header.setPadding(pad, pad + ListStyle.dp(c, 4), pad, ListStyle.dp(c, 10));
         box.addView(header, wide());
 
-        ScrollView scroll = scroller(c, 0.55f);
+        // Up to three quarters of the screen: the last actions (Delete) stay in sight
+        ScrollView scroll = scroller(c, 0.75f);
         LinearLayout list = new LinearLayout(c);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(ListStyle.dp(c, 12), 0, ListStyle.dp(c, 12), ListStyle.dp(c, 4));
@@ -326,6 +335,7 @@ final class PlusDialogs {
     }
 
     // Marks a window that is already shown as dangerous: red symbol and a red confirming button
+    // (a red pill with white text; full red in both themes, white on it reads well)
     static void danger(AlertDialog shown) {
         if (shown == null) return;
         Context c = shown.getContext();
@@ -341,6 +351,13 @@ final class PlusDialogs {
             }
         }
         Button yes = shown.getButton(AlertDialog.BUTTON_POSITIVE);
-        if (yes != null) yes.setTextColor(red);
+        if (yes != null) {
+            int fill = color(c, DANGER);
+            int[][] states = {{-android.R.attr.state_enabled}, {}};
+            yes.setBackgroundTintList(new ColorStateList(states,
+                    new int[]{ColorUtils.setAlphaComponent(fill, 90), fill}));
+            yes.setTextColor(new ColorStateList(states,
+                    new int[]{ColorUtils.setAlphaComponent(Color.WHITE, 170), Color.WHITE}));
+        }
     }
 }

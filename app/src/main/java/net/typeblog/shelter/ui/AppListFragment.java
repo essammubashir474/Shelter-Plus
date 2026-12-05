@@ -271,11 +271,14 @@ public class AppListFragment extends BaseFragment {
         View banner = view.findViewById(R.id.list_banner);
         String pref = mIsRemote ? ListStyle.PREF_BANNER_WORK : ListStyle.PREF_BANNER_MAIN;
         if (LocalStorageManager.getInstance().getBoolean(pref, false)) return;
-        int color = androidx.core.content.ContextCompat.getColor(requireContext(), mIsRemote ? R.color.cat_work : R.color.cat_files);
+        int colorRes = mIsRemote ? R.color.cat_work : R.color.cat_files;
+        int color = androidx.core.content.ContextCompat.getColor(requireContext(), colorRes);
         banner.setBackgroundTintList(android.content.res.ColorStateList.valueOf(HubFragment.tint(requireContext(), color, 0.16f)));
         android.widget.ImageView icon = view.findViewById(R.id.list_banner_icon);
         icon.setImageResource(mIsRemote ? R.drawable.ic_p_work : R.drawable.ic_p_home);
-        icon.setImageTintList(android.content.res.ColorStateList.valueOf(color));
+        // A lighter shade at night, so the symbol stands out on the dark card
+        icon.setImageTintList(android.content.res.ColorStateList.valueOf(
+                WorkSettingsFragments.Base.symbolColor(requireContext(), colorRes)));
         ((android.widget.TextView) view.findViewById(R.id.list_banner_text)).setText(mIsRemote
                 ? (ListStyle.swipe() && !ListStyle.grid() ? R.string.list_banner_work_swipe : R.string.list_banner_work)
                 : R.string.list_banner_main);

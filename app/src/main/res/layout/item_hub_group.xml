@@ -23,7 +23,7 @@
         android:paddingTop="6dp"
         android:paddingBottom="6dp"
         android:textAlignment="viewStart"
-        android:textColor="@color/colorAccent"
+        android:textColor="@color/colorAccentText"
         android:textSize="14sp"
         android:textStyle="bold" />
 

@@ -35,7 +35,9 @@ public class PillNavBar extends LinearLayout {
     private final List<TextView> mBadges = new ArrayList<>();
     private int mSelected = 0;
     private OnSelect mListener;
-    private final int mAccent, mIdle, mPill;
+    // mAccent fills the pill of the chosen tab; mAccentText colours its symbol and label (a
+    // lighter shade in dark mode, so they stand out more than the other tabs)
+    private final int mAccent, mAccentText, mIdle, mPill;
 
     public PillNavBar(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -46,6 +48,7 @@ public class PillNavBar extends LinearLayout {
         boolean night = HubFragment.night(context);
         int surface = ContextCompat.getColor(context, R.color.colorPrimary);
         mAccent = ContextCompat.getColor(context, R.color.colorAccent);
+        mAccentText = ContextCompat.getColor(context, R.color.colorAccentText);
         mIdle = ContextCompat.getColor(context, R.color.colorTextSecondary);
         // The capsule: a touch lighter than the page in dark mode, white in light mode, a little
         // see-through, with a hairline edge so it reads on any background
@@ -154,7 +157,7 @@ public class PillNavBar extends LinearLayout {
             } else {
                 item.setBackground(null);
             }
-            int color = on ? mAccent : mIdle;
+            int color = on ? mAccentText : mIdle;
             mIcons.get(i).setImageTintList(ColorStateList.valueOf(color));
             mLabels.get(i).setTextColor(color);
             mLabels.get(i).setTypeface(null, on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);

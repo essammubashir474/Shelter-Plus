@@ -2,6 +2,7 @@ package net.typeblog.shelter.ui;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.text.TextUtils;
 
 import net.typeblog.shelter.R;
 
@@ -65,6 +66,16 @@ final class ShortText {
         if (res == R.string.automation_category_plus) return R.string.rules_entry_desc;
         if (res == R.string.hub_status_mode) return R.string.hub_status_paused;
         return 0;
+    }
+
+    // A list in this language's way: "Phone, SMS, Photos" in English, with "،" in Arabic,
+    // "、" in Chinese (R.string.plus_list_separator)
+    static String join(Context c, Iterable<? extends CharSequence> items) {
+        return TextUtils.join(c.getString(R.string.plus_list_separator), items);
+    }
+
+    static String join(Context c, CharSequence[] items) {
+        return TextUtils.join(c.getString(R.string.plus_list_separator), items);
     }
 
     private static Locale locale(Context c) {

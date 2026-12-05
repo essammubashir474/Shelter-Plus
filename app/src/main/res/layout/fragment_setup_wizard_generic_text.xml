@@ -1,14 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A page of the set-up wizard: the app's icon (welcome page only) and a few short paragraphs.
+     The wizard's theme is always light, so the text takes the theme's dark text colour. -->
 <com.android.setupwizardlib.SetupWizardLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/wizard"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/setup_wizard_generic_text"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="40dp" />
+        android:orientation="vertical"
+        android:paddingStart="32dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="32dp">
+
+        <ImageView
+            android:id="@+id/setup_wizard_icon"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_marginBottom="20dp"
+            android:importantForAccessibility="no"
+            android:src="@mipmap/ic_launcher_egg"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/setup_wizard_generic_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingMultiplier="1.25"
+            android:textAlignment="viewStart"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="17sp" />
+    </LinearLayout>
 
 </com.android.setupwizardlib.SetupWizardLayout>

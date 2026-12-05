@@ -390,7 +390,7 @@
 
         <!-- Setup Wizard -->
         <activity android:name=".ui.SetupWizardActivity"
-            android:theme="@style/SuwThemeMaterial.Light"
+            android:theme="@style/PlusSetupWizard"
             android:launchMode="singleTask"
             android:exported="false"/>
 

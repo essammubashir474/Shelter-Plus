@@ -3,12 +3,14 @@ package net.typeblog.shelter.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
@@ -42,10 +44,18 @@ public class SettingsActivity extends AppCompatActivity
             return;
         }
         mServiceWork = IShelterService.Stub.asInterface(binder);
+        // The language may have been changed while this window was open (it is then recreated):
+        // the work copy follows (Android 13+)
+        if (savedInstanceState != null) net.typeblog.shelter.util.AppLocales.pushToWork(this, mServiceWork);
 
         setContentView(R.layout.activity_settings);
         setSupportActionBar(findViewById(R.id.settings_toolbar));
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        // The title is shown by a view of our own, which can take two lines (onTitleChanged())
+        getSupportActionBar().setDisplayShowTitleEnabled(false);
+        TextView title = findViewById(R.id.settings_title);
+        ViewCompat.setAccessibilityHeading(title, true);
+        title.setText(getTitle());
 
         // The same activity also hosts pages that are opened directly, such as the one for
         // managing a single work app
@@ -84,6 +94,14 @@ public class SettingsActivity extends AppCompatActivity
 
     IShelterService getWorkService() {
         return mServiceWork;
+    }
+
+    // Pages set the title with setTitle(): show it in the title bar, whole where it fits
+    @Override
+    protected void onTitleChanged(CharSequence title, int color) {
+        super.onTitleChanged(title, color);
+        TextView view = findViewById(R.id.settings_title);
+        if (view != null) view.setText(title);
     }
 
     // ---- the link to the work profile died ----

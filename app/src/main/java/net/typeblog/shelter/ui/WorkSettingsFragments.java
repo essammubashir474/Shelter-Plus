@@ -75,9 +75,11 @@ public class WorkSettingsFragments {
         static final String ARG_ONLY = "plus_only";
         // Extras of preferences
         static final String EXTRA_SECTION = "plus_section";          // int, on a section: its title id
-        static final String EXTRA_ICON = "plus_icon";                // int drawable, on rows made with an icon
+        static final String EXTRA_ICON = "plus_icon";                // int drawable, on rows made with an icon, and on sections with their own
         static final String EXTRA_NOTE = "plus_note";                // boolean: an explanation shown by the section's (i)
-        static final String EXTRA_KEEP = "plus_keep";                // boolean: never turned into a note by itself
+        // boolean: never turned into a note by itself; a titled row with it shows its whole
+        // description (data, steps), never cut after a few lines
+        static final String EXTRA_KEEP = "plus_keep";
         static final String EXTRA_TAG = "plus_tag";                  // int string id put before the section's state
         static final String EXTRA_SEARCH_TITLE = "plus_search_title";// CharSequence: the long title of a row shown short
         static final String EXTRA_NEEDS = "plus_needs_row";          // boolean: a needs() row
@@ -306,6 +308,14 @@ public class WorkSettingsFragments {
             return category;
         }
 
+        // The same with the section's own symbol, shown on its row under "More on this page"
+        // (else that row borrows the symbol of the section's first row)
+        protected PreferenceCategory addCategory(PreferenceScreen screen, int title, int shortTitle, int icon) {
+            PreferenceCategory category = addCategory(screen, title, shortTitle);
+            if (icon != 0) category.getExtras().putInt(EXTRA_ICON, icon);
+            return category;
+        }
+
         // A switch bound to one policy of the work profile
         protected CheckBoxPreference addPolicy(PreferenceGroup group, String key, int title, int summary) {
             return addPolicy(group, key, title, summary, 0);
@@ -421,8 +431,14 @@ public class WorkSettingsFragments {
             Drawable d = ContextCompat.getDrawable(requireContext(), res);
             if (d == null) return null;
             d = d.mutate();
-            d.setTint(ContextCompat.getColor(requireContext(), pageColor()));
+            d.setTint(symbolColor(requireContext(), pageColor()));
             return d;
+        }
+
+        // The colour of a symbol drawn straight on a card: at night a lighter shade, so it
+        // stands out on the dark card. (Tiles keep the full colour: their symbol is white.)
+        static int symbolColor(Context c, int colorRes) {
+            return HubFragment.night(c) ? PlusDialogs.accentText(c, colorRes) : ContextCompat.getColor(c, colorRes);
         }
 
         // Shows the short summary where this language has it, and keeps the long one as the
@@ -511,7 +527,7 @@ public class WorkSettingsFragments {
             Drawable d = ContextCompat.getDrawable(requireContext(), R.drawable.ic_p_warning);
             if (d != null) {
                 d = d.mutate();
-                d.setTint(ContextCompat.getColor(requireContext(), PlusDialogs.DANGER));
+                d.setTint(symbolColor(requireContext(), PlusDialogs.DANGER));
                 p.setIcon(d);
             }
             p.setIconSpaceReserved(d != null);
@@ -576,37 +592,37 @@ public class WorkSettingsFragments {
             return details(p, text == 0 ? null : getText(text));
         }
 
-        // A state symbol instead of a typed check mark or warning sign: done, needs a fix, good
-        // to know, not done (a faded check mark). The summary must also say the state in words,
-        // for screen readers.
+        // A state symbol instead of a typed check mark or warning sign: done (a green check),
+        // needs a fix (an amber warning), good to know (an (i)), not done yet (an empty circle,
+        // like an empty box on a list). The summary must also say the state in words, for screen
+        // readers.
         static final int MARK_OK = 1, MARK_WARN = 2, MARK_INFO = 3, MARK_OFF = 4;
 
         protected Preference mark(Preference p, int state) {
-            int icon, color, alpha = 255;
+            Context c = requireContext();
+            int icon, color;
             switch (state) {
                 case MARK_OK:
                     icon = R.drawable.ic_p_check;
-                    color = R.color.cat_health;
+                    color = symbolColor(c, R.color.cat_health);
                     break;
                 case MARK_WARN:
                     icon = R.drawable.ic_p_warning;
-                    color = R.color.cat_notifications;
+                    color = symbolColor(c, R.color.cat_notifications);
                     break;
                 case MARK_INFO:
                     icon = R.drawable.ic_p_about;
-                    color = R.color.cat_help;
+                    color = symbolColor(c, R.color.cat_help);
                     break;
                 default:
-                    icon = R.drawable.ic_p_check;
-                    color = R.color.cat_help;
-                    alpha = 102;
+                    icon = R.drawable.ic_p_circle;
+                    color = ContextCompat.getColor(c, R.color.colorTextSecondary);
                     break;
             }
-            Drawable d = ContextCompat.getDrawable(requireContext(), icon);
+            Drawable d = ContextCompat.getDrawable(c, icon);
             if (d != null) {
                 d = d.mutate();
-                d.setTint(ContextCompat.getColor(requireContext(), color));
-                d.setAlpha(alpha);
+                d.setTint(color);
                 p.setIcon(d);
             }
             p.setIconSpaceReserved(true);
@@ -932,6 +948,15 @@ public class WorkSettingsFragments {
             return rows;
         }
 
+        // Whether p is the only row of the group on screen
+        private static boolean onlyRow(PreferenceGroup group, Preference p) {
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                Preference q = group.getPreference(i);
+                if (q != p && q.isVisible() && !isNote(q)) return false;
+            }
+            return true;
+        }
+
         private static boolean hasNote(PreferenceGroup c) {
             for (int i = 0; i < c.getPreferenceCount(); i++) {
                 Preference p = c.getPreference(i);
@@ -985,6 +1010,8 @@ public class WorkSettingsFragments {
             List<CharSequence> screenNotes = new ArrayList<>();
             notes(screen, screen, screenNotes, 0);
             if (mHero != null) mHero.notes(screenNotes);
+            // Text lines up: in a card where rows have symbols, rows without one keep the space
+            alignIcons(screen, 0);
 
             // 2. Fold or not
             boolean fold = open != null && !mShowEverything
@@ -1041,9 +1068,11 @@ public class WorkSettingsFragments {
                     continue;
                 }
                 CharSequence summary = p.getSummary();
-                // A long paragraph nobody turned into a note or marked to keep
+                // A long paragraph nobody turned into a note or marked to keep. Not the only row
+                // of a section ("Nothing here yet, because…"): the section would be left empty.
                 if (reachable && !isNote(p) && !flag(p, EXTRA_KEEP) && TextUtils.isEmpty(p.getTitle())
-                        && !p.isSelectable() && summary != null && summary.length() > 140) {
+                        && !p.isSelectable() && summary != null && summary.length() > 140
+                        && (group == screen || !onlyRow(group, p))) {
                     p.getExtras().putBoolean(EXTRA_NOTE, true);
                 }
                 if (isNote(p) && reachable) {
@@ -1054,6 +1083,31 @@ public class WorkSettingsFragments {
             if (group instanceof InfoCategory) {
                 InfoCategory c = (InfoCategory) group;
                 c.setInfo(hasNote(c) || hasDetails(c), () -> showSectionInfo(c));
+            }
+        }
+
+        // Rows of one section share a card: when any of them shows a symbol, the others keep the
+        // symbol's space, so their text starts at the same place (and does not jump to the
+        // card's edge). Sections inside a section are done the same way.
+        private void alignIcons(PreferenceGroup group, int depth) {
+            boolean any = false;
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                Preference p = group.getPreference(i);
+                if (p instanceof PreferenceGroup || p == mHero) continue;
+                if (p.isVisible() && !isNote(p) && p.getIcon() != null) {
+                    any = true;
+                    break;
+                }
+            }
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                Preference p = group.getPreference(i);
+                if (p == mHero || p == mIndex || p instanceof ArtPreference) continue;
+                if (p instanceof PreferenceCategory) {
+                    if (depth < 2) alignIcons((PreferenceGroup) p, depth + 1);
+                } else if (any && !(p instanceof PreferenceGroup) && p.getIcon() == null
+                        && !p.isIconSpaceReserved()) {
+                    p.setIconSpaceReserved(true);
+                }
             }
         }
 
@@ -1101,8 +1155,7 @@ public class WorkSettingsFragments {
             }
             if (!TextUtils.equals(row.getTitle(), c.getTitle())) row.setTitle(c.getTitle());
             List<Preference> rows = visibleRows(c);
-            int icon = rows.isEmpty() ? 0 : intExtra(rows.get(0), EXTRA_ICON);
-            if (icon == 0) icon = pageIcon();
+            int icon = sectionIcon(c, rows);
             if (intExtra(row, EXTRA_ICON) != icon) {
                 row.getExtras().putInt(EXTRA_ICON, icon);
                 row.setIcon(SettingsStyle.tile(ctx, icon, pageColor()));
@@ -1121,13 +1174,41 @@ public class WorkSettingsFragments {
             });
         }
 
+        // The symbol of a section: its own, else its first row's, else the page's
+        private int sectionIcon(PreferenceCategory c, List<Preference> rows) {
+            int icon = intExtra(c, EXTRA_ICON);
+            if (icon == 0 && !rows.isEmpty()) icon = intExtra(rows.get(0), EXTRA_ICON);
+            return icon != 0 ? icon : pageIcon();
+        }
+
         // 5. The state of a folded section, in a few words
         private CharSequence status(PreferenceCategory c, int id, List<Preference> rows) {
             CharSequence s = sectionStatus(id, c);
             if (s == null) s = autoStatus(rows);
+            s = dropFullStop(s);
             int tag = intExtra(c, EXTRA_TAG);
             if (tag != 0) s = TextUtils.isEmpty(s) ? getString(tag) : TextUtils.concat(getString(tag), " · ", s);
             return s;
+        }
+
+        // A state of one sentence reads as a label: without its full stop. Text of several
+        // sentences, and "…", stay as they are.
+        static CharSequence dropFullStop(CharSequence s) {
+            if (s == null) return null;
+            int n = s.length();
+            if (n < 2 || !isFullStop(s.charAt(n - 1)) || isFullStop(s.charAt(n - 2))) return s;
+            for (int i = 0; i < n - 1; i++) {
+                char ch = s.charAt(i);
+                if (ch == '\n' || ch == '。' || ch == '!' || ch == '?' || ch == '؟'
+                        || ch == '.' && Character.isWhitespace(s.charAt(i + 1))) {
+                    return s;
+                }
+            }
+            return s.subSequence(0, n - 1);
+        }
+
+        private static boolean isFullStop(char ch) {
+            return ch == '.' || ch == '。';
         }
 
         private CharSequence autoStatus(List<Preference> rows) {
@@ -1174,9 +1255,8 @@ public class WorkSettingsFragments {
                 body.append(details);
             }
             if (body.length() == 0) return;
-            List<Preference> rows = visibleRows(c);
-            int icon = rows.isEmpty() ? 0 : intExtra(rows.get(0), EXTRA_ICON);
-            PlusDialogs.scrollCard(requireContext(), icon != 0 ? icon : pageIcon(), pageColor(),
+            int icon = sectionIcon(c, visibleRows(c));
+            PlusDialogs.scrollCard(requireContext(), icon, pageColor(),
                     getString(R.string.plus_about_section, c.getTitle()), body)
                     .setPositiveButton(android.R.string.ok, null)
                     .show();

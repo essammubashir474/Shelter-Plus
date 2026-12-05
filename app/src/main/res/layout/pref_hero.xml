@@ -43,9 +43,7 @@
                 android:id="@+id/hero_lead"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
                 android:lineSpacingMultiplier="1.1"
-                android:maxLines="4"
                 android:textAlignment="viewStart"
                 android:textColor="@color/colorTextPrimary"
                 android:textSize="16sp" />

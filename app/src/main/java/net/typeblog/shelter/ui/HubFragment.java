@@ -364,6 +364,8 @@ public class HubFragment extends Fragment {
             case "AppsPage": return R.drawable.art_card_apps;
             case "FilesPage": return R.drawable.art_card_files;
             case "AutomationFragment": return R.drawable.art_card_automation;
+            // Rules are automation too (they have no card of their own)
+            case "RulesPage": return R.drawable.art_card_automation;
             case "StatsPage": return R.drawable.art_card_stats;
             case "LookPage": return R.drawable.art_card_look;
             case "HealthPage": return R.drawable.art_card_health;
@@ -530,6 +532,9 @@ public class HubFragment extends Fragment {
         if (grid.getChildCount() == 0 || ((LinearLayout) grid.getChildAt(grid.getChildCount() - 1)).getChildCount() >= 2) {
             parent = new LinearLayout(context);
             parent.setOrientation(LinearLayout.HORIZONTAL);
+            // Not lined up by the first line of text: that pushed a chip of two lines down
+            // and cut off its bottom
+            parent.setBaselineAligned(false);
             LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             rowLp.topMargin = grid.getChildCount() == 0 ? 0 : (int) (8 * context.getResources().getDisplayMetrics().density);
@@ -546,9 +551,11 @@ public class HubFragment extends Fragment {
         chip.setBackgroundResource(R.drawable.hub_chip_bg);
         chip.setBackgroundTintList(ColorStateList.valueOf(tint(context, color, 0.30f)));
         int pad = (int) (12 * context.getResources().getDisplayMetrics().density);
-        chip.setPadding(pad, pad * 2 / 3, pad + pad / 3, pad * 2 / 3);
+        // A rounded box that grows with its text (long words, large text): room above and below
+        chip.setPadding(pad, pad * 5 / 6, pad + pad / 3, pad * 5 / 6);
         chip.setMinHeight((int) (44 * context.getResources().getDisplayMetrics().density));
-        chip.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        chip.setGravity(android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.START);
+        chip.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         Drawable d = ContextCompat.getDrawable(context, icon);
         if (d != null) {
             d = d.mutate();
@@ -561,7 +568,8 @@ public class HubFragment extends Fragment {
         chip.setOnClickListener(v -> action.run());
         chip.setClickable(true);
         chip.setFocusable(true);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        // Both chips of a row as tall as the taller one
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
         if (parent.getChildCount() == 0) lp.setMarginEnd(pad * 2 / 3);
         parent.addView(chip, lp);
     }
@@ -782,7 +790,7 @@ public class HubFragment extends Fragment {
         TextView title = view.findViewById(R.id.hub_group_title);
         title.setText(c.getString(R.string.hub_group_count, groupTitle(c, group.id), group.cards.size()));
         ImageView chevron = view.findViewById(R.id.hub_group_chevron);
-        chevron.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(c, R.color.colorAccent)));
+        chevron.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(c, R.color.colorAccentText)));
         // The arrow points down while folded and up while open (the end-pointing arrow is
         // mirrored in right-to-left languages, so it turns the other way there)
         boolean rtl = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL

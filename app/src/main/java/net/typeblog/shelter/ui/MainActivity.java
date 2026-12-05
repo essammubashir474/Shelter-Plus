@@ -71,6 +71,25 @@ public class MainActivity extends AppCompatActivity {
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::tryStartWorkServiceCb);
     private final ActivityResultLauncher<Intent> mBindWorkService =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::bindWorkServiceCb);
+    // Shelter Plus: Android's question to allow notifications (FirstRun.askNotifications())
+    private Runnable mAfterNotifications = null;
+    private final ActivityResultLauncher<String> mNotifications =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                Runnable after = mAfterNotifications;
+                mAfterNotifications = null;
+                if (after != null && !isFinishing() && !isDestroyed()) after.run();
+            });
+
+    // Asks Android to allow notifications (13 and later), then runs then (may be null) whatever
+    // the answer
+    void requestNotifications(@Nullable Runnable then) {
+        if (android.os.Build.VERSION.SDK_INT < 33) {
+            if (then != null) then.run();
+            return;
+        }
+        mAfterNotifications = then;
+        mNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+    }
 
     // A cross-profile operation (clone / uninstall) that has been started and not reported back yet.
     // While one is running, the activity is expected to sit behind the system's installer UI and
@@ -113,6 +132,12 @@ public class MainActivity extends AppCompatActivity {
     // Flag to avoid double-killing our services while restarting
     private boolean mRestarting = false;
 
+    // Shelter Plus: the tab that was showing when Android recreated this screen (dark mode or
+    // the app's language switched), shown again once the tabs exist; -1 for none. The only
+    // thing kept across a recreation (see onSaveInstanceState()).
+    private static final String STATE_TAB = "plus_main_tab";
+    private int mRestoreTab = -1;
+
     // Two services running in main / work profile
     private IShelterService mServiceMain = null;
     private IShelterService mServiceWork = null;
@@ -129,6 +154,8 @@ public class MainActivity extends AppCompatActivity {
         // this activity is created. If the system restored the fragments after having killed our
         // process, they would come back before those services exist and, worse, hold on to dead
         // Binders from the previous process, leaving the lists empty.
+        // Only the tab that was showing is taken over (our own key, see onSaveInstanceState()).
+        mRestoreTab = savedInstanceState != null ? savedInstanceState.getInt(STATE_TAB, -1) : -1;
         super.onCreate(null);
         setContentView(R.layout.activity_main);
         setSupportActionBar(findViewById(R.id.main_toolbar));
@@ -151,6 +178,15 @@ public class MainActivity extends AppCompatActivity {
         // See onCreate(): nothing of this activity is meant to be restored. Leaving the view
         // state in would make the pager look for fragments that no longer exist.
         outState.clear();
+        // Except which tab was showing: switching dark mode or the language recreates this
+        // screen, which should not jump back to the Personal tab
+        ViewPager2 pager = findViewById(R.id.main_pager);
+        if (pager != null && pager.getAdapter() != null) {
+            outState.putInt(STATE_TAB, pager.getCurrentItem());
+        } else if (mRestoreTab >= 0) {
+            // Recreated again before the tabs came back
+            outState.putInt(STATE_TAB, mRestoreTab);
+        }
     }
 
     // Set once the user has passed the lock (if one is set) for this instance
@@ -357,6 +393,8 @@ public class MainActivity extends AppCompatActivity {
             IBinder binder = extra.getBinder("service");
             mServiceWork = IShelterService.Stub.asInterface(binder);
             DebugLog.d("MainActivity: bound to the service in the work profile");
+            // The work copy speaks the language chosen for this copy (Android 13+)
+            net.typeblog.shelter.util.AppLocales.pushToWork(this, mServiceWork);
             // A page a notification asked for before the work profile answered
             if (mPendingPage != null) {
                 String page = mPendingPage;
@@ -489,6 +527,11 @@ public class MainActivity extends AppCompatActivity {
         // Shelter Plus: a crash last time? Offer to share what happened
         pager.postDelayed(() -> CrashReport.offer(this), 800);
         nav.setOnSelect(pager::setCurrentItem);
+        // Shelter Plus: back on the tab that was showing before this screen was recreated
+        if (mRestoreTab > 0 && mRestoreTab < pager.getAdapter().getItemCount()) {
+            pager.setCurrentItem(mRestoreTab, false);
+        }
+        mRestoreTab = -1;
         // Shelter Plus: a page asked for a tab before the tabs existed
         openRequestedTab();
         if (net.typeblog.shelter.BuildConfig.DEBUG) openDebugTab(getIntent());
@@ -629,7 +672,7 @@ public class MainActivity extends AppCompatActivity {
         for (String p : fresh) names.add(CloneHelper.label(this, p));
         new AlertDialog.Builder(this)
                 .setTitle(R.string.apps_new_dialog_title)
-                .setMessage(getString(R.string.apps_new_dialog, String.join(", ", names)))
+                .setMessage(getString(R.string.apps_new_dialog, ShortText.join(this, names)))
                 .setPositiveButton(R.string.apps_new_dialog_show, (d, w) -> openPage("net.typeblog.shelter.ui.AppsPage", null))
                 .setNegativeButton(R.string.apps_new_not_now, (d, w) -> AppsPage.rememberPersonalApps(this))
                 .show();
