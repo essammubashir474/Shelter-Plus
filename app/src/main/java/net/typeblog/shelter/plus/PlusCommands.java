@@ -466,6 +466,17 @@ public final class PlusCommands {
         result.putInt("quarantined", Plus.getSet(Quarantine.PREF_QUARANTINE).size());
         result.putInt("limits", Focus.limits().size());
         result.putInt("autoFreeze", FreezeAutomation.autoPackages(context).length);
+        // The goal of the set-up guide and how far its steps are (Plus tab: the big cards and
+        // the progress card). Read-only, like the rest of the summary.
+        String goal = Plus.store().getString(GuideChecks.PREF_GOAL, "");
+        result.putString("goal", goal);
+        if (!goal.isEmpty()) {
+            try {
+                result.putBundle("guide", GuideChecks.goalStatus(context));
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: could not read the goal's steps", e);
+            }
+        }
         return result;
     }
 

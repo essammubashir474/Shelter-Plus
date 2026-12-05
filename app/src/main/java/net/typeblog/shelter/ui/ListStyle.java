@@ -42,7 +42,9 @@ final class ListStyle {
                 : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
     }
 
-    // Simple view: fewer cards on the Plus tab
+    // Simple view: the groups of the Plus tab start folded and it shows no tip of the day. Off
+    // unless switched on: a new install switches it on (FirstRun.markFreshInstall()), and
+    // everyone else keeps what they chose.
     static final String PREF_SIMPLE = "plus_simple_view";
 
     static boolean simple() {

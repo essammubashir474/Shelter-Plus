@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: the Plus tab (its header, the set-up card, the big cards and the folding
+     groups), the glossary "Words Shelter uses", and the pages Look and feel, Your stats, Health
+     check, Help and tips, Updates and Work profile settings.
+     Each text has a length budget for translators: "max N" is the most characters that fit. -->
+<resources>
+    <!-- ==== Plus tab: the header card ==== -->
+    <!-- max 60: status line of the Plus tab when the work profile has no apps -->
+    <string name="hub_status_empty">No work apps yet. Copy one from the Personal tab.</string>
+    <!-- max 40: status line of the Plus tab while it asks the work profile how it is -->
+    <string name="hub_status_connecting">Connecting to your work apps…</string>
+    <!-- max 14: quick button when the work profile has no apps; opens the Personal tab -->
+    <string name="hub_action_add_apps">Add apps</string>
+    <!-- max 18: quick button; freezes the apps on the auto-freeze list (not every app) -->
+    <string name="hub_action_freeze_list">Freeze my list</string>
+    <!-- max 60: what screen readers say for that button -->
+    <string name="hub_action_freeze_list_desc">Freeze the apps on your auto-freeze list</string>
+
+    <!-- ==== Plus tab: card titles (a shorter name where the old one is translated) ==== -->
+    <!-- max 22: card and page title (was "Quarantine and privacy") -->
+    <string name="hub_quarantine_short">Untrusted apps</string>
+    <!-- max 22: card and page title (was "Network") -->
+    <string name="hub_network_short">Internet and ads</string>
+    <!-- max 22: card and page title (was "Automation") -->
+    <string name="hub_automation_short">Auto-freeze and rules</string>
+    <!-- max 22: card and page title (was "Apps and installing") -->
+    <string name="hub_apps_short">Apps</string>
+    <!-- max 22: card and page title (was "Statistics and achievements") -->
+    <string name="hub_stats_short">Your stats</string>
+
+    <!-- ==== Plus tab: card descriptions ==== -->
+    <!-- max 40 -->
+    <string name="hub_dual_desc_short">A second WhatsApp, Telegram or game</string>
+    <!-- max 40 -->
+    <string name="hub_focus_desc_short">Less time on apps that pull you in</string>
+    <!-- max 40 -->
+    <string name="hub_notifications_desc_short">Mute, delay, or send to your watch</string>
+    <!-- max 40 -->
+    <string name="hub_modes_desc_short">Switch groups of apps on and off</string>
+    <!-- max 40 -->
+    <string name="hub_life_desc_short">Help for family, contacts and gig work</string>
+    <!-- max 40 -->
+    <string name="hub_files_desc_short">Move photos and files across</string>
+    <!-- max 40 -->
+    <string name="hub_quarantine_desc_short">Keep a nosy app away from your data</string>
+    <!-- max 40 -->
+    <string name="hub_exposure_desc_short">Find apps that can watch your apps</string>
+    <!-- max 40 -->
+    <string name="hub_network_desc_short">Block ads, trackers or the internet</string>
+    <!-- max 40 -->
+    <string name="hub_lockplus_desc_short">Lock work apps sooner, or pause them</string>
+    <!-- max 40 -->
+    <string name="hub_safety_desc_short">For when someone else has your phone</string>
+    <!-- max 40 -->
+    <string name="hub_automation_desc_short">Freeze on a timer, or with MacroDroid</string>
+    <!-- max 40 -->
+    <string name="hub_apps_desc_short">Add apps and keep them up to date</string>
+    <!-- max 40 -->
+    <string name="hub_power_desc_short">Shortcuts, folders and app settings</string>
+    <!-- max 40 -->
+    <string name="hub_work_settings_desc_short">What may cross between the two sides</string>
+    <!-- max 40 -->
+    <string name="hub_guide_desc_short">Steps for what you need</string>
+    <!-- max 40 -->
+    <string name="hub_help_desc_short">How things work, in plain words</string>
+    <!-- max 40 -->
+    <string name="hub_health_desc_short">Is everything working?</string>
+    <!-- max 40 -->
+    <string name="hub_update_desc_short">Get the newest version</string>
+    <!-- max 40 -->
+    <string name="hub_look_desc_short">Colours, layout and fun extras</string>
+    <!-- max 40 -->
+    <string name="hub_settings_desc_short">Every switch, in one list</string>
+
+    <!-- ==== Plus tab: live state on a card, shown instead of its description ==== -->
+    <!-- max 40: %1$s: the name of the mode that is on -->
+    <string name="hub_card_mode_now">Now: %1$s</string>
+    <!-- max 40: %1$s: a time of day -->
+    <string name="hub_card_focus_until">Focus until %1$s</string>
+    <!-- max 40: how many daily limits are set -->
+    <plurals name="hub_card_limits">
+        <item quantity="one">%d daily limit</item>
+        <item quantity="other">%d daily limits</item>
+    </plurals>
+    <!-- max 40: how many apps are on the auto-freeze list -->
+    <plurals name="hub_card_auto">
+        <item quantity="one">%d app freezes by itself</item>
+        <item quantity="other">%d apps freeze by themselves</item>
+    </plurals>
+    <!-- max 40 -->
+    <string name="hub_card_apps_empty">Add your first app</string>
+
+    <!-- ==== Plus tab: groups of the other cards ==== -->
+    <!-- max 28: title of the big cards once a goal is chosen in the set-up guide -->
+    <string name="hub_section_for_you">For you</string>
+    <!-- max 28: group of the everyday features that are not big cards -->
+    <string name="hub_section_everyday_more">More for every day</string>
+    <!-- max 28: group title (was "Protect") -->
+    <string name="hub_section_protect_short">Privacy and safety</string>
+    <!-- max 28: group title (was "Apps and files") -->
+    <string name="hub_section_apps_files_short">Your work profile</string>
+    <!-- max 34: a group title and how many features it holds, like "Privacy and safety · 5" -->
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <!-- max 14: what screen readers say for an open group -->
+    <string name="hub_expanded">Expanded</string>
+    <!-- max 14: what screen readers say for a folded group -->
+    <string name="hub_collapsed">Collapsed</string>
+
+    <!-- ==== Plus tab: the card at the top (one at a time) ==== -->
+    <!-- max 60: progress of the set-up steps. %1$d: done, %2$d: all, %3$s: the next step -->
+    <string name="hub_progress">%1$d of %2$d done · Next: %3$s</string>
+    <!-- max 14: button; opens the set-up steps -->
+    <string name="hub_notice_continue">Continue</string>
+    <!-- max 28 -->
+    <string name="hub_all_set">All set</string>
+    <!-- max 90 -->
+    <string name="hub_all_set_text">Every step for your goal is done. The set-up guide keeps the list.</string>
+    <!-- max 14: button that closes the card -->
+    <string name="hub_got_it">Got it</string>
+    <!-- max 40 -->
+    <string name="hub_start_title">Set up Shelter for you</string>
+    <!-- max 90 -->
+    <string name="hub_start_text">Tell us what it is for. It takes a minute.</string>
+    <!-- max 14: button; asks what the work profile is for -->
+    <string name="hub_start_button">Start</string>
+    <!-- max 40 -->
+    <string name="hub_new_look_title">A tidier Plus tab</string>
+    <!-- max 160 -->
+    <string name="hub_new_look_text">Everyday features are on top, the rest is in groups. Pages now show the main settings first; switch that off in Look and feel.</string>
+    <!-- max 18: button; asks what the work profile is for -->
+    <string name="hub_choose_goal">Choose a goal</string>
+
+    <!-- ==== Words Shelter uses (the glossary, in Help and tips) ==== -->
+    <!-- max 28: title of the glossary and of the row that opens it -->
+    <string name="term_title">Words Shelter uses</string>
+    <!-- max 70: summary of that row -->
+    <string name="term_title_desc">Work profile, freezing, modes and more, in plain words</string>
+    <!-- max 28 -->
+    <string name="term_work_profile">Work profile</string>
+    <!-- max 90 -->
+    <string name="term_work_profile_desc">The separate space for work apps: the apps with a briefcase.</string>
+    <!-- max 28 -->
+    <string name="term_freeze">Freeze and unfreeze</string>
+    <!-- max 90 -->
+    <string name="term_freeze_desc">Switched off completely: it cannot run or notify. Nothing is deleted.</string>
+    <!-- max 28 -->
+    <string name="term_pause">Pause</string>
+    <!-- max 90 -->
+    <string name="term_pause_desc">Like freezing, but the icon stays.</string>
+    <!-- max 28 -->
+    <string name="term_copy">Copy into the work profile</string>
+    <!-- max 90 -->
+    <string name="term_copy_desc">Makes a second copy of an app in the work profile.</string>
+    <!-- max 28 -->
+    <string name="term_mode">Mode</string>
+    <!-- max 90 -->
+    <string name="term_mode_desc">A group of work apps you switch on together.</string>
+    <!-- max 28 -->
+    <string name="term_shizuku">Shizuku</string>
+    <!-- max 90 -->
+    <string name="term_shizuku_desc">An app that gives Shelter extra rights over the phone.</string>
+    <!-- max 28 -->
+    <string name="term_usage">Usage access</string>
+    <!-- max 90 -->
+    <string name="term_usage_desc">Lets Shelter see which app is open.</string>
+
+    <!-- ==== Look and feel ==== -->
+    <!-- max 32: section title (was "App lists") -->
+    <string name="look_lists_short">Lists and pages</string>
+    <!-- max 32: switch title (was "Simple view") -->
+    <string name="look_simple_short">Simple Plus tab</string>
+    <!-- max 70: what the simple Plus tab does now -->
+    <string name="look_simple_desc_v2">Groups on the Plus tab start folded</string>
+    <!-- max 32: switch title -->
+    <string name="look_fold">Fold long pages</string>
+    <!-- max 70 -->
+    <string name="look_fold_desc">Show the main settings first, the rest as a list</string>
+    <!-- max 32 -->
+    <string name="look_banners_short">Show list tips again</string>
+    <!-- max 32 -->
+    <string name="look_calculator_short">Working calculator</string>
+    <!-- max 70 -->
+    <string name="look_calculator_desc_short">When Shelter is disguised, its icon opens a real calculator</string>
+    <!-- max 70 -->
+    <string name="look_calc_code_change_short">Change your secret code</string>
+    <!-- max 70 -->
+    <string name="look_decoy_desc_short">A wrong unlock shows a plain calculator</string>
+    <!-- max 70 -->
+    <string name="look_seasonal_desc_short">Greetings for Eid, Diwali, Christmas and more</string>
+    <!-- max 70 -->
+    <string name="look_shake_desc_short">Shake twice to freeze your auto-freeze list</string>
+    <!-- max 40: state of the Disguise section -->
+    <string name="look_status_calculator_on">Calculator on</string>
+
+    <!-- ==== Your stats ==== -->
+    <!-- max 40: hero status. %d: how many times Shelter froze an app -->
+    <plurals name="stats_status_frozen">
+        <item quantity="one">%d app frozen for you</item>
+        <item quantity="other">%d apps frozen for you</item>
+    </plurals>
+    <!-- max 40 -->
+    <string name="stats_status_none">Nothing counted yet</string>
+
+    <!-- ==== Health check ==== -->
+    <!-- max 90 -->
+    <string name="health_lead">Checks that Shelter and the work profile work as they should.</string>
+    <!-- max 40: hero status -->
+    <plurals name="health_status_problems">
+        <item quantity="one">%d thing needs a fix</item>
+        <item quantity="other">%d things need a fix</item>
+    </plurals>
+    <!-- max 70 -->
+    <string name="health_share_desc_short">Check results and phone model, for a bug report</string>
+    <!-- max 70 -->
+    <string name="health_report_issue_desc_short">Opens a GitHub issue with your phone model filled in</string>
+
+    <!-- ==== Help and tips ==== -->
+    <!-- max 70: the three tabs of the main screen -->
+    <string name="help_tabs_desc_v2">Personal, Work and Plus</string>
+    <!-- max 400: the window behind that row; the tab names are as on the main screen -->
+    <string name="help_tabs_text_v2">Personal: your own apps. Tap one to put a copy into the work profile.\n\nWork: the apps in the work profile, marked with a small briefcase. Tap one to freeze, open or manage it.\n\nPlus: everything Shelter Plus adds, grouped by what you want to do.\n\nThe work profile is a separate space: its apps have their own data, accounts and files.</string>
+    <!-- max 70 -->
+    <string name="guide_goal_help_desc_short">What is the work profile for? Get the steps for it.</string>
+    <!-- max 32 -->
+    <string name="help_screenshots_short">Screenshots and files</string>
+    <!-- max 32 -->
+    <string name="help_private_space_short">Work profile or Private Space</string>
+    <!-- max 70 -->
+    <string name="help_report_app_desc_short">Tell others how an app works in the work profile</string>
+    <!-- max 70 -->
+    <string name="help_translate_desc_short">Fix the translation in your language</string>
+
+    <!-- ==== Updates ==== -->
+    <!-- max 14: hero button; downloads and installs the new version -->
+    <string name="update_hero_install">Install</string>
+    <!-- max 14: hero button; asks GitHub for the newest version -->
+    <string name="update_hero_check">Check now</string>
+    <!-- max 40: hero status after a failed check -->
+    <string name="update_status_error">Could not check</string>
+    <!-- max 70 -->
+    <string name="update_auto_desc_short">A notification tells you when a new version is out</string>
+    <!-- max 70 -->
+    <string name="update_new_desc_short">Your work profile and settings stay</string>
+
+    <!-- ==== Work profile settings ==== -->
+    <!-- max 90 -->
+    <string name="work_hub_lead">Rules for the whole work profile: sharing, privacy, lock and network.</string>
+    <!-- max 70 -->
+    <string name="settings_page_tools_desc_short">Overview, settings backup, help for late notifications</string>
+</resources>

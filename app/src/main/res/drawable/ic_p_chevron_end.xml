@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols "chevron_right" (rounded), Apache License 2.0, https://github.com/google/material-design-icons.
+     Points to the end of the line: turned around in right-to-left languages. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:viewportWidth="960"
+    android:viewportHeight="960"
+    android:tint="?attr/colorControlNormal">
+    <group android:translateX="-0" android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M504-480L348-636Q337-647 337-664T348-692Q359-703 376-703T404-692L588-508Q594-502 596.5-495T599-480Q599-472 596.5-465T588-452L404-268Q393-257 376-257T348-268Q337-279 337-296T348-324L504-480Z" />
+    </group>
+</vector>

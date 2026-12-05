@@ -3,6 +3,7 @@ package net.typeblog.shelter.ui;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.preference.CheckBoxPreference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -27,6 +28,26 @@ public class LookPage extends PlusPage {
         return R.color.cat_look;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_theme;
+    }
+
+    // Theme and lists are what people come for; fun extras and the disguise are a tap away
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.look_theme, R.string.look_lists};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.look_disguise) {
+            return getString(store().getBoolean(Utility.PREF_WORKING_CALCULATOR, false)
+                    ? R.string.look_status_calculator_on : R.string.plus_off);
+        }
+        return null;
+    }
+
     public static void applyTheme() {
         int t = LocalStorageManager.getInstance().getInt(PREF_THEME, 0);
         AppCompatDelegate.setDefaultNightMode(t == 1 ? AppCompatDelegate.MODE_NIGHT_NO
@@ -46,7 +67,7 @@ public class LookPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.look_intro));
+        hero(screen, R.string.look_intro, 0);
 
         // ---- theme ----
         PreferenceCategory theme = section(screen, R.string.look_theme);
@@ -58,22 +79,37 @@ public class LookPage extends PlusPage {
                     applyTheme();
                     refresh();
                 }));
-        text(theme, getString(R.string.look_theme_note));
+        note(theme, getString(R.string.look_theme_note));
 
-        // ---- lists ----
-        PreferenceCategory lists = section(screen, R.string.look_lists);
-        toggle(lists, R.string.look_simple, R.string.look_simple_desc, R.drawable.ic_p_home, ListStyle.simple(),
-                local(ListStyle.PREF_SIMPLE));
+        // ---- lists, the Plus tab and the pages ----
+        PreferenceCategory lists = section(screen, R.string.look_lists, R.string.look_lists_short);
+        // Simple view now folds the Plus tab's groups: the old description (fewer cards) is not
+        // kept as the details where the new one is shown
+        CheckBoxPreference simple = toggle(lists, R.string.look_simple, R.string.look_simple_desc,
+                R.string.look_simple_desc_v2, R.drawable.ic_p_home, ListStyle.simple(), local(ListStyle.PREF_SIMPLE));
+        if (ShortText.pickRes(requireContext(), R.string.look_simple_desc_v2, R.string.look_simple_desc)
+                == R.string.look_simple_desc_v2) {
+            details(simple, (CharSequence) null);
+        }
+        retitle(simple, R.string.look_simple_short);
+        // Fold long pages: the main settings of a page first, the rest listed under it
+        toggle(lists, R.string.look_fold, R.string.look_fold_desc, R.drawable.ic_p_list,
+                store().getBoolean(PREF_FOLD, true), value -> {
+                    store().setBoolean(PREF_FOLD, value);
+                    // This page folds too: show it the new way once the switch has moved
+                    getListView().post(this::rearrange);
+                    return true;
+                });
         toggle(lists, R.string.look_grid, R.string.look_grid_desc, R.drawable.ic_p_grid, ListStyle.grid(), local(ListStyle.PREF_GRID));
         toggle(lists, R.string.look_compact, R.string.look_compact_desc, R.drawable.ic_p_list, ListStyle.compact(), local(ListStyle.PREF_COMPACT));
         toggle(lists, R.string.look_swipe, R.string.look_swipe_desc, R.drawable.ic_p_tune, ListStyle.swipe(), local(ListStyle.PREF_SWIPE));
         toggle(lists, R.string.look_grey, R.string.look_grey_desc, R.drawable.ic_p_freeze, ListStyle.grey(), local(ListStyle.PREF_GREY));
-        item(lists, R.string.look_banners, R.string.look_banners_desc, R.drawable.ic_p_help, () -> {
+        retitle(item(lists, R.string.look_banners, R.string.look_banners_desc, R.drawable.ic_p_help, () -> {
             store().setBoolean(ListStyle.PREF_BANNER_MAIN, false);
             store().setBoolean(ListStyle.PREF_BANNER_WORK, false);
             message(getString(R.string.look_banners), getString(R.string.look_banners_done));
-        });
-        text(lists, getString(R.string.look_lists_note));
+        }), R.string.look_banners_short);
+        note(lists, getString(R.string.look_lists_note));
 
         // ---- fun ----
         PreferenceCategory fun = section(screen, R.string.look_fun);
@@ -82,10 +118,10 @@ public class LookPage extends PlusPage {
                 store().getBoolean(ListStyle.PREF_HAPTICS, true), local(ListStyle.PREF_HAPTICS));
         toggle(fun, R.string.look_sounds, R.string.look_sounds_desc, R.drawable.ic_p_tune,
                 store().getBoolean(ListStyle.PREF_SOUNDS, false), local(ListStyle.PREF_SOUNDS));
-        toggle(fun, R.string.look_seasonal, R.string.look_seasonal_desc, R.drawable.ic_p_sparkle,
-                store().getBoolean(Seasons.PREF, true), local(Seasons.PREF));
+        toggle(fun, R.string.look_seasonal, R.string.look_seasonal_desc, R.string.look_seasonal_desc_short,
+                R.drawable.ic_p_sparkle, store().getBoolean(Seasons.PREF, true), local(Seasons.PREF));
         Bundle q = workQuiet(PlusCommands.Q_GET, null);
-        toggle(fun, R.string.look_shake, R.string.look_shake_desc, R.drawable.ic_p_freeze,
+        toggle(fun, R.string.look_shake, R.string.look_shake_desc, R.string.look_shake_desc_short, R.drawable.ic_p_freeze,
                 q != null && q.getBoolean("shake"), value -> {
                     Bundle r = work(PlusCommands.SET_BOOL, args("key", "plus_shake", "value", value));
                     return r != null && r.getBoolean("ok");
@@ -93,7 +129,8 @@ public class LookPage extends PlusPage {
 
         // ---- disguise ----
         PreferenceCategory disguise = section(screen, R.string.look_disguise);
-        toggle(disguise, R.string.look_calculator, R.string.look_calculator_desc, R.drawable.ic_p_calculator,
+        CheckBoxPreference calculator = toggle(disguise, R.string.look_calculator, R.string.look_calculator_desc,
+                R.string.look_calculator_desc_short, R.drawable.ic_p_calculator,
                 store().getBoolean(Utility.PREF_WORKING_CALCULATOR, false), value -> {
                     if (value && store().getString(CalculatorActivity.PREF_CODE, "").isEmpty()) {
                         input(getString(R.string.look_calc_code), getString(R.string.look_calc_code_hint), "", true, code -> {
@@ -112,14 +149,16 @@ public class LookPage extends PlusPage {
                     if (Utility.isDisguised(requireContext())) Utility.setDisguised(requireContext(), true);
                     return true;
                 });
+        retitle(calculator, R.string.look_calculator_short);
         if (!store().getString(CalculatorActivity.PREF_CODE, "").isEmpty()) {
-            item(disguise, R.string.look_calc_code, R.string.look_calc_code_change, R.drawable.ic_p_lock, () ->
+            item(disguise, R.string.look_calc_code, R.string.look_calc_code_change, R.string.look_calc_code_change_short,
+                    R.drawable.ic_p_lock, () ->
                     input(getString(R.string.look_calc_code), getString(R.string.look_calc_code_hint), "", true, code -> {
                         if (code.length() >= 3) store().setString(CalculatorActivity.PREF_CODE, code);
                     }));
         }
-        toggle(disguise, R.string.look_decoy, R.string.look_decoy_desc, R.drawable.ic_p_hidden,
+        toggle(disguise, R.string.look_decoy, R.string.look_decoy_desc, R.string.look_decoy_desc_short, R.drawable.ic_p_hidden,
                 store().getBoolean(PREF_DECOY, false), local(PREF_DECOY));
-        text(disguise, getString(R.string.look_disguise_note));
+        note(disguise, getString(R.string.look_disguise_note));
     }
 }
