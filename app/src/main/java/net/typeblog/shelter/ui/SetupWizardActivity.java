@@ -54,7 +54,11 @@ public class SetupWizardActivity extends AppCompatActivity {
         // this activity from the recents stack, in which case the notification will start a new
         // instance of activity
         if (ACTION_PROFILE_PROVISIONED.equals(getIntent().getAction()) && Utility.isWorkProfileAvailable(this)) {
-            // ...in which case we should finish immediately and go back to MainActivity
+            // ...in which case we should finish immediately and go back to MainActivity.
+            // A set-up that just succeeded: the welcome and simple view on the main screen. The
+            // main screen also marks it when it gets this window's result, but it is started
+            // again during the set-up and loses that result.
+            FirstRun.markFreshInstall();
             startActivity(new Intent(this, MainScreenActivity.class));
             finish();
             return;
@@ -79,8 +83,11 @@ public class SetupWizardActivity extends AppCompatActivity {
         super.onNewIntent(intent);
         // DummyActivity will start this activity with an empty intent
         // once the provision is finalized
-        if (ACTION_PROFILE_PROVISIONED.equals(intent.getAction()) && Utility.isWorkProfileAvailable(this))
+        if (ACTION_PROFILE_PROVISIONED.equals(intent.getAction()) && Utility.isWorkProfileAvailable(this)) {
+            // As in onCreate(): the main screen may never get the result below
+            FirstRun.markFreshInstall();
             finishWithResult(true);
+        }
     }
 
     private<T extends BaseWizardFragment> void switchToFragment(T fragment, boolean reverseAnimation) {
@@ -158,6 +165,7 @@ public class SetupWizardActivity extends AppCompatActivity {
                 // to do anything else here (and this callback may not even be called because
                 // the activity will likely be already finished by this point).
                 // There is no need for more action
+                FirstRun.markFreshInstall();
                 finishWithResult(true);
                 return;
             }
