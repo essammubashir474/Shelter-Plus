@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.preference.CheckBoxPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -355,6 +356,9 @@ public class NotificationsPage extends PlusPage {
         boolean all = s.getBoolean("awayAll");
         Set<String> chosen = set(s.getStringArray("awayApps"));
         String text = s.getString("awayText", "");
+        // The groups toggle below saves without rebuilding the page, so the confirmation reads
+        // its current state rather than the status loaded with the page
+        CheckBoxPreference[] groupsPref = new CheckBoxPreference[1];
         toggle(cat, getString(R.string.fn_away_on), always ? getString(R.string.fn_away_on_always)
                 : getString(R.string.fn_away_on_hours, hours), R.drawable.ic_p_sms, s.getBoolean("awayOn"), value -> {
             if (!value) return succeeded(work(FeatNotify.AWAY, args("on", false)));
@@ -363,7 +367,8 @@ public class NotificationsPage extends PlusPage {
                 return false;
             }
             // Messages going out in the user's name: say so plainly first
-            String groups = getString(s.getBoolean("awayGroups") ? R.string.fn_away_confirm_groups : R.string.fn_away_confirm_no_groups);
+            boolean groupsOn = groupsPref[0] != null ? groupsPref[0].isChecked() : s.getBoolean("awayGroups");
+            String groups = getString(groupsOn ? R.string.fn_away_confirm_groups : R.string.fn_away_confirm_no_groups);
             confirm(getString(R.string.fn_away), getString(R.string.fn_away_confirm, text, appsSummary(apps, all, chosen), groups),
                     getString(R.string.fn_away_confirm_yes), () -> {
                         work(FeatNotify.AWAY, args("on", true));
@@ -387,7 +392,7 @@ public class NotificationsPage extends PlusPage {
         item(cat, getString(R.string.fn_away_hours), hours, R.drawable.ic_p_work, () -> editWorkHours(s));
         item(cat, getString(R.string.fn_away_apps), appsSummary(apps, all, chosen), R.drawable.ic_p_apps,
                 () -> chooseApps(getString(R.string.fn_away_apps), all, chosen, FeatNotify.AWAY));
-        toggle(cat, R.string.fn_away_groups, R.string.fn_away_groups_desc, R.drawable.ic_p_contacts,
+        groupsPref[0] = toggle(cat, R.string.fn_away_groups, R.string.fn_away_groups_desc, R.drawable.ic_p_contacts,
                 s.getBoolean("awayGroups"), value -> succeeded(work(FeatNotify.AWAY, args("groups", value))));
         int today = s.getInt("awayToday");
         item(cat, getString(R.string.fn_away_log), getResources().getQuantityString(R.plurals.fn_away_log_today, today, today),
