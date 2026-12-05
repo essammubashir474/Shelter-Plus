@@ -21,16 +21,18 @@
             app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
 
             <!-- The page's title (SettingsActivity.onTitleChanged()): on two lines and a little
-                 smaller when it is long, instead of cut off after one line -->
+                 smaller when it is long, instead of cut off after one line. As tall as the bar:
+                 the text size is fitted into that height. -->
             <TextView
                 android:id="@+id/settings_title"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="?attr/actionBarSize"
                 android:layout_gravity="center_vertical|start"
                 android:ellipsize="end"
+                android:gravity="center_vertical|start"
                 android:maxLines="2"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
                 android:textAlignment="viewStart"
                 android:textAppearance="@style/TextAppearance.AppCompat.Widget.ActionBar.Title"
                 android:textColor="?android:attr/textColorPrimary"

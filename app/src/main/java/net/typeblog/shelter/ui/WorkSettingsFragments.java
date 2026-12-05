@@ -1199,7 +1199,7 @@ public class WorkSettingsFragments {
             if (n < 2 || !isFullStop(s.charAt(n - 1)) || isFullStop(s.charAt(n - 2))) return s;
             for (int i = 0; i < n - 1; i++) {
                 char ch = s.charAt(i);
-                if (ch == '\n' || ch == '。' || ch == '!' || ch == '?'
+                if (ch == '\n' || ch == '。' || ch == '!' || ch == '?' || ch == '؟'
                         || ch == '.' && Character.isWhitespace(s.charAt(i + 1))) {
                     return s;
                 }
