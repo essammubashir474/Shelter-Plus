@@ -315,7 +315,8 @@ public final class LifePersonal {
         Set<String> limited = Plus.getSet(PREF_LIMITED);
         if (!limited.remove(pkg)) return;
         Plus.putSet(PREF_LIMITED, limited);
-        boolean bed = Plus.store().getBoolean(PREF_BED_PAUSED, false) && Plus.getSet(PREF_BED_APPS).contains(pkg);
+        cancelLimitNotes(context, java.util.Collections.singletonList(pkg));
+        boolean bed =Plus.store().getBoolean(PREF_BED_PAUSED, false) && Plus.getSet(PREF_BED_APPS).contains(pkg);
         if (bed) return;
         giveBack(context, java.util.Collections.singletonList(pkg));
     }
@@ -335,6 +336,7 @@ public final class LifePersonal {
             // Cannot happen
         }
         Plus.putObject(PREF_BONUS, o);
+        cancelLimitNotes(context, Plus.getSet(PREF_LIMITED));
         Plus.putSet(PREF_LIMITED, new HashSet<>());
         // Skip the rest of tonight's bedtime
         if (inBedtime()) {
@@ -378,9 +380,16 @@ public final class LifePersonal {
         // Bedtime holds its own apps; they come back when it ends
         if (Plus.store().getBoolean(PREF_BED_PAUSED, false)) back.removeAll(Plus.getSet(PREF_BED_APPS));
         Plus.putSet(PREF_LIMITED, new HashSet<>());
+        cancelLimitNotes(context, limited);
         DebugLog.d("Personal limits: a new day, " + back.size() + " app(s) back");
         giveBack(context, back);
         return true;
+    }
+
+    // The "limit reached" notifications stay after a tap (PlusNotify.postKept): take them away
+    // when their limit no longer holds the app
+    private static void cancelLimitNotes(Context context, java.util.Collection<String> pkgs) {
+        for (String pkg : pkgs) PlusNotify.cancel(context, ID_NOTIFY + pkg.hashCode());
     }
 
     // Look at the time used today; pause what reached its limit; set the next look
@@ -428,7 +437,8 @@ public final class LifePersonal {
                     ev.putString("package", pkg);
                     ev.putString("label", Plus.label(context, pkg));
                     Api.emit(context, "personal_limit_reached", ev);
-                    PlusNotify.post(context, ID_NOTIFY + pkg.hashCode(),
+                    // Kept after a tap: a cancelled or refused request can be asked again from it
+                    PlusNotify.postKept(context, ID_NOTIFY + pkg.hashCode(),
                             context.getString(R.string.limit_reached_title, Plus.label(context, pkg)),
                             context.getString(R.string.life_p_reached_desc) + "\n" + context.getString(R.string.life_more_tap),
                             Focus.askForMore(context, pkg, false));

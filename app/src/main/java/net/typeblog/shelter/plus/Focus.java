@@ -101,12 +101,7 @@ public final class Focus {
         }
         Plus.putObject(PREF_LIMITS, o);
         // Lifting a limit gives the app back right away
-        if (minutes <= 0 && Plus.getSet(PREF_LIMITED).contains(pkg)) {
-            Plus.setPaused(context, Collections.singletonList(pkg), false);
-            Set<String> limited = Plus.getSet(PREF_LIMITED);
-            limited.remove(pkg);
-            Plus.putSet(PREF_LIMITED, limited);
-        }
+        if (minutes <= 0 && Plus.getSet(PREF_LIMITED).contains(pkg)) release(context, pkg);
         scheduleMidnight(context);
         Watch.sync(context);
         return PlusCommands.ok();
@@ -250,6 +245,7 @@ public final class Focus {
         if (Plus.today().equals(Plus.store().getString(PREF_LIMITED_DAY, ""))) return;
         Plus.setPaused(context, limited, false);
         Plus.putSet(PREF_LIMITED, new HashSet<>());
+        cancelLimitNotes(context, limited);
         DebugLog.d("Focus: limits of an earlier day, " + limited.size() + " app(s) are back");
     }
 
@@ -275,7 +271,8 @@ public final class Focus {
                 ev.putString("label", Plus.label(context, pkg));
                 ev.putString("kind", "minutes");
                 Api.workEvent("limit_reached", ev);
-                PlusNotify.post(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
+                // Kept after a tap: a cancelled or refused request can be asked again from it
+                PlusNotify.postKept(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
                         context.getString(R.string.limit_reached_title, Plus.label(context, pkg)),
                         context.getString(R.string.limit_reached_desc, e.getValue()) + "\n"
                                 + context.getString(R.string.life_more_tap),
@@ -412,7 +409,7 @@ public final class Focus {
         ev.putString("label", Plus.label(context, pkg));
         ev.putString("kind", "opens");
         Api.workEvent("limit_reached", ev);
-        PlusNotify.post(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
+        PlusNotify.postKept(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
                 context.getString(R.string.life_opens_reached_title, Plus.label(context, pkg)),
                 context.getResources().getQuantityString(R.plurals.life_opens_reached_desc, allowed, allowed) + "\n"
                         + context.getString(R.string.life_more_tap),
@@ -449,7 +446,14 @@ public final class Focus {
         if (!limited.remove(pkg)) return false;
         Plus.setPaused(context, Collections.singletonList(pkg), false);
         Plus.putSet(PREF_LIMITED, limited);
+        cancelLimitNotes(context, Collections.singletonList(pkg));
         return true;
+    }
+
+    // The "limit reached" notifications stay after a tap (PlusNotify.postKept): take them away
+    // when their apps are back
+    private static void cancelLimitNotes(Context context, java.util.Collection<String> pkgs) {
+        for (String pkg : pkgs) PlusNotify.cancel(context, PlusNotify.ID_LIMIT + pkg.hashCode());
     }
 
     static void scheduleMidnight(Context context) {
@@ -464,6 +468,7 @@ public final class Focus {
         Set<String> limited = Plus.getSet(PREF_LIMITED);
         if (!limited.isEmpty()) {
             Plus.setPaused(context, limited, false);
+            cancelLimitNotes(context, limited);
             DebugLog.d("Focus: a new day, " + limited.size() + " app(s) are back");
         }
         Plus.putSet(PREF_LIMITED, new HashSet<>());
