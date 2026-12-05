@@ -2131,14 +2131,14 @@
    "text": "Auto Freeze pending"
   },
   "service_desc": {
-   "hash": "5f042e751827cbad",
+   "hash": "ab8d485279031740",
    "kind": "string",
-   "text": "Shelter is now running …"
+   "text": "This notification goes away when you close Shelter Plus."
   },
   "service_title": {
-   "hash": "574479226770232c",
+   "hash": "b51ce1882b2db89b",
    "kind": "string",
-   "text": "Shelter Service"
+   "text": "Shelter Plus is open"
   },
   "settings": {
    "hash": "05aa58d2a136724b",
@@ -2469,6 +2469,11 @@
    "hash": "e9b7c8f62a35c841",
    "kind": "string",
    "text": "Shelter Plus will now create the work profile. This can take a minute.\\n\\nOn Android 7, turn off Do Not Disturb first. At the end you need to tap a notification.\\n\\nTap Next to start."
+  },
+  "setup_wizard_ready_text_now": {
+   "hash": "ca821a67f90a6c75",
+   "kind": "string",
+   "text": "Shelter Plus will now create the work profile. This can take a minute.\\n\\nTap Next to start."
   },
   "setup_wizard_welcome": {
    "hash": "b813b4967035de20",
@@ -16415,6 +16420,11 @@
    "kind": "string",
    "text": "Needed for watch alerts and muted apps, which you use."
   },
+  "health_not_needed": {
+   "hash": "081f7bf7650ef268",
+   "kind": "string",
+   "text": "Not needed for the features you use."
+  },
   "health_notifications": {
    "hash": "30b03ac5a3bfeeff",
    "kind": "string",
@@ -19995,6 +20005,11 @@
     "other": "Ready · %d apps on your emergency list"
    }
   },
+  "safety_status_ready_all": {
+   "hash": "a10370d1e27405ed",
+   "kind": "string",
+   "text": "Ready · all your work apps"
+  },
   "safety_status_repair": {
    "hash": "02bdf472841067b7",
    "kind": "string",
@@ -20780,14 +20795,9 @@
    "text": "Shake twice to freeze your Auto Freeze list"
   },
   "look_simple_desc_v2": {
-   "hash": "dc347b95f6316706",
+   "hash": "442694b25540a192",
    "kind": "string",
-   "text": "Groups on the Plus tab start folded"
-  },
-  "look_simple_short": {
-   "hash": "7195b8d115b0339b",
-   "kind": "string",
-   "text": "Simple Plus tab"
+   "text": "App lists show names only, and groups on the Plus tab start folded"
   },
   "look_status_calculator_on": {
    "hash": "d78bdcf9ed0a1ac9",
