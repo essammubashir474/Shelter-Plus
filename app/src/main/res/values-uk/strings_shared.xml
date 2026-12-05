@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_kids_locked">Увімкнено дитячий режим. Лише власник може вимкнути фільтр або послабити його: змініть це в Shelter, і він попросить розблокувати екран.</string>
+    <string name="manage_report">Повідомити, як працює ця програма</string>
+</resources>

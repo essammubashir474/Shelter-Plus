@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus 2.1, FeatAuto: otomatisasi, layar utama, dan alat lanjutan -->
+<resources>
+    <!-- Halaman Pembekuan dan aturan -->
+    <string name="automation_lead">Bekukan aplikasi otomatis: saat Anda keluar, di malam hari, atau setelah mulai ulang.</string>
+    <plurals name="automation_status_n">
+        <item quantity="other">%d aplikasi dibekukan otomatis</item>
+    </plurals>
+    <string name="automation_status_off">Belum ada yang dibekukan otomatis</string>
+    <string name="automation_status_api_on">MacroDroid: aktif</string>
+    <string name="automation_category_plus_short">Otomatisasi lainnya</string>
+    <string name="automation_screen_off_short">Bekukan setelah layar mati</string>
+    <string name="automation_api_desc_short">MacroDroid dan Tasker bisa bekukan, cairkan, buka aplikasi, dan kunci</string>
+    <string name="api_events_short">Beri tahu aplikasi lain</string>
+    <string name="api_events_desc_receivers_short">Aplikasi otomatisasi tahu saat mode, fokus, atau aplikasi beku berubah</string>
+    <string name="api_receivers_short">Siapa boleh menerima jawaban</string>
+    <string name="api_dangerous_desc_short">Hapus profil, hapus data aplikasi, sertifikat, riwayat notifikasi</string>
+    <string name="api_dangerous_short">Izinkan perintah berisiko</string>
+    <string name="api_dangerous_confirm_title">Izinkan perintah berisiko?</string>
+    <string name="api_docs_short">Semua perintah</string>
+    <string name="automation_api_help_short">Cara memakainya di MacroDroid</string>
+    <string name="condition_entry_short">Kondisi untuk MacroDroid</string>
+    <string name="auto_entry_desc_short">Folder, pintasan, tag NFC, setelan aplikasi, dan lainnya</string>
+
+    <!-- Halaman Alat lanjutan -->
+    <string name="auto_lead">Alat tambahan: folder di layar utama, pintasan bernama, setelan aplikasi.</string>
+    <string name="auto_intro">Alat lanjutan untuk otomatisasi dan layar utama. Semua di sini juga berfungsi dari MacroDroid, Tasker, atau adb (lihat panduan otomatisasi).</string>
+    <string name="auto_entry_desc">Folder kerja, pintasan, tag NFC, setelan aplikasi, wewenang untuk aplikasi lain, berbagi penyiapan</string>
+    <string name="auto_not_here">Tidak ada di Shelter</string>
+    <string name="auto_not_here_desc">Aturan tempat (perlu lokasi Anda sepanjang waktu; aturan Wi-Fi atau MacroDroid melakukannya lebih baik), dan mengganti nama tab \"Kerja\" di peluncur (tidak ada cara yang aman bagi aplikasi).</string>
+    <string name="auto_settings_missing">Ponsel ini tidak punya layar setelan tersebut.</string>
+    <string name="auto_access_given">Diizinkan</string>
+    <string name="auto_access_give">Izinkan</string>
+
+    <!-- Aturan -->
+    <string name="rules_lead">Saat sesuatu terjadi, Shelter melakukan sesuatu untuk Anda.</string>
+    <plurals name="rules_status_n">
+        <item quantity="other">%d aturan</item>
+    </plurals>
+    <string name="rules_status_none">Belum ada aturan</string>
+    <string name="rules_hero_add">Tambah aturan</string>
+    <string name="rules_undo_desc_short">Lewat notifikasi, urungkan perubahan dari aturan atau mode</string>
+    <string name="auto_rules">Aturan</string>
+    <string name="auto_rules_open">Aturan</string>
+    <string name="auto_rules_open_desc">Saat aplikasi terbuka, di negara lain, dengan beberapa kondisi...</string>
+    <string name="auto_rules_tap_hint">Ketuk aturan untuk menjedanya, menambah kondisi (\"hanya jika...\"), membagikan, atau menghapusnya.</string>
+    <string name="auto_rules_note">Untuk tempat (tiba di rumah, meninggalkan kantor), Shelter perlu lokasi Anda sepanjang waktu, jadi hal itu diserahkan ke aturan Wi-Fi, atau ke MacroDroid atau Tasker dengan plugin Shelter. Aturan tentang aplikasi memerlukan akses penggunaan di profil kerja; aturan tentang jaringan seluler tidak memerlukan izin.</string>
+    <string name="auto_rule_app_open">aplikasi kerja terbuka...</string>
+    <string name="auto_rule_app_close">aplikasi kerja ditinggalkan...</string>
+    <string name="auto_rule_app_open_x">%1$s terbuka</string>
+    <string name="auto_rule_app_close_x">%1$s ditinggalkan</string>
+    <string name="auto_rule_roaming_on">roaming dimulai</string>
+    <string name="auto_rule_roaming_off">roaming berakhir</string>
+    <string name="auto_rule_country_in">Anda tiba di suatu negara...</string>
+    <string name="auto_rule_country_out">Anda meninggalkan suatu negara...</string>
+    <string name="auto_rule_country_in_x">Anda tiba di %1$s</string>
+    <string name="auto_rule_country_out_x">Anda meninggalkan %1$s</string>
+    <string name="auto_rule_country_changed">negara jaringan seluler berubah</string>
+    <string name="auto_rule_sim_changed">kartu SIM lain dipasang</string>
+    <string name="auto_rule_conditions">beberapa kondisi terpenuhi semuanya...</string>
+    <string name="auto_rule_conditions_short">kondisinya terpenuhi</string>
+    <string name="auto_rule_conditions_title">Saat semua ini terpenuhi</string>
+    <string name="auto_rule_only_if_title">Hanya jika</string>
+    <string name="auto_rule_only_if">Hanya jika %1$s</string>
+    <string name="auto_rule_when_all">Saat %1$s</string>
+    <string name="auto_rule_and">" dan "</string>
+    <string name="auto_rule_do_freeze_some">bekukan beberapa aplikasi...</string>
+    <string name="auto_rule_do_unfreeze_some">cairkan beberapa aplikasi...</string>
+    <string name="auto_rule_do_freeze">bekukan %1$s</string>
+    <string name="auto_rule_do_unfreeze">cairkan %1$s</string>
+    <string name="auto_rule_edit_conditions">Hanya jika... (kondisi)</string>
+    <string name="auto_rule_usage_needed">Untuk mengetahui kapan aplikasi kerja dibuka atau ditinggalkan, Shelter perlu \"akses penggunaan\" di dalam profil kerja. Di layar berikutnya, pilih Shelter (yang berlencana kerja) dan izinkan.</string>
+    <string name="auto_country_hint">Dua huruf, seperti ID, US, atau DE</string>
+    <string name="auto_country_bad">Ketik kode dua huruf negara tersebut, seperti ID, US, atau DE.</string>
+
+    <!-- Kondisi -->
+    <string name="auto_cond_add">Tambah kondisi</string>
+    <string name="auto_cond_add_another">Tambah kondisi lain</string>
+    <string name="auto_cond_continue">Lanjutkan</string>
+    <string name="auto_cond_more">Kondisi lainnya?</string>
+    <string name="auto_cond_save">Simpan</string>
+    <string name="auto_cond_none">Tanpa kondisi: aturan berjalan setiap kali.</string>
+    <string name="auto_cond_from">Dari</string>
+    <string name="auto_cond_to">Sampai</string>
+    <string name="auto_cond_percent_hint">Persen, 1 sampai 100</string>
+    <string name="auto_cond_charging">mengisi daya</string>
+    <string name="auto_cond_not_charging">tidak mengisi daya</string>
+    <string name="auto_cond_wifi">di Wi-Fi</string>
+    <string name="auto_cond_not_wifi">tidak di Wi-Fi</string>
+    <string name="auto_cond_headset">headphone tercolok</string>
+    <string name="auto_cond_not_headset">tidak ada headphone tercolok</string>
+    <string name="auto_cond_bt_audio">audio Bluetooth tersambung</string>
+    <string name="auto_cond_not_bt_audio">tidak ada audio Bluetooth</string>
+    <string name="auto_cond_power_saver">penghemat baterai aktif</string>
+    <string name="auto_cond_not_power_saver">penghemat baterai nonaktif</string>
+    <string name="auto_cond_roaming">roaming</string>
+    <string name="auto_cond_not_roaming">tidak roaming</string>
+    <string name="auto_cond_battery_below">baterai di bawah %1$d%%</string>
+    <string name="auto_cond_between">antara %1$s dan %2$s</string>
+    <string name="auto_cond_days">pada %1$s</string>
+    <string name="auto_cond_country">di %1$s</string>
+    <string name="auto_cond_mode">mode \"%1$s\" aktif</string>
+    <string name="auto_cond_no_mode">tidak ada mode aktif</string>
+    <string name="auto_cond_app">%1$s terbuka</string>
+    <string name="auto_cond_not">tidak (%1$s)</string>
+    <string-array name="auto_condition_choices">
+        <item>Mengisi daya</item>
+        <item>Tidak mengisi daya</item>
+        <item>Di Wi-Fi</item>
+        <item>Tidak di Wi-Fi</item>
+        <item>Headphone tercolok</item>
+        <item>Audio Bluetooth tersambung</item>
+        <item>Penghemat baterai aktif</item>
+        <item>Penghemat baterai nonaktif</item>
+        <item>Baterai di bawah...</item>
+        <item>Di antara dua waktu...</item>
+        <item>Pada hari tertentu...</item>
+        <item>Roaming</item>
+        <item>Tidak roaming</item>
+        <item>Di suatu negara...</item>
+        <item>Tidak di suatu negara...</item>
+        <item>Suatu mode aktif...</item>
+        <item>Suatu mode tidak aktif...</item>
+        <item>Aplikasi kerja terbuka...</item>
+    </string-array>
+
+    <!-- Folder kerja -->
+    <string name="auto_folders">Folder kerja</string>
+    <string name="auto_folders_desc">Folder berisi aplikasi kerja di layar utama Anda, untuk peluncur yang tidak punya tab kerja. Mengetuk aplikasi akan mencairkan dan membukanya.</string>
+    <string name="auto_folder_all">Semua aplikasi kerja</string>
+    <string name="auto_folder_all_desc">%1$d aplikasi, sesuai terakhir kali daftar Shelter dibuka</string>
+    <plurals name="auto_folder_count">
+        <item quantity="other">%d aplikasi</item>
+    </plurals>
+    <string name="auto_folder_new">Folder baru</string>
+    <string name="auto_folder_new_desc">Pilih nama dan aplikasi yang masuk ke dalamnya</string>
+    <string name="auto_folder_name_hint">Nama folder, seperti Bank</string>
+    <string name="auto_folder_apps">Aplikasi di \"%1$s\"</string>
+    <string name="auto_folder_pin_ask">Taruh folder ini di layar utama?</string>
+    <string name="auto_folder_pin">Tambahkan ke layar utama</string>
+    <string name="auto_folder_open">Buka</string>
+    <string name="auto_folder_change_apps">Ubah aplikasinya</string>
+    <string name="auto_folder_rename">Ganti nama</string>
+    <string name="auto_folder_delete">Hapus folder</string>
+    <string name="auto_folder_delete_desc">Hapus \"%1$s\"? Aplikasinya tetap di tempatnya; pintasan ke folder ini berhenti berfungsi.</string>
+    <string name="auto_folder_all_refresh">Kenapa aplikasi tidak muncul</string>
+    <string name="auto_folder_all_refresh_desc">Folder ini menampilkan aplikasi kerja yang dilihat Shelter terakhir kali daftar aplikasinya dibuka. Setelah memasang aplikasi kerja baru, buka daftar Shelter sekali.</string>
+    <string name="auto_folder_none">Belum ada folder. Buat di Folder kerja.</string>
+    <string name="auto_folder_empty">Belum ada aplikasi kerja yang dikenal. Buka Shelter sekali agar Shelter bisa melihat aplikasi di profil kerja Anda.</string>
+    <string name="auto_folder_gone">Folder ini sudah dihapus di Shelter.</string>
+
+    <!-- Pintasan -->
+    <string name="auto_shortcuts">Pintasan dengan nama dan warna</string>
+    <string name="auto_shortcut_make">Buat pintasan</string>
+    <string name="auto_shortcut_make_desc">Pintasan di layar utama untuk aplikasi kerja dengan nama dan warna pilihan Anda, agar dua salinan aplikasi tidak pernah terlihat sama</string>
+    <string name="auto_shortcut_make_desc_short">Aplikasi kerja di layar utama, dengan nama dan warnanya sendiri</string>
+    <string name="auto_shortcut_name">Nama di layar utama</string>
+    <string name="auto_shortcut_name_hint">Contoh: WhatsApp Toko</string>
+    <string name="auto_shortcut_color">Warna</string>
+    <string-array name="auto_colors">
+        <item>Tanpa warna (ikon asli aplikasi)</item>
+        <item>Oranye</item>
+        <item>Merah</item>
+        <item>Merah muda</item>
+        <item>Ungu</item>
+        <item>Biru</item>
+        <item>Hijau toska</item>
+        <item>Hijau</item>
+        <item>Abu-abu</item>
+    </string-array>
+
+    <!-- Tag NFC untuk aplikasi kerja -->
+    <string name="auto_nfc">Tag NFC</string>
+    <string name="auto_nfc_desc">Biarkan tag NFC sampai ke aplikasi kerja, misalnya tag Home Assistant atau kartu akses aplikasi pintu. Saat ponsel membaca tag yang bisa dibuka aplikasi kerja, Android juga menawarkan aplikasi itu. Aplikasi kerja tidak boleh dibekukan. Beberapa ponsel sama sekali tidak meneruskan tag ke profil kerja: jika tidak ada yang berubah, ponsel Anda termasuk salah satunya.</string>
+    <string name="auto_nfc_switch">Biarkan tag NFC sampai ke aplikasi kerja</string>
+    <string name="auto_nfc_switch_desc">Aplikasi pribadi tetap mendapat tagnya. Nonaktif secara default.</string>
+    <string name="auto_nfc_none">Ponsel ini tidak punya NFC.</string>
+
+    <!-- Mode yang mengubah ponsel -->
+    <string name="auto_phone">Mode yang mengubah ponsel</string>
+    <string name="auto_phone_desc">Mode juga bisa menyetel mode dering, Jangan Ganggu, kecerahan, dan volume media. Pilih di Mode: ketuk mode, lalu \"Setelan ponsel\". Semua itu berubah saat Anda beralih mode di Shelter (juga di tab Plus), atau dari aplikasi otomatisasi (Otomatiskan halaman ini, di menu). Peralihan oleh jadwal, aturan, kotak Setelan Cepat, atau aplikasi lain juga mengubahnya, selama \"Sinkronkan Screenshot Kerja\" aktif (fitur itu membawa pesannya dari profil kerja).</string>
+    <string name="auto_phone_dnd">Akses Jangan Ganggu</string>
+    <string name="auto_phone_dnd_needed">Diperlukan untuk Jangan Ganggu dan mode dering senyap. Ketuk untuk mengizinkan Shelter.</string>
+    <string name="auto_phone_write">Ubah setelan sistem</string>
+    <string name="auto_phone_write_needed">Diperlukan untuk kecerahan. Ketuk untuk mengizinkan Shelter.</string>
+    <string name="auto_phone_modes">Buka Mode</string>
+    <string name="auto_phone_modes_desc">Pilih apa yang diubah setiap mode</string>
+    <string name="auto_phone_dnd_ask">Untuk mengubah Jangan Ganggu atau membuat ponsel senyap, Android meminta Anda mengizinkan Shelter sekali. Di layar berikutnya, pilih Shelter dan izinkan.</string>
+    <string name="auto_phone_write_ask">Untuk mengubah kecerahan, Android meminta Anda sekali mengizinkan Shelter mengubah setelan sistem.</string>
+    <string name="auto_phone_partly">Beberapa setelan ponsel di mode ini perlu izin Anda dulu: lihat Alat lanjutan.</string>
+    <string name="auto_mode_phone">Setelan ponsel</string>
+    <string name="auto_mode_phone_title">Setelan ponsel \"%1$s\"</string>
+    <string name="auto_mode_phone_summary">Juga: %1$s</string>
+    <string name="auto_mode_filters">Setelan aplikasi di mode ini</string>
+    <plurals name="auto_mode_filters_summary">
+        <item quantity="other">Mengubah setelan %d aplikasi</item>
+    </plurals>
+    <string name="auto_phone_keep">biarkan seperti semula</string>
+    <string name="auto_phone_row_ringer">Mode dering: %1$s</string>
+    <string name="auto_phone_row_dnd">Jangan Ganggu: %1$s</string>
+    <string name="auto_phone_row_brightness">Kecerahan: %1$s</string>
+    <string name="auto_phone_row_media">Volume media: %1$s</string>
+    <string name="auto_phone_done">Selesai</string>
+    <string name="auto_phone_dnd_is">Jangan Ganggu %1$s</string>
+    <string name="auto_phone_brightness_auto">kecerahan otomatis</string>
+    <string name="auto_phone_brightness_is">kecerahan %1$d%%</string>
+    <string name="auto_phone_media_is">volume media %1$d%%</string>
+    <string-array name="auto_ringer_choices">
+        <item>Biarkan seperti semula</item>
+        <item>Suara aktif</item>
+        <item>Getar</item>
+        <item>Senyap</item>
+    </string-array>
+    <string-array name="auto_dnd_choices">
+        <item>Biarkan seperti semula</item>
+        <item>Nonaktif</item>
+        <item>Hanya prioritas</item>
+        <item>Hanya alarm</item>
+        <item>Senyap total</item>
+    </string-array>
+    <string-array name="auto_brightness_choices">
+        <item>Biarkan seperti semula</item>
+        <item>Otomatis</item>
+        <item>10 persen</item>
+        <item>25 persen</item>
+        <item>50 persen</item>
+        <item>75 persen</item>
+        <item>100 persen</item>
+    </string-array>
+    <string-array name="auto_media_choices">
+        <item>Biarkan seperti semula</item>
+        <item>Dibisukan</item>
+        <item>25 persen</item>
+        <item>50 persen</item>
+        <item>75 persen</item>
+        <item>100 persen</item>
+    </string-array>
+
+    <!-- Setelan aplikasi (konfigurasi terkelola) dan filter mode -->
+    <string name="auto_cfg">Setelan aplikasi</string>
+    <string name="auto_cfg_desc">Banyak aplikasi mengizinkan pihak yang mengelolanya menyetel sebagian setelannya: Chrome (samaran, SafeSearch, situs yang diblokir), Brave, Edge, Gboard, dan lainnya. Shelter mengelola profil kerja, jadi Shelter bisa menyetelnya untuk aplikasi kerja. Setiap aplikasi menentukan setelan mana yang dipatuhinya. Mode juga bisa mengubahnya: Mode, ketuk mode, \"Setelan aplikasi di mode ini\".</string>
+    <string name="auto_cfg_choose">Ubah setelan aplikasi</string>
+    <string name="auto_cfg_choose_desc">Aplikasi kerja yang menawarkan setelan; tanda centang berarti ada yang sudah disetel</string>
+    <string name="auto_cfg_some_set">Sebagian setelan disetel</string>
+    <string name="auto_cfg_none">Tidak ada aplikasi kerja Anda yang menawarkan setelan untuk pihak pengelolanya.</string>
+    <string name="auto_cfg_mode_choose">Setelan aplikasi di \"%1$s\"</string>
+    <string name="auto_cfg_title">Setelan aplikasi</string>
+    <string name="auto_cfg_intro">Setelan yang ditawarkan %1$s. Perubahan berlaku saat aplikasi membaca setelannya lagi, sering kali saat aplikasi dibuka lagi.</string>
+    <string name="auto_cfg_mode_intro">Yang diubah mode \"%2$s\" di %1$s selama mode aktif. Saat mode berakhir, setelan kembali seperti semula.</string>
+    <string name="auto_cfg_lead">Setelan yang boleh disetel Shelter untuk %1$s.</string>
+    <string name="auto_cfg_mode_lead">Setelan %1$s yang diubah mode \"%2$s\".</string>
+    <plurals name="auto_cfg_status_n">
+        <item quantity="other">%d setelan disetel</item>
+    </plurals>
+    <string name="auto_cfg_status_none">Belum ada yang disetel</string>
+    <string name="auto_cfg_filter_active">Sebuah mode sedang mengubah sebagian setelan ini; setelan kembali saat mode berakhir.</string>
+    <string name="auto_cfg_empty">Aplikasi ini tidak menyediakan setelan.</string>
+    <string name="auto_cfg_quick">Penyiapan cepat</string>
+    <string name="auto_cfg_safer">Menjelajah lebih aman</string>
+    <string name="auto_cfg_safer_desc">Samaran nonaktif, SafeSearch dan mode terbatas YouTube aktif, situs dewasa difilter (yang mana pun yang ditawarkan aplikasi)</string>
+    <string name="auto_cfg_safer_desc_short">Samaran nonaktif, SafeSearch aktif, situs dewasa difilter</string>
+    <string name="auto_cfg_safer_confirm">Siapkan %1$s untuk menjelajah lebih aman?</string>
+    <string name="auto_cfg_apply">Terapkan</string>
+    <string name="auto_cfg_settings">Setelan</string>
+    <string name="auto_cfg_more">Lainnya</string>
+    <string name="auto_cfg_copy">Salin sebagai teks</string>
+    <string name="auto_cfg_copy_desc">Untuk disimpan, atau dipakai di ponsel lain</string>
+    <string name="auto_cfg_paste">Tempel dari teks</string>
+    <string name="auto_cfg_paste_desc">Mengganti setelan ini dengan yang Anda salin</string>
+    <string name="auto_cfg_paste_none">Salin setelan sebagai teks dulu (bentuknya seperti {\"name\": value}).</string>
+    <string name="auto_cfg_paste_confirm">Ganti setelan %2$s ini dengan %1$d setelan yang Anda salin?</string>
+    <string name="auto_cfg_clear">Hapus semua</string>
+    <string name="auto_cfg_clear_desc">Kembali ke default aplikasi</string>
+    <string name="auto_cfg_clear_confirm">Hapus setiap setelan yang disetel Shelter untuk %1$s?</string>
+    <string name="auto_cfg_clear_mode">Hapus dari mode ini</string>
+    <string name="auto_cfg_clear_mode_desc">Mode berhenti mengubah setelan aplikasi ini</string>
+    <string name="auto_cfg_clear_mode_confirm">Berhenti mengubah setelan %1$s di mode ini?</string>
+    <string name="auto_cfg_note">Shelter hanya meneruskan setelan ini; Shelter tidak bisa memeriksa apa yang dilakukan aplikasi dengannya. Setelan bisa berisi hal pribadi (akun, alamat server): aplikasi otomatisasi hanya boleh membaca atau mengubahnya jika Anda mengizinkan perintah yang bisa menghapus atau mengekspos data.</string>
+    <string name="auto_cfg_on">Aktif</string>
+    <string name="auto_cfg_off">Nonaktif</string>
+    <string name="auto_cfg_unset">Tidak disetel (aplikasi yang menentukan)</string>
+    <string name="auto_cfg_mode_leave">Tidak diubah oleh mode</string>
+    <string name="auto_cfg_now">Sekarang: %1$s</string>
+    <string name="auto_cfg_mode_sets">Mode menyetel: %1$s</string>
+    <string name="auto_cfg_mode_unchanged">Tidak diubah oleh mode</string>
+    <string name="auto_cfg_default">Tidak disetel (default aplikasi: %1$s)</string>
+    <string name="auto_cfg_not_set">Tidak disetel</string>
+    <string name="auto_cfg_nothing">tidak ada</string>
+    <plurals name="auto_cfg_items">
+        <item quantity="other">%d item</item>
+    </plurals>
+    <string name="auto_cfg_group">sekelompok setelan</string>
+    <string name="auto_cfg_number_hint">Bilangan bulat (kosong: tidak disetel)</string>
+    <string name="auto_cfg_text_hint">Teks (kosong: tidak disetel)</string>
+    <string name="auto_cfg_json_hint">JSON (kosong: tidak disetel)</string>
+    <string name="auto_cfg_bad_number">Itu bukan bilangan bulat.</string>
+    <string name="auto_cfg_bad_json">Itu bukan JSON yang valid dengan jenis yang tepat.</string>
+
+    <!-- Wewenang untuk aplikasi lain (delegasi) -->
+    <string name="auto_powers">Wewenang untuk aplikasi lain</string>
+    <string name="auto_powers_desc">Serahkan salah satu wewenang Shelter ke aplikasi di dalam profil kerja: misalnya izinkan Hail atau App Manager membekukan aplikasi, atau aplikasi VPN memasang sertifikatnya. Aplikasi itu lalu bisa memakai wewenang tersebut sendiri, tanpa bertanya.</string>
+    <string name="auto_powers_old">Perlu Android 8 atau yang lebih baru.</string>
+    <string name="auto_powers_give">Beri wewenang ke aplikasi</string>
+    <string name="auto_powers_give_desc">Pilih aplikasi kerja, lalu apa yang boleh dilakukannya</string>
+    <string name="auto_powers_for">Yang boleh dilakukan %1$s</string>
+    <string name="auto_powers_confirm_title">Beri %1$s wewenang ini?</string>
+    <string name="auto_powers_confirm">%1$s akan bisa melakukan ini di profil kerja tanpa bertanya kepada Anda:\n%2$s\n\nBeri wewenang hanya ke aplikasi yang Anda percayai. Anda bisa mencabutnya di sini kapan saja.</string>
+    <string name="auto_powers_confirm_yes">Beri</string>
+    <string name="auto_scope_package_access">Bekukan, cairkan, dan jeda aplikasi</string>
+    <string name="auto_scope_permission_grant">Izinkan dan tolak izin aplikasi</string>
+    <string name="auto_scope_app_restrictions">Ubah setelan aplikasi</string>
+    <string name="auto_scope_cert_install">Pasang dan hapus sertifikat</string>
+    <string name="auto_scope_block_uninstall">Cegah aplikasi dicopot</string>
+    <string name="auto_scope_enable_system_app">Nyalakan aplikasi bawaan</string>
+    <string name="auto_scope_install_existing">Tambahkan aplikasi yang sudah ada di ponsel</string>
+    <string name="auto_scope_keep_uninstalled">Simpan aplikasi yang dicopot untuk nanti</string>
+    <string name="auto_scope_cert_selection">Pilih sertifikat untuk aplikasi</string>
+
+    <!-- Berbagi penyiapan -->
+    <string name="auto_share">Bagikan penyiapan</string>
+    <string name="auto_share_desc">Ubah mode, aturan, atau folder kerja menjadi kode pendek dan kode QR. Teman Anda menyalin kode itu (atau memindai kode QR dengan kamera lalu menyalin teksnya) dan mengimpornya di Shelter miliknya. Shelter sendiri tidak mengirim apa pun ke mana pun.</string>
+    <string name="auto_share_mode">Bagikan mode</string>
+    <string name="auto_share_rule">Bagikan aturan</string>
+    <string name="auto_share_folder">Bagikan folder kerja</string>
+    <string name="auto_share_this">Bagikan</string>
+    <string name="auto_share_import">Impor penyiapan</string>
+    <string name="auto_share_import_desc">Tempel kode yang dibagikan seseorang kepada Anda</string>
+    <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
+    <string name="auto_share_import_yes">Impor</string>
+    <string name="auto_share_not_code">Itu bukan kode penyiapan Shelter. Kode diawali dengan SHELTER-SETUP:1:</string>
+    <string name="auto_share_is_mode">Mode bernama \"%1$s\" dengan %2$d aplikasi. Hanya aplikasi yang ada di profil kerja Anda yang ditambahkan.</string>
+    <string name="auto_share_is_folder">Folder kerja bernama \"%1$s\" dengan %2$d aplikasi.</string>
+    <string name="auto_share_is_rule">Sebuah aturan. Aturan ditambahkan dalam keadaan dijeda: periksa di Aturan lalu aktifkan.</string>
+    <string name="auto_share_done_mode">Mode \"%1$s\" ditambahkan dengan %2$d dari %3$d aplikasinya.</string>
+    <string name="auto_share_done_rule">Aturan ditambahkan dalam keadaan dijeda. Buka Aturan untuk memeriksa dan mengaktifkannya.</string>
+    <string name="auto_share_done_folder">Folder ditambahkan. Taruh di layar utama dari Folder kerja.</string>
+    <string name="auto_share_code_desc">Pindai dengan kamera ponsel, atau kirim atau salin kodenya.</string>
+    <string name="auto_share_code_long">Terlalu panjang untuk kode QR: kirim atau salin kodenya saja.</string>
+    <string name="auto_share_send">Kirim</string>
+    <string name="auto_share_copy">Salin</string>
+    <string name="auto_share_copied">Disalin</string>
+    <string name="auto_share_qr">Kode QR penyiapan</string>
+    <plurals name="auto_share_filters_ask">
+        <item quantity="other">Mode ini juga mengubah setelan %d aplikasi. Setelan bisa berisi hal pribadi seperti akun atau alamat server. Masukkan juga ke dalam kode?</item>
+    </plurals>
+    <string name="auto_share_filters_include">Sertakan</string>
+    <string name="auto_share_filters_leave_out">Jangan sertakan</string>
+    <string name="auto_share_mode_extras">Kode ini berisi lebih banyak. Centang yang juga ingin Anda tambahkan:</string>
+    <string name="auto_share_with_schedule">Jadwalnya. %1$s</string>
+    <string name="auto_share_with_kids">Jadikan mode anak: Shelter mengunci dirinya selama mode aktif, dan keluar dari mode ini memerlukan sidik jari atau kunci layar Anda</string>
+    <string name="auto_share_with_phone">Setelan ponselnya: %1$s</string>
+    <string name="auto_share_with_filters">Setelan aplikasi yang disetelnya selama aktif:\n%1$s</string>
+    <string name="auto_share_filters_warning">Hanya tambahkan setelan aplikasi dari orang yang Anda percayai: setelan itu bisa mengubah ke mana aplikasi terhubung (proxy atau server lain) dan apa yang diizinkannya.</string>
+    <string name="auto_share_left_out">Tidak ditambahkan: %1$s. Anda bisa menyetelnya sendiri di halaman Mode.</string>
+    <string name="auto_share_part_schedule">jadwal</string>
+    <string name="auto_share_part_kids">mode anak</string>
+    <string name="auto_share_part_phone">setelan ponsel</string>
+    <string name="auto_share_part_filters">setelan aplikasi</string>
+</resources>

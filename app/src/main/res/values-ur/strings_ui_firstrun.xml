@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- مرکزی اسکرین کے ٹیب -->
+    <string name="tab_personal">ذاتی</string>
+    <string name="tab_work">دفتری</string>
+
+    <!-- خوش آمدید کارڈ -->
+    <string name="welcome_title">آپ کے فون میں اب دفتری پروفائل ہے</string>
+    <string name="welcome_text">بریف کیس والی ایپس وہاں رہتی ہیں، آپ کی اپنی ایپس سے الگ۔ آپ جب چاہیں انہیں بند کر سکتے ہیں۔ آپ اسے کس کام کے لیے استعمال کریں گے؟</string>
+    <string name="welcome_choose">چنیں</string>
+    <string name="welcome_goal_text">آپ کو قدموں کی ایک مختصر فہرست ملے گی۔ آپ اسے کبھی بھی بدل سکتے ہیں۔</string>
+
+    <!-- مقصد کے ٹائل -->
+    <string name="guide_goal_second_short">دوسرا اکاؤنٹ</string>
+    <string name="guide_goal_untrusted_short">مشکوک ایپ</string>
+    <string name="guide_goal_kids_short">بچے</string>
+    <string name="guide_goal_work_short">کام</string>
+    <string name="guide_goal_privacy_short">رازداری</string>
+    <string name="guide_goal_explore_short">بس ایک نظر</string>
+</resources>

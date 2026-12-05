@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: «Житейские помощники» (Russian) -->
+<resources>
+    <string name="life_intro">Житейские причины завести второе пространство: контакты для второго WhatsApp, занятость, подработка, игры, дети и пожилые родственники.</string>
+    <string name="life_remove">Удалить</string>
+    <string name="life_permission_title">Нужно разрешение</string>
+    <string name="life_permission_continue">Продолжить</string>
+    <string name="life_permission_denied">Не разрешено. Если Android больше не спрашивает, разрешите вручную: «Настройки», «Приложения», «Shelter», «Разрешения».</string>
+    <string name="life_open_app_settings">Открыть его настройки (рабочий профиль)</string>
+
+    <!-- Контакты -->
+    <string name="life_contacts">Контакты для рабочих приложений</string>
+    <string name="life_contacts_choose">Выберите контакты для копирования</string>
+    <string name="life_contacts_chosen">Выбрано: %1$s и %2$s</string>
+    <plurals name="life_contacts_people">
+        <item quantity="one">%1$d человек</item>
+        <item quantity="few">%1$d человека</item>
+        <item quantity="many">%1$d человек</item>
+        <item quantity="other">%1$d человека</item>
+    </plurals>
+    <plurals name="life_contacts_labels">
+        <item quantity="one">%1$d метка</item>
+        <item quantity="few">%1$d метки</item>
+        <item quantity="many">%1$d меток</item>
+        <item quantity="other">%1$d метки</item>
+    </plurals>
+    <string name="life_contacts_permission">Shelter читает только те личные контакты, которые вы выберете, чтобы скопировать их в рабочий профиль. Android попросит разрешить доступ к контактам.</string>
+    <string name="life_contacts_pick_people">Выбрать людей</string>
+    <string name="life_contacts_pick_labels">Выбрать метки целиком</string>
+    <string name="life_contacts_search">Поиск</string>
+    <string name="life_contacts_none_found">Не найдено ни одного личного контакта с номером телефона.</string>
+    <string name="life_contacts_no_labels">В адресной книге нет меток (групп). Выберите людей по одному.</string>
+    <string name="life_contacts_label_row">%1$s (%2$s)</string>
+    <string name="life_contacts_copy">Скопировать сейчас</string>
+    <string name="life_contacts_never">Ещё не скопировано</string>
+    <plurals name="life_contacts_state">
+        <item quantity="one">%1$d контакт в рабочем профиле, скопировано %2$s</item>
+        <item quantity="few">%1$d контакта в рабочем профиле, скопировано %2$s</item>
+        <item quantity="many">%1$d контактов в рабочем профиле, скопировано %2$s</item>
+        <item quantity="other">%1$d контакта в рабочем профиле, скопировано %2$s</item>
+    </plurals>
+    <string name="life_contacts_done">Контакты скопированы. Новых: %1$d, обновлено: %2$d, удалено: %3$d</string>
+    <string name="life_contacts_auto">Обновлять автоматически</string>
+    <string name="life_contacts_auto_desc">Копирует заново, когда вы открываете Shelter или эту страницу, а последней копии больше 12 часов. Чтобы копировать каждый день без открытия Shelter, используйте приложение автоматизации: команда есть в меню, пункт «Автоматизировать».</string>
+    <string name="life_contacts_remove">Удалить копии</string>
+    <string name="life_contacts_remove_desc">Удаляет контакты, которые Shelter скопировал в рабочий профиль. Личные контакты останутся как есть.</string>
+    <plurals name="life_contacts_remove_confirm">
+        <item quantity="one">Удалить %1$d контакт, который Shelter скопировал в рабочий профиль? Личные контакты не пострадают.</item>
+        <item quantity="few">Удалить %1$d контакта, которые Shelter скопировал в рабочий профиль? Личные контакты не пострадают.</item>
+        <item quantity="many">Удалить %1$d контактов, которые Shelter скопировал в рабочий профиль? Личные контакты не пострадают.</item>
+        <item quantity="other">Удалить %1$d контакта, которые Shelter скопировал в рабочий профиль? Личные контакты не пострадают.</item>
+    </plurals>
+    <string name="life_contacts_privacy">Второй WhatsApp или Telegram в рабочем профиле видит только эти копии, а не всю адресную книгу. Копируются имена, номера, адреса эл. почты и компания; ничего не покидает телефон. Снимите отметку с человека, и его копия удалится при следующем копировании.</string>
+    <string name="life_contacts_no_permission">Shelter не смог разрешить себе доступ к контактам в рабочем профиле</string>
+    <string name="life_contacts_read_first">Сначала разрешите Shelter читать контакты на странице «Житейские помощники»</string>
+
+    <!-- Занятость -->
+    <string name="life_busy">Занятость для рабочих календарей</string>
+    <string name="life_busy_copy">Скопировать занятость сейчас</string>
+    <string name="life_busy_never">Ещё не скопировано</string>
+    <plurals name="life_busy_state">
+        <item quantity="one">%1$d событие «Занят» в рабочем профиле, скопировано %2$s</item>
+        <item quantity="few">%1$d события «Занят» в рабочем профиле, скопировано %2$s</item>
+        <item quantity="many">%1$d событий «Занят» в рабочем профиле, скопировано %2$s</item>
+        <item quantity="other">%1$d события «Занят» в рабочем профиле, скопировано %2$s</item>
+    </plurals>
+    <plurals name="life_busy_done">
+        <item quantity="one">Скопировано %1$d событие «Занят»</item>
+        <item quantity="few">Скопировано %1$d события «Занят»</item>
+        <item quantity="many">Скопировано %1$d событий «Занят»</item>
+        <item quantity="other">Скопировано %1$d события «Занят»</item>
+    </plurals>
+    <string name="life_busy_permission">Shelter читает только время начала и конца событий вашего личного календаря (никогда не названия, места или участников), чтобы показать их как «Занят» в рабочем профиле. Android попросит разрешить доступ к календарю.</string>
+    <string name="life_busy_options">Что копировать</string>
+    <string name="life_busy_options_desc">Дней вперёд: %1$d, без событий на весь день</string>
+    <string name="life_busy_options_all_day">Дней вперёд: %1$d, с событиями на весь день</string>
+    <string name="life_busy_days">Дней вперёд: %1$d</string>
+    <string name="life_busy_all_day_on">Включать события на весь день</string>
+    <string name="life_busy_all_day_off">Пропускать события на весь день</string>
+    <string name="life_busy_auto">Обновлять автоматически</string>
+    <string name="life_busy_auto_desc">Копирует заново, когда вы открываете Shelter или эту страницу, а последней копии больше 12 часов. Приложение автоматизации может копировать каждый день: команда есть в меню, пункт «Автоматизировать».</string>
+    <string name="life_busy_remove">Удалить занятость</string>
+    <string name="life_busy_remove_desc">Удаляет календарь занятости Shelter из рабочего профиля</string>
+    <string name="life_busy_remove_confirm">Удалить календарь занятости Shelter со всем содержимым из рабочего профиля? Личный календарь не пострадает.</string>
+    <string name="life_busy_privacy">Рабочее приложение календаря на этом телефоне показывает отдельный календарь «Личное (занят)» с событиями «Занят». Он остаётся на телефоне: сервер календаря работодателя его не видит, а значит, не видят и коллеги, которые назначают вам встречи онлайн.</string>
+    <string name="life_busy_calendar_name">Личное (занят)</string>
+    <string name="life_busy_event_title">Занят</string>
+    <string name="life_busy_no_permission">Shelter не смог разрешить себе доступ к календарю в рабочем профиле</string>
+    <string name="life_busy_no_calendar">В рабочем профиле нет хранилища календаря (нет приложения календаря?)</string>
+    <string name="life_busy_read_first">Сначала разрешите Shelter читать календарь на странице «Житейские помощники»</string>
+
+    <!-- Quick Share -->
+    <string name="life_qs">Quick Share из рабочих приложений</string>
+    <string name="life_qs_label">Quick Share (через личный профиль)</string>
+    <string name="life_qs_toggle">Quick Share (через личный профиль) в меню «Поделиться»</string>
+    <string name="life_qs_toggle_desc">У рабочих приложений появится пункт в меню «Поделиться»: он передаёт файлы в личный профиль и сразу открывает там Quick Share с ними, за один шаг.</string>
+    <string name="life_qs_desc">Google отключил Quick Share в рабочих профилях. По пути файлы копируются в папку Shelter личного профиля (Pictures, Movies, Music или Download), а у фото удаляется местоположение, если это включено в разделе «Конфиденциальность».</string>
+    <string name="life_qs_missing">На этом телефоне не найден Quick Share.</string>
+    <string name="life_qs_files_only">Quick Share отправляет файлы, а среди отправленного нет ни одного файла</string>
+    <string name="life_qs_confirm">Передать %1$s в личный профиль и открыть там Quick Share? Копии останутся в папке Shelter личного профиля.</string>
+    <string name="life_qs_refused">Ничего не передано: Shelter передаёт только файлы, которые приложение отдаёт само.</string>
+    <string name="life_qs_some_refused">Часть пропущена: Shelter передаёт только файлы, которые приложение отдаёт само.</string>
+
+    <!-- Два номера -->
+    <string name="life_two">Два номера, банки и приложения UPI</string>
+    <string name="life_two_open">Второй аккаунт приложения</string>
+    <string name="life_two_open_desc">Второй WhatsApp, коды по SMS, второй номер и банковские приложения, которые проверяют SIM</string>
+    <string name="life_number">Второй номер</string>
+    <string name="life_number_guide">Как получить второй номер</string>
+    <string name="life_number_guide_desc">Звонки и SMS нельзя перенести в рабочий профиль. Вот способы, которые работают.</string>
+    <string name="life_number_text">Android держит телефон и SMS вашей SIM-карты в личном профиле. У рабочего профиля не может быть своего номера, поэтому второму аккаунту (WhatsApp, Telegram, Signal) нужен второй номер откуда-то ещё:\n\n1. Вторая SIM-карта или eSIM. Большинство телефонов поддерживают две. Зарегистрируйте второй аккаунт на этот номер: код придёт в личное приложение «Сообщения», а пересылка кодов Shelter («Коды для рабочих приложений» на странице «Два аккаунта») поможет скопировать его в рабочее приложение.\n\n2. Номер из приложения для звонков (онлайн-сервиса номеров, который работает в вашей стране), установленного в рабочий профиль. Он принимает звонки и сообщения через интернет, поэтому работает и там. Некоторые мессенджеры такие номера не принимают.\n\n3. Стационарный или старый номер, который у вас ещё есть: при регистрации выберите «Позвонить мне» вместо SMS.\n\nWhatsApp Business тоже может работать со стационарным номером. Не забрасывайте номер: аккаунт может достаться тому, кто получит этот номер следующим.</string>
+
+    <!-- Привязка к SIM -->
+    <string name="life_sim">Банки и UPI, которые проверяют SIM</string>
+    <string name="life_sim_intro">Многие приложения UPI, кошельки и банки привязывают аккаунт к SIM-карте, отправляя SMS с телефона. В рабочем профиле такое SMS часто не уходит, и настройка не удаётся.</string>
+    <string name="life_sim_blocked">Этот телефон вообще не даёт рабочему профилю отправлять SMS. Оставьте эти приложения в личном профиле.</string>
+    <string name="life_sim_none">Ни одно приложение в рабочем профиле не просит отправлять SMS.</string>
+    <string name="life_sim_links">Отправлять их SMS через личные «Сообщения»</string>
+    <string name="life_sim_links_desc">Ссылки на SMS, звонки, карты и почту из рабочих приложений открываются в личных приложениях. Тогда работают приложения, которые просят «Сообщения» отправить проверочное SMS: вы сами нажимаете «Отправить» в личных «Сообщениях», с SIM-карты.</string>
+    <string name="life_sim_known">Привязывает аккаунт к SIM через SMS</string>
+    <string name="life_sim_asks">Просит отправлять SMS</string>
+    <string name="life_sim_status_allowed">SMS разрешены в рабочем профиле</string>
+    <string name="life_sim_status_refused">SMS пока не разрешены</string>
+    <string name="life_sim_status_none">Само не просит SMS (может использовать «Сообщения»)</string>
+    <string name="life_sim_allow">Разрешить SMS этому приложению</string>
+    <string name="life_sim_allow_confirm">Разрешить приложению %1$s отправлять и читать SMS и видеть состояние телефона в рабочем профиле? Выдаются только те разрешения, которые оно просит. На некоторых телефонах Android всё равно может запрещать SMS в рабочем профиле.</string>
+    <string name="life_sim_allow_result">Разрешено: %1$s\nAndroid отказал: %2$s\n\nПопробуйте настроить приложение ещё раз. Если опять не получится, оставьте его в личном профиле.</string>
+    <string name="life_sim_keep_personal">Оставить в личном профиле</string>
+    <string name="life_sim_keep_personal_text">Банковские приложения с привязкой к SIM лучше всего работают в личном профиле, где и сама SIM-карта. Пользуйтесь личным приложением %1$s и включите в нём вход по отпечатку или PIN-коду. Shelter может заморозить рабочую копию, чтобы она не мешала.</string>
+    <string name="life_sim_freeze_copy">Заморозить рабочую копию</string>
+    <string name="life_sim_why">Почему так</string>
+    <string name="life_sim_why_desc">Что Shelter может здесь сделать, а что нет</string>
+    <string name="life_sim_why_text">Банк проверяет, что SMS ушло с SIM-карты, привязанной к вашему аккаунту. Приложения, которые просят «Сообщения» отправить его, могут работать из рабочего профиля, если включено «Отправлять их SMS через личные „Сообщения“»: сообщение откроется в ваших личных «Сообщениях», и вы нажмёте «Отправить». Приложениям, которые отправляют SMS сами, нужно разрешение на SMS в рабочем профиле. Shelter может его выдать, но некоторые телефоны вовсе запрещают SMS в рабочих профилях, а Android не даёт разрешения на SMS приложениям, которые установил не он сам. Без root это не изменить. В таком случае оставьте приложение в личном профиле.</string>
+
+    <!-- Настройка для водителей -->
+    <string name="life_driver">Подработка: настройка для водителей</string>
+    <string name="life_driver_intro">Приложения такси и доставки должны работать без остановки, знать, где вы, и громко звонить. Нажмите на приложение, чтобы увидеть, что может глушить его сигналы.</string>
+    <string name="life_driver_none">В рабочем профиле пока нет приложений для водителей или доставки. Добавьте своё кнопкой «Добавить приложение водителя».</string>
+    <string name="life_driver_check_desc">Проверить, что может мешать запросам поездок и заказов</string>
+    <string name="life_driver_add">Добавить приложение водителя</string>
+    <string name="life_driver_add_desc">Любое рабочее приложение, через которое вы берёте заказы</string>
+    <string name="life_driver_warning">Некоторые платформы блокируют аккаунты, которые работают в клонированной или второй копии приложения, а также один аккаунт на двух телефонах. Используйте каждый аккаунт только в одном месте и прочитайте правила платформы, прежде чем полагаться на вторую копию.</string>
+    <string name="life_driver_awake">Не заморожено и не приостановлено</string>
+    <string name="life_driver_asleep">Заморожено или приостановлено: ничего не получит</string>
+    <string name="life_driver_no_autofreeze">Автоматизация Shelter его никогда не замораживает</string>
+    <string name="life_driver_autofreeze">Автоматизация Shelter может его заморозить (выключение экрана, выход, фокус)</string>
+    <string name="life_driver_no_limit">Нет дневного лимита в Shelter</string>
+    <string name="life_driver_limit">Есть дневной лимит в Shelter</string>
+    <string name="life_driver_net">Интернет в фоне</string>
+    <string name="life_driver_no_net">Интернет, только пока открыто: сигналы не дойдут</string>
+    <string name="life_driver_notifications">Уведомления разрешены</string>
+    <string name="life_driver_no_notifications">Уведомления не разрешены</string>
+    <string name="life_driver_notifications_unused">Уведомления: это приложение их не использует</string>
+    <string name="life_driver_location_always">Местоположение: всегда</string>
+    <string name="life_driver_location_open">Местоположение: только пока открыто</string>
+    <string name="life_driver_location">Местоположение разрешено</string>
+    <string name="life_driver_no_location">Нет доступа к местоположению</string>
+    <string name="life_driver_battery">Батарея: без ограничений</string>
+    <string name="life_driver_no_battery">Экономия батареи может задерживать сигналы</string>
+    <string name="life_driver_checklist_hint">Shelter исправит что может: разбудит приложение, отключит для него автозаморозку, снимет свои лимиты, разрешит интернет в фоне и уведомления, а при запущенном Shizuku снимет экономию батареи. Местоположение «всегда» и звук сигнала настройте сами в настройках приложения («Ещё»), как и батарею без Shizuku.</string>
+    <string name="life_driver_battery_needs_shizuku">Чтобы изменить экономию батареи, нужен Shizuku: запустите Shizuku и разрешите доступ Shelter</string>
+    <string name="life_driver_battery_failed">Shizuku не смог изменить экономию батареи: %1$s</string>
+    <string name="life_driver_fix">Исправить, что может Shelter</string>
+    <string name="life_driver_more">Ещё</string>
+    <string name="life_driver_open_location">Местоположение: «Разрешить в любом режиме»</string>
+    <string name="life_driver_open_battery">Батарея: «Без ограничений»</string>
+    <string name="life_driver_open_sound">Другой звук для его запросов</string>
+    <string name="life_driver_forget">Убрать из этого списка</string>
+
+    <!-- Набор для небольшой команды -->
+    <string name="life_kit">Набор для небольшой команды</string>
+    <string name="life_kit_desc">Магазин или небольшая команда делится одним файлом набора (через WhatsApp, почту или флешку). В нём только рабочие приложения и несколько ограничений, больше ничего: ни сервера, ни администратора, и владелец никогда не видит телефон. При уходе с работы удаляются только приложения набора вместе с их данными и снимаются только те ограничения, которые включил набор.</string>
+    <string name="life_kit_make">Создать набор для команды</string>
+    <string name="life_kit_make_desc">Выберите рабочие приложения и ограничения, сохраните один небольшой файл</string>
+    <string name="life_kit_import">Импортировать набор</string>
+    <string name="life_kit_import_desc">Установить приложения и ограничения, которые прислал работодатель</string>
+    <string name="life_kit_name">Название набора</string>
+    <string name="life_kit_name_hint">Например, название магазина</string>
+    <string name="life_kit_apps_title">Приложения набора</string>
+    <string name="life_kit_restrictions">Ограничения в рабочем профиле:</string>
+    <string name="life_kit_save">Сохранить файл</string>
+    <string name="life_kit_saved">Сохранено. Отправьте файл команде; каждый импортирует его в Shelter, «Житейские помощники».</string>
+    <string name="life_kit_invalid">Shelter не может использовать этот файл как набор для команды:\n%1$s</string>
+    <string name="life_kit_import_confirm">Настроить набор «%1$s»? Эти приложения появятся в рабочем профиле:</string>
+    <string name="life_kit_import_note">Приложения, которые уже есть в личном профиле, будут скопированы; остальные откроются в магазине внутри рабочего профиля. Больше никто не получает никакого доступа к вашему телефону.</string>
+    <string name="life_kit_import_yes">Настроить</string>
+    <string name="life_kit_active">Набор: %1$s</string>
+    <plurals name="life_kit_apps">
+        <item quantity="one">%1$d приложение</item>
+        <item quantity="few">%1$d приложения</item>
+        <item quantity="many">%1$d приложений</item>
+        <item quantity="other">%1$d приложения</item>
+    </plurals>
+    <string name="life_kit_missing">Осталось установить: %1$d</string>
+    <string name="life_kit_install">Установить недостающие</string>
+    <string name="life_kit_store">Открыть в магазине (рабочий профиль)</string>
+    <string name="life_kit_leave">Я здесь больше не работаю</string>
+    <string name="life_kit_leave_desc">Удаляет приложения набора и их данные из рабочего профиля</string>
+    <string name="life_kit_leave_confirm">Удалить эти приложения набора «%1$s» из рабочего профиля вместе со всеми данными (чаты, файлы, аккаунты в них)?\n%2$s\n\nСначала экспортируйте всё, что хотите сохранить.</string>
+    <string name="life_kit_leave_none">Выйти из набора «%1$s»? Приложения не удаляются, снимаются только ограничения, которые включил набор.</string>
+    <string name="life_kit_leave_kept">Оставлены, потому что были в рабочем профиле до набора:\n%1$s</string>
+    <string name="life_kit_kept">оставлено: было здесь до набора</string>
+    <string name="life_kit_leave_continue">Продолжить</string>
+    <string name="life_kit_leave_sure">Это нельзя отменить.</string>
+    <string name="life_kit_leave_yes">Удалить</string>
+    <string name="life_kit_left">Приложения набора удаляются. Если Android попросит подтвердить, вопрос откроется по уведомлению из рабочего профиля.</string>
+    <string name="life_kit_left_none">Вы вышли из набора. Его ограничения сняты, приложения не удалены.</string>
+    <string name="life_kit_removed_title">Приложение %1$s удалено</string>
+    <string name="life_kit_removed_desc">Оно было в наборе команды, из которого вы вышли.</string>
+    <string name="life_kit_confirm_title">Приложение %1$s заморожено и очищено</string>
+    <string name="life_kit_confirm_desc">Оно было в наборе команды, из которого вы вышли. Нажмите, чтобы удалить его насовсем (Android попросит подтвердить).</string>
+
+    <!-- Игры -->
+    <string name="life_games">Игры в обоих профилях</string>
+    <string name="life_games_both">Есть и в личном профиле: проверьте, в какой аккаунт Google идут сохранения</string>
+    <string name="life_games_none">Нет игр, установленных в обоих профилях.</string>
+    <string name="life_games_desc">Второму игровому аккаунту место в рабочем профиле, со своим аккаунтом Google. Если обе копии используют один аккаунт Play Игр, у них одно облачное сохранение, и они перезаписывают друг друга.</string>
+    <string name="life_games_text">Обе копии игры %1$s могут сохраняться в один аккаунт Play Игр. Чтобы прогресс был раздельным:\n\n1. Добавьте второй аккаунт Google в рабочем профиле (рабочие «Настройки», «Аккаунты», «Добавить аккаунт»).\n2. Откройте рабочую копию и выберите этот аккаунт, когда она спросит про Play Игры.\n3. Никогда не входите в один и тот же игровой аккаунт в обоих профилях.</string>
+    <string name="life_games_open_settings">Открыть рабочие настройки</string>
+
+    <!-- Семьи -->
+    <string name="life_families">Семьи</string>
+    <string name="life_parents_clash">Родительский контроль Google и Shelter</string>
+    <string name="life_parents_clash_desc">Почему они несовместимы и что выбрать взамен</string>
+    <string name="life_parents_clash_text">Родительский контроль Google на устройстве (Family Link) не работает, пока на телефоне есть рабочий профиль. А Shelter без рабочего профиля не обходится, поэтому вместе их использовать нельзя.\n\nЗато у Shelter есть свои детские настройки, только на этом телефоне:\n- Детский режим: только разрешённые вами приложения, а для выхода нужен ваш отпечаток или блокировка экрана.\n- Время в день для каждого приложения и кнопка «Попросить ещё времени»: ребёнок просит, вы одобряете на том же телефоне.\n- Время отдыха ночью.\n- Лимиты и время сна и для личных приложений, с Shizuku.\n\nЧего нет: управления со своего телефона и веб-фильтра на этой странице.</string>
+    <string name="life_kids_setup">Настроить детский режим</string>
+    <string name="life_kids_setup_desc">Разрешённые приложения, время в день, отдых ночью</string>
+    <string name="life_kids_allowed">Приложения, которыми может пользоваться ребёнок</string>
+    <string name="life_kids_hidden">Что скрыть, пока телефон у ребёнка</string>
+    <string name="life_kids_daily">Время в день для каждого разрешённого приложения</string>
+    <string name="life_kids_no_limit">Без дневного лимита</string>
+    <string name="life_kids_downtime">Время отдыха ночью</string>
+    <string name="life_kids_downtime_set">Выбрать время</string>
+    <string name="life_kids_downtime_none">Без времени отдыха</string>
+    <string name="life_kids_downtime_from">Время отдыха начинается в</string>
+    <string name="life_kids_downtime_to">Время отдыха заканчивается в</string>
+    <string name="life_kids_mode_name">Дети</string>
+    <string name="life_everyday_mode_name">Обычный</string>
+    <string name="life_kids_ready">Детский режим готов</string>
+    <string name="life_kids_ready_text">Включайте его, когда даёте телефон ребёнку. Для выхода нужен ваш отпечаток или блокировка экрана, а сам Shelter всё это время заблокирован.</string>
+    <string name="life_kids_ready_downtime">Разрешённые приложения добавлены в список автозаморозки на время отдыха.</string>
+    <string name="life_kids_switch_now">Включить сейчас</string>
+    <string name="life_kids_time">Экранное время и «Попросить ещё времени»</string>
+    <string name="life_kids_time_desc">Дневные лимиты, запуски в день, личные приложения</string>
+
+    <!-- Попросить ещё времени -->
+    <string name="life_more_tap">Нажмите, чтобы попросить ещё времени.</string>
+    <string name="life_more_tap_page">Нажмите, чтобы дать ещё времени.</string>
+    <string name="life_more_title">Ещё время: %1$s</string>
+    <string name="life_more_minutes">ещё %1$d мин</string>
+    <plurals name="life_more_opens">
+        <item quantity="one">ещё %1$d запуск</item>
+        <item quantity="few">ещё %1$d запуска</item>
+        <item quantity="many">ещё %1$d запусков</item>
+        <item quantity="other">ещё %1$d запуска</item>
+    </plurals>
+    <string name="life_more_parent">%2$s: разрешить %1$s?</string>
+    <string name="life_more_granted">%2$s: %1$s на сегодня</string>
+    <string name="life_more_refused">Не одобрено</string>
+    <string name="life_more_no_lock">Родитель одобряет отпечатком или блокировкой экрана телефона, а на этом телефоне их нет. Сначала настройте блокировку экрана.</string>
+    <string name="life_more_desc">Когда приложение исчерпает лимит, в его уведомлении будет «Попросить ещё времени»: дополнительное время одобряется отпечатком или блокировкой экрана телефона и действует только сегодня.</string>
+    <string name="life_more_change_limit">Изменить лимит</string>
+    <string name="life_more_extra_today">Сегодня ещё %1$s</string>
+
+    <!-- Запусков в день -->
+    <string name="life_opens">Запусков в день</string>
+    <plurals name="life_opens_a_day">
+        <item quantity="one">%1$d запуск в день</item>
+        <item quantity="few">%1$d запуска в день</item>
+        <item quantity="many">%1$d запусков в день</item>
+        <item quantity="other">%1$d запуска в день</item>
+    </plurals>
+    <string name="life_opens_today">сегодня %1$d из %2$d</string>
+    <string name="life_opens_none_left">Запусков на сегодня не осталось.</string>
+    <string name="life_opens_add">Ограничить число запусков</string>
+    <string name="life_opens_add_desc">Разрешить приложению несколько запусков в день вместо минут</string>
+    <string name="life_opens_for">%1$s: запусков в день</string>
+    <string name="life_opens_remove">Без лимита запусков</string>
+    <string name="life_opens_desc">Возврат в течение минуты считается тем же запуском. На лишнем запуске приложение приостанавливается до полуночи. Нужен доступ к истории использования, как и для дневных лимитов.</string>
+    <string name="life_opens_last_title">%1$s: последний запуск сегодня</string>
+    <string name="life_opens_last_desc">Сегодня оно открывается в последний раз. Используйте его с толком.</string>
+    <string name="life_opens_reached_title">%1$s: запусков на сегодня не осталось</string>
+    <plurals name="life_opens_reached_desc">
+        <item quantity="one">Лимит на сегодня: %1$d запуск. Приложение приостановлено до полуночи.</item>
+        <item quantity="few">Лимит на сегодня: %1$d запуска. Приложение приостановлено до полуночи.</item>
+        <item quantity="many">Лимит на сегодня: %1$d запусков. Приложение приостановлено до полуночи.</item>
+        <item quantity="other">Лимит на сегодня: %1$d запуска. Приложение приостановлено до полуночи.</item>
+    </plurals>
+
+    <!-- Личные приложения -->
+    <string name="life_p">Личные приложения (с Shizuku)</string>
+    <string name="life_p_desc">Дневные лимиты и время сна для приложений вне рабочего профиля. Shelter приостанавливает их через Shizuku, так же как системные таймеры приложений. Возвращаются они тоже через Shizuku: если Shizuku остановится (после перезагрузки), они останутся приостановленными, пока он снова не запустится.</string>
+    <string name="life_p_shizuku_missing">Shizuku не запущен</string>
+    <string name="life_p_shizuku_missing_desc">Нужен, чтобы приостанавливать личные приложения</string>
+    <string name="life_p_shizuku_text">Shelter управляет рабочим профилем, но над личными приложениями у него нет власти. Shizuku — бесплатное приложение — даёт Shelter права, чтобы их приостанавливать. Установите Shizuku, запустите его («Отладка по Wi-Fi» или компьютер) и вернитесь сюда.</string>
+    <string name="life_p_shizuku_allow">Разрешить Shelter использовать Shizuku</string>
+    <string name="life_p_shizuku_allow_desc">Shizuku спросит один раз</string>
+    <string name="life_p_usage">Доступ к истории использования (личный профиль)</string>
+    <string name="life_p_usage_desc">Чтобы считать время личных приложений, Shelter нужен доступ к истории использования и в личном профиле</string>
+    <string name="life_p_add">Добавить лимит для личного приложения</string>
+    <string name="life_p_add_desc">Когда время выйдет, приложение приостановится до конца дня</string>
+    <string name="life_p_bed">Время сна для личных приложений</string>
+    <plurals name="life_p_bed_on">
+        <item quantity="one">С %1$s до %2$s, %3$d приложение</item>
+        <item quantity="few">С %1$s до %2$s, %3$d приложения</item>
+        <item quantity="many">С %1$s до %2$s, %3$d приложений</item>
+        <item quantity="other">С %1$s до %2$s, %3$d приложения</item>
+    </plurals>
+    <string name="life_p_bed_off">Выкл.</string>
+    <string name="life_p_bed_set">Выбрать приложения и время</string>
+    <string name="life_p_bed_clear">Выключить</string>
+    <string name="life_p_bed_apps">Что приостанавливать на время сна</string>
+    <string name="life_p_bed_from">Время сна начинается в</string>
+    <string name="life_p_bed_to">Время сна заканчивается в</string>
+    <string name="life_p_release">Вернуть все личные приложения сейчас</string>
+    <string name="life_p_release_desc">Снимает сегодняшние лимиты и время сна этой ночи</string>
+    <string name="life_p_reached_desc">Оно приостановлено до полуночи.</string>
+    <string name="life_p_needs_shizuku">Для личных приложений нужен Shizuku: запустите Shizuku и разрешите доступ Shelter</string>
+    <string name="life_p_protected">Это приложение никогда не приостанавливается (Shelter, Shizuku, «Настройки», телефон, сообщения или главный экран)</string>
+    <string name="life_p_bed_all_protected">Ни одно из этих приложений нельзя приостановить на время сна (Shelter, Shizuku, «Настройки», телефон, сообщения и лаунчеры не приостанавливаются никогда). Ничего не изменено.</string>
+
+    <!-- Пространство под присмотром -->
+    <string name="life_assisted">Пожилые родственники: пространство под присмотром</string>
+    <string name="life_assisted_setup">Настроить пространство под присмотром</string>
+    <string name="life_assisted_setup_desc">Банковские приложения в рабочем профиле, защищённые от демонстрации экрана и приложений по ссылкам</string>
+    <string name="life_assisted_confirm">Что изменится:\n- В рабочем профиле нельзя ставить приложения из неизвестных источников (по ссылкам или из файлов). Play Маркет по-прежнему устанавливает и обновляет там приложения, так что банковские приложения продолжат получать обновления.\n- Нельзя делать скриншоты рабочих приложений и показывать их экран, так что мошенник, уговоривший включить демонстрацию экрана, ничего не увидит в банковских приложениях.\n- Shelter показывает крупные значки и меньше карточек.\n\nУже включённые блокировки останутся включёнными, если позже выключить пространство под присмотром. Сначала перенесите банковские приложения в рабочий профиль.</string>
+    <string name="life_assisted_turn_on">Включить</string>
+    <string name="life_assisted_done">Пространство под присмотром включено</string>
+    <string name="life_assisted_on">Пространство под присмотром включено</string>
+    <string name="life_assisted_on_desc">Без неизвестных источников и демонстрации экрана рабочих приложений. Нажмите, чтобы выключить.</string>
+    <string name="life_assisted_repair">Снова включить его блокировки</string>
+    <string name="life_assisted_repair_desc">Некоторые из них с тех пор выключены, например на странице «Блокировка и безопасность»</string>
+    <string name="life_assisted_off">Выключить пространство под присмотром</string>
+    <string name="life_assisted_off_confirm">Снова разрешить неизвестные источники и скриншоты в рабочем профиле? Блокировки, которые были включены до пространства под присмотром или нужны набору команды, останутся.</string>
+    <string name="life_assisted_desc">Мошенники просят показать экран или установить приложение по ссылке, пока сами заходят в ваш банк. Если банковские приложения в рабочем профиле и эти блокировки включены, демонстрация экрана их не покажет, а приложения по ссылкам нельзя будет установить рядом с ними. Установка и обновления из Play Маркета остаются разрешены, так что банковские приложения продолжают работать.</string>
+    <string name="life_helper">Кнопка «Позвонить помощнику»</string>
+    <string name="life_helper_desc">Большая кнопка на главном экране, которая набирает номер близкого человека</string>
+    <string name="life_helper_dialog">Кнопка открывает телефон с уже набранным номером; нажать вызов человек должен сам.</string>
+    <string name="life_helper_name_hint">Имя (например, Аня)</string>
+    <string name="life_helper_number_hint">Номер телефона</string>
+    <string name="life_helper_add">Добавить на главный экран</string>
+    <string name="life_helper_added">Подтвердите на главном экране</string>
+    <string name="life_helper_label">Позвонить: %1$s</string>
+    <string name="life_helper_default_name">помощник</string>
+    <string name="life_helper_bad_number">Это не номер телефона</string>
+    <string name="life_helper_number_as_text">Номер пришёл числом (--ei, --el или число в JSON) и мог потерять 0 в начале. Передайте его текстом: --es number 07700900123 или строкой JSON.</string>
+    <string name="life_helper_unsupported">Главный экран этого телефона не принимает кнопки от приложений</string>
+
+    <!-- Место для профиля работодателя -->
+    <string name="life_room">Место для профиля работодателя</string>
+    <string name="life_room_intro">На телефоне может быть только один рабочий профиль. Если он нужен приложению работодателя (Intune Company Portal и другим), Shelter придётся уступить. Сделайте по порядку:</string>
+    <string name="life_room_list">Сохраните список рабочих приложений</string>
+    <string name="life_room_list_desc">Текстовый файл. Потом его прочитает «Восстановить рабочий профиль по списку» (вкладка «Plus», «Приложения»)</string>
+    <string name="life_room_file_name">shelter-work-apps.txt</string>
+    <string name="life_room_file_header"># Приложения рабочего профиля Shelter. Чтобы прочитать этот файл, в Shelter откройте вкладку «Plus», «Приложения», «Восстановить рабочий профиль по списку».</string>
+    <plurals name="life_room_saved">
+        <item quantity="one">Сохранено %1$d приложение</item>
+        <item quantity="few">Сохранено %1$d приложения</item>
+        <item quantity="many">Сохранено %1$d приложений</item>
+        <item quantity="other">Сохранено %1$d приложения</item>
+    </plurals>
+    <string name="life_room_files">Скопируйте файлы, удалите профиль</string>
+    <string name="life_room_files_desc">На странице «Блокировка и безопасность»: сначала спасите файлы, затем «Удалить рабочий профиль». Данные приложений пропадут; заранее экспортируйте то, что позволяют сами приложения. Настройки Shelter: «Обзор, резервная копия и помощь», «Экспортировать настройки Shelter».</string>
+    <string name="life_room_private">Или используйте личное пространство</string>
+    <string name="life_room_private_desc">Android 15 и новее: второе пространство рядом с профилем работодателя</string>
+    <string name="life_room_private_text">Начиная с Android 15, в разделе «Настройки», «Безопасность и конфиденциальность», «Личное пространство» можно создать второе, закрытое пространство, которое уживается с рабочим профилем работодателя. У него свои приложения и свой аккаунт Google, его можно заблокировать и скрыть. Shelter им не управляет, но приложения из сохранённого списка можно снова установить туда.\n\nЛичное пространство пока есть не у всех производителей телефонов.</string>
+
+    <!-- Простой вид: верх страницы, состояние разделов, короткие тексты -->
+    <string name="life_lead">Небольшие помощники для семьи, контактов, календарей и подработки.</string>
+
+    <plurals name="life_contacts_status_n">
+        <item quantity="one">%d контакт скопирован</item>
+        <item quantity="few">%d контакта скопированы</item>
+        <item quantity="many">%d контактов скопировано</item>
+        <item quantity="other">%d контакта скопировано</item>
+    </plurals>
+    <string name="life_contacts_status_none">Второй WhatsApp увидит только выбранных людей</string>
+    <string name="life_busy_status">Показывает занятость в рабочих календарях</string>
+    <string name="life_qs_status">Quick Share для рабочих приложений</string>
+    <plurals name="life_driver_status_n">
+        <item quantity="one">%d приложение водителя</item>
+        <item quantity="few">%d приложения водителя</item>
+        <item quantity="many">%d приложений водителя</item>
+        <item quantity="other">%d приложения водителя</item>
+    </plurals>
+    <string name="life_driver_status_none">Приложения водителя не засыпают и звонят громко</string>
+    <string name="life_kit_status_none">Настройка телефонов небольшой команды</string>
+    <string name="life_games_status">Одна игра с двумя аккаунтами</string>
+    <string name="life_families_status">Детский режим, лимиты и время сна</string>
+    <string name="life_assisted_status">Защита банковских приложений</string>
+    <string name="life_room_status">Если рабочий профиль нужен работодателю</string>
+
+    <string name="life_two_open_desc_short">Второй WhatsApp, коды из SMS, второй номер</string>
+    <string name="life_contacts_auto_desc_short">Копирует изменения при открытии Shelter, не чаще двух раз в день</string>
+    <string name="life_contacts_remove_desc_short">Удаляет копии; личные контакты остаются</string>
+    <string name="life_busy_auto_desc_short">Копирует изменения при открытии Shelter, не чаще двух раз в день</string>
+    <string name="life_qs_toggle_short">Quick Share в меню «Поделиться»</string>
+    <string name="life_qs_toggle_desc_short">Рабочие приложения отправляют файлы через Quick Share в один шаг</string>
+    <string name="life_assisted_setup_desc_short">Банковские приложения защищены от демонстрации экрана и ссылок</string>
+    <string name="life_assisted_on_desc_short">Неизвестные источники и показ экрана рабочих приложений запрещены</string>
+    <string name="life_parents_clash_short">Google Family Link и Shelter</string>
+    <string name="life_kids_time_short">Экранное время и продление</string>
+    <string name="life_room_list_desc_short">Текстовый файл, чтобы потом восстановить рабочий профиль</string>
+    <string name="life_room_files_desc_short">Спасите файлы, затем удалите рабочий профиль</string>
+    <string name="life_room_private_desc_short">Второе пространство рядом с профилем работодателя</string>
+
+    <string name="life_check_fix">Исправить:</string>
+    <string name="life_check_fine">В порядке:</string>
+    <string name="life_kit_list_missing">Осталось установить:</string>
+    <string name="life_kit_list_here">В рабочем профиле:</string>
+</resources>

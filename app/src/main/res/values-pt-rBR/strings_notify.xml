@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FeatNotify: notificações e chamadas -->
+<resources>
+    <string name="fn_access_needed_by">Também é necessário para o botão Responder, a lista de exceções, o resumo, a resposta fora do expediente e os controles de mídia.</string>
+    <string name="fn_apps_all">Todos os apps de trabalho</string>
+    <string name="fn_apps_some">Escolher apps…</string>
+    <string name="fn_history_clear_confirm">As notificações de trabalho salvas são apagadas deste celular. Isso não pode ser desfeito.</string>
+
+    <!-- Respostas pelo relógio e pelo carro -->
+    <string name="fn_replies">Responder pelo relógio ou pelo carro</string>
+    <string name="fn_replies_desc">As conversas copiadas para o perfil pessoal ganham um botão Responder. O que você fala ou digita ali é enviado pelo próprio app de trabalho.</string>
+    <string name="fn_replies_needs_relay">As respostas funcionam nas cópias do perfil pessoal. Ative também \"Mostrar notificações de trabalho no perfil pessoal\".</string>
+    <string name="fn_car">Android Auto e relógios</string>
+    <string name="fn_car_desc">O que funciona onde</string>
+    <string name="fn_car_explain">Smartwatches (Wear OS, Galaxy Watch, a maioria dos relógios fitness) mostram as cópias com o botão Responder.\n\nO Android Auto lê as mensagens em voz alta e deixa você responder por voz. Ele só mostra mensagens de apps instalados pela Play Store, então, para o Shelter Plus, ative \"Fontes desconhecidas\" nas configurações para desenvolvedores do Android Auto (toque dez vezes no número da versão dele para vê-las).\n\nSuas respostas saem pelo próprio botão Responder do app de trabalho, e só enquanto os dois perfis estão conectados (\"Sincronizar capturas de tela do trabalho\").</string>
+    <string name="fn_reply_me">Você</string>
+    <string name="fn_reply_label">Responder</string>
+    <string name="fn_reply_read">Marcar como lida</string>
+    <string name="fn_reply_failed_title">Sua resposta não foi enviada</string>
+    <string name="fn_reply_failed_desc">Não foi possível enviar sua resposta para %1$s. Toque para abrir o app e responder lá.</string>
+
+    <!-- Quem sempre passa -->
+    <string name="fn_break">Quem sempre passa</string>
+    <string name="fn_break_list">Pessoas e palavras</string>
+    <string name="fn_break_none">Ninguém ainda. Toque para adicionar nomes ou palavras como \"urgente\".</string>
+    <string name="fn_break_hint">Ana, Sr. Silva, urgente</string>
+    <string name="fn_break_desc">Notificações que citam um destes (como remetente, nome da conversa ou no texto) continuam chegando mesmo quando o app está silenciado ou esperando o resumo. Separe-os com vírgulas.</string>
+
+    <!-- Resumo de notificações -->
+    <string name="fn_digest">Resumo de notificações</string>
+    <string name="fn_digest_on">Entregar as notificações de trabalho juntas</string>
+    <string name="fn_digest_on_desc">As notificações dos apps escolhidos são guardadas e voltam juntas às %1$s. O Android ainda pode tocar ou mostrar cada uma por um instante quando ela chega: use \"Deixar um app silencioso também\" para evitar isso.</string>
+    <string name="fn_digest_apps">Apps no resumo</string>
+    <string name="fn_digest_silent">Deixar um app silencioso também</string>
+    <string name="fn_digest_silent_desc">O Shelter só consegue guardar uma notificação depois que ela já tocou. Nas configurações de notificação do app no perfil de trabalho, escolha \"Silencioso\" para as categorias de mensagem dele, assim as notificações ficam quietas até chegarem juntas.</string>
+    <string name="fn_digest_times">Horários de entrega</string>
+    <string name="fn_digest_time_add">Adicionar um horário</string>
+    <string name="fn_digest_time_change">Mudar</string>
+    <string name="fn_digest_time_remove">Remover</string>
+    <string name="fn_digest_times_max">No máximo seis horários de entrega.</string>
+    <string name="fn_digest_times_min">Mantenha pelo menos um horário de entrega, ou desative o resumo.</string>
+    <string name="fn_digest_pick_first">Escolha primeiro os apps do resumo.</string>
+    <string name="fn_digest_needs_oreo">O resumo precisa do Android 8 ou mais recente.</string>
+    <string name="fn_digest_desc">Chamadas, alarmes, lembretes e tudo o que vem da sua lista de exceções nunca esperam. O Android mantém as notificações em espera intactas e as traz de volta no horário de entrega que estava definido quando elas chegaram.</string>
+    <string name="fn_digest_line">%1$s: %2$d</string>
+    <plurals name="fn_digest_title">
+        <item quantity="one">Resumo do trabalho: %d notificação</item>
+        <item quantity="many">Resumo do trabalho: %d notificações</item>
+        <item quantity="other">Resumo do trabalho: %d notificações</item>
+    </plurals>
+    <plurals name="fn_digest_waiting">
+        <item quantity="one">%1$d notificação espera a entrega das %2$s</item>
+        <item quantity="many">%1$d notificações esperam a entrega das %2$s</item>
+        <item quantity="other">%1$d notificações esperam a entrega das %2$s</item>
+    </plurals>
+    <plurals name="fn_digest_waiting_tomorrow">
+        <item quantity="one">%1$d notificação espera a entrega de amanhã às %2$s</item>
+        <item quantity="many">%1$d notificações esperam a entrega de amanhã às %2$s</item>
+        <item quantity="other">%1$d notificações esperam a entrega de amanhã às %2$s</item>
+    </plurals>
+
+    <!-- Resposta fora do expediente -->
+    <string name="fn_away">Resposta fora do expediente</string>
+    <string name="fn_away_on">Responder conversas de trabalho automaticamente</string>
+    <string name="fn_away_on_hours">Fora do horário de trabalho (%1$s), as conversas nos apps escolhidos recebem sua resposta uma vez.</string>
+    <string name="fn_away_on_always">Você está ausente: as conversas nos apps escolhidos recebem sua resposta uma vez, a qualquer hora.</string>
+    <string name="fn_away_text">Sua resposta</string>
+    <string name="fn_away_text_hint">Já saí do trabalho e respondo amanhã.</string>
+    <string name="fn_away_default">Estou fora do trabalho agora e respondo quando voltar.</string>
+    <string name="fn_away_when">Quando</string>
+    <string name="fn_away_when_hours">Fora do horário de trabalho</string>
+    <string name="fn_away_when_always">O tempo todo (ausente)</string>
+    <string name="fn_away_hours">Horário de trabalho</string>
+    <string name="fn_away_hours_value">%1$s, das %2$s às %3$s</string>
+    <string name="fn_away_hours_from">O trabalho começa às</string>
+    <string name="fn_away_hours_to">O trabalho termina às</string>
+    <string name="fn_away_hours_days">Dias de trabalho</string>
+    <string name="fn_away_apps">Apps que respondem</string>
+    <string name="fn_away_groups">Responder também conversas em grupo</string>
+    <string name="fn_away_groups_desc">Desativado: só as conversas que o app marca como conversa com uma pessoa recebem a resposta. As que ele não marca de nenhum jeito não recebem.</string>
+    <string name="fn_away_pick_first">Escolha primeiro os apps que devem responder.</string>
+    <string name="fn_away_confirm">O Shelter vai responder conversas em %2$s com:\n\n\"%1$s\"\n\nA resposta sai em seu nome, pelo próprio botão Responder do app, uma vez por conversa a cada 12 horas. %3$s</string>
+    <string name="fn_away_confirm_no_groups">Conversas em grupo ficam de fora, a menos que você permita.</string>
+    <string name="fn_away_confirm_groups">Conversas em grupo também recebem a resposta.</string>
+    <string name="fn_away_confirm_yes">Responder por mim</string>
+    <string name="fn_away_log">Respostas enviadas</string>
+    <plurals name="fn_away_log_today">
+        <item quantity="one">%d resposta enviada hoje. Toque para ver as últimas.</item>
+        <item quantity="many">%d respostas enviadas hoje. Toque para ver as últimas.</item>
+        <item quantity="other">%d respostas enviadas hoje. Toque para ver as últimas.</item>
+    </plurals>
+    <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
+    <string name="fn_away_log_empty">Nenhuma resposta enviada ainda.</string>
+    <string name="fn_away_desc">Funciona com apps cujas notificações têm um botão Responder (WhatsApp, Telegram, Signal, Teams, Slack e a maioria dos apps de conversa). Nada é enviado enquanto você está no trabalho.</string>
+
+    <!-- Verificação de chamadas -->
+    <string name="fn_call">Chamadas recebidas</string>
+    <string name="fn_call_check">Verificar as chamadas de um app</string>
+    <string name="fn_call_check_desc">Para mensageiros que tocam sem tela de chamada, ou que nem tocam</string>
+    <string name="fn_call_title">Verificação de chamadas</string>
+    <string name="fn_call_checking">Verificando…</string>
+    <string name="fn_call_intro_fine">O Shelter não encontrou nada que impeça %1$s de tocar. Há algumas coisas que vale a pena saber.</string>
+    <plurals name="fn_call_intro_problems">
+        <item quantity="one">%2$d coisa impede %1$s de tocar direito. Toque nela para corrigir.</item>
+        <item quantity="many">%2$d coisas impedem %1$s de tocar direito. Toque em uma para corrigir.</item>
+        <item quantity="other">%2$d coisas impedem %1$s de tocar direito. Toque em uma para corrigir.</item>
+    </plurals>
+    <string name="fn_call_bad">Problemas</string>
+    <string name="fn_call_warn">Vale conferir</string>
+    <string name="fn_call_ok">Em ordem</string>
+    <string name="fn_call_info">Bom saber</string>
+    <string name="fn_call_more">Mais</string>
+    <string name="fn_call_again">Verificar de novo</string>
+    <string name="fn_call_again_desc">Depois de uma mudança ou de uma chamada de teste</string>
+    <string name="fn_call_fixed">Pronto</string>
+    <string name="fn_call_needs_shizuku">Isto precisa do Shizuku rodando e com permissão para o Shelter.</string>
+    <string name="fn_call_manual_title">Mude nas configurações do app</string>
+    <string name="fn_call_manual_desc">Sem o Shizuku, o Shelter não consegue mudar isso sozinho. Na próxima tela (a página do app no perfil de trabalho), abra as configurações de bateria dele e escolha \"Sem restrições\", ou permita \"Exibir sobre outros apps\".</string>
+
+    <string name="fn_chk_frozen_ok">Não está suspenso</string>
+    <string name="fn_chk_frozen_bad">O app está suspenso</string>
+    <string name="fn_chk_frozen_bad_desc">Um app suspenso não recebe chamadas. Toque para reativá-lo.</string>
+    <string name="fn_chk_paused_ok">Não está pausado</string>
+    <string name="fn_chk_paused_bad">O app está pausado</string>
+    <string name="fn_chk_paused_bad_desc">Um app pausado não toca. Toque para retomá-lo.</string>
+    <string name="fn_chk_muted_ok">Não silenciado pelo Shelter</string>
+    <string name="fn_chk_muted_bad">Silenciado pelo Shelter</string>
+    <string name="fn_chk_muted_bad_desc">As notificações dele, inclusive as chamadas, são removidas assim que chegam. Toque para deixar de silenciar.</string>
+    <string name="fn_chk_digest">No resumo de notificações</string>
+    <string name="fn_chk_digest_desc">As chamadas nunca esperam o resumo; as outras notificações dele, sim.</string>
+    <string name="fn_chk_notif_ok">Pode mostrar notificações</string>
+    <string name="fn_chk_notif_bad">Não pode mostrar notificações</string>
+    <string name="fn_chk_notif_bad_desc">Sem isso ele não toca de jeito nenhum. Toque para permitir.</string>
+    <string name="fn_chk_fsi_ok">Pode mostrar a tela de chamada</string>
+    <string name="fn_chk_fsi_ok_desc">As chamadas podem ocupar a tela inteira, mesmo com o celular bloqueado</string>
+    <string name="fn_chk_fsi_bad">Não pode mostrar a tela de chamada</string>
+    <string name="fn_chk_fsi_bad_desc">As chamadas só aparecem como uma notificação pequena. Toque para permitir notificações em tela cheia para ele.</string>
+    <string name="fn_chk_fsi_none">Não pede a tela de chamada</string>
+    <string name="fn_chk_fsi_none_desc">Este app mostra as chamadas do jeito dele.</string>
+    <string name="fn_chk_channel_never">Nenhuma chamada vista ainda</string>
+    <string name="fn_chk_channel_never_desc">Peça para alguém ligar para você por este app e verifique de novo: assim o Shelter vê como as chamadas dele chegam.</string>
+    <string name="fn_chk_channel_seen">Uma chamada foi vista</string>
+    <string name="fn_chk_channel_seen_desc">O Shelter viu uma chamada %1$s; este celular não diz como o canal dela está configurado.</string>
+    <string name="fn_chk_channel_ok">A última chamada podia aparecer na tela e tocar</string>
+    <string name="fn_chk_channel_ok_desc">A chamada (%2$s) veio pelo canal \"%1$s\", que está configurado alto o bastante.</string>
+    <string name="fn_chk_channel_low">As chamadas dele não aparecem na tela</string>
+    <string name="fn_chk_channel_low_desc">A última chamada veio pelo canal \"%1$s\", que está configurado baixo demais para aparecer na tela ou mostrar uma tela de chamada. Toque, abra esse canal e escolha \"Aparecer na tela\" ou \"Urgente\".</string>
+    <string name="fn_chk_channel_off">O canal de chamadas dele está desativado</string>
+    <string name="fn_chk_channel_off_desc">A última chamada veio pelo canal \"%1$s\", que está desativado. Toque e ative-o.</string>
+    <string name="fn_chk_background_bad">Restrito em segundo plano</string>
+    <string name="fn_chk_background_bad_desc">O Android o interrompe quando ele não está na tela, então as chamadas não chegam. Toque para tirar a restrição.</string>
+    <string name="fn_chk_battery_ok">Sem otimização de bateria</string>
+    <string name="fn_chk_battery_warn">Com otimização de bateria</string>
+    <string name="fn_chk_battery_warn_desc">As chamadas podem chegar atrasadas enquanto o celular dorme. Toque, encontre o app na lista do perfil de trabalho e escolha \"Não otimizar\".</string>
+    <string name="fn_chk_overlay_ok">Pode aparecer sobre outros apps</string>
+    <string name="fn_chk_overlay_warn">Não pode aparecer sobre outros apps</string>
+    <string name="fn_chk_overlay_warn_desc">Alguns mensageiros precisam disso para mostrar a tela de chamada. Toque para permitir.</string>
+    <string name="fn_chk_ringer_ok">O celular toca</string>
+    <string name="fn_chk_ringer_vibrate">O celular está no modo vibrar</string>
+    <string name="fn_chk_ringer_silent">O celular está no silencioso</string>
+    <string name="fn_chk_ringer_desc">As chamadas não vão tocar alto. Toque para ver as configurações de som.</string>
+    <string name="fn_chk_dnd_ok">O Não perturbe está desativado</string>
+    <string name="fn_chk_dnd_on">O Não perturbe está ativado</string>
+    <string name="fn_chk_dnd_on_desc">As chamadas de apps de trabalho podem ficar em silêncio, a menos que o app tenha permissão para passar. Toque para ver as configurações.</string>
+    <string name="fn_chk_maker">Regras de bateria de %1$s</string>
+    <string name="fn_chk_maker_desc">Os fabricantes adicionam regras de bateria próprias que o Android não consegue informar. Toque para ver os passos para o seu celular.</string>
+
+    <!-- Um som de trabalho -->
+    <string name="fn_sound">Um som de trabalho</string>
+    <string name="fn_sound_notification">Som de notificação do trabalho</string>
+    <string name="fn_sound_ringtone">Toque do trabalho</string>
+    <string name="fn_sound_loading">…</string>
+    <string name="fn_sound_silent">Silencioso</string>
+    <string name="fn_sound_personal">Igual ao perfil pessoal (%1$s)</string>
+    <string name="fn_sound_not_taken">O Android não aceitou este som para o perfil de trabalho. Se o perfil de trabalho usa os sons do perfil pessoal, desative primeiro \"Usar sons do perfil pessoal\" nas configurações de som do celular e tente de novo.</string>
+    <string name="fn_sound_not_kept">O perfil de trabalho agora tem sons próprios. Estes não puderam ficar iguais aos do perfil pessoal, porque são arquivos do perfil pessoal: %1$s. Escolha-os aqui se você ouvir o som errado.</string>
+    <string name="fn_sound_name_notification">som de notificação</string>
+    <string name="fn_sound_name_ringtone">toque</string>
+    <string name="fn_sound_name_alarm">som do alarme</string>
+    <string name="fn_sound_follows">Segue os sons do perfil pessoal</string>
+    <string name="fn_sound_system">Configurações de som do celular</string>
+    <string name="fn_sound_system_desc">Alguns celulares têm \"Sons do perfil de trabalho\" lá</string>
+    <string name="fn_sound_desc">Saiba de que lado veio uma mensagem: os apps de trabalho que usam o som padrão tocam este. Se o perfil de trabalho usa os sons do perfil pessoal, desative primeiro \"Usar sons do perfil pessoal\" nas configurações de som do celular: alguns celulares não desativam isso sozinhos.</string>
+    <string name="fn_sound_permission">Para mudar os sons do perfil de trabalho, o Shelter do perfil de trabalho precisa de \"Modificar configurações do sistema\". Permita na próxima tela (o Shelter com o selo de trabalho), depois volte e escolha o som.</string>
+    <string name="fn_sound_no_permission">O Shelter precisa de \"Modificar configurações do sistema\" no perfil de trabalho para mudar os sons dele.</string>
+
+    <!-- Controles de mídia do trabalho -->
+    <string name="fn_media">Controles de mídia do trabalho</string>
+    <string name="fn_media_on">Mostrar músicas do trabalho nos players pessoais</string>
+    <string name="fn_media_on_desc">Músicas, podcasts e vídeos que tocam em apps de trabalho aparecem no player de mídia do celular (Configurações rápidas, tela de bloqueio), no widget de mídia do seu app de tela inicial e em outros players do perfil pessoal, com tocar, pausar e pular.</string>
+    <string name="fn_media_channel">Mídia do trabalho</string>
+    <string name="fn_media_channel_desc">O que toca nos apps de trabalho, com os botões</string>
+    <string name="fn_media_play">Tocar</string>
+    <string name="fn_media_pause">Pausar</string>
+    <string name="fn_media_next">Próxima</string>
+    <string name="fn_media_previous">Anterior</string>
+
+    <!-- Textos mais curtos da página Notificações e da verificação de chamadas -->
+    <string name="notif_lead">Escolha quais notificações de trabalho chegam até você, e quando.</string>
+    <string name="notif_status_watch_on">Relógio: ativado</string>
+    <string name="notif_status_watch_off">Relógio: desativado</string>
+    <plurals name="notif_status_muted">
+        <item quantity="one">%d app silenciado</item>
+        <item quantity="many">%d apps silenciados</item>
+        <item quantity="other">%d apps silenciados</item>
+    </plurals>
+    <string name="notif_relay_short">Enviar ao relógio e ao carro</string>
+    <string name="notif_relay_desc_short">Relógio e carro também as veem; um toque abre o app de trabalho</string>
+    <string name="fn_replies_desc_short">Conversas ganham botão Responder; o app de trabalho envia a resposta</string>
+    <plurals name="notif_history_status_n">
+        <item quantity="one">%d salva</item>
+        <item quantity="many">%d salvas</item>
+        <item quantity="other">%d salvas</item>
+    </plurals>
+    <string name="fn_break_status_none">Ninguém ainda</string>
+    <plurals name="fn_break_status_n">
+        <item quantity="one">%d nome ou palavra</item>
+        <item quantity="many">%d nomes ou palavras</item>
+        <item quantity="other">%d nomes ou palavras</item>
+    </plurals>
+    <string name="fn_digest_on_short">Entregar juntas</string>
+    <string name="fn_digest_on_desc_short">Guardadas e depois entregues juntas às %1$s</string>
+    <string name="fn_digest_silent_desc_short">Assim as notificações dele ficam quietas até chegarem juntas</string>
+    <string name="fn_away_groups_desc_short">Desativado: só conversas com uma pessoa recebem a resposta</string>
+    <string name="fn_media_on_short">Música do trabalho nos players</string>
+    <string name="fn_media_on_desc_short">Tocar, pausar e pular na tela de bloqueio e nas Configurações rápidas</string>
+
+    <string name="fn_call_lead">Verifica se as chamadas para apps de trabalho conseguem tocar.</string>
+    <string name="fn_call_hero_again">Verificar</string>
+    <string name="fn_call_status_fine">Nada impede %1$s de tocar</string>
+    <string name="fn_call_status_failed">A verificação não funcionou</string>
+    <plurals name="fn_call_status_problems">
+        <item quantity="one">%2$d coisa a corrigir em %1$s</item>
+        <item quantity="many">%2$d coisas a corrigir em %1$s</item>
+        <item quantity="other">%2$d coisas a corrigir em %1$s</item>
+    </plurals>
+    <plurals name="fn_call_status_ok_n">
+        <item quantity="one">%d verificação aprovada</item>
+        <item quantity="many">%d verificações aprovadas</item>
+        <item quantity="other">%d verificações aprovadas</item>
+    </plurals>
+</resources>

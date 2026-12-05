@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: la pestaña Plus, el glosario "Palabras de Shelter" y las páginas Apariencia,
+     Tus estadísticas, Diagnóstico, Ayuda y consejos, Actualizaciones y Ajustes del perfil de trabajo. -->
+<resources>
+    <!-- Pestaña Plus: tarjeta de cabecera -->
+    <string name="hub_status_empty">Sin apps de trabajo. Copia una desde la pestaña Personal.</string>
+    <string name="hub_status_connecting">Conectando con tus apps de trabajo…</string>
+    <string name="hub_action_add_apps">Añadir apps</string>
+    <string name="hub_action_freeze_list">Suspender mi lista</string>
+    <string name="hub_action_freeze_list_desc">Suspender las apps de tu lista de suspensión automática</string>
+
+    <!-- Pestaña Plus: títulos de tarjetas -->
+    <string name="hub_quarantine_short">Apps no fiables</string>
+    <string name="hub_network_short">Internet y anuncios</string>
+    <string name="hub_automation_short">Autosuspender y reglas</string>
+    <string name="hub_apps_short">Apps</string>
+    <string name="hub_stats_short">Tus estadísticas</string>
+
+    <!-- Pestaña Plus: descripciones de tarjetas -->
+    <string name="hub_dual_desc_short">Un segundo WhatsApp, Telegram o juego</string>
+    <string name="hub_focus_desc_short">Menos tiempo en apps que te enganchan</string>
+    <string name="hub_notifications_desc_short">Silenciar, retrasar o enviar al reloj</string>
+    <string name="hub_modes_desc_short">Activa y desactiva grupos de apps</string>
+    <string name="hub_life_desc_short">Familia, contactos y trabajo por apps</string>
+    <string name="hub_files_desc_short">Pasa fotos y archivos de un lado a otro</string>
+    <string name="hub_quarantine_desc_short">Aleja tus datos de una app entrometida</string>
+    <string name="hub_exposure_desc_short">Encuentra apps que pueden ver tus apps</string>
+    <string name="hub_network_desc_short">Bloquea anuncios, rastreo o internet</string>
+    <string name="hub_lockplus_desc_short">Bloquea antes o pausa apps de trabajo</string>
+    <string name="hub_safety_desc_short">Si otra persona tiene tu teléfono</string>
+    <string name="hub_automation_desc_short">Suspende por tiempo o con MacroDroid</string>
+    <string name="hub_apps_desc_short">Añade apps y mantenlas al día</string>
+    <string name="hub_power_desc_short">Accesos directos, carpetas, ajustes</string>
+    <string name="hub_work_settings_desc_short">Qué puede pasar de un lado a otro</string>
+    <string name="hub_guide_desc_short">Pasos para lo que necesitas</string>
+    <string name="hub_help_desc_short">Cómo funciona todo, en palabras simples</string>
+    <string name="hub_health_desc_short">¿Funciona todo bien?</string>
+    <string name="hub_update_desc_short">Consigue la versión más reciente</string>
+    <string name="hub_look_desc_short">Colores, diseño y extras divertidos</string>
+    <string name="hub_settings_desc_short">Todos los interruptores en una lista</string>
+
+    <!-- Pestaña Plus: estado en directo de una tarjeta -->
+    <string name="hub_card_mode_now">Ahora: %1$s</string>
+    <string name="hub_card_focus_until">Concentración hasta las %1$s</string>
+    <plurals name="hub_card_limits">
+        <item quantity="one">%d límite diario</item>
+        <item quantity="many">%d límites diarios</item>
+        <item quantity="other">%d límites diarios</item>
+    </plurals>
+    <plurals name="hub_card_auto">
+        <item quantity="one">%d app se suspende sola</item>
+        <item quantity="many">%d apps se suspenden solas</item>
+        <item quantity="other">%d apps se suspenden solas</item>
+    </plurals>
+    <string name="hub_card_apps_empty">Añade tu primera app</string>
+
+    <!-- Pestaña Plus: grupos de las demás tarjetas -->
+    <string name="hub_section_for_you">Para ti</string>
+    <string name="hub_section_everyday_more">Más para el día a día</string>
+    <string name="hub_section_protect_short">Privacidad y seguridad</string>
+    <string name="hub_section_apps_files_short">Tu perfil de trabajo</string>
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <string name="hub_expanded">Desplegado</string>
+    <string name="hub_collapsed">Plegado</string>
+
+    <!-- Pestaña Plus: la tarjeta de arriba -->
+    <string name="hub_progress">%1$d de %2$d hechos · Siguiente: %3$s</string>
+    <string name="hub_notice_continue">Continuar</string>
+    <string name="hub_all_set">Todo listo</string>
+    <string name="hub_all_set_text">Todos los pasos de tu objetivo están hechos. La guía de configuración guarda la lista.</string>
+    <string name="hub_got_it">Entendido</string>
+    <string name="hub_start_title">Configura Shelter a tu medida</string>
+    <string name="hub_start_text">Cuéntanos para qué lo usas. Solo lleva un minuto.</string>
+    <string name="hub_start_button">Empezar</string>
+    <string name="hub_new_look_title">Una pestaña Plus más ordenada</string>
+    <string name="hub_new_look_text">Lo del día a día está arriba y el resto, en grupos. Ahora las páginas muestran primero los ajustes principales; puedes desactivarlo en Apariencia.</string>
+    <string name="hub_choose_goal">Elegir un objetivo</string>
+
+    <!-- Palabras de Shelter (glosario en Ayuda y consejos) -->
+    <string name="term_title">Palabras de Shelter</string>
+    <string name="term_title_desc">Perfil de trabajo, suspender, modos y más, en palabras simples</string>
+    <string name="term_work_profile">Perfil de trabajo</string>
+    <string name="term_work_profile_desc">El espacio aparte para las apps de trabajo: las apps con un maletín.</string>
+    <string name="term_freeze">Suspender y reanudar</string>
+    <string name="term_freeze_desc">Desactivada por completo: no puede funcionar ni avisar. No se borra nada.</string>
+    <string name="term_pause">Pausar</string>
+    <string name="term_pause_desc">Como suspender, pero el icono se queda.</string>
+    <string name="term_copy">Copiar al perfil de trabajo</string>
+    <string name="term_copy_desc">Crea una segunda copia de una app en el perfil de trabajo.</string>
+    <string name="term_mode">Modo</string>
+    <string name="term_mode_desc">Un grupo de apps de trabajo que activas a la vez.</string>
+    <string name="term_shizuku">Shizuku</string>
+    <string name="term_shizuku_desc">Una app que da a Shelter permisos extra sobre el teléfono.</string>
+    <string name="term_usage">Acceso a datos de uso</string>
+    <string name="term_usage_desc">Permite que Shelter vea qué app está abierta.</string>
+
+    <!-- Apariencia -->
+    <string name="look_lists_short">Listas y páginas</string>
+    <string name="look_simple_short">Pestaña Plus simple</string>
+    <string name="look_simple_desc_v2">Los grupos de la pestaña Plus empiezan plegados</string>
+    <string name="look_fold">Plegar páginas largas</string>
+    <string name="look_fold_desc">Muestra primero los ajustes principales y el resto como lista</string>
+    <string name="look_banners_short">Volver a mostrar consejos</string>
+    <string name="look_calculator_short">Calculadora que funciona</string>
+    <string name="look_calculator_desc_short">Con Shelter disfrazado, su icono abre una calculadora de verdad</string>
+    <string name="look_calc_code_change_short">Cambiar tu código secreto</string>
+    <string name="look_decoy_desc_short">Un desbloqueo fallido muestra una calculadora normal</string>
+    <string name="look_seasonal_desc_short">Felicitaciones de Eid, Diwali, Navidad y más</string>
+    <string name="look_shake_desc_short">Agita dos veces para suspender tu lista de suspensión automática</string>
+    <string name="look_status_calculator_on">Calculadora activada</string>
+
+    <!-- Tus estadísticas -->
+    <plurals name="stats_status_frozen">
+        <item quantity="one">Shelter suspendió %d app por ti</item>
+        <item quantity="many">Shelter suspendió %d apps por ti</item>
+        <item quantity="other">Shelter suspendió %d apps por ti</item>
+    </plurals>
+    <string name="stats_status_none">Aún no se ha contado nada</string>
+
+    <!-- Diagnóstico -->
+    <string name="health_lead">Comprueba que Shelter y el perfil de trabajo funcionan como deben.</string>
+    <plurals name="health_status_problems">
+        <item quantity="one">%d cosa por arreglar</item>
+        <item quantity="many">%d cosas por arreglar</item>
+        <item quantity="other">%d cosas por arreglar</item>
+    </plurals>
+    <string name="health_share_desc_short">Resultados y modelo del teléfono, para informar de un fallo</string>
+    <string name="health_report_issue_desc_short">Abre una incidencia en GitHub con el modelo de tu teléfono</string>
+
+    <!-- Ayuda y consejos -->
+    <string name="help_tabs_desc_v2">Personal, Trabajo y Plus</string>
+    <string name="help_tabs_text_v2">Personal: tus propias apps. Toca una para poner una copia en el perfil de trabajo.\n\nTrabajo: las apps del perfil de trabajo, marcadas con un pequeño maletín. Toca una para suspenderla, abrirla o gestionarla.\n\nPlus: todo lo que añade Shelter Plus, agrupado según lo que quieras hacer.\n\nEl perfil de trabajo es un espacio aparte: sus apps tienen sus propios datos, cuentas y archivos.</string>
+    <string name="guide_goal_help_desc_short">¿Para qué es el perfil de trabajo? Consigue los pasos.</string>
+    <string name="help_screenshots_short">Capturas y archivos</string>
+    <string name="help_private_space_short">Espacio privado o de trabajo</string>
+    <string name="help_report_app_desc_short">Cuenta a otros cómo funciona una app en el perfil de trabajo</string>
+    <string name="help_translate_desc_short">Corrige la traducción en tu idioma</string>
+
+    <!-- Actualizaciones -->
+    <string name="update_hero_install">Instalar</string>
+    <string name="update_hero_check">Buscar ahora</string>
+    <string name="update_status_error">No se pudo comprobar</string>
+    <string name="update_auto_desc_short">Una notificación te avisa cuando sale una versión nueva</string>
+    <string name="update_new_desc_short">Tu perfil de trabajo y tus ajustes se quedan</string>
+
+    <!-- Ajustes del perfil de trabajo -->
+    <string name="work_hub_lead">Reglas para todo el perfil de trabajo: compartir, privacidad, bloqueo y red.</string>
+    <string name="settings_page_tools_desc_short">Resumen, copia de los ajustes, ayuda si las notificaciones tardan</string>
+</resources>

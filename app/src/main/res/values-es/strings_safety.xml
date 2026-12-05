@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus, Emergencias: cuando otra persona tiene tu teléfono. -->
+<resources>
+    <string name="safety_intro">Para los momentos en que tu teléfono está en manos de otra persona: en una frontera, una protesta o un control, en un taller de reparación o después de un robo. Todo esto pasa en tu teléfono; no se envía nada a ningún sitio.</string>
+    <string name="safety_lead">Prepárate para cuando otra persona tenga tu teléfono.</string>
+    <plurals name="safety_status_hidden">
+        <item quantity="one">%d app oculta</item>
+        <item quantity="many">%d apps ocultas</item>
+        <item quantity="other">%d apps ocultas</item>
+    </plurals>
+    <string name="safety_status_border">Modo frontera activado</string>
+    <string name="safety_status_repair">Modo taller activado</string>
+    <plurals name="safety_status_ready">
+        <item quantity="one">Listo · %d app en lista de emergencia</item>
+        <item quantity="many">Listo · %d apps en lista de emergencia</item>
+        <item quantity="other">Listo · %d apps en lista de emergencia</item>
+    </plurals>
+    <string name="safety_hero_back">Recuperar</string>
+    <string name="safety_hero_end">Terminar</string>
+    <string name="safety_hero_hide">Ocultar apps</string>
+    <string name="safety_on_since">Activado desde %1$s</string>
+    <string name="safety_status_deletes">Elimina el perfil de trabajo</string>
+    <string name="safety_off">Desactivado</string>
+    <string name="safety_days">%1$d días</string>
+    <string name="safety_working">Un momento…</string>
+    <string name="safety_back_count">Apps recuperadas: %1$d</string>
+
+    <!-- Las tres cosas que hacer en una emergencia -->
+    <string name="safety_emergency">En una emergencia</string>
+
+    <!-- Después de una emergencia -->
+    <string name="safety_hidden_now">Ocultas ahora mismo</string>
+    <string name="safety_hidden_now_title">Apps ocultas en una emergencia: %1$d</string>
+    <plurals name="safety_hidden_now_n">
+        <item quantity="one">%d app oculta por emergencia</item>
+        <item quantity="many">%d apps ocultas por emergencia</item>
+        <item quantity="other">%d apps ocultas por emergencia</item>
+    </plurals>
+    <string name="safety_hidden_by">Ocultas tras %1$s (%2$s)</string>
+    <string name="safety_hidden_back">Recuperar las apps</string>
+    <string name="safety_hidden_back_desc">Toca para reanudar las %1$d apps</string>
+    <string name="safety_hidden_back_short">Reanuda las apps ocultas cuando estés a salvo</string>
+    <string name="safety_hidden_back_confirm">¿Reanudar estas apps?\n\n%1$s</string>
+
+    <!-- Tu lista de emergencia -->
+    <string name="safety_apps">Tu lista de emergencia</string>
+    <string name="safety_apps_title">Apps que ocultar en una emergencia</string>
+    <string name="safety_apps_all">Todas tus apps de trabajo</string>
+    <string name="safety_apps_choose">Solo las apps que yo elija</string>
+    <string name="safety_apps_desc">El modo frontera, el botón de pánico, las señales de robo, el código de coacción y el modo taller suspenden estas apps. Las apps suspendidas desaparecen de la pantalla de inicio y no pueden funcionar hasta que se reanudan. El teclado con el que escribes nunca se suspende.</string>
+
+    <!-- Modo frontera y protesta -->
+    <string name="safety_border">Modo frontera y protesta</string>
+    <string name="safety_border_start">Iniciar el modo frontera</string>
+    <string name="safety_border_start_desc">Un toque antes de una frontera, una protesta o un control</string>
+    <string name="safety_border_go">Iniciar</string>
+    <string name="safety_border_confirm">El modo frontera:\n\n• desactiva la huella, la cara y Smart Lock, en la pantalla de bloqueo del teléfono y en la del perfil de trabajo\n• vuelve a pedir el PIN tras un minuto sin uso\n• oculta el contenido de las notificaciones de trabajo en la pantalla de bloqueo\n• suspende las apps de tu lista de emergencia\n• bloquea el perfil de trabajo, para que sus datos sigan cifrados hasta que se escriba el PIN\n\nCon un solo bloqueo para el teléfono y el perfil de trabajo, el teléfono se bloquea al momento. Al terminar el modo frontera, todo vuelve a estar como antes.</string>
+    <string name="safety_border_started">El modo frontera está activado. Apps ocultas: %1$d.\n\nEl teléfono se bloquea ahora. Desbloquéalo con tu PIN: la huella y la cara siguen desactivadas hasta que termines el modo frontera aquí.</string>
+    <string name="safety_border_partly">No es posible en este teléfono: %1$s</string>
+    <string name="safety_border_on">El modo frontera está activado (desde %1$s)</string>
+    <string name="safety_border_end">Terminar el modo frontera</string>
+    <string name="safety_border_end_desc">Toca para terminarlo: vuelven la huella, la cara y las apps ocultas</string>
+    <string name="safety_border_end_confirm">La huella, la cara y Smart Lock, los tiempos de bloqueo y las notificaciones de la pantalla de bloqueo vuelven a estar como antes, y se reanudan las apps que suspendió el modo frontera.</string>
+    <string name="safety_border_desc">Un consejo de la EFF para protestas y pasos fronterizos: te pueden obligar a usar el dedo o la cara, pero no a sacar el PIN de tu cabeza. El modo frontera lo aplica a todo el teléfono con un toque y lo deshace con otro.</string>
+
+    <!-- Botón de pánico -->
+    <string name="safety_panic">Botón de pánico</string>
+    <string name="safety_panic_now">Ocultar las apps y bloquear ahora</string>
+    <string name="safety_panic_now_desc">Lo mismo que una señal de pánico de otra app</string>
+    <string name="safety_panic_now_desc_short">Suspende tu lista de emergencia y bloquea las apps de trabajo</string>
+    <string name="safety_panic_now_confirm">¿Suspender las apps de tu lista de emergencia y bloquear las apps de trabajo? Puedes recuperarlas en esta página.</string>
+    <string name="safety_panic_now_go">Ocultar y bloquear</string>
+    <string name="safety_panic_apps">Apps de pánico</string>
+    <string name="safety_panic_apps_none">Ninguna conectada. En Ripple u otra app de pánico (PanicKit), elige Shelter como app que activar.</string>
+    <string name="safety_panic_apps_none_short">Ninguna aún. En una app de pánico como Ripple, elige Shelter.</string>
+    <string name="safety_panic_apps_connected">Conectada: %1$s. Toca para desconectarla.</string>
+    <string name="safety_panic_apps_connected_short">Conectada: %1$s</string>
+    <string name="safety_panic_status_none">Ninguna app de pánico conectada</string>
+    <string name="safety_panic_disconnect">Desconectar</string>
+    <string name="safety_panic_disconnect_confirm">%1$s ya no podrá activar Shelter.</string>
+    <string name="safety_panic_response">Qué hace la señal de una app de pánico</string>
+    <string name="safety_panic_response_lock">Bloquear el perfil de trabajo</string>
+    <string name="safety_panic_response_freeze">Ocultar las apps y bloquear</string>
+    <string name="safety_panic_response_wipe">Eliminar el perfil de trabajo</string>
+    <string name="safety_panic_response_lock_tile">Bloquear</string>
+    <string name="safety_panic_response_freeze_tile">Ocultar apps</string>
+    <string name="safety_panic_response_wipe_tile">Eliminar todo</string>
+    <string name="safety_panic_connect_title">¿Conectar una app de pánico?</string>
+    <string name="safety_panic_connect_text">%1$s pide poder activar Shelter. Cuando se pulse su botón de pánico, Shelter hará esto: %2$s.\n\nSolo se obedecerá a esta app. Puedes cambiarlo o deshacerlo en Shelter Plus, Emergencias.</string>
+    <string name="safety_panic_connect_yes">Conectar</string>
+    <string name="safety_panic_desc">Las apps de automatización (MacroDroid, Tasker) pueden pulsar el mismo botón, por ejemplo desde un acceso directo en la pantalla de inicio o con una secuencia de pulsaciones de botones. El comando está en Automatizar esta página, en el menú.</string>
+
+    <!-- Eliminar el perfil -->
+    <string name="safety_wipe_title">¿Eliminar el perfil de trabajo?</string>
+    <string name="safety_wipe_yes">Sí, eliminarlo todo</string>
+    <string name="safety_wipe_panic_confirm">Cuando la app de pánico conectada envíe su señal, el perfil de trabajo y todo lo que contiene (apps, sus datos, fotos y archivos) se eliminarán al momento, sin más preguntas. No se puede deshacer.</string>
+    <string name="safety_wipe_duress_confirm">Cuando se escriba el código de coacción, el perfil de trabajo y todo lo que contiene (apps, sus datos, fotos y archivos) se eliminarán al momento, sin más preguntas. No se puede deshacer.</string>
+    <string name="safety_wipe_deadman_confirm">Si el teléfono no se desbloquea en %1$d días, se eliminarán el perfil de trabajo y todo lo que contiene. Shelter avisa un día antes. No se puede deshacer.</string>
+
+    <!-- Robo y confiscación -->
+    <string name="safety_theft">Robo y confiscación</string>
+    <string name="safety_theft_intro">Mientras el teléfono está bloqueado, Shelter vigila si hay señales de que otra persona lo tiene. Si las hay, oculta las apps de tu lista de emergencia, bloquea el perfil de trabajo y te avisa después del siguiente desbloqueo.</string>
+    <string name="safety_theft_sim">Se quita la tarjeta SIM</string>
+    <string name="safety_theft_sim_desc">O se cambia por una de otra red</string>
+    <string name="safety_theft_airplane">Se activa el modo avión</string>
+    <string name="safety_theft_airplane_desc">Lo primero que hacen los ladrones, para que no se pueda encontrar el teléfono</string>
+    <string name="safety_theft_usb">Se conecta un PC</string>
+    <string name="safety_theft_usb_desc">Un cable USB a un PC o a un dispositivo de lectura. Un cargador de pared no cuenta.</string>
+    <string name="safety_theft_usb_desc_short">Un cable a un PC. Un cargador de pared no cuenta.</string>
+    <string name="safety_theft_unlocks">Demasiados desbloqueos fallidos</string>
+    <string name="safety_theft_unlocks_n">Tras %1$d intentos fallidos</string>
+    <string name="safety_theft_desc">Solo mientras se ve la pantalla de bloqueo, salvo los desbloqueos fallidos. Los desbloqueos fallidos se cuentan seguidos: un desbloqueo entre medias, o una hora sin intentos fallidos, pone la cuenta a cero. Para vigilar hace falta el ayudante en segundo plano de Shelter en el perfil de trabajo (muestra una notificación allí). En los teléfonos que cierran apps para ahorrar batería, permite que Shelter funcione en segundo plano.</string>
+    <string name="safety_reason_sim">quitar la tarjeta SIM</string>
+    <string name="safety_reason_airplane">activar el modo avión con el teléfono bloqueado</string>
+    <string name="safety_reason_usb">conectar un PC con el teléfono bloqueado</string>
+    <string name="safety_reason_unlocks">demasiados desbloqueos fallidos</string>
+    <string name="safety_reason_deadman">días sin desbloquear</string>
+    <string name="safety_reason_duress">usar el código de coacción</string>
+    <string name="safety_reason_panic">pulsar el botón de pánico</string>
+    <string name="safety_reason_panicapp">la señal de una app de pánico</string>
+    <string name="safety_reaction_notice_title">Shelter ha ocultado tus apps de trabajo</string>
+    <string name="safety_reaction_notice_text">Tras %1$s (%2$s), se suspendieron %3$d apps y se bloqueó el perfil de trabajo. Recupéralas en Shelter Plus, Emergencias.</string>
+
+    <!-- Alerta de intrusos -->
+    <string name="safety_intruder">Alerta de intrusos</string>
+    <string name="safety_intruder_on">Anotar los intentos fallidos</string>
+    <string name="safety_intruder_on_desc">Desbloqueos fallidos, huellas que el bloqueo de Shelter no reconoció e intentos de adivinar el código de la calculadora. Te enteras después del siguiente desbloqueo.</string>
+    <string name="safety_intruder_on_desc_short">Desbloqueos y códigos incorrectos. Te enteras al desbloquear.</string>
+    <string name="safety_intruder_log">Intentos fallidos</string>
+    <string name="safety_intruder_none">Ninguno anotado</string>
+    <string name="safety_intruder_count">%1$d anotados; el último: %2$s</string>
+    <string name="safety_intruder_clear">Borrar la lista</string>
+    <string name="safety_intruder_clear_confirm">¿Olvidar todos los intentos fallidos anotados hasta ahora?</string>
+    <string name="safety_intruder_src_lock">Bloqueo de Shelter: una huella o cara que no reconoció</string>
+    <string name="safety_intruder_src_calc">Calculadora: un código incorrecto</string>
+    <string name="safety_intruder_src_unlock">Un PIN, patrón o contraseña incorrectos (teléfono o perfil de trabajo)</string>
+    <string name="safety_intruder_times">(%1$d veces)</string>
+    <string name="safety_intruder_desc">Shelter no hace fotos. Si quieres una, una app de automatización con acceso a la cámara puede reaccionar al evento \"intruder\" de Shelter (consulta la guía de automatización).</string>
+    <string name="safety_intruder_notice_title">Alguien ha intentado entrar</string>
+    <string name="safety_intruder_notice_work">Intentos de desbloqueo fallidos: %1$d; el último: %2$s. Consulta Shelter Plus, Emergencias.</string>
+    <string name="safety_intruder_notice_main">Intentos fallidos de abrir Shelter: %1$d; el último: %2$s.</string>
+
+    <!-- Código de coacción -->
+    <string name="safety_duress">Código de coacción</string>
+    <string name="safety_duress_calc_first">Configura antes el disfraz de calculadora</string>
+    <string name="safety_duress_calc_first_short">Configura antes la calculadora</string>
+    <string name="safety_duress_calc_first_desc">El código de coacción funciona en la calculadora (Apariencia, Disfraz)</string>
+    <string name="safety_duress_code">Código de coacción</string>
+    <string name="safety_duress_code_set">Configurado. Toca para cambiarlo o quitarlo.</string>
+    <string name="safety_duress_code_set_short">Configurado</string>
+    <string name="safety_duress_code_unset">Sin configurar</string>
+    <string name="safety_duress_change">Cambiarlo</string>
+    <string name="safety_duress_remove">Quitarlo</string>
+    <string name="safety_duress_remove_title">¿Quitar el código de coacción?</string>
+    <string name="safety_duress_remove_text">Escribirlo en la calculadora ya no ocultará tus apps.</string>
+    <string name="safety_duress_status_calc">Necesita el disfraz de calculadora</string>
+    <string name="safety_duress_link">Disfraz de calculadora</string>
+    <string name="safety_duress_link_desc">Donde configuras la calculadora y su código real</string>
+    <string name="safety_duress_hint">De 3 a 15 cifras, no el código real</string>
+    <string name="safety_duress_does">Al escribirlo</string>
+    <string name="safety_duress_desc">Si alguien te obliga a abrir la calculadora, escribe el código de coacción y \"=\" en lugar del real. La calculadora solo muestra el número, mientras en segundo plano se ocultan las apps y se bloquea el perfil de trabajo (o se elimina, si lo elegiste). Si el perfil de trabajo usa el bloqueo del teléfono, bloquearlo apagaría toda la pantalla, así que se bloquea la próxima vez que se apague la pantalla. Solo funciona en la calculadora de Shelter: la pantalla de bloqueo del teléfono nunca dice a las apps qué se ha escrito.</string>
+    <string name="safety_duress_needs_calculator">Primero pon el código propio de la calculadora (Shelter Plus, Apariencia, Disfraz).</string>
+    <string name="safety_duress_short">El código de coacción debe tener de 3 a 15 cifras.</string>
+    <string name="safety_duress_same">El código de coacción debe ser distinto del código de la calculadora.</string>
+
+    <!-- Modo taller -->
+    <string name="safety_repair">Modo taller</string>
+    <string name="safety_repair_start">Iniciar el modo taller</string>
+    <string name="safety_repair_start_desc">Antes de dejar el teléfono en un taller de reparación o a un amigo</string>
+    <string name="safety_repair_on_short">Terminar el modo taller</string>
+    <string name="safety_repair_go">Iniciar</string>
+    <string name="safety_repair_confirm">Se suspenden las apps de tu lista de emergencia y se bloquea el perfil de trabajo.\n\nConsejo: activa el código de marcación de esta página y pruébalo una vez; así el modo taller también oculta el icono de Shelter.</string>
+    <string name="safety_repair_confirm_icon">Se suspenden las apps de tu lista de emergencia, se bloquea el perfil de trabajo y se oculta el icono de Shelter.\n\nPara volver, marca %1$s en la app de teléfono y termina el modo taller aquí.</string>
+    <string name="safety_repair_started">El modo taller está activado. Apps ocultas: %1$d. El perfil de trabajo se bloquea ahora.</string>
+    <string name="safety_repair_on">El modo taller está activado (desde %1$s)</string>
+    <string name="safety_repair_end_desc">Toca para terminarlo: vuelven las apps ocultas (y el icono de Shelter)</string>
+    <string name="safety_repair_desc">Como el modo mantenimiento de Samsung, pero para cualquier teléfono: quien tenga el teléfono mientras tanto no encuentra apps de trabajo que abrir.</string>
+
+    <!-- Ocultar de nuevo al salir -->
+    <string name="safety_hide_again">Ocultar de nuevo al salir</string>
+    <string name="safety_recents">Mantener Shelter fuera de las apps recientes</string>
+    <string name="safety_recents_short">Ocultar Shelter de recientes</string>
+    <string name="safety_recents_desc">Shelter no aparece en la lista de apps recientes</string>
+    <string name="safety_recents_status">Fuera de las apps recientes</string>
+    <string name="safety_hide_again_apps">Suspender estas apps en cuanto salgas de ellas</string>
+    <string name="safety_hide_again_apps_short">Apps que se suspenden al salir</string>
+    <string name="safety_hide_again_access">Para saber cuándo sales de una app, Shelter necesita \"acceso a datos de uso\" en el perfil de trabajo.</string>
+    <string name="safety_hide_again_access_short">Necesario para saber cuándo sales de una app</string>
+    <plurals name="safety_hide_again_status_n">
+        <item quantity="one">%d app se suspende al salir</item>
+        <item quantity="many">%d apps se suspenden al salir</item>
+        <item quantity="other">%d apps se suspenden al salir</item>
+    </plurals>
+    <string name="safety_hide_again_status_access">Necesita acceso a datos de uso</string>
+    <string name="safety_hide_again_desc">Usa la regla propia de la suspensión automática \"suspender justo después de salir\" para cada app elegida, así que las apps vuelven a esconderse solas unos segundos después de que salgas de ellas o apagues la pantalla.</string>
+
+    <!-- Código de marcación -->
+    <string name="safety_dial">Abrir Shelter marcando un código</string>
+    <string name="safety_dial_on">Abrir Shelter con %1$s</string>
+    <string name="safety_dial_on_desc">Escribe el código en la app de teléfono</string>
+    <string name="safety_dial_try">Ahora pruébalo una vez: abre la app de teléfono y marca %1$s. Shelter se abre, o aparece una notificación que tocar. Solo después de eso puede Shelter ocultar su icono.</string>
+    <string name="safety_dial_tested">Probado: %1$s abre Shelter en este teléfono.</string>
+    <string name="safety_dial_untested">Aún sin probar: marca %1$s una vez para comprobar que tu app de teléfono deja pasar los códigos.</string>
+    <string name="safety_dial_status_tested">Activado · probado</string>
+    <string name="safety_dial_status_untested">Activado · aún sin probar</string>
+    <string name="safety_dial_status_icon">Activado · icono de Shelter oculto</string>
+    <string name="safety_dial_desc">Funciona con la app Teléfono de Google y con casi todas las demás; las apps de algunos fabricantes ignoran estos códigos. Android 10 y posteriores pueden mostrar una notificación que tocar en lugar de abrir Shelter directamente (salvo que Shelter pueda mostrarse sobre otras apps).</string>
+    <string name="safety_dial_notice_title">Toca para abrir</string>
+    <string name="safety_dial_notice_text">El código que marcaste</string>
+    <string name="safety_icon_hide">Ocultar el icono de Shelter</string>
+    <string name="safety_icon_hide_desc">Shelter desaparece del cajón de apps; el código de marcación lo vuelve a mostrar</string>
+    <string name="safety_icon_needs_dial">Activa antes el código de marcación y pruébalo una vez: es el camino de vuelta a un Shelter oculto.</string>
+    <string name="safety_icon_needs_dial_short">Prueba antes el código de marcación: es tu camino de vuelta</string>
+    <string name="safety_icon_hide_confirm">El icono de Shelter y su disfraz desaparecen. Para abrir Shelter, marca %1$s en la app de teléfono.\n\nSi algún día el código deja de funcionar, instala la misma versión de Shelter encima de sí misma: así vuelve el icono.</string>
+    <string name="safety_icon_hide_go">Ocultar el icono</string>
+
+    <!-- Modo viaje -->
+    <string name="safety_travel">Modo viaje</string>
+    <string name="safety_travel_intro">Antes de un viaje arriesgado: empaqueta la lista de apps de trabajo y los ajustes de Shelter en un archivo que solo abre tu frase de contraseña, y luego elimina el perfil de trabajo para que no haya nada que encontrar. Después del viaje, vuelve a configurar el perfil de trabajo y reconstrúyelo aquí. Los datos de las apps no se empaquetan: saca antes los archivos que necesites.</string>
+    <string name="safety_travel_status_none">Nada empaquetado</string>
+    <string name="safety_travel_packed">Empaquetado el %1$s</string>
+    <string name="safety_travel_packed_desc">Apps: %1$d, y los ajustes de Shelter, guardados dentro de Shelter en este teléfono</string>
+    <string name="safety_travel_pack">Empaquetar para el viaje</string>
+    <string name="safety_travel_pack_desc">La lista de apps de trabajo y los ajustes de Shelter, protegidos con una frase de contraseña</string>
+    <string name="safety_travel_pack_desc_short">Tu lista de apps de trabajo y ajustes, con frase de contraseña</string>
+    <string name="safety_travel_pack_confirm">Shelter empaqueta la lista de tus apps de trabajo y sus ajustes del perfil de trabajo, protegidos con una frase de contraseña que tú eliges. El archivo se queda dentro de Shelter en este teléfono (en el lado personal); también puedes guardar una copia en otro sitio.\n\nNo se empaquetan: los datos de las apps, tus cuentas, fotos y archivos.</string>
+    <string name="safety_travel_pack_replaces">Esto sustituye al archivo empaquetado el %1$s. Si es el único registro de un perfil de trabajo que ya eliminaste, guarda antes una copia (o reconstruye a partir de él).</string>
+    <string name="safety_travel_exists">Ya hay un archivo empaquetado (empaquetado el %1$s). Volver a empaquetar lo sustituye: envía replace=true para hacerlo.</string>
+    <string name="safety_travel_pack_go">Elegir una frase de contraseña</string>
+    <string name="safety_travel_packed_done">Empaquetado: %1$d apps y los ajustes de Shelter.\n\nAhora: saca los archivos que necesites y luego elimina el perfil de trabajo.</string>
+    <string name="safety_travel_save_copy">Guardar una copia</string>
+    <string name="safety_travel_saved">Copia guardada</string>
+    <string name="safety_travel_delete_profile">Eliminar el perfil de trabajo</string>
+    <string name="safety_travel_delete_profile_desc">Abre la eliminación en dos pasos de Shelter, que te ofrece sacar antes los archivos</string>
+    <string name="safety_travel_delete_profile_desc_short">Eliminación de Shelter, que ofrece sacar antes los archivos</string>
+    <string name="safety_travel_unpack">Reconstruir después del viaje</string>
+    <string name="safety_travel_unpack_desc">Cuando el perfil de trabajo esté configurado de nuevo: apps, ajustes y una lista de cuentas en las que iniciar sesión</string>
+    <string name="safety_travel_unpack_desc_short">Apps, ajustes y una lista de cuentas para volver a iniciar sesión</string>
+    <string name="safety_travel_unpack_copy">Reconstruir desde una copia guardada</string>
+    <string name="safety_travel_unpack_copy_desc">Abrir una copia guardada en otro sitio</string>
+    <string name="safety_travel_forget">Borrar el archivo empaquetado</string>
+    <string name="safety_travel_forget_desc">Cuando ya no lo necesites</string>
+    <string name="safety_travel_forget_confirm">¿Borrar el archivo empaquetado guardado dentro de Shelter? Las copias guardadas en otros sitios no se tocan.</string>
+    <string name="safety_travel_pass">Frase de contraseña</string>
+    <string name="safety_travel_pass_again">La misma frase de contraseña otra vez</string>
+    <string name="safety_travel_pass_desc">Al menos 8 caracteres. Sin ella, nadie puede abrir el archivo, ni siquiera tú.</string>
+    <string name="safety_travel_pass_enter">La frase de contraseña que elegiste al empaquetar</string>
+    <string name="safety_travel_pass_differ">Las dos frases de contraseña no coinciden.</string>
+    <string name="safety_travel_pass_short">La frase de contraseña necesita al menos 8 caracteres.</string>
+    <string name="safety_travel_none">No hay ningún archivo empaquetado.</string>
+    <string name="safety_travel_bad">Esto no es un archivo de viaje de Shelter, o está dañado.</string>
+    <string name="safety_travel_wrong_pass">Frase de contraseña incorrecta.</string>
+    <string name="safety_travel_rebuild">Reconstruir el perfil de trabajo</string>
+    <string name="safety_travel_rebuild_plan">Apps que se pueden copiar desde tu perfil personal: %1$d. Apps que no están en este teléfono: %2$d. También se restauran los ajustes de Shelter para el perfil de trabajo.</string>
+    <string name="safety_travel_rebuild_missing">Instala estas desde una tienda en el perfil de trabajo:</string>
+    <string name="safety_travel_rebuild_go">Reconstruir</string>
+    <string name="safety_travel_not_copied">No se pudo copiar: %1$s</string>
+    <string name="safety_travel_checklist">Ajustes restaurados: %1$d. Ahora abre estas apps y vuelve a iniciar sesión donde haga falta:</string>
+
+    <!-- Si no desbloqueo en días -->
+    <string name="safety_deadman">Si no desbloqueo en días</string>
+    <string name="safety_deadman_days">Si el teléfono no se desbloquea en</string>
+    <string name="safety_deadman_then">Entonces</string>
+    <string name="safety_deadman_desc">Desbloquear el teléfono, o abrir esta página, reinicia la cuenta. Shelter avisa un día antes y solo actúa cuando el aviso lleva medio día a la vista. Necesita el ayudante en segundo plano de Shelter en el perfil de trabajo. Tras un reinicio, el perfil de trabajo sigue cifrado hasta que se desbloquea, así que mientras tanto está a salvo.</string>
+    <string name="safety_deadman_warning_title">Desbloquea pronto tu teléfono</string>
+    <string name="safety_deadman_warning_hide">Tu teléfono lleva mucho tiempo sin desbloquearse. Desbloquéalo antes de un día o Shelter ocultará tus apps de trabajo y bloqueará el perfil de trabajo (configurado en la página Emergencias de Shelter).</string>
+    <string name="safety_deadman_warning_wipe">Tu teléfono lleva mucho tiempo sin desbloquearse. Desbloquéalo antes de un día o Shelter eliminará el perfil de trabajo (configurado en la página Emergencias de Shelter).</string>
+
+    <!-- Nombre que se muestra como gestor -->
+    <string name="safety_cover">Nombre que se muestra como gestor</string>
+    <string name="safety_cover_name">Nombre de la organización</string>
+    <string name="safety_cover_none">Ninguno</string>
+    <string name="safety_cover_hint">Por ejemplo: Northwind Logistics</string>
+    <string name="safety_cover_desc">Android muestra este nombre como gestor del perfil de trabajo (\"gestionado por…\" en sus ajustes), así que el perfil parece un perfil de trabajo normal. Déjalo vacío para quitarlo.</string>
+</resources>

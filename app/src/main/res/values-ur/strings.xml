@@ -233,7 +233,7 @@
     <string name="list_item_not_installed">[آن نہیں] %s</string>
     <string name="unfreeze_all">سب غیر منجمد کریں</string>
     <string name="groups">گروپس</string>
-    <string name="groups_empty">ابھی کوئی گروپ نہیں۔ Shelter ٹیب میں کسی ایپ کو دیر تک دبائیں، ساتھ رہنے والی ایپس منتخب کریں اور “گروپ میں شامل کریں” چنیں۔ پھر پورے گروپ کو ایک ہی بار میں منجمد یا غیر منجمد کیا جا سکتا ہے۔</string>
+    <string name="groups_empty">ابھی کوئی گروپ نہیں۔ دفتری ٹیب میں کسی ایپ کو دبائے رکھیں، ساتھ رہنے والی ایپس منتخب کریں اور “گروپ میں شامل کریں” چنیں۔ پھر پورے گروپ کو ایک ہی بار میں منجمد یا غیر منجمد کیا جا سکتا ہے۔</string>
     <plurals name="group_entry">
         <item quantity="one">%1$s (%2$d ایپ)</item>
         <item quantity="other">%1$s (%2$d ایپس)</item>
@@ -372,10 +372,10 @@
         <item quantity="other">آٹو فریز فہرست (%d ایپس)</item>
     </plurals>
     <string name="automation_scope_all">دفتری پروفائل میں آپ کی انسٹال کردہ ہر ایپ</string>
-    <string name="automation_scope_hint">کسی ایپ کو Shelter ٹیب میں اس کے مینو سے آٹو فریز فہرست میں شامل کریں۔ سسٹم ایپس اور زیر استعمال کی بورڈ کبھی خود بخود منجمد نہیں ہوتے۔</string>
+    <string name="automation_scope_hint">کسی ایپ کو دفتری ٹیب میں اس کے مینو سے آٹو فریز فہرست میں شامل کریں۔ سسٹم ایپس اور زیر استعمال کی بورڈ کبھی خود بخود منجمد نہیں ہوتے۔</string>
     <string name="automation_category_when">کب</string>
     <string name="automation_on_boot">ری اسٹارٹ کے بعد منجمد کریں</string>
-    <string name="automation_on_boot_desc">فون آن ہونے کے بعد، جب تک آپ Shelter نہ کھولیں، اوپر والی کوئی چیز نہیں چلتی۔</string>
+    <string name="automation_on_boot_desc">ری اسٹارٹ کے بعد، جب تک آپ Shelter نہ کھولیں، ان میں سے کچھ نہیں چلتا۔</string>
     <string name="automation_schedule_freeze">روزانہ اس وقت منجمد کریں</string>
     <string name="automation_schedule_unfreeze">روزانہ اس وقت غیر منجمد کریں</string>
     <string name="automation_screen_off">اسکرین اتنی دیر بند رہے تو منجمد کریں</string>
@@ -500,6 +500,8 @@
     <string name="net_vpn_status_desc">ذاتی پروفائل: %1$s۔ دفتری پروفائل: %2$s۔</string>
     <string name="net_vpn_on">VPN پر</string>
     <string name="net_vpn_off">کوئی VPN نہیں</string>
+    <string name="net_vpn_shelter_filter">صرف Shelter کا فلٹر، اصل VPN نہیں</string>
+    <string name="net_vpn_shelter_block">صرف Shelter کا انٹرنیٹ بلاک، اصل VPN نہیں</string>
     <string name="net_vpn_warning">آپ کی ذاتی ایپس VPN سے گزرتی ہیں، دفتری ایپس نہیں۔ دفتری پروفائل کا اپنا VPN ہوتا ہے: ذاتی پروفائل والا VPN اسے کور نہیں کرتا۔</string>
     <string name="net_block_all">پوری دفتری پروفائل کا انٹرنیٹ کاٹ دیں</string>
     <string name="net_block_all_desc">جب تک آپ اسے بند نہ کریں، کوئی دفتری ایپ نیٹ ورک تک نہیں پہنچ سکتی۔ Shelter یہ پروفائل کے VPN کے طور پر کام کر کے کرتا ہے، اس لیے اسے دفتری پروفائل کے اندر کسی اصل VPN کے ساتھ نہیں چلایا جا سکتا۔</string>
@@ -623,7 +625,7 @@
     <string name="vpn_helper_pick">آپ کی VPN ایپ</string>
     <string name="vpn_helper_already">(پہلے سے دفتری پروفائل میں)</string>
     <string name="vpn_helper_none">آپ کی ذاتی پروفائل میں کوئی VPN ایپ انسٹال نہیں۔ پہلے وہاں ایک انسٹال کریں، یا سیدھا دفتری پروفائل میں انسٹال کریں۔</string>
-    <string name="vpn_helper_clone_failed">“%s” کلون نہیں ہو سکی۔ اسے مین ٹیب سے کلون کریں، پھر یہاں واپس آئیں۔</string>
+    <string name="vpn_helper_clone_failed">“%s” کلون نہیں ہو سکی۔ اسے ذاتی ٹیب سے کلون کریں، پھر یہاں واپس آئیں۔</string>
     <string name="vpn_helper_next">“%1$s” دفتری پروفائل میں ہے۔ دو قدم باقی ہیں:\n\n1. اسے وہاں ایک بار کھولیں، سائن ان کریں اور کنیکٹ کریں۔ یہ اپنی الگ ترتیبات والی الگ کاپی ہے۔\n\n2. اسے ہمیشہ آن VPN بنائیں، تاکہ Android اسے خود شروع کرے اور دفتری ایپس کبھی اس کے بغیر نہ چلیں۔</string>
     <string name="vpn_helper_open">اسے کھولیں</string>
     <string name="vpn_helper_always_on">ہمیشہ آن بنائیں</string>
@@ -647,7 +649,7 @@
     <string name="plugin_unfreeze_group">کوئی گروپ غیر منجمد کریں</string>
     <string name="plugin_sync_on">اسکرین شاٹ سنک آن</string>
     <string name="plugin_sync_off">اسکرین شاٹ سنک بند</string>
-    <string name="plugin_no_apps">Shelter ابھی آپ کی دفتری ایپس نہیں جانتا۔ ایک بار Shelter کھولیں، Shelter ٹیب دیکھیں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="plugin_no_apps">ابھی Shelter آپ کی دفتری ایپس نہیں جانتا۔ ایک بار Shelter کھولیں، دفتری ٹیب دیکھیں، پھر دوبارہ کوشش کریں۔</string>
     <string name="plugin_no_groups">ابھی کوئی گروپ نہیں۔ Shelter میں ایک بنائیں: ایپس منتخب کریں، پھر “گروپ میں شامل کریں”۔</string>
     <string name="plugin_unfreeze_for_good">جب تک دوبارہ منجمد نہ ہو</string>
     <plurals name="plugin_unfreeze_minutes">

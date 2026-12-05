@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- صفحے کے آخر میں سمٹے ہوئے حصوں کی فہرست -->
+    <string name="plus_more_here">اس صفحے پر مزید</string>
+    <string name="plus_show_everything">اس صفحے کا سب کچھ دکھائیں</string>
+
+    <!-- صفحے کے اوپر والا کارڈ -->
+    <string name="plus_learn_more">مزید جانیں</string>
+    <string name="plus_about_section">%1$s کے بارے میں</string>
+
+    <!-- “اس صفحے کی آٹومیشن” -->
+    <string name="plus_automate">اس صفحے کی آٹومیشن</string>
+    <string name="plus_automate_intro">یہ کمانڈز MacroDroid جیسی ایپس چلا سکتی ہیں۔ کاپی کرنے کے لیے کسی پر ٹیپ کریں۔</string>
+    <string name="plus_automate_recipes">ترکیبیں دیکھیں</string>
+    <string name="plus_copied">کاپی ہو گیا</string>
+
+    <!-- حصے کی حالت -->
+    <string name="plus_on">آن</string>
+    <string name="plus_off">بند</string>
+    <string name="plus_n_of_m_on">%2$d میں سے %1$d آن</string>
+    <string name="plus_not_on_phone">اس فون پر نہیں</string>
+    <string name="plus_needs_shizuku">Shizuku درکار ہے</string>
+    <string name="plus_needs_android">Android %1$s درکار ہے</string>
+
+    <!-- غائب اجازت والی قطاریں -->
+    <string name="plus_needs_usage_title">استعمال تک رسائی دیں</string>
+    <string name="plus_needs_usage_why">تاکہ Shelter دیکھ سکے کہ کون سی ایپ کھلی ہے</string>
+    <string name="plus_needs_notif_title">اطلاع تک رسائی دیں</string>
+    <string name="plus_needs_notif_why">تاکہ Shelter دفتری اطلاعات پڑھ سکے</string>
+    <string name="plus_needs_lock_title">دفتری ایپس کو اپنا PIN دیں</string>
+    <string name="plus_needs_lock_why">لاک کی سہولتوں کے لیے الگ دفتری PIN درکار ہے</string>
+    <string name="plus_needs_filter_title">اشتہار فلٹر آن کریں</string>
+    <string name="plus_needs_filter_why">یہ ترتیبات اشتہار فلٹر کے ذریعے کام کرتی ہیں</string>
+
+    <!-- کئی صفحوں پر استعمال ہونے والے چھوٹے الفاظ -->
+    <string name="plus_done">ہو گیا</string>
+    <string name="plus_optional">اختیاری</string>
+    <string name="plus_next_step">اگلا قدم</string>
+    <string name="plus_not_now">ابھی نہیں</string>
+    <string name="plus_needs_fix">ٹھیک کرنا ہے</string>
+    <string name="plus_selected">منتخب</string>
+    <string name="plus_step_left">%2$d میں سے %1$d مکمل</string>
+    <string name="plus_work_unreachable_short">دفتری پروفائل سے رابطہ نہیں ہو رہا</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="one">سب دکھائیں (%d)</item>
+        <item quantity="other">سب دکھائیں (%d)</item>
+    </plurals>
+
+    <!-- تلاش کے نتیجے کی جگہ: صفحہ ‹ حصہ -->
+    <string name="search_crumb">%1$s ‹ %2$s</string>
+</resources>

@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Siapa yang bisa mengintip ke dalam profil (plus/FeatExposure.java, ui/ExposurePage.java) -->
+<resources>
+    <string name="exposure_intro">Profil kerja mengisolasi aplikasinya, tetapi aplikasi di sisi pribadi masih bisa mengintip: lewat aksesibilitas, akses notifikasi, keyboard, berbagi layar, dan asisten. Fitur-fitur ini menutup celahnya, atau setidaknya menunjukkannya.</string>
+
+    <!-- Kata umum -->
+    <string name="exposure_switch_on">Aktifkan</string>
+    <string name="exposure_switch_off">Nonaktifkan</string>
+    <string name="exposure_close">Tutup</string>
+    <string name="exposure_open_settings">Buka setelan</string>
+    <string name="exposure_open_app_info">Buka info aplikasi</string>
+    <string name="exposure_no_settings">Ponsel ini tidak punya layar setelan tersebut.</string>
+    <string name="exposure_needs_android">Perlu Android %1$s atau yang lebih baru</string>
+    <string name="exposure_yes">ya</string>
+    <string name="exposure_no">tidak</string>
+    <string name="exposure_some">beberapa aplikasi</string>
+    <string name="exposure_on">Aktif</string>
+    <string name="exposure_off">Nonaktif</string>
+    <string name="exposure_none_word">tidak ada</string>
+
+    <!-- Perisai anti-penipuan -->
+    <string name="exposure_scam">Perisai anti-penipuan</string>
+    <string name="exposure_scam_switch">Perisai anti-penipuan untuk aplikasi bank</string>
+    <string name="exposure_scam_switch_desc">Berbagi layar hanya melihat hitam di aplikasi kerja, pemasangan dari luar toko aplikasi diblokir, dan ada alarm saat aplikasi berbagi layar muncul.</string>
+    <string name="exposure_scam_on_title">Apa yang harus dilakukan perisai?</string>
+    <string name="exposure_scam_opt_unknown">Blokir pemasangan dari luar toko aplikasi di profil kerja</string>
+    <string name="exposure_scam_opt_alarm">Alarm saat aplikasi berbagi layar atau akses jarak jauh muncul</string>
+    <string name="exposure_scam_opt_a11y">Kunci aksesibilitas: tidak ada layanan aksesibilitas baru di seluruh ponsel</string>
+    <string name="exposure_scam_opt_protection">Biarkan Android memindai aplikasi kerja dari penipuan (jika ponsel menyediakannya)</string>
+    <string name="exposure_scam_off_title">Nonaktifkan perisai anti-penipuan?</string>
+    <string name="exposure_scam_off_desc">Berbagi layar akan bisa melihat aplikasi kerja lagi, dan semua yang diaktifkan perisai kembali seperti semula. Sakelar yang Anda setel sendiri tidak berubah.</string>
+    <string name="exposure_scam_partly">Perisai aktif, tetapi tidak semua bagiannya berhasil:\n%1$s</string>
+    <string name="exposure_scam_note">Simpan aplikasi bank dan pembayaran Anda di profil kerja. Jika seseorang di telepon meminta Anda memasang aplikasi atau berbagi layar, tutup teleponnya: bank tidak pernah meminta itu. Screenshot aplikasi kerja diblokir selama perisai aktif.</string>
+    <string name="exposure_banking">Aplikasi bank</string>
+    <string name="exposure_banking_desc">Pilih aplikasi bank dan pembayaran yang Anda simpan di profil kerja</string>
+    <string name="exposure_banking_freeze">Bekukan aplikasi bank sekarang</string>
+    <string name="exposure_banking_freeze_desc">Untuk saat seseorang mendesak Anda membuka aplikasi bank sementara mereka bisa melihat layar Anda</string>
+    <string name="exposure_banking_frozen">Aplikasi bank dibekukan: %1$d</string>
+    <string name="exposure_banking_none">Belum ada aplikasi bank yang dipilih.</string>
+
+    <!-- Cek celah -->
+    <string name="exposure_check">Cek celah</string>
+    <string name="exposure_check_open">Siapa yang mengintip</string>
+    <string name="exposure_check_none">Tidak ada aplikasi di luar sistem yang bisa mengintip dari sisi pribadi</string>
+    <plurals name="exposure_check_some">
+        <item quantity="other">%d aplikasi di sisi pribadi bisa mengintip. Ketuk untuk melihat.</item>
+    </plurals>
+    <string name="exposure_check_intro">Semua yang ada di sisi pribadi yang bisa melihat ke dalam aplikasi kerja, dan apa yang diloloskan profil kerja. Ketuk baris untuk melihat detail dan cara menonaktifkannya.</string>
+    <string name="exposure_check_personal">Aplikasi di sisi pribadi</string>
+    <string name="exposure_check_work">Yang diloloskan profil kerja</string>
+    <string name="exposure_check_note">Pintu-pintu inilah yang dipakai stalkerware (aplikasi penguntit) dan aplikasi pemantau jarak jauh. Jika Anda tidak menyiapkan sesuatu sendiri, nonaktifkan, tetapi baca rencana keselamatan dulu jika ada yang mungkin menyadarinya.</string>
+    <string name="exposure_door_none">Tidak ada</string>
+    <string name="exposure_door_only_system">Hanya milik sistem: %1$s</string>
+    <string name="exposure_door_system">sistem</string>
+    <string name="exposure_door_no_icon">tanpa ikon di layar utama</string>
+    <string name="exposure_door_invisible">tersembunyi dari aplikasi lain</string>
+    <string name="exposure_door_a11y">Layanan aksesibilitas</string>
+    <string name="exposure_door_a11y_what">Layanan ini melihat semua yang ada di layar dan bisa mengetuk untuk Anda, juga di aplikasi kerja. Pembaca layar memerlukannya; begitu juga spyware dan trojan perbankan.</string>
+    <string name="exposure_door_listeners">Akses notifikasi</string>
+    <string name="exposure_door_listeners_what_open">Aplikasi ini membaca teks setiap notifikasi. Saat ini mereka juga bisa membaca notifikasi kerja.</string>
+    <string name="exposure_door_listeners_what_closed">Aplikasi ini membaca teks setiap notifikasi pribadi. Notifikasi kerja dijauhkan dari mereka (kecuali aplikasi yang Anda izinkan).</string>
+    <string name="exposure_fix_listeners">Jauhkan notifikasi kerja dari mereka</string>
+    <string name="exposure_fix_listeners_desc">Aplikasi pribadi dengan akses notifikasi tidak lagi melihat notifikasi kerja</string>
+    <string name="exposure_door_admins">Aplikasi admin perangkat</string>
+    <string name="exposure_door_admins_what">Aplikasi ini bisa mengunci ponsel, melihat percobaan buka kunci yang gagal, dan menolak dicopot. Find My Device memakainya; begitu juga spyware.</string>
+    <string name="exposure_door_keyboards">Keyboard pribadi</string>
+    <string name="exposure_door_keyboards_what">Keyboard melihat semua yang Anda ketik dengannya. Aplikasi kerja memakai keyboard milik profil kerja sendiri.</string>
+    <string name="exposure_door_remote_app">Aplikasi berbagi layar: %1$s</string>
+    <string name="exposure_door_remote_desc">Memungkinkan orang lain melihat atau mengendalikan ponsel ini. Ketuk untuk mencopotnya jika tidak Anda pakai.</string>
+    <string name="exposure_door_stalker_app">Stalkerware yang dikenal: %1$s</string>
+    <string name="exposure_stalker_advice">Aplikasi ini ada di daftar publik stalkerware. Mungkin ada yang mengawasi ponsel ini dengannya.\n\nMenghapusnya bisa memberi tahu orang yang memasangnya. Jika Anda mungkin dalam bahaya, bicarakan dengan layanan pendampingan sebelum menghapusnya, dan sementara itu simpan hal-hal pribadi di dalam profil kerja.</string>
+    <string name="exposure_personal_kb">Keyboard pribadi Anda</string>
+    <string name="exposure_screen_block">Berbagi layar hanya melihat hitam di aplikasi kerja</string>
+    <string name="exposure_screen_block_desc">Berbagi layar, perekaman, dan screenshot tidak bisa menangkap aplikasi kerja.</string>
+    <string name="exposure_widgets">Widget kerja di layar utama pribadi</string>
+    <string name="exposure_widgets_some">Diizinkan untuk %1$s</string>
+    <string name="exposure_calendar">Kalender kerja di aplikasi pribadi</string>
+    <string name="exposure_calendar_none">Aplikasi kalender pribadi tidak bisa menampilkan acara kerja</string>
+    <string name="exposure_calendar_shared">Aplikasi kalender pribadi boleh menampilkan acara kerja</string>
+    <string name="exposure_calendar_hide">Sembunyikan</string>
+    <string name="exposure_calendar_hide_desc">Tidak ada aplikasi pribadi yang bisa menampilkan acara dari kalender kerja.</string>
+    <string name="exposure_contacts_state">Bisa dicari dari aplikasi pribadi: %1$s. Nama pada panggilan masuk: %2$s. Dibagikan ke mobil: %3$s.</string>
+    <string name="exposure_connected">Aplikasi kerja dan pribadi yang terhubung</string>
+    <string name="exposure_connected_none">Tidak ada aplikasi yang boleh terhubung antarprofil</string>
+
+    <!-- Peringatan spyware dan akses jarak jauh -->
+    <string name="exposure_alert">Peringatan spyware dan akses jarak jauh</string>
+    <string name="exposure_alert_switch">Beri tahu saya</string>
+    <string name="exposure_alert_switch_desc">Memberi tahu Anda saat aplikasi mendapat aksesibilitas, akses notifikasi, hak admin perangkat, atau menjadi keyboard, dan saat aplikasi berbagi layar atau stalkerware yang dikenal dipasang.</string>
+    <string name="exposure_check_now">Periksa sekarang</string>
+    <string name="exposure_last_check">Pemeriksaan terakhir: %1$s</string>
+    <string name="exposure_never_checked">Belum diperiksa</string>
+    <string name="exposure_checking">Memeriksa…</string>
+    <string name="exposure_nothing_new">Tidak ada yang baru sejak pemeriksaan terakhir.</string>
+    <string name="exposure_new_found">Baru sejak pemeriksaan terakhir: %1$s. Buka \"Siapa yang mengintip\" untuk detailnya.</string>
+    <string name="exposure_stalker">Cocokkan dengan daftar stalkerware</string>
+    <string name="exposure_stalker_desc">Membandingkan aplikasi Anda dengan daftar publik stalkerware (diunduh dari github.com)</string>
+    <string name="exposure_stalker_updated">Diambil %2$s, entri: %1$d. Ketuk untuk mengambilnya lagi dan memeriksa.</string>
+    <string name="exposure_stalker_confirm">Shelter mengunduh daftar publik dari asosiasi Echap dari github.com dan membandingkannya dengan aplikasi di ponsel ini, berdasarkan nama dan sertifikat penandatanganan. Tidak ada data tentang ponsel Anda yang dikirim. Daftarnya disimpan, jadi peringatan bisa memakainya nanti tanpa online.</string>
+    <string name="exposure_stalker_go">Unduh dan periksa</string>
+    <string name="exposure_stalker_running">Mengambil daftar dan memeriksa aplikasi Anda…</string>
+    <string name="exposure_stalker_clean">Tidak ada aplikasi Anda di daftar stalkerware. Entri yang dibandingkan: %1$d.</string>
+    <string name="exposure_stalker_found">Ada di daftar stalkerware: %1$s.\n\nMenghapusnya bisa memberi tahu orang yang memasangnya. Jika Anda mungkin dalam bahaya, bicarakan dulu dengan layanan pendampingan.</string>
+    <string name="exposure_list_failed">Tidak bisa mengambil daftar: %1$s</string>
+    <string name="exposure_events">Beri tahu aplikasi otomatisasi apa yang ditemukan</string>
+    <string name="exposure_events_desc">Aplikasi otomatisasi seperti MacroDroid mendapat peristiwa berisi nama setiap temuan baru, dan nama temuan stalkerware jika mereka memintanya. Nonaktif: mereka hanya tahu jumlah temuannya.</string>
+    <string name="exposure_events_confirm">Peristiwa otomatisasi adalah pesan yang bisa diterima setiap aplikasi di ponsel ini, termasuk spyware. Jika ini aktif, aplikasi yang ditemukan peringatan bisa tahu bahwa Shelter menemukannya, lalu memberi tahu orang yang memasangnya.\n\nAktifkan ini hanya jika otomatisasi harus bereaksi pada nama temuan.</string>
+    <string name="exposure_alert_note">Peringatan berupa notifikasi: siapa pun yang memegang ponsel Anda mungkin melihatnya. Aplikasi di daftar stalkerware baru diperiksa setelah Anda mengambil daftarnya sekali.</string>
+    <string name="exposure_alert_channel">Peringatan keamanan</string>
+    <string name="exposure_alert_open">Buka Shelter</string>
+    <string name="exposure_alert_a11y_title">%1$s sekarang bisa melihat dan mengendalikan layar Anda</string>
+    <string name="exposure_alert_a11y_text">Aplikasi ini diberi akses aksesibilitas, yang juga menjangkau aplikasi kerja. Jika Anda tidak mengaktifkannya sendiri, buka setelan Aksesibilitas dan nonaktifkan.</string>
+    <string name="exposure_alert_listener_title">%1$s sekarang bisa membaca notifikasi Anda</string>
+    <string name="exposure_alert_listener_text">Akses notifikasi menampilkan teks setiap notifikasi, termasuk notifikasi kerja kecuali Shelter menjauhkannya. Jika Anda tidak mengizinkannya, nonaktifkan.</string>
+    <string name="exposure_alert_admin_title">%1$s menjadi aplikasi admin perangkat</string>
+    <string name="exposure_alert_admin_text">Aplikasi admin perangkat bisa mengunci ponsel, melihat percobaan buka kunci yang gagal, dan menolak dihapus. Spyware memakai ini. Jika Anda tidak menyiapkannya, hapus di Aplikasi admin perangkat.</string>
+    <string name="exposure_alert_ime_title">Keyboard baru: %1$s</string>
+    <string name="exposure_alert_ime_text">Keyboard melihat semua yang Anda ketik dengannya. Jika Anda tidak menambahkannya, nonaktifkan di setelan keyboard.</string>
+    <string name="exposure_alert_remote_title">Aplikasi berbagi layar terpasang: %1$s</string>
+    <string name="exposure_alert_remote_text">Aplikasi akses jarak jauh memungkinkan orang lain melihat atau mengendalikan ponsel ini. Bank dan layanan bantuan tidak memerlukannya; penipulah yang memintanya. Jika seseorang di telepon menyuruh Anda memasangnya, tutup teleponnya dan copot aplikasinya.</string>
+    <string name="exposure_alert_stalker_title">%1$s adalah stalkerware yang dikenal</string>
+    <string name="exposure_alert_stalker_text">Aplikasi ini ada di daftar publik stalkerware sebagai %1$s. Menghapusnya bisa memberi tahu orang yang memasangnya: jika Anda mungkin dalam bahaya, bicarakan dulu dengan layanan pendampingan.</string>
+    <string name="exposure_alert_hidden">Aplikasi ini tidak punya ikon di layar utama, cara spyware bersembunyi.</string>
+
+    <!-- Penjaga keyboard -->
+    <string name="exposure_kb">Penjaga keyboard</string>
+    <string name="exposure_kb_current">Keyboard kerja</string>
+    <string name="exposure_kb_none">Belum ada keyboard yang aktif di profil kerja</string>
+    <string name="exposure_kb_online">%1$s, bisa menjangkau internet</string>
+    <string name="exposure_kb_offline">%1$s, tanpa akses internet</string>
+    <string name="exposure_kb_guard">Hanya keyboard yang diizinkan</string>
+    <string name="exposure_kb_guard_desc">Hanya keyboard pilihan Anda yang bisa dipakai di dalam profil kerja. Keyboard bawaan ponsel selalu bisa.</string>
+    <string name="exposure_kb_allowed">Keyboard yang diizinkan</string>
+    <string name="exposure_kb_allowed_desc">Ubah keyboard mana yang boleh dipakai aplikasi kerja</string>
+    <string name="exposure_kb_pick_title">Diizinkan selain bawaan ponsel (%1$s)</string>
+    <string name="exposure_kb_has_internet">online</string>
+    <string name="exposure_kb_no_others">Tidak ada keyboard lain di profil kerja. Jika penjaga aktif, hanya keyboard bawaan ponsel (%1$s) yang bisa dipakai di sana, dan keyboard yang dipasang nanti tidak bisa dipakai sampai Anda mengizinkannya.</string>
+    <string name="exposure_kb_guard_apply">Terapkan</string>
+    <string name="exposure_kb_guard_failed">Keyboard ini aktif di profil kerja, jadi Android ingin keyboard ini diizinkan. Nonaktifkan dulu di sana, atau izinkan: %1$s</string>
+    <string name="exposure_kb_open_settings">Buka setelan keyboard</string>
+    <string name="exposure_kb_note">Sebagian besar keyboard cloud mengirim ketikan Anda ke server mereka. Keyboard tanpa akses internet menjaga ketikan kerja tetap di ponsel. Ketuk \"Keyboard kerja\" untuk memilih keyboard yang dipakai aplikasi kerja.</string>
+
+    <!-- AI dan streaming layar -->
+    <string name="exposure_ai">AI dan streaming layar</string>
+    <string name="exposure_ai_assist">Jauhkan asisten dari layar kerja</string>
+    <string name="exposure_ai_assist_desc">Circle to Search dan asisten tidak bisa membaca isi aplikasi kerja. Screenshot tetap berfungsi.</string>
+    <string name="exposure_ai_capture">Fitur pintar sistem tidak membaca layar</string>
+    <string name="exposure_ai_capture_desc">Kecerdasan di perangkat milik Android tidak menerima isi aplikasi kerja.</string>
+    <string name="exposure_ai_suggestions">Tanpa saran dari layar kerja</string>
+    <string name="exposure_ai_suggestions_desc">Saran yang dibuat dari isi layar (misalnya teks di gambar) tetap nonaktif di aplikasi kerja.</string>
+    <string name="exposure_ai_notif_stream">Jangan streaming notifikasi kerja</string>
+    <string name="exposure_ai_notif_stream_desc">Notifikasi kerja tidak dikirim ke laptop atau Chromebook yang tertaut ke ponsel ini.</string>
+    <string name="exposure_ai_app_stream">Jangan streaming aplikasi kerja</string>
+    <string name="exposure_ai_app_stream_desc">Aplikasi kerja tidak bisa dibuka di laptop atau Chromebook yang tertaut ke ponsel ini.</string>
+    <string name="exposure_ai_functions">Jauhkan agen AI dari aplikasi kerja</string>
+    <string name="exposure_ai_functions_desc">Agen di sisi pribadi tidak bisa memakai tindakan yang ditawarkan aplikasi kerja untuk agen AI.</string>
+    <string name="exposure_a11y_lock">Kunci aksesibilitas</string>
+    <string name="exposure_a11y_lock_desc">Tidak ada layanan aksesibilitas baru yang bisa diaktifkan di mana pun di ponsel, kecuali milik sistem. Spyware, trojan perbankan, dan sebagian agen AI memerlukannya.</string>
+    <string name="exposure_a11y_lock_none_on">Saat ini tidak ada layanan aksesibilitas di luar sistem yang aktif.</string>
+    <string name="exposure_a11y_lock_some_on">Layanan ini tetap diizinkan karena sedang aktif: %1$s.</string>
+    <string name="exposure_a11y_lock_confirm">Android menerapkan kunci ini ke seluruh ponsel, termasuk sisi pribadi: aplikasi yang Anda pasang nanti tidak bisa mendapat aksesibilitas (misalnya pengelola sandi, aplikasi gestur, atau aplikasi otomatisasi) sampai Anda menonaktifkan kuncinya di sini.\n\n%1$s</string>
+    <string name="exposure_a11y_lock_failed">Android menolak kunci karena ada layanan aksesibilitas aktif yang tidak ada di daftar. Nonaktifkan layanan yang tidak Anda perlukan, lalu coba lagi.</string>
+    <string name="exposure_ai_note">Setiap sakelar hanya berlaku untuk aplikasi kerja (kunci aksesibilitas untuk seluruh ponsel). Memblokir fitur pintar sistem juga menghentikan pemindaian penipuan Android untuk aplikasi kerja.</string>
+
+    <!-- Periksa sendiri -->
+    <string name="exposure_yourself">Periksa sendiri</string>
+    <string name="exposure_leaks">Cek kebocoran</string>
+    <string name="exposure_leaks_desc">Tempat Shelter atau profil kerja ketahuan, dengan perbaikan untuk masing-masing</string>
+    <string name="exposure_plan">Rencana keselamatan</string>
+    <string name="exposure_plan_desc">Daftar periksa terpandu untuk ruang yang lebih aman saat ada yang mungkin mengawasi ponsel Anda</string>
+
+    <!-- Cek kebocoran -->
+    <string name="exposure_leaks_intro">Bagaimana orang yang melihat ponsel ini bisa tahu bahwa ada Shelter atau profil kerja. Setiap baris menunjukkan keadaannya sekarang; ketuk baris yang membocorkannya untuk memperbaikinya.</string>
+    <string name="exposure_fine">Aman</string>
+    <string name="exposure_gives_away">Membocorkan</string>
+    <string name="exposure_leaks_screen">Di layar utama</string>
+    <string name="exposure_leak_icon">Ikon Shelter</string>
+    <string name="exposure_leak_icon_ok">Shelter disamarkan di layar utama</string>
+    <string name="exposure_leak_icon_bad">Nama dan ikon asli Shelter tampil di layar utama. Ketuk untuk menyamarkannya sebagai kalkulator yang berfungsi.</string>
+    <string name="exposure_leak_lock">Membuka Shelter</string>
+    <string name="exposure_leak_lock_ok">Shelter meminta buka kunci Anda dulu</string>
+    <string name="exposure_leak_lock_bad">Siapa pun yang memegang ponsel bisa membuka Shelter dan melihat aplikasi kerja Anda. Ketuk untuk menambahkan kunci.</string>
+    <string name="exposure_leak_widgets">Widget Shelter</string>
+    <string name="exposure_leak_widgets_ok">Tidak ada widget Shelter di layar utama</string>
+    <plurals name="exposure_leak_widgets_bad">
+        <item quantity="other">%d widget Shelter di layar utama menampilkan aplikasi kerja atau mode</item>
+    </plurals>
+    <string name="exposure_leak_widgets_fix">Tekan lama setiap widget Shelter di layar utama lalu hapus. Aplikasi kerja Anda tetap di tempatnya.</string>
+    <string name="exposure_leak_shortcuts">Pintasan ke aplikasi kerja</string>
+    <string name="exposure_leak_shortcuts_ok">Tidak ada pintasan ke aplikasi kerja di layar utama</string>
+    <plurals name="exposure_leak_shortcuts_bad">
+        <item quantity="other">%d pintasan ke aplikasi kerja di layar utama</item>
+    </plurals>
+    <string name="exposure_leak_shortcuts_fix">Tekan lama setiap pintasan di layar utama lalu hapus. Aplikasinya tetap ada di profil kerja.</string>
+    <string name="exposure_leak_apps">Aplikasi kerja di laci aplikasi</string>
+    <string name="exposure_leak_apps_ok">Semua aplikasi kerja dibekukan, jadi tidak ada yang tampil di laci aplikasi atau di pencarian</string>
+    <plurals name="exposure_leak_apps_bad">
+        <item quantity="other">%d aplikasi kerja tidak dibekukan, jadi tampil di laci aplikasi dan di pencarian</item>
+    </plurals>
+    <string name="exposure_leak_apps_fix">Bekukan sekarang semua aplikasi yang Anda pasang di profil kerja? Aplikasi itu hilang dari laci aplikasi sampai Anda mencairkannya di Shelter. Bekukan Otomatis bisa melakukan ini setiap kali Anda keluar dari aplikasi.</string>
+    <string name="exposure_freeze_all">Bekukan semua</string>
+    <string name="exposure_leaks_notifications">Notifikasi</string>
+    <string name="exposure_leak_lockscreen">Notifikasi kerja di layar kunci</string>
+    <string name="exposure_leak_lockscreen_ok">Layar kunci menunjukkan ada yang masuk, bukan isinya</string>
+    <string name="exposure_leak_lockscreen_bad">Layar kunci menampilkan isi notifikasi kerja. Ketuk untuk menyembunyikan isinya.</string>
+    <string name="exposure_leak_relay">Salinan notifikasi kerja</string>
+    <string name="exposure_leak_relay_ok">Notifikasi kerja tetap di profil kerja</string>
+    <string name="exposure_leak_relay_bad">Shelter menyalin notifikasi kerja ke sisi pribadi, tempat aplikasi pribadi bisa membacanya. Ketuk untuk menghentikan salinannya.</string>
+    <string name="exposure_leak_own">Notifikasi Shelter sendiri</string>
+    <string name="exposure_leak_own_off">Shelter tidak menampilkan notifikasi</string>
+    <string name="exposure_leak_own_on">Shelter mungkin menampilkan notifikasi (pembaruan, peringatan, kode). Ketuk untuk memilih tampilannya di layar kunci.</string>
+    <string name="exposure_leaks_shared">Dibagikan ke sisi pribadi</string>
+    <string name="exposure_leak_screenshots">Screenshot kerja</string>
+    <string name="exposure_leak_screenshots_ok">Screenshot aplikasi kerja tetap di profil kerja</string>
+    <string name="exposure_leak_screenshots_bad">Screenshot aplikasi kerja disalin ke galeri pribadi Anda. Ketuk untuk menonaktifkan penyalinan.</string>
+    <string name="exposure_leak_screenshots_fix">Nonaktifkan \"%1$s\"</string>
+    <string name="exposure_leak_callerid">Nama pada panggilan masuk</string>
+    <string name="exposure_leak_callerid_ok">Panggilan tidak menampilkan nama yang hanya tersimpan di profil kerja</string>
+    <string name="exposure_leak_callerid_bad">Panggilan masuk menampilkan nama kontak kerja. Ketuk untuk menyembunyikannya.</string>
+    <string name="exposure_leak_search">Kontak kerja di aplikasi pribadi</string>
+    <string name="exposure_leak_search_ok">Aplikasi pribadi tidak bisa menemukan kontak kerja</string>
+    <string name="exposure_leak_search_bad">Aplikasi pribadi (telepon, pesan) bisa menemukan kontak kerja. Ketuk untuk menghentikannya.</string>
+    <string name="exposure_leak_search_done">Selesai. Aplikasi pribadi tidak bisa lagi mencari kontak kerja.</string>
+    <string name="exposure_leaks_cannot">Yang selalu ditampilkan Android</string>
+    <string name="exposure_leaks_cannot_desc">Shelter tidak bisa menyembunyikan ini: tab Kerja atau lencana koper di laci aplikasi selama aplikasi kerja tidak dibekukan, kotak Aplikasi kerja di Setelan Cepat, profil kerja di Setelan (akun, penyimpanan, baterai), dan lencana koper pada notifikasi kerja. Menjeda profil kerja menyembunyikan sebagian besar hal itu selama profil dijeda.</string>
+
+    <!-- Rencana keselamatan -->
+    <string name="exposure_plan_intro">Langkah-langkah untuk membangun ruang yang lebih aman di profil kerja saat seseorang mungkin mengawasi sisi pribadi. Shelter memeriksa sendiri apa yang bisa diperiksanya; centang sisanya sambil jalan.</string>
+    <string name="exposure_plan_caution">Menghapus spyware atau mengubah setelan bisa memberi tahu orang yang mengawasi Anda. Layanan pendampingan menyarankan untuk merencanakannya bersama mereka dulu. Dalam keadaan darurat, hubungi nomor darurat setempat.</string>
+    <string name="exposure_plan_done">Selesai</string>
+    <string name="exposure_plan_todo">Perlu dilakukan</string>
+    <string name="exposure_plan_mark_done">Tandai selesai</string>
+    <string name="exposure_plan_mark_todo">Belum selesai</string>
+    <string name="exposure_plan_lock">Kunci profil</string>
+    <string name="exposure_plan_own_lock">PIN sendiri</string>
+    <string name="exposure_plan_own_lock_why">Profil kerja punya kunci sendiri, berbeda dari kunci ponsel, jadi tahu PIN ponsel saja tidak cukup</string>
+    <string name="exposure_plan_lockscreen">Tidak ada apa pun di layar kunci</string>
+    <string name="exposure_plan_lockscreen_why">Notifikasi kerja tidak menampilkan isinya selama ponsel terkunci</string>
+    <string name="exposure_plan_listeners">Tidak ada yang ikut membaca</string>
+    <string name="exposure_plan_listeners_why">Aplikasi pribadi dengan akses notifikasi tidak bisa membaca notifikasi kerja</string>
+    <string name="exposure_plan_hide">Cara cepat bersembunyi</string>
+    <string name="exposure_plan_hide_why">Anda tahu cara membuat profil menghilang dengan cepat</string>
+    <string name="exposure_plan_hide_how">Pilih satu dan coba sekarang: kotak Aplikasi kerja di Setelan Cepat menjeda seluruh profil; mengguncang ponsel membekukan aplikasi kerja; penyamaran kalkulator menyembunyikan Shelter sendiri.</string>
+    <string name="exposure_plan_hide_open">Penyamaran dan guncang</string>
+    <string name="exposure_plan_watch">Siapa yang mengawasi</string>
+    <string name="exposure_plan_spyware">Periksa spyware</string>
+    <string name="exposure_plan_spyware_ok">Tidak ada aplikasi di luar sistem yang bisa mengintip dari sisi pribadi</string>
+    <plurals name="exposure_plan_spyware_some">
+        <item quantity="other">%d aplikasi di sisi pribadi bisa mengintip. Lihat dulu sebelum Anda mengubah apa pun.</item>
+    </plurals>
+    <string name="exposure_plan_location">Berbagi lokasi</string>
+    <string name="exposure_plan_location_why">Tidak ada yang mengikuti lokasi Anda lewat sisi pribadi</string>
+    <string name="exposure_plan_location_how">Periksa siapa yang bisa melihat keberadaan Anda: berbagi lokasi di Google Maps, Find My Device, atau aplikasi keluarga dan pelacak lain, serta akun bersama yang menyimpan riwayat lokasi. Menonaktifkannya bisa disadari orang; putuskan dengan mengingat rencana Anda.</string>
+    <string name="exposure_plan_accounts_title">Akun</string>
+    <string name="exposure_plan_accounts">Akun baru</string>
+    <string name="exposure_plan_accounts_why">Profil memakai akun yang hanya Anda ketahui</string>
+    <string name="exposure_plan_accounts_how">Buat akun email baru dengan sandi yang tidak diketahui orang lain, dan tambahkan hanya di dalam profil kerja. Pakai akun itu untuk aplikasi di sana, dan aktifkan verifikasi 2 langkah dengan sesuatu yang hanya Anda pegang.</string>
+    <string name="exposure_plan_cloud">Tanpa cloud bersama</string>
+    <string name="exposure_plan_cloud_why">Foto, pesan, dan cadangan profil tidak masuk ke akun bersama</string>
+    <string name="exposure_plan_cloud_how">Jangan masuk ke akun bersama keluarga atau pasangan di dalam profil, dan jangan mencadangkan aplikasi kerja ke akun yang bisa dibuka orang lain. Shelter menjaga pencadangan Android untuk profil kerja tetap nonaktif kecuali Anda mengaktifkannya.</string>
+    <string name="exposure_plan_help">Bantuan</string>
+    <string name="exposure_plan_support">Bicara dengan orang yang bisa membantu</string>
+    <string name="exposure_plan_support_why">Layanan pendampingan tahu apa yang aman dalam situasi Anda</string>
+    <string name="exposure_plan_support_how">Pendamping membantu menyusun rencana keselamatan teknologi dan menangani spyware, serta tahu apa yang harus dilakukan jika menghapusnya bisa memperburuk keadaan. Proyek Safety Net dari NNEDV punya rencana untuk memulai.</string>
+    <string name="exposure_plan_support_open">Buka panduan</string>
+    <string name="exposure_plan_support_note">Panduan terbuka di browser Anda, yang riwayatnya mungkin terlihat oleh orang lain. Agar tetap pribadi, ketik alamatnya di browser di dalam profil kerja: %1$s</string>
+
+    <!-- Sandi dan kunci sandi -->
+    <string name="exposure_pw">Sandi dan kunci sandi</string>
+    <string name="exposure_pw_autofill">Pengelola sandi boleh mengisi di aplikasi kerja</string>
+    <string name="exposure_pw_autofill_desc">Nonaktifkan untuk menjauhkan isi otomatis dari profil kerja sepenuhnya.</string>
+    <string name="exposure_pw_passkeys">Penyedia kunci sandi dan sandi</string>
+    <string name="exposure_pw_any">Penyedia apa pun boleh dipakai di profil kerja</string>
+    <string name="exposure_pw_only">Hanya %1$s dan bawaan ponsel</string>
+    <string name="exposure_pw_only_system">Hanya penyedia bawaan ponsel</string>
+    <string name="exposure_pw_blocked">Diblokir: %1$s</string>
+    <string name="exposure_pw_mode_any">Penyedia apa pun</string>
+    <string name="exposure_pw_mode_only">Hanya yang saya pilih (dan bawaan ponsel)</string>
+    <string name="exposure_pw_mode_block">Blokir yang saya pilih</string>
+    <string name="exposure_pw_pick_only">Penyedia yang diizinkan</string>
+    <string name="exposure_pw_pick_block">Penyedia yang diblokir</string>
+    <string name="exposure_pw_none_installed">Tidak ada penyedia lain yang terpasang di profil kerja. Izinkan hanya penyedia bawaan ponsel?</string>
+    <string name="exposure_pw_none_to_block">Tidak ada penyedia yang terpasang di profil kerja, jadi tidak ada yang perlu diblokir.</string>
+    <string name="exposure_pw_settings">Layanan isi otomatis profil kerja</string>
+    <string name="exposure_pw_settings_desc">Pilih pengelola sandi yang mengisi di aplikasi kerja</string>
+
+    <!-- Jaringan lokal -->
+    <string name="exposure_ln">Jaringan lokal</string>
+    <string name="exposure_ln_switch">Jauhkan aplikasi kerja dari jaringan rumah</string>
+    <string name="exposure_ln_switch_desc">Aplikasi kerja tidak boleh menemukan atau berkomunikasi dengan perangkat di Wi-Fi Anda (kamera, TV, printer). Berlaku untuk aplikasi yang meminta izin jaringan lokal Android 17, sekarang dan nanti.</string>
+    <string name="exposure_ln_count">Aplikasi yang ditolak sejauh ini: %1$d</string>
+
+    <!-- Kontak kerja -->
+    <string name="exposure_contacts">Kontak kerja</string>
+    <string name="exposure_contacts_search">Aplikasi pribadi boleh mencari kontak kerja</string>
+    <string name="exposure_contacts_search_desc">Aplikasi telepon dan pesan di sisi pribadi bisa menemukan kontak yang tersimpan di profil kerja.</string>
+    <string name="exposure_contacts_callerid">Tampilkan nama kerja pada panggilan masuk</string>
+    <string name="exposure_contacts_callerid_desc">Panggilan menampilkan nama yang hanya tersimpan di profil kerja.</string>
+    <string name="exposure_contacts_car">Bagikan kontak kerja ke mobil</string>
+    <string name="exposure_contacts_car_desc">Perangkat mobil dan perangkat Bluetooth lain boleh membaca kontak kerja.</string>
+    <string name="exposure_contacts_apps">Pengecualian untuk aplikasi tertentu</string>
+    <string name="exposure_contacts_search_apps">Aplikasi yang tetap boleh mencari</string>
+    <string name="exposure_contacts_search_apps_desc">Saat pencarian dinonaktifkan, aplikasi pribadi ini tetap boleh mencari kontak kerja</string>
+    <string name="exposure_contacts_callerid_apps">Aplikasi yang tetap boleh menampilkan nama</string>
+    <string name="exposure_contacts_callerid_apps_desc">Saat nama pada panggilan dinonaktifkan, aplikasi pribadi ini tetap boleh menampilkannya</string>
+    <string name="exposure_contacts_apps_some">Tetap diizinkan: %1$s</string>
+    <string name="exposure_contacts_apps_note">Pilih aplikasi telepon untuk melihat nama kerja pada panggilan, dan aplikasi telepon atau pesan untuk menemukan kontak kerja. Pengecualian hanya berlaku saat sakelar yang sesuai nonaktif: pencarian, atau nama pada panggilan.</string>
+    <string name="exposure_phone_app">aplikasi telepon</string>
+    <string name="exposure_sms_app">aplikasi pesan</string>
+    <string name="exposure_no_personal_apps">Tidak ada aplikasi pribadi yang ditemukan.</string>
+    <string name="exposure_leak_callerid_some">Hanya aplikasi pilihan Anda yang menampilkan nama kerja pada panggilan: %1$s</string>
+    <string name="exposure_leak_search_some">Hanya aplikasi pilihan Anda yang bisa menemukan kontak kerja: %1$s</string>
+
+    <!-- Notifikasi samaran -->
+    <string name="exposure_disguise">Notifikasi samaran</string>
+    <string name="exposure_disguise_apps">Aplikasi yang disamarkan</string>
+    <string name="exposure_disguise_apps_desc">Pilih aplikasi kerja yang notifikasinya hanya boleh berbunyi \"Pesan baru\"</string>
+    <string name="exposure_disguise_title">Pesan baru</string>
+    <string name="exposure_disguise_channel">Notifikasi samaran</string>
+    <string name="exposure_disguise_channel_quiet">Notifikasi samaran, senyap</string>
+    <string name="exposure_disguise_access">Beri Shelter akses notifikasi</string>
+    <string name="exposure_disguise_access_desc">Shelter memerlukannya di profil kerja untuk menukar notifikasi ini. Sampai saat itu, notifikasi tampil apa adanya.</string>
+    <string name="exposure_disguise_post">Izinkan Shelter menampilkan notifikasi di profil kerja</string>
+    <string name="exposure_disguise_post_desc">Shelter sendiri yang menampilkan salinan netralnya. Sampai diizinkan, notifikasi ini tampil apa adanya.</string>
+    <string name="exposure_disguise_note">Shelter menukar setiap notifikasi dari aplikasi ini dengan \"Pesan baru\" yang netral dan membuka tempat yang sama. Notifikasi yang sedang berlangsung, panggilan, dan alarm tetap seperti semula. Salinannya tidak punya tombol balas, dan tidak disalin ke sisi pribadi, jam tangan, atau riwayat. Aplikasi yang Anda bisukan atau masukkan ke rangkuman diurus oleh fitur itu. Tidak ada yang hilang: jika Shelter tidak bisa menampilkan salinannya, notifikasi tetap seperti aslinya.</string>
+
+    <!-- Teks pendek di layar (max N = batas karakter) -->
+
+    <!-- Siapa yang mengintip: kartu di atas -->
+    <string name="exposure_lead">Lihat aplikasi mana yang bisa mengintip aplikasi kerja Anda, dan tutup celahnya.</string>
+    <plurals name="exposure_status_n">
+        <item quantity="other">%d aplikasi bisa mengintip</item>
+    </plurals>
+    <string name="exposure_status_none">Tak ada aplikasi yang bisa mengintip</string>
+    <string name="exposure_hero_see">Lihat</string>
+    <string name="exposure_yourself_status">Cek kebocoran dan rencana keselamatan</string>
+
+    <!-- Siapa yang mengintip: teks baris yang lebih pendek -->
+    <plurals name="exposure_check_some_short">
+        <item quantity="other">%d aplikasi di sisi pribadi bisa mengintip</item>
+    </plurals>
+    <string name="exposure_alert_switch_desc_short">Memberi tahu saat aplikasi bisa mengintip, atau spyware datang</string>
+    <string name="exposure_stalker_short">Cek daftar stalkerware</string>
+    <string name="exposure_stalker_desc_short">Membandingkan aplikasi Anda dengan daftar publik stalkerware</string>
+    <plurals name="exposure_stalker_updated_short">
+        <item quantity="other">Daftar diambil %2$s · %1$d entri</item>
+    </plurals>
+    <string name="exposure_events_short">Kirim nama ke otomatisasi</string>
+    <string name="exposure_events_desc_short">Aplikasi otomatisasi dapat nama tiap temuan. Nonaktif: jumlahnya saja.</string>
+    <string name="exposure_scam_switch_desc_short">Tutupi aplikasi kerja saat berbagi layar, blokir pemasangan berisiko</string>
+    <string name="exposure_banking_freeze_desc_short">Saat seseorang mendesak Anda membuka bank sambil melihat layar</string>
+    <string name="exposure_kb_guard_desc_short">Aplikasi kerja hanya bisa memakai keyboard pilihan Anda</string>
+    <string name="exposure_a11y_lock_desc_short">Tak ada layanan aksesibilitas baru di seluruh ponsel</string>
+    <string name="exposure_ai_capture_short">Fitur pintar tak membaca layar</string>
+    <string name="exposure_ai_functions_short">Tanpa agen AI di aplikasi kerja</string>
+    <string name="exposure_ai_assist_desc_short">Circle to Search dan asisten tak bisa membaca aplikasi kerja</string>
+    <string name="exposure_ai_capture_desc_short">AI bawaan Android tidak mendapat apa pun dari aplikasi kerja</string>
+    <string name="exposure_ai_suggestions_desc_short">Tanpa saran dari isi aplikasi kerja</string>
+    <string name="exposure_ai_notif_stream_desc_short">Notifikasi kerja tidak dikirim ke laptop yang tertaut</string>
+    <string name="exposure_ai_app_stream_desc_short">Aplikasi kerja tidak bisa dibuka di laptop yang tertaut</string>
+    <string name="exposure_ai_functions_desc_short">Agen AI di sisi pribadi tak bisa memakai tindakan aplikasi kerja</string>
+    <string name="exposure_disguise_access_desc_short">Diperlukan untuk menukar notifikasi ini dengan yang netral</string>
+    <string name="exposure_disguise_post_short">Izinkan notifikasi Shelter</string>
+    <string name="exposure_disguise_post_desc_short">Diperlukan untuk menampilkan salinan netral</string>
+    <string name="exposure_leaks_desc_short">Tempat Shelter atau profil kerja ketahuan</string>
+    <string name="exposure_plan_desc_short">Daftar periksa saat ada yang mungkin mengawasi ponsel Anda</string>
+    <string name="exposure_pw_autofill_short">Isi otomatis di aplikasi kerja</string>
+    <string name="exposure_pw_settings_short">Layanan isi otomatis kerja</string>
+    <string name="exposure_ln_switch_short">Jauhkan dari jaringan rumah</string>
+    <string name="exposure_ln_switch_desc_short">Aplikasi kerja tak bisa menjangkau kamera, TV, printer di Wi-Fi Anda</string>
+    <string name="exposure_contacts_search_short">Kontak kerja di aplikasi pribadi</string>
+    <string name="exposure_contacts_search_desc_short">Telepon dan pesan pribadi bisa menemukan kontak kerja</string>
+    <string name="exposure_contacts_callerid_short">Nama kerja pada panggilan masuk</string>
+    <string name="exposure_contacts_search_apps_desc_short">Aplikasi pribadi yang tetap boleh mencari meski ini nonaktif</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">Aplikasi pribadi yang tetap boleh menampilkan nama meski ini nonaktif</string>
+
+    <!-- Siapa yang mengintip, daftar lengkap -->
+    <string name="exposure_check_lead">Aplikasi yang bisa mengintip aplikasi kerja Anda, dan cara menutup setiap pintunya.</string>
+    <string name="exposure_fix_listeners_short">Rahasiakan notifikasi kerja</string>
+    <string name="exposure_fix_listeners_desc_short">Aplikasi pribadi tak bisa lagi membaca notifikasi kerja</string>
+    <string name="exposure_screen_block_short">Aplikasi kerja tak bisa direkam</string>
+    <string name="exposure_widgets_short">Widget kerja di layar utama</string>
+    <string name="exposure_contacts_state_short">Cari pribadi: %1$s · Nama panggilan: %2$s · Mobil: %3$s</string>
+    <string name="exposure_door_remote_desc_short">Memungkinkan orang lain melihat atau mengendalikan ponsel ini</string>
+
+    <!-- Cek kebocoran -->
+    <string name="exposure_leaks_lead">Bagaimana orang yang memegang ponsel Anda bisa tahu ada Shelter.</string>
+    <plurals name="exposure_leaks_status_n">
+        <item quantity="other">%d hal membocorkannya</item>
+    </plurals>
+    <string name="exposure_leaks_status_none">Tak ada yang membocorkannya</string>
+    <string name="exposure_leak_lockscreen_short">Notifikasi di layar kunci</string>
+    <string name="exposure_leak_icon_bad_short">Nama dan ikon asli Shelter tampil di layar utama</string>
+    <string name="exposure_leak_lock_bad_short">Siapa pun yang memegang ponsel bisa membuka Shelter</string>
+    <string name="exposure_leak_lockscreen_bad_short">Layar kunci menampilkan isi notifikasi kerja</string>
+    <string name="exposure_leak_relay_bad_short">Aplikasi pribadi bisa membaca salinan notifikasi kerja</string>
+    <string name="exposure_leak_own_on_short">Shelter mungkin menampilkan notifikasi: pembaruan, peringatan, kode</string>
+    <string name="exposure_leak_screenshots_bad_short">Screenshot kerja disalin ke galeri pribadi Anda</string>
+    <string name="exposure_leak_callerid_bad_short">Panggilan masuk menampilkan nama kontak kerja</string>
+    <string name="exposure_leak_search_bad_short">Aplikasi pribadi bisa menemukan kontak kerja</string>
+    <string name="exposure_leak_apps_ok_short">Semua aplikasi kerja dibekukan, tak ada yang tampil di laci aplikasi</string>
+    <plurals name="exposure_leak_apps_bad_short">
+        <item quantity="other">%d aplikasi kerja tidak dibekukan dan tampil di laci aplikasi</item>
+    </plurals>
+    <string name="exposure_leaks_cannot_row">Tak bisa disembunyikan Shelter</string>
+    <string name="exposure_leaks_cannot_row_desc">Tab Kerja, lencana koper, kotak Setelan Cepat, dan lainnya</string>
+
+    <!-- Rencana keselamatan -->
+    <string name="exposure_plan_lead">Langkah menuju ruang yang lebih aman saat seseorang mungkin mengawasi ponsel Anda.</string>
+</resources>

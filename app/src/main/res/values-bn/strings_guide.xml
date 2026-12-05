@@ -1,0 +1,548 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: "অঞ্চল, সেটআপ ও ভরসা"। Bengali. -->
+<resources>
+    <!-- ==== পেজ ==== -->
+    <string name="guide_intro">আপনার যা দরকার সেই মতো অফিস প্রোফাইল সেট আপ করুন, আপনার ফোন এটিকে চালু রাখে কি না দেখুন, আর Shelter নিজে কী করে তা জানুন।</string>
+    <string name="guide_goal_section">সেটআপ</string>
+    <string name="guide_packs_section">দেশ ও ভ্রমণ</string>
+    <string name="guide_phone_section">আপনার ফোন</string>
+    <string name="guide_keep_section">প্রোফাইলের মধ্যে শেয়ারিং</string>
+    <string name="guide_trust_section">ভরসা</string>
+    <string name="guide_never">কখনও না</string>
+    <string name="guide_unknown">অজানা</string>
+    <string name="guide_no_browser">এই লিঙ্ক খোলার মতো কোনো ব্রাউজার নেই</string>
+    <string name="guide_loading">লোড হচ্ছে…</string>
+    <string name="guide_lead">ধাপে ধাপে আপনার দরকার মতো Shelter সেট আপ করুন।</string>
+    <string name="guide_status_none">এখনও কোনো লক্ষ্য নেই</string>
+    <string name="guide_hero_continue">চালিয়ে যান</string>
+    <string name="guide_hero_choose">লক্ষ্য বাছুন</string>
+
+    <!-- ==== লক্ষ্য অনুযায়ী সেটআপ ==== -->
+    <string name="guide_goal">লক্ষ্য অনুযায়ী সেট আপ</string>
+    <string name="guide_goal_none">প্রোফাইলটি কীসের জন্য তা Shelter-কে বলুন, আর তার ধাপগুলো পান</string>
+    <plurals name="guide_goal_progress">
+        <item quantity="one">%1$s: %3$dটির মধ্যে %2$dটি ধাপ হয়েছে</item>
+        <item quantity="other">%1$s: %3$dটির মধ্যে %2$dটি ধাপ হয়েছে</item>
+    </plurals>
+    <string name="guide_goal_help_desc">প্রোফাইলটি কীসের জন্য? তার ধাপগুলো পান, কোনগুলো হয়ে গেছে তা-সহ</string>
+    <string name="guide_goal_intro">অফিস প্রোফাইলটি কীসের জন্য তা Shelter-কে বলুন। আপনি কয়েকটি ধাপের ছোট তালিকা পাবেন: কোনগুলো হয়ে গেছে তা দেখা যাবে, বাকিগুলো এক ট্যাপে।</string>
+    <string name="guide_goal_yours">আপনার লক্ষ্য</string>
+    <string name="guide_goal_choose">লক্ষ্য বাছুন</string>
+    <string name="guide_goal_choose_desc">যেকোনো সময় বদলাতে পারবেন; বদলালে কিছুই বাতিল হয় না</string>
+    <string name="guide_goal_steps">ধাপ</string>
+    <string name="guide_goal_done_of">%2$dটির মধ্যে %1$dটি হয়েছে। অন্য লক্ষ্য বাছতে ট্যাপ করুন।</string>
+    <string name="guide_goal_change">অন্য লক্ষ্য বাছতে ট্যাপ করুন।</string>
+    <string name="guide_goal_hint">• চিহ্ন দেওয়া ধাপে টিক দেওয়ার কিছু নেই: যখন খুশি দেখে নিন।</string>
+    <string name="guide_goal_strict_on">হয়ে গেছে: অফিস প্রোফাইলের নতুন অ্যাপ এখন ক্যামেরা, মাইক্রোফোন, লোকেশন ও পরিচিতির অনুমতি ছাড়াই শুরু হবে (“কড়া শুরু”)। অবিশ্বস্ত অ্যাপ পেজে এটি বন্ধ করতে পারেন।</string>
+    <string name="guide_goal_second">একটি অ্যাপের দ্বিতীয় অ্যাকাউন্ট</string>
+    <string name="guide_goal_second_desc">দ্বিতীয় WhatsApp, Telegram বা গেম, নিজস্ব কীবোর্ড ও পাসওয়ার্ড-সহ</string>
+    <string name="guide_goal_untrusted">যে অ্যাপে আমার ভরসা নেই</string>
+    <string name="guide_goal_untrusted_desc">এটিকে আপনার পরিচিতি, ছবি ও লোকেশন থেকে দূরে রাখুন</string>
+    <string name="guide_goal_kids">আমার বাচ্চাদের অ্যাপ</string>
+    <string name="guide_goal_kids_desc">বাচ্চাদের মোড, সীমা ও ঘুমের সময়, আলাদা একটি লক</string>
+    <string name="guide_goal_work">কাজ</string>
+    <string name="guide_goal_work_desc">অফিস অ্যাপ, নিজস্ব লক, অফিসের সময় ও বিজ্ঞপ্তি-সহ</string>
+    <string name="guide_goal_privacy">গোপনীয়তা</string>
+    <string name="guide_goal_privacy_desc">কম ট্র্যাকার, কম অনুমতি, গোপনীয়তা রাখে এমন কীবোর্ড</string>
+    <string name="guide_goal_explore">শুধু ঘুরে দেখছি</string>
+    <string name="guide_goal_explore_desc">অফিস প্রোফাইল কী করতে পারে, দেখার জন্য প্রথম কয়েকটি ধাপ</string>
+
+    <!-- একটি লক্ষ্যের চেকলিস্ট -->
+    <string name="guide_goal_lead">অফিস প্রোফাইলটি কী কাজে ব্যবহার করবেন?</string>
+    <string name="guide_goal_hero_change">লক্ষ্য বদলান</string>
+    <string name="guide_goal_next">পরের ধাপ</string>
+    <string name="guide_goal_todo">এখনও বাকি</string>
+    <string name="guide_goal_optional">ঐচ্ছিক</string>
+    <string name="guide_goal_done">হয়ে গেছে</string>
+    <plurals name="guide_goal_n_steps">
+        <item quantity="one">%dটি ধাপ</item>
+        <item quantity="other">%dটি ধাপ</item>
+    </plurals>
+    <string name="guide_goal_strict_on_short">আপনার জন্য চালু করা হয়েছে: নতুন অ্যাপ ক্যামেরা, মাইক্রোফোন বা লোকেশন পাবে না</string>
+    <string name="guide_goal_optional_note">এই ধাপগুলোতে টিক দেওয়ার কিছু নেই। যখন খুশি দেখে নিন।</string>
+
+    <string name="guide_step_dual">অ্যাপটি অফিস প্রোফাইলে ক্লোন করুন</string>
+    <string name="guide_step_dual_desc">দুটি অ্যাকাউন্ট: WhatsApp, Telegram ও অন্য অ্যাপ এক ট্যাপে</string>
+    <string name="guide_step_apps">অ্যাপগুলো অফিস প্রোফাইলে রাখুন</string>
+    <string name="guide_step_apps_desc">আপনার ব্যক্তিগত অ্যাপ থেকে ক্লোন করুন বা কোনো স্টোর থেকে ইনস্টল করুন</string>
+    <string name="guide_step_codes">যাচাইয়ের কোড</string>
+    <string name="guide_step_codes_desc">অফিস অ্যাপ SMS পড়তে পারে না: Shelter-কে আপনার ব্যক্তিগত মেসেজ থেকে কোড দেখাতে দিন</string>
+    <string name="guide_step_codes_desc_short">Shelter আপনার ব্যক্তিগত মেসেজ থেকে SMS কোড দেখায়</string>
+    <string name="guide_step_keyboard">অফিস প্রোফাইলে একটি কীবোর্ড</string>
+    <string name="guide_step_keyboard_desc">অফিস অ্যাপে আপনি যা টাইপ করেন, আপনার ব্যক্তিগত কীবোর্ড তা শেখে না। অফিস প্রোফাইলে একটি কীবোর্ড চালু করুন।</string>
+    <string name="guide_step_keyboard_desc_short">অফিস প্রোফাইলের ভেতরে একটি কীবোর্ড চালু করুন</string>
+    <string name="guide_step_keyboard_now">ব্যবহার হচ্ছে: %1$s</string>
+    <string name="guide_step_passwords">অফিস প্রোফাইলে একটি পাসওয়ার্ড ম্যানেজার</string>
+    <string name="guide_step_passwords_desc">আপনার পাসওয়ার্ড ম্যানেজার অফিস প্রোফাইলেও ইনস্টল করুন, তারপর এখানে সেটি বাছুন</string>
+    <string name="guide_step_passwords_desc_short">আপনার পাসওয়ার্ড ম্যানেজার অফিস প্রোফাইলেও রাখুন</string>
+    <string name="guide_step_notify">বিজ্ঞপ্তি</string>
+    <string name="guide_step_notify_desc">আপনার ঘড়িতে, মিউট করা অ্যাপ, ইতিহাস</string>
+    <string name="guide_step_battery">চালু রাখুন</string>
+    <string name="guide_step_battery_desc">যাতে মেসেজ সময়মতো আসে</string>
+    <string name="guide_step_quarantine">অ্যাপটিকে আলাদা করে রাখুন</string>
+    <string name="guide_step_quarantine_desc">কোয়ারেন্টাইন: অনুমতি প্রত্যাখ্যাত, শুধু খোলা থাকলে ইন্টারনেট, বেরোলেই ফ্রিজ</string>
+    <string name="guide_step_quarantine_desc_short">কোনো অনুমতি নেই, আর শুধু খোলা থাকলে অনলাইন</string>
+    <string name="guide_step_strict">নতুন অ্যাপের জন্য কড়া শুরু</string>
+    <string name="guide_step_strict_desc">নতুন অ্যাপ ক্যামেরা, মাইক্রোফোন, লোকেশন ও পরিচিতির অনুমতি ছাড়াই শুরু হয়</string>
+    <string name="guide_step_usage">কোন অফিস অ্যাপ খোলা, তা Shelter-কে দেখতে দিন</string>
+    <string name="guide_step_usage_desc">অ্যাপ থেকে বেরোলে সেটি ফ্রিজ করতে এটি লাগে</string>
+    <string name="guide_step_trackers">ট্র্যাকার খুঁজুন</string>
+    <string name="guide_step_trackers_desc">কোন অফিস অ্যাপে অ্যানালিটিক্স ও বিজ্ঞাপনের কিট আছে</string>
+    <string name="guide_step_kids">বাচ্চাদের মোড</string>
+    <string name="guide_step_kids_desc">আপনার বাচ্চারা যে অ্যাপগুলো ব্যবহার করতে পারে; শুধু আপনিই এটি থেকে বেরোতে পারেন</string>
+    <string name="guide_step_limits">সীমা ও ঘুমের সময়</string>
+    <string name="guide_step_limits_desc">দিনে কত মিনিট, আর রাতে অ্যাপ ঘুমিয়ে থাকে</string>
+    <string name="guide_step_lock">অফিস অ্যাপের জন্য আলাদা লক</string>
+    <string name="guide_step_lock_desc">একটি PIN বা প্যাটার্ন, যা শুধু অফিস প্রোফাইল খোলে</string>
+    <string name="guide_step_modes">অফিসের সময়</string>
+    <string name="guide_step_modes_desc">এমন একটি মোড, যা সকালে অফিস অ্যাপ জাগায় আর সন্ধ্যায় ফ্রিজ করে</string>
+    <string name="guide_step_modes_desc_short">অফিস অ্যাপ সকালে জাগে আর সন্ধ্যায় ফ্রিজ হয়</string>
+    <string name="guide_step_filter">বিজ্ঞাপন ও ট্র্যাকার ফিল্টার</string>
+    <string name="guide_step_filter_desc">অফিস অ্যাপের জন্য পরিচিত বিজ্ঞাপন ও ট্র্যাকারের ঠিকানা ব্লক করে</string>
+    <string name="guide_step_permissions">পুরো প্রোফাইলের অনুমতির সুইচ</string>
+    <string name="guide_step_permissions_desc">একসঙ্গে সব অফিস অ্যাপকে একটি অনুমতি প্রত্যাখ্যান করুন</string>
+    <string name="guide_step_self">Shelter নিজে কী করে দেখুন</string>
+    <string name="guide_step_self_desc">এর অনুমতিগুলো, আর প্রতিবার যখন এটি অনলাইনে যায়</string>
+    <!-- "শুধু ঘুরে দেখছি"-এর ধাপ -->
+    <string name="guide_step_freeze">একটি অ্যাপ ফ্রিজ করুন</string>
+    <string name="guide_step_freeze_desc">আবার না খোলা পর্যন্ত এটি পুরো থেমে থাকে। কিছুই মোছে না।</string>
+    <string name="guide_step_freeze_how">অফিস ট্যাবে একটি অ্যাপে ট্যাপ করে “ফ্রিজ করুন” বাছুন। ফ্রিজ করা অ্যাপ চলতে বা বিজ্ঞপ্তি পাঠাতে পারে না। যখন খুশি আবার খুলুন।</string>
+    <string name="guide_step_freeze_open">অফিস ট্যাব খুলুন</string>
+    <string name="guide_step_help">Shelter-এর শব্দগুলো জানুন</string>
+    <string name="guide_step_help_desc">ফ্রিজ, পজ ও মোড মানে কী, সহজ ভাষায়</string>
+    <string name="guide_step_apps_how">ব্যক্তিগত ট্যাবে কোনো অ্যাপে ট্যাপ করে সেটি অফিস প্রোফাইলে কপি করুন। কপির আইকনে একটি ব্রিফকেস থাকে।</string>
+    <string name="guide_step_apps_open">ব্যক্তিগত ট্যাব খুলুন</string>
+    <string name="guide_step_apps_other">অন্য উপায়</string>
+
+    <!-- ==== দেশের প্যাক ==== -->
+    <string name="guide_packs">দেশ ও ভ্রমণের প্যাক</string>
+    <string name="guide_packs_desc">কিছু দেশে মানুষকে যেসব অ্যাপ ব্যবহার করতে বলা হয়, আর ভ্রমণের জন্য, এক ট্যাপে সেটআপ</string>
+    <string name="guide_packs_desc_short">কিছু দেশ বা ভ্রমণে লাগা অ্যাপের সেটআপ</string>
+    <string name="guide_packs_intro">কোনো দেশের মানুষকে প্রায়ই যেসব অ্যাপ ইনস্টল করতে বলা হয়, একটি প্যাক সেগুলো সেট আপ করে, যাতে সেগুলো যত কম সম্ভব অ্যাক্সেস নিয়ে অফিস প্রোফাইলে থাকে। প্যাক কখনও কিছু ইনস্টল করে না বা সরায় না, আর আপনি এটি ফিরিয়ে নিতে পারেন।</string>
+    <string name="guide_packs_lead">কিছু দেশ যেসব অ্যাপ ব্যবহার করতে বলে, তাদের জন্য তৈরি সেটআপ।</string>
+    <string name="guide_packs_countries">দেশ</string>
+    <string name="guide_packs_trips">ভ্রমণ</string>
+    <plurals name="guide_pack_found">
+        <item quantity="one">অফিস প্রোফাইলে %2$dটির মধ্যে %1$dটি অ্যাপ</item>
+        <item quantity="other">অফিস প্রোফাইলে %2$dটির মধ্যে %1$dটি অ্যাপ</item>
+    </plurals>
+    <string name="guide_pack_found_custom_none">এখনও কোনো অ্যাপ বাছাই করা হয়নি</string>
+    <plurals name="guide_pack_found_custom">
+        <item quantity="one">%1$dটি অ্যাপ বাছাই করা</item>
+        <item quantity="other">%1$dটি অ্যাপ বাছাই করা</item>
+    </plurals>
+    <string name="guide_pack_applied_short">সেট আপ করা</string>
+    <string name="guide_trip_on_short">ভ্রমণ চালু</string>
+
+    <string name="guide_pack_ru">রাশিয়া</string>
+    <string name="guide_pack_ru_desc">MAX, Gosuslugi ও RuStore, আলাদা করে রাখা</string>
+    <string name="guide_pack_ru_text">যাঁদের MAX, Gosuslugi বা RuStore দরকার, তাঁদের জন্য। অফিস প্রোফাইলে এই অ্যাপগুলো আপনার ব্যক্তিগত পরিচিতি, ছবি বা অ্যাপ দেখতে পারে না। প্যাকটি এদের পরিচিতি ও লোকেশনের অনুমতি প্রত্যাখ্যান করে, MAX-এর কল ও বিজ্ঞপ্তি চালু রাখে, Gosuslugi ও RuStore থেকে বেরোনোর পাঁচ মিনিট পরে সেগুলো ফ্রিজ করে, আর দেখে নেয় যে অফিস প্রোফাইলে কোনো VPN নেই (আপনার ব্যক্তিগত VPN অফিস অ্যাপে পৌঁছায় না)। চাইলে এটি VK-এর অ্যাপ কিটের অ্যানালিটিক্স সার্ভিসগুলোও Shelter-এর ফিল্টারে যোগ করে।</string>
+    <string name="guide_pack_cn">চীন</string>
+    <string name="guide_pack_cn_desc">WeChat, Alipay ও প্রতারণা-বিরোধী অ্যাপ, অনুমতি প্রত্যাখ্যাত</string>
+    <string name="guide_pack_cn_text">যাঁদের WeChat, Alipay বা National Anti-Fraud Center অ্যাপ দরকার, তাঁদের জন্য। অফিস প্রোফাইলে এগুলো আপনার ব্যক্তিগত পরিচিতি, ছবি বা অ্যাপ দেখতে পারে না। প্যাকটি এদের পরিচিতি ও লোকেশনের অনুমতি প্রত্যাখ্যান করে, ব্যবহারের পরে Alipay ফ্রিজ করে, আর প্রতারণা-বিরোধী অ্যাপটি ইনস্টল রেখেও নিষ্ক্রিয় রাখে: ফ্রিজ করা, কোয়ারেন্টাইনে, সব অনুমতি প্রত্যাখ্যাত। দেখানোর দরকার হলে পরিদর্শন টাইল এটিকে দশ মিনিটের জন্য আনফ্রিজ করে।</string>
+    <string name="guide_pack_cn_tile">কুইক সেটিংস থেকে প্রতারণা-বিরোধী অ্যাপটি দশ মিনিটের জন্য আনফ্রিজ করুন</string>
+    <string name="guide_pack_ir">ইরান</string>
+    <string name="guide_pack_ir_desc">Eitaa, Bale ও Rubika, আলাদা করে রাখা</string>
+    <string name="guide_pack_ir_text">যাঁদের ব্যাংকিং, স্কুল বা নানা পরিষেবার জন্য Eitaa, Bale বা Rubika দরকার, তাঁদের জন্য। অফিস প্রোফাইলে এগুলো আপনার ব্যক্তিগত পরিচিতি, ছবি বা অ্যাপ দেখতে পারে না। প্যাকটি এদের পরিচিতি, লোকেশন, কল লগ ও SMS-এর অনুমতি প্রত্যাখ্যান করে, Eitaa ও Bale-এর মেসেজ ও কল চালু রাখে, ব্যবহারের পরে Rubika ফ্রিজ করে, আর অফিস প্রোফাইলে কোনো VPN চলছে কি না দেখায়।</string>
+    <string name="guide_pack_vn">ভিয়েতনাম: VNeID</string>
+    <string name="guide_pack_vn_desc">পরিচয়পত্রের অ্যাপ, NFC ও ক্যামেরা পরীক্ষা-সহ</string>
+    <string name="guide_pack_vn_text">যাঁদের VNeID দরকার, তাঁদের জন্য। এটি NFC দিয়ে আপনার পরিচয়পত্রের চিপ পড়ে আর একটি ছবি তোলে, তাই প্যাকটি ক্যামেরা রাখে, NFC কাজ করছে কি না দেখে, পরিচিতি, লোকেশন, মাইক্রোফোন ও বাকি সব প্রত্যাখ্যান করে, আর ব্যবহারের পরে VNeID ফ্রিজ করে। Shelter নাম দেখে VNeID খুঁজে নেয়; না পেলে নিচে এটি যোগ করুন।</string>
+    <string name="guide_pack_gulf">সংযুক্ত আরব আমিরাত ও সৌদি আরব</string>
+    <string name="guide_pack_gulf_desc">BOTIM, ToTok, UAE PASS, Tawakkalna, Absher</string>
+    <string name="guide_pack_gulf_text">সংযুক্ত আরব আমিরাত ও সৌদি আরবে ব্যবহৃত কলিং ও সরকারি অ্যাপের জন্য। কলিং অ্যাপগুলো কল ও বিজ্ঞপ্তি রাখে, কিন্তু আপনার পরিচিতি (নম্বর দিয়ে মানুষ যোগ করুন) বা লোকেশন পায় না। সরকারি অ্যাপগুলো ব্যবহারের পরে ফ্রিজ হয়।</string>
+    <string name="guide_pack_trip_cn">চীন ভ্রমণ</string>
+    <string name="guide_pack_trip_cn_desc">ভ্রমণের জন্য WeChat, Alipay, DiDi ও Amap, বাড়িতে ঘুমিয়ে থাকে</string>
+    <string name="guide_pack_trip_cn_text">চীন ভ্রমণের অ্যাপ। এগুলো লোকেশন পায় (ম্যাপ ও রাইডের জন্য) কিন্তু পরিচিতি পায় না, আর ভ্রমণ শুরু না হওয়া পর্যন্ত ফ্রিজ থাকে। ভ্রমণ নিজে চালু করুন, অথবা ফোন চীনে গেলে Shelter-কে চালু করতে দিন আর বাড়ি ফিরলে বন্ধ করতে দিন।</string>
+    <string name="guide_pack_trip">আপনার নিজের ভ্রমণ</string>
+    <string name="guide_pack_trip_desc">বিদেশে যেসব অ্যাপ লাগে, যেকোনো দেশের জন্য</string>
+    <string name="guide_pack_trip_text">ভ্রমণে যেসব অ্যাপ লাগে সেগুলো যোগ করুন আর দেশটি বাছুন। বাড়িতে এগুলো ফ্রিজ থাকে, আর ফোন সেই দেশে গেলে জেগে ওঠে।</string>
+
+    <string name="guide_role_messenger">কল ও বিজ্ঞপ্তি চালু থাকে; পরিচিতি, লোকেশন ও কল লগ প্রত্যাখ্যাত</string>
+    <string name="guide_role_service">বেশিরভাগ অনুমতি প্রত্যাখ্যাত; বেরোনোর ৫ মিনিট পরে ফ্রিজ</string>
+    <string name="guide_role_store">সব অনুমতি প্রত্যাখ্যাত; বেরোনোর ৫ মিনিট পরে ফ্রিজ</string>
+    <string name="guide_role_id">ক্যামেরা ও NFC থাকে, বাকি প্রত্যাখ্যাত; বেরোনোর ৫ মিনিট পরে ফ্রিজ</string>
+    <string name="guide_role_inert">আছে কিন্তু নিষ্ক্রিয়: ফ্রিজ করা, কোয়ারেন্টাইনে, সব অনুমতি প্রত্যাখ্যাত</string>
+    <string name="guide_role_travel">লোকেশন থাকে, পরিচিতি প্রত্যাখ্যাত; ভ্রমণ শুরু না হওয়া পর্যন্ত ঘুমিয়ে থাকে</string>
+
+    <string name="guide_pack_apps">অ্যাপ</string>
+    <string name="guide_pack_in_work">অফিস প্রোফাইলে</string>
+    <string name="guide_pack_frozen">ফ্রিজ করা</string>
+    <plurals name="guide_pack_refused">
+        <item quantity="one">%dটি অনুমতি প্রত্যাখ্যাত</item>
+        <item quantity="other">%dটি অনুমতি প্রত্যাখ্যাত</item>
+    </plurals>
+    <string name="guide_pack_clone">আপনার ব্যক্তিগত প্রোফাইলে আছে। অফিস প্রোফাইলে ক্লোন করতে ট্যাপ করুন।</string>
+    <string name="guide_pack_get">ইনস্টল করা নেই। অফিস প্রোফাইলের অ্যাপ স্টোর থেকে পেতে ট্যাপ করুন।</string>
+    <string name="guide_pack_get_manual">ইনস্টল করা নেই। অফিস ট্যাবের অ্যাপ স্টোর থেকে ইনস্টল করে ফিরে আসুন।</string>
+    <string name="guide_pack_extra">আপনার যোগ করা। %1$s</string>
+    <string name="guide_pack_extra_remove">এই অ্যাপটি প্যাক থেকে বের করবেন? এর সেটিংস যেমন আছে তেমনই থাকবে।</string>
+    <string name="guide_pack_extra_remove_yes">বের করুন</string>
+    <string name="guide_pack_add">আরেকটি অ্যাপ যোগ করুন</string>
+    <string name="guide_pack_add_desc">অফিস প্রোফাইলের এমন একটি অ্যাপ, যা এই প্যাকের অংশ হওয়া উচিত</string>
+    <string name="guide_pack_setup">সেট আপ করুন</string>
+    <string name="guide_pack_apply">অ্যাপগুলো সেট আপ করুন</string>
+    <string name="guide_pack_apply_again">আবার সেট আপ করুন</string>
+    <string name="guide_pack_apply_desc">অফিস প্রোফাইলে পাওয়া অ্যাপগুলোর অনুমতি প্রত্যাখ্যান, আর ব্যবহারের পরে ফ্রিজ</string>
+    <string name="guide_pack_applied_at">%1$s-এ সেট আপ করা হয়েছে। অ্যাপ যোগ করার পরে ট্যাপ করুন।</string>
+    <string name="guide_pack_apply_yes">সেট আপ করুন</string>
+    <string name="guide_pack_opt_refuse">প্রতিটি অ্যাপের জন্য তালিকার অনুমতিগুলো প্রত্যাখ্যান করুন</string>
+    <string name="guide_pack_opt_freeze">সার্ভিস অ্যাপ থেকে বেরোনোর ৫ মিনিট পরে সেগুলো ফ্রিজ করুন</string>
+    <string name="guide_pack_opt_trackers">VK-এর অ্যানালিটিক্স সার্ভিসগুলো ফিল্টারের ব্লক তালিকায় যোগ করুন</string>
+    <string name="guide_pack_trackers_note">ঠিকানাগুলো এখন ফিল্টারের ব্লক তালিকায় আছে। বিজ্ঞাপন ও ট্র্যাকার ফিল্টার (নেটওয়ার্ক) চালু থাকলে এগুলো ব্লক হয়। Android অ্যাপগুলোকে ফিল্টারটি VPN হিসেবে দেখায়, আর কিছু সরকারি অ্যাপ VPN থাকলে চলতে চায় না।</string>
+    <string name="guide_pack_applied_none">প্যাকের কোনো অ্যাপ এখনও অফিস প্রোফাইলে নেই। আগে সেগুলো সেখানে রাখুন।</string>
+    <plurals name="guide_pack_applied">
+        <item quantity="one">%dটি অ্যাপের জন্য হয়ে গেছে।</item>
+        <item quantity="other">%dটি অ্যাপের জন্য হয়ে গেছে।</item>
+    </plurals>
+    <string name="guide_pack_undo">প্যাক ফিরিয়ে নিন</string>
+    <string name="guide_pack_undo_desc">অনুমতি ফিরিয়ে দিন আর আগের মতো ফ্রিজ করুন</string>
+    <string name="guide_pack_undo_confirm">প্যাকের অ্যাপগুলো তাদের অনুমতি ফিরে পাবে (আবার চাইতে পারবে), কোয়ারেন্টাইন থেকে বেরোবে আর আগের মতোই ফ্রিজ হবে। ফিরিয়ে নেবেন?</string>
+    <string name="guide_pack_undo_yes">ফিরিয়ে নিন</string>
+    <string name="guide_pack_undone_none">ফিরিয়ে নেওয়া হয়েছে। প্যাকের কোনো অ্যাপ এখন অফিস প্রোফাইলে নেই।</string>
+    <plurals name="guide_pack_undone">
+        <item quantity="one">%dটি অ্যাপের জন্য ফিরিয়ে নেওয়া হয়েছে</item>
+        <item quantity="other">%dটি অ্যাপের জন্য ফিরিয়ে নেওয়া হয়েছে</item>
+    </plurals>
+    <string name="guide_pack_usage">ব্যবহারের অ্যাক্সেস দিন</string>
+    <string name="guide_pack_usage_desc">ব্যবহারের পরে ফ্রিজ করতে অফিস প্রোফাইলে Shelter-এর ব্যবহারের অ্যাক্সেস লাগে। অনুমতি দিতে ট্যাপ করুন।</string>
+    <string name="guide_pack_usage_desc_short">ব্যবহারের পরে অ্যাপগুলো ফ্রিজ করতে এটি লাগে</string>
+
+    <string name="guide_pack_vpn">অফিস প্রোফাইলে VPN</string>
+    <string name="guide_vpn_none">অফিস প্রোফাইলে কোনো VPN নেই</string>
+    <string name="guide_vpn_none_desc">অফিস অ্যাপ সরাসরি আপনার নেটওয়ার্ক ব্যবহার করে। ব্যক্তিগত প্রোফাইলে চালানো VPN এদের কাছে পৌঁছায় না।</string>
+    <string name="guide_vpn_always_on">%1$s হলো অফিস প্রোফাইলের সবসময়-চালু VPN</string>
+    <string name="guide_vpn_always_on_desc">যেসব অ্যাপ VPN থাকলে চলতে চায় না, সেগুলো এটি দেখতে পাবে। বদলাতে ট্যাপ করুন।</string>
+    <string name="guide_vpn_filter">Shelter-এর বিজ্ঞাপন ও ট্র্যাকার ফিল্টার চালু আছে</string>
+    <string name="guide_vpn_filter_desc">Android অ্যাপগুলোকে ফিল্টারটি VPN হিসেবে দেখায়। কোনো অ্যাপ চলতে না চাইলে ফিল্টার বন্ধ করুন। নেটওয়ার্ক খুলতে ট্যাপ করুন।</string>
+    <string name="guide_vpn_active">অফিস প্রোফাইলে একটি VPN চলছে</string>
+    <string name="guide_vpn_active_desc">যেসব অ্যাপ VPN থাকলে চলতে চায় না, সেগুলো এটি দেখতে পাবে। অফিস প্রোফাইলের সেটিংস খুলতে ট্যাপ করুন।</string>
+
+    <string name="guide_pack_id_check">NFC ও ক্যামেরা</string>
+    <string name="guide_nfc_none">এই ফোনে NFC নেই</string>
+    <string name="guide_nfc_none_desc">এই ফোনে অ্যাপটি আপনার পরিচয়পত্রের চিপ পড়তে পারবে না।</string>
+    <string name="guide_nfc_off">NFC বন্ধ আছে</string>
+    <string name="guide_nfc_off_desc">পরিচয়পত্র পড়ার আগে এটি চালু করুন। সেটিং খুলতে ট্যাপ করুন।</string>
+    <string name="guide_nfc_ok">NFC চালু আছে</string>
+    <string name="guide_nfc_ok_desc">অ্যাপ বললে কার্ডটি ফোনের পেছনে ধরুন।</string>
+    <string name="guide_camera_blocked">অফিস প্রোফাইলে ক্যামেরা ব্লক করা আছে</string>
+    <string name="guide_camera_blocked_desc">ছবির জন্য অ্যাপটির এটি লাগে। অফিস প্রোফাইলের গোপনীয়তা সেটিংস খুলতে ট্যাপ করুন।</string>
+    <string name="guide_camera_refused">অ্যাপটিকে ক্যামেরার অনুমতি দেওয়া হয়নি</string>
+    <string name="guide_camera_refused_desc">অ্যাপের অনুমতিতে গিয়ে এটি ফিরিয়ে দিন।</string>
+    <string name="guide_camera_ok">ক্যামেরা ব্যবহার করা যাবে</string>
+
+    <string name="guide_trip_section">ভ্রমণ</string>
+    <string name="guide_trip_intro">বাড়িতে ভ্রমণের অ্যাপগুলো ফ্রিজ থাকে। ভ্রমণ নিজে চালু ও বন্ধ করুন, অথবা মোবাইল নেটওয়ার্কের দেশ দেখে Shelter-কে তা করতে দিন; এটি কয়েক ঘণ্টা পরপর দেশ পরীক্ষা করে।</string>
+    <string name="guide_trip_now">ভ্রমণ চালু</string>
+    <string name="guide_trip_now_desc">ভ্রমণের অ্যাপগুলো জেগে আছে</string>
+    <string name="guide_trip_auto">নিজে থেকে বদলাবে</string>
+    <string name="guide_trip_auto_desc">%1$s-এ চালু, বাড়িতে %2$s-এ বন্ধ</string>
+    <string name="guide_trip_country">ভ্রমণের দেশ</string>
+    <string name="guide_trip_home">বাড়ি</string>
+    <string name="guide_trip_home_desc">%1$s। মোবাইল নেটওয়ার্কের দেশ: %2$s</string>
+    <string name="guide_trip_code_hint">দুটি অক্ষর, যেমন cn</string>
+    <string name="guide_trip_country_first">আগে ভ্রমণের দেশ বাছুন।</string>
+    <string name="guide_trip_started_title">%1$s: ভ্রমণ শুরু হয়েছে</string>
+    <string name="guide_trip_started_desc">ফোন এখন ভ্রমণের দেশে। এর অ্যাপগুলো এখন জেগে আছে।</string>
+    <string name="guide_trip_ended_title">%1$s: বাড়িতে স্বাগতম</string>
+    <string name="guide_trip_ended_desc">ভ্রমণের অ্যাপগুলো আবার ফ্রিজ করা হয়েছে।</string>
+
+    <!-- পরিদর্শন টাইল -->
+    <string name="guide_tile">অ্যাপ ১০ মিনিট দেখান</string>
+    <string name="guide_inspect_section">পরিদর্শন টাইল</string>
+    <string name="guide_inspect_intro">কেউ কোনো অ্যাপ দেখতে চাইলে কুইক সেটিংসের টাইলটি অফিস প্রোফাইলে সেটি দশ মিনিটের জন্য আনফ্রিজ করে খুলে দেয়। পরে Shelter আবার সেটি ফ্রিজ করে।</string>
+    <string name="guide_inspect_app">টাইলটি যে অ্যাপ দেখায়</string>
+    <string name="guide_inspect_now">এখনই দেখান</string>
+    <string name="guide_inspect_now_desc">দশ মিনিটের জন্য আনফ্রিজ করে খুলুন</string>
+    <string name="guide_inspect_clear">টাইল থেকে অ্যাপটি সরান</string>
+    <string name="guide_inspect_add">কুইক সেটিংসে টাইলটি যোগ করুন</string>
+    <string name="guide_inspect_add_desc">Android আপনাকে নিশ্চিত করতে বলবে</string>
+    <string name="guide_inspect_add_manual">টাইল যোগ করতে: কুইক সেটিংস দুবার নিচে টানুন, পেনসিলে ট্যাপ করুন আর “অ্যাপ ১০ মিনিট দেখান” ওপরে টেনে আনুন।</string>
+    <string name="guide_inspect_added_already">টাইলটি আগে থেকেই কুইক সেটিংসে আছে</string>
+    <string name="guide_inspect_none">আগে টাইলটি কোন অ্যাপ দেখাবে তা বাছুন: Shelter, Plus, সেটআপ গাইড, দেশ ও ভ্রমণের প্যাক।</string>
+    <string name="guide_store_missing">এটি খোলার মতো কোনো অ্যাপ স্টোর বা ব্রাউজার অফিস প্রোফাইলে নেই</string>
+
+    <!-- ==== আপনার ফোন ==== -->
+    <string name="guide_kill">আমার ফোন কি অফিস অ্যাপ থামিয়ে দিচ্ছে?</string>
+    <string name="guide_kill_desc">সারা রাতের একটি পরীক্ষা, আর আপনার ফোনের জন্য সেটিংস</string>
+    <string name="guide_a17">Android 17 পরীক্ষা</string>
+    <string name="guide_a17_desc">অফিস প্রোফাইলের জন্য Android 17 কী বদলেছে, স্বাস্থ্য পরীক্ষায়</string>
+    <string name="guide_settings">অফিস প্রোফাইলের নিজস্ব সেটিংস</string>
+    <string name="guide_settings_desc">অ্যাকাউন্ট, কীবোর্ড, বিজ্ঞপ্তি, ডিফল্ট অ্যাপ, স্টোরেজ, Google</string>
+
+    <!-- ব্যাটারি পেজ -->
+    <string name="battery_lead">অফিস অ্যাপের মেসেজ যেন সময়মতো আসে, তা নিশ্চিত করুন।</string>
+    <string name="battery_status_ok">Shelter ব্যাকগ্রাউন্ডে চলতে পারে</string>
+    <string name="battery_status_bad">আপনার ফোন Shelter-কে থামাতে পারে</string>
+    <string name="battery_hero_fix">অনুমতি দিন</string>
+    <string name="battery_open_work_apps_desc_short">অফিস ট্যাব: অ্যাপে ট্যাপ করুন, ম্যানেজ করুন, তারপর সিস্টেম অ্যাপ তথ্য</string>
+
+    <!-- সারা রাতের পরীক্ষা -->
+    <string name="guide_kt_section">সারা রাত পরীক্ষা করুন</string>
+    <string name="guide_kt_intro">আট ঘণ্টা ধরে প্রতি আধ ঘণ্টায় Shelter দুটি প্রোফাইলেই একটি ছোট পরীক্ষা চালায়, আর লিখে রাখে ফোন প্রতিটিকে কত দেরিতে চলতে দিয়েছে। স্বাভাবিকভাবে ফোন ব্যবহার করুন আর সকালে এখানে দেখুন।</string>
+    <string name="guide_kt_start">সারা রাতের পরীক্ষা শুরু করুন</string>
+    <string name="guide_kt_start_desc">প্রতিটি প্রোফাইলে ১৬টি পরীক্ষা, প্রায় ৮ ঘণ্টা</string>
+    <string name="guide_kt_start_confirm">রাতে যেমন রাখেন, তেমনই স্ক্রিন বন্ধ করে ফোন রেখে দিন। পরীক্ষা শেষ না হওয়া পর্যন্ত অফিস প্রোফাইল পজ করবেন না। শেষ হলে একটি বিজ্ঞপ্তি জানাবে।</string>
+    <string name="guide_kt_start_yes">শুরু করুন</string>
+    <string name="guide_kt_started">%1$s পর্যন্ত পরীক্ষা চলছে</string>
+    <string name="guide_kt_running">%1$s পর্যন্ত চলছে</string>
+    <string name="guide_kt_running_desc">এখন পর্যন্ত ফলাফল:</string>
+    <string name="guide_kt_stop">পরীক্ষা থামান</string>
+    <string name="guide_kt_personal">ব্যক্তিগত প্রোফাইল</string>
+    <string name="guide_kt_work">অফিস প্রোফাইল</string>
+    <string name="guide_kt_work_none">অফিস প্রোফাইল থেকে কোনো ফলাফল নেই</string>
+    <string name="guide_kt_none_due">এখনও কোনো পরীক্ষার সময় হয়নি</string>
+    <string name="guide_kt_none_ran">এখনও কোনো পরীক্ষা চলেনি</string>
+    <string name="guide_kt_none_counts">কোনো ফলাফল নেই: প্রতিটি পরীক্ষার সময় ফোন বন্ধ ছিল বা রিস্টার্ট হচ্ছিল</string>
+    <plurals name="guide_kt_missed">
+        <item quantity="one">%2$dটির মধ্যে %1$dটি পরীক্ষা চলেইনি: ফোন Shelter-কে থামিয়ে দিয়েছে</item>
+        <item quantity="other">%2$dটির মধ্যে %1$dটি পরীক্ষা চলেইনি: ফোন Shelter-কে থামিয়ে দিয়েছে</item>
+    </plurals>
+    <plurals name="guide_kt_late">
+        <item quantity="one">%2$dটির মধ্যে %1$dটি পরীক্ষা দেরিতে চলেছে, সর্বোচ্চ %3$d মিনিট</item>
+        <item quantity="other">%2$dটির মধ্যে %1$dটি পরীক্ষা দেরিতে চলেছে, সর্বোচ্চ %3$d মিনিট</item>
+    </plurals>
+    <plurals name="guide_kt_fine">
+        <item quantity="one">%1$dটি পরীক্ষাই সময়মতো চলেছে (সর্বোচ্চ %2$d মিনিট দেরি)</item>
+        <item quantity="other">%1$dটি পরীক্ষাই সময়মতো চলেছে (সর্বোচ্চ %2$d মিনিট দেরি)</item>
+    </plurals>
+    <plurals name="guide_kt_detail">
+        <item quantity="one">%2$dটির মধ্যে %1$dটি পরীক্ষা চলেছে, গড়ে %3$d মিনিট দেরিতে</item>
+        <item quantity="other">%2$dটির মধ্যে %1$dটি পরীক্ষা চলেছে, গড়ে %3$d মিনিট দেরিতে</item>
+    </plurals>
+    <plurals name="guide_kt_off">
+        <item quantity="one">%1$dটি পরীক্ষা ফোনের রিস্টার্টের মধ্যে পড়েছে, তাই গোনা হয়নি</item>
+        <item quantity="other">%1$dটি পরীক্ষা ফোনের রিস্টার্টের মধ্যে পড়েছে, তাই গোনা হয়নি</item>
+    </plurals>
+    <string name="guide_kt_inexact">এখানে Shelter নির্দিষ্ট সময়ের অ্যালার্ম ব্যবহার করতে পারে না, তাই Android পরীক্ষাগুলো ২০ মিনিট পর্যন্ত পিছিয়ে দিতে পারে।</string>
+    <string name="guide_kt_work_worse">অফিস অ্যাপের ফল ব্যক্তিগত অ্যাপের চেয়ে খারাপ। ফোন অফিস প্রোফাইলকে আলাদাভাবে দেখে: অফিস অ্যাপগুলোকেও একই ব্যাটারি সেটিংস দিন, অফিস প্রোফাইলের নিজস্ব সেটিংসেও।</string>
+    <string name="guide_kt_fix">আপনার %1$s-এ কী বদলাবেন:</string>
+    <string name="guide_kt_done_title">সারা রাতের পরীক্ষা শেষ</string>
+    <string name="guide_kt_done_desc">ফলাফল দেখতে Shelter, Plus, সেটআপ গাইড, “আমার ফোন কি অফিস অ্যাপ থামিয়ে দিচ্ছে?” খুলুন।</string>
+    <string name="guide_kt_work_battery">অফিস প্রোফাইলের ব্যাটারি সেটিংস</string>
+    <string name="guide_kt_work_battery_short">অফিস প্রোফাইলের ব্যাটারি সেটিংস</string>
+    <string name="guide_kt_work_battery_desc">ব্যাকগ্রাউন্ডে চলার অনুমতি পাওয়া অ্যাপের তালিকা, অফিস প্রোফাইলের নিজস্ব</string>
+
+    <!-- Android 17 (স্বাস্থ্য পরীক্ষায়) -->
+    <string name="guide_a17_section">Android 17</string>
+    <string name="guide_a17_not_yet">আপনার ফোনে Android %1$s চলছে। ফোনে Android 17 এলে এই পরীক্ষাগুলো কাজে লাগবে।</string>
+    <string name="guide_a17_lan">লোকাল নেটওয়ার্কের অনুমতি</string>
+    <string name="guide_a17_lan_none">কোনো অফিস অ্যাপ আপনার বাড়ির নেটওয়ার্কের ডিভাইসে পৌঁছাতে চায় না</string>
+    <plurals name="guide_a17_lan_ok">
+        <item quantity="one">বাড়ির নেটওয়ার্কে পৌঁছাতে চাওয়া %1$dটি অফিস অ্যাপ তা পারে</item>
+        <item quantity="other">বাড়ির নেটওয়ার্কে পৌঁছাতে চাওয়া %1$dটি অফিস অ্যাপই তা পারে</item>
+    </plurals>
+    <string name="guide_a17_lan_missing">এই অফিস অ্যাপগুলো আপনার বাড়ির নেটওয়ার্কের ডিভাইসে (প্রিন্টার, টিভি, ক্যামেরা) পৌঁছাতে চেয়েছে, কিন্তু অনুমতি নেই: %1$s। প্রথমটির অনুমতি খুলতে ট্যাপ করুন।</string>
+    <string name="guide_a17_localhost">“localhost” দিয়ে দুই প্রোফাইলের মধ্যে কথা বলা অ্যাপ</string>
+    <string name="guide_a17_localhost_desc">এক প্রোফাইলের অ্যাপ অন্য প্রোফাইলের অ্যাপের চালানো সার্ভারে (এই ফোনেই) পৌঁছাবে, Android 17 আর তা হতে দেয় না। কোনো শেয়ারিং অ্যাপ সংযোগ করতে না পারলে তার বদলে Shelter-এর ফাইল আর “পাঠান” ব্যবহার করুন। ফাইল খুলতে ট্যাপ করুন।</string>
+    <string name="guide_a17_certs">আপনার নিজের সার্ভারের সার্টিফিকেট</string>
+    <string name="guide_a17_certs_none">অফিস প্রোফাইলে কোনো সার্টিফিকেট যোগ করা হয়নি</string>
+    <plurals name="guide_a17_certs_some">
+        <item quantity="one">অফিস প্রোফাইলে %dটি সার্টিফিকেট যোগ করা হয়েছে। Android 17-এর জন্য তৈরি অ্যাপ সার্টিফিকেট আরও কড়াভাবে পরীক্ষা করে; কোনো অ্যাপ আপনার নিজের সার্ভারে আর পৌঁছাতে না পারলে, সেটিকে ভরসা করার সেটিং অ্যাপের ভেতরে খুঁজুন।</item>
+        <item quantity="other">অফিস প্রোফাইলে %dটি সার্টিফিকেট যোগ করা হয়েছে। Android 17-এর জন্য তৈরি অ্যাপ সার্টিফিকেট আরও কড়াভাবে পরীক্ষা করে; কোনো অ্যাপ আপনার নিজের সার্ভারে আর পৌঁছাতে না পারলে, সেটিকে ভরসা করার সেটিং অ্যাপের ভেতরে খুঁজুন।</item>
+    </plurals>
+    <string name="guide_a17_app_lock">Android-এর নিজস্ব অ্যাপ লক</string>
+    <string name="guide_a17_app_lock_on">Shelter দিয়ে অফিস অ্যাপ খোলার আগে Shelter আপনার আনলক চায়। নতুন ফোনের সিস্টেম অ্যাপ লক আলাদা আলাদা অ্যাপ লক করে; দুটো একসঙ্গে ব্যবহার করা যায়।</string>
+    <string name="guide_a17_app_lock_off">নতুন ফোন নিজেই আলাদা আলাদা অ্যাপ লক করতে পারে। Shelter দিয়ে খোলা অফিস অ্যাপের জন্য Shelter-এর নিজস্ব লক আছে: সেটিংস, লক।</string>
+    <string name="guide_a17_targets">Android 17-এর জন্য তৈরি অ্যাপ</string>
+    <plurals name="guide_a17_targets_some">
+        <item quantity="one">%dটি অফিস অ্যাপ Android 17-এর জন্য তৈরি: এই বদলগুলো এর ক্ষেত্রে পুরোপুরি খাটে।</item>
+        <item quantity="other">%dটি অফিস অ্যাপ Android 17-এর জন্য তৈরি: এই বদলগুলো এদের ক্ষেত্রে পুরোপুরি খাটে।</item>
+    </plurals>
+
+    <!-- প্রোফাইলের নিজস্ব সেটিংস -->
+    <string name="guide_settings_intro">প্রতিটি সারি একটি সেটিংস স্ক্রিনের অফিস প্রোফাইলের নিজস্ব কপি খোলে, যেসব ফোন এই স্ক্রিন লুকিয়ে রাখে বা ধূসর করে দেয় সেগুলোতেও।</string>
+    <string name="guide_settings_lead">একটি সেটিংস স্ক্রিনের অফিস প্রোফাইলের নিজস্ব কপি খুলুন।</string>
+    <string name="guide_settings_you">অ্যাকাউন্ট ও নিরাপত্তা</string>
+    <string name="guide_settings_apps">অ্যাপ</string>
+    <string name="guide_settings_privacy">গোপনীয়তা ও অ্যাক্সেস</string>
+    <string name="guide_settings_everything">বাকি সব</string>
+    <string name="guide_settings_note">কোনো সারি ভুল স্ক্রিন খুললে, আপনার ফোনে অফিস প্রোফাইলের জন্য সেই স্ক্রিন নেই; তখন Shelter অফিস প্রোফাইলের মূল সেটিংস খোলে।</string>
+    <string name="guide_settings_missing">এই ফোনে অফিস প্রোফাইলের জন্য এমন কোনো স্ক্রিন নেই</string>
+    <string name="guide_screen_accounts">অ্যাকাউন্ট</string>
+    <string name="guide_screen_accounts_desc">অফিস প্রোফাইলের অ্যাকাউন্ট ও সেগুলোর সিঙ্ক</string>
+    <string name="guide_screen_google">Google</string>
+    <string name="guide_screen_google_desc">অফিস প্রোফাইলের Google সেটিংস, যদি এতে Google থাকে</string>
+    <string name="guide_screen_passwords">পাসওয়ার্ড ও অটোফিল</string>
+    <string name="guide_screen_passwords_desc">কোন পাসওয়ার্ড ম্যানেজার অফিস অ্যাপে তথ্য ভরে দেয়</string>
+    <string name="guide_screen_lock">অফিস লক</string>
+    <string name="guide_screen_lock_desc">অফিস প্রোফাইলের জন্য আলাদা PIN বা প্যাটার্ন</string>
+    <string name="guide_screen_apps">সব অফিস অ্যাপ</string>
+    <string name="guide_screen_apps_desc">প্রতিটি অফিস অ্যাপের তথ্য, স্টোরেজ ও অনুমতি</string>
+    <string name="guide_screen_defaults">ডিফল্ট অ্যাপ</string>
+    <string name="guide_screen_defaults_desc">অফিস প্রোফাইলের ভেতরের ব্রাউজার ও অন্য ডিফল্ট অ্যাপ</string>
+    <string name="guide_screen_keyboard">কীবোর্ড</string>
+    <string name="guide_screen_keyboard_desc">অফিস প্রোফাইলে চালু করা কীবোর্ড</string>
+    <string name="guide_screen_notifications">বিজ্ঞপ্তি</string>
+    <string name="guide_screen_notifications_desc">অফিস অ্যাপের বিজ্ঞপ্তির সেটিংস</string>
+    <string name="guide_screen_storage">স্টোরেজ</string>
+    <string name="guide_screen_storage_desc">অফিস প্রোফাইল কতটা জায়গা নেয়</string>
+    <string name="guide_screen_battery">ব্যাটারি অপটিমাইজেশন</string>
+    <string name="guide_screen_battery_desc">কোন অফিস অ্যাপ ব্যাকগ্রাউন্ডে চলতে পারে</string>
+    <string name="guide_screen_location">লোকেশন</string>
+    <string name="guide_screen_location_desc">অফিস অ্যাপের লোকেশন অ্যাক্সেস</string>
+    <string name="guide_screen_privacy">গোপনীয়তা</string>
+    <string name="guide_screen_privacy_desc">অফিস প্রোফাইলের গোপনীয়তা সেটিংস</string>
+    <string name="guide_screen_usage">ব্যবহারের অ্যাক্সেস</string>
+    <string name="guide_screen_usage_desc">যেসব অফিস অ্যাপ দেখতে পারে আপনি কোন অ্যাপ ব্যবহার করেন</string>
+    <string name="guide_screen_listeners">বিজ্ঞপ্তির অ্যাক্সেস</string>
+    <string name="guide_screen_listeners_desc">যেসব অফিস অ্যাপ বিজ্ঞপ্তি পড়তে পারে (ঘড়ির অ্যাপ)</string>
+    <string name="guide_screen_connected">সংযুক্ত অফিস ও ব্যক্তিগত অ্যাপ</string>
+    <string name="guide_screen_connected_desc">যেসব অ্যাপ দুই প্রোফাইলের মধ্যে কথা বলতে পারে</string>
+    <string name="guide_screen_profile">অফিস প্রোফাইলের সেটিংস</string>
+    <string name="guide_screen_profile_desc">প্রোফাইলের নিজস্ব পেজ, অফিসের ক্যালেন্ডারের মতো শেয়ারিং সুইচ-সহ</string>
+    <string name="guide_screen_profile_desc_short">এর নিজস্ব পেজ, অফিসের ক্যালেন্ডারের মতো সুইচ-সহ</string>
+    <string name="guide_screen_home">সব সেটিংস</string>
+    <string name="guide_screen_home_desc">অফিস প্রোফাইলের সেটিংস অ্যাপ</string>
+
+    <!-- ==== শেয়ারিং সেটিংস ঠিক রাখা ==== -->
+    <string name="guide_keep">শেয়ারিং সেটিংস ভাঙতে দেবেন না</string>
+    <string name="guide_keep_desc">দিনে একবার Shelter ক্যালেন্ডার শেয়ারিং, সংযুক্ত অ্যাপ ও অফিসের উইজেট পরীক্ষা করে, আর সিস্টেম সেগুলো বাদ দিলে আবার সেট করে। Shelter-এর নিজের সুইচ দিয়ে আপনি যা বদলান, সেটিই আপনার নতুন পছন্দ হিসেবে রাখা হয়।</string>
+    <string name="guide_keep_short">শেয়ারিং ঠিক রাখুন</string>
+    <string name="guide_keep_desc_short">Android বাদ দিলে ক্যালেন্ডার, উইজেট ও অ্যাপ শেয়ারিং ফিরিয়ে আনে</string>
+    <string name="guide_keep_kept">ঠিক রাখা হচ্ছে: %1$s</string>
+    <string name="guide_keep_kept_nothing">এখনও কিছু শেয়ার করা নেই, তাই ঠিক রাখার কিছু নেই।</string>
+    <string name="guide_keep_calendar_all">সব অ্যাপের জন্য ক্যালেন্ডার</string>
+    <plurals name="guide_keep_kept_calendar">
+        <item quantity="one">%1$dটি অ্যাপের জন্য ক্যালেন্ডার</item>
+        <item quantity="other">%1$dটি অ্যাপের জন্য ক্যালেন্ডার</item>
+    </plurals>
+    <plurals name="guide_keep_kept_connected">
+        <item quantity="one">%1$dটি সংযুক্ত অ্যাপ</item>
+        <item quantity="other">%1$dটি সংযুক্ত অ্যাপ</item>
+    </plurals>
+    <plurals name="guide_keep_kept_widgets">
+        <item quantity="one">%1$dটি অফিস অ্যাপের উইজেট</item>
+        <item quantity="other">%1$dটি অফিস অ্যাপের উইজেট</item>
+    </plurals>
+    <string name="guide_keep_last">শেষ পরীক্ষা: %1$s</string>
+    <string name="guide_keep_check">এখনই পরীক্ষা করুন</string>
+    <string name="guide_keep_check_desc">যা কিছু হারিয়েছে, তা ফিরিয়ে আনুন</string>
+    <string name="guide_keep_all_fine">সব কিছু এখনও ঠিক জায়গায় আছে।</string>
+    <string name="guide_keep_remember">এখন যা শেয়ার করা আছে তা রাখুন</string>
+    <string name="guide_keep_remember_desc">ইচ্ছে করে শেয়ারিং বদলানোর পরে</string>
+    <string name="guide_keep_remember_confirm">Shelter শেয়ারিং ঠিক এখন যেমন আছে তেমনই রাখবে, আর আগে যা রাখছিল তা ভুলে যাবে। ইচ্ছে করে যা বন্ধ করেছেন, তা আর ফিরিয়ে আনা হবে না।</string>
+    <string name="guide_keep_remember_yes">এটাই রাখুন</string>
+    <string name="guide_keep_calendar_off">“অফিসের ক্যালেন্ডারের ইভেন্ট দেখান” বন্ধ আছে</string>
+    <string name="guide_keep_calendar_off_short">অফিসের ক্যালেন্ডারের ইভেন্ট লুকানো</string>
+    <string name="guide_keep_calendar_off_desc">শুধু আপনিই এটি চালু করতে পারেন। অফিস প্রোফাইলের সেটিংস খুলতে ট্যাপ করুন।</string>
+    <string name="guide_keep_not_connected">%1$s আর সংযুক্ত নেই</string>
+    <string name="guide_keep_not_connected_desc">শুধু আপনিই এটি আবার সংযুক্ত করতে পারেন। এর পেজ খুলতে ট্যাপ করুন।</string>
+    <string name="guide_keep_log">Shelter যা ফিরিয়ে এনেছে</string>
+    <plurals name="guide_keep_log_desc">
+        <item quantity="one">এখন পর্যন্ত %1$dবার</item>
+        <item quantity="other">এখন পর্যন্ত %1$dবার</item>
+    </plurals>
+    <string name="guide_keep_restored_calendar_all">ক্যালেন্ডার: সব ব্যক্তিগত অ্যাপ আবার অফিসের ইভেন্ট দেখাতে পারে</string>
+    <string name="guide_keep_restored_calendar">ক্যালেন্ডার: %1$s আবার অফিসের ইভেন্ট দেখাতে পারে</string>
+    <string name="guide_keep_restored_connected">সংযুক্ত অ্যাপ: %1$s আবার অনুমতি পেয়েছে</string>
+    <string name="guide_keep_restored_widget">উইজেট: %1$s আবার আপনার হোম স্ক্রিনে থাকতে পারে</string>
+    <string name="guide_keep_notify_title">Shelter শেয়ারিং সেটিংস ফিরিয়ে এনেছে</string>
+    <string name="guide_keep_notify_hint">ইচ্ছে করে কোনোটি বন্ধ করেছিলেন? Shelter, Plus, সেটআপ গাইড: “এখন যা শেয়ার করা আছে তা রাখুন”।</string>
+
+    <!-- ==== ভরসা ==== -->
+    <string name="guide_report">একটি অ্যাপ কেমন চলে তা জানান</string>
+    <string name="guide_report_desc">অফিস প্রোফাইলে চলে, চলে না বা কোনো সমাধান লাগে: GitHub-এর তালিকায় যোগ করুন</string>
+    <string name="guide_report_desc_short">অফিস প্রোফাইলে এটি চলে কি না, অন্যদের জানান</string>
+    <string name="guide_report_pick">কোন অ্যাপ?</string>
+    <string name="guide_report_how">অফিস প্রোফাইলে এটি কেমন চলে?</string>
+    <string name="guide_report_works">এটি চলে</string>
+    <string name="guide_report_fails">এটি চলে না</string>
+    <string name="guide_report_fix">একটি সমাধান দিলে চলে</string>
+    <string name="guide_report_note">কী হয়, বা সমাধানটি কী</string>
+    <string name="guide_report_note_hint">ঐচ্ছিক, এক-দুই বাক্যে</string>
+    <string name="guide_report_preview">আপনার রিপোর্ট</string>
+    <string name="guide_report_preview_desc">কপি করে খুলুন: রিপোর্টটি আপনার ক্লিপবোর্ডে যায় আর GitHub একটি খালি ফর্ম খোলে, যেখানে আপনি এটি পেস্ট করবেন। ভরা অবস্থায় খুলুন: দ্রুত, কিন্তু লিঙ্কটি নিজেই এই লেখা GitHub-এ আর আপনার ব্রাউজারের ইতিহাসে নিয়ে যায়, আপনি জমা না দিলেও। যেভাবেই হোক, সেখানে আপনি জমা দিলে তবেই এটি প্রকাশিত হয় (GitHub অ্যাকাউন্ট লাগবে)।</string>
+    <string name="guide_report_copy_open">কপি করে খুলুন</string>
+    <string name="guide_report_open_filled">ভরা অবস্থায় খুলুন</string>
+    <string name="guide_report_copied">কপি হয়েছে। GitHub-এর ফর্মে পেস্ট করুন; প্রথম লাইনটি শিরোনাম।</string>
+    <string name="guide_translate">Shelter Plus অনুবাদে সাহায্য করুন</string>
+    <string name="guide_translate_desc">এর অনুবাদগুলো মেশিনের সাহায্যে করা: আপনার ভাষায় সেগুলো ঠিক করুন</string>
+    <string name="guide_translate_desc_short">আপনার ভাষায় মেশিনে তৈরি লেখা ঠিক করুন</string>
+
+    <!-- Shelter Plus নিজে কী করে -->
+    <string name="guide_self">Shelter Plus নিজে কী করে</string>
+    <string name="guide_self_desc">এর অনুমতি ও তার কারণ, আর প্রতিবার যখন এটি অনলাইনে যায়</string>
+    <string name="guide_self_intro">Shelter আপনার ফোনে একজন অতিথি, অফিস প্রোফাইলের ওপর যার অনেক ক্ষমতা। এখানে দেখুন এর হাতে কী আছে, আর ইন্টারনেটে এটি কী করে।</string>
+    <string name="guide_self_lead">আপনার ফোনে Shelter কী করতে পারে, আর কখন অনলাইনে যায়।</string>
+    <string name="guide_self_status_ask">শুধু আপনি চাইলে অনলাইনে যায়</string>
+    <string name="guide_self_status_daily">আপডেটের জন্য দিনে একবার অনলাইনে যায়</string>
+    <string name="guide_self_status_filter">বিজ্ঞাপন ফিল্টার ও আপডেটের জন্য অনলাইন</string>
+    <string name="guide_self_online">অনলাইনে যাওয়া</string>
+    <string name="guide_self_update">আপডেট পরীক্ষা</string>
+    <string name="guide_self_update_auto">দিনে একবার আর আপনি চাইলে; সবচেয়ে নতুন সংস্করণের জন্য GitHub-কে (api.github.com) জিজ্ঞেস করে। শেষবার: %1$s</string>
+    <string name="guide_self_update_manual">শুধু আপনি চাইলে; সবচেয়ে নতুন সংস্করণের জন্য GitHub-কে (api.github.com) জিজ্ঞেস করে। শেষবার: %1$s</string>
+    <string name="guide_self_filter">বিজ্ঞাপন ও ট্র্যাকার ফিল্টার (অফিস প্রোফাইল)</string>
+    <string name="guide_self_filter_short">বিজ্ঞাপন ও ট্র্যাকার ফিল্টার</string>
+    <string name="guide_self_filter_on">চালু: অফিস অ্যাপের লুকআপ আপনার নেটওয়ার্কের DNS সার্ভারে পাঠায় (নেটওয়ার্কে না থাকলে Quad9)। শুরু থেকে পাঠানো: %1$d, ব্লক করা: %2$d</string>
+    <string name="guide_self_filter_off">বন্ধ: Shelter অফিস অ্যাপের জন্য কোনো লুকআপ করে না</string>
+    <string name="guide_self_nothing_else">আর কিছু না</string>
+    <string name="guide_self_nothing_else_desc">কোনো অ্যানালিটিক্স নেই, বিজ্ঞাপন নেই, ক্র্যাশ আপলোড নেই। রিপোর্ট ও লগ শুধু তখনই ফোনের বাইরে যায়, যখন আপনি নিজে শেয়ার করেন।</string>
+    <string name="guide_self_nothing_else_desc_short">অ্যানালিটিক্স, বিজ্ঞাপন বা ক্র্যাশ আপলোড নেই। লগ শুধু আপনার পাঠানো জায়গায় যায়।</string>
+    <string name="guide_self_traffic">Shelter যত ডেটা ব্যবহার করেছে</string>
+    <string name="guide_self_personal">ব্যক্তিগত প্রোফাইল</string>
+    <string name="guide_self_work">অফিস প্রোফাইল</string>
+    <string name="guide_self_bytes">পাঠানো %1$s, পাওয়া %2$s</string>
+    <string name="guide_self_traffic_since">ফোন চালু হওয়ার পর থেকে Android-এর হিসাব (%1$s)</string>
+    <string name="guide_self_history">ইতিহাস</string>
+    <string name="guide_self_history_on">Shelter কখন অনলাইনে যায় তা রেকর্ড করুন</string>
+    <string name="guide_self_history_on_desc">কয়েক ঘণ্টা পরপর Shelter দেখে নেয়, দুই প্রোফাইলে এর ডেটার হিসাব বেড়েছে কি না। তথ্য ফোনেই থাকে।</string>
+    <string name="guide_self_history_on_desc_short">Shelter কখন ডেটা ব্যবহার করেছে, তা লিখে রাখে। তালিকা ফোনেই থাকে।</string>
+    <string name="guide_self_history_empty">এখনও কিছু নেই: রেকর্ডিং শুরুর পর থেকে Shelter অনলাইনে যায়নি।</string>
+    <string name="guide_self_row_personal">ব্যক্তিগত: %1$s থেকে %2$s</string>
+    <string name="guide_self_row_work">অফিস: %1$s থেকে %2$s</string>
+    <string name="guide_self_why">কারণ: %1$s</string>
+    <string name="guide_self_why_update">আপডেট পরীক্ষা</string>
+    <string name="guide_self_why_filter">ফিল্টারের লুকআপ</string>
+    <string name="guide_self_why_unknown">Shelter-এর জানা কিছু নয় (যেমন আপনার ট্যাপ করা কোনো লিঙ্ক খোলা)</string>
+    <string name="guide_self_permissions">অনুমতি</string>
+    <string name="guide_self_owner">অফিস প্রোফাইলের ম্যানেজার</string>
+    <string name="guide_self_owner_desc">Shelter অফিস প্রোফাইলটি তৈরি করেছে আর এটি পরিচালনা করে: সেখানে এটি অ্যাপ ফ্রিজ করতে, অনুমতি প্রত্যাখ্যান করতে ও নিয়ম সেট করতে পারে। আপনার ব্যক্তিগত প্রোফাইলে এর এমন কোনো ক্ষমতা নেই।</string>
+    <string name="guide_self_owner_desc_short">এটি অফিস প্রোফাইল চালায়। আপনার নিজের অ্যাপের ওপর এর এমন ক্ষমতা নেই।</string>
+    <string name="guide_self_source">প্রতিটি অনুমতি মন্তব্য-সহ GitHub-এ Shelter Plus-এর সোর্স কোডের AndroidManifest.xml-এও তালিকাভুক্ত আছে।</string>
+    <string name="guide_perm_on">অনুমতি আছে</string>
+    <string name="guide_perm_off">অনুমতি নেই</string>
+    <string name="guide_perm_state_both">ব্যক্তিগত প্রোফাইল: %1$s · অফিস প্রোফাইল: %2$s</string>
+    <string name="guide_perm_state_personal_on">অনুমতি আছে</string>
+    <string name="guide_perm_state_personal_off">অনুমতি নেই</string>
+    <string name="guide_perm_other_why">%1$s, Shelter-এর কোনো ফিচার বা লাইব্রেরি এটি ব্যবহার করে</string>
+    <string name="guide_perm_internet">ইন্টারনেট</string>
+    <string name="guide_perm_internet_why">শুধু আপডেট পরীক্ষার জন্য, আর আপনি চালু করলে বিজ্ঞাপন ও ট্র্যাকার ফিল্টারের লুকআপের জন্য</string>
+    <string name="guide_perm_network_state">নেটওয়ার্ক দেখা</string>
+    <string name="guide_perm_network_state_why">নেটওয়ার্ক সেটিংস ও নিয়মের জন্য, VPN বা Wi-Fi চালু আছে কি না বুঝতে</string>
+    <string name="guide_perm_install">অ্যাপ ইনস্টল</string>
+    <string name="guide_perm_install_why">অফিস প্রোফাইলে অ্যাপ ক্লোন করতে আর Shelter-এর নিজের আপডেট ইনস্টল করতে</string>
+    <string name="guide_perm_delete">অ্যাপ সরানো</string>
+    <string name="guide_perm_delete_why">আপনি চাইলে অফিস প্রোফাইল থেকে অ্যাপ সরাতে</string>
+    <string name="guide_perm_calendar">ক্যালেন্ডার</string>
+    <string name="guide_perm_calendar_why">শুধু ক্যালেন্ডার নিয়মের জন্য, যা অফিস প্রোফাইলের নিজস্ব ক্যালেন্ডার পড়ে; আপনি এটি ব্যবহার করলে তবেই চাওয়া হয়</string>
+    <string name="guide_perm_bluetooth">Bluetooth ডিভাইস</string>
+    <string name="guide_perm_bluetooth_why">শুধু কোনো ডিভাইস যুক্ত হলে সাড়া দেয় এমন নিয়মের জন্য; আপনি সেগুলো ব্যবহার করলে তবেই চাওয়া হয়</string>
+    <string name="guide_perm_nfc">NFC</string>
+    <string name="guide_perm_nfc_why">আপনি চাইলে NFC ট্যাগে Shelter-এর লিঙ্ক লিখতে</string>
+    <string name="guide_perm_foreground">ব্যাকগ্রাউন্ডে চলা</string>
+    <string name="guide_perm_foreground_why">দুই প্রোফাইলের সংযোগ, ফিল্টার ও পর্যবেক্ষক চালু রাখতে, সবসময় একটি বিজ্ঞপ্তি-সহ</string>
+    <string name="guide_perm_shortcut">হোম স্ক্রিনের শর্টকাট</string>
+    <string name="guide_perm_shortcut_why">Android 7-এ অফিস অ্যাপের শর্টকাট</string>
+    <string name="guide_perm_all_files">সব ফাইল</string>
+    <string name="guide_perm_all_files_why">শুধু আপনি অনুমতি দিলে: দুই প্রোফাইলের মধ্যে ফাইল সরাতে, উদ্ধার করতে ও সিঙ্ক করতে</string>
+    <string name="guide_perm_storage">ফাইল</string>
+    <string name="guide_perm_storage_why">Android 12 ও তার আগের সংস্করণে, দুই প্রোফাইলের মধ্যে আপনার পাঠানো ফাইল</string>
+    <string name="guide_perm_media">ছবি ও ভিডিও</string>
+    <string name="guide_perm_media_why">আপনি চালু করলে, অফিস প্রোফাইল থেকে স্ক্রিনশট ও রেকর্ডিং আপনার গ্যালারিতে কপি করতে</string>
+    <string name="guide_perm_overlay">অন্য অ্যাপের ওপরে দেখানো</string>
+    <string name="guide_perm_overlay_why">শুধু আপনি অনুমতি দিলে: Shelter-কে ব্যাকগ্রাউন্ড থেকে এর স্ক্রিন খুলতে দেয়</string>
+    <string name="guide_perm_usage">ব্যবহারের অ্যাক্সেস</string>
+    <string name="guide_perm_usage_why">শুধু আপনি অনুমতি দিলে: বেরোলে ফ্রিজ, সীমা ও ফোকাসের জন্য কোন অফিস অ্যাপ খোলা তা বুঝতে</string>
+    <string name="guide_perm_notifications">বিজ্ঞপ্তি</string>
+    <string name="guide_perm_notifications_why">Shelter-এর নিজের বার্তার জন্য, আর যে বিজ্ঞপ্তি এটিকে চালু রাখে তার জন্য</string>
+    <string name="guide_perm_boot">রিস্টার্টের পরে চালু হওয়া</string>
+    <string name="guide_perm_boot_why">ফোন রিস্টার্টের পরে টাইমার ও সময়সূচি আবার সেট করতে</string>
+    <string name="guide_perm_biometric">আঙুলের ছাপ ও মুখ</string>
+    <string name="guide_perm_biometric_why">Shelter-এর ঐচ্ছিক লকের জন্য, যা ফোনের নিজস্ব যাচাই ব্যবহার করে; Shelter কখনও আপনার আঙুলের ছাপ দেখে না</string>
+    <string name="guide_perm_alarm">নির্দিষ্ট সময়ের অ্যালার্ম</string>
+    <string name="guide_perm_alarm_why">যাতে সময়সূচি ধরে ফ্রিজ ও টাইমার ঠিক আপনার বাছাই করা সময়েই হয়</string>
+    <string name="guide_perm_apps">অ্যাপের তালিকা</string>
+    <string name="guide_perm_apps_why">কিছু ফোন (MIUI, MagicOS) এই অনুমতির আড়ালে অ্যাপের তালিকা লুকিয়ে রাখে; আপনার অ্যাপ দেখাতে Shelter-এর এটি লাগে</string>
+    <string name="guide_perm_shizuku">Shizuku</string>
+    <string name="guide_perm_shizuku_why">শুধু Shizuku ব্যবহার করলে: যেসব বাড়তি সুবিধার জন্য এটি লাগে, যেমন প্রম্পট ছাড়া ক্লোন করা</string>
+</resources>

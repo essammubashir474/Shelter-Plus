@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: مساعدات يومية (FeatLife) -->
+<resources>
+    <string name="life_intro">أسباب يومية لمساحة ثانية: جهات اتصال لنسخة ثانية من WhatsApp، وأوقات الانشغال، والعمل الحر، والألعاب، والأطفال، والأقارب كبار السن.</string>
+    <string name="life_remove">إزالة</string>
+    <string name="life_permission_title">يلزم إذن</string>
+    <string name="life_permission_continue">متابعة</string>
+    <string name="life_permission_denied">غير مسموح. إذا لم يعد Android يسألك، فاسمح به من الإعدادات، التطبيقات، Shelter، الأذونات.</string>
+    <string name="life_open_app_settings">فتح إعداداته (العمل)</string>
+
+    <!-- جسر جهات الاتصال -->
+    <string name="life_contacts">جهات الاتصال لتطبيقات العمل</string>
+    <string name="life_contacts_choose">اختيار جهات الاتصال للنسخ</string>
+    <string name="life_contacts_chosen">المحدَّد: %1$s و%2$s</string>
+    <plurals name="life_contacts_people">
+        <item quantity="zero">%1$d شخص</item>
+        <item quantity="one">شخص واحد</item>
+        <item quantity="two">شخصان</item>
+        <item quantity="few">%1$d أشخاص</item>
+        <item quantity="many">%1$d شخصًا</item>
+        <item quantity="other">%1$d شخص</item>
+    </plurals>
+    <plurals name="life_contacts_labels">
+        <item quantity="zero">%1$d تصنيف</item>
+        <item quantity="one">تصنيف واحد</item>
+        <item quantity="two">تصنيفان</item>
+        <item quantity="few">%1$d تصنيفات</item>
+        <item quantity="many">%1$d تصنيفًا</item>
+        <item quantity="other">%1$d تصنيف</item>
+    </plurals>
+    <string name="life_contacts_permission">يقرأ Shelter جهات الاتصال الشخصية التي تختارها فقط، لينسخها إلى الملف الشخصي للعمل. سيطلب منك Android السماح بالوصول إلى جهات الاتصال.</string>
+    <string name="life_contacts_pick_people">اختيار أشخاص</string>
+    <string name="life_contacts_pick_labels">اختيار تصنيفات كاملة</string>
+    <string name="life_contacts_search">بحث</string>
+    <string name="life_contacts_none_found">لم يُعثر على أي جهة اتصال شخصية لها رقم هاتف.</string>
+    <string name="life_contacts_no_labels">لا توجد تصنيفات (مجموعات) في دفتر عناوينك. اختر الأشخاص واحدًا تلو الآخر بدلًا من ذلك.</string>
+    <string name="life_contacts_label_row">%1$s (%2$s)</string>
+    <string name="life_contacts_copy">نسخها الآن</string>
+    <string name="life_contacts_never">لم تُنسخ بعد</string>
+    <plurals name="life_contacts_state">
+        <item quantity="zero">%1$d جهة اتصال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="one">جهة اتصال واحدة في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="two">جهتا اتصال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="few">%1$d جهات اتصال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="many">%1$d جهة اتصال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="other">%1$d جهة اتصال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+    </plurals>
+    <string name="life_contacts_done">تم نسخ جهات الاتصال: %1$d جديدة، و%2$d محدَّثة، و%3$d محذوفة</string>
+    <string name="life_contacts_auto">إبقاؤها محدَّثة</string>
+    <string name="life_contacts_auto_desc">تُنسخ مجددًا عند فتح Shelter أو هذه الصفحة إذا مرّ على آخر نسخ أكثر من 12 ساعة. للنسخ يوميًا دون فتح Shelter، استخدم تطبيق أتمتة: تجد الأمر في «أتمتة هذه الصفحة» في القائمة.</string>
+    <string name="life_contacts_remove">إزالة النسخ</string>
+    <string name="life_contacts_remove_desc">يحذف جهات الاتصال التي نسخها Shelter إلى الملف الشخصي للعمل. تبقى جهات اتصالك الشخصية كما هي.</string>
+    <plurals name="life_contacts_remove_confirm">
+        <item quantity="zero">هل تريد حذف %1$d جهة اتصال نسخها Shelter إلى الملف الشخصي للعمل؟ لن تُمس جهات اتصالك الشخصية.</item>
+        <item quantity="one">هل تريد حذف جهة الاتصال التي نسخها Shelter إلى الملف الشخصي للعمل؟ لن تُمس جهات اتصالك الشخصية.</item>
+        <item quantity="two">هل تريد حذف جهتي الاتصال اللتين نسخهما Shelter إلى الملف الشخصي للعمل؟ لن تُمس جهات اتصالك الشخصية.</item>
+        <item quantity="few">هل تريد حذف %1$d جهات اتصال نسخها Shelter إلى الملف الشخصي للعمل؟ لن تُمس جهات اتصالك الشخصية.</item>
+        <item quantity="many">هل تريد حذف %1$d جهة اتصال نسخها Shelter إلى الملف الشخصي للعمل؟ لن تُمس جهات اتصالك الشخصية.</item>
+        <item quantity="other">هل تريد حذف %1$d جهة اتصال نسخها Shelter إلى الملف الشخصي للعمل؟ لن تُمس جهات اتصالك الشخصية.</item>
+    </plurals>
+    <string name="life_contacts_privacy">لا ترى نسخة WhatsApp أو Telegram الثانية في الملف الشخصي للعمل إلا هذه النسخ، ولا ترى دفتر عناوينك كاملًا أبدًا. تُنسخ الأسماء والأرقام وعناوين البريد الإلكتروني والشركة؛ ولا يغادر شيء الهاتف. ألغِ تحديد شخص ما وستُزال نسخته في المرة القادمة.</string>
+    <string name="life_contacts_no_permission">تعذّر على Shelter السماح لنفسه باستخدام جهات الاتصال داخل الملف الشخصي للعمل</string>
+    <string name="life_contacts_read_first">اسمح لـ Shelter بقراءة جهات الاتصال أولًا، من صفحة «مساعدات يومية»</string>
+
+    <!-- أوقات الانشغال -->
+    <string name="life_busy">أوقات الانشغال لتقويمات العمل</string>
+    <string name="life_busy_copy">نسخ أوقات الانشغال الآن</string>
+    <string name="life_busy_never">لم تُنسخ بعد</string>
+    <plurals name="life_busy_state">
+        <item quantity="zero">%1$d وقت انشغال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="one">وقت انشغال واحد في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="two">وقتا انشغال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="few">%1$d أوقات انشغال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="many">%1$d وقت انشغال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+        <item quantity="other">%1$d وقت انشغال في الملف الشخصي للعمل، آخر نسخ: %2$s</item>
+    </plurals>
+    <plurals name="life_busy_done">
+        <item quantity="zero">تم نسخ %1$d وقت انشغال</item>
+        <item quantity="one">تم نسخ وقت انشغال واحد</item>
+        <item quantity="two">تم نسخ وقتَي انشغال</item>
+        <item quantity="few">تم نسخ %1$d أوقات انشغال</item>
+        <item quantity="many">تم نسخ %1$d وقت انشغال</item>
+        <item quantity="other">تم نسخ %1$d وقت انشغال</item>
+    </plurals>
+    <string name="life_busy_permission">يقرأ Shelter أوقات بدء أحداث تقويمك الشخصي وانتهائها فقط (دون عناوينها أو أماكنها أو المشاركين فيها) ليعرضها بعنوان «مشغول» داخل الملف الشخصي للعمل. سيطلب منك Android السماح بالوصول إلى التقويم.</string>
+    <string name="life_busy_options">ما يُنسخ</string>
+    <string name="life_busy_options_desc">الأيام الـ %1$d القادمة، دون أحداث طوال اليوم</string>
+    <string name="life_busy_options_all_day">الأيام الـ %1$d القادمة، مع أحداث طوال اليوم</string>
+    <string name="life_busy_days">الأيام الـ %1$d القادمة</string>
+    <string name="life_busy_all_day_on">تضمين أحداث طوال اليوم</string>
+    <string name="life_busy_all_day_off">استبعاد أحداث طوال اليوم</string>
+    <string name="life_busy_auto">إبقاؤها محدَّثة</string>
+    <string name="life_busy_auto_desc">تُنسخ مجددًا عند فتح Shelter أو هذه الصفحة إذا مرّ على آخر نسخ أكثر من 12 ساعة. يمكن لتطبيق أتمتة نسخها كل يوم: تجد الأمر في «أتمتة هذه الصفحة» في القائمة.</string>
+    <string name="life_busy_remove">إزالة أوقات الانشغال</string>
+    <string name="life_busy_remove_desc">يحذف تقويم الانشغال الخاص بـ Shelter من الملف الشخصي للعمل</string>
+    <string name="life_busy_remove_confirm">هل تريد حذف تقويم الانشغال الخاص بـ Shelter وكل ما فيه من الملف الشخصي للعمل؟ لن يُمس تقويمك الشخصي.</string>
+    <string name="life_busy_privacy">يعرض تطبيق تقويم العمل على هذا الهاتف تقويمًا منفصلًا باسم «شخصي (مشغول)»، فيه فترات بعنوان «مشغول». يبقى هذا التقويم على الهاتف: لا يراه خادم تقويم جهة عملك، ولذلك لا يراه الزملاء الذين يحجزون مواعيد معك عبر الإنترنت.</string>
+    <string name="life_busy_calendar_name">شخصي (مشغول)</string>
+    <string name="life_busy_event_title">مشغول</string>
+    <string name="life_busy_no_permission">تعذّر على Shelter السماح لنفسه باستخدام التقويم داخل الملف الشخصي للعمل</string>
+    <string name="life_busy_no_calendar">لا توجد مساحة تخزين للتقويم في الملف الشخصي للعمل (لا يوجد تطبيق تقويم؟)</string>
+    <string name="life_busy_read_first">اسمح لـ Shelter بقراءة التقويم أولًا، من صفحة «مساعدات يومية»</string>
+
+    <!-- Quick Share -->
+    <string name="life_qs">‏Quick Share من تطبيقات العمل</string>
+    <string name="life_qs_label">‏Quick Share (عبر الشخصي)</string>
+    <string name="life_qs_toggle">‏Quick Share (عبر الشخصي) في قائمة المشاركة</string>
+    <string name="life_qs_toggle_desc">تحصل تطبيقات العمل على خيار مشاركة ينقل الملفات إلى الملف الشخصي ويفتح Quick Share هناك بها، في خطوة واحدة.</string>
+    <string name="life_qs_desc">أوقفت Google ميزة Quick Share داخل الملفات الشخصية للعمل. تُنسخ الملفات في الطريق إلى مجلد Shelter في الملف الشخصي (Pictures أو Movies أو Music أو Download)، وتفقد الصور موقعها إذا كان هذا الخيار مفعّلًا في «الخصوصية».</string>
+    <string name="life_qs_missing">لم يُعثر على Quick Share في هذا الهاتف.</string>
+    <string name="life_qs_files_only">يرسل Quick Share الملفات فقط؛ ولا يوجد ملف فيما تمت مشاركته</string>
+    <string name="life_qs_confirm">هل تريد نقل %1$s إلى الملف الشخصي وفتح Quick Share هناك؟ تبقى النسخ في مجلد Shelter في الملف الشخصي.</string>
+    <string name="life_qs_refused">لم يُنقل شيء: لا ينقل Shelter إلا الملفات التي يسلّمها التطبيق المشارِك بنفسه.</string>
+    <string name="life_qs_some_refused">تُرك بعض العناصر: لا ينقل Shelter إلا الملفات التي يسلّمها التطبيق المشارِك بنفسه.</string>
+
+    <!-- رقمان -->
+    <string name="life_two">رقمان، وتطبيقات البنوك وUPI</string>
+    <string name="life_two_open">حساب ثانٍ لتطبيق</string>
+    <string name="life_two_open_desc">نسخة ثانية من WhatsApp، ورموز تصل عبر SMS، ورقم ثانٍ، وتطبيقات بنوك تتحقق من شريحة SIM</string>
+    <string name="life_number">رقم ثانٍ</string>
+    <string name="life_number_guide">كيف تحصل على رقم ثانٍ</string>
+    <string name="life_number_guide_desc">لا يمكن نقل المكالمات وSMS إلى الملف الشخصي للعمل. هذه هي الطرق التي تنجح.</string>
+    <string name="life_number_text">يُبقي Android الهاتف ورسائل SMS الخاصة بشريحة SIM في الملف الشخصي. لا يمكن أن يكون للملف الشخصي للعمل رقم خاص به، لذلك يحتاج الحساب الثاني (WhatsApp أو Telegram أو Signal) إلى رقم ثانٍ من مكان آخر:\n\n1. شريحة SIM ثانية أو eSIM. معظم الهواتف تقبل شريحتين. سجّل الحساب الثاني بذلك الرقم: يصل الرمز إلى تطبيق الرسائل الشخصي، وتتيح لك ميزة نقل الرموز في Shelter («رموز لتطبيقات العمل» في صفحة «حسابان») نسخه إلى تطبيق العمل.\n\n2. رقم من تطبيق اتصال (خدمة أرقام عبر الإنترنت متاحة في بلدك) مثبّت في الملف الشخصي للعمل. يستقبل المكالمات والرسائل عبر الإنترنت، لذا يعمل هناك. بعض تطبيقات المراسلة ترفض هذه الأرقام.\n\n3. هاتف أرضي أو رقم قديم ما زلت تملكه: اختر «اتصل بي» بدلًا من SMS عند تسجيل التطبيق.\n\nيمكن لـ WhatsApp Business أيضًا استخدام هاتف أرضي. أبقِ الرقم فعّالًا: قد يستولي على الحساب من يحصل على الرقم بعدك.</string>
+
+    <!-- ربط SIM -->
+    <string name="life_sim">تطبيقات البنوك وUPI التي تتحقق من SIM</string>
+    <string name="life_sim_intro">تربط كثير من تطبيقات UPI والمحافظ والبنوك حسابك بشريحة SIM بإرسال رسالة SMS من الهاتف. داخل الملف الشخصي للعمل غالبًا لا يمكن إرسال هذه الرسالة، فيفشل الإعداد.</string>
+    <string name="life_sim_blocked">هذا الهاتف لا يسمح للملف الشخصي للعمل بإرسال SMS إطلاقًا. أبقِ هذه التطبيقات في الملف الشخصي.</string>
+    <string name="life_sim_none">لا يوجد تطبيق في الملف الشخصي للعمل يطلب إرسال SMS.</string>
+    <string name="life_sim_links">إرسال رسائل SMS من تطبيق الرسائل الشخصي</string>
+    <string name="life_sim_links_desc">روابط الرسائل النصية والهاتف والخرائط والبريد الإلكتروني في تطبيقات العمل تُفتح في التطبيقات الشخصية. عندها تنجح التطبيقات التي تطلب من تطبيق الرسائل إرسال رسالة التحقق: تنقر على إرسال في تطبيق الرسائل الشخصي، من شريحة SIM.</string>
+    <string name="life_sim_known">يربط حسابك بشريحة SIM عبر SMS</string>
+    <string name="life_sim_asks">يطلب إرسال SMS</string>
+    <string name="life_sim_status_allowed">مسموح بـ SMS في الملف الشخصي للعمل</string>
+    <string name="life_sim_status_refused">غير مسموح بـ SMS بعد</string>
+    <string name="life_sim_status_none">لا يطلب SMS بنفسه (قد يستخدم تطبيق الرسائل)</string>
+    <string name="life_sim_allow">السماح بـ SMS لهذا التطبيق</string>
+    <string name="life_sim_allow_confirm">هل تسمح لـ %1$s بإرسال رسائل SMS وقراءتها ورؤية حالة الهاتف داخل الملف الشخصي للعمل؟ لا تُمنح إلا الأذونات التي يطلبها. قد يظل Android يرفض SMS داخل الملف الشخصي للعمل على بعض الهواتف.</string>
+    <string name="life_sim_allow_result">مسموح بها: %1$s\nرفضها Android: %2$s\n\nأعد محاولة إعداد التطبيق. إذا استمر الفشل، فأبقِ التطبيق في الملف الشخصي.</string>
+    <string name="life_sim_keep_personal">إبقاؤه في الملف الشخصي</string>
+    <string name="life_sim_keep_personal_text">تعمل تطبيقات البنوك المرتبطة بشريحة SIM بشكل أفضل في الملف الشخصي، حيث توجد الشريحة. استخدم نسخة %1$s الشخصية وفعّل قفل البصمة أو رمز PIN الخاص بها. يستطيع Shelter تجميد نسخة العمل حتى لا تعترض طريقك.</string>
+    <string name="life_sim_freeze_copy">تجميد نسخة العمل</string>
+    <string name="life_sim_why">لماذا يحدث هذا</string>
+    <string name="life_sim_why_desc">ما يستطيع Shelter فعله هنا وما لا يستطيع</string>
+    <string name="life_sim_why_text">يتحقق البنك من أن رسالة SMS خرجت من شريحة SIM المرتبطة بحسابك. التطبيقات التي تطلب من تطبيق الرسائل إرسالها يمكن أن تعمل من الملف الشخصي للعمل عند تفعيل «إرسال رسائل SMS من تطبيق الرسائل الشخصي»: تُفتح الرسالة في تطبيق الرسائل الشخصي وتنقر على إرسال. أما التطبيقات التي ترسل SMS بنفسها فتحتاج إلى إذن SMS داخل الملف الشخصي للعمل، ويستطيع Shelter منحه، لكن بعض الهواتف ترفض SMS في الملفات الشخصية للعمل تمامًا، ويمنع Android أذونات SMS عن التطبيقات التي لم يثبّتها بنفسه. لا شيء يغيّر ذلك دون root. في هذه الحالة أبقِ التطبيق في الملف الشخصي.</string>
+
+    <!-- إعداد السائق -->
+    <string name="life_driver">العمل الحر: إعداد السائق</string>
+    <string name="life_driver_intro">يجب أن تبقى تطبيقات طلب السيارات والتوصيل قيد التشغيل، وأن تعرف مكانك، وأن ترن بصوت عالٍ. انقر على تطبيق لترى ما قد يوقف تنبيهاته.</string>
+    <string name="life_driver_none">لا يوجد تطبيق سائق أو توصيل في الملف الشخصي للعمل بعد. أضف تطبيقك من «إضافة تطبيق سائق».</string>
+    <string name="life_driver_check_desc">تحقّق مما قد يمنع وصول طلبات الرحلات والتوصيل</string>
+    <string name="life_driver_add">إضافة تطبيق سائق</string>
+    <string name="life_driver_add_desc">أي تطبيق عمل تأخذ منه المهام</string>
+    <string name="life_driver_warning">بعض المنصات تحظر الحسابات التي تعمل في نسخة مستنسخة أو ثانية من تطبيقها، أو الحساب الواحد على هاتفين. استخدم كل حساب في مكان واحد فقط، واقرأ قواعد المنصة قبل أن تعتمد على نسخة ثانية.</string>
+    <string name="life_driver_awake">غير مجمّد ولا متوقف مؤقتًا</string>
+    <string name="life_driver_asleep">مجمّد أو متوقف مؤقتًا: لا يمكنه استقبال أي شيء</string>
+    <string name="life_driver_no_autofreeze">لا تجمّده أتمتة Shelter أبدًا</string>
+    <string name="life_driver_autofreeze">قد تجمّده أتمتة Shelter (عند إطفاء الشاشة، أو الخروج منه، أو التركيز)</string>
+    <string name="life_driver_no_limit">لا حد يوميًا له في Shelter</string>
+    <string name="life_driver_limit">له حد يومي في Shelter</string>
+    <string name="life_driver_net">الإنترنت في الخلفية</string>
+    <string name="life_driver_no_net">الإنترنت فقط أثناء فتحه: لا يمكن أن تصل التنبيهات</string>
+    <string name="life_driver_notifications">الإشعارات مسموح بها</string>
+    <string name="life_driver_no_notifications">الإشعارات غير مسموح بها</string>
+    <string name="life_driver_notifications_unused">الإشعارات: لا يستخدمها هذا التطبيق</string>
+    <string name="life_driver_location_always">الموقع طوال الوقت</string>
+    <string name="life_driver_location_open">الموقع فقط أثناء فتحه</string>
+    <string name="life_driver_location">الموقع مسموح به</string>
+    <string name="life_driver_no_location">لا وصول إلى الموقع</string>
+    <string name="life_driver_battery">البطارية: غير مقيَّدة</string>
+    <string name="life_driver_no_battery">قد يؤخر توفير البطارية تنبيهاته</string>
+    <string name="life_driver_checklist_hint">«إصلاح ما يستطيعه Shelter»: يوقظه، ولا يجمّده تلقائيًا أبدًا، ويرفع حدود Shelter، ويسمح بالإنترنت في الخلفية وبالإشعارات، ويرفع توفير البطارية إذا كان Shizuku يعمل. أما الموقع طوال الوقت وصوت التنبيه فتضبطهما بنفسك في إعداداته («المزيد»)، وكذلك البطارية دون Shizuku.</string>
+    <string name="life_driver_battery_needs_shizuku">يلزم Shizuku لتغيير توفير البطارية: شغّل Shizuku واسمح لـ Shelter</string>
+    <string name="life_driver_battery_failed">تعذّر على Shizuku تغيير توفير البطارية: %1$s</string>
+    <string name="life_driver_fix">إصلاح ما يستطيعه Shelter</string>
+    <string name="life_driver_more">المزيد</string>
+    <string name="life_driver_open_location">الموقع: السماح طوال الوقت</string>
+    <string name="life_driver_open_battery">البطارية: غير مقيَّد</string>
+    <string name="life_driver_open_sound">صوت مختلف لطلباته</string>
+    <string name="life_driver_forget">إزالته من هذه القائمة</string>
+
+    <!-- عُدّة الفريق -->
+    <string name="life_kit">عُدّة إعداد لفريق صغير</string>
+    <string name="life_kit_desc">يتشارك متجر أو فريق صغير ملف عُدّة واحدًا (عبر WhatsApp أو البريد الإلكتروني أو ذاكرة USB). يحتوي على تطبيقات العمل وبعض القيود، ولا شيء غير ذلك: لا خادم، ولا مدير، ولا يرى المالك الهاتف أبدًا. عند ترك العمل تُزال تطبيقات العُدّة فقط مع بياناتها، وتُرفع فقط القيود التي فعّلتها العُدّة.</string>
+    <string name="life_kit_make">إنشاء عُدّة لفريقك</string>
+    <string name="life_kit_make_desc">اختر تطبيقات العمل والقيود، واحفظ ملفًا صغيرًا واحدًا</string>
+    <string name="life_kit_import">استيراد عُدّة</string>
+    <string name="life_kit_import_desc">أعِدّ التطبيقات والقيود التي أرسلها إليك صاحب العمل</string>
+    <string name="life_kit_name">اسم العُدّة</string>
+    <string name="life_kit_name_hint">مثلًا اسم المتجر</string>
+    <string name="life_kit_apps_title">تطبيقات العُدّة</string>
+    <string name="life_kit_restrictions">القيود في الملف الشخصي للعمل:</string>
+    <string name="life_kit_save">حفظ الملف</string>
+    <string name="life_kit_saved">تم الحفظ. أرسل الملف إلى فريقك؛ يستورده كل شخص من Shelter، «مساعدات يومية».</string>
+    <string name="life_kit_invalid">هذا الملف ليس عُدّة فريق يمكن لـ Shelter استخدامها:\n%1$s</string>
+    <string name="life_kit_import_confirm">هل تريد إعداد العُدّة %1$s؟ ستُضاف هذه التطبيقات إلى الملف الشخصي للعمل:</string>
+    <string name="life_kit_import_note">التطبيقات الموجودة في ملفك الشخصي تُنسخ؛ والباقي يُفتح في المتجر داخل الملف الشخصي للعمل. لا يحصل أي شخص آخر على أي وصول إلى هاتفك.</string>
+    <string name="life_kit_import_yes">إعداد</string>
+    <string name="life_kit_active">العُدّة: %1$s</string>
+    <plurals name="life_kit_apps">
+        <item quantity="zero">%1$d تطبيق</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">%1$d تطبيقات</item>
+        <item quantity="many">%1$d تطبيقًا</item>
+        <item quantity="other">%1$d تطبيق</item>
+    </plurals>
+    <string name="life_kit_missing">لم يُثبَّت بعد: %1$d</string>
+    <string name="life_kit_install">تثبيت التطبيقات الناقصة</string>
+    <string name="life_kit_store">فتح في المتجر (الملف الشخصي للعمل)</string>
+    <string name="life_kit_leave">تركت هذا العمل</string>
+    <string name="life_kit_leave_desc">يزيل تطبيقات العُدّة وبياناتها من الملف الشخصي للعمل</string>
+    <string name="life_kit_leave_confirm">هل تريد إزالة تطبيقات %1$s هذه من الملف الشخصي للعمل، مع كل بياناتها (المحادثات والملفات والحسابات داخلها)؟\n%2$s\n\nصدّر أولًا أي شيء تريد الاحتفاظ به.</string>
+    <string name="life_kit_leave_none">هل تريد ترك العُدّة %1$s؟ لن يُزال أي تطبيق، بل تُرفع فقط القيود التي فعّلتها العُدّة.</string>
+    <string name="life_kit_leave_kept">تم الاحتفاظ بها لأنها كانت في الملف الشخصي للعمل قبل العُدّة:\n%1$s</string>
+    <string name="life_kit_kept">محتفَظ به: كان هنا قبل العُدّة</string>
+    <string name="life_kit_leave_continue">متابعة</string>
+    <string name="life_kit_leave_sure">لا يمكن التراجع عن هذا.</string>
+    <string name="life_kit_leave_yes">إزالتها</string>
+    <string name="life_kit_left">جارٍ إزالة تطبيقات العُدّة. إذا طلب منك Android التأكيد، فسيفتح إشعار من الملف الشخصي للعمل السؤال.</string>
+    <string name="life_kit_left_none">تركت العُدّة. رُفعت قيودها؛ ولم يُزل أي تطبيق.</string>
+    <string name="life_kit_removed_title">تمت إزالة %1$s</string>
+    <string name="life_kit_removed_desc">كان جزءًا من عُدّة الفريق التي تركتها.</string>
+    <string name="life_kit_confirm_title">تم تجميد %1$s وإفراغه</string>
+    <string name="life_kit_confirm_desc">كان جزءًا من عُدّة الفريق التي تركتها. انقر هنا لإزالته نهائيًا (سيطلب Android التأكيد).</string>
+
+    <!-- الألعاب -->
+    <string name="life_games">الألعاب في المساحتين</string>
+    <string name="life_games_both">موجودة في الملف الشخصي أيضًا: تحقّق من حساب Google الذي تحفظ فيه</string>
+    <string name="life_games_none">لا توجد لعبة مثبّتة في المساحتين.</string>
+    <string name="life_games_desc">حساب اللعبة الثاني مكانه الملف الشخصي للعمل، مع حساب Google خاص به. إذا استخدمت النسختان حساب Play Games نفسه، فستتشاركان حفظًا سحابيًا واحدًا وتكتب كل منهما فوق الأخرى.</string>
+    <string name="life_games_text">قد تحفظ نسختا %1$s في حساب Play Games نفسه. للاحتفاظ بملفَّي تقدّم منفصلين:\n\n1. أضف حساب Google ثانيًا في الملف الشخصي للعمل (إعدادات العمل، الحسابات، إضافة حساب).\n2. افتح نسخة العمل واختر ذلك الحساب عندما تطلب Play Games.\n3. لا تسجّل الدخول أبدًا إلى حساب اللعبة نفسه في الجانبين.</string>
+    <string name="life_games_open_settings">فتح إعدادات العمل</string>
+
+    <!-- العائلات -->
+    <string name="life_families">العائلات</string>
+    <string name="life_parents_clash">أدوات الرقابة الأبوية من Google وShelter</string>
+    <string name="life_parents_clash_desc">لماذا لا يعملان معًا، وما البديل</string>
+    <string name="life_parents_clash_text">ترفض أدوات الرقابة الأبوية من Google على الجهاز (Family Link) العمل ما دام في الهاتف ملف شخصي للعمل. يحتاج Shelter إلى ملف شخصي للعمل، لذا لا يمكن استخدامهما معًا.\n\nبدلًا من ذلك، لدى Shelter إعداد خاص للأطفال، على هذا الهاتف فقط:\n- وضع الأطفال: التطبيقات التي تسمح بها فقط، والخروج منه يحتاج إلى بصمتك أو قفل الشاشة.\n- وقت يومي لكل تطبيق، مع «طلب وقت إضافي»: يطلب طفلك، وتوافق أنت على الهاتف نفسه.\n- وقت التوقف ليلًا.\n- حدود ووقت نوم للتطبيقات الشخصية أيضًا، عبر Shizuku.\n\nما لا يفعله: لا تحكم عن بُعد من هاتفك، ولا فلتر للويب من هذه الصفحة.</string>
+    <string name="life_kids_setup">إعداد وضع الأطفال</string>
+    <string name="life_kids_setup_desc">تطبيقات مسموح بها، ووقت يومي، ووقت توقف ليلًا</string>
+    <string name="life_kids_allowed">التطبيقات التي يمكن لطفلك استخدامها</string>
+    <string name="life_kids_hidden">التطبيقات المخفية أثناء استخدام طفلك للهاتف</string>
+    <string name="life_kids_daily">الوقت اليومي لكل تطبيق مسموح به</string>
+    <string name="life_kids_no_limit">بلا حد يومي</string>
+    <string name="life_kids_downtime">وقت التوقف ليلًا</string>
+    <string name="life_kids_downtime_set">اختيار الأوقات</string>
+    <string name="life_kids_downtime_none">بلا وقت توقف</string>
+    <string name="life_kids_downtime_from">يبدأ وقت التوقف في</string>
+    <string name="life_kids_downtime_to">ينتهي وقت التوقف في</string>
+    <string name="life_kids_mode_name">الأطفال</string>
+    <string name="life_everyday_mode_name">يومي</string>
+    <string name="life_kids_ready">وضع الأطفال جاهز</string>
+    <string name="life_kids_ready_text">انتقل إليه عندما تعطي الهاتف لطفلك. الخروج منه يحتاج إلى بصمتك أو قفل الشاشة، ويبقى Shelter نفسه مقفلًا في الأثناء.</string>
+    <string name="life_kids_ready_downtime">أُضيفت التطبيقات المسموح بها إلى قائمة التجميد التلقائي لوقت التوقف.</string>
+    <string name="life_kids_switch_now">التبديل الآن</string>
+    <string name="life_kids_time">وقت الشاشة وطلب وقت إضافي</string>
+    <string name="life_kids_time_desc">الحدود اليومية، ومرات الفتح يوميًا، والتطبيقات الشخصية</string>
+
+    <!-- طلب وقت إضافي -->
+    <string name="life_more_tap">انقر لطلب وقت إضافي.</string>
+    <string name="life_more_tap_page">انقر لمنح وقت إضافي.</string>
+    <string name="life_more_title">وقت إضافي لـ %1$s</string>
+    <string name="life_more_minutes">%1$d دقيقة إضافية</string>
+    <plurals name="life_more_opens">
+        <item quantity="zero">%1$d مرة فتح إضافية</item>
+        <item quantity="one">مرة فتح إضافية</item>
+        <item quantity="two">مرتا فتح إضافيتان</item>
+        <item quantity="few">%1$d مرات فتح إضافية</item>
+        <item quantity="many">%1$d مرة فتح إضافية</item>
+        <item quantity="other">%1$d مرة فتح إضافية</item>
+    </plurals>
+    <string name="life_more_parent">هل تسمح بـ %1$s لـ %2$s؟</string>
+    <string name="life_more_granted">تم منح %1$s لـ %2$s، لهذا اليوم</string>
+    <string name="life_more_refused">لم تتم الموافقة</string>
+    <string name="life_more_no_lock">يوافق الوالد ببصمة الهاتف أو قفل الشاشة، وهذا الهاتف ليس فيه أي منهما. اضبط قفل الشاشة أولًا.</string>
+    <string name="life_more_desc">عندما يصل تطبيق إلى حده، يعرض إشعاره «طلب وقت إضافي»: تتم الموافقة على الوقت الإضافي ببصمة الهاتف أو قفل الشاشة، ويُحتسب لهذا اليوم فقط.</string>
+    <string name="life_more_change_limit">تغيير الحد</string>
+    <string name="life_more_extra_today">وقت إضافي اليوم: %1$s</string>
+
+    <!-- مرات الفتح يوميًا -->
+    <string name="life_opens">مرات الفتح يوميًا</string>
+    <plurals name="life_opens_a_day">
+        <item quantity="zero">%1$d مرة يوميًا</item>
+        <item quantity="one">مرة واحدة يوميًا</item>
+        <item quantity="two">مرتان يوميًا</item>
+        <item quantity="few">%1$d مرات يوميًا</item>
+        <item quantity="many">%1$d مرة يوميًا</item>
+        <item quantity="other">%1$d مرة يوميًا</item>
+    </plurals>
+    <string name="life_opens_today">اليوم %1$d من %2$d</string>
+    <string name="life_opens_none_left">لم تتبقَّ مرات فتح اليوم.</string>
+    <string name="life_opens_add">إضافة حد لمرات الفتح</string>
+    <string name="life_opens_add_desc">اسمح لتطبيق بعدد من مرات الفتح يوميًا، بدلًا من الدقائق</string>
+    <string name="life_opens_for">مرات الفتح يوميًا لـ %1$s</string>
+    <string name="life_opens_remove">بلا حد لمرات الفتح</string>
+    <string name="life_opens_desc">العودة خلال دقيقة تُحتسب الزيارة نفسها. مرة فتح زائدة واحدة ويتوقف التطبيق مؤقتًا حتى منتصف الليل. يحتاج إلى الوصول إلى بيانات الاستخدام، مثل الحدود اليومية.</string>
+    <string name="life_opens_last_title">آخر مرة فتح لـ %1$s اليوم</string>
+    <string name="life_opens_last_desc">هذه آخر مرة يُفتح فيها اليوم. استفد منها جيدًا.</string>
+    <string name="life_opens_reached_title">انتهت مرات فتح %1$s اليوم</string>
+    <plurals name="life_opens_reached_desc">
+        <item quantity="zero">كان مسموحًا له بـ %1$d مرة فتح اليوم، وهو متوقف مؤقتًا حتى منتصف الليل.</item>
+        <item quantity="one">كان مسموحًا له بمرة فتح واحدة اليوم، وهو متوقف مؤقتًا حتى منتصف الليل.</item>
+        <item quantity="two">كان مسموحًا له بمرتي فتح اليوم، وهو متوقف مؤقتًا حتى منتصف الليل.</item>
+        <item quantity="few">كان مسموحًا له بـ %1$d مرات فتح اليوم، وهو متوقف مؤقتًا حتى منتصف الليل.</item>
+        <item quantity="many">كان مسموحًا له بـ %1$d مرة فتح اليوم، وهو متوقف مؤقتًا حتى منتصف الليل.</item>
+        <item quantity="other">كان مسموحًا له بـ %1$d مرة فتح اليوم، وهو متوقف مؤقتًا حتى منتصف الليل.</item>
+    </plurals>
+
+    <!-- التطبيقات الشخصية -->
+    <string name="life_p">التطبيقات الشخصية (عبر Shizuku)</string>
+    <string name="life_p_desc">حدود يومية ووقت نوم للتطبيقات خارج الملف الشخصي للعمل. يوقفها Shelter مؤقتًا عبر Shizuku، بالطريقة نفسها التي تعمل بها مؤقتات التطبيقات في النظام. وتعود التطبيقات المتوقفة عبر Shizuku أيضًا: إذا توقف Shizuku (بعد إعادة التشغيل)، تبقى متوقفة حتى يعمل مجددًا.</string>
+    <string name="life_p_shizuku_missing">لا يعمل Shizuku</string>
+    <string name="life_p_shizuku_missing_desc">مطلوب لإيقاف التطبيقات الشخصية مؤقتًا</string>
+    <string name="life_p_shizuku_text">يدير Shelter الملف الشخصي للعمل، لكن لا سلطة له على التطبيقات الشخصية. يمنح Shizuku، وهو تطبيق مجاني، Shelter صلاحيات إيقافها مؤقتًا. ثبّت Shizuku، وشغّله («تصحيح الأخطاء اللاسلكي» أو عبر كمبيوتر)، ثم ارجع إلى هنا.</string>
+    <string name="life_p_shizuku_allow">السماح لـ Shelter باستخدام Shizuku</string>
+    <string name="life_p_shizuku_allow_desc">يسألك Shizuku مرة واحدة</string>
+    <string name="life_p_usage">امنح الوصول إلى بيانات الاستخدام (الشخصي)</string>
+    <string name="life_p_usage_desc">لحساب وقت التطبيقات الشخصية، يحتاج Shelter إلى الوصول إلى بيانات الاستخدام في الملف الشخصي أيضًا</string>
+    <string name="life_p_add">إضافة حد لتطبيق شخصي</string>
+    <string name="life_p_add_desc">يتوقف التطبيق مؤقتًا لبقية اليوم عندما ينتهي وقته</string>
+    <string name="life_p_bed">وقت النوم للتطبيقات الشخصية</string>
+    <plurals name="life_p_bed_on">
+        <item quantity="zero">من %1$s إلى %2$s، %3$d تطبيق</item>
+        <item quantity="one">من %1$s إلى %2$s، تطبيق واحد</item>
+        <item quantity="two">من %1$s إلى %2$s، تطبيقان</item>
+        <item quantity="few">من %1$s إلى %2$s، %3$d تطبيقات</item>
+        <item quantity="many">من %1$s إلى %2$s، %3$d تطبيقًا</item>
+        <item quantity="other">من %1$s إلى %2$s، %3$d تطبيق</item>
+    </plurals>
+    <string name="life_p_bed_off">متوقف</string>
+    <string name="life_p_bed_set">اختيار التطبيقات والأوقات</string>
+    <string name="life_p_bed_clear">إيقاف</string>
+    <string name="life_p_bed_apps">التطبيقات المتوقفة مؤقتًا في وقت النوم</string>
+    <string name="life_p_bed_from">يبدأ وقت النوم في</string>
+    <string name="life_p_bed_to">ينتهي وقت النوم في</string>
+    <string name="life_p_release">إرجاع كل التطبيقات الشخصية الآن</string>
+    <string name="life_p_release_desc">ينهي حدود اليوم ووقت نوم الليلة</string>
+    <string name="life_p_reached_desc">متوقف مؤقتًا حتى منتصف الليل.</string>
+    <string name="life_p_needs_shizuku">يلزم Shizuku للتطبيقات الشخصية: شغّل Shizuku واسمح لـ Shelter</string>
+    <string name="life_p_protected">هذا التطبيق لا يُوقف مؤقتًا أبدًا (Shelter أو Shizuku أو الإعدادات أو الهاتف أو الرسائل أو الشاشة الرئيسية)</string>
+    <string name="life_p_bed_all_protected">لا يمكن إيقاف أي من هذه التطبيقات مؤقتًا في وقت النوم (لا تُوقف أبدًا تطبيقات Shelter وShizuku والإعدادات والهاتف والرسائل والشاشة الرئيسية). لم يتغير شيء.</string>
+
+    <!-- المساحة الميسّرة -->
+    <string name="life_assisted">الأقارب كبار السن: المساحة الميسّرة</string>
+    <string name="life_assisted_setup">إعداد مساحة ميسّرة</string>
+    <string name="life_assisted_setup_desc">تطبيقات البنوك في الملف الشخصي للعمل، بأمان من مشاركة الشاشة والتطبيقات القادمة من روابط</string>
+    <string name="life_assisted_confirm">هذا يغيّر:\n- لا تطبيقات من مصادر غير معروفة (روابط أو ملفات) في الملف الشخصي للعمل. يظل متجر Play يثبّت التطبيقات ويحدّثها هناك، فتستمر تطبيقات البنوك في تلقي تحديثاتها.\n- لا لقطات شاشة ولا مشاركة شاشة لتطبيقات العمل، فالمتصل الذي يقنع أحدهم بمشاركة شاشته لا يرى شيئًا من تطبيقات البنوك.\n- يعرض Shelter أيقونات كبيرة وبطاقات أقل.\n\nالأقفال المفعّلة أصلًا تبقى مفعّلة عند إيقاف المساحة الميسّرة لاحقًا. ضع تطبيقات البنوك في الملف الشخصي للعمل أولًا.</string>
+    <string name="life_assisted_turn_on">تشغيل</string>
+    <string name="life_assisted_done">المساحة الميسّرة مفعّلة</string>
+    <string name="life_assisted_on">المساحة الميسّرة مفعّلة</string>
+    <string name="life_assisted_on_desc">لا مصادر غير معروفة، ولا مشاركة شاشة لتطبيقات العمل. انقر للإيقاف.</string>
+    <string name="life_assisted_repair">إعادة تشغيل أقفالها</string>
+    <string name="life_assisted_repair_desc">أُوقف بعضها منذ ذلك الحين، مثلًا من صفحة «القفل والأمان»</string>
+    <string name="life_assisted_off">إيقاف المساحة الميسّرة</string>
+    <string name="life_assisted_off_confirm">هل تريد السماح مجددًا بالمصادر غير المعروفة ولقطات الشاشة في الملف الشخصي للعمل؟ تبقى مفعّلة الأقفال التي كانت مفعّلة قبل المساحة الميسّرة، أو التي تطلبها عُدّة الفريق.</string>
+    <string name="life_assisted_desc">يطلب المحتالون من الناس مشاركة شاشتهم، أو تثبيت تطبيق من رابط، بينما يفتحون تطبيق البنك. مع وجود تطبيقات البنوك في الملف الشخصي للعمل وتفعيل هذه الأقفال، لا تُظهر مشاركة الشاشة شيئًا منها، ولا يمكن تثبيت تطبيقات من روابط بجانبها. يبقى التثبيت والتحديث من متجر Play مسموحًا، فتستمر تطبيقات البنوك في العمل.</string>
+    <string name="life_helper">زر «اتصل بمساعدي»</string>
+    <string name="life_helper_desc">زر كبير على الشاشة الرئيسية يتصل بشخص تثق به</string>
+    <string name="life_helper_dialog">يفتح الزر تطبيق الهاتف والرقم مكتوب فيه؛ أما النقر على «اتصال» فيبقى بيد المستخدم.</string>
+    <string name="life_helper_name_hint">الاسم (مثلًا سارة)</string>
+    <string name="life_helper_number_hint">رقم الهاتف</string>
+    <string name="life_helper_add">إضافة إلى الشاشة الرئيسية</string>
+    <string name="life_helper_added">أكّد على الشاشة الرئيسية</string>
+    <string name="life_helper_label">اتصل بـ %1$s</string>
+    <string name="life_helper_default_name">مساعدي</string>
+    <string name="life_helper_bad_number">هذا ليس رقم هاتف</string>
+    <string name="life_helper_number_as_text">وصل الرقم كعدد (‎--ei أو ‎--el أو عدد JSON) وربما فقد الصفر في بدايته. أرسله كنص: ‎--es number 07700900123، أو كنص JSON.</string>
+    <string name="life_helper_unsupported">الشاشة الرئيسية في هذا الهاتف لا تقبل أزرارًا من التطبيقات</string>
+
+    <!-- إفساح المجال لملف صاحب العمل -->
+    <string name="life_room">إفساح المجال لملف صاحب العمل</string>
+    <string name="life_room_intro">يتسع الهاتف لملف شخصي للعمل واحد فقط. إذا احتاجه تطبيق صاحب عملك (Intune Company Portal وغيره)، فعلى Shelter أن يخلي مكانه أولًا. نفّذ هذه الخطوات بالترتيب:</string>
+    <string name="life_room_list">حفظ قائمة تطبيقات عملك</string>
+    <string name="life_room_list_desc">ملف نصي. يقرؤه لاحقًا خيار «إعادة بناء الملف الشخصي للعمل من قائمة» (تبويب Plus، التطبيقات)</string>
+    <string name="life_room_file_name">shelter-work-apps.txt</string>
+    <string name="life_room_file_header"># تطبيقات الملف الشخصي للعمل في Shelter. يقرأ هذا الملف خيار «إعادة بناء الملف الشخصي للعمل من قائمة» في Shelter (تبويب Plus، التطبيقات).</string>
+    <plurals name="life_room_saved">
+        <item quantity="zero">تم حفظ %1$d تطبيق</item>
+        <item quantity="one">تم حفظ تطبيق واحد</item>
+        <item quantity="two">تم حفظ تطبيقين</item>
+        <item quantity="few">تم حفظ %1$d تطبيقات</item>
+        <item quantity="many">تم حفظ %1$d تطبيقًا</item>
+        <item quantity="other">تم حفظ %1$d تطبيق</item>
+    </plurals>
+    <string name="life_room_files">نسخ الملفات، وحذف الملف الشخصي للعمل</string>
+    <string name="life_room_files_desc">في صفحة «القفل والأمان»: أنقذ الملفات، ثم «حذف الملف الشخصي للعمل». تضيع بيانات التطبيقات؛ فصدّر أولًا ما تسمح به التطبيقات. إعدادات Shelter: تبويب «الأدوات»، «تصدير».</string>
+    <string name="life_room_private">أو استخدم المساحة الخاصة</string>
+    <string name="life_room_private_desc">من Android 15 فصاعدًا: مساحة ثانية تعمل بجانب ملف صاحب العمل</string>
+    <string name="life_room_private_text">بدءًا من Android 15، تمنحك «المساحة الخاصة» (الإعدادات، الأمان والخصوصية، المساحة الخاصة) مساحة ثانية مقفلة يمكن أن توجد مع الملف الشخصي للعمل الخاص بصاحب عملك. لها تطبيقاتها وحساب Google الخاص بها، ويمكن قفلها وإخفاؤها. لا يديرها Shelter، لكن يمكن تثبيت التطبيقات الموجودة في القائمة التي حفظتها هناك مجددًا.\n\nلا تقدّم كل الشركات المصنّعة للهواتف «المساحة الخاصة» بعد.</string>
+
+    <!-- أعلى الصفحة وحالة كل قسم والنصوص الأقصر -->
+    <string name="life_lead">مساعدات صغيرة للعائلة وجهات الاتصال والتقويمات والعمل الحر.</string>
+    <plurals name="life_contacts_status_n">
+        <item quantity="zero">%d جهة اتصال منسوخة</item>
+        <item quantity="one">جهة اتصال واحدة منسوخة</item>
+        <item quantity="two">جهتا اتصال منسوختان</item>
+        <item quantity="few">%d جهات اتصال منسوخة</item>
+        <item quantity="many">%d جهة اتصال منسوخة</item>
+        <item quantity="other">%d جهة اتصال منسوخة</item>
+    </plurals>
+    <string name="life_contacts_status_none">دع WhatsApp الثاني يرى من تختارهم فقط</string>
+    <string name="life_busy_status">يظهرك مشغولًا في تقويمات العمل</string>
+    <string name="life_qs_status">أرسل ملفات العمل عبر Quick Share</string>
+    <plurals name="life_driver_status_n">
+        <item quantity="zero">%d تطبيق سائق</item>
+        <item quantity="one">تطبيق سائق واحد</item>
+        <item quantity="two">تطبيقا سائق</item>
+        <item quantity="few">%d تطبيقات سائق</item>
+        <item quantity="many">%d تطبيق سائق</item>
+        <item quantity="other">%d تطبيق سائق</item>
+    </plurals>
+    <string name="life_driver_status_none">أبقِ تطبيقات السائق تعمل وبصوت عالٍ</string>
+    <string name="life_kit_status_none">أعِدّ هواتف فريق صغير</string>
+    <string name="life_games_status">العب اللعبة نفسها بحسابين</string>
+    <string name="life_families_status">وضع الأطفال والحدود ووقت النوم</string>
+    <string name="life_assisted_status">مساحة أكثر أمانًا لتطبيقات البنوك</string>
+    <string name="life_room_status">إذا احتاج عملك إلى الملف الشخصي للعمل</string>
+
+    <string name="life_two_open_desc_short">نسخة ثانية من WhatsApp، ورموز SMS، ورقم ثانٍ</string>
+    <string name="life_contacts_auto_desc_short">تنسخ التغييرات عند فتح Shelter، مرتين يوميًا على الأكثر</string>
+    <string name="life_contacts_remove_desc_short">يحذف النسخ؛ وتبقى جهات اتصالك الشخصية</string>
+    <string name="life_busy_auto_desc_short">تنسخ التغييرات عند فتح Shelter، مرتين يوميًا على الأكثر</string>
+    <string name="life_qs_toggle_short">‏Quick Share في قائمة المشاركة</string>
+    <string name="life_qs_toggle_desc_short">تستطيع تطبيقات العمل إرسال الملفات بـ Quick Share في خطوة واحدة</string>
+    <string name="life_assisted_setup_desc_short">تطبيقات البنوك محمية من مشاركة الشاشة وروابط التطبيقات</string>
+    <string name="life_assisted_on_desc_short">المصادر غير المعروفة ومشاركة شاشة تطبيقات العمل محظورة</string>
+    <string name="life_parents_clash_short">‏Google Family Link وShelter</string>
+    <string name="life_kids_time_short">وقت الشاشة والوقت الإضافي</string>
+    <string name="life_room_list_desc_short">ملف نصي لإعادة بناء الملف الشخصي للعمل منه لاحقًا</string>
+    <string name="life_room_files_desc_short">أنقذ ملفاتك، ثم احذف الملف الشخصي للعمل</string>
+    <string name="life_room_private_desc_short">مساحة ثانية بجانب ملف صاحب عملك</string>
+
+    <!-- قائمة فحص تطبيق السائق وتطبيقات العُدّة -->
+    <string name="life_check_fix">للإصلاح:</string>
+    <string name="life_check_fine">سليم:</string>
+    <string name="life_kit_list_missing">لم يُثبَّت بعد:</string>
+    <string name="life_kit_list_here">في الملف الشخصي للعمل:</string>
+</resources>

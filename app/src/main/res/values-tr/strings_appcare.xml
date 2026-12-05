@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: uygulama bakımı -->
+<resources>
+    <string name="appcare_title">Uygulama bakımı</string>
+    <string name="appcare_entry">Güncellemeler, temizlik ve pil</string>
+    <string name="appcare_entry_desc">Dondurulmuş uygulamalar için güncellemeler, önceden yüklü ekstraları gizleme, çalışır tutma, pil sınırları, yeni uygulamalar için şablon ve inatçı uygulamalar için düzeltmeler</string>
+    <string name="appcare_intro">İş uygulamalarını güncel tutun, profili düzenleyin ve uygulamaların pili tüketmesini önleyin. \"Shizuku gerekli\" ile işaretlenen her şey yalnızca Shizuku uygulaması çalışırken çalışır.</string>
+
+    <!-- genel -->
+    <string name="appcare_none">Yok</string>
+    <string name="appcare_done">Tamamlandı</string>
+    <string name="appcare_failed">Bu işe yaramadı</string>
+    <string name="appcare_working">İşleniyor…</string>
+    <string name="appcare_loading">Uygulamalara bakılıyor…</string>
+    <string name="appcare_shizuku">Shizuku</string>
+    <string name="appcare_shizuku_not_running">Bunun için Shizuku gerekli. Shizuku uygulamasından başlatın (yeniden başlatmadan sonra başlaması için Wi-Fi gerekir), ardından yeniden deneyin.</string>
+    <string name="appcare_shizuku_no_permission">Shizuku henüz Shelter\'a izin vermedi. Bu sayfayı Shelter\'da açın ve Shizuku sorduğunda izin verin.</string>
+    <string name="appcare_no_work_profile">Shelter iş profilini bulamıyor. Profil kapalı mı?</string>
+    <string name="appcare_no_settings_page">Bu telefonda böyle bir ayar sayfası yok.</string>
+    <string name="appcare_not_installed_here">%1$s kişisel tarafta yüklü değil.</string>
+
+    <!-- güncelleme penceresi -->
+    <string name="appcare_updates">Dondurulmuş uygulamalar için güncellemeler</string>
+    <string name="appcare_uw_toggle">Her gece güncelleme penceresi</string>
+    <string name="appcare_uw_off">Uygulama mağazaları dondurulmuş uygulamaları atlar, bu yüzden bunlar hiç güncelleme almaz. Bu özellik onları gece bir süreliğine uyandırır, ardından yeniden dondurur.</string>
+    <string name="appcare_uw_when">%1$s, %2$s boyunca</string>
+    <string name="appcare_uw_cond_both">Wi-Fi\'deyken ve şarj olurken</string>
+    <string name="appcare_uw_cond_wifi">Wi-Fi\'deyken</string>
+    <string name="appcare_uw_cond_charging">şarj olurken</string>
+    <string name="appcare_uw_cond_none">her zaman</string>
+    <string name="appcare_uw_time">Saat ve süre</string>
+    <string name="appcare_uw_length">Ne kadar süre?</string>
+    <string name="appcare_uw_wifi">Yalnızca Wi-Fi\'de</string>
+    <string name="appcare_uw_wifi_desc">Ya da sınırlı olmayan başka bir ağda. Böyle bir ağ yoksa Shelter 3 saat boyunca her 15 dakikada bir yeniden bakar.</string>
+    <string name="appcare_uw_charging">Yalnızca şarj olurken</string>
+    <string name="appcare_uw_quiet">Uyanıkken duraklatılmış tut</string>
+    <string name="appcare_uw_quiet_desc">Pencere açıkken açılamazlar ve sessiz kalırlar. Uygulama mağazanız duraklatılmış uygulamaları güncellemiyorsa bunu kapatın.</string>
+    <string name="appcare_uw_skip">Bunları dondurulmuş bırak</string>
+    <string name="appcare_uw_open_now">Pencereyi şimdi aç</string>
+    <plurals name="appcare_uw_open_now_desc">
+        <item quantity="one">%d dondurulmuş uygulamayı güncelleme süreniz boyunca uyandırır, böylece onu uygulama mağazanızda güncelleyebilirsiniz</item>
+        <item quantity="other">%d dondurulmuş uygulamayı güncelleme süreniz boyunca uyandırır, böylece onları uygulama mağazanızda güncelleyebilirsiniz</item>
+    </plurals>
+    <plurals name="appcare_uw_opened">
+        <item quantity="one">%1$d uygulama %2$s saatine kadar uyanık. Şimdi güncellemek için iş profilinde uygulama mağazanızı açın ya da mağazanın onu kendiliğinden güncellemesini bekleyin.</item>
+        <item quantity="other">%1$d uygulama %2$s saatine kadar uyanık. Şimdi güncellemek için iş profilinde uygulama mağazanızı açın ya da mağazanın onları kendiliğinden güncellemesini bekleyin.</item>
+    </plurals>
+    <string name="appcare_uw_is_open_none">%1$s saatine kadar açık</string>
+    <plurals name="appcare_uw_is_open">
+        <item quantity="one">%1$s saatine kadar açık (%2$d uygulama uyanık)</item>
+        <item quantity="other">%1$s saatine kadar açık (%2$d uygulama uyanık)</item>
+    </plurals>
+    <string name="appcare_uw_close_now_desc">Şimdi yeniden dondurmak için dokunun</string>
+    <plurals name="appcare_uw_still_awake">
+        <item quantity="one">%1$d uygulama şu anda kullanımda. Shelter onu 10 dakika sonra dondurur.</item>
+        <item quantity="other">%1$d uygulama şu anda kullanımda. Shelter onları 10 dakika sonra dondurur.</item>
+    </plurals>
+    <string name="appcare_uw_nothing">Uyandırılacak dondurulmuş uygulama yok.</string>
+    <string name="appcare_uw_notify_title">Güncelleme penceresi açık</string>
+    <plurals name="appcare_uw_notify_text">
+        <item quantity="one">%1$d dondurulmuş iş uygulaması %2$s saatine kadar güncellenebilir, ardından yeniden dondurulur.</item>
+        <item quantity="other">%1$d dondurulmuş iş uygulaması %2$s saatine kadar güncellenebilir, ardından yeniden dondurulur.</item>
+    </plurals>
+    <string name="appcare_uw_close_now">Şimdi dondur</string>
+    <string name="appcare_uw_last_opened">Son pencere: %1$s açıldı.</string>
+    <string name="appcare_uw_last_closed">Son pencere: %1$s kapandı.</string>
+    <string name="appcare_uw_last_wifi">Son pencere: %1$s atlandı, Wi-Fi yoktu.</string>
+    <string name="appcare_uw_last_charging">Son pencere: %1$s atlandı, telefon şarj olmuyordu.</string>
+    <string name="appcare_uw_last_nothing">Son pencere: %1$s, dondurulmuş bir şey yoktu.</string>
+    <string name="appcare_uw_last_restart">Son pencere: %1$s atlandı, telefon Wi-Fi veya şarj beklerken yeniden başladı.</string>
+    <string name="appcare_uw_note">Bir uygulamanın ne zaman güncelleneceğine mağaza karar verir: Google Play günde yaklaşık bir kez güncelleme arar; F-Droid, Aurora ve Obtainium ise kendi programlarına göre. Daha uzun bir pencere daha çok güncelleme yakalar.</string>
+
+    <!-- temizlik -->
+    <string name="appcare_clean">Bu profili temizle</string>
+    <string name="appcare_clean_hide">Önceden yüklü ekstraları gizle</string>
+    <string name="appcare_clean_hide_desc">Android, %1$s ve Google uygulamalarının bazılarını yeni bir profile kopyalar. Orada ihtiyacınız olmayanları gizleyin. Hiçbir şey silinmez.</string>
+    <string name="appcare_clean_hide_desc_google">Android, Google\'ın bazı uygulamalarını yeni bir profile kopyalar. Orada ihtiyacınız olmayanları gizleyin. Hiçbir şey silinmez.</string>
+    <string name="appcare_clean_choose">İş profilinde gizle (%1$s)</string>
+    <string name="appcare_clean_suggested">%1$s · önerilen</string>
+    <string name="appcare_clean_hide_button">Gizle</string>
+    <string name="appcare_clean_hidden_none">Hiçbir uygulama gizlenmedi</string>
+    <plurals name="appcare_clean_hidden">
+        <item quantity="one">%1$d uygulama gizlendi</item>
+        <item quantity="other">%1$d uygulama gizlendi</item>
+    </plurals>
+    <string name="appcare_clean_nothing">Gizlenecek önceden yüklü uygulama kalmadı.</string>
+    <string name="appcare_clean_show">Gizlenen uygulamaları geri getir</string>
+    <string name="appcare_clean_show_desc">Shelter\'ın burada gizlediklerini yeniden gösterir</string>
+    <string name="appcare_clean_show_button">Göster</string>
+    <string name="appcare_clean_show_all">Tümünü göster</string>
+    <string name="appcare_clean_none_hidden">Shelter önceden yüklü hiçbir uygulamayı gizlemedi.</string>
+
+    <!-- kişisel taraf -->
+    <string name="appcare_personal">Önceden yüklü kişisel uygulamalar</string>
+    <string name="appcare_personal_intro">Telefonla birlikte gelen ve kaldırılamayan uygulamalar için: onları yalnızca iş profilinde çalıştırın. Shizuku gerekli.</string>
+    <string name="appcare_move">Önceden yüklü bir uygulamayı profile taşı</string>
+    <string name="appcare_move_desc">İş profilindeki kopyasını açar ve kişisel olanı kapatır</string>
+    <string name="appcare_move_confirm">%1$s iş profilinde açılacak ve kişisel tarafta kapatılacak. Kişisel verileri yerinde kalır; onu istediğiniz zaman buradan yeniden açabilirsiniz.</string>
+    <string name="appcare_move_go">Taşı</string>
+    <string name="appcare_moved">%1$s artık yalnızca iş profilinde çalışıyor</string>
+    <string name="appcare_moved_desc">Yalnızca iş profilinde. Kişisel olanı yeniden açmak için dokunun.</string>
+    <string name="appcare_move_back">Aç</string>
+    <string name="appcare_move_back_confirm">%1$s kişisel tarafta yeniden açılsın mı? İş profilindeki kopya kalır; isterseniz onu orada dondurun veya kaldırın.</string>
+    <string name="appcare_move_nothing">Kişisel tarafta taşınabilecek önceden yüklü uygulama yok.</string>
+    <string name="appcare_move_refused">Shelter bu uygulamayı kapatmaz: telefonun kişisel tarafta ona ihtiyacı var.</string>
+    <string name="appcare_move_failed_work">İş profilinde açılamadı, bu yüzden hiçbir şey kapatılmadı. %1$s</string>
+    <string name="appcare_move_failed_personal">Artık iş profilinde açık, ancak kişisel tarafta kapatılamadı. %1$s</string>
+    <string name="appcare_google">Google yalnızca profilde</string>
+    <string name="appcare_google_desc">Kişisel tarafta Play hizmetlerini, Play Store\'u ve Meta\'nın gizli hizmetlerini kapatır; Google iş profilinde çalışmaya devam eder. Shizuku.</string>
+    <string name="appcare_google_on">Açık: Google kişisel tarafta kapalı. Yeniden açmak için dokunun.</string>
+    <string name="appcare_google_warning">Kişisel tarafta Play hizmetleri, Play Store ve Meta\'nın gizli hizmetleri kapatılır. Google iş profilinde çalışmaya devam eder.\n\nKişisel tarafta şunlar durur: birçok uygulamanın bildirimleri (mesajlaşma uygulamaları mesajları yalnızca açıkken alabilir), Google ile oturum açma, diğer uygulamaların içindeki Google Haritalar, Google Pay, Play Store güncellemeleri ve Cihazımı Bul. Bazı telefonlar Play hizmetleri olmadan tuhaf davranır.\n\nShelter önce Google\'ın profilde çalıştığından emin olur. Bunu istediğiniz zaman buradan yeniden açabilirsiniz.</string>
+    <string name="appcare_google_go">Kapat</string>
+    <string name="appcare_google_back">Aç</string>
+    <string name="appcare_google_back_confirm">Play hizmetleri ve Play Store kişisel tarafta yeniden açılsın mı?</string>
+    <string name="appcare_google_none">Bu telefonda ne Google Play ne de Meta\'nın hizmetleri var.</string>
+    <string name="appcare_google_frozen_in_work">%1$s iş profilinde dondurulmuş veya kapalı, bu yüzden kişisel tarafta hiçbir şey kapatılmadı. Önce onu orada açın (Uygulama bakımı, Düzeltmeler, Google Play gerektiren uygulamalar), ardından yeniden deneyin.</string>
+
+    <!-- çalışır tut -->
+    <string name="appcare_keep">Çalışır tut</string>
+    <string name="appcare_keep_apps">Çalışmaya devam etmesi gereken uygulamalar</string>
+    <string name="appcare_keep_desc">Sürücü veya mesajlaşma uygulaması için: Android bunların yanlışlıkla durmaya zorlanmasına ya da verilerinin silinmesine izin vermez, onları bekleme moduna almaz ve Shelter onları asla kendiliğinden dondurmaz veya durdurmaz.</string>
+    <string name="appcare_keep_needs_11">Android\'in koruması Android 11 veya üstünü gerektirir. Shelter yine de bu uygulamaları asla kendiliğinden dondurmaz veya durdurmaz.</string>
+    <string name="appcare_keep_refused">Bu Android sürümünde uygulamaları durdurulmaya karşı yalnızca şirket telefonunun sahibi koruyabilir. Shelter yine de bu uygulamaları asla kendiliğinden dondurmaz veya durdurmaz.</string>
+    <string name="appcare_keep_background">Onlar için pil sınırı yok</string>
+    <string name="appcare_keep_background_desc">Bu uygulamaları Android\'in \"Kısıtlanmamış\" pil ayarına alır, böylece pil tasarrufu onları asla kısıtlamaz. Android bu ayarı iki profil için ortak tutar: aynı uygulamanın kişisel kopyası da bunu alır. Shizuku.</string>
+    <string name="appcare_keep_background_on">Tamamlandı: \"Kısıtlanmamış\" durumdalar. Yeniden ayarlamak için dokunun.</string>
+
+    <!-- pil -->
+    <string name="appcare_battery">Pil ve arka plan</string>
+    <string name="appcare_battery_intro">Siz kullanmıyorken iş uygulamalarının neler yapabileceğini sınırlayın ya da çalışmaya devam etmesi gerekenleri serbest bırakın. Shizuku gerekli.</string>
+    <string name="appcare_bg_one">Bir uygulamanın arka plan kullanımı</string>
+    <string name="appcare_bg_one_desc">Optimize edilmiş, kısıtlanmış veya kısıtlanmamış</string>
+    <string name="appcare_bg_default">Optimize edilmiş (Android\'in normal ayarı)</string>
+    <string name="appcare_bg_restricted">Kısıtlanmış: yalnızca ben kullanırken</string>
+    <string name="appcare_bg_unrestricted">Kısıtlanmamış: pil sınırı yok. Aynı uygulamanın kişisel kopyası da bunu alır.</string>
+    <string name="appcare_bg_unrestricted_list">Shelter\'ın kısıtlamasız yaptıkları: %1$s</string>
+    <string name="appcare_bucket">Bir uygulamanın bekleme grubu</string>
+    <string name="appcare_bucket_desc">Android\'in onu arka planda ne sıklıkla çalıştırdığı. Android bir uygulamayı siz açınca yeniden yukarı, zamanla da aşağı taşır. Android 9 veya üstü.</string>
+    <string name="appcare_bucket_active">Etkin: şu an kullanıyormuşum gibi</string>
+    <string name="appcare_bucket_working_set">Çalışma seti: sık kullanılıyor</string>
+    <string name="appcare_bucket_frequent">Sık: ara sıra kullanılıyor</string>
+    <string name="appcare_bucket_rare">Nadir: neredeyse hiç kullanılmıyor, çok kısıtlanıyor</string>
+    <string name="appcare_bucket_restricted">Kısıtlanmış: en çok kısıtlanan (Android 11 veya üstü)</string>
+    <string name="appcare_bucket_too_old">Bunun için Android 9 veya üstü, kısıtlanmış grup için de Android 11 veya üstü gerekir.</string>
+    <string name="appcare_stop_all">Tüm iş uygulamalarını durdur</string>
+    <string name="appcare_stop_all_desc">İş profiline koyduğunuz uygulamaları, çalışır tutulanlar hariç, durmaya zorlar. Shizuku.</string>
+    <plurals name="appcare_stop_confirm">
+        <item quantity="one">%1$d iş uygulaması şimdi durdurulsun mu?\n\n%2$s\n\nSiz yeniden açana kadar durdurulmuş kalır: o zamana kadar mesaj almaz ve arka planda hiçbir şey yapmaz. Çalışır tutulan uygulamalar çalışmaya devam eder.</item>
+        <item quantity="other">%1$d iş uygulaması şimdi durdurulsun mu?\n\n%2$s\n\nSiz yeniden açana kadar durdurulmuş kalırlar: o zamana kadar mesaj almazlar ve arka planda hiçbir şey yapmazlar. Çalışır tutulan uygulamalar çalışmaya devam eder.</item>
+    </plurals>
+    <string name="appcare_stop_go">Durdur</string>
+    <string name="appcare_stop_none">Durdurulacak iş uygulaması yok. Dondurulmuş uygulamalar çalışmaz, çalışır tutulan uygulamalara da dokunulmaz.</string>
+    <plurals name="appcare_stopped">
+        <item quantity="one">%d iş uygulaması durduruldu</item>
+        <item quantity="other">%d iş uygulaması durduruldu</item>
+    </plurals>
+    <string name="appcare_bg_restrict_many">Birkaç uygulamayı kısıtla</string>
+    <string name="appcare_bg_restrict_many_desc">Kısıtlanmış uygulamalar yalnızca siz kullanırken çalışır; mesajları geç gelebilir</string>
+    <string name="appcare_wakelocks">Bir uygulamanın telefonu uyanık tutmasını engelle</string>
+    <string name="appcare_wakelocks_desc">Uyanık tutma kilitlerini engeller</string>
+    <string name="appcare_wakelocks_allow">Uyanık tutma kilitlerine izin veriliyor</string>
+    <string name="appcare_wakelocks_block">Uyanık tutma kilitleri engellendi</string>
+    <string name="appcare_battery_use">Pil kullanımını gör</string>
+    <string name="appcare_battery_use_desc">Android\'in pil sayfası; iş uygulamalarını da listeler</string>
+
+    <!-- şablon -->
+    <string name="appcare_template">Yeni uygulamalar için şablon</string>
+    <string name="appcare_tpl_toggle">Yeni uygulamalar için şablon kullan</string>
+    <string name="appcare_tpl_toggle_desc">Bundan sonra iş profiline yüklenen her uygulama bu ekrandaki ayarları hemen alır</string>
+    <string name="appcare_tpl_perms">İzinleri reddet</string>
+    <string name="appcare_tpl_fgnet">Yalnızca açıkken internet</string>
+    <string name="appcare_tpl_fgnet_desc">Arka planda internet yok</string>
+    <string name="appcare_tpl_quarantine">Karantina</string>
+    <string name="appcare_tpl_quarantine_desc">Kamera, mikrofon, konum, kişiler ve daha fazlasını reddeder, arka planda interneti keser ve siz çıkınca uygulamayı dondurur</string>
+    <string name="appcare_tpl_freeze">Çıktıktan sonra dondur</string>
+    <string name="appcare_tpl_freeze_none">Kural yok</string>
+    <string name="appcare_tpl_freeze_never">Asla kendiliğinden dondurma</string>
+    <string name="appcare_tpl_freeze_now">Ben çıkar çıkmaz</string>
+    <string name="appcare_tpl_freeze_after">Ben çıktıktan %1$s sonra</string>
+    <string name="appcare_tpl_mute">Bildirimlerini sessize al</string>
+    <string name="appcare_tpl_mute_desc">Bildirimleri gelir gelmez kaybolur (Bildirimler sayfasında Sessize alınan iş uygulamaları)</string>
+    <string name="appcare_tpl_group">Bir uygulama grubuna ekle</string>
+    <string name="appcare_tpl_group_none">Grup yok</string>
+    <plurals name="appcare_tpl_group_waiting">
+        <item quantity="one">%d uygulama bağlantıyı bekliyor</item>
+        <item quantity="other">%d uygulama bağlantıyı bekliyor</item>
+    </plurals>
+    <string name="appcare_tpl_group_needs_link">Uygulama grupları kişisel tarafta tutulur. Yeni uygulamalar gruplarına, \"İş Ekran Görüntülerini Eşitle\" özelliğinin açık tuttuğu bağlantı üzerinden ulaşır. Bu özellik kapalıyken Shelter onları hatırlar ve açılınca ekler.</string>
+    <string name="appcare_tpl_apply">Şimdi bir uygulamaya uygula</string>
+    <string name="appcare_tpl_apply_desc">Zaten profilde olan bir uygulama için</string>
+    <string name="appcare_tpl_empty">Şablon boş: önce birkaç ayar seçin</string>
+    <string name="appcare_tpl_strict_note">Sıkı başlangıç (Güvenilmez uygulamalar sayfasında) da açık. İkisi de yeni uygulamalara uygulanır.</string>
+
+    <!-- düzeltmeler -->
+    <string name="appcare_fix">İnatçı uygulamalar için düzeltmeler</string>
+    <string name="appcare_fix_intro">İş profilinde sorun çıkaran uygulamalar için tek dokunuşla düzeltmeler.</string>
+    <string name="appcare_fix_camera">İş uygulamalarında fotoğraf çekme</string>
+    <string name="appcare_fix_gallery">İş uygulamalarında fotoğraf seçme</string>
+    <string name="appcare_fix_browser">İş uygulamalarından bağlantı açma</string>
+    <string name="appcare_fix_dialer">İş uygulamalarından bir numarayı arama</string>
+    <string name="appcare_fix_inside">Sorun yok: profildeki bir uygulama bunu yapıyor</string>
+    <string name="appcare_fix_personal">Kişisel tarafa devrediliyor; bazı uygulamalar bunu kaldıramıyor. Telefonun kendi uygulamasını profile eklemek için dokunun.</string>
+    <string name="appcare_fix_none">Profildeki hiçbir uygulama bunu yapamıyor. Telefonun kendi uygulamasını eklemek için dokunun.</string>
+    <string name="appcare_fix_not_found">Telefonda bunun için profile eklenebilecek bir uygulama yok.</string>
+    <string name="appcare_fix_play">Google Play gerektiren uygulamalar</string>
+    <string name="appcare_fix_play_desc">Profilde Play Store\'u ve Play hizmetlerini açmak için dokunun</string>
+    <string name="appcare_fix_play_ok">Sorun yok: Play Store ve Play hizmetleri profilde açık</string>
+    <string name="appcare_fix_text">Metin seçmek iş uygulamalarını çökertiyor</string>
+    <string name="appcare_fix_text_desc">Xiaomi HyperOS ve MIUI 14\'te: metin seçtiğinizde uygulamaları çökerten Xiaomi metin araç çubuğu yardımcısını profilde gizler</string>
+    <string name="appcare_fix_text_absent">Bu telefonda Xiaomi\'nin metin araç çubuğu yardımcısı yok.</string>
+    <string name="appcare_fix_bank">Uygulama profilde hemen kapanıyor</string>
+    <string name="appcare_fix_bank_desc">Bazı bankacılık uygulamaları yalnızca kişisel tarafta bir kopyası varsa başlar, kapalı olsa bile. Shelter bu kopyayı oraya koyar ve kapatır. Shizuku.</string>
+    <string name="appcare_fix_bank_confirm">Kişisel tarafa %1$s uygulamasının kapalı bir kopyası konulsun mu? Orada çalışmaz ve simgesi olmaz. Daha sonra kaldırmak için kişisel Ayarlar\'da, Uygulamalar altında kaldırın.</string>
+    <string name="appcare_fix_bank_go">Kopyayı ekle</string>
+    <string name="appcare_fix_bank_done">Kapalı kopya yerinde. Uygulamayı iş profilinde yeniden açın.</string>
+    <string name="appcare_fix_bank_copies">Kapalı kopyalar: %1$s</string>
+    <string name="appcare_copy_exists">Bu uygulama kişisel profilde zaten yüklü ve açık, bu yüzden bu yolla düzeltilecek bir şey yok.</string>
+    <string name="appcare_fix_payment">İş uygulamasıyla temassız ödeme</string>
+    <string name="appcare_fix_payment_desc">Kişisel tarafta Shelter\'ın \"Ödeme Hizmeti Taslağı\" özelliğini açar, böylece Android Temassız ödemeler altında bir iş cüzdanı seçmenize izin verir; ardından o sayfayı açar</string>
+    <string name="appcare_fix_payment_on">Ödeme Hizmeti Taslağı açık. Temassız ödemeleri açmak için dokunun.</string>
+
+    <!-- klonlamadan önce -->
+    <string name="appcare_clone">Klonlamadan önce</string>
+    <string name="appcare_advice_toggle">Bir uygulama iki hesabı kendisi tutabiliyorsa söyle</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram ve diğerleri klon olmadan ikinci bir hesap tutabilir. Shelter bunları klonlamadan önce bunu söyler.</string>
+    <string name="appcare_advice_title">Klona ihtiyacınız var mı?</string>
+    <plurals name="appcare_advice_text">
+        <item quantity="one">Bu uygulama ikinci bir hesabı kendisi tutabilir:\n\n%1$s\n\nYine de her hesap için ayrı kişiler istiyorsanız, birini dondurmak istiyorsanız ya da ikinci hesabı kişisel dosyalarınızdan ve fotoğraflarınızdan uzak tutmak istiyorsanız iş profilindeki bir kopya daha iyidir.</item>
+        <item quantity="other">Bu uygulamalar ikinci bir hesabı kendileri tutabilir:\n\n%1$s\n\nYine de her hesap için ayrı kişiler istiyorsanız, birini dondurmak istiyorsanız ya da ikinci hesabı kişisel dosyalarınızdan ve fotoğraflarınızdan uzak tutmak istiyorsanız iş profilindeki bir kopya daha iyidir.</item>
+    </plurals>
+    <string name="appcare_advice_clone">Yine de klonla</string>
+    <string name="appcare_advice_stop_asking">Klonla, bir daha sorma</string>
+    <string name="appcare_advice_off">Shelter bir daha sormayacak. Yeniden açmak için: Plus, Uygulamalar, Güncellemeler, temizlik ve pil, Klonlamadan önce.</string>
+    <string name="appcare_advice_whatsapp">tek uygulamada iki hesap: Ayarlar, adınızın yanındaki ok, Hesap ekle (ikinci bir numara gerekir)</string>
+    <string name="appcare_advice_telegram">en fazla üç hesap (Premium ile daha fazla): menü, adınızın yanındaki ok, Hesap ekle</string>
+    <string name="appcare_advice_instagram">en fazla beş hesap: profiliniz, üstteki kullanıcı adınız, Hesap ekle</string>
+    <string name="appcare_advice_threads">birkaç hesap, profilinizden geçiş yapılır</string>
+    <string name="appcare_advice_facebook">birkaç hesap, menüden geçiş yapılır</string>
+    <string name="appcare_advice_messenger">birkaç hesap, ayarlarından geçiş yapılır</string>
+    <string name="appcare_advice_x">birkaç hesap, hesap menüsünden geçiş yapılır</string>
+    <string name="appcare_advice_tiktok">birkaç hesap: profiliniz, üstteki kullanıcı adınız, Hesap ekle</string>
+    <string name="appcare_advice_discord">birkaç hesap: Ayarlar, Hesap değiştir</string>
+    <string name="appcare_advice_reddit">birkaç hesap, hesap menüsünden geçiş yapılır</string>
+    <string name="appcare_advice_gmail">istediğiniz kadar hesap: resminize dokunun, Başka bir hesap ekle</string>
+    <string name="appcare_advice_outlook">birkaç hesap: Ayarlar, Hesap ekle</string>
+    <string name="appcare_advice_slack">tek uygulamada birkaç çalışma alanı ve hesap</string>
+    <string name="appcare_advice_teams">birkaç hesap, kişisel ve iş hesapları bir arada</string>
+
+    <!-- Kısa metinler: Uygulama bakımı -->
+    <string name="appcare_lead">İş uygulamalarını güncel, düzenli ve pil dostu tutun.</string>
+    <string name="appcare_status_window">Güncelleme saati: %1$s</string>
+    <string name="appcare_status_off">Gece güncellemeleri: kapalı</string>
+    <string name="appcare_status_open">Güncelleme: %1$s saatine kadar açık</string>
+    <string name="appcare_uw_off_short">Kapalı: uygulama mağazaları dondurulmuş uygulamaları atlar</string>
+    <string name="appcare_uw_wifi_desc_short">Ya da sınırlı olmayan başka bir ağ; Shelter en fazla 3 saat bekler</string>
+    <string name="appcare_uw_quiet_desc_short">Pencere açıkken kapalı ve sessiz kalırlar</string>
+    <string name="appcare_keep_background_desc_short">Android\'in Kısıtlanmamış pil ayarı. Shizuku gerekli</string>
+    <string name="appcare_move_short">Önceden yüklü uygulamayı taşı</string>
+    <string name="appcare_move_desc_short">İş profilinde çalıştırır ve kişisel olanı kapatır</string>
+    <string name="appcare_google_desc_short">Google kişisel tarafta kapalı, iş profilinde açık</string>
+    <string name="appcare_wakelocks_short">Telefonu uyanık tutmayı engelle</string>
+    <string name="appcare_bucket_desc_short">Android\'in onu arka planda ne sıklıkla çalıştırdığı</string>
+    <string name="appcare_stop_all_desc_short">İş uygulamalarını durmaya zorlar, çalışır tutulanlar hariç</string>
+    <string name="appcare_tpl_toggle_desc_short">Yeni iş uygulamaları bu ayarları hemen alır</string>
+    <string name="appcare_tpl_quarantine_desc_short">Kamera, konum ve kişiler yok; çıkınca dondurulur</string>
+    <string name="appcare_tpl_mute_desc_short">Bildirimleri gelir gelmez kaybolur</string>
+    <string name="appcare_fix_text_desc_short">Xiaomi HyperOS ve MIUI 14: metin seçince çökme olmaz</string>
+    <string name="appcare_fix_bank_short">Uygulama hemen kapanıyor</string>
+    <string name="appcare_fix_bank_desc_short">Bazı banka uygulamaları kişisel tarafta kopya ister. Shizuku gerekli</string>
+    <string name="appcare_advice_toggle_short">Klon gerekmiyorsa söyle</string>
+    <string name="appcare_advice_toggle_desc_short">Birçok sohbet uygulaması klonsuz ikinci bir hesap tutabilir</string>
+
+    <!-- Uygulamalar -->
+    <plurals name="apps_status_new">
+        <item quantity="one">%d yeni kişisel uygulama</item>
+        <item quantity="other">%d yeni kişisel uygulama</item>
+    </plurals>
+    <plurals name="apps_status_count">
+        <item quantity="one">İş profilinde %d uygulama</item>
+        <item quantity="other">İş profilinde %d uygulama</item>
+    </plurals>
+    <string name="apps_status_none">İş profilinde henüz uygulama yok</string>
+    <string name="apps_hero_new">Kopyala</string>
+    <string name="apps_new_found_short">Son bakışınızdan beri yeni</string>
+    <string name="appcare_entry_desc_short">Güncellemeler, temizlik, pil ve inatçı uygulamalara düzeltmeler</string>
+    <string name="apps_ask_new_desc_short">Her yeni kişisel uygulamayı iş profiline kopyalamayı önerir</string>
+    <string name="apps_from_link_desc_short">İş tarayıcısında açar, böylece indirilen dosya oraya iner</string>
+    <string name="apps_updates_downloads_desc_short">İndirilenler\'de yalnızca iş profilindeki uygulamaların yeni APK\'ları</string>
+    <string name="apps_rebuild_file_desc_short">Shelter\'ın veya Switcher\'ın kaydettiği bir listeden</string>
+    <plurals name="apps_stores_status_n">
+        <item quantity="one">İş profilinde %d mağaza</item>
+        <item quantity="other">İş profilinde %d mağaza</item>
+    </plurals>
+    <string name="apps_stores_status_none">İş profilinde henüz yok</string>
+</resources>

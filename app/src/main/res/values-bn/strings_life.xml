@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: দৈনন্দিন সহায়তা (Life helpers). Bengali. -->
+<resources>
+    <string name="life_intro">দ্বিতীয় একটি জায়গার রোজকার কারণ: দ্বিতীয় WhatsApp-এর পরিচিতি, ব্যস্ত সময়, গিগ কাজ, গেম, শিশু ও বয়স্ক আত্মীয়।</string>
+    <string name="life_remove">সরান</string>
+    <string name="life_permission_title">অনুমতি দরকার</string>
+    <string name="life_permission_continue">চালিয়ে যান</string>
+    <string name="life_permission_denied">অনুমতি দেওয়া হয়নি। Android আর জিজ্ঞেস না করলে সেটিংস, অ্যাপ, Shelter, অনুমতি-তে গিয়ে অনুমতি দিন।</string>
+    <string name="life_open_app_settings">এর সেটিংস খুলুন (অফিস)</string>
+
+    <!-- পরিচিতি -->
+    <string name="life_contacts">অফিস অ্যাপের জন্য পরিচিতি</string>
+    <string name="life_contacts_choose">কপি করার পরিচিতি বাছুন</string>
+    <string name="life_contacts_chosen">%1$s ও %2$s বাছাই করা হয়েছে</string>
+    <plurals name="life_contacts_people">
+        <item quantity="one">%1$d জন</item>
+        <item quantity="other">%1$d জন</item>
+    </plurals>
+    <plurals name="life_contacts_labels">
+        <item quantity="one">%1$dটি লেবেল</item>
+        <item quantity="other">%1$dটি লেবেল</item>
+    </plurals>
+    <string name="life_contacts_permission">Shelter শুধু আপনার বাছাই করা ব্যক্তিগত পরিচিতিগুলো পড়ে, সেগুলো অফিস প্রোফাইলে কপি করার জন্য। Android আপনাকে পরিচিতির অ্যাক্সেস দিতে বলবে।</string>
+    <string name="life_contacts_pick_people">লোক বাছুন</string>
+    <string name="life_contacts_pick_labels">পুরো লেবেল বাছুন</string>
+    <string name="life_contacts_search">খুঁজুন</string>
+    <string name="life_contacts_none_found">ফোন নম্বরসহ কোনো ব্যক্তিগত পরিচিতি পাওয়া যায়নি।</string>
+    <string name="life_contacts_no_labels">আপনার ঠিকানা বইয়ে কোনো লেবেল (গ্রুপ) নেই। এর বদলে একজন একজন করে বাছুন।</string>
+    <string name="life_contacts_label_row">%1$s (%2$s)</string>
+    <string name="life_contacts_copy">এখনই কপি করুন</string>
+    <string name="life_contacts_never">এখনও কপি হয়নি</string>
+    <plurals name="life_contacts_state">
+        <item quantity="one">অফিস প্রোফাইলে %1$dটি পরিচিতি, %2$s কপি হয়েছে</item>
+        <item quantity="other">অফিস প্রোফাইলে %1$dটি পরিচিতি, %2$s কপি হয়েছে</item>
+    </plurals>
+    <string name="life_contacts_done">পরিচিতি কপি হয়েছে: %1$dটি নতুন, %2$dটি আপডেট, %3$dটি সরানো</string>
+    <string name="life_contacts_auto">নিয়মিত আপডেট করুন</string>
+    <string name="life_contacts_auto_desc">শেষ কপি ১২ ঘণ্টার বেশি পুরোনো হলে Shelter বা এই পেজ খুললেই আবার কপি করে। Shelter না খুলে রোজ কপি করতে একটি অটোমেশন অ্যাপ ব্যবহার করুন: মেনুর “এই পেজ অটোমেট করুন”-এ কমান্ডটি আছে।</string>
+    <string name="life_contacts_remove">কপিগুলো সরান</string>
+    <string name="life_contacts_remove_desc">Shelter অফিস প্রোফাইলে যে পরিচিতিগুলো কপি করেছে, সেগুলো মুছে দেয়। আপনার ব্যক্তিগত পরিচিতি যেমন আছে তেমনই থাকে।</string>
+    <plurals name="life_contacts_remove_confirm">
+        <item quantity="one">Shelter অফিস প্রোফাইলে যে %1$dটি পরিচিতি কপি করেছে, সেটি মুছবেন? আপনার ব্যক্তিগত পরিচিতিতে হাত দেওয়া হবে না।</item>
+        <item quantity="other">Shelter অফিস প্রোফাইলে যে %1$dটি পরিচিতি কপি করেছে, সেগুলো মুছবেন? আপনার ব্যক্তিগত পরিচিতিতে হাত দেওয়া হবে না।</item>
+    </plurals>
+    <string name="life_contacts_privacy">অফিস প্রোফাইলের দ্বিতীয় WhatsApp বা Telegram শুধু এই কপিগুলো দেখে, আপনার পুরো ঠিকানা বই কখনও নয়। নাম, নম্বর, ই-মেইল ঠিকানা ও কোম্পানি কপি হয়; কিছুই ফোনের বাইরে যায় না। কারও টিক তুলে দিলে পরের বার তার কপি সরিয়ে ফেলা হয়।</string>
+    <string name="life_contacts_no_permission">অফিস প্রোফাইলের ভেতরে Shelter নিজেকে পরিচিতি ব্যবহারের অনুমতি দিতে পারেনি</string>
+    <string name="life_contacts_read_first">আগে দৈনন্দিন সহায়তা পেজে Shelter-কে পরিচিতি পড়ার অনুমতি দিন</string>
+
+    <!-- ব্যস্ত সময় -->
+    <string name="life_busy">অফিসের ক্যালেন্ডারে ব্যস্ত সময়</string>
+    <string name="life_busy_copy">এখনই ব্যস্ত সময় কপি করুন</string>
+    <string name="life_busy_never">এখনও কপি হয়নি</string>
+    <plurals name="life_busy_state">
+        <item quantity="one">অফিস প্রোফাইলে %1$dটি ব্যস্ত সময়, %2$s কপি হয়েছে</item>
+        <item quantity="other">অফিস প্রোফাইলে %1$dটি ব্যস্ত সময়, %2$s কপি হয়েছে</item>
+    </plurals>
+    <plurals name="life_busy_done">
+        <item quantity="one">%1$dটি ব্যস্ত সময় কপি হয়েছে</item>
+        <item quantity="other">%1$dটি ব্যস্ত সময় কপি হয়েছে</item>
+    </plurals>
+    <string name="life_busy_permission">অফিস প্রোফাইলের ভেতরে “ব্যস্ত” দেখাতে Shelter আপনার ব্যক্তিগত ক্যালেন্ডারের ইভেন্টগুলোর শুধু শুরু ও শেষের সময় পড়ে (শিরোনাম, জায়গা বা লোকজন কখনও নয়)। Android আপনাকে ক্যালেন্ডারের অ্যাক্সেস দিতে বলবে।</string>
+    <string name="life_busy_options">কী কপি হবে</string>
+    <string name="life_busy_options_desc">পরের %1$d দিন, সারাদিনের ইভেন্ট বাদে</string>
+    <string name="life_busy_options_all_day">পরের %1$d দিন, সারাদিনের ইভেন্টসহ</string>
+    <string name="life_busy_days">পরের %1$d দিন</string>
+    <string name="life_busy_all_day_on">সারাদিনের ইভেন্টও রাখুন</string>
+    <string name="life_busy_all_day_off">সারাদিনের ইভেন্ট বাদ দিন</string>
+    <string name="life_busy_auto">নিয়মিত আপডেট করুন</string>
+    <string name="life_busy_auto_desc">শেষ কপি ১২ ঘণ্টার বেশি পুরোনো হলে Shelter বা এই পেজ খুললেই আবার কপি করে। একটি অটোমেশন অ্যাপ রোজ কপি করতে পারে: মেনুর “এই পেজ অটোমেট করুন”-এ কমান্ডটি আছে।</string>
+    <string name="life_busy_remove">ব্যস্ত সময়গুলো সরান</string>
+    <string name="life_busy_remove_desc">অফিস প্রোফাইল থেকে Shelter-এর ব্যস্ত-ক্যালেন্ডার মুছে দেয়</string>
+    <string name="life_busy_remove_confirm">Shelter-এর ব্যস্ত-ক্যালেন্ডার ও এর সবকিছু অফিস প্রোফাইল থেকে মুছবেন? আপনার ব্যক্তিগত ক্যালেন্ডারে হাত দেওয়া হবে না।</string>
+    <string name="life_busy_privacy">এই ফোনের অফিসের ক্যালেন্ডার অ্যাপ একটি আলাদা ক্যালেন্ডার দেখায়, “ব্যক্তিগত (ব্যস্ত)”, যাতে “ব্যস্ত” নামের ব্লক থাকে। এটি এই ফোনেই থাকে: আপনার কোম্পানির ক্যালেন্ডার সার্ভার এটি দেখে না, তাই অনলাইনে আপনার সময় বুক করা সহকর্মীরাও দেখেন না।</string>
+    <string name="life_busy_calendar_name">ব্যক্তিগত (ব্যস্ত)</string>
+    <string name="life_busy_event_title">ব্যস্ত</string>
+    <string name="life_busy_no_permission">অফিস প্রোফাইলের ভেতরে Shelter নিজেকে ক্যালেন্ডার ব্যবহারের অনুমতি দিতে পারেনি</string>
+    <string name="life_busy_no_calendar">অফিস প্রোফাইলে কোনো ক্যালেন্ডার স্টোরেজ নেই (ক্যালেন্ডার অ্যাপ নেই?)</string>
+    <string name="life_busy_read_first">আগে দৈনন্দিন সহায়তা পেজে Shelter-কে ক্যালেন্ডার পড়ার অনুমতি দিন</string>
+
+    <!-- Quick Share -->
+    <string name="life_qs">অফিস অ্যাপ থেকে Quick Share</string>
+    <string name="life_qs_label">Quick Share (ব্যক্তিগত হয়ে)</string>
+    <string name="life_qs_toggle">শেয়ার মেনুতে Quick Share (ব্যক্তিগত হয়ে)</string>
+    <string name="life_qs_toggle_desc">অফিস অ্যাপগুলো একটি শেয়ার অপশন পায়, যা এক ধাপেই ফাইলগুলো ব্যক্তিগত প্রোফাইলে পাঠিয়ে সেখানে সেগুলো নিয়ে Quick Share খোলে।</string>
+    <string name="life_qs_desc">Google অফিস প্রোফাইলের ভেতরে Quick Share বন্ধ করে দিয়েছে। পথে ফাইলগুলো ব্যক্তিগত প্রোফাইলের Shelter ফোল্ডারে (Pictures, Movies, Music বা Download) কপি হয়, আর গোপনীয়তা-তে চালু থাকলে ছবির লোকেশন মুছে যায়।</string>
+    <string name="life_qs_missing">এই ফোনে কোনো Quick Share পাওয়া যায়নি।</string>
+    <string name="life_qs_files_only">Quick Share ফাইল পাঠায়; শেয়ার করা জিনিসে কোনো ফাইল নেই</string>
+    <string name="life_qs_confirm">%1$s ব্যক্তিগত প্রোফাইলে পাঠিয়ে সেখানে Quick Share খুলবেন? কপিগুলো ব্যক্তিগত প্রোফাইলের Shelter ফোল্ডারে থেকে যায়।</string>
+    <string name="life_qs_refused">কিছুই পাঠানো হয়নি: যে অ্যাপ থেকে শেয়ার করছেন, সেটি নিজে যে ফাইল হাতে দেয়, Shelter শুধু সেগুলোই পাঠায়।</string>
+    <string name="life_qs_some_refused">কিছু জিনিস বাদ পড়েছে: যে অ্যাপ থেকে শেয়ার করছেন, সেটি নিজে যে ফাইল হাতে দেয়, Shelter শুধু সেগুলোই পাঠায়।</string>
+
+    <!-- দুটি নম্বর -->
+    <string name="life_two">দুটি নম্বর, ব্যাংক ও UPI অ্যাপ</string>
+    <string name="life_two_open">কোনো অ্যাপের দ্বিতীয় অ্যাকাউন্ট</string>
+    <string name="life_two_open_desc">দ্বিতীয় WhatsApp, SMS-এ আসা কোড, দ্বিতীয় নম্বর, আর যেসব ব্যাংক অ্যাপ SIM যাচাই করে</string>
+    <string name="life_number">দ্বিতীয় নম্বর</string>
+    <string name="life_number_guide">দ্বিতীয় নম্বর কীভাবে পাবেন</string>
+    <string name="life_number_guide_desc">কল ও SMS অফিস প্রোফাইলে সরানো যায় না। যে উপায়গুলো কাজ করে, সেগুলো এখানে।</string>
+    <string name="life_number_text">Android SIM-এর ফোন ও SMS ব্যক্তিগত প্রোফাইলেই রাখে। অফিস প্রোফাইলের নিজের কোনো নম্বর থাকতে পারে না, তাই দ্বিতীয় অ্যাকাউন্টের (WhatsApp, Telegram, Signal) জন্য অন্য কোথাও থেকে দ্বিতীয় নম্বর লাগে:\n\n১. দ্বিতীয় SIM বা eSIM। বেশিরভাগ ফোনে দুটি চলে। ওই নম্বর দিয়ে দ্বিতীয় অ্যাকাউন্ট রেজিস্টার করুন: কোডটি ব্যক্তিগত Messages অ্যাপে আসে, আর Shelter-এর কোড পাঠানোর সুবিধা (দুটি অ্যাকাউন্ট পেজে “অফিস অ্যাপের জন্য কোড”) দিয়ে সেটি অফিস অ্যাপে কপি করতে পারবেন।\n\n২. অফিস প্রোফাইলে ইনস্টল করা কোনো কলিং অ্যাপের নম্বর (আপনার এলাকায় পাওয়া যায় এমন অনলাইন নম্বর সার্ভিস)। এটি ইন্টারনেটে কল ও মেসেজ পায়, তাই সেখানে কাজ করে। কিছু মেসেঞ্জার এমন নম্বর নেয় না।\n\n৩. ল্যান্ডলাইন বা আপনার এখনও থাকা কোনো পুরোনো নম্বর: অ্যাপ রেজিস্টার করার সময় SMS-এর বদলে “আমাকে কল করুন” বাছুন।\n\nWhatsApp Business ল্যান্ডলাইনও ব্যবহার করতে পারে। নম্বরটি চালু রাখুন: নম্বরটি পরে যে পাবে, সে অ্যাকাউন্টটি দখল করে নিতে পারে।</string>
+
+    <!-- SIM-এর সঙ্গে জোড়া -->
+    <string name="life_sim">যেসব ব্যাংক ও UPI অ্যাপ SIM যাচাই করে</string>
+    <string name="life_sim_intro">অনেক UPI, ওয়ালেট ও ব্যাংক অ্যাপ ফোন থেকে একটি SMS পাঠিয়ে আপনার অ্যাকাউন্টকে SIM-এর সঙ্গে জুড়ে দেয়। অফিস প্রোফাইলের ভেতর থেকে প্রায়ই সেই SMS পাঠানো যায় না, তাই সেটআপ ব্যর্থ হয়।</string>
+    <string name="life_sim_blocked">এই ফোন অফিস প্রোফাইলকে একেবারেই SMS পাঠাতে দেয় না। এই অ্যাপগুলো ব্যক্তিগত প্রোফাইলে রাখুন।</string>
+    <string name="life_sim_none">অফিস প্রোফাইলের কোনো অ্যাপ SMS পাঠানোর অনুমতি চায় না।</string>
+    <string name="life_sim_links">ব্যক্তিগত Messages অ্যাপ থেকে তাদের SMS পাঠান</string>
+    <string name="life_sim_links_desc">অফিস অ্যাপের মেসেজ, ফোন, ম্যাপ ও ই-মেইল লিঙ্ক ব্যক্তিগত অ্যাপে খোলে। তখন যেসব অ্যাপ যাচাইয়ের SMS পাঠাতে Messages অ্যাপকে বলে, সেগুলো কাজ করে: আপনি ব্যক্তিগত Messages অ্যাপে SIM থেকে পাঠান চাপেন।</string>
+    <string name="life_sim_known">SMS দিয়ে আপনার অ্যাকাউন্ট SIM-এর সঙ্গে জোড়ে</string>
+    <string name="life_sim_asks">SMS পাঠানোর অনুমতি চায়</string>
+    <string name="life_sim_status_allowed">অফিস প্রোফাইলে SMS-এর অনুমতি আছে</string>
+    <string name="life_sim_status_refused">SMS-এর অনুমতি এখনও নেই</string>
+    <string name="life_sim_status_none">নিজে SMS-এর অনুমতি চায় না (হয়তো Messages অ্যাপ ব্যবহার করে)</string>
+    <string name="life_sim_allow">এই অ্যাপকে SMS-এর অনুমতি দিন</string>
+    <string name="life_sim_allow_confirm">অফিস প্রোফাইলের ভেতরে %1$s-কে SMS পাঠাতে ও পড়তে এবং ফোনের অবস্থা দেখতে দেবেন? শুধু যে অনুমতিগুলো এটি চায়, সেগুলোই দেওয়া হয়। কিছু ফোনে Android তবুও অফিস প্রোফাইলে SMS প্রত্যাখ্যান করতে পারে।</string>
+    <string name="life_sim_allow_result">অনুমতি দেওয়া হয়েছে: %1$s\nAndroid প্রত্যাখ্যান করেছে: %2$s\n\nঅ্যাপের সেটআপ আবার চেষ্টা করুন। তবুও ব্যর্থ হলে অ্যাপটি ব্যক্তিগত প্রোফাইলে রাখুন।</string>
+    <string name="life_sim_keep_personal">এটি ব্যক্তিগত প্রোফাইলে রাখুন</string>
+    <string name="life_sim_keep_personal_text">যেসব ব্যাংক অ্যাপ SIM-এর সঙ্গে জোড়া লাগে, সেগুলো ব্যক্তিগত প্রোফাইলেই সবচেয়ে ভালো চলে, কারণ SIM সেখানেই থাকে। ব্যক্তিগত %1$s ব্যবহার করুন এবং এর নিজস্ব আঙুলের ছাপ বা PIN লক চালু করুন। অফিস কপি যাতে ঝামেলা না করে, Shelter সেটি ফ্রিজ করে রাখতে পারে।</string>
+    <string name="life_sim_freeze_copy">অফিস কপি ফ্রিজ করুন</string>
+    <string name="life_sim_why">কেন এমন হয়</string>
+    <string name="life_sim_why_desc">এখানে Shelter কী পারে আর কী পারে না</string>
+    <string name="life_sim_why_text">ব্যাংক যাচাই করে, SMS-টি আপনার অ্যাকাউন্টের সঙ্গে যুক্ত SIM থেকেই গেছে কি না। যেসব অ্যাপ এটি পাঠাতে Messages অ্যাপকে বলে, সেগুলো “ব্যক্তিগত Messages অ্যাপ থেকে তাদের SMS পাঠান” চালু থাকলে অফিস প্রোফাইল থেকেও কাজ করতে পারে: মেসেজটি আপনার ব্যক্তিগত Messages অ্যাপে খোলে আর আপনি পাঠান চাপেন। যেসব অ্যাপ নিজেই SMS পাঠায়, তাদের অফিস প্রোফাইলের ভেতরে SMS-এর অনুমতি লাগে। Shelter তা দিতে পারে, কিন্তু কিছু ফোন অফিস প্রোফাইলে SMS পুরোপুরি বন্ধ রাখে, আর Android নিজে যে অ্যাপ ইনস্টল করেনি, তাকে SMS-এর অনুমতি দেয় না। root ছাড়া কিছুই এটা বদলাতে পারে না। সেক্ষেত্রে অ্যাপটি ব্যক্তিগত প্রোফাইলে রাখুন।</string>
+
+    <!-- ড্রাইভার সেটআপ -->
+    <string name="life_driver">গিগ কাজ: ড্রাইভার সেটআপ</string>
+    <string name="life_driver_intro">রাইড ও ডেলিভারি অ্যাপকে সবসময় চালু থাকতে হয়, আপনি কোথায় আছেন জানতে হয় আর জোরে বাজতে হয়। এর অনুরোধ কী আটকাতে পারে, দেখতে কোনো অ্যাপে ট্যাপ করুন।</string>
+    <string name="life_driver_none">অফিস প্রোফাইলে এখনও কোনো ড্রাইভার বা ডেলিভারি অ্যাপ নেই। “ড্রাইভার অ্যাপ যোগ করুন” দিয়ে আপনারটি যোগ করুন।</string>
+    <string name="life_driver_check_desc">এর রাইড ও অর্ডারের অনুরোধ কী আটকাতে পারে, দেখুন</string>
+    <string name="life_driver_add">ড্রাইভার অ্যাপ যোগ করুন</string>
+    <string name="life_driver_add_desc">যে অফিস অ্যাপে আপনি কাজ নেন</string>
+    <string name="life_driver_warning">কিছু প্ল্যাটফর্ম সেই অ্যাকাউন্ট ব্লক করে, যা তাদের অ্যাপের ক্লোন বা দ্বিতীয় কপিতে চলে, বা যা দুটি ফোনে চলে। প্রতিটি অ্যাকাউন্ট শুধু এক জায়গায় ব্যবহার করুন, আর দ্বিতীয় কপির ওপর ভরসা করার আগে প্ল্যাটফর্মের নিয়ম পড়ে নিন।</string>
+    <string name="life_driver_awake">ফ্রিজ বা পজ করা নেই</string>
+    <string name="life_driver_asleep">ফ্রিজ বা পজ করা: এটি কিছুই পেতে পারে না</string>
+    <string name="life_driver_no_autofreeze">Shelter-এর অটোমেশন কখনও ফ্রিজ করে না</string>
+    <string name="life_driver_autofreeze">Shelter-এর অটোমেশন এটি ফ্রিজ করতে পারে (স্ক্রিন বন্ধ, অ্যাপ ছাড়লে, ফোকাস)</string>
+    <string name="life_driver_no_limit">Shelter-এ কোনো দৈনিক সীমা নেই</string>
+    <string name="life_driver_limit">Shelter-এ দৈনিক সীমা আছে</string>
+    <string name="life_driver_net">ব্যাকগ্রাউন্ডে ইন্টারনেট</string>
+    <string name="life_driver_no_net">শুধু খোলা থাকলে ইন্টারনেট: অনুরোধ আসতে পারে না</string>
+    <string name="life_driver_notifications">বিজ্ঞপ্তির অনুমতি আছে</string>
+    <string name="life_driver_no_notifications">বিজ্ঞপ্তির অনুমতি নেই</string>
+    <string name="life_driver_notifications_unused">বিজ্ঞপ্তি: এই অ্যাপ ব্যবহার করে না</string>
+    <string name="life_driver_location_always">সবসময় লোকেশন</string>
+    <string name="life_driver_location_open">শুধু খোলা থাকলে লোকেশন</string>
+    <string name="life_driver_location">লোকেশনের অনুমতি আছে</string>
+    <string name="life_driver_no_location">লোকেশন নেই</string>
+    <string name="life_driver_battery">ব্যাটারি: সীমিত নয়</string>
+    <string name="life_driver_no_battery">ব্যাটারি সাশ্রয়ের কারণে এর অনুরোধ দেরিতে আসতে পারে</string>
+    <string name="life_driver_checklist_hint">“Shelter যা পারে ঠিক করুন” এগুলো করে: অ্যাপটি জাগায়, নিজে থেকে কখনও ফ্রিজ হতে দেয় না, Shelter-এর সীমা তুলে দেয়, ব্যাকগ্রাউন্ডে ইন্টারনেট ও বিজ্ঞপ্তির অনুমতি দেয়, আর Shizuku চালু থাকলে ব্যাটারি সাশ্রয় তুলে দেয়। সবসময় লোকেশন ও অনুরোধের শব্দ আপনি নিজে এর সেটিংসে (আরও) ঠিক করবেন; Shizuku না থাকলে ব্যাটারিও।</string>
+    <string name="life_driver_battery_needs_shizuku">ব্যাটারি সাশ্রয় বদলাতে Shizuku লাগবে: Shizuku চালু করে Shelter-কে অনুমতি দিন</string>
+    <string name="life_driver_battery_failed">Shizuku ব্যাটারি সাশ্রয় বদলাতে পারেনি: %1$s</string>
+    <string name="life_driver_fix">Shelter যা পারে ঠিক করুন</string>
+    <string name="life_driver_more">আরও</string>
+    <string name="life_driver_open_location">লোকেশন: সবসময় অনুমতি দিন</string>
+    <string name="life_driver_open_battery">ব্যাটারি: বিধিনিষেধ নেই</string>
+    <string name="life_driver_open_sound">এর অনুরোধের জন্য আলাদা শব্দ</string>
+    <string name="life_driver_forget">এই তালিকা থেকে সরান</string>
+
+    <!-- ছোট টিমের কিট -->
+    <string name="life_kit">ছোট টিমের সেটআপ কিট</string>
+    <string name="life_kit_desc">একটি দোকান বা ছোট টিম একটি কিট ফাইল শেয়ার করে (WhatsApp, ই-মেইল বা USB স্টিকে)। এতে থাকে ব্যবসার অ্যাপ আর কয়েকটি বিধিনিষেধ, আর কিছু নয়: কোনো সার্ভার নেই, অ্যাডমিন নেই, আর মালিক কখনও ফোনটি দেখতে পান না। কাজ ছাড়লে শুধু কিটের অ্যাপগুলো তাদের ডেটাসহ সরে যায়, আর শুধু কিট যে বিধিনিষেধ চালু করেছিল, সেগুলোই উঠে যায়।</string>
+    <string name="life_kit_make">আপনার টিমের জন্য কিট বানান</string>
+    <string name="life_kit_make_desc">অফিস অ্যাপ ও বিধিনিষেধ বাছুন, একটি ছোট ফাইল সেভ করুন</string>
+    <string name="life_kit_import">কিট ইমপোর্ট করুন</string>
+    <string name="life_kit_import_desc">আপনার নিয়োগকর্তার পাঠানো অ্যাপ ও বিধিনিষেধ সেট আপ করুন</string>
+    <string name="life_kit_name">কিটের নাম</string>
+    <string name="life_kit_name_hint">যেমন দোকানের নাম</string>
+    <string name="life_kit_apps_title">কিটের অ্যাপ</string>
+    <string name="life_kit_restrictions">অফিস প্রোফাইলের বিধিনিষেধ:</string>
+    <string name="life_kit_save">ফাইলটি সেভ করুন</string>
+    <string name="life_kit_saved">সেভ হয়েছে। ফাইলটি আপনার টিমকে পাঠান; প্রত্যেকে Shelter-এর দৈনন্দিন সহায়তা পেজে এটি ইমপোর্ট করবেন।</string>
+    <string name="life_kit_invalid">এই ফাইলটি Shelter-এর ব্যবহারযোগ্য টিম কিট নয়:\n%1$s</string>
+    <string name="life_kit_import_confirm">%1$s কিট সেট আপ করবেন? এই অ্যাপগুলো অফিস প্রোফাইলে যাবে:</string>
+    <string name="life_kit_import_note">যেসব অ্যাপ আগে থেকে আপনার ব্যক্তিগত প্রোফাইলে আছে, সেগুলো কপি হয়; বাকিগুলো অফিস প্রোফাইলের ভেতরে স্টোরে খোলে। অন্য কেউ আপনার ফোনে কোনো অ্যাক্সেস পায় না।</string>
+    <string name="life_kit_import_yes">সেট আপ করুন</string>
+    <string name="life_kit_active">কিট: %1$s</string>
+    <plurals name="life_kit_apps">
+        <item quantity="one">%1$dটি অ্যাপ</item>
+        <item quantity="other">%1$dটি অ্যাপ</item>
+    </plurals>
+    <string name="life_kit_missing">%1$dটি ইনস্টল করা বাকি</string>
+    <string name="life_kit_install">বাকি অ্যাপগুলো ইনস্টল করুন</string>
+    <string name="life_kit_store">স্টোরে খুলুন (অফিস প্রোফাইল)</string>
+    <string name="life_kit_leave">আমি এই কাজ ছেড়ে দিয়েছি</string>
+    <string name="life_kit_leave_desc">অফিস প্রোফাইল থেকে কিটের অ্যাপ ও তাদের ডেটা সরিয়ে দেয়</string>
+    <string name="life_kit_leave_confirm">%1$s-এর এই অ্যাপগুলো তাদের সব ডেটাসহ (ভেতরের চ্যাট, ফাইল, অ্যাকাউন্ট) অফিস প্রোফাইল থেকে সরাবেন?\n%2$s\n\nযা রাখতে চান, আগে এক্সপোর্ট করে নিন।</string>
+    <string name="life_kit_leave_none">%1$s কিট ছেড়ে দেবেন? কোনো অ্যাপ সরানো হবে না, শুধু কিট যে বিধিনিষেধ চালু করেছিল, সেগুলো উঠে যাবে।</string>
+    <string name="life_kit_leave_kept">রাখা হয়েছে, কারণ কিটের আগে থেকেই এগুলো অফিস প্রোফাইলে ছিল:\n%1$s</string>
+    <string name="life_kit_kept">রাখা হয়েছে: কিটের আগে থেকেই এখানে ছিল</string>
+    <string name="life_kit_leave_continue">চালিয়ে যান</string>
+    <string name="life_kit_leave_sure">এটি আর ফেরানো যাবে না।</string>
+    <string name="life_kit_leave_yes">সরিয়ে দিন</string>
+    <string name="life_kit_left">কিটের অ্যাপগুলো সরানো হচ্ছে। Android নিশ্চিত করতে বললে অফিস প্রোফাইলের একটি বিজ্ঞপ্তি প্রশ্নটি খুলবে।</string>
+    <string name="life_kit_left_none">আপনি কিট ছেড়েছেন। এর বিধিনিষেধ উঠে গেছে; কোনো অ্যাপ সরানো হয়নি।</string>
+    <string name="life_kit_removed_title">%1$s সরানো হয়েছে</string>
+    <string name="life_kit_removed_desc">এটি আপনার ছেড়ে দেওয়া টিম কিটের অংশ ছিল।</string>
+    <string name="life_kit_confirm_title">%1$s ফ্রিজ ও খালি করা হয়েছে</string>
+    <string name="life_kit_confirm_desc">এটি আপনার ছেড়ে দেওয়া টিম কিটের অংশ ছিল। পুরোপুরি সরাতে এখানে ট্যাপ করুন (Android নিশ্চিত করতে বলবে)।</string>
+
+    <!-- গেম -->
+    <string name="life_games">দুই জায়গাতেই গেম</string>
+    <string name="life_games_both">ব্যক্তিগত প্রোফাইলেও আছে: কোন Google অ্যাকাউন্টে সেভ হয়, দেখে নিন</string>
+    <string name="life_games_none">কোনো গেম দুই জায়গাতেই ইনস্টল করা নেই।</string>
+    <string name="life_games_desc">দ্বিতীয় গেম অ্যাকাউন্ট অফিস প্রোফাইলে রাখুন, নিজস্ব একটি Google অ্যাকাউন্টসহ। দুটি কপি একই Play Games অ্যাকাউন্ট ব্যবহার করলে তারা একটিই ক্লাউড সেভ ভাগ করে এবং একে অন্যেরটা মুছে লেখে।</string>
+    <string name="life_games_text">%1$s-এর দুটি কপিই একই Play Games অ্যাকাউন্টে সেভ করতে পারে। দুটি আলাদা অগ্রগতি রাখতে:\n\n১. অফিস প্রোফাইলে একটি দ্বিতীয় Google অ্যাকাউন্ট যোগ করুন (অফিসের সেটিংস, অ্যাকাউন্ট, অ্যাকাউন্ট যোগ করুন)।\n২. অফিস কপি খুলুন এবং Play Games চাইলে ওই অ্যাকাউন্ট বাছুন।\n৩. দুই দিকে কখনও একই গেম অ্যাকাউন্টে সাইন ইন করবেন না।</string>
+    <string name="life_games_open_settings">অফিসের সেটিংস খুলুন</string>
+
+    <!-- পরিবার -->
+    <string name="life_families">পরিবার</string>
+    <string name="life_parents_clash">Google-এর প্যারেন্টাল কন্ট্রোল ও Shelter</string>
+    <string name="life_parents_clash_desc">কেন এগুলো একসঙ্গে চলে না, আর বদলে কী ব্যবহার করবেন</string>
+    <string name="life_parents_clash_text">ফোনে অফিস প্রোফাইল থাকলে Google-এর ডিভাইসের প্যারেন্টাল কন্ট্রোল (Family Link) চলতে চায় না। Shelter-এর অফিস প্রোফাইল লাগে, তাই দুটি একসঙ্গে ব্যবহার করা যায় না।\n\nএর বদলে Shelter-এর নিজস্ব বাচ্চাদের সেটআপ আছে, শুধু এই ফোনে:\n- বাচ্চাদের মোড: শুধু আপনার অনুমতি দেওয়া অ্যাপ, আর এখান থেকে বেরোতে আপনার আঙুলের ছাপ বা স্ক্রিন লক লাগে।\n- প্রতিটি অ্যাপের দৈনিক সময়, “আরও সময় চান”-সহ: আপনার সন্তান চায়, আপনি একই ফোনে অনুমোদন দেন।\n- রাতে বিরতির সময়।\n- Shizuku দিয়ে ব্যক্তিগত অ্যাপেরও সীমা ও ঘুমের সময়।\n\nযা করে না: আপনার নিজের ফোন থেকে দূর থেকে নিয়ন্ত্রণ নেই, আর এই পেজ থেকে কোনো ওয়েব ফিল্টার নেই।</string>
+    <string name="life_kids_setup">বাচ্চাদের মোড সেট আপ করুন</string>
+    <string name="life_kids_setup_desc">অনুমতি দেওয়া অ্যাপ, দৈনিক সময়, রাতে বিরতির সময়</string>
+    <string name="life_kids_allowed">যেসব অ্যাপ আপনার সন্তান ব্যবহার করতে পারবে</string>
+    <string name="life_kids_hidden">সন্তানের হাতে ফোন থাকার সময় যেসব অ্যাপ লুকানো থাকবে</string>
+    <string name="life_kids_daily">প্রতিটি অনুমতি দেওয়া অ্যাপের দৈনিক সময়</string>
+    <string name="life_kids_no_limit">কোনো দৈনিক সীমা নেই</string>
+    <string name="life_kids_downtime">রাতে বিরতির সময়</string>
+    <string name="life_kids_downtime_set">সময় বাছুন</string>
+    <string name="life_kids_downtime_none">বিরতির সময় নেই</string>
+    <string name="life_kids_downtime_from">বিরতির সময় শুরু</string>
+    <string name="life_kids_downtime_to">বিরতির সময় শেষ</string>
+    <string name="life_kids_mode_name">বাচ্চারা</string>
+    <string name="life_everyday_mode_name">রোজকার</string>
+    <string name="life_kids_ready">বাচ্চাদের মোড তৈরি</string>
+    <string name="life_kids_ready_text">ফোন হাতে দেওয়ার সময় এতে চলে যান। বেরোতে আপনার আঙুলের ছাপ বা স্ক্রিন লক লাগে, আর এর মধ্যে Shelter নিজেও লক থাকে।</string>
+    <string name="life_kids_ready_downtime">বিরতির সময়ের জন্য অনুমতি দেওয়া অ্যাপগুলো অটো ফ্রিজ তালিকায় যোগ করা হয়েছে।</string>
+    <string name="life_kids_switch_now">এখনই চালু করুন</string>
+    <string name="life_kids_time">স্ক্রিন টাইম ও “আরও সময় চান”</string>
+    <string name="life_kids_time_desc">দৈনিক সীমা, দিনে কতবার খোলা, ব্যক্তিগত অ্যাপ</string>
+
+    <!-- আরও সময় চান -->
+    <string name="life_more_tap">আরও সময় চাইতে ট্যাপ করুন।</string>
+    <string name="life_more_tap_page">আরও সময় দিতে ট্যাপ করুন।</string>
+    <string name="life_more_title">%1$s-এর জন্য আরও সময়</string>
+    <string name="life_more_minutes">আরও %1$d মিনিট</string>
+    <plurals name="life_more_opens">
+        <item quantity="one">আরও %1$dবার খোলা</item>
+        <item quantity="other">আরও %1$dবার খোলা</item>
+    </plurals>
+    <string name="life_more_parent">%2$s-কে %1$s দেবেন?</string>
+    <string name="life_more_granted">আজকের জন্য %2$s-কে %1$s দেওয়া হয়েছে</string>
+    <string name="life_more_refused">অনুমোদন হয়নি</string>
+    <string name="life_more_no_lock">অভিভাবক ফোনের আঙুলের ছাপ বা স্ক্রিন লক দিয়ে অনুমোদন দেন, কিন্তু এই ফোনে তা নেই। আগে একটি স্ক্রিন লক সেট করুন।</string>
+    <string name="life_more_desc">কোনো অ্যাপ সীমায় পৌঁছালে এর বিজ্ঞপ্তিতে “আরও সময় চান” আসে: বাড়তি সময় ফোনের আঙুলের ছাপ বা স্ক্রিন লক দিয়ে অনুমোদন হয়, আর শুধু আজকের জন্য গোনা হয়।</string>
+    <string name="life_more_change_limit">সীমা বদলান</string>
+    <string name="life_more_extra_today">আজ %1$s বাড়তি</string>
+
+    <!-- দিনে কতবার খোলা -->
+    <string name="life_opens">দিনে কতবার খোলা</string>
+    <plurals name="life_opens_a_day">
+        <item quantity="one">দিনে %1$dবার খোলা</item>
+        <item quantity="other">দিনে %1$dবার খোলা</item>
+    </plurals>
+    <string name="life_opens_today">আজ %2$dবারের মধ্যে %1$dবার</string>
+    <string name="life_opens_none_left">আজ আর খোলা বাকি নেই।</string>
+    <string name="life_opens_add">খোলার সংখ্যায় সীমা দিন</string>
+    <string name="life_opens_add_desc">মিনিটের বদলে কোনো অ্যাপকে দিনে নির্দিষ্ট কয়েকবার খোলার অনুমতি দিন</string>
+    <string name="life_opens_for">%1$s দিনে কতবার খোলা যাবে</string>
+    <string name="life_opens_remove">খোলার সংখ্যায় সীমা নেই</string>
+    <string name="life_opens_desc">এক মিনিটের মধ্যে ফিরে এলে একই বার ধরা হয়। সীমার চেয়ে একবার বেশি খুললেই অ্যাপটি মাঝরাত পর্যন্ত পজ হয়। দৈনিক সীমার মতোই ব্যবহারের অ্যাক্সেস লাগে।</string>
+    <string name="life_opens_last_title">আজ %1$s শেষবার খোলা</string>
+    <string name="life_opens_last_desc">আজ এটি শেষবার খুলছে। কাজে লাগান।</string>
+    <string name="life_opens_reached_title">%1$s: আজ আর খোলা বাকি নেই</string>
+    <plurals name="life_opens_reached_desc">
+        <item quantity="one">আজ এটিকে %1$dবার খোলার অনুমতি ছিল, এখন মাঝরাত পর্যন্ত পজ।</item>
+        <item quantity="other">আজ এটিকে %1$dবার খোলার অনুমতি ছিল, এখন মাঝরাত পর্যন্ত পজ।</item>
+    </plurals>
+
+    <!-- ব্যক্তিগত অ্যাপ -->
+    <string name="life_p">ব্যক্তিগত অ্যাপ (Shizuku দিয়ে)</string>
+    <string name="life_p_desc">অফিস প্রোফাইলের বাইরের অ্যাপের দৈনিক সীমা ও ঘুমের সময়। Shelter সেগুলো Shizuku দিয়ে পজ করে, সিস্টেমের নিজের অ্যাপ টাইমারের মতোই। পজ করা অ্যাপ Shizuku দিয়েই ফিরে আসে: Shizuku থেমে গেলে (রিস্টার্টের পর) এটি আবার না চলা পর্যন্ত সেগুলো পজ থাকে।</string>
+    <string name="life_p_shizuku_missing">Shizuku চলছে না</string>
+    <string name="life_p_shizuku_missing_desc">ব্যক্তিগত অ্যাপ পজ করতে দরকার</string>
+    <string name="life_p_shizuku_text">Shelter অফিস প্রোফাইল চালায়, কিন্তু ব্যক্তিগত অ্যাপের ওপর এর কোনো হাত নেই। Shizuku নামের একটি ফ্রি অ্যাপ Shelter-কে সেগুলো পজ করার অধিকার ধার দেয়। Shizuku ইনস্টল করুন, চালু করুন (ওয়্যারলেস ডিবাগিং বা কম্পিউটার দিয়ে), তারপর এখানে ফিরে আসুন।</string>
+    <string name="life_p_shizuku_allow">Shelter-কে Shizuku ব্যবহারের অনুমতি দিন</string>
+    <string name="life_p_shizuku_allow_desc">Shizuku আপনাকে একবার জিজ্ঞেস করে</string>
+    <string name="life_p_usage">ব্যবহারের অ্যাক্সেস দিন (ব্যক্তিগত)</string>
+    <string name="life_p_usage_desc">ব্যক্তিগত অ্যাপের সময় গুনতে Shelter-এর ব্যক্তিগত প্রোফাইলেও ব্যবহারের অ্যাক্সেস লাগে</string>
+    <string name="life_p_add">কোনো ব্যক্তিগত অ্যাপের সীমা যোগ করুন</string>
+    <string name="life_p_add_desc">সময় শেষ হলে অ্যাপটি দিনের বাকি সময় পজ থাকে</string>
+    <string name="life_p_bed">ব্যক্তিগত অ্যাপের ঘুমের সময়</string>
+    <plurals name="life_p_bed_on">
+        <item quantity="one">%1$s থেকে %2$s, %3$dটি অ্যাপ</item>
+        <item quantity="other">%1$s থেকে %2$s, %3$dটি অ্যাপ</item>
+    </plurals>
+    <string name="life_p_bed_off">বন্ধ</string>
+    <string name="life_p_bed_set">অ্যাপ ও সময় বাছুন</string>
+    <string name="life_p_bed_clear">বন্ধ করুন</string>
+    <string name="life_p_bed_apps">ঘুমের সময় পজ হওয়া অ্যাপ</string>
+    <string name="life_p_bed_from">ঘুমের সময় শুরু</string>
+    <string name="life_p_bed_to">ঘুমের সময় শেষ</string>
+    <string name="life_p_release">সব ব্যক্তিগত অ্যাপ এখনই ফিরিয়ে দিন</string>
+    <string name="life_p_release_desc">আজকের সীমা ও আজ রাতের ঘুমের সময় শেষ করে</string>
+    <string name="life_p_reached_desc">এটি মাঝরাত পর্যন্ত পজ।</string>
+    <string name="life_p_needs_shizuku">ব্যক্তিগত অ্যাপের জন্য Shizuku লাগবে: Shizuku চালু করে Shelter-কে অনুমতি দিন</string>
+    <string name="life_p_protected">এই অ্যাপ কখনও পজ হয় না (Shelter, Shizuku, সেটিংস, ফোন, মেসেজ বা হোম স্ক্রিন)</string>
+    <string name="life_p_bed_all_protected">এর কোনো অ্যাপই ঘুমের সময় পজ করা যায় না (Shelter, Shizuku, সেটিংস, ফোন, মেসেজ ও হোম স্ক্রিন অ্যাপ কখনও পজ হয় না)। কিছুই বদলানো হয়নি।</string>
+
+    <!-- সহায়ক স্পেস -->
+    <string name="life_assisted">বয়স্ক আত্মীয়: সহায়ক স্পেস</string>
+    <string name="life_assisted_setup">সহায়ক স্পেস সেট আপ করুন</string>
+    <string name="life_assisted_setup_desc">অফিস প্রোফাইলে ব্যাংকিং অ্যাপ, স্ক্রিন শেয়ারিং ও লিঙ্কের অ্যাপ থেকে নিরাপদ</string>
+    <string name="life_assisted_confirm">এতে যা বদলায়:\n- অফিস প্রোফাইলে অজানা উৎসের (লিঙ্ক বা ফাইলের) কোনো অ্যাপ নয়। Play Store তবুও সেখানে অ্যাপ ইনস্টল ও আপডেট করে, তাই ব্যাংকিং অ্যাপগুলো আপডেট পেতে থাকে।\n- অফিস অ্যাপের স্ক্রিনশট বা স্ক্রিন শেয়ারিং নয়, তাই যে কলার কাউকে ভুলিয়ে স্ক্রিন শেয়ার করায়, সে ব্যাংকিং অ্যাপের কিছুই দেখে না।\n- Shelter বড় আইকন ও কম কার্ড দেখায়।\n\nআগে থেকে চালু লকগুলো পরে সহায়ক স্পেস বন্ধ করলেও চালু থাকে। আগে ব্যাংকিং অ্যাপগুলো অফিস প্রোফাইলে রাখুন।</string>
+    <string name="life_assisted_turn_on">চালু করুন</string>
+    <string name="life_assisted_done">সহায়ক স্পেস চালু</string>
+    <string name="life_assisted_on">সহায়ক স্পেস চালু</string>
+    <string name="life_assisted_on_desc">অজানা উৎস নয়, অফিস অ্যাপের স্ক্রিন শেয়ারিং নয়। বন্ধ করতে ট্যাপ করুন।</string>
+    <string name="life_assisted_repair">এর লকগুলো আবার চালু করুন</string>
+    <string name="life_assisted_repair_desc">এর মধ্যে কয়েকটি পরে বন্ধ করা হয়েছে, যেমন লক ও নিরাপত্তা পেজে</string>
+    <string name="life_assisted_off">সহায়ক স্পেস বন্ধ করুন</string>
+    <string name="life_assisted_off_confirm">অফিস প্রোফাইলে আবার অজানা উৎস ও স্ক্রিনশটের অনুমতি দেবেন? সহায়ক স্পেসের আগে থেকে চালু লক, বা টিম কিট যে লক চায়, সেগুলো চালু থাকবে।</string>
+    <string name="life_assisted_desc">প্রতারকেরা মানুষকে ব্যাংক অ্যাপ খোলার সময় স্ক্রিন শেয়ার করতে বা লিঙ্ক থেকে অ্যাপ ইনস্টল করতে বলে। ব্যাংকিং অ্যাপ অফিস প্রোফাইলে থাকলে আর এই লকগুলো চালু থাকলে স্ক্রিন শেয়ারিংয়ে সেগুলোর কিছুই দেখা যায় না, আর লিঙ্কের অ্যাপ সেগুলোর পাশে ইনস্টল করা যায় না। Play Store থেকে ইনস্টল ও আপডেট চালু থাকে, তাই ব্যাংকিং অ্যাপ ঠিকঠাক চলে।</string>
+    <string name="life_helper">সাহায্যকারীকে কল করার বোতাম</string>
+    <string name="life_helper_desc">হোম স্ক্রিনে একটি বড় বোতাম, যা আপনার ভরসার একজনকে ডায়াল করে</string>
+    <string name="life_helper_dialog">বোতামটি নম্বর বসানো অবস্থায় ফোন অ্যাপ খোলে; কল বোতাম চাপবেন তিনি নিজেই।</string>
+    <string name="life_helper_name_hint">নাম (যেমন সারা)</string>
+    <string name="life_helper_number_hint">ফোন নম্বর</string>
+    <string name="life_helper_add">হোম স্ক্রিনে যোগ করুন</string>
+    <string name="life_helper_added">হোম স্ক্রিনে নিশ্চিত করুন</string>
+    <string name="life_helper_label">%1$s-কে কল করুন</string>
+    <string name="life_helper_default_name">আমার সাহায্যকারী</string>
+    <string name="life_helper_bad_number">এটি কোনো ফোন নম্বর নয়</string>
+    <string name="life_helper_number_as_text">নম্বরটি সংখ্যা হিসেবে এসেছে (--ei, --el বা JSON সংখ্যা), তাই শুরুর 0 হারিয়ে থাকতে পারে। টেক্সট হিসেবে পাঠান: --es number 07700900123, বা একটি JSON স্ট্রিং।</string>
+    <string name="life_helper_unsupported">এই ফোনের হোম স্ক্রিন অ্যাপ থেকে বোতাম নেয় না</string>
+
+    <!-- কোম্পানির প্রোফাইলের জন্য জায়গা -->
+    <string name="life_room">কোম্পানির প্রোফাইলের জন্য জায়গা করুন</string>
+    <string name="life_room_intro">একটি ফোনে একটিই অফিস প্রোফাইল থাকে। আপনার কোম্পানির অ্যাপের (Intune Company Portal ও অন্যান্য) সেটি দরকার হলে আগে Shelter-কে সরে যেতে হবে। এগুলো পরপর করুন:</string>
+    <string name="life_room_list">আপনার অফিস অ্যাপের তালিকা সেভ করুন</string>
+    <string name="life_room_list_desc">একটি টেক্সট ফাইল। পরে Plus ট্যাব, অ্যাপ, “একটি তালিকা থেকে অফিস প্রোফাইল আবার তৈরি করুন” এটি আবার পড়ে নেয়</string>
+    <string name="life_room_file_name">shelter-work-apps.txt</string>
+    <string name="life_room_file_header"># Shelter অফিস প্রোফাইলের অ্যাপ। Shelter-এ: Plus ট্যাব, অ্যাপ, “একটি তালিকা থেকে অফিস প্রোফাইল আবার তৈরি করুন” এই ফাইলটি পড়ে।</string>
+    <plurals name="life_room_saved">
+        <item quantity="one">%1$dটি অ্যাপ সেভ হয়েছে</item>
+        <item quantity="other">%1$dটি অ্যাপ সেভ হয়েছে</item>
+    </plurals>
+    <string name="life_room_files">ফাইল কপি করুন, অফিস প্রোফাইল সরান</string>
+    <string name="life_room_files_desc">লক ও নিরাপত্তা পেজে: আগে ফাইল উদ্ধার, তারপর অফিস প্রোফাইল মুছে ফেলুন। অ্যাপের ডেটা হারিয়ে যায়; অ্যাপগুলো যা এক্সপোর্ট করতে দেয়, আগে তা করে নিন। Shelter-এর সেটিংস: টুল ট্যাব, এক্সপোর্ট।</string>
+    <string name="life_room_private">অথবা প্রাইভেট স্পেস ব্যবহার করুন</string>
+    <string name="life_room_private_desc">Android 15 ও তার পরের সংস্করণ: কোম্পানির প্রোফাইলের পাশে থাকা দ্বিতীয় একটি জায়গা</string>
+    <string name="life_room_private_text">Android 15 থেকে সেটিংস, নিরাপত্তা ও গোপনীয়তা, প্রাইভেট স্পেস আপনাকে দ্বিতীয় একটি লক করা জায়গা দেয়, যা আপনার কোম্পানির অফিস প্রোফাইলের সঙ্গে একসঙ্গে থাকতে পারে। এর নিজস্ব অ্যাপ ও নিজস্ব Google অ্যাকাউন্ট থাকে, আর এটি লক ও লুকিয়ে রাখা যায়। Shelter এটি চালায় না, তবে আপনার সেভ করা তালিকার অ্যাপগুলো সেখানে আবার ইনস্টল করা যায়।\n\nসব ফোন নির্মাতা এখনও প্রাইভেট স্পেস দেয় না।</string>
+
+    <!-- পেজের ওপরের অংশ, প্রতিটি অংশের অবস্থা ও ছোট লেখা -->
+    <string name="life_lead">পরিবার, পরিচিতি, ক্যালেন্ডার ও গিগ কাজের ছোট সহায়তা।</string>
+
+    <plurals name="life_contacts_status_n">
+        <item quantity="one">%dটি পরিচিতি কপি হয়েছে</item>
+        <item quantity="other">%dটি পরিচিতি কপি হয়েছে</item>
+    </plurals>
+    <string name="life_contacts_status_none">দ্বিতীয় WhatsApp শুধু আপনার বাছাই করা লোকদের দেখবে</string>
+    <string name="life_busy_status">অফিসের ক্যালেন্ডারে আপনাকে ব্যস্ত দেখায়</string>
+    <string name="life_qs_status">অফিস অ্যাপ থেকে Quick Share-এ ফাইল পাঠান</string>
+    <plurals name="life_driver_status_n">
+        <item quantity="one">%dটি ড্রাইভার অ্যাপ</item>
+        <item quantity="other">%dটি ড্রাইভার অ্যাপ</item>
+    </plurals>
+    <string name="life_driver_status_none">ড্রাইভার অ্যাপ সচল রাখুন, জোরে বাজুক</string>
+    <string name="life_kit_status_none">ছোট টিমের ফোন সেট আপ করুন</string>
+    <string name="life_games_status">দুটি অ্যাকাউন্টে একই গেম খেলুন</string>
+    <string name="life_families_status">বাচ্চাদের মোড, সীমা ও ঘুমের সময়</string>
+    <string name="life_assisted_status">ব্যাংকিং অ্যাপের জন্য নিরাপদ জায়গা</string>
+    <string name="life_room_status">চাকরির জন্য অফিস প্রোফাইল দরকার হলে</string>
+
+    <string name="life_two_open_desc_short">দ্বিতীয় WhatsApp, SMS কোড, দ্বিতীয় নম্বর</string>
+    <string name="life_contacts_auto_desc_short">Shelter খুললে বদলগুলো কপি করে, দিনে বড়জোর দুবার</string>
+    <string name="life_contacts_remove_desc_short">কপিগুলো মুছে দেয়; ব্যক্তিগত পরিচিতি থেকে যায়</string>
+    <string name="life_busy_auto_desc_short">Shelter খুললে বদলগুলো কপি করে, দিনে বড়জোর দুবার</string>
+    <string name="life_qs_toggle_short">শেয়ার মেনুতে Quick Share</string>
+    <string name="life_qs_toggle_desc_short">অফিস অ্যাপ এক ধাপে Quick Share-এ ফাইল পাঠাতে পারে</string>
+    <string name="life_assisted_setup_desc_short">স্ক্রিন শেয়ারিং ও অ্যাপ লিঙ্ক থেকে ব্যাংকিং অ্যাপ নিরাপদ</string>
+    <string name="life_assisted_on_desc_short">অজানা উৎস ও অফিস অ্যাপের স্ক্রিন শেয়ারিং বন্ধ</string>
+    <string name="life_parents_clash_short">Google Family Link ও Shelter</string>
+    <string name="life_kids_time_short">স্ক্রিন টাইম ও বাড়তি সময়</string>
+    <string name="life_room_list_desc_short">পরে অফিস প্রোফাইল আবার তৈরির জন্য একটি টেক্সট ফাইল</string>
+    <string name="life_room_files_desc_short">আগে ফাইল উদ্ধার করুন, তারপর অফিস প্রোফাইল মুছুন</string>
+    <string name="life_room_private_desc_short">কোম্পানির প্রোফাইলের পাশে দ্বিতীয় একটি জায়গা</string>
+
+    <string name="life_check_fix">ঠিক করতে হবে:</string>
+    <string name="life_check_fine">ঠিক আছে:</string>
+    <string name="life_kit_list_missing">ইনস্টল করা বাকি:</string>
+    <string name="life_kit_list_here">অফিস প্রোফাইলে:</string>
+</resources>

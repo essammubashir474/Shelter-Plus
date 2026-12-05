@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 谁能看到里面（plus/FeatExposure.java、ui/ExposurePage.java） -->
+<resources>
+    <string name="exposure_intro">工作资料会把它的应用隔离开，但个人这边的应用仍然能看到里面：通过无障碍、通知使用权、键盘、屏幕共享和助理。这里的设置能堵上这些漏洞，至少能让你看到它们。</string>
+
+    <!-- 常用词 -->
+    <string name="exposure_switch_on">开启</string>
+    <string name="exposure_switch_off">关闭</string>
+    <string name="exposure_close">关闭</string>
+    <string name="exposure_open_settings">打开设置</string>
+    <string name="exposure_open_app_info">打开应用信息</string>
+    <string name="exposure_no_settings">这部手机没有这个设置页面。</string>
+    <string name="exposure_needs_android">需要 Android %1$s 或更高版本</string>
+    <string name="exposure_yes">是</string>
+    <string name="exposure_no">否</string>
+    <string name="exposure_some">部分应用</string>
+    <string name="exposure_on">开启</string>
+    <string name="exposure_off">关闭</string>
+    <string name="exposure_none_word">无</string>
+
+    <!-- 防诈骗护盾 -->
+    <string name="exposure_scam">防诈骗护盾</string>
+    <string name="exposure_scam_switch">银行应用防诈骗护盾</string>
+    <string name="exposure_scam_switch_desc">屏幕共享时工作应用显示为黑屏，禁止从应用商店以外安装应用，出现屏幕共享应用时发出警报。</string>
+    <string name="exposure_scam_on_title">护盾要做什么？</string>
+    <string name="exposure_scam_opt_unknown">在工作资料中禁止从应用商店以外安装应用</string>
+    <string name="exposure_scam_opt_alarm">出现屏幕共享或远程控制应用时发出警报</string>
+    <string name="exposure_scam_opt_a11y">无障碍锁定：整部手机都不能开启新的无障碍服务</string>
+    <string name="exposure_scam_opt_protection">让 Android 扫描工作应用中的诈骗（如果手机支持）</string>
+    <string name="exposure_scam_off_title">关闭防诈骗护盾？</string>
+    <string name="exposure_scam_off_desc">屏幕共享将重新能看到工作应用，护盾开启的其他设置也会恢复原样。你自己设置的开关保持不变。</string>
+    <string name="exposure_scam_partly">护盾已开启，但有些部分没有生效：\n%1$s</string>
+    <string name="exposure_scam_note">把你的银行和支付应用放在工作资料中。如果有人在电话里让你安装应用或共享屏幕，请挂断：银行从不会这样要求。护盾开启期间，工作应用无法截图。</string>
+    <string name="exposure_banking">银行应用</string>
+    <string name="exposure_banking_desc">选择你放在工作资料中的银行和支付应用</string>
+    <string name="exposure_banking_freeze">立即冻结银行应用</string>
+    <string name="exposure_banking_freeze_desc">用于有人能看到你的屏幕、又催你打开银行应用的时候</string>
+    <string name="exposure_banking_frozen">已冻结的银行应用：%1$d</string>
+    <string name="exposure_banking_none">还没有选择银行应用。</string>
+
+    <!-- 暴露检查 -->
+    <string name="exposure_check">暴露检查</string>
+    <string name="exposure_check_open">谁能看到里面</string>
+    <string name="exposure_check_none">个人这边没有系统以外的应用能看到里面</string>
+    <plurals name="exposure_check_some">
+        <item quantity="other">个人这边有 %d 个应用能看到里面。点按查看。</item>
+    </plurals>
+    <string name="exposure_check_intro">个人这边所有能看到工作应用的东西，以及工作资料放行了什么。点按一行可查看详情和关闭方法。</string>
+    <string name="exposure_check_personal">个人这边的应用</string>
+    <string name="exposure_check_work">工作资料放行的内容</string>
+    <string name="exposure_check_note">监视软件和远程查看应用用的正是这些入口。如果某项不是你自己设置的，就把它关掉；但如果可能有人会察觉，请先阅读安全计划。</string>
+    <string name="exposure_door_none">无</string>
+    <string name="exposure_door_only_system">只有系统自带的：%1$s</string>
+    <string name="exposure_door_system">系统</string>
+    <string name="exposure_door_no_icon">主屏幕上没有图标</string>
+    <string name="exposure_door_invisible">对其他应用隐藏</string>
+    <string name="exposure_door_a11y">无障碍服务</string>
+    <string name="exposure_door_a11y_what">它们能看到屏幕上的一切，还能替你点按，在工作应用里也一样。屏幕阅读器需要它；间谍软件和银行木马也需要。</string>
+    <string name="exposure_door_listeners">通知使用权</string>
+    <string name="exposure_door_listeners_what_open">它们能读取每条通知的文字。目前它们也能读取工作通知。</string>
+    <string name="exposure_door_listeners_what_closed">它们能读取每条个人通知的文字。工作通知不会给它们看（你允许的应用除外）。</string>
+    <string name="exposure_fix_listeners">不让它们看到工作通知</string>
+    <string name="exposure_fix_listeners_desc">拥有通知使用权的个人应用将看不到工作通知</string>
+    <string name="exposure_door_admins">设备管理应用</string>
+    <string name="exposure_door_admins_what">它们能锁定手机、查看解锁失败记录，还能拒绝被卸载。Find My Device 会用到它；间谍软件也会。</string>
+    <string name="exposure_door_keyboards">个人键盘</string>
+    <string name="exposure_door_keyboards_what">键盘能看到你用它输入的所有内容。工作应用使用工作资料自己的键盘。</string>
+    <string name="exposure_door_remote_app">屏幕共享应用：%1$s</string>
+    <string name="exposure_door_remote_desc">能让别人查看或控制这部手机。如果你不用它，点按即可卸载。</string>
+    <string name="exposure_door_stalker_app">已知监视软件：%1$s</string>
+    <string name="exposure_stalker_advice">这个应用在公开的监视软件列表上。可能有人正在用它监视这部手机。\n\n删除它可能会提醒安装它的人。如果你可能有危险，请在删除前先联系援助机构，同时先把私密内容放在工作资料中。</string>
+    <string name="exposure_personal_kb">你的个人键盘</string>
+    <string name="exposure_screen_block">屏幕共享时工作应用显示黑屏</string>
+    <string name="exposure_screen_block_desc">屏幕共享、录屏和截图都无法捕获工作应用。</string>
+    <string name="exposure_widgets">个人主屏幕上的工作小部件</string>
+    <string name="exposure_widgets_some">已允许：%1$s</string>
+    <string name="exposure_calendar">个人应用中的工作日历</string>
+    <string name="exposure_calendar_none">个人日历应用无法显示工作活动</string>
+    <string name="exposure_calendar_shared">个人日历应用可以显示工作活动</string>
+    <string name="exposure_calendar_hide">隐藏</string>
+    <string name="exposure_calendar_hide_desc">任何个人应用都将无法显示工作日历中的活动。</string>
+    <string name="exposure_contacts_state">个人应用可搜索：%1$s。来电显示名字：%2$s。与车机共享：%3$s。</string>
+    <string name="exposure_connected">关联的工作应用和个人应用</string>
+    <string name="exposure_connected_none">没有应用可以跨资料关联</string>
+
+    <!-- 间谍软件和远程控制警报 -->
+    <string name="exposure_alert">间谍软件和远程控制警报</string>
+    <string name="exposure_alert_switch">提醒我</string>
+    <string name="exposure_alert_switch_desc">当有应用获得无障碍、通知使用权、设备管理权限或成为键盘时，以及安装了屏幕共享应用或已知监视软件时，通知你。</string>
+    <string name="exposure_check_now">立即检查</string>
+    <string name="exposure_last_check">上次检查：%1$s</string>
+    <string name="exposure_never_checked">尚未检查</string>
+    <string name="exposure_checking">正在检查…</string>
+    <string name="exposure_nothing_new">自上次检查以来没有新情况。</string>
+    <string name="exposure_new_found">自上次检查以来的新情况：%1$s。打开「谁能看到里面」查看详情。</string>
+    <string name="exposure_stalker">对照监视软件列表检查</string>
+    <string name="exposure_stalker_desc">把你的应用与一份公开的监视软件列表对比（从 github.com 下载）</string>
+    <string name="exposure_stalker_updated">获取于 %2$s，共 %1$d 条。点按可重新获取并检查。</string>
+    <string name="exposure_stalker_confirm">Shelter 会从 github.com 下载 Echap 协会的公开列表，并按名称和签名证书与这部手机上的应用对比。不会发送任何关于你手机的信息。列表会保存下来，之后警报无需联网也能使用。</string>
+    <string name="exposure_stalker_go">下载并检查</string>
+    <string name="exposure_stalker_running">正在获取列表并检查你的应用…</string>
+    <string name="exposure_stalker_clean">你的应用都不在监视软件列表上。已对比 %1$d 条。</string>
+    <string name="exposure_stalker_found">在监视软件列表上：%1$s。\n\n删除它可能会提醒安装它的人。如果你可能有危险，请先联系援助机构。</string>
+    <string name="exposure_list_failed">无法获取列表：%1$s</string>
+    <string name="exposure_events">告诉自动化应用发现了什么</string>
+    <string name="exposure_events_desc">MacroDroid 等自动化应用会收到一个事件，里面有每个新发现的名称；它们询问时，也能得到监视软件发现的名称。关闭时：它们只知道发现了几个。</string>
+    <string name="exposure_events_confirm">自动化事件是这部手机上所有应用都能接收的消息，间谍软件也不例外。开启后，被警报发现的应用可能会得知 Shelter 发现了它，并提醒安装它的人。\n\n只有当某个自动化需要根据发现的名称做出反应时，才开启此项。</string>
+    <string name="exposure_alert_note">警报以通知的形式出现：拿着你手机的人都可能看到。只有在你获取过一次列表后，才会检查监视软件列表上的应用。</string>
+    <string name="exposure_alert_channel">安全警报</string>
+    <string name="exposure_alert_open">打开 Shelter</string>
+    <string name="exposure_alert_a11y_title">%1$s 现在能查看和控制你的屏幕</string>
+    <string name="exposure_alert_a11y_text">它获得了无障碍权限，这也能触及工作应用。如果不是你自己开启的，请打开无障碍设置并关闭它。</string>
+    <string name="exposure_alert_listener_title">%1$s 现在能读取你的通知</string>
+    <string name="exposure_alert_listener_text">通知使用权能看到每条通知的文字，工作通知也一样，除非 Shelter 把它们挡在外面。如果不是你允许的，请关闭它。</string>
+    <string name="exposure_alert_admin_title">%1$s 成为了设备管理应用</string>
+    <string name="exposure_alert_admin_text">设备管理应用能锁定手机、查看解锁失败记录，还能拒绝被删除。间谍软件会利用这一点。如果不是你设置的，请在「设备管理应用」中移除它。</string>
+    <string name="exposure_alert_ime_title">新键盘：%1$s</string>
+    <string name="exposure_alert_ime_text">键盘能看到你用它输入的所有内容。如果不是你添加的，请在键盘设置中关闭它。</string>
+    <string name="exposure_alert_remote_title">已安装屏幕共享应用：%1$s</string>
+    <string name="exposure_alert_remote_text">远程控制应用能让别人查看或控制这部手机。银行和客服都不需要这样做；只有骗子才会要求。如果是电话里有人让你安装的，请挂断并卸载它。</string>
+    <string name="exposure_alert_stalker_title">%1$s 是已知的监视软件</string>
+    <string name="exposure_alert_stalker_text">它在公开的监视软件列表上，名称为 %1$s。删除它可能会提醒安装它的人：如果你可能有危险，请先联系援助机构。</string>
+    <string name="exposure_alert_hidden">它在主屏幕上没有图标，间谍软件就是这样隐藏自己的。</string>
+
+    <!-- 键盘防护 -->
+    <string name="exposure_kb">键盘防护</string>
+    <string name="exposure_kb_current">工作键盘</string>
+    <string name="exposure_kb_none">工作资料中还没有开启任何键盘</string>
+    <string name="exposure_kb_online">%1$s，可以联网</string>
+    <string name="exposure_kb_offline">%1$s，无法联网</string>
+    <string name="exposure_kb_guard">仅限允许的键盘</string>
+    <string name="exposure_kb_guard_desc">工作资料中只能使用你选择的键盘。手机自带的键盘始终可以使用。</string>
+    <string name="exposure_kb_allowed">允许的键盘</string>
+    <string name="exposure_kb_allowed_desc">更改工作应用可以使用哪些键盘</string>
+    <string name="exposure_kb_pick_title">除手机自带键盘（%1$s）外还允许</string>
+    <string name="exposure_kb_has_internet">可联网</string>
+    <string name="exposure_kb_no_others">工作资料中没有其他键盘。开启防护后，那里只能使用手机自带的键盘（%1$s），之后安装的键盘在你允许之前也无法使用。</string>
+    <string name="exposure_kb_guard_apply">应用</string>
+    <string name="exposure_kb_guard_failed">这些键盘已在工作资料中开启，所以 Android 要求允许它们。请先在那里关闭它们，或者允许它们：%1$s</string>
+    <string name="exposure_kb_open_settings">打开键盘设置</string>
+    <string name="exposure_kb_note">大多数云键盘会把你输入的内容发送到它们的服务器。不能联网的键盘会让工作输入留在手机上。点按「工作键盘」可选择工作应用使用哪个键盘。</string>
+
+    <!-- AI 与屏幕串流 -->
+    <string name="exposure_ai">AI 与屏幕串流</string>
+    <string name="exposure_ai_assist">不让助理读取工作屏幕</string>
+    <string name="exposure_ai_assist_desc">Circle to Search 和助理无法读取工作应用显示的内容。截图仍然可用。</string>
+    <string name="exposure_ai_capture">不让系统智能功能读取屏幕</string>
+    <string name="exposure_ai_capture_desc">Android 的设备端智能功能不会收到工作应用的内容。</string>
+    <string name="exposure_ai_suggestions">不根据工作屏幕给出建议</string>
+    <string name="exposure_ai_suggestions_desc">工作应用中不显示根据屏幕内容（例如图片中的文字）生成的建议。</string>
+    <string name="exposure_ai_notif_stream">不串流工作通知</string>
+    <string name="exposure_ai_notif_stream_desc">工作通知不会发送到与这部手机关联的笔记本电脑或 Chromebook。</string>
+    <string name="exposure_ai_app_stream">不串流工作应用</string>
+    <string name="exposure_ai_app_stream_desc">工作应用无法在与这部手机关联的笔记本电脑或 Chromebook 上打开。</string>
+    <string name="exposure_ai_functions">不让 AI 智能体使用工作应用</string>
+    <string name="exposure_ai_functions_desc">个人这边的智能体无法使用工作应用提供给 AI 智能体的操作。</string>
+    <string name="exposure_a11y_lock">无障碍锁定</string>
+    <string name="exposure_a11y_lock_desc">手机上任何地方都不能开启新的无障碍服务，系统自带的除外。间谍软件、银行木马和一些 AI 智能体都需要无障碍服务。</string>
+    <string name="exposure_a11y_lock_none_on">目前没有开启系统以外的无障碍服务。</string>
+    <string name="exposure_a11y_lock_some_on">这些服务目前已开启，所以仍然允许：%1$s。</string>
+    <string name="exposure_a11y_lock_confirm">Android 会把这个锁定应用到整部手机，包括个人这边：之后安装的应用（例如密码管理器、手势应用或自动化应用）都无法获得无障碍权限，直到你在这里关闭锁定。\n\n%1$s</string>
+    <string name="exposure_a11y_lock_failed">Android 拒绝了锁定，因为有一个已开启的无障碍服务不在列表中。请关闭你不需要的服务，然后重试。</string>
+    <string name="exposure_ai_note">每个开关只对工作应用生效（无障碍锁定对整部手机生效）。阻止系统智能功能也会停止 Android 对工作应用的诈骗扫描。</string>
+
+    <!-- 自查 -->
+    <string name="exposure_yourself">自查</string>
+    <string name="exposure_leaks">泄露检查</string>
+    <string name="exposure_leaks_desc">Shelter 或工作资料暴露自己的地方，每处都附有修复方法</string>
+    <string name="exposure_plan">安全计划</string>
+    <string name="exposure_plan_desc">一份引导式清单，帮你在可能有人监视手机时建立更安全的空间</string>
+
+    <!-- 泄露检查 -->
+    <string name="exposure_leaks_intro">看这部手机的人可能通过哪些地方发现 Shelter 或工作资料。每一行显示目前的状态；点按会暴露的一行即可修复。</string>
+    <string name="exposure_fine">没问题</string>
+    <string name="exposure_gives_away">会暴露</string>
+    <string name="exposure_leaks_screen">主屏幕上</string>
+    <string name="exposure_leak_icon">Shelter 的图标</string>
+    <string name="exposure_leak_icon_ok">Shelter 在主屏幕上已伪装</string>
+    <string name="exposure_leak_icon_bad">主屏幕上显示 Shelter 自己的名称和图标。点按即可把它伪装成一个能用的计算器。</string>
+    <string name="exposure_leak_lock">打开 Shelter</string>
+    <string name="exposure_leak_lock_ok">Shelter 会先要求你解锁</string>
+    <string name="exposure_leak_lock_bad">任何拿着手机的人都能打开 Shelter 并看到你的工作应用。点按即可加锁。</string>
+    <string name="exposure_leak_widgets">Shelter 小部件</string>
+    <string name="exposure_leak_widgets_ok">主屏幕上没有 Shelter 小部件</string>
+    <plurals name="exposure_leak_widgets_bad">
+        <item quantity="other">主屏幕上有 %d 个 Shelter 小部件显示工作应用或模式</item>
+    </plurals>
+    <string name="exposure_leak_widgets_fix">在主屏幕上长按每个 Shelter 小部件并移除。你的工作应用会留在原处。</string>
+    <string name="exposure_leak_shortcuts">工作应用的快捷方式</string>
+    <string name="exposure_leak_shortcuts_ok">主屏幕上没有工作应用的快捷方式</string>
+    <plurals name="exposure_leak_shortcuts_bad">
+        <item quantity="other">主屏幕上有 %d 个工作应用的快捷方式</item>
+    </plurals>
+    <string name="exposure_leak_shortcuts_fix">在主屏幕上长按每个快捷方式并移除。应用会留在工作资料中。</string>
+    <string name="exposure_leak_apps">应用抽屉中的工作应用</string>
+    <string name="exposure_leak_apps_ok">所有工作应用都已冻结，所以应用抽屉和搜索中都不会显示</string>
+    <plurals name="exposure_leak_apps_bad">
+        <item quantity="other">%d 个工作应用未冻结，所以会显示在应用抽屉和搜索中</item>
+    </plurals>
+    <string name="exposure_leak_apps_fix">现在冻结你在工作资料中安装的所有应用？在你用 Shelter 解冻之前，它们不会出现在应用抽屉中。自动冻结可以在你每次离开应用时自动完成这一步。</string>
+    <string name="exposure_freeze_all">全部冻结</string>
+    <string name="exposure_leaks_notifications">通知</string>
+    <string name="exposure_leak_lockscreen">锁屏上的工作通知</string>
+    <string name="exposure_leak_lockscreen_ok">锁屏只显示有新通知，不显示内容</string>
+    <string name="exposure_leak_lockscreen_bad">锁屏会显示工作通知的内容。点按即可隐藏内容。</string>
+    <string name="exposure_leak_relay">工作通知的副本</string>
+    <string name="exposure_leak_relay_ok">工作通知留在工作资料中</string>
+    <string name="exposure_leak_relay_bad">Shelter 会把工作通知复制到个人这边，个人应用能读取它们。点按即可停止复制。</string>
+    <string name="exposure_leak_own">Shelter 自己的通知</string>
+    <string name="exposure_leak_own_off">Shelter 不显示任何通知</string>
+    <string name="exposure_leak_own_on">Shelter 可能会显示通知（更新、警报、验证码）。点按可选择它们在锁屏上的显示方式。</string>
+    <string name="exposure_leaks_shared">与个人这边共享</string>
+    <string name="exposure_leak_screenshots">工作截图</string>
+    <string name="exposure_leak_screenshots_ok">工作应用的截图留在工作资料中</string>
+    <string name="exposure_leak_screenshots_bad">工作应用的截图会复制到你的个人相册。点按即可关闭复制。</string>
+    <string name="exposure_leak_screenshots_fix">关闭「%1$s」</string>
+    <string name="exposure_leak_callerid">来电显示名字</string>
+    <string name="exposure_leak_callerid_ok">来电不显示只存在工作资料中的名字</string>
+    <string name="exposure_leak_callerid_bad">来电会显示工作联系人的名字。点按即可隐藏。</string>
+    <string name="exposure_leak_search">个人应用中的工作联系人</string>
+    <string name="exposure_leak_search_ok">个人应用找不到工作联系人</string>
+    <string name="exposure_leak_search_bad">个人应用（拨号器、信息）能找到工作联系人。点按即可阻止。</string>
+    <string name="exposure_leak_search_done">完成。个人应用无法再搜索工作联系人。</string>
+    <string name="exposure_leaks_cannot">Android 始终会显示的内容</string>
+    <string name="exposure_leaks_cannot_desc">Shelter 无法隐藏这些：工作应用未冻结时应用抽屉中的「工作」标签页或公文包标志、快捷设置中的「工作应用」图块、设置中的工作资料（账号、存储空间、电池），以及工作通知上的公文包。暂停工作资料期间，其中大部分都会隐藏。</string>
+
+    <!-- 安全计划 -->
+    <string name="exposure_plan_intro">在可能有人监视个人这边时，在工作资料中建立更安全空间的步骤。Shelter 会自动检查能检查的部分；其余的请边做边勾选。</string>
+    <string name="exposure_plan_caution">删除间谍软件或更改设置可能会提醒监视你的人。援助机构建议先和他们一起制定计划。紧急情况下，请拨打当地的紧急电话。</string>
+    <string name="exposure_plan_done">已完成</string>
+    <string name="exposure_plan_todo">待办</string>
+    <string name="exposure_plan_mark_done">标记为已完成</string>
+    <string name="exposure_plan_mark_todo">还没完成</string>
+    <string name="exposure_plan_lock">加锁</string>
+    <string name="exposure_plan_own_lock">独立的 PIN 码</string>
+    <string name="exposure_plan_own_lock_why">工作资料有自己的锁，和手机的不同，所以只知道手机 PIN 码是不够的</string>
+    <string name="exposure_plan_lockscreen">锁屏上不显示内容</string>
+    <string name="exposure_plan_lockscreen_why">手机锁定时，工作通知不显示内容</string>
+    <string name="exposure_plan_listeners">不被偷读</string>
+    <string name="exposure_plan_listeners_why">拥有通知使用权的个人应用无法读取工作通知</string>
+    <string name="exposure_plan_hide">快速隐藏的方法</string>
+    <string name="exposure_plan_hide_why">你知道如何在紧急时让工作资料迅速消失</string>
+    <string name="exposure_plan_hide_how">选一种，现在就试试：快捷设置中的「工作应用」图块会暂停整个资料；摇一摇冻结会冻结工作应用；计算器伪装会隐藏 Shelter 本身。</string>
+    <string name="exposure_plan_hide_open">伪装和摇一摇</string>
+    <string name="exposure_plan_watch">谁在监视</string>
+    <string name="exposure_plan_spyware">检查间谍软件</string>
+    <string name="exposure_plan_spyware_ok">个人这边没有系统以外的应用能看到里面</string>
+    <plurals name="exposure_plan_spyware_some">
+        <item quantity="other">个人这边有 %d 个应用能看到里面。更改任何设置前请先看看。</item>
+    </plurals>
+    <string name="exposure_plan_location">位置共享</string>
+    <string name="exposure_plan_location_why">没有人通过个人这边跟踪你的位置</string>
+    <string name="exposure_plan_location_how">检查谁能看到你在哪里：Google Maps 中的位置共享、Find My Device 或其他家庭和定位应用，以及会保存位置记录的共享账号。关闭这些可能会被察觉；请结合你的计划做决定。</string>
+    <string name="exposure_plan_accounts_title">账号</string>
+    <string name="exposure_plan_accounts">新账号</string>
+    <string name="exposure_plan_accounts_why">工作资料使用只有你知道的账号</string>
+    <string name="exposure_plan_accounts_how">新建一个电子邮件账号，设一个别人都不知道的密码，只在工作资料中添加它。在那里的应用中使用它，并开启两步验证，用只有你持有的东西来验证。</string>
+    <string name="exposure_plan_cloud">不用共享云端</string>
+    <string name="exposure_plan_cloud_why">工作资料的照片、消息和备份不会进入共享账号</string>
+    <string name="exposure_plan_cloud_how">不要在工作资料中登录与家人或伴侣共享的账号，也不要把工作应用备份到别人能打开的账号。除非你自己开启，否则 Shelter 会让 Android 对工作资料的备份保持关闭。</string>
+    <string name="exposure_plan_help">帮助</string>
+    <string name="exposure_plan_support">找能帮忙的人谈谈</string>
+    <string name="exposure_plan_support_why">援助机构知道在你的情况下怎样做才安全</string>
+    <string name="exposure_plan_support_how">援助人员可以帮你制定技术安全计划、处理间谍软件，也知道在删除它可能让情况更糟时该怎么办。NNEDV 的 Safety Net 项目有一份计划可以作为起点。</string>
+    <string name="exposure_plan_support_open">打开指南</string>
+    <string name="exposure_plan_support_note">指南会在你的浏览器中打开，它的历史记录可能被别人看到。如需保密，请在工作资料中的浏览器里输入这个地址：%1$s</string>
+
+    <!-- 密码和通行密钥 -->
+    <string name="exposure_pw">密码和通行密钥</string>
+    <string name="exposure_pw_autofill">密码管理器可以在工作应用中填充</string>
+    <string name="exposure_pw_autofill_desc">关闭后，工作资料中将完全不使用自动填充。</string>
+    <string name="exposure_pw_passkeys">通行密钥和密码提供方</string>
+    <string name="exposure_pw_any">工作资料中可以使用任何提供方</string>
+    <string name="exposure_pw_only">只允许 %1$s 和手机自带的</string>
+    <string name="exposure_pw_only_system">只允许手机自带的提供方</string>
+    <string name="exposure_pw_blocked">已阻止：%1$s</string>
+    <string name="exposure_pw_mode_any">任何提供方</string>
+    <string name="exposure_pw_mode_only">只允许我选择的（以及手机自带的）</string>
+    <string name="exposure_pw_mode_block">阻止我选择的</string>
+    <string name="exposure_pw_pick_only">允许的提供方</string>
+    <string name="exposure_pw_pick_block">阻止的提供方</string>
+    <string name="exposure_pw_none_installed">工作资料中没有安装其他提供方。只允许手机自带的提供方？</string>
+    <string name="exposure_pw_none_to_block">工作资料中没有安装任何提供方，所以没有可阻止的。</string>
+    <string name="exposure_pw_settings">工作资料的自动填充服务</string>
+    <string name="exposure_pw_settings_desc">选择由哪个密码管理器在工作应用中填充</string>
+
+    <!-- 本地网络 -->
+    <string name="exposure_ln">本地网络</string>
+    <string name="exposure_ln_switch">不让工作应用访问家庭网络</string>
+    <string name="exposure_ln_switch_desc">工作应用无法发现或连接你 Wi-Fi 上的设备（摄像头、电视、打印机）。适用于请求 Android 17 本地网络权限的应用，包括现在和以后的。</string>
+    <string name="exposure_ln_count">目前已拒绝的应用：%1$d</string>
+
+    <!-- 工作联系人 -->
+    <string name="exposure_contacts">工作联系人</string>
+    <string name="exposure_contacts_search">个人应用可以搜索工作联系人</string>
+    <string name="exposure_contacts_search_desc">个人这边的拨号器和信息应用能找到存储在工作资料中的联系人。</string>
+    <string name="exposure_contacts_callerid">来电时显示工作联系人名字</string>
+    <string name="exposure_contacts_callerid_desc">来电会显示只存储在工作资料中的名字。</string>
+    <string name="exposure_contacts_car">与车机共享工作联系人</string>
+    <string name="exposure_contacts_car_desc">车载套件和其他 Bluetooth 设备可以读取工作联系人。</string>
+    <string name="exposure_contacts_apps">单个应用的例外</string>
+    <string name="exposure_contacts_search_apps">仍可搜索的应用</string>
+    <string name="exposure_contacts_search_apps_desc">搜索关闭时，这些个人应用仍可以搜索工作联系人</string>
+    <string name="exposure_contacts_callerid_apps">仍可显示名字的应用</string>
+    <string name="exposure_contacts_callerid_apps_desc">来电名字关闭时，这些个人应用仍可以显示名字</string>
+    <string name="exposure_contacts_apps_some">仍然允许：%1$s</string>
+    <string name="exposure_contacts_apps_note">选择电话应用，才能在来电时看到工作联系人名字；选择电话或信息应用，才能找到工作联系人。例外只在对应开关关闭时有效：搜索，或来电名字。</string>
+    <string name="exposure_phone_app">电话应用</string>
+    <string name="exposure_sms_app">信息应用</string>
+    <string name="exposure_no_personal_apps">没有找到个人应用。</string>
+    <string name="exposure_leak_callerid_some">只有你选择的应用会在来电时显示工作联系人名字：%1$s</string>
+    <string name="exposure_leak_search_some">只有你选择的应用能找到工作联系人：%1$s</string>
+
+    <!-- 伪装通知 -->
+    <string name="exposure_disguise">伪装通知</string>
+    <string name="exposure_disguise_apps">要伪装的应用</string>
+    <string name="exposure_disguise_apps_desc">选择通知只显示「新消息」的工作应用</string>
+    <string name="exposure_disguise_title">新消息</string>
+    <string name="exposure_disguise_channel">伪装通知</string>
+    <string name="exposure_disguise_channel_quiet">伪装通知（静音）</string>
+    <string name="exposure_disguise_access">给 Shelter 通知使用权</string>
+    <string name="exposure_disguise_access_desc">Shelter 需要在工作资料中获得它，才能替换这些通知。在此之前，通知会照原样显示。</string>
+    <string name="exposure_disguise_post">允许 Shelter 在工作资料中显示通知</string>
+    <string name="exposure_disguise_post_desc">Shelter 会自己显示中性的副本。在获得允许之前，这些通知会照原样显示。</string>
+    <string name="exposure_disguise_note">Shelter 会把这些应用的每条通知换成一条中性的「新消息」，点开后打开同一个位置。常驻通知、来电和闹钟保持不变。副本没有回复按钮，也不会被复制到个人这边、手表或历史记录中。你已静音或放入汇总的应用交给那些功能处理。不会丢失任何内容：如果 Shelter 无法显示副本，通知会保持原样。</string>
+
+    <!-- 谁能看到里面：顶部卡片 -->
+    <string name="exposure_lead">看看哪些应用能看到你的工作应用，并堵上漏洞。</string>
+    <plurals name="exposure_status_n">
+        <item quantity="other">%d 个应用能看到里面</item>
+    </plurals>
+    <string name="exposure_status_none">没有应用能看到里面</string>
+    <string name="exposure_hero_see">查看</string>
+    <string name="exposure_yourself_status">泄露检查和安全计划</string>
+
+    <!-- 谁能看到里面：较短的文字 -->
+    <plurals name="exposure_check_some_short">
+        <item quantity="other">个人这边有 %d 个应用能看到里面</item>
+    </plurals>
+    <string name="exposure_alert_switch_desc_short">有应用获得查看途径或出现间谍软件时提醒你</string>
+    <string name="exposure_stalker_short">检查监视软件列表</string>
+    <string name="exposure_stalker_desc_short">把你的应用与公开的监视软件列表对比</string>
+    <plurals name="exposure_stalker_updated_short">
+        <item quantity="other">列表获取于 %2$s · %1$d 条</item>
+    </plurals>
+    <string name="exposure_events_short">把名称告诉自动化应用</string>
+    <string name="exposure_events_desc_short">自动化应用会收到每个发现的名称。关闭：只告知数量。</string>
+    <string name="exposure_scam_switch_desc_short">屏幕共享时隐藏工作应用，并阻止有风险的安装</string>
+    <string name="exposure_banking_freeze_desc_short">用于有人一边看着、一边催你打开银行应用时</string>
+    <string name="exposure_kb_guard_desc_short">工作应用只能使用你选择的键盘</string>
+    <string name="exposure_a11y_lock_desc_short">整部手机都不能开启新的无障碍服务</string>
+    <string name="exposure_ai_capture_short">不让智能功能读取</string>
+    <string name="exposure_ai_functions_short">不让 AI 智能体进入工作应用</string>
+    <string name="exposure_ai_assist_desc_short">Circle to Search 和助理无法读取工作应用</string>
+    <string name="exposure_ai_capture_desc_short">Android 的设备端 AI 拿不到工作应用的任何内容</string>
+    <string name="exposure_ai_suggestions_desc_short">不根据工作应用显示的内容给出建议</string>
+    <string name="exposure_ai_notif_stream_desc_short">工作通知不会出现在关联的笔记本电脑上</string>
+    <string name="exposure_ai_app_stream_desc_short">工作应用无法在关联的笔记本电脑上打开</string>
+    <string name="exposure_ai_functions_desc_short">个人这边的 AI 智能体无法使用工作应用提供的操作</string>
+    <string name="exposure_disguise_access_desc_short">需要它才能把这些通知换成中性通知</string>
+    <string name="exposure_disguise_post_short">允许 Shelter 显示通知</string>
+    <string name="exposure_disguise_post_desc_short">需要它才能显示中性副本</string>
+    <string name="exposure_leaks_desc_short">Shelter 或工作资料在哪里暴露了自己</string>
+    <string name="exposure_plan_desc_short">一份清单，用于可能有人监视你手机的时候</string>
+    <string name="exposure_pw_autofill_short">工作应用中的自动填充</string>
+    <string name="exposure_pw_settings_short">工作自动填充服务</string>
+    <string name="exposure_ln_switch_short">不让工作应用访问家庭 Wi-Fi</string>
+    <string name="exposure_ln_switch_desc_short">工作应用无法访问你 Wi-Fi 上的摄像头、电视或打印机</string>
+    <string name="exposure_contacts_search_short">个人应用可找到工作联系人</string>
+    <string name="exposure_contacts_search_desc_short">个人这边的拨号器和信息能找到工作联系人</string>
+    <string name="exposure_contacts_callerid_short">来电显示工作联系人名字</string>
+    <string name="exposure_contacts_search_apps_desc_short">关闭时仍可搜索的个人应用</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">关闭时仍可显示名字的个人应用</string>
+
+    <!-- 谁能看到里面：完整列表 -->
+    <string name="exposure_check_lead">能看到你工作应用的应用，以及如何堵上每个入口。</string>
+    <string name="exposure_fix_listeners_short">工作通知保密</string>
+    <string name="exposure_fix_listeners_desc_short">个人应用无法再读取工作通知</string>
+    <string name="exposure_screen_block_short">禁止截取工作应用画面</string>
+    <string name="exposure_widgets_short">主屏幕上的工作小部件</string>
+    <string name="exposure_contacts_state_short">个人搜索：%1$s · 来电名字：%2$s · 车机：%3$s</string>
+    <string name="exposure_door_remote_desc_short">能让别人查看或控制这部手机</string>
+
+    <!-- 泄露检查 -->
+    <string name="exposure_leaks_lead">拿着你手机的人可能通过哪些地方发现 Shelter。</string>
+    <plurals name="exposure_leaks_status_n">
+        <item quantity="other">%d 处会暴露</item>
+    </plurals>
+    <string name="exposure_leaks_status_none">没有会暴露的地方</string>
+    <string name="exposure_leak_lockscreen_short">锁屏通知</string>
+    <string name="exposure_leak_icon_bad_short">主屏幕上显示 Shelter 自己的名称和图标</string>
+    <string name="exposure_leak_lock_bad_short">任何拿着手机的人都能打开 Shelter</string>
+    <string name="exposure_leak_lockscreen_bad_short">锁屏会显示工作通知的内容</string>
+    <string name="exposure_leak_relay_bad_short">个人应用能读取工作通知的副本</string>
+    <string name="exposure_leak_own_on_short">Shelter 可能会显示通知：更新、警报、验证码</string>
+    <string name="exposure_leak_screenshots_bad_short">工作截图会复制到你的个人相册</string>
+    <string name="exposure_leak_callerid_bad_short">来电会显示工作联系人的名字</string>
+    <string name="exposure_leak_search_bad_short">个人应用能找到工作联系人</string>
+    <string name="exposure_leak_apps_ok_short">所有工作应用都已冻结，应用抽屉中不会显示</string>
+    <plurals name="exposure_leak_apps_bad_short">
+        <item quantity="other">%d 个工作应用未冻结，会显示在应用抽屉中</item>
+    </plurals>
+    <string name="exposure_leaks_cannot_row">Shelter 无法隐藏的内容</string>
+    <string name="exposure_leaks_cannot_row_desc">「工作」标签页、公文包标志、快捷设置图块等</string>
+
+    <!-- 安全计划 -->
+    <string name="exposure_plan_lead">在可能有人监视你手机时，一步步建立更安全的空间。</string>
+</resources>

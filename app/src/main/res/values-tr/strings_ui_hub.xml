@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: Plus sekmesi, Shelter sözlüğü, Görünüm, İstatistikleriniz, Sağlık kontrolü,
+     Yardım ve ipuçları, Güncellemeler ve İş profili ayarları sayfaları. -->
+<resources>
+    <!-- Plus sekmesi: başlık kartı -->
+    <string name="hub_status_empty">Henüz iş uygulaması yok. Kişisel sekmesinden kopyalayın.</string>
+    <string name="hub_status_connecting">İş uygulamalarınıza bağlanılıyor…</string>
+    <string name="hub_action_add_apps">Uygulama ekle</string>
+    <string name="hub_action_freeze_list">Listemi dondur</string>
+    <string name="hub_action_freeze_list_desc">Otomatik Dondur listesindeki uygulamaları dondur</string>
+
+    <!-- Plus sekmesi: kart başlıkları -->
+    <string name="hub_quarantine_short">Güvenilmez uygulamalar</string>
+    <string name="hub_network_short">İnternet ve reklamlar</string>
+    <string name="hub_automation_short">Dondurma ve kurallar</string>
+    <string name="hub_apps_short">Uygulamalar</string>
+    <string name="hub_stats_short">İstatistikleriniz</string>
+
+    <!-- Plus sekmesi: kart açıklamaları -->
+    <string name="hub_dual_desc_short">İkinci bir WhatsApp, Telegram veya oyun</string>
+    <string name="hub_focus_desc_short">Sizi çeken uygulamalarda daha az vakit</string>
+    <string name="hub_notifications_desc_short">Sessize alın, erteleyin, saate gönderin</string>
+    <string name="hub_modes_desc_short">Uygulama gruplarını açıp kapatın</string>
+    <string name="hub_life_desc_short">Aile, kişiler ve sürücülük için yardım</string>
+    <string name="hub_files_desc_short">Fotoğrafları ve dosyaları taşıyın</string>
+    <string name="hub_quarantine_desc_short">Meraklı uygulamayı verinizden uzak tutun</string>
+    <string name="hub_exposure_desc_short">Uygulamalarınızı izleyebilenleri bulun</string>
+    <string name="hub_network_desc_short">Reklam, izleyici ve internet engelleme</string>
+    <string name="hub_lockplus_desc_short">Daha erken kilitleyin veya duraklatın</string>
+    <string name="hub_safety_desc_short">Telefonunuz başkasının elindeyken</string>
+    <string name="hub_automation_desc_short">Zamanlayıcı veya MacroDroid ile dondurma</string>
+    <string name="hub_apps_desc_short">Uygulama ekleyin ve güncel tutun</string>
+    <string name="hub_power_desc_short">Kısayollar, klasörler, uygulama ayarları</string>
+    <string name="hub_work_settings_desc_short">İki taraf arasında neler geçebilir</string>
+    <string name="hub_guide_desc_short">İhtiyacınıza göre adımlar</string>
+    <string name="hub_help_desc_short">Her şey nasıl çalışır, sade bir dille</string>
+    <string name="hub_health_desc_short">Her şey çalışıyor mu?</string>
+    <string name="hub_update_desc_short">En yeni sürümü alın</string>
+    <string name="hub_look_desc_short">Renkler, düzen ve eğlenceli ekstralar</string>
+    <string name="hub_settings_desc_short">Tüm anahtarlar tek listede</string>
+
+    <!-- Plus sekmesi: kartta canlı durum -->
+    <string name="hub_card_mode_now">Şimdi: %1$s</string>
+    <string name="hub_card_focus_until">%1$s saatine kadar odak</string>
+    <plurals name="hub_card_limits">
+        <item quantity="one">%d günlük sınır</item>
+        <item quantity="other">%d günlük sınır</item>
+    </plurals>
+    <plurals name="hub_card_auto">
+        <item quantity="one">%d uygulama kendiliğinden donar</item>
+        <item quantity="other">%d uygulama kendiliğinden donar</item>
+    </plurals>
+    <string name="hub_card_apps_empty">İlk uygulamanızı ekleyin</string>
+
+    <!-- Plus sekmesi: diğer kartların grupları -->
+    <string name="hub_section_for_you">Sizin için</string>
+    <string name="hub_section_everyday_more">Her gün için daha fazlası</string>
+    <string name="hub_section_protect_short">Gizlilik ve güvenlik</string>
+    <string name="hub_section_apps_files_short">İş profiliniz</string>
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <string name="hub_expanded">Genişletildi</string>
+    <string name="hub_collapsed">Daraltıldı</string>
+
+    <!-- Plus sekmesi: üstteki kart -->
+    <string name="hub_progress">%1$d / %2$d tamam · Sıradaki: %3$s</string>
+    <string name="hub_notice_continue">Devam et</string>
+    <string name="hub_all_set">Her şey hazır</string>
+    <string name="hub_all_set_text">Hedefiniz için tüm adımlar tamam. Liste, Kurulum rehberinde duruyor.</string>
+    <string name="hub_got_it">Anladım</string>
+    <string name="hub_start_title">Shelter\'ı size göre kurun</string>
+    <string name="hub_start_text">Ne için kullanacağınızı söyleyin. Bir dakika sürer.</string>
+    <string name="hub_start_button">Başlat</string>
+    <string name="hub_new_look_title">Daha düzenli bir Plus sekmesi</string>
+    <string name="hub_new_look_text">Gündelik özellikler üstte, geri kalanı gruplarda. Sayfalar artık önce ana ayarları gösteriyor; bunu Görünüm bölümünden kapatabilirsiniz.</string>
+    <string name="hub_choose_goal">Hedef seçin</string>
+
+    <!-- Shelter sözlüğü -->
+    <string name="term_title">Shelter sözlüğü</string>
+    <string name="term_title_desc">İş profili, dondurma, modlar ve daha fazlası, sade bir dille</string>
+    <string name="term_work_profile">İş profili</string>
+    <string name="term_work_profile_desc">İş uygulamaları için ayrı alan: evrak çantası işaretli uygulamalar.</string>
+    <string name="term_freeze">Dondurma ve aktifleştirme</string>
+    <string name="term_freeze_desc">Tamamen kapatılır: çalışamaz, bildirim gönderemez. Hiçbir şey silinmez.</string>
+    <string name="term_pause">Duraklatma</string>
+    <string name="term_pause_desc">Dondurmak gibi, ama simge yerinde kalır.</string>
+    <string name="term_copy">İş profiline kopyalama</string>
+    <string name="term_copy_desc">Bir uygulamanın iş profilinde ikinci bir kopyasını oluşturur.</string>
+    <string name="term_mode">Mod</string>
+    <string name="term_mode_desc">Birlikte açtığınız bir iş uygulaması seti.</string>
+    <string name="term_shizuku">Shizuku</string>
+    <string name="term_shizuku_desc">Shelter\'a telefon üzerinde ek yetkiler veren bir uygulama.</string>
+    <string name="term_usage">Kullanım erişimi</string>
+    <string name="term_usage_desc">Shelter\'ın hangi uygulamanın açık olduğunu görmesini sağlar.</string>
+
+    <!-- Görünüm -->
+    <string name="look_lists_short">Listeler ve sayfalar</string>
+    <string name="look_simple_short">Sade Plus sekmesi</string>
+    <string name="look_simple_desc_v2">Plus sekmesindeki gruplar daraltılmış başlar</string>
+    <string name="look_fold">Uzun sayfaları daralt</string>
+    <string name="look_fold_desc">Önce ana ayarları, gerisini liste olarak göster</string>
+    <string name="look_banners_short">Liste ipuçlarını yeniden göster</string>
+    <string name="look_calculator_short">Çalışan hesap makinesi</string>
+    <string name="look_calculator_desc_short">Shelter kamufle edildiğinde simgesi gerçek bir hesap makinesi açar</string>
+    <string name="look_calc_code_change_short">Gizli kodu değiştir</string>
+    <string name="look_decoy_desc_short">Hatalı kilit açma denemesi sıradan bir hesap makinesi gösterir</string>
+    <string name="look_seasonal_desc_short">Bayram, Diwali, Noel ve daha fazlası için tebrikler</string>
+    <string name="look_shake_desc_short">Otomatik Dondur listenizi dondurmak için iki kez sallayın</string>
+    <string name="look_status_calculator_on">Hesap makinesi açık</string>
+
+    <!-- İstatistikleriniz -->
+    <plurals name="stats_status_frozen">
+        <item quantity="one">Sizin için %d uygulama donduruldu</item>
+        <item quantity="other">Sizin için %d uygulama donduruldu</item>
+    </plurals>
+    <string name="stats_status_none">Henüz bir şey sayılmadı</string>
+
+    <!-- Sağlık kontrolü -->
+    <string name="health_lead">Shelter\'ın ve iş profilinin olması gerektiği gibi çalıştığını kontrol eder.</string>
+    <plurals name="health_status_problems">
+        <item quantity="one">%d şey düzeltilmeli</item>
+        <item quantity="other">%d şey düzeltilmeli</item>
+    </plurals>
+    <string name="health_share_desc_short">Hata raporu için kontrol sonuçları ve telefon modeli</string>
+    <string name="health_report_issue_desc_short">GitHub\'da telefon modelinizin yazılı olduğu bir kayıt açar</string>
+
+    <!-- Yardım ve ipuçları -->
+    <string name="help_tabs_desc_v2">Kişisel, İş ve Plus</string>
+    <string name="help_tabs_text_v2">Kişisel: kendi uygulamalarınız. Birine dokunarak kopyasını iş profiline koyun.\n\nİş: iş profilindeki uygulamalar, küçük bir evrak çantasıyla işaretli. Dondurmak, açmak veya yönetmek için birine dokunun.\n\nPlus: Shelter Plus\'ın eklediği her şey, ne yapmak istediğinize göre gruplanmış.\n\nİş profili ayrı bir alandır: uygulamalarının kendi verileri, hesapları ve dosyaları vardır.</string>
+    <string name="guide_goal_help_desc_short">İş profilini ne için kullanacaksınız? Adımlarını görün.</string>
+    <string name="help_screenshots_short">Ekran görüntüleri ve dosyalar</string>
+    <string name="help_private_space_short">İş profili mi Özel Alan mı</string>
+    <string name="help_report_app_desc_short">Bir uygulamanın iş profilinde nasıl çalıştığını başkalarına anlatın</string>
+    <string name="help_translate_desc_short">Kendi dilinizdeki çeviriyi düzeltin</string>
+
+    <!-- Güncellemeler -->
+    <string name="update_hero_install">Yükle</string>
+    <string name="update_hero_check">Şimdi denetle</string>
+    <string name="update_status_error">Denetlenemedi</string>
+    <string name="update_auto_desc_short">Yeni sürüm çıktığında bir bildirim size haber verir</string>
+    <string name="update_new_desc_short">İş profiliniz ve ayarlarınız kalır</string>
+
+    <!-- İş profili ayarları -->
+    <string name="work_hub_lead">Tüm iş profili için kurallar: paylaşım, gizlilik, kilit ve ağ.</string>
+    <string name="settings_page_tools_desc_short">Genel bakış, ayar yedeği, geç gelen bildirimler için yardım</string>
+</resources>

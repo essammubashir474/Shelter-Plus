@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主界面底部的标签页 -->
+    <string name="tab_personal">个人</string>
+    <string name="tab_work">工作</string>
+
+    <!-- 欢迎卡片 -->
+    <string name="welcome_title">你的手机现在有了工作资料</string>
+    <string name="welcome_text">带公文包标志的应用都在那里，和你自己的应用分开。你随时可以关闭它们。你打算用它来做什么？</string>
+    <string name="welcome_choose">选择</string>
+    <string name="welcome_goal_text">你会得到一份简短的步骤清单。之后随时可以更改。</string>
+
+    <!-- 目标图块 -->
+    <string name="guide_goal_second_short">第二个账号</string>
+    <string name="guide_goal_untrusted_short">不信任的应用</string>
+    <string name="guide_goal_kids_short">孩子</string>
+    <string name="guide_goal_work_short">工作</string>
+    <string name="guide_goal_privacy_short">隐私</string>
+    <string name="guide_goal_explore_short">随便看看</string>
+</resources>

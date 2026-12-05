@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: tab Plus, Istilah di Shelter, dan halaman Tampilan dan nuansa, Statistik Anda,
+     Pemeriksaan kesehatan, Bantuan dan tips, Pembaruan, Setelan profil kerja -->
+<resources>
+    <!-- Tab Plus: kartu atas -->
+    <string name="hub_status_empty">Belum ada aplikasi kerja. Salin satu dari tab Pribadi.</string>
+    <string name="hub_status_connecting">Menghubungkan ke aplikasi kerja Anda…</string>
+    <string name="hub_action_add_apps">Tambahkan</string>
+    <string name="hub_action_freeze_list">Bekukan daftar</string>
+    <string name="hub_action_freeze_list_desc">Bekukan aplikasi di daftar Bekukan Otomatis Anda</string>
+
+    <!-- Tab Plus: judul kartu -->
+    <string name="hub_quarantine_short">Aplikasi tak tepercaya</string>
+    <string name="hub_network_short">Internet dan iklan</string>
+    <string name="hub_automation_short">Pembekuan dan aturan</string>
+    <string name="hub_apps_short">Aplikasi</string>
+    <string name="hub_stats_short">Statistik Anda</string>
+
+    <!-- Tab Plus: deskripsi kartu -->
+    <string name="hub_dual_desc_short">WhatsApp, Telegram, atau game kedua</string>
+    <string name="hub_focus_desc_short">Kurangi waktu di aplikasi yang adiktif</string>
+    <string name="hub_notifications_desc_short">Bisukan, tunda, kirim ke jam tangan</string>
+    <string name="hub_modes_desc_short">Aktifkan dan nonaktifkan grup aplikasi</string>
+    <string name="hub_life_desc_short">Untuk keluarga, kontak, dan kerja lepas</string>
+    <string name="hub_files_desc_short">Pindahkan foto dan file antarprofil</string>
+    <string name="hub_quarantine_desc_short">Jauhkan aplikasi usil dari data Anda</string>
+    <string name="hub_exposure_desc_short">Temukan aplikasi yang bisa mengintip</string>
+    <string name="hub_network_desc_short">Blokir iklan, pelacak, atau internet</string>
+    <string name="hub_lockplus_desc_short">Kunci lebih cepat atau jeda aplikasi</string>
+    <string name="hub_safety_desc_short">Saat ponsel Anda dipegang orang lain</string>
+    <string name="hub_automation_desc_short">Bekukan terjadwal atau lewat MacroDroid</string>
+    <string name="hub_apps_desc_short">Tambah aplikasi dan jaga tetap terbaru</string>
+    <string name="hub_power_desc_short">Pintasan, folder, dan setelan aplikasi</string>
+    <string name="hub_work_settings_desc_short">Apa yang boleh lewat antara kedua sisi</string>
+    <string name="hub_guide_desc_short">Langkah untuk yang Anda butuhkan</string>
+    <string name="hub_help_desc_short">Cara kerjanya, dalam bahasa sederhana</string>
+    <string name="hub_health_desc_short">Apakah semuanya berjalan baik?</string>
+    <string name="hub_update_desc_short">Dapatkan versi terbaru</string>
+    <string name="hub_look_desc_short">Warna, tata letak, dan ekstra seru</string>
+    <string name="hub_settings_desc_short">Semua sakelar, dalam satu daftar</string>
+
+    <!-- Tab Plus: status langsung di kartu -->
+    <string name="hub_card_mode_now">Sekarang: %1$s</string>
+    <string name="hub_card_focus_until">Fokus sampai %1$s</string>
+    <plurals name="hub_card_limits">
+        <item quantity="other">%d batas harian</item>
+    </plurals>
+    <plurals name="hub_card_auto">
+        <item quantity="other">%d aplikasi beku otomatis</item>
+    </plurals>
+    <string name="hub_card_apps_empty">Tambahkan aplikasi pertama Anda</string>
+
+    <!-- Tab Plus: grup kartu lainnya -->
+    <string name="hub_section_for_you">Untuk Anda</string>
+    <string name="hub_section_everyday_more">Lainnya untuk sehari-hari</string>
+    <string name="hub_section_protect_short">Privasi dan keamanan</string>
+    <string name="hub_section_apps_files_short">Profil kerja Anda</string>
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <string name="hub_expanded">Diluaskan</string>
+    <string name="hub_collapsed">Diciutkan</string>
+
+    <!-- Tab Plus: kartu paling atas -->
+    <string name="hub_progress">%1$d dari %2$d selesai · Berikutnya: %3$s</string>
+    <string name="hub_notice_continue">Lanjutkan</string>
+    <string name="hub_all_set">Semua beres</string>
+    <string name="hub_all_set_text">Semua langkah untuk tujuan Anda sudah selesai. Daftarnya tetap ada di Panduan penyiapan.</string>
+    <string name="hub_got_it">Mengerti</string>
+    <string name="hub_start_title">Siapkan Shelter untuk Anda</string>
+    <string name="hub_start_text">Beri tahu kami kegunaannya. Hanya perlu satu menit.</string>
+    <string name="hub_start_button">Mulai</string>
+    <string name="hub_new_look_title">Tab Plus yang lebih rapi</string>
+    <string name="hub_new_look_text">Fitur sehari-hari ada di atas, sisanya dalam grup. Halaman kini menampilkan setelan utama dulu; nonaktifkan di Tampilan dan nuansa.</string>
+    <string name="hub_choose_goal">Pilih tujuan</string>
+
+    <!-- Istilah di Shelter -->
+    <string name="term_title">Istilah di Shelter</string>
+    <string name="term_title_desc">Profil kerja, pembekuan, mode, dan lainnya, dengan bahasa sederhana</string>
+    <string name="term_work_profile">Profil kerja</string>
+    <string name="term_work_profile_desc">Ruang terpisah untuk aplikasi kerja: aplikasi yang berlencana koper.</string>
+    <string name="term_freeze">Bekukan dan cairkan</string>
+    <string name="term_freeze_desc">Dimatikan total: tidak bisa berjalan atau memberi notifikasi. Tidak ada yang dihapus.</string>
+    <string name="term_pause">Jeda</string>
+    <string name="term_pause_desc">Seperti pembekuan, tetapi ikonnya tetap ada.</string>
+    <string name="term_copy">Salin ke profil kerja</string>
+    <string name="term_copy_desc">Membuat salinan kedua sebuah aplikasi di profil kerja.</string>
+    <string name="term_mode">Mode</string>
+    <string name="term_mode_desc">Sekelompok aplikasi kerja yang Anda aktifkan bersama.</string>
+    <string name="term_shizuku">Shizuku</string>
+    <string name="term_shizuku_desc">Aplikasi yang memberi Shelter hak tambahan atas ponsel.</string>
+    <string name="term_usage">Akses penggunaan</string>
+    <string name="term_usage_desc">Memungkinkan Shelter melihat aplikasi mana yang terbuka.</string>
+
+    <!-- Tampilan dan nuansa -->
+    <string name="look_lists_short">Daftar dan halaman</string>
+    <string name="look_simple_short">Tab Plus sederhana</string>
+    <string name="look_simple_desc_v2">Grup di tab Plus mulai dalam keadaan terlipat</string>
+    <string name="look_fold">Lipat halaman panjang</string>
+    <string name="look_fold_desc">Tampilkan setelan utama dulu, sisanya sebagai daftar</string>
+    <string name="look_banners_short">Tampilkan lagi tips daftar</string>
+    <string name="look_calculator_short">Kalkulator yang berfungsi</string>
+    <string name="look_calculator_desc_short">Saat Shelter disamarkan, ikonnya membuka kalkulator sungguhan</string>
+    <string name="look_calc_code_change_short">Ubah kode rahasia Anda</string>
+    <string name="look_decoy_desc_short">Salah membuka kunci menampilkan kalkulator biasa</string>
+    <string name="look_seasonal_desc_short">Ucapan untuk Lebaran, Diwali, Natal, dan lainnya</string>
+    <string name="look_shake_desc_short">Guncang dua kali untuk membekukan daftar Bekukan Otomatis</string>
+    <string name="look_status_calculator_on">Kalkulator aktif</string>
+
+    <!-- Statistik Anda -->
+    <plurals name="stats_status_frozen">
+        <item quantity="other">%d aplikasi dibekukan untuk Anda</item>
+    </plurals>
+    <string name="stats_status_none">Belum ada yang dihitung</string>
+
+    <!-- Pemeriksaan kesehatan -->
+    <string name="health_lead">Memeriksa apakah Shelter dan profil kerja berfungsi semestinya.</string>
+    <plurals name="health_status_problems">
+        <item quantity="other">%d hal perlu diperbaiki</item>
+    </plurals>
+    <string name="health_share_desc_short">Hasil pemeriksaan dan model ponsel, untuk laporan bug</string>
+    <string name="health_report_issue_desc_short">Membuka issue GitHub dengan model ponsel Anda sudah terisi</string>
+
+    <!-- Bantuan dan tips -->
+    <string name="help_tabs_desc_v2">Pribadi, Kerja, dan Plus</string>
+    <string name="help_tabs_text_v2">Pribadi: aplikasi Anda sendiri. Ketuk salah satunya untuk menaruh salinannya di profil kerja.\n\nKerja: aplikasi di profil kerja, ditandai lencana koper kecil. Ketuk salah satunya untuk membekukan, membuka, atau mengelolanya.\n\nPlus: semua yang ditambahkan Shelter Plus, dikelompokkan menurut tujuan Anda.\n\nProfil kerja adalah ruang terpisah: aplikasinya punya data, akun, dan file sendiri.</string>
+    <string name="guide_goal_help_desc_short">Untuk apa profil kerja Anda? Dapatkan langkah-langkahnya.</string>
+    <string name="help_screenshots_short">Screenshot dan file</string>
+    <string name="help_private_space_short">Profil kerja atau Ruang Privasi</string>
+    <string name="help_report_app_desc_short">Beri tahu orang lain cara aplikasi berjalan di profil kerja</string>
+    <string name="help_translate_desc_short">Perbaiki terjemahan dalam bahasa Anda</string>
+
+    <!-- Pembaruan -->
+    <string name="update_hero_install">Pasang</string>
+    <string name="update_hero_check">Cek sekarang</string>
+    <string name="update_status_error">Tidak bisa memeriksa</string>
+    <string name="update_auto_desc_short">Notifikasi memberi tahu Anda saat versi baru keluar</string>
+    <string name="update_new_desc_short">Profil kerja dan setelan Anda tetap ada</string>
+
+    <!-- Setelan profil kerja -->
+    <string name="work_hub_lead">Aturan untuk seluruh profil kerja: berbagi, privasi, kunci, dan jaringan.</string>
+    <string name="settings_page_tools_desc_short">Ringkasan, cadangan setelan, bantuan untuk notifikasi terlambat</string>
+</resources>

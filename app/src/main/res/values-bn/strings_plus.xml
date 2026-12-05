@@ -5,7 +5,7 @@
     <!-- Plus tab -->
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
-    <string name="hub_status_unknown">অফিস প্রোফাইলের সঙ্গে যুক্ত হতে একবার Shelter ট্যাব খুলুন।</string>
+    <string name="hub_status_unknown">অফিস প্রোফাইলের সঙ্গে যুক্ত হতে একবার অফিস ট্যাব খুলুন।</string>
     <string name="hub_status_apps">%1$dটি অফিস অ্যাপ, %2$dটি ফ্রিজ করা</string>
     <string name="hub_status_paused">%1$dটি পজ করা</string>
     <string name="hub_status_mode">মোড: %1$s</string>
@@ -23,19 +23,19 @@
     <string name="hub_modes">মোড</string>
     <string name="hub_modes_desc">কাজ, সপ্তাহান্ত, বাচ্চারা: একসঙ্গে বদলায় এমন অ্যাপের সেট</string>
     <string name="hub_focus">ফোকাস ও স্ক্রিন টাইম</string>
-    <string name="hub_focus_desc">সীমা, ফোকাস সেশন, ঘুমের সময়, সাপ্তাহিক রিপোর্ট</string>
+    <string name="hub_focus_desc">সময় ও খোলার সীমা, ফোকাস, ঘুমের সময়, ব্যক্তিগত অ্যাপ</string>
     <string name="hub_dual">দুটি অ্যাকাউন্ট</string>
     <string name="hub_dual_desc">দ্বিতীয় WhatsApp, Telegram বা গেম অ্যাকাউন্ট</string>
     <string name="hub_notifications">বিজ্ঞপ্তি</string>
-    <string name="hub_notifications_desc">আপনার ঘড়িতে, মিউট করা অ্যাপ, ইতিহাস</string>
+    <string name="hub_notifications_desc">সারাংশ, স্বয়ংক্রিয় উত্তর, কল পরীক্ষা, ঘড়ি, মিউট করা অ্যাপ</string>
     <string name="hub_quarantine">কোয়ারেন্টাইন ও গোপনীয়তা</string>
     <string name="hub_quarantine_desc">যেসব অ্যাপে ভরসা নেই, সেগুলোকে আলাদা করে রাখুন</string>
     <string name="hub_work_settings">অফিস প্রোফাইলের সেটিংস</string>
     <string name="hub_work_settings_desc">শেয়ারিং, গোপনীয়তা, লক, টুল</string>
     <string name="hub_network">নেটওয়ার্ক</string>
-    <string name="hub_network_desc">VPN, ব্লক করা, বিজ্ঞাপন ফিল্টার, ডেটা ব্যবহার</string>
+    <string name="hub_network_desc">VPN, বিজ্ঞাপন ফিল্টার, ফিল্টার তালিকা, SafeSearch, ডেটা ব্যবহার</string>
     <string name="hub_apps">অ্যাপ ও ইনস্টল</string>
-    <string name="hub_apps_desc">আবার তৈরি, অ্যাপ স্টোর, ডিফল্ট অ্যাপ</string>
+    <string name="hub_apps_desc">আবার তৈরি, অ্যাপ স্টোর, আপডেট, পরিষ্কার, ব্যাটারি</string>
     <string name="hub_files">ফাইল</string>
     <string name="hub_files_desc">সিঙ্ক, পাঠানো, সরানো, উদ্ধার</string>
     <string name="hub_automation">অটোমেশন</string>
@@ -56,11 +56,16 @@
     <!-- Shared -->
     <string name="plus_none_chosen">এখনও কিছু নেই</string>
     <string name="plus_and_more">এবং আরও %1$dটি</string>
-    <string name="plus_no_work_apps">অফিস প্রোফাইলে এখনও কোনো অ্যাপ নেই। আগে প্রধান ট্যাব থেকে কয়েকটি ক্লোন করুন।</string>
+    <string name="plus_no_work_apps">অফিস প্রোফাইলে এখনও কোনো অ্যাপ নেই। আগে ব্যক্তিগত ট্যাব থেকে কয়েকটি ক্লোন করুন।</string>
     <string name="plus_work_unreachable">Shelter এই মুহূর্তে অফিস প্রোফাইলে পৌঁছাতে পারছে না। ফিরে গিয়ে পেজটি আবার খুলুন।</string>
     <string name="plus_minutes_short">%1$d মিনিট</string>
     <string name="plus_hours_short">%1$d ঘণ্টা</string>
     <string name="plus_hours_minutes_short">%1$d ঘণ্টা %2$d মিনিট</string>
+    <string name="plus_just_now">এইমাত্র</string>
+    <plurals name="plus_minutes_ago">
+        <item quantity="one">%1$d মিনিট আগে</item>
+        <item quantity="other">%1$d মিনিট আগে</item>
+    </plurals>
     <string name="plus_channel">Shelter Plus</string>
     <string name="plus_notifications_needed">বিজ্ঞপ্তি বন্ধ আছে</string>
     <string name="plus_notifications_needed_desc">এই ফিচারটি একটি বিজ্ঞপ্তি দেখিয়ে কাজ করে, কিন্তু Shelter-কে কোনো বিজ্ঞপ্তি দেখানোর অনুমতি দেওয়া নেই। সিস্টেম সেটিংসে (অ্যাপের তথ্য, বিজ্ঞপ্তি) Shelter Plus-এর জন্য বিজ্ঞপ্তি চালু করুন।</string>
@@ -89,9 +94,9 @@
 
     <!-- Undo -->
     <string name="undo_title">Shelter আপনার অ্যাপে পরিবর্তন করেছে</string>
-    <string name="undo_frozen">%1$dটি অ্যাপ ফ্রিজ করা হয়েছে।</string>
-    <string name="undo_unfrozen">%1$dটি অ্যাপ আনফ্রিজ করা হয়েছে।</string>
-    <string name="undo_both">%1$dটি অ্যাপ ফ্রিজ এবং %2$dটি আনফ্রিজ করা হয়েছে।</string>
+    <string name="undo_frozen">ফ্রিজ করা অ্যাপ: %1$d।</string>
+    <string name="undo_unfrozen">আনফ্রিজ করা অ্যাপ: %1$d।</string>
+    <string name="undo_both">ফ্রিজ করা অ্যাপ: %1$d। আনফ্রিজ করা অ্যাপ: %2$d।</string>
     <string name="undo_action">পূর্বাবস্থায় ফেরান</string>
 
     <!-- Modes -->
@@ -153,7 +158,7 @@
     <string name="quarantine_app_desc">ক্যামেরা, মাইক্রোফোন, লোকেশন, পরিচিতি, ফোন, SMS, আশেপাশের ডিভাইস বা সেন্সর নেই। ব্যাকগ্রাউন্ডে ইন্টারনেট নেই। আপনি বেরিয়ে এলেই ফ্রিজ। ছাড়তে ট্যাপ করুন।</string>
     <string name="quarantine_add">একটি অ্যাপ কোয়ারেন্টাইনে রাখুন</string>
     <string name="quarantine_add_desc">এর অনুমতি প্রত্যাখ্যান করে, ব্যাকগ্রাউন্ডে ইন্টারনেট কেটে দেয় এবং আপনি বেরিয়ে এলে ফ্রিজ করে</string>
-    <string name="quarantine_added">অ্যাপটি কোয়ারেন্টাইনে আছে। Shelter ট্যাব বা এর আইকন থেকে এখনও খোলা যায়; স্ক্রিনে থাকার সময় এটি ইন্টারনেট পায়।\n\nবেরোনোর পর ফ্রিজ এবং ইন্টারনেটের নিয়মের জন্য অফিস প্রোফাইলের ভেতরে “ব্যবহারের অ্যাক্সেস” লাগে; না থাকলে Shelter ফোকাস পেজে তা চাইবে।</string>
+    <string name="quarantine_added">অ্যাপটি কোয়ারেন্টাইনে আছে। অফিস ট্যাব বা এর আইকন থেকে এখনও খোলা যায়; স্ক্রিনে থাকার সময় এটি ইন্টারনেট পায়।\n\nবেরোনোর পর ফ্রিজ এবং ইন্টারনেটের নিয়মের জন্য অফিস প্রোফাইলের ভেতরে “ব্যবহারের অ্যাক্সেস” লাগে; না থাকলে Shelter ফোকাস পেজে তা চাইবে।</string>
     <string name="quarantine_release">ছেড়ে দিন</string>
     <string name="quarantine_release_desc">অ্যাপটিকে কোয়ারেন্টাইন থেকে বের করবেন? এর অনুমতিগুলো আবার জিজ্ঞাসা করবে, ইন্টারনেট আর কাটা থাকবে না এবং বেরিয়ে এলে আর ফ্রিজ হবে না।</string>
     <string name="quarantine_access_desc">এটি ছাড়া Shelter বুঝতে পারে না কোন অ্যাপ স্ক্রিনে আছে: “শুধু খোলা থাকলে ইন্টারনেট” পাওয়া অ্যাপগুলো ব্যবহারের সময়ও অফলাইন থাকে, আর ইনকগনিটো অ্যাপের ডেটা মোছা হয় না।</string>
@@ -229,12 +234,12 @@
     <string name="trackers_stats">অ্যানালিটিক্স ও প্রোফাইলিং: %1$s</string>
     <string name="trackers_crash">ক্র্যাশ রিপোর্ট: %1$s</string>
     <string name="trackers_next">আপনি যা করতে পারেন</string>
-    <string name="trackers_next_desc">বেশি ট্র্যাকারওয়ালা অ্যাপকে কোয়ারেন্টাইনে রাখুন, শুধু খোলা থাকলে ইন্টারনেট দিন, অথবা নেটওয়ার্ক পেজে বিজ্ঞাপন ও ট্র্যাকার ফিল্টার চালু করুন।</string>
+    <string name="trackers_next_desc">বেশি ট্র্যাকারওয়ালা অ্যাপকে কোয়ারেন্টাইনে রাখুন, শুধু খোলা থাকলে ইন্টারনেট দিন, অথবা ইন্টারনেট ও বিজ্ঞাপন পেজে বিজ্ঞাপন ও ট্র্যাকার ফিল্টার চালু করুন।</string>
 
     <string name="apk_check_not_apk">এটি কোনো Android অ্যাপ (APK) ফাইল নয়।</string>
     <string name="apk_check_app">%1$s\n%2$s, সংস্করণ %3$s</string>
     <string name="apk_check_signer">যা দিয়ে সাইন করা (SHA-256):</string>
-    <string name="apk_check_not_installed">এই অ্যাপটি এখনও আপনার ফোনে নেই, তাই তুলনা করার কিছু নেই। পারলে ওপরের ফিঙ্গারপ্রিন্টটি ডেভেলপারের ওয়েবসাইটের সঙ্গে মিলিয়ে দেখুন।</string>
+    <string name="apk_check_not_installed">এই অ্যাপটি এখনও আপনার ফোনে নেই, তাই তুলনা করার কিছু নেই। পারলে এই ফিঙ্গারপ্রিন্টটি ডেভেলপারের ওয়েবসাইটের সঙ্গে মিলিয়ে দেখুন।</string>
     <string name="apk_check_same_signer">আপনার কাছে থাকা কপির ডেভেলপারই এটি সাইন করেছেন।</string>
     <string name="apk_check_older">এটি আপনার কাছে থাকা সংস্করণের চেয়ে পুরোনো।</string>
     <string name="apk_check_different_signer">সতর্কতা: আপনার কাছে থাকা কপির চেয়ে অন্য কেউ এটি সাইন করেছে। এই ফাইলটি একই ডেভেলপারের নয়, বা এতে পরিবর্তন করা হয়েছে। Android আপনার কপির ওপর এটি ইনস্টল করবে না।</string>
@@ -243,7 +248,7 @@
     <string name="disposable_removed_desc">এর তারিখ এসে গিয়েছিল। এটি একবার ব্যবহারের অ্যাপ ছিল।</string>
     <string name="disposable_frozen_title">%1$s ফ্রিজ করা হয়েছে</string>
     <string name="disposable_confirm_desc">এর তারিখ এসে গিয়েছিল। এটি এখন ফ্রিজ করা। চিরতরে সরাতে এখানে ট্যাপ করুন (Android নিশ্চিত করতে বলবে)।</string>
-    <string name="disposable_frozen_desc">এর তারিখ এসে গিয়েছিল, কিন্তু Android জিজ্ঞাসা না করে Shelter-কে এটি সরাতে দেয়নি। যখন খুশি Shelter ট্যাব থেকে আনইনস্টল করুন।</string>
+    <string name="disposable_frozen_desc">এর তারিখ এসে গিয়েছিল, কিন্তু Android জিজ্ঞাসা না করে Shelter-কে এটি সরাতে দেয়নি। যখন খুশি অফিস ট্যাব থেকে আনইনস্টল করুন।</string>
 
 
     <!-- Focus -->
@@ -259,7 +264,7 @@
     <string name="focus_start_title">কতক্ষণ ফোকাস</string>
     <string name="focus_for_minutes">%1$d মিনিট</string>
     <string name="focus_started">%1$dটি অ্যাপ %2$d মিনিটের জন্য ফ্রিজ করা হয়েছে।</string>
-    <string name="focus_nothing_to_freeze">ফ্রিজ করার কিছু নেই: আগে অটো ফ্রিজ তালিকায় অ্যাপ যোগ করুন (Shelter ট্যাবে কোনো অ্যাপে লং-প্রেস করুন)।</string>
+    <string name="focus_nothing_to_freeze">ফ্রিজ করার কিছু নেই: আগে অটো ফ্রিজ তালিকায় অ্যাপ যোগ করুন (অফিস ট্যাবে কোনো অ্যাপে লং-প্রেস করুন)।</string>
     <string name="focus_running_title">ফোকাস সেশন চলছে</string>
     <string name="focus_running_desc">%1$s পর্যন্ত।</string>
     <string name="focus_stop">এখনই শেষ করুন</string>
@@ -392,9 +397,9 @@
     <string name="dual_step_clone">১. %1$s অফিস প্রোফাইলে রাখুন</string>
     <string name="dual_step_clone_desc">ক্লোন করতে ট্যাপ করুন। আপনার ব্যক্তিগত WhatsApp-এ কোনো পরিবর্তন হবে না।</string>
     <string name="dual_step_done">১. %1$s অফিস প্রোফাইলে আছে</string>
-    <string name="dual_step_done_desc">Shelter ট্যাব থেকে বা অফিস ব্যাজওয়ালা আইকন থেকে খুলুন।</string>
+    <string name="dual_step_done_desc">অফিস ট্যাব থেকে বা অফিস ব্যাজওয়ালা আইকন থেকে খুলুন।</string>
     <string name="dual_step_verify">২. দ্বিতীয় নম্বর যাচাই করুন</string>
-    <string name="dual_step_verify_desc">WhatsApp SMS বা কলের মাধ্যমে একটি কোড পাঠায়। অফিস কপি SMS পড়তে পারে না, তাই কোডটি নিজে টাইপ করুন, অথবা একটি “কপি করুন” বোতাম পেতে নিচে “অফিস অ্যাপের জন্য কোড” চালু করুন।</string>
+    <string name="dual_step_verify_desc">WhatsApp SMS বা কলের মাধ্যমে একটি কোড পাঠায়। অফিস কপি SMS পড়তে পারে না, তাই কোডটি নিজে টাইপ করুন, অথবা একটি “কপি করুন” বোতাম পেতে এই পেজে “অফিস অ্যাপের জন্য কোড” চালু করুন।</string>
     <string name="dual_step_notify">৩. এর বিজ্ঞপ্তির অনুমতি দিন</string>
     <string name="dual_step_notify_desc">প্রথমবার চালু হলে অফিস কপি বিজ্ঞপ্তির অনুমতি চায়। মেসেজ দেরিতে এলে বিজ্ঞপ্তি, আপনার ফোনের ব্যাটারি সেটিংস দেখুন।</string>
     <string name="dual_codes">অফিস অ্যাপের জন্য কোড</string>
@@ -473,7 +478,7 @@
     <string name="battery_open_app_info">Shelter-এর অ্যাপের তথ্য</string>
     <string name="battery_open_app_info_desc">Shelter-এর ব্যাটারি ও ব্যাকগ্রাউন্ড সেটিংস</string>
     <string name="battery_open_work_apps">অফিস অ্যাপ</string>
-    <string name="battery_open_work_apps_desc">Shelter ট্যাবে একটি অফিস অ্যাপের ম্যানেজ পেজ খুলুন, তারপর “অফিস কপির সিস্টেম অ্যাপ তথ্য”</string>
+    <string name="battery_open_work_apps_desc">অফিস ট্যাবে একটি অফিস অ্যাপের ম্যানেজ পেজ খুলুন, তারপর “অফিস কপির সিস্টেম অ্যাপ তথ্য”</string>
 
 
     <!-- Lists -->
@@ -510,7 +515,7 @@
     <string name="look_swipe_desc">ফ্রিজ বা আনফ্রিজ করতে বাঁয়ে, খুলতে ডানে সোয়াইপ করুন</string>
     <string name="look_grey">ফ্রিজ করা অ্যাপের ধূসর আইকন</string>
     <string name="look_grey_desc">ফ্রিজ ও পজ করা অ্যাপ দেখতেও তেমনই লাগে</string>
-    <string name="look_banners">তালিকার ওপরের টিপস আবার দেখান</string>
+    <string name="look_banners">অ্যাপ তালিকার টিপস আবার দেখান</string>
     <string name="look_banners_desc">যে ছোট ব্যাখ্যাগুলো “বুঝেছি” দিয়ে সরিয়েছিলেন</string>
     <string name="look_banners_done">পরের বার Shelter খুললে সেগুলো আবার দেখাবে।</string>
     <string name="look_lists_note">তালিকার পরিবর্তন পরের বার Shelter খুললে দেখা যাবে।</string>
@@ -613,7 +618,7 @@
 
     <!-- Crash report -->
     <string name="crash_title">গতবার Shelter Plus বন্ধ হয়ে গিয়েছিল</string>
-    <string name="crash_desc">এর জন্য দুঃখিত। কী ভুল হয়েছিল তার একটি ছোট রিপোর্ট আপনার ফোনে আছে। এটি শেয়ার করবেন (যেমন ইমেল বা GitHub-এ), যাতে সমস্যাটা ঠিক করা যায়? এতে শুধু ত্রুটি ও আপনার ফোনের মডেল আছে, আর কিছু নয়।</string>
+    <string name="crash_desc">এর জন্য দুঃখিত। কী ভুল হয়েছিল তার একটি ছোট রিপোর্ট আপনার ফোনে আছে। এটি শেয়ার করবেন (যেমন ই-মেইল বা GitHub-এ), যাতে সমস্যাটা ঠিক করা যায়? এতে শুধু ত্রুটি ও আপনার ফোনের মডেল আছে, আর কিছু নয়।</string>
     <string name="crash_share">রিপোর্ট শেয়ার করুন</string>
     <string name="crash_ignore">না, ধন্যবাদ</string>
 
@@ -628,11 +633,11 @@
         <item quantity="one">%1$dটি বিষয়ে আপনার মনোযোগ দরকার</item>
         <item quantity="other">%1$dটি বিষয়ে আপনার মনোযোগ দরকার</item>
     </plurals>
-    <string name="health_problems_desc">ঠিক করতে নিচের চিহ্নিত সারিগুলোতে ট্যাপ করুন।</string>
+    <string name="health_problems_desc">ঠিক করতে চিহ্নিত সারিতে ট্যাপ করুন।</string>
     <string name="health_recheck">আবার পরীক্ষা করুন</string>
     <string name="health_profile">অফিস প্রোফাইল</string>
     <string name="health_profile_ok">Shelter অফিস প্রোফাইল পরিচালনা করে এবং তাতে পৌঁছাতে পারে।</string>
-    <string name="health_profile_bad">Shelter অফিস প্রোফাইলে পৌঁছাতে পারছে না। একবার Shelter ট্যাব খুলুন, বা ফোন রিস্টার্ট করুন।</string>
+    <string name="health_profile_bad">Shelter অফিস প্রোফাইলে পৌঁছাতে পারছে না। একবার অফিস ট্যাব খুলুন, বা ফোন রিস্টার্ট করুন।</string>
     <string name="health_restart">কোনো রিস্টার্ট বাকি নেই</string>
     <string name="health_restart_desc">আপডেটের পর কিছু লক সেটিংসের জন্য ফোনটি একবার রিস্টার্ট করতে হয়।</string>
     <string name="health_shizuku">Shizuku</string>
@@ -658,7 +663,7 @@
     </plurals>
     <string name="health_report">সাহায্য পাওয়া</string>
     <string name="health_share">একটি ফোন রিপোর্ট শেয়ার করুন</string>
-    <string name="health_share_desc">ওপরের ফলাফল, আপনার ফোনের মডেল ও Android সংস্করণ, বাগ রিপোর্টের জন্য</string>
+    <string name="health_share_desc">এই পরীক্ষার ফলাফল, আপনার ফোনের মডেল ও Android সংস্করণ, বাগ রিপোর্টের জন্য</string>
     <string name="health_report_issue">GitHub-এ সমস্যা জানান</string>
     <string name="health_report_issue_desc">আপনার ব্রাউজারে একটি নতুন ইস্যু খোলে, আপনার ফোনের মডেল আগে থেকেই লেখা থাকে</string>
 
@@ -687,7 +692,7 @@
     <string name="help_screenshots_text">• “অফিসের স্ক্রিনশট সিঙ্ক করুন” অফিস অ্যাপের স্ক্রিনশট আপনার গ্যালারি ও ক্লিপবোর্ডে কপি করে।\n• প্রতিটি শেয়ার মেনুতে “অফিস / ব্যক্তিগত প্রোফাইলে পাঠান” দেখা যায়।\n• ফাইল শাটল প্রতিটি প্রোফাইলের ফাইল অন্য প্রোফাইলের ফাইল অ্যাপে দেখায়।\n• ফাইল (Plus ট্যাব) যোগ করে ফোল্ডার সিঙ্ক, ফোল্ডার সরানো এবং শেয়ার মেনুতে অফিস অ্যাপ।</string>
     <string name="help_switching">আসল Shelter থেকে আসছেন?</string>
     <string name="help_switching_desc">যতটা না হারালেই নয়, তার বেশি না হারিয়ে কীভাবে বদলাবেন</string>
-    <string name="help_switching_text">আসল Shelter ও Shelter Plus আলাদা সাইনিং কী দিয়ে সাইন করা, তাই Android একটিকে আপডেট করে অন্যটি বানাতে পারে না, আর একটি অফিস প্রোফাইল সেই অ্যাপেরই, যেটি এটি তৈরি করেছে।\n\n১. আসল Shelter-এ সুযোগ থাকলে আপনার অফিস অ্যাপের তালিকা এক্সপোর্ট করুন, বা লিখে রাখুন; যেসব ফাইল লাগবে সেগুলো অফিস প্রোফাইল থেকে বাইরে কপি করুন।\n২. অফিস প্রোফাইল সরান (সেটিংস, অ্যাকাউন্ট, অফিস প্রোফাইল, সরান)।\n৩. আসল Shelter আনইনস্টল করে Shelter Plus ইনস্টল করুন।\n৪. Shelter Plus সেট আপ করুন, তারপর Plus ট্যাব, অ্যাপ ও ইনস্টল, “একটি তালিকা থেকে অফিস প্রোফাইল আবার তৈরি করুন” আপনার তালিকার সবকিছু একবারে ক্লোন করে।\n\nপুরোনো অফিস অ্যাপের ভেতরের ডেটা (চ্যাট, লগইন) root ছাড়া কোনো অ্যাপই সরাতে পারে না; আবার সাইন ইন করুন বা প্রতিটি অ্যাপের নিজস্ব ব্যাকআপ ব্যবহার করুন।</string>
+    <string name="help_switching_text">আসল Shelter ও Shelter Plus আলাদা সাইনিং কী দিয়ে সাইন করা, তাই Android একটিকে আপডেট করে অন্যটি বানাতে পারে না, আর একটি অফিস প্রোফাইল সেই অ্যাপেরই, যেটি এটি তৈরি করেছে।\n\n১. আসল Shelter-এ সুযোগ থাকলে আপনার অফিস অ্যাপের তালিকা এক্সপোর্ট করুন, বা লিখে রাখুন; যেসব ফাইল লাগবে সেগুলো অফিস প্রোফাইল থেকে বাইরে কপি করুন।\n২. অফিস প্রোফাইল সরান (সেটিংস, অ্যাকাউন্ট, অফিস প্রোফাইল, সরান)।\n৩. আসল Shelter আনইনস্টল করে Shelter Plus ইনস্টল করুন।\n৪. Shelter Plus সেট আপ করুন, তারপর Plus ট্যাব, অ্যাপ, “একটি তালিকা থেকে অফিস প্রোফাইল আবার তৈরি করুন” আপনার তালিকার সবকিছু একবারে ক্লোন করে।\n\nপুরোনো অফিস অ্যাপের ভেতরের ডেটা (চ্যাট, লগইন) root ছাড়া কোনো অ্যাপই সরাতে পারে না; আবার সাইন ইন করুন বা প্রতিটি অ্যাপের নিজস্ব ব্যাকআপ ব্যবহার করুন।</string>
     <string name="help_limits">Android যা অনুমতি দেয় না</string>
     <string name="help_limits_desc">যাতে আপনাকে এগুলো খুঁজতে না হয়</string>
     <string name="help_limits_text">• একাধিক অফিস প্রোফাইল: Android একটিই দেয়। সবচেয়ে কাছাকাছি হলো মোড।\n• অফিস প্রোফাইলে SMS: Android 11 ও তার পরে কখনও না। “অফিস অ্যাপের জন্য কোড” ব্যবহার করুন।\n• ডেটাসহ একটি অ্যাপ এক প্রোফাইল থেকে অন্যটিতে সরানো: root লাগে।\n• অফিস প্রোফাইলের ভেতরে SD কার্ড ও USB স্টিক: নিজের ফোনে নয়।\n• সিস্টেমের অফিস সুইচের মতো পুরো প্রোফাইল পজ করা: এর বদলে সব কিছু ফ্রিজ করার সুবিধা দেওয়া হয়।\n• অফিস অ্যাপের জন্য SMS বা USB ফাইল ট্রান্সফার ব্লক করা: শুধু কোম্পানির মালিকানাধীন ফোনে।</string>
@@ -712,7 +717,7 @@
     <string name="help_recipes">MacroDroid ও Tasker-এর রেসিপি</string>
     <string name="help_recipes_more">আরও রেসিপি</string>
     <string name="help_recipes_more_desc">Shelter-এর প্লাগইন ও শর্ত ব্যবহার করে কিছু আইডিয়া</string>
-    <string name="help_recipes_text">• অফিসে পৌঁছানো (Wi-Fi নেটওয়ার্ক): Shelter প্লাগইন, “একটি গ্রুপ আনফ্রিজ করুন”: কাজ। বেরোনো: “একটি গ্রুপ ফ্রিজ করুন”।\n• গাড়ির Bluetooth যুক্ত হলে: অফিস প্রোফাইলে আপনার নেভিগেশন অ্যাপ আনফ্রিজ করুন।\n• ঘুমের সময় (সময় ২৩:০০): “অটো ফ্রিজ তালিকা ফ্রিজ করে লক করুন”।\n• যতক্ষণ Shelter-এর শর্ত “একটি ফোকাস সেশন চলছে” সত্য: ডু নট ডিস্টার্ব চালু করুন।\n• যতক্ষণ Shelter-এর শর্ত “কাজ মোড চালু আছে”: রিংটোন ভাইব্রেটে দিন।\n• রাতে ফোন চার্জ হচ্ছে: সব অফিস অ্যাপ ফ্রিজ করুন; সকালে চার্জার খুললে: সব আনফ্রিজ করুন।\n\nShelter এগুলোর বেশিরভাগ নিজেও করতে পারে: অটোমেশন, নিয়ম।</string>
+    <string name="help_recipes_text">• অফিসে পৌঁছানো (Wi-Fi নেটওয়ার্ক): Shelter প্লাগইন, “একটি গ্রুপ আনফ্রিজ করুন”: কাজ। বেরোনো: “একটি গ্রুপ ফ্রিজ করুন”।\n• গাড়ির Bluetooth যুক্ত হলে: অফিস প্রোফাইলে আপনার নেভিগেশন অ্যাপ আনফ্রিজ করুন।\n• ঘুমের সময় (সময় ২৩:০০): “অটো ফ্রিজ তালিকা ফ্রিজ করে লক করুন”।\n• যতক্ষণ Shelter-এর শর্ত “একটি ফোকাস সেশন চলছে” সত্য: “বিরক্ত করবে না” চালু করুন।\n• যতক্ষণ Shelter-এর শর্ত “কাজ মোড চালু আছে”: রিংটোন ভাইব্রেটে দিন।\n• রাতে ফোন চার্জ হচ্ছে: সব অফিস অ্যাপ ফ্রিজ করুন; সকালে চার্জার খুললে: সব আনফ্রিজ করুন।\n\nShelter এগুলোর বেশিরভাগ নিজেও করতে পারে: অটোমেশন, নিয়ম।</string>
     <string name="help_community">কমিউনিটি</string>
     <string name="help_report_desc">একটি ফোন রিপোর্ট সংযুক্ত করে</string>
     <string name="help_contributors">কৃতজ্ঞতা</string>
@@ -723,9 +728,9 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">অফিস অ্যাপে বিজ্ঞাপন ও ট্র্যাকার ব্লক করুন</string>
-    <string name="netplus_filter_cutoff">যেসব অ্যাপের ইন্টারনেট আপনি কেটে দিয়েছেন (ব্লক করা, ইন্টারনেটের সময়ের বাইরে, বা “শুধু খোলা থাকলে ইন্টারনেট”), সেগুলো পুরোপুরি ব্লক করতে Shelter-এর VPN লাগে। কোনো অ্যাপের ইন্টারনেট কাটা থাকলে ফিল্টার থেমে থাকে; নিচে এটি বদলাতে পারেন।</string>
-    <string name="netplus_filter_desc">প্রায় ৮০,০০০ বিজ্ঞাপন, ট্র্যাকিং ও ম্যালওয়্যার ডোমেনের একটি তালিকা, যেগুলোতে অফিস অ্যাপ আর পৌঁছাতে পারে না</string>
-    <string name="netplus_filter_confirm">Shelter অফিস প্রোফাইলের VPN হয়ে যায়, তবে শুধু DNS লুকআপ (অ্যাপ যে নামগুলো জানতে চায়) এর মধ্য দিয়ে যায়; বাকি সব সরাসরি ইন্টারনেটে যায়। তালিকায় থাকা নামগুলো “এমন কোনো ডোমেন নেই” উত্তর পায়; বাকিগুলো আগের মতোই আপনার নেটওয়ার্কের DNS সার্ভারের কাছে জানতে চাওয়া হয়।\n\nঅফিস প্রোফাইলে শুধু একটি VPN থাকতে পারে: এটি চালু থাকলে অফিস প্রোফাইলের ভেতরে আপনার ব্যবহার করা VPN অ্যাপের জায়গা এটি নিয়ে নেয়। যেসব অ্যাপ নিজস্ব এনক্রিপ্ট করা DNS ব্যবহার করে, সেগুলো এটি এড়িয়ে যেতে পারে।\n\nতালিকাটি StevenBlack hosts তালিকা (MIT লাইসেন্স), অ্যাপের ভেতরেই রাখা।</string>
+    <string name="netplus_filter_cutoff">যেসব অ্যাপের ইন্টারনেট আপনি কেটে দিয়েছেন (ব্লক করা, ইন্টারনেটের সময়ের বাইরে, বা “শুধু খোলা থাকলে ইন্টারনেট”), সেগুলো পুরোপুরি ব্লক করতে Shelter-এর VPN লাগে। কোনো অ্যাপের ইন্টারনেট কাটা থাকলে ফিল্টার থেমে থাকে; “অ্যাপের ইন্টারনেট কাটা থাকলেও ফিল্টার চালু রাখুন” সুইচটি এটি বদলায়। বাচ্চাদের মোডে ফিল্টার কখনও থামে না: তখন ইন্টারনেট কাটা অ্যাপগুলো সেই সুইচে বলা দুর্বল ব্লক পায়।</string>
+    <string name="netplus_filter_desc">প্রায় ৮০,০০০ বিজ্ঞাপন, ট্র্যাকিং ও ম্যালওয়্যার ডোমেইনের একটি তালিকা, যেগুলোতে অফিস অ্যাপ আর পৌঁছাতে পারে না</string>
+    <string name="netplus_filter_confirm">Shelter অফিস প্রোফাইলের VPN হয়ে যায়, তবে শুধু DNS লুকআপ (অ্যাপ যে নামগুলো জানতে চায়) এর মধ্য দিয়ে যায়; বাকি সব সরাসরি ইন্টারনেটে যায়। তালিকায় থাকা নামগুলো “এমন কোনো ডোমেইন নেই” উত্তর পায়; বাকিগুলো আগের মতোই আপনার নেটওয়ার্কের DNS সার্ভারের কাছে জানতে চাওয়া হয়।\n\nঅফিস প্রোফাইলে শুধু একটি VPN থাকতে পারে: এটি চালু থাকলে অফিস প্রোফাইলের ভেতরে আপনার ব্যবহার করা VPN অ্যাপের জায়গা এটি নিয়ে নেয়। যেসব অ্যাপ নিজস্ব এনক্রিপ্ট করা DNS ব্যবহার করে, সেগুলো এটি এড়িয়ে যেতে পারে।\n\nতালিকাটি StevenBlack hosts তালিকা (MIT লাইসেন্স), অ্যাপের ভেতরেই রাখা।</string>
     <string name="netplus_filter_on">চালু করুন</string>
     <string name="netplus_log_desc">কোন অফিস অ্যাপ কী লুকআপ করেছে, আর কী ব্লক হয়েছে</string>
     <string name="netplus_schedule">শুধু নির্দিষ্ট সময়ে ইন্টারনেট</string>
@@ -750,7 +755,7 @@
     <string name="vpn_check_desc">অফিস অ্যাপ কি সত্যিই আপনার VPN-এর পেছনে আছে?</string>
     <string name="vpn_check_active">এই মুহূর্তে অফিস অ্যাপ একটি VPN-এর মধ্য দিয়ে যাচ্ছে।</string>
     <string name="vpn_check_inactive">এই মুহূর্তে অফিস অ্যাপ কোনো VPN-এর মধ্য দিয়ে যাচ্ছে না।</string>
-    <string name="vpn_check_no_always_on">অফিস প্রোফাইলের জন্য কোনো সবসময়-চালু VPN সেট করা নেই। সেখানে VPN ব্যবহার করলে সেটিকে সবসময়-চালু হিসেবে সেট করুন (ওপরের VPN অংশ), যাতে এটি নিজে থেকে ফিরে আসে।</string>
+    <string name="vpn_check_no_always_on">অফিস প্রোফাইলের জন্য কোনো সবসময়-চালু VPN সেট করা নেই। সেখানে VPN ব্যবহার করলে অফিস প্রোফাইলের VPN সেটিংসে সেটিকে সবসময়-চালু হিসেবে সেট করুন, যাতে এটি নিজে থেকে ফিরে আসে।</string>
     <string name="vpn_check_shelter">অফিস প্রোফাইলের VPN-এর জায়গাটি Shelter নিজেই ধরে রেখেছে (ব্লক বা ফিল্টারের জন্য)। একই সময়ে সেখানে কোনো VPN অ্যাপ ব্যবহার করা যাবে না।</string>
     <string name="vpn_check_no_lockdown">%1$s সবসময়-চালু VPN, কিন্তু লকডাউন ছাড়া: এটি আবার যুক্ত হওয়ার সময় অফিস অ্যাপ এটি ছাড়াই ইন্টারনেটে পৌঁছাতে পারে। এই ফাঁক বন্ধ করতে লকডাউন চালু করুন।</string>
     <string name="vpn_check_good">%1$s লকডাউনসহ সবসময়-চালু VPN: এটি ছাড়া অফিস অ্যাপ অনলাইনে যেতে পারে না।</string>
@@ -813,10 +818,10 @@
     <string name="rules_undo">পূর্বাবস্থায় ফেরান</string>
     <string name="rules_undo_switch">পূর্বাবস্থায় ফেরানোর সুযোগ দিন</string>
     <string name="rules_undo_desc">কোনো নিয়ম, মোড বদল বা ঝাঁকুনি আপনার অ্যাপ বদলালে, একটি বিজ্ঞপ্তি এক মিনিটের জন্য তা পূর্বাবস্থায় ফেরানোর সুযোগ দেয়</string>
-    <string name="rules_note">যেসব ট্রিগার Shelter দেখতে পায় না (কোনো জায়গায় পৌঁছানো, ব্যক্তিগত প্রোফাইলের ক্যালেন্ডার, NFC ট্যাগ), সেগুলোর জন্য Shelter-এর প্লাগইনসহ MacroDroid বা Tasker, অথবা নিচের লিঙ্কগুলো ব্যবহার করুন।</string>
+    <string name="rules_note">যেসব ট্রিগার Shelter দেখতে পায় না (কোনো জায়গায় পৌঁছানো, ব্যক্তিগত প্রোফাইলের ক্যালেন্ডার, NFC ট্যাগ), সেগুলোর জন্য Shelter-এর প্লাগইনসহ MacroDroid বা Tasker, অথবা Shelter-এর অ্যাকশন চালানোর লিঙ্কগুলো ব্যবহার করুন।</string>
     <string name="links_title">Shelter-এর কাজ চালানোর লিঙ্ক</string>
     <string name="links_desc">হোম স্ক্রিন অ্যাপ, NFC ট্যাগ ও অটোমেশনের জন্য: shelterplus://…</string>
-    <string name="links_text">“অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন” চালু থাকলে এই লিঙ্কগুলো কাজ করে:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (খালি নাম: কোনো মোড নেই)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE হলো অ্যাপের প্যাকেজের নাম, যা Shelter ট্যাবে এর নামের নিচে দেখা যায়।</string>
+    <string name="links_text">“অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন” চালু থাকলে এই লিঙ্কগুলো কাজ করে:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (খালি নাম: কোনো মোড নেই)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE হলো অ্যাপের প্যাকেজের নাম, যা অফিস ট্যাবে এর নামের নিচে দেখা যায়।</string>
     <string name="nfc_entry">একটি NFC ট্যাগে লিখুন</string>
     <string name="nfc_entry_desc">ফ্রিজ, আনফ্রিজ, ফোকাস বা মোড বদলাতে ট্যাগে ফোন ছোঁয়ান</string>
     <string-array name="nfc_actions">
@@ -890,6 +895,8 @@
     <string name="search_settings_empty">একটি শব্দ লিখুন, যেমন “ক্লিপবোর্ড”, “VPN” বা “ঘুমের সময়”।</string>
     <string name="search_settings_none">“%1$s”-এর জন্য কিছু পাওয়া যায়নি।</string>
     <string name="modes_kids_locked">বাচ্চাদের মোড চালু আছে। শুধু মালিকই মোড বদলাতে পারেন: Shelter খুলে আনলক করুন।</string>
+    <string name="modes_kids_locked_change">বাচ্চাদের মোড চালু আছে। শুধু মালিকই মোড, নিয়ম, অ্যাপ সেটিংস বা ক্যালেন্ডার মোড বদলাতে, বা সেভ করা সেটিংস ফিরিয়ে আনতে পারেন: Shelter চাইলে আনলক করুন।</string>
+    <string name="modes_kids_owner_title">বাচ্চাদের মোড চালু আছে: এই পরিবর্তনের জন্য আনলক করুন</string>
     <string name="netplus_filter_paused">এখন থেমে আছে: কিছু অ্যাপের ইন্টারনেট কাটা, তাই সেগুলো পুরোপুরি ব্লক</string>
     <string name="netplus_soft_cutoff">অ্যাপের ইন্টারনেট কাটা থাকলেও ফিল্টার চালু রাখুন</string>
     <string name="netplus_soft_cutoff_desc">তখন ইন্টারনেট কাটা অ্যাপগুলোকে শুধু নাম লুকআপ করা থেকে আটকানো হয়, যা দুর্বল ব্লক: সেগুলো তখনও নির্দিষ্ট ঠিকানা দিয়ে, নিজস্ব এনক্রিপ্ট করা DNS দিয়ে, কিছুক্ষণ আগে কোনো অফিস অ্যাপের লুকআপ করা নাম দিয়ে, বা আগে থেকে খোলা সংযোগ দিয়ে সার্ভারে পৌঁছাতে পারে।</string>
@@ -909,4 +916,34 @@
     <string name="api_lock_refused">Shelter-এর লক খোলা হয়নি</string>
     <string name="api_docs">অটোমেশন অ্যাপের জন্য সব কমান্ড</string>
     <string name="api_docs_desc">MacroDroid, Tasker ও adb-এর জন্য উদাহরণসহ পুরো তালিকা (GitHub খোলে)</string>
+    <!-- Settings redesign: section titles and short descriptions (the long ones show on a long press) -->
+    <string name="settings_section_freezing">ফ্রিজ ও অটোমেশন</string>
+    <string name="settings_section_between">দুই প্রোফাইলের মধ্যে</string>
+    <string name="settings_section_plus">Shelter Plus</string>
+    <string name="settings_page_automation_short">সময়সূচি, রিস্টার্টের পর, টাইল ও অন্য অ্যাপ</string>
+    <string name="settings_page_tools_short">কী সেট আপ করা আছে, এক্সপোর্ট ও ইমপোর্ট, সাহায্য</string>
+    <string name="settings_auto_freeze_service_short">স্ক্রিন লক হলে শর্টকাট দিয়ে খোলা অ্যাপ ফ্রিজ করুন</string>
+    <string name="settings_dont_freeze_foreground_short">এখনও স্ক্রিনে থাকা অ্যাপ বাদ দিন, যেমন মিউজিক প্লেয়ার</string>
+    <string name="settings_screenshot_sync_short">অফিসের স্ক্রিনশট আপনার ব্যক্তিগত গ্যালারিতেও আসে</string>
+    <string name="settings_cross_profile_file_chooser_short">ফাইল অ্যাপে দুই প্রোফাইলের ফাইল দেখুন ও কপি করুন</string>
+    <string name="settings_block_contacts_searching_short">ব্যক্তিগত অ্যাপ অফিসের পরিচিতি খুঁজতে পারে না</string>
+    <string name="settings_shizuku_clone_short">সিস্টেম ইনস্টলার ছাড়াই অ্যাপ ক্লোন করুন (Shizuku লাগবে)</string>
+    <string name="settings_payment_stub_short">কন্ট্যাক্টলেস পেমেন্টের জন্য একটি অফিস অ্যাপ বেছে নিতে দেয়</string>
+    <string name="settings_hold_hint">টিপ: কোনো সেটিং সম্পর্কে সব পড়তে সেটিতে চেপে ধরে রাখুন।</string>
+
+    <!-- Shelter Plus 2.1: new Plus tab cards (feature groups) -->
+    <string name="hub_lockplus">লক ও পজ</string>
+    <string name="hub_lockplus_desc">অটো-লক, আরও শক্ত অফিস লক, পজ, PIN-এর রিকভারি কোড</string>
+    <string name="hub_safety">জরুরি অবস্থা</string>
+    <string name="hub_safety_desc">সীমান্ত মোড, প্যানিক বোতাম, চুরির ট্রিগার, চাপের কোড</string>
+    <string name="hub_exposure">কে ভেতরে দেখতে পায়</string>
+    <string name="hub_exposure_desc">স্পাইওয়্যার সতর্কতা, প্রতারণা-ঢাল, কীবোর্ড ও AI-এর ঢাল</string>
+    <string name="hub_life">দৈনন্দিন সহায়তা</string>
+    <string name="hub_life_desc">পরিচিতি, ব্যস্ত সময়, Quick Share, ড্রাইভার অ্যাপ, পরিবার</string>
+    <string name="hub_power">পাওয়ার টুল</string>
+    <string name="hub_power_desc">আরও নিয়ম, অফিস ফোল্ডার, শর্টকাট, অ্যাপ সেটিংস</string>
+    <string name="hub_guide">সেটআপ গাইড</string>
+    <!-- About > Support Shelter Plus: where people can donate -->
+    <string name="settings_donate_desc">আমাকে একটি কফি কিনে দিন, বা প্রতি মাসে সমর্থন করুন</string>
+    <string name="hub_guide_desc">লক্ষ্য ধরে সেটআপ, দেশ ও ভ্রমণের প্যাক, Shelter কী করে</string>
 </resources>

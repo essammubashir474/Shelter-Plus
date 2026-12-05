@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus, група функцій «Мережа» -->
+<resources>
+    <!-- Сторінка -->
+    <string name="netx_title">Більше налаштувань мережі</string>
+    <string name="netx_entry_desc">Програми лише для Wi-Fi, списки фільтрів, зашифрований DNS, SafeSearch, винятки для VPN, журнал мережі Android і що бачать робочі програми</string>
+    <string name="netx_intro">Більше контролю над тим, як робочі програми виходять в інтернет. Усе тут залишається на цьому телефоні: Shelter виходить в інтернет, лише коли ви торкаєтеся кнопки, яка про це каже.</string>
+    <string name="netx_needs_android">Потрібен Android %1$d або новіший.</string>
+    <string name="netx_needs_filter">Списки фільтрів, зашифрований DNS і SafeSearch працюють через фільтр реклами й трекерів, а його вимкнено. Shelter запропонує його ввімкнути, коли ви виберете одне з цих налаштувань.</string>
+    <string name="netx_filter_off">Фільтр реклами й трекерів вимкнено</string>
+    <string name="netx_filter_off_desc">Торкніться, щоб увімкнути. Через нього працюють списки фільтрів, зашифрований DNS і SafeSearch.</string>
+    <string name="netx_filter_lists_summary">Блокує домени з вибраних вами списків: %1$s</string>
+    <string name="netx_kids_locked">Увімкнено дитячий режим. Послабити цей захист може лише власник: змініть це в Shelter, який попросить розблокувати екран.</string>
+
+    <!-- 39: лише Wi-Fi -->
+    <string name="netx_wifi">Лише Wi-Fi</string>
+    <string name="netx_wifi_apps">Програми, яким можна лише Wi-Fi</string>
+    <string name="netx_wifi_apps_desc">Поки жодної. Вибрані програми більше не можуть користуватися мобільним інтернетом.</string>
+    <string name="netx_wifi_note">Це власний перемикач Android, тож VPN не потрібен. Вибрані програми не можуть користуватися мобільним інтернетом чи лімітною мережею Wi-Fi (як-от точкою доступу іншого телефона), навіть коли вони відкриті. Оновлюються й синхронізуються вони через звичайну Wi-Fi.</string>
+    <string name="netx_wifi_failed">Android відмовив цим програмам: %1$s</string>
+
+    <!-- 42: списки фільтрів -->
+    <string name="netx_lists">Списки фільтрів</string>
+    <string name="netx_lists_choose">Вибрати списки</string>
+    <string name="netx_lists_summary">%1$s. Усього доменів: близько %2$d.</string>
+    <string name="netx_lists_none">Жодного списку не вибрано: фільтр блокує лише імена, які ви заблокували самі.</string>
+    <string name="netx_lists_not_yet">(ще не завантажено)</string>
+    <string name="netx_lists_about_count">(доменів: близько %1$d)</string>
+    <string name="netx_lists_update">Завантажити списки</string>
+    <string name="netx_lists_update_desc">Отримати найновішу версію вибраних списків</string>
+    <string name="netx_lists_updating">Завантаження…</string>
+    <string name="netx_lists_missing">Деяких вибраних списків ще немає на телефоні. Торкніться, щоб завантажити їх.</string>
+    <string name="netx_lists_last">Останнє завантаження: %1$s. Торкніться, щоб завантажити знову.</string>
+    <string name="netx_lists_error">Проблема минулого разу: %1$s</string>
+    <string name="netx_lists_auto">Оновлювати щотижня</string>
+    <string name="netx_lists_auto_desc">Завантажувати нові версії раз на тиждень, лише через Wi-Fi чи іншу нелімітну мережу</string>
+    <string name="netx_lists_download">Завантажити</string>
+    <plurals name="netx_lists_download_confirm">
+        <item quantity="one">Shelter завантажить %1$d список із %2$s. Завантажується лише список; нічого про вас не надсилається.</item>
+        <item quantity="few">Shelter завантажить %1$d списки з %2$s. Завантажуються лише списки; нічого про вас не надсилається.</item>
+        <item quantity="many">Shelter завантажить %1$d списків з %2$s. Завантажуються лише списки; нічого про вас не надсилається.</item>
+        <item quantity="other">Shelter завантажить %1$d списку з %2$s. Завантажуються лише списки; нічого про вас не надсилається.</item>
+    </plurals>
+    <string name="netx_lists_download_size">Загалом доменів: близько %1$d.</string>
+    <string name="netx_lists_started">Завантаження почалося. Shelter повідомить, коли списки будуть готові.</string>
+    <string name="netx_lists_running">Завантаження вже триває.</string>
+    <string name="netx_lists_none_chosen">Жоден із вибраних списків не потребує завантаження.</string>
+    <string name="netx_lists_too_big">Цей список завеликий для фільтра</string>
+    <string name="netx_lists_empty">Список був порожній</string>
+    <string name="netx_lists_done_title">Списки фільтрів готові</string>
+    <plurals name="netx_lists_done_desc">
+        <item quantity="one">Завантажено %1$d список. Фільтр уже з ним працює.</item>
+        <item quantity="few">Завантажено %1$d списки. Фільтр уже з ними працює.</item>
+        <item quantity="many">Завантажено %1$d списків. Фільтр уже з ними працює.</item>
+        <item quantity="other">Завантажено %1$d списку. Фільтр уже з ними працює.</item>
+    </plurals>
+    <string name="netx_lists_failed_title">Деякі списки фільтрів не вдалося завантажити</string>
+
+    <string name="netx_list_stevenblack">StevenBlack (вбудований)</string>
+    <string name="netx_list_stevenblack_desc">Реклама й шкідливі програми. Входить до Shelter, завантажувати не треба.</string>
+    <string name="netx_list_hagezi_light">HaGeZi Light</string>
+    <string name="netx_list_hagezi_light_desc">Базовий: реклама, стеження, шкідливі програми. Майже нічого не ламає.</string>
+    <string name="netx_list_hagezi_multi">HaGeZi Normal</string>
+    <string name="netx_list_hagezi_multi_desc">Більше трекерів і реклами, але все ще м\'який.</string>
+    <string name="netx_list_hagezi_pro">HaGeZi Pro</string>
+    <string name="netx_list_hagezi_pro_desc">Широке блокування реклами, стеження й телеметрії. Популярний вибір.</string>
+    <string name="netx_list_hagezi_proplus">HaGeZi Pro++</string>
+    <string name="netx_list_hagezi_proplus_desc">Суворий. Деякі сайти й програми можуть перестати працювати.</string>
+    <string name="netx_list_hagezi_tif">HaGeZi Threat Intelligence (mini)</string>
+    <string name="netx_list_hagezi_tif_desc">Фішинг, шахрайство й шкідливі програми.</string>
+    <string name="netx_list_hagezi_fake">HaGeZi Fake</string>
+    <string name="netx_list_hagezi_fake_desc">Фальшиві магазини й шахрайські сайти.</string>
+    <string name="netx_list_hagezi_popup">HaGeZi Спливна реклама</string>
+    <string name="netx_list_hagezi_popup_desc">Спливна реклама й реклама з переспрямуванням.</string>
+    <string name="netx_list_hagezi_doh">HaGeZi Зашифровані DNS-сервери</string>
+    <string name="netx_list_hagezi_doh_desc">Не дає робочим програмам обходити фільтр через власний зашифрований DNS.</string>
+    <string name="netx_list_hagezi_nsfw">HaGeZi Для дорослих</string>
+    <string name="netx_list_hagezi_nsfw_desc">Сайти для дорослих.</string>
+    <string name="netx_list_oisd_small">OISD small</string>
+    <string name="netx_list_oisd_small_desc">Переважно реклама. Майже нічого не ламає.</string>
+    <string name="netx_list_oisd_big">OISD big</string>
+    <string name="netx_list_oisd_big_desc">Реклама, стеження, шкідливі програми й фішинг.</string>
+    <string name="netx_list_oisd_nsfw_small">OISD для дорослих (small)</string>
+    <string name="netx_list_oisd_nsfw_small_desc">Найвідвідуваніші сайти для дорослих.</string>
+
+    <!-- 41: зашифрований DNS -->
+    <string name="netx_dns">Зашифрований DNS</string>
+    <string name="netx_dns_server">DNS-сервер для робочих програм</string>
+    <string name="netx_dns_off">DNS вашої мережі, як і раніше. Торкніться, щоб вибрати зашифрований DNS-сервер лише для робочих програм.</string>
+    <string name="netx_dns_using">%1$s, зашифровано (DNS over HTTPS). Особисті програми зберігають свій DNS.</string>
+    <string name="netx_dns_using_tls">%1$s, зашифровано (DNS over TLS). Особисті програми зберігають свій DNS.</string>
+    <string name="netx_dns_choice_off">DNS вашої мережі (як і раніше)</string>
+    <string name="netx_dns_choice_nextdns">NextDNS (ваша власна конфігурація)…</string>
+    <string name="netx_dns_choice_custom">Інша адреса…</string>
+    <string name="netx_dns_nextdns_hint">ID конфігурації, наприклад abc123</string>
+    <string name="netx_dns_nextdns_bad">Це не схоже на ID конфігурації NextDNS: лише літери й цифри.</string>
+    <string name="netx_dns_custom_bad">Адреса має починатися з https:// і містити назву сервера.</string>
+    <string name="netx_dns_custom_confirm">Кожне ім\'я, яке шукає робоча програма, надсилатиметься на %1$s. Користуйтеся лише сервером, якому довіряєте.</string>
+    <string name="netx_dns_use">Використати</string>
+    <string name="netx_dns_strict">Ніколи не повертатися до незашифрованого DNS</string>
+    <string name="netx_dns_strict_desc">Якщо зашифрований сервер недоступний, запити не вдаються, а не йдуть до DNS вашої мережі</string>
+    <string name="netx_dns_stats">Від останньої зміни запитів з відповіддю: %1$d, невдалих: %2$d.</string>
+    <string name="netx_dns_last_error">Остання проблема: %1$s</string>
+    <string name="netx_dns_error_http2">сервер приймає лише HTTP/2, а Shelter не може тут ним користуватися</string>
+    <string name="netx_dns_error_address">Неправильна адреса: %1$s</string>
+    <string name="netx_dns_error_cert">Сертифікат сервера видано не для %1$s</string>
+    <string name="netx_dns_quad9">Швейцарська некомерційна організація, блокує відомі шкідливі сайти</string>
+    <string name="netx_dns_mullvad">Без журналів, без фільтрування</string>
+    <string name="netx_dns_mullvad_adblock">Без журналів, блокує рекламу й трекери</string>
+    <string name="netx_dns_cloudflare">Швидкий, без фільтрування</string>
+    <string name="netx_dns_cloudflare_family">Блокує шкідливі сайти й сайти для дорослих</string>
+    <string name="netx_dns_google">Без фільтрування</string>
+    <string name="netx_dns_adguard">Блокує рекламу й трекери</string>
+    <string name="netx_dns_adguard_family">Блокує рекламу, трекери й сайти для дорослих, примусово вмикає SafeSearch</string>
+    <string name="netx_dns_cleanbrowsing">Блокує сайти для дорослих, примусово вмикає SafeSearch</string>
+
+    <!-- 43: SafeSearch -->
+    <string name="netx_safe">SafeSearch і сімейний фільтр</string>
+    <string name="netx_safe_mode">SafeSearch</string>
+    <string name="netx_safe_off">Вимкнено</string>
+    <string name="netx_safe_always">Завжди ввімкнено</string>
+    <string name="netx_safe_kids">Лише коли ввімкнено дитячий режим</string>
+    <string name="netx_safe_active">Зараз діє</string>
+    <string name="netx_safe_inactive">Зараз не діє (дитячий режим не ввімкнено)</string>
+    <string name="netx_safe_paused">Зараз не діє: фільтр не працює (він призупиняється, наприклад, коли програмам відрізано інтернет)</string>
+    <string name="netx_safe_off_confirm">Результати пошуку й відео в робочих програмах більше не фільтруватимуться.</string>
+    <string name="netx_safe_off_yes">Вимкнути</string>
+    <string name="netx_safe_youtube">YouTube</string>
+    <string name="netx_safe_yt_strict">Суворий обмежений режим</string>
+    <string name="netx_safe_yt_moderate">Помірний обмежений режим</string>
+    <string name="netx_safe_yt_off">Без обмежень</string>
+    <string name="netx_safe_adult">Також блокувати сайти для дорослих</string>
+    <string name="netx_safe_adult_desc">Додає до фільтра список HaGeZi для дорослих (завантажується, коли ви це вмикаєте). Вимкнення прибирає всі списки для дорослих.</string>
+    <string name="netx_safe_note">Примусово вмикає SafeSearch у Google, Bing і DuckDuckGo та обмежений режим на YouTube у браузерах і програмах робочого профілю: на запити їхніх імен Shelter відповідає власними безпечними адресами цих сервісів. Відповіді, які програми вже запам\'ятали, можуть змінитися лише за кілька хвилин. Браузер із власним зашифрованим DNS може це обійти: це зупиняє список фільтрів «Зашифровані DNS-сервери».</string>
+    <string name="netx_log_safe">SafeSearch: надіслано на %1$s</string>
+
+    <!-- 40: винятки з блокування без VPN -->
+    <string name="netx_exc">Винятки з «Блокувати з\'єднання без VPN»</string>
+    <string name="netx_exc_no_vpn">У робочому профілі немає VPN-програми, яка постійно ввімкнена. Спершу налаштуйте її на сторінці «Інтернет і реклама».</string>
+    <string name="netx_exc_shelter_vpn">Слот VPN робочого профілю займає власний фільтр Shelter або блокування інтернету. Він ніколи не блокує з\'єднання без VPN, тож жодній програмі не потрібен виняток. Щоб користуватися винятками, зробіть VPN-програму постійно ввімкненим VPN на сторінці «Інтернет і реклама».</string>
+    <string name="netx_exc_no_vpn_desc">Потрібна VPN-програма, налаштована як постійно ввімкнений VPN робочого профілю (розділ VPN на сторінці «Інтернет і реклама»). Тоді вибрані програми зможуть виходити в інтернет, навіть коли VPN не працює, а все інше залишатиметься заблокованим.</string>
+    <string name="netx_exc_state_lockdown">%1$s — постійно ввімкнений VPN із блокуванням з\'єднань без VPN: без нього робочі програми не можуть вийти в інтернет. Програми, які ви виберете тут, можуть його обходити.</string>
+    <string name="netx_exc_state_no_lockdown">%1$s — постійно ввімкнений VPN без блокування з\'єднань без VPN. Якщо вибрати тут програми, блокування теж увімкнеться, тож поки VPN не працює, усі інші програми буде заблоковано.</string>
+    <string name="netx_exc_apps">Програми, дозволені без VPN</string>
+    <string name="netx_exc_apps_desc">Немає. Для програми домашньої камери, входу у Wi-Fi готелю чи банку, який не працює з VPN.</string>
+    <string name="netx_exc_confirm">%1$s виходитиме в інтернет напряму щоразу, коли %2$s не підключено, без його захисту.</string>
+    <string name="netx_exc_confirm_lockdown">Буде ввімкнено блокування з\'єднань без VPN: поки VPN не працює, усі інші робочі програми заблоковано.</string>
+    <string name="netx_exc_allow">Дозволити</string>
+    <string name="netx_exc_again">Знову дозволити ваші програми</string>
+    <string name="netx_exc_again_desc">Більше не дозволено: %1$s. Android забуває ці програми, коли блокування з\'єднань без VPN вимикають, і пропускає програми, які були заморожені, коли налаштовували VPN.</string>
+    <string name="netx_exc_needs_lockdown">Винятки працюють лише з блокуванням з\'єднань без VPN. Надішліть також lockdown=true.</string>
+
+    <!-- 38: журнал мережі Android -->
+    <string name="netx_activity">Журнал мережі, з яким VPN залишається</string>
+    <string name="netx_activity_on">Записувати, з якими серверами зв\'язуються робочі програми</string>
+    <string name="netx_activity_on_desc">Власний журнал Android: які імена шукали і до яких серверів підключалися. VPN не потрібен, тож ваша VPN-програма може залишитися.</string>
+    <string name="netx_activity_confirm">Android записуватиме кожне ім\'я, яке шукає робоча програма, і кожен сервер, до якого вона підключається, і передаватиме запис Shelter приблизно раз на півтори години. Shelter зберігає останні 3000 записів лише на цьому телефоні.\n\nПоки це ввімкнено, швидкі налаштування робочого профілю можуть повідомляти, що ваша організація бачить мережевий трафік: ця організація — ви.</string>
+    <string name="netx_activity_start">Почати запис</string>
+    <string name="netx_activity_open">Відкрити журнал</string>
+    <plurals name="netx_activity_count">
+        <item quantity="one">Збережено %1$d запис</item>
+        <item quantity="few">Збережено %1$d записи</item>
+        <item quantity="many">Збережено %1$d записів</item>
+        <item quantity="other">Збережено %1$d запису</item>
+    </plurals>
+    <plurals name="netx_activity_new">
+        <item quantity="one">%1$d новий запис</item>
+        <item quantity="few">%1$d нові записи</item>
+        <item quantity="many">%1$d нових записів</item>
+        <item quantity="other">%1$d нового запису</item>
+    </plurals>
+    <string name="netx_activity_title">Журнал мережі</string>
+    <string name="netx_activity_intro">Які імена шукали робочі програми й до яких серверів підключалися, як це записав Android. Android передає записи пакетами приблизно раз на півтори години, тож останніх хвилин тут ще немає.</string>
+    <string name="netx_activity_status_on">Запис увімкнено.</string>
+    <string name="netx_activity_status_off">Запис вимкнено.</string>
+    <string name="netx_activity_fetching">Отримання нових записів…</string>
+    <string name="netx_activity_fetched">Востаннє отримано: %1$s</string>
+    <string name="netx_activity_never">Ще нічого не отримано.</string>
+    <string name="netx_activity_fetch">Отримати нові записи</string>
+    <string name="netx_activity_fetch_desc">Запитати в Android готові пакети</string>
+    <string name="netx_activity_by_app">За програмами</string>
+    <string name="netx_activity_all_apps">Показати всі програми</string>
+    <string name="netx_activity_only_this">Лише ця програма</string>
+    <plurals name="netx_activity_lookups">
+        <item quantity="one">%1$d запит</item>
+        <item quantity="few">%1$d запити</item>
+        <item quantity="many">%1$d запитів</item>
+        <item quantity="other">%1$d запиту</item>
+    </plurals>
+    <plurals name="netx_activity_connections">
+        <item quantity="one">%1$d з\'єднання</item>
+        <item quantity="few">%1$d з\'єднання</item>
+        <item quantity="many">%1$d з\'єднань</item>
+        <item quantity="other">%1$d з\'єднання</item>
+    </plurals>
+    <string name="netx_activity_latest">Останні</string>
+    <string name="netx_activity_kind_dns">запит</string>
+    <string name="netx_activity_kind_dns_none">запит без відповіді</string>
+    <string name="netx_activity_kind_connect">з\'єднання</string>
+    <string name="netx_activity_empty">Поки нічого. Android передає перший пакет приблизно за півтори години після того, як робочі програми вийдуть в інтернет.</string>
+    <string name="netx_activity_manage">Керування</string>
+    <string name="netx_activity_clear">Очистити журнал</string>
+    <string name="netx_activity_clear_desc">Видалити всі збережені записи</string>
+    <string name="netx_activity_clear_confirm">Усі збережені записи буде видалено. Скасувати це неможливо.</string>
+
+    <!-- 44: що бачать робочі програми -->
+    <string name="netx_see">Що бачать робочі програми</string>
+    <string name="netx_see_check">Перевірити мережу</string>
+    <string name="netx_see_check_desc">VPN, DNS-сервер і мережа такими, якими їх бачать робочі й особисті програми. Нічого нікуди не надсилається.</string>
+    <string name="netx_see_ip">Дізнатися публічну адресу</string>
+    <string name="netx_see_ip_desc">Адреса й країна, які бачать сервери, для робочих і для особистих програм. Запитує сервер в інтернеті.</string>
+    <string name="netx_see_ip_confirm">Shelter запитує ifconfig.co (або am.i.mullvad.net, якщо не вдасться) один раз із робочого профілю й один раз з особистого. Ці сервери бачать вашу публічну адресу, як і будь-який сайт; більше нічого не надсилається.</string>
+    <string name="netx_see_ip_go">Дізнатися</string>
+    <string name="netx_see_ip_asking">Запит…</string>
+    <string name="netx_see_ip_failed">Не вдалося дізнатися публічну адресу (%1$s)</string>
+    <string name="netx_see_ip_same">Робочі й особисті програми мають ту саму адресу.</string>
+    <string name="netx_see_ip_different">Робочі й особисті програми мають різні адреси.</string>
+    <string name="netx_see_ip_server">Відповів %1$s.</string>
+    <string name="netx_see_work">Робочі програми</string>
+    <string name="netx_see_personal">Особисті програми</string>
+    <string name="netx_see_network">Мережа: %1$s</string>
+    <string name="netx_see_wifi">Wi-Fi</string>
+    <string name="netx_see_mobile">мобільний інтернет</string>
+    <string name="netx_see_ethernet">Ethernet</string>
+    <string name="netx_see_offline">не підключено</string>
+    <string name="netx_see_other">інша</string>
+    <string name="netx_see_metered">лімітна</string>
+    <string name="netx_see_roaming">роумінг</string>
+    <string name="netx_see_vpn_no">VPN: немає</string>
+    <string name="netx_see_vpn_yes">VPN: так</string>
+    <string name="netx_see_vpn_app">VPN: так, %1$s</string>
+    <string name="netx_see_vpn_shelter">VPN: так, власний VPN Shelter (фільтр або блокування)</string>
+    <string name="netx_see_lockdown">(з блокуванням з\'єднань без VPN)</string>
+    <string name="netx_see_dns">DNS-сервер: %1$s</string>
+    <string name="netx_see_dns_filter_network">(фільтр Shelter, який запитує DNS вашої мережі)</string>
+    <string name="netx_see_dns_filter_doh">(фільтр Shelter, який запитує %1$s, зашифровано)</string>
+    <string name="netx_see_private_dns">Приватний DNS: %1$s</string>
+    <string name="netx_see_private_dns_auto">Приватний DNS: автоматично, використовується</string>
+    <string name="netx_see_proxy">Проксі: %1$s</string>
+    <string name="netx_see_interfaces">Схожі на VPN мережеві інтерфейси, які може бачити будь-яка програма: %1$s</string>
+    <string name="netx_see_none">немає</string>
+    <string name="netx_see_unknown">невідомо</string>
+    <string name="netx_see_safe_on">SafeSearch: діє</string>
+    <string name="netx_see_safe_off">SafeSearch: вибрано, але зараз не діє</string>
+    <string name="netx_see_last_ip">Остання публічна адреса: %1$s (%2$s)</string>
+    <string name="netx_see_hint_shelter">Фільтр Shelter займає слот VPN робочого профілю, тож для робочих програм мережа виглядає як VPN. Якщо робоча програма відмовляється працювати з VPN, вимкніть фільтр і скористайтеся натомість «Журнал мережі, з яким VPN залишається» на цій сторінці: йому VPN не потрібен.</string>
+    <string name="netx_see_hint_interfaces">Робочі програми не користуються VPN, але будь-яка програма бачить, що на телефоні є інтерфейс VPN (%1$s), наприклад від VPN в особистому профілі. Програми, які його шукають, можуть зрозуміти, що десь увімкнено VPN, хоча їхній власний трафік через нього не йде.</string>
+
+    <!-- Коротші тексти мережевих сторінок. «max N» — найбільша кількість символів, що вміщається. -->
+
+    <!-- Картка «Інтернет і реклама» на вкладці Plus -->
+    <string name="net_lead">Блокуйте рекламу й трекери або відріжте робочим програмам інтернет.</string>
+    <string name="net_status_filter_on">Фільтр: увімкнено</string>
+    <string name="net_status_filter_off">Фільтр: вимкнено</string>
+    <string name="net_status_blocked_all">Робочі програми офлайн</string>
+    <string name="netplus_category_short">Реклама й трекери</string>
+    <string name="netplus_filter_short">Блокувати рекламу й трекери</string>
+    <string name="netplus_filter_desc_short">Близько 80 000 сайтів реклами, трекерів і шкідливих програм недоступні</string>
+    <string name="netplus_soft_cutoff_short">Фільтрувати відрізані програми</string>
+    <string name="netplus_soft_cutoff_desc_short">Фільтр працює далі, але відрізані програми блокуються слабше</string>
+    <string name="netplus_schedule_desc_short">Вибрані програми без інтернету в заданий час, наприклад уночі</string>
+    <string name="netx_entry_desc_short">Лише Wi-Fi, списки фільтрів, SafeSearch, зашифрований DNS та інше</string>
+    <string name="net_block_all_short">Відрізати інтернет усім робочим</string>
+    <string name="net_block_all_desc_short">Жодна робоча програма не вийде в мережу, доки ви це не вимкнете</string>
+    <string name="net_block_apps_short">Блокувати інтернет вибраним</string>
+    <string name="net_block_apps_desc_short">З\'єднання втрачають лише вибрані вами програми</string>
+    <string name="network_always_on_vpn_short">Постійний VPN робочих програм</string>
+    <string name="vpn_helper_short">Мій VPN у робочому профілі</string>
+    <string name="vpn_helper_desc_short">Переносить вашу VPN-програму в робочий профіль і тримає її ввімкненою</string>
+
+    <!-- Налаштування робочого профілю, сторінка безпеки -->
+    <string name="security_more_lock">Більше налаштувань блокування</string>
+    <string name="security_more_lock_desc">Блокувати робочі програми раніше або призупиняти їх</string>
+
+    <!-- Більше налаштувань мережі -->
+    <string name="netx_lead">Точне керування тим, як робочі програми виходять в інтернет.</string>
+    <string name="netx_exc_short">Програми, дозволені без VPN</string>
+    <string name="netx_exc_status_no_vpn">Потрібен постійно ввімкнений VPN</string>
+    <string name="netx_exc_status_shelter">Не працює, поки слот VPN у Shelter</string>
+    <string name="netx_filter_off_desc_short">Через нього працюють списки фільтрів, зашифрований DNS і SafeSearch</string>
+    <string name="netx_lists_auto_desc_short">Щотижня і лише через Wi-Fi чи іншу нелімітну мережу</string>
+    <string name="netx_dns_strict_short">Без незашифрованого DNS</string>
+    <string name="netx_dns_strict_desc_short">Поки зашифрований сервер недоступний, запити не вдаються</string>
+    <string name="netx_activity_on_short">Журнал серверів робочих програм</string>
+    <string name="netx_activity_on_desc_short">Власний журнал Android. VPN не потрібен, тож ваш може залишитися</string>
+    <string name="netx_safe_adult_desc_short">Додає до фільтра список HaGeZi для дорослих</string>
+    <string name="netx_see_check_desc_short">VPN, DNS і мережа очима робочих і особистих програм</string>
+    <string name="netx_see_ip_desc_short">Адреса, яку бачать сервери. Запитує сервер в інтернеті</string>
+
+    <!-- Журнал мережі (власний журнал Android) -->
+    <string name="netx_activity_lead">З якими серверами зв\'язувалися ваші робочі програми.</string>
+    <string name="netx_activity_status_on_short">Запис увімкнено</string>
+    <string name="netx_activity_status_off_short">Запис вимкнено</string>
+
+    <!-- Що бачив фільтр -->
+    <string name="netlog_state_blocked">Заблоковано</string>
+    <string name="netlog_state_allowed">Дозволено</string>
+    <plurals name="netlog_exceptions_status_n">
+        <item quantity="one">%d виняток</item>
+        <item quantity="few">%d винятки</item>
+        <item quantity="many">%d винятків</item>
+        <item quantity="other">%d винятку</item>
+    </plurals>
+</resources>

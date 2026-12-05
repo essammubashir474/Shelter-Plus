@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FeatNotify: bildirimler ve aramalar -->
+<resources>
+    <string name="fn_access_needed_by">Yanıtla düğmesi, araya girme listesi, bildirim özeti, mesai dışı yanıtı ve medya kontrolleri için de gerekir.</string>
+    <string name="fn_apps_all">Tüm iş uygulamaları</string>
+    <string name="fn_apps_some">Uygulama seç…</string>
+    <string name="fn_history_clear_confirm">Kaydedilen iş bildirimleri bu telefondan silinir. Bu geri alınamaz.</string>
+
+    <!-- Saatten ve araçtan yanıt -->
+    <string name="fn_replies">Saatten veya araçtan yanıtla</string>
+    <string name="fn_replies_desc">Kişisel profile kopyalanan sohbetlere bir Yanıtla düğmesi eklenir. Orada söylediğinizi veya yazdığınızı iş uygulamasının kendisi gönderir.</string>
+    <string name="fn_replies_needs_relay">Yanıtlar, kişisel profildeki kopyalarda çalışır. \"İş bildirimlerini kişisel profilde göster\" seçeneğini de açın.</string>
+    <string name="fn_car">Android Auto ve saatler</string>
+    <string name="fn_car_desc">Ne nerede çalışır</string>
+    <string name="fn_car_explain">Akıllı saatler (Wear OS, Galaxy Watch, çoğu fitness saati) kopyaları Yanıtla düğmeleriyle gösterir.\n\nAndroid Auto onları sesli okur ve sesle yanıt vermenizi sağlar. Yalnızca Play Store\'dan yüklenen uygulamaların mesajlarını gösterir; bu yüzden Shelter Plus için Android Auto\'nun geliştirici ayarlarında \"Bilinmeyen kaynaklar\" seçeneğini açın (bu ayarları görmek için sürüm numarasına on kez dokunun).\n\nYanıtlarınız iş uygulamasının kendi Yanıtla düğmesiyle ve yalnızca iki profil bağlıyken gider (\"İş Ekran Görüntülerini Eşitle\").</string>
+    <string name="fn_reply_me">Siz</string>
+    <string name="fn_reply_label">Yanıtla</string>
+    <string name="fn_reply_read">Okundu olarak işaretle</string>
+    <string name="fn_reply_failed_title">Yanıtınız gönderilmedi</string>
+    <string name="fn_reply_failed_desc">%1$s için yanıtınız gönderilemedi. Uygulamayı açıp orada yanıtlamak için dokunun.</string>
+
+    <!-- Kimler araya girebilir -->
+    <string name="fn_break">Kimler araya girebilir</string>
+    <string name="fn_break_list">Kişiler ve kelimeler</string>
+    <string name="fn_break_none">Henüz kimse yok. Ad veya \"acil\" gibi kelimeler eklemek için dokunun.</string>
+    <string name="fn_break_hint">Ayşe, Ahmet Bey, acil</string>
+    <string name="fn_break_desc">Bunlardan birini içeren bildirimler (gönderen, sohbet adı veya metin olarak), uygulamaları sessize alınmışken ya da özeti beklerken de gelir. Aralarına virgül koyun.</string>
+
+    <!-- Bildirim özeti -->
+    <string name="fn_digest">Bildirim özeti</string>
+    <string name="fn_digest_on">İş bildirimlerini toplu teslim et</string>
+    <string name="fn_digest_on_desc">Seçilen uygulamaların bildirimleri kenara alınır ve teslim saatlerinde (%1$s) hep birlikte geri gelir. Android yine de her birini geldiği anda kısa bir süre çalabilir veya gösterebilir: bunu durdurmak için \"Uygulamayı ayrıca sessiz yap\" bölümüne bakın.</string>
+    <string name="fn_digest_apps">Özetteki uygulamalar</string>
+    <string name="fn_digest_silent">Uygulamayı ayrıca sessiz yap</string>
+    <string name="fn_digest_silent_desc">Shelter bir bildirimi ancak ses çıkardıktan sonra kenara alabilir. İş profilinde uygulamanın bildirim ayarlarında mesaj kategorileri için \"Sessiz\" seçeneğini seçin; böylece bildirimleri bir araya gelene kadar sessiz kalır.</string>
+    <string name="fn_digest_times">Teslim saatleri</string>
+    <string name="fn_digest_time_add">Saat ekle</string>
+    <string name="fn_digest_time_change">Değiştir</string>
+    <string name="fn_digest_time_remove">Kaldır</string>
+    <string name="fn_digest_times_max">En fazla altı teslim saati.</string>
+    <string name="fn_digest_times_min">En az bir teslim saati bırakın ya da özeti kapatın.</string>
+    <string name="fn_digest_pick_first">Önce özet için uygulamaları seçin.</string>
+    <string name="fn_digest_needs_oreo">Özet için Android 8 veya sonrası gerekir.</string>
+    <string name="fn_digest_desc">Aramalar, alarmlar, hatırlatıcılar ve araya girme listenizdeki her şey asla beklemez. Android bekleyen bildirimlere dokunmaz ve onları, geldikleri anda ayarlı olan teslim saatinde geri getirir.</string>
+    <string name="fn_digest_line">%1$s: %2$d</string>
+    <plurals name="fn_digest_title">
+        <item quantity="one">İş özeti: %d bildirim</item>
+        <item quantity="other">İş özeti: %d bildirim</item>
+    </plurals>
+    <plurals name="fn_digest_waiting">
+        <item quantity="one">%1$d bildirim %2$s saatini bekliyor</item>
+        <item quantity="other">%1$d bildirim %2$s saatini bekliyor</item>
+    </plurals>
+    <plurals name="fn_digest_waiting_tomorrow">
+        <item quantity="one">%1$d bildirim yarın %2$s saatini bekliyor</item>
+        <item quantity="other">%1$d bildirim yarın %2$s saatini bekliyor</item>
+    </plurals>
+
+    <!-- Mesai dışı yanıtı -->
+    <string name="fn_away">Mesai dışı yanıtı</string>
+    <string name="fn_away_on">İş sohbetlerini otomatik yanıtla</string>
+    <string name="fn_away_on_hours">Mesai saatleri dışında (%1$s), seçilen uygulamalardaki sohbetler yanıtınızı bir kez alır.</string>
+    <string name="fn_away_on_always">Uzaktasınız: seçilen uygulamalardaki sohbetler, günün her saatinde yanıtınızı bir kez alır.</string>
+    <string name="fn_away_text">Yanıtınız</string>
+    <string name="fn_away_text_hint">Şu an mesai dışındayım, yarın yanıt vereceğim.</string>
+    <string name="fn_away_default">Şu anda mesai dışındayım, döndüğümde yanıt vereceğim.</string>
+    <string name="fn_away_when">Ne zaman</string>
+    <string name="fn_away_when_hours">Mesai saatleri dışında</string>
+    <string name="fn_away_when_always">Her zaman (uzaktayım)</string>
+    <string name="fn_away_hours">Mesai saatleri</string>
+    <string name="fn_away_hours_value">%1$s, %2$s ile %3$s arası</string>
+    <string name="fn_away_hours_from">Mesai başlangıcı</string>
+    <string name="fn_away_hours_to">Mesai bitişi</string>
+    <string name="fn_away_hours_days">İş günleri</string>
+    <string name="fn_away_apps">Yanıt veren uygulamalar</string>
+    <string name="fn_away_groups">Grup sohbetlerini de yanıtla</string>
+    <string name="fn_away_groups_desc">Kapalıyken: yalnızca uygulamanın tek kişiyle sohbet olarak işaretlediği sohbetler yanıt alır. Uygulamanın hiç işaretlemediği sohbetler yanıt almaz.</string>
+    <string name="fn_away_pick_first">Önce yanıt verecek uygulamaları seçin.</string>
+    <string name="fn_away_confirm">Shelter, %2$s içindeki sohbetlere şu yanıtı verecek:\n\n\"%1$s\"\n\nYanıt, uygulamanın kendi Yanıtla düğmesiyle sizin adınıza gider; her sohbete 12 saatte bir kez. %3$s</string>
+    <string name="fn_away_confirm_no_groups">İzin vermedikçe grup sohbetlerine dokunulmaz.</string>
+    <string name="fn_away_confirm_groups">Grup sohbetleri de yanıt alır.</string>
+    <string name="fn_away_confirm_yes">Benim yerime yanıtla</string>
+    <string name="fn_away_log">Gönderilen yanıtlar</string>
+    <plurals name="fn_away_log_today">
+        <item quantity="one">Bugün %d yanıt gönderildi. Sonuncuları görmek için dokunun.</item>
+        <item quantity="other">Bugün %d yanıt gönderildi. Sonuncuları görmek için dokunun.</item>
+    </plurals>
+    <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
+    <string name="fn_away_log_empty">Henüz yanıt gönderilmedi.</string>
+    <string name="fn_away_desc">Bildirimlerinde Yanıtla düğmesi olan uygulamalarla çalışır (WhatsApp, Telegram, Signal, Teams, Slack ve çoğu sohbet uygulaması). Mesai saatlerinde hiçbir şey gönderilmez.</string>
+
+    <!-- Gelen arama kontrolü -->
+    <string name="fn_call">Gelen aramalar</string>
+    <string name="fn_call_check">Bir uygulamanın aramalarını kontrol et</string>
+    <string name="fn_call_check_desc">Arama ekranı göstermeden çalan ya da hiç çalmayan mesajlaşma uygulamaları için</string>
+    <string name="fn_call_title">Arama kontrolü</string>
+    <string name="fn_call_checking">Kontrol ediliyor…</string>
+    <string name="fn_call_intro_fine">Shelter, %1$s uygulamasının çalmasını engelleyen bir şey bulamadı. Yine de bilmeye değer birkaç şey var.</string>
+    <plurals name="fn_call_intro_problems">
+        <item quantity="one">%2$d şey %1$s uygulamasının düzgün çalmasını engelliyor. Düzeltmek için ona dokunun.</item>
+        <item quantity="other">%2$d şey %1$s uygulamasının düzgün çalmasını engelliyor. Düzeltmek için birine dokunun.</item>
+    </plurals>
+    <string name="fn_call_bad">Sorunlar</string>
+    <string name="fn_call_warn">Bakmaya değer</string>
+    <string name="fn_call_ok">Sorun yok</string>
+    <string name="fn_call_info">Bilmekte fayda var</string>
+    <string name="fn_call_more">Daha fazla</string>
+    <string name="fn_call_again">Yeniden kontrol et</string>
+    <string name="fn_call_again_desc">Bir değişiklikten veya deneme aramasından sonra</string>
+    <string name="fn_call_fixed">Tamamlandı</string>
+    <string name="fn_call_needs_shizuku">Bunun için Shizuku\'nun çalışıyor olması ve Shelter\'a izin vermesi gerekir.</string>
+    <string name="fn_call_manual_title">Uygulamanın ayarlarından değiştir</string>
+    <string name="fn_call_manual_desc">Shizuku olmadan Shelter bunu kendisi değiştiremez. Sonraki ekranda (uygulamanın iş profilindeki sayfası) pil ayarlarını açıp \"Kısıtlanmamış\" seçeneğini seçin veya \"Diğer uygulamaların üzerinde göster\" iznini verin.</string>
+
+    <string name="fn_chk_frozen_ok">Dondurulmamış</string>
+    <string name="fn_chk_frozen_bad">Uygulama dondurulmuş</string>
+    <string name="fn_chk_frozen_bad_desc">Dondurulmuş bir uygulama arama alamaz. Aktifleştirmek için dokunun.</string>
+    <string name="fn_chk_paused_ok">Duraklatılmamış</string>
+    <string name="fn_chk_paused_bad">Uygulama duraklatılmış</string>
+    <string name="fn_chk_paused_bad_desc">Duraklatılmış bir uygulama çalamaz. Sürdürmek için dokunun.</string>
+    <string name="fn_chk_muted_ok">Shelter sessize almamış</string>
+    <string name="fn_chk_muted_bad">Shelter sessize almış</string>
+    <string name="fn_chk_muted_bad_desc">Aramalar dahil bildirimleri geldiği anda kaldırılır. Sesini açmak için dokunun.</string>
+    <string name="fn_chk_digest">Bildirim özetinde</string>
+    <string name="fn_chk_digest_desc">Aramalar özeti asla beklemez; diğer bildirimleri bekler.</string>
+    <string name="fn_chk_notif_ok">Bildirim gösterebilir</string>
+    <string name="fn_chk_notif_bad">Bildirim gösteremez</string>
+    <string name="fn_chk_notif_bad_desc">Bu olmadan hiç çalamaz. İzin vermek için dokunun.</string>
+    <string name="fn_chk_fsi_ok">Arama ekranını gösterebilir</string>
+    <string name="fn_chk_fsi_ok_desc">Aramalar, telefon kilitliyken de tüm ekranı kaplayabilir</string>
+    <string name="fn_chk_fsi_bad">Arama ekranını gösteremez</string>
+    <string name="fn_chk_fsi_bad_desc">Aramalar yalnızca küçük bir bildirim olarak görünür. Tam ekran bildirimlere izin vermek için dokunun.</string>
+    <string name="fn_chk_fsi_none">Arama ekranı istemiyor</string>
+    <string name="fn_chk_fsi_none_desc">Bu uygulama aramaları kendi yöntemiyle gösterir.</string>
+    <string name="fn_chk_channel_never">Henüz arama görülmedi</string>
+    <string name="fn_chk_channel_never_desc">Birinin sizi bu uygulamadan aramasını sağlayın, sonra yeniden kontrol edin: Shelter böylece aramaların nasıl geldiğini görür.</string>
+    <string name="fn_chk_channel_seen">Bir arama görüldü</string>
+    <string name="fn_chk_channel_seen_desc">Shelter bir arama gördü (%1$s); bu telefon, kanalının nasıl ayarlandığını söylemiyor.</string>
+    <string name="fn_chk_channel_ok">Son araması ekranda belirip çalabildi</string>
+    <string name="fn_chk_channel_ok_desc">Arama (%2$s), yeterince yüksek ayarlı \"%1$s\" kanalından geldi.</string>
+    <string name="fn_chk_channel_low">Aramaları ekranda beliremiyor</string>
+    <string name="fn_chk_channel_low_desc">Son araması \"%1$s\" kanalından geldi; bu kanal, ekranda belirmek veya arama ekranı göstermek için çok düşük ayarlı. Dokunun, o kanalı açın ve \"Ekranda pop-up olarak göster\" veya \"Acil\" seçeneğini seçin.</string>
+    <string name="fn_chk_channel_off">Arama kanalı kapalı</string>
+    <string name="fn_chk_channel_off_desc">Son araması kapalı olan \"%1$s\" kanalından geldi. Dokunup kanalı açın.</string>
+    <string name="fn_chk_background_bad">Arka planda kısıtlanmış</string>
+    <string name="fn_chk_background_bad_desc">Android, ekranda değilken onu durdurur, bu yüzden aramalar gelmez. Kısıtlamayı kaldırmak için dokunun.</string>
+    <string name="fn_chk_battery_ok">Pil için optimize edilmemiş</string>
+    <string name="fn_chk_battery_warn">Pil için optimize edilmiş</string>
+    <string name="fn_chk_battery_warn_desc">Telefon uykudayken aramalar geç gelebilir. Dokunun, iş profilinin listesinde uygulamayı bulun ve \"Optimize etme\" seçeneğini seçin.</string>
+    <string name="fn_chk_overlay_ok">Diğer uygulamaların üzerinde görünebilir</string>
+    <string name="fn_chk_overlay_warn">Diğer uygulamaların üzerinde görünemez</string>
+    <string name="fn_chk_overlay_warn_desc">Bazı mesajlaşma uygulamalarının arama ekranını göstermek için buna ihtiyacı var. İzin vermek için dokunun.</string>
+    <string name="fn_chk_ringer_ok">Telefonun zili açık</string>
+    <string name="fn_chk_ringer_vibrate">Telefon titreşimde</string>
+    <string name="fn_chk_ringer_silent">Telefon sessizde</string>
+    <string name="fn_chk_ringer_desc">Aramalar yüksek sesle çalmaz. Ses ayarları için dokunun.</string>
+    <string name="fn_chk_dnd_ok">Rahatsız Etmeyin kapalı</string>
+    <string name="fn_chk_dnd_on">Rahatsız Etmeyin açık</string>
+    <string name="fn_chk_dnd_on_desc">Uygulamaya izin verilmedikçe iş uygulamalarının aramaları sessiz kalabilir. Ayarlar için dokunun.</string>
+    <string name="fn_chk_maker">%1$s pil kuralları</string>
+    <string name="fn_chk_maker_desc">Telefon üreticileri, Android\'in bildiremediği kendi pil kurallarını ekler. Telefonunuza özel adımlar için dokunun.</string>
+
+    <!-- İş sesi -->
+    <string name="fn_sound">İş sesi</string>
+    <string name="fn_sound_notification">İş bildirim sesi</string>
+    <string name="fn_sound_ringtone">İş zil sesi</string>
+    <string name="fn_sound_loading">…</string>
+    <string name="fn_sound_silent">Sessiz</string>
+    <string name="fn_sound_personal">Kişisel profille aynı (%1$s)</string>
+    <string name="fn_sound_not_taken">Android bu sesi iş profili için kabul etmedi. İş profili kişisel profilin seslerini kullanıyorsa önce telefonun ses ayarlarında \"Kişisel profil seslerini kullan\" seçeneğini kapatın, sonra yeniden deneyin.</string>
+    <string name="fn_sound_not_kept">İş profilinin artık kendi sesleri var. Şunlar kişisel profildeki gibi kalamadı, çünkü kişisel profilin dosyaları: %1$s. Yanlış sesi duyarsanız onları burada seçin.</string>
+    <string name="fn_sound_name_notification">bildirim sesi</string>
+    <string name="fn_sound_name_ringtone">zil sesi</string>
+    <string name="fn_sound_name_alarm">alarm sesi</string>
+    <string name="fn_sound_follows">Kişisel profilin seslerini izler</string>
+    <string name="fn_sound_system">Telefonun ses ayarları</string>
+    <string name="fn_sound_system_desc">Bazı telefonlarda orada \"İş profili sesleri\" bulunur</string>
+    <string name="fn_sound_desc">Mesajın hangi taraftan geldiğini duyun: varsayılan sesi kullanan iş uygulamaları bu sesi çalar. İş profili kişisel profilin seslerini kullanıyorsa önce telefonun ses ayarlarında \"Kişisel profil seslerini kullan\" seçeneğini kapatın: bazı telefonlar bunu kendiliğinden kapatmaz.</string>
+    <string name="fn_sound_permission">İş profilinin seslerini değiştirmek için iş profilindeki Shelter\'ın \"Sistem ayarlarını değiştir\" iznine ihtiyacı var. Sonraki ekranda (iş rozetli Shelter) izin verin, sonra geri gelip sesi seçin.</string>
+    <string name="fn_sound_no_permission">Shelter\'ın sesleri değiştirmek için iş profilinde \"Sistem ayarlarını değiştir\" iznine ihtiyacı var.</string>
+
+    <!-- İş medya kontrolleri -->
+    <string name="fn_media">İş medya kontrolleri</string>
+    <string name="fn_media_on">İş müziğini kişisel oynatıcılarda göster</string>
+    <string name="fn_media_on_desc">İş uygulamalarında çalan müzik, podcast ve videolar; telefonun medya oynatıcısında (Hızlı Ayarlar, kilit ekranı), ana ekran uygulamanızın medya widget\'ında ve kişisel profildeki diğer oynatıcılarda oynat, duraklat ve atla düğmeleriyle görünür.</string>
+    <string name="fn_media_channel">İş medyası</string>
+    <string name="fn_media_channel_desc">İş uygulamalarında çalanlar, düğmeleriyle</string>
+    <string name="fn_media_play">Oynat</string>
+    <string name="fn_media_pause">Duraklat</string>
+    <string name="fn_media_next">Sonraki</string>
+    <string name="fn_media_previous">Önceki</string>
+
+    <!-- Bildirimler sayfası ve arama kontrolü için kısa metinler -->
+    <string name="notif_lead">Hangi iş bildirimlerinin size ne zaman ulaşacağını seçin.</string>
+    <string name="notif_status_watch_on">Saat: açık</string>
+    <string name="notif_status_watch_off">Saat: kapalı</string>
+    <plurals name="notif_status_muted">
+        <item quantity="one">%d uygulama sessizde</item>
+        <item quantity="other">%d uygulama sessizde</item>
+    </plurals>
+    <string name="notif_relay_short">Saate ve araca gönder</string>
+    <string name="notif_relay_desc_short">Saatiniz ve aracınız da görür; dokununca iş uygulaması açılır</string>
+    <string name="fn_replies_desc_short">Sohbetlere Yanıtla düğmesi eklenir, yanıtı iş uygulaması gönderir</string>
+    <plurals name="notif_history_status_n">
+        <item quantity="one">%d kayıtlı</item>
+        <item quantity="other">%d kayıtlı</item>
+    </plurals>
+    <string name="fn_break_status_none">Henüz kimse yok</string>
+    <plurals name="fn_break_status_n">
+        <item quantity="one">%d ad veya kelime</item>
+        <item quantity="other">%d ad veya kelime</item>
+    </plurals>
+    <string name="fn_digest_on_short">Toplu teslim et</string>
+    <string name="fn_digest_on_desc_short">Kenara alınır, %1$s saatlerinde toplu gelir</string>
+    <string name="fn_digest_silent_desc_short">Bildirimleri bir araya gelene kadar sessiz kalsın diye</string>
+    <string name="fn_away_groups_desc_short">Kapalıyken: yalnızca tek kişilik sohbetler yanıt alır</string>
+    <string name="fn_media_on_short">Kişisel oynatıcılarda iş müziği</string>
+    <string name="fn_media_on_desc_short">Kilit ekranı ve Hızlı Ayarlar\'dan oynat, duraklat ve atla</string>
+
+    <string name="fn_call_lead">İş uygulamalarına gelen aramaların çalıp çalamayacağını kontrol eder.</string>
+    <string name="fn_call_hero_again">Tekrar kontrol</string>
+    <string name="fn_call_status_fine">%1$s için engel yok</string>
+    <string name="fn_call_status_failed">Kontrol çalışmadı</string>
+    <plurals name="fn_call_status_problems">
+        <item quantity="one">%1$s için düzeltilecek %2$d şey</item>
+        <item quantity="other">%1$s için düzeltilecek %2$d şey</item>
+    </plurals>
+    <plurals name="fn_call_status_ok_n">
+        <item quantity="one">%d kontrol başarılı</item>
+        <item quantity="other">%d kontrol başarılı</item>
+    </plurals>
+</resources>

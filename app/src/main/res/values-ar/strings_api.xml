@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- واجهة الأتمتة: من يمكنه تلقي الردود والأحداث -->
+<resources>
+    <string name="api_receivers">من يمكنه تلقي الردود والأحداث</string>
+    <string name="api_receivers_everyone">الجميع: أي تطبيق على هذا الهاتف</string>
+    <string name="api_receivers_only">التطبيقات التي أختارها فقط</string>
+    <string name="api_receivers_sum_everyone">الجميع: يستطيع أي تطبيق على هذا الهاتف قراءتها. ردود الأوامر التي يمكنها حذف البيانات أو كشفها تذهب فقط إلى التطبيق الذي أرسل الأمر.</string>
+    <string name="api_receivers_sum_only">هذه التطبيقات فقط: %1$s</string>
+    <string name="api_receivers_sum_none">التطبيقات التي تختارها فقط، لكنك لم تختر أي تطبيق: لن يتلقى أي تطبيق ردودًا أو أحداثًا.</string>
+    <string name="api_receivers_pick">التطبيقات التي يمكنها تلقي الردود والأحداث</string>
+    <string name="api_receivers_suggested">‏%1$s (تطبيق أتمتة)</string>
+    <string name="api_receivers_plugin_host">‏%1$s (يقول إنه يشغّل إضافات Tasker)</string>
+    <string name="api_receivers_saved_none">لم تختر أي تطبيق: لن يتلقى أي تطبيق ردودًا أو أحداثًا.</string>
+    <string name="api_events_desc_receivers">تغييرات الوضع، وجلسات التركيز، وتجميد التطبيقات أو إلغاء تجميدها، وبلوغ الحدود، والتطبيقات الجديدة، والتحديثات. تذهب إلى التطبيقات المحددة في «من يمكنه تلقي الردود والأحداث». الأحداث القادمة من الملف الشخصي للعمل تحتاج إلى «مزامنة لقطات شاشة العمل».</string>
+    <string name="api_private_title">لم يُرسَل أحد الردود</string>
+    <string name="api_private_text">يمكن لـ %1$s كشف البيانات، ولم يستطع Shelter معرفة التطبيق الذي طلبه، لذلك لم يُرسَل الرد. لتتلقى مثل هذه الردود، اختر تطبيقات الأتمتة: تبويب Plus، تجميد تلقائي وقواعد، تطبيقات أخرى، «من يمكنه تلقي الردود».</string>
+</resources>

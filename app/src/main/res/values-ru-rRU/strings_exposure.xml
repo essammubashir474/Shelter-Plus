@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Кто может подсмотреть (plus/FeatExposure.java, ui/ExposurePage.java) -->
+<resources>
+    <string name="exposure_intro">Рабочий профиль отгораживает свои приложения, но личные приложения всё равно могут подсмотреть: через специальные возможности, доступ к уведомлениям, клавиатуру, демонстрацию экрана и ассистента. Эти настройки закрывают лазейки или хотя бы показывают их.</string>
+
+    <!-- Общие слова -->
+    <string name="exposure_switch_on">Включить</string>
+    <string name="exposure_switch_off">Выключить</string>
+    <string name="exposure_close">Закрыть</string>
+    <string name="exposure_open_settings">Открыть настройки</string>
+    <string name="exposure_open_app_info">Сведения о приложении</string>
+    <string name="exposure_no_settings">На этом телефоне нет такого экрана настроек.</string>
+    <string name="exposure_needs_android">Нужен Android %1$s или новее</string>
+    <string name="exposure_yes">да</string>
+    <string name="exposure_no">нет</string>
+    <string name="exposure_some">некоторые приложения</string>
+    <string name="exposure_on">Вкл.</string>
+    <string name="exposure_off">Выкл.</string>
+    <string name="exposure_none_word">нет</string>
+
+    <!-- Защита от мошенников -->
+    <string name="exposure_scam">Защита от мошенников</string>
+    <string name="exposure_scam_switch">Защита от мошенников для банковских приложений</string>
+    <string name="exposure_scam_switch_desc">При демонстрации экрана рабочие приложения закрыты чёрным, установка не из магазина приложений запрещена, а на появление приложения для демонстрации экрана срабатывает тревога.</string>
+    <string name="exposure_scam_on_title">Что должна делать защита?</string>
+    <string name="exposure_scam_opt_unknown">Запретить в рабочем профиле установку не из магазина приложений</string>
+    <string name="exposure_scam_opt_alarm">Тревога, если появится приложение для демонстрации экрана или удалённого доступа</string>
+    <string name="exposure_scam_opt_a11y">Блокировка спецвозможностей: никаких новых служб специальных возможностей на всём телефоне</string>
+    <string name="exposure_scam_opt_protection">Разрешить Android проверять рабочие приложения на мошенничество (если телефон это умеет)</string>
+    <string name="exposure_scam_off_title">Выключить защиту от мошенников?</string>
+    <string name="exposure_scam_off_desc">Демонстрация экрана снова будет видеть рабочие приложения, а всё, что включила защита, вернётся как было. Переключатели, которые вы настроили сами, останутся как есть.</string>
+    <string name="exposure_scam_partly">Защита включена, но не всё сработало:\n%1$s</string>
+    <string name="exposure_scam_note">Держите банковские и платёжные приложения в рабочем профиле. Если кто-то по телефону просит установить приложение или показать экран, положите трубку: банки никогда об этом не просят. Пока защита включена, скриншоты рабочих приложений запрещены.</string>
+    <string name="exposure_banking">Банковские приложения</string>
+    <string name="exposure_banking_desc">Выберите банковские и платёжные приложения, которые у вас в рабочем профиле</string>
+    <string name="exposure_banking_freeze">Заморозить банковские приложения</string>
+    <string name="exposure_banking_freeze_desc">На случай, если вас торопят открыть банк, пока видят ваш экран</string>
+    <string name="exposure_banking_frozen">Заморожено банковских приложений: %1$d</string>
+    <string name="exposure_banking_none">Банковские приложения пока не выбраны.</string>
+
+    <!-- Проверка: кто может подсмотреть -->
+    <string name="exposure_check">Проверка: кто может подсмотреть</string>
+    <string name="exposure_check_open">Кто может подсмотреть</string>
+    <string name="exposure_check_none">Ни одно несистемное приложение не может подсмотреть из личного профиля</string>
+    <plurals name="exposure_check_some">
+        <item quantity="one">%d личное приложение может подсмотреть. Нажмите, чтобы посмотреть.</item>
+        <item quantity="few">%d личных приложения могут подсмотреть. Нажмите, чтобы посмотреть.</item>
+        <item quantity="many">%d личных приложений могут подсмотреть. Нажмите, чтобы посмотреть.</item>
+        <item quantity="other">%d личных приложения могут подсмотреть. Нажмите, чтобы посмотреть.</item>
+    </plurals>
+    <string name="exposure_check_intro">Всё в личном профиле, что может заглядывать в рабочие приложения, и что пропускает рабочий профиль. Нажмите на строку, чтобы узнать подробности и как это выключить.</string>
+    <string name="exposure_check_personal">Личные приложения</string>
+    <string name="exposure_check_work">Что пропускает рабочий профиль</string>
+    <string name="exposure_check_note">Сталкерское ПО и программы для удалённого просмотра пользуются именно этими лазейками. Если вы не настраивали что-то сами, выключите это, но сначала прочитайте план безопасности, если кто-то может это заметить.</string>
+    <string name="exposure_door_none">Нет</string>
+    <string name="exposure_door_only_system">Только системные: %1$s</string>
+    <string name="exposure_door_system">системное</string>
+    <string name="exposure_door_no_icon">нет значка на главном экране</string>
+    <string name="exposure_door_invisible">скрыто от других приложений</string>
+    <string name="exposure_door_a11y">Службы специальных возможностей</string>
+    <string name="exposure_door_a11y_what">Они видят всё на экране и могут нажимать за вас, в том числе в рабочих приложениях. Это нужно программам чтения с экрана, а также шпионским программам и банковским троянам.</string>
+    <string name="exposure_door_listeners">Доступ к уведомлениям</string>
+    <string name="exposure_door_listeners_what_open">Они читают текст всех уведомлений. Сейчас им доступны и рабочие уведомления.</string>
+    <string name="exposure_door_listeners_what_closed">Они читают текст всех личных уведомлений. Рабочие уведомления от них скрыты (кроме приложений, которым вы это разрешили).</string>
+    <string name="exposure_fix_listeners">Скрыть от них рабочие уведомления</string>
+    <string name="exposure_fix_listeners_desc">Личные приложения с доступом к уведомлениям больше не видят рабочие уведомления</string>
+    <string name="exposure_door_admins">Приложения администратора устройства</string>
+    <string name="exposure_door_admins_what">Они могут блокировать телефон, видеть неудачные попытки разблокировки и не давать себя удалить. Этим пользуется «Найти устройство», а также шпионские программы.</string>
+    <string name="exposure_door_keyboards">Личные клавиатуры</string>
+    <string name="exposure_door_keyboards_what">Клавиатура видит всё, что вы на ней набираете. Рабочие приложения используют собственную клавиатуру рабочего профиля.</string>
+    <string name="exposure_door_remote_app">Приложение для демонстрации экрана: %1$s</string>
+    <string name="exposure_door_remote_desc">Позволяет другому человеку видеть этот телефон или управлять им. Нажмите, чтобы удалить приложение, если вы им не пользуетесь.</string>
+    <string name="exposure_door_stalker_app">Известное сталкерское ПО: %1$s</string>
+    <string name="exposure_stalker_advice">Это приложение есть в открытом списке сталкерского ПО. Возможно, кто-то следит за этим телефоном с его помощью.\n\nЕсли удалить приложение, тот, кто его установил, может об этом узнать. Если вам может грозить опасность, поговорите со службой помощи, прежде чем удалять, а пока храните всё личное в рабочем профиле.</string>
+    <string name="exposure_personal_kb">Ваша личная клавиатура</string>
+    <string name="exposure_screen_block">При демонстрации экрана рабочие приложения закрыты чёрным</string>
+    <string name="exposure_screen_block_desc">Демонстрация экрана, запись экрана и скриншоты не захватывают рабочие приложения.</string>
+    <string name="exposure_widgets">Рабочие виджеты на личном главном экране</string>
+    <string name="exposure_widgets_some">Разрешено для: %1$s</string>
+    <string name="exposure_calendar">Рабочий календарь в личных приложениях</string>
+    <string name="exposure_calendar_none">Личные календари не могут показывать рабочие события</string>
+    <string name="exposure_calendar_shared">Личные календари могут показывать рабочие события</string>
+    <string name="exposure_calendar_hide">Скрыть</string>
+    <string name="exposure_calendar_hide_desc">Ни одно личное приложение не сможет показывать события рабочего календаря.</string>
+    <string name="exposure_contacts_state">Поиск из личных приложений: %1$s. Имена при входящих звонках: %2$s. Передача в автомобиль: %3$s.</string>
+    <string name="exposure_connected">Связанные рабочие и личные приложения</string>
+    <string name="exposure_connected_none">Ни одному приложению не разрешено связываться между профилями</string>
+
+    <!-- Оповещение о шпионских программах и удалённом доступе -->
+    <string name="exposure_alert">Оповещение о шпионских программах и удалённом доступе</string>
+    <string name="exposure_alert_switch">Оповещать меня</string>
+    <string name="exposure_alert_switch_desc">Сообщает, когда приложение получает специальные возможности, доступ к уведомлениям, права администратора устройства или становится клавиатурой, а также когда устанавливается приложение для демонстрации экрана или известное сталкерское ПО.</string>
+    <string name="exposure_check_now">Проверить сейчас</string>
+    <string name="exposure_last_check">Последняя проверка: %1$s</string>
+    <string name="exposure_never_checked">Ещё не проверялось</string>
+    <string name="exposure_checking">Проверка…</string>
+    <string name="exposure_nothing_new">С последней проверки ничего нового.</string>
+    <string name="exposure_new_found">Новое с последней проверки: %1$s. Подробности — в разделе «Кто может подсмотреть».</string>
+    <string name="exposure_stalker">Сверять со списком сталкерского ПО</string>
+    <string name="exposure_stalker_desc">Сравнивает ваши приложения с открытым списком сталкерского ПО (загружается с github.com)</string>
+    <string name="exposure_stalker_updated">Список загружен %2$s, записей: %1$d. Нажмите, чтобы загрузить его заново и проверить.</string>
+    <string name="exposure_stalker_confirm">Shelter загрузит с github.com открытый список ассоциации Echap и сравнит его с приложениями на этом телефоне — по названию и по сертификату подписи. Ничего о вашем телефоне не отправляется. Список сохраняется, чтобы оповещение могло потом пользоваться им без интернета.</string>
+    <string name="exposure_stalker_go">Загрузить и проверить</string>
+    <string name="exposure_stalker_running">Загрузка списка и проверка приложений…</string>
+    <string name="exposure_stalker_clean">Ни одного вашего приложения нет в списке сталкерского ПО. Проверено записей: %1$d.</string>
+    <string name="exposure_stalker_found">В списке сталкерского ПО: %1$s.\n\nЕсли удалить приложение, тот, кто его установил, может об этом узнать. Если вам может грозить опасность, сначала поговорите со службой помощи.</string>
+    <string name="exposure_list_failed">Не удалось загрузить список: %1$s</string>
+    <string name="exposure_events">Сообщать приложениям автоматизации о находках</string>
+    <string name="exposure_events_desc">Приложения автоматизации, например MacroDroid, получают событие с названием каждой новой находки, а по запросу — и названия найденного сталкерского ПО. Если выключено, они узнают только количество находок.</string>
+    <string name="exposure_events_confirm">События автоматизации — это сообщения, которые может получить любое приложение на телефоне, в том числе шпионское. Если это включено, найденное приложение может узнать, что Shelter его нашёл, и предупредить того, кто его установил.\n\nВключайте, только если автоматизация должна реагировать на название находки.</string>
+    <string name="exposure_alert_note">Оповещения — это уведомления: их может увидеть любой, у кого в руках ваш телефон. Приложения из списка сталкерского ПО проверяются, только после того как вы хотя бы раз загрузите список.</string>
+    <string name="exposure_alert_channel">Оповещения безопасности</string>
+    <string name="exposure_alert_open">Открыть Shelter</string>
+    <string name="exposure_alert_a11y_title">%1$s теперь может видеть ваш экран и управлять им</string>
+    <string name="exposure_alert_a11y_text">Приложение получило доступ к специальным возможностям, а он распространяется и на рабочие приложения. Если вы не включали это сами, откройте настройки специальных возможностей и выключите его.</string>
+    <string name="exposure_alert_listener_title">%1$s теперь может читать ваши уведомления</string>
+    <string name="exposure_alert_listener_text">Доступ к уведомлениям открывает текст всех уведомлений, в том числе рабочих, если Shelter их не скрывает. Если вы это не разрешали, выключите доступ.</string>
+    <string name="exposure_alert_admin_title">%1$s теперь приложение администратора устройства</string>
+    <string name="exposure_alert_admin_text">Приложения администратора устройства могут блокировать телефон, видеть неудачные попытки разблокировки и не давать себя удалить. Этим пользуются шпионские программы. Если вы это не настраивали, отключите приложение в разделе «Приложения администратора устройства».</string>
+    <string name="exposure_alert_ime_title">Новая клавиатура: %1$s</string>
+    <string name="exposure_alert_ime_text">Клавиатура видит всё, что вы на ней набираете. Если вы её не добавляли, выключите её в настройках клавиатуры.</string>
+    <string name="exposure_alert_remote_title">Установлено приложение для демонстрации экрана: %1$s</string>
+    <string name="exposure_alert_remote_text">Приложения удалённого доступа позволяют другому человеку видеть этот телефон или управлять им. Ни банку, ни службе поддержки это не нужно — об этом просят мошенники. Если кто-то по телефону сказал вам его установить, положите трубку и удалите приложение.</string>
+    <string name="exposure_alert_stalker_title">%1$s — известное сталкерское ПО</string>
+    <string name="exposure_alert_stalker_text">Приложение есть в открытом списке сталкерского ПО как %1$s. Если его удалить, тот, кто его установил, может об этом узнать: если вам может грозить опасность, сначала поговорите со службой помощи.</string>
+    <string name="exposure_alert_hidden">У приложения нет значка на главном экране — так прячутся шпионские программы.</string>
+
+    <!-- Защита клавиатуры -->
+    <string name="exposure_kb">Защита клавиатуры</string>
+    <string name="exposure_kb_current">Рабочая клавиатура</string>
+    <string name="exposure_kb_none">В рабочем профиле пока не включена ни одна клавиатура</string>
+    <string name="exposure_kb_online">%1$s, есть доступ в интернет</string>
+    <string name="exposure_kb_offline">%1$s, нет доступа в интернет</string>
+    <string name="exposure_kb_guard">Только разрешённые клавиатуры</string>
+    <string name="exposure_kb_guard_desc">В рабочем профиле можно пользоваться только выбранными вами клавиатурами. Встроенные клавиатуры телефона разрешены всегда.</string>
+    <string name="exposure_kb_allowed">Разрешённые клавиатуры</string>
+    <string name="exposure_kb_allowed_desc">Выбрать, какими клавиатурами могут пользоваться рабочие приложения</string>
+    <string name="exposure_kb_pick_title">Разрешены помимо встроенных (%1$s)</string>
+    <string name="exposure_kb_has_internet">с интернетом</string>
+    <string name="exposure_kb_no_others">Других клавиатур в рабочем профиле нет. Когда защита включена, там можно пользоваться только встроенными клавиатурами телефона (%1$s), а клавиатура, установленная позже, будет недоступна, пока вы её не разрешите.</string>
+    <string name="exposure_kb_guard_apply">Применить</string>
+    <string name="exposure_kb_guard_failed">Эти клавиатуры включены в рабочем профиле, поэтому Android требует их разрешить. Сначала выключите их там или разрешите: %1$s</string>
+    <string name="exposure_kb_open_settings">Открыть настройки клавиатуры</string>
+    <string name="exposure_kb_note">Большинство облачных клавиатур отправляют набранный текст на свои серверы. Клавиатура без доступа в интернет оставляет рабочий ввод на телефоне. Нажмите «Рабочая клавиатура», чтобы выбрать, какой клавиатурой пользуются рабочие приложения.</string>
+
+    <!-- ИИ и трансляция экрана -->
+    <string name="exposure_ai">ИИ и трансляция экрана</string>
+    <string name="exposure_ai_assist">Скрыть рабочие экраны от ассистентов</string>
+    <string name="exposure_ai_assist_desc">«Обвести и найти» и ассистенты не могут прочитать то, что показывает рабочее приложение. Скриншоты по-прежнему работают.</string>
+    <string name="exposure_ai_capture">Умные функции системы не читают экран</string>
+    <string name="exposure_ai_capture_desc">Встроенный ИИ Android на устройстве не получает содержимое рабочих приложений.</string>
+    <string name="exposure_ai_suggestions">Без подсказок с рабочих экранов</string>
+    <string name="exposure_ai_suggestions_desc">Подсказки на основе того, что на экране (например, текста на картинках), в рабочих приложениях выключены.</string>
+    <string name="exposure_ai_notif_stream">Не транслировать рабочие уведомления</string>
+    <string name="exposure_ai_notif_stream_desc">Рабочие уведомления не отправляются на ноутбук или Chromebook, связанный с этим телефоном.</string>
+    <string name="exposure_ai_app_stream">Не транслировать рабочие приложения</string>
+    <string name="exposure_ai_app_stream_desc">Рабочие приложения нельзя открыть на ноутбуке или Chromebook, связанном с этим телефоном.</string>
+    <string name="exposure_ai_functions">Не пускать ИИ-агентов в рабочие приложения</string>
+    <string name="exposure_ai_functions_desc">ИИ-агенты в личном профиле не могут пользоваться действиями, которые рабочие приложения предлагают ИИ-агентам.</string>
+    <string name="exposure_a11y_lock">Блокировка спецвозможностей</string>
+    <string name="exposure_a11y_lock_desc">Нигде на телефоне нельзя включить новую службу специальных возможностей, кроме системных. Такая служба нужна шпионским программам, банковским троянам и некоторым ИИ-агентам.</string>
+    <string name="exposure_a11y_lock_none_on">Сейчас не включена ни одна несистемная служба специальных возможностей.</string>
+    <string name="exposure_a11y_lock_some_on">Эти останутся разрешены, потому что сейчас включены: %1$s.</string>
+    <string name="exposure_a11y_lock_confirm">Android применяет эту блокировку ко всему телефону, включая личный профиль: приложение, установленное позже (например, менеджер паролей, приложение для жестов или автоматизации), не получит специальные возможности, пока вы не выключите блокировку здесь.\n\n%1$s</string>
+    <string name="exposure_a11y_lock_failed">Android отказался включать блокировку: включённой службы специальных возможностей не было в списке. Выключите ненужные службы и попробуйте снова.</string>
+    <string name="exposure_ai_note">Каждый переключатель действует только на рабочие приложения (блокировка спецвозможностей — на весь телефон). Если запретить умные функции системы, Android также перестанет проверять рабочие приложения на мошенничество.</string>
+
+    <!-- Самопроверка -->
+    <string name="exposure_yourself">Самопроверка</string>
+    <string name="exposure_leaks">Проверка утечек</string>
+    <string name="exposure_leaks_desc">Где Shelter или рабочий профиль выдают себя, и как это исправить</string>
+    <string name="exposure_plan">План безопасности</string>
+    <string name="exposure_plan_desc">Пошаговый список для более безопасного пространства, когда кто-то может следить за вашим телефоном</string>
+
+    <!-- Проверка утечек -->
+    <string name="exposure_leaks_intro">По каким признакам человек, который смотрит в этот телефон, может понять, что здесь есть Shelter или рабочий профиль. В каждой строке видно, как обстоят дела сейчас; нажмите на строку, которая выдаёт, чтобы это исправить.</string>
+    <string name="exposure_fine">В порядке</string>
+    <string name="exposure_gives_away">Выдаёт</string>
+    <string name="exposure_leaks_screen">На главном экране</string>
+    <string name="exposure_leak_icon">Значок Shelter</string>
+    <string name="exposure_leak_icon_ok">Shelter замаскирован на главном экране</string>
+    <string name="exposure_leak_icon_bad">На главном экране видны название и значок Shelter. Нажмите, чтобы замаскировать его под работающий калькулятор.</string>
+    <string name="exposure_leak_lock">Открытие Shelter</string>
+    <string name="exposure_leak_lock_ok">Перед открытием Shelter просит разблокировку</string>
+    <string name="exposure_leak_lock_bad">Любой, у кого в руках телефон, может открыть Shelter и увидеть ваши рабочие приложения. Нажмите, чтобы добавить блокировку.</string>
+    <string name="exposure_leak_widgets">Виджеты Shelter</string>
+    <string name="exposure_leak_widgets_ok">На главном экране нет виджетов Shelter</string>
+    <plurals name="exposure_leak_widgets_bad">
+        <item quantity="one">%d виджет Shelter на главном экране показывает рабочие приложения или режимы</item>
+        <item quantity="few">%d виджета Shelter на главном экране показывают рабочие приложения или режимы</item>
+        <item quantity="many">%d виджетов Shelter на главном экране показывают рабочие приложения или режимы</item>
+        <item quantity="other">%d виджета Shelter на главном экране показывают рабочие приложения или режимы</item>
+    </plurals>
+    <string name="exposure_leak_widgets_fix">Нажмите и удерживайте каждый виджет Shelter на главном экране и удалите его. Рабочие приложения останутся на месте.</string>
+    <string name="exposure_leak_shortcuts">Ярлыки рабочих приложений</string>
+    <string name="exposure_leak_shortcuts_ok">На главном экране нет ярлыков рабочих приложений</string>
+    <plurals name="exposure_leak_shortcuts_bad">
+        <item quantity="one">%d ярлык рабочего приложения на главном экране</item>
+        <item quantity="few">%d ярлыка рабочих приложений на главном экране</item>
+        <item quantity="many">%d ярлыков рабочих приложений на главном экране</item>
+        <item quantity="other">%d ярлыка рабочих приложений на главном экране</item>
+    </plurals>
+    <string name="exposure_leak_shortcuts_fix">Нажмите и удерживайте каждый ярлык на главном экране и удалите его. Приложения останутся в рабочем профиле.</string>
+    <string name="exposure_leak_apps">Рабочие приложения в меню приложений</string>
+    <string name="exposure_leak_apps_ok">Все рабочие приложения заморожены, поэтому их не видно ни в меню приложений, ни в поиске</string>
+    <plurals name="exposure_leak_apps_bad">
+        <item quantity="one">%d рабочее приложение не заморожено, поэтому видно в меню приложений и в поиске</item>
+        <item quantity="few">%d рабочих приложения не заморожены, поэтому видны в меню приложений и в поиске</item>
+        <item quantity="many">%d рабочих приложений не заморожены, поэтому видны в меню приложений и в поиске</item>
+        <item quantity="other">%d рабочих приложения не заморожены, поэтому видны в меню приложений и в поиске</item>
+    </plurals>
+    <string name="exposure_leak_apps_fix">Заморозить сейчас все приложения, которые вы установили в рабочем профиле? Они исчезнут из меню приложений, пока вы не разморозите их в Shelter. Автозаморозка может делать это каждый раз, когда вы выходите из приложения.</string>
+    <string name="exposure_freeze_all">Заморозить все</string>
+    <string name="exposure_leaks_notifications">Уведомления</string>
+    <string name="exposure_leak_lockscreen">Рабочие уведомления на экране блокировки</string>
+    <string name="exposure_leak_lockscreen_ok">Экран блокировки показывает, что что-то пришло, но не что именно</string>
+    <string name="exposure_leak_lockscreen_bad">Экран блокировки показывает текст рабочих уведомлений. Нажмите, чтобы скрыть его.</string>
+    <string name="exposure_leak_relay">Копии рабочих уведомлений</string>
+    <string name="exposure_leak_relay_ok">Рабочие уведомления остаются в рабочем профиле</string>
+    <string name="exposure_leak_relay_bad">Shelter копирует рабочие уведомления в личный профиль, где их могут прочитать личные приложения. Нажмите, чтобы остановить копирование.</string>
+    <string name="exposure_leak_own">Собственные уведомления Shelter</string>
+    <string name="exposure_leak_own_off">Shelter не показывает уведомлений</string>
+    <string name="exposure_leak_own_on">Shelter может показывать уведомления (обновления, оповещения, коды). Нажмите, чтобы выбрать, как они выглядят на экране блокировки.</string>
+    <string name="exposure_leaks_shared">Общее с личным профилем</string>
+    <string name="exposure_leak_screenshots">Рабочие скриншоты</string>
+    <string name="exposure_leak_screenshots_ok">Скриншоты рабочих приложений остаются в рабочем профиле</string>
+    <string name="exposure_leak_screenshots_bad">Скриншоты рабочих приложений копируются в вашу личную галерею. Нажмите, чтобы выключить копирование.</string>
+    <string name="exposure_leak_screenshots_fix">Выключите «%1$s»</string>
+    <string name="exposure_leak_callerid">Имена при входящих звонках</string>
+    <string name="exposure_leak_callerid_ok">При звонках не видны имена, сохранённые только в рабочем профиле</string>
+    <string name="exposure_leak_callerid_bad">При входящих звонках видны имена рабочих контактов. Нажмите, чтобы скрыть их.</string>
+    <string name="exposure_leak_search">Рабочие контакты в личных приложениях</string>
+    <string name="exposure_leak_search_ok">Личные приложения не могут найти рабочие контакты</string>
+    <string name="exposure_leak_search_bad">Личные приложения (телефон, сообщения) могут найти рабочие контакты. Нажмите, чтобы запретить это.</string>
+    <string name="exposure_leak_search_done">Готово. Личные приложения больше не могут искать рабочие контакты.</string>
+    <string name="exposure_leaks_cannot">Что Android показывает всегда</string>
+    <string name="exposure_leaks_cannot_desc">Этого Shelter скрыть не может: вкладка «Рабочие» или значки портфеля в меню приложений, пока рабочие приложения не заморожены, плитка «Рабочие приложения» в быстрых настройках, рабочий профиль в настройках телефона (аккаунты, хранилище, батарея) и портфель на рабочих уведомлениях. Если приостановить рабочий профиль, большая часть этого скрыта, пока длится пауза.</string>
+
+    <!-- План безопасности -->
+    <string name="exposure_plan_intro">Шаги, чтобы устроить более безопасное пространство в рабочем профиле, пока кто-то может следить за личным профилем. Что может, Shelter проверяет сам; остальное отмечайте по ходу дела.</string>
+    <string name="exposure_plan_caution">Удаление шпионской программы или смена настроек могут насторожить того, кто за вами следит. Службы помощи советуют сначала составить план вместе с ними. В экстренном случае звоните по местному номеру экстренных служб.</string>
+    <string name="exposure_plan_done">Готово</string>
+    <string name="exposure_plan_todo">Сделать</string>
+    <string name="exposure_plan_mark_done">Отметить как сделанное</string>
+    <string name="exposure_plan_mark_todo">Ещё не сделано</string>
+    <string name="exposure_plan_lock">Блокировка</string>
+    <string name="exposure_plan_own_lock">Свой PIN-код</string>
+    <string name="exposure_plan_own_lock_why">У рабочего профиля своя блокировка, не такая, как у телефона, поэтому знать PIN-код телефона недостаточно</string>
+    <string name="exposure_plan_lockscreen">Ничего на экране блокировки</string>
+    <string name="exposure_plan_lockscreen_why">Пока телефон заблокирован, рабочие уведомления не показывают свой текст</string>
+    <string name="exposure_plan_listeners">Никто не читает уведомления</string>
+    <string name="exposure_plan_listeners_why">Личные приложения с доступом к уведомлениям не могут читать рабочие уведомления</string>
+    <string name="exposure_plan_hide">Быстро спрятать</string>
+    <string name="exposure_plan_hide_why">Вы знаете, как быстро скрыть профиль</string>
+    <string name="exposure_plan_hide_how">Выберите способ и попробуйте его сейчас: плитка «Рабочие приложения» в быстрых настройках приостанавливает весь профиль; встряхивание замораживает рабочие приложения; маскировка под калькулятор скрывает сам Shelter.</string>
+    <string name="exposure_plan_hide_open">Маскировка и встряхивание</string>
+    <string name="exposure_plan_watch">Кто следит</string>
+    <string name="exposure_plan_spyware">Проверить на шпионские программы</string>
+    <string name="exposure_plan_spyware_ok">Ни одно несистемное приложение не может подсмотреть из личного профиля</string>
+    <plurals name="exposure_plan_spyware_some">
+        <item quantity="one">%d личное приложение может подсмотреть. Посмотрите, прежде чем что-то менять.</item>
+        <item quantity="few">%d личных приложения могут подсмотреть. Посмотрите, прежде чем что-то менять.</item>
+        <item quantity="many">%d личных приложений могут подсмотреть. Посмотрите, прежде чем что-то менять.</item>
+        <item quantity="other">%d личных приложения могут подсмотреть. Посмотрите, прежде чем что-то менять.</item>
+    </plurals>
+    <string name="exposure_plan_location">Передача местоположения</string>
+    <string name="exposure_plan_location_why">Никто не следит за вашим местоположением через личный профиль</string>
+    <string name="exposure_plan_location_how">Проверьте, кто видит, где вы: передачу геоданных в Google Картах, «Найти устройство» и другие семейные и следящие приложения, а также общие аккаунты, которые хранят историю местоположений. Если это выключить, это могут заметить: решайте с учётом своего плана.</string>
+    <string name="exposure_plan_accounts_title">Аккаунты</string>
+    <string name="exposure_plan_accounts">Новые аккаунты</string>
+    <string name="exposure_plan_accounts_why">Профиль использует аккаунты, о которых знаете только вы</string>
+    <string name="exposure_plan_accounts_how">Создайте новый почтовый аккаунт с паролем, которого больше никто не знает, и добавьте его только в рабочем профиле. Используйте его для приложений там и включите двухэтапный вход с тем, что есть только у вас.</string>
+    <string name="exposure_plan_cloud">Без общего облака</string>
+    <string name="exposure_plan_cloud_why">Фото, сообщения и резервные копии профиля не попадают в общий аккаунт</string>
+    <string name="exposure_plan_cloud_how">Не входите в профиле в общий семейный аккаунт или аккаунт партнёра и не сохраняйте резервные копии рабочих приложений в аккаунт, который может открыть кто-то ещё. Shelter держит резервное копирование рабочего профиля в Android выключенным, пока вы сами его не включите.</string>
+    <string name="exposure_plan_help">Помощь</string>
+    <string name="exposure_plan_support">Поговорите с тем, кто может помочь</string>
+    <string name="exposure_plan_support_why">Служба помощи знает, что безопасно в вашей ситуации</string>
+    <string name="exposure_plan_support_how">Консультанты помогают составить план цифровой безопасности, разобраться со шпионскими программами и знают, что делать, если их удаление может ухудшить положение. У проекта Safety Net организации NNEDV есть план, с которого можно начать.</string>
+    <string name="exposure_plan_support_open">Открыть руководство</string>
+    <string name="exposure_plan_support_note">Руководство откроется в браузере, историю которого могут видеть другие. Чтобы сохранить это в тайне, введите адрес в браузере внутри рабочего профиля: %1$s</string>
+
+    <!-- Пароли и ключи доступа -->
+    <string name="exposure_pw">Пароли и ключи доступа</string>
+    <string name="exposure_pw_autofill">Разрешить менеджерам паролей заполнять рабочие приложения</string>
+    <string name="exposure_pw_autofill_desc">Выключите, чтобы полностью убрать автозаполнение из рабочего профиля.</string>
+    <string name="exposure_pw_passkeys">Сервисы ключей доступа и паролей</string>
+    <string name="exposure_pw_any">В рабочем профиле можно использовать любой сервис</string>
+    <string name="exposure_pw_only">Только %1$s и встроенный сервис телефона</string>
+    <string name="exposure_pw_only_system">Только встроенный сервис телефона</string>
+    <string name="exposure_pw_blocked">Заблокированы: %1$s</string>
+    <string name="exposure_pw_mode_any">Любой сервис</string>
+    <string name="exposure_pw_mode_only">Только выбранные (и встроенный)</string>
+    <string name="exposure_pw_mode_block">Блокировать выбранные</string>
+    <string name="exposure_pw_pick_only">Разрешённые сервисы</string>
+    <string name="exposure_pw_pick_block">Заблокированные сервисы</string>
+    <string name="exposure_pw_none_installed">В рабочем профиле не установлено других сервисов. Разрешить только встроенный сервис телефона?</string>
+    <string name="exposure_pw_none_to_block">В рабочем профиле не установлено ни одного сервиса, блокировать нечего.</string>
+    <string name="exposure_pw_settings">Служба автозаполнения рабочего профиля</string>
+    <string name="exposure_pw_settings_desc">Выберите менеджер паролей для рабочих приложений</string>
+
+    <!-- Локальная сеть -->
+    <string name="exposure_ln">Локальная сеть</string>
+    <string name="exposure_ln_switch">Не пускать рабочие приложения в домашнюю сеть</string>
+    <string name="exposure_ln_switch_desc">Рабочие приложения не смогут находить устройства в вашей сети Wi-Fi (камеры, телевизоры, принтеры) и связываться с ними. Касается приложений, которые просят разрешение Android 17 на доступ к локальной сети, сейчас и в будущем.</string>
+    <string name="exposure_ln_count">Отказано приложениям: %1$d</string>
+
+    <!-- Рабочие контакты -->
+    <string name="exposure_contacts">Рабочие контакты</string>
+    <string name="exposure_contacts_search">Личные приложения могут искать рабочие контакты</string>
+    <string name="exposure_contacts_search_desc">Телефон и сообщения в личном профиле могут находить контакты, сохранённые в рабочем профиле.</string>
+    <string name="exposure_contacts_callerid">Показывать рабочие имена при входящих звонках</string>
+    <string name="exposure_contacts_callerid_desc">При звонках видны имена, сохранённые только в рабочем профиле.</string>
+    <string name="exposure_contacts_car">Передавать рабочие контакты в автомобиль</string>
+    <string name="exposure_contacts_car_desc">Автомобильные системы и другие устройства Bluetooth могут читать рабочие контакты.</string>
+    <string name="exposure_contacts_apps">Исключения для отдельных приложений</string>
+    <string name="exposure_contacts_search_apps">Кому поиск разрешён всё равно</string>
+    <string name="exposure_contacts_search_apps_desc">Пока поиск выключен, эти личные приложения всё равно могут искать рабочие контакты</string>
+    <string name="exposure_contacts_callerid_apps">Кому имена разрешены всё равно</string>
+    <string name="exposure_contacts_callerid_apps_desc">Пока имена при звонках выключены, эти личные приложения всё равно могут их показывать</string>
+    <string name="exposure_contacts_apps_some">Всё равно разрешено: %1$s</string>
+    <string name="exposure_contacts_apps_note">Выберите приложение для звонков, чтобы видеть рабочие имена при звонках, и приложение для звонков или сообщений, чтобы находить рабочие контакты. Исключения действуют, только пока выключен нужный переключатель: поиск или имена при звонках.</string>
+    <string name="exposure_phone_app">приложение для звонков</string>
+    <string name="exposure_sms_app">приложение для сообщений</string>
+    <string name="exposure_no_personal_apps">Личные приложения не найдены.</string>
+    <string name="exposure_leak_callerid_some">Рабочие имена при звонках показывают только выбранные вами приложения: %1$s</string>
+    <string name="exposure_leak_search_some">Рабочие контакты могут находить только выбранные вами приложения: %1$s</string>
+
+    <!-- Замаскированные уведомления -->
+    <string name="exposure_disguise">Замаскированные уведомления</string>
+    <string name="exposure_disguise_apps">Какие приложения маскировать</string>
+    <string name="exposure_disguise_apps_desc">Выберите рабочие приложения, уведомления которых будут говорить только «Новое сообщение»</string>
+    <string name="exposure_disguise_title">Новое сообщение</string>
+    <string name="exposure_disguise_channel">Замаскированные уведомления</string>
+    <string name="exposure_disguise_channel_quiet">Замаскированные уведомления, без звука</string>
+    <string name="exposure_disguise_access">Дайте Shelter доступ к уведомлениям</string>
+    <string name="exposure_disguise_access_desc">Он нужен Shelter в рабочем профиле, чтобы подменять эти уведомления. До тех пор они показываются как есть.</string>
+    <string name="exposure_disguise_post">Разрешите Shelter показывать уведомления в рабочем профиле</string>
+    <string name="exposure_disguise_post_desc">Shelter сам показывает нейтральные копии. Пока это не разрешено, уведомления показываются как есть.</string>
+    <string name="exposure_disguise_note">Shelter заменяет каждое уведомление этих приложений нейтральным «Новое сообщение», которое открывает то же место. Постоянные уведомления, звонки и будильники остаются как есть. У копии нет кнопок ответа, и она не попадает в личный профиль, на часы или в историю. Приложения, которые вы заглушили или отправили в сводку, обрабатываются там. Ничего не теряется: если Shelter не может показать копию, уведомление остаётся как пришло.</string>
+
+    <!-- Кто может подсмотреть: верхняя карточка -->
+    <string name="exposure_lead">Узнайте, какие приложения могут заглянуть в рабочие, и закройте лазейки.</string>
+    <plurals name="exposure_status_n">
+        <item quantity="one">%d приложение может подсмотреть</item>
+        <item quantity="few">%d приложения могут подсмотреть</item>
+        <item quantity="many">%d приложений могут подсмотреть</item>
+        <item quantity="other">%d приложения могут подсмотреть</item>
+    </plurals>
+    <string name="exposure_status_none">Никто не может подсмотреть</string>
+    <string name="exposure_hero_see">Показать</string>
+    <string name="exposure_yourself_status">Проверка утечек и план безопасности</string>
+
+    <!-- Кто может подсмотреть: короткие тексты строк -->
+    <plurals name="exposure_check_some_short">
+        <item quantity="one">%d личное приложение может подсмотреть</item>
+        <item quantity="few">%d личных приложения могут подсмотреть</item>
+        <item quantity="many">%d личных приложений могут подсмотреть</item>
+        <item quantity="other">%d личных приложения могут подсмотреть</item>
+    </plurals>
+    <string name="exposure_alert_switch_desc_short">Сообщает о новых лазейках и шпионских программах</string>
+    <string name="exposure_stalker_short">Проверка на сталкерское ПО</string>
+    <string name="exposure_stalker_desc_short">Сравнивает ваши приложения с открытым списком сталкерского ПО</string>
+    <plurals name="exposure_stalker_updated_short">
+        <item quantity="one">Список загружен %2$s · %1$d запись</item>
+        <item quantity="few">Список загружен %2$s · %1$d записи</item>
+        <item quantity="many">Список загружен %2$s · %1$d записей</item>
+        <item quantity="other">Список загружен %2$s · %1$d записи</item>
+    </plurals>
+    <string name="exposure_events_short">Сообщать названия автоматизации</string>
+    <string name="exposure_events_desc_short">Автоматизация узнаёт название каждой находки, иначе — только их число</string>
+    <string name="exposure_scam_switch_desc_short">Прячет рабочие приложения от показа экрана, блокирует установки извне</string>
+    <string name="exposure_banking_freeze_desc_short">Если вас торопят открыть банк, пока видят ваш экран</string>
+    <string name="exposure_kb_guard_desc_short">Рабочим приложениям доступны только выбранные клавиатуры</string>
+    <string name="exposure_a11y_lock_desc_short">Никаких новых служб специальных возможностей на всём телефоне</string>
+    <string name="exposure_ai_capture_short">Умные функции не читают экран</string>
+    <string name="exposure_ai_functions_short">Не пускать ИИ-агентов</string>
+    <string name="exposure_ai_assist_desc_short">«Обвести и найти» и ассистенты не читают рабочие приложения</string>
+    <string name="exposure_ai_capture_desc_short">ИИ Android на устройстве ничего не получает от рабочих приложений</string>
+    <string name="exposure_ai_suggestions_desc_short">Без подсказок по содержимому рабочих приложений</string>
+    <string name="exposure_ai_notif_stream_desc_short">Рабочие уведомления не попадают на связанный ноутбук</string>
+    <string name="exposure_ai_app_stream_desc_short">Рабочие приложения не открываются на связанном ноутбуке</string>
+    <string name="exposure_ai_functions_desc_short">ИИ-агенты личного профиля не используют функции рабочих приложений</string>
+    <string name="exposure_disguise_access_desc_short">Нужен, чтобы заменять эти уведомления нейтральными</string>
+    <string name="exposure_disguise_post_short">Разрешить уведомления Shelter</string>
+    <string name="exposure_disguise_post_desc_short">Нужно, чтобы показывать нейтральные копии</string>
+    <string name="exposure_leaks_desc_short">Где Shelter или рабочий профиль выдают себя</string>
+    <string name="exposure_plan_desc_short">Список шагов на случай, если за телефоном следят</string>
+    <string name="exposure_pw_autofill_short">Автозаполнение в рабочем профиле</string>
+    <string name="exposure_pw_settings_short">Рабочая служба автозаполнения</string>
+    <string name="exposure_ln_switch_short">Закрыть домашнюю сеть от рабочих</string>
+    <string name="exposure_ln_switch_desc_short">Рабочие приложения не видят камеры, телевизоры и принтеры по Wi-Fi</string>
+    <string name="exposure_contacts_search_short">Личный поиск рабочих контактов</string>
+    <string name="exposure_contacts_search_desc_short">Личные телефон и сообщения находят рабочие контакты</string>
+    <string name="exposure_contacts_callerid_short">Рабочие имена при звонках</string>
+    <string name="exposure_contacts_search_apps_desc_short">Личные приложения, которые всё равно могут искать</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">Личные приложения, которые всё равно могут показывать имена</string>
+
+    <!-- Кто может подсмотреть: полный список -->
+    <string name="exposure_check_lead">Приложения, которые могут заглянуть в рабочие, и как закрыть каждую лазейку.</string>
+    <string name="exposure_fix_listeners_short">Скрыть рабочие уведомления</string>
+    <string name="exposure_fix_listeners_desc_short">Личные приложения больше не читают рабочие уведомления</string>
+    <string name="exposure_screen_block_short">Запрет захвата рабочих экранов</string>
+    <string name="exposure_widgets_short">Рабочие виджеты в лаунчере</string>
+    <string name="exposure_contacts_state_short">Поиск: %1$s · Имена звонящих: %2$s · Авто: %3$s</string>
+    <string name="exposure_door_remote_desc_short">Позволяет другому человеку видеть телефон или управлять им</string>
+
+    <!-- Проверка утечек -->
+    <string name="exposure_leaks_lead">По каким признакам человек с вашим телефоном в руках может понять, что тут есть Shelter.</string>
+    <plurals name="exposure_leaks_status_n">
+        <item quantity="one">%d признак выдаёт Shelter</item>
+        <item quantity="few">%d признака выдают Shelter</item>
+        <item quantity="many">%d признаков выдают Shelter</item>
+        <item quantity="other">%d признака выдают Shelter</item>
+    </plurals>
+    <string name="exposure_leaks_status_none">Ничто не выдаёт Shelter</string>
+    <string name="exposure_leak_lockscreen_short">Уведомления на экране блокировки</string>
+    <string name="exposure_leak_icon_bad_short">На главном экране видны название и значок Shelter</string>
+    <string name="exposure_leak_lock_bad_short">Любой, у кого в руках телефон, может открыть Shelter</string>
+    <string name="exposure_leak_lockscreen_bad_short">Экран блокировки показывает текст рабочих уведомлений</string>
+    <string name="exposure_leak_relay_bad_short">Личные приложения могут читать копии рабочих уведомлений</string>
+    <string name="exposure_leak_own_on_short">Shelter может показывать уведомления: обновления, оповещения, коды</string>
+    <string name="exposure_leak_screenshots_bad_short">Рабочие скриншоты копируются в вашу личную галерею</string>
+    <string name="exposure_leak_callerid_bad_short">При входящих звонках видны имена рабочих контактов</string>
+    <string name="exposure_leak_search_bad_short">Личные приложения могут найти рабочие контакты</string>
+    <string name="exposure_leak_apps_ok_short">Все рабочие приложения заморожены и не видны в меню приложений</string>
+    <plurals name="exposure_leak_apps_bad_short">
+        <item quantity="one">%d рабочее приложение не заморожено и видно в меню приложений</item>
+        <item quantity="few">%d рабочих приложения не заморожены и видны в меню приложений</item>
+        <item quantity="many">%d рабочих приложений не заморожены и видны в меню приложений</item>
+        <item quantity="other">%d рабочих приложения не заморожены и видны в меню приложений</item>
+    </plurals>
+    <string name="exposure_leaks_cannot_row">Что Shelter не может скрыть</string>
+    <string name="exposure_leaks_cannot_row_desc">Вкладка «Рабочие», значки портфеля, плитка быстрых настроек и прочее</string>
+
+    <!-- План безопасности -->
+    <string name="exposure_plan_lead">Шаги к более безопасному пространству, если кто-то следит за вашим телефоном.</string>
+</resources>

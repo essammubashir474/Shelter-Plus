@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: روزمرہ مددگار (Urdu) -->
+<resources>
+    <string name="life_intro">الگ جگہ کی روزمرہ ضرورتیں: دوسرے WhatsApp کے لیے رابطے، مصروف اوقات، گِگ ورک، گیمز، بچے اور بزرگ رشتہ دار۔</string>
+    <string name="life_remove">ہٹائیں</string>
+    <string name="life_permission_title">اجازت درکار ہے</string>
+    <string name="life_permission_continue">جاری رکھیں</string>
+    <string name="life_permission_denied">اجازت نہیں ملی۔ اگر Android اب نہیں پوچھتا تو ترتیبات، ایپس، Shelter، اجازتیں میں جا کر اجازت دیں۔</string>
+    <string name="life_open_app_settings">اس کی ترتیبات کھولیں (دفتر)</string>
+
+    <!-- رابطے -->
+    <string name="life_contacts">دفتری ایپس کے لیے رابطے</string>
+    <string name="life_contacts_choose">کاپی کرنے کے لیے رابطے چنیں</string>
+    <string name="life_contacts_chosen">چنے گئے: %1$s اور %2$s</string>
+    <plurals name="life_contacts_people">
+        <item quantity="one">%1$d شخص</item>
+        <item quantity="other">%1$d لوگ</item>
+    </plurals>
+    <plurals name="life_contacts_labels">
+        <item quantity="one">%1$d لیبل</item>
+        <item quantity="other">%1$d لیبلز</item>
+    </plurals>
+    <string name="life_contacts_permission">آپ کے چنے ہوئے ذاتی رابطے ہی Shelter پڑھتا ہے، تاکہ انہیں دفتری پروفائل میں کاپی کرے۔ Android آپ سے رابطوں تک رسائی کی اجازت مانگے گا۔</string>
+    <string name="life_contacts_pick_people">لوگ چنیں</string>
+    <string name="life_contacts_pick_labels">پورے لیبل چنیں</string>
+    <string name="life_contacts_search">تلاش کریں</string>
+    <string name="life_contacts_none_found">فون نمبر والا کوئی ذاتی رابطہ نہیں ملا۔</string>
+    <string name="life_contacts_no_labels">آپ کی ایڈریس بک میں کوئی لیبل (گروپ) نہیں۔ اس کے بجائے لوگوں کو ایک ایک کر کے چنیں۔</string>
+    <string name="life_contacts_label_row">%1$s (%2$s)</string>
+    <string name="life_contacts_copy">ابھی کاپی کریں</string>
+    <string name="life_contacts_never">ابھی کاپی نہیں ہوئے</string>
+    <plurals name="life_contacts_state">
+        <item quantity="one">دفتری پروفائل میں %1$d رابطہ، آخری کاپی: %2$s</item>
+        <item quantity="other">دفتری پروفائل میں %1$d رابطے، آخری کاپی: %2$s</item>
+    </plurals>
+    <string name="life_contacts_done">رابطے کاپی ہو گئے: %1$d نئے، %2$d اپ ڈیٹ، %3$d ہٹائے گئے</string>
+    <string name="life_contacts_auto">انہیں اپ ڈیٹ رکھیں</string>
+    <string name="life_contacts_auto_desc">جب آپ Shelter یا یہ صفحہ کھولیں اور آخری کاپی 12 گھنٹے سے پرانی ہو تو دوبارہ کاپی کرتا ہے۔ Shelter کھولے بغیر روزانہ کاپی کے لیے آٹومیشن ایپ استعمال کریں: مینو میں “اس صفحے کی آٹومیشن” میں اس کی کمانڈ ہے۔</string>
+    <string name="life_contacts_remove">کاپیاں ہٹائیں</string>
+    <string name="life_contacts_remove_desc">وہ رابطے حذف کرتا ہے جو Shelter نے دفتری پروفائل میں کاپی کیے۔ آپ کے ذاتی رابطے ویسے ہی رہتے ہیں۔</string>
+    <plurals name="life_contacts_remove_confirm">
+        <item quantity="one">دفتری پروفائل میں Shelter کا کاپی کیا ہوا %1$d رابطہ حذف کریں؟ آپ کے ذاتی رابطے نہیں چھیڑے جائیں گے۔</item>
+        <item quantity="other">دفتری پروفائل میں Shelter کے کاپی کیے ہوئے %1$d رابطے حذف کریں؟ آپ کے ذاتی رابطے نہیں چھیڑے جائیں گے۔</item>
+    </plurals>
+    <string name="life_contacts_privacy">دفتری پروفائل میں دوسرا WhatsApp یا Telegram صرف یہ کاپیاں دیکھتا ہے، آپ کی پوری ایڈریس بک کبھی نہیں۔ نام، نمبر، ای میل پتے اور کمپنی کاپی ہوتے ہیں؛ کچھ بھی فون سے باہر نہیں جاتا۔ کسی کا نشان ہٹائیں تو اگلی بار اس کی کاپی ہٹ جاتی ہے۔</string>
+    <string name="life_contacts_no_permission">دفتری پروفائل میں Shelter خود کو رابطے استعمال کرنے کی اجازت نہیں دے سکا</string>
+    <string name="life_contacts_read_first">پہلے “روزمرہ مددگار” صفحے پر Shelter کو رابطے پڑھنے کی اجازت دیں</string>
+
+    <!-- مصروف اوقات -->
+    <string name="life_busy">دفتری کیلنڈرز کے لیے مصروف اوقات</string>
+    <string name="life_busy_copy">مصروف اوقات ابھی کاپی کریں</string>
+    <string name="life_busy_never">ابھی کاپی نہیں ہوئے</string>
+    <plurals name="life_busy_state">
+        <item quantity="one">دفتری پروفائل میں %1$d مصروف وقت، آخری کاپی: %2$s</item>
+        <item quantity="other">دفتری پروفائل میں %1$d مصروف اوقات، آخری کاپی: %2$s</item>
+    </plurals>
+    <plurals name="life_busy_done">
+        <item quantity="one">%1$d مصروف وقت کاپی ہو گیا</item>
+        <item quantity="other">%1$d مصروف اوقات کاپی ہو گئے</item>
+    </plurals>
+    <string name="life_busy_permission">آپ کے ذاتی کیلنڈر کے ایونٹس کے شروع اور ختم ہونے کے اوقات Shelter پڑھتا ہے (ان کے عنوان، جگہیں یا لوگ کبھی نہیں)، تاکہ دفتری پروفائل میں انہیں “مصروف” دکھائے۔ Android آپ سے کیلنڈر تک رسائی کی اجازت مانگے گا۔</string>
+    <string name="life_busy_options">کیا کاپی کریں</string>
+    <string name="life_busy_options_desc">اگلے %1$d دن، پورے دن کے ایونٹس کے بغیر</string>
+    <string name="life_busy_options_all_day">اگلے %1$d دن، پورے دن کے ایونٹس سمیت</string>
+    <string name="life_busy_days">اگلے %1$d دن</string>
+    <string name="life_busy_all_day_on">پورے دن کے ایونٹس شامل کریں</string>
+    <string name="life_busy_all_day_off">پورے دن کے ایونٹس چھوڑ دیں</string>
+    <string name="life_busy_auto">انہیں اپ ڈیٹ رکھیں</string>
+    <string name="life_busy_auto_desc">جب آپ Shelter یا یہ صفحہ کھولیں اور آخری کاپی 12 گھنٹے سے پرانی ہو تو دوبارہ کاپی کرتا ہے۔ آٹومیشن ایپ انہیں روزانہ کاپی کر سکتی ہے: مینو میں “اس صفحے کی آٹومیشن” میں اس کی کمانڈ ہے۔</string>
+    <string name="life_busy_remove">مصروف اوقات ہٹائیں</string>
+    <string name="life_busy_remove_desc">دفتری پروفائل سے Shelter کا مصروف کیلنڈر حذف کرتا ہے</string>
+    <string name="life_busy_remove_confirm">دفتری پروفائل سے Shelter کا مصروف کیلنڈر اور اس میں سب کچھ حذف کریں؟ آپ کے ذاتی کیلنڈر کو نہیں چھیڑا جائے گا۔</string>
+    <string name="life_busy_privacy">اس فون کی دفتری کیلنڈر ایپ ایک الگ کیلنڈر “ذاتی (مصروف)” دکھاتی ہے، جس میں “مصروف” نام کے بلاکس ہوتے ہیں۔ یہ اسی فون پر رہتا ہے: آپ کی کمپنی کا کیلنڈر سرور اسے نہیں دیکھتا، اس لیے آن لائن آپ کا وقت لینے والے ساتھی بھی نہیں دیکھتے۔</string>
+    <string name="life_busy_calendar_name">ذاتی (مصروف)</string>
+    <string name="life_busy_event_title">مصروف</string>
+    <string name="life_busy_no_permission">دفتری پروفائل میں Shelter خود کو کیلنڈر استعمال کرنے کی اجازت نہیں دے سکا</string>
+    <string name="life_busy_no_calendar">دفتری پروفائل میں کیلنڈر اسٹوریج نہیں ہے (کیلنڈر ایپ نہیں؟)</string>
+    <string name="life_busy_read_first">پہلے “روزمرہ مددگار” صفحے پر Shelter کو کیلنڈر پڑھنے کی اجازت دیں</string>
+
+    <!-- Quick Share -->
+    <string name="life_qs">دفتری ایپس سے Quick Share</string>
+    <string name="life_qs_label">Quick Share (ذاتی کے ذریعے)</string>
+    <string name="life_qs_toggle">شیئر مینو میں Quick Share (ذاتی کے ذریعے)</string>
+    <string name="life_qs_toggle_desc">دفتری ایپس کو شیئر کا ایک آپشن ملتا ہے جو فائلیں ذاتی پروفائل میں بھیج کر وہاں ان کے ساتھ Quick Share کھول دیتا ہے، ایک ہی قدم میں۔</string>
+    <string name="life_qs_desc">دفتری پروفائلز میں Google نے Quick Share بند کر دیا ہے۔ راستے میں فائلیں ذاتی پروفائل کے Shelter فولڈر (Pictures، Movies، Music یا Download) میں کاپی ہوتی ہیں، اور اگر رازداری میں یہ آن ہو تو تصاویر سے ان کا مقام ہٹ جاتا ہے۔</string>
+    <string name="life_qs_missing">اس فون پر Quick Share نہیں ملا۔</string>
+    <string name="life_qs_files_only">شیئر کی گئی چیز میں کوئی فائل نہیں، اور Quick Share صرف فائلیں بھیجتا ہے</string>
+    <string name="life_qs_confirm">کیا %1$s ذاتی پروفائل میں بھیج کر وہاں Quick Share کھولیں؟ کاپیاں ذاتی پروفائل کے Shelter فولڈر میں رہتی ہیں۔</string>
+    <string name="life_qs_refused">کچھ آگے نہیں بھیجا گیا: Shelter صرف وہ فائلیں آگے بھیجتا ہے جو شیئر کرنے والی ایپ خود دے۔</string>
+    <string name="life_qs_some_refused">کچھ چیزیں رہ گئیں: Shelter صرف وہ فائلیں آگے بھیجتا ہے جو شیئر کرنے والی ایپ خود دے۔</string>
+
+    <!-- دو نمبر -->
+    <string name="life_two">دو نمبر، بینک اور UPI ایپس</string>
+    <string name="life_two_open">کسی ایپ کا دوسرا اکاؤنٹ</string>
+    <string name="life_two_open_desc">دوسرا WhatsApp، SMS سے آنے والے کوڈز، دوسرا نمبر، اور SIM جانچنے والی بینک ایپس</string>
+    <string name="life_number">دوسرا نمبر</string>
+    <string name="life_number_guide">دوسرا نمبر کیسے حاصل کریں</string>
+    <string name="life_number_guide_desc">کالز اور SMS دفتری پروفائل میں نہیں جا سکتے۔ یہ طریقے کام کرتے ہیں۔</string>
+    <string name="life_number_text">فون کالز اور SIM کے SMS کو Android ذاتی پروفائل میں رکھتا ہے۔ دفتری پروفائل کا اپنا کوئی نمبر نہیں ہو سکتا، اس لیے دوسرے اکاؤنٹ (WhatsApp، Telegram، Signal) کو کہیں اور سے دوسرا نمبر چاہیے:\n\n1۔ دوسری SIM یا eSIM۔ زیادہ تر فونز میں دو لگ جاتی ہیں۔ دوسرا اکاؤنٹ اسی نمبر سے رجسٹر کریں: کوڈ ذاتی Messages ایپ میں آتا ہے، اور Shelter کا کوڈ ریلے (“دو اکاؤنٹس” صفحے پر “دفتری ایپس کے لیے کوڈز”) اسے دفتری ایپ میں کاپی کرنے دیتا ہے۔\n\n2۔ کسی کالنگ ایپ کا نمبر (آپ کے علاقے میں دستیاب کوئی آن لائن نمبر سروس)، جو دفتری پروفائل میں انسٹال ہو۔ یہ انٹرنیٹ پر کالز اور پیغامات وصول کرتی ہے، اس لیے وہاں کام کرتی ہے۔ کچھ میسنجر ایسے نمبر قبول نہیں کرتے۔\n\n3۔ لینڈ لائن یا کوئی پرانا نمبر جو ابھی بھی آپ کا ہو: ایپ رجسٹر کرتے وقت SMS کے بجائے “مجھے کال کریں” چنیں۔\n\nلینڈ لائن WhatsApp Business بھی استعمال کر سکتا ہے۔ نمبر فعال رکھیں: جسے یہ نمبر آگے ملے، وہ اکاؤنٹ پر قبضہ کر سکتا ہے۔</string>
+
+    <!-- SIM سے جڑنا -->
+    <string name="life_sim">بینک اور UPI ایپس جو SIM جانچتی ہیں</string>
+    <string name="life_sim_intro">کئی UPI، والٹ اور بینک ایپس فون سے SMS بھیج کر آپ کا اکاؤنٹ SIM سے جوڑتی ہیں۔ دفتری پروفائل میں اکثر یہ SMS نہیں جا پاتا، اور سیٹ اپ ناکام ہو جاتا ہے۔</string>
+    <string name="life_sim_blocked">یہ فون دفتری پروفائل کو SMS بھیجنے کی بالکل اجازت نہیں دیتا۔ یہ ایپس ذاتی پروفائل میں رکھیں۔</string>
+    <string name="life_sim_none">دفتری پروفائل کی کوئی ایپ SMS بھیجنے کی اجازت نہیں مانگتی۔</string>
+    <string name="life_sim_links">ان کے SMS ذاتی Messages ایپ سے بھیجیں</string>
+    <string name="life_sim_links_desc">دفتری ایپس کے پیغام، فون، نقشے اور ای میل والے لنکس ذاتی ایپس میں کھلتے ہیں۔ پھر وہ ایپس کام کرتی ہیں جو اپنی جانچ کا SMS بھیجنے کے لیے Messages ایپ سے کہتی ہیں: آپ ذاتی Messages ایپ میں، SIM سے، بھیجیں دباتے ہیں۔</string>
+    <string name="life_sim_known">SMS کے ذریعے آپ کا اکاؤنٹ SIM سے جوڑتی ہے</string>
+    <string name="life_sim_asks">SMS بھیجنے کی اجازت مانگتی ہے</string>
+    <string name="life_sim_status_allowed">دفتری پروفائل میں SMS کی اجازت ہے</string>
+    <string name="life_sim_status_refused">ابھی SMS کی اجازت نہیں</string>
+    <string name="life_sim_status_none">خود SMS کی اجازت نہیں مانگتی (شاید Messages ایپ استعمال کرے)</string>
+    <string name="life_sim_allow">اس ایپ کو SMS کی اجازت دیں</string>
+    <string name="life_sim_allow_confirm">کیا دفتری پروفائل میں %1$s کو SMS بھیجنے اور پڑھنے اور فون کی حالت دیکھنے دیں؟ صرف وہی اجازتیں دی جاتی ہیں جو یہ مانگتی ہے۔ کچھ فونز پر Android پھر بھی دفتری پروفائل میں SMS سے انکار کر سکتا ہے۔</string>
+    <string name="life_sim_allow_result">اجازت ملی: %1$s\nجو Android نے رد کیں: %2$s\n\nایپ کا سیٹ اپ دوبارہ آزمائیں۔ اگر پھر بھی ناکام ہو تو ایپ ذاتی پروفائل میں رکھیں۔</string>
+    <string name="life_sim_keep_personal">اسے ذاتی پروفائل میں رکھیں</string>
+    <string name="life_sim_keep_personal_text">جو بینک ایپس SIM سے جڑتی ہیں، وہ ذاتی پروفائل میں بہترین کام کرتی ہیں، جہاں SIM ہے۔ ذاتی %1$s استعمال کریں اور اس کا اپنا فنگر پرنٹ یا PIN لاک آن کریں۔ دفتری کاپی کو Shelter منجمد کر سکتا ہے تاکہ وہ رکاوٹ نہ بنے۔</string>
+    <string name="life_sim_freeze_copy">دفتری کاپی منجمد کریں</string>
+    <string name="life_sim_why">ایسا کیوں ہوتا ہے</string>
+    <string name="life_sim_why_desc">یہاں Shelter کیا کر سکتا ہے اور کیا نہیں</string>
+    <string name="life_sim_why_text">بینک جانچتا ہے کہ SMS اسی SIM سے گیا جو آپ کے اکاؤنٹ سے جڑی ہے۔ جو ایپس SMS بھیجنے کے لیے Messages ایپ سے کہتی ہیں، وہ دفتری پروفائل سے کام کر سکتی ہیں جب “ان کے SMS ذاتی Messages ایپ سے بھیجیں” آن ہو: پیغام آپ کی ذاتی Messages ایپ میں کھلتا ہے اور آپ بھیجیں دباتے ہیں۔ جو ایپس SMS خود بھیجتی ہیں، انہیں دفتری پروفائل میں SMS کی اجازت چاہیے، جو Shelter دے سکتا ہے، لیکن کچھ فون دفتری پروفائلز کو SMS کی بالکل اجازت نہیں دیتے، اور جو ایپس Android نے خود انسٹال نہیں کیں، انہیں وہ SMS کی اجازتیں نہیں دیتا۔ روٹ کے بغیر اسے کوئی نہیں بدل سکتا۔ ایسی صورت میں ایپ ذاتی پروفائل میں رکھیں۔</string>
+
+    <!-- ڈرائیور سیٹ اپ -->
+    <string name="life_driver">گِگ ورک: ڈرائیور سیٹ اپ</string>
+    <string name="life_driver_intro">رائیڈ اور ڈیلیوری ایپس کو چلتے رہنا، آپ کا مقام جاننا اور زور سے بجنا چاہیے۔ کسی ایپ پر ٹیپ کر کے دیکھیں کہ اس کے الرٹس کو کیا روک سکتا ہے۔</string>
+    <string name="life_driver_none">دفتری پروفائل میں ابھی کوئی ڈرائیور یا ڈیلیوری ایپ نہیں۔ “ڈرائیور ایپ شامل کریں” سے اپنی ایپ شامل کریں۔</string>
+    <string name="life_driver_check_desc">دیکھیں کہ اس کی رائیڈ اور آرڈر کی درخواستوں کو کیا روک سکتا ہے</string>
+    <string name="life_driver_add">ڈرائیور ایپ شامل کریں</string>
+    <string name="life_driver_add_desc">کوئی بھی دفتری ایپ جس سے آپ کام لیتے ہیں</string>
+    <string name="life_driver_warning">کچھ پلیٹ فارم ان اکاؤنٹس کو بلاک کر دیتے ہیں جو ان کی ایپ کی کلون یا دوسری کاپی میں چلیں، یا ایک اکاؤنٹ جو دو فونز پر ہو۔ ہر اکاؤنٹ صرف ایک جگہ استعمال کریں، اور دوسری کاپی پر بھروسا کرنے سے پہلے پلیٹ فارم کے اصول پڑھ لیں۔</string>
+    <string name="life_driver_awake">منجمد یا موقوف نہیں</string>
+    <string name="life_driver_asleep">منجمد یا موقوف: یہ کچھ وصول نہیں کر سکتی</string>
+    <string name="life_driver_no_autofreeze">اسے Shelter کی آٹومیشن کبھی منجمد نہیں کرتی</string>
+    <string name="life_driver_autofreeze">اسے Shelter کی آٹومیشن منجمد کر سکتی ہے (اسکرین بند، ایپ چھوڑنا، فوکس)</string>
+    <string name="life_driver_no_limit">اس کی Shelter میں کوئی یومیہ حد نہیں</string>
+    <string name="life_driver_limit">اس کی Shelter میں یومیہ حد ہے</string>
+    <string name="life_driver_net">بیک گراؤنڈ میں انٹرنیٹ</string>
+    <string name="life_driver_no_net">انٹرنیٹ صرف ایپ کھلی ہونے پر: الرٹس نہیں پہنچ سکتے</string>
+    <string name="life_driver_notifications">اطلاعات کی اجازت ہے</string>
+    <string name="life_driver_no_notifications">اطلاعات کی اجازت نہیں</string>
+    <string name="life_driver_notifications_unused">اطلاعات: یہ ایپ استعمال نہیں کرتی</string>
+    <string name="life_driver_location_always">ہر وقت مقام</string>
+    <string name="life_driver_location_open">مقام صرف ایپ کھلی ہونے پر</string>
+    <string name="life_driver_location">مقام کی اجازت ہے</string>
+    <string name="life_driver_no_location">مقام نہیں</string>
+    <string name="life_driver_battery">بیٹری: محدود نہیں</string>
+    <string name="life_driver_no_battery">بیٹری کی بچت اس کے الرٹس میں دیر کر سکتی ہے</string>
+    <string name="life_driver_checklist_hint">“جو Shelter کر سکے، ٹھیک کریں” اسے جگاتا ہے، اسے کبھی خود بخود منجمد نہیں ہونے دیتا، Shelter کی حدیں ہٹاتا ہے، بیک گراؤنڈ انٹرنیٹ اور اطلاعات کی اجازت دیتا ہے، اور Shizuku چل رہا ہو تو بیٹری کی بچت ہٹاتا ہے۔ ہر وقت مقام اور الرٹ کی آواز آپ خود اس کی ترتیبات (مزید) میں سیٹ کریں، اور Shizuku کے بغیر بیٹری بھی۔</string>
+    <string name="life_driver_battery_needs_shizuku">بیٹری کی بچت بدلنے کے لیے Shizuku درکار ہے: Shizuku شروع کریں اور Shelter کو اجازت دیں</string>
+    <string name="life_driver_battery_failed">بیٹری کی بچت Shizuku سے نہیں بدلی جا سکی: %1$s</string>
+    <string name="life_driver_fix">جو Shelter کر سکے، ٹھیک کریں</string>
+    <string name="life_driver_more">مزید</string>
+    <string name="life_driver_open_location">مقام: ہر وقت اجازت دیں</string>
+    <string name="life_driver_open_battery">بیٹری: غیر محدود</string>
+    <string name="life_driver_open_sound">اس کی درخواستوں کے لیے الگ آواز</string>
+    <string name="life_driver_forget">اسے اس فہرست سے ہٹائیں</string>
+
+    <!-- چھوٹی ٹیم کی کٹ -->
+    <string name="life_kit">چھوٹی ٹیم کی سیٹ اپ کٹ</string>
+    <string name="life_kit_desc">کوئی دکان یا چھوٹی ٹیم ایک کٹ فائل شیئر کرتی ہے (WhatsApp، ای میل یا USB اسٹک سے)۔ اس میں کاروبار کی ایپس اور چند پابندیاں ہوتی ہیں، اور کچھ نہیں: نہ سرور، نہ ایڈمن، اور مالک کبھی فون نہیں دیکھتا۔ نوکری چھوڑنے پر صرف کٹ کی ایپس اپنے ڈیٹا سمیت ہٹتی ہیں، اور صرف وہی پابندیاں ختم ہوتی ہیں جو کٹ نے آن کی تھیں۔</string>
+    <string name="life_kit_make">اپنی ٹیم کے لیے کٹ بنائیں</string>
+    <string name="life_kit_make_desc">دفتری ایپس اور پابندیاں چنیں، ایک چھوٹی فائل محفوظ کریں</string>
+    <string name="life_kit_import">کٹ امپورٹ کریں</string>
+    <string name="life_kit_import_desc">وہ ایپس اور پابندیاں سیٹ اپ کریں جو آپ کی کمپنی نے بھیجیں</string>
+    <string name="life_kit_name">کٹ کا نام</string>
+    <string name="life_kit_name_hint">مثلاً دکان کا نام</string>
+    <string name="life_kit_apps_title">کٹ کی ایپس</string>
+    <string name="life_kit_restrictions">دفتری پروفائل میں پابندیاں:</string>
+    <string name="life_kit_save">فائل محفوظ کریں</string>
+    <string name="life_kit_saved">محفوظ ہو گئی۔ فائل اپنی ٹیم کو بھیجیں؛ ہر شخص اسے Shelter، روزمرہ مددگار میں امپورٹ کرے۔</string>
+    <string name="life_kit_invalid">یہ فائل ایسی ٹیم کٹ نہیں جو Shelter استعمال کر سکے:\n%1$s</string>
+    <string name="life_kit_import_confirm">کٹ %1$s سیٹ اپ کریں؟ یہ ایپس دفتری پروفائل میں جائیں گی:</string>
+    <string name="life_kit_import_note">جو ایپس پہلے سے آپ کی ذاتی پروفائل میں ہیں، وہ کاپی ہوتی ہیں؛ باقی دفتری پروفائل کے اندر اسٹور میں کھلتی ہیں۔ کسی اور کو آپ کے فون تک کوئی رسائی نہیں ملتی۔</string>
+    <string name="life_kit_import_yes">سیٹ اپ کریں</string>
+    <string name="life_kit_active">کٹ: %1$s</string>
+    <plurals name="life_kit_apps">
+        <item quantity="one">%1$d ایپ</item>
+        <item quantity="other">%1$d ایپس</item>
+    </plurals>
+    <string name="life_kit_missing">ابھی انسٹال کرنا باقی: %1$d</string>
+    <string name="life_kit_install">باقی ایپس انسٹال کریں</string>
+    <string name="life_kit_store">اسٹور میں کھولیں (دفتری پروفائل)</string>
+    <string name="life_kit_leave">میں نے یہ نوکری چھوڑ دی</string>
+    <string name="life_kit_leave_desc">دفتری پروفائل سے کٹ کی ایپس اور ان کا ڈیٹا ہٹاتا ہے</string>
+    <string name="life_kit_leave_confirm">دفتری پروفائل سے %1$s کی یہ ایپس ان کے سارے ڈیٹا (چیٹس، فائلیں، ان کے اندر کے اکاؤنٹس) سمیت ہٹائیں؟\n%2$s\n\nجو کچھ رکھنا ہو، پہلے ایکسپورٹ کر لیں۔</string>
+    <string name="life_kit_leave_none">کٹ %1$s چھوڑیں؟ کوئی ایپ نہیں ہٹے گی، صرف وہ پابندیاں ختم ہوں گی جو کٹ نے آن کی تھیں۔</string>
+    <string name="life_kit_leave_kept">یہ رکھی گئیں، کیونکہ کٹ سے پہلے دفتری پروفائل میں تھیں:\n%1$s</string>
+    <string name="life_kit_kept">رکھی گئی: یہ کٹ سے پہلے یہاں تھی</string>
+    <string name="life_kit_leave_continue">جاری رکھیں</string>
+    <string name="life_kit_leave_sure">اسے کالعدم نہیں کیا جا سکتا۔</string>
+    <string name="life_kit_leave_yes">انہیں ہٹائیں</string>
+    <string name="life_kit_left">کٹ کی ایپس ہٹائی جا رہی ہیں۔ اگر Android تصدیق مانگے تو دفتری پروفائل کی ایک اطلاع وہ سوال کھولتی ہے۔</string>
+    <string name="life_kit_left_none">آپ نے کٹ چھوڑ دی۔ اس کی پابندیاں ختم ہو گئیں؛ کوئی ایپ نہیں ہٹی۔</string>
+    <string name="life_kit_removed_title">ہٹا دی گئی: %1$s</string>
+    <string name="life_kit_removed_desc">یہ اس ٹیم کٹ کی تھی جو آپ نے چھوڑ دی۔</string>
+    <string name="life_kit_confirm_title">منجمد اور خالی کر دی گئی: %1$s</string>
+    <string name="life_kit_confirm_desc">یہ اس ٹیم کٹ کی تھی جو آپ نے چھوڑ دی۔ اسے ہمیشہ کے لیے ہٹانے کے لیے یہاں ٹیپ کریں (Android تصدیق مانگتا ہے)۔</string>
+
+    <!-- گیمز -->
+    <string name="life_games">دونوں جگہوں میں گیمز</string>
+    <string name="life_games_both">ذاتی پروفائل میں بھی ہے: دیکھیں کہ یہ کس Google اکاؤنٹ میں محفوظ کرتی ہے</string>
+    <string name="life_games_none">کوئی گیم دونوں جگہوں میں انسٹال نہیں۔</string>
+    <string name="life_games_desc">دوسرا گیم اکاؤنٹ دفتری پروفائل میں اپنے الگ Google اکاؤنٹ کے ساتھ ہونا چاہیے۔ اگر دونوں کاپیاں ایک ہی Play Games اکاؤنٹ استعمال کریں تو ان کا کلاؤڈ سیو ایک ہوتا ہے اور وہ ایک دوسرے کی پیش رفت مٹا دیتی ہیں۔</string>
+    <string name="life_games_text">ہو سکتا ہے %1$s کی دونوں کاپیاں ایک ہی Play Games اکاؤنٹ میں محفوظ کریں۔ دو الگ پیش رفت رکھنے کے لیے:\n\n1۔ دفتری پروفائل میں دوسرا Google اکاؤنٹ شامل کریں (دفتری ترتیبات، اکاؤنٹس، اکاؤنٹ شامل کریں)۔\n2۔ دفتری کاپی کھولیں اور جب یہ Play Games کے لیے پوچھے تو وہی اکاؤنٹ چنیں۔\n3۔ ایک ہی گیم اکاؤنٹ میں دونوں طرف کبھی سائن ان نہ کریں۔</string>
+    <string name="life_games_open_settings">دفتری ترتیبات کھولیں</string>
+
+    <!-- خاندان -->
+    <string name="life_families">خاندان</string>
+    <string name="life_parents_clash">والدین کے کنٹرولز: Google اور Shelter</string>
+    <string name="life_parents_clash_desc">یہ ساتھ کیوں نہیں چلتے، اور ان کی جگہ کیا استعمال کریں</string>
+    <string name="life_parents_clash_text">جب تک فون پر دفتری پروفائل موجود ہو، Google کے فون والے والدین کے کنٹرولز (Family Link) نہیں چلتے۔ Shelter کو دفتری پروفائل چاہیے، اس لیے دونوں ایک ساتھ استعمال نہیں ہو سکتے۔\n\nاس کی جگہ Shelter کا اپنا بچوں والا سیٹ اپ ہے، صرف اسی فون پر:\n- بچوں کا موڈ: صرف وہ ایپس جن کی آپ اجازت دیں، اور اس سے نکلنے کے لیے آپ کا فنگر پرنٹ یا اسکرین لاک چاہیے۔\n- ہر ایپ کے لیے یومیہ وقت، “مزید وقت مانگیں” کے ساتھ: بچہ مانگتا ہے، آپ اسی فون پر منظوری دیتے ہیں۔\n- رات کو آرام کا وقت۔\n- ذاتی ایپس کے لیے بھی حدیں اور سونے کا وقت، Shizuku کے ساتھ۔\n\nیہ کیا نہیں کرتا: آپ کے اپنے فون سے ریموٹ کنٹرول نہیں، اور اس صفحے سے کوئی ویب فلٹر نہیں۔</string>
+    <string name="life_kids_setup">بچوں کا موڈ سیٹ اپ کریں</string>
+    <string name="life_kids_setup_desc">اجازت والی ایپس، یومیہ وقت، رات کو آرام کا وقت</string>
+    <string name="life_kids_allowed">وہ ایپس جو آپ کا بچہ استعمال کر سکے</string>
+    <string name="life_kids_hidden">بچے کے پاس فون ہو تو چھپانے والی ایپس</string>
+    <string name="life_kids_daily">ہر اجازت والی ایپ کے لیے یومیہ وقت</string>
+    <string name="life_kids_no_limit">کوئی یومیہ حد نہیں</string>
+    <string name="life_kids_downtime">رات کو آرام کا وقت</string>
+    <string name="life_kids_downtime_set">اوقات چنیں</string>
+    <string name="life_kids_downtime_none">آرام کا وقت نہیں</string>
+    <string name="life_kids_downtime_from">آرام کا وقت شروع</string>
+    <string name="life_kids_downtime_to">آرام کا وقت ختم</string>
+    <string name="life_kids_mode_name">بچے</string>
+    <string name="life_everyday_mode_name">روزمرہ</string>
+    <string name="life_kids_ready">بچوں کا موڈ تیار ہے</string>
+    <string name="life_kids_ready_text">فون دیتے وقت اس پر چلے جائیں۔ اس سے نکلنے کے لیے آپ کا فنگر پرنٹ یا اسکرین لاک چاہیے، اور اس دوران خود Shelter بھی لاک رہتا ہے۔</string>
+    <string name="life_kids_ready_downtime">اجازت والی ایپس آرام کے وقت کے لیے آٹو فریز فہرست میں شامل کر دی گئیں۔</string>
+    <string name="life_kids_switch_now">ابھی بدلیں</string>
+    <string name="life_kids_time">اسکرین ٹائم اور “مزید وقت مانگیں”</string>
+    <string name="life_kids_time_desc">یومیہ حدیں، روزانہ کھولنے کی حد، ذاتی ایپس</string>
+
+    <!-- مزید وقت مانگیں -->
+    <string name="life_more_tap">مزید وقت مانگنے کے لیے ٹیپ کریں۔</string>
+    <string name="life_more_tap_page">مزید وقت دینے کے لیے ٹیپ کریں۔</string>
+    <string name="life_more_title">مزید وقت: %1$s</string>
+    <string name="life_more_minutes">%1$d منٹ مزید</string>
+    <plurals name="life_more_opens">
+        <item quantity="one">%1$d بار مزید کھولنا</item>
+        <item quantity="other">%1$d بار مزید کھولنا</item>
+    </plurals>
+    <string name="life_more_parent">کیا %2$s کو %1$s کی اجازت دیں؟</string>
+    <string name="life_more_granted">آج کے لیے %2$s کو %1$s</string>
+    <string name="life_more_refused">منظور نہیں ہوا</string>
+    <string name="life_more_no_lock">والدین فون کے فنگر پرنٹ یا اسکرین لاک سے منظوری دیتے ہیں، اور اس فون میں کوئی لاک نہیں۔ پہلے اسکرین لاک سیٹ کریں۔</string>
+    <string name="life_more_desc">جب کوئی ایپ اپنی حد تک پہنچتی ہے تو اس کی اطلاع میں “مزید وقت مانگیں” ہوتا ہے: اضافی وقت فون کے فنگر پرنٹ یا اسکرین لاک سے منظور ہوتا ہے، اور صرف آج کے لیے ہوتا ہے۔</string>
+    <string name="life_more_change_limit">حد بدلیں</string>
+    <string name="life_more_extra_today">آج %1$s اضافی</string>
+
+    <!-- روزانہ کھولنے کی حد -->
+    <string name="life_opens">روزانہ کھولنے کی حد</string>
+    <plurals name="life_opens_a_day">
+        <item quantity="one">دن میں %1$d بار کھولنا</item>
+        <item quantity="other">دن میں %1$d بار کھولنا</item>
+    </plurals>
+    <string name="life_opens_today">آج %2$d میں سے %1$d</string>
+    <string name="life_opens_none_left">آج مزید کھولنے کی گنجائش نہیں۔</string>
+    <string name="life_opens_add">کھولنے کی حد شامل کریں</string>
+    <string name="life_opens_add_desc">کسی ایپ کو منٹوں کے بجائے دن میں چند بار کھولنے کی اجازت دیں</string>
+    <string name="life_opens_for">دن میں کتنی بار کھلے: %1$s</string>
+    <string name="life_opens_remove">کھولنے کی کوئی حد نہیں</string>
+    <string name="life_opens_desc">ایک منٹ کے اندر واپس آنا اسی بار میں گنا جاتا ہے۔ حد سے ایک بار زیادہ کھولیں تو ایپ آدھی رات تک موقوف ہو جاتی ہے۔ یومیہ حدوں کی طرح، استعمال تک رسائی درکار ہے۔</string>
+    <string name="life_opens_last_title">آج آخری بار: %1$s</string>
+    <string name="life_opens_last_desc">آج یہ آخری بار کھل رہی ہے۔ اس کا پورا فائدہ اٹھائیں۔</string>
+    <string name="life_opens_reached_title">آج مزید نہیں کھل سکتی: %1$s</string>
+    <plurals name="life_opens_reached_desc">
+        <item quantity="one">آج اسے %1$d بار کھولنے کی اجازت تھی اور یہ آدھی رات تک موقوف ہے۔</item>
+        <item quantity="other">آج اسے %1$d بار کھولنے کی اجازت تھی اور یہ آدھی رات تک موقوف ہے۔</item>
+    </plurals>
+
+    <!-- ذاتی ایپس -->
+    <string name="life_p">ذاتی ایپس (Shizuku کے ساتھ)</string>
+    <string name="life_p_desc">دفتری پروفائل سے باہر کی ایپس کے لیے یومیہ حدیں اور سونے کا وقت۔ انہیں Shelter، Shizuku کے ذریعے موقوف کرتا ہے، بالکل سسٹم کے اپنے ایپ ٹائمرز کی طرح۔ موقوف ایپس بھی Shizuku کے ذریعے ہی واپس آتی ہیں: اگر Shizuku رک جائے (ری اسٹارٹ کے بعد) تو وہ اس کے دوبارہ چلنے تک موقوف رہتی ہیں۔</string>
+    <string name="life_p_shizuku_missing">ابھی Shizuku نہیں چل رہا</string>
+    <string name="life_p_shizuku_missing_desc">ذاتی ایپس موقوف کرنے کے لیے درکار</string>
+    <string name="life_p_shizuku_text">دفتری پروفائل کا انتظام Shelter کرتا ہے، لیکن ذاتی ایپس پر اس کا کوئی اختیار نہیں۔ مفت ایپ Shizuku سے Shelter کو انہیں موقوف کرنے کے حقوق ملتے ہیں۔ Shizuku انسٹال کریں، اسے شروع کریں (وائرلیس ڈیبگنگ یا کمپیوٹر سے)، پھر یہاں واپس آئیں۔</string>
+    <string name="life_p_shizuku_allow">اجازت دیں کہ Shelter، Shizuku استعمال کرے</string>
+    <string name="life_p_shizuku_allow_desc">آپ سے ایک بار Shizuku پوچھتا ہے</string>
+    <string name="life_p_usage">استعمال تک رسائی دیں (ذاتی)</string>
+    <string name="life_p_usage_desc">ذاتی ایپس کا وقت گننے کے لیے Shelter کو ذاتی پروفائل میں بھی استعمال تک رسائی چاہیے</string>
+    <string name="life_p_add">ذاتی ایپ کے لیے حد شامل کریں</string>
+    <string name="life_p_add_desc">وقت پورا ہونے پر ایپ باقی دن کے لیے موقوف ہو جاتی ہے</string>
+    <string name="life_p_bed">ذاتی ایپس کے لیے سونے کا وقت</string>
+    <plurals name="life_p_bed_on">
+        <item quantity="one">%1$s سے %2$s تک، %3$d ایپ</item>
+        <item quantity="other">%1$s سے %2$s تک، %3$d ایپس</item>
+    </plurals>
+    <string name="life_p_bed_off">بند</string>
+    <string name="life_p_bed_set">ایپس اور اوقات چنیں</string>
+    <string name="life_p_bed_clear">بند کریں</string>
+    <string name="life_p_bed_apps">سونے کے وقت موقوف ہونے والی ایپس</string>
+    <string name="life_p_bed_from">سونے کا وقت شروع</string>
+    <string name="life_p_bed_to">سونے کا وقت ختم</string>
+    <string name="life_p_release">سب ذاتی ایپس ابھی واپس دیں</string>
+    <string name="life_p_release_desc">آج کی حدیں اور آج رات کا سونے کا وقت ختم کرتا ہے</string>
+    <string name="life_p_reached_desc">یہ آدھی رات تک موقوف ہے۔</string>
+    <string name="life_p_needs_shizuku">ذاتی ایپس کے لیے Shizuku درکار ہے: Shizuku شروع کریں اور Shelter کو اجازت دیں</string>
+    <string name="life_p_protected">یہ ایپ کبھی موقوف نہیں ہوتی (Shelter، Shizuku، ترتیبات، فون، پیغامات یا ہوم اسکرین)</string>
+    <string name="life_p_bed_all_protected">ان میں سے کوئی ایپ سونے کے وقت موقوف نہیں ہو سکتی (Shelter، Shizuku، ترتیبات، فون، پیغامات اور ہوم اسکرین ایپس کبھی نہیں ہوتیں)۔ کچھ نہیں بدلا گیا۔</string>
+
+    <!-- معاون جگہ -->
+    <string name="life_assisted">بزرگ رشتہ دار: معاون جگہ</string>
+    <string name="life_assisted_setup">معاون جگہ سیٹ اپ کریں</string>
+    <string name="life_assisted_setup_desc">دفتری پروفائل میں بینکنگ ایپس، اسکرین شیئرنگ اور لنکس سے آنے والی ایپس سے محفوظ</string>
+    <string name="life_assisted_confirm">یہ بدلتا ہے:\n- دفتری پروفائل میں نامعلوم ذرائع (لنکس یا فائلوں) سے کوئی ایپ نہیں۔ Play Store وہاں اب بھی ایپس انسٹال اور اپ ڈیٹ کرتا ہے، اس لیے بینکنگ ایپس کو اپ ڈیٹس ملتی رہتی ہیں۔\n- دفتری ایپس کے اسکرین شاٹس یا اسکرین شیئرنگ نہیں، اس لیے اگر کوئی کال کرنے والا کسی کو اسکرین شیئر کرنے پر راضی کر لے تو بھی اسے بینکنگ ایپس کا کچھ نظر نہیں آتا۔\n- بڑے آئیکنز اور کم کارڈز (Shelter میں)۔\n\nجو لاک پہلے سے آن ہیں، وہ بعد میں معاون جگہ بند کرنے پر بھی آن رہتے ہیں۔ پہلے بینکنگ ایپس دفتری پروفائل میں ڈالیں۔</string>
+    <string name="life_assisted_turn_on">آن کریں</string>
+    <string name="life_assisted_done">معاون جگہ آن ہے</string>
+    <string name="life_assisted_on">معاون جگہ آن ہے</string>
+    <string name="life_assisted_on_desc">نامعلوم ذرائع نہیں، دفتری ایپس کی اسکرین شیئرنگ نہیں۔ بند کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="life_assisted_repair">اس کے لاک دوبارہ آن کریں</string>
+    <string name="life_assisted_repair_desc">ان میں سے کچھ بعد میں بند ہو گئے، مثلاً سیکیورٹی صفحے پر</string>
+    <string name="life_assisted_off">معاون جگہ بند کریں</string>
+    <string name="life_assisted_off_confirm">دفتری پروفائل میں نامعلوم ذرائع اور اسکرین شاٹس کی دوبارہ اجازت دیں؟ جو لاک معاون جگہ سے پہلے آن تھے، یا جو ٹیم کٹ مانگتی ہے، وہ آن رہیں گے۔</string>
+    <string name="life_assisted_desc">فراڈ کرنے والے لوگوں سے کہتے ہیں کہ بینک کھولتے وقت اپنی اسکرین شیئر کریں، یا کسی لنک سے ایپ انسٹال کریں۔ جب بینکنگ ایپس دفتری پروفائل میں ہوں اور یہ لاک آن ہوں، تو اسکرین شیئرنگ میں ان کا کچھ نظر نہیں آتا اور لنکس سے آنے والی ایپس ان کے ساتھ انسٹال نہیں ہو سکتیں۔ Play Store سے انسٹال اور اپ ڈیٹس کی اجازت رہتی ہے، اس لیے بینکنگ ایپس کام کرتی رہتی ہیں۔</string>
+    <string name="life_helper">“میرے مددگار کو کال” بٹن</string>
+    <string name="life_helper_desc">ہوم اسکرین پر ایک بڑا بٹن جو آپ کے بھروسے کے شخص کو کال ملاتا ہے</string>
+    <string name="life_helper_dialog">بٹن فون ایپ میں نمبر لکھا ہوا کھولتا ہے؛ کال دبانا پھر بھی ان کے ہاتھ میں ہے۔</string>
+    <string name="life_helper_name_hint">نام (مثلاً سارہ)</string>
+    <string name="life_helper_number_hint">فون نمبر</string>
+    <string name="life_helper_add">ہوم اسکرین پر شامل کریں</string>
+    <string name="life_helper_added">ہوم اسکرین پر تصدیق کریں</string>
+    <string name="life_helper_label">%1$s کو کال</string>
+    <string name="life_helper_default_name">میرے مددگار</string>
+    <string name="life_helper_bad_number">یہ فون نمبر نہیں ہے</string>
+    <string name="life_helper_number_as_text">نمبر عدد کے طور پر آیا (--ei، --el یا JSON نمبر) اور ہو سکتا ہے اس کا شروع والا 0 کھو گیا ہو۔ اسے متن کے طور پر بھیجیں: --es number 07700900123، یا JSON اسٹرنگ۔</string>
+    <string name="life_helper_unsupported">اس فون کی ہوم اسکرین ایپس سے بٹن نہیں لیتی</string>
+
+    <!-- کمپنی کی پروفائل کے لیے جگہ -->
+    <string name="life_room">کمپنی کی پروفائل کے لیے جگہ بنائیں</string>
+    <string name="life_room_intro">ایک فون میں ایک ہی دفتری پروفائل ہو سکتی ہے۔ اگر آپ کی کمپنی کی ایپ (Intune Company Portal وغیرہ) کو یہ چاہیے تو پہلے Shelter کو ہٹنا ہوگا۔ یہ کام ترتیب سے کریں:</string>
+    <string name="life_room_list">اپنی دفتری ایپس کی فہرست محفوظ کریں</string>
+    <string name="life_room_list_desc">ایک ٹیکسٹ فائل۔ بعد میں Plus ٹیب، ایپس، “فہرست سے دفتری پروفائل دوبارہ بنائیں” اسے پڑھ لیتا ہے</string>
+    <string name="life_room_file_name">shelter-work-apps.txt</string>
+    <string name="life_room_file_header"># Shelter کی دفتری پروفائل کی ایپس۔ Shelter میں Plus ٹیب، ایپس، “فہرست سے دفتری پروفائل دوبارہ بنائیں” یہ فائل پڑھتا ہے۔</string>
+    <plurals name="life_room_saved">
+        <item quantity="one">%1$d ایپ محفوظ ہو گئی</item>
+        <item quantity="other">%1$d ایپس محفوظ ہو گئیں</item>
+    </plurals>
+    <string name="life_room_files">فائلیں کاپی کریں، دفتری پروفائل ہٹائیں</string>
+    <string name="life_room_files_desc">سیکیورٹی صفحے پر: پہلے فائلیں باہر کاپی کریں، پھر “دفتری پروفائل حذف کریں”۔ ایپس کا ڈیٹا ختم ہو جاتا ہے؛ ایپس جو کچھ ایکسپورٹ کرنے دیں، پہلے کر لیں۔ Shelter کی ترتیبات: ٹولز ٹیب، ایکسپورٹ۔</string>
+    <string name="life_room_private">یا پرائیویٹ اسپیس استعمال کریں</string>
+    <string name="life_room_private_desc">ایک دوسری جگہ جو کمپنی کی پروفائل کے ساتھ رہ سکتی ہے (Android 15 اور اس کے بعد)</string>
+    <string name="life_room_private_text">ترتیبات، سیکیورٹی اور رازداری، پرائیویٹ اسپیس (Android 15 سے) آپ کو ایک دوسری، لاک ہونے والی جگہ دیتی ہے جو آپ کی کمپنی کی دفتری پروفائل کے ساتھ رہ سکتی ہے۔ اس کی اپنی ایپس اور اپنا Google اکاؤنٹ ہوتا ہے، اور اسے لاک کر کے چھپایا جا سکتا ہے۔ Shelter اس کا انتظام نہیں کرتا، لیکن آپ کی محفوظ کی ہوئی فہرست کی ایپس وہاں دوبارہ انسٹال کی جا سکتی ہیں۔\n\nابھی ہر فون بنانے والی کمپنی پرائیویٹ اسپیس نہیں دیتی۔</string>
+
+    <!-- صفحے کا اوپر کا حصہ، ہر حصے کی حالت، اور مختصر متن -->
+    <string name="life_lead">خاندان، رابطوں، کیلنڈرز اور گِگ ورک کے لیے چھوٹے مددگار۔</string>
+
+    <plurals name="life_contacts_status_n">
+        <item quantity="one">%d رابطہ کاپی ہوا</item>
+        <item quantity="other">%d رابطے کاپی ہوئے</item>
+    </plurals>
+    <string name="life_contacts_status_none">دوسرا WhatsApp صرف آپ کے چنے لوگ دیکھے</string>
+    <string name="life_busy_status">دفتری کیلنڈرز میں آپ کو مصروف دکھائے</string>
+    <string name="life_qs_status">دفتری فائلیں Quick Share سے بھیجیں</string>
+    <plurals name="life_driver_status_n">
+        <item quantity="one">%d ڈرائیور ایپ</item>
+        <item quantity="other">%d ڈرائیور ایپس</item>
+    </plurals>
+    <string name="life_driver_status_none">ڈرائیور ایپس چلتی رہیں اور زور سے بجیں</string>
+    <string name="life_kit_status_none">چھوٹی ٹیم کے لیے فون سیٹ اپ کریں</string>
+    <string name="life_games_status">ایک ہی گیم دو اکاؤنٹس سے کھیلیں</string>
+    <string name="life_families_status">بچوں کا موڈ، حدیں اور سونے کا وقت</string>
+    <string name="life_assisted_status">بینکنگ ایپس کے لیے محفوظ جگہ</string>
+    <string name="life_room_status">اگر آپ کی نوکری کو دفتری پروفائل چاہیے</string>
+
+    <string name="life_two_open_desc_short">دوسرا WhatsApp، SMS کوڈز، دوسرا نمبر</string>
+    <string name="life_contacts_auto_desc_short">تبدیلیاں Shelter کھولنے پر کاپی ہوتی ہیں، دن میں دو بار تک</string>
+    <string name="life_contacts_remove_desc_short">کاپیاں حذف کرتا ہے؛ آپ کے ذاتی رابطے رہتے ہیں</string>
+    <string name="life_busy_auto_desc_short">تبدیلیاں Shelter کھولنے پر کاپی ہوتی ہیں، دن میں دو بار تک</string>
+    <string name="life_qs_toggle_short">شیئر مینو میں Quick Share</string>
+    <string name="life_qs_toggle_desc_short">دفتری ایپس ایک قدم میں Quick Share سے فائلیں بھیج سکتی ہیں</string>
+    <string name="life_assisted_setup_desc_short">بینکنگ ایپس، اسکرین شیئرنگ اور ایپ لنکس سے محفوظ</string>
+    <string name="life_assisted_on_desc_short">دفتری ایپس کے لیے نامعلوم ذرائع اور اسکرین شیئرنگ بلاک</string>
+    <string name="life_parents_clash_short">Google Family Link اور Shelter</string>
+    <string name="life_kids_time_short">اسکرین ٹائم اور اضافی وقت</string>
+    <string name="life_room_list_desc_short">ایک ٹیکسٹ فائل، تاکہ بعد میں اس سے دفتری پروفائل دوبارہ بنے</string>
+    <string name="life_room_files_desc_short">اپنی فائلیں بچائیں، پھر دفتری پروفائل حذف کریں</string>
+    <string name="life_room_private_desc_short">دوسری جگہ جو کمپنی کی پروفائل کے ساتھ رہتی ہے</string>
+
+    <!-- ڈرائیور ایپ کی چیک لسٹ اور ٹیم کٹ کی ایپس -->
+    <string name="life_check_fix">ٹھیک کرنا ہے:</string>
+    <string name="life_check_fine">ٹھیک:</string>
+    <string name="life_kit_list_missing">ابھی انسٹال کرنی ہیں:</string>
+    <string name="life_kit_list_here">دفتری پروفائل میں:</string>
+</resources>

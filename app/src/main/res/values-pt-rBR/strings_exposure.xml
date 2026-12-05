@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quem pode espiar o perfil (plus/FeatExposure.java, ui/ExposurePage.java) -->
+<resources>
+    <string name="exposure_intro">Um perfil de trabalho isola os apps dele, mas apps do lado pessoal ainda podem espiar: pela acessibilidade, pelo acesso às notificações, pelo teclado, pelo compartilhamento de tela e pelo assistente. Estas opções fecham essas brechas, ou pelo menos as mostram.</string>
+
+    <!-- Palavras comuns -->
+    <string name="exposure_switch_on">Ativar</string>
+    <string name="exposure_switch_off">Desativar</string>
+    <string name="exposure_close">Fechar</string>
+    <string name="exposure_open_settings">Abrir configurações</string>
+    <string name="exposure_open_app_info">Abrir informações do app</string>
+    <string name="exposure_no_settings">Este celular não tem essa tela de configurações.</string>
+    <string name="exposure_needs_android">Precisa do Android %1$s ou mais recente</string>
+    <string name="exposure_yes">sim</string>
+    <string name="exposure_no">não</string>
+    <string name="exposure_some">alguns apps</string>
+    <string name="exposure_on">Ativado</string>
+    <string name="exposure_off">Desativado</string>
+    <string name="exposure_none_word">nenhum</string>
+
+    <!-- Escudo contra golpes -->
+    <string name="exposure_scam">Escudo contra golpes</string>
+    <string name="exposure_scam_switch">Escudo contra golpes para apps de banco</string>
+    <string name="exposure_scam_switch_desc">O compartilhamento de tela mostra preto sobre os apps de trabalho, nada é instalado de fora de uma loja de apps e um alarme avisa quando aparece um app de compartilhamento de tela.</string>
+    <string name="exposure_scam_on_title">O que o escudo deve fazer?</string>
+    <string name="exposure_scam_opt_unknown">Bloquear instalações de fora de uma loja de apps no perfil de trabalho</string>
+    <string name="exposure_scam_opt_alarm">Alarme quando aparecer um app de compartilhamento de tela ou de acesso remoto</string>
+    <string name="exposure_scam_opt_a11y">Bloquear a acessibilidade: nenhum serviço de acessibilidade novo no celular todo</string>
+    <string name="exposure_scam_opt_protection">Deixar o Android verificar golpes nos apps de trabalho (quando o celular oferece isso)</string>
+    <string name="exposure_scam_off_title">Desativar o escudo contra golpes?</string>
+    <string name="exposure_scam_off_desc">O compartilhamento de tela vai voltar a ver os apps de trabalho, e tudo o que o escudo ativou volta a ficar como estava. As opções que você mesmo tinha definido continuam como estão.</string>
+    <string name="exposure_scam_partly">O escudo está ativado, mas nem tudo funcionou:\n%1$s</string>
+    <string name="exposure_scam_note">Mantenha seus apps de banco e pagamento no perfil de trabalho. Se alguém numa ligação pedir para você instalar um app ou compartilhar a tela, desligue: bancos nunca pedem isso. Capturas de tela de apps de trabalho ficam bloqueadas enquanto o escudo está ativado.</string>
+    <string name="exposure_banking">Apps de banco</string>
+    <string name="exposure_banking_desc">Escolha os apps de banco e pagamento que você mantém no perfil de trabalho</string>
+    <string name="exposure_banking_freeze">Suspender apps de banco agora</string>
+    <string name="exposure_banking_freeze_desc">Para quando alguém pressiona você para abrir o banco enquanto vê sua tela</string>
+    <string name="exposure_banking_frozen">Apps de banco suspensos: %1$d</string>
+    <string name="exposure_banking_none">Nenhum app de banco escolhido ainda.</string>
+
+    <!-- Verificação de exposição -->
+    <string name="exposure_check">Verificação de exposição</string>
+    <string name="exposure_check_open">Quem pode espiar</string>
+    <string name="exposure_check_none">Nenhum app fora do sistema pode espiar a partir do lado pessoal</string>
+    <plurals name="exposure_check_some">
+        <item quantity="one">%d app do lado pessoal pode espiar. Toque para ver.</item>
+        <item quantity="many">%d apps do lado pessoal podem espiar. Toque para ver.</item>
+        <item quantity="other">%d apps do lado pessoal podem espiar. Toque para ver.</item>
+    </plurals>
+    <string name="exposure_check_intro">Tudo no lado pessoal que pode espiar os apps de trabalho, e o que o perfil de trabalho deixa passar. Toque em uma linha para ver detalhes e como desativar.</string>
+    <string name="exposure_check_personal">Apps do lado pessoal</string>
+    <string name="exposure_check_work">O que o perfil de trabalho deixa passar</string>
+    <string name="exposure_check_note">Stalkerware e apps de visualização remota usam exatamente essas portas. Se não foi você que configurou algo, desative, mas leia antes o plano de segurança se alguém puder perceber.</string>
+    <string name="exposure_door_none">Nenhum</string>
+    <string name="exposure_door_only_system">Só os do próprio sistema: %1$s</string>
+    <string name="exposure_door_system">sistema</string>
+    <string name="exposure_door_no_icon">sem ícone na tela inicial</string>
+    <string name="exposure_door_invisible">oculto para outros apps</string>
+    <string name="exposure_door_a11y">Serviços de acessibilidade</string>
+    <string name="exposure_door_a11y_what">Eles veem tudo na tela e podem tocar por você, também nos apps de trabalho. Leitores de tela precisam disso; spyware e trojans bancários também.</string>
+    <string name="exposure_door_listeners">Acesso às notificações</string>
+    <string name="exposure_door_listeners_what_open">Eles leem o texto de todas as notificações. Agora, também podem ler as notificações de trabalho.</string>
+    <string name="exposure_door_listeners_what_closed">Eles leem o texto de todas as notificações pessoais. As notificações de trabalho ficam fora do alcance deles (exceto nos apps que você permitiu).</string>
+    <string name="exposure_fix_listeners">Esconder deles as notificações de trabalho</string>
+    <string name="exposure_fix_listeners_desc">Apps pessoais com acesso às notificações deixam de ver as notificações de trabalho</string>
+    <string name="exposure_door_admins">Apps de administrador do dispositivo</string>
+    <string name="exposure_door_admins_what">Eles podem bloquear o celular, ver desbloqueios que falharam e se recusar a ser desinstalados. O Encontre Meu Dispositivo usa isso; spyware também.</string>
+    <string name="exposure_door_keyboards">Teclados pessoais</string>
+    <string name="exposure_door_keyboards_what">Um teclado vê tudo o que você digita com ele. Os apps de trabalho usam o teclado do próprio perfil de trabalho.</string>
+    <string name="exposure_door_remote_app">App de compartilhamento de tela: %1$s</string>
+    <string name="exposure_door_remote_desc">Permite que outra pessoa veja ou controle este celular. Toque para desinstalar se você não usa esse app.</string>
+    <string name="exposure_door_stalker_app">Stalkerware conhecido: %1$s</string>
+    <string name="exposure_stalker_advice">Este app está na lista pública de stalkerware. Alguém pode estar vigiando este celular com ele.\n\nRemovê-lo pode alertar quem o instalou. Se você pode estar em perigo, converse com um serviço de apoio antes de removê-lo e, enquanto isso, mantenha as coisas privadas dentro do perfil de trabalho.</string>
+    <string name="exposure_personal_kb">Seu teclado pessoal</string>
+    <string name="exposure_screen_block">Compartilhar a tela mostra preto nos apps de trabalho</string>
+    <string name="exposure_screen_block_desc">O compartilhamento de tela, a gravação e as capturas de tela não captam os apps de trabalho.</string>
+    <string name="exposure_widgets">Widgets de trabalho na tela inicial pessoal</string>
+    <string name="exposure_widgets_some">Permitido para %1$s</string>
+    <string name="exposure_calendar">Agenda de trabalho em apps pessoais</string>
+    <string name="exposure_calendar_none">Apps de agenda pessoais não podem mostrar eventos de trabalho</string>
+    <string name="exposure_calendar_shared">Apps de agenda pessoais podem mostrar eventos de trabalho</string>
+    <string name="exposure_calendar_hide">Ocultar</string>
+    <string name="exposure_calendar_hide_desc">Nenhum app pessoal vai poder mostrar eventos da agenda de trabalho.</string>
+    <string name="exposure_contacts_state">Pesquisável em apps pessoais: %1$s. Nomes em chamadas recebidas: %2$s. Compartilhado com o carro: %3$s.</string>
+    <string name="exposure_connected">Apps de trabalho e pessoais conectados</string>
+    <string name="exposure_connected_none">Nenhum app pode se conectar entre os perfis</string>
+
+    <!-- Alerta de spyware e acesso remoto -->
+    <string name="exposure_alert">Alerta de spyware e acesso remoto</string>
+    <string name="exposure_alert_switch">Me avisar</string>
+    <string name="exposure_alert_switch_desc">Avisa quando um app ganha acessibilidade, acesso às notificações ou direitos de administrador do dispositivo, ou vira um teclado, e quando um app de compartilhamento de tela ou um stalkerware conhecido é instalado.</string>
+    <string name="exposure_check_now">Verificar agora</string>
+    <string name="exposure_last_check">Última verificação: %1$s</string>
+    <string name="exposure_never_checked">Ainda não verificado</string>
+    <string name="exposure_checking">Verificando…</string>
+    <string name="exposure_nothing_new">Nada de novo desde a última verificação.</string>
+    <string name="exposure_new_found">Novo desde a última verificação: %1$s. Abra \"Quem pode espiar\" para ver detalhes.</string>
+    <string name="exposure_stalker">Comparar com a lista de stalkerware</string>
+    <string name="exposure_stalker_desc">Compara seus apps com uma lista pública de stalkerware (baixada de github.com)</string>
+    <string name="exposure_stalker_updated">Lista baixada: %2$s. Itens: %1$d. Toque para baixar de novo e verificar.</string>
+    <string name="exposure_stalker_confirm">O Shelter baixa a lista pública da associação Echap de github.com e a compara com os apps deste celular, pelo nome e pelo certificado de assinatura. Nada sobre o seu celular é enviado. A lista fica guardada, para que o alerta possa usá-la depois sem ficar on-line.</string>
+    <string name="exposure_stalker_go">Baixar e verificar</string>
+    <string name="exposure_stalker_running">Baixando a lista e verificando seus apps…</string>
+    <string name="exposure_stalker_clean">Nenhum dos seus apps está na lista de stalkerware. Itens comparados: %1$d.</string>
+    <string name="exposure_stalker_found">Na lista de stalkerware: %1$s.\n\nRemover pode alertar quem instalou. Se você pode estar em perigo, converse antes com um serviço de apoio.</string>
+    <string name="exposure_list_failed">Não foi possível baixar a lista: %1$s</string>
+    <string name="exposure_events">Contar aos apps de automação o que foi encontrado</string>
+    <string name="exposure_events_desc">Apps de automação como o MacroDroid recebem um evento com o nome de cada novo achado, e os nomes dos stalkerwares encontrados quando pedem. Desativado: eles só ficam sabendo quantos foram encontrados.</string>
+    <string name="exposure_events_confirm">Eventos de automação são mensagens que qualquer app deste celular pode receber, inclusive spyware. Com isto ativado, um app encontrado pelo alerta pode saber que o Shelter o encontrou e avisar quem o instalou.\n\nAtive isto só se uma automação precisar reagir ao nome de um achado.</string>
+    <string name="exposure_alert_note">Os alertas são notificações: qualquer pessoa com seu celular na mão pode vê-los. Os apps da lista de stalkerware só são verificados depois que você baixar a lista uma vez.</string>
+    <string name="exposure_alert_channel">Alertas de segurança</string>
+    <string name="exposure_alert_open">Abrir o Shelter</string>
+    <string name="exposure_alert_a11y_title">%1$s agora pode ver e controlar sua tela</string>
+    <string name="exposure_alert_a11y_text">Ele recebeu acesso de acessibilidade, que também alcança os apps de trabalho. Se não foi você que ativou isso, abra as configurações de Acessibilidade e desative.</string>
+    <string name="exposure_alert_listener_title">%1$s agora pode ler suas notificações</string>
+    <string name="exposure_alert_listener_text">O acesso às notificações mostra o texto de todas as notificações, inclusive as de trabalho, a menos que o Shelter as mantenha de fora. Se você não permitiu isso, desative.</string>
+    <string name="exposure_alert_admin_title">%1$s virou um app de administrador do dispositivo</string>
+    <string name="exposure_alert_admin_text">Apps de administrador do dispositivo podem bloquear o celular, ver desbloqueios que falharam e se recusar a ser removidos. Spyware usa isso. Se não foi você que configurou, remova-o em Apps de administrador do dispositivo.</string>
+    <string name="exposure_alert_ime_title">Novo teclado: %1$s</string>
+    <string name="exposure_alert_ime_text">Um teclado vê tudo o que você digita com ele. Se você não o adicionou, desative-o nas configurações do teclado.</string>
+    <string name="exposure_alert_remote_title">App de compartilhamento de tela instalado: %1$s</string>
+    <string name="exposure_alert_remote_text">Apps de acesso remoto permitem que outra pessoa veja ou controle este celular. Nenhum banco ou suporte técnico precisa disso; golpistas pedem. Se alguém numa ligação mandou você instalar, desligue e desinstale o app.</string>
+    <string name="exposure_alert_stalker_title">%1$s é um stalkerware conhecido</string>
+    <string name="exposure_alert_stalker_text">Ele está na lista pública de stalkerware como %1$s. Removê-lo pode alertar quem o instalou: se você pode estar em perigo, converse antes com um serviço de apoio.</string>
+    <string name="exposure_alert_hidden">Ele não tem ícone na tela inicial, que é como spyware se esconde.</string>
+
+    <!-- Proteção do teclado -->
+    <string name="exposure_kb">Proteção do teclado</string>
+    <string name="exposure_kb_current">Teclado de trabalho</string>
+    <string name="exposure_kb_none">Nenhum teclado está ativado no perfil de trabalho ainda</string>
+    <string name="exposure_kb_online">%1$s, pode acessar a internet</string>
+    <string name="exposure_kb_offline">%1$s, sem acesso à internet</string>
+    <string name="exposure_kb_guard">Só teclados permitidos</string>
+    <string name="exposure_kb_guard_desc">Só os teclados que você escolher podem ser usados dentro do perfil de trabalho. Os teclados do próprio celular sempre podem.</string>
+    <string name="exposure_kb_allowed">Teclados permitidos</string>
+    <string name="exposure_kb_allowed_desc">Mude quais teclados os apps de trabalho podem usar</string>
+    <string name="exposure_kb_pick_title">Permitidos além dos do celular (%1$s)</string>
+    <string name="exposure_kb_has_internet">on-line</string>
+    <string name="exposure_kb_no_others">Não há outro teclado no perfil de trabalho. Com a proteção ativada, só os teclados do próprio celular (%1$s) podem ser usados lá, e um teclado instalado depois fica de fora até você permitir.</string>
+    <string name="exposure_kb_guard_apply">Aplicar</string>
+    <string name="exposure_kb_guard_failed">Estes teclados estão ativados no perfil de trabalho, então o Android exige que sejam permitidos. Desative-os lá primeiro, ou permita: %1$s</string>
+    <string name="exposure_kb_open_settings">Abrir configurações do teclado</string>
+    <string name="exposure_kb_note">A maioria dos teclados na nuvem envia o que você digita para os servidores deles. Um teclado sem acesso à internet mantém no celular o que você digita no trabalho. Toque em \"Teclado de trabalho\" para escolher qual os apps de trabalho usam.</string>
+
+    <!-- IA e transmissão de tela -->
+    <string name="exposure_ai">IA e transmissão de tela</string>
+    <string name="exposure_ai_assist">Manter assistentes longe das telas de trabalho</string>
+    <string name="exposure_ai_assist_desc">O Circule para Pesquisar e os assistentes não conseguem ler o que um app de trabalho mostra. As capturas de tela continuam funcionando.</string>
+    <string name="exposure_ai_capture">Sem leitura de tela pelos recursos inteligentes do sistema</string>
+    <string name="exposure_ai_capture_desc">A inteligência do Android no próprio celular não recebe o conteúdo dos apps de trabalho.</string>
+    <string name="exposure_ai_suggestions">Sem sugestões a partir de telas de trabalho</string>
+    <string name="exposure_ai_suggestions_desc">Sugestões criadas a partir do que está na tela (texto em imagens, por exemplo) ficam desativadas nos apps de trabalho.</string>
+    <string name="exposure_ai_notif_stream">Não transmitir notificações de trabalho</string>
+    <string name="exposure_ai_notif_stream_desc">As notificações de trabalho não são enviadas para um notebook ou Chromebook vinculado a este celular.</string>
+    <string name="exposure_ai_app_stream">Não transmitir apps de trabalho</string>
+    <string name="exposure_ai_app_stream_desc">Os apps de trabalho não podem ser abertos em um notebook ou Chromebook vinculado a este celular.</string>
+    <string name="exposure_ai_functions">Manter agentes de IA longe dos apps de trabalho</string>
+    <string name="exposure_ai_functions_desc">Agentes do lado pessoal não podem usar as ações que os apps de trabalho oferecem a agentes de IA.</string>
+    <string name="exposure_a11y_lock">Bloqueio de acessibilidade</string>
+    <string name="exposure_a11y_lock_desc">Nenhum serviço de acessibilidade novo pode ser ativado em nenhum lugar do celular, exceto os do próprio sistema. Spyware, trojans bancários e alguns agentes de IA precisam de um.</string>
+    <string name="exposure_a11y_lock_none_on">Nenhum serviço de acessibilidade fora do sistema está ativado agora.</string>
+    <string name="exposure_a11y_lock_some_on">Estes continuam permitidos porque estão ativados agora: %1$s.</string>
+    <string name="exposure_a11y_lock_confirm">O Android aplica este bloqueio ao celular todo, inclusive ao lado pessoal: um app que você instalar depois não consegue acessibilidade (um gerenciador de senhas, um app de gestos ou um app de automação, por exemplo) até você desativar o bloqueio aqui.\n\n%1$s</string>
+    <string name="exposure_a11y_lock_failed">O Android recusou o bloqueio porque um serviço de acessibilidade ativado não estava na lista. Desative os serviços de que você não precisa e tente de novo.</string>
+    <string name="exposure_ai_note">Cada opção vale só para os apps de trabalho (o bloqueio de acessibilidade vale para o celular todo). Bloquear os recursos inteligentes do sistema também desliga a verificação de golpes do Android nos apps de trabalho.</string>
+
+    <!-- Verifique você mesmo -->
+    <string name="exposure_yourself">Verifique você mesmo</string>
+    <string name="exposure_leaks">Verificação de vazamentos</string>
+    <string name="exposure_leaks_desc">Lugares onde o Shelter ou o perfil de trabalho se denuncia, com uma correção para cada um</string>
+    <string name="exposure_plan">Plano de segurança</string>
+    <string name="exposure_plan_desc">Uma lista guiada para um espaço mais seguro quando alguém pode estar vigiando seu celular</string>
+
+    <!-- Verificação de vazamentos -->
+    <string name="exposure_leaks_intro">Como alguém olhando este celular poderia perceber que o Shelter ou um perfil de trabalho está ali. Cada linha mostra a situação atual; toque em uma linha que denuncia para corrigir.</string>
+    <string name="exposure_fine">Tudo certo</string>
+    <string name="exposure_gives_away">Denuncia</string>
+    <string name="exposure_leaks_screen">Na tela inicial</string>
+    <string name="exposure_leak_icon">Ícone do Shelter</string>
+    <string name="exposure_leak_icon_ok">O Shelter está disfarçado na tela inicial</string>
+    <string name="exposure_leak_icon_bad">O nome e o ícone reais do Shelter aparecem na tela inicial. Toque para disfarçá-lo de calculadora que funciona.</string>
+    <string name="exposure_leak_lock">Abrir o Shelter</string>
+    <string name="exposure_leak_lock_ok">O Shelter pede seu desbloqueio primeiro</string>
+    <string name="exposure_leak_lock_bad">Qualquer pessoa com o celular na mão pode abrir o Shelter e ver seus apps de trabalho. Toque para adicionar um bloqueio.</string>
+    <string name="exposure_leak_widgets">Widgets do Shelter</string>
+    <string name="exposure_leak_widgets_ok">Nenhum widget do Shelter na tela inicial</string>
+    <plurals name="exposure_leak_widgets_bad">
+        <item quantity="one">%d widget do Shelter na tela inicial mostra apps de trabalho ou modos</item>
+        <item quantity="many">%d widgets do Shelter na tela inicial mostram apps de trabalho ou modos</item>
+        <item quantity="other">%d widgets do Shelter na tela inicial mostram apps de trabalho ou modos</item>
+    </plurals>
+    <string name="exposure_leak_widgets_fix">Toque e segure cada widget do Shelter na tela inicial e remova-o. Seus apps de trabalho ficam onde estão.</string>
+    <string name="exposure_leak_shortcuts">Atalhos para apps de trabalho</string>
+    <string name="exposure_leak_shortcuts_ok">Nenhum atalho para app de trabalho na tela inicial</string>
+    <plurals name="exposure_leak_shortcuts_bad">
+        <item quantity="one">%d atalho para app de trabalho na tela inicial</item>
+        <item quantity="many">%d atalhos para apps de trabalho na tela inicial</item>
+        <item quantity="other">%d atalhos para apps de trabalho na tela inicial</item>
+    </plurals>
+    <string name="exposure_leak_shortcuts_fix">Toque e segure cada atalho na tela inicial e remova-o. Os apps continuam no perfil de trabalho.</string>
+    <string name="exposure_leak_apps">Apps de trabalho na gaveta de apps</string>
+    <string name="exposure_leak_apps_ok">Todos os apps de trabalho estão suspensos, então nenhum aparece na gaveta de apps nem na pesquisa</string>
+    <plurals name="exposure_leak_apps_bad">
+        <item quantity="one">%d app de trabalho não está suspenso, então aparece na gaveta de apps e na pesquisa</item>
+        <item quantity="many">%d apps de trabalho não estão suspensos, então aparecem na gaveta de apps e na pesquisa</item>
+        <item quantity="other">%d apps de trabalho não estão suspensos, então aparecem na gaveta de apps e na pesquisa</item>
+    </plurals>
+    <string name="exposure_leak_apps_fix">Suspender agora todos os apps que você instalou no perfil de trabalho? Eles somem da gaveta de apps até você reativá-los no Shelter. A Auto-Suspensão pode fazer isso sempre que você sai de um app.</string>
+    <string name="exposure_freeze_all">Suspender tudo</string>
+    <string name="exposure_leaks_notifications">Notificações</string>
+    <string name="exposure_leak_lockscreen">Notificações de trabalho na tela de bloqueio</string>
+    <string name="exposure_leak_lockscreen_ok">A tela de bloqueio mostra que algo chegou, não o que diz</string>
+    <string name="exposure_leak_lockscreen_bad">A tela de bloqueio mostra o que as notificações de trabalho dizem. Toque para ocultar o conteúdo.</string>
+    <string name="exposure_leak_relay">Cópias de notificações de trabalho</string>
+    <string name="exposure_leak_relay_ok">As notificações de trabalho ficam no perfil de trabalho</string>
+    <string name="exposure_leak_relay_bad">O Shelter copia as notificações de trabalho para o lado pessoal, onde apps pessoais podem lê-las. Toque para parar as cópias.</string>
+    <string name="exposure_leak_own">Notificações do próprio Shelter</string>
+    <string name="exposure_leak_own_off">O Shelter não mostra notificações</string>
+    <string name="exposure_leak_own_on">O Shelter pode mostrar notificações (atualizações, alertas, códigos). Toque para escolher como elas aparecem na tela de bloqueio.</string>
+    <string name="exposure_leaks_shared">Compartilhado com o lado pessoal</string>
+    <string name="exposure_leak_screenshots">Capturas de tela do trabalho</string>
+    <string name="exposure_leak_screenshots_ok">Capturas de tela de apps de trabalho ficam no perfil de trabalho</string>
+    <string name="exposure_leak_screenshots_bad">Capturas de tela de apps de trabalho são copiadas para sua galeria pessoal. Toque para desativar a cópia.</string>
+    <string name="exposure_leak_screenshots_fix">Desativar \"%1$s\"</string>
+    <string name="exposure_leak_callerid">Nomes em chamadas recebidas</string>
+    <string name="exposure_leak_callerid_ok">As chamadas não mostram nomes salvos só no perfil de trabalho</string>
+    <string name="exposure_leak_callerid_bad">Chamadas recebidas mostram nomes de contatos de trabalho. Toque para ocultá-los.</string>
+    <string name="exposure_leak_search">Contatos de trabalho em apps pessoais</string>
+    <string name="exposure_leak_search_ok">Apps pessoais não conseguem encontrar contatos de trabalho</string>
+    <string name="exposure_leak_search_bad">Apps pessoais (o discador, as mensagens) conseguem encontrar contatos de trabalho. Toque para impedir.</string>
+    <string name="exposure_leak_search_done">Pronto. Apps pessoais não podem mais pesquisar contatos de trabalho.</string>
+    <string name="exposure_leaks_cannot">O que o Android sempre mostra</string>
+    <string name="exposure_leaks_cannot_desc">O Shelter não consegue ocultar isto: a aba Trabalho ou os selos de maleta na gaveta de apps enquanto os apps de trabalho não estão suspensos, o bloco \"Apps de trabalho\" nas Configurações rápidas, o perfil de trabalho nas Configurações (contas, armazenamento, bateria) e a maleta nas notificações de trabalho. Pausar o perfil de trabalho oculta a maior parte disso enquanto ele estiver pausado.</string>
+
+    <!-- Plano de segurança -->
+    <string name="exposure_plan_intro">Passos para criar um espaço mais seguro no perfil de trabalho enquanto alguém pode estar vigiando o lado pessoal. O Shelter verifica sozinho o que consegue; marque o resto conforme avança.</string>
+    <string name="exposure_plan_caution">Remover spyware ou mudar configurações pode alertar quem vigia você. Os serviços de apoio sugerem planejar isso com eles antes. Em uma emergência, ligue para o número de emergência da sua região.</string>
+    <string name="exposure_plan_done">Feito</string>
+    <string name="exposure_plan_todo">A fazer</string>
+    <string name="exposure_plan_mark_done">Marcar como feito</string>
+    <string name="exposure_plan_mark_todo">Ainda não feito</string>
+    <string name="exposure_plan_lock">Bloqueio</string>
+    <string name="exposure_plan_own_lock">Um PIN próprio</string>
+    <string name="exposure_plan_own_lock_why">O perfil de trabalho tem um bloqueio próprio, diferente do celular, então saber o PIN do celular não basta</string>
+    <string name="exposure_plan_lockscreen">Nada na tela de bloqueio</string>
+    <string name="exposure_plan_lockscreen_why">As notificações de trabalho não mostram o conteúdo enquanto o celular está bloqueado</string>
+    <string name="exposure_plan_listeners">Ninguém lendo junto</string>
+    <string name="exposure_plan_listeners_why">Apps pessoais com acesso às notificações não podem ler as notificações de trabalho</string>
+    <string name="exposure_plan_hide">Um jeito rápido de esconder</string>
+    <string name="exposure_plan_hide_why">Você sabe como fazer o perfil sumir às pressas</string>
+    <string name="exposure_plan_hide_how">Escolha um e teste agora: o bloco \"Apps de trabalho\" nas Configurações rápidas pausa o perfil todo; \"Chacoalhar para suspender\" suspende os apps de trabalho; o disfarce de calculadora esconde o próprio Shelter.</string>
+    <string name="exposure_plan_hide_open">Disfarce e chacoalhar</string>
+    <string name="exposure_plan_watch">Quem está vigiando</string>
+    <string name="exposure_plan_spyware">Procurar spyware</string>
+    <string name="exposure_plan_spyware_ok">Nenhum app fora do sistema pode espiar a partir do lado pessoal</string>
+    <plurals name="exposure_plan_spyware_some">
+        <item quantity="one">%d app do lado pessoal pode espiar. Veja antes de mudar qualquer coisa.</item>
+        <item quantity="many">%d apps do lado pessoal podem espiar. Veja antes de mudar qualquer coisa.</item>
+        <item quantity="other">%d apps do lado pessoal podem espiar. Veja antes de mudar qualquer coisa.</item>
+    </plurals>
+    <string name="exposure_plan_location">Compartilhamento de local</string>
+    <string name="exposure_plan_location_why">Ninguém acompanha sua localização pelo lado pessoal</string>
+    <string name="exposure_plan_location_how">Confira quem pode ver onde você está: o compartilhamento de local no Google Maps, o Encontre Meu Dispositivo ou outros apps de família e rastreamento, e contas compartilhadas que guardam um histórico de localização. Desativar isso pode ser notado; decida pensando no seu plano.</string>
+    <string name="exposure_plan_accounts_title">Contas</string>
+    <string name="exposure_plan_accounts">Contas novas</string>
+    <string name="exposure_plan_accounts_why">O perfil usa contas que só você conhece</string>
+    <string name="exposure_plan_accounts_how">Crie uma conta de e-mail nova com uma senha que ninguém mais saiba e adicione-a só dentro do perfil de trabalho. Use-a para os apps de lá e ative a verificação em duas etapas com algo que só você tenha.</string>
+    <string name="exposure_plan_cloud">Nada de nuvem compartilhada</string>
+    <string name="exposure_plan_cloud_why">Fotos, mensagens e backups do perfil não vão para uma conta compartilhada</string>
+    <string name="exposure_plan_cloud_how">Não entre em uma conta compartilhada com a família ou com o parceiro dentro do perfil, e não faça backup dos apps de trabalho em uma conta que outra pessoa possa abrir. O Shelter mantém desativado o backup do Android do perfil de trabalho, a menos que você o ative.</string>
+    <string name="exposure_plan_help">Ajuda</string>
+    <string name="exposure_plan_support">Converse com alguém que pode ajudar</string>
+    <string name="exposure_plan_support_why">Um serviço de apoio sabe o que é seguro na sua situação</string>
+    <string name="exposure_plan_support_how">Profissionais de apoio ajudam com um plano de segurança digital e com spyware, e sabem o que fazer se removê-lo puder piorar as coisas. O projeto Safety Net da NNEDV tem um plano para começar.</string>
+    <string name="exposure_plan_support_open">Abrir o guia</string>
+    <string name="exposure_plan_support_note">O guia abre no seu navegador, cujo histórico pode ficar visível para outras pessoas. Para manter em segredo, digite o endereço em um navegador dentro do perfil de trabalho: %1$s</string>
+
+    <!-- Senhas e chaves de acesso -->
+    <string name="exposure_pw">Senhas e chaves de acesso</string>
+    <string name="exposure_pw_autofill">Gerenciadores de senhas podem preencher apps de trabalho</string>
+    <string name="exposure_pw_autofill_desc">Desative para manter o preenchimento automático totalmente fora do perfil de trabalho.</string>
+    <string name="exposure_pw_passkeys">Provedores de chaves de acesso e senhas</string>
+    <string name="exposure_pw_any">Qualquer provedor pode ser usado no perfil de trabalho</string>
+    <string name="exposure_pw_only">Só %1$s e o do próprio celular</string>
+    <string name="exposure_pw_only_system">Só o provedor do próprio celular</string>
+    <string name="exposure_pw_blocked">Bloqueados: %1$s</string>
+    <string name="exposure_pw_mode_any">Qualquer provedor</string>
+    <string name="exposure_pw_mode_only">Só os que eu escolher (e o do celular)</string>
+    <string name="exposure_pw_mode_block">Bloquear os que eu escolher</string>
+    <string name="exposure_pw_pick_only">Provedores permitidos</string>
+    <string name="exposure_pw_pick_block">Provedores bloqueados</string>
+    <string name="exposure_pw_none_installed">Nenhum outro provedor está instalado no perfil de trabalho. Permitir só o provedor do próprio celular?</string>
+    <string name="exposure_pw_none_to_block">Nenhum provedor está instalado no perfil de trabalho, então não há nada para bloquear.</string>
+    <string name="exposure_pw_settings">Serviço de preenchimento automático do perfil de trabalho</string>
+    <string name="exposure_pw_settings_desc">Escolha qual gerenciador de senhas preenche os apps de trabalho</string>
+
+    <!-- Rede local -->
+    <string name="exposure_ln">Rede local</string>
+    <string name="exposure_ln_switch">Manter apps de trabalho fora da rede de casa</string>
+    <string name="exposure_ln_switch_desc">Os apps de trabalho não podem encontrar nem falar com dispositivos no seu Wi-Fi (câmeras, TVs, impressoras). Vale para apps que pedem a permissão de rede local do Android 17, agora e no futuro.</string>
+    <string name="exposure_ln_count">Apps recusados até agora: %1$d</string>
+
+    <!-- Contatos de trabalho -->
+    <string name="exposure_contacts">Contatos de trabalho</string>
+    <string name="exposure_contacts_search">Apps pessoais podem pesquisar contatos de trabalho</string>
+    <string name="exposure_contacts_search_desc">O discador e as mensagens do lado pessoal podem encontrar contatos salvos no perfil de trabalho.</string>
+    <string name="exposure_contacts_callerid">Mostrar nomes de trabalho em chamadas recebidas</string>
+    <string name="exposure_contacts_callerid_desc">As chamadas mostram nomes salvos só no perfil de trabalho.</string>
+    <string name="exposure_contacts_car">Compartilhar contatos de trabalho com o carro</string>
+    <string name="exposure_contacts_car_desc">Sistemas do carro e outros dispositivos Bluetooth podem ler os contatos de trabalho.</string>
+    <string name="exposure_contacts_apps">Exceções para apps específicos</string>
+    <string name="exposure_contacts_search_apps">Apps que podem pesquisar mesmo assim</string>
+    <string name="exposure_contacts_search_apps_desc">Enquanto a pesquisa estiver desativada, estes apps pessoais ainda podem pesquisar contatos de trabalho</string>
+    <string name="exposure_contacts_callerid_apps">Apps que podem mostrar nomes mesmo assim</string>
+    <string name="exposure_contacts_callerid_apps_desc">Enquanto os nomes em chamadas estiverem desativados, estes apps pessoais ainda podem mostrá-los</string>
+    <string name="exposure_contacts_apps_some">Permitidos mesmo assim: %1$s</string>
+    <string name="exposure_contacts_apps_note">Escolha o app de telefone para ver nomes de trabalho nas chamadas, e o app de telefone ou de mensagens para encontrar contatos de trabalho. As exceções só valem enquanto a opção correspondente estiver desativada: pesquisa ou nomes em chamadas.</string>
+    <string name="exposure_phone_app">app de telefone</string>
+    <string name="exposure_sms_app">app de mensagens</string>
+    <string name="exposure_no_personal_apps">Nenhum app pessoal encontrado.</string>
+    <string name="exposure_leak_callerid_some">Só os apps que você escolheu mostram nomes de trabalho nas chamadas: %1$s</string>
+    <string name="exposure_leak_search_some">Só os apps que você escolheu podem encontrar contatos de trabalho: %1$s</string>
+
+    <!-- Notificações disfarçadas -->
+    <string name="exposure_disguise">Notificações disfarçadas</string>
+    <string name="exposure_disguise_apps">Apps para disfarçar</string>
+    <string name="exposure_disguise_apps_desc">Escolha apps de trabalho cujas notificações devem dizer só \"Nova mensagem\"</string>
+    <string name="exposure_disguise_title">Nova mensagem</string>
+    <string name="exposure_disguise_channel">Notificações disfarçadas</string>
+    <string name="exposure_disguise_channel_quiet">Notificações disfarçadas, silenciosas</string>
+    <string name="exposure_disguise_access">Dar ao Shelter acesso às notificações</string>
+    <string name="exposure_disguise_access_desc">O Shelter precisa disso no perfil de trabalho para trocar essas notificações. Até lá, elas aparecem como chegam.</string>
+    <string name="exposure_disguise_post">Deixar o Shelter mostrar notificações no perfil de trabalho</string>
+    <string name="exposure_disguise_post_desc">O próprio Shelter mostra as cópias neutras. Até ter permissão, essas notificações aparecem como chegam.</string>
+    <string name="exposure_disguise_note">O Shelter troca cada notificação desses apps por uma \"Nova mensagem\" neutra que abre o mesmo lugar. Notificações persistentes, chamadas e alarmes ficam como estão. A cópia não tem botões de resposta e não é copiada para o lado pessoal, o relógio nem o histórico. Apps que você silenciou ou colocou no resumo ficam por conta desses recursos. Nada se perde: se o Shelter não conseguir mostrar a cópia, a notificação fica como chegou.</string>
+
+    <!-- Quem pode espiar: o card do topo -->
+    <string name="exposure_lead">Veja quais apps podem espiar seus apps de trabalho e feche as brechas.</string>
+    <plurals name="exposure_status_n">
+        <item quantity="one">%d app pode espiar</item>
+        <item quantity="many">%d apps podem espiar</item>
+        <item quantity="other">%d apps podem espiar</item>
+    </plurals>
+    <string name="exposure_status_none">Nenhum app pode espiar</string>
+    <string name="exposure_hero_see">Ver quais</string>
+    <string name="exposure_yourself_status">Verificação de vazamentos e plano de segurança</string>
+
+    <!-- Quem pode espiar: textos curtos -->
+    <plurals name="exposure_check_some_short">
+        <item quantity="one">%d app do lado pessoal pode espiar</item>
+        <item quantity="many">%d apps do lado pessoal podem espiar</item>
+        <item quantity="other">%d apps do lado pessoal podem espiar</item>
+    </plurals>
+    <string name="exposure_alert_switch_desc_short">Avisa quando um app ganha um jeito de espiar ou chega um spyware</string>
+    <string name="exposure_stalker_short">Verificar lista de stalkerware</string>
+    <string name="exposure_stalker_desc_short">Compara seus apps com uma lista pública de stalkerware</string>
+    <plurals name="exposure_stalker_updated_short">
+        <item quantity="one">Lista baixada: %2$s · %1$d item</item>
+        <item quantity="many">Lista baixada: %2$s · %1$d itens</item>
+        <item quantity="other">Lista baixada: %2$s · %1$d itens</item>
+    </plurals>
+    <string name="exposure_events_short">Informar nomes à automação</string>
+    <string name="exposure_events_desc_short">Apps de automação recebem o nome de cada achado. Senão, só o total.</string>
+    <string name="exposure_scam_switch_desc_short">Oculta apps de trabalho ao compartilhar e barra instalações de risco</string>
+    <string name="exposure_banking_freeze_desc_short">Para quando alguém pressiona você para abrir o banco e fica olhando</string>
+    <string name="exposure_kb_guard_desc_short">Apps de trabalho só podem usar os teclados que você escolher</string>
+    <string name="exposure_a11y_lock_desc_short">Nenhum serviço de acessibilidade novo no celular todo</string>
+    <string name="exposure_ai_capture_short">Sem leitura pela IA do sistema</string>
+    <string name="exposure_ai_functions_short">Sem agentes de IA no trabalho</string>
+    <string name="exposure_ai_assist_desc_short">O Circule para Pesquisar e assistentes não leem apps de trabalho</string>
+    <string name="exposure_ai_capture_desc_short">A IA do Android no celular não recebe nada dos apps de trabalho</string>
+    <string name="exposure_ai_suggestions_desc_short">Sem sugestões a partir do que os apps de trabalho mostram</string>
+    <string name="exposure_ai_notif_stream_desc_short">Notificações de trabalho não vão para um notebook vinculado</string>
+    <string name="exposure_ai_app_stream_desc_short">Apps de trabalho não abrem em um notebook vinculado</string>
+    <string name="exposure_ai_functions_desc_short">Agentes de IA pessoais não usam o que os apps de trabalho oferecem</string>
+    <string name="exposure_disguise_access_desc_short">Necessário para trocar essas notificações por neutras</string>
+    <string name="exposure_disguise_post_short">Permitir notificações do Shelter</string>
+    <string name="exposure_disguise_post_desc_short">Necessário para mostrar as cópias neutras</string>
+    <string name="exposure_leaks_desc_short">Onde o Shelter ou o perfil de trabalho se denuncia</string>
+    <string name="exposure_plan_desc_short">Uma lista para quando alguém pode vigiar seu celular</string>
+    <string name="exposure_pw_autofill_short">Preencher em apps de trabalho</string>
+    <string name="exposure_pw_settings_short">Preenchimento do trabalho</string>
+    <string name="exposure_ln_switch_short">Bloquear a rede de casa</string>
+    <string name="exposure_ln_switch_desc_short">Apps de trabalho não acessam câmeras, TVs ou impressoras do seu Wi-Fi</string>
+    <string name="exposure_contacts_search_short">Contatos de trabalho no pessoal</string>
+    <string name="exposure_contacts_search_desc_short">O discador e as mensagens pessoais acham contatos de trabalho</string>
+    <string name="exposure_contacts_callerid_short">Nomes de trabalho nas chamadas</string>
+    <string name="exposure_contacts_search_apps_desc_short">Apps pessoais que podem pesquisar mesmo com isso desativado</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">Apps pessoais que podem mostrar nomes mesmo com isso desativado</string>
+
+    <!-- Quem pode espiar: a lista completa -->
+    <string name="exposure_check_lead">Apps que podem espiar seus apps de trabalho, e como fechar cada porta.</string>
+    <string name="exposure_fix_listeners_short">Ocultar notificações de trabalho</string>
+    <string name="exposure_fix_listeners_desc_short">Apps pessoais não leem mais as notificações de trabalho</string>
+    <string name="exposure_screen_block_short">Sem captura dos apps de trabalho</string>
+    <string name="exposure_widgets_short">Widgets de trabalho no pessoal</string>
+    <string name="exposure_contacts_state_short">Pesquisa pessoal: %1$s · Nomes em chamadas: %2$s · Carro: %3$s</string>
+    <string name="exposure_door_remote_desc_short">Permite que outra pessoa veja ou controle este celular</string>
+
+    <!-- Verificação de vazamentos -->
+    <string name="exposure_leaks_lead">Como alguém com seu celular na mão poderia perceber que o Shelter está ali.</string>
+    <plurals name="exposure_leaks_status_n">
+        <item quantity="one">%d item denuncia</item>
+        <item quantity="many">%d itens denunciam</item>
+        <item quantity="other">%d itens denunciam</item>
+    </plurals>
+    <string name="exposure_leaks_status_none">Nada denuncia</string>
+    <string name="exposure_leak_lockscreen_short">Notificações na tela de bloqueio</string>
+    <string name="exposure_leak_icon_bad_short">O nome e o ícone reais do Shelter aparecem na tela inicial</string>
+    <string name="exposure_leak_lock_bad_short">Qualquer pessoa com o celular na mão pode abrir o Shelter</string>
+    <string name="exposure_leak_lockscreen_bad_short">A tela de bloqueio mostra o que as notificações de trabalho dizem</string>
+    <string name="exposure_leak_relay_bad_short">Apps pessoais podem ler cópias das notificações de trabalho</string>
+    <string name="exposure_leak_own_on_short">O Shelter pode mostrar notificações: atualizações, alertas, códigos</string>
+    <string name="exposure_leak_screenshots_bad_short">Capturas de trabalho são copiadas para sua galeria pessoal</string>
+    <string name="exposure_leak_callerid_bad_short">Chamadas recebidas mostram nomes de contatos de trabalho</string>
+    <string name="exposure_leak_search_bad_short">Apps pessoais conseguem encontrar contatos de trabalho</string>
+    <string name="exposure_leak_apps_ok_short">Todos os apps de trabalho estão suspensos e fora da gaveta de apps</string>
+    <plurals name="exposure_leak_apps_bad_short">
+        <item quantity="one">%d app de trabalho não está suspenso e aparece na gaveta de apps</item>
+        <item quantity="many">%d apps de trabalho não estão suspensos e aparecem na gaveta</item>
+        <item quantity="other">%d apps de trabalho não estão suspensos e aparecem na gaveta</item>
+    </plurals>
+    <string name="exposure_leaks_cannot_row">O que o Shelter não pode ocultar</string>
+    <string name="exposure_leaks_cannot_row_desc">Aba Trabalho, selos de maleta, bloco das Configurações rápidas e mais</string>
+
+    <!-- Plano de segurança -->
+    <string name="exposure_plan_lead">Passos para um espaço mais seguro quando alguém pode estar vigiando seu celular.</string>
+</resources>

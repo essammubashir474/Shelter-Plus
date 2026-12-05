@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ==== पेज ==== -->
+    <string name="guide_intro">वर्क प्रोफ़ाइल को अपनी ज़रूरत के हिसाब से सेट करें, जांचें कि आपका फ़ोन इसे चालू रखता है, और देखें कि Shelter खुद क्या करता है।</string>
+    <string name="guide_goal_section">सेटअप</string>
+    <string name="guide_packs_section">देश और यात्राएं</string>
+    <string name="guide_phone_section">आपका फ़ोन</string>
+    <string name="guide_keep_section">प्रोफ़ाइलों के बीच शेयरिंग</string>
+    <string name="guide_trust_section">भरोसा</string>
+    <string name="guide_never">कभी नहीं</string>
+    <string name="guide_unknown">पता नहीं</string>
+    <string name="guide_no_browser">यह लिंक खोलने के लिए कोई ब्राउज़र नहीं है</string>
+    <string name="guide_loading">लोड हो रहा है…</string>
+    <string name="guide_lead">Shelter को अपनी ज़रूरत के हिसाब से, कदम-दर-कदम सेट करें।</string>
+    <string name="guide_status_none">अभी कोई लक्ष्य नहीं</string>
+    <string name="guide_hero_continue">जारी रखें</string>
+    <string name="guide_hero_choose">लक्ष्य चुनें</string>
+
+    <!-- ==== लक्ष्य के हिसाब से सेटअप ==== -->
+    <string name="guide_goal">लक्ष्य के हिसाब से सेटअप</string>
+    <string name="guide_goal_none">Shelter को बताएं कि प्रोफ़ाइल किस लिए है, और उसके कदम पाएं</string>
+    <plurals name="guide_goal_progress">
+        <item quantity="one">%1$s: %3$d में से %2$d कदम पूरा</item>
+        <item quantity="other">%1$s: %3$d में से %2$d कदम पूरे</item>
+    </plurals>
+    <string name="guide_goal_help_desc">प्रोफ़ाइल किस लिए है? उसके कदम पाएं, और देखें कि क्या हो चुका है</string>
+    <string name="guide_goal_intro">Shelter को बताएं कि वर्क प्रोफ़ाइल किस लिए है। आपको कदमों की एक छोटी सूची मिलेगी: क्या हो चुका है, यह दिखेगा, और बाकी के लिए बस एक टैप।</string>
+    <string name="guide_goal_yours">आपका लक्ष्य</string>
+    <string name="guide_goal_choose">लक्ष्य चुनें</string>
+    <string name="guide_goal_choose_desc">आप इसे कभी भी बदल सकते हैं; बदलने पर किया हुआ कुछ भी वापस नहीं होता</string>
+    <string name="guide_goal_steps">कदम</string>
+    <string name="guide_goal_done_of">%2$d में से %1$d हो गए। दूसरा लक्ष्य चुनने के लिए टैप करें।</string>
+    <string name="guide_goal_change">दूसरा लक्ष्य चुनने के लिए टैप करें।</string>
+    <string name="guide_goal_hint">• वाले कदमों में टिक करने को कुछ नहीं है: जब चाहें उन्हें देखें।</string>
+    <string name="guide_goal_strict_on">हो गया: वर्क प्रोफ़ाइल में नए ऐप अब कैमरा, माइक्रोफ़ोन, जगह की जानकारी और संपर्कों की अनुमति के बिना शुरू होते हैं (“सख़्त शुरुआत”)। आप इसे बिना भरोसे वाले ऐप में बंद कर सकते हैं।</string>
+    <string name="guide_goal_second">किसी ऐप का दूसरा अकाउंट</string>
+    <string name="guide_goal_second_desc">दूसरा WhatsApp, Telegram या गेम, अपने कीबोर्ड और पासवर्ड के साथ</string>
+    <string name="guide_goal_untrusted">ऐसा ऐप जिस पर मुझे भरोसा नहीं</string>
+    <string name="guide_goal_untrusted_desc">इसे अपने संपर्कों, फ़ोटो और जगह की जानकारी से दूर रखें</string>
+    <string name="guide_goal_kids">मेरे बच्चों के लिए ऐप</string>
+    <string name="guide_goal_kids_desc">बच्चों का मोड, सीमाएं और सोने का समय, अपना अलग लॉक</string>
+    <string name="guide_goal_work">काम</string>
+    <string name="guide_goal_work_desc">वर्क ऐप, अपने लॉक, घंटों और सूचनाओं के साथ</string>
+    <string name="guide_goal_privacy">निजता</string>
+    <string name="guide_goal_privacy_desc">कम ट्रैकर, कम अनुमतियां, निजी कीबोर्ड</string>
+    <string name="guide_goal_explore">बस इधर-उधर देख रहे हैं</string>
+    <string name="guide_goal_explore_desc">कुछ पहले कदम, ताकि दिखे कि वर्क प्रोफ़ाइल क्या कर सकती है</string>
+
+    <!-- लक्ष्य की चेकलिस्ट -->
+    <string name="guide_goal_lead">आप वर्क प्रोफ़ाइल किस काम में लेंगे?</string>
+    <string name="guide_goal_hero_change">लक्ष्य बदलें</string>
+    <string name="guide_goal_next">अगला कदम</string>
+    <string name="guide_goal_todo">अभी बाकी</string>
+    <string name="guide_goal_optional">वैकल्पिक</string>
+    <string name="guide_goal_done">हो गया</string>
+    <plurals name="guide_goal_n_steps">
+        <item quantity="one">%d कदम</item>
+        <item quantity="other">%d कदम</item>
+    </plurals>
+    <string name="guide_goal_strict_on_short">चालू कर दिया: नए ऐप को कैमरा, माइक्रोफ़ोन या जगह की जानकारी नहीं मिलती</string>
+    <string name="guide_goal_optional_note">इन कदमों में टिक करने को कुछ नहीं है। जब चाहें इन्हें देखें।</string>
+
+    <string name="guide_step_dual">ऐप को वर्क प्रोफ़ाइल में क्लोन करें</string>
+    <string name="guide_step_dual_desc">दो अकाउंट: WhatsApp, Telegram और दूसरे ऐप एक टैप में</string>
+    <string name="guide_step_apps">ऐप को वर्क प्रोफ़ाइल में डालें</string>
+    <string name="guide_step_apps_desc">अपने निजी ऐप से क्लोन करें या किसी स्टोर से इंस्टॉल करें</string>
+    <string name="guide_step_codes">वेरिफ़िकेशन कोड</string>
+    <string name="guide_step_codes_desc">वर्क ऐप SMS नहीं पढ़ सकते: Shelter को आपके निजी मैसेज से कोड दिखाने दें</string>
+    <string name="guide_step_codes_desc_short">Shelter आपके निजी मैसेज से SMS कोड दिखाता है</string>
+    <string name="guide_step_keyboard">वर्क प्रोफ़ाइल में कीबोर्ड</string>
+    <string name="guide_step_keyboard_desc">आप वर्क ऐप में जो टाइप करते हैं, उसे आपका निजी कीबोर्ड नहीं सीखता। वर्क प्रोफ़ाइल में कोई कीबोर्ड चालू करें।</string>
+    <string name="guide_step_keyboard_desc_short">वर्क प्रोफ़ाइल के अंदर कोई कीबोर्ड चालू करें</string>
+    <string name="guide_step_keyboard_now">इस्तेमाल में: %1$s</string>
+    <string name="guide_step_passwords">वर्क प्रोफ़ाइल में पासवर्ड मैनेजर</string>
+    <string name="guide_step_passwords_desc">अपना पासवर्ड मैनेजर वर्क प्रोफ़ाइल में भी इंस्टॉल करें, फिर उसे यहां चुनें</string>
+    <string name="guide_step_passwords_desc_short">अपना पासवर्ड मैनेजर वर्क प्रोफ़ाइल में भी रखें</string>
+    <string name="guide_step_notify">सूचनाएं</string>
+    <string name="guide_step_notify_desc">आपकी घड़ी पर, म्यूट किए गए ऐप, इतिहास</string>
+    <string name="guide_step_battery">इसे चालू रखें</string>
+    <string name="guide_step_battery_desc">ताकि मैसेज समय पर आएं</string>
+    <string name="guide_step_quarantine">ऐप को दीवार के पीछे रखें</string>
+    <string name="guide_step_quarantine_desc">क्वारंटीन: अनुमतियां नामंज़ूर, सिर्फ़ खुला होने पर इंटरनेट, छोड़ते ही फ़्रीज़</string>
+    <string name="guide_step_quarantine_desc_short">कोई अनुमति नहीं, और सिर्फ़ खुला होने पर ऑनलाइन</string>
+    <string name="guide_step_strict">नए ऐप के लिए सख़्त शुरुआत</string>
+    <string name="guide_step_strict_desc">नए ऐप कैमरा, माइक्रोफ़ोन, जगह की जानकारी और संपर्कों की अनुमति के बिना शुरू होते हैं</string>
+    <string name="guide_step_usage">Shelter को देखने दें कि कौन-सा वर्क ऐप खुला है</string>
+    <string name="guide_step_usage_desc">ऐप छोड़ने पर उन्हें फ़्रीज़ करने के लिए ज़रूरी</string>
+    <string name="guide_step_trackers">ट्रैकर ढूंढें</string>
+    <string name="guide_step_trackers_desc">किन वर्क ऐप में एनालिटिक्स और विज्ञापन किट हैं</string>
+    <string name="guide_step_kids">बच्चों का मोड</string>
+    <string name="guide_step_kids_desc">वे ऐप जो आपके बच्चे इस्तेमाल कर सकते हैं; इससे सिर्फ़ आप बाहर निकल सकते हैं</string>
+    <string name="guide_step_limits">सीमाएं और सोने का समय</string>
+    <string name="guide_step_limits_desc">रोज़ के मिनट, और रात में सोए हुए ऐप</string>
+    <string name="guide_step_lock">वर्क ऐप के लिए अलग लॉक</string>
+    <string name="guide_step_lock_desc">ऐसा PIN या पैटर्न जो सिर्फ़ वर्क प्रोफ़ाइल खोलता है</string>
+    <string name="guide_step_modes">काम के घंटे</string>
+    <string name="guide_step_modes_desc">एक मोड जो सुबह वर्क ऐप को जगाता है और शाम को फ़्रीज़ करता है</string>
+    <string name="guide_step_modes_desc_short">वर्क ऐप सुबह जागते हैं और शाम को फ़्रीज़ होते हैं</string>
+    <string name="guide_step_filter">विज्ञापन और ट्रैकर फ़िल्टर</string>
+    <string name="guide_step_filter_desc">वर्क ऐप के लिए जाने-माने विज्ञापन और ट्रैकर पते ब्लॉक करता है</string>
+    <string name="guide_step_permissions">पूरी प्रोफ़ाइल के अनुमति स्विच</string>
+    <string name="guide_step_permissions_desc">कोई अनुमति सभी वर्क ऐप के लिए एक साथ नामंज़ूर करें</string>
+    <string name="guide_step_self">देखें कि Shelter खुद क्या करता है</string>
+    <string name="guide_step_self_desc">इसकी अनुमतियां, और हर बार जब यह ऑनलाइन जाता है</string>
+    <!-- "बस इधर-उधर देख रहे हैं" के कदम -->
+    <string name="guide_step_freeze">कोई ऐप फ़्रीज़ करें</string>
+    <string name="guide_step_freeze_desc">यह पूरी तरह रुक जाता है, जब तक आप इसे फिर से न खोलें। कुछ नहीं मिटता।</string>
+    <string name="guide_step_freeze_how">वर्क टैब पर किसी ऐप पर टैप करें और “फ़्रीज़ करें” चुनें। फ़्रीज़ ऐप न चल सकता है, न सूचनाएं भेज सकता है। जब चाहें इसे फिर से खोलें।</string>
+    <string name="guide_step_freeze_open">वर्क टैब खोलें</string>
+    <string name="guide_step_help">Shelter के शब्द समझें</string>
+    <string name="guide_step_help_desc">फ़्रीज़, रोकना और मोड का मतलब, आसान शब्दों में</string>
+    <string name="guide_step_apps_how">निजी टैब पर किसी ऐप पर टैप करें, ताकि उसकी कॉपी वर्क प्रोफ़ाइल में जाए। कॉपी के आइकन पर ब्रीफ़केस लगता है।</string>
+    <string name="guide_step_apps_open">निजी टैब खोलें</string>
+    <string name="guide_step_apps_other">दूसरे तरीके</string>
+
+    <!-- ==== देश वाले पैक ==== -->
+    <string name="guide_packs">देश और यात्रा पैक</string>
+    <string name="guide_packs_desc">कुछ देशों में लोगों से जिन ऐप को इस्तेमाल करने को कहा जाता है, उनके लिए और यात्राओं के लिए एक टैप वाले सेटअप</string>
+    <string name="guide_packs_desc_short">उन ऐप के सेटअप जो कुछ देशों या यात्राओं में चाहिए</string>
+    <string name="guide_packs_intro">पैक उन ऐप को सेट करता है जिन्हें किसी देश में लोगों से अक्सर इंस्टॉल करने को कहा जाता है, ताकि वे वर्क प्रोफ़ाइल में कम से कम ऐक्सेस के साथ रहें। पैक कभी कुछ इंस्टॉल नहीं करता, न कुछ हटाता है, और आप इसे पहले जैसा कर सकते हैं।</string>
+    <string name="guide_packs_lead">उन ऐप के लिए तैयार सेटअप जिन्हें कुछ देश इस्तेमाल करने को कहते हैं।</string>
+    <string name="guide_packs_countries">देश</string>
+    <string name="guide_packs_trips">यात्राएं</string>
+    <plurals name="guide_pack_found">
+        <item quantity="one">वर्क प्रोफ़ाइल में %2$d में से %1$d ऐप</item>
+        <item quantity="other">वर्क प्रोफ़ाइल में %2$d में से %1$d ऐप</item>
+    </plurals>
+    <string name="guide_pack_found_custom_none">अभी कोई ऐप नहीं चुना गया</string>
+    <plurals name="guide_pack_found_custom">
+        <item quantity="one">%1$d ऐप चुना गया</item>
+        <item quantity="other">%1$d ऐप चुने गए</item>
+    </plurals>
+    <string name="guide_pack_applied_short">सेट हो गया</string>
+    <string name="guide_trip_on_short">यात्रा चालू</string>
+
+    <string name="guide_pack_ru">रूस</string>
+    <string name="guide_pack_ru_desc">MAX, Gosuslugi और RuStore, अलग रखे गए</string>
+    <string name="guide_pack_ru_text">उन लोगों के लिए जिन्हें MAX, Gosuslugi या RuStore चाहिए। वर्क प्रोफ़ाइल में ये ऐप आपके निजी संपर्क, फ़ोटो या ऐप नहीं देख सकते। पैक इन्हें संपर्क और जगह की जानकारी नहीं देता, MAX की कॉल और सूचनाएं चालू रखता है, Gosuslugi और RuStore को छोड़ने के पांच मिनट बाद फ़्रीज़ करता है, और जांचता है कि वर्क प्रोफ़ाइल में कोई VPN न हो (आपका निजी VPN वर्क ऐप तक नहीं पहुंचता)। आप चाहें, तो यह VK के ऐप किट की एनालिटिक्स सेवाओं को भी Shelter के फ़िल्टर में जोड़ देता है।</string>
+    <string name="guide_pack_cn">चीन</string>
+    <string name="guide_pack_cn_desc">WeChat, Alipay और ऐंटी-फ़्रॉड ऐप, अनुमतियां नामंज़ूर</string>
+    <string name="guide_pack_cn_text">उन लोगों के लिए जिन्हें WeChat, Alipay या National Anti-Fraud Center ऐप चाहिए। वर्क प्रोफ़ाइल में ये आपके निजी संपर्क, फ़ोटो या ऐप नहीं देख सकते। पैक इन्हें संपर्क और जगह की जानकारी नहीं देता, इस्तेमाल के बाद Alipay को फ़्रीज़ करता है, और ऐंटी-फ़्रॉड ऐप को इंस्टॉल तो रखता है, पर बेअसर: फ़्रीज़, क्वारंटीन में, हर अनुमति नामंज़ूर। जब आपको इसे दिखाना हो, तो जांच टाइल इसे दस मिनट के लिए अनफ़्रीज़ कर देती है।</string>
+    <string name="guide_pack_cn_tile">क्विक सेटिंग से ऐंटी-फ़्रॉड ऐप को दस मिनट के लिए अनफ़्रीज़ करें</string>
+    <string name="guide_pack_ir">ईरान</string>
+    <string name="guide_pack_ir_desc">Eitaa, Bale और Rubika, अलग रखे गए</string>
+    <string name="guide_pack_ir_text">उन लोगों के लिए जिन्हें बैंकिंग, स्कूल या सेवाओं के लिए Eitaa, Bale या Rubika चाहिए। वर्क प्रोफ़ाइल में ये आपके निजी संपर्क, फ़ोटो या ऐप नहीं देख सकते। पैक इन्हें संपर्क, जगह की जानकारी, कॉल लॉग और SMS नहीं देता, Eitaa और Bale के मैसेज और कॉल चालू रखता है, इस्तेमाल के बाद Rubika को फ़्रीज़ करता है, और दिखाता है कि वर्क प्रोफ़ाइल में कोई VPN चल रहा है या नहीं।</string>
+    <string name="guide_pack_vn">वियतनाम: VNeID</string>
+    <string name="guide_pack_vn_desc">ID ऐप, NFC और कैमरे की जांच के साथ</string>
+    <string name="guide_pack_vn_text">उन लोगों के लिए जिन्हें VNeID चाहिए। यह NFC से आपके ID कार्ड की चिप पढ़ता है और फ़ोटो लेता है, इसलिए पैक कैमरा रहने देता है, जांचता है कि NFC काम करता है, संपर्क, जगह की जानकारी, माइक्रोफ़ोन और बाकी सब नामंज़ूर करता है, और इस्तेमाल के बाद VNeID को फ़्रीज़ करता है। Shelter, VNeID को उसके नाम से ढूंढता है; अगर यह न मिले, तो इसे नीचे जोड़ें।</string>
+    <string name="guide_pack_gulf">UAE और सऊदी अरब</string>
+    <string name="guide_pack_gulf_desc">BOTIM, ToTok, UAE PASS, Tawakkalna, Absher</string>
+    <string name="guide_pack_gulf_text">संयुक्त अरब अमीरात और सऊदी अरब में इस्तेमाल होने वाले कॉलिंग और सरकारी ऐप के लिए। कॉलिंग ऐप की कॉल और सूचनाएं चलती रहती हैं, पर उन्हें न आपके संपर्क मिलते हैं (लोगों को उनके नंबर से जोड़ें), न आपकी जगह की जानकारी। सरकारी ऐप इस्तेमाल के बाद फ़्रीज़ हो जाते हैं।</string>
+    <string name="guide_pack_trip_cn">चीन की यात्रा</string>
+    <string name="guide_pack_trip_cn_desc">यात्रा के लिए WeChat, Alipay, DiDi और Amap, घर पर सोए हुए</string>
+    <string name="guide_pack_trip_cn_text">चीन की यात्रा के लिए ऐप। इन्हें जगह की जानकारी मिलती है (मैप और राइड के लिए), पर संपर्क नहीं, और ये यात्रा शुरू होने तक फ़्रीज़ रहते हैं। यात्रा खुद चालू करें, या Shelter को इसे तब चालू करने दें जब फ़ोन चीन में हो, और तब बंद जब यह फिर घर पर हो।</string>
+    <string name="guide_pack_trip">आपकी अपनी यात्रा</string>
+    <string name="guide_pack_trip_desc">विदेश में जिन ऐप की ज़रूरत है, किसी भी देश के लिए</string>
+    <string name="guide_pack_trip_text">यात्रा में जिन ऐप की ज़रूरत है, उन्हें जोड़ें और देश चुनें। ये घर पर फ़्रीज़ रहते हैं और फ़ोन के उस देश में पहुंचने पर जाग जाते हैं।</string>
+
+    <string name="guide_role_messenger">कॉल और सूचनाएं चलती रहती हैं; संपर्क, जगह की जानकारी और कॉल लॉग नामंज़ूर</string>
+    <string name="guide_role_service">ज़्यादातर अनुमतियां नामंज़ूर; छोड़ने के 5 मिनट बाद फ़्रीज़</string>
+    <string name="guide_role_store">हर अनुमति नामंज़ूर; छोड़ने के 5 मिनट बाद फ़्रीज़</string>
+    <string name="guide_role_id">कैमरा और NFC रहते हैं, बाकी नामंज़ूर; छोड़ने के 5 मिनट बाद फ़्रीज़</string>
+    <string name="guide_role_inert">मौजूद पर बेअसर: फ़्रीज़, क्वारंटीन में, हर अनुमति नामंज़ूर</string>
+    <string name="guide_role_travel">जगह की जानकारी रहती है, संपर्क नामंज़ूर; यात्रा शुरू होने तक सोया हुआ</string>
+
+    <string name="guide_pack_apps">ऐप</string>
+    <string name="guide_pack_in_work">वर्क प्रोफ़ाइल में</string>
+    <string name="guide_pack_frozen">फ़्रीज़</string>
+    <plurals name="guide_pack_refused">
+        <item quantity="one">%d अनुमति नामंज़ूर</item>
+        <item quantity="other">%d अनुमतियां नामंज़ूर</item>
+    </plurals>
+    <string name="guide_pack_clone">आपकी निजी प्रोफ़ाइल में है। इसे वर्क प्रोफ़ाइल में क्लोन करने के लिए टैप करें।</string>
+    <string name="guide_pack_get">इंस्टॉल नहीं है। इसे वर्क प्रोफ़ाइल के ऐप स्टोर से पाने के लिए टैप करें।</string>
+    <string name="guide_pack_get_manual">इंस्टॉल नहीं है। इसे वर्क टैब के ऐप स्टोर से इंस्टॉल करें, फिर वापस आएं।</string>
+    <string name="guide_pack_extra">आपने जोड़ा। %1$s</string>
+    <string name="guide_pack_extra_remove">यह ऐप पैक से निकालें? इसकी सेटिंग जैसी हैं, वैसी ही रहेंगी।</string>
+    <string name="guide_pack_extra_remove_yes">निकालें</string>
+    <string name="guide_pack_add">एक और ऐप जोड़ें</string>
+    <string name="guide_pack_add_desc">वर्क प्रोफ़ाइल का कोई ऐप, जो इस पैक का हिस्सा होना चाहिए</string>
+    <string name="guide_pack_setup">इसे सेट करें</string>
+    <string name="guide_pack_apply">ऐप सेट करें</string>
+    <string name="guide_pack_apply_again">फिर से सेट करें</string>
+    <string name="guide_pack_apply_desc">वर्क प्रोफ़ाइल में मिले ऐप के लिए अनुमतियां नामंज़ूर करें और इस्तेमाल के बाद फ़्रीज़ करें</string>
+    <string name="guide_pack_applied_at">%1$s को सेट किया गया। ऐप जोड़ने के बाद टैप करें।</string>
+    <string name="guide_pack_apply_yes">सेट करें</string>
+    <string name="guide_pack_opt_refuse">हर ऐप के लिए लिखी अनुमतियां नामंज़ूर करें</string>
+    <string name="guide_pack_opt_freeze">सेवा वाले ऐप को छोड़ने के 5 मिनट बाद फ़्रीज़ करें</string>
+    <string name="guide_pack_opt_trackers">VK की एनालिटिक्स सेवाओं को फ़िल्टर की ब्लॉक सूची में जोड़ें</string>
+    <string name="guide_pack_trackers_note">ये पते अब फ़िल्टर की ब्लॉक सूची में हैं। विज्ञापन और ट्रैकर फ़िल्टर चालू रहने पर ये ब्लॉक होते हैं (नेटवर्क)। Android ऐप को फ़िल्टर एक VPN के रूप में दिखाता है, और कुछ सरकारी ऐप VPN के साथ चलने से मना करते हैं।</string>
+    <string name="guide_pack_applied_none">पैक का कोई भी ऐप अभी वर्क प्रोफ़ाइल में नहीं है। पहले उन्हें वहां डालें।</string>
+    <plurals name="guide_pack_applied">
+        <item quantity="one">%d ऐप के लिए हो गया।</item>
+        <item quantity="other">%d ऐप के लिए हो गया।</item>
+    </plurals>
+    <string name="guide_pack_undo">पैक को पहले जैसा करें</string>
+    <string name="guide_pack_undo_desc">अनुमतियां वापस दें और पहले की तरह फ़्रीज़ करें</string>
+    <string name="guide_pack_undo_confirm">पैक के ऐप को उनकी अनुमतियां वापस मिलेंगी (वे इन्हें फिर से मांग सकते हैं), वे क्वारंटीन से बाहर आएंगे और पहले की तरह फ़्रीज़ होंगे। पहले जैसा करें?</string>
+    <string name="guide_pack_undo_yes">पहले जैसा करें</string>
+    <string name="guide_pack_undone_none">पहले जैसा कर दिया। पैक का कोई भी ऐप अब वर्क प्रोफ़ाइल में नहीं है।</string>
+    <plurals name="guide_pack_undone">
+        <item quantity="one">%d ऐप के लिए पहले जैसा किया</item>
+        <item quantity="other">%d ऐप के लिए पहले जैसा किया</item>
+    </plurals>
+    <string name="guide_pack_usage">यूसेज ऐक्सेस दें</string>
+    <string name="guide_pack_usage_desc">इस्तेमाल के बाद फ़्रीज़ करने के लिए वर्क प्रोफ़ाइल में Shelter को यूसेज ऐक्सेस चाहिए। इसे देने के लिए टैप करें।</string>
+    <string name="guide_pack_usage_desc_short">इस्तेमाल के बाद ऐप को फ़्रीज़ करने के लिए ज़रूरी</string>
+
+    <string name="guide_pack_vpn">वर्क प्रोफ़ाइल में VPN</string>
+    <string name="guide_vpn_none">वर्क प्रोफ़ाइल में कोई VPN नहीं</string>
+    <string name="guide_vpn_none_desc">वर्क ऐप सीधे आपके नेटवर्क का इस्तेमाल करते हैं। निजी प्रोफ़ाइल में चलने वाला VPN उन तक नहीं पहुंचता।</string>
+    <string name="guide_vpn_always_on">%1$s वर्क प्रोफ़ाइल का हमेशा चालू रहने वाला VPN है</string>
+    <string name="guide_vpn_always_on_desc">जो ऐप VPN के साथ चलने से मना करते हैं, वे इसे देख लेंगे। बदलने के लिए टैप करें।</string>
+    <string name="guide_vpn_filter">Shelter का विज्ञापन और ट्रैकर फ़िल्टर चालू है</string>
+    <string name="guide_vpn_filter_desc">Android ऐप को फ़िल्टर एक VPN के रूप में दिखाता है। अगर कोई ऐप चलने से मना करे, तो फ़िल्टर बंद करें। नेटवर्क खोलने के लिए टैप करें।</string>
+    <string name="guide_vpn_active">वर्क प्रोफ़ाइल में एक VPN चल रहा है</string>
+    <string name="guide_vpn_active_desc">जो ऐप VPN के साथ चलने से मना करते हैं, वे इसे देख लेंगे। वर्क प्रोफ़ाइल की सेटिंग खोलने के लिए टैप करें।</string>
+
+    <string name="guide_pack_id_check">NFC और कैमरा</string>
+    <string name="guide_nfc_none">इस फ़ोन में NFC नहीं है</string>
+    <string name="guide_nfc_none_desc">इस फ़ोन पर ऐप आपके ID कार्ड की चिप नहीं पढ़ सकता।</string>
+    <string name="guide_nfc_off">NFC बंद है</string>
+    <string name="guide_nfc_off_desc">ID कार्ड पढ़ने से पहले इसे चालू करें। सेटिंग खोलने के लिए टैप करें।</string>
+    <string name="guide_nfc_ok">NFC चालू है</string>
+    <string name="guide_nfc_ok_desc">जब ऐप कहे, तो कार्ड को फ़ोन के पीछे लगाएं।</string>
+    <string name="guide_camera_blocked">वर्क प्रोफ़ाइल में कैमरा ब्लॉक है</string>
+    <string name="guide_camera_blocked_desc">फ़ोटो के लिए ऐप को इसकी ज़रूरत है। वर्क प्रोफ़ाइल की निजता सेटिंग खोलने के लिए टैप करें।</string>
+    <string name="guide_camera_refused">ऐप के लिए कैमरा नामंज़ूर है</string>
+    <string name="guide_camera_refused_desc">इसे ऐप की अनुमतियों में वापस दें।</string>
+    <string name="guide_camera_ok">कैमरा इस्तेमाल किया जा सकता है</string>
+
+    <string name="guide_trip_section">यात्रा</string>
+    <string name="guide_trip_intro">यात्रा वाले ऐप घर पर फ़्रीज़ रहते हैं। यात्रा खुद चालू और बंद करें, या Shelter को मोबाइल नेटवर्क के देश के हिसाब से यह करने दें; यह देश हर कुछ घंटों में जांचा जाता है।</string>
+    <string name="guide_trip_now">यात्रा चालू</string>
+    <string name="guide_trip_now_desc">यात्रा के ऐप जागे हुए हैं</string>
+    <string name="guide_trip_auto">अपने आप बदलें</string>
+    <string name="guide_trip_auto_desc">%1$s में चालू, घर (%2$s) में बंद</string>
+    <string name="guide_trip_country">यात्रा का देश</string>
+    <string name="guide_trip_home">घर</string>
+    <string name="guide_trip_home_desc">%1$s। मोबाइल नेटवर्क यहां का है: %2$s</string>
+    <string name="guide_trip_code_hint">दो अक्षर, जैसे cn</string>
+    <string name="guide_trip_country_first">पहले यात्रा का देश चुनें।</string>
+    <string name="guide_trip_started_title">%1$s: यात्रा शुरू हुई</string>
+    <string name="guide_trip_started_desc">फ़ोन यात्रा वाले देश में है। इसके ऐप अब जाग गए हैं।</string>
+    <string name="guide_trip_ended_title">%1$s: घर में स्वागत है</string>
+    <string name="guide_trip_ended_desc">यात्रा के ऐप फिर से फ़्रीज़ हो गए हैं।</string>
+
+    <!-- जांच टाइल -->
+    <string name="guide_tile">ऐप 10 मिनट दिखाएं</string>
+    <string name="guide_inspect_section">जांच टाइल</string>
+    <string name="guide_inspect_intro">जब कोई किसी ऐप को देखना चाहे, तो क्विक सेटिंग की टाइल उसे वर्क प्रोफ़ाइल में दस मिनट के लिए अनफ़्रीज़ करके खोल देती है। बाद में Shelter उसे फिर से फ़्रीज़ कर देता है।</string>
+    <string name="guide_inspect_app">टाइल में दिखने वाला ऐप</string>
+    <string name="guide_inspect_now">अभी दिखाएं</string>
+    <string name="guide_inspect_now_desc">इसे दस मिनट के लिए अनफ़्रीज़ करें और खोलें</string>
+    <string name="guide_inspect_clear">टाइल से ऐप हटाएं</string>
+    <string name="guide_inspect_add">टाइल को क्विक सेटिंग में जोड़ें</string>
+    <string name="guide_inspect_add_desc">Android आपसे पुष्टि करने को कहेगा</string>
+    <string name="guide_inspect_add_manual">टाइल जोड़ने के लिए: क्विक सेटिंग को दो बार नीचे खींचें, पेंसिल पर टैप करें और “ऐप 10 मिनट दिखाएं” को ऊपर खींचें।</string>
+    <string name="guide_inspect_added_already">टाइल पहले से क्विक सेटिंग में है</string>
+    <string name="guide_inspect_none">पहले चुनें कि टाइल कौन-सा ऐप दिखाए: Shelter, Plus, सेटअप गाइड, देश और यात्रा पैक।</string>
+    <string name="guide_store_missing">वर्क प्रोफ़ाइल में इसे खोलने के लिए कोई ऐप स्टोर या ब्राउज़र नहीं है</string>
+
+    <!-- ==== आपका फ़ोन ==== -->
+    <string name="guide_kill">क्या मेरा फ़ोन वर्क ऐप को रोक रहा है?</string>
+    <string name="guide_kill_desc">रात भर का टेस्ट, और आपके फ़ोन के लिए सेटिंग</string>
+    <string name="guide_a17">Android 17 जांच</string>
+    <string name="guide_a17_desc">Android 17 ने वर्क प्रोफ़ाइल के लिए क्या बदला, हेल्थ चेक में</string>
+    <string name="guide_settings">वर्क प्रोफ़ाइल की अपनी सेटिंग</string>
+    <string name="guide_settings_desc">अकाउंट, कीबोर्ड, सूचनाएं, डिफ़ॉल्ट ऐप, स्टोरेज, Google</string>
+
+    <!-- बैटरी पेज -->
+    <string name="battery_lead">पक्का करें कि वर्क ऐप के मैसेज समय पर आएं।</string>
+    <string name="battery_status_ok">Shelter बैकग्राउंड में चल सकता है</string>
+    <string name="battery_status_bad">आपका फ़ोन Shelter को रोक सकता है</string>
+    <string name="battery_hero_fix">अनुमति दें</string>
+    <string name="battery_open_work_apps_desc_short">वर्क टैब: किसी ऐप पर टैप करें, मैनेज करें, फिर सिस्टम ऐप जानकारी</string>
+
+    <!-- रात भर का टेस्ट -->
+    <string name="guide_kt_section">रात भर टेस्ट करें</string>
+    <string name="guide_kt_intro">Shelter आठ घंटे तक हर आधे घंटे में दोनों प्रोफ़ाइल में एक छोटी जांच चलाता है, और नोट करता है कि फ़ोन ने हर जांच को कितनी देर से चलने दिया। फ़ोन हमेशा की तरह इस्तेमाल करें और सुबह यहां देखें।</string>
+    <string name="guide_kt_start">रात भर का टेस्ट शुरू करें</string>
+    <string name="guide_kt_start_desc">हर प्रोफ़ाइल में 16 जांचें, लगभग 8 घंटे</string>
+    <string name="guide_kt_start_confirm">रात में फ़ोन को वैसे ही छोड़ें जैसे आप आम तौर पर छोड़ते हैं, स्क्रीन बंद करके। टेस्ट खत्म होने तक वर्क प्रोफ़ाइल न रोकें। पूरा होने पर एक सूचना आपको बताएगी।</string>
+    <string name="guide_kt_start_yes">शुरू करें</string>
+    <string name="guide_kt_started">टेस्ट %1$s तक चल रहा है</string>
+    <string name="guide_kt_running">%1$s तक चल रहा है</string>
+    <string name="guide_kt_running_desc">अब तक के नतीजे:</string>
+    <string name="guide_kt_stop">टेस्ट रोकें</string>
+    <string name="guide_kt_personal">निजी प्रोफ़ाइल</string>
+    <string name="guide_kt_work">वर्क प्रोफ़ाइल</string>
+    <string name="guide_kt_work_none">वर्क प्रोफ़ाइल से कोई नतीजा नहीं</string>
+    <string name="guide_kt_none_due">अभी तक किसी जांच का समय नहीं आया</string>
+    <string name="guide_kt_none_ran">अभी तक कोई जांच नहीं चली</string>
+    <string name="guide_kt_none_counts">कोई नतीजा नहीं: हर जांच के समय फ़ोन बंद था या रीस्टार्ट हो रहा था</string>
+    <plurals name="guide_kt_missed">
+        <item quantity="one">%2$d में से %1$d जांच कभी नहीं चली: फ़ोन ने Shelter को रोक दिया</item>
+        <item quantity="other">%2$d में से %1$d जांचें कभी नहीं चलीं: फ़ोन ने Shelter को रोक दिया</item>
+    </plurals>
+    <plurals name="guide_kt_late">
+        <item quantity="one">%2$d में से %1$d जांच देर से चली, %3$d मिनट तक</item>
+        <item quantity="other">%2$d में से %1$d जांचें देर से चलीं, %3$d मिनट तक</item>
+    </plurals>
+    <plurals name="guide_kt_fine">
+        <item quantity="one">%1$d जांच समय पर चली (ज़्यादा से ज़्यादा %2$d मिनट देर)</item>
+        <item quantity="other">सभी %1$d जांचें समय पर चलीं (ज़्यादा से ज़्यादा %2$d मिनट देर)</item>
+    </plurals>
+    <plurals name="guide_kt_detail">
+        <item quantity="one">%2$d में से %1$d जांच चली, औसतन %3$d मिनट देर से</item>
+        <item quantity="other">%2$d में से %1$d जांचें चलीं, औसतन %3$d मिनट देर से</item>
+    </plurals>
+    <plurals name="guide_kt_off">
+        <item quantity="one">%1$d जांच फ़ोन के रीस्टार्ट के समय पड़ी, वह गिनी नहीं जाती</item>
+        <item quantity="other">%1$d जांचें फ़ोन के रीस्टार्ट के समय पड़ीं, वे गिनी नहीं जातीं</item>
+    </plurals>
+    <string name="guide_kt_inexact">Shelter यहां सटीक अलार्म इस्तेमाल नहीं कर सकता, इसलिए Android जांचों को 20 मिनट तक रोक सकता है।</string>
+    <string name="guide_kt_work_worse">वर्क ऐप का हाल निजी ऐप से बुरा रहा। फ़ोन वर्क प्रोफ़ाइल को अलग से संभालते हैं: वर्क ऐप को भी वही बैटरी सेटिंग दें, वर्क प्रोफ़ाइल की अपनी सेटिंग में भी।</string>
+    <string name="guide_kt_fix">आपके %1$s पर क्या बदलें:</string>
+    <string name="guide_kt_done_title">रात भर का टेस्ट पूरा हो गया</string>
+    <string name="guide_kt_done_desc">नतीजे देखने के लिए Shelter, Plus, सेटअप गाइड, “क्या मेरा फ़ोन वर्क ऐप को रोक रहा है?” खोलें।</string>
+    <string name="guide_kt_work_battery">वर्क प्रोफ़ाइल की बैटरी सेटिंग</string>
+    <string name="guide_kt_work_battery_short">वर्क प्रोफ़ाइल की बैटरी सेटिंग</string>
+    <string name="guide_kt_work_battery_desc">बैकग्राउंड में चलने की अनुमति वाले ऐप की, वर्क प्रोफ़ाइल की अपनी सूची</string>
+
+    <!-- Android 17 (हेल्थ चेक में) -->
+    <string name="guide_a17_section">Android 17</string>
+    <string name="guide_a17_not_yet">आपका फ़ोन Android %1$s पर चलता है। ये जांचें तब काम की होंगी, जब इसे Android 17 मिलेगा।</string>
+    <string name="guide_a17_lan">लोकल नेटवर्क की अनुमति</string>
+    <string name="guide_a17_lan_none">कोई भी वर्क ऐप आपके घर के नेटवर्क के डिवाइस तक पहुंचना नहीं चाहता</string>
+    <plurals name="guide_a17_lan_ok">
+        <item quantity="one">जिस %1$d वर्क ऐप ने आपके घर के नेटवर्क तक पहुंचना चाहा, वह ऐसा कर सकता है</item>
+        <item quantity="other">जिन %1$d वर्क ऐप ने आपके घर के नेटवर्क तक पहुंचना चाहा, वे ऐसा कर सकते हैं</item>
+    </plurals>
+    <string name="guide_a17_lan_missing">इन वर्क ऐप ने आपके घर के नेटवर्क के डिवाइस (प्रिंटर, TV, कैमरे) तक पहुंचना चाहा, पर इन्हें अनुमति नहीं है: %1$s। पहले ऐप की अनुमतियां खोलने के लिए टैप करें।</string>
+    <string name="guide_a17_localhost">“localhost” से प्रोफ़ाइलों के आर-पार बात करते ऐप</string>
+    <string name="guide_a17_localhost_desc">Android 17 अब एक प्रोफ़ाइल के ऐप को उस सर्वर तक नहीं पहुंचने देता, जिसे दूसरी प्रोफ़ाइल का कोई ऐप इसी फ़ोन पर चलाता है। अगर किसी शेयरिंग ऐप ने जुड़ना बंद कर दिया है, तो उसकी जगह Shelter की फ़ाइलें और “वर्क / निजी प्रोफ़ाइल में भेजें” इस्तेमाल करें। फ़ाइलें खोलने के लिए टैप करें।</string>
+    <string name="guide_a17_certs">आपके अपने सर्वर के सर्टिफ़िकेट</string>
+    <string name="guide_a17_certs_none">वर्क प्रोफ़ाइल में कोई सर्टिफ़िकेट नहीं जोड़ा गया</string>
+    <plurals name="guide_a17_certs_some">
+        <item quantity="one">वर्क प्रोफ़ाइल में %d सर्टिफ़िकेट जोड़ा गया है। Android 17 के लिए बने ऐप सर्टिफ़िकेट ज़्यादा सख़्ती से जांचते हैं; अगर कोई ऐप अब आपके अपने सर्वर तक नहीं पहुंचता, तो उस पर भरोसा करने के लिए ऐप में कोई सेटिंग ढूंढें।</item>
+        <item quantity="other">वर्क प्रोफ़ाइल में %d सर्टिफ़िकेट जोड़े गए हैं। Android 17 के लिए बने ऐप सर्टिफ़िकेट ज़्यादा सख़्ती से जांचते हैं; अगर कोई ऐप अब आपके अपने सर्वर तक नहीं पहुंचता, तो उस पर भरोसा करने के लिए ऐप में कोई सेटिंग ढूंढें।</item>
+    </plurals>
+    <string name="guide_a17_app_lock">Android का अपना ऐप लॉक</string>
+    <string name="guide_a17_app_lock_on">Shelter के ज़रिए वर्क ऐप खुलने से पहले Shelter आपका अनलॉक मांगता है। नए फ़ोन का सिस्टम ऐप लॉक अलग-अलग ऐप लॉक करता है; दोनों साथ में इस्तेमाल हो सकते हैं।</string>
+    <string name="guide_a17_app_lock_off">नए फ़ोन खुद अलग-अलग ऐप लॉक कर सकते हैं। Shelter के ज़रिए खुलने वाले वर्क ऐप के लिए Shelter का अपना लॉक है: सेटिंग, लॉक।</string>
+    <string name="guide_a17_targets">Android 17 के लिए बने ऐप</string>
+    <plurals name="guide_a17_targets_some">
+        <item quantity="one">%d वर्क ऐप Android 17 के लिए बना है: ये बदलाव उस पर पूरी तरह लागू होते हैं।</item>
+        <item quantity="other">%d वर्क ऐप Android 17 के लिए बने हैं: ये बदलाव उन पर पूरी तरह लागू होते हैं।</item>
+    </plurals>
+
+    <!-- प्रोफ़ाइल की अपनी सेटिंग -->
+    <string name="guide_settings_intro">हर लाइन किसी सेटिंग स्क्रीन की, वर्क प्रोफ़ाइल वाली अपनी कॉपी खोलती है, उन फ़ोन पर भी जो ये स्क्रीन छिपाते हैं या धुंधली कर देते हैं।</string>
+    <string name="guide_settings_lead">किसी सेटिंग स्क्रीन की, वर्क प्रोफ़ाइल वाली अपनी कॉपी खोलें।</string>
+    <string name="guide_settings_you">अकाउंट और सुरक्षा</string>
+    <string name="guide_settings_apps">ऐप</string>
+    <string name="guide_settings_privacy">निजता और ऐक्सेस</string>
+    <string name="guide_settings_everything">बाकी सब</string>
+    <string name="guide_settings_note">अगर कोई लाइन गलत स्क्रीन खोलती है, तो आपके फ़ोन में वर्क प्रोफ़ाइल के लिए वह स्क्रीन नहीं है; तब Shelter वर्क प्रोफ़ाइल की मुख्य सेटिंग खोलता है।</string>
+    <string name="guide_settings_missing">इस फ़ोन में वर्क प्रोफ़ाइल के लिए ऐसी कोई स्क्रीन नहीं है</string>
+    <string name="guide_screen_accounts">अकाउंट</string>
+    <string name="guide_screen_accounts_desc">वर्क प्रोफ़ाइल के अकाउंट और उनकी सिंकिंग</string>
+    <string name="guide_screen_google">Google</string>
+    <string name="guide_screen_google_desc">वर्क प्रोफ़ाइल की Google सेटिंग, अगर उसमें Google है</string>
+    <string name="guide_screen_passwords">पासवर्ड और ऑटोफ़िल</string>
+    <string name="guide_screen_passwords_desc">वर्क ऐप में कौन-सा पासवर्ड मैनेजर भरता है</string>
+    <string name="guide_screen_lock">वर्क लॉक</string>
+    <string name="guide_screen_lock_desc">वर्क प्रोफ़ाइल के लिए अलग PIN या पैटर्न</string>
+    <string name="guide_screen_apps">सभी वर्क ऐप</string>
+    <string name="guide_screen_apps_desc">हर वर्क ऐप की जानकारी, स्टोरेज और अनुमतियां</string>
+    <string name="guide_screen_defaults">डिफ़ॉल्ट ऐप</string>
+    <string name="guide_screen_defaults_desc">वर्क प्रोफ़ाइल के अंदर ब्राउज़र और दूसरे डिफ़ॉल्ट</string>
+    <string name="guide_screen_keyboard">कीबोर्ड</string>
+    <string name="guide_screen_keyboard_desc">वर्क प्रोफ़ाइल में चालू कीबोर्ड</string>
+    <string name="guide_screen_notifications">सूचनाएं</string>
+    <string name="guide_screen_notifications_desc">वर्क ऐप की सूचना सेटिंग</string>
+    <string name="guide_screen_storage">स्टोरेज</string>
+    <string name="guide_screen_storage_desc">वर्क प्रोफ़ाइल कितनी जगह लेती है</string>
+    <string name="guide_screen_battery">बैटरी ऑप्टिमाइज़ेशन</string>
+    <string name="guide_screen_battery_desc">कौन-से वर्क ऐप बैकग्राउंड में चल सकते हैं</string>
+    <string name="guide_screen_location">जगह की जानकारी</string>
+    <string name="guide_screen_location_desc">वर्क ऐप का जगह की जानकारी वाला ऐक्सेस</string>
+    <string name="guide_screen_privacy">निजता</string>
+    <string name="guide_screen_privacy_desc">वर्क प्रोफ़ाइल की निजता सेटिंग</string>
+    <string name="guide_screen_usage">यूसेज ऐक्सेस</string>
+    <string name="guide_screen_usage_desc">वे वर्क ऐप जो देख सकते हैं कि आप कौन-से ऐप इस्तेमाल करते हैं</string>
+    <string name="guide_screen_listeners">सूचना ऐक्सेस</string>
+    <string name="guide_screen_listeners_desc">वे वर्क ऐप जो सूचनाएं पढ़ सकते हैं (वॉच ऐप)</string>
+    <string name="guide_screen_connected">जुड़े हुए वर्क और निजी ऐप</string>
+    <string name="guide_screen_connected_desc">वे ऐप जिन्हें प्रोफ़ाइलों के आर-पार बात करने की अनुमति है</string>
+    <string name="guide_screen_profile">वर्क प्रोफ़ाइल की सेटिंग</string>
+    <string name="guide_screen_profile_desc">प्रोफ़ाइल का अपना पेज, वर्क कैलेंडर जैसे शेयरिंग स्विच के साथ</string>
+    <string name="guide_screen_profile_desc_short">इसका अपना पेज, वर्क कैलेंडर जैसे स्विच के साथ</string>
+    <string name="guide_screen_home">सभी सेटिंग</string>
+    <string name="guide_screen_home_desc">वर्क प्रोफ़ाइल का सेटिंग ऐप</string>
+
+    <!-- ==== शेयरिंग सेटिंग को टूटने से बचाएं ==== -->
+    <string name="guide_keep">शेयरिंग सेटिंग को टूटने से बचाएं</string>
+    <string name="guide_keep_desc">Shelter दिन में एक बार कैलेंडर शेयरिंग, जुड़े हुए ऐप और वर्क विजेट जांचता है, और अगर सिस्टम ने उन्हें हटा दिया हो, तो फिर से सेट करता है। Shelter के अपने स्विच से आप जो बदलते हैं, उसे आपकी नई पसंद माना जाता है।</string>
+    <string name="guide_keep_short">शेयरिंग चालू रखें</string>
+    <string name="guide_keep_desc_short">Android हटा दे, तो कैलेंडर, विजेट और ऐप शेयरिंग वापस लगाता है</string>
+    <string name="guide_keep_kept">रखा गया: %1$s</string>
+    <string name="guide_keep_kept_nothing">अभी कुछ भी शेयर नहीं है, इसलिए रखने को कुछ नहीं।</string>
+    <string name="guide_keep_calendar_all">हर ऐप के लिए कैलेंडर</string>
+    <plurals name="guide_keep_kept_calendar">
+        <item quantity="one">%1$d ऐप के लिए कैलेंडर</item>
+        <item quantity="other">%1$d ऐप के लिए कैलेंडर</item>
+    </plurals>
+    <plurals name="guide_keep_kept_connected">
+        <item quantity="one">%1$d जुड़ा हुआ ऐप</item>
+        <item quantity="other">%1$d जुड़े हुए ऐप</item>
+    </plurals>
+    <plurals name="guide_keep_kept_widgets">
+        <item quantity="one">%1$d वर्क ऐप के विजेट</item>
+        <item quantity="other">%1$d वर्क ऐप के विजेट</item>
+    </plurals>
+    <string name="guide_keep_last">पिछली जांच: %1$s</string>
+    <string name="guide_keep_check">अभी जांचें</string>
+    <string name="guide_keep_check_desc">जो भी गायब है, उसे वापस लगाएं</string>
+    <string name="guide_keep_all_fine">सब कुछ अब भी अपनी जगह पर है।</string>
+    <string name="guide_keep_remember">अभी जो शेयर है, उसे रखें</string>
+    <string name="guide_keep_remember_desc">जब आपने जानबूझकर शेयरिंग बदली हो</string>
+    <string name="guide_keep_remember_confirm">Shelter शेयरिंग को ठीक वैसा ही रखेगा जैसा यह अभी है, और पहले रखी चीज़ें भूल जाएगा। जो आपने जानबूझकर बंद किया था, वह फिर वापस नहीं लगाया जाएगा।</string>
+    <string name="guide_keep_remember_yes">यही रखें</string>
+    <string name="guide_keep_calendar_off">“वर्क कैलेंडर इवेंट दिखाएं” बंद है</string>
+    <string name="guide_keep_calendar_off_short">वर्क कैलेंडर इवेंट छिपे हैं</string>
+    <string name="guide_keep_calendar_off_desc">इसे सिर्फ़ आप चालू कर सकते हैं। वर्क प्रोफ़ाइल की सेटिंग खोलने के लिए टैप करें।</string>
+    <string name="guide_keep_not_connected">%1$s अब जुड़ा हुआ नहीं है</string>
+    <string name="guide_keep_not_connected_desc">इसे सिर्फ़ आप फिर से जोड़ सकते हैं। इसका पेज खोलने के लिए टैप करें।</string>
+    <string name="guide_keep_log">Shelter ने क्या वापस लगाया</string>
+    <plurals name="guide_keep_log_desc">
+        <item quantity="one">अब तक %1$d बार</item>
+        <item quantity="other">अब तक %1$d बार</item>
+    </plurals>
+    <string name="guide_keep_restored_calendar_all">कैलेंडर: हर निजी ऐप फिर से वर्क इवेंट दिखा सकता है</string>
+    <string name="guide_keep_restored_calendar">कैलेंडर: %1$s फिर से वर्क इवेंट दिखा सकता है</string>
+    <string name="guide_keep_restored_connected">जुड़े हुए ऐप: %1$s को फिर से अनुमति है</string>
+    <string name="guide_keep_restored_widget">विजेट: %1$s फिर से आपकी होम स्क्रीन पर हो सकता है</string>
+    <string name="guide_keep_notify_title">Shelter ने शेयरिंग सेटिंग वापस लगाईं</string>
+    <string name="guide_keep_notify_hint">कोई सेटिंग जानबूझकर बंद की थी? Shelter, Plus, सेटअप गाइड: “अभी जो शेयर है, उसे रखें”।</string>
+
+    <!-- ==== भरोसा ==== -->
+    <string name="guide_report">बताएं कि ऐप कैसे चलता है</string>
+    <string name="guide_report_desc">वर्क प्रोफ़ाइल में चलता है, नहीं चलता या सुधार चाहिए: इसे GitHub पर सूची में जोड़ें</string>
+    <string name="guide_report_desc_short">दूसरों को बताएं कि यह वर्क प्रोफ़ाइल में चलता है या नहीं</string>
+    <string name="guide_report_pick">कौन-सा ऐप?</string>
+    <string name="guide_report_how">वर्क प्रोफ़ाइल में यह कैसे चलता है?</string>
+    <string name="guide_report_works">यह चलता है</string>
+    <string name="guide_report_fails">यह नहीं चलता</string>
+    <string name="guide_report_fix">सुधार के साथ चलता है</string>
+    <string name="guide_report_note">क्या होता है, या सुधार क्या है</string>
+    <string name="guide_report_note_hint">वैकल्पिक, एक-दो वाक्य</string>
+    <string name="guide_report_preview">आपकी रिपोर्ट</string>
+    <string name="guide_report_preview_desc">कॉपी करके खोलें: रिपोर्ट आपके क्लिपबोर्ड में जाती है और GitHub एक खाली फ़ॉर्म खोलता है, जिसमें आप इसे पेस्ट करते हैं। भरा हुआ खोलें: ज़्यादा तेज़, पर लिंक खुद यह टेक्स्ट GitHub तक और आपके ब्राउज़र के इतिहास में ले जाता है, चाहे आप इसे कभी सबमिट न करें। दोनों ही तरह से यह तभी पब्लिश होता है, जब आप इसे वहां सबमिट करें (इसके लिए GitHub अकाउंट चाहिए)।</string>
+    <string name="guide_report_copy_open">कॉपी करके खोलें</string>
+    <string name="guide_report_open_filled">भरा हुआ खोलें</string>
+    <string name="guide_report_copied">कॉपी हो गया। इसे GitHub के फ़ॉर्म में पेस्ट करें; पहली लाइन टाइटल है।</string>
+    <string name="guide_translate">Shelter Plus के अनुवाद में मदद करें</string>
+    <string name="guide_translate_desc">इसके अनुवाद मशीनों की मदद से बने हैं: अपनी भाषा में इन्हें सुधारें</string>
+    <string name="guide_translate_desc_short">अपनी भाषा में मशीन से बना टेक्स्ट ठीक करें</string>
+
+    <!-- Shelter Plus खुद क्या करता है -->
+    <string name="guide_self">Shelter Plus खुद क्या करता है</string>
+    <string name="guide_self_desc">इसकी अनुमतियां और उनकी वजह, और हर बार जब यह ऑनलाइन जाता है</string>
+    <string name="guide_self_intro">Shelter आपके फ़ोन पर एक मेहमान है, जिसके पास वर्क प्रोफ़ाइल पर बहुत ताकत है। यहां देखें कि इसके पास क्या-क्या है, और यह इंटरनेट से क्या करता है।</string>
+    <string name="guide_self_lead">Shelter आपके फ़ोन पर क्या कर सकता है, और कब ऑनलाइन जाता है।</string>
+    <string name="guide_self_status_ask">सिर्फ़ आपके कहने पर ऑनलाइन जाता है</string>
+    <string name="guide_self_status_daily">अपडेट के लिए दिन में एक बार ऑनलाइन</string>
+    <string name="guide_self_status_filter">विज्ञापन फ़िल्टर और अपडेट के लिए ऑनलाइन</string>
+    <string name="guide_self_online">ऑनलाइन जाना</string>
+    <string name="guide_self_update">अपडेट जांच</string>
+    <string name="guide_self_update_auto">दिन में एक बार और जब आप कहें; GitHub (api.github.com) से सबसे नया वर्शन पूछता है। पिछली बार: %1$s</string>
+    <string name="guide_self_update_manual">सिर्फ़ जब आप कहें; GitHub (api.github.com) से सबसे नया वर्शन पूछता है। पिछली बार: %1$s</string>
+    <string name="guide_self_filter">विज्ञापन और ट्रैकर फ़िल्टर (वर्क प्रोफ़ाइल)</string>
+    <string name="guide_self_filter_short">विज्ञापन और ट्रैकर फ़िल्टर</string>
+    <string name="guide_self_filter_on">चालू: वर्क ऐप के लुकअप आपके नेटवर्क के DNS सर्वर को भेजता है (नेटवर्क में कोई न हो, तो Quad9)। शुरू होने से अब तक भेजे गए: %1$d, ब्लॉक किए गए: %2$d</string>
+    <string name="guide_self_filter_off">बंद: Shelter वर्क ऐप के लिए कोई लुकअप नहीं करता</string>
+    <string name="guide_self_nothing_else">और कुछ नहीं</string>
+    <string name="guide_self_nothing_else_desc">कोई एनालिटिक्स नहीं, कोई विज्ञापन नहीं, कोई क्रैश अपलोड नहीं। रिपोर्ट और लॉग फ़ोन से तभी बाहर जाते हैं, जब आप खुद उन्हें शेयर करें।</string>
+    <string name="guide_self_nothing_else_desc_short">एनालिटिक्स, विज्ञापन, क्रैश अपलोड कुछ नहीं। लॉग सिर्फ़ आप भेजते हैं।</string>
+    <string name="guide_self_traffic">Shelter का डेटा इस्तेमाल</string>
+    <string name="guide_self_personal">निजी प्रोफ़ाइल</string>
+    <string name="guide_self_work">वर्क प्रोफ़ाइल</string>
+    <string name="guide_self_bytes">भेजा %1$s, पाया %2$s</string>
+    <string name="guide_self_traffic_since">फ़ोन शुरू होने के बाद से Android की गिनती (%1$s)</string>
+    <string name="guide_self_history">इतिहास</string>
+    <string name="guide_self_history_on">Shelter कब ऑनलाइन जाता है, यह रिकॉर्ड करें</string>
+    <string name="guide_self_history_on_desc">हर कुछ घंटों में Shelter दोनों प्रोफ़ाइल में नोट करता है कि उसके डेटा काउंटर बढ़े या नहीं। यह सब फ़ोन पर ही रहता है।</string>
+    <string name="guide_self_history_on_desc_short">नोट करता है कि Shelter ने कब डेटा खर्च किया। सूची फ़ोन पर ही रहती है।</string>
+    <string name="guide_self_history_empty">अभी कुछ नहीं: रिकॉर्डिंग शुरू होने के बाद से Shelter ऑनलाइन नहीं गया।</string>
+    <string name="guide_self_row_personal">निजी: %1$s से %2$s तक</string>
+    <string name="guide_self_row_work">वर्क: %1$s से %2$s तक</string>
+    <string name="guide_self_why">वजह: %1$s</string>
+    <string name="guide_self_why_update">अपडेट जांच</string>
+    <string name="guide_self_why_filter">फ़िल्टर के लुकअप</string>
+    <string name="guide_self_why_unknown">ऐसा कुछ नहीं जो Shelter जानता हो (जैसे आपके टैप किए लिंक का खुलना)</string>
+    <string name="guide_self_permissions">अनुमतियां</string>
+    <string name="guide_self_owner">वर्क प्रोफ़ाइल का मैनेजर</string>
+    <string name="guide_self_owner_desc">Shelter ने वर्क प्रोफ़ाइल बनाई है और यही इसे मैनेज करता है: यह वहां ऐप फ़्रीज़ कर सकता है, अनुमतियां नामंज़ूर कर सकता है और नियम सेट कर सकता है। आपकी निजी प्रोफ़ाइल में इसके पास ऐसी कोई ताकत नहीं है।</string>
+    <string name="guide_self_owner_desc_short">यह वर्क प्रोफ़ाइल चलाता है। आपके अपने ऐप पर इसकी ऐसी कोई ताकत नहीं।</string>
+    <string name="guide_self_source">हर अनुमति, एक टिप्पणी के साथ, GitHub पर Shelter Plus के सोर्स कोड में AndroidManifest.xml में भी लिखी है।</string>
+    <string name="guide_perm_on">अनुमति है</string>
+    <string name="guide_perm_off">अनुमति नहीं</string>
+    <string name="guide_perm_state_both">निजी प्रोफ़ाइल: %1$s · वर्क प्रोफ़ाइल: %2$s</string>
+    <string name="guide_perm_state_personal_on">अनुमति है</string>
+    <string name="guide_perm_state_personal_off">अनुमति नहीं</string>
+    <string name="guide_perm_other_why">%1$s, Shelter की किसी सुविधा या लाइब्रेरी के लिए</string>
+    <string name="guide_perm_internet">इंटरनेट</string>
+    <string name="guide_perm_internet_why">सिर्फ़ अपडेट जांच के लिए और, अगर आप चालू करें, तो विज्ञापन और ट्रैकर फ़िल्टर के लुकअप के लिए</string>
+    <string name="guide_perm_network_state">नेटवर्क देखना</string>
+    <string name="guide_perm_network_state_why">यह जानने के लिए कि VPN या Wi-Fi चालू है या नहीं, नेटवर्क सेटिंग और नियमों के लिए</string>
+    <string name="guide_perm_install">ऐप इंस्टॉल करना</string>
+    <string name="guide_perm_install_why">ऐप को वर्क प्रोफ़ाइल में क्लोन करने और Shelter के अपने अपडेट इंस्टॉल करने के लिए</string>
+    <string name="guide_perm_delete">ऐप हटाना</string>
+    <string name="guide_perm_delete_why">आपके कहने पर वर्क प्रोफ़ाइल से ऐप हटाने के लिए</string>
+    <string name="guide_perm_calendar">कैलेंडर</string>
+    <string name="guide_perm_calendar_why">सिर्फ़ कैलेंडर नियम के लिए, जो वर्क प्रोफ़ाइल का अपना कैलेंडर पढ़ता है; इसे इस्तेमाल करने पर मांगी जाती है</string>
+    <string name="guide_perm_bluetooth">Bluetooth डिवाइस</string>
+    <string name="guide_perm_bluetooth_why">सिर्फ़ उन नियमों के लिए जो किसी डिवाइस के जुड़ने पर काम करते हैं; इन्हें इस्तेमाल करने पर मांगी जाती है</string>
+    <string name="guide_perm_nfc">NFC</string>
+    <string name="guide_perm_nfc_why">आपके कहने पर Shelter लिंक NFC टैग पर लिखने के लिए</string>
+    <string name="guide_perm_foreground">बैकग्राउंड में चलना</string>
+    <string name="guide_perm_foreground_why">प्रोफ़ाइलों के बीच का कनेक्शन, फ़िल्टर और निगरानी चालू रखने के लिए, हमेशा एक सूचना के साथ</string>
+    <string name="guide_perm_shortcut">होम स्क्रीन शॉर्टकट</string>
+    <string name="guide_perm_shortcut_why">Android 7 पर वर्क ऐप के शॉर्टकट</string>
+    <string name="guide_perm_all_files">सभी फ़ाइलें</string>
+    <string name="guide_perm_all_files_why">सिर्फ़ अगर आप अनुमति दें: प्रोफ़ाइलों के बीच फ़ाइलें ले जाने, बचाने और सिंक करने के लिए</string>
+    <string name="guide_perm_storage">फ़ाइलें</string>
+    <string name="guide_perm_storage_why">Android 12 और पुराने वर्शन पर, वे फ़ाइलें जो आप प्रोफ़ाइलों के बीच भेजते हैं</string>
+    <string name="guide_perm_media">फ़ोटो और वीडियो</string>
+    <string name="guide_perm_media_why">अगर आप चालू करें, तो वर्क प्रोफ़ाइल के स्क्रीनशॉट और रिकॉर्डिंग आपकी गैलरी में कॉपी करने के लिए</string>
+    <string name="guide_perm_overlay">दूसरे ऐप के ऊपर दिखाएं</string>
+    <string name="guide_perm_overlay_why">सिर्फ़ अगर आप अनुमति दें: Shelter को बैकग्राउंड से अपनी स्क्रीन खोलने देता है</string>
+    <string name="guide_perm_usage">यूसेज ऐक्सेस</string>
+    <string name="guide_perm_usage_why">सिर्फ़ अगर आप अनुमति दें: यह जानने के लिए कि कौन-सा वर्क ऐप खुला है, ताकि छोड़ने पर फ़्रीज़, सीमाएं और फ़ोकस काम करें</string>
+    <string name="guide_perm_notifications">सूचनाएं</string>
+    <string name="guide_perm_notifications_why">Shelter के अपने मैसेज के लिए, और उस सूचना के लिए जो इसे चालू रखती है</string>
+    <string name="guide_perm_boot">रीस्टार्ट के बाद शुरू होना</string>
+    <string name="guide_perm_boot_why">फ़ोन रीस्टार्ट होने के बाद टाइमर और शेड्यूल फिर से सेट करने के लिए</string>
+    <string name="guide_perm_biometric">फ़िंगरप्रिंट और चेहरा</string>
+    <string name="guide_perm_biometric_why">Shelter के वैकल्पिक लॉक के लिए, जो फ़ोन की अपनी जांच इस्तेमाल करता है; Shelter आपका फ़िंगरप्रिंट कभी नहीं देखता</string>
+    <string name="guide_perm_alarm">सटीक अलार्म</string>
+    <string name="guide_perm_alarm_why">ताकि शेड्यूल वाला फ़्रीज़ और टाइमर आपके चुने समय पर ही हों</string>
+    <string name="guide_perm_apps">ऐप की सूची</string>
+    <string name="guide_perm_apps_why">कुछ फ़ोन (MIUI, MagicOS) ऐप की सूची इस अनुमति के पीछे छिपाते हैं; आपके ऐप दिखाने के लिए Shelter को इसकी ज़रूरत है</string>
+    <string name="guide_perm_shizuku">Shizuku</string>
+    <string name="guide_perm_shizuku_why">सिर्फ़ अगर आप Shizuku इस्तेमाल करते हैं: उन अतिरिक्त सुविधाओं के लिए जिन्हें इसकी ज़रूरत है, जैसे बिना पूछे क्लोन करना</string>
+</resources>

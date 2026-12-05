@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lista de seções recolhidas no fim de uma página -->
+    <string name="plus_more_here">Mais nesta página</string>
+    <string name="plus_show_everything">Mostrar tudo nesta página</string>
+
+    <!-- Cartão no topo de uma página -->
+    <string name="plus_learn_more">Saiba mais</string>
+    <string name="plus_about_section">Sobre %1$s</string>
+
+    <!-- "Automatizar esta página" -->
+    <string name="plus_automate">Automatizar esta página</string>
+    <string name="plus_automate_intro">Apps como o MacroDroid podem executar estes comandos. Toque em um para copiá-lo.</string>
+    <string name="plus_automate_recipes">Ver receitas</string>
+    <string name="plus_copied">Copiado</string>
+
+    <!-- Estado de uma seção -->
+    <string name="plus_on">Ativado</string>
+    <string name="plus_off">Desativado</string>
+    <string name="plus_n_of_m_on">%1$d de %2$d ativados</string>
+    <string name="plus_not_on_phone">Não há neste celular</string>
+    <string name="plus_needs_shizuku">Precisa do Shizuku</string>
+    <string name="plus_needs_android">Precisa do Android %1$s</string>
+
+    <!-- Permissões que faltam -->
+    <string name="plus_needs_usage_title">Permitir acesso aos dados de uso</string>
+    <string name="plus_needs_usage_why">Para o Shelter ver qual app está aberto</string>
+    <string name="plus_needs_notif_title">Permitir acesso às notificações</string>
+    <string name="plus_needs_notif_why">Para o Shelter ler as notificações de trabalho</string>
+    <string name="plus_needs_lock_title">Dar um PIN aos apps de trabalho</string>
+    <string name="plus_needs_lock_why">Os recursos de bloqueio precisam de um PIN de trabalho separado</string>
+    <string name="plus_needs_filter_title">Ativar o filtro de anúncios</string>
+    <string name="plus_needs_filter_why">Estas configurações funcionam pelo filtro de anúncios</string>
+
+    <!-- Palavras usadas em muitas páginas -->
+    <string name="plus_done">Feito</string>
+    <string name="plus_optional">Opcional</string>
+    <string name="plus_next_step">Próximo passo</string>
+    <string name="plus_not_now">Agora não</string>
+    <string name="plus_needs_fix">Precisa de correção</string>
+    <string name="plus_selected">Selecionado</string>
+    <string name="plus_step_left">%1$d de %2$d feitos</string>
+    <string name="plus_work_unreachable_short">Sem acesso ao perfil de trabalho</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="one">Mostrar todos (%d)</item>
+        <item quantity="many">Mostrar todos (%d)</item>
+        <item quantity="other">Mostrar todos (%d)</item>
+    </plurals>
+
+    <string name="search_crumb">%1$s › %2$s</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Вкладки внизу головного екрана -->
+    <string name="tab_personal">Особисті</string>
+    <string name="tab_work">Робочі</string>
+
+    <!-- Картка привітання після майстра налаштування -->
+    <string name="welcome_title">Тепер у телефоні є робочий профіль</string>
+    <string name="welcome_text">Там живуть програми з портфелем, окремо від ваших власних. Їх можна вимкнути будь-коли. Для чого ви використовуватимете профіль?</string>
+    <string name="welcome_choose">Вибрати</string>
+    <string name="welcome_goal_text">Ви отримаєте короткий список кроків. Це можна змінити будь-коли.</string>
+
+    <!-- Плитки цілей -->
+    <string name="guide_goal_second_short">Другий акаунт</string>
+    <string name="guide_goal_untrusted_short">Без довіри</string>
+    <string name="guide_goal_kids_short">Діти</string>
+    <string name="guide_goal_work_short">Робота</string>
+    <string name="guide_goal_privacy_short">Приватність</string>
+    <string name="guide_goal_explore_short">Просто гляну</string>
+</resources>

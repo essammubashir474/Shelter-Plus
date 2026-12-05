@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知与来电 -->
+<resources>
+    <string name="fn_access_needed_by">「回复」按钮、「谁可以打扰」列表、通知汇总、下班自动回复和媒体控件也需要它。</string>
+    <string name="fn_apps_all">所有工作应用</string>
+    <string name="fn_apps_some">选择应用…</string>
+    <string name="fn_history_clear_confirm">保存的工作通知将从这台手机上删除。此操作无法撤销。</string>
+
+    <!-- 从手表和车机回复 -->
+    <string name="fn_replies">从手表或车机回复</string>
+    <string name="fn_replies_desc">复制到个人资料的聊天通知会带有「回复」按钮。你在那里说的或输入的内容，由工作应用自己发送。</string>
+    <string name="fn_replies_needs_relay">回复功能作用于个人资料中的副本。请同时开启「在个人资料中显示工作通知」。</string>
+    <string name="fn_car">Android Auto 和手表</string>
+    <string name="fn_car_desc">哪些功能在哪里可用</string>
+    <string name="fn_car_explain">智能手表（Wear OS、Galaxy Watch、大多数运动手表）会显示副本及其「回复」按钮。\n\nAndroid Auto 会朗读它们，并让你用语音回复。它只显示从 Play 商店安装的应用的消息，所以要让 Shelter Plus 的消息显示，请在 Android Auto 的开发者设置中开启「未知来源」（连续点按它的版本号十次即可看到这些设置）。\n\n你的回复通过工作应用自己的「回复」按钮发出，而且只在两个资料保持连接时有效（「同步工作截图」）。</string>
+    <string name="fn_reply_me">我</string>
+    <string name="fn_reply_label">回复</string>
+    <string name="fn_reply_read">标为已读</string>
+    <string name="fn_reply_failed_title">你的回复没有发出</string>
+    <string name="fn_reply_failed_desc">你给 %1$s 的回复无法发送。点按即可打开应用，在那里回复。</string>
+
+    <!-- 谁可以打扰 -->
+    <string name="fn_break">谁可以打扰</string>
+    <string name="fn_break_list">联系人和关键词</string>
+    <string name="fn_break_none">还没有人。点按即可添加名字，或“紧急”这类关键词。</string>
+    <string name="fn_break_hint">小王, 李经理, 紧急</string>
+    <string name="fn_break_desc">提到其中任何一项（作为发送者、聊天名称或在正文中）的通知，即使所属应用已静音或在等待汇总，也会照常送达。请用英文逗号（,）分隔。</string>
+
+    <!-- 通知汇总 -->
+    <string name="fn_digest">通知汇总</string>
+    <string name="fn_digest_on">集中推送工作通知</string>
+    <string name="fn_digest_on_desc">所选应用的通知会先被收起，在 %1$s 一起推送。通知到达时，Android 仍可能短暂响铃或显示一下：用「同时让应用静音」来避免。</string>
+    <string name="fn_digest_apps">汇总中的应用</string>
+    <string name="fn_digest_silent">同时让应用静音</string>
+    <string name="fn_digest_silent_desc">Shelter 只能在通知响过之后才把它收起。请在工作资料中该应用的通知设置里，把它的消息类别设为「静音」，这样它的通知在集中推送前都会保持安静。</string>
+    <string name="fn_digest_times">推送时间</string>
+    <string name="fn_digest_time_add">添加时间</string>
+    <string name="fn_digest_time_change">更改</string>
+    <string name="fn_digest_time_remove">移除</string>
+    <string name="fn_digest_times_max">最多 6 个推送时间。</string>
+    <string name="fn_digest_times_min">至少保留一个推送时间，或关闭通知汇总。</string>
+    <string name="fn_digest_pick_first">请先选择要汇总的应用。</string>
+    <string name="fn_digest_needs_oreo">通知汇总需要 Android 8 或更高版本。</string>
+    <string name="fn_digest_desc">来电、闹钟、提醒以及「谁可以打扰」列表中的内容都不用等待。Android 会原样保留等待中的通知，并在它们到达时所设定的推送时间把它们送回。</string>
+    <string name="fn_digest_line">%1$s：%2$d</string>
+    <plurals name="fn_digest_title">
+        <item quantity="other">工作通知汇总：%d 条通知</item>
+    </plurals>
+    <plurals name="fn_digest_waiting">
+        <item quantity="other">%1$d 条通知等待在 %2$s 推送</item>
+    </plurals>
+    <plurals name="fn_digest_waiting_tomorrow">
+        <item quantity="other">%1$d 条通知等待明天 %2$s 推送</item>
+    </plurals>
+
+    <!-- 下班自动回复 -->
+    <string name="fn_away">下班自动回复</string>
+    <string name="fn_away_on">自动回复工作聊天</string>
+    <string name="fn_away_on_hours">在工作时间（%1$s）以外，所选应用中的聊天会收到你的一次回复。</string>
+    <string name="fn_away_on_always">你不在：所选应用中的聊天随时都会收到你的一次回复。</string>
+    <string name="fn_away_text">你的回复</string>
+    <string name="fn_away_text_hint">我已经下班了，明天再回复你。</string>
+    <string name="fn_away_default">我现在不在工作，回来后再回复你。</string>
+    <string name="fn_away_when">何时</string>
+    <string name="fn_away_when_hours">工作时间以外</string>
+    <string name="fn_away_when_always">一直（不在）</string>
+    <string name="fn_away_hours">工作时间</string>
+    <string name="fn_away_hours_value">%1$s，%2$s 至 %3$s</string>
+    <string name="fn_away_hours_from">上班时间</string>
+    <string name="fn_away_hours_to">下班时间</string>
+    <string name="fn_away_hours_days">工作日</string>
+    <string name="fn_away_apps">自动回复的应用</string>
+    <string name="fn_away_groups">群聊也回复</string>
+    <string name="fn_away_groups_desc">关闭时：只有应用标记为一对一的聊天会收到回复。应用没有标记类型的聊天不会收到。</string>
+    <string name="fn_away_pick_first">请先选择要自动回复的应用。</string>
+    <string name="fn_away_confirm">Shelter 会用以下内容回复 %2$s 中的聊天：\n\n“%1$s”\n\n回复以你的名义，通过应用自己的「回复」按钮发出，每个聊天每 12 小时一次。%3$s</string>
+    <string name="fn_away_confirm_no_groups">除非你允许，否则不会回复群聊。</string>
+    <string name="fn_away_confirm_groups">群聊也会收到回复。</string>
+    <string name="fn_away_confirm_yes">帮我回复</string>
+    <string name="fn_away_log">已发送的回复</string>
+    <plurals name="fn_away_log_today">
+        <item quantity="other">今天已发送 %d 条回复。点按即可查看最近的回复。</item>
+    </plurals>
+    <string name="fn_away_log_line">%1$s（%2$s）\n%3$s</string>
+    <string name="fn_away_log_empty">还没有发送过回复。</string>
+    <string name="fn_away_desc">适用于通知带「回复」按钮的应用（WhatsApp、Telegram、Signal、Teams、Slack 和大多数聊天应用）。工作时间内不会发送任何内容。</string>
+
+    <!-- 来电检查 -->
+    <string name="fn_call">来电</string>
+    <string name="fn_call_check">检查应用的来电</string>
+    <string name="fn_call_check_desc">适用于来电时没有来电界面，或根本不响铃的聊天应用</string>
+    <string name="fn_call_title">来电检查</string>
+    <string name="fn_call_checking">正在检查…</string>
+    <string name="fn_call_intro_fine">Shelter 没有发现阻止 %1$s 响铃的问题。有几点值得了解。</string>
+    <plurals name="fn_call_intro_problems">
+        <item quantity="other">有 %2$d 个问题导致 %1$s 无法正常响铃。点按某一项即可修复。</item>
+    </plurals>
+    <string name="fn_call_bad">问题</string>
+    <string name="fn_call_warn">值得一看</string>
+    <string name="fn_call_ok">正常</string>
+    <string name="fn_call_info">值得了解</string>
+    <string name="fn_call_more">更多</string>
+    <string name="fn_call_again">重新检查</string>
+    <string name="fn_call_again_desc">更改设置后，或测试来电后</string>
+    <string name="fn_call_fixed">完成</string>
+    <string name="fn_call_needs_shizuku">这需要 Shizuku 正在运行，并已允许 Shelter 使用。</string>
+    <string name="fn_call_manual_title">在应用设置中更改</string>
+    <string name="fn_call_manual_desc">没有 Shizuku，Shelter 无法自己更改这一项。在下一个界面（该应用在工作资料中的页面），打开它的电池设置并选择「不受限制」，或允许「显示在其他应用的上层」。</string>
+
+    <string name="fn_chk_frozen_ok">未冻结</string>
+    <string name="fn_chk_frozen_bad">应用已冻结</string>
+    <string name="fn_chk_frozen_bad_desc">已冻结的应用收不到来电。点按即可解冻。</string>
+    <string name="fn_chk_paused_ok">未暂停</string>
+    <string name="fn_chk_paused_bad">应用已暂停</string>
+    <string name="fn_chk_paused_bad_desc">已暂停的应用无法响铃。点按即可恢复。</string>
+    <string name="fn_chk_muted_ok">未被 Shelter 静音</string>
+    <string name="fn_chk_muted_bad">已被 Shelter 静音</string>
+    <string name="fn_chk_muted_bad_desc">它的通知（包括来电）一到就会被移除。点按即可取消静音。</string>
+    <string name="fn_chk_digest">在通知汇总中</string>
+    <string name="fn_chk_digest_desc">来电永远不用等待汇总，它的其他通知则会等待。</string>
+    <string name="fn_chk_notif_ok">允许显示通知</string>
+    <string name="fn_chk_notif_bad">不允许显示通知</string>
+    <string name="fn_chk_notif_bad_desc">没有这个权限，它根本无法响铃。点按即可允许。</string>
+    <string name="fn_chk_fsi_ok">可以显示来电界面</string>
+    <string name="fn_chk_fsi_ok_desc">来电可以占满整个屏幕，锁屏时也可以</string>
+    <string name="fn_chk_fsi_bad">无法显示来电界面</string>
+    <string name="fn_chk_fsi_bad_desc">来电只会显示为一条小通知。点按即可允许它使用全屏通知。</string>
+    <string name="fn_chk_fsi_none">不请求来电界面</string>
+    <string name="fn_chk_fsi_none_desc">这个应用用自己的方式显示来电。</string>
+    <string name="fn_chk_channel_never">尚未检测到来电</string>
+    <string name="fn_chk_channel_never_desc">请别人用这个应用给你打个电话，然后重新检查：这样 Shelter 就能看到它的来电是怎么送达的。</string>
+    <string name="fn_chk_channel_seen">检测到一次来电</string>
+    <string name="fn_chk_channel_seen_desc">Shelter 检测到一次来电（%1$s）；这台手机没有提供它的通知类别设置。</string>
+    <string name="fn_chk_channel_ok">它上次的来电可以弹出并响铃</string>
+    <string name="fn_chk_channel_ok_desc">这次来电（%2$s）来自通知类别「%1$s」，它的级别足够高。</string>
+    <string name="fn_chk_channel_low">它的来电无法弹出</string>
+    <string name="fn_chk_channel_low_desc">它上次的来电来自通知类别「%1$s」，级别太低，无法弹出或显示来电界面。点按后打开该类别，选择「在屏幕上弹出」或「紧急」。</string>
+    <string name="fn_chk_channel_off">它的来电通知类别已关闭</string>
+    <string name="fn_chk_channel_off_desc">它上次的来电来自通知类别「%1$s」，该类别已关闭。点按后将它开启。</string>
+    <string name="fn_chk_background_bad">后台受限</string>
+    <string name="fn_chk_background_bad_desc">它不在屏幕上时会被 Android 停止，所以来电无法送达。点按即可解除限制。</string>
+    <string name="fn_chk_battery_ok">未受电池优化</string>
+    <string name="fn_chk_battery_warn">受电池优化</string>
+    <string name="fn_chk_battery_warn_desc">手机休眠时，来电可能延迟送达。点按后，在工作资料的列表中找到该应用，选择「不优化」。</string>
+    <string name="fn_chk_overlay_ok">可以显示在其他应用的上层</string>
+    <string name="fn_chk_overlay_warn">不能显示在其他应用的上层</string>
+    <string name="fn_chk_overlay_warn_desc">有些聊天应用需要它才能显示来电界面。点按即可允许。</string>
+    <string name="fn_chk_ringer_ok">手机会响铃</string>
+    <string name="fn_chk_ringer_vibrate">手机设为振动</string>
+    <string name="fn_chk_ringer_silent">手机已静音</string>
+    <string name="fn_chk_ringer_desc">来电不会发出铃声。点按打开声音设置。</string>
+    <string name="fn_chk_dnd_ok">勿扰模式已关闭</string>
+    <string name="fn_chk_dnd_on">勿扰模式已开启</string>
+    <string name="fn_chk_dnd_on_desc">除非应用被允许打扰，否则工作应用的来电可能保持静音。点按打开设置。</string>
+    <string name="fn_chk_maker">%1$s 的电池规则</string>
+    <string name="fn_chk_maker_desc">手机厂商会加入自己的电池规则，Android 无法报告这些规则。点按查看适用于你手机的步骤。</string>
+
+    <!-- 工作提示音 -->
+    <string name="fn_sound">工作提示音</string>
+    <string name="fn_sound_notification">工作通知提示音</string>
+    <string name="fn_sound_ringtone">工作铃声</string>
+    <string name="fn_sound_loading">…</string>
+    <string name="fn_sound_silent">静音</string>
+    <string name="fn_sound_personal">与个人资料相同（%1$s）</string>
+    <string name="fn_sound_not_taken">Android 没有为工作资料采用这个提示音。如果工作资料使用个人资料的提示音，请先在手机的声音设置中关闭「使用个人资料提示音」，然后重试。</string>
+    <string name="fn_sound_not_kept">工作资料现在有了自己的提示音。以下提示音无法保持与个人资料相同，因为它们是个人资料中的文件：%1$s。如果听到的提示音不对，请在这里重新选择。</string>
+    <string name="fn_sound_name_notification">通知提示音</string>
+    <string name="fn_sound_name_ringtone">铃声</string>
+    <string name="fn_sound_name_alarm">闹钟提示音</string>
+    <string name="fn_sound_follows">跟随个人资料的提示音</string>
+    <string name="fn_sound_system">手机的声音设置</string>
+    <string name="fn_sound_system_desc">有些手机在那里提供「工作资料提示音」</string>
+    <string name="fn_sound_desc">一听就知道消息来自哪一边：使用默认提示音的工作应用会播放这个提示音。如果工作资料使用个人资料的提示音，请先在手机的声音设置中关闭「使用个人资料提示音」：有些手机不会自动关闭它。</string>
+    <string name="fn_sound_permission">要更改工作资料的提示音，工作资料中的 Shelter 需要「修改系统设置」权限。请在下一个界面允许它（带工作标志的 Shelter），然后回来选择提示音。</string>
+    <string name="fn_sound_no_permission">Shelter 需要工作资料中的「修改系统设置」权限才能更改提示音。</string>
+
+    <!-- 工作媒体控件 -->
+    <string name="fn_media">工作媒体控件</string>
+    <string name="fn_media_on">在个人播放器中显示工作音乐</string>
+    <string name="fn_media_on_desc">工作应用中播放的音乐、播客和视频会出现在手机的媒体播放器（快捷设置、锁屏）、桌面的媒体小部件以及个人资料中的其他播放器里，可以播放、暂停和跳过。</string>
+    <string name="fn_media_channel">工作媒体</string>
+    <string name="fn_media_channel_desc">工作应用中正在播放的内容及其按钮</string>
+    <string name="fn_media_play">播放</string>
+    <string name="fn_media_pause">暂停</string>
+    <string name="fn_media_next">下一首</string>
+    <string name="fn_media_previous">上一首</string>
+
+    <!-- 通知页面和来电检查的简短文字 -->
+    <string name="notif_lead">选择哪些工作通知能送达你，以及何时送达。</string>
+    <string name="notif_status_watch_on">手表：开启</string>
+    <string name="notif_status_watch_off">手表：关闭</string>
+    <plurals name="notif_status_muted">
+        <item quantity="other">%d 个应用已静音</item>
+    </plurals>
+    <string name="notif_relay_short">发送到手表和车机</string>
+    <string name="notif_relay_desc_short">手表和车机也能看到；点按会打开工作应用</string>
+    <string name="fn_replies_desc_short">聊天带「回复」按钮，由工作应用发出你的回复</string>
+    <plurals name="notif_history_status_n">
+        <item quantity="other">已保存 %d 条</item>
+    </plurals>
+    <string name="fn_break_status_none">还没有人</string>
+    <plurals name="fn_break_status_n">
+        <item quantity="other">%d 个名字或关键词</item>
+    </plurals>
+    <string name="fn_digest_on_short">集中推送</string>
+    <string name="fn_digest_on_desc_short">先收起，在 %1$s 集中推送</string>
+    <string name="fn_digest_silent_desc_short">让它的通知在集中推送前保持安静</string>
+    <string name="fn_away_groups_desc_short">关闭时：只有一对一聊天会收到回复</string>
+    <string name="fn_media_on_short">个人播放器中的工作音乐</string>
+    <string name="fn_media_on_desc_short">在锁屏和快捷设置中播放、暂停和跳过</string>
+
+    <!-- 来电检查 -->
+    <string name="fn_call_lead">检查工作应用的来电能否响铃。</string>
+    <string name="fn_call_hero_again">重新检查</string>
+    <string name="fn_call_status_fine">没有问题阻止 %1$s 响铃</string>
+    <string name="fn_call_status_failed">检查失败</string>
+    <plurals name="fn_call_status_problems">
+        <item quantity="other">%1$s 有 %2$d 个问题待修复</item>
+    </plurals>
+    <plurals name="fn_call_status_ok_n">
+        <item quantity="other">%d 项检查通过</item>
+    </plurals>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: первый запуск после мастера настройки и названия вкладок (Russian) -->
+<resources>
+    <string name="tab_personal">Личные</string>
+    <string name="tab_work">Рабочие</string>
+
+    <string name="welcome_title">Теперь на телефоне есть рабочий профиль</string>
+    <string name="welcome_text">Там живут приложения со значком портфеля, отдельно от ваших. Их можно выключить в любой момент. Для чего он вам нужен?</string>
+    <string name="welcome_choose">Выбрать</string>
+    <string name="welcome_goal_text">Вы получите короткий список шагов. Выбор можно изменить в любой момент.</string>
+
+    <string name="guide_goal_second_short">Второй аккаунт</string>
+    <string name="guide_goal_untrusted_short">Ненадёжное</string>
+    <string name="guide_goal_kids_short">Дети</string>
+    <string name="guide_goal_work_short">Работа</string>
+    <string name="guide_goal_privacy_short">Приватность</string>
+    <string name="guide_goal_explore_short">Осмотреться</string>
+</resources>

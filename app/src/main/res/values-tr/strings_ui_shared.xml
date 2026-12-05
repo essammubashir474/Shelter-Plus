@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: her Plus sayfasının ortak parçaları -->
+<resources>
+    <string name="plus_more_here">Bu sayfada daha fazlası</string>
+    <string name="plus_show_everything">Bu sayfadaki her şeyi göster</string>
+
+    <string name="plus_learn_more">Ayrıntılar</string>
+    <string name="plus_about_section">%1$s hakkında</string>
+
+    <string name="plus_automate">Bu sayfayı otomatikleştir</string>
+    <string name="plus_automate_intro">MacroDroid gibi uygulamalar bu komutları çalıştırabilir. Kopyalamak için birine dokunun.</string>
+    <string name="plus_automate_recipes">Tariflere bak</string>
+    <string name="plus_copied">Kopyalandı</string>
+
+    <string name="plus_on">Açık</string>
+    <string name="plus_off">Kapalı</string>
+    <string name="plus_n_of_m_on">%1$d / %2$d açık</string>
+    <string name="plus_not_on_phone">Bu telefonda yok</string>
+    <string name="plus_needs_shizuku">Shizuku gerekli</string>
+    <string name="plus_needs_android">Android %1$s gerekli</string>
+
+    <string name="plus_needs_usage_title">Kullanım erişimi verin</string>
+    <string name="plus_needs_usage_why">Shelter hangi uygulamanın açık olduğunu görebilsin diye</string>
+    <string name="plus_needs_notif_title">Bildirim erişimi verin</string>
+    <string name="plus_needs_notif_why">Shelter iş bildirimlerini okuyabilsin diye</string>
+    <string name="plus_needs_lock_title">İş uygulamalarına ayrı PIN verin</string>
+    <string name="plus_needs_lock_why">Kilit özellikleri için ayrı bir iş PIN\'i gerekir</string>
+    <string name="plus_needs_filter_title">Reklam filtresini açın</string>
+    <string name="plus_needs_filter_why">Bu ayarlar reklam filtresi üzerinden çalışır</string>
+
+    <string name="plus_done">Tamamlandı</string>
+    <string name="plus_optional">İsteğe bağlı</string>
+    <string name="plus_next_step">Sonraki adım</string>
+    <string name="plus_not_now">Şimdi değil</string>
+    <string name="plus_needs_fix">Düzeltilmeli</string>
+    <string name="plus_selected">Seçili</string>
+    <string name="plus_step_left">%1$d / %2$d tamam</string>
+    <string name="plus_work_unreachable_short">İş profiline ulaşılamıyor</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="one">Tümünü göster (%d)</item>
+        <item quantity="other">Tümünü göster (%d)</item>
+    </plurals>
+
+    <string name="search_crumb">%1$s › %2$s</string>
+</resources>

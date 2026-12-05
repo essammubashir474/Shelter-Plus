@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: نصوص الشاشات والأوامر المشتركة -->
+<resources>
+    <string name="net_kids_locked">وضع الأطفال مفعّل. وحده المالك يستطيع إيقاف الفلتر أو تخفيفه: غيّره في Shelter، الذي يطلب قفل الشاشة.</string>
+    <string name="manage_report">الإبلاغ عن سلوك هذا التطبيق</string>
+</resources>

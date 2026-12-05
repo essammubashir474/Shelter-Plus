@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pestañas de la pantalla principal -->
+    <string name="tab_personal">Personal</string>
+    <string name="tab_work">Trabajo</string>
+
+    <!-- Tarjeta de bienvenida -->
+    <string name="welcome_title">Ya tienes un perfil de trabajo</string>
+    <string name="welcome_text">Las apps con un maletín viven ahí, separadas de tus apps. Puedes apagarlas cuando quieras. ¿Para qué lo vas a usar?</string>
+    <string name="welcome_choose">Elegir</string>
+    <string name="welcome_goal_text">Recibes una lista corta de pasos. Puedes cambiarlo cuando quieras.</string>
+
+    <!-- Objetivos -->
+    <string name="guide_goal_second_short">Segunda cuenta</string>
+    <string name="guide_goal_untrusted_short">App no fiable</string>
+    <string name="guide_goal_kids_short">Niños</string>
+    <string name="guide_goal_work_short">Trabajo</string>
+    <string name="guide_goal_privacy_short">Privacidad</string>
+    <string name="guide_goal_explore_short">Solo mirando</string>
+</resources>

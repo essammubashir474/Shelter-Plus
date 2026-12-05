@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 功能群組 FeatNotify：通知與來電 -->
+<resources>
+    <string name="fn_access_needed_by">「回覆」按鈕、突破靜音清單、通知摘要、下班自動回覆和媒體控制也需要這項權限。</string>
+    <string name="fn_apps_all">所有工作應用程式</string>
+    <string name="fn_apps_some">選擇應用程式…</string>
+    <string name="fn_history_clear_confirm">已儲存的工作通知會從這支手機刪除。這個動作無法復原。</string>
+
+    <!-- 31：從手錶和車上回覆 -->
+    <string name="fn_replies">從手錶或車上回覆</string>
+    <string name="fn_replies_desc">複製到個人資料夾的聊天會有「回覆」按鈕。你在那裡說出或輸入的內容，會由工作應用程式自己送出。</string>
+    <string name="fn_replies_needs_relay">回覆功能作用在個人資料夾中的副本上。請一併開啟「在個人資料夾中顯示工作通知」。</string>
+    <string name="fn_car">Android Auto 與手錶</string>
+    <string name="fn_car_desc">各自能用哪些功能</string>
+    <string name="fn_car_explain">智慧手錶（Wear OS、Galaxy Watch 和大多數健身手錶）會顯示這些副本和它們的「回覆」按鈕。\n\nAndroid Auto 會朗讀訊息，讓你用語音回覆。它只顯示從 Play 商店安裝的應用程式的訊息，所以要使用 Shelter Plus，請在 Android Auto 的開發人員設定中開啟「Unknown sources」（不明來源）。輕觸它的版本號碼十次即可顯示這些設定。\n\n你的回覆會透過工作應用程式自己的「回覆」按鈕送出，而且只在兩個資料夾保持連線時有效（「同步工作螢幕截圖」）。</string>
+    <string name="fn_reply_me">你</string>
+    <string name="fn_reply_label">回覆</string>
+    <string name="fn_reply_read">標示為已讀</string>
+    <string name="fn_reply_failed_title">你的回覆沒有送出</string>
+    <string name="fn_reply_failed_desc">無法送出你給 %1$s 的回覆。輕觸即可開啟應用程式，在那裡回覆。</string>
+
+    <!-- 34：誰能突破靜音 -->
+    <string name="fn_break">誰能突破靜音</string>
+    <string name="fn_break_list">人名和字詞</string>
+    <string name="fn_break_none">還沒有任何人。輕觸即可新增人名或「緊急」之類的字詞。</string>
+    <string name="fn_break_hint">小美, 王先生, 緊急</string>
+    <string name="fn_break_desc">提到其中任何一個（寄件者、聊天名稱或內文中）的通知，即使所屬應用程式已靜音或正在等待通知摘要，仍會照常顯示。請用半形逗號「,」分隔。</string>
+
+    <!-- 35：通知摘要 -->
+    <string name="fn_digest">通知摘要</string>
+    <string name="fn_digest_on">集中送達工作通知</string>
+    <string name="fn_digest_on_desc">所選應用程式的通知會先收起來，在 %1$s 集中送達。每則通知送達時，Android 仍可能短暫發出聲音或顯示：請使用「也將應用程式設為靜音」來避免。</string>
+    <string name="fn_digest_apps">摘要中的應用程式</string>
+    <string name="fn_digest_silent">也將應用程式設為靜音</string>
+    <string name="fn_digest_silent_desc">Shelter 只能在通知發出聲音後才把它收起來。請在工作資料夾中該應用程式的通知設定裡，將它的訊息類別設為「靜音」，這樣它的通知在集中送達前都會保持安靜。</string>
+    <string name="fn_digest_times">送達時間</string>
+    <string name="fn_digest_time_add">新增時間</string>
+    <string name="fn_digest_time_change">變更</string>
+    <string name="fn_digest_time_remove">移除</string>
+    <string name="fn_digest_times_max">最多六個送達時間。</string>
+    <string name="fn_digest_times_min">請至少保留一個送達時間，或關閉通知摘要。</string>
+    <string name="fn_digest_pick_first">請先選擇要加入摘要的應用程式。</string>
+    <string name="fn_digest_needs_oreo">通知摘要需要 Android 8 以上版本。</string>
+    <string name="fn_digest_desc">來電、鬧鐘、提醒和突破靜音清單中的任何內容都不必等待。Android 會原封不動地保留等待中的通知，並在送達時間將它們送回（以通知抵達時設定的時間為準）。</string>
+    <string name="fn_digest_line">%1$s：%2$d</string>
+    <plurals name="fn_digest_title">
+        <item quantity="other">工作摘要：%d 則通知</item>
+    </plurals>
+    <plurals name="fn_digest_waiting">
+        <item quantity="other">有 %1$d 則通知等待在 %2$s 送達</item>
+    </plurals>
+    <plurals name="fn_digest_waiting_tomorrow">
+        <item quantity="other">有 %1$d 則通知等待在明天 %2$s 送達</item>
+    </plurals>
+
+    <!-- 36：下班自動回覆 -->
+    <string name="fn_away">下班自動回覆</string>
+    <string name="fn_away_on">自動回覆工作聊天</string>
+    <string name="fn_away_on_hours">在上班時間（%1$s）以外，所選應用程式中的每個聊天會收到一次你的回覆。</string>
+    <string name="fn_away_on_always">你不在：所選應用程式中的每個聊天隨時都會收到一次你的回覆。</string>
+    <string name="fn_away_text">你的回覆</string>
+    <string name="fn_away_text_hint">我已經下班了，明天再回覆你。</string>
+    <string name="fn_away_default">我現在下班了，回來後會再回覆你。</string>
+    <string name="fn_away_when">時間</string>
+    <string name="fn_away_when_hours">上班時間以外</string>
+    <string name="fn_away_when_always">隨時（不在）</string>
+    <string name="fn_away_hours">上班時間</string>
+    <string name="fn_away_hours_value">%1$s，%2$s 至 %3$s</string>
+    <string name="fn_away_hours_from">上班時間開始於</string>
+    <string name="fn_away_hours_to">上班時間結束於</string>
+    <string name="fn_away_hours_days">上班日</string>
+    <string name="fn_away_apps">會自動回覆的應用程式</string>
+    <string name="fn_away_groups">也回覆群組聊天</string>
+    <string name="fn_away_groups_desc">關閉時：只有應用程式標示為一對一的聊天會收到回覆。沒有標示的聊天不會收到回覆。</string>
+    <string name="fn_away_pick_first">請先選擇要自動回覆的應用程式。</string>
+    <string name="fn_away_confirm">Shelter 會在 %2$s 中用以下內容回覆聊天：\n\n「%1$s」\n\n回覆會以你的名義，透過應用程式自己的「回覆」按鈕送出，每個聊天每 12 小時一次。%3$s</string>
+    <string name="fn_away_confirm_no_groups">除非你允許，否則不會回覆群組聊天。</string>
+    <string name="fn_away_confirm_groups">群組聊天也會收到回覆。</string>
+    <string name="fn_away_confirm_yes">幫我回覆</string>
+    <string name="fn_away_log">已送出的回覆</string>
+    <plurals name="fn_away_log_today">
+        <item quantity="other">今天已送出 %d 則回覆。輕觸即可查看最近的回覆。</item>
+    </plurals>
+    <string name="fn_away_log_line">%1$s（%2$s）\n%3$s</string>
+    <string name="fn_away_log_empty">還沒有送出任何回覆。</string>
+    <string name="fn_away_desc">適用於通知有「回覆」按鈕的應用程式（WhatsApp、Telegram、Signal、Teams、Slack 和大多數聊天應用程式）。你在上班時不會送出任何回覆。</string>
+
+    <!-- 32：來電檢查 -->
+    <string name="fn_call">來電</string>
+    <string name="fn_call_check">檢查應用程式的來電</string>
+    <string name="fn_call_check_desc">適用於來電時沒有來電畫面或完全不響鈴的通訊應用程式</string>
+    <string name="fn_call_title">來電檢查</string>
+    <string name="fn_call_checking">正在檢查…</string>
+    <string name="fn_call_intro_fine">Shelter 沒有發現任何會讓 %1$s 無法響鈴的問題。以下是一些值得知道的事。</string>
+    <plurals name="fn_call_intro_problems">
+        <item quantity="other">有 %2$d 個問題讓 %1$s 無法正常響鈴。輕觸任一項即可修正。</item>
+    </plurals>
+    <string name="fn_call_bad">問題</string>
+    <string name="fn_call_warn">值得一看</string>
+    <string name="fn_call_ok">正常</string>
+    <string name="fn_call_info">值得知道</string>
+    <string name="fn_call_more">更多</string>
+    <string name="fn_call_again">再檢查一次</string>
+    <string name="fn_call_again_desc">在變更設定或測試來電之後</string>
+    <string name="fn_call_fixed">完成</string>
+    <string name="fn_call_needs_shizuku">這需要 Shizuku 正在執行，並已允許 Shelter 使用。</string>
+    <string name="fn_call_manual_title">在應用程式的設定中變更</string>
+    <string name="fn_call_manual_desc">沒有 Shizuku，Shelter 無法自行變更這項設定。請在下一個畫面（工作資料夾中該應用程式的頁面）開啟它的電池設定並選擇「不受限制」，或允許「顯示在其他應用程式上層」。</string>
+
+    <string name="fn_chk_frozen_ok">未凍結</string>
+    <string name="fn_chk_frozen_bad">應用程式已凍結</string>
+    <string name="fn_chk_frozen_bad_desc">已凍結的應用程式無法接收來電。輕觸即可解凍。</string>
+    <string name="fn_chk_paused_ok">未暫停</string>
+    <string name="fn_chk_paused_bad">應用程式已暫停</string>
+    <string name="fn_chk_paused_bad_desc">已暫停的應用程式無法響鈴。輕觸即可繼續。</string>
+    <string name="fn_chk_muted_ok">未被 Shelter 靜音</string>
+    <string name="fn_chk_muted_bad">已被 Shelter 靜音</string>
+    <string name="fn_chk_muted_bad_desc">它的通知（包括來電）一出現就會被移除。輕觸即可取消靜音。</string>
+    <string name="fn_chk_digest">在通知摘要中</string>
+    <string name="fn_chk_digest_desc">來電永遠不必等待摘要，但它的其他通知會。</string>
+    <string name="fn_chk_notif_ok">允許顯示通知</string>
+    <string name="fn_chk_notif_bad">不允許顯示通知</string>
+    <string name="fn_chk_notif_bad_desc">沒有這項權限，它完全無法響鈴。輕觸即可允許。</string>
+    <string name="fn_chk_fsi_ok">可以顯示來電畫面</string>
+    <string name="fn_chk_fsi_ok_desc">來電可以佔滿整個螢幕，手機鎖定時也一樣</string>
+    <string name="fn_chk_fsi_bad">無法顯示來電畫面</string>
+    <string name="fn_chk_fsi_bad_desc">來電只會顯示為小通知。輕觸即可允許它使用全螢幕通知。</string>
+    <string name="fn_chk_fsi_none">不要求來電畫面</string>
+    <string name="fn_chk_fsi_none_desc">這個應用程式用自己的方式顯示來電。</string>
+    <string name="fn_chk_channel_never">還沒偵測到來電</string>
+    <string name="fn_chk_channel_never_desc">請人用這個應用程式打給你，然後再檢查一次：這樣 Shelter 就能看到它的來電是如何送達的。</string>
+    <string name="fn_chk_channel_seen">已偵測到來電</string>
+    <string name="fn_chk_channel_seen_desc">Shelter 在 %1$s 偵測到一通來電；這支手機沒有提供它的通知類別設定。</string>
+    <string name="fn_chk_channel_ok">上一通來電可以彈出並響鈴</string>
+    <string name="fn_chk_channel_ok_desc">這通來電（%2$s）來自通知類別「%1$s」，它的重要性設定夠高。</string>
+    <string name="fn_chk_channel_low">它的來電無法彈出</string>
+    <string name="fn_chk_channel_low_desc">它的上一通來電來自通知類別「%1$s」，重要性設定太低，無法彈出或顯示來電畫面。輕觸後開啟該通知類別，選擇「在畫面上彈出」或「緊急」。</string>
+    <string name="fn_chk_channel_off">它的來電通知類別已關閉</string>
+    <string name="fn_chk_channel_off_desc">它的上一通來電來自已關閉的通知類別「%1$s」。輕觸後將它開啟。</string>
+    <string name="fn_chk_background_bad">背景活動受限</string>
+    <string name="fn_chk_background_bad_desc">Android 會在它不在螢幕上時停止它，因此收不到來電。輕觸即可解除限制。</string>
+    <string name="fn_chk_battery_ok">未受電池最佳化限制</string>
+    <string name="fn_chk_battery_warn">受電池最佳化限制</string>
+    <string name="fn_chk_battery_warn_desc">手機休眠時，來電可能延遲送達。輕觸後，在工作資料夾的清單中找到這個應用程式，選擇「不要最佳化」。</string>
+    <string name="fn_chk_overlay_ok">可以顯示在其他應用程式上層</string>
+    <string name="fn_chk_overlay_warn">無法顯示在其他應用程式上層</string>
+    <string name="fn_chk_overlay_warn_desc">有些通訊應用程式需要這項權限才能顯示來電畫面。輕觸即可允許。</string>
+    <string name="fn_chk_ringer_ok">手機會響鈴</string>
+    <string name="fn_chk_ringer_vibrate">手機設為震動</string>
+    <string name="fn_chk_ringer_silent">手機已靜音</string>
+    <string name="fn_chk_ringer_desc">來電不會大聲響鈴。輕觸即可開啟音效設定。</string>
+    <string name="fn_chk_dnd_ok">「零打擾」已關閉</string>
+    <string name="fn_chk_dnd_on">「零打擾」已開啟</string>
+    <string name="fn_chk_dnd_on_desc">除非應用程式獲准突破，否則工作應用程式的來電可能會保持靜音。輕觸即可開啟設定。</string>
+    <string name="fn_chk_maker">%1$s 的電池規則</string>
+    <string name="fn_chk_maker_desc">手機製造商會加上自己的電池規則，Android 無法回報。輕觸即可查看適用於你手機的步驟。</string>
+
+    <!-- 33：工作音效 -->
+    <string name="fn_sound">工作音效</string>
+    <string name="fn_sound_notification">工作通知音效</string>
+    <string name="fn_sound_ringtone">工作鈴聲</string>
+    <string name="fn_sound_loading">…</string>
+    <string name="fn_sound_silent">靜音</string>
+    <string name="fn_sound_personal">與個人資料夾相同（%1$s）</string>
+    <string name="fn_sound_not_taken">Android 沒有為工作資料夾採用這個音效。如果工作資料夾使用個人資料夾的音效，請先在手機的音效設定中關閉「使用個人資料夾音效」，然後再試一次。</string>
+    <string name="fn_sound_not_kept">工作資料夾現在有自己的音效了。以下音效無法維持和個人資料夾相同，因為它們是個人資料夾中的檔案：%1$s。如果聽到錯誤的音效，請在這裡重新選擇。</string>
+    <string name="fn_sound_name_notification">通知音效</string>
+    <string name="fn_sound_name_ringtone">鈴聲</string>
+    <string name="fn_sound_name_alarm">鬧鐘音效</string>
+    <string name="fn_sound_follows">跟隨個人資料夾的音效</string>
+    <string name="fn_sound_system">手機的音效設定</string>
+    <string name="fn_sound_system_desc">有些手機在那裡有「工作資料夾音效」</string>
+    <string name="fn_sound_desc">聽音效就知道訊息來自哪一邊：使用預設音效的工作應用程式會播放這個音效。如果工作資料夾使用個人資料夾的音效，請先在手機的音效設定中關閉「使用個人資料夾音效」：有些手機不會自動關閉。</string>
+    <string name="fn_sound_permission">若要變更工作資料夾的音效，工作資料夾中的 Shelter 需要「修改系統設定」權限。請在下一個畫面（帶有工作標誌的 Shelter）允許，然後回到這裡選擇音效。</string>
+    <string name="fn_sound_no_permission">Shelter 需要工作資料夾中的「修改系統設定」權限，才能變更音效。</string>
+
+    <!-- 37：工作媒體控制 -->
+    <string name="fn_media">工作媒體控制</string>
+    <string name="fn_media_on">在個人播放器中顯示工作音樂</string>
+    <string name="fn_media_on_desc">工作應用程式中播放的音樂、Podcast 和影片，會出現在手機的媒體播放器（快速設定、螢幕鎖定畫面）、啟動器的媒體小工具和個人資料夾中的其他播放器，並可播放、暫停和跳過。</string>
+    <string name="fn_media_channel">工作媒體</string>
+    <string name="fn_media_channel_desc">工作應用程式中正在播放的內容和控制按鈕</string>
+    <string name="fn_media_play">播放</string>
+    <string name="fn_media_pause">暫停</string>
+    <string name="fn_media_next">下一首</string>
+    <string name="fn_media_previous">上一首</string>
+
+    <!-- 「通知」頁面和來電檢查的較短文字 -->
+    <string name="notif_lead">選擇哪些工作通知會傳給你，以及何時傳送。</string>
+    <string name="notif_status_watch_on">手錶：開啟</string>
+    <string name="notif_status_watch_off">手錶：關閉</string>
+    <plurals name="notif_status_muted">
+        <item quantity="other">%d 個已靜音</item>
+    </plurals>
+    <string name="notif_relay_short">傳送到手錶和車上</string>
+    <string name="notif_relay_desc_short">手錶和車上也看得到，輕觸即可開啟工作應用程式</string>
+    <string name="fn_replies_desc_short">聊天會有「回覆」按鈕，由工作應用程式送出你的回覆</string>
+    <plurals name="notif_history_status_n">
+        <item quantity="other">已儲存 %d 則</item>
+    </plurals>
+    <string name="fn_break_status_none">還沒有任何人</string>
+    <plurals name="fn_break_status_n">
+        <item quantity="other">%d 個人名或字詞</item>
+    </plurals>
+    <string name="fn_digest_on_short">集中送達</string>
+    <string name="fn_digest_on_desc_short">先收起來，在 %1$s 集中送達</string>
+    <string name="fn_digest_silent_desc_short">讓它的通知在集中送達前保持安靜</string>
+    <string name="fn_away_groups_desc_short">關閉時：只有一對一聊天會收到回覆</string>
+    <string name="fn_media_on_short">個人播放器中的工作音樂</string>
+    <string name="fn_media_on_desc_short">從螢幕鎖定畫面和快速設定播放、暫停和跳過</string>
+
+    <!-- 來電檢查 -->
+    <string name="fn_call_lead">檢查工作應用程式的來電是否能響鈴。</string>
+    <string name="fn_call_hero_again">重新檢查</string>
+    <string name="fn_call_status_fine">%1$s 可以正常響鈴</string>
+    <string name="fn_call_status_failed">檢查失敗</string>
+    <plurals name="fn_call_status_problems">
+        <item quantity="other">%1$s 有 %2$d 個問題要修正</item>
+    </plurals>
+    <plurals name="fn_call_status_ok_n">
+        <item quantity="other">已通過 %d 項檢查</item>
+    </plurals>
+</resources>

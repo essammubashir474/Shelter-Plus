@@ -6,32 +6,32 @@
     <string name="device_admin_desc">Layanan Isolasi Aplikasi</string>
     <string name="setup_wizard_welcome">Selamat datang di Shelter</string>
     <string name="setup_wizard_permissions">Sepatah kata tentang izin</string>
-    <string name="setup_wizard_welcome_text">Shelter adalah aplikasi untuk membantu Anda menjalankan aplikasi lain dalam profil yang terisolasi. Ia melakukannya dengan memanfaatkan fitur <b>Profil Kerja</b> Android.
+    <string name="setup_wizard_welcome_text">Shelter adalah aplikasi untuk membantu Anda menjalankan aplikasi lain dalam profil yang terisolasi. Ia melakukannya dengan memanfaatkan fitur <b>profil kerja</b> Android.
 \n
-\nKlik \"Selanjutnya\", dan kami akan memberi Anda informasi tentang Shelter dan petunjuk untuk menyelesaikan proses pengaturan.
+\nKlik \"Berikutnya\", dan kami akan memberi Anda informasi tentang Shelter dan petunjuk untuk menyelesaikan proses pengaturan.
 \n
 \nKami menyarankan Anda membaca semua halaman berikut dengan cermat.</string>
     <string name="documents_ui">Buka Aplikasi Dokumen</string>
     <string name="settings">Pengaturan</string>
     <string name="settings_interaction">Interaksi</string>
-    <string name="settings_cross_profile_file_chooser">Penyimpanan Shuttle</string>
+    <string name="settings_cross_profile_file_chooser">File Shuttle</string>
     <string name="uninstall_fail_system_app">Tidak dapat mencopot pemasangan aplikasi sistem di profil yang tidak dapat dikontrol oleh Shelter.</string>
-    <string name="auto_freeze">Otomatis Bekukan</string>
+    <string name="auto_freeze">Bekukan Otomatis</string>
     <string name="allow_cross_profile_widgets">Izinkan Widget di Profil Utama</string>
     <string name="search">Pencarian</string>
-    <string name="freeze_all">Pengelompokan Pembekuan</string>
-    <string name="create_freeze_all_shortcut">Buat Kelompok Pintasan Pembekuan</string>
+    <string name="freeze_all">Bekukan Sekaligus</string>
+    <string name="create_freeze_all_shortcut">Buat Pintasan Bekukan Sekaligus</string>
     <string name="freeze_all_shortcut">Bekukan</string>
     <string name="install_app_to_profile">Pasang APK ke Shelter</string>
     <string name="install_app_to_profile_success">Penginstalan aplikasi selesai di profil kerja.</string>
     <string name="show_all">Lihat Semua Aplikasi</string>
     <string name="setup_wizard_compatibility">Kesesuaian</string>
     <string name="setup_wizard_ready">Siap?</string>
-    <string name="setup_wizard_please_wait">Silakan tunggu. . .</string>
-    <string name="setup_wizard_please_wait_text">Kami mencoba menginisialisasi Work Profile dan menyiapkan Shelter di perangkat Anda.</string>
+    <string name="setup_wizard_please_wait">Harap tunggu…</string>
+    <string name="setup_wizard_please_wait_text">Kami mencoba menginisialisasi profil kerja dan menyiapkan Shelter di perangkat Anda.</string>
     <string name="setup_wizard_failed">Penyiapan gagal</string>
     <string name="setup_wizard_action_required">Diperlukan tindakan</string>
-    <string name="setup_wizard_action_required_text">Anda sekarang akan melihat notifikasi dari Shelter. <b>Silakan klik notifikasi itu</b> untuk menyelesaikan proses penyiapan.
+    <string name="setup_wizard_action_required_text">Anda sekarang akan melihat notifikasi dari Shelter. <b>Ketuk notifikasi itu</b> untuk menyelesaikan proses penyiapan.
 \n
 \nJika Anda tidak melihat notifikasi, pastikan perangkat Anda tidak dalam mode Jangan Ganggu dan coba turunkan pusat notifikasi.
 \n
@@ -48,9 +48,9 @@
     <string name="fragment_profile_main">Utama</string>
     <string name="fragment_profile_work">Shelter</string>
     <string name="list_item_disabled">[Dibekukan] %s</string>
-    <string name="batch_operation">Kelompok operasi</string>
-    <string name="clone_to_work_profile">Salin ke Shelter (Profil Kerja)</string>
-    <string name="clone_to_main_profile">Salin ke Profil Utama</string>
+    <string name="batch_operation">Operasi massal</string>
+    <string name="clone_to_work_profile">Salin ke Shelter (profil kerja)</string>
+    <string name="clone_to_main_profile">Salin ke profil utama</string>
     <string name="uninstall_app">Copot</string>
     <string name="freeze_app">Bekukan</string>
     <string name="unfreeze_app">Cairkan</string>
@@ -73,48 +73,48 @@
     <string name="msg_device_unsupported">Izin ditolak atau Perangkat tidak didukung</string>
     <string name="work_profile_not_found">Profil kerja tidak ditemukan. Mulai ulang aplikasi untuk menyediakan ulang profil.</string>
     <string name="work_profile_provision_failed">Tidak dapat menyediakan profil kerja. Anda dapat mencoba lagi dengan memulai ulang Shelter.</string>
-    <string name="clone_success">Aplikasi \"%s\" berhasil digandakan</string>
-    <string name="uninstall_success">Aplikasi \"%s\" berhasil dihapus instalasinya</string>
+    <string name="clone_success">Aplikasi \"%s\" berhasil dikloning</string>
+    <string name="uninstall_success">Aplikasi \"%s\" berhasil dicopot</string>
     <string name="freeze_success">Aplikasi \"%s\" berhasil dibekukan</string>
     <string name="unfreeze_success">Aplikasi \"%s\" berhasil dicairkan</string>
     <string name="clone_fail_system_app">Tidak dapat mengkloning aplikasi sistem ke profil yang tidak dapat dikontrol oleh Shelter.</string>
-    <string name="unsupported_launcher">Tidak dapat menambahkan pintasan ke peluncur Anda. Silakan hubungi pengembang untuk informasi lebih lanjut.</string>
+    <string name="unsupported_launcher">Tidak dapat menambahkan pintasan ke peluncur Anda. Hubungi pengembang untuk informasi lebih lanjut.</string>
     <string name="app_context_menu_title">Operasi untuk %s</string>
     <string name="freeze_all_success">Semua aplikasi dalam daftar \"Bekukan Otomatis\" telah berhasil dibekukan.</string>
     <string name="shortcut_create_success">Pintasan dibuat di peluncur Anda.</string>
     <string name="launch_app_fail">Tidak dapat meluncurkan aplikasi %s karena tidak memiliki GUI.</string>
     <string name="continue_anyway">Tetap lanjutkan</string>
-    <string name="setup_wizard_permissions_text">Secara bawaan, Shelter tidak akan meminta izin individu apa pun. Namun, setelah Anda melanjutkan proses penyiapan, Shelter akan mencoba menyiapkan Profil Kerja dan karenanya menjadi <b>pengelola profil</b> profil tersebut.
+    <string name="setup_wizard_permissions_text">Secara bawaan, Shelter tidak akan meminta izin individu apa pun. Namun, setelah Anda melanjutkan proses penyiapan, Shelter akan mencoba menyiapkan profil kerja dan karenanya menjadi <b>pengelola profil</b> profil tersebut.
 \n
 \nIni akan memberi Shelter daftar panjang izin di dalam profil, sebanding dengan Admin Perangkat, meskipun terbatas pada profil. Menjadi pengelola profil diperlukan untuk sebagian besar fungsi Shelter.
 \n
-\nBeberapa fitur lanjutan Shelter mungkin memerlukan lebih banyak izin <b>di luar</b> Profil Kerja. Saat dibutuhkan, Shelter akan meminta izin tersebut secara terpisah saat Anda mengaktifkan fitur yang sesuai.</string>
+\nBeberapa fitur lanjutan Shelter mungkin memerlukan lebih banyak izin <b>di luar</b> profil kerja. Saat dibutuhkan, Shelter akan meminta izin tersebut secara terpisah saat Anda mengaktifkan fitur yang sesuai.</string>
     <string name="setup_wizard_compatibility_text">Shelter dikembangkan dan diuji pada turunan Android mirip AOSP. Ini termasuk AOSP (Proyek Sumber Terbuka Android), Google Android (pada Piksel), dan <b>kebanyakan ROM kustom sumber terbuka berbasis AOSP</b> seperti LineageOS. Jika ponsel Anda menjalankan salah satu turunan Android yang tercantum di atas, selamat! Shelter mungkin akan berfungsi dengan benar di perangkat Anda.
 \n
 \nBeberapa vendor perangkat memperkenalkan penyesuaian yang sangat invasif ke dalam basis kode Android, yang mengakibatkan konflik, ketidakcocokan, dan perilaku yang tidak terduga. Beberapa ROM kustom juga dapat memperkenalkan perubahan yang merusak kompatibilitas, tetapi umumnya ini jarang terjadi dibandingkan dengan ketidakcocokan yang diperkenalkan oleh vendor ponsel.
 \n
-\nShelter hanyalah antarmuka ke fitur Work Profile yang disediakan oleh sistem. Jika fitur yang disediakan oleh sistem rusak atau tidak standar, <b>Shelter tidak dapat secara ajaib menyelesaikan masalahnya sendiri</b>. Jika saat ini Anda menggunakan versi Android modifikasi vendor yang diketahui dapat merusak Profil Kerja, <b>Anda telah diperingatkan</b>. Anda tetap dapat melanjutkan, tetapi tidak ada jaminan bahwa Shelter akan bertindak dengan benar dalam situasi seperti ini.</string>
+\nShelter hanyalah antarmuka ke fitur profil kerja yang disediakan oleh sistem. Jika fitur yang disediakan oleh sistem rusak atau tidak standar, <b>Shelter tidak dapat secara ajaib menyelesaikan masalahnya sendiri</b>. Jika saat ini Anda menggunakan versi Android modifikasi vendor yang diketahui dapat merusak profil kerja, <b>Anda telah diperingatkan</b>. Anda tetap dapat melanjutkan, tetapi tidak ada jaminan bahwa Shelter akan bertindak dengan benar dalam situasi seperti ini.</string>
     <string name="setup_wizard_ready_text">Kami sekarang siap menyiapkan Shelter untuk Anda. Jika perangkat Anda menjalankan Android 7 atau lebih rendah, pertama-tama pastikan bahwa perangkat Anda <b>tidak</b> dalam mode Jangan Ganggu, karena nanti Anda harus <b>mengeklik pemberitahuan</b> untuk menyelesaikan proses penyetelan.
 \n
 \nSaat Anda siap, klik \"Berikutnya\" untuk memulai proses penyiapan.</string>
     <string name="setup_wizard_failed_text">Dengan menyesal kami memberi tahu Anda bahwa kami tidak dapat menyiapkan Shelter untuk Anda.
 \n
-\nJika perangkat Anda sudah memiliki Profil Kerja, baik dari penginstalan Shelter sebelumnya atau dari aplikasi lain, Anda harus menghapus profil tersebut di Pengaturan -&gt; Akun sebelum Shelter dapat melanjutkan.
+\nJika perangkat Anda sudah memiliki profil kerja, baik dari penginstalan Shelter sebelumnya atau dari aplikasi lain, Anda harus menghapus profil tersebut di Setelan -&gt; Akun sebelum Shelter dapat melanjutkan.
 \n
-\nJika tidak, jika Anda tidak membatalkan penyiapan secara manual, maka penyebab kegagalan biasanya karena sistem yang banyak dimodifikasi, atau konflik antara Shelter dan pengelola Work Profile lainnya. Sayangnya, tidak banyak yang bisa kami lakukan terkait hal ini.
+\nJika tidak, jika Anda tidak membatalkan penyiapan secara manual, maka penyebab kegagalan biasanya karena sistem yang banyak dimodifikasi, atau konflik antara Shelter dan pengelola profil kerja lainnya. Sayangnya, tidak banyak yang bisa kami lakukan terkait hal ini.
 \n
-\nKlik \"Selanjutnya\" untuk keluar.</string>
+\nKlik \"Berikutnya\" untuk keluar.</string>
     <string name="show_all_warning">Memanipulasi aplikasi yang disembunyikan dari daftar dapat menyebabkan crash dan segala macam perilaku tak terduga. Namun, fitur ini dapat berguna saat ROM yang disesuaikan dengan vendor tidak mengaktifkan semua aplikasi sistem yang diperlukan di profil kerja secara default. Jika Anda melanjutkan, Anda sendirian.</string>
     <string name="settings_cross_profile_file_chooser_desc">Saat diaktifkan, Anda akan dapat menelusuri/melihat/memilih/menyalin file di Shelter dari profil utama dan sebaliknya, HANYA melalui UI Dokumen (bernama File atau Dokumen di peluncur Anda) atau aplikasi dengan dukungan UI Dokumen (mereka hanya mendapatkan akses sementara ke file yang Anda pilih di Documents UI), sementara masih berkaitan dengan isolasi sistem file.</string>
-    <string name="settings_dont_freeze_foreground_desc">JANGAN membekukan aplikasi latar depan (dengan aktivitas yang terlihat) saat Anda mengunci layar. Ini dapat berguna untuk aplikasi seperti pemutar musik, tetapi Anda harus membekukannya secara manual melalui \"Pintasan Pembekuan Batch\" setelahnya.</string>
+    <string name="settings_dont_freeze_foreground_desc">JANGAN membekukan aplikasi latar depan (dengan aktivitas yang terlihat) saat Anda mengunci layar. Ini dapat berguna untuk aplikasi seperti pemutar musik, tetapi Anda harus membekukannya secara manual melalui \"Pintasan Bekukan Sekaligus\" setelahnya.</string>
     <string name="work_mode_disabled">Sepertinya Anda telah menonaktifkan Mode Kerja saat memulai Shelter. Jika Anda telah mengaktifkannya sekarang, harap mulai kembali Shelter.</string>
-    <string name="request_usage_stats">Shelter memerlukan izin <b>Statistik Penggunaan</b> untuk melakukan ini. Harap aktifkan izin untuk <b>KESELURUHAN</b> aplikasi Shelter yang ditampilkan di dialog setelah Anda menekan \"Ok\". Gagal melakukannya akan menyebabkan fitur ini tidak berfungsi dengan baik.</string>
-    <string name="request_storage_manager">Shelter memerlukan akses ke <b>Semua File</b> untuk File Shuttle. Harap aktifkan izin untuk <b>KESELURUHAN </b> (Pribadi / Kantor) aplikasi Shelter yang ditampilkan dalam dialog setelah Anda menekan \"Ok\".</string>
-    <string name="request_system_alert">Shelter harus <b>Draw over Other Apps</b> agar File Shuttle berfungsi dengan benar. Harap aktifkan izin untuk <b>KESELURUHAN </b> (Pribadi / Kantor) aplikasi Shelter yang ditampilkan dalam dialog setelah Anda menekan \"Ok\". Izin ini digunakan untuk memulai layanan File Shuttle di latar belakang.</string>
-    <string name="miui_cannot_clone">Mengkloning aplikasi non-sistem ke profil lain saat ini tidak dimungkinkan di MIUI. Harap gandakan toko aplikasi sistem Anda (mis. <b>Play Store</b>) ke profil lain, lalu instal aplikasi dari sana.</string>
+    <string name="request_usage_stats">Shelter memerlukan izin <b>Statistik Penggunaan</b> untuk melakukan ini. Harap aktifkan izin untuk <b>KEDUA</b> aplikasi Shelter yang ditampilkan di dialog setelah Anda menekan \"Ok\". Gagal melakukannya akan menyebabkan fitur ini tidak berfungsi dengan baik.</string>
+    <string name="request_storage_manager">Shelter memerlukan akses ke <b>Semua File</b> untuk File Shuttle. Harap aktifkan izin untuk <b>KEDUA</b> (Pribadi / Kerja) aplikasi Shelter yang ditampilkan dalam dialog setelah Anda menekan \"Ok\".</string>
+    <string name="request_system_alert">Shelter harus <b>Draw over Other Apps</b> agar File Shuttle berfungsi dengan benar. Harap aktifkan izin untuk <b>KEDUA</b> (Pribadi / Kerja) aplikasi Shelter yang ditampilkan dalam dialog setelah Anda menekan \"Ok\". Izin ini digunakan untuk memulai layanan File Shuttle di latar belakang.</string>
+    <string name="miui_cannot_clone">Mengkloning aplikasi non-sistem ke profil lain saat ini tidak dimungkinkan di MIUI. Kloning dulu toko aplikasi sistem Anda (misalnya <b>Play Store</b>) ke profil lain, lalu pasang aplikasi dari sana.</string>
     <string name="payment_stub_description">Rintisan Layanan Pembayaran (JANGAN GUNAKAN)</string>
     <string name="settings_payment_stub">Rintisan Layanan Pembayaran</string>
-    <string name="settings_payment_stub_desc">Aktifkan layanan pembayaran NFC palsu di profil utama, sehingga opsi pembayaran nirsentuh di bawah Pengaturan - NFC diaktifkan untuk memungkinkan Anda memilih aplikasi pembayaran di dalam profil kerja. Ini mengatasi bug Android yang membuat aplikasi pembayaran di dalam profil kerja tidak dapat dipilih jika tidak ada yang tersedia di profil utama.</string>
+    <string name="settings_payment_stub_desc">Aktifkan layanan pembayaran NFC palsu di profil utama, sehingga opsi pembayaran nirsentuh di bawah Setelan - NFC diaktifkan untuk memungkinkan Anda memilih aplikasi pembayaran di dalam profil kerja. Ini mengatasi bug Android yang membuat aplikasi pembayaran di dalam profil kerja tidak dapat dipilih jika tidak ada yang tersedia di profil utama.</string>
     <string name="allow_cross_profile_interaction">Izinkan Interaksi Lintas Profil</string>
 
     <string name="settings_fork">Shelter Plus oleh Essam</string>
@@ -241,7 +241,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="list_item_not_installed">[Belum dinyalakan] %s</string>
     <string name="unfreeze_all">Cairkan Semua</string>
     <string name="groups">Grup</string>
-    <string name="groups_empty">Belum ada grup. Di tab Shelter, tekan lama sebuah aplikasi, pilih aplikasi yang saling terkait, lalu pilih \"Tambahkan ke grup\". Grup itu kemudian bisa dibekukan atau dicairkan sekaligus.</string>
+    <string name="groups_empty">Belum ada grup. Di tab Kerja, tekan lama sebuah aplikasi, pilih aplikasi yang saling terkait, lalu pilih \"Tambahkan ke grup\". Grup itu kemudian bisa dibekukan atau dicairkan sekaligus.</string>
     <plurals name="group_entry">
         <item quantity="other">%1$s (%2$d aplikasi)</item>
     </plurals>
@@ -315,7 +315,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="suspend_app">Jeda (ikon tetap)</string>
     <string name="unsuspend_app">Lanjutkan</string>
     <string name="manage_app">Kelola…</string>
-    <string name="move_to_work_profile">Pindahkan ke Profil Kerja</string>
+    <string name="move_to_work_profile">Pindahkan ke profil kerja</string>
     <string name="move_to_work_profile_desc">\"%s\" akan dikloning ke profil kerja, lalu Android akan meminta untuk mencopotnya dari profil pribadi Anda.\n\nHanya aplikasinya yang pindah. Datanya tidak bisa dipindahkan: salinan di profil kerja dimulai kosong, dan data salinan pribadi terhapus saat dicopot.</string>
     <string name="next_steps_title">\"%s\" sudah ada di profil kerja</string>
     <string name="next_step_shortcut">Tambahkan pintasan ke layar utama</string>
@@ -372,10 +372,10 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
         <item quantity="other">Daftar Bekukan Otomatis (%d aplikasi)</item>
     </plurals>
     <string name="automation_scope_all">Semua aplikasi yang Anda pasang di profil kerja</string>
-    <string name="automation_scope_hint">Tambahkan aplikasi ke daftar Bekukan Otomatis dari menunya di tab Shelter. Aplikasi sistem dan keyboard yang sedang dipakai tidak pernah dibekukan otomatis.</string>
+    <string name="automation_scope_hint">Tambahkan aplikasi ke daftar Bekukan Otomatis dari menunya di tab Kerja. Aplikasi sistem dan keyboard yang sedang dipakai tidak pernah dibekukan otomatis.</string>
     <string name="automation_category_when">Kapan</string>
     <string name="automation_on_boot">Bekukan setelah mulai ulang</string>
-    <string name="automation_on_boot_desc">Setelah ponsel dinyalakan, aplikasi di atas tidak berjalan sampai Anda membukanya.</string>
+    <string name="automation_on_boot_desc">Setelah mulai ulang, semua ini tidak berjalan sampai Anda membuka Shelter.</string>
     <string name="automation_schedule_freeze">Bekukan setiap hari pukul</string>
     <string name="automation_schedule_unfreeze">Cairkan setiap hari pukul</string>
     <string name="automation_screen_off">Bekukan saat layar mati selama</string>
@@ -394,7 +394,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="automation_api_help_desc">Daftar tindakan dan parameternya.</string>
     <string name="automation_api_copy">Salin</string>
     <string name="automation_api_text">Kirim intent dengan target \"Activity\" ke paket net.typeblog.shelter, kelas net.typeblog.shelter.ui.ApiActivity, dengan salah satu tindakan berikut:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(daftar Bekukan Otomatis)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(semua aplikasi yang Anda pasang di profil kerja, kecuali keyboard yang sedang dipakai)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (teks): nama paket aplikasi. UNFREEZE_APP juga menerima \"minutes\" (bilangan bulat) untuk membekukannya lagi setelah waktu itu.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (teks): nama grup.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: kontrol oleh aplikasi lain dinonaktifkan (Setelan, Otomatisasi).</string>
+    <string name="api_not_allowed">Shelter: kontrol oleh aplikasi lain dinonaktifkan (Pengaturan, Otomatisasi).</string>
     <string name="api_no_such_group">Shelter: tidak ada grup dengan nama itu.</string>
     <string name="api_unfrozen">%d aplikasi dicairkan</string>
     <string name="api_frozen">%d aplikasi dibekukan</string>
@@ -496,6 +496,8 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="net_vpn_status_desc">Profil pribadi: %1$s. Profil kerja: %2$s.</string>
     <string name="net_vpn_on">memakai VPN</string>
     <string name="net_vpn_off">tanpa VPN</string>
+    <string name="net_vpn_shelter_filter">hanya filter Shelter, bukan VPN sungguhan</string>
+    <string name="net_vpn_shelter_block">hanya blokir internet Shelter, bukan VPN sungguhan</string>
     <string name="net_vpn_warning">Aplikasi pribadi Anda melewati VPN, aplikasi kerja tidak. Profil kerja punya VPN sendiri: VPN di profil pribadi Anda tidak mencakupnya.</string>
     <string name="net_block_all">Putus internet untuk seluruh profil kerja</string>
     <string name="net_block_all_desc">Tidak ada aplikasi kerja yang bisa menjangkau jaringan sampai Anda menonaktifkan ini. Shelter melakukannya dengan bertindak sebagai VPN profil, jadi ini tidak bisa digabung dengan VPN sungguhan di dalam profil kerja.</string>
@@ -547,7 +549,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="tools_category_help">Bantuan</string>
     <string name="tools_notifications">Notifikasi kerja datang terlambat atau tidak sama sekali</string>
     <string name="tools_notifications_desc">Apa yang perlu diperiksa, dengan pintasan ke layar yang tepat di dalam profil kerja.</string>
-    <string name="tools_notifications_text">1. Aplikasi yang dibekukan atau dijeda tidak menerima apa pun. Memang itulah gunanya pembekuan.\n\n2. Penghemat baterai: di dalam profil kerja, setiap aplikasi punya setelan baterai sendiri. Setel aplikasi tersebut (dan di Honor juga \"Peluncuran aplikasi\" untuknya) ke tidak dibatasi / kelola secara manual. Tombol di bawah membuka daftar baterai profil kerja.\n\n3. Profil kerja harus aktif: saat aplikasi kerja dijeda dari setelan cepat, tidak ada yang berjalan di dalamnya.\n\n4. Beberapa layanan push memerlukan toko aplikasi atau layanan Play juga ada di profil kerja.</string>
+    <string name="tools_notifications_text">1. Aplikasi yang dibekukan atau dijeda tidak menerima apa pun. Memang itulah gunanya pembekuan.\n\n2. Penghemat baterai: di dalam profil kerja, setiap aplikasi punya setelan baterai sendiri. Setel aplikasi tersebut (dan di Honor juga \"Peluncuran aplikasi\" untuknya) ke tidak dibatasi / kelola secara manual. Tombol di bawah membuka daftar baterai profil kerja.\n\n3. Profil kerja harus aktif: saat aplikasi kerja dijeda dari Setelan Cepat, tidak ada yang berjalan di dalamnya.\n\n4. Beberapa layanan push memerlukan toko aplikasi atau layanan Play juga ada di profil kerja.</string>
     <string name="tools_notifications_battery">Daftar baterai</string>
     <string name="tools_notifications_settings">Setelan kerja</string>
     <string name="tools_watch">Jam tangan pintar dan notifikasi kerja</string>
@@ -616,14 +618,14 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="vpn_helper_pick">Aplikasi VPN Anda</string>
     <string name="vpn_helper_already">(sudah ada di profil kerja)</string>
     <string name="vpn_helper_none">Tidak ada aplikasi VPN yang terpasang di profil pribadi Anda. Pasang dulu di sana, atau pasang langsung ke profil kerja.</string>
-    <string name="vpn_helper_clone_failed">\"%s\" tidak dapat dikloning. Kloning dari tab Utama, lalu kembali ke sini.</string>
+    <string name="vpn_helper_clone_failed">\"%s\" tidak dapat dikloning. Kloning dari tab Pribadi, lalu kembali ke sini.</string>
     <string name="vpn_helper_next">\"%1$s\" sudah ada di profil kerja. Tinggal dua langkah:\n\n1. Buka sekali di sana, masuk, dan sambungkan. Ini salinan terpisah dengan setelannya sendiri.\n\n2. Jadikan VPN selalu aktif, agar Android memulainya sendiri dan aplikasi kerja tidak pernah berjalan tanpanya.</string>
     <string name="vpn_helper_open">Buka</string>
     <string name="vpn_helper_always_on">Jadikan selalu aktif</string>
     <string name="vpn_helper_always_on_done">\"%s\" kini menjadi VPN selalu aktif profil kerja.</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">Shelter belum punya profil kerja. Buka Shelter dan siapkan terlebih dahulu.</string>
-    <string name="plugin_enable_question">Aplikasi lain belum diizinkan mengontrol Shelter. Izinkan? Anda bisa menonaktifkannya lagi di Shelter, di Setelan, Otomatisasi.</string>
+    <string name="plugin_enable_question">Aplikasi lain belum diizinkan mengontrol Shelter. Izinkan? Anda bisa menonaktifkannya lagi di Shelter, di Pengaturan, Otomatisasi.</string>
     <string name="plugin_enable_yes">Izinkan</string>
     <string name="plugin_overlay_needed">Untuk bertindak saat Shelter tidak ada di layar, Shelter memerlukan izin \"Tampilkan di atas aplikasi lain\". Tanpa izin itu, Android tidak mengizinkan aplikasi menjangkau profil kerjanya dari latar belakang.</string>
     <string name="plugin_continue_anyway">Lewati</string>
@@ -640,7 +642,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="plugin_unfreeze_group">Cairkan grup</string>
     <string name="plugin_sync_on">Sinkronisasi screenshot aktif</string>
     <string name="plugin_sync_off">Sinkronisasi screenshot nonaktif</string>
-    <string name="plugin_no_apps">Shelter belum mengenal aplikasi kerja Anda. Buka Shelter sekali, lihat tab Shelter, lalu coba lagi.</string>
+    <string name="plugin_no_apps">Shelter belum mengenal aplikasi kerja Anda. Buka Shelter sekali, lihat tab Kerja, lalu coba lagi.</string>
     <string name="plugin_no_groups">Belum ada grup. Buat di Shelter: pilih aplikasi, lalu \"Tambahkan ke grup\".</string>
     <string name="plugin_unfreeze_for_good">Sampai dibekukan lagi</string>
     <plurals name="plugin_unfreeze_minutes">

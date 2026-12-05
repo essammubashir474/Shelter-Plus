@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: শেয়ার করা স্ক্রিন ও কমান্ডের লেখা। Bengali. -->
+<resources>
+    <string name="net_kids_locked">বাচ্চাদের মোড চালু আছে। শুধু মালিক ফিল্টার বন্ধ বা শিথিল করতে পারেন: Shelter-এ গিয়ে বদলান, সেখানে স্ক্রিন লক চাওয়া হবে।</string>
+    <string name="manage_report">এই অ্যাপ কেমন চলে তা জানান</string>
+</resources>

@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: Gündelik yardımcılar (FeatLife) -->
+<resources>
+    <string name="life_intro">İkinci bir alanın gündelik nedenleri: ikinci bir WhatsApp için kişiler, meşgul zamanlar, sürücülük ve kuryelik, oyunlar, çocuklar ve yaşlı yakınlar.</string>
+    <string name="life_remove">Kaldır</string>
+    <string name="life_permission_title">İzin gerekli</string>
+    <string name="life_permission_continue">Devam et</string>
+    <string name="life_permission_denied">İzin verilmedi. Android artık sormuyorsa Ayarlar, Uygulamalar, Shelter, İzinler bölümünden izin verin.</string>
+    <string name="life_open_app_settings">Ayarlarını aç (iş)</string>
+
+    <!-- Kişi köprüsü -->
+    <string name="life_contacts">İş uygulamaları için kişiler</string>
+    <string name="life_contacts_choose">Kopyalanacak kişileri seçin</string>
+    <string name="life_contacts_chosen">%1$s ve %2$s seçildi</string>
+    <plurals name="life_contacts_people">
+        <item quantity="one">%1$d kişi</item>
+        <item quantity="other">%1$d kişi</item>
+    </plurals>
+    <plurals name="life_contacts_labels">
+        <item quantity="one">%1$d etiket</item>
+        <item quantity="other">%1$d etiket</item>
+    </plurals>
+    <string name="life_contacts_permission">Shelter, kişisel rehberinizden yalnızca seçtiğiniz kişileri okur ve onları iş profiline kopyalar. Android sizden kişilere erişim izni isteyecek.</string>
+    <string name="life_contacts_pick_people">Kişi seç</string>
+    <string name="life_contacts_pick_labels">Etikete göre seç</string>
+    <string name="life_contacts_search">Ara</string>
+    <string name="life_contacts_none_found">Kişisel rehberinizde telefon numarası olan kimse bulunamadı.</string>
+    <string name="life_contacts_no_labels">Rehberinizde etiket (grup) yok. Bunun yerine kişileri tek tek seçin.</string>
+    <string name="life_contacts_label_row">%1$s (%2$s)</string>
+    <string name="life_contacts_copy">Şimdi kopyala</string>
+    <string name="life_contacts_never">Henüz kopyalanmadı</string>
+    <plurals name="life_contacts_state">
+        <item quantity="one">İş profilinde %1$d kişi, son kopyalama: %2$s</item>
+        <item quantity="other">İş profilinde %1$d kişi, son kopyalama: %2$s</item>
+    </plurals>
+    <string name="life_contacts_done">Kişiler kopyalandı: %1$d yeni, %2$d güncellendi, %3$d kaldırıldı</string>
+    <string name="life_contacts_auto">Güncel tut</string>
+    <string name="life_contacts_auto_desc">Shelter\'ı veya bu sayfayı açtığınızda, son kopya 12 saatten eskiyse yeniden kopyalar. Shelter\'ı açmadan her gün kopyalamak için bir otomasyon uygulaması kullanın: komut, menüdeki Bu sayfayı otomatikleştir bölümünde.</string>
+    <string name="life_contacts_remove">Kopyaları kaldır</string>
+    <string name="life_contacts_remove_desc">Shelter\'ın iş profiline kopyaladığı kişileri siler. Kişisel rehberiniz olduğu gibi kalır.</string>
+    <plurals name="life_contacts_remove_confirm">
+        <item quantity="one">Shelter\'ın iş profiline kopyaladığı %1$d kişi silinsin mi? Kişisel rehberinize dokunulmaz.</item>
+        <item quantity="other">Shelter\'ın iş profiline kopyaladığı %1$d kişi silinsin mi? Kişisel rehberinize dokunulmaz.</item>
+    </plurals>
+    <string name="life_contacts_privacy">İş profilindeki ikinci bir WhatsApp veya Telegram yalnızca bu kopyaları görür, rehberinizin tamamını asla görmez. Adlar, numaralar, e-posta adresleri ve şirket kopyalanır; hiçbir şey telefondan çıkmaz. Birinin işaretini kaldırırsanız kopyası bir dahaki sefere silinir.</string>
+    <string name="life_contacts_no_permission">Shelter, iş profilinde kişileri kullanmak için kendine izin veremedi</string>
+    <string name="life_contacts_read_first">Önce Gündelik yardımcılar sayfasında Shelter\'ın kişileri okumasına izin verin</string>
+
+    <!-- Meşgul zamanlar -->
+    <string name="life_busy">İş takvimleri için meşgul zamanlar</string>
+    <string name="life_busy_copy">Meşgul zamanları şimdi kopyala</string>
+    <string name="life_busy_never">Henüz kopyalanmadı</string>
+    <plurals name="life_busy_state">
+        <item quantity="one">İş profilinde %1$d meşgul zaman, son kopyalama: %2$s</item>
+        <item quantity="other">İş profilinde %1$d meşgul zaman, son kopyalama: %2$s</item>
+    </plurals>
+    <plurals name="life_busy_done">
+        <item quantity="one">%1$d meşgul zaman kopyalandı</item>
+        <item quantity="other">%1$d meşgul zaman kopyalandı</item>
+    </plurals>
+    <string name="life_busy_permission">Shelter, kişisel takvim etkinliklerinizin yalnızca başlangıç ve bitiş saatlerini okur (başlıklarını, yerlerini veya katılımcılarını asla okumaz) ve bunları iş profilinde Meşgul olarak gösterir. Android sizden takvim erişimi izni isteyecek.</string>
+    <string name="life_busy_options">Neler kopyalansın</string>
+    <string name="life_busy_options_desc">Önümüzdeki %1$d gün, tüm gün süren etkinlikler hariç</string>
+    <string name="life_busy_options_all_day">Önümüzdeki %1$d gün, tüm gün süren etkinlikler dahil</string>
+    <string name="life_busy_days">Önümüzdeki %1$d gün</string>
+    <string name="life_busy_all_day_on">Tüm gün süren etkinlikleri dahil et</string>
+    <string name="life_busy_all_day_off">Tüm gün süren etkinlikleri dışarıda bırak</string>
+    <string name="life_busy_auto">Güncel tut</string>
+    <string name="life_busy_auto_desc">Shelter\'ı veya bu sayfayı açtığınızda, son kopya 12 saatten eskiyse yeniden kopyalar. Bir otomasyon uygulaması onları her gün kopyalayabilir: komut, menüdeki Bu sayfayı otomatikleştir bölümünde.</string>
+    <string name="life_busy_remove">Meşgul zamanları kaldır</string>
+    <string name="life_busy_remove_desc">Shelter\'ın meşgul takvimini iş profilinden siler</string>
+    <string name="life_busy_remove_confirm">Shelter\'ın meşgul takvimi ve içindeki her şey iş profilinden silinsin mi? Kişisel takviminize dokunulmaz.</string>
+    <string name="life_busy_privacy">Bu telefondaki iş takvimi uygulaması, Meşgul başlıklı bloklar içeren ayrı bir takvim gösterir: Kişisel (meşgul). Bu takvim telefonda kalır: işvereninizin takvim sunucusu onu görmez, bu yüzden size çevrimiçi toplantı ayarlayan iş arkadaşlarınız da görmez.</string>
+    <string name="life_busy_calendar_name">Kişisel (meşgul)</string>
+    <string name="life_busy_event_title">Meşgul</string>
+    <string name="life_busy_no_permission">Shelter, iş profilinde takvimi kullanmak için kendine izin veremedi</string>
+    <string name="life_busy_no_calendar">İş profilinde takvim depolama alanı yok (takvim uygulaması yok mu?)</string>
+    <string name="life_busy_read_first">Önce Gündelik yardımcılar sayfasında Shelter\'ın takvimi okumasına izin verin</string>
+
+    <!-- Quick Share -->
+    <string name="life_qs">İş uygulamalarından Quick Share</string>
+    <string name="life_qs_label">Quick Share (kişisel üzerinden)</string>
+    <string name="life_qs_toggle">Paylaşım menüsünde Quick Share (kişisel üzerinden)</string>
+    <string name="life_qs_toggle_desc">İş uygulamalarına bir paylaşım seçeneği eklenir: dosyaları tek adımda kişisel profile aktarır ve orada Quick Share\'i onlarla açar.</string>
+    <string name="life_qs_desc">Google, iş profillerinde Quick Share\'i kapattı. Dosyalar yolda kişisel profildeki Shelter klasörüne (Pictures, Movies, Music veya Download) kopyalanır; Gizlilik bölümünde açıksa fotoğrafların konum bilgisi silinir.</string>
+    <string name="life_qs_missing">Bu telefonda Quick Share bulunamadı.</string>
+    <string name="life_qs_files_only">Quick Share dosya gönderir; paylaşılan içerikte dosya yok</string>
+    <string name="life_qs_confirm">%1$s kişisel profile aktarılsın ve orada Quick Share açılsın mı? Kopyalar kişisel profildeki Shelter klasöründe kalır.</string>
+    <string name="life_qs_refused">Hiçbir şey aktarılmadı: Shelter yalnızca paylaşan uygulamanın kendisinin verdiği dosyaları aktarır.</string>
+    <string name="life_qs_some_refused">Bazı öğeler dışarıda kaldı: Shelter yalnızca paylaşan uygulamanın kendisinin verdiği dosyaları aktarır.</string>
+
+    <!-- İki numara -->
+    <string name="life_two">İki numara, banka ve UPI uygulamaları</string>
+    <string name="life_two_open">Bir uygulamanın ikinci hesabı</string>
+    <string name="life_two_open_desc">İkinci bir WhatsApp, SMS ile gelen kodlar, ikinci bir numara ve SIM\'i kontrol eden banka uygulamaları</string>
+    <string name="life_number">İkinci bir numara</string>
+    <string name="life_number_guide">İkinci numara nasıl alınır</string>
+    <string name="life_number_guide_desc">Aramalar ve SMS iş profiline taşınamaz. İşe yarayan yollar şunlar.</string>
+    <string name="life_number_text">Android, SIM kartın telefon ve SMS işlevlerini kişisel profilde tutar. İş profilinin kendi numarası olamaz; bu yüzden ikinci bir hesap (WhatsApp, Telegram, Signal) için başka bir yerden ikinci bir numara gerekir:\n\n1. İkinci bir SIM veya eSIM. Çoğu telefon iki tane alır. İkinci hesabı bu numarayla kaydedin: kod kişisel Mesajlar uygulamasına gelir ve Shelter\'ın kod aktarımı (İki hesap sayfasında, İş uygulamaları için kodlar) onu iş uygulamasına kopyalamanızı sağlar.\n\n2. İş profiline yüklenmiş bir arama uygulamasından alınan numara (yaşadığınız yerde sunulan bir çevrimiçi numara hizmeti). Aramaları ve mesajları internet üzerinden alır, bu yüzden orada çalışır. Bazı mesajlaşma uygulamaları bu tür numaraları kabul etmez.\n\n3. Sabit hat veya hâlâ sahip olduğunuz eski bir numara: uygulama kayıt sırasında SMS yerine \"Beni ara\" seçeneğini seçin.\n\nWhatsApp Business sabit hat da kullanabilir. Numarayı aktif tutun: numarayı sonra alan kişi hesabı ele geçirebilir.</string>
+
+    <!-- SIM bağlama -->
+    <string name="life_sim">SIM\'i kontrol eden banka ve UPI uygulamaları</string>
+    <string name="life_sim_intro">Birçok UPI, cüzdan ve banka uygulaması, telefondan SMS göndererek hesabınızı SIM\'e bağlar. İş profilinde bu SMS çoğu zaman gönderilemez ve kurulum başarısız olur.</string>
+    <string name="life_sim_blocked">Bu telefon, iş profilinin hiç SMS göndermesine izin vermiyor. Bu uygulamaları kişisel profilde tutun.</string>
+    <string name="life_sim_none">İş profilinde SMS göndermek isteyen bir uygulama yok.</string>
+    <string name="life_sim_links">SMS\'lerini kişisel Mesajlar uygulamasından gönder</string>
+    <string name="life_sim_links_desc">İş uygulamalarındaki kısa mesaj, telefon, harita ve e-posta bağlantıları kişisel uygulamalarda açılır. Kontrol mesajını Mesajlar uygulaması üzerinden gönderen uygulamalar böylece çalışır: kişisel Mesajlar uygulamasında, SIM\'den gönder düğmesine siz basarsınız.</string>
+    <string name="life_sim_known">Hesabınızı SMS ile SIM\'e bağlar</string>
+    <string name="life_sim_asks">SMS göndermek istiyor</string>
+    <string name="life_sim_status_allowed">İş profilinde SMS\'e izin verildi</string>
+    <string name="life_sim_status_refused">SMS\'e henüz izin verilmedi</string>
+    <string name="life_sim_status_none">Kendisi SMS izni istemiyor (Mesajlar uygulamasını kullanıyor olabilir)</string>
+    <string name="life_sim_allow">Bu uygulamaya SMS izni ver</string>
+    <string name="life_sim_allow_confirm">%1$s uygulaması iş profilinde SMS gönderip okuyabilsin ve telefonun durumunu görebilsin mi? Yalnızca istediği izinler verilir. Bazı telefonlarda Android iş profilinde SMS\'i yine de reddedebilir.</string>
+    <string name="life_sim_allow_result">İzin verildi: %1$s\nAndroid\'in reddettiği: %2$s\n\nUygulamanın kurulumunu yeniden deneyin. Yine olmazsa uygulamayı kişisel profilde tutun.</string>
+    <string name="life_sim_keep_personal">Kişisel profilde tut</string>
+    <string name="life_sim_keep_personal_text">SIM\'e bağlanan banka uygulamaları en iyi, SIM\'in bulunduğu kişisel profilde çalışır. %1$s uygulamasının kişisel kopyasını kullanın ve kendi parmak izi veya PIN kilidini açın. Shelter iş kopyasını dondurabilir, böylece ayağınıza dolanmaz.</string>
+    <string name="life_sim_freeze_copy">İş kopyasını dondur</string>
+    <string name="life_sim_why">Bu neden oluyor</string>
+    <string name="life_sim_why_desc">Shelter\'ın burada yapabildikleri ve yapamadıkları</string>
+    <string name="life_sim_why_text">Banka, SMS\'in hesabınıza bağlı SIM\'den çıktığını kontrol eder. Mesajı Mesajlar uygulaması üzerinden gönderen uygulamalar, \"SMS\'lerini kişisel Mesajlar uygulamasından gönder\" açıkken iş profilinden çalışabilir: mesaj kişisel Mesajlar uygulamanızda açılır ve gönder düğmesine siz basarsınız. SMS\'i kendisi gönderen uygulamalar iş profilinde SMS iznine ihtiyaç duyar. Shelter bu izni verebilir, ancak bazı telefonlar iş profillerine SMS\'i tamamen yasaklar ve Android, kendisinin yüklemediği uygulamalara SMS izinlerini vermez. Root olmadan bunu hiçbir şey değiştiremez. Bu durumda uygulamayı kişisel profilde tutun.</string>
+
+    <!-- Sürücü kurulumu -->
+    <string name="life_driver">Sürücülük ve kuryelik: sürücü kurulumu</string>
+    <string name="life_driver_intro">Araç çağırma ve teslimat uygulamaları çalışmaya devam etmeli, nerede olduğunuzu bilmeli ve yüksek sesle çalmalı. Bildirimlerini neyin durdurabileceğini görmek için bir uygulamaya dokunun.</string>
+    <string name="life_driver_none">İş profilinde henüz sürücü veya teslimat uygulaması yok. Kendi uygulamanızı Sürücü uygulaması ekle ile ekleyin.</string>
+    <string name="life_driver_check_desc">Yolculuk ve sipariş isteklerini neyin durdurabileceğini kontrol edin</string>
+    <string name="life_driver_add">Sürücü uygulaması ekle</string>
+    <string name="life_driver_add_desc">İş aldığınız herhangi bir iş uygulaması</string>
+    <string name="life_driver_warning">Bazı platformlar, uygulamalarının klonlanmış veya ikinci bir kopyasında çalışan hesapları ya da iki telefonda kullanılan tek bir hesabı engeller. Her hesabı yalnızca tek bir yerde kullanın ve ikinci bir kopyaya güvenmeden önce platformun kurallarını okuyun.</string>
+    <string name="life_driver_awake">Dondurulmuş veya duraklatılmış değil</string>
+    <string name="life_driver_asleep">Dondurulmuş veya duraklatılmış: hiçbir şey alamaz</string>
+    <string name="life_driver_no_autofreeze">Shelter\'ın otomasyonu onu asla dondurmaz</string>
+    <string name="life_driver_autofreeze">Shelter\'ın otomasyonu onu dondurabilir (ekran kapalı, çıkınca, odak)</string>
+    <string name="life_driver_no_limit">Shelter\'da günlük sınır yok</string>
+    <string name="life_driver_limit">Shelter\'da günlük sınırı var</string>
+    <string name="life_driver_net">Arka planda internet</string>
+    <string name="life_driver_no_net">Yalnızca açıkken internet: bildirimler gelemez</string>
+    <string name="life_driver_notifications">Bildirimlere izin verildi</string>
+    <string name="life_driver_no_notifications">Bildirimlere izin verilmedi</string>
+    <string name="life_driver_notifications_unused">Bildirimler: bu uygulama kullanmıyor</string>
+    <string name="life_driver_location_always">Konum her zaman</string>
+    <string name="life_driver_location_open">Konum yalnızca açıkken</string>
+    <string name="life_driver_location">Konuma izin verildi</string>
+    <string name="life_driver_no_location">Konum yok</string>
+    <string name="life_driver_battery">Pil: kısıtlanmamış</string>
+    <string name="life_driver_no_battery">Pil tasarrufu bildirimlerini geciktirebilir</string>
+    <string name="life_driver_checklist_hint">Shelter\'ın düzeltebildikleri: uygulamayı uyandırmak, onu asla otomatik dondurmamak, Shelter\'ın sınırlarını kaldırmak, arka planda internete ve bildirimlere izin vermek ve Shizuku çalışıyorsa pil tasarrufunu kaldırmak. Her zaman konum ve istek sesini uygulamanın ayarlarından (Daha fazla) siz ayarlarsınız; Shizuku yoksa pili de.</string>
+    <string name="life_driver_battery_needs_shizuku">Pil tasarrufunu değiştirmek için Shizuku gerekli: Shizuku\'yu başlatın ve Shelter\'a izin verin</string>
+    <string name="life_driver_battery_failed">Shizuku pil tasarrufunu değiştiremedi: %1$s</string>
+    <string name="life_driver_fix">Düzeltilebilenleri düzelt</string>
+    <string name="life_driver_more">Daha fazla</string>
+    <string name="life_driver_open_location">Konum: Her zaman izin ver</string>
+    <string name="life_driver_open_battery">Pil: Kısıtlanmamış</string>
+    <string name="life_driver_open_sound">İstekleri için farklı bir ses</string>
+    <string name="life_driver_forget">Bu listeden çıkar</string>
+
+    <!-- Küçük ekip kiti -->
+    <string name="life_kit">Küçük ekip kurulum kiti</string>
+    <string name="life_kit_desc">Bir dükkân veya küçük ekip tek bir kit dosyasını paylaşır (WhatsApp, e-posta veya USB bellekle). İçinde iş uygulamaları ve birkaç kısıtlama vardır, başka hiçbir şey yoktur: sunucu yok, yönetici yok ve işletme sahibi telefonu asla görmez. İşten ayrılınca yalnızca kitin uygulamaları, verileriyle birlikte kaldırılır ve yalnızca kitin açtığı kısıtlamalar kalkar.</string>
+    <string name="life_kit_make">Ekibiniz için kit hazırla</string>
+    <string name="life_kit_make_desc">İş uygulamalarını ve kısıtlamaları seçin, küçük bir dosya kaydedin</string>
+    <string name="life_kit_import">Kit içe aktar</string>
+    <string name="life_kit_import_desc">İşvereninizin gönderdiği uygulamaları ve kısıtlamaları kurun</string>
+    <string name="life_kit_name">Kitin adı</string>
+    <string name="life_kit_name_hint">Örneğin dükkânın adı</string>
+    <string name="life_kit_apps_title">Kitin uygulamaları</string>
+    <string name="life_kit_restrictions">İş profilindeki kısıtlamalar:</string>
+    <string name="life_kit_save">Dosyayı kaydet</string>
+    <string name="life_kit_saved">Kaydedildi. Dosyayı ekibinize gönderin; herkes onu Shelter\'da, Gündelik yardımcılar bölümünde içe aktarır.</string>
+    <string name="life_kit_invalid">Bu dosya, Shelter\'ın kullanabileceği bir ekip kiti değil:\n%1$s</string>
+    <string name="life_kit_import_confirm">\"%1$s\" kiti kurulsun mu? Bu uygulamalar iş profiline eklenir:</string>
+    <string name="life_kit_import_note">Kişisel profilinizde zaten olan uygulamalar kopyalanır; diğerleri iş profilindeki mağazada açılır. Telefonunuza başka hiç kimse erişim kazanmaz.</string>
+    <string name="life_kit_import_yes">Kur</string>
+    <string name="life_kit_active">Kit: %1$s</string>
+    <plurals name="life_kit_apps">
+        <item quantity="one">%1$d uygulama</item>
+        <item quantity="other">%1$d uygulama</item>
+    </plurals>
+    <string name="life_kit_missing">Yüklenecek %1$d uygulama kaldı</string>
+    <string name="life_kit_install">Eksik uygulamaları yükle</string>
+    <string name="life_kit_store">Mağazada aç (iş profili)</string>
+    <string name="life_kit_leave">Bu işten ayrıldım</string>
+    <string name="life_kit_leave_desc">Kitin uygulamalarını ve verilerini iş profilinden kaldırır</string>
+    <string name="life_kit_leave_confirm">\"%1$s\" kitinin bu uygulamaları tüm verileriyle (sohbetler, dosyalar, içlerindeki hesaplar) iş profilinden kaldırılsın mı?\n%2$s\n\nSaklamak istediğiniz her şeyi önce dışa aktarın.</string>
+    <string name="life_kit_leave_none">\"%1$s\" kitinden çıkılsın mı? Hiçbir uygulama kaldırılmaz, yalnızca kitin açtığı kısıtlamalar kalkar.</string>
+    <string name="life_kit_leave_kept">Kitten önce de iş profilinde oldukları için tutuldu:\n%1$s</string>
+    <string name="life_kit_kept">tutuldu: kitten önce de buradaydı</string>
+    <string name="life_kit_leave_continue">Devam et</string>
+    <string name="life_kit_leave_sure">Bu geri alınamaz.</string>
+    <string name="life_kit_leave_yes">Kaldır</string>
+    <string name="life_kit_left">Kitin uygulamaları kaldırılıyor. Android onay isterse, iş profilinden gelen bir bildirim soruyu açar.</string>
+    <string name="life_kit_left_none">Kitten çıktınız. Kısıtlamaları kalktı; hiçbir uygulama kaldırılmadı.</string>
+    <string name="life_kit_removed_title">%1$s kaldırıldı</string>
+    <string name="life_kit_removed_desc">Çıktığınız ekip kitine aitti.</string>
+    <string name="life_kit_confirm_title">%1$s donduruldu ve boşaltıldı</string>
+    <string name="life_kit_confirm_desc">Çıktığınız ekip kitine aitti. Tamamen kaldırmak için buraya dokunun (Android onay ister).</string>
+
+    <!-- Oyunlar -->
+    <string name="life_games">İki alanda da olan oyunlar</string>
+    <string name="life_games_both">Kişisel profilde de var: hangi Google hesabına kaydettiğini kontrol edin</string>
+    <string name="life_games_none">İki alanda da yüklü bir oyun yok.</string>
+    <string name="life_games_desc">İkinci bir oyun hesabı, kendi Google hesabıyla iş profilinde olmalı. İki kopya da aynı Play Games hesabını kullanırsa tek bir bulut kaydını paylaşır ve birbirinin üzerine yazar.</string>
+    <string name="life_games_text">%1$s oyununun iki kopyası da aynı Play Games hesabına kaydedebilir. İki ayrı ilerleme dosyası tutmak için:\n\n1. İş profiline ikinci bir Google hesabı ekleyin (iş profilinin Ayarlar uygulaması, Hesaplar, Hesap ekle).\n2. İş kopyasını açın ve Play Games sorduğunda o hesabı seçin.\n3. Aynı oyun hesabıyla asla iki tarafta da oturum açmayın.</string>
+    <string name="life_games_open_settings">İş ayarlarını aç</string>
+
+    <!-- Aileler -->
+    <string name="life_families">Aileler</string>
+    <string name="life_parents_clash">Google\'ın ebeveyn denetimleri ve Shelter</string>
+    <string name="life_parents_clash_desc">Neden birlikte çalışmazlar, bunun yerine ne kullanılır</string>
+    <string name="life_parents_clash_text">Google\'ın cihaz üzerindeki ebeveyn denetimleri (Family Link), telefonda bir iş profili varken çalışmayı reddeder. Shelter\'ın iş profiline ihtiyacı var, bu yüzden ikisi birlikte kullanılamaz.\n\nBunun yerine Shelter\'ın yalnızca bu telefonda çalışan kendi çocuk kurulumu var:\n- Çocuk modu: yalnızca izin verdiğiniz uygulamalar; moddan çıkmak için parmak iziniz veya ekran kilidiniz gerekir.\n- Her uygulama için günlük süre ve Daha fazla süre iste: çocuğunuz ister, siz aynı telefonda onaylarsınız.\n- Gece kapalı saatler.\n- Shizuku ile kişisel uygulamalar için de sınırlar ve uyku vakti.\n\nYapmadıkları: kendi telefonunuzdan uzaktan kontrol yok ve bu sayfadan web filtresi yok.</string>
+    <string name="life_kids_setup">Çocuk modunu kur</string>
+    <string name="life_kids_setup_desc">İzin verilen uygulamalar, günlük süre, gece kapalı saatler</string>
+    <string name="life_kids_allowed">Çocuğunuzun kullanabileceği uygulamalar</string>
+    <string name="life_kids_hidden">Telefon çocuğunuzdayken gizlenecek uygulamalar</string>
+    <string name="life_kids_daily">İzin verilen her uygulama için günlük süre</string>
+    <string name="life_kids_no_limit">Günlük sınır yok</string>
+    <string name="life_kids_downtime">Gece kapalı saatler</string>
+    <string name="life_kids_downtime_set">Saatleri seçin</string>
+    <string name="life_kids_downtime_none">Kapalı saat yok</string>
+    <string name="life_kids_downtime_from">Kapalı saatlerin başlangıcı</string>
+    <string name="life_kids_downtime_to">Kapalı saatlerin bitişi</string>
+    <string name="life_kids_mode_name">Çocuklar</string>
+    <string name="life_everyday_mode_name">Gündelik</string>
+    <string name="life_kids_ready">Çocuk modu hazır</string>
+    <string name="life_kids_ready_text">Telefonu verirken bu moda geçin. Moddan çıkmak için parmak iziniz veya ekran kilidiniz gerekir; bu sırada Shelter da kilitli kalır.</string>
+    <string name="life_kids_ready_downtime">İzin verilen uygulamalar, kapalı saatler için Otomatik Dondur listesine eklendi.</string>
+    <string name="life_kids_switch_now">Şimdi geç</string>
+    <string name="life_kids_time">Ekran süresi ve Daha fazla süre iste</string>
+    <string name="life_kids_time_desc">Günlük sınırlar, günlük açılış, kişisel uygulamalar</string>
+
+    <!-- Daha fazla süre iste -->
+    <string name="life_more_tap">Daha fazla süre istemek için dokunun.</string>
+    <string name="life_more_tap_page">Daha fazla süre vermek için dokunun.</string>
+    <string name="life_more_title">%1$s için daha fazla süre</string>
+    <string name="life_more_minutes">%1$d dakika daha</string>
+    <plurals name="life_more_opens">
+        <item quantity="one">%1$d açılış daha</item>
+        <item quantity="other">%1$d açılış daha</item>
+    </plurals>
+    <string name="life_more_parent">%2$s için %1$s verilsin mi?</string>
+    <string name="life_more_granted">%2$s için bugünlük %1$s</string>
+    <string name="life_more_refused">Onaylanmadı</string>
+    <string name="life_more_no_lock">Ebeveyn, telefonun parmak izi veya ekran kilidiyle onay verir, ancak bu telefonda ikisi de yok. Önce bir ekran kilidi ayarlayın.</string>
+    <string name="life_more_desc">Bir uygulama sınırına ulaştığında, bildiriminde Daha fazla süre iste seçeneği çıkar: ek süre telefonun parmak izi veya ekran kilidiyle onaylanır ve yalnızca bugün için geçerlidir.</string>
+    <string name="life_more_change_limit">Sınırı değiştir</string>
+    <string name="life_more_extra_today">Bugün ek %1$s</string>
+
+    <!-- Günlük açılış -->
+    <string name="life_opens">Günlük açılış</string>
+    <plurals name="life_opens_a_day">
+        <item quantity="one">Günde %1$d açılış</item>
+        <item quantity="other">Günde %1$d açılış</item>
+    </plurals>
+    <string name="life_opens_today">bugün %1$d / %2$d</string>
+    <string name="life_opens_none_left">Bugün açılış hakkı kalmadı.</string>
+    <string name="life_opens_add">Açılış sınırı ekle</string>
+    <string name="life_opens_add_desc">Bir uygulamaya dakika yerine günde belirli sayıda açılış hakkı verin</string>
+    <string name="life_opens_for">%1$s için günlük açılış</string>
+    <string name="life_opens_remove">Açılış sınırı yok</string>
+    <string name="life_opens_desc">Bir dakika içinde geri dönmek aynı ziyaret sayılır. Bir açılış fazlasında uygulama gece yarısına kadar duraklatılır. Günlük sınırlar gibi kullanım erişimi gerekir.</string>
+    <string name="life_opens_last_title">%1$s: bugünkü son açılış</string>
+    <string name="life_opens_last_desc">Bugün son kez açılıyor. İyi değerlendirin.</string>
+    <string name="life_opens_reached_title">%1$s: bugün açılış hakkı kalmadı</string>
+    <plurals name="life_opens_reached_desc">
+        <item quantity="one">Bugün %1$d açılış hakkı vardı ve gece yarısına kadar duraklatıldı.</item>
+        <item quantity="other">Bugün %1$d açılış hakkı vardı ve gece yarısına kadar duraklatıldı.</item>
+    </plurals>
+
+    <!-- Kişisel uygulamalar -->
+    <string name="life_p">Kişisel uygulamalar (Shizuku ile)</string>
+    <string name="life_p_desc">İş profili dışındaki uygulamalar için günlük sınırlar ve uyku vakti. Shelter onları Shizuku aracılığıyla, sistemin kendi uygulama zamanlayıcılarıyla aynı şekilde duraklatır. Duraklatılan uygulamalar da Shizuku aracılığıyla geri gelir: Shizuku durursa (yeniden başlatmadan sonra), o yeniden çalışana kadar duraklatılmış kalırlar.</string>
+    <string name="life_p_shizuku_missing">Shizuku çalışmıyor</string>
+    <string name="life_p_shizuku_missing_desc">Kişisel uygulamaları duraklatmak için gerekli</string>
+    <string name="life_p_shizuku_text">Shelter iş profilini yönetir, ama kişisel uygulamalar üzerinde söz hakkı yoktur. Ücretsiz bir uygulama olan Shizuku, onları duraklatma yetkisini Shelter\'a ödünç verir. Shizuku\'yu yükleyin, başlatın (Kablosuz hata ayıklama veya bir bilgisayarla), sonra buraya dönün.</string>
+    <string name="life_p_shizuku_allow">Shelter\'ın Shizuku\'yu kullanmasına izin ver</string>
+    <string name="life_p_shizuku_allow_desc">Shizuku size bir kez sorar</string>
+    <string name="life_p_usage">Kullanım erişimi verin (kişisel)</string>
+    <string name="life_p_usage_desc">Kişisel uygulamaların süresini saymak için Shelter\'ın kişisel profilde de kullanım erişimine ihtiyacı var</string>
+    <string name="life_p_add">Kişisel uygulama için sınır ekle</string>
+    <string name="life_p_add_desc">Süresi dolunca uygulama günün geri kalanında duraklatılır</string>
+    <string name="life_p_bed">Kişisel uygulamalar için uyku vakti</string>
+    <plurals name="life_p_bed_on">
+        <item quantity="one">%1$s ile %2$s arası, %3$d uygulama</item>
+        <item quantity="other">%1$s ile %2$s arası, %3$d uygulama</item>
+    </plurals>
+    <string name="life_p_bed_off">Kapalı</string>
+    <string name="life_p_bed_set">Uygulamaları ve saatleri seçin</string>
+    <string name="life_p_bed_clear">Kapat</string>
+    <string name="life_p_bed_apps">Uyku vaktinde duraklatılan uygulamalar</string>
+    <string name="life_p_bed_from">Uyku vaktinin başlangıcı</string>
+    <string name="life_p_bed_to">Uyku vaktinin bitişi</string>
+    <string name="life_p_release">Tüm kişisel uygulamaları şimdi geri ver</string>
+    <string name="life_p_release_desc">Bugünün sınırlarını ve bu gecenin uyku vaktini bitirir</string>
+    <string name="life_p_reached_desc">Gece yarısına kadar duraklatıldı.</string>
+    <string name="life_p_needs_shizuku">Kişisel uygulamalar için Shizuku gerekli: Shizuku\'yu başlatın ve Shelter\'a izin verin</string>
+    <string name="life_p_protected">Bu uygulama asla duraklatılmaz (Shelter, Shizuku, Ayarlar, telefon, mesajlar veya ana ekran)</string>
+    <string name="life_p_bed_all_protected">Bu uygulamaların hiçbiri uyku vaktinde duraklatılamaz (Shelter, Shizuku, Ayarlar, telefon, mesajlar ve ana ekran uygulamaları asla duraklatılmaz). Hiçbir şey değiştirilmedi.</string>
+
+    <!-- Destekli alan -->
+    <string name="life_assisted">Yaşlı yakınlar: destekli alan</string>
+    <string name="life_assisted_setup">Destekli alan kur</string>
+    <string name="life_assisted_setup_desc">İş profilindeki bankacılık uygulamaları, ekran paylaşımına ve bağlantılardan gelen uygulamalara karşı güvende</string>
+    <string name="life_assisted_confirm">Değişecek olanlar:\n- İş profilinde bilinmeyen kaynaklardan (bağlantılar veya dosyalar) uygulama yüklenemez. Play Store orada uygulama yüklemeye ve güncellemeye devam eder, böylece bankacılık uygulamaları güncellemelerini almayı sürdürür.\n- İş uygulamalarında ekran görüntüsü veya ekran paylaşımı olmaz; böylece birini ekranını paylaşmaya ikna eden bir arayan, bankacılık uygulamalarından hiçbir şey göremez.\n- Shelter büyük simgeler ve daha az kart gösterir.\n\nZaten açık olan kilitler, destekli alan daha sonra kapatıldığında açık kalır. Önce bankacılık uygulamalarını iş profiline taşıyın.</string>
+    <string name="life_assisted_turn_on">Aç</string>
+    <string name="life_assisted_done">Destekli alan açık</string>
+    <string name="life_assisted_on">Destekli alan açık</string>
+    <string name="life_assisted_on_desc">Bilinmeyen kaynak yok, iş uygulamalarında ekran paylaşımı yok. Kapatmak için dokunun.</string>
+    <string name="life_assisted_repair">Kilitlerini yeniden aç</string>
+    <string name="life_assisted_repair_desc">Bazıları sonradan kapatıldı, örneğin Kilit ve güvenlik sayfasında</string>
+    <string name="life_assisted_off">Destekli alanı kapat</string>
+    <string name="life_assisted_off_confirm">İş profilinde bilinmeyen kaynaklara ve ekran görüntülerine yeniden izin verilsin mi? Destekli alandan önce açık olan veya ekip kitinin istediği kilitler açık kalır.</string>
+    <string name="life_assisted_desc">Dolandırıcılar, bankayı açarken insanlardan ekranlarını paylaşmalarını veya bir bağlantıdan uygulama yüklemelerini ister. Bankacılık uygulamaları iş profilinde ve bu kilitler açıkken ekran paylaşımı onlardan hiçbir şey göstermez ve yanlarına bağlantılardan uygulama yüklenemez. Play Store\'dan yükleme ve güncellemelere izin verilmeye devam eder, böylece bankacılık uygulamaları çalışmayı sürdürür.</string>
+    <string name="life_helper">Yardımcımı ara düğmesi</string>
+    <string name="life_helper_desc">Ana ekranda, güvendiğiniz bir kişiyi arayan büyük bir düğme</string>
+    <string name="life_helper_dialog">Düğme, numara yazılmış hâlde telefon uygulamasını açar; aramaya basmak yine de kullanan kişiye kalır.</string>
+    <string name="life_helper_name_hint">Ad (örneğin Ayşe)</string>
+    <string name="life_helper_number_hint">Telefon numarası</string>
+    <string name="life_helper_add">Ana ekrana ekle</string>
+    <string name="life_helper_added">Ana ekranda onaylayın</string>
+    <string name="life_helper_label">Ara: %1$s</string>
+    <string name="life_helper_default_name">yardımcım</string>
+    <string name="life_helper_bad_number">Bu bir telefon numarası değil</string>
+    <string name="life_helper_number_as_text">Numara sayı olarak geldi (--ei, --el veya bir JSON sayısı) ve baştaki sıfırı kaybetmiş olabilir. Metin olarak gönderin: --es number 07700900123 ya da bir JSON dizesi.</string>
+    <string name="life_helper_unsupported">Bu telefonun ana ekranı uygulamalardan düğme kabul etmiyor</string>
+
+    <!-- İşverenin profiline yer açma -->
+    <string name="life_room">İşvereninizin profiline yer açın</string>
+    <string name="life_room_intro">Bir telefonda tek bir iş profili olabilir. İşvereninizin uygulaması (Intune Company Portal ve diğerleri) buna ihtiyaç duyuyorsa önce Shelter\'ın gitmesi gerekir. Şunları sırayla yapın:</string>
+    <string name="life_room_list">İş uygulamalarının listesini kaydet</string>
+    <string name="life_room_list_desc">Bir metin dosyası. Daha sonra Plus sekmesi, Uygulamalar, \"İş profilini bir listeden yeniden kur\" onu geri okur</string>
+    <string name="life_room_file_name">shelter-is-uygulamalari.txt</string>
+    <!-- Dosyaya yazılır: burada kelime.kelime biçiminde metin olmasın -->
+    <string name="life_room_file_header"># Shelter iş profilinin uygulamaları. Shelter\'da: Plus sekmesi, Uygulamalar, \"İş profilini bir listeden yeniden kur\" bu dosyayı okur.</string>
+    <plurals name="life_room_saved">
+        <item quantity="one">%1$d uygulama kaydedildi</item>
+        <item quantity="other">%1$d uygulama kaydedildi</item>
+    </plurals>
+    <string name="life_room_files">Dosyaları kopyala, iş profilini kaldır</string>
+    <string name="life_room_files_desc">Kilit ve güvenlik sayfasında: önce dosyaları kurtarın, sonra iş profilini silin. Uygulama verileri kaybolur; uygulamaların izin verdiklerini önce dışa aktarın. Shelter\'ın ayarları: Araçlar sekmesi, Dışa aktar.</string>
+    <string name="life_room_private">Ya da Özel Alan kullan</string>
+    <string name="life_room_private_desc">Android 15 ve sonrası: işvereninizin profiliyle yan yana duran ikinci bir alan</string>
+    <string name="life_room_private_text">Android 15\'ten itibaren Ayarlar, Güvenlik ve gizlilik, Özel Alan size işvereninizin iş profiliyle birlikte var olabilen, kilitli ikinci bir alan sunar. Kendi uygulamaları ve kendi Google hesabı vardır; kilitlenebilir ve gizlenebilir. Shelter onu yönetmez, ancak kaydettiğiniz listedeki uygulamalar oraya yeniden yüklenebilir.\n\nHer telefon üreticisi henüz Özel Alan sunmuyor.</string>
+
+    <!-- Sayfanın üstü, bölümlerin durumu ve kısa metinler -->
+    <string name="life_lead">Aile, kişiler, takvimler ve sürücülük için küçük yardımcılar.</string>
+
+    <plurals name="life_contacts_status_n">
+        <item quantity="one">%d kişi kopyalandı</item>
+        <item quantity="other">%d kişi kopyalandı</item>
+    </plurals>
+    <string name="life_contacts_status_none">İkinci WhatsApp yalnızca seçtiklerinizi görsün</string>
+    <string name="life_busy_status">İş takvimlerinde sizi meşgul gösterir</string>
+    <string name="life_qs_status">İş dosyalarını Quick Share ile gönderin</string>
+    <plurals name="life_driver_status_n">
+        <item quantity="one">%d sürücü uygulaması</item>
+        <item quantity="other">%d sürücü uygulaması</item>
+    </plurals>
+    <string name="life_driver_status_none">Sürücü uygulamaları çalışsın, sesli çalsın</string>
+    <string name="life_kit_status_none">Küçük bir ekibin telefonlarını kurun</string>
+    <string name="life_games_status">Aynı oyunu iki hesapla oynayın</string>
+    <string name="life_families_status">Çocuk modu, sınırlar ve uyku vakti</string>
+    <string name="life_assisted_status">Bankacılık uygulamaları için güvenli alan</string>
+    <string name="life_room_status">İşiniz iş profilini gerektiriyorsa</string>
+
+    <string name="life_two_open_desc_short">İkinci bir WhatsApp, SMS kodları, ikinci bir numara</string>
+    <string name="life_contacts_auto_desc_short">Shelter\'ı açtığınızda değişiklikleri kopyalar, günde en fazla iki kez</string>
+    <string name="life_contacts_remove_desc_short">Kopyaları siler; kişisel rehberiniz kalır</string>
+    <string name="life_busy_auto_desc_short">Shelter\'ı açtığınızda değişiklikleri kopyalar, günde en fazla iki kez</string>
+    <string name="life_qs_toggle_short">Paylaşım menüsünde Quick Share</string>
+    <string name="life_qs_toggle_desc_short">İş uygulamaları tek adımda Quick Share ile dosya gönderebilir</string>
+    <string name="life_assisted_setup_desc_short">Banka uygulamaları ekran paylaşımına ve bağlantılara karşı güvende</string>
+    <string name="life_assisted_on_desc_short">Bilinmeyen kaynaklar ve iş uygulamalarında ekran paylaşımı engelli</string>
+    <string name="life_parents_clash_short">Google Family Link ve Shelter</string>
+    <string name="life_kids_time_short">Ekran süresi ve ek süre</string>
+    <string name="life_room_list_desc_short">İş profilini sonra yeniden kurmak için bir metin dosyası</string>
+    <string name="life_room_files_desc_short">Dosyalarınızı kurtarın, sonra iş profilini silin</string>
+    <string name="life_room_private_desc_short">İşvereninizin profili yanında ikinci bir alan</string>
+
+    <string name="life_check_fix">Düzeltilecekler:</string>
+    <string name="life_check_fine">Sorun yok:</string>
+    <string name="life_kit_list_missing">Yüklenecekler:</string>
+    <string name="life_kit_list_here">İş profilinde:</string>
+</resources>

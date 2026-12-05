@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus：功能群組「地區、設定與信任」 -->
+<resources>
+    <!-- ==== 頁面 ==== -->
+    <string name="guide_intro">依你的需要設定工作資料夾，確認手機能讓它正常運作，並看看 Shelter 本身做了什麼。</string>
+    <string name="guide_goal_section">設定</string>
+    <string name="guide_packs_section">國家與旅行</string>
+    <string name="guide_phone_section">你的手機</string>
+    <string name="guide_keep_section">兩個資料夾之間的共用</string>
+    <string name="guide_trust_section">信任</string>
+    <string name="guide_never">從未</string>
+    <string name="guide_unknown">不明</string>
+    <string name="guide_no_browser">沒有可開啟此連結的瀏覽器</string>
+    <string name="guide_loading">載入中…</string>
+    <string name="guide_lead">一步步依你的需要設定 Shelter。</string>
+    <string name="guide_status_none">尚未選擇目標</string>
+    <string name="guide_hero_continue">繼續</string>
+    <string name="guide_hero_choose">選擇目標</string>
+
+    <!-- ==== 依目標設定 ==== -->
+    <string name="guide_goal">依目標設定</string>
+    <string name="guide_goal_none">告訴 Shelter 這個資料夾的用途，取得對應的步驟</string>
+    <plurals name="guide_goal_progress">
+        <item quantity="other">%1$s：已完成 %2$d / %3$d 步</item>
+    </plurals>
+    <string name="guide_goal_help_desc">這個資料夾要做什麼用？取得對應的步驟，並看看哪些已完成</string>
+    <string name="guide_goal_intro">告訴 Shelter 工作資料夾的用途。你會得到一份簡短的步驟清單，顯示哪些已完成，其餘的輕觸一下就能完成。</string>
+    <string name="guide_goal_yours">你的目標</string>
+    <string name="guide_goal_choose">選擇目標</string>
+    <string name="guide_goal_choose_desc">你可以隨時更改，更改時不會復原任何設定</string>
+    <string name="guide_goal_steps">步驟</string>
+    <string name="guide_goal_done_of">已完成 %1$d / %2$d 步。輕觸即可選擇其他目標。</string>
+    <string name="guide_goal_change">輕觸即可選擇其他目標。</string>
+    <string name="guide_goal_hint">標有 • 的步驟沒有可勾選的項目：隨時想看再看就好。</string>
+    <string name="guide_goal_strict_on">完成：工作資料夾中的新應用程式現在一開始就會被拒絕使用相機、麥克風、位置和聯絡人（「新應用程式從嚴開始」）。你可以在「不信任的應用程式」中關閉這項功能。</string>
+    <string name="guide_goal_second">應用程式的第二個帳號</string>
+    <string name="guide_goal_second_desc">第二個 WhatsApp、Telegram 或遊戲，有自己的鍵盤和密碼</string>
+    <string name="guide_goal_untrusted">我不信任的應用程式</string>
+    <string name="guide_goal_untrusted_desc">讓它碰不到你的聯絡人、相片和位置</string>
+    <string name="guide_goal_kids">給孩子用的應用程式</string>
+    <string name="guide_goal_kids_desc">兒童模式、使用限制和就寢時間，還有專屬的鎖定</string>
+    <string name="guide_goal_work">工作</string>
+    <string name="guide_goal_work_desc">工作應用程式有自己的鎖定、上班時間和通知</string>
+    <string name="guide_goal_privacy">隱私</string>
+    <string name="guide_goal_privacy_desc">更少追蹤器、更少權限，還有私密的鍵盤</string>
+    <string name="guide_goal_explore">隨便看看</string>
+    <string name="guide_goal_explore_desc">先走幾步，看看工作資料夾能做什麼</string>
+
+    <!-- 目標的檢查清單 -->
+    <string name="guide_goal_lead">你要用工作資料夾做什麼？</string>
+    <string name="guide_goal_hero_change">更改目標</string>
+    <string name="guide_goal_next">下一步</string>
+    <string name="guide_goal_todo">尚未完成</string>
+    <string name="guide_goal_optional">選用</string>
+    <string name="guide_goal_done">已完成</string>
+    <plurals name="guide_goal_n_steps">
+        <item quantity="other">%d 步</item>
+    </plurals>
+    <string name="guide_goal_strict_on_short">已為你開啟：新應用程式無法使用相機、麥克風或位置</string>
+    <string name="guide_goal_optional_note">這些步驟沒有可勾選的項目，隨時想看再看就好。</string>
+
+    <string name="guide_step_dual">將應用程式克隆到工作資料夾</string>
+    <string name="guide_step_dual_desc">雙帳號：WhatsApp、Telegram 等應用程式，輕觸一下即可</string>
+    <string name="guide_step_apps">把應用程式放進工作資料夾</string>
+    <string name="guide_step_apps_desc">從個人應用程式克隆，或從應用程式商店安裝</string>
+    <string name="guide_step_codes">驗證碼</string>
+    <string name="guide_step_codes_desc">工作應用程式無法讀取簡訊：讓 Shelter 顯示你個人訊息中的驗證碼</string>
+    <string name="guide_step_codes_desc_short">Shelter 會顯示你個人訊息中的簡訊驗證碼</string>
+    <string name="guide_step_keyboard">工作資料夾中的鍵盤</string>
+    <string name="guide_step_keyboard_desc">你的個人鍵盤不會學習你在工作應用程式中輸入的內容。請在工作資料夾中開啟一個鍵盤。</string>
+    <string name="guide_step_keyboard_desc_short">在工作資料夾中開啟一個鍵盤</string>
+    <string name="guide_step_keyboard_now">使用中：%1$s</string>
+    <string name="guide_step_passwords">工作資料夾中的密碼管理工具</string>
+    <string name="guide_step_passwords_desc">也在工作資料夾中安裝你的密碼管理工具，然後在這裡選擇它</string>
+    <string name="guide_step_passwords_desc_short">把你的密碼管理工具也裝進工作資料夾</string>
+    <string name="guide_step_notify">通知</string>
+    <string name="guide_step_notify_desc">在手錶上、靜音的應用程式、記錄</string>
+    <string name="guide_step_battery">保持執行</string>
+    <string name="guide_step_battery_desc">讓訊息準時送達</string>
+    <string name="guide_step_quarantine">把應用程式隔離起來</string>
+    <string name="guide_step_quarantine_desc">隔離區：拒絕權限、僅在開啟時連網、離開後凍結</string>
+    <string name="guide_step_quarantine_desc_short">沒有權限，而且僅在開啟時連網</string>
+    <string name="guide_step_strict">新應用程式從嚴開始</string>
+    <string name="guide_step_strict_desc">新應用程式一開始就會被拒絕使用相機、麥克風、位置和聯絡人</string>
+    <string name="guide_step_usage">讓 Shelter 看到開著哪個工作應用程式</string>
+    <string name="guide_step_usage_desc">離開應用程式時要凍結它，就需要這項權限</string>
+    <string name="guide_step_trackers">尋找追蹤器</string>
+    <string name="guide_step_trackers_desc">哪些工作應用程式內含分析和廣告套件</string>
+    <string name="guide_step_kids">兒童模式</string>
+    <string name="guide_step_kids_desc">孩子可以使用的應用程式；只有你能退出</string>
+    <string name="guide_step_limits">使用限制和就寢時間</string>
+    <string name="guide_step_limits_desc">每天可用幾分鐘，以及夜間讓應用程式休眠</string>
+    <string name="guide_step_lock">工作應用程式的獨立鎖定</string>
+    <string name="guide_step_lock_desc">只能開啟工作資料夾的 PIN 或解鎖圖案</string>
+    <string name="guide_step_modes">上班時間</string>
+    <string name="guide_step_modes_desc">早上喚醒工作應用程式、晚上凍結它們的模式</string>
+    <string name="guide_step_modes_desc_short">工作應用程式早上喚醒、晚上凍結</string>
+    <string name="guide_step_filter">廣告與追蹤器過濾器</string>
+    <string name="guide_step_filter_desc">為工作應用程式封鎖已知的廣告和追蹤器位址</string>
+    <string name="guide_step_permissions">整個資料夾的權限開關</string>
+    <string name="guide_step_permissions_desc">一次對所有工作應用程式拒絕某項權限</string>
+    <string name="guide_step_self">看看 Shelter 本身做了什麼</string>
+    <string name="guide_step_self_desc">它的權限，以及每次連網的時間</string>
+    <!-- 「隨便看看」的步驟 -->
+    <string name="guide_step_freeze">凍結一個應用程式</string>
+    <string name="guide_step_freeze_desc">它會完全停止，直到你再次開啟。不會刪除任何東西。</string>
+    <string name="guide_step_freeze_how">在「工作」分頁中輕觸一個應用程式，然後選擇「凍結」。已凍結的應用程式無法執行，也無法傳送通知。隨時可以再次開啟。</string>
+    <string name="guide_step_freeze_open">開啟「工作」分頁</string>
+    <string name="guide_step_help">認識 Shelter 用語</string>
+    <string name="guide_step_help_desc">用白話說明凍結、暫停和模式是什麼意思</string>
+    <string name="guide_step_apps_how">在「個人」分頁中輕觸一個應用程式，即可將它複製到工作資料夾。副本的圖示上會有公事包。</string>
+    <string name="guide_step_apps_open">開啟「個人」分頁</string>
+    <string name="guide_step_apps_other">其他方式</string>
+
+    <!-- ==== 國家套組 ==== -->
+    <string name="guide_packs">國家與旅行套組</string>
+    <string name="guide_packs_desc">一鍵設定某些國家要求使用的應用程式，以及旅行用的應用程式</string>
+    <string name="guide_packs_desc_short">為某些國家或旅行所需的應用程式做好設定</string>
+    <string name="guide_packs_intro">套組會設定某個國家的人常被要求安裝的應用程式，讓它們待在工作資料夾中，並盡量減少它們能存取的東西。套組絕不會安裝或移除任何東西，而且你可以復原。</string>
+    <string name="guide_packs_lead">為某些國家要求使用的應用程式準備好的設定。</string>
+    <string name="guide_packs_countries">國家</string>
+    <string name="guide_packs_trips">旅行</string>
+    <plurals name="guide_pack_found">
+        <item quantity="other">工作資料夾中有 %1$d / %2$d 個應用程式</item>
+    </plurals>
+    <string name="guide_pack_found_custom_none">尚未選擇應用程式</string>
+    <plurals name="guide_pack_found_custom">
+        <item quantity="other">已選擇 %1$d 個應用程式</item>
+    </plurals>
+    <string name="guide_pack_applied_short">已設定</string>
+    <string name="guide_trip_on_short">旅行中</string>
+
+    <string name="guide_pack_ru">俄羅斯</string>
+    <string name="guide_pack_ru_desc">MAX、Gosuslugi 和 RuStore，與你的個人資料分開</string>
+    <string name="guide_pack_ru_text">適合需要使用 MAX、Gosuslugi 或 RuStore 的人。在工作資料夾中，這些應用程式看不到你個人的聯絡人、相片或應用程式。套組會拒絕它們存取聯絡人和位置，讓 MAX 的通話和通知保持正常，在你離開 Gosuslugi 和 RuStore 五分鐘後凍結它們，並確認工作資料夾中沒有 VPN（你個人資料夾中的 VPN 不會作用於工作應用程式）。如果你願意，它還會把 VK 應用程式套件的分析服務加入 Shelter 的過濾器。</string>
+    <string name="guide_pack_cn">中國</string>
+    <string name="guide_pack_cn_desc">WeChat、Alipay 和反詐應用程式，權限一律拒絕</string>
+    <string name="guide_pack_cn_text">適合需要使用 WeChat（微信）、Alipay（支付寶）或「國家反詐中心」應用程式的人。在工作資料夾中，它們看不到你個人的聯絡人、相片或應用程式。套組會拒絕它們存取聯絡人和位置，在使用 Alipay 後凍結它，並讓反詐應用程式保持安裝但不起作用：已凍結、在隔離區中、所有權限都被拒絕。需要出示時，檢查圖塊會將它解凍十分鐘。</string>
+    <string name="guide_pack_cn_tile">從快速設定將反詐應用程式解凍十分鐘</string>
+    <string name="guide_pack_ir">伊朗</string>
+    <string name="guide_pack_ir_desc">Eitaa、Bale 和 Rubika，與你的個人資料分開</string>
+    <string name="guide_pack_ir_text">適合因銀行、學校或公共服務而需要使用 Eitaa、Bale 或 Rubika 的人。在工作資料夾中，它們看不到你個人的聯絡人、相片或應用程式。套組會拒絕它們存取聯絡人、位置、通話記錄和簡訊，讓 Eitaa 和 Bale 的訊息與通話保持正常，在使用 Rubika 後凍結它，並顯示工作資料夾中是否有 VPN 在執行。</string>
+    <string name="guide_pack_vn">越南：VNeID</string>
+    <string name="guide_pack_vn_desc">身分證應用程式，並檢查 NFC 和相機</string>
+    <string name="guide_pack_vn_text">適合需要使用 VNeID 的人。它會透過 NFC 讀取身分證上的晶片並拍照，因此套組會保留相機、檢查 NFC 是否正常、拒絕聯絡人、位置、麥克風和其他權限，並在使用後凍結 VNeID。Shelter 會依名稱尋找 VNeID；如果找不到，請在下方新增。</string>
+    <string name="guide_pack_gulf">阿聯與沙烏地阿拉伯</string>
+    <string name="guide_pack_gulf_desc">BOTIM、ToTok、UAE PASS、Tawakkalna、Absher</string>
+    <string name="guide_pack_gulf_text">適用於阿拉伯聯合大公國和沙烏地阿拉伯常用的通話和政府應用程式。通話應用程式保留通話和通知功能，但拿不到你的聯絡人（請用電話號碼新增聯絡人）和位置。政府應用程式在使用後會被凍結。</string>
+    <string name="guide_pack_trip_cn">中國旅行</string>
+    <string name="guide_pack_trip_cn_desc">旅行用的 WeChat、Alipay、DiDi 和 Amap，在家時休眠</string>
+    <string name="guide_pack_trip_cn_text">前往中國旅行用的應用程式。它們保留位置權限（用於地圖和叫車），但拿不到聯絡人，並在旅行開始前保持凍結。你可以自己開啟旅行，也可以讓 Shelter 在手機位於中國時自動開啟，回到家時自動關閉。</string>
+    <string name="guide_pack_trip">你自己的旅行</string>
+    <string name="guide_pack_trip_desc">你在國外需要的應用程式，適用任何國家</string>
+    <string name="guide_pack_trip_text">新增旅行時需要的應用程式並選擇國家。它們在家時保持凍結，手機到了那個國家就會喚醒。</string>
+
+    <string name="guide_role_messenger">通話和通知保持正常；拒絕聯絡人、位置和通話記錄</string>
+    <string name="guide_role_service">拒絕大部分權限；離開 5 分鐘後凍結</string>
+    <string name="guide_role_store">拒絕所有權限；離開 5 分鐘後凍結</string>
+    <string name="guide_role_id">保留相機和 NFC，其餘拒絕；離開 5 分鐘後凍結</string>
+    <string name="guide_role_inert">保留但不起作用：已凍結、在隔離區中、所有權限都被拒絕</string>
+    <string name="guide_role_travel">保留位置，拒絕聯絡人；旅行開始前保持休眠</string>
+
+    <string name="guide_pack_apps">應用程式</string>
+    <string name="guide_pack_in_work">在工作資料夾中</string>
+    <string name="guide_pack_frozen">已凍結</string>
+    <plurals name="guide_pack_refused">
+        <item quantity="other">已拒絕 %d 項權限</item>
+    </plurals>
+    <string name="guide_pack_clone">在你的個人資料夾中。輕觸即可將它克隆到工作資料夾。</string>
+    <string name="guide_pack_get">尚未安裝。輕觸即可從工作資料夾的應用程式商店取得。</string>
+    <string name="guide_pack_get_manual">尚未安裝。請從「工作」分頁中的應用程式商店安裝，然後再回來。</string>
+    <string name="guide_pack_extra">由你新增。%1$s</string>
+    <string name="guide_pack_extra_remove">要將這個應用程式移出套組嗎？它的設定會維持原樣。</string>
+    <string name="guide_pack_extra_remove_yes">移出</string>
+    <string name="guide_pack_add">新增其他應用程式</string>
+    <string name="guide_pack_add_desc">要加入這個套組的工作應用程式</string>
+    <string name="guide_pack_setup">設定</string>
+    <string name="guide_pack_apply">設定這些應用程式</string>
+    <string name="guide_pack_apply_again">重新設定</string>
+    <string name="guide_pack_apply_desc">為工作資料夾中找到的應用程式拒絕權限，並在使用後凍結</string>
+    <string name="guide_pack_applied_at">已於 %1$s 設定。新增應用程式後請再輕觸一次。</string>
+    <string name="guide_pack_apply_yes">設定</string>
+    <string name="guide_pack_opt_refuse">拒絕每個應用程式列出的權限</string>
+    <string name="guide_pack_opt_freeze">離開服務類應用程式 5 分鐘後凍結它們</string>
+    <string name="guide_pack_opt_trackers">將 VK 的分析服務加入過濾器的封鎖清單</string>
+    <string name="guide_pack_trackers_note">這些位址現在已在過濾器的封鎖清單中。廣告與追蹤器過濾器開啟時（「網路與廣告」），它們就會被封鎖。Android 會讓應用程式把過濾器當成 VPN，而有些政府應用程式遇到 VPN 就會拒絕執行。</string>
+    <string name="guide_pack_applied_none">工作資料夾中還沒有這個套組的任何應用程式。請先把它們放進去。</string>
+    <plurals name="guide_pack_applied">
+        <item quantity="other">已完成 %d 個應用程式的設定。</item>
+    </plurals>
+    <string name="guide_pack_undo">復原套組</string>
+    <string name="guide_pack_undo_desc">歸還權限，並恢復原本的凍結方式</string>
+    <string name="guide_pack_undo_confirm">套組中的應用程式會取回權限（它們可以再次要求）、離開隔離區，並恢復原本的凍結方式。要復原嗎？</string>
+    <string name="guide_pack_undo_yes">復原</string>
+    <string name="guide_pack_undone_none">已復原。工作資料夾中目前沒有這個套組的任何應用程式。</string>
+    <plurals name="guide_pack_undone">
+        <item quantity="other">已復原 %d 個應用程式</item>
+    </plurals>
+    <string name="guide_pack_usage">允許使用狀況存取權</string>
+    <string name="guide_pack_usage_desc">使用後凍結需要 Shelter 在工作資料夾中具備使用狀況存取權。輕觸即可允許。</string>
+    <string name="guide_pack_usage_desc_short">使用後凍結應用程式需要這項權限</string>
+
+    <string name="guide_pack_vpn">工作資料夾中的 VPN</string>
+    <string name="guide_vpn_none">工作資料夾中沒有 VPN</string>
+    <string name="guide_vpn_none_desc">工作應用程式直接使用你的網路。你在個人資料夾中執行的 VPN 不會作用於它們。</string>
+    <string name="guide_vpn_always_on">%1$s 是工作資料夾的永久連線 VPN</string>
+    <string name="guide_vpn_always_on_desc">遇到 VPN 就拒絕執行的應用程式會偵測到它。輕觸即可變更。</string>
+    <string name="guide_vpn_filter">Shelter 的廣告與追蹤器過濾器已開啟</string>
+    <string name="guide_vpn_filter_desc">Android 會讓應用程式把過濾器當成 VPN。如果某個應用程式拒絕執行，請關閉過濾器。輕觸即可開啟「網路與廣告」。</string>
+    <string name="guide_vpn_active">工作資料夾中有 VPN 正在執行</string>
+    <string name="guide_vpn_active_desc">遇到 VPN 就拒絕執行的應用程式會偵測到它。輕觸即可開啟工作資料夾的設定。</string>
+
+    <string name="guide_pack_id_check">NFC 和相機</string>
+    <string name="guide_nfc_none">這支手機沒有 NFC</string>
+    <string name="guide_nfc_none_desc">在這支手機上，應用程式無法讀取你身分證上的晶片。</string>
+    <string name="guide_nfc_off">NFC 已關閉</string>
+    <string name="guide_nfc_off_desc">讀取身分證前請先開啟。輕觸即可開啟該設定。</string>
+    <string name="guide_nfc_ok">NFC 已開啟</string>
+    <string name="guide_nfc_ok_desc">應用程式要求時，將卡片貼近手機背面。</string>
+    <string name="guide_camera_blocked">工作資料夾中的相機已被封鎖</string>
+    <string name="guide_camera_blocked_desc">應用程式需要相機來拍照。輕觸即可開啟工作資料夾的隱私設定。</string>
+    <string name="guide_camera_refused">應用程式的相機權限已被拒絕</string>
+    <string name="guide_camera_refused_desc">請在應用程式的權限中重新允許。</string>
+    <string name="guide_camera_ok">可以使用相機</string>
+
+    <string name="guide_trip_section">旅行</string>
+    <string name="guide_trip_intro">旅行用的應用程式在家時會保持凍結。你可以自己開啟或關閉旅行，也可以讓 Shelter 依行動網路所在的國家自動切換，它每隔幾小時會檢查一次。</string>
+    <string name="guide_trip_now">旅行中</string>
+    <string name="guide_trip_now_desc">旅行用的應用程式已喚醒</string>
+    <string name="guide_trip_auto">自動切換</string>
+    <string name="guide_trip_auto_desc">在 %1$s 時開啟，回到家（%2$s）時關閉</string>
+    <string name="guide_trip_country">旅行國家</string>
+    <string name="guide_trip_home">家</string>
+    <string name="guide_trip_home_desc">%1$s。行動網路目前位於：%2$s</string>
+    <string name="guide_trip_code_hint">兩個字母，例如 cn</string>
+    <string name="guide_trip_country_first">請先選擇旅行國家。</string>
+    <string name="guide_trip_started_title">%1$s：旅行開始了</string>
+    <string name="guide_trip_started_desc">手機已在旅行國家。旅行用的應用程式現在已喚醒。</string>
+    <string name="guide_trip_ended_title">%1$s：歡迎回家</string>
+    <string name="guide_trip_ended_desc">旅行用的應用程式已再次凍結。</string>
+
+    <!-- 檢查圖塊 -->
+    <string name="guide_tile">顯示應用程式 10 分鐘</string>
+    <string name="guide_inspect_section">檢查圖塊</string>
+    <string name="guide_inspect_intro">有人要求查看某個應用程式時，快速設定中的圖塊會在工作資料夾中將它解凍十分鐘並開啟。之後 Shelter 會再次凍結它。</string>
+    <string name="guide_inspect_app">圖塊顯示的應用程式</string>
+    <string name="guide_inspect_now">立即顯示</string>
+    <string name="guide_inspect_now_desc">將它解凍十分鐘並開啟</string>
+    <string name="guide_inspect_clear">從圖塊移除這個應用程式</string>
+    <string name="guide_inspect_add">將圖塊加入快速設定</string>
+    <string name="guide_inspect_add_desc">Android 會要求你確認</string>
+    <string name="guide_inspect_add_manual">新增圖塊的方法：下拉快速設定兩次，輕觸鉛筆圖示，然後將「顯示應用程式 10 分鐘」往上拖曳。</string>
+    <string name="guide_inspect_added_already">圖塊已在快速設定中</string>
+    <string name="guide_inspect_none">請先選擇圖塊要顯示的應用程式：Shelter 的「Plus」分頁 &gt;「設定指南」&gt;「國家與旅行套組」。</string>
+    <string name="guide_store_missing">工作資料夾中沒有可開啟此項目的應用程式商店或瀏覽器</string>
+
+    <!-- ==== 你的手機 ==== -->
+    <string name="guide_kill">我的手機會停止工作應用程式嗎？</string>
+    <string name="guide_kill_desc">整夜測試，以及適用於你手機的設定</string>
+    <string name="guide_a17">Android 17 檢查</string>
+    <string name="guide_a17_desc">Android 17 對工作資料夾的變更，在健康檢查中</string>
+    <string name="guide_settings">工作資料夾本身的設定</string>
+    <string name="guide_settings_desc">帳戶、鍵盤、通知、預設應用程式、儲存空間、Google</string>
+
+    <!-- 電池頁面 -->
+    <string name="battery_lead">確保工作應用程式的訊息準時送達。</string>
+    <string name="battery_status_ok">Shelter 可以在背景執行</string>
+    <string name="battery_status_bad">你的手機可能會停止 Shelter</string>
+    <string name="battery_hero_fix">允許</string>
+    <string name="battery_open_work_apps_desc_short">「工作」分頁：輕觸應用程式 &gt;「管理」&gt;「系統應用程式資訊」</string>
+
+    <!-- 整夜測試 -->
+    <string name="guide_kt_section">整夜測試</string>
+    <string name="guide_kt_intro">Shelter 會在八小時內每半小時在兩個資料夾中各執行一次小檢查，並記下手機讓每次檢查延遲了多久。照常使用手機，早上再來這裡查看。</string>
+    <string name="guide_kt_start">開始整夜測試</string>
+    <string name="guide_kt_start_desc">每個資料夾檢查 16 次，約 8 小時</string>
+    <string name="guide_kt_start_confirm">像平常晚上一樣放著手機，關閉螢幕。測試結束前請勿暫停工作資料夾。完成時會有通知告訴你。</string>
+    <string name="guide_kt_start_yes">開始</string>
+    <string name="guide_kt_started">測試進行至 %1$s</string>
+    <string name="guide_kt_running">進行至 %1$s</string>
+    <string name="guide_kt_running_desc">目前的結果：</string>
+    <string name="guide_kt_stop">停止測試</string>
+    <string name="guide_kt_personal">個人資料夾</string>
+    <string name="guide_kt_work">工作資料夾</string>
+    <string name="guide_kt_work_none">沒有來自工作資料夾的結果</string>
+    <string name="guide_kt_none_due">還沒到任何檢查的時間</string>
+    <string name="guide_kt_none_ran">尚未執行任何檢查</string>
+    <string name="guide_kt_none_counts">沒有結果：每次檢查時手機都處於關機或重新啟動中</string>
+    <plurals name="guide_kt_missed">
+        <item quantity="other">%2$d 次檢查中有 %1$d 次從未執行：手機停止了 Shelter</item>
+    </plurals>
+    <plurals name="guide_kt_late">
+        <item quantity="other">%2$d 次檢查中有 %1$d 次延遲執行，最多延遲 %3$d 分鐘</item>
+    </plurals>
+    <plurals name="guide_kt_fine">
+        <item quantity="other">全部 %1$d 次檢查都準時執行（最多延遲 %2$d 分鐘）</item>
+    </plurals>
+    <plurals name="guide_kt_detail">
+        <item quantity="other">%2$d 次檢查中有 %1$d 次執行，平均延遲 %3$d 分鐘</item>
+    </plurals>
+    <plurals name="guide_kt_off">
+        <item quantity="other">有 %1$d 次檢查遇上手機重新啟動，不列入計算</item>
+    </plurals>
+    <string name="guide_kt_inexact">Shelter 在這裡無法使用精確鬧鐘，所以 Android 可能會讓檢查延後最多 20 分鐘。</string>
+    <string name="guide_kt_work_worse">工作應用程式的表現比個人應用程式差。手機會把工作資料夾分開處理：請給工作應用程式相同的電池設定，工作資料夾本身的設定中也要一併設定。</string>
+    <string name="guide_kt_fix">你的 %1$s 需要變更的設定：</string>
+    <string name="guide_kt_done_title">整夜測試已完成</string>
+    <string name="guide_kt_done_desc">開啟 Shelter 的「Plus」分頁 &gt;「設定指南」&gt;「我的手機會停止工作應用程式嗎？」即可查看結果。</string>
+    <string name="guide_kt_work_battery">工作資料夾的電池設定</string>
+    <string name="guide_kt_work_battery_short">工作資料夾電池設定</string>
+    <string name="guide_kt_work_battery_desc">工作資料夾本身的「可在背景執行的應用程式」清單</string>
+
+    <!-- Android 17（在健康檢查中） -->
+    <string name="guide_a17_section">Android 17</string>
+    <string name="guide_a17_not_yet">你的手機執行的是 Android %1$s。升級到 Android 17 後，這些檢查才有意義。</string>
+    <string name="guide_a17_lan">區域網路權限</string>
+    <string name="guide_a17_lan_none">沒有工作應用程式要求連線到你家用網路上的裝置</string>
+    <plurals name="guide_a17_lan_ok">
+        <item quantity="other">要求連線到你家用網路的 %1$d 個工作應用程式都已獲准</item>
+    </plurals>
+    <string name="guide_a17_lan_missing">這些工作應用程式要求連線到你家用網路上的裝置（印表機、電視、攝影機），但未獲准：%1$s。輕觸即可開啟第一個應用程式的權限。</string>
+    <string name="guide_a17_localhost">透過「localhost」跨資料夾通訊的應用程式</string>
+    <string name="guide_a17_localhost_desc">Android 17 不再允許一個資料夾中的應用程式，連線到另一個資料夾的應用程式在這支手機上執行的伺服器。如果某個分享應用程式無法再連線，請改用 Shelter 的「檔案」和「傳送到」。輕觸即可開啟「檔案」。</string>
+    <string name="guide_a17_certs">你自己伺服器的憑證</string>
+    <string name="guide_a17_certs_none">工作資料夾中沒有新增任何憑證</string>
+    <plurals name="guide_a17_certs_some">
+        <item quantity="other">工作資料夾中新增了 %d 個憑證。為 Android 17 建構的應用程式會更嚴格地檢查憑證；如果某個應用程式無法再連線到你自己的伺服器，請在該應用程式中尋找信任它的設定。</item>
+    </plurals>
+    <string name="guide_a17_app_lock">Android 內建的應用程式鎖定</string>
+    <string name="guide_a17_app_lock_on">透過 Shelter 開啟工作應用程式前，Shelter 會要求你解鎖。較新手機的系統應用程式鎖定可以鎖定個別應用程式；兩者可以一起使用。</string>
+    <string name="guide_a17_app_lock_off">較新的手機本身就能鎖定個別應用程式。透過 Shelter 開啟的工作應用程式，也可以使用 Shelter 自己的鎖定：「設定」&gt;「鎖定」。</string>
+    <string name="guide_a17_targets">為 Android 17 建構的應用程式</string>
+    <plurals name="guide_a17_targets_some">
+        <item quantity="other">有 %d 個工作應用程式是為 Android 17 建構的：這些變更會完全適用於它們。</item>
+    </plurals>
+
+    <!-- 工作資料夾本身的設定 -->
+    <string name="guide_settings_intro">每一列都會開啟工作資料夾自己的設定畫面，即使手機隱藏這些畫面或讓它們變成灰色也一樣。</string>
+    <string name="guide_settings_lead">開啟工作資料夾自己的設定畫面。</string>
+    <string name="guide_settings_you">帳戶與安全性</string>
+    <string name="guide_settings_apps">應用程式</string>
+    <string name="guide_settings_privacy">隱私與存取權</string>
+    <string name="guide_settings_everything">其他所有設定</string>
+    <string name="guide_settings_note">如果某一列開啟了錯誤的畫面，表示你的手機沒有工作資料夾版本的該畫面；這時 Shelter 會開啟工作資料夾的主要設定。</string>
+    <string name="guide_settings_missing">這支手機沒有工作資料夾的這個畫面</string>
+    <string name="guide_screen_accounts">帳戶</string>
+    <string name="guide_screen_accounts_desc">工作資料夾的帳戶及其同步</string>
+    <string name="guide_screen_google">Google</string>
+    <string name="guide_screen_google_desc">工作資料夾的 Google 設定（如果有 Google）</string>
+    <string name="guide_screen_passwords">密碼與自動填入</string>
+    <string name="guide_screen_passwords_desc">由哪個密碼管理工具在工作應用程式中自動填入</string>
+    <string name="guide_screen_lock">工作鎖定</string>
+    <string name="guide_screen_lock_desc">工作資料夾專用的 PIN 或解鎖圖案</string>
+    <string name="guide_screen_apps">所有工作應用程式</string>
+    <string name="guide_screen_apps_desc">每個工作應用程式的應用程式資訊、儲存空間和權限</string>
+    <string name="guide_screen_defaults">預設應用程式</string>
+    <string name="guide_screen_defaults_desc">工作資料夾中的瀏覽器和其他預設應用程式</string>
+    <string name="guide_screen_keyboard">鍵盤</string>
+    <string name="guide_screen_keyboard_desc">工作資料夾中已開啟的鍵盤</string>
+    <string name="guide_screen_notifications">通知</string>
+    <string name="guide_screen_notifications_desc">工作應用程式的通知設定</string>
+    <string name="guide_screen_storage">儲存空間</string>
+    <string name="guide_screen_storage_desc">工作資料夾使用了多少空間</string>
+    <string name="guide_screen_battery">電池最佳化</string>
+    <string name="guide_screen_battery_desc">哪些工作應用程式可以在背景執行</string>
+    <string name="guide_screen_location">位置</string>
+    <string name="guide_screen_location_desc">工作應用程式的位置存取權</string>
+    <string name="guide_screen_privacy">隱私權</string>
+    <string name="guide_screen_privacy_desc">工作資料夾的隱私設定</string>
+    <string name="guide_screen_usage">使用狀況存取權</string>
+    <string name="guide_screen_usage_desc">可以查看你使用哪些應用程式的工作應用程式</string>
+    <string name="guide_screen_listeners">通知存取權</string>
+    <string name="guide_screen_listeners_desc">可以讀取通知的工作應用程式（手錶應用程式）</string>
+    <string name="guide_screen_connected">已連結的工作和個人應用程式</string>
+    <string name="guide_screen_connected_desc">允許跨資料夾通訊的應用程式</string>
+    <string name="guide_screen_profile">工作資料夾設定</string>
+    <string name="guide_screen_profile_desc">工作資料夾本身的頁面，包含工作日曆等共用開關</string>
+    <string name="guide_screen_profile_desc_short">它自己的頁面，有工作日曆等開關</string>
+    <string name="guide_screen_home">所有設定</string>
+    <string name="guide_screen_home_desc">工作資料夾的「設定」應用程式</string>
+
+    <!-- ==== 防止共用設定失效 ==== -->
+    <string name="guide_keep">防止共用設定失效</string>
+    <string name="guide_keep_desc">Shelter 每天會檢查一次日曆共用、已連結的應用程式和工作小工具，如果系統把它們取消了，就重新設定。你用 Shelter 自己的開關所做的變更，會保留為你的新選擇。</string>
+    <string name="guide_keep_short">保持共用正常</string>
+    <string name="guide_keep_desc_short">Android 取消日曆、小工具和應用程式共用時，自動恢復</string>
+    <string name="guide_keep_kept">已保留：%1$s</string>
+    <string name="guide_keep_kept_nothing">目前沒有任何共用，所以沒有需要保留的項目。</string>
+    <string name="guide_keep_calendar_all">所有應用程式的日曆</string>
+    <plurals name="guide_keep_kept_calendar">
+        <item quantity="other">%1$d 個應用程式的日曆</item>
+    </plurals>
+    <plurals name="guide_keep_kept_connected">
+        <item quantity="other">%1$d 個已連結的應用程式</item>
+    </plurals>
+    <plurals name="guide_keep_kept_widgets">
+        <item quantity="other">%1$d 個工作應用程式的小工具</item>
+    </plurals>
+    <string name="guide_keep_last">上次檢查：%1$s</string>
+    <string name="guide_keep_check">立即檢查</string>
+    <string name="guide_keep_check_desc">恢復所有缺少的項目</string>
+    <string name="guide_keep_all_fine">一切都還在原位。</string>
+    <string name="guide_keep_remember">保留目前的共用設定</string>
+    <string name="guide_keep_remember_desc">在你刻意變更共用設定之後使用</string>
+    <string name="guide_keep_remember_confirm">Shelter 會完全按照目前的狀態保留共用設定，並忘記之前保留的內容。之後，你刻意關閉的項目就不會再被恢復。</string>
+    <string name="guide_keep_remember_yes">保留這個</string>
+    <string name="guide_keep_calendar_off">「顯示工作日曆活動」已關閉</string>
+    <string name="guide_keep_calendar_off_short">工作日曆活動已隱藏</string>
+    <string name="guide_keep_calendar_off_desc">只有你能開啟它。輕觸即可開啟工作資料夾的設定。</string>
+    <string name="guide_keep_not_connected">%1$s 已不再連結</string>
+    <string name="guide_keep_not_connected_desc">只有你能重新連結它。輕觸即可開啟它的頁面。</string>
+    <string name="guide_keep_log">Shelter 恢復過的項目</string>
+    <plurals name="guide_keep_log_desc">
+        <item quantity="other">目前為止 %1$d 次</item>
+    </plurals>
+    <string name="guide_keep_restored_calendar_all">日曆：所有個人應用程式都能再次顯示工作活動</string>
+    <string name="guide_keep_restored_calendar">日曆：%1$s 可以再次顯示工作活動</string>
+    <string name="guide_keep_restored_connected">已連結的應用程式：%1$s 已再次獲准</string>
+    <string name="guide_keep_restored_widget">小工具：%1$s 可以再次放在你的主畫面上</string>
+    <string name="guide_keep_notify_title">Shelter 已恢復共用設定</string>
+    <string name="guide_keep_notify_hint">有刻意關閉的項目嗎？請前往 Shelter 的「Plus」分頁 &gt;「設定指南」&gt;「保留目前的共用設定」。</string>
+
+    <!-- ==== 信任 ==== -->
+    <string name="guide_report">回報應用程式的運作情況</string>
+    <string name="guide_report_desc">在工作資料夾中可以運作、無法運作或需要修正：將它加入 GitHub 上的清單</string>
+    <string name="guide_report_desc_short">告訴其他人它在工作資料夾中能否運作</string>
+    <string name="guide_report_pick">哪個應用程式？</string>
+    <string name="guide_report_how">它在工作資料夾中運作得如何？</string>
+    <string name="guide_report_works">可以運作</string>
+    <string name="guide_report_fails">無法運作</string>
+    <string name="guide_report_fix">修正後可以運作</string>
+    <string name="guide_report_note">發生了什麼事，或修正方法</string>
+    <string name="guide_report_note_hint">選填，一兩句話即可</string>
+    <string name="guide_report_preview">你的回報</string>
+    <string name="guide_report_preview_desc">「複製並開啟」：回報會複製到你的剪貼簿，GitHub 會開啟一份空白表單，讓你貼上。「開啟填好的表單」：比較快，但連結本身會把這段文字帶到 GitHub 和你的瀏覽器記錄中，即使你從未送出也一樣。無論哪種方式，只有在你到那裡送出後才會公開（你需要 GitHub 帳號）。</string>
+    <string name="guide_report_copy_open">複製並開啟</string>
+    <string name="guide_report_open_filled">開啟填好的表單</string>
+    <string name="guide_report_copied">已複製。請貼到 GitHub 上的表單中；第一行是標題。</string>
+    <string name="guide_translate">協助翻譯 Shelter Plus</string>
+    <string name="guide_translate_desc">它的翻譯是在機器協助下完成的：請幫忙修正你的語言版本</string>
+    <string name="guide_translate_desc_short">修正你的語言中由機器翻譯的文字</string>
+
+    <!-- Shelter Plus 本身做了什麼 -->
+    <string name="guide_self">Shelter Plus 本身做了什麼</string>
+    <string name="guide_self_desc">它的權限與用途，以及每次連網的時間</string>
+    <string name="guide_self_intro">Shelter 是你手機上的訪客，對工作資料夾擁有很大的權力。以下是它擁有的權限，以及它如何使用網路。</string>
+    <string name="guide_self_lead">Shelter 能在你的手機上做什麼，以及何時連網。</string>
+    <string name="guide_self_status_ask">只在你要求時連網</string>
+    <string name="guide_self_status_daily">每天連網一次，檢查更新</string>
+    <string name="guide_self_status_filter">為廣告過濾器和更新連網</string>
+    <string name="guide_self_online">連網</string>
+    <string name="guide_self_update">檢查更新</string>
+    <string name="guide_self_update_auto">每天一次，以及在你要求時；向 GitHub（api.github.com）查詢最新版本。上次：%1$s</string>
+    <string name="guide_self_update_manual">只在你要求時；向 GitHub（api.github.com）查詢最新版本。上次：%1$s</string>
+    <string name="guide_self_filter">廣告與追蹤器過濾器（工作資料夾）</string>
+    <string name="guide_self_filter_short">廣告與追蹤器過濾器</string>
+    <string name="guide_self_filter_on">開啟：將工作應用程式的查詢轉交給你網路的 DNS 伺服器（如果網路沒有，則使用 Quad9）。啟動以來已轉交：%1$d，已封鎖：%2$d</string>
+    <string name="guide_self_filter_off">關閉：Shelter 不會替工作應用程式進行任何查詢</string>
+    <string name="guide_self_nothing_else">沒有其他了</string>
+    <string name="guide_self_nothing_else_desc">沒有分析、沒有廣告，也不上傳當機資料。回報和記錄只有在你自己分享時才會離開手機。</string>
+    <string name="guide_self_nothing_else_desc_short">沒有分析、廣告或當機上傳。記錄只會送到你傳送的地方。</string>
+    <string name="guide_self_traffic">Shelter 使用的數據</string>
+    <string name="guide_self_personal">個人資料夾</string>
+    <string name="guide_self_work">工作資料夾</string>
+    <string name="guide_self_bytes">已傳送 %1$s，已接收 %2$s</string>
+    <string name="guide_self_traffic_since">由 Android 自手機開機（%1$s）以來計算</string>
+    <string name="guide_self_history">記錄</string>
+    <string name="guide_self_history_on">記錄 Shelter 何時連網</string>
+    <string name="guide_self_history_on_desc">Shelter 每隔幾小時會記下兩個資料夾中它的數據計數器是否增加。記錄只留在手機上。</string>
+    <string name="guide_self_history_on_desc_short">記下 Shelter 使用數據的時間。清單只留在手機上。</string>
+    <string name="guide_self_history_empty">目前沒有記錄：自開始記錄以來，Shelter 都沒有連網。</string>
+    <string name="guide_self_row_personal">個人：%1$s 至 %2$s</string>
+    <string name="guide_self_row_work">工作：%1$s 至 %2$s</string>
+    <string name="guide_self_why">原因：%1$s</string>
+    <string name="guide_self_why_update">檢查更新</string>
+    <string name="guide_self_why_filter">過濾器的查詢</string>
+    <string name="guide_self_why_unknown">Shelter 不知道的原因（例如開啟你輕觸的連結）</string>
+    <string name="guide_self_permissions">權限</string>
+    <string name="guide_self_owner">工作資料夾的管理者</string>
+    <string name="guide_self_owner_desc">Shelter 建立並管理工作資料夾：它可以在那裡凍結應用程式、拒絕權限和設定規則。在你的個人資料夾中，它沒有這樣的權力。</string>
+    <string name="guide_self_owner_desc_short">它管理工作資料夾，但對你自己的應用程式沒有這種權力。</string>
+    <string name="guide_self_source">每項權限也都列在 GitHub 上 Shelter Plus 原始碼的 AndroidManifest.xml 中，並附有說明。</string>
+    <string name="guide_perm_on">已允許</string>
+    <string name="guide_perm_off">未允許</string>
+    <string name="guide_perm_state_both">個人資料夾：%1$s · 工作資料夾：%2$s</string>
+    <string name="guide_perm_state_personal_on">已允許</string>
+    <string name="guide_perm_state_personal_off">未允許</string>
+    <string name="guide_perm_other_why">%1$s，由 Shelter 的某項功能或程式庫使用</string>
+    <string name="guide_perm_internet">網路</string>
+    <string name="guide_perm_internet_why">只用於檢查更新，以及（如果你開啟）廣告與追蹤器過濾器的查詢</string>
+    <string name="guide_perm_network_state">查看網路狀態</string>
+    <string name="guide_perm_network_state_why">用來判斷 VPN 或 Wi-Fi 是否開啟，供網路設定和規則使用</string>
+    <string name="guide_perm_install">安裝應用程式</string>
+    <string name="guide_perm_install_why">用來將應用程式克隆到工作資料夾，以及安裝 Shelter 本身的更新</string>
+    <string name="guide_perm_delete">移除應用程式</string>
+    <string name="guide_perm_delete_why">在你要求時從工作資料夾移除應用程式</string>
+    <string name="guide_perm_calendar">日曆</string>
+    <string name="guide_perm_calendar_why">只用於日曆規則，它會讀取工作資料夾自己的日曆；在你使用時才會要求</string>
+    <string name="guide_perm_bluetooth">Bluetooth 裝置</string>
+    <string name="guide_perm_bluetooth_why">只用於裝置連線時觸發的規則；在你使用時才會要求</string>
+    <string name="guide_perm_nfc">NFC</string>
+    <string name="guide_perm_nfc_why">在你要求時，將 Shelter 連結寫入 NFC 標籤</string>
+    <string name="guide_perm_foreground">在背景執行</string>
+    <string name="guide_perm_foreground_why">讓兩個資料夾之間的連線、過濾器和監控程式持續執行，而且一定會顯示通知</string>
+    <string name="guide_perm_shortcut">主畫面捷徑</string>
+    <string name="guide_perm_shortcut_why">在 Android 7 上建立工作應用程式的捷徑</string>
+    <string name="guide_perm_all_files">所有檔案</string>
+    <string name="guide_perm_all_files_why">只在你允許時：用來在兩個資料夾之間移動、救援和同步檔案</string>
+    <string name="guide_perm_storage">檔案</string>
+    <string name="guide_perm_storage_why">在 Android 12 以下版本中，用於在兩個資料夾之間傳送的檔案</string>
+    <string name="guide_perm_media">相片和影片</string>
+    <string name="guide_perm_media_why">如果你開啟此功能，用來將工作資料夾的螢幕截圖和螢幕錄影複製到你的相簿</string>
+    <string name="guide_perm_overlay">顯示在其他應用程式上層</string>
+    <string name="guide_perm_overlay_why">只在你允許時：讓 Shelter 從背景開啟它的畫面</string>
+    <string name="guide_perm_usage">使用狀況存取權</string>
+    <string name="guide_perm_usage_why">只在你允許時：用來得知開著哪個工作應用程式，以便離開後凍結、使用限制和專注</string>
+    <string name="guide_perm_notifications">通知</string>
+    <string name="guide_perm_notifications_why">用於 Shelter 自己的訊息，以及讓它保持執行的那則通知</string>
+    <string name="guide_perm_boot">重新啟動後啟動</string>
+    <string name="guide_perm_boot_why">手機重新啟動後，重新設定計時器和排程</string>
+    <string name="guide_perm_biometric">指紋與人臉</string>
+    <string name="guide_perm_biometric_why">用於 Shelter 的選用鎖定，它使用手機本身的驗證；Shelter 永遠看不到你的指紋</string>
+    <string name="guide_perm_alarm">精確鬧鐘</string>
+    <string name="guide_perm_alarm_why">讓排程凍結和計時器在你選擇的時間準時執行</string>
+    <string name="guide_perm_apps">應用程式清單</string>
+    <string name="guide_perm_apps_why">部分手機（MIUI、MagicOS）把應用程式清單藏在這項權限後面；Shelter 需要它才能顯示你的應用程式</string>
+    <string name="guide_perm_shizuku">Shizuku</string>
+    <string name="guide_perm_shizuku_why">只在你使用 Shizuku 時：用於需要它的額外功能，例如不經提示直接克隆</string>
+</resources>

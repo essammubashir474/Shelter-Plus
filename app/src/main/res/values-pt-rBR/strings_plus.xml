@@ -5,7 +5,7 @@
     <!-- Plus tab -->
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
-    <string name="hub_status_unknown">Abra a aba Shelter uma vez para conectar ao perfil de trabalho.</string>
+    <string name="hub_status_unknown">Abra a aba Trabalho uma vez para conectar ao perfil de trabalho.</string>
     <string name="hub_status_apps">%1$d apps de trabalho, %2$d suspensos</string>
     <string name="hub_status_paused">%1$d pausados</string>
     <string name="hub_status_mode">Modo: %1$s</string>
@@ -23,19 +23,19 @@
     <string name="hub_modes">Modos</string>
     <string name="hub_modes_desc">Trabalho, fim de semana, crianças: grupos de apps que mudam juntos</string>
     <string name="hub_focus">Foco e tempo de tela</string>
-    <string name="hub_focus_desc">Limites, sessões de foco, hora de dormir, relatório semanal</string>
+    <string name="hub_focus_desc">Limites de tempo e aberturas, foco, hora de dormir, apps pessoais</string>
     <string name="hub_dual">Duas contas</string>
     <string name="hub_dual_desc">Uma segunda conta de WhatsApp, Telegram ou jogo</string>
     <string name="hub_notifications">Notificações</string>
-    <string name="hub_notifications_desc">No seu relógio, apps silenciados, histórico</string>
+    <string name="hub_notifications_desc">Resumo, resposta automática, chamadas, relógio, apps silenciados</string>
     <string name="hub_quarantine">Quarentena e privacidade</string>
     <string name="hub_quarantine_desc">Isole os apps em que você não confia</string>
     <string name="hub_work_settings">Configurações do perfil de trabalho</string>
     <string name="hub_work_settings_desc">Compartilhamento, privacidade, bloqueio, ferramentas</string>
     <string name="hub_network">Rede</string>
-    <string name="hub_network_desc">VPN, bloqueio, filtro de anúncios, uso de dados</string>
+    <string name="hub_network_desc">VPN, filtro de anúncios, listas de filtro, SafeSearch, uso de dados</string>
     <string name="hub_apps">Apps e instalação</string>
-    <string name="hub_apps_desc">Recriar, lojas de apps, apps padrão</string>
+    <string name="hub_apps_desc">Recriar, lojas de apps, atualizações, limpeza, bateria</string>
     <string name="hub_files">Arquivos</string>
     <string name="hub_files_desc">Sincronizar, enviar, mover, resgatar</string>
     <string name="hub_automation">Automação</string>
@@ -56,11 +56,17 @@
     <!-- Shared -->
     <string name="plus_none_chosen">Nenhum ainda</string>
     <string name="plus_and_more">e mais %1$d</string>
-    <string name="plus_no_work_apps">Ainda não há apps no perfil de trabalho. Clone alguns da aba Principal primeiro.</string>
+    <string name="plus_no_work_apps">Ainda não há apps no perfil de trabalho. Clone alguns da aba Pessoal primeiro.</string>
     <string name="plus_work_unreachable">O Shelter não consegue acessar o perfil de trabalho agora. Volte e abra esta página de novo.</string>
     <string name="plus_minutes_short">%1$d min</string>
     <string name="plus_hours_short">%1$d h</string>
     <string name="plus_hours_minutes_short">%1$d h %2$d min</string>
+    <string name="plus_just_now">agora mesmo</string>
+    <plurals name="plus_minutes_ago">
+        <item quantity="one">há %1$d minuto</item>
+        <item quantity="many">há %1$d minutos</item>
+        <item quantity="other">há %1$d minutos</item>
+    </plurals>
     <string name="plus_channel">Shelter Plus</string>
     <string name="plus_notifications_needed">As notificações estão desativadas</string>
     <string name="plus_notifications_needed_desc">Este recurso funciona mostrando uma notificação, e o Shelter não tem permissão para mostrar nenhuma. Permita as notificações do Shelter Plus nas configurações do sistema (Informações do app, Notificações).</string>
@@ -90,9 +96,9 @@
 
     <!-- Undo -->
     <string name="undo_title">O Shelter alterou seus apps</string>
-    <string name="undo_frozen">%1$d apps foram suspensos.</string>
-    <string name="undo_unfrozen">%1$d apps foram reativados.</string>
-    <string name="undo_both">%1$d apps foram suspensos e %2$d reativados.</string>
+    <string name="undo_frozen">Apps suspensos: %1$d.</string>
+    <string name="undo_unfrozen">Apps reativados: %1$d.</string>
+    <string name="undo_both">Apps suspensos: %1$d. Apps reativados: %2$d.</string>
     <string name="undo_action">Desfazer</string>
 
     <!-- Modes -->
@@ -153,7 +159,7 @@
     <string name="quarantine_app_desc">Sem câmera, microfone, localização, contatos, telefone, SMS, dispositivos por perto nem sensores. Sem internet em segundo plano. Suspenso assim que você sai dele. Toque para liberar.</string>
     <string name="quarantine_add">Colocar um app em quarentena</string>
     <string name="quarantine_add_desc">Recusa as permissões dele, corta a internet em segundo plano e o suspende quando você sai dele</string>
-    <string name="quarantine_added">O app está em quarentena. Ele ainda pode ser aberto pela aba Shelter ou pelo ícone; aí ele tem internet enquanto está na tela.\n\nSuspender ao sair e a regra de internet precisam do \"acesso aos dados de uso\" dentro do perfil de trabalho; o Shelter pede isso na página Foco se estiver faltando.</string>
+    <string name="quarantine_added">O app está em quarentena. Ele ainda pode ser aberto pela aba Trabalho ou pelo ícone; aí ele tem internet enquanto está na tela.\n\nSuspender ao sair e a regra de internet precisam do \"acesso aos dados de uso\" dentro do perfil de trabalho; o Shelter pede isso na página Foco se estiver faltando.</string>
     <string name="quarantine_release">Liberar</string>
     <string name="quarantine_release_desc">Tirar o app da quarentena? As permissões dele voltam a ser perguntadas, a internet não é mais cortada e ele não é mais suspenso quando você sai dele.</string>
     <string name="quarantine_access_desc">Sem isso, o Shelter não sabe quando um app está na tela: apps limitados a \"internet só enquanto aberto\" ficam off-line mesmo enquanto você os usa, e os dados dos apps anônimos não são apagados.</string>
@@ -230,12 +236,12 @@
     <string name="trackers_stats">Análise e criação de perfil: %1$s</string>
     <string name="trackers_crash">Relatórios de falhas: %1$s</string>
     <string name="trackers_next">O que você pode fazer</string>
-    <string name="trackers_next_desc">Coloque um app cheio de rastreadores em quarentena, dê internet a ele só enquanto está aberto ou ative o filtro de anúncios e rastreadores na página Rede.</string>
+    <string name="trackers_next_desc">Coloque um app cheio de rastreadores em quarentena, dê internet a ele só enquanto está aberto ou ative o filtro de anúncios e rastreadores na página Internet e anúncios.</string>
 
     <string name="apk_check_not_apk">Este não é um arquivo de app Android (APK).</string>
     <string name="apk_check_app">%1$s\n%2$s, versão %3$s</string>
     <string name="apk_check_signer">Assinado com (SHA-256):</string>
-    <string name="apk_check_not_installed">Este app ainda não está no seu celular, então não há com o que comparar. Se puder, confira a impressão digital acima no site do desenvolvedor.</string>
+    <string name="apk_check_not_installed">Este app ainda não está no seu celular, então não há com o que comparar. Se puder, confira esta impressão digital no site do desenvolvedor.</string>
     <string name="apk_check_same_signer">Assinado pelo mesmo desenvolvedor da cópia que você tem.</string>
     <string name="apk_check_older">É uma versão mais antiga do que a que você tem.</string>
     <string name="apk_check_different_signer">Atenção: assinado por outra pessoa, e não por quem assinou a cópia que você tem. Este arquivo não vem do mesmo desenvolvedor, ou foi alterado. O Android não vai instalá-lo por cima da sua cópia.</string>
@@ -244,7 +250,7 @@
     <string name="disposable_removed_desc">A data dele chegou. Ele era descartável.</string>
     <string name="disposable_frozen_title">%1$s foi suspenso</string>
     <string name="disposable_confirm_desc">A data dele chegou. Agora ele está suspenso. Toque aqui para removê-lo de vez (o Android pede que você confirme).</string>
-    <string name="disposable_frozen_desc">A data dele chegou, mas o Android não deixou o Shelter removê-lo sem perguntar. Desinstale-o pela aba Shelter quando quiser.</string>
+    <string name="disposable_frozen_desc">A data dele chegou, mas o Android não deixou o Shelter removê-lo sem perguntar. Desinstale-o pela aba Trabalho quando quiser.</string>
 
     <!-- Focus -->
     <string name="focus_intro">Suspender é o \"não abra isto\" mais forte que existe no Android. Estas ferramentas usam isso para devolver o seu tempo.</string>
@@ -259,7 +265,7 @@
     <string name="focus_start_title">Foco por</string>
     <string name="focus_for_minutes">%1$d minutos</string>
     <string name="focus_started">%1$d apps suspensos por %2$d minutos.</string>
-    <string name="focus_nothing_to_freeze">Nada para suspender: primeiro adicione apps à lista de Auto-Suspensão (toque e segure um app na aba Shelter).</string>
+    <string name="focus_nothing_to_freeze">Nada para suspender: primeiro adicione apps à lista de Auto-Suspensão (toque e segure um app na aba Trabalho).</string>
     <string name="focus_running_title">Sessão de foco em andamento</string>
     <string name="focus_running_desc">Até %1$s.</string>
     <string name="focus_stop">Encerrar agora</string>
@@ -392,9 +398,9 @@
     <string name="dual_step_clone">1. Coloque %1$s no perfil de trabalho</string>
     <string name="dual_step_clone_desc">Toque para clonar. Seu WhatsApp pessoal não é alterado.</string>
     <string name="dual_step_done">1. %1$s está no perfil de trabalho</string>
-    <string name="dual_step_done_desc">Abra pela aba Shelter ou pelo ícone com o selo de trabalho.</string>
+    <string name="dual_step_done_desc">Abra pela aba Trabalho ou pelo ícone com o selo de trabalho.</string>
     <string name="dual_step_verify">2. Verifique o segundo número</string>
-    <string name="dual_step_verify_desc">O WhatsApp envia um código por SMS ou ligação. A cópia de trabalho não pode ler SMS, então digite o código você mesmo, ou ative \"Códigos para apps de trabalho\" abaixo para ter um botão Copiar.</string>
+    <string name="dual_step_verify_desc">O WhatsApp envia um código por SMS ou ligação. A cópia de trabalho não pode ler SMS, então digite o código você mesmo, ou ative \"Códigos para apps de trabalho\" nesta página para ter um botão Copiar.</string>
     <string name="dual_step_notify">3. Permita as notificações dele</string>
     <string name="dual_step_notify_desc">A cópia de trabalho pede permissão para notificações na primeira vez que abre. Se as mensagens chegarem atrasadas, veja Notificações, Configurações de bateria do seu celular.</string>
     <string name="dual_codes">Códigos para apps de trabalho</string>
@@ -473,7 +479,7 @@
     <string name="battery_open_app_info">Informações do app Shelter</string>
     <string name="battery_open_app_info_desc">Configurações de bateria e segundo plano do Shelter</string>
     <string name="battery_open_work_apps">Apps de trabalho</string>
-    <string name="battery_open_work_apps_desc">Abra a página Gerenciar de um app de trabalho na aba Shelter e depois \"Informações do app da cópia de trabalho\"</string>
+    <string name="battery_open_work_apps_desc">Abra a página Gerenciar de um app de trabalho na aba Trabalho e depois \"Informações do app da cópia de trabalho\"</string>
 
     <!-- Lists -->
     <string name="list_banner_ok">Entendi</string>
@@ -509,7 +515,7 @@
     <string name="look_swipe_desc">Deslize para a esquerda para suspender ou reativar, para a direita para abrir</string>
     <string name="look_grey">Ícones cinza para apps suspensos</string>
     <string name="look_grey_desc">Apps suspensos e pausados ficam com cara de desligados</string>
-    <string name="look_banners">Mostrar de novo as dicas acima das listas</string>
+    <string name="look_banners">Mostrar de novo as dicas nas listas de apps</string>
     <string name="look_banners_desc">As explicações curtas que você dispensou com \"Entendi\"</string>
     <string name="look_banners_done">Elas aparecem de novo na próxima vez que o Shelter abrir.</string>
     <string name="look_lists_note">As mudanças nas listas aparecem na próxima vez que o Shelter abrir.</string>
@@ -627,11 +633,11 @@
         <item quantity="many">%1$d itens precisam da sua atenção</item>
         <item quantity="other">%1$d itens precisam da sua atenção</item>
     </plurals>
-    <string name="health_problems_desc">Toque nas linhas marcadas abaixo para corrigi-las.</string>
+    <string name="health_problems_desc">Toque em uma linha marcada para corrigi-la.</string>
     <string name="health_recheck">Verificar de novo</string>
     <string name="health_profile">Perfil de trabalho</string>
     <string name="health_profile_ok">O Shelter gerencia o perfil de trabalho e consegue acessá-lo.</string>
-    <string name="health_profile_bad">O Shelter não consegue acessar o perfil de trabalho. Abra a aba Shelter uma vez ou reinicie o celular.</string>
+    <string name="health_profile_bad">O Shelter não consegue acessar o perfil de trabalho. Abra a aba Trabalho uma vez ou reinicie o celular.</string>
     <string name="health_restart">Nenhuma reinicialização pendente</string>
     <string name="health_restart_desc">Depois de uma atualização, algumas configurações de bloqueio precisam que o celular seja reiniciado uma vez.</string>
     <string name="health_shizuku">Shizuku</string>
@@ -658,7 +664,7 @@
     </plurals>
     <string name="health_report">Como obter ajuda</string>
     <string name="health_share">Compartilhar um relatório do celular</string>
-    <string name="health_share_desc">Os resultados acima, o modelo do seu celular e a versão do Android, para um relatório de bug</string>
+    <string name="health_share_desc">Estes resultados da verificação, o modelo do seu celular e a versão do Android, para um relatório de bug</string>
     <string name="health_report_issue">Relatar um problema no GitHub</string>
     <string name="health_report_issue_desc">Abre um novo relato no navegador, com o modelo do seu celular já preenchido</string>
 
@@ -687,7 +693,7 @@
     <string name="help_screenshots_text">• \"Sincronizar capturas de tela do trabalho\" copia as capturas de tela de apps de trabalho para sua galeria e sua área de transferência.\n• \"Enviar para o perfil de trabalho / pessoal\" aparece em todos os menus de compartilhamento.\n• A Transferência de arquivos mostra os arquivos de cada perfil no app Arquivos do outro.\n• Arquivos (aba Plus) adiciona sincronização de pastas, mover pastas e apps de trabalho no menu de compartilhamento.</string>
     <string name="help_switching">Vindo do Shelter original</string>
     <string name="help_switching_desc">Como mudar sem perder mais do que o necessário</string>
-    <string name="help_switching_text">O Shelter original e o Shelter Plus são assinados com chaves diferentes, então o Android não consegue atualizar um para o outro, e um perfil de trabalho pertence ao app que o criou.\n\n1. No Shelter original, exporte a lista dos seus apps de trabalho se ele oferecer isso, ou anote quais são; copie para fora do perfil de trabalho os arquivos de que você precisa.\n2. Remova o perfil de trabalho (Configurações, Contas, Perfil de trabalho, Remover).\n3. Desinstale o Shelter original e instale o Shelter Plus.\n4. Configure o Shelter Plus; depois, na aba Plus, em Apps e instalação, \"Recriar o perfil de trabalho a partir de uma lista\" clona tudo o que está na sua lista de uma vez.\n\nOs dados dentro dos apps de trabalho antigos (conversas, logins) não podem ser movidos por nenhum app sem root; entre de novo ou use o backup próprio de cada app.</string>
+    <string name="help_switching_text">O Shelter original e o Shelter Plus são assinados com chaves diferentes, então o Android não consegue atualizar um para o outro, e um perfil de trabalho pertence ao app que o criou.\n\n1. No Shelter original, exporte a lista dos seus apps de trabalho se ele oferecer isso, ou anote quais são; copie para fora do perfil de trabalho os arquivos de que você precisa.\n2. Remova o perfil de trabalho (Configurações, Contas, Perfil de trabalho, Remover).\n3. Desinstale o Shelter original e instale o Shelter Plus.\n4. Configure o Shelter Plus; depois, na aba Plus, em Apps, \"Recriar o perfil de trabalho a partir de uma lista\" clona tudo o que está na sua lista de uma vez.\n\nOs dados dentro dos apps de trabalho antigos (conversas, logins) não podem ser movidos por nenhum app sem root; entre de novo ou use o backup próprio de cada app.</string>
     <string name="help_limits">O que o Android não permite</string>
     <string name="help_limits_desc">Para você não ficar procurando</string>
     <string name="help_limits_text">• Mais de um perfil de trabalho: o Android permite um. Os modos são o mais perto disso.\n• SMS no perfil de trabalho: nunca, no Android 11 e versões mais recentes. Use o repasse de códigos.\n• Mover um app junto com os dados dele entre perfis: precisa de root.\n• Cartões SD e pen drives dentro do perfil de trabalho: não em um celular que é seu.\n• Pausar o perfil inteiro como o botão de trabalho do sistema: em vez disso, é oferecido suspender tudo.\n• Bloquear SMS ou transferência de arquivos por USB para apps de trabalho: só em celulares de empresas.</string>
@@ -722,7 +728,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">Bloquear anúncios e rastreadores nos apps de trabalho</string>
-    <string name="netplus_filter_cutoff">Os apps que você cortou da internet (bloqueados, fora do horário de internet ou com \"internet só enquanto aberto\") precisam da VPN do Shelter para um bloqueio total. Enquanto algum estiver cortado, o filtro fica pausado; você pode mudar isso abaixo.</string>
+    <string name="netplus_filter_cutoff">Os apps que você cortou da internet (bloqueados, fora do horário de internet ou com \"internet só enquanto aberto\") precisam da VPN do Shelter para um bloqueio total. Enquanto algum estiver cortado, o filtro fica pausado; a opção \"Continuar filtrando enquanto houver apps cortados\" muda isso. Em um modo infantil o filtro nunca pausa: aí os apps cortados recebem o bloqueio mais fraco que essa opção descreve.</string>
     <string name="netplus_filter_desc">Uma lista de cerca de 80.000 domínios de publicidade, rastreamento e malware que os apps de trabalho não conseguem mais acessar</string>
     <string name="netplus_filter_confirm">O Shelter se torna a VPN do perfil de trabalho, mas só as consultas DNS (os nomes que os apps pedem) passam por ele; todo o resto vai direto para a internet. Nomes da lista recebem \"domínio inexistente\"; os outros são consultados no servidor DNS da sua rede, como antes.\n\nO perfil de trabalho só pode ter uma VPN: um app de VPN que você usa dentro do perfil de trabalho é substituído enquanto isto estiver ativado. Apps que usam o próprio DNS criptografado podem contornar isso.\n\nA lista é a lista de hosts StevenBlack (licença MIT), incluída no app.</string>
     <string name="netplus_filter_on">Ativar</string>
@@ -749,7 +755,7 @@
     <string name="vpn_check_desc">Os apps de trabalho estão mesmo atrás da sua VPN?</string>
     <string name="vpn_check_active">Agora, os apps de trabalho passam por uma VPN.</string>
     <string name="vpn_check_inactive">Agora, os apps de trabalho não passam por nenhuma VPN.</string>
-    <string name="vpn_check_no_always_on">Nenhuma VPN sempre ativa está definida para o perfil de trabalho. Se você usa uma VPN lá, defina-a como sempre ativa (seção VPN acima) para que ela volte sozinha.</string>
+    <string name="vpn_check_no_always_on">Nenhuma VPN sempre ativa está definida para o perfil de trabalho. Se você usa uma VPN lá, defina-a como sempre ativa nas configurações de VPN do perfil de trabalho para que ela volte sozinha.</string>
     <string name="vpn_check_shelter">O próprio Shelter ocupa a vaga de VPN do perfil de trabalho (bloqueio ou filtro). Um app de VPN não pode ser usado lá ao mesmo tempo.</string>
     <string name="vpn_check_no_lockdown">%1$s é a VPN sempre ativa, mas sem \"Bloquear conexões sem VPN\": enquanto ela reconecta, os apps de trabalho podem acessar a internet sem ela. Ative essa opção para fechar a brecha.</string>
     <string name="vpn_check_good">%1$s é a VPN sempre ativa e bloqueia conexões sem VPN: os apps de trabalho não ficam on-line sem ela.</string>
@@ -811,10 +817,10 @@
     <string name="rules_undo">Desfazer</string>
     <string name="rules_undo_switch">Oferecer a opção de desfazer</string>
     <string name="rules_undo_desc">Depois que uma regra, uma troca de modo ou uma chacoalhada alterar seus apps, uma notificação deixa você desfazer por um minuto</string>
-    <string name="rules_note">Para gatilhos que o Shelter não consegue ver (chegar a um lugar, uma agenda do perfil pessoal, uma etiqueta NFC), use o MacroDroid ou o Tasker com o plugin do Shelter, ou os links abaixo.</string>
+    <string name="rules_note">Para gatilhos que o Shelter não consegue ver (chegar a um lugar, uma agenda do perfil pessoal, uma etiqueta NFC), use o MacroDroid ou o Tasker com o plugin do Shelter, ou os links que executam ações do Shelter.</string>
     <string name="links_title">Links que executam ações do Shelter</string>
     <string name="links_desc">Para apps de tela inicial, etiquetas NFC e automação: shelterplus://…</string>
-    <string name="links_text">Estes links funcionam quando \"Permitir que outros apps controlem o Shelter\" está ativado:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACOTE\nshelterplus://unfreeze/PACOTE\nshelterplus://launch/PACOTE\nshelterplus://mode/NOME (nome vazio: nenhum modo)\nshelterplus://focus/MINUTOS\nshelterplus://focus-end\n\nPACOTE é o nome do pacote do app, mostrado abaixo do nome dele na aba Shelter.</string>
+    <string name="links_text">Estes links funcionam quando \"Permitir que outros apps controlem o Shelter\" está ativado:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACOTE\nshelterplus://unfreeze/PACOTE\nshelterplus://launch/PACOTE\nshelterplus://mode/NOME (nome vazio: nenhum modo)\nshelterplus://focus/MINUTOS\nshelterplus://focus-end\n\nPACOTE é o nome do pacote do app, mostrado sob o nome dele na aba Trabalho.</string>
     <string name="nfc_entry">Gravar uma etiqueta NFC</string>
     <string name="nfc_entry_desc">Encoste o celular na etiqueta para suspender, reativar, focar ou trocar de modo</string>
     <string-array name="nfc_actions">
@@ -888,6 +894,8 @@
     <string name="search_settings_empty">Digite uma palavra, por exemplo \"área de transferência\", \"VPN\" ou \"hora de dormir\".</string>
     <string name="search_settings_none">Nada encontrado para \"%1$s\".</string>
     <string name="modes_kids_locked">O modo infantil está ativado. Só o dono pode trocar de modo: abra o Shelter e desbloqueie-o.</string>
+    <string name="modes_kids_locked_change">O modo infantil está ativado. Só o dono pode mudar modos, regras, configurações de apps ou o modo da agenda, ou restaurar configurações salvas: desbloqueie quando o Shelter pedir.</string>
+    <string name="modes_kids_owner_title">Modo infantil ativado: desbloqueie para fazer esta mudança</string>
     <string name="netplus_filter_paused">Pausado agora: há apps cortados da internet, e eles ficam com bloqueio total</string>
     <string name="netplus_soft_cutoff">Continuar filtrando enquanto houver apps cortados</string>
     <string name="netplus_soft_cutoff_desc">Aí os apps cortados só ficam impedidos de consultar nomes, o que é um bloqueio mais fraco: eles ainda podem chegar a servidores por endereço fixo, pelo próprio DNS criptografado, por um nome que um app de trabalho consultou pouco antes ou por uma conexão que já estava aberta.</string>
@@ -907,4 +915,34 @@
     <string name="api_lock_refused">O bloqueio do Shelter não foi respondido</string>
     <string name="api_docs">Todos os comandos para apps de automação</string>
     <string name="api_docs_desc">A lista completa com exemplos para MacroDroid, Tasker e adb (abre o GitHub)</string>
+    <!-- Settings redesign: section titles and short descriptions (the long ones show on a long press) -->
+    <string name="settings_section_freezing">Suspensão e automação</string>
+    <string name="settings_section_between">Entre seus perfis</string>
+    <string name="settings_section_plus">Shelter Plus</string>
+    <string name="settings_page_automation_short">Horários, após reiniciar, blocos e outros apps</string>
+    <string name="settings_page_tools_short">O que está configurado, exportar e importar, ajuda</string>
+    <string name="settings_auto_freeze_service_short">Suspende apps abertos por atalho quando a tela bloqueia</string>
+    <string name="settings_dont_freeze_foreground_short">Deixa os apps que ainda estão na tela, como players de música</string>
+    <string name="settings_screenshot_sync_short">Capturas de tela do trabalho também vão para a galeria pessoal</string>
+    <string name="settings_cross_profile_file_chooser_short">Veja e copie arquivos dos dois perfis no app Arquivos</string>
+    <string name="settings_block_contacts_searching_short">Apps pessoais não podem consultar contatos de trabalho</string>
+    <string name="settings_shizuku_clone_short">Clona apps sem o instalador do sistema (precisa do Shizuku)</string>
+    <string name="settings_payment_stub_short">Permite escolher um app de trabalho para pagar por aproximação</string>
+    <string name="settings_hold_hint">Dica: toque e segure uma configuração para ler tudo sobre ela.</string>
+
+    <!-- Shelter Plus 2.1: new Plus tab cards (feature groups, see plus/Features.java) -->
+    <string name="hub_lockplus">Bloqueio e pausa</string>
+    <string name="hub_lockplus_desc">Bloqueio automático e mais forte, pausa, código de recuperação do PIN</string>
+    <string name="hub_safety">Emergências</string>
+    <string name="hub_safety_desc">Modo fronteira, botão de pânico, gatilhos de roubo, código de coação</string>
+    <string name="hub_exposure">Quem pode espiar</string>
+    <string name="hub_exposure_desc">Alerta de spyware, escudo contra golpes, proteção do teclado e da IA</string>
+    <string name="hub_life">Ajuda no dia a dia</string>
+    <string name="hub_life_desc">Contatos, horários ocupados, Quick Share, apps de motorista, famílias</string>
+    <string name="hub_power">Ferramentas avançadas</string>
+    <string name="hub_power_desc">Mais regras, pastas de trabalho, atalhos, configurações de apps</string>
+    <string name="hub_guide">Guia de configuração</string>
+    <!-- About > Support Shelter Plus: where people can donate -->
+    <string name="settings_donate_desc">Me pague um café ou apoie todo mês</string>
+    <string name="hub_guide_desc">Configure por objetivo, pacotes de países e viagens, o que o Shelter faz</string>
 </resources>

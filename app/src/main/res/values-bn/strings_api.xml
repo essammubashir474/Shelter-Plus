@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- অটোমেশন API: কারা উত্তর ও ইভেন্ট পেতে পারে। Bengali. -->
+<resources>
+    <string name="api_receivers">কারা উত্তর ও ইভেন্ট পেতে পারে</string>
+    <string name="api_receivers_everyone">সবাই: এই ফোনের যেকোনো অ্যাপ</string>
+    <string name="api_receivers_only">শুধু আমার বাছাই করা অ্যাপ</string>
+    <string name="api_receivers_sum_everyone">সবাই: এই ফোনের যেকোনো অ্যাপ এগুলো পড়তে পারে। যেসব কমান্ড ডেটা মুছতে বা ফাঁস করতে পারে, তাদের উত্তর শুধু কমান্ড পাঠানো অ্যাপটির কাছেই যায়।</string>
+    <string name="api_receivers_sum_only">শুধু এই অ্যাপগুলো: %1$s</string>
+    <string name="api_receivers_sum_none">শুধু আপনার বাছাই করা অ্যাপ, কিন্তু কোনোটিই বাছাই করা হয়নি: কোনো অ্যাপ উত্তর বা ইভেন্ট পাবে না।</string>
+    <string name="api_receivers_pick">যেসব অ্যাপ উত্তর ও ইভেন্ট পেতে পারে</string>
+    <string name="api_receivers_suggested">%1$s (অটোমেশন অ্যাপ)</string>
+    <string name="api_receivers_plugin_host">%1$s (বলছে এটি Tasker প্লাগ-ইন চালায়)</string>
+    <string name="api_receivers_saved_none">কোনো অ্যাপ বাছাই করা নেই: কোনো অ্যাপ উত্তর বা ইভেন্ট পাবে না।</string>
+    <string name="api_events_desc_receivers">মোড বদল, ফোকাস সেশন, অ্যাপ ফ্রিজ বা আনফ্রিজ হওয়া, সীমা পূর্ণ হওয়া, নতুন অ্যাপ, আপডেট। এগুলো “কারা উত্তর ও ইভেন্ট পেতে পারে”-এ সেট করা অ্যাপগুলোর কাছে যায়। অফিস প্রোফাইলের ইভেন্টের জন্য “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু থাকতে হবে।</string>
+    <string name="api_private_title">একটি উত্তর পাঠানো হয়নি</string>
+    <string name="api_private_text">%1$s ডেটা ফাঁস করতে পারে, আর Shelter বুঝতে পারেনি কোন অ্যাপ জিজ্ঞেস করেছে, তাই উত্তর পাঠানো হয়নি। এমন উত্তর পেতে আপনার অটোমেশন অ্যাপ বাছুন: Plus ট্যাব, অটো ফ্রিজ ও নিয়ম, অন্য অ্যাপ, “কারা উত্তর পেতে পারে”।</string>
+</resources>

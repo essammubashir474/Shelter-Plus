@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus، صفحة «الطوارئ»: عندما يكون هاتفك في يد شخص آخر — Arabic -->
+<resources>
+    <string name="safety_intro">للحظات التي يكون فيها هاتفك في يد شخص آخر: على الحدود، أو في احتجاج، أو عند نقطة تفتيش، أو في محل تصليح، أو بعد سرقته. كل ما هنا يحدث على هاتفك؛ ولا يُرسل أي شيء إلى أي مكان.</string>
+    <string name="safety_lead">استعد للحظة التي يمسك فيها شخص آخر هاتفك.</string>
+    <plurals name="safety_status_hidden">
+        <item quantity="zero">%d تطبيق مخفي</item>
+        <item quantity="one">تطبيق واحد مخفي</item>
+        <item quantity="two">تطبيقان مخفيان</item>
+        <item quantity="few">%d تطبيقات مخفية</item>
+        <item quantity="many">%d تطبيقًا مخفيًا</item>
+        <item quantity="other">%d تطبيق مخفي</item>
+    </plurals>
+    <string name="safety_status_border">وضع الحدود مفعّل</string>
+    <string name="safety_status_repair">وضع التصليح مفعّل</string>
+    <plurals name="safety_status_ready">
+        <item quantity="zero">جاهز · %d تطبيق في قائمة الطوارئ</item>
+        <item quantity="one">جاهز · تطبيق واحد في قائمة الطوارئ</item>
+        <item quantity="two">جاهز · تطبيقان في قائمة الطوارئ</item>
+        <item quantity="few">جاهز · %d تطبيقات في قائمة الطوارئ</item>
+        <item quantity="many">جاهز · %d تطبيقًا في قائمة الطوارئ</item>
+        <item quantity="other">جاهز · %d تطبيق في قائمة الطوارئ</item>
+    </plurals>
+    <string name="safety_hero_back">إرجاعها</string>
+    <string name="safety_hero_end">إنهاء</string>
+    <string name="safety_hero_hide">إخفاء الآن</string>
+    <string name="safety_on_since">مفعّل منذ %1$s</string>
+    <string name="safety_status_deletes">يحذف الملف الشخصي للعمل</string>
+    <string name="safety_off">متوقف</string>
+    <string name="safety_days">الأيام: %1$d</string>
+    <string name="safety_working">لحظة واحدة…</string>
+    <string name="safety_back_count">التطبيقات المُرجَعة: %1$d</string>
+
+    <!-- ما تفعله في حالة الطوارئ -->
+    <string name="safety_emergency">في حالة الطوارئ</string>
+
+    <!-- بعد حالة طوارئ -->
+    <string name="safety_hidden_now">مخفية الآن</string>
+    <string name="safety_hidden_now_title">التطبيقات المخفية بسبب الطوارئ: %1$d</string>
+    <plurals name="safety_hidden_now_n">
+        <item quantity="zero">%d تطبيق مخفي بسبب الطوارئ</item>
+        <item quantity="one">تطبيق واحد مخفي بسبب الطوارئ</item>
+        <item quantity="two">تطبيقان مخفيان بسبب الطوارئ</item>
+        <item quantity="few">%d تطبيقات مخفية بسبب الطوارئ</item>
+        <item quantity="many">%d تطبيقًا مخفيًا بسبب الطوارئ</item>
+        <item quantity="other">%d تطبيق مخفي بسبب الطوارئ</item>
+    </plurals>
+    <string name="safety_hidden_by">أُخفيت بعد %1$s (%2$s)</string>
+    <string name="safety_hidden_back">إرجاع التطبيقات</string>
+    <string name="safety_hidden_back_desc">انقر لإلغاء تجميد التطبيقات (%1$d) مجددًا</string>
+    <string name="safety_hidden_back_short">يلغي تجميد التطبيقات المخفية حين تصبح بأمان</string>
+    <string name="safety_hidden_back_confirm">هل تريد إلغاء تجميد هذه التطبيقات مجددًا؟\n\n%1$s</string>
+
+    <!-- قائمة الطوارئ -->
+    <string name="safety_apps">قائمة الطوارئ لديك</string>
+    <string name="safety_apps_title">التطبيقات التي تُخفى في حالة الطوارئ</string>
+    <string name="safety_apps_all">كل تطبيقات العمل</string>
+    <string name="safety_apps_choose">التطبيقات التي أختارها فقط</string>
+    <string name="safety_apps_desc">وضع الحدود وزر الذعر ومحفّزات السرقة ورمز الإكراه ووضع التصليح كلها تجمّد هذه التطبيقات. التطبيقات المجمّدة تختفي من المشغّل ولا يمكنها العمل حتى يُلغى تجميدها. لوحة المفاتيح التي تكتب بها لا تُجمَّد أبدًا.</string>
+
+    <!-- وضع الحدود والاحتجاج -->
+    <string name="safety_border">وضع الحدود والاحتجاج</string>
+    <string name="safety_border_start">بدء وضع الحدود</string>
+    <string name="safety_border_start_desc">نقرة واحدة قبل الحدود أو الاحتجاج أو نقطة التفتيش</string>
+    <string name="safety_border_go">بدء</string>
+    <string name="safety_border_confirm">سيقوم وضع الحدود بما يلي:\n\n• إيقاف البصمة والوجه وSmart Lock، لشاشة قفل الهاتف وللملف الشخصي للعمل\n• طلب رمز PIN مجددًا بعد دقيقة دون استخدام\n• إخفاء محتوى إشعارات العمل على شاشة القفل\n• تجميد التطبيقات في قائمة الطوارئ\n• قفل الملف الشخصي للعمل، لتبقى بياناته مشفّرة حتى يُكتب رمز PIN\n\nإذا كان للهاتف والملف الشخصي للعمل قفل واحد، يُقفل الهاتف فورًا. إنهاء وضع الحدود يعيد كل شيء كما كان.</string>
+    <string name="safety_border_started">وضع الحدود مفعّل. التطبيقات المخفية: %1$d.\n\nسيُقفل الهاتف الآن. افتح قفله برمز PIN: تبقى البصمة والوجه متوقفين حتى تنهي وضع الحدود من هنا.</string>
+    <string name="safety_border_partly">غير ممكن في هذا الهاتف: %1$s</string>
+    <string name="safety_border_on">وضع الحدود مفعّل (منذ %1$s)</string>
+    <string name="safety_border_end">إنهاء وضع الحدود</string>
+    <string name="safety_border_end_desc">انقر لإنهائه: تعود البصمة والوجه والتطبيقات المخفية</string>
+    <string name="safety_border_end_confirm">تعود البصمة والوجه وSmart Lock ومُدد القفل وإشعارات شاشة القفل إلى ما كانت عليه، ويُلغى تجميد التطبيقات التي جمّدها وضع الحدود.</string>
+    <string name="safety_border_desc">نصيحة من EFF للاحتجاجات وعبور الحدود: يمكن إجبارك على استخدام إصبعك أو وجهك، لكن لا أحد يستطيع أخذ رمز PIN من رأسك. وضع الحدود يطبّق ذلك على الهاتف كله بنقرة واحدة، ويلغيه بنقرة واحدة.</string>
+
+    <!-- زر الذعر -->
+    <string name="safety_panic">زر الذعر</string>
+    <string name="safety_panic_now">إخفاء التطبيقات والقفل الآن</string>
+    <string name="safety_panic_now_desc">مثل إشارة ذعر من تطبيق آخر</string>
+    <string name="safety_panic_now_desc_short">يجمّد قائمة الطوارئ ويقفل تطبيقات العمل</string>
+    <string name="safety_panic_now_confirm">هل تريد تجميد التطبيقات في قائمة الطوارئ وقفل تطبيقات العمل؟ يمكنك إرجاعها من هذه الصفحة.</string>
+    <string name="safety_panic_now_go">إخفاء وقفل</string>
+    <string name="safety_panic_apps">تطبيقات الذعر</string>
+    <string name="safety_panic_apps_none">لا شيء متصل. في Ripple أو أي تطبيق ذعر آخر (PanicKit)، اختر Shelter كتطبيق يُفعَّل.</string>
+    <string name="safety_panic_apps_none_short">لا شيء بعد. اختر Shelter في تطبيق ذعر مثل Ripple.</string>
+    <string name="safety_panic_apps_connected">متصل: %1$s. انقر لفصله.</string>
+    <string name="safety_panic_apps_connected_short">متصل: %1$s</string>
+    <string name="safety_panic_status_none">لا تطبيق ذعر متصل</string>
+    <string name="safety_panic_disconnect">فصل</string>
+    <string name="safety_panic_disconnect_confirm">لن يتمكن %1$s من تفعيل Shelter بعد الآن.</string>
+    <string name="safety_panic_response">ما تفعله إشارة تطبيق الذعر</string>
+    <string name="safety_panic_response_lock">قفل الملف الشخصي للعمل</string>
+    <string name="safety_panic_response_freeze">إخفاء التطبيقات والقفل</string>
+    <string name="safety_panic_response_wipe">حذف الملف الشخصي للعمل</string>
+    <string name="safety_panic_response_lock_tile">قفل</string>
+    <string name="safety_panic_response_freeze_tile">إخفاء وقفل</string>
+    <string name="safety_panic_response_wipe_tile">حذف الكل</string>
+    <string name="safety_panic_connect_title">هل تريد ربط تطبيق ذعر؟</string>
+    <string name="safety_panic_connect_text">يطلب %1$s تفعيل Shelter. عند الضغط على زر الذعر فيه، سيقوم Shelter بما يلي: %2$s.\n\nلن يستجيب Shelter إلا لهذا التطبيق. يمكنك تغيير هذا أو إلغاؤه في Shelter Plus، الطوارئ.</string>
+    <string name="safety_panic_connect_yes">ربط</string>
+    <string name="safety_panic_desc">تستطيع تطبيقات الأتمتة (MacroDroid وTasker) الضغط على الزر نفسه، مثلًا من اختصار على الشاشة الرئيسية أو من نمط ضغطات على الأزرار. الأمر موجود في «أتمتة هذه الصفحة» في القائمة.</string>
+
+    <!-- حذف الملف الشخصي -->
+    <string name="safety_wipe_title">هل تريد حذف الملف الشخصي للعمل؟</string>
+    <string name="safety_wipe_yes">نعم، احذف كل شيء</string>
+    <string name="safety_wipe_panic_confirm">عندما يرسل تطبيق الذعر المتصل إشارته، سيُحذف الملف الشخصي للعمل وكل ما فيه (التطبيقات وبياناتها والصور والملفات) فورًا، دون سؤال آخر. لا يمكن التراجع عن ذلك.</string>
+    <string name="safety_wipe_duress_confirm">عند كتابة رمز الإكراه، سيُحذف الملف الشخصي للعمل وكل ما فيه (التطبيقات وبياناتها والصور والملفات) فورًا، دون سؤال آخر. لا يمكن التراجع عن ذلك.</string>
+    <string name="safety_wipe_deadman_confirm">إذا لم يُفتح قفل الهاتف لمدة %1$d يوم، سيُحذف الملف الشخصي للعمل وكل ما فيه. ينبّهك Shelter قبل ذلك بيوم. لا يمكن التراجع عن ذلك.</string>
+
+    <!-- السرقة والمصادرة -->
+    <string name="safety_theft">السرقة والمصادرة</string>
+    <string name="safety_theft_intro">أثناء قفل الهاتف، يراقب Shelter العلامات التي تدل على أن شخصًا آخر يحمله. عندها يخفي التطبيقات في قائمة الطوارئ ويقفل الملف الشخصي للعمل، ويخبرك بعد أن تفتح القفل في المرة التالية.</string>
+    <string name="safety_theft_sim">إزالة شريحة SIM</string>
+    <string name="safety_theft_sim_desc">أو استبدالها بشريحة من شبكة أخرى</string>
+    <string name="safety_theft_airplane">تشغيل «وضع الطيران»</string>
+    <string name="safety_theft_airplane_desc">أول ما يفعله اللصوص، حتى لا يمكن العثور على الهاتف</string>
+    <string name="safety_theft_usb">توصيل كمبيوتر</string>
+    <string name="safety_theft_usb_desc">كابل USB إلى كمبيوتر أو جهاز قراءة. الشاحن الجداري لا يُحسب.</string>
+    <string name="safety_theft_usb_desc_short">كابل إلى كمبيوتر. الشاحن الجداري لا يُحسب.</string>
+    <string name="safety_theft_unlocks">محاولات فتح خاطئة كثيرة</string>
+    <string name="safety_theft_unlocks_n">بعد %1$d محاولات خاطئة</string>
+    <string name="safety_theft_desc">فقط أثناء ظهور شاشة القفل، باستثناء محاولات الفتح الخاطئة. تُحسب المحاولات الخاطئة المتتالية: فتح القفل بينها، أو مرور ساعة دون محاولات خاطئة، يعيد العدّ من البداية. المراقبة تحتاج إلى مساعد Shelter الذي يعمل في الخلفية داخل الملف الشخصي للعمل (يعرض إشعارًا هناك). في الهواتف التي تغلق التطبيقات لتوفير البطارية، اسمح لـ Shelter بالعمل في الخلفية.</string>
+    <string name="safety_reason_sim">إزالة شريحة SIM</string>
+    <string name="safety_reason_airplane">تشغيل وضع الطيران أثناء القفل</string>
+    <string name="safety_reason_usb">توصيل كمبيوتر أثناء القفل</string>
+    <string name="safety_reason_unlocks">محاولات فتح خاطئة كثيرة</string>
+    <string name="safety_reason_deadman">عدم فتح القفل لأيام</string>
+    <string name="safety_reason_duress">إدخال رمز الإكراه</string>
+    <string name="safety_reason_panic">الضغط على زر الذعر</string>
+    <string name="safety_reason_panicapp">إشارة من تطبيق ذعر</string>
+    <string name="safety_reaction_notice_title">أخفى Shelter تطبيقات العمل</string>
+    <string name="safety_reaction_notice_text">بعد %1$s (%2$s)، جُمِّد %3$d من التطبيقات وقُفل الملف الشخصي للعمل. أرجعها من Shelter Plus، الطوارئ.</string>
+
+    <!-- تنبيه المتطفل -->
+    <string name="safety_intruder">تنبيه المتطفل</string>
+    <string name="safety_intruder_on">تسجيل المحاولات الفاشلة</string>
+    <string name="safety_intruder_on_desc">محاولات الفتح الخاطئة، والبصمات التي لم يتعرّف عليها قفل Shelter، وتخمينات رمز الآلة الحاسبة. تعرف بها بعد أن تفتح القفل في المرة التالية.</string>
+    <string name="safety_intruder_on_desc_short">محاولات الفتح والرموز الخاطئة. تعرف بها بعد أن تفتح القفل.</string>
+    <string name="safety_intruder_log">المحاولات الفاشلة</string>
+    <string name="safety_intruder_none">لم تُسجَّل أي محاولة</string>
+    <string name="safety_intruder_count">المسجَّلة: %1$d، آخرها %2$s</string>
+    <string name="safety_intruder_clear">مسح القائمة</string>
+    <string name="safety_intruder_clear_confirm">هل تريد نسيان كل المحاولات الفاشلة المسجَّلة حتى الآن؟</string>
+    <string name="safety_intruder_src_lock">قفل Shelter: بصمة أو وجه لم يتعرّف عليه</string>
+    <string name="safety_intruder_src_calc">الآلة الحاسبة: رمز خاطئ</string>
+    <string name="safety_intruder_src_unlock">رمز PIN أو نمط أو كلمة مرور خاطئة (الهاتف أو الملف الشخصي للعمل)</string>
+    <string name="safety_intruder_times">(عدد المرات: %1$d)</string>
+    <string name="safety_intruder_desc">لا يلتقط Shelter أي صور. إن أردت صورة، يمكن لتطبيق أتمتة لديه إذن الكاميرا أن يستجيب لحدث «intruder» في Shelter (راجع دليل الأتمتة).</string>
+    <string name="safety_intruder_notice_title">حاول أحدهم الدخول</string>
+    <string name="safety_intruder_notice_work">محاولات فتح خاطئة: %1$d، آخرها %2$s. راجع Shelter Plus، الطوارئ.</string>
+    <string name="safety_intruder_notice_main">محاولات فاشلة لفتح Shelter: %1$d، آخرها %2$s.</string>
+
+    <!-- رمز الإكراه -->
+    <string name="safety_duress">رمز الإكراه</string>
+    <string name="safety_duress_calc_first">أعِدّ تمويه الآلة الحاسبة أولًا</string>
+    <string name="safety_duress_calc_first_short">أعِدّ الآلة الحاسبة أولًا</string>
+    <string name="safety_duress_calc_first_desc">يعمل رمز الإكراه في الآلة الحاسبة (المظهر، التمويه)</string>
+    <string name="safety_duress_code">رمز الإكراه</string>
+    <string name="safety_duress_code_set">معيَّن. انقر لتغييره أو إزالته.</string>
+    <string name="safety_duress_code_set_short">معيَّن</string>
+    <string name="safety_duress_code_unset">غير معيَّن</string>
+    <string name="safety_duress_change">تغييره</string>
+    <string name="safety_duress_remove">إزالته</string>
+    <string name="safety_duress_remove_title">هل تريد إزالة رمز الإكراه؟</string>
+    <string name="safety_duress_remove_text">لن تؤدي كتابته في الآلة الحاسبة بعد الآن إلى إخفاء تطبيقاتك.</string>
+    <string name="safety_duress_status_calc">يحتاج إلى تمويه الآلة الحاسبة</string>
+    <string name="safety_duress_link">تمويه الآلة الحاسبة</string>
+    <string name="safety_duress_link_desc">حيث تعِدّ الآلة الحاسبة ورمزها الحقيقي</string>
+    <string name="safety_duress_hint">من 3 إلى 15 رقمًا، غير الرمز الحقيقي</string>
+    <string name="safety_duress_does">عند كتابته</string>
+    <string name="safety_duress_desc">إذا أجبرك أحدهم على فتح الآلة الحاسبة، فاكتب رمز الإكراه ثم «=» بدلًا من الرمز الحقيقي. تعرض الآلة الحاسبة الرقم فقط، بينما تُخفى التطبيقات في الخلفية ويُقفل الملف الشخصي للعمل (أو يُحذف، إن اخترت ذلك). وإذا كان الملف الشخصي للعمل يستخدم قفل الهاتف، فقفله سيطفئ الشاشة كلها، لذا يُقفل بدلًا من ذلك عندما تنطفئ الشاشة في المرة التالية. يعمل هذا في آلة Shelter الحاسبة فقط: شاشة قفل الهاتف نفسها لا تخبر التطبيقات أبدًا بما كُتب.</string>
+    <string name="safety_duress_needs_calculator">عيّن رمز الآلة الحاسبة الخاص بها أولًا (Shelter Plus، المظهر، التمويه).</string>
+    <string name="safety_duress_short">يجب أن يتكون رمز الإكراه من 3 إلى 15 رقمًا.</string>
+    <string name="safety_duress_same">يجب أن يختلف رمز الإكراه عن رمز الآلة الحاسبة.</string>
+
+    <!-- وضع التصليح -->
+    <string name="safety_repair">وضع التصليح</string>
+    <string name="safety_repair_start">بدء وضع التصليح</string>
+    <string name="safety_repair_start_desc">قبل أن تسلّم الهاتف لمحل تصليح أو لصديق</string>
+    <string name="safety_repair_on_short">إنهاء وضع التصليح</string>
+    <string name="safety_repair_go">بدء</string>
+    <string name="safety_repair_confirm">تُجمَّد التطبيقات في قائمة الطوارئ ويُقفل الملف الشخصي للعمل.\n\nنصيحة: فعّل رمز الاتصال في هذه الصفحة وجرّبه مرة واحدة؛ عندها يخفي وضع التصليح أيضًا أيقونة Shelter.</string>
+    <string name="safety_repair_confirm_icon">تُجمَّد التطبيقات في قائمة الطوارئ، ويُقفل الملف الشخصي للعمل، وتُخفى أيقونة Shelter.\n\nللعودة، اطلب %1$s في تطبيق الهاتف وأنهِ وضع التصليح من هنا.</string>
+    <string name="safety_repair_started">وضع التصليح مفعّل. التطبيقات المخفية: %1$d. سيُقفل الملف الشخصي للعمل الآن.</string>
+    <string name="safety_repair_on">وضع التصليح مفعّل (منذ %1$s)</string>
+    <string name="safety_repair_end_desc">انقر لإنهائه: تعود التطبيقات المخفية (وأيقونة Shelter)</string>
+    <string name="safety_repair_desc">مثل «وضع الصيانة» في Samsung، لكن لأي هاتف: من يحمل الهاتف خلال ذلك لا يجد تطبيقات عمل يفتحها.</string>
+
+    <!-- الإخفاء مجددًا عند الخروج -->
+    <string name="safety_hide_again">الإخفاء مجددًا عند الخروج</string>
+    <string name="safety_recents">إبعاد Shelter عن آخر التطبيقات</string>
+    <string name="safety_recents_short">إخفاء Shelter من آخر التطبيقات</string>
+    <string name="safety_recents_desc">لا يظهر Shelter في قائمة آخر التطبيقات المستخدمة</string>
+    <string name="safety_recents_status">مُبعَد عن آخر التطبيقات</string>
+    <string name="safety_hide_again_apps">تجميد هذه التطبيقات فور خروجك منها</string>
+    <string name="safety_hide_again_apps_short">تطبيقات تُجمَّد عند خروجك</string>
+    <string name="safety_hide_again_access">لمعرفة متى تخرج من تطبيق، يحتاج Shelter إلى «الوصول إلى بيانات الاستخدام» في الملف الشخصي للعمل.</string>
+    <string name="safety_hide_again_access_short">مطلوب لمعرفة متى تخرج من تطبيق</string>
+    <plurals name="safety_hide_again_status_n">
+        <item quantity="zero">%d تطبيق يُجمَّد عند خروجك</item>
+        <item quantity="one">تطبيق واحد يُجمَّد عند خروجك</item>
+        <item quantity="two">تطبيقان يُجمَّدان عند خروجك</item>
+        <item quantity="few">%d تطبيقات تُجمَّد عند خروجك</item>
+        <item quantity="many">%d تطبيقًا يُجمَّد عند خروجك</item>
+        <item quantity="other">%d تطبيق يُجمَّد عند خروجك</item>
+    </plurals>
+    <string name="safety_hide_again_status_access">يحتاج إلى الوصول إلى بيانات الاستخدام</string>
+    <string name="safety_hide_again_desc">يستخدم قاعدة التجميد التلقائي «التجميد فور الخروج» لكل تطبيق تختاره، فتعود التطبيقات إلى الاختباء وحدها بعد ثوانٍ من خروجك منها أو إطفاء الشاشة.</string>
+
+    <!-- رمز الاتصال -->
+    <string name="safety_dial">فتح Shelter بطلب رمز</string>
+    <string name="safety_dial_on">فتح Shelter بالرمز %1$s</string>
+    <string name="safety_dial_on_desc">اكتب الرمز في تطبيق الهاتف</string>
+    <string name="safety_dial_try">جرّبه الآن مرة واحدة: افتح تطبيق الهاتف واطلب %1$s. سيُفتح Shelter، أو يظهر إشعار لتنقر عليه. بعد ذلك فقط يستطيع Shelter إخفاء أيقونته.</string>
+    <string name="safety_dial_tested">تم الاختبار: الرمز %1$s يفتح Shelter في هذا الهاتف.</string>
+    <string name="safety_dial_untested">لم يُختبر بعد: اطلب %1$s مرة واحدة لتتأكد من أن تطبيق الهاتف يمرّر الرموز.</string>
+    <string name="safety_dial_status_tested">مفعّل · تم اختباره</string>
+    <string name="safety_dial_status_untested">مفعّل · لم يُختبر بعد</string>
+    <string name="safety_dial_status_icon">مفعّل · أيقونة Shelter مخفية</string>
+    <string name="safety_dial_desc">يعمل مع تطبيق الهاتف من Google ومعظم التطبيقات الأخرى؛ بعض تطبيقات الشركات المصنّعة تتجاهل مثل هذه الرموز. في Android 10 والإصدارات الأحدث قد يظهر إشعار لتنقر عليه بدلًا من فتح Shelter مباشرة (إلا إذا كان مسموحًا لـ Shelter بالظهور فوق التطبيقات الأخرى).</string>
+    <string name="safety_dial_notice_title">انقر للفتح</string>
+    <string name="safety_dial_notice_text">الرمز الذي طلبته</string>
+    <string name="safety_icon_hide">إخفاء أيقونة Shelter</string>
+    <string name="safety_icon_hide_desc">يختفي Shelter من درج التطبيقات؛ ويعيده رمز الاتصال</string>
+    <string name="safety_icon_needs_dial">فعّل رمز الاتصال وجرّبه مرة واحدة أولًا: إنه طريق العودة إلى Shelter المخفي.</string>
+    <string name="safety_icon_needs_dial_short">جرّب رمز الاتصال أولًا: إنه طريق عودتك</string>
+    <string name="safety_icon_hide_confirm">ستختفي أيقونة Shelter وتمويهه. لفتح Shelter، اطلب %1$s في تطبيق الهاتف.\n\nإذا توقف الرمز عن العمل يومًا، فثبّت الإصدار نفسه من Shelter فوقه: هذا يعيد الأيقونة.</string>
+    <string name="safety_icon_hide_go">إخفاء الأيقونة</string>
+
+    <!-- وضع السفر -->
+    <string name="safety_travel">وضع السفر</string>
+    <string name="safety_travel_intro">قبل رحلة فيها مخاطر: احزم قائمة تطبيقات العمل وإعدادات Shelter في ملف لا تفتحه إلا عبارة المرور الخاصة بك، ثم احذف الملف الشخصي للعمل، فلا يبقى شيء يُعثر عليه. بعد الرحلة، أعِدّ الملف الشخصي للعمل من جديد وأعِد بناءه من هنا. بيانات التطبيقات لا تُحزم: انسخ الملفات التي تحتاجها إلى الخارج أولًا.</string>
+    <string name="safety_travel_status_none">لا شيء محزوم</string>
+    <string name="safety_travel_packed">حُزم في %1$s</string>
+    <string name="safety_travel_packed_desc">التطبيقات: %1$d، وإعدادات Shelter، محفوظة داخل Shelter في هذا الهاتف</string>
+    <string name="safety_travel_pack">التجهيز للرحلة</string>
+    <string name="safety_travel_pack_desc">قائمة تطبيقات العمل وإعدادات Shelter، محمية بعبارة مرور</string>
+    <string name="safety_travel_pack_desc_short">قائمة تطبيقات العمل والإعدادات، مقفلة بعبارة مرور</string>
+    <string name="safety_travel_pack_confirm">يحزم Shelter قائمة تطبيقات العمل وإعداداته الخاصة بالملف الشخصي للعمل، محمية بعبارة مرور تختارها. يبقى الملف داخل Shelter في هذا الهاتف (في الجانب الشخصي)؛ ويمكنك أيضًا حفظ نسخة في مكان آخر.\n\nلا يُحزم: بيانات التطبيقات وحساباتك وصورك وملفاتك.</string>
+    <string name="safety_travel_pack_replaces">سيحل هذا محل الملف المحزوم في %1$s. إذا كان السجل الوحيد لملف شخصي للعمل حذفته بالفعل، فاحفظ نسخة منه أولًا (أو أعِد البناء منه).</string>
+    <string name="safety_travel_exists">يوجد ملف محزوم بالفعل (حُزم في %1$s). الحزم من جديد يحل محله: أرسل replace=true لفعل ذلك.</string>
+    <string name="safety_travel_pack_go">اختيار عبارة مرور</string>
+    <string name="safety_travel_packed_done">تم الحزم: التطبيقات (%1$d) وإعدادات Shelter.\n\nالتالي: انسخ أي ملفات تحتاجها إلى الخارج، ثم احذف الملف الشخصي للعمل.</string>
+    <string name="safety_travel_save_copy">حفظ نسخة</string>
+    <string name="safety_travel_saved">تم حفظ النسخة</string>
+    <string name="safety_travel_delete_profile">حذف الملف الشخصي للعمل</string>
+    <string name="safety_travel_delete_profile_desc">يفتح الحذف على خطوتين في Shelter، الذي يعرض عليك نسخ الملفات إلى الخارج أولًا</string>
+    <string name="safety_travel_delete_profile_desc_short">حذف Shelter الخاص، الذي يعرض نسخ الملفات إلى الخارج أولًا</string>
+    <string name="safety_travel_unpack">إعادة البناء بعد الرحلة</string>
+    <string name="safety_travel_unpack_desc">بعد إعداد الملف الشخصي للعمل من جديد: التطبيقات والإعدادات وقائمة بالحسابات التي يجب تسجيل الدخول إليها</string>
+    <string name="safety_travel_unpack_desc_short">التطبيقات والإعدادات وقائمة بالحسابات لتسجيل الدخول إليها مجددًا</string>
+    <string name="safety_travel_unpack_copy">إعادة البناء من نسخة محفوظة</string>
+    <string name="safety_travel_unpack_copy_desc">افتح نسخة محفوظة في مكان آخر</string>
+    <string name="safety_travel_forget">حذف الملف المحزوم</string>
+    <string name="safety_travel_forget_desc">عندما لا تعود بحاجة إليه</string>
+    <string name="safety_travel_forget_confirm">هل تريد حذف الملف المحزوم المحفوظ داخل Shelter؟ النسخ المحفوظة في أماكن أخرى لا تُمس.</string>
+    <string name="safety_travel_pass">عبارة المرور</string>
+    <string name="safety_travel_pass_again">عبارة المرور نفسها مرة أخرى</string>
+    <string name="safety_travel_pass_desc">8 أحرف على الأقل. بدونها لا يمكن فتح الملف، ولا حتى من قِبلك.</string>
+    <string name="safety_travel_pass_enter">عبارة المرور التي اخترتها عند الحزم</string>
+    <string name="safety_travel_pass_differ">عبارتا المرور مختلفتان.</string>
+    <string name="safety_travel_pass_short">تحتاج عبارة المرور إلى 8 أحرف على الأقل.</string>
+    <string name="safety_travel_none">لا يوجد ملف محزوم.</string>
+    <string name="safety_travel_bad">هذا ليس ملف سفر من Shelter، أو أنه تالف.</string>
+    <string name="safety_travel_wrong_pass">عبارة مرور خاطئة.</string>
+    <string name="safety_travel_rebuild">إعادة بناء الملف الشخصي للعمل</string>
+    <string name="safety_travel_rebuild_plan">تطبيقات يمكن نسخها من ملفك الشخصي: %1$d. تطبيقات غير موجودة في هذا الهاتف: %2$d. وتُستعاد أيضًا إعدادات Shelter للملف الشخصي للعمل.</string>
+    <string name="safety_travel_rebuild_missing">ثبّت هذه من متجر في الملف الشخصي للعمل:</string>
+    <string name="safety_travel_rebuild_go">إعادة البناء</string>
+    <string name="safety_travel_not_copied">تعذّر نسخ: %1$s</string>
+    <string name="safety_travel_checklist">الإعدادات المستعادة: %1$d. افتح الآن هذه التطبيقات وسجّل الدخول مجددًا عند الحاجة:</string>
+
+    <!-- إذا لم أفتح القفل لأيام -->
+    <string name="safety_deadman">إذا لم أفتح القفل لأيام</string>
+    <string name="safety_deadman_days">إذا لم يُفتح قفل الهاتف لمدة</string>
+    <string name="safety_deadman_then">عندها</string>
+    <string name="safety_deadman_desc">فتح قفل الهاتف، أو فتح هذه الصفحة، يعيد العدّ من البداية. ينبّهك Shelter قبل ذلك بيوم، ولا يتصرف إلا بعد مرور نصف يوم على ظهور التنبيه. يحتاج إلى مساعد Shelter الذي يعمل في الخلفية داخل الملف الشخصي للعمل. بعد إعادة التشغيل يبقى الملف الشخصي للعمل مشفّرًا حتى يُفتح قفله، لذا يكون آمنًا في هذه الأثناء.</string>
+    <string name="safety_deadman_warning_title">افتح قفل هاتفك قريبًا</string>
+    <string name="safety_deadman_warning_hide">لم يُفتح قفل هاتفك منذ مدة طويلة. افتحه خلال يوم، وإلا سيخفي Shelter تطبيقات العمل ويقفل الملف الشخصي للعمل (حسب الإعداد في صفحة «الطوارئ» في Shelter).</string>
+    <string name="safety_deadman_warning_wipe">لم يُفتح قفل هاتفك منذ مدة طويلة. افتحه خلال يوم، وإلا سيحذف Shelter الملف الشخصي للعمل (حسب الإعداد في صفحة «الطوارئ» في Shelter).</string>
+
+    <!-- الاسم المعروض كمدير -->
+    <string name="safety_cover">الاسم المعروض كمدير</string>
+    <string name="safety_cover_name">اسم المؤسسة</string>
+    <string name="safety_cover_none">لا شيء</string>
+    <string name="safety_cover_hint">مثلًا: Northwind Logistics</string>
+    <string name="safety_cover_desc">يعرض Android هذا الاسم في إعداداته على أنه الجهة التي تدير الملف الشخصي للعمل، فيبدو الملف ملفًا عاديًا للعمل. اتركه فارغًا لإزالته.</string>
+</resources>

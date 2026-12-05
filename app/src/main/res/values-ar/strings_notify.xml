@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FeatNotify: الإشعارات والمكالمات -->
+<resources>
+    <string name="fn_access_needed_by">يحتاج إليه أيضًا زر «رد»، وقائمة تجاوز الكتم، والملخص، والرد خارج الدوام، والتحكم في الوسائط.</string>
+    <string name="fn_apps_all">كل تطبيقات العمل</string>
+    <string name="fn_apps_some">اختيار التطبيقات…</string>
+    <string name="fn_history_clear_confirm">ستُحذف إشعارات العمل المحفوظة من هذا الهاتف. لا يمكن التراجع عن هذا.</string>
+
+    <!-- الرد من الساعة والسيارة -->
+    <string name="fn_replies">الرد من الساعة أو السيارة</string>
+    <string name="fn_replies_desc">تحصل المحادثات المنسوخة إلى الملف الشخصي على زر «رد». ما تقوله أو تكتبه هناك يرسله تطبيق العمل نفسه.</string>
+    <string name="fn_replies_needs_relay">تعمل الردود على النسخ في الملف الشخصي. فعّل أيضًا «عرض إشعارات العمل في الملف الشخصي».</string>
+    <string name="fn_car">الساعات وAndroid Auto</string>
+    <string name="fn_car_desc">ما يعمل وأين</string>
+    <string name="fn_car_explain">تعرض الساعات الذكية (Wear OS وGalaxy Watch ومعظم ساعات اللياقة) النسخ مع زر «رد».\n\nيقرؤها Android Auto بصوت عالٍ ويتيح لك الرد صوتيًا. لا يعرض إلا رسائل التطبيقات المثبّتة من متجر Play، لذا من أجل Shelter Plus فعّل «مصادر غير معروفة» في إعدادات المطوّر في Android Auto (انقر على رقم إصداره عشر مرات لتظهر).\n\nتُرسل ردودك عبر زر «رد» الخاص بتطبيق العمل، وفقط ما دام الملفان متصلين («مزامنة لقطات شاشة العمل»).</string>
+    <string name="fn_reply_me">أنت</string>
+    <string name="fn_reply_label">رد</string>
+    <string name="fn_reply_read">تعليم كمقروءة</string>
+    <string name="fn_reply_failed_title">لم يُرسل ردك</string>
+    <string name="fn_reply_failed_desc">تعذّر إرسال ردك إلى %1$s. انقر لفتح التطبيق والرد من هناك.</string>
+
+    <!-- من يمكنه تجاوز الكتم -->
+    <string name="fn_break">من يمكنه تجاوز الكتم</string>
+    <string name="fn_break_list">الأشخاص والكلمات</string>
+    <string name="fn_break_none">لا أحد بعد. انقر لإضافة أسماء أو كلمات مثل «عاجل».</string>
+    <string name="fn_break_hint">سارة, السيد خان, عاجل</string>
+    <string name="fn_break_desc">الإشعارات التي تذكر أحد هؤلاء (كمرسل أو اسم محادثة أو في النص) تصل رغم كتم تطبيقها أو انتظاره الملخص. افصل بينها بفاصلة (,).</string>
+
+    <!-- ملخص الإشعارات -->
+    <string name="fn_digest">ملخص الإشعارات</string>
+    <string name="fn_digest_on">تسليم إشعارات العمل معًا</string>
+    <string name="fn_digest_on_desc">تُخبَّأ إشعارات التطبيقات المختارة وتعود معًا في %1$s. قد يُصدر Android صوتًا لكل منها أو يعرضه للحظة عند وصوله: استخدم «جعل التطبيق صامتًا أيضًا» لمنع ذلك.</string>
+    <string name="fn_digest_apps">التطبيقات في الملخص</string>
+    <string name="fn_digest_silent">جعل التطبيق صامتًا أيضًا</string>
+    <string name="fn_digest_silent_desc">لا يستطيع Shelter إخفاء الإشعار إلا بعد أن يُصدر صوته. في إعدادات إشعارات التطبيق داخل الملف الشخصي للعمل، اختر «صامت» لفئات رسائله، لتبقى إشعاراته هادئة حتى تصل معًا.</string>
+    <string name="fn_digest_times">أوقات التسليم</string>
+    <string name="fn_digest_time_add">إضافة وقت</string>
+    <string name="fn_digest_time_change">تغيير</string>
+    <string name="fn_digest_time_remove">إزالة</string>
+    <string name="fn_digest_times_max">ستة أوقات تسليم كحد أقصى.</string>
+    <string name="fn_digest_times_min">أبقِ وقت تسليم واحدًا على الأقل، أو أوقف الملخص.</string>
+    <string name="fn_digest_pick_first">اختر تطبيقات الملخص أولًا.</string>
+    <string name="fn_digest_needs_oreo">يحتاج الملخص إلى Android 8 أو أحدث.</string>
+    <string name="fn_digest_desc">المكالمات والمنبّهات والتذكيرات وكل ما في قائمة تجاوز الكتم لا تنتظر أبدًا. يحتفظ Android بالإشعارات المنتظرة كما هي ويعيدها في وقت التسليم الذي كان مضبوطًا عند وصولها.</string>
+    <string name="fn_digest_line">%1$s: %2$d</string>
+    <plurals name="fn_digest_title">
+        <item quantity="zero">ملخص العمل: %d إشعار</item>
+        <item quantity="one">ملخص العمل: إشعار واحد</item>
+        <item quantity="two">ملخص العمل: إشعاران</item>
+        <item quantity="few">ملخص العمل: %d إشعارات</item>
+        <item quantity="many">ملخص العمل: %d إشعارًا</item>
+        <item quantity="other">ملخص العمل: %d إشعار</item>
+    </plurals>
+    <plurals name="fn_digest_waiting">
+        <item quantity="zero">%1$d إشعار بانتظار %2$s</item>
+        <item quantity="one">إشعار واحد بانتظار %2$s</item>
+        <item quantity="two">إشعاران بانتظار %2$s</item>
+        <item quantity="few">%1$d إشعارات بانتظار %2$s</item>
+        <item quantity="many">%1$d إشعارًا بانتظار %2$s</item>
+        <item quantity="other">%1$d إشعار بانتظار %2$s</item>
+    </plurals>
+    <plurals name="fn_digest_waiting_tomorrow">
+        <item quantity="zero">%1$d إشعار بانتظار %2$s غدًا</item>
+        <item quantity="one">إشعار واحد بانتظار %2$s غدًا</item>
+        <item quantity="two">إشعاران بانتظار %2$s غدًا</item>
+        <item quantity="few">%1$d إشعارات بانتظار %2$s غدًا</item>
+        <item quantity="many">%1$d إشعارًا بانتظار %2$s غدًا</item>
+        <item quantity="other">%1$d إشعار بانتظار %2$s غدًا</item>
+    </plurals>
+
+    <!-- الرد خارج الدوام -->
+    <string name="fn_away">الرد خارج الدوام</string>
+    <string name="fn_away_on">الرد تلقائيًا على محادثات العمل</string>
+    <string name="fn_away_on_hours">خارج ساعات الدوام (%1$s)، تتلقى المحادثات في التطبيقات المختارة ردك مرة واحدة.</string>
+    <string name="fn_away_on_always">أنت غائب: تتلقى المحادثات في التطبيقات المختارة ردك مرة واحدة، في أي وقت.</string>
+    <string name="fn_away_text">ردك</string>
+    <string name="fn_away_text_hint">انتهى دوامي الآن، وسأرد غدًا.</string>
+    <string name="fn_away_default">أنا خارج الدوام الآن، وسأرد عند عودتي.</string>
+    <string name="fn_away_when">متى</string>
+    <string name="fn_away_when_hours">خارج ساعات الدوام</string>
+    <string name="fn_away_when_always">طوال الوقت (غائب)</string>
+    <string name="fn_away_hours">ساعات الدوام</string>
+    <string name="fn_away_hours_value">&#x200F;%1$s، من %2$s إلى %3$s</string>
+    <string name="fn_away_hours_from">يبدأ الدوام في</string>
+    <string name="fn_away_hours_to">ينتهي الدوام في</string>
+    <string name="fn_away_hours_days">أيام الدوام</string>
+    <string name="fn_away_apps">التطبيقات التي ترد</string>
+    <string name="fn_away_groups">الرد على المحادثات الجماعية أيضًا</string>
+    <string name="fn_away_groups_desc">عند الإيقاف: لا يتلقى الرد إلا المحادثات التي يصنّفها التطبيق كمحادثة مع شخص واحد. والمحادثات التي لا يصنّفها بأي من الطريقتين لا تتلقى شيئًا.</string>
+    <string name="fn_away_pick_first">اختر أولًا التطبيقات التي يجب أن ترد.</string>
+    <string name="fn_away_confirm">سيرد Shelter على المحادثات في %2$s بهذا النص:\n\n«%1$s»\n\nيُرسل الرد باسمك، عبر زر «رد» الخاص بالتطبيق، مرة واحدة لكل محادثة كل 12 ساعة. %3$s</string>
+    <string name="fn_away_confirm_no_groups">لا تُمس المحادثات الجماعية إلا إذا سمحت بها.</string>
+    <string name="fn_away_confirm_groups">تتلقى المحادثات الجماعية الرد أيضًا.</string>
+    <string name="fn_away_confirm_yes">الرد نيابةً عني</string>
+    <string name="fn_away_log">الردود المرسلة</string>
+    <plurals name="fn_away_log_today">
+        <item quantity="zero">الردود المرسلة اليوم: %d. انقر لرؤية آخرها.</item>
+        <item quantity="one">أُرسل رد واحد اليوم. انقر لرؤية آخر الردود.</item>
+        <item quantity="two">أُرسل ردّان اليوم. انقر لرؤية آخر الردود.</item>
+        <item quantity="few">أُرسلت %d ردود اليوم. انقر لرؤية آخرها.</item>
+        <item quantity="many">أُرسل %d ردًا اليوم. انقر لرؤية آخرها.</item>
+        <item quantity="other">أُرسل %d رد اليوم. انقر لرؤية آخرها.</item>
+    </plurals>
+    <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
+    <string name="fn_away_log_empty">لم تُرسل أي ردود بعد.</string>
+    <string name="fn_away_desc">يعمل مع التطبيقات التي تحتوي إشعاراتها على زر «رد» (WhatsApp وTelegram وSignal وTeams وSlack ومعظم تطبيقات المحادثة). لا يُرسل شيء وأنت في العمل.</string>
+
+    <!-- فحص المكالمات الواردة -->
+    <string name="fn_call">المكالمات الواردة</string>
+    <string name="fn_call_check">فحص مكالمات تطبيق</string>
+    <string name="fn_call_check_desc">لتطبيقات المراسلة التي ترن بلا شاشة مكالمة، أو لا ترن أبدًا</string>
+    <string name="fn_call_title">فحص المكالمات</string>
+    <string name="fn_call_checking">جارٍ الفحص…</string>
+    <string name="fn_call_intro_fine">لم يجد Shelter ما يمنع %1$s من الرنين. هناك بعض الأمور التي يجدر بك معرفتها.</string>
+    <plurals name="fn_call_intro_problems">
+        <item quantity="zero">%2$d أمر يمنع %1$s من الرنين كما يجب. انقر على أحدها لإصلاحه.</item>
+        <item quantity="one">أمر واحد يمنع %1$s من الرنين كما يجب. انقر عليه لإصلاحه.</item>
+        <item quantity="two">أمران يمنعان %1$s من الرنين كما يجب. انقر على أحدهما لإصلاحه.</item>
+        <item quantity="few">%2$d أمور تمنع %1$s من الرنين كما يجب. انقر على أحدها لإصلاحه.</item>
+        <item quantity="many">%2$d أمرًا يمنع %1$s من الرنين كما يجب. انقر على أحدها لإصلاحه.</item>
+        <item quantity="other">%2$d أمر يمنع %1$s من الرنين كما يجب. انقر على أحدها لإصلاحه.</item>
+    </plurals>
+    <string name="fn_call_bad">مشكلات</string>
+    <string name="fn_call_warn">تستحق نظرة</string>
+    <string name="fn_call_ok">سليم</string>
+    <string name="fn_call_info">من المفيد معرفته</string>
+    <string name="fn_call_more">المزيد</string>
+    <string name="fn_call_again">الفحص مجددًا</string>
+    <string name="fn_call_again_desc">بعد أي تغيير، أو بعد مكالمة تجريبية</string>
+    <string name="fn_call_fixed">تم</string>
+    <string name="fn_call_needs_shizuku">يحتاج هذا إلى تشغيل Shizuku والسماح به لـ Shelter.</string>
+    <string name="fn_call_manual_title">غيّره في إعدادات التطبيق</string>
+    <string name="fn_call_manual_desc">دون Shizuku، لا يستطيع Shelter تغيير هذا بنفسه. في الشاشة التالية (صفحة التطبيق في الملف الشخصي للعمل)، افتح إعدادات البطارية واختر «غير مقيَّد»، أو اسمح بـ «الظهور فوق التطبيقات الأخرى».</string>
+
+    <string name="fn_chk_frozen_ok">غير مجمّد</string>
+    <string name="fn_chk_frozen_bad">التطبيق مجمّد</string>
+    <string name="fn_chk_frozen_bad_desc">لا يستطيع التطبيق المجمّد استقبال المكالمات. انقر لإلغاء تجميده.</string>
+    <string name="fn_chk_paused_ok">غير متوقف مؤقتًا</string>
+    <string name="fn_chk_paused_bad">التطبيق متوقف مؤقتًا</string>
+    <string name="fn_chk_paused_bad_desc">لا يستطيع التطبيق المتوقف مؤقتًا الرنين. انقر لاستئنافه.</string>
+    <string name="fn_chk_muted_ok">غير مكتوم من Shelter</string>
+    <string name="fn_chk_muted_bad">مكتوم من Shelter</string>
+    <string name="fn_chk_muted_bad_desc">تُزال إشعاراته، ومنها المكالمات، فور وصولها. انقر لإلغاء كتمه.</string>
+    <string name="fn_chk_digest">في ملخص الإشعارات</string>
+    <string name="fn_chk_digest_desc">المكالمات لا تنتظر الملخص أبدًا؛ أما إشعاراته الأخرى فتنتظر.</string>
+    <string name="fn_chk_notif_ok">مسموح له بعرض الإشعارات</string>
+    <string name="fn_chk_notif_bad">غير مسموح له بعرض الإشعارات</string>
+    <string name="fn_chk_notif_bad_desc">بدون هذا لا يستطيع الرنين إطلاقًا. انقر للسماح به.</string>
+    <string name="fn_chk_fsi_ok">يمكنه عرض شاشة المكالمة</string>
+    <string name="fn_chk_fsi_ok_desc">قد تشغل المكالمات الشاشة كلها، حتى عندما يكون الهاتف مقفلًا</string>
+    <string name="fn_chk_fsi_bad">لا يمكنه عرض شاشة المكالمة</string>
+    <string name="fn_chk_fsi_bad_desc">تظهر المكالمات كإشعار صغير فقط. انقر للسماح له بإشعارات ملء الشاشة.</string>
+    <string name="fn_chk_fsi_none">لا يطلب شاشة المكالمة</string>
+    <string name="fn_chk_fsi_none_desc">يعرض هذا التطبيق المكالمات بطريقته الخاصة.</string>
+    <string name="fn_chk_channel_never">لم تُرصد أي مكالمة بعد</string>
+    <string name="fn_chk_channel_never_desc">اطلب من أحد أن يتصل بك عبر هذا التطبيق، ثم افحص مجددًا: سيرى Shelter عندها كيف تصل مكالماته.</string>
+    <string name="fn_chk_channel_seen">رُصدت مكالمة</string>
+    <string name="fn_chk_channel_seen_desc">رأى Shelter مكالمة %1$s؛ لكن هذا الهاتف لا يبيّن كيف ضُبطت قناتها.</string>
+    <string name="fn_chk_channel_ok">كان بإمكان آخر مكالمة أن تظهر وترن</string>
+    <string name="fn_chk_channel_ok_desc">وصلت المكالمة (%2$s) على القناة «%1$s»، وهي مضبوطة على مستوى كافٍ.</string>
+    <string name="fn_chk_channel_low">لا يمكن لمكالماته أن تظهر على الشاشة</string>
+    <string name="fn_chk_channel_low_desc">وصلت آخر مكالمة على القناة «%1$s»، وهي مضبوطة على مستوى منخفض جدًا لا يسمح بالظهور أو بعرض شاشة مكالمة. انقر، وافتح تلك القناة واختر «الظهور على الشاشة» أو «عاجل».</string>
+    <string name="fn_chk_channel_off">قناة مكالماته متوقفة</string>
+    <string name="fn_chk_channel_off_desc">وصلت آخر مكالمة على القناة «%1$s»، وهي متوقفة. انقر وشغّلها.</string>
+    <string name="fn_chk_background_bad">مقيَّد في الخلفية</string>
+    <string name="fn_chk_background_bad_desc">يوقفه Android عندما لا يكون على الشاشة، فلا تصل المكالمات. انقر لرفع القيد.</string>
+    <string name="fn_chk_battery_ok">غير خاضع لتحسين البطارية</string>
+    <string name="fn_chk_battery_warn">خاضع لتحسين البطارية</string>
+    <string name="fn_chk_battery_warn_desc">قد تصل المكالمات متأخرة أثناء سكون الهاتف. انقر، وابحث عن التطبيق في قائمة الملف الشخصي للعمل واختر «عدم التحسين».</string>
+    <string name="fn_chk_overlay_ok">يمكنه الظهور فوق التطبيقات الأخرى</string>
+    <string name="fn_chk_overlay_warn">لا يمكنه الظهور فوق التطبيقات الأخرى</string>
+    <string name="fn_chk_overlay_warn_desc">تحتاج بعض تطبيقات المراسلة إلى هذا لعرض شاشة المكالمة. انقر للسماح به.</string>
+    <string name="fn_chk_ringer_ok">الهاتف يرن</string>
+    <string name="fn_chk_ringer_vibrate">الهاتف على وضع الاهتزاز</string>
+    <string name="fn_chk_ringer_silent">الهاتف صامت</string>
+    <string name="fn_chk_ringer_desc">لن ترن المكالمات بصوت عالٍ. انقر لإعدادات الصوت.</string>
+    <string name="fn_chk_dnd_ok">وضع «عدم الإزعاج» متوقف</string>
+    <string name="fn_chk_dnd_on">وضع «عدم الإزعاج» مفعّل</string>
+    <string name="fn_chk_dnd_on_desc">قد تبقى مكالمات تطبيقات العمل صامتة ما لم يُسمح للتطبيق بالتجاوز. انقر للإعدادات.</string>
+    <string name="fn_chk_maker">قواعد البطارية لدى %1$s</string>
+    <string name="fn_chk_maker_desc">تضيف الشركات المصنّعة للهواتف قواعد بطارية خاصة بها لا يستطيع Android الإبلاغ عنها. انقر لرؤية خطوات هاتفك.</string>
+
+    <!-- صوت للعمل -->
+    <string name="fn_sound">صوت للعمل</string>
+    <string name="fn_sound_notification">صوت إشعارات العمل</string>
+    <string name="fn_sound_ringtone">نغمة رنين العمل</string>
+    <string name="fn_sound_loading">…</string>
+    <string name="fn_sound_silent">صامت</string>
+    <string name="fn_sound_personal">مثل الملف الشخصي (%1$s)</string>
+    <string name="fn_sound_not_taken">لم يقبل Android هذا الصوت للملف الشخصي للعمل. إذا كان الملف الشخصي للعمل يستخدم أصوات الملف الشخصي، فأوقف «استخدام أصوات الملف الشخصي» في إعدادات الصوت بالهاتف أولًا، ثم حاول مجددًا.</string>
+    <string name="fn_sound_not_kept">أصبح للملف الشخصي للعمل الآن أصواته الخاصة. تعذّر إبقاء هذه الأصوات كما في الملف الشخصي، لأنها ملفات من الملف الشخصي: %1$s. اخترها هنا إذا سمعت صوتًا خاطئًا.</string>
+    <string name="fn_sound_name_notification">صوت الإشعارات</string>
+    <string name="fn_sound_name_ringtone">نغمة الرنين</string>
+    <string name="fn_sound_name_alarm">صوت المنبّه</string>
+    <string name="fn_sound_follows">يتبع أصوات الملف الشخصي</string>
+    <string name="fn_sound_system">إعدادات الصوت في الهاتف</string>
+    <string name="fn_sound_system_desc">في بعض الهواتف يوجد هناك «أصوات الملف الشخصي للعمل»</string>
+    <string name="fn_sound_desc">اعرف من أي جانب جاءت الرسالة: تطبيقات العمل التي تستخدم الصوت الافتراضي تشغّل هذا الصوت. إذا كان الملف الشخصي للعمل يستخدم أصوات الملف الشخصي، فأوقف «استخدام أصوات الملف الشخصي» في إعدادات الصوت بالهاتف أولًا: بعض الهواتف لا توقفه من تلقاء نفسها.</string>
+    <string name="fn_sound_permission">لتغيير أصوات الملف الشخصي للعمل، تحتاج نسخة Shelter في الملف الشخصي للعمل إلى إذن «تعديل إعدادات النظام». اسمح به في الشاشة التالية (Shelter الذي يحمل شارة العمل)، ثم ارجع واختر الصوت.</string>
+    <string name="fn_sound_no_permission">يحتاج Shelter إلى إذن «تعديل إعدادات النظام» في الملف الشخصي للعمل لتغيير أصواته.</string>
+
+    <!-- التحكم في وسائط العمل -->
+    <string name="fn_media">التحكم في وسائط العمل</string>
+    <string name="fn_media_on">عرض موسيقى العمل في المشغّلات الشخصية</string>
+    <string name="fn_media_on_desc">تظهر الموسيقى والبودكاست والفيديوهات التي تعمل في تطبيقات العمل في مشغّل الوسائط بالهاتف (الإعدادات السريعة، شاشة القفل)، وفي أداة الوسائط على الشاشة الرئيسية، وفي مشغّلات الملف الشخصي الأخرى، مع التشغيل والإيقاف المؤقت والتخطي.</string>
+    <string name="fn_media_channel">وسائط العمل</string>
+    <string name="fn_media_channel_desc">ما يعمل في تطبيقات العمل، مع أزراره</string>
+    <string name="fn_media_play">تشغيل</string>
+    <string name="fn_media_pause">إيقاف مؤقت</string>
+    <string name="fn_media_next">التالي</string>
+    <string name="fn_media_previous">السابق</string>
+
+    <!-- نصوص أقصر لصفحة الإشعارات وفحص المكالمات -->
+    <string name="notif_lead">اختر أي إشعارات العمل تصلك، ومتى.</string>
+    <string name="notif_status_watch_on">الساعة: مفعّلة</string>
+    <string name="notif_status_watch_off">الساعة: متوقفة</string>
+    <plurals name="notif_status_muted">
+        <item quantity="zero">%d تطبيق مكتوم</item>
+        <item quantity="one">تطبيق واحد مكتوم</item>
+        <item quantity="two">تطبيقان مكتومان</item>
+        <item quantity="few">%d تطبيقات مكتومة</item>
+        <item quantity="many">%d تطبيقًا مكتومًا</item>
+        <item quantity="other">%d تطبيق مكتوم</item>
+    </plurals>
+    <string name="notif_relay_short">الإرسال إلى الساعة والسيارة</string>
+    <string name="notif_relay_desc_short">تراها ساعتك وسيارتك أيضًا؛ والنقر يفتح تطبيق العمل</string>
+    <string name="fn_replies_desc_short">تحصل المحادثات على زر «رد»، ويرسل تطبيق العمل ردك</string>
+    <plurals name="notif_history_status_n">
+        <item quantity="zero">%d إشعار محفوظ</item>
+        <item quantity="one">إشعار واحد محفوظ</item>
+        <item quantity="two">إشعاران محفوظان</item>
+        <item quantity="few">%d إشعارات محفوظة</item>
+        <item quantity="many">%d إشعارًا محفوظًا</item>
+        <item quantity="other">%d إشعار محفوظ</item>
+    </plurals>
+    <string name="fn_break_status_none">لا أحد بعد</string>
+    <plurals name="fn_break_status_n">
+        <item quantity="zero">%d اسم أو كلمة</item>
+        <item quantity="one">اسم أو كلمة واحدة</item>
+        <item quantity="two">اسمان أو كلمتان</item>
+        <item quantity="few">%d أسماء أو كلمات</item>
+        <item quantity="many">%d اسمًا أو كلمة</item>
+        <item quantity="other">%d اسم أو كلمة</item>
+    </plurals>
+    <string name="fn_digest_on_short">تسليمها معًا</string>
+    <string name="fn_digest_on_desc_short">تُخبَّأ، ثم تُسلَّم معًا في %1$s</string>
+    <string name="fn_digest_silent_desc_short">لتبقى إشعاراته هادئة حتى تصل معًا</string>
+    <string name="fn_away_groups_desc_short">عند الإيقاف: لا تتلقى الرد إلا المحادثات مع شخص واحد</string>
+    <string name="fn_media_on_short">موسيقى العمل في المشغّلات الشخصية</string>
+    <string name="fn_media_on_desc_short">تشغيل وإيقاف مؤقت وتخطٍّ من شاشة القفل والإعدادات السريعة</string>
+
+    <!-- فحص المكالمات -->
+    <string name="fn_call_lead">يتحقق من قدرة المكالمات على الرنين في تطبيقات العمل.</string>
+    <string name="fn_call_hero_again">إعادة الفحص</string>
+    <string name="fn_call_status_fine">لا شيء يمنع %1$s من الرنين</string>
+    <string name="fn_call_status_failed">لم ينجح الفحص</string>
+    <plurals name="fn_call_status_problems">
+        <item quantity="zero">%2$d أمر للإصلاح في %1$s</item>
+        <item quantity="one">أمر واحد للإصلاح في %1$s</item>
+        <item quantity="two">أمران للإصلاح في %1$s</item>
+        <item quantity="few">%2$d أمور للإصلاح في %1$s</item>
+        <item quantity="many">%2$d أمرًا للإصلاح في %1$s</item>
+        <item quantity="other">%2$d أمر للإصلاح في %1$s</item>
+    </plurals>
+    <plurals name="fn_call_status_ok_n">
+        <item quantity="zero">%d فحص ناجح</item>
+        <item quantity="one">فحص واحد ناجح</item>
+        <item quantity="two">فحصان ناجحان</item>
+        <item quantity="few">%d فحوصات ناجحة</item>
+        <item quantity="many">%d فحصًا ناجحًا</item>
+        <item quantity="other">%d فحص ناجح</item>
+    </plurals>
+</resources>

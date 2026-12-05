@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_kids_locked">बच्चों का मोड चालू है। फ़िल्टर को सिर्फ़ मालिक बंद या ढीला कर सकता है: इसे Shelter में बदलें, जो स्क्रीन लॉक मांगता है।</string>
+    <string name="manage_report">बताएं कि यह ऐप कैसे चलता है</string>
+</resources>

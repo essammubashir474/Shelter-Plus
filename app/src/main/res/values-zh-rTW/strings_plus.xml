@@ -5,7 +5,7 @@
     <!-- Plus tab -->
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
-    <string name="hub_status_unknown">請先開啟一次 Shelter 分頁，以連線到工作資料夾。</string>
+    <string name="hub_status_unknown">請先開啟一次「工作」分頁，以連線到工作資料夾。</string>
     <string name="hub_status_apps">%1$d 個工作應用程式，%2$d 個已凍結</string>
     <string name="hub_status_paused">%1$d 個已暫停</string>
     <string name="hub_status_mode">模式：%1$s</string>
@@ -23,19 +23,19 @@
     <string name="hub_modes">模式</string>
     <string name="hub_modes_desc">工作、週末、兒童：一起切換的應用程式組合</string>
     <string name="hub_focus">專注與螢幕使用時間</string>
-    <string name="hub_focus_desc">使用限制、專注時段、就寢時間、每週報告</string>
+    <string name="hub_focus_desc">時間與開啟次數限制、專注、就寢時間、個人應用程式</string>
     <string name="hub_dual">雙帳號</string>
     <string name="hub_dual_desc">第二個 WhatsApp、Telegram 或遊戲帳號</string>
     <string name="hub_notifications">通知</string>
-    <string name="hub_notifications_desc">在手錶上、靜音的應用程式、記錄</string>
+    <string name="hub_notifications_desc">摘要、自動回覆、來電檢查、手錶、已靜音的應用程式</string>
     <string name="hub_quarantine">隔離與隱私</string>
     <string name="hub_quarantine_desc">把你不信任的應用程式隔離起來</string>
     <string name="hub_work_settings">工作資料夾設定</string>
     <string name="hub_work_settings_desc">共用、隱私、鎖定、工具</string>
     <string name="hub_network">網路</string>
-    <string name="hub_network_desc">VPN、封鎖、廣告過濾、數據用量</string>
+    <string name="hub_network_desc">VPN、廣告過濾器、過濾清單、安全搜尋、數據用量</string>
     <string name="hub_apps">應用程式與安裝</string>
-    <string name="hub_apps_desc">重建、應用程式商店、預設應用程式</string>
+    <string name="hub_apps_desc">重建、應用程式商店、更新、清理、電池</string>
     <string name="hub_files">檔案</string>
     <string name="hub_files_desc">同步、傳送、移動、救援</string>
     <string name="hub_automation">自動化</string>
@@ -56,11 +56,15 @@
     <!-- Shared -->
     <string name="plus_none_chosen">尚未選擇</string>
     <string name="plus_and_more">以及另外 %1$d 個</string>
-    <string name="plus_no_work_apps">工作資料夾中還沒有應用程式。請先從「主用戶」分頁克隆一些應用程式。</string>
+    <string name="plus_no_work_apps">工作資料夾中還沒有應用程式。請先從「個人」分頁克隆一些應用程式。</string>
     <string name="plus_work_unreachable">Shelter 目前無法連線到工作資料夾。請返回後再次開啟此頁面。</string>
     <string name="plus_minutes_short">%1$d 分鐘</string>
     <string name="plus_hours_short">%1$d 小時</string>
     <string name="plus_hours_minutes_short">%1$d 小時 %2$d 分鐘</string>
+    <string name="plus_just_now">剛剛</string>
+    <plurals name="plus_minutes_ago">
+        <item quantity="other">%1$d 分鐘前</item>
+    </plurals>
     <string name="plus_channel">Shelter Plus</string>
     <string name="plus_notifications_needed">通知已關閉</string>
     <string name="plus_notifications_needed_desc">這項功能需要顯示通知才能運作，但 Shelter 目前不允許顯示任何通知。請在系統設定中允許 Shelter Plus 的通知（「應用程式資訊」&gt;「通知」）。</string>
@@ -90,7 +94,7 @@
     <string name="undo_title">Shelter 變更了你的應用程式</string>
     <string name="undo_frozen">已凍結 %1$d 個應用程式。</string>
     <string name="undo_unfrozen">已解凍 %1$d 個應用程式。</string>
-    <string name="undo_both">已凍結 %1$d 個應用程式，並解凍 %2$d 個。</string>
+    <string name="undo_both">已凍結 %1$d 個應用程式，解凍 %2$d 個。</string>
     <string name="undo_action">復原</string>
 
     <!-- Modes -->
@@ -151,7 +155,7 @@
     <string name="quarantine_app_desc">不能使用相機、麥克風、位置、聯絡人、電話、簡訊、鄰近裝置或感應器。背景不能連網。你一離開就會被凍結。輕觸即可解除隔離。</string>
     <string name="quarantine_add">將應用程式放入隔離區</string>
     <string name="quarantine_add_desc">拒絕它的權限、切斷它在背景的網路，並在你離開時凍結它</string>
-    <string name="quarantine_added">此應用程式已放入隔離區。你仍然可以從 Shelter 分頁或它的圖示開啟它；它顯示在螢幕上時可以連網。\n\n離開後凍結和網路規則都需要工作資料夾內的「使用狀況存取權」；如果缺少，Shelter 會在「專注」頁面向你要求。</string>
+    <string name="quarantine_added">此應用程式已放入隔離區。你仍然可以從「工作」分頁或它的圖示開啟它；它顯示在螢幕上時可以連網。\n\n離開後凍結和網路規則都需要工作資料夾內的「使用狀況存取權」；如果缺少，Shelter 會在「專注」頁面向你要求。</string>
     <string name="quarantine_release">解除隔離</string>
     <string name="quarantine_release_desc">要將此應用程式移出隔離區嗎？它的權限會恢復為每次詢問，網路不再被切斷，你離開時也不會再被凍結。</string>
     <string name="quarantine_access_desc">少了這項權限，Shelter 無法得知哪個應用程式正顯示在螢幕上：設為「僅在開啟時連網」的應用程式即使在你使用時也會保持離線，無痕應用程式的資料也不會被清除。</string>
@@ -223,15 +227,15 @@
         <item quantity="other">%1$s：%2$d 個追蹤器</item>
     </plurals>
     <string name="trackers_ads">廣告：%1$s</string>
-    <string name="trackers_stats">分析與用戶剖析：%1$s</string>
+    <string name="trackers_stats">分析與使用者剖析：%1$s</string>
     <string name="trackers_crash">當機回報：%1$s</string>
     <string name="trackers_next">你可以怎麼做</string>
-    <string name="trackers_next_desc">將追蹤器很多的應用程式放入隔離區、只讓它在開啟時連網，或在「網路」頁面開啟廣告與追蹤器過濾。</string>
+    <string name="trackers_next_desc">將追蹤器很多的應用程式放入隔離區、只讓它在開啟時連網，或在「網路與廣告」頁面開啟廣告與追蹤器過濾器。</string>
 
     <string name="apk_check_not_apk">這不是 Android 應用程式（APK）檔案。</string>
     <string name="apk_check_app">%1$s\n%2$s，版本 %3$s</string>
     <string name="apk_check_signer">簽署憑證（SHA-256）：</string>
-    <string name="apk_check_not_installed">你的手機上還沒有這個應用程式，所以無從比對。如果可以，請將上方的指紋和開發者網站上公布的指紋核對一下。</string>
+    <string name="apk_check_not_installed">你的手機上還沒有這個應用程式，所以無從比對。如果可以，請將這個指紋和開發者網站上公布的指紋核對一下。</string>
     <string name="apk_check_same_signer">和你現有的版本由同一位開發者簽署。</string>
     <string name="apk_check_older">這是比你現有版本更舊的版本。</string>
     <string name="apk_check_different_signer">警告：簽署者和你現有的版本不同。此檔案不是來自同一位開發者，或已遭竄改。Android 不會用它覆蓋安裝你現有的版本。</string>
@@ -240,7 +244,7 @@
     <string name="disposable_removed_desc">它的期限到了。這是拋棄式應用程式。</string>
     <string name="disposable_frozen_title">已凍結 %1$s</string>
     <string name="disposable_confirm_desc">它的期限到了，現在已凍結。輕觸這裡即可永久移除（Android 會請你確認）。</string>
-    <string name="disposable_frozen_desc">它的期限到了，但 Android 不允許 Shelter 未經詢問就移除它。你可以隨時從 Shelter 分頁解除安裝。</string>
+    <string name="disposable_frozen_desc">它的期限到了，但 Android 不允許 Shelter 未經詢問就移除它。你可以隨時從「工作」分頁解除安裝。</string>
 
     <!-- Focus -->
     <string name="focus_intro">凍結是 Android 上最強力的「別打開這個」。這些工具利用它，幫你找回時間。</string>
@@ -255,7 +259,7 @@
     <string name="focus_start_title">專注時間</string>
     <string name="focus_for_minutes">%1$d 分鐘</string>
     <string name="focus_started">已凍結 %1$d 個應用程式，為期 %2$d 分鐘。</string>
-    <string name="focus_nothing_to_freeze">沒有可凍結的應用程式：請先將應用程式加入「自動凍結」清單（在 Shelter 分頁中長按應用程式）。</string>
+    <string name="focus_nothing_to_freeze">沒有可凍結的應用程式：請先將應用程式加入「自動凍結」清單（在「工作」分頁中長按應用程式）。</string>
     <string name="focus_running_title">專注時段進行中</string>
     <string name="focus_running_desc">至 %1$s。</string>
     <string name="focus_stop">立即結束</string>
@@ -386,9 +390,9 @@
     <string name="dual_step_clone">1. 將 %1$s 放入工作資料夾</string>
     <string name="dual_step_clone_desc">輕觸即可克隆。你個人的 WhatsApp 不會受到影響。</string>
     <string name="dual_step_done">1. %1$s 已在工作資料夾中</string>
-    <string name="dual_step_done_desc">從 Shelter 分頁或帶有工作標誌的圖示開啟它。</string>
+    <string name="dual_step_done_desc">從「工作」分頁或帶有工作標誌的圖示開啟它。</string>
     <string name="dual_step_verify">2. 驗證第二個號碼</string>
-    <string name="dual_step_verify_desc">WhatsApp 會透過簡訊或來電傳送驗證碼。工作副本無法讀取簡訊，所以請自行輸入驗證碼，或開啟下方的「工作應用程式的驗證碼」來取得「複製」按鈕。</string>
+    <string name="dual_step_verify_desc">WhatsApp 會透過簡訊或來電傳送驗證碼。工作副本無法讀取簡訊，所以請自行輸入驗證碼，或在本頁開啟「工作應用程式的驗證碼」來取得「複製」按鈕。</string>
     <string name="dual_step_notify">3. 允許它的通知</string>
     <string name="dual_step_notify_desc">工作副本第一次啟動時會要求通知權限。如果訊息延遲送達，請參閱「通知」&gt;「手機的電池設定」。</string>
     <string name="dual_codes">工作應用程式的驗證碼</string>
@@ -467,7 +471,7 @@
     <string name="battery_open_app_info">Shelter 的應用程式資訊</string>
     <string name="battery_open_app_info_desc">Shelter 的電池和背景設定</string>
     <string name="battery_open_work_apps">工作應用程式</string>
-    <string name="battery_open_work_apps_desc">在 Shelter 分頁中開啟工作應用程式的管理頁面，然後選擇「工作副本的系統應用程式資訊」</string>
+    <string name="battery_open_work_apps_desc">在「工作」分頁中開啟工作應用程式的管理頁面，然後選擇「工作副本的系統應用程式資訊」</string>
 
     <!-- Lists -->
     <string name="list_banner_ok">知道了</string>
@@ -503,7 +507,7 @@
     <string name="look_swipe_desc">向左滑動可凍結或解凍，向右滑動可開啟</string>
     <string name="look_grey">已凍結應用程式顯示灰色圖示</string>
     <string name="look_grey_desc">讓已凍結和已暫停的應用程式一目了然</string>
-    <string name="look_banners">再次顯示清單上方的提示</string>
+    <string name="look_banners">再次顯示應用程式清單上的提示</string>
     <string name="look_banners_desc">你用「知道了」關閉的簡短說明</string>
     <string name="look_banners_done">下次開啟 Shelter 時會再次顯示。</string>
     <string name="look_lists_note">清單的變更會在下次開啟 Shelter 時生效。</string>
@@ -512,8 +516,8 @@
     <string name="look_egg_desc">解凍應用程式時會跳出一顆小蛋</string>
     <string name="look_haptics">震動</string>
     <string name="look_haptics_desc">滑動或凍結時短暫震動</string>
-    <string name="look_sounds">點擊聲</string>
-    <string name="look_sounds_desc">滑動時發出輕柔的點擊聲</string>
+    <string name="look_sounds">喀噠聲</string>
+    <string name="look_sounds_desc">滑動時發出輕柔的喀噠聲</string>
     <string name="look_seasonal">節慶問候</string>
     <string name="look_seasonal_desc">在「Plus」分頁顯示齋月、開齋節、排燈節、農曆新年、諾魯茲節、聖誕節和新年的問候</string>
     <string name="look_shake">搖晃即凍結</string>
@@ -619,11 +623,11 @@
     <plurals name="health_problems">
         <item quantity="other">有 %1$d 個項目需要你注意</item>
     </plurals>
-    <string name="health_problems_desc">輕觸下方標記的項目即可修正。</string>
+    <string name="health_problems_desc">輕觸標記的項目即可修正。</string>
     <string name="health_recheck">再次檢查</string>
     <string name="health_profile">工作資料夾</string>
     <string name="health_profile_ok">Shelter 管理著工作資料夾，並且可以連線到它。</string>
-    <string name="health_profile_bad">Shelter 無法連線到工作資料夾。請開啟一次 Shelter 分頁，或重新啟動手機。</string>
+    <string name="health_profile_bad">Shelter 無法連線到工作資料夾。請開啟一次「工作」分頁，或重新啟動手機。</string>
     <string name="health_restart">沒有待處理的重新啟動</string>
     <string name="health_restart_desc">更新後，部分鎖定設定需要重新啟動手機一次。</string>
     <string name="health_shizuku">Shizuku</string>
@@ -648,7 +652,7 @@
     </plurals>
     <string name="health_report">取得協助</string>
     <string name="health_share">分享手機報告</string>
-    <string name="health_share_desc">上方的結果、你的手機型號和 Android 版本，用於回報錯誤</string>
+    <string name="health_share_desc">這些檢查結果、你的手機型號和 Android 版本，用於回報錯誤</string>
     <string name="health_report_issue">在 GitHub 上回報問題</string>
     <string name="health_report_issue_desc">在瀏覽器中開啟新的 issue，並已填入你的手機型號</string>
 
@@ -674,10 +678,10 @@
     <string name="help_shizuku_text">Shizuku 是一款免費應用程式，能讓其他應用程式在你的許可下執行一些系統指令，而不需要 root。Shelter 用它來在不經過系統安裝程式的情況下克隆應用程式、將 APK 檔案安裝到工作資料夾、在工作資料夾內授予自己各種存取權，以及停用個人應用程式。\n\n在沒有 root 的情況下，Shizuku 需要透過「無線偵錯」啟動，這需要 Wi-Fi，而且每次重新啟動手機後都必須再啟動一次。</string>
     <string name="help_screenshots">兩個資料夾之間的螢幕截圖與檔案</string>
     <string name="help_screenshots_desc">同步、分享、檔案穿梭</string>
-    <string name="help_screenshots_text">• 「同步工作螢幕截圖」會將工作應用程式的螢幕截圖複製到你的相簿和剪貼簿。\n• 「傳送到工作 / 個人資料夾」會出現在每個分享選單中。\n• 檔案穿梭會在每個資料夾的「檔案」應用程式中顯示另一個資料夾的檔案。\n• 「檔案」（Plus 分頁）新增了資料夾同步、移動資料夾，以及分享選單中的工作應用程式。</string>
+    <string name="help_screenshots_text">• 「同步工作螢幕截圖」會將工作應用程式的螢幕截圖複製到你的相簿和剪貼簿。\n• 「傳送到工作 / 個人資料夾」會出現在每個分享選單中。\n• 檔案穿梭會在每個資料夾的「檔案」應用程式中顯示另一個資料夾的檔案。\n• 「檔案」（「Plus」分頁）新增了資料夾同步、移動資料夾，以及分享選單中的工作應用程式。</string>
     <string name="help_switching">從原版 Shelter 轉移</string>
     <string name="help_switching_desc">如何轉移，同時盡量減少損失</string>
-    <string name="help_switching_text">原版 Shelter 和 Shelter Plus 使用不同的金鑰簽署，因此 Android 無法將其中一個更新成另一個，而且工作資料夾屬於建立它的應用程式。\n\n1. 在原版 Shelter 中匯出工作應用程式清單（如果有這項功能），或自行記下；將需要的檔案從工作資料夾中複製出來。\n2. 移除工作資料夾（「設定」&gt;「帳戶」&gt;「工作資料夾」&gt;「移除」）。\n3. 解除安裝原版 Shelter，然後安裝 Shelter Plus。\n4. 設定好 Shelter Plus 後，前往「Plus」分頁 &gt;「應用程式與安裝」&gt;「依清單重建工作資料夾」，即可一次克隆清單上的所有應用程式。\n\n舊工作應用程式內的資料（聊天記錄、登入狀態）在沒有 root 的情況下，任何應用程式都無法搬移；請重新登入，或使用各應用程式自己的備份功能。</string>
+    <string name="help_switching_text">原版 Shelter 和 Shelter Plus 使用不同的金鑰簽署，因此 Android 無法將其中一個更新成另一個，而且工作資料夾屬於建立它的應用程式。\n\n1. 在原版 Shelter 中匯出工作應用程式清單（如果有這項功能），或自行記下；將需要的檔案從工作資料夾中複製出來。\n2. 移除工作資料夾（「設定」&gt;「帳戶」&gt;「工作資料夾」&gt;「移除」）。\n3. 解除安裝原版 Shelter，然後安裝 Shelter Plus。\n4. 設定好 Shelter Plus 後，前往「Plus」分頁 &gt;「應用程式」&gt;「依清單重建工作資料夾」，即可一次克隆清單上的所有應用程式。\n\n舊工作應用程式內的資料（聊天記錄、登入狀態）在沒有 root 的情況下，任何應用程式都無法搬移；請重新登入，或使用各應用程式自己的備份功能。</string>
     <string name="help_limits">Android 不允許的事</string>
     <string name="help_limits_desc">省得你到處找</string>
     <string name="help_limits_text">• 多個工作資料夾：Android 只允許一個。模式是最接近的替代方案。\n• 工作資料夾中的簡訊：Android 11 以上版本完全不允許。請使用驗證碼轉發。\n• 在資料夾之間連同資料一起搬移應用程式：需要 root。\n• 在工作資料夾內使用 SD 卡和 USB 隨身碟：個人擁有的手機無法使用。\n• 像系統的工作開關一樣暫停整個資料夾：改為提供全部凍結。\n• 為工作應用程式封鎖簡訊或 USB 檔案傳輸：僅限公司擁有的手機。</string>
@@ -713,7 +717,7 @@
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">封鎖工作應用程式中的廣告和追蹤器</string>
     <string name="netplus_filter_desc">包含約 80,000 個廣告、追蹤和惡意軟體網域的清單，工作應用程式將無法再連上這些網域</string>
-    <string name="netplus_filter_cutoff">你切斷網路的應用程式（已封鎖、不在連網時段內，或設為「僅在開啟時連網」）需要 Shelter 的 VPN 才能完全封鎖。只要有任何應用程式處於斷網狀態，過濾器就會暫停；你可以在下方變更這項設定。</string>
+    <string name="netplus_filter_cutoff">你切斷網路的應用程式（已封鎖、不在連網時段內，或設為「僅在開啟時連網」）需要 Shelter 的 VPN 才能完全封鎖。只要有任何應用程式處於斷網狀態，過濾器就會暫停；「應用程式斷網時繼續過濾」開關可以改變這一點。在兒童模式中，過濾器永遠不會暫停：斷網的應用程式會改受該開關所說明的較弱封鎖。</string>
     <string name="netplus_filter_confirm">Shelter 會成為工作資料夾的 VPN，但只有 DNS 查詢（應用程式要求的網域名稱）會經過它；其他流量都直接連上網際網路。清單上的名稱會得到「網域不存在」的回應；其他名稱則照常向你網路的 DNS 伺服器查詢。\n\n工作資料夾只能有一個 VPN：開啟這項功能時，你在工作資料夾中使用的 VPN 應用程式會被取代。使用自有加密 DNS 的應用程式可以繞過它。\n\n此清單是 StevenBlack hosts 清單（MIT 授權），已內建在應用程式中。</string>
     <string name="netplus_filter_on">開啟</string>
     <string name="netplus_log_desc">哪些工作應用程式查詢了什麼，以及哪些被封鎖</string>
@@ -739,7 +743,7 @@
     <string name="vpn_check_desc">工作應用程式真的有透過你的 VPN 連線嗎？</string>
     <string name="vpn_check_active">目前工作應用程式正透過 VPN 連線。</string>
     <string name="vpn_check_inactive">目前工作應用程式沒有透過任何 VPN 連線。</string>
-    <string name="vpn_check_no_always_on">工作資料夾沒有設定永久連線的 VPN。如果你在那裡使用 VPN，請將它設為永久連線（上方的 VPN 區段），讓它能自動重新連線。</string>
+    <string name="vpn_check_no_always_on">工作資料夾沒有設定永久連線的 VPN。如果你在那裡使用 VPN，請在工作資料夾的 VPN 設定中將它設為永久連線，讓它能自動重新連線。</string>
     <string name="vpn_check_shelter">Shelter 本身佔用了工作資料夾的 VPN 位置（封鎖或過濾）。VPN 應用程式無法同時在那裡使用。</string>
     <string name="vpn_check_no_lockdown">%1$s 是永久連線的 VPN，但沒有開啟「封鎖未使用 VPN 的連線」：在它重新連線期間，工作應用程式可以不透過它連上網際網路。開啟這項設定即可堵住這個漏洞。</string>
     <string name="vpn_check_good">%1$s 是永久連線的 VPN，並已開啟「封鎖未使用 VPN 的連線」：工作應用程式無法繞過它連上網路。</string>
@@ -777,7 +781,7 @@
     <string name="rules_add_desc">先選擇發生什麼事，再選擇 Shelter 要做什麼</string>
     <string name="rules_when">當</string>
     <string name="rules_then">就</string>
-    <string name="rule_when_then">當%1$s時：%2$s</string>
+    <string name="rule_when_then">當 %1$s 時：%2$s</string>
     <string name="rule_paused_prefix">（已暫停）</string>
     <string name="rule_charging_on">手機開始充電</string>
     <string name="rule_charging_off">手機停止充電</string>
@@ -801,10 +805,10 @@
     <string name="rules_undo">復原</string>
     <string name="rules_undo_switch">提供復原選項</string>
     <string name="rules_undo_desc">規則、模式切換或搖晃變更了你的應用程式後，會有一則通知讓你在一分鐘內復原</string>
-    <string name="rules_note">對於 Shelter 無法偵測的觸發條件（抵達某個地點、個人資料夾中的日曆、NFC 標籤），請使用搭配 Shelter 外掛程式的 MacroDroid 或 Tasker，或使用下方的連結。</string>
+    <string name="rules_note">對於 Shelter 無法偵測的觸發條件（抵達某個地點、個人資料夾中的日曆、NFC 標籤），請使用搭配 Shelter 外掛程式的 MacroDroid 或 Tasker，或使用能執行 Shelter 動作的連結。</string>
     <string name="links_title">執行 Shelter 動作的連結</string>
     <string name="links_desc">適用於主畫面應用程式、NFC 標籤和自動化：shelterplus://…</string>
-    <string name="links_text">開啟「允許其他應用程式控制 Shelter」後，這些連結即可使用：\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME（名稱留空：無模式）\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE 是應用程式的套件名稱，顯示在 Shelter 分頁中應用程式名稱的下方。NAME 是模式名稱，MINUTES 是分鐘數。</string>
+    <string name="links_text">開啟「允許其他應用程式控制 Shelter」後，這些連結即可使用：\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME（名稱留空：無模式）\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE 是應用程式的套件名稱，顯示在「工作」分頁中應用程式名稱的下方。NAME 是模式名稱，MINUTES 是分鐘數。</string>
     <string name="nfc_entry">寫入 NFC 標籤</string>
     <string name="nfc_entry_desc">用手機碰觸標籤即可凍結、解凍、專注或切換模式</string>
     <string-array name="nfc_actions">
@@ -877,6 +881,8 @@
     <string name="search_settings_empty">輸入一個字詞，例如「剪貼簿」、「VPN」或「就寢」。</string>
     <string name="search_settings_none">找不到與「%1$s」相關的內容。</string>
     <string name="modes_kids_locked">兒童模式已開啟。只有機主可以切換模式：請開啟 Shelter 並解鎖。</string>
+    <string name="modes_kids_locked_change">兒童模式已開啟。只有機主可以變更模式、規則、應用程式設定或日曆模式，或還原已儲存的設定：請在 Shelter 要求時解鎖。</string>
+    <string name="modes_kids_owner_title">兒童模式已開啟：解鎖後才能進行這項變更</string>
     <string name="netplus_filter_paused">目前已暫停：有應用程式被切斷網路，正受到完全封鎖</string>
     <string name="netplus_soft_cutoff">應用程式斷網時繼續過濾</string>
     <string name="netplus_soft_cutoff_desc">這樣一來，被切斷網路的應用程式只會無法查詢網域名稱，封鎖效果較弱：它們仍可透過固定位址、自有的加密 DNS、某個工作應用程式不久前剛查詢過的名稱，或已經建立的連線連上伺服器。</string>
@@ -894,4 +900,34 @@
     <string name="api_lock_refused">未通過 Shelter 的鎖定</string>
     <string name="api_docs">自動化應用程式的所有指令</string>
     <string name="api_docs_desc">完整清單，附 MacroDroid、Tasker 和 adb 範例（開啟 GitHub）</string>
+    <!-- Settings redesign: section titles and short descriptions (the long ones show on a long press) -->
+    <string name="settings_section_freezing">凍結與自動化</string>
+    <string name="settings_section_between">在兩個資料夾之間</string>
+    <string name="settings_section_plus">Shelter Plus</string>
+    <string name="settings_page_automation_short">排程、重新啟動後、圖塊和其他應用程式</string>
+    <string name="settings_page_tools_short">已設定的內容、匯出與匯入、說明</string>
+    <string name="settings_auto_freeze_service_short">螢幕鎖定時，凍結透過捷徑開啟的應用程式</string>
+    <string name="settings_dont_freeze_foreground_short">不凍結仍在螢幕上的應用程式，例如音樂播放器</string>
+    <string name="settings_screenshot_sync_short">工作螢幕截圖也會出現在你的個人相簿中</string>
+    <string name="settings_cross_profile_file_chooser_short">在「檔案」應用程式中瀏覽和複製兩個資料夾的檔案</string>
+    <string name="settings_block_contacts_searching_short">個人應用程式無法查詢工作聯絡人</string>
+    <string name="settings_shizuku_clone_short">不透過系統安裝程式克隆應用程式（需要 Shizuku）</string>
+    <string name="settings_payment_stub_short">讓你選擇用於感應付款的工作應用程式</string>
+    <string name="settings_hold_hint">提示：長按設定項目即可查看完整說明。</string>
+
+    <!-- Shelter Plus 2.1: new Plus tab cards (feature groups, see plus/Features.java) -->
+    <string name="hub_lockplus">鎖定與暫停</string>
+    <string name="hub_lockplus_desc">自動鎖定、加強工作鎖定、暫停、PIN 復原碼</string>
+    <string name="hub_safety">緊急狀況</string>
+    <string name="hub_safety_desc">邊境模式、緊急按鈕、失竊觸發條件、脅迫代碼</string>
+    <string name="hub_exposure">誰能窺看</string>
+    <string name="hub_exposure_desc">間諜軟體警示、防詐護盾、鍵盤與 AI 防護</string>
+    <string name="hub_life">生活小幫手</string>
+    <string name="hub_life_desc">聯絡人、忙碌時段、Quick Share、司機應用程式、家庭</string>
+    <string name="hub_power">進階工具</string>
+    <string name="hub_power_desc">更多規則、工作應用程式資料夾、捷徑、應用程式設定</string>
+    <string name="hub_guide">設定指南</string>
+    <!-- About > Support Shelter Plus: where people can donate -->
+    <string name="settings_donate_desc">請我喝杯咖啡，或每月贊助支持</string>
+    <string name="hub_guide_desc">依目標設定、國家與旅行套組、Shelter 能做什麼</string>
 </resources>

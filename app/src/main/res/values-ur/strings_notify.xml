@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: اطلاعات اور کالز (Urdu) -->
+<resources>
+    <string name="fn_access_needed_by">“جواب دیں” بٹن، استثنا کی فہرست، مجموعے، دفتری اوقات کے بعد جواب اور میڈیا کنٹرولز کو بھی اس کی ضرورت ہے۔</string>
+    <string name="fn_apps_all">تمام دفتری ایپس</string>
+    <string name="fn_apps_some">ایپس چنیں…</string>
+    <string name="fn_history_clear_confirm">محفوظ دفتری اطلاعات اس فون سے حذف ہو جائیں گی۔ اسے کالعدم نہیں کیا جا سکتا۔</string>
+
+    <!-- گھڑی اور کار سے جواب -->
+    <string name="fn_replies">گھڑی یا کار سے جواب دیں</string>
+    <string name="fn_replies_desc">ذاتی پروفائل میں کاپی ہونے والی چیٹس کو “جواب دیں” بٹن ملتا ہے۔ آپ وہاں جو بولیں یا لکھیں، وہ خود دفتری ایپ بھیجتی ہے۔</string>
+    <string name="fn_replies_needs_relay">جواب ذاتی پروفائل والی کاپیوں پر کام کرتے ہیں۔ “دفتری اطلاعات ذاتی پروفائل میں دکھائیں” بھی آن کریں۔</string>
+    <string name="fn_car">گھڑیاں اور Android Auto</string>
+    <string name="fn_car_desc">کیا کہاں کام کرتا ہے</string>
+    <string name="fn_car_explain">اسمارٹ واچز (Wear OS، Galaxy Watch، زیادہ تر فٹنس واچز) کاپیاں ان کے “جواب دیں” بٹن کے ساتھ دکھاتی ہیں۔\n\nانہیں Android Auto بلند آواز سے پڑھتا ہے اور آپ کو آواز سے جواب دینے دیتا ہے۔ یہ صرف Play Store سے انسٹال ہونے والی ایپس کے پیغامات دکھاتا ہے، اس لیے Shelter Plus کے لیے Android Auto کی ڈویلپر ترتیبات میں “Unknown sources” (نامعلوم ذرائع) آن کریں (انہیں دیکھنے کے لیے اس کے ورژن نمبر پر دس بار ٹیپ کریں)۔\n\nآپ کے جواب دفتری ایپ کے اپنے “جواب دیں” بٹن سے جاتے ہیں، اور صرف تب جب دونوں پروفائلز جڑی ہوں (“دفتری اسکرین شاٹس سنک کریں”)۔</string>
+    <string name="fn_reply_me">آپ</string>
+    <string name="fn_reply_label">جواب دیں</string>
+    <string name="fn_reply_read">پڑھا ہوا نشان زد کریں</string>
+    <string name="fn_reply_failed_title">آپ کا جواب نہیں گیا</string>
+    <string name="fn_reply_failed_desc">آپ کا جواب %1$s کو نہیں بھیجا جا سکا۔ ایپ کھول کر وہیں جواب دینے کے لیے ٹیپ کریں۔</string>
+
+    <!-- کون پھر بھی پہنچ سکتا ہے -->
+    <string name="fn_break">کون پھر بھی پہنچ سکتا ہے</string>
+    <string name="fn_break_list">لوگ اور الفاظ</string>
+    <string name="fn_break_none">ابھی کوئی نہیں۔ نام یا “فوری” جیسے الفاظ شامل کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="fn_break_hint">سارہ, خان صاحب, فوری</string>
+    <string name="fn_break_desc">جن اطلاعات میں ان میں سے کسی کا ذکر ہو (بھیجنے والے، چیٹ کے نام یا متن میں)، وہ پھر بھی آتی ہیں، چاہے ان کی ایپ خاموش ہو یا مجموعے کا انتظار کر رہی ہو۔ انہیں کوما (,) سے الگ کریں۔</string>
+
+    <!-- اطلاعات کا مجموعہ -->
+    <string name="fn_digest">اطلاعات کا مجموعہ</string>
+    <string name="fn_digest_on">دفتری اطلاعات اکٹھی پہنچائیں</string>
+    <string name="fn_digest_on_desc">چنی ہوئی ایپس کی اطلاعات الگ رکھ دی جاتی ہیں اور %1$s پر اکٹھی واپس آتی ہیں۔ ہر اطلاع آنے پر Android پھر بھی ایک لمحے کے لیے آواز دے سکتا ہے یا اسے دکھا سکتا ہے: اسے روکنے کے لیے “ایپ کی آواز بھی بند کریں” استعمال کریں۔</string>
+    <string name="fn_digest_apps">مجموعے میں ایپس</string>
+    <string name="fn_digest_silent">ایپ کی آواز بھی بند کریں</string>
+    <string name="fn_digest_silent_desc">اطلاع کے بجنے کے بعد ہی Shelter اسے الگ رکھ سکتا ہے۔ دفتری پروفائل میں ایپ کی اطلاع کی ترتیبات میں اس کے پیغامات والے زمروں کے لیے “خاموش” چنیں، تاکہ اس کی اطلاعات اکٹھی آنے تک خاموش رہیں۔</string>
+    <string name="fn_digest_times">پہنچانے کے اوقات</string>
+    <string name="fn_digest_time_add">وقت شامل کریں</string>
+    <string name="fn_digest_time_change">بدلیں</string>
+    <string name="fn_digest_time_remove">ہٹائیں</string>
+    <string name="fn_digest_times_max">پہنچانے کے زیادہ سے زیادہ چھ اوقات۔</string>
+    <string name="fn_digest_times_min">کم از کم ایک وقت رکھیں، یا مجموعہ بند کر دیں۔</string>
+    <string name="fn_digest_pick_first">پہلے مجموعے کے لیے ایپس چنیں۔</string>
+    <string name="fn_digest_needs_oreo">مجموعے کے لیے Android 8 یا اس کے بعد کا ورژن درکار ہے۔</string>
+    <string name="fn_digest_desc">کالز، الارم، یاد دہانیاں اور آپ کی استثنا کی فہرست کی کوئی بھی چیز کبھی انتظار نہیں کرتی۔ انتظار والی اطلاعات کو Android جوں کا توں رکھتا ہے اور انہیں اسی وقت واپس لاتا ہے جو ان کے آنے پر سیٹ تھا۔</string>
+    <string name="fn_digest_line">%1$s: %2$d</string>
+    <plurals name="fn_digest_title">
+        <item quantity="one">دفتری مجموعہ: %d اطلاع</item>
+        <item quantity="other">دفتری مجموعہ: %d اطلاعات</item>
+    </plurals>
+    <plurals name="fn_digest_waiting">
+        <item quantity="one">%1$d اطلاع %2$s کا انتظار کر رہی ہے</item>
+        <item quantity="other">%1$d اطلاعات %2$s کا انتظار کر رہی ہیں</item>
+    </plurals>
+    <plurals name="fn_digest_waiting_tomorrow">
+        <item quantity="one">%1$d اطلاع کل %2$s کا انتظار کر رہی ہے</item>
+        <item quantity="other">%1$d اطلاعات کل %2$s کا انتظار کر رہی ہیں</item>
+    </plurals>
+
+    <!-- دفتری اوقات کے بعد جواب -->
+    <string name="fn_away">دفتری اوقات کے بعد جواب</string>
+    <string name="fn_away_on">دفتری چیٹس کا خود بخود جواب دیں</string>
+    <string name="fn_away_on_hours">کام کے اوقات (%1$s) کے باہر، چنی ہوئی ایپس کی چیٹس کو آپ کا جواب ایک بار ملتا ہے۔</string>
+    <string name="fn_away_on_always">آپ غیر حاضر ہیں: چنی ہوئی ایپس کی چیٹس کو کسی بھی وقت آپ کا جواب ایک بار ملتا ہے۔</string>
+    <string name="fn_away_text">آپ کا جواب</string>
+    <string name="fn_away_text_hint">دفتر کا وقت ختم ہو گیا ہے، کل جواب ملے گا۔</string>
+    <string name="fn_away_default">میں ابھی دفتر میں نہیں ہوں۔ واپسی پر جواب ملے گا۔</string>
+    <string name="fn_away_when">کب</string>
+    <string name="fn_away_when_hours">کام کے اوقات کے باہر</string>
+    <string name="fn_away_when_always">ہر وقت (غیر حاضر)</string>
+    <string name="fn_away_hours">کام کے اوقات</string>
+    <string name="fn_away_hours_value">%1$s، %2$s سے %3$s تک</string>
+    <string name="fn_away_hours_from">کام شروع ہوتا ہے</string>
+    <string name="fn_away_hours_to">کام ختم ہوتا ہے</string>
+    <string name="fn_away_hours_days">کام کے دن</string>
+    <string name="fn_away_apps">جواب دینے والی ایپس</string>
+    <string name="fn_away_groups">گروپ چیٹس کو بھی جواب دیں</string>
+    <string name="fn_away_groups_desc">بند: صرف وہ چیٹس جواب پاتی ہیں جنہیں ایپ ایک شخص سے چیٹ کے طور پر نشان زد کرے۔ جن چیٹس پر ایپ کوئی نشان نہ لگائے، انہیں جواب نہیں ملتا۔</string>
+    <string name="fn_away_pick_first">پہلے وہ ایپس چنیں جو جواب دیں۔</string>
+    <string name="fn_away_confirm">یہ جواب Shelter %2$s کی چیٹس کو دے گا:\n\n“%1$s”\n\nجواب آپ کے نام سے، ایپ کے اپنے “جواب دیں” بٹن کے ذریعے، ہر چیٹ کو 12 گھنٹے میں ایک بار جاتا ہے۔ %3$s</string>
+    <string name="fn_away_confirm_no_groups">جب تک آپ اجازت نہ دیں، گروپ چیٹس کو نہیں چھیڑا جاتا۔</string>
+    <string name="fn_away_confirm_groups">گروپ چیٹس کو بھی جواب ملتا ہے۔</string>
+    <string name="fn_away_confirm_yes">میری طرف سے جواب دیں</string>
+    <string name="fn_away_log">بھیجے گئے جواب</string>
+    <plurals name="fn_away_log_today">
+        <item quantity="one">آج %d جواب بھیجا گیا۔ آخری جواب دیکھنے کے لیے ٹیپ کریں۔</item>
+        <item quantity="other">آج %d جواب بھیجے گئے۔ آخری جواب دیکھنے کے لیے ٹیپ کریں۔</item>
+    </plurals>
+    <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
+    <string name="fn_away_log_empty">ابھی کوئی جواب نہیں بھیجا گیا۔</string>
+    <string name="fn_away_desc">ان ایپس کے ساتھ کام کرتا ہے جن کی اطلاعات میں “جواب دیں” بٹن ہو (WhatsApp، Telegram، Signal، Teams، Slack اور زیادہ تر چیٹ ایپس)۔ جب آپ کام پر ہوں تو کچھ نہیں بھیجا جاتا۔</string>
+
+    <!-- آنے والی کالز کی جانچ -->
+    <string name="fn_call">آنے والی کالز</string>
+    <string name="fn_call_check">کسی ایپ کی کالز جانچیں</string>
+    <string name="fn_call_check_desc">ان میسنجرز کے لیے جو کال اسکرین کے بغیر بجتے ہیں، یا بالکل نہیں بجتے</string>
+    <string name="fn_call_title">کال کی جانچ</string>
+    <string name="fn_call_checking">جانچ ہو رہی ہے…</string>
+    <string name="fn_call_intro_fine">جانچ میں ایسا کچھ نہیں ملا جو %1$s کو بجنے سے روکے۔ چند باتیں جاننا اچھا ہے۔</string>
+    <plurals name="fn_call_intro_problems">
+        <item quantity="one">%2$d چیز %1$s کو ٹھیک سے بجنے سے روکتی ہے۔ اسے ٹھیک کرنے کے لیے اس پر ٹیپ کریں۔</item>
+        <item quantity="other">%2$d چیزیں %1$s کو ٹھیک سے بجنے سے روکتی ہیں۔ کسی کو ٹھیک کرنے کے لیے اس پر ٹیپ کریں۔</item>
+    </plurals>
+    <string name="fn_call_bad">مسائل</string>
+    <string name="fn_call_warn">ایک نظر دیکھ لیں</string>
+    <string name="fn_call_ok">ٹھیک</string>
+    <string name="fn_call_info">جاننا اچھا ہے</string>
+    <string name="fn_call_more">مزید</string>
+    <string name="fn_call_again">دوبارہ جانچیں</string>
+    <string name="fn_call_again_desc">کسی تبدیلی، یا ٹیسٹ کال کے بعد</string>
+    <string name="fn_call_fixed">ہو گیا</string>
+    <string name="fn_call_needs_shizuku">اس کے لیے Shizuku چاہیے، جو چل رہا ہو اور Shelter کو اجازت دے چکا ہو۔</string>
+    <string name="fn_call_manual_title">اسے ایپ کی ترتیبات میں بدلیں</string>
+    <string name="fn_call_manual_desc">یہ Shelter خود Shizuku کے بغیر نہیں بدل سکتا۔ اگلی اسکرین (دفتری پروفائل میں ایپ کا صفحہ) پر اس کی بیٹری کی ترتیبات کھولیں اور “غیر محدود” چنیں، یا “دیگر ایپس کے اوپر ڈسپلے” کی اجازت دیں۔</string>
+
+    <string name="fn_chk_frozen_ok">منجمد نہیں</string>
+    <string name="fn_chk_frozen_bad">ایپ منجمد ہے</string>
+    <string name="fn_chk_frozen_bad_desc">منجمد ایپ کالز وصول نہیں کر سکتی۔ غیر منجمد کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_paused_ok">موقوف نہیں</string>
+    <string name="fn_chk_paused_bad">ایپ موقوف ہے</string>
+    <string name="fn_chk_paused_bad_desc">موقوف ایپ بج نہیں سکتی۔ دوبارہ شروع کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_muted_ok">اسے Shelter نے خاموش نہیں کیا</string>
+    <string name="fn_chk_muted_bad">اسے Shelter نے خاموش کیا ہے</string>
+    <string name="fn_chk_muted_bad_desc">اس کی اطلاعات، کالز سمیت، آتے ہی ہٹا دی جاتی ہیں۔ خاموشی ختم کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_digest">اطلاعات کے مجموعے میں</string>
+    <string name="fn_chk_digest_desc">کالز کبھی مجموعے کا انتظار نہیں کرتیں؛ اس کی دوسری اطلاعات کرتی ہیں۔</string>
+    <string name="fn_chk_notif_ok">اطلاعات دکھانے کی اجازت ہے</string>
+    <string name="fn_chk_notif_bad">اطلاعات دکھانے کی اجازت نہیں</string>
+    <string name="fn_chk_notif_bad_desc">اس کے بغیر یہ بالکل نہیں بج سکتی۔ اجازت دینے کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_fsi_ok">کال اسکرین دکھا سکتی ہے</string>
+    <string name="fn_chk_fsi_ok_desc">کالز پوری اسکرین لے سکتی ہیں، فون لاک ہو تب بھی</string>
+    <string name="fn_chk_fsi_bad">کال اسکرین نہیں دکھا سکتی</string>
+    <string name="fn_chk_fsi_bad_desc">کالز صرف چھوٹی اطلاع کی طرح دکھتی ہیں۔ اس کے لیے فل اسکرین اطلاعات کی اجازت دینے کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_fsi_none">کال اسکرین نہیں مانگتی</string>
+    <string name="fn_chk_fsi_none_desc">یہ ایپ کالز اپنے طریقے سے دکھاتی ہے۔</string>
+    <string name="fn_chk_channel_never">ابھی کوئی کال نظر نہیں آئی</string>
+    <string name="fn_chk_channel_never_desc">کسی سے اس ایپ پر کال کروائیں، پھر دوبارہ جانچیں: تب Shelter دیکھ لیتا ہے کہ اس کی کالز کیسے آتی ہیں۔</string>
+    <string name="fn_chk_channel_seen">ایک کال نظر آئی</string>
+    <string name="fn_chk_channel_seen_desc">ایک کال %1$s نظر آئی؛ یہ فون نہیں بتاتا کہ اس کا چینل کیسے سیٹ ہے۔</string>
+    <string name="fn_chk_channel_ok">اس کی آخری کال اسکرین پر آ کر بج سکتی تھی</string>
+    <string name="fn_chk_channel_ok_desc">کال (%2$s) چینل “%1$s” پر آئی، جو کافی اونچا سیٹ ہے۔</string>
+    <string name="fn_chk_channel_low">اس کی کالز اسکرین پر نہیں آ سکتیں</string>
+    <string name="fn_chk_channel_low_desc">اس کی آخری کال چینل “%1$s” پر آئی، جو اتنا نیچا سیٹ ہے کہ نہ اسکرین پر آ سکتا ہے نہ کال اسکرین دکھا سکتا ہے۔ ٹیپ کریں، وہ چینل کھولیں اور “اسکرین پر پاپ کریں” یا “فوری” چنیں۔</string>
+    <string name="fn_chk_channel_off">اس کا کال چینل بند ہے</string>
+    <string name="fn_chk_channel_off_desc">اس کی آخری کال چینل “%1$s” پر آئی، جو بند ہے۔ ٹیپ کر کے اسے آن کریں۔</string>
+    <string name="fn_chk_background_bad">بیک گراؤنڈ میں محدود</string>
+    <string name="fn_chk_background_bad_desc">اسکرین پر نہ ہو تو Android اسے روک دیتا ہے، اس لیے کالز نہیں آتیں۔ پابندی ہٹانے کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_battery_ok">بیٹری کی بہتر سازی نہیں</string>
+    <string name="fn_chk_battery_warn">بیٹری کی بہتر سازی آن ہے</string>
+    <string name="fn_chk_battery_warn_desc">فون سویا ہو تو کالز دیر سے آ سکتی ہیں۔ ٹیپ کریں، دفتری پروفائل کی فہرست میں ایپ ڈھونڈیں اور “بہتر نہ بنائیں” چنیں۔</string>
+    <string name="fn_chk_overlay_ok">دوسری ایپس کے اوپر آ سکتی ہے</string>
+    <string name="fn_chk_overlay_warn">دوسری ایپس کے اوپر نہیں آ سکتی</string>
+    <string name="fn_chk_overlay_warn_desc">کچھ میسنجرز کو کال اسکرین دکھانے کے لیے یہ چاہیے۔ اجازت دینے کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_ringer_ok">فون بجتا ہے</string>
+    <string name="fn_chk_ringer_vibrate">فون وائبریٹ پر ہے</string>
+    <string name="fn_chk_ringer_silent">فون خاموش ہے</string>
+    <string name="fn_chk_ringer_desc">کالز بلند آواز سے نہیں بجیں گی۔ آواز کی ترتیبات کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_dnd_ok">“ڈسٹرب نہ کریں” بند ہے</string>
+    <string name="fn_chk_dnd_on">“ڈسٹرب نہ کریں” آن ہے</string>
+    <string name="fn_chk_dnd_on_desc">دفتری ایپس کی کالز خاموش رہ سکتی ہیں، جب تک ایپ کو اجازت نہ ہو۔ ترتیبات کے لیے ٹیپ کریں۔</string>
+    <string name="fn_chk_maker">بیٹری کے اصول: %1$s</string>
+    <string name="fn_chk_maker_desc">فون بنانے والی کمپنیاں بیٹری کے اپنے اصول شامل کرتی ہیں جو Android نہیں بتا سکتا۔ آپ کے فون کے قدم دیکھنے کے لیے ٹیپ کریں۔</string>
+
+    <!-- دفتری آواز -->
+    <string name="fn_sound">دفتری آواز</string>
+    <string name="fn_sound_notification">دفتری اطلاع کی آواز</string>
+    <string name="fn_sound_ringtone">دفتری رنگ ٹون</string>
+    <string name="fn_sound_loading">…</string>
+    <string name="fn_sound_silent">خاموش</string>
+    <string name="fn_sound_personal">ذاتی پروفائل جیسی (%1$s)</string>
+    <string name="fn_sound_not_taken">دفتری پروفائل کے لیے Android نے یہ آواز نہیں لی۔ اگر دفتری پروفائل ذاتی پروفائل کی آوازیں استعمال کرتی ہے تو پہلے فون کی آواز کی ترتیبات میں “ذاتی پروفائل کی آوازیں استعمال کریں” بند کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="fn_sound_not_kept">اب دفتری پروفائل کی اپنی آوازیں ہیں۔ یہ ذاتی پروفائل جیسی نہیں رہ سکیں، کیونکہ یہ ذاتی پروفائل کی فائلیں ہیں: %1$s۔ اگر غلط آواز سنائی دے تو انہیں یہاں چنیں۔</string>
+    <string name="fn_sound_name_notification">اطلاع کی آواز</string>
+    <string name="fn_sound_name_ringtone">رنگ ٹون</string>
+    <string name="fn_sound_name_alarm">الارم کی آواز</string>
+    <string name="fn_sound_follows">ذاتی پروفائل کی آوازوں کے مطابق</string>
+    <string name="fn_sound_system">فون کی آواز کی ترتیبات</string>
+    <string name="fn_sound_system_desc">کچھ فونز میں وہاں “دفتری پروفائل کی آوازیں” کا آپشن ہوتا ہے</string>
+    <string name="fn_sound_desc">سن کر جانیں کہ پیغام کس طرف سے آیا: جو دفتری ایپس ڈیفالٹ آواز استعمال کرتی ہیں، وہ یہ آواز بجاتی ہیں۔ اگر دفتری پروفائل ذاتی پروفائل کی آوازیں استعمال کرتی ہے تو پہلے فون کی آواز کی ترتیبات میں “ذاتی پروفائل کی آوازیں استعمال کریں” بند کریں: کچھ فون اسے خود بند نہیں کرتے۔</string>
+    <string name="fn_sound_permission">دفتری پروفائل کی آوازیں بدلنے کے لیے دفتری پروفائل والے Shelter کو “سسٹم کی ترتیبات میں ترمیم کریں” کی اجازت چاہیے۔ اگلی اسکرین پر (Shelter، دفتری بیج والا) اس کی اجازت دیں، پھر واپس آ کر آواز چنیں۔</string>
+    <string name="fn_sound_no_permission">دفتری پروفائل کی آوازیں بدلنے کے لیے Shelter کو وہاں “سسٹم کی ترتیبات میں ترمیم کریں” کی اجازت چاہیے۔</string>
+
+    <!-- دفتری میڈیا کنٹرولز -->
+    <string name="fn_media">دفتری میڈیا کنٹرولز</string>
+    <string name="fn_media_on">دفتری موسیقی ذاتی پلیئرز میں دکھائیں</string>
+    <string name="fn_media_on_desc">دفتری ایپس میں چلنے والی موسیقی، پوڈکاسٹس اور ویڈیوز فون کے میڈیا پلیئر (فوری ترتیبات، لاک اسکرین)، آپ کے لانچر کے میڈیا ویجٹ اور ذاتی پروفائل کے دوسرے پلیئرز میں دکھائی دیتی ہیں، چلانے، روکنے اور آگے بڑھانے کے بٹنوں کے ساتھ۔</string>
+    <string name="fn_media_channel">دفتری میڈیا</string>
+    <string name="fn_media_channel_desc">دفتری ایپس میں جو چل رہا ہے، اس کے بٹنوں کے ساتھ</string>
+    <string name="fn_media_play">چلائیں</string>
+    <string name="fn_media_pause">روکیں</string>
+    <string name="fn_media_next">اگلا</string>
+    <string name="fn_media_previous">پچھلا</string>
+
+    <!-- اطلاعات کے صفحے اور کال کی جانچ کے مختصر متن -->
+    <string name="notif_lead">چنیں کہ کون سی دفتری اطلاعات آپ تک پہنچیں، اور کب۔</string>
+    <string name="notif_status_watch_on">گھڑی: آن</string>
+    <string name="notif_status_watch_off">گھڑی: بند</string>
+    <plurals name="notif_status_muted">
+        <item quantity="one">%d ایپ خاموش</item>
+        <item quantity="other">%d ایپس خاموش</item>
+    </plurals>
+    <string name="notif_relay_short">گھڑی اور کار کو بھیجیں</string>
+    <string name="notif_relay_desc_short">آپ کی گھڑی اور کار بھی انہیں دیکھتی ہیں؛ ٹیپ سے دفتری ایپ کھلتی ہے</string>
+    <string name="fn_replies_desc_short">چیٹس کو “جواب دیں” بٹن ملتا ہے، اور دفتری ایپ آپ کا جواب بھیجتی ہے</string>
+    <plurals name="notif_history_status_n">
+        <item quantity="one">%d محفوظ</item>
+        <item quantity="other">%d محفوظ</item>
+    </plurals>
+    <string name="fn_break_status_none">ابھی کوئی نہیں</string>
+    <plurals name="fn_break_status_n">
+        <item quantity="one">%d نام یا لفظ</item>
+        <item quantity="other">%d نام یا الفاظ</item>
+    </plurals>
+    <string name="fn_digest_on_short">اکٹھی پہنچائیں</string>
+    <string name="fn_digest_on_desc_short">الگ رکھی جاتی ہیں، پھر %1$s پر اکٹھی پہنچتی ہیں</string>
+    <string name="fn_digest_silent_desc_short">تاکہ اس کی اطلاعات اکٹھی آنے تک خاموش رہیں</string>
+    <string name="fn_away_groups_desc_short">بند: صرف ایک شخص والی چیٹس کو جواب ملتا ہے</string>
+    <string name="fn_media_on_short">ذاتی پلیئرز میں دفتری موسیقی</string>
+    <string name="fn_media_on_desc_short">لاک اسکرین اور فوری ترتیبات سے چلائیں، روکیں اور آگے بڑھائیں</string>
+
+    <!-- کال کی جانچ -->
+    <string name="fn_call_lead">جانچتا ہے کہ دفتری ایپس کی کالز بج سکتی ہیں یا نہیں۔</string>
+    <string name="fn_call_hero_again">دوبارہ جانچیں</string>
+    <string name="fn_call_status_fine">کوئی چیز %1$s کو بجنے سے نہیں روکتی</string>
+    <string name="fn_call_status_failed">جانچ نہیں ہو سکی</string>
+    <plurals name="fn_call_status_problems">
+        <item quantity="one">%2$d چیز ٹھیک کرنی ہے (%1$s)</item>
+        <item quantity="other">%2$d چیزیں ٹھیک کرنی ہیں (%1$s)</item>
+    </plurals>
+    <plurals name="fn_call_status_ok_n">
+        <item quantity="one">%d جانچ پاس ہوئی</item>
+        <item quantity="other">%d جانچیں پاس ہوئیں</item>
+    </plurals>
+</resources>

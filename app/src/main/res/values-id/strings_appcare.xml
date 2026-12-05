@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: perawatan aplikasi (FeatAppCare) -->
+<resources>
+    <string name="appcare_title">Perawatan aplikasi</string>
+    <string name="appcare_entry">Pembaruan, bersih-bersih, dan baterai</string>
+    <string name="appcare_entry_desc">Pembaruan untuk aplikasi beku, menyembunyikan aplikasi bawaan tambahan, tetap berjalan, batas baterai, templat untuk aplikasi baru, dan perbaikan untuk aplikasi bandel</string>
+    <string name="appcare_intro">Jaga aplikasi kerja tetap terbaru, rapikan profil, dan cegah aplikasi menguras baterai. Semua yang bertanda Perlu Shizuku hanya berfungsi selama aplikasi Shizuku berjalan.</string>
+
+    <!-- umum -->
+    <string name="appcare_none">Tidak ada</string>
+    <string name="appcare_done">Selesai</string>
+    <string name="appcare_failed">Tidak berhasil</string>
+    <string name="appcare_working">Sedang dikerjakan…</string>
+    <string name="appcare_loading">Memeriksa aplikasi…</string>
+    <string name="appcare_shizuku">Shizuku</string>
+    <string name="appcare_shizuku_not_running">Ini perlu Shizuku. Mulai di aplikasi Shizuku (setelah ponsel dimulai ulang, Shizuku perlu Wi-Fi untuk dimulai), lalu coba lagi.</string>
+    <string name="appcare_shizuku_no_permission">Shizuku belum mengizinkan Shelter. Buka halaman ini di Shelter dan izinkan saat Shizuku bertanya.</string>
+    <string name="appcare_no_work_profile">Shelter tidak menemukan profil kerja. Apakah profil kerja sedang nonaktif?</string>
+    <string name="appcare_no_settings_page">Ponsel ini tidak punya halaman setelan tersebut.</string>
+    <string name="appcare_not_installed_here">%1$s tidak terpasang di sisi pribadi.</string>
+
+    <!-- waktu pembaruan -->
+    <string name="appcare_updates">Pembaruan untuk aplikasi beku</string>
+    <string name="appcare_uw_toggle">Waktu pembaruan setiap malam</string>
+    <string name="appcare_uw_off">Toko aplikasi melewati aplikasi yang dibekukan, jadi aplikasi itu tidak pernah diperbarui. Fitur ini membangunkannya sebentar di malam hari, lalu membekukannya lagi.</string>
+    <string name="appcare_uw_when">%1$s selama %2$s</string>
+    <string name="appcare_uw_cond_both">di Wi-Fi dan saat mengisi daya</string>
+    <string name="appcare_uw_cond_wifi">di Wi-Fi</string>
+    <string name="appcare_uw_cond_charging">saat mengisi daya</string>
+    <string name="appcare_uw_cond_none">selalu</string>
+    <string name="appcare_uw_time">Waktu dan durasi</string>
+    <string name="appcare_uw_length">Berapa lama?</string>
+    <string name="appcare_uw_wifi">Hanya di Wi-Fi</string>
+    <string name="appcare_uw_wifi_desc">Atau jaringan lain yang tidak berkuota. Jika tidak ada, Shelter memeriksa lagi setiap 15 menit selama 3 jam.</string>
+    <string name="appcare_uw_charging">Hanya saat mengisi daya</string>
+    <string name="appcare_uw_quiet">Tetap dijeda saat dibangunkan</string>
+    <string name="appcare_uw_quiet_desc">Aplikasi tidak bisa dibuka dan tetap diam selama waktu pembaruan berlangsung. Nonaktifkan ini jika toko aplikasi Anda tidak memperbarui aplikasi yang dijeda.</string>
+    <string name="appcare_uw_skip">Biarkan ini tetap beku</string>
+    <string name="appcare_uw_open_now">Mulai waktu pembaruan sekarang</string>
+    <plurals name="appcare_uw_open_now_desc">
+        <item quantity="other">Membangunkan %d aplikasi beku selama waktu pembaruan Anda, agar Anda bisa memperbaruinya di toko aplikasi</item>
+    </plurals>
+    <plurals name="appcare_uw_opened">
+        <item quantity="other">%1$d aplikasi bangun sampai %2$s. Buka toko aplikasi Anda di profil kerja untuk memperbaruinya sekarang, atau biarkan toko memperbaruinya sendiri.</item>
+    </plurals>
+    <string name="appcare_uw_is_open_none">Berlangsung sampai %1$s</string>
+    <plurals name="appcare_uw_is_open">
+        <item quantity="other">Berlangsung sampai %1$s (%2$d aplikasi bangun)</item>
+    </plurals>
+    <string name="appcare_uw_close_now_desc">Ketuk untuk membekukannya lagi sekarang</string>
+    <plurals name="appcare_uw_still_awake">
+        <item quantity="other">%1$d aplikasi sedang dipakai. Shelter membekukannya dalam 10 menit.</item>
+    </plurals>
+    <string name="appcare_uw_nothing">Tidak ada aplikasi beku untuk dibangunkan.</string>
+    <string name="appcare_uw_notify_title">Waktu pembaruan berlangsung</string>
+    <plurals name="appcare_uw_notify_text">
+        <item quantity="other">%1$d aplikasi kerja yang dibekukan bisa diperbarui sampai %2$s, lalu dibekukan lagi.</item>
+    </plurals>
+    <string name="appcare_uw_close_now">Bekukan sekarang</string>
+    <string name="appcare_uw_last_opened">Waktu pembaruan terakhir: dimulai %1$s.</string>
+    <string name="appcare_uw_last_closed">Waktu pembaruan terakhir: selesai %1$s.</string>
+    <string name="appcare_uw_last_wifi">Waktu pembaruan terakhir: dilewati %1$s, tidak ada Wi-Fi.</string>
+    <string name="appcare_uw_last_charging">Waktu pembaruan terakhir: dilewati %1$s, ponsel tidak sedang mengisi daya.</string>
+    <string name="appcare_uw_last_nothing">Waktu pembaruan terakhir: %1$s, tidak ada yang dibekukan.</string>
+    <string name="appcare_uw_last_restart">Waktu pembaruan terakhir: dilewati %1$s, ponsel dimulai ulang saat menunggu Wi-Fi atau pengisian daya.</string>
+    <string name="appcare_uw_note">Kapan aplikasi benar-benar diperbarui ditentukan oleh tokonya: Google Play mencari pembaruan sekitar sekali sehari, F-Droid, Aurora, dan Obtainium punya jadwal sendiri. Waktu pembaruan yang lebih lama menangkap lebih banyak pembaruan.</string>
+
+    <!-- bersih-bersih -->
+    <string name="appcare_clean">Bersihkan profil ini</string>
+    <string name="appcare_clean_hide">Sembunyikan aplikasi bawaan tambahan</string>
+    <string name="appcare_clean_hide_desc">Android menyalin beberapa aplikasi %1$s dan Google ke profil baru. Sembunyikan yang tidak Anda perlukan di sana. Tidak ada yang dihapus.</string>
+    <string name="appcare_clean_hide_desc_google">Android menyalin beberapa aplikasi Google ke profil baru. Sembunyikan yang tidak Anda perlukan di sana. Tidak ada yang dihapus.</string>
+    <string name="appcare_clean_choose">Sembunyikan di profil kerja (%1$s)</string>
+    <string name="appcare_clean_suggested">%1$s · disarankan</string>
+    <string name="appcare_clean_hide_button">Sembunyikan</string>
+    <string name="appcare_clean_hidden_none">Tidak ada aplikasi yang disembunyikan</string>
+    <plurals name="appcare_clean_hidden">
+        <item quantity="other">%1$d aplikasi disembunyikan</item>
+    </plurals>
+    <string name="appcare_clean_nothing">Tidak ada lagi aplikasi bawaan yang bisa disembunyikan.</string>
+    <string name="appcare_clean_show">Kembalikan aplikasi tersembunyi</string>
+    <string name="appcare_clean_show_desc">Menampilkan lagi yang disembunyikan Shelter di sini</string>
+    <string name="appcare_clean_show_button">Tampilkan</string>
+    <string name="appcare_clean_show_all">Tampilkan semua</string>
+    <string name="appcare_clean_none_hidden">Shelter belum menyembunyikan aplikasi bawaan apa pun.</string>
+
+    <!-- sisi pribadi -->
+    <string name="appcare_personal">Aplikasi bawaan pribadi</string>
+    <string name="appcare_personal_intro">Untuk aplikasi bawaan ponsel yang tidak bisa dicopot: jalankan hanya di dalam profil kerja. Perlu Shizuku.</string>
+    <string name="appcare_move">Pindahkan aplikasi bawaan ke profil</string>
+    <string name="appcare_move_desc">Menyalakan salinannya di profil kerja dan mematikan yang pribadi</string>
+    <string name="appcare_move_confirm">%1$s akan dinyalakan di profil kerja dan dimatikan di sisi pribadi. Data pribadinya tetap ada, dan Anda bisa menyalakannya lagi di sini kapan saja.</string>
+    <string name="appcare_move_go">Pindahkan</string>
+    <string name="appcare_moved">%1$s kini hanya berjalan di profil kerja</string>
+    <string name="appcare_moved_desc">Hanya di profil kerja. Ketuk untuk menyalakan lagi yang pribadi.</string>
+    <string name="appcare_move_back">Nyalakan</string>
+    <string name="appcare_move_back_confirm">Nyalakan lagi %1$s di sisi pribadi? Salinan di profil kerja tetap ada; bekukan atau hapus di sana jika Anda mau.</string>
+    <string name="appcare_move_nothing">Tidak ada aplikasi bawaan di sisi pribadi yang bisa dipindahkan.</string>
+    <string name="appcare_move_refused">Shelter tidak mematikan aplikasi ini: ponsel memerlukannya di sisi pribadi.</string>
+    <string name="appcare_move_failed_work">Tidak bisa menyalakannya di profil kerja, jadi tidak ada yang dimatikan. %1$s</string>
+    <string name="appcare_move_failed_personal">Aplikasi sudah menyala di profil kerja, tetapi tidak bisa dimatikan di sisi pribadi. %1$s</string>
+    <string name="appcare_google">Google hanya di profil kerja</string>
+    <string name="appcare_google_desc">Mematikan layanan Play, Play Store, dan layanan tersembunyi Meta di sisi pribadi; Google tetap berfungsi di profil kerja. Shizuku.</string>
+    <string name="appcare_google_on">Aktif: Google dimatikan di sisi pribadi. Ketuk untuk menyalakannya lagi.</string>
+    <string name="appcare_google_warning">Layanan Play, Play Store, dan layanan tersembunyi Meta dimatikan di sisi pribadi. Google tetap berfungsi di profil kerja.\n\nDi sisi pribadi, ini menghentikan: notifikasi banyak aplikasi (messenger mungkin hanya menerima pesan saat terbuka), masuk dengan Google, Google Maps di dalam aplikasi lain, Google Pay, pembaruan Play Store, dan Find My Device. Beberapa ponsel berperilaku aneh tanpa layanan Play.\n\nShelter terlebih dahulu memastikan Google berfungsi di profil kerja. Anda bisa menyalakannya lagi di sini kapan saja.</string>
+    <string name="appcare_google_go">Matikan</string>
+    <string name="appcare_google_back">Nyalakan</string>
+    <string name="appcare_google_back_confirm">Nyalakan lagi layanan Play dan Play Store di sisi pribadi?</string>
+    <string name="appcare_google_none">Google Play maupun layanan Meta tidak ada di ponsel ini.</string>
+    <string name="appcare_google_frozen_in_work">%1$s dibekukan atau dimatikan di profil kerja, jadi tidak ada yang dimatikan di sisi pribadi. Nyalakan dulu di sana (Perawatan aplikasi, Perbaikan, Aplikasi yang perlu Google Play), lalu coba lagi.</string>
+
+    <!-- tetap berjalan -->
+    <string name="appcare_keep">Tetap berjalan</string>
+    <string name="appcare_keep_apps">Aplikasi yang harus tetap berjalan</string>
+    <string name="appcare_keep_desc">Untuk aplikasi pengemudi atau messenger: Android tidak akan membiarkannya dipaksa berhenti atau datanya terhapus tanpa sengaja, menjauhkannya dari mode siaga, dan Shelter tidak pernah membekukan atau menghentikannya sendiri.</string>
+    <string name="appcare_keep_needs_11">Perlindungan dari Android memerlukan Android 11 atau yang lebih baru. Shelter tetap tidak pernah membekukan atau menghentikan aplikasi ini sendiri.</string>
+    <string name="appcare_keep_refused">Versi Android ini hanya mengizinkan pemilik ponsel perusahaan melindungi aplikasi agar tidak dihentikan. Shelter tetap tidak pernah membekukan atau menghentikan aplikasi ini sendiri.</string>
+    <string name="appcare_keep_background">Tanpa batas baterai untuknya</string>
+    <string name="appcare_keep_background_desc">Menyetel aplikasi ini ke setelan baterai \"Tidak dibatasi\" dari Android, jadi penghematan baterai tidak pernah menahannya. Android memakai setelan ini untuk kedua profil: salinan pribadi dari aplikasi yang sama juga mendapatkannya. Shizuku.</string>
+    <string name="appcare_keep_background_on">Selesai: aplikasi ini \"Tidak dibatasi\". Ketuk untuk menyetelnya lagi.</string>
+
+    <!-- baterai -->
+    <string name="appcare_battery">Baterai dan latar belakang</string>
+    <string name="appcare_battery_intro">Batasi apa yang boleh dilakukan aplikasi kerja saat tidak Anda pakai, atau bebaskan yang harus tetap berjalan. Perlu Shizuku.</string>
+    <string name="appcare_bg_one">Penggunaan latar belakang satu aplikasi</string>
+    <string name="appcare_bg_one_desc">Dioptimalkan, dibatasi, atau tidak dibatasi</string>
+    <string name="appcare_bg_default">Dioptimalkan (setelan normal Android)</string>
+    <string name="appcare_bg_restricted">Dibatasi: hanya saat saya memakainya</string>
+    <string name="appcare_bg_unrestricted">Tidak dibatasi: tanpa batas baterai. Salinan pribadi dari aplikasi yang sama juga mendapatkannya.</string>
+    <string name="appcare_bg_unrestricted_list">Tidak dibatasi oleh Shelter: %1$s</string>
+    <string name="appcare_bucket">Grup siaga satu aplikasi</string>
+    <string name="appcare_bucket_desc">Seberapa sering Android mengizinkannya berjalan di latar belakang. Android menaikkan aplikasi lagi saat Anda membukanya, dan menurunkannya seiring waktu. Android 9 atau yang lebih baru.</string>
+    <string name="appcare_bucket_active">Aktif: seolah saya sedang memakainya</string>
+    <string name="appcare_bucket_working_set">Set kerja: sering dipakai</string>
+    <string name="appcare_bucket_frequent">Sering: kadang-kadang dipakai</string>
+    <string name="appcare_bucket_rare">Jarang: hampir tak dipakai, sangat ditahan</string>
+    <string name="appcare_bucket_restricted">Dibatasi: paling ditahan (Android 11 atau yang lebih baru)</string>
+    <string name="appcare_bucket_too_old">Ini memerlukan Android 9 atau yang lebih baru, dan Android 11 atau yang lebih baru untuk grup dibatasi.</string>
+    <string name="appcare_stop_all">Hentikan semua aplikasi kerja</string>
+    <string name="appcare_stop_all_desc">Memaksa berhenti aplikasi yang Anda masukkan ke profil kerja, kecuali daftar tetap berjalan. Shizuku.</string>
+    <plurals name="appcare_stop_confirm">
+        <item quantity="other">Hentikan %1$d aplikasi kerja sekarang?\n\n%2$s\n\nAplikasi tetap berhenti sampai Anda membukanya lagi: sampai saat itu, aplikasi tidak menerima pesan dan tidak melakukan apa pun di latar belakang. Aplikasi di daftar tetap berjalan tidak dihentikan.</item>
+    </plurals>
+    <string name="appcare_stop_go">Hentikan</string>
+    <string name="appcare_stop_none">Tidak ada aplikasi kerja yang perlu dihentikan. Aplikasi beku tidak berjalan, dan aplikasi di daftar tetap berjalan dibiarkan.</string>
+    <plurals name="appcare_stopped">
+        <item quantity="other">%d aplikasi kerja dihentikan</item>
+    </plurals>
+    <string name="appcare_bg_restrict_many">Batasi beberapa aplikasi</string>
+    <string name="appcare_bg_restrict_many_desc">Aplikasi yang dibatasi hanya berjalan saat Anda memakainya; pesannya mungkin datang terlambat</string>
+    <string name="appcare_wakelocks">Cegah aplikasi membuat ponsel tetap terjaga</string>
+    <string name="appcare_wakelocks_desc">Memblokir wake lock-nya</string>
+    <string name="appcare_wakelocks_allow">Wake lock diizinkan</string>
+    <string name="appcare_wakelocks_block">Wake lock diblokir</string>
+    <string name="appcare_battery_use">Lihat penggunaan baterai</string>
+    <string name="appcare_battery_use_desc">Halaman baterai Android, yang juga mencantumkan aplikasi kerja</string>
+
+    <!-- templat -->
+    <string name="appcare_template">Templat untuk aplikasi baru</string>
+    <string name="appcare_tpl_toggle">Pakai templat untuk aplikasi baru</string>
+    <string name="appcare_tpl_toggle_desc">Setiap aplikasi yang dipasang ke profil kerja mulai sekarang langsung mendapat setelan di layar ini</string>
+    <string name="appcare_tpl_perms">Tolak izin</string>
+    <string name="appcare_tpl_fgnet">Internet hanya saat terbuka</string>
+    <string name="appcare_tpl_fgnet_desc">Tanpa internet di latar belakang</string>
+    <string name="appcare_tpl_quarantine">Karantina</string>
+    <string name="appcare_tpl_quarantine_desc">Menolak kamera, mikrofon, lokasi, kontak, dan lainnya, memutus internet di latar belakang, dan membekukan aplikasi setelah Anda keluar</string>
+    <string name="appcare_tpl_freeze">Bekukan setelah keluar</string>
+    <string name="appcare_tpl_freeze_none">Tanpa aturan</string>
+    <string name="appcare_tpl_freeze_never">Jangan pernah bekukan sendiri</string>
+    <string name="appcare_tpl_freeze_now">Segera setelah saya keluar</string>
+    <string name="appcare_tpl_freeze_after">%1$s setelah saya keluar</string>
+    <string name="appcare_tpl_mute">Bisukan notifikasinya</string>
+    <string name="appcare_tpl_mute_desc">Notifikasinya langsung hilang begitu datang (Aplikasi kerja yang dibisukan di halaman Notifikasi)</string>
+    <string name="appcare_tpl_group">Tambahkan ke grup aplikasi</string>
+    <string name="appcare_tpl_group_none">Tanpa grup</string>
+    <plurals name="appcare_tpl_group_waiting">
+        <item quantity="other">%d aplikasi menunggu koneksi</item>
+    </plurals>
+    <string name="appcare_tpl_group_needs_link">Grup aplikasi disimpan di sisi pribadi. Aplikasi baru sampai ke grupnya melalui koneksi yang dijaga tetap terbuka oleh \"Sinkronkan Screenshot Kerja\". Selama fitur itu nonaktif, Shelter mengingat aplikasinya dan menambahkannya begitu fitur itu aktif.</string>
+    <string name="appcare_tpl_apply">Terapkan ke aplikasi sekarang</string>
+    <string name="appcare_tpl_apply_desc">Untuk aplikasi yang sudah ada di profil</string>
+    <string name="appcare_tpl_empty">Templat masih kosong: pilih beberapa setelan dulu</string>
+    <string name="appcare_tpl_strict_note">Awal ketat (di halaman Aplikasi tak tepercaya) juga aktif. Keduanya berlaku untuk aplikasi baru.</string>
+
+    <!-- perbaikan -->
+    <string name="appcare_fix">Perbaikan untuk aplikasi bandel</string>
+    <string name="appcare_fix_intro">Perbaikan sekali ketuk untuk aplikasi yang bermasalah di profil kerja.</string>
+    <string name="appcare_fix_camera">Mengambil foto di aplikasi kerja</string>
+    <string name="appcare_fix_gallery">Memilih foto di aplikasi kerja</string>
+    <string name="appcare_fix_browser">Membuka link dari aplikasi kerja</string>
+    <string name="appcare_fix_dialer">Menelepon nomor dari aplikasi kerja</string>
+    <string name="appcare_fix_inside">Beres: aplikasi di dalam profil menangani ini</string>
+    <string name="appcare_fix_personal">Diserahkan ke sisi pribadi, dan beberapa aplikasi tidak tahan dengan itu. Ketuk untuk menambahkan aplikasi bawaan ponsel ke profil.</string>
+    <string name="appcare_fix_none">Tidak ada aplikasi di profil yang bisa melakukan ini. Ketuk untuk menambahkan aplikasi bawaan ponsel.</string>
+    <string name="appcare_fix_not_found">Ponsel tidak punya aplikasi untuk ini yang bisa dimasukkan ke profil.</string>
+    <string name="appcare_fix_play">Aplikasi yang perlu Google Play</string>
+    <string name="appcare_fix_play_desc">Ketuk untuk menyalakan Play Store dan layanan Play di profil</string>
+    <string name="appcare_fix_play_ok">Beres: Play Store dan layanan Play menyala di profil</string>
+    <string name="appcare_fix_text">Memilih teks membuat aplikasi kerja mogok</string>
+    <string name="appcare_fix_text_desc">Di Xiaomi HyperOS dan MIUI 14: menyembunyikan komponen bilah alat teks Xiaomi di dalam profil, yang membuat aplikasi mogok saat Anda memilih teks</string>
+    <string name="appcare_fix_text_absent">Ponsel ini tidak punya komponen bilah alat teks Xiaomi.</string>
+    <string name="appcare_fix_bank">Aplikasi langsung tertutup di profil</string>
+    <string name="appcare_fix_bank_desc">Beberapa aplikasi bank hanya mau berjalan jika ada salinannya di sisi pribadi, meski dalam keadaan mati. Shelter menaruh salinan itu di sana dan mematikannya. Shizuku.</string>
+    <string name="appcare_fix_bank_confirm">Taruh salinan %1$s yang dimatikan di sisi pribadi? Salinan itu tidak berjalan dan tidak punya ikon di sana. Untuk menghapusnya nanti, copot lewat Setelan pribadi, bagian Aplikasi.</string>
+    <string name="appcare_fix_bank_go">Tambahkan salinan</string>
+    <string name="appcare_fix_bank_done">Salinan yang dimatikan sudah terpasang. Buka lagi aplikasinya di profil kerja.</string>
+    <string name="appcare_fix_bank_copies">Salinan yang dimatikan: %1$s</string>
+    <string name="appcare_copy_exists">Aplikasi ini sudah terpasang dan menyala di profil pribadi, jadi tidak ada yang perlu diperbaiki dengan cara ini.</string>
+    <string name="appcare_fix_payment">Bayar nirsentuh dengan aplikasi kerja</string>
+    <string name="appcare_fix_payment_desc">Menyalakan rintisan pembayaran Shelter di sisi pribadi, agar Android mengizinkan Anda memilih dompet kerja di Pembayaran nirsentuh, lalu membuka halaman itu</string>
+    <string name="appcare_fix_payment_on">Rintisan pembayaran menyala. Ketuk untuk membuka Pembayaran nirsentuh.</string>
+
+    <!-- sebelum mengkloning -->
+    <string name="appcare_clone">Sebelum mengkloning</string>
+    <string name="appcare_advice_toggle">Beri tahu jika aplikasi bisa memuat dua akun sendiri</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram, dan lainnya bisa memuat akun kedua tanpa kloning. Shelter memberi tahu Anda sebelum mengkloningnya.</string>
+    <string name="appcare_advice_title">Perlukah dikloning?</string>
+    <plurals name="appcare_advice_text">
+        <item quantity="other">Aplikasi ini bisa memuat akun kedua sendiri:\n\n%1$s\n\nSalinan di profil kerja tetap lebih baik jika Anda ingin kontak terpisah untuk tiap akun, ingin membekukan salah satunya, atau ingin menjauhkan akun kedua dari file dan foto pribadi Anda.</item>
+    </plurals>
+    <string name="appcare_advice_clone">Tetap kloning</string>
+    <string name="appcare_advice_stop_asking">Kloning, jangan tanya lagi</string>
+    <string name="appcare_advice_off">Shelter tidak akan bertanya lagi. Untuk mengaktifkannya lagi: Plus, Aplikasi, Pembaruan, bersih-bersih, dan baterai, Sebelum mengkloning.</string>
+    <string name="appcare_advice_whatsapp">dua akun di satu aplikasi: Setelan, panah di samping nama Anda, Tambah akun (perlu nomor kedua)</string>
+    <string name="appcare_advice_telegram">hingga tiga akun (lebih banyak dengan Premium): menu, panah di samping nama Anda, Tambah Akun</string>
+    <string name="appcare_advice_instagram">hingga lima akun: profil Anda, nama pengguna Anda di atas, Tambahkan akun</string>
+    <string name="appcare_advice_threads">beberapa akun, beralih dari profil Anda</string>
+    <string name="appcare_advice_facebook">beberapa akun, beralih dari menu</string>
+    <string name="appcare_advice_messenger">beberapa akun, beralih di setelannya</string>
+    <string name="appcare_advice_x">beberapa akun, beralih dari menu akun</string>
+    <string name="appcare_advice_tiktok">beberapa akun: profil Anda, nama pengguna Anda di atas, Tambah akun</string>
+    <string name="appcare_advice_discord">beberapa akun: Pengaturan, Ganti Akun</string>
+    <string name="appcare_advice_reddit">beberapa akun, beralih dari menu akun</string>
+    <string name="appcare_advice_gmail">akun sebanyak apa pun: ketuk foto Anda, Tambahkan akun lain</string>
+    <string name="appcare_advice_outlook">beberapa akun: Setelan, Tambahkan akun</string>
+    <string name="appcare_advice_slack">beberapa ruang kerja dan akun di satu aplikasi</string>
+    <string name="appcare_advice_teams">beberapa akun, akun pribadi dan kerja sekaligus</string>
+
+    <!-- versi singkat halaman Perawatan aplikasi dan Aplikasi -->
+    <string name="appcare_lead">Jaga aplikasi kerja tetap terbaru, rapi, dan hemat baterai.</string>
+    <string name="appcare_status_window">Pembaruan pukul %1$s</string>
+    <string name="appcare_status_off">Pembaruan malam: nonaktif</string>
+    <string name="appcare_status_open">Waktu pembaruan terbuka sampai %1$s</string>
+    <string name="appcare_uw_off_short">Nonaktif: toko aplikasi melewati aplikasi beku</string>
+    <string name="appcare_uw_wifi_desc_short">Atau jaringan lain yang tak berkuota; Shelter menunggu hingga 3 jam</string>
+    <string name="appcare_uw_quiet_desc_short">Aplikasi tetap tertutup dan diam selama waktu pembaruan</string>
+    <string name="appcare_keep_background_desc_short">Setelan baterai Tidak dibatasi dari Android. Perlu Shizuku</string>
+    <string name="appcare_move_short">Pindahkan aplikasi bawaan</string>
+    <string name="appcare_move_desc_short">Menjalankannya di profil kerja dan mematikan yang pribadi</string>
+    <string name="appcare_google_desc_short">Google mati di sisi pribadi, menyala di profil kerja</string>
+    <string name="appcare_wakelocks_short">Cegah ponsel tetap terjaga</string>
+    <string name="appcare_bucket_desc_short">Seberapa sering Android mengizinkannya berjalan di latar belakang</string>
+    <string name="appcare_stop_all_desc_short">Paksa berhenti aplikasi kerja, kecuali daftar tetap berjalan</string>
+    <string name="appcare_tpl_toggle_desc_short">Aplikasi kerja baru langsung mendapat setelan ini</string>
+    <string name="appcare_tpl_quarantine_desc_short">Tanpa kamera, lokasi, atau kontak, dan dibekukan setelah Anda keluar</string>
+    <string name="appcare_tpl_mute_desc_short">Notifikasinya langsung hilang begitu datang</string>
+    <string name="appcare_fix_text_desc_short">Xiaomi HyperOS dan MIUI 14: tak mogok saat Anda memilih teks</string>
+    <string name="appcare_fix_bank_short">Aplikasi langsung tertutup</string>
+    <string name="appcare_fix_bank_desc_short">Beberapa aplikasi bank perlu salinan di sisi pribadi. Perlu Shizuku</string>
+    <string name="appcare_advice_toggle_short">Beri tahu jika tak perlu kloning</string>
+    <string name="appcare_advice_toggle_desc_short">Banyak aplikasi chat bisa memuat akun kedua tanpa kloning</string>
+
+    <!-- Aplikasi -->
+    <plurals name="apps_status_new">
+        <item quantity="other">%d aplikasi pribadi baru</item>
+    </plurals>
+    <plurals name="apps_status_count">
+        <item quantity="other">%d aplikasi di profil kerja</item>
+    </plurals>
+    <string name="apps_status_none">Belum ada aplikasi di profil kerja</string>
+    <string name="apps_hero_new">Salin semua</string>
+    <string name="apps_new_found_short">Baru sejak terakhir dilihat</string>
+    <string name="appcare_entry_desc_short">Pembaruan, bersih-bersih, baterai, dan perbaikan aplikasi bandel</string>
+    <string name="apps_ask_new_desc_short">Menawarkan menyalin tiap aplikasi pribadi baru ke profil kerja</string>
+    <string name="apps_from_link_desc_short">Membukanya di browser kerja, jadi unduhannya tersimpan di sana</string>
+    <string name="apps_updates_downloads_desc_short">APK lebih baru di Download untuk aplikasi khusus profil kerja</string>
+    <string name="apps_rebuild_file_desc_short">Dari daftar yang disimpan Shelter atau Switcher</string>
+    <plurals name="apps_stores_status_n">
+        <item quantity="other">%d di profil kerja</item>
+    </plurals>
+    <string name="apps_stores_status_none">Belum ada di profil kerja</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Abas da tela principal -->
+    <string name="tab_personal">Pessoal</string>
+    <string name="tab_work">Trabalho</string>
+
+    <!-- Cartão de boas-vindas -->
+    <string name="welcome_title">Seu perfil de trabalho está pronto</string>
+    <string name="welcome_text">Os apps com uma maleta ficam lá, separados dos seus apps. Você pode desligá-los quando quiser. Para que você vai usá-lo?</string>
+    <string name="welcome_choose">Escolher</string>
+    <string name="welcome_goal_text">Você recebe uma lista curta de passos. Dá para mudar isso a qualquer momento.</string>
+
+    <!-- Blocos de objetivo -->
+    <string name="guide_goal_second_short">Segunda conta</string>
+    <string name="guide_goal_untrusted_short">App suspeito</string>
+    <string name="guide_goal_kids_short">Crianças</string>
+    <string name="guide_goal_work_short">Trabalho</string>
+    <string name="guide_goal_privacy_short">Privacidade</string>
+    <string name="guide_goal_explore_short">Só olhando</string>
+</resources>

@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus 2.1: otomasyon, ana ekran ve ileri düzey kullanıcılar -->
+<resources>
+    <!-- Dondurma ve kurallar sayfası -->
+    <string name="automation_lead">Uygulamaları otomatik dondurun: çıkınca, gece ya da yeniden başlatmadan sonra.</string>
+    <plurals name="automation_status_n">
+        <item quantity="one">%d uygulama kendiliğinden donar</item>
+        <item quantity="other">%d uygulama kendiliğinden donar</item>
+    </plurals>
+    <string name="automation_status_off">Henüz hiçbir şey otomatik dondurulmuyor</string>
+    <string name="automation_status_api_on">MacroDroid: açık</string>
+    <string name="automation_category_plus_short">Daha fazla otomasyon</string>
+    <string name="automation_screen_off_short">Ekran kapandıktan sonra dondur</string>
+    <string name="automation_api_desc_short">MacroDroid ve Tasker dondurur, aktifleştirir, açar ve kilitler</string>
+    <string name="api_events_short">Diğer uygulamalara haber ver</string>
+    <string name="api_events_desc_receivers_short">Mod, odak veya dondurma değişince otomasyon uygulamaları haber alır</string>
+    <string name="api_receivers_short">Yanıtları kimler alabilir</string>
+    <string name="api_dangerous_desc_short">Silme, uygulama verilerini temizleme, sertifikalar, bildirim geçmişi</string>
+    <string name="api_dangerous_short">Riskli komutlara izin ver</string>
+    <string name="api_dangerous_confirm_title">Riskli komutlara izin verilsin mi?</string>
+    <string name="api_docs_short">Tüm komutlar</string>
+    <string name="automation_api_help_short">MacroDroid\'de nasıl kullanılır</string>
+    <string name="condition_entry_short">MacroDroid için koşullar</string>
+    <string name="auto_entry_desc_short">Klasörler, kısayollar, NFC etiketleri, uygulama ayarları ve fazlası</string>
+
+    <!-- Gelişmiş araçlar sayfası -->
+    <string name="auto_lead">Ek araçlar: ana ekran klasörleri, adlı kısayollar, uygulama ayarları.</string>
+    <string name="auto_intro">Otomasyon ve ana ekran için gelişmiş araçlar. Buradaki her şey MacroDroid, Tasker veya adb üzerinden de çalışır (otomasyon rehberine bakın).</string>
+    <string name="auto_entry_desc">İş klasörleri, kısayollar, NFC etiketleri, uygulama ayarları, diğer uygulamalara yetkiler, kurulum paylaşma</string>
+    <string name="auto_not_here">Shelter\'da olmayanlar</string>
+    <string name="auto_not_here_desc">Konum kuralları (konumunuza sürekli erişmeleri gerekirdi; Wi-Fi kuralları veya MacroDroid bunu daha iyi yapar) ve ana ekran uygulamasındaki \"İş\" sekmesini yeniden adlandırma (uygulamalar için bunun güvenli bir yolu yok).</string>
+    <string name="auto_settings_missing">Bu telefonda böyle bir ayar ekranı yok.</string>
+    <string name="auto_access_given">İzin verildi</string>
+    <string name="auto_access_give">İzin ver</string>
+
+    <!-- Kurallar -->
+    <string name="rules_lead">Bir şey olduğunda Shelter sizin için bir şey yapar.</string>
+    <plurals name="rules_status_n">
+        <item quantity="one">%d kural</item>
+        <item quantity="other">%d kural</item>
+    </plurals>
+    <string name="rules_status_none">Henüz kural yok</string>
+    <string name="rules_hero_add">Kural ekle</string>
+    <string name="rules_undo_desc_short">Kural ya da modun değiştirdiğini bir bildirimle geri alın</string>
+    <string name="auto_rules">Kurallar</string>
+    <string name="auto_rules_open">Kurallar</string>
+    <string name="auto_rules_open_desc">Bir uygulama açıldığında, başka bir ülkede, birkaç koşulla…</string>
+    <string name="auto_rules_tap_hint">Duraklatmak, koşul eklemek (\"yalnızca şu durumda…\"), paylaşmak veya silmek için bir kurala dokunun.</string>
+    <string name="auto_rules_note">Konumlar için (eve varmak, işten ayrılmak) Shelter\'ın konumunuza sürekli erişmesi gerekirdi; bu yüzden bunu Wi-Fi kurallarına ya da Shelter\'ın eklentisiyle MacroDroid veya Tasker\'a bırakır. Uygulamalarla ilgili kurallar iş profilinde kullanım erişimi gerektirir; mobil ağla ilgili kurallar hiçbir izin gerektirmez.</string>
+    <string name="auto_rule_app_open">bir iş uygulaması açıldığında…</string>
+    <string name="auto_rule_app_close">bir iş uygulamasından çıkıldığında…</string>
+    <string name="auto_rule_app_open_x">%1$s açıldığında</string>
+    <string name="auto_rule_app_close_x">%1$s uygulamasından çıkıldığında</string>
+    <string name="auto_rule_roaming_on">dolaşım başladığında</string>
+    <string name="auto_rule_roaming_off">dolaşım bittiğinde</string>
+    <string name="auto_rule_country_in">bir ülkeye vardığınızda…</string>
+    <string name="auto_rule_country_out">bir ülkeden ayrıldığınızda…</string>
+    <string name="auto_rule_country_in_x">%1$s ülkesine vardığınızda</string>
+    <string name="auto_rule_country_out_x">%1$s ülkesinden ayrıldığınızda</string>
+    <string name="auto_rule_country_changed">mobil ağın ülkesi değiştiğinde</string>
+    <string name="auto_rule_sim_changed">başka bir SIM kart takıldığında</string>
+    <string name="auto_rule_conditions">birkaç koşulun hepsi sağlandığında…</string>
+    <string name="auto_rule_conditions_short">koşullar sağlandığında</string>
+    <string name="auto_rule_conditions_title">Bunların hepsi sağlandığında</string>
+    <string name="auto_rule_only_if_title">Yalnızca şu durumda</string>
+    <string name="auto_rule_only_if">Yalnızca şu durumda: %1$s</string>
+    <string name="auto_rule_when_all">Şu koşullarda: %1$s</string>
+    <string name="auto_rule_and">" ve "</string>
+    <string name="auto_rule_do_freeze_some">bazı uygulamaları dondur…</string>
+    <string name="auto_rule_do_unfreeze_some">bazı uygulamaları aktifleştir…</string>
+    <string name="auto_rule_do_freeze">dondur: %1$s</string>
+    <string name="auto_rule_do_unfreeze">aktifleştir: %1$s</string>
+    <string name="auto_rule_edit_conditions">Yalnızca şu durumda… (koşullar)</string>
+    <string name="auto_rule_usage_needed">Bir iş uygulamasının ne zaman açıldığını veya ondan ne zaman çıkıldığını görmek için Shelter\'ın iş profilinde \"kullanım erişimi\" olması gerekir. Sonraki ekranda Shelter\'ı (iş rozetli olanı) seçin ve izin verin.</string>
+    <string name="auto_country_hint">İki harf, örneğin TR, DE veya US</string>
+    <string name="auto_country_bad">Ülkenin iki harfli kodunu yazın, örneğin TR, DE veya US.</string>
+
+    <!-- Koşullar -->
+    <string name="auto_cond_add">Koşul ekle</string>
+    <string name="auto_cond_add_another">Başka bir koşul ekle</string>
+    <string name="auto_cond_continue">Devam et</string>
+    <string name="auto_cond_more">Başka koşul var mı?</string>
+    <string name="auto_cond_save">Kaydet</string>
+    <string name="auto_cond_none">Koşul yok: kural her seferinde çalışır.</string>
+    <string name="auto_cond_from">Başlangıç</string>
+    <string name="auto_cond_to">Bitiş</string>
+    <string name="auto_cond_percent_hint">Yüzde, 1 ile 100 arası</string>
+    <string name="auto_cond_charging">şarj oluyor</string>
+    <string name="auto_cond_not_charging">şarj olmuyor</string>
+    <string name="auto_cond_wifi">Wi-Fi\'ye bağlı</string>
+    <string name="auto_cond_not_wifi">Wi-Fi\'ye bağlı değil</string>
+    <string name="auto_cond_headset">kulaklık takılı</string>
+    <string name="auto_cond_not_headset">kulaklık takılı değil</string>
+    <string name="auto_cond_bt_audio">Bluetooth ses bağlı</string>
+    <string name="auto_cond_not_bt_audio">Bluetooth ses yok</string>
+    <string name="auto_cond_power_saver">pil tasarrufu açık</string>
+    <string name="auto_cond_not_power_saver">pil tasarrufu kapalı</string>
+    <string name="auto_cond_roaming">dolaşımda</string>
+    <string name="auto_cond_not_roaming">dolaşımda değil</string>
+    <string name="auto_cond_battery_below">pil %%%1$d altında</string>
+    <string name="auto_cond_between">%1$s ile %2$s arası</string>
+    <string name="auto_cond_days">%1$s günleri</string>
+    <string name="auto_cond_country">%1$s ülkesinde</string>
+    <string name="auto_cond_mode">\"%1$s\" modu açık</string>
+    <string name="auto_cond_no_mode">hiçbir mod açık değil</string>
+    <string name="auto_cond_app">%1$s açık</string>
+    <string name="auto_cond_not">(%1$s) değil</string>
+    <string-array name="auto_condition_choices">
+        <item>Şarj oluyor</item>
+        <item>Şarj olmuyor</item>
+        <item>Wi-Fi\'ye bağlı</item>
+        <item>Wi-Fi\'ye bağlı değil</item>
+        <item>Kulaklık takılı</item>
+        <item>Bluetooth ses bağlı</item>
+        <item>Pil tasarrufu açık</item>
+        <item>Pil tasarrufu kapalı</item>
+        <item>Pil şu değerin altında…</item>
+        <item>İki saat arasında…</item>
+        <item>Bazı günlerde…</item>
+        <item>Dolaşımda</item>
+        <item>Dolaşımda değil</item>
+        <item>Bir ülkede…</item>
+        <item>Bir ülkede değil…</item>
+        <item>Bir mod açık…</item>
+        <item>Bir mod açık değil…</item>
+        <item>Bir iş uygulaması açık…</item>
+    </string-array>
+
+    <!-- İş klasörleri -->
+    <string name="auto_folders">İş klasörleri</string>
+    <string name="auto_folders_desc">Ana ekranınızda, iş sekmesi olmayan ana ekran uygulamaları için bir iş uygulamaları klasörü. Bir uygulamaya dokunmak onu aktifleştirir ve açar.</string>
+    <string name="auto_folder_all">Tüm iş uygulamaları</string>
+    <string name="auto_folder_all_desc">%1$d uygulama, Shelter\'ın listesinin son açıldığı zamana göre</string>
+    <plurals name="auto_folder_count">
+        <item quantity="one">%d uygulama</item>
+        <item quantity="other">%d uygulama</item>
+    </plurals>
+    <string name="auto_folder_new">Yeni klasör</string>
+    <string name="auto_folder_new_desc">Bir ad ve içine girecek uygulamaları seçin</string>
+    <string name="auto_folder_name_hint">Klasör adı, örneğin Bankacılık</string>
+    <string name="auto_folder_apps">\"%1$s\" içindeki uygulamalar</string>
+    <string name="auto_folder_pin_ask">Bu klasör ana ekrana eklensin mi?</string>
+    <string name="auto_folder_pin">Ana ekrana ekle</string>
+    <string name="auto_folder_open">Aç</string>
+    <string name="auto_folder_change_apps">Uygulamaları değiştir</string>
+    <string name="auto_folder_rename">Yeniden adlandır</string>
+    <string name="auto_folder_delete">Klasörü sil</string>
+    <string name="auto_folder_delete_desc">\"%1$s\" silinsin mi? Uygulamalar yerinde kalır; klasörün kısayolu artık çalışmaz.</string>
+    <string name="auto_folder_all_refresh">Bir uygulama neden eksik</string>
+    <string name="auto_folder_all_refresh_desc">Bu klasör, Shelter\'ın uygulama listesi son açıldığında gördüğü iş uygulamalarını gösterir. Yeni iş uygulamaları yükledikten sonra Shelter\'ın listesini bir kez açın.</string>
+    <string name="auto_folder_none">Henüz klasör yok. İş klasörleri bölümünde bir tane oluşturun.</string>
+    <string name="auto_folder_empty">Henüz bilinen iş uygulaması yok. Shelter\'ı bir kez açın ki iş profilinizin uygulamalarını görebilsin.</string>
+    <string name="auto_folder_gone">Bu klasör Shelter\'da silindi.</string>
+
+    <!-- Kısayollar -->
+    <string name="auto_shortcuts">Adlı ve renkli kısayollar</string>
+    <string name="auto_shortcut_make">Kısayol oluştur</string>
+    <string name="auto_shortcut_make_desc">Bir iş uygulaması için seçtiğiniz ad ve renkte bir ana ekran kısayolu; böylece bir uygulamanın iki kopyası asla aynı görünmez</string>
+    <string name="auto_shortcut_make_desc_short">Ana ekranınızda kendi adı ve rengiyle bir iş uygulaması</string>
+    <string name="auto_shortcut_name">Ana ekrandaki ad</string>
+    <string name="auto_shortcut_name_hint">Örneğin WhatsApp Mağaza</string>
+    <string name="auto_shortcut_color">Renk</string>
+    <string-array name="auto_colors">
+        <item>Renk yok (uygulamanın kendi simgesi)</item>
+        <item>Turuncu</item>
+        <item>Kırmızı</item>
+        <item>Pembe</item>
+        <item>Mor</item>
+        <item>Mavi</item>
+        <item>Turkuaz</item>
+        <item>Yeşil</item>
+        <item>Gri</item>
+    </string-array>
+
+    <!-- İş uygulamaları için NFC etiketleri -->
+    <string name="auto_nfc">NFC etiketleri</string>
+    <string name="auto_nfc_desc">NFC etiketlerinin iş uygulamalarına ulaşmasını sağlayın; örneğin bir Home Assistant etiketi veya bir kapı uygulamasının kartı. Telefon bir iş uygulamasının açabileceği bir etiketi okuduğunda Android o uygulamayı da önerir. İş uygulaması dondurulmuş olmamalıdır. Bazı telefonlar etiketleri iş profiline hiç iletmez: hiçbir şey değişmiyorsa sizinki de onlardan biridir.</string>
+    <string name="auto_nfc_switch">NFC etiketleri iş uygulamalarına ulaşsın</string>
+    <string name="auto_nfc_switch_desc">Kişisel uygulamalar etiketlerini almaya devam eder. Varsayılan olarak kapalı.</string>
+    <string name="auto_nfc_none">Bu telefonda NFC yok.</string>
+
+    <!-- Telefonu değiştiren modlar -->
+    <string name="auto_phone">Telefon ayarlarını değiştiren modlar</string>
+    <string name="auto_phone_desc">Bir mod zil modunu, Rahatsız Etmeyin modunu, parlaklığı ve medya sesini de ayarlayabilir. Bunları Modlar\'da seçin: bir moda dokunun, ardından \"Telefon ayarları\". Shelter\'da mod değiştirdiğinizde (Plus sekmesinde de) veya bir otomasyon uygulamasından (menüde Bu sayfayı otomatikleştir) değişirler. Bir zamanlama, kural, kutucuk veya başka bir uygulamanın yaptığı geçiş de, \"İş Ekran Görüntülerini Eşitle\" açıkken onları değiştirir (mesajı iş profilinden o taşır).</string>
+    <string name="auto_phone_dnd">Rahatsız Etmeyin erişimi</string>
+    <string name="auto_phone_dnd_needed">Rahatsız Etmeyin ve sessiz zil için gerekli. Shelter\'a izin vermek için dokunun.</string>
+    <string name="auto_phone_write">Sistem ayarlarını değiştirme</string>
+    <string name="auto_phone_write_needed">Parlaklık için gerekli. Shelter\'a izin vermek için dokunun.</string>
+    <string name="auto_phone_modes">Modları aç</string>
+    <string name="auto_phone_modes_desc">Her modun neyi değiştireceğini seçin</string>
+    <string name="auto_phone_dnd_ask">Rahatsız Etmeyin modunu değiştirmek veya telefonu sessize almak için Android sizden Shelter\'a bir kez izin vermenizi ister. Sonraki ekranda Shelter\'ı seçin ve izin verin.</string>
+    <string name="auto_phone_write_ask">Parlaklığı değiştirmek için Android sizden Shelter\'ın sistem ayarlarını değiştirmesine bir kez izin vermenizi ister.</string>
+    <string name="auto_phone_partly">Bu modun bazı telefon ayarları önce izninizi gerektiriyor: Gelişmiş araçlar sayfasına bakın.</string>
+    <string name="auto_mode_phone">Telefon ayarları</string>
+    <string name="auto_mode_phone_title">\"%1$s\" modunun telefon ayarları</string>
+    <string name="auto_mode_phone_summary">Ayrıca: %1$s</string>
+    <string name="auto_mode_filters">Bu moddaki uygulama ayarları</string>
+    <plurals name="auto_mode_filters_summary">
+        <item quantity="one">%d uygulamanın ayarlarını değiştirir</item>
+        <item quantity="other">%d uygulamanın ayarlarını değiştirir</item>
+    </plurals>
+    <string name="auto_phone_keep">olduğu gibi bırak</string>
+    <string name="auto_phone_row_ringer">Zil: %1$s</string>
+    <string name="auto_phone_row_dnd">Rahatsız Etmeyin: %1$s</string>
+    <string name="auto_phone_row_brightness">Parlaklık: %1$s</string>
+    <string name="auto_phone_row_media">Medya sesi: %1$s</string>
+    <string name="auto_phone_done">Bitti</string>
+    <string name="auto_phone_dnd_is">Rahatsız Etmeyin: %1$s</string>
+    <string name="auto_phone_brightness_auto">otomatik parlaklık</string>
+    <string name="auto_phone_brightness_is">parlaklık %%%1$d</string>
+    <string name="auto_phone_media_is">medya sesi %%%1$d</string>
+    <string-array name="auto_ringer_choices">
+        <item>Olduğu gibi bırak</item>
+        <item>Ses açık</item>
+        <item>Titreşim</item>
+        <item>Sessiz</item>
+    </string-array>
+    <string-array name="auto_dnd_choices">
+        <item>Olduğu gibi bırak</item>
+        <item>Kapalı</item>
+        <item>Yalnızca öncelikli</item>
+        <item>Yalnızca alarmlar</item>
+        <item>Tam sessizlik</item>
+    </string-array>
+    <string-array name="auto_brightness_choices">
+        <item>Olduğu gibi bırak</item>
+        <item>Otomatik</item>
+        <item>Yüzde 10</item>
+        <item>Yüzde 25</item>
+        <item>Yüzde 50</item>
+        <item>Yüzde 75</item>
+        <item>Yüzde 100</item>
+    </string-array>
+    <string-array name="auto_media_choices">
+        <item>Olduğu gibi bırak</item>
+        <item>Sessiz</item>
+        <item>Yüzde 25</item>
+        <item>Yüzde 50</item>
+        <item>Yüzde 75</item>
+        <item>Yüzde 100</item>
+    </string-array>
+
+    <!-- Uygulama ayarları ve mod filtreleri -->
+    <string name="auto_cfg">Uygulama ayarları</string>
+    <string name="auto_cfg_desc">Birçok uygulama, onu yöneten kişinin bazı ayarlarını belirlemesine izin verir: Chrome (gizli mod, Güvenli Arama, engellenen siteler), Brave, Edge, Gboard ve diğerleri. Shelter iş profilini yönettiği için bunları iş uygulamaları için ayarlayabilir. Hangilerine uyacağına her uygulama kendisi karar verir. Bir mod da bunları değiştirebilir: Modlar, bir moda dokunun, \"Bu moddaki uygulama ayarları\".</string>
+    <string name="auto_cfg_choose">Bir uygulamanın ayarlarını değiştir</string>
+    <string name="auto_cfg_choose_desc">Ayar sunan iş uygulamaları; onay işareti bazılarının ayarlandığını gösterir</string>
+    <string name="auto_cfg_some_set">Bazı ayarlar yapıldı</string>
+    <string name="auto_cfg_none">İş uygulamalarınızın hiçbiri, onu yönetene ayar sunmuyor.</string>
+    <string name="auto_cfg_mode_choose">\"%1$s\" modundaki uygulama ayarları</string>
+    <string name="auto_cfg_title">Uygulama ayarları</string>
+    <string name="auto_cfg_intro">%1$s uygulamasının sunduğu ayarlar. Bir değişiklik, uygulama ayarlarını bir sonraki okuyuşunda, çoğu zaman yeniden açıldığında geçerli olur.</string>
+    <string name="auto_cfg_mode_intro">\"%2$s\" modunun açıkken %1$s uygulamasında değiştirdikleri. Mod bitince ayarlar eski hâline döner.</string>
+    <string name="auto_cfg_lead">%1$s uygulamasının, Shelter\'ın ayarlamasına izin verdiği ayarlar.</string>
+    <string name="auto_cfg_mode_lead">\"%2$s\" modunun %1$s uygulamasında değiştirdiği ayarlar.</string>
+    <plurals name="auto_cfg_status_n">
+        <item quantity="one">%d ayar yapıldı</item>
+        <item quantity="other">%d ayar yapıldı</item>
+    </plurals>
+    <string name="auto_cfg_status_none">Henüz hiçbir şey ayarlanmadı</string>
+    <string name="auto_cfg_filter_active">Şu anda bir mod bunların bazılarını değiştiriyor; mod bitince eski hâline dönerler.</string>
+    <string name="auto_cfg_empty">Bu uygulama hiçbir ayar bildirmiyor.</string>
+    <string name="auto_cfg_quick">Hızlı kurulum</string>
+    <string name="auto_cfg_safer">Daha güvenli gezinme</string>
+    <string name="auto_cfg_safer_desc">Gizli mod kapalı, Güvenli Arama ve YouTube\'un Kısıtlanmış modu açık, yetişkin siteleri filtrelenmiş (uygulama bunlardan hangisini sunuyorsa)</string>
+    <string name="auto_cfg_safer_desc_short">Gizli mod kapalı, Güvenli Arama açık, yetişkin siteleri filtrelenmiş</string>
+    <string name="auto_cfg_safer_confirm">%1$s daha güvenli gezinme için ayarlansın mı?</string>
+    <string name="auto_cfg_apply">Uygula</string>
+    <string name="auto_cfg_settings">Ayarlar</string>
+    <string name="auto_cfg_more">Daha fazla</string>
+    <string name="auto_cfg_copy">Metin olarak kopyala</string>
+    <string name="auto_cfg_copy_desc">Saklamak veya başka bir telefonda kullanmak için</string>
+    <string name="auto_cfg_paste">Metinden yapıştır</string>
+    <string name="auto_cfg_paste_desc">Bu ayarları kopyaladıklarınızla değiştirir</string>
+    <string name="auto_cfg_paste_none">Önce ayarları metin olarak kopyalayın ({\"name\": value} gibi görünürler).</string>
+    <string name="auto_cfg_paste_confirm">%2$s uygulamasının bu ayarları, kopyaladığınız %1$d ayarla değiştirilsin mi?</string>
+    <string name="auto_cfg_clear">Tümünü temizle</string>
+    <string name="auto_cfg_clear_desc">Uygulamanın kendi varsayılanlarına döner</string>
+    <string name="auto_cfg_clear_confirm">Shelter\'ın %1$s için yaptığı tüm ayarlar temizlensin mi?</string>
+    <string name="auto_cfg_clear_mode">Bu moddan kaldır</string>
+    <string name="auto_cfg_clear_mode_desc">Mod bu uygulamanın ayarlarını değiştirmeyi bırakır</string>
+    <string name="auto_cfg_clear_mode_confirm">Bu mod, %1$s uygulamasının ayarlarını değiştirmeyi bıraksın mı?</string>
+    <string name="auto_cfg_note">Shelter bu ayarları yalnızca iletir; uygulamanın onlarla ne yaptığını denetleyemez. Ayarlar özel bilgiler (hesaplar, sunucu adresleri) içerebilir: otomasyon uygulamaları bunları yalnızca veri silebilen veya açığa çıkarabilen komutlara izin verdiyseniz okuyabilir veya değiştirebilir.</string>
+    <string name="auto_cfg_on">Açık</string>
+    <string name="auto_cfg_off">Kapalı</string>
+    <string name="auto_cfg_unset">Ayarlanmadı (uygulama karar verir)</string>
+    <string name="auto_cfg_mode_leave">Mod tarafından değiştirilmez</string>
+    <string name="auto_cfg_now">Şu an: %1$s</string>
+    <string name="auto_cfg_mode_sets">Modun ayarladığı: %1$s</string>
+    <string name="auto_cfg_mode_unchanged">Mod tarafından değiştirilmez</string>
+    <string name="auto_cfg_default">Ayarlanmadı (uygulamanın varsayılanı: %1$s)</string>
+    <string name="auto_cfg_not_set">Ayarlanmadı</string>
+    <string name="auto_cfg_nothing">hiçbir şey</string>
+    <plurals name="auto_cfg_items">
+        <item quantity="one">%d öğe</item>
+        <item quantity="other">%d öğe</item>
+    </plurals>
+    <string name="auto_cfg_group">bir ayar grubu</string>
+    <string name="auto_cfg_number_hint">Tam sayı (boş: ayarlanmadı)</string>
+    <string name="auto_cfg_text_hint">Metin (boş: ayarlanmadı)</string>
+    <string name="auto_cfg_json_hint">JSON (boş: ayarlanmadı)</string>
+    <string name="auto_cfg_bad_number">Bu bir tam sayı değil.</string>
+    <string name="auto_cfg_bad_json">Bu, doğru türde geçerli bir JSON değil.</string>
+
+    <!-- Diğer uygulamalara yetkiler -->
+    <string name="auto_powers">Diğer uygulamalara yetkiler</string>
+    <string name="auto_powers_desc">Shelter\'ın yetkilerinden birini iş profilindeki bir uygulamaya verin: örneğin Hail veya App Manager uygulamaları dondurabilsin ya da bir VPN uygulaması kendi sertifikasını yükleyebilsin. Uygulama bu yetkiyi daha sonra size sormadan, kendi başına kullanabilir.</string>
+    <string name="auto_powers_old">Android 8 veya üstü gerekli.</string>
+    <string name="auto_powers_give">Bir uygulamaya yetki ver</string>
+    <string name="auto_powers_give_desc">Bir iş uygulaması, ardından neler yapabileceğini seçin</string>
+    <string name="auto_powers_for">%1$s neler yapabilir</string>
+    <string name="auto_powers_confirm_title">%1$s uygulamasına bu yetkiler verilsin mi?</string>
+    <string name="auto_powers_confirm">%1$s, iş profilinde size sormadan şunları yapabilecek:\n%2$s\n\nYalnızca güvendiğiniz uygulamalara yetki verin. Yetkileri istediğiniz zaman buradan geri alabilirsiniz.</string>
+    <string name="auto_powers_confirm_yes">Ver</string>
+    <string name="auto_scope_package_access">Uygulamaları dondurma, aktifleştirme ve duraklatma</string>
+    <string name="auto_scope_permission_grant">Uygulama izinlerini verme ve reddetme</string>
+    <string name="auto_scope_app_restrictions">Uygulama ayarlarını değiştirme</string>
+    <string name="auto_scope_cert_install">Sertifika yükleme ve kaldırma</string>
+    <string name="auto_scope_block_uninstall">Uygulamaların kaldırılmasını engelleme</string>
+    <string name="auto_scope_enable_system_app">Yerleşik uygulamaları açma</string>
+    <string name="auto_scope_install_existing">Telefonda zaten olan uygulamaları ekleme</string>
+    <string name="auto_scope_keep_uninstalled">Kaldırılan uygulamaları sonrası için saklama</string>
+    <string name="auto_scope_cert_selection">Uygulamalar için sertifika seçme</string>
+
+    <!-- Kurulum paylaşma -->
+    <string name="auto_share">Kurulumu paylaş</string>
+    <string name="auto_share_desc">Bir modu, kuralı veya iş klasörünü kısa bir koda ve QR koduna dönüştürün. Bir arkadaşınız kodu kopyalar (veya QR kodunu kamerayla tarayıp metni kopyalar) ve kendi Shelter uygulamasına içe aktarır. Shelter\'ın kendisi hiçbir yere hiçbir şey göndermez.</string>
+    <string name="auto_share_mode">Bir mod paylaş</string>
+    <string name="auto_share_rule">Bir kural paylaş</string>
+    <string name="auto_share_folder">Bir iş klasörü paylaş</string>
+    <string name="auto_share_this">Paylaş</string>
+    <string name="auto_share_import">Kurulum içe aktar</string>
+    <string name="auto_share_import_desc">Birinin sizinle paylaştığı kodu yapıştırın</string>
+    <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
+    <string name="auto_share_import_yes">İçe aktar</string>
+    <string name="auto_share_not_code">Bu bir Shelter kurulum kodu değil. Kodlar SHELTER-SETUP:1: ile başlar</string>
+    <string name="auto_share_is_mode">%2$d uygulamalı \"%1$s\" adlı bir mod. Yalnızca iş profilinizde olan uygulamalar eklenir.</string>
+    <string name="auto_share_is_folder">%2$d uygulamalı \"%1$s\" adlı bir iş klasörü.</string>
+    <string name="auto_share_is_rule">Bir kural. Duraklatılmış olarak eklenir: Kurallar sayfasında ona bakın ve açın.</string>
+    <string name="auto_share_done_mode">\"%1$s\" modu, %3$d uygulamasından %2$d tanesiyle eklendi.</string>
+    <string name="auto_share_done_rule">Kural duraklatılmış olarak eklendi. Bakmak ve açmak için Kurallar sayfasını açın.</string>
+    <string name="auto_share_done_folder">Klasör eklendi. İş klasörleri bölümünden ana ekrana ekleyin.</string>
+    <string name="auto_share_code_desc">Bir telefonun kamerasıyla tarayın ya da kodu gönderin veya kopyalayın.</string>
+    <string name="auto_share_code_long">QR kodu için çok uzun: bunun yerine kodu gönderin veya kopyalayın.</string>
+    <string name="auto_share_send">Gönder</string>
+    <string name="auto_share_copy">Kopyala</string>
+    <string name="auto_share_copied">Kopyalandı</string>
+    <string name="auto_share_qr">Kurulumun QR kodu</string>
+    <plurals name="auto_share_filters_ask">
+        <item quantity="one">Bu mod ayrıca %d uygulamanın ayarlarını değiştiriyor. Ayarlar hesaplar veya sunucu adresleri gibi özel bilgiler içerebilir. Bunlar da koda eklensin mi?</item>
+        <item quantity="other">Bu mod ayrıca %d uygulamanın ayarlarını değiştiriyor. Ayarlar hesaplar veya sunucu adresleri gibi özel bilgiler içerebilir. Bunlar da koda eklensin mi?</item>
+    </plurals>
+    <string name="auto_share_filters_include">Dahil et</string>
+    <string name="auto_share_filters_leave_out">Dışarıda bırak</string>
+    <string name="auto_share_mode_extras">Kodda başka şeyler de var. Eklemek istediklerinizi işaretleyin:</string>
+    <string name="auto_share_with_schedule">Zamanlaması. %1$s</string>
+    <string name="auto_share_with_kids">Çocuk modu yap: açıkken Shelter kendini kilitler ve moddan çıkmak için parmak iziniz veya ekran kilidiniz gerekir</string>
+    <string name="auto_share_with_phone">Telefon ayarları: %1$s</string>
+    <string name="auto_share_with_filters">Açıkken yaptığı uygulama ayarları:\n%1$s</string>
+    <string name="auto_share_filters_warning">Uygulama ayarlarını yalnızca güvendiğiniz birinden ekleyin: bir uygulamanın nereye bağlandığını (bir proxy veya başka bir sunucu) ve neye izin verdiğini değiştirebilirler.</string>
+    <string name="auto_share_left_out">Eklenmedi: %1$s. Bunları Modlar sayfasında kendiniz ayarlayabilirsiniz.</string>
+    <string name="auto_share_part_schedule">zamanlama</string>
+    <string name="auto_share_part_kids">çocuk modu</string>
+    <string name="auto_share_part_phone">telefon ayarları</string>
+    <string name="auto_share_part_filters">uygulama ayarları</string>
+</resources>

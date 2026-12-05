@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: العناية بالتطبيقات -->
+<resources>
+    <string name="appcare_title">العناية بالتطبيقات</string>
+    <string name="appcare_entry">التحديثات والتنظيف والبطارية</string>
+    <string name="appcare_entry_desc">تحديثات للتطبيقات المجمّدة، وإخفاء الإضافات المثبّتة مسبقًا، والإبقاء قيد التشغيل، وحدود البطارية، وقالب للتطبيقات الجديدة، وإصلاحات للتطبيقات العنيدة</string>
+    <string name="appcare_intro">حافظ على تحديث تطبيقات العمل، ونظّم الملف الشخصي، وامنع التطبيقات من استنزاف البطارية. كل ما عليه «يحتاج إلى Shizuku» لا يعمل إلا ما دام تطبيق Shizuku قيد التشغيل.</string>
+
+    <!-- عام -->
+    <string name="appcare_none">لا شيء</string>
+    <string name="appcare_done">تم</string>
+    <string name="appcare_failed">لم ينجح ذلك</string>
+    <string name="appcare_working">جارٍ التنفيذ…</string>
+    <string name="appcare_loading">جارٍ فحص التطبيقات…</string>
+    <string name="appcare_shizuku">Shizuku</string>
+    <string name="appcare_shizuku_not_running">يحتاج هذا إلى Shizuku. شغّله من تطبيق Shizuku (بعد إعادة تشغيل الهاتف يحتاج إلى Wi-Fi ليبدأ)، ثم حاول مجددًا.</string>
+    <string name="appcare_shizuku_no_permission">لم يسمح Shizuku لـ Shelter بعد. افتح هذه الصفحة في Shelter واسمح له عندما يسألك Shizuku.</string>
+    <string name="appcare_no_work_profile">لا يجد Shelter الملف الشخصي للعمل. هل هو متوقف؟</string>
+    <string name="appcare_no_settings_page">هذا الهاتف ليس فيه صفحة إعدادات كهذه.</string>
+    <string name="appcare_not_installed_here">‏%1$s غير مثبّت على الجانب الشخصي.</string>
+
+    <!-- نافذة التحديث -->
+    <string name="appcare_updates">تحديثات للتطبيقات المجمّدة</string>
+    <string name="appcare_uw_toggle">نافذة تحديث كل ليلة</string>
+    <string name="appcare_uw_off">تتخطى متاجر التطبيقات التطبيقات المجمّدة، فلا تصلها التحديثات أبدًا. هذا الخيار يوقظها لبعض الوقت ليلًا، ثم يجمّدها مجددًا.</string>
+    <string name="appcare_uw_when">‏%1$s لمدة %2$s</string>
+    <string name="appcare_uw_cond_both">على Wi-Fi وأثناء الشحن</string>
+    <string name="appcare_uw_cond_wifi">على Wi-Fi</string>
+    <string name="appcare_uw_cond_charging">أثناء الشحن</string>
+    <string name="appcare_uw_cond_none">دائمًا</string>
+    <string name="appcare_uw_time">الوقت والمدة</string>
+    <string name="appcare_uw_length">ما المدة؟</string>
+    <string name="appcare_uw_wifi">على Wi-Fi فقط</string>
+    <string name="appcare_uw_wifi_desc">أو على شبكة أخرى غير محدودة. إذا لم تتوفر، يعيد Shelter البحث كل 15 دقيقة لمدة 3 ساعات.</string>
+    <string name="appcare_uw_charging">أثناء الشحن فقط</string>
+    <string name="appcare_uw_quiet">إبقاؤها متوقفة مؤقتًا وهي مستيقظة</string>
+    <string name="appcare_uw_quiet_desc">لا يمكن فتحها وتبقى صامتة ما دامت النافذة مفتوحة. أوقف هذا إذا كان متجر التطبيقات لديك لا يحدّث التطبيقات المتوقفة مؤقتًا.</string>
+    <string name="appcare_uw_skip">إبقاء هذه مجمّدة</string>
+    <string name="appcare_uw_open_now">فتح النافذة الآن</string>
+    <plurals name="appcare_uw_open_now_desc">
+        <item quantity="zero">يوقظ %d من التطبيقات المجمّدة طوال مدة التحديث، لتحدّثها من متجر التطبيقات</item>
+        <item quantity="one">يوقظ تطبيقًا مجمّدًا واحدًا طوال مدة التحديث، لتحدّثه من متجر التطبيقات</item>
+        <item quantity="two">يوقظ تطبيقين مجمّدين طوال مدة التحديث، لتحدّثهما من متجر التطبيقات</item>
+        <item quantity="few">يوقظ %d تطبيقات مجمّدة طوال مدة التحديث، لتحدّثها من متجر التطبيقات</item>
+        <item quantity="many">يوقظ %d تطبيقًا مجمّدًا طوال مدة التحديث، لتحدّثها من متجر التطبيقات</item>
+        <item quantity="other">يوقظ %d تطبيق مجمّد طوال مدة التحديث، لتحدّثها من متجر التطبيقات</item>
+    </plurals>
+    <plurals name="appcare_uw_opened">
+        <item quantity="zero">‏%1$d تطبيق مستيقظ حتى %2$s. افتح متجر التطبيقات في الملف الشخصي للعمل لتحدّثها الآن، أو اترك المتجر يحدّثها وحده.</item>
+        <item quantity="one">تطبيق واحد مستيقظ حتى %2$s. افتح متجر التطبيقات في الملف الشخصي للعمل لتحدّثه الآن، أو اترك المتجر يحدّثه وحده.</item>
+        <item quantity="two">تطبيقان مستيقظان حتى %2$s. افتح متجر التطبيقات في الملف الشخصي للعمل لتحدّثهما الآن، أو اترك المتجر يحدّثهما وحده.</item>
+        <item quantity="few">‏%1$d تطبيقات مستيقظة حتى %2$s. افتح متجر التطبيقات في الملف الشخصي للعمل لتحدّثها الآن، أو اترك المتجر يحدّثها وحده.</item>
+        <item quantity="many">‏%1$d تطبيقًا مستيقظًا حتى %2$s. افتح متجر التطبيقات في الملف الشخصي للعمل لتحدّثها الآن، أو اترك المتجر يحدّثها وحده.</item>
+        <item quantity="other">‏%1$d تطبيق مستيقظ حتى %2$s. افتح متجر التطبيقات في الملف الشخصي للعمل لتحدّثها الآن، أو اترك المتجر يحدّثها وحده.</item>
+    </plurals>
+    <string name="appcare_uw_is_open_none">مفتوحة حتى %1$s</string>
+    <plurals name="appcare_uw_is_open">
+        <item quantity="zero">مفتوحة حتى %1$s (%2$d تطبيق مستيقظ)</item>
+        <item quantity="one">مفتوحة حتى %1$s (تطبيق واحد مستيقظ)</item>
+        <item quantity="two">مفتوحة حتى %1$s (تطبيقان مستيقظان)</item>
+        <item quantity="few">مفتوحة حتى %1$s (%2$d تطبيقات مستيقظة)</item>
+        <item quantity="many">مفتوحة حتى %1$s (%2$d تطبيقًا مستيقظًا)</item>
+        <item quantity="other">مفتوحة حتى %1$s (%2$d تطبيق مستيقظ)</item>
+    </plurals>
+    <string name="appcare_uw_close_now_desc">انقر لتجميدها مجددًا الآن</string>
+    <plurals name="appcare_uw_still_awake">
+        <item quantity="zero">‏%1$d تطبيق قيد الاستخدام الآن. سيجمّدها Shelter بعد 10 دقائق.</item>
+        <item quantity="one">تطبيق واحد قيد الاستخدام الآن. سيجمّده Shelter بعد 10 دقائق.</item>
+        <item quantity="two">تطبيقان قيد الاستخدام الآن. سيجمّدهما Shelter بعد 10 دقائق.</item>
+        <item quantity="few">‏%1$d تطبيقات قيد الاستخدام الآن. سيجمّدها Shelter بعد 10 دقائق.</item>
+        <item quantity="many">‏%1$d تطبيقًا قيد الاستخدام الآن. سيجمّدها Shelter بعد 10 دقائق.</item>
+        <item quantity="other">‏%1$d تطبيق قيد الاستخدام الآن. سيجمّدها Shelter بعد 10 دقائق.</item>
+    </plurals>
+    <string name="appcare_uw_nothing">لا توجد تطبيقات مجمّدة لإيقاظها.</string>
+    <string name="appcare_uw_notify_title">نافذة التحديث مفتوحة</string>
+    <plurals name="appcare_uw_notify_text">
+        <item quantity="zero">يمكن تحديث %1$d من تطبيقات العمل المجمّدة حتى %2$s، ثم تُجمَّد مجددًا.</item>
+        <item quantity="one">يمكن تحديث تطبيق عمل مجمّد واحد حتى %2$s، ثم يُجمَّد مجددًا.</item>
+        <item quantity="two">يمكن تحديث تطبيقَي عمل مجمّدين حتى %2$s، ثم يُجمَّدان مجددًا.</item>
+        <item quantity="few">يمكن تحديث %1$d من تطبيقات العمل المجمّدة حتى %2$s، ثم تُجمَّد مجددًا.</item>
+        <item quantity="many">يمكن تحديث %1$d من تطبيقات العمل المجمّدة حتى %2$s، ثم تُجمَّد مجددًا.</item>
+        <item quantity="other">يمكن تحديث %1$d من تطبيقات العمل المجمّدة حتى %2$s، ثم تُجمَّد مجددًا.</item>
+    </plurals>
+    <string name="appcare_uw_close_now">تجميدها الآن</string>
+    <string name="appcare_uw_last_opened">آخر نافذة: فُتحت %1$s.</string>
+    <string name="appcare_uw_last_closed">آخر نافذة: أُغلقت %1$s.</string>
+    <string name="appcare_uw_last_wifi">آخر نافذة: تُخطّيت %1$s، لم تكن هناك شبكة Wi-Fi.</string>
+    <string name="appcare_uw_last_charging">آخر نافذة: تُخطّيت %1$s، لم يكن الهاتف يُشحن.</string>
+    <string name="appcare_uw_last_nothing">آخر نافذة: %1$s، لم يكن هناك شيء مجمّد.</string>
+    <string name="appcare_uw_last_restart">آخر نافذة: تُخطّيت %1$s، أُعيد تشغيل الهاتف وهو ينتظر Wi-Fi أو الشحن.</string>
+    <string name="appcare_uw_note">موعد تحديث التطبيق فعليًا يعود إلى المتجر: يبحث Google Play عن التحديثات مرة يوميًا تقريبًا، أما F-Droid وAurora وObtainium فحسب جدولها الخاص. النافذة الأطول تلتقط تحديثات أكثر.</string>
+
+    <!-- التنظيف -->
+    <string name="appcare_clean">تنظيف هذا الملف</string>
+    <string name="appcare_clean_hide">إخفاء الإضافات المثبّتة مسبقًا</string>
+    <string name="appcare_clean_hide_desc">ينسخ Android بعض تطبيقات %1$s وGoogle إلى الملف الجديد. أخفِ ما لا تحتاجه منها هناك. لا يُحذف شيء.</string>
+    <string name="appcare_clean_hide_desc_google">ينسخ Android بعض تطبيقات Google إلى الملف الجديد. أخفِ ما لا تحتاجه منها هناك. لا يُحذف شيء.</string>
+    <string name="appcare_clean_choose">الإخفاء في الملف الشخصي للعمل (%1$s)</string>
+    <string name="appcare_clean_suggested">‏%1$s · مقترح</string>
+    <string name="appcare_clean_hide_button">إخفاء</string>
+    <string name="appcare_clean_hidden_none">لم يُخفَ أي تطبيق</string>
+    <plurals name="appcare_clean_hidden">
+        <item quantity="zero">تم إخفاء %1$d تطبيق</item>
+        <item quantity="one">تم إخفاء تطبيق واحد</item>
+        <item quantity="two">تم إخفاء تطبيقين</item>
+        <item quantity="few">تم إخفاء %1$d تطبيقات</item>
+        <item quantity="many">تم إخفاء %1$d تطبيقًا</item>
+        <item quantity="other">تم إخفاء %1$d تطبيق</item>
+    </plurals>
+    <string name="appcare_clean_nothing">لم يبقَ أي تطبيق مثبّت مسبقًا لإخفائه.</string>
+    <string name="appcare_clean_show">إرجاع التطبيقات المخفية</string>
+    <string name="appcare_clean_show_desc">يعيد إظهار ما أخفاه Shelter هنا</string>
+    <string name="appcare_clean_show_button">إظهار</string>
+    <string name="appcare_clean_show_all">إظهار الكل</string>
+    <string name="appcare_clean_none_hidden">لم يُخفِ Shelter أي تطبيقات مثبّتة مسبقًا.</string>
+
+    <!-- الجانب الشخصي -->
+    <string name="appcare_personal">التطبيقات الشخصية المثبّتة مسبقًا</string>
+    <string name="appcare_personal_intro">للتطبيقات التي جاءت مع الهاتف ولا يمكن إلغاء تثبيتها: شغّلها داخل الملف الشخصي للعمل فقط. يحتاج إلى Shizuku.</string>
+    <string name="appcare_move">نقل تطبيق مثبّت مسبقًا إلى الملف</string>
+    <string name="appcare_move_desc">يفعّل نسخته في الملف الشخصي للعمل ويوقف النسخة الشخصية</string>
+    <string name="appcare_move_confirm">سيُفعَّل %1$s في الملف الشخصي للعمل ويُوقَف على الجانب الشخصي. تبقى بياناته الشخصية، ويمكنك تفعيله مجددًا من هنا في أي وقت.</string>
+    <string name="appcare_move_go">نقل</string>
+    <string name="appcare_moved">‏%1$s يعمل الآن في الملف الشخصي للعمل فقط</string>
+    <string name="appcare_moved_desc">في الملف الشخصي للعمل فقط. انقر لتفعيل النسخة الشخصية مجددًا.</string>
+    <string name="appcare_move_back">تفعيل</string>
+    <string name="appcare_move_back_confirm">هل تريد تفعيل %1$s مجددًا على الجانب الشخصي؟ تبقى النسخة التي في الملف الشخصي للعمل؛ جمّدها أو أزلها هناك إن شئت.</string>
+    <string name="appcare_move_nothing">لا توجد تطبيقات مثبّتة مسبقًا على الجانب الشخصي يمكن نقلها.</string>
+    <string name="appcare_move_refused">لا يوقف Shelter هذا التطبيق: يحتاجه الهاتف على الجانب الشخصي.</string>
+    <string name="appcare_move_failed_work">تعذّر تفعيله في الملف الشخصي للعمل، لذا لم يُوقَف شيء. %1$s</string>
+    <string name="appcare_move_failed_personal">أصبح مفعّلًا في الملف الشخصي للعمل، لكن تعذّر إيقافه على الجانب الشخصي. %1$s</string>
+    <string name="appcare_google">&#x200F;Google في الملف فقط</string>
+    <string name="appcare_google_desc">يوقف خدمات Play ومتجر Play وخدمات Meta المخفية على الجانب الشخصي؛ ويبقى Google يعمل في الملف الشخصي للعمل. Shizuku.</string>
+    <string name="appcare_google_on">مفعّل: Google متوقف على الجانب الشخصي. انقر لتشغيله مجددًا.</string>
+    <string name="appcare_google_warning">خدمات Play ومتجر Play وخدمات Meta المخفية متوقفة على الجانب الشخصي. ويبقى Google يعمل في الملف الشخصي للعمل.\n\nعلى الجانب الشخصي يتوقف ما يلي: إشعارات تطبيقات كثيرة (قد لا تصل الرسائل إلى تطبيقات المراسلة إلا وهي مفتوحة)، وتسجيل الدخول بحساب Google، وGoogle Maps داخل التطبيقات الأخرى، وGoogle Pay، وتحديثات متجر Play، وFind My Device. بعض الهواتف تتصرف بغرابة دون خدمات Play.\n\nيتأكد Shelter أولًا من أن Google يعمل في الملف. ويمكنك تشغيله مجددًا من هنا في أي وقت.</string>
+    <string name="appcare_google_go">إيقاف</string>
+    <string name="appcare_google_back">تشغيل</string>
+    <string name="appcare_google_back_confirm">هل تريد تشغيل خدمات Play ومتجر Play مجددًا على الجانب الشخصي؟</string>
+    <string name="appcare_google_none">لا توجد خدمات Google Play ولا خدمات Meta على هذا الهاتف.</string>
+    <string name="appcare_google_frozen_in_work">‏%1$s مجمّد أو متوقف في الملف الشخصي للعمل، لذا لم يُوقَف شيء على الجانب الشخصي. شغّله هناك أولًا (العناية بالتطبيقات، الإصلاحات، التطبيقات التي تحتاج إلى Google Play)، ثم حاول مجددًا.</string>
+
+    <!-- الإبقاء قيد التشغيل -->
+    <string name="appcare_keep">الإبقاء قيد التشغيل</string>
+    <string name="appcare_keep_apps">تطبيقات يجب أن تبقى قيد التشغيل</string>
+    <string name="appcare_keep_desc">لتطبيق سائق أو تطبيق مراسلة: لن يسمح Android بفرض إيقافها أو مسح بياناتها عن طريق الخطأ، ويُبقيها خارج وضع الاستعداد، ولا يجمّدها Shelter أو يوقفها من تلقاء نفسه أبدًا.</string>
+    <string name="appcare_keep_needs_11">حماية Android تحتاج إلى Android 11 أو أحدث. ومع ذلك لا يجمّد Shelter هذه التطبيقات أو يوقفها من تلقاء نفسه أبدًا.</string>
+    <string name="appcare_keep_refused">في إصدار Android هذا، لا يستطيع حماية التطبيقات من الإيقاف إلا مالك هاتف الشركة. ومع ذلك لا يجمّد Shelter هذه التطبيقات أو يوقفها من تلقاء نفسه أبدًا.</string>
+    <string name="appcare_keep_background">بلا حدود للبطارية</string>
+    <string name="appcare_keep_background_desc">يضبط هذه التطبيقات على إعداد البطارية «غير مقيَّد» في Android، فلا يعيقها توفير البطارية أبدًا. يحفظ Android هذا الإعداد لكلا الملفين: النسخة الشخصية من التطبيق نفسه تحصل عليه أيضًا. Shizuku.</string>
+    <string name="appcare_keep_background_on">تم: أصبحت «غير مقيَّدة». انقر لضبطها مجددًا.</string>
+
+    <!-- البطارية -->
+    <string name="appcare_battery">البطارية والخلفية</string>
+    <string name="appcare_battery_intro">حدّد ما يمكن لتطبيقات العمل فعله وأنت لا تستخدمها، أو حرّر التطبيقات التي يجب أن تبقى قيد التشغيل. يحتاج إلى Shizuku.</string>
+    <string name="appcare_bg_one">الاستخدام في الخلفية لتطبيق واحد</string>
+    <string name="appcare_bg_one_desc">محسَّن أو مقيَّد أو غير مقيَّد</string>
+    <string name="appcare_bg_default">محسَّن (الإعداد العادي في Android)</string>
+    <string name="appcare_bg_restricted">مقيَّد: فقط أثناء استخدامي له</string>
+    <string name="appcare_bg_unrestricted">غير مقيَّد: بلا حدود للبطارية. النسخة الشخصية من التطبيق نفسه تحصل على هذا أيضًا.</string>
+    <string name="appcare_bg_unrestricted_list">جعلها Shelter غير مقيَّدة: %1$s</string>
+    <string name="appcare_bucket">مجموعة الاستعداد لتطبيق واحد</string>
+    <string name="appcare_bucket_desc">كم مرة يسمح Android له بالعمل في الخلفية. يرفعه Android مجددًا عندما تفتحه، ويخفضه مع مرور الوقت. Android 9 أو أحدث.</string>
+    <string name="appcare_bucket_active">نشط: كأنني أستخدمه الآن</string>
+    <string name="appcare_bucket_working_set">مجموعة العمل: يُستخدم كثيرًا</string>
+    <string name="appcare_bucket_frequent">متكرر: يُستخدم من حين لآخر</string>
+    <string name="appcare_bucket_rare">نادر: لا يكاد يُستخدم، ومقيَّد كثيرًا</string>
+    <string name="appcare_bucket_restricted">مقيَّد: الأكثر تقييدًا (Android 11 أو أحدث)</string>
+    <string name="appcare_bucket_too_old">يحتاج هذا إلى Android 9 أو أحدث، وإلى Android 11 أو أحدث للمجموعة المقيَّدة.</string>
+    <string name="appcare_stop_all">إيقاف كل تطبيقات العمل</string>
+    <string name="appcare_stop_all_desc">يفرض إيقاف التطبيقات التي وضعتها في الملف الشخصي للعمل، عدا قائمة الإبقاء قيد التشغيل. Shizuku.</string>
+    <plurals name="appcare_stop_confirm">
+        <item quantity="zero">هل تريد إيقاف %1$d من تطبيقات العمل الآن؟\n\n%2$s\n\nتبقى متوقفة حتى تفتحها مجددًا: وحتى ذلك الحين لا تصلها رسائل ولا تفعل شيئًا في الخلفية. تطبيقات قائمة الإبقاء قيد التشغيل تبقى تعمل.</item>
+        <item quantity="one">هل تريد إيقاف تطبيق عمل واحد الآن؟\n\n%2$s\n\nيبقى متوقفًا حتى تفتحه مجددًا: وحتى ذلك الحين لا تصله رسائل ولا يفعل شيئًا في الخلفية. تطبيقات قائمة الإبقاء قيد التشغيل تبقى تعمل.</item>
+        <item quantity="two">هل تريد إيقاف تطبيقَي عمل الآن؟\n\n%2$s\n\nيبقيان متوقفين حتى تفتحهما مجددًا: وحتى ذلك الحين لا تصلهما رسائل ولا يفعلان شيئًا في الخلفية. تطبيقات قائمة الإبقاء قيد التشغيل تبقى تعمل.</item>
+        <item quantity="few">هل تريد إيقاف %1$d تطبيقات عمل الآن؟\n\n%2$s\n\nتبقى متوقفة حتى تفتحها مجددًا: وحتى ذلك الحين لا تصلها رسائل ولا تفعل شيئًا في الخلفية. تطبيقات قائمة الإبقاء قيد التشغيل تبقى تعمل.</item>
+        <item quantity="many">هل تريد إيقاف %1$d من تطبيقات العمل الآن؟\n\n%2$s\n\nتبقى متوقفة حتى تفتحها مجددًا: وحتى ذلك الحين لا تصلها رسائل ولا تفعل شيئًا في الخلفية. تطبيقات قائمة الإبقاء قيد التشغيل تبقى تعمل.</item>
+        <item quantity="other">هل تريد إيقاف %1$d من تطبيقات العمل الآن؟\n\n%2$s\n\nتبقى متوقفة حتى تفتحها مجددًا: وحتى ذلك الحين لا تصلها رسائل ولا تفعل شيئًا في الخلفية. تطبيقات قائمة الإبقاء قيد التشغيل تبقى تعمل.</item>
+    </plurals>
+    <string name="appcare_stop_go">إيقاف</string>
+    <string name="appcare_stop_none">لا توجد تطبيقات عمل لإيقافها. التطبيقات المجمّدة لا تعمل، وتطبيقات قائمة الإبقاء قيد التشغيل لا تُمَسّ.</string>
+    <plurals name="appcare_stopped">
+        <item quantity="zero">تم إيقاف %d من تطبيقات العمل</item>
+        <item quantity="one">تم إيقاف تطبيق عمل واحد</item>
+        <item quantity="two">تم إيقاف تطبيقَي عمل</item>
+        <item quantity="few">تم إيقاف %d تطبيقات عمل</item>
+        <item quantity="many">تم إيقاف %d من تطبيقات العمل</item>
+        <item quantity="other">تم إيقاف %d من تطبيقات العمل</item>
+    </plurals>
+    <string name="appcare_bg_restrict_many">تقييد عدة تطبيقات</string>
+    <string name="appcare_bg_restrict_many_desc">التطبيقات المقيَّدة لا تعمل إلا أثناء استخدامها؛ وقد تتأخر رسائلها</string>
+    <string name="appcare_wakelocks">منع تطبيق من إبقاء الهاتف مستيقظًا</string>
+    <string name="appcare_wakelocks_desc">يحظر أقفال التنبيه (wake lock) الخاصة به</string>
+    <string name="appcare_wakelocks_allow">أقفال التنبيه مسموحة</string>
+    <string name="appcare_wakelocks_block">أقفال التنبيه محظورة</string>
+    <string name="appcare_battery_use">عرض استخدام البطارية</string>
+    <string name="appcare_battery_use_desc">صفحة البطارية في Android، وهي تعرض تطبيقات العمل أيضًا</string>
+
+    <!-- القالب -->
+    <string name="appcare_template">قالب للتطبيقات الجديدة</string>
+    <string name="appcare_tpl_toggle">استخدام قالب للتطبيقات الجديدة</string>
+    <string name="appcare_tpl_toggle_desc">كل تطبيق يُثبَّت في الملف الشخصي للعمل من الآن فصاعدًا يحصل فورًا على الإعدادات في هذه الشاشة</string>
+    <string name="appcare_tpl_perms">رفض الأذونات</string>
+    <string name="appcare_tpl_fgnet">الإنترنت فقط أثناء فتحه</string>
+    <string name="appcare_tpl_fgnet_desc">بلا إنترنت في الخلفية</string>
+    <string name="appcare_tpl_quarantine">الحجر</string>
+    <string name="appcare_tpl_quarantine_desc">يرفض الكاميرا والميكروفون والموقع وجهات الاتصال وغيرها، ويقطع الإنترنت في الخلفية، ويجمّد التطبيق بمجرد خروجك منه</string>
+    <string name="appcare_tpl_freeze">التجميد بعد الخروج منه</string>
+    <string name="appcare_tpl_freeze_none">بلا قاعدة</string>
+    <string name="appcare_tpl_freeze_never">لا يُجمَّد تلقائيًا أبدًا</string>
+    <string name="appcare_tpl_freeze_now">بمجرد خروجي منه</string>
+    <string name="appcare_tpl_freeze_after">بعد %1$s من خروجي منه</string>
+    <string name="appcare_tpl_mute">كتم إشعاراته</string>
+    <string name="appcare_tpl_mute_desc">تختفي إشعاراته فور وصولها («تطبيقات العمل المكتومة» في صفحة الإشعارات)</string>
+    <string name="appcare_tpl_group">إضافة إلى مجموعة تطبيقات</string>
+    <string name="appcare_tpl_group_none">بلا مجموعة</string>
+    <plurals name="appcare_tpl_group_waiting">
+        <item quantity="zero">تطبيقات تنتظر الاتصال: %d</item>
+        <item quantity="one">تطبيقات تنتظر الاتصال: %d</item>
+        <item quantity="two">تطبيقات تنتظر الاتصال: %d</item>
+        <item quantity="few">تطبيقات تنتظر الاتصال: %d</item>
+        <item quantity="many">تطبيقات تنتظر الاتصال: %d</item>
+        <item quantity="other">تطبيقات تنتظر الاتصال: %d</item>
+    </plurals>
+    <string name="appcare_tpl_group_needs_link">تُحفَظ مجموعات التطبيقات على الجانب الشخصي. تصل التطبيقات الجديدة إلى مجموعتها عبر الاتصال الذي يُبقيه «مزامنة لقطات شاشة العمل» مفتوحًا. وما دام متوقفًا، يتذكرها Shelter ويضيفها بمجرد تشغيله.</string>
+    <string name="appcare_tpl_apply">تطبيق القالب الآن على تطبيق</string>
+    <string name="appcare_tpl_apply_desc">لتطبيق موجود أصلًا في الملف</string>
+    <string name="appcare_tpl_empty">القالب فارغ: اختر بعض الإعدادات أولًا</string>
+    <string name="appcare_tpl_strict_note">«بداية صارمة» (في صفحة «التطبيقات غير الموثوقة») مفعّلة أيضًا. ينطبق الاثنان على التطبيقات الجديدة.</string>
+
+    <!-- الإصلاحات -->
+    <string name="appcare_fix">إصلاحات للتطبيقات العنيدة</string>
+    <string name="appcare_fix_intro">إصلاحات بنقرة واحدة للتطبيقات التي تسيء التصرف في الملف الشخصي للعمل.</string>
+    <string name="appcare_fix_camera">التقاط الصور في تطبيقات العمل</string>
+    <string name="appcare_fix_gallery">اختيار الصور في تطبيقات العمل</string>
+    <string name="appcare_fix_browser">فتح الروابط من تطبيقات العمل</string>
+    <string name="appcare_fix_dialer">الاتصال برقم من تطبيقات العمل</string>
+    <string name="appcare_fix_inside">سليم: يتولى ذلك تطبيق داخل الملف</string>
+    <string name="appcare_fix_personal">يُحال إلى الجانب الشخصي، وبعض التطبيقات لا تتحمل ذلك. انقر لإضافة تطبيق الهاتف الأصلي إلى الملف.</string>
+    <string name="appcare_fix_none">لا يوجد تطبيق في الملف يمكنه فعل هذا. انقر لإضافة تطبيق الهاتف الأصلي.</string>
+    <string name="appcare_fix_not_found">لا يوجد في الهاتف تطبيق لهذا يمكن وضعه في الملف.</string>
+    <string name="appcare_fix_play">التطبيقات التي تحتاج إلى Google Play</string>
+    <string name="appcare_fix_play_desc">انقر لتشغيل متجر Play وخدمات Play في الملف</string>
+    <string name="appcare_fix_play_ok">سليم: متجر Play وخدمات Play مفعّلان في الملف</string>
+    <string name="appcare_fix_text">تحديد النص يجعل تطبيقات العمل تتعطل</string>
+    <string name="appcare_fix_text_desc">في Xiaomi HyperOS وMIUI 14: يُخفي مساعد شريط أدوات النص من Xiaomi داخل الملف، فهو يجعل التطبيقات تتعطل عند تحديد النص</string>
+    <string name="appcare_fix_text_absent">هذا الهاتف ليس فيه مساعد شريط أدوات النص من Xiaomi.</string>
+    <string name="appcare_fix_bank">التطبيق يُغلق فورًا في الملف</string>
+    <string name="appcare_fix_bank_desc">بعض تطبيقات البنوك لا تبدأ إلا إذا وُجدت نسخة منها على الجانب الشخصي، ولو كانت متوقفة. يضع Shelter تلك النسخة هناك ويوقفها. Shizuku.</string>
+    <string name="appcare_fix_bank_confirm">هل تريد وضع نسخة متوقفة من %1$s على الجانب الشخصي؟ لن تعمل ولن تكون لها أيقونة هناك. لإزالتها لاحقًا، ألغِ تثبيتها من الإعدادات الشخصية، ضمن «التطبيقات».</string>
+    <string name="appcare_fix_bank_go">إضافة النسخة</string>
+    <string name="appcare_fix_bank_done">النسخة المتوقفة في مكانها. افتح التطبيق في الملف الشخصي للعمل مجددًا.</string>
+    <string name="appcare_fix_bank_copies">النسخ المتوقفة: %1$s</string>
+    <string name="appcare_copy_exists">هذا التطبيق مثبّت أصلًا ومفعّل في الملف الشخصي، فلا شيء لإصلاحه بهذه الطريقة.</string>
+    <string name="appcare_fix_payment">الدفع بدون تلامس عبر تطبيق عمل</string>
+    <string name="appcare_fix_payment_desc">يشغّل بديل الدفع من Shelter على الجانب الشخصي، ليسمح لك Android باختيار محفظة عمل ضمن «الدفع بدون تلامس»، ثم يفتح تلك الصفحة</string>
+    <string name="appcare_fix_payment_on">بديل الدفع مفعّل. انقر لفتح «الدفع بدون تلامس».</string>
+
+    <!-- قبل الاستنساخ -->
+    <string name="appcare_clone">قبل الاستنساخ</string>
+    <string name="appcare_advice_toggle">التنبيه عندما يدعم التطبيق حسابين بنفسه</string>
+    <string name="appcare_advice_toggle_desc">يمكن لـ WhatsApp وTelegram وInstagram وغيرها إضافة حساب ثانٍ دون استنساخ. يخبرك Shelter بذلك قبل استنساخها.</string>
+    <string name="appcare_advice_title">هل تحتاج إلى استنساخ؟</string>
+    <plurals name="appcare_advice_text">
+        <item quantity="zero">يمكن لهذه التطبيقات أن تضم حسابًا ثانيًا بنفسها:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
+        <item quantity="one">يمكن لهذا التطبيق أن يضم حسابًا ثانيًا بنفسه:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
+        <item quantity="two">يمكن لهذين التطبيقين أن يضما حسابًا ثانيًا بنفسيهما:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
+        <item quantity="few">يمكن لهذه التطبيقات أن تضم حسابًا ثانيًا بنفسها:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
+        <item quantity="many">يمكن لهذه التطبيقات أن تضم حسابًا ثانيًا بنفسها:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
+        <item quantity="other">يمكن لهذه التطبيقات أن تضم حسابًا ثانيًا بنفسها:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
+    </plurals>
+    <string name="appcare_advice_clone">الاستنساخ على أي حال</string>
+    <string name="appcare_advice_stop_asking">الاستنساخ وعدم السؤال مجددًا</string>
+    <string name="appcare_advice_off">لن يسألك Shelter مجددًا. لإعادة تفعيل ذلك: Plus، التطبيقات، التحديثات والتنظيف والبطارية، قبل الاستنساخ.</string>
+    <string name="appcare_advice_whatsapp">حسابان في تطبيق واحد: الإعدادات، السهم بجانب اسمك، إضافة حساب (يحتاج إلى رقم ثانٍ)</string>
+    <string name="appcare_advice_telegram">حتى ثلاثة حسابات (أكثر مع Premium): القائمة، السهم بجانب اسمك، إضافة حساب</string>
+    <string name="appcare_advice_instagram">حتى خمسة حسابات: ملفك الشخصي، اسم المستخدم في الأعلى، إضافة حساب</string>
+    <string name="appcare_advice_threads">عدة حسابات، تبدّل بينها من ملفك الشخصي</string>
+    <string name="appcare_advice_facebook">عدة حسابات، تبدّل بينها من القائمة</string>
+    <string name="appcare_advice_messenger">عدة حسابات، تبدّل بينها من إعداداته</string>
+    <string name="appcare_advice_x">عدة حسابات، تبدّل بينها من قائمة الحساب</string>
+    <string name="appcare_advice_tiktok">عدة حسابات: ملفك الشخصي، اسم المستخدم في الأعلى، إضافة حساب</string>
+    <string name="appcare_advice_discord">عدة حسابات: الإعدادات، تبديل الحسابات</string>
+    <string name="appcare_advice_reddit">عدة حسابات، تبدّل بينها من قائمة الحساب</string>
+    <string name="appcare_advice_gmail">أي عدد من الحسابات: انقر على صورتك، إضافة حساب آخر</string>
+    <string name="appcare_advice_outlook">عدة حسابات: الإعدادات، إضافة حساب</string>
+    <string name="appcare_advice_slack">عدة مساحات عمل وحسابات في تطبيق واحد</string>
+    <string name="appcare_advice_teams">عدة حسابات، الشخصية وحسابات العمل معًا</string>
+
+    <!-- نصوص مختصرة: صفحة العناية بالتطبيقات -->
+    <string name="appcare_lead">حافظ على تطبيقات العمل محدّثة ومرتبة وخفيفة على البطارية.</string>
+    <string name="appcare_status_window">التحديثات عند %1$s</string>
+    <string name="appcare_status_off">التحديثات الليلية: متوقفة</string>
+    <string name="appcare_status_open">نافذة التحديث مفتوحة حتى %1$s</string>
+    <string name="appcare_uw_off_short">متوقف: متاجر التطبيقات تتخطى التطبيقات المجمّدة</string>
+    <string name="appcare_uw_wifi_desc_short">أو شبكة أخرى غير محدودة؛ ينتظر Shelter حتى 3 ساعات</string>
+    <string name="appcare_uw_quiet_desc_short">تبقى مغلقة وصامتة ما دامت النافذة مفتوحة</string>
+    <string name="appcare_keep_background_desc_short">إعداد البطارية «غير مقيَّد» في Android. يحتاج إلى Shizuku</string>
+    <string name="appcare_move_short">نقل تطبيق مثبّت مسبقًا</string>
+    <string name="appcare_move_desc_short">يشغّله في الملف الشخصي للعمل ويوقف النسخة الشخصية</string>
+    <string name="appcare_google_desc_short">‏Google متوقف في الجانب الشخصي، ومفعّل في الملف الشخصي للعمل</string>
+    <string name="appcare_wakelocks_short">منع إبقاء الهاتف مستيقظًا</string>
+    <string name="appcare_bucket_desc_short">كم مرة يسمح Android له بالعمل في الخلفية</string>
+    <string name="appcare_stop_all_desc_short">يفرض إيقاف تطبيقات العمل، عدا قائمة الإبقاء قيد التشغيل</string>
+    <string name="appcare_tpl_toggle_desc_short">تحصل تطبيقات العمل الجديدة على هذه الإعدادات فورًا</string>
+    <string name="appcare_tpl_quarantine_desc_short">بلا كاميرا أو موقع أو جهات اتصال، ويُجمَّد بمجرد خروجك منه</string>
+    <string name="appcare_tpl_mute_desc_short">تختفي إشعاراته فور وصولها</string>
+    <string name="appcare_fix_text_desc_short">‏Xiaomi HyperOS وMIUI 14: لا تعطّل عند تحديد النص</string>
+    <string name="appcare_fix_bank_short">التطبيق يُغلق فورًا</string>
+    <string name="appcare_fix_bank_desc_short">بعض تطبيقات البنوك تحتاج إلى نسخة شخصية. يحتاج إلى Shizuku</string>
+    <string name="appcare_advice_toggle_short">التنبيه إن لم يلزم الاستنساخ</string>
+    <string name="appcare_advice_toggle_desc_short">كثير من تطبيقات الدردشة تدعم حسابًا ثانيًا دون استنساخ</string>
+
+    <!-- صفحة التطبيقات -->
+    <plurals name="apps_status_new">
+        <item quantity="zero">‏%d تطبيق شخصي جديد</item>
+        <item quantity="one">تطبيق شخصي جديد</item>
+        <item quantity="two">تطبيقان شخصيان جديدان</item>
+        <item quantity="few">‏%d تطبيقات شخصية جديدة</item>
+        <item quantity="many">‏%d تطبيقًا شخصيًا جديدًا</item>
+        <item quantity="other">‏%d تطبيق شخصي جديد</item>
+    </plurals>
+    <plurals name="apps_status_count">
+        <item quantity="zero">‏%d تطبيق في الملف الشخصي للعمل</item>
+        <item quantity="one">تطبيق واحد في الملف الشخصي للعمل</item>
+        <item quantity="two">تطبيقان في الملف الشخصي للعمل</item>
+        <item quantity="few">‏%d تطبيقات في الملف الشخصي للعمل</item>
+        <item quantity="many">‏%d تطبيقًا في الملف الشخصي للعمل</item>
+        <item quantity="other">‏%d تطبيق في الملف الشخصي للعمل</item>
+    </plurals>
+    <string name="apps_status_none">لا تطبيقات في الملف الشخصي للعمل بعد</string>
+    <string name="apps_hero_new">نسخها</string>
+    <string name="apps_new_found_short">الجديد منذ آخر زيارة</string>
+    <string name="appcare_entry_desc_short">التحديثات والتنظيف والبطارية وإصلاحات للتطبيقات العنيدة</string>
+    <string name="apps_ask_new_desc_short">يعرض نسخ كل تطبيق شخصي جديد إلى الملف الشخصي للعمل</string>
+    <string name="apps_from_link_desc_short">يفتحه في متصفح العمل، فيصل التنزيل إلى هناك</string>
+    <string name="apps_updates_downloads_desc_short">ملفات APK أحدث في Download لتطبيقات موجودة في الملف الشخصي للعمل فقط</string>
+    <string name="apps_rebuild_file_desc_short">من قائمة حفظها Shelter أو Switcher</string>
+    <plurals name="apps_stores_status_n">
+        <item quantity="zero">&#x200F;%d متجر في الملف الشخصي للعمل</item>
+        <item quantity="one">متجر واحد في الملف الشخصي للعمل</item>
+        <item quantity="two">متجران في الملف الشخصي للعمل</item>
+        <item quantity="few">&#x200F;%d متاجر في الملف الشخصي للعمل</item>
+        <item quantity="many">&#x200F;%d متجرًا في الملف الشخصي للعمل</item>
+        <item quantity="other">&#x200F;%d متجر في الملف الشخصي للعمل</item>
+    </plurals>
+    <string name="apps_stores_status_none">لا شيء في الملف الشخصي للعمل بعد</string>
+</resources>

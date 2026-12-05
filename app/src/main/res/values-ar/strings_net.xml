@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus، مجموعة ميزات «الشبكة» (FeatNet) -->
+<resources>
+    <!-- الصفحة -->
+    <string name="netx_title">المزيد من إعدادات الشبكة</string>
+    <string name="netx_entry_desc">تطبيقات Wi-Fi فقط، قوائم الفلتر، DNS مشفّر، البحث الآمن، استثناءات VPN، سجل الشبكة في Android، وما تراه تطبيقات العمل</string>
+    <string name="netx_intro">تحكم أكثر في طريقة وصول تطبيقات العمل إلى الإنترنت. كل ما هنا يبقى على هذا الهاتف: لا يتصل Shelter بالإنترنت إلا عندما تنقر زرًا يقول ذلك.</string>
+    <string name="netx_needs_android">يحتاج إلى Android %1$d أو أحدث.</string>
+    <string name="netx_needs_filter">قوائم الفلتر وDNS المشفّر والبحث الآمن تعمل عبر فلتر الإعلانات والمتتبِّعات، وهو متوقف. سيعرض عليك Shelter تشغيله عندما تختار أحد هذه الإعدادات.</string>
+    <string name="netx_filter_off">فلتر الإعلانات والمتتبِّعات متوقف</string>
+    <string name="netx_filter_off_desc">انقر لتشغيله. قوائم الفلتر وDNS المشفّر والبحث الآمن تعمل عبره.</string>
+    <string name="netx_filter_lists_summary">يحظر النطاقات الموجودة في القوائم التي اخترتها: %1$s</string>
+    <string name="netx_kids_locked">وضع الأطفال مفعّل. لا يستطيع تخفيف هذه الحماية إلا المالك: غيّرها في Shelter، الذي يطلب قفل الشاشة.</string>
+
+    <!-- Wi-Fi فقط -->
+    <string name="netx_wifi">‏Wi-Fi فقط</string>
+    <string name="netx_wifi_apps">تطبيقات لا تستخدم إلا Wi-Fi</string>
+    <string name="netx_wifi_apps_desc">لا شيء بعد. التطبيقات المختارة لن تستطيع استخدام بيانات الجوال.</string>
+    <string name="netx_wifi_note">إنه مفتاح Android نفسه، فلا حاجة إلى VPN. لا تستطيع التطبيقات المختارة استخدام بيانات الجوال أو شبكة Wi-Fi محدودة (مثل نقطة اتصال هاتف آخر)، ولا حتى أثناء فتحها. وتتحدّث وتتزامن عبر شبكات Wi-Fi العادية.</string>
+    <string name="netx_wifi_failed">رفض Android هذه التطبيقات: %1$s</string>
+
+    <!-- قوائم الفلتر -->
+    <string name="netx_lists">قوائم الفلتر</string>
+    <string name="netx_lists_choose">اختيار القوائم</string>
+    <string name="netx_lists_summary">‏%1$s. عدد النطاقات: نحو %2$d.</string>
+    <string name="netx_lists_none">لم تختر أي قائمة: لا يحظر الفلتر إلا الأسماء التي حظرتها بنفسك.</string>
+    <string name="netx_lists_not_yet">(لم تُنزَّل بعد)</string>
+    <string name="netx_lists_about_count">(النطاقات: نحو %1$d)</string>
+    <string name="netx_lists_update">تنزيل القوائم</string>
+    <string name="netx_lists_update_desc">جلب أحدث إصدار من القوائم المختارة</string>
+    <string name="netx_lists_updating">جارٍ التنزيل…</string>
+    <string name="netx_lists_missing">بعض القوائم المختارة ليست على الهاتف بعد. انقر لتنزيلها.</string>
+    <string name="netx_lists_last">آخر تنزيل: %1$s. انقر لجلبها مجددًا.</string>
+    <string name="netx_lists_error">مشكلة في المرة الأخيرة: %1$s</string>
+    <string name="netx_lists_auto">التحديث كل أسبوع</string>
+    <string name="netx_lists_auto_desc">جلب الإصدارات الجديدة مرة في الأسبوع، فقط عبر Wi-Fi أو شبكة أخرى غير محدودة</string>
+    <string name="netx_lists_download">تنزيل</string>
+    <plurals name="netx_lists_download_confirm">
+        <item quantity="zero">ينزّل Shelter %1$d قائمة من %2$s. تُجلب القوائم فقط؛ ولا يُرسَل أي شيء عنك.</item>
+        <item quantity="one">ينزّل Shelter قائمة واحدة من %2$s. تُجلب القائمة فقط؛ ولا يُرسَل أي شيء عنك.</item>
+        <item quantity="two">ينزّل Shelter قائمتين من %2$s. تُجلب القائمتان فقط؛ ولا يُرسَل أي شيء عنك.</item>
+        <item quantity="few">ينزّل Shelter %1$d قوائم من %2$s. تُجلب القوائم فقط؛ ولا يُرسَل أي شيء عنك.</item>
+        <item quantity="many">ينزّل Shelter %1$d قائمةً من %2$s. تُجلب القوائم فقط؛ ولا يُرسَل أي شيء عنك.</item>
+        <item quantity="other">ينزّل Shelter %1$d قائمة من %2$s. تُجلب القوائم فقط؛ ولا يُرسَل أي شيء عنك.</item>
+    </plurals>
+    <string name="netx_lists_download_size">عدد النطاقات: نحو %1$d.</string>
+    <string name="netx_lists_started">جارٍ التنزيل. سيخبرك Shelter عندما تجهز القوائم.</string>
+    <string name="netx_lists_running">هناك تنزيل قيد التشغيل بالفعل.</string>
+    <string name="netx_lists_none_chosen">لا تحتاج أي من القوائم المختارة إلى تنزيل.</string>
+    <string name="netx_lists_too_big">هذه القائمة أكبر من أن يستوعبها الفلتر</string>
+    <string name="netx_lists_empty">كانت القائمة فارغة</string>
+    <string name="netx_lists_done_title">قوائم الفلتر جاهزة</string>
+    <plurals name="netx_lists_done_desc">
+        <item quantity="zero">تم تنزيل %1$d قائمة. يستخدمها الفلتر الآن.</item>
+        <item quantity="one">تم تنزيل قائمة واحدة. يستخدمها الفلتر الآن.</item>
+        <item quantity="two">تم تنزيل قائمتين. يستخدمهما الفلتر الآن.</item>
+        <item quantity="few">تم تنزيل %1$d قوائم. يستخدمها الفلتر الآن.</item>
+        <item quantity="many">تم تنزيل %1$d قائمةً. يستخدمها الفلتر الآن.</item>
+        <item quantity="other">تم تنزيل %1$d قائمة. يستخدمها الفلتر الآن.</item>
+    </plurals>
+    <string name="netx_lists_failed_title">تعذّر تنزيل بعض قوائم الفلتر</string>
+
+    <string name="netx_list_stevenblack">‏StevenBlack (مدمجة)</string>
+    <string name="netx_list_stevenblack_desc">إعلانات وبرمجيات ضارة. تأتي مع Shelter، بلا تنزيل.</string>
+    <string name="netx_list_hagezi_light">HaGeZi Light</string>
+    <string name="netx_list_hagezi_light_desc">أساسية: إعلانات، تتبّع، برمجيات ضارة. نادرًا ما تُعطّل شيئًا.</string>
+    <string name="netx_list_hagezi_multi">HaGeZi Normal</string>
+    <string name="netx_list_hagezi_multi_desc">متتبِّعات وإعلانات أكثر، ولا تزال متساهلة.</string>
+    <string name="netx_list_hagezi_pro">HaGeZi Pro</string>
+    <string name="netx_list_hagezi_pro_desc">حظر واسع للإعلانات والتتبّع والقياس عن بُعد. خيار شائع.</string>
+    <string name="netx_list_hagezi_proplus">HaGeZi Pro++</string>
+    <string name="netx_list_hagezi_proplus_desc">صارمة. قد تتوقف بعض المواقع والتطبيقات عن العمل.</string>
+    <string name="netx_list_hagezi_tif">HaGeZi Threat Intelligence (mini)</string>
+    <string name="netx_list_hagezi_tif_desc">التصيّد والاحتيال والبرمجيات الضارة.</string>
+    <string name="netx_list_hagezi_fake">HaGeZi Fake</string>
+    <string name="netx_list_hagezi_fake_desc">متاجر مزيّفة ومواقع احتيال.</string>
+    <string name="netx_list_hagezi_popup">‏HaGeZi الإعلانات المنبثقة</string>
+    <string name="netx_list_hagezi_popup_desc">الإعلانات المنبثقة وإعلانات إعادة التوجيه.</string>
+    <string name="netx_list_hagezi_doh">‏HaGeZi خوادم DNS المشفّر</string>
+    <string name="netx_list_hagezi_doh_desc">تمنع تطبيقات العمل من تجاوز الفلتر بـ DNS مشفّر خاص بها.</string>
+    <string name="netx_list_hagezi_nsfw">‏HaGeZi للبالغين</string>
+    <string name="netx_list_hagezi_nsfw_desc">مواقع البالغين.</string>
+    <string name="netx_list_oisd_small">‏OISD الصغيرة</string>
+    <string name="netx_list_oisd_small_desc">إعلانات في الغالب. نادرًا ما تُعطّل شيئًا.</string>
+    <string name="netx_list_oisd_big">‏OISD الكبيرة</string>
+    <string name="netx_list_oisd_big_desc">إعلانات وتتبّع وبرمجيات ضارة وتصيّد.</string>
+    <string name="netx_list_oisd_nsfw_small">‏OISD للبالغين (صغيرة)</string>
+    <string name="netx_list_oisd_nsfw_small_desc">مواقع البالغين من بين الأكثر زيارة.</string>
+
+    <!-- DNS مشفّر -->
+    <string name="netx_dns">‏DNS مشفّر</string>
+    <string name="netx_dns_server">خادم DNS لتطبيقات العمل</string>
+    <string name="netx_dns_off">خادم DNS الخاص بشبكتك، كما كان من قبل. انقر لاختيار خادم DNS مشفّر لتطبيقات العمل وحدها.</string>
+    <string name="netx_dns_using">‏%1$s، مشفّر (DNS over HTTPS). تحتفظ التطبيقات الشخصية بـ DNS الخاص بها.</string>
+    <string name="netx_dns_using_tls">‏%1$s، مشفّر (DNS over TLS). تحتفظ التطبيقات الشخصية بـ DNS الخاص بها.</string>
+    <string name="netx_dns_choice_off">خادم DNS الخاص بشبكتك (كما كان)</string>
+    <string name="netx_dns_choice_nextdns">‏NextDNS (إعداداتك الخاصة)…</string>
+    <string name="netx_dns_choice_custom">عنوان آخر…</string>
+    <string name="netx_dns_nextdns_hint">معرّف الإعداد، مثل abc123</string>
+    <string name="netx_dns_nextdns_bad">لا يبدو هذا معرّف إعداد لـ NextDNS: أحرف وأرقام فقط.</string>
+    <string name="netx_dns_custom_bad">يجب أن يبدأ العنوان بـ https:// وأن يتضمن اسم خادم.</string>
+    <string name="netx_dns_custom_confirm">كل اسم يبحث عنه تطبيق عمل سيُرسَل إلى %1$s. لا تستخدم إلا خادمًا تثق به.</string>
+    <string name="netx_dns_use">استخدامه</string>
+    <string name="netx_dns_strict">عدم الرجوع أبدًا إلى DNS غير مشفّر</string>
+    <string name="netx_dns_strict_desc">إذا تعذّر الوصول إلى الخادم المشفّر، تفشل عمليات البحث بدلًا من الذهاب إلى DNS شبكتك</string>
+    <string name="netx_dns_stats">منذ آخر تغيير: عمليات بحث مُجابة: %1$d، فاشلة: %2$d.</string>
+    <string name="netx_dns_last_error">آخر مشكلة: %1$s</string>
+    <string name="netx_dns_error_http2">الخادم لا يقبل إلا HTTP/2، ولا يستطيع Shelter استخدامه هنا</string>
+    <string name="netx_dns_error_address">عنوان غير صالح: %1$s</string>
+    <string name="netx_dns_error_cert">شهادة الخادم ليست لـ %1$s</string>
+    <string name="netx_dns_quad9">مؤسسة سويسرية غير ربحية، تحظر مواقع البرمجيات الضارة المعروفة</string>
+    <string name="netx_dns_mullvad">بلا سجلات، بلا فلترة</string>
+    <string name="netx_dns_mullvad_adblock">بلا سجلات، يحظر الإعلانات والمتتبِّعات</string>
+    <string name="netx_dns_cloudflare">سريع، بلا فلترة</string>
+    <string name="netx_dns_cloudflare_family">يحظر البرمجيات الضارة ومواقع البالغين</string>
+    <string name="netx_dns_google">بلا فلترة</string>
+    <string name="netx_dns_adguard">يحظر الإعلانات والمتتبِّعات</string>
+    <string name="netx_dns_adguard_family">يحظر الإعلانات والمتتبِّعات ومواقع البالغين، ويفرض البحث الآمن</string>
+    <string name="netx_dns_cleanbrowsing">يحظر مواقع البالغين، ويفرض البحث الآمن</string>
+
+    <!-- البحث الآمن -->
+    <string name="netx_safe">البحث الآمن وفلتر العائلة</string>
+    <string name="netx_safe_mode">البحث الآمن</string>
+    <string name="netx_safe_off">متوقف</string>
+    <string name="netx_safe_always">مفعّل دائمًا</string>
+    <string name="netx_safe_kids">فقط ما دام وضع أطفال مفعّلًا</string>
+    <string name="netx_safe_active">نشط الآن</string>
+    <string name="netx_safe_inactive">غير نشط الآن (لا يوجد وضع أطفال مفعّل)</string>
+    <string name="netx_safe_paused">غير نشط الآن: الفلتر لا يعمل (يتوقف مؤقتًا مثلًا ما دامت التطبيقات مقطوعة عن الإنترنت)</string>
+    <string name="netx_safe_off_confirm">لن تُفلتر نتائج البحث والفيديوهات في تطبيقات العمل بعد الآن.</string>
+    <string name="netx_safe_off_yes">إيقاف</string>
+    <string name="netx_safe_youtube">YouTube</string>
+    <string name="netx_safe_yt_strict">الوضع المقيَّد الصارم</string>
+    <string name="netx_safe_yt_moderate">الوضع المقيَّد المعتدل</string>
+    <string name="netx_safe_yt_off">غير مقيَّد</string>
+    <string name="netx_safe_adult">حظر مواقع البالغين أيضًا</string>
+    <string name="netx_safe_adult_desc">يضيف قائمة HaGeZi للبالغين إلى الفلتر (تُنزَّل عند تشغيل هذا). إيقافه يزيل كل قوائم البالغين.</string>
+    <string name="netx_safe_note">يفرض البحث الآمن على Google وBing وDuckDuckGo والوضع المقيَّد على YouTube، في متصفحات الملف الشخصي للعمل وتطبيقاته، بالرد على أسمائها بالعناوين الآمنة التي يوفّرها مقدّمو هذه الخدمات. قد تحتاج الإجابات التي حفظتها التطبيقات إلى بضع دقائق لتتغير. يمكن لمتصفح يستخدم DNS مشفّرًا خاصًا به تجاوز ذلك: قائمة الفلتر «خوادم DNS المشفّر» تمنع هذا.</string>
+    <string name="netx_log_safe">البحث الآمن: أُرسل إلى %1$s</string>
+
+    <!-- استثناءات من مفتاح الإيقاف في VPN -->
+    <string name="netx_exc">استثناءات من «حظر الاتصالات بدون VPN»</string>
+    <string name="netx_exc_no_vpn">ليس للملف الشخصي للعمل تطبيق VPN دائم التشغيل. اضبط واحدًا في صفحة «الإنترنت والإعلانات» أولًا.</string>
+    <string name="netx_exc_shelter_vpn">فلتر Shelter أو حظره للإنترنت يشغل خانة VPN في الملف الشخصي للعمل. وهو لا يستخدم الإغلاق الكامل أبدًا، فلا يحتاج أي تطبيق إلى استثناء. لاستخدام الاستثناءات، اضبط تطبيق VPN ليكون VPN الدائم التشغيل في صفحة «الإنترنت والإعلانات».</string>
+    <string name="netx_exc_no_vpn_desc">يحتاج إلى تطبيق VPN مضبوط ليكون VPN الدائم التشغيل للملف الشخصي للعمل (قسم VPN في صفحة «الإنترنت والإعلانات»). عندها يمكن للتطبيقات المختارة الوصول إلى الإنترنت حتى أثناء انقطاع VPN، ويبقى كل ما عداها محظورًا.</string>
+    <string name="netx_exc_state_lockdown">‏%1$s هو VPN الدائم التشغيل مع الإغلاق الكامل: بدونه لا تستطيع تطبيقات العمل الاتصال بالإنترنت. التطبيقات التي تختارها هنا يمكنها تجاوزه.</string>
+    <string name="netx_exc_state_no_lockdown">‏%1$s هو VPN الدائم التشغيل، دون الإغلاق الكامل. اختيار تطبيقات هنا يفعّل الإغلاق الكامل أيضًا، كي يُحظر كل تطبيق آخر أثناء انقطاع VPN.</string>
+    <string name="netx_exc_apps">تطبيقات مسموح لها بدون VPN</string>
+    <string name="netx_exc_apps_desc">لا شيء. لتطبيق كاميرا منزلية، أو تسجيل دخول إلى Wi-Fi فندق، أو بنك يرفض شبكات VPN.</string>
+    <string name="netx_exc_confirm">سيصل %1$s إلى الإنترنت مباشرة كلما كان %2$s غير متصل، دون حمايته.</string>
+    <string name="netx_exc_confirm_lockdown">سيُفعَّل الإغلاق الكامل: يُحظر كل تطبيق عمل آخر أثناء انقطاع VPN.</string>
+    <string name="netx_exc_allow">السماح</string>
+    <string name="netx_exc_again">السماح لتطبيقاتك مجددًا</string>
+    <string name="netx_exc_again_desc">لم يعد مسموحًا: %1$s. ينسى Android التطبيقات عند إيقاف الإغلاق الكامل، ويستثني التطبيقات التي كانت مجمّدة عند ضبط VPN.</string>
+    <string name="netx_exc_needs_lockdown">لا تعمل الاستثناءات إلا مع تفعيل الإغلاق الكامل. أرسل lockdown=true أيضًا.</string>
+
+    <!-- سجل الشبكة في Android -->
+    <string name="netx_activity">سجل شبكة يُبقي على VPN الخاص بك</string>
+    <string name="netx_activity_on">تسجيل الخوادم التي تتصل بها تطبيقات العمل</string>
+    <string name="netx_activity_on_desc">سجل Android نفسه للأسماء التي بُحث عنها والخوادم التي اتُّصل بها. لا يحتاج إلى VPN، فيمكن أن يبقى تطبيق VPN لديك.</string>
+    <string name="netx_activity_confirm">سيسجّل Android كل اسم يبحث عنه تطبيق عمل وكل خادم يتصل به، ويسلّم السجل إلى Shelter كل ساعة ونصف تقريبًا. يحتفظ Shelter بآخر 3000 إدخال على هذا الهاتف فقط.\n\nما دام هذا مفعّلًا، قد تقول الإعدادات السريعة في الملف الشخصي للعمل إن مؤسستك يمكنها رؤية حركة الشبكة: هذه المؤسسة هي أنت.</string>
+    <string name="netx_activity_start">بدء التسجيل</string>
+    <string name="netx_activity_open">فتح السجل</string>
+    <plurals name="netx_activity_count">
+        <item quantity="zero">%1$d إدخال محفوظ</item>
+        <item quantity="one">إدخال واحد محفوظ</item>
+        <item quantity="two">إدخالان محفوظان</item>
+        <item quantity="few">%1$d إدخالات محفوظة</item>
+        <item quantity="many">%1$d إدخالًا محفوظًا</item>
+        <item quantity="other">%1$d إدخال محفوظ</item>
+    </plurals>
+    <plurals name="netx_activity_new">
+        <item quantity="zero">%1$d إدخال جديد</item>
+        <item quantity="one">إدخال جديد واحد</item>
+        <item quantity="two">إدخالان جديدان</item>
+        <item quantity="few">%1$d إدخالات جديدة</item>
+        <item quantity="many">%1$d إدخالًا جديدًا</item>
+        <item quantity="other">%1$d إدخال جديد</item>
+    </plurals>
+    <string name="netx_activity_title">سجل الشبكة</string>
+    <string name="netx_activity_intro">الأسماء التي بحثت عنها تطبيقات العمل والخوادم التي اتصلت بها، كما سجّلها Android. يسلّم Android السجل على دفعات، كل ساعة ونصف تقريبًا، لذا لم تصل الدقائق الأخيرة بعد.</string>
+    <string name="netx_activity_status_on">التسجيل مفعّل.</string>
+    <string name="netx_activity_status_off">التسجيل متوقف.</string>
+    <string name="netx_activity_fetching">جارٍ جلب الإدخالات الجديدة…</string>
+    <string name="netx_activity_fetched">آخر جلب: %1$s</string>
+    <string name="netx_activity_never">لم يُجلب شيء بعد.</string>
+    <string name="netx_activity_fetch">جلب الإدخالات الجديدة</string>
+    <string name="netx_activity_fetch_desc">اطلب من Android الدفعات الجاهزة لديه</string>
+    <string name="netx_activity_by_app">حسب التطبيق</string>
+    <string name="netx_activity_all_apps">عرض كل التطبيقات</string>
+    <string name="netx_activity_only_this">هذا التطبيق فقط</string>
+    <plurals name="netx_activity_lookups">
+        <item quantity="zero">%1$d عملية بحث</item>
+        <item quantity="one">عملية بحث واحدة</item>
+        <item quantity="two">عمليتا بحث</item>
+        <item quantity="few">%1$d عمليات بحث</item>
+        <item quantity="many">%1$d عملية بحث</item>
+        <item quantity="other">%1$d عملية بحث</item>
+    </plurals>
+    <plurals name="netx_activity_connections">
+        <item quantity="zero">%1$d اتصال</item>
+        <item quantity="one">اتصال واحد</item>
+        <item quantity="two">اتصالان</item>
+        <item quantity="few">%1$d اتصالات</item>
+        <item quantity="many">%1$d اتصالًا</item>
+        <item quantity="other">%1$d اتصال</item>
+    </plurals>
+    <string name="netx_activity_latest">الأحدث</string>
+    <string name="netx_activity_kind_dns">بحث</string>
+    <string name="netx_activity_kind_dns_none">بحث، بلا إجابة</string>
+    <string name="netx_activity_kind_connect">اتصل</string>
+    <string name="netx_activity_empty">لا شيء بعد. يسلّم Android أول دفعة خلال ساعة ونصف تقريبًا من اتصال تطبيقات العمل بالإنترنت.</string>
+    <string name="netx_activity_manage">إدارة</string>
+    <string name="netx_activity_clear">مسح السجل</string>
+    <string name="netx_activity_clear_desc">حذف كل الإدخالات المحفوظة</string>
+    <string name="netx_activity_clear_confirm">ستُحذف كل الإدخالات المحفوظة. لا يمكن التراجع عن ذلك.</string>
+
+    <!-- ما تراه تطبيقات العمل -->
+    <string name="netx_see">ما تراه تطبيقات العمل</string>
+    <string name="netx_see_check">فحص الشبكة</string>
+    <string name="netx_see_check_desc">حالة VPN وخادم DNS والشبكة كما تراها تطبيقات العمل والتطبيقات الشخصية. لا يُرسَل شيء إلى أي مكان.</string>
+    <string name="netx_see_ip">معرفة العنوان العام</string>
+    <string name="netx_see_ip_desc">العنوان والبلد اللذان تراهما الخوادم، لتطبيقات العمل وللتطبيقات الشخصية. يسأل خادمًا على الإنترنت.</string>
+    <string name="netx_see_ip_confirm">يسأل Shelter موقع ifconfig.co (أو am.i.mullvad.net إن فشل) مرة من الملف الشخصي للعمل ومرة من الجانب الشخصي. ترى هذه الخوادم عنوانك العام، كما يراه كل موقع ويب؛ ولا يُرسَل أي شيء آخر.</string>
+    <string name="netx_see_ip_go">البحث عنه</string>
+    <string name="netx_see_ip_asking">جارٍ السؤال…</string>
+    <string name="netx_see_ip_failed">تعذّرت معرفة العنوان العام (%1$s)</string>
+    <string name="netx_see_ip_same">تظهر تطبيقات العمل والتطبيقات الشخصية بالعنوان نفسه.</string>
+    <string name="netx_see_ip_different">تظهر تطبيقات العمل والتطبيقات الشخصية بعناوين مختلفة.</string>
+    <string name="netx_see_ip_server">أجاب %1$s.</string>
+    <string name="netx_see_work">تطبيقات العمل</string>
+    <string name="netx_see_personal">التطبيقات الشخصية</string>
+    <string name="netx_see_network">الشبكة: %1$s</string>
+    <string name="netx_see_wifi">Wi-Fi</string>
+    <string name="netx_see_mobile">بيانات الجوال</string>
+    <string name="netx_see_ethernet">إيثرنت</string>
+    <string name="netx_see_offline">غير متصل</string>
+    <string name="netx_see_other">أخرى</string>
+    <string name="netx_see_metered">محدودة</string>
+    <string name="netx_see_roaming">تجوال</string>
+    <string name="netx_see_vpn_no">‏VPN: لا يوجد</string>
+    <string name="netx_see_vpn_yes">‏VPN: نعم</string>
+    <string name="netx_see_vpn_app">‏VPN: نعم، %1$s</string>
+    <string name="netx_see_vpn_shelter">‏VPN: نعم، الخاص بـ Shelter (فلتر أو حظر)</string>
+    <string name="netx_see_lockdown">(مع الإغلاق الكامل)</string>
+    <string name="netx_see_dns">خادم DNS: %1$s</string>
+    <string name="netx_see_dns_filter_network">(فلتر Shelter، ويسأل خادم DNS في شبكتك)</string>
+    <string name="netx_see_dns_filter_doh">(فلتر Shelter، ويسأل %1$s بشكل مشفّر)</string>
+    <string name="netx_see_private_dns">‏DNS الخاص: %1$s</string>
+    <string name="netx_see_private_dns_auto">‏DNS الخاص: تلقائي، قيد الاستخدام</string>
+    <string name="netx_see_proxy">الخادم الوكيل: %1$s</string>
+    <string name="netx_see_interfaces">واجهات شبكة شبيهة بـ VPN يمكن لأي تطبيق رؤيتها: %1$s</string>
+    <string name="netx_see_none">لا شيء</string>
+    <string name="netx_see_unknown">غير معروف</string>
+    <string name="netx_see_safe_on">البحث الآمن: نشط</string>
+    <string name="netx_see_safe_off">البحث الآمن: مختار، لكنه غير نشط الآن</string>
+    <string name="netx_see_last_ip">آخر عنوان عام: %1$s (%2$s)</string>
+    <string name="netx_see_hint_shelter">يأخذ فلتر Shelter خانة VPN في الملف الشخصي للعمل، لذا تبدو الشبكة لتطبيقات العمل كأنها VPN. إذا رفض تطبيق عمل التشغيل مع وجود VPN، فأوقف الفلتر واستخدم «سجل شبكة يُبقي على VPN الخاص بك» في هذه الصفحة بدلًا منه: لا يحتاج إلى VPN.</string>
+    <string name="netx_see_hint_interfaces">لا تستخدم تطبيقات العمل VPN، لكن أي تطبيق يمكنه أن يرى أن واجهة VPN (%1$s) موجودة على الهاتف، مثلًا من VPN في الملف الشخصي. التطبيقات التي تبحث عنها يمكنها أن تعرف أن VPN مفعّل في مكان ما، رغم أن حركة بياناتها لا تمر عبره.</string>
+
+    <!-- بطاقة «الإنترنت والإعلانات» في تبويب Plus -->
+    <string name="net_lead">احظر الإعلانات والمتتبِّعات، أو اقطع الإنترنت عن تطبيقات العمل.</string>
+    <string name="net_status_filter_on">فلتر الإعلانات مفعّل</string>
+    <string name="net_status_filter_off">فلتر الإعلانات متوقف</string>
+    <string name="net_status_blocked_all">تطبيقات العمل بلا إنترنت</string>
+    <string name="netplus_category_short">الإعلانات والمتتبِّعات</string>
+    <string name="netplus_filter_short">حظر الإعلانات والمتتبِّعات</string>
+    <string name="netplus_filter_desc_short">يحجب نحو 80,000 موقع للإعلانات والتتبّع والبرمجيات الضارة</string>
+    <string name="netplus_soft_cutoff_short">مواصلة فلترة التطبيقات المقطوعة</string>
+    <string name="netplus_soft_cutoff_desc_short">يستمر الفلتر، لكن التطبيقات المقطوعة تحصل على حظر أضعف</string>
+    <string name="netplus_schedule_desc_short">تطبيقات تختارها تنقطع عن الإنترنت بين وقتين، مثلًا ليلًا</string>
+    <string name="netx_entry_desc_short">تطبيقات Wi-Fi فقط، قوائم الفلتر، البحث الآمن، DNS مشفّر والمزيد</string>
+    <string name="net_block_all_short">قطع الإنترنت عن كل تطبيقات العمل</string>
+    <string name="net_block_all_desc_short">لا يتصل أي تطبيق عمل بالإنترنت حتى توقف هذا</string>
+    <string name="net_block_apps_short">حظر الإنترنت عن بعض التطبيقات</string>
+    <string name="net_block_apps_desc_short">التطبيقات التي تختارها فقط تفقد اتصالها</string>
+    <string name="network_always_on_vpn_short">‏VPN دائم التشغيل للعمل</string>
+    <string name="vpn_helper_short">إعداد VPN لديّ لتطبيقات العمل</string>
+    <string name="vpn_helper_desc_short">ينقل تطبيق VPN لديك إلى الملف الشخصي للعمل ويُبقيه مفعّلًا</string>
+
+    <!-- إعدادات الملف الشخصي للعمل، صفحة الأمان -->
+    <string name="security_more_lock">مزيد من خيارات القفل</string>
+    <string name="security_more_lock_desc">اقفل تطبيقات العمل أسرع، أو أوقفها مؤقتًا</string>
+
+    <!-- المزيد من إعدادات الشبكة -->
+    <string name="netx_lead">تحكم دقيق في طريقة اتصال تطبيقات العمل بالإنترنت.</string>
+    <string name="netx_exc_short">تطبيقات مسموح لها بدون VPN</string>
+    <string name="netx_exc_status_no_vpn">يحتاج إلى تطبيق VPN دائم التشغيل</string>
+    <string name="netx_exc_status_shelter">غير متاح ما دام Shelter يشغل خانة VPN</string>
+    <string name="netx_filter_off_desc_short">قوائم الفلتر وDNS المشفّر والبحث الآمن تعمل عبره</string>
+    <string name="netx_lists_auto_desc_short">أسبوعيًا، وفقط عبر Wi-Fi أو شبكة أخرى غير محدودة</string>
+    <string name="netx_dns_strict_short">عدم استخدام DNS غير مشفّر أبدًا</string>
+    <string name="netx_dns_strict_desc_short">تفشل عمليات البحث ما دام الخادم المشفّر معطّلًا</string>
+    <string name="netx_activity_on_short">تسجيل خوادم تطبيقات العمل</string>
+    <string name="netx_activity_on_desc_short">سجل Android نفسه. لا يحتاج إلى VPN، فيبقى VPN لديك</string>
+    <string name="netx_safe_adult_desc_short">يضيف قائمة HaGeZi للبالغين إلى الفلتر</string>
+    <string name="netx_see_check_desc_short">حالة VPN وDNS والشبكة كما تراها تطبيقات العمل والتطبيقات الشخصية</string>
+    <string name="netx_see_ip_desc_short">العنوان الذي تراه الخوادم. يسأل خادمًا على الإنترنت</string>
+
+    <!-- سجل الشبكة (من Android) -->
+    <string name="netx_activity_lead">الخوادم التي تواصلت معها تطبيقات العمل.</string>
+    <string name="netx_activity_status_on_short">التسجيل مفعّل</string>
+    <string name="netx_activity_status_off_short">التسجيل متوقف</string>
+
+    <!-- ما رآه الفلتر -->
+    <string name="netlog_state_blocked">محظور</string>
+    <string name="netlog_state_allowed">مسموح</string>
+    <plurals name="netlog_exceptions_status_n">
+        <item quantity="zero">%d استثناء</item>
+        <item quantity="one">استثناء واحد</item>
+        <item quantity="two">استثناءان</item>
+        <item quantity="few">%d استثناءات</item>
+        <item quantity="many">%d استثناءً</item>
+        <item quantity="other">%d استثناء</item>
+    </plurals>
+</resources>

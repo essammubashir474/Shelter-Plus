@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus, "Ağ" özellik grubu (FeatNet) -->
+<resources>
+    <!-- Sayfa -->
+    <string name="netx_title">Daha fazla ağ kontrolü</string>
+    <string name="netx_entry_desc">Yalnızca Wi-Fi kullanan uygulamalar, filtre listeleri, şifreli DNS, Güvenli Arama, VPN istisnaları, Android\'in ağ günlüğü ve iş uygulamalarının gördükleri</string>
+    <string name="netx_intro">İş uygulamalarının internete nasıl çıktığı üzerinde daha fazla kontrol. Buradaki her şey bu telefonda kalır: Shelter yalnızca bunu söyleyen bir düğmeye dokunduğunuzda internete çıkar.</string>
+    <string name="netx_needs_android">Android %1$d veya üstü gerekli.</string>
+    <string name="netx_needs_filter">Filtre listeleri, şifreli DNS ve Güvenli Arama, reklam ve izleyici filtresi üzerinden çalışır; filtre şu anda kapalı. Bu ayarlardan birini seçtiğinizde Shelter onu açmayı önerir.</string>
+    <string name="netx_filter_off">Reklam ve izleyici filtresi kapalı</string>
+    <string name="netx_filter_off_desc">Açmak için dokunun. Filtre listeleri, şifreli DNS ve Güvenli Arama onun üzerinden çalışır.</string>
+    <string name="netx_filter_lists_summary">Seçtiğiniz listelerdeki alan adlarını engeller: %1$s</string>
+    <string name="netx_kids_locked">Çocuk modu açık. Bu korumayı yalnızca sahibi gevşetebilir: ayarı Shelter\'da değiştirin, ekran kilidi sorulur.</string>
+
+    <!-- Yalnızca Wi-Fi -->
+    <string name="netx_wifi">Yalnızca Wi-Fi</string>
+    <string name="netx_wifi_apps">Yalnızca Wi-Fi kullanabilecek uygulamalar</string>
+    <string name="netx_wifi_apps_desc">Henüz yok. Seçilen uygulamalar artık mobil veri kullanamaz.</string>
+    <string name="netx_wifi_note">Android\'in kendi ayarı, bu yüzden VPN gerekmez. Seçilen uygulamalar, açıkken bile mobil veriyi veya sınırlı bir Wi-Fi ağını (örneğin başka bir telefonun erişim noktası) kullanamaz. Normal Wi-Fi ağlarında güncellenir ve eşitlenirler.</string>
+    <string name="netx_wifi_failed">Android şu uygulamaları reddetti: %1$s</string>
+
+    <!-- Filtre listeleri -->
+    <string name="netx_lists">Filtre listeleri</string>
+    <string name="netx_lists_choose">Listeleri seç</string>
+    <string name="netx_lists_summary">%1$s. Toplam yaklaşık %2$d alan adı.</string>
+    <string name="netx_lists_none">Liste seçilmedi: filtre yalnızca sizin engellediğiniz adları engeller.</string>
+    <string name="netx_lists_not_yet">(henüz indirilmedi)</string>
+    <string name="netx_lists_about_count">(yaklaşık %1$d alan adı)</string>
+    <string name="netx_lists_update">Listeleri indir</string>
+    <string name="netx_lists_update_desc">Seçilen listelerin en yeni sürümünü indirir</string>
+    <string name="netx_lists_updating">İndiriliyor…</string>
+    <string name="netx_lists_missing">Seçilen bazı listeler henüz telefonda değil. İndirmek için dokunun.</string>
+    <string name="netx_lists_last">Son indirme: %1$s. Yeniden indirmek için dokunun.</string>
+    <string name="netx_lists_error">Geçen seferki sorun: %1$s</string>
+    <string name="netx_lists_auto">Her hafta güncelle</string>
+    <string name="netx_lists_auto_desc">Yeni sürümleri haftada bir indirir; yalnızca Wi-Fi veya başka bir sınırsız ağdayken</string>
+    <string name="netx_lists_download">İndir</string>
+    <plurals name="netx_lists_download_confirm">
+        <item quantity="one">Shelter, %2$s üzerinden %1$d liste indirir. Yalnızca liste indirilir; sizinle ilgili hiçbir şey gönderilmez.</item>
+        <item quantity="other">Shelter, %2$s üzerinden %1$d liste indirir. Yalnızca listeler indirilir; sizinle ilgili hiçbir şey gönderilmez.</item>
+    </plurals>
+    <string name="netx_lists_download_size">Bu, yaklaşık %1$d alan adı eder.</string>
+    <string name="netx_lists_started">İndiriliyor. Listeler hazır olunca Shelter size haber verir.</string>
+    <string name="netx_lists_running">Zaten bir indirme sürüyor.</string>
+    <string name="netx_lists_none_chosen">Seçilen listelerin hiçbirinin indirilmesi gerekmiyor.</string>
+    <string name="netx_lists_too_big">Bu liste filtre için fazla büyük</string>
+    <string name="netx_lists_empty">Liste boştu</string>
+    <string name="netx_lists_done_title">Filtre listeleri hazır</string>
+    <plurals name="netx_lists_done_desc">
+        <item quantity="one">%1$d liste indirildi. Filtre artık onu kullanıyor.</item>
+        <item quantity="other">%1$d liste indirildi. Filtre artık onları kullanıyor.</item>
+    </plurals>
+    <string name="netx_lists_failed_title">Bazı filtre listeleri indirilemedi</string>
+
+    <string name="netx_list_stevenblack">StevenBlack (yerleşik)</string>
+    <string name="netx_list_stevenblack_desc">Reklamlar ve kötü amaçlı yazılımlar. Shelter ile gelir, indirme gerekmez.</string>
+    <string name="netx_list_hagezi_light">HaGeZi Light</string>
+    <string name="netx_list_hagezi_light_desc">Temel: reklam, izleme, kötü amaçlı yazılım. Nadiren bir şeyi bozar.</string>
+    <string name="netx_list_hagezi_multi">HaGeZi Normal</string>
+    <string name="netx_list_hagezi_multi_desc">Daha fazla izleyici ve reklam, yine de esnek.</string>
+    <string name="netx_list_hagezi_pro">HaGeZi Pro</string>
+    <string name="netx_list_hagezi_pro_desc">Reklam, izleme ve telemetriyi geniş çapta engeller. Sevilen bir seçim.</string>
+    <string name="netx_list_hagezi_proplus">HaGeZi Pro++</string>
+    <string name="netx_list_hagezi_proplus_desc">Sıkı. Bazı siteler ve uygulamalar çalışmayabilir.</string>
+    <string name="netx_list_hagezi_tif">HaGeZi Threat Intelligence (mini)</string>
+    <string name="netx_list_hagezi_tif_desc">Kimlik avı, dolandırıcılık ve kötü amaçlı yazılım.</string>
+    <string name="netx_list_hagezi_fake">HaGeZi Fake</string>
+    <string name="netx_list_hagezi_fake_desc">Sahte mağazalar ve dolandırıcılık siteleri.</string>
+    <string name="netx_list_hagezi_popup">HaGeZi Açılır reklamlar</string>
+    <string name="netx_list_hagezi_popup_desc">Açılır pencere ve yönlendirme reklamları.</string>
+    <string name="netx_list_hagezi_doh">HaGeZi Şifreli DNS sunucuları</string>
+    <string name="netx_list_hagezi_doh_desc">İş uygulamalarının kendi şifreli DNS\'leriyle filtreyi atlatmasını önler.</string>
+    <string name="netx_list_hagezi_nsfw">HaGeZi Yetişkin</string>
+    <string name="netx_list_hagezi_nsfw_desc">Yetişkin siteleri.</string>
+    <string name="netx_list_oisd_small">OISD küçük</string>
+    <string name="netx_list_oisd_small_desc">Çoğunlukla reklamlar. Nadiren bir şeyi bozar.</string>
+    <string name="netx_list_oisd_big">OISD büyük</string>
+    <string name="netx_list_oisd_big_desc">Reklam, izleme, kötü amaçlı yazılım ve kimlik avı.</string>
+    <string name="netx_list_oisd_nsfw_small">OISD yetişkin (küçük)</string>
+    <string name="netx_list_oisd_nsfw_small_desc">En çok ziyaret edilenler arasındaki yetişkin siteleri.</string>
+
+    <!-- Şifreli DNS -->
+    <string name="netx_dns">Şifreli DNS</string>
+    <string name="netx_dns_server">İş uygulamaları için DNS sunucusu</string>
+    <string name="netx_dns_off">Ağınızın DNS\'i, eskisi gibi. Yalnızca iş uygulamaları için şifreli bir DNS sunucusu seçmek üzere dokunun.</string>
+    <string name="netx_dns_using">%1$s, şifreli (HTTPS üzerinden DNS). Kişisel uygulamalar kendi DNS\'lerini kullanmaya devam eder.</string>
+    <string name="netx_dns_using_tls">%1$s, şifreli (TLS üzerinden DNS). Kişisel uygulamalar kendi DNS\'lerini kullanmaya devam eder.</string>
+    <string name="netx_dns_choice_off">Ağınızın DNS\'i (eskisi gibi)</string>
+    <string name="netx_dns_choice_nextdns">NextDNS (kendi yapılandırmanız)…</string>
+    <string name="netx_dns_choice_custom">Başka bir adres…</string>
+    <string name="netx_dns_nextdns_hint">Yapılandırma kimliği, örneğin abc123</string>
+    <string name="netx_dns_nextdns_bad">Bu bir NextDNS yapılandırma kimliğine benzemiyor: yalnızca harf ve rakam olmalı.</string>
+    <string name="netx_dns_custom_bad">Adres https:// ile başlamalı ve bir sunucu adı içermeli.</string>
+    <string name="netx_dns_custom_confirm">Bir iş uygulamasının sorguladığı her ad %1$s sunucusuna gönderilecek. Yalnızca güvendiğiniz bir sunucu kullanın.</string>
+    <string name="netx_dns_use">Kullan</string>
+    <string name="netx_dns_strict">Asla şifresiz DNS\'e geri dönme</string>
+    <string name="netx_dns_strict_desc">Şifreli sunucuya ulaşılamazsa sorgular ağınızın DNS\'ine gitmek yerine başarısız olur</string>
+    <string name="netx_dns_stats">Son değişiklikten beri: %1$d sorgu yanıtlandı, %2$d sorgu başarısız oldu.</string>
+    <string name="netx_dns_last_error">Son sorun: %1$s</string>
+    <!-- Şifreli DNS'in son sorununda "HTTP 505: " sonrasında gösterilir -->
+    <string name="netx_dns_error_http2">sunucu yalnızca HTTP/2 kabul ediyor ve Shelter onu burada kullanamıyor</string>
+    <string name="netx_dns_error_address">Hatalı adres: %1$s</string>
+    <string name="netx_dns_error_cert">Sunucunun sertifikası %1$s için değil</string>
+    <string name="netx_dns_quad9">İsviçreli kâr amacı gütmeyen kuruluş, bilinen kötü amaçlı siteleri engeller</string>
+    <string name="netx_dns_mullvad">Kayıt tutmaz, filtrelemez</string>
+    <string name="netx_dns_mullvad_adblock">Kayıt tutmaz, reklam ve izleyicileri engeller</string>
+    <string name="netx_dns_cloudflare">Hızlı, filtrelemez</string>
+    <string name="netx_dns_cloudflare_family">Kötü amaçlı yazılımları ve yetişkin sitelerini engeller</string>
+    <string name="netx_dns_google">Filtrelemez</string>
+    <string name="netx_dns_adguard">Reklam ve izleyicileri engeller</string>
+    <string name="netx_dns_adguard_family">Reklam, izleyici ve yetişkin sitelerini engeller, Güvenli Arama\'yı zorunlu kılar</string>
+    <string name="netx_dns_cleanbrowsing">Yetişkin sitelerini engeller, Güvenli Arama\'yı zorunlu kılar</string>
+
+    <!-- Güvenli Arama -->
+    <string name="netx_safe">Güvenli Arama ve aile filtresi</string>
+    <string name="netx_safe_mode">Güvenli Arama</string>
+    <string name="netx_safe_off">Kapalı</string>
+    <string name="netx_safe_always">Her zaman açık</string>
+    <string name="netx_safe_kids">Yalnızca bir çocuk modu açıkken</string>
+    <string name="netx_safe_active">Şu anda etkin</string>
+    <string name="netx_safe_inactive">Şu anda etkin değil (açık bir çocuk modu yok)</string>
+    <string name="netx_safe_paused">Şu anda etkin değil: filtre çalışmıyor (örneğin uygulamaların interneti kesikken duraklar)</string>
+    <string name="netx_safe_off_confirm">İş uygulamalarındaki arama sonuçları ve videolar artık filtrelenmeyecek.</string>
+    <string name="netx_safe_off_yes">Kapat</string>
+    <string name="netx_safe_youtube">YouTube</string>
+    <string name="netx_safe_yt_strict">Sıkı kısıtlanmış mod</string>
+    <string name="netx_safe_yt_moderate">Orta düzey kısıtlanmış mod</string>
+    <string name="netx_safe_yt_off">Kısıtlama yok</string>
+    <string name="netx_safe_adult">Yetişkin sitelerini de engelle</string>
+    <string name="netx_safe_adult_desc">HaGeZi yetişkin listesini filtreye ekler (bunu açtığınızda indirilir). Kapatmak tüm yetişkin listelerini kaldırır.</string>
+    <string name="netx_safe_note">İş profilindeki tarayıcılarda ve uygulamalarda Google, Bing ve DuckDuckGo için Güvenli Arama\'yı, YouTube için kısıtlanmış modu zorunlu kılar. Bunu, bu sitelerin adlarına sağlayıcıların kendi güvenli adresleriyle yanıt vererek yapar. Uygulamaların önceden hatırladığı yanıtların değişmesi birkaç dakika sürebilir. Kendi şifreli DNS\'ini kullanan bir tarayıcı bunu atlatabilir: \"Şifreli DNS sunucuları\" filtre listesi bunu önler.</string>
+    <string name="netx_log_safe">Güvenli Arama: %1$s adresine gönderildi</string>
+
+    <!-- VPN'in bağlantı kesme anahtarına istisnalar -->
+    <string name="netx_exc">\"VPN\'siz bağlantıları engelle\" istisnaları</string>
+    <string name="netx_exc_no_vpn">İş profilinde her zaman açık bir VPN uygulaması yok. Önce İnternet ve reklamlar sayfasında bir tane ayarlayın.</string>
+    <string name="netx_exc_shelter_vpn">İş profilinin VPN yerini Shelter\'ın kendi filtresi veya internet engeli kullanıyor. Bu hiçbir zaman kilitleme kullanmaz, bu yüzden hiçbir uygulamanın istisnaya ihtiyacı yoktur. İstisna kullanmak için İnternet ve reklamlar sayfasında bir VPN uygulamasını her zaman açık VPN olarak ayarlayın.</string>
+    <string name="netx_exc_no_vpn_desc">İş profilinin her zaman açık VPN\'i olarak ayarlanmış bir VPN uygulaması gerekir (İnternet ve reklamlar sayfasının VPN bölümü). Sonra seçilen uygulamalar VPN kapalıyken bile internete erişebilir, geri kalan her şey engellenmeye devam eder.</string>
+    <string name="netx_exc_state_lockdown">%1$s, kilitleme açıkken her zaman açık VPN: o olmadan iş uygulamaları internete çıkamaz. Burada seçtiğiniz uygulamalar onu atlayabilir.</string>
+    <string name="netx_exc_state_no_lockdown">%1$s her zaman açık VPN, ama kilitleme kapalı. Burada uygulama seçmek kilitlemeyi de açar; böylece VPN kapalıyken diğer tüm uygulamalar engellenir.</string>
+    <string name="netx_exc_apps">VPN olmadan izin verilen uygulamalar</string>
+    <string name="netx_exc_apps_desc">Yok. Bir ev kamerası uygulaması, otel Wi-Fi girişi veya VPN\'leri reddeden bir banka için.</string>
+    <string name="netx_exc_confirm">%2$s bağlı olmadığında %1$s, onun koruması olmadan doğrudan internete erişecek.</string>
+    <string name="netx_exc_confirm_lockdown">Kilitleme açılacak: VPN kapalıyken diğer tüm iş uygulamaları engellenir.</string>
+    <string name="netx_exc_allow">İzin ver</string>
+    <string name="netx_exc_again">Uygulamalarınıza yeniden izin ver</string>
+    <string name="netx_exc_again_desc">Artık izinli değil: %1$s. Kilitleme kapatıldığında Android uygulamaları unutur; VPN ayarlandığında dondurulmuş olan uygulamaları da dışarıda bırakır.</string>
+    <string name="netx_exc_needs_lockdown">İstisnalar yalnızca kilitleme açıkken çalışır. lockdown=true da gönderin.</string>
+
+    <!-- Android'in ağ günlüğü -->
+    <string name="netx_activity">VPN\'inize dokunmayan ağ günlüğü</string>
+    <string name="netx_activity_on">İş uygulamalarının bağlandığı sunucuları kaydet</string>
+    <string name="netx_activity_on_desc">Android\'in sorgulanan adlar ve bağlanılan sunucular için tuttuğu kendi günlüğü. VPN gerektirmez, bu yüzden VPN uygulamanız kalabilir.</string>
+    <string name="netx_activity_confirm">Android, bir iş uygulamasının sorguladığı her adı ve bağlandığı her sunucuyu kaydeder ve kaydı yaklaşık bir buçuk saatte bir Shelter\'a verir. Shelter en son 3000 kaydı yalnızca bu telefonda tutar.\n\nBu açıkken iş profilinin Hızlı Ayarlar\'ında, kuruluşunuzun ağ trafiğini görebildiği yazabilir: o kuruluş sizsiniz.</string>
+    <string name="netx_activity_start">Kaydı başlat</string>
+    <string name="netx_activity_open">Günlüğü aç</string>
+    <plurals name="netx_activity_count">
+        <item quantity="one">%1$d kayıt saklandı</item>
+        <item quantity="other">%1$d kayıt saklandı</item>
+    </plurals>
+    <plurals name="netx_activity_new">
+        <item quantity="one">%1$d yeni kayıt</item>
+        <item quantity="other">%1$d yeni kayıt</item>
+    </plurals>
+    <string name="netx_activity_title">Ağ günlüğü</string>
+    <string name="netx_activity_intro">Android\'in kaydettiği şekliyle, iş uygulamalarının hangi adları sorguladığı ve hangi sunuculara bağlandığı. Android kaydı yaklaşık bir buçuk saatte bir toplu olarak verir, bu yüzden son dakikalar henüz burada yok.</string>
+    <string name="netx_activity_status_on">Kayıt açık.</string>
+    <string name="netx_activity_status_off">Kayıt kapalı.</string>
+    <string name="netx_activity_fetching">Yeni kayıtlar alınıyor…</string>
+    <string name="netx_activity_fetched">Son alma: %1$s</string>
+    <string name="netx_activity_never">Henüz bir şey alınmadı.</string>
+    <string name="netx_activity_fetch">Yeni kayıtları al</string>
+    <string name="netx_activity_fetch_desc">Android\'den hazır olan kayıt gruplarını ister</string>
+    <string name="netx_activity_by_app">Uygulamaya göre</string>
+    <string name="netx_activity_all_apps">Tüm uygulamaları göster</string>
+    <string name="netx_activity_only_this">Yalnızca bu uygulama</string>
+    <plurals name="netx_activity_lookups">
+        <item quantity="one">%1$d sorgu</item>
+        <item quantity="other">%1$d sorgu</item>
+    </plurals>
+    <plurals name="netx_activity_connections">
+        <item quantity="one">%1$d bağlantı</item>
+        <item quantity="other">%1$d bağlantı</item>
+    </plurals>
+    <string name="netx_activity_latest">En son</string>
+    <string name="netx_activity_kind_dns">sorguladı</string>
+    <string name="netx_activity_kind_dns_none">sorguladı, yanıt yok</string>
+    <string name="netx_activity_kind_connect">bağlandı</string>
+    <string name="netx_activity_empty">Henüz bir şey yok. Android ilk kayıt grubunu, iş uygulamaları internete çıktıktan sonraki yaklaşık bir buçuk saat içinde verir.</string>
+    <string name="netx_activity_manage">Yönet</string>
+    <string name="netx_activity_clear">Günlüğü temizle</string>
+    <string name="netx_activity_clear_desc">Saklanan tüm kayıtları siler</string>
+    <string name="netx_activity_clear_confirm">Saklanan tüm kayıtlar silinecek. Bu geri alınamaz.</string>
+
+    <!-- İş uygulamalarının gördükleri -->
+    <string name="netx_see">İş uygulamalarının gördükleri</string>
+    <string name="netx_see_check">Ağı kontrol et</string>
+    <string name="netx_see_check_desc">İş ve kişisel uygulamaların gördüğü şekliyle VPN, DNS sunucusu ve ağ. Hiçbir yere bir şey gönderilmez.</string>
+    <string name="netx_see_ip">Genel IP adresini öğren</string>
+    <string name="netx_see_ip_desc">Sunucuların iş uygulamaları ve kişisel uygulamalar için gördüğü adres ve ülke. İnternetteki bir sunucuya sorar.</string>
+    <string name="netx_see_ip_confirm">Shelter, ifconfig.co sunucusuna (o yanıt vermezse am.i.mullvad.net sunucusuna) bir kez iş profilinden, bir kez de kişisel taraftan sorar. Bu sunucular, her web sitesi gibi genel IP adresinizi görür; başka hiçbir şey gönderilmez.</string>
+    <string name="netx_see_ip_go">Öğren</string>
+    <string name="netx_see_ip_asking">Soruluyor…</string>
+    <string name="netx_see_ip_failed">Genel IP adresi öğrenilemedi (%1$s)</string>
+    <string name="netx_see_ip_same">İş uygulamaları ve kişisel uygulamalar aynı adresle görünüyor.</string>
+    <string name="netx_see_ip_different">İş uygulamaları ve kişisel uygulamalar farklı adreslerle görünüyor.</string>
+    <string name="netx_see_ip_server">Yanıtlayan: %1$s.</string>
+    <string name="netx_see_work">İş uygulamaları</string>
+    <string name="netx_see_personal">Kişisel uygulamalar</string>
+    <string name="netx_see_network">Ağ: %1$s</string>
+    <string name="netx_see_wifi">Wi-Fi</string>
+    <string name="netx_see_mobile">mobil veri</string>
+    <string name="netx_see_ethernet">Ethernet</string>
+    <string name="netx_see_offline">bağlı değil</string>
+    <string name="netx_see_other">diğer</string>
+    <string name="netx_see_metered">sınırlı</string>
+    <string name="netx_see_roaming">dolaşım</string>
+    <string name="netx_see_vpn_no">VPN: yok</string>
+    <string name="netx_see_vpn_yes">VPN: var</string>
+    <string name="netx_see_vpn_app">VPN: var, %1$s</string>
+    <string name="netx_see_vpn_shelter">VPN: var, Shelter\'ın kendisi (filtre veya engel)</string>
+    <string name="netx_see_lockdown">(kilitleme açık)</string>
+    <string name="netx_see_dns">DNS sunucusu: %1$s</string>
+    <string name="netx_see_dns_filter_network">(Shelter\'ın filtresi; ağınızın DNS\'ine sorar)</string>
+    <string name="netx_see_dns_filter_doh">(Shelter\'ın filtresi; şifreli olarak %1$s sunucusuna sorar)</string>
+    <string name="netx_see_private_dns">Özel DNS: %1$s</string>
+    <string name="netx_see_private_dns_auto">Özel DNS: otomatik, kullanımda</string>
+    <string name="netx_see_proxy">Proxy: %1$s</string>
+    <string name="netx_see_interfaces">Her uygulamanın listeleyebildiği VPN benzeri ağ arayüzleri: %1$s</string>
+    <string name="netx_see_none">yok</string>
+    <string name="netx_see_unknown">bilinmiyor</string>
+    <string name="netx_see_safe_on">Güvenli Arama: etkin</string>
+    <string name="netx_see_safe_off">Güvenli Arama: seçili, ama şu anda etkin değil</string>
+    <string name="netx_see_last_ip">Son genel IP adresi: %1$s (%2$s)</string>
+    <string name="netx_see_hint_shelter">Shelter\'ın filtresi iş profilinin VPN yerini kullanır, bu yüzden iş uygulamalarına ağ bir VPN gibi görünür. Bir iş uygulaması VPN ile çalışmayı reddederse filtreyi kapatın ve bunun yerine bu sayfadaki \"VPN\'inize dokunmayan ağ günlüğü\" seçeneğini kullanın: VPN gerektirmez.</string>
+    <string name="netx_see_hint_interfaces">İş uygulamaları VPN kullanmıyor, ama her uygulama telefonda bir VPN arayüzünün (%1$s) bulunduğunu görebilir; örneğin kişisel profildeki bir VPN\'den. Bunu arayan uygulamalar, kendi trafikleri ondan geçmese de bir yerde VPN açık olduğunu anlayabilir.</string>
+
+    <!-- Ağ sayfalarının kısa metinleri. "max N": sığan en fazla karakter. -->
+
+    <!-- Plus sekmesindeki "İnternet ve reklamlar" kartı -->
+    <string name="net_lead">Reklamları ve izleyicileri engelleyin ya da iş uygulamalarının internetini kesin.</string>
+    <string name="net_status_filter_on">Filtre: açık</string>
+    <string name="net_status_filter_off">Filtre: kapalı</string>
+    <string name="net_status_blocked_all">İş interneti kesik</string>
+    <string name="netplus_category_short">Reklamlar ve izleyiciler</string>
+    <string name="netplus_filter_short">Reklam ve izleyicileri engelle</string>
+    <string name="netplus_filter_desc_short">Yaklaşık 80.000 reklam, izleyici ve kötü amaçlı siteye erişilemez</string>
+    <string name="netplus_soft_cutoff_short">İnternet kesikken de filtrele</string>
+    <string name="netplus_soft_cutoff_desc_short">Filtre çalışır; interneti kesik olanlar daha zayıf engellenir</string>
+    <string name="netplus_schedule_desc_short">Seçilen uygulamalar iki saat arası internetsiz kalır, örneğin gece</string>
+    <string name="netx_entry_desc_short">Yalnızca Wi-Fi, filtre listeleri, Güvenli Arama, şifreli DNS vb.</string>
+    <string name="net_block_all_short">İş internetini tamamen kes</string>
+    <string name="net_block_all_desc_short">Siz kapatana kadar hiçbir iş uygulaması internete çıkamaz</string>
+    <string name="net_block_apps_short">Seçilenlerin internetini kes</string>
+    <string name="net_block_apps_desc_short">Yalnızca seçtiğiniz uygulamaların bağlantısı kesilir</string>
+    <string name="network_always_on_vpn_short">İş için her zaman açık VPN</string>
+    <string name="vpn_helper_short">İş uygulamaları için VPN\'imi kur</string>
+    <string name="vpn_helper_desc_short">VPN uygulamanızı iş profiline taşır ve açık tutar</string>
+
+    <!-- İş profili ayarları, Güvenlik sayfası -->
+    <string name="security_more_lock">Diğer kilit seçenekleri</string>
+    <string name="security_more_lock_desc">İş uygulamalarını daha erken kilitleyin veya duraklatın</string>
+
+    <!-- Daha fazla ağ kontrolü -->
+    <string name="netx_lead">İş uygulamalarının internete nasıl çıktığı üzerinde ince ayar.</string>
+    <string name="netx_exc_short">VPN olmadan izinli uygulamalar</string>
+    <string name="netx_exc_status_no_vpn">Her zaman açık VPN uygulaması gerekli</string>
+    <string name="netx_exc_status_shelter">Shelter VPN yerini tutarken olmaz</string>
+    <string name="netx_filter_off_desc_short">Filtre listeleri, şifreli DNS ve Güvenli Arama onunla çalışır</string>
+    <string name="netx_lists_auto_desc_short">Haftada bir, yalnızca Wi-Fi veya başka bir sınırsız ağda</string>
+    <string name="netx_dns_strict_short">Asla şifresiz DNS kullanma</string>
+    <string name="netx_dns_strict_desc_short">Şifreli sunucu kapalıyken sorgular başarısız olur</string>
+    <string name="netx_activity_on_short">Bağlanılan sunucuları kaydet</string>
+    <string name="netx_activity_on_desc_short">Android\'in kendi günlüğü. VPN gerektirmez, sizinki kalabilir</string>
+    <string name="netx_safe_adult_desc_short">HaGeZi yetişkin listesini filtreye ekler</string>
+    <string name="netx_see_check_desc_short">İş ve kişisel uygulamaların gözünden VPN, DNS ve ağ</string>
+    <string name="netx_see_ip_desc_short">Sunucuların gördüğü adres. İnternetteki bir sunucuya sorar</string>
+
+    <!-- Ağ günlüğü (Android'in kendi) -->
+    <string name="netx_activity_lead">İş uygulamalarınızın hangi sunucularla konuştuğu.</string>
+    <string name="netx_activity_status_on_short">Kayıt açık</string>
+    <string name="netx_activity_status_off_short">Kayıt kapalı</string>
+
+    <!-- Filtrenin gördükleri -->
+    <string name="netlog_state_blocked">Engellendi</string>
+    <string name="netlog_state_allowed">İzin verildi</string>
+    <plurals name="netlog_exceptions_status_n">
+        <item quantity="one">%d istisna</item>
+        <item quantity="other">%d istisna</item>
+    </plurals>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: সেটআপের পরে প্রথমবার চালু, আর মূল স্ক্রিনের ট্যাবের নাম। Bengali. -->
+<resources>
+    <!-- মূল স্ক্রিনের নিচের ট্যাব -->
+    <string name="tab_personal">ব্যক্তিগত</string>
+    <string name="tab_work">অফিস</string>
+
+    <!-- স্বাগত কার্ড -->
+    <string name="welcome_title">আপনার ফোনে এখন অফিস প্রোফাইল আছে</string>
+    <string name="welcome_text">ব্রিফকেস ব্যাজওয়ালা অ্যাপগুলো সেখানে থাকে, আপনার নিজের অ্যাপ থেকে আলাদা। যখন খুশি সেগুলো বন্ধ করে রাখতে পারেন। আপনি এটি কী কাজে ব্যবহার করবেন?</string>
+    <string name="welcome_choose">বেছে নিন</string>
+    <string name="welcome_goal_text">আপনি কয়েকটি ধাপের ছোট তালিকা পাবেন। এটি যেকোনো সময় বদলাতে পারবেন।</string>
+
+    <!-- লক্ষ্যের টাইল -->
+    <string name="guide_goal_second_short">দ্বিতীয় অ্যাকাউন্ট</string>
+    <string name="guide_goal_untrusted_short">অবিশ্বস্ত অ্যাপ</string>
+    <string name="guide_goal_kids_short">বাচ্চারা</string>
+    <string name="guide_goal_work_short">কাজ</string>
+    <string name="guide_goal_privacy_short">গোপনীয়তা</string>
+    <string name="guide_goal_explore_short">শুধু দেখছি</string>
+</resources>

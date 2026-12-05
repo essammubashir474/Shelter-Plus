@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: общие части всех страниц Plus (Russian) -->
+<resources>
+    <string name="plus_more_here">Ещё на этой странице</string>
+    <string name="plus_show_everything">Показать всё на странице</string>
+
+    <string name="plus_learn_more">Подробнее</string>
+    <string name="plus_about_section">О разделе «%1$s»</string>
+
+    <string name="plus_automate">Автоматизировать</string>
+    <string name="plus_automate_intro">Эти команды могут запускать приложения вроде MacroDroid. Нажмите, чтобы скопировать.</string>
+    <string name="plus_automate_recipes">Рецепты</string>
+    <string name="plus_copied">Скопировано</string>
+
+    <string name="plus_on">Вкл.</string>
+    <string name="plus_off">Выкл.</string>
+    <string name="plus_n_of_m_on">Вкл.: %1$d из %2$d</string>
+    <string name="plus_not_on_phone">Нет на этом телефоне</string>
+    <string name="plus_needs_shizuku">Нужен Shizuku</string>
+    <string name="plus_needs_android">Нужен Android %1$s</string>
+
+    <string name="plus_needs_usage_title">Доступ к истории использования</string>
+    <string name="plus_needs_usage_why">Чтобы Shelter видел, какое приложение открыто</string>
+    <string name="plus_needs_notif_title">Доступ к уведомлениям</string>
+    <string name="plus_needs_notif_why">Чтобы Shelter мог читать рабочие уведомления</string>
+    <string name="plus_needs_lock_title">Свой PIN-код для рабочих</string>
+    <string name="plus_needs_lock_why">Для блокировки нужен отдельный рабочий PIN-код</string>
+    <string name="plus_needs_filter_title">Включите фильтр рекламы</string>
+    <string name="plus_needs_filter_why">Эти настройки работают через фильтр рекламы</string>
+
+    <string name="plus_done">Готово</string>
+    <string name="plus_optional">Необязательно</string>
+    <string name="plus_next_step">Следующий шаг</string>
+    <string name="plus_not_now">Не сейчас</string>
+    <string name="plus_needs_fix">Нужно исправить</string>
+    <string name="plus_selected">Выбрано</string>
+    <string name="plus_step_left">Готово: %1$d из %2$d</string>
+    <string name="plus_work_unreachable_short">Нет связи с рабочим профилем</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="one">Показать все (%d)</item>
+        <item quantity="few">Показать все (%d)</item>
+        <item quantity="many">Показать все (%d)</item>
+        <item quantity="other">Показать все (%d)</item>
+    </plurals>
+
+    <string name="search_crumb">%1$s › %2$s</string>
+</resources>

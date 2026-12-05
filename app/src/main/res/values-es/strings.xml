@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_title">Servicio Shelter</string>
-    <string name="service_desc">Shelter se esta ejecutando actualmente…</string>
+    <string name="service_desc">Shelter se está ejecutando…</string>
     <string name="service_auto_freeze_title">Suspensión automática pendiente</string>
     <string name="first_run_alert_cancel">Adiós</string>
     <string name="first_run_alert_continue">Continuar</string>
@@ -11,10 +11,10 @@
     <string name="finish_provision_title">Haz click aquí para finalizar la configuración de Shelter</string>
     <string name="show_all_warning">Manipular aplicaciones ocultas en la lista podría causar fallos y toda clase de comportamientos inesperados. Sin embargo, esta característica podría ser de utilidad cuando las ROMs personalizadas del fabricante no habilitan todas las aplicaciones del sistema necesarias dentro del perfil de trabajo por defecto. Si continuas, estas por tu cuenta.</string>
     <string name="documents_ui">Abrir interfaz de documentos</string>
-    <string name="settings">Configuraciones</string>
+    <string name="settings">Ajustes</string>
     <string name="settings_interaction">Interacción</string>
     <string name="settings_cross_profile_file_chooser">Pasarela de archivos</string>
-    <string name="finish_provision_desc">Felicitaciones! Se encuentra a un click de terminar la configuración de Shelter.</string>
+    <string name="finish_provision_desc">¡Enhorabuena! Estás a un toque de terminar la configuración de Shelter.</string>
     <string name="provision_finished">Configuración de Shelter completa. Reiniciando Shelter a continuación. Si Shelter no se inicia de manera automática puedes iniciarlo nuevamente desde tu lanzador de aplicaciones.</string>
     <string name="msg_device_unsupported">Permiso denegado o dispositivo no soportado</string>
     <string name="work_profile_not_found">Perfil de trabajo no encontrado. Por favor reinicia la aplicación para aprovisionar el perfil.</string>
@@ -89,8 +89,8 @@
     <string name="shortcut_create_success">Acceso directo creado en tu lanzador de aplicaciones.</string>
     <string name="request_usage_stats">Shelter necesita el permiso <b> Estadísticas de uso</b> para hacer esto. Por favor habilita el permiso para <b>AMBAS</b> de las aplicaciones Shelter mostradas en la ventana siguiente a que presiones \"Ok\". No hacerlo causara que esta característica no funcione adecuadamente.</string>
     <string name="launch_app_fail">No se puede lanzar la aplicación %s por que no tiene interfaz gráfica.</string>
-    <string name="request_storage_manager">Shelter necesita acceder a <b>Todos los archivos</b> para el selector de archivos. Por favor habilita el permiso para <b>AMBAS</b> aplicaciones Shelter (Personal / Trabajo) en la ventana siguiente al presionar \"Ok\".</string>
-    <string name="request_system_alert">Shelter necesita <b>Mostrarse sobre otras aplicaciones</b> para que la función de pasarela de archivos funciones correctamente. Por favor habilita el permiso para <b>AMBAS</b> aplicaciones Shelter mostradas en la ventana después de que hagas click en \"Ok\". Este permiso es usado para iniciar el servicio de pasarela en segundo plano.</string>
+    <string name="request_storage_manager">Shelter necesita acceder a <b>Todos los archivos</b> para la Pasarela de archivos. Activa el permiso para <b>LAS DOS</b> apps Shelter (Personal / Trabajo) en la ventana que aparece al tocar \"Ok\".</string>
+    <string name="request_system_alert">Shelter necesita <b>Mostrar sobre otras apps</b> para que la Pasarela de archivos funcione bien. Activa el permiso para <b>LAS DOS</b> apps Shelter (Personal / Trabajo) en la ventana que aparece al tocar \"Ok\". Este permiso sirve para iniciar la Pasarela de archivos en segundo plano.</string>
     <string name="continue_anyway">Continuar de todos modos</string>
     <string name="setup_wizard_welcome">Bienvenido a Shelter</string>
     <string name="setup_wizard_welcome_text">Shelter es una aplicación que te ayuda a ejecutar otras aplicaciones en un perfil aislado. Lo hace haciendo uso de la característica <b>Perfil de trabajo</b> de Android.
@@ -107,7 +107,7 @@
     <string name="freeze_all_shortcut">Suspender</string>
     <string name="install_app_to_profile">Instalar APK dentro de Shelter</string>
     <string name="install_app_to_profile_success">Instalación de aplicación en perfil de trabajo finalizada.</string>
-    <string name="show_all">Mostrar todas las aplicaciones</string>
+    <string name="show_all">Mostrar todas las apps</string>
     <string name="settings_auto_freeze_service">Servicio de auto suspensión</string>
     <string name="settings_auto_freeze_service_desc">Cuando la pantalla esta bloqueada, automáticamente suspende las aplicaciones iniciadas con \"Acceso directo a Reanudar e iniciar\".</string>
     <string name="settings_dont_freeze_foreground">Omitir apps en primer plano</string>
@@ -240,7 +240,7 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="list_item_not_installed">[Sin activar] %s</string>
     <string name="unfreeze_all">Reanudar todas</string>
     <string name="groups">Grupos</string>
-    <string name="groups_empty">Aún no hay grupos. En la pestaña Shelter, mantén pulsada una app, selecciona las apps que van juntas y elige \"Añadir a un grupo\". Así podrás suspender o reanudar un grupo de una vez.</string>
+    <string name="groups_empty">Aún no hay grupos. En la pestaña Trabajo, mantén pulsada una app, selecciona las apps que van juntas y elige \"Añadir a un grupo\". Así podrás suspender o reanudar un grupo de una vez.</string>
     <plurals name="group_entry">
         <item quantity="one">%1$s (%2$d app)</item>
         <item quantity="many">%1$s (%2$d apps)</item>
@@ -385,10 +385,10 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
         <item quantity="other">La lista de suspensión automática (%d apps)</item>
     </plurals>
     <string name="automation_scope_all">Todas las apps que instalaste en el perfil de trabajo</string>
-    <string name="automation_scope_hint">Añade una app a la lista de suspensión automática desde su menú en la pestaña Shelter. Las apps del sistema y el teclado en uso nunca se suspenden automáticamente.</string>
+    <string name="automation_scope_hint">Añade una app a la lista de suspensión automática desde su menú en la pestaña Trabajo. Las apps del sistema y el teclado en uso nunca se suspenden automáticamente.</string>
     <string name="automation_category_when">Cuándo</string>
     <string name="automation_on_boot">Suspender tras un reinicio</string>
-    <string name="automation_on_boot_desc">Después de encender el teléfono, nada de lo anterior funciona hasta que lo abras.</string>
+    <string name="automation_on_boot_desc">Después de un reinicio, nada de esto funciona hasta que abras Shelter.</string>
     <string name="automation_schedule_freeze">Suspender todos los días a las</string>
     <string name="automation_schedule_unfreeze">Reanudar todos los días a las</string>
     <string name="automation_screen_off">Suspender cuando la pantalla lleve apagada</string>
@@ -507,6 +507,8 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="net_vpn_status_desc">Perfil personal: %1$s. Perfil de trabajo: %2$s.</string>
     <string name="net_vpn_on">con VPN</string>
     <string name="net_vpn_off">sin VPN</string>
+    <string name="net_vpn_shelter_filter">solo el filtro de Shelter, no una VPN real</string>
+    <string name="net_vpn_shelter_block">solo el bloqueo de internet de Shelter, no una VPN real</string>
     <string name="net_vpn_warning">Tus apps personales pasan por una VPN, pero tus apps de trabajo no. Un perfil de trabajo tiene su propia VPN: la de tu perfil personal no lo cubre.</string>
     <string name="net_block_all">Cortar internet en todo el perfil de trabajo</string>
     <string name="net_block_all_desc">Ninguna app de trabajo puede conectarse a la red hasta que lo desactives. Shelter lo hace actuando como la VPN del perfil, así que no se puede combinar con una VPN real dentro del perfil de trabajo.</string>
@@ -576,7 +578,7 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="manage_autofill_desc">El perfil de trabajo tiene su propio ajuste de autocompletar. Esto lo abre para que elijas allí la app.</string>
     <string name="security_delete_profile_files">Abrir los archivos de trabajo</string>
     <string name="setup_manual_title">Configurarlo a mano</string>
-    <string name="setup_manual_text">Lo que suele bloquear la configuración automática: un perfil de trabajo que ya existe, la función \"App gemela\" / \"apps duplicadas\" o el espacio privado del propio teléfono, o un fabricante que quitó los perfiles de trabajo.\n\nCon un ordenador y la depuración USB, el perfil se puede crear a mano:\n\nadb shell pm create-user --profileOf 0 --managed Shelter\n(muestra un número; úsalo como N abajo)\n\nadb shell pm install-existing --user N net.typeblog.shelter\n\nadb shell dpm set-profile-owner --user N net.typeblog.shelter/.receivers.ShelterDeviceAdminReceiver\n\nadb shell am start-user N\n\nadb shell am start --user N -n net.typeblog.shelter/.ui.DummyActivity -a net.typeblog.shelter.action.FINALIZE_PROVISION\n\nLuego abre Shelter de nuevo: encuentra el perfil y se conecta a él.</string>
+    <string name="setup_manual_text">Lo que suele bloquear la configuración automática: un perfil de trabajo que ya existe, la función \"App gemela\" / \"apps duplicadas\" o el espacio privado del propio teléfono, o un fabricante que quitó los perfiles de trabajo.\n\nCon un PC y la depuración USB, el perfil se puede crear a mano:\n\nadb shell pm create-user --profileOf 0 --managed Shelter\n(muestra un número; úsalo como N abajo)\n\nadb shell pm install-existing --user N net.typeblog.shelter\n\nadb shell dpm set-profile-owner --user N net.typeblog.shelter/.receivers.ShelterDeviceAdminReceiver\n\nadb shell am start-user N\n\nadb shell am start --user N -n net.typeblog.shelter/.ui.DummyActivity -a net.typeblog.shelter.action.FINALIZE_PROVISION\n\nLuego abre Shelter de nuevo: encuentra el perfil y se conecta a él.</string>
     <string name="automation_close">Suspender una app después de salir de ella</string>
     <string name="automation_close_now">Enseguida</string>
     <string name="automation_close_hint">Salir significa cambiar a otra app, ir a la pantalla de inicio o apagar la pantalla. \"Enseguida\" espera unos diez segundos, para que no cuente un menú de compartir o una pregunta de permiso. Cada app puede tener su propia regla en su página Gestionar.</string>
@@ -625,7 +627,7 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="vpn_helper_pick">Tu app de VPN</string>
     <string name="vpn_helper_already">(ya está en el perfil de trabajo)</string>
     <string name="vpn_helper_none">No hay ninguna app de VPN instalada en tu perfil personal. Instala una allí primero, o instálala directamente en el perfil de trabajo.</string>
-    <string name="vpn_helper_clone_failed">No se pudo clonar \"%s\". Clónala desde la pestaña Principal y vuelve aquí.</string>
+    <string name="vpn_helper_clone_failed">No se pudo clonar \"%s\". Clónala desde la pestaña Personal y vuelve aquí.</string>
     <string name="vpn_helper_next">\"%1$s\" está en el perfil de trabajo. Quedan dos pasos:\n\n1. Ábrela allí una vez, inicia sesión y conéctate. Es una copia aparte con sus propios ajustes.\n\n2. Hazla la VPN siempre activa, para que Android la inicie sola y las apps de trabajo nunca funcionen sin ella.</string>
     <string name="vpn_helper_open">Abrirla</string>
     <string name="vpn_helper_always_on">Hacerla siempre activa</string>
@@ -649,7 +651,7 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="plugin_unfreeze_group">Reanudar un grupo</string>
     <string name="plugin_sync_on">Sincronización de capturas activada</string>
     <string name="plugin_sync_off">Sincronización de capturas desactivada</string>
-    <string name="plugin_no_apps">Shelter aún no conoce tus apps de trabajo. Abre Shelter una vez, mira la pestaña Shelter y vuelve a intentarlo.</string>
+    <string name="plugin_no_apps">Shelter aún no conoce tus apps de trabajo. Abre Shelter una vez, mira la pestaña Trabajo y vuelve a intentarlo.</string>
     <string name="plugin_no_groups">Aún no hay grupos. Crea uno en Shelter: selecciona apps y luego \"Añadir a un grupo\".</string>
     <string name="plugin_unfreeze_for_good">Hasta que se vuelva a suspender</string>
     <plurals name="plugin_unfreeze_minutes">

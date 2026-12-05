@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- কে ভেতরে দেখতে পায় (plus/FeatExposure.java, ui/ExposurePage.java) -->
+<resources>
+    <string name="exposure_intro">অফিস প্রোফাইল তার অ্যাপগুলোকে আলাদা করে রাখে, তবু ব্যক্তিগত অংশের অ্যাপ ভেতরে দেখতে পারে: অ্যাক্সেসিবিলিটি, বিজ্ঞপ্তির অ্যাক্সেস, কীবোর্ড, স্ক্রিন শেয়ারিং আর অ্যাসিস্ট্যান্টের মাধ্যমে। এগুলো সেই ফাঁকগুলো বন্ধ করে, অন্তত দেখিয়ে দেয়।</string>
+
+    <!-- সাধারণ শব্দ -->
+    <string name="exposure_switch_on">চালু করুন</string>
+    <string name="exposure_switch_off">বন্ধ করুন</string>
+    <string name="exposure_close">বন্ধ করুন</string>
+    <string name="exposure_open_settings">সেটিংস খুলুন</string>
+    <string name="exposure_open_app_info">অ্যাপের তথ্য খুলুন</string>
+    <string name="exposure_no_settings">এই ফোনে এমন কোনো সেটিংস স্ক্রিন নেই।</string>
+    <string name="exposure_needs_android">Android %1$s বা তার পরের সংস্করণ লাগবে</string>
+    <string name="exposure_yes">হ্যাঁ</string>
+    <string name="exposure_no">না</string>
+    <string name="exposure_some">কিছু অ্যাপ</string>
+    <string name="exposure_on">চালু</string>
+    <string name="exposure_off">বন্ধ</string>
+    <string name="exposure_none_word">কোনোটি নয়</string>
+
+    <!-- প্রতারণা-ঢাল -->
+    <string name="exposure_scam">প্রতারণা-ঢাল</string>
+    <string name="exposure_scam_switch">ব্যাংকিং অ্যাপের জন্য প্রতারণা-ঢাল</string>
+    <string name="exposure_scam_switch_desc">স্ক্রিন শেয়ারিংয়ে অফিস অ্যাপ কালো দেখায়, অ্যাপ স্টোরের বাইরে থেকে ইনস্টল বন্ধ থাকে, আর কোনো স্ক্রিন-শেয়ারিং অ্যাপ এলে সতর্কতা বাজে।</string>
+    <string name="exposure_scam_on_title">ঢাল কী কী করবে?</string>
+    <string name="exposure_scam_opt_unknown">অফিস প্রোফাইলে অ্যাপ স্টোরের বাইরে থেকে ইনস্টল ব্লক করুন</string>
+    <string name="exposure_scam_opt_alarm">কোনো স্ক্রিন-শেয়ারিং বা রিমোট অ্যাক্সেস অ্যাপ এলে সতর্কতা বাজান</string>
+    <string name="exposure_scam_opt_a11y">অ্যাক্সেসিবিলিটি লক করুন: পুরো ফোনে নতুন কোনো অ্যাক্সেসিবিলিটি সার্ভিস নয়</string>
+    <string name="exposure_scam_opt_protection">Android-কে অফিস অ্যাপে প্রতারণা খুঁজতে দিন (ফোনে এই সুবিধা থাকলে)</string>
+    <string name="exposure_scam_off_title">প্রতারণা-ঢাল বন্ধ করবেন?</string>
+    <string name="exposure_scam_off_desc">স্ক্রিন শেয়ারিং আবার অফিস অ্যাপ দেখতে পাবে, আর ঢাল যা কিছু চালু করেছিল তা আগের অবস্থায় ফিরে যাবে। যেসব সুইচ আপনি নিজে সেট করেছিলেন, সেগুলো যেমন আছে তেমনই থাকবে।</string>
+    <string name="exposure_scam_partly">ঢাল চালু আছে, কিন্তু সব অংশ কাজ করেনি:\n%1$s</string>
+    <string name="exposure_scam_note">আপনার ব্যাংক ও পেমেন্ট অ্যাপ অফিস প্রোফাইলে রাখুন। ফোনে কেউ আপনাকে অ্যাপ ইনস্টল করতে বা স্ক্রিন শেয়ার করতে বললে ফোন কেটে দিন: ব্যাংক কখনও এমন চায় না। ঢাল চালু থাকলে অফিস অ্যাপের স্ক্রিনশট নেওয়া যায় না।</string>
+    <string name="exposure_banking">ব্যাংকিং অ্যাপ</string>
+    <string name="exposure_banking_desc">অফিস প্রোফাইলে রাখা ব্যাংক ও পেমেন্ট অ্যাপগুলো বাছুন</string>
+    <string name="exposure_banking_freeze">এখনই ব্যাংকিং অ্যাপ ফ্রিজ করুন</string>
+    <string name="exposure_banking_freeze_desc">যখন কেউ আপনার স্ক্রিন দেখতে দেখতে আপনাকে ব্যাংক অ্যাপ খুলতে চাপ দেয়, সেই মুহূর্তের জন্য</string>
+    <string name="exposure_banking_frozen">ফ্রিজ করা ব্যাংকিং অ্যাপ: %1$d</string>
+    <string name="exposure_banking_none">এখনও কোনো ব্যাংকিং অ্যাপ বাছা হয়নি।</string>
+
+    <!-- নজরদারি পরীক্ষা -->
+    <string name="exposure_check">নজরদারি পরীক্ষা</string>
+    <string name="exposure_check_open">কে ভেতরে দেখতে পায়</string>
+    <string name="exposure_check_none">ব্যক্তিগত অংশ থেকে সিস্টেমের বাইরের কোনো অ্যাপ ভেতরে দেখতে পারে না</string>
+    <plurals name="exposure_check_some">
+        <item quantity="one">ব্যক্তিগত অংশের %dটি অ্যাপ ভেতরে দেখতে পারে। দেখতে ট্যাপ করুন।</item>
+        <item quantity="other">ব্যক্তিগত অংশের %dটি অ্যাপ ভেতরে দেখতে পারে। দেখতে ট্যাপ করুন।</item>
+    </plurals>
+    <string name="exposure_check_intro">ব্যক্তিগত অংশের যা কিছু অফিস অ্যাপের ভেতরে দেখতে পারে, আর অফিস প্রোফাইল কী কী যেতে দেয়। বিস্তারিত ও বন্ধ করার উপায় দেখতে কোনো সারিতে ট্যাপ করুন।</string>
+    <string name="exposure_check_personal">ব্যক্তিগত অংশের অ্যাপ</string>
+    <string name="exposure_check_work">অফিস প্রোফাইল যা যেতে দেয়</string>
+    <string name="exposure_check_note">স্টকারওয়্যার আর দূর থেকে দেখার অ্যাপ ঠিক এই দরজাগুলোই ব্যবহার করে। কিছু আপনি নিজে সেট আপ না করে থাকলে বন্ধ করুন, তবে কেউ টের পেতে পারলে আগে নিরাপত্তা পরিকল্পনা পড়ুন।</string>
+    <string name="exposure_door_none">কোনোটি নয়</string>
+    <string name="exposure_door_only_system">শুধু সিস্টেমের নিজস্ব: %1$s</string>
+    <string name="exposure_door_system">সিস্টেম</string>
+    <string name="exposure_door_no_icon">হোম স্ক্রিনে কোনো আইকন নেই</string>
+    <string name="exposure_door_invisible">অন্য অ্যাপ থেকে লুকানো</string>
+    <string name="exposure_door_a11y">অ্যাক্সেসিবিলিটি সার্ভিস</string>
+    <string name="exposure_door_a11y_what">এগুলো স্ক্রিনের সব কিছু দেখে এবং আপনার হয়ে ট্যাপ করতে পারে, অফিস অ্যাপেও। স্ক্রিন রিডারের এটি লাগে; স্পাইওয়্যার আর ব্যাংকিং ট্রোজানেরও লাগে।</string>
+    <string name="exposure_door_listeners">বিজ্ঞপ্তির অ্যাক্সেস</string>
+    <string name="exposure_door_listeners_what_open">এগুলো প্রতিটি বিজ্ঞপ্তির লেখা পড়ে। এই মুহূর্তে এগুলো অফিসের বিজ্ঞপ্তিও পড়তে পারে।</string>
+    <string name="exposure_door_listeners_what_closed">এগুলো প্রতিটি ব্যক্তিগত বিজ্ঞপ্তির লেখা পড়ে। অফিসের বিজ্ঞপ্তি এদের থেকে আড়ালে রাখা হয় (আপনার অনুমতি দেওয়া অ্যাপ ছাড়া)।</string>
+    <string name="exposure_fix_listeners">অফিসের বিজ্ঞপ্তি এদের থেকে আড়ালে রাখুন</string>
+    <string name="exposure_fix_listeners_desc">বিজ্ঞপ্তির অ্যাক্সেস থাকা ব্যক্তিগত অ্যাপ আর অফিসের বিজ্ঞপ্তি দেখতে পায় না</string>
+    <string name="exposure_door_admins">ডিভাইস অ্যাডমিন অ্যাপ</string>
+    <string name="exposure_door_admins_what">এগুলো ফোন লক করতে পারে, আনলকের ব্যর্থ চেষ্টা দেখতে পারে এবং আনইনস্টল হতে বাধা দিতে পারে। Find My Device এটি ব্যবহার করে; স্পাইওয়্যারও করে।</string>
+    <string name="exposure_door_keyboards">ব্যক্তিগত কীবোর্ড</string>
+    <string name="exposure_door_keyboards_what">কীবোর্ড দিয়ে আপনি যা টাইপ করেন, কীবোর্ড তার সবই দেখে। অফিস অ্যাপ অফিস প্রোফাইলের নিজস্ব কীবোর্ড ব্যবহার করে।</string>
+    <string name="exposure_door_remote_app">স্ক্রিন-শেয়ারিং অ্যাপ: %1$s</string>
+    <string name="exposure_door_remote_desc">এটি দিয়ে অন্য কেউ এই ফোন দেখতে বা নিয়ন্ত্রণ করতে পারে। ব্যবহার না করলে আনইনস্টল করতে ট্যাপ করুন।</string>
+    <string name="exposure_door_stalker_app">পরিচিত স্টকারওয়্যার: %1$s</string>
+    <string name="exposure_stalker_advice">এই অ্যাপটি স্টকারওয়্যারের পাবলিক তালিকায় আছে। কেউ হয়তো এটি দিয়ে এই ফোনে নজর রাখছে।\n\nএটি সরালে যে ইনস্টল করেছে, সে সতর্ক হয়ে যেতে পারে। আপনি বিপদে থাকতে পারলে সরানোর আগে কোনো সহায়তা সংস্থার সঙ্গে কথা বলুন, আর ততক্ষণ গোপন জিনিস অফিস প্রোফাইলের ভেতরে রাখুন।</string>
+    <string name="exposure_personal_kb">আপনার ব্যক্তিগত কীবোর্ড</string>
+    <string name="exposure_screen_block">স্ক্রিন শেয়ারিংয়ে অফিস অ্যাপ কালো দেখায়</string>
+    <string name="exposure_screen_block_desc">স্ক্রিন শেয়ারিং, রেকর্ডিং আর স্ক্রিনশটে অফিস অ্যাপ ধরা পড়ে না।</string>
+    <string name="exposure_widgets">ব্যক্তিগত হোম স্ক্রিনে অফিসের উইজেট</string>
+    <string name="exposure_widgets_some">%1$s-এর জন্য অনুমতি আছে</string>
+    <string name="exposure_calendar">ব্যক্তিগত অ্যাপে অফিসের ক্যালেন্ডার</string>
+    <string name="exposure_calendar_none">ব্যক্তিগত ক্যালেন্ডার অ্যাপ অফিসের ইভেন্ট দেখাতে পারে না</string>
+    <string name="exposure_calendar_shared">ব্যক্তিগত ক্যালেন্ডার অ্যাপ অফিসের ইভেন্ট দেখাতে পারে</string>
+    <string name="exposure_calendar_hide">লুকান</string>
+    <string name="exposure_calendar_hide_desc">কোনো ব্যক্তিগত অ্যাপ অফিসের ক্যালেন্ডারের ইভেন্ট দেখাতে পারবে না।</string>
+    <string name="exposure_contacts_state">ব্যক্তিগত অ্যাপ থেকে খোঁজা যায়: %1$s। ইনকামিং কলে নাম: %2$s। গাড়ির সঙ্গে শেয়ার: %3$s।</string>
+    <string name="exposure_connected">সংযুক্ত অফিস ও ব্যক্তিগত অ্যাপ</string>
+    <string name="exposure_connected_none">কোনো অ্যাপ দুই প্রোফাইলের মধ্যে সংযোগ করতে পারে না</string>
+
+    <!-- স্পাইওয়্যার ও রিমোট অ্যাক্সেস সতর্কতা -->
+    <string name="exposure_alert">স্পাইওয়্যার ও রিমোট অ্যাক্সেস সতর্কতা</string>
+    <string name="exposure_alert_switch">আমাকে সতর্ক করুন</string>
+    <string name="exposure_alert_switch_desc">কোনো অ্যাপ অ্যাক্সেসিবিলিটি, বিজ্ঞপ্তির অ্যাক্সেস বা ডিভাইস অ্যাডমিনের অধিকার পেলে বা কীবোর্ড হয়ে গেলে, আর কোনো স্ক্রিন-শেয়ারিং অ্যাপ বা পরিচিত স্টকারওয়্যার ইনস্টল হলে আপনাকে জানায়।</string>
+    <string name="exposure_check_now">এখনই পরীক্ষা করুন</string>
+    <string name="exposure_last_check">শেষ পরীক্ষা: %1$s</string>
+    <string name="exposure_never_checked">এখনও পরীক্ষা হয়নি</string>
+    <string name="exposure_checking">পরীক্ষা চলছে…</string>
+    <string name="exposure_nothing_new">শেষ পরীক্ষার পর নতুন কিছু নেই।</string>
+    <string name="exposure_new_found">শেষ পরীক্ষার পর নতুন: %1$s। বিস্তারিত দেখতে “কে ভেতরে দেখতে পায়” খুলুন।</string>
+    <string name="exposure_stalker">স্টকারওয়্যার তালিকার সঙ্গে মিলিয়ে দেখুন</string>
+    <string name="exposure_stalker_desc">আপনার অ্যাপগুলোকে স্টকারওয়্যারের একটি পাবলিক তালিকার সঙ্গে মেলায় (github.com থেকে ডাউনলোড করা)</string>
+    <string name="exposure_stalker_updated">%2$s-এ আনা হয়েছে, এন্ট্রি: %1$d। আবার এনে পরীক্ষা করতে ট্যাপ করুন।</string>
+    <string name="exposure_stalker_confirm">Shelter github.com থেকে Echap সংস্থার পাবলিক তালিকা ডাউনলোড করে, আর নাম ও সাইনিং সার্টিফিকেট দিয়ে এই ফোনের অ্যাপগুলোর সঙ্গে মেলায়। আপনার ফোন সম্পর্কে কিছুই পাঠানো হয় না। তালিকাটি রেখে দেওয়া হয়, তাই পরে অনলাইনে না গিয়েই সতর্কতা এটি ব্যবহার করতে পারে।</string>
+    <string name="exposure_stalker_go">ডাউনলোড করে পরীক্ষা করুন</string>
+    <string name="exposure_stalker_running">তালিকা আনা হচ্ছে আর আপনার অ্যাপ পরীক্ষা হচ্ছে…</string>
+    <string name="exposure_stalker_clean">আপনার কোনো অ্যাপ স্টকারওয়্যার তালিকায় নেই। মেলানো এন্ট্রি: %1$d।</string>
+    <string name="exposure_stalker_found">স্টকারওয়্যার তালিকায় আছে: %1$s।\n\nএটি সরালে যে ইনস্টল করেছে, সে সতর্ক হয়ে যেতে পারে। আপনি বিপদে থাকতে পারলে আগে কোনো সহায়তা সংস্থার সঙ্গে কথা বলুন।</string>
+    <string name="exposure_list_failed">তালিকা আনা যায়নি: %1$s</string>
+    <string name="exposure_events">অটোমেশন অ্যাপকে জানান কী পাওয়া গেছে</string>
+    <string name="exposure_events_desc">MacroDroid-এর মতো অটোমেশন অ্যাপ প্রতিটি নতুন পাওয়া অ্যাপের নামসহ একটি ইভেন্ট পায়, আর চাইলে স্টকারওয়্যারের নামও পায়। বন্ধ থাকলে তারা শুধু জানে কয়টি পাওয়া গেছে।</string>
+    <string name="exposure_events_confirm">অটোমেশন ইভেন্ট হলো এমন বার্তা, যা এই ফোনের যেকোনো অ্যাপ পেতে পারে, স্পাইওয়্যারও। এটি চালু থাকলে সতর্কতা যে অ্যাপটি খুঁজে পায়, সেটি জেনে যেতে পারে যে Shelter তাকে খুঁজে পেয়েছে, আর যে এটি ইনস্টল করেছে তাকে সতর্ক করে দিতে পারে।\n\nশুধু তখনই এটি চালু করুন, যদি কোনো অটোমেশনকে পাওয়া অ্যাপের নাম দেখে কাজ করতে হয়।</string>
+    <string name="exposure_alert_note">সতর্কতাগুলো বিজ্ঞপ্তি হিসেবে আসে: আপনার ফোন যার হাতে থাকে, সে-ও দেখতে পারে। স্টকারওয়্যার তালিকার অ্যাপ পরীক্ষা হয় শুধু আপনি একবার তালিকাটি আনার পর।</string>
+    <string name="exposure_alert_channel">নিরাপত্তা সতর্কতা</string>
+    <string name="exposure_alert_open">Shelter খুলুন</string>
+    <string name="exposure_alert_a11y_title">%1$s এখন আপনার স্ক্রিন দেখতে ও নিয়ন্ত্রণ করতে পারে</string>
+    <string name="exposure_alert_a11y_text">এটি অ্যাক্সেসিবিলিটির অ্যাক্সেস পেয়েছে, যা অফিস অ্যাপেও পৌঁছায়। আপনি নিজে এটি চালু না করে থাকলে অ্যাক্সেসিবিলিটি সেটিংস খুলে বন্ধ করুন।</string>
+    <string name="exposure_alert_listener_title">%1$s এখন আপনার বিজ্ঞপ্তি পড়তে পারে</string>
+    <string name="exposure_alert_listener_text">বিজ্ঞপ্তির অ্যাক্সেস প্রতিটি বিজ্ঞপ্তির লেখা দেখায়, Shelter আটকে না রাখলে অফিসেরগুলোও। আপনি অনুমতি না দিয়ে থাকলে বন্ধ করুন।</string>
+    <string name="exposure_alert_admin_title">%1$s ডিভাইস অ্যাডমিন অ্যাপ হয়ে গেছে</string>
+    <string name="exposure_alert_admin_text">ডিভাইস অ্যাডমিন অ্যাপ ফোন লক করতে পারে, আনলকের ব্যর্থ চেষ্টা দেখতে পারে এবং সরাতে বাধা দিতে পারে। স্পাইওয়্যার এটি ব্যবহার করে। আপনি সেট আপ না করে থাকলে “ডিভাইস অ্যাডমিন অ্যাপ”-এ গিয়ে সরান।</string>
+    <string name="exposure_alert_ime_title">নতুন কীবোর্ড: %1$s</string>
+    <string name="exposure_alert_ime_text">কীবোর্ড দিয়ে আপনি যা টাইপ করেন, কীবোর্ড তার সবই দেখে। আপনি এটি যোগ না করে থাকলে কীবোর্ড সেটিংসে বন্ধ করুন।</string>
+    <string name="exposure_alert_remote_title">স্ক্রিন-শেয়ারিং অ্যাপ ইনস্টল হয়েছে: %1$s</string>
+    <string name="exposure_alert_remote_text">রিমোট অ্যাক্সেস অ্যাপ দিয়ে অন্য কেউ এই ফোন দেখতে বা নিয়ন্ত্রণ করতে পারে। কোনো ব্যাংক বা সাপোর্ট ডেস্কের এটি লাগে না; প্রতারকেরা এটি চায়। ফোনে কেউ এটি ইনস্টল করতে বলে থাকলে ফোন কেটে দিন আর আনইনস্টল করুন।</string>
+    <string name="exposure_alert_stalker_title">%1$s একটি পরিচিত স্টকারওয়্যার</string>
+    <string name="exposure_alert_stalker_text">পাবলিক স্টকারওয়্যার তালিকায় এটি %1$s নামে আছে। এটি সরালে যে ইনস্টল করেছে, সে সতর্ক হয়ে যেতে পারে: আপনি বিপদে থাকতে পারলে আগে কোনো সহায়তা সংস্থার সঙ্গে কথা বলুন।</string>
+    <string name="exposure_alert_hidden">হোম স্ক্রিনে এর কোনো আইকন নেই, স্পাইওয়্যার এভাবেই লুকিয়ে থাকে।</string>
+
+    <!-- কীবোর্ড পাহারা -->
+    <string name="exposure_kb">কীবোর্ড পাহারা</string>
+    <string name="exposure_kb_current">অফিসের কীবোর্ড</string>
+    <string name="exposure_kb_none">অফিস প্রোফাইলে এখনও কোনো কীবোর্ড চালু নেই</string>
+    <string name="exposure_kb_online">%1$s, ইন্টারনেটে যেতে পারে</string>
+    <string name="exposure_kb_offline">%1$s, ইন্টারনেট অ্যাক্সেস নেই</string>
+    <string name="exposure_kb_guard">শুধু অনুমোদিত কীবোর্ড</string>
+    <string name="exposure_kb_guard_desc">অফিস প্রোফাইলের ভেতরে শুধু আপনার বাছাই করা কীবোর্ড ব্যবহার করা যায়। ফোনের নিজস্ব কীবোর্ড সবসময় ব্যবহার করা যায়।</string>
+    <string name="exposure_kb_allowed">অনুমোদিত কীবোর্ড</string>
+    <string name="exposure_kb_allowed_desc">অফিস অ্যাপ কোন কোন কীবোর্ড ব্যবহার করতে পারবে, তা বদলান</string>
+    <string name="exposure_kb_pick_title">ফোনের নিজস্বগুলো (%1$s) ছাড়াও অনুমোদিত</string>
+    <string name="exposure_kb_has_internet">অনলাইন</string>
+    <string name="exposure_kb_no_others">অফিস প্রোফাইলে আর কোনো কীবোর্ড নেই। পাহারা চালু থাকলে সেখানে শুধু ফোনের নিজস্ব কীবোর্ড (%1$s) ব্যবহার করা যাবে, আর পরে ইনস্টল করা কীবোর্ড আপনি অনুমতি না দেওয়া পর্যন্ত বাইরে থাকবে।</string>
+    <string name="exposure_kb_guard_apply">প্রয়োগ করুন</string>
+    <string name="exposure_kb_guard_failed">এই কীবোর্ডগুলো অফিস প্রোফাইলে চালু আছে, তাই Android চায় এগুলোকে অনুমতি দেওয়া হোক। আগে সেখানে এগুলো বন্ধ করুন, অথবা অনুমতি দিন: %1$s</string>
+    <string name="exposure_kb_open_settings">কীবোর্ড সেটিংস খুলুন</string>
+    <string name="exposure_kb_note">বেশিরভাগ ক্লাউড কীবোর্ড আপনার টাইপ করা লেখা তাদের সার্ভারে পাঠায়। ইন্টারনেট অ্যাক্সেস ছাড়া কীবোর্ড অফিসের টাইপিং ফোনেই রাখে। অফিস অ্যাপ কোন কীবোর্ড ব্যবহার করবে তা বাছতে “অফিসের কীবোর্ড”-এ ট্যাপ করুন।</string>
+
+    <!-- AI ও স্ক্রিন স্ট্রিমিং -->
+    <string name="exposure_ai">AI ও স্ক্রিন স্ট্রিমিং</string>
+    <string name="exposure_ai_assist">অফিসের স্ক্রিন থেকে অ্যাসিস্ট্যান্টকে দূরে রাখুন</string>
+    <string name="exposure_ai_assist_desc">Circle to Search ও অ্যাসিস্ট্যান্ট অফিস অ্যাপের স্ক্রিনে যা আছে তা পড়তে পারে না। স্ক্রিনশট তবুও কাজ করে।</string>
+    <string name="exposure_ai_capture">সিস্টেমের স্মার্ট ফিচার স্ক্রিন পড়বে না</string>
+    <string name="exposure_ai_capture_desc">ফোনের ভেতরে চলা Android-এর AI অফিস অ্যাপের কনটেন্ট পায় না।</string>
+    <string name="exposure_ai_suggestions">অফিসের স্ক্রিন থেকে কোনো পরামর্শ নয়</string>
+    <string name="exposure_ai_suggestions_desc">স্ক্রিনে যা আছে তা থেকে তৈরি পরামর্শ (যেমন ছবির লেখা) অফিস অ্যাপে বন্ধ থাকে।</string>
+    <string name="exposure_ai_notif_stream">অফিসের বিজ্ঞপ্তি স্ট্রিম করবেন না</string>
+    <string name="exposure_ai_notif_stream_desc">এই ফোনের সঙ্গে যুক্ত ল্যাপটপ বা Chromebook-এ অফিসের বিজ্ঞপ্তি পাঠানো হয় না।</string>
+    <string name="exposure_ai_app_stream">অফিস অ্যাপ স্ট্রিম করবেন না</string>
+    <string name="exposure_ai_app_stream_desc">এই ফোনের সঙ্গে যুক্ত ল্যাপটপ বা Chromebook-এ অফিস অ্যাপ খোলা যায় না।</string>
+    <string name="exposure_ai_functions">AI এজেন্টকে অফিস অ্যাপ থেকে দূরে রাখুন</string>
+    <string name="exposure_ai_functions_desc">অফিস অ্যাপ AI এজেন্টের জন্য যেসব কাজ দেয়, ব্যক্তিগত অংশের এজেন্ট সেগুলো ব্যবহার করতে পারে না।</string>
+    <string name="exposure_a11y_lock">অ্যাক্সেসিবিলিটি লক</string>
+    <string name="exposure_a11y_lock_desc">সিস্টেমের নিজস্বগুলো ছাড়া ফোনের কোথাও নতুন কোনো অ্যাক্সেসিবিলিটি সার্ভিস চালু করা যায় না। স্পাইওয়্যার, ব্যাংকিং ট্রোজান আর কিছু AI এজেন্টের এটি লাগে।</string>
+    <string name="exposure_a11y_lock_none_on">সিস্টেমের বাইরের কোনো অ্যাক্সেসিবিলিটি সার্ভিস এখন চালু নেই।</string>
+    <string name="exposure_a11y_lock_some_on">এগুলো এখন চালু আছে বলে অনুমতি থাকবে: %1$s।</string>
+    <string name="exposure_a11y_lock_confirm">Android এই লক পুরো ফোনে প্রয়োগ করে, ব্যক্তিগত অংশসহ: আপনি এখানে লক বন্ধ না করা পর্যন্ত পরে ইনস্টল করা কোনো অ্যাপ অ্যাক্সেসিবিলিটি পাবে না (যেমন পাসওয়ার্ড ম্যানেজার, জেসচার অ্যাপ বা অটোমেশন অ্যাপ)।\n\n%1$s</string>
+    <string name="exposure_a11y_lock_failed">Android লকটি প্রত্যাখ্যান করেছে, কারণ চালু থাকা একটি অ্যাক্সেসিবিলিটি সার্ভিস তালিকায় ছিল না। যেগুলো দরকার নেই সেগুলো বন্ধ করে আবার চেষ্টা করুন।</string>
+    <string name="exposure_ai_note">প্রতিটি সুইচ শুধু অফিস অ্যাপে কাজ করে (অ্যাক্সেসিবিলিটি লক পুরো ফোনে)। সিস্টেমের স্মার্ট ফিচার ব্লক করলে অফিস অ্যাপে Android-এর প্রতারণা-স্ক্যানও বন্ধ হয়ে যায়।</string>
+
+    <!-- নিজে পরীক্ষা করুন -->
+    <string name="exposure_yourself">নিজে পরীক্ষা করুন</string>
+    <string name="exposure_leaks">ফাঁস পরীক্ষা</string>
+    <string name="exposure_leaks_desc">যেখানে Shelter বা অফিস প্রোফাইল নিজেকে ফাঁস করে দেয়, প্রতিটির সমাধানসহ</string>
+    <string name="exposure_plan">নিরাপত্তা পরিকল্পনা</string>
+    <string name="exposure_plan_desc">কেউ আপনার ফোনে নজর রাখতে পারলে, আরও নিরাপদ জায়গা তৈরির জন্য ধাপে ধাপে চেকলিস্ট</string>
+
+    <!-- ফাঁস পরীক্ষা -->
+    <string name="exposure_leaks_intro">এই ফোন দেখে কেউ কীভাবে বুঝতে পারে যে Shelter বা অফিস প্রোফাইল আছে। প্রতিটি সারি এখনকার অবস্থা দেখায়; যে সারি ফাঁস করে দেয়, ঠিক করতে সেটিতে ট্যাপ করুন।</string>
+    <string name="exposure_fine">ঠিক আছে</string>
+    <string name="exposure_gives_away">ফাঁস করে দেয়</string>
+    <string name="exposure_leaks_screen">হোম স্ক্রিনে</string>
+    <string name="exposure_leak_icon">Shelter-এর আইকন</string>
+    <string name="exposure_leak_icon_ok">হোম স্ক্রিনে Shelter ছদ্মবেশে আছে</string>
+    <string name="exposure_leak_icon_bad">হোম স্ক্রিনে Shelter-এর নিজের নাম ও আইকন দেখা যায়। সত্যিই কাজ করে এমন ক্যালকুলেটরের ছদ্মবেশ দিতে ট্যাপ করুন।</string>
+    <string name="exposure_leak_lock">Shelter খোলা</string>
+    <string name="exposure_leak_lock_ok">Shelter আগে আপনার আনলক চায়</string>
+    <string name="exposure_leak_lock_bad">ফোন হাতে পাওয়া যে কেউ Shelter খুলে আপনার অফিস অ্যাপ দেখতে পারে। লক যোগ করতে ট্যাপ করুন।</string>
+    <string name="exposure_leak_widgets">Shelter উইজেট</string>
+    <string name="exposure_leak_widgets_ok">হোম স্ক্রিনে কোনো Shelter উইজেট নেই</string>
+    <plurals name="exposure_leak_widgets_bad">
+        <item quantity="one">হোম স্ক্রিনে %dটি Shelter উইজেট অফিস অ্যাপ বা মোড দেখায়</item>
+        <item quantity="other">হোম স্ক্রিনে %dটি Shelter উইজেট অফিস অ্যাপ বা মোড দেখায়</item>
+    </plurals>
+    <string name="exposure_leak_widgets_fix">হোম স্ক্রিনে প্রতিটি Shelter উইজেট টাচ করে ধরে রাখুন আর সরিয়ে দিন। আপনার অফিস অ্যাপ যেখানে আছে সেখানেই থাকে।</string>
+    <string name="exposure_leak_shortcuts">অফিস অ্যাপের শর্টকাট</string>
+    <string name="exposure_leak_shortcuts_ok">হোম স্ক্রিনে কোনো অফিস অ্যাপের শর্টকাট নেই</string>
+    <plurals name="exposure_leak_shortcuts_bad">
+        <item quantity="one">হোম স্ক্রিনে অফিস অ্যাপের %dটি শর্টকাট</item>
+        <item quantity="other">হোম স্ক্রিনে অফিস অ্যাপের %dটি শর্টকাট</item>
+    </plurals>
+    <string name="exposure_leak_shortcuts_fix">হোম স্ক্রিনে প্রতিটি শর্টকাট টাচ করে ধরে রাখুন আর সরিয়ে দিন। অ্যাপগুলো অফিস প্রোফাইলেই থাকে।</string>
+    <string name="exposure_leak_apps">অ্যাপ ড্রয়ারে অফিস অ্যাপ</string>
+    <string name="exposure_leak_apps_ok">প্রতিটি অফিস অ্যাপ ফ্রিজ করা, তাই অ্যাপ ড্রয়ারে বা সার্চে কোনোটি দেখা যায় না</string>
+    <plurals name="exposure_leak_apps_bad">
+        <item quantity="one">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, তাই অ্যাপ ড্রয়ারে ও সার্চে দেখা যায়</item>
+        <item quantity="other">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, তাই অ্যাপ ড্রয়ারে ও সার্চে দেখা যায়</item>
+    </plurals>
+    <string name="exposure_leak_apps_fix">অফিস প্রোফাইলে আপনার ইনস্টল করা সব অ্যাপ এখনই ফ্রিজ করবেন? Shelter-এ আনফ্রিজ না করা পর্যন্ত এগুলো অ্যাপ ড্রয়ার থেকে উধাও থাকবে। অটো ফ্রিজ প্রতিবার অ্যাপ ছেড়ে যাওয়ার সময় এটি করতে পারে।</string>
+    <string name="exposure_freeze_all">সব ফ্রিজ করুন</string>
+    <string name="exposure_leaks_notifications">বিজ্ঞপ্তি</string>
+    <string name="exposure_leak_lockscreen">লক স্ক্রিনে অফিসের বিজ্ঞপ্তি</string>
+    <string name="exposure_leak_lockscreen_ok">লক স্ক্রিন শুধু দেখায় যে কিছু এসেছে, তাতে কী লেখা তা নয়</string>
+    <string name="exposure_leak_lockscreen_bad">লক স্ক্রিনে অফিসের বিজ্ঞপ্তির লেখা দেখা যায়। কনটেন্ট লুকাতে ট্যাপ করুন।</string>
+    <string name="exposure_leak_relay">অফিসের বিজ্ঞপ্তির কপি</string>
+    <string name="exposure_leak_relay_ok">অফিসের বিজ্ঞপ্তি অফিস প্রোফাইলেই থাকে</string>
+    <string name="exposure_leak_relay_bad">Shelter অফিসের বিজ্ঞপ্তি ব্যক্তিগত অংশে কপি করে, যেখানে ব্যক্তিগত অ্যাপ সেগুলো পড়তে পারে। কপি বন্ধ করতে ট্যাপ করুন।</string>
+    <string name="exposure_leak_own">Shelter-এর নিজের বিজ্ঞপ্তি</string>
+    <string name="exposure_leak_own_off">Shelter কোনো বিজ্ঞপ্তি দেখায় না</string>
+    <string name="exposure_leak_own_on">Shelter বিজ্ঞপ্তি দেখাতে পারে (আপডেট, সতর্কতা, কোড)। লক স্ক্রিনে সেগুলো কীভাবে দেখাবে তা বাছতে ট্যাপ করুন।</string>
+    <string name="exposure_leaks_shared">ব্যক্তিগত অংশের সঙ্গে শেয়ার করা</string>
+    <string name="exposure_leak_screenshots">অফিসের স্ক্রিনশট</string>
+    <string name="exposure_leak_screenshots_ok">অফিস অ্যাপের স্ক্রিনশট অফিস প্রোফাইলেই থাকে</string>
+    <string name="exposure_leak_screenshots_bad">অফিস অ্যাপের স্ক্রিনশট আপনার ব্যক্তিগত গ্যালারিতে কপি হয়। কপি করা বন্ধ করতে ট্যাপ করুন।</string>
+    <string name="exposure_leak_screenshots_fix">“%1$s” বন্ধ করুন</string>
+    <string name="exposure_leak_callerid">ইনকামিং কলে নাম</string>
+    <string name="exposure_leak_callerid_ok">শুধু অফিস প্রোফাইলে রাখা নাম কলে দেখায় না</string>
+    <string name="exposure_leak_callerid_bad">ইনকামিং কলে অফিসের পরিচিতির নাম দেখায়। লুকাতে ট্যাপ করুন।</string>
+    <string name="exposure_leak_search">ব্যক্তিগত অ্যাপে অফিসের পরিচিতি</string>
+    <string name="exposure_leak_search_ok">ব্যক্তিগত অ্যাপ অফিসের পরিচিতি খুঁজে পায় না</string>
+    <string name="exposure_leak_search_bad">ব্যক্তিগত অ্যাপ (ডায়ালার, মেসেজ) অফিসের পরিচিতি খুঁজে পায়। বন্ধ করতে ট্যাপ করুন।</string>
+    <string name="exposure_leak_search_done">হয়ে গেছে। ব্যক্তিগত অ্যাপ আর অফিসের পরিচিতি খুঁজতে পারে না।</string>
+    <string name="exposure_leaks_cannot">Android সবসময় যা দেখায়</string>
+    <string name="exposure_leaks_cannot_desc">Shelter এগুলো লুকাতে পারে না: অফিস অ্যাপ ফ্রিজ না থাকলে অ্যাপ ড্রয়ারে অফিস ট্যাব বা ব্রিফকেস ব্যাজ, কুইক সেটিংসে “অফিস অ্যাপ” টাইল, সেটিংসে অফিস প্রোফাইল (অ্যাকাউন্ট, স্টোরেজ, ব্যাটারি), আর অফিসের বিজ্ঞপ্তিতে ব্রিফকেস। অফিস প্রোফাইল পজ করলে যতক্ষণ পজ থাকে, ততক্ষণ এগুলোর বেশিরভাগ লুকানো থাকে।</string>
+
+    <!-- নিরাপত্তা পরিকল্পনা -->
+    <string name="exposure_plan_intro">কেউ ব্যক্তিগত অংশে নজর রাখতে পারলে, অফিস প্রোফাইলে আরও নিরাপদ জায়গা তৈরির ধাপ। Shelter যা পারে নিজেই পরীক্ষা করে; বাকিগুলো করতে করতে টিক দিন।</string>
+    <string name="exposure_plan_caution">স্পাইওয়্যার সরালে বা সেটিংস বদলালে যে আপনার ওপর নজর রাখছে, সে সতর্ক হয়ে যেতে পারে। সহায়তা সংস্থাগুলো আগে তাদের সঙ্গে পরিকল্পনা করার পরামর্শ দেয়। জরুরি অবস্থায় আপনার স্থানীয় জরুরি নম্বরে কল করুন।</string>
+    <string name="exposure_plan_done">হয়ে গেছে</string>
+    <string name="exposure_plan_todo">বাকি</string>
+    <string name="exposure_plan_mark_done">হয়ে গেছে বলে চিহ্নিত করুন</string>
+    <string name="exposure_plan_mark_todo">এখনও হয়নি</string>
+    <string name="exposure_plan_lock">লক করুন</string>
+    <string name="exposure_plan_own_lock">নিজস্ব PIN</string>
+    <string name="exposure_plan_own_lock_why">অফিস প্রোফাইলের নিজস্ব লক আছে, ফোনের লক থেকে আলাদা, তাই ফোনের PIN জানা যথেষ্ট নয়</string>
+    <string name="exposure_plan_lockscreen">লক স্ক্রিনে কিছু নয়</string>
+    <string name="exposure_plan_lockscreen_why">ফোন লক থাকলে অফিসের বিজ্ঞপ্তিতে কী লেখা তা দেখায় না</string>
+    <string name="exposure_plan_listeners">আড়াল থেকে পড়া নয়</string>
+    <string name="exposure_plan_listeners_why">বিজ্ঞপ্তির অ্যাক্সেস থাকা ব্যক্তিগত অ্যাপ অফিসের বিজ্ঞপ্তি পড়তে পারে না</string>
+    <string name="exposure_plan_hide">দ্রুত লুকানোর উপায়</string>
+    <string name="exposure_plan_hide_why">তাড়াহুড়োয় প্রোফাইল কীভাবে উধাও করতে হয়, তা আপনি জানেন</string>
+    <string name="exposure_plan_hide_how">একটি বেছে নিয়ে এখনই চেষ্টা করুন: কুইক সেটিংসের “অফিস অ্যাপ” টাইল পুরো প্রোফাইল পজ করে; ঝাঁকিয়ে ফ্রিজ অফিস অ্যাপ ফ্রিজ করে; ক্যালকুলেটর ছদ্মবেশ Shelter-কেই লুকায়।</string>
+    <string name="exposure_plan_hide_open">ছদ্মবেশ ও ঝাঁকানো</string>
+    <string name="exposure_plan_watch">কে নজর রাখছে</string>
+    <string name="exposure_plan_spyware">স্পাইওয়্যার খুঁজুন</string>
+    <string name="exposure_plan_spyware_ok">ব্যক্তিগত অংশ থেকে সিস্টেমের বাইরের কোনো অ্যাপ ভেতরে দেখতে পারে না</string>
+    <plurals name="exposure_plan_spyware_some">
+        <item quantity="one">ব্যক্তিগত অংশের %dটি অ্যাপ ভেতরে দেখতে পারে। কিছু বদলানোর আগে দেখে নিন।</item>
+        <item quantity="other">ব্যক্তিগত অংশের %dটি অ্যাপ ভেতরে দেখতে পারে। কিছু বদলানোর আগে দেখে নিন।</item>
+    </plurals>
+    <string name="exposure_plan_location">লোকেশন শেয়ারিং</string>
+    <string name="exposure_plan_location_why">ব্যক্তিগত অংশ দিয়ে কেউ আপনার লোকেশন অনুসরণ করে না</string>
+    <string name="exposure_plan_location_how">আপনি কোথায় আছেন তা কে দেখতে পারে, পরীক্ষা করুন: Google Maps-এ লোকেশন শেয়ারিং, Find My Device বা অন্য পারিবারিক ও ট্র্যাকিং অ্যাপ, আর লোকেশন ইতিহাস রাখে এমন শেয়ার করা অ্যাকাউন্ট। এগুলো বন্ধ করলে কেউ টের পেতে পারে; আপনার পরিকল্পনা মাথায় রেখে সিদ্ধান্ত নিন।</string>
+    <string name="exposure_plan_accounts_title">অ্যাকাউন্ট</string>
+    <string name="exposure_plan_accounts">নতুন অ্যাকাউন্ট</string>
+    <string name="exposure_plan_accounts_why">প্রোফাইলটি এমন অ্যাকাউন্ট ব্যবহার করে, যা শুধু আপনি জানেন</string>
+    <string name="exposure_plan_accounts_how">এমন পাসওয়ার্ড দিয়ে একটি নতুন ই-মেইল অ্যাকাউন্ট খুলুন, যা আর কেউ জানে না, আর সেটি শুধু অফিস প্রোফাইলের ভেতরে যোগ করুন। সেখানকার অ্যাপে এটি ব্যবহার করুন, আর শুধু আপনার কাছে থাকা কিছু দিয়ে দুই-ধাপে সাইন-ইন চালু করুন।</string>
+    <string name="exposure_plan_cloud">শেয়ার করা ক্লাউড নয়</string>
+    <string name="exposure_plan_cloud_why">প্রোফাইলের ছবি, মেসেজ ও ব্যাকআপ কোনো শেয়ার করা অ্যাকাউন্টে যায় না</string>
+    <string name="exposure_plan_cloud_how">প্রোফাইলের ভেতরে পরিবার বা সঙ্গীর সঙ্গে শেয়ার করা অ্যাকাউন্টে সাইন ইন করবেন না, আর অন্য কেউ খুলতে পারে এমন অ্যাকাউন্টে অফিস অ্যাপের ব্যাকআপ রাখবেন না। আপনি চালু না করলে Shelter অফিস প্রোফাইলের Android ব্যাকআপ বন্ধ রাখে।</string>
+    <string name="exposure_plan_help">সাহায্য</string>
+    <string name="exposure_plan_support">সাহায্য করতে পারে এমন কারও সঙ্গে কথা বলুন</string>
+    <string name="exposure_plan_support_why">আপনার পরিস্থিতিতে কী নিরাপদ, তা একটি সহায়তা সংস্থা জানে</string>
+    <string name="exposure_plan_support_how">সহায়তাকর্মীরা প্রযুক্তি-নিরাপত্তা পরিকল্পনা আর স্পাইওয়্যার নিয়ে সাহায্য করেন, আর জানেন স্পাইওয়্যার সরালে পরিস্থিতি খারাপ হতে পারলে কী করতে হবে। NNEDV-এর Safety Net প্রকল্পে শুরু করার মতো একটি পরিকল্পনা আছে।</string>
+    <string name="exposure_plan_support_open">গাইড খুলুন</string>
+    <string name="exposure_plan_support_note">গাইডটি আপনার ব্রাউজারে খোলে, যার ইতিহাস অন্যরা দেখতে পারে। গোপন রাখতে অফিস প্রোফাইলের ভেতরের কোনো ব্রাউজারে ঠিকানাটি টাইপ করুন: %1$s</string>
+
+    <!-- পাসওয়ার্ড ও পাসকি -->
+    <string name="exposure_pw">পাসওয়ার্ড ও পাসকি</string>
+    <string name="exposure_pw_autofill">পাসওয়ার্ড ম্যানেজার অফিস অ্যাপে অটোফিল করতে পারে</string>
+    <string name="exposure_pw_autofill_desc">অফিস প্রোফাইল থেকে অটোফিল পুরোপুরি দূরে রাখতে বন্ধ করুন।</string>
+    <string name="exposure_pw_passkeys">পাসকি ও পাসওয়ার্ড প্রোভাইডার</string>
+    <string name="exposure_pw_any">অফিস প্রোফাইলে যেকোনো প্রোভাইডার ব্যবহার করা যায়</string>
+    <string name="exposure_pw_only">শুধু %1$s আর ফোনের নিজস্বটি</string>
+    <string name="exposure_pw_only_system">শুধু ফোনের নিজস্ব প্রোভাইডার</string>
+    <string name="exposure_pw_blocked">ব্লক করা: %1$s</string>
+    <string name="exposure_pw_mode_any">যেকোনো প্রোভাইডার</string>
+    <string name="exposure_pw_mode_only">শুধু আমার বাছাই করাগুলো (আর ফোনের নিজস্বটি)</string>
+    <string name="exposure_pw_mode_block">আমার বাছাই করাগুলো ব্লক করুন</string>
+    <string name="exposure_pw_pick_only">অনুমোদিত প্রোভাইডার</string>
+    <string name="exposure_pw_pick_block">ব্লক করা প্রোভাইডার</string>
+    <string name="exposure_pw_none_installed">অফিস প্রোফাইলে আর কোনো প্রোভাইডার ইনস্টল করা নেই। শুধু ফোনের নিজস্ব প্রোভাইডারকে অনুমতি দেবেন?</string>
+    <string name="exposure_pw_none_to_block">অফিস প্রোফাইলে কোনো প্রোভাইডার ইনস্টল করা নেই, তাই ব্লক করার কিছু নেই।</string>
+    <string name="exposure_pw_settings">অফিস প্রোফাইলের অটোফিল সার্ভিস</string>
+    <string name="exposure_pw_settings_desc">অফিস অ্যাপে কোন পাসওয়ার্ড ম্যানেজার অটোফিল করবে, তা বাছুন</string>
+
+    <!-- লোকাল নেটওয়ার্ক -->
+    <string name="exposure_ln">লোকাল নেটওয়ার্ক</string>
+    <string name="exposure_ln_switch">অফিস অ্যাপকে বাড়ির নেটওয়ার্ক থেকে দূরে রাখুন</string>
+    <string name="exposure_ln_switch_desc">অফিস অ্যাপ আপনার Wi-Fi-র ডিভাইস (ক্যামেরা, টিভি, প্রিন্টার) খুঁজে পাবে না বা তাদের সঙ্গে যোগাযোগ করতে পারবে না। যেসব অ্যাপ Android 17-এর লোকাল নেটওয়ার্ক অনুমতি চায়, এখন ও পরে, সেগুলোতে কাজ করে।</string>
+    <string name="exposure_ln_count">এখন পর্যন্ত প্রত্যাখ্যাত অ্যাপ: %1$d</string>
+
+    <!-- অফিসের পরিচিতি -->
+    <string name="exposure_contacts">অফিসের পরিচিতি</string>
+    <string name="exposure_contacts_search">ব্যক্তিগত অ্যাপ অফিসের পরিচিতি খুঁজতে পারে</string>
+    <string name="exposure_contacts_search_desc">ব্যক্তিগত অংশের ডায়ালার ও মেসেজ অ্যাপ অফিস প্রোফাইলে রাখা পরিচিতি খুঁজে পায়।</string>
+    <string name="exposure_contacts_callerid">ইনকামিং কলে অফিসের নাম দেখান</string>
+    <string name="exposure_contacts_callerid_desc">কলে এমন নাম দেখায়, যা শুধু অফিস প্রোফাইলে রাখা আছে।</string>
+    <string name="exposure_contacts_car">গাড়ির সঙ্গে অফিসের পরিচিতি শেয়ার করুন</string>
+    <string name="exposure_contacts_car_desc">গাড়ির কিট আর অন্য Bluetooth ডিভাইস অফিসের পরিচিতি পড়তে পারে।</string>
+    <string name="exposure_contacts_apps">আলাদা আলাদা অ্যাপের জন্য ব্যতিক্রম</string>
+    <string name="exposure_contacts_search_apps">তবুও যেসব অ্যাপ খুঁজতে পারে</string>
+    <string name="exposure_contacts_search_apps_desc">খোঁজা বন্ধ থাকলেও এই ব্যক্তিগত অ্যাপগুলো অফিসের পরিচিতি খুঁজতে পারে</string>
+    <string name="exposure_contacts_callerid_apps">তবুও যেসব অ্যাপ নাম দেখাতে পারে</string>
+    <string name="exposure_contacts_callerid_apps_desc">কলে নাম দেখানো বন্ধ থাকলেও এই ব্যক্তিগত অ্যাপগুলো নাম দেখাতে পারে</string>
+    <string name="exposure_contacts_apps_some">তবুও অনুমতি আছে: %1$s</string>
+    <string name="exposure_contacts_apps_note">কলে অফিসের নাম দেখতে ফোন অ্যাপ বাছুন, আর অফিসের পরিচিতি খুঁজতে ফোন বা মেসেজ অ্যাপ। ব্যতিক্রমগুলো শুধু তখনই কাজ করে, যখন মিলে যাওয়া সুইচটি বন্ধ থাকে: খোঁজা, বা কলে নাম।</string>
+    <string name="exposure_phone_app">ফোন অ্যাপ</string>
+    <string name="exposure_sms_app">মেসেজ অ্যাপ</string>
+    <string name="exposure_no_personal_apps">কোনো ব্যক্তিগত অ্যাপ পাওয়া যায়নি।</string>
+    <string name="exposure_leak_callerid_some">শুধু আপনার বাছাই করা অ্যাপ কলে অফিসের নাম দেখায়: %1$s</string>
+    <string name="exposure_leak_search_some">শুধু আপনার বাছাই করা অ্যাপ অফিসের পরিচিতি খুঁজে পায়: %1$s</string>
+
+    <!-- ছদ্মবেশী বিজ্ঞপ্তি -->
+    <string name="exposure_disguise">ছদ্মবেশী বিজ্ঞপ্তি</string>
+    <string name="exposure_disguise_apps">যেসব অ্যাপের ছদ্মবেশ দেবেন</string>
+    <string name="exposure_disguise_apps_desc">যেসব অফিস অ্যাপের বিজ্ঞপ্তিতে শুধু “নতুন মেসেজ” লেখা থাকবে, সেগুলো বাছুন</string>
+    <string name="exposure_disguise_title">নতুন মেসেজ</string>
+    <string name="exposure_disguise_channel">ছদ্মবেশী বিজ্ঞপ্তি</string>
+    <string name="exposure_disguise_channel_quiet">ছদ্মবেশী বিজ্ঞপ্তি, নিঃশব্দ</string>
+    <string name="exposure_disguise_access">Shelter-কে বিজ্ঞপ্তির অ্যাক্সেস দিন</string>
+    <string name="exposure_disguise_access_desc">এই বিজ্ঞপ্তিগুলো বদলাতে অফিস প্রোফাইলে Shelter-এর এটি লাগে। ততক্ষণ সেগুলো যেমন আসে তেমনই দেখায়।</string>
+    <string name="exposure_disguise_post">অফিস প্রোফাইলে Shelter-কে বিজ্ঞপ্তি দেখাতে দিন</string>
+    <string name="exposure_disguise_post_desc">নিরপেক্ষ কপিগুলো Shelter নিজেই দেখায়। অনুমতি না পাওয়া পর্যন্ত এই বিজ্ঞপ্তিগুলো যেমন আসে তেমনই দেখায়।</string>
+    <string name="exposure_disguise_note">Shelter এই অ্যাপগুলোর প্রতিটি বিজ্ঞপ্তির বদলে একটি নিরপেক্ষ “নতুন মেসেজ” দেখায়, যা একই জায়গা খোলে। চলমান বিজ্ঞপ্তি, কল ও অ্যালার্ম যেমন আছে তেমনই থাকে। কপিতে উত্তর দেওয়ার বোতাম থাকে না, আর এটি ব্যক্তিগত অংশ, ঘড়ি বা ইতিহাসে কপি হয় না। যেসব অ্যাপ আপনি মিউট করেছেন বা সারাংশে রেখেছেন, সেগুলো সেখানেই থাকে। কিছুই হারায় না: Shelter কপি দেখাতে না পারলে বিজ্ঞপ্তিটি যেমন এসেছিল তেমনই থাকে।</string>
+
+    <!-- কে ভেতরে দেখতে পায়: ওপরের কার্ড -->
+    <string name="exposure_lead">কোন অ্যাপ আপনার অফিস অ্যাপের ভেতরে দেখতে পারে দেখুন, আর ফাঁকগুলো বন্ধ করুন।</string>
+    <plurals name="exposure_status_n">
+        <item quantity="one">%dটি অ্যাপ ভেতরে দেখতে পারে</item>
+        <item quantity="other">%dটি অ্যাপ ভেতরে দেখতে পারে</item>
+    </plurals>
+    <string name="exposure_status_none">কোনো অ্যাপ ভেতরে দেখতে পারে না</string>
+    <string name="exposure_hero_see">সেগুলো দেখুন</string>
+    <string name="exposure_yourself_status">ফাঁস পরীক্ষা ও নিরাপত্তা পরিকল্পনা</string>
+
+    <!-- ছোট সারির লেখা -->
+    <plurals name="exposure_check_some_short">
+        <item quantity="one">ব্যক্তিগত অংশের %dটি অ্যাপ ভেতরে দেখতে পারে</item>
+        <item quantity="other">ব্যক্তিগত অংশের %dটি অ্যাপ ভেতরে দেখতে পারে</item>
+    </plurals>
+    <string name="exposure_alert_switch_desc_short">কোনো অ্যাপ ভেতরে দেখার উপায় পেলে বা স্পাইওয়্যার এলে সতর্ক করে</string>
+    <string name="exposure_stalker_short">স্টকারওয়্যার তালিকা মিলিয়ে দেখুন</string>
+    <string name="exposure_stalker_desc_short">আপনার অ্যাপগুলোকে স্টকারওয়্যারের পাবলিক তালিকার সঙ্গে মেলায়</string>
+    <plurals name="exposure_stalker_updated_short">
+        <item quantity="one">%2$s-এ আনা তালিকা · %1$dটি এন্ট্রি</item>
+        <item quantity="other">%2$s-এ আনা তালিকা · %1$dটি এন্ট্রি</item>
+    </plurals>
+    <string name="exposure_events_short">অটোমেশন অ্যাপকে নাম জানান</string>
+    <string name="exposure_events_desc_short">অটোমেশন অ্যাপ প্রতিটি পাওয়া অ্যাপের নাম পায়। বন্ধ: শুধু সংখ্যা।</string>
+    <string name="exposure_scam_switch_desc_short">স্ক্রিন শেয়ারিং থেকে অফিস অ্যাপ লুকায় ও ঝুঁকিপূর্ণ ইনস্টল ব্লক করে</string>
+    <string name="exposure_banking_freeze_desc_short">কেউ দেখতে দেখতে আপনাকে ব্যাংক অ্যাপ খুলতে চাপ দিলে</string>
+    <string name="exposure_kb_guard_desc_short">অফিস অ্যাপ শুধু আপনার বাছাই করা কীবোর্ড ব্যবহার করতে পারে</string>
+    <string name="exposure_a11y_lock_desc_short">পুরো ফোনে নতুন কোনো অ্যাক্সেসিবিলিটি সার্ভিস নয়</string>
+    <string name="exposure_ai_capture_short">স্মার্ট ফিচার পড়তে পারবে না</string>
+    <string name="exposure_ai_functions_short">AI এজেন্টকে অফিস অ্যাপের বাইরে রাখুন</string>
+    <string name="exposure_ai_assist_desc_short">Circle to Search ও অ্যাসিস্ট্যান্ট অফিস অ্যাপ পড়তে পারে না</string>
+    <string name="exposure_ai_capture_desc_short">ফোনের ভেতরে চলা Android-এর AI অফিস অ্যাপ থেকে কিছুই পায় না</string>
+    <string name="exposure_ai_suggestions_desc_short">অফিস অ্যাপে যা দেখায় তা থেকে কোনো পরামর্শ নয়</string>
+    <string name="exposure_ai_notif_stream_desc_short">যুক্ত ল্যাপটপে অফিসের বিজ্ঞপ্তি যায় না</string>
+    <string name="exposure_ai_app_stream_desc_short">যুক্ত ল্যাপটপে অফিস অ্যাপ খোলা যায় না</string>
+    <string name="exposure_ai_functions_desc_short">ব্যক্তিগত অংশের AI এজেন্ট অফিস অ্যাপের দেওয়া সুবিধা ব্যবহার করতে পারে না</string>
+    <string name="exposure_disguise_access_desc_short">এই বিজ্ঞপ্তিগুলোকে নিরপেক্ষ বিজ্ঞপ্তিতে বদলাতে লাগে</string>
+    <string name="exposure_disguise_post_short">Shelter-কে বিজ্ঞপ্তি দেখাতে দিন</string>
+    <string name="exposure_disguise_post_desc_short">নিরপেক্ষ কপিগুলো দেখাতে লাগে</string>
+    <string name="exposure_leaks_desc_short">যেখানে Shelter বা অফিস প্রোফাইল নিজেকে ফাঁস করে দেয়</string>
+    <string name="exposure_plan_desc_short">কেউ আপনার ফোনে নজর রাখতে পারলে তার জন্য চেকলিস্ট</string>
+    <string name="exposure_pw_autofill_short">অফিস অ্যাপে অটোফিল</string>
+    <string name="exposure_pw_settings_short">অফিসের অটোফিল সার্ভিস</string>
+    <string name="exposure_ln_switch_short">বাড়ির Wi-Fi থেকে অফিস অ্যাপ দূরে</string>
+    <string name="exposure_ln_switch_desc_short">অফিস অ্যাপ আপনার Wi-Fi-র ক্যামেরা, টিভি বা প্রিন্টারে পৌঁছাতে পারে না</string>
+    <string name="exposure_contacts_search_short">ব্যক্তিগত অ্যাপে অফিসের পরিচিতি</string>
+    <string name="exposure_contacts_search_desc_short">ব্যক্তিগত ডায়ালার ও মেসেজ অফিসের পরিচিতি খুঁজে পায়</string>
+    <string name="exposure_contacts_callerid_short">ইনকামিং কলে অফিসের নাম</string>
+    <string name="exposure_contacts_search_apps_desc_short">বন্ধ থাকলেও যেসব ব্যক্তিগত অ্যাপ খুঁজতে পারে</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">বন্ধ থাকলেও যেসব ব্যক্তিগত অ্যাপ নাম দেখাতে পারে</string>
+
+    <!-- কে ভেতরে দেখতে পায়: পুরো তালিকা -->
+    <string name="exposure_check_lead">যেসব অ্যাপ আপনার অফিস অ্যাপের ভেতরে দেখতে পারে, আর প্রতিটি দরজা বন্ধ করার উপায়।</string>
+    <string name="exposure_fix_listeners_short">অফিসের বিজ্ঞপ্তি গোপন রাখুন</string>
+    <string name="exposure_fix_listeners_desc_short">ব্যক্তিগত অ্যাপ আর অফিসের বিজ্ঞপ্তি পড়তে পারে না</string>
+    <string name="exposure_screen_block_short">অফিস অ্যাপের স্ক্রিন ক্যাপচার নয়</string>
+    <string name="exposure_widgets_short">হোম স্ক্রিনে অফিসের উইজেট</string>
+    <string name="exposure_contacts_state_short">ব্যক্তিগত খোঁজা: %1$s · কলে নাম: %2$s · গাড়ি: %3$s</string>
+    <string name="exposure_door_remote_desc_short">এটি দিয়ে অন্য কেউ এই ফোন দেখতে বা নিয়ন্ত্রণ করতে পারে</string>
+
+    <!-- ফাঁস পরীক্ষা -->
+    <string name="exposure_leaks_lead">আপনার ফোন হাতে পেলে কেউ কীভাবে বুঝতে পারে যে Shelter আছে।</string>
+    <plurals name="exposure_leaks_status_n">
+        <item quantity="one">%dটি জিনিস ফাঁস করে দেয়</item>
+        <item quantity="other">%dটি জিনিস ফাঁস করে দেয়</item>
+    </plurals>
+    <string name="exposure_leaks_status_none">কিছুই ফাঁস করে না</string>
+    <string name="exposure_leak_lockscreen_short">লক স্ক্রিনের বিজ্ঞপ্তি</string>
+    <string name="exposure_leak_icon_bad_short">হোম স্ক্রিনে Shelter-এর নিজের নাম ও আইকন দেখা যায়</string>
+    <string name="exposure_leak_lock_bad_short">ফোন হাতে পাওয়া যে কেউ Shelter খুলতে পারে</string>
+    <string name="exposure_leak_lockscreen_bad_short">লক স্ক্রিনে অফিসের বিজ্ঞপ্তির লেখা দেখা যায়</string>
+    <string name="exposure_leak_relay_bad_short">ব্যক্তিগত অ্যাপ অফিসের বিজ্ঞপ্তির কপি পড়তে পারে</string>
+    <string name="exposure_leak_own_on_short">Shelter বিজ্ঞপ্তি দেখাতে পারে: আপডেট, সতর্কতা, কোড</string>
+    <string name="exposure_leak_screenshots_bad_short">অফিসের স্ক্রিনশট আপনার ব্যক্তিগত গ্যালারিতে কপি হয়</string>
+    <string name="exposure_leak_callerid_bad_short">ইনকামিং কলে অফিসের পরিচিতির নাম দেখায়</string>
+    <string name="exposure_leak_search_bad_short">ব্যক্তিগত অ্যাপ অফিসের পরিচিতি খুঁজে পায়</string>
+    <string name="exposure_leak_apps_ok_short">প্রতিটি অফিস অ্যাপ ফ্রিজ করা, তাই অ্যাপ ড্রয়ারে কোনোটি নেই</string>
+    <plurals name="exposure_leak_apps_bad_short">
+        <item quantity="one">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, অ্যাপ ড্রয়ারে দেখা যায়</item>
+        <item quantity="other">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, অ্যাপ ড্রয়ারে দেখা যায়</item>
+    </plurals>
+    <string name="exposure_leaks_cannot_row">Shelter যা লুকাতে পারে না</string>
+    <string name="exposure_leaks_cannot_row_desc">অফিস ট্যাব, ব্রিফকেস ব্যাজ, কুইক সেটিংসের টাইল আর আরও কিছু</string>
+
+    <!-- নিরাপত্তা পরিকল্পনা -->
+    <string name="exposure_plan_lead">কেউ আপনার ফোনে নজর রাখতে পারলে, আরও নিরাপদ জায়গার জন্য কিছু ধাপ।</string>
+</resources>

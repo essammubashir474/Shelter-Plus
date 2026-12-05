@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus：設定精靈完成後的首次執行畫面，以及主畫面分頁的名稱 -->
+<resources>
+    <!-- ==== 主畫面底部的分頁 ==== -->
+    <string name="tab_personal">個人</string>
+    <string name="tab_work">工作</string>
+
+    <!-- ==== 歡迎卡片 ==== -->
+    <string name="welcome_title">你的手機現在有工作資料夾了</string>
+    <string name="welcome_text">帶有公事包標誌的應用程式都在那裡，與你自己的應用程式分開。你隨時可以關閉它們。你打算用它來做什麼？</string>
+    <string name="welcome_choose">選擇</string>
+    <string name="welcome_goal_text">你會得到一份簡短的步驟清單。之後隨時可以更改。</string>
+
+    <!-- ==== 目標圖塊 ==== -->
+    <string name="guide_goal_second_short">第二個帳號</string>
+    <string name="guide_goal_untrusted_short">不信任的應用程式</string>
+    <string name="guide_goal_kids_short">兒童</string>
+    <string name="guide_goal_work_short">工作</string>
+    <string name="guide_goal_privacy_short">隱私</string>
+    <string name="guide_goal_explore_short">隨便看看</string>
+</resources>

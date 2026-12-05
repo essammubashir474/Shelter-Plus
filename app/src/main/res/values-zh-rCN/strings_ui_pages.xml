@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus：模式、专注、不信任的应用、权限、跟踪器、双开账号和文件页面的新文字（简体中文） -->
+<resources>
+    <!-- 模式 -->
+    <string name="modes_lead">一起开启的一组组工作应用，比如工作或周末。</string>
+    <string name="modes_status_now">当前：%1$s</string>
+    <string name="modes_status_none">未开启任何模式</string>
+    <string name="modes_hero_switch">切换</string>
+    <string name="modes_on_now">当前开启</string>
+    <string name="modes_none_tile">无模式</string>
+    <string name="modes_current_desc_short">切换到其他模式，或不使用模式</string>
+    <string name="modes_private_space_short">模式还是私密空间？</string>
+    <string name="modes_delete_title">删除「%1$s」？</string>
+    <string name="modes_delete_body">它的应用会保持现在的状态。</string>
+    <string name="modes_preset_other_tile">其他…</string>
+    <string name="modes_kids_on_short">儿童模式</string>
+
+    <!-- 专注与屏幕时间 -->
+    <string name="focus_lead">少花点时间在让你停不下来的应用上。</string>
+    <string name="focus_status_until">专注至 %1$s</string>
+    <string name="focus_hero_stop">停止</string>
+    <string name="focus_hero_start">开始专注</string>
+    <plurals name="focus_status_limits">
+        <item quantity="other">%d 个应用设有每日限额</item>
+    </plurals>
+    <string name="focus_status_none">没有专注时段</string>
+    <string name="focus_session_stop_desc_short">立即结束，把应用还给你</string>
+    <string name="focus_limit_state">今天已用 %2$s/%1$s</string>
+    <string name="focus_limit_state_extra">已用 %2$s/%1$s · 额外 %3$s</string>
+    <string name="focus_limit_state_out">今天已用完 · 暂停到午夜</string>
+    <plurals name="focus_opens_state">
+        <item quantity="other">今天已打开 %1$d/%2$d 次</item>
+    </plurals>
+    <plurals name="focus_opens_state_extra">
+        <item quantity="other">已打开 %1$d/%2$d 次 · 额外 %3$d 次</item>
+    </plurals>
+    <string name="focus_opens_state_out">今天没有剩余打开次数 · 暂停到午夜</string>
+    <plurals name="focus_opens_status">
+        <item quantity="other">%d 个应用有打开次数限制</item>
+    </plurals>
+    <string name="focus_bed_status">每晚 %1$s–%2$s</string>
+    <string name="focus_bedtime_times_short">冻结和解冻时间</string>
+    <string name="focus_calendar_mode_short">会议期间的模式</string>
+    <string name="life_p_short">个人应用</string>
+    <string name="life_p_usage_desc_short">用于统计个人应用的使用时间</string>
+    <string name="focus_back_status">每个应用的时间、每周报告、清理</string>
+
+    <!-- 不信任的应用（隔离区） -->
+    <string name="quarantine_lead">把不得不用的应用与你的通讯录、照片和位置隔开。</string>
+    <plurals name="quarantine_status_n">
+        <item quantity="other">%d 个应用在隔离区</item>
+    </plurals>
+    <string name="quarantine_status_none">隔离区中还没有应用</string>
+    <string name="quarantine_hero_add">添加应用</string>
+    <string name="quarantine_app_short">已隔离</string>
+    <string name="quarantine_add_desc_short">拒绝它的权限，并在你离开时冻结它</string>
+    <string name="quarantine_fg_net_short">仅在打开时联网</string>
+    <string name="quarantine_incognito_short">离开后清除它的数据</string>
+    <string name="quarantine_disposable_keep_tile">不设日期</string>
+    <string name="policy_block_outgoing_calls_short">阻止拨打电话</string>
+    <string name="quarantine_strict_desc_short">新工作应用一开始就被拒绝相机、麦克风、位置和通讯录权限</string>
+    <string name="quarantine_strip_location_desc_short">发送到工作或个人应用的照片会移除位置信息</string>
+    <plurals name="quarantine_switches_status">
+        <item quantity="other">严格起步已开启 · 已拒绝 %d 项</item>
+    </plurals>
+    <plurals name="quarantine_walls_status">
+        <item quantity="other">%d 个应用有隔离墙</item>
+    </plurals>
+    <string name="quarantine_link_camera">相机和位置信息</string>
+    <string name="quarantine_link_camera_desc">它们的开关在「工作资料设置」中</string>
+
+    <!-- 工作应用可以使用什么（权限） -->
+    <string name="permissions_lead">每个工作应用可以使用什么。点按应用即可拒绝某项权限。</string>
+    <plurals name="permissions_status_n">
+        <item quantity="other">%d 个工作应用</item>
+    </plurals>
+
+    <!-- 工作应用中的跟踪器 -->
+    <string name="trackers_lead">在你的工作应用中发现的广告和分析代码。</string>
+    <plurals name="trackers_status_apps">
+        <item quantity="other">%d 个应用含有跟踪器</item>
+    </plurals>
+    <string name="trackers_status_none">未发现已知跟踪器</string>
+    <string name="trackers_do_internet_desc">在它处于后台时断网</string>
+    <string name="trackers_do_filter">拦截广告和跟踪器</string>
+    <string name="trackers_do_filter_desc">工作应用无法再连接广告和跟踪器服务器</string>
+
+    <!-- 双开账号 -->
+    <string name="dual_lead">使用某个应用的第二个账号，比如第二个 WhatsApp。</string>
+    <string name="dual_status_ready">%1$s 已在工作资料中</string>
+    <string name="dual_status_none">尚未设置</string>
+    <string name="dual_hero_copy">复制 WhatsApp</string>
+    <string name="dual_whatsapp_status_missing">这部手机上没有 WhatsApp</string>
+    <string name="dual_step_clone_short">将 %1$s 放入工作资料</string>
+    <string name="dual_step_done_short">%1$s 已在工作资料中</string>
+    <string name="dual_step_verify_short">验证第二个号码</string>
+    <string name="dual_step_notify_short">允许它的通知</string>
+    <string name="dual_step_clone_desc_short">把它复制到工作资料。你个人的那个保持不变。</string>
+    <string name="dual_step_verify_desc_short">输入 WhatsApp 发来的验证码，或让 Shelter 帮你复制</string>
+    <string name="dual_step_notify_desc_short">它请求时请允许，这样消息才能及时收到</string>
+    <string name="dual_code_relay_desc_short">个人应用收到验证码时，显示「复制」按钮</string>
+    <plurals name="dual_sets_status_n">
+        <item quantity="other">可添加 %d 个应用</item>
+    </plurals>
+    <plurals name="dual_labels_status_n">
+        <item quantity="other">%d 个副本已命名</item>
+    </plurals>
+    <plurals name="dual_sim_status_n">
+        <item quantity="other">%d 个应用请求发送短信</item>
+    </plurals>
+    <string name="dual_link_shortcut">自定义名称的快捷方式</string>
+    <string name="dual_link_shortcut_desc">为工作副本添加主屏幕图标，名称由你决定</string>
+    <string name="dual_link_contacts">第二个 WhatsApp 的联系人</string>
+    <string name="dual_link_contacts_desc">选择工作副本能看到哪些人</string>
+    <string name="dual_link_keep">保持运行</string>
+    <string name="dual_link_keep_desc">让 Android 不在后台停止工作副本</string>
+    <string name="life_sim_links_short">用个人「信息」应用发短信</string>
+    <string name="life_sim_links_desc_short">它们的短信会在你个人的「信息」应用中打开，用 SIM 卡发送</string>
+    <string name="life_number_guide_desc_short">为第二个账号获取号码的方法</string>
+
+    <!-- 文件 -->
+    <string name="files_move_status">一次复制或移动多个文件夹</string>
+    <string name="files_copy_many_short">将文件夹复制到工作资料</string>
+    <string name="files_move_many_short">将文件夹移到工作资料</string>
+    <string name="files_nomedia_short">在相册中隐藏副本</string>
+    <string name="files_downloads_shortcut_short">主屏幕上的「工作下载」</string>
+    <string name="files_copy_many_desc_short">逐个选择文件夹；每个都会放在工作资料中的相同位置</string>
+    <string name="files_move_many_desc_short">和复制一样，但原文件复制完成后会被移除</string>
+    <string name="files_nomedia_desc_short">工作资料中的相册应用会跳过复制过来的文件夹</string>
+    <string name="files_link_sharing_desc">发送到工作或个人资料、文件穿梭、复制文件夹进来</string>
+    <string name="files_link_rescue">把所有工作文件复制出来</string>
+    <string name="files_link_rescue_desc">图片、下载内容和其他文件，复制到你的个人存储空间</string>
+</resources>

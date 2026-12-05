@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus, grup fitur "Jaringan" -->
+<resources>
+    <!-- Halaman -->
+    <string name="netx_title">Kontrol jaringan lainnya</string>
+    <string name="netx_entry_desc">Aplikasi khusus Wi-Fi, daftar filter, DNS terenkripsi, SafeSearch, pengecualian VPN, log jaringan Android, dan apa yang dilihat aplikasi kerja</string>
+    <string name="netx_intro">Kontrol lebih atas cara aplikasi kerja menjangkau internet. Semua yang ada di sini tetap di ponsel ini: Shelter hanya online saat Anda mengetuk tombol yang menyebutkannya.</string>
+    <string name="netx_needs_android">Perlu Android %1$d atau yang lebih baru.</string>
+    <string name="netx_needs_filter">Daftar filter, DNS terenkripsi, dan SafeSearch bekerja melalui filter iklan dan pelacak, yang sedang nonaktif. Shelter menawarkan untuk mengaktifkannya saat Anda memilih salah satu setelan ini.</string>
+    <string name="netx_filter_off">Filter iklan dan pelacak nonaktif</string>
+    <string name="netx_filter_off_desc">Ketuk untuk mengaktifkannya. Daftar filter, DNS terenkripsi, dan SafeSearch bekerja melaluinya.</string>
+    <string name="netx_filter_lists_summary">Memblokir domain di daftar pilihan Anda: %1$s</string>
+    <string name="netx_kids_locked">Mode anak aktif. Hanya pemilik yang bisa melonggarkan perlindungan ini: ubah di Shelter, yang meminta kunci layar.</string>
+
+    <!-- Hanya Wi-Fi -->
+    <string name="netx_wifi">Hanya Wi-Fi</string>
+    <string name="netx_wifi_apps">Aplikasi yang hanya boleh memakai Wi-Fi</string>
+    <string name="netx_wifi_apps_desc">Belum ada. Aplikasi yang dipilih tidak bisa lagi memakai data seluler.</string>
+    <string name="netx_wifi_note">Ini sakelar milik Android sendiri, jadi tidak perlu VPN. Aplikasi yang dipilih tidak bisa memakai data seluler atau Wi-Fi berkuota (seperti hotspot ponsel lain), bahkan saat terbuka. Aplikasi itu tetap memperbarui dan menyinkronkan di Wi-Fi biasa.</string>
+    <string name="netx_wifi_failed">Android menolak aplikasi ini: %1$s</string>
+
+    <!-- Daftar filter -->
+    <string name="netx_lists">Daftar filter</string>
+    <string name="netx_lists_choose">Pilih daftar</string>
+    <string name="netx_lists_summary">%1$s. Total sekitar %2$d domain.</string>
+    <string name="netx_lists_none">Tidak ada daftar yang dipilih: filter hanya memblokir nama yang Anda blokir sendiri.</string>
+    <string name="netx_lists_not_yet">(belum diunduh)</string>
+    <string name="netx_lists_about_count">(sekitar %1$d domain)</string>
+    <string name="netx_lists_update">Unduh daftar</string>
+    <string name="netx_lists_update_desc">Ambil versi terbaru dari daftar yang dipilih</string>
+    <string name="netx_lists_updating">Sedang mengunduh…</string>
+    <string name="netx_lists_missing">Beberapa daftar yang dipilih belum ada di ponsel. Ketuk untuk mengunduhnya.</string>
+    <string name="netx_lists_last">Terakhir diunduh: %1$s. Ketuk untuk mengambilnya lagi.</string>
+    <string name="netx_lists_error">Masalah terakhir kali: %1$s</string>
+    <string name="netx_lists_auto">Perbarui setiap minggu</string>
+    <string name="netx_lists_auto_desc">Ambil versi baru seminggu sekali, hanya saat terhubung ke Wi-Fi atau jaringan lain yang tidak berkuota</string>
+    <string name="netx_lists_download">Unduh</string>
+    <plurals name="netx_lists_download_confirm">
+        <item quantity="other">Shelter mengunduh %1$d daftar dari %2$s. Hanya daftarnya yang diambil; tidak ada data tentang Anda yang dikirim.</item>
+    </plurals>
+    <string name="netx_lists_download_size">Itu sekitar %1$d domain.</string>
+    <string name="netx_lists_started">Sedang mengunduh. Shelter akan memberi tahu Anda saat daftarnya siap.</string>
+    <string name="netx_lists_running">Unduhan sudah berjalan.</string>
+    <string name="netx_lists_none_chosen">Tidak ada daftar terpilih yang perlu diunduh.</string>
+    <string name="netx_lists_too_big">Daftar ini terlalu besar untuk filter</string>
+    <string name="netx_lists_empty">Daftarnya kosong</string>
+    <string name="netx_lists_done_title">Daftar filter siap</string>
+    <plurals name="netx_lists_done_desc">
+        <item quantity="other">%1$d daftar diunduh. Filter sekarang memakainya.</item>
+    </plurals>
+    <string name="netx_lists_failed_title">Beberapa daftar filter tidak bisa diunduh</string>
+
+    <string name="netx_list_stevenblack">StevenBlack (bawaan)</string>
+    <string name="netx_list_stevenblack_desc">Iklan dan malware. Sudah ada di Shelter, tanpa unduhan.</string>
+    <string name="netx_list_hagezi_light">HaGeZi Light</string>
+    <string name="netx_list_hagezi_light_desc">Dasar: iklan, pelacakan, malware. Jarang merusak apa pun.</string>
+    <string name="netx_list_hagezi_multi">HaGeZi Normal</string>
+    <string name="netx_list_hagezi_multi_desc">Lebih banyak pelacak dan iklan, tetap longgar.</string>
+    <string name="netx_list_hagezi_pro">HaGeZi Pro</string>
+    <string name="netx_list_hagezi_pro_desc">Pemblokiran luas untuk iklan, pelacakan, dan telemetri. Pilihan populer.</string>
+    <string name="netx_list_hagezi_proplus">HaGeZi Pro++</string>
+    <string name="netx_list_hagezi_proplus_desc">Ketat. Beberapa situs dan aplikasi mungkin berhenti berfungsi.</string>
+    <string name="netx_list_hagezi_tif">HaGeZi Threat Intelligence (mini)</string>
+    <string name="netx_list_hagezi_tif_desc">Phishing, penipuan, dan malware.</string>
+    <string name="netx_list_hagezi_fake">HaGeZi Fake</string>
+    <string name="netx_list_hagezi_fake_desc">Toko palsu dan situs penipuan.</string>
+    <string name="netx_list_hagezi_popup">HaGeZi Iklan pop-up</string>
+    <string name="netx_list_hagezi_popup_desc">Iklan pop-up dan pengalihan.</string>
+    <string name="netx_list_hagezi_doh">HaGeZi Server DNS terenkripsi</string>
+    <string name="netx_list_hagezi_doh_desc">Mencegah aplikasi kerja melewati filter dengan DNS terenkripsinya sendiri.</string>
+    <string name="netx_list_hagezi_nsfw">HaGeZi Dewasa</string>
+    <string name="netx_list_hagezi_nsfw_desc">Situs dewasa.</string>
+    <string name="netx_list_oisd_small">OISD kecil</string>
+    <string name="netx_list_oisd_small_desc">Terutama iklan. Jarang merusak apa pun.</string>
+    <string name="netx_list_oisd_big">OISD besar</string>
+    <string name="netx_list_oisd_big_desc">Iklan, pelacakan, malware, dan phishing.</string>
+    <string name="netx_list_oisd_nsfw_small">OISD dewasa (kecil)</string>
+    <string name="netx_list_oisd_nsfw_small_desc">Situs dewasa yang paling banyak dikunjungi.</string>
+
+    <!-- DNS terenkripsi -->
+    <string name="netx_dns">DNS terenkripsi</string>
+    <string name="netx_dns_server">Server DNS untuk aplikasi kerja</string>
+    <string name="netx_dns_off">DNS jaringan Anda, seperti sebelumnya. Ketuk untuk memilih server DNS terenkripsi khusus untuk aplikasi kerja.</string>
+    <string name="netx_dns_using">%1$s, terenkripsi (DNS over HTTPS). Aplikasi pribadi tetap memakai DNS-nya sendiri.</string>
+    <string name="netx_dns_using_tls">%1$s, terenkripsi (DNS over TLS). Aplikasi pribadi tetap memakai DNS-nya sendiri.</string>
+    <string name="netx_dns_choice_off">DNS jaringan Anda (seperti sebelumnya)</string>
+    <string name="netx_dns_choice_nextdns">NextDNS (konfigurasi Anda sendiri)…</string>
+    <string name="netx_dns_choice_custom">Alamat lain…</string>
+    <string name="netx_dns_nextdns_hint">ID konfigurasi, misalnya abc123</string>
+    <string name="netx_dns_nextdns_bad">Itu tidak tampak seperti ID konfigurasi NextDNS: hanya huruf dan angka.</string>
+    <string name="netx_dns_custom_bad">Alamat harus diawali https:// dan menyebut nama server.</string>
+    <string name="netx_dns_custom_confirm">Setiap nama yang dicari aplikasi kerja akan dikirim ke %1$s. Pakai hanya server yang Anda percayai.</string>
+    <string name="netx_dns_use">Pakai</string>
+    <string name="netx_dns_strict">Jangan pernah kembali ke DNS tak terenkripsi</string>
+    <string name="netx_dns_strict_desc">Jika server terenkripsi tidak bisa dijangkau, pencarian gagal alih-alih dikirim ke DNS jaringan Anda</string>
+    <string name="netx_dns_stats">Sejak perubahan terakhir: %1$d pencarian dijawab, %2$d gagal.</string>
+    <string name="netx_dns_last_error">Masalah terakhir: %1$s</string>
+    <!-- Tampil setelah "HTTP 505: " pada masalah terakhir DNS terenkripsi -->
+    <string name="netx_dns_error_http2">server hanya menerima HTTP/2, yang tidak bisa dipakai Shelter di sini</string>
+    <string name="netx_dns_error_address">Alamat salah: %1$s</string>
+    <string name="netx_dns_error_cert">Sertifikat server bukan untuk %1$s</string>
+    <string name="netx_dns_quad9">Nirlaba Swiss, memblokir situs malware yang dikenal</string>
+    <string name="netx_dns_mullvad">Tanpa log, tanpa pemfilteran</string>
+    <string name="netx_dns_mullvad_adblock">Tanpa log, memblokir iklan dan pelacak</string>
+    <string name="netx_dns_cloudflare">Cepat, tanpa pemfilteran</string>
+    <string name="netx_dns_cloudflare_family">Memblokir malware dan situs dewasa</string>
+    <string name="netx_dns_google">Tanpa pemfilteran</string>
+    <string name="netx_dns_adguard">Memblokir iklan dan pelacak</string>
+    <string name="netx_dns_adguard_family">Memblokir iklan, pelacak, dan situs dewasa, memaksa SafeSearch</string>
+    <string name="netx_dns_cleanbrowsing">Memblokir situs dewasa, memaksa SafeSearch</string>
+
+    <!-- SafeSearch -->
+    <string name="netx_safe">SafeSearch dan filter keluarga</string>
+    <string name="netx_safe_mode">SafeSearch</string>
+    <string name="netx_safe_off">Nonaktif</string>
+    <string name="netx_safe_always">Selalu aktif</string>
+    <string name="netx_safe_kids">Hanya saat mode anak aktif</string>
+    <string name="netx_safe_active">Aktif sekarang</string>
+    <string name="netx_safe_inactive">Tidak aktif sekarang (tidak ada mode anak yang aktif)</string>
+    <string name="netx_safe_paused">Tidak aktif sekarang: filter tidak berjalan (filter dijeda, misalnya, saat aplikasi diputus dari internet)</string>
+    <string name="netx_safe_off_confirm">Hasil penelusuran dan video di aplikasi kerja tidak akan difilter lagi.</string>
+    <string name="netx_safe_off_yes">Nonaktifkan</string>
+    <string name="netx_safe_youtube">YouTube</string>
+    <string name="netx_safe_yt_strict">Mode terbatas ketat</string>
+    <string name="netx_safe_yt_moderate">Mode terbatas sedang</string>
+    <string name="netx_safe_yt_off">Tidak dibatasi</string>
+    <string name="netx_safe_adult">Blokir juga situs dewasa</string>
+    <string name="netx_safe_adult_desc">Menambahkan daftar dewasa HaGeZi ke filter (diunduh saat Anda mengaktifkannya). Menonaktifkannya menghapus semua daftar dewasa.</string>
+    <string name="netx_safe_note">Memaksa SafeSearch di Google, Bing, dan DuckDuckGo serta mode terbatas di YouTube, di browser dan aplikasi profil kerja, dengan menjawab nama mereka dengan alamat aman milik penyedia itu sendiri. Jawaban yang sudah diingat aplikasi mungkin perlu beberapa menit untuk berubah. Browser yang memakai DNS terenkripsinya sendiri bisa melewatinya: daftar filter \"Server DNS terenkripsi\" mencegahnya.</string>
+    <string name="netx_log_safe">SafeSearch: dikirim ke %1$s</string>
+
+    <!-- Pengecualian untuk kill switch VPN -->
+    <string name="netx_exc">Pengecualian untuk \"Blokir koneksi tanpa VPN\"</string>
+    <string name="netx_exc_no_vpn">Profil kerja tidak punya aplikasi VPN selalu aktif. Setel dulu di halaman Internet dan iklan.</string>
+    <string name="netx_exc_shelter_vpn">Filter atau blokir internet milik Shelter sendiri menempati slot VPN profil kerja. Fitur itu tidak pernah memakai penguncian, jadi tidak ada aplikasi yang perlu pengecualian. Untuk memakai pengecualian, setel aplikasi VPN sebagai VPN selalu aktif di halaman Internet dan iklan.</string>
+    <string name="netx_exc_no_vpn_desc">Perlu aplikasi VPN yang disetel sebagai VPN selalu aktif profil kerja (bagian VPN di halaman Internet dan iklan). Lalu aplikasi yang dipilih bisa menjangkau internet bahkan saat VPN mati, dan yang lain tetap diblokir.</string>
+    <string name="netx_exc_state_lockdown">%1$s adalah VPN selalu aktif dengan penguncian: tanpanya, aplikasi kerja tidak bisa online. Aplikasi yang Anda pilih di sini boleh melewatinya.</string>
+    <string name="netx_exc_state_no_lockdown">%1$s adalah VPN selalu aktif, tanpa penguncian. Memilih aplikasi di sini juga mengaktifkan penguncian, agar semua aplikasi lain diblokir saat VPN mati.</string>
+    <string name="netx_exc_apps">Aplikasi yang diizinkan tanpa VPN</string>
+    <string name="netx_exc_apps_desc">Tidak ada. Untuk aplikasi kamera rumah, login Wi-Fi hotel, atau bank yang menolak VPN.</string>
+    <string name="netx_exc_confirm">%1$s akan langsung menjangkau internet setiap kali %2$s tidak tersambung, tanpa perlindungannya.</string>
+    <string name="netx_exc_confirm_lockdown">Penguncian akan diaktifkan: semua aplikasi kerja lain diblokir saat VPN mati.</string>
+    <string name="netx_exc_allow">Izinkan</string>
+    <string name="netx_exc_again">Izinkan lagi aplikasi Anda</string>
+    <string name="netx_exc_again_desc">Tidak lagi diizinkan: %1$s. Android melupakan aplikasinya saat penguncian dinonaktifkan, dan melewatkan aplikasi yang sedang dibekukan saat VPN disetel.</string>
+    <string name="netx_exc_needs_lockdown">Pengecualian hanya berfungsi jika penguncian aktif. Kirim juga lockdown=true.</string>
+
+    <!-- Log jaringan milik Android -->
+    <string name="netx_activity">Log jaringan tanpa mengganti VPN</string>
+    <string name="netx_activity_on">Catat server yang dihubungi aplikasi kerja</string>
+    <string name="netx_activity_on_desc">Log milik Android sendiri tentang nama yang dicari dan server yang dihubungi. Tidak perlu VPN, jadi aplikasi VPN Anda bisa tetap dipakai.</string>
+    <string name="netx_activity_confirm">Android akan mencatat setiap nama yang dicari aplikasi kerja dan setiap server yang dihubunginya, lalu menyerahkan catatannya ke Shelter kira-kira setiap satu setengah jam. Shelter menyimpan 3.000 entri terbaru hanya di ponsel ini.\n\nSelama fitur ini aktif, Setelan Cepat profil kerja mungkin menyebut bahwa organisasi Anda bisa melihat lalu lintas jaringannya: organisasi itu adalah Anda.</string>
+    <string name="netx_activity_start">Mulai mencatat</string>
+    <string name="netx_activity_open">Buka log</string>
+    <plurals name="netx_activity_count">
+        <item quantity="other">%1$d entri tersimpan</item>
+    </plurals>
+    <plurals name="netx_activity_new">
+        <item quantity="other">%1$d entri baru</item>
+    </plurals>
+    <string name="netx_activity_title">Log jaringan</string>
+    <string name="netx_activity_intro">Nama apa yang dicari aplikasi kerja dan server mana yang dihubunginya, seperti yang dicatat Android. Android menyerahkan catatan per kelompok, kira-kira setiap satu setengah jam, jadi menit-menit terakhir belum ada di sini.</string>
+    <string name="netx_activity_status_on">Pencatatan aktif.</string>
+    <string name="netx_activity_status_off">Pencatatan nonaktif.</string>
+    <string name="netx_activity_fetching">Mengambil entri baru…</string>
+    <string name="netx_activity_fetched">Terakhir diambil: %1$s</string>
+    <string name="netx_activity_never">Belum ada yang diambil.</string>
+    <string name="netx_activity_fetch">Ambil entri baru</string>
+    <string name="netx_activity_fetch_desc">Minta Android menyerahkan kelompok yang sudah siap</string>
+    <string name="netx_activity_by_app">Per aplikasi</string>
+    <string name="netx_activity_all_apps">Tampilkan semua aplikasi</string>
+    <string name="netx_activity_only_this">Hanya aplikasi ini</string>
+    <plurals name="netx_activity_lookups">
+        <item quantity="other">%1$d pencarian</item>
+    </plurals>
+    <plurals name="netx_activity_connections">
+        <item quantity="other">%1$d koneksi</item>
+    </plurals>
+    <string name="netx_activity_latest">Terbaru</string>
+    <string name="netx_activity_kind_dns">dicari</string>
+    <string name="netx_activity_kind_dns_none">dicari, tanpa jawaban</string>
+    <string name="netx_activity_kind_connect">terhubung</string>
+    <string name="netx_activity_empty">Belum ada. Android menyerahkan kelompok pertamanya dalam sekitar satu setengah jam setelah aplikasi kerja online.</string>
+    <string name="netx_activity_manage">Kelola</string>
+    <string name="netx_activity_clear">Hapus log</string>
+    <string name="netx_activity_clear_desc">Hapus semua entri yang tersimpan</string>
+    <string name="netx_activity_clear_confirm">Semua entri yang tersimpan akan dihapus. Tindakan ini tidak bisa diurungkan.</string>
+
+    <!-- Yang dilihat aplikasi kerja -->
+    <string name="netx_see">Yang dilihat aplikasi kerja</string>
+    <string name="netx_see_check">Periksa jaringan</string>
+    <string name="netx_see_check_desc">VPN, server DNS, dan jaringan seperti yang dilihat aplikasi kerja dan aplikasi pribadi. Tidak ada yang dikirim ke mana pun.</string>
+    <string name="netx_see_ip">Cari alamat publik</string>
+    <string name="netx_see_ip_desc">Alamat dan negara yang dilihat server, untuk aplikasi kerja dan aplikasi pribadi. Bertanya ke server di internet.</string>
+    <string name="netx_see_ip_confirm">Shelter bertanya ke ifconfig.co (atau am.i.mullvad.net jika gagal) sekali dari profil kerja dan sekali dari sisi pribadi. Server itu melihat alamat publik Anda, seperti setiap situs web; tidak ada hal lain yang dikirim.</string>
+    <string name="netx_see_ip_go">Cari</string>
+    <string name="netx_see_ip_asking">Bertanya…</string>
+    <string name="netx_see_ip_failed">Tidak bisa mengetahui alamat publik (%1$s)</string>
+    <string name="netx_see_ip_same">Aplikasi kerja dan aplikasi pribadi tampil dengan alamat yang sama.</string>
+    <string name="netx_see_ip_different">Aplikasi kerja dan aplikasi pribadi tampil dengan alamat yang berbeda.</string>
+    <string name="netx_see_ip_server">Dijawab oleh %1$s.</string>
+    <string name="netx_see_work">Aplikasi kerja</string>
+    <string name="netx_see_personal">Aplikasi pribadi</string>
+    <string name="netx_see_network">Jaringan: %1$s</string>
+    <string name="netx_see_wifi">Wi-Fi</string>
+    <string name="netx_see_mobile">data seluler</string>
+    <string name="netx_see_ethernet">Ethernet</string>
+    <string name="netx_see_offline">tidak tersambung</string>
+    <string name="netx_see_other">lainnya</string>
+    <string name="netx_see_metered">berkuota</string>
+    <string name="netx_see_roaming">roaming</string>
+    <string name="netx_see_vpn_no">VPN: tidak ada</string>
+    <string name="netx_see_vpn_yes">VPN: ya</string>
+    <string name="netx_see_vpn_app">VPN: ya, %1$s</string>
+    <string name="netx_see_vpn_shelter">VPN: ya, milik Shelter sendiri (filter atau blokir)</string>
+    <string name="netx_see_lockdown">(dengan penguncian)</string>
+    <string name="netx_see_dns">Server DNS: %1$s</string>
+    <string name="netx_see_dns_filter_network">(filter Shelter, yang bertanya ke DNS jaringan Anda)</string>
+    <string name="netx_see_dns_filter_doh">(filter Shelter, yang bertanya ke %1$s, terenkripsi)</string>
+    <string name="netx_see_private_dns">DNS Pribadi: %1$s</string>
+    <string name="netx_see_private_dns_auto">DNS Pribadi: otomatis, sedang dipakai</string>
+    <string name="netx_see_proxy">Proxy: %1$s</string>
+    <string name="netx_see_interfaces">Antarmuka jaringan mirip VPN yang bisa dilihat aplikasi apa pun: %1$s</string>
+    <string name="netx_see_none">tidak ada</string>
+    <string name="netx_see_unknown">tidak diketahui</string>
+    <string name="netx_see_safe_on">SafeSearch: aktif</string>
+    <string name="netx_see_safe_off">SafeSearch: dipilih, tetapi tidak aktif sekarang</string>
+    <string name="netx_see_last_ip">Alamat publik terakhir: %1$s (%2$s)</string>
+    <string name="netx_see_hint_shelter">Filter Shelter menempati slot VPN profil kerja, jadi bagi aplikasi kerja jaringannya tampak seperti VPN. Jika aplikasi kerja menolak berjalan dengan VPN, nonaktifkan filternya dan pakai \"Log jaringan tanpa mengganti VPN\" di halaman ini: fitur itu tidak memerlukan VPN.</string>
+    <string name="netx_see_hint_interfaces">Aplikasi kerja tidak memakai VPN, tetapi aplikasi apa pun bisa melihat bahwa ada antarmuka VPN (%1$s) di ponsel, misalnya dari VPN di profil pribadi. Aplikasi yang mencarinya bisa tahu ada VPN aktif di suatu tempat, meski lalu lintasnya sendiri tidak melewatinya.</string>
+
+    <!-- Teks pendek halaman jaringan (max N = batas karakter) -->
+
+    <!-- Kartu "Internet dan iklan" di tab Plus -->
+    <string name="net_lead">Blokir iklan dan pelacak, atau putus aplikasi kerja dari internet.</string>
+    <string name="net_status_filter_on">Filter iklan: aktif</string>
+    <string name="net_status_filter_off">Filter iklan: mati</string>
+    <string name="net_status_blocked_all">Internet kerja diputus</string>
+    <string name="netplus_category_short">Iklan dan pelacak</string>
+    <string name="netplus_filter_short">Blokir iklan dan pelacak</string>
+    <string name="netplus_filter_desc_short">Sekitar 80.000 situs iklan, pelacak, dan malware tak bisa dijangkau</string>
+    <string name="netplus_soft_cutoff_short">Tetap filter saat diputus</string>
+    <string name="netplus_soft_cutoff_desc_short">Filter tetap berjalan, tetapi aplikasi terputus diblokir lebih lemah</string>
+    <string name="netplus_schedule_desc_short">Aplikasi pilihan offline di antara dua waktu, misalnya malam hari</string>
+    <string name="netx_entry_desc_short">Hanya Wi-Fi, daftar filter, SafeSearch, DNS terenkripsi, dan lainnya</string>
+    <string name="net_block_all_short">Putus internet profil kerja</string>
+    <string name="net_block_all_desc_short">Aplikasi kerja tak bisa online sampai Anda menonaktifkan ini</string>
+    <string name="net_block_apps_short">Blokir internet aplikasi pilihan</string>
+    <string name="net_block_apps_desc_short">Hanya aplikasi yang Anda pilih yang kehilangan koneksi</string>
+    <string name="network_always_on_vpn_short">VPN selalu aktif profil kerja</string>
+    <string name="vpn_helper_short">Siapkan VPN untuk aplikasi kerja</string>
+    <string name="vpn_helper_desc_short">Membawa aplikasi VPN Anda ke profil kerja dan menjaganya tetap aktif</string>
+
+    <!-- Setelan profil kerja, halaman Keamanan -->
+    <string name="security_more_lock">Opsi kunci lainnya</string>
+    <string name="security_more_lock_desc">Kunci aplikasi kerja lebih cepat, atau jeda</string>
+
+    <!-- Kontrol jaringan lainnya -->
+    <string name="netx_lead">Kontrol detail atas cara aplikasi kerja online.</string>
+    <string name="netx_exc_short">Aplikasi diizinkan tanpa VPN</string>
+    <string name="netx_exc_status_no_vpn">Perlu aplikasi VPN selalu aktif</string>
+    <string name="netx_exc_status_shelter">Tidak saat Shelter memakai slot VPN</string>
+    <string name="netx_filter_off_desc_short">Daftar filter, DNS terenkripsi, dan SafeSearch bekerja melaluinya</string>
+    <string name="netx_lists_auto_desc_short">Mingguan, dan hanya di Wi-Fi atau jaringan lain tanpa kuota</string>
+    <string name="netx_dns_strict_short">Jangan pakai DNS tak terenkripsi</string>
+    <string name="netx_dns_strict_desc_short">Pencarian gagal saat server terenkripsi mati</string>
+    <string name="netx_activity_on_short">Catat server yang dihubungi</string>
+    <string name="netx_activity_on_desc_short">Log bawaan Android. Tidak perlu VPN, jadi VPN Anda tetap bisa dipakai</string>
+    <string name="netx_safe_adult_desc_short">Menambahkan daftar dewasa HaGeZi ke filter</string>
+    <string name="netx_see_check_desc_short">VPN, DNS, dan jaringan, seperti dilihat aplikasi kerja dan pribadi</string>
+    <string name="netx_see_ip_desc_short">Alamat yang dilihat server. Bertanya ke server di internet</string>
+
+    <!-- Log jaringan (milik Android) -->
+    <string name="netx_activity_lead">Server mana saja yang dihubungi aplikasi kerja Anda.</string>
+    <string name="netx_activity_status_on_short">Pencatatan aktif</string>
+    <string name="netx_activity_status_off_short">Pencatatan nonaktif</string>
+
+    <!-- Yang dilihat filter -->
+    <string name="netlog_state_blocked">Diblokir</string>
+    <string name="netlog_state_allowed">Diizinkan</string>
+    <plurals name="netlog_exceptions_status_n">
+        <item quantity="other">%d pengecualian</item>
+    </plurals>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="api_receivers">جوابات اور ایونٹس کون وصول کر سکتا ہے</string>
+    <string name="api_receivers_everyone">سب: اس فون کی کوئی بھی ایپ</string>
+    <string name="api_receivers_only">صرف وہ ایپس جو میں چنوں</string>
+    <string name="api_receivers_sum_everyone">سب: اس فون کی کوئی بھی ایپ انہیں پڑھ سکتی ہے۔ جو کمانڈز ڈیٹا حذف یا ظاہر کر سکتی ہیں، ان کے جوابات صرف اسی ایپ کو جاتے ہیں جس نے کمانڈ بھیجی۔</string>
+    <string name="api_receivers_sum_only">صرف یہ ایپس: %1$s</string>
+    <string name="api_receivers_sum_none">صرف وہ ایپس جو آپ چنیں، مگر کوئی نہیں چنی گئی: کسی ایپ کو جوابات یا ایونٹس نہیں ملتے۔</string>
+    <string name="api_receivers_pick">وہ ایپس جو جوابات اور ایونٹس وصول کر سکتی ہیں</string>
+    <string name="api_receivers_suggested">%1$s (آٹومیشن ایپ)</string>
+    <string name="api_receivers_plugin_host">%1$s (کہتی ہے کہ Tasker پلگ انز چلاتی ہے)</string>
+    <string name="api_receivers_saved_none">کوئی ایپ نہیں چنی گئی: کسی ایپ کو جوابات یا ایونٹس نہیں ملیں گے۔</string>
+    <string name="api_events_desc_receivers">موڈ کی تبدیلیاں، فوکس سیشن، منجمد یا غیر منجمد ہونے والی ایپس، پوری ہونے والی حدیں، نئی ایپس، اپ ڈیٹس۔ یہ ان ایپس کو جاتے ہیں جو “جوابات اور ایونٹس کون وصول کر سکتا ہے” میں چنی گئی ہیں۔ دفتری پروفائل کے ایونٹس کے لیے “دفتری اسکرین شاٹس سنک کریں” کا آن ہونا ضروری ہے۔</string>
+    <string name="api_private_title">ایک جواب نہیں بھیجا گیا</string>
+    <string name="api_private_text">کمانڈ %1$s ڈیٹا ظاہر کر سکتی ہے، اور Shelter یہ نہیں جان سکا کہ کس ایپ نے پوچھا، اس لیے جواب نہیں بھیجا گیا۔ ایسے جوابات پانے کے لیے اپنی آٹومیشن ایپس چنیں: Plus ٹیب، آٹو فریز اور اصول، دوسری ایپس، “جوابات کسے مل سکتے ہیں”۔</string>
+</resources>
