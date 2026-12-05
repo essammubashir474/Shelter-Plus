@@ -79,7 +79,7 @@
     <string name="guide_step_battery">চালু রাখুন</string>
     <string name="guide_step_battery_desc">যাতে মেসেজ সময়মতো আসে</string>
     <string name="guide_step_quarantine">অ্যাপটিকে আলাদা করে রাখুন</string>
-    <string name="guide_step_quarantine_desc">কোয়ারেন্টাইন: অনুমতি প্রত্যাখ্যাত, শুধু খোলা থাকলে ইন্টারনেট, বেরোলেই ফ্রিজ</string>
+    <string name="guide_step_quarantine_desc">অবিশ্বস্ত অ্যাপ: অনুমতি প্রত্যাখ্যাত, শুধু খোলা থাকলে ইন্টারনেট, বেরোলেই ফ্রিজ</string>
     <string name="guide_step_quarantine_desc_short">কোনো অনুমতি নেই, আর শুধু খোলা থাকলে অনলাইন</string>
     <string name="guide_step_strict">নতুন অ্যাপের জন্য কড়া শুরু</string>
     <string name="guide_step_strict_desc">নতুন অ্যাপ ক্যামেরা, মাইক্রোফোন, লোকেশন ও পরিচিতির অনুমতি ছাড়াই শুরু হয়</string>
@@ -139,7 +139,7 @@
     <string name="guide_pack_cn">চীন</string>
     <string name="guide_pack_cn_desc">WeChat, Alipay ও প্রতারণা-বিরোধী অ্যাপ, আপনার ডেটায় কোনো অ্যাক্সেস ছাড়া</string>
     <string name="guide_pack_cn_antifraud_app">প্রতারণা-বিরোধী অ্যাপ (National Anti-Fraud Center)</string>
-    <string name="guide_pack_cn_text">যাঁদের WeChat, Alipay বা National Anti-Fraud Center অ্যাপ দরকার, তাঁদের জন্য। অফিস প্রোফাইলে এগুলো আপনার ব্যক্তিগত পরিচিতি, ছবি বা অ্যাপ দেখতে পারে না। প্যাকটি এদের পরিচিতি ও লোকেশনের অনুমতি প্রত্যাখ্যান করে, ব্যবহারের পরে Alipay ফ্রিজ করে, আর প্রতারণা-বিরোধী অ্যাপটি ইনস্টল রেখেও নিষ্ক্রিয় রাখে: ফ্রিজ করা, কোয়ারেন্টাইনে, সব অনুমতি প্রত্যাখ্যাত। দেখানোর দরকার হলে কুইক সেটিংসের “অ্যাপ ১০ মিনিট দেখান” টাইল এটিকে দশ মিনিটের জন্য আনফ্রিজ করে।</string>
+    <string name="guide_pack_cn_text">যাঁদের WeChat, Alipay বা National Anti-Fraud Center অ্যাপ দরকার, তাঁদের জন্য। অফিস প্রোফাইলে এগুলো আপনার ব্যক্তিগত পরিচিতি, ছবি বা অ্যাপ দেখতে পারে না। প্যাকটি এদের পরিচিতি ও লোকেশনের অনুমতি প্রত্যাখ্যান করে, ব্যবহারের পরে Alipay ফ্রিজ করে, আর প্রতারণা-বিরোধী অ্যাপটি ইনস্টল রেখেও ঘুম পাড়িয়ে রাখে: ফ্রিজ করা, অবিশ্বস্ত হিসেবে ধরা, সব অনুমতি প্রত্যাখ্যাত। দেখানোর দরকার হলে কুইক সেটিংসের “অ্যাপ ১০ মিনিট দেখান” টাইল এটিকে দশ মিনিটের জন্য আনফ্রিজ করে।</string>
     <string name="guide_pack_cn_tile">কুইক সেটিংস থেকে প্রতারণা-বিরোধী অ্যাপটি দশ মিনিটের জন্য আনফ্রিজ করুন</string>
     <string name="guide_pack_ir">ইরান</string>
     <string name="guide_pack_ir_desc">Eitaa, Bale ও Rubika, আপনার ব্যক্তিগত ডেটা থেকে দূরে</string>
@@ -161,7 +161,7 @@
     <string name="guide_role_service">বেশিরভাগ অনুমতি প্রত্যাখ্যাত; বেরোনোর ৫ মিনিট পরে ফ্রিজ</string>
     <string name="guide_role_store">সব অনুমতি প্রত্যাখ্যাত; বেরোনোর ৫ মিনিট পরে ফ্রিজ</string>
     <string name="guide_role_id">ক্যামেরা ও NFC থাকে, বাকি প্রত্যাখ্যাত; বেরোনোর ৫ মিনিট পরে ফ্রিজ</string>
-    <string name="guide_role_inert">আছে কিন্তু নিষ্ক্রিয়: ফ্রিজ করা, কোয়ারেন্টাইনে, সব অনুমতি প্রত্যাখ্যাত</string>
+    <string name="guide_role_inert">ইনস্টল করা কিন্তু ঘুমিয়ে থাকে: ফ্রিজ করা, অবিশ্বস্ত হিসেবে ধরা, সব অনুমতি প্রত্যাখ্যাত</string>
     <string name="guide_role_travel">লোকেশন থাকে, পরিচিতি প্রত্যাখ্যাত; ভ্রমণ শুরু না হওয়া পর্যন্ত ঘুমিয়ে থাকে</string>
 
     <string name="guide_pack_apps">অ্যাপ</string>
@@ -196,7 +196,7 @@
     </plurals>
     <string name="guide_pack_undo">প্যাক ফিরিয়ে নিন</string>
     <string name="guide_pack_undo_desc">অনুমতি ফিরিয়ে দিন আর আগের মতো ফ্রিজ করুন</string>
-    <string name="guide_pack_undo_confirm">প্যাকের অ্যাপগুলো তাদের অনুমতি ফিরে পাবে (আবার চাইতে পারবে), কোয়ারেন্টাইন থেকে বেরোবে আর আগের মতোই ফ্রিজ হবে। ফিরিয়ে নেবেন?</string>
+    <string name="guide_pack_undo_confirm">প্যাকের অ্যাপগুলো তাদের অনুমতি ফিরে পাবে (আবার চাইতে পারবে), এগুলোকে আর অবিশ্বস্ত হিসেবে ধরা হবে না, আর আগের মতোই ফ্রিজ হবে। ফিরিয়ে নেবেন?</string>
     <string name="guide_pack_undo_yes">ফিরিয়ে নিন</string>
     <string name="guide_pack_undone_none">ফিরিয়ে নেওয়া হয়েছে। প্যাকের কোনো অ্যাপ এখন অফিস প্রোফাইলে নেই।</string>
     <plurals name="guide_pack_undone">

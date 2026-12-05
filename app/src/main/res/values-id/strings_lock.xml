@@ -35,6 +35,7 @@
     <string name="lockplus_locked">Profil kerja terkunci</string>
     <string name="lockplus_need_own_title">Profil kerja perlu kunci sendiri</string>
     <string name="lockplus_need_own_text">Ini hanya berfungsi selama profil kerja punya kunci sendiri. Dengan \"satu kunci\", Android akan menerapkannya ke layar kunci ponsel (misalnya, mengunci seluruh ponsel). Setel kunci kerja dulu?</string>
+    <string name="lockplus_need_own_why">Selama profil kerja memakai kunci yang sama dengan ponsel, atau tidak punya kunci, Android akan menerapkan setelan ini ke layar kunci ponsel (misalnya, mengunci seluruh ponsel). \"Atur PIN kerja\" di bagian atas halaman ini memberi profil kerja kuncinya sendiri.</string>
     <string name="lockplus_need_own_yes">Setel kunci kerja</string>
     <string name="lockplus_need_android9">Ini memerlukan Android 9 atau yang lebih baru: versi lama tidak memberi tahu aplikasi apakah profil kerja punya kunci sendiri.</string>
     <string name="lockplus_choice_off">Nonaktif</string>
@@ -52,7 +53,7 @@
     <string name="lockplus_leave_access">Beri Shelter akses penggunaan</string>
     <string name="lockplus_leave_access_desc">Diperlukan di profil kerja untuk tahu kapan Anda keluar dari aplikasinya</string>
     <string name="lockplus_leave_access_why">Untuk mengunci profil kerja saat Anda keluar dari aplikasinya, Shelter di dalam profil kerja memerlukan akses penggunaan: dengan itu Shelter tahu aplikasi mana yang tampil di layar. Aktifkan untuk Shelter (yang berlencana kerja).</string>
-    <string name="lockplus_auto_desc">\"Tak dipakai\" memakai timer Android sendiri dan tidak perlu apa-apa lagi. \"Saat saya keluar\" memakai pemantau aplikasi kerja Shelter, yang menampilkan notifikasi kecil selama berjalan; mematikan layar juga dihitung sebagai keluar. Layar Shelter sendiri tidak dihitung sebagai aplikasi kerja.</string>
+    <string name="lockplus_auto_desc">\"Kunci setelah beberapa waktu tak dipakai\" memakai timer Android sendiri dan tidak perlu apa-apa lagi. \"Kunci saat saya keluar dari aplikasi kerja\" memakai pemantau aplikasi kerja Shelter, yang menampilkan notifikasi kecil selama berjalan; mematikan layar juga dihitung sebagai keluar. Layar Shelter sendiri tidak dihitung sebagai aplikasi kerja.</string>
 
     <string name="lockplus_section_cold">Kunci total</string>
     <string name="lockplus_cold_now">Kunci total sekarang</string>

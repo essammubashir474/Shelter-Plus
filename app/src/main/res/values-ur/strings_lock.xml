@@ -34,6 +34,7 @@
     <string name="lockplus_locked">دفتری پروفائل لاک ہو گئی</string>
     <string name="lockplus_need_own_title">دفتری پروفائل کا اپنا لاک ہونا چاہیے</string>
     <string name="lockplus_need_own_text">یہ صرف تب کام کرتا ہے جب دفتری پروفائل کا اپنا لاک ہو۔ “ایک لاک” کے ساتھ Android اسے فون کی لاک اسکرین پر لاگو کر دے گا (مثلاً پورا فون لاک کر دے گا)۔ پہلے دفتری لاک رکھیں؟</string>
+    <string name="lockplus_need_own_why">جب تک دفتری پروفائل فون والا ہی لاک استعمال کرتی ہے، یا اس کا کوئی لاک نہیں ہے، Android یہ ترتیبات فون کی لاک اسکرین پر لاگو کر دے گا (مثلاً پورا فون لاک کر دے گا)۔ اس صفحے کے اوپر “PIN رکھیں” کا بٹن دفتری پروفائل کو اس کا اپنا لاک دیتا ہے۔</string>
     <string name="lockplus_need_own_yes">دفتری لاک رکھیں</string>
     <string name="lockplus_need_android9">اس کے لیے Android 9 یا اس کے بعد کا ورژن درکار ہے: پرانے ورژن ایپس کو نہیں بتاتے کہ دفتری پروفائل کا اپنا لاک ہے یا نہیں۔</string>
     <string name="lockplus_choice_off">بند</string>
@@ -51,7 +52,7 @@
     <string name="lockplus_leave_access">استعمال تک رسائی Shelter کو دیں</string>
     <string name="lockplus_leave_access_desc">دفتری پروفائل میں ضروری، تاکہ پتا چلے کہ آپ اس کی ایپس کب چھوڑتے ہیں</string>
     <string name="lockplus_leave_access_why">جب آپ دفتری پروفائل کی ایپس چھوڑیں تو اسے لاک کرنے کے لیے دفتری پروفائل کے اندر والے Shelter کو استعمال تک رسائی چاہیے: اس سے پتا چلتا ہے کہ اسکرین پر کون سی ایپ ہے۔ اسے Shelter (دفتری بیج والے) کے لیے آن کریں۔</string>
-    <string name="lockplus_auto_desc">“استعمال نہ ہونے پر” Android کا اپنا ٹائمر ہے اور اسے کچھ اور نہیں چاہیے۔ “چھوڑنے پر” Shelter کا دفتری ایپس والا نگران استعمال کرتا ہے، جو چلتے وقت ایک چھوٹی اطلاع دکھاتا ہے؛ اسکرین بند کرنا بھی چھوڑنا گنا جاتا ہے۔ Shelter کی اپنی اسکرینیں دفتری ایپس میں نہیں گنی جاتیں۔</string>
+    <string name="lockplus_auto_desc">“کچھ دیر استعمال نہ ہونے پر لاک کریں” Android کا اپنا ٹائمر ہے اور اسے کچھ اور نہیں چاہیے۔ “دفتری ایپس چھوڑنے پر لاک کریں” Shelter کا دفتری ایپس والا نگران استعمال کرتا ہے، جو چلتے وقت ایک چھوٹی اطلاع دکھاتا ہے؛ اسکرین بند کرنا بھی چھوڑنا گنا جاتا ہے۔ Shelter کی اپنی اسکرینیں دفتری ایپس میں نہیں گنی جاتیں۔</string>
 
     <string name="lockplus_section_cold">گہرا لاک</string>
     <string name="lockplus_cold_now">ابھی گہرا لاک کریں</string>

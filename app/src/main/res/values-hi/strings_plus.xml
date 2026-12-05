@@ -230,7 +230,7 @@
     <string name="trackers_stats">एनालिटिक्स और प्रोफ़ाइलिंग: %1$s</string>
     <string name="trackers_crash">क्रैश रिपोर्ट: %1$s</string>
     <string name="trackers_next">आप क्या कर सकते हैं</string>
-    <string name="trackers_next_desc">ज़्यादा ट्रैकर वाले ऐप को अपने बिना भरोसे वाले ऐप में जोड़ें (क्वारंटीन उसे अलग कर देता है), उसे सिर्फ़ खुला होने पर इंटरनेट दें, या “इंटरनेट और विज्ञापन” पेज पर विज्ञापन और ट्रैकर फ़िल्टर चालू करें।</string>
+    <string name="trackers_next_desc">ज़्यादा ट्रैकर वाले ऐप को अपने बिना भरोसे वाले ऐप में जोड़ें, उसे सिर्फ़ खुला होने पर इंटरनेट दें, या “इंटरनेट और विज्ञापन” पेज पर विज्ञापन और ट्रैकर फ़िल्टर चालू करें।</string>
 
     <string name="apk_check_not_apk">यह Android ऐप (APK) फ़ाइल नहीं है।</string>
     <string name="apk_check_app">%1$s\n%2$s, वर्शन %3$s</string>
@@ -656,7 +656,7 @@
 
     <!-- Help -->
     <string name="hub_tip">टिप: %1$s</string>
-    <string name="help_intro">Shelter Plus कैसे काम करता है, आसान शब्दों में।</string>
+    <string name="help_intro">Shelter Plus कैसे काम करता है।</string>
     <string name="help_start">शुरुआत</string>
     <string name="help_tabs">तीन टैब</string>
     <string name="help_tabs_desc">मुख्य, Shelter और Plus</string>
@@ -922,7 +922,7 @@
     <string name="hub_lockplus">लॉक और रोकना</string>
     <string name="hub_lockplus_desc">ऑटो लॉक, ज़्यादा मज़बूत वर्क लॉक, रोकना, PIN रिकवरी कोड</string>
     <string name="hub_safety">आपात स्थिति</string>
-    <string name="hub_safety_desc">बॉर्डर मोड, पैनिक बटन, चोरी पर ट्रिगर, दबाव कोड</string>
+    <string name="hub_safety_desc">बॉर्डर मोड, पैनिक बटन, चोरी और ज़ब्ती, आपात कोड</string>
     <string name="hub_exposure">कौन झांक सकता है</string>
     <string name="hub_exposure_desc">स्पाइवेयर अलर्ट, स्कैम कवच, कीबोर्ड और AI कवच</string>
     <string name="hub_life">रोज़मर्रा की मदद</string>

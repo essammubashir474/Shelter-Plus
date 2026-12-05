@@ -230,7 +230,7 @@
     <string name="trackers_stats">Analiz ve profilleme: %1$s</string>
     <string name="trackers_crash">Çökme raporları: %1$s</string>
     <string name="trackers_next">Neler yapabilirsiniz</string>
-    <string name="trackers_next_desc">İzleyicilerle dolu bir uygulamayı güvenilmez uygulamalarınıza ekleyin (karantina onu duvarın ardına alır), ona yalnızca açıkken internet verin veya İnternet ve reklamlar sayfasında reklam ve izleyici filtresini açın.</string>
+    <string name="trackers_next_desc">İzleyicilerle dolu bir uygulamayı güvenilmez uygulamalarınıza ekleyin, ona yalnızca açıkken internet verin veya İnternet ve reklamlar sayfasında reklam ve izleyici filtresini açın.</string>
 
     <string name="apk_check_not_apk">Bu bir Android uygulama (APK) dosyası değil.</string>
     <string name="apk_check_app">%1$s\n%2$s, sürüm %3$s</string>
@@ -659,7 +659,7 @@
 
     <!-- Help -->
     <string name="hub_tip">İpucu: %1$s</string>
-    <string name="help_intro">Shelter Plus nasıl çalışır, sade bir dille.</string>
+    <string name="help_intro">Shelter Plus nasıl çalışır.</string>
     <string name="help_start">Başlarken</string>
     <string name="help_tabs">Üç sekme</string>
     <string name="help_tabs_desc">Ana Profil, İş Profili ve Plus</string>
@@ -919,7 +919,7 @@
     <string name="hub_lockplus">Kilit ve duraklatma</string>
     <string name="hub_lockplus_desc">Otomatik kilit, daha güçlü iş kilidi, duraklatma, PIN kurtarma kodu</string>
     <string name="hub_safety">Acil durumlar</string>
-    <string name="hub_safety_desc">Sınır modu, panik düğmesi, hırsızlık tetikleyicileri, zorlama kodu</string>
+    <string name="hub_safety_desc">Sınır modu, panik düğmesi, hırsızlık ve el koyma, acil durum kodu</string>
     <string name="hub_exposure">Kim içeri bakabilir</string>
     <string name="hub_exposure_desc">Casus yazılım uyarısı, dolandırıcılık, klavye ve yapay zekâ kalkanları</string>
     <string name="hub_life">Gündelik yardımcılar</string>

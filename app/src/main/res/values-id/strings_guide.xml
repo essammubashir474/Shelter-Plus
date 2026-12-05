@@ -76,7 +76,7 @@
     <string name="guide_step_battery">Biarkan tetap berjalan</string>
     <string name="guide_step_battery_desc">Agar pesan tiba tepat waktu</string>
     <string name="guide_step_quarantine">Isolasi aplikasi</string>
-    <string name="guide_step_quarantine_desc">Karantina: izin ditolak, internet hanya saat terbuka, dibekukan saat Anda keluar</string>
+    <string name="guide_step_quarantine_desc">Aplikasi tak tepercaya: izin ditolak, internet hanya saat terbuka, dibekukan saat Anda keluar</string>
     <string name="guide_step_quarantine_desc_short">Tanpa izin, dan online hanya saat terbuka</string>
     <string name="guide_step_strict">Awal ketat untuk aplikasi baru</string>
     <string name="guide_step_strict_desc">Aplikasi baru mulai dengan kamera, mikrofon, lokasi, dan kontak ditolak</string>
@@ -134,7 +134,7 @@
     <string name="guide_pack_cn">Tiongkok</string>
     <string name="guide_pack_cn_desc">WeChat, Alipay, dan aplikasi antipenipuan, tanpa akses ke data Anda</string>
     <string name="guide_pack_cn_antifraud_app">Aplikasi antipenipuan (National Anti-Fraud Center)</string>
-    <string name="guide_pack_cn_text">Untuk orang yang memerlukan WeChat, Alipay, atau aplikasi National Anti-Fraud Center. Di profil kerja, aplikasi ini tidak bisa melihat kontak, foto, atau aplikasi pribadi Anda. Paket ini menolak akses kontak dan lokasi, membekukan Alipay setelah dipakai, dan membiarkan aplikasi antipenipuan tetap terpasang tetapi tidak aktif: dibekukan, dalam karantina, semua izin ditolak. Kotak \"Tampilkan aplikasi 10 mnt\" di Setelan Cepat mencairkannya selama sepuluh menit saat Anda perlu menunjukkannya.</string>
+    <string name="guide_pack_cn_text">Untuk orang yang memerlukan WeChat, Alipay, atau aplikasi National Anti-Fraud Center. Di profil kerja, aplikasi ini tidak bisa melihat kontak, foto, atau aplikasi pribadi Anda. Paket ini menolak akses kontak dan lokasi, membekukan Alipay setelah dipakai, dan membiarkan aplikasi antipenipuan tetap terpasang tetapi tidur: dibekukan, dianggap tak tepercaya, semua izin ditolak. Kotak \"Tampilkan aplikasi 10 mnt\" di Setelan Cepat mencairkannya selama sepuluh menit saat Anda perlu menunjukkannya.</string>
     <string name="guide_pack_cn_tile">Cairkan aplikasi antipenipuan selama sepuluh menit dari Setelan Cepat</string>
     <string name="guide_pack_ir">Iran</string>
     <string name="guide_pack_ir_desc">Eitaa, Bale, dan Rubika, jauh dari data pribadi Anda</string>
@@ -156,7 +156,7 @@
     <string name="guide_role_service">Sebagian besar izin ditolak; dibekukan 5 menit setelah Anda keluar</string>
     <string name="guide_role_store">Semua izin ditolak; dibekukan 5 menit setelah Anda keluar</string>
     <string name="guide_role_id">Kamera dan NFC diizinkan, sisanya ditolak; dibekukan 5 menit setelah Anda keluar</string>
-    <string name="guide_role_inert">Ada tetapi tidak aktif: dibekukan, dalam karantina, semua izin ditolak</string>
+    <string name="guide_role_inert">Terpasang tetapi tidur: dibekukan, dianggap tak tepercaya, semua izin ditolak</string>
     <string name="guide_role_travel">Lokasi diizinkan, kontak ditolak; tidur sampai perjalanan dimulai</string>
 
     <string name="guide_pack_apps">Aplikasi</string>
@@ -189,7 +189,7 @@
     </plurals>
     <string name="guide_pack_undo">Batalkan paket</string>
     <string name="guide_pack_undo_desc">Kembalikan izin dan pembekuan seperti sebelumnya</string>
-    <string name="guide_pack_undo_confirm">Aplikasi paket ini mendapatkan kembali izinnya (bisa memintanya lagi), keluar dari karantina, dan dibekukan seperti sebelumnya. Batalkan?</string>
+    <string name="guide_pack_undo_confirm">Aplikasi paket ini mendapatkan kembali izinnya (bisa memintanya lagi), tidak lagi dianggap tak tepercaya, dan dibekukan seperti sebelumnya. Batalkan?</string>
     <string name="guide_pack_undo_yes">Batalkan</string>
     <string name="guide_pack_undone_none">Dibatalkan. Tidak ada aplikasi paket ini di profil kerja sekarang.</string>
     <plurals name="guide_pack_undone">

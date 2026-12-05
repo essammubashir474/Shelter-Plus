@@ -34,6 +34,7 @@
     <string name="lockplus_locked">İş profili kilitlendi</string>
     <string name="lockplus_need_own_title">İş profilinin ayrı bir kilidi olmalı</string>
     <string name="lockplus_need_own_text">Bu yalnızca iş profilinin ayrı bir kilidi varken çalışır. \"Tek kilit\" ile Android bunu telefonun kilit ekranına uygular (örneğin tüm telefonu kilitler). Önce bir iş kilidi ayarlansın mı?</string>
+    <string name="lockplus_need_own_why">İş profili telefonla aynı kilidi kullandığı veya hiç kilidi olmadığı sürece Android bu ayarları telefonun kilit ekranına uygular (örneğin tüm telefonu kilitler). Bu sayfanın en üstündeki \"PIN ayarla\" düğmesi iş profiline ayrı bir kilit verir.</string>
     <string name="lockplus_need_own_yes">İş kilidi ayarla</string>
     <string name="lockplus_need_android9">Bu, Android 9 veya üstünü gerektirir: eski sürümler, iş profilinin ayrı bir kilidi olup olmadığını uygulamalara söylemez.</string>
     <string name="lockplus_choice_off">Kapalı</string>
@@ -51,7 +52,7 @@
     <string name="lockplus_leave_access">Shelter\'a kullanım erişimi verin</string>
     <string name="lockplus_leave_access_desc">İş profilinde, uygulamalarından ne zaman çıktığınızı görmek için gerekli</string>
     <string name="lockplus_leave_access_why">İş profilini, uygulamalarından çıktığınızda kilitlemek için iş profilindeki Shelter\'ın kullanım erişimi olmalı: bu, ekranda hangi uygulamanın olduğunu gösterir. Bunu Shelter (iş rozetli olan) için açın.</string>
-    <string name="lockplus_auto_desc">\"Kullanılmayınca\", Android\'in kendi zamanlayıcısıdır ve başka bir şey gerektirmez. \"Çıkınca\", Shelter\'ın iş uygulaması gözcüsünü kullanır; gözcü çalışırken küçük bir bildirim gösterir. Ekranı kapatmak da çıkmak sayılır. Shelter\'ın kendi ekranları iş uygulaması sayılmaz.</string>
+    <string name="lockplus_auto_desc">\"Bir süre kullanılmayınca kilitle\", Android\'in kendi zamanlayıcısıdır ve başka bir şey gerektirmez. \"İş uygulamalarından çıkınca kilitle\", Shelter\'ın iş uygulaması gözcüsünü kullanır; gözcü çalışırken küçük bir bildirim gösterir. Ekranı kapatmak da çıkmak sayılır. Shelter\'ın kendi ekranları iş uygulaması sayılmaz.</string>
 
     <string name="lockplus_section_cold">Derin kilit</string>
     <string name="lockplus_cold_now">Şimdi derin kilitle</string>

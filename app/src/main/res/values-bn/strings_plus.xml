@@ -243,7 +243,7 @@
     <string name="trackers_next">আপনি যা করতে পারেন</string>
     <string name="trackers_next_status">অ্যাপ আলাদা রাখুন, ইন্টারনেট কাটুন, বিজ্ঞাপন ব্লক করুন</string>
     <string name="trackers_not_checked">পরীক্ষা করা যায়নি: %1$s</string>
-    <string name="trackers_next_desc">বেশি ট্র্যাকারওয়ালা অ্যাপকে আপনার অবিশ্বস্ত অ্যাপে যোগ করুন (কোয়ারেন্টাইন এটিকে আলাদা করে রাখে), শুধু খোলা থাকলে ইন্টারনেট দিন, অথবা ইন্টারনেট ও বিজ্ঞাপন পেজে বিজ্ঞাপন ও ট্র্যাকার ফিল্টার চালু করুন।</string>
+    <string name="trackers_next_desc">বেশি ট্র্যাকারওয়ালা অ্যাপকে আপনার অবিশ্বস্ত অ্যাপে যোগ করুন, শুধু খোলা থাকলে ইন্টারনেট দিন, অথবা ইন্টারনেট ও বিজ্ঞাপন পেজে বিজ্ঞাপন ও ট্র্যাকার ফিল্টার চালু করুন।</string>
 
     <string name="apk_check_not_apk">এটি কোনো Android অ্যাপ (APK) ফাইল নয়।</string>
     <string name="apk_check_app">%1$s\n%2$s, সংস্করণ %3$s</string>
@@ -692,7 +692,7 @@
 
     <!-- Help -->
     <string name="hub_tip">টিপ: %1$s</string>
-    <string name="help_intro">Shelter Plus কীভাবে কাজ করে, সহজ কথায়।</string>
+    <string name="help_intro">Shelter Plus কীভাবে কাজ করে।</string>
     <string name="help_start">শুরু করা</string>
     <string name="help_tabs">তিনটি ট্যাব</string>
     <string name="help_tabs_desc">প্রধান, Shelter ও Plus</string>
@@ -967,7 +967,7 @@
     <string name="hub_lockplus">লক ও পজ</string>
     <string name="hub_lockplus_desc">অটো-লক, আরও শক্ত অফিস লক, পজ, PIN-এর রিকভারি কোড</string>
     <string name="hub_safety">জরুরি অবস্থা</string>
-    <string name="hub_safety_desc">সীমান্ত মোড, প্যানিক বোতাম, চুরির ট্রিগার, চাপের কোড</string>
+    <string name="hub_safety_desc">সীমান্ত মোড, প্যানিক বোতাম, চুরি ও জব্দ, জরুরি কোড</string>
     <string name="hub_exposure">কে ভেতরে দেখতে পায়</string>
     <string name="hub_exposure_desc">স্পাইওয়্যার সতর্কতা, প্রতারণা-ঢাল, কীবোর্ড ও AI-এর ঢাল</string>
     <string name="hub_life">দৈনন্দিন সহায়তা</string>

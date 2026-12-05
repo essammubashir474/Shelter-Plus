@@ -34,6 +34,7 @@
     <string name="lockplus_locked">वर्क प्रोफ़ाइल लॉक हो गई</string>
     <string name="lockplus_need_own_title">वर्क प्रोफ़ाइल का अपना लॉक होना चाहिए</string>
     <string name="lockplus_need_own_text">यह सिर्फ़ तभी काम करता है जब वर्क प्रोफ़ाइल का अपना लॉक हो। “एक लॉक” होने पर Android इसे फ़ोन की लॉक स्क्रीन पर लागू कर देगा (जैसे पूरा फ़ोन लॉक कर देगा)। पहले वर्क लॉक सेट करें?</string>
+    <string name="lockplus_need_own_why">जब तक वर्क प्रोफ़ाइल फ़ोन वाला ही लॉक इस्तेमाल करती है, या उस पर कोई लॉक नहीं है, Android ये सेटिंग फ़ोन की लॉक स्क्रीन पर लागू कर देगा (जैसे पूरा फ़ोन लॉक कर देगा)। इस पेज पर सबसे ऊपर “वर्क PIN बनाएं” बटन वर्क प्रोफ़ाइल को उसका अपना लॉक देता है।</string>
     <string name="lockplus_need_own_yes">वर्क लॉक सेट करें</string>
     <string name="lockplus_need_android9">इसके लिए Android 9 या नया चाहिए: पुराने वर्शन ऐप को यह नहीं बताते कि वर्क प्रोफ़ाइल का अपना लॉक है या नहीं।</string>
     <string name="lockplus_choice_off">बंद</string>
@@ -51,7 +52,7 @@
     <string name="lockplus_leave_access">Shelter को यूसेज ऐक्सेस दें</string>
     <string name="lockplus_leave_access_desc">वर्क प्रोफ़ाइल में चाहिए, ताकि पता चले कि आपने उसके ऐप कब छोड़े</string>
     <string name="lockplus_leave_access_why">ऐप छोड़ने पर वर्क प्रोफ़ाइल लॉक करने के लिए वर्क प्रोफ़ाइल के अंदर वाले Shelter को यूसेज ऐक्सेस चाहिए: इससे पता चलता है कि कौन-सा ऐप स्क्रीन पर है। इसे Shelter (वर्क बैज वाले) के लिए चालू करें।</string>
-    <string name="lockplus_auto_desc">“इस्तेमाल न होने पर” Android का अपना टाइमर है और इसे कुछ और नहीं चाहिए। “छोड़ने पर” Shelter की उस सेवा से चलता है जो वर्क ऐप पर नज़र रखती है; चलते समय वह एक छोटी सूचना दिखाती है। स्क्रीन बंद करना भी छोड़ना गिना जाता है। Shelter की अपनी स्क्रीन वर्क ऐप नहीं गिनी जातीं।</string>
+    <string name="lockplus_auto_desc">“कुछ देर इस्तेमाल न होने पर लॉक करें” Android का अपना टाइमर है और इसे कुछ और नहीं चाहिए। “वर्क ऐप छोड़ने पर लॉक करें” Shelter की उस सेवा से चलता है जो वर्क ऐप पर नज़र रखती है; चलते समय वह एक छोटी सूचना दिखाती है। स्क्रीन बंद करना भी छोड़ना गिना जाता है। Shelter की अपनी स्क्रीन वर्क ऐप नहीं गिनी जातीं।</string>
 
     <string name="lockplus_section_cold">गहरा लॉक</string>
     <string name="lockplus_cold_now">अभी गहरा लॉक करें</string>
