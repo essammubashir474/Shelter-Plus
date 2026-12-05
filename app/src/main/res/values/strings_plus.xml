@@ -497,9 +497,9 @@
 
     <!-- Lists -->
     <string name="list_banner_ok">Got it</string>
-    <string name="list_banner_main">Your personal apps. Tap one to put a copy in the work profile, or for more.</string>
-    <string name="list_banner_work">Apps in the work profile (the ones with the briefcase badge). Tap one to freeze, open or manage it.</string>
-    <string name="list_banner_work_swipe">Apps in the work profile (the ones with the briefcase badge). Tap one for its options; swipe left to freeze or unfreeze, right to open it.</string>
+    <string name="list_banner_main">Your personal apps. Tap one to copy it to the work profile or see more options.</string>
+    <string name="list_banner_work">Apps in your work profile. Tap one for options.</string>
+    <string name="list_banner_work_swipe">Apps in your work profile. Tap one for options. Swipe left to freeze or unfreeze it. Swipe right to open it.</string>
     <string name="swipe_open">Open</string>
     <string name="swipe_freeze">Freeze</string>
     <string name="swipe_unfreeze">Unfreeze</string>
