@@ -1,6 +1,9 @@
 package net.typeblog.shelter.plus;
 
 import android.app.Notification;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
@@ -13,6 +16,55 @@ import net.typeblog.shelter.util.Utility;
 public class CodeRelayService extends NotificationListenerService {
     private String mLastCode = null;
     private long mLastTime = 0;
+
+    // Android has bound this listener (in this process)
+    static volatile boolean sConnected = false;
+
+    @Override
+    public void onListenerConnected() {
+        super.onListenerConnected();
+        sConnected = true;
+    }
+
+    @Override
+    public void onListenerDisconnected() {
+        sConnected = false;
+        super.onListenerDisconnected();
+    }
+
+    // After a restart Android does not always bind this listener again (seen on Android 16, as
+    // with the work profile's WorkNotificationService), and then no code reaches the work side
+    // until Shelter is updated or its access is given again. Asking for a rebind, and turning the
+    // component off and on again, makes Android bind it. Personal side only, only when the code
+    // relay is on, access is granted and the listener is not connected.
+    public static void rebindIfLost(Context context) {
+        if (sConnected || !wanted(context)) return;
+        ComponentName me = new ComponentName(context, CodeRelayService.class);
+        try {
+            NotificationListenerService.requestRebind(me);
+        } catch (RuntimeException e) {
+            DebugLog.d("Code relay: requestRebind failed: " + e);
+        }
+        PackageManager pm = context.getPackageManager();
+        try {
+            pm.setComponentEnabledSetting(me, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+            pm.setComponentEnabledSetting(me, PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP);
+            DebugLog.d("Code relay: the listener was not bound after the start, asked Android to bind it again");
+        } catch (RuntimeException e) {
+            DebugLog.e("Code relay: could not ask Android to bind the listener again", e);
+        }
+    }
+
+    // Whether this listener has anything to do here: personal side, code relay on, access
+    // granted. Quick (BootReceiver asks before it waits for Android).
+    public static boolean wanted(Context context) {
+        try {
+            return !Utility.isProfileOwner(context) && CodeRelay.enabled() && CodeRelay.hasAccess(context);
+        } catch (RuntimeException e) {
+            DebugLog.e("Code relay: could not check the listener", e);
+            return false;
+        }
+    }
 
     @Override
     public void onNotificationPosted(StatusBarNotification sbn) {

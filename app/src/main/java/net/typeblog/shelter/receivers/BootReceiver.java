@@ -28,9 +28,11 @@ public class BootReceiver extends BroadcastReceiver {
             }
             // Alarms do not survive a restart; this also handles "freeze after a restart"
             net.typeblog.shelter.util.FreezeAutomation.onBoot(context, Intent.ACTION_BOOT_COMPLETED.equals(action));
-            if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
+            if (Intent.ACTION_BOOT_COMPLETED.equals(action)
+                    && net.typeblog.shelter.plus.WorkNotificationService.wanted(context)) {
                 // The work notification listener, if Android did not bind it again by itself.
-                // Wait a little first: Android may still be binding it.
+                // Wait a little first: Android may still be binding it. (Holding the broadcast
+                // keeps the next apps waiting for it: only when the listener has access.)
                 PendingResult pending = goAsync();
                 Context app = context.getApplicationContext();
                 new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
@@ -44,6 +46,22 @@ public class BootReceiver extends BroadcastReceiver {
         } else {
             // Shelter Plus in the main profile: the daily update check (if switched on)
             net.typeblog.shelter.plus.PlusReceiver.rescheduleAll(context);
+            if (Intent.ACTION_BOOT_COMPLETED.equals(action)
+                    && net.typeblog.shelter.plus.CodeRelayService.wanted(context)) {
+                // The verification codes listener, if Android did not bind it again by itself
+                // (the same remedy as for the work notification listener above). Wait a little
+                // first: Android may still be binding it. Only when the code relay is on and has
+                // access: holding the broadcast keeps every app after Shelter waiting for it.
+                PendingResult pending = goAsync();
+                Context app = context.getApplicationContext();
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                    try {
+                        net.typeblog.shelter.plus.CodeRelayService.rebindIfLost(app);
+                    } finally {
+                        pending.finish();
+                    }
+                }, 20_000);
+            }
         }
     }
 }

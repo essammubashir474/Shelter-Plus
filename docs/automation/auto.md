@@ -408,7 +408,7 @@ NFC tags are read by the phone's NFC service, which hands them to the apps of th
 |---|---|---|---|
 | `on` | boolean | no | `true` lets tags reach work apps, `false` stops it. Leave out to only read the switch. |
 
-**Returns:** `on` (boolean: the switch now). Error *on must be true or false* for anything else.
+**Returns:** `on` (boolean: the switch now). Error *on must be true or false* for anything else. On a phone without NFC, `on=true` is refused with *This phone has no NFC.* (`ok=false`; `on` still tells the switch as it is); `on=false` and reading still work.
 **Access:** normal to read or to switch off; switching on (`on` anything but `false`) needs "delete or expose data", because it lets something from outside into the work profile.
 
 ```sh

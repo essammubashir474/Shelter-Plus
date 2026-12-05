@@ -295,6 +295,7 @@
     <string name="life_p_reached_desc">It is paused until midnight.</string>
     <string name="life_p_needs_shizuku">Shizuku is needed for personal apps: start Shizuku and allow Shelter</string>
     <string name="life_p_protected">This app is never paused (Shelter, Shizuku, Settings, phone, messages or home screen)</string>
+    <string name="life_p_bed_all_protected">None of these apps can be paused at bedtime (Shelter, Shizuku, Settings, phone, messages and home screen apps never are). Nothing was changed.</string>
 
     <!-- Assisted space -->
     <string name="life_assisted">Older relatives: assisted space</string>

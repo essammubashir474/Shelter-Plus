@@ -460,6 +460,13 @@ public final class FeatAuto extends FeatureGroup {
                 // Without "on": only the answer
                 if (args.containsKey("on")) {
                     if (!(args.get("on") instanceof Boolean)) return PlusCommands.error("on must be true or false");
+                    // Nothing to let in on a phone without NFC (switching off still works)
+                    if (args.getBoolean("on") && !context.getPackageManager().hasSystemFeature(
+                            android.content.pm.PackageManager.FEATURE_NFC)) {
+                        Bundle r = PlusCommands.error(context.getString(net.typeblog.shelter.R.string.auto_nfc_none));
+                        r.putBoolean("on", Plus.store().getBoolean(PREF_NFC, false));
+                        return r;
+                    }
                     return setNfc(context, args.getBoolean("on"));
                 }
                 Bundle r = PlusCommands.ok();

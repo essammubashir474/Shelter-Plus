@@ -127,21 +127,76 @@ public final class Quarantine {
         return groups;
     }
 
+    // Groups of which the app asked for at least one permission that is refused right now
+    static Set<String> refusedNow(Context context, String pkg, Set<String> groups) {
+        Set<String> out = new HashSet<>();
+        DevicePolicyManager dpm = Plus.dpm(context);
+        ComponentName admin = Plus.admin(context);
+        Set<String> requested = Plus.setOf(requested(context, pkg));
+        for (String g : groups) {
+            String[] perms = GROUPS.get(g);
+            if (perms == null) continue;
+            for (String perm : perms) {
+                if (!requested.contains(perm)) continue;
+                try {
+                    if (dpm.getPermissionGrantState(admin, pkg, perm) == DevicePolicyManager.PERMISSION_GRANT_STATE_DENIED) {
+                        out.add(g);
+                        break;
+                    }
+                } catch (RuntimeException e) {
+                    // Unknown on this phone
+                }
+            }
+        }
+        return out;
+    }
+
     // Bring one app in line with all rules: refuse what is refused, give back what is not
     static void enforce(Context context, String pkg) {
         Set<String> denied = deniedGroupsFor(pkg);
         Set<String> allowed = new HashSet<>(GROUPS.keySet());
         allowed.removeAll(denied);
-        setGroups(context, pkg, Plus.toArray(denied), true);
         // Only hand back what one of our rules took; a refusal set elsewhere stays
         Set<String> ours = Plus.getSet("plus_touched_" + pkg);
+        // Refused already, and not by a rule of ours: by the user, by strict start or by the
+        // template for new apps. A rule that refuses them too did not take them, so it must not
+        // hand them back when it is lifted (a profile-wide switch, quarantine).
+        Set<String> before = refusedNow(context, pkg, denied);
+        before.removeAll(ours);
+        setGroups(context, pkg, Plus.toArray(denied), true);
         Set<String> giveBack = new HashSet<>(allowed);
         giveBack.retainAll(ours);
         setGroups(context, pkg, Plus.toArray(giveBack), false);
         Set<String> touched = new HashSet<>(ours);
         touched.addAll(denied);
+        touched.removeAll(before);
         touched.removeAll(giveBack);
-        Plus.putSet("plus_touched_" + pkg, touched);
+        if (!touched.equals(ours)) Plus.putSet("plus_touched_" + pkg, touched);
+    }
+
+    // Once, in the work profile: strict start and the template used to mark their refusals as
+    // held by a rule of ours (plus_touched_), so enforce() handed them back. A group still marked
+    // that no rule holds can only be one of theirs (lifting a rule hands its groups back at once
+    // and unmarks them), or one given back already. Unmark those, so that they stay refused.
+    private static final String PREF_KEPT_V1 = "plus_strict_kept_v1";
+
+    static void keepOldStrictRefusals(Context context) {
+        if (!net.typeblog.shelter.util.Utility.isProfileOwner(context)) return;
+        if (Plus.store().getBoolean(PREF_KEPT_V1, false)) return;
+        Plus.store().setBoolean(PREF_KEPT_V1, true);
+        int kept = 0;
+        for (String key : new ArrayList<>(Plus.store().getAll().keySet())) {
+            if (!key.startsWith("plus_touched_")) continue;
+            String pkg = key.substring("plus_touched_".length());
+            Set<String> touched = Plus.getSet(key);
+            Set<String> loose = new HashSet<>(touched);
+            loose.removeAll(deniedGroupsFor(pkg));
+            if (loose.isEmpty()) continue;
+            touched.removeAll(loose);
+            Plus.putSet(key, touched);
+            kept++;
+        }
+        if (kept > 0) DebugLog.d("Strict start: kept the earlier refusals of " + kept + " app(s)");
     }
 
     static void enforceAll(Context context) {
@@ -158,13 +213,17 @@ public final class Quarantine {
             now.add(info.packageName);
             if (seen.contains(info.packageName)) continue;
             if (strict) {
-                setGroups(context, info.packageName, new String[]{"camera", "microphone", "location", "contacts"}, true);
+                // Refused the way the user would refuse them, not as a rule of ours: enforce()
+                // only hands back what a rule took (plus_touched_), so these stay refused when a
+                // profile-wide switch or quarantine changes later. The user gives them back
+                // one by one (plus.appGroup).
+                String[] strictGroups = {"camera", "microphone", "location", "contacts"};
+                setGroups(context, info.packageName, strictGroups, true);
                 Set<String> touched = Plus.getSet("plus_touched_" + info.packageName);
-                touched.add("camera");
-                touched.add("microphone");
-                touched.add("location");
-                touched.add("contacts");
-                Plus.putSet("plus_touched_" + info.packageName, touched);
+                // An app installed again may still have them from the last time
+                if (touched.removeAll(java.util.Arrays.asList(strictGroups))) {
+                    Plus.putSet("plus_touched_" + info.packageName, touched);
+                }
                 handled++;
             }
             // Profile-wide switches apply to new apps too

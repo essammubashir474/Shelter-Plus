@@ -132,6 +132,14 @@ You can mix the two styles: `command` and `request_id` as extras, the arguments 
 You do not have to wait for one answer before you send the next command: each request is handled
 on its own and gets its own answer. Answers can come back in another order than the commands went
 out (work-profile commands take longer), so give each a `request_id` when the order matters.
+No request is dropped: if Android hands a new request to a Shelter screen that is still busy with
+an earlier one (this can happen when the sending app does not start a new task), it waits there
+and runs once the earlier one is answered, in the order the requests came. A request that reaches
+the work profile while Shelter is busy there (for example while the main screen is starting) runs
+at once and is answered all the same (so when the work profile cannot be reached at all, Shelter
+waits up to about 6 seconds for such an answer before it says so). In the rare case that Shelter
+closes before a waiting request could run, that request is answered with `ok=false` and *Send it
+again*.
 
 **How arguments are built:**
 
@@ -375,6 +383,7 @@ How to read each entry:
 - **Access**: see [Setup and safety](#what-is-refused-and-when-shelter-asks-first).
 - Commands without a `main.` prefix run inside the work profile. If the work profile is paused or unreachable, they fail with *Shelter cannot reach the work profile right now. Close Shelter and open it again.* `main.` commands are answered by the personal side (`main.launch` and `main.group` then pass the work on to the work profile).
 - Errors from Android itself come back as text, for example `android.content.pm.PackageManager$NameNotFoundException: com.example.app` for an app that is not installed.
+- Settings for single apps are forgotten when the app is uninstalled from its profile, so they do not come back if it is installed again. In the work profile: quarantine, `fgNet`, incognito, disposable, the muted list, Auto Freeze rules (`setAppRule`) and pending freezes, daily limits, opens per day, `friction`, internet hours apps, the digest and after-hours apps, the update window's skipped apps, and the permission groups quarantine rules refused (an app installed again also counts as new for strict start and the template). On the personal side: limits and bedtime of personal apps. Frozen or paused apps are still installed and keep them. So do apps whose data Android kept: archived apps (Android 15 and later, archived from Settings or by the Play Store) and apps uninstalled with "keep app data". They get their settings back with their data when you restore or install them again. Lists the personal side keeps about work apps (the Auto Freeze list, app groups, modes, rules) are not changed. The first time this version starts, Shelter also clears, once, the settings of apps it finds no longer installed, left over from older versions.
 
 ### All commands at a glance
 
@@ -427,7 +436,7 @@ How to read each entry:
 | [`plus.vpnCheck`](#plusvpncheck) | Always-on VPN and lockdown state | normal |
 | [`plus.vpnLockdown`](#plusvpnlockdown) | Lockdown on/off for the always-on VPN | normal to switch on; switching off: delete/expose |
 | **Files and sync** | | |
-| [`setScreenshotSync`](#setscreenshotsync) | Screenshot sync, work side only | normal |
+| [`setScreenshotSync`](#setscreenshotsync) | Screenshot sync on or off (both sides) | normal |
 | [`getSyncOptions`](#getsyncoptions) | Sync options | normal |
 | [`setSyncOptions`](#setsyncoptions) | Recordings, extra folders, delete originals | delete/expose |
 | [`rescueFiles`](#rescuefiles) | Copy files out of the work profile | not usable |
@@ -1399,7 +1408,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `setScreenshotSync`
 
-Switch screenshot sync **on the work side only**. The personal side keeps its own copy of the setting (which decides whether pictures are accepted and whether the link is offered), and this command does not change it. **To switch screenshot sync from an automation app, use the older actions `SCREENSHOT_SYNC_ON`, `SCREENSHOT_SYNC_OFF` or `SCREENSHOT_SYNC_TOGGLE`** ([Older entry points](#older-entry-points)), which change both sides.
+Switch screenshot sync (**Sync Work Screenshots**) on or off. The setting is kept in both profiles: the work side copies the pictures, the personal side accepts them and offers the link. Once the work side has switched, the personal side follows, so both always say the same (as with the older actions `SCREENSHOT_SYNC_ON`, `SCREENSHOT_SYNC_OFF` and `SCREENSHOT_SYNC_TOGGLE`). If the work side fails, neither side changes. The link may only come up with the next request to Shelter.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -1742,7 +1751,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.quarantineSet`
 
-Put an app in quarantine, or let it out. A quarantined app is refused camera, microphone, location, contacts, phone, sms, nearby, sensors, activity and calendar; it only has internet while it is open; and it is frozen right after you leave it (if it had no Auto Freeze rule of its own). Letting it out undoes all of that.
+Put an app in quarantine, or let it out. A quarantined app is refused camera, microphone, location, contacts, phone, sms, nearby, sensors, activity and calendar; it only has internet while it is open; and it is frozen right after you leave it (if it had no Auto Freeze rule of its own). Letting it out undoes all of that. Permissions the app had refused before it went in (by you, by strict start or by the template for new apps) stay refused.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -1774,7 +1783,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.deniedGroup`
 
-Refuse a permission group to every work app, now and for apps installed later (a profile-wide switch).
+Refuse a permission group to every work app, now and for apps installed later (a profile-wide switch). Switching it off gives back only what the switch refused: an app that had the group refused before (by you, by strict start or by the template for new apps) keeps it refused.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -2152,7 +2161,7 @@ Switches kept in the work profile.
 | `plus_shake` | Shake to freeze (freezes the Auto Freeze list) |
 | `plus_undo` | Offer to undo after a rule, mode switch or shake changed apps |
 | `plus_weekly_report` | Weekly report (Sundays 18:00) |
-| `plus_strict_new` | Strict start: new apps start with camera, microphone, location and contacts refused |
+| `plus_strict_new` | Strict start: new apps start with camera, microphone, location and contacts refused. These stay refused like your own refusals (a profile-wide switch or quarantine does not give them back later); give one back with `plus.appGroup` `deny=false`. |
 | `plus_strip_location` | Remove the location from photos sent out of the work profile (work copy only; prefer `main.setBool`, which sets both) |
 
 **Returns:** nothing extra. Error *Unknown switch …*. **Access:** normal.
@@ -2380,7 +2389,6 @@ These can be done on Shelter's screens but have no command (or only a partial on
 | Feature | Workaround |
 |---|---|
 | Create, rename or edit app groups (`main.groups` lists them, `main.group` freezes them) | Shelter tab only |
-| Screenshot sync on/off for **both** sides | Actions `SCREENSHOT_SYNC_ON` / `_OFF` / `_TOGGLE` |
 | Share-menu and link entries of the **personal** profile ("Send to work profile", "Open in work profile") | Settings screen only |
 | Install / clone apps into the work profile, install an APK, uninstall a work app, "Two accounts" | Shelter tab / Plus tab |
 | Install a CA certificate | Work profile settings (the command needs raw bytes) |

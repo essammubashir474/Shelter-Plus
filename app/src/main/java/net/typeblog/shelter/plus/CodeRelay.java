@@ -40,6 +40,18 @@ public final class CodeRelay {
     }
 
     public static boolean hasAccess(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            // Android's own list of approved listeners. The setting below does not always name
+            // this listener in the personal profile although it is approved (seen on Android 16).
+            try {
+                android.app.NotificationManager nm = context.getSystemService(android.app.NotificationManager.class);
+                if (nm != null && nm.isNotificationListenerAccessGranted(new ComponentName(context, CodeRelayService.class))) {
+                    return true;
+                }
+            } catch (RuntimeException e) {
+                // Ask the setting instead
+            }
+        }
         String flat = Settings.Secure.getString(context.getContentResolver(), "enabled_notification_listeners");
         return flat != null && flat.contains(new ComponentName(context, CodeRelayService.class).flattenToString());
     }

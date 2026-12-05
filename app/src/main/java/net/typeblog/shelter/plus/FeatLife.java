@@ -358,6 +358,16 @@ public final class FeatLife extends FeatureGroup {
         return SLOW;
     }
 
+    // Personal side: daily limits and bedtime of personal apps, forgotten when one of them is
+    // uninstalled
+    private static final Set<String> APP_SETTINGS = new HashSet<>(Arrays.asList(
+            LifePersonal.PREF_LIMITS, LifePersonal.PREF_BED_APPS));
+
+    @Override
+    public Set<String> appSettings(Context context) {
+        return Utility.isProfileOwner(context) ? Collections.<String>emptySet() : APP_SETTINGS;
+    }
+
     // ---- work profile watcher: opens per day ----
 
     // Opens per day count each time a limited app comes on screen: the watcher must follow the

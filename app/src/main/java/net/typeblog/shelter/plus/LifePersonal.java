@@ -458,11 +458,22 @@ public final class LifePersonal {
         if (refused != null) return refused;
         Set<String> old = Plus.getSet(PREF_BED_APPS);
         boolean wasPaused = Plus.store().getBoolean(PREF_BED_PAUSED, false);
+        // Apps given that are never paused (protectedApps): left out, and named in the answer
+        Set<String> leftOut = new java.util.TreeSet<>();
+        Set<String> set = null;
         if (pkgs != null) {
-            Set<String> set = Plus.setOf(pkgs);
-            set.removeAll(protectedApps(context));
-            Plus.putSet(PREF_BED_APPS, set);
+            set = Plus.setOf(pkgs);
+            Set<String> never = protectedApps(context);
+            for (String p : set) if (never.contains(p)) leftOut.add(p);
+            set.removeAll(leftOut);
+            if (set.isEmpty() && !leftOut.isEmpty()) {
+                // Every app given is one that is never paused: change nothing
+                Bundle r = PlusCommands.error(context.getString(R.string.life_p_bed_all_protected));
+                r.putStringArray("leftOut", leftOut.toArray(new String[0]));
+                return r;
+            }
         }
+        if (set != null) Plus.putSet(PREF_BED_APPS, set);
         Plus.store().setInt(PREF_BED_FROM, from);
         Plus.store().setInt(PREF_BED_TO, from < 0 ? -1 : to);
         Plus.store().setLong(PREF_BED_SKIP_UNTIL, 0);
@@ -476,7 +487,9 @@ public final class LifePersonal {
         }
         // Pauses the (new) list again if it is bedtime now
         applyBedtime(context);
-        return PlusCommands.ok();
+        Bundle r = PlusCommands.ok();
+        r.putStringArray("leftOut", leftOut.toArray(new String[0]));
+        return r;
     }
 
     static boolean inBedtime() {

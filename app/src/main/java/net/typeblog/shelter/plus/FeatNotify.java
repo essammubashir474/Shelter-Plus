@@ -606,6 +606,15 @@ public final class FeatNotify extends FeatureGroup {
         return Collections.singleton(MAIN_CALL_FIX);
     }
 
+    // Work apps of the digest and of the after-hours answer, forgotten when one is uninstalled
+    private static final Set<String> APP_SETTINGS = new HashSet<>(Arrays.asList(
+            NotifyDigest.PREF_APPS, NotifyAway.PREF_APPS));
+
+    @Override
+    public Set<String> appSettings(Context context) {
+        return Utility.isProfileOwner(context) ? APP_SETTINGS : Collections.<String>emptySet();
+    }
+
     // The app op behind a call check fix that only the shell can make (Shizuku), or null:
     // "background" (not background restricted), "overlay" (display over other apps) and
     // "full_screen" (full-screen notifications, Android 14+: the call screen)
