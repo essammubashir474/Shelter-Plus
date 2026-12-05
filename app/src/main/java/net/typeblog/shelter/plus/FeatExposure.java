@@ -174,6 +174,8 @@ public final class FeatExposure extends FeatureGroup {
     private static final String EXTRA_DISGUISED = "net.typeblog.shelter.exposure.from";   // "package|group"
     // Android drops new notifications of an app that already shows 50: leave room for Shelter's own
     private static final int DISGUISE_ROOM = 40;
+    // Notification.FLAG_AUTOGROUP_SUMMARY (hidden in the SDK, the same value since Android 7)
+    private static final int FLAG_AUTOGROUP_SUMMARY = 0x400;
 
     // ------------------------------------------------------------------------------------------
     // The group's place in Shelter's core
@@ -1445,7 +1447,10 @@ public final class FeatExposure extends FeatureGroup {
                 | Notification.FLAG_FOREGROUND_SERVICE)) != 0) return false;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && (n.flags & Notification.FLAG_BUBBLE) != 0) return false;
         if (n.fullScreenIntent != null) return false;
-        if ("ranker_group".equals(sbn.getTag())) return false;
+        // Android's own bundle of an app's notifications (tag "ranker_group" on older versions,
+        // marked with a flag on all): taking it away takes every notification of the app with
+        // it, calls included
+        if ("ranker_group".equals(sbn.getTag()) || (n.flags & FLAG_AUTOGROUP_SUMMARY) != 0) return false;
         String c = n.category;
         return !(Notification.CATEGORY_CALL.equals(c) || Notification.CATEGORY_ALARM.equals(c)
                 || Notification.CATEGORY_NAVIGATION.equals(c) || Notification.CATEGORY_TRANSPORT.equals(c)
