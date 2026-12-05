@@ -116,15 +116,21 @@ def main():
             write(os.path.join(RES, "mipmap-anydpi", n + ".xml"),
                   svg2vd.convert(svg, size=(48, 48), comment="Shortcut icon for Android 7 (scripts/import_art.py)"))
 
-    # Legacy launcher bitmaps (Android 7), round like the previous ones
-    from PIL import Image
-    src = Image.open(os.path.join(a.assets, "01-app-icon", "ic_launcher_round_512.png")).convert("RGBA")
+    # Legacy launcher bitmaps (Android 7): the full-bleed icon as a rounded square, and the
+    # round export for the round icon
+    from PIL import Image, ImageDraw
+    full = Image.open(os.path.join(a.assets, "01-app-icon", "ic_launcher_full_512.png")).convert("RGBA")
+    mask = Image.new("L", (2048, 2048), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 2047, 2047), radius=round(2048 * 0.23), fill=255)
+    square = full.copy()
+    square.putalpha(mask.resize(full.size, Image.LANCZOS))
+    round_src = Image.open(os.path.join(a.assets, "01-app-icon", "ic_launcher_round_512.png")).convert("RGBA")
     for folder, px in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)):
         inner = round(px * 46 / 48)
-        icon = Image.new("RGBA", (px, px), (0, 0, 0, 0))
         off = (px - inner) // 2
-        icon.alpha_composite(src.resize((inner, inner), Image.LANCZOS), (off, off))
-        for n in ("ic_launcher_egg", "ic_launcher_egg_round"):
+        for n, src in (("ic_launcher_egg", square), ("ic_launcher_egg_round", round_src)):
+            icon = Image.new("RGBA", (px, px), (0, 0, 0, 0))
+            icon.alpha_composite(src.resize((inner, inner), Image.LANCZOS), (off, off))
             icon.save(os.path.join(RES, "mipmap-" + folder, n + ".png"), optimize=True)
 
 
