@@ -408,7 +408,7 @@ public final class FeatSafety extends FeatureGroup {
         }
     }
 
-    // The apps an emergency hides: the chosen ones, or every app the user put into the profile
+    // The apps an emergency hides: the chosen ones, or every work app
     // except the keyboard in use (without it no work app could be typed into)
     static List<String> protectedApps(Context context) {
         Set<String> chosen = Plus.getSet(PREF_APPS);
@@ -421,10 +421,11 @@ public final class FeatSafety extends FeatureGroup {
         } catch (RuntimeException e) {
             // Unknown; nothing to leave out
         }
-        // (the apps that come with every work profile, such as its Play Store, are not the user's:
-        // Plus.addedApps(), the apps the Emergencies page counts)
+        // Plus.userApps(), not addedApps(): the work profile's own Play Store has an icon too, and
+        // an emergency must not leave it showing. The Emergencies page counts only the apps the
+        // user added, so its number matches the Plus tab.
         List<String> all = new ArrayList<>();
-        for (ApplicationInfo info : Plus.addedApps(context)) {
+        for (ApplicationInfo info : Plus.userApps(context)) {
             if (!info.packageName.equals(keyboard)) all.add(info.packageName);
         }
         return all;
