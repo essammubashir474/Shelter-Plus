@@ -255,7 +255,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.openSettings`
 
-Open the work profile's own copy of a settings screen. If the phone has no such screen, the work profile's main settings open instead.
+Open the work profile's own copy of a settings screen. If the phone has no such screen, the work profile's main settings open instead. Many phones show some of these screens in the personal Settings app with a Personal and a Work tab; Shelter asks for the Work tab, but some pages (such as the list of all apps on Android 14 and later) open on the Personal tab anyway. On stock Android, `notificationAccess` closes again at once, because work profiles have no list of notification readers there.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|

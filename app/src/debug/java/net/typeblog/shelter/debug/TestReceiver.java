@@ -33,6 +33,16 @@ public class TestReceiver extends BroadcastReceiver {
                     net.typeblog.shelter.plus.Plus.admin(context), args.getString("package")));
             return;
         }
+        if ("prefRemove".equals(method) || "prefString".equals(method) || "prefLong".equals(method)) {
+            // Put a stored value back as it was before a test, without stopping Shelter
+            net.typeblog.shelter.util.LocalStorageManager store = net.typeblog.shelter.util.LocalStorageManager.getInstance();
+            String key = args.getString("key");
+            if ("prefRemove".equals(method)) store.remove(key);
+            else if ("prefString".equals(method)) store.setString(key, args.getString("value"));
+            else store.setLong(key, Long.parseLong(args.getString("value")));
+            setResultData("done " + key);
+            return;
+        }
         if ("pluginFire".equals(method)) {
             // What an automation app sends when a Shelter plugin action runs
             Bundle bundle = new Bundle();
