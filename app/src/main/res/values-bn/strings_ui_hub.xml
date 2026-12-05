@@ -30,9 +30,9 @@
     <string name="hub_automation_desc_short">টাইমারে বা MacroDroid দিয়ে ফ্রিজ</string>
     <string name="hub_apps_desc_short">অ্যাপ যোগ করুন ও আপডেট রাখুন</string>
     <string name="hub_power_desc_short">শর্টকাট, ফোল্ডার ও অ্যাপ সেটিংস</string>
-    <string name="hub_work_settings_desc_short">দুই দিকের মধ্যে কী যেতে পারে</string>
+    <string name="hub_work_settings_desc_short">শেয়ারিং, গোপনীয়তা, লক ও নেটওয়ার্ক</string>
     <string name="hub_guide_desc_short">আপনার যা দরকার, তার ধাপ</string>
-    <string name="hub_help_desc_short">সবকিছু কীভাবে চলে, সহজ ভাষায়</string>
+    <string name="hub_help_desc_short">সবকিছু কীভাবে চলে</string>
     <string name="hub_health_desc_short">সব ঠিকঠাক চলছে তো?</string>
     <string name="hub_update_desc_short">সবচেয়ে নতুন সংস্করণ নিন</string>
     <string name="hub_look_desc_short">রং, লেআউট ও মজার বাড়তি জিনিস</string>
@@ -75,7 +75,7 @@
 
     <!-- Shelter যেসব শব্দ ব্যবহার করে -->
     <string name="term_title">Shelter যেসব শব্দ ব্যবহার করে</string>
-    <string name="term_title_desc">অফিস প্রোফাইল, ফ্রিজ, মোড আর আরও কিছু, সহজ ভাষায়</string>
+    <string name="term_title_desc">অফিস প্রোফাইল, ফ্রিজ, মোড আর আরও কিছু</string>
     <string name="term_work_profile">অফিস প্রোফাইল</string>
     <string name="term_work_profile_desc">অফিস অ্যাপের আলাদা জায়গা: ব্রিফকেস ব্যাজওয়ালা অ্যাপগুলো।</string>
     <string name="term_freeze">ফ্রিজ ও আনফ্রিজ</string>
@@ -107,6 +107,10 @@
     <string name="look_status_calculator_on">ক্যালকুলেটর চালু</string>
 
     <!-- আপনার পরিসংখ্যান -->
+    <plurals name="stats_status_freezes">
+        <item quantity="one">আপনার জন্য অ্যাপ %dবার ফ্রিজ করা হয়েছে</item>
+        <item quantity="other">আপনার জন্য অ্যাপ %dবার ফ্রিজ করা হয়েছে</item>
+    </plurals>
     <string name="stats_status_none">এখনও কিছু গোনা হয়নি</string>
 
     <!-- স্বাস্থ্য পরীক্ষা -->

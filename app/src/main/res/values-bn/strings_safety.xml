@@ -15,7 +15,7 @@
     </plurals>
     <string name="safety_hero_back">ফিরিয়ে আনুন</string>
     <string name="safety_hero_end">শেষ করুন</string>
-    <string name="safety_hero_hide">এখনই লুকান</string>
+    <string name="safety_hero_hide">অ্যাপ লুকান ও লক করুন</string>
     <string name="safety_on_since">%1$s থেকে চালু</string>
     <string name="safety_status_deletes">অফিস প্রোফাইল মুছে ফেলে</string>
     <string name="safety_off">বন্ধ</string>
@@ -34,6 +34,10 @@
     </plurals>
     <string name="safety_hidden_by">লুকানোর কারণ: %1$s (%2$s)</string>
     <string name="safety_hidden_back">অ্যাপগুলো ফিরিয়ে আনুন</string>
+    <plurals name="safety_hidden_back_desc_n">
+        <item quantity="one">%1$dটি অ্যাপ আবার আনফ্রিজ করে</item>
+        <item quantity="other">%1$dটি অ্যাপ আবার আনফ্রিজ করে</item>
+    </plurals>
     <string name="safety_hidden_back_short">নিরাপদ হলে লুকানো অ্যাপগুলো আনফ্রিজ করে</string>
     <string name="safety_hidden_back_confirm">এই অ্যাপগুলো আবার আনফ্রিজ করবেন?\n\n%1$s</string>
 
@@ -42,7 +46,7 @@
     <string name="safety_apps_title">জরুরি অবস্থায় যে অ্যাপগুলো লুকাবে</string>
     <string name="safety_apps_all">আপনার সব অফিস অ্যাপ</string>
     <string name="safety_apps_choose">শুধু আমার বাছাই করা অ্যাপ</string>
-    <string name="safety_apps_desc">সীমান্ত মোড, প্যানিক বোতাম, চুরির ট্রিগার, চাপের কোড ও মেরামত মোড এই অ্যাপগুলো ফ্রিজ করে। ফ্রিজ করা অ্যাপ লঞ্চার থেকে উধাও হয়ে যায় এবং আনফ্রিজ না হওয়া পর্যন্ত চলতে পারে না। আপনি যে কীবোর্ডে টাইপ করেন, তা কখনও ফ্রিজ হয় না।</string>
+    <string name="safety_apps_desc">সীমান্ত মোড, প্যানিক বোতাম, চুরির ট্রিগার, জরুরি কোড ও মেরামত মোড এই অ্যাপগুলো ফ্রিজ করে। ফ্রিজ করা অ্যাপ লঞ্চার থেকে উধাও হয়ে যায় এবং আনফ্রিজ না হওয়া পর্যন্ত চলতে পারে না। আপনি যে কীবোর্ডে টাইপ করেন, তা কখনও ফ্রিজ হয় না।</string>
 
     <!-- সীমান্ত ও বিক্ষোভ মোড -->
     <string name="safety_border">সীমান্ত ও বিক্ষোভ মোড</string>
@@ -60,7 +64,7 @@
 
     <!-- প্যানিক বোতাম -->
     <string name="safety_panic">প্যানিক বোতাম</string>
-    <string name="safety_panic_now">এখনই অ্যাপ লুকান ও লক করুন</string>
+    <string name="safety_panic_now">অ্যাপ লুকান ও লক করুন</string>
     <string name="safety_panic_now_desc">অন্য অ্যাপ থেকে আসা প্যানিক সংকেতের মতোই</string>
     <string name="safety_panic_now_desc_short">আপনার জরুরি তালিকা ফ্রিজ করে আর অফিস অ্যাপ লক করে</string>
     <string name="safety_panic_now_confirm">আপনার জরুরি তালিকার অ্যাপ ফ্রিজ করে অফিস অ্যাপ লক করবেন? এই পেজ থেকে সেগুলো ফিরিয়ে আনতে পারবেন।</string>
@@ -89,9 +93,13 @@
     <string name="safety_wipe_title">অফিস প্রোফাইল মুছে ফেলবেন?</string>
     <string name="safety_wipe_yes">হ্যাঁ, সব মুছে ফেলুন</string>
     <string name="safety_wipe_panic_confirm">যুক্ত প্যানিক অ্যাপ সংকেত পাঠালে অফিস প্রোফাইল ও এর ভেতরের সবকিছু (অ্যাপ, তাদের ডেটা, ছবি ও ফাইল) আর কিছু জিজ্ঞাসা না করেই সঙ্গে সঙ্গে মুছে ফেলা হবে। এটি আর ফেরানো যাবে না।</string>
-    <string name="safety_wipe_duress_confirm">চাপের কোড টাইপ করলে অফিস প্রোফাইল ও এর ভেতরের সবকিছু (অ্যাপ, তাদের ডেটা, ছবি ও ফাইল) আর কিছু জিজ্ঞাসা না করেই সঙ্গে সঙ্গে মুছে ফেলা হবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="safety_wipe_duress_confirm">জরুরি কোড টাইপ করলে অফিস প্রোফাইল ও এর ভেতরের সবকিছু (অ্যাপ, তাদের ডেটা, ছবি ও ফাইল) আর কিছু জিজ্ঞাসা না করেই সঙ্গে সঙ্গে মুছে ফেলা হবে। এটি আর ফেরানো যাবে না।</string>
 
     <!-- চুরি ও জব্দ -->
+    <plurals name="safety_wipe_deadman_confirm_n">
+        <item quantity="one">ফোন %1$d দিন আনলক না হলে অফিস প্রোফাইল ও এর ভেতরের সবকিছু মুছে ফেলা হবে। Shelter এক দিন আগে সতর্ক করে। এটি আর ফেরানো যাবে না।</item>
+        <item quantity="other">ফোন %1$d দিন আনলক না হলে অফিস প্রোফাইল ও এর ভেতরের সবকিছু মুছে ফেলা হবে। Shelter এক দিন আগে সতর্ক করে। এটি আর ফেরানো যাবে না।</item>
+    </plurals>
     <string name="safety_theft">চুরি ও জব্দ</string>
     <string name="safety_theft_intro">ফোন লক থাকার সময় Shelter খেয়াল রাখে, ফোনটি অন্য কারও হাতে গেছে এমন কোনো লক্ষণ আছে কি না। তখন এটি আপনার জরুরি তালিকার অ্যাপ লুকায়, অফিস প্রোফাইল লক করে, আর পরের বার আনলক করলে আপনাকে জানায়।</string>
     <string name="safety_theft_sim">SIM কার্ড সরানো হয়</string>
@@ -102,18 +110,26 @@
     <string name="safety_theft_usb_desc">কম্পিউটার বা ডেটা পড়ার যন্ত্রে USB কেবল। দেয়ালের চার্জার ধরা হয় না।</string>
     <string name="safety_theft_usb_desc_short">কম্পিউটারে কেবল। দেয়ালের চার্জার ধরা হয় না।</string>
     <string name="safety_theft_unlocks">অনেকবার ভুল আনলক</string>
+    <plurals name="safety_theft_after_tries">
+        <item quantity="one">%1$dবার ভুল চেষ্টার পরে</item>
+        <item quantity="other">%1$dবার ভুল চেষ্টার পরে</item>
+    </plurals>
     <string name="safety_theft_desc">ভুল আনলক ছাড়া বাকিগুলো শুধু লক স্ক্রিন দেখানোর সময় কাজ করে। ভুল আনলক পরপর গোনা হয়: মাঝে একবার আনলক, বা এক ঘণ্টা কোনো ভুল চেষ্টা না হলে আবার শূন্য থেকে গোনা শুরু হয়। নজর রাখতে অফিস প্রোফাইলে Shelter-এর ব্যাকগ্রাউন্ড সহায়ক লাগে (এটি সেখানে একটি বিজ্ঞপ্তি দেখায়)। যেসব ফোন ব্যাটারি বাঁচাতে অ্যাপ বন্ধ করে দেয়, সেখানে Shelter-কে ব্যাকগ্রাউন্ডে চলার অনুমতি দিন।</string>
     <string name="safety_reason_sim">SIM কার্ড সরানো হয়েছিল</string>
     <string name="safety_reason_airplane">লক থাকার সময় এয়ারপ্লেন মোড চালু হয়েছিল</string>
     <string name="safety_reason_usb">লক থাকার সময় একটি কম্পিউটার যুক্ত হয়েছিল</string>
     <string name="safety_reason_unlocks">অনেকবার ভুল আনলক</string>
     <string name="safety_reason_deadman">কয়েক দিন আনলক হয়নি</string>
-    <string name="safety_reason_duress">চাপের কোড</string>
+    <string name="safety_reason_duress">জরুরি কোড</string>
     <string name="safety_reason_panic">প্যানিক বোতাম</string>
     <string name="safety_reason_panicapp">প্যানিক অ্যাপের সংকেত</string>
     <string name="safety_reaction_notice_title">Shelter আপনার অফিস অ্যাপ লুকিয়েছে</string>
 
     <!-- অনুপ্রবেশ সতর্কতা -->
+    <plurals name="safety_reaction_notice_text_n">
+        <item quantity="one">কারণ: %1$s (%2$s)। %3$dটি অ্যাপ ফ্রিজ এবং অফিস প্রোফাইল লক করা হয়েছে। Shelter Plus, জরুরি অবস্থা থেকে সেটি ফিরিয়ে আনুন।</item>
+        <item quantity="other">কারণ: %1$s (%2$s)। %3$dটি অ্যাপ ফ্রিজ এবং অফিস প্রোফাইল লক করা হয়েছে। Shelter Plus, জরুরি অবস্থা থেকে সেগুলো ফিরিয়ে আনুন।</item>
+    </plurals>
     <string name="safety_intruder">অনুপ্রবেশ সতর্কতা</string>
     <string name="safety_intruder_on">ব্যর্থ চেষ্টা লিখে রাখুন</string>
     <string name="safety_intruder_on_desc">ভুল আনলক, Shelter-এর লক যে আঙুলের ছাপ চেনেনি, আর ক্যালকুলেটরের কোড আন্দাজের চেষ্টা। পরের বার আনলক করলে আপনি এগুলোর কথা জানবেন।</string>
@@ -126,33 +142,37 @@
     <string name="safety_intruder_src_lock">Shelter-এর লক: অচেনা আঙুলের ছাপ বা মুখ</string>
     <string name="safety_intruder_src_calc">ক্যালকুলেটর: ভুল কোড</string>
     <string name="safety_intruder_src_unlock">ভুল PIN, প্যাটার্ন বা পাসওয়ার্ড (ফোন বা অফিস প্রোফাইল)</string>
+    <plurals name="safety_intruder_times_n">
+        <item quantity="one">(%1$dবার)</item>
+        <item quantity="other">(%1$dবার)</item>
+    </plurals>
     <string name="safety_intruder_desc">Shelter কোনো ছবি তোলে না। চাইলে ক্যামেরার অনুমতিওয়ালা একটি অটোমেশন অ্যাপ Shelter-এর “intruder” ইভেন্টে সাড়া দিতে পারে (অটোমেশন গাইড দেখুন)।</string>
     <string name="safety_intruder_notice_title">কেউ ঢোকার চেষ্টা করেছিল</string>
     <string name="safety_intruder_notice_work">ভুল আনলকের চেষ্টা: %1$d, শেষটি %2$s। Shelter Plus, জরুরি অবস্থা দেখুন।</string>
     <string name="safety_intruder_notice_main">Shelter খোলার ব্যর্থ চেষ্টা: %1$d, শেষটি %2$s।</string>
 
     <!-- চাপের কোড -->
-    <string name="safety_duress">চাপের কোড</string>
+    <string name="safety_duress">জরুরি কোড</string>
     <string name="safety_duress_calc_first">আগে ক্যালকুলেটর ছদ্মবেশ সেট আপ করুন</string>
     <string name="safety_duress_calc_first_short">আগে ক্যালকুলেটর সেট আপ করুন</string>
-    <string name="safety_duress_calc_first_desc">চাপের কোড ক্যালকুলেটরে কাজ করে (চেহারা ও অনুভূতি, ছদ্মবেশ)</string>
-    <string name="safety_duress_code">চাপের কোড</string>
+    <string name="safety_duress_calc_first_desc">জরুরি কোড ক্যালকুলেটরে কাজ করে (চেহারা ও অনুভূতি, ছদ্মবেশ)</string>
+    <string name="safety_duress_code">জরুরি কোড</string>
     <string name="safety_duress_code_set">সেট করা। বদলাতে বা সরাতে ট্যাপ করুন।</string>
     <string name="safety_duress_code_set_short">সেট করা</string>
     <string name="safety_duress_code_unset">সেট করা নেই</string>
     <string name="safety_duress_change">বদলান</string>
     <string name="safety_duress_remove">সরান</string>
-    <string name="safety_duress_remove_title">চাপের কোড সরাবেন?</string>
+    <string name="safety_duress_remove_title">জরুরি কোড সরাবেন?</string>
     <string name="safety_duress_remove_text">ক্যালকুলেটরে এটি টাইপ করলে আর আপনার অ্যাপ লুকাবে না।</string>
     <string name="safety_duress_status_calc">ক্যালকুলেটর ছদ্মবেশ লাগবে</string>
     <string name="safety_duress_link">ক্যালকুলেটর ছদ্মবেশ</string>
-    <string name="safety_duress_link_desc">যেখানে ক্যালকুলেটর আর এর আসল কোড সেট করবেন</string>
+    <string name="safety_duress_link_desc">ক্যালকুলেটর আর এর আসল কোড সেট করুন</string>
     <string name="safety_duress_hint">৩ থেকে ১৫ অঙ্ক, আসল কোড নয়</string>
     <string name="safety_duress_does">এটি টাইপ করলে</string>
-    <string name="safety_duress_desc">কেউ জোর করে ক্যালকুলেটর খোলালে আসল কোডের বদলে চাপের কোড আর “=” টাইপ করুন। ক্যালকুলেটর শুধু সংখ্যাটি দেখায়, আর ব্যাকগ্রাউন্ডে অ্যাপ লুকানো হয় এবং অফিস প্রোফাইল লক হয় (বা আপনি তা বেছে নিলে মুছে ফেলা হয়)। অফিস প্রোফাইল ফোনের লক ব্যবহার করলে, লক করলে পুরো স্ক্রিন বন্ধ হয়ে যেত, তাই এর বদলে পরের বার স্ক্রিন বন্ধ হলে লক হয়। এটি শুধু Shelter-এর ক্যালকুলেটরে কাজ করে: ফোনের নিজের লক স্ক্রিন কখনও অ্যাপকে জানায় না কী টাইপ করা হয়েছে।</string>
+    <string name="safety_duress_desc">কেউ জোর করে ক্যালকুলেটর খোলালে আসল কোডের বদলে জরুরি কোড আর “=” টাইপ করুন। ক্যালকুলেটর শুধু সংখ্যাটি দেখায়, আর ব্যাকগ্রাউন্ডে অ্যাপ লুকানো হয় এবং অফিস প্রোফাইল লক হয় (বা আপনি তা বেছে নিলে মুছে ফেলা হয়)। অফিস প্রোফাইল ফোনের লক ব্যবহার করলে, লক করলে পুরো স্ক্রিন বন্ধ হয়ে যেত, তাই এর বদলে পরের বার স্ক্রিন বন্ধ হলে লক হয়। এটি শুধু Shelter-এর ক্যালকুলেটরে কাজ করে: ফোনের নিজের লক স্ক্রিন কখনও অ্যাপকে জানায় না কী টাইপ করা হয়েছে।</string>
     <string name="safety_duress_needs_calculator">আগে ক্যালকুলেটরের নিজস্ব কোড সেট করুন (Shelter Plus, চেহারা ও অনুভূতি, ছদ্মবেশ)।</string>
-    <string name="safety_duress_short">চাপের কোডে ৩ থেকে ১৫টি অঙ্ক থাকতে হবে।</string>
-    <string name="safety_duress_same">চাপের কোড ক্যালকুলেটরের কোড থেকে আলাদা হতে হবে।</string>
+    <string name="safety_duress_short">জরুরি কোডে ৩ থেকে ১৫টি অঙ্ক থাকতে হবে।</string>
+    <string name="safety_duress_same">জরুরি কোড ক্যালকুলেটরের কোড থেকে আলাদা হতে হবে।</string>
 
     <!-- মেরামত মোড -->
     <string name="safety_repair">মেরামত মোড</string>
@@ -217,11 +237,15 @@
     <string name="safety_travel_pack_replaces">এটি %1$s-এ গোছানো ফাইলের জায়গা নেবে। আগেই মুছে ফেলা কোনো অফিস প্রোফাইলের এটিই একমাত্র রেকর্ড হলে, আগে এর একটি কপি সেভ করুন (বা এটি থেকে আবার তৈরি করুন)।</string>
     <string name="safety_travel_exists">একটি গোছানো ফাইল আগে থেকেই আছে (%1$s-এ গোছানো)। আবার গোছালে এটির জায়গা নেবে: তা করতে replace=true পাঠান।</string>
     <string name="safety_travel_pack_go">একটি পাসফ্রেজ বাছুন</string>
+    <plurals name="safety_travel_packed_done_n">
+        <item quantity="one">গোছানো হয়েছে: %1$dটি অ্যাপ ও Shelter-এর সেটিংস।\n\nএরপর: দরকারি ফাইল বাইরে কপি করে নিন, তারপর অফিস প্রোফাইল মুছে ফেলুন।</item>
+        <item quantity="other">গোছানো হয়েছে: %1$dটি অ্যাপ ও Shelter-এর সেটিংস।\n\nএরপর: দরকারি ফাইল বাইরে কপি করে নিন, তারপর অফিস প্রোফাইল মুছে ফেলুন।</item>
+    </plurals>
     <string name="safety_travel_save_copy">একটি কপি সেভ করুন</string>
     <string name="safety_travel_saved">কপি সেভ হয়েছে</string>
     <string name="safety_travel_delete_profile">অফিস প্রোফাইল মুছে ফেলুন</string>
     <string name="safety_travel_delete_profile_desc">Shelter-এর নিজস্ব দুই ধাপের মোছা খোলে, যা আগে ফাইল বাইরে কপি করার সুযোগ দেয়</string>
-    <string name="safety_travel_delete_profile_desc_short">Shelter-এর নিজস্ব মোছা, যা আগে ফাইল কপি করার সুযোগ দেয়</string>
+    <string name="safety_travel_delete_profile_desc_short">সব অফিস অ্যাপ মুছে ফেলে। আগে আপনার ফাইল বাইরে কপি করে নিতে পারেন</string>
     <string name="safety_travel_unpack">ভ্রমণের পর আবার তৈরি করুন</string>
     <string name="safety_travel_unpack_desc">অফিস প্রোফাইল আবার সেট আপ হলে: অ্যাপ, সেটিংস, আর যেসব অ্যাকাউন্টে সাইন ইন করতে হবে তার তালিকা</string>
     <string name="safety_travel_unpack_desc_short">অ্যাপ, সেটিংস, আর আবার সাইন ইন করার অ্যাকাউন্টের তালিকা</string>
@@ -248,7 +272,7 @@
 
     <!-- কয়েক দিন আনলক না করলে -->
     <string name="safety_deadman">কয়েক দিন আনলক না করলে</string>
-    <string name="safety_deadman_days">কত দিন ফোন আনলক না হলে</string>
+    <string name="safety_deadman_days">আনলক না করে কত দিন</string>
     <string name="safety_deadman_then">তখন</string>
     <string name="safety_deadman_desc">ফোন আনলক করলে, বা এই পেজ খুললে, গোনা আবার শুরু হয়। Shelter এক দিন আগে সতর্ক করে, আর সতর্কতা অর্ধেক দিন থাকার পরেই কিছু করে। অফিস প্রোফাইলে Shelter-এর ব্যাকগ্রাউন্ড সহায়ক লাগে। রিস্টার্টের পর আনলক না হওয়া পর্যন্ত অফিস প্রোফাইল এনক্রিপ্ট করা থাকে, তাই ততক্ষণ এটি নিরাপদ।</string>
     <string name="safety_deadman_warning_title">শিগগির আপনার ফোন আনলক করুন</string>
@@ -256,8 +280,8 @@
     <string name="safety_deadman_warning_wipe">অনেক দিন আপনার ফোন আনলক হয়নি। এক দিনের মধ্যে আনলক করুন, না হলে Shelter অফিস প্রোফাইল মুছে ফেলবে (Shelter-এর জরুরি অবস্থা পেজে সেট করা)।</string>
 
     <!-- ম্যানেজার হিসেবে দেখানো নাম -->
-    <string name="safety_cover">ম্যানেজার হিসেবে দেখানো নাম</string>
-    <string name="safety_cover_name">প্রতিষ্ঠানের নাম</string>
+    <string name="safety_cover">কোম্পানির নাম</string>
+    <string name="safety_cover_name">Android যে কোম্পানির নাম দেখায়</string>
     <string name="safety_cover_none">নেই</string>
     <string name="safety_cover_hint">যেমন: Northwind Logistics</string>
     <string name="safety_cover_desc">Android এই নামটি অফিস প্রোফাইলের ম্যানেজার হিসেবে দেখায় (এর সেটিংসে “… দ্বারা পরিচালিত”), তাই প্রোফাইলটিকে সাধারণ অফিস প্রোফাইল মনে হয়। সরাতে খালি রাখুন।</string>

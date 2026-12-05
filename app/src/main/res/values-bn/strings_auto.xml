@@ -8,7 +8,7 @@
         <item quantity="other">%dটি অ্যাপ নিজে থেকে ফ্রিজ হয়</item>
     </plurals>
     <string name="automation_status_off">এখনও কিছুই নিজে থেকে ফ্রিজ হয় না</string>
-    <string name="automation_status_api_on">MacroDroid: চালু</string>
+    <string name="automation_status_api_on">অন্য অ্যাপ: চালু</string>
     <string name="automation_category_plus_short">আরও অটোমেশন</string>
     <string name="automation_screen_off_short">স্ক্রিন বন্ধের পর ফ্রিজ</string>
     <string name="automation_api_desc_short">MacroDroid ও Tasker ফ্রিজ, আনফ্রিজ, অ্যাপ খোলা ও লক করতে পারে</string>
@@ -34,6 +34,7 @@
     <string name="auto_access_give">অনুমতি দিন</string>
 
     <!-- নিয়ম -->
+    <string name="auto_phone_status_partly">আপনার অনুমতি লাগবে</string>
     <string name="rules_lead">কিছু ঘটলে Shelter আপনার হয়ে কিছু একটা করে দেয়।</string>
     <plurals name="rules_status_n">
         <item quantity="one">%dটি নিয়ম</item>
@@ -43,8 +44,8 @@
     <string name="rules_hero_add">নিয়ম যোগ করুন</string>
     <string name="rules_undo_desc_short">একটি বিজ্ঞপ্তি থেকে নিয়ম বা মোডের করা বদল ফিরিয়ে নিতে পারেন</string>
     <string name="auto_rules">নিয়ম</string>
-    <string name="auto_rules_open">নিয়ম</string>
-    <string name="auto_rules_open_desc">কোনো অ্যাপ খুললে, অন্য দেশে গেলে, কয়েকটি শর্ত মিললে...</string>
+    <string name="auto_rules_open">“নিয়ম” খুলুন</string>
+    <string name="auto_rules_open_desc">কোনো অ্যাপ খুললে, ভ্রমণে গেলে ইত্যাদি সময়ে নিজে থেকে কিছু করুন</string>
     <string name="auto_rules_tap_hint">কোনো নিয়ম পজ করতে, শর্ত যোগ করতে (“শুধু যদি...”), শেয়ার করতে বা মুছতে সেটিতে ট্যাপ করুন।</string>
     <string name="auto_rules_note">জায়গার জন্য (বাড়ি পৌঁছানো, অফিস থেকে বেরোনো) Shelter-এর সবসময় আপনার লোকেশন লাগত, তাই এটি সেই কাজ Wi-Fi নিয়মের ওপর, অথবা Shelter-এর প্লাগইনসহ MacroDroid বা Tasker-এর ওপর ছেড়ে দেয়। অ্যাপ নিয়ে নিয়মের জন্য অফিস প্রোফাইলে ব্যবহারের অ্যাক্সেস লাগে; ফোনের নেটওয়ার্ক নিয়ে নিয়মের কোনো অনুমতি লাগে না।</string>
     <string name="auto_rule_app_open">কোনো অফিস অ্যাপ খোলা হয়...</string>
@@ -130,6 +131,10 @@
     <string name="auto_folders">অফিস ফোল্ডার</string>
     <string name="auto_folders_desc">যেসব লঞ্চারে অফিস ট্যাব নেই, সেগুলোর জন্য হোম স্ক্রিনে অফিস অ্যাপের একটি ফোল্ডার। কোনো অ্যাপে ট্যাপ করলে সেটি আনফ্রিজ হয়ে খোলে।</string>
     <string name="auto_folder_all">সব অফিস অ্যাপ</string>
+    <plurals name="auto_folder_all_desc_n">
+        <item quantity="one">%1$dটি অ্যাপ</item>
+        <item quantity="other">%1$dটি অ্যাপ</item>
+    </plurals>
     <plurals name="auto_folder_count">
         <item quantity="one">%dটি অ্যাপ</item>
         <item quantity="other">%dটি অ্যাপ</item>
@@ -180,11 +185,11 @@
 
     <!-- ফোন বদলায় এমন মোড -->
     <string name="auto_phone">ফোন বদলায় এমন মোড</string>
-    <string name="auto_phone_desc">একটি মোড রিং মোড, “বিরক্ত করবে না”, উজ্জ্বলতা ও মিডিয়ার ভলিউমও সেট করতে পারে। মোড পেজে এগুলো বাছুন: একটি মোডে ট্যাপ করুন, তারপর “ফোনের সেটিংস”। Shelter-এ মোড বদলালে (Plus ট্যাবেও), অথবা কোনো অটোমেশন অ্যাপ থেকে বদলালে (মেনুতে “এই পেজ অটোমেট করুন”) এগুলো বদলায়। সময়সূচি, নিয়ম, টাইল বা অন্য অ্যাপের করা বদলেও এগুলো বদলায়, যতক্ষণ “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু থাকে (এটি অফিস প্রোফাইল থেকে বার্তা বয়ে আনে)।</string>
+    <string name="auto_phone_desc">একটি মোড রিং মোড, “বিরক্ত করবে না”, উজ্জ্বলতা ও মিডিয়ার ভলিউমও সেট করতে পারে। মোড পেজে এগুলো বাছুন: একটি মোডে ট্যাপ করুন, তারপর “ফোনের সেটিংস”। Shelter-এ মোড বদলালে (Plus ট্যাবেও), অথবা কোনো অটোমেশন অ্যাপ থেকে বদলালে (মেনুতে “এই পেজ অটোমেট করুন”) এগুলো বদলায়। সময়সূচি, নিয়ম, টাইল বা অন্য অ্যাপের করা বদলেও এগুলো বদলায়, যতক্ষণ “অফিসের স্ক্রিনশট কপি করুন” চালু থাকে (এটি অফিস প্রোফাইল থেকে বার্তা বয়ে আনে)।</string>
     <string name="auto_phone_dnd">“বিরক্ত করবে না” অ্যাক্সেস</string>
-    <string name="auto_phone_dnd_needed">“বিরক্ত করবে না” ও সাইলেন্ট রিং মোডের জন্য লাগে। Shelter-কে অনুমতি দিতে ট্যাপ করুন।</string>
+    <string name="auto_phone_dnd_needed">এতে কোনো মোড “বিরক্ত করবে না” চালু বা ফোন সাইলেন্ট করতে পারে। অনুমতি দিতে ট্যাপ করুন</string>
     <string name="auto_phone_write">সিস্টেম সেটিংস পরিবর্তন</string>
-    <string name="auto_phone_write_needed">উজ্জ্বলতার জন্য লাগে। Shelter-কে অনুমতি দিতে ট্যাপ করুন।</string>
+    <string name="auto_phone_write_needed">এতে কোনো মোড স্ক্রিনের উজ্জ্বলতা বদলাতে পারে। অনুমতি দিতে ট্যাপ করুন</string>
     <string name="auto_phone_modes">মোড খুলুন</string>
     <string name="auto_phone_modes_desc">প্রতিটি মোড কী বদলাবে তা বাছুন</string>
     <string name="auto_phone_dnd_ask">“বিরক্ত করবে না” বদলাতে বা ফোন সাইলেন্ট করতে Android চায় আপনি একবার Shelter-কে অনুমতি দিন। পরের স্ক্রিনে Shelter বাছুন এবং অনুমতি দিন।</string>
@@ -250,15 +255,16 @@
     <string name="auto_cfg_title">অ্যাপ সেটিংস</string>
     <string name="auto_cfg_intro">%1$s যেসব সেটিং দেয়। পরের বার অ্যাপটি নিজের সেটিংস পড়লে বদল কার্যকর হয়, প্রায়ই আবার খোলার সময়।</string>
     <string name="auto_cfg_mode_intro">“%2$s” মোড চালু থাকার সময় %1$s-এ যা বদলায়। মোড শেষ হলে সেটিংস আগের মতো হয়ে যায়।</string>
-    <string name="auto_cfg_lead">যেসব সেটিং %1$s Shelter-কে সেট করতে দেয়।</string>
+    <string name="auto_cfg_lead">%1$s-এর যেসব সেটিং Shelter আপনার হয়ে বদলাতে পারে।</string>
     <string name="auto_cfg_mode_lead">%1$s-এর যেসব সেটিং “%2$s” মোড বদলায়।</string>
     <plurals name="auto_cfg_status_n">
         <item quantity="one">%dটি সেটিং সেট করা</item>
         <item quantity="other">%dটি সেটিং সেট করা</item>
     </plurals>
     <string name="auto_cfg_status_none">এখনও কিছু সেট করা নেই</string>
+    <string name="auto_cfg_status_empty">বদলানোর মতো কোনো সেটিং নেই</string>
     <string name="auto_cfg_filter_active">একটি মোড এখন এর কিছু বদলাচ্ছে; মোড শেষ হলে আগের মতো হয়ে যাবে।</string>
-    <string name="auto_cfg_empty">এই অ্যাপ কোনো সেটিং জানায় না।</string>
+    <string name="auto_cfg_empty">এই অ্যাপের এমন কোনো সেটিং নেই যা Shelter বদলাতে পারে।</string>
     <string name="auto_cfg_quick">দ্রুত সেটআপ</string>
     <string name="auto_cfg_safer">নিরাপদ ব্রাউজিং</string>
     <string name="auto_cfg_safer_desc">ইনকগনিটো বন্ধ, SafeSearch ও YouTube-এর সীমাবদ্ধ মোড চালু, প্রাপ্তবয়স্কদের সাইট ফিল্টার করা (এর মধ্যে অ্যাপটি যেগুলো দেয়)</string>
@@ -272,6 +278,10 @@
     <string name="auto_cfg_paste">টেক্সট থেকে পেস্ট করুন</string>
     <string name="auto_cfg_paste_desc">এই সেটিংসের জায়গায় আপনার কপি করা সেটিংস বসায়</string>
     <string name="auto_cfg_paste_none">আগে সেটিংস টেক্সট হিসেবে কপি করুন (দেখতে {\"name\": value}-এর মতো)।</string>
+    <plurals name="auto_cfg_paste_confirm_n">
+        <item quantity="one">%2$s-এর এই সেটিং আপনার কপি করা %1$dটি দিয়ে বদলাবেন?</item>
+        <item quantity="other">%2$s-এর এই সেটিংগুলো আপনার কপি করা %1$dটি দিয়ে বদলাবেন?</item>
+    </plurals>
     <string name="auto_cfg_clear">সব মুছুন</string>
     <string name="auto_cfg_clear_desc">অ্যাপের নিজস্ব ডিফল্টে ফেরে</string>
     <string name="auto_cfg_clear_confirm">%1$s-এর জন্য Shelter-এর সেট করা সব সেটিং মুছবেন?</string>
@@ -305,7 +315,7 @@
     <string name="auto_powers_desc">অফিস প্রোফাইলের ভেতরের কোনো অ্যাপকে Shelter-এর একটি ক্ষমতা দিন: যেমন Hail বা App Manager-কে অ্যাপ ফ্রিজ করতে দিন, বা কোনো VPN অ্যাপকে তার সার্টিফিকেট ইনস্টল করতে দিন। তারপর অ্যাপটি জিজ্ঞেস না করেই নিজে সেই ক্ষমতা ব্যবহার করতে পারে।</string>
     <string name="auto_powers_old">Android 8 বা তার পরের সংস্করণ লাগবে।</string>
     <string name="auto_powers_give">কোনো অ্যাপকে ক্ষমতা দিন</string>
-    <string name="auto_powers_give_desc">একটি অফিস অ্যাপ বাছুন, তারপর সেটি কী করতে পারবে</string>
+    <string name="auto_powers_give_desc">কোনো অফিস অ্যাপকে নিজে থেকে অ্যাপ ফ্রিজ করতে বা সেটিং বদলাতে দিন</string>
     <string name="auto_powers_for">%1$s কী করতে পারবে</string>
     <string name="auto_powers_confirm_title">%1$s-কে এই ক্ষমতাগুলো দেবেন?</string>
     <string name="auto_powers_confirm">%1$s আপনাকে জিজ্ঞেস না করেই অফিস প্রোফাইলে এগুলো করতে পারবে:\n%2$s\n\nশুধু ভরসার অ্যাপকেই ক্ষমতা দিন। যেকোনো সময় এখান থেকে ফিরিয়ে নিতে পারবেন।</string>
@@ -332,7 +342,19 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">ইমপোর্ট করুন</string>
     <string name="auto_share_not_code">এটি Shelter-এর সেটআপ কোড নয়। কোডের শুরুতে থাকে SHELTER-SETUP:1:</string>
+    <plurals name="auto_share_is_mode_n">
+        <item quantity="one">“%1$s” নামের একটি মোড, এতে %2$dটি অ্যাপ। শুধু আপনার অফিস প্রোফাইলে যা আছে, সেটুকুই যোগ হবে।</item>
+        <item quantity="other">“%1$s” নামের একটি মোড, এতে %2$dটি অ্যাপ। শুধু আপনার অফিস প্রোফাইলে থাকা অ্যাপগুলো যোগ হবে।</item>
+    </plurals>
+    <plurals name="auto_share_is_folder_n">
+        <item quantity="one">“%1$s” নামের একটি অফিস ফোল্ডার, এতে %2$dটি অ্যাপ।</item>
+        <item quantity="other">“%1$s” নামের একটি অফিস ফোল্ডার, এতে %2$dটি অ্যাপ।</item>
+    </plurals>
     <string name="auto_share_is_rule">একটি নিয়ম। এটি পজ করা অবস্থায় যোগ হবে: “নিয়ম”-এ দেখে নিয়ে চালু করুন।</string>
+    <plurals name="auto_share_done_mode_n">
+        <item quantity="one">“%1$s” মোড যোগ হয়েছে, এর %3$dটি অ্যাপের মধ্যে %2$dটি সহ।</item>
+        <item quantity="other">“%1$s” মোড যোগ হয়েছে, এর %3$dটি অ্যাপের মধ্যে %2$dটি সহ।</item>
+    </plurals>
     <string name="auto_share_done_rule">নিয়মটি পজ করা অবস্থায় যোগ হয়েছে। দেখে নিয়ে চালু করতে “নিয়ম” খুলুন।</string>
     <string name="auto_share_done_folder">ফোল্ডারটি যোগ হয়েছে। “অফিস ফোল্ডার” থেকে এটি হোম স্ক্রিনে রাখুন।</string>
     <string name="auto_share_code_desc">ফোনের ক্যামেরা দিয়ে স্ক্যান করুন, অথবা কোডটি পাঠান বা কপি করুন।</string>

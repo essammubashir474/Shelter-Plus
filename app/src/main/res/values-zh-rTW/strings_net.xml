@@ -18,8 +18,14 @@
 
     <string name="netx_lists">過濾清單</string>
     <string name="netx_lists_choose">選擇清單</string>
+    <plurals name="netx_lists_summary_n">
+        <item quantity="other">%1$s。封鎖約 %2$s 個網站。</item>
+    </plurals>
     <string name="netx_lists_none">未選擇清單：過濾器只會封鎖你自己封鎖的名稱。</string>
     <string name="netx_lists_not_yet">（尚未下載）</string>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="other">（約 %1$d 個網域）</item>
+    </plurals>
     <string name="netx_lists_update">下載清單</string>
     <string name="netx_lists_update_desc">取得所選清單的最新版本</string>
     <string name="netx_lists_updating">正在下載…</string>
@@ -31,6 +37,9 @@
     <string name="netx_lists_download">下載</string>
     <plurals name="netx_lists_download_confirm">
         <item quantity="other">Shelter 會從 %2$s 下載 %1$d 份清單。只會取得清單，不會傳送任何關於你的資訊。</item>
+    </plurals>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="other">大約 %1$d 個網域。</item>
     </plurals>
     <string name="netx_lists_started">正在下載。清單準備好時，Shelter 會通知你。</string>
     <string name="netx_lists_running">已經有下載正在進行。</string>
@@ -85,6 +94,9 @@
     <string name="netx_dns_use">使用</string>
     <string name="netx_dns_strict">絕不改用未加密的 DNS</string>
     <string name="netx_dns_strict_desc">如果無法連上加密伺服器，查詢會失敗，而不會改用你網路的 DNS</string>
+    <plurals name="netx_dns_stats_n">
+        <item quantity="other">自上次變更以來：已回應 %1$d 次查詢，失敗 %2$d 次。</item>
+    </plurals>
     <string name="netx_dns_last_error">上次的問題：%1$s</string>
     <string name="netx_dns_error_http2">伺服器只接受 HTTP/2，Shelter 在這裡無法使用</string>
     <string name="netx_dns_error_address">位址有誤：%1$s</string>
@@ -133,7 +145,7 @@
     <string name="netx_exc_again_desc">已不再允許：%1$s。關閉「封鎖未使用 VPN 的連線」時，Android 會忘記這些應用程式；設定 VPN 時已凍結的應用程式也會被排除。</string>
     <string name="netx_exc_needs_lockdown">例外只在開啟「封鎖未使用 VPN 的連線」時有效。請一併傳送 lockdown=true。</string>
 
-    <string name="netx_activity">不占用 VPN 的網路記錄</string>
+    <string name="netx_activity">網路記錄（可與你的 VPN 並用）</string>
     <string name="netx_activity_on">記錄工作應用程式連線的伺服器</string>
     <string name="netx_activity_on_desc">Android 本身的記錄，包含查詢的名稱和連線的伺服器。不需要 VPN，所以你的 VPN 應用程式可以保留。</string>
     <string name="netx_activity_confirm">Android 會記錄工作應用程式查詢的每個名稱和連線的每個伺服器，並大約每一個半小時把記錄交給 Shelter。Shelter 只在這支手機上保留最新的 3000 筆。\n\n開啟期間，工作資料夾的快速設定可能會顯示你的機構可以查看它的網路流量：那個機構就是你自己。</string>
@@ -168,6 +180,7 @@
     <string name="netx_activity_kind_dns_none">已查詢，無回應</string>
     <string name="netx_activity_kind_connect">已連線</string>
     <string name="netx_activity_empty">目前沒有記錄。工作應用程式連網後，Android 大約會在一個半小時內交出第一批記錄。</string>
+    <string name="netx_activity_empty_off">這裡沒有內容。記錄功能已關閉。</string>
     <string name="netx_activity_manage">管理</string>
     <string name="netx_activity_clear">清除記錄</string>
     <string name="netx_activity_clear_desc">刪除所有已儲存的記錄</string>
@@ -176,7 +189,7 @@
     <string name="netx_see">工作應用程式看得到什麼</string>
     <string name="netx_see_check">檢查網路</string>
     <string name="netx_see_check_desc">工作應用程式和個人應用程式各自看到的 VPN、DNS 伺服器和網路。不會傳送任何資料。</string>
-    <string name="netx_see_ip">查詢公開 IP 位址</string>
+    <string name="netx_see_ip">查看你的公開 IP 位址</string>
     <string name="netx_see_ip_desc">伺服器看到的位址和國家，工作應用程式和個人應用程式分開查詢。會向網路上的伺服器查詢。</string>
     <string name="netx_see_ip_confirm">Shelter 會從工作資料夾和個人資料夾各向 ifconfig.co 查詢一次（失敗時改用 am.i.mullvad.net）。這些伺服器會看到你的公開 IP 位址，就像每個網站一樣；不會傳送其他任何資料。</string>
     <string name="netx_see_ip_go">查詢</string>
@@ -223,7 +236,7 @@
     <string name="netplus_filter_short">封鎖廣告和追蹤器</string>
     <string name="netplus_filter_desc_short">約 80,000 個廣告、追蹤器和惡意軟體網站將無法連上</string>
     <string name="netplus_soft_cutoff_short">斷網的應用程式也繼續過濾</string>
-    <string name="netplus_soft_cutoff_desc_short">過濾器繼續執行，但斷網的應用程式封鎖效果較弱</string>
+    <string name="netplus_soft_cutoff_desc_short">廣告仍會被封鎖，但斷網的應用程式不會完全斷線</string>
     <string name="netplus_schedule_desc_short">選定的應用程式在兩個時間之間離線，例如晚上</string>
     <string name="netx_entry_desc_short">僅限 Wi-Fi、過濾清單、安全搜尋、加密 DNS 等</string>
     <string name="net_block_all_short">切斷所有工作應用程式的網路</string>
@@ -240,7 +253,7 @@
     <string name="netx_lead">細部控制工作應用程式如何連網。</string>
     <string name="netx_exc_short">不需 VPN 也能連網的應用程式</string>
     <string name="netx_exc_status_no_vpn">需要永久連線的 VPN 應用程式</string>
-    <string name="netx_exc_status_shelter">Shelter 占用 VPN 位置時無法使用</string>
+    <string name="netx_exc_status_shelter">Shelter 過濾器開啟時會關閉</string>
     <string name="netx_filter_off_desc_short">過濾清單、加密 DNS 和安全搜尋都要透過它運作</string>
     <string name="netx_lists_auto_desc_short">每週一次，只在 Wi-Fi 或其他非計量付費網路上進行</string>
     <string name="netx_dns_strict_short">絕不使用未加密的 DNS</string>
@@ -249,7 +262,7 @@
     <string name="netx_activity_on_desc_short">Android 本身的記錄。不需要 VPN，你的 VPN 可以保留</string>
     <string name="netx_safe_adult_desc_short">將 HaGeZi 成人內容清單加入過濾器</string>
     <string name="netx_see_check_desc_short">工作和個人應用程式各自看到的 VPN、DNS 和網路</string>
-    <string name="netx_see_ip_desc_short">伺服器看到的位址。會向網路上的伺服器查詢</string>
+    <string name="netx_see_ip_desc_short">網站看到的位址。只會向一個網站查詢一次</string>
 
     <string name="netx_activity_lead">你的工作應用程式和哪些伺服器連線過。</string>
     <string name="netx_activity_status_on_short">記錄中</string>

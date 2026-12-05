@@ -54,6 +54,15 @@
     </plurals>
     <string name="life_busy_permission">Shelter 读取你个人日历中活动的开始和结束时间（绝不读取标题、地点或参与者），在工作资料中把它们显示为「忙碌」。Android 会请你允许访问日历。</string>
     <string name="life_busy_options">复制哪些内容</string>
+    <plurals name="life_busy_options_desc_n">
+        <item quantity="other">未来 %1$d 天，不含全天活动</item>
+    </plurals>
+    <plurals name="life_busy_options_all_day_n">
+        <item quantity="other">未来 %1$d 天，包含全天活动</item>
+    </plurals>
+    <plurals name="life_busy_days_n">
+        <item quantity="other">未来 %1$d 天</item>
+    </plurals>
     <string name="life_busy_all_day_on">包含全天活动</string>
     <string name="life_busy_all_day_off">不含全天活动</string>
     <string name="life_busy_auto">自动保持最新</string>
@@ -81,7 +90,7 @@
     <string name="life_qs_some_refused">部分内容被略过：Shelter 只传递分享应用自己交出的文件。</string>
 
     <!-- 双号码 -->
-    <string name="life_two">双号码、银行和 UPI 应用</string>
+    <string name="life_two">第二个号码和银行应用</string>
     <string name="life_two_open">应用的第二个账号</string>
     <string name="life_two_open_desc">第二个 WhatsApp、短信验证码、第二个号码，以及会检查 SIM 卡的银行应用</string>
     <string name="life_number">第二个号码</string>
@@ -90,10 +99,12 @@
     <string name="life_number_text">Android 把 SIM 卡的电话和短信功能留在个人资料中。工作资料不能有自己的号码，所以第二个账号（WhatsApp、Telegram、Signal）需要从别处获得第二个号码：\n\n1. 第二张 SIM 卡或 eSIM。大多数手机支持双卡。用这个号码注册第二个账号：验证码会发到个人资料的「信息」应用，Shelter 的验证码转发（「双开账号」页面上的「工作应用验证码」）可以让你把它复制到工作应用中。\n\n2. 安装在工作资料中的通话应用提供的号码（你所在地区可用的网络号码服务）。它通过网络接收电话和短信，所以在工作资料中也能用。有些聊天应用不接受这类号码。\n\n3. 座机或你仍持有的旧号码：应用注册时选择「给我打电话」，而不是短信。\n\nWhatsApp Business 也可以使用座机号码。请保持号码有效：号码被下一个人拿到后，账号可能会被他接管。</string>
 
     <!-- SIM 卡绑定 -->
-    <string name="life_sim">会检查 SIM 卡的银行和 UPI 应用</string>
-    <string name="life_sim_intro">许多 UPI、钱包和银行应用会从手机发一条短信，把你的账号与 SIM 卡绑定。在工作资料中，这条短信经常发不出去，导致设置失败。</string>
+    <string name="life_sim">会检查 SIM 卡的银行和支付应用</string>
+    <string name="life_sim_intro">许多银行、钱包和支付应用（例如印度的 UPI 应用）会从手机发一条短信，把你的账号与 SIM 卡绑定。在工作资料中，这条短信经常发不出去，导致设置失败。</string>
     <string name="life_sim_blocked">这台手机完全不允许工作资料发送短信。请把这些应用留在个人资料中。</string>
     <string name="life_sim_none">工作资料中没有应用请求发送短信。</string>
+    <string name="life_sim_no_banks">工作资料中没有会检查 SIM 卡的银行应用</string>
+    <string name="life_sim_others">其他可以发短信的应用</string>
     <string name="life_sim_links">用个人资料的「信息」应用发短信</string>
     <string name="life_sim_links_desc">工作应用中的短信、电话、地图和电子邮件链接会在个人应用中打开。这样，请「信息」应用代发验证短信的应用就能正常工作：你在个人资料的「信息」应用中点发送，短信从 SIM 卡发出。</string>
     <string name="life_sim_known">会通过短信把你的账号与 SIM 卡绑定</string>
@@ -114,11 +125,11 @@
     <!-- 司机设置 -->
     <string name="life_driver">零工：司机设置</string>
     <string name="life_driver_intro">网约车和配送应用必须保持运行、知道你的位置并大声提醒。点按应用，看看哪些因素可能挡住它的提醒。</string>
-    <string name="life_driver_none">工作资料中还没有司机或配送应用。用「添加司机应用」添加你的应用。</string>
+    <string name="life_driver_none">工作资料中还没有司机或配送应用。</string>
     <string name="life_driver_check_desc">检查哪些因素可能挡住它的派单和订单请求</string>
     <string name="life_driver_add">添加司机应用</string>
     <string name="life_driver_add_desc">你用来接单的任何工作应用</string>
-    <string name="life_driver_warning">有些平台会封禁在克隆或第二份副本中运行的账号，或在两台手机上登录的同一账号。每个账号只在一个地方使用；依赖第二份副本之前，请先阅读平台规则。</string>
+    <string name="life_driver_warning">有些应用会封禁在两个地方使用的账号。每个账号只在一个地方使用。</string>
     <string name="life_driver_awake">未冻结或暂停</string>
     <string name="life_driver_asleep">已冻结或暂停：它收不到任何消息</string>
     <string name="life_driver_no_autofreeze">Shelter 的自动化永远不会冻结它</string>
@@ -223,6 +234,9 @@
     <string name="life_more_tap">点按即可申请更多时间。</string>
     <string name="life_more_tap_page">点按即可给予更多时间。</string>
     <string name="life_more_title">%1$s：更多时间</string>
+    <plurals name="life_more_minutes_n">
+        <item quantity="other">再多 %1$d 分钟</item>
+    </plurals>
     <plurals name="life_more_opens">
         <item quantity="other">再打开 %1$d 次</item>
     </plurals>
@@ -242,7 +256,7 @@
     <string name="life_opens_today">今天 %1$d/%2$d</string>
     <string name="life_opens_none_left">今天的打开次数已用完。</string>
     <string name="life_opens_add">添加打开次数限制</string>
-    <string name="life_opens_add_desc">按每天打开的次数限制应用，而不是按分钟</string>
+    <string name="life_opens_add_desc">让应用每天只能打开几次</string>
     <string name="life_opens_for">%1$s 的每日打开次数</string>
     <string name="life_opens_remove">不限打开次数</string>
     <string name="life_opens_desc">一分钟内回来算同一次。多打开一次，应用就会暂停到午夜。和每日限额一样，需要使用情况访问权限。</string>
@@ -256,8 +270,8 @@
     <!-- 个人应用 -->
     <string name="life_p">个人应用（需 Shizuku）</string>
     <string name="life_p_desc">为工作资料以外的应用设置每日限额和就寝时间。Shelter 通过 Shizuku 暂停它们，方式与系统自带的应用计时器相同。已暂停的应用也要通过 Shizuku 恢复：如果 Shizuku 停止（重启后），它们会一直保持暂停，直到 Shizuku 再次运行。</string>
-    <string name="life_p_shizuku_missing">Shizuku 未运行</string>
-    <string name="life_p_shizuku_missing_desc">暂停个人应用时需要</string>
+    <string name="life_p_shizuku_missing">启动 Shizuku 应用</string>
+    <string name="life_p_shizuku_missing_desc">Shelter 需要它来暂停个人应用</string>
     <string name="life_p_shizuku_text">Shelter 管理工作资料，但管不了个人应用。免费应用 Shizuku 可以把暂停它们的权限借给 Shelter。安装 Shizuku 并启动它（无线调试或电脑），然后回到这里。</string>
     <string name="life_p_shizuku_allow">允许 Shelter 使用 Shizuku</string>
     <string name="life_p_shizuku_allow_desc">Shizuku 只问你一次</string>
@@ -332,8 +346,8 @@
         <item quantity="other">已复制 %d 个联系人</item>
     </plurals>
     <string name="life_contacts_status_none">让第二个 WhatsApp 只看到你选的人</string>
-    <string name="life_busy_status">在工作日历中显示你正忙</string>
-    <string name="life_qs_status">从工作应用用 Quick Share 发文件</string>
+    <string name="life_busy_status">别人能看到你什么时候在忙</string>
+    <string name="life_qs_status">把文件发送到附近的手机</string>
     <plurals name="life_driver_status_n">
         <item quantity="other">%d 个司机应用</item>
     </plurals>
@@ -344,7 +358,7 @@
     <string name="life_assisted_status">给银行应用一个更安全的空间</string>
     <string name="life_room_status">如果你的工作需要工作资料</string>
 
-    <string name="life_two_open_desc_short">第二个 WhatsApp、短信验证码、第二个号码</string>
+    <string name="life_two_open_desc_short">另一个 WhatsApp、短信验证码、额外的号码</string>
     <string name="life_contacts_auto_desc_short">打开 Shelter 时复制变更，每天最多两次</string>
     <string name="life_contacts_remove_desc_short">删除副本；你的个人联系人保持不变</string>
     <string name="life_busy_auto_desc_short">打开 Shelter 时复制变更，每天最多两次</string>

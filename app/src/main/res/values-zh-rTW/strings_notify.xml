@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">回覆功能作用在個人資料夾中的副本上。請一併開啟「在個人資料夾中顯示工作通知」。</string>
     <string name="fn_car">Android Auto 與手錶</string>
     <string name="fn_car_desc">各自能用哪些功能</string>
-    <string name="fn_car_explain">智慧手錶（Wear OS、Galaxy Watch 和大多數健身手錶）會顯示這些副本和它們的「回覆」按鈕。\n\nAndroid Auto 會朗讀訊息，讓你用語音回覆。它只顯示從 Play 商店安裝的應用程式的訊息，所以要使用 Shelter Plus，請在 Android Auto 的開發人員設定中開啟「Unknown sources」（不明來源）。輕觸它的版本號碼十次即可顯示這些設定。\n\n你的回覆會透過工作應用程式自己的「回覆」按鈕送出，而且只在兩個資料夾保持連線時有效（「同步工作螢幕截圖」）。</string>
+    <string name="fn_car_explain">智慧手錶（Wear OS、Galaxy Watch 和大多數健身手錶）會顯示這些副本和它們的「回覆」按鈕。\n\nAndroid Auto 會朗讀訊息，讓你用語音回覆。它只顯示從 Play 商店安裝的應用程式的訊息，所以要使用 Shelter Plus，請在 Android Auto 的開發人員設定中開啟「Unknown sources」（不明來源）。輕觸它的版本號碼十次即可顯示這些設定。\n\n你的回覆會透過工作應用程式自己的「回覆」按鈕送出，而且只在兩個資料夾保持連線時有效（「複製工作螢幕截圖」）。</string>
     <string name="fn_reply_me">你</string>
     <string name="fn_reply_label">回覆</string>
     <string name="fn_reply_read">標示為已讀</string>
@@ -57,6 +57,7 @@
     <string name="fn_away">下班自動回覆</string>
     <string name="fn_away_on">自動回覆工作聊天</string>
     <string name="fn_away_on_hours">在上班時間（%1$s）以外，所選應用程式中的每個聊天會收到一次你的回覆。</string>
+    <string name="fn_away_on_hours_short">上班時間以外，所選應用程式中的每個聊天只會收到一次你的自動回覆</string>
     <string name="fn_away_on_always">你不在：所選應用程式中的每個聊天隨時都會收到一次你的回覆。</string>
     <string name="fn_away_text">你的回覆</string>
     <string name="fn_away_text_hint">我已經下班了，明天再回覆你。</string>
@@ -81,6 +82,7 @@
     <plurals name="fn_away_log_today">
         <item quantity="other">今天已送出 %d 則回覆。輕觸即可查看最近的回覆。</item>
     </plurals>
+    <string name="fn_away_log_none_today">今天還沒有送出。輕觸即可查看最近的回覆。</string>
     <string name="fn_away_log_line">%1$s（%2$s）\n%3$s</string>
     <string name="fn_away_log_empty">還沒有送出任何回覆。</string>
     <string name="fn_away_desc">適用於通知有「回覆」按鈕的應用程式（WhatsApp、Telegram、Signal、Teams、Slack 和大多數聊天應用程式）。你在上班時不會送出任何回覆。</string>
@@ -97,7 +99,7 @@
     </plurals>
     <string name="fn_call_bad">問題</string>
     <string name="fn_call_warn">值得一看</string>
-    <string name="fn_call_ok">正常</string>
+    <string name="fn_call_ok">一切正常</string>
     <string name="fn_call_info">值得知道</string>
     <string name="fn_call_more">更多</string>
     <string name="fn_call_again">再檢查一次</string>
@@ -126,7 +128,7 @@
     <string name="fn_chk_fsi_bad">無法顯示來電畫面</string>
     <string name="fn_chk_fsi_bad_desc">來電只會顯示為小通知。輕觸即可允許它使用全螢幕通知。</string>
     <string name="fn_chk_fsi_none">不要求來電畫面</string>
-    <string name="fn_chk_fsi_none_desc">這個應用程式用自己的方式顯示來電。</string>
+    <string name="fn_chk_fsi_none_desc">這個應用程式用自己的方式顯示來電</string>
     <string name="fn_chk_channel_never">還沒偵測到來電</string>
     <string name="fn_chk_channel_never_desc">請人用這個應用程式打給你，然後再檢查一次：這樣 Shelter 就能看到它的來電是如何送達的。</string>
     <string name="fn_chk_channel_seen">已偵測到來電</string>
@@ -140,8 +142,8 @@
     <string name="fn_chk_background_bad">背景活動受限</string>
     <string name="fn_chk_background_bad_desc">Android 會在它不在螢幕上時停止它，因此收不到來電。輕觸即可解除限制。</string>
     <string name="fn_chk_battery_ok">未受電池最佳化限制</string>
-    <string name="fn_chk_battery_warn">受電池最佳化限制</string>
-    <string name="fn_chk_battery_warn_desc">手機休眠時，來電可能延遲送達。輕觸後，在工作資料夾的清單中找到這個應用程式，選擇「不要最佳化」。</string>
+    <string name="fn_chk_battery_warn">省電設定可能會讓來電延遲</string>
+    <string name="fn_chk_battery_warn_desc">輕觸後找到這個應用程式，選擇「不要最佳化」。否則手機休眠時，來電可能會延遲。</string>
     <string name="fn_chk_overlay_ok">可以顯示在其他應用程式上層</string>
     <string name="fn_chk_overlay_warn">無法顯示在其他應用程式上層</string>
     <string name="fn_chk_overlay_warn_desc">有些通訊應用程式需要這項權限才能顯示來電畫面。輕觸即可允許。</string>
@@ -152,8 +154,8 @@
     <string name="fn_chk_dnd_ok">「零打擾」已關閉</string>
     <string name="fn_chk_dnd_on">「零打擾」已開啟</string>
     <string name="fn_chk_dnd_on_desc">除非應用程式獲准突破，否則工作應用程式的來電可能會保持靜音。輕觸即可開啟設定。</string>
-    <string name="fn_chk_maker">%1$s 的電池規則</string>
-    <string name="fn_chk_maker_desc">手機製造商會加上自己的電池規則，Android 無法回報。輕觸即可查看適用於你手機的步驟。</string>
+    <string name="fn_chk_maker">%1$s 手機的額外電池規則</string>
+    <string name="fn_chk_maker_desc">輕觸即可查看適用於你手機的步驟。這些規則可能會擋下來電，而 Android 看不到它們。</string>
 
     <!-- 33：工作音效 -->
     <string name="fn_sound">工作音效</string>
@@ -203,7 +205,7 @@
         <item quantity="other">%d 個人名或字詞</item>
     </plurals>
     <string name="fn_digest_on_short">集中送達</string>
-    <string name="fn_digest_on_desc_short">先收起來，在 %1$s 集中送達</string>
+    <string name="fn_digest_on_desc_short">先收起來，在 %1$s 一起顯示</string>
     <string name="fn_digest_silent_desc_short">讓它的通知在集中送達前保持安靜</string>
     <string name="fn_away_groups_desc_short">關閉時：只有一對一聊天會收到回覆</string>
     <string name="fn_media_on_short">個人播放器中的工作音樂</string>
@@ -219,5 +221,8 @@
     </plurals>
     <plurals name="fn_call_status_ok_n">
         <item quantity="other">已通過 %d 項檢查</item>
+    </plurals>
+    <plurals name="fn_call_info_n">
+        <item quantity="other">%d 件需要知道的事</item>
     </plurals>
 </resources>

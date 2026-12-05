@@ -4,6 +4,7 @@
     <!-- ==== 页面 ==== -->
     <string name="guide_intro">按你的需要设置工作资料，检查手机能否让它正常运行，并看看 Shelter 自己做了什么。</string>
     <string name="guide_packs_section">国家/地区和旅行</string>
+    <string name="guide_packs_open">现成的配置</string>
     <string name="guide_phone_section">你的手机</string>
     <string name="guide_keep_section">资料间共享</string>
     <string name="guide_trust_section">信任</string>
@@ -17,7 +18,7 @@
     <string name="guide_hero_choose">选择目标</string>
 
     <!-- ==== 按目标设置 ==== -->
-    <string name="guide_goal">按目标设置</string>
+    <string name="guide_goal">设置指南</string>
     <string name="guide_goal_none">告诉 Shelter 这个资料的用途，获取相应的步骤</string>
     <plurals name="guide_goal_progress">
         <item quantity="other">%1$s：已完成 %2$d/%3$d 步</item>
@@ -106,7 +107,7 @@
     <string name="guide_step_freeze_how">在「工作」标签页中点按一个应用，然后选择「冻结」。已冻结的应用无法运行，也不能发送通知。随时可以再次打开它。</string>
     <string name="guide_step_freeze_open">打开「工作」标签页</string>
     <string name="guide_step_help">了解 Shelter 用语</string>
-    <string name="guide_step_help_desc">用简单的话说明冻结、暂停和模式是什么意思</string>
+    <string name="guide_step_help_desc">冻结、暂停和模式是什么意思</string>
     <string name="guide_step_apps_how">在「个人」标签页中点按一个应用，即可把它复制到工作资料。副本的图标上会有一个公文包标志。</string>
     <string name="guide_step_apps_open">打开「个人」标签页</string>
     <string name="guide_step_apps_other">其他方式</string>
@@ -116,7 +117,7 @@
     <string name="guide_packs_desc">一键设置某些国家/地区要求使用的应用，以及旅行用的应用</string>
     <string name="guide_packs_desc_short">某些国家/地区或旅行所需应用的预设</string>
     <string name="guide_packs_intro">预设包会设置某个国家/地区的人常被要求安装的应用，让它们待在工作资料中，并尽量少给权限。预设包从不安装或卸载任何应用，而且可以撤销。</string>
-    <string name="guide_packs_lead">为某些国家/地区要求使用的应用准备好的现成设置。</string>
+    <string name="guide_packs_lead">为某些国家/地区或旅行所需的应用准备的现成配置。</string>
     <string name="guide_packs_countries">国家/地区</string>
     <string name="guide_packs_trips">旅行</string>
     <plurals name="guide_pack_found">
@@ -130,23 +131,24 @@
     <string name="guide_trip_on_short">旅行中</string>
 
     <string name="guide_pack_ru">俄罗斯</string>
-    <string name="guide_pack_ru_desc">MAX、Gosuslugi 和 RuStore，与其他应用隔开</string>
+    <string name="guide_pack_ru_desc">MAX、Gosuslugi 和 RuStore，与你的个人数据隔开</string>
     <string name="guide_pack_ru_text">适合需要使用 MAX、Gosuslugi 或 RuStore 的人。在工作资料中，这些应用看不到你的个人通讯录、照片和应用。预设包会拒绝它们访问通讯录和位置，让 MAX 的通话和通知正常工作，在你离开 Gosuslugi 和 RuStore 五分钟后冻结它们，并检查工作资料中有没有 VPN（你个人资料中的 VPN 管不到工作应用）。如果你愿意，它还会把 VK 开发套件中的分析服务加入 Shelter 的过滤列表。</string>
     <string name="guide_pack_cn">中国</string>
-    <string name="guide_pack_cn_desc">微信、支付宝和反诈应用，拒绝相关权限</string>
-    <string name="guide_pack_cn_text">适合需要使用微信、支付宝或国家反诈中心应用的人。在工作资料中，它们看不到你的个人通讯录、照片和应用。预设包会拒绝它们访问通讯录和位置，用完支付宝后将其冻结，并让反诈应用保持安装但不起作用：已冻结、在隔离区、所有权限都被拒绝。需要出示时，检查图块会把它解冻十分钟。</string>
+    <string name="guide_pack_cn_desc">微信、支付宝和反诈应用，无法访问你的数据</string>
+    <string name="guide_pack_cn_antifraud_app">反诈应用（国家反诈中心）</string>
+    <string name="guide_pack_cn_text">适合需要使用微信、支付宝或国家反诈中心应用的人。在工作资料中，它们看不到你的个人通讯录、照片和应用。预设包会拒绝它们访问通讯录和位置，用完支付宝后将其冻结，并让反诈应用保持安装但不起作用：已冻结、在隔离区、所有权限都被拒绝。需要出示时，快捷设置中的「显示应用 10 分钟」图块会把它解冻十分钟。</string>
     <string name="guide_pack_cn_tile">从快捷设置把反诈应用解冻十分钟</string>
     <string name="guide_pack_ir">伊朗</string>
-    <string name="guide_pack_ir_desc">Eitaa、Bale 和 Rubika，与其他应用隔开</string>
+    <string name="guide_pack_ir_desc">Eitaa、Bale 和 Rubika，与你的个人数据隔开</string>
     <string name="guide_pack_ir_text">适合因银行、学校或各种服务而需要使用 Eitaa、Bale 或 Rubika 的人。在工作资料中，它们看不到你的个人通讯录、照片和应用。预设包会拒绝它们访问通讯录、位置、通话记录和短信，让 Eitaa 和 Bale 的消息和通话正常工作，用完 Rubika 后将其冻结，并显示工作资料中是否有 VPN 在运行。</string>
-    <string name="guide_pack_vn">越南：VNeID</string>
-    <string name="guide_pack_vn_desc">身份证应用，检查 NFC 和相机</string>
+    <string name="guide_pack_vn">越南</string>
+    <string name="guide_pack_vn_desc">VNeID，身份证应用。会检查读卡功能和相机。</string>
     <string name="guide_pack_vn_text">适合需要使用 VNeID 的人。它会通过 NFC 读取身份证芯片并拍照，所以预设包会保留相机权限，检查 NFC 是否可用，拒绝通讯录、位置、麦克风等其他权限，并在用完 VNeID 后将其冻结。Shelter 会按名称查找 VNeID；如果找不到，请在下方添加。</string>
     <string name="guide_pack_gulf">阿联酋和沙特阿拉伯</string>
     <string name="guide_pack_gulf_desc">BOTIM、ToTok、UAE PASS、Tawakkalna、Absher</string>
     <string name="guide_pack_gulf_text">适用于阿拉伯联合酋长国和沙特阿拉伯常用的通话应用和政务应用。通话应用保留通话和通知，但既拿不到你的通讯录（按号码添加联系人），也拿不到你的位置。政务应用用完后会被冻结。</string>
     <string name="guide_pack_trip_cn">去中国旅行</string>
-    <string name="guide_pack_trip_cn_desc">旅行用的微信、支付宝、滴滴和高德地图，在家时休眠</string>
+    <string name="guide_pack_trip_cn_desc">微信、支付宝、滴滴和高德地图。旅行前保持冻结。</string>
     <string name="guide_pack_trip_cn_text">去中国旅行用的应用。它们保留位置权限（用于地图和打车），但拿不到通讯录，并且在旅行开始前一直保持冻结。你可以自己开启旅行，也可以让 Shelter 在手机位于中国时自动开启，回到家后自动关闭。</string>
     <string name="guide_pack_trip">你自己的旅行</string>
     <string name="guide_pack_trip_desc">出国时需要的应用，适用于任何国家/地区</string>
@@ -172,11 +174,11 @@
     <string name="guide_pack_extra_remove">把这个应用移出预设包？它的设置会保持不变。</string>
     <string name="guide_pack_extra_remove_yes">移出</string>
     <string name="guide_pack_add">添加其他应用</string>
-    <string name="guide_pack_add_desc">工作资料中应该属于这个预设包的应用</string>
+    <string name="guide_pack_add_desc">把一个工作应用加入这个预设包</string>
     <string name="guide_pack_setup">设置</string>
     <string name="guide_pack_apply">设置这些应用</string>
     <string name="guide_pack_apply_again">重新设置</string>
-    <string name="guide_pack_apply_desc">为工作资料中找到的应用拒绝权限，并在用完后冻结</string>
+    <string name="guide_pack_apply_desc">阻止它们访问你的数据，并在用完后冻结</string>
     <string name="guide_pack_applied_at">设置于 %1$s。添加应用后请再点按一次。</string>
     <string name="guide_pack_apply_yes">设置</string>
     <string name="guide_pack_opt_refuse">拒绝每个应用列出的权限</string>
@@ -240,7 +242,8 @@
 
     <!-- 检查图块 -->
     <string name="guide_tile">显示应用 10 分钟</string>
-    <string name="guide_inspect_section">检查图块</string>
+    <string name="guide_inspect_section">显示应用 10 分钟</string>
+    <string name="guide_inspect_status_none">还没有选择应用</string>
     <string name="guide_inspect_intro">有人要求查看某个应用时，快捷设置中的这个图块会在工作资料中把它解冻十分钟并打开。之后 Shelter 会再次冻结它。</string>
     <string name="guide_inspect_app">图块显示的应用</string>
     <string name="guide_inspect_now">立即显示</string>
@@ -302,7 +305,7 @@
     </plurals>
     <string name="guide_kt_inexact">Shelter 在这里无法使用精确闹钟，因此 Android 可能会把检查推迟最多 20 分钟。</string>
     <string name="guide_kt_work_worse">工作应用的表现比个人应用差。手机会单独对待工作资料：请给工作应用同样的电池设置，工作资料自己的设置中也要改。</string>
-    <string name="guide_kt_fix">在你的 %1$s 上需要更改：</string>
+    <string name="guide_kt_fix">在你的 %1$s 手机上需要更改的设置：</string>
     <string name="guide_kt_done_title">过夜测试已完成</string>
     <string name="guide_kt_done_desc">打开 Shelter → Plus →「设置指南」→「手机是否会停止工作应用？」查看结果。</string>
     <string name="guide_kt_work_battery">工作资料的电池设置</string>
@@ -311,7 +314,7 @@
 
     <!-- Android 17（健康检查中） -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_lan">本地网络权限</string>
+    <string name="guide_a17_lan">你的 Wi-Fi 上的设备</string>
     <string name="guide_a17_lan_none">没有工作应用请求访问你家庭网络中的设备</string>
     <plurals name="guide_a17_lan_ok">
         <item quantity="other">请求访问家庭网络的 %1$d 个工作应用都已获得允许</item>
@@ -334,7 +337,7 @@
 
     <!-- 工作资料自己的设置 -->
     <string name="guide_settings_intro">每一行都会打开工作资料自己的那份设置界面，在隐藏或禁用这些界面的手机上也一样。</string>
-    <string name="guide_settings_lead">打开工作资料自己的设置界面。</string>
+    <string name="guide_settings_lead">逐个打开工作资料自己的设置页面。</string>
     <string name="guide_settings_you">账号与安全</string>
     <string name="guide_settings_apps">应用</string>
     <string name="guide_settings_privacy">隐私与访问权限</string>
@@ -349,8 +352,10 @@
     <string name="guide_screen_passwords_desc">在工作应用中由哪个密码管理器自动填充</string>
     <string name="guide_screen_lock">工作锁屏</string>
     <string name="guide_screen_lock_desc">工作资料单独的 PIN 码或图案</string>
+    <string name="guide_lock_phone_first">Android 会先要求你为手机设置屏幕锁。之后你就可以为工作应用设置单独的锁屏。</string>
     <string name="guide_screen_apps">所有工作应用</string>
     <string name="guide_screen_apps_desc">每个工作应用的应用信息、存储空间和权限</string>
+    <string name="guide_screen_apps_work_tab">然后点按顶部的「工作」标签页。</string>
     <string name="guide_screen_defaults">默认应用</string>
     <string name="guide_screen_defaults_desc">工作资料中的浏览器和其他默认应用</string>
     <string name="guide_screen_keyboard">键盘</string>
@@ -369,11 +374,12 @@
     <string name="guide_screen_usage_desc">可以查看你在用哪些应用的工作应用</string>
     <string name="guide_screen_listeners">通知使用权</string>
     <string name="guide_screen_listeners_desc">可以读取通知的工作应用（手表应用）</string>
+    <string name="guide_listeners_missing">你的手机没有为工作应用提供这个页面。可以改用 Shelter 的「通知」页面申请这项权限。</string>
     <string name="guide_screen_connected">关联的工作应用和个人应用</string>
     <string name="guide_screen_connected_desc">允许跨资料通信的应用</string>
     <string name="guide_screen_profile">工作资料设置</string>
     <string name="guide_screen_profile_desc">资料自己的页面，其中有共享开关，例如工作日历</string>
-    <string name="guide_screen_profile_desc_short">它自己的页面，含工作日历等开关</string>
+    <string name="guide_screen_profile_desc_short">共享开关，例如在日历中显示工作活动</string>
     <string name="guide_screen_home">全部设置</string>
     <string name="guide_screen_home_desc">工作资料的设置应用</string>
 
@@ -439,22 +445,29 @@
     <string name="guide_translate_desc_short">修正你所用语言中的机器译文</string>
 
     <!-- Shelter Plus 自己做了什么 -->
-    <string name="guide_self">Shelter Plus 自己做了什么</string>
-    <string name="guide_self_desc">它的权限及原因，以及它每一次联网</string>
+    <string name="guide_self">Shelter 自己做了什么</string>
+    <string name="guide_self_desc">Shelter 能做什么，以及它什么时候联网</string>
     <string name="guide_self_intro">Shelter 是你手机上的客人，却对工作资料拥有很大的权力。下面是它拥有的权限，以及它会用网络做什么。</string>
     <string name="guide_self_lead">Shelter 能在你的手机上做什么，以及它何时联网。</string>
     <string name="guide_self_status_ask">只在你要求时联网</string>
     <string name="guide_self_status_daily">每天联网一次，检查更新</string>
     <string name="guide_self_status_filter">为广告过滤和更新而联网</string>
+    <string name="guide_self_status_filter_only">仅为广告过滤联网</string>
     <string name="guide_self_online">联网</string>
     <string name="guide_self_update">检查更新</string>
+    <string name="guide_self_last_check">上次检查：%1$s</string>
+    <string name="guide_self_update_how_auto">每天一次，以及你点按「检查更新」时</string>
+    <string name="guide_self_update_how_manual">只在你点按「检查更新」时。Shelter 会向 GitHub 查询最新版本</string>
     <string name="guide_self_filter">广告和跟踪器过滤（工作资料）</string>
     <string name="guide_self_filter_short">广告和跟踪器过滤</string>
+    <string name="guide_self_filter_counts">已检查：%1$d，已拦截：%2$d</string>
+    <string name="guide_self_filter_how">已开启。Shelter 会检查工作应用想访问哪些网站，并拦截广告和跟踪器。它使用你所在网络自己的服务器，没有时则使用 Quad9</string>
     <string name="guide_self_filter_off">已关闭：Shelter 不会为工作应用查询任何域名</string>
     <string name="guide_self_nothing_else">没有其他了</string>
     <string name="guide_self_nothing_else_desc">没有分析，没有广告，不上传崩溃报告。报告和日志只有在你自己分享时才会离开手机。</string>
     <string name="guide_self_nothing_else_desc_short">没有分析、广告或崩溃上传。日志只会发到你指定的地方。</string>
     <string name="guide_self_traffic">Shelter 使用的流量</string>
+    <string name="guide_self_traffic_status">个人：%1$s · 工作：%2$s</string>
     <string name="guide_self_personal">个人资料</string>
     <string name="guide_self_work">工作资料</string>
     <string name="guide_self_bytes">发送 %1$s，接收 %2$s</string>
@@ -473,11 +486,11 @@
     <string name="guide_self_permissions">权限</string>
     <string name="guide_self_owner">工作资料的管理者</string>
     <string name="guide_self_owner_desc">Shelter 创建并管理工作资料：它可以在那里冻结应用、拒绝权限和设置规则。在你的个人资料中，它没有这样的权力。</string>
-    <string name="guide_self_owner_desc_short">它管理工作资料，但对你自己的应用没有这样的权力。</string>
+    <string name="guide_self_owner_desc_short">Shelter 管理工作资料，但无法控制你的个人应用。</string>
     <string name="guide_self_source">每项权限也都列在 GitHub 上 Shelter Plus 源代码的 AndroidManifest.xml 中，并附有说明。</string>
     <string name="guide_perm_on">已允许</string>
     <string name="guide_perm_off">未允许</string>
-    <string name="guide_perm_state_both">个人资料：%1$s · 工作资料：%2$s</string>
+    <string name="guide_perm_state_both">个人：%1$s · 工作：%2$s</string>
     <string name="guide_perm_state_personal_on">已允许</string>
     <string name="guide_perm_state_personal_off">未允许</string>
     <string name="guide_perm_other_why">%1$s，供 Shelter 的某项功能或某个库使用</string>

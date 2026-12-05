@@ -5,13 +5,14 @@
     <string name="api_receivers_everyone">所有人：这台手机上的任何应用</string>
     <string name="api_receivers_only">仅限我选择的应用</string>
     <string name="api_receivers_sum_everyone">所有人：这台手机上的任何应用都能读取。对于可能删除或泄露数据的命令，回复只会发给发出命令的应用。</string>
+    <string name="api_receivers_sum_everyone_short">这台手机上的任何应用</string>
     <string name="api_receivers_sum_only">仅限这些应用：%1$s</string>
     <string name="api_receivers_sum_none">仅限你选择的应用，但还没有选择任何应用：没有应用会收到回复或事件。</string>
     <string name="api_receivers_pick">可以接收回复和事件的应用</string>
     <string name="api_receivers_suggested">%1$s（自动化应用）</string>
     <string name="api_receivers_plugin_host">%1$s（自称可运行 Tasker 插件）</string>
     <string name="api_receivers_saved_none">没有选择任何应用：不会有应用收到回复或事件。</string>
-    <string name="api_events_desc_receivers">模式切换、专注时段、应用被冻结或解冻、达到限额、新应用、更新。它们会发给「谁可以接收回复和事件」中设置的应用。来自工作资料的事件需要开启「同步工作截图」。</string>
+    <string name="api_events_desc_receivers">模式切换、专注时段、应用被冻结或解冻、达到限额、新应用、更新。它们会发给「谁可以接收回复和事件」中设置的应用。来自工作资料的事件需要开启「复制工作截图」。</string>
     <string name="api_private_title">有一条回复没有发送</string>
-    <string name="api_private_text">%1$s 可能泄露数据，而 Shelter 无法判断是哪个应用发出的请求，所以没有发送回复。要接收这类回复，请选择你的自动化应用：Plus 标签页 →「自动冻结与规则」→「其他应用」→「谁可以接收回复和事件」。</string>
+    <string name="api_private_text">%1$s 可能泄露数据，而 Shelter 无法判断是哪个应用发出的请求，所以没有发送回复。要接收这类回复，请选择你的自动化应用：Plus 标签页 →「自动冻结与规则」→「其他应用」→「谁可以收到回复」。</string>
 </resources>

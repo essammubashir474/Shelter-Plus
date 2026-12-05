@@ -22,8 +22,16 @@
     <!-- ফিল্টার তালিকা -->
     <string name="netx_lists">ফিল্টার তালিকা</string>
     <string name="netx_lists_choose">তালিকা বাছুন</string>
+    <plurals name="netx_lists_summary_n">
+        <item quantity="one">%1$s। প্রায় %2$sটি সাইট ব্লক করে।</item>
+        <item quantity="other">%1$s। প্রায় %2$sটি সাইট ব্লক করে।</item>
+    </plurals>
     <string name="netx_lists_none">কোনো তালিকা বাছা হয়নি: ফিল্টার শুধু আপনার নিজের ব্লক করা নামগুলো ব্লক করে।</string>
     <string name="netx_lists_not_yet">(এখনও ডাউনলোড হয়নি)</string>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="one">(প্রায় %1$dটি ডোমেইন)</item>
+        <item quantity="other">(প্রায় %1$dটি ডোমেইন)</item>
+    </plurals>
     <string name="netx_lists_update">তালিকা ডাউনলোড করুন</string>
     <string name="netx_lists_update_desc">বাছাই করা তালিকার নতুন সংস্করণ আনুন</string>
     <string name="netx_lists_updating">এখন ডাউনলোড হচ্ছে…</string>
@@ -36,6 +44,10 @@
     <plurals name="netx_lists_download_confirm">
         <item quantity="one">Shelter %2$s থেকে %1$dটি তালিকা ডাউনলোড করে। শুধু তালিকাটি আনা হয়; আপনার সম্পর্কে কিছুই পাঠানো হয় না।</item>
         <item quantity="other">Shelter %2$s থেকে %1$dটি তালিকা ডাউনলোড করে। শুধু তালিকাগুলো আনা হয়; আপনার সম্পর্কে কিছুই পাঠানো হয় না।</item>
+    </plurals>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="one">সেটি মোটামুটি %1$dটি ডোমেইন।</item>
+        <item quantity="other">সেটি মোটামুটি %1$dটি ডোমেইন।</item>
     </plurals>
     <string name="netx_lists_started">ডাউনলোড হচ্ছে। তালিকা তৈরি হলে Shelter আপনাকে জানাবে।</string>
     <string name="netx_lists_running">একটি ডাউনলোড আগে থেকেই চলছে।</string>
@@ -92,6 +104,10 @@
     <string name="netx_dns_use">ব্যবহার করুন</string>
     <string name="netx_dns_strict">এনক্রিপ্ট ছাড়া DNS-এ কখনও ফিরবে না</string>
     <string name="netx_dns_strict_desc">এনক্রিপ্ট করা সার্ভারে পৌঁছানো না গেলে লুকআপ আপনার নেটওয়ার্কের DNS-এ না গিয়ে ব্যর্থ হয়</string>
+    <plurals name="netx_dns_stats_n">
+        <item quantity="one">শেষ পরিবর্তনের পর থেকে: %1$dটি লুকআপের উত্তর এসেছে, %2$dটি ব্যর্থ।</item>
+        <item quantity="other">শেষ পরিবর্তনের পর থেকে: %1$dটি লুকআপের উত্তর এসেছে, %2$dটি ব্যর্থ।</item>
+    </plurals>
     <string name="netx_dns_last_error">শেষ সমস্যা: %1$s</string>
     <!-- এনক্রিপ্ট করা DNS-এর শেষ সমস্যায় "HTTP 505: "-এর পরে দেখানো হয় -->
     <string name="netx_dns_error_http2">সার্ভারটি শুধু HTTP/2 নেয়, যা Shelter এখানে ব্যবহার করতে পারে না</string>
@@ -144,7 +160,7 @@
     <string name="netx_exc_needs_lockdown">ব্যতিক্রম শুধু লকডাউন চালু থাকলে কাজ করে। সঙ্গে lockdown=true-ও পাঠান।</string>
 
     <!-- Android-এর নেটওয়ার্ক লগ -->
-    <string name="netx_activity">আপনার VPN রেখেই নেটওয়ার্ক লগ</string>
+    <string name="netx_activity">নেটওয়ার্ক লগ (আপনার VPN-এর সঙ্গেও চলে)</string>
     <string name="netx_activity_on">অফিস অ্যাপ কোন সার্ভারে যোগাযোগ করে, তা রেকর্ড করুন</string>
     <string name="netx_activity_on_desc">খোঁজা নাম আর যুক্ত হওয়া সার্ভারের Android-এর নিজস্ব লগ। কোনো VPN লাগে না, তাই আপনার VPN অ্যাপ থাকতে পারে।</string>
     <string name="netx_activity_confirm">অফিস অ্যাপ যে নাম খোঁজে আর যে সার্ভারে যুক্ত হয়, Android তার সবই রেকর্ড করবে, আর প্রায় দেড় ঘণ্টা পরপর রেকর্ডটি Shelter-কে দেবে। Shelter সর্বশেষ ৩০০০টি এন্ট্রি শুধু এই ফোনেই রাখে।\n\nএটি চালু থাকলে অফিস প্রোফাইলের কুইক সেটিংসে লেখা থাকতে পারে যে আপনার প্রতিষ্ঠান এর নেটওয়ার্ক ট্রাফিক দেখতে পারে: সেই প্রতিষ্ঠান আপনিই।</string>
@@ -183,6 +199,7 @@
     <string name="netx_activity_kind_dns_none">খোঁজা হয়েছে, উত্তর নেই</string>
     <string name="netx_activity_kind_connect">যুক্ত হয়েছে</string>
     <string name="netx_activity_empty">এখনও কিছু নেই। অফিস অ্যাপ অনলাইনে যাওয়ার প্রায় দেড় ঘণ্টার মধ্যে Android প্রথম কিস্তি দেয়।</string>
+    <string name="netx_activity_empty_off">এখানে কিছু নেই। রেকর্ড করা বন্ধ আছে।</string>
     <string name="netx_activity_manage">পরিচালনা</string>
     <string name="netx_activity_clear">লগ মুছুন</string>
     <string name="netx_activity_clear_desc">সেভ করা সব এন্ট্রি মুছে ফেলুন</string>
@@ -192,7 +209,7 @@
     <string name="netx_see">অফিস অ্যাপ কী দেখে</string>
     <string name="netx_see_check">নেটওয়ার্ক পরীক্ষা করুন</string>
     <string name="netx_see_check_desc">অফিস অ্যাপ ও ব্যক্তিগত অ্যাপ VPN, DNS সার্ভার আর নেটওয়ার্ক যেভাবে দেখে। কোথাও কিছু পাঠানো হয় না।</string>
-    <string name="netx_see_ip">পাবলিক ঠিকানা দেখুন</string>
+    <string name="netx_see_ip">আপনার ইন্টারনেট ঠিকানা দেখুন</string>
     <string name="netx_see_ip_desc">অফিস অ্যাপ ও ব্যক্তিগত অ্যাপের জন্য সার্ভাররা যে ঠিকানা ও দেশ দেখে। ইন্টারনেটের একটি সার্ভারকে জিজ্ঞেস করে।</string>
     <string name="netx_see_ip_confirm">Shelter ifconfig.co-কে (তা না হলে am.i.mullvad.net-কে) একবার অফিস প্রোফাইল থেকে আর একবার ব্যক্তিগত অংশ থেকে জিজ্ঞেস করে। ওই সার্ভাররা আপনার পাবলিক ঠিকানা দেখে, যেমন প্রতিটি ওয়েবসাইট দেখে; আর কিছুই পাঠানো হয় না।</string>
     <string name="netx_see_ip_go">দেখুন</string>
@@ -240,7 +257,7 @@
     <string name="netplus_filter_short">বিজ্ঞাপন ও ট্র্যাকার ব্লক করুন</string>
     <string name="netplus_filter_desc_short">প্রায় ৮০,০০০ বিজ্ঞাপন, ট্র্যাকার ও ম্যালওয়্যার সাইট নাগালের বাইরে থাকে</string>
     <string name="netplus_soft_cutoff_short">কাটা অ্যাপেও ফিল্টার চালু রাখুন</string>
-    <string name="netplus_soft_cutoff_desc_short">ফিল্টার চলতে থাকে, তবে ইন্টারনেট কাটা অ্যাপ দুর্বল ব্লক পায়</string>
+    <string name="netplus_soft_cutoff_desc_short">বিজ্ঞাপন ব্লক থাকে, তবে অফলাইন অ্যাপের ইন্টারনেট পুরোপুরি কাটা হয় না</string>
     <string name="netplus_schedule_desc_short">বাছাই করা অ্যাপ দুটি সময়ের মাঝে অফলাইন থাকে, যেমন রাতে</string>
     <string name="netx_entry_desc_short">শুধু Wi-Fi, ফিল্টার তালিকা, SafeSearch, এনক্রিপ্ট করা DNS ও আরও</string>
     <string name="net_block_all_short">সব অফিস অ্যাপের ইন্টারনেট কাটুন</string>
@@ -259,7 +276,7 @@
     <string name="netx_lead">অফিস অ্যাপ কীভাবে অনলাইনে যায়, তার খুঁটিনাটি নিয়ন্ত্রণ।</string>
     <string name="netx_exc_short">VPN ছাড়া অনুমতি পাওয়া অ্যাপ</string>
     <string name="netx_exc_status_no_vpn">সবসময়-চালু VPN অ্যাপ লাগবে</string>
-    <string name="netx_exc_status_shelter">Shelter VPN-এর জায়গা ধরে থাকলে নয়</string>
+    <string name="netx_exc_status_shelter">Shelter-এর ফিল্টার চালু থাকলে বন্ধ</string>
     <string name="netx_filter_off_desc_short">ফিল্টার তালিকা, এনক্রিপ্ট করা DNS ও SafeSearch এটির মাধ্যমে কাজ করে</string>
     <string name="netx_lists_auto_desc_short">সাপ্তাহিক, আর শুধু Wi-Fi বা অন্য আনমিটারড নেটওয়ার্কে</string>
     <string name="netx_dns_strict_short">কখনও এনক্রিপ্ট ছাড়া DNS নয়</string>
@@ -268,7 +285,7 @@
     <string name="netx_activity_on_desc_short">Android-এর নিজস্ব লগ। কোনো VPN লাগে না, তাই আপনারটি থাকতে পারে</string>
     <string name="netx_safe_adult_desc_short">ফিল্টারে HaGeZi-র প্রাপ্তবয়স্ক তালিকা যোগ করে</string>
     <string name="netx_see_check_desc_short">অফিস ও ব্যক্তিগত অ্যাপ VPN, DNS ও নেটওয়ার্ক যেভাবে দেখে</string>
-    <string name="netx_see_ip_desc_short">সার্ভাররা যে ঠিকানা দেখে। ইন্টারনেটের একটি সার্ভারকে জিজ্ঞেস করে</string>
+    <string name="netx_see_ip_desc_short">ওয়েবসাইট যে ঠিকানা দেখে। একটি ওয়েবসাইটকে একবার জিজ্ঞেস করে</string>
 
     <!-- নেটওয়ার্ক লগ (Android-এর নিজস্ব) -->
     <string name="netx_activity_lead">আপনার অফিস অ্যাপ কোন কোন সার্ভারের সঙ্গে যোগাযোগ করেছে।</string>

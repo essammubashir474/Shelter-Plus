@@ -30,9 +30,9 @@
     <string name="hub_automation_desc_short">定时冻结，或配合 MacroDroid</string>
     <string name="hub_apps_desc_short">添加应用并保持更新</string>
     <string name="hub_power_desc_short">快捷方式、文件夹和应用设置</string>
-    <string name="hub_work_settings_desc_short">两边之间可以互通什么</string>
+    <string name="hub_work_settings_desc_short">共享、隐私、锁定和网络</string>
     <string name="hub_guide_desc_short">按你的需要一步步来</string>
-    <string name="hub_help_desc_short">用简单的话讲清楚原理</string>
+    <string name="hub_help_desc_short">各项功能如何运作</string>
     <string name="hub_health_desc_short">一切都正常吗？</string>
     <string name="hub_update_desc_short">获取最新版本</string>
     <string name="hub_look_desc_short">颜色、布局和趣味功能</string>
@@ -73,7 +73,7 @@
 
     <!-- Shelter 用语 -->
     <string name="term_title">Shelter 用语</string>
-    <string name="term_title_desc">用简单的话解释工作资料、冻结、模式等</string>
+    <string name="term_title_desc">工作资料、冻结、模式等</string>
     <string name="term_work_profile">工作资料</string>
     <string name="term_work_profile_desc">放工作应用的独立空间：就是带公文包标志的那些应用。</string>
     <string name="term_freeze">冻结与解冻</string>
@@ -105,6 +105,9 @@
     <string name="look_status_calculator_on">计算器伪装已开启</string>
 
     <!-- 你的统计 -->
+    <plurals name="stats_status_freezes">
+        <item quantity="other">已为你冻结应用 %d 次</item>
+    </plurals>
     <string name="stats_status_none">还没有统计数据</string>
 
     <!-- 健康检查 -->

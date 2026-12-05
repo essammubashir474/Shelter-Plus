@@ -29,8 +29,9 @@
     <string name="lockplus_keep_separate">সবসময় আলাদা অফিস লক রাখুন</string>
     <string name="lockplus_keep_separate_desc">অফিস প্রোফাইলকে আর ফোনের সঙ্গে “একটি লক”-এ ফেরানো যায় না। অটো-লক বা আরও শক্ত লক ব্যবহার করলে এটি নিজে থেকে চালু হয়, কারণ না হলে Android সেগুলো ফোনের লকেও প্রয়োগ করত।</string>
     <string name="lockplus_keep_separate_desc_short">অফিস অ্যাপ আর ফোনের লকে ফিরতে পারে না</string>
-    <string name="lockplus_lock_now">এখনই অফিস প্রোফাইল লক করুন</string>
+    <string name="lockplus_lock_now">এখনই অফিস অ্যাপ লক করুন</string>
     <string name="lockplus_lock_now_desc">অফিস অ্যাপ আবার অফিস PIN চাইবে। ফোন আনলক থাকবে।</string>
+    <string name="lockplus_lock_now_needs_pin">আগে একটি অফিস PIN দিতে হবে</string>
     <string name="lockplus_locked">অফিস প্রোফাইল লক হয়েছে</string>
     <string name="lockplus_need_own_title">অফিস প্রোফাইলের নিজস্ব লক লাগবে</string>
     <string name="lockplus_need_own_text">এটি শুধু তখনই কাজ করে, যখন অফিস প্রোফাইলের নিজস্ব লক থাকে। “একটি লক” থাকলে Android তার বদলে এটি ফোনের লক স্ক্রিনে প্রয়োগ করত (যেমন, পুরো ফোন লক করত)। আগে একটি অফিস লক সেট করবেন?</string>
@@ -85,7 +86,7 @@
     <string name="lockplus_strength_too_weak">আপনার অফিস PIN এটির চেয়ে দুর্বল। “অফিসের নিজস্ব লক” থেকে এটি বদলান।</string>
     <string name="lockplus_strength_change_now">আপনার বর্তমান অফিস PIN এটির চেয়ে দুর্বল। Android শুধু PIN বদলানোর সময়ই নতুন PIN চায়। এখনই বদলাবেন?</string>
     <string name="lockplus_strength_change_yes">বদলান</string>
-    <string name="lockplus_pin_hours">PIN চাওয়া হবে অন্তত প্রতি…</string>
+    <string name="lockplus_pin_hours">কতক্ষণ পরপর অফিস PIN চাওয়া হবে</string>
     <string name="lockplus_pin_hours_default">৭২ ঘণ্টায় (Android-এর ডিফল্ট)</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="one">%1$d ঘণ্টায়, আঙুলের ছাপ বা মুখ ব্যবহার করলেও</item>
@@ -100,14 +101,14 @@
     <string name="lockplus_shizuku_off_desc_short">Shizuku অ্যাপে এটি চালু করে ফিরে আসুন</string>
     <string name="lockplus_shizuku_allow">Shelter-কে Shizuku ব্যবহারের অনুমতি দিন</string>
     <string name="lockplus_shizuku_allow_desc">Shizuku একবার জিজ্ঞাসা করবে</string>
-    <string name="lockplus_pause_now">এখনই অফিস প্রোফাইল পজ করুন</string>
+    <string name="lockplus_pause_now">এখনই অফিস অ্যাপ পজ করুন</string>
     <string name="lockplus_pause_now_desc">সিস্টেমের “অফিস অ্যাপ” সুইচের মতো: অফিস অ্যাপ বন্ধ হয়, কোনো বিজ্ঞপ্তি পাঠায় না</string>
     <string name="lockplus_pause_now_desc_short">অফিস অ্যাপ বন্ধ হয়, কোনো বিজ্ঞপ্তি পাঠায় না</string>
     <string name="lockplus_pause_confirm">অফিস প্রোফাইল আবার চালু না হওয়া পর্যন্ত অফিস অ্যাপ বন্ধ থাকবে, কিছুই পাঠাবে না; নিজস্ব লক থাকলে অফিস PIN না দেওয়া পর্যন্ত এর ফাইল সিল করা থাকবে। Shelter বন্ধ হয়ে যাবে, কারণ পজ থাকার সময় এটি অফিস প্রোফাইলে পৌঁছাতে পারে না।</string>
     <string name="lockplus_pause_yes">পজ করুন</string>
-    <string name="lockplus_pause_at">প্রতিদিন পজের সময়</string>
-    <string name="lockplus_resume_at">প্রতিদিন আবার চালুর সময়</string>
-    <string name="lockplus_daily_at">প্রতিদিন %1$s-এ</string>
+    <string name="lockplus_pause_at">প্রতিদিন পজ করুন</string>
+    <string name="lockplus_resume_at">প্রতিদিন আবার চালু করুন</string>
+    <string name="lockplus_daily_at">%1$s-এ</string>
     <string name="lockplus_schedule_set">সময় বাছুন</string>
     <string name="lockplus_schedule_needs_shizuku">সেভ হয়েছে। এটি শুধু তখনই কাজ করে, যখন Shizuku চালু থাকে এবং Shelter তা ব্যবহার করতে পারে; না হলে Shelter সেই সময়ে একটি বিজ্ঞপ্তি দেখায়।</string>
     <string name="lockplus_resume_at_note">সেভ হয়েছে। অফিস প্রোফাইলের নিজস্ব লক থাকলে, সেই সময়ে চালু করার আগে Android অফিস PIN চাইবে।</string>
@@ -115,6 +116,7 @@
     <string name="lockplus_pause_status_none">দৈনিক পজ নেই</string>
     <string name="lockplus_pause_status_resume">%1$s-এ আবার চালু হয়</string>
 
+    <string name="lockplus_pause_status_at">প্রতিদিন %1$s-এ পজ হয়</string>
     <string name="lockplus_section_recovery">রিকভারি কোড</string>
     <string name="lockplus_rec_status_none">সেট আপ করা নেই</string>
     <string name="lockplus_rec_status_waiting">আপনার অফিস PIN-এর অপেক্ষায়</string>
@@ -174,6 +176,10 @@
     <string name="lockplus_rec_err_short">নতুন PIN-এ অন্তত ৪টি অক্ষর লাগে।</string>
     <string name="lockplus_rec_err_format">রিকভারি কোডে অক্ষর ও অঙ্ক মিলিয়ে ২০টি ঘর থাকে।</string>
     <string name="lockplus_rec_err_wrong">এটি সঠিক রিকভারি কোড নয়।</string>
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="one">অনেকবার ভুল কোড দেওয়া হয়েছে। %1$d সেকেন্ড পরে আবার চেষ্টা করুন।</item>
+        <item quantity="other">অনেকবার ভুল কোড দেওয়া হয়েছে। %1$d সেকেন্ড পরে আবার চেষ্টা করুন।</item>
+    </plurals>
     <string name="lockplus_rec_err_none">এই অফিস প্রোফাইলে কোনো রিকভারি কোড সেট আপ করা নেই।</string>
     <string name="lockplus_rec_err_inactive">রিকভারি কোডটি কখনও চালু হয়নি: এটি বানানোর পর অফিস PIN দেওয়া হয়নি। এটি ব্যবহার করা যাবে না।</string>
     <string name="lockplus_rec_err_rejected">Android নতুন PIN গ্রহণ করেনি।</string>
@@ -211,14 +217,15 @@
     <string name="lockplus_bio_action_shelter">আবার আঙুলের ছাপের অনুমতি দিন</string>
     <string name="lockplus_bio_action_worklock">অফিস লকের সেটিংস খুলুন</string>
 
-    <string name="lockplus_section_admin">অ্যাডমিনের ব্লক-বার্তা</string>
+    <string name="lockplus_section_admin">কিছু ব্লক হলে দেখানো বার্তা</string>
     <string name="lockplus_support">ব্লক করা কাজের ব্যাখ্যা দিন</string>
     <string name="lockplus_support_desc">Shelter-এর কোনো সুইচ কিছু ব্লক করলে Android বলে: “%1$s”</string>
-    <string name="lockplus_support_edit">ব্যাখ্যা বদলান</string>
-    <string name="lockplus_support_edit_desc">আপনার নিজের ছোট লেখা, ২০০ অক্ষর পর্যন্ত। Shelter-এর লেখা রাখতে খালি রাখুন।</string>
-    <string name="lockplus_support_edit_desc_short">আপনার নিজের ছোট লেখা, বা Shelter-এর জন্য খালি</string>
+    <string name="lockplus_support_desc_short">Shelter কিছু ব্লক করলে Android আপনার বার্তা দেখায়</string>
+    <string name="lockplus_support_edit">বার্তা বদলান</string>
+    <string name="lockplus_support_edit_desc">নিজের বার্তা লিখুন, ২০০ অক্ষর পর্যন্ত। সাধারণ বার্তাটি রাখতে খালি রাখুন।</string>
+    <string name="lockplus_support_edit_desc_short">নিজের বার্তা লিখুন, বা সাধারণটির জন্য খালি রাখুন</string>
     <string name="lockplus_support_edit_hint">যেমন: ইচ্ছে করে বন্ধ রাখা, Shelter দেখুন</string>
-    <string name="lockplus_support_short_default">Shelter Plus-এ বন্ধ করা। এই অফিস প্রোফাইল আপনি নিজেই ম্যানেজ করেন: বদলাতে Shelter খুলুন।</string>
+    <string name="lockplus_support_short_default">Shelter-এ বন্ধ করা আছে। বদলাতে Shelter খুলুন।</string>
     <string name="lockplus_support_long_default">এই অফিস প্রোফাইল ম্যানেজ করে Shelter Plus, যে অ্যাপ আপনি নিজে ইনস্টল করেছেন এবং নিজেই নিয়ন্ত্রণ করেন। অন্য কেউ এটি ম্যানেজ করে না। যেসব বার্তায় আপনার “অ্যাডমিন” বা “IT”-এর কথা বলা হয়, সেগুলো আসলে Shelter-এ আপনার চালু করা কোনো সুইচ বোঝায়।</string>
 
     <!-- "এই পেজ অটোমেট করুন" -->

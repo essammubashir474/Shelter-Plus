@@ -48,9 +48,9 @@
     <!-- 不信任的應用程式（隔離區） -->
     <string name="quarantine_lead">讓你非用不可的應用程式遠離你的聯絡人、相片和位置。</string>
     <plurals name="quarantine_status_n">
-        <item quantity="other">隔離區中有 %d 個應用程式</item>
+        <item quantity="other">%d 個不信任的應用程式</item>
     </plurals>
-    <string name="quarantine_status_none">隔離區中還沒有應用程式</string>
+    <string name="quarantine_status_none">還沒有不信任的應用程式</string>
     <string name="quarantine_hero_add">新增應用程式</string>
     <string name="quarantine_app_short">已隔離</string>
     <string name="quarantine_add_desc_short">拒絕它的權限，並在你離開時凍結它</string>
@@ -70,7 +70,8 @@
     <string name="quarantine_link_camera_desc">它們的開關位於「工作資料夾設定」中</string>
 
     <!-- 工作應用程式可以使用的項目（權限） -->
-    <string name="permissions_lead">每個工作應用程式可以使用的項目。輕觸應用程式即可拒絕某項權限。</string>
+    <string name="permissions_lead">選擇應用程式，不讓它使用你的相機、聯絡人等。</string>
+    <string name="permissions_title_short">應用程式權限</string>
     <plurals name="permissions_status_n">
         <item quantity="other">%d 個工作應用程式</item>
     </plurals>
@@ -106,7 +107,7 @@
         <item quantity="other">%d 個副本已命名</item>
     </plurals>
     <plurals name="dual_sim_status_n">
-        <item quantity="other">%d 個應用程式要求傳送簡訊</item>
+        <item quantity="other">%d 個銀行應用程式會檢查 SIM 卡</item>
     </plurals>
     <string name="dual_link_shortcut">自訂名稱的捷徑</string>
     <string name="dual_link_shortcut_desc">工作副本的主畫面圖示，名稱由你決定</string>
@@ -115,7 +116,7 @@
     <string name="dual_link_keep">保持執行</string>
     <string name="dual_link_keep_desc">讓 Android 不會在背景停止工作副本</string>
     <string name="life_sim_links_short">從個人「訊息」傳送簡訊</string>
-    <string name="life_sim_links_desc_short">它們的簡訊會在你個人的「訊息」應用程式中開啟，從 SIM 卡傳送</string>
+    <string name="life_sim_links_desc_short">銀行應用程式會透過你個人的「訊息」應用程式傳送驗證簡訊</string>
     <string name="life_number_guide_desc_short">為第二個帳號取得號碼的方法</string>
 
     <!-- 檔案 -->
@@ -127,7 +128,7 @@
     <string name="files_copy_many_desc_short">逐一選擇資料夾；每個資料夾在工作資料夾中保持原本的位置</string>
     <string name="files_move_many_desc_short">和複製一樣，但原始檔案在複製完成後會被移除</string>
     <string name="files_nomedia_desc_short">工作資料夾中的相簿應用程式會略過複製的資料夾</string>
-    <string name="files_link_sharing_desc">傳送到工作或個人資料夾、檔案穿梭、將資料夾複製進來</string>
+    <string name="files_link_sharing_desc">將檔案傳到另一個資料夾，也能把整個資料夾複製進來</string>
     <string name="files_link_rescue">將所有工作檔案複製出來</string>
     <string name="files_link_rescue_desc">相片、下載內容和其他檔案，複製到你的個人儲存空間</string>
 </resources>
