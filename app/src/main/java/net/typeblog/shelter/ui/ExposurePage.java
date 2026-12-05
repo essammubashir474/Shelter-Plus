@@ -423,7 +423,7 @@ public class ExposurePage extends PlusPage {
         } else {
             summary = getString(R.string.exposure_kb_offline, w.getString("keyboardLabel", pkg));
         }
-        item(kb, getString(R.string.exposure_kb_current), summary, R.drawable.ic_p_settings,
+        item(kb, getString(R.string.exposure_kb_current), summary, WaitingIcons.KEYBOARD,
                 () -> openWorkSettings("keyboard"));
         boolean guard = w.getBoolean("keyboardGuard");
         toggle(kb, R.string.exposure_kb_guard, R.string.exposure_kb_guard_desc, R.string.exposure_kb_guard_desc_short,
@@ -569,8 +569,10 @@ public class ExposurePage extends PlusPage {
 
     private void buildYourself(PreferenceScreen screen) {
         PreferenceCategory you = section(screen, R.string.exposure_yourself);
+        // Its own symbol under "More on this page" (the AI section has the crossed-out eye)
+        you.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_check);
         item(you, R.string.exposure_leaks, R.string.exposure_leaks_desc, R.string.exposure_leaks_desc_short,
-                R.drawable.ic_p_hidden, () -> open(new LeakPage()));
+                R.drawable.ic_p_search, () -> open(new LeakPage()));
         item(you, R.string.exposure_plan, R.string.exposure_plan_desc, R.string.exposure_plan_desc_short,
                 R.drawable.ic_p_support, () -> open(new PlanPage()));
     }
@@ -706,13 +708,17 @@ public class ExposurePage extends PlusPage {
                 !w.getBoolean("bluetoothContactsBlocked"), value -> ok(work(FeatExposure.BT_CONTACTS, args("on", value))));
         String cal = w.getString("calendar", "none");
         item(c, getString(R.string.exposure_calendar), getString("none".equals(cal) ? R.string.exposure_calendar_none
-                : R.string.exposure_calendar_shared), R.drawable.ic_p_schedule, "none".equals(cal) ? null : () ->
-                confirm(getString(R.string.exposure_calendar), getString(R.string.exposure_calendar_hide_desc),
-                        getString(R.string.exposure_calendar_hide), () -> {
-                            work(FeatExposure.CALENDAR_HIDE, null);
-                            refresh();
-                        }));
+                : R.string.exposure_calendar_shared), R.drawable.ic_p_schedule, "none".equals(cal) ? null : this::hideCalendar);
         if (perApp) note(c, getString(R.string.exposure_contacts_apps_note));
+    }
+
+    // Keep work events out of personal calendar apps (here and on the full list)
+    void hideCalendar() {
+        confirm(getString(R.string.exposure_calendar), getString(R.string.exposure_calendar_hide_desc),
+                getString(R.string.exposure_calendar_hide), () -> {
+                    work(FeatExposure.CALENDAR_HIDE, null);
+                    refresh();
+                });
     }
 
     // One of the two lists of personal apps that may still see work contacts (Android 14+)
@@ -807,6 +813,20 @@ public class ExposurePage extends PlusPage {
             return null;
         }
 
+        // The names of the apps behind a door. online: the package of the keyboard in use when it
+        // can reach the internet (said after its name), or null
+        private String doorNames(List<Bundle> doors, String online) {
+            List<String> n = new ArrayList<>();
+            for (Bundle b : doors) {
+                String label = b.getString("label", b.getString("package", ""));
+                if (online != null && online.equals(b.getString("package"))) {
+                    label = getString(R.string.exposure_kb_online, label);
+                }
+                n.add(label);
+            }
+            return String.join(", ", n);
+        }
+
         private void doors(PreferenceGroup group, Bundle m, String key, int title, int what, int icon, Intent settings) {
             List<Bundle> all = list(m, key);
             List<Bundle> users = userOnes(m, key);
@@ -819,8 +839,12 @@ public class ExposurePage extends PlusPage {
                 if (b.getString("note") != null) line += " · " + b.getString("note");
                 lines.add(line);
             }
+            // The keyboards: the one in use says whether it can reach the internet
+            String online = "keyboards".equals(key) && m.getBoolean("keyboardInternet")
+                    && !m.getString("keyboard", "").isEmpty() ? m.getString("keyboard") : null;
             String summary = all.isEmpty() ? getString(R.string.exposure_door_none)
-                    : users.isEmpty() ? getString(R.string.exposure_door_only_system, names(all)) : names(users);
+                    : users.isEmpty() ? getString(R.string.exposure_door_only_system, doorNames(all, online))
+                    : doorNames(users, online);
             // What this door lets through: on a long press and behind the section's (i) too
             Preference door = item(group, getString(title), summary, icon, () -> {
                 AlertDialog.Builder b = new AlertDialog.Builder(requireContext())
@@ -859,9 +883,9 @@ public class ExposurePage extends PlusPage {
                 retitle(fix, R.string.exposure_fix_listeners_short);
             }
             doors(here, m, "admins", R.string.exposure_door_admins, R.string.exposure_door_admins_what,
-                    R.drawable.ic_p_settings, new Intent(Settings.ACTION_SECURITY_SETTINGS));
+                    R.drawable.ic_p_work, new Intent(Settings.ACTION_SECURITY_SETTINGS));
             doors(here, m, "keyboards", R.string.exposure_door_keyboards, R.string.exposure_door_keyboards_what,
-                    R.drawable.ic_p_settings, new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
+                    WaitingIcons.KEYBOARD, new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
             for (Bundle b : list(m, "remote")) {
                 String pkg = b.getString("package");
                 Preference remote = item(here, getString(R.string.exposure_door_remote_app, b.getString("label", pkg)),
@@ -881,13 +905,10 @@ public class ExposurePage extends PlusPage {
                                 .setNegativeButton(R.string.exposure_close, null)
                                 .show());
             }
-            String pkb = m.getString("keyboard", "");
-            if (!pkb.isEmpty()) {
-                item(here, getString(R.string.exposure_personal_kb), getString(m.getBoolean("keyboardInternet")
-                                ? R.string.exposure_kb_online : R.string.exposure_kb_offline, m.getString("keyboardLabel", pkb)),
-                        R.drawable.ic_p_settings, null);
-            }
+            // The personal keyboard in use is named under "Personal keyboards" (doors())
 
+            // What the work profile lets through: each row goes where it is changed, as on the
+            // main page (widgets and connected apps are set per app, so they only say how it is)
             PreferenceCategory work = section(screen, R.string.exposure_check_work);
             CheckBoxPreference block = toggle(work, R.string.exposure_screen_block, R.string.exposure_screen_block_desc,
                     R.drawable.ic_p_hidden, w.getBoolean("screenCaptureBlocked"),
@@ -896,7 +917,7 @@ public class ExposurePage extends PlusPage {
             String wkb = w.getString("keyboard", "");
             item(work, getString(R.string.exposure_kb_current), wkb.isEmpty() ? getString(R.string.exposure_kb_none)
                     : getString(w.getBoolean("keyboardInternet") ? R.string.exposure_kb_online : R.string.exposure_kb_offline,
-                    w.getString("keyboardLabel", wkb)), R.drawable.ic_p_settings, null);
+                    w.getString("keyboardLabel", wkb)), WaitingIcons.KEYBOARD, () -> openWorkSettings("keyboard"));
             String[] widgets = w.getStringArray("widgets");
             Preference widgetRow = item(work, getString(R.string.exposure_widgets), widgets == null || widgets.length == 0
                     ? getString(R.string.exposure_door_none) : getString(R.string.exposure_widgets_some,
@@ -904,10 +925,11 @@ public class ExposurePage extends PlusPage {
             retitle(widgetRow, R.string.exposure_widgets, R.string.exposure_widgets_short);
             String cal = w.getString("calendar", "none");
             item(work, getString(R.string.exposure_calendar), getString("none".equals(cal) ? R.string.exposure_calendar_none
-                    : R.string.exposure_calendar_shared), R.drawable.ic_p_schedule, null);
+                    : R.string.exposure_calendar_shared), R.drawable.ic_p_schedule, "none".equals(cal) ? null : this::hideCalendar);
             String search = w.getString("contactsSearch", "all");
             String callerId = w.getString("callerId", w.getBoolean("callerIdBlocked") ? "none" : "all");
-            Preference contacts = item(work, getString(R.string.exposure_contacts), null, R.drawable.ic_p_contacts, null);
+            Preference contacts = item(work, getString(R.string.exposure_contacts), null, R.drawable.ic_p_contacts,
+                    () -> openSection(new ExposurePage(), R.string.exposure_contacts));
             shorter(contacts, R.string.exposure_contacts_state_short, R.string.exposure_contacts_state,
                     getString("none".equals(search) ? R.string.exposure_no : "some".equals(search)
                             ? R.string.exposure_some : R.string.exposure_yes),
@@ -921,7 +943,8 @@ public class ExposurePage extends PlusPage {
                         R.drawable.ic_p_link, null);
             }
             item(work, getString(R.string.exposure_a11y_lock), getString(w.getBoolean("accessibilityLock")
-                    ? R.string.exposure_on : R.string.exposure_off), R.drawable.ic_p_lock, null);
+                    ? R.string.exposure_on : R.string.exposure_off), R.drawable.ic_p_lock,
+                    () -> openSection(new ExposurePage(), R.string.exposure_ai));
             note(work, getString(R.string.exposure_check_note));
         }
 

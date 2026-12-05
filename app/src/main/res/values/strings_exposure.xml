@@ -39,9 +39,9 @@
     <string name="exposure_banking_none">No banking apps chosen yet.</string>
 
     <!-- Exposure check -->
-    <string name="exposure_check">Exposure check</string>
-    <string name="exposure_check_open">Who can see in</string>
-    <string name="exposure_check_none">No app outside the system can see in from the personal side</string>
+    <string name="exposure_check">Quick check</string>
+    <string name="exposure_check_open">Apps that can see in</string>
+    <string name="exposure_check_none">No extra app on your phone can see your work apps</string>
     <plurals name="exposure_check_some">
         <item quantity="one">%d app on the personal side can see in. Tap to look.</item>
         <item quantity="other">%d apps on the personal side can see in. Tap to look.</item>
@@ -49,30 +49,30 @@
     <string name="exposure_check_intro">Everything on the personal side that can look into work apps, and what the work profile lets through. Tap a row for details and a way to switch it off.</string>
     <string name="exposure_check_personal">Apps on the personal side</string>
     <string name="exposure_check_work">What the work profile lets through</string>
-    <string name="exposure_check_note">Stalkerware and remote-view apps use exactly these doors. If you did not set something up yourself, switch it off, but read the safety plan first if someone might notice.</string>
+    <string name="exposure_check_note">Spy apps and screen-sharing apps use exactly these doors. If you did not set something up yourself, switch it off, but read the safety plan first if someone might notice.</string>
     <string name="exposure_door_none">None</string>
-    <string name="exposure_door_only_system">Only the system\'s own: %1$s</string>
+    <string name="exposure_door_only_system">Only Android\'s own apps: %1$s</string>
     <string name="exposure_door_system">system</string>
     <string name="exposure_door_no_icon">no icon on the home screen</string>
     <string name="exposure_door_invisible">hidden from other apps</string>
-    <string name="exposure_door_a11y">Accessibility services</string>
+    <string name="exposure_door_a11y">Apps that can control the screen</string>
     <string name="exposure_door_a11y_what">These see everything on the screen and can tap for you, in work apps too. Screen readers need this; so do spyware and banking trojans.</string>
     <string name="exposure_door_listeners">Notification access</string>
     <string name="exposure_door_listeners_what_open">These read the text of every notification. Right now they can read work notifications too.</string>
     <string name="exposure_door_listeners_what_closed">These read the text of every personal notification. Work notifications are kept from them (except apps you allowed).</string>
     <string name="exposure_fix_listeners">Keep work notifications from them</string>
     <string name="exposure_fix_listeners_desc">Personal apps with notification access no longer see work notifications</string>
-    <string name="exposure_door_admins">Device admin apps</string>
+    <string name="exposure_door_admins">Apps that manage the phone</string>
     <string name="exposure_door_admins_what">These can lock the phone, see failed unlocks and refuse to be uninstalled. Find My Device uses this; so does spyware.</string>
     <string name="exposure_door_keyboards">Personal keyboards</string>
     <string name="exposure_door_keyboards_what">A keyboard sees everything you type with it. Work apps use the work profile\'s own keyboard.</string>
     <string name="exposure_door_remote_app">Screen-sharing app: %1$s</string>
     <string name="exposure_door_remote_desc">Lets another person see or control this phone. Tap to uninstall it if you do not use it.</string>
-    <string name="exposure_door_stalker_app">Known stalkerware: %1$s</string>
-    <string name="exposure_stalker_advice">This app is on the public stalkerware list. Someone may be watching this phone with it.\n\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service before you remove it, and keep private things inside the work profile meanwhile.</string>
+    <string name="exposure_door_stalker_app">Known spy app: %1$s</string>
+    <string name="exposure_stalker_advice">This app is on the public list of spy apps. Someone may be watching this phone with it.\n\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service before you remove it, and keep private things inside the work profile meanwhile.</string>
     <string name="exposure_personal_kb">Your personal keyboard</string>
     <string name="exposure_screen_block">Screen sharing sees black over work apps</string>
-    <string name="exposure_screen_block_desc">Screen sharing, recording and screenshots cannot capture work apps.</string>
+    <string name="exposure_screen_block_desc">Screen sharing, recording and screenshots cannot capture work apps</string>
     <string name="exposure_widgets">Work widgets on the personal home screen</string>
     <string name="exposure_widgets_some">Allowed for %1$s</string>
     <string name="exposure_calendar">Work calendar in personal apps</string>
@@ -82,31 +82,31 @@
     <string name="exposure_calendar_hide_desc">No personal app will be able to show events of the work calendar.</string>
     <string name="exposure_contacts_state">Searchable from personal apps: %1$s. Names on incoming calls: %2$s. Shared with the car: %3$s.</string>
     <string name="exposure_connected">Connected work and personal apps</string>
-    <string name="exposure_connected_none">No app may connect across the profiles</string>
+    <string name="exposure_connected_none">No app links your work and personal sides</string>
 
     <!-- Spyware and remote-access alert -->
-    <string name="exposure_alert">Spyware and remote-access alert</string>
+    <string name="exposure_alert">Spy app alert</string>
     <string name="exposure_alert_switch">Alert me</string>
-    <string name="exposure_alert_switch_desc">Tells you when an app gets accessibility, notification access, device admin rights or becomes a keyboard, and when a screen-sharing app or known stalkerware is installed.</string>
+    <string name="exposure_alert_switch_desc">Tells you when an app gets accessibility, notification access, device admin rights or becomes a keyboard, and when a screen-sharing app or a known spy app is installed.</string>
     <string name="exposure_check_now">Check now</string>
     <string name="exposure_last_check">Last check: %1$s</string>
     <string name="exposure_never_checked">Not checked yet</string>
     <string name="exposure_checking">Checking…</string>
     <string name="exposure_nothing_new">Nothing new since the last check.</string>
     <string name="exposure_new_found">New since the last check: %1$s. Open \"Who can see in\" for details.</string>
-    <string name="exposure_stalker">Check against the stalkerware list</string>
-    <string name="exposure_stalker_desc">Compares your apps with a public list of stalkerware (downloaded from github.com)</string>
+    <string name="exposure_stalker">Check for known spy apps</string>
+    <string name="exposure_stalker_desc">Compares your apps with a public list of spy apps (downloaded from github.com)</string>
     <string name="exposure_stalker_updated">Fetched %2$s, entries: %1$d. Tap to fetch it again and check.</string>
     <string name="exposure_stalker_confirm">Shelter downloads the public list of the Echap association from github.com and compares it with the apps on this phone, by name and by signing certificate. Nothing about your phone is sent. The list is kept, so the alert can use it later without going online.</string>
     <string name="exposure_stalker_go">Download and check</string>
     <string name="exposure_stalker_running">Fetching the list and checking your apps…</string>
-    <string name="exposure_stalker_clean">None of your apps is on the stalkerware list. Entries compared: %1$d.</string>
-    <string name="exposure_stalker_found">On the stalkerware list: %1$s.\n\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service first.</string>
+    <string name="exposure_stalker_clean">None of your apps is on the spy app list. Entries compared: %1$d.</string>
+    <string name="exposure_stalker_found">On the spy app list: %1$s.\n\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service first.</string>
     <string name="exposure_list_failed">Could not fetch the list: %1$s</string>
     <string name="exposure_events">Tell automation apps what was found</string>
-    <string name="exposure_events_desc">Automation apps such as MacroDroid get an event with the name of each new find, and the names of stalkerware finds when they ask. Off: they only learn how many were found.</string>
+    <string name="exposure_events_desc">Apps like MacroDroid get the name of each app found, also of known spy apps when they ask. When off, they only get the number.</string>
     <string name="exposure_events_confirm">Automation events are messages that every app on this phone can receive, spyware included. With this on, an app the alert finds can learn that Shelter found it, and warn whoever installed it.\n\nSwitch this on only if an automation has to react to the name of a find.</string>
-    <string name="exposure_alert_note">Alerts are notifications: anyone holding your phone may see them. Apps on the stalkerware list are checked only after you fetched the list once.</string>
+    <string name="exposure_alert_note">Alerts show as notifications, so anyone holding your phone may see them. Shelter can only look for apps on the spy app list after you download the list once.</string>
     <string name="exposure_alert_channel">Safety alerts</string>
     <string name="exposure_alert_open">Open Shelter</string>
     <string name="exposure_alert_a11y_title">%1$s can now see and control your screen</string>
@@ -119,8 +119,8 @@
     <string name="exposure_alert_ime_text">A keyboard sees everything you type with it. If you did not add it, switch it off in the keyboard settings.</string>
     <string name="exposure_alert_remote_title">Screen-sharing app installed: %1$s</string>
     <string name="exposure_alert_remote_text">Remote-access apps let another person see or control this phone. No bank or support desk needs that; scammers ask for it. If someone on the phone told you to install it, hang up and uninstall it.</string>
-    <string name="exposure_alert_stalker_title">%1$s is known stalkerware</string>
-    <string name="exposure_alert_stalker_text">It is on the public stalkerware list as %1$s. Removing it can warn whoever installed it: if you may be in danger, talk to a support service first.</string>
+    <string name="exposure_alert_stalker_title">%1$s is a known spy app</string>
+    <string name="exposure_alert_stalker_text">It is on the public list of spy apps as %1$s. Removing it can warn whoever installed it: if you may be in danger, talk to a support service first.</string>
     <string name="exposure_alert_hidden">It has no icon on the home screen, which is how spyware hides.</string>
 
     <!-- Keyboard guard -->
@@ -235,15 +235,15 @@
     <string name="exposure_plan_todo">To do</string>
     <string name="exposure_plan_mark_done">Mark as done</string>
     <string name="exposure_plan_mark_todo">Not done yet</string>
-    <string name="exposure_plan_lock">Lock it</string>
-    <string name="exposure_plan_own_lock">Its own PIN</string>
-    <string name="exposure_plan_own_lock_why">The work profile has a lock of its own, different from the phone\'s, so knowing the phone PIN is not enough</string>
+    <string name="exposure_plan_lock">Lock work apps</string>
+    <string name="exposure_plan_own_lock">A separate work PIN</string>
+    <string name="exposure_plan_own_lock_why">Work apps have their own PIN, so knowing the phone PIN is not enough</string>
     <string name="exposure_plan_lockscreen">Nothing on the lock screen</string>
     <string name="exposure_plan_lockscreen_why">Work notifications do not show what they say while the phone is locked</string>
     <string name="exposure_plan_listeners">No reading along</string>
     <string name="exposure_plan_listeners_why">Personal apps with notification access cannot read work notifications</string>
     <string name="exposure_plan_hide">A quick way to hide</string>
-    <string name="exposure_plan_hide_why">You know how to make the profile disappear in a hurry</string>
+    <string name="exposure_plan_hide_why">You know how to hide work apps in a hurry</string>
     <string name="exposure_plan_hide_how">Pick one and try it now: the Work apps tile in quick settings pauses the whole profile; shake to freeze freezes work apps; the calculator disguise hides Shelter itself.</string>
     <string name="exposure_plan_hide_open">Disguise and shake</string>
     <string name="exposure_plan_watch">Who is watching</string>
@@ -258,10 +258,10 @@
     <string name="exposure_plan_location_how">Check who can see where you are: location sharing in Google Maps, Find My Device or other family and tracking apps, and shared accounts that keep a location history. Switching these off can be noticed; decide with your plan in mind.</string>
     <string name="exposure_plan_accounts_title">Accounts</string>
     <string name="exposure_plan_accounts">New accounts</string>
-    <string name="exposure_plan_accounts_why">The profile uses accounts only you know about</string>
+    <string name="exposure_plan_accounts_why">Work apps use accounts only you know about</string>
     <string name="exposure_plan_accounts_how">Make a new email account with a password nobody else knows, and add it only inside the work profile. Use it for the apps there, and switch on two-step sign-in with something only you hold.</string>
     <string name="exposure_plan_cloud">No shared cloud</string>
-    <string name="exposure_plan_cloud_why">Photos, messages and backups of the profile do not go to a shared account</string>
+    <string name="exposure_plan_cloud_why">Photos, messages and backups of work apps do not go to a shared account</string>
     <string name="exposure_plan_cloud_how">Do not sign in to a shared family or partner account inside the profile, and do not back up work apps to an account someone else can open. Shelter keeps Android\'s backup of the work profile off unless you switch it on.</string>
     <string name="exposure_plan_help">Help</string>
     <string name="exposure_plan_support">Talk to someone who can help</string>
@@ -273,7 +273,7 @@
     <!-- Passwords and passkeys -->
     <string name="exposure_pw">Passwords and passkeys</string>
     <string name="exposure_pw_autofill">Password managers may fill in work apps</string>
-    <string name="exposure_pw_autofill_desc">Switch off to keep autofill out of the work profile altogether.</string>
+    <string name="exposure_pw_autofill_desc">Switch off to keep autofill out of the work profile altogether</string>
     <string name="exposure_pw_passkeys">Passkey and password providers</string>
     <string name="exposure_pw_any">Any provider may be used in the work profile</string>
     <string name="exposure_pw_only">Only %1$s and the phone\'s own</string>
@@ -300,9 +300,9 @@
     <string name="exposure_contacts_search">Personal apps may search work contacts</string>
     <string name="exposure_contacts_search_desc">The dialer and messages on the personal side can find contacts stored in the work profile.</string>
     <string name="exposure_contacts_callerid">Show work names on incoming calls</string>
-    <string name="exposure_contacts_callerid_desc">Calls show names that are stored only in the work profile.</string>
+    <string name="exposure_contacts_callerid_desc">Calls show names that are stored only in the work profile</string>
     <string name="exposure_contacts_car">Share work contacts with the car</string>
-    <string name="exposure_contacts_car_desc">Car kits and other Bluetooth devices may read work contacts.</string>
+    <string name="exposure_contacts_car_desc">Car kits and other Bluetooth devices may read work contacts</string>
     <string name="exposure_contacts_apps">Exceptions for single apps</string>
     <string name="exposure_contacts_search_apps">Apps that may search anyway</string>
     <string name="exposure_contacts_search_apps_desc">While search is switched off, these personal apps may still search work contacts</string>
@@ -357,18 +357,18 @@
     <!-- max 70 -->
     <string name="exposure_alert_switch_desc_short">Warns you when an app gains a way to see in, or spyware arrives</string>
     <!-- max 32 -->
-    <string name="exposure_stalker_short">Check the stalkerware list</string>
+    <string name="exposure_stalker_short">Check for known spy apps</string>
     <!-- max 70 -->
-    <string name="exposure_stalker_desc_short">Compares your apps with a public list of stalkerware</string>
+    <string name="exposure_stalker_desc_short">Compares your apps with a public list of spy apps</string>
     <!-- max 70: %1$d: entries on the list, %2$s: date and time it was fetched -->
     <plurals name="exposure_stalker_updated_short">
         <item quantity="one">List fetched %2$s · %1$d entry</item>
         <item quantity="other">List fetched %2$s · %1$d entries</item>
     </plurals>
     <!-- max 32: a switch; on, automation apps get the names of what the alert found -->
-    <string name="exposure_events_short">Tell automation apps the names</string>
+    <string name="exposure_events_short">Share the names of found apps</string>
     <!-- max 70 -->
-    <string name="exposure_events_desc_short">Automation apps get the name of each find. Off: only how many.</string>
+    <string name="exposure_events_desc_short">Apps like MacroDroid get each app\'s name. When off, only the number</string>
     <!-- max 70 -->
     <string name="exposure_scam_switch_desc_short">Hides work apps from screen sharing and blocks risky installs</string>
     <!-- max 70 -->
@@ -376,7 +376,7 @@
     <!-- max 70 -->
     <string name="exposure_kb_guard_desc_short">Work apps can use only the keyboards you pick</string>
     <!-- max 70 -->
-    <string name="exposure_a11y_lock_desc_short">No new accessibility service on the whole phone</string>
+    <string name="exposure_a11y_lock_desc_short">No new app can control the screen</string>
     <!-- max 32: a switch; on, the system's smart features cannot read work apps -->
     <string name="exposure_ai_capture_short">No reading by smart features</string>
     <!-- max 32: a switch -->
@@ -384,7 +384,7 @@
     <!-- max 70 -->
     <string name="exposure_ai_assist_desc_short">Circle to Search and assistants cannot read work apps</string>
     <!-- max 70 -->
-    <string name="exposure_ai_capture_desc_short">Android\'s on-device AI gets nothing from work apps</string>
+    <string name="exposure_ai_capture_desc_short">Android\'s built-in AI cannot read work apps</string>
     <!-- max 70 -->
     <string name="exposure_ai_suggestions_desc_short">No suggestions from what work apps show</string>
     <!-- max 70 -->
@@ -392,7 +392,7 @@
     <!-- max 70 -->
     <string name="exposure_ai_app_stream_desc_short">Work apps cannot open on a linked laptop</string>
     <!-- max 70 -->
-    <string name="exposure_ai_functions_desc_short">Personal-side AI agents cannot use what work apps offer them</string>
+    <string name="exposure_ai_functions_desc_short">AI helpers on the personal side cannot use work apps</string>
     <!-- max 70 -->
     <string name="exposure_disguise_access_desc_short">Needed to swap these notifications for neutral ones</string>
     <!-- max 32 -->
@@ -418,9 +418,9 @@
     <!-- max 32: a switch; on, incoming calls show names stored in the work profile -->
     <string name="exposure_contacts_callerid_short">Work names on incoming calls</string>
     <!-- max 70 -->
-    <string name="exposure_contacts_search_apps_desc_short">Personal apps that may search even while it is off</string>
+    <string name="exposure_contacts_search_apps_desc_short">Personal apps that may still find work contacts while search is off</string>
     <!-- max 70 -->
-    <string name="exposure_contacts_callerid_apps_desc_short">Personal apps that may show names even while it is off</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">Personal apps that may still show work names while names are off</string>
 
     <!-- Who can see in, the full list (opened from the page) -->
     <!-- max 90: what the page is for -->
@@ -434,7 +434,7 @@
     <!-- max 32 -->
     <string name="exposure_widgets_short">Work widgets on the home screen</string>
     <!-- max 70: %1$s, %2$s, %3$s: yes, no or some apps (exposure_yes, exposure_no, exposure_some) -->
-    <string name="exposure_contacts_state_short">Personal search: %1$s · Call names: %2$s · Car: %3$s</string>
+    <string name="exposure_contacts_state_short">Found by personal apps: %1$s · Names on calls: %2$s · In the car: %3$s</string>
     <!-- max 70 -->
     <string name="exposure_door_remote_desc_short">Lets another person see or control this phone</string>
 

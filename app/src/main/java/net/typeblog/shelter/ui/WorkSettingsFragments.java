@@ -1101,7 +1101,9 @@ public class WorkSettingsFragments {
             }
             if (!TextUtils.equals(row.getTitle(), c.getTitle())) row.setTitle(c.getTitle());
             List<Preference> rows = visibleRows(c);
-            int icon = rows.isEmpty() ? 0 : intExtra(rows.get(0), EXTRA_ICON);
+            // The section's own symbol (EXTRA_ICON on the section), else its first row's
+            int icon = intExtra(c, EXTRA_ICON);
+            if (icon == 0 && !rows.isEmpty()) icon = intExtra(rows.get(0), EXTRA_ICON);
             if (icon == 0) icon = pageIcon();
             if (intExtra(row, EXTRA_ICON) != icon) {
                 row.getExtras().putInt(EXTRA_ICON, icon);
@@ -1235,6 +1237,16 @@ public class WorkSettingsFragments {
                 Toast.makeText(c, R.string.plus_copied, Toast.LENGTH_SHORT).show();
             }
         }
+    }
+
+    // A symbol in the page's colour for a row made without one (addPolicy, addAction, a switch
+    // made by hand); a section uses its first row's symbol under "More on this page"
+    static <T extends Preference> T withIcon(Base page, T p, int icon) {
+        Drawable d = page.icon(icon);
+        if (d != null) p.setIcon(d);
+        p.setIconSpaceReserved(d != null);
+        if (icon != 0) p.getExtras().putInt(Base.EXTRA_ICON, icon);
+        return p;
     }
 
     // ------------------------------------------------------------------------------------------
