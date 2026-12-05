@@ -451,7 +451,8 @@ public final class PlusCommands {
         } catch (RuntimeException e) {
             DebugLog.e("Plus: could not look at new apps", e);
         }
-        List<ApplicationInfo> apps = Plus.userApps(context);
+        // The apps the user put there: a new profile's own Device Policy and Play Store do not count
+        List<ApplicationInfo> apps = Plus.addedApps(context);
         int frozen = 0, paused = 0;
         for (ApplicationInfo info : apps) {
             if (Plus.isFrozen(context, info.packageName)) frozen++;
@@ -484,6 +485,8 @@ public final class PlusCommands {
         PackageManager pm = context.getPackageManager();
         List<Object[]> rows = new ArrayList<>();
         for (ApplicationInfo info : Plus.userApps(context)) {
+            // Android Device Policy runs the profile for an employer: not an app to pick
+            if (Plus.DEVICE_POLICY.equals(info.packageName)) continue;
             rows.add(new Object[]{info.packageName, pm.getApplicationLabel(info).toString(),
                     Plus.isFrozen(context, info.packageName), Plus.isPaused(context, info.packageName)});
         }
