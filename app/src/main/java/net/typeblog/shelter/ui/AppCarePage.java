@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.provider.Settings;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.preference.CheckBoxPreference;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -36,6 +38,38 @@ public class AppCarePage extends PlusPage {
         return R.color.cat_apps;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_tune;
+    }
+
+    // The everyday sections; the others are listed under "More on this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.appcare_updates, R.string.appcare_keep};
+    }
+
+    // Whether the template for new apps is on (the state of its section)
+    private boolean mTemplateOn = false;
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        // Sections without a state of their own say what they are for
+        if (section == R.string.appcare_clean) return getString(R.string.appcare_clean_hide);
+        if (section == R.string.appcare_fix) return getString(R.string.appcare_fix_intro);
+        if (section == R.string.appcare_template) return getString(mTemplateOn ? R.string.plus_on : R.string.plus_off);
+        return null;
+    }
+
+    // A summary made in code: the shorter one where this language has it, the long one then kept
+    // as the row's details
+    private Preference shortSummary(Preference p, int shortRes, int longRes) {
+        int shown = ShortText.pickRes(requireContext(), shortRes, longRes);
+        p.setSummary(shown);
+        if (shown != longRes) details(p, longRes);
+        return p;
+    }
+
     // Permission groups the template can refuse, as Quarantine names them
     private static final String[] GROUP_KEYS = {"camera", "microphone", "location", "contacts", "phone", "sms",
             "nearby", "sensors", "activity", "calendar", "media", "notifications"};
@@ -49,14 +83,23 @@ public class AppCarePage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
+        HeroPreference hero = hero(screen, R.string.appcare_lead, R.string.appcare_intro);
         Bundle uw = workQuiet(FeatAppCare.UW_GET, null);
         if (uw == null || !uw.getBoolean("ok")) {
+            hero.status(getString(R.string.plus_work_unreachable_short), HeroPreference.TONE_ALERT);
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
         List<App> apps = workApps();
         mApps = apps;
-        text(screen, getString(R.string.appcare_intro));
+        if (uw.getBoolean("open")) {
+            hero.status(getString(R.string.appcare_status_open, android.text.format.DateFormat.getTimeFormat(requireContext())
+                    .format(new java.util.Date(uw.getLong("until")))), HeroPreference.TONE_NORMAL);
+        } else if (uw.getBoolean("on")) {
+            hero.status(getString(R.string.appcare_status_window, timeOfDay(uw.getInt("start"))), HeroPreference.TONE_NORMAL);
+        } else {
+            hero.status(getString(R.string.appcare_status_off), HeroPreference.TONE_NORMAL);
+        }
         buildUpdates(screen, uw, apps);
         buildCleanUp(screen);
         buildPersonal(screen);
@@ -77,13 +120,14 @@ public class AppCarePage extends PlusPage {
         String conditions = wifi && charging ? getString(R.string.appcare_uw_cond_both)
                 : wifi ? getString(R.string.appcare_uw_cond_wifi)
                 : charging ? getString(R.string.appcare_uw_cond_charging) : getString(R.string.appcare_uw_cond_none);
-        toggle(s, getString(R.string.appcare_uw_toggle),
-                uw.getBoolean("on") ? when + " · " + conditions : getString(R.string.appcare_uw_off),
+        CheckBoxPreference window = toggle(s, getString(R.string.appcare_uw_toggle),
+                uw.getBoolean("on") ? when + " · " + conditions : null,
                 R.drawable.ic_p_update, uw.getBoolean("on"), value -> {
                     Bundle r = work(FeatAppCare.UW_SET, args("on", value));
                     refreshLater();
                     return r != null && r.getBoolean("ok");
                 });
+        if (!uw.getBoolean("on")) shortSummary(window, R.string.appcare_uw_off_short, R.string.appcare_uw_off);
         item(s, getString(R.string.appcare_uw_time), when, R.drawable.ic_p_schedule, () ->
                 pickTime(getString(R.string.appcare_uw_time), start, minute -> {
                     String[] labels = new String[WINDOW_LENGTHS.length];
@@ -97,7 +141,8 @@ public class AppCarePage extends PlusPage {
                         refresh();
                     });
                 }));
-        toggle(s, R.string.appcare_uw_wifi, R.string.appcare_uw_wifi_desc, R.drawable.ic_p_wifi, wifi, value -> {
+        toggle(s, R.string.appcare_uw_wifi, R.string.appcare_uw_wifi_desc, R.string.appcare_uw_wifi_desc_short,
+                R.drawable.ic_p_wifi, wifi, value -> {
             Bundle r = work(FeatAppCare.UW_SET, args("wifi", value));
             refreshLater();
             return r != null && r.getBoolean("ok");
@@ -107,8 +152,8 @@ public class AppCarePage extends PlusPage {
             refreshLater();
             return r != null && r.getBoolean("ok");
         });
-        toggle(s, R.string.appcare_uw_quiet, R.string.appcare_uw_quiet_desc, R.drawable.ic_p_pause,
-                uw.getBoolean("quiet"), value -> {
+        toggle(s, R.string.appcare_uw_quiet, R.string.appcare_uw_quiet_desc, R.string.appcare_uw_quiet_desc_short,
+                R.drawable.ic_p_pause, uw.getBoolean("quiet"), value -> {
                     Bundle r = work(FeatAppCare.UW_SET, args("quiet", value));
                     return r != null && r.getBoolean("ok");
                 });
@@ -156,7 +201,7 @@ public class AppCarePage extends PlusPage {
         }
         String last = lastWindow(uw.getString("last", ""), uw.getLong("lastAt"));
         if (last != null) text(s, last);
-        text(s, getString(R.string.appcare_uw_note));
+        note(s, getString(R.string.appcare_uw_note));
     }
 
     private String lastWindow(String last, long at) {
@@ -296,8 +341,11 @@ public class AppCarePage extends PlusPage {
 
     private void buildPersonal(PreferenceScreen screen) {
         PreferenceCategory s = section(screen, R.string.appcare_personal);
-        text(s, getString(R.string.appcare_personal_intro));
-        item(s, R.string.appcare_move, R.string.appcare_move_desc, R.drawable.ic_p_work, this::chooseMove);
+        // Everything here runs through Shizuku
+        tag(s, R.string.plus_needs_shizuku);
+        note(s, getString(R.string.appcare_personal_intro));
+        retitle(item(s, R.string.appcare_move, R.string.appcare_move_desc, R.string.appcare_move_desc_short,
+                R.drawable.ic_p_work, this::chooseMove), R.string.appcare_move_short);
         for (String pkg : AppCareShell.movedApps()) {
             String label = net.typeblog.shelter.plus.Plus.label(requireContext(), pkg);
             item(s, label, getString(R.string.appcare_moved_desc), R.drawable.ic_p_undo, () ->
@@ -306,7 +354,7 @@ public class AppCarePage extends PlusPage {
                                     AppCareShell.moveBack(requireContext(), pkg, result(getString(R.string.appcare_done))))));
         }
         boolean googleOff = AppCareShell.googleOff();
-        item(s, getString(R.string.appcare_google), getString(googleOff ? R.string.appcare_google_on
+        Preference google = item(s, getString(R.string.appcare_google), getString(googleOff ? R.string.appcare_google_on
                 : R.string.appcare_google_desc), R.drawable.ic_p_android, () -> {
             if (googleOff) {
                 confirm(getString(R.string.appcare_google), getString(R.string.appcare_google_back_confirm),
@@ -323,6 +371,7 @@ public class AppCarePage extends PlusPage {
                         }));
             }
         });
+        if (!googleOff) shortSummary(google, R.string.appcare_google_desc_short, R.string.appcare_google_desc);
     }
 
     private void chooseMove() {
@@ -385,17 +434,20 @@ public class AppCarePage extends PlusPage {
                     }
                     refresh();
                 }));
-        text(s, getString(R.string.appcare_keep_desc));
+        note(s, getString(R.string.appcare_keep_desc));
         if (!keep.isEmpty() && k != null && !k.getBoolean("systemProtection")) {
-            text(s, getString(k.getBoolean("supported") ? R.string.appcare_keep_refused : R.string.appcare_keep_needs_11));
+            // What Android could not do for them: a state, so it stays on the page
+            text(s, getString(k.getBoolean("supported") ? R.string.appcare_keep_refused : R.string.appcare_keep_needs_11))
+                    .getExtras().putBoolean(EXTRA_KEEP, true);
         }
         if (!keep.isEmpty()) {
             // Android's "Unrestricted": no battery optimization for them at all
             boolean allFree = modeSet("unrestricted").containsAll(keep);
-            item(s, getString(R.string.appcare_keep_background), getString(allFree
+            Preference free = item(s, getString(R.string.appcare_keep_background), getString(allFree
                             ? R.string.appcare_keep_background_on : R.string.appcare_keep_background_desc),
                     R.drawable.ic_p_battery, () -> withShizuku(true, () -> AppCareShell.setBackground(requireContext(),
                             new ArrayList<>(keep), "unrestricted", result(getString(R.string.appcare_done)))));
+            if (!allFree) shortSummary(free, R.string.appcare_keep_background_desc_short, R.string.appcare_keep_background_desc);
         }
     }
 
@@ -413,7 +465,9 @@ public class AppCarePage extends PlusPage {
 
     private void buildBattery(PreferenceScreen screen, List<App> apps) {
         PreferenceCategory s = section(screen, R.string.appcare_battery);
-        text(s, getString(R.string.appcare_battery_intro));
+        // Everything here runs through Shizuku (the battery page of Android aside)
+        tag(s, R.string.plus_needs_shizuku);
+        note(s, getString(R.string.appcare_battery_intro));
         Bundle list = AppCareShell.backgroundList();
         Set<String> restricted = modeSet("restricted"), unrestricted = modeSet("unrestricted");
         item(s, R.string.appcare_bg_one, R.string.appcare_bg_one_desc, R.drawable.ic_p_battery, () ->
@@ -458,15 +512,16 @@ public class AppCarePage extends PlusPage {
                     });
                 }));
         Set<String> wakeOff = setOf(list.getStringArray("wakeLocksOff"));
-        item(s, getString(R.string.appcare_wakelocks), wakeOff.isEmpty() ? getString(R.string.appcare_wakelocks_desc)
+        Preference wakeLocks = item(s, getString(R.string.appcare_wakelocks), wakeOff.isEmpty() ? getString(R.string.appcare_wakelocks_desc)
                 : labels(apps, wakeOff, 4), R.drawable.ic_p_bedtime, () ->
                 pickOneWorkApp(getString(R.string.appcare_wakelocks), pkg -> {
                     String[] labels = {getString(R.string.appcare_wakelocks_allow), getString(R.string.appcare_wakelocks_block)};
                     chooseOne(labelOf(apps, pkg), labels, wakeOff.contains(pkg) ? 1 : 0, which -> withShizuku(true, () ->
                             AppCareShell.setWakeLocks(requireContext(), pkg, which == 0, result(getString(R.string.appcare_done)))));
                 }));
+        retitle(wakeLocks, R.string.appcare_wakelocks_short);
         Bundle buckets = list.getBundle("buckets");
-        item(s, R.string.appcare_bucket, R.string.appcare_bucket_desc, R.drawable.ic_p_timer, () ->
+        item(s, R.string.appcare_bucket, R.string.appcare_bucket_desc, R.string.appcare_bucket_desc_short, R.drawable.ic_p_timer, () ->
                 pickOneWorkApp(getString(R.string.appcare_bucket), pkg -> {
                     // In the order of AppCareShell.BUCKETS
                     String[] labels = {getString(R.string.appcare_bucket_active), getString(R.string.appcare_bucket_working_set),
@@ -477,7 +532,8 @@ public class AppCarePage extends PlusPage {
                             AppCareShell.setStandbyBucket(requireContext(), java.util.Collections.singletonList(pkg),
                                     AppCareShell.BUCKETS[which], result(getString(R.string.appcare_done)))));
                 }));
-        item(s, R.string.appcare_stop_all, R.string.appcare_stop_all_desc, R.drawable.ic_p_apps, this::stopAll);
+        item(s, R.string.appcare_stop_all, R.string.appcare_stop_all_desc, R.string.appcare_stop_all_desc_short,
+                R.drawable.ic_p_apps, this::stopAll);
         item(s, R.string.appcare_battery_use, R.string.appcare_battery_use_desc, R.drawable.ic_p_stats, () -> {
             try {
                 startActivity(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY));
@@ -508,8 +564,9 @@ public class AppCarePage extends PlusPage {
         PreferenceCategory s = section(screen, R.string.appcare_template);
         Bundle t = workQuiet(FeatAppCare.TPL_GET, null);
         if (t == null || !t.getBoolean("ok")) return;
-        toggle(s, R.string.appcare_tpl_toggle, R.string.appcare_tpl_toggle_desc, R.drawable.ic_p_sparkle,
-                t.getBoolean("on"), value -> {
+        mTemplateOn = t.getBoolean("on");
+        toggle(s, R.string.appcare_tpl_toggle, R.string.appcare_tpl_toggle_desc, R.string.appcare_tpl_toggle_desc_short,
+                R.drawable.ic_p_sparkle, t.getBoolean("on"), value -> {
                     Bundle r = work(FeatAppCare.TPL_SET, args("on", value));
                     return r != null && r.getBoolean("ok");
                 });
@@ -539,8 +596,8 @@ public class AppCarePage extends PlusPage {
                     Bundle r = work(FeatAppCare.TPL_SET, args("fgNet", value));
                     return r != null && r.getBoolean("ok");
                 });
-        toggle(s, R.string.appcare_tpl_quarantine, R.string.appcare_tpl_quarantine_desc, R.drawable.ic_p_quarantine,
-                t.getBoolean("quarantine"), value -> {
+        toggle(s, R.string.appcare_tpl_quarantine, R.string.appcare_tpl_quarantine_desc,
+                R.string.appcare_tpl_quarantine_desc_short, R.drawable.ic_p_quarantine, t.getBoolean("quarantine"), value -> {
                     Bundle r = work(FeatAppCare.TPL_SET, args("quarantine", value));
                     return r != null && r.getBoolean("ok");
                 });
@@ -557,8 +614,8 @@ public class AppCarePage extends PlusPage {
                 refresh();
             });
         });
-        toggle(s, R.string.appcare_tpl_mute, R.string.appcare_tpl_mute_desc, R.drawable.ic_p_notifications,
-                t.getBoolean("mute"), value -> {
+        toggle(s, R.string.appcare_tpl_mute, R.string.appcare_tpl_mute_desc, R.string.appcare_tpl_mute_desc_short,
+                R.drawable.ic_p_notifications, t.getBoolean("mute"), value -> {
                     Bundle r = work(FeatAppCare.TPL_SET, args("mute", value));
                     return r != null && r.getBoolean("ok");
                 });
@@ -569,8 +626,9 @@ public class AppCarePage extends PlusPage {
             groupSummary += " · " + getResources().getQuantityString(R.plurals.appcare_tpl_group_waiting, waiting, waiting);
         }
         item(s, getString(R.string.appcare_tpl_group), groupSummary, R.drawable.ic_p_grid, () -> chooseGroup(group));
+        // Why apps wait for their group (the row says how many): behind the section's (i)
         if (!group.isEmpty() && !net.typeblog.shelter.util.SettingsManager.getInstance().getScreenshotSyncEnabled()) {
-            text(s, getString(R.string.appcare_tpl_group_needs_link));
+            note(s, getString(R.string.appcare_tpl_group_needs_link));
         }
         item(s, R.string.appcare_tpl_apply, R.string.appcare_tpl_apply_desc, R.drawable.ic_p_tune, () ->
                 pickOneWorkApp(getString(R.string.appcare_tpl_apply), pkg -> {
@@ -632,7 +690,7 @@ public class AppCarePage extends PlusPage {
 
     private void buildFixups(PreferenceScreen screen) {
         PreferenceCategory s = section(screen, R.string.appcare_fix);
-        text(s, getString(R.string.appcare_fix_intro));
+        note(s, getString(R.string.appcare_fix_intro));
         Bundle f = workQuiet(FeatAppCare.FIX_GET, null);
         if (f != null && f.getBoolean("ok")) {
             addFix(s, f, "camera", R.string.appcare_fix_camera, R.drawable.ic_p_widgets);
@@ -651,21 +709,21 @@ public class AppCarePage extends PlusPage {
                 });
             }
             if (f.getBoolean("textActionPresent")) {
-                toggle(s, R.string.appcare_fix_text, R.string.appcare_fix_text_desc, R.drawable.ic_p_hidden,
-                        f.getBoolean("textFixOn"), value -> {
+                toggle(s, R.string.appcare_fix_text, R.string.appcare_fix_text_desc, R.string.appcare_fix_text_desc_short,
+                        R.drawable.ic_p_hidden, f.getBoolean("textFixOn"), value -> {
                             Bundle r = work(FeatAppCare.FIX_TEXT, args("on", value));
                             return r != null && r.getBoolean("ok");
                         });
             }
         }
         Set<String> copies = AppCareShell.personalCopies(requireContext());
-        item(s, getString(R.string.appcare_fix_bank), getString(R.string.appcare_fix_bank_desc),
+        retitle(item(s, R.string.appcare_fix_bank, R.string.appcare_fix_bank_desc, R.string.appcare_fix_bank_desc_short,
                 R.drawable.ic_p_dual, () -> pickOneWorkApp(getString(R.string.appcare_fix_bank), pkg -> {
                     String label = CloneHelper.label(requireContext(), pkg);
                     confirm(getString(R.string.appcare_fix_bank), getString(R.string.appcare_fix_bank_confirm, label),
                             getString(R.string.appcare_fix_bank_go), () -> withShizuku(false, () ->
                                     AppCareShell.personalCopy(requireContext(), pkg, result(getString(R.string.appcare_fix_bank_done)))));
-                }));
+                })), R.string.appcare_fix_bank_short);
         if (!copies.isEmpty()) text(s, getString(R.string.appcare_fix_bank_copies, names(copies)));
         Bundle stub = Features.handleMain(requireContext(), FeatAppCare.M_PAYMENT, new Bundle());
         boolean stubOn = stub != null && stub.getBoolean("on");
@@ -698,11 +756,11 @@ public class AppCarePage extends PlusPage {
 
     private void buildCloneAdvice(PreferenceScreen screen) {
         PreferenceCategory s = section(screen, R.string.appcare_clone);
-        toggle(s, R.string.appcare_advice_toggle, R.string.appcare_advice_toggle_desc, R.drawable.ic_p_dual,
-                AppCareAdvice.enabled(), value -> {
+        retitle(toggle(s, R.string.appcare_advice_toggle, R.string.appcare_advice_toggle_desc,
+                R.string.appcare_advice_toggle_desc_short, R.drawable.ic_p_dual, AppCareAdvice.enabled(), value -> {
                     Features.handleMain(requireContext(), FeatAppCare.M_ADVICE_SET, args("on", value));
                     return true;
-                });
+                }), R.string.appcare_advice_toggle_short);
     }
 
     // ---- helpers ----

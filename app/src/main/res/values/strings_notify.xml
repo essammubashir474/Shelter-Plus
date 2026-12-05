@@ -29,7 +29,7 @@
     <!-- 35: notification digest -->
     <string name="fn_digest">Notification digest</string>
     <string name="fn_digest_on">Deliver work notifications together</string>
-    <string name="fn_digest_on_desc">Notifications of the chosen apps are put away and come back together at %1$s. Android may still sound or show each one for a moment when it arrives: make the app silent below to stop that.</string>
+    <string name="fn_digest_on_desc">Notifications of the chosen apps are put away and come back together at %1$s. Android may still sound or show each one for a moment when it arrives: use \"Make an app silent too\" to stop that.</string>
     <string name="fn_digest_apps">Apps in the digest</string>
     <string name="fn_digest_silent">Make an app silent too</string>
     <string name="fn_digest_silent_desc">Shelter can only put a notification away after it has sounded. In the app\'s notification settings in the work profile, choose \"Silent\" for its message categories, so its notifications stay quiet until they come together.</string>
@@ -95,7 +95,7 @@
     <string name="fn_call_check_desc">For messengers that ring without a call screen, or not at all</string>
     <string name="fn_call_title">Call check</string>
     <string name="fn_call_checking">Checking…</string>
-    <string name="fn_call_intro_fine">Shelter found nothing that stops %1$s from ringing. Good to know things are listed below.</string>
+    <string name="fn_call_intro_fine">Shelter found nothing that stops %1$s from ringing. There are a few things worth knowing.</string>
     <plurals name="fn_call_intro_problems">
         <item quantity="one">%2$d thing stops %1$s from ringing properly. Tap it to fix it.</item>
         <item quantity="other">%2$d things stop %1$s from ringing properly. Tap one to fix it.</item>
@@ -189,4 +189,70 @@
     <string name="fn_media_pause">Pause</string>
     <string name="fn_media_next">Next</string>
     <string name="fn_media_previous">Previous</string>
+
+    <!-- ==== "make it simple": shorter texts of the Notifications page and the call check.
+         Each text has a length budget: "max N" is the most characters that fit. ==== -->
+
+    <!-- max 90: the sentence at the top of the Notifications page -->
+    <string name="notif_lead">Choose which work notifications reach you, and when.</string>
+    <!-- max 20: state on the Notifications page: work notifications are copied to the personal
+         side, where a watch or a car can show them -->
+    <string name="notif_status_watch_on">Watch: on</string>
+    <!-- max 20: the same, switched off -->
+    <string name="notif_status_watch_off">Watch: off</string>
+    <!-- max 20: put after the watch state and " · ". %d: work apps whose notifications are muted -->
+    <plurals name="notif_status_muted">
+        <item quantity="one">%d app muted</item>
+        <item quantity="other">%d apps muted</item>
+    </plurals>
+    <!-- max 32: switch title (long version: "Show work notifications in the personal profile") -->
+    <string name="notif_relay_short">Send to watch and car</string>
+    <!-- max 70 -->
+    <string name="notif_relay_desc_short">Your watch and car see them too; a tap opens the work app</string>
+    <!-- max 70 -->
+    <string name="fn_replies_desc_short">Chats get a Reply button, and the work app sends your answer</string>
+    <!-- max 40: state of the History section. %d: work notifications saved on the phone -->
+    <plurals name="notif_history_status_n">
+        <item quantity="one">%d saved</item>
+        <item quantity="other">%d saved</item>
+    </plurals>
+    <!-- max 40: state of "Who may break through" while its list is empty -->
+    <string name="fn_break_status_none">Nobody yet</string>
+    <!-- max 40: state of "Who may break through". %d: names and words on its list -->
+    <plurals name="fn_break_status_n">
+        <item quantity="one">%d name or word</item>
+        <item quantity="other">%d names or words</item>
+    </plurals>
+    <!-- max 32: switch title (long version: "Deliver work notifications together") -->
+    <string name="fn_digest_on_short">Deliver them together</string>
+    <!-- max 70: %1$s: the delivery times, like "12:00, 18:00" -->
+    <string name="fn_digest_on_desc_short">Put away, then delivered together at %1$s</string>
+    <!-- max 70 -->
+    <string name="fn_digest_silent_desc_short">So its notifications stay quiet until they come together</string>
+    <!-- max 70 -->
+    <string name="fn_away_groups_desc_short">Off: only chats with one person get the answer</string>
+    <!-- max 32: switch title (long version: "Show work music in personal players") -->
+    <string name="fn_media_on_short">Work music in personal players</string>
+    <!-- max 70 -->
+    <string name="fn_media_on_desc_short">Play, pause and skip from the lock screen and quick settings</string>
+
+    <!-- the call check -->
+    <!-- max 90: the sentence at the top of the call check page -->
+    <string name="fn_call_lead">Checks whether calls to work apps can ring.</string>
+    <!-- max 14: button on the call check page; runs the check again -->
+    <string name="fn_call_hero_again">Check again</string>
+    <!-- max 40: result of the call check. %1$s: the app -->
+    <string name="fn_call_status_fine">Nothing stops %1$s ringing</string>
+    <!-- max 40: the call check could not run; the reason is shown under it -->
+    <string name="fn_call_status_failed">The check did not work</string>
+    <!-- max 40: result of the call check. %1$s: the app, %2$d: things to fix -->
+    <plurals name="fn_call_status_problems">
+        <item quantity="one">%2$d thing to fix for %1$s</item>
+        <item quantity="other">%2$d things to fix for %1$s</item>
+    </plurals>
+    <!-- max 40: state of the "Fine" section of the call check. %d: checks that passed -->
+    <plurals name="fn_call_status_ok_n">
+        <item quantity="one">%d check passed</item>
+        <item quantity="other">%d checks passed</item>
+    </plurals>
 </resources>

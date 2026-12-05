@@ -2,6 +2,7 @@ package net.typeblog.shelter.ui;
 
 import android.os.Bundle;
 
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -31,28 +32,52 @@ public class NetActivityPage extends PlusPage {
         return R.color.cat_network;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_history;
+    }
+
+    // The two lists are open; clearing the log is listed under "More on this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.netx_activity_by_app, R.string.netx_activity_latest};
+    }
+
+    // How many entries of a list the page itself shows; the list's own screen shows them all
+    private static final int ON_PAGE = 5;
+
     private boolean mFetching = false, mFetched = false;
     private String mFilter = null;   // one app only, or all
 
     @Override
     protected void build(PreferenceScreen screen) {
+        HeroPreference hero = hero(screen, R.string.netx_activity_lead, R.string.netx_activity_intro);
         Bundle a = work(FeatNet.ACTIVITY, args("fetch", false, "limit", 150, "package", mFilter == null ? "" : mFilter));
         if (a == null || !a.getBoolean("ok")) {
+            hero.status(getString(R.string.plus_work_unreachable_short), HeroPreference.TONE_ALERT);
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
         if (!a.getBoolean("supported")) {
+            hero.status(getString(R.string.plus_needs_android, "12"), HeroPreference.TONE_WARN);
             text(screen, getString(R.string.netx_needs_android, 12));
             return;
         }
         long fetched = a.getLong("fetched");
+        boolean on = a.getBoolean("on");
         DateFormat df = clockFormat(requireContext(), "yMd", false);
-        String status = getString(a.getBoolean("on") ? R.string.netx_activity_status_on : R.string.netx_activity_status_off)
-                + "\n" + (mFetching ? getString(R.string.netx_activity_fetching) : fetched > 0
-                ? getString(R.string.netx_activity_fetched, df.format(new Date(fetched))) : getString(R.string.netx_activity_never));
-        text(screen, getString(R.string.netx_activity_intro) + "\n\n" + status);
-        if (a.getBoolean("on")) {
-            item(screen, R.string.netx_activity_fetch, R.string.netx_activity_fetch_desc, R.drawable.ic_p_update, this::fetch);
+        hero.status(getString(on ? R.string.netx_activity_status_on_short : R.string.netx_activity_status_off_short),
+                on ? HeroPreference.TONE_NORMAL : HeroPreference.TONE_WARN);
+        // When Android last handed over its record: the state of the fetch row
+        String fetchState = mFetching ? getString(R.string.netx_activity_fetching) : fetched > 0
+                ? getString(R.string.netx_activity_fetched, df.format(new Date(fetched))) : getString(R.string.netx_activity_never);
+        if (on) {
+            Preference fetchRow = item(screen, R.string.netx_activity_fetch, R.string.netx_activity_fetch_desc,
+                    R.drawable.ic_p_update, this::fetch);
+            fetchRow.setSummary(fetchState);
+            details(fetchRow, R.string.netx_activity_fetch_desc);
+        } else {
+            note(screen, fetchState);
         }
 
         Map<String, String> labels = new HashMap<>();
@@ -65,12 +90,15 @@ public class NetActivityPage extends PlusPage {
                 });
             }
             PreferenceCategory byApp = apps.length() > 0 && mFilter == null ? section(screen, R.string.netx_activity_by_app) : null;
+            int appLimit = mOnly == R.string.netx_activity_by_app ? Integer.MAX_VALUE : ON_PAGE;
+            int appsShown = 0;
             for (int i = 0; i < apps.length(); i++) {
                 JSONObject app = apps.getJSONObject(i);
                 String pkg = app.optString("package");
                 String label = app.optString("label", pkg);
                 labels.put(pkg, label);
-                if (byApp == null) continue;
+                if (byApp == null || appsShown >= appLimit) continue;
+                appsShown++;
                 JSONArray hosts = app.optJSONArray("hosts");
                 JSONArray counts = app.optJSONArray("hostCounts");
                 StringBuilder top = new StringBuilder();
@@ -84,11 +112,17 @@ public class NetActivityPage extends PlusPage {
                         + (top.length() > 0 ? "\n" + top : "");
                 item(byApp, label, summary, 0, () -> showHosts(label, pkg, hosts, counts));
             }
+            if (byApp != null && apps.length() > appsShown) {
+                item(byApp, getResources().getQuantityString(R.plurals.plus_show_all_n, apps.length(), apps.length()), null,
+                        R.drawable.ic_p_list, () -> openSection(R.string.netx_activity_by_app));
+            }
 
             PreferenceCategory latest = section(screen, R.string.netx_activity_latest);
             JSONArray events = new JSONArray(a.getString("events", "[]"));
             DateFormat tf = clockFormat(requireContext(), "", true);
-            for (int i = 0; i < events.length(); i++) {
+            // One app's entries, and the list's own screen, show them all
+            int limit = mFilter != null || mOnly == R.string.netx_activity_latest ? Integer.MAX_VALUE : ON_PAGE;
+            for (int i = 0; i < events.length() && i < limit; i++) {
                 JSONObject e = events.getJSONObject(i);
                 boolean dns = "dns".equals(e.optString("kind"));
                 String host = e.optString("host");
@@ -103,6 +137,10 @@ public class NetActivityPage extends PlusPage {
                         + "  ·  " + tf.format(new Date(e.optLong("time")));
                 item(latest, title, summary, 0, null);
             }
+            if (events.length() > limit) {
+                item(latest, getResources().getQuantityString(R.plurals.plus_show_all_n, events.length(), events.length()),
+                        null, R.drawable.ic_p_list, () -> openSection(R.string.netx_activity_latest));
+            }
             if (events.length() == 0) text(latest, getString(R.string.netx_activity_empty));
         } catch (JSONException e) {
             text(screen, e.toString());
@@ -111,7 +149,7 @@ public class NetActivityPage extends PlusPage {
         if (a.getInt("count") > 0) {
             PreferenceCategory manage = section(screen, R.string.netx_activity_manage);
             item(manage, R.string.netx_activity_clear, R.string.netx_activity_clear_desc, R.drawable.ic_p_delete,
-                    () -> confirm(getString(R.string.netx_activity_clear), getString(R.string.netx_activity_clear_confirm),
+                    () -> confirmDanger(getString(R.string.netx_activity_clear), getString(R.string.netx_activity_clear_confirm),
                             getString(R.string.netx_activity_clear), () -> {
                                 work(FeatNet.ACTIVITY_CLEAR, null);
                                 refresh();

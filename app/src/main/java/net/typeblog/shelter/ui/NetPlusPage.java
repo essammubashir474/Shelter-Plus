@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.text.BidiFormatter;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -34,6 +35,30 @@ public class NetPlusPage extends PlusPage {
     @Override
     protected int pageColor() {
         return R.color.cat_network;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_dns;
+    }
+
+    // The everyday sections; the others are listed under "More on this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.netx_lists, R.string.netx_wifi};
+    }
+
+    // The states of the folded sections, worked out by build()
+    private CharSequence mDnsStatus = null, mExcStatus = null, mActivityStatus = null;
+    // Whether the ad filter was on when the page was built (it is switched on elsewhere too)
+    private boolean mFilterOn = false;
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.netx_dns) return mDnsStatus;
+        if (section == R.string.netx_exc) return mExcStatus;
+        if (section == R.string.netx_activity) return mActivityStatus;
+        return null;
     }
 
     private interface Done {
@@ -78,14 +103,29 @@ public class NetPlusPage extends PlusPage {
     protected void build(PreferenceScreen screen) {
         mLogSwitch = null;
         mLogRow = null;
+        mDnsStatus = mExcStatus = mActivityStatus = null;
+        HeroPreference hero = hero(screen, R.string.netx_lead, R.string.netx_intro);
         Bundle lists = work(FeatNet.LISTS, null);
         if (!ok(lists)) {
+            hero.status(getString(R.string.plus_work_unreachable_short), HeroPreference.TONE_ALERT);
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
         List<App> apps = workApps();
         boolean filterOn = lists.getBoolean("filterOn");
-        text(screen, getString(R.string.netx_intro));
+        mFilterOn = filterOn;
+        hero.status(getString(filterOn ? R.string.net_status_filter_on : R.string.net_status_filter_off),
+                filterOn ? HeroPreference.TONE_NORMAL : HeroPreference.TONE_WARN);
+        // Filter lists, encrypted DNS and SafeSearch work through the ad filter: a row under the
+        // hero until it is on, which opens the switch on the Internet and ads page
+        if (!filterOn) {
+            details(needs(screen, R.string.plus_needs_filter_title, R.string.plus_needs_filter_why, () -> {
+                if (getActivity() instanceof SettingsActivity) {
+                    openSection((SettingsActivity) getActivity(), WorkSettingsFragments.NetworkFragment.class,
+                            R.string.netplus_category);
+                }
+            }), R.string.netx_needs_filter);
+        }
 
         buildWifi(screen, apps);
         buildLists(screen, lists, filterOn);
@@ -116,7 +156,7 @@ public class NetPlusPage extends PlusPage {
                     }
                     refresh();
                 }));
-        text(cat, getString(R.string.netx_wifi_note));
+        note(cat, getString(R.string.netx_wifi_note));
     }
 
     // ---- 42: filter lists ----
@@ -124,7 +164,8 @@ public class NetPlusPage extends PlusPage {
     private void buildLists(PreferenceScreen screen, Bundle lists, boolean filterOn) {
         PreferenceCategory cat = section(screen, R.string.netx_lists);
         if (!filterOn) {
-            item(cat, R.string.netx_filter_off, R.string.netx_filter_off_desc, R.drawable.ic_p_dns, this::switchFilterOn);
+            item(cat, R.string.netx_filter_off, R.string.netx_filter_off_desc, R.string.netx_filter_off_desc_short,
+                    R.drawable.ic_p_dns, this::switchFilterOn);
         }
         String[] ids = lists.getStringArray("ids"), names = lists.getStringArray("names");
         boolean[] chosen = lists.getBooleanArray("chosen"), there = lists.getBooleanArray("downloaded");
@@ -158,8 +199,8 @@ public class NetPlusPage extends PlusPage {
             final boolean onlyMissing = missing;
             item(cat, getString(R.string.netx_lists_update), status, R.drawable.ic_p_download,
                     () -> confirmDownload(lists, onlyMissing));
-            toggle(cat, R.string.netx_lists_auto, R.string.netx_lists_auto_desc, R.drawable.ic_p_update,
-                    lists.getBoolean("auto"), v -> ok(work(FeatNet.LISTS, args("auto", v))));
+            toggle(cat, R.string.netx_lists_auto, R.string.netx_lists_auto_desc, R.string.netx_lists_auto_desc_short,
+                    R.drawable.ic_p_update, lists.getBoolean("auto"), v -> ok(work(FeatNet.LISTS, args("auto", v))));
         }
     }
 
@@ -257,20 +298,23 @@ public class NetPlusPage extends PlusPage {
         boolean tls = d.getString("url", "").startsWith(net.typeblog.shelter.plus.DnsFilter.TLS_PREFIX);
         String summary = provider.isEmpty() ? getString(R.string.netx_dns_off)
                 : getString(tls ? R.string.netx_dns_using_tls : R.string.netx_dns_using, d.getString("name", ""));
+        mDnsStatus = provider.isEmpty() ? getString(R.string.plus_off) : d.getString("name", "");
         item(cat, getString(R.string.netx_dns_server), summary, R.drawable.ic_p_lock, () -> chooseDns(filterOn));
         if (!provider.isEmpty()) {
-            toggle(cat, R.string.netx_dns_strict, R.string.netx_dns_strict_desc, 0, d.getBoolean("strict"), v -> {
+            retitle(toggle(cat, R.string.netx_dns_strict, R.string.netx_dns_strict_desc, R.string.netx_dns_strict_desc_short,
+                    0, d.getBoolean("strict"), v -> {
                 if (v) return ok(work(FeatNet.DNS, args("strict", true)));
                 // Falling back to the network's DNS goes around a family DNS
                 mayLower(FeatNet.DNS, args("strict", false), r -> refresh());
                 return false;
-            });
+            }), R.string.netx_dns_strict_short);
             String stats = getString(R.string.netx_dns_stats, d.getLong("answered"), d.getLong("failed"));
             String error = d.getString("lastError", "");
             if (!error.isEmpty() && d.getLong("failed") > 0) stats += "\n" + getString(R.string.netx_dns_last_error, error);
-            text(cat, stats);
+            // How it went: a state, so it stays on the page
+            text(cat, stats).getExtras().putBoolean(EXTRA_KEEP, true);
         }
-        if (!filterOn) text(cat, getString(R.string.netx_needs_filter));
+        // Without the ad filter: the row under the hero says so (netx_needs_filter is its details)
     }
 
     private void chooseDns(boolean filterOn) {
@@ -355,7 +399,8 @@ public class NetPlusPage extends PlusPage {
                             which -> setSafe(args("youtube", YT_LEVELS[which]))));
         }
         boolean adult = s.getBoolean("adultList");
-        toggle(cat, R.string.netx_safe_adult, R.string.netx_safe_adult_desc, R.drawable.ic_p_hidden, adult, v -> {
+        toggle(cat, R.string.netx_safe_adult, R.string.netx_safe_adult_desc, R.string.netx_safe_adult_desc_short,
+                R.drawable.ic_p_hidden, adult, v -> {
             if (!v) {
                 // Off: every adult list goes, the other chosen lists stay
                 ArrayList<String> keep = new ArrayList<>();
@@ -372,8 +417,8 @@ public class NetPlusPage extends PlusPage {
             if (ok(r)) confirmDownload(r, true);
             return false;
         });
-        text(cat, getString(R.string.netx_safe_note));
-        if (!filterOn) text(cat, getString(R.string.netx_needs_filter));
+        note(cat, getString(R.string.netx_safe_note));
+        // Without the ad filter: the row under the hero says so (netx_needs_filter is its details)
     }
 
     // Weakening it while a kids mode is on needs the owner, as leaving the kids mode does
@@ -384,22 +429,28 @@ public class NetPlusPage extends PlusPage {
     // ---- 40: exceptions to the VPN's kill switch ----
 
     private void buildExceptions(PreferenceScreen screen, List<App> apps) {
-        PreferenceCategory cat = section(screen, R.string.netx_exc);
+        PreferenceCategory cat = section(screen, R.string.netx_exc, R.string.netx_exc_short);
         Bundle v = workQuiet(FeatNet.VPN_EXCEPTIONS, null);
         if (v == null || !v.getBoolean("supported", false)) {
             text(cat, getString(R.string.netx_needs_android, 10));
+            mExcStatus = getString(R.string.plus_needs_android, "10");
             return;
         }
         if (!ok(v)) return;
         String vpn = v.getString("vpn", "");
         if (vpn.isEmpty() || v.getBoolean("shelter")) {
-            text(cat, getString(v.getBoolean("shelter") ? R.string.netx_exc_shelter_vpn : R.string.netx_exc_no_vpn_desc));
+            // Why there is nothing to choose, in a few words; the whole explanation behind the (i)
+            boolean shelter = v.getBoolean("shelter");
+            mExcStatus = getString(shelter ? R.string.netx_exc_status_shelter : R.string.netx_exc_status_no_vpn);
+            text(cat, mExcStatus);
+            note(cat, getString(shelter ? R.string.netx_exc_shelter_vpn : R.string.netx_exc_no_vpn_desc));
             return;
         }
         boolean lockdown = v.getBoolean("lockdown");
-        String label = v.getString("vpnLabel", vpn);
+        String label = BidiFormatter.getInstance().unicodeWrap(v.getString("vpnLabel", vpn));
         text(cat, getString(lockdown ? R.string.netx_exc_state_lockdown : R.string.netx_exc_state_no_lockdown, label));
         Set<String> now = set(v, "packages");
+        mExcStatus = labels(apps, now, 2);
         item(cat, getString(R.string.netx_exc_apps),
                 now.isEmpty() ? getString(R.string.netx_exc_apps_desc) : labels(apps, now, 4),
                 R.drawable.ic_p_network, () -> pickWorkApps(getString(R.string.netx_exc_apps), now, sel -> {
@@ -441,10 +492,12 @@ public class NetPlusPage extends PlusPage {
         Bundle a = workQuiet(FeatNet.ACTIVITY, args("fetch", false, "limit", 1));
         if (a == null || !a.getBoolean("supported", false)) {
             text(cat, getString(R.string.netx_needs_android, 12));
+            mActivityStatus = getString(R.string.plus_needs_android, "12");
             return;
         }
         boolean on = a.getBoolean("on");
-        mLogSwitch = toggle(cat, R.string.netx_activity_on, R.string.netx_activity_on_desc, R.drawable.ic_p_history, on, v -> {
+        mLogSwitch = toggle(cat, R.string.netx_activity_on, R.string.netx_activity_on_desc, R.string.netx_activity_on_desc_short,
+                R.drawable.ic_p_history, on, v -> {
             if (v) {
                 confirm(getString(R.string.netx_activity_on), getString(R.string.netx_activity_confirm),
                         getString(R.string.netx_activity_start), () -> {
@@ -457,6 +510,7 @@ public class NetPlusPage extends PlusPage {
             if (off) updateLogRow();
             return off;
         });
+        retitle(mLogSwitch, R.string.netx_activity_on_short);
         mLogRow = item(cat, getString(R.string.netx_activity_open), null,
                 R.drawable.ic_p_list, () -> ((SettingsActivity) requireActivity()).openPage(new NetActivityPage()));
         showLogRow(a);
@@ -471,7 +525,16 @@ public class NetPlusPage extends PlusPage {
     @Override
     public void onResume() {
         super.onResume();
-        if (mShown) updateLogRow();
+        if (mShown) {
+            // Back from the Internet and ads page, where the needs row leads: the filter may be
+            // on now, and the page shows it (the row under the hero goes away)
+            Bundle lists = workQuiet(FeatNet.LISTS, null);
+            if (ok(lists) && lists.getBoolean("filterOn") != mFilterOn) {
+                refresh();
+            } else {
+                updateLogRow();
+            }
+        }
         mShown = true;
     }
 
@@ -480,6 +543,8 @@ public class NetPlusPage extends PlusPage {
         Bundle a = workQuiet(FeatNet.ACTIVITY, args("fetch", false, "limit", 1));
         if (a == null || !a.getBoolean("ok") || !a.getBoolean("supported", false)) return;
         showLogRow(a);
+        // The section's state under "More on this page" follows the switch
+        rearrange();
     }
 
     private void showLogRow(Bundle a) {
@@ -494,8 +559,9 @@ public class NetPlusPage extends PlusPage {
 
     private void buildSee(PreferenceScreen screen) {
         PreferenceCategory cat = section(screen, R.string.netx_see);
-        item(cat, R.string.netx_see_check, R.string.netx_see_check_desc, R.drawable.ic_p_search, this::seeNow);
-        item(cat, R.string.netx_see_ip, R.string.netx_see_ip_desc, R.drawable.ic_p_network,
+        item(cat, R.string.netx_see_check, R.string.netx_see_check_desc, R.string.netx_see_check_desc_short,
+                R.drawable.ic_p_search, this::seeNow);
+        item(cat, R.string.netx_see_ip, R.string.netx_see_ip_desc, R.string.netx_see_ip_desc_short, R.drawable.ic_p_network,
                 () -> confirm(getString(R.string.netx_see_ip), getString(R.string.netx_see_ip_confirm),
                         getString(R.string.netx_see_ip_go), this::ipNow));
     }

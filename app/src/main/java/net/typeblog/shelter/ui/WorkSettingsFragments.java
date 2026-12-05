@@ -1535,6 +1535,8 @@ public class WorkSettingsFragments {
             });
             mWipePref = addAction(lock, R.string.security_wipe_after_failures, 0, this::chooseWipeThreshold);
             updateWipeSummary();
+            // Auto-lock, a stronger work PIN, deep lock and pausing live on the Lock and pause page
+            link(lock, R.string.security_more_lock, R.string.security_more_lock_desc, 0, LockPlusPage.class, 0);
 
             PreferenceCategory profile = addCategory(screen, R.string.category_profile);
             addAction(profile, R.string.security_rename_profile, R.string.security_rename_profile_desc,
@@ -1806,6 +1808,11 @@ public class WorkSettingsFragments {
     public static class NetworkFragment extends Base {
         private Preference mVpnPref = null;
         private Preference mCertPref = null;
+        // Personal apps go through a VPN and work apps do not: the VPN section stays open
+        private boolean mVpnWarning = false;
+        // The state shown on the hero card
+        private HeroPreference mNetHero = null;
+        private boolean mFilterOn = false;
 
         private final ActivityResultLauncher<String[]> mPickCert =
                 registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onCertPicked);
@@ -1815,14 +1822,44 @@ public class WorkSettingsFragments {
             return R.string.settings_page_network;
         }
 
+        // The same text as this page's card on the Plus tab ("Internet and ads")
+        @Override
+        protected CharSequence titleText() {
+            return ShortText.pick(requireContext(), R.string.net_title_short, R.string.settings_page_network);
+        }
+
+        @Override
+        protected int pageColor() {
+            return R.color.cat_network;
+        }
+
+        @Override
+        protected int pageIcon() {
+            return R.drawable.ic_p_network;
+        }
+
+        // Ads and trackers and the internet switches are open; the VPN only when its warning
+        // applies, the certificates never
+        @Override
+        protected int[] openSections() {
+            return mVpnWarning
+                    ? new int[]{R.string.netplus_category, R.string.category_internet, R.string.category_vpn}
+                    : new int[]{R.string.netplus_category, R.string.category_internet};
+        }
+
+        @Override
+        protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+            // How many certificates are installed (the VPN section shows its always-on VPN by itself)
+            if (section == R.string.category_certificates && mCertPref != null) return mCertPref.getSummary();
+            return null;
+        }
+
         @Override
         protected void build(PreferenceScreen screen) {
-            PreferenceCategory vpn = addCategory(screen, R.string.category_vpn);
-            mVpnPref = addAction(vpn, R.string.network_always_on_vpn, 0, this::chooseVpn);
-            addAction(vpn, R.string.vpn_helper, R.string.vpn_helper_desc, this::vpnHelper);
-            addAction(vpn, R.string.network_vpn_settings, R.string.network_vpn_settings_desc,
-                    () -> openWorkSettings("vpn"));
-            updateVpnSummary();
+            mNetHero = hero(screen, ShortText.pick(requireContext(), R.string.net_lead, R.string.hub_network_desc), null);
+
+            // ---- ads and trackers (Shelter Plus): filter, its log, schedule, VPN check ----
+            mFilterOn = NetworkPlus.build(this, screen);
 
             // ---- internet for work apps ----
             PreferenceCategory internet = addCategory(screen, R.string.category_internet);
@@ -1855,14 +1892,17 @@ public class WorkSettingsFragments {
             status.setTitle(R.string.net_vpn_status);
             status.setSummary(getString(R.string.net_vpn_status_desc,
                     getString(personalVpn ? R.string.net_vpn_on : R.string.net_vpn_off),
-                    getString(workState))
-                    + (personalVpn && !workVpn ? "\n" + getString(R.string.net_vpn_warning) : ""));
+                    getString(workState)));
             internet.addPreference(status);
+            // The warning goes with the VPN section, which then stays open
+            mVpnWarning = personalVpn && !workVpn;
 
             mBlockAllPref = new CheckBoxPreference(requireContext());
             mBlockAllPref.setPersistent(false);
             mBlockAllPref.setTitle(R.string.net_block_all);
-            mBlockAllPref.setSummary(R.string.net_block_all_desc);
+            mBlockAllPref.getExtras().putInt(EXTRA_TITLE_RES, R.string.net_block_all);
+            summary(mBlockAllPref, R.string.net_block_all_desc, R.string.net_block_all_desc_short);
+            retitle(mBlockAllPref, R.string.net_block_all_short);
             mBlockAllPref.setIconSpaceReserved(false);
             mBlockAllPref.setChecked(mBlockMode == 2);
             mBlockAllPref.setOnPreferenceChangeListener((p, value) -> {
@@ -1870,17 +1910,31 @@ public class WorkSettingsFragments {
                 if (!setBlock(mode, null)) return false;
                 updateVpnSummary();
                 updateBlockSummary();
+                updateHero();
                 return true;
             });
             internet.addPreference(mBlockAllPref);
 
             mBlockListPref = addAction(internet, R.string.net_block_apps, 0, this::chooseBlockedApps);
+            retitle(mBlockListPref, R.string.net_block_apps_short);
+            if (ShortText.pickRes(requireContext(), R.string.net_block_apps_desc_short, R.string.net_block_apps_desc)
+                    != R.string.net_block_apps_desc) {
+                details(mBlockListPref, R.string.net_block_apps_desc);
+            }
             updateBlockSummary();
 
             addAction(internet, R.string.net_data_usage, R.string.net_data_usage_desc, this::showDataUsage);
 
-            // Shelter Plus: filter, log, schedule, VPN check
-            NetworkPlus.build(this, screen);
+            // ---- VPN ----
+            PreferenceCategory vpn = addCategory(screen, R.string.category_vpn);
+            if (mVpnWarning) warning(vpn, getString(R.string.net_vpn_warning));
+            mVpnPref = addAction(vpn, R.string.network_always_on_vpn, 0, this::chooseVpn);
+            retitle(mVpnPref, R.string.network_always_on_vpn_short);
+            retitle(addAction(vpn, R.string.vpn_helper, R.string.vpn_helper_desc, R.string.vpn_helper_desc_short,
+                    this::vpnHelper), R.string.vpn_helper_short);
+            addAction(vpn, R.string.network_vpn_settings, R.string.network_vpn_settings_desc,
+                    () -> openWorkSettings("vpn"));
+            updateVpnSummary();
 
             PreferenceCategory certs = addCategory(screen, R.string.category_certificates);
             addAction(certs, R.string.network_install_ca, R.string.network_install_ca_desc,
@@ -1890,6 +1944,23 @@ public class WorkSettingsFragments {
                     });
             mCertPref = addAction(certs, R.string.network_installed_ca, 0, this::showCerts);
             updateCertSummary();
+
+            updateHero();
+        }
+
+        // The hero's state: the ad filter, and whether every work app is offline
+        private void updateHero() {
+            if (mNetHero == null || !isAdded()) return;
+            String filter = getString(mFilterOn ? R.string.net_status_filter_on : R.string.net_status_filter_off);
+            boolean allOffline = mBlockMode == 2;
+            mNetHero.status(allOffline ? filter + " · " + getString(R.string.net_status_blocked_all) : filter,
+                    allOffline ? HeroPreference.TONE_WARN : HeroPreference.TONE_NORMAL);
+        }
+
+        // NetworkPlus: the ad filter was switched on or off
+        void filterChanged(boolean on) {
+            mFilterOn = on;
+            updateHero();
         }
 
         private int mBlockMode = 0;
@@ -1913,7 +1984,8 @@ public class WorkSettingsFragments {
         private void updateBlockSummary() {
             if (mBlockListPref == null) return;
             // The list only counts while it is what is in effect
-            mBlockListPref.setSummary(mBlockMode != 1 || mBlocked.isEmpty() ? getString(R.string.net_block_apps_desc)
+            mBlockListPref.setSummary(mBlockMode != 1 || mBlocked.isEmpty()
+                    ? ShortText.pick(requireContext(), R.string.net_block_apps_desc_short, R.string.net_block_apps_desc)
                     : getResources().getQuantityString(R.plurals.net_block_apps_count, mBlocked.size(), mBlocked.size()));
         }
 
