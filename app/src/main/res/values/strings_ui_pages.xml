@@ -81,6 +81,8 @@
     <string name="focus_calendar_mode_short">Mode during meetings</string>
     <!-- max 32: section title -->
     <string name="life_p_short">Personal apps</string>
+    <!-- max 70 -->
+    <string name="life_p_usage_desc_short">Needed to count the time of personal apps</string>
     <!-- max 50: state of the "Looking back" section -->
     <string name="focus_back_status">Time per app, weekly report, clean-up</string>
 

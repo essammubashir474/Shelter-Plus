@@ -260,9 +260,7 @@ public class FocusPage extends PlusPage {
         note(cal, getString(R.string.focus_calendar_desc));
 
         // ---- personal apps, through Shizuku (FeatLife) ----
-        PreferenceCategory personal = section(screen, R.string.life_p, R.string.life_p_short);
-        tag(personal, R.string.plus_needs_shizuku);
-        buildPersonal(personal);
+        buildPersonal(section(screen, R.string.life_p, R.string.life_p_short));
 
         // ---- looking back ----
         PreferenceCategory back = section(screen, R.string.focus_looking_back);
@@ -371,6 +369,8 @@ public class FocusPage extends PlusPage {
     }
 
     private void buildPersonal(PreferenceCategory personal) {
+        // "Needs Shizuku" before its state under "More on this page"
+        tag(personal, R.string.plus_needs_shizuku);
         note(personal, getString(R.string.life_p_desc));
         Bundle p = Features.handleMain(requireContext(), FeatLife.M_P_LIMITS, new Bundle());
         if (p == null) return;
@@ -388,7 +388,8 @@ public class FocusPage extends PlusPage {
             return;
         }
         if (!p.getBoolean("usageAccess")) {
-            item(personal, R.string.life_p_usage, R.string.life_p_usage_desc, R.drawable.ic_p_privacy, this::grantPersonalUsage);
+            item(personal, R.string.life_p_usage, R.string.life_p_usage_desc, R.string.life_p_usage_desc_short,
+                    R.drawable.ic_p_privacy, this::grantPersonalUsage);
         }
         Bundle limits = p.getBundle("limits");
         Bundle usage = p.getBundle("usageToday");
