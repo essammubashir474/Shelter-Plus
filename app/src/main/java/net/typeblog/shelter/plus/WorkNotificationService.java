@@ -238,12 +238,41 @@ public class WorkNotificationService extends NotificationListenerService {
     // makes Android bind it. Only when access is granted and the listener is not connected.
     public static void rebindIfLost(Context context) {
         if (sConnected || !Utility.isProfileOwner(context) || !PlusCommands.hasListenerAccess(context)) return;
+        rebind(context, "the listener was not bound after the start");
+    }
+
+    // Android 16 can also leave this listener connected but deaf: when the notification access of
+    // a personal app changes, Android rebuilds its list of listeners that may hear anything from
+    // the personal side alone, and work notifications then reach nobody (muting, the digest, the
+    // relay, the history and disguised notifications stop). Android still shows Shelter its own
+    // notifications, but a deaf listener gets none of them: then ask Android to bind it again.
+    public static void rebindIfDeaf(Context context) {
+        WorkNotificationService self = sSelf;
+        if (self == null || !sConnected || !Utility.isProfileOwner(context)) return;
+        try {
+            StatusBarNotification[] own = context.getSystemService(android.app.NotificationManager.class)
+                    .getActiveNotifications();
+            if (own == null || own.length == 0) return;   // nothing to compare with
+            StatusBarNotification[] heard = self.getActiveNotifications();
+            if (heard != null) {
+                for (StatusBarNotification s : heard) {
+                    if (context.getPackageName().equals(s.getPackageName())) return;
+                }
+            }
+        } catch (RuntimeException e) {
+            return;   // not known
+        }
+        rebind(context, "the listener is connected but hears nothing");
+    }
+
+    // Turning the component off and on again makes Android bind it again
+    private static void rebind(Context context, String why) {
         ComponentName me = new ComponentName(context, WorkNotificationService.class);
         PackageManager pm = context.getPackageManager();
         try {
             pm.setComponentEnabledSetting(me, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
             pm.setComponentEnabledSetting(me, PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP);
-            DebugLog.d("Work notifications: the listener was not bound after the start, asked Android to bind it again");
+            DebugLog.d("Work notifications: " + why + ", asked Android to bind it again");
         } catch (RuntimeException e) {
             DebugLog.e("Work notifications: could not ask Android to bind the listener again", e);
         }

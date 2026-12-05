@@ -426,6 +426,13 @@ public class ShelterService extends Service {
         if (intent.getBooleanExtra("foreground", false)) {
             setForeground();
         }
+        if (mIsProfileOwner) {
+            // Shelter was just opened. A moment later, when Shelter's own notification shows:
+            // does the work notification listener still hear anything? (Android 16 can leave it
+            // connected but deaf.)
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() ->
+                    net.typeblog.shelter.plus.WorkNotificationService.rebindIfDeaf(getApplicationContext()), 3000);
+        }
         return mBinder;
     }
 
