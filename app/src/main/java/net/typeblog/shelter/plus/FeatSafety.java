@@ -941,8 +941,9 @@ public final class FeatSafety extends FeatureGroup {
             JSONObject r = Plus.getObject(S_REACTION);
             if (r.has("time") && !r.optBoolean("told", true)) {
                 PlusNotify.post(context, ID_REACTION, context.getString(R.string.safety_reaction_notice_title),
-                        context.getString(R.string.safety_reaction_notice_text, reasonText(context, r.optString("reason")),
-                                time(context, r.optLong("time")), r.optInt("count")), null);
+                        context.getResources().getQuantityString(R.plurals.safety_reaction_notice_text_n, r.optInt("count"),
+                                reasonText(context, r.optString("reason")), time(context, r.optLong("time")),
+                                r.optInt("count")), null);
                 r.put("told", true);
                 Plus.putObject(S_REACTION, r);
             }

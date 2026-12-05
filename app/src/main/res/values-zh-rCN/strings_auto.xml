@@ -128,7 +128,6 @@
     <string name="auto_folders">工作文件夹</string>
     <string name="auto_folders_desc">主屏幕上的工作应用文件夹，适用于没有「工作」标签页的桌面。点按应用即可解冻并打开它。</string>
     <string name="auto_folder_all">所有工作应用</string>
-    <string name="auto_folder_all_desc">%1$d 个应用，以上次打开 Shelter 应用列表时为准</string>
     <plurals name="auto_folder_count">
         <item quantity="other">%d 个应用</item>
     </plurals>
@@ -268,7 +267,6 @@
     <string name="auto_cfg_paste">从文本粘贴</string>
     <string name="auto_cfg_paste_desc">用你复制的设置替换这些设置</string>
     <string name="auto_cfg_paste_none">请先把设置复制为文本（格式类似 {\"name\": value}）。</string>
-    <string name="auto_cfg_paste_confirm">用你复制的 %1$d 项替换 %2$s 的这些设置吗？</string>
     <string name="auto_cfg_clear">全部清除</string>
     <string name="auto_cfg_clear_desc">恢复为应用自己的默认值</string>
     <string name="auto_cfg_clear_confirm">清除 Shelter 为 %1$s 设置的所有选项吗？</string>
@@ -328,10 +326,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">导入</string>
     <string name="auto_share_not_code">这不是 Shelter 配置代码。代码以 SHELTER-SETUP:1: 开头</string>
-    <string name="auto_share_is_mode">名为「%1$s」的模式，包含 %2$d 个应用。只会添加你工作资料中已有的应用。</string>
-    <string name="auto_share_is_folder">名为「%1$s」的工作文件夹，包含 %2$d 个应用。</string>
     <string name="auto_share_is_rule">一条规则。添加后处于暂停状态：请在「规则」中查看并开启它。</string>
-    <string name="auto_share_done_mode">已添加模式「%1$s」，包含其 %3$d 个应用中的 %2$d 个。</string>
     <string name="auto_share_done_rule">已添加规则，处于暂停状态。打开「规则」查看并开启它。</string>
     <string name="auto_share_done_folder">已添加文件夹。可以在「工作文件夹」中把它放到主屏幕上。</string>
     <string name="auto_share_code_desc">用手机相机扫描，或者发送或复制代码。</string>

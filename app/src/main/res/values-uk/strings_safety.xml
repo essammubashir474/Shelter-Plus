@@ -23,7 +23,6 @@
     <string name="safety_on_since">Увімкнено з %1$s</string>
     <string name="safety_status_deletes">Видаляє робочий профіль</string>
     <string name="safety_off">Вимкнено</string>
-    <string name="safety_days">%1$d дн.</string>
     <string name="safety_working">Хвилинку…</string>
     <string name="safety_back_count">Повернуто програм: %1$d</string>
 
@@ -41,7 +40,6 @@
     </plurals>
     <string name="safety_hidden_by">Сховано (%2$s). Причина: %1$s</string>
     <string name="safety_hidden_back">Повернути програми</string>
-    <string name="safety_hidden_back_desc">Торкніться, щоб знову розморозити програми (%1$d)</string>
     <string name="safety_hidden_back_short">Розморожує сховані програми, коли ви в безпеці</string>
     <string name="safety_hidden_back_confirm">Знову розморозити ці програми?\n\n%1$s</string>
 
@@ -98,7 +96,6 @@
     <string name="safety_wipe_yes">Так, видалити все</string>
     <string name="safety_wipe_panic_confirm">Коли підключена тривожна програма надішле сигнал, робочий профіль з усім, що в ньому є (програми, їхні дані, фото й файли), буде одразу видалено без додаткових запитань. Це не можна скасувати.</string>
     <string name="safety_wipe_duress_confirm">Коли буде введено код примусу, робочий профіль з усім, що в ньому є (програми, їхні дані, фото й файли), буде одразу видалено без додаткових запитань. Це не можна скасувати.</string>
-    <string name="safety_wipe_deadman_confirm">Якщо телефон не розблоковуватимуть протягом %1$d дн., робочий профіль з усім, що в ньому є, буде видалено. Shelter попередить за день. Це не можна скасувати.</string>
 
     <!-- Крадіжка й вилучення -->
     <string name="safety_theft">Крадіжка й вилучення</string>
@@ -111,7 +108,6 @@
     <string name="safety_theft_usb_desc">USB-кабель до комп\'ютера чи пристрою для зчитування даних. Зарядка від розетки не рахується.</string>
     <string name="safety_theft_usb_desc_short">Кабель до комп\'ютера. Зарядка від розетки не рахується.</string>
     <string name="safety_theft_unlocks">Забагато невдалих розблокувань</string>
-    <string name="safety_theft_unlocks_n">Після невдалих спроб: %1$d</string>
     <string name="safety_theft_desc">Тригери діють лише на заблокованому екрані, крім невдалих розблокувань. Невдалі розблокування рахуються поспіль: розблокування між ними або година без невдалих спроб починає рахунок спочатку. Для стеження потрібен фоновий помічник Shelter у робочому профілі (він показує там сповіщення). На телефонах, які закривають програми заради економії батареї, дозвольте Shelter працювати у фоні.</string>
     <string name="safety_reason_sim">вийнято SIM-картку</string>
     <string name="safety_reason_airplane">увімкнено режим польоту, поки телефон був заблокований</string>
@@ -122,7 +118,6 @@
     <string name="safety_reason_panic">тривожна кнопка</string>
     <string name="safety_reason_panicapp">сигнал тривожної програми</string>
     <string name="safety_reaction_notice_title">Shelter сховав ваші робочі програми</string>
-    <string name="safety_reaction_notice_text">Причина: %1$s (%2$s). Заморожено програм: %3$d, робочий профіль заблоковано. Повернути їх можна в Shelter Plus, «Надзвичайні ситуації».</string>
 
     <!-- Сповіщення про вторгнення -->
     <string name="safety_intruder">Сповіщення про вторгнення</string>
@@ -137,7 +132,6 @@
     <string name="safety_intruder_src_lock">Блокування Shelter: незнайомий відбиток пальця чи обличчя</string>
     <string name="safety_intruder_src_calc">Калькулятор: неправильний код</string>
     <string name="safety_intruder_src_unlock">Неправильний PIN-код, графічний ключ або пароль (телефон чи робочий профіль)</string>
-    <string name="safety_intruder_times">(разів: %1$d)</string>
     <string name="safety_intruder_desc">Shelter не фотографує. Якщо вам потрібне фото, програма автоматизації з доступом до камери може реагувати на подію Shelter «intruder» (див. посібник з автоматизації).</string>
     <string name="safety_intruder_notice_title">Хтось намагався ввійти</string>
     <string name="safety_intruder_notice_work">Невдалих спроб розблокування: %1$d, остання — %2$s. Див. Shelter Plus, «Надзвичайні ситуації».</string>
@@ -231,7 +225,6 @@
     <string name="safety_travel_pack_replaces">Це замінить файл, спакований %1$s. Якщо це єдиний запис про робочий профіль, який ви вже видалили, спершу збережіть його копію (або відновіть профіль із нього).</string>
     <string name="safety_travel_exists">Спакований файл уже є (спаковано %1$s). Нове пакування замінить його: щоб це зробити, надішліть replace=true.</string>
     <string name="safety_travel_pack_go">Вибрати парольну фразу</string>
-    <string name="safety_travel_packed_done">Спаковано програм: %1$d, а також налаштування Shelter.\n\nДалі: скопіюйте потрібні файли, а потім видаліть робочий профіль.</string>
     <string name="safety_travel_save_copy">Зберегти копію</string>
     <string name="safety_travel_saved">Копію збережено</string>
     <string name="safety_travel_delete_profile">Видалити робочий профіль</string>

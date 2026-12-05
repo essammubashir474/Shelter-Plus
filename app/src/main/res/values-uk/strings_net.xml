@@ -22,10 +22,8 @@
     <!-- 42: списки фільтрів -->
     <string name="netx_lists">Списки фільтрів</string>
     <string name="netx_lists_choose">Вибрати списки</string>
-    <string name="netx_lists_summary">%1$s. Усього доменів: близько %2$d.</string>
     <string name="netx_lists_none">Жодного списку не вибрано: фільтр блокує лише імена, які ви заблокували самі.</string>
     <string name="netx_lists_not_yet">(ще не завантажено)</string>
-    <string name="netx_lists_about_count">(доменів: близько %1$d)</string>
     <string name="netx_lists_update">Завантажити списки</string>
     <string name="netx_lists_update_desc">Отримати найновішу версію вибраних списків</string>
     <string name="netx_lists_updating">Завантаження…</string>
@@ -41,7 +39,6 @@
         <item quantity="many">Shelter завантажить %1$d списків з %2$s. Завантажуються лише списки; нічого про вас не надсилається.</item>
         <item quantity="other">Shelter завантажить %1$d списку з %2$s. Завантажуються лише списки; нічого про вас не надсилається.</item>
     </plurals>
-    <string name="netx_lists_download_size">Загалом доменів: близько %1$d.</string>
     <string name="netx_lists_started">Завантаження почалося. Shelter повідомить, коли списки будуть готові.</string>
     <string name="netx_lists_running">Завантаження вже триває.</string>
     <string name="netx_lists_none_chosen">Жоден із вибраних списків не потребує завантаження.</string>
@@ -99,7 +96,6 @@
     <string name="netx_dns_use">Використати</string>
     <string name="netx_dns_strict">Ніколи не повертатися до незашифрованого DNS</string>
     <string name="netx_dns_strict_desc">Якщо зашифрований сервер недоступний, запити не вдаються, а не йдуть до DNS вашої мережі</string>
-    <string name="netx_dns_stats">Від останньої зміни запитів з відповіддю: %1$d, невдалих: %2$d.</string>
     <string name="netx_dns_last_error">Остання проблема: %1$s</string>
     <string name="netx_dns_error_http2">сервер приймає лише HTTP/2, а Shelter не може тут ним користуватися</string>
     <string name="netx_dns_error_address">Неправильна адреса: %1$s</string>

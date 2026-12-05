@@ -60,9 +60,6 @@
     </plurals>
     <string name="life_busy_permission">آپ کے ذاتی کیلنڈر کے ایونٹس کے شروع اور ختم ہونے کے اوقات Shelter پڑھتا ہے (ان کے عنوان، جگہیں یا لوگ کبھی نہیں)، تاکہ دفتری پروفائل میں انہیں “مصروف” دکھائے۔ Android آپ سے کیلنڈر تک رسائی کی اجازت مانگے گا۔</string>
     <string name="life_busy_options">کیا کاپی کریں</string>
-    <string name="life_busy_options_desc">اگلے %1$d دن، پورے دن کے ایونٹس کے بغیر</string>
-    <string name="life_busy_options_all_day">اگلے %1$d دن، پورے دن کے ایونٹس سمیت</string>
-    <string name="life_busy_days">اگلے %1$d دن</string>
     <string name="life_busy_all_day_on">پورے دن کے ایونٹس شامل کریں</string>
     <string name="life_busy_all_day_off">پورے دن کے ایونٹس چھوڑ دیں</string>
     <string name="life_busy_auto">انہیں اپ ڈیٹ رکھیں</string>
@@ -233,7 +230,6 @@
     <string name="life_more_tap">مزید وقت مانگنے کے لیے ٹیپ کریں۔</string>
     <string name="life_more_tap_page">مزید وقت دینے کے لیے ٹیپ کریں۔</string>
     <string name="life_more_title">مزید وقت: %1$s</string>
-    <string name="life_more_minutes">%1$d منٹ مزید</string>
     <plurals name="life_more_opens">
         <item quantity="one">%1$d بار مزید کھولنا</item>
         <item quantity="other">%1$d بار مزید کھولنا</item>

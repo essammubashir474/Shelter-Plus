@@ -1683,7 +1683,7 @@ public class WorkSettingsFragments {
         private void updateWipeSummary() {
             mWipePref.setSummary(mMaxFailed == 0
                     ? getString(R.string.security_wipe_never)
-                    : getString(R.string.security_wipe_after_n, mMaxFailed));
+                    : getResources().getQuantityString(R.plurals.security_wipe_after_tries, mMaxFailed, mMaxFailed));
         }
 
         private void chooseWipeThreshold() {
@@ -1691,7 +1691,7 @@ public class WorkSettingsFragments {
             int checked = 0;
             for (int i = 0; i < WIPE_CHOICES.length; i++) {
                 labels[i] = WIPE_CHOICES[i] == 0 ? getString(R.string.security_wipe_never)
-                        : getString(R.string.security_wipe_after_n, WIPE_CHOICES[i]);
+                        : getResources().getQuantityString(R.plurals.security_wipe_after_tries, WIPE_CHOICES[i], WIPE_CHOICES[i]);
                 if (WIPE_CHOICES[i] == mMaxFailed) checked = i;
             }
             new AlertDialog.Builder(requireContext())

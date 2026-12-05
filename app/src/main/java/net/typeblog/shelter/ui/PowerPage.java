@@ -140,7 +140,7 @@ public class PowerPage extends PlusPage {
             String[] pkgs = f.getStringArray("packages");
             int count = pkgs == null ? 0 : pkgs.length;
             boolean all = AutoFolders.ALL.equals(f.getString("id"));
-            String summary = all ? getString(R.string.auto_folder_all_desc, count)
+            String summary = all ? getResources().getQuantityString(R.plurals.auto_folder_all_desc_n, count, count)
                     : getResources().getQuantityString(R.plurals.auto_folder_count, count, count);
             item(folders, f.getString("name"), summary, R.drawable.ic_p_grid, () -> folderMenu(f));
         }
@@ -642,8 +642,9 @@ public class PowerPage extends PlusPage {
                     importMode(code, d);
                     return;
                 case "folder":
-                    what = getString(R.string.auto_share_is_folder, d.optString("name"),
-                            d.optJSONArray("apps") == null ? 0 : d.optJSONArray("apps").length());
+                    int folderApps = d.optJSONArray("apps") == null ? 0 : d.optJSONArray("apps").length();
+                    what = getResources().getQuantityString(R.plurals.auto_share_is_folder_n, folderApps,
+                            d.optString("name"), folderApps);
                     break;
                 case "rule":
                     what = getString(R.string.auto_share_is_rule);
@@ -683,7 +684,8 @@ public class PowerPage extends PlusPage {
         box.setPadding(pad, pad / 2, pad, 0);
         JSONArray apps = d.optJSONArray("apps");
         TextView intro = new TextView(c);
-        intro.setText(getString(R.string.auto_share_is_mode, d.optString("name"), apps == null ? 0 : apps.length()));
+        int modeApps = apps == null ? 0 : apps.length();
+        intro.setText(getResources().getQuantityString(R.plurals.auto_share_is_mode_n, modeApps, d.optString("name"), modeApps));
         box.addView(intro);
 
         int minute = d.optInt("minute", -1), days = d.optInt("days", 0x7f);
@@ -721,8 +723,8 @@ public class PowerPage extends PlusPage {
                                 "withPhone", phoneBox != null && phoneBox.isChecked(),
                                 "withFilters", filterBox != null && filterBox.isChecked()), r -> {
                             if (r == null || !r.getBoolean("ok") || !isAdded()) return;
-                            String done = getString(R.string.auto_share_done_mode, r.getString("name"),
-                                    r.getInt("apps"), r.getInt("appsInCode"));
+                            String done = getResources().getQuantityString(R.plurals.auto_share_done_mode_n,
+                                    r.getInt("appsInCode"), r.getString("name"), r.getInt("apps"), r.getInt("appsInCode"));
                             String[] leftOut = r.getStringArray("leftOut");
                             if (leftOut != null && leftOut.length > 0) {
                                 List<String> parts = new ArrayList<>();

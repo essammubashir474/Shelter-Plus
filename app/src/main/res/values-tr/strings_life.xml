@@ -60,9 +60,6 @@
     </plurals>
     <string name="life_busy_permission">Shelter, kişisel takvim etkinliklerinizin yalnızca başlangıç ve bitiş saatlerini okur (başlıklarını, yerlerini veya katılımcılarını asla okumaz) ve bunları iş profilinde Meşgul olarak gösterir. Android sizden takvim erişimi izni isteyecek.</string>
     <string name="life_busy_options">Neler kopyalansın</string>
-    <string name="life_busy_options_desc">Önümüzdeki %1$d gün, tüm gün süren etkinlikler hariç</string>
-    <string name="life_busy_options_all_day">Önümüzdeki %1$d gün, tüm gün süren etkinlikler dahil</string>
-    <string name="life_busy_days">Önümüzdeki %1$d gün</string>
     <string name="life_busy_all_day_on">Tüm gün süren etkinlikleri dahil et</string>
     <string name="life_busy_all_day_off">Tüm gün süren etkinlikleri dışarıda bırak</string>
     <string name="life_busy_auto">Güncel tut</string>
@@ -233,7 +230,6 @@
     <string name="life_more_tap">Daha fazla süre istemek için dokunun.</string>
     <string name="life_more_tap_page">Daha fazla süre vermek için dokunun.</string>
     <string name="life_more_title">%1$s için daha fazla süre</string>
-    <string name="life_more_minutes">%1$d dakika daha</string>
     <plurals name="life_more_opens">
         <item quantity="one">%1$d açılış daha</item>
         <item quantity="other">%1$d açılış daha</item>

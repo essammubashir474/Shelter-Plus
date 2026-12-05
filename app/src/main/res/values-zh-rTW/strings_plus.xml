@@ -6,11 +6,9 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">請先開啟一次「工作」分頁，以連線到工作資料夾。</string>
-    <string name="hub_status_apps">%1$d 個工作應用程式，%2$d 個已凍結</string>
     <string name="hub_status_paused">%1$d 個已暫停</string>
     <string name="hub_status_mode">模式：%1$s</string>
     <string name="hub_status_focus">專注時段至 %1$s</string>
-    <string name="hub_status_quarantine">%1$d 個應用程式在隔離區</string>
     <string name="hub_action_freeze_all">全部凍結</string>
     <string name="hub_action_unfreeze_all">全部解凍</string>
     <string name="hub_action_focus">專注</string>
@@ -120,7 +118,6 @@
     <string name="modes_name_hint">例如：健身房</string>
     <string name="modes_apps_title">「%1$s」的工作應用程式</string>
     <string name="modes_personal_title">「%1$s」的個人應用程式</string>
-    <string name="modes_personal_count">另有 %1$d 個個人應用程式</string>
     <string name="modes_personal_needs_shizuku">只有在 Shizuku 執行時，才能停用和啟用個人應用程式。工作應用程式不需要 Shizuku。</string>
     <string name="modes_scheduled_at">%2$s %1$s 自動開啟</string>
     <string name="modes_kids_on">兒童模式：Shelter 會自行鎖定，離開此模式需要你的指紋或螢幕鎖定</string>
@@ -258,14 +255,12 @@
     <string name="focus_session_stop_desc">輕觸即可提前結束</string>
     <string name="focus_start_title">專注時間</string>
     <string name="focus_for_minutes">%1$d 分鐘</string>
-    <string name="focus_started">已凍結 %1$d 個應用程式，為期 %2$d 分鐘。</string>
     <string name="focus_nothing_to_freeze">沒有可凍結的應用程式：請先將應用程式加入「自動凍結」清單（在「工作」分頁中長按應用程式）。</string>
     <string name="focus_running_title">專注時段進行中</string>
     <string name="focus_running_desc">至 %1$s。</string>
     <string name="focus_stop">立即結束</string>
     <string name="focus_keep">繼續專注</string>
     <string name="focus_done_title">專注時段結束</string>
-    <string name="focus_done_desc">%1$d 個應用程式已恢復。做得好！</string>
     <string name="focus_limits">每日限制</string>
     <string name="focus_limit_add">新增每日限制</string>
     <string name="focus_limit_add_desc">時間用完後，應用程式會暫停到午夜</string>
@@ -274,7 +269,6 @@
     <string name="focus_limit_summary">每天限制 %1$s，今天已使用 %2$s</string>
     <string name="focus_limit_reached_today">今天已用完：暫停到午夜</string>
     <string name="limit_reached_title">%1$s 的時間到了</string>
-    <string name="limit_reached_desc">你今天 %1$d 分鐘的限制已用完。此應用程式會暫停到午夜。</string>
     <string name="focus_friction">延遲解凍</string>
     <string name="focus_friction_apps">需要等待的應用程式</string>
     <string name="focus_friction_desc">當你在 Shelter 中解凍其中一個應用程式時，它會先請你等十秒。足夠讓你改變主意。</string>
@@ -537,7 +531,6 @@
     <!-- Apps and installing -->
     <string name="apps_intro">將應用程式放入工作資料夾，並保持井然有序。</string>
     <string name="apps_new">新的個人應用程式</string>
-    <string name="apps_new_found">自你上次查看後，有 %1$d 個新應用程式</string>
     <string name="apps_new_not_now">以後再說</string>
     <string name="apps_ask_new">詢問新應用程式</string>
     <string name="apps_ask_new_desc">安裝應用程式後開啟 Shelter 時，它會建議你也將該應用程式放入工作資料夾</string>
@@ -759,7 +752,6 @@
     <!-- Tile and widget -->
     <string name="tile_mode">Shelter 模式</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">專注 %1$d 分鐘</string>
     <string name="chooser_focus_end">結束專注時段</string>
     <string name="widget_plus_label">Shelter Plus 狀態</string>
     <string name="widget_plus_description">你的模式、專注狀態和今天花在工作應用程式上的時間，附有快捷按鈕</string>

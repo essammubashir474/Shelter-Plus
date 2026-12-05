@@ -39,7 +39,8 @@ public class ModeChooserActivity extends Activity {
         actions.add(() -> run(ActionActivity.SWITCH_MODE, "", 0));
         // A focus session is not a mode: it is the window's button, not a choice in the list
         final boolean focusRunning = PlusConditionsMain.focusRunning();
-        String focusLabel = focusRunning ? getString(R.string.chooser_focus_end) : getString(R.string.chooser_focus, 25);
+        String focusLabel = focusRunning ? getString(R.string.chooser_focus_end)
+                : getResources().getQuantityString(R.plurals.chooser_focus_n, 25, 25);
         // The framework dialog: this screen has a plain translucent theme, and the AppCompat
         // dialog refuses to show without an AppCompat one
         new AlertDialog.Builder(this, ListStyle.dialogTheme(this))

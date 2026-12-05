@@ -23,7 +23,6 @@
     <string name="safety_on_since">Включено с %1$s</string>
     <string name="safety_status_deletes">Удаляет рабочий профиль</string>
     <string name="safety_off">Выкл.</string>
-    <string name="safety_days">Дней: %1$d</string>
     <string name="safety_working">Секунду…</string>
     <string name="safety_back_count">Возвращено приложений: %1$d</string>
 
@@ -41,7 +40,6 @@
     </plurals>
     <string name="safety_hidden_by">Причина: %1$s (%2$s)</string>
     <string name="safety_hidden_back">Вернуть приложения</string>
-    <string name="safety_hidden_back_desc">Нажмите, чтобы снова разморозить приложения (%1$d)</string>
     <string name="safety_hidden_back_short">Размораживает скрытые приложения, когда вы в безопасности</string>
     <string name="safety_hidden_back_confirm">Снова разморозить эти приложения?\n\n%1$s</string>
 
@@ -98,7 +96,6 @@
     <string name="safety_wipe_yes">Да, удалить всё</string>
     <string name="safety_wipe_panic_confirm">Когда подключённое тревожное приложение подаст сигнал, рабочий профиль и всё в нём (приложения, их данные, фото и файлы) будут сразу удалены без лишних вопросов. Это нельзя отменить.</string>
     <string name="safety_wipe_duress_confirm">Когда будет введён код принуждения, рабочий профиль и всё в нём (приложения, их данные, фото и файлы) будут сразу удалены без лишних вопросов. Это нельзя отменить.</string>
-    <string name="safety_wipe_deadman_confirm">Если телефон долго не разблокировать (дней: %1$d), рабочий профиль и всё в нём будут удалены. Shelter предупредит за день. Это нельзя отменить.</string>
 
     <!-- Кража и изъятие -->
     <string name="safety_theft">Кража и изъятие</string>
@@ -111,7 +108,6 @@
     <string name="safety_theft_usb_desc">USB-кабель к компьютеру или устройству для считывания данных. Зарядка от розетки не считается.</string>
     <string name="safety_theft_usb_desc_short">Кабель к компьютеру. Зарядка от розетки не считается.</string>
     <string name="safety_theft_unlocks">Слишком много неверных попыток</string>
-    <string name="safety_theft_unlocks_n">После неверных попыток: %1$d</string>
     <string name="safety_theft_desc">Работает, только пока открыт экран блокировки (кроме неверных попыток). Неверные попытки считаются подряд: удачная разблокировка или час без неверных попыток начинает счёт заново. Для отслеживания нужен фоновый помощник Shelter в рабочем профиле (там он показывает уведомление). На телефонах, которые закрывают приложения ради экономии батареи, разрешите Shelter работать в фоне.</string>
     <string name="safety_reason_sim">извлечена SIM-карта</string>
     <string name="safety_reason_airplane">на заблокированном телефоне включён режим полёта</string>
@@ -122,7 +118,6 @@
     <string name="safety_reason_panic">тревожная кнопка</string>
     <string name="safety_reason_panicapp">сигнал тревожного приложения</string>
     <string name="safety_reaction_notice_title">Shelter скрыл ваши рабочие приложения</string>
-    <string name="safety_reaction_notice_text">Причина: %1$s (%2$s). Заморожено приложений: %3$d, рабочий профиль заблокирован. Вернуть их можно в Shelter Plus, «Экстренные случаи».</string>
 
     <!-- Оповещение о вторжении -->
     <string name="safety_intruder">Оповещение о вторжении</string>
@@ -137,7 +132,6 @@
     <string name="safety_intruder_src_lock">Блокировка Shelter: незнакомый отпечаток или лицо</string>
     <string name="safety_intruder_src_calc">Калькулятор: неверный код</string>
     <string name="safety_intruder_src_unlock">Неверный PIN-код, графический ключ или пароль (телефон или рабочий профиль)</string>
-    <string name="safety_intruder_times">(раз: %1$d)</string>
     <string name="safety_intruder_desc">Shelter не делает фото. Если оно вам нужно, приложение автоматизации с доступом к камере может реагировать на событие Shelter «intruder» (см. руководство по автоматизации).</string>
     <string name="safety_intruder_notice_title">Кто-то пытался войти</string>
     <string name="safety_intruder_notice_work">Неверных попыток разблокировки: %1$d, последняя — %2$s. Подробнее в Shelter Plus, «Экстренные случаи».</string>
@@ -231,7 +225,6 @@
     <string name="safety_travel_pack_replaces">Это заменит файл, упакованный %1$s. Если это единственная запись о рабочем профиле, который вы уже удалили, сначала сохраните его копию (или восстановите профиль из него).</string>
     <string name="safety_travel_exists">Упакованный файл уже есть (упакован %1$s). Новая упаковка заменит его: для этого отправьте replace=true.</string>
     <string name="safety_travel_pack_go">Выбрать парольную фразу</string>
-    <string name="safety_travel_packed_done">Упаковано приложений: %1$d и настройки Shelter.\n\nДальше: скопируйте нужные файлы, затем удалите рабочий профиль.</string>
     <string name="safety_travel_save_copy">Сохранить копию</string>
     <string name="safety_travel_saved">Копия сохранена</string>
     <string name="safety_travel_delete_profile">Удалить рабочий профиль</string>

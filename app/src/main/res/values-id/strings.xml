@@ -203,7 +203,6 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="security_locked">Profil kerja terkunci</string>
     <string name="security_wipe_after_failures">Hapus profil kerja setelah salah membuka kunci</string>
     <string name="security_wipe_never">Tidak pernah</string>
-    <string name="security_wipe_after_n">Setelah %d kali salah memasukkan kunci kerja</string>
     <string name="security_rename_profile">Ganti nama profil kerja</string>
     <string name="security_rename_profile_desc">Nama yang ditampilkan Android untuk profil ini di setelan.</string>
     <string name="security_rename_profile_hint">Nama baru</string>
@@ -396,8 +395,6 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="automation_api_text">Kirim intent dengan target \"Activity\" ke paket net.typeblog.shelter, kelas net.typeblog.shelter.ui.ApiActivity, dengan salah satu tindakan berikut:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(daftar Bekukan Otomatis)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(semua aplikasi yang Anda pasang di profil kerja, kecuali keyboard yang sedang dipakai)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (teks): nama paket aplikasi. UNFREEZE_APP juga menerima \"minutes\" (bilangan bulat) untuk membekukannya lagi setelah waktu itu.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (teks): nama grup.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: kontrol oleh aplikasi lain dinonaktifkan (Pengaturan, Otomatisasi).</string>
     <string name="api_no_such_group">Shelter: tidak ada grup dengan nama itu.</string>
-    <string name="api_unfrozen">%d aplikasi dicairkan</string>
-    <string name="api_frozen">%d aplikasi dibekukan</string>
     <string name="api_screenshot_sync_on">Sinkronisasi screenshot aktif</string>
     <string name="api_screenshot_sync_off">Sinkronisasi screenshot nonaktif</string>
     <string name="shortcut_freeze_and_lock">Bekukan semua dan kunci</string>
@@ -457,7 +454,6 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <plurals name="transfer_received">
         <item quantity="other">%1$d file disimpan di folder \"%2$s\"</item>
     </plurals>
-    <string name="transfer_received_partly">%1$d dari %2$d file disimpan. Sisanya tidak bisa dibaca.</string>
     <plurals name="transfer_delete_failed">
         <item quantity="other">%d file asli tidak bisa dihapus: aplikasi asalnya tidak mengizinkan.</item>
     </plurals>
@@ -522,7 +518,6 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="tools_dashboard">Profil kerja sekilas</string>
     <string name="tools_dashboard_desc">Aplikasi, kunci, pembatasan, jaringan, dan sinkronisasi.</string>
     <string name="dashboard_apps">Aplikasi: %1$d terpasang di profil kerja (termasuk aplikasi sistem), %2$d dibekukan, %3$d dijeda.</string>
-    <string name="dashboard_auto_freeze">Daftar Bekukan Otomatis: %1$d aplikasi. Grup: %2$d.</string>
     <string name="dashboard_lock_unified">Kunci: profil kerja memakai kunci layar ponsel.</string>
     <string name="dashboard_lock_separate">Kunci: profil kerja punya kunci sendiri.</string>
     <string name="dashboard_policies">Pembatasan yang diubah dari default: %1$d. Aturan pembekuan otomatis: %2$d.</string>
@@ -543,7 +538,6 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="tools_import_invalid">Ini bukan file setelan yang diekspor oleh Shelter.</string>
     <string name="tools_import_confirm">Setelan di file ini menggantikan yang sekarang, termasuk pembatasan pada profil kerja. Kunci pada Shelter dan kunci kerja tidak disentuh.</string>
     <string name="tools_import_button">Impor</string>
-    <string name="tools_import_done">%d setelan diimpor</string>
     <string name="tools_export_apps">Ekspor daftar aplikasi kerja</string>
     <string name="tools_export_apps_desc">File teks berisi aplikasi yang Anda pasang di profil kerja, sebagai daftar periksa untuk ponsel baru. Data aplikasi tidak bisa diekspor.</string>
     <string name="tools_category_help">Bantuan</string>
@@ -660,7 +654,6 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <plurals name="tools_shortcuts_all_there">
         <item quantity="other">Semua %d pintasan masih ada di layar utama.</item>
     </plurals>
-    <string name="tools_shortcuts_missing">%1$d dari %2$d pintasan Anda tidak lagi ada di layar utama:</string>
     <string name="tools_shortcuts_restore">Kembalikan</string>
     <string name="tools_shortcuts_forget">Lupakan</string>
 

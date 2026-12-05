@@ -173,7 +173,6 @@
     <string name="lockplus_rec_err_short">Yeni PIN en az 4 karakter olmalı.</string>
     <string name="lockplus_rec_err_format">Kurtarma kodu 20 harf ve rakamdan oluşur.</string>
     <string name="lockplus_rec_err_wrong">Bu doğru kurtarma kodu değil.</string>
-    <string name="lockplus_rec_err_wait">Çok fazla yanlış kod. %1$d saniye sonra yeniden deneyin.</string>
     <string name="lockplus_rec_err_none">Bu iş profilinde kurtarma kodu kurulmamış.</string>
     <string name="lockplus_rec_err_inactive">Kurtarma kodu hiç etkinleşmedi: oluşturulduktan sonra iş PIN\'i yazılmadı. Kullanılamaz.</string>
     <string name="lockplus_rec_err_rejected">Android yeni PIN\'i kabul etmedi.</string>

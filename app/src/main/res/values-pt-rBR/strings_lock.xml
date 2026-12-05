@@ -175,7 +175,6 @@
     <string name="lockplus_rec_err_short">O novo PIN precisa ter pelo menos 4 caracteres.</string>
     <string name="lockplus_rec_err_format">Um código de recuperação tem 20 letras e dígitos.</string>
     <string name="lockplus_rec_err_wrong">Este não é o código de recuperação certo.</string>
-    <string name="lockplus_rec_err_wait">Muitos códigos errados. Tente de novo em %1$d segundos.</string>
     <string name="lockplus_rec_err_none">Nenhum código de recuperação foi configurado neste perfil de trabalho.</string>
     <string name="lockplus_rec_err_inactive">O código de recuperação nunca foi ativado: o PIN de trabalho não foi digitado depois que ele foi criado. Ele não pode ser usado.</string>
     <string name="lockplus_rec_err_rejected">O Android não aceitou o novo PIN.</string>

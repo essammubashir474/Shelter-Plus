@@ -202,7 +202,6 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="security_locked">İş profili kilitlendi</string>
     <string name="security_wipe_after_failures">Hatalı kilit açma denemelerinden sonra iş profilini sil</string>
     <string name="security_wipe_never">Asla</string>
-    <string name="security_wipe_after_n">İş kilidinde %d hatalı denemeden sonra</string>
     <string name="security_rename_profile">İş profilini yeniden adlandır</string>
     <string name="security_rename_profile_desc">Android\'in ayarlarda onun için gösterdiği ad.</string>
     <string name="security_rename_profile_hint">Yeni ad</string>
@@ -401,8 +400,6 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="automation_api_text">\"Activity\" hedefli bir intent\'i net.typeblog.shelter paketine, net.typeblog.shelter.ui.ApiActivity sınıfına, şu işlemlerden biriyle gönderin:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(Otomatik Dondur listesi)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(kullanımdaki klavye hariç, iş profiline yüklediğiniz tüm uygulamalar)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (metin): uygulamanın paket adı. UNFREEZE_APP ayrıca, o süre sonunda uygulamayı yeniden dondurmak için \"minutes\" (tam sayı) alır.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (metin): grubun adı.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: diğer uygulamaların kontrolü kapalı (Ayarlar, Otomasyon).</string>
     <string name="api_no_such_group">Shelter: bu adda bir grup yok.</string>
-    <string name="api_unfrozen">%d uygulama aktifleştirildi</string>
-    <string name="api_frozen">%d uygulama donduruldu</string>
     <string name="api_screenshot_sync_on">Ekran görüntüsü eşitleme açık</string>
     <string name="api_screenshot_sync_off">Ekran görüntüsü eşitleme kapalı</string>
     <string name="shortcut_freeze_and_lock">Tümünü dondur ve kilitle</string>
@@ -460,7 +457,6 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
         <item quantity="one">%1$d dosya \"%2$s\" klasörüne kaydedildi</item>
         <item quantity="other">%1$d dosya \"%2$s\" klasörüne kaydedildi</item>
     </plurals>
-    <string name="transfer_received_partly">%2$d dosyadan %1$d tanesi kaydedildi. Diğerleri okunamadı.</string>
     <plurals name="transfer_delete_failed">
         <item quantity="one">%d orijinal silinemedi: geldiği uygulama buna izin vermiyor.</item>
         <item quantity="other">%d orijinal silinemedi: geldikleri uygulama buna izin vermiyor.</item>
@@ -519,7 +515,6 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="tools_dashboard">Bir bakışta iş profili</string>
     <string name="tools_dashboard_desc">Uygulamalar, kilit, kısıtlamalar, ağ ve eşitleme.</string>
     <string name="dashboard_apps">Uygulamalar: iş profilinde %1$d yüklü (sistem uygulamaları dahil), %2$d dondurulmuş, %3$d duraklatılmış.</string>
-    <string name="dashboard_auto_freeze">Otomatik Dondur listesi: %1$d uygulama. Gruplar: %2$d.</string>
     <string name="dashboard_lock_unified">Kilit: iş profili telefonun ekran kilidini kullanıyor.</string>
     <string name="dashboard_lock_separate">Kilit: iş profilinin kendi kilidi var.</string>
     <string name="dashboard_policies">Varsayılandan farklı kısıtlamalar: %1$d. Otomatik dondurma kuralları: %2$d.</string>
@@ -540,7 +535,6 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="tools_import_invalid">Bu, Shelter tarafından dışa aktarılmış bir ayar dosyası değil.</string>
     <string name="tools_import_confirm">Bu dosyadaki ayarlar, iş profilindeki kısıtlamalar dahil mevcut ayarların yerini alır. Shelter kilitlerine ve iş kilidine dokunulmaz.</string>
     <string name="tools_import_button">İçe aktar</string>
-    <string name="tools_import_done">%d ayar içe aktarıldı</string>
     <string name="tools_export_apps">İş uygulamalarının listesini dışa aktar</string>
     <string name="tools_export_apps_desc">Yeni bir telefon için kontrol listesi olarak, iş profiline yüklediğiniz uygulamaları içeren bir metin dosyası. Uygulama verileri dışa aktarılamaz.</string>
     <string name="tools_category_help">Yardım</string>
@@ -653,7 +647,6 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
         <item quantity="one">%d kısayolunuz hâlâ ana ekranda.</item>
         <item quantity="other">%d kısayolunuzun hepsi hâlâ ana ekranda.</item>
     </plurals>
-    <string name="tools_shortcuts_missing">%2$d kısayolunuzdan %1$d tanesi artık ana ekranda değil:</string>
     <string name="tools_shortcuts_restore">Geri koy</string>
     <string name="tools_shortcuts_forget">Unut</string>
     <string name="policy_pick_work_from_personal">Kişisel uygulamalar iş dosyalarını seçebilir</string>

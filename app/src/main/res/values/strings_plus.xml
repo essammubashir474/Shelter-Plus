@@ -6,11 +6,14 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">Open the Work tab once to connect to the work profile.</string>
-    <string name="hub_status_apps">%1$d work apps, %2$d frozen</string>
+    <!-- %1$d: work apps (the form follows it), %2$d: how many of them are frozen -->
+    <plurals name="hub_status_apps_n">
+        <item quantity="one">%1$d work app, %2$d frozen</item>
+        <item quantity="other">%1$d work apps, %2$d frozen</item>
+    </plurals>
     <string name="hub_status_paused">%1$d paused</string>
     <string name="hub_status_mode">Mode: %1$s</string>
     <string name="hub_status_focus">Focus session until %1$s</string>
-    <string name="hub_status_quarantine">%1$d apps in quarantine</string>
     <string name="hub_action_freeze_all">Freeze all</string>
     <string name="hub_action_unfreeze_all">Unfreeze all</string>
     <string name="hub_action_focus">Focus</string>
@@ -122,7 +125,10 @@
     <string name="modes_name_hint">For example: Gym</string>
     <string name="modes_apps_title">Work apps of \"%1$s\"</string>
     <string name="modes_personal_title">Personal apps of \"%1$s\"</string>
-    <string name="modes_personal_count">Also %1$d personal apps</string>
+    <plurals name="modes_personal_count_n">
+        <item quantity="one">Also %1$d personal app</item>
+        <item quantity="other">Also %1$d personal apps</item>
+    </plurals>
     <string name="modes_personal_needs_shizuku">Personal apps can only be switched off and on while Shizuku is running. Work apps work without it.</string>
     <string name="modes_scheduled_at">Switches on at %1$s, %2$s</string>
     <string name="modes_kids_on">Kids mode: Shelter locks itself, and leaving the mode needs your fingerprint or screen lock</string>
@@ -261,14 +267,21 @@
     <string name="focus_session_stop_desc">Tap to end it early</string>
     <string name="focus_start_title">Focus for</string>
     <string name="focus_for_minutes">%1$d minutes</string>
-    <string name="focus_started">%1$d apps frozen for %2$d minutes.</string>
+    <!-- %1$d: apps frozen (the form follows it), %2$s: how long, for example "25 min" or "1 h" -->
+    <plurals name="focus_started_n">
+        <item quantity="one">%1$d app frozen for %2$s.</item>
+        <item quantity="other">%1$d apps frozen for %2$s.</item>
+    </plurals>
     <string name="focus_nothing_to_freeze">Nothing to freeze: add apps to the Auto Freeze list first (long-press an app in the Work tab).</string>
     <string name="focus_running_title">Focus session running</string>
     <string name="focus_running_desc">Until %1$s.</string>
     <string name="focus_stop">End it now</string>
     <string name="focus_keep">Keep going</string>
     <string name="focus_done_title">Focus session over</string>
-    <string name="focus_done_desc">%1$d apps are back. Well done.</string>
+    <plurals name="focus_done_desc_n">
+        <item quantity="one">%1$d app is back. Well done.</item>
+        <item quantity="other">%1$d apps are back. Well done.</item>
+    </plurals>
     <string name="focus_limits">Daily limits</string>
     <string name="focus_limit_add">Add a daily limit</string>
     <string name="focus_limit_add_desc">When the time is used up, the app is paused until midnight</string>
@@ -277,7 +290,10 @@
     <string name="focus_limit_summary">Limit %1$s a day, used %2$s today</string>
     <string name="focus_limit_reached_today">Used up today: paused until midnight</string>
     <string name="limit_reached_title">Time is up for %1$s</string>
-    <string name="limit_reached_desc">Your limit of %1$d minutes for today is used up. The app is paused until midnight.</string>
+    <plurals name="limit_reached_desc_n">
+        <item quantity="one">Your limit of %1$d minute for today is used up. The app is paused until midnight.</item>
+        <item quantity="other">Your limit of %1$d minutes for today is used up. The app is paused until midnight.</item>
+    </plurals>
     <string name="focus_friction">Unfreeze with friction</string>
     <string name="focus_friction_apps">Apps that make you wait</string>
     <string name="focus_friction_desc">When you unfreeze one of these in Shelter, it asks you to wait ten seconds first. Enough to change your mind.</string>
@@ -541,7 +557,10 @@
     <!-- Apps and installing -->
     <string name="apps_intro">Getting apps into the work profile and keeping them in order.</string>
     <string name="apps_new">New personal apps</string>
-    <string name="apps_new_found">%1$d new apps since you last looked</string>
+    <plurals name="apps_new_found_n">
+        <item quantity="one">%1$d new app since you last looked</item>
+        <item quantity="other">%1$d new apps since you last looked</item>
+    </plurals>
     <string name="apps_new_not_now">Not now</string>
     <string name="apps_ask_new">Ask about new apps</string>
     <string name="apps_ask_new_desc">When you open Shelter after installing an app, it offers to put it in the work profile too</string>
@@ -765,7 +784,10 @@
     <!-- Tile and widget -->
     <string name="tile_mode">Shelter mode</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">Focus for %1$d minutes</string>
+    <plurals name="chooser_focus_n">
+        <item quantity="one">Focus for %1$d minute</item>
+        <item quantity="other">Focus for %1$d minutes</item>
+    </plurals>
     <string name="chooser_focus_end">End the focus session</string>
     <string name="widget_plus_label">Shelter Plus status</string>
     <string name="widget_plus_description">Your mode, focus and time in work apps today, with quick buttons</string>

@@ -514,7 +514,8 @@ public final class PlusCommands {
     public static String headerStatus(Context context, Bundle s) {
         if (s == null || !s.getBoolean("ok")) return context.getString(R.string.hub_status_unknown);
         StringBuilder b = new StringBuilder();
-        b.append(context.getString(R.string.hub_status_apps, s.getInt("apps"), s.getInt("frozen")));
+        b.append(context.getResources().getQuantityString(R.plurals.hub_status_apps_n, s.getInt("apps"),
+                s.getInt("apps"), s.getInt("frozen")));
         if (s.getInt("paused") > 0) b.append(" · ").append(context.getString(R.string.hub_status_paused, s.getInt("paused")));
         String mode = s.getString("mode", "");
         if (!mode.isEmpty()) b.append("\n").append(context.getString(R.string.hub_status_mode, mode));
@@ -524,7 +525,8 @@ public final class PlusCommands {
                     android.text.format.DateFormat.getTimeFormat(context).format(new java.util.Date(until))));
         }
         if (s.getInt("quarantined") > 0) {
-            b.append("\n").append(context.getString(R.string.hub_status_quarantine, s.getInt("quarantined")));
+            int q = s.getInt("quarantined");
+            b.append("\n").append(context.getResources().getQuantityString(R.plurals.quarantine_status_n, q, q));
         }
         return b.toString();
     }

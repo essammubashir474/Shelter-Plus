@@ -440,8 +440,9 @@ public class LifePage extends PlusPage {
                 () -> withPermission(Manifest.permission.READ_CALENDAR, R.string.life_busy_permission, () -> copyBusy(false)));
         int days = Plus.store().getInt(LifeBusy.PREF_DAYS, 14);
         boolean allDay = Plus.store().getBoolean(LifeBusy.PREF_ALL_DAY, false);
-        item(busy, getString(R.string.life_busy_options), getString(allDay ? R.string.life_busy_options_all_day
-                : R.string.life_busy_options_desc, days), R.drawable.ic_p_tune, this::busyOptions);
+        item(busy, getString(R.string.life_busy_options), getResources().getQuantityString(allDay
+                ? R.plurals.life_busy_options_all_day_n : R.plurals.life_busy_options_desc_n, days, days),
+                R.drawable.ic_p_tune, this::busyOptions);
         toggle(busy, R.string.life_busy_auto, R.string.life_busy_auto_desc, R.string.life_busy_auto_desc_short,
                 R.drawable.ic_p_schedule, Plus.store().getBoolean(LifeBusy.PREF_AUTO, false), value -> {
                     Plus.store().setBoolean(LifeBusy.PREF_AUTO, value);
@@ -465,7 +466,7 @@ public class LifePage extends PlusPage {
         int current = -1;
         int chosenDays = Plus.store().getInt(LifeBusy.PREF_DAYS, 14);
         for (int i = 0; i < days.length; i++) {
-            labels[i] = getString(R.string.life_busy_days, days[i]);
+            labels[i] = getResources().getQuantityString(R.plurals.life_busy_days_n, days[i], days[i]);
             if (days[i] == chosenDays) current = i;
         }
         boolean allDay = Plus.store().getBoolean(LifeBusy.PREF_ALL_DAY, false);

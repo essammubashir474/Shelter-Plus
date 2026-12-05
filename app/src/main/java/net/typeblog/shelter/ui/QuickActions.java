@@ -90,8 +90,9 @@ final class QuickActions {
                     args.putInt("minutes", minutes[which]);
                     Bundle result = call(f, PlusCommands.F_START, args);
                     if (result != null && result.getBoolean("ok") && f.getContext() != null) {
-                        Toast.makeText(f.getContext(), f.getString(R.string.focus_started, result.getInt("frozen"),
-                                minutes[which]), Toast.LENGTH_LONG).show();
+                        int frozen = result.getInt("frozen");
+                        Toast.makeText(f.getContext(), f.getResources().getQuantityString(R.plurals.focus_started_n,
+                                frozen, frozen, labels[which]), Toast.LENGTH_LONG).show();
                     }
                     refresh(f);
                 });

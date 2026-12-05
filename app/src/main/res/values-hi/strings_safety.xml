@@ -19,7 +19,6 @@
     <string name="safety_on_since">%1$s से चालू</string>
     <string name="safety_status_deletes">वर्क प्रोफ़ाइल मिटा देता है</string>
     <string name="safety_off">बंद</string>
-    <string name="safety_days">%1$d दिन</string>
     <string name="safety_working">एक पल…</string>
     <string name="safety_back_count">वापस आए ऐप: %1$d</string>
 
@@ -35,7 +34,6 @@
     </plurals>
     <string name="safety_hidden_by">छिपाए गए, वजह: %1$s (%2$s)</string>
     <string name="safety_hidden_back">ऐप वापस लाएं</string>
-    <string name="safety_hidden_back_desc">%1$d ऐप फिर से अनफ़्रीज़ करने के लिए टैप करें</string>
     <string name="safety_hidden_back_short">सुरक्षित होने पर छिपे ऐप अनफ़्रीज़ करता है</string>
     <string name="safety_hidden_back_confirm">ये ऐप फिर से अनफ़्रीज़ करें?\n\n%1$s</string>
 
@@ -92,7 +90,6 @@
     <string name="safety_wipe_yes">हां, सब कुछ मिटाएं</string>
     <string name="safety_wipe_panic_confirm">जब जुड़ा हुआ पैनिक ऐप अपना सिग्नल भेजेगा, तो वर्क प्रोफ़ाइल और उसमें सब कुछ (ऐप, उनका डेटा, फ़ोटो और फ़ाइलें) बिना दोबारा पूछे तुरंत मिटा दिया जाएगा। इसे पहले जैसा नहीं किया जा सकता।</string>
     <string name="safety_wipe_duress_confirm">दबाव कोड टाइप होने पर वर्क प्रोफ़ाइल और उसमें सब कुछ (ऐप, उनका डेटा, फ़ोटो और फ़ाइलें) बिना दोबारा पूछे तुरंत मिटा दिया जाएगा। इसे पहले जैसा नहीं किया जा सकता।</string>
-    <string name="safety_wipe_deadman_confirm">अगर फ़ोन %1$d दिन तक अनलॉक नहीं होता, तो वर्क प्रोफ़ाइल और उसमें सब कुछ मिटा दिया जाएगा। Shelter एक दिन पहले चेतावनी देता है। इसे पहले जैसा नहीं किया जा सकता।</string>
 
     <!-- चोरी और ज़ब्ती -->
     <string name="safety_theft">चोरी और ज़ब्ती</string>
@@ -105,7 +102,6 @@
     <string name="safety_theft_usb_desc">कंप्यूटर या डेटा पढ़ने वाले डिवाइस से USB केबल। दीवार वाला चार्जर नहीं गिना जाता।</string>
     <string name="safety_theft_usb_desc_short">कंप्यूटर से केबल। दीवार वाला चार्जर नहीं गिना जाता।</string>
     <string name="safety_theft_unlocks">बहुत सारे गलत अनलॉक</string>
-    <string name="safety_theft_unlocks_n">%1$d गलत कोशिशों के बाद</string>
     <string name="safety_theft_desc">गलत अनलॉक को छोड़कर, बाकी सब सिर्फ़ तब, जब लॉक स्क्रीन दिख रही हो। गलत अनलॉक लगातार गिने जाते हैं: बीच में एक सही अनलॉक, या एक घंटे तक कोई गलत कोशिश न होने पर गिनती फिर से शुरू होती है। नज़र रखने के लिए वर्क प्रोफ़ाइल में Shelter का बैकग्राउंड हेल्पर चाहिए (वह वहां एक सूचना दिखाता है)। जो फ़ोन बैटरी बचाने के लिए ऐप बंद कर देते हैं, उन पर Shelter को बैकग्राउंड में चलने दें।</string>
     <string name="safety_reason_sim">SIM कार्ड निकाला गया</string>
     <string name="safety_reason_airplane">लॉक रहते हवाई जहाज़ मोड चालू किया गया</string>
@@ -116,7 +112,6 @@
     <string name="safety_reason_panic">पैनिक बटन</string>
     <string name="safety_reason_panicapp">पैनिक ऐप का सिग्नल</string>
     <string name="safety_reaction_notice_title">Shelter ने आपके वर्क ऐप छिपा दिए</string>
-    <string name="safety_reaction_notice_text">वजह: %1$s (%2$s)। %3$d ऐप फ़्रीज़ किए गए और वर्क प्रोफ़ाइल लॉक की गई। उन्हें Shelter Plus, आपात स्थिति में वापस लाएं।</string>
 
     <!-- घुसपैठिया अलर्ट -->
     <string name="safety_intruder">घुसपैठिया अलर्ट</string>
@@ -131,7 +126,6 @@
     <string name="safety_intruder_src_lock">Shelter का लॉक: ऐसा फ़िंगरप्रिंट या चेहरा जिसे उसने नहीं पहचाना</string>
     <string name="safety_intruder_src_calc">कैलकुलेटर: गलत कोड</string>
     <string name="safety_intruder_src_unlock">गलत PIN, पैटर्न या पासवर्ड (फ़ोन या वर्क प्रोफ़ाइल)</string>
-    <string name="safety_intruder_times">(%1$d बार)</string>
     <string name="safety_intruder_desc">Shelter कोई फ़ोटो नहीं लेता। अगर आप फ़ोटो चाहते हैं, तो कैमरा ऐक्सेस वाला कोई ऑटोमेशन ऐप Shelter के “intruder” इवेंट पर कार्रवाई कर सकता है (ऑटोमेशन गाइड देखें)।</string>
     <string name="safety_intruder_notice_title">किसी ने अंदर आने की कोशिश की</string>
     <string name="safety_intruder_notice_work">गलत अनलॉक की कोशिशें: %1$d, आखिरी %2$s। Shelter Plus, आपात स्थिति देखें।</string>
@@ -223,7 +217,6 @@
     <string name="safety_travel_pack_replaces">यह %1$s को पैक की गई फ़ाइल की जगह ले लेगी। अगर आपकी पहले ही मिटाई गई वर्क प्रोफ़ाइल का यही अकेला रिकॉर्ड है, तो पहले इसकी एक कॉपी सेव करें (या इससे दोबारा बनाएं)।</string>
     <string name="safety_travel_exists">एक पैक की गई फ़ाइल पहले से है (%1$s को पैक की गई)। फिर से पैक करने पर वह बदल जाएगी: ऐसा करने के लिए replace=true भेजें।</string>
     <string name="safety_travel_pack_go">पासफ़्रेज़ चुनें</string>
-    <string name="safety_travel_packed_done">पैक हो गया: %1$d ऐप और Shelter की सेटिंग।\n\nअगला कदम: जो फ़ाइलें चाहिए उन्हें बाहर कॉपी करें, फिर वर्क प्रोफ़ाइल मिटाएं।</string>
     <string name="safety_travel_save_copy">कॉपी सेव करें</string>
     <string name="safety_travel_saved">कॉपी सेव हो गई</string>
     <string name="safety_travel_delete_profile">वर्क प्रोफ़ाइल मिटाएं</string>

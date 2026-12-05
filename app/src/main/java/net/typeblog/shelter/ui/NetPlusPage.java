@@ -179,7 +179,8 @@ public class NetPlusPage extends PlusPage {
             if (!there[i]) missing = true;
         }
         String summary = on.isEmpty() ? getString(R.string.netx_lists_none)
-                : getString(R.string.netx_lists_summary, String.join(", ", on), lists.getInt("domains"));
+                : getResources().getQuantityString(R.plurals.netx_lists_summary_n, lists.getInt("domains"),
+                        String.join(", ", on), lists.getInt("domains"));
         item(cat, getString(R.string.netx_lists_choose), summary, R.drawable.ic_p_list, () -> chooseLists(lists));
 
         if (anyDownloadable) {
@@ -213,7 +214,9 @@ public class NetPlusPage extends PlusPage {
         for (int i = 0; i < ids.length; i++) {
             NetLists.Source s = NetLists.find(ids[i]);
             String about = s == null ? "" : getString(s.about);
-            if (approx[i] > 0) about += " " + getString(R.string.netx_lists_about_count, approx[i]);
+            if (approx[i] > 0) {
+                about += " " + getResources().getQuantityString(R.plurals.netx_lists_about_count_n, approx[i], approx[i]);
+            }
             rows[i] = names[i] + "\n" + about;
         }
         boolean[] checked = chosen.clone();
@@ -262,7 +265,7 @@ public class NetPlusPage extends PlusPage {
         }
         String text = getResources().getQuantityString(R.plurals.netx_lists_download_confirm, count, count,
                 String.join(", ", hosts))
-                + (domains > 0 ? " " + getString(R.string.netx_lists_download_size, domains) : "");
+                + (domains > 0 ? " " + getResources().getQuantityString(R.plurals.netx_lists_download_size_n, domains, domains) : "");
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.netx_lists_update)
                 .setMessage(text)
@@ -308,7 +311,9 @@ public class NetPlusPage extends PlusPage {
                 mayLower(FeatNet.DNS, args("strict", false), r -> refresh());
                 return false;
             }), R.string.netx_dns_strict_short);
-            String stats = getString(R.string.netx_dns_stats, d.getLong("answered"), d.getLong("failed"));
+            long answered = d.getLong("answered");
+            String stats = getResources().getQuantityString(R.plurals.netx_dns_stats_n,
+                    (int) Math.min(answered, Integer.MAX_VALUE), answered, d.getLong("failed"));
             String error = d.getString("lastError", "");
             if (!error.isEmpty() && d.getLong("failed") > 0) stats += "\n" + getString(R.string.netx_dns_last_error, error);
             // How it went: a state, so it stays on the page

@@ -21,7 +21,6 @@
     <string name="safety_on_since">Ativado desde %1$s</string>
     <string name="safety_status_deletes">Exclui o perfil de trabalho</string>
     <string name="safety_off">Desativado</string>
-    <string name="safety_days">%1$d dias</string>
     <string name="safety_working">Um momento…</string>
     <string name="safety_back_count">Apps de volta: %1$d</string>
 
@@ -38,7 +37,6 @@
     </plurals>
     <string name="safety_hidden_by">Ocultos. Motivo: %1$s (%2$s)</string>
     <string name="safety_hidden_back">Trazer os apps de volta</string>
-    <string name="safety_hidden_back_desc">Toque para reativar os %1$d apps</string>
     <string name="safety_hidden_back_short">Reativa os apps ocultos quando você estiver em segurança</string>
     <string name="safety_hidden_back_confirm">Reativar estes apps?\n\n%1$s</string>
 
@@ -95,7 +93,6 @@
     <string name="safety_wipe_yes">Sim, excluir tudo</string>
     <string name="safety_wipe_panic_confirm">Quando o app de pânico conectado enviar o sinal, o perfil de trabalho e tudo o que há nele (apps, dados deles, fotos e arquivos) serão excluídos na hora, sem outra pergunta. Não dá para desfazer.</string>
     <string name="safety_wipe_duress_confirm">Quando o código de coação for digitado, o perfil de trabalho e tudo o que há nele (apps, dados deles, fotos e arquivos) serão excluídos na hora, sem outra pergunta. Não dá para desfazer.</string>
-    <string name="safety_wipe_deadman_confirm">Se o celular não for desbloqueado por %1$d dias, o perfil de trabalho e tudo o que há nele serão excluídos. O Shelter avisa um dia antes. Não dá para desfazer.</string>
 
     <!-- Roubo e apreensão -->
     <string name="safety_theft">Roubo e apreensão</string>
@@ -108,7 +105,6 @@
     <string name="safety_theft_usb_desc">Um cabo USB ligado a um computador ou a um aparelho de leitura. Um carregador de tomada não conta.</string>
     <string name="safety_theft_usb_desc_short">Um cabo ligado a um computador. Carregador de tomada não conta.</string>
     <string name="safety_theft_unlocks">Muitos desbloqueios errados</string>
-    <string name="safety_theft_unlocks_n">Após %1$d tentativas erradas</string>
     <string name="safety_theft_desc">Só enquanto a tela de bloqueio aparece, exceto os desbloqueios errados. Os desbloqueios errados contam em sequência: um desbloqueio no meio, ou uma hora sem tentativas erradas, zera a contagem. Para ficar atento, o Shelter precisa do ajudante em segundo plano no perfil de trabalho (ele mostra uma notificação lá). Em celulares que fecham apps para economizar bateria, permita que o Shelter funcione em segundo plano.</string>
     <string name="safety_reason_sim">o chip foi removido</string>
     <string name="safety_reason_airplane">o modo avião foi ativado com o celular bloqueado</string>
@@ -119,7 +115,6 @@
     <string name="safety_reason_panic">o botão de pânico</string>
     <string name="safety_reason_panicapp">o sinal de um app de pânico</string>
     <string name="safety_reaction_notice_title">O Shelter ocultou seus apps de trabalho</string>
-    <string name="safety_reaction_notice_text">Motivo: %1$s (%2$s). %3$d apps foram suspensos e o perfil de trabalho foi bloqueado. Traga-os de volta em Shelter Plus, Emergências.</string>
 
     <!-- Alerta de intruso -->
     <string name="safety_intruder">Alerta de intruso</string>
@@ -134,7 +129,6 @@
     <string name="safety_intruder_src_lock">Bloqueio do Shelter: uma digital ou um rosto que ele não reconheceu</string>
     <string name="safety_intruder_src_calc">Calculadora: um código errado</string>
     <string name="safety_intruder_src_unlock">Um PIN, padrão ou senha errado (celular ou perfil de trabalho)</string>
-    <string name="safety_intruder_times">(%1$d vezes)</string>
     <string name="safety_intruder_desc">O Shelter não tira fotos. Se você quiser uma, um app de automação com acesso à câmera pode reagir ao evento \"intruder\" do Shelter (veja o guia de automação).</string>
     <string name="safety_intruder_notice_title">Alguém tentou entrar</string>
     <string name="safety_intruder_notice_work">Tentativas erradas de desbloqueio: %1$d, a última em %2$s. Veja em Shelter Plus, Emergências.</string>
@@ -227,7 +221,6 @@
     <string name="safety_travel_pack_replaces">Isto substitui o arquivo guardado em %1$s. Se ele for o único registro de um perfil de trabalho que você já excluiu, salve uma cópia dele antes (ou reconstrua a partir dele).</string>
     <string name="safety_travel_exists">Já existe um arquivo guardado (em %1$s). Guardar de novo o substitui: envie replace=true para fazer isso.</string>
     <string name="safety_travel_pack_go">Escolher uma frase-senha</string>
-    <string name="safety_travel_packed_done">Guardado: %1$d apps e as configurações do Shelter.\n\nPróximo passo: copie os arquivos de que você precisa e depois exclua o perfil de trabalho.</string>
     <string name="safety_travel_save_copy">Salvar uma cópia</string>
     <string name="safety_travel_saved">Cópia salva</string>
     <string name="safety_travel_delete_profile">Excluir o perfil de trabalho</string>

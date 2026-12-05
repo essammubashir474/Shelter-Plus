@@ -84,9 +84,6 @@
     </plurals>
     <string name="life_busy_permission">يقرأ Shelter أوقات بدء أحداث تقويمك الشخصي وانتهائها فقط (دون عناوينها أو أماكنها أو المشاركين فيها) ليعرضها بعنوان «مشغول» داخل الملف الشخصي للعمل. سيطلب منك Android السماح بالوصول إلى التقويم.</string>
     <string name="life_busy_options">ما يُنسخ</string>
-    <string name="life_busy_options_desc">الأيام الـ %1$d القادمة، دون أحداث طوال اليوم</string>
-    <string name="life_busy_options_all_day">الأيام الـ %1$d القادمة، مع أحداث طوال اليوم</string>
-    <string name="life_busy_days">الأيام الـ %1$d القادمة</string>
     <string name="life_busy_all_day_on">تضمين أحداث طوال اليوم</string>
     <string name="life_busy_all_day_off">استبعاد أحداث طوال اليوم</string>
     <string name="life_busy_auto">إبقاؤها محدَّثة</string>
@@ -261,7 +258,6 @@
     <string name="life_more_tap">انقر لطلب وقت إضافي.</string>
     <string name="life_more_tap_page">انقر لمنح وقت إضافي.</string>
     <string name="life_more_title">وقت إضافي لـ %1$s</string>
-    <string name="life_more_minutes">%1$d دقيقة إضافية</string>
     <plurals name="life_more_opens">
         <item quantity="zero">%1$d مرة فتح إضافية</item>
         <item quantity="one">مرة فتح إضافية</item>

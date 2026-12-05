@@ -194,7 +194,6 @@
     <string name="security_locked">वर्क प्रोफ़ाइल लॉक हो गई</string>
     <string name="security_wipe_after_failures">गलत अनलॉक कोशिशों के बाद वर्क प्रोफ़ाइल मिटाएं</string>
     <string name="security_wipe_never">कभी नहीं</string>
-    <string name="security_wipe_after_n">वर्क लॉक पर %d गलत कोशिशों के बाद</string>
     <string name="security_rename_profile">वर्क प्रोफ़ाइल का नाम बदलें</string>
     <string name="security_rename_profile_desc">वह नाम जो Android सेटिंग में इसके लिए दिखाता है।</string>
     <string name="security_rename_profile_hint">नया नाम</string>
@@ -397,8 +396,6 @@
     <string name="automation_api_text">Target \"Activity\" वाला एक intent पैकेज net.typeblog.shelter, क्लास net.typeblog.shelter.ui.ApiActivity पर भेजें, इनमें से किसी एक action के साथ:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(ऑटो फ़्रीज़ सूची)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(वर्क प्रोफ़ाइल में आपका इंस्टॉल किया हर ऐप, इस्तेमाल हो रहे कीबोर्ड को छोड़कर)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (टेक्स्ट): ऐप का पैकेज नाम। UNFREEZE_APP \"minutes\" (पूरी संख्या) भी लेता है, ताकि उतने समय बाद ऐप फिर से फ़्रीज़ हो जाए।\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (टेक्स्ट): ग्रुप का नाम।\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: दूसरे ऐप से नियंत्रण बंद है (सेटिंग, ऑटोमेशन)।</string>
     <string name="api_no_such_group">Shelter: इस नाम का कोई ग्रुप नहीं है।</string>
-    <string name="api_unfrozen">%d ऐप अनफ़्रीज़ हुए</string>
-    <string name="api_frozen">%d ऐप फ़्रीज़ हुए</string>
     <string name="api_screenshot_sync_on">स्क्रीनशॉट सिंक चालू है</string>
     <string name="api_screenshot_sync_off">स्क्रीनशॉट सिंक बंद है</string>
     <string name="shortcut_freeze_and_lock">सब फ़्रीज़ करें और लॉक करें</string>
@@ -460,7 +457,6 @@
         <item quantity="one">%1$d फ़ाइल \"%2$s\" फ़ोल्डर में सेव हुई</item>
         <item quantity="other">%1$d फ़ाइलें \"%2$s\" फ़ोल्डर में सेव हुईं</item>
     </plurals>
-    <string name="transfer_received_partly">%2$d में से %1$d फ़ाइलें सेव हुईं। बाकी पढ़ी नहीं जा सकीं।</string>
     <plurals name="transfer_delete_failed">
         <item quantity="one">%d असली फ़ाइल नहीं मिटाई जा सकी: जिस ऐप से यह आई, वह इसकी अनुमति नहीं देता।</item>
         <item quantity="other">%d असली फ़ाइलें नहीं मिटाई जा सकीं: जिस ऐप से वे आईं, वह इसकी अनुमति नहीं देता।</item>
@@ -527,7 +523,6 @@
     <string name="tools_dashboard">वर्क प्रोफ़ाइल एक नज़र में</string>
     <string name="tools_dashboard_desc">ऐप, लॉक, पाबंदियां, नेटवर्क और सिंक।</string>
     <string name="dashboard_apps">ऐप: वर्क प्रोफ़ाइल में %1$d इंस्टॉल (सिस्टम ऐप मिलाकर), %2$d फ़्रीज़, %3$d रुके हुए।</string>
-    <string name="dashboard_auto_freeze">ऑटो फ़्रीज़ सूची: %1$d ऐप। ग्रुप: %2$d।</string>
     <string name="dashboard_lock_unified">लॉक: वर्क प्रोफ़ाइल फ़ोन का स्क्रीन लॉक इस्तेमाल करती है।</string>
     <string name="dashboard_lock_separate">लॉक: वर्क प्रोफ़ाइल का अपना लॉक है।</string>
     <string name="dashboard_policies">डिफ़ॉल्ट से बदली गई पाबंदियां: %1$d। अपने-आप फ़्रीज़ करने के नियम: %2$d।</string>
@@ -548,7 +543,6 @@
     <string name="tools_import_invalid">यह Shelter से एक्सपोर्ट की गई सेटिंग फ़ाइल नहीं है।</string>
     <string name="tools_import_confirm">इस फ़ाइल की सेटिंग मौजूदा सेटिंग की जगह ले लेंगी, वर्क प्रोफ़ाइल की पाबंदियों समेत। Shelter के लॉक और वर्क लॉक को छुआ नहीं जाता।</string>
     <string name="tools_import_button">इंपोर्ट करें</string>
-    <string name="tools_import_done">%d सेटिंग इंपोर्ट हुईं</string>
     <string name="tools_export_apps">वर्क ऐप की सूची एक्सपोर्ट करें</string>
     <string name="tools_export_apps_desc">वर्क प्रोफ़ाइल में आपके इंस्टॉल किए ऐप वाली एक टेक्स्ट फ़ाइल, नए फ़ोन के लिए चेकलिस्ट के तौर पर। ऐप डेटा एक्सपोर्ट नहीं किया जा सकता।</string>
     <string name="tools_category_help">मदद</string>
@@ -669,7 +663,6 @@
         <item quantity="one">आपका %d शॉर्टकट अब भी होम स्क्रीन पर है।</item>
         <item quantity="other">सभी %d शॉर्टकट अब भी होम स्क्रीन पर हैं।</item>
     </plurals>
-    <string name="tools_shortcuts_missing">आपके %2$d में से %1$d शॉर्टकट अब होम स्क्रीन पर नहीं हैं:</string>
     <string name="tools_shortcuts_restore">इन्हें वापस लाएं</string>
     <string name="tools_shortcuts_forget">इन्हें भूल जाएं</string>
 

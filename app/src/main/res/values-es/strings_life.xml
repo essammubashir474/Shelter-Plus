@@ -66,9 +66,6 @@
     </plurals>
     <string name="life_busy_permission">Shelter lee la hora de inicio y de fin de los eventos de tu calendario personal (nunca sus títulos, lugares ni personas) para mostrarlos como Ocupado dentro del perfil de trabajo. Android te pedirá que permitas el acceso al calendario.</string>
     <string name="life_busy_options">Qué copiar</string>
-    <string name="life_busy_options_desc">Los próximos %1$d días, sin eventos de todo el día</string>
-    <string name="life_busy_options_all_day">Los próximos %1$d días, con eventos de todo el día</string>
-    <string name="life_busy_days">Los próximos %1$d días</string>
     <string name="life_busy_all_day_on">Incluir eventos de todo el día</string>
     <string name="life_busy_all_day_off">Dejar fuera los eventos de todo el día</string>
     <string name="life_busy_auto">Mantenerlas al día</string>
@@ -240,7 +237,6 @@
     <string name="life_more_tap">Toca para pedir más tiempo.</string>
     <string name="life_more_tap_page">Toca para dar más tiempo.</string>
     <string name="life_more_title">Más tiempo para %1$s</string>
-    <string name="life_more_minutes">%1$d minutos más</string>
     <plurals name="life_more_opens">
         <item quantity="one">%1$d apertura más</item>
         <item quantity="many">%1$d aperturas más</item>

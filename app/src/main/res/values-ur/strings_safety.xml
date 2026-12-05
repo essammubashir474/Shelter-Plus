@@ -19,7 +19,6 @@
     <string name="safety_on_since">%1$s سے آن</string>
     <string name="safety_status_deletes">دفتری پروفائل حذف کر دیتا ہے</string>
     <string name="safety_off">بند</string>
-    <string name="safety_days">%1$d دن</string>
     <string name="safety_working">ایک لمحہ…</string>
     <string name="safety_back_count">واپس آنے والی ایپس: %1$d</string>
 
@@ -35,7 +34,6 @@
     </plurals>
     <string name="safety_hidden_by">چھپائی گئیں، وجہ: %1$s (%2$s)</string>
     <string name="safety_hidden_back">ایپس واپس لائیں</string>
-    <string name="safety_hidden_back_desc">%1$d ایپس دوبارہ غیر منجمد کرنے کے لیے ٹیپ کریں</string>
     <string name="safety_hidden_back_short">محفوظ ہونے پر چھپی ہوئی ایپس غیر منجمد کرتا ہے</string>
     <string name="safety_hidden_back_confirm">یہ ایپس دوبارہ غیر منجمد کریں؟\n\n%1$s</string>
 
@@ -92,7 +90,6 @@
     <string name="safety_wipe_yes">ہاں، سب کچھ حذف کریں</string>
     <string name="safety_wipe_panic_confirm">جب جڑی ہوئی پینک ایپ اپنا سگنل بھیجے گی تو دفتری پروفائل اور اس میں موجود سب کچھ (ایپس، ان کا ڈیٹا، تصاویر اور فائلیں) بغیر کچھ پوچھے فوراً حذف ہو جائے گا۔ اسے کالعدم نہیں کیا جا سکتا۔</string>
     <string name="safety_wipe_duress_confirm">جب دباؤ کا کوڈ ڈالا جائے گا تو دفتری پروفائل اور اس میں موجود سب کچھ (ایپس، ان کا ڈیٹا، تصاویر اور فائلیں) بغیر کچھ پوچھے فوراً حذف ہو جائے گا۔ اسے کالعدم نہیں کیا جا سکتا۔</string>
-    <string name="safety_wipe_deadman_confirm">اگر فون %1$d دن تک ان لاک نہ ہوا تو دفتری پروفائل اور اس میں موجود سب کچھ حذف ہو جائے گا۔ Shelter ایک دن پہلے خبردار کرتا ہے۔ اسے کالعدم نہیں کیا جا سکتا۔</string>
 
     <!-- چوری اور ضبطی -->
     <string name="safety_theft">چوری اور ضبطی</string>
@@ -105,7 +102,6 @@
     <string name="safety_theft_usb_desc">کمپیوٹر یا ڈیٹا پڑھنے والے آلے سے USB کیبل۔ دیوار والا چارجر نہیں گنا جاتا۔</string>
     <string name="safety_theft_usb_desc_short">کمپیوٹر سے کیبل۔ دیوار والا چارجر نہیں گنا جاتا۔</string>
     <string name="safety_theft_unlocks">بہت زیادہ غلط ان لاک</string>
-    <string name="safety_theft_unlocks_n">%1$d غلط کوششوں کے بعد</string>
     <string name="safety_theft_desc">غلط ان لاک کے سوا، یہ سب صرف تب کام کرتا ہے جب لاک اسکرین سامنے ہو۔ غلط ان لاک لگاتار گنے جاتے ہیں: درمیان میں ایک ان لاک، یا ایک گھنٹہ کوئی غلط کوشش نہ ہونا، گنتی پھر سے شروع کر دیتا ہے۔ نظر رکھنے کے لیے دفتری پروفائل میں Shelter کا بیک گراؤنڈ مددگار چاہیے (وہ وہاں ایک اطلاع دکھاتا ہے)۔ جو فون بیٹری بچانے کے لیے ایپس بند کر دیتے ہیں، ان پر Shelter کو بیک گراؤنڈ میں چلنے کی اجازت دیں۔</string>
     <string name="safety_reason_sim">SIM کارڈ کا نکالا جانا</string>
     <string name="safety_reason_airplane">لاک کے دوران ہوائی جہاز وضع کا آن ہونا</string>
@@ -116,7 +112,6 @@
     <string name="safety_reason_panic">ہنگامی بٹن</string>
     <string name="safety_reason_panicapp">پینک ایپ کا سگنل</string>
     <string name="safety_reaction_notice_title">آپ کی دفتری ایپس Shelter نے چھپا دیں</string>
-    <string name="safety_reaction_notice_text">وجہ: %1$s (%2$s)۔ %3$d ایپس منجمد کی گئیں اور دفتری پروفائل لاک کر دی گئی۔ انہیں Shelter Plus، ہنگامی حالات میں واپس لائیں۔</string>
 
     <!-- گھس بیٹھیے کا الرٹ -->
     <string name="safety_intruder">گھس بیٹھیے کا الرٹ</string>
@@ -131,7 +126,6 @@
     <string name="safety_intruder_src_lock">Shelter کا لاک: ایسا فنگر پرنٹ یا چہرہ جسے وہ نہیں پہچانتا تھا</string>
     <string name="safety_intruder_src_calc">کیلکولیٹر: غلط کوڈ</string>
     <string name="safety_intruder_src_unlock">غلط PIN، پیٹرن یا پاس ورڈ (فون یا دفتری پروفائل)</string>
-    <string name="safety_intruder_times">(%1$d بار)</string>
     <string name="safety_intruder_desc">Shelter کوئی تصویر نہیں لیتا۔ اگر آپ تصویر چاہتے ہیں تو کیمرے تک رسائی والی کوئی آٹومیشن ایپ Shelter کے “intruder” ایونٹ پر ردعمل دے سکتی ہے (آٹومیشن گائیڈ دیکھیں)۔</string>
     <string name="safety_intruder_notice_title">کسی نے اندر آنے کی کوشش کی</string>
     <string name="safety_intruder_notice_work">غلط ان لاک کی کوششیں: %1$d، آخری %2$s۔ Shelter Plus، ہنگامی حالات دیکھیں۔</string>
@@ -223,7 +217,6 @@
     <string name="safety_travel_pack_replaces">یہ %1$s کو پیک کی گئی فائل کی جگہ لے گی۔ اگر وہ کسی ایسی دفتری پروفائل کا واحد ریکارڈ ہے جو آپ حذف کر چکے ہیں، تو پہلے اس کی ایک کاپی محفوظ کر لیں (یا اس سے پروفائل دوبارہ بنا لیں)۔</string>
     <string name="safety_travel_exists">ایک پیک شدہ فائل پہلے سے موجود ہے (%1$s کو پیک کی گئی)۔ دوبارہ پیک کرنے سے یہ بدل جائے گی: ایسا کرنے کے لیے replace=true بھیجیں۔</string>
     <string name="safety_travel_pack_go">پاس فریز چنیں</string>
-    <string name="safety_travel_packed_done">پیک ہو گیا: %1$d ایپس اور Shelter کی ترتیبات۔\n\nاگلا قدم: جن فائلوں کی ضرورت ہو انہیں باہر کاپی کریں، پھر دفتری پروفائل حذف کریں۔</string>
     <string name="safety_travel_save_copy">کاپی محفوظ کریں</string>
     <string name="safety_travel_saved">کاپی محفوظ ہو گئی</string>
     <string name="safety_travel_delete_profile">دفتری پروفائل حذف کریں</string>

@@ -27,7 +27,6 @@
     <string name="safety_on_since">مفعّل منذ %1$s</string>
     <string name="safety_status_deletes">يحذف الملف الشخصي للعمل</string>
     <string name="safety_off">متوقف</string>
-    <string name="safety_days">الأيام: %1$d</string>
     <string name="safety_working">لحظة واحدة…</string>
     <string name="safety_back_count">التطبيقات المُرجَعة: %1$d</string>
 
@@ -47,7 +46,6 @@
     </plurals>
     <string name="safety_hidden_by">أُخفيت بعد %1$s (%2$s)</string>
     <string name="safety_hidden_back">إرجاع التطبيقات</string>
-    <string name="safety_hidden_back_desc">انقر لإلغاء تجميد التطبيقات (%1$d) مجددًا</string>
     <string name="safety_hidden_back_short">يلغي تجميد التطبيقات المخفية حين تصبح بأمان</string>
     <string name="safety_hidden_back_confirm">هل تريد إلغاء تجميد هذه التطبيقات مجددًا؟\n\n%1$s</string>
 
@@ -104,7 +102,6 @@
     <string name="safety_wipe_yes">نعم، احذف كل شيء</string>
     <string name="safety_wipe_panic_confirm">عندما يرسل تطبيق الذعر المتصل إشارته، سيُحذف الملف الشخصي للعمل وكل ما فيه (التطبيقات وبياناتها والصور والملفات) فورًا، دون سؤال آخر. لا يمكن التراجع عن ذلك.</string>
     <string name="safety_wipe_duress_confirm">عند كتابة رمز الإكراه، سيُحذف الملف الشخصي للعمل وكل ما فيه (التطبيقات وبياناتها والصور والملفات) فورًا، دون سؤال آخر. لا يمكن التراجع عن ذلك.</string>
-    <string name="safety_wipe_deadman_confirm">إذا لم يُفتح قفل الهاتف لمدة %1$d يوم، سيُحذف الملف الشخصي للعمل وكل ما فيه. ينبّهك Shelter قبل ذلك بيوم. لا يمكن التراجع عن ذلك.</string>
 
     <!-- السرقة والمصادرة -->
     <string name="safety_theft">السرقة والمصادرة</string>
@@ -117,7 +114,6 @@
     <string name="safety_theft_usb_desc">كابل USB إلى كمبيوتر أو جهاز قراءة. الشاحن الجداري لا يُحسب.</string>
     <string name="safety_theft_usb_desc_short">كابل إلى كمبيوتر. الشاحن الجداري لا يُحسب.</string>
     <string name="safety_theft_unlocks">محاولات فتح خاطئة كثيرة</string>
-    <string name="safety_theft_unlocks_n">بعد %1$d محاولات خاطئة</string>
     <string name="safety_theft_desc">فقط أثناء ظهور شاشة القفل، باستثناء محاولات الفتح الخاطئة. تُحسب المحاولات الخاطئة المتتالية: فتح القفل بينها، أو مرور ساعة دون محاولات خاطئة، يعيد العدّ من البداية. المراقبة تحتاج إلى مساعد Shelter الذي يعمل في الخلفية داخل الملف الشخصي للعمل (يعرض إشعارًا هناك). في الهواتف التي تغلق التطبيقات لتوفير البطارية، اسمح لـ Shelter بالعمل في الخلفية.</string>
     <string name="safety_reason_sim">إزالة شريحة SIM</string>
     <string name="safety_reason_airplane">تشغيل وضع الطيران أثناء القفل</string>
@@ -128,7 +124,6 @@
     <string name="safety_reason_panic">الضغط على زر الذعر</string>
     <string name="safety_reason_panicapp">إشارة من تطبيق ذعر</string>
     <string name="safety_reaction_notice_title">أخفى Shelter تطبيقات العمل</string>
-    <string name="safety_reaction_notice_text">بعد %1$s (%2$s)، جُمِّد %3$d من التطبيقات وقُفل الملف الشخصي للعمل. أرجعها من Shelter Plus، الطوارئ.</string>
 
     <!-- تنبيه المتطفل -->
     <string name="safety_intruder">تنبيه المتطفل</string>
@@ -143,7 +138,6 @@
     <string name="safety_intruder_src_lock">قفل Shelter: بصمة أو وجه لم يتعرّف عليه</string>
     <string name="safety_intruder_src_calc">الآلة الحاسبة: رمز خاطئ</string>
     <string name="safety_intruder_src_unlock">رمز PIN أو نمط أو كلمة مرور خاطئة (الهاتف أو الملف الشخصي للعمل)</string>
-    <string name="safety_intruder_times">(عدد المرات: %1$d)</string>
     <string name="safety_intruder_desc">لا يلتقط Shelter أي صور. إن أردت صورة، يمكن لتطبيق أتمتة لديه إذن الكاميرا أن يستجيب لحدث «intruder» في Shelter (راجع دليل الأتمتة).</string>
     <string name="safety_intruder_notice_title">حاول أحدهم الدخول</string>
     <string name="safety_intruder_notice_work">محاولات فتح خاطئة: %1$d، آخرها %2$s. راجع Shelter Plus، الطوارئ.</string>
@@ -239,7 +233,6 @@
     <string name="safety_travel_pack_replaces">سيحل هذا محل الملف المحزوم في %1$s. إذا كان السجل الوحيد لملف شخصي للعمل حذفته بالفعل، فاحفظ نسخة منه أولًا (أو أعِد البناء منه).</string>
     <string name="safety_travel_exists">يوجد ملف محزوم بالفعل (حُزم في %1$s). الحزم من جديد يحل محله: أرسل replace=true لفعل ذلك.</string>
     <string name="safety_travel_pack_go">اختيار عبارة مرور</string>
-    <string name="safety_travel_packed_done">تم الحزم: التطبيقات (%1$d) وإعدادات Shelter.\n\nالتالي: انسخ أي ملفات تحتاجها إلى الخارج، ثم احذف الملف الشخصي للعمل.</string>
     <string name="safety_travel_save_copy">حفظ نسخة</string>
     <string name="safety_travel_saved">تم حفظ النسخة</string>
     <string name="safety_travel_delete_profile">حذف الملف الشخصي للعمل</string>

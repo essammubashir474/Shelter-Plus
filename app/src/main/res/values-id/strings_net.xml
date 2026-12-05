@@ -22,10 +22,8 @@
     <!-- Daftar filter -->
     <string name="netx_lists">Daftar filter</string>
     <string name="netx_lists_choose">Pilih daftar</string>
-    <string name="netx_lists_summary">%1$s. Total sekitar %2$d domain.</string>
     <string name="netx_lists_none">Tidak ada daftar yang dipilih: filter hanya memblokir nama yang Anda blokir sendiri.</string>
     <string name="netx_lists_not_yet">(belum diunduh)</string>
-    <string name="netx_lists_about_count">(sekitar %1$d domain)</string>
     <string name="netx_lists_update">Unduh daftar</string>
     <string name="netx_lists_update_desc">Ambil versi terbaru dari daftar yang dipilih</string>
     <string name="netx_lists_updating">Sedang mengunduh…</string>
@@ -38,7 +36,6 @@
     <plurals name="netx_lists_download_confirm">
         <item quantity="other">Shelter mengunduh %1$d daftar dari %2$s. Hanya daftarnya yang diambil; tidak ada data tentang Anda yang dikirim.</item>
     </plurals>
-    <string name="netx_lists_download_size">Itu sekitar %1$d domain.</string>
     <string name="netx_lists_started">Sedang mengunduh. Shelter akan memberi tahu Anda saat daftarnya siap.</string>
     <string name="netx_lists_running">Unduhan sudah berjalan.</string>
     <string name="netx_lists_none_chosen">Tidak ada daftar terpilih yang perlu diunduh.</string>
@@ -93,7 +90,6 @@
     <string name="netx_dns_use">Pakai</string>
     <string name="netx_dns_strict">Jangan pernah kembali ke DNS tak terenkripsi</string>
     <string name="netx_dns_strict_desc">Jika server terenkripsi tidak bisa dijangkau, pencarian gagal alih-alih dikirim ke DNS jaringan Anda</string>
-    <string name="netx_dns_stats">Sejak perubahan terakhir: %1$d pencarian dijawab, %2$d gagal.</string>
     <string name="netx_dns_last_error">Masalah terakhir: %1$s</string>
     <!-- Tampil setelah "HTTP 505: " pada masalah terakhir DNS terenkripsi -->
     <string name="netx_dns_error_http2">server hanya menerima HTTP/2, yang tidak bisa dipakai Shelter di sini</string>

@@ -114,11 +114,8 @@ public class HubFragment extends Fragment {
                 case "QuarantinePage": {
                     int n = s.getInt("quarantined");
                     if (n <= 0) return null;
-                    // The page's own count, with plural forms, where this language has the
-                    // page's new texts; else the old translated line
-                    return ShortText.translated(c, R.string.quarantine_status_none)
-                            ? c.getResources().getQuantityString(R.plurals.quarantine_status_n, n, n)
-                            : c.getString(R.string.hub_status_quarantine, n);
+                    // The page's own count, with plural forms
+                    return c.getResources().getQuantityString(R.plurals.quarantine_status_n, n, n);
                 }
                 case "AutomationFragment": {
                     int n = s.getInt("autoFreeze");

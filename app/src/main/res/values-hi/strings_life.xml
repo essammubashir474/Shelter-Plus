@@ -60,9 +60,6 @@
     </plurals>
     <string name="life_busy_permission">Shelter आपके निजी कैलेंडर के इवेंट का सिर्फ़ शुरू और खत्म होने का समय पढ़ता है (उनके टाइटल, जगह या लोग कभी नहीं), ताकि वर्क प्रोफ़ाइल में उन्हें “व्यस्त” दिखा सके। Android आपसे कैलेंडर का ऐक्सेस देने के लिए पूछेगा।</string>
     <string name="life_busy_options">क्या कॉपी करें</string>
-    <string name="life_busy_options_desc">अगले %1$d दिन, पूरे दिन वाले इवेंट के बिना</string>
-    <string name="life_busy_options_all_day">अगले %1$d दिन, पूरे दिन वाले इवेंट के साथ</string>
-    <string name="life_busy_days">अगले %1$d दिन</string>
     <string name="life_busy_all_day_on">पूरे दिन वाले इवेंट शामिल करें</string>
     <string name="life_busy_all_day_off">पूरे दिन वाले इवेंट छोड़ दें</string>
     <string name="life_busy_auto">इन्हें अपडेट रखें</string>
@@ -233,7 +230,6 @@
     <string name="life_more_tap">और समय मांगने के लिए टैप करें।</string>
     <string name="life_more_tap_page">और समय देने के लिए टैप करें।</string>
     <string name="life_more_title">%1$s के लिए और समय</string>
-    <string name="life_more_minutes">%1$d मिनट और</string>
     <plurals name="life_more_opens">
         <item quantity="one">%1$d बार और खोलना</item>
         <item quantity="other">%1$d बार और खोलना</item>

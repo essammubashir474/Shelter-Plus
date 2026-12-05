@@ -60,9 +60,6 @@
     </plurals>
     <string name="life_busy_permission">অফিস প্রোফাইলের ভেতরে “ব্যস্ত” দেখাতে Shelter আপনার ব্যক্তিগত ক্যালেন্ডারের ইভেন্টগুলোর শুধু শুরু ও শেষের সময় পড়ে (শিরোনাম, জায়গা বা লোকজন কখনও নয়)। Android আপনাকে ক্যালেন্ডারের অ্যাক্সেস দিতে বলবে।</string>
     <string name="life_busy_options">কী কপি হবে</string>
-    <string name="life_busy_options_desc">পরের %1$d দিন, সারাদিনের ইভেন্ট বাদে</string>
-    <string name="life_busy_options_all_day">পরের %1$d দিন, সারাদিনের ইভেন্টসহ</string>
-    <string name="life_busy_days">পরের %1$d দিন</string>
     <string name="life_busy_all_day_on">সারাদিনের ইভেন্টও রাখুন</string>
     <string name="life_busy_all_day_off">সারাদিনের ইভেন্ট বাদ দিন</string>
     <string name="life_busy_auto">নিয়মিত আপডেট করুন</string>
@@ -233,7 +230,6 @@
     <string name="life_more_tap">আরও সময় চাইতে ট্যাপ করুন।</string>
     <string name="life_more_tap_page">আরও সময় দিতে ট্যাপ করুন।</string>
     <string name="life_more_title">%1$s-এর জন্য আরও সময়</string>
-    <string name="life_more_minutes">আরও %1$d মিনিট</string>
     <plurals name="life_more_opens">
         <item quantity="one">আরও %1$dবার খোলা</item>
         <item quantity="other">আরও %1$dবার খোলা</item>

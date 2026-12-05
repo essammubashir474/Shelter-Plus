@@ -132,7 +132,6 @@
     <string name="auto_folders">Pastas de trabalho</string>
     <string name="auto_folders_desc">Uma pasta de apps de trabalho na sua tela inicial, para apps de tela inicial que não têm aba de trabalho. Tocar em um app o reativa e o abre.</string>
     <string name="auto_folder_all">Todos os apps de trabalho</string>
-    <string name="auto_folder_all_desc">%1$d apps, segundo a última vez que a lista do Shelter foi aberta</string>
     <plurals name="auto_folder_count">
         <item quantity="one">%d app</item>
         <item quantity="many">%d apps</item>
@@ -278,7 +277,6 @@
     <string name="auto_cfg_paste">Colar de um texto</string>
     <string name="auto_cfg_paste_desc">Substitui estas configurações pelas que você copiou</string>
     <string name="auto_cfg_paste_none">Primeiro copie configurações como texto (elas parecem {\"name\": value}).</string>
-    <string name="auto_cfg_paste_confirm">Substituir estas configurações de %2$s pelas %1$d que você copiou?</string>
     <string name="auto_cfg_clear">Limpar tudo</string>
     <string name="auto_cfg_clear_desc">Volta aos padrões do próprio app</string>
     <string name="auto_cfg_clear_confirm">Limpar todas as configurações que o Shelter definiu para %1$s?</string>
@@ -340,10 +338,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">Importar</string>
     <string name="auto_share_not_code">Isso não é um código de configuração do Shelter. Os códigos começam com SHELTER-SETUP:1:</string>
-    <string name="auto_share_is_mode">Um modo chamado \"%1$s\" com %2$d apps. Só são adicionados os apps que você tem no seu perfil de trabalho.</string>
-    <string name="auto_share_is_folder">Uma pasta de trabalho chamada \"%1$s\" com %2$d apps.</string>
     <string name="auto_share_is_rule">Uma regra. Ela é adicionada pausada: veja-a em Regras e ative-a.</string>
-    <string name="auto_share_done_mode">Modo \"%1$s\" adicionado com %2$d dos %3$d apps dele.</string>
     <string name="auto_share_done_rule">Regra adicionada, pausada. Abra Regras para vê-la e ativá-la.</string>
     <string name="auto_share_done_folder">Pasta adicionada. Coloque-a na tela inicial em Pastas de trabalho.</string>
     <string name="auto_share_code_desc">Leia com a câmera de um celular, ou envie ou copie o código.</string>

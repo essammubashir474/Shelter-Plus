@@ -22,10 +22,8 @@
     <!-- قوائم الفلتر -->
     <string name="netx_lists">قوائم الفلتر</string>
     <string name="netx_lists_choose">اختيار القوائم</string>
-    <string name="netx_lists_summary">‏%1$s. عدد النطاقات: نحو %2$d.</string>
     <string name="netx_lists_none">لم تختر أي قائمة: لا يحظر الفلتر إلا الأسماء التي حظرتها بنفسك.</string>
     <string name="netx_lists_not_yet">(لم تُنزَّل بعد)</string>
-    <string name="netx_lists_about_count">(النطاقات: نحو %1$d)</string>
     <string name="netx_lists_update">تنزيل القوائم</string>
     <string name="netx_lists_update_desc">جلب أحدث إصدار من القوائم المختارة</string>
     <string name="netx_lists_updating">جارٍ التنزيل…</string>
@@ -43,7 +41,6 @@
         <item quantity="many">ينزّل Shelter %1$d قائمةً من %2$s. تُجلب القوائم فقط؛ ولا يُرسَل أي شيء عنك.</item>
         <item quantity="other">ينزّل Shelter %1$d قائمة من %2$s. تُجلب القوائم فقط؛ ولا يُرسَل أي شيء عنك.</item>
     </plurals>
-    <string name="netx_lists_download_size">عدد النطاقات: نحو %1$d.</string>
     <string name="netx_lists_started">جارٍ التنزيل. سيخبرك Shelter عندما تجهز القوائم.</string>
     <string name="netx_lists_running">هناك تنزيل قيد التشغيل بالفعل.</string>
     <string name="netx_lists_none_chosen">لا تحتاج أي من القوائم المختارة إلى تنزيل.</string>
@@ -103,7 +100,6 @@
     <string name="netx_dns_use">استخدامه</string>
     <string name="netx_dns_strict">عدم الرجوع أبدًا إلى DNS غير مشفّر</string>
     <string name="netx_dns_strict_desc">إذا تعذّر الوصول إلى الخادم المشفّر، تفشل عمليات البحث بدلًا من الذهاب إلى DNS شبكتك</string>
-    <string name="netx_dns_stats">منذ آخر تغيير: عمليات بحث مُجابة: %1$d، فاشلة: %2$d.</string>
     <string name="netx_dns_last_error">آخر مشكلة: %1$s</string>
     <string name="netx_dns_error_http2">الخادم لا يقبل إلا HTTP/2، ولا يستطيع Shelter استخدامه هنا</string>
     <string name="netx_dns_error_address">عنوان غير صالح: %1$s</string>

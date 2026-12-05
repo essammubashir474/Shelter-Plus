@@ -61,9 +61,18 @@
     </plurals>
     <string name="life_busy_permission">Shelter reads the start and end times of your personal calendar events (never their titles, places or people) to show them as Busy inside the work profile. Android will ask you to allow calendar access.</string>
     <string name="life_busy_options">What to copy</string>
-    <string name="life_busy_options_desc">The next %1$d days, without all-day events</string>
-    <string name="life_busy_options_all_day">The next %1$d days, all-day events included</string>
-    <string name="life_busy_days">The next %1$d days</string>
+    <plurals name="life_busy_options_desc_n">
+        <item quantity="one">The next %1$d day, without all-day events</item>
+        <item quantity="other">The next %1$d days, without all-day events</item>
+    </plurals>
+    <plurals name="life_busy_options_all_day_n">
+        <item quantity="one">The next %1$d day, all-day events included</item>
+        <item quantity="other">The next %1$d days, all-day events included</item>
+    </plurals>
+    <plurals name="life_busy_days_n">
+        <item quantity="one">The next %1$d day</item>
+        <item quantity="other">The next %1$d days</item>
+    </plurals>
     <string name="life_busy_all_day_on">Include all-day events</string>
     <string name="life_busy_all_day_off">Leave out all-day events</string>
     <string name="life_busy_auto">Keep them up to date</string>
@@ -234,7 +243,10 @@
     <string name="life_more_tap">Tap to ask for more time.</string>
     <string name="life_more_tap_page">Tap to give more time.</string>
     <string name="life_more_title">More time for %1$s</string>
-    <string name="life_more_minutes">%1$d more minutes</string>
+    <plurals name="life_more_minutes_n">
+        <item quantity="one">%1$d more minute</item>
+        <item quantity="other">%1$d more minutes</item>
+    </plurals>
     <plurals name="life_more_opens">
         <item quantity="one">%1$d more open</item>
         <item quantity="other">%1$d more opens</item>

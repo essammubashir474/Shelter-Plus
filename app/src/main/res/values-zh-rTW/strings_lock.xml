@@ -173,7 +173,6 @@
     <string name="lockplus_rec_err_short">新 PIN 至少需要 4 個字元。</string>
     <string name="lockplus_rec_err_format">復原碼由 20 個字母和數字組成。</string>
     <string name="lockplus_rec_err_wrong">這不是正確的復原碼。</string>
-    <string name="lockplus_rec_err_wait">輸錯太多次。請在 %1$d 秒後再試一次。</string>
     <string name="lockplus_rec_err_none">這個工作資料夾沒有設定復原碼。</string>
     <string name="lockplus_rec_err_inactive">復原碼從未啟用：產生後沒有輸入過工作 PIN。這組代碼無法使用。</string>
     <string name="lockplus_rec_err_rejected">Android 不接受新的 PIN。</string>

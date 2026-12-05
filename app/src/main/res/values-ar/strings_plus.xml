@@ -6,11 +6,9 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">افتح تبويب «العمل» مرة واحدة للاتصال بالملف الشخصي للعمل.</string>
-    <string name="hub_status_apps">تطبيقات العمل: %1$d، المجمّدة: %2$d</string>
     <string name="hub_status_paused">متوقفة مؤقتًا: %1$d</string>
     <string name="hub_status_mode">الوضع: %1$s</string>
     <string name="hub_status_focus">جلسة تركيز حتى %1$s</string>
-    <string name="hub_status_quarantine">تطبيقات في الحجر: %1$d</string>
     <string name="hub_action_freeze_all">تجميد الكل</string>
     <string name="hub_action_unfreeze_all">إلغاء تجميد الكل</string>
     <string name="hub_action_focus">تركيز</string>
@@ -130,7 +128,6 @@
     <string name="modes_name_hint">مثلًا: النادي الرياضي</string>
     <string name="modes_apps_title">تطبيقات العمل في «%1$s»</string>
     <string name="modes_personal_title">التطبيقات الشخصية في «%1$s»</string>
-    <string name="modes_personal_count">وأيضًا تطبيقات شخصية: %1$d</string>
     <string name="modes_personal_needs_shizuku">لا يمكن إيقاف التطبيقات الشخصية وتشغيلها إلا أثناء عمل Shizuku. تطبيقات العمل تعمل بدونه.</string>
     <string name="modes_scheduled_at">يعمل تلقائيًا في %1$s، %2$s</string>
     <string name="modes_kids_on">وضع الأطفال: يقفل Shelter نفسه، والخروج من الوضع يحتاج إلى بصمتك أو قفل الشاشة</string>
@@ -273,14 +270,12 @@
     <string name="focus_session_stop_desc">انقر لإنهائها مبكرًا</string>
     <string name="focus_start_title">التركيز لمدة</string>
     <string name="focus_for_minutes">%1$d دقيقة</string>
-    <string name="focus_started">تم تجميد التطبيقات (%1$d) لمدة %2$d دقيقة.</string>
     <string name="focus_nothing_to_freeze">لا شيء لتجميده: أضف تطبيقات إلى قائمة التجميد التلقائي أولًا (اضغط مطولًا على تطبيق في تبويب «العمل»).</string>
     <string name="focus_running_title">جلسة التركيز جارية</string>
     <string name="focus_running_desc">حتى %1$s.</string>
     <string name="focus_stop">إنهاؤها الآن</string>
     <string name="focus_keep">متابعة</string>
     <string name="focus_done_title">انتهت جلسة التركيز</string>
-    <string name="focus_done_desc">عادت التطبيقات (%1$d). أحسنت.</string>
     <string name="focus_limits">الحدود اليومية</string>
     <string name="focus_limit_add">إضافة حد يومي</string>
     <string name="focus_limit_add_desc">عند انتهاء الوقت، يُوقَف التطبيق مؤقتًا حتى منتصف الليل</string>
@@ -289,7 +284,6 @@
     <string name="focus_limit_summary">الحد %1$s يوميًا، استُخدم اليوم %2$s</string>
     <string name="focus_limit_reached_today">انتهى وقت اليوم: متوقف مؤقتًا حتى منتصف الليل</string>
     <string name="limit_reached_title">انتهى الوقت لـ %1$s</string>
-    <string name="limit_reached_desc">انتهى حدك اليومي البالغ %1$d دقيقة. التطبيق متوقف مؤقتًا حتى منتصف الليل.</string>
     <string name="focus_friction">إلغاء التجميد مع مهلة</string>
     <string name="focus_friction_apps">تطبيقات تجعلك تنتظر</string>
     <string name="focus_friction_desc">عندما تلغي تجميد أحد هذه التطبيقات في Shelter، يطلب منك الانتظار عشر ثوانٍ أولًا. وقت كافٍ لتغيّر رأيك.</string>
@@ -557,7 +551,6 @@
     <!-- Apps and installing -->
     <string name="apps_intro">إدخال التطبيقات إلى الملف الشخصي للعمل والحفاظ على ترتيبها.</string>
     <string name="apps_new">تطبيقات شخصية جديدة</string>
-    <string name="apps_new_found">تطبيقات جديدة منذ آخر مرة: %1$d</string>
     <string name="apps_new_not_now">ليس الآن</string>
     <string name="apps_ask_new">السؤال عن التطبيقات الجديدة</string>
     <string name="apps_ask_new_desc">عندما تفتح Shelter بعد تثبيت تطبيق، يعرض عليك وضعه في الملف الشخصي للعمل أيضًا</string>
@@ -789,7 +782,6 @@
     <!-- Tile and widget -->
     <string name="tile_mode">وضع Shelter</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">تركيز لمدة %1$d دقيقة</string>
     <string name="chooser_focus_end">إنهاء جلسة التركيز</string>
     <string name="widget_plus_label">حالة Shelter Plus</string>
     <string name="widget_plus_description">وضعك، والتركيز، ووقتك في تطبيقات العمل اليوم، مع أزرار سريعة</string>

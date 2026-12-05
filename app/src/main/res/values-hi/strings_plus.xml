@@ -6,11 +6,9 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">वर्क प्रोफ़ाइल से जुड़ने के लिए एक बार वर्क टैब खोलें।</string>
-    <string name="hub_status_apps">%1$d वर्क ऐप, %2$d फ़्रीज़</string>
     <string name="hub_status_paused">%1$d रुके हुए</string>
     <string name="hub_status_mode">मोड: %1$s</string>
     <string name="hub_status_focus">%1$s तक फ़ोकस सेशन</string>
-    <string name="hub_status_quarantine">क्वारंटीन में %1$d ऐप</string>
     <string name="hub_action_freeze_all">सब फ़्रीज़ करें</string>
     <string name="hub_action_unfreeze_all">सब अनफ़्रीज़ करें</string>
     <string name="hub_action_focus">फ़ोकस</string>
@@ -122,7 +120,6 @@
     <string name="modes_name_hint">जैसे: जिम</string>
     <string name="modes_apps_title">“%1$s” के वर्क ऐप</string>
     <string name="modes_personal_title">“%1$s” के निजी ऐप</string>
-    <string name="modes_personal_count">साथ में %1$d निजी ऐप</string>
     <string name="modes_personal_needs_shizuku">निजी ऐप सिर्फ़ तभी बंद और चालू किए जा सकते हैं जब Shizuku चल रहा हो। वर्क ऐप इसके बिना भी काम करते हैं।</string>
     <string name="modes_scheduled_at">%2$s, %1$s पर चालू होता है</string>
     <string name="modes_kids_on">बच्चों का मोड: Shelter खुद को लॉक कर लेता है, और मोड से बाहर निकलने के लिए आपका फ़िंगरप्रिंट या स्क्रीन लॉक चाहिए</string>
@@ -261,14 +258,12 @@
     <string name="focus_session_stop_desc">पहले ही खत्म करने के लिए टैप करें</string>
     <string name="focus_start_title">कितनी देर फ़ोकस करें</string>
     <string name="focus_for_minutes">%1$d मिनट</string>
-    <string name="focus_started">%1$d ऐप %2$d मिनट के लिए फ़्रीज़ किए गए।</string>
     <string name="focus_nothing_to_freeze">फ़्रीज़ करने के लिए कुछ नहीं है: पहले ऑटो फ़्रीज़ सूची में ऐप जोड़ें (वर्क टैब में किसी ऐप को देर तक दबाएं)।</string>
     <string name="focus_running_title">फ़ोकस सेशन चल रहा है</string>
     <string name="focus_running_desc">%1$s तक।</string>
     <string name="focus_stop">अभी खत्म करें</string>
     <string name="focus_keep">जारी रखें</string>
     <string name="focus_done_title">फ़ोकस सेशन खत्म</string>
-    <string name="focus_done_desc">%1$d ऐप वापस आ गए। बहुत बढ़िया।</string>
     <string name="focus_limits">रोज़ की सीमाएं</string>
     <string name="focus_limit_add">रोज़ की सीमा जोड़ें</string>
     <string name="focus_limit_add_desc">समय खत्म होने पर ऐप आधी रात तक रुका रहता है</string>
@@ -277,7 +272,6 @@
     <string name="focus_limit_summary">सीमा: रोज़ %1$s, आज %2$s इस्तेमाल हुआ</string>
     <string name="focus_limit_reached_today">आज का समय खत्म: आधी रात तक रुका हुआ</string>
     <string name="limit_reached_title">%1$s का समय खत्म</string>
-    <string name="limit_reached_desc">आज के लिए आपकी %1$d मिनट की सीमा खत्म हो गई। ऐप आधी रात तक रुका रहेगा।</string>
     <string name="focus_friction">थोड़ा रुककर अनफ़्रीज़ करें</string>
     <string name="focus_friction_apps">ऐप जो आपको इंतज़ार कराते हैं</string>
     <string name="focus_friction_desc">जब आप Shelter में इनमें से किसी को अनफ़्रीज़ करते हैं, तो यह पहले दस सेकंड इंतज़ार करने को कहता है। मन बदलने के लिए काफ़ी है।</string>
@@ -541,7 +535,6 @@
     <!-- Apps and installing -->
     <string name="apps_intro">वर्क प्रोफ़ाइल में ऐप लाना और उन्हें व्यवस्थित रखना।</string>
     <string name="apps_new">नए निजी ऐप</string>
-    <string name="apps_new_found">पिछली बार देखने के बाद %1$d नए ऐप</string>
     <string name="apps_new_not_now">अभी नहीं</string>
     <string name="apps_ask_new">नए ऐप के बारे में पूछें</string>
     <string name="apps_ask_new_desc">कोई ऐप इंस्टॉल करने के बाद जब आप Shelter खोलते हैं, तो यह उसे वर्क प्रोफ़ाइल में भी डालने का सुझाव देता है</string>
@@ -765,7 +758,6 @@
     <!-- Tile and widget -->
     <string name="tile_mode">Shelter मोड</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">%1$d मिनट के लिए फ़ोकस</string>
     <string name="chooser_focus_end">फ़ोकस सेशन खत्म करें</string>
     <string name="widget_plus_label">Shelter Plus स्थिति</string>
     <string name="widget_plus_description">आपका मोड, फ़ोकस और आज वर्क ऐप में समय, झटपट बटन के साथ</string>

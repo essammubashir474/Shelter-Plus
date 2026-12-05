@@ -198,7 +198,6 @@
     <string name="security_locked">تم قفل الملف الشخصي للعمل</string>
     <string name="security_wipe_after_failures">حذف الملف الشخصي للعمل بعد محاولات فتح خاطئة</string>
     <string name="security_wipe_never">أبدًا</string>
-    <string name="security_wipe_after_n">بعد %d من المحاولات الخاطئة على قفل العمل</string>
     <string name="security_rename_profile">إعادة تسمية الملف الشخصي للعمل</string>
     <string name="security_rename_profile_desc">الاسم الذي يعرضه Android له في الإعدادات.</string>
     <string name="security_rename_profile_hint">الاسم الجديد</string>
@@ -441,8 +440,6 @@
     <string name="automation_api_text">أرسل Intent بالهدف «Activity» إلى الحزمة net.typeblog.shelter، الفئة net.typeblog.shelter.ui.ApiActivity، مع أحد هذه الإجراءات:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(قائمة التجميد التلقائي)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(كل تطبيق ثبّتّه في الملف الشخصي للعمل، عدا لوحة المفاتيح المستخدمة)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (نص): اسم حزمة التطبيق. يقبل UNFREEZE_APP أيضًا \"minutes\" (عدد صحيح) لتجميده مجددًا بعد تلك المدة.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (نص): اسم المجموعة.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">&#x200F;Shelter: التحكم من التطبيقات الأخرى متوقف (الإعدادات، الأتمتة).</string>
     <string name="api_no_such_group">&#x200F;Shelter: لا توجد مجموعة بهذا الاسم.</string>
-    <string name="api_unfrozen">تم إلغاء تجميد التطبيقات: %d</string>
-    <string name="api_frozen">تم تجميد التطبيقات: %d</string>
     <string name="api_screenshot_sync_on">مزامنة لقطات الشاشة مفعّلة</string>
     <string name="api_screenshot_sync_off">مزامنة لقطات الشاشة متوقفة</string>
     <string name="shortcut_freeze_and_lock">تجميد الكل والقفل</string>
@@ -512,7 +509,6 @@
         <item quantity="many">تم حفظ %1$d ملفًا في مجلد «%2$s»</item>
         <item quantity="other">تم حفظ %1$d ملف في مجلد «%2$s»</item>
     </plurals>
-    <string name="transfer_received_partly">تم حفظ %1$d من أصل %2$d. تعذّرت قراءة الملفات الأخرى.</string>
     <plurals name="transfer_delete_failed">
         <item quantity="zero">تعذّر حذف %d ملف أصلي: التطبيق الذي جاءت منه لا يسمح بذلك.</item>
         <item quantity="one">تعذّر حذف ملف أصلي واحد: التطبيق الذي جاء منه لا يسمح بذلك.</item>
@@ -587,7 +583,6 @@
     <string name="tools_dashboard">الملف الشخصي للعمل في لمحة</string>
     <string name="tools_dashboard_desc">التطبيقات، القفل، القيود، الشبكة والمزامنة.</string>
     <string name="dashboard_apps">التطبيقات: %1$d مثبّتة في الملف الشخصي للعمل (بما فيها تطبيقات النظام)، %2$d مجمّدة، %3$d متوقفة مؤقتًا.</string>
-    <string name="dashboard_auto_freeze">قائمة التجميد التلقائي: %1$d من التطبيقات. المجموعات: %2$d.</string>
     <string name="dashboard_lock_unified">القفل: يستخدم الملف الشخصي للعمل قفل شاشة الهاتف.</string>
     <string name="dashboard_lock_separate">القفل: للملف الشخصي للعمل قفل خاص به.</string>
     <string name="dashboard_policies">القيود المغيّرة عن الافتراضي: %1$d. قواعد التجميد التلقائي: %2$d.</string>
@@ -608,7 +603,6 @@
     <string name="tools_import_invalid">هذا ليس ملف إعدادات صدّره Shelter.</string>
     <string name="tools_import_confirm">الإعدادات في هذا الملف تحل محل الإعدادات الحالية، بما فيها القيود على الملف الشخصي للعمل. أقفال Shelter وقفل العمل لا تُمسّ.</string>
     <string name="tools_import_button">استيراد</string>
-    <string name="tools_import_done">تم استيراد الإعدادات: %d</string>
     <string name="tools_export_apps">تصدير قائمة تطبيقات العمل</string>
     <string name="tools_export_apps_desc">ملف نصي بالتطبيقات التي ثبّتّها في الملف الشخصي للعمل، كقائمة تحقق لهاتف جديد. لا يمكن تصدير بيانات التطبيقات.</string>
     <string name="tools_category_help">المساعدة</string>
@@ -745,7 +739,6 @@
         <item quantity="many">كل اختصاراتك الـ %d لا تزال على الشاشة الرئيسية.</item>
         <item quantity="other">كل اختصاراتك الـ %d لا تزال على الشاشة الرئيسية.</item>
     </plurals>
-    <string name="tools_shortcuts_missing">لم يعد %1$d من أصل %2$d من اختصاراتك على الشاشة الرئيسية:</string>
     <string name="tools_shortcuts_restore">إعادتها</string>
     <string name="tools_shortcuts_forget">نسيانها</string>
 

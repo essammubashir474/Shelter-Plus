@@ -204,7 +204,6 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="security_locked">Perfil de trabalho bloqueado</string>
     <string name="security_wipe_after_failures">Excluir o perfil de trabalho após tentativas erradas de desbloqueio</string>
     <string name="security_wipe_never">Nunca</string>
-    <string name="security_wipe_after_n">Após %d tentativas erradas no bloqueio de trabalho</string>
     <string name="security_rename_profile">Renomear o perfil de trabalho</string>
     <string name="security_rename_profile_desc">O nome que o Android mostra para ele nas configurações.</string>
     <string name="security_rename_profile_hint">Novo nome</string>
@@ -417,8 +416,6 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="automation_api_text">Envie uma intent com destino \"Activity\" para o pacote net.typeblog.shelter, classe net.typeblog.shelter.ui.ApiActivity, com uma destas ações:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(a lista de Auto-Suspensão)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(todos os apps que você instalou no perfil de trabalho, exceto o teclado em uso)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (texto): o nome do pacote do app. UNFREEZE_APP também aceita \"minutes\" (número inteiro) para suspendê-lo de novo depois desse tempo.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (texto): o nome do grupo.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: o controle por outros apps está desativado (Configurações, Automação).</string>
     <string name="api_no_such_group">Shelter: não há nenhum grupo com esse nome.</string>
-    <string name="api_unfrozen">%d apps reativados</string>
-    <string name="api_frozen">%d apps suspensos</string>
     <string name="api_screenshot_sync_on">Sincronização de capturas ativada</string>
     <string name="api_screenshot_sync_off">Sincronização de capturas desativada</string>
     <string name="shortcut_freeze_and_lock">Suspender tudo e bloquear</string>
@@ -482,7 +479,6 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
         <item quantity="many">%1$d arquivos salvos na pasta \"%2$s\"</item>
         <item quantity="other">%1$d arquivos salvos na pasta \"%2$s\"</item>
     </plurals>
-    <string name="transfer_received_partly">%1$d de %2$d arquivos salvos. Os outros não puderam ser lidos.</string>
     <plurals name="transfer_delete_failed">
         <item quantity="one">%d original não pôde ser apagado: o app de onde ele veio não permite isso.</item>
         <item quantity="many">%d originais não puderam ser apagados: o app de onde eles vieram não permite isso.</item>
@@ -551,7 +547,6 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="tools_dashboard">O perfil de trabalho em resumo</string>
     <string name="tools_dashboard_desc">Apps, bloqueio, restrições, rede e sincronização.</string>
     <string name="dashboard_apps">Apps: %1$d instalados no perfil de trabalho (incluindo apps do sistema), %2$d suspensos, %3$d pausados.</string>
-    <string name="dashboard_auto_freeze">Lista de Auto-Suspensão: %1$d apps. Grupos: %2$d.</string>
     <string name="dashboard_lock_unified">Bloqueio: o perfil de trabalho usa o bloqueio de tela do celular.</string>
     <string name="dashboard_lock_separate">Bloqueio: o perfil de trabalho tem um bloqueio próprio.</string>
     <string name="dashboard_policies">Restrições alteradas em relação ao padrão: %1$d. Regras de suspensão automática: %2$d.</string>
@@ -572,7 +567,6 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="tools_import_invalid">Este não é um arquivo de configurações exportado pelo Shelter.</string>
     <string name="tools_import_confirm">As configurações deste arquivo substituem as atuais, incluindo as restrições do perfil de trabalho. Os bloqueios do Shelter e o bloqueio de trabalho não são alterados.</string>
     <string name="tools_import_button">Importar</string>
-    <string name="tools_import_done">%d configurações importadas</string>
     <string name="tools_export_apps">Exportar a lista de apps de trabalho</string>
     <string name="tools_export_apps_desc">Um arquivo de texto com os apps que você instalou no perfil de trabalho, como lista de conferência para um celular novo. Os dados dos apps não podem ser exportados.</string>
     <string name="tools_category_help">Ajuda</string>
@@ -697,7 +691,6 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
         <item quantity="many">Todos os %d atalhos ainda estão na tela inicial.</item>
         <item quantity="other">Todos os %d atalhos ainda estão na tela inicial.</item>
     </plurals>
-    <string name="tools_shortcuts_missing">%1$d dos seus %2$d atalhos não estão mais na tela inicial:</string>
     <string name="tools_shortcuts_restore">Recolocá-los</string>
     <string name="tools_shortcuts_forget">Esquecê-los</string>
 

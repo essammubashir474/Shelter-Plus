@@ -153,7 +153,10 @@
     <string name="auto_folders">Work folders</string>
     <string name="auto_folders_desc">A folder of work apps on your home screen, for launchers that have no work tab. Tapping an app unfreezes and opens it.</string>
     <string name="auto_folder_all">All work apps</string>
-    <string name="auto_folder_all_desc">%1$d apps, as of the last time Shelter\'s list was open</string>
+    <plurals name="auto_folder_all_desc_n">
+        <item quantity="one">%1$d app, as of the last time Shelter\'s list was open</item>
+        <item quantity="other">%1$d apps, as of the last time Shelter\'s list was open</item>
+    </plurals>
     <plurals name="auto_folder_count">
         <item quantity="one">%d app</item>
         <item quantity="other">%d apps</item>
@@ -303,7 +306,11 @@
     <string name="auto_cfg_paste">Paste from text</string>
     <string name="auto_cfg_paste_desc">Replaces these settings with ones you copied</string>
     <string name="auto_cfg_paste_none">Copy settings as text first (they look like {\"name\": value}).</string>
-    <string name="auto_cfg_paste_confirm">Replace these settings of %2$s with the %1$d you copied?</string>
+    <!-- %1$d: settings copied (the form follows it), %2$s: the app's name -->
+    <plurals name="auto_cfg_paste_confirm_n">
+        <item quantity="one">Replace this setting of %2$s with the one you copied?</item>
+        <item quantity="other">Replace these settings of %2$s with the %1$d you copied?</item>
+    </plurals>
     <string name="auto_cfg_clear">Clear all</string>
     <string name="auto_cfg_clear_desc">Back to the app\'s own defaults</string>
     <string name="auto_cfg_clear_confirm">Clear every setting Shelter set for %1$s?</string>
@@ -364,10 +371,22 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">Import</string>
     <string name="auto_share_not_code">That is not a Shelter set-up code. Codes start with SHELTER-SETUP:1:</string>
-    <string name="auto_share_is_mode">A mode called \"%1$s\" with %2$d apps. Only the apps you have in your work profile are added.</string>
-    <string name="auto_share_is_folder">A work folder called \"%1$s\" with %2$d apps.</string>
+    <!-- %1$s: the name, %2$d: apps (the form follows it) -->
+    <plurals name="auto_share_is_mode_n">
+        <item quantity="one">A mode called \"%1$s\" with %2$d app. The app is only added if you have it in your work profile.</item>
+        <item quantity="other">A mode called \"%1$s\" with %2$d apps. Only the apps you have in your work profile are added.</item>
+    </plurals>
+    <!-- %1$s: the name, %2$d: apps (the form follows it) -->
+    <plurals name="auto_share_is_folder_n">
+        <item quantity="one">A work folder called \"%1$s\" with %2$d app.</item>
+        <item quantity="other">A work folder called \"%1$s\" with %2$d apps.</item>
+    </plurals>
     <string name="auto_share_is_rule">A rule. It is added paused: look at it in Rules and switch it on.</string>
-    <string name="auto_share_done_mode">Added the mode \"%1$s\" with %2$d of its %3$d apps.</string>
+    <!-- %1$s: the name, %2$d: apps added, %3$d: apps in the code (the form follows %3$d) -->
+    <plurals name="auto_share_done_mode_n">
+        <item quantity="one">Added the mode \"%1$s\" with %2$d of its %3$d app.</item>
+        <item quantity="other">Added the mode \"%1$s\" with %2$d of its %3$d apps.</item>
+    </plurals>
     <string name="auto_share_done_rule">Added the rule, paused. Open Rules to look at it and switch it on.</string>
     <string name="auto_share_done_folder">Added the folder. Put it on the home screen from Work folders.</string>
     <string name="auto_share_code_desc">Scan it with a phone\'s camera, or send or copy the code.</string>

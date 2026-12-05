@@ -134,7 +134,6 @@
     <string name="auto_folders">Робочі папки</string>
     <string name="auto_folders_desc">Папка з робочими програмами на головному екрані — для лаунчерів без робочої вкладки. Якщо торкнутися програми, вона розморозиться й відкриється.</string>
     <string name="auto_folder_all">Усі робочі програми</string>
-    <string name="auto_folder_all_desc">Програм: %1$d, станом на останнє відкриття списку Shelter</string>
     <plurals name="auto_folder_count">
         <item quantity="one">%d програма</item>
         <item quantity="few">%d програми</item>
@@ -283,7 +282,6 @@
     <string name="auto_cfg_paste">Вставити з тексту</string>
     <string name="auto_cfg_paste_desc">Замінює ці налаштування скопійованими</string>
     <string name="auto_cfg_paste_none">Спершу скопіюйте налаштування як текст (вони мають вигляд {\"name\": value}).</string>
-    <string name="auto_cfg_paste_confirm">Замінити ці налаштування %2$s скопійованими (%1$d)?</string>
     <string name="auto_cfg_clear">Очистити все</string>
     <string name="auto_cfg_clear_desc">Повертає стандартні значення програми</string>
     <string name="auto_cfg_clear_confirm">Очистити всі налаштування, які Shelter задав для %1$s?</string>
@@ -346,10 +344,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">Імпортувати</string>
     <string name="auto_share_not_code">Це не код налаштування Shelter. Коди починаються з SHELTER-SETUP:1:</string>
-    <string name="auto_share_is_mode">Режим «%1$s», програм: %2$d. Додаються лише ті програми, які є у вашому робочому профілі.</string>
-    <string name="auto_share_is_folder">Робоча папка «%1$s», програм: %2$d.</string>
     <string name="auto_share_is_rule">Правило. Його буде додано призупиненим: перегляньте його в «Правилах» і ввімкніть.</string>
-    <string name="auto_share_done_mode">Додано режим «%1$s»: програм %2$d з %3$d.</string>
     <string name="auto_share_done_rule">Правило додано призупиненим. Відкрийте «Правила», щоб переглянути його й увімкнути.</string>
     <string name="auto_share_done_folder">Папку додано. Додайте її на головний екран у розділі «Робочі папки».</string>
     <string name="auto_share_code_desc">Відскануйте його камерою телефона або надішліть чи скопіюйте код.</string>

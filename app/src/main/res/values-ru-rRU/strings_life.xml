@@ -72,9 +72,6 @@
     </plurals>
     <string name="life_busy_permission">Shelter читает только время начала и конца событий вашего личного календаря (никогда не названия, места или участников), чтобы показать их как «Занят» в рабочем профиле. Android попросит разрешить доступ к календарю.</string>
     <string name="life_busy_options">Что копировать</string>
-    <string name="life_busy_options_desc">Дней вперёд: %1$d, без событий на весь день</string>
-    <string name="life_busy_options_all_day">Дней вперёд: %1$d, с событиями на весь день</string>
-    <string name="life_busy_days">Дней вперёд: %1$d</string>
     <string name="life_busy_all_day_on">Включать события на весь день</string>
     <string name="life_busy_all_day_off">Пропускать события на весь день</string>
     <string name="life_busy_auto">Обновлять автоматически</string>
@@ -247,7 +244,6 @@
     <string name="life_more_tap">Нажмите, чтобы попросить ещё времени.</string>
     <string name="life_more_tap_page">Нажмите, чтобы дать ещё времени.</string>
     <string name="life_more_title">Ещё время: %1$s</string>
-    <string name="life_more_minutes">ещё %1$d мин</string>
     <plurals name="life_more_opens">
         <item quantity="one">ещё %1$d запуск</item>
         <item quantity="few">ещё %1$d запуска</item>

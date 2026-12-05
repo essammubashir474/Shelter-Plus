@@ -438,6 +438,19 @@ public class Utility {
     // "message" is shown there on success; a %d in it is replaced by the result's count.
     public static boolean runInWorkProfile(Context context, String method, @Nullable android.os.Bundle args,
                                            @Nullable String message) {
+        return runInWorkProfile(context, method, args, message, 0);
+    }
+
+    // The same, with a message that counts: a plurals resource ("%d apps frozen"), filled in with
+    // the result's count, so that one app reads "1 app frozen". Both profiles run the same app,
+    // so the resource id is the same there.
+    public static boolean runInWorkProfileCounted(Context context, String method, @Nullable android.os.Bundle args,
+                                                  @androidx.annotation.PluralsRes int message) {
+        return runInWorkProfile(context, method, args, null, message);
+    }
+
+    private static boolean runInWorkProfile(Context context, String method, @Nullable android.os.Bundle args,
+                                            @Nullable String message, int countedMessage) {
         try {
             Intent intent = new Intent(DummyActivity.RUN_COMMAND);
             transferIntentToProfile(context, intent);
@@ -445,6 +458,7 @@ public class Utility {
             if (args != null) intent.putExtra("args", args);
             attachLink(context, intent);
             if (message != null) intent.putExtra("message", message);
+            if (countedMessage != 0) intent.putExtra("countedMessage", countedMessage);
             if (!(context instanceof android.app.Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
             return true;

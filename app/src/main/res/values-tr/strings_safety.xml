@@ -18,7 +18,6 @@
     <string name="safety_on_since">%1$s tarihinden beri açık</string>
     <string name="safety_status_deletes">İş profilini siler</string>
     <string name="safety_off">Kapalı</string>
-    <string name="safety_days">%1$d gün</string>
     <string name="safety_working">Bir saniye…</string>
     <string name="safety_back_count">Geri gelen uygulamalar: %1$d</string>
 
@@ -34,7 +33,6 @@
     </plurals>
     <string name="safety_hidden_by">Gizlenme nedeni: %1$s (%2$s)</string>
     <string name="safety_hidden_back">Uygulamaları geri getir</string>
-    <string name="safety_hidden_back_desc">%1$d uygulamayı yeniden aktifleştirmek için dokunun</string>
     <string name="safety_hidden_back_short">Güvende olduğunuzda gizlenen uygulamaları aktifleştirir</string>
     <string name="safety_hidden_back_confirm">Bu uygulamalar yeniden aktifleştirilsin mi?\n\n%1$s</string>
 
@@ -91,7 +89,6 @@
     <string name="safety_wipe_yes">Evet, her şeyi sil</string>
     <string name="safety_wipe_panic_confirm">Bağlı panik uygulaması sinyalini gönderdiğinde iş profili ve içindeki her şey (uygulamalar, verileri, fotoğraflar ve dosyalar) başka bir soru sorulmadan hemen silinir. Bu geri alınamaz.</string>
     <string name="safety_wipe_duress_confirm">Zorlama kodu yazıldığında iş profili ve içindeki her şey (uygulamalar, verileri, fotoğraflar ve dosyalar) başka bir soru sorulmadan hemen silinir. Bu geri alınamaz.</string>
-    <string name="safety_wipe_deadman_confirm">Telefonun kilidi %1$d gün boyunca açılmazsa iş profili ve içindeki her şey silinir. Shelter bir gün önce uyarır. Bu geri alınamaz.</string>
 
     <!-- Hırsızlık ve el koyma -->
     <string name="safety_theft">Hırsızlık ve el koyma</string>
@@ -104,7 +101,6 @@
     <string name="safety_theft_usb_desc">Bir bilgisayara veya okuma cihazına giden USB kablosu. Duvar şarj aleti sayılmaz.</string>
     <string name="safety_theft_usb_desc_short">Bilgisayara giden bir kablo. Duvar şarj aleti sayılmaz.</string>
     <string name="safety_theft_unlocks">Çok fazla hatalı kilit açma denemesi</string>
-    <string name="safety_theft_unlocks_n">%1$d hatalı denemeden sonra</string>
     <string name="safety_theft_desc">Hatalı kilit açma denemeleri dışında, yalnızca kilit ekranı açıkken. Hatalı denemeler art arda sayılır: arada başarılı bir kilit açma veya hatalı denemesiz geçen bir saat sayacı sıfırlar. Dinlemek için iş profilinde Shelter\'ın arka plan yardımcısı gerekir (orada bir bildirim gösterir). Pil tasarrufu için uygulamaları kapatan telefonlarda Shelter\'ın arka planda çalışmasına izin verin.</string>
     <string name="safety_reason_sim">SIM kartın çıkarılması</string>
     <string name="safety_reason_airplane">kilitliyken uçak modunun açılması</string>
@@ -115,7 +111,6 @@
     <string name="safety_reason_panic">panik düğmesi</string>
     <string name="safety_reason_panicapp">bir panik uygulamasının sinyali</string>
     <string name="safety_reaction_notice_title">Shelter iş uygulamalarınızı gizledi</string>
-    <string name="safety_reaction_notice_text">%3$d uygulama donduruldu ve iş profili kilitlendi. Neden: %1$s (%2$s). Shelter Plus, Acil durumlar bölümünden geri getirin.</string>
 
     <!-- İzinsiz giriş uyarısı -->
     <string name="safety_intruder">İzinsiz giriş uyarısı</string>
@@ -130,7 +125,6 @@
     <string name="safety_intruder_src_lock">Shelter kilidi: tanımadığı bir parmak izi veya yüz</string>
     <string name="safety_intruder_src_calc">Hesap makinesi: yanlış kod</string>
     <string name="safety_intruder_src_unlock">Yanlış PIN, desen veya şifre (telefon ya da iş profili)</string>
-    <string name="safety_intruder_times">(%1$d kez)</string>
     <string name="safety_intruder_desc">Shelter fotoğraf çekmez. İsterseniz kamera erişimi olan bir otomasyon uygulaması Shelter\'ın \"intruder\" olayına tepki verebilir (otomasyon rehberine bakın).</string>
     <string name="safety_intruder_notice_title">Biri içeri girmeye çalıştı</string>
     <string name="safety_intruder_notice_work">Hatalı kilit açma denemeleri: %1$d, sonuncusu %2$s. Shelter Plus, Acil durumlar bölümüne bakın.</string>
@@ -222,7 +216,6 @@
     <string name="safety_travel_pack_replaces">Bu, %1$s tarihinde paketlenen dosyanın yerini alır. Zaten sildiğiniz bir iş profilinin tek kaydı buysa önce bir kopyasını kaydedin (veya ondan yeniden kurun).</string>
     <string name="safety_travel_exists">Paketlenmiş bir dosya zaten var (%1$s tarihinde paketlendi). Yeniden paketlemek onun yerini alır: bunun için replace=true gönderin.</string>
     <string name="safety_travel_pack_go">Parola seç</string>
-    <string name="safety_travel_packed_done">Paketlendi: %1$d uygulama ve Shelter\'ın ayarları.\n\nSıradaki: ihtiyacınız olan dosyaları dışarı kopyalayın, ardından iş profilini silin.</string>
     <string name="safety_travel_save_copy">Kopya kaydet</string>
     <string name="safety_travel_saved">Kopya kaydedildi</string>
     <string name="safety_travel_delete_profile">İş profilini sil</string>

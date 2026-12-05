@@ -22,10 +22,8 @@
     <!-- ফিল্টার তালিকা -->
     <string name="netx_lists">ফিল্টার তালিকা</string>
     <string name="netx_lists_choose">তালিকা বাছুন</string>
-    <string name="netx_lists_summary">%1$s। সব মিলিয়ে প্রায় %2$dটি ডোমেইন।</string>
     <string name="netx_lists_none">কোনো তালিকা বাছা হয়নি: ফিল্টার শুধু আপনার নিজের ব্লক করা নামগুলো ব্লক করে।</string>
     <string name="netx_lists_not_yet">(এখনও ডাউনলোড হয়নি)</string>
-    <string name="netx_lists_about_count">(প্রায় %1$dটি ডোমেইন)</string>
     <string name="netx_lists_update">তালিকা ডাউনলোড করুন</string>
     <string name="netx_lists_update_desc">বাছাই করা তালিকার নতুন সংস্করণ আনুন</string>
     <string name="netx_lists_updating">এখন ডাউনলোড হচ্ছে…</string>
@@ -39,7 +37,6 @@
         <item quantity="one">Shelter %2$s থেকে %1$dটি তালিকা ডাউনলোড করে। শুধু তালিকাটি আনা হয়; আপনার সম্পর্কে কিছুই পাঠানো হয় না।</item>
         <item quantity="other">Shelter %2$s থেকে %1$dটি তালিকা ডাউনলোড করে। শুধু তালিকাগুলো আনা হয়; আপনার সম্পর্কে কিছুই পাঠানো হয় না।</item>
     </plurals>
-    <string name="netx_lists_download_size">সেটি মোটামুটি %1$dটি ডোমেইন।</string>
     <string name="netx_lists_started">ডাউনলোড হচ্ছে। তালিকা তৈরি হলে Shelter আপনাকে জানাবে।</string>
     <string name="netx_lists_running">একটি ডাউনলোড আগে থেকেই চলছে।</string>
     <string name="netx_lists_none_chosen">বাছাই করা কোনো তালিকা ডাউনলোড করার দরকার নেই।</string>
@@ -95,7 +92,6 @@
     <string name="netx_dns_use">ব্যবহার করুন</string>
     <string name="netx_dns_strict">এনক্রিপ্ট ছাড়া DNS-এ কখনও ফিরবে না</string>
     <string name="netx_dns_strict_desc">এনক্রিপ্ট করা সার্ভারে পৌঁছানো না গেলে লুকআপ আপনার নেটওয়ার্কের DNS-এ না গিয়ে ব্যর্থ হয়</string>
-    <string name="netx_dns_stats">শেষ পরিবর্তনের পর থেকে: %1$dটি লুকআপের উত্তর এসেছে, %2$dটি ব্যর্থ।</string>
     <string name="netx_dns_last_error">শেষ সমস্যা: %1$s</string>
     <!-- এনক্রিপ্ট করা DNS-এর শেষ সমস্যায় "HTTP 505: "-এর পরে দেখানো হয় -->
     <string name="netx_dns_error_http2">সার্ভারটি শুধু HTTP/2 নেয়, যা Shelter এখানে ব্যবহার করতে পারে না</string>

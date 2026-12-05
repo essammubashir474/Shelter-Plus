@@ -218,7 +218,6 @@
     <string name="security_locked">Рабочий профиль заблокирован</string>
     <string name="security_wipe_after_failures">Удалять рабочий профиль после неверных попыток разблокировки</string>
     <string name="security_wipe_never">Никогда</string>
-    <string name="security_wipe_after_n">После %d неверных попыток разблокировки рабочего профиля</string>
     <string name="security_rename_profile">Переименовать рабочий профиль</string>
     <string name="security_rename_profile_desc">Название, которое Android показывает для него в настройках.</string>
     <string name="security_rename_profile_hint">Новое название</string>
@@ -441,8 +440,6 @@
     <string name="automation_api_text">Отправьте интент с целью «Activity» в пакет net.typeblog.shelter, класс net.typeblog.shelter.ui.ApiActivity, с одним из этих действий:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(список автозаморозки)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(все приложения, установленные вами в рабочий профиль, кроме используемой клавиатуры)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra «package» (текст): имя пакета приложения. UNFREEZE_APP также принимает «minutes» (целое число), чтобы снова заморозить приложение через это время.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra «group» (текст): название группы.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: управление другими приложениями выключено (Настройки, Автоматизация).</string>
     <string name="api_no_such_group">Shelter: группы с таким названием нет.</string>
-    <string name="api_unfrozen">Разморожено приложений: %d</string>
-    <string name="api_frozen">Заморожено приложений: %d</string>
     <string name="api_screenshot_sync_on">Синхронизация скриншотов включена</string>
     <string name="api_screenshot_sync_off">Синхронизация скриншотов выключена</string>
     <string name="shortcut_freeze_and_lock">Заморозить всё и заблокировать</string>
@@ -508,7 +505,6 @@
         <item quantity="many">%1$d файлов сохранено в папке «%2$s»</item>
         <item quantity="other">%1$d файла сохранено в папке «%2$s»</item>
     </plurals>
-    <string name="transfer_received_partly">Сохранено файлов: %1$d из %2$d. Остальные не удалось прочитать.</string>
     <plurals name="transfer_delete_failed">
         <item quantity="one">%d оригинал не удалось удалить: приложение, из которого он получен, этого не позволяет.</item>
         <item quantity="few">%d оригинала не удалось удалить: приложение, из которого они получены, этого не позволяет.</item>
@@ -579,7 +575,6 @@
     <string name="tools_dashboard">Рабочий профиль: краткий обзор</string>
     <string name="tools_dashboard_desc">Приложения, блокировка, ограничения, сеть и синхронизация.</string>
     <string name="dashboard_apps">Приложения: установлено в рабочем профиле — %1$d (включая системные), заморожено — %2$d, приостановлено — %3$d.</string>
-    <string name="dashboard_auto_freeze">Список автозаморозки: приложений — %1$d. Групп: %2$d.</string>
     <string name="dashboard_lock_unified">Блокировка: рабочий профиль использует блокировку экрана телефона.</string>
     <string name="dashboard_lock_separate">Блокировка: у рабочего профиля своя блокировка.</string>
     <string name="dashboard_policies">Ограничений изменено по сравнению со стандартными: %1$d. Правил автоматической заморозки: %2$d.</string>
@@ -600,7 +595,6 @@
     <string name="tools_import_invalid">Это не файл настроек, экспортированный Shelter.</string>
     <string name="tools_import_confirm">Настройки из этого файла заменят текущие, включая ограничения рабочего профиля. Блокировка Shelter и блокировка рабочего профиля не затрагиваются.</string>
     <string name="tools_import_button">Импортировать</string>
-    <string name="tools_import_done">Импортировано настроек: %d</string>
     <string name="tools_export_apps">Экспортировать список рабочих приложений</string>
     <string name="tools_export_apps_desc">Текстовый файл с приложениями, установленными вами в рабочий профиль, — как список для нового телефона. Данные приложений экспортировать нельзя.</string>
     <string name="tools_category_help">Помощь</string>
@@ -729,7 +723,6 @@
         <item quantity="many">Все %d ярлыков по-прежнему на главном экране.</item>
         <item quantity="other">Все %d ярлыка по-прежнему на главном экране.</item>
     </plurals>
-    <string name="tools_shortcuts_missing">Ярлыков пропало с главного экрана: %1$d из %2$d:</string>
     <string name="tools_shortcuts_restore">Вернуть их</string>
     <string name="tools_shortcuts_forget">Забыть их</string>
 

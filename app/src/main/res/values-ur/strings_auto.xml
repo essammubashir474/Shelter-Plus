@@ -124,7 +124,6 @@
     <string name="auto_folders">دفتری فولڈرز</string>
     <string name="auto_folders_desc">آپ کی ہوم اسکرین پر دفتری ایپس کا ایک فولڈر، ان لانچرز کے لیے جن میں دفتری ٹیب نہیں ہوتا۔ کسی ایپ پر ٹیپ کرنے سے وہ غیر منجمد ہو کر کھل جاتی ہے۔</string>
     <string name="auto_folder_all">تمام دفتری ایپس</string>
-    <string name="auto_folder_all_desc">%1$d ایپس، اس وقت کے مطابق جب Shelter کی فہرست آخری بار کھلی تھی</string>
     <plurals name="auto_folder_count">
         <item quantity="one">%d ایپ</item>
         <item quantity="other">%d ایپس</item>
@@ -263,7 +262,6 @@
     <string name="auto_cfg_paste">ٹیکسٹ سے پیسٹ کریں</string>
     <string name="auto_cfg_paste_desc">ان ترتیبات کو آپ کی کاپی کی ہوئی ترتیبات سے بدل دیتا ہے</string>
     <string name="auto_cfg_paste_none">پہلے ترتیبات کو ٹیکسٹ کے طور پر کاپی کریں (وہ {\"name\": value} جیسی دکھتی ہیں)۔</string>
-    <string name="auto_cfg_paste_confirm">کیا %2$s کی یہ ترتیبات آپ کی کاپی کی ہوئی %1$d ترتیبات سے بدل دیں؟</string>
     <string name="auto_cfg_clear">سب صاف کریں</string>
     <string name="auto_cfg_clear_desc">ایپ کی اپنی ڈیفالٹ ترتیبات پر واپس</string>
     <string name="auto_cfg_clear_confirm">کیا Shelter نے %1$s کے لیے جو بھی ترتیب سیٹ کی، وہ سب صاف کریں؟</string>
@@ -322,10 +320,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">امپورٹ کریں</string>
     <string name="auto_share_not_code">یہ Shelter کا سیٹ اپ کوڈ نہیں ہے۔ کوڈز SHELTER-SETUP:1: سے شروع ہوتے ہیں۔</string>
-    <string name="auto_share_is_mode">ایک موڈ جس کا نام “%1$s” ہے، %2$d ایپس کے ساتھ۔ صرف وہ ایپس شامل ہوتی ہیں جو آپ کی دفتری پروفائل میں ہیں۔</string>
-    <string name="auto_share_is_folder">ایک دفتری فولڈر جس کا نام “%1$s” ہے، %2$d ایپس کے ساتھ۔</string>
     <string name="auto_share_is_rule">ایک اصول۔ یہ موقوف حالت میں شامل ہوتا ہے: اسے “اصول” میں دیکھیں اور آن کریں۔</string>
-    <string name="auto_share_done_mode">موڈ “%1$s” شامل ہو گیا، اس کی %3$d میں سے %2$d ایپس کے ساتھ۔</string>
     <string name="auto_share_done_rule">اصول موقوف حالت میں شامل ہو گیا۔ اسے دیکھنے اور آن کرنے کے لیے “اصول” کھولیں۔</string>
     <string name="auto_share_done_folder">فولڈر شامل ہو گیا۔ اسے “دفتری فولڈرز” سے ہوم اسکرین پر رکھیں۔</string>
     <string name="auto_share_code_desc">اسے کسی فون کے کیمرے سے اسکین کریں، یا کوڈ بھیجیں یا کاپی کریں۔</string>

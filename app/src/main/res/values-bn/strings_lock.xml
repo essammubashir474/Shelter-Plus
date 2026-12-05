@@ -174,7 +174,6 @@
     <string name="lockplus_rec_err_short">নতুন PIN-এ অন্তত ৪টি অক্ষর লাগে।</string>
     <string name="lockplus_rec_err_format">রিকভারি কোডে অক্ষর ও অঙ্ক মিলিয়ে ২০টি ঘর থাকে।</string>
     <string name="lockplus_rec_err_wrong">এটি সঠিক রিকভারি কোড নয়।</string>
-    <string name="lockplus_rec_err_wait">অনেকবার ভুল কোড দেওয়া হয়েছে। %1$d সেকেন্ড পরে আবার চেষ্টা করুন।</string>
     <string name="lockplus_rec_err_none">এই অফিস প্রোফাইলে কোনো রিকভারি কোড সেট আপ করা নেই।</string>
     <string name="lockplus_rec_err_inactive">রিকভারি কোডটি কখনও চালু হয়নি: এটি বানানোর পর অফিস PIN দেওয়া হয়নি। এটি ব্যবহার করা যাবে না।</string>
     <string name="lockplus_rec_err_rejected">Android নতুন PIN গ্রহণ করেনি।</string>
