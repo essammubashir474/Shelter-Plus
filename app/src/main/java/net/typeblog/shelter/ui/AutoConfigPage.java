@@ -402,7 +402,8 @@ public class AutoConfigPage extends PlusPage {
             message(getString(R.string.auto_cfg_paste), getString(R.string.auto_cfg_paste_none));
             return;
         }
-        confirm(getString(R.string.auto_cfg_paste), getString(R.string.auto_cfg_paste_confirm, values.length(), mLabel),
+        confirm(getString(R.string.auto_cfg_paste), getResources().getQuantityString(R.plurals.auto_cfg_paste_confirm_n,
+                        values.length(), values.length(), mLabel),
                 getString(R.string.auto_cfg_apply), () -> setValues(values, false));
     }
 }

@@ -115,7 +115,7 @@ public class ModesPage extends PlusPage {
             parts.add(labels(apps, modeApps, 4));
             String[] personal = m.getStringArray("personal");
             if (personal != null && personal.length > 0) {
-                parts.add(getString(R.string.modes_personal_count, personal.length));
+                parts.add(getResources().getQuantityString(R.plurals.modes_personal_count_n, personal.length, personal.length));
             }
             if (m.getInt("minute", -1) >= 0) {
                 parts.add(getString(R.string.modes_scheduled_at, timeOfDay(m.getInt("minute")),

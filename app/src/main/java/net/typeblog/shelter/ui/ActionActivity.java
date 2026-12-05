@@ -240,11 +240,11 @@ public class ActionActivity extends Activity {
                 sent = run(ServiceCommands.FREEZE_AND_LOCK, args, null);
             }
         } else if (UNFREEZE_ALL.equals(action)) {
-            sent = run(ServiceCommands.UNFREEZE_ALL, null, getString(R.string.api_unfrozen));
+            sent = Utility.runInWorkProfileCounted(this, ServiceCommands.UNFREEZE_ALL, null, R.plurals.batch_unfrozen);
         } else if (FREEZE_EVERYTHING.equals(action)) {
             args.putBoolean("all", true);
             args.putBoolean("frozen", true);
-            sent = run(ServiceCommands.FREEZE_SCOPE, args, getString(R.string.api_frozen));
+            sent = Utility.runInWorkProfileCounted(this, ServiceCommands.FREEZE_SCOPE, args, R.plurals.batch_frozen);
         } else if (LOCK.equals(action)) {
             sent = run(ServiceCommands.LOCK_NOW, null, null);
         } else if (FREEZE_APP.equals(action) || UNFREEZE_APP.equals(action)) {

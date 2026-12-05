@@ -178,7 +178,6 @@
     <string name="lockplus_rec_err_short">يحتاج رمز PIN الجديد إلى 4 أحرف على الأقل.</string>
     <string name="lockplus_rec_err_format">يتكوّن رمز الاسترداد من 20 حرفًا ورقمًا.</string>
     <string name="lockplus_rec_err_wrong">هذا ليس رمز الاسترداد الصحيح.</string>
-    <string name="lockplus_rec_err_wait">رموز خاطئة كثيرة. حاول مجددًا بعد %1$d ثانية.</string>
     <string name="lockplus_rec_err_none">لم يُعدّ أي رمز استرداد في هذا الملف الشخصي للعمل.</string>
     <string name="lockplus_rec_err_inactive">لم يُفعَّل رمز الاسترداد أبدًا: لم يُكتب رمز PIN للعمل بعد إنشائه. لا يمكن استخدامه.</string>
     <string name="lockplus_rec_err_rejected">لم يقبل Android رمز PIN الجديد.</string>

@@ -22,10 +22,8 @@
     <!-- 过滤列表 -->
     <string name="netx_lists">过滤列表</string>
     <string name="netx_lists_choose">选择列表</string>
-    <string name="netx_lists_summary">%1$s。共约 %2$d 个域名。</string>
     <string name="netx_lists_none">未选择列表：过滤只会拦截你自己拦截的域名。</string>
     <string name="netx_lists_not_yet">（尚未下载）</string>
-    <string name="netx_lists_about_count">（约 %1$d 个域名）</string>
     <string name="netx_lists_update">下载列表</string>
     <string name="netx_lists_update_desc">获取所选列表的最新版本</string>
     <string name="netx_lists_updating">正在下载…</string>
@@ -38,7 +36,6 @@
     <plurals name="netx_lists_download_confirm">
         <item quantity="other">Shelter 会从 %2$s 下载 %1$d 个列表。只获取列表，不会发送任何关于你的信息。</item>
     </plurals>
-    <string name="netx_lists_download_size">大约 %1$d 个域名。</string>
     <string name="netx_lists_started">正在下载。列表准备好后，Shelter 会通知你。</string>
     <string name="netx_lists_running">已经有下载正在进行。</string>
     <string name="netx_lists_none_chosen">所选列表都不需要下载。</string>
@@ -93,7 +90,6 @@
     <string name="netx_dns_use">使用</string>
     <string name="netx_dns_strict">绝不回退到未加密的 DNS</string>
     <string name="netx_dns_strict_desc">如果无法连接加密服务器，查询会直接失败，而不是改用你所在网络的 DNS</string>
-    <string name="netx_dns_stats">自上次更改以来：已应答 %1$d 次查询，失败 %2$d 次。</string>
     <string name="netx_dns_last_error">上次出现的问题：%1$s</string>
     <string name="netx_dns_error_http2">服务器只接受 HTTP/2，而 Shelter 在这里无法使用它</string>
     <string name="netx_dns_error_address">地址有误：%1$s</string>

@@ -17,7 +17,6 @@
     <string name="safety_on_since">Aktif sejak %1$s</string>
     <string name="safety_status_deletes">Menghapus profil kerja</string>
     <string name="safety_off">Nonaktif</string>
-    <string name="safety_days">%1$d hari</string>
     <string name="safety_working">Sebentar…</string>
     <string name="safety_back_count">Aplikasi kembali: %1$d</string>
 
@@ -32,7 +31,6 @@
     </plurals>
     <string name="safety_hidden_by">Disembunyikan setelah %1$s (%2$s)</string>
     <string name="safety_hidden_back">Kembalikan aplikasinya</string>
-    <string name="safety_hidden_back_desc">Ketuk untuk mencairkan %1$d aplikasi lagi</string>
     <string name="safety_hidden_back_short">Mencairkan aplikasi yang disembunyikan setelah Anda aman</string>
     <string name="safety_hidden_back_confirm">Cairkan aplikasi ini lagi?\n\n%1$s</string>
 
@@ -89,7 +87,6 @@
     <string name="safety_wipe_yes">Ya, hapus semuanya</string>
     <string name="safety_wipe_panic_confirm">Saat aplikasi panik yang terhubung mengirim sinyalnya, profil kerja beserta semua isinya (aplikasi, datanya, foto, dan file) akan langsung dihapus, tanpa pertanyaan lagi. Ini tidak bisa diurungkan.</string>
     <string name="safety_wipe_duress_confirm">Saat kode paksaan diketik, profil kerja beserta semua isinya (aplikasi, datanya, foto, dan file) akan langsung dihapus, tanpa pertanyaan lagi. Ini tidak bisa diurungkan.</string>
-    <string name="safety_wipe_deadman_confirm">Jika kunci ponsel tidak dibuka selama %1$d hari, profil kerja beserta semua isinya akan dihapus. Shelter memperingatkan sehari sebelumnya. Ini tidak bisa diurungkan.</string>
 
     <!-- Pencurian dan penyitaan -->
     <string name="safety_theft">Pencurian dan penyitaan</string>
@@ -102,7 +99,6 @@
     <string name="safety_theft_usb_desc">Kabel USB ke komputer atau alat pembaca. Pengisi daya dinding tidak dihitung.</string>
     <string name="safety_theft_usb_desc_short">Kabel ke komputer. Pengisi daya dinding tidak dihitung.</string>
     <string name="safety_theft_unlocks">Terlalu banyak salah buka kunci</string>
-    <string name="safety_theft_unlocks_n">Setelah %1$d kali salah</string>
     <string name="safety_theft_desc">Hanya selama layar kunci tampil, kecuali salah buka kunci. Salah buka kunci dihitung berturut-turut: buka kunci di antaranya, atau satu jam tanpa percobaan salah, memulai hitungan dari awal. Pemantauan memerlukan pembantu latar belakang Shelter di profil kerja (yang menampilkan notifikasi di sana). Di ponsel yang menutup aplikasi untuk menghemat baterai, izinkan Shelter berjalan di latar belakang.</string>
     <string name="safety_reason_sim">kartu SIM dilepas</string>
     <string name="safety_reason_airplane">mode pesawat diaktifkan saat terkunci</string>
@@ -113,7 +109,6 @@
     <string name="safety_reason_panic">tombol panik</string>
     <string name="safety_reason_panicapp">sinyal aplikasi panik</string>
     <string name="safety_reaction_notice_title">Shelter menyembunyikan aplikasi kerja Anda</string>
-    <string name="safety_reaction_notice_text">Setelah %1$s (%2$s), %3$d aplikasi dibekukan dan profil kerja dikunci. Kembalikan di Shelter Plus, Darurat.</string>
 
     <!-- Peringatan penyusup -->
     <string name="safety_intruder">Peringatan penyusup</string>
@@ -128,7 +123,6 @@
     <string name="safety_intruder_src_lock">Kunci Shelter: sidik jari atau wajah yang tidak dikenali</string>
     <string name="safety_intruder_src_calc">Kalkulator: kode salah</string>
     <string name="safety_intruder_src_unlock">PIN, pola, atau sandi salah (ponsel atau profil kerja)</string>
-    <string name="safety_intruder_times">(%1$d kali)</string>
     <string name="safety_intruder_desc">Shelter tidak mengambil foto. Jika Anda ingin foto, aplikasi otomatisasi dengan akses kamera bisa bereaksi pada peristiwa \"intruder\" dari Shelter (lihat panduan otomatisasi).</string>
     <string name="safety_intruder_notice_title">Ada yang mencoba masuk</string>
     <string name="safety_intruder_notice_work">Percobaan buka kunci yang salah: %1$d, terakhir %2$s. Lihat Shelter Plus, Darurat.</string>
@@ -219,7 +213,6 @@
     <string name="safety_travel_pack_replaces">Ini menggantikan file yang dikemas pada %1$s. Jika itu satu-satunya catatan profil kerja yang sudah Anda hapus, simpan salinannya dulu (atau bangun ulang darinya).</string>
     <string name="safety_travel_exists">Sudah ada file kemasan (dikemas pada %1$s). Mengemas lagi akan menggantikannya: kirim replace=true untuk melakukannya.</string>
     <string name="safety_travel_pack_go">Pilih frasa sandi</string>
-    <string name="safety_travel_packed_done">Dikemas: %1$d aplikasi dan setelan Shelter.\n\nBerikutnya: salin file yang Anda perlukan, lalu hapus profil kerja.</string>
     <string name="safety_travel_save_copy">Simpan salinan</string>
     <string name="safety_travel_saved">Salinan disimpan</string>
     <string name="safety_travel_delete_profile">Hapus profil kerja</string>

@@ -126,8 +126,9 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
         StringBuilder text = new StringBuilder();
         text.append(getString(R.string.dashboard_apps, status.getInt("installed"),
                 status.getInt("frozen"), status.getInt("suspended"))).append("\n\n");
-        text.append(getString(R.string.dashboard_auto_freeze, LocalStorageManager.getInstance()
-                        .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE).length,
+        int autoFreeze = LocalStorageManager.getInstance()
+                .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE).length;
+        text.append(getResources().getQuantityString(R.plurals.dashboard_auto_freeze_n, autoFreeze, autoFreeze,
                 net.typeblog.shelter.util.AppGroups.names().length)).append("\n\n");
         text.append(getString(status.getBoolean("unifiedLock", true)
                 ? R.string.dashboard_lock_unified : R.string.dashboard_lock_separate)).append("\n\n");
@@ -190,7 +191,7 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
         }
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.tools_shortcuts)
-                .setMessage(getString(R.string.tools_shortcuts_missing, missing.size(), total)
+                .setMessage(getResources().getQuantityString(R.plurals.tools_shortcuts_missing_n, missing.size(), missing.size())
                         + System.lineSeparator() + names)
                 .setPositiveButton(R.string.tools_shortcuts_restore, (dialog, which) ->
                         net.typeblog.shelter.util.ShortcutKeeper.recreate(requireContext(), missing))
@@ -385,7 +386,7 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
             entries.putBoolean("links",
                     LocalStorageManager.getInstance().getBoolean(Utility.PREF_LINK_ENTRY, false));
             call(ServiceCommands.SET_TRANSFER_ENTRIES, entries, false);
-            toast(getString(R.string.tools_import_done, count));
+            toast(getResources().getQuantityString(R.plurals.tools_import_done_n, count, count));
         } catch (Exception e) {
             DebugLog.e("Could not import the settings", e);
             toast(getString(R.string.command_failed, e.toString()));

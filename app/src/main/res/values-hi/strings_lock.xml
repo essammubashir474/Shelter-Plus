@@ -174,7 +174,6 @@
     <string name="lockplus_rec_err_short">नए PIN में कम से कम 4 कैरेक्टर होने चाहिए।</string>
     <string name="lockplus_rec_err_format">रिकवरी कोड में 20 अक्षर और अंक होते हैं।</string>
     <string name="lockplus_rec_err_wrong">यह सही रिकवरी कोड नहीं है।</string>
-    <string name="lockplus_rec_err_wait">बहुत सारे गलत कोड। %1$d सेकंड बाद फिर कोशिश करें।</string>
     <string name="lockplus_rec_err_none">इस वर्क प्रोफ़ाइल में कोई रिकवरी कोड सेट नहीं है।</string>
     <string name="lockplus_rec_err_inactive">रिकवरी कोड कभी चालू ही नहीं हुआ: बनने के बाद वर्क PIN टाइप नहीं किया गया। इसे इस्तेमाल नहीं किया जा सकता।</string>
     <string name="lockplus_rec_err_rejected">Android ने नया PIN स्वीकार नहीं किया।</string>

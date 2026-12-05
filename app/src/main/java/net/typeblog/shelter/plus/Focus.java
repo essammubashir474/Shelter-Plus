@@ -274,7 +274,7 @@ public final class Focus {
                 // Kept after a tap: a cancelled or refused request can be asked again from it
                 PlusNotify.postKept(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
                         context.getString(R.string.limit_reached_title, Plus.label(context, pkg)),
-                        context.getString(R.string.limit_reached_desc, e.getValue()) + "\n"
+                        context.getResources().getQuantityString(R.plurals.limit_reached_desc_n, e.getValue(), e.getValue()) + "\n"
                                 + context.getString(R.string.life_more_tap),
                         askForMore(context, pkg, false));
             }
@@ -515,7 +515,7 @@ public final class Focus {
         Plus.cancelAlarm(context, Plus.alarmIntent(context, ACTION_FOCUS_END, null, 0));
         if (finished) {
             PlusNotify.post(context, PlusNotify.ID_FOCUS, context.getString(R.string.focus_done_title),
-                    context.getString(R.string.focus_done_desc, frozen.size()), null);
+                    context.getResources().getQuantityString(R.plurals.focus_done_desc_n, frozen.size(), frozen.size()), null);
         }
         DebugLog.d("Focus: session ended, " + frozen.size() + " app(s) back");
         PlusConditions.changed(context);

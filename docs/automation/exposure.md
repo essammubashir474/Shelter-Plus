@@ -276,7 +276,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `plus.calendarHide`
 
-Android 10+: no personal app may show events of the work calendar any more. (To allow single apps again, use `setCalendarAllowed` from the main guide.) If the sharing keeper of the Set-up and trust page is on, it keeps this as your new choice instead of putting the old calendar sharing back.
+Android 10+: no personal app may show events of the work calendar any more. (To allow single apps again, use `setCalendarAllowed` from the main guide.) If the sharing keeper of the Set-up guide page is on, it keeps this as your new choice instead of putting the old calendar sharing back.
 
 **Arguments:** none.
 **Returns:** nothing besides `ok`.

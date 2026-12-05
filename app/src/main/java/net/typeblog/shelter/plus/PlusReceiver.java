@@ -30,6 +30,9 @@ public class PlusReceiver extends BroadcastReceiver {
         String action = intent.getAction();
         if (action == null) return;
         try {
+            // Work profile: any alarm is a chance to see whether the work notification listener
+            // went deaf (at most every 30 minutes, only while it is wanted)
+            WorkNotificationService.rebindIfDeafNowAndThen(context);
             if (ACTION_COPY_CODE.equals(action)) {
                 CodeRelay.copy(context, intent.getStringExtra("code"));
                 return;

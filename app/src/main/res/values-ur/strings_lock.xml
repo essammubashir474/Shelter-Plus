@@ -174,7 +174,6 @@
     <string name="lockplus_rec_err_short">نئے PIN میں کم از کم 4 حروف ہونے چاہییں۔</string>
     <string name="lockplus_rec_err_format">ریکوری کوڈ میں 20 حروف اور ہندسے ہوتے ہیں۔</string>
     <string name="lockplus_rec_err_wrong">یہ صحیح ریکوری کوڈ نہیں ہے۔</string>
-    <string name="lockplus_rec_err_wait">بہت زیادہ غلط کوڈ۔ %1$d سیکنڈ بعد دوبارہ کوشش کریں۔</string>
     <string name="lockplus_rec_err_none">اس دفتری پروفائل میں کوئی ریکوری کوڈ سیٹ اپ نہیں ہے۔</string>
     <string name="lockplus_rec_err_inactive">ریکوری کوڈ کبھی آن نہیں ہوا: اسے بنانے کے بعد دفتری PIN نہیں ڈالا گیا۔ یہ استعمال نہیں ہو سکتا۔</string>
     <string name="lockplus_rec_err_rejected">نیا PIN Android نے قبول نہیں کیا۔</string>

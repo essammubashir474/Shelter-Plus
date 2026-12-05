@@ -1,6 +1,6 @@
-# Safety commands (FeatSafety)
+# Emergencies commands (FeatSafety)
 
-Shelter Plus, **Safety**: for the moments the phone is in someone else's hands. Border and protest mode, the panic button, theft and seizure triggers, the intruder alert, the duress code, repair-shop mode, hiding again, the dial code, travel mode, the dead-man's switch and the cover name.
+Shelter Plus, **Emergencies** (formerly "Safety", hence the command names `plus.safety…`): for the moments the phone is in someone else's hands. Border and protest mode, the panic button, theft and seizure triggers, the intruder alert, the duress code, repair-shop mode, hiding again, the dial code, travel mode, "If I don't unlock for days" and the cover name.
 
 Everything here is reached the same way as the rest of the automation API (see [../AUTOMATION.md](../AUTOMATION.md)): an activity intent `net.typeblog.shelter.api.COMMAND` to `net.typeblog.shelter/.ui.CommandActivity` with the extra `command`, answered by the broadcast `net.typeblog.shelter.api.RESULT`. Commands without a `main.` prefix run in the work profile; `main.` commands are answered by the personal side.
 
@@ -19,7 +19,7 @@ Notes on arguments:
 
 | Command | What it does | Access |
 |---|---|---|
-| [`plus.safety`](#plussafety) | Everything about Safety in the work profile | normal |
+| [`plus.safety`](#plussafety) | Everything about Emergencies in the work profile | normal |
 | [`plus.safetyApps`](#plussafetyapps) | Which apps an emergency hides | normal with an empty list (every app), else delete/expose |
 | [`plus.safetyRestore`](#plussafetyrestore) | Unfreeze what an emergency hid | delete/expose, app lock |
 | [`plus.panic`](#pluspanic) | Hide the apps and lock now | normal |
@@ -28,12 +28,12 @@ Notes on arguments:
 | [`plus.repairStart`](#plusrepairstart) | Start repair-shop mode | normal |
 | [`plus.repairEnd`](#plusrepairend) | End repair-shop mode | delete/expose, app lock |
 | [`plus.theft`](#plustheft) | Theft and seizure triggers | normal when it only switches triggers on, else delete/expose |
-| [`plus.deadman`](#plusdeadman) | Dead-man's switch | delete/expose |
+| [`plus.deadman`](#plusdeadman) | "If I don't unlock for days" | delete/expose |
 | [`plus.intruder`](#plusintruder) | Note wrong unlocks of the work lock / phone | normal with `on=true`, else delete/expose |
 | [`plus.intruderClear`](#plusintruderclear) | Forget the noted wrong unlocks | delete/expose |
 | [`plus.coverName`](#pluscovername) | The organisation name Android shows | normal |
 | [`plus.hideAgain`](#plushideagain) | Apps frozen right after they are left | delete/expose |
-| [`main.safety`](#mainsafety) | Everything about Safety on the personal side | normal |
+| [`main.safety`](#mainsafety) | Everything about Emergencies on the personal side | normal |
 | [`main.intruder`](#mainintruder) | Note failed attempts at Shelter's lock and calculator | normal with `on=true`, else delete/expose |
 | [`main.intruderClear`](#mainintruderclear) | Forget them | delete/expose |
 | [`main.duress`](#mainduress) | Duress code of the calculator | delete/expose |
@@ -51,7 +51,7 @@ Notes on arguments:
 
 #### `plus.safety`
 
-Everything Safety knows in the work profile.
+Everything the Emergencies page knows in the work profile.
 
 No arguments.
 
@@ -64,7 +64,7 @@ No arguments.
 `deadmanDays` (whole number, 0 = off), `deadmanWipe` (boolean), `lastSeen` (time of the last unlock Shelter noticed),
 `intruder` (boolean), `intruders` (text: a JSON array of `{"t": time, "src": "unlock", "n": count}`),
 `coverName` (text), `hideAgain` (package list), `usageAccess` (boolean: Shelter has usage access in the work profile),
-`separateLock` (boolean: the work profile has its own lock; Android 9+ only), `coldLock` (boolean: Android 8+, the lock can drop the storage key).
+`separateLock` (boolean: the work profile has its own lock; Android 9+ only), `coldLock` (boolean: Android 8+, the lock can drop the storage key: a deep lock).
 **Access:** normal.
 
 ```sh
@@ -73,7 +73,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.safetyApps`
 
-Choose which apps the emergency responses (panic, duress code, theft triggers, border mode, repair-shop mode, dead-man's switch) freeze.
+Choose which apps the emergency responses (panic, duress code, theft triggers, border mode, repair-shop mode, "If I don't unlock for days") freeze.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -88,7 +88,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.safetyRestore`
 
-Unfreeze the apps an emergency response froze (panic, duress code, a theft trigger, the dead-man's switch), and forget the emergency. Apps that were already frozen before are left frozen.
+Unfreeze the apps an emergency response froze (panic, duress code, a theft trigger, "If I don't unlock for days"), and forget the emergency. Apps that were already frozen before are left frozen.
 
 No arguments.
 
@@ -101,7 +101,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.panic`
 
-The panic button: freeze the apps chosen with `plus.safetyApps` and lock the work profile. On Android 8 and later the lock also drops the key to the profile's storage ("cold lock"): its data stays encrypted until the PIN is typed, a fingerprint is not enough. With one lock for the phone and the work profile, this locks the whole phone. Never deletes anything (use `wipeProfile` for that).
+The panic button: freeze the apps chosen with `plus.safetyApps` and lock the work profile. On Android 8 and later the lock also drops the key to the profile's storage (a deep lock): its data stays encrypted until the PIN is typed, a fingerprint is not enough. With one lock for the phone and the work profile, this locks the whole phone. Never deletes anything (use `wipeProfile` for that).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -117,9 +117,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.borderStart`
 
-Border and protest mode. In one step: fingerprint, face, iris and Smart Lock off for the phone's lock screen and for the work profile's own lock; the PIN is needed again after one minute without use and at least every hour; work notifications on the lock screen without their content (Shelter's "hide lock-screen notification content" switch); the chosen apps frozen; the work profile cold-locked. Everything it changes is put back by `plus.borderEnd`. Doing nothing if border mode is already on.
+Border and protest mode. In one step: fingerprint, face, iris and Smart Lock off for the phone's lock screen and for the work profile's own lock; the PIN is needed again after one minute without use and at least every hour; work notifications on the lock screen without their content (Shelter's "Hide work notification content on the lock screen" switch); the chosen apps frozen; the work profile deep-locked. Everything it changes is put back by `plus.borderEnd`. Doing nothing if border mode is already on.
 
-The work profile's own two lock times (one minute, one hour) are handed to the [Locking](lock.md) settings, which keep them on top of their own until border mode ends, so the two never undo each other's changes. They apply while the work profile has a lock of its own, and on Android 7 and 8 (where Shelter cannot tell) whenever a PIN, pattern or password guards the work profile. The phone's own lock times are set by border mode itself and put back when it ends. Setting them makes Android switch off the developer option "Stay awake" (screen on while charging); Shelter cannot switch it back on, so turn it on again yourself after border mode if you use it. While border mode is on, Shelter puts its fingerprint block back whenever another switch has taken it away (each time Shelter's work side applies its policies, when the screen goes off, and every few hours).
+The work profile's own two lock times (one minute, one hour) are handed to the [Lock and pause](lock.md) settings, which keep them on top of their own until border mode ends, so the two never undo each other's changes. They apply while the work profile has a lock of its own, and on Android 7 and 8 (where Shelter cannot tell) whenever a PIN, pattern or password guards the work profile. The phone's own lock times are set by border mode itself and put back when it ends. Setting them makes Android switch off the developer option "Stay awake" (screen on while charging); Shelter cannot switch it back on, so turn it on again yourself after border mode if you use it. While border mode is on, Shelter puts its fingerprint block back whenever another switch has taken it away (each time Shelter's work side applies its policies, when the screen goes off, and every few hours).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -135,7 +135,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.borderEnd`
 
-End border mode: biometrics, Smart Lock, the phone's lock times and the notification switch go back to how they were, the work profile's lock times follow the [Locking](lock.md) settings again, and the apps border mode froze are unfrozen. If the Locking page's "no fingerprint or face" is on (also when it was switched on during border mode), it is back at once.
+End border mode: biometrics, Smart Lock, the phone's lock times and the notification switch go back to how they were, the work profile's lock times follow the [Lock and pause](lock.md) settings again, and the apps border mode froze are unfrozen. If the Lock and pause page's "No fingerprint or face for work" is on (also when it was switched on during border mode), it is back at once.
 
 No arguments.
 
@@ -148,7 +148,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.repairStart`
 
-Repair-shop mode: freeze the chosen apps and cold-lock the work profile. (Hiding Shelter's icon as well is `main.hideIcon`, which Shelter's page does together with this one.)
+Repair-shop mode: freeze the chosen apps and deep-lock the work profile. (Hiding Shelter's icon as well is `main.hideIcon`, which Shelter's page does together with this one.)
 
 No arguments.
 
@@ -174,7 +174,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.theft`
 
-Theft and seizure triggers. Each one, when it fires, freezes the chosen apps and cold-locks the work profile, once until the next unlock, and tells you after the next unlock. SIM, airplane mode and computer only count while the phone's lock screen is up. They need Shelter's background helper in the work profile, which Shelter starts by itself while any of them is on (for wrong unlocks it notices unlocks by fingerprint or face, which start the count again, and a right work PIN, which Android does not report to Shelter: the helper sees the work profile open again within about a minute while the screen is on).
+Theft and seizure triggers. Each one, when it fires, freezes the chosen apps and deep-locks the work profile, once until the next unlock, and tells you after the next unlock. SIM, airplane mode and computer only count while the phone's lock screen is up. They need Shelter's background helper in the work profile, which Shelter starts by itself while any of them is on (for wrong unlocks it notices unlocks by fingerprint or face, which start the count again, and a right work PIN, which Android does not report to Shelter: the helper sees the work profile open again within about a minute while the screen is on).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -192,7 +192,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.deadman`
 
-Dead-man's switch: if the phone is not unlocked for this many days, hide the apps and lock, or delete the work profile. Shelter warns with a notification a day before and acts only once that warning has been up for at least 12 hours. Unlocking the phone or opening Shelter's Safety page resets the count; so does this command.
+"If I don't unlock for days" (formerly the dead-man's switch): if the phone is not unlocked for this many days, hide the apps and lock, or delete the work profile. Shelter warns with a notification a day before and acts only once that warning has been up for at least 12 hours. Unlocking the phone or opening Shelter's Emergencies page resets the count; so does this command.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -267,7 +267,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.safety`
 
-Everything Safety keeps on the personal side.
+Everything the Emergencies page keeps on the personal side.
 
 No arguments.
 
@@ -305,7 +305,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.duress`
 
-The duress code of the calculator disguise. Typed (digit by digit, not worked out by a calculation) with "=" instead of the real code, the calculator simply shows the number, while the work profile hides the chosen apps and locks (or is deleted). With one lock for the phone and the work profile, locking would turn the whole screen off at once, so the work profile is cold-locked the next time the screen goes off instead (see `plus.panic`). Needs the calculator's own code to be set.
+The duress code of the calculator disguise. Typed (digit by digit, not worked out by a calculation) with "=" instead of the real code, the calculator simply shows the number, while the work profile hides the chosen apps and locks (or is deleted). With one lock for the phone and the work profile, locking would turn the whole screen off at once, so the work profile is deep-locked the next time the screen goes off instead (see `plus.panic`). Needs the calculator's own code to be set.
 
 It works while the work profile is running and its storage unlocked (after the first unlock since a restart); a paused or storage-locked profile is left alone. A closed work lock is fine: Shelter answers through an activity that Android starts without asking for the work PIN first (on the Android versions that allow this for activities shown over the lock screen), so no PIN screen appears. If that way into the work profile is not open at the moment (Shelter opens it again right after its work side applies its policies, and when its work side starts), the response goes Shelter's usual way only if the work profile has no lock of its own; otherwise nothing is done, so that nothing shows.
 
@@ -439,13 +439,13 @@ Broadcast `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from t
 
 | Event | When | Extras | From the work profile (needs the link) |
 |---|---|---|---|
-| `safety_reaction` | An emergency response ran: panic, duress code, a panic app, a theft trigger, too many wrong unlocks, the dead-man's switch. Sent just before the lock. | `reason` (text), `count` (whole number: apps frozen), `frozen` (boolean) | yes |
+| `safety_reaction` | An emergency response ran: panic, duress code, a panic app, a theft trigger, too many wrong unlocks, "If I don't unlock for days". Sent just before the lock. | `reason` (text), `count` (whole number: apps frozen), `frozen` (boolean) | yes |
 | `border_mode` | Border mode was switched on or off. | `on` (boolean) | yes |
 | `repair_mode` | Repair-shop mode was switched on or off. | `on` (boolean) | yes |
 | `intruder` | A wrong unlock of the work lock (or the phone's shared lock), with the intruder alert on. | `source` (`unlock`), `count` (wrong tries in a row) | yes |
 | `intruder` | A failed attempt at Shelter's lock or a guess at the calculator's code, with the intruder alert on. | `source` (`lock` or `calc`), `count` | no |
-| `deadman_warning` | The dead-man's switch will act within a day. | `days` (whole number) | yes |
-| `safety_wipe` | The work profile is about to be deleted: by the dead-man's switch, the duress code or a panic app. | `reason` (`deadman`, `duress` or `panicapp`) | yes |
+| `deadman_warning` | "If I don't unlock for days" will act within a day. | `days` (whole number) | yes |
+| `safety_wipe` | The work profile is about to be deleted: by "If I don't unlock for days", the duress code or a panic app. | `reason` (`deadman`, `duress` or `panicapp`) | yes |
 | `duress_code` | The duress code was typed into the calculator. | `wipe` (boolean) | no |
 | `panic` | The connected panic app sent its signal. | `app` (text: its package), `response` (text) | no |
 

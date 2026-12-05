@@ -17,7 +17,6 @@
     <string name="safety_on_since">开启于 %1$s</string>
     <string name="safety_status_deletes">会删除工作资料</string>
     <string name="safety_off">关闭</string>
-    <string name="safety_days">%1$d 天</string>
     <string name="safety_working">请稍候…</string>
     <string name="safety_back_count">已恢复的应用：%1$d</string>
 
@@ -32,7 +31,6 @@
     </plurals>
     <string name="safety_hidden_by">隐藏原因：%1$s（%2$s）</string>
     <string name="safety_hidden_back">恢复这些应用</string>
-    <string name="safety_hidden_back_desc">点按即可重新解冻这 %1$d 个应用</string>
     <string name="safety_hidden_back_short">确认安全后，解冻被隐藏的应用</string>
     <string name="safety_hidden_back_confirm">要重新解冻这些应用吗？\n\n%1$s</string>
 
@@ -89,7 +87,6 @@
     <string name="safety_wipe_yes">是，全部删除</string>
     <string name="safety_wipe_panic_confirm">已连接的应急应用发出信号时，工作资料及其中的所有内容（应用、应用数据、照片和文件）都会被立即删除，不会再次询问。此操作无法撤销。</string>
     <string name="safety_wipe_duress_confirm">输入胁迫码时，工作资料及其中的所有内容（应用、应用数据、照片和文件）都会被立即删除，不会再次询问。此操作无法撤销。</string>
-    <string name="safety_wipe_deadman_confirm">如果手机 %1$d 天未解锁，工作资料及其中的所有内容都会被删除。Shelter 会提前一天提醒。此操作无法撤销。</string>
 
     <!-- 被盗与被扣押 -->
     <string name="safety_theft">被盗与被扣押</string>
@@ -102,7 +99,6 @@
     <string name="safety_theft_usb_desc">用 USB 线连接电脑或读取设备。插墙上的充电器不算。</string>
     <string name="safety_theft_usb_desc_short">用数据线连接电脑。插墙上的充电器不算。</string>
     <string name="safety_theft_unlocks">解锁错误次数过多</string>
-    <string name="safety_theft_unlocks_n">错误 %1$d 次后</string>
     <string name="safety_theft_desc">除解锁错误外，只在锁屏显示时生效。解锁错误按连续次数计算：中间成功解锁一次，或一小时内没有错误尝试，都会重新计数。监听需要工作资料中的 Shelter 后台助手（它会在那里显示一条通知）。在会为了省电关闭应用的手机上，请允许 Shelter 在后台运行。</string>
     <string name="safety_reason_sim">SIM 卡被拔出</string>
     <string name="safety_reason_airplane">锁定时开启了飞行模式</string>
@@ -113,7 +109,6 @@
     <string name="safety_reason_panic">按下了应急按钮</string>
     <string name="safety_reason_panicapp">收到应急应用的信号</string>
     <string name="safety_reaction_notice_title">Shelter 隐藏了你的工作应用</string>
-    <string name="safety_reaction_notice_text">原因：%1$s（%2$s）。已冻结 %3$d 个应用，并锁定了工作资料。请在 Shelter Plus →「紧急情况」中恢复它们。</string>
 
     <!-- 入侵警报 -->
     <string name="safety_intruder">入侵警报</string>
@@ -128,7 +123,6 @@
     <string name="safety_intruder_src_lock">Shelter 锁：不认识的指纹或面容</string>
     <string name="safety_intruder_src_calc">计算器：错误的暗码</string>
     <string name="safety_intruder_src_unlock">错误的 PIN 码、图案或密码（手机或工作资料）</string>
-    <string name="safety_intruder_times">（%1$d 次）</string>
     <string name="safety_intruder_desc">Shelter 不会拍照。如果你需要照片，可以让有相机权限的自动化应用响应 Shelter 的「intruder」事件（见自动化指南）。</string>
     <string name="safety_intruder_notice_title">有人试图进入</string>
     <string name="safety_intruder_notice_work">错误的解锁尝试：%1$d 次，最近一次在 %2$s。请查看 Shelter Plus →「紧急情况」。</string>
@@ -219,7 +213,6 @@
     <string name="safety_travel_pack_replaces">这会替换打包于 %1$s 的文件。如果它是你已删除的工作资料的唯一记录，请先另存一份（或先用它重建）。</string>
     <string name="safety_travel_exists">已经有一个打包文件（打包于 %1$s）。再次打包会替换它：发送 replace=true 即可。</string>
     <string name="safety_travel_pack_go">选择密码短语</string>
-    <string name="safety_travel_packed_done">已打包：%1$d 个应用和 Shelter 的设置。\n\n下一步：把需要的文件复制出来，然后删除工作资料。</string>
     <string name="safety_travel_save_copy">另存一份</string>
     <string name="safety_travel_saved">已另存</string>
     <string name="safety_travel_delete_profile">删除工作资料</string>

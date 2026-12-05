@@ -303,7 +303,9 @@ public class FocusPage extends PlusPage {
     private void limitReachedActions(List<App> apps, String pkg, int current) {
         String label = labelOf(apps, pkg);
         String[] options = new String[MORE_MINUTES.length + 1];
-        for (int i = 0; i < MORE_MINUTES.length; i++) options[i] = getString(R.string.life_more_minutes, MORE_MINUTES[i]);
+        for (int i = 0; i < MORE_MINUTES.length; i++) {
+            options[i] = getResources().getQuantityString(R.plurals.life_more_minutes_n, MORE_MINUTES[i], MORE_MINUTES[i]);
+        }
         options[MORE_MINUTES.length] = getString(R.string.life_more_change_limit);
         chooseOne(getString(R.string.life_more_title, label), options, -1, which -> {
             if (which == MORE_MINUTES.length) editLimit(apps, pkg, current);
@@ -455,7 +457,9 @@ public class FocusPage extends PlusPage {
         final int[] values = {15, 30, 45, 60, 90, 120, 180, 0};
         final int[] more = limitedNow ? MORE_MINUTES : new int[0];
         String[] labels = new String[more.length + values.length];
-        for (int i = 0; i < more.length; i++) labels[i] = getString(R.string.life_more_minutes, more[i]);
+        for (int i = 0; i < more.length; i++) {
+            labels[i] = getResources().getQuantityString(R.plurals.life_more_minutes_n, more[i], more[i]);
+        }
         for (int i = 0; i < values.length; i++) {
             labels[more.length + i] = values[i] == 0 ? getString(R.string.focus_limit_remove) : minutes(values[i]);
         }

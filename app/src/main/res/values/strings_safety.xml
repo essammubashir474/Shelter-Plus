@@ -31,7 +31,6 @@
     <!-- max 40: added to a state when a trigger deletes the work profile instead of hiding apps -->
     <string name="safety_status_deletes">Deletes the work profile</string>
     <string name="safety_off">Off</string>
-    <string name="safety_days">%1$d days</string>
     <string name="safety_working">One moment…</string>
     <string name="safety_back_count">Apps back: %1$d</string>
 
@@ -49,7 +48,10 @@
     </plurals>
     <string name="safety_hidden_by">Hidden after %1$s (%2$s)</string>
     <string name="safety_hidden_back">Bring the apps back</string>
-    <string name="safety_hidden_back_desc">Tap to unfreeze the %1$d apps again</string>
+    <plurals name="safety_hidden_back_desc_n">
+        <item quantity="one">Unfreezes the app again</item>
+        <item quantity="other">Unfreezes the %1$d apps again</item>
+    </plurals>
     <!-- max 70 -->
     <string name="safety_hidden_back_short">Unfreezes the hidden apps once you are safe</string>
     <string name="safety_hidden_back_confirm">Unfreeze these apps again?\n\n%1$s</string>
@@ -114,7 +116,10 @@
     <string name="safety_wipe_yes">Yes, delete everything</string>
     <string name="safety_wipe_panic_confirm">When the connected panic app sends its signal, the work profile and everything in it (apps, their data, photos and files) will be deleted at once, without another question. It cannot be undone.</string>
     <string name="safety_wipe_duress_confirm">When the duress code is typed, the work profile and everything in it (apps, their data, photos and files) will be deleted at once, without another question. It cannot be undone.</string>
-    <string name="safety_wipe_deadman_confirm">If the phone is not unlocked for %1$d days, the work profile and everything in it will be deleted. Shelter warns a day before. It cannot be undone.</string>
+    <plurals name="safety_wipe_deadman_confirm_n">
+        <item quantity="one">If the phone is not unlocked for %1$d day, the work profile and everything in it will be deleted. Shelter warns a day before. It cannot be undone.</item>
+        <item quantity="other">If the phone is not unlocked for %1$d days, the work profile and everything in it will be deleted. Shelter warns a day before. It cannot be undone.</item>
+    </plurals>
 
     <!-- Theft and seizure -->
     <string name="safety_theft">Theft and seizure</string>
@@ -128,7 +133,10 @@
     <!-- max 70 -->
     <string name="safety_theft_usb_desc_short">A cable to a computer. A wall charger does not count.</string>
     <string name="safety_theft_unlocks">Too many wrong unlocks</string>
-    <string name="safety_theft_unlocks_n">After %1$d wrong tries</string>
+    <plurals name="safety_theft_after_tries">
+        <item quantity="one">After %1$d wrong try</item>
+        <item quantity="other">After %1$d wrong tries</item>
+    </plurals>
     <string name="safety_theft_desc">Only while the lock screen is up, except wrong unlocks. Wrong unlocks count in a row: an unlock in between, or an hour without wrong tries, starts the count again. Listening needs Shelter\'s background helper in the work profile (it shows a notification there). On phones that close apps to save battery, allow Shelter to run in the background.</string>
     <string name="safety_reason_sim">the SIM card was removed</string>
     <string name="safety_reason_airplane">airplane mode was switched on while locked</string>
@@ -139,7 +147,11 @@
     <string name="safety_reason_panic">the panic button</string>
     <string name="safety_reason_panicapp">a panic app\'s signal</string>
     <string name="safety_reaction_notice_title">Shelter hid your work apps</string>
-    <string name="safety_reaction_notice_text">After %1$s (%2$s), %3$d apps were frozen and the work profile was locked. Bring them back in Shelter Plus, Emergencies.</string>
+    <!-- %1$s: what happened, %2$s: when, %3$d: apps frozen (the form follows it) -->
+    <plurals name="safety_reaction_notice_text_n">
+        <item quantity="one">After %1$s (%2$s), %3$d app was frozen and the work profile was locked. Bring it back in Shelter Plus, Emergencies.</item>
+        <item quantity="other">After %1$s (%2$s), %3$d apps were frozen and the work profile was locked. Bring them back in Shelter Plus, Emergencies.</item>
+    </plurals>
 
     <!-- Intruder alert -->
     <string name="safety_intruder">Intruder alert</string>
@@ -155,7 +167,10 @@
     <string name="safety_intruder_src_lock">Shelter\'s lock: a fingerprint or face it did not know</string>
     <string name="safety_intruder_src_calc">Calculator: a wrong code</string>
     <string name="safety_intruder_src_unlock">A wrong PIN, pattern or password (phone or work profile)</string>
-    <string name="safety_intruder_times">(%1$d times)</string>
+    <plurals name="safety_intruder_times_n">
+        <item quantity="one">(%1$d time)</item>
+        <item quantity="other">(%1$d times)</item>
+    </plurals>
     <string name="safety_intruder_desc">Shelter takes no photos. If you want one, an automation app with camera access can react to Shelter\'s \"intruder\" event (see the automation guide).</string>
     <string name="safety_intruder_notice_title">Someone tried to get in</string>
     <string name="safety_intruder_notice_work">Wrong unlock attempts: %1$d, the last one %2$s. See Shelter Plus, Emergencies.</string>
@@ -267,7 +282,10 @@
     <string name="safety_travel_pack_replaces">This replaces the file packed on %1$s. If it is the only record of a work profile you have already deleted, save a copy of it first (or rebuild from it).</string>
     <string name="safety_travel_exists">A packed file exists already (packed on %1$s). Packing again replaces it: send replace=true to do that.</string>
     <string name="safety_travel_pack_go">Choose a passphrase</string>
-    <string name="safety_travel_packed_done">Packed: %1$d apps and Shelter\'s settings.\n\nNext: copy out any files you need, then delete the work profile.</string>
+    <plurals name="safety_travel_packed_done_n">
+        <item quantity="one">Packed: %1$d app and Shelter\'s settings.\n\nNext: copy out any files you need, then delete the work profile.</item>
+        <item quantity="other">Packed: %1$d apps and Shelter\'s settings.\n\nNext: copy out any files you need, then delete the work profile.</item>
+    </plurals>
     <string name="safety_travel_save_copy">Save a copy</string>
     <string name="safety_travel_saved">Copy saved</string>
     <string name="safety_travel_delete_profile">Delete the work profile</string>

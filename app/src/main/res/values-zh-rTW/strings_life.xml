@@ -54,9 +54,6 @@
     </plurals>
     <string name="life_busy_permission">Shelter 只會讀取你個人日曆活動的開始和結束時間（絕不讀取標題、地點或參與者），以便在工作資料夾中顯示為「忙碌」。Android 會請你允許存取日曆。</string>
     <string name="life_busy_options">要複製的內容</string>
-    <string name="life_busy_options_desc">接下來 %1$d 天，不含全天活動</string>
-    <string name="life_busy_options_all_day">接下來 %1$d 天，包含全天活動</string>
-    <string name="life_busy_days">接下來 %1$d 天</string>
     <string name="life_busy_all_day_on">包含全天活動</string>
     <string name="life_busy_all_day_off">不含全天活動</string>
     <string name="life_busy_auto">保持最新</string>
@@ -226,7 +223,6 @@
     <string name="life_more_tap">輕觸即可要求更多時間。</string>
     <string name="life_more_tap_page">輕觸即可給予更多時間。</string>
     <string name="life_more_title">給 %1$s 更多時間</string>
-    <string name="life_more_minutes">多 %1$d 分鐘</string>
     <plurals name="life_more_opens">
         <item quantity="other">多 %1$d 次</item>
     </plurals>

@@ -130,7 +130,6 @@
     <string name="auto_folders">অফিস ফোল্ডার</string>
     <string name="auto_folders_desc">যেসব লঞ্চারে অফিস ট্যাব নেই, সেগুলোর জন্য হোম স্ক্রিনে অফিস অ্যাপের একটি ফোল্ডার। কোনো অ্যাপে ট্যাপ করলে সেটি আনফ্রিজ হয়ে খোলে।</string>
     <string name="auto_folder_all">সব অফিস অ্যাপ</string>
-    <string name="auto_folder_all_desc">%1$dটি অ্যাপ, শেষ বার Shelter-এর তালিকা খোলার সময় অনুযায়ী</string>
     <plurals name="auto_folder_count">
         <item quantity="one">%dটি অ্যাপ</item>
         <item quantity="other">%dটি অ্যাপ</item>
@@ -273,7 +272,6 @@
     <string name="auto_cfg_paste">টেক্সট থেকে পেস্ট করুন</string>
     <string name="auto_cfg_paste_desc">এই সেটিংসের জায়গায় আপনার কপি করা সেটিংস বসায়</string>
     <string name="auto_cfg_paste_none">আগে সেটিংস টেক্সট হিসেবে কপি করুন (দেখতে {\"name\": value}-এর মতো)।</string>
-    <string name="auto_cfg_paste_confirm">%2$s-এর এই সেটিংসের জায়গায় আপনার কপি করা %1$dটি বসাবেন?</string>
     <string name="auto_cfg_clear">সব মুছুন</string>
     <string name="auto_cfg_clear_desc">অ্যাপের নিজস্ব ডিফল্টে ফেরে</string>
     <string name="auto_cfg_clear_confirm">%1$s-এর জন্য Shelter-এর সেট করা সব সেটিং মুছবেন?</string>
@@ -334,10 +332,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">ইমপোর্ট করুন</string>
     <string name="auto_share_not_code">এটি Shelter-এর সেটআপ কোড নয়। কোডের শুরুতে থাকে SHELTER-SETUP:1:</string>
-    <string name="auto_share_is_mode">“%1$s” নামের একটি মোড, %2$dটি অ্যাপসহ। শুধু আপনার অফিস প্রোফাইলে থাকা অ্যাপগুলোই যোগ হবে।</string>
-    <string name="auto_share_is_folder">“%1$s” নামের একটি অফিস ফোল্ডার, %2$dটি অ্যাপসহ।</string>
     <string name="auto_share_is_rule">একটি নিয়ম। এটি পজ করা অবস্থায় যোগ হবে: “নিয়ম”-এ দেখে নিয়ে চালু করুন।</string>
-    <string name="auto_share_done_mode">“%1$s” মোড যোগ হয়েছে, এর %3$dটির মধ্যে %2$dটি অ্যাপসহ।</string>
     <string name="auto_share_done_rule">নিয়মটি পজ করা অবস্থায় যোগ হয়েছে। দেখে নিয়ে চালু করতে “নিয়ম” খুলুন।</string>
     <string name="auto_share_done_folder">ফোল্ডারটি যোগ হয়েছে। “অফিস ফোল্ডার” থেকে এটি হোম স্ক্রিনে রাখুন।</string>
     <string name="auto_share_code_desc">ফোনের ক্যামেরা দিয়ে স্ক্যান করুন, অথবা কোডটি পাঠান বা কপি করুন।</string>

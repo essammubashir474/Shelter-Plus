@@ -217,7 +217,10 @@
     <string name="lockplus_rec_err_short">The new PIN needs at least 4 characters.</string>
     <string name="lockplus_rec_err_format">A recovery code has 20 letters and digits.</string>
     <string name="lockplus_rec_err_wrong">This is not the right recovery code.</string>
-    <string name="lockplus_rec_err_wait">Too many wrong codes. Try again in %1$d seconds.</string>
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="one">Too many wrong codes. Try again in %1$d second.</item>
+        <item quantity="other">Too many wrong codes. Try again in %1$d seconds.</item>
+    </plurals>
     <string name="lockplus_rec_err_none">No recovery code is set up in this work profile.</string>
     <string name="lockplus_rec_err_inactive">The recovery code was never switched on: the work PIN was not typed after it was made. It cannot be used.</string>
     <string name="lockplus_rec_err_rejected">Android did not accept the new PIN.</string>

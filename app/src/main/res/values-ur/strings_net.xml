@@ -18,10 +18,8 @@
 
     <string name="netx_lists">فلٹر فہرستیں</string>
     <string name="netx_lists_choose">فہرستیں چنیں</string>
-    <string name="netx_lists_summary">%1$s۔ کل تقریباً %2$d ڈومینز۔</string>
     <string name="netx_lists_none">کوئی فہرست نہیں چنی: فلٹر صرف وہ نام بلاک کرتا ہے جو آپ نے خود بلاک کیے۔</string>
     <string name="netx_lists_not_yet">(ابھی ڈاؤن لوڈ نہیں ہوئی)</string>
-    <string name="netx_lists_about_count">(تقریباً %1$d ڈومینز)</string>
     <string name="netx_lists_update">فہرستیں ڈاؤن لوڈ کریں</string>
     <string name="netx_lists_update_desc">چنی ہوئی فہرستوں کا تازہ ترین ورژن لائیں</string>
     <string name="netx_lists_updating">ڈاؤن لوڈ ہو رہا ہے…</string>
@@ -35,7 +33,6 @@
         <item quantity="one">اب Shelter، %2$s سے %1$d فہرست ڈاؤن لوڈ کرے گا۔ صرف فہرست لائی جاتی ہے؛ آپ کے بارے میں کچھ نہیں بھیجا جاتا۔</item>
         <item quantity="other">اب Shelter، %2$s سے %1$d فہرستیں ڈاؤن لوڈ کرے گا۔ صرف فہرستیں لائی جاتی ہیں؛ آپ کے بارے میں کچھ نہیں بھیجا جاتا۔</item>
     </plurals>
-    <string name="netx_lists_download_size">یہ تقریباً %1$d ڈومینز ہیں۔</string>
     <string name="netx_lists_started">ڈاؤن لوڈ ہو رہا ہے۔ فہرستیں تیار ہونے پر Shelter آپ کو بتائے گا۔</string>
     <string name="netx_lists_running">ایک ڈاؤن لوڈ پہلے سے چل رہا ہے۔</string>
     <string name="netx_lists_none_chosen">کسی چنی ہوئی فہرست کو ڈاؤن لوڈ کی ضرورت نہیں۔</string>
@@ -90,7 +87,6 @@
     <string name="netx_dns_use">استعمال کریں</string>
     <string name="netx_dns_strict">کبھی غیر خفیہ DNS پر واپس نہ جائیں</string>
     <string name="netx_dns_strict_desc">اگر خفیہ شدہ سرور تک نہ پہنچا جا سکے تو آپ کے نیٹ ورک کے DNS پر جانے کے بجائے نام کی تلاش ناکام ہو جاتی ہے</string>
-    <string name="netx_dns_stats">پچھلی تبدیلی کے بعد: %1$d تلاشوں کا جواب ملا، %2$d ناکام۔</string>
     <string name="netx_dns_last_error">آخری مسئلہ: %1$s</string>
     <string name="netx_dns_error_http2">سرور صرف HTTP/2 لیتا ہے، جو Shelter یہاں استعمال نہیں کر سکتا</string>
     <string name="netx_dns_error_address">غلط ایڈریس: %1$s</string>

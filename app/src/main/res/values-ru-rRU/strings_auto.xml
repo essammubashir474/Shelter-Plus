@@ -134,7 +134,6 @@
     <string name="auto_folders">Рабочие папки</string>
     <string name="auto_folders_desc">Папка с рабочими приложениями на главном экране — для лаунчеров без вкладки рабочих приложений. Нажатие на приложение размораживает и открывает его.</string>
     <string name="auto_folder_all">Все рабочие приложения</string>
-    <string name="auto_folder_all_desc">Приложений: %1$d (на момент, когда список Shelter открывали в последний раз)</string>
     <plurals name="auto_folder_count">
         <item quantity="one">%d приложение</item>
         <item quantity="few">%d приложения</item>
@@ -283,7 +282,6 @@
     <string name="auto_cfg_paste">Вставить из текста</string>
     <string name="auto_cfg_paste_desc">Заменяет эти настройки скопированными</string>
     <string name="auto_cfg_paste_none">Сначала скопируйте настройки как текст (они выглядят так: {\"name\": value}).</string>
-    <string name="auto_cfg_paste_confirm">Заменить эти настройки %2$s скопированными (всего %1$d)?</string>
     <string name="auto_cfg_clear">Очистить всё</string>
     <string name="auto_cfg_clear_desc">Вернуть настройки приложения по умолчанию</string>
     <string name="auto_cfg_clear_confirm">Очистить все настройки, которые Shelter задал для %1$s?</string>
@@ -346,10 +344,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">Импортировать</string>
     <string name="auto_share_not_code">Это не код настройки Shelter. Коды начинаются с SHELTER-SETUP:1:</string>
-    <string name="auto_share_is_mode">Режим «%1$s», приложений: %2$d. Добавятся только те приложения, которые есть в вашем рабочем профиле.</string>
-    <string name="auto_share_is_folder">Рабочая папка «%1$s», приложений: %2$d.</string>
     <string name="auto_share_is_rule">Правило. Оно добавится приостановленным: посмотрите его в «Правилах» и включите.</string>
-    <string name="auto_share_done_mode">Режим «%1$s» добавлен: %2$d из %3$d его приложений.</string>
     <string name="auto_share_done_rule">Правило добавлено и приостановлено. Откройте «Правила», чтобы посмотреть его и включить.</string>
     <string name="auto_share_done_folder">Папка добавлена. Поместите её на главный экран в разделе «Рабочие папки».</string>
     <string name="auto_share_code_desc">Отсканируйте его камерой телефона или отправьте либо скопируйте код.</string>

@@ -1108,7 +1108,8 @@ public final class FeatLock extends FeatureGroup {
         if (!recoverySet()) return PlusCommands.error(context.getString(R.string.lockplus_rec_err_none));
         long wait = waitSeconds();
         if (wait > 0) {
-            Bundle e = PlusCommands.error(context.getString(R.string.lockplus_rec_err_wait, wait));
+            int w = (int) Math.min(wait, Integer.MAX_VALUE);
+            Bundle e = PlusCommands.error(context.getResources().getQuantityString(R.plurals.lockplus_rec_err_wait_n, w, w));
             e.putLong("waitSeconds", wait);
             return e;
         }

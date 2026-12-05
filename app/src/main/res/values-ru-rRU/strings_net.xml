@@ -22,10 +22,8 @@
     <!-- Списки фильтра -->
     <string name="netx_lists">Списки фильтра</string>
     <string name="netx_lists_choose">Выбрать списки</string>
-    <string name="netx_lists_summary">%1$s. Всего доменов: около %2$d.</string>
     <string name="netx_lists_none">Списки не выбраны: фильтр блокирует только имена, которые вы заблокировали сами.</string>
     <string name="netx_lists_not_yet">(ещё не загружен)</string>
-    <string name="netx_lists_about_count">(доменов: около %1$d)</string>
     <string name="netx_lists_update">Загрузить списки</string>
     <string name="netx_lists_update_desc">Получить свежую версию выбранных списков</string>
     <string name="netx_lists_updating">Идёт загрузка…</string>
@@ -41,7 +39,6 @@
         <item quantity="many">Shelter загрузит %1$d списков с %2$s. Загружаются только списки, о вас ничего не отправляется.</item>
         <item quantity="other">Shelter загрузит %1$d списка с %2$s. Загружаются только списки, о вас ничего не отправляется.</item>
     </plurals>
-    <string name="netx_lists_download_size">Всего доменов: около %1$d.</string>
     <string name="netx_lists_started">Загрузка началась. Shelter сообщит, когда списки будут готовы.</string>
     <string name="netx_lists_running">Загрузка уже идёт.</string>
     <string name="netx_lists_none_chosen">Ни один из выбранных списков не нужно загружать.</string>
@@ -99,7 +96,6 @@
     <string name="netx_dns_use">Использовать</string>
     <string name="netx_dns_strict">Никогда не переходить на незашифрованный DNS</string>
     <string name="netx_dns_strict_desc">Если зашифрованный сервер недоступен, запросы не выполняются, а не уходят на DNS вашей сети</string>
-    <string name="netx_dns_stats">С последнего изменения: ответов на запросы — %1$d, ошибок — %2$d.</string>
     <string name="netx_dns_last_error">Последняя ошибка: %1$s</string>
     <!-- Показывается после «HTTP 505: » в последней ошибке зашифрованного DNS -->
     <string name="netx_dns_error_http2">сервер принимает только HTTP/2, а Shelter здесь не может его использовать</string>

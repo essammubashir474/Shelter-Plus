@@ -6,11 +6,9 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">Abra a aba Trabalho uma vez para conectar ao perfil de trabalho.</string>
-    <string name="hub_status_apps">%1$d apps de trabalho, %2$d suspensos</string>
     <string name="hub_status_paused">%1$d pausados</string>
     <string name="hub_status_mode">Modo: %1$s</string>
     <string name="hub_status_focus">Sessão de foco até %1$s</string>
-    <string name="hub_status_quarantine">%1$d apps em quarentena</string>
     <string name="hub_action_freeze_all">Suspender tudo</string>
     <string name="hub_action_unfreeze_all">Reativar tudo</string>
     <string name="hub_action_focus">Foco</string>
@@ -124,7 +122,6 @@
     <string name="modes_name_hint">Por exemplo: Academia</string>
     <string name="modes_apps_title">Apps de trabalho de \"%1$s\"</string>
     <string name="modes_personal_title">Apps pessoais de \"%1$s\"</string>
-    <string name="modes_personal_count">Também %1$d apps pessoais</string>
     <string name="modes_personal_needs_shizuku">Apps pessoais só podem ser desligados e ligados enquanto o Shizuku está em execução. Os apps de trabalho funcionam sem ele.</string>
     <string name="modes_scheduled_at">Liga às %1$s, %2$s</string>
     <string name="modes_kids_on">Modo infantil: o Shelter se bloqueia, e sair do modo exige sua digital ou o bloqueio de tela</string>
@@ -264,14 +261,12 @@
     <string name="focus_session_stop_desc">Toque para encerrar antes</string>
     <string name="focus_start_title">Foco por</string>
     <string name="focus_for_minutes">%1$d minutos</string>
-    <string name="focus_started">%1$d apps suspensos por %2$d minutos.</string>
     <string name="focus_nothing_to_freeze">Nada para suspender: primeiro adicione apps à lista de Auto-Suspensão (toque e segure um app na aba Trabalho).</string>
     <string name="focus_running_title">Sessão de foco em andamento</string>
     <string name="focus_running_desc">Até %1$s.</string>
     <string name="focus_stop">Encerrar agora</string>
     <string name="focus_keep">Continuar</string>
     <string name="focus_done_title">Sessão de foco encerrada</string>
-    <string name="focus_done_desc">%1$d apps estão de volta. Muito bem.</string>
     <string name="focus_limits">Limites diários</string>
     <string name="focus_limit_add">Adicionar um limite diário</string>
     <string name="focus_limit_add_desc">Quando o tempo acaba, o app fica pausado até a meia-noite</string>
@@ -280,7 +275,6 @@
     <string name="focus_limit_summary">Limite de %1$s por dia, %2$s usados hoje</string>
     <string name="focus_limit_reached_today">Tempo esgotado hoje: pausado até a meia-noite</string>
     <string name="limit_reached_title">Acabou o tempo de %1$s</string>
-    <string name="limit_reached_desc">Seu limite de %1$d minutos para hoje acabou. O app fica pausado até a meia-noite.</string>
     <string name="focus_friction">Reativar com espera</string>
     <string name="focus_friction_apps">Apps que fazem você esperar</string>
     <string name="focus_friction_desc">Quando você reativa um destes no Shelter, ele pede que você espere dez segundos antes. O suficiente para mudar de ideia.</string>
@@ -545,7 +539,6 @@
     <!-- Apps and installing -->
     <string name="apps_intro">Como colocar apps no perfil de trabalho e mantê-los em ordem.</string>
     <string name="apps_new">Novos apps pessoais</string>
-    <string name="apps_new_found">%1$d apps novos desde a última vez que você olhou</string>
     <string name="apps_new_not_now">Agora não</string>
     <string name="apps_ask_new">Perguntar sobre apps novos</string>
     <string name="apps_ask_new_desc">Quando você abre o Shelter depois de instalar um app, ele oferece colocá-lo também no perfil de trabalho</string>
@@ -771,7 +764,6 @@
     <!-- Tile and widget -->
     <string name="tile_mode">Modo do Shelter</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">Foco por %1$d minutos</string>
     <string name="chooser_focus_end">Encerrar a sessão de foco</string>
     <string name="widget_plus_label">Status do Shelter Plus</string>
     <string name="widget_plus_description">Seu modo, foco e tempo nos apps de trabalho hoje, com botões rápidos</string>

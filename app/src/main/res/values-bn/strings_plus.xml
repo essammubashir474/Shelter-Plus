@@ -6,11 +6,9 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">অফিস প্রোফাইলের সঙ্গে যুক্ত হতে একবার অফিস ট্যাব খুলুন।</string>
-    <string name="hub_status_apps">%1$dটি অফিস অ্যাপ, %2$dটি ফ্রিজ করা</string>
     <string name="hub_status_paused">%1$dটি পজ করা</string>
     <string name="hub_status_mode">মোড: %1$s</string>
     <string name="hub_status_focus">%1$s পর্যন্ত ফোকাস সেশন</string>
-    <string name="hub_status_quarantine">কোয়ারেন্টাইনে %1$dটি অ্যাপ</string>
     <string name="hub_action_freeze_all">সব ফ্রিজ করুন</string>
     <string name="hub_action_unfreeze_all">সব আনফ্রিজ করুন</string>
     <string name="hub_action_focus">ফোকাস</string>
@@ -122,7 +120,6 @@
     <string name="modes_name_hint">যেমন: জিম</string>
     <string name="modes_apps_title">“%1$s”-এর অফিস অ্যাপ</string>
     <string name="modes_personal_title">“%1$s”-এর ব্যক্তিগত অ্যাপ</string>
-    <string name="modes_personal_count">সঙ্গে %1$dটি ব্যক্তিগত অ্যাপ</string>
     <string name="modes_personal_needs_shizuku">ব্যক্তিগত অ্যাপ শুধু Shizuku চালু থাকলেই বন্ধ-চালু করা যায়। অফিস অ্যাপ এটি ছাড়াই কাজ করে।</string>
     <string name="modes_scheduled_at">%2$s, %1$s-এ নিজে থেকে চালু হয়</string>
     <string name="modes_kids_on">বাচ্চাদের মোড: Shelter নিজেকে লক করে, আর মোড থেকে বেরোতে আপনার আঙুলের ছাপ বা স্ক্রিন লক লাগে</string>
@@ -263,14 +260,12 @@
     <string name="focus_session_stop_desc">আগেই শেষ করতে ট্যাপ করুন</string>
     <string name="focus_start_title">কতক্ষণ ফোকাস</string>
     <string name="focus_for_minutes">%1$d মিনিট</string>
-    <string name="focus_started">%1$dটি অ্যাপ %2$d মিনিটের জন্য ফ্রিজ করা হয়েছে।</string>
     <string name="focus_nothing_to_freeze">ফ্রিজ করার কিছু নেই: আগে অটো ফ্রিজ তালিকায় অ্যাপ যোগ করুন (অফিস ট্যাবে কোনো অ্যাপে লং-প্রেস করুন)।</string>
     <string name="focus_running_title">ফোকাস সেশন চলছে</string>
     <string name="focus_running_desc">%1$s পর্যন্ত।</string>
     <string name="focus_stop">এখনই শেষ করুন</string>
     <string name="focus_keep">চালিয়ে যান</string>
     <string name="focus_done_title">ফোকাস সেশন শেষ</string>
-    <string name="focus_done_desc">%1$dটি অ্যাপ ফিরে এসেছে। দারুণ!</string>
     <string name="focus_limits">দৈনিক সীমা</string>
     <string name="focus_limit_add">একটি দৈনিক সীমা যোগ করুন</string>
     <string name="focus_limit_add_desc">সময় শেষ হলে অ্যাপটি মাঝরাত পর্যন্ত পজ থাকে</string>
@@ -279,7 +274,6 @@
     <string name="focus_limit_summary">দিনে %1$s সীমা, আজ %2$s ব্যবহার হয়েছে</string>
     <string name="focus_limit_reached_today">আজকের সময় শেষ: মাঝরাত পর্যন্ত পজ</string>
     <string name="limit_reached_title">%1$s-এর সময় শেষ</string>
-    <string name="limit_reached_desc">আজকের জন্য আপনার %1$d মিনিটের সীমা শেষ। অ্যাপটি মাঝরাত পর্যন্ত পজ থাকবে।</string>
     <string name="focus_friction">একটু থেমে আনফ্রিজ</string>
     <string name="focus_friction_apps">যেসব অ্যাপ অপেক্ষা করায়</string>
     <string name="focus_friction_desc">Shelter-এ এগুলোর কোনোটি আনফ্রিজ করলে আগে দশ সেকেন্ড অপেক্ষা করতে বলে। মন বদলানোর জন্য যথেষ্ট।</string>
@@ -545,7 +539,6 @@
     <!-- Apps and installing -->
     <string name="apps_intro">অফিস প্রোফাইলে অ্যাপ আনা এবং সেগুলো গুছিয়ে রাখা।</string>
     <string name="apps_new">নতুন ব্যক্তিগত অ্যাপ</string>
-    <string name="apps_new_found">শেষবার দেখার পর %1$dটি নতুন অ্যাপ</string>
     <string name="apps_new_not_now">এখন নয়</string>
     <string name="apps_ask_new">নতুন অ্যাপ নিয়ে জিজ্ঞাসা করুন</string>
     <string name="apps_ask_new_desc">কোনো অ্যাপ ইনস্টল করার পর Shelter খুললে, সেটি অফিস প্রোফাইলেও রাখার প্রস্তাব দেয়</string>
@@ -771,7 +764,6 @@
     <!-- Tile and widget -->
     <string name="tile_mode">Shelter মোড</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">%1$d মিনিটের জন্য ফোকাস</string>
     <string name="chooser_focus_end">ফোকাস সেশন শেষ করুন</string>
     <string name="widget_plus_label">Shelter Plus-এর অবস্থা</string>
     <string name="widget_plus_description">আপনার মোড, ফোকাস ও আজ অফিস অ্যাপে কাটানো সময়, দ্রুত বোতামসহ</string>

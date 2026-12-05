@@ -47,7 +47,7 @@ public class MoreTimeActivity extends Activity {
         String[] choices = new String[amounts.length];
         for (int i = 0; i < amounts.length; i++) {
             choices[i] = opens ? getResources().getQuantityString(R.plurals.life_more_opens, amounts[i], amounts[i])
-                    : getString(R.string.life_more_minutes, amounts[i]);
+                    : getResources().getQuantityString(R.plurals.life_more_minutes_n, amounts[i], amounts[i]);
         }
         new AlertDialog.Builder(this, ListStyle.dialogTheme(this))
                 .setTitle(getString(R.string.life_more_title, label))

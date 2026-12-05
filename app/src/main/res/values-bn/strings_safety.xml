@@ -19,7 +19,6 @@
     <string name="safety_on_since">%1$s থেকে চালু</string>
     <string name="safety_status_deletes">অফিস প্রোফাইল মুছে ফেলে</string>
     <string name="safety_off">বন্ধ</string>
-    <string name="safety_days">%1$d দিন</string>
     <string name="safety_working">এক মুহূর্ত…</string>
     <string name="safety_back_count">ফিরে আসা অ্যাপ: %1$d</string>
 
@@ -35,7 +34,6 @@
     </plurals>
     <string name="safety_hidden_by">লুকানোর কারণ: %1$s (%2$s)</string>
     <string name="safety_hidden_back">অ্যাপগুলো ফিরিয়ে আনুন</string>
-    <string name="safety_hidden_back_desc">%1$dটি অ্যাপ আবার আনফ্রিজ করতে ট্যাপ করুন</string>
     <string name="safety_hidden_back_short">নিরাপদ হলে লুকানো অ্যাপগুলো আনফ্রিজ করে</string>
     <string name="safety_hidden_back_confirm">এই অ্যাপগুলো আবার আনফ্রিজ করবেন?\n\n%1$s</string>
 
@@ -92,7 +90,6 @@
     <string name="safety_wipe_yes">হ্যাঁ, সব মুছে ফেলুন</string>
     <string name="safety_wipe_panic_confirm">যুক্ত প্যানিক অ্যাপ সংকেত পাঠালে অফিস প্রোফাইল ও এর ভেতরের সবকিছু (অ্যাপ, তাদের ডেটা, ছবি ও ফাইল) আর কিছু জিজ্ঞাসা না করেই সঙ্গে সঙ্গে মুছে ফেলা হবে। এটি আর ফেরানো যাবে না।</string>
     <string name="safety_wipe_duress_confirm">চাপের কোড টাইপ করলে অফিস প্রোফাইল ও এর ভেতরের সবকিছু (অ্যাপ, তাদের ডেটা, ছবি ও ফাইল) আর কিছু জিজ্ঞাসা না করেই সঙ্গে সঙ্গে মুছে ফেলা হবে। এটি আর ফেরানো যাবে না।</string>
-    <string name="safety_wipe_deadman_confirm">%1$d দিন ফোন আনলক না হলে অফিস প্রোফাইল ও এর ভেতরের সবকিছু মুছে ফেলা হবে। Shelter এক দিন আগে সতর্ক করবে। এটি আর ফেরানো যাবে না।</string>
 
     <!-- চুরি ও জব্দ -->
     <string name="safety_theft">চুরি ও জব্দ</string>
@@ -105,7 +102,6 @@
     <string name="safety_theft_usb_desc">কম্পিউটার বা ডেটা পড়ার যন্ত্রে USB কেবল। দেয়ালের চার্জার ধরা হয় না।</string>
     <string name="safety_theft_usb_desc_short">কম্পিউটারে কেবল। দেয়ালের চার্জার ধরা হয় না।</string>
     <string name="safety_theft_unlocks">অনেকবার ভুল আনলক</string>
-    <string name="safety_theft_unlocks_n">%1$dবার ভুল চেষ্টার পর</string>
     <string name="safety_theft_desc">ভুল আনলক ছাড়া বাকিগুলো শুধু লক স্ক্রিন দেখানোর সময় কাজ করে। ভুল আনলক পরপর গোনা হয়: মাঝে একবার আনলক, বা এক ঘণ্টা কোনো ভুল চেষ্টা না হলে আবার শূন্য থেকে গোনা শুরু হয়। নজর রাখতে অফিস প্রোফাইলে Shelter-এর ব্যাকগ্রাউন্ড সহায়ক লাগে (এটি সেখানে একটি বিজ্ঞপ্তি দেখায়)। যেসব ফোন ব্যাটারি বাঁচাতে অ্যাপ বন্ধ করে দেয়, সেখানে Shelter-কে ব্যাকগ্রাউন্ডে চলার অনুমতি দিন।</string>
     <string name="safety_reason_sim">SIM কার্ড সরানো হয়েছিল</string>
     <string name="safety_reason_airplane">লক থাকার সময় এয়ারপ্লেন মোড চালু হয়েছিল</string>
@@ -116,7 +112,6 @@
     <string name="safety_reason_panic">প্যানিক বোতাম</string>
     <string name="safety_reason_panicapp">প্যানিক অ্যাপের সংকেত</string>
     <string name="safety_reaction_notice_title">Shelter আপনার অফিস অ্যাপ লুকিয়েছে</string>
-    <string name="safety_reaction_notice_text">কারণ: %1$s (%2$s)। %3$dটি অ্যাপ ফ্রিজ এবং অফিস প্রোফাইল লক করা হয়েছে। Shelter Plus, জরুরি অবস্থা থেকে সেগুলো ফিরিয়ে আনুন।</string>
 
     <!-- অনুপ্রবেশ সতর্কতা -->
     <string name="safety_intruder">অনুপ্রবেশ সতর্কতা</string>
@@ -131,7 +126,6 @@
     <string name="safety_intruder_src_lock">Shelter-এর লক: অচেনা আঙুলের ছাপ বা মুখ</string>
     <string name="safety_intruder_src_calc">ক্যালকুলেটর: ভুল কোড</string>
     <string name="safety_intruder_src_unlock">ভুল PIN, প্যাটার্ন বা পাসওয়ার্ড (ফোন বা অফিস প্রোফাইল)</string>
-    <string name="safety_intruder_times">(%1$dবার)</string>
     <string name="safety_intruder_desc">Shelter কোনো ছবি তোলে না। চাইলে ক্যামেরার অনুমতিওয়ালা একটি অটোমেশন অ্যাপ Shelter-এর “intruder” ইভেন্টে সাড়া দিতে পারে (অটোমেশন গাইড দেখুন)।</string>
     <string name="safety_intruder_notice_title">কেউ ঢোকার চেষ্টা করেছিল</string>
     <string name="safety_intruder_notice_work">ভুল আনলকের চেষ্টা: %1$d, শেষটি %2$s। Shelter Plus, জরুরি অবস্থা দেখুন।</string>
@@ -223,7 +217,6 @@
     <string name="safety_travel_pack_replaces">এটি %1$s-এ গোছানো ফাইলের জায়গা নেবে। আগেই মুছে ফেলা কোনো অফিস প্রোফাইলের এটিই একমাত্র রেকর্ড হলে, আগে এর একটি কপি সেভ করুন (বা এটি থেকে আবার তৈরি করুন)।</string>
     <string name="safety_travel_exists">একটি গোছানো ফাইল আগে থেকেই আছে (%1$s-এ গোছানো)। আবার গোছালে এটির জায়গা নেবে: তা করতে replace=true পাঠান।</string>
     <string name="safety_travel_pack_go">একটি পাসফ্রেজ বাছুন</string>
-    <string name="safety_travel_packed_done">গোছানো হয়েছে: %1$dটি অ্যাপ ও Shelter-এর সেটিংস।\n\nএরপর: দরকারি ফাইল বাইরে কপি করে নিন, তারপর অফিস প্রোফাইল মুছে ফেলুন।</string>
     <string name="safety_travel_save_copy">একটি কপি সেভ করুন</string>
     <string name="safety_travel_saved">কপি সেভ হয়েছে</string>
     <string name="safety_travel_delete_profile">অফিস প্রোফাইল মুছে ফেলুন</string>

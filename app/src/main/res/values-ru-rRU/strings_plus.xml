@@ -6,11 +6,9 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">Откройте вкладку «Рабочие» один раз, чтобы подключиться к рабочему профилю.</string>
-    <string name="hub_status_apps">Рабочих приложений: %1$d, заморожено: %2$d</string>
     <string name="hub_status_paused">Приостановлено: %1$d</string>
     <string name="hub_status_mode">Режим: %1$s</string>
     <string name="hub_status_focus">Сеанс фокусировки до %1$s</string>
-    <string name="hub_status_quarantine">В карантине: %1$d</string>
     <string name="hub_action_freeze_all">Заморозить все</string>
     <string name="hub_action_unfreeze_all">Разморозить все</string>
     <string name="hub_action_focus">Фокус</string>
@@ -126,7 +124,6 @@
     <string name="modes_name_hint">Например: Спортзал</string>
     <string name="modes_apps_title">Рабочие приложения режима «%1$s»</string>
     <string name="modes_personal_title">Личные приложения режима «%1$s»</string>
-    <string name="modes_personal_count">И ещё личных приложений: %1$d</string>
     <string name="modes_personal_needs_shizuku">Личные приложения можно отключать и включать, только пока работает Shizuku. Рабочие приложения работают и без него.</string>
     <string name="modes_scheduled_at">Включается в %1$s, %2$s</string>
     <string name="modes_kids_on">Детский режим: Shelter блокирует сам себя, а для выхода из режима нужен ваш отпечаток пальца или блокировка экрана</string>
@@ -267,14 +264,12 @@
     <string name="focus_session_stop_desc">Нажмите, чтобы закончить раньше</string>
     <string name="focus_start_title">Фокус на</string>
     <string name="focus_for_minutes">%1$d мин</string>
-    <string name="focus_started">Заморожено приложений: %1$d, на %2$d мин.</string>
     <string name="focus_nothing_to_freeze">Нечего замораживать: сначала добавьте приложения в список автозаморозки (долгое нажатие на приложение на вкладке «Рабочие»).</string>
     <string name="focus_running_title">Идёт сеанс фокусировки</string>
     <string name="focus_running_desc">До %1$s.</string>
     <string name="focus_stop">Закончить сейчас</string>
     <string name="focus_keep">Продолжить</string>
     <string name="focus_done_title">Сеанс фокусировки окончен</string>
-    <string name="focus_done_desc">Приложения вернулись: %1$d. Отличная работа.</string>
     <string name="focus_limits">Дневные лимиты</string>
     <string name="focus_limit_add">Добавить дневной лимит</string>
     <string name="focus_limit_add_desc">Когда время закончится, приложение будет приостановлено до полуночи</string>
@@ -283,7 +278,6 @@
     <string name="focus_limit_summary">Лимит %1$s в день, сегодня использовано %2$s</string>
     <string name="focus_limit_reached_today">На сегодня всё: приостановлено до полуночи</string>
     <string name="limit_reached_title">%1$s: время вышло</string>
-    <string name="limit_reached_desc">Ваш лимит на сегодня (%1$d мин) исчерпан. Приложение приостановлено до полуночи.</string>
     <string name="focus_friction">Разморозка с задержкой</string>
     <string name="focus_friction_apps">Приложения, которые заставляют подождать</string>
     <string name="focus_friction_desc">Когда вы размораживаете одно из них в Shelter, сначала нужно подождать десять секунд. Достаточно, чтобы передумать.</string>
@@ -549,7 +543,6 @@
     <!-- Apps and installing -->
     <string name="apps_intro">Как добавлять приложения в рабочий профиль и поддерживать в нём порядок.</string>
     <string name="apps_new">Новые личные приложения</string>
-    <string name="apps_new_found">Новых приложений с прошлого раза: %1$d</string>
     <string name="apps_new_not_now">Не сейчас</string>
     <string name="apps_ask_new">Спрашивать о новых приложениях</string>
     <string name="apps_ask_new_desc">Если вы открываете Shelter после установки приложения, он предложит добавить его и в рабочий профиль</string>
@@ -777,7 +770,6 @@
     <!-- Tile and widget -->
     <string name="tile_mode">Режим Shelter</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">Фокус на %1$d мин</string>
     <string name="chooser_focus_end">Закончить сеанс фокусировки</string>
     <string name="widget_plus_label">Состояние Shelter Plus</string>
     <string name="widget_plus_description">Ваш режим, фокус и время в рабочих приложениях за сегодня, с быстрыми кнопками</string>

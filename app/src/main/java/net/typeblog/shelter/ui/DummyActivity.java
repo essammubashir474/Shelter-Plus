@@ -940,8 +940,20 @@ public class DummyActivity extends Activity {
         Bundle result = net.typeblog.shelter.services.ServiceCommands.handle(this, method, args);
         if (api) return result;
         String message = intent.getStringExtra("message");
+        // A counted message (Utility.runInWorkProfileCounted): a plurals resource
+        int counted = intent.getIntExtra("countedMessage", 0);
+        if (counted != 0 && result.containsKey("count")) {
+            try {
+                int n = result.getInt("count");
+                message = getResources().getQuantityString(counted, n, n);
+            } catch (android.content.res.Resources.NotFoundException e) {
+                message = null;
+            }
+        }
         if (result.getBoolean("ok", false)) {
-            if (message != null) {
+            if (message != null && counted != 0) {
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+            } else if (message != null) {
                 Toast.makeText(this, result.containsKey("count")
                         ? String.format(message, result.getInt("count")) : message, Toast.LENGTH_SHORT).show();
             }

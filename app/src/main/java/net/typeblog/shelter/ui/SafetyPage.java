@@ -145,7 +145,7 @@ public class SafetyPage extends PlusPage {
         if (section == R.string.safety_deadman) {
             int days = w.getInt("deadmanDays");
             if (days <= 0) return getString(R.string.plus_off);
-            String s = getString(R.string.safety_days, days);
+            String s = getResources().getQuantityString(R.plurals.plus_days, days, days);
             return w.getBoolean("deadmanWipe") ? TextUtils.concat(s, " · ", getString(R.string.safety_status_deletes)) : s;
         }
         return null;
@@ -202,7 +202,7 @@ public class SafetyPage extends PlusPage {
                             : getString(R.string.safety_hidden_by, FeatSafety.reasonText(requireContext(), reason),
                             when(w.getLong("reactionTime"))),
                     R.drawable.ic_p_unfreeze, () -> restore(apps, frozen));
-            details(row, getString(R.string.safety_hidden_back_desc, n));
+            details(row, getResources().getQuantityString(R.plurals.safety_hidden_back_desc_n, n, n));
         }
 
         // ---- the three things to do in an emergency (the same as the rows in their sections) ----
@@ -423,13 +423,14 @@ public class SafetyPage extends PlusPage {
         int unlocks = w.getInt("theftUnlocks");
         String[] labels = new String[values.length];
         for (int i = 0; i < values.length; i++) {
-            labels[i] = values[i] == 0 ? getString(R.string.safety_off) : getString(R.string.safety_theft_unlocks_n, values[i]);
+            labels[i] = values[i] == 0 ? getString(R.string.safety_off)
+                    : getResources().getQuantityString(R.plurals.safety_theft_after_tries, values[i], values[i]);
         }
         int current = -1;
         for (int i = 0; i < values.length; i++) if (values[i] == unlocks) current = i;
         final int checked = current;
         item(s, getString(R.string.safety_theft_unlocks), unlocks == 0 ? getString(R.string.safety_off)
-                : getString(R.string.safety_theft_unlocks_n, unlocks), R.drawable.ic_p_lock, () ->
+                : getResources().getQuantityString(R.plurals.safety_theft_after_tries, unlocks, unlocks), R.drawable.ic_p_lock, () ->
                 chooseOne(getString(R.string.safety_theft_unlocks), labels, checked, which -> {
                     work(FeatSafety.THEFT, args("unlocks", values[which]));
                     refresh();
@@ -495,7 +496,8 @@ public class SafetyPage extends PlusPage {
             int what = "lock".equals(src) ? R.string.safety_intruder_src_lock
                     : "calc".equals(src) ? R.string.safety_intruder_src_calc : R.string.safety_intruder_src_unlock;
             String text = getString(what);
-            if ((Integer) e[2] > 1) text += " " + getString(R.string.safety_intruder_times, (Integer) e[2]);
+            int times = (Integer) e[2];
+            if (times > 1) text += " " + getResources().getQuantityString(R.plurals.safety_intruder_times_n, times, times);
             out.add(new String[]{when((Long) e[0]), text});
         }
         return out;
@@ -771,7 +773,8 @@ public class SafetyPage extends PlusPage {
                         mPackToSave = r.getString("pack") == null ? null : Base64.decode(r.getString("pack"), Base64.NO_WRAP);
                         new AlertDialog.Builder(requireContext())
                                 .setTitle(R.string.safety_travel_pack)
-                                .setMessage(getString(R.string.safety_travel_packed_done, r.getInt("count")))
+                                .setMessage(getResources().getQuantityString(R.plurals.safety_travel_packed_done_n,
+                                        r.getInt("count"), r.getInt("count")))
                                 .setPositiveButton(R.string.safety_travel_save_copy, (d, x) -> {
                                     expectReturn();
                                     mSaveCopy.launch("shelter-travel.pack");
@@ -964,12 +967,13 @@ public class SafetyPage extends PlusPage {
         String[] labels = new String[values.length];
         int current = -1;
         for (int i = 0; i < values.length; i++) {
-            labels[i] = values[i] == 0 ? getString(R.string.safety_off) : getString(R.string.safety_days, values[i]);
+            labels[i] = values[i] == 0 ? getString(R.string.safety_off)
+                    : getResources().getQuantityString(R.plurals.plus_days, values[i], values[i]);
             if (values[i] == days) current = i;
         }
         final int checked = current;
         item(s, getString(R.string.safety_deadman_days), days == 0 ? getString(R.string.safety_off)
-                : getString(R.string.safety_days, days), R.drawable.ic_p_schedule, () ->
+                : getResources().getQuantityString(R.plurals.plus_days, days, days), R.drawable.ic_p_schedule, () ->
                 chooseOne(getString(R.string.safety_deadman_days), labels, checked, which -> {
                     work(FeatSafety.DEADMAN, args("days", values[which]));
                     refresh();
@@ -979,7 +983,8 @@ public class SafetyPage extends PlusPage {
             item(s, getString(R.string.safety_deadman_then), actions[wipe ? 1 : 0], R.drawable.ic_p_tune, () ->
                     chooseOne(getString(R.string.safety_deadman_then), freezeOrWipe(), wipe ? 1 : 0, which -> {
                         if (which == 1) {
-                            confirmDanger(getString(R.string.safety_wipe_title), getString(R.string.safety_wipe_deadman_confirm, days),
+                            confirmDanger(getString(R.string.safety_wipe_title),
+                                    getResources().getQuantityString(R.plurals.safety_wipe_deadman_confirm_n, days, days),
                                     getString(R.string.safety_wipe_yes), () -> {
                                         work(FeatSafety.DEADMAN, args("days", days, "wipe", true));
                                         refresh();

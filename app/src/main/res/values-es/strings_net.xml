@@ -21,10 +21,8 @@
     <!-- 42: listas de filtros -->
     <string name="netx_lists">Listas de filtros</string>
     <string name="netx_lists_choose">Elegir las listas</string>
-    <string name="netx_lists_summary">%1$s. Unos %2$d dominios en total.</string>
     <string name="netx_lists_none">No hay ninguna lista elegida: el filtro solo bloquea los nombres que bloqueaste tú.</string>
     <string name="netx_lists_not_yet">(aún no descargada)</string>
-    <string name="netx_lists_about_count">(unos %1$d dominios)</string>
     <string name="netx_lists_update">Descargar las listas</string>
     <string name="netx_lists_update_desc">Descarga la versión más reciente de las listas elegidas</string>
     <string name="netx_lists_updating">Descargando…</string>
@@ -39,7 +37,6 @@
         <item quantity="many">Shelter descarga %1$d listas de %2$s. Solo se descargan las listas; no se envía nada sobre ti.</item>
         <item quantity="other">Shelter descarga %1$d listas de %2$s. Solo se descargan las listas; no se envía nada sobre ti.</item>
     </plurals>
-    <string name="netx_lists_download_size">Son unos %1$d dominios.</string>
     <string name="netx_lists_started">Descargando. Shelter te avisa cuando las listas estén preparadas.</string>
     <string name="netx_lists_running">Ya hay una descarga en curso.</string>
     <string name="netx_lists_none_chosen">Ninguna de las listas elegidas necesita descargarse.</string>
@@ -96,7 +93,6 @@
     <string name="netx_dns_use">Usarlo</string>
     <string name="netx_dns_strict">No volver nunca al DNS sin cifrar</string>
     <string name="netx_dns_strict_desc">Si no se puede llegar al servidor cifrado, las consultas fallan en vez de ir al DNS de tu red</string>
-    <string name="netx_dns_stats">Desde el último cambio: %1$d consultas respondidas, %2$d fallidas.</string>
     <string name="netx_dns_last_error">Último problema: %1$s</string>
     <string name="netx_dns_error_http2">el servidor solo acepta HTTP/2, que Shelter no puede usar aquí</string>
     <string name="netx_dns_error_address">Dirección no válida: %1$s</string>

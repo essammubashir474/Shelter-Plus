@@ -204,7 +204,10 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="security_locked">Work profile locked</string>
     <string name="security_wipe_after_failures">Delete the work profile after wrong unlock attempts</string>
     <string name="security_wipe_never">Never</string>
-    <string name="security_wipe_after_n">After %d wrong attempts on the work lock</string>
+    <plurals name="security_wipe_after_tries">
+        <item quantity="one">After %d wrong attempt on the work lock</item>
+        <item quantity="other">After %d wrong attempts on the work lock</item>
+    </plurals>
     <string name="security_rename_profile">Rename the work profile</string>
     <string name="security_rename_profile_desc">The name Android shows for it in settings.</string>
     <string name="security_rename_profile_hint">New name</string>
@@ -235,6 +238,9 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     </plurals>
     <string name="network_no_ca">No certificate has been installed.</string>
     <string name="network_remove_all_ca">Remove all</string>
+    <!-- The red window before all certificates of the work profile are removed -->
+    <string name="network_remove_all_ca_title">Remove all certificates?</string>
+    <string name="network_remove_all_ca_confirm">Work apps will stop trusting them. Apps that need them, such as a work VPN or work email, may stop connecting. To get one back, install its file again.</string>
     <string name="network_ca_too_large">That file is too large to be a certificate.</string>
     <string name="network_ca_installed">Installed: %s</string>
 
@@ -407,8 +413,6 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="automation_api_text">Send an intent with target \"Activity\" to package net.typeblog.shelter, class net.typeblog.shelter.ui.ApiActivity, with one of these actions:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(the Auto Freeze list)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(every app you installed in the work profile, except the keyboard in use)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (text): the app\'s package name. UNFREEZE_APP also takes \"minutes\" (whole number) to freeze it again after that time.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (text): the group\'s name.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: control by other apps is switched off (Settings, Automation).</string>
     <string name="api_no_such_group">Shelter: there is no group with that name.</string>
-    <string name="api_unfrozen">%d apps unfrozen</string>
-    <string name="api_frozen">%d apps frozen</string>
     <string name="api_screenshot_sync_on">Screenshot sync is on</string>
     <string name="api_screenshot_sync_off">Screenshot sync is off</string>
     <string name="shortcut_freeze_and_lock">Freeze all and lock</string>
@@ -470,7 +474,11 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
         <item quantity="one">%1$d file saved in the \"%2$s\" folder</item>
         <item quantity="other">%1$d files saved in the \"%2$s\" folder</item>
     </plurals>
-    <string name="transfer_received_partly">%1$d of %2$d files saved. The others could not be read.</string>
+    <!-- %1$d: files saved, %2$d: files sent (the form follows %2$d) -->
+    <plurals name="transfer_received_partly_n">
+        <item quantity="one">%1$d of %2$d file saved. It could not be read.</item>
+        <item quantity="other">%1$d of %2$d files saved. The others could not be read.</item>
+    </plurals>
     <plurals name="transfer_delete_failed">
         <item quantity="one">%d original could not be deleted: the app it came from does not allow it.</item>
         <item quantity="other">%d originals could not be deleted: the app they came from does not allow it.</item>
@@ -537,7 +545,11 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="tools_dashboard">The work profile at a glance</string>
     <string name="tools_dashboard_desc">Apps, lock, restrictions, network and sync.</string>
     <string name="dashboard_apps">Apps: %1$d installed in the work profile (including system apps), %2$d frozen, %3$d paused.</string>
-    <string name="dashboard_auto_freeze">Auto Freeze list: %1$d apps. Groups: %2$d.</string>
+    <!-- %1$d: apps on the list (the form follows it), %2$d: groups -->
+    <plurals name="dashboard_auto_freeze_n">
+        <item quantity="one">Auto Freeze list: %1$d app. Groups: %2$d.</item>
+        <item quantity="other">Auto Freeze list: %1$d apps. Groups: %2$d.</item>
+    </plurals>
     <string name="dashboard_lock_unified">Lock: the work profile uses the phone\'s screen lock.</string>
     <string name="dashboard_lock_separate">Lock: the work profile has its own lock.</string>
     <string name="dashboard_policies">Restrictions changed from the defaults: %1$d. Automatic freeze rules: %2$d.</string>
@@ -558,7 +570,10 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="tools_import_invalid">This is not a settings file exported by Shelter.</string>
     <string name="tools_import_confirm">The settings in this file replace the current ones, including the restrictions on the work profile. The locks on Shelter and the work lock are not touched.</string>
     <string name="tools_import_button">Import</string>
-    <string name="tools_import_done">%d settings imported</string>
+    <plurals name="tools_import_done_n">
+        <item quantity="one">%d setting imported</item>
+        <item quantity="other">%d settings imported</item>
+    </plurals>
     <string name="tools_export_apps">Export the list of work apps</string>
     <string name="tools_export_apps_desc">A text file with the apps you installed in the work profile, as a checklist for a new phone. App data cannot be exported.</string>
     <string name="tools_category_help">Help</string>
@@ -679,7 +694,11 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
         <item quantity="one">Your %d shortcut is still on the home screen.</item>
         <item quantity="other">All %d shortcuts are still on the home screen.</item>
     </plurals>
-    <string name="tools_shortcuts_missing">%1$d of your %2$d shortcuts are no longer on the home screen:</string>
+    <!-- The names of the shortcuts follow, one per line -->
+    <plurals name="tools_shortcuts_missing_n">
+        <item quantity="one">This shortcut is no longer on the home screen:</item>
+        <item quantity="other">These %d shortcuts are no longer on the home screen:</item>
+    </plurals>
     <string name="tools_shortcuts_restore">Put them back</string>
     <string name="tools_shortcuts_forget">Forget them</string>
 

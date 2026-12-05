@@ -54,9 +54,6 @@
     </plurals>
     <string name="life_busy_permission">Shelter membaca waktu mulai dan selesai acara di kalender pribadi Anda (tidak pernah judul, tempat, atau orangnya) untuk menampilkannya sebagai Sibuk di dalam profil kerja. Android akan meminta Anda mengizinkan akses kalender.</string>
     <string name="life_busy_options">Yang disalin</string>
-    <string name="life_busy_options_desc">%1$d hari ke depan, tanpa acara sepanjang hari</string>
-    <string name="life_busy_options_all_day">%1$d hari ke depan, termasuk acara sepanjang hari</string>
-    <string name="life_busy_days">%1$d hari ke depan</string>
     <string name="life_busy_all_day_on">Sertakan acara sepanjang hari</string>
     <string name="life_busy_all_day_off">Lewati acara sepanjang hari</string>
     <string name="life_busy_auto">Selalu perbarui</string>
@@ -226,7 +223,6 @@
     <string name="life_more_tap">Ketuk untuk meminta waktu tambahan.</string>
     <string name="life_more_tap_page">Ketuk untuk memberi waktu tambahan.</string>
     <string name="life_more_title">Waktu tambahan untuk %1$s</string>
-    <string name="life_more_minutes">%1$d menit lagi</string>
     <plurals name="life_more_opens">
         <item quantity="other">%1$d kali buka lagi</item>
     </plurals>

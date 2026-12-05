@@ -66,9 +66,6 @@
     </plurals>
     <string name="life_busy_permission">O Shelter lê o início e o fim dos eventos da sua agenda pessoal (nunca títulos, locais ou pessoas) para mostrá-los como Ocupado dentro do perfil de trabalho. O Android vai pedir que você permita o acesso à agenda.</string>
     <string name="life_busy_options">O que copiar</string>
-    <string name="life_busy_options_desc">Os próximos %1$d dias, sem eventos de dia inteiro</string>
-    <string name="life_busy_options_all_day">Os próximos %1$d dias, com eventos de dia inteiro</string>
-    <string name="life_busy_days">Os próximos %1$d dias</string>
     <string name="life_busy_all_day_on">Incluir eventos de dia inteiro</string>
     <string name="life_busy_all_day_off">Deixar de fora eventos de dia inteiro</string>
     <string name="life_busy_auto">Manter atualizados</string>
@@ -240,7 +237,6 @@
     <string name="life_more_tap">Toque para pedir mais tempo.</string>
     <string name="life_more_tap_page">Toque para dar mais tempo.</string>
     <string name="life_more_title">Mais tempo para %1$s</string>
-    <string name="life_more_minutes">Mais %1$d minutos</string>
     <plurals name="life_more_opens">
         <item quantity="one">Mais %1$d abertura</item>
         <item quantity="many">Mais %1$d aberturas</item>

@@ -194,7 +194,6 @@
     <string name="security_locked">工作資料夾已鎖定</string>
     <string name="security_wipe_after_failures">多次解鎖失敗後刪除工作資料夾</string>
     <string name="security_wipe_never">永不</string>
-    <string name="security_wipe_after_n">工作資料夾鎖定輸入錯誤 %d 次後</string>
     <string name="security_rename_profile">重新命名工作資料夾</string>
     <string name="security_rename_profile_desc">Android 在設定中為它顯示的名稱。</string>
     <string name="security_rename_profile_hint">新名稱</string>
@@ -387,8 +386,6 @@
     <string name="automation_api_text">傳送一個目標為「Activity」的 Intent，套件 net.typeblog.shelter，類別 net.typeblog.shelter.ui.ApiActivity，動作為以下其中之一：\n\nnet.typeblog.shelter.api.FREEZE_ALL\n（「自動凍結」清單）\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n（你在工作資料夾中安裝的所有應用程式，目前使用中的鍵盤除外）\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra「package」（文字）：應用程式的套件名稱。UNFREEZE_APP 也可接收「minutes」（整數），在這段時間後再次凍結該應用程式。\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra「group」（文字）：群組名稱。\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter：其他應用程式的控制已關閉（設定 > 自動化）。</string>
     <string name="api_no_such_group">Shelter：沒有這個名稱的群組。</string>
-    <string name="api_unfrozen">已解凍 %d 個應用程式</string>
-    <string name="api_frozen">已凍結 %d 個應用程式</string>
     <string name="api_screenshot_sync_on">螢幕截圖同步已開啟</string>
     <string name="api_screenshot_sync_off">螢幕截圖同步已關閉</string>
     <string name="shortcut_freeze_and_lock">全部凍結並鎖定</string>
@@ -448,7 +445,6 @@
     <plurals name="transfer_received">
         <item quantity="other">已將 %1$d 個檔案儲存到「%2$s」資料夾</item>
     </plurals>
-    <string name="transfer_received_partly">已儲存 %1$d 個檔案（共 %2$d 個）。其餘檔案無法讀取。</string>
     <plurals name="transfer_delete_failed">
         <item quantity="other">有 %d 個原始檔案無法刪除：它們的來源應用程式不允許這麼做。</item>
     </plurals>
@@ -513,7 +509,6 @@
     <string name="tools_dashboard">工作資料夾一覽</string>
     <string name="tools_dashboard_desc">應用程式、鎖定、限制、網路和同步。</string>
     <string name="dashboard_apps">應用程式：工作資料夾中已安裝 %1$d 個（含系統應用程式），已凍結 %2$d 個，已暫停 %3$d 個。</string>
-    <string name="dashboard_auto_freeze">「自動凍結」清單：%1$d 個應用程式。群組：%2$d 個。</string>
     <string name="dashboard_lock_unified">鎖定：工作資料夾使用手機的螢幕鎖定。</string>
     <string name="dashboard_lock_separate">鎖定：工作資料夾有自己的鎖定方式。</string>
     <string name="dashboard_policies">與預設值不同的限制：%1$d 項。自動凍結規則：%2$d 條。</string>
@@ -534,7 +529,6 @@
     <string name="tools_import_invalid">這不是 Shelter 匯出的設定檔。</string>
     <string name="tools_import_confirm">這個檔案中的設定將取代目前的設定，包括對工作資料夾的限制。Shelter 鎖定和工作資料夾鎖定不受影響。</string>
     <string name="tools_import_button">匯入</string>
-    <string name="tools_import_done">已匯入 %d 項設定</string>
     <string name="tools_export_apps">匯出工作應用程式清單</string>
     <string name="tools_export_apps_desc">一個文字檔，列出你在工作資料夾中安裝的應用程式，可作為換新手機時的檢查清單。應用程式資料無法匯出。</string>
     <string name="tools_category_help">說明</string>
@@ -651,7 +645,6 @@
     <plurals name="tools_shortcuts_all_there">
         <item quantity="other">全部 %d 個捷徑都還在主畫面上。</item>
     </plurals>
-    <string name="tools_shortcuts_missing">你的 %2$d 個捷徑中有 %1$d 個已不在主畫面上：</string>
     <string name="tools_shortcuts_restore">找回它們</string>
     <string name="tools_shortcuts_forget">忘記它們</string>
 

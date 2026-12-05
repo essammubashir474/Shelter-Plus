@@ -1,6 +1,6 @@
-# Locking and unlocking the profile (`plus.lock*`, `main.lock*`)
+# Lock and pause: locking and unlocking the profile (`plus.lock*`, `main.lock*`)
 
-Commands of the feature group **FeatLock** (`plus/FeatLock.java`), shown in Shelter under **Plus → Locking**. They follow the rules of the [automation guide](../AUTOMATION.md): "Let other apps control Shelter" must be on, commands marked *delete/expose* also need "Allow commands that can delete or expose data", and every answer arrives as the `net.typeblog.shelter.api.RESULT` broadcast.
+Commands of the feature group **FeatLock** (`plus/FeatLock.java`), shown in Shelter under **Plus → Lock and pause**. They follow the rules of the [automation guide](../AUTOMATION.md): "Let other apps control Shelter" must be on, commands marked *delete/expose* also need "Allow commands that can delete or expose data", and every answer arrives as the `net.typeblog.shelter.api.RESULT` broadcast.
 
 **The work profile's own lock.** Almost everything here acts on the work profile's *own* lock. While the work profile shares the phone's lock ("one lock"), Android would apply these policies to the phone's lock screen instead (for example `plus.lockNow` would switch the screen off and lock the whole phone, and the idle timer would shorten the phone's screen timeout). So they are refused with *The work profile needs a lock of its own for this…* until the work profile has a PIN, pattern or password of its own, and Android 9 or later is needed to tell. Turning on auto-lock or any stronger-lock setting also turns on "Always keep a separate work lock".
 
@@ -8,7 +8,9 @@ Commands of the feature group **FeatLock** (`plus/FeatLock.java`), shown in Shel
 
 **Arguments sent as text.** Shelter turns `true`/`false` and plain numbers into booleans and numbers. A switch may also be sent as `1`/`0`, `yes`/`no` or `on`/`off`. `code`, `pin`, `text` and `longText` always stay text, exactly as sent (leading zeros too).
 
-**Stronger with normal access, weaker only with delete/expose.** `plus.lockIdle`, `plus.lockOnLeave` and `plus.lockHarden` can only make the work lock stronger; a value that would make it weaker (switching auto-lock off, a longer time, no cold lock, fingerprint allowed again…) is refused with *This would make the work lock weaker…*. `plus.lockStrong` takes the same settings and may change them either way, so it needs "Allow commands that can delete or expose data". Shelter's own Locking page can always change them.
+**Stronger with normal access, weaker only with delete/expose.** `plus.lockIdle`, `plus.lockOnLeave` and `plus.lockHarden` can only make the work lock stronger; a value that would make it weaker (switching auto-lock off, a longer time, no deep lock, fingerprint allowed again…) is refused with *This would make the work lock weaker…*. `plus.lockStrong` takes the same settings and may change them either way, so it needs "Allow commands that can delete or expose data". Shelter's own Lock and pause page can always change them.
+
+**Deep lock.** What Shelter's pages call a deep lock ("Deep-lock now", "Deep lock when I leave") is the `cold` lock of these commands (older versions of this guide called it a cold lock): Android also drops the key to the work profile's storage, as after a restart. The argument and answer names (`cold`, `leaveCold`, `coldLock`) stay as they are.
 
 **Border mode.** While border mode is on ([`plus.borderStart`](safety.md#plusborderstart)), it may ask for a shorter idle timeout and a shorter PIN interval for the work profile. The stricter of border mode's value and your own setting here is used. When border mode ends, your own settings (or none) apply again. The answers' `idleMinutes` and `pinHours` are always your own settings; `plus.lockStatus` also shows what is in effect (`maximumTimeToLock`, `strongAuthTimeout`) and what border mode asks for (`borderMaxTimeToLock`, `borderStrongAuthTimeout`). Like everything here, these only apply while the work profile has its own lock; with "one lock" the work profile locks together with the phone, and border mode sets the phone's own lock itself. Before Android 9, where Shelter cannot tell one lock from two, border mode's values are put on the work profile anyway while it has a PIN, pattern or password (with one lock they are the same as the phone's own, which border mode sets too); your own settings here still wait for Android 9.
 
@@ -16,11 +18,11 @@ Commands of the feature group **FeatLock** (`plus/FeatLock.java`), shown in Shel
 
 | Command | What it does | Access |
 |---|---|---|
-| [`plus.lockStatus`](#pluslockstatus) | Everything the Locking page shows | normal |
+| [`plus.lockStatus`](#pluslockstatus) | Everything the Lock and pause page shows | normal |
 | [`plus.lockPrepare`](#pluslockprepare) | Makes Shelter's lock screens reachable from the personal side | normal |
-| [`plus.lockNow`](#pluslocknow) | Lock the work profile now, optionally cold | normal |
+| [`plus.lockNow`](#pluslocknow) | Lock the work profile now, optionally a deep lock | normal |
 | [`plus.lockIdle`](#pluslockidle) | Lock after N minutes without use (on or sooner only) | normal |
-| [`plus.lockOnLeave`](#pluslockonleave) | Lock when the user leaves the work apps (on, sooner or cold only) | normal |
+| [`plus.lockOnLeave`](#pluslockonleave) | Lock when the user leaves the work apps (on, sooner or deep lock only) | normal |
 | [`plus.lockHarden`](#pluslockharden) | Make the work lock stronger (never weaker) | normal |
 | [`plus.lockStrong`](#pluslockstrong) | Change any work-lock setting either way | delete/expose |
 | [`plus.lockRecoverySetup`](#pluslockrecoverysetup) | Make a new recovery code | delete/expose |
@@ -42,7 +44,7 @@ Commands of the feature group **FeatLock** (`plus/FeatLock.java`), shown in Shel
 
 #### `plus.lockStatus`
 
-The state of the work lock and of every switch on the Locking page.
+The state of the work lock and of every switch on the Lock and pause page.
 
 **Arguments:** none.
 **Returns:**
@@ -58,7 +60,7 @@ The state of the work lock and of every switch on the Locking page.
 | `usageAccess` | boolean | Shelter has usage access in the work profile (needed by `plus.lockOnLeave`) |
 | `idleMinutes` | whole number | `plus.lockIdle` setting, 0 = off |
 | `leaveMinutes` | whole number | `plus.lockOnLeave` setting, -1 = off, 0 = right away |
-| `leaveCold` | boolean | Leaving cold-locks |
+| `leaveCold` | boolean | "Deep lock when I leave" |
 | `keepSeparate` | boolean | "Always keep a separate work lock" |
 | `biometrics` | boolean | `false` = fingerprint and face are off for the work profile |
 | `complexity` | text | `none`, `low`, `medium` or `high` |
@@ -94,9 +96,9 @@ Lock the work profile now. The phone stays unlocked; work apps ask for the work 
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `cold` | boolean | no | `true`: cold lock. Android also drops the key to the work profile's storage, as after a restart: work apps (Shelter's too) stop until the work PIN is typed, and the recovery code cannot be used until then. Android 8 and later, phones with file-based encryption. Default `false`. |
+| `cold` | boolean | no | `true`: deep lock ("Deep-lock now"). Android also drops the key to the work profile's storage, as after a restart: work apps (Shelter's too) stop until the work PIN is typed, and the recovery code cannot be used until then. Android 8 and later, phones with file-based encryption. Default `false`. |
 
-**Returns:** nothing extra. After a cold lock the answer may not arrive, because the Shelter inside the work profile is stopped as well; the `work_locked` event is sent before that.
+**Returns:** nothing extra. After a deep lock the answer may not arrive, because the Shelter inside the work profile is stopped as well; the `work_locked` event is sent before that.
 **Access:** normal. Needs the work profile's own lock.
 
 ```sh
@@ -120,12 +122,12 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.lockOnLeave`
 
-Lock the work profile when the user leaves the work apps: another app comes to the front or the screen goes off. Uses Shelter's work-app watcher (it shows a notification while it runs; it starts and stops with this setting) and needs usage access for Shelter inside the work profile. The watcher looks at the screen about every 4 seconds while it is on, so "right away" means within a few seconds; switching the screen off counts at once. Shelter's own screens do not count as work apps. This command only switches it on, makes it sooner or makes it cold; to switch it off, make it later or stop the cold lock, use [`plus.lockStrong`](#pluslockstrong) with `leaveMinutes` and `leaveCold`.
+Lock the work profile when the user leaves the work apps: another app comes to the front or the screen goes off. Uses Shelter's work-app watcher (it shows a notification while it runs; it starts and stops with this setting) and needs usage access for Shelter inside the work profile. The watcher looks at the screen about every 4 seconds while it is on, so "right away" means within a few seconds; switching the screen off counts at once. Shelter's own screens do not count as work apps. This command only switches it on, makes it sooner or makes it a deep lock; to switch it off, make it later or stop the deep lock, use [`plus.lockStrong`](#pluslockstrong) with `leaveMinutes` and `leaveCold`.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `minutes` | whole number | yes | 0 = right away (within a few seconds), or minutes after leaving (up to 1440). Coming back to a work app before then cancels it. -1 (off) or more minutes than now is refused while it is on. |
-| `cold` | boolean | no | `true`: lock cold (see `plus.lockNow`). Unchanged if left out; `false` is refused while it is on. |
+| `cold` | boolean | no | `true`: deep lock ("Deep lock when I leave", see `plus.lockNow`). Unchanged if left out; `false` is refused while it is on. |
 
 **Returns:** `minutes`, `cold`, `usageAccess` (boolean: if `false`, nothing will happen until Shelter has usage access in the work profile), and everything `plus.lockHarden` returns.
 **Access:** normal. Needs the work profile's own lock.
@@ -146,7 +148,7 @@ Make the work lock stronger. Each argument is optional, but give at least one; a
 | `pinHours` | whole number | no | Ask for the work PIN at least every N hours (1-72) even when fingerprint or face is used; 0 = Android's default of 72 hours (Android 8 and later). While border mode asks for a shorter interval, the shorter one is used. |
 | `idleMinutes` | whole number | no | Lock after N minutes without use, 1-1440; 0 = off (as `plus.lockIdle`) |
 | `leaveMinutes` | whole number | no | Lock on leaving the work apps: 0 = right away, N minutes after, -1 = off (as `plus.lockOnLeave`) |
-| `leaveCold` | boolean | no | Leaving cold-locks (Android 8 and later) |
+| `leaveCold` | boolean | no | "Deep lock when I leave" (Android 8 and later) |
 
 **Returns:** `separate`, `biometrics`, `complexity`, `pinHours`, `idleMinutes`, `leaveMinutes`, `leaveCold` (the settings now), `usageAccess`, `passwordSufficientKnown`, `passwordSufficient`.
 **Access:** normal. `biometrics=false`, a `complexity` other than `none`, `pinHours` above 0, `idleMinutes` above 0 and `leaveMinutes` of 0 or more need the work profile's own lock, and also switch on `separate`.
@@ -157,7 +159,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.lockStrong`
 
-Same arguments and answer as `plus.lockHarden`, but the settings may also be made weaker: fingerprint allowed again, a lower strength, a longer interval, `separate=false`, auto-lock off or later (`idleMinutes`), lock on leaving off or later (`leaveMinutes`), no cold lock (`leaveCold=false`). `separate=false` is refused while auto-lock, leaving-lock or any stronger-lock setting stays on, because they would then reach the phone's own lock screen. Shelter's own Locking page uses this command.
+Same arguments and answer as `plus.lockHarden`, but the settings may also be made weaker: fingerprint allowed again, a lower strength, a longer interval, `separate=false`, auto-lock off or later (`idleMinutes`), lock on leaving off or later (`leaveMinutes`), no deep lock (`leaveCold=false`). `separate=false` is refused while auto-lock, leaving-lock or any stronger-lock setting stays on, because they would then reach the phone's own lock screen. Shelter's own Lock and pause page uses this command.
 
 **Access:** delete/expose (it can switch protections off).
 
@@ -276,7 +278,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Commands (personal side)
 
-Pausing turns the work profile off the way the system's "Work apps" switch does: its apps stop and send no notifications. Android lets only the home-screen app and the system do this; Shelter does it through **Shizuku** (started through wireless debugging or adb; a Shizuku started as root cannot do it). Shelter must have been allowed to use Shizuku (Plus → Locking asks). Turning the work profile back on asks for the work PIN if it has a lock of its own: Android does that itself.
+Pausing turns the work profile off the way the system's "Work apps" switch does: its apps stop and send no notifications. Android lets only the home-screen app and the system do this; Shelter does it through **Shizuku** (started through wireless debugging or adb; a Shizuku started as root cannot do it). Shelter must have been allowed to use Shizuku (Plus → Lock and pause asks). Turning the work profile back on asks for the work PIN if it has a lock of its own: Android does that itself.
 
 #### `main.lockPause`
 
@@ -336,7 +338,7 @@ Open a screen.
 |---|---|---|---|
 | `screen` | text | yes | `recover`: Shelter's recovery screen in the work profile (it opens even while the work profile is locked, as long as the phone has not been restarted since the work profile was last unlocked); `confirm`: type the work PIN once, which switches a new recovery code on; `enroll`: add a fingerprint for the work profile; `worklock`: the work profile's lock settings; `security`: the phone's security settings; `fingerprint`: the phone's fingerprint settings |
 
-**Returns:** nothing extra. `recover`, `confirm` and `enroll` fail with *Shelter cannot open its screen in the work profile right now* if the way in is missing. Shelter puts it back each time its start-up removes it, so this should be rare; [`plus.lockPrepare`](#pluslockprepare) adds it again (that needs the work profile to be reachable). After a restart, a cold lock or a pause the screen cannot open until the work PIN has been typed.
+**Returns:** nothing extra. `recover`, `confirm` and `enroll` fail with *Shelter cannot open its screen in the work profile right now* if the way in is missing. Shelter puts it back each time its start-up removes it, so this should be rare; [`plus.lockPrepare`](#pluslockprepare) adds it again (that needs the work profile to be reachable). After a restart, a deep lock or a pause the screen cannot open until the work PIN has been typed.
 **Access:** normal. The recovery screen can do nothing without the recovery code.
 
 ```sh
@@ -351,7 +353,7 @@ Sent as `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from the
 
 | Event | From | Extras | When |
 |---|---|---|---|
-| `work_locked` | work profile | `reason` (`command` or `leave`), `cold` (boolean) | Shelter locked the work profile (`plus.lockNow`, the Locking page, or leaving the work apps). Not sent for Android's own idle timeout. |
+| `work_locked` | work profile | `reason` (`command` or `leave`), `cold` (boolean: a deep lock) | Shelter locked the work profile (`plus.lockNow`, the Lock and pause page, or leaving the work apps). Not sent for Android's own idle timeout. |
 | `work_pin_recovered` | work profile | — | A new work PIN was set with the recovery code |
 | `work_paused` | personal side | — | The work profile was paused |
 | `work_resumed` | personal side | — | The work profile was turned back on |

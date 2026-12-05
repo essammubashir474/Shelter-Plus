@@ -22,10 +22,8 @@
     <!-- Filtre listeleri -->
     <string name="netx_lists">Filtre listeleri</string>
     <string name="netx_lists_choose">Listeleri seç</string>
-    <string name="netx_lists_summary">%1$s. Toplam yaklaşık %2$d alan adı.</string>
     <string name="netx_lists_none">Liste seçilmedi: filtre yalnızca sizin engellediğiniz adları engeller.</string>
     <string name="netx_lists_not_yet">(henüz indirilmedi)</string>
-    <string name="netx_lists_about_count">(yaklaşık %1$d alan adı)</string>
     <string name="netx_lists_update">Listeleri indir</string>
     <string name="netx_lists_update_desc">Seçilen listelerin en yeni sürümünü indirir</string>
     <string name="netx_lists_updating">İndiriliyor…</string>
@@ -39,7 +37,6 @@
         <item quantity="one">Shelter, %2$s üzerinden %1$d liste indirir. Yalnızca liste indirilir; sizinle ilgili hiçbir şey gönderilmez.</item>
         <item quantity="other">Shelter, %2$s üzerinden %1$d liste indirir. Yalnızca listeler indirilir; sizinle ilgili hiçbir şey gönderilmez.</item>
     </plurals>
-    <string name="netx_lists_download_size">Bu, yaklaşık %1$d alan adı eder.</string>
     <string name="netx_lists_started">İndiriliyor. Listeler hazır olunca Shelter size haber verir.</string>
     <string name="netx_lists_running">Zaten bir indirme sürüyor.</string>
     <string name="netx_lists_none_chosen">Seçilen listelerin hiçbirinin indirilmesi gerekmiyor.</string>
@@ -95,7 +92,6 @@
     <string name="netx_dns_use">Kullan</string>
     <string name="netx_dns_strict">Asla şifresiz DNS\'e geri dönme</string>
     <string name="netx_dns_strict_desc">Şifreli sunucuya ulaşılamazsa sorgular ağınızın DNS\'ine gitmek yerine başarısız olur</string>
-    <string name="netx_dns_stats">Son değişiklikten beri: %1$d sorgu yanıtlandı, %2$d sorgu başarısız oldu.</string>
     <string name="netx_dns_last_error">Son sorun: %1$s</string>
     <!-- Şifreli DNS'in son sorununda "HTTP 505: " sonrasında gösterilir -->
     <string name="netx_dns_error_http2">sunucu yalnızca HTTP/2 kabul ediyor ve Shelter onu burada kullanamıyor</string>

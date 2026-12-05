@@ -120,6 +120,15 @@
         <intent>
             <action android:name="android.net.VpnService"/>
         </intent>
+        <!-- Apps that can read the screen or the notifications: only so that the spyware alert
+             (FeatExposure) can name them. Spyware often has no screen, and Android then hides it
+             from other apps. FeatExposure keeps its "visible" flag as it was without these. -->
+        <intent>
+            <action android:name="android.accessibilityservice.AccessibilityService"/>
+        </intent>
+        <intent>
+            <action android:name="android.service.notification.NotificationListenerService"/>
+        </intent>
     </queries>
 
     <application

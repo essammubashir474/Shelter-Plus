@@ -22,10 +22,8 @@
     <!-- फ़िल्टर सूचियां -->
     <string name="netx_lists">फ़िल्टर सूचियां</string>
     <string name="netx_lists_choose">सूचियां चुनें</string>
-    <string name="netx_lists_summary">%1$s। कुल मिलाकर लगभग %2$d डोमेन।</string>
     <string name="netx_lists_none">कोई सूची नहीं चुनी गई: फ़िल्टर सिर्फ़ वे नाम ब्लॉक करता है जो आपने खुद ब्लॉक किए।</string>
     <string name="netx_lists_not_yet">(अभी डाउनलोड नहीं हुई)</string>
-    <string name="netx_lists_about_count">(लगभग %1$d डोमेन)</string>
     <string name="netx_lists_update">सूचियां डाउनलोड करें</string>
     <string name="netx_lists_update_desc">चुनी गई सूचियों का सबसे नया वर्शन लाएं</string>
     <string name="netx_lists_updating">अभी डाउनलोड हो रहा है…</string>
@@ -39,7 +37,6 @@
         <item quantity="one">Shelter %2$s से %1$d सूची डाउनलोड करता है। सिर्फ़ सूची लाई जाती है; आपके बारे में कुछ नहीं भेजा जाता।</item>
         <item quantity="other">Shelter %2$s से %1$d सूचियां डाउनलोड करता है। सिर्फ़ सूचियां लाई जाती हैं; आपके बारे में कुछ नहीं भेजा जाता।</item>
     </plurals>
-    <string name="netx_lists_download_size">यह लगभग %1$d डोमेन हैं।</string>
     <string name="netx_lists_started">डाउनलोड हो रहा है। सूचियां तैयार होने पर Shelter आपको बताएगा।</string>
     <string name="netx_lists_running">एक डाउनलोड पहले से चल रहा है।</string>
     <string name="netx_lists_none_chosen">चुनी गई किसी भी सूची को डाउनलोड करने की ज़रूरत नहीं।</string>
@@ -95,7 +92,6 @@
     <string name="netx_dns_use">इस्तेमाल करें</string>
     <string name="netx_dns_strict">कभी भी बिना एन्क्रिप्शन वाले DNS पर न लौटें</string>
     <string name="netx_dns_strict_desc">अगर एन्क्रिप्टेड सर्वर तक नहीं पहुंचा जा सकता, तो लुकअप आपके नेटवर्क के DNS पर जाने की जगह नाकाम हो जाते हैं</string>
-    <string name="netx_dns_stats">पिछले बदलाव के बाद से: %1$d लुकअप के जवाब मिले, %2$d नाकाम।</string>
     <string name="netx_dns_last_error">पिछली समस्या: %1$s</string>
     <string name="netx_dns_error_http2">सर्वर सिर्फ़ HTTP/2 लेता है, जिसे Shelter यहां इस्तेमाल नहीं कर सकता</string>
     <string name="netx_dns_error_address">गलत पता: %1$s</string>

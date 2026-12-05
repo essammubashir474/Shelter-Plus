@@ -173,7 +173,6 @@
     <string name="lockplus_rec_err_short">PIN baru minimal 4 karakter.</string>
     <string name="lockplus_rec_err_format">Kode pemulihan terdiri dari 20 huruf dan angka.</string>
     <string name="lockplus_rec_err_wrong">Ini bukan kode pemulihan yang benar.</string>
-    <string name="lockplus_rec_err_wait">Terlalu banyak kode salah. Coba lagi dalam %1$d detik.</string>
     <string name="lockplus_rec_err_none">Belum ada kode pemulihan yang disiapkan di profil kerja ini.</string>
     <string name="lockplus_rec_err_inactive">Kode pemulihan tidak pernah diaktifkan: PIN kerja tidak diketik setelah kode dibuat. Kode ini tidak bisa dipakai.</string>
     <string name="lockplus_rec_err_rejected">Android tidak menerima PIN baru.</string>

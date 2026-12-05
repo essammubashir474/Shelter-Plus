@@ -123,6 +123,8 @@ public final class Watch {
         }
         sLastGroupTick = now;
         Features.onTick(context, now);
+        // The work notification listener may have gone deaf (at most every 30 minutes)
+        WorkNotificationService.rebindIfDeafNowAndThen(context);
         // Keep the widget in the personal profile roughly up to date
         if (now - sLastState > 5 * 60_000L && Link.available()) {
             sLastState = now;
@@ -139,6 +141,7 @@ public final class Watch {
         if (now - sLastGroupTick < SLOW_TICK_SKIP && now >= sLastGroupTick) return;
         sLastGroupTick = now;
         Features.onSlowTick(context, now);
+        WorkNotificationService.rebindIfDeafNowAndThen(context);
     }
 
     // How long the watcher waits before it looks whether a slow tick is due: about a minute

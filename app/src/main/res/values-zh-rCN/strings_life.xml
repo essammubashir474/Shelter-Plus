@@ -54,9 +54,6 @@
     </plurals>
     <string name="life_busy_permission">Shelter 读取你个人日历中活动的开始和结束时间（绝不读取标题、地点或参与者），在工作资料中把它们显示为「忙碌」。Android 会请你允许访问日历。</string>
     <string name="life_busy_options">复制哪些内容</string>
-    <string name="life_busy_options_desc">未来 %1$d 天，不含全天活动</string>
-    <string name="life_busy_options_all_day">未来 %1$d 天，包含全天活动</string>
-    <string name="life_busy_days">未来 %1$d 天</string>
     <string name="life_busy_all_day_on">包含全天活动</string>
     <string name="life_busy_all_day_off">不含全天活动</string>
     <string name="life_busy_auto">自动保持最新</string>
@@ -226,7 +223,6 @@
     <string name="life_more_tap">点按即可申请更多时间。</string>
     <string name="life_more_tap_page">点按即可给予更多时间。</string>
     <string name="life_more_title">%1$s：更多时间</string>
-    <string name="life_more_minutes">再用 %1$d 分钟</string>
     <plurals name="life_more_opens">
         <item quantity="other">再打开 %1$d 次</item>
     </plurals>

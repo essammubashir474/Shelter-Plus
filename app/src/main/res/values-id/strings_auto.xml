@@ -128,7 +128,6 @@
     <string name="auto_folders">Folder kerja</string>
     <string name="auto_folders_desc">Folder berisi aplikasi kerja di layar utama Anda, untuk peluncur yang tidak punya tab kerja. Mengetuk aplikasi akan mencairkan dan membukanya.</string>
     <string name="auto_folder_all">Semua aplikasi kerja</string>
-    <string name="auto_folder_all_desc">%1$d aplikasi, sesuai terakhir kali daftar Shelter dibuka</string>
     <plurals name="auto_folder_count">
         <item quantity="other">%d aplikasi</item>
     </plurals>
@@ -268,7 +267,6 @@
     <string name="auto_cfg_paste">Tempel dari teks</string>
     <string name="auto_cfg_paste_desc">Mengganti setelan ini dengan yang Anda salin</string>
     <string name="auto_cfg_paste_none">Salin setelan sebagai teks dulu (bentuknya seperti {\"name\": value}).</string>
-    <string name="auto_cfg_paste_confirm">Ganti setelan %2$s ini dengan %1$d setelan yang Anda salin?</string>
     <string name="auto_cfg_clear">Hapus semua</string>
     <string name="auto_cfg_clear_desc">Kembali ke default aplikasi</string>
     <string name="auto_cfg_clear_confirm">Hapus setiap setelan yang disetel Shelter untuk %1$s?</string>
@@ -328,10 +326,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">Impor</string>
     <string name="auto_share_not_code">Itu bukan kode penyiapan Shelter. Kode diawali dengan SHELTER-SETUP:1:</string>
-    <string name="auto_share_is_mode">Mode bernama \"%1$s\" dengan %2$d aplikasi. Hanya aplikasi yang ada di profil kerja Anda yang ditambahkan.</string>
-    <string name="auto_share_is_folder">Folder kerja bernama \"%1$s\" dengan %2$d aplikasi.</string>
     <string name="auto_share_is_rule">Sebuah aturan. Aturan ditambahkan dalam keadaan dijeda: periksa di Aturan lalu aktifkan.</string>
-    <string name="auto_share_done_mode">Mode \"%1$s\" ditambahkan dengan %2$d dari %3$d aplikasinya.</string>
     <string name="auto_share_done_rule">Aturan ditambahkan dalam keadaan dijeda. Buka Aturan untuk memeriksa dan mengaktifkannya.</string>
     <string name="auto_share_done_folder">Folder ditambahkan. Taruh di layar utama dari Folder kerja.</string>
     <string name="auto_share_code_desc">Pindai dengan kamera ponsel, atau kirim atau salin kodenya.</string>

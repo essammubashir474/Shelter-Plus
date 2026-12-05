@@ -194,7 +194,6 @@
     <string name="security_locked">অফিস প্রোফাইল লক হয়েছে</string>
     <string name="security_wipe_after_failures">ভুল আনলক চেষ্টার পর অফিস প্রোফাইল মুছে ফেলুন</string>
     <string name="security_wipe_never">কখনও না</string>
-    <string name="security_wipe_after_n">অফিস লকে %dবার ভুল চেষ্টার পর</string>
     <string name="security_rename_profile">অফিস প্রোফাইলের নাম বদলান</string>
     <string name="security_rename_profile_desc">সেটিংসে Android এটির জন্য যে নাম দেখায়।</string>
     <string name="security_rename_profile_hint">নতুন নাম</string>
@@ -397,8 +396,6 @@
     <string name="automation_api_text">একটি intent পাঠান, টার্গেট \"Activity\", প্যাকেজ net.typeblog.shelter, ক্লাস net.typeblog.shelter.ui.ApiActivity, আর এই action-গুলোর একটি:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(অটো ফ্রিজ তালিকা)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(অফিস প্রোফাইলে আপনার ইনস্টল করা প্রতিটি অ্যাপ, এখন ব্যবহৃত কীবোর্ড ছাড়া)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (টেক্সট): অ্যাপের প্যাকেজের নাম। UNFREEZE_APP \"minutes\" (পূর্ণ সংখ্যা)-ও নেয়, যাতে ততক্ষণ পরে অ্যাপটি আবার ফ্রিজ হয়।\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (টেক্সট): গ্রুপের নাম।\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: অন্য অ্যাপ থেকে নিয়ন্ত্রণ বন্ধ আছে (সেটিংস, অটোমেশন)।</string>
     <string name="api_no_such_group">Shelter: এই নামে কোনো গ্রুপ নেই।</string>
-    <string name="api_unfrozen">%dটি অ্যাপ আনফ্রিজ হয়েছে</string>
-    <string name="api_frozen">%dটি অ্যাপ ফ্রিজ হয়েছে</string>
     <string name="api_screenshot_sync_on">স্ক্রিনশট সিঙ্ক চালু আছে</string>
     <string name="api_screenshot_sync_off">স্ক্রিনশট সিঙ্ক বন্ধ আছে</string>
     <string name="shortcut_freeze_and_lock">সব ফ্রিজ করে লক করুন</string>
@@ -460,7 +457,6 @@
         <item quantity="one">%1$dটি ফাইল “%2$s” ফোল্ডারে সেভ হয়েছে</item>
         <item quantity="other">%1$dটি ফাইল “%2$s” ফোল্ডারে সেভ হয়েছে</item>
     </plurals>
-    <string name="transfer_received_partly">%2$dটির মধ্যে %1$dটি ফাইল সেভ হয়েছে। বাকিগুলো পড়া যায়নি।</string>
     <plurals name="transfer_delete_failed">
         <item quantity="one">%dটি মূল ফাইল মোছা যায়নি: যে অ্যাপ থেকে এসেছে, সেটি অনুমতি দেয় না।</item>
         <item quantity="other">%dটি মূল ফাইল মোছা যায়নি: যেসব অ্যাপ থেকে এসেছে, সেগুলো অনুমতি দেয় না।</item>
@@ -527,7 +523,6 @@
     <string name="tools_dashboard">এক নজরে অফিস প্রোফাইল</string>
     <string name="tools_dashboard_desc">অ্যাপ, লক, বিধিনিষেধ, নেটওয়ার্ক ও সিঙ্ক।</string>
     <string name="dashboard_apps">অ্যাপ: অফিস প্রোফাইলে %1$dটি ইনস্টল করা (সিস্টেম অ্যাপসহ), %2$dটি ফ্রিজ করা, %3$dটি পজ করা।</string>
-    <string name="dashboard_auto_freeze">অটো ফ্রিজ তালিকা: %1$dটি অ্যাপ। গ্রুপ: %2$dটি।</string>
     <string name="dashboard_lock_unified">লক: অফিস প্রোফাইল ফোনের স্ক্রিন লক ব্যবহার করে।</string>
     <string name="dashboard_lock_separate">লক: অফিস প্রোফাইলের নিজস্ব লক আছে।</string>
     <string name="dashboard_policies">ডিফল্ট থেকে বদলানো বিধিনিষেধ: %1$d। স্বয়ংক্রিয় ফ্রিজের নিয়ম: %2$d।</string>
@@ -548,7 +543,6 @@
     <string name="tools_import_invalid">এটি Shelter-এর এক্সপোর্ট করা সেটিংস ফাইল নয়।</string>
     <string name="tools_import_confirm">এই ফাইলের সেটিংস বর্তমান সেটিংসের জায়গা নেবে, অফিস প্রোফাইলের বিধিনিষেধসহ। Shelter-এর লক ও অফিস লকে হাত দেওয়া হয় না।</string>
     <string name="tools_import_button">ইমপোর্ট করুন</string>
-    <string name="tools_import_done">%dটি সেটিং ইমপোর্ট হয়েছে</string>
     <string name="tools_export_apps">অফিস অ্যাপের তালিকা এক্সপোর্ট করুন</string>
     <string name="tools_export_apps_desc">অফিস প্রোফাইলে আপনার ইনস্টল করা অ্যাপগুলোর একটি টেক্সট ফাইল, নতুন ফোনের জন্য চেকলিস্ট হিসেবে। অ্যাপের ডেটা এক্সপোর্ট করা যায় না।</string>
     <string name="tools_category_help">সাহায্য</string>
@@ -669,7 +663,6 @@
         <item quantity="one">আপনার %dটি শর্টকাট এখনও হোম স্ক্রিনে আছে।</item>
         <item quantity="other">সব %dটি শর্টকাট এখনও হোম স্ক্রিনে আছে।</item>
     </plurals>
-    <string name="tools_shortcuts_missing">আপনার %2$dটি শর্টকাটের মধ্যে %1$dটি আর হোম স্ক্রিনে নেই:</string>
     <string name="tools_shortcuts_restore">সেগুলো ফিরিয়ে আনুন</string>
     <string name="tools_shortcuts_forget">সেগুলো ভুলে যান</string>
 

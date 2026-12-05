@@ -6,11 +6,9 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">İş profiline bağlanmak için İş sekmesini bir kez açın.</string>
-    <string name="hub_status_apps">%1$d iş uygulaması, %2$d dondurulmuş</string>
     <string name="hub_status_paused">%1$d duraklatılmış</string>
     <string name="hub_status_mode">Mod: %1$s</string>
     <string name="hub_status_focus">Odak oturumu %1$s saatine kadar</string>
-    <string name="hub_status_quarantine">Karantinada %1$d uygulama</string>
     <string name="hub_action_freeze_all">Tümünü dondur</string>
     <string name="hub_action_unfreeze_all">Tümünü aktifleştir</string>
     <string name="hub_action_focus">Odak</string>
@@ -122,7 +120,6 @@
     <string name="modes_name_hint">Örneğin: Spor salonu</string>
     <string name="modes_apps_title">\"%1$s\" modunun iş uygulamaları</string>
     <string name="modes_personal_title">\"%1$s\" modunun kişisel uygulamaları</string>
-    <string name="modes_personal_count">Ayrıca %1$d kişisel uygulama</string>
     <string name="modes_personal_needs_shizuku">Kişisel uygulamalar yalnızca Shizuku çalışırken kapatılıp açılabilir. İş uygulamaları için buna gerek yoktur.</string>
     <string name="modes_scheduled_at">%1$s saatinde açılır (%2$s)</string>
     <string name="modes_kids_on">Çocuk modu: Shelter kendini kilitler ve moddan çıkmak için parmak iziniz veya ekran kilidiniz gerekir</string>
@@ -261,14 +258,12 @@
     <string name="focus_session_stop_desc">Erken bitirmek için dokunun</string>
     <string name="focus_start_title">Odak süresi</string>
     <string name="focus_for_minutes">%1$d dakika</string>
-    <string name="focus_started">%1$d uygulama %2$d dakikalığına donduruldu.</string>
     <string name="focus_nothing_to_freeze">Dondurulacak bir şey yok: önce Otomatik Dondur listesine uygulama ekleyin (İş sekmesinde bir uygulamaya uzun basın).</string>
     <string name="focus_running_title">Odak oturumu sürüyor</string>
     <string name="focus_running_desc">%1$s saatine kadar.</string>
     <string name="focus_stop">Şimdi bitir</string>
     <string name="focus_keep">Devam et</string>
     <string name="focus_done_title">Odak oturumu bitti</string>
-    <string name="focus_done_desc">%1$d uygulama geri döndü. Tebrikler!</string>
     <string name="focus_limits">Günlük sınırlar</string>
     <string name="focus_limit_add">Günlük sınır ekle</string>
     <string name="focus_limit_add_desc">Süre dolduğunda uygulama gece yarısına kadar duraklatılır</string>
@@ -277,7 +272,6 @@
     <string name="focus_limit_summary">Günlük sınır %1$s, bugün %2$s kullanıldı</string>
     <string name="focus_limit_reached_today">Bugünlük süre doldu: gece yarısına kadar duraklatıldı</string>
     <string name="limit_reached_title">%1$s için süre doldu</string>
-    <string name="limit_reached_desc">Bugünkü %1$d dakikalık sınırınız doldu. Uygulama gece yarısına kadar duraklatıldı.</string>
     <string name="focus_friction">Beklemeli aktifleştirme</string>
     <string name="focus_friction_apps">Sizi bekleten uygulamalar</string>
     <string name="focus_friction_desc">Bunlardan birini Shelter\'da aktifleştirdiğinizde önce on saniye beklemeniz istenir. Fikrinizi değiştirmeye yeter.</string>
@@ -541,7 +535,6 @@
     <!-- Apps and installing -->
     <string name="apps_intro">Uygulamaları iş profiline almak ve düzenli tutmak.</string>
     <string name="apps_new">Yeni kişisel uygulamalar</string>
-    <string name="apps_new_found">Son baktığınızdan beri %1$d yeni uygulama</string>
     <string name="apps_new_not_now">Şimdi değil</string>
     <string name="apps_ask_new">Yeni uygulamaları sor</string>
     <string name="apps_ask_new_desc">Bir uygulama yükledikten sonra Shelter\'ı açtığınızda, onu iş profiline de eklemeyi önerir</string>
@@ -765,7 +758,6 @@
     <!-- Tile and widget -->
     <string name="tile_mode">Shelter modu</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">%1$d dakika odaklan</string>
     <string name="chooser_focus_end">Odak oturumunu bitir</string>
     <string name="widget_plus_label">Shelter Plus durumu</string>
     <string name="widget_plus_description">Modunuz, odak oturumunuz ve bugün iş uygulamalarında geçen süre, hızlı düğmelerle</string>

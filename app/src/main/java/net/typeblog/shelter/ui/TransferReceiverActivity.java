@@ -200,7 +200,8 @@ public class TransferReceiverActivity extends Activity {
                 }
                 Toast.makeText(this, finalFailed == 0
                         ? getResources().getQuantityString(R.plurals.transfer_received, finalCopied, finalCopied, FOLDER)
-                        : getString(R.string.transfer_received_partly, finalCopied, finalCopied + finalFailed),
+                        : getResources().getQuantityString(R.plurals.transfer_received_partly_n,
+                                finalCopied + finalFailed, finalCopied, finalCopied + finalFailed),
                         Toast.LENGTH_LONG).show();
                 // Shelter Plus: shared to a chosen work app: give the files to it
                 if (target != null && !storedUris.isEmpty()) shareTo(target, storedUris, storedMimes, text);

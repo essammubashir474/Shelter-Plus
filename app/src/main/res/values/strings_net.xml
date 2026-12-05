@@ -22,10 +22,17 @@
     <!-- 42: filter lists -->
     <string name="netx_lists">Filter lists</string>
     <string name="netx_lists_choose">Choose the lists</string>
-    <string name="netx_lists_summary">%1$s. About %2$d domains in all.</string>
+    <!-- %1$s: the chosen lists, %2$d: domains (the form follows it) -->
+    <plurals name="netx_lists_summary_n">
+        <item quantity="one">%1$s. About %2$d domain in all.</item>
+        <item quantity="other">%1$s. About %2$d domains in all.</item>
+    </plurals>
     <string name="netx_lists_none">No list chosen: the filter blocks only the names you blocked yourself.</string>
     <string name="netx_lists_not_yet">(not downloaded yet)</string>
-    <string name="netx_lists_about_count">(about %1$d domains)</string>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="one">(about %1$d domain)</item>
+        <item quantity="other">(about %1$d domains)</item>
+    </plurals>
     <string name="netx_lists_update">Download the lists</string>
     <string name="netx_lists_update_desc">Fetch the newest version of the chosen lists</string>
     <string name="netx_lists_updating">Downloading now…</string>
@@ -39,7 +46,10 @@
         <item quantity="one">Shelter downloads %1$d list from %2$s. Only the list is fetched; nothing about you is sent.</item>
         <item quantity="other">Shelter downloads %1$d lists from %2$s. Only the lists are fetched; nothing about you is sent.</item>
     </plurals>
-    <string name="netx_lists_download_size">That is roughly %1$d domains.</string>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="one">That is roughly %1$d domain.</item>
+        <item quantity="other">That is roughly %1$d domains.</item>
+    </plurals>
     <string name="netx_lists_started">Downloading. Shelter tells you when the lists are ready.</string>
     <string name="netx_lists_running">A download is already running.</string>
     <string name="netx_lists_none_chosen">None of the chosen lists needs downloading.</string>
@@ -95,7 +105,11 @@
     <string name="netx_dns_use">Use it</string>
     <string name="netx_dns_strict">Never fall back to unencrypted DNS</string>
     <string name="netx_dns_strict_desc">If the encrypted server cannot be reached, lookups fail instead of going to your network\'s DNS</string>
-    <string name="netx_dns_stats">Since the last change: %1$d lookups answered, %2$d failed.</string>
+    <!-- %1$d: lookups answered (the form follows it), %2$d: lookups that failed -->
+    <plurals name="netx_dns_stats_n">
+        <item quantity="one">Since the last change: %1$d lookup answered, %2$d failed.</item>
+        <item quantity="other">Since the last change: %1$d lookups answered, %2$d failed.</item>
+    </plurals>
     <string name="netx_dns_last_error">Last problem: %1$s</string>
     <!-- Shown after "HTTP 505: " in the last problem of encrypted DNS -->
     <string name="netx_dns_error_http2">the server only takes HTTP/2, which Shelter cannot use here</string>

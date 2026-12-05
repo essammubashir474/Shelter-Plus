@@ -176,7 +176,6 @@
     <string name="lockplus_rec_err_short">В новом PIN-коде должно быть не меньше 4 символов.</string>
     <string name="lockplus_rec_err_format">Код восстановления состоит из 20 букв и цифр.</string>
     <string name="lockplus_rec_err_wrong">Это неверный код восстановления.</string>
-    <string name="lockplus_rec_err_wait">Слишком много неверных кодов. Повторите через %1$d с.</string>
     <string name="lockplus_rec_err_none">В этом рабочем профиле не настроен код восстановления.</string>
     <string name="lockplus_rec_err_inactive">Код восстановления так и не был включён: после его создания рабочий PIN-код не вводили. Использовать его нельзя.</string>
     <string name="lockplus_rec_err_rejected">Android не принял новый PIN-код.</string>

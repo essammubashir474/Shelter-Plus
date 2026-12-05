@@ -138,7 +138,6 @@
     <string name="auto_folders">مجلدات العمل</string>
     <string name="auto_folders_desc">مجلد لتطبيقات العمل على شاشتك الرئيسية، للمشغّلات التي ليس فيها تبويب للعمل. النقر على تطبيق يلغي تجميده ويفتحه.</string>
     <string name="auto_folder_all">كل تطبيقات العمل</string>
-    <string name="auto_folder_all_desc">التطبيقات: %1$d، حسب آخر مرة فُتحت فيها قائمة Shelter</string>
     <plurals name="auto_folder_count">
         <item quantity="zero">‏%d تطبيق</item>
         <item quantity="one">تطبيق واحد</item>
@@ -293,7 +292,6 @@
     <string name="auto_cfg_paste">لصق من نص</string>
     <string name="auto_cfg_paste_desc">يستبدل هذه الإعدادات بإعدادات نسختها</string>
     <string name="auto_cfg_paste_none">انسخ الإعدادات كنص أولًا (تبدو هكذا {\"name\": value}).</string>
-    <string name="auto_cfg_paste_confirm">هل تريد استبدال إعدادات %2$s هذه بالإعدادات التي نسختها (%1$d)؟</string>
     <string name="auto_cfg_clear">مسح الكل</string>
     <string name="auto_cfg_clear_desc">العودة إلى الإعدادات الافتراضية للتطبيق</string>
     <string name="auto_cfg_clear_confirm">هل تريد مسح كل إعداد ضبطه Shelter لـ %1$s؟</string>
@@ -358,10 +356,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">استيراد</string>
     <string name="auto_share_not_code">هذا ليس رمز إعداد Shelter. تبدأ الرموز بـ SHELTER-SETUP:1:</string>
-    <string name="auto_share_is_mode">وضع باسم «%1$s» يضم %2$d من التطبيقات. تُضاف فقط التطبيقات الموجودة في ملفك الشخصي للعمل.</string>
-    <string name="auto_share_is_folder">مجلد عمل باسم «%1$s» يضم %2$d من التطبيقات.</string>
     <string name="auto_share_is_rule">قاعدة. تُضاف متوقفة مؤقتًا: راجعها في «القواعد» وفعّلها.</string>
-    <string name="auto_share_done_mode">تمت إضافة الوضع «%1$s» مع %2$d من أصل %3$d من تطبيقاته.</string>
     <string name="auto_share_done_rule">تمت إضافة القاعدة، متوقفة مؤقتًا. افتح «القواعد» لمراجعتها وتفعيلها.</string>
     <string name="auto_share_done_folder">تمت إضافة المجلد. ضعه على الشاشة الرئيسية من «مجلدات العمل».</string>
     <string name="auto_share_code_desc">امسحه بكاميرا هاتف، أو أرسل الرمز أو انسخه.</string>

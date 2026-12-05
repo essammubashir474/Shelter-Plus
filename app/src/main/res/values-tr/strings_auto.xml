@@ -130,7 +130,6 @@
     <string name="auto_folders">İş klasörleri</string>
     <string name="auto_folders_desc">Ana ekranınızda, iş sekmesi olmayan ana ekran uygulamaları için bir iş uygulamaları klasörü. Bir uygulamaya dokunmak onu aktifleştirir ve açar.</string>
     <string name="auto_folder_all">Tüm iş uygulamaları</string>
-    <string name="auto_folder_all_desc">%1$d uygulama, Shelter\'ın listesinin son açıldığı zamana göre</string>
     <plurals name="auto_folder_count">
         <item quantity="one">%d uygulama</item>
         <item quantity="other">%d uygulama</item>
@@ -273,7 +272,6 @@
     <string name="auto_cfg_paste">Metinden yapıştır</string>
     <string name="auto_cfg_paste_desc">Bu ayarları kopyaladıklarınızla değiştirir</string>
     <string name="auto_cfg_paste_none">Önce ayarları metin olarak kopyalayın ({\"name\": value} gibi görünürler).</string>
-    <string name="auto_cfg_paste_confirm">%2$s uygulamasının bu ayarları, kopyaladığınız %1$d ayarla değiştirilsin mi?</string>
     <string name="auto_cfg_clear">Tümünü temizle</string>
     <string name="auto_cfg_clear_desc">Uygulamanın kendi varsayılanlarına döner</string>
     <string name="auto_cfg_clear_confirm">Shelter\'ın %1$s için yaptığı tüm ayarlar temizlensin mi?</string>
@@ -334,10 +332,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">İçe aktar</string>
     <string name="auto_share_not_code">Bu bir Shelter kurulum kodu değil. Kodlar SHELTER-SETUP:1: ile başlar</string>
-    <string name="auto_share_is_mode">%2$d uygulamalı \"%1$s\" adlı bir mod. Yalnızca iş profilinizde olan uygulamalar eklenir.</string>
-    <string name="auto_share_is_folder">%2$d uygulamalı \"%1$s\" adlı bir iş klasörü.</string>
     <string name="auto_share_is_rule">Bir kural. Duraklatılmış olarak eklenir: Kurallar sayfasında ona bakın ve açın.</string>
-    <string name="auto_share_done_mode">\"%1$s\" modu, %3$d uygulamasından %2$d tanesiyle eklendi.</string>
     <string name="auto_share_done_rule">Kural duraklatılmış olarak eklendi. Bakmak ve açmak için Kurallar sayfasını açın.</string>
     <string name="auto_share_done_folder">Klasör eklendi. İş klasörleri bölümünden ana ekrana ekleyin.</string>
     <string name="auto_share_code_desc">Bir telefonun kamerasıyla tarayın ya da kodu gönderin veya kopyalayın.</string>

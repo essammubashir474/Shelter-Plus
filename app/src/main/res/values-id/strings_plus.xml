@@ -6,11 +6,9 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">Buka tab Kerja sekali untuk terhubung ke profil kerja.</string>
-    <string name="hub_status_apps">%1$d aplikasi kerja, %2$d dibekukan</string>
     <string name="hub_status_paused">%1$d dijeda</string>
     <string name="hub_status_mode">Mode: %1$s</string>
     <string name="hub_status_focus">Sesi fokus sampai %1$s</string>
-    <string name="hub_status_quarantine">%1$d aplikasi dalam karantina</string>
     <string name="hub_action_freeze_all">Bekukan semua</string>
     <string name="hub_action_unfreeze_all">Cairkan semua</string>
     <string name="hub_action_focus">Fokus</string>
@@ -120,7 +118,6 @@
     <string name="modes_name_hint">Contoh: Gym</string>
     <string name="modes_apps_title">Aplikasi kerja \"%1$s\"</string>
     <string name="modes_personal_title">Aplikasi pribadi \"%1$s\"</string>
-    <string name="modes_personal_count">Juga %1$d aplikasi pribadi</string>
     <string name="modes_personal_needs_shizuku">Aplikasi pribadi hanya bisa dimatikan dan dinyalakan saat Shizuku berjalan. Aplikasi kerja tetap bisa tanpa Shizuku.</string>
     <string name="modes_scheduled_at">Aktif pukul %1$s, %2$s</string>
     <string name="modes_kids_on">Mode anak: Shelter mengunci dirinya, dan keluar dari mode ini memerlukan sidik jari atau kunci layar Anda</string>
@@ -258,14 +255,12 @@
     <string name="focus_session_stop_desc">Ketuk untuk mengakhirinya lebih awal</string>
     <string name="focus_start_title">Fokus selama</string>
     <string name="focus_for_minutes">%1$d menit</string>
-    <string name="focus_started">%1$d aplikasi dibekukan selama %2$d menit.</string>
     <string name="focus_nothing_to_freeze">Tidak ada yang bisa dibekukan: tambahkan aplikasi ke daftar Bekukan Otomatis dulu (tekan lama aplikasi di tab Kerja).</string>
     <string name="focus_running_title">Sesi fokus berjalan</string>
     <string name="focus_running_desc">Sampai %1$s.</string>
     <string name="focus_stop">Akhiri sekarang</string>
     <string name="focus_keep">Lanjutkan</string>
     <string name="focus_done_title">Sesi fokus selesai</string>
-    <string name="focus_done_desc">%1$d aplikasi sudah kembali. Kerja bagus.</string>
     <string name="focus_limits">Batas harian</string>
     <string name="focus_limit_add">Tambahkan batas harian</string>
     <string name="focus_limit_add_desc">Saat waktunya habis, aplikasi dijeda sampai tengah malam</string>
@@ -274,7 +269,6 @@
     <string name="focus_limit_summary">Batas %1$s sehari, terpakai %2$s hari ini</string>
     <string name="focus_limit_reached_today">Habis untuk hari ini: dijeda sampai tengah malam</string>
     <string name="limit_reached_title">Waktu habis untuk %1$s</string>
-    <string name="limit_reached_desc">Batas %1$d menit Anda untuk hari ini sudah habis. Aplikasi dijeda sampai tengah malam.</string>
     <string name="focus_friction">Cairkan dengan hambatan</string>
     <string name="focus_friction_apps">Aplikasi yang membuat Anda menunggu</string>
     <string name="focus_friction_desc">Saat Anda mencairkan salah satu aplikasi ini di Shelter, Anda diminta menunggu sepuluh detik dulu. Cukup untuk berubah pikiran.</string>
@@ -537,7 +531,6 @@
     <!-- Apps and installing -->
     <string name="apps_intro">Memasukkan aplikasi ke profil kerja dan menjaganya tetap rapi.</string>
     <string name="apps_new">Aplikasi pribadi baru</string>
-    <string name="apps_new_found">%1$d aplikasi baru sejak terakhir Anda melihat</string>
     <string name="apps_new_not_now">Nanti saja</string>
     <string name="apps_ask_new">Tanyakan tentang aplikasi baru</string>
     <string name="apps_ask_new_desc">Saat Anda membuka Shelter setelah memasang aplikasi, Shelter menawarkan untuk memasukkannya juga ke profil kerja</string>
@@ -759,7 +752,6 @@
     <!-- Tile and widget -->
     <string name="tile_mode">Mode Shelter</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">Fokus selama %1$d menit</string>
     <string name="chooser_focus_end">Akhiri sesi fokus</string>
     <string name="widget_plus_label">Status Shelter Plus</string>
     <string name="widget_plus_description">Mode, fokus, dan waktu Anda di aplikasi kerja hari ini, dengan tombol cepat</string>

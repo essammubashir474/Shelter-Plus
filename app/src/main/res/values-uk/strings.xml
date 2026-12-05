@@ -198,7 +198,6 @@
     <string name="security_locked">Робочий профіль заблоковано</string>
     <string name="security_wipe_after_failures">Видаляти робочий профіль після невдалих спроб розблокування</string>
     <string name="security_wipe_never">Ніколи</string>
-    <string name="security_wipe_after_n">Після %d невдалих спроб розблокувати робочий профіль</string>
     <string name="security_rename_profile">Перейменувати робочий профіль</string>
     <string name="security_rename_profile_desc">Назва, яку Android показує для нього в налаштуваннях.</string>
     <string name="security_rename_profile_hint">Нова назва</string>
@@ -421,8 +420,6 @@
     <string name="automation_api_text">Надішліть інтент із ціллю «Activity» до пакета net.typeblog.shelter, клас net.typeblog.shelter.ui.ApiActivity, з однією з цих дій:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(список «Автозаморожування»)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(усі програми, які ви встановили в робочий профіль, крім поточної клавіатури)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra «package» (текст): назва пакета програми. UNFREEZE_APP також приймає «minutes» (ціле число), щоб знову заморозити програму після цього часу.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra «group» (текст): назва групи.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: керування іншими програмами вимкнено (Налаштування, Автоматизація).</string>
     <string name="api_no_such_group">Shelter: групи з такою назвою немає.</string>
-    <string name="api_unfrozen">Розморожено програм: %d</string>
-    <string name="api_frozen">Заморожено програм: %d</string>
     <string name="api_screenshot_sync_on">Синхронізацію знімків екрана ввімкнено</string>
     <string name="api_screenshot_sync_off">Синхронізацію знімків екрана вимкнено</string>
     <string name="shortcut_freeze_and_lock">Заморозити все й заблокувати</string>
@@ -488,7 +485,6 @@
         <item quantity="many">%1$d файлів збережено в папці «%2$s»</item>
         <item quantity="other">%1$d файлу збережено в папці «%2$s»</item>
     </plurals>
-    <string name="transfer_received_partly">Збережено файлів: %1$d із %2$d. Інші не вдалося прочитати.</string>
     <plurals name="transfer_delete_failed">
         <item quantity="one">%d оригінал не вдалося видалити: програма, з якої він надійшов, цього не дозволяє.</item>
         <item quantity="few">%d оригінали не вдалося видалити: програма, з якої вони надійшли, цього не дозволяє.</item>
@@ -559,7 +555,6 @@
     <string name="tools_dashboard">Робочий профіль коротко</string>
     <string name="tools_dashboard_desc">Програми, блокування, обмеження, мережа й синхронізація.</string>
     <string name="dashboard_apps">Програми: у робочому профілі встановлено %1$d (разом із системними), заморожено %2$d, призупинено %3$d.</string>
-    <string name="dashboard_auto_freeze">Список «Автозаморожування»: програм — %1$d. Груп: %2$d.</string>
     <string name="dashboard_lock_unified">Блокування: робочий профіль використовує блокування екрана телефона.</string>
     <string name="dashboard_lock_separate">Блокування: робочий профіль має власне блокування.</string>
     <string name="dashboard_policies">Обмежень змінено порівняно зі стандартними: %1$d. Правил автоматичного заморожування: %2$d.</string>
@@ -580,7 +575,6 @@
     <string name="tools_import_invalid">Це не файл налаштувань, експортований Shelter.</string>
     <string name="tools_import_confirm">Налаштування з цього файлу замінять поточні, зокрема обмеження робочого профілю. Блокування Shelter і блокування робочого профілю не зачіпаються.</string>
     <string name="tools_import_button">Імпортувати</string>
-    <string name="tools_import_done">Імпортовано налаштувань: %d</string>
     <string name="tools_export_apps">Експортувати список робочих програм</string>
     <string name="tools_export_apps_desc">Текстовий файл із програмами, які ви встановили в робочий профіль, — як контрольний список для нового телефона. Дані програм експортувати не можна.</string>
     <string name="tools_category_help">Довідка</string>
@@ -709,7 +703,6 @@
         <item quantity="many">Усі %d ярликів досі на головному екрані.</item>
         <item quantity="other">Усі %d ярлика досі на головному екрані.</item>
     </plurals>
-    <string name="tools_shortcuts_missing">Ярликів зникло з головного екрана: %1$d із %2$d:</string>
     <string name="tools_shortcuts_restore">Повернути їх</string>
     <string name="tools_shortcuts_forget">Забути їх</string>
 

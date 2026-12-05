@@ -1,6 +1,6 @@
-# Second phone life: automation commands
+# Life helpers: automation commands
 
-Commands of the feature group **FeatLife** (`plus/FeatLife.java`): contacts for work apps, busy
+Commands of the **Life helpers** page (feature group **FeatLife**, `plus/FeatLife.java`; formerly "Second phone life"): contacts for work apps, busy
 times, Quick Share, bank and UPI apps, driver set-up, games, the small-team kit, opens per day,
 "Ask for more time", personal-app limits and bedtime, and the assisted space. They work like every
 other command of the automation API (see [../AUTOMATION.md](../AUTOMATION.md)): send the activity
@@ -12,7 +12,7 @@ intent `net.typeblog.shelter.api.COMMAND` with the extra `command`, and read the
 - **normal**: needs "Let other apps control Shelter".
 - **delete or expose data**: also needs "Allow commands that can delete or expose data".
 - **app lock**: wakes (unfreezes, unpauses) apps, so Shelter asks for the fingerprint or screen
-  lock first when "lock opening work apps" is on.
+  lock first when "Lock work apps opened through Shelter" is on.
 - **main side**: answered by the Shelter of the personal profile (names start with `main.`).
 
 Lists can be sent as a JSON array inside the `args` extra (`--es args '{"keys":["a","b"]}'`) or,
@@ -38,7 +38,7 @@ Personal contacts you pick are copied into a plain address book inside the work 
 second WhatsApp shows names without seeing your whole address book. Shelter only ever changes or
 removes the copies it made itself.
 
-With "Keep them up to date" on (Second phone life page), Shelter copies the chosen contacts again
+With "Keep them up to date" on (Life helpers page), Shelter copies the chosen contacts again
 when its main screen or that page opens and the last copy is older than 12 hours. This also
 applies to busy times. A background job in the work profile writes the copy, as for
 `main.contactsSync`.
@@ -63,7 +63,7 @@ read contacts, and any change counts, also one that chooses fewer.
 
 Reads the chosen contacts in the personal profile and hands them to the work profile, where a
 background job writes them (the answer does not wait for the writing). Run it once a day to keep
-the copies up to date. Needs the contacts permission, given once on the Second phone life page.
+the copies up to date. Needs the contacts permission, given once on the Life helpers page.
 It only ever copies the people and labels chosen on the page (or with `main.contactsChoice`).
 
 No arguments. Returns: `count` (contacts sent), `queued` (true). `ok` means the copy was handed
@@ -457,15 +457,15 @@ The assisted space blocks apps from unknown sources and screenshots or screen sh
 Installing and updating from the Play Store stays allowed, because Android's "no installing" also
 stops every update, and banking apps that cannot update stop working.
 
-Set up from the Life page, it also switches on big icons and simple view on Shelter's own screens
-(those that were off). Turning it off on the Life page switches those two back off; ones that were
-already on before the set-up stay on. After `plus.assistedOff` this happens the next time the Life
-page is opened. `plus.assistedOn` and `plus.assistedOff` themselves do not change Shelter's look.
+Set up from the Life helpers page, it also switches on big icons and simple view on Shelter's own
+screens (those that were off). Turning it off on the Life helpers page switches those two back off;
+ones that were already on before the set-up stay on. After `plus.assistedOff` this happens the next
+time the Life helpers page is opened. `plus.assistedOn` and `plus.assistedOff` themselves do not change Shelter's look.
 
 ### plus.assisted
 
 No arguments. Returns: `on` (the assisted space is set up), `missing` (its restrictions that are
-off right now, for example switched off on the Security page; `plus.assistedOn` switches them on
+off right now, for example switched off on the Lock and security page; `plus.assistedOn` switches them on
 again). Access: normal.
 
     am start ... --es command plus.assisted

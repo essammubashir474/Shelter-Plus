@@ -128,7 +128,6 @@
     <string name="auto_folders">工作應用程式資料夾</string>
     <string name="auto_folders_desc">主畫面上的工作應用程式資料夾，適用於沒有工作分頁的啟動器。輕觸應用程式即可解凍並開啟。</string>
     <string name="auto_folder_all">所有工作應用程式</string>
-    <string name="auto_folder_all_desc">%1$d 個應用程式，以上次開啟 Shelter 清單時為準</string>
     <plurals name="auto_folder_count">
         <item quantity="other">%d 個應用程式</item>
     </plurals>
@@ -268,7 +267,6 @@
     <string name="auto_cfg_paste">從文字貼上</string>
     <string name="auto_cfg_paste_desc">以你複製的設定取代這些設定</string>
     <string name="auto_cfg_paste_none">請先將設定複製為文字（格式像 {\"name\": value}）。</string>
-    <string name="auto_cfg_paste_confirm">要以你複製的 %1$d 項設定取代 %2$s 的這些設定嗎？</string>
     <string name="auto_cfg_clear">全部清除</string>
     <string name="auto_cfg_clear_desc">恢復應用程式本身的預設值</string>
     <string name="auto_cfg_clear_confirm">要清除 Shelter 為 %1$s 設定的所有項目嗎？</string>
@@ -328,10 +326,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">匯入</string>
     <string name="auto_share_not_code">這不是 Shelter 設定組合代碼。代碼以 SHELTER-SETUP:1: 開頭</string>
-    <string name="auto_share_is_mode">名為「%1$s」的模式，含 %2$d 個應用程式。只會加入你工作資料夾中已有的應用程式。</string>
-    <string name="auto_share_is_folder">名為「%1$s」的工作應用程式資料夾，含 %2$d 個應用程式。</string>
     <string name="auto_share_is_rule">一條規則。加入後會處於暫停狀態：請在「規則」中查看並開啟。</string>
-    <string name="auto_share_done_mode">已加入模式「%1$s」，含其 %3$d 個應用程式中的 %2$d 個。</string>
     <string name="auto_share_done_rule">已加入規則（已暫停）。開啟「規則」即可查看並開啟。</string>
     <string name="auto_share_done_folder">已加入資料夾。請從「工作應用程式資料夾」將它放到主畫面。</string>
     <string name="auto_share_code_desc">用手機相機掃描，或傳送、複製代碼。</string>

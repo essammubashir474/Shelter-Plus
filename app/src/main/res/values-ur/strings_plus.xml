@@ -6,11 +6,9 @@
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
     <string name="hub_status_unknown">دفتری پروفائل سے جڑنے کے لیے ایک بار دفتری ٹیب کھولیں۔</string>
-    <string name="hub_status_apps">%1$d دفتری ایپس، %2$d منجمد</string>
     <string name="hub_status_paused">%1$d موقوف</string>
     <string name="hub_status_mode">موڈ: %1$s</string>
     <string name="hub_status_focus">%1$s تک فوکس سیشن</string>
-    <string name="hub_status_quarantine">قرنطینہ میں %1$d ایپس</string>
     <string name="hub_action_freeze_all">سب منجمد کریں</string>
     <string name="hub_action_unfreeze_all">سب غیر منجمد کریں</string>
     <string name="hub_action_focus">فوکس</string>
@@ -122,7 +120,6 @@
     <string name="modes_name_hint">مثلاً: جم</string>
     <string name="modes_apps_title">“%1$s” کی دفتری ایپس</string>
     <string name="modes_personal_title">“%1$s” کی ذاتی ایپس</string>
-    <string name="modes_personal_count">ساتھ میں %1$d ذاتی ایپس بھی</string>
     <string name="modes_personal_needs_shizuku">ذاتی ایپس صرف Shizuku چلتے ہوئے بند اور چالو کی جا سکتی ہیں۔ دفتری ایپس اس کے بغیر بھی کام کرتی ہیں۔</string>
     <string name="modes_scheduled_at">%2$s، %1$s پر خود چالو ہوتا ہے</string>
     <string name="modes_kids_on">بچوں کا موڈ: Shelter خود کو لاک کر لیتا ہے، اور موڈ سے نکلنے کے لیے آپ کا فنگر پرنٹ یا اسکرین لاک درکار ہے</string>
@@ -261,14 +258,12 @@
     <string name="focus_session_stop_desc">جلدی ختم کرنے کے لیے ٹیپ کریں</string>
     <string name="focus_start_title">کتنی دیر فوکس کریں</string>
     <string name="focus_for_minutes">%1$d منٹ</string>
-    <string name="focus_started">%1$d ایپس %2$d منٹ کے لیے منجمد۔</string>
     <string name="focus_nothing_to_freeze">منجمد کرنے کو کچھ نہیں: پہلے آٹو فریز فہرست میں ایپس شامل کریں (دفتری ٹیب میں کسی ایپ کو دبائے رکھیں)۔</string>
     <string name="focus_running_title">فوکس سیشن جاری ہے</string>
     <string name="focus_running_desc">%1$s تک۔</string>
     <string name="focus_stop">ابھی ختم کریں</string>
     <string name="focus_keep">جاری رکھیں</string>
     <string name="focus_done_title">فوکس سیشن ختم</string>
-    <string name="focus_done_desc">%1$d ایپس واپس آ گئیں۔ شاباش۔</string>
     <string name="focus_limits">یومیہ حدیں</string>
     <string name="focus_limit_add">یومیہ حد شامل کریں</string>
     <string name="focus_limit_add_desc">وقت پورا ہونے پر ایپ آدھی رات تک موقوف رہتی ہے</string>
@@ -277,7 +272,6 @@
     <string name="focus_limit_summary">روزانہ حد %1$s، آج %2$s استعمال ہوا</string>
     <string name="focus_limit_reached_today">آج کا وقت ختم: آدھی رات تک موقوف</string>
     <string name="limit_reached_title">%1$s کا وقت ختم</string>
-    <string name="limit_reached_desc">آج کے لیے آپ کی %1$d منٹ کی حد پوری ہو گئی۔ ایپ آدھی رات تک موقوف ہے۔</string>
     <string name="focus_friction">رکاوٹ کے ساتھ غیر منجمد کریں</string>
     <string name="focus_friction_apps">ایپس جو آپ کو انتظار کرواتی ہیں</string>
     <string name="focus_friction_desc">جب آپ Shelter میں ان میں سے کسی کو غیر منجمد کریں تو پہلے دس سیکنڈ انتظار کرنے کو کہا جاتا ہے۔ ارادہ بدلنے کے لیے کافی۔</string>
@@ -541,7 +535,6 @@
     <!-- Apps and installing -->
     <string name="apps_intro">دفتری پروفائل میں ایپس لانا اور انہیں ترتیب سے رکھنا۔</string>
     <string name="apps_new">نئی ذاتی ایپس</string>
-    <string name="apps_new_found">پچھلی بار دیکھنے کے بعد سے %1$d نئی ایپس</string>
     <string name="apps_new_not_now">ابھی نہیں</string>
     <string name="apps_ask_new">نئی ایپس کے بارے میں پوچھیں</string>
     <string name="apps_ask_new_desc">کوئی ایپ انسٹال کرنے کے بعد جب آپ Shelter کھولیں تو یہ اسے دفتری پروفائل میں بھی ڈالنے کی پیشکش کرتا ہے</string>
@@ -765,7 +758,6 @@
     <!-- Tile and widget -->
     <string name="tile_mode">Shelter موڈ</string>
     <string name="chooser_title">Shelter Plus</string>
-    <string name="chooser_focus">%1$d منٹ کے لیے فوکس</string>
     <string name="chooser_focus_end">فوکس سیشن ختم کریں</string>
     <string name="widget_plus_label">Shelter Plus کی صورتحال</string>
     <string name="widget_plus_description">آپ کا موڈ، فوکس اور آج دفتری ایپس میں وقت، فوری بٹنوں کے ساتھ</string>

@@ -129,7 +129,6 @@
     <string name="auto_folders">वर्क फ़ोल्डर</string>
     <string name="auto_folders_desc">होम स्क्रीन पर वर्क ऐप का एक फ़ोल्डर, उन लॉन्चर के लिए जिनमें वर्क टैब नहीं है। किसी ऐप पर टैप करने से वह अनफ़्रीज़ होकर खुल जाता है।</string>
     <string name="auto_folder_all">सभी वर्क ऐप</string>
-    <string name="auto_folder_all_desc">%1$d ऐप, जैसे पिछली बार Shelter की सूची खुलने पर थे</string>
     <plurals name="auto_folder_count">
         <item quantity="one">%d ऐप</item>
         <item quantity="other">%d ऐप</item>
@@ -272,7 +271,6 @@
     <string name="auto_cfg_paste">टेक्स्ट से पेस्ट करें</string>
     <string name="auto_cfg_paste_desc">इन सेटिंग को आपकी कॉपी की हुई सेटिंग से बदल देता है</string>
     <string name="auto_cfg_paste_none">पहले सेटिंग को टेक्स्ट के रूप में कॉपी करें (वे {\"name\": value} जैसी दिखती हैं)।</string>
-    <string name="auto_cfg_paste_confirm">%2$s की ये सेटिंग आपकी कॉपी की हुई %1$d सेटिंग से बदलें?</string>
     <string name="auto_cfg_clear">सब साफ़ करें</string>
     <string name="auto_cfg_clear_desc">ऐप की अपनी डिफ़ॉल्ट सेटिंग पर वापस</string>
     <string name="auto_cfg_clear_confirm">Shelter ने %1$s के लिए जो भी सेटिंग तय की है, वह सब साफ़ करें?</string>
@@ -333,10 +331,7 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">इंपोर्ट करें</string>
     <string name="auto_share_not_code">यह Shelter सेटअप कोड नहीं है। कोड SHELTER-SETUP:1: से शुरू होते हैं</string>
-    <string name="auto_share_is_mode">“%1$s” नाम का एक मोड, %2$d ऐप के साथ। सिर्फ़ वही ऐप जोड़े जाते हैं, जो आपकी वर्क प्रोफ़ाइल में हैं।</string>
-    <string name="auto_share_is_folder">“%1$s” नाम का एक वर्क फ़ोल्डर, %2$d ऐप के साथ।</string>
     <string name="auto_share_is_rule">एक नियम। यह रुका हुआ जोड़ा जाता है: नियम में इसे देखें और चालू करें।</string>
-    <string name="auto_share_done_mode">मोड “%1$s” जोड़ा गया, उसके %3$d में से %2$d ऐप के साथ।</string>
     <string name="auto_share_done_rule">नियम जोड़ा गया, पर अभी रुका हुआ है। इसे देखने और चालू करने के लिए नियम खोलें।</string>
     <string name="auto_share_done_folder">फ़ोल्डर जोड़ा गया। इसे वर्क फ़ोल्डर से होम स्क्रीन पर रखें।</string>
     <string name="auto_share_code_desc">इसे किसी फ़ोन के कैमरे से स्कैन करें, या कोड भेजें या कॉपी करें।</string>

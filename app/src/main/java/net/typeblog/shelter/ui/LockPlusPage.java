@@ -603,9 +603,10 @@ public class LockPlusPage extends PlusPage {
             if (r.getBoolean("valid")) {
                 message(getString(R.string.lockplus_rec_check), getString(R.string.lockplus_rec_valid));
             } else {
-                long wait = r.getLong("waitSeconds");
+                int wait = (int) Math.min(r.getLong("waitSeconds"), Integer.MAX_VALUE);
                 message(getString(R.string.lockplus_rec_check), wait > 0
-                        ? getString(R.string.lockplus_rec_err_wait, wait) : getString(R.string.lockplus_rec_invalid));
+                        ? getResources().getQuantityString(R.plurals.lockplus_rec_err_wait_n, wait, wait)
+                        : getString(R.string.lockplus_rec_invalid));
             }
         });
     }

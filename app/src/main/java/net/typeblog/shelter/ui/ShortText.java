@@ -63,7 +63,7 @@ final class ShortText {
         if (res == R.string.fragment_profile_work) return R.string.fragment_profile_main;
         if (res == R.string.netplus_category) return R.string.netplus_filter;
         if (res == R.string.automation_category_plus) return R.string.rules_entry_desc;
-        if (res == R.string.hub_status_mode) return R.string.hub_status_apps;
+        if (res == R.string.hub_status_mode) return R.string.hub_status_paused;
         return 0;
     }
 
