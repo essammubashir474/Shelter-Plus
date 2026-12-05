@@ -83,12 +83,10 @@ public class GuidePage extends PlusPage {
             if (progress[1] > 0) hero.progress(progress[0], progress[1]);
         }
 
-        // ---- country packs (the row is not called as its section is) ----
+        // ---- country packs: the row is called as the page it opens ----
         PreferenceCategory packs = section(screen, R.string.guide_packs_section);
-        Preference packsRow = item(packs, R.string.guide_packs_open, R.string.guide_packs_desc, R.string.guide_packs_desc_short,
+        item(packs, R.string.guide_packs, R.string.guide_packs_desc, R.string.guide_packs_desc_short,
                 R.drawable.ic_p_language, () -> activity().openPage(new GuidePacksPage()));
-        // The search still finds it by the packs' name
-        packsRow.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(R.string.guide_packs));
 
         // ---- the phone ----
         PreferenceCategory phone = section(screen, R.string.guide_phone_section);
