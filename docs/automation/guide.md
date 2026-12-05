@@ -1,6 +1,6 @@
-# Set-up and trust: commands for automation apps
+# Set-up guide: commands for automation apps
 
-The commands of the feature group **Regions, set-up and trust** (`plus/FeatGuide.java`): country and trip packs, the inspection tile, set-up by goal, the Android 17 check, the work profile's own settings screens, app reports, the overnight test, the sharing keeper and what Shelter itself does.
+The commands of the **Set-up guide** page (feature group `FeatGuide`, `plus/FeatGuide.java`; formerly "Regions, set-up and trust"): country and trip packs, the inspection tile, set-up by goal, the Android 17 check, the work profile's own settings screens, app reports, the overnight test, the sharing keeper and what Shelter itself does.
 
 How to send a command, read the answer and listen to events is explained in [the automation guide](../AUTOMATION.md). The argument types (text, boolean, whole number, package, package list) are the ones described there. Every command answers with `ok` (boolean) and, when it fails, `error` (text).
 
@@ -288,7 +288,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.reportUrl`
 
-A ready GitHub issue saying how a work app behaves in the work profile, with the app's name, package, version, where it was installed from, the Android version and the phone model. Shelter itself sends nothing. Note that `url` carries the whole text in the link: opening it sends the text to GitHub and leaves it in the browser's history, even if the issue is never submitted (it is only published when submitted). For the private way, put `text` on the clipboard and open `formUrl`, the empty form. In Shelter, the same report is under Set-up and trust, and on each work app's own page ("Report how this app behaves", with the app already chosen); both show the text before anything opens.
+A ready GitHub issue saying how a work app behaves in the work profile, with the app's name, package, version, where it was installed from, the Android version and the phone model. Shelter itself sends nothing. Note that `url` carries the whole text in the link: opening it sends the text to GitHub and leaves it in the browser's history, even if the issue is never submitted (it is only published when submitted). For the private way, put `text` on the clipboard and open `formUrl`, the empty form. In Shelter, the same report is in the Set-up guide, and on each work app's own page ("Report how this app behaves", with the app already chosen); both show the text before anything opens.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|

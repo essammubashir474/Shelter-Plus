@@ -28,7 +28,7 @@ Every command, argument and result key in this guide is taken from the code (`pl
    - [Rules](#rules)
    - [Stats and misc](#stats-and-misc)
    - [Updates and look (main.\*)](#updates-and-look-main)
-   - [Feature pages (Shelter Plus 2.1)](#feature-pages-shelter-plus-21): [Locking](#locking) · [Safety](#safety) · [Who can see in](#who-can-see-in) · [Notifications and calls](#notifications-and-calls) · [More network controls](#more-network-controls) · [App care](#app-care) · [Second phone life](#second-phone-life) · [Power tools](#power-tools) · [Set-up and trust](#set-up-and-trust)
+   - [Feature pages (Shelter Plus 2.1)](#feature-pages-shelter-plus-21): [Lock and pause](#lock-and-pause) · [Emergencies](#emergencies) · [Who can see in](#who-can-see-in) · [Notifications and calls](#notifications-and-calls) · [More network controls](#more-network-controls) · [App care](#app-care) · [Life helpers](#life-helpers) · [Power tools](#power-tools) · [Set-up guide](#set-up-guide)
 7. [Not yet available as a command](#not-yet-available-as-a-command)
 8. [Older entry points](#older-entry-points)
 9. [Recipes](#recipes)
@@ -40,7 +40,7 @@ Every command, argument and result key in this guide is taken from the code (`pl
 
 Almost everything Shelter Plus does on its screens can be done by another app: freeze and unfreeze work apps, switch modes, start focus sessions, set daily limits, quarantine apps, switch the ad filter, change work-profile policies, read statistics, and more.
 
-The pages added in Shelter Plus 2.1 (Locking, Safety, Who can see in, the new parts of Notifications, More network controls, App care, Second phone life, Power tools, Set-up and trust) have commands too. They are all in the [overview](#all-commands-at-a-glance) below, and each page has a reference of its own in [`docs/automation/`](automation/) (see [Feature pages](#feature-pages-shelter-plus-21)).
+The pages added in Shelter Plus 2.1 (Lock and pause, Emergencies, Who can see in, the new parts of Notifications, More network controls, App care, Life helpers, Power tools, Set-up guide) have commands too. They are all in the [overview](#all-commands-at-a-glance) below, and each page has a reference of its own in [`docs/automation/`](automation/) (see [Feature pages](#feature-pages-shelter-plus-21)).
 
 There are three building blocks:
 
@@ -144,7 +144,7 @@ again*.
 **How arguments are built:**
 
 1. Shelter takes every extra except `command`, `args` and `request_id`, then adds everything from the `args` JSON on top (a JSON `null` removes an argument).
-2. **Text is converted.** A text value `true` or `false` (any upper/lower case) becomes a boolean, a plain whole number of up to 9 digits (`25`, `-1`) becomes a whole number, and a whole number of 10 to 18 digits (a time in milliseconds) becomes a long number. So automation apps that send everything as text work. Arguments that are names, ids, codes or addresses always stay text: `name`, `id`, `package`, `packages`, `key`, `domain`, `group`, `label`, `activity`, `list`, `permission`, `confirm`, `title`, `text`, `previous`, `mode_name`, `mode`, `pin`, `code`, `passphrase`, `number`, `url`, `provider`, `country`, `home`, `note`, `reason`, `response`, `keys`, `contacts`. So `--es pin 01234` or `--es number 07700900123` keeps its leading zero. The feature pages add their own names that stay text, and like the ones above they count for every command: `longText` ([Locking](automation/lock.md)); `level`, `plus`, `policies`, `pack` ([Safety](automation/safety.md)); `words`, `uri` ([Notifications and calls](automation/notify.md)); `lists`, `youtube` ([More network controls](automation/net.md)); `appGroup` ([App care](automation/appcare.md)); `blocks`, `kit` ([Second phone life](automation/life.md)); `color` ([Power tools](automation/auto.md)); `goal`, `screen`, `result` (and `pack`, [Set-up and trust](automation/guide.md)). Send these as text: a value sent as a real number (`--ei`, or a JSON number) has already lost its leading zeros, and some commands refuse it for that reason.
+2. **Text is converted.** A text value `true` or `false` (any upper/lower case) becomes a boolean, a plain whole number of up to 9 digits (`25`, `-1`) becomes a whole number, and a whole number of 10 to 18 digits (a time in milliseconds) becomes a long number. So automation apps that send everything as text work. Arguments that are names, ids, codes or addresses always stay text: `name`, `id`, `package`, `packages`, `key`, `domain`, `group`, `label`, `activity`, `list`, `permission`, `confirm`, `title`, `text`, `previous`, `mode_name`, `mode`, `pin`, `code`, `passphrase`, `number`, `url`, `provider`, `country`, `home`, `note`, `reason`, `response`, `keys`, `contacts`. So `--es pin 01234` or `--es number 07700900123` keeps its leading zero. The feature pages add their own names that stay text, and like the ones above they count for every command: `longText` ([Lock and pause](automation/lock.md)); `level`, `plus`, `policies`, `pack` ([Emergencies](automation/safety.md)); `words`, `uri` ([Notifications and calls](automation/notify.md)); `lists`, `youtube` ([More network controls](automation/net.md)); `appGroup` ([App care](automation/appcare.md)); `blocks`, `kit` ([Life helpers](automation/life.md)); `color` ([Power tools](automation/auto.md)); `goal`, `screen`, `result` (and `pack`, [Set-up guide](automation/guide.md)). Send these as text: a value sent as a real number (`--ei`, or a JSON number) has already lost its leading zeros, and some commands refuse it for that reason.
 3. **Switches are strict.** The switch arguments `frozen`, `suspended`, `enabled`, `on`, `soft`, `all` and `value` also accept `1`/`0`, `yes`/`no` and `on`/`off`. Where such a switch is required, anything else is refused with *"frozen must be true or false"* (instead of being read as false).
 4. For arguments whose name ends in `packages`, a text value is split on commas and spaces into a list, so `com.whatsapp,com.example.mail` works.
 
@@ -327,15 +327,15 @@ The feature pages send these events too. Each is described on its page (linked i
 
 | `event` | When | Extras | Needs the link |
 |---|---|---|---|
-| [`work_locked`](automation/lock.md#events) | Shelter locked the work profile (a command, the Locking page, or leaving the work apps). | `reason` (`command` or `leave`), `cold` (boolean) | yes |
+| [`work_locked`](automation/lock.md#events) | Shelter locked the work profile (a command, the Lock and pause page, or leaving the work apps). | `reason` (`command` or `leave`), `cold` (boolean: a deep lock) | yes |
 | [`work_pin_recovered`](automation/lock.md#events) | A new work PIN was set with the recovery code. | none | yes |
 | [`work_paused`](automation/lock.md#events), `work_resumed`, `work_resume_asked` | The work profile was paused, turned back on, or Android asks for the work PIN before turning it on. | none | no |
 | [`work_pause_failed`](automation/lock.md#events) | Pausing or resuming did not work. | `pause` (boolean), `error` (text) | no |
-| [`safety_reaction`](automation/safety.md#events) | An emergency response ran (panic, duress code, panic app, theft trigger, wrong unlocks, dead-man's switch). | `reason` (text), `count` (whole number), `frozen` (boolean) | yes |
+| [`safety_reaction`](automation/safety.md#events) | An emergency response ran (panic, duress code, panic app, theft trigger, wrong unlocks, "If I don't unlock for days"). | `reason` (text), `count` (whole number), `frozen` (boolean) | yes |
 | [`border_mode`](automation/safety.md#events), `repair_mode` | Border mode or repair-shop mode was switched on or off. | `on` (boolean) | yes |
 | [`intruder`](automation/safety.md#events) | A wrong unlock, with the intruder alert on: of the work lock (`source` = `unlock`), or of Shelter's lock or the calculator (`lock`, `calc`). | `source` (text), `count` (whole number) | yes for `unlock`, no for the others |
-| [`deadman_warning`](automation/safety.md#events) | The dead-man's switch will act within a day. | `days` (whole number) | yes |
-| [`safety_wipe`](automation/safety.md#events) | The work profile is about to be deleted (dead-man's switch, duress code or panic app). | `reason` (text) | yes |
+| [`deadman_warning`](automation/safety.md#events) | "If I don't unlock for days" will act within a day. | `days` (whole number) | yes |
+| [`safety_wipe`](automation/safety.md#events) | The work profile is about to be deleted ("If I don't unlock for days", duress code or panic app). | `reason` (text) | yes |
 | [`duress_code`](automation/safety.md#events) | The duress code was typed into the calculator. | `wipe` (boolean) | no |
 | [`panic`](automation/safety.md#events) | The connected panic app sent its signal. | `app` (text), `response` (text) | no |
 | [`exposure_alert`](automation/exposure.md#events) | The spyware alert found something new. Only while `main.exposureEvents` is on. | `kind`, `package`, `label` (text), `suspicious` (boolean) | no |
@@ -502,12 +502,12 @@ How to read each entry:
 | [`main.updateCheck`](#mainupdatecheck) | Check for a new version | normal |
 | [`main.apiReceivers`](#mainapireceivers) | Who may receive answers and events | normal |
 | [`main.setApiReceivers`](#mainsetapireceivers) | Choose who may receive answers and events | delete/expose |
-| **[Locking](automation/lock.md)** | | |
-| [`plus.lockStatus`](automation/lock.md#pluslockstatus) | Everything the Locking page shows | normal |
+| **[Lock and pause](automation/lock.md)** | | |
+| [`plus.lockStatus`](automation/lock.md#pluslockstatus) | Everything the Lock and pause page shows | normal |
 | [`plus.lockPrepare`](automation/lock.md#pluslockprepare) | Make Shelter's lock screens reachable from the personal side | normal |
-| [`plus.lockNow`](automation/lock.md#pluslocknow) | Lock the work profile now, optionally cold | normal |
+| [`plus.lockNow`](automation/lock.md#pluslocknow) | Lock the work profile now, optionally a deep lock | normal |
 | [`plus.lockIdle`](automation/lock.md#pluslockidle) | Lock after N minutes without use (on or sooner only) | normal |
-| [`plus.lockOnLeave`](automation/lock.md#pluslockonleave) | Lock when you leave the work apps (on, sooner or cold only) | normal |
+| [`plus.lockOnLeave`](automation/lock.md#pluslockonleave) | Lock when you leave the work apps (on, sooner or deep lock only) | normal |
 | [`plus.lockHarden`](automation/lock.md#pluslockharden) | Make the work lock stronger (never weaker) | normal |
 | [`plus.lockStrong`](automation/lock.md#pluslockstrong) | Change any work-lock setting either way | delete/expose |
 | [`plus.lockRecoverySetup`](automation/lock.md#pluslockrecoverysetup) | Make a new recovery code | delete/expose |
@@ -522,8 +522,8 @@ How to read each entry:
 | [`main.lockPauseStatus`](automation/lock.md#mainlockpausestatus) | Is it paused; is Shizuku ready; the daily times | normal |
 | [`main.lockPauseSchedule`](automation/lock.md#mainlockpauseschedule) | Pause / turn on every day at a time | normal; app lock when it sets a resume time (`resumeAt` other than `-1`) |
 | [`main.lockOpen`](automation/lock.md#mainlockopen) | Open a lock or settings screen | normal |
-| **[Safety](automation/safety.md)** | | |
-| [`plus.safety`](automation/safety.md#plussafety) | Everything about Safety in the work profile | normal |
+| **[Emergencies](automation/safety.md)** | | |
+| [`plus.safety`](automation/safety.md#plussafety) | Everything about Emergencies in the work profile | normal |
 | [`plus.safetyApps`](automation/safety.md#plussafetyapps) | Which apps an emergency hides | normal with an empty list (every app), else delete/expose |
 | [`plus.safetyRestore`](automation/safety.md#plussafetyrestore) | Unfreeze what an emergency hid | delete/expose, app lock |
 | [`plus.panic`](automation/safety.md#pluspanic) | Hide the apps and lock now | normal |
@@ -532,12 +532,12 @@ How to read each entry:
 | [`plus.repairStart`](automation/safety.md#plusrepairstart) | Start repair-shop mode | normal |
 | [`plus.repairEnd`](automation/safety.md#plusrepairend) | End repair-shop mode | delete/expose, app lock |
 | [`plus.theft`](automation/safety.md#plustheft) | Theft and seizure triggers | normal when it only switches triggers on, else delete/expose |
-| [`plus.deadman`](automation/safety.md#plusdeadman) | Dead-man's switch | delete/expose |
+| [`plus.deadman`](automation/safety.md#plusdeadman) | "If I don't unlock for days" | delete/expose |
 | [`plus.intruder`](automation/safety.md#plusintruder) | Note wrong unlocks of the work lock or phone | normal with `on=true`, else delete/expose |
 | [`plus.intruderClear`](automation/safety.md#plusintruderclear) | Forget the noted wrong unlocks | delete/expose |
 | [`plus.coverName`](automation/safety.md#pluscovername) | The organisation name Android shows | normal |
 | [`plus.hideAgain`](automation/safety.md#plushideagain) | Apps frozen right after they are left | delete/expose |
-| [`main.safety`](automation/safety.md#mainsafety) | Everything about Safety on the personal side | normal |
+| [`main.safety`](automation/safety.md#mainsafety) | Everything about Emergencies on the personal side | normal |
 | [`main.intruder`](automation/safety.md#mainintruder) | Note failed attempts at Shelter's lock and calculator | normal with `on=true`, else delete/expose |
 | [`main.intruderClear`](automation/safety.md#mainintruderclear) | Forget them | delete/expose |
 | [`main.duress`](automation/safety.md#mainduress) | Duress code of the calculator | delete/expose |
@@ -639,7 +639,7 @@ How to read each entry:
 | [`main.paymentStub`](automation/appcare.md#mainpaymentstub) | Read or set the payment stub | normal |
 | [`main.cloneAdvice`](automation/appcare.md#maincloneadvice) | Does an app need a clone at all? | normal |
 | [`main.cloneAdviceSet`](automation/appcare.md#maincloneadviceset) | The "Do you need a clone?" question on or off | normal |
-| **[Second phone life](automation/life.md)** | | |
+| **[Life helpers](automation/life.md)** | | |
 | [`main.contactsChoice`](automation/life.md#maincontactschoice) | Read or choose the personal contacts copied for work apps | normal to read; delete/expose with `keys` or `groups` |
 | [`main.contactsSync`](automation/life.md#maincontactssync) | Copy the chosen contacts into the work profile now | normal |
 | [`plus.contactsWrite`](automation/life.md#pluscontactswrite) | Write contacts into the work profile's address book | delete/expose |
@@ -697,7 +697,7 @@ How to read each entry:
 | [`plus.setupImport`](automation/auto.md#plussetupimport) | Add a mode or rule from a code | normal; delete/expose with `withFilters` (not `false`); app lock for a mode with apps, and with `withSchedule=true` for a mode with a schedule; kids mode |
 | [`main.setupExport`](automation/auto.md#mainsetupexport) | A work folder as a code to share | normal |
 | [`main.setupImport`](automation/auto.md#mainsetupimport) | Add a work folder from a code | normal |
-| **[Set-up and trust](automation/guide.md)** | | |
+| **[Set-up guide](automation/guide.md)** | | |
 | [`plus.guide.packs`](automation/guide.md#plusguidepacks) | Every country and trip pack, and how many of its apps are here | normal |
 | [`plus.guide.pack`](automation/guide.md#plusguidepack) | One pack in detail, with its checks | normal |
 | [`plus.guide.packApply`](automation/guide.md#plusguidepackapply) | Set up a pack's apps | normal |
@@ -1468,7 +1468,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### Automation and schedules (original Shelter)
 
-Shelter's own Auto Freeze runs inside the work profile without any other app: daily freeze and unfreeze times (also the "bedtime" on the Focus page), freezing after a restart, after the screen was off, or after you leave an app.
+Shelter's own Auto Freeze runs inside the work profile without any other app: daily freeze and unfreeze times (also the "bedtime" on the Focus and screen time page), freezing after a restart, after the screen was off, or after you leave an app.
 
 #### `getAutomation`
 
@@ -1615,7 +1615,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### Focus and screen time
 
-Screen time is measured inside the work profile, from local midnight, and needs **usage access for Shelter inside the work profile** (Focus page → give access). Without it, `plus.unused` and `plus.usage` answer `noAccess=true`.
+Screen time is measured inside the work profile, from local midnight, and needs **usage access for Shelter inside the work profile** (Focus and screen time page → give access). Without it, `plus.unused` and `plus.usage` answer `noAccess=true`.
 
 #### `plus.focus`
 
@@ -1673,7 +1673,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.bedtimeSkip`
 
-Skip today's scheduled daily freeze (`auto_schedule_freeze`, the "bedtime" on the Focus page), or undo the skip.
+Skip today's scheduled daily freeze (`auto_schedule_freeze`, the "bedtime" on the Focus and screen time page), or undo the skip.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -2137,7 +2137,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.stats`
 
-The statistics counters **of the work profile** (the Statistics page adds the personal side's own counters).
+The statistics counters **of the work profile** (the Statistics and achievements page adds the personal side's own counters).
 
 **Arguments:** none.
 **Returns:** `stats` (object, *json only*) with long numbers: `stat_freezes`, `stat_unfreezes`, `stat_focus_minutes`, `stat_focus_sessions`, `stat_mode_switches`, `stat_clones`, `stat_limits_reached`, `stat_quarantined`, `stat_files_sent`, `stat_blocked_lookups`, `stat_shakes`, `stat_first_use` (time).
@@ -2255,7 +2255,7 @@ Switches kept in the personal profile.
 | `plus_simple_view` | Simple view of the Plus tab |
 | `plus_seasonal` | Festival greetings |
 | `plus_update_auto` | Updates page: check once a day (needed for `update_available`) |
-| `plus_strip_location` | Quarantine page: remove the location from photos (sets the work profile's copy too) |
+| `plus_strip_location` | Quarantine and privacy page: remove the location from photos (sets the work profile's copy too) |
 | `api_events` | Automation: "Tell automation apps what happens" |
 
 **Returns:** nothing extra. Error *Unknown switch …*. **Access:** normal.
@@ -2334,15 +2334,15 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 The newer pages of the Plus tab each have a reference of their own, with every command's arguments, answers, errors and an adb example. They follow every rule of this guide (switches, access levels, the app lock, kids mode, events). All their commands are in the [overview](#all-commands-at-a-glance) above.
 
-#### Locking
+#### Lock and pause
 
 Lock the work profile now, after a while without use, or as soon as you leave the work apps; make its lock stronger; pause the whole profile through Shizuku; and set a new work PIN with a recovery code if you forget it. Commands `plus.lock*` and `main.lock*`, events `work_locked`, `work_pin_recovered`, `work_paused`, `work_resumed`, `work_resume_asked`, `work_pause_failed`. Reference: [docs/automation/lock.md](automation/lock.md).
 
-Commands can make the work lock stronger with normal access; making it weaker needs delete/expose (`plus.lockStrong`). While border mode is on, the stricter of its lock times and your own applies. When the work lock is set, changed or removed, Android tells Shelter, which puts the Locking settings in place at once. A daily resume time (`main.lockPauseSchedule` with `resumeAt`) is behind the app lock, like `main.lockResume`.
+Commands can make the work lock stronger with normal access; making it weaker needs delete/expose (`plus.lockStrong`). While border mode is on, the stricter of its lock times and your own applies. When the work lock is set, changed or removed, Android tells Shelter, which puts the Lock and pause settings in place at once. A daily resume time (`main.lockPauseSchedule` with `resumeAt`) is behind the app lock, like `main.lockResume`.
 
-#### Safety
+#### Emergencies
 
-For the moments the phone is in someone else's hands: border mode, the panic button, theft and seizure triggers, the intruder alert, the duress code, repair-shop mode, hiding Shelter again, the dial code, travel mode, the dead-man's switch and the cover name. Reference: [docs/automation/safety.md](automation/safety.md).
+For the moments the phone is in someone else's hands: border mode, the panic button, theft and seizure triggers, the intruder alert, the duress code, repair-shop mode, hiding Shelter again, the dial code, travel mode, "If I don't unlock for days" (formerly the dead-man's switch, hence `plus.deadman`) and the cover name. Reference: [docs/automation/safety.md](automation/safety.md).
 
 Starting a protection needs only normal access; ending one, or anything that could switch a protection off, needs delete/expose. Shelter looks at the arguments: switching something on stays normal (for example `main.hideIcon` with `on=true`). `main.travelPack` and `main.travelOpen` derive a key in the background, so their answer may take a few seconds.
 
@@ -2364,9 +2364,9 @@ Filter lists, encrypted DNS and SafeSearch work through the ad and tracker filte
 
 #### App care
 
-Plus → Apps → Updates, clean-up and battery: an update window that wakes frozen apps so the store can update them, hiding preinstalled extras, moving preinstalled apps into the work profile, keeping messengers alive, stopping every work app at once, battery settings and standby groups, a template for new apps (it can also put new apps into an app group), fix-ups for the camera, browser and other system apps, and "Do you need a clone?". Several `main.*` commands use Shizuku and answer `pending=true` first, then send the event `appcare_done`. Reference: [docs/automation/appcare.md](automation/appcare.md).
+Plus → Apps and installing → Updates, clean-up and battery: an update window that wakes frozen apps so the store can update them, hiding preinstalled extras, moving preinstalled apps into the work profile, keeping messengers alive, stopping every work app at once, battery settings and standby groups, a template for new apps (it can also put new apps into an app group), fix-ups for the camera, browser and other system apps, and "Do you need a clone?". Several `main.*` commands use Shizuku and answer `pending=true` first, then send the event `appcare_done`. Reference: [docs/automation/appcare.md](automation/appcare.md).
 
-#### Second phone life
+#### Life helpers
 
 Contacts and busy times copied into the work profile, Quick Share from work apps, bank and UPI apps that check the SIM, driver set-up (with no battery limits through Shizuku), games, a small-team kit, limits on how often an app opens, "Ask for more time", limits and bedtime for personal apps (Shizuku), and an assisted space for older relatives. Reference: [docs/automation/life.md](automation/life.md).
 
@@ -2376,7 +2376,7 @@ More rule triggers, actions and conditions (see [Rules](#rules)), modes that cha
 
 A mode switched by a schedule, a rule, a tile or widget, a link or `plus.modeApply` changes the phone settings a moment later while **Sync Work Screenshots** is on (the work profile sends them over the link). Without it, send `main.modePhone` afterwards.
 
-#### Set-up and trust
+#### Set-up guide
 
 Set up the profile by goal, country and trip packs, the inspection tile, the work profile's own settings screens, the Android 17 check, the overnight test of whether the phone stops Shelter, the sharing keeper, reports about how an app behaves, and what Shelter itself does online. Commands `plus.guide.*` and `main.guide.*`. Reference: [docs/automation/guide.md](automation/guide.md).
 
@@ -2499,7 +2499,7 @@ The filter uses the work profile's VPN slot, so it cannot run while another VPN 
 
 ### 5. Notify me when a work app reaches its limit
 
-Set a limit (Focus page, or `plus.limit` with `package` and `minutes`). Switch on "Tell automation apps what happens" and Settings → "Sync Work Screenshots".
+Set a limit (Focus and screen time page, or `plus.limit` with `package` and `minutes`). Switch on "Tell automation apps what happens" and Settings → "Sync Work Screenshots".
 
 Trigger: **Intent Received**, action `net.typeblog.shelter.api.EVENT`, extra `event` = `limit_reached`, extra `label` saved to the variable `shelter_label`.
 Action: **Notification**, title `Time's up`, text `{v=shelter_label} is paused until midnight`.

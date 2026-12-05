@@ -8,7 +8,7 @@ They are sent exactly like every other command (see [the automation guide](../AU
   - *normal*: nothing else;
   - *needs "delete or expose data"*: also "Allow commands that can delete or expose data";
   - *main side*: answered by the personal side itself (the work profile does not need to be running).
-  - *app lock*: asks for Shelter's app lock first (when "lock launching work apps" is set and Shelter was not unlocked a moment ago), like the commands that unfreeze apps.
+  - *app lock*: asks for Shelter's app lock first (when "Lock work apps opened through Shelter" is on and Shelter was not unlocked a moment ago), like the commands that unfreeze apps.
   - *kids mode*: while a kids mode is on, only the owner may send it (see [Kids mode](#kids-mode)).
 - Access looks at the arguments, not only at the command's name:
   - `plus.rulePut` asks for the app lock only for a switched-on rule whose action can wake (unfreeze) apps later: `unfreeze:<apps>`, `unfreeze_all`, `mode:<id>`, or an action Shelter does not know. A paused rule (`enabled=false`), and the actions `freeze:<apps>`, `freeze_auto`, `freeze_all` and `focus:<minutes>`, need no app lock.

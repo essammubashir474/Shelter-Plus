@@ -1,6 +1,6 @@
 # App care: automation commands
 
-The commands of **Plus › Apps › Updates, clean-up and battery** (feature group `FeatAppCare`,
+The commands of **Plus › Apps and installing › Updates, clean-up and battery** (feature group `FeatAppCare`,
 `app/src/main/java/net/typeblog/shelter/plus/FeatAppCare.java`). They work like every other
 command in [AUTOMATION.md](../AUTOMATION.md): send the activity intent
 `net.typeblog.shelter.api.COMMAND` to `net.typeblog.shelter/.ui.CommandActivity` with the extra
@@ -463,7 +463,7 @@ a waiting list (`appGroupWaiting`) and hands them over once it is open.
 `quarantine`, `mute` (booleans), `freezeAfter` (whole number: -1 no rule, -2 never freeze,
 otherwise minutes after leaving), `appGroup` (text: the app group new apps join, empty for none),
 `appGroupWaiting` (whole number: apps waiting for the link to join it), `strictStart` (boolean:
-the Quarantine page's strict start is on too), `last` (package list: the app it was last applied
+the Quarantine and privacy page's strict start is on too), `last` (package list: the app it was last applied
 to).
 **Access:** normal.
 
