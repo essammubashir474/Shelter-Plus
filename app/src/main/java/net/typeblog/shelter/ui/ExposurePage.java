@@ -423,7 +423,7 @@ public class ExposurePage extends PlusPage {
         } else {
             summary = getString(R.string.exposure_kb_offline, w.getString("keyboardLabel", pkg));
         }
-        item(kb, getString(R.string.exposure_kb_current), summary, WaitingIcons.KEYBOARD,
+        item(kb, getString(R.string.exposure_kb_current), summary, R.drawable.ic_p_keyboard,
                 () -> openWorkSettings("keyboard"));
         boolean guard = w.getBoolean("keyboardGuard");
         toggle(kb, R.string.exposure_kb_guard, R.string.exposure_kb_guard_desc, R.string.exposure_kb_guard_desc_short,
@@ -885,7 +885,7 @@ public class ExposurePage extends PlusPage {
             doors(here, m, "admins", R.string.exposure_door_admins, R.string.exposure_door_admins_what,
                     R.drawable.ic_p_work, new Intent(Settings.ACTION_SECURITY_SETTINGS));
             doors(here, m, "keyboards", R.string.exposure_door_keyboards, R.string.exposure_door_keyboards_what,
-                    WaitingIcons.KEYBOARD, new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
+                    R.drawable.ic_p_keyboard, new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
             for (Bundle b : list(m, "remote")) {
                 String pkg = b.getString("package");
                 Preference remote = item(here, getString(R.string.exposure_door_remote_app, b.getString("label", pkg)),
@@ -917,7 +917,7 @@ public class ExposurePage extends PlusPage {
             String wkb = w.getString("keyboard", "");
             item(work, getString(R.string.exposure_kb_current), wkb.isEmpty() ? getString(R.string.exposure_kb_none)
                     : getString(w.getBoolean("keyboardInternet") ? R.string.exposure_kb_online : R.string.exposure_kb_offline,
-                    w.getString("keyboardLabel", wkb)), WaitingIcons.KEYBOARD, () -> openWorkSettings("keyboard"));
+                    w.getString("keyboardLabel", wkb)), R.drawable.ic_p_keyboard, () -> openWorkSettings("keyboard"));
             String[] widgets = w.getStringArray("widgets");
             Preference widgetRow = item(work, getString(R.string.exposure_widgets), widgets == null || widgets.length == 0
                     ? getString(R.string.exposure_door_none) : getString(R.string.exposure_widgets_some,

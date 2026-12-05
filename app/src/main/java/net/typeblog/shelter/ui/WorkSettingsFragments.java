@@ -1825,9 +1825,9 @@ public class WorkSettingsFragments {
                     R.string.policy_block_screenshots_desc, R.string.policy_block_screenshots_desc_short),
                     R.drawable.ic_p_screenshot);
             withIcon(this, addPolicy(apps, ProfilePolicies.BLOCK_CAMERA,
-                    R.string.policy_block_camera, R.string.policy_block_camera_desc), WaitingIcons.CAMERA);
+                    R.string.policy_block_camera, R.string.policy_block_camera_desc), R.drawable.ic_p_camera);
             withIcon(this, addPolicy(apps, ProfilePolicies.BLOCK_LOCATION,
-                    R.string.policy_block_location, R.string.policy_block_location_desc), WaitingIcons.LOCATION);
+                    R.string.policy_block_location, R.string.policy_block_location_desc), R.drawable.ic_p_location);
             withIcon(this, addPolicy(apps, ProfilePolicies.BLOCK_PRINTING,
                     R.string.policy_block_printing, 0), R.drawable.ic_p_files);
             withIcon(this, addPolicy(apps, ProfilePolicies.HIDE_LOCKSCREEN_NOTIFICATIONS,
@@ -2343,13 +2343,13 @@ public class WorkSettingsFragments {
             updateVpnSummary();
 
             PreferenceCategory certs = addCategory(screen, R.string.category_certificates);
-            certs.getExtras().putInt(EXTRA_ICON, WaitingIcons.KEY);
+            certs.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_key);
             withIcon(this, addAction(certs, R.string.network_install_ca, R.string.network_install_ca_desc,
                     () -> {
                         expectReturn();
                         mPickCert.launch(new String[]{"*/*"});
-                    }), WaitingIcons.KEY);
-            mCertPref = withIcon(this, addAction(certs, R.string.network_installed_ca, 0, this::showCerts), WaitingIcons.KEY);
+                    }), R.drawable.ic_p_key);
+            mCertPref = withIcon(this, addAction(certs, R.string.network_installed_ca, 0, this::showCerts), R.drawable.ic_p_key);
             updateCertSummary();
 
             updateHero();

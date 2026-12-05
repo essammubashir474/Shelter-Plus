@@ -273,7 +273,7 @@ public class SafetyPage extends PlusPage {
             p.getExtras().putInt(EXTRA_TITLE_RES, R.string.safety_repair_on);
             retitle(p, R.string.safety_repair_on_short);
         } else {
-            item(s, R.string.safety_repair_start, R.string.safety_repair_start_desc, WaitingIcons.BUILD, () -> repair(w, m));
+            item(s, R.string.safety_repair_start, R.string.safety_repair_start_desc, R.drawable.ic_p_build, () -> repair(w, m));
         }
         // What the two modes are for, behind the section's (i)
         note(s, getString(R.string.safety_border_desc));
@@ -412,12 +412,12 @@ public class SafetyPage extends PlusPage {
 
     private void buildTheft(PreferenceCategory s, Bundle w) {
         note(s, getString(R.string.safety_theft_intro));
-        toggle(s, R.string.safety_theft_sim, R.string.safety_theft_sim_desc, WaitingIcons.SIM_CARD,
+        toggle(s, R.string.safety_theft_sim, R.string.safety_theft_sim_desc, R.drawable.ic_p_sim_card,
                 w.getBoolean("theftSim"), v -> theft("sim", v));
         toggle(s, R.string.safety_theft_airplane, R.string.safety_theft_airplane_desc, R.drawable.ic_p_network,
                 w.getBoolean("theftAirplane"), v -> theft("airplane", v));
         toggle(s, R.string.safety_theft_usb, R.string.safety_theft_usb_desc, R.string.safety_theft_usb_desc_short,
-                WaitingIcons.USB, w.getBoolean("theftUsb"), v -> theft("usb", v));
+                R.drawable.ic_p_usb, w.getBoolean("theftUsb"), v -> theft("usb", v));
         final int[] values = {0, 3, 5, 10};
         int unlocks = w.getInt("theftUnlocks");
         String[] labels = new String[values.length];
@@ -618,7 +618,7 @@ public class SafetyPage extends PlusPage {
     private void buildDial(PreferenceCategory s, Bundle m) {
         String number = m.getString("dialNumber", "");
         boolean on = m.getBoolean("dialCode");
-        toggle(s, getString(R.string.safety_dial_on, number), getString(R.string.safety_dial_on_desc), WaitingIcons.DIALPAD,
+        toggle(s, getString(R.string.safety_dial_on, number), getString(R.string.safety_dial_on_desc), R.drawable.ic_p_dialpad,
                 on, v -> {
                     if (!succeeded(main(FeatSafety.M_DIAL, args("on", v)))) return false;
                     if (v) {

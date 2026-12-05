@@ -656,14 +656,14 @@ public class LockPlusPage extends PlusPage {
     private void buildFingerprint(PreferenceScreen screen) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_fingerprint);
         retitle(item(c, R.string.lockplus_bio_check, R.string.lockplus_bio_check_desc, R.string.lockplus_bio_check_desc_short,
-                WaitingIcons.FINGERPRINT, this::checkBiometrics), R.string.lockplus_bio_check_short);
+                R.drawable.ic_p_fingerprint, this::checkBiometrics), R.string.lockplus_bio_check_short);
     }
 
     private void checkBiometrics() {
         Bundle r = work(FeatLock.BIO_CHECK, null);
         if (!ok(r) || !isAdded()) return;
         String action = r.getString("action");
-        AlertDialog.Builder b = PlusDialogs.card(requireContext(), WaitingIcons.FINGERPRINT, pageColor(),
+        AlertDialog.Builder b = PlusDialogs.card(requireContext(), R.drawable.ic_p_fingerprint, pageColor(),
                 getString(R.string.lockplus_bio_check), r.getString("text"));
         if (action == null) {
             b.setPositiveButton(android.R.string.ok, null);
