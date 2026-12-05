@@ -309,7 +309,7 @@
     <string name="exposure_contacts_callerid_apps">Apps that may show names anyway</string>
     <string name="exposure_contacts_callerid_apps_desc">While names on calls are switched off, these personal apps may still show them</string>
     <string name="exposure_contacts_apps_some">Allowed anyway: %1$s</string>
-    <string name="exposure_contacts_apps_note">Pick the phone app to see work names on calls, and the phone or messages app to find work contacts. The exceptions only count while the switch above them is off.</string>
+    <string name="exposure_contacts_apps_note">Pick the phone app to see work names on calls, and the phone or messages app to find work contacts. The exceptions only count while the matching switch is off: search, or names on calls.</string>
     <string name="exposure_phone_app">phone app</string>
     <string name="exposure_sms_app">messages app</string>
     <string name="exposure_no_personal_apps">No personal apps found.</string>
@@ -328,4 +328,154 @@
     <string name="exposure_disguise_post">Let Shelter show notifications in the work profile</string>
     <string name="exposure_disguise_post_desc">Shelter shows the neutral copies itself. Until it may, these notifications show as they come.</string>
     <string name="exposure_disguise_note">Shelter swaps each notification of these apps for a neutral \"New message\" that opens the same place. Ongoing ones, calls and alarms stay as they are. The copy has no reply buttons, and it is not copied to the personal side, the watch or the history. Apps you muted or put in the digest are left to those. Nothing is lost: if Shelter cannot show the copy, the notification stays as it came.</string>
+
+    <!-- ==== "Make it simple": the top of each page, and shorter texts on screen. The longer
+         texts stay; they are shown on a long press and behind the (i) of a section.
+         "max N": the most characters that fit. ==== -->
+
+    <!-- Who can see in: the card at the top -->
+    <!-- max 90: what the page is for -->
+    <string name="exposure_lead">See which apps can look into your work apps, and close the gaps.</string>
+    <!-- max 40: state on the card at the top. %d: apps on the personal side that can look in -->
+    <plurals name="exposure_status_n">
+        <item quantity="one">%d app can see in</item>
+        <item quantity="other">%d apps can see in</item>
+    </plurals>
+    <!-- max 40 -->
+    <string name="exposure_status_none">No app can see in</string>
+    <!-- max 14: button on the card at the top; opens the list of those apps -->
+    <string name="exposure_hero_see">See them</string>
+    <!-- max 50: state of the section in the list of the page's other sections -->
+    <string name="exposure_yourself_status">Leak check and safety plan</string>
+
+    <!-- Who can see in: shorter row texts -->
+    <!-- max 70 -->
+    <plurals name="exposure_check_some_short">
+        <item quantity="one">%d app on the personal side can see in</item>
+        <item quantity="other">%d apps on the personal side can see in</item>
+    </plurals>
+    <!-- max 70 -->
+    <string name="exposure_alert_switch_desc_short">Warns you when an app gains a way to see in, or spyware arrives</string>
+    <!-- max 32 -->
+    <string name="exposure_stalker_short">Check the stalkerware list</string>
+    <!-- max 70 -->
+    <string name="exposure_stalker_desc_short">Compares your apps with a public list of stalkerware</string>
+    <!-- max 70: %1$d: entries on the list, %2$s: date and time it was fetched -->
+    <string name="exposure_stalker_updated_short">List fetched %2$s · %1$d entries</string>
+    <!-- max 32: a switch; on, automation apps get the names of what the alert found -->
+    <string name="exposure_events_short">Tell automation apps the names</string>
+    <!-- max 70 -->
+    <string name="exposure_events_desc_short">Automation apps get the name of each find. Off: only how many.</string>
+    <!-- max 70 -->
+    <string name="exposure_scam_switch_desc_short">Hides work apps from screen sharing and blocks risky installs</string>
+    <!-- max 70 -->
+    <string name="exposure_banking_freeze_desc_short">For when someone pushes you to open your bank while watching</string>
+    <!-- max 70 -->
+    <string name="exposure_kb_guard_desc_short">Work apps can use only the keyboards you pick</string>
+    <!-- max 70 -->
+    <string name="exposure_a11y_lock_desc_short">No new accessibility service on the whole phone</string>
+    <!-- max 32: a switch; on, the system's smart features cannot read work apps -->
+    <string name="exposure_ai_capture_short">No reading by smart features</string>
+    <!-- max 32: a switch -->
+    <string name="exposure_ai_functions_short">Keep AI agents out of work apps</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_assist_desc_short">Circle to Search and assistants cannot read work apps</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_capture_desc_short">Android\'s on-device AI gets nothing from work apps</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_suggestions_desc_short">No suggestions from what work apps show</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_notif_stream_desc_short">Work notifications stay off a linked laptop</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_app_stream_desc_short">Work apps cannot open on a linked laptop</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_functions_desc_short">Personal-side AI agents cannot use what work apps offer them</string>
+    <!-- max 70 -->
+    <string name="exposure_disguise_access_desc_short">Needed to swap these notifications for neutral ones</string>
+    <!-- max 32 -->
+    <string name="exposure_disguise_post_short">Let Shelter show notifications</string>
+    <!-- max 70 -->
+    <string name="exposure_disguise_post_desc_short">Needed to show the neutral copies</string>
+    <!-- max 70 -->
+    <string name="exposure_leaks_desc_short">Where Shelter or the work profile gives itself away</string>
+    <!-- max 70 -->
+    <string name="exposure_plan_desc_short">A checklist for when someone may watch your phone</string>
+    <!-- max 32: a switch; on, password managers may fill in work apps -->
+    <string name="exposure_pw_autofill_short">Autofill in work apps</string>
+    <!-- max 32 -->
+    <string name="exposure_pw_settings_short">Work autofill service</string>
+    <!-- max 32: a switch; on, work apps cannot reach devices on the home Wi-Fi -->
+    <string name="exposure_ln_switch_short">Keep work apps off home Wi-Fi</string>
+    <!-- max 70 -->
+    <string name="exposure_ln_switch_desc_short">Work apps cannot reach cameras, TVs or printers on your Wi-Fi</string>
+    <!-- max 32: a switch; on, personal apps can find contacts stored in the work profile -->
+    <string name="exposure_contacts_search_short">Personal apps find work contacts</string>
+    <!-- max 70 -->
+    <string name="exposure_contacts_search_desc_short">The personal dialer and messages can find work contacts</string>
+    <!-- max 32: a switch; on, incoming calls show names stored in the work profile -->
+    <string name="exposure_contacts_callerid_short">Work names on incoming calls</string>
+    <!-- max 70 -->
+    <string name="exposure_contacts_search_apps_desc_short">Personal apps that may search even while it is off</string>
+    <!-- max 70 -->
+    <string name="exposure_contacts_callerid_apps_desc_short">Personal apps that may show names even while it is off</string>
+
+    <!-- Who can see in, the full list (opened from the page) -->
+    <!-- max 90: what the page is for -->
+    <string name="exposure_check_lead">Apps that can look into your work apps, and how to close each door.</string>
+    <!-- max 32 -->
+    <string name="exposure_fix_listeners_short">Keep work notifications private</string>
+    <!-- max 70 -->
+    <string name="exposure_fix_listeners_desc_short">Personal apps can no longer read work notifications</string>
+    <!-- max 32: a switch; on, screen sharing, recording and screenshots show black over work apps -->
+    <string name="exposure_screen_block_short">No screen capture of work apps</string>
+    <!-- max 32 -->
+    <string name="exposure_widgets_short">Work widgets on the home screen</string>
+    <!-- max 70: %1$s, %2$s, %3$s: yes, no or some apps (exposure_yes, exposure_no, exposure_some) -->
+    <string name="exposure_contacts_state_short">Personal search: %1$s · Call names: %2$s · Car: %3$s</string>
+    <!-- max 70 -->
+    <string name="exposure_door_remote_desc_short">Lets another person see or control this phone</string>
+
+    <!-- Leak check -->
+    <!-- max 90: what the page is for -->
+    <string name="exposure_leaks_lead">How someone holding your phone could tell that Shelter is there.</string>
+    <!-- max 40: %d: places that give Shelter or the work profile away -->
+    <plurals name="exposure_leaks_status_n">
+        <item quantity="one">%d thing gives it away</item>
+        <item quantity="other">%d things give it away</item>
+    </plurals>
+    <!-- max 40 -->
+    <string name="exposure_leaks_status_none">Nothing gives it away</string>
+    <!-- max 32 -->
+    <string name="exposure_leak_lockscreen_short">Lock screen notifications</string>
+    <!-- max 70 -->
+    <string name="exposure_leak_icon_bad_short">Shelter\'s own name and icon show on the home screen</string>
+    <!-- max 70 -->
+    <string name="exposure_leak_lock_bad_short">Anyone holding the phone can open Shelter</string>
+    <!-- max 70 -->
+    <string name="exposure_leak_lockscreen_bad_short">The lock screen shows what work notifications say</string>
+    <!-- max 70 -->
+    <string name="exposure_leak_relay_bad_short">Personal apps can read copies of work notifications</string>
+    <!-- max 70 -->
+    <string name="exposure_leak_own_on_short">Shelter may show notifications: updates, alerts, codes</string>
+    <!-- max 70 -->
+    <string name="exposure_leak_screenshots_bad_short">Work screenshots are copied to your personal gallery</string>
+    <!-- max 70 -->
+    <string name="exposure_leak_callerid_bad_short">Incoming calls show names of work contacts</string>
+    <!-- max 70 -->
+    <string name="exposure_leak_search_bad_short">Personal apps can find work contacts</string>
+    <!-- max 70 -->
+    <string name="exposure_leak_apps_ok_short">Every work app is frozen, so none shows in the app drawer</string>
+    <!-- max 70: %d: work apps that are not frozen -->
+    <plurals name="exposure_leak_apps_bad_short">
+        <item quantity="one">%d work app is not frozen and shows in the app drawer</item>
+        <item quantity="other">%d work apps are not frozen and show in the app drawer</item>
+    </plurals>
+    <!-- max 32: row of the section "What Android always shows"; opens its explanation -->
+    <string name="exposure_leaks_cannot_row">What Shelter cannot hide</string>
+    <!-- max 70 -->
+    <string name="exposure_leaks_cannot_row_desc">The Work tab, briefcase badges, the quick settings tile and more</string>
+
+    <!-- Safety plan -->
+    <!-- max 90: what the page is for -->
+    <string name="exposure_plan_lead">Steps to a safer space for when someone may be watching your phone.</string>
 </resources>

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.text.format.DateUtils;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -15,6 +16,8 @@ import android.widget.ListView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.text.BidiFormatter;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -63,6 +66,11 @@ public class LifePage extends PlusPage {
     private String mKitToSave = null;
     private boolean mAutoChecked = false;
 
+    // What each section shows in the page's list of sections, found while it is built
+    private int mContactsCount = 0, mDriverCount = 0;
+    private boolean mBusyOn = false, mQsOn = false, mAssistedOn = false;
+    private String mKitName = null;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         mPermission = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
@@ -86,22 +94,74 @@ public class LifePage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_dual;
+        return R.color.cat_life;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_contacts;
+    }
+
+    // Ten helpers that have little to do with each other: the page is a list of them, each one
+    // opens on its own screen
+    @Override
+    protected int[] openSections() {
+        return new int[0];
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.life_contacts) {
+            return mContactsCount > 0 ? getResources().getQuantityString(R.plurals.life_contacts_status_n,
+                    mContactsCount, mContactsCount) : getString(R.string.life_contacts_status_none);
+        }
+        if (section == R.string.life_busy) return onOff(mBusyOn, R.string.life_busy_status);
+        if (section == R.string.life_qs) return onOff(mQsOn, R.string.life_qs_status);
+        if (section == R.string.life_driver) {
+            return mDriverCount > 0 ? getResources().getQuantityString(R.plurals.life_driver_status_n,
+                    mDriverCount, mDriverCount) : getString(R.string.life_driver_status_none);
+        }
+        if (section == R.string.life_kit) {
+            if (mKitName == null) return getString(R.string.life_kit_status_none);
+            // A kit without a name: its row's summary (how many apps) says enough
+            return mKitName.isEmpty() ? null
+                    : getString(R.string.life_kit_active, BidiFormatter.getInstance().unicodeWrap(mKitName));
+        }
+        if (section == R.string.life_games) return getString(R.string.life_games_status);
+        if (section == R.string.life_families) return getString(R.string.life_families_status);
+        if (section == R.string.life_assisted) return onOff(mAssistedOn, R.string.life_assisted_status);
+        if (section == R.string.life_room) return getString(R.string.life_room_status);
+        // Two numbers: its one row's own summary (and the row opens Two accounts directly)
+        return null;
+    }
+
+    private CharSequence onOff(boolean on, int text) {
+        return TextUtils.concat(getString(on ? R.string.plus_on : R.string.plus_off), " · ", getString(text));
+    }
+
+    // "Automate this page": the copies an automation app can make every day
+    @Override
+    protected Cmd[] commands() {
+        return new Cmd[]{new Cmd(FeatLife.M_CONTACTS_SYNC, R.string.life_contacts),
+                new Cmd(FeatLife.M_BUSY_SYNC, R.string.life_busy)};
     }
 
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.life_intro));
+        HeroPreference hero = hero(screen, R.string.life_lead, R.string.life_intro);
         Bundle probe = workQuiet(FeatLife.CONTACTS_INFO, null);
         boolean reachable = probe != null && probe.getBoolean("ok");
-        if (!reachable) text(screen, getString(R.string.plus_work_unreachable));
+        if (!reachable) {
+            hero.status(getString(R.string.plus_work_unreachable_short), HeroPreference.TONE_WARN);
+            text(screen, getString(R.string.plus_work_unreachable));
+        }
 
         buildContacts(section(screen, R.string.life_contacts), probe);
         buildBusy(section(screen, R.string.life_busy));
         buildQuickShare(section(screen, R.string.life_qs));
 
         PreferenceCategory two = section(screen, R.string.life_two);
-        item(two, R.string.life_two_open, R.string.life_two_open_desc, R.drawable.ic_p_dual,
+        item(two, R.string.life_two_open, R.string.life_two_open_desc, R.string.life_two_open_desc_short, R.drawable.ic_p_dual,
                 () -> ((SettingsActivity) requireActivity()).openPage(new DualPage()));
 
         List<App> apps = workApps();
@@ -164,7 +224,10 @@ public class LifePage extends PlusPage {
             android.app.Activity activity = getActivity();
             if (activity == null) return;
             activity.runOnUiThread(() -> {
-                if (isAdded()) then.done(r, err);
+                if (!isAdded()) return;
+                then.done(r, err);
+                // The states in the list of sections follow what was copied
+                rearrange();
             });
         }).start();
     }
@@ -200,6 +263,7 @@ public class LifePage extends PlusPage {
         item(contacts, getString(R.string.life_contacts_choose), chosen, R.drawable.ic_p_contacts,
                 () -> withPermission(Manifest.permission.READ_CONTACTS, R.string.life_contacts_permission, this::chooseContacts));
         int count = info == null ? 0 : info.getInt("count");
+        mContactsCount = count;
         long last = info == null ? 0 : info.getLong("last");
         String state = last <= 0 ? getString(R.string.life_contacts_never)
                 : getResources().getQuantityString(R.plurals.life_contacts_state, count, count, when(last));
@@ -209,21 +273,22 @@ public class LifePage extends PlusPage {
                     if (keys.isEmpty() && groups.isEmpty()) chooseContacts();
                     else copyContacts(false);
                 }));
-        toggle(contacts, R.string.life_contacts_auto, R.string.life_contacts_auto_desc, R.drawable.ic_p_schedule,
-                Plus.store().getBoolean(LifeContacts.PREF_AUTO, false), value -> {
+        toggle(contacts, R.string.life_contacts_auto, R.string.life_contacts_auto_desc, R.string.life_contacts_auto_desc_short,
+                R.drawable.ic_p_schedule, Plus.store().getBoolean(LifeContacts.PREF_AUTO, false), value -> {
                     Plus.store().setBoolean(LifeContacts.PREF_AUTO, value);
                     return true;
                 });
         if (count > 0) {
-            item(contacts, R.string.life_contacts_remove, R.string.life_contacts_remove_desc, R.drawable.ic_p_delete, () ->
-                    confirm(getString(R.string.life_contacts_remove), getResources().getQuantityString(R.plurals.life_contacts_remove_confirm, count, count),
+            item(contacts, R.string.life_contacts_remove, R.string.life_contacts_remove_desc,
+                    R.string.life_contacts_remove_desc_short, R.drawable.ic_p_delete, () ->
+                    confirmDanger(getString(R.string.life_contacts_remove), getResources().getQuantityString(R.plurals.life_contacts_remove_confirm, count, count),
                             getString(R.string.life_remove), () -> {
                                 Bundle r = work(FeatLife.CONTACTS_CLEAR, null);
                                 if (r != null && r.getBoolean("ok")) Plus.store().setLong(LifeContacts.PREF_LAST, 0);
                                 refresh();
                             }));
         }
-        text(contacts, getString(R.string.life_contacts_privacy));
+        note(contacts, getString(R.string.life_contacts_privacy));
     }
 
     private void chooseContacts() {
@@ -367,6 +432,7 @@ public class LifePage extends PlusPage {
     private void buildBusy(PreferenceCategory busy) {
         Bundle info = workQuiet(FeatLife.BUSY_INFO, null);
         boolean on = info != null && info.getBoolean("on");
+        mBusyOn = on;
         long last = info == null ? 0 : info.getLong("last");
         String state = !on || last <= 0 ? getString(R.string.life_busy_never)
                 : getResources().getQuantityString(R.plurals.life_busy_state, info.getInt("count"), info.getInt("count"), when(last));
@@ -376,30 +442,36 @@ public class LifePage extends PlusPage {
         boolean allDay = Plus.store().getBoolean(LifeBusy.PREF_ALL_DAY, false);
         item(busy, getString(R.string.life_busy_options), getString(allDay ? R.string.life_busy_options_all_day
                 : R.string.life_busy_options_desc, days), R.drawable.ic_p_tune, this::busyOptions);
-        toggle(busy, R.string.life_busy_auto, R.string.life_busy_auto_desc, R.drawable.ic_p_schedule,
-                Plus.store().getBoolean(LifeBusy.PREF_AUTO, false), value -> {
+        toggle(busy, R.string.life_busy_auto, R.string.life_busy_auto_desc, R.string.life_busy_auto_desc_short,
+                R.drawable.ic_p_schedule, Plus.store().getBoolean(LifeBusy.PREF_AUTO, false), value -> {
                     Plus.store().setBoolean(LifeBusy.PREF_AUTO, value);
                     return true;
                 });
         if (on) {
             item(busy, R.string.life_busy_remove, R.string.life_busy_remove_desc, R.drawable.ic_p_delete, () ->
-                    confirm(getString(R.string.life_busy_remove), getString(R.string.life_busy_remove_confirm),
+                    confirmDanger(getString(R.string.life_busy_remove), getString(R.string.life_busy_remove_confirm),
                             getString(R.string.life_remove), () -> {
                                 Bundle r = work(FeatLife.BUSY_CLEAR, null);
                                 if (r != null && r.getBoolean("ok")) Plus.store().setLong(LifeBusy.PREF_LAST, 0);
                                 refresh();
                             }));
         }
-        text(busy, getString(R.string.life_busy_privacy));
+        note(busy, getString(R.string.life_busy_privacy));
     }
 
     private void busyOptions() {
         final int[] days = {7, 14, 30, 60};
         String[] labels = new String[days.length + 1];
-        for (int i = 0; i < days.length; i++) labels[i] = getString(R.string.life_busy_days, days[i]);
+        int current = -1;
+        int chosenDays = Plus.store().getInt(LifeBusy.PREF_DAYS, 14);
+        for (int i = 0; i < days.length; i++) {
+            labels[i] = getString(R.string.life_busy_days, days[i]);
+            if (days[i] == chosenDays) current = i;
+        }
         boolean allDay = Plus.store().getBoolean(LifeBusy.PREF_ALL_DAY, false);
         labels[days.length] = getString(allDay ? R.string.life_busy_all_day_off : R.string.life_busy_all_day_on);
-        chooseOne(getString(R.string.life_busy_options), labels, -1, which -> {
+        // The current number of days is marked
+        chooseOne(getString(R.string.life_busy_options), labels, current, which -> {
             if (which == days.length) Plus.store().setBoolean(LifeBusy.PREF_ALL_DAY, !allDay);
             else Plus.store().setInt(LifeBusy.PREF_DAYS, days[which]);
             refresh();
@@ -433,12 +505,15 @@ public class LifePage extends PlusPage {
     private void buildQuickShare(PreferenceCategory qs) {
         Bundle q = workQuiet(FeatLife.QUICK_SHARE, null);
         boolean on = q != null && q.getBoolean("on");
-        toggle(qs, R.string.life_qs_toggle, R.string.life_qs_toggle_desc, R.drawable.ic_p_sharing, on, value -> {
-            Bundle r = work(FeatLife.QUICK_SHARE, args("on", value));
-            return r != null && r.getBoolean("ok");
-        });
+        mQsOn = on;
+        Preference toggle = toggle(qs, R.string.life_qs_toggle, R.string.life_qs_toggle_desc, R.string.life_qs_toggle_desc_short,
+                R.drawable.ic_p_sharing, on, value -> {
+                    Bundle r = work(FeatLife.QUICK_SHARE, args("on", value));
+                    return r != null && r.getBoolean("ok");
+                });
+        retitle(toggle, R.string.life_qs_toggle_short);
         if (q != null && q.getString("target", "").isEmpty()) text(qs, getString(R.string.life_qs_missing));
-        text(qs, getString(R.string.life_qs_desc));
+        note(qs, getString(R.string.life_qs_desc));
     }
 
     // ---- driver set-up (idea 62) ----
@@ -453,16 +528,17 @@ public class LifePage extends PlusPage {
     }
 
     private void buildDriver(PreferenceCategory driver, List<App> apps) {
-        text(driver, getString(R.string.life_driver_intro));
+        note(driver, getString(R.string.life_driver_intro));
         Set<String> known = driverApps();
-        boolean any = false;
+        int count = 0;
         for (App app : apps) {
             if (!known.contains(app.pkg)) continue;
-            any = true;
+            count++;
             item(driver, app.label, getString(R.string.life_driver_check_desc), R.drawable.ic_p_work,
                     () -> driverChecklist(app.pkg));
         }
-        if (!any) text(driver, getString(R.string.life_driver_none));
+        mDriverCount = count;
+        if (count == 0) text(driver, getString(R.string.life_driver_none));
         item(driver, R.string.life_driver_add, R.string.life_driver_add_desc, R.drawable.ic_p_sparkle, () ->
                 pickOneWorkApp(getString(R.string.life_driver_add), pkg -> {
                     Set<String> mine = Plus.getSet(PREF_DRIVER_APPS);
@@ -471,38 +547,55 @@ public class LifePage extends PlusPage {
                     refresh();
                     driverChecklist(pkg);
                 }));
-        text(driver, getString(R.string.life_driver_warning));
+        // To read before relying on a second copy of a driver app
+        warning(driver, getString(R.string.life_driver_warning));
     }
 
-    private String line(boolean good, int goodText, int badText) {
-        return (good ? "✓ " : "✗ ") + getString(good ? goodText : badText);
+    // A checklist in words, not marks: the things to fix first, then the ones that are fine
+    private void check(List<String> fine, List<String> fix, boolean good, int goodText, int badText) {
+        if (good) fine.add(getString(goodText));
+        else fix.add(getString(badText));
+    }
+
+    private String checklist(List<String> fix, List<String> fine) {
+        StringBuilder b = new StringBuilder();
+        if (!fix.isEmpty()) b.append(getString(R.string.life_check_fix)).append(bulleted(fix));
+        if (!fine.isEmpty()) {
+            if (b.length() > 0) b.append("\n\n");
+            b.append(getString(R.string.life_check_fine)).append(bulleted(fine));
+        }
+        return b.toString();
+    }
+
+    private static String bulleted(List<String> lines) {
+        StringBuilder b = new StringBuilder();
+        for (String l : lines) b.append("\n· ").append(l);
+        return b.toString();
     }
 
     private void driverChecklist(String pkg) {
         Bundle c = work(FeatLife.DRIVER_CHECK, args("package", pkg));
         if (c == null || !c.getBoolean("ok")) return;
-        StringBuilder b = new StringBuilder();
-        b.append(line(!c.getBoolean("frozen") && !c.getBoolean("paused"), R.string.life_driver_awake, R.string.life_driver_asleep)).append('\n');
-        b.append(line(!c.getBoolean("autoFreeze"), R.string.life_driver_no_autofreeze, R.string.life_driver_autofreeze)).append('\n');
-        b.append(line(!c.getBoolean("limited"), R.string.life_driver_no_limit, R.string.life_driver_limit)).append('\n');
-        b.append(line(!c.getBoolean("internetOnlyOpen"), R.string.life_driver_net, R.string.life_driver_no_net)).append('\n');
+        List<String> fine = new ArrayList<>(), fix = new ArrayList<>();
+        check(fine, fix, !c.getBoolean("frozen") && !c.getBoolean("paused"), R.string.life_driver_awake, R.string.life_driver_asleep);
+        check(fine, fix, !c.getBoolean("autoFreeze"), R.string.life_driver_no_autofreeze, R.string.life_driver_autofreeze);
+        check(fine, fix, !c.getBoolean("limited"), R.string.life_driver_no_limit, R.string.life_driver_limit);
+        check(fine, fix, !c.getBoolean("internetOnlyOpen"), R.string.life_driver_net, R.string.life_driver_no_net);
         if (c.getBoolean("wantsNotifications", true)) {
-            b.append(line(c.getBoolean("notifications"), R.string.life_driver_notifications, R.string.life_driver_no_notifications)).append('\n');
+            check(fine, fix, c.getBoolean("notifications"), R.string.life_driver_notifications, R.string.life_driver_no_notifications);
         } else {
             // It does not ask for notifications: nothing to allow
-            b.append("✓ ").append(getString(R.string.life_driver_notifications_unused)).append('\n');
+            fine.add(getString(R.string.life_driver_notifications_unused));
         }
         if (c.getBoolean("wantsBackgroundLocation")) {
-            b.append(line(c.getBoolean("backgroundLocation"), R.string.life_driver_location_always,
-                    c.getBoolean("location") ? R.string.life_driver_location_open : R.string.life_driver_no_location)).append('\n');
+            check(fine, fix, c.getBoolean("backgroundLocation"), R.string.life_driver_location_always,
+                    c.getBoolean("location") ? R.string.life_driver_location_open : R.string.life_driver_no_location);
         } else {
-            b.append(line(c.getBoolean("location"), R.string.life_driver_location, R.string.life_driver_no_location)).append('\n');
+            check(fine, fix, c.getBoolean("location"), R.string.life_driver_location, R.string.life_driver_no_location);
         }
-        b.append(line(c.getBoolean("batteryUnrestricted"), R.string.life_driver_battery, R.string.life_driver_no_battery));
-        b.append("\n\n").append(getString(R.string.life_driver_checklist_hint));
-        new AlertDialog.Builder(requireContext())
-                .setTitle(c.getString("label", pkg))
-                .setMessage(b.toString())
+        check(fine, fix, c.getBoolean("batteryUnrestricted"), R.string.life_driver_battery, R.string.life_driver_no_battery);
+        String text = checklist(fix, fine) + "\n\n" + getString(R.string.life_driver_checklist_hint);
+        PlusDialogs.scrollCard(requireContext(), R.drawable.ic_p_work, pageColor(), c.getString("label", pkg), text)
                 .setPositiveButton(R.string.life_driver_fix, (d, w) -> {
                     Bundle r = work(FeatLife.DRIVER_SETUP, args("package", pkg));
                     if (r == null || !r.getBoolean("ok")) return;
@@ -556,6 +649,7 @@ public class LifePage extends PlusPage {
 
     private void buildKit(PreferenceCategory team) {
         Bundle kit = workQuiet(FeatLife.KIT_INFO, null);
+        mKitName = kit != null && kit.getBoolean("active") ? kit.getString("name", "") : null;
         if (kit != null && kit.getBoolean("active")) {
             String[] apps = kit.getStringArray("apps");
             ArrayList<String> missing = kit.getStringArrayList("missing");
@@ -568,7 +662,8 @@ public class LifePage extends PlusPage {
             item(team, R.string.life_kit_leave, R.string.life_kit_leave_desc, R.drawable.ic_p_delete, () ->
                     confirm(getString(R.string.life_kit_leave), leaveText(kit),
                             getString(R.string.life_kit_leave_continue), () ->
-                                    confirm(getString(R.string.life_kit_leave), getString(R.string.life_kit_leave_sure),
+                                    // The apps and their data go: red, and the button says so
+                                    confirmDanger(getString(R.string.life_kit_leave), getString(R.string.life_kit_leave_sure),
                                             getString(R.string.life_kit_leave_yes), () -> {
                                                 Bundle r = work(FeatLife.KIT_LEAVE, null);
                                                 if (r != null && r.getBoolean("ok")) {
@@ -583,7 +678,7 @@ public class LifePage extends PlusPage {
             expectReturn();
             mOpenKit.launch(new String[]{"application/json", "text/plain", "application/octet-stream", "*/*"});
         });
-        text(team, getString(R.string.life_kit_desc));
+        note(team, getString(R.string.life_kit_desc));
     }
 
     // "Leaving the job" names every app it removes, and the user's own apps it keeps
@@ -608,20 +703,24 @@ public class LifePage extends PlusPage {
         ArrayList<String> missing = kit.getStringArrayList("missing");
         ArrayList<String> kept = kit.getStringArrayList("kept");
         if (apps != null) {
+            // In words, not marks: the apps still to install first, then the ones in the work profile
+            List<String> toInstall = new ArrayList<>(), here = new ArrayList<>();
             for (String p : apps) {
-                b.append(missing != null && missing.contains(p) ? "✗ " : "✓ ").append(CloneHelper.label(requireContext(), p));
-                if (kept != null && kept.contains(p)) b.append(" (").append(getString(R.string.life_kit_kept)).append(')');
-                b.append('\n');
+                String line = CloneHelper.label(requireContext(), p);
+                if (kept != null && kept.contains(p)) line += " (" + getString(R.string.life_kit_kept) + ")";
+                if (missing != null && missing.contains(p)) toInstall.add(line);
+                else here.add(line);
             }
+            if (!toInstall.isEmpty()) b.append(getString(R.string.life_kit_list_missing)).append(bulleted(toInstall)).append("\n\n");
+            if (!here.isEmpty()) b.append(getString(R.string.life_kit_list_here)).append(bulleted(here)).append("\n\n");
         }
         String[] policies = kit.getStringArray("policies");
         if (policies != null && policies.length > 0) {
-            b.append('\n').append(getString(R.string.life_kit_restrictions)).append('\n');
+            b.append(getString(R.string.life_kit_restrictions)).append('\n');
             for (String p : policies) b.append("· ").append(policyTitle(p)).append('\n');
         }
-        AlertDialog.Builder d = new AlertDialog.Builder(requireContext())
-                .setTitle(kit.getString("name", ""))
-                .setMessage(b.toString().trim())
+        AlertDialog.Builder d = PlusDialogs.scrollCard(requireContext(), R.drawable.ic_p_work, pageColor(),
+                        kit.getString("name", ""), b.toString().trim())
                 .setNegativeButton(android.R.string.ok, null);
         if (missing != null && !missing.isEmpty()) {
             d.setPositiveButton(R.string.life_kit_install, (dialog, w) -> installKitApps(missing));
@@ -781,17 +880,19 @@ public class LifePage extends PlusPage {
             }
         }
         if (!any) text(games, getString(R.string.life_games_none));
-        text(games, getString(R.string.life_games_desc));
+        note(games, getString(R.string.life_games_desc));
     }
 
     // ---- families (ideas 66 and 67) ----
 
     private void buildFamilies(PreferenceCategory families) {
-        item(families, R.string.life_parents_clash, R.string.life_parents_clash_desc, R.drawable.ic_p_help,
-                () -> message(getString(R.string.life_parents_clash), getString(R.string.life_parents_clash_text)));
+        Preference clash = item(families, R.string.life_parents_clash, R.string.life_parents_clash_desc, R.drawable.ic_p_help,
+                () -> longMessage(getString(R.string.life_parents_clash), getString(R.string.life_parents_clash_text)));
+        retitle(clash, R.string.life_parents_clash_short);
         item(families, R.string.life_kids_setup, R.string.life_kids_setup_desc, R.drawable.ic_p_kids, this::kidsSetup);
-        item(families, R.string.life_kids_time, R.string.life_kids_time_desc, R.drawable.ic_p_focus,
+        Preference time = item(families, R.string.life_kids_time, R.string.life_kids_time_desc, R.drawable.ic_p_focus,
                 () -> ((SettingsActivity) requireActivity()).openPage(new FocusPage()));
+        retitle(time, R.string.life_kids_time_short);
     }
 
     private Bundle findMode(ArrayList<Bundle> modes, String prefId, boolean kids) {
@@ -953,10 +1054,12 @@ public class LifePage extends PlusPage {
     private void buildAssisted(PreferenceCategory assisted) {
         Bundle a = workQuiet(FeatLife.ASSISTED, null);
         boolean on = a != null && a.getBoolean("on");
+        mAssistedOn = on;
         // Turned off elsewhere (plus.assistedOff): the look its set-up switched on goes back too
         if (a != null && !on) assistedLookOff();
         if (on) {
-            item(assisted, R.string.life_assisted_on, R.string.life_assisted_on_desc, R.drawable.ic_p_privacy, () ->
+            item(assisted, R.string.life_assisted_on, R.string.life_assisted_on_desc, R.string.life_assisted_on_desc_short,
+                    R.drawable.ic_p_privacy, () ->
                     confirm(getString(R.string.life_assisted_off), getString(R.string.life_assisted_off_confirm),
                             getString(R.string.life_assisted_off), () -> withLock(getString(R.string.life_assisted_off), () -> {
                                 Bundle r = work(FeatLife.ASSISTED_OFF, null);
@@ -974,7 +1077,8 @@ public class LifePage extends PlusPage {
                 });
             }
         } else {
-            item(assisted, R.string.life_assisted_setup, R.string.life_assisted_setup_desc, R.drawable.ic_p_privacy, () ->
+            item(assisted, R.string.life_assisted_setup, R.string.life_assisted_setup_desc,
+                    R.string.life_assisted_setup_desc_short, R.drawable.ic_p_privacy, () ->
                     confirm(getString(R.string.life_assisted_setup), getString(R.string.life_assisted_confirm),
                             getString(R.string.life_assisted_turn_on), () -> {
                                 Bundle r = work(FeatLife.ASSISTED_ON, null);
@@ -986,7 +1090,7 @@ public class LifePage extends PlusPage {
                             }));
         }
         item(assisted, R.string.life_helper, R.string.life_helper_desc, R.drawable.ic_p_support, this::helperButton);
-        text(assisted, getString(R.string.life_assisted_desc));
+        note(assisted, getString(R.string.life_assisted_desc));
     }
 
     private void helperButton() {
@@ -1018,15 +1122,20 @@ public class LifePage extends PlusPage {
 
     // ---- make room for an employer's profile (idea 65) ----
 
+    // In the order they are done: save the list, copy the files out and remove the profile, or
+    // use Private Space instead
     private void buildRoom(PreferenceCategory room) {
-        text(room, getString(R.string.life_room_intro));
-        item(room, R.string.life_room_list, R.string.life_room_list_desc, R.drawable.ic_p_list, () -> {
-            expectReturn();
-            mSaveList.launch(getString(R.string.life_room_file_name));
-        });
-        item(room, R.string.life_room_files, R.string.life_room_files_desc, R.drawable.ic_p_files,
+        note(room, getString(R.string.life_room_intro));
+        item(room, R.string.life_room_list, R.string.life_room_list_desc, R.string.life_room_list_desc_short,
+                R.drawable.ic_p_list, () -> {
+                    expectReturn();
+                    mSaveList.launch(getString(R.string.life_room_file_name));
+                });
+        item(room, R.string.life_room_files, R.string.life_room_files_desc, R.string.life_room_files_desc_short,
+                R.drawable.ic_p_files,
                 () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.SecurityFragment()));
-        item(room, R.string.life_room_private, R.string.life_room_private_desc, R.drawable.ic_p_help,
+        item(room, R.string.life_room_private, R.string.life_room_private_desc, R.string.life_room_private_desc_short,
+                R.drawable.ic_p_help,
                 () -> message(getString(R.string.life_room_private), getString(R.string.life_room_private_text)));
     }
 
