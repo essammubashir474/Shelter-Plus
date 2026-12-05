@@ -1,6 +1,6 @@
 # Network commands (feature group FeatNet)
 
-Commands for ideas 38-44 of list 3: Wi-Fi-only work apps, filter lists, encrypted DNS, SafeSearch, exceptions to the VPN's kill switch, Android's own network log, and what work apps can see of the network. On the phone they live under **Settings → Network → Shelter Plus → More network controls**.
+Commands for ideas 38-44 of list 3: Wi-Fi-only work apps, filter lists, encrypted DNS, SafeSearch, exceptions to the VPN's kill switch, Android's own network log, and what work apps can see of the network. On the phone they live under **Settings → Work profile → Internet and ads → More network controls**.
 
 They are sent like every other command (see [AUTOMATION.md](../AUTOMATION.md)): activity intent `net.typeblog.shelter.api.COMMAND`, extra `command`, arguments as extras or in the `args` JSON. Answers come as the broadcast `net.typeblog.shelter.api.RESULT`.
 
@@ -340,4 +340,4 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 | `net_lists_updated` | A download of filter lists finished (by command, by tapping Download, or the weekly update). | `downloaded` (whole number: lists fetched), `domains` (whole number: domains in the chosen lists), `failed` (text, comma-joined list ids) | yes |
 | `net_public_ip` | A public-address lookup that an automation app started with `plus.netPublicIp` finished. (`main.netPublicIp` answers directly instead.) Never sent to everyone: it goes only where the answer of `plus.netPublicIp` went (see [Who receives answers and events](../AUTOMATION.md#who-receives-answers-and-events)). | `side` (`work`), `ok`, `error`, `ip`, `country`, `city`, `org`, `server` | yes |
 
-"Needs the link" means the event starts in the work profile and only reaches the personal side while **Settings → Sync Work Screenshots** is on.
+"Needs the link" means the event starts in the work profile and only reaches the personal side while **Settings → Copy work screenshots** is on.

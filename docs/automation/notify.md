@@ -16,7 +16,7 @@ How to send a command, read the answer and receive events is explained in [AUTOM
 What needs what:
 
 - Everything except the call check and the work sound needs **notification access for Shelter inside the work profile** (Notifications page, "Give Shelter notification access in the work profile").
-- Replies from the watch, the media controls and all events also need the **link** between the profiles (Settings, "Sync Work Screenshots").
+- Replies from the watch, the media controls and all events also need the **link** between the profiles (Settings, "Copy work screenshots").
 - The digest needs **Android 8** or later.
 
 ## Commands at a glance

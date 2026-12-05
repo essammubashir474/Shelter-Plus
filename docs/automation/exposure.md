@@ -8,7 +8,7 @@ Commands of the **Who can see in** page (`plus/FeatExposure.java`). They work li
   - **delete/expose**: also needs "Allow commands that can delete or expose data".
   - Shelter looks at the arguments, not only at the command. Reading, and switching a protection **on**, is normal access. Switching a protection off, letting more apps see work data, changing a list, or anything Shelter cannot tell apart from that (a missing or unclear `on`, for example) needs delete/expose. Each command below says which values count. Send switches as `true` / `false` (`--ez`, or the text `true` / `false`): other spellings such as `1` or `yes` still work, but may count as delete/expose.
   - [`main.exposureCheckNow`](#mainexposurechecknow) is normal access, but it cannot silence the alert: a check from another app that posts no notification only looks and marks nothing as known.
-- With **Who may receive answers and events** set to **Everyone** (the default; see [the guide](../AUTOMATION.md#who-receives-answers-and-events)), answers (`net.typeblog.shelter.api.RESULT`) and events (`net.typeblog.shelter.api.EVENT`) are broadcasts that other apps on the phone can receive as well, not only the app that asked. So nothing here names what the alert or the stalkerware check found unless you allow that with [`main.exposureEvents`](#mainexposureevents): not the events, and not the answer of [`main.exposure`](#mainexposure). The other lists of `main.exposure` (accessibility services, keyboards…) are in every answer.
+- With **Who may receive answers and events** set to **Everyone** (the default; see [the guide](../AUTOMATION.md#who-receives-answers-and-events)), answers (`net.typeblog.shelter.api.RESULT`) and events (`net.typeblog.shelter.api.EVENT`) are broadcasts that other apps on the phone can receive as well, not only the app that asked. So nothing here names what the alert or the check for known spy apps found unless you allow that with [`main.exposureEvents`](#mainexposureevents): not the events, and not the answer of [`main.exposure`](#mainexposure). The other lists of `main.exposure` (accessibility services, keyboards…) are in every answer.
 - Switches (`on`, `done`, `autofill`, the AI keys…) take `true` / `false` (also `1`/`0`, `yes`/`no`, `on`/`off`). A missing required switch is refused with *Missing argument: on (true or false)*; nothing is ever read as "false" by accident.
 - Package lists may be a JSON array in `args`, a string array extra (`--esa`) or one text with commas.
 - Lists of objects (for example the apps in `main.exposure`) are only in the result's `json` extra.
@@ -36,7 +36,7 @@ Commands of the **Who can see in** page (`plus/FeatExposure.java`). They work li
 | [`main.exposureWatch`](#mainexposurewatch) | personal | Spyware and remote-access alert on or off | normal with `on=true`, else delete/expose |
 | [`main.exposureCheckNow`](#mainexposurechecknow) | personal | Look for anything new now | normal |
 | [`main.exposureEvents`](#mainexposureevents) | personal | Events and answers may name what was found, or not | normal with `on=false`, else delete/expose |
-| [`main.stalkerwareCheck`](#mainstalkerwarecheck) | personal | Fetch the public stalkerware list and check every app | normal |
+| [`main.stalkerwareCheck`](#mainstalkerwarecheck) | personal | "Check for known spy apps": fetch the public list and check every app | normal |
 | [`main.leakCheck`](#mainleakcheck) | personal | Where Shelter gives itself away on the personal side | normal |
 | [`main.safetyPlan`](#mainsafetyplan) | personal | The safety plan's state | normal |
 | [`main.safetyStep`](#mainsafetystep) | personal | Tick a safety plan step off (or back) | normal |
@@ -67,7 +67,7 @@ One report for the whole page: what the work profile lets through to the persona
 | `calendar` | text | `all`, `some` or `none`: personal apps that may show the work calendar. |
 | `calendarPackages` | text list | When `some`: which. |
 | `contactsSearch` | text | `all`, `some` or `none`: personal apps that may search work contacts (`some`: Android 14+, only the [exceptions](#pluscontactsapps)). |
-| `contactsSearchBlocked` | boolean | Shelter's "Block contacts searching" switch, as the work profile has it. |
+| `contactsSearchBlocked` | boolean | Shelter's "Hide work contacts from personal apps" switch, as the work profile has it. |
 | `contactsSearchApps` | text list | Android 14+: personal apps that may search work contacts anyway while the switch blocks. |
 | `callerId` | text | `all`, `some` or `none`: personal apps that show names of work contacts on incoming calls. |
 | `callerIdBlocked` | boolean | The "Show work names on incoming calls" switch is off. |
@@ -288,7 +288,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `plus.contactsApps`
 
-Android 14+: exceptions for single personal apps. Shelter's own switches for work contacts are all or nothing: "Block contacts searching" ([`main.workContactsSearch`](#mainworkcontactssearch)) and "Show work names on incoming calls" (the policy `block_caller_id` of `setPolicy` in the main guide). While a switch blocks, the apps on its list here may still search work contacts, or still show work names on incoming calls. While a switch allows, its list does nothing. Pick the phone app for names on calls; the phone or messages app for searching.
+Android 14+: exceptions for single personal apps. Shelter's own switches for work contacts are all or nothing: "Hide work contacts from personal apps" ([`main.workContactsSearch`](#mainworkcontactssearch)) and "Show work names on incoming calls" (the policy `block_caller_id` of `setPolicy` in the main guide). While a switch blocks, the apps on its list here may still search work contacts, or still show work names on incoming calls. While a switch allows, its list does nothing. Pick the phone app for names on calls; the phone or messages app for searching.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -349,7 +349,7 @@ The apps on the personal side that can see into work apps.
 
 **Arguments:** none.
 
-**Returns:** lists of objects (in `json`): `accessibility` (accessibility services that are on), `listeners` (apps with notification access), `admins` (device admin apps), `keyboards` (keyboards that are switched on), `remote` (screen-sharing and remote-access apps that are installed: AnyDesk, TeamViewer QuickSupport and Host, RustDesk, AirDroid, Zoho Assist) and, only while [`main.exposureEvents`](#mainexposureevents) is on, `stalkerware` (installed apps found on the public stalkerware list by the last check). With **Who may receive answers and events** set to **Everyone**, the answer is a broadcast other apps can read too, and an app on that list must not learn that it was found. `stalkerwareCount` (whole number) is always there. Shelter's own page shows the list either way. Each object has:
+**Returns:** lists of objects (in `json`): `accessibility` (accessibility services that are on), `listeners` (apps with notification access), `admins` (device admin apps), `keyboards` (keyboards that are switched on), `remote` (screen-sharing and remote-access apps that are installed: AnyDesk, TeamViewer QuickSupport and Host, RustDesk, AirDroid, Zoho Assist) and, only while [`main.exposureEvents`](#mainexposureevents) is on, `stalkerware` (installed apps found on the public spy app list by the last check). With **Who may receive answers and events** set to **Everyone**, the answer is a broadcast other apps can read too, and an app on that list must not learn that it was found. `stalkerwareCount` (whole number) is always there. Shelter's own page shows the list either way. Each object has:
 
 | Key | Type | Meaning |
 |---|---|---|
@@ -359,7 +359,7 @@ The apps on the personal side that can see into work apps.
 | `visible` | boolean | Shelter may see the app at all (an app without any screen is hidden from other apps). |
 | `noIcon` | boolean | It has no icon on the home screen. |
 | `suspicious` | boolean | Not a system app, and no icon or hidden: how spyware hides. |
-| `note` | text | Stalkerware only: the name on the list and how it matched (`package` or `certificate`). |
+| `note` | text | Known spy apps only: the name on the list and how it matched (`package` or `certificate`). |
 
 Also: `keyboard`, `keyboardLabel` (text), `keyboardInternet` (boolean): the personal keyboard; `watch` (boolean): the alert is on; `events` (boolean): events may name what was found (see [`main.exposureEvents`](#mainexposureevents)); `lastCheck`, `listUpdated` (times in ms, `0` = never); `listSize` (whole number: packages on the fetched list).
 **Access:** normal.
@@ -370,7 +370,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `main.exposureWatch`
 
-Switch the spyware and remote-access alert on or off. While it is on, Shelter looks within seconds of a change to accessibility services, notification access or keyboards, and every half hour for device admins and new apps, and posts a notification (channel "Safety alerts") for anything new that is not part of the system, a screen-sharing app, or an app on the stalkerware list (once the list was fetched). Tapping the notification opens the right settings screen; its "Open Shelter" button opens the Who can see in page. What is there when you switch it on counts as known. Sending `on=true` while the alert is already on loses nothing: anything new that was not reported yet is reported right away.
+Switch the spyware and remote-access alert on or off. While it is on, Shelter looks within seconds of a change to accessibility services, notification access or keyboards, and every half hour for device admins and new apps, and posts a notification (channel "Safety alerts") for anything new that is not part of the system, a screen-sharing app, or an app on the spy app list (once the list was fetched). Tapping the notification opens the right settings screen; its "Open Shelter" button opens the Who can see in page. What is there when you switch it on counts as known. Sending `on=true` while the alert is already on loses nothing: anything new that was not reported yet is reported right away.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -421,7 +421,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `main.stalkerwareCheck`
 
-Download the public stalkerware list of the Echap association from github.com (`AssoEchap/stalkerware-indicators`, file `ioc.yaml`) and compare it with every app on the personal side, by package name and by signing certificate. Nothing about the phone is sent. The list is kept, so the alert can use it later offline. This is the only command of the group that uses the internet, and only when called.
+"Check for known spy apps" on the page (the command keeps the list's own word, stalkerware). Download the public list of spy apps of the Echap association from github.com (`AssoEchap/stalkerware-indicators`, file `ioc.yaml`) and compare it with every app on the personal side, by package name and by signing certificate. Nothing about the phone is sent. The list is kept, so the alert can use it later offline. This is the only command of the group that uses the internet, and only when called.
 
 **Arguments:** none.
 **Returns:** `started=true` at once. The event `stalkerware_checked` follows with `ok`, `error` (if the list could not be fetched), `listSize` (whole number) and `count` (whole number: matches). Only while [`main.exposureEvents`](#mainexposureevents) is on does it also carry `labels` (text: the matching apps, comma-joined) and `matches` (list of objects as in `main.exposure`, in `json`); the same switch puts them in the `stalkerware` list of [`main.exposure`](#mainexposure). Without it, Shelter's page shows them.
@@ -438,7 +438,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 Where Shelter gives itself away on the personal side. (The work half is in [`plus.exposure`](#plusexposure): `lockscreenHidden`, `relay`, `visibleApps`, `calendar`, `callerIdBlocked`, `contactsSearch`.)
 
 **Arguments:** none.
-**Returns:** `disguised` (boolean: Shelter's icon is disguised), `shelterLocked` (boolean: Shelter asks for the unlock), `widgets` (whole number: Shelter widgets on the home screen), `shortcuts` (whole number: Shelter's pinned shortcuts), `screenshotSync` (boolean: work screenshots are copied to the personal gallery), `notifications` (boolean: Shelter may post notifications), `contactsSearchBlocked` (boolean: the "Block contacts searching" setting).
+**Returns:** `disguised` (boolean: Shelter's icon is disguised), `shelterLocked` (boolean: Shelter asks for the unlock), `widgets` (whole number: Shelter widgets on the home screen), `shortcuts` (whole number: Shelter's pinned shortcuts), `screenshotSync` (boolean: work screenshots are copied to the personal gallery), `notifications` (boolean: Shelter may post notifications), `contactsSearchBlocked` (boolean: the "Hide work contacts from personal apps" setting).
 **Access:** normal.
 
 ```sh
@@ -475,7 +475,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `main.workContactsSearch`
 
-Whether personal apps (the dialer, messages) may search contacts stored in the work profile. This is Shelter's "Block contacts searching" setting. It is applied in the work profile right away, by Shelter's screens and by this command alike: Shelter opens itself in the work profile for a moment to do it. If the work profile is paused, Android may first ask whether to switch work apps on.
+Whether personal apps (the dialer, messages) may search contacts stored in the work profile. This is Shelter's "Hide work contacts from personal apps" setting. It is applied in the work profile right away, by Shelter's screens and by this command alike: Shelter opens itself in the work profile for a moment to do it. If the work profile is paused, Android may first ask whether to switch work apps on.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -492,7 +492,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Events
 
-Sent as `net.typeblog.shelter.api.EVENT` broadcasts while "Let other apps control Shelter" and "Tell automation apps what happens" are on. All three start on the personal side, so they do **not** need the link (Sync Work Screenshots).
+Sent as `net.typeblog.shelter.api.EVENT` broadcasts while "Let other apps control Shelter" and "Tell automation apps what happens" are on. All three start on the personal side, so they do **not** need the link (Copy work screenshots).
 
 With **Who may receive answers and events** set to **Everyone** (the default), these broadcasts reach every app on the phone that listens for them, not only your automation app. That is why the names of finds are only sent while [`main.exposureEvents`](#mainexposureevents) is on (it is off by default; Shelter's page has the same switch, "Tell automation apps what was found").
 

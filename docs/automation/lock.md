@@ -349,7 +349,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Events
 
-Sent as `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from the work profile need "Sync Work Screenshots" (the link) to be on.
+Sent as `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from the work profile need "Copy work screenshots" (the link) to be on.
 
 | Event | From | Extras | When |
 |---|---|---|---|

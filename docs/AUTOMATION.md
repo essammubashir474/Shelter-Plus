@@ -20,7 +20,7 @@ Every command, argument and result key in this guide is taken from the code (`pl
    - [Automation and schedules (original Shelter)](#automation-and-schedules-original-shelter)
    - [Modes](#modes)
    - [Focus and screen time](#focus-and-screen-time)
-   - [Quarantine and privacy](#quarantine-and-privacy)
+   - [Untrusted apps](#untrusted-apps)
    - [Trackers](#trackers)
    - [Notifications](#notifications)
    - [Default apps](#default-apps)
@@ -38,7 +38,7 @@ Every command, argument and result key in this guide is taken from the code (`pl
 
 ## What you can do
 
-Almost everything Shelter Plus does on its screens can be done by another app: freeze and unfreeze work apps, switch modes, start focus sessions, set daily limits, quarantine apps, switch the ad filter, change work-profile policies, read statistics, and more.
+Almost everything Shelter Plus does on its screens can be done by another app: freeze and unfreeze work apps, switch modes, start focus sessions, set daily limits, wall off untrusted apps, switch the ad filter, change work-profile policies, read statistics, and more.
 
 The pages added in Shelter Plus 2.1 (Lock and pause, Emergencies, Who can see in, the new parts of Notifications, More network controls, App care, Life helpers, Power tools, Set-up guide) have commands too. They are all in the [overview](#all-commands-at-a-glance) below, and each page has a reference of its own in [`docs/automation/`](automation/) (see [Feature pages](#feature-pages-shelter-plus-21)).
 
@@ -67,7 +67,7 @@ All of these are in Shelter Plus, **Automation** (the Automation card on the Plu
 | **Who may receive answers and events** | Everyone | **Everyone**: any app on the phone can read answers and events (as in earlier versions). **Only the apps I choose**: they go only to the apps you pick. Answers to *delete/expose* commands never go to everyone. See [Who receives answers and events](#who-receives-answers-and-events). |
 | **Allow commands that can delete or expose data** | off | Unlocks the commands marked *delete/expose* below. Turning it on asks for a confirmation. |
 
-Events from the work profile, and the mode/focus state that `main.status` reports, also need **Settings → Sync Work Screenshots** to be on. That setting keeps the direct connection between the two profiles open (Shelter calls it "the link"); without it, the work profile has no way to tell the personal side what happened.
+Events from the work profile, and the mode/focus state that `main.status` reports, also need **Settings → Copy work screenshots** to be on. That setting keeps the direct connection between the two profiles open (Shelter calls it "the link"); without it, the work profile has no way to tell the personal side what happened.
 
 ### What is refused, and when Shelter asks first
 
@@ -107,7 +107,7 @@ Choose it under Automation → Other apps → **Who may receive answers and even
 ### Privacy
 
 - While "Let other apps control Shelter" is on, **any app on the phone** can send commands. Shelter does not check who is asking. Leave *delete/expose* off unless you trust every app on the phone.
-- With **Who may receive answers and events** set to **Everyone** (the default), results and events are **broadcasts any app can receive**. A result can contain your list of work apps, screen time per app, notification counts, the apps that can see into the work profile (`main.exposure`; it names stalkerware finds only while `main.exposureEvents` is on) and so on. Choose **Only the apps I choose** to keep them to your automation apps. If you do not use events, switch off "Tell automation apps what happens".
+- With **Who may receive answers and events** set to **Everyone** (the default), results and events are **broadcasts any app can receive**. A result can contain your list of work apps, screen time per app, notification counts, the apps that can see into the work profile (`main.exposure`; it names the spy apps it found only while `main.exposureEvents` is on) and so on. Choose **Only the apps I choose** to keep them to your automation apps. If you do not use events, switch off "Tell automation apps what happens".
 - Some answers are private or secret: the recovery code from `plus.lockRecoverySetup`, Android's network log (`plus.netActivity`), your public address (`plus.netPublicIp`). Those commands need delete/expose, and their answers never go to everyone (see [above](#who-receives-answers-and-events)).
 
 ---
@@ -324,7 +324,7 @@ Every event has:
 | `mode_changed` | The current mode changed, for any reason (Shelter's screens, a schedule, a rule, the calendar, a tile, a command). | `mode` (text: the new mode's **name**, `""` = no mode), `previous` (text: the old name), `kids` (boolean: the new mode is a kids mode) | yes |
 | `focus_started` | A focus session started. | `until` (long number: when it ends, time) | yes |
 | `focus_ended` | A focus session ended (time up or ended early). | `until` (always `0`) | yes |
-| `apps_frozen` | Work apps were frozen by Shelter: commands, the Shelter tab, Auto Freeze, modes, focus sessions, rules, shake… | `packages` (text, comma-joined), `count` (whole number) | yes |
+| `apps_frozen` | Work apps were frozen by Shelter: commands, the Work tab, Auto Freeze, modes, focus sessions, rules, shake… | `packages` (text, comma-joined), `count` (whole number) | yes |
 | `apps_unfrozen` | Work apps were unfrozen by Shelter. | `packages`, `count` | yes |
 | `limit_reached` | A work app used up its daily limit (minutes or opens) and was paused for the rest of the day. | `package` (text), `label` (text: the app's name), `kind` (text: `minutes` or `opens`) | yes |
 | `app_installed` | An app was newly installed in the work profile (not an update, not an unfreeze). | `package` (text) | yes |
@@ -338,12 +338,12 @@ The feature pages send these events too. Each is described on its page (linked i
 | [`work_pin_recovered`](automation/lock.md#events) | A new work PIN was set with the recovery code. | none | yes |
 | [`work_paused`](automation/lock.md#events), `work_resumed`, `work_resume_asked` | The work profile was paused, turned back on, or Android asks for the work PIN before turning it on. | none | no |
 | [`work_pause_failed`](automation/lock.md#events) | Pausing or resuming did not work. | `pause` (boolean), `error` (text) | no |
-| [`safety_reaction`](automation/safety.md#events) | An emergency response ran (panic, duress code, panic app, theft trigger, wrong unlocks, "If I don't unlock for days"). | `reason` (text), `count` (whole number), `frozen` (boolean) | yes |
+| [`safety_reaction`](automation/safety.md#events) | An emergency response ran (panic, emergency code, panic app, theft trigger, wrong unlocks, "If I don't unlock for days"). | `reason` (text), `count` (whole number), `frozen` (boolean) | yes |
 | [`border_mode`](automation/safety.md#events), `repair_mode` | Border mode or repair-shop mode was switched on or off. | `on` (boolean) | yes |
 | [`intruder`](automation/safety.md#events) | A wrong unlock, with the intruder alert on: of the work lock (`source` = `unlock`), or of Shelter's lock or the calculator (`lock`, `calc`). | `source` (text), `count` (whole number) | yes for `unlock`, no for the others |
 | [`deadman_warning`](automation/safety.md#events) | "If I don't unlock for days" will act within a day. | `days` (whole number) | yes |
-| [`safety_wipe`](automation/safety.md#events) | The work profile is about to be deleted ("If I don't unlock for days", duress code or panic app). | `reason` (text) | yes |
-| [`duress_code`](automation/safety.md#events) | The duress code was typed into the calculator. | `wipe` (boolean) | no |
+| [`safety_wipe`](automation/safety.md#events) | The work profile is about to be deleted ("If I don't unlock for days", emergency code or panic app). | `reason` (text) | yes |
+| [`duress_code`](automation/safety.md#events) | The emergency code was typed into the calculator. | `wipe` (boolean) | no |
 | [`panic`](automation/safety.md#events) | The connected panic app sent its signal. | `app` (text), `response` (text) | no |
 | [`exposure_alert`](automation/exposure.md#events) | The spyware alert found something new. Only while `main.exposureEvents` is on. | `kind`, `package`, `label` (text), `suspicious` (boolean) | no |
 | [`exposure_checked`](automation/exposure.md#events), `stalkerware_checked` | A `main.exposureCheckNow` or `main.stalkerwareCheck` sent by an automation app finished. | `ok`, `error` and counts; names only while `main.exposureEvents` is on | no |
@@ -364,12 +364,12 @@ The feature pages send these events too. Each is described on its page (linked i
 | [`guide_sharing_restored`](automation/guide.md#events) | The sharing keeper put sharing settings back. | `restored` (text list), `count` | yes |
 | [`guide_killtest_done`](automation/guide.md#events) | The last check of the personal side's overnight test ran. | `missed`, `late` (whole numbers) | no |
 
-**"Needs the link"** means the event starts in the work profile and only reaches the personal side while **Settings → Sync Work Screenshots** is on. `mode_changed`, `focus_started` and `focus_ended` come from the state report the work profile sends over that link. Without it these events are silently dropped.
+**"Needs the link"** means the event starts in the work profile and only reaches the personal side while **Settings → Copy work screenshots** is on. `mode_changed`, `focus_started` and `focus_ended` come from the state report the work profile sends over that link. Without it these events are silently dropped.
 
 More conditions:
 
-- `app_installed` is only noticed while Shelter's watcher runs in the work profile. It runs while any of these is in use: freeze after leaving an app, freeze when the screen is off, per-app freeze delays, quarantine "internet only while open" or incognito apps, daily limits, the calendar mode, shake to freeze, a rule with a trigger other than "time", strict start, a profile-wide permission switch, or a feature of the newer pages that watches the work profile (for example lock when I leave, opens per day, the template for new apps).
-- `apps_frozen` / `apps_unfrozen` are not sent by a few older paths: the original "freeze when the screen locks" that follows an unfreeze-and-launch shortcut, extra apps unfrozen together with a shortcut's app, and turning system apps on or off on the Shelter tab.
+- `app_installed` is only noticed while Shelter's watcher runs in the work profile. It runs while any of these is in use: freeze after leaving an app, freeze when the screen is off, per-app freeze delays, untrusted apps, "internet only while open" or incognito apps, daily limits, the calendar mode, shake to freeze, a rule with a trigger other than "time", strict start, a profile-wide permission switch, or a feature of the newer pages that watches the work profile (for example lock when I leave, opens per day, the template for new apps).
+- `apps_frozen` / `apps_unfrozen` are not sent by a few older paths: "Auto Freeze when the screen locks" after an app was opened with "Unfreeze and open" or its home screen shortcut, extra apps unfrozen together with a shortcut's app, and turning system apps on or off on the Work tab.
 - `limit_reached` needs daily limits and usage access for Shelter inside the work profile.
 - `update_available` needs **Check once a day** on the Updates page (or `main.setBool` with `plus_update_auto`). It is sent on each daily check while there is a newer version you have not yet looked at on the Updates page.
 
@@ -390,7 +390,7 @@ How to read each entry:
 - **Access**: see [Setup and safety](#what-is-refused-and-when-shelter-asks-first).
 - Commands without a `main.` prefix run inside the work profile. If the work profile is locked or paused, Android asks for the work PIN or to turn it on first (see [A locked or paused work profile](#getting-the-answer)). If the work profile cannot be reached at all, they fail with *Shelter cannot reach the work profile right now. Close Shelter and open it again.* `main.` commands are answered by the personal side (`main.launch` and `main.group` then pass the work on to the work profile).
 - Errors from Android itself come back as text, for example `android.content.pm.PackageManager$NameNotFoundException: com.example.app` for an app that is not installed.
-- Settings for single apps are forgotten when the app is uninstalled from its profile, so they do not come back if it is installed again. In the work profile: quarantine, `fgNet`, incognito, disposable, the muted list, Auto Freeze rules (`setAppRule`) and pending freezes, daily limits, opens per day, `friction`, internet hours apps, the digest and after-hours apps, the update window's skipped apps, and the permission groups quarantine rules refused (an app installed again also counts as new for strict start and the template). On the personal side: limits and bedtime of personal apps. Frozen or paused apps are still installed and keep them. So do apps whose data Android kept: archived apps (Android 15 and later, archived from Settings or by the Play Store) and apps uninstalled with "keep app data". They get their settings back with their data when you restore or install them again. Lists the personal side keeps about work apps (the Auto Freeze list, app groups, modes, rules) are not changed. The first time this version starts, Shelter also clears, once, the settings of apps it finds no longer installed, left over from older versions.
+- Settings for single apps are forgotten when the app is uninstalled from its profile, so they do not come back if it is installed again. In the work profile: the untrusted list (`quarantine`), `fgNet`, incognito, disposable, the muted list, Auto Freeze rules (`setAppRule`) and pending freezes, daily limits, opens per day, `friction`, internet hours apps, the digest and after-hours apps, the update window's skipped apps, and the permission groups the untrusted-apps rules refused (an app installed again also counts as new for strict start and the template). On the personal side: limits and bedtime of personal apps. Frozen or paused apps are still installed and keep them. So do apps whose data Android kept: archived apps (Android 15 and later, archived from Settings or by the Play Store) and apps uninstalled with "keep app data". They get their settings back with their data when you restore or install them again. Lists the personal side keeps about work apps (the Auto Freeze list, app groups, modes, rules) are not changed. The first time this version starts, Shelter also clears, once, the settings of apps it finds no longer installed, left over from older versions.
 
 ### All commands at a glance
 
@@ -467,9 +467,9 @@ How to read each entry:
 | [`plus.unused`](#plusunused) | Apps not used for N days | normal |
 | [`plus.usage`](#plususage) | Screen time per app | normal |
 | [`plus.calendarMode`](#pluscalendarmode) | Mode during calendar events | normal; app lock when a mode is set; kids mode |
-| **Quarantine and privacy** | | |
-| [`plus.quarantine`](#plusquarantine) | Quarantine and privacy state | normal |
-| [`plus.quarantineSet`](#plusquarantineset) | Put an app in or out of quarantine | normal |
+| **Untrusted apps** | | |
+| [`plus.quarantine`](#plusquarantine) | Untrusted apps: the state | normal |
+| [`plus.quarantineSet`](#plusquarantineset) | Treat an app as untrusted, or stop | normal |
 | [`plus.quarantineSetIn`](#plusquarantinesetin) | Online-only-while-open, incognito, friction | normal; incognito on: delete/expose |
 | [`plus.deniedGroup`](#plusdeniedgroup) | Refuse a permission group for all apps | normal |
 | [`plus.appGroup`](#plusappgroup) | Refuse a permission group for one app | normal |
@@ -547,7 +547,7 @@ How to read each entry:
 | [`main.safety`](automation/safety.md#mainsafety) | Everything about Emergencies on the personal side | normal |
 | [`main.intruder`](automation/safety.md#mainintruder) | Note failed attempts at Shelter's lock and calculator | normal with `on=true`, else delete/expose |
 | [`main.intruderClear`](automation/safety.md#mainintruderclear) | Forget them | delete/expose |
-| [`main.duress`](automation/safety.md#mainduress) | Duress code of the calculator | delete/expose |
+| [`main.duress`](automation/safety.md#mainduress) | Emergency code of the calculator | delete/expose |
 | [`main.dialCode`](automation/safety.md#maindialcode) | Open Shelter by dialling a code | normal with `on=true`, else delete/expose |
 | [`main.hideIcon`](automation/safety.md#mainhideicon) | Hide Shelter's icon | normal with `on=true`, else delete/expose |
 | [`main.recents`](automation/safety.md#mainrecents) | Keep Shelter out of the recent apps | normal with `on=true`, else delete/expose |
@@ -575,7 +575,7 @@ How to read each entry:
 | [`main.exposureWatch`](automation/exposure.md#mainexposurewatch) | Spyware and remote-access alert on or off | normal with `on=true`, else delete/expose |
 | [`main.exposureCheckNow`](automation/exposure.md#mainexposurechecknow) | Look for anything new now | normal |
 | [`main.exposureEvents`](automation/exposure.md#mainexposureevents) | Events and answers may name what was found, or not | normal with `on=false`, else delete/expose |
-| [`main.stalkerwareCheck`](automation/exposure.md#mainstalkerwarecheck) | Fetch the public stalkerware list and check every app | normal |
+| [`main.stalkerwareCheck`](automation/exposure.md#mainstalkerwarecheck) | "Check for known spy apps": fetch the public list and check every app | normal |
 | [`main.leakCheck`](automation/exposure.md#mainleakcheck) | Where Shelter gives itself away on the personal side | normal |
 | [`main.safetyPlan`](automation/exposure.md#mainsafetyplan) | The safety plan's state | normal |
 | [`main.safetyStep`](automation/exposure.md#mainsafetystep) | Tick a safety plan step off (or back) | normal |
@@ -1415,7 +1415,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `setScreenshotSync`
 
-Switch screenshot sync (**Sync Work Screenshots**) on or off. The setting is kept in both profiles: the work side copies the pictures, the personal side accepts them and offers the link. Once the work side has switched, the personal side follows, so both always say the same (as with the older actions `SCREENSHOT_SYNC_ON`, `SCREENSHOT_SYNC_OFF` and `SCREENSHOT_SYNC_TOGGLE`). If the work side fails, neither side changes. The link may only come up with the next request to Shelter.
+Switch screenshot sync (**Copy work screenshots**) on or off. The setting is kept in both profiles: the work side copies the pictures, the personal side accepts them and offers the link. Once the work side has switched, the personal side follows, so both always say the same (as with the older actions `SCREENSHOT_SYNC_ON`, `SCREENSHOT_SYNC_OFF` and `SCREENSHOT_SYNC_TOGGLE`). If the work side fails, neither side changes. The link may only come up with the next request to Shelter.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -1610,7 +1610,7 @@ Switch to a mode, by name or by id. `name` wins if both are given. **With neithe
 | `name` | text | no | The mode's name, any upper/lower case. |
 | `id` | text | no | The mode's id. |
 
-**Returns:** `name` (text: the new mode's name, `""` = none), `kids` (boolean), `personalOn`, `personalOff` (text lists: personal apps to be turned on/off), `phone` (text: the mode's phone settings, see `plus.modes`). The personal side changes the phone settings a moment later when the work profile tells it over the link (**Sync Work Screenshots** on). Only without the link, send [`main.modePhone`](automation/auto.md#mainmodephone) afterwards.
+**Returns:** `name` (text: the new mode's name, `""` = none), `kids` (boolean), `personalOn`, `personalOff` (text lists: personal apps to be turned on/off), `phone` (text: the mode's phone settings, see `plus.modes`). The personal side changes the phone settings a moment later when the work profile tells it over the link (**Copy work screenshots** on). Only without the link, send [`main.modePhone`](automation/auto.md#mainmodephone) afterwards.
 Errors: *No mode called …*, *Unknown mode*, and, while a kids mode is on and the owner did not unlock, *Kids mode is on. Only the owner can switch modes: open Shelter and unlock it.* with `kidsLocked=true`.
 **Access:** normal, app lock, kids mode (see [Setup and safety](#what-is-refused-and-when-shelter-asks-first)).
 
@@ -1740,13 +1740,15 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ---
 
-### Quarantine and privacy
+### Untrusted apps
+
+The **Untrusted apps** page was called "Quarantine and privacy" in older versions, which is why its commands and their fields still say `quarantine`.
 
 Permission groups used below: `camera`, `microphone`, `location`, `contacts`, `phone`, `sms`, `nearby`, `sensors`, `activity`, `calendar`, `media`, `notifications`.
 
 #### `plus.quarantine`
 
-The quarantine and privacy state.
+The state of the Untrusted apps page.
 
 **Arguments:** none.
 **Returns:** `quarantine`, `fgNet`, `incognito`, `deniedGroups` (text lists), `strict` (boolean: strict start for new apps), `shake` (boolean: shake to freeze), `undo` (boolean: offer to undo), `usageAccess` (boolean), `disposable` (object, *json only*: `{ "<package>": time }`).
@@ -1758,7 +1760,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.quarantineSet`
 
-Put an app in quarantine, or let it out. A quarantined app is refused camera, microphone, location, contacts, phone, sms, nearby, sensors, activity and calendar; it only has internet while it is open; and it is frozen right after you leave it (if it had no Auto Freeze rule of its own). Letting it out undoes all of that. Permissions the app had refused before it went in (by you, by strict start or by the template for new apps) stay refused.
+Treat an app as untrusted (`on=true`), or stop (`on=false`). An untrusted app is refused camera, microphone, location, contacts, phone, sms, nearby, sensors, activity and calendar; it only has internet while it is open; and it is frozen right after you leave it (if it had no Auto Freeze rule of its own). Stopping undoes all of that. Permissions the app had refused before it was added (by you, by strict start or by the template for new apps) stay refused.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -2135,7 +2137,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 The status shown at the top of the Plus tab.
 
 **Arguments:** none.
-**Returns:** `apps`, `frozen`, `paused` (whole numbers), `mode` (text: current mode's **name**, `""` = none), `focusUntil` (long, `0` = no session), `quarantined`, `limits`, `autoFreeze` (whole numbers: apps quarantined, apps with a limit, apps Auto Freeze acts on).
+**Returns:** `apps`, `frozen`, `paused` (whole numbers), `mode` (text: current mode's **name**, `""` = none), `focusUntil` (long, `0` = no session), `quarantined`, `limits`, `autoFreeze` (whole numbers: untrusted apps, apps with a limit, apps Auto Freeze acts on).
 **Access:** normal.
 
 ```sh
@@ -2168,7 +2170,7 @@ Switches kept in the work profile.
 | `plus_shake` | Shake to freeze (freezes the Auto Freeze list) |
 | `plus_undo` | Offer to undo after a rule, mode switch or shake changed apps |
 | `plus_weekly_report` | Weekly report (Sundays 18:00) |
-| `plus_strict_new` | Strict start: new apps start with camera, microphone, location and contacts refused. These stay refused like your own refusals (a profile-wide switch or quarantine does not give them back later); give one back with `plus.appGroup` `deny=false`. |
+| `plus_strict_new` | Strict start: new apps start with camera, microphone, location and contacts refused. These stay refused like your own refusals (a profile-wide switch or the untrusted list does not give them back later); give one back with `plus.appGroup` `deny=false`. |
 | `plus_strip_location` | Remove the location from photos sent out of the work profile (work copy only; prefer `main.setBool`, which sets both) |
 
 **Returns:** nothing extra. Error *Unknown switch …*. **Access:** normal.
@@ -2179,7 +2181,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.export`
 
-Export the Shelter Plus settings kept in the work profile (modes, limits, rules, quarantine lists, filter rules, the small-team kit in use, the lists of apps of the [Who can see in](automation/exposure.md) page…). Private, secret and momentary entries are never exported: no notification history, no notification or chat logs, no codes and no recovery code check values, no public address, no logs, no caches, no running sessions.
+Export the Shelter Plus settings kept in the work profile (modes, limits, rules, the untrusted apps and their lists, filter rules, the small-team kit in use, the lists of apps of the [Who can see in](automation/exposure.md) page…). Private, secret and momentary entries are never exported: no notification history, no notification or chat logs, no codes and no recovery code check values, no public address, no logs, no caches, no running sessions.
 
 When another app asks (rather than Shelter's own backup screens), the export also leaves out the break-through list (names of people), the custom DNS address, the home country of the trip packs and each mode's app settings. [`plus.import`](#plusimport) then keeps the app settings the modes already have.
 
@@ -2232,9 +2234,9 @@ Shelter's state as the personal side knows it.
 | `dangerousAllowed` | boolean | "Allow commands that can delete or expose data" is on |
 | `eventsOn` | boolean | "Tell automation apps what happens" is on |
 | `receiversOnly` | boolean | "Who may receive answers and events" is set to "Only the apps I choose" |
-| `link` | boolean | "Sync Work Screenshots" is switched on (the setting, not whether the link is up right now) |
+| `link` | boolean | "Copy work screenshots" is switched on (the setting, not whether the link is up right now) |
 
-`mode`, `kids`, `focus`, `focusUntil`, `minutesToday` and `notificationCounts` are the **last state the work profile reported over the link**. Without "Sync Work Screenshots" they can be out of date.
+`mode`, `kids`, `focus`, `focusUntil`, `minutesToday` and `notificationCounts` are the **last state the work profile reported over the link**. Without "Copy work screenshots" they can be out of date.
 **Access:** normal.
 
 ```sh
@@ -2262,7 +2264,7 @@ Switches kept in the personal profile.
 | `plus_simple_view` | Simple view of the Plus tab |
 | `plus_seasonal` | Festival greetings |
 | `plus_update_auto` | Updates page: check once a day (needed for `update_available`) |
-| `plus_strip_location` | Quarantine and privacy page: remove the location from photos (sets the work profile's copy too) |
+| `plus_strip_location` | Untrusted apps page: remove the location from photos (sets the work profile's copy too) |
 | `api_events` | Automation: "Tell automation apps what happens" |
 
 **Returns:** nothing extra. Error *Unknown switch …*. **Access:** normal.
@@ -2349,13 +2351,13 @@ Commands can make the work lock stronger with normal access; making it weaker ne
 
 #### Emergencies
 
-For the moments the phone is in someone else's hands: border mode, the panic button, theft and seizure triggers, the intruder alert, the duress code, repair-shop mode, hiding Shelter again, the dial code, travel mode, "If I don't unlock for days" (formerly the dead-man's switch, hence `plus.deadman`) and the cover name. Reference: [docs/automation/safety.md](automation/safety.md).
+For the moments the phone is in someone else's hands: border mode, the panic button, theft and seizure triggers, the intruder alert, the emergency code, repair-shop mode, hiding Shelter again, the dial code, travel mode, "If I don't unlock for days" (formerly the dead-man's switch, hence `plus.deadman`) and the cover name. Reference: [docs/automation/safety.md](automation/safety.md).
 
 Starting a protection needs only normal access; ending one, or anything that could switch a protection off, needs delete/expose. Shelter looks at the arguments: switching something on stays normal (for example `main.hideIcon` with `on=true`). `main.travelPack` and `main.travelOpen` derive a key in the background, so their answer may take a few seconds.
 
 #### Who can see in
 
-Which apps can see into the work profile, and shields against them: the scam shield, the spyware and remote-access alert, the stalkerware list, keyboard and AI shields, passwords and passkeys, the Android 17 local-network switch, work contacts (with exceptions for chosen personal apps on Android 14 and later) and disguised notifications. Reference: [docs/automation/exposure.md](automation/exposure.md).
+Which apps can see into the work profile, and shields against them: the scam shield, the spyware and remote-access alert, the check for known spy apps, keyboard and AI shields, passwords and passkeys, the Android 17 local-network switch, work contacts (with exceptions for chosen personal apps on Android 14 and later) and disguised notifications. Reference: [docs/automation/exposure.md](automation/exposure.md).
 
 Reading, and switching a shield on, is normal access; switching one off or letting more apps see in needs delete/expose. Its events come from the personal side. They, and the answer of `main.exposure` to other apps, name what was found only while `main.exposureEvents` is on.
 
@@ -2365,13 +2367,13 @@ The newer parts of the Notifications page: replies from the watch and the car, w
 
 #### More network controls
 
-Settings → Network → Shelter Plus → More network controls: Wi-Fi-only work apps, filter lists, encrypted DNS, SafeSearch, apps allowed around the VPN's kill switch, Android's own network log, and what work apps see of the network. Reference: [docs/automation/net.md](automation/net.md).
+Settings → Work profile → Internet and ads → More network controls: Wi-Fi-only work apps, filter lists, encrypted DNS, SafeSearch, apps allowed around the VPN's kill switch, Android's own network log, and what work apps see of the network. Reference: [docs/automation/net.md](automation/net.md).
 
 Filter lists, encrypted DNS and SafeSearch work through the ad and tracker filter ([`plus.dnsFilter`](#plusdnsfilter)). Android's network log (Android 12 and later): each batch Android announces is fetched right away, by the token Android names; a slow check every 4 hours catches a batch whose announcement was missed. Reading, and changes that only add protection, are normal access; a change that could take protection away needs delete/expose. In a kids mode, changes that loosen the filter are refused to other apps (see [kids mode, owner only](#what-is-refused-and-when-shelter-asks-first)).
 
 #### App care
 
-Plus → Apps and installing → Updates, clean-up and battery: an update window that wakes frozen apps so the store can update them, hiding preinstalled extras, moving preinstalled apps into the work profile, keeping messengers alive, stopping every work app at once, battery settings and standby groups, a template for new apps (it can also put new apps into an app group), fix-ups for the camera, browser and other system apps, and "Do you need a clone?". Several `main.*` commands use Shizuku and answer `pending=true` first, then send the event `appcare_done`. Reference: [docs/automation/appcare.md](automation/appcare.md).
+Plus → Apps → Updates, clean-up and battery: an update window that wakes frozen apps so the store can update them, hiding preinstalled extras, moving preinstalled apps into the work profile, keeping messengers alive, stopping every work app at once, battery settings and standby groups, a template for new apps (it can also put new apps into an app group), fix-ups for the camera, browser and other system apps, and "Do you need a clone?". Several `main.*` commands use Shizuku and answer `pending=true` first, then send the event `appcare_done`. Reference: [docs/automation/appcare.md](automation/appcare.md).
 
 #### Life helpers
 
@@ -2381,7 +2383,7 @@ Contacts and busy times copied into the work profile, Quick Share from work apps
 
 More rule triggers, actions and conditions (see [Rules](#rules)), modes that change the phone's ringer, Do Not Disturb and brightness, app settings and mode filters, powers for other apps, work folders, shortcuts with their own name and colour, NFC tags for work apps, and sharing a mode, rule or folder as a code. Reference: [docs/automation/auto.md](automation/auto.md).
 
-A mode switched by a schedule, a rule, a tile or widget, a link or `plus.modeApply` changes the phone settings a moment later while **Sync Work Screenshots** is on (the work profile sends them over the link). Without it, send `main.modePhone` afterwards.
+A mode switched by a schedule, a rule, a tile or widget, a link or `plus.modeApply` changes the phone settings a moment later while **Copy work screenshots** is on (the work profile sends them over the link). Without it, send `main.modePhone` afterwards.
 
 #### Set-up guide
 
@@ -2395,9 +2397,9 @@ These can be done on Shelter's screens but have no command (or only a partial on
 
 | Feature | Workaround |
 |---|---|
-| Create, rename or edit app groups (`main.groups` lists them, `main.group` freezes them) | Shelter tab only |
+| Create, rename or edit app groups (`main.groups` lists them, `main.group` freezes them) | Work tab only |
 | Share-menu and link entries of the **personal** profile ("Send to work profile", "Open in work profile") | Settings screen only |
-| Install / clone apps into the work profile, install an APK, uninstall a work app, "Two accounts" | Shelter tab / Plus tab |
+| Install / clone apps into the work profile, install an APK, uninstall a work app, "Two accounts" | Personal and Work tabs / Plus tab |
 | Install a CA certificate | Work profile settings (the command needs raw bytes) |
 | Cross-profile widgets, connected apps | Shelter screens |
 | File Shuttle, sending or moving files and folders, folder sync from personal to work, file rescue | Files page |
@@ -2451,7 +2453,7 @@ adb shell am start -a android.intent.action.VIEW -d shelterplus://focus/25
 ### Plugin (Locale / Tasker plugin)
 
 - **Action plugin "Shelter Plus"** (MacroDroid: *Tasker / Locale plugin*; Tasker: *Plugin*): pick one of Freeze the Auto Freeze list, Unfreeze everything, Freeze every work app, Freeze the Auto Freeze list and lock, Lock, Freeze an app, Unfreeze an app (for good or for 5/15/30/60/120 minutes), Unfreeze and open an app, Freeze a group, Unfreeze a group, Screenshot sync on, Screenshot sync off. For the plugin to act while Shelter is not on screen, Shelter needs **Display over other apps**.
-- **Condition plugin "Shelter Plus condition"** (MacroDroid constraint / Tasker state): true while *a focus session is running*, *no mode is on*, or *the mode "…" is on*. It uses the last state the work profile reported, so changes made outside Shelter's screens arrive only with "Sync Work Screenshots" on.
+- **Condition plugin "Shelter Plus condition"** (MacroDroid constraint / Tasker state): true while *a focus session is running*, *no mode is on*, or *the mode "…" is on*. It uses the last state the work profile reported, so changes made outside Shelter's screens arrive only with "Copy work screenshots" on.
 
 ---
 
@@ -2506,7 +2508,7 @@ The filter uses the work profile's VPN slot, so it cannot run while another VPN 
 
 ### 5. Notify me when a work app reaches its limit
 
-Set a limit (Focus and screen time page, or `plus.limit` with `package` and `minutes`). Switch on "Tell automation apps what happens" and Settings → "Sync Work Screenshots".
+Set a limit (Focus and screen time page, or `plus.limit` with `package` and `minutes`). Switch on "Tell automation apps what happens" and Settings → "Copy work screenshots".
 
 Trigger: **Intent Received**, action `net.typeblog.shelter.api.EVENT`, extra `event` = `limit_reached`, extra `label` saved to the variable `shelter_label`.
 Action: **Notification**, title `Time's up`, text `{v=shelter_label} is paused until midnight`.
@@ -2559,7 +2561,7 @@ Macro A, any trigger:
 Macro B. Trigger: **Intent Received**, action `net.typeblog.shelter.api.RESULT`, extra `request_id` = `unread`, extra `json` → variable `shelter_json`.
 Actions: **JSON Parse** `shelter_json` → dictionary `shelter_result`; **Set Variable** integer `unread` = 0; **Iterate Dictionary/Array** over `shelter_result` → `counts`, and inside it **Set Variable** `unread` = `{lv=unread}+{iterator_value}`. One app only: `{v=shelter_result[counts][com.whatsapp]}`.
 
-(With "Sync Work Screenshots" on, `main.status` gives the same numbers as the text `notificationCounts` without asking the work profile.)
+(With "Copy work screenshots" on, `main.status` gives the same numbers as the text `notificationCounts` without asking the work profile.)
 
 ### 10. Check for a Shelter Plus update weekly
 
@@ -2637,7 +2639,7 @@ After an update Android sometimes keeps Shelter's old rights until the next rest
 **Events do not arrive**
 - "Let other apps control Shelter" and "Tell automation apps what happens" must both be on.
 - With **Only the apps I choose**, the app that listens must be one of the chosen apps.
-- Every event that starts in the work profile ("Needs the link" in the [events tables](#events)) needs **Settings → Sync Work Screenshots** on: it keeps the link between the profiles open and keeps Shelter running in both profiles (with a notification). `update_available` and the events from the personal side do not.
+- Every event that starts in the work profile ("Needs the link" in the [events tables](#events)) needs **Settings → Copy work screenshots** on: it keeps the link between the profiles open and keeps Shelter running in both profiles (with a notification). `update_available` and the events from the personal side do not.
 - The work profile's Shelter must be running to notice things: `app_installed` only while its watcher runs, `limit_reached` only with limits and usage access in the work profile.
 - `main.status`, the condition plugin and the kids-mode check all use the last reported state; without the link they can be out of date.
 

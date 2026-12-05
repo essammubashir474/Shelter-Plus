@@ -1,6 +1,6 @@
 # App care: automation commands
 
-The commands of **Plus › Apps and installing › Updates, clean-up and battery** (feature group `FeatAppCare`,
+The commands of **Plus → Apps → Updates, clean-up and battery** (feature group `FeatAppCare`,
 `app/src/main/java/net/typeblog/shelter/plus/FeatAppCare.java`). They work like every other
 command in [AUTOMATION.md](../AUTOMATION.md): send the activity intent
 `net.typeblog.shelter.api.COMMAND` to `net.typeblog.shelter/.ui.CommandActivity` with the extra
@@ -295,7 +295,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 Replace the keep-alive list: work apps that must never be stopped. Android 11 and later refuse
 to force-stop them or clear their data and keep them out of the standby buckets
 (`setUserControlDisabledPackages`; some Android versions allow this only on company phones, then
-`problem` says so). Shelter's own auto-freeze never freezes them (their Auto Freeze rule becomes
+`problem` says so). Shelter's own automation never freezes them (their Auto Freeze rule becomes
 "never" unless they had a rule of their own; taking them off the list undoes that), and
 `main.stopWorkApps` never stops them.
 
@@ -465,7 +465,7 @@ a waiting list (`appGroupWaiting`) and hands them over once it is open.
 `quarantine`, `mute` (booleans), `freezeAfter` (whole number: -1 no rule, -2 never freeze,
 otherwise minutes after leaving), `appGroup` (text: the app group new apps join, empty for none),
 `appGroupWaiting` (whole number: apps waiting for the link to join it), `strictStart` (boolean:
-the Quarantine and privacy page's strict start is on too), `last` (package list: the app it was last applied
+the Untrusted apps page's strict start is on too), `last` (package list: the app it was last applied
 to).
 **Access:** normal.
 
@@ -481,9 +481,9 @@ Change the template. Only the arguments given are changed; the answer is the sam
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `on` | boolean | no | Use the template. |
-| `groups` | text list, or text with commas | no | Permission groups to refuse: `camera`, `microphone`, `location`, `contacts`, `phone`, `sms`, `nearby`, `sensors`, `activity`, `calendar`, `media`, `notifications`. Empty: none. They stay refused like your own refusals: switching a profile-wide permission off or letting the app out of quarantine does not give them back. |
+| `groups` | text list, or text with commas | no | Permission groups to refuse: `camera`, `microphone`, `location`, `contacts`, `phone`, `sms`, `nearby`, `sensors`, `activity`, `calendar`, `media`, `notifications`. Empty: none. They stay refused like your own refusals: switching a profile-wide permission off or taking the app off the untrusted list does not give them back. |
 | `fgNet` | boolean | no | Internet only while the app is open. |
-| `quarantine` | boolean | no | Put the app in quarantine (see `plus.quarantineSet`). |
+| `quarantine` | boolean | no | Treat the app as untrusted (see `plus.quarantineSet`). |
 | `freezeAfter` | whole number | no | Auto Freeze rule: -1 none, -2 never, or minutes after leaving (0 = at once). |
 | `mute` | boolean | no | Put the app on the muted list (as `plus.mute`): its notifications are removed the moment they appear. |
 | `appGroup` | text | no | The app group of Shelter's main list that new apps join (at most 60 characters; if no group has that name yet, it is made when the first app arrives). Empty: none. Always text, even when it looks like a number. |

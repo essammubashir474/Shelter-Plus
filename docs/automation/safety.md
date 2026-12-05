@@ -1,6 +1,6 @@
 # Emergencies commands (FeatSafety)
 
-Shelter Plus, **Emergencies** (formerly "Safety", hence the command names `plus.safety…`): for the moments the phone is in someone else's hands. Border and protest mode, the panic button, theft and seizure triggers, the intruder alert, the duress code, repair-shop mode, hiding again, the dial code, travel mode, "If I don't unlock for days" and the cover name.
+Shelter Plus, **Emergencies** (formerly "Safety", hence the command names `plus.safety…`): for the moments the phone is in someone else's hands. Border and protest mode, the panic button, theft and seizure triggers, the intruder alert, the emergency code, repair-shop mode, hiding again, the dial code, travel mode, "If I don't unlock for days" and the cover name.
 
 Everything here is reached the same way as the rest of the automation API (see [../AUTOMATION.md](../AUTOMATION.md)): an activity intent `net.typeblog.shelter.api.COMMAND` to `net.typeblog.shelter/.ui.CommandActivity` with the extra `command`, answered by the broadcast `net.typeblog.shelter.api.RESULT`. Commands without a `main.` prefix run in the work profile; `main.` commands are answered by the personal side.
 
@@ -36,7 +36,7 @@ Notes on arguments:
 | [`main.safety`](#mainsafety) | Everything about Emergencies on the personal side | normal |
 | [`main.intruder`](#mainintruder) | Note failed attempts at Shelter's lock and calculator | normal with `on=true`, else delete/expose |
 | [`main.intruderClear`](#mainintruderclear) | Forget them | delete/expose |
-| [`main.duress`](#mainduress) | Duress code of the calculator | delete/expose |
+| [`main.duress`](#mainduress) | Emergency code of the calculator | delete/expose |
 | [`main.dialCode`](#maindialcode) | Open Shelter by dialling `*#*#7435837#*#*` | normal with `on=true`, else delete/expose |
 | [`main.hideIcon`](#mainhideicon) | Hide Shelter's icon | normal with `on=true`, else delete/expose |
 | [`main.recents`](#mainrecents) | Keep Shelter out of the recent apps | normal with `on=true`, else delete/expose |
@@ -73,7 +73,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.safetyApps`
 
-Choose which apps the emergency responses (panic, duress code, theft triggers, border mode, repair-shop mode, "If I don't unlock for days") freeze.
+Choose which apps the emergency responses (panic, emergency code, theft triggers, border mode, repair-shop mode, "If I don't unlock for days") freeze.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -88,7 +88,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.safetyRestore`
 
-Unfreeze the apps an emergency response froze (panic, duress code, a theft trigger, "If I don't unlock for days"), and forget the emergency. Apps that were already frozen before are left frozen.
+Unfreeze the apps an emergency response froze (panic, emergency code, a theft trigger, "If I don't unlock for days"), and forget the emergency. Apps that were already frozen before are left frozen.
 
 No arguments.
 
@@ -305,7 +305,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.duress`
 
-The duress code of the calculator disguise. Typed (digit by digit, not worked out by a calculation) with "=" instead of the real code, the calculator simply shows the number, while the work profile hides the chosen apps and locks (or is deleted). With one lock for the phone and the work profile, locking would turn the whole screen off at once, so the work profile is deep-locked the next time the screen goes off instead (see `plus.panic`). Needs the calculator's own code to be set.
+The emergency code of the calculator disguise (called the duress code in older versions, hence the command's name and the `duress…` fields). Typed (digit by digit, not worked out by a calculation) with "=" instead of the real code, the calculator simply shows the number, while the work profile hides the chosen apps and locks (or is deleted). With one lock for the phone and the work profile, locking would turn the whole screen off at once, so the work profile is deep-locked the next time the screen goes off instead (see `plus.panic`). Needs the calculator's own code to be set.
 
 It works while the work profile is running and its storage unlocked (after the first unlock since a restart); a paused or storage-locked profile is left alone. A closed work lock is fine: Shelter answers through an activity that Android starts without asking for the work PIN first (on the Android versions that allow this for activities shown over the lock screen), so no PIN screen appears. If that way into the work profile is not open at the moment (Shelter opens it again right after its work side applies its policies, and when its work side starts), the response goes Shelter's usual way only if the work profile has no lock of its own; otherwise nothing is done, so that nothing shows.
 
@@ -435,18 +435,18 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Events
 
-Broadcast `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from the work profile need the link (**Settings → Sync Work Screenshots**), as described in the main guide.
+Broadcast `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from the work profile need the link (**Settings → Copy work screenshots**), as described in the main guide.
 
 | Event | When | Extras | From the work profile (needs the link) |
 |---|---|---|---|
-| `safety_reaction` | An emergency response ran: panic, duress code, a panic app, a theft trigger, too many wrong unlocks, "If I don't unlock for days". Sent just before the lock. | `reason` (text), `count` (whole number: apps frozen), `frozen` (boolean) | yes |
+| `safety_reaction` | An emergency response ran: panic, emergency code, a panic app, a theft trigger, too many wrong unlocks, "If I don't unlock for days". Sent just before the lock. | `reason` (text), `count` (whole number: apps frozen), `frozen` (boolean) | yes |
 | `border_mode` | Border mode was switched on or off. | `on` (boolean) | yes |
 | `repair_mode` | Repair-shop mode was switched on or off. | `on` (boolean) | yes |
 | `intruder` | A wrong unlock of the work lock (or the phone's shared lock), with the intruder alert on. | `source` (`unlock`), `count` (wrong tries in a row) | yes |
 | `intruder` | A failed attempt at Shelter's lock or a guess at the calculator's code, with the intruder alert on. | `source` (`lock` or `calc`), `count` | no |
 | `deadman_warning` | "If I don't unlock for days" will act within a day. | `days` (whole number) | yes |
-| `safety_wipe` | The work profile is about to be deleted: by "If I don't unlock for days", the duress code or a panic app. | `reason` (`deadman`, `duress` or `panicapp`) | yes |
-| `duress_code` | The duress code was typed into the calculator. | `wipe` (boolean) | no |
+| `safety_wipe` | The work profile is about to be deleted: by "If I don't unlock for days", the emergency code or a panic app. | `reason` (`deadman`, `duress` or `panicapp`) | yes |
+| `duress_code` | The emergency code was typed into the calculator. | `wipe` (boolean) | no |
 | `panic` | The connected panic app sent its signal. | `app` (text: its package), `response` (text) | no |
 
 A photo of whoever tries: Shelter never uses the camera. An automation app that has camera access can take one when it receives `intruder` (for example MacroDroid's *Take Picture* action on the trigger *Intent Received*, action `net.typeblog.shelter.api.EVENT`, extra `event` = `intruder`).
@@ -459,6 +459,6 @@ Shelter answers the PanicKit protocol with the activity `net.typeblog.shelter/.u
 - `info.guardianproject.panic.action.DISCONNECT`: the connected app lets go.
 - `info.guardianproject.panic.action.TRIGGER`: the panic signal. Only obeyed when sent with `startActivityForResult` by the connected app, so that Android tells Shelter who sent it.
 
-The response is what `main.panicResponse` set. Like the duress code, it needs the work profile to be running with its storage unlocked, and reaches it the same quiet way (no work PIN screen).
+The response is what `main.panicResponse` set. Like the emergency code, it needs the work profile to be running with its storage unlocked, and reaches it the same quiet way (no work PIN screen).
 
 The quiet way is the activity `net.typeblog.shelter/.ui.SafetyRespondActivity` in the work profile (action `net.typeblog.shelter.action.SAFETY_RESPOND`). It is not part of the automation API: it only obeys requests signed by Shelter of the personal side.

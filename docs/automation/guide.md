@@ -90,7 +90,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.packApply`
 
-Set up the pack's apps that are in the work profile (and the apps you added). Each app is treated by its role: messengers keep calls and notifications but lose contacts and location; service apps, stores and ID apps lose most permissions and are frozen 5 minutes after you leave them; the anti-fraud app of the `cn` pack is quarantined, frozen and, if none is chosen yet, becomes the inspection tile's app; trip apps keep location and stay frozen until the trip starts. Nothing is installed or removed. Running it again after adding apps is fine.
+Set up the pack's apps that are in the work profile (and the apps you added). Each app is treated by its role: messengers keep calls and notifications but lose contacts and location; service apps, stores and ID apps lose most permissions and are frozen 5 minutes after you leave them; the anti-fraud app of the `cn` pack is treated as untrusted, frozen and, if none is chosen yet, becomes the inspection tile's app; trip apps keep location and stay frozen until the trip starts. Nothing is installed or removed. Running it again after adding apps is fine.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -108,9 +108,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.packUndo`
 
-Give back what the pack changed: permissions back to the apps' own asking (other Shelter rules such as quarantine, profile-wide switches or another applied pack still apply), the freeze rules they had, out of the quarantine the pack put them in, the domains it added. Permissions that were refused before the pack (by you, or by strict start when the app was new) stay refused.
+Give back what the pack changed: permissions back to the apps' own asking (other Shelter rules such as the untrusted list, profile-wide switches or another applied pack still apply), the freeze rules they had, off the untrusted list the pack put them on, the domains it added. Permissions that were refused before the pack (by you, or by strict start when the app was new) stay refused.
 
-While a pack is applied, Shelter's other permission switches (quarantine, the profile-wide switches) never give back what the pack refuses.
+While a pack is applied, Shelter's other permission switches (the untrusted list, the profile-wide switches) never give back what the pack refuses.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -414,7 +414,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Events
 
-Events from the work profile need the link (Settings, Sync Work Screenshots), like every work-profile event.
+Events from the work profile need the link (Settings, Copy work screenshots), like every work-profile event.
 
 | Event | When | Extras |
 |---|---|---|

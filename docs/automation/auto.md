@@ -127,7 +127,7 @@ Sets what a mode changes on the phone. Each setting may be `keep` to stop changi
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.modePhoneSet --es name Work --es ringer vibrate --es dnd priority
 ```
 
-The phone settings are changed by the personal side. Shelter's screens (Modes page, Plus tab) change them as you switch. When a mode is switched inside the work profile by anything else (its schedule, a rule, a tile or widget, a link, or `plus.modeApply`), the work profile sends them to the personal side, which changes the phone a moment later. That message travels over the link between the profiles, so it needs **Sync Work Screenshots** to be on; without it, send `main.modePhone` after `plus.modeApply`.
+The phone settings are changed by the personal side. Shelter's screens (Modes page, Plus tab) change them as you switch. When a mode is switched inside the work profile by anything else (its schedule, a rule, a tile or widget, a link, or `plus.modeApply`), the work profile sends them to the personal side, which changes the phone a moment later. That message travels over the link between the profiles, so it needs **Copy work screenshots** to be on; without it, send `main.modePhone` after `plus.modeApply`.
 Do Not Disturb and the silent ringer need **Do Not Disturb access** for Shelter; the brightness needs **Modify system settings**. Both are given on the Power tools page. A part Shelter may not change is left as it is (see the debug log).
 
 ### `main.modePhone`
@@ -505,4 +505,4 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 |---|---|---|---|
 | `rule_ran` | A rule ran its action (any trigger). | `id` (text: the rule), `trigger` (text), `action` (text) | yes |
 
-Like the other work-profile events, `rule_ran` only reaches the personal side while **Sync Work Screenshots** is on.
+Like the other work-profile events, `rule_ran` only reaches the personal side while **Copy work screenshots** is on.
