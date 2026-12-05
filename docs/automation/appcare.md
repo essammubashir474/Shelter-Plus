@@ -479,7 +479,7 @@ Change the template. Only the arguments given are changed; the answer is the sam
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `on` | boolean | no | Use the template. |
-| `groups` | text list, or text with commas | no | Permission groups to refuse: `camera`, `microphone`, `location`, `contacts`, `phone`, `sms`, `nearby`, `sensors`, `activity`, `calendar`, `media`, `notifications`. Empty: none. |
+| `groups` | text list, or text with commas | no | Permission groups to refuse: `camera`, `microphone`, `location`, `contacts`, `phone`, `sms`, `nearby`, `sensors`, `activity`, `calendar`, `media`, `notifications`. Empty: none. They stay refused like your own refusals: switching a profile-wide permission off or letting the app out of quarantine does not give them back. |
 | `fgNet` | boolean | no | Internet only while the app is open. |
 | `quarantine` | boolean | no | Put the app in quarantine (see `plus.quarantineSet`). |
 | `freezeAfter` | whole number | no | Auto Freeze rule: -1 none, -2 never, or minutes after leaving (0 = at once). |

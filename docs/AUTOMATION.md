@@ -1748,7 +1748,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.quarantineSet`
 
-Put an app in quarantine, or let it out. A quarantined app is refused camera, microphone, location, contacts, phone, sms, nearby, sensors, activity and calendar; it only has internet while it is open; and it is frozen right after you leave it (if it had no Auto Freeze rule of its own). Letting it out undoes all of that.
+Put an app in quarantine, or let it out. A quarantined app is refused camera, microphone, location, contacts, phone, sms, nearby, sensors, activity and calendar; it only has internet while it is open; and it is frozen right after you leave it (if it had no Auto Freeze rule of its own). Letting it out undoes all of that. Permissions the app had refused before it went in (by you, by strict start or by the template for new apps) stay refused.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -1780,7 +1780,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.deniedGroup`
 
-Refuse a permission group to every work app, now and for apps installed later (a profile-wide switch).
+Refuse a permission group to every work app, now and for apps installed later (a profile-wide switch). Switching it off gives back only what the switch refused: an app that had the group refused before (by you, by strict start or by the template for new apps) keeps it refused.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -2158,7 +2158,7 @@ Switches kept in the work profile.
 | `plus_shake` | Shake to freeze (freezes the Auto Freeze list) |
 | `plus_undo` | Offer to undo after a rule, mode switch or shake changed apps |
 | `plus_weekly_report` | Weekly report (Sundays 18:00) |
-| `plus_strict_new` | Strict start: new apps start with camera, microphone, location and contacts refused |
+| `plus_strict_new` | Strict start: new apps start with camera, microphone, location and contacts refused. These stay refused like your own refusals (a profile-wide switch or quarantine does not give them back later); give one back with `plus.appGroup` `deny=false`. |
 | `plus_strip_location` | Remove the location from photos sent out of the work profile (work copy only; prefer `main.setBool`, which sets both) |
 
 **Returns:** nothing extra. Error *Unknown switch …*. **Access:** normal.

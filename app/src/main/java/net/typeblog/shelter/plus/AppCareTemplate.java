@@ -149,10 +149,11 @@ final class AppCareTemplate {
         Set<String> groups = Plus.getSet(PREF_GROUPS);
         if (!groups.isEmpty()) {
             Quarantine.setGroups(context, pkg, Plus.toArray(groups), true);
-            // Remember them as refused by a rule of ours, so that lifting the rule gives them back
+            // Refused once, the way the user would, like strict start does: not marked as held
+            // by a rule of ours (plus_touched_), which Quarantine.enforce would hand back at the
+            // next change of a profile-wide switch or of quarantine
             Set<String> touched = Plus.getSet("plus_touched_" + pkg);
-            touched.addAll(groups);
-            Plus.putSet("plus_touched_" + pkg, touched);
+            if (touched.removeAll(groups)) Plus.putSet("plus_touched_" + pkg, touched);
             done.add("permissions");
         }
         if (Plus.store().getBoolean(PREF_QUARANTINE, false)) {
