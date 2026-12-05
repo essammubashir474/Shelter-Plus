@@ -204,12 +204,18 @@ public final class NotifyDigest {
 
     // ---- delivery ----
 
+    // The summary comes a little after the delivery time: Android brings the held notifications
+    // back at that very moment, and while one is on its way back it is neither snoozed nor shown,
+    // so a summary at the same moment would leave it out (deliver counts only those still there)
+    private static final long SUMMARY_AFTER = 15_000L;
+
     static void schedule(Context context) {
         android.app.PendingIntent pi = Plus.alarmIntent(context, ACTION, null, 0x5e1d);
-        long at = next(System.currentTimeMillis());
+        // Counted from a moment ago: a delivery time that has just passed still gets its summary
+        long at = next(System.currentTimeMillis() - SUMMARY_AFTER);
         // Also while switched off, as long as notifications are still held: their summary
         if ((on() || Plus.getObject(PREF_HELD).length() > 0) && at > 0) {
-            Plus.setAlarm(context, at, pi);
+            Plus.setAlarm(context, at + SUMMARY_AFTER, pi);
         } else {
             Plus.cancelAlarm(context, pi);
         }
