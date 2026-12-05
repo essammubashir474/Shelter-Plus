@@ -13,6 +13,7 @@ import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 import android.system.OsConstants;
 
+import net.typeblog.shelter.R;
 import net.typeblog.shelter.util.DebugLog;
 
 import java.io.ByteArrayOutputStream;
@@ -745,8 +746,9 @@ public final class DnsFilter {
             int code = c.getResponseCode();
             if (code != 200) {
                 // 505: the server no longer takes HTTP/1.1, the only kind Android's own HTTP
-                // client speaks (Quad9 did this; Shelter now asks Quad9 over TLS instead)
-                error[0] = code == 505 ? "HTTP 505: the server only takes HTTP/2, which Shelter cannot use here" : "HTTP " + code;
+                // client speaks (Quad9 did this; Shelter now asks Quad9 over TLS instead). The code
+                // stays in front, the same in every language; the explanation is translated.
+                error[0] = "HTTP " + code + (code == 505 ? ": " + mVpn.getString(R.string.netx_dns_error_http2) : "");
                 c.disconnect();
                 return null;
             }
@@ -810,7 +812,7 @@ public final class DnsFilter {
             host = host.substring(0, colon);
         }
         if (host.isEmpty() || port <= 0 || port > 65535) {
-            error[0] = "Bad address: " + endpoint;
+            error[0] = mVpn.getString(R.string.netx_dns_error_address, endpoint);
             return null;
         }
         Network network = dohNetwork();
@@ -828,7 +830,7 @@ public final class DnsFilter {
         }
         DotConnection fresh = null;
         try {
-            fresh = openDot(host, port, network);
+            fresh = openDot(mVpn, host, port, network);
             byte[] r = exchange(fresh, query);
             keepDot(fresh);
             return r;
@@ -839,7 +841,8 @@ public final class DnsFilter {
         }
     }
 
-    private static DotConnection openDot(String host, int port, Network network) throws IOException {
+    // context: for the text of a wrong certificate, which ends up in lastError
+    private static DotConnection openDot(Context context, String host, int port, Network network) throws IOException {
         InetAddress[] addresses = network != null ? network.getAllByName(host) : InetAddress.getAllByName(host);
         IOException last = null;
         // Two addresses at most (such as IPv6, then IPv4): an unreachable server should not hold
@@ -857,7 +860,7 @@ public final class DnsFilter {
                 socket.startHandshake();
                 // SSLSocket checks the certificate, but not that it was made out to this name
                 if (!HttpsURLConnection.getDefaultHostnameVerifier().verify(host, socket.getSession())) {
-                    throw new SSLPeerUnverifiedException("The server's certificate is not for " + host);
+                    throw new SSLPeerUnverifiedException(context.getString(R.string.netx_dns_error_cert, host));
                 }
                 return new DotConnection(host, port, network, socket);
             } catch (IOException e) {

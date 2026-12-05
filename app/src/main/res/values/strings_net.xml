@@ -97,6 +97,10 @@
     <string name="netx_dns_strict_desc">If the encrypted server cannot be reached, lookups fail instead of going to your network\'s DNS</string>
     <string name="netx_dns_stats">Since the last change: %1$d lookups answered, %2$d failed.</string>
     <string name="netx_dns_last_error">Last problem: %1$s</string>
+    <!-- Shown after "HTTP 505: " in the last problem of encrypted DNS -->
+    <string name="netx_dns_error_http2">the server only takes HTTP/2, which Shelter cannot use here</string>
+    <string name="netx_dns_error_address">Bad address: %1$s</string>
+    <string name="netx_dns_error_cert">The server\'s certificate is not for %1$s</string>
     <string name="netx_dns_quad9">Swiss non-profit, blocks known malware sites</string>
     <string name="netx_dns_mullvad">No logs, no filtering</string>
     <string name="netx_dns_mullvad_adblock">No logs, blocks ads and trackers</string>
