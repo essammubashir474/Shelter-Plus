@@ -395,7 +395,7 @@
     <!-- The profile's own settings -->
     <string name="guide_settings_intro">Each row opens the work profile\'s own copy of a settings screen, also on phones that hide these screens or grey them out.</string>
     <!-- max 90: hero of the page "The work profile's own settings" -->
-    <string name="guide_settings_lead">Open the work profile\'s own copy of a settings screen.</string>
+    <string name="guide_settings_lead">Open the work profile\'s own settings, one screen at a time.</string>
     <string name="guide_settings_you">Accounts and security</string>
     <string name="guide_settings_apps">Apps</string>
     <string name="guide_settings_privacy">Privacy and access</string>
@@ -410,8 +410,12 @@
     <string name="guide_screen_passwords_desc">Which password manager fills in work apps</string>
     <string name="guide_screen_lock">Work lock</string>
     <string name="guide_screen_lock_desc">A separate PIN or pattern for the work profile</string>
+    <!-- Shown before opening "Work lock" on a phone that has no screen lock -->
+    <string name="guide_lock_phone_first">Android asks for a phone screen lock first. After that you can give work apps their own lock.</string>
     <string name="guide_screen_apps">All work apps</string>
     <string name="guide_screen_apps_desc">App info, storage and permissions of each work app</string>
+    <!-- Added to "All work apps" on Android 14 and later (its list opens on the Personal tab), and shown when it opens -->
+    <string name="guide_screen_apps_work_tab">Then tap the Work tab at the top.</string>
     <string name="guide_screen_defaults">Default apps</string>
     <string name="guide_screen_defaults_desc">Browser and other defaults inside the work profile</string>
     <string name="guide_screen_keyboard">Keyboard</string>
@@ -420,7 +424,7 @@
     <string name="guide_screen_notifications_desc">Notification settings of the work apps</string>
     <string name="guide_screen_storage">Storage</string>
     <string name="guide_screen_storage_desc">How much space the work profile uses</string>
-    <string name="guide_screen_battery">Battery optimisation</string>
+    <string name="guide_screen_battery">Battery optimization</string>
     <string name="guide_screen_battery_desc">Which work apps may run in the background</string>
     <string name="guide_screen_location">Location</string>
     <string name="guide_screen_location_desc">Location access of work apps</string>
@@ -430,12 +434,14 @@
     <string name="guide_screen_usage_desc">Work apps that may see which apps you use</string>
     <string name="guide_screen_listeners">Notification access</string>
     <string name="guide_screen_listeners_desc">Work apps that may read notifications (watch apps)</string>
+    <!-- When the work profile's "Notification access" screen closed at once; Open settings follows -->
+    <string name="guide_listeners_missing">Your phone has no such screen for work apps. Shelter\'s Notifications page can ask for this access instead.</string>
     <string name="guide_screen_connected">Connected work and personal apps</string>
     <string name="guide_screen_connected_desc">Apps allowed to talk across the profiles</string>
     <string name="guide_screen_profile">Work profile settings</string>
     <string name="guide_screen_profile_desc">The profile\'s own page, with sharing switches such as the work calendar</string>
     <!-- max 70 -->
-    <string name="guide_screen_profile_desc_short">Its own page, with switches like the work calendar</string>
+    <string name="guide_screen_profile_desc_short">Sharing switches, like work events in your calendar</string>
     <string name="guide_screen_home">All settings</string>
     <string name="guide_screen_home_desc">The work profile\'s settings app</string>
 
