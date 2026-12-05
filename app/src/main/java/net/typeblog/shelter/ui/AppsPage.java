@@ -47,6 +47,35 @@ public class AppsPage extends PlusPage {
         return R.color.cat_apps;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_apps;
+    }
+
+    // The same text as the Apps card on the Plus tab
+    @Override
+    protected CharSequence titleText() {
+        return ShortText.pick(requireContext(), R.string.apps_title_short, R.string.hub_apps);
+    }
+
+    // The everyday sections; the others are listed under "More on this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.appcare_title, R.string.apps_new, R.string.apps_install};
+    }
+
+    // App stores already in the work profile (the state of their section)
+    private int mStoresThere = 0;
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.apps_stores) {
+            return mStoresThere == 0 ? getString(R.string.apps_stores_status_none)
+                    : getResources().getQuantityString(R.plurals.apps_stores_status_n, mStoresThere, mStoresThere);
+        }
+        return null;
+    }
+
     private ActivityResultLauncher<String[]> mPickList;
 
     @Override
@@ -107,12 +136,13 @@ public class AppsPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.apps_intro));
+        // The lead is the page's old one-line intro; there is no more to explain
+        HeroPreference hero = hero(screen, R.string.apps_intro, 0);
         Set<String> inWork = workPackages();
 
         // ---- app care: updates, clean-up, battery, template, fix-ups ----
         PreferenceCategory care = section(screen, R.string.appcare_title);
-        item(care, R.string.appcare_entry, R.string.appcare_entry_desc, R.drawable.ic_p_tune,
+        item(care, R.string.appcare_entry, R.string.appcare_entry_desc, R.string.appcare_entry_desc_short, R.drawable.ic_p_tune,
                 () -> ((SettingsActivity) requireActivity()).openPage(new AppCarePage()));
 
         // ---- new apps ----
@@ -123,9 +153,17 @@ public class AppsPage extends PlusPage {
         if (!notInWork.isEmpty()) {
             item(fresh, getString(R.string.apps_new_found, notInWork.size()), names(notInWork), R.drawable.ic_p_sparkle,
                     () -> chooseAndClone(getString(R.string.apps_new), notInWork, true));
+            hero.status(getResources().getQuantityString(R.plurals.apps_status_new, notInWork.size(), notInWork.size()),
+                    HeroPreference.TONE_NORMAL);
+            hero.button(getString(R.string.apps_hero_new), () -> chooseAndClone(getString(R.string.apps_new), notInWork, true));
+        } else if (inWork.isEmpty()) {
+            hero.status(getString(R.string.apps_status_none), HeroPreference.TONE_NORMAL);
+        } else {
+            hero.status(getResources().getQuantityString(R.plurals.apps_status_count, inWork.size(), inWork.size()),
+                    HeroPreference.TONE_NORMAL);
         }
-        toggle(fresh, R.string.apps_ask_new, R.string.apps_ask_new_desc, R.drawable.ic_p_notifications,
-                LocalStorageManager.getInstance().getBoolean(PREF_ASK_NEW, false), value -> {
+        toggle(fresh, R.string.apps_ask_new, R.string.apps_ask_new_desc, R.string.apps_ask_new_desc_short,
+                R.drawable.ic_p_notifications, LocalStorageManager.getInstance().getBoolean(PREF_ASK_NEW, false), value -> {
                     LocalStorageManager.getInstance().setBoolean(PREF_ASK_NEW, value);
                     if (value) rememberPersonalApps(requireContext());
                     return true;
@@ -133,7 +171,8 @@ public class AppsPage extends PlusPage {
 
         // ---- rebuild ----
         PreferenceCategory rebuild = section(screen, R.string.apps_rebuild);
-        item(rebuild, R.string.apps_rebuild_file, R.string.apps_rebuild_file_desc, R.drawable.ic_p_history, () -> {
+        item(rebuild, R.string.apps_rebuild_file, R.string.apps_rebuild_file_desc, R.string.apps_rebuild_file_desc_short,
+                R.drawable.ic_p_history, () -> {
             expectReturn();
             mPickList.launch(new String[]{"text/plain", "application/json", "*/*"});
         });
@@ -146,8 +185,10 @@ public class AppsPage extends PlusPage {
 
         // ---- stores ----
         PreferenceCategory stores = section(screen, R.string.apps_stores);
+        mStoresThere = 0;
         for (String[] s : STORES) {
             boolean here = installedHere(s[1]), there = inWork.contains(s[1]);
+            if (there) mStoresThere++;
             String summary = there ? getString(R.string.apps_store_there)
                     : here ? getString(R.string.apps_store_clone) : getString(R.string.apps_store_get);
             item(stores, s[0], summary, R.drawable.ic_p_download, there ? null : () -> {
@@ -163,12 +204,13 @@ public class AppsPage extends PlusPage {
 
         // ---- installing ----
         PreferenceCategory install = section(screen, R.string.apps_install);
-        item(install, R.string.apps_from_link, R.string.apps_from_link_desc, R.drawable.ic_p_link, () ->
+        item(install, R.string.apps_from_link, R.string.apps_from_link_desc, R.string.apps_from_link_desc_short,
+                R.drawable.ic_p_link, () ->
                 input(getString(R.string.apps_from_link), "https://", "https://", false, url -> {
                     if (url.startsWith("http://") || url.startsWith("https://")) openInWorkBrowser(url);
                 }));
-        item(install, R.string.apps_updates_downloads, R.string.apps_updates_downloads_desc, R.drawable.ic_p_update,
-                this::findUpdatesInDownloads);
+        item(install, R.string.apps_updates_downloads, R.string.apps_updates_downloads_desc,
+                R.string.apps_updates_downloads_desc_short, R.drawable.ic_p_update, this::findUpdatesInDownloads);
     }
 
     private void addDefault(PreferenceCategory parent, String kind, int title) {

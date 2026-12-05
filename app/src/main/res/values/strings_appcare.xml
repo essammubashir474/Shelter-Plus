@@ -4,7 +4,7 @@
     <string name="appcare_title">App care</string>
     <string name="appcare_entry">Updates, clean-up and battery</string>
     <string name="appcare_entry_desc">Updates for frozen apps, hiding preinstalled extras, keep-alive, battery limits, a template for new apps and fixes for stubborn apps</string>
-    <string name="appcare_intro">Keep work apps up to date, tidy the profile, and stop apps from draining the battery. Items marked Shizuku need the Shizuku app running.</string>
+    <string name="appcare_intro">Keep work apps up to date, tidy the profile, and stop apps from draining the battery. Anything marked Needs Shizuku only works while the Shizuku app is running.</string>
 
     <!-- general -->
     <string name="appcare_none">None</string>
@@ -38,8 +38,8 @@
     <string name="appcare_uw_skip">Leave these frozen</string>
     <string name="appcare_uw_open_now">Open the window now</string>
     <plurals name="appcare_uw_open_now_desc">
-        <item quantity="one">Wakes %d frozen app for the time set above, so you can update it in your app store</item>
-        <item quantity="other">Wakes %d frozen apps for the time set above, so you can update them in your app store</item>
+        <item quantity="one">Wakes %d frozen app for your update time, so you can update it in your app store</item>
+        <item quantity="other">Wakes %d frozen apps for your update time, so you can update them in your app store</item>
     </plurals>
     <plurals name="appcare_uw_opened">
         <item quantity="one">%1$d app is awake until %2$s. Open your app store in the work profile to update it now, or let the store update it by itself.</item>
@@ -92,7 +92,7 @@
     <string name="appcare_clean_none_hidden">Shelter has not hidden any preinstalled apps.</string>
 
     <!-- personal side -->
-    <string name="appcare_personal">Preinstalled apps on the personal side</string>
+    <string name="appcare_personal">Preinstalled personal apps</string>
     <string name="appcare_personal_intro">For apps that came with the phone and cannot be uninstalled: run them only inside the work profile. Needs Shizuku.</string>
     <string name="appcare_move">Move a preinstalled app into the profile</string>
     <string name="appcare_move_desc">Turns its copy on in the work profile and switches the personal one off</string>
@@ -167,7 +167,7 @@
     <!-- template -->
     <string name="appcare_template">Template for new apps</string>
     <string name="appcare_tpl_toggle">Use a template for new apps</string>
-    <string name="appcare_tpl_toggle_desc">Every app installed into the work profile from now on gets the settings below at once</string>
+    <string name="appcare_tpl_toggle_desc">Every app installed into the work profile from now on gets the settings on this screen at once</string>
     <string name="appcare_tpl_perms">Refuse permissions</string>
     <string name="appcare_tpl_fgnet">Internet only while open</string>
     <string name="appcare_tpl_fgnet_desc">No internet in the background</string>
@@ -246,4 +246,89 @@
     <string name="appcare_advice_outlook">several accounts: Settings, Add account</string>
     <string name="appcare_advice_slack">several workspaces and accounts in one app</string>
     <string name="appcare_advice_teams">several accounts, personal and work ones together</string>
+
+    <!-- ==== "make it simple": shorter texts of the App care and Apps pages. Each text has a
+         length budget: "max N" is the most characters that fit. ==== -->
+
+    <!-- App care -->
+    <!-- max 90: the sentence at the top of the App care page -->
+    <string name="appcare_lead">Keep work apps updated, tidy and light on battery.</string>
+    <!-- max 40: state on the App care page. %1$s: the time the nightly update window opens -->
+    <string name="appcare_status_window">Updates at %1$s</string>
+    <!-- max 40: state on the App care page -->
+    <string name="appcare_status_off">Nightly updates: off</string>
+    <!-- max 40: state on the App care page while the update window is open. %1$s: a time -->
+    <string name="appcare_status_open">Update window open until %1$s</string>
+    <!-- max 70 -->
+    <string name="appcare_uw_off_short">Off: app stores skip frozen apps</string>
+    <!-- max 70 -->
+    <string name="appcare_uw_wifi_desc_short">Or another unmetered network; Shelter waits up to 3 hours</string>
+    <!-- max 70 -->
+    <string name="appcare_uw_quiet_desc_short">They stay closed and silent while the window is open</string>
+    <!-- max 70 -->
+    <string name="appcare_keep_background_desc_short">Android\'s Unrestricted battery setting. Needs Shizuku</string>
+    <!-- max 32: row title (long version: "Move a preinstalled app into the profile") -->
+    <string name="appcare_move_short">Move a preinstalled app</string>
+    <!-- max 70 -->
+    <string name="appcare_move_desc_short">Runs it in the work profile and switches the personal one off</string>
+    <!-- max 70 -->
+    <string name="appcare_google_desc_short">Google off on the personal side, on in the work profile</string>
+    <!-- max 32: row title (long version: "Stop an app from keeping the phone awake") -->
+    <string name="appcare_wakelocks_short">Stop keeping the phone awake</string>
+    <!-- max 70 -->
+    <string name="appcare_bucket_desc_short">How often Android lets it run in the background</string>
+    <!-- max 70 -->
+    <string name="appcare_stop_all_desc_short">Force-stops work apps, except the keep-alive list</string>
+    <!-- max 70 -->
+    <string name="appcare_tpl_toggle_desc_short">New work apps get these settings at once</string>
+    <!-- max 70 -->
+    <string name="appcare_tpl_quarantine_desc_short">No camera, location or contacts, and frozen once you leave it</string>
+    <!-- max 70 -->
+    <string name="appcare_tpl_mute_desc_short">Its notifications disappear as they come</string>
+    <!-- max 70 -->
+    <string name="appcare_fix_text_desc_short">Xiaomi HyperOS and MIUI 14: no crash when you select text</string>
+    <!-- max 32: row title (long version: "App closes at once in the profile") -->
+    <string name="appcare_fix_bank_short">App closes right away</string>
+    <!-- max 70 -->
+    <string name="appcare_fix_bank_desc_short">Some bank apps need a copy on the personal side. Needs Shizuku</string>
+    <!-- max 32: switch title (long version: "Say when an app holds two accounts by itself") -->
+    <string name="appcare_advice_toggle_short">Tell me if a clone is not needed</string>
+    <!-- max 70 -->
+    <string name="appcare_advice_toggle_desc_short">Many chat apps can hold a second account without a clone</string>
+
+    <!-- Apps -->
+    <!-- max 22: title of the Apps page; the same text as the Apps card on the Plus tab -->
+    <string name="apps_title_short">Apps</string>
+    <!-- max 40: state on the Apps page. %d: personal apps installed lately that are not in the
+         work profile yet -->
+    <plurals name="apps_status_new">
+        <item quantity="one">%d new personal app</item>
+        <item quantity="other">%d new personal apps</item>
+    </plurals>
+    <!-- max 40: state on the Apps page. %d: apps you put into the work profile -->
+    <plurals name="apps_status_count">
+        <item quantity="one">%d app in the work profile</item>
+        <item quantity="other">%d apps in the work profile</item>
+    </plurals>
+    <!-- max 40: state on the Apps page -->
+    <string name="apps_status_none">No apps in the work profile yet</string>
+    <!-- max 14: button on the Apps page; offers to copy the new personal apps -->
+    <string name="apps_hero_new">Copy them</string>
+    <!-- max 70 -->
+    <string name="appcare_entry_desc_short">Updates, clean-up, battery and fixes for stubborn apps</string>
+    <!-- max 70 -->
+    <string name="apps_ask_new_desc_short">Offers to copy each new personal app into the work profile</string>
+    <!-- max 70 -->
+    <string name="apps_from_link_desc_short">Opens it in the work browser, so the download lands there</string>
+    <!-- max 70 -->
+    <string name="apps_updates_downloads_desc_short">Newer APKs in Download for apps only in the work profile</string>
+    <!-- max 70 -->
+    <string name="apps_rebuild_file_desc_short">From a list Shelter or the Switcher saved</string>
+    <!-- max 40: state of "App stores in the work profile". %d: stores already there -->
+    <plurals name="apps_stores_status_n">
+        <item quantity="one">%d in the work profile</item>
+        <item quantity="other">%d in the work profile</item>
+    </plurals>
+    <!-- max 40: state of "App stores in the work profile" -->
+    <string name="apps_stores_status_none">None in the work profile yet</string>
 </resources>
