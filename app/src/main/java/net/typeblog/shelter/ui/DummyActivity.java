@@ -236,10 +236,13 @@ public class DummyActivity extends Activity {
         if (!mAuthenticated && !ACTIONS_ALLOWED_WITHOUT_SIGNATURE.contains(intent.getAction())) {
             // Unauthenticated! Just exit IMMEDIATELY
             DebugLog.d("DummyActivity: rejected an intent without a valid signature: " + intent.getAction()
-                    + " (have a key: " + AuthenticationUtility.hasKey() + ")");
+                    + " (have a key: " + AuthenticationUtility.hasKey()
+                    + ", too old: " + AuthenticationUtility.isExpired(intent) + ")");
             if (!AuthenticationUtility.hasKey()) {
                 setResult(RESULT_NO_AUTH_KEY);
             }
+            // An automation request waits for an answer (CommandActivity): it still gets one
+            if (RUN_COMMAND.equals(intent.getAction())) reply(intent, refusal(intent));
             finish();
             return;
         }
@@ -327,7 +330,7 @@ public class DummyActivity extends Activity {
         String method = intent.getStringExtra("method");
         if (!(checkSameProcessRequest(intent) || AuthenticationUtility.checkIntent(intent))) {
             DebugLog.d("DummyActivity: rejected a late request without a valid signature: " + method);
-            reply(intent, net.typeblog.shelter.plus.PlusCommands.error(getString(R.string.work_profile_unreachable)));
+            reply(intent, refusal(intent));
             return;
         }
         takeLink(intent);
@@ -335,7 +338,15 @@ public class DummyActivity extends Activity {
         reply(intent, runCommand(intent));
     }
 
-    // Sends the answer of a late request to its reply channel, if it has one
+    // The answer to a RUN_COMMAND request whose signature was refused. A request that was signed
+    // properly but too long ago is still refused (the check stays as it is); its answer only says
+    // why: the work profile was locked, and its PIN took longer than the signature lasts.
+    private Bundle refusal(Intent intent) {
+        return net.typeblog.shelter.plus.PlusCommands.error(getString(AuthenticationUtility.isExpired(intent)
+                ? R.string.api_work_locked_too_long : R.string.work_profile_unreachable));
+    }
+
+    // Sends the answer of a request to its reply channel, if it has one
     private static void reply(Intent intent, Bundle result) {
         try {
             android.os.Messenger to = intent.getParcelableExtra(EXTRA_REPLY);
@@ -889,7 +900,13 @@ public class DummyActivity extends Activity {
 
     private void actionRunCommand() {
         if (mIsProfileOwner) {
-            setResult(RESULT_OK, new Intent().putExtra("result", runCommand(getIntent())));
+            Bundle result = runCommand(getIntent());
+            setResult(RESULT_OK, new Intent().putExtra("result", result));
+            // The same answer through the reply channel, if the request has one (automation
+            // requests). If the work profile was locked, Android showed its PIN screen first and
+            // then started this request anew, with nobody to receive this screen's result. The
+            // caller takes whichever answer comes first.
+            reply(getIntent(), result);
             if (getIntent().getBooleanExtra("quiet", false)) {
                 // An automation request: finished a moment later, not right here. A second one
                 // sent at the same time (while this process was still starting) waits on this

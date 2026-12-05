@@ -23,6 +23,9 @@ import javax.crypto.spec.SecretKeySpec;
 // The private key is generated the first time this class is used, and then shared
 // across the profile boundary. Shelter will always trust the first key it receives.
 public class AuthenticationUtility {
+    // How long a signed intent is accepted after it was signed
+    public static final long SIGNATURE_VALIDITY = 30 * 1000;
+
     public static void signIntent(Intent intent) {
         String key = LocalStorageManager.getInstance().getString(
                 LocalStorageManager.PREF_AUTH_KEY);
@@ -66,8 +69,25 @@ public class AuthenticationUtility {
         } else {
             long timestamp = new Date().getTime();
             long intentTimestamp = intent.getLongExtra("timestamp", 0);
-            return timestamp - intentTimestamp < 30 * 1000 &&
+            return timestamp - intentTimestamp < SIGNATURE_VALIDITY &&
                     sign(key, intentTimestamp).equals(intent.getStringExtra("signature"));
+        }
+    }
+
+    // A request checkIntent() refused only because its time was up: properly signed, but signed
+    // SIGNATURE_VALIDITY or more ago (the work PIN screen came first, and took long). It is still
+    // refused; this only lets the refusal say why. Not a reason to accept anything.
+    public static boolean isExpired(Intent intent) {
+        String key = LocalStorageManager.getInstance().getString(
+                LocalStorageManager.PREF_AUTH_KEY);
+        String signature = intent.getStringExtra("signature");
+        if (key == null || signature == null || !intent.hasExtra("timestamp")) return false;
+        try {
+            long intentTimestamp = intent.getLongExtra("timestamp", 0);
+            return new Date().getTime() - intentTimestamp >= SIGNATURE_VALIDITY
+                    && sign(key, intentTimestamp).equals(signature);
+        } catch (RuntimeException e) {
+            return false;
         }
     }
 

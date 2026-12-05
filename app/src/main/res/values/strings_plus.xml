@@ -908,6 +908,10 @@
     <string name="api_dangerous_yes">Allow</string>
     <string name="api_dangerous_off">This command can delete or expose data. Turn on \"Allow commands that can delete or expose data\" in Shelter (Automation) first.</string>
     <string name="api_lock_refused">Shelter\'s lock was not answered</string>
+    <!-- Answers to a command from an automation app. The work PIN was typed more than 30 seconds after the command was sent. -->
+    <string name="api_work_locked_too_long">The work profile was locked too long, so the command did not run. Unlock the work profile first, then send the command again.</string>
+    <!-- Answers to a command from an automation app. Nothing came back from the work profile, for example because its PIN screen was closed. -->
+    <string name="api_work_no_answer">The work profile did not answer in time, so the command may not have run. If the work profile is locked or paused, unlock it or turn it on first. Then send the command again.</string>
     <string name="api_docs">Every command for automation apps</string>
     <string name="api_docs_desc">The full list with examples for MacroDroid, Tasker and adb (opens GitHub)</string>
     <string name="api_docs_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus/blob/honor-android17-fixes/docs/AUTOMATION.md</string>
