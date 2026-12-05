@@ -223,7 +223,8 @@
     <string name="life_kids_mode_name">Kids</string>
     <string name="life_everyday_mode_name">Everyday</string>
     <string name="life_kids_ready">Kids mode is ready</string>
-    <string name="life_kids_ready_text">Switch to it when you hand the phone over. Leaving it needs your fingerprint or screen lock, and Shelter itself stays locked meanwhile. Apps chosen for downtime were added to the Auto Freeze list.</string>
+    <string name="life_kids_ready_text">Switch to it when you hand the phone over. Leaving it needs your fingerprint or screen lock, and Shelter itself stays locked meanwhile.</string>
+    <string name="life_kids_ready_downtime">The allowed apps were added to the Auto Freeze list for downtime.</string>
     <string name="life_kids_switch_now">Switch now</string>
     <string name="life_kids_time">Screen time and Ask for more time</string>
     <string name="life_kids_time_desc">Daily limits, opens per day, personal apps</string>

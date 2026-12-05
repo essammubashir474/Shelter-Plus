@@ -911,7 +911,9 @@ public class LifePage extends PlusPage {
             work(ServiceCommands.SET_AUTOMATION, a);
         }
         refresh();
-        confirm(getString(R.string.life_kids_ready), getString(R.string.life_kids_ready_text),
+        String text = getString(R.string.life_kids_ready_text);
+        if (from >= 0 && to >= 0) text += " " + getString(R.string.life_kids_ready_downtime);
+        confirm(getString(R.string.life_kids_ready), text,
                 getString(R.string.life_kids_switch_now), () -> ModesPage.switchTo(this, kidsId));
     }
 
