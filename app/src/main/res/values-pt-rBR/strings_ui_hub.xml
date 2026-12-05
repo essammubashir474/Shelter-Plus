@@ -31,7 +31,7 @@
     <string name="hub_automation_desc_short">Suspenda com um timer ou o MacroDroid</string>
     <string name="hub_apps_desc_short">Adicione apps e mantenha-os atualizados</string>
     <string name="hub_power_desc_short">Atalhos, pastas e configurações de apps</string>
-    <string name="hub_work_settings_desc_short">Compartilhar, privacidade, bloqueio, rede</string>
+    <string name="hub_work_settings_desc_short">Compartilhar, privacidade, trava e rede</string>
     <string name="hub_guide_desc_short">Passos para o que você precisa</string>
     <string name="hub_help_desc_short">Como tudo funciona</string>
     <string name="hub_health_desc_short">Está tudo funcionando?</string>

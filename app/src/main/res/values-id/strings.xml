@@ -252,7 +252,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="group_members">Aplikasi dalam grup ini</string>
     <string name="group_delete">Hapus grup</string>
     <string name="group_deleted">Grup \"%s\" dihapus. Aplikasinya tidak disentuh.</string>
-    <string name="sort_filter">Urutkan dan Filter</string>
+    <string name="sort_filter">Urutkan dan filter</string>
     <string name="sort_title">Urutan</string>
     <string name="filter_title">Tampilkan</string>
     <string-array name="sort_modes">
@@ -268,7 +268,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
         <item>Hanya aplikasi yang dijeda</item>
         <item>Aplikasi yang Anda pasang (tanpa aplikasi sistem)</item>
     </string-array>
-    <string name="essentials">Nyalakan Aplikasi Sistem</string>
+    <string name="essentials">Nyalakan aplikasi bawaan</string>
     <string name="essentials_title">Belum ada di profil kerja</string>
     <string name="essentials_turn_on">Nyalakan</string>
     <string name="essentials_all_on">Aplikasi sistem yang umum (file, kamera, galeri, kontak, browser, kalender, jam, telepon, keyboard) sudah menyala di profil kerja.</string>
@@ -286,7 +286,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="essential_phone">Telepon</string>
     <string name="essential_settings">Setelan</string>
     <string name="essential_keyboard">Keyboard</string>
-    <string name="freeze_help">Apa yang Dilakukan Pembekuan</string>
+    <string name="freeze_help">Apa yang dilakukan pembekuan</string>
     <string name="freeze_help_text">DIBEKUKAN: aplikasi dimatikan sepenuhnya. Aplikasi tidak bisa berjalan, memulai dirinya sendiri, menampilkan notifikasi, atau memakai data, dan ikonnya hilang dari layar utama. Tidak ada yang dihapus: cairkan, dan semuanya kembali. Ini lebih kuat daripada \"Paksa berhenti\", yang bisa dibatalkan aplikasi dengan memulai dirinya lagi.\n\nDIJEDA: aplikasi juga tidak bisa berjalan atau memberi notifikasi, tetapi ikon, widget, dan setelannya tetap di tempatnya. Ikonnya menjadi abu-abu dan membukanya menampilkan pemberitahuan. Gunakan ini jika Anda tidak ingin susunan layar utama berubah setiap kali.\n\nBEKUKAN OTOMATIS: aplikasi yang Anda tandai otomatis dibekukan setelah layar dikunci.\n\nAplikasi yang dibekukan atau dijeda tidak menerima pesan. Jangan bekukan aplikasi yang kabarnya Anda tunggu.</string>
     <string name="batch_select_all">Pilih semua</string>
     <string name="batch_freeze">Bekukan</string>
@@ -328,15 +328,17 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="manage_updates">Pembaruan</string>
     <string name="manage_updates_shared">Ini aplikasi yang sama dengan yang ada di profil pribadi Anda, disimpan sekali di ponsel. Saat diperbarui, keduanya ikut diperbarui. Hanya datanya yang terpisah.</string>
     <string name="manage_updates_work_only">Aplikasi ini hanya ada di profil kerja. Aplikasi ini diperbarui oleh toko aplikasi di dalam profil kerja, atau dengan memasang versi yang lebih baru ke dalamnya.</string>
+    <string name="manage_updates_shared_short">Aplikasi yang sama dengan versi pribadi. Hanya datanya yang terpisah</string>
+    <string name="manage_updates_work_only_short">Hanya di profil kerja. Toko aplikasi di sana yang memperbaruinya</string>
     <string name="manage_app_info">Info aplikasi sistem salinan kerja</string>
-    <string name="manage_app_info_desc">Penyimpanan, baterai, izin, dan paksa berhenti untuk salinan di profil kerja.</string>
+    <string name="manage_app_info_desc">Penyimpanan, baterai, izin, dan paksa berhenti untuk salinan di profil kerja</string>
     <string name="manage_notifications">Notifikasi salinan kerja</string>
-    <string name="manage_notifications_desc">Membuka setelan notifikasi salinan di profil kerja.</string>
+    <string name="manage_notifications_desc">Membuka setelan notifikasi salinan di profil kerja</string>
     <string name="manage_state">Kontrol</string>
     <string name="manage_is_frozen">Aplikasi ini dibekukan</string>
     <string name="manage_is_frozen_desc">Cairkan dari daftar aplikasi untuk menjeda atau memulai ulangnya.</string>
     <string name="manage_suspended">Dijeda</string>
-    <string name="manage_suspended_desc">Aplikasi tidak bisa dibuka dan tetap diam, tetapi ikon, widget, dan setelannya tetap ada.</string>
+    <string name="manage_suspended_desc">Aplikasi tidak bisa dibuka dan tetap diam, tetapi ikon, widget, dan setelannya tetap ada</string>
     <string name="manage_suspend_refused">Android tidak mengizinkan aplikasi ini dijeda.</string>
     <string name="manage_restart">Mulai ulang aplikasi</string>
     <string name="manage_restart_desc">Menghentikan semua yang dijalankan aplikasi. Aplikasi dimulai bersih saat Anda membukanya lagi.</string>
@@ -347,16 +349,19 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="manage_reset_button">Hapus data</string>
     <string name="manage_reset_done">Data \"%s\" sedang dihapus</string>
     <string name="manage_uninstall_blocked">Lindungi dari pencopotan</string>
-    <string name="manage_uninstall_blocked_desc">Salinan di profil kerja tidak bisa dicopot sampai Anda menonaktifkan ini.</string>
+    <string name="manage_uninstall_blocked_desc">Salinan di profil kerja tidak bisa dicopot sampai Anda menonaktifkan ini</string>
     <string name="manage_calendar">Tampilkan kalender kerjanya di profil pribadi</string>
     <string name="manage_calendar_desc">Untuk aplikasi kalender: memungkinkan aplikasi yang sama di profil pribadi Anda menampilkan acara profil kerja.</string>
     <string name="manage_permissions">Izin</string>
+    <plurals name="manage_permissions_status_n">
+        <item quantity="other">%d izin</item>
+    </plurals>
     <string name="manage_permissions_hint">Putuskan untuk aplikasi, alih-alih ditanya. Android mengizinkan Shelter menolak izin apa pun, tetapi tidak memberikan kamera, mikrofon, lokasi, atau sensor tubuh: izin itu tetap Anda izinkan sendiri saat aplikasi memintanya.</string>
     <string name="permission_state_default">Biarkan aplikasi bertanya</string>
     <string name="permission_state_granted">Selalu izinkan</string>
     <string name="permission_state_denied">Selalu tolak</string>
-    <string name="permission_now_granted">diizinkan sekarang</string>
-    <string name="permission_now_denied">tidak diizinkan sekarang</string>
+    <string name="permission_now_granted">Diizinkan sekarang</string>
+    <string name="permission_now_denied">Tidak diizinkan sekarang</string>
     <string name="permission_policy">Saat aplikasi kerja meminta izin</string>
     <string name="permission_policy_prompt">Tanyakan saya (normal)</string>
     <string name="permission_policy_deny">Tolak otomatis</string>
@@ -366,7 +371,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="settings_page_automation">Otomatisasi</string>
     <string name="settings_page_automation_desc">Bekukan sesuai jadwal, setelah mulai ulang, atau saat layar mati; kotak Setelan Cepat, pintasan, dan kontrol dari aplikasi lain.</string>
     <string name="automation_category_what">Apa yang dibekukan</string>
-    <string name="automation_scope">Aplikasi yang ditangani otomatisasi</string>
+    <string name="automation_scope">Aplikasi mana yang dibekukan</string>
     <plurals name="automation_scope_list">
         <item quantity="other">Daftar Bekukan Otomatis (%d aplikasi)</item>
     </plurals>
@@ -374,9 +379,9 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="automation_scope_hint">Tambahkan aplikasi ke daftar Bekukan Otomatis dari menunya di tab Kerja. Aplikasi sistem dan keyboard yang sedang dipakai tidak pernah dibekukan otomatis.</string>
     <string name="automation_category_when">Kapan</string>
     <string name="automation_on_boot">Bekukan setelah mulai ulang</string>
-    <string name="automation_on_boot_desc">Setelah mulai ulang, semua ini tidak berjalan sampai Anda membuka Shelter.</string>
-    <string name="automation_schedule_freeze">Bekukan setiap hari pukul</string>
-    <string name="automation_schedule_unfreeze">Cairkan setiap hari pukul</string>
+    <string name="automation_on_boot_desc">Membekukan aplikasi Anda saat ponsel menyala. Tanpa ini, tidak ada yang dibekukan sampai Anda membuka Shelter</string>
+    <string name="automation_schedule_freeze">Bekukan setiap hari</string>
+    <string name="automation_schedule_unfreeze">Cairkan setiap hari</string>
     <string name="automation_screen_off">Bekukan saat layar mati selama</string>
     <string name="automation_off">Nonaktif</string>
     <string name="automation_switch_off">Nonaktifkan</string>
@@ -390,7 +395,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="automation_api">Izinkan aplikasi lain mengontrol Shelter</string>
     <string name="automation_api_desc">MacroDroid, Tasker, dan aplikasi serupa jadi bisa membekukan, mencairkan, membuka, dan mengunci. Nonaktif secara default: selama aktif, aplikasi apa pun di ponsel bisa mengirim permintaan ini.</string>
     <string name="automation_api_help">Cara memakainya dari MacroDroid atau Tasker</string>
-    <string name="automation_api_help_desc">Daftar tindakan dan parameternya.</string>
+    <string name="automation_api_help_desc">Setiap tindakan, dan apa yang perlu diisi</string>
     <string name="automation_api_copy">Salin</string>
     <string name="automation_api_text">Kirim intent dengan target \"Activity\" ke paket net.typeblog.shelter, kelas net.typeblog.shelter.ui.ApiActivity, dengan salah satu tindakan berikut:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(daftar Bekukan Otomatis)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(semua aplikasi yang Anda pasang di profil kerja, kecuali keyboard yang sedang dipakai)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (teks): nama paket aplikasi. UNFREEZE_APP juga menerima \"minutes\" (bilangan bulat) untuk membekukannya lagi setelah waktu itu.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (teks): nama grup.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: kontrol oleh aplikasi lain dinonaktifkan (Pengaturan, Otomatisasi).</string>
@@ -416,16 +421,19 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="app_lock_launch_title">Buka kunci untuk membuka aplikasi kerja</string>
     <string name="app_lock_subtitle">Gunakan sidik jari, wajah, atau kunci layar Anda</string>
     <string name="app_lock_shelter">Kunci Shelter</string>
-    <string name="app_lock_shelter_desc">Minta sidik jari, wajah, atau kunci layar Anda sebelum Shelter terbuka.</string>
+    <string name="app_lock_shelter_desc">Minta sidik jari, wajah, atau kunci layar Anda sebelum Shelter terbuka</string>
     <string name="app_lock_launch">Kunci aplikasi kerja yang dibuka melalui Shelter</string>
     <string name="app_lock_launch_desc">Tanya dulu sebelum pintasan, kotak Setelan Cepat, atau aplikasi lain mencairkan atau membuka aplikasi kerja. Bersama Bekukan Otomatis, ini berfungsi sebagai kunci aplikasi: aplikasi yang dibekukan tidak bisa dibuka dengan cara lain.</string>
+    <string name="app_lock_launch_desc_short">Meminta buka kunci sebelum pintasan atau kotak membuka aplikasi kerja</string>
     <string name="app_lock_unavailable">Setel kunci layar di ponsel terlebih dahulu. Shelter memakai pemeriksaan bawaan ponsel.</string>
     <string name="disguise">Samarkan Shelter di layar utama</string>
     <string name="disguise_desc">Menampilkan Shelter sebagai \"Kalkulator\" dengan ikon kalkulator di peluncur. Daftar aplikasi sistem tetap menampilkan nama aslinya, dan pintasan pada ikon disembunyikan selama disamarkan.</string>
+    <string name="disguise_desc_short">Menampilkan Shelter sebagai kalkulator di layar utama</string>
     <string name="disguise_changed">Selesai. Shelter ditutup sekarang: buka lagi dari ikon barunya. Peluncur mungkin perlu beberapa detik untuk menampilkan perubahannya, dan ikon di layar utama mungkin perlu ditaruh ulang.</string>
     <string name="disguise_label">Kalkulator</string>
     <string name="uninstall_guard">Lindungi Shelter agar tidak dicopot</string>
     <string name="uninstall_guard_desc">Jika Shelter tidak sengaja dicopot dari profil pribadi Anda, profil kerja kehilangan pengelolanya. Selama ini aktif, Android menolak mencopot Shelter. Shelter tidak mendapat hak tambahan darinya.</string>
+    <string name="uninstall_guard_desc_short">Mencegah Shelter tercopot tanpa sengaja</string>
     <string name="uninstall_guard_explanation">Ini tidak meminta hak apa pun. Ini hanya membuat Android menolak mencopot Shelter sampai Anda menonaktifkan perlindungan di setelan Shelter.</string>
 
     <!-- Sending things to the other profile -->
@@ -434,10 +442,12 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="open_in_work">Buka di profil kerja</string>
     <string name="open_in_personal">Buka di profil pribadi</string>
     <string name="category_transfer">Shelter di menu berbagi</string>
-    <string name="transfer_share_entry">\"Kirim ke profil kerja / pribadi\"</string>
-    <string name="transfer_share_entry_desc">Menambahkan Shelter ke menu berbagi setiap aplikasi. File disimpan ke folder Shelter di profil lain (Pictures, Movies, Music, atau Download), teks masuk ke papan klipnya.</string>
-    <string name="transfer_link_entry">\"Buka di profil kerja / pribadi\"</string>
-    <string name="transfer_link_entry_desc">Menambahkan Shelter ke menu berbagi dan daftar \"Buka dengan\" untuk link web, agar link terbuka di browser profil lain. Saat Anda sekadar mengetuk link, Android langsung membuka browser default; gunakan Bagikan atau \"Buka dengan\" untuk mendapatkan entri ini.</string>
+    <string name="transfer_share_entry">Tambahkan Shelter ke menu berbagi</string>
+    <string name="transfer_share_entry_desc">Menambahkan \"Kirim ke profil kerja / pribadi\" ke menu berbagi setiap aplikasi. File disimpan ke folder Shelter di profil lain (Pictures, Movies, Music, atau Download), teks masuk ke papan klipnya.</string>
+    <string name="transfer_share_entry_desc_short">Kirim file dan teks ke profil lain dari menu Bagikan mana pun</string>
+    <string name="transfer_link_entry">Buka link di profil lain</string>
+    <string name="transfer_link_entry_desc">Menambahkan \"Buka di profil kerja / pribadi\" ke menu berbagi dan daftar \"Buka dengan\" untuk link web, agar link terbuka di browser profil lain. Saat Anda sekadar mengetuk link, Android langsung membuka browser default; gunakan Bagikan atau \"Buka dengan\" untuk mendapatkan entri ini.</string>
+    <string name="transfer_link_entry_desc_short">Buka link web di browser profil lain</string>
     <string name="transfer_nothing">Tidak ada apa pun di sini yang bisa dikirim Shelter.</string>
     <string name="transfer_what_text">teks ini</string>
     <plurals name="transfer_what_files">
@@ -454,6 +464,9 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <plurals name="transfer_received">
         <item quantity="other">%1$d file disimpan di folder \"%2$s\"</item>
     </plurals>
+    <plurals name="transfer_received_partly_n">
+        <item quantity="other">%1$d dari %2$d file disimpan. File lainnya tidak bisa dibaca.</item>
+    </plurals>
     <plurals name="transfer_delete_failed">
         <item quantity="other">%d file asli tidak bisa dihapus: aplikasi asalnya tidak mengizinkan.</item>
     </plurals>
@@ -463,12 +476,13 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <!-- Sync options -->
     <string name="category_sync">Disinkronkan dari profil kerja</string>
     <string name="sync_recordings">Sinkronkan juga rekaman layar</string>
-    <string name="sync_recordings_desc">Rekaman layar yang dibuat di aplikasi kerja disalin ke folder yang sama di profil pribadi Anda, seperti screenshot. Memerlukan \"Sinkronkan Screenshot Kerja\" aktif.</string>
+    <string name="sync_recordings_desc">Rekaman layar yang dibuat di aplikasi kerja disalin ke folder yang sama di profil pribadi Anda, seperti screenshot. Memerlukan \"Salin screenshot kerja\" aktif.</string>
+    <string name="sync_recordings_desc_short">Juga menyalin rekaman layar. Perlu \"Salin screenshot kerja\" aktif</string>
     <string name="sync_folders">Folder lain untuk disinkronkan</string>
-    <string name="sync_folders_desc">Foto dan video baru di folder yang Anda pilih disalin ke folder yang sama di profil pribadi Anda.</string>
+    <string name="sync_folders_desc">Foto dan video baru di folder yang Anda pilih disalin ke folder yang sama di profil pribadi Anda</string>
     <string name="sync_folders_none">Belum ada folder berisi foto atau video di profil kerja.</string>
     <string name="sync_delete">Simpan satu salinan saja</string>
-    <string name="sync_delete_desc">Hapus salinan di profil kerja setelah tiba di profil pribadi Anda.</string>
+    <string name="sync_delete_desc">Hapus salinan di profil kerja setelah tiba di profil pribadi Anda</string>
     <string name="sync_delete_needs_access">Android hanya mengizinkan Shelter menghapus gambar buatan aplikasi lain jika Shelter punya akses ke semua file di dalam profil kerja. Sampai Anda mengizinkannya, kedua salinan disimpan.</string>
     <string name="sync_delete_open_settings">Buka setelannya</string>
 
@@ -478,9 +492,9 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="apk_install_failed">Aplikasi tidak dapat dipasang</string>
     <string name="apk_install_no_apk">Tidak ada APK di dalam file ini.</string>
     <string name="apk_install_not_apk">Pilih file APK, atau bundel APK terpisah (.apks, .xapk, .apkm).</string>
-    <string name="apk_install_bundle_needs_shizuku">Bundel APK terpisah (.apks, .xapk, .apkm) hanya bisa dipasang melalui Shizuku. Mulai Shizuku dan aktifkan \"Kloning Aplikasi dengan Shizuku\" di setelan Shelter.</string>
-    <string name="personal_freeze">Bekukan di Sini (Shizuku)</string>
-    <string name="personal_unfreeze">Cairkan di Sini (Shizuku)</string>
+    <string name="apk_install_bundle_needs_shizuku">Bundel APK terpisah (.apks, .xapk, .apkm) hanya bisa dipasang melalui Shizuku. Mulai Shizuku dan aktifkan \"Salin aplikasi dengan Shizuku\" di setelan Shelter.</string>
+    <string name="personal_freeze">Bekukan di sini (Shizuku)</string>
+    <string name="personal_unfreeze">Cairkan di sini (Shizuku)</string>
     <string name="manage_keyboard">Gunakan sebagai keyboard di profil kerja</string>
     <string name="manage_keyboard_desc">Menyalakan keyboard ini dan memilihnya untuk aplikasi kerja. Jika Shizuku berjalan, ini dilakukan untuk Anda; jika tidak, daftar keyboard profil kerja akan terbuka.</string>
     <string name="manage_keyboard_manual">Nyalakan keyboard di daftar ini, lalu pilih sebagai keyboard kerja.</string>
@@ -498,26 +512,31 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="net_block_all">Putus internet untuk seluruh profil kerja</string>
     <string name="net_block_all_desc">Tidak ada aplikasi kerja yang bisa menjangkau jaringan sampai Anda menonaktifkan ini. Shelter melakukannya dengan bertindak sebagai VPN profil, jadi ini tidak bisa digabung dengan VPN sungguhan di dalam profil kerja.</string>
     <string name="net_block_apps">Blokir internet untuk aplikasi kerja pilihan</string>
-    <string name="net_block_apps_desc">Hanya aplikasi yang Anda pilih yang kehilangan koneksi. Memakai slot VPN yang sama.</string>
+    <string name="net_block_apps_desc">Hanya aplikasi yang Anda pilih yang kehilangan koneksi. Ini memakai VPN kerja, seperti filter iklan.</string>
     <plurals name="net_block_apps_count">
         <item quantity="other">%d aplikasi tanpa internet</item>
     </plurals>
     <string name="net_block_session">Pemblokiran internet Shelter</string>
     <string name="net_block_notification_title">Pemblokiran internet aktif</string>
     <string name="net_block_notification_desc">Shelter menjauhkan aplikasi kerja pilihan Anda dari jaringan.</string>
-    <string name="network_always_on_vpn_block">Nonaktif (slot VPN dipakai oleh pemblokiran internet Shelter)</string>
+    <string name="network_always_on_vpn_block">Nonaktif. Sedang dipakai pemblokiran internet Shelter</string>
+    <string name="network_always_on_vpn_filter">Nonaktif. Sedang dipakai filter iklan Shelter</string>
     <string name="net_data_usage">Data yang dipakai aplikasi kerja</string>
-    <string name="net_data_usage_desc">Per aplikasi, selama 30 hari terakhir.</string>
+    <string name="net_data_usage_desc">Per aplikasi, selama 30 hari terakhir</string>
     <string name="net_data_usage_none">Tidak ada aplikasi kerja yang memakai data dalam 30 hari terakhir.</string>
     <string name="net_data_usage_line">Wi-Fi %1$s · seluler %2$s</string>
 
     <!-- Overview, backup and help -->
     <string name="settings_page_tools">Ringkasan, cadangan, dan bantuan</string>
     <string name="settings_page_tools_desc">Apa yang sudah disiapkan, ekspor dan impor setelan Shelter, serta bantuan untuk notifikasi yang terlambat.</string>
+    <string name="tools_lead">Periksa penyiapan Anda, simpan setelan, dan dapatkan bantuan.</string>
     <string name="tools_category_overview">Ringkasan</string>
     <string name="tools_dashboard">Profil kerja sekilas</string>
-    <string name="tools_dashboard_desc">Aplikasi, kunci, pembatasan, jaringan, dan sinkronisasi.</string>
+    <string name="tools_dashboard_desc">Aplikasi, kunci, pembatasan, jaringan, dan sinkronisasi</string>
     <string name="dashboard_apps">Aplikasi: %1$d terpasang di profil kerja (termasuk aplikasi sistem), %2$d dibekukan, %3$d dijeda.</string>
+    <plurals name="dashboard_auto_freeze_n">
+        <item quantity="other">Daftar Bekukan Otomatis: %1$d aplikasi. Grup: %2$d.</item>
+    </plurals>
     <string name="dashboard_lock_unified">Kunci: profil kerja memakai kunci layar ponsel.</string>
     <string name="dashboard_lock_separate">Kunci: profil kerja punya kunci sendiri.</string>
     <string name="dashboard_policies">Pembatasan yang diubah dari default: %1$d. Aturan pembekuan otomatis: %2$d.</string>
@@ -528,30 +547,34 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="dashboard_sync_on">Sinkronisasi screenshot: aktif.</string>
     <string name="dashboard_sync_off">Sinkronisasi screenshot: nonaktif.</string>
     <string name="tools_whats_new">Apa yang baru di versi ini</string>
+    <string name="tools_whats_new_desc">Apa yang berubah di versi ini</string>
     <string name="whats_new_text">Shelter Plus adalah Shelter dengan perbaikan untuk Honor / MagicOS, oleh Essam. Selain perbaikan itu, ada tambahan:\n\n• Halaman setelan untuk berbagi, privasi, kunci, dan jaringan profil kerja\n• Cairkan semua, memilih beberapa aplikasi, grup, menjeda aplikasi, halaman per aplikasi dengan aturan izin\n• Pembekuan sesuai jadwal, setelah mulai ulang, setelah waktu tertentu, atau saat layar mati\n• Kotak Setelan Cepat, pintasan pada ikon, dan tindakan untuk MacroDroid atau Tasker\n• Kunci untuk Shelter dan untuk membuka aplikasi kerja, penyamaran ikon, perlindungan dari pencopotan\n• \"Kirim ke profil kerja / pribadi\" di menu berbagi dan membuka link di profil lain\n• Sinkronisasi rekaman layar dan folder lainnya\n• Dengan Shizuku: memasang file APK dan bundel APK terpisah, membekukan aplikasi pribadi, mengganti keyboard kerja\n• Memutus aplikasi kerja dari internet, penggunaan data per aplikasi\n• Ekspor dan impor setelan ini\n\nBaru di 1.9.1-honor6:\n\n• Membekukan aplikasi setelah waktu tertentu sejak Anda meninggalkannya, dengan aturan per aplikasi\n• Penyimpanan yang dipakai profil kerja, total dan per aplikasi\n• Memilih aplikasi pribadi mana yang boleh membaca notifikasi kerja\n• Plugin untuk MacroDroid dan Tasker dengan pemilih, serta resep siap pakai\n• \"Siapkan VPN saya di profil kerja\"\n• Pintasan: satu per aplikasi terpilih, dan mengembalikan pintasan yang hilang dari layar utama\n• Aplikasi pribadi boleh memilih file kerja; menyalin folder pribadi ke profil kerja; menyinkronkan folder pribadi ke dalamnya\n• Menyalin semua file kerja keluar, juga sebelum menghapus profil\n• File Shuttle yang menyiapkan dirinya sendiri\n• Kotak \"Hapus profil kerja\" dengan satu konfirmasi\n\nBaru di 1.9.1-honor7:\n\n• Aplikasi ini sekarang bernama Shelter Plus\n• Diperbaiki: penggunaan data aplikasi kerja, status VPN, penghapusan folder melalui File Shuttle\n\nBaru: tab Plus\n\n• Mode (kerja, akhir pekan, anak-anak) yang mengganti set aplikasi, secara manual, sesuai jadwal, atau dengan aturan\n• Sesi fokus, batas harian, waktu tidur, dan laporan mingguan\n• Karantina untuk aplikasi yang harus Anda punya tetapi tidak Anda percayai: izin, internet hanya saat terbuka, samaran, aplikasi sekali pakai, pemindaian pelacak\n• Dua akun, kode dari salinan kedua, notifikasi di jam tangan Anda, aplikasi yang dibisukan, dan riwayat\n• Filter iklan dan pelacak di aplikasi kerja, dengan log; jam internet per aplikasi; cek VPN\n• Pembantu file, aplikasi, dan pemasangan, aturan, link dan tag NFC, kondisi untuk MacroDroid dan Tasker\n• Statistik dan pencapaian, tema, gaya daftar, tampilan sederhana, telur menetas\n• Pemeriksaan kesehatan, halaman bantuan, pencarian di semua setelan\n• Pembaruan dari GitHub dengan sekali ketuk (hanya saat Anda meminta, atau sekali sehari jika Anda mengaktifkannya)\n• Tampilan dan gambar baru, serta 12 bahasa tambahan\n\nPindah dari Shelter asli? Aplikasi Shelter Plus Switcher menyimpan daftar aplikasi kerja Anda terlebih dahulu.\n\nSetelah memperbarui dari versi lama, mulai ulang ponsel sekali: sampai saat itu Android menolak setelan yang terkait kunci.</string>
     <string name="tools_category_backup">Cadangan</string>
     <string name="tools_export">Ekspor setelan Shelter</string>
     <string name="tools_export_desc">Daftar Bekukan Otomatis, grup, sakelar, pembatasan, otomatisasi, dan opsi sinkronisasi, dalam satu file. Tanpa aplikasi dan tanpa data aplikasi.</string>
     <string name="tools_export_done">Tersimpan</string>
     <string name="tools_import">Impor setelan</string>
-    <string name="tools_import_desc">Dari file yang diekspor di sini.</string>
+    <string name="tools_import_desc">Dari file yang diekspor di sini</string>
     <string name="tools_import_invalid">Ini bukan file setelan yang diekspor oleh Shelter.</string>
     <string name="tools_import_confirm">Setelan di file ini menggantikan yang sekarang, termasuk pembatasan pada profil kerja. Kunci pada Shelter dan kunci kerja tidak disentuh.</string>
     <string name="tools_import_button">Impor</string>
+    <plurals name="tools_import_done_n">
+        <item quantity="other">%d setelan diimpor</item>
+    </plurals>
     <string name="tools_export_apps">Ekspor daftar aplikasi kerja</string>
     <string name="tools_export_apps_desc">File teks berisi aplikasi yang Anda pasang di profil kerja, sebagai daftar periksa untuk ponsel baru. Data aplikasi tidak bisa diekspor.</string>
     <string name="tools_category_help">Bantuan</string>
     <string name="tools_notifications">Notifikasi kerja datang terlambat atau tidak sama sekali</string>
-    <string name="tools_notifications_desc">Apa yang perlu diperiksa, dengan pintasan ke layar yang tepat di dalam profil kerja.</string>
+    <string name="tools_notifications_desc">Apa yang perlu diperiksa, dengan pintasan ke layar yang tepat di dalam profil kerja</string>
     <string name="tools_notifications_text">1. Aplikasi yang dibekukan atau dijeda tidak menerima apa pun. Memang itulah gunanya pembekuan.\n\n2. Penghemat baterai: di dalam profil kerja, setiap aplikasi punya setelan baterai sendiri. Setel aplikasi tersebut (dan di Honor juga \"Peluncuran aplikasi\" untuknya) ke tidak dibatasi / kelola secara manual. Tombol di bawah membuka daftar baterai profil kerja.\n\n3. Profil kerja harus aktif: saat aplikasi kerja dijeda dari Setelan Cepat, tidak ada yang berjalan di dalamnya.\n\n4. Beberapa layanan push memerlukan toko aplikasi atau layanan Play juga ada di profil kerja.</string>
     <string name="tools_notifications_battery">Daftar baterai</string>
     <string name="tools_notifications_settings">Setelan kerja</string>
     <string name="tools_watch">Jam tangan pintar dan notifikasi kerja</string>
-    <string name="tools_watch_desc">Mengapa aplikasi jam tangan di dalam profil kerja tidak melihat apa pun, dan apa yang berfungsi sebagai gantinya.</string>
+    <string name="tools_watch_desc">Mengapa aplikasi jam tangan di dalam profil kerja tidak melihat apa pun, dan apa yang berfungsi sebagai gantinya</string>
     <string name="tools_watch_text">Android tidak mengizinkan aplikasi di dalam profil kerja membaca notifikasi. Karena itu, aplikasi jam tangan yang dipasang di sana tidak menampilkan apa pun.\n\nYang berfungsi: simpan aplikasi jam tangan di profil pribadi Anda. Android mengizinkan aplikasi pribadi dengan akses notifikasi melihat notifikasi kerja juga, kecuali \"Jauhkan notifikasi kerja dari aplikasi pribadi\" diaktifkan di Berbagi antarprofil. Biarkan itu nonaktif, dan notifikasi kerja akan sampai ke jam tangan.</string>
     <string name="tools_quiet">Notifikasi Shelter sendiri di profil kerja</string>
-    <string name="tools_quiet_desc">Membuka setelan notifikasi Shelter di dalam profil kerja, tempat notifikasi itu bisa dibisukan atau disembunyikan.</string>
-    <string name="tools_share_log">Bagikan log debug</string>
+    <string name="tools_quiet_desc">Membuka setelan notifikasi Shelter di dalam profil kerja, tempat notifikasi itu bisa dibisukan atau disembunyikan</string>
+    <string name="tools_share_log">Bagikan log Shelter</string>
     <string name="tools_share_log_desc">Mengirim file log Shelter melalui aplikasi pilihan Anda, untuk pemecahan masalah. Log ini berisi nama aplikasi dan apa yang dilakukan Shelter, tidak ada isi dari dalam aplikasi Anda.</string>
     <string name="tools_share_log_empty">Belum ada log.</string>
 
@@ -583,9 +606,10 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     </plurals>
     <string name="manage_storage">Penyimpanan di profil kerja</string>
     <string name="manage_storage_line">Data %1$s, cache %2$s. Aplikasinya sendiri %3$s dan disimpan sekali untuk kedua profil.</string>
+    <string name="manage_storage_line_system">Data %1$s, cache %2$s</string>
     <string name="manage_storage_needs_access">Ketuk agar Shelter bisa membaca ini (memerlukan akses penggunaan di profil kerja).</string>
     <string name="tools_storage">Penyimpanan yang dipakai profil kerja</string>
-    <string name="tools_storage_desc">Total dan per aplikasi.</string>
+    <string name="tools_storage_desc">Total dan per aplikasi</string>
     <string name="tools_storage_total">Data aplikasi kerja: %1$s</string>
     <string name="tools_storage_files">File (gambar, unduhan, dan sejenisnya): %1$s</string>
     <string name="tools_storage_line">data %1$s, cache %2$s</string>
@@ -643,16 +667,19 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
         <item quantity="other">selama %d menit</item>
     </plurals>
     <string name="recipes">Resep siap pakai</string>
-    <string name="recipes_desc">Contoh untuk MacroDroid dan Tasker, langkah demi langkah.</string>
+    <string name="recipes_desc">Contoh untuk MacroDroid dan Tasker, langkah demi langkah</string>
     <string name="recipes_text">Di MacroDroid, Shelter ada di Add action, Applications, \"Tasker / Locale plugin\", Shelter. Di Tasker ada di Plugin, Shelter. Pilih apa yang harus dilakukan Shelter di layar yang terbuka.\n\n1. Bekukan aplikasi kerja saat Anda keluar rumah\nPemicu: Wi-Fi SSID transition, terputus dari jaringan rumah Anda.\nAksi: Shelter, \"Bekukan semua aplikasi kerja\".\n\n2. Cairkan lagi saat Anda kembali\nPemicu: Wi-Fi SSID transition, tersambung ke jaringan rumah Anda.\nAksi: Shelter, \"Cairkan semuanya\".\n\n3. Waktu tidur\nPemicu: Day / time, setiap hari pukul 23.00.\nAksi: Shelter, \"Bekukan daftar Bekukan Otomatis dan kunci\".\n(Shelter juga bisa melakukannya sendiri: Otomatisasi, \"Bekukan setiap hari pukul\".)\n\n4. Aplikasi bank yang hanya aktif saat Anda memakainya\nPemicu: Shortcut launched, atau kotak Setelan Cepat MacroDroid.\nAksi: Shelter, \"Cairkan aplikasi\", pilih aplikasinya, \"selama 15 menit\".\n\n5. Bekukan grup saat baterai lemah\nPemicu: Battery level di bawah 20 %.\nAksi: Shelter, \"Bekukan grup\", pilih grupnya.\n\n6. Sinkronisasi screenshot hanya saat mengisi daya\nPemicu: Power connected. Aksi: Shelter, \"Sinkronisasi screenshot aktif\".\nMakro kedua: Power disconnected, \"Sinkronisasi screenshot nonaktif\".\n\nUntuk semua ini, \"Izinkan aplikasi lain mengontrol Shelter\" harus aktif, dan Shelter memerlukan \"Tampilkan di atas aplikasi lain\" agar bisa bertindak saat tidak ada di layar.</string>
 
     <!-- Shortcuts that survive -->
     <string name="batch_shortcuts">Satu pintasan per aplikasi</string>
     <string name="tools_shortcuts">Pintasan layar utama</string>
-    <string name="tools_shortcuts_desc">Periksa apakah pintasan yang Anda buat masih ada, dan kembalikan yang hilang.</string>
+    <string name="tools_shortcuts_desc">Periksa apakah pintasan yang Anda buat masih ada, dan kembalikan yang hilang</string>
     <string name="tools_shortcuts_none">Shelter belum membuat pintasan apa pun sejak versi ini dipasang. Pintasan yang dibuat mulai sekarang akan diingat di sini.</string>
     <plurals name="tools_shortcuts_all_there">
         <item quantity="other">Semua %d pintasan masih ada di layar utama.</item>
+    </plurals>
+    <plurals name="tools_shortcuts_missing_n">
+        <item quantity="other">%d pintasan ini sudah tidak ada di layar utama:</item>
     </plurals>
     <string name="tools_shortcuts_restore">Kembalikan</string>
     <string name="tools_shortcuts_forget">Lupakan</string>
@@ -662,14 +689,16 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="policy_pick_work_from_personal_desc">Saat aplikasi pribadi meminta Anda memilih file (lampiran, unggahan), pemilih file sistem juga menawarkan file profil kerja di tab \"Kerja\"-nya. Hanya file yang Anda pilih yang diserahkan.</string>
 
     <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
+    <string name="policy_pick_work_from_personal_desc_short">Aplikasi pribadi bisa melampirkan file kerja yang Anda pilih</string>
     <string name="category_sync_to_work">Ke profil kerja</string>
     <string name="sync_to_work_folders">Folder pribadi yang disinkronkan ke profil kerja</string>
-    <string name="sync_to_work_folders_desc">Foto dan video baru di folder yang Anda pilih disalin ke folder yang sama di profil kerja. Memerlukan \"Sinkronkan Screenshot Kerja\" aktif.</string>
-    <string name="sync_to_work_needs_sync">Aktifkan \"Sinkronkan Screenshot Kerja\" terlebih dahulu. Fitur itu menjaga koneksi antara kedua profil yang dipakai di sini.</string>
+    <string name="sync_to_work_folders_desc">Foto dan video baru di folder yang Anda pilih disalin ke folder yang sama di profil kerja. Memerlukan \"Salin screenshot kerja\" aktif.</string>
+    <string name="sync_to_work_needs_sync">Aktifkan \"Salin screenshot kerja\" terlebih dahulu. Fitur itu menjaga koneksi antara kedua profil yang dipakai di sini.</string>
     <string name="sync_to_work_permission">Shelter tidak bisa melihat foto dan video Anda. Izinkan (semuanya, bukan sebagian), lalu coba lagi.</string>
     <string name="sync_to_work_none">Belum ada folder berisi foto atau video di profil pribadi Anda.</string>
     <string name="copy_folder">Salin folder pribadi ke profil kerja</string>
     <string name="copy_folder_desc">Sekali, beserta semua isinya. Misalnya folder cadangan aplikasi chat, agar salinannya di profil kerja bisa memulihkan dari sana.</string>
+    <string name="copy_folder_desc_short">Salin folder sekali, misalnya cadangan aplikasi chat</string>
     <string name="copy_folder_access">Untuk menaruh file di tempat yang sama di profil kerja (%1$s), Shelter memerlukan \"akses ke semua file\" di sana. Tanpa itu, gambar, video, dan musik masuk ke folder biasanya, dan sisanya ke Download/Shelter.</string>
     <string name="copy_folder_give_access">Beri akses</string>
     <string name="copy_folder_anyway">Tetap salin</string>
@@ -678,6 +707,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="access_all_files">Di layar berikutnya, izinkan Shelter (yang berlencana kerja) mengakses semua file.</string>
     <string name="rescue">Salin semua file kerja ke penyimpanan pribadi saya</string>
     <string name="rescue_desc">Gambar, unduhan, dan file lain di profil kerja. Lakukan ini sebelum menghapus profil. Apa yang disimpan aplikasi di dalam dirinya (chat, login) tidak bisa disalin oleh siapa pun.</string>
+    <string name="rescue_desc_short">Foto, unduhan, dan file lain. Lakukan sebelum menghapus profil</string>
     <string name="rescue_first">Salin file keluar dulu</string>
     <string name="rescue_access">Dengan \"akses ke semua file\" di dalam profil kerja, Shelter bisa menyalin setiap file. Tanpa itu, hanya gambar dan video.</string>
     <string name="rescue_media_only">Hanya gambar dan video</string>

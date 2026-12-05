@@ -523,7 +523,7 @@
     <string name="guide_self_permissions">Permisos</string>
     <string name="guide_self_owner">Gestor del perfil de trabajo</string>
     <string name="guide_self_owner_desc">Shelter creó el perfil de trabajo y lo gestiona: ahí puede suspender apps, rechazar permisos y poner reglas. No tiene ese poder en tu perfil personal.</string>
-    <string name="guide_self_owner_desc_short">Shelter gestiona el perfil de trabajo. No controla tus apps personales.</string>
+    <string name="guide_self_owner_desc_short">Shelter gestiona el perfil de trabajo, no tus apps personales.</string>
     <string name="guide_self_source">Cada permiso también aparece, con un comentario, en AndroidManifest.xml, en el código fuente de Shelter Plus en GitHub.</string>
     <string name="guide_perm_on">permitido</string>
     <string name="guide_perm_off">no permitido</string>
