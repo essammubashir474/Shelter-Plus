@@ -31,19 +31,14 @@
    "text": "Android only tells an app with \\\"usage access\\\" how much storage other apps use. On the next screen, pick Shelter (the one with the work badge) and allow it."
   },
   "allow_cross_profile_interaction": {
-   "hash": "4880fb9f8c409a36",
+   "hash": "1a34cb000a934ed8",
    "kind": "string",
-   "text": "Allow Cross-Profile Interaction"
+   "text": "Let its two copies talk to each other"
   },
   "allow_cross_profile_widgets": {
-   "hash": "4b149b3be335089b",
+   "hash": "d6a974a863a95e1f",
    "kind": "string",
-   "text": "Allow Widgets in Main Profile"
-  },
-  "api_frozen": {
-   "hash": "eea745348579bbf3",
-   "kind": "string",
-   "text": "%d apps frozen"
+   "text": "Show its widgets on the personal side"
   },
   "api_no_such_group": {
    "hash": "751538863cedfec7",
@@ -65,15 +60,10 @@
    "kind": "string",
    "text": "Screenshot sync is on"
   },
-  "api_unfrozen": {
-   "hash": "97e241098dd298a0",
-   "kind": "string",
-   "text": "%d apps unfrozen"
-  },
   "apk_install_bundle_needs_shizuku": {
-   "hash": "d89d0c82de578c50",
+   "hash": "b6d303b147fc4a94",
    "kind": "string",
-   "text": "Split APK bundles (.apks, .xapk, .apkm) can only be installed through Shizuku. Start Shizuku and switch on \\\"Clone Apps Using Shizuku\\\" in Shelter\\'s settings."
+   "text": "Split APK bundles (.apks, .xapk, .apkm) can only be installed through Shizuku. Start Shizuku and switch on \\\"Copy apps with Shizuku\\\" in Shelter\\'s settings."
   },
   "apk_install_failed": {
    "hash": "2b9293254fbafd40",
@@ -101,9 +91,9 @@
    "text": "Reading the file…"
   },
   "app_context_menu_title": {
-   "hash": "ac24fa50597f3001",
+   "hash": "82c2b0ce3cbbc5f6",
    "kind": "string",
-   "text": "Operations for %s"
+   "text": "What to do with %s"
   },
   "app_installing": {
    "hash": "6cd754c4f0c84548",
@@ -120,6 +110,11 @@
    "kind": "string",
    "text": "Ask before a shortcut, tile or another app unfreezes or opens a work app. Together with Auto Freeze this works as an app lock: a frozen app cannot be opened any other way."
   },
+  "app_lock_launch_desc_short": {
+   "hash": "00f8932422cfd010",
+   "kind": "string",
+   "text": "Asks for your unlock before a shortcut or tile opens a work app"
+  },
   "app_lock_launch_title": {
    "hash": "9b2d709790518741",
    "kind": "string",
@@ -131,9 +126,9 @@
    "text": "Lock Shelter"
   },
   "app_lock_shelter_desc": {
-   "hash": "cf6db237ec9f7147",
+   "hash": "86165706e2c93b1b",
    "kind": "string",
-   "text": "Ask for your fingerprint, face or screen lock before Shelter opens."
+   "text": "Ask for your fingerprint, face or screen lock before Shelter opens"
   },
   "app_lock_subtitle": {
    "hash": "fb8c255d4e4652fc",
@@ -151,9 +146,22 @@
    "text": "Set a screen lock on the phone first. Shelter uses the phone\\'s own check."
   },
   "auto_freeze": {
-   "hash": "e0943a593fa65b3d",
+   "hash": "64e7384c665a033b",
    "kind": "string",
-   "text": "Auto Freeze"
+   "text": "Auto-freeze"
+  },
+  "auto_freeze_delay_minutes": {
+   "hash": "3eb7c058a3671951",
+   "kind": "plurals",
+   "text": {
+    "one": "%d minute",
+    "other": "%d minutes"
+   }
+  },
+  "auto_freeze_delay_none": {
+   "hash": "9395d13288bd4e08",
+   "kind": "string",
+   "text": "Right away"
   },
   "automation_api": {
    "hash": "c79bd9b42da5fbda",
@@ -176,9 +184,9 @@
    "text": "How to use it from MacroDroid or Tasker"
   },
   "automation_api_help_desc": {
-   "hash": "4660c4d44522a7e4",
+   "hash": "5a013f27ef9059fb",
    "kind": "string",
-   "text": "The list of actions and their parameters."
+   "text": "Each action, and what to fill in for it"
   },
   "automation_api_text": {
    "hash": "717090b06eae8444",
@@ -244,24 +252,24 @@
    "text": "Freeze after a restart"
   },
   "automation_on_boot_desc": {
-   "hash": "85e1f94b1c1b33b1",
+   "hash": "8003d6868f216b8c",
    "kind": "string",
-   "text": "None of this runs after a restart until you open Shelter."
+   "text": "Freezes your apps when the phone starts. Without this, nothing freezes until you open Shelter"
   },
   "automation_schedule_freeze": {
-   "hash": "ea70f84b708124da",
+   "hash": "2cace9b5a33bf7ee",
    "kind": "string",
-   "text": "Freeze every day at"
+   "text": "Freeze every day"
   },
   "automation_schedule_unfreeze": {
-   "hash": "699ffd3e1d06ebfa",
+   "hash": "2c2afa6ecf969fee",
    "kind": "string",
-   "text": "Unfreeze every day at"
+   "text": "Unfreeze every day"
   },
   "automation_scope": {
-   "hash": "aa4725650e2ba10e",
+   "hash": "5f200bdf3503a29a",
    "kind": "string",
-   "text": "Apps the automation acts on"
+   "text": "Which apps freeze"
   },
   "automation_scope_all": {
    "hash": "3ea2134e9e0830a8",
@@ -302,9 +310,9 @@
    "text": "Add to group…"
   },
   "batch_auto_freeze": {
-   "hash": "ab0e936269cc7770",
+   "hash": "e24321daf197a0b8",
    "kind": "string",
-   "text": "Add to Auto Freeze"
+   "text": "Add to auto-freeze"
   },
   "batch_auto_freeze_done": {
    "hash": "3abee87db9e6456b",
@@ -477,14 +485,14 @@
    "text": "Application \\\"%s\\\" cloned successfully"
   },
   "clone_to_main_profile": {
-   "hash": "369fe26b9d3f86f8",
+   "hash": "2ac5bd73eaa8c08c",
    "kind": "string",
-   "text": "Clone to Main Profile"
+   "text": "Copy to the personal side"
   },
   "clone_to_work_profile": {
-   "hash": "4e1967207684478d",
+   "hash": "af752b546315dfa4",
    "kind": "string",
-   "text": "Clone to Shelter (Work Profile)"
+   "text": "Copy to the work profile"
   },
   "command_failed": {
    "hash": "ea8ce1aff7def7d6",
@@ -516,6 +524,11 @@
    "kind": "string",
    "text": "Once, with everything in it. For example the backup folder of a chat app, so that its copy in the work profile can restore from it."
   },
+  "copy_folder_desc_short": {
+   "hash": "556263c4b5a3261f",
+   "kind": "string",
+   "text": "Copy a folder once, for example a chat app\\'s backup"
+  },
   "copy_folder_done": {
    "hash": "ef70bf0b0dfc981f",
    "kind": "string",
@@ -532,24 +545,27 @@
    "text": "Copying…"
   },
   "create_freeze_all_shortcut": {
-   "hash": "468030fc1ed1a9ad",
+   "hash": "cdd05e10c7833c93",
    "kind": "string",
-   "text": "Create Batch Freeze Shortcut"
+   "text": "Add a \\\"Freeze my list\\\" shortcut"
   },
   "create_unfreeze_shortcut": {
-   "hash": "85f97f058bd5142c",
+   "hash": "c0a833973d190249",
    "kind": "string",
-   "text": "Create Unfreeze and/or Launch Shortcut"
+   "text": "Add a home screen shortcut"
   },
   "dashboard_apps": {
    "hash": "17507f2829257212",
    "kind": "string",
    "text": "Apps: %1$d installed in the work profile (including system apps), %2$d frozen, %3$d paused."
   },
-  "dashboard_auto_freeze": {
-   "hash": "f9896891f7df3ad5",
-   "kind": "string",
-   "text": "Auto Freeze list: %1$d apps. Groups: %2$d."
+  "dashboard_auto_freeze_n": {
+   "hash": "509676d88706abab",
+   "kind": "plurals",
+   "text": {
+    "one": "Auto Freeze list: %1$d app. Groups: %2$d.",
+    "other": "Auto Freeze list: %1$d apps. Groups: %2$d."
+   }
   },
   "dashboard_lock_separate": {
    "hash": "9ed9dc407bf9f7e9",
@@ -621,15 +637,20 @@
    "kind": "string",
    "text": "Shows Shelter as \\\"Calculator\\\" with a calculator icon in the launcher. The system\\'s app list still shows its real name, and the shortcuts on the icon are hidden while disguised."
   },
+  "disguise_desc_short": {
+   "hash": "465bdcd8113ec39f",
+   "kind": "string",
+   "text": "Shows Shelter as a calculator on the home screen"
+  },
   "disguise_label": {
    "hash": "a3504bd1d959aa94",
    "kind": "string",
    "text": "Calculator"
   },
   "documents_ui": {
-   "hash": "5419d818d0929967",
+   "hash": "d0a2ffffe96f6cd4",
    "kind": "string",
-   "text": "Open Documents UI"
+   "text": "Open the Files app"
   },
   "essential_browser": {
    "hash": "132e050bcec17189",
@@ -682,9 +703,9 @@
    "text": "Settings"
   },
   "essentials": {
-   "hash": "6bb117978325b63c",
+   "hash": "4d33f3c57f9119a4",
    "kind": "string",
-   "text": "Turn On System Apps"
+   "text": "Turn on built-in apps"
   },
   "essentials_all_on": {
    "hash": "e5ee431e0025c952",
@@ -750,11 +771,6 @@
    "kind": "string",
    "text": "Continue"
   },
-  "format_minutes": {
-   "hash": "d6a08a207e9f6e2c",
-   "kind": "string",
-   "text": "%d min"
-  },
   "fragment_profile_main": {
    "hash": "1a719a687c8b4a89",
    "kind": "string",
@@ -766,9 +782,9 @@
    "text": "Shelter"
   },
   "freeze_all": {
-   "hash": "0be04571cf2c5656",
+   "hash": "24c6a36b5f46bfbc",
    "kind": "string",
-   "text": "Batch Freeze"
+   "text": "Freeze my list"
   },
   "freeze_all_shortcut": {
    "hash": "8516efec76ca8e67",
@@ -786,9 +802,9 @@
    "text": "Freeze"
   },
   "freeze_help": {
-   "hash": "3b430e068a4701b3",
+   "hash": "c9cd8b55dab74c71",
    "kind": "string",
-   "text": "What Freezing Does"
+   "text": "What freezing does"
   },
   "freeze_help_text": {
    "hash": "c638dadb403e9ef6",
@@ -859,9 +875,9 @@
    "text": "There are no groups yet. In the Work tab, long-press an app, select the apps that belong together and choose \\\"Add to group\\\". A group can then be frozen or unfrozen in one go."
   },
   "install_app_to_profile": {
-   "hash": "4986d69e5f03a30f",
+   "hash": "69144613d43a8b98",
    "kind": "string",
-   "text": "Install APK into Shelter"
+   "text": "Install app file in work profile"
   },
   "install_app_to_profile_success": {
    "hash": "7f89404ac6c36e83",
@@ -874,9 +890,9 @@
    "text": "The operation failed: %s"
   },
   "launch": {
-   "hash": "c43a0ba968ef01bc",
+   "hash": "7afe617ee32b2138",
    "kind": "string",
-   "text": "Launch"
+   "text": "Open"
   },
   "launch_app_fail": {
    "hash": "42ec020b9dd5e637",
@@ -947,9 +963,9 @@
    "text": "System app info of the work copy"
   },
   "manage_app_info_desc": {
-   "hash": "3aa45885e9c5eb3f",
+   "hash": "1c67b1c47526cd03",
    "kind": "string",
-   "text": "Storage, battery, permissions and force stop for the copy in the work profile."
+   "text": "Storage, battery, permissions and force stop for the copy in the work profile"
   },
   "manage_autofill": {
    "hash": "2e2956a477dd6c31",
@@ -1007,9 +1023,9 @@
    "text": "Notifications of the work copy"
   },
   "manage_notifications_desc": {
-   "hash": "381427adea1f6834",
+   "hash": "24290d4d1a03b5ed",
    "kind": "string",
-   "text": "Opens the notification settings of the copy in the work profile."
+   "text": "Opens the notification settings of the copy in the work profile"
   },
   "manage_permissions": {
    "hash": "64083a62a1e8834d",
@@ -1020,6 +1036,14 @@
    "hash": "c3658b3cb2e36601",
    "kind": "string",
    "text": "Decide for the app instead of being asked. Android lets Shelter refuse any permission, but not hand out camera, microphone, location or body sensors: those you still allow yourself when the app asks."
+  },
+  "manage_permissions_status_n": {
+   "hash": "26e89f46695eae41",
+   "kind": "plurals",
+   "text": {
+    "one": "%d permission",
+    "other": "%d permissions"
+   }
   },
   "manage_reset": {
    "hash": "d1690799d737230e",
@@ -1104,6 +1128,11 @@
    "kind": "string",
    "text": "Data %1$s, cache %2$s. The app itself is %3$s and is stored once for both profiles."
   },
+  "manage_storage_line_system": {
+   "hash": "25225656b425bdc0",
+   "kind": "string",
+   "text": "Data %1$s, cache %2$s"
+  },
   "manage_storage_needs_access": {
    "hash": "a02524ad39c30b9f",
    "kind": "string",
@@ -1120,9 +1149,9 @@
    "text": "Paused"
   },
   "manage_suspended_desc": {
-   "hash": "90872c8854cf0f75",
+   "hash": "4c009cd0f7e3165d",
    "kind": "string",
-   "text": "The app cannot be opened and stays silent, but keeps its icon, widgets and settings."
+   "text": "The app cannot be opened and stays silent, but keeps its icon, widgets and settings"
   },
   "manage_unavailable": {
    "hash": "e4bdb8b011304f11",
@@ -1135,9 +1164,9 @@
    "text": "Protect from uninstalling"
   },
   "manage_uninstall_blocked_desc": {
-   "hash": "b997c71528e48413",
+   "hash": "98df4b306628e406",
    "kind": "string",
-   "text": "The copy in the work profile cannot be uninstalled until you switch this off."
+   "text": "The copy in the work profile cannot be uninstalled until you switch this off"
   },
   "manage_updates": {
    "hash": "15c970f798c96300",
@@ -1149,10 +1178,20 @@
    "kind": "string",
    "text": "This is the same app as the one in your personal profile, stored once on the phone. When it is updated, both are updated together. Only the data is separate."
   },
+  "manage_updates_shared_short": {
+   "hash": "57a948edb629ae7e",
+   "kind": "string",
+   "text": "The same app as your personal one. Only the data is separate"
+  },
   "manage_updates_work_only": {
    "hash": "8f679676559dd2ff",
    "kind": "string",
    "text": "This app exists only in the work profile. It is updated by the app store inside the work profile, or by installing a newer version into it."
+  },
+  "manage_updates_work_only_short": {
+   "hash": "1470e0c307b39e21",
+   "kind": "string",
+   "text": "Only in the work profile. Its app store there updates it"
   },
   "manage_version": {
    "hash": "62b6ab282d757fd3",
@@ -1165,9 +1204,9 @@
    "text": "Cloning non-system apps to another profile is currently not possible on MIUI. Please clone your system\\'s app store (e.g. <b>Play Store</b>) into the other profile and then install apps from there."
   },
   "move_to_work_profile": {
-   "hash": "446cf0fec69a251c",
+   "hash": "cf0c1fd65a021967",
    "kind": "string",
-   "text": "Move to Work Profile"
+   "text": "Move to the work profile"
   },
   "move_to_work_profile_desc": {
    "hash": "109a162a8feab419",
@@ -1203,9 +1242,9 @@
    }
   },
   "net_block_apps_desc": {
-   "hash": "f361ffa7b39593f0",
+   "hash": "968f346ce13e4723",
    "kind": "string",
-   "text": "Only the apps you pick lose their connection. Uses the same VPN slot."
+   "text": "Only the apps you pick lose their connection. This uses the work VPN, like the ad filter."
   },
   "net_block_notification_desc": {
    "hash": "350ef262fac42184",
@@ -1228,9 +1267,9 @@
    "text": "Data used by work apps"
   },
   "net_data_usage_desc": {
-   "hash": "b416b755f4a598a0",
+   "hash": "2419566096063da6",
    "kind": "string",
-   "text": "Per app, over the last 30 days."
+   "text": "Per app, over the last 30 days"
   },
   "net_data_usage_line": {
    "hash": "b58c46f52cd44f63",
@@ -1283,9 +1322,14 @@
    "text": "Always-on VPN for the work profile"
   },
   "network_always_on_vpn_block": {
-   "hash": "7639c07ae239e3cc",
+   "hash": "d62ef863fae6210f",
    "kind": "string",
-   "text": "Off (the VPN slot is used by Shelter\\'s internet block)"
+   "text": "Off. Shelter\\'s internet block is using it"
+  },
+  "network_always_on_vpn_filter": {
+   "hash": "ba2f856b7cd80729",
+   "kind": "string",
+   "text": "Off. Shelter\\'s ad filter is using it"
   },
   "network_always_on_vpn_off": {
    "hash": "db7072707f37f253",
@@ -1315,20 +1359,25 @@
    "kind": "string",
    "text": "Installed: %s"
   },
+  "network_ca_none": {
+   "hash": "6bc2e58badb809ea",
+   "kind": "string",
+   "text": "No certificates yet"
+  },
   "network_ca_too_large": {
    "hash": "6a3c7c90ae745fa4",
    "kind": "string",
    "text": "That file is too large to be a certificate."
   },
   "network_install_ca": {
-   "hash": "8646cd1832da2215",
+   "hash": "741b1c068e43a912",
    "kind": "string",
-   "text": "Install a CA certificate"
+   "text": "Add a security certificate"
   },
   "network_install_ca_desc": {
-   "hash": "eab1657825cfe593",
+   "hash": "dbae6711486e4812",
    "kind": "string",
-   "text": "Pick a certificate file (PEM or DER). Work apps will then trust it."
+   "text": "Only if your school or work asks for it. Work apps will trust it."
   },
   "network_installed_ca": {
    "hash": "737f19e4d85a8c71",
@@ -1349,6 +1398,16 @@
    "hash": "8813592fec7bd375",
    "kind": "string",
    "text": "Remove all"
+  },
+  "network_remove_all_ca_confirm": {
+   "hash": "97072dc59f618942",
+   "kind": "string",
+   "text": "Work apps will stop trusting them. Apps that need them, such as a work VPN or work email, may stop connecting. To get one back, install its file again."
+  },
+  "network_remove_all_ca_title": {
+   "hash": "775b72d27e50a92e",
+   "kind": "string",
+   "text": "Remove all certificates?"
   },
   "network_vpn_lockdown_no": {
    "hash": "cd239724d8f877bb",
@@ -1371,9 +1430,9 @@
    "text": "VPN settings of the work profile"
   },
   "network_vpn_settings_desc": {
-   "hash": "140cc0b7e1eb78bb",
+   "hash": "ab62746017828949",
    "kind": "string",
-   "text": "Opens the system screen for the work profile."
+   "text": "Opens the system screen for the work profile"
   },
   "next_step_keyboard": {
    "hash": "8dd83c8d03dcb6d5",
@@ -1441,14 +1500,14 @@
    "text": "Payment Service Stub (DO NOT USE)"
   },
   "permission_now_denied": {
-   "hash": "2770d07c04601299",
+   "hash": "353e9ce6133ebced",
    "kind": "string",
-   "text": "not allowed now"
+   "text": "Not allowed now"
   },
   "permission_now_granted": {
-   "hash": "b3012667f28333e7",
+   "hash": "3c236751bc0d268e",
    "kind": "string",
-   "text": "allowed now"
+   "text": "Allowed now"
   },
   "permission_policy": {
    "hash": "529dcd2247fa8263",
@@ -1486,14 +1545,14 @@
    "text": "Always allow"
   },
   "personal_freeze": {
-   "hash": "5ba52d030dcf9af9",
+   "hash": "a628a7853466d1b7",
    "kind": "string",
-   "text": "Freeze Here (Shizuku)"
+   "text": "Freeze here (Shizuku)"
   },
   "personal_unfreeze": {
-   "hash": "01a96a4a5dc43d9a",
+   "hash": "cfbb16774d245736",
    "kind": "string",
-   "text": "Unfreeze Here (Shizuku)"
+   "text": "Unfreeze here (Shizuku)"
   },
   "plugin_choose_action": {
    "hash": "32d85f5489467f6a",
@@ -1619,9 +1678,9 @@
    "text": "Allow Bluetooth sharing from work apps"
   },
   "policy_allow_bluetooth_sharing_desc": {
-   "hash": "71aeece6ce2bc8c3",
+   "hash": "6a25982bc9be7f70",
    "kind": "string",
-   "text": "Android blocks this in a work profile unless it is allowed here."
+   "text": "Android blocks this in a work profile unless it is allowed here"
   },
   "policy_backup_service": {
    "hash": "a9a22079399ff7b5",
@@ -1633,15 +1692,20 @@
    "kind": "string",
    "text": "Android keeps its backup switched off in a profile like this. Whether anything is backed up after switching it on depends on the backup service of your phone."
   },
+  "policy_backup_service_desc_short": {
+   "hash": "043ee10b9a8c33e4",
+   "kind": "string",
+   "text": "Lets Android back up work apps, if your phone supports it"
+  },
   "policy_block_add_accounts": {
    "hash": "86b4808e5a878f74",
    "kind": "string",
    "text": "Block adding accounts"
   },
   "policy_block_add_accounts_desc": {
-   "hash": "d8e67c2acf85c1f0",
+   "hash": "8a4cf6864bc6095c",
    "kind": "string",
-   "text": "No account can be added to or removed from the work profile."
+   "text": "No account can be added to or removed from the work profile"
   },
   "policy_block_caller_id": {
    "hash": "8b03c3fc278bacaf",
@@ -1649,9 +1713,9 @@
    "text": "Hide work contacts from caller ID"
   },
   "policy_block_caller_id_desc": {
-   "hash": "7897dea27c864575",
+   "hash": "6e620d83610d71e6",
    "kind": "string",
-   "text": "Incoming calls no longer show names stored only in the work profile."
+   "text": "Incoming calls no longer show names stored only in the work profile"
   },
   "policy_block_camera": {
    "hash": "78541d1efb41f920",
@@ -1659,9 +1723,9 @@
    "text": "Switch off the camera"
   },
   "policy_block_camera_desc": {
-   "hash": "2dda805d1a714d62",
+   "hash": "6df7649270527e4a",
    "kind": "string",
-   "text": "No work app can use the camera."
+   "text": "No work app can use the camera"
   },
   "policy_block_clipboard_out": {
    "hash": "463f656a1cce11e5",
@@ -1673,15 +1737,20 @@
    "kind": "string",
    "text": "What you copy in a work app can no longer be pasted in a personal app. Copying from personal to work keeps working."
   },
+  "policy_block_clipboard_out_desc_short": {
+   "hash": "51de7cd441738fa5",
+   "kind": "string",
+   "text": "Text copied in work apps cannot be pasted in personal apps"
+  },
   "policy_block_install_apps": {
    "hash": "3ca3e206a87e0a6d",
    "kind": "string",
    "text": "Block installing apps"
   },
   "policy_block_install_apps_desc": {
-   "hash": "326ba43a354bab2f",
+   "hash": "c217ef89e7254397",
    "kind": "string",
-   "text": "Nothing can be installed or cloned into the work profile until you switch this off."
+   "text": "Nothing can be installed or cloned into the work profile until you switch this off"
   },
   "policy_block_location": {
    "hash": "4dc15bb532d46c92",
@@ -1689,9 +1758,9 @@
    "text": "Switch off location"
   },
   "policy_block_location_desc": {
-   "hash": "1dbe5b47f3d15980",
+   "hash": "3ba98ca881da3e81",
    "kind": "string",
-   "text": "No work app can read your location."
+   "text": "No work app can read your location"
   },
   "policy_block_notification_listeners": {
    "hash": "05b6fbfd7ae24932",
@@ -1699,9 +1768,9 @@
    "text": "Keep work notifications from personal apps"
   },
   "policy_block_notification_listeners_desc": {
-   "hash": "698a87b5780aba84",
+   "hash": "076f3d2981f3b10a",
    "kind": "string",
-   "text": "Personal apps with notification access (watch apps, for example) no longer see work notifications."
+   "text": "Personal apps with notification access (watch apps, for example) no longer see work notifications"
   },
   "policy_block_printing": {
    "hash": "afa0fc9315452e3c",
@@ -1718,15 +1787,20 @@
    "kind": "string",
    "text": "Work apps cannot be captured or recorded. This also stops the screenshot sync, since there is nothing to sync."
   },
+  "policy_block_screenshots_desc_short": {
+   "hash": "b7c6c7e50ae1f4ac",
+   "kind": "string",
+   "text": "Screenshots and screen recording cannot show work apps"
+  },
   "policy_block_uninstall_apps": {
    "hash": "f4e464a89a15c67d",
    "kind": "string",
    "text": "Block uninstalling apps"
   },
   "policy_block_uninstall_apps_desc": {
-   "hash": "7fa540a0ae588be0",
+   "hash": "8753e8819fc1887d",
    "kind": "string",
-   "text": "No app can be removed from the work profile until you switch this off."
+   "text": "No app can be removed from the work profile until you switch this off"
   },
   "policy_block_unknown_sources": {
    "hash": "6b8c5aece9e88a4a",
@@ -1744,14 +1818,14 @@
    "text": "Hide work notification content on the lock screen"
   },
   "policy_hide_lockscreen_notifications_desc": {
-   "hash": "42ef81e242813c05",
+   "hash": "1656e956280a0ade",
    "kind": "string",
-   "text": "The lock screen shows that something arrived, not what it says."
+   "text": "The lock screen shows that something arrived, not what it says"
   },
   "policy_links_other_desc": {
-   "hash": "7f1040dc228b1703",
+   "hash": "0385cb28a5b11c89",
    "kind": "string",
-   "text": "Addresses, e-mail addresses, phone numbers and text message links."
+   "text": "Addresses, email addresses, phone numbers and text message links"
   },
   "policy_links_personal_to_work_other": {
    "hash": "5c498259234338cf",
@@ -1773,6 +1847,11 @@
    "kind": "string",
    "text": "A web link tapped in a work app can open in a personal browser. Android only offers this while the work profile has no browser of its own."
   },
+  "policy_links_work_to_personal_web_desc_short": {
+   "hash": "10d426bf945ea0e5",
+   "kind": "string",
+   "text": "Links in work apps can open in your personal browser"
+  },
   "policy_pick_work_from_personal": {
    "hash": "6e2025053992ee9f",
    "kind": "string",
@@ -1782,6 +1861,11 @@
    "hash": "826b3600cf125bc3",
    "kind": "string",
    "text": "When a personal app asks you to choose a file (attach, upload), the system\\'s file picker also offers the files of the work profile under its \\\"Work\\\" tab. Only the file you pick is handed over."
+  },
+  "policy_pick_work_from_personal_desc_short": {
+   "hash": "1acebabec20da1d7",
+   "kind": "string",
+   "text": "Personal apps can attach a work file you pick"
   },
   "policy_share_personal_to_work": {
    "hash": "ae8f10f5e71a6baf",
@@ -1793,20 +1877,30 @@
    "kind": "string",
    "text": "Work apps appear in the share menu of personal apps. When off, work apps also can no longer pick files that belong to personal apps."
   },
+  "policy_share_personal_to_work_desc_short": {
+   "hash": "150289d2abc4de67",
+   "kind": "string",
+   "text": "Work apps show up when you share from personal apps"
+  },
   "policy_share_work_to_personal": {
    "hash": "d2b95d90b5a71d30",
    "kind": "string",
    "text": "Work apps can share to personal apps"
   },
   "policy_share_work_to_personal_desc": {
-   "hash": "0af5d0ae835d7bc0",
+   "hash": "297f72e763a991c3",
    "kind": "string",
-   "text": "Personal apps appear in the share menu of work apps."
+   "text": "Personal apps appear in the share menu of work apps"
+  },
+  "privacy_lead": {
+   "hash": "ba3b01c727d12b1f",
+   "kind": "string",
+   "text": "Choose what work apps may use."
   },
   "provision_finished": {
-   "hash": "ea9828458e5b8942",
+   "hash": "83576dfdb0bf2036",
    "kind": "string",
-   "text": "Shelter setup complete. Now restarting Shelter. If Shelter didn\\'t start automatically, you may launch it again from your launcher."
+   "text": "Your work profile is ready. If Shelter Plus does not open by itself, open it from your home screen."
   },
   "recipes": {
    "hash": "2aea182e5d36b09a",
@@ -1814,9 +1908,9 @@
    "text": "Ready-made recipes"
   },
   "recipes_desc": {
-   "hash": "e4be9499dd0ddcf4",
+   "hash": "848f1fd37e5047f5",
    "kind": "string",
-   "text": "Examples for MacroDroid and Tasker, step by step."
+   "text": "Examples for MacroDroid and Tasker, step by step"
   },
   "recipes_text": {
    "hash": "2d6c7b499289b899",
@@ -1852,6 +1946,11 @@
    "hash": "5eff6f9ed665d0f5",
    "kind": "string",
    "text": "Pictures, downloads and other files of the work profile. Do this before deleting the profile. What apps keep inside themselves (chats, logins) cannot be copied by anyone."
+  },
+  "rescue_desc_short": {
+   "hash": "e4916135b0b94673",
+   "kind": "string",
+   "text": "Photos, downloads and other files. Do this before deleting the profile"
   },
   "rescue_done": {
    "hash": "cfd17d4c4819b459",
@@ -1914,9 +2013,9 @@
    "text": "Continue"
   },
   "security_delete_profile_desc": {
-   "hash": "03c91e90ddcced85",
+   "hash": "750f62922c107229",
    "kind": "string",
-   "text": "Removes the profile with every app and file inside it."
+   "text": "Removes the profile with every app and file inside it"
   },
   "security_delete_profile_files": {
    "hash": "d1119aa13127305c",
@@ -1932,6 +2031,11 @@
    "hash": "8858c406eeb3213b",
    "kind": "string",
    "text": "Delete it"
+  },
+  "security_lead": {
+   "hash": "0f348f6cf801eb12",
+   "kind": "string",
+   "text": "Lock work apps and protect the work profile."
   },
   "security_lock_now": {
    "hash": "a25d73b4bac7d452",
@@ -1959,9 +2063,9 @@
    "text": "Rename the work profile"
   },
   "security_rename_profile_desc": {
-   "hash": "b8d01280bc978003",
+   "hash": "87b5bc0fe52c26e3",
    "kind": "string",
-   "text": "The name Android shows for it in settings."
+   "text": "The name Android shows for it in settings"
   },
   "security_rename_profile_hint": {
    "hash": "1e168da1b9b8be9e",
@@ -1979,19 +2083,22 @@
    "text": "Give the work profile its own lock"
   },
   "security_set_work_lock_desc": {
-   "hash": "ebec037a8ea54921",
+   "hash": "971ad03615e4eef1",
    "kind": "string",
-   "text": "Opens the system screen where you choose a separate PIN, pattern or password for work apps."
+   "text": "Opens the system screen where you choose a separate PIN, pattern or password for work apps"
   },
   "security_wipe_after_failures": {
    "hash": "c0347df6402e584f",
    "kind": "string",
    "text": "Delete the work profile after wrong unlock attempts"
   },
-  "security_wipe_after_n": {
-   "hash": "328d1a5bb015cd05",
-   "kind": "string",
-   "text": "After %d wrong attempts on the work lock"
+  "security_wipe_after_tries": {
+   "hash": "07f9a4490728fc10",
+   "kind": "plurals",
+   "text": {
+    "one": "After %d wrong attempt on the work lock",
+    "other": "After %d wrong attempts on the work lock"
+   }
   },
   "security_wipe_never": {
    "hash": "d5b5e6a15182c486",
@@ -2019,9 +2126,9 @@
    "text": "Freeze Now"
   },
   "service_auto_freeze_title": {
-   "hash": "a07162dd539f411f",
+   "hash": "0738b0d461906de3",
    "kind": "string",
-   "text": "Auto-freeze pending"
+   "text": "Auto Freeze pending"
   },
   "service_desc": {
    "hash": "5f042e751827cbad",
@@ -2044,14 +2151,14 @@
    "text": "About"
   },
   "settings_auto_freeze_delay": {
-   "hash": "cde65b8c4b77a088",
+   "hash": "cd141816ed7e3464",
    "kind": "string",
-   "text": "Auto Freeze Delay"
+   "text": "Wait before Auto Freeze"
   },
   "settings_auto_freeze_service": {
-   "hash": "2d1059866efa4cf6",
+   "hash": "bcb9d2c8eb710573",
    "kind": "string",
-   "text": "Auto Freeze Service"
+   "text": "Auto Freeze when the screen locks"
   },
   "settings_auto_freeze_service_desc": {
    "hash": "72e93de5055a6c81",
@@ -2059,9 +2166,9 @@
    "text": "When the screen is locked, automatically freeze apps launched from \\\"Unfreeze & Launch Shortcut\\\"."
   },
   "settings_block_contacts_searching": {
-   "hash": "4e7158b7f00e5724",
+   "hash": "f0ef63b36423e46c",
    "kind": "string",
-   "text": "Block Contacts Searching"
+   "text": "Hide work contacts from personal apps"
   },
   "settings_block_contacts_searching_desc": {
    "hash": "c25e90f565367971",
@@ -2069,9 +2176,14 @@
    "text": "Deny access from main profile to contacts inside work profile."
   },
   "settings_bug_report": {
-   "hash": "89ef6399e0afc232",
+   "hash": "519acc0616023cad",
    "kind": "string",
-   "text": "Bug Report / Issue Tracker"
+   "text": "Report a problem"
+  },
+  "settings_bug_report_desc": {
+   "hash": "4e55f5650d52bf58",
+   "kind": "string",
+   "text": "Tell us what went wrong"
   },
   "settings_cross_profile_file_chooser": {
    "hash": "0baa56850182afff",
@@ -2089,24 +2201,34 @@
    "text": "Support Shelter Plus"
   },
   "settings_dont_freeze_foreground": {
-   "hash": "77171c837a64dde1",
+   "hash": "95bd373374027046",
    "kind": "string",
-   "text": "Skip Foreground Apps"
+   "text": "Leave apps on screen alone"
   },
   "settings_dont_freeze_foreground_desc": {
-   "hash": "7c635cd12c4f809f",
+   "hash": "c5c27869e20e028c",
    "kind": "string",
-   "text": "Do NOT freeze foreground apps (with visible activity) when you lock your screen. This can be useful for apps like music players, but you\\'ll need to manually freeze them through \\\"Batch Freeze Shortcut\\\" afterwards."
+   "text": "Do NOT freeze foreground apps (with visible activity) when you lock your screen. This can be useful for apps like music players, but you\\'ll need to manually freeze them through the \\\"Freeze my list\\\" shortcut afterwards."
   },
   "settings_fork": {
    "hash": "a91c2acb807971d8",
    "kind": "string",
    "text": "Shelter Plus by Essam"
   },
+  "settings_fork_desc": {
+   "hash": "835f96bc17f190d3",
+   "kind": "string",
+   "text": "This app\\'s code, on GitHub"
+  },
   "settings_interaction": {
    "hash": "76287a9f6a2c8c93",
    "kind": "string",
    "text": "Interaction"
+  },
+  "settings_needs_auto_freeze": {
+   "hash": "5de0a0984107d36d",
+   "kind": "string",
+   "text": "Turn on Auto Freeze first"
   },
   "settings_original_project": {
    "hash": "13b0b68d3cc02521",
@@ -2124,14 +2246,14 @@
    "text": "Freeze on a schedule, after a restart or when the screen has been off; tiles, shortcuts and control from other apps."
   },
   "settings_page_network": {
-   "hash": "1e4a20e7a4cb5b23",
+   "hash": "e44f28b27bb823ff",
    "kind": "string",
-   "text": "Network"
+   "text": "Internet and ads"
   },
   "settings_page_network_desc": {
-   "hash": "704e0a6def9a0329",
+   "hash": "7f7d022d0853fd66",
    "kind": "string",
-   "text": "Always-on VPN, certificates"
+   "text": "Ad filter, internet for work apps, VPN"
   },
   "settings_page_privacy": {
    "hash": "26c125325e79bcca",
@@ -2173,10 +2295,20 @@
    "kind": "string",
    "text": "What is set up, export and import of Shelter\\'s settings, and help for late notifications."
   },
-  "settings_payment_stub": {
-   "hash": "da17730c136b73a2",
+  "settings_patreon": {
+   "hash": "d4214b3531e821cc",
    "kind": "string",
-   "text": "Payment Service Stub"
+   "text": "Patreon of the original author"
+  },
+  "settings_patreon_desc": {
+   "hash": "1234132680edf596",
+   "kind": "string",
+   "text": "Support Peter Cai, who made Shelter"
+  },
+  "settings_payment_stub": {
+   "hash": "58e4304042be7d95",
+   "kind": "string",
+   "text": "Tap to pay with a work app"
   },
   "settings_payment_stub_desc": {
    "hash": "30532e28f6cbac45",
@@ -2189,9 +2321,9 @@
    "text": "This settings screen is not available on your device."
   },
   "settings_screenshot_sync": {
-   "hash": "1bc6276f9dd79de1",
+   "hash": "7e8a1d29701b4021",
    "kind": "string",
-   "text": "Sync Work Screenshots"
+   "text": "Copy work screenshots"
   },
   "settings_screenshot_sync_desc": {
    "hash": "b6d290dc8a46a2c6",
@@ -2204,9 +2336,9 @@
    "text": "Services"
   },
   "settings_shizuku_clone": {
-   "hash": "f0b72934ea5d1496",
+   "hash": "9e4b3627b390e667",
    "kind": "string",
-   "text": "Clone Apps Using Shizuku"
+   "text": "Copy apps with Shizuku"
   },
   "settings_shizuku_clone_desc": {
    "hash": "d2bbe1d3d6738dc1",
@@ -2218,10 +2350,20 @@
    "kind": "string",
    "text": "Source Code"
   },
+  "settings_source_code_desc": {
+   "hash": "a90c5d951e6fa9f3",
+   "kind": "string",
+   "text": "The app Shelter Plus is built on"
+  },
   "settings_translate": {
    "hash": "7c89d3e479c64758",
    "kind": "string",
    "text": "Translate"
+  },
+  "settings_translate_desc": {
+   "hash": "d3b5796764268ed8",
+   "kind": "string",
+   "text": "Fix the text in your language"
   },
   "settings_version": {
    "hash": "c2acfd0f5c3a9b8f",
@@ -2274,44 +2416,44 @@
    "text": "Setting it up by hand"
   },
   "setup_wizard_action_required": {
-   "hash": "347ae5bcc4120485",
+   "hash": "5e08c1d36bbb8498",
    "kind": "string",
-   "text": "Action required"
+   "text": "One more step"
   },
   "setup_wizard_action_required_text": {
-   "hash": "c32154cdb304f469",
+   "hash": "c3d76ad17d14f59b",
    "kind": "string",
-   "text": "You should now be seeing a notification from Shelter. <b>Please click on that notification</b> to finish the setup process.\\n\\nIf you do not see the notification, make sure your device is not in Do Not Disturb mode and try pulling down the notification center.\\n\\nTo reset Shelter and start over, you can clear the data of Shelter in Settings."
+   "text": "Shelter Plus has put a notification on your phone. Tap it to finish the set-up.\\n\\nNo notification? Check that Do Not Disturb is off, and pull down the notification panel.\\n\\nTo start over, clear the storage of Shelter Plus in the phone\\'s Settings."
   },
   "setup_wizard_compatibility": {
-   "hash": "c44717e88c2366cc",
+   "hash": "530e8d14e2d57cba",
    "kind": "string",
-   "text": "Compatibility"
+   "text": "Will it work on my phone?"
   },
   "setup_wizard_compatibility_text": {
-   "hash": "61aa44f5d7ab754e",
+   "hash": "8c1113f4972f65c7",
    "kind": "string",
-   "text": "Shelter is developed and tested on AOSP-like Android derivatives. This includes AOSP (Android Open Source Project), Google Android (on Pixels), and <b>most AOSP-based open-source custom ROMs</b> such as LineageOS. If your phone is running one of the Android derivatives listed above, then congratulations! Shelter is probably going to work correctly on your device.\\n\\nSome device vendors introduce very invasive customizations into the Android code base, resulting in conflicts, incompatibility and unexpected behavior. Some custom ROMs can also introduce compatibility-breaking changes, but generally these are rarer occurrences compared to phone vendor-introduced incompatibilities.\\n\\nShelter is merely an interface into the Work Profile feature provided by the system. If the feature provided by the system is broken or non-standard, <b>Shelter could not magically resolve the issue on its own</b>. If you are currently using a vendor-modified Android version that is known to break Work Profiles, <b>you have been warned</b>. You may proceed anyway, but there is no guarantee that Shelter would behave correctly under these circumstances."
+   "text": "Shelter Plus uses the work profile that is built into Android. It works best on phones that keep Android as it is, such as Pixel phones.\\n\\nSome phone makers change Android. Then some things may not work, and Shelter Plus cannot fix that. If something does not work, please tell us."
   },
   "setup_wizard_failed": {
-   "hash": "182104d24d062cd5",
+   "hash": "599046c6b195bf13",
    "kind": "string",
-   "text": "Setup failed"
+   "text": "The set-up did not work"
   },
   "setup_wizard_failed_text": {
-   "hash": "390d423c84344581",
+   "hash": "f910bb6759fa2e81",
    "kind": "string",
-   "text": "We regret to inform you that we were not able to set up Shelter for you.\\n\\nIf your device already had a Work Profile, either from a previous installation of Shelter or from another application, you will have to remove that profile in Settings -> Account before Shelter can proceed.\\n\\nOtherwise, if you did not cancel the setup manually, then the reason for the failure is most commonly due to a heavily modified system, or a conflict between Shelter and other Work Profile managers. Unfortunately, there is not much that we could do about this.\\n\\nClick \\\"Next\\\" to exit."
+   "text": "Shelter Plus could not create the work profile.\\n\\nDoes your phone have a work profile already, from another app or an earlier install? Remove it first, in the phone\\'s Settings under Accounts.\\n\\nOtherwise the phone itself may block work profiles, or another app that manages work profiles may be in the way.\\n\\nTap Next to close."
   },
   "setup_wizard_permissions": {
-   "hash": "9758f7d0c9403110",
+   "hash": "bc2a00d737953aa8",
    "kind": "string",
-   "text": "A word on permissions"
+   "text": "What Shelter Plus may do"
   },
   "setup_wizard_permissions_text": {
-   "hash": "16df2868d0a6cdf5",
+   "hash": "12a8f4feaa8e8f4c",
    "kind": "string",
-   "text": "By default, Shelter will not ask for any individual permissions. However, once you proceed with the setup process, Shelter will try to set up a Work Profile and hence become the <b>profile manager</b> of said profile.\\n\\nThis will grant Shelter an extensive list of permissions inside the profile, comparable to that of a Device Admin, albeit confined to the profile. Being the profile manager is necessary for most of Shelter\\'s functionality.\\n\\nSome advanced features of Shelter may require more permissions <b>outside</b> the Work Profile. When needed, Shelter will ask for those permissions separately when you enable the corresponding features."
+   "text": "Shelter Plus becomes the manager of the work profile. Inside the work profile, it can install, freeze and set up apps.\\n\\nIt gets no extra rights over your own apps. A few extra features need more permissions. Shelter Plus asks for each one when you switch that feature on."
   },
   "setup_wizard_please_wait": {
    "hash": "96e49084e5308c97",
@@ -2319,29 +2461,34 @@
    "text": "Please wait…"
   },
   "setup_wizard_please_wait_text": {
-   "hash": "6409369e23845190",
+   "hash": "a19246ff070f53b6",
    "kind": "string",
-   "text": "We are trying to initialize Work Profile and set up Shelter on your device."
+   "text": "Setting up the work profile. This can take a minute."
   },
   "setup_wizard_ready": {
-   "hash": "bc04c18535cde00e",
+   "hash": "0af50afcb9d7f3b9",
    "kind": "string",
-   "text": "Ready?"
+   "text": "Ready to start"
   },
   "setup_wizard_ready_text": {
-   "hash": "c5a6c8e15f747baa",
+   "hash": "e9b7c8f62a35c841",
    "kind": "string",
-   "text": "We are now ready to set up Shelter for you. If your device is running Android 7 or lower, please first ensure that your device is <b>not</b> in Do Not Disturb mode, because you will need to <b>click on a notification</b> later to finalize the setup process.\\n\\nWhen you are ready, click on \\\"Next\\\" to begin the setup process."
+   "text": "Shelter Plus will now create the work profile. This can take a minute.\\n\\nOn Android 7, turn off Do Not Disturb first. At the end you need to tap a notification.\\n\\nTap Next to start."
   },
   "setup_wizard_welcome": {
-   "hash": "5c40d491ec711abe",
+   "hash": "b813b4967035de20",
    "kind": "string",
-   "text": "Welcome to Shelter"
+   "text": "Welcome to Shelter Plus"
   },
   "setup_wizard_welcome_text": {
-   "hash": "1434c59b2021abcb",
+   "hash": "bcf2df83a415a002",
    "kind": "string",
-   "text": "Shelter is an application to help you run other applications in an isolated profile. It does so by making use of the <b>Work Profile</b> feature of Android.\\n\\nClick \\\"Next\\\", and we will provide you with more information about Shelter, and guide you through the setup process.\\n\\nWe suggest that you read through all of the following pages carefully."
+   "text": "Shelter Plus puts a separate work profile on your phone. Apps you copy there run apart from your own apps. You can switch them off whenever you like.\\n\\nThe next pages say what happens. Then Shelter Plus sets up the work profile for you."
+  },
+  "sharing_lead": {
+   "hash": "d8216bfe64181bfe",
+   "kind": "string",
+   "text": "Choose what work and personal apps may share."
   },
   "shizuku_clone_failed": {
    "hash": "cd089fddaf836011",
@@ -2389,9 +2536,9 @@
    "text": "Freeze and lock"
   },
   "show_all": {
-   "hash": "a1277102593d5395",
+   "hash": "8b2ac169497e1b32",
    "kind": "string",
-   "text": "Show All Apps"
+   "text": "Show all apps"
   },
   "show_all_warning": {
    "hash": "a890a7c1d878d239",
@@ -2439,9 +2586,9 @@
    "text": "Allow Shelter to display over other apps in the work profile. On the next screen, pick Shelter (the one with the work badge) and switch it on."
   },
   "sort_filter": {
-   "hash": "1506e2d6b48124f5",
+   "hash": "b6e6b4999bc4eaa4",
    "kind": "string",
-   "text": "Sort and Filter"
+   "text": "Sort and filter"
   },
   "sort_modes": {
    "hash": "5a5b8f473c2da53b",
@@ -2469,9 +2616,9 @@
    "text": "Keep only one copy"
   },
   "sync_delete_desc": {
-   "hash": "2892a216546a2f5c",
+   "hash": "da597567b8dc34bc",
    "kind": "string",
-   "text": "Remove the copy in the work profile once it has arrived in your personal profile."
+   "text": "Remove the copy in the work profile once it has arrived in your personal profile"
   },
   "sync_delete_needs_access": {
    "hash": "56b0dd979f4a2266",
@@ -2489,9 +2636,9 @@
    "text": "More folders to sync"
   },
   "sync_folders_desc": {
-   "hash": "4d34eca5c6813e8e",
+   "hash": "bf96db4eafcc2b3f",
    "kind": "string",
-   "text": "New photos and videos in the folders you pick are copied to the same folder of your personal profile."
+   "text": "New photos and videos in the folders you pick are copied to the same folder of your personal profile"
   },
   "sync_folders_none": {
    "hash": "6bf47dd3863e0ff3",
@@ -2504,9 +2651,14 @@
    "text": "Sync screen recordings too"
   },
   "sync_recordings_desc": {
-   "hash": "56c5f06b55ba3bdd",
+   "hash": "d0ba45fc01ace765",
    "kind": "string",
-   "text": "Screen recordings made inside work apps are copied to the same folder of your personal profile, like screenshots. Needs \\\"Sync Work Screenshots\\\" to be on."
+   "text": "Screen recordings made inside work apps are copied to the same folder of your personal profile, like screenshots. Needs \\\"Copy work screenshots\\\" to be on."
+  },
+  "sync_recordings_desc_short": {
+   "hash": "15c7d750e556a099",
+   "kind": "string",
+   "text": "Also copies screen recordings. Needs \\\"Copy work screenshots\\\" on"
   },
   "sync_to_work_folders": {
    "hash": "6da057f559155720",
@@ -2514,14 +2666,14 @@
    "text": "Personal folders synced into the work profile"
   },
   "sync_to_work_folders_desc": {
-   "hash": "e9e6c51d797ded34",
+   "hash": "6b20c6fb81b4588f",
    "kind": "string",
-   "text": "New photos and videos in the folders you pick are copied to the same folder of the work profile. Needs \\\"Sync Work Screenshots\\\" to be on."
+   "text": "New photos and videos in the folders you pick are copied to the same folder of the work profile. Needs \\\"Copy work screenshots\\\" to be on."
   },
   "sync_to_work_needs_sync": {
-   "hash": "5cd47e10ac183f11",
+   "hash": "778fe385715b0f28",
    "kind": "string",
-   "text": "Switch on \\\"Sync Work Screenshots\\\" first. It keeps the connection between the two profiles that this uses."
+   "text": "Switch on \\\"Copy work screenshots\\\" first. It keeps the connection between the two profiles that this uses."
   },
   "sync_to_work_none": {
    "hash": "73cf3498ff6f5233",
@@ -2589,9 +2741,9 @@
    "text": "The work profile at a glance"
   },
   "tools_dashboard_desc": {
-   "hash": "6967c4dad57d79f4",
+   "hash": "552609d6827ed675",
    "kind": "string",
-   "text": "Apps, lock, restrictions, network and sync."
+   "text": "Apps, lock, restrictions, network and sync"
   },
   "tools_export": {
    "hash": "b515d2b092398685",
@@ -2634,19 +2786,27 @@
    "text": "The settings in this file replace the current ones, including the restrictions on the work profile. The locks on Shelter and the work lock are not touched."
   },
   "tools_import_desc": {
-   "hash": "3a2d37cacd278c8f",
+   "hash": "7c39ae8c87738ade",
    "kind": "string",
-   "text": "From a file exported here."
+   "text": "From a file exported here"
   },
-  "tools_import_done": {
-   "hash": "d7e45592b1bbaa8b",
-   "kind": "string",
-   "text": "%d settings imported"
+  "tools_import_done_n": {
+   "hash": "37f24e83f752b0a0",
+   "kind": "plurals",
+   "text": {
+    "one": "%d setting imported",
+    "other": "%d settings imported"
+   }
   },
   "tools_import_invalid": {
    "hash": "c765df5e0ac2160b",
    "kind": "string",
    "text": "This is not a settings file exported by Shelter."
+  },
+  "tools_lead": {
+   "hash": "50d7d8dbc9dd69f3",
+   "kind": "string",
+   "text": "Check your setup, save your settings, and get help."
   },
   "tools_notifications": {
    "hash": "8fa5c65b22be360b",
@@ -2659,9 +2819,9 @@
    "text": "Battery list"
   },
   "tools_notifications_desc": {
-   "hash": "39774fe1b8503065",
+   "hash": "dae3473c02307794",
    "kind": "string",
-   "text": "What to check, with shortcuts to the right screens inside the work profile."
+   "text": "What to check, with shortcuts to the right screens inside the work profile"
   },
   "tools_notifications_settings": {
    "hash": "e5274842405ee998",
@@ -2679,14 +2839,14 @@
    "text": "Shelter\\'s own notifications in the work profile"
   },
   "tools_quiet_desc": {
-   "hash": "b6227b6b0b419fff",
+   "hash": "530cd6adaabe0f8e",
    "kind": "string",
-   "text": "Opens the notification settings of Shelter inside the work profile, where they can be silenced or hidden."
+   "text": "Opens the notification settings of Shelter inside the work profile, where they can be silenced or hidden"
   },
   "tools_share_log": {
-   "hash": "e1e05f7a3d3e39b8",
+   "hash": "c581c95fe4523daa",
    "kind": "string",
-   "text": "Share the debug log"
+   "text": "Share Shelter\\'s log"
   },
   "tools_share_log_desc": {
    "hash": "554b6fec86f48dbe",
@@ -2712,19 +2872,22 @@
    }
   },
   "tools_shortcuts_desc": {
-   "hash": "be78eb7449b938c6",
+   "hash": "5c0b0b77e195fe4c",
    "kind": "string",
-   "text": "Check whether the shortcuts you made are still there, and put back the missing ones."
+   "text": "Check whether the shortcuts you made are still there, and put back the missing ones"
   },
   "tools_shortcuts_forget": {
    "hash": "6e5c3deba6155bcb",
    "kind": "string",
    "text": "Forget them"
   },
-  "tools_shortcuts_missing": {
-   "hash": "f44f99f32eaf40ac",
-   "kind": "string",
-   "text": "%1$d of your %2$d shortcuts are no longer on the home screen:"
+  "tools_shortcuts_missing_n": {
+   "hash": "6c44301b26d39f1b",
+   "kind": "plurals",
+   "text": {
+    "one": "This shortcut is no longer on the home screen:",
+    "other": "These %d shortcuts are no longer on the home screen:"
+   }
   },
   "tools_shortcuts_none": {
    "hash": "94d11acdcccdf365",
@@ -2742,9 +2905,9 @@
    "text": "Storage used by the work profile"
   },
   "tools_storage_desc": {
-   "hash": "8927f8f0cdba11f2",
+   "hash": "dcddb81468b332d6",
    "kind": "string",
-   "text": "In total and per app."
+   "text": "In total and per app"
   },
   "tools_storage_files": {
    "hash": "c1205f548d0912ff",
@@ -2767,9 +2930,9 @@
    "text": "Smartwatch and work notifications"
   },
   "tools_watch_desc": {
-   "hash": "fbeb376fe5a7fa97",
+   "hash": "b592d9a49b8cacce",
    "kind": "string",
-   "text": "Why a watch app inside the work profile sees nothing, and what works instead."
+   "text": "Why a watch app inside the work profile sees nothing, and what works instead"
   },
   "tools_watch_text": {
    "hash": "afc6bfd1fb33bcca",
@@ -2780,6 +2943,11 @@
    "hash": "a98431813278e903",
    "kind": "string",
    "text": "What is new in this version"
+  },
+  "tools_whats_new_desc": {
+   "hash": "473b9f7789f0ca16",
+   "kind": "string",
+   "text": "What changed in this version"
   },
   "transfer_confirm_files": {
    "hash": "2832d75ced8bfeff",
@@ -2805,14 +2973,19 @@
    "text": "Delete the originals afterwards (move)"
   },
   "transfer_link_entry": {
-   "hash": "2d008f001a966d0c",
+   "hash": "88f6ea9b70c06778",
    "kind": "string",
-   "text": "\\\"Open in work / personal profile\\\""
+   "text": "Open links in the other profile"
   },
   "transfer_link_entry_desc": {
-   "hash": "7a1c53b6867b46c9",
+   "hash": "7050031c916565ae",
    "kind": "string",
-   "text": "Adds Shelter to the share menu and to \\\"Open with\\\" lists for web links, to open a link in a browser of the other profile. When you simply tap a link, Android goes straight to your default browser; use Share or \\\"Open with\\\" to get this entry."
+   "text": "Adds \\\"Open in work / personal profile\\\" to the share menu and to \\\"Open with\\\" lists for web links, to open a link in a browser of the other profile. When you simply tap a link, Android goes straight to your default browser; use Share or \\\"Open with\\\" to get this entry."
+  },
+  "transfer_link_entry_desc_short": {
+   "hash": "23685ebcd96a3b66",
+   "kind": "string",
+   "text": "Open a web link in a browser of the other profile"
   },
   "transfer_needs_android_10": {
    "hash": "3f5e6c4f7109d14d",
@@ -2832,10 +3005,13 @@
     "other": "%1$d files saved in the \\\"%2$s\\\" folder"
    }
   },
-  "transfer_received_partly": {
-   "hash": "8ab92ecbb01ea6ff",
-   "kind": "string",
-   "text": "%1$d of %2$d files saved. The others could not be read."
+  "transfer_received_partly_n": {
+   "hash": "ac7bea03bbf88a7f",
+   "kind": "plurals",
+   "text": {
+    "one": "%1$d of %2$d file saved. It could not be read.",
+    "other": "%1$d of %2$d files saved. The others could not be read."
+   }
   },
   "transfer_receiving": {
    "hash": "cfa94ba1490a4d5e",
@@ -2853,14 +3029,19 @@
    "text": "Sending…"
   },
   "transfer_share_entry": {
-   "hash": "bead2dad076c9e19",
+   "hash": "81924443674cbd2e",
    "kind": "string",
-   "text": "\\\"Send to work / personal profile\\\""
+   "text": "Add Shelter to share menus"
   },
   "transfer_share_entry_desc": {
-   "hash": "40313d84a3d962db",
+   "hash": "df9ed73f389d75f0",
    "kind": "string",
-   "text": "Adds Shelter to the share menu of every app. Files are saved into the Shelter folder of the other profile (Pictures, Movies, Music or Download), text goes to its clipboard."
+   "text": "Adds \\\"Send to work / personal profile\\\" to the share menu of every app. Files are saved into the Shelter folder of the other profile (Pictures, Movies, Music or Download), text goes to its clipboard."
+  },
+  "transfer_share_entry_desc_short": {
+   "hash": "2a6509ff9a6780bf",
+   "kind": "string",
+   "text": "Send files and text to the other profile from any Share menu"
   },
   "transfer_text_received": {
    "hash": "6dadefd7c2001d90",
@@ -2881,14 +3062,14 @@
    "text": "the text"
   },
   "unfreeze_all": {
-   "hash": "f8e6dce09e3cfebb",
+   "hash": "0450195c5e50a245",
    "kind": "string",
-   "text": "Unfreeze All"
+   "text": "Unfreeze all"
   },
   "unfreeze_and_launch": {
-   "hash": "165d14f77efeb315",
+   "hash": "89c3ebc8dee786f7",
    "kind": "string",
-   "text": "Unfreeze and Launch"
+   "text": "Unfreeze and open"
   },
   "unfreeze_app": {
    "hash": "cef1c2a71c067a4e",
@@ -2919,6 +3100,11 @@
    "hash": "0b67e97d5a35849e",
    "kind": "string",
    "text": "Uninstalling Shelter from your personal profile by accident leaves the work profile without its manager. While this is on, Android refuses to uninstall Shelter. Shelter gets no extra rights from it."
+  },
+  "uninstall_guard_desc_short": {
+   "hash": "7c436b34f67d612b",
+   "kind": "string",
+   "text": "Stops Shelter from being uninstalled by mistake"
   },
   "uninstall_guard_explanation": {
    "hash": "a7cf93857bfeba6f",
@@ -3033,14 +3219,14 @@
  },
  "strings_api.xml": {
   "api_events_desc_receivers": {
-   "hash": "c9c88594ea882c9f",
+   "hash": "e5b66ac4f458c2a1",
    "kind": "string",
-   "text": "Mode changes, focus sessions, apps frozen or unfrozen, limits reached, new apps, updates. They go to the apps set under \\\"Who may receive answers and events\\\". Events from the work profile need \\\"Sync Work Screenshots\\\"."
+   "text": "Mode changes, focus sessions, apps frozen or unfrozen, limits reached, new apps, updates. They go to the apps set under \\\"Who may receive answers and events\\\". Events from the work profile need \\\"Copy work screenshots\\\"."
   },
   "api_private_text": {
-   "hash": "87da380a02775b9e",
+   "hash": "16fd3afb58bad106",
    "kind": "string",
-   "text": "%1$s can expose data, and Shelter could not tell which app asked, so the answer was not sent. To get such answers, choose your automation apps: Plus tab, Auto-freeze and rules, Other apps, \\\"Who may get answers\\\"."
+   "text": "%1$s can expose data, and Shelter could not tell which app asked, so the answer was not sent. To get such answers, choose your automation apps: Plus tab, Auto Freeze and rules, Other apps, \\\"Who may get answers\\\"."
   },
   "api_private_title": {
    "hash": "28c2fb7ed909d394",
@@ -3086,6 +3272,11 @@
    "hash": "116cc8e3bf26fc3e",
    "kind": "string",
    "text": "Everyone: any app on this phone can read them. Answers to commands that can delete or expose data go only to the app that sent the command."
+  },
+  "api_receivers_sum_everyone_short": {
+   "hash": "0d120f95f338797a",
+   "kind": "string",
+   "text": "Any app on this phone"
   },
   "api_receivers_sum_none": {
    "hash": "72b279eb830fd6e8",
@@ -3278,9 +3469,9 @@
    "text": "Unrestricted by Shelter: %1$s"
   },
   "appcare_bucket": {
-   "hash": "14d221c224d9791d",
+   "hash": "c51a0a07c9e7ca03",
    "kind": "string",
-   "text": "Standby group of one app"
+   "text": "How often one app may run in the background"
   },
   "appcare_bucket_active": {
    "hash": "fba892f119f478fc",
@@ -3293,14 +3484,19 @@
    "text": "How often Android lets it run in the background. Android moves an app up again when you open it, and down over time. Android 9 or later."
   },
   "appcare_bucket_desc_short": {
-   "hash": "62727b3c0928e753",
+   "hash": "030dfe81a24c3c93",
    "kind": "string",
-   "text": "How often Android lets it run in the background"
+   "text": "Pick an app, then a group from Active to Restricted"
   },
   "appcare_bucket_frequent": {
    "hash": "6b8cec50e3df481e",
    "kind": "string",
    "text": "Frequent: used now and then"
+  },
+  "appcare_bucket_kept_alive": {
+   "hash": "b2c75c662914fcc1",
+   "kind": "string",
+   "text": "%1$s is under Keep alive, so Android lets it run whenever it wants. Take it out of Keep alive first."
   },
   "appcare_bucket_rare": {
    "hash": "42b6ea38ea684ccd",
@@ -3365,6 +3561,11 @@
    "kind": "string",
    "text": "Android copies some of Google\\'s apps into a new profile. Hide the ones you do not need there. Nothing is deleted."
   },
+  "appcare_clean_hide_desc_short": {
+   "hash": "8a72bcb24a9348cc",
+   "kind": "string",
+   "text": "Hide extra apps Android put in the profile. Nothing is deleted"
+  },
   "appcare_clean_none_hidden": {
    "hash": "ff2bdea53a39f8ba",
    "kind": "string",
@@ -3421,14 +3622,14 @@
    "text": "Updates, clean-up and battery"
   },
   "appcare_entry_desc": {
-   "hash": "1e23fb31d4678e07",
+   "hash": "6f94140245b4cb96",
    "kind": "string",
-   "text": "Updates for frozen apps, hiding preinstalled extras, keep-alive, battery limits, a template for new apps and fixes for stubborn apps"
+   "text": "Updates for frozen apps, hiding preinstalled extras, keeping apps running, battery limits, a template for new apps and fixes for stubborn apps"
   },
   "appcare_entry_desc_short": {
-   "hash": "1b6cb2022c3da0d8",
+   "hash": "8005a626c22cd3ee",
    "kind": "string",
-   "text": "Updates, clean-up, battery and fixes for stubborn apps"
+   "text": "Also keeps apps running and fixes apps that act up"
   },
   "appcare_failed": {
    "hash": "3da036113fbae01e",
@@ -3506,9 +3707,9 @@
    "text": "Fine: an app inside the profile does this"
   },
   "appcare_fix_intro": {
-   "hash": "3c58f7a5f1438aa4",
+   "hash": "75cad57638277c67",
    "kind": "string",
-   "text": "One-tap fixes for apps that misbehave in a work profile."
+   "text": "One-tap fixes for apps that misbehave in a work profile. Some apps break when they hand a task to a personal app: put the phone\\'s own app for that task into the profile."
   },
   "appcare_fix_none": {
    "hash": "9a51888b7110d25c",
@@ -3526,19 +3727,29 @@
    "text": "Tap to pay with a work app"
   },
   "appcare_fix_payment_desc": {
-   "hash": "67146c8434307b30",
+   "hash": "ea4946a6aa0579e0",
    "kind": "string",
-   "text": "Turns on Shelter\\'s payment stub on the personal side, so that Android lets you choose a work wallet under Contactless payments, and opens that page"
+   "text": "Turns on Shelter\\'s tap-to-pay helper on the personal side, so that Android lets you choose a work wallet under Contactless payments, and opens that page"
+  },
+  "appcare_fix_payment_desc_short": {
+   "hash": "ad7bb2ed6b178f2b",
+   "kind": "string",
+   "text": "Lets you pick a work wallet for tap to pay"
   },
   "appcare_fix_payment_on": {
-   "hash": "c337926231cf165c",
+   "hash": "6287635e4c90f477",
    "kind": "string",
-   "text": "The payment stub is on. Tap to open Contactless payments."
+   "text": "Ready. Tap to open Contactless payments."
   },
   "appcare_fix_personal": {
    "hash": "a6f8808b7d806159",
    "kind": "string",
    "text": "Handed over to the personal side, which some apps do not survive. Tap to add the phone\\'s own app to the profile."
+  },
+  "appcare_fix_personal_short": {
+   "hash": "385811be60587a59",
+   "kind": "string",
+   "text": "Opens a personal app. Tap to add one here"
   },
   "appcare_fix_play": {
    "hash": "b2654701cd40251e",
@@ -3554,6 +3765,11 @@
    "hash": "02df198f6f66081b",
    "kind": "string",
    "text": "Fine: the Play Store and Play services are on in the profile"
+  },
+  "appcare_fix_status": {
+   "hash": "d8ce28d0d7e73927",
+   "kind": "string",
+   "text": "One-tap fixes for apps that act up"
   },
   "appcare_fix_text": {
    "hash": "3890fdfcbe5c56bb",
@@ -3806,9 +4022,9 @@
    "text": "Nightly updates: off"
   },
   "appcare_status_open": {
-   "hash": "049f94cf88736d9d",
+   "hash": "2845aca80ad7d3b0",
    "kind": "string",
-   "text": "Update window open until %1$s"
+   "text": "Awake for updates until %1$s"
   },
   "appcare_status_window": {
    "hash": "6d95448c041c99b4",
@@ -3821,21 +4037,21 @@
    "text": "Stop all work apps"
   },
   "appcare_stop_all_desc": {
-   "hash": "8d7c8ac36a74f643",
+   "hash": "6945fab9396e5dcb",
    "kind": "string",
-   "text": "Force-stops the apps you put into the work profile, except the keep-alive list. Shizuku."
+   "text": "Closes the apps you put into the work profile, except the ones under Keep alive. Needs Shizuku."
   },
   "appcare_stop_all_desc_short": {
-   "hash": "7a3d97eb25ba9878",
+   "hash": "b65f3a4a05bc0c48",
    "kind": "string",
-   "text": "Force-stops work apps, except the keep-alive list"
+   "text": "Closes all work apps, except the ones you keep running"
   },
   "appcare_stop_confirm": {
-   "hash": "bc8650454dfdd5ae",
+   "hash": "0b0d8aff9d697713",
    "kind": "plurals",
    "text": {
-    "one": "Stop %1$d work app now?\\n\\n%2$s\\n\\nIt stays stopped until you open it again: until then it gets no messages and does nothing in the background. Apps on the keep-alive list keep running.",
-    "other": "Stop %1$d work apps now?\\n\\n%2$s\\n\\nThey stay stopped until you open them again: until then they get no messages and do nothing in the background. Apps on the keep-alive list keep running."
+    "one": "Stop %1$d work app now?\\n\\n%2$s\\n\\nIt stays stopped until you open it again: until then it gets no messages and does nothing in the background. Apps under Keep alive keep running.",
+    "other": "Stop %1$d work apps now?\\n\\n%2$s\\n\\nThey stay stopped until you open them again: until then they get no messages and do nothing in the background. Apps under Keep alive keep running."
    }
   },
   "appcare_stop_go": {
@@ -3844,9 +4060,9 @@
    "text": "Stop"
   },
   "appcare_stop_none": {
-   "hash": "9aee0f24ef9e34ec",
+   "hash": "c17f70ff5464dc71",
    "kind": "string",
-   "text": "There are no work apps to stop. Frozen apps do not run, and apps on the keep-alive list are left alone."
+   "text": "There are no work apps to stop. Frozen apps do not run, and apps under Keep alive are left alone."
   },
   "appcare_stopped": {
    "hash": "78686f1b0a815bb1",
@@ -3922,9 +4138,9 @@
    "text": "Add to an app group"
   },
   "appcare_tpl_group_needs_link": {
-   "hash": "7c1b0a14335f4924",
+   "hash": "d56448d1f8540da2",
    "kind": "string",
-   "text": "App groups are kept on the personal side. New apps reach their group over the link that Sync Work Screenshots keeps open. While it is off, Shelter remembers them and adds them once it is on."
+   "text": "App groups are kept on the personal side. New apps reach their group over the link that \\\"Copy work screenshots\\\" keeps open. While it is off, Shelter remembers them and adds them once it is on."
   },
   "appcare_tpl_group_none": {
    "hash": "8bffd4e1c63be5bc",
@@ -3960,9 +4176,9 @@
    "text": "Refuse permissions"
   },
   "appcare_tpl_quarantine": {
-   "hash": "389310aefd7e0b24",
+   "hash": "625fc0d180344930",
    "kind": "string",
-   "text": "Quarantine"
+   "text": "Treat as untrusted"
   },
   "appcare_tpl_quarantine_desc": {
    "hash": "904172578e1a1de7",
@@ -4035,47 +4251,47 @@
    "text": "on Wi-Fi"
   },
   "appcare_uw_is_open": {
-   "hash": "fd439643794b0a8c",
+   "hash": "8b9e2a71fcfd4b3b",
    "kind": "plurals",
    "text": {
-    "one": "Open until %1$s (%2$d app awake)",
-    "other": "Open until %1$s (%2$d apps awake)"
+    "one": "Awake for updates until %1$s (%2$d app)",
+    "other": "Awake for updates until %1$s (%2$d apps)"
    }
   },
   "appcare_uw_is_open_none": {
-   "hash": "a6ef00c36e9d304f",
+   "hash": "2845aca80ad7d3b0",
    "kind": "string",
-   "text": "Open until %1$s"
+   "text": "Awake for updates until %1$s"
   },
   "appcare_uw_last_charging": {
-   "hash": "b6fcced8099b9b03",
+   "hash": "83a7ea56637cb5db",
    "kind": "string",
-   "text": "Last window: skipped %1$s, the phone was not charging."
+   "text": "Last update time skipped %1$s: the phone was not charging"
   },
   "appcare_uw_last_closed": {
-   "hash": "012e487732e282d6",
+   "hash": "ca6cdac5436612eb",
    "kind": "string",
-   "text": "Last window: closed %1$s."
+   "text": "Last update time ended %1$s"
   },
   "appcare_uw_last_nothing": {
-   "hash": "14f1b3a459913275",
+   "hash": "3754d854cb144986",
    "kind": "string",
-   "text": "Last window: %1$s, nothing was frozen."
+   "text": "Last update time %1$s: nothing was frozen"
   },
   "appcare_uw_last_opened": {
-   "hash": "756e773313a612a7",
+   "hash": "0a8b9e1c33080242",
    "kind": "string",
-   "text": "Last window: opened %1$s."
+   "text": "Last update time started %1$s"
   },
   "appcare_uw_last_restart": {
-   "hash": "e328f66c0daca845",
+   "hash": "62ece18c1f1029e0",
    "kind": "string",
-   "text": "Last window: skipped %1$s, the phone restarted while it waited for Wi-Fi or charging."
+   "text": "Last update time skipped %1$s: the phone restarted while it waited for Wi-Fi or charging"
   },
   "appcare_uw_last_wifi": {
-   "hash": "2d1c438f5d844c2f",
+   "hash": "bff237703a7ba9eb",
    "kind": "string",
-   "text": "Last window: skipped %1$s, there was no Wi-Fi."
+   "text": "Last update time skipped %1$s: there was no Wi-Fi"
   },
   "appcare_uw_length": {
    "hash": "e22250a7534d844e",
@@ -4083,9 +4299,9 @@
    "text": "How long?"
   },
   "appcare_uw_note": {
-   "hash": "afabad1ef86a2657",
+   "hash": "538382d4198fa3b5",
    "kind": "string",
-   "text": "When an app is actually updated is up to the store: Google Play looks for updates about once a day, F-Droid, Aurora and Obtainium on their own schedule. A longer window catches more updates."
+   "text": "When an app is actually updated is up to the store: Google Play looks for updates about once a day, F-Droid, Aurora and Obtainium on their own schedule. More time catches more updates."
   },
   "appcare_uw_nothing": {
    "hash": "5414234ced2047f8",
@@ -4101,9 +4317,9 @@
    }
   },
   "appcare_uw_notify_title": {
-   "hash": "560df32cc9019ef7",
+   "hash": "045fd5c608a9905d",
    "kind": "string",
-   "text": "Update window open"
+   "text": "Frozen apps are awake for updates"
   },
   "appcare_uw_off": {
    "hash": "dbe28997105bafee",
@@ -4111,14 +4327,14 @@
    "text": "App stores skip frozen apps, so they never get updates. This wakes them for a while at night, then freezes them again."
   },
   "appcare_uw_off_short": {
-   "hash": "1a20143de1cc4a46",
+   "hash": "c5163acfea3c9b19",
    "kind": "string",
-   "text": "Off: app stores skip frozen apps"
+   "text": "Off: frozen apps get no updates"
   },
   "appcare_uw_open_now": {
-   "hash": "738ec11609a2b416",
+   "hash": "6005b6e435b78e00",
    "kind": "string",
-   "text": "Open the window now"
+   "text": "Wake them for updates now"
   },
   "appcare_uw_open_now_desc": {
    "hash": "d8eedbcffdad8694",
@@ -4137,19 +4353,19 @@
    }
   },
   "appcare_uw_quiet": {
-   "hash": "56fe28f3954d33ce",
+   "hash": "2107ddc42edbaf72",
    "kind": "string",
-   "text": "Keep them paused while awake"
+   "text": "Keep them closed while they update"
   },
   "appcare_uw_quiet_desc": {
-   "hash": "b31f288bb5dd966e",
+   "hash": "310105e8dc9f8c5f",
    "kind": "string",
-   "text": "They cannot be opened and stay silent while the window is open. Switch this off if your app store does not update paused apps."
+   "text": "They cannot be opened and stay silent while they are awake for updates. Switch this off if your app store does not update paused apps."
   },
   "appcare_uw_quiet_desc_short": {
-   "hash": "81de26a0957822de",
+   "hash": "f05894f3f92dbab1",
    "kind": "string",
-   "text": "They stay closed and silent while the window is open"
+   "text": "They stay closed and silent while they update"
   },
   "appcare_uw_skip": {
    "hash": "8d1f607f2a65f20a",
@@ -4170,9 +4386,9 @@
    "text": "Time and length"
   },
   "appcare_uw_toggle": {
-   "hash": "001dd70d8b6a2ca3",
+   "hash": "fef8b09091f1a5dc",
    "kind": "string",
-   "text": "Update window every night"
+   "text": "Nightly updates for frozen apps"
   },
   "appcare_uw_when": {
    "hash": "309edb5fa4421997",
@@ -4185,14 +4401,14 @@
    "text": "Only on Wi-Fi"
   },
   "appcare_uw_wifi_desc": {
-   "hash": "200d4e774b770cde",
+   "hash": "abdc3bcd7e10aac2",
    "kind": "string",
-   "text": "Or another network that is not metered. If it is missing, Shelter looks again every 15 minutes for 3 hours."
+   "text": "Or another network you do not pay per GB for. If there is none, Shelter looks again every 15 minutes for 3 hours."
   },
   "appcare_uw_wifi_desc_short": {
-   "hash": "60178950961d0a7c",
+   "hash": "a0175ab9b8e2cea3",
    "kind": "string",
-   "text": "Or another unmetered network; Shelter waits up to 3 hours"
+   "text": "Or another network you do not pay per GB for; Shelter waits up to 3 hours"
   },
   "appcare_wakelocks": {
    "hash": "5f7aac42a09adff4",
@@ -4200,24 +4416,24 @@
    "text": "Stop an app from keeping the phone awake"
   },
   "appcare_wakelocks_allow": {
-   "hash": "8ce83528237997a3",
+   "hash": "1ef148dc65f0a8be",
    "kind": "string",
-   "text": "Wake locks allowed"
+   "text": "May keep the phone awake"
   },
   "appcare_wakelocks_block": {
-   "hash": "e4f821111ba80237",
+   "hash": "d97cdc85b32bc37b",
    "kind": "string",
-   "text": "Wake locks blocked"
+   "text": "Cannot keep the phone awake"
   },
   "appcare_wakelocks_desc": {
-   "hash": "fc1a32d6239013b6",
+   "hash": "84285da5a6508554",
    "kind": "string",
-   "text": "Blocks its wake locks"
+   "text": "It can no longer keep the phone awake"
   },
   "appcare_wakelocks_short": {
-   "hash": "e65ae5120dde912f",
+   "hash": "38b10ed235f29369",
    "kind": "string",
-   "text": "Stop keeping the phone awake"
+   "text": "Stop an app keeping the phone awake"
   },
   "appcare_working": {
    "hash": "8c4cee155c775061",
@@ -4228,6 +4444,11 @@
    "hash": "0702a7f4c0e3f364",
    "kind": "string",
    "text": "Offers to copy each new personal app into the work profile"
+  },
+  "apps_defaults_status": {
+   "hash": "5a5d99c5143cc8b8",
+   "kind": "string",
+   "text": "Browser, mail and maps"
   },
   "apps_from_link_desc_short": {
    "hash": "52e575ef2e34d9ce",
@@ -4245,9 +4466,14 @@
    "text": "New since you last looked"
   },
   "apps_rebuild_file_desc_short": {
-   "hash": "3144693e3d6b1cc6",
+   "hash": "1a64e3ea451d8060",
    "kind": "string",
-   "text": "From a list Shelter or the Switcher saved"
+   "text": "A list saved by Shelter or the Shelter Plus Switcher app"
+  },
+  "apps_rebuild_status": {
+   "hash": "9c8139a4ae1b5105",
+   "kind": "string",
+   "text": "Copy apps from a saved list"
   },
   "apps_status_count": {
    "hash": "fdbbec1f18902c6d",
@@ -4284,9 +4510,9 @@
    "text": "None in the work profile yet"
   },
   "apps_updates_downloads_desc_short": {
-   "hash": "13abfa8bc8033bb1",
+   "hash": "bc63997667aae6d1",
    "kind": "string",
-   "text": "Newer APKs in Download for apps only in the work profile"
+   "text": "Newer app files in Download, for apps only in the work profile"
   }
  },
  "strings_auto.xml": {
@@ -4429,9 +4655,9 @@
    "text": "Many apps let whoever manages them set some of their settings: Chrome (incognito, SafeSearch, blocked sites), Brave, Edge, Gboard and more. Shelter manages the work profile, so it can set them for work apps. Each app decides which ones it honours. A mode can change them too: Modes, tap a mode, \\\"App settings in this mode\\\"."
   },
   "auto_cfg_empty": {
-   "hash": "845c830d6f3725fe",
+   "hash": "669d504c73c209c5",
    "kind": "string",
-   "text": "This app declares no settings."
+   "text": "This app has no settings that Shelter can change."
   },
   "auto_cfg_filter_active": {
    "hash": "7482efcaa4d1cc9f",
@@ -4462,9 +4688,9 @@
    "text": "JSON (empty: not set)"
   },
   "auto_cfg_lead": {
-   "hash": "d9d456cbc0288984",
+   "hash": "861c726cd5d852e0",
    "kind": "string",
-   "text": "Settings %1$s lets Shelter set for it."
+   "text": "Settings of %1$s that Shelter can change for you."
   },
   "auto_cfg_mode_choose": {
    "hash": "576c1c1dd30458c9",
@@ -4546,10 +4772,13 @@
    "kind": "string",
    "text": "Paste from text"
   },
-  "auto_cfg_paste_confirm": {
-   "hash": "dfb010177b324997",
-   "kind": "string",
-   "text": "Replace these settings of %2$s with the %1$d you copied?"
+  "auto_cfg_paste_confirm_n": {
+   "hash": "9eef76243435c82d",
+   "kind": "plurals",
+   "text": {
+    "one": "Replace this setting of %2$s with the one you copied?",
+    "other": "Replace these settings of %2$s with the %1$d you copied?"
+   }
   },
   "auto_cfg_paste_desc": {
    "hash": "e02ad0353bb6f55c",
@@ -4595,6 +4824,11 @@
    "hash": "f8305523824c9a6c",
    "kind": "string",
    "text": "Some settings set"
+  },
+  "auto_cfg_status_empty": {
+   "hash": "bb887f6fc6ee2cd7",
+   "kind": "string",
+   "text": "No settings to change"
   },
   "auto_cfg_status_n": {
    "hash": "bb579104d67e0f4c",
@@ -4844,10 +5078,13 @@
    "kind": "string",
    "text": "All work apps"
   },
-  "auto_folder_all_desc": {
-   "hash": "150faca94044dd43",
-   "kind": "string",
-   "text": "%1$d apps, as of the last time Shelter\\'s list was open"
+  "auto_folder_all_desc_n": {
+   "hash": "c8d2e3064c88652e",
+   "kind": "plurals",
+   "text": {
+    "one": "%1$d app",
+    "other": "%1$d apps"
+   }
   },
   "auto_folder_all_refresh": {
    "hash": "5c9aa4480357d243",
@@ -5048,9 +5285,9 @@
    "text": "brightness %1$d%%"
   },
   "auto_phone_desc": {
-   "hash": "b77721cbb369792e",
+   "hash": "b4d2b0cccf313c86",
    "kind": "string",
-   "text": "A mode can also set the ringer, Do Not Disturb, the brightness and the media volume. Choose them in Modes: tap a mode, then \\\"Phone settings\\\". They change when you switch modes in Shelter (also on the Plus tab), or from an automation app (Automate this page, in the menu). A switch made by a schedule, a rule, a tile or another app changes them too, while Sync Work Screenshots is on (it carries the message from the work profile)."
+   "text": "A mode can also set the ringer, Do Not Disturb, the brightness and the media volume. Choose them in Modes: tap a mode, then \\\"Phone settings\\\". They change when you switch modes in Shelter (also on the Plus tab), or from an automation app (Automate this page, in the menu). A switch made by a schedule, a rule, a tile or another app changes them too, while \\\"Copy work screenshots\\\" is on (it carries the message from the work profile)."
   },
   "auto_phone_dnd": {
    "hash": "3b6aa8acdbfb0cb1",
@@ -5068,9 +5305,9 @@
    "text": "Do Not Disturb %1$s"
   },
   "auto_phone_dnd_needed": {
-   "hash": "8a62d5d4895ff44e",
+   "hash": "3ff7a5e4e3bbc537",
    "kind": "string",
-   "text": "Needed for Do Not Disturb and the silent ringer. Tap to allow Shelter."
+   "text": "Lets a mode turn on Do Not Disturb or silence the phone. Tap to allow"
   },
   "auto_phone_done": {
    "hash": "59540f5428ccc3a0",
@@ -5122,6 +5359,11 @@
    "kind": "string",
    "text": "Ringer: %1$s"
   },
+  "auto_phone_status_partly": {
+   "hash": "84e1bb574bcfc808",
+   "kind": "string",
+   "text": "Needs your OK"
+  },
   "auto_phone_write": {
    "hash": "7607736918925e4d",
    "kind": "string",
@@ -5133,9 +5375,9 @@
    "text": "To change the brightness, Android wants you to allow Shelter to change system settings once."
   },
   "auto_phone_write_needed": {
-   "hash": "56e7b36289b37d89",
+   "hash": "85cbcfc99452db3c",
    "kind": "string",
-   "text": "Needed for the brightness. Tap to allow Shelter."
+   "text": "Lets a mode change the screen brightness. Tap to allow"
   },
   "auto_powers": {
    "hash": "ef6816b87a5f4802",
@@ -5173,9 +5415,9 @@
    "text": "Give a power to an app"
   },
   "auto_powers_give_desc": {
-   "hash": "2b747f2a21835edc",
+   "hash": "748ce7f8a3993261",
    "kind": "string",
-   "text": "Pick a work app, then what it may do"
+   "text": "Let a work app freeze apps or change settings by itself"
   },
   "auto_powers_old": {
    "hash": "9b1eeab629133566",
@@ -5328,14 +5570,14 @@
    "text": "For places (arriving home, leaving work) Shelter would need your location all the time, so it leaves that to Wi-Fi rules, or to MacroDroid or Tasker with Shelter\\'s plugin. Rules about apps need usage access in the work profile; rules about the phone network need no permission."
   },
   "auto_rules_open": {
-   "hash": "6088354da9ae3a63",
+   "hash": "357dc5dbbac960c0",
    "kind": "string",
-   "text": "Rules"
+   "text": "Open Rules"
   },
   "auto_rules_open_desc": {
-   "hash": "1a76789988aa2246",
+   "hash": "645fc79c10c703b1",
    "kind": "string",
-   "text": "When an app opens, in another country, with several conditions..."
+   "text": "Do something when an app opens, when you travel, and more"
   },
   "auto_rules_tap_hint": {
    "hash": "5a4d0044acf346f6",
@@ -5427,10 +5669,13 @@
    "kind": "string",
    "text": "Added the folder. Put it on the home screen from Work folders."
   },
-  "auto_share_done_mode": {
-   "hash": "4512f628fb590081",
-   "kind": "string",
-   "text": "Added the mode \\\"%1$s\\\" with %2$d of its %3$d apps."
+  "auto_share_done_mode_n": {
+   "hash": "cb8e4a5eb12aa228",
+   "kind": "plurals",
+   "text": {
+    "one": "Added the mode \\\"%1$s\\\" with %2$d of its %3$d app.",
+    "other": "Added the mode \\\"%1$s\\\" with %2$d of its %3$d apps."
+   }
   },
   "auto_share_done_rule": {
    "hash": "53953162b40ad87c",
@@ -5485,15 +5730,21 @@
    "kind": "string",
    "text": "Import"
   },
-  "auto_share_is_folder": {
-   "hash": "3afe8f7c7ecb88b3",
-   "kind": "string",
-   "text": "A work folder called \\\"%1$s\\\" with %2$d apps."
+  "auto_share_is_folder_n": {
+   "hash": "40a84fbd39aeddcc",
+   "kind": "plurals",
+   "text": {
+    "one": "A work folder called \\\"%1$s\\\" with %2$d app.",
+    "other": "A work folder called \\\"%1$s\\\" with %2$d apps."
+   }
   },
-  "auto_share_is_mode": {
-   "hash": "b127b7f22df4f2c7",
-   "kind": "string",
-   "text": "A mode called \\\"%1$s\\\" with %2$d apps. Only the apps you have in your work profile are added."
+  "auto_share_is_mode_n": {
+   "hash": "c23c00996b9cd8c2",
+   "kind": "plurals",
+   "text": {
+    "one": "A mode called \\\"%1$s\\\" with %2$d app. The app is only added if you have it in your work profile.",
+    "other": "A mode called \\\"%1$s\\\" with %2$d apps. Only the apps you have in your work profile are added."
+   }
   },
   "auto_share_is_rule": {
    "hash": "0a220a1c140e2762",
@@ -5641,9 +5892,9 @@
    "text": "Freeze after the screen is off"
   },
   "automation_status_api_on": {
-   "hash": "6b42f3d37bd94c75",
+   "hash": "ed3f1c8123c1ec2b",
    "kind": "string",
-   "text": "MacroDroid: on"
+   "text": "Other apps: on"
   },
   "automation_status_n": {
    "hash": "a1b72735610b48ea",
@@ -5709,9 +5960,9 @@
    "text": "No new accessibility service can be switched on anywhere on the phone, except the system\\'s own. Spyware, banking trojans and some AI agents need one."
   },
   "exposure_a11y_lock_desc_short": {
-   "hash": "2c76c48e1973bef3",
+   "hash": "9535009d194ab1e0",
    "kind": "string",
-   "text": "No new accessibility service on the whole phone"
+   "text": "No new app can control the screen"
   },
   "exposure_a11y_lock_failed": {
    "hash": "c7999107e80a6413",
@@ -5774,9 +6025,9 @@
    "text": "Android\\'s on-device intelligence does not receive the content of work apps."
   },
   "exposure_ai_capture_desc_short": {
-   "hash": "547cf492bdca88ba",
+   "hash": "d206be040715db11",
    "kind": "string",
-   "text": "Android\\'s on-device AI gets nothing from work apps"
+   "text": "Android\\'s built-in AI cannot read work apps"
   },
   "exposure_ai_capture_short": {
    "hash": "491e99994294a1a7",
@@ -5794,9 +6045,9 @@
    "text": "Agents on the personal side cannot use the actions work apps offer to AI agents."
   },
   "exposure_ai_functions_desc_short": {
-   "hash": "6d780789d873dc3b",
+   "hash": "f82035d1300cc013",
    "kind": "string",
-   "text": "Personal-side AI agents cannot use what work apps offer them"
+   "text": "AI helpers on the personal side cannot use work apps"
   },
   "exposure_ai_functions_short": {
    "hash": "9c994d60d2820678",
@@ -5839,9 +6090,9 @@
    "text": "No suggestions from what work apps show"
   },
   "exposure_alert": {
-   "hash": "e81473f836223c57",
+   "hash": "e34ce1f4640431a5",
    "kind": "string",
-   "text": "Spyware and remote-access alert"
+   "text": "Spy app alert"
   },
   "exposure_alert_a11y_text": {
    "hash": "7d54c191953f608c",
@@ -5894,9 +6145,9 @@
    "text": "%1$s can now read your notifications"
   },
   "exposure_alert_note": {
-   "hash": "5e04dd799b476eb7",
+   "hash": "515ba6f457829182",
    "kind": "string",
-   "text": "Alerts are notifications: anyone holding your phone may see them. Apps on the stalkerware list are checked only after you fetched the list once."
+   "text": "Alerts show as notifications, so anyone holding your phone may see them. Shelter can only look for apps on the spy app list after you download the list once."
   },
   "exposure_alert_open": {
    "hash": "1472aeaa94fae619",
@@ -5914,14 +6165,14 @@
    "text": "Screen-sharing app installed: %1$s"
   },
   "exposure_alert_stalker_text": {
-   "hash": "495e27247613a9d3",
+   "hash": "d7f6bbff1788acdb",
    "kind": "string",
-   "text": "It is on the public stalkerware list as %1$s. Removing it can warn whoever installed it: if you may be in danger, talk to a support service first."
+   "text": "It is on the public list of spy apps as %1$s. Removing it can warn whoever installed it: if you may be in danger, talk to a support service first."
   },
   "exposure_alert_stalker_title": {
-   "hash": "bbdcaa2408338a98",
+   "hash": "377bf2287a7582e7",
    "kind": "string",
-   "text": "%1$s is known stalkerware"
+   "text": "%1$s is a known spy app"
   },
   "exposure_alert_switch": {
    "hash": "a6565c82e915d345",
@@ -5929,9 +6180,9 @@
    "text": "Alert me"
   },
   "exposure_alert_switch_desc": {
-   "hash": "15a9528ae00f547c",
+   "hash": "cb5cf7e9a11a6a08",
    "kind": "string",
-   "text": "Tells you when an app gets accessibility, notification access, device admin rights or becomes a keyboard, and when a screen-sharing app or known stalkerware is installed."
+   "text": "Tells you when an app gets accessibility, notification access, device admin rights or becomes a keyboard, and when a screen-sharing app or a known spy app is installed."
   },
   "exposure_alert_switch_desc_short": {
    "hash": "33df87c1ad623b37",
@@ -5999,9 +6250,9 @@
    "text": "Personal calendar apps may show work events"
   },
   "exposure_check": {
-   "hash": "bcfd0b0818b6e363",
+   "hash": "a693025327d523d6",
    "kind": "string",
-   "text": "Exposure check"
+   "text": "Quick check"
   },
   "exposure_check_intro": {
    "hash": "ae366867b1158a3d",
@@ -6014,14 +6265,14 @@
    "text": "Apps that can look into your work apps, and how to close each door."
   },
   "exposure_check_none": {
-   "hash": "1427a7fbd21c6888",
+   "hash": "3ac6569a2825be24",
    "kind": "string",
-   "text": "No app outside the system can see in from the personal side"
+   "text": "No extra app on your phone can see your work apps"
   },
   "exposure_check_note": {
-   "hash": "eaa2901327af849b",
+   "hash": "5f51de9352c19a2a",
    "kind": "string",
-   "text": "Stalkerware and remote-view apps use exactly these doors. If you did not set something up yourself, switch it off, but read the safety plan first if someone might notice."
+   "text": "Spy apps and screen-sharing apps use exactly these doors. If you did not set something up yourself, switch it off, but read the safety plan first if someone might notice."
   },
   "exposure_check_now": {
    "hash": "c67ee9a86d998320",
@@ -6029,9 +6280,9 @@
    "text": "Check now"
   },
   "exposure_check_open": {
-   "hash": "2e1de9b72e4f0f84",
+   "hash": "7cf1287256a0b8b7",
    "kind": "string",
-   "text": "Who can see in"
+   "text": "Apps that can see in"
   },
   "exposure_check_personal": {
    "hash": "f44b58dff58c7b7e",
@@ -6075,9 +6326,9 @@
    "text": "Connected work and personal apps"
   },
   "exposure_connected_none": {
-   "hash": "fe8765c532e5e846",
+   "hash": "297a618a6e4cbf59",
    "kind": "string",
-   "text": "No app may connect across the profiles"
+   "text": "No app links your work and personal sides"
   },
   "exposure_contacts": {
    "hash": "28abad5e0583d5d3",
@@ -6115,14 +6366,14 @@
    "text": "While names on calls are switched off, these personal apps may still show them"
   },
   "exposure_contacts_callerid_apps_desc_short": {
-   "hash": "f772f57a26e6039a",
+   "hash": "bb9a95238540aa4b",
    "kind": "string",
-   "text": "Personal apps that may show names even while it is off"
+   "text": "Personal apps that may still show work names while names are off"
   },
   "exposure_contacts_callerid_desc": {
-   "hash": "3391b0c37be0efb3",
+   "hash": "92e3e236f6d1bc24",
    "kind": "string",
-   "text": "Calls show names that are stored only in the work profile."
+   "text": "Calls show names that are stored only in the work profile"
   },
   "exposure_contacts_callerid_short": {
    "hash": "0c91cb0e96e3b7c2",
@@ -6135,9 +6386,9 @@
    "text": "Share work contacts with the car"
   },
   "exposure_contacts_car_desc": {
-   "hash": "1b11796929c2e1e7",
+   "hash": "91564ba368a3488f",
    "kind": "string",
-   "text": "Car kits and other Bluetooth devices may read work contacts."
+   "text": "Car kits and other Bluetooth devices may read work contacts"
   },
   "exposure_contacts_search": {
    "hash": "24b3912b41f4ee91",
@@ -6155,9 +6406,9 @@
    "text": "While search is switched off, these personal apps may still search work contacts"
   },
   "exposure_contacts_search_apps_desc_short": {
-   "hash": "5de8d5456558a5de",
+   "hash": "290c3536aeb7d30c",
    "kind": "string",
-   "text": "Personal apps that may search even while it is off"
+   "text": "Personal apps that may still find work contacts while search is off"
   },
   "exposure_contacts_search_desc": {
    "hash": "614d88247490c322",
@@ -6180,9 +6431,9 @@
    "text": "Searchable from personal apps: %1$s. Names on incoming calls: %2$s. Shared with the car: %3$s."
   },
   "exposure_contacts_state_short": {
-   "hash": "eea2c9b5226b06c1",
+   "hash": "d041d20512bd2217",
    "kind": "string",
-   "text": "Personal search: %1$s · Call names: %2$s · Car: %3$s"
+   "text": "Found by personal apps: %1$s · Names on calls: %2$s · In the car: %3$s"
   },
   "exposure_disguise": {
    "hash": "188ac017a5a4dcfb",
@@ -6255,9 +6506,9 @@
    "text": "New message"
   },
   "exposure_door_a11y": {
-   "hash": "45add0fab5b8bcf6",
+   "hash": "9ca6f9629769a47d",
    "kind": "string",
-   "text": "Accessibility services"
+   "text": "Apps that can control the screen"
   },
   "exposure_door_a11y_what": {
    "hash": "95ee1c002fc0c313",
@@ -6265,9 +6516,9 @@
    "text": "These see everything on the screen and can tap for you, in work apps too. Screen readers need this; so do spyware and banking trojans."
   },
   "exposure_door_admins": {
-   "hash": "81886dbad2796e1f",
+   "hash": "881f92e9f91a08a4",
    "kind": "string",
-   "text": "Device admin apps"
+   "text": "Apps that manage the phone"
   },
   "exposure_door_admins_what": {
    "hash": "86b4b03b56b59a10",
@@ -6315,9 +6566,9 @@
    "text": "None"
   },
   "exposure_door_only_system": {
-   "hash": "c5b4c27570142cf4",
+   "hash": "62cd03d7e4d8318a",
    "kind": "string",
-   "text": "Only the system\\'s own: %1$s"
+   "text": "Only Android\\'s own apps: %1$s"
   },
   "exposure_door_remote_app": {
    "hash": "1472c8ba2a98d239",
@@ -6335,9 +6586,9 @@
    "text": "Lets another person see or control this phone"
   },
   "exposure_door_stalker_app": {
-   "hash": "070721c8db760fce",
+   "hash": "3706da97f953b104",
    "kind": "string",
-   "text": "Known stalkerware: %1$s"
+   "text": "Known spy app: %1$s"
   },
   "exposure_door_system": {
    "hash": "37441238916b16e9",
@@ -6355,19 +6606,19 @@
    "text": "Automation events are messages that every app on this phone can receive, spyware included. With this on, an app the alert finds can learn that Shelter found it, and warn whoever installed it.\\n\\nSwitch this on only if an automation has to react to the name of a find."
   },
   "exposure_events_desc": {
-   "hash": "36742dab9185806e",
+   "hash": "afdc5ee722b06b0a",
    "kind": "string",
-   "text": "Automation apps such as MacroDroid get an event with the name of each new find, and the names of stalkerware finds when they ask. Off: they only learn how many were found."
+   "text": "Apps like MacroDroid get the name of each app found, also of known spy apps when they ask. When off, they only get the number."
   },
   "exposure_events_desc_short": {
-   "hash": "3547f1126ce9f136",
+   "hash": "6335e5978342044f",
    "kind": "string",
-   "text": "Automation apps get the name of each find. Off: only how many."
+   "text": "Apps like MacroDroid get each app\\'s name. When off, only the number"
   },
   "exposure_events_short": {
-   "hash": "0114b60da2878e88",
+   "hash": "3a1dcfefc6e18299",
    "kind": "string",
-   "text": "Tell automation apps the names"
+   "text": "Share the names of found apps"
   },
   "exposure_fine": {
    "hash": "17a61b111dbb4815",
@@ -6975,9 +7226,9 @@
    "text": "Accounts"
   },
   "exposure_plan_accounts_why": {
-   "hash": "d5dd50f658b18208",
+   "hash": "5f4be49d663338f8",
    "kind": "string",
-   "text": "The profile uses accounts only you know about"
+   "text": "Work apps use accounts only you know about"
   },
   "exposure_plan_caution": {
    "hash": "c87f2d9c965554ea",
@@ -6995,9 +7246,9 @@
    "text": "Do not sign in to a shared family or partner account inside the profile, and do not back up work apps to an account someone else can open. Shelter keeps Android\\'s backup of the work profile off unless you switch it on."
   },
   "exposure_plan_cloud_why": {
-   "hash": "8451257168b77d93",
+   "hash": "947ddb7bcc81e4fb",
    "kind": "string",
-   "text": "Photos, messages and backups of the profile do not go to a shared account"
+   "text": "Photos, messages and backups of work apps do not go to a shared account"
   },
   "exposure_plan_desc": {
    "hash": "60ddaa9fe870d9b1",
@@ -7035,9 +7286,9 @@
    "text": "Disguise and shake"
   },
   "exposure_plan_hide_why": {
-   "hash": "0955732445a6bb93",
+   "hash": "7bf25bbb35fe4649",
    "kind": "string",
-   "text": "You know how to make the profile disappear in a hurry"
+   "text": "You know how to hide work apps in a hurry"
   },
   "exposure_plan_intro": {
    "hash": "c0415069bb99c82e",
@@ -7075,9 +7326,9 @@
    "text": "Nobody follows your location through the personal side"
   },
   "exposure_plan_lock": {
-   "hash": "b9526cc64c0420ee",
+   "hash": "8fc9be3adc6c9c84",
    "kind": "string",
-   "text": "Lock it"
+   "text": "Lock work apps"
   },
   "exposure_plan_lockscreen": {
    "hash": "315a0b7965e5c2eb",
@@ -7100,14 +7351,14 @@
    "text": "Not done yet"
   },
   "exposure_plan_own_lock": {
-   "hash": "188484f3a2a47149",
+   "hash": "2e524c2424c281f0",
    "kind": "string",
-   "text": "Its own PIN"
+   "text": "A separate work PIN"
   },
   "exposure_plan_own_lock_why": {
-   "hash": "4323276f2c9d02ef",
+   "hash": "756036bd9eb12830",
    "kind": "string",
-   "text": "The work profile has a lock of its own, different from the phone\\'s, so knowing the phone PIN is not enough"
+   "text": "Work apps have their own PIN, so knowing the phone PIN is not enough"
   },
   "exposure_plan_spyware": {
    "hash": "7a028fc31c087450",
@@ -7178,9 +7429,9 @@
    "text": "Password managers may fill in work apps"
   },
   "exposure_pw_autofill_desc": {
-   "hash": "fa79d281e7ead4ab",
+   "hash": "8ca08d84bb4374f8",
    "kind": "string",
-   "text": "Switch off to keep autofill out of the work profile altogether."
+   "text": "Switch off to keep autofill out of the work profile altogether"
   },
   "exposure_pw_autofill_short": {
    "hash": "3c15d7d50f6126da",
@@ -7328,9 +7579,9 @@
    "text": "Screen sharing sees black over work apps"
   },
   "exposure_screen_block_desc": {
-   "hash": "dbc8531b034d61f9",
+   "hash": "2646f3ad9e1a7cc1",
    "kind": "string",
-   "text": "Screen sharing, recording and screenshots cannot capture work apps."
+   "text": "Screen sharing, recording and screenshots cannot capture work apps"
   },
   "exposure_screen_block_short": {
    "hash": "b0f1d65123bb691d",
@@ -7348,19 +7599,19 @@
    "text": "some apps"
   },
   "exposure_stalker": {
-   "hash": "b3241091bd032eba",
+   "hash": "9977bb9e274bb4a8",
    "kind": "string",
-   "text": "Check against the stalkerware list"
+   "text": "Check for known spy apps"
   },
   "exposure_stalker_advice": {
-   "hash": "9a5bf596b11a6314",
+   "hash": "5a47b88daa8e0a03",
    "kind": "string",
-   "text": "This app is on the public stalkerware list. Someone may be watching this phone with it.\\n\\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service before you remove it, and keep private things inside the work profile meanwhile."
+   "text": "This app is on the public list of spy apps. Someone may be watching this phone with it.\\n\\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service before you remove it, and keep private things inside the work profile meanwhile."
   },
   "exposure_stalker_clean": {
-   "hash": "2ee8bb4cfa9989ec",
+   "hash": "383bb42898a1f36f",
    "kind": "string",
-   "text": "None of your apps is on the stalkerware list. Entries compared: %1$d."
+   "text": "None of your apps is on the spy app list. Entries compared: %1$d."
   },
   "exposure_stalker_confirm": {
    "hash": "fece0333cce3ca49",
@@ -7368,19 +7619,19 @@
    "text": "Shelter downloads the public list of the Echap association from github.com and compares it with the apps on this phone, by name and by signing certificate. Nothing about your phone is sent. The list is kept, so the alert can use it later without going online."
   },
   "exposure_stalker_desc": {
-   "hash": "53bed86a201945a2",
+   "hash": "9f4eb8b379391d5a",
    "kind": "string",
-   "text": "Compares your apps with a public list of stalkerware (downloaded from github.com)"
+   "text": "Compares your apps with a public list of spy apps (downloaded from github.com)"
   },
   "exposure_stalker_desc_short": {
-   "hash": "65a40d9f7a17fb57",
+   "hash": "8908e3019351429d",
    "kind": "string",
-   "text": "Compares your apps with a public list of stalkerware"
+   "text": "Compares your apps with a public list of spy apps"
   },
   "exposure_stalker_found": {
-   "hash": "4363d6210654a350",
+   "hash": "a604876999c6a0b5",
    "kind": "string",
-   "text": "On the stalkerware list: %1$s.\\n\\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service first."
+   "text": "On the spy app list: %1$s.\\n\\nRemoving it can warn the person who installed it. If you might be in danger, talk to a support service first."
   },
   "exposure_stalker_go": {
    "hash": "d24bbc30a4dcaa7a",
@@ -7393,9 +7644,9 @@
    "text": "Fetching the list and checking your apps…"
   },
   "exposure_stalker_short": {
-   "hash": "6fc6231cd6bc4d31",
+   "hash": "9977bb9e274bb4a8",
    "kind": "string",
-   "text": "Check the stalkerware list"
+   "text": "Check for known spy apps"
   },
   "exposure_stalker_updated": {
    "hash": "9b04aaa8927d7cab",
@@ -7534,9 +7785,9 @@
    "text": "What Android 17 changed for work profiles, in the health check"
   },
   "guide_a17_lan": {
-   "hash": "67c66eb1b228754f",
+   "hash": "3ac7b97599a38cd0",
    "kind": "string",
-   "text": "Local network permission"
+   "text": "Devices on your Wi-Fi"
   },
   "guide_a17_lan_missing": {
    "hash": "c56523384b35acc7",
@@ -7565,11 +7816,6 @@
    "hash": "a81ec250f9dc8fa1",
    "kind": "string",
    "text": "Android 17 no longer lets an app in one profile reach a server that an app in the other profile runs on this phone. If a sharing app stopped connecting, use Shelter\\'s Files and \\\"Send to\\\" instead. Tap to open Files."
-  },
-  "guide_a17_not_yet": {
-   "hash": "6f0d6598f38fd618",
-   "kind": "string",
-   "text": "Your phone runs Android %1$s. These checks matter once it gets Android 17."
   },
   "guide_a17_section": {
    "hash": "1c1f4600bd7d859a",
@@ -7615,9 +7861,9 @@
    "text": "Give it back in the app\\'s permissions."
   },
   "guide_goal": {
-   "hash": "2f6bece050ec7754",
+   "hash": "53afa402c5f52026",
    "kind": "string",
-   "text": "Set up by goal"
+   "text": "Set-up guide"
   },
   "guide_goal_change": {
    "hash": "a77a64d3926e4309",
@@ -7745,11 +7991,6 @@
    "kind": "string",
    "text": "A second WhatsApp, Telegram or game, with its own keyboard and passwords"
   },
-  "guide_goal_section": {
-   "hash": "6028247817cd0f20",
-   "kind": "string",
-   "text": "Set-up"
-  },
   "guide_goal_steps": {
    "hash": "7d68142850375960",
    "kind": "string",
@@ -7856,9 +8097,14 @@
    "text": "Unfreeze it for ten minutes and open it"
   },
   "guide_inspect_section": {
-   "hash": "f91236a64cd2bdbf",
+   "hash": "1565055edcff04be",
    "kind": "string",
-   "text": "Inspection tile"
+   "text": "Show an app for 10 minutes"
+  },
+  "guide_inspect_status_none": {
+   "hash": "30f2bb615d5cd493",
+   "kind": "string",
+   "text": "No app chosen yet"
   },
   "guide_intro": {
    "hash": "18267620b7d8b6cb",
@@ -8074,9 +8320,9 @@
    }
   },
   "guide_kt_fix": {
-   "hash": "db94263169df3206",
+   "hash": "35191bed5e5d3367",
    "kind": "string",
-   "text": "What to change on your %1$s:"
+   "text": "What to change on your %1$s phone:"
   },
   "guide_kt_inexact": {
    "hash": "b911c4946732f5de",
@@ -8212,10 +8458,20 @@
    "kind": "string",
    "text": "Set Shelter up for what you need, step by step."
   },
+  "guide_listeners_missing": {
+   "hash": "6871bc624a392dd4",
+   "kind": "string",
+   "text": "Your phone has no such screen for work apps. Shelter\\'s Notifications page can ask for this access instead."
+  },
   "guide_loading": {
    "hash": "ecc8549cdffea5ba",
    "kind": "string",
    "text": "Loading…"
+  },
+  "guide_lock_phone_first": {
+   "hash": "58884989aa7c097b",
+   "kind": "string",
+   "text": "Android asks for a phone screen lock first. After that you can give work apps their own lock."
   },
   "guide_never": {
    "hash": "056fbc2a35bf878f",
@@ -8263,9 +8519,9 @@
    "text": "Add another app"
   },
   "guide_pack_add_desc": {
-   "hash": "f46ad168b8f8c9e3",
+   "hash": "fcf717b39c9797cc",
    "kind": "string",
-   "text": "An app of the work profile that should be part of this pack"
+   "text": "Add a work app to this pack"
   },
   "guide_pack_applied": {
    "hash": "f3f3d6cf6285ca43",
@@ -8301,9 +8557,9 @@
    "text": "Set up again"
   },
   "guide_pack_apply_desc": {
-   "hash": "4dbd2a738758622d",
+   "hash": "ae30f021d736d0b4",
    "kind": "string",
-   "text": "Refuse permissions and freeze after use, for the apps found in the work profile"
+   "text": "Block their access to your data and freeze them after use"
   },
   "guide_pack_apply_yes": {
    "hash": "3e4b8fe0b67c065c",
@@ -8325,15 +8581,20 @@
    "kind": "string",
    "text": "China"
   },
-  "guide_pack_cn_desc": {
-   "hash": "567a1ceb8a08aa75",
+  "guide_pack_cn_antifraud_app": {
+   "hash": "2036f255d90dee04",
    "kind": "string",
-   "text": "WeChat, Alipay and the anti-fraud app, with permissions refused"
+   "text": "Anti-fraud app (National Anti-Fraud Center)"
+  },
+  "guide_pack_cn_desc": {
+   "hash": "e26712d78c1abd18",
+   "kind": "string",
+   "text": "WeChat, Alipay and the anti-fraud app, with no access to your data"
   },
   "guide_pack_cn_text": {
-   "hash": "9ad5ea5145a49405",
+   "hash": "e54edf4c32526313",
    "kind": "string",
-   "text": "For people who need WeChat, Alipay or the National Anti-Fraud Center app. In the work profile they cannot see your personal contacts, photos or apps. The pack refuses them contacts and location, freezes Alipay after use, and keeps the anti-fraud app installed but inert: frozen, in quarantine, every permission refused. The inspection tile unfreezes it for ten minutes when you need to show it."
+   "text": "For people who need WeChat, Alipay or the National Anti-Fraud Center app. In the work profile they cannot see your personal contacts, photos or apps. The pack refuses them contacts and location, freezes Alipay after use, and keeps the anti-fraud app installed but inert: frozen, in quarantine, every permission refused. The \\\"Show app for 10 min\\\" tile in quick settings unfreezes it for ten minutes when you need to show it."
   },
   "guide_pack_cn_tile": {
    "hash": "fb5ebd60902f8a9f",
@@ -8422,9 +8683,9 @@
    "text": "Iran"
   },
   "guide_pack_ir_desc": {
-   "hash": "854afb638f74ed06",
+   "hash": "6e90f0b3a119380f",
    "kind": "string",
-   "text": "Eitaa, Bale and Rubika, kept apart"
+   "text": "Eitaa, Bale and Rubika, away from your personal data"
   },
   "guide_pack_ir_text": {
    "hash": "213d2be3b9f8f677",
@@ -8460,9 +8721,9 @@
    "text": "Russia"
   },
   "guide_pack_ru_desc": {
-   "hash": "2fec772bc668c0eb",
+   "hash": "9da014ab743f01af",
    "kind": "string",
-   "text": "MAX, Gosuslugi and RuStore, kept apart"
+   "text": "MAX, Gosuslugi and RuStore, away from your personal data"
   },
   "guide_pack_ru_text": {
    "hash": "a39315306c92368f",
@@ -8490,9 +8751,9 @@
    "text": "Trip to China"
   },
   "guide_pack_trip_cn_desc": {
-   "hash": "ff66ffec2e0a3828",
+   "hash": "18de5ce6e36025a9",
    "kind": "string",
-   "text": "WeChat, Alipay, DiDi and Amap for the trip, asleep at home"
+   "text": "WeChat, Alipay, DiDi and Amap. Frozen until you travel."
   },
   "guide_pack_trip_cn_text": {
    "hash": "b839f308b8dcb001",
@@ -8558,14 +8819,14 @@
    "text": "Needed to freeze the apps after you use them"
   },
   "guide_pack_vn": {
-   "hash": "5b796e730fa70696",
+   "hash": "e8d763b808719344",
    "kind": "string",
-   "text": "Vietnam: VNeID"
+   "text": "Vietnam"
   },
   "guide_pack_vn_desc": {
-   "hash": "ddaea3511911c129",
+   "hash": "7568a1dbb5c35f9d",
    "kind": "string",
-   "text": "The ID app, with NFC and the camera checked"
+   "text": "VNeID, the ID app. Checks the card reader and camera."
   },
   "guide_pack_vn_text": {
    "hash": "642c7391a09d1d38",
@@ -8603,9 +8864,14 @@
    "text": "A pack sets up apps that people in a country are often asked to install, so they live in the work profile with as little access as possible. A pack never installs or removes anything, and you can undo it."
   },
   "guide_packs_lead": {
-   "hash": "b79eef3cb36c9af8",
+   "hash": "2d1e3273a236e581",
    "kind": "string",
-   "text": "Ready-made set-ups for apps some countries ask you to use."
+   "text": "Ready-made set-ups for apps some countries or trips need."
+  },
+  "guide_packs_open": {
+   "hash": "5404009cfabbb0d8",
+   "kind": "string",
+   "text": "Ready-made set-ups"
   },
   "guide_packs_section": {
    "hash": "30c20b24bf420041",
@@ -8813,9 +9079,9 @@
    "text": "Shortcuts to work apps on Android 7"
   },
   "guide_perm_state_both": {
-   "hash": "9f16bc40380c210f",
+   "hash": "74f407dcd77c2fc0",
    "kind": "string",
-   "text": "Personal profile: %1$s · work profile: %2$s"
+   "text": "Personal: %1$s · Work: %2$s"
   },
   "guide_perm_state_personal_off": {
    "hash": "9e231f1e73442330",
@@ -8977,10 +9243,15 @@
    "kind": "string",
    "text": "App info, storage and permissions of each work app"
   },
-  "guide_screen_battery": {
-   "hash": "7cfa0024c2515179",
+  "guide_screen_apps_work_tab": {
+   "hash": "972b534d8f45107a",
    "kind": "string",
-   "text": "Battery optimisation"
+   "text": "Then tap the Work tab at the top."
+  },
+  "guide_screen_battery": {
+   "hash": "959d671ff90a3be4",
+   "kind": "string",
+   "text": "Battery optimization"
   },
   "guide_screen_battery_desc": {
    "hash": "c4a9a6d24a24d9ab",
@@ -9108,9 +9379,9 @@
    "text": "The profile\\'s own page, with sharing switches such as the work calendar"
   },
   "guide_screen_profile_desc_short": {
-   "hash": "4ab97e1c7392f598",
+   "hash": "4d5a9bab1c36df04",
    "kind": "string",
-   "text": "Its own page, with switches like the work calendar"
+   "text": "Sharing switches, like work events in your calendar"
   },
   "guide_screen_storage": {
    "hash": "e68334e1076eddf7",
@@ -9133,9 +9404,9 @@
    "text": "Work apps that may see which apps you use"
   },
   "guide_self": {
-   "hash": "36ec5dd94c69e400",
+   "hash": "62ddf503c1ff1739",
    "kind": "string",
-   "text": "What Shelter Plus itself does"
+   "text": "What Shelter itself does"
   },
   "guide_self_bytes": {
    "hash": "f54a45507ff2211e",
@@ -9143,24 +9414,29 @@
    "text": "Sent %1$s, received %2$s"
   },
   "guide_self_desc": {
-   "hash": "f63ec856267f6dd6",
+   "hash": "64c945edb512cf49",
    "kind": "string",
-   "text": "Its permissions and why, and every time it goes online"
+   "text": "What Shelter may do, and when it goes online"
   },
   "guide_self_filter": {
    "hash": "d779905443d78f57",
    "kind": "string",
    "text": "Ad and tracker filter (work profile)"
   },
+  "guide_self_filter_counts": {
+   "hash": "7f2171fea0a6f081",
+   "kind": "string",
+   "text": "Checked: %1$d, blocked: %2$d"
+  },
+  "guide_self_filter_how": {
+   "hash": "003fc3cc0d070dd8",
+   "kind": "string",
+   "text": "On. Shelter checks which websites work apps try to reach and blocks ads and trackers. It uses your network\\'s own server, or Quad9 if there is none"
+  },
   "guide_self_filter_off": {
    "hash": "9d259339961d1e4e",
    "kind": "string",
    "text": "Off: Shelter makes no lookups for work apps"
-  },
-  "guide_self_filter_on": {
-   "hash": "5a91dea3f57a5b10",
-   "kind": "string",
-   "text": "On: passes the lookups of work apps to your network\\'s DNS server (Quad9 if the network has none). Passed on since it started: %1$d, blocked: %2$d"
   },
   "guide_self_filter_short": {
    "hash": "23c0fb435d89f0bf",
@@ -9196,6 +9472,11 @@
    "hash": "aec4e31232e3288d",
    "kind": "string",
    "text": "Shelter is a guest on your phone with a lot of power over the work profile. Here is what it holds, and what it does with the internet."
+  },
+  "guide_self_last_check": {
+   "hash": "ab3ae690b9d09fcd",
+   "kind": "string",
+   "text": "Last check: %1$s"
   },
   "guide_self_lead": {
    "hash": "022bb513b21ec670",
@@ -9233,9 +9514,9 @@
    "text": "Shelter created the work profile and manages it: it can freeze apps, refuse permissions and set rules there. It has no such power in your personal profile."
   },
   "guide_self_owner_desc_short": {
-   "hash": "6f15e95a66f18ae7",
+   "hash": "40d387da549f2441",
    "kind": "string",
-   "text": "It runs the work profile. It has no such power over your own apps."
+   "text": "Shelter runs the work profile. It cannot control your personal apps."
   },
   "guide_self_permissions": {
    "hash": "64083a62a1e8834d",
@@ -9277,6 +9558,11 @@
    "kind": "string",
    "text": "Online for the ad filter and updates"
   },
+  "guide_self_status_filter_only": {
+   "hash": "a9b803e67e6615ea",
+   "kind": "string",
+   "text": "Online only for the ad filter"
+  },
   "guide_self_traffic": {
    "hash": "f042aa3c6c1f5134",
    "kind": "string",
@@ -9287,20 +9573,25 @@
    "kind": "string",
    "text": "Counted by Android since the phone started (%1$s)"
   },
+  "guide_self_traffic_status": {
+   "hash": "74f407dcd77c2fc0",
+   "kind": "string",
+   "text": "Personal: %1$s · Work: %2$s"
+  },
   "guide_self_update": {
    "hash": "b8ffc51147812438",
    "kind": "string",
    "text": "Update check"
   },
-  "guide_self_update_auto": {
-   "hash": "f7ebe1038d2299ae",
+  "guide_self_update_how_auto": {
+   "hash": "a4e9b87242db62d7",
    "kind": "string",
-   "text": "Once a day and when you ask; asks GitHub (api.github.com) for the newest version. Last time: %1$s"
+   "text": "Once a day, and when you tap Check for an update"
   },
-  "guide_self_update_manual": {
-   "hash": "29fd9b5a9788573d",
+  "guide_self_update_how_manual": {
+   "hash": "b57d0feb28834483",
    "kind": "string",
-   "text": "Only when you ask; asks GitHub (api.github.com) for the newest version. Last time: %1$s"
+   "text": "Only when you tap Check for an update. Shelter asks GitHub for the newest version"
   },
   "guide_self_why": {
    "hash": "dee03b00894bd77b",
@@ -9353,9 +9644,9 @@
    "text": "Each row opens the work profile\\'s own copy of a settings screen, also on phones that hide these screens or grey them out."
   },
   "guide_settings_lead": {
-   "hash": "2c2990d7dd5a3ac5",
+   "hash": "d3a615ffb9fcaef0",
    "kind": "string",
-   "text": "Open the work profile\\'s own copy of a settings screen."
+   "text": "Open the work profile\\'s own settings, one screen at a time."
   },
   "guide_settings_missing": {
    "hash": "65f3d1709380a683",
@@ -9478,9 +9769,9 @@
    "text": "Learn the words Shelter uses"
   },
   "guide_step_help_desc": {
-   "hash": "9c1d1fb937947cc7",
+   "hash": "5ca57e679c73f4ef",
    "kind": "string",
-   "text": "What freeze, pause and mode mean, in plain words"
+   "text": "What freeze, pause and mode mean"
   },
   "guide_step_keyboard": {
    "hash": "f9d7ff69a7af912f",
@@ -9914,10 +10205,13 @@
    "kind": "string",
    "text": "Copy busy times now"
   },
-  "life_busy_days": {
-   "hash": "f8ce4a73f350e236",
-   "kind": "string",
-   "text": "The next %1$d days"
+  "life_busy_days_n": {
+   "hash": "485a67fdc3d84e9a",
+   "kind": "plurals",
+   "text": {
+    "one": "The next %1$d day",
+    "other": "The next %1$d days"
+   }
   },
   "life_busy_done": {
    "hash": "e806282246008b85",
@@ -9952,15 +10246,21 @@
    "kind": "string",
    "text": "What to copy"
   },
-  "life_busy_options_all_day": {
-   "hash": "cbf117a855d84800",
-   "kind": "string",
-   "text": "The next %1$d days, all-day events included"
+  "life_busy_options_all_day_n": {
+   "hash": "7999a75e7fc7168c",
+   "kind": "plurals",
+   "text": {
+    "one": "The next %1$d day, all-day events included",
+    "other": "The next %1$d days, all-day events included"
+   }
   },
-  "life_busy_options_desc": {
-   "hash": "4b15e56654946da8",
-   "kind": "string",
-   "text": "The next %1$d days, without all-day events"
+  "life_busy_options_desc_n": {
+   "hash": "9675c1e2205fb0fd",
+   "kind": "plurals",
+   "text": {
+    "one": "The next %1$d day, without all-day events",
+    "other": "The next %1$d days, without all-day events"
+   }
   },
   "life_busy_permission": {
    "hash": "c826d4ace798841f",
@@ -10001,9 +10301,9 @@
    }
   },
   "life_busy_status": {
-   "hash": "058d377869d72cc6",
+   "hash": "63b3141cf96a3b33",
    "kind": "string",
-   "text": "Shows you as busy in work calendars"
+   "text": "Others see when you are busy"
   },
   "life_check_fine": {
    "hash": "06ce5adcda9f611d",
@@ -10301,9 +10601,9 @@
    "text": "Notifications not allowed"
   },
   "life_driver_none": {
-   "hash": "3a8da03084bcf065",
+   "hash": "45b5dbe419db88c1",
    "kind": "string",
-   "text": "No driver or delivery app is in the work profile yet. Add yours with Add a driver app."
+   "text": "No driver or delivery app in the work profile yet."
   },
   "life_driver_notifications": {
    "hash": "da136886ee7fd5c0",
@@ -10344,9 +10644,9 @@
    "text": "Keep driver apps running and loud"
   },
   "life_driver_warning": {
-   "hash": "e46e28955d0a7c04",
+   "hash": "485ef55d664e8e85",
    "kind": "string",
-   "text": "Some platforms block accounts that run in a cloned or second copy of their app, or one account on two phones. Use each account in one place only, and read the platform\\'s rules before you rely on a second copy."
+   "text": "Some apps block an account that is used in two places. Use each account in one place only."
   },
   "life_everyday_mode_name": {
    "hash": "e1003b95b6e33cd6",
@@ -10781,10 +11081,13 @@
    "kind": "string",
    "text": "%1$s for %2$s, for today"
   },
-  "life_more_minutes": {
-   "hash": "9fba04e526daf4ca",
-   "kind": "string",
-   "text": "%1$d more minutes"
+  "life_more_minutes_n": {
+   "hash": "98808a0a9d297496",
+   "kind": "plurals",
+   "text": {
+    "one": "%1$d more minute",
+    "other": "%1$d more minutes"
+   }
   },
   "life_more_no_lock": {
    "hash": "6e790be8ada8c191",
@@ -10868,9 +11171,9 @@
    "text": "Add a limit on opens"
   },
   "life_opens_add_desc": {
-   "hash": "f896381a1edb382e",
+   "hash": "d86e09a008f35d5b",
    "kind": "string",
-   "text": "Allow an app a number of opens a day, instead of minutes"
+   "text": "Let an app open only a few times a day"
   },
   "life_opens_desc": {
    "hash": "ea7243c89e699eb7",
@@ -11024,14 +11327,14 @@
    "text": "Shizuku asks you once"
   },
   "life_p_shizuku_missing": {
-   "hash": "e012065a9d6d161d",
+   "hash": "06a8ec17fe124ded",
    "kind": "string",
-   "text": "Shizuku is not running"
+   "text": "Start the Shizuku app"
   },
   "life_p_shizuku_missing_desc": {
-   "hash": "097a50ee99cf23cc",
+   "hash": "5f1787eaa0753294",
    "kind": "string",
-   "text": "Needed to pause personal apps"
+   "text": "Shelter needs it to pause personal apps"
   },
   "life_p_shizuku_text": {
    "hash": "342f925acc8b5081",
@@ -11124,9 +11427,9 @@
    "text": "Some items were left out: Shelter only passes on files that the sharing app hands over itself."
   },
   "life_qs_status": {
-   "hash": "db915f8a22b94c74",
+   "hash": "dcd76de85f857853",
    "kind": "string",
-   "text": "Send files with Quick Share from work apps"
+   "text": "Send files to phones nearby"
   },
   "life_qs_toggle": {
    "hash": "7fdd2392417fbe46",
@@ -11237,9 +11540,9 @@
    "text": "If your job needs the work profile"
   },
   "life_sim": {
-   "hash": "5f43dbefb9cb5615",
+   "hash": "792feb12dde1995e",
    "kind": "string",
-   "text": "Bank and UPI apps that check the SIM"
+   "text": "Bank and payment apps that check your SIM"
   },
   "life_sim_allow": {
    "hash": "7863ace4c445529b",
@@ -11272,9 +11575,9 @@
    "text": "Freeze the work copy"
   },
   "life_sim_intro": {
-   "hash": "07c5963dda01154b",
+   "hash": "9aeafb890787c96d",
    "kind": "string",
-   "text": "Many UPI, wallet and bank apps tie your account to the SIM by sending an SMS from the phone. Inside a work profile that SMS often cannot be sent, and setup fails."
+   "text": "Many bank, wallet and payment apps (UPI apps in India, for example) tie your account to the SIM by sending an SMS from the phone. Inside a work profile that SMS often cannot be sent, and setup fails."
   },
   "life_sim_keep_personal": {
    "hash": "fb0b779199a421fd",
@@ -11301,10 +11604,20 @@
    "kind": "string",
    "text": "Text message, phone, map and e-mail links from work apps open in personal apps. Apps that ask the Messages app to send their check then work: you press send in the personal Messages app, from the SIM."
   },
+  "life_sim_no_banks": {
+   "hash": "f8de224f13adee7a",
+   "kind": "string",
+   "text": "No bank app in the work profile checks the SIM"
+  },
   "life_sim_none": {
    "hash": "ff40fffca9b36c95",
    "kind": "string",
    "text": "No app in the work profile asks to send SMS."
+  },
+  "life_sim_others": {
+   "hash": "37ab6a4ed31d1b43",
+   "kind": "string",
+   "text": "Other apps that can send SMS"
   },
   "life_sim_status_allowed": {
    "hash": "270995bc8edec695",
@@ -11337,9 +11650,9 @@
    "text": "The bank checks that the SMS left from the SIM linked to your account. Apps that ask the Messages app to send it can work from the work profile when \\\"Send their SMS from the personal Messages app\\\" is on: the message opens in your personal Messages app and you press send. Apps that send the SMS themselves need the SMS permission inside the work profile, which Shelter can give, but some phones refuse SMS to work profiles altogether, and Android keeps SMS permissions from apps it did not install itself. Nothing can change that without root. In that case keep the app personal."
   },
   "life_two": {
-   "hash": "0f7fa2b7185fae12",
+   "hash": "cf85b85a69b06fc1",
    "kind": "string",
-   "text": "Two numbers, bank and UPI apps"
+   "text": "Second numbers and bank apps"
   },
   "life_two_open": {
    "hash": "39f922f9395fdd35",
@@ -11352,9 +11665,9 @@
    "text": "A second WhatsApp, codes sent by SMS, a second number, and bank apps that check the SIM"
   },
   "life_two_open_desc_short": {
-   "hash": "6081d79cec549b06",
+   "hash": "80aa7442be90a7ea",
    "kind": "string",
-   "text": "A second WhatsApp, SMS codes, a second number"
+   "text": "Another WhatsApp, SMS codes, an extra number"
   }
  },
  "strings_lock.xml": {
@@ -11519,9 +11832,9 @@
    "text": "Switch on \\\"Lock when I leave the work apps\\\" first."
   },
   "lockplus_cold_now": {
-   "hash": "011016a25c3298c3",
+   "hash": "d981aff099247288",
    "kind": "string",
-   "text": "Deep-lock now"
+   "text": "Deep lock now"
   },
   "lockplus_cold_now_desc": {
    "hash": "9de210b2901a08e7",
@@ -11544,9 +11857,9 @@
    "text": "Switch the recovery code on"
   },
   "lockplus_daily_at": {
-   "hash": "a353e6f1db369e09",
+   "hash": "46690057667ee493",
    "kind": "string",
-   "text": "Every day at %1$s"
+   "text": "At %1$s"
   },
   "lockplus_err_android": {
    "hash": "b64e1fe3fe2320a6",
@@ -11669,14 +11982,19 @@
    "text": "How soon work apps lock after you leave them"
   },
   "lockplus_lock_now": {
-   "hash": "a25d73b4bac7d452",
+   "hash": "c101f78d43c0882d",
    "kind": "string",
-   "text": "Lock the work profile now"
+   "text": "Lock work apps now"
   },
   "lockplus_lock_now_desc": {
    "hash": "4a7f9cc142ab17a0",
    "kind": "string",
    "text": "Work apps ask for the work PIN again. The phone stays unlocked."
+  },
+  "lockplus_lock_now_needs_pin": {
+   "hash": "c242c9532430b42b",
+   "kind": "string",
+   "text": "Needs a work PIN first"
   },
   "lockplus_locked": {
    "hash": "24ecfb256f8b09f0",
@@ -11729,9 +12047,9 @@
    "text": "Shelter cannot open the recovery screen right now. It works while the phone has not been restarted since the work profile was last unlocked; after a restart, a deep lock or a pause, Android keeps the work profile sealed until its PIN is typed."
   },
   "lockplus_pause_at": {
-   "hash": "3127311392a633b8",
+   "hash": "9e63687172b31291",
    "kind": "string",
-   "text": "Pause every day at"
+   "text": "Pause every day"
   },
   "lockplus_pause_confirm": {
    "hash": "1782445478a384c5",
@@ -11774,9 +12092,9 @@
    "text": "Could not pause the work profile"
   },
   "lockplus_pause_now": {
-   "hash": "886e797f67122562",
+   "hash": "e9999bdad8ee034d",
    "kind": "string",
-   "text": "Pause the work profile now"
+   "text": "Pause work apps now"
   },
   "lockplus_pause_now_desc": {
    "hash": "021b3f43ca4f1b3a",
@@ -11787,6 +12105,11 @@
    "hash": "97d6b8916e7f3170",
    "kind": "string",
    "text": "Work apps stop and send no notifications"
+  },
+  "lockplus_pause_status_at": {
+   "hash": "ba8c54e94908b295",
+   "kind": "string",
+   "text": "Pauses every day at %1$s"
   },
   "lockplus_pause_status_none": {
    "hash": "6d5f3da69665ed73",
@@ -11819,9 +12142,9 @@
    "text": "Work profile paused"
   },
   "lockplus_pin_hours": {
-   "hash": "8e3a005bb85c724a",
+   "hash": "8ba29bfc9a191df5",
    "kind": "string",
-   "text": "Ask for the PIN at least every…"
+   "text": "How often to ask for the work PIN"
   },
   "lockplus_pin_hours_default": {
    "hash": "a2ae72f5c58b5e4f",
@@ -11946,10 +12269,13 @@
    "kind": "string",
    "text": "The new PIN needs at least 4 characters."
   },
-  "lockplus_rec_err_wait": {
-   "hash": "c770ce5f77489246",
-   "kind": "string",
-   "text": "Too many wrong codes. Try again in %1$d seconds."
+  "lockplus_rec_err_wait_n": {
+   "hash": "529a88dca6fb60be",
+   "kind": "plurals",
+   "text": {
+    "one": "Too many wrong codes. Try again in %1$d second.",
+    "other": "Too many wrong codes. Try again in %1$d seconds."
+   }
   },
   "lockplus_rec_err_weak": {
    "hash": "d827487325ecb8cb",
@@ -12177,9 +12503,9 @@
    "text": "Android asks for the work PIN before turning the work profile on"
   },
   "lockplus_resume_at": {
-   "hash": "9617165a067604bd",
+   "hash": "9be68797c00ea880",
    "kind": "string",
-   "text": "Turn back on every day at"
+   "text": "Turn back on every day"
   },
   "lockplus_resume_at_note": {
    "hash": "11cf1dc8580847a4",
@@ -12207,9 +12533,9 @@
    "text": "Choose a time"
   },
   "lockplus_section_admin": {
-   "hash": "60990b9ca8dc19f2",
+   "hash": "a276676b4765bab3",
    "kind": "string",
-   "text": "Admin block messages"
+   "text": "Message when something is blocked"
   },
   "lockplus_section_auto": {
    "hash": "c3fc8238eb4892f5",
@@ -12451,20 +12777,25 @@
    "kind": "string",
    "text": "When a Shelter switch blocks something, Android says: \\\"%1$s\\\""
   },
-  "lockplus_support_edit": {
-   "hash": "939047cffe667339",
+  "lockplus_support_desc_short": {
+   "hash": "1c4eb3ad8178c75a",
    "kind": "string",
-   "text": "Change the explanation"
+   "text": "Android shows your message when Shelter blocks something"
+  },
+  "lockplus_support_edit": {
+   "hash": "af465b27e7684f9a",
+   "kind": "string",
+   "text": "Change the message"
   },
   "lockplus_support_edit_desc": {
-   "hash": "85bae7b1f7801368",
+   "hash": "13bd682da9cd9c72",
    "kind": "string",
-   "text": "Your own short text, up to 200 characters. Leave it empty for Shelter\\'s."
+   "text": "Write your own message, up to 200 characters. Leave it empty for the usual one."
   },
   "lockplus_support_edit_desc_short": {
-   "hash": "6a527cec22eac9e0",
+   "hash": "9009060e2c077292",
    "kind": "string",
-   "text": "Your own short text, or empty for Shelter\\'s"
+   "text": "Write your own message, or leave it empty for the usual one"
   },
   "lockplus_support_edit_hint": {
    "hash": "55f1c04a284f6594",
@@ -12477,9 +12808,9 @@
    "text": "This work profile is managed by Shelter Plus, an app you installed and control yourself. Nobody else manages it. Messages that mention your \\\"admin\\\" or \\\"IT\\\" mean a switch that you turned on in Shelter."
   },
   "lockplus_support_short_default": {
-   "hash": "71ad4297040efa2d",
+   "hash": "cf33f01cec2dbf81",
    "kind": "string",
-   "text": "Turned off in Shelter Plus. You manage this work profile yourself: open Shelter to change it."
+   "text": "Turned off in Shelter. Open Shelter to change it."
   }
  },
  "strings_net.xml": {
@@ -12562,9 +12893,9 @@
    "text": "Chosen apps go offline between two times, like at night"
   },
   "netplus_soft_cutoff_desc_short": {
-   "hash": "e7f9c22860446e09",
+   "hash": "64235cc97d4fcb97",
    "kind": "string",
-   "text": "The filter keeps running, but cut-off apps get a weaker block"
+   "text": "Ads stay blocked, but offline apps are not fully cut off"
   },
   "netplus_soft_cutoff_short": {
    "hash": "6c80d2edc28ae1b0",
@@ -12577,9 +12908,9 @@
    "text": "Always-on VPN for work apps"
   },
   "netx_activity": {
-   "hash": "c5eb195e94c36f88",
+   "hash": "ed705cfb0c5eaeab",
    "kind": "string",
-   "text": "Network log that keeps your VPN"
+   "text": "Network log (works with your VPN)"
   },
   "netx_activity_all_apps": {
    "hash": "8b2ac169497e1b32",
@@ -12631,6 +12962,11 @@
    "hash": "d0d340fe5bbced8d",
    "kind": "string",
    "text": "Nothing yet. Android hands over its first batch within about an hour and a half of work apps going online."
+  },
+  "netx_activity_empty_off": {
+   "hash": "b8cce4b435c0471a",
+   "kind": "string",
+   "text": "Nothing here. Recording is off."
   },
   "netx_activity_fetch": {
    "hash": "a4bcc3d4ff86fc0d",
@@ -12883,10 +13219,13 @@
    "kind": "string",
    "text": "DNS server for work apps"
   },
-  "netx_dns_stats": {
-   "hash": "9a21d7a20485473a",
-   "kind": "string",
-   "text": "Since the last change: %1$d lookups answered, %2$d failed."
+  "netx_dns_stats_n": {
+   "hash": "ce1d38ed1ba145ec",
+   "kind": "plurals",
+   "text": {
+    "one": "Since the last change: %1$d lookup answered, %2$d failed.",
+    "other": "Since the last change: %1$d lookups answered, %2$d failed."
+   }
   },
   "netx_dns_strict": {
    "hash": "e5da5aef5630accf",
@@ -13014,9 +13353,9 @@
    "text": "Needs an always-on VPN app"
   },
   "netx_exc_status_shelter": {
-   "hash": "3e1ab6a53ae86c0f",
+   "hash": "7602dd3efd84e1ff",
    "kind": "string",
-   "text": "Not while Shelter holds the VPN slot"
+   "text": "Off while Shelter\\'s filter is on"
   },
   "netx_filter_lists_summary": {
    "hash": "6eb45c54649cb491",
@@ -13188,10 +13527,13 @@
    "kind": "string",
    "text": "Filter lists"
   },
-  "netx_lists_about_count": {
-   "hash": "6d4d7ed770c06f30",
-   "kind": "string",
-   "text": "(about %1$d domains)"
+  "netx_lists_about_count_n": {
+   "hash": "a7c66f47123caa09",
+   "kind": "plurals",
+   "text": {
+    "one": "(about %1$d domain)",
+    "other": "(about %1$d domains)"
+   }
   },
   "netx_lists_auto": {
    "hash": "af7d69de59779f66",
@@ -13239,10 +13581,13 @@
     "other": "Shelter downloads %1$d lists from %2$s. Only the lists are fetched; nothing about you is sent."
    }
   },
-  "netx_lists_download_size": {
-   "hash": "0adc4641acbf1517",
-   "kind": "string",
-   "text": "That is roughly %1$d domains."
+  "netx_lists_download_size_n": {
+   "hash": "fea4cfab29e90f97",
+   "kind": "plurals",
+   "text": {
+    "one": "That is roughly %1$d domain.",
+    "other": "That is roughly %1$d domains."
+   }
   },
   "netx_lists_empty": {
    "hash": "00374fe3bc20bf71",
@@ -13294,10 +13639,13 @@
    "kind": "string",
    "text": "Downloading. Shelter tells you when the lists are ready."
   },
-  "netx_lists_summary": {
-   "hash": "fd228fb08981fb7e",
-   "kind": "string",
-   "text": "%1$s. About %2$d domains in all."
+  "netx_lists_summary_n": {
+   "hash": "3705fc23713ae7db",
+   "kind": "plurals",
+   "text": {
+    "one": "%1$s. Blocks about %2$s site.",
+    "other": "%1$s. Blocks about %2$s sites."
+   }
   },
   "netx_lists_too_big": {
    "hash": "6b0b83e436d152b2",
@@ -13480,9 +13828,9 @@
    "text": "VPN-like network interfaces any app can list: %1$s"
   },
   "netx_see_ip": {
-   "hash": "12148a8a09131430",
+   "hash": "c29be0ea04240464",
    "kind": "string",
-   "text": "Look up the public address"
+   "text": "See your internet address"
   },
   "netx_see_ip_asking": {
    "hash": "e05aa92a36a7681b",
@@ -13500,9 +13848,9 @@
    "text": "The address and country servers see, for work apps and for personal apps. Asks a server on the internet."
   },
   "netx_see_ip_desc_short": {
-   "hash": "f1b99274625a075b",
+   "hash": "f4ee9c94fde3fe7b",
    "kind": "string",
-   "text": "The address servers see. Asks a server on the internet"
+   "text": "The address websites see. Asks one website once"
   },
   "netx_see_ip_different": {
    "hash": "e29da28dc942453b",
@@ -13801,6 +14149,11 @@
    "kind": "string",
    "text": "%1$s (%2$s)\\n%3$s"
   },
+  "fn_away_log_none_today": {
+   "hash": "5321c3fc7ac4fd5f",
+   "kind": "string",
+   "text": "None sent today. Tap to see the last ones."
+  },
   "fn_away_log_today": {
    "hash": "48c6eabe8f60a9cb",
    "kind": "plurals",
@@ -13823,6 +14176,11 @@
    "hash": "7bb36d20611d8c71",
    "kind": "string",
    "text": "Outside work hours (%1$s), chats in the chosen apps get your answer once."
+  },
+  "fn_away_on_hours_short": {
+   "hash": "a864a4b465a7a5c4",
+   "kind": "string",
+   "text": "Outside work hours, chats in the chosen apps get your answer once"
   },
   "fn_away_pick_first": {
    "hash": "8dfef9074baebe88",
@@ -13942,6 +14300,14 @@
    "kind": "string",
    "text": "Good to know"
   },
+  "fn_call_info_n": {
+   "hash": "93e0de634a408c9c",
+   "kind": "plurals",
+   "text": {
+    "one": "%d thing to know",
+    "other": "%d things to know"
+   }
+  },
   "fn_call_intro_fine": {
    "hash": "ec628f35f1c607f7",
    "kind": "string",
@@ -13981,9 +14347,9 @@
    "text": "This needs Shizuku, running and allowed for Shelter."
   },
   "fn_call_ok": {
-   "hash": "17a61b111dbb4815",
+   "hash": "7555670536449f3a",
    "kind": "string",
-   "text": "Fine"
+   "text": "All good"
   },
   "fn_call_status_failed": {
    "hash": "b6f6613c5cb78702",
@@ -14032,9 +14398,9 @@
    "text": "What works where"
   },
   "fn_car_explain": {
-   "hash": "14d25922563f41d4",
+   "hash": "0d07f6a4b8cf95ba",
    "kind": "string",
-   "text": "Smartwatches (Wear OS, Galaxy Watch, most fitness watches) show the copies with their Reply button.\\n\\nAndroid Auto reads them aloud and lets you answer by voice. It only shows messages of apps installed from the Play Store, so for Shelter Plus switch on \\\"Unknown sources\\\" in Android Auto\\'s developer settings (tap its version number ten times to see them).\\n\\nYour answers go out through the work app\\'s own Reply button, and only while the two profiles are connected (\\\"Sync Work Screenshots\\\")."
+   "text": "Smartwatches (Wear OS, Galaxy Watch, most fitness watches) show the copies with their Reply button.\\n\\nAndroid Auto reads them aloud and lets you answer by voice. It only shows messages of apps installed from the Play Store, so for Shelter Plus switch on \\\"Unknown sources\\\" in Android Auto\\'s developer settings (tap its version number ten times to see them).\\n\\nYour answers go out through the work app\\'s own Reply button, and only while the two profiles are connected (\\\"Copy work screenshots\\\")."
   },
   "fn_chk_background_bad": {
    "hash": "7a4017772da9ad23",
@@ -14047,19 +14413,19 @@
    "text": "Android stops it while it is not on screen, so calls do not arrive. Tap to lift the restriction."
   },
   "fn_chk_battery_ok": {
-   "hash": "d6cb9e9fbf7d80eb",
+   "hash": "645b678887c40aff",
    "kind": "string",
-   "text": "Not battery-optimised"
+   "text": "Not battery-optimized"
   },
   "fn_chk_battery_warn": {
-   "hash": "7f8748146410b498",
+   "hash": "40cda7acd928cf63",
    "kind": "string",
-   "text": "Battery-optimised"
+   "text": "Battery saving may delay calls"
   },
   "fn_chk_battery_warn_desc": {
-   "hash": "2558ce0aef7c8ef1",
+   "hash": "f127b03b7d9ef3b6",
    "kind": "string",
-   "text": "Calls may arrive late while the phone sleeps. Tap, find the app in the work profile\\'s list and choose \\\"Don\\'t optimise\\\"."
+   "text": "Tap, find the app and choose \\\"Don\\'t optimize\\\". Otherwise calls may come late while the phone sleeps."
   },
   "fn_chk_channel_low": {
    "hash": "f8d992065e815666",
@@ -14167,9 +14533,9 @@
    "text": "Does not ask for the call screen"
   },
   "fn_chk_fsi_none_desc": {
-   "hash": "58400244b6e98b57",
+   "hash": "01bc3b13d2ccb9f2",
    "kind": "string",
-   "text": "This app shows calls its own way."
+   "text": "This app shows calls its own way"
   },
   "fn_chk_fsi_ok": {
    "hash": "9ce7627fe4ae7cd5",
@@ -14182,14 +14548,14 @@
    "text": "Calls may take the whole screen, also when the phone is locked"
   },
   "fn_chk_maker": {
-   "hash": "7b5dcb50fe0bd549",
+   "hash": "669550ec312c04e4",
    "kind": "string",
-   "text": "Battery rules of %1$s"
+   "text": "Extra battery rules on %1$s phones"
   },
   "fn_chk_maker_desc": {
-   "hash": "ff3fc2de7c8ccb5f",
+   "hash": "53624e90a4e18946",
    "kind": "string",
-   "text": "Phone makers add battery rules of their own that Android cannot report. Tap for the steps for your phone."
+   "text": "Tap for the steps for your phone. These rules can stop calls, and Android cannot see them."
   },
   "fn_chk_muted_bad": {
    "hash": "fdb32995a2ef2693",
@@ -14307,9 +14673,9 @@
    "text": "Notifications of the chosen apps are put away and come back together at %1$s. Android may still sound or show each one for a moment when it arrives: use \\\"Make an app silent too\\\" to stop that."
   },
   "fn_digest_on_desc_short": {
-   "hash": "3c581ecb87b87162",
+   "hash": "408df9c05e42124b",
    "kind": "string",
-   "text": "Put away, then delivered together at %1$s"
+   "text": "Held back, then shown together at %1$s"
   },
   "fn_digest_on_short": {
    "hash": "652fcfd1eadab945",
@@ -14496,9 +14862,9 @@
    "text": "Mark as read"
   },
   "fn_sound": {
-   "hash": "77b4d34786357074",
+   "hash": "3ab4c47155d678bd",
    "kind": "string",
-   "text": "A work sound"
+   "text": "Work sounds"
   },
   "fn_sound_desc": {
    "hash": "7003155e2c44fa4f",
@@ -14709,9 +15075,9 @@
    "text": "Gatekeeper"
   },
   "ach_quarantine_desc": {
-   "hash": "b2a75e094d0104c9",
+   "hash": "ee1cddc46638e124",
    "kind": "string",
-   "text": "Put an app in quarantine"
+   "text": "Wall off an untrusted app"
   },
   "ach_shake": {
    "hash": "a63d5caf901b2582",
@@ -14739,9 +15105,9 @@
    "text": "Great wall"
   },
   "ach_wall_desc": {
-   "hash": "8c94b9011a4138ff",
+   "hash": "e736c23bfb62aab2",
    "kind": "string",
-   "text": "Block 1000 ad and tracker lookups"
+   "text": "Block 1000 ads and trackers"
   },
   "api_dangerous": {
    "hash": "7d3750f030560fc6",
@@ -14774,9 +15140,9 @@
    "text": "Every command for automation apps"
   },
   "api_docs_desc": {
-   "hash": "5f96d647b9b4ea75",
+   "hash": "8610e4d90bca43a4",
    "kind": "string",
-   "text": "The full list with examples for MacroDroid, Tasker and adb (opens GitHub)"
+   "text": "Every command, with examples (opens a web page)"
   },
   "api_events": {
    "hash": "b9f58b799a76db6b",
@@ -14784,14 +15150,24 @@
    "text": "Tell automation apps what happens"
   },
   "api_events_desc": {
-   "hash": "4bb716c4dac8eb22",
+   "hash": "06e571067889005d",
    "kind": "string",
-   "text": "Mode changes, focus sessions, apps frozen or unfrozen, limits reached, new apps, updates. Sent as a broadcast any app can receive. Events from the work profile need \\\"Sync Work Screenshots\\\"."
+   "text": "Mode changes, focus sessions, apps frozen or unfrozen, limits reached, new apps, updates. Sent as a broadcast any app can receive. Events from the work profile need \\\"Copy work screenshots\\\"."
   },
   "api_lock_refused": {
    "hash": "3dffa401099fe0fa",
    "kind": "string",
    "text": "Shelter\\'s lock was not answered"
+  },
+  "api_work_locked_too_long": {
+   "hash": "ea937f0fb4b7cdc8",
+   "kind": "string",
+   "text": "The work profile was locked too long, so the command did not run. Unlock the work profile first, then send the command again."
+  },
+  "api_work_no_answer": {
+   "hash": "7c6f5ebf22c5ddef",
+   "kind": "string",
+   "text": "The work profile did not answer in time, so the command may not have run. If the work profile is locked or paused, unlock it or turn it on first. Then send the command again."
   },
   "apk_check_app": {
    "hash": "12d56b890eeb4275",
@@ -14839,9 +15215,9 @@
    "text": "When you open Shelter after installing an app, it offers to put it in the work profile too"
   },
   "apps_default_ask": {
-   "hash": "7e57f3981b34f8f7",
+   "hash": "a4a292a57fca7e6e",
    "kind": "string",
-   "text": "Ask each time (Android decides)"
+   "text": "Not chosen: Android asks you each time"
   },
   "apps_default_browser": {
    "hash": "8fd2d988819d4531",
@@ -14908,10 +15284,13 @@
    "kind": "string",
    "text": "New apps"
   },
-  "apps_new_found": {
-   "hash": "8360a95a91386a81",
-   "kind": "string",
-   "text": "%1$d new apps since you last looked"
+  "apps_new_found_n": {
+   "hash": "7f2d8c7172091b93",
+   "kind": "plurals",
+   "text": {
+    "one": "%1$d new app since you last looked",
+    "other": "%1$d new apps since you last looked"
+   }
   },
   "apps_new_not_now": {
    "hash": "6a8609bada5b4175",
@@ -14984,14 +15363,14 @@
    "text": "Install an update"
   },
   "apps_updates_needs_files": {
-   "hash": "a5ac0569a76858fe",
+   "hash": "f526fc0c9118850d",
    "kind": "string",
-   "text": "Shelter needs access to all files in your personal profile to look in Download. Switch on File Shuttle (Settings), which asks for it, or install the update with \\\"Install APK into Shelter\\\"."
+   "text": "Shelter needs access to all files in your personal profile to look in Download. Switch on File Shuttle (Settings), which asks for it, or install the update with \\\"Install app file in work profile\\\"."
   },
   "apps_updates_needs_shizuku": {
-   "hash": "6ff6f4de2742f5f3",
+   "hash": "5d9fd1f71f1e5e2f",
    "kind": "string",
-   "text": "This installs through Shizuku. Start Shizuku and switch on \\\"Clone Apps Using Shizuku\\\" in Settings."
+   "text": "This installs through Shizuku. Start Shizuku and switch on \\\"Copy apps with Shizuku\\\" in Settings."
   },
   "apps_updates_none": {
    "hash": "24259ad015d853b3",
@@ -15004,9 +15383,9 @@
    "text": "Shelter Plus"
   },
   "battery_honor": {
-   "hash": "8be60c3b1640dddc",
+   "hash": "9304251ee5990b7b",
    "kind": "string",
-   "text": "Settings, Battery, App launch: find Shelter and the work apps (the ones with the briefcase badge), switch off \\\"Manage automatically\\\" and allow auto-launch, secondary launch and running in the background."
+   "text": "Open Settings › Battery › App launch. Find Shelter and each work app (they have a briefcase badge). Turn off Manage automatically, then allow Auto-launch, Secondary launch and Run in background."
   },
   "battery_intro": {
    "hash": "b02dc0c1ad145b94",
@@ -15049,54 +15428,57 @@
    "text": "Open a work app\\'s Manage page in the Work tab, then \\\"System app info of the work copy\\\""
   },
   "battery_oppo": {
-   "hash": "08af01e1718f02bb",
+   "hash": "1582c854d2ac5532",
    "kind": "string",
-   "text": "Settings, Battery, App battery management (or More settings): allow background activity and auto launch for Shelter and your work apps."
+   "text": "Open Settings › Battery › App battery management (or More settings). Allow background activity and auto launch for Shelter. Do the same for each work app."
   },
   "battery_other": {
-   "hash": "458e8894fd1ab1eb",
+   "hash": "55013becb7a0ced2",
    "kind": "string",
-   "text": "Look in Settings, Battery or Apps for \\\"background activity\\\", \\\"auto start\\\" or \\\"battery optimization\\\", and allow it for Shelter and your work apps, in both profiles."
+   "text": "Look in Settings › Battery or Settings › Apps for background activity, auto start or battery optimization. Allow it for Shelter and your work apps, in both profiles."
   },
   "battery_pixel": {
-   "hash": "99ec1aab10511ea6",
+   "hash": "a8bfb1005005e798",
    "kind": "string",
-   "text": "Settings, Apps, Shelter (and each work app), App battery usage: choose \\\"Unrestricted\\\"."
+   "text": "Open Settings › Apps › Shelter › App battery usage and choose Unrestricted. Do the same for each work app."
   },
   "battery_samsung": {
-   "hash": "81fb25b307c3e075",
+   "hash": "dee7dab0ade2b2a7",
    "kind": "string",
-   "text": "Settings, Battery, Background usage limits: add Shelter and your work apps to \\\"Never sleeping apps\\\", and make sure \\\"Put unused apps to sleep\\\" does not catch them."
+   "text": "Open Settings › Battery › Background usage limits › Never sleeping apps and add Shelter and your work apps. Then check that Put unused apps to sleep does not catch them."
   },
   "battery_vivo": {
-   "hash": "6841ca972d23d95c",
+   "hash": "a521c1214fd7bf5d",
    "kind": "string",
-   "text": "Settings, Battery, Background power consumption management: allow high background power use for Shelter and your work apps."
+   "text": "Open Settings › Battery › Background power consumption management. Allow high background power use for Shelter. Do the same for each work app."
   },
   "battery_xiaomi": {
-   "hash": "c1ed1777718f1b36",
+   "hash": "cb21a55665fa4335",
    "kind": "string",
-   "text": "Settings, Apps, Manage apps: open Shelter and each important work app, turn on Autostart, and set Battery saver to \\\"No restrictions\\\"."
+   "text": "Open Settings › Apps › Manage apps › Shelter. Turn on Autostart and set Battery saver to No restrictions. Do the same for each important work app."
   },
   "battery_your_phone": {
-   "hash": "0bf0efe9aa2af02e",
+   "hash": "7c826713af09996a",
    "kind": "string",
-   "text": "On your %1$s"
+   "text": "On your %1$s phone"
   },
   "calc_error": {
    "hash": "405089c8a8223b4b",
    "kind": "string",
    "text": "Error"
   },
-  "chooser_focus": {
-   "hash": "2709616e9350b73f",
-   "kind": "string",
-   "text": "Focus for %1$d minutes"
-  },
   "chooser_focus_end": {
    "hash": "71b4443032518599",
    "kind": "string",
    "text": "End the focus session"
+  },
+  "chooser_focus_n": {
+   "hash": "a1349d156954b651",
+   "kind": "plurals",
+   "text": {
+    "one": "Focus for %1$d minute",
+    "other": "Focus for %1$d minutes"
+   }
   },
   "chooser_title": {
    "hash": "d6d98717c2dfce0c",
@@ -15167,9 +15549,9 @@
    "text": "Let them wait for \\\"a Shelter mode is on\\\" or \\\"a focus session is running\\\""
   },
   "condition_entry_text": {
-   "hash": "ec09f6b2fd0cdb04",
+   "hash": "64f86fa31c44fd85",
    "kind": "string",
-   "text": "In MacroDroid add a constraint (or in Tasker a state) of the kind \\\"Tasker/Locale Plugin\\\" and pick \\\"Shelter Plus condition\\\". Choose a mode, or \\\"a focus session is running\\\".\\n\\nShelter tells the automation app when the mode or the focus session changes. Changes made on Shelter\\'s own screens arrive at once; changes made elsewhere (schedules, rules, tiles) need the connection that \\\"Sync Work Screenshots\\\" keeps open."
+   "text": "In MacroDroid add a constraint (or in Tasker a state) of the kind \\\"Tasker/Locale Plugin\\\" and pick \\\"Shelter Plus condition\\\". Choose a mode, or \\\"a focus session is running\\\".\\n\\nShelter tells the automation app when the mode or the focus session changes. Changes made on Shelter\\'s own screens arrive at once; changes made elsewhere (schedules, rules, tiles) need the connection that \\\"Copy work screenshots\\\" keeps open."
   },
   "condition_focus": {
    "hash": "c0f34ae3d4cad367",
@@ -15252,9 +15634,9 @@
    "text": "Shelter needs notification access in your personal profile to see incoming codes. On the next screen, switch on \\\"Shelter Plus: codes for work apps\\\"."
   },
   "dual_code_no_access": {
-   "hash": "1540a03470aed4f5",
+   "hash": "4f3809b49ac7f750",
    "kind": "string",
-   "text": "Notification access is missing, so no codes are found yet."
+   "text": "Shelter needs notification access to find codes. Tap to allow it."
   },
   "dual_code_open_settings": {
    "hash": "33c18a6a359fadaa",
@@ -15297,9 +15679,9 @@
    "text": "Banks, payments, watches, cars"
   },
   "dual_compat_text": {
-   "hash": "da306f1cd952ba12",
+   "hash": "06d3e16189530438",
    "kind": "string",
-   "text": "• Apps that verify by SMS (many banks, UPI and payment apps): the work copy cannot read SMS. Type the code, use \\\"Copy verification codes\\\", or keep the app personal.\\n• Tap to pay: Android lets only one profile pay at a time; Settings has a \\\"Payment Service Stub\\\" for wallets in the work profile.\\n• Smartwatch apps in the personal profile do not see work notifications: use \\\"On your watch\\\" under Notifications.\\n• Android Auto and similar car screens show personal apps only.\\n• Some apps refuse to run in any work profile and say so. Nothing in Shelter can change that.\\n• Accounts: each copy signs in on its own. Signing out of one does not touch the other."
+   "text": "• Apps that verify by SMS (many banks, UPI and payment apps): the work copy cannot read SMS. Type the code, use \\\"Copy verification codes\\\", or keep the app personal.\\n• Tap to pay: Android lets only one profile pay at a time; Settings has \\\"Tap to pay with a work app\\\" for wallets in the work profile.\\n• Smartwatch apps in the personal profile do not see work notifications: use \\\"On your watch\\\" under Notifications.\\n• Android Auto and similar car screens show personal apps only.\\n• Some apps refuse to run in any work profile and say so. Nothing in Shelter can change that.\\n• Accounts: each copy signs in on its own. Signing out of one does not touch the other."
   },
   "dual_intro": {
    "hash": "3269683a94439d3c",
@@ -15336,6 +15718,11 @@
    "kind": "string",
    "text": "Telling the two copies apart"
   },
+  "dual_labels_status": {
+   "hash": "24aeb290f73beda6",
+   "kind": "string",
+   "text": "Names and shortcuts for the second copy"
+  },
   "dual_set_all_there": {
    "hash": "4e791e142ebef6e5",
    "kind": "string",
@@ -15357,9 +15744,14 @@
    "text": "Messaging"
   },
   "dual_set_none": {
-   "hash": "c5b53c621122c0b7",
+   "hash": "554bbc9ccc303f8d",
    "kind": "string",
-   "text": "None of these is installed in your personal profile"
+   "text": "None of these apps is on your phone"
+  },
+  "dual_set_none_all": {
+   "hash": "e0ef93a9a080469a",
+   "kind": "string",
+   "text": "None of the apps in these sets is on your phone yet."
   },
   "dual_set_offer": {
    "hash": "7b8bc23daf5db85a",
@@ -15422,9 +15814,9 @@
    "text": "A second WhatsApp"
   },
   "dual_whatsapp_missing": {
-   "hash": "05dc2dfc10945e0b",
+   "hash": "604969f5b4836136",
    "kind": "string",
-   "text": "Install WhatsApp or WhatsApp Business in your personal profile first."
+   "text": "Install WhatsApp or WhatsApp Business in your personal profile first"
   },
   "files_add_folder": {
    "hash": "1e7efc0bed5bc4e0",
@@ -15480,9 +15872,9 @@
    "text": "Moving files between the two profiles."
   },
   "files_more": {
-   "hash": "939ca81478793de3",
+   "hash": "80fb367fcebe6078",
    "kind": "string",
-   "text": "More"
+   "text": "Other ways to move files"
   },
   "files_more_desc": {
    "hash": "e6bac0b287a9c614",
@@ -15564,6 +15956,11 @@
    "kind": "string",
    "text": "Shortcuts"
   },
+  "files_shortcuts_status": {
+   "hash": "736b4ef2b7df6f24",
+   "kind": "string",
+   "text": "Work downloads on your home screen"
+  },
   "files_sync": {
    "hash": "55b4d9c325c9043e",
    "kind": "string",
@@ -15590,9 +15987,9 @@
    "text": "What was synced lately"
   },
   "files_sync_status_desc": {
-   "hash": "0188e929849154b3",
+   "hash": "a11a08530768d129",
    "kind": "string",
-   "text": "The last copies, from Shelter\\'s log"
+   "text": "The files Shelter copied last"
   },
   "focus_access": {
    "hash": "2c13315c25d9875d",
@@ -15704,10 +16101,13 @@
    "kind": "string",
    "text": "Every work app was used in the last 30 days."
   },
-  "focus_done_desc": {
-   "hash": "97ae1febae90f345",
-   "kind": "string",
-   "text": "%1$d apps are back. Well done."
+  "focus_done_desc_n": {
+   "hash": "14f99bccf66d0d70",
+   "kind": "plurals",
+   "text": {
+    "one": "%1$d app is back. Well done.",
+    "other": "%1$d apps are back. Well done."
+   }
   },
   "focus_done_title": {
    "hash": "d946b6c788d3ab3e",
@@ -15720,9 +16120,9 @@
    "text": "%1$d minutes"
   },
   "focus_friction": {
-   "hash": "270ff112a261ab0a",
+   "hash": "8cf74c70232012d2",
    "kind": "string",
-   "text": "Unfreeze with friction"
+   "text": "Wait before opening"
   },
   "focus_friction_apps": {
    "hash": "b1a1189cf3067655",
@@ -15815,9 +16215,9 @@
    "text": "Start a focus session"
   },
   "focus_session_start_desc": {
-   "hash": "94ffe08703428f42",
+   "hash": "5b4f1558dd168de8",
    "kind": "string",
-   "text": "Freezes the Auto Freeze list for a while, then gives the apps back"
+   "text": "Freezes the apps on your Auto Freeze list for a while, then unfreezes them"
   },
   "focus_session_stop_desc": {
    "hash": "8a99c9882b57f2b0",
@@ -15829,10 +16229,13 @@
    "kind": "string",
    "text": "Focus for"
   },
-  "focus_started": {
-   "hash": "477afd7f2596e04c",
-   "kind": "string",
-   "text": "%1$d apps frozen for %2$d minutes."
+  "focus_started_n": {
+   "hash": "6bfb328ffa2bfbdf",
+   "kind": "plurals",
+   "text": {
+    "one": "%1$d app frozen for %2$s.",
+    "other": "%1$d apps frozen for %2$s."
+   }
   },
   "focus_stop": {
    "hash": "a5d562cb85c9c3df",
@@ -15974,20 +16377,15 @@
    "kind": "string",
    "text": "Everything looks good"
   },
-  "health_all_good_desc": {
-   "hash": "214489b4ca74c338",
-   "kind": "string",
-   "text": "Shelter Plus has what it needs for the features you use."
-  },
   "health_battery": {
-   "hash": "5e9636c12d840caf",
+   "hash": "423985dd8cddf9de",
    "kind": "string",
-   "text": "Battery: Shelter may run in the background"
+   "text": "Running in the background"
   },
   "health_battery_desc": {
-   "hash": "7c550e9cd5fa975d",
+   "hash": "0d073099c5ef4368",
    "kind": "string",
-   "text": "Otherwise the system may stop Shelter, and automation runs late."
+   "text": "Without it, Android may stop Shelter, and automation runs late."
   },
   "health_checks": {
    "hash": "0869fb32cb47027d",
@@ -15995,14 +16393,14 @@
    "text": "Checks"
   },
   "health_codes": {
-   "hash": "517e41b362d0fa9b",
+   "hash": "553c5776f654287d",
    "kind": "string",
-   "text": "Code relay has notification access"
+   "text": "Copying login codes"
   },
   "health_codes_desc": {
-   "hash": "c84bce24d8e04b5f",
+   "hash": "ef12ee32debc8107",
    "kind": "string",
-   "text": "Without it no verification codes are found."
+   "text": "Shelter needs notification access to find login codes."
   },
   "health_errors": {
    "hash": "bf031988d4da1a75",
@@ -16015,42 +16413,42 @@
    "text": "None."
   },
   "health_errors_some": {
-   "hash": "197f8405ddb58eb4",
+   "hash": "a321899fb66e804e",
    "kind": "plurals",
    "text": {
-    "one": "%1$d error in Shelter\\'s log. Share the log (Overview, backup and help) if something does not work.",
-    "other": "%1$d errors in Shelter\\'s log. Share the log (Overview, backup and help) if something does not work."
+    "one": "%1$d error in Shelter\\'s log. Share Shelter\\'s log (Overview, backup and help) if something does not work.",
+    "other": "%1$d errors in Shelter\\'s log. Share Shelter\\'s log (Overview, backup and help) if something does not work."
    }
   },
   "health_link": {
-   "hash": "604ecb4e1503fcff",
+   "hash": "068bd659ea2df867",
    "kind": "string",
-   "text": "Connection between the profiles"
+   "text": "Link between the two sides"
   },
   "health_link_desc": {
-   "hash": "d874baffa7fb5b9f",
+   "hash": "46c9e210a73d0c2f",
    "kind": "string",
-   "text": "The watch relay needs \\\"Sync Work Screenshots\\\" switched on (Settings)."
+   "text": "Keeps watch alerts coming. Needs \\\"Copy work screenshots\\\" on in Settings."
   },
   "health_listener": {
-   "hash": "2a3f724e898de0fc",
+   "hash": "d2977ae74186b94f",
    "kind": "string",
-   "text": "Notification access in the work profile"
+   "text": "Reading work notifications"
   },
   "health_listener_desc": {
-   "hash": "8d9cc00a96e16644",
+   "hash": "c8cb207d5f729116",
    "kind": "string",
-   "text": "Needed for the watch relay and muted apps, which you use."
+   "text": "Needed for watch alerts and muted apps, which you use."
   },
   "health_notifications": {
-   "hash": "e36fc6a544bc314c",
+   "hash": "30b03ac5a3bfeeff",
    "kind": "string",
-   "text": "Shelter may show notifications"
+   "text": "Notifications from Shelter"
   },
   "health_notifications_desc": {
-   "hash": "aed9f77e73d22ab7",
+   "hash": "976f053ed4506ae9",
    "kind": "string",
-   "text": "Codes, the watch relay, updates and reports are shown as notifications."
+   "text": "Codes, watch alerts, updates and reports are shown as notifications."
   },
   "health_problems": {
    "hash": "98b2d682ad562472",
@@ -16101,14 +16499,19 @@
    "text": "Opens a new issue in your browser, with your phone model already filled in"
   },
   "health_restart": {
-   "hash": "953dd905dfb10bac",
+   "hash": "164dbe3fe9397f09",
    "kind": "string",
-   "text": "No restart pending"
+   "text": "Restart after an update"
   },
   "health_restart_desc": {
    "hash": "395079c0cf7d8c90",
    "kind": "string",
    "text": "After an update, some lock settings need one restart of the phone."
+  },
+  "health_restart_fix": {
+   "hash": "f1a6ca33bddfe817",
+   "kind": "string",
+   "text": "Restart your phone once. Then check again."
   },
   "health_share": {
    "hash": "02198879a0ce15b9",
@@ -16126,19 +16529,19 @@
    "text": "Shizuku"
   },
   "health_shizuku_off": {
-   "hash": "50956dbd76db5790",
+   "hash": "5f2e39ad9a0ee44c",
    "kind": "string",
-   "text": "\\\"Clone Apps Using Shizuku\\\" is on, but Shizuku is not running. Start it in the Shizuku app (after a restart it needs Wi-Fi to start)."
+   "text": "\\\"Copy apps with Shizuku\\\" is on, but Shizuku is not running. Start it in the Shizuku app. After a phone restart, Shizuku needs Wi-Fi to start."
+  },
+  "health_shizuku_off_short": {
+   "hash": "56c67fc393186ac7",
+   "kind": "string",
+   "text": "Shizuku is not running. Tap to open it and start it."
   },
   "health_shizuku_ok": {
    "hash": "ff8bdc5a903cf989",
    "kind": "string",
    "text": "Running."
-  },
-  "health_summary": {
-   "hash": "5aefc5851ea07217",
-   "kind": "string",
-   "text": "Result"
   },
   "health_tap_to_fix": {
    "hash": "5437e1c89e5e6d4f",
@@ -16146,14 +16549,14 @@
    "text": "Tap to fix it."
   },
   "health_usage": {
-   "hash": "e1966565b8eb2975",
+   "hash": "5e0dd3856735a979",
    "kind": "string",
-   "text": "Usage access in the work profile"
+   "text": "Seeing which work apps you use"
   },
   "health_usage_desc": {
-   "hash": "7a633ad2098a683d",
+   "hash": "0a6462a470c181f6",
    "kind": "string",
-   "text": "Needed for freezing after leaving, limits, quarantine and statistics."
+   "text": "Needed for freezing after leaving, limits, untrusted apps and statistics."
   },
   "help_cloning": {
    "hash": "99e942d8d08d20ec",
@@ -16166,14 +16569,19 @@
    "text": "Putting an app into the work profile"
   },
   "help_cloning_text": {
-   "hash": "a06662b6b9ff51b5",
+   "hash": "ab237cbb0f3ab456",
    "kind": "string",
-   "text": "Cloning puts a second, independent copy of an app into the work profile. Both copies are the same app stored once, but each has its own data and can sign in with a different account.\\n\\nOn phones whose installer refuses (some Honor and Huawei phones), switch on \\\"Clone Apps Using Shizuku\\\" in Settings."
+   "text": "Cloning puts a second, independent copy of an app into the work profile. Both copies are the same app stored once, but each has its own data and can sign in with a different account.\\n\\nOn phones whose installer refuses (some Honor and Huawei phones), switch on \\\"Copy apps with Shizuku\\\" in Settings."
   },
   "help_community": {
    "hash": "88212b7fe3e09a97",
    "kind": "string",
    "text": "Community"
+  },
+  "help_community_status": {
+   "hash": "de4d29ab0e375882",
+   "kind": "string",
+   "text": "Report a problem, translate, credits"
   },
   "help_contributors": {
    "hash": "72276b1ec96276a5",
@@ -16236,9 +16644,9 @@
    "text": "What Android does not allow"
   },
   "help_limits_desc": {
-   "hash": "fa9b24be29934250",
+   "hash": "4de50a0f40d7cf86",
    "kind": "string",
-   "text": "So you do not search for it"
+   "text": "Things Shelter cannot do, and why"
   },
   "help_limits_text": {
    "hash": "39b158e68961306e",
@@ -16251,14 +16659,19 @@
    "text": "Recipes for MacroDroid and Tasker"
   },
   "help_recipes_more": {
-   "hash": "89461b8767ac3c53",
+   "hash": "636fd2d962a303f3",
    "kind": "string",
-   "text": "More recipes"
+   "text": "Ready-made automation ideas"
   },
   "help_recipes_more_desc": {
    "hash": "fd201e9c73b3eb2e",
    "kind": "string",
    "text": "Ideas that use Shelter\\'s plugin and conditions"
+  },
+  "help_recipes_status": {
+   "hash": "68e5d7b52d5fdb59",
+   "kind": "string",
+   "text": "Ideas for automation apps"
   },
   "help_recipes_text": {
    "hash": "fb4204747033489c",
@@ -16266,9 +16679,9 @@
    "text": "• Arriving at the office (Wi-Fi network): Shelter plugin, \\\"Unfreeze a group\\\": Work. Leaving: \\\"Freeze a group\\\".\\n• Car Bluetooth connected: unfreeze your navigation app in the work profile.\\n• Bedtime (time 23:00): \\\"Freeze the Auto Freeze list and lock\\\".\\n• While Shelter\\'s condition \\\"Focus session running\\\" is true: turn on Do Not Disturb.\\n• While Shelter\\'s condition \\\"Mode is Work\\\": switch your ringtone to vibrate.\\n• Phone charging at night: freeze every work app; unplugged in the morning: unfreeze everything.\\n\\nShelter can also do most of these alone: Automation, Rules."
   },
   "help_report_desc": {
-   "hash": "3f19e4f8e0edc1f2",
+   "hash": "9c2a0b41bb2d3024",
    "kind": "string",
-   "text": "With a phone report attached"
+   "text": "Opens Health check. Send the report from there"
   },
   "help_screenshots": {
    "hash": "48e245746e8ff454",
@@ -16281,9 +16694,9 @@
    "text": "Sync, share, File Shuttle"
   },
   "help_screenshots_text": {
-   "hash": "8f6675250b98578e",
+   "hash": "47c2e7dcc382fea5",
    "kind": "string",
-   "text": "• Sync Work Screenshots copies screenshots of work apps to your gallery and clipboard.\\n• \\\"Send to work / personal profile\\\" appears in every share menu.\\n• File Shuttle shows each profile\\'s files in the other one\\'s Files app.\\n• Files (Plus tab) adds folder sync, moving folders and work apps in the share menu."
+   "text": "• \\\"Copy work screenshots\\\" puts screenshots of work apps in your gallery and clipboard.\\n• \\\"Send to work / personal profile\\\" appears in every share menu.\\n• File Shuttle shows each profile\\'s files in the other one\\'s Files app.\\n• Files (Plus tab) adds folder sync, moving folders and work apps in the share menu."
   },
   "help_shizuku": {
    "hash": "fc00ef91544be290",
@@ -16311,9 +16724,9 @@
    "text": "Coming from the original Shelter"
   },
   "help_switching_desc": {
-   "hash": "5e514192617f4f3d",
+   "hash": "a92bb1e051d0e9f2",
    "kind": "string",
-   "text": "How to switch without losing more than you must"
+   "text": "Move over and keep your apps and data"
   },
   "help_switching_text": {
    "hash": "037454f706818ffd",
@@ -16536,9 +16949,9 @@
    "text": "More rules, work folders, shortcuts, app settings"
   },
   "hub_quarantine": {
-   "hash": "e5a1cfc247f75518",
+   "hash": "654246c8e57028c0",
    "kind": "string",
-   "text": "Quarantine and privacy"
+   "text": "Untrusted apps"
   },
   "hub_quarantine_desc": {
    "hash": "e67eabcc6287ef3b",
@@ -16610,10 +17023,13 @@
    "kind": "string",
    "text": "What Shelter did for you"
   },
-  "hub_status_apps": {
-   "hash": "6bb900a46f973536",
-   "kind": "string",
-   "text": "%1$d work apps, %2$d frozen"
+  "hub_status_apps_n": {
+   "hash": "c4731c0e971ee60b",
+   "kind": "plurals",
+   "text": {
+    "one": "%1$d work app, %2$d frozen",
+    "other": "%1$d work apps, %2$d frozen"
+   }
   },
   "hub_status_focus": {
    "hash": "e9db9c8a1a83afba",
@@ -16629,11 +17045,6 @@
    "hash": "381dd5050e5a1256",
    "kind": "string",
    "text": "%1$d paused"
-  },
-  "hub_status_quarantine": {
-   "hash": "be1efe531cf61014",
-   "kind": "string",
-   "text": "%1$d apps in quarantine"
   },
   "hub_status_unknown": {
    "hash": "a4b7924dc2e60302",
@@ -16670,10 +17081,13 @@
    "kind": "string",
    "text": "Sharing, privacy, lock, tools"
   },
-  "limit_reached_desc": {
-   "hash": "9f765294d95e474f",
-   "kind": "string",
-   "text": "Your limit of %1$d minutes for today is used up. The app is paused until midnight."
+  "limit_reached_desc_n": {
+   "hash": "e6479c76f123dadc",
+   "kind": "plurals",
+   "text": {
+    "one": "Your limit of %1$d minute for today is used up. The app is paused until midnight.",
+    "other": "Your limit of %1$d minutes for today is used up. The app is paused until midnight."
+   }
   },
   "limit_reached_title": {
    "hash": "aebb63cedbe099c7",
@@ -16696,9 +17110,9 @@
    "text": "Links that run Shelter actions"
   },
   "list_banner_main": {
-   "hash": "822b23e414037ff2",
+   "hash": "fa7e0da5f3473602",
    "kind": "string",
-   "text": "Your personal apps. Tap one to put a copy in the work profile, or for more."
+   "text": "Your personal apps. Tap one to copy it to the work profile or see more options."
   },
   "list_banner_ok": {
    "hash": "1cf1946478a98d5c",
@@ -16706,14 +17120,14 @@
    "text": "Got it"
   },
   "list_banner_work": {
-   "hash": "2ceec8109e7be8c4",
+   "hash": "bd7ccc93f59c5e1f",
    "kind": "string",
-   "text": "Apps in the work profile (the ones with the briefcase badge). Tap one to freeze, open or manage it."
+   "text": "Apps in your work profile. Tap one for options."
   },
   "list_banner_work_swipe": {
-   "hash": "f65b2057ae3d7798",
+   "hash": "27f7a8052d998d16",
    "kind": "string",
-   "text": "Apps in the work profile (the ones with the briefcase badge). Tap one for its options; swipe left to freeze or unfreeze, right to open it."
+   "text": "Apps in your work profile. Tap one for options. Swipe left to freeze or unfreeze it. Swipe right to open it."
   },
   "look_banners": {
    "hash": "df2fc830a3648e8e",
@@ -16811,9 +17225,9 @@
    "text": "Grey icons for frozen apps"
   },
   "look_grey_desc": {
-   "hash": "6bade69fc96c08cb",
+   "hash": "10806bc5552efe13",
    "kind": "string",
-   "text": "Frozen and paused apps look the part"
+   "text": "Frozen and paused apps show in grey"
   },
   "look_grid": {
    "hash": "4bfd5723b6a3f6a4",
@@ -16929,10 +17343,15 @@
    "kind": "string",
    "text": "Installed and updated"
   },
-  "manage_dates_line": {
-   "hash": "5379bde9fcc4d278",
+  "manage_dates_added": {
+   "hash": "c1958bba7857abd0",
    "kind": "string",
-   "text": "Installed on %1$s, last updated on %2$s"
+   "text": "Added to the work profile on %1$s"
+  },
+  "manage_dates_line": {
+   "hash": "3595b23f6ff75598",
+   "kind": "string",
+   "text": "Added to the work profile on %1$s · App updated on %2$s"
   },
   "manage_trackers_none": {
    "hash": "9b1bbad5c23b6568",
@@ -17035,9 +17454,9 @@
    "text": "Make it a kids mode"
   },
   "modes_more": {
-   "hash": "855cdb5950e9f41e",
+   "hash": "8306991f73e3d2fb",
    "kind": "string",
-   "text": "More ways to switch"
+   "text": "Or use Private Space"
   },
   "modes_more_desc": {
    "hash": "eba770640c9f5c53",
@@ -17079,10 +17498,13 @@
    "kind": "string",
    "text": "Right now"
   },
-  "modes_personal_count": {
-   "hash": "c7789bcc03887118",
-   "kind": "string",
-   "text": "Also %1$d personal apps"
+  "modes_personal_count_n": {
+   "hash": "2571975ff8ef4a4c",
+   "kind": "plurals",
+   "text": {
+    "one": "Also %1$d personal app",
+    "other": "Also %1$d personal apps"
+   }
   },
   "modes_personal_needs_shizuku": {
    "hash": "b5f9afdbc4d914bb",
@@ -17493,14 +17915,14 @@
    "text": "Watch apps, car apps and other readers of the personal profile then see them too. Tapping one opens the work app."
   },
   "notif_relay_needs_sync": {
-   "hash": "554660e377123d15",
+   "hash": "51e135b2c2ce21aa",
    "kind": "string",
-   "text": "This uses the connection between the two profiles that \\\"Sync Work Screenshots\\\" keeps open. Switch that on too (Settings), or nothing is passed over."
+   "text": "This uses the connection between the two profiles that \\\"Copy work screenshots\\\" keeps open. Switch that on too (Settings), or nothing is passed over."
   },
   "notif_relay_no_link": {
-   "hash": "8e15d706cd99b4d4",
+   "hash": "d174be64d4ca828f",
    "kind": "string",
-   "text": "No connection to the personal profile right now. Switch on \\\"Sync Work Screenshots\\\" in Settings."
+   "text": "No connection to the personal profile right now. Switch on \\\"Copy work screenshots\\\" in Settings."
   },
   "notif_search": {
    "hash": "a5108385d3dcc196",
@@ -17533,9 +17955,9 @@
    "text": "Silence the ones you do not want"
   },
   "notif_watch": {
-   "hash": "f103d450c1aa4011",
+   "hash": "855c900dd82b59af",
    "kind": "string",
-   "text": "On your watch"
+   "text": "On your watch and car"
   },
   "permissions_apps": {
    "hash": "e0b45edb3d5b8c79",
@@ -17639,13 +18061,13 @@
    "text": "This feature works by showing a notification, and Shelter is not allowed to show any. Allow notifications for Shelter Plus in the system settings (App info, Notifications)."
   },
   "plus_tips": {
-   "hash": "f8959d473dac25ae",
+   "hash": "120902f731b04bdf",
    "kind": "string-array",
    "text": [
     "Swipe a work app left to freeze it, right to open it.",
     "Long-press apps to select several and freeze, clone or group them at once.",
     "A mode switches whole sets of apps: try Work on weekdays and Weekend on Saturdays.",
-    "Put a forced or untrusted app in quarantine: it loses camera, microphone and location, and its internet in the background.",
+    "Add an app you must have but do not trust to Untrusted apps: it loses camera, microphone and location, and its internet in the background.",
     "Turn on \\\"Copy verification codes\\\" to verify a second WhatsApp in the work profile.",
     "Your watch can show work notifications: Notifications, \\\"Show work notifications in the personal profile\\\".",
     "A daily limit pauses an app until midnight once its time is used up.",
@@ -17667,9 +18089,9 @@
    "text": "Block outgoing calls from work apps"
   },
   "policy_block_outgoing_calls_desc": {
-   "hash": "33a1ef6e16bddb7e",
+   "hash": "ccd9e05414543b80",
    "kind": "string",
-   "text": "Work apps cannot start phone calls."
+   "text": "Work apps cannot start phone calls"
   },
   "quarantine_access_desc": {
    "hash": "8ed8f9a32d5378dc",
@@ -17682,9 +18104,9 @@
    "text": "No physical activity"
   },
   "quarantine_add": {
-   "hash": "b2a75e094d0104c9",
+   "hash": "c85b74cb3c396252",
    "kind": "string",
-   "text": "Put an app in quarantine"
+   "text": "Add an untrusted app"
   },
   "quarantine_add_desc": {
    "hash": "0c6483cb4d481089",
@@ -17692,9 +18114,9 @@
    "text": "Refuses its permissions, cuts its internet in the background and freezes it when you leave it"
   },
   "quarantine_added": {
-   "hash": "fa39c913bef0486b",
+   "hash": "1cdbbd1d79f304ce",
    "kind": "string",
-   "text": "The app is in quarantine. It can still be opened from the Work tab or its icon; it then has internet while it is on screen.\\n\\nFreezing after leaving and the internet rule need \\\"usage access\\\" inside the work profile; Shelter asks for it on the Focus page if it is missing."
+   "text": "The app is now walled off as untrusted. It can still be opened from the Work tab or its icon; it then has internet while it is on screen.\\n\\nFreezing after leaving and the internet rule need \\\"usage access\\\" inside the work profile; Shelter asks for it on the Focus page if it is missing."
   },
   "quarantine_app_desc": {
    "hash": "e4e109654c3d4e38",
@@ -17702,9 +18124,9 @@
    "text": "No camera, microphone, location, contacts, phone, SMS, nearby devices or sensors. No internet in the background. Frozen right after you leave it. Tap to release."
   },
   "quarantine_apps": {
-   "hash": "3afe56cfd8783f8f",
+   "hash": "d1eb7fa755efd884",
    "kind": "string",
-   "text": "Apps in quarantine"
+   "text": "Your untrusted apps"
   },
   "quarantine_calendar": {
    "hash": "d132626a0528474e",
@@ -17712,9 +18134,9 @@
    "text": "No calendar"
   },
   "quarantine_check_apk": {
-   "hash": "38ccea6e25065181",
+   "hash": "24e2535beaecd6ec",
    "kind": "string",
-   "text": "Check an APK file"
+   "text": "Check an app file before you install it"
   },
   "quarantine_check_apk_desc": {
    "hash": "d5948e7653f4895f",
@@ -17761,15 +18183,20 @@
    "kind": "string",
    "text": "Look closer"
   },
+  "quarantine_inspect_status": {
+   "hash": "27af17e10e1920df",
+   "kind": "string",
+   "text": "Permissions, trackers and internet use"
+  },
   "quarantine_intro": {
    "hash": "e16e55284dd1738f",
    "kind": "string",
    "text": "Some apps you have to install but do not trust: a state messenger, a super-app, a dating or betting app. The work profile already keeps them away from your personal apps. These switches make the wall thicker."
   },
   "quarantine_lockdown": {
-   "hash": "16adaee16e4f09fd",
+   "hash": "4f55e3c7d5898caf",
    "kind": "string",
-   "text": "Calls, SMS and USB"
+   "text": "Phone calls"
   },
   "quarantine_lockdown_note": {
    "hash": "f1319b8a2b9f5502",
@@ -17817,9 +18244,9 @@
    "text": "What work apps may use"
   },
   "quarantine_overview_desc": {
-   "hash": "82bb779ef600ce79",
+   "hash": "deb388c203c3a480",
    "kind": "string",
-   "text": "Every work app and its permissions, refusable in one tap"
+   "text": "Every work app and what it may use. Refuse in one tap"
   },
   "quarantine_release": {
    "hash": "166c0ca218fe8974",
@@ -17827,9 +18254,9 @@
    "text": "Release"
   },
   "quarantine_release_desc": {
-   "hash": "c544ab00251163c4",
+   "hash": "75d6f50a8893454d",
    "kind": "string",
-   "text": "Take the app out of quarantine? Its permissions go back to asking, its internet is no longer cut and it is no longer frozen when you leave it."
+   "text": "Stop treating the app as untrusted? Its permissions go back to asking, its internet is no longer cut and it is no longer frozen when you leave it."
   },
   "quarantine_sending": {
    "hash": "87a5ca2881188f06",
@@ -17877,14 +18304,14 @@
    "text": "Trackers in work apps"
   },
   "quarantine_trackers_desc": {
-   "hash": "1bf2c69fe1f273d0",
+   "hash": "9cddd19c93f62756",
    "kind": "string",
-   "text": "Advertising and analytics libraries built into each app"
+   "text": "Ad and tracking code hidden inside each app"
   },
   "quarantine_walls": {
-   "hash": "11468c45226be1c6",
+   "hash": "cbe1006d2a78045e",
    "kind": "string",
-   "text": "Walls for single apps"
+   "text": "Limits for one app"
   },
   "quarantine_walls_note": {
    "hash": "6329b02169b5427b",
@@ -18032,9 +18459,9 @@
    "text": "Rules run inside the work profile. Shelter keeps a small notification while a rule is waiting for something to happen."
   },
   "rules_none": {
-   "hash": "bc84286c85fe1054",
+   "hash": "8a2be5c8c6074654",
    "kind": "string",
-   "text": "No rules yet."
+   "text": "No rules yet"
   },
   "rules_note": {
    "hash": "015a078d6f84e218",
@@ -18132,14 +18559,14 @@
    "text": "Ramadan Kareem"
   },
   "settings_auto_freeze_service_short": {
-   "hash": "e611699573d6bb69",
+   "hash": "dd1d4eb36d6610c2",
    "kind": "string",
-   "text": "Freeze apps opened with a shortcut when the screen locks"
+   "text": "Freezes the apps you opened with a shortcut"
   },
   "settings_block_contacts_searching_short": {
-   "hash": "380e5b37f04b5c64",
+   "hash": "fe0b2c20564f01d5",
    "kind": "string",
-   "text": "Personal apps cannot look up work contacts"
+   "text": "Personal apps cannot search them"
   },
   "settings_cross_profile_file_chooser_short": {
    "hash": "98d95d7a264b8273",
@@ -18151,10 +18578,20 @@
    "kind": "string",
    "text": "Buy me a coffee, or support it every month"
   },
-  "settings_dont_freeze_foreground_short": {
-   "hash": "3bbb3afd2477c054",
+  "settings_donate_kofi_desc": {
+   "hash": "278348f8d35c1862",
    "kind": "string",
-   "text": "Leave apps that are still on screen, such as music players"
+   "text": "One-time gift"
+  },
+  "settings_donate_liberapay_desc": {
+   "hash": "6b0423bc13a71a0f",
+   "kind": "string",
+   "text": "Small monthly gift"
+  },
+  "settings_dont_freeze_foreground_short": {
+   "hash": "2ff1008654081a52",
+   "kind": "string",
+   "text": "Music players and other apps still on screen stay unfrozen"
   },
   "settings_hold_hint": {
    "hash": "e71354a271aa72ba",
@@ -18197,9 +18634,9 @@
    "text": "Shelter Plus"
   },
   "settings_shizuku_clone_short": {
-   "hash": "ec5e13df7d97fa10",
+   "hash": "32049a8d0123ee1c",
    "kind": "string",
-   "text": "Clone apps without the system installer (needs Shizuku)"
+   "text": "Skips the system installer"
   },
   "stats_achievements": {
    "hash": "3d12df747ad418f0",
@@ -18242,9 +18679,9 @@
    "text": "Focus sessions"
   },
   "stats_freezes": {
-   "hash": "db9f702c9ea1c9b7",
+   "hash": "01b0f0ce294eeb2b",
    "kind": "string",
-   "text": "Apps frozen"
+   "text": "Times apps were frozen"
   },
   "stats_intro": {
    "hash": "388600a305ba06d5",
@@ -18272,9 +18709,9 @@
    "text": "Numbers"
   },
   "stats_quarantined": {
-   "hash": "0c3747aa887393be",
+   "hash": "b35bf42464665f5e",
    "kind": "string",
-   "text": "Apps put in quarantine"
+   "text": "Untrusted apps walled off"
   },
   "stats_shakes": {
    "hash": "68906ea70df69f94",
@@ -18287,9 +18724,9 @@
    "text": "Counting since %1$s"
   },
   "stats_unfreezes": {
-   "hash": "90a8a7fd4f05e1c8",
+   "hash": "24c9e5002b54268d",
    "kind": "string",
-   "text": "Apps unfrozen"
+   "text": "Times apps were unfrozen"
   },
   "stats_unlocked": {
    "hash": "8d1a4543c4dcf1de",
@@ -18365,14 +18802,24 @@
    "text": "What you can do"
   },
   "trackers_next_desc": {
-   "hash": "8044fb6184003d96",
+   "hash": "4c7c66dd3cdd2b3c",
    "kind": "string",
-   "text": "Put a tracker-heavy app in quarantine, give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page."
+   "text": "Add a tracker-heavy app to your untrusted apps (its quarantine walls it off), give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page."
+  },
+  "trackers_next_status": {
+   "hash": "ceb567ede53fd0fe",
+   "kind": "string",
+   "text": "Wall off apps, cut the internet, block ads"
   },
   "trackers_none_found": {
    "hash": "32956bfc3f688116",
    "kind": "string",
    "text": "No known trackers in your work apps."
+  },
+  "trackers_not_checked": {
+   "hash": "657ff5dfaaecd667",
+   "kind": "string",
+   "text": "Could not check: %1$s"
   },
   "trackers_scanning": {
    "hash": "bfc933f73ae6cc03",
@@ -18485,9 +18932,9 @@
    "text": "Handing it to Android\\'s installer…"
   },
   "update_intro": {
-   "hash": "e2cb287cdee18d22",
+   "hash": "a835c613dddc5056",
    "kind": "string",
-   "text": "Shelter Plus is updated on GitHub. It can look for a new version and install it for you."
+   "text": "New versions of Shelter Plus come out on GitHub. It can find and install them for you."
   },
   "update_latest": {
    "hash": "76035b3bc2646954",
@@ -18543,6 +18990,11 @@
    "hash": "abd4b00ad99e9fcb",
    "kind": "string",
    "text": "Other ways"
+  },
+  "update_other_status": {
+   "hash": "d7d3fed21a031ba3",
+   "kind": "string",
+   "text": "Obtainium or the releases page"
   },
   "update_privacy": {
    "hash": "f261f936972fb416",
@@ -18724,6 +19176,11 @@
    "hash": "6ed14ea26ef6dca6",
    "kind": "string",
    "text": "Shelter Plus: work notifications"
+  },
+  "work_profile_reconnecting": {
+   "hash": "7d3a1dccf99faf4a",
+   "kind": "string",
+   "text": "Connecting to the work profile again. This page opens again after that."
   }
  },
  "strings_safety.xml": {
@@ -18743,9 +19200,9 @@
    "text": "Only the apps I choose"
   },
   "safety_apps_desc": {
-   "hash": "02f351582ef176d2",
+   "hash": "8c095fd39ef222d3",
    "kind": "string",
-   "text": "Border mode, the panic button, the theft triggers, the duress code and repair-shop mode freeze these apps. Frozen apps vanish from the launcher and cannot run until they are unfrozen. The keyboard you type with is never frozen."
+   "text": "Border mode, the panic button, the theft triggers, the emergency code and repair-shop mode freeze these apps. Frozen apps vanish from the launcher and cannot run until they are unfrozen. The keyboard you type with is never frozen."
   },
   "safety_apps_title": {
    "hash": "7c6a04fcac002f8a",
@@ -18818,9 +19275,9 @@
    "text": "Border mode is on. Apps hidden: %1$d.\\n\\nThe phone locks now. Unlock it with your PIN: fingerprint and face stay off until you end border mode here."
   },
   "safety_cover": {
-   "hash": "6dd478765e264f1e",
+   "hash": "4b0024ec370e9ae6",
    "kind": "string",
-   "text": "Name shown as manager"
+   "text": "Company name"
   },
   "safety_cover_desc": {
    "hash": "b166ce68803e24da",
@@ -18833,19 +19290,14 @@
    "text": "For example: Northwind Logistics"
   },
   "safety_cover_name": {
-   "hash": "fa41ed8410875ab6",
+   "hash": "b74465cf984ce56b",
    "kind": "string",
-   "text": "Name of the organisation"
+   "text": "Company name Android shows"
   },
   "safety_cover_none": {
    "hash": "9b281a204270f9cc",
    "kind": "string",
    "text": "None"
-  },
-  "safety_days": {
-   "hash": "8b6c18d9f2152b03",
-   "kind": "string",
-   "text": "%1$d days"
   },
   "safety_deadman": {
    "hash": "f16ccb8ba78e636d",
@@ -18853,9 +19305,9 @@
    "text": "If I don\\'t unlock for days"
   },
   "safety_deadman_days": {
-   "hash": "930a3e42ab432e45",
+   "hash": "b92f62061744b843",
    "kind": "string",
-   "text": "If the phone is not unlocked for"
+   "text": "Days without unlocking"
   },
   "safety_deadman_desc": {
    "hash": "d7e451a2e06de714",
@@ -18943,9 +19395,9 @@
    "text": "Not tested yet: dial %1$s once to check that your phone app passes codes on."
   },
   "safety_duress": {
-   "hash": "c289925df41869e5",
+   "hash": "fee0377d892f3303",
    "kind": "string",
-   "text": "Duress code"
+   "text": "Emergency code"
   },
   "safety_duress_calc_first": {
    "hash": "b45a5038807b9aac",
@@ -18953,9 +19405,9 @@
    "text": "Set up the calculator disguise first"
   },
   "safety_duress_calc_first_desc": {
-   "hash": "6ab0f5faca07ead0",
+   "hash": "58ef0278b2eebf9e",
    "kind": "string",
-   "text": "The duress code works in the calculator (Look, Disguise)"
+   "text": "The emergency code works in the calculator (Look, Disguise)"
   },
   "safety_duress_calc_first_short": {
    "hash": "9981f47726e37d23",
@@ -18968,9 +19420,9 @@
    "text": "Change it"
   },
   "safety_duress_code": {
-   "hash": "c289925df41869e5",
+   "hash": "fee0377d892f3303",
    "kind": "string",
-   "text": "Duress code"
+   "text": "Emergency code"
   },
   "safety_duress_code_set": {
    "hash": "302cf6ef6850ce98",
@@ -18988,9 +19440,9 @@
    "text": "Not set"
   },
   "safety_duress_desc": {
-   "hash": "8d5c4ab3327f1d9e",
+   "hash": "d0b7e397c4e89211",
    "kind": "string",
-   "text": "If someone makes you open the calculator, type the duress code and \\\"=\\\" instead of the real one. The calculator just shows the number, while in the background the apps are hidden and the work profile locked (or deleted, if you chose that). When the work profile shares the phone\\'s lock, locking it would turn the whole screen off, so it is locked the next time the screen goes off instead. It only works in Shelter\\'s calculator: the phone\\'s own lock screen never tells apps what was typed."
+   "text": "If someone makes you open the calculator, type the emergency code and \\\"=\\\" instead of the real one. The calculator just shows the number, while in the background the apps are hidden and the work profile locked (or deleted, if you chose that). When the work profile shares the phone\\'s lock, locking it would turn the whole screen off, so it is locked the next time the screen goes off instead. It only works in Shelter\\'s calculator: the phone\\'s own lock screen never tells apps what was typed."
   },
   "safety_duress_does": {
    "hash": "e1ba2dfe522aa10a",
@@ -19008,9 +19460,9 @@
    "text": "Calculator disguise"
   },
   "safety_duress_link_desc": {
-   "hash": "2b0a3f8d617643c6",
+   "hash": "8470c90ca6127a06",
    "kind": "string",
-   "text": "Where you set the calculator and its real code"
+   "text": "Set up the calculator and its real code"
   },
   "safety_duress_needs_calculator": {
    "hash": "b5c743cfd814817f",
@@ -19028,19 +19480,19 @@
    "text": "Typing it in the calculator will no longer hide your apps."
   },
   "safety_duress_remove_title": {
-   "hash": "4bc6e8b502cda981",
+   "hash": "b8e7f49408a580a8",
    "kind": "string",
-   "text": "Remove the duress code?"
+   "text": "Remove the emergency code?"
   },
   "safety_duress_same": {
-   "hash": "e95fc255707bd2d0",
+   "hash": "8320030c0eb58387",
    "kind": "string",
-   "text": "The duress code must differ from the calculator\\'s code."
+   "text": "The emergency code must differ from the calculator\\'s code."
   },
   "safety_duress_short": {
-   "hash": "18bce7b7795d6fe2",
+   "hash": "576393faa186975a",
    "kind": "string",
-   "text": "The duress code must be 3 to 15 digits."
+   "text": "The emergency code must be 3 to 15 digits."
   },
   "safety_duress_status_calc": {
    "hash": "e91ab51799b970ed",
@@ -19063,9 +19515,9 @@
    "text": "End"
   },
   "safety_hero_hide": {
-   "hash": "3cbfa02650e8c1ff",
+   "hash": "74c6698249b95e09",
    "kind": "string",
-   "text": "Hide apps now"
+   "text": "Hide apps and lock"
   },
   "safety_hidden_back": {
    "hash": "f2971de607c4a42e",
@@ -19077,10 +19529,13 @@
    "kind": "string",
    "text": "Unfreeze these apps again?\\n\\n%1$s"
   },
-  "safety_hidden_back_desc": {
-   "hash": "5830ad77b2968782",
-   "kind": "string",
-   "text": "Tap to unfreeze the %1$d apps again"
+  "safety_hidden_back_desc_n": {
+   "hash": "86f7fcc0750f515d",
+   "kind": "plurals",
+   "text": {
+    "one": "Unfreezes the app again",
+    "other": "Unfreezes the %1$d apps again"
+   }
   },
   "safety_hidden_back_short": {
    "hash": "41affcc74d36ea7c",
@@ -19268,10 +19723,13 @@
    "kind": "string",
    "text": "A wrong PIN, pattern or password (phone or work profile)"
   },
-  "safety_intruder_times": {
-   "hash": "26fa6e7731987c0d",
-   "kind": "string",
-   "text": "(%1$d times)"
+  "safety_intruder_times_n": {
+   "hash": "1fe7af5a9a27eb92",
+   "kind": "plurals",
+   "text": {
+    "one": "(%1$d time)",
+    "other": "(%1$d times)"
+   }
   },
   "safety_lead": {
    "hash": "249af77b7095d060",
@@ -19349,9 +19807,9 @@
    "text": "%1$s will no longer be able to trigger Shelter."
   },
   "safety_panic_now": {
-   "hash": "bdfa98d774222e92",
+   "hash": "74c6698249b95e09",
    "kind": "string",
-   "text": "Hide the apps and lock now"
+   "text": "Hide apps and lock"
   },
   "safety_panic_now_confirm": {
    "hash": "b0b27704c3e09729",
@@ -19413,10 +19871,13 @@
    "kind": "string",
    "text": "No panic app connected"
   },
-  "safety_reaction_notice_text": {
-   "hash": "5d36c8724ff05d20",
-   "kind": "string",
-   "text": "After %1$s (%2$s), %3$d apps were frozen and the work profile was locked. Bring them back in Shelter Plus, Emergencies."
+  "safety_reaction_notice_text_n": {
+   "hash": "0202b96d48b68c59",
+   "kind": "plurals",
+   "text": {
+    "one": "After %1$s (%2$s), %3$d app was frozen and the work profile was locked. Bring it back in Shelter Plus, Emergencies.",
+    "other": "After %1$s (%2$s), %3$d apps were frozen and the work profile was locked. Bring them back in Shelter Plus, Emergencies."
+   }
   },
   "safety_reaction_notice_title": {
    "hash": "3a0e058fbac40f2c",
@@ -19434,9 +19895,9 @@
    "text": "no unlock for days"
   },
   "safety_reason_duress": {
-   "hash": "f8f852496cc14277",
+   "hash": "0771d0fd5d05f231",
    "kind": "string",
-   "text": "the duress code"
+   "text": "the emergency code"
   },
   "safety_reason_panic": {
    "hash": "a423fa86e7475243",
@@ -19574,6 +20035,14 @@
    "kind": "string",
    "text": "Theft and seizure"
   },
+  "safety_theft_after_tries": {
+   "hash": "73a5626c0f2b4125",
+   "kind": "plurals",
+   "text": {
+    "one": "After %1$d wrong try",
+    "other": "After %1$d wrong tries"
+   }
+  },
   "safety_theft_airplane": {
    "hash": "abe37ee0d044ca7d",
    "kind": "string",
@@ -19608,11 +20077,6 @@
    "hash": "e2c114026f3a274c",
    "kind": "string",
    "text": "Too many wrong unlocks"
-  },
-  "safety_theft_unlocks_n": {
-   "hash": "563396aa29149bed",
-   "kind": "string",
-   "text": "After %1$d wrong tries"
   },
   "safety_theft_usb": {
    "hash": "99cda1b3f5c7924b",
@@ -19655,9 +20119,9 @@
    "text": "Opens Shelter\\'s own two-step delete, which offers to copy files out first"
   },
   "safety_travel_delete_profile_desc_short": {
-   "hash": "46f7321ae7711c16",
+   "hash": "deefe041e96486e5",
    "kind": "string",
-   "text": "Shelter\\'s own delete, which offers to copy files out first"
+   "text": "Deletes all work apps. You can copy your files out first"
   },
   "safety_travel_exists": {
    "hash": "fe2bfa4de20bc560",
@@ -19734,10 +20198,13 @@
    "kind": "string",
    "text": "Apps: %1$d, and Shelter\\'s settings, kept inside Shelter on this phone"
   },
-  "safety_travel_packed_done": {
-   "hash": "02452998e83810d8",
-   "kind": "string",
-   "text": "Packed: %1$d apps and Shelter\\'s settings.\\n\\nNext: copy out any files you need, then delete the work profile."
+  "safety_travel_packed_done_n": {
+   "hash": "83812638ec5f11ca",
+   "kind": "plurals",
+   "text": {
+    "one": "Packed: %1$d app and Shelter\\'s settings.\\n\\nNext: copy out any files you need, then delete the work profile.",
+    "other": "Packed: %1$d apps and Shelter\\'s settings.\\n\\nNext: copy out any files you need, then delete the work profile."
+   }
   },
   "safety_travel_pass": {
    "hash": "2de31f8d8ca2f06a",
@@ -19834,15 +20301,18 @@
    "kind": "string",
    "text": "Wrong passphrase."
   },
-  "safety_wipe_deadman_confirm": {
-   "hash": "e9797db181cef801",
-   "kind": "string",
-   "text": "If the phone is not unlocked for %1$d days, the work profile and everything in it will be deleted. Shelter warns a day before. It cannot be undone."
+  "safety_wipe_deadman_confirm_n": {
+   "hash": "7a2b218bf9fa08c7",
+   "kind": "plurals",
+   "text": {
+    "one": "If the phone is not unlocked for %1$d day, the work profile and everything in it will be deleted. Shelter warns a day before. It cannot be undone.",
+    "other": "If the phone is not unlocked for %1$d days, the work profile and everything in it will be deleted. Shelter warns a day before. It cannot be undone."
+   }
   },
   "safety_wipe_duress_confirm": {
-   "hash": "cf61a862dcfae835",
+   "hash": "608c8a92d2951653",
    "kind": "string",
-   "text": "When the duress code is typed, the work profile and everything in it (apps, their data, photos and files) will be deleted at once, without another question. It cannot be undone."
+   "text": "When the emergency code is typed, the work profile and everything in it (apps, their data, photos and files) will be deleted at once, without another question. It cannot be undone."
   },
   "safety_wipe_panic_confirm": {
    "hash": "7e45e2b942f57871",
@@ -19928,6 +20398,21 @@
    "kind": "string",
    "text": "You get a short list of steps. You can change this at any time."
   },
+  "welcome_notifications": {
+   "hash": "3c7d8e751c4f7427",
+   "kind": "string",
+   "text": "Shelter Plus tells you when apps are frozen or need you. Allow notifications?"
+  },
+  "welcome_notifications_allow": {
+   "hash": "406e8f02c6d0377d",
+   "kind": "string",
+   "text": "Allow"
+  },
+  "welcome_notifications_title": {
+   "hash": "a58676aaa2eee0fc",
+   "kind": "string",
+   "text": "Notifications"
+  },
   "welcome_text": {
    "hash": "99bb77d1076f728b",
    "kind": "string",
@@ -20009,9 +20494,9 @@
    "text": "Freeze my list"
   },
   "hub_action_freeze_list_desc": {
-   "hash": "ece812b4e0663656",
+   "hash": "156f45c4bb9a45c8",
    "kind": "string",
-   "text": "Freeze the apps on your auto-freeze list"
+   "text": "Freeze the apps on your Auto Freeze list"
   },
   "hub_all_set": {
    "hash": "c7762140393bf80a",
@@ -20039,9 +20524,9 @@
    "text": "Freeze on a timer, or with MacroDroid"
   },
   "hub_automation_short": {
-   "hash": "84cfe71f6d0824ca",
+   "hash": "e4390bbe1e1fb34e",
    "kind": "string",
-   "text": "Auto-freeze and rules"
+   "text": "Auto Freeze and rules"
   },
   "hub_card_apps_empty": {
    "hash": "1a50df607a6749d5",
@@ -20130,9 +20615,9 @@
    "text": "Is everything working?"
   },
   "hub_help_desc_short": {
-   "hash": "d6fb72b66ae208bf",
+   "hash": "76e523851e9d94ef",
    "kind": "string",
-   "text": "How things work, in plain words"
+   "text": "How things work"
   },
   "hub_life_desc_short": {
    "hash": "c74b5824d0d2d774",
@@ -20270,9 +20755,9 @@
    "text": "Get the newest version"
   },
   "hub_work_settings_desc_short": {
-   "hash": "9bc7501f38f052f8",
+   "hash": "5db323cebe02dda5",
    "kind": "string",
-   "text": "What may cross between the two sides"
+   "text": "Sharing, privacy, lock and network"
   },
   "look_banners_short": {
    "hash": "d66f9dae743b9bb4",
@@ -20320,9 +20805,9 @@
    "text": "Greetings for Eid, Diwali, Christmas and more"
   },
   "look_shake_desc_short": {
-   "hash": "7069fd6470ee9bed",
+   "hash": "d2a7f759eb3c8bfb",
    "kind": "string",
-   "text": "Shake twice to freeze your auto-freeze list"
+   "text": "Shake twice to freeze your Auto Freeze list"
   },
   "look_simple_desc_v2": {
    "hash": "dc347b95f6316706",
@@ -20339,17 +20824,12 @@
    "kind": "string",
    "text": "Calculator on"
   },
-  "settings_page_tools_desc_short": {
-   "hash": "e5cdff7d01ccb2b0",
-   "kind": "string",
-   "text": "Overview, settings backup, help for late notifications"
-  },
-  "stats_status_frozen": {
-   "hash": "5d78c3e85c3db2a6",
+  "stats_status_freezes": {
+   "hash": "99fce6046b027d32",
    "kind": "plurals",
    "text": {
-    "one": "%d app frozen for you",
-    "other": "%d apps frozen for you"
+    "one": "Apps frozen %d time for you",
+    "other": "Apps frozen %d times for you"
    }
   },
   "stats_status_none": {
@@ -20413,9 +20893,9 @@
    "text": "Words Shelter uses"
   },
   "term_title_desc": {
-   "hash": "edd2674014b3c4f7",
+   "hash": "14716676da23d7bf",
    "kind": "string",
-   "text": "Work profile, freezing, modes and more, in plain words"
+   "text": "Work profile, freezing, modes and more"
   },
   "term_usage": {
    "hash": "f344564ca201c784",
@@ -20531,11 +21011,11 @@
    }
   },
   "dual_sim_status_n": {
-   "hash": "3cf88c332686e104",
+   "hash": "d50dfc694a84de76",
    "kind": "plurals",
    "text": {
-    "one": "%d app asks to send SMS",
-    "other": "%d apps ask to send SMS"
+    "one": "%d bank app checks the SIM",
+    "other": "%d bank apps check the SIM"
    }
   },
   "dual_status_none": {
@@ -20614,9 +21094,9 @@
    "text": "Pictures, downloads and other files, to your personal storage"
   },
   "files_link_sharing_desc": {
-   "hash": "dd77a3637624d514",
+   "hash": "91d68dd836540310",
    "kind": "string",
-   "text": "Send to work or personal, File Shuttle, copying a folder in"
+   "text": "Send files to the other profile, and copy a folder in"
   },
   "files_move_many_desc_short": {
    "hash": "71578b355224c94b",
@@ -20761,9 +21241,9 @@
    "text": "Needed to count the time of personal apps"
   },
   "life_sim_links_desc_short": {
-   "hash": "267423a850896425",
+   "hash": "d098806334ef3989",
    "kind": "string",
-   "text": "Their SMS opens in your personal Messages app, sent from the SIM"
+   "text": "Bank apps send their check SMS from your personal Messages app"
   },
   "life_sim_links_short": {
    "hash": "1529f76c06124658",
@@ -20831,9 +21311,9 @@
    "text": "Now: %1$s"
   },
   "permissions_lead": {
-   "hash": "5debaa7811255c85",
+   "hash": "b2ad44e3aea8d5e2",
    "kind": "string",
-   "text": "What each work app may use. Tap an app to refuse something."
+   "text": "Choose an app to stop it using your camera, contacts and more."
   },
   "permissions_status_n": {
    "hash": "69233a2381cb95c4",
@@ -20842,6 +21322,11 @@
     "one": "%d work app",
     "other": "%d work apps"
    }
+  },
+  "permissions_title_short": {
+   "hash": "8b97888e6fccf29d",
+   "kind": "string",
+   "text": "App permissions"
   },
   "policy_block_outgoing_calls_short": {
    "hash": "eb7ec80d26d22765",
@@ -20894,17 +21379,17 @@
    "text": "Their switches are in Work profile settings"
   },
   "quarantine_status_n": {
-   "hash": "1ff1b9a0f5e4f157",
+   "hash": "c3d48dc85b691ce5",
    "kind": "plurals",
    "text": {
-    "one": "%d app in quarantine",
-    "other": "%d apps in quarantine"
+    "one": "%d untrusted app",
+    "other": "%d untrusted apps"
    }
   },
   "quarantine_status_none": {
-   "hash": "1abf106c597efd76",
+   "hash": "93bf7e72c886f45d",
    "kind": "string",
-   "text": "No apps in quarantine yet"
+   "text": "No untrusted apps yet"
   },
   "quarantine_strict_desc_short": {
    "hash": "0f834073022de942",
@@ -21002,6 +21487,11 @@
    "kind": "string",
    "text": "Learn more"
   },
+  "plus_list_separator": {
+   "hash": "9afb8dcd89e5f6c5",
+   "kind": "string",
+   "text": "\", \""
+  },
   "plus_more_here": {
    "hash": "6cb44272831a33da",
    "kind": "string",
@@ -21053,9 +21543,9 @@
    "text": "So Shelter can read work notifications"
   },
   "plus_needs_shizuku": {
-   "hash": "4038831dac1fd4bf",
+   "hash": "20303daca233d70b",
    "kind": "string",
-   "text": "Needs Shizuku"
+   "text": "Needs the free Shizuku app"
   },
   "plus_needs_usage_title": {
    "hash": "a8a5e00d457393d2",
