@@ -552,8 +552,10 @@ public final class FeatExposure extends FeatureGroup {
         r.putBoolean("relay", Plus.store().getBoolean(WorkNotificationService.PREF_RELAY, false));
         r.putBoolean("backup", ProfilePolicies.get(ProfilePolicies.BACKUP_SERVICE));
         r.putBoolean("clipboardBlocked", ProfilePolicies.get(ProfilePolicies.BLOCK_CLIPBOARD_OUT));
+        // Counted as on the Plus tab: the apps the user put there. "Freeze them all" never
+        // freezes the Play Store or Device Policy, so counting those would keep this row marked.
         int visible = 0;
-        for (ApplicationInfo info : Plus.userApps(context)) {
+        for (ApplicationInfo info : Plus.addedApps(context)) {
             if (!Plus.isFrozen(context, info.packageName)) visible++;
         }
         r.putInt("visibleApps", visible);
