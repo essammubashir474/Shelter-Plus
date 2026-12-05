@@ -174,7 +174,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.theft`
 
-Theft and seizure triggers. Each one, when it fires, freezes the chosen apps and cold-locks the work profile, once until the next unlock, and tells you after the next unlock. SIM, airplane mode and computer only count while the phone's lock screen is up. They need Shelter's background helper in the work profile, which Shelter starts by itself while any of them is on (for wrong unlocks it notices unlocks by fingerprint or face, which start the count again).
+Theft and seizure triggers. Each one, when it fires, freezes the chosen apps and cold-locks the work profile, once until the next unlock, and tells you after the next unlock. SIM, airplane mode and computer only count while the phone's lock screen is up. They need Shelter's background helper in the work profile, which Shelter starts by itself while any of them is on (for wrong unlocks it notices unlocks by fingerprint or face, which start the count again, and a right work PIN, which Android does not report to Shelter: the helper sees the work profile open again within about a minute while the screen is on).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
