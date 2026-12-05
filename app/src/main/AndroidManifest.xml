@@ -251,8 +251,12 @@
         <!-- Shelter Plus automation API: one command per request, answered by a broadcast -->
         <!-- (net.typeblog.shelter.api.RESULT). See docs/AUTOMATION.md. Refused unless the -->
         <!-- user lets other apps control Shelter. -->
+        <!-- documentLaunchMode="always": every request gets a screen of its own. Otherwise -->
+        <!-- Android hands a second command, sent while the first still waits for the work -->
+        <!-- profile, to the screen that is busy, and the second one is lost. -->
         <activity android:name=".ui.CommandActivity"
             android:excludeFromRecents="true"
+            android:documentLaunchMode="always"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:exported="true">
