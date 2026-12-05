@@ -498,6 +498,71 @@ public class WorkSettingsFragments {
             return p;
         }
 
+        // A shorter title where this language has it; the search still finds the row by its old
+        // title (rows made from a title id choose as ShortText.pick() does)
+        protected Preference retitle(Preference p, int shortTitle) {
+            if (shortTitle == 0) return p;
+            Context c = requireContext();
+            int titleRes = intExtra(p, EXTRA_TITLE_RES);
+            boolean useShort = titleRes != 0 ? ShortText.pickRes(c, shortTitle, titleRes) == shortTitle
+                    : ShortText.translated(c, shortTitle);
+            if (!useShort) return p;
+            CharSequence old = p.getTitle();
+            p.setTitle(shortTitle);
+            if (old != null && !TextUtils.equals(old, p.getTitle())) {
+                p.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, old);
+            }
+            return p;
+        }
+
+        // The full explanation of a row: long press, and the section's (i)
+        protected Preference details(Preference p, CharSequence text) {
+            if (text == null) p.getExtras().remove(SettingsStyle.EXTRA_DETAILS);
+            else p.getExtras().putCharSequence(SettingsStyle.EXTRA_DETAILS, text);
+            return p;
+        }
+
+        protected Preference details(Preference p, int text) {
+            return details(p, text == 0 ? null : getText(text));
+        }
+
+        // A state symbol instead of a typed check mark or warning sign: done, needs a fix, good
+        // to know, not done (a faded check mark). The summary must also say the state in words,
+        // for screen readers.
+        static final int MARK_OK = 1, MARK_WARN = 2, MARK_INFO = 3, MARK_OFF = 4;
+
+        protected Preference mark(Preference p, int state) {
+            int icon, color, alpha = 255;
+            switch (state) {
+                case MARK_OK:
+                    icon = R.drawable.ic_p_check;
+                    color = R.color.cat_health;
+                    break;
+                case MARK_WARN:
+                    icon = R.drawable.ic_p_warning;
+                    color = R.color.cat_notifications;
+                    break;
+                case MARK_INFO:
+                    icon = R.drawable.ic_p_about;
+                    color = R.color.cat_help;
+                    break;
+                default:
+                    icon = R.drawable.ic_p_check;
+                    color = R.color.cat_help;
+                    alpha = 102;
+                    break;
+            }
+            Drawable d = ContextCompat.getDrawable(requireContext(), icon);
+            if (d != null) {
+                d = d.mutate();
+                d.setTint(ContextCompat.getColor(requireContext(), color));
+                d.setAlpha(alpha);
+                p.setIcon(d);
+            }
+            p.setIconSpaceReserved(true);
+            return p;
+        }
+
         // ---- going to one section ----
 
         // This page again, showing only that section (with the same arguments)
