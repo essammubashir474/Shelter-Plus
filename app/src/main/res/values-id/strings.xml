@@ -120,7 +120,6 @@
     <string name="settings_fork">Shelter Plus oleh Essam</string>
     <string name="settings_original_project">Shelter asli oleh Peter Cai (PeterCxy)</string>
     <string name="settings_donate">Dukung Shelter Plus</string>
-    <string name="format_minutes">%d mnt</string>
     <string name="settings_shizuku_clone">Kloning Aplikasi dengan Shizuku</string>
     <string name="settings_shizuku_clone_desc">Kloning aplikasi dengan membuat aplikasi yang terpasang tersedia untuk profil lain melalui Shizuku, tanpa penginstal sistem. Gunakan ini jika penginstal sistem Anda terus meminta konfirmasi atau sandi di dalam profil kerja dan tidak pernah selesai (misalnya Honor MagicOS). Shizuku harus berjalan, dan ADB / Shizuku jadi bisa mengakses profil kerja.</string>
     <string name="shizuku_not_running">Shelter tidak dapat menjangkau Shizuku. Mulai Shizuku terlebih dahulu. Jika sudah berjalan, Shizuku dimulai setelah Shelter: mulai ulang Shelter agar terhubung. Anda juga bisa memakai penginstal sistem.</string>

@@ -112,12 +112,6 @@
     <string name="look_status_calculator_on">Калькулятор увімкнено</string>
 
     <!-- Ваша статистика -->
-    <plurals name="stats_status_frozen">
-        <item quantity="one">%d програму заморожено за вас</item>
-        <item quantity="few">%d програми заморожено за вас</item>
-        <item quantity="many">%d програм заморожено за вас</item>
-        <item quantity="other">%d програми заморожено за вас</item>
-    </plurals>
     <string name="stats_status_none">Поки нічого не пораховано</string>
 
     <!-- Перевірка стану -->
@@ -149,5 +143,4 @@
 
     <!-- Налаштування робочого профілю -->
     <string name="work_hub_lead">Правила для всього робочого профілю: обмін, приватність, блокування й мережа.</string>
-    <string name="settings_page_tools_desc_short">Огляд, резервна копія, допомога із запізнілими сповіщеннями</string>
 </resources>

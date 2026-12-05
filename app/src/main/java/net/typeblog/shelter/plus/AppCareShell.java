@@ -473,7 +473,17 @@ public final class AppCareShell {
         });
     }
 
+    // The apps of the keep-alive list among these: Android keeps them exempt, so a standby group
+    // set for them would not hold
+    public static List<String> keptAlive(List<String> packages) {
+        Set<String> keep = knownKeepAlive();
+        List<String> kept = new ArrayList<>();
+        for (String p : packages) if (keep.contains(p) && !kept.contains(p)) kept.add(p);
+        return kept;
+    }
+
     // Android's standby group of work apps. Android 9 or later; "restricted" Android 11 or later.
+    // Apps on the keep-alive list are left out (keptAlive()): no group is set or stored for them.
     public static void setStandbyBucket(Context context, List<String> packages, String bucket, Done done) {
         if (!Arrays.asList(BUCKETS).contains(bucket)) {
             done.done(false, "bucket must be active, working_set, frequent, rare or restricted");
@@ -489,10 +499,17 @@ public final class AppCareShell {
             done.done(false, context.getString(R.string.appcare_no_work_profile));
             return;
         }
+        List<String> kept = keptAlive(packages);
+        List<String> asked = new ArrayList<>();
+        for (String p : packages) if (!kept.contains(p)) asked.add(p);
+        if (asked.isEmpty()) {
+            done.done(true, null);
+            return;
+        }
         List<String> changed = new ArrayList<>();
         runSteps(context, "standby " + bucket, (shell, log) -> {
             StringBuilder failed = new StringBuilder();
-            for (String p : packages) {
+            for (String p : asked) {
                 String r = shell.setStandbyBucket(p, work, bucket);
                 log.append(r).append('\n');
                 if (worked(r)) changed.add(p);

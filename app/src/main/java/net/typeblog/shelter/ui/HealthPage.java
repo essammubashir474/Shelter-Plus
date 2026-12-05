@@ -49,12 +49,6 @@ public class HealthPage extends PlusPage {
                 : new int[]{R.string.health_checks};
     }
 
-    @Override
-    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
-        if (section == R.string.health_summary) return result();
-        return null;
-    }
-
     private final StringBuilder mReport = new StringBuilder();
     private int mProblems = 0;
     private boolean mA17Reports = false;
@@ -66,13 +60,17 @@ public class HealthPage extends PlusPage {
         final int mark;
         final String title;
         final CharSequence summary;
+        // The longer explanation (long press, the section's (i)), or null
+        final CharSequence details;
         final Runnable action;
 
-        Result(PreferenceCategory cat, int mark, String title, CharSequence summary, Runnable action) {
+        Result(PreferenceCategory cat, int mark, String title, CharSequence summary, CharSequence details,
+               Runnable action) {
             this.cat = cat;
             this.mark = mark;
             this.title = title;
             this.summary = summary;
+            this.details = details;
             this.action = action;
         }
     }
@@ -80,7 +78,18 @@ public class HealthPage extends PlusPage {
     private final List<Result> mResults = new ArrayList<>();
 
     private void check(PreferenceCategory cat, boolean ok, String title, String detail, Runnable fix) {
-        mReport.append(ok ? "OK   " : "FIX  ").append(title).append('\n');
+        check(cat, ok, title, detail, null, fix);
+    }
+
+    // fix: what a tap on a row that needs a fix does. Every check that can fail has one; a
+    // check without one is shown as good to know (MARK_INFO), not as something to fix.
+    private void check(PreferenceCategory cat, boolean ok, String title, String detail, CharSequence details,
+                       Runnable fix) {
+        mReport.append(ok ? "OK   " : fix != null ? "FIX  " : "INFO ").append(title).append('\n');
+        if (!ok && fix == null) {
+            mResults.add(new Result(cat, MARK_INFO, title, detail, details, null));
+            return;
+        }
         if (!ok) {
             mProblems++;
             if (cat == mA17) mA17Reports = true;
@@ -93,9 +102,9 @@ public class HealthPage extends PlusPage {
         } else if (ShortText.translated(requireContext(), R.string.plus_needs_fix)) {
             summary = TextUtils.concat(getString(R.string.plus_needs_fix), " · ", detail);
         } else {
-            summary = fix != null ? detail + "\n" + getString(R.string.health_tap_to_fix) : detail;
+            summary = detail + "\n" + getString(R.string.health_tap_to_fix);
         }
-        mResults.add(new Result(cat, ok ? MARK_OK : MARK_WARN, title, summary, ok ? null : fix));
+        mResults.add(new Result(cat, ok ? MARK_OK : MARK_WARN, title, summary, details, ok ? null : fix));
     }
 
     // The rows of the checks, those that need a fix first
@@ -103,10 +112,36 @@ public class HealthPage extends PlusPage {
         for (int pass = 0; pass < 2; pass++) {
             for (Result r : mResults) {
                 if ((r.mark == MARK_WARN) != (pass == 0)) continue;
-                mark(item(r.cat, r.title, r.summary, 0, r.action), r.mark);
+                androidx.preference.Preference row = mark(item(r.cat, r.title, r.summary, 0, r.action), r.mark);
+                if (r.details != null) details(row, r.details);
             }
         }
         mResults.clear();
+    }
+
+    // Shizuku is not running: open the Shizuku app to start it, or the guide when it is not
+    // installed
+    private void startShizuku() {
+        Intent launch = requireContext().getPackageManager().getLaunchIntentForPackage("moe.shizuku.privileged.api");
+        if (launch != null) {
+            expectReturn();
+            try {
+                startActivity(launch);
+                return;
+            } catch (RuntimeException e) {
+                DebugLog.e("Could not open Shizuku", e);
+            }
+        }
+        longMessage(getString(R.string.help_shizuku), getText(R.string.help_shizuku_text));
+    }
+
+    // The settings page, pointing at "Copy work screenshots"
+    private void openScreenshotSetting() {
+        SettingsFragment settings = new SettingsFragment();
+        Bundle args = new Bundle();
+        args.putInt(SearchPage.ARG_HIGHLIGHT, R.string.settings_screenshot_sync);
+        settings.setArguments(args);
+        ((SettingsActivity) requireActivity()).openPage(settings);
     }
 
     // "Everything looks good", or how many things need a fix
@@ -123,24 +158,33 @@ public class HealthPage extends PlusPage {
         mA17Reports = false;
         mResults.clear();
         mReport.append(CrashReport.deviceInfo(requireContext())).append("\n\n");
-        PreferenceCategory summary = section(screen, R.string.health_summary);
         PreferenceCategory checks = section(screen, R.string.health_checks);
 
         // The work profile itself
         Bundle status = workQuiet(ServiceCommands.GET_STATUS, null);
         boolean reachable = status != null && status.getBoolean("ok");
-        check(checks, reachable && status.getBoolean("profileOwner"), getString(R.string.health_profile),
-                getString(reachable ? R.string.health_profile_ok : R.string.health_profile_bad), null);
+        boolean profileOk = reachable && status.getBoolean("profileOwner");
+        String profileText = getString(profileOk ? R.string.health_profile_ok : R.string.health_profile_bad);
+        check(checks, profileOk, getString(R.string.health_profile),
+                profileText, () -> message(getString(R.string.health_profile), profileText));
         Bundle policies = workQuiet(ServiceCommands.GET_POLICIES, null);
         boolean restartNeeded = policies != null && !policies.getBoolean("ok")
                 && String.valueOf(policies.getString("error")).contains("Restart");
-        check(checks, !restartNeeded, getString(R.string.health_restart), getString(R.string.health_restart_desc), null);
+        check(checks, !restartNeeded, getString(R.string.health_restart), getString(R.string.health_restart_desc),
+                () -> message(getString(R.string.health_restart), getString(R.string.health_restart_fix)));
 
         // Shizuku
         boolean shizukuWanted = SettingsManager.getInstance().getShizukuCloneEnabled();
         boolean shizukuRunning = ShizukuHelper.isAvailable();
-        check(checks, !shizukuWanted || shizukuRunning, getString(R.string.health_shizuku),
-                getString(shizukuRunning ? R.string.health_shizuku_ok : R.string.health_shizuku_off), null);
+        if (shizukuRunning || !shizukuWanted) {
+            check(checks, true, getString(R.string.health_shizuku), getString(R.string.health_shizuku_ok), null);
+        } else {
+            boolean shortText = ShortText.translated(requireContext(), R.string.health_shizuku_off_short)
+                    || !ShortText.translated(requireContext(), R.string.health_shizuku_off);
+            check(checks, false, getString(R.string.health_shizuku),
+                    getString(shortText ? R.string.health_shizuku_off_short : R.string.health_shizuku_off),
+                    shortText ? getText(R.string.health_shizuku_off) : null, this::startShizuku);
+        }
 
         // Accesses inside the work profile
         Bundle focus = workQuiet(PlusCommands.F_GET, null);
@@ -154,7 +198,8 @@ public class HealthPage extends PlusPage {
         check(checks, !listenerWanted || listener, getString(R.string.health_listener), getString(R.string.health_listener_desc),
                 () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
         boolean relay = notif != null && notif.getBoolean("relay");
-        check(checks, !relay || notif.getBoolean("link"), getString(R.string.health_link), getString(R.string.health_link_desc), null);
+        check(checks, !relay || notif.getBoolean("link"), getString(R.string.health_link), getString(R.string.health_link_desc),
+                this::openScreenshotSetting);
 
         // The personal side
         boolean canNotify = Build.VERSION.SDK_INT < 33 || requireContext().checkSelfPermission(
@@ -180,8 +225,8 @@ public class HealthPage extends PlusPage {
                 errors == 0 ? getString(R.string.health_errors_none) : getResources().getQuantityString(R.plurals.health_errors_some, errors, errors),
                 () -> ((SettingsActivity) requireActivity()).openPage(new ToolsFragment()));
 
-        // What Android 17 changed (idea 95)
-        if (reachable) {
+        // What Android 17 changed (idea 95): only on Android 17 and later
+        if (reachable && Build.VERSION.SDK_INT >= 37) {
             mA17 = section(screen, R.string.guide_a17_section);
             buildAndroid17(mA17);
         } else {
@@ -191,8 +236,11 @@ public class HealthPage extends PlusPage {
 
         // On top: what the page does, the result with its picture (all good, something to fix,
         // or no line to the work profile), and checking again
-        // (where the lead is not translated yet, the card's translated description)
-        hero(screen, ShortText.pick(requireContext(), R.string.health_lead, R.string.hub_health_desc), null)
+        // (where the lead is not translated yet, the card's translated description). With
+        // something to fix, the lead also says how.
+        CharSequence lead = ShortText.pick(requireContext(), R.string.health_lead, R.string.hub_health_desc);
+        if (reachable && mProblems > 0) lead = TextUtils.concat(lead, " ", getText(R.string.health_problems_desc));
+        hero(screen, lead, null)
                 .art(!reachable ? R.drawable.art_no_connection
                         : mProblems == 0 ? R.drawable.art_health_all_good : R.drawable.art_health_problems)
                 .status(!reachable ? ShortText.pick(requireContext(), R.string.plus_work_unreachable_short,
@@ -200,16 +248,8 @@ public class HealthPage extends PlusPage {
                         : mProblems == 0 ? HeroPreference.TONE_GOOD : HeroPreference.TONE_WARN)
                 .button(getString(R.string.health_recheck), this::refresh);
 
-        if (mProblems == 0) {
-            item(summary, getString(R.string.health_all_good), getString(R.string.health_all_good_desc), R.drawable.ic_p_health, null);
-        } else {
-            item(summary, getResources().getQuantityString(R.plurals.health_problems, mProblems, mProblems),
-                    getString(R.string.health_problems_desc), R.drawable.ic_p_health, null);
-        }
-        item(summary, R.string.health_recheck, 0, R.drawable.ic_p_update, this::refresh);
-
         PreferenceCategory share = section(screen, R.string.health_report);
-        item(share, R.string.health_share, R.string.health_share_desc, R.string.health_share_desc_short, R.drawable.ic_p_sharing, () ->
+        item(share, R.string.health_share, R.string.health_share_desc, R.string.health_share_desc_short, R.drawable.ic_p_bug, () ->
                 startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
                         .putExtra(Intent.EXTRA_SUBJECT, "Shelter Plus phone report")
                         .putExtra(Intent.EXTRA_TEXT, mReport.toString()), getString(R.string.health_share))));
@@ -232,15 +272,11 @@ public class HealthPage extends PlusPage {
     // Good to know (no fix needed): marked with an (i), added with the checks
     private void info(PreferenceCategory cat, String title, String detail, Runnable action) {
         mReport.append("INFO ").append(title).append('\n');
-        mResults.add(new Result(cat, MARK_INFO, title, detail, action));
+        mResults.add(new Result(cat, MARK_INFO, title, detail, null, action));
     }
 
+    // Only called on Android 17 and later
     private void buildAndroid17(PreferenceCategory cat) {
-        int sdk = Build.VERSION.SDK_INT;
-        if (sdk < 37) {
-            text(cat, getString(R.string.guide_a17_not_yet, Build.VERSION.RELEASE));
-            return;
-        }
         Bundle a = workQuiet(net.typeblog.shelter.plus.FeatGuide.ANDROID_17, null);
         if (a == null || !a.getBoolean("ok")) return;
         // Local network: apps that asked for it and do not have it lose the home network
@@ -258,7 +294,7 @@ public class HealthPage extends PlusPage {
                 names.add(i >= 0 && lanLabels != null && i < lanLabels.size() ? lanLabels.get(i) : p);
             }
             String first = missing.get(0);
-            check(cat, false, getString(R.string.guide_a17_lan), getString(R.string.guide_a17_lan_missing, String.join(", ", names)),
+            check(cat, false, getString(R.string.guide_a17_lan), getString(R.string.guide_a17_lan_missing, ShortText.join(requireContext(), names)),
                     () -> GuideUi.openWorkScreen(this, "apps", first));
         }
         // Localhost between the profiles

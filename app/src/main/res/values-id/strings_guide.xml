@@ -311,7 +311,6 @@
 
     <!-- Android 17 (di pemeriksaan kesehatan) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_not_yet">Ponsel Anda menjalankan Android %1$s. Pemeriksaan ini penting setelah ponsel mendapat Android 17.</string>
     <string name="guide_a17_lan">Izin jaringan lokal</string>
     <string name="guide_a17_lan_none">Tidak ada aplikasi kerja yang meminta akses ke perangkat di jaringan rumah Anda</string>
     <plurals name="guide_a17_lan_ok">

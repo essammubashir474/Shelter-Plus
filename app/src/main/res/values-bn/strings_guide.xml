@@ -324,7 +324,6 @@
 
     <!-- Android 17 (স্বাস্থ্য পরীক্ষায়) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_not_yet">আপনার ফোনে Android %1$s চলছে। ফোনে Android 17 এলে এই পরীক্ষাগুলো কাজে লাগবে।</string>
     <string name="guide_a17_lan">লোকাল নেটওয়ার্কের অনুমতি</string>
     <string name="guide_a17_lan_none">কোনো অফিস অ্যাপ আপনার বাড়ির নেটওয়ার্কের ডিভাইসে পৌঁছাতে চায় না</string>
     <plurals name="guide_a17_lan_ok">

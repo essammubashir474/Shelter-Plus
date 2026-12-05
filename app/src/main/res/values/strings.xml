@@ -29,7 +29,7 @@
     <string name="finish_provision_desc">Congratulations! You are one click away from finishing setting up Shelter.</string>
     <string name="service_title">Shelter Service</string>
     <string name="service_desc">Shelter is now running &#8230;</string>
-    <string name="service_auto_freeze_title">Auto-freeze pending</string>
+    <string name="service_auto_freeze_title">Auto Freeze pending</string>
     <string name="service_auto_freeze_desc">Shelter will auto-freeze apps launched from \"Unfreeze &amp; Launch\" on the next screen lock event.</string>
     <string name="service_auto_freeze_now">Freeze Now</string>
     <string name="app_installing">Installing...</string>
@@ -69,28 +69,48 @@
     <string name="settings_interaction">Interaction</string>
     <string name="settings_cross_profile_file_chooser">File Shuttle</string>
     <string name="settings_cross_profile_file_chooser_desc">When enabled, you\'ll be able to browse / view / pick / copy files in Shelter from main profile and vice-versa, ONLY through Documents UI (named Files or Documents on your launcher) or apps with Documents UI support (they only gain temporary access to files you choose in Documents UI), while still pertaining the filesystem isolation.</string>
-    <string name="settings_block_contacts_searching">Block Contacts Searching</string>
+    <string name="settings_block_contacts_searching">Hide work contacts from personal apps</string>
     <string name="settings_block_contacts_searching_desc">Deny access from main profile to contacts inside work profile.</string>
-    <string name="settings_payment_stub">Payment Service Stub</string>
+    <string name="settings_payment_stub">Tap to pay with a work app</string>
     <string name="settings_payment_stub_desc">Enable a fake NFC payment service in the main profile, so that the "contactless payments" option under Settings - NFC becomes enabled to allow you to choose a payment app inside the work profile. This works around an Android bug that makes it impossible to select a payment app inside the work profile if none is available in the main profile.</string>
     <string name="settings_services">Services</string>
-    <string name="settings_auto_freeze_service">Auto Freeze Service</string>
+    <string name="settings_auto_freeze_service">Auto Freeze when the screen locks</string>
     <string name="settings_auto_freeze_service_desc">When the screen is locked, automatically freeze apps launched from \"Unfreeze &amp; Launch Shortcut\".</string>
-    <string name="settings_auto_freeze_delay">Auto Freeze Delay</string>
-    <string name="settings_dont_freeze_foreground">Skip Foreground Apps</string>
+    <string name="settings_auto_freeze_delay">Wait before Auto Freeze</string>
+    <!-- max 24: a choice and the state of "Wait before Auto Freeze" -->
+    <plurals name="auto_freeze_delay_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <!-- max 24: the same, for no wait -->
+    <string name="auto_freeze_delay_none">Right away</string>
+    <!-- max 70: under a setting that only works while Auto Freeze is on -->
+    <string name="settings_needs_auto_freeze">Turn on Auto Freeze first</string>
+    <string name="settings_dont_freeze_foreground">Leave apps on screen alone</string>
     <string name="settings_dont_freeze_foreground_desc">Do NOT freeze foreground apps (with visible activity) when you lock your screen. This can be useful for apps like music players, but you\'ll need to manually freeze them through the \"Freeze my list\" shortcut afterwards.</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
     <string name="settings_source_code">Source Code</string>
     <string name="settings_fork">Shelter Plus by Essam</string>
     <string name="settings_fork_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus</string>
+    <!-- max 70 -->
+    <string name="settings_fork_desc">This app\'s code, on GitHub</string>
     <string name="settings_original_project">Original Shelter by Peter Cai (PeterCxy)</string>
     <string name="settings_source_code_url" translatable="false">https://gitea.angry.im/PeterCxy/Shelter</string>
+    <!-- max 70 -->
+    <string name="settings_source_code_desc">The app Shelter Plus is built on</string>
     <string name="settings_translate">Translate</string>
     <string name="settings_translate_url" translatable="false">https://weblate.typeblog.net/projects/shelter/shelter/</string>
-    <string name="settings_bug_report">Bug Report / Issue Tracker</string>
+    <!-- max 70 -->
+    <string name="settings_translate_desc">Fix the text in your language</string>
+    <string name="settings_bug_report">Report a problem</string>
     <string name="settings_bug_report_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus/issues</string>
-    <string name="settings_patreon" translatable="false">Patreon of the original author</string>
+    <!-- max 70 -->
+    <string name="settings_bug_report_desc">Tell us what went wrong</string>
+    <!-- max 40: "Patreon" is a brand -->
+    <string name="settings_patreon">Patreon of the original author</string>
+    <!-- max 70 -->
+    <string name="settings_patreon_desc">Support Peter Cai, who made Shelter</string>
     <string name="settings_donate">Support Shelter Plus</string>
     <string name="settings_donate_url" translatable="false">https://github.com/sponsors/essammubashir474</string>
     <string name="settings_patreon_url" translatable="false">https://www.patreon.com/PeterCxy</string>
@@ -121,8 +141,7 @@
     <string name="continue_anyway">Continue anyway</string>
 
     <!-- Formats -->
-    <string name="format_minutes">%d min</string>
-    <string name="settings_shizuku_clone">Clone Apps Using Shizuku</string>
+    <string name="settings_shizuku_clone">Copy apps with Shizuku</string>
     <string name="settings_shizuku_clone_desc">Clone apps by making the installed app available to the other profile through Shizuku, without the system installer. Use this if the installer of your system keeps asking for confirmation or your password inside the work profile and never finishes (e.g. Honor MagicOS). Requires Shizuku to be running, and allows ADB / Shizuku to access the work profile.</string>
     <string name="shizuku_not_running">Shelter cannot reach Shizuku. Start Shizuku first. If it is running already, it was started after Shelter: restart Shelter to connect to it. You can also use the system installer instead.</string>
     <string name="shizuku_restart_shelter">Restart Shelter</string>
@@ -131,7 +150,7 @@
     <string name="shizuku_clone_failed">Cloning through Shizuku failed:\n\n%s</string>
     <string name="shizuku_use_system_installer">Use system installer</string>
     <string name="install_failed">The operation failed: %s</string>
-    <string name="settings_screenshot_sync">Sync Work Screenshots</string>
+    <string name="settings_screenshot_sync">Copy work screenshots</string>
     <string name="settings_screenshot_sync_desc">Copy every screenshot taken inside the work profile to the gallery and the clipboard of the main profile. While this is on, Shelter keeps running in both profiles and shows a notification.</string>
     <string name="screenshot_sync_needs_overlay">To hand a screenshot to the main profile while you are in another app, the Shelter inside the work profile needs the <b>Display over other apps</b> permission.
 
@@ -146,8 +165,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="settings_page_privacy_desc">Screenshots, camera, location, installs, backup</string>
     <string name="settings_page_security">Lock and security</string>
     <string name="settings_page_security_desc">Work lock, wipe protection, rename or delete the profile</string>
-    <string name="settings_page_network">Network</string>
-    <string name="settings_page_network_desc">Always-on VPN, certificates</string>
+    <string name="settings_page_network">Internet and ads</string>
+    <string name="settings_page_network_desc">Ad filter, internet for work apps, VPN</string>
     <string name="command_failed">That did not work: %s</string>
     <string name="work_profile_unreachable">Shelter cannot reach the work profile right now. Close Shelter and open it again.</string>
     <string name="category_clipboard">Clipboard</string>
@@ -344,15 +363,17 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="manage_updates">Updates</string>
     <string name="manage_updates_shared">This is the same app as the one in your personal profile, stored once on the phone. When it is updated, both are updated together. Only the data is separate.</string>
     <string name="manage_updates_work_only">This app exists only in the work profile. It is updated by the app store inside the work profile, or by installing a newer version into it.</string>
+    <string name="manage_updates_shared_short">The same app as your personal one. Only the data is separate</string>
+    <string name="manage_updates_work_only_short">Only in the work profile. Its app store there updates it</string>
     <string name="manage_app_info">System app info of the work copy</string>
-    <string name="manage_app_info_desc">Storage, battery, permissions and force stop for the copy in the work profile.</string>
+    <string name="manage_app_info_desc">Storage, battery, permissions and force stop for the copy in the work profile</string>
     <string name="manage_notifications">Notifications of the work copy</string>
-    <string name="manage_notifications_desc">Opens the notification settings of the copy in the work profile.</string>
+    <string name="manage_notifications_desc">Opens the notification settings of the copy in the work profile</string>
     <string name="manage_state">Control</string>
     <string name="manage_is_frozen">This app is frozen</string>
     <string name="manage_is_frozen_desc">Unfreeze it from the app list to pause or restart it.</string>
     <string name="manage_suspended">Paused</string>
-    <string name="manage_suspended_desc">The app cannot be opened and stays silent, but keeps its icon, widgets and settings.</string>
+    <string name="manage_suspended_desc">The app cannot be opened and stays silent, but keeps its icon, widgets and settings</string>
     <string name="manage_suspend_refused">Android does not allow this app to be paused.</string>
     <string name="manage_restart">Restart the app</string>
     <string name="manage_restart_desc">Stops everything the app is running. It starts clean the next time you open it.</string>
@@ -363,16 +384,21 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="manage_reset_button">Delete data</string>
     <string name="manage_reset_done">The data of \"%s\" is being deleted</string>
     <string name="manage_uninstall_blocked">Protect from uninstalling</string>
-    <string name="manage_uninstall_blocked_desc">The copy in the work profile cannot be uninstalled until you switch this off.</string>
+    <string name="manage_uninstall_blocked_desc">The copy in the work profile cannot be uninstalled until you switch this off</string>
     <string name="manage_calendar">Show its work calendar in the personal profile</string>
     <string name="manage_calendar_desc">For calendar apps: lets the same app in your personal profile display events of the work profile.</string>
     <string name="manage_permissions">Permissions</string>
+    <!-- State of the Permissions section of an app's page, in "More on this page" -->
+    <plurals name="manage_permissions_status_n">
+        <item quantity="one">%d permission</item>
+        <item quantity="other">%d permissions</item>
+    </plurals>
     <string name="manage_permissions_hint">Decide for the app instead of being asked. Android lets Shelter refuse any permission, but not hand out camera, microphone, location or body sensors: those you still allow yourself when the app asks.</string>
     <string name="permission_state_default">Let the app ask</string>
     <string name="permission_state_granted">Always allow</string>
     <string name="permission_state_denied">Always refuse</string>
-    <string name="permission_now_granted">allowed now</string>
-    <string name="permission_now_denied">not allowed now</string>
+    <string name="permission_now_granted">Allowed now</string>
+    <string name="permission_now_denied">Not allowed now</string>
     <string name="permission_policy">When a work app asks for a permission</string>
     <string name="permission_policy_prompt">Ask me (normal)</string>
     <string name="permission_policy_deny">Refuse automatically</string>
@@ -489,7 +515,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <!-- Sync options -->
     <string name="category_sync">Synced from the work profile</string>
     <string name="sync_recordings">Sync screen recordings too</string>
-    <string name="sync_recordings_desc">Screen recordings made inside work apps are copied to the same folder of your personal profile, like screenshots. Needs \"Sync Work Screenshots\" to be on.</string>
+    <string name="sync_recordings_desc">Screen recordings made inside work apps are copied to the same folder of your personal profile, like screenshots. Needs \"Copy work screenshots\" to be on.</string>
     <string name="sync_folders">More folders to sync</string>
     <string name="sync_folders_desc">New photos and videos in the folders you pick are copied to the same folder of your personal profile.</string>
     <string name="sync_folders_none">There are no folders with photos or videos in the work profile yet.</string>
@@ -504,7 +530,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="apk_install_failed">The app could not be installed</string>
     <string name="apk_install_no_apk">There is no APK inside this file.</string>
     <string name="apk_install_not_apk">Pick an APK file, or a split APK bundle (.apks, .xapk, .apkm).</string>
-    <string name="apk_install_bundle_needs_shizuku">Split APK bundles (.apks, .xapk, .apkm) can only be installed through Shizuku. Start Shizuku and switch on \"Clone Apps Using Shizuku\" in Shelter\'s settings.</string>
+    <string name="apk_install_bundle_needs_shizuku">Split APK bundles (.apks, .xapk, .apkm) can only be installed through Shizuku. Start Shizuku and switch on \"Copy apps with Shizuku\" in Shelter\'s settings.</string>
     <string name="personal_freeze">Freeze here (Shizuku)</string>
     <string name="personal_unfreeze">Unfreeze here (Shizuku)</string>
     <string name="manage_keyboard">Use as the keyboard in the work profile</string>
@@ -541,9 +567,10 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <!-- Overview, backup and help -->
     <string name="settings_page_tools">Overview, backup and help</string>
     <string name="settings_page_tools_desc">What is set up, export and import of Shelter\'s settings, and help for late notifications.</string>
+    <string name="tools_lead">Check your setup, save your settings, and get help.</string>
     <string name="tools_category_overview">Overview</string>
     <string name="tools_dashboard">The work profile at a glance</string>
-    <string name="tools_dashboard_desc">Apps, lock, restrictions, network and sync.</string>
+    <string name="tools_dashboard_desc">Apps, lock, restrictions, network and sync</string>
     <string name="dashboard_apps">Apps: %1$d installed in the work profile (including system apps), %2$d frozen, %3$d paused.</string>
     <!-- %1$d: apps on the list (the form follows it), %2$d: groups -->
     <plurals name="dashboard_auto_freeze_n">
@@ -560,13 +587,15 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="dashboard_sync_on">Screenshot sync: on.</string>
     <string name="dashboard_sync_off">Screenshot sync: off.</string>
     <string name="tools_whats_new">What is new in this version</string>
+    <!-- max 70 -->
+    <string name="tools_whats_new_desc">What changed in this version</string>
     <string name="whats_new_text">Shelter Plus is Shelter with fixes for Honor / MagicOS, by Essam. On top of those fixes it adds:\n\n• Settings pages for sharing, privacy, lock and network of the work profile\n• Unfreeze all, selecting several apps, groups, pausing apps, a page per app with permission rules\n• Freezing on a schedule, after a restart, after a set time, or when the screen has been off\n• Quick Settings tiles, shortcuts on the icon, and actions for MacroDroid or Tasker\n• A lock for Shelter and for opening work apps, a disguise for the icon, protection against uninstalling\n• \"Send to work / personal profile\" in share menus and opening links in the other profile\n• Sync of screen recordings and more folders\n• With Shizuku: installing APK files and split APK bundles, freezing personal apps, switching the work keyboard\n• Cutting work apps off from the internet, data usage per app\n• Export and import of these settings\n\nNew in 1.9.1-honor6:\n\n• Freezing an app a set time after you leave it, with a rule per app\n• Storage used by the work profile, in total and per app\n• Choosing which personal apps may read work notifications\n• A plugin for MacroDroid and Tasker with pickers, and ready-made recipes\n• \"Set up my VPN in the work profile\"\n• Shortcuts: one per selected app, and putting back the ones the home screen lost\n• Personal apps may pick work files; copying a personal folder into the work profile; syncing personal folders into it\n• Copying all work files out, also before deleting the profile\n• File Shuttle that sets itself up\n• A \"Delete work profile\" tile with one confirmation\n\nNew in 1.9.1-honor7:\n\n• The app is now called Shelter Plus\n• Fixed: data usage of work apps, the VPN status, deleting folders through File Shuttle\n\nNew: the Plus tab\n\n• Modes (work, weekend, kids) that switch sets of apps, by hand, on a schedule or by rules\n• Focus sessions, daily limits, bedtime and a weekly report\n• Quarantine for apps you must have but don\'t trust: permissions, internet only while open, incognito, disposable apps, a tracker scan\n• Two accounts, codes from the second copy, notifications on your watch, muted apps and a history\n• A filter for ads and trackers in work apps, with a log; internet hours per app; a VPN check\n• Files, apps and installing helpers, rules, links and NFC tags, a condition for MacroDroid and Tasker\n• Statistics and achievements, themes, list styles, a simple view, the hatching egg\n• A health check, help pages, search across all settings\n• Updates from GitHub with one tap (only when you ask, or once a day if you switch it on)\n• New look and artwork, and 12 more languages\n\nMoving from the original Shelter? The Shelter Plus Switcher app saves your list of work apps first.\n\nAfter updating from an older version, restart the phone once: until then Android refuses the lock-related settings.</string>
     <string name="tools_category_backup">Backup</string>
     <string name="tools_export">Export Shelter\'s settings</string>
     <string name="tools_export_desc">Auto Freeze list, groups, switches, restrictions, automation and sync options, as one file. No apps and no app data.</string>
     <string name="tools_export_done">Saved</string>
     <string name="tools_import">Import settings</string>
-    <string name="tools_import_desc">From a file exported here.</string>
+    <string name="tools_import_desc">From a file exported here</string>
     <string name="tools_import_invalid">This is not a settings file exported by Shelter.</string>
     <string name="tools_import_confirm">The settings in this file replace the current ones, including the restrictions on the work profile. The locks on Shelter and the work lock are not touched.</string>
     <string name="tools_import_button">Import</string>
@@ -578,16 +607,16 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="tools_export_apps_desc">A text file with the apps you installed in the work profile, as a checklist for a new phone. App data cannot be exported.</string>
     <string name="tools_category_help">Help</string>
     <string name="tools_notifications">Work notifications arrive late or not at all</string>
-    <string name="tools_notifications_desc">What to check, with shortcuts to the right screens inside the work profile.</string>
+    <string name="tools_notifications_desc">What to check, with shortcuts to the right screens inside the work profile</string>
     <string name="tools_notifications_text">1. A frozen or paused app receives nothing. That is what freezing is for.\n\n2. Battery saving: inside the work profile, each app has its own battery setting. Set the app (and on Honor also \"App launch\" for it) to unrestricted / manage manually. The button below opens the battery list of the work profile.\n\n3. The work profile must be on: when work apps are paused from the quick settings, nothing in it runs.\n\n4. Some push services need the app store or play services to be present in the work profile as well.</string>
     <string name="tools_notifications_battery">Battery list</string>
     <string name="tools_notifications_settings">Work settings</string>
     <string name="tools_watch">Smartwatch and work notifications</string>
-    <string name="tools_watch_desc">Why a watch app inside the work profile sees nothing, and what works instead.</string>
+    <string name="tools_watch_desc">Why a watch app inside the work profile sees nothing, and what works instead</string>
     <string name="tools_watch_text">Android does not let an app inside a work profile read notifications. A watch app installed there therefore shows nothing.\n\nWhat works: keep the watch app in your personal profile. Android lets personal apps with notification access see work notifications too, unless \"Keep work notifications from personal apps\" is switched on under Sharing between profiles. Leave that off, and work notifications reach the watch.</string>
     <string name="tools_quiet">Shelter\'s own notifications in the work profile</string>
-    <string name="tools_quiet_desc">Opens the notification settings of Shelter inside the work profile, where they can be silenced or hidden.</string>
-    <string name="tools_share_log">Share the debug log</string>
+    <string name="tools_quiet_desc">Opens the notification settings of Shelter inside the work profile, where they can be silenced or hidden</string>
+    <string name="tools_share_log">Share Shelter\'s log</string>
     <string name="tools_share_log_desc">Sends Shelter\'s log file through an app of your choice, for troubleshooting. It lists app names and what Shelter did, nothing from inside your apps.</string>
     <string name="tools_share_log_empty">There is no log yet.</string>
 
@@ -620,9 +649,11 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     </plurals>
     <string name="manage_storage">Storage in the work profile</string>
     <string name="manage_storage_line">Data %1$s, cache %2$s. The app itself is %3$s and is stored once for both profiles.</string>
+    <!-- max 70: the same for a built-in app that was never updated (its code is part of the system) -->
+    <string name="manage_storage_line_system">Data %1$s, cache %2$s</string>
     <string name="manage_storage_needs_access">Tap to let Shelter read this (needs usage access in the work profile).</string>
     <string name="tools_storage">Storage used by the work profile</string>
-    <string name="tools_storage_desc">In total and per app.</string>
+    <string name="tools_storage_desc">In total and per app</string>
     <string name="tools_storage_total">Data of work apps: %1$s</string>
     <string name="tools_storage_files">Files (pictures, downloads and the like): %1$s</string>
     <string name="tools_storage_line">data %1$s, cache %2$s</string>
@@ -688,7 +719,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <!-- Shortcuts that survive -->
     <string name="batch_shortcuts">One shortcut per app</string>
     <string name="tools_shortcuts">Home screen shortcuts</string>
-    <string name="tools_shortcuts_desc">Check whether the shortcuts you made are still there, and put back the missing ones.</string>
+    <string name="tools_shortcuts_desc">Check whether the shortcuts you made are still there, and put back the missing ones</string>
     <string name="tools_shortcuts_none">Shelter has not made any shortcut since this version was installed. Shortcuts made from now on are remembered here.</string>
     <plurals name="tools_shortcuts_all_there">
         <item quantity="one">Your %d shortcut is still on the home screen.</item>
@@ -709,8 +740,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
     <string name="category_sync_to_work">Into the work profile</string>
     <string name="sync_to_work_folders">Personal folders synced into the work profile</string>
-    <string name="sync_to_work_folders_desc">New photos and videos in the folders you pick are copied to the same folder of the work profile. Needs \"Sync Work Screenshots\" to be on.</string>
-    <string name="sync_to_work_needs_sync">Switch on \"Sync Work Screenshots\" first. It keeps the connection between the two profiles that this uses.</string>
+    <string name="sync_to_work_folders_desc">New photos and videos in the folders you pick are copied to the same folder of the work profile. Needs \"Copy work screenshots\" to be on.</string>
+    <string name="sync_to_work_needs_sync">Switch on \"Copy work screenshots\" first. It keeps the connection between the two profiles that this uses.</string>
     <string name="sync_to_work_permission">Shelter cannot see your photos and videos. Allow it (all of them, not a selection), then try again.</string>
     <string name="sync_to_work_none">There are no folders with photos or videos in your personal profile yet.</string>
     <string name="copy_folder">Copy a personal folder into the work profile</string>

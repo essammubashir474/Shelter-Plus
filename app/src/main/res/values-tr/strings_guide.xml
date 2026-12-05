@@ -323,7 +323,6 @@
 
     <!-- Android 17 (Sağlık kontrolünde) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_not_yet">Telefonunuzda Android %1$s çalışıyor. Bu kontroller telefon Android 17 aldığında önem kazanır.</string>
     <string name="guide_a17_lan">Yerel ağ izni</string>
     <string name="guide_a17_lan_none">Hiçbir iş uygulaması ev ağınızdaki cihazlara erişmek istemiyor</string>
     <plurals name="guide_a17_lan_ok">

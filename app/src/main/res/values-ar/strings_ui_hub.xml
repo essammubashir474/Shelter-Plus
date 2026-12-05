@@ -115,14 +115,6 @@
     <string name="look_status_calculator_on">الآلة الحاسبة مفعّلة</string>
 
     <!-- إحصاءاتك -->
-    <plurals name="stats_status_frozen">
-        <item quantity="zero">%d تطبيق جُمّد من أجلك</item>
-        <item quantity="one">تطبيق واحد جُمّد من أجلك</item>
-        <item quantity="two">تطبيقان جُمّدا من أجلك</item>
-        <item quantity="few">%d تطبيقات جُمّدت من أجلك</item>
-        <item quantity="many">%d تطبيقًا جُمّد من أجلك</item>
-        <item quantity="other">%d تطبيق جُمّد من أجلك</item>
-    </plurals>
     <string name="stats_status_none">لم يُحتسب شيء بعد</string>
 
     <!-- فحص السلامة -->
@@ -156,5 +148,4 @@
 
     <!-- إعدادات الملف الشخصي للعمل -->
     <string name="work_hub_lead">قواعد للملف الشخصي للعمل بأكمله: المشاركة والخصوصية والقفل والشبكة.</string>
-    <string name="settings_page_tools_desc_short">نظرة عامة، ونسخ احتياطي للإعدادات، ومساعدة للإشعارات المتأخرة</string>
 </resources>

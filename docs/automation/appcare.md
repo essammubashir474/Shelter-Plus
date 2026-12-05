@@ -23,7 +23,7 @@ or over another app's battery settings.
 * The ones that act on work apps (`main.moveIntoProfile`, `main.googleOnlyInProfile`,
   `main.background`, `main.standbyBucket`, `main.stopWorkApps`, `main.wakeLocks`) also need the
   shell to be let into the work profile. Shelter does that when you use them from its own page, or
-  when **Settings › Clone apps using Shizuku** is on. Otherwise Shizuku reports that it may not
+  when **Settings › Copy apps with Shizuku** is on. Otherwise Shizuku reports that it may not
   access the work profile.
 * If the command ends before it reaches Shizuku (a check failed: the app is not there, Shelter
   does not switch it off, no work profile, nothing to do), the answer is final: an error, or
@@ -300,7 +300,7 @@ to force-stop them or clear their data and keep them out of the standby buckets
 `main.stopWorkApps` never stops them.
 
 `main.stopWorkApps` runs on the personal side, which keeps its own copy of this list. The copy is
-updated at once when the link that **Sync Work Screenshots** keeps open is there, and otherwise the
+updated at once when the link that **Copy work screenshots** keeps open is there, and otherwise the
 next time Shelter's **App care** page is opened. For no battery limits at all, set the apps to
 `unrestricted` with `main.background`.
 
@@ -379,8 +379,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 Put work apps into one of Android's standby groups (`am set-standby-bucket`), which decide how
 often an app may run jobs and alarms and use the network in the background. Android moves an app
 up again when it is used, and down over time, so this lasts until then. Android 9 or later. Apps on
-the keep-alive list (`plus.keepAliveSet`) stay in Android's exempt group: for them this changes
-nothing, even though the event says `ok=true`.
+the keep-alive list (`plus.keepAliveSet`) stay in Android's exempt group, so they are left out: no
+group is set or stored for them, and the answer names them in `keptAlive`. When every app asked
+for is on that list, the answer comes at once (`ok=true`, no `pending`).
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -390,8 +391,9 @@ nothing, even though the event says `ok=true`.
 
 \* At least one of the two.
 
-**Returns:** `pending=true`; then the event `appcare_done`. Errors at once: Shizuku not running or
-not allowed, unknown `bucket`, Android too old, no work profile.
+**Returns:** `pending=true` and `keptAlive` (package list: the apps left out because they are on
+the keep-alive list); then the event `appcare_done`. Errors at once: Shizuku not running or not
+allowed, unknown `bucket`, Android too old, no work profile.
 **Access:** main side, Shizuku.
 
 ```sh
@@ -453,7 +455,7 @@ starts the watcher again).
 
 The template can also put new apps into one of the app groups of Shelter's main app list
 (`appGroup`). Those groups are kept on the personal side, so the apps are handed over through the
-link that **Sync Work Screenshots** keeps open. While there is no link, Shelter keeps the apps in
+link that **Copy work screenshots** keeps open. While there is no link, Shelter keeps the apps in
 a waiting list (`appGroupWaiting`) and hands them over once it is open.
 
 #### `plus.template`
@@ -587,7 +589,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.paymentStub`
 
-Read or set Shelter's payment stub (the same switch as **Settings › Payment Service Stub**): a
+Read or set Shelter's payment stub (the same switch as **Settings › Tap to pay with a work app**): a
 placeholder payment service on the personal side, so that Android lets you choose a wallet of the
 work profile under Contactless payments.
 
@@ -643,7 +645,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 ## Events
 
 Broadcast `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from the work profile
-(`plus.…` side) need the link that **Sync Work Screenshots** keeps open; without it they are
+(`plus.…` side) need the link that **Copy work screenshots** keeps open; without it they are
 dropped.
 
 | Event | From | Extras |

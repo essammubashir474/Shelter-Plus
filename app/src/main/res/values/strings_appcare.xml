@@ -3,7 +3,7 @@
 <resources>
     <string name="appcare_title">App care</string>
     <string name="appcare_entry">Updates, clean-up and battery</string>
-    <string name="appcare_entry_desc">Updates for frozen apps, hiding preinstalled extras, keep-alive, battery limits, a template for new apps and fixes for stubborn apps</string>
+    <string name="appcare_entry_desc">Updates for frozen apps, hiding preinstalled extras, keeping apps running, battery limits, a template for new apps and fixes for stubborn apps</string>
     <string name="appcare_intro">Keep work apps up to date, tidy the profile, and stop apps from draining the battery. Anything marked Needs Shizuku only works while the Shizuku app is running.</string>
 
     <!-- general -->
@@ -21,7 +21,7 @@
 
     <!-- update window -->
     <string name="appcare_updates">Updates for frozen apps</string>
-    <string name="appcare_uw_toggle">Update window every night</string>
+    <string name="appcare_uw_toggle">Nightly updates for frozen apps</string>
     <string name="appcare_uw_off">App stores skip frozen apps, so they never get updates. This wakes them for a while at night, then freezes them again.</string>
     <string name="appcare_uw_when">%1$s for %2$s</string>
     <string name="appcare_uw_cond_both">on Wi-Fi and while charging</string>
@@ -31,12 +31,12 @@
     <string name="appcare_uw_time">Time and length</string>
     <string name="appcare_uw_length">How long?</string>
     <string name="appcare_uw_wifi">Only on Wi-Fi</string>
-    <string name="appcare_uw_wifi_desc">Or another network that is not metered. If it is missing, Shelter looks again every 15 minutes for 3 hours.</string>
+    <string name="appcare_uw_wifi_desc">Or another network you do not pay per GB for. If there is none, Shelter looks again every 15 minutes for 3 hours.</string>
     <string name="appcare_uw_charging">Only while charging</string>
-    <string name="appcare_uw_quiet">Keep them paused while awake</string>
-    <string name="appcare_uw_quiet_desc">They cannot be opened and stay silent while the window is open. Switch this off if your app store does not update paused apps.</string>
+    <string name="appcare_uw_quiet">Keep them closed while they update</string>
+    <string name="appcare_uw_quiet_desc">They cannot be opened and stay silent while they are awake for updates. Switch this off if your app store does not update paused apps.</string>
     <string name="appcare_uw_skip">Leave these frozen</string>
-    <string name="appcare_uw_open_now">Open the window now</string>
+    <string name="appcare_uw_open_now">Wake them for updates now</string>
     <plurals name="appcare_uw_open_now_desc">
         <item quantity="one">Wakes %d frozen app for your update time, so you can update it in your app store</item>
         <item quantity="other">Wakes %d frozen apps for your update time, so you can update them in your app store</item>
@@ -45,10 +45,10 @@
         <item quantity="one">%1$d app is awake until %2$s. Open your app store in the work profile to update it now, or let the store update it by itself.</item>
         <item quantity="other">%1$d apps are awake until %2$s. Open your app store in the work profile to update them now, or let the store update them by itself.</item>
     </plurals>
-    <string name="appcare_uw_is_open_none">Open until %1$s</string>
+    <string name="appcare_uw_is_open_none">Awake for updates until %1$s</string>
     <plurals name="appcare_uw_is_open">
-        <item quantity="one">Open until %1$s (%2$d app awake)</item>
-        <item quantity="other">Open until %1$s (%2$d apps awake)</item>
+        <item quantity="one">Awake for updates until %1$s (%2$d app)</item>
+        <item quantity="other">Awake for updates until %1$s (%2$d apps)</item>
     </plurals>
     <string name="appcare_uw_close_now_desc">Tap to freeze them again now</string>
     <plurals name="appcare_uw_still_awake">
@@ -56,19 +56,19 @@
         <item quantity="other">%1$d apps are in use right now. Shelter freezes them in 10 minutes.</item>
     </plurals>
     <string name="appcare_uw_nothing">No frozen apps to wake.</string>
-    <string name="appcare_uw_notify_title">Update window open</string>
+    <string name="appcare_uw_notify_title">Frozen apps are awake for updates</string>
     <plurals name="appcare_uw_notify_text">
         <item quantity="one">%1$d frozen work app can be updated until %2$s, then it is frozen again.</item>
         <item quantity="other">%1$d frozen work apps can be updated until %2$s, then they are frozen again.</item>
     </plurals>
     <string name="appcare_uw_close_now">Freeze them now</string>
-    <string name="appcare_uw_last_opened">Last window: opened %1$s.</string>
-    <string name="appcare_uw_last_closed">Last window: closed %1$s.</string>
-    <string name="appcare_uw_last_wifi">Last window: skipped %1$s, there was no Wi-Fi.</string>
-    <string name="appcare_uw_last_charging">Last window: skipped %1$s, the phone was not charging.</string>
-    <string name="appcare_uw_last_nothing">Last window: %1$s, nothing was frozen.</string>
-    <string name="appcare_uw_last_restart">Last window: skipped %1$s, the phone restarted while it waited for Wi-Fi or charging.</string>
-    <string name="appcare_uw_note">When an app is actually updated is up to the store: Google Play looks for updates about once a day, F-Droid, Aurora and Obtainium on their own schedule. A longer window catches more updates.</string>
+    <string name="appcare_uw_last_opened">Last update time started %1$s</string>
+    <string name="appcare_uw_last_closed">Last update time ended %1$s</string>
+    <string name="appcare_uw_last_wifi">Last update time skipped %1$s: there was no Wi-Fi</string>
+    <string name="appcare_uw_last_charging">Last update time skipped %1$s: the phone was not charging</string>
+    <string name="appcare_uw_last_nothing">Last update time %1$s: nothing was frozen</string>
+    <string name="appcare_uw_last_restart">Last update time skipped %1$s: the phone restarted while it waited for Wi-Fi or charging</string>
+    <string name="appcare_uw_note">When an app is actually updated is up to the store: Google Play looks for updates about once a day, F-Droid, Aurora and Obtainium on their own schedule. More time catches more updates.</string>
 
     <!-- clean-up -->
     <string name="appcare_clean">Clean up this profile</string>
@@ -76,6 +76,8 @@
     <string name="appcare_clean_hide_desc">Android copies some of %1$s\'s and Google\'s apps into a new profile. Hide the ones you do not need there. Nothing is deleted.</string>
     <!-- The same on phones made by Google -->
     <string name="appcare_clean_hide_desc_google">Android copies some of Google\'s apps into a new profile. Hide the ones you do not need there. Nothing is deleted.</string>
+    <!-- max 70: the same, short -->
+    <string name="appcare_clean_hide_desc_short">Hide extra apps Android put in the profile. Nothing is deleted</string>
     <string name="appcare_clean_choose">Hide in the work profile (%1$s)</string>
     <string name="appcare_clean_suggested">%1$s · suggested</string>
     <string name="appcare_clean_hide_button">Hide</string>
@@ -135,7 +137,7 @@
     <string name="appcare_bg_restricted">Restricted: only while I use it</string>
     <string name="appcare_bg_unrestricted">Unrestricted: no battery limits. A personal copy of the same app gets this too.</string>
     <string name="appcare_bg_unrestricted_list">Unrestricted by Shelter: %1$s</string>
-    <string name="appcare_bucket">Standby group of one app</string>
+    <string name="appcare_bucket">How often one app may run in the background</string>
     <string name="appcare_bucket_desc">How often Android lets it run in the background. Android moves an app up again when you open it, and down over time. Android 9 or later.</string>
     <string name="appcare_bucket_active">Active: as if I use it right now</string>
     <string name="appcare_bucket_working_set">Working set: used often</string>
@@ -143,14 +145,16 @@
     <string name="appcare_bucket_rare">Rare: hardly used, held back a lot</string>
     <string name="appcare_bucket_restricted">Restricted: held back the most (Android 11 or later)</string>
     <string name="appcare_bucket_too_old">This needs Android 9 or later, and Android 11 or later for the restricted group.</string>
+    <!-- max 200: a window. %1$s: an app's name -->
+    <string name="appcare_bucket_kept_alive">%1$s is under Keep alive, so Android lets it run whenever it wants. Take it out of Keep alive first.</string>
     <string name="appcare_stop_all">Stop all work apps</string>
-    <string name="appcare_stop_all_desc">Force-stops the apps you put into the work profile, except the keep-alive list. Shizuku.</string>
+    <string name="appcare_stop_all_desc">Closes the apps you put into the work profile, except the ones under Keep alive. Needs Shizuku.</string>
     <plurals name="appcare_stop_confirm">
-        <item quantity="one">Stop %1$d work app now?\n\n%2$s\n\nIt stays stopped until you open it again: until then it gets no messages and does nothing in the background. Apps on the keep-alive list keep running.</item>
-        <item quantity="other">Stop %1$d work apps now?\n\n%2$s\n\nThey stay stopped until you open them again: until then they get no messages and do nothing in the background. Apps on the keep-alive list keep running.</item>
+        <item quantity="one">Stop %1$d work app now?\n\n%2$s\n\nIt stays stopped until you open it again: until then it gets no messages and does nothing in the background. Apps under Keep alive keep running.</item>
+        <item quantity="other">Stop %1$d work apps now?\n\n%2$s\n\nThey stay stopped until you open them again: until then they get no messages and do nothing in the background. Apps under Keep alive keep running.</item>
     </plurals>
     <string name="appcare_stop_go">Stop</string>
-    <string name="appcare_stop_none">There are no work apps to stop. Frozen apps do not run, and apps on the keep-alive list are left alone.</string>
+    <string name="appcare_stop_none">There are no work apps to stop. Frozen apps do not run, and apps under Keep alive are left alone.</string>
     <plurals name="appcare_stopped">
         <item quantity="one">%d work app stopped</item>
         <item quantity="other">%d work apps stopped</item>
@@ -158,9 +162,9 @@
     <string name="appcare_bg_restrict_many">Restrict several apps</string>
     <string name="appcare_bg_restrict_many_desc">Restricted apps only run while you use them; their messages may come late</string>
     <string name="appcare_wakelocks">Stop an app from keeping the phone awake</string>
-    <string name="appcare_wakelocks_desc">Blocks its wake locks</string>
-    <string name="appcare_wakelocks_allow">Wake locks allowed</string>
-    <string name="appcare_wakelocks_block">Wake locks blocked</string>
+    <string name="appcare_wakelocks_desc">It can no longer keep the phone awake</string>
+    <string name="appcare_wakelocks_allow">May keep the phone awake</string>
+    <string name="appcare_wakelocks_block">Cannot keep the phone awake</string>
     <string name="appcare_battery_use">See battery use</string>
     <string name="appcare_battery_use_desc">Android\'s battery page, which lists work apps too</string>
 
@@ -171,7 +175,7 @@
     <string name="appcare_tpl_perms">Refuse permissions</string>
     <string name="appcare_tpl_fgnet">Internet only while open</string>
     <string name="appcare_tpl_fgnet_desc">No internet in the background</string>
-    <string name="appcare_tpl_quarantine">Quarantine</string>
+    <string name="appcare_tpl_quarantine">Treat as untrusted</string>
     <string name="appcare_tpl_quarantine_desc">Refuses camera, microphone, location, contacts and more, cuts the internet in the background, and freezes the app once you leave it</string>
     <string name="appcare_tpl_freeze">Freeze after leaving</string>
     <string name="appcare_tpl_freeze_none">No rule</string>
@@ -186,7 +190,7 @@
         <item quantity="one">%d app waits for the link</item>
         <item quantity="other">%d apps wait for the link</item>
     </plurals>
-    <string name="appcare_tpl_group_needs_link">App groups are kept on the personal side. New apps reach their group over the link that Sync Work Screenshots keeps open. While it is off, Shelter remembers them and adds them once it is on.</string>
+    <string name="appcare_tpl_group_needs_link">App groups are kept on the personal side. New apps reach their group over the link that \"Copy work screenshots\" keeps open. While it is off, Shelter remembers them and adds them once it is on.</string>
     <string name="appcare_tpl_apply">Apply to an app now</string>
     <string name="appcare_tpl_apply_desc">For an app that is already in the profile</string>
     <string name="appcare_tpl_empty">The template is empty: choose some settings first</string>
@@ -194,13 +198,17 @@
 
     <!-- fix-ups -->
     <string name="appcare_fix">Fix-ups for stubborn apps</string>
-    <string name="appcare_fix_intro">One-tap fixes for apps that misbehave in a work profile.</string>
+    <string name="appcare_fix_intro">One-tap fixes for apps that misbehave in a work profile. Some apps break when they hand a task to a personal app: put the phone\'s own app for that task into the profile.</string>
+    <!-- max 40: state of the fix-ups section in "More on this page" -->
+    <string name="appcare_fix_status">One-tap fixes for apps that act up</string>
     <string name="appcare_fix_camera">Taking photos in work apps</string>
     <string name="appcare_fix_gallery">Picking photos in work apps</string>
     <string name="appcare_fix_browser">Opening links from work apps</string>
     <string name="appcare_fix_dialer">Calling a number from work apps</string>
     <string name="appcare_fix_inside">Fine: an app inside the profile does this</string>
     <string name="appcare_fix_personal">Handed over to the personal side, which some apps do not survive. Tap to add the phone\'s own app to the profile.</string>
+    <!-- max 70: a fix-up row; the reason is in the section's (i) -->
+    <string name="appcare_fix_personal_short">Opens a personal app. Tap to add one here</string>
     <string name="appcare_fix_none">No app in the profile can do this. Tap to add the phone\'s own app.</string>
     <string name="appcare_fix_not_found">The phone has no app for this that could go into the profile.</string>
     <string name="appcare_fix_play">Apps that need Google Play</string>
@@ -217,8 +225,10 @@
     <string name="appcare_fix_bank_copies">Switched-off copies: %1$s</string>
     <string name="appcare_copy_exists">This app is already installed and on in the personal profile, so there is nothing to fix this way.</string>
     <string name="appcare_fix_payment">Tap to pay with a work app</string>
-    <string name="appcare_fix_payment_desc">Turns on Shelter\'s payment stub on the personal side, so that Android lets you choose a work wallet under Contactless payments, and opens that page</string>
-    <string name="appcare_fix_payment_on">The payment stub is on. Tap to open Contactless payments.</string>
+    <string name="appcare_fix_payment_desc">Turns on Shelter\'s tap-to-pay helper on the personal side, so that Android lets you choose a work wallet under Contactless payments, and opens that page</string>
+    <!-- max 70 -->
+    <string name="appcare_fix_payment_desc_short">Lets you pick a work wallet for tap to pay</string>
+    <string name="appcare_fix_payment_on">Ready. Tap to open Contactless payments.</string>
 
     <!-- before cloning -->
     <string name="appcare_clone">Before cloning</string>
@@ -258,13 +268,13 @@
     <!-- max 40: state on the App care page -->
     <string name="appcare_status_off">Nightly updates: off</string>
     <!-- max 40: state on the App care page while the update window is open. %1$s: a time -->
-    <string name="appcare_status_open">Update window open until %1$s</string>
+    <string name="appcare_status_open">Awake for updates until %1$s</string>
     <!-- max 70 -->
-    <string name="appcare_uw_off_short">Off: app stores skip frozen apps</string>
+    <string name="appcare_uw_off_short">Off: frozen apps get no updates</string>
+    <!-- max 80 -->
+    <string name="appcare_uw_wifi_desc_short">Or another network you do not pay per GB for; Shelter waits up to 3 hours</string>
     <!-- max 70 -->
-    <string name="appcare_uw_wifi_desc_short">Or another unmetered network; Shelter waits up to 3 hours</string>
-    <!-- max 70 -->
-    <string name="appcare_uw_quiet_desc_short">They stay closed and silent while the window is open</string>
+    <string name="appcare_uw_quiet_desc_short">They stay closed and silent while they update</string>
     <!-- max 70 -->
     <string name="appcare_keep_background_desc_short">Android\'s Unrestricted battery setting. Needs Shizuku</string>
     <!-- max 32: row title (long version: "Move a preinstalled app into the profile") -->
@@ -273,12 +283,12 @@
     <string name="appcare_move_desc_short">Runs it in the work profile and switches the personal one off</string>
     <!-- max 70 -->
     <string name="appcare_google_desc_short">Google off on the personal side, on in the work profile</string>
-    <!-- max 32: row title (long version: "Stop an app from keeping the phone awake") -->
-    <string name="appcare_wakelocks_short">Stop keeping the phone awake</string>
+    <!-- max 36: row title (long version: "Stop an app from keeping the phone awake") -->
+    <string name="appcare_wakelocks_short">Stop an app keeping the phone awake</string>
     <!-- max 70 -->
-    <string name="appcare_bucket_desc_short">How often Android lets it run in the background</string>
+    <string name="appcare_bucket_desc_short">Pick an app, then a group from Active to Restricted</string>
     <!-- max 70 -->
-    <string name="appcare_stop_all_desc_short">Force-stops work apps, except the keep-alive list</string>
+    <string name="appcare_stop_all_desc_short">Closes all work apps, except the ones you keep running</string>
     <!-- max 70 -->
     <string name="appcare_tpl_toggle_desc_short">New work apps get these settings at once</string>
     <!-- max 70 -->
@@ -316,15 +326,19 @@
          since you last looked"; the count is at the top of the page) -->
     <string name="apps_new_found_short">New since you last looked</string>
     <!-- max 70 -->
-    <string name="appcare_entry_desc_short">Updates, clean-up, battery and fixes for stubborn apps</string>
+    <string name="appcare_entry_desc_short">Also keeps apps running and fixes apps that act up</string>
     <!-- max 70 -->
     <string name="apps_ask_new_desc_short">Offers to copy each new personal app into the work profile</string>
     <!-- max 70 -->
     <string name="apps_from_link_desc_short">Opens it in the work browser, so the download lands there</string>
     <!-- max 70 -->
-    <string name="apps_updates_downloads_desc_short">Newer APKs in Download for apps only in the work profile</string>
+    <string name="apps_updates_downloads_desc_short">Newer app files in Download, for apps only in the work profile</string>
     <!-- max 70 -->
-    <string name="apps_rebuild_file_desc_short">From a list Shelter or the Switcher saved</string>
+    <string name="apps_rebuild_file_desc_short">A list saved by Shelter or the Shelter Plus Switcher app</string>
+    <!-- max 40: state of the "Default apps in the work profile" section -->
+    <string name="apps_defaults_status">Browser, mail and maps</string>
+    <!-- max 40: state of the "Rebuild the work profile from a list" section -->
+    <string name="apps_rebuild_status">Copy apps from a saved list</string>
     <!-- max 40: state of "App stores in the work profile". %d: stores already there -->
     <plurals name="apps_stores_status_n">
         <item quantity="one">%d in the work profile</item>

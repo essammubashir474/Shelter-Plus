@@ -119,7 +119,6 @@
     <string name="settings_fork">Shelter Plus, Essam tarafından</string>
     <string name="settings_original_project">Orijinal Shelter, Peter Cai (PeterCxy) tarafından</string>
     <string name="settings_donate">Shelter Plus\'ı destekleyin</string>
-    <string name="format_minutes">%d dk</string>
     <string name="settings_shizuku_clone">Uygulamaları Shizuku ile Klonla</string>
     <string name="settings_shizuku_clone_desc">Uygulamaları sistem yükleyicisi olmadan, yüklü uygulamayı Shizuku aracılığıyla diğer profilde kullanılabilir hâle getirerek klonlar. Sisteminizin yükleyicisi iş profilinde sürekli onay veya şifrenizi isteyip işlemi hiç bitirmiyorsa bunu kullanın (örn. Honor MagicOS). Shizuku\'nun çalışıyor olması gerekir ve ADB / Shizuku\'nun iş profiline erişmesine izin verir.</string>
     <string name="shizuku_not_running">Shelter, Shizuku\'ya ulaşamıyor. Önce Shizuku\'yu başlatın. Zaten çalışıyorsa Shelter\'dan sonra başlatılmıştır: bağlanmak için Shelter\'ı yeniden başlatın. Bunun yerine sistem yükleyicisini de kullanabilirsiniz.</string>

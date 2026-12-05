@@ -6,7 +6,8 @@ import android.os.Build;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.preference.CheckBoxPreference;
+import androidx.core.text.BidiFormatter;
+import androidx.core.text.TextDirectionHeuristicsCompat;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -19,10 +20,12 @@ import net.typeblog.shelter.util.Utility;
 import java.util.ArrayList;
 import java.util.List;
 
-// Everything Shelter can do to one app of the work profile, on one page
-public class AppManageFragment extends WorkSettingsFragments.Base {
+// Everything Shelter can do to one app of the work profile, on one page: the app's name and
+// version on top, what it is and what can be done with it, its permissions a tap away
+public class AppManageFragment extends PlusPage {
     private String mPackage = null;
     private String mLabel = null;
+    private int mPermissionCount = 0;
 
     @Override
     protected int getTitle() {
@@ -30,9 +33,34 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        if (mLabel != null) requireActivity().setTitle(mLabel);
+    protected int pageColor() {
+        return R.color.cat_apps;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_apps;
+    }
+
+    // The app's name: in the title bar and on the card at the top
+    @Override
+    protected CharSequence titleText() {
+        return mLabel != null ? mLabel : getString(getTitle());
+    }
+
+    // What the app is and what can be done with it; its permissions are listed under "More on
+    // this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.manage_about, R.string.manage_state};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.manage_permissions && mPermissionCount > 0) {
+            return getResources().getQuantityString(R.plurals.manage_permissions_status_n, mPermissionCount, mPermissionCount);
+        }
+        return null;
     }
 
     private Bundle packageArgs() {
@@ -41,182 +69,134 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         return args;
     }
 
+    // A row that shows data (a size, a date): never cut
+    private static Preference keep(Preference p) {
+        p.getExtras().putBoolean(EXTRA_KEEP, true);
+        return p;
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
         mPackage = requireArguments().getString("package");
         mLabel = requireArguments().getString("label", mPackage);
+        mPermissionCount = 0;
 
         Bundle details = call(ServiceCommands.GET_APP_DETAILS, packageArgs(), true);
         if (!succeeded(details)) {
-            Preference failed = new Preference(requireContext());
-            failed.setTitle(R.string.manage_unavailable);
-            failed.setIconSpaceReserved(false);
-            failed.setSelectable(false);
-            screen.addPreference(failed);
+            hero(screen, getString(R.string.manage_unavailable), null);
             return;
         }
         final boolean hidden = details.getBoolean("hidden");
 
+        // On top: the app's name and version (the version reads left to right in every language)
+        String version = BidiFormatter.getInstance().unicodeWrap(details.getString("versionName", "?"),
+                TextDirectionHeuristicsCompat.LTR);
+        hero(screen, getString(R.string.manage_version, mPackage, version), null);
+
         // ---- about ----
-        PreferenceCategory about = addCategory(screen, R.string.manage_about);
-        Preference version = new Preference(requireContext());
-        version.setTitle(mLabel);
-        version.setSummary(getString(R.string.manage_version, mPackage,
-                details.getString("versionName", "?")));
-        version.setIconSpaceReserved(false);
-        version.setSelectable(false);
-        about.addPreference(version);
+        PreferenceCategory about = section(screen, R.string.manage_about);
+        boolean shared = isInstalledInThisProfile(mPackage);
+        keep(item(about, R.string.manage_updates,
+                shared ? R.string.manage_updates_shared : R.string.manage_updates_work_only,
+                shared ? R.string.manage_updates_shared_short : R.string.manage_updates_work_only_short,
+                R.drawable.ic_p_update, null));
 
-        Preference updates = new Preference(requireContext());
-        updates.setTitle(R.string.manage_updates);
-        updates.setSummary(isInstalledInThisProfile(mPackage)
-                ? R.string.manage_updates_shared : R.string.manage_updates_work_only);
-        updates.setIconSpaceReserved(false);
-        updates.setSelectable(false);
-        about.addPreference(updates);
-
-        Preference storage = new Preference(requireContext());
-        storage.setTitle(R.string.manage_storage);
-        storage.setIconSpaceReserved(false);
+        // A built-in app that was never updated: its code is part of the system, not "the app"
+        final boolean builtIn = details.getBoolean("system") && !details.getBoolean("updatedSystem");
         if (details.containsKey("storageData")) {
-            storage.setSummary(getString(R.string.manage_storage_line,
-                    size(requireContext(), details.getLong("storageData")),
-                    size(requireContext(), details.getLong("storageCache")),
-                    size(requireContext(), details.getLong("storageApp"))));
-            storage.setSelectable(false);
+            keep(item(about, getString(R.string.manage_storage), storageLine(builtIn, details.getLong("storageData"),
+                    details.getLong("storageCache"), details.getLong("storageApp")), R.drawable.ic_p_files, null));
         } else {
-            storage.setSummary(R.string.manage_storage_needs_access);
-            storage.setOnPreferenceClickListener((p) -> {
-                requestWorkAccess("usage", R.string.access_usage_storage, () -> {
-                    Bundle again = call(ServiceCommands.GET_STORAGE, packageArgs(), true);
-                    if (!succeeded(again)) return;
-                    storage.setSummary(getString(R.string.manage_storage_line,
-                            size(requireContext(), again.getLong("data")),
-                            size(requireContext(), again.getLong("cache")),
-                            size(requireContext(), again.getLong("app"))));
-                });
-                return true;
-            });
+            item(about, getString(R.string.manage_storage), getString(R.string.manage_storage_needs_access),
+                    R.drawable.ic_p_files, () -> requestWorkAccess("usage", R.string.access_usage_storage, this::refresh));
         }
-        about.addPreference(storage);
 
-        // Shelter Plus: the app's card (feature 47)
-        java.text.DateFormat df = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM);
-        if (details.getLong("firstInstall") > 0) {
-            Preference dates = new Preference(requireContext());
-            dates.setTitle(R.string.manage_dates);
-            dates.setSummary(getString(R.string.manage_dates_line, df.format(new java.util.Date(details.getLong("firstInstall"))),
-                    df.format(new java.util.Date(details.getLong("lastUpdate")))));
-            dates.setIconSpaceReserved(false);
-            dates.setSelectable(false);
-            about.addPreference(dates);
+        // Shelter Plus: the app's card (feature 47). When the app's own date is older than the
+        // day it came into the work profile (a clone, a system app), only the day it came in.
+        long first = details.getLong("firstInstall"), last = details.getLong("lastUpdate");
+        if (first > 0) {
+            java.text.DateFormat df = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM);
+            String added = df.format(new java.util.Date(first));
+            keep(item(about, getString(R.string.manage_dates), last <= first
+                    ? getString(R.string.manage_dates_added, added)
+                    : getString(R.string.manage_dates_line, added, df.format(new java.util.Date(last))),
+                    R.drawable.ic_p_history, null));
         }
-        final Preference trackers = new Preference(requireContext());
-        trackers.setTitle(R.string.quarantine_trackers);
-        trackers.setSummary(R.string.manage_trackers_tap);
-        trackers.setIconSpaceReserved(false);
-        trackers.setOnPreferenceClickListener(p -> {
-            trackers.setSummary(R.string.trackers_scanning);
-            new Thread(() -> {
-                Bundle r = call(net.typeblog.shelter.plus.PlusCommands.T_SCAN_ONE, packageArgs(), false);
-                java.util.ArrayList<String> names = r == null ? null : r.getStringArrayList("trackers");
-                android.app.Activity a = getActivity();
-                if (a == null) return;
-                a.runOnUiThread(() -> {
-                    if (!isAdded()) return;
-                    trackers.setSummary(names == null ? getString(R.string.plus_work_unreachable)
-                            : names.isEmpty() ? getString(R.string.manage_trackers_none)
-                            : String.join(", ", names));
-                });
-            }).start();
-            return true;
+        final Preference[] trackers = new Preference[1];
+        trackers[0] = item(about, R.string.quarantine_trackers, R.string.manage_trackers_tap, R.drawable.ic_p_search,
+                () -> scanTrackers(trackers[0]));
+
+        item(about, R.string.manage_app_info, R.string.manage_app_info_desc, R.drawable.ic_p_settings, () -> {
+            expectReturn();
+            Utility.openWorkProfileSettings(requireContext(), "app_details", mPackage);
         });
-        about.addPreference(trackers);
-
-        addAction(about, R.string.manage_app_info, R.string.manage_app_info_desc,
-                () -> {
-                    expectReturn();
-                    Utility.openWorkProfileSettings(requireContext(), "app_details", mPackage);
-                });
-        addAction(about, R.string.manage_notifications, R.string.manage_notifications_desc,
-                () -> {
-                    expectReturn();
-                    Utility.openWorkProfileSettings(requireContext(), "notifications", mPackage);
-                });
+        item(about, R.string.manage_notifications, R.string.manage_notifications_desc, R.drawable.ic_p_notifications, () -> {
+            expectReturn();
+            Utility.openWorkProfileSettings(requireContext(), "notifications", mPackage);
+        });
         // Set-up and trust: "Report how an app behaves", with this app already chosen
-        addAction(about, R.string.manage_report, R.string.guide_report_desc, this::reportApp);
+        item(about, R.string.manage_report, R.string.guide_report_desc, R.drawable.ic_p_bug, this::reportApp);
 
         // A keyboard has to be switched on inside the work profile before it can be used there
         final String imeId = keyboardId(mPackage);
         if (imeId != null) {
-            addAction(about, R.string.manage_keyboard, R.string.manage_keyboard_desc, () -> useKeyboard(imeId));
+            item(about, R.string.manage_keyboard, R.string.manage_keyboard_desc, R.drawable.ic_p_keyboard,
+                    () -> useKeyboard(imeId));
         }
 
         // A password manager has to be chosen inside the work profile separately
         if (isAutofillService(mPackage)) {
-            addAction(about, R.string.manage_autofill, R.string.manage_autofill_desc,
+            item(about, R.string.manage_autofill, R.string.manage_autofill_desc, R.drawable.ic_p_privacy,
                     () -> openWorkSettings("autofill"));
         }
 
         // ---- state ----
-        PreferenceCategory state = addCategory(screen, R.string.manage_state);
+        PreferenceCategory state = section(screen, R.string.manage_state);
         if (hidden) {
-            Preference frozen = new Preference(requireContext());
-            frozen.setTitle(R.string.manage_is_frozen);
-            frozen.setSummary(R.string.manage_is_frozen_desc);
-            frozen.setIconSpaceReserved(false);
-            frozen.setSelectable(false);
-            state.addPreference(frozen);
+            item(state, R.string.manage_is_frozen, R.string.manage_is_frozen_desc, R.drawable.ic_p_freeze, null);
         } else {
-            CheckBoxPreference suspended = addSwitch(state, R.string.manage_suspended,
-                    R.string.manage_suspended_desc, details.getBoolean("suspended"));
-            suspended.setOnPreferenceChangeListener((p, value) -> {
-                Bundle args = ServiceCommands.packages(mPackage);
-                args.putBoolean("suspended", (boolean) value);
-                Bundle result = call(ServiceCommands.SET_SUSPENDED, args, true);
-                String[] failed = result == null ? null : result.getStringArray("failed");
-                if (!succeeded(result) || (failed != null && failed.length > 0)) {
-                    if (succeeded(result)) toast(getString(R.string.manage_suspend_refused));
-                    return false;
-                }
-                return true;
-            });
+            toggle(state, R.string.manage_suspended, R.string.manage_suspended_desc, R.drawable.ic_p_pause,
+                    details.getBoolean("suspended"), value -> {
+                        Bundle args = ServiceCommands.packages(mPackage);
+                        args.putBoolean("suspended", value);
+                        Bundle result = call(ServiceCommands.SET_SUSPENDED, args, true);
+                        String[] failed = result == null ? null : result.getStringArray("failed");
+                        if (!succeeded(result) || (failed != null && failed.length > 0)) {
+                            if (succeeded(result)) toast(getString(R.string.manage_suspend_refused));
+                            return false;
+                        }
+                        return true;
+                    });
 
-            addAction(state, R.string.manage_restart, R.string.manage_restart_desc, () -> {
+            item(state, R.string.manage_restart, R.string.manage_restart_desc, R.drawable.ic_p_play, () -> {
                 if (succeeded(call(ServiceCommands.RESTART_APP, packageArgs(), true))) {
                     toast(getString(R.string.manage_restart_done, mLabel));
                 }
             });
         }
 
-        addAction(state, R.string.manage_reset, R.string.manage_reset_desc, () ->
-                new AlertDialog.Builder(requireContext())
-                        .setTitle(R.string.manage_reset)
-                        .setMessage(getString(R.string.manage_reset_confirm, mLabel))
-                        .setPositiveButton(R.string.manage_reset_button, (dialog, which) -> {
+        item(state, R.string.manage_reset, R.string.manage_reset_desc, R.drawable.ic_p_delete, () ->
+                confirmDanger(getString(R.string.manage_reset), getString(R.string.manage_reset_confirm, mLabel),
+                        getString(R.string.manage_reset_button), () -> {
                             if (succeeded(call(ServiceCommands.CLEAR_DATA, packageArgs(), true))) {
                                 toast(getString(R.string.manage_reset_done, mLabel));
                             }
-                        })
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .show());
+                        }));
 
-        CheckBoxPreference uninstallBlocked = addSwitch(state, R.string.manage_uninstall_blocked,
-                R.string.manage_uninstall_blocked_desc, details.getBoolean("uninstallBlocked"));
-        uninstallBlocked.setOnPreferenceChangeListener((p, value) -> {
-            Bundle args = packageArgs();
-            args.putBoolean("blocked", (boolean) value);
-            return succeeded(call(ServiceCommands.SET_UNINSTALL_BLOCKED, args, true));
-        });
+        toggle(state, R.string.manage_uninstall_blocked, R.string.manage_uninstall_blocked_desc, R.drawable.ic_p_lock,
+                details.getBoolean("uninstallBlocked"), value -> {
+                    Bundle args = packageArgs();
+                    args.putBoolean("blocked", value);
+                    return succeeded(call(ServiceCommands.SET_UNINSTALL_BLOCKED, args, true));
+                });
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            CheckBoxPreference calendar = addSwitch(state, R.string.manage_calendar,
-                    R.string.manage_calendar_desc, details.getBoolean("calendarAllowed"));
-            calendar.setOnPreferenceChangeListener((p, value) -> {
-                Bundle args = packageArgs();
-                args.putBoolean("allowed", (boolean) value);
-                return succeeded(call(ServiceCommands.SET_CALENDAR_ALLOWED, args, true));
-            });
+            toggle(state, R.string.manage_calendar, R.string.manage_calendar_desc, R.drawable.ic_p_schedule,
+                    details.getBoolean("calendarAllowed"), value -> {
+                        Bundle args = packageArgs();
+                        args.putBoolean("allowed", value);
+                        return succeeded(call(ServiceCommands.SET_CALENDAR_ALLOWED, args, true));
+                    });
         }
 
         // ---- this app's own rule for the freeze automation ----
@@ -226,39 +206,28 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
                 net.typeblog.shelter.util.FreezeAutomation.RULE_DEFAULT)};
         final boolean[] usageAccess = new boolean[]{details.getBoolean("usageAccess")};
         final Preference[] rule = new Preference[1];
-        rule[0] = addAction(state, R.string.manage_rule, 0, () -> {
+        rule[0] = item(state, getString(R.string.manage_rule), ruleLabel(currentRule[0]), R.drawable.ic_p_freeze, () -> {
             String[] choices = new String[ruleValues.length];
             int selected = 0;
             for (int i = 0; i < ruleValues.length; i++) {
                 choices[i] = ruleLabel(ruleValues[i]);
                 if (ruleValues[i] == currentRule[0]) selected = i;
             }
-            new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.manage_rule)
-                    .setSingleChoiceItems(choices, selected, (dialog, which) -> {
-                        dialog.dismiss();
-                        Bundle args = packageArgs();
-                        args.putInt("rule", ruleValues[which]);
-                        if (!succeeded(call(ServiceCommands.SET_APP_RULE, args, true))) return;
-                        currentRule[0] = ruleValues[which];
-                        rule[0].setSummary(ruleLabel(ruleValues[which]));
-                        if (ruleValues[which] >= 0 && !usageAccess[0]) {
-                            requestWorkAccess("usage", R.string.access_usage_close, () -> usageAccess[0] = true);
-                        }
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
+            chooseOne(getString(R.string.manage_rule), choices, selected, which -> {
+                Bundle args = packageArgs();
+                args.putInt("rule", ruleValues[which]);
+                if (!succeeded(call(ServiceCommands.SET_APP_RULE, args, true))) return;
+                currentRule[0] = ruleValues[which];
+                rule[0].setSummary(ruleLabel(ruleValues[which]));
+                if (ruleValues[which] >= 0 && !usageAccess[0]) {
+                    requestWorkAccess("usage", R.string.access_usage_close, () -> usageAccess[0] = true);
+                }
+            });
         });
-        rule[0].setSummary(ruleLabel(currentRule[0]));
 
         List<String> groups = AppGroups.groupsOf(mPackage);
         if (!groups.isEmpty()) {
-            Preference groupInfo = new Preference(requireContext());
-            groupInfo.setTitle(R.string.groups);
-            groupInfo.setSummary(String.join(", ", groups));
-            groupInfo.setIconSpaceReserved(false);
-            groupInfo.setSelectable(false);
-            state.addPreference(groupInfo);
+            keep(item(state, getString(R.string.groups), ShortText.join(requireContext(), groups), R.drawable.ic_p_list, null));
         }
 
         // ---- permissions ----
@@ -267,16 +236,62 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         ArrayList<Integer> states = details.getIntegerArrayList("permissionStates");
         ArrayList<Integer> granted = details.getIntegerArrayList("permissionGranted");
         if (permissions != null && labels != null && states != null && granted != null && !permissions.isEmpty()) {
-            PreferenceCategory category = addCategory(screen, R.string.manage_permissions);
-            Preference hint = new Preference(requireContext());
-            hint.setSummary(R.string.manage_permissions_hint);
-            hint.setIconSpaceReserved(false);
-            hint.setSelectable(false);
-            category.addPreference(hint);
+            PreferenceCategory category = section(screen, R.string.manage_permissions);
+            note(category, getString(R.string.manage_permissions_hint));
+            // The names in this side's language (the work side may answer in another one); the
+            // code name only where a name is missing or two rows would read the same
+            List<String> names = new ArrayList<>();
+            for (int i = 0; i < permissions.size(); i++) names.add(permissionLabel(permissions.get(i), labels.get(i)));
             for (int i = 0; i < permissions.size(); i++) {
-                addPermission(category, permissions.get(i), labels.get(i), states.get(i), granted.get(i) != 0);
+                String name = names.get(i);
+                boolean twice = !name.isEmpty() && java.util.Collections.frequency(names, name) > 1;
+                addPermission(category, permissions.get(i), name, twice, states.get(i), granted.get(i) != 0);
             }
+            mPermissionCount = permissions.size();
         }
+    }
+
+    // "Data 1.6 MB, cache 1.5 MB" for a built-in app (its code is part of the system), with the
+    // size of the app itself for the others
+    private String storageLine(boolean builtIn, long data, long cache, long app) {
+        return builtIn ? getString(R.string.manage_storage_line_system, size(requireContext(), data), size(requireContext(), cache))
+                : getString(R.string.manage_storage_line, size(requireContext(), data), size(requireContext(), cache),
+                size(requireContext(), app));
+    }
+
+    private void scanTrackers(Preference row) {
+        row.setSummary(R.string.trackers_scanning);
+        new Thread(() -> {
+            Bundle r = call(net.typeblog.shelter.plus.PlusCommands.T_SCAN_ONE, packageArgs(), false);
+            ArrayList<String> names = r == null ? null : r.getStringArrayList("trackers");
+            android.app.Activity a = getActivity();
+            if (a == null) return;
+            a.runOnUiThread(() -> {
+                if (!isAdded()) return;
+                row.setSummary(names == null ? getString(R.string.plus_work_unreachable)
+                        : names.isEmpty() ? getString(R.string.manage_trackers_none)
+                        : ShortText.join(requireContext(), names));
+            });
+        }).start();
+    }
+
+    // The name of a permission as this side's Android says it, with a capital first letter; ""
+    // when it has none
+    private String permissionLabel(String permission, String workLabel) {
+        String label = workLabel;
+        PackageManager pm = requireContext().getPackageManager();
+        try {
+            CharSequence own = pm.getPermissionInfo(permission, 0).loadLabel(pm);
+            if (own != null) label = own.toString();
+        } catch (PackageManager.NameNotFoundException | RuntimeException ignored) {
+            // Not known on this side: the work side's name
+        }
+        if (label == null || label.equals(permission)) return "";
+        label = label.trim();
+        if (label.isEmpty()) return "";
+        int first = label.offsetByCodePoints(0, 1);
+        return label.substring(0, first).toUpperCase(getResources().getConfiguration().getLocales().get(0))
+                + label.substring(first);
     }
 
     // ---- "Report how this app behaves" (the guide group's report, FeatGuide.REPORT_URL) ----
@@ -439,17 +454,6 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         }
     }
 
-    private CheckBoxPreference addSwitch(PreferenceCategory category, int title, int summary, boolean checked) {
-        CheckBoxPreference pref = new CheckBoxPreference(requireContext());
-        pref.setPersistent(false);
-        pref.setTitle(title);
-        pref.setSummary(summary);
-        pref.setIconSpaceReserved(false);
-        pref.setChecked(checked);
-        category.addPreference(pref);
-        return pref;
-    }
-
     private String describe(int state, boolean granted) {
         String rule;
         if (state == DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
@@ -462,22 +466,20 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
         return rule + " · " + getString(granted ? R.string.permission_now_granted : R.string.permission_now_denied);
     }
 
-    private void addPermission(PreferenceCategory category, final String permission, String label,
+    // label: the permission's name ("" when it has none); twice: another row has the same name.
+    // The code name (READ_CONTACTS) is added only then, and kept as the row's details.
+    private void addPermission(PreferenceCategory category, final String permission, String label, boolean twice,
                                int state, boolean granted) {
-        final Preference pref = new Preference(requireContext());
-        pref.setPersistent(false);
-        // Many permissions share a vague label; the last part of the name tells them apart
         String shortName = permission.substring(permission.lastIndexOf('.') + 1);
-        pref.setTitle(label.isEmpty() ? shortName : label + " (" + shortName + ")");
-        pref.setSummary(describe(state, granted));
-        pref.setIconSpaceReserved(false);
+        String title = label.isEmpty() ? shortName : twice ? label + " (" + shortName + ")" : label;
         final int[] values = new int[]{
                 DevicePolicyManager.PERMISSION_GRANT_STATE_DEFAULT,
                 DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED,
                 DevicePolicyManager.PERMISSION_GRANT_STATE_DENIED,
         };
         final int[] current = new int[]{state};
-        pref.setOnPreferenceClickListener((p) -> {
+        final Preference[] pref = new Preference[1];
+        pref[0] = item(category, title, describe(state, granted), 0, () -> {
             String[] choices = new String[]{
                     getString(R.string.permission_state_default),
                     getString(R.string.permission_state_granted),
@@ -485,30 +487,26 @@ public class AppManageFragment extends WorkSettingsFragments.Base {
             };
             int selected = 0;
             for (int i = 0; i < values.length; i++) if (values[i] == current[0]) selected = i;
-            new AlertDialog.Builder(requireContext())
-                    .setTitle(pref.getTitle())
-                    .setSingleChoiceItems(choices, selected, (dialog, which) -> {
-                        dialog.dismiss();
-                        Bundle args = packageArgs();
-                        args.putString("permission", permission);
-                        args.putInt("state", values[which]);
-                        if (!succeeded(call(ServiceCommands.SET_PERMISSION, args, true))) return;
-                        current[0] = values[which];
-                        // Ask again what is actually granted now
-                        boolean nowGranted = values[which] == DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED;
-                        Bundle details = call(ServiceCommands.GET_APP_DETAILS, packageArgs(), false);
-                        if (succeeded(details)) {
-                            ArrayList<String> names = details.getStringArrayList("permissions");
-                            ArrayList<Integer> grants = details.getIntegerArrayList("permissionGranted");
-                            int index = names == null ? -1 : names.indexOf(permission);
-                            if (index >= 0 && grants != null) nowGranted = grants.get(index) != 0;
-                        }
-                        pref.setSummary(describe(values[which], nowGranted));
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
-            return true;
+            chooseOne(title, choices, selected, which -> {
+                Bundle args = packageArgs();
+                args.putString("permission", permission);
+                args.putInt("state", values[which]);
+                if (!succeeded(call(ServiceCommands.SET_PERMISSION, args, true))) return;
+                current[0] = values[which];
+                // Ask again what is actually granted now
+                boolean nowGranted = values[which] == DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED;
+                Bundle details = call(ServiceCommands.GET_APP_DETAILS, packageArgs(), false);
+                if (succeeded(details)) {
+                    ArrayList<String> names = details.getStringArrayList("permissions");
+                    ArrayList<Integer> grants = details.getIntegerArrayList("permissionGranted");
+                    int index = names == null ? -1 : names.indexOf(permission);
+                    if (index >= 0 && grants != null) nowGranted = grants.get(index) != 0;
+                }
+                pref[0].setSummary(describe(values[which], nowGranted));
+            });
         });
-        category.addPreference(pref);
+        // In line with the rows that have a symbol
+        pref[0].setIconSpaceReserved(true);
+        details(pref[0], permission);
     }
 }

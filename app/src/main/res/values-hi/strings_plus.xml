@@ -612,11 +612,9 @@
     <string name="crash_ignore">नहीं, धन्यवाद</string>
 
     <!-- Health check -->
-    <string name="health_summary">नतीजा</string>
     <string name="health_checks">जांच</string>
     <string name="health_tap_to_fix">ठीक करने के लिए टैप करें।</string>
     <string name="health_all_good">सब कुछ ठीक लग रहा है</string>
-    <string name="health_all_good_desc">आप जो सुविधाएं इस्तेमाल करते हैं, उनके लिए Shelter Plus के पास सब कुछ है।</string>
     <plurals name="health_problems">
         <item quantity="one">%1$d चीज़ पर आपका ध्यान चाहिए</item>
         <item quantity="other">%1$d चीज़ों पर आपका ध्यान चाहिए</item>

@@ -372,7 +372,6 @@
 
     <!-- Android 17 في فحص السلامة -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_not_yet">يعمل هاتفك بإصدار Android %1$s. تصبح هذه الفحوص مهمة عندما يحصل على Android 17.</string>
     <string name="guide_a17_lan">إذن الشبكة المحلية</string>
     <string name="guide_a17_lan_none">لا يطلب أي تطبيق عمل الوصول إلى أجهزة على شبكتك المنزلية</string>
     <plurals name="guide_a17_lan_ok">

@@ -620,11 +620,9 @@
     <string name="crash_ignore">Нет, спасибо</string>
 
     <!-- Health check -->
-    <string name="health_summary">Итог</string>
     <string name="health_checks">Проверки</string>
     <string name="health_tap_to_fix">Нажмите, чтобы исправить.</string>
     <string name="health_all_good">Всё в порядке</string>
-    <string name="health_all_good_desc">У Shelter Plus есть всё нужное для функций, которыми вы пользуетесь.</string>
     <plurals name="health_problems">
         <item quantity="one">%1$d пункт требует вашего внимания</item>
         <item quantity="few">%1$d пункта требуют вашего внимания</item>

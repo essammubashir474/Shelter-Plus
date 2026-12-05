@@ -137,7 +137,6 @@
     <string name="continue_anyway">Всё равно продолжить</string>
 
     <!-- Formats -->
-    <string name="format_minutes">%d мин</string>
     <string name="settings_shizuku_clone">Клонировать приложения через Shizuku</string>
     <string name="settings_shizuku_clone_desc">Клонировать приложения, делая уже установленное приложение доступным в другом профиле через Shizuku, без системного установщика. Используйте это, если системный установщик в рабочем профиле постоянно просит подтверждение или ваш пароль и так и не завершает установку (например, Honor MagicOS). Нужен запущенный Shizuku; ADB / Shizuku получает доступ к рабочему профилю.</string>
     <string name="shizuku_not_running">Shelter не может связаться с Shizuku. Сначала запустите Shizuku. Если он уже работает, значит, он был запущен после Shelter: перезапустите Shelter, чтобы подключиться к нему. Можно также воспользоваться системным установщиком.</string>

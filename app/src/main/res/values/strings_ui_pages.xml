@@ -91,12 +91,12 @@
     <string name="quarantine_lead">Keep an app you must have away from your contacts, photos and location.</string>
     <!-- max 40: hero status -->
     <plurals name="quarantine_status_n">
-        <item quantity="one">%d app in quarantine</item>
-        <item quantity="other">%d apps in quarantine</item>
+        <item quantity="one">%d untrusted app</item>
+        <item quantity="other">%d untrusted apps</item>
     </plurals>
     <!-- max 40: hero status -->
-    <string name="quarantine_status_none">No apps in quarantine yet</string>
-    <!-- max 14: hero button; puts an app in quarantine -->
+    <string name="quarantine_status_none">No untrusted apps yet</string>
+    <!-- max 14: hero button; walls off an untrusted app -->
     <string name="quarantine_hero_add">Add an app</string>
     <!-- max 70: under the name of each app in quarantine -->
     <string name="quarantine_app_short">Walled off</string>
@@ -131,7 +131,9 @@
 
     <!-- ==== What work apps may use (permissions) ==== -->
     <!-- max 90 -->
-    <string name="permissions_lead">What each work app may use. Tap an app to refuse something.</string>
+    <string name="permissions_lead">Choose an app to stop it using your camera, contacts and more.</string>
+    <!-- max 24: title bar of the page "What work apps may use" -->
+    <string name="permissions_title_short">App permissions</string>
     <!-- max 40: hero status -->
     <plurals name="permissions_status_n">
         <item quantity="one">%d work app</item>
@@ -192,10 +194,10 @@
         <item quantity="one">%d copy has a name</item>
         <item quantity="other">%d copies have a name</item>
     </plurals>
-    <!-- max 40: state of the "Bank and UPI apps that check the SIM" section -->
+    <!-- max 40: state of the "Bank and payment apps that check your SIM" section -->
     <plurals name="dual_sim_status_n">
-        <item quantity="one">%d app asks to send SMS</item>
-        <item quantity="other">%d apps ask to send SMS</item>
+        <item quantity="one">%d bank app checks the SIM</item>
+        <item quantity="other">%d bank apps check the SIM</item>
     </plurals>
     <!-- max 32: row that opens the named shortcuts on the Power tools page -->
     <string name="dual_link_shortcut">Shortcut with its own name</string>
@@ -212,7 +214,7 @@
     <!-- max 32 -->
     <string name="life_sim_links_short">Send SMS from personal Messages</string>
     <!-- max 70 -->
-    <string name="life_sim_links_desc_short">Their SMS opens in your personal Messages app, sent from the SIM</string>
+    <string name="life_sim_links_desc_short">Bank apps send their check SMS from your personal Messages app</string>
     <!-- max 70 -->
     <string name="life_number_guide_desc_short">Ways to get a number for the second account</string>
 
@@ -234,7 +236,7 @@
     <!-- max 70 -->
     <string name="files_nomedia_desc_short">Gallery apps in the work profile skip the copied folders</string>
     <!-- max 70: under "Sharing between profiles", a row that opens that page -->
-    <string name="files_link_sharing_desc">Send to work or personal, File Shuttle, copying a folder in</string>
+    <string name="files_link_sharing_desc">Send files to the other profile, and copy a folder in</string>
     <!-- max 32: row that opens Lock and security, where all work files can be copied out -->
     <string name="files_link_rescue">Copy all work files out</string>
     <!-- max 70 -->

@@ -38,14 +38,16 @@ public class DualPage extends PlusPage {
     }
 
     // States worked out by build(), for openSections() and "More on this page"
-    private boolean mWhatsApp = true;
+    private boolean mWhatsApp = true, mSetsAny = true;
     private CharSequence mWhatsAppStatus = null, mSimStatus = null, mSetsStatus = null, mLabelsStatus = null;
 
-    // The WhatsApp steps and the codes; without WhatsApp on the phone, the ready-made sets instead
+    // The WhatsApp steps and the codes; without WhatsApp on the phone, the ready-made sets
+    // instead (when an app of a set is on the phone)
     @Override
     protected int[] openSections() {
         return mWhatsApp ? new int[]{R.string.dual_whatsapp, R.string.dual_codes}
-                : new int[]{R.string.dual_codes, R.string.dual_sets};
+                : mSetsAny ? new int[]{R.string.dual_codes, R.string.dual_sets}
+                : new int[]{R.string.dual_codes};
     }
 
     @Override
@@ -53,7 +55,9 @@ public class DualPage extends PlusPage {
         if (section == R.string.dual_whatsapp) return mWhatsAppStatus;
         if (section == R.string.life_sim) return mSimStatus;
         if (section == R.string.dual_sets) return mSetsStatus;
-        if (section == R.string.dual_labels) return mLabelsStatus;
+        if (section == R.string.dual_labels) {
+            return mLabelsStatus != null ? mLabelsStatus : getString(R.string.dual_labels_status);
+        }
         return null;
     }
 
@@ -94,6 +98,7 @@ public class DualPage extends PlusPage {
     @Override
     protected void build(PreferenceScreen screen) {
         mWhatsApp = true;
+        mSetsAny = true;
         mWhatsAppStatus = mSimStatus = mSetsStatus = mLabelsStatus = null;
         // The page's picture now sits in the card at the top
         HeroPreference hero = hero(screen, R.string.dual_lead, R.string.dual_intro).art(R.drawable.art_two_accounts);
@@ -135,7 +140,7 @@ public class DualPage extends PlusPage {
         }
         if (whatsapps.isEmpty()) {
             mWhatsAppStatus = getString(R.string.dual_whatsapp_status_missing);
-            text(wa, getString(R.string.dual_whatsapp_missing));
+            item(wa, R.string.dual_whatsapp_status_missing, R.string.dual_whatsapp_missing, R.drawable.ic_p_dual, null);
         } else {
             // Steps without numbers: their order says it, and a done step has a check mark
             for (String pkg : whatsapps) {
@@ -179,7 +184,17 @@ public class DualPage extends PlusPage {
                     }
                     return true;
                 });
-        if (on && !access) text(code, getString(R.string.dual_code_no_access));
+        // Switched on, but Shelter may not read notifications: one tap to allow it
+        if (on && !access) {
+            mark(item(code, null, getString(R.string.dual_code_no_access), R.drawable.ic_p_warning, () -> {
+                expectReturn();
+                try {
+                    startActivity(CodeRelay.accessSettings(requireContext()));
+                } catch (RuntimeException e) {
+                    startActivity(new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+                }
+            }), MARK_WARN);
+        }
         note(code, getString(R.string.dual_code_privacy));
 
         // ---- a second number (FeatLife) ----
@@ -195,6 +210,7 @@ public class DualPage extends PlusPage {
         PreferenceCategory sets = section(screen, R.string.dual_sets);
         int canAdd = 0;
         boolean anyInstalled = false;
+        List<Runnable> setRows = new ArrayList<>();
         for (Object[] set : SETS) {
             List<String> installed = installedOf((String[]) set[1]);
             List<String> missing = new ArrayList<>();
@@ -205,8 +221,15 @@ public class DualPage extends PlusPage {
             if (installed.isEmpty()) summary = getString(R.string.dual_set_none);
             else if (missing.isEmpty()) summary = getString(R.string.dual_set_all_there);
             else summary = getString(R.string.dual_set_offer, names(missing));
-            item(sets, getString((Integer) set[0]), summary, R.drawable.ic_p_apps,
-                    missing.isEmpty() ? null : () -> chooseAndClone(getString((Integer) set[0]), missing));
+            setRows.add(() -> item(sets, getString((Integer) set[0]), summary, R.drawable.ic_p_apps,
+                    missing.isEmpty() ? null : () -> chooseAndClone(getString((Integer) set[0]), missing)));
+        }
+        // No app of any set on the phone: one line, not four rows that each say so
+        mSetsAny = anyInstalled;
+        if (anyInstalled) {
+            for (Runnable row : setRows) row.run();
+        } else {
+            text(sets, getString(R.string.dual_set_none_all));
         }
         mSetsStatus = canAdd > 0 ? getResources().getQuantityString(R.plurals.dual_sets_status_n, canAdd, canAdd)
                 : getString(anyInstalled ? R.string.dual_set_all_there : R.string.dual_set_none);
@@ -253,9 +276,13 @@ public class DualPage extends PlusPage {
         if (s.getBoolean("smsBlocked")) text(sim, getString(R.string.life_sim_blocked));
         // Apps that hand their SMS to the Messages app: the personal one can send it, if text
         // message links may leave the work profile (the same switch as on the Sharing page)
-        retitle(addPolicy(sim, net.typeblog.shelter.util.ProfilePolicies.LINKS_WORK_TO_PERSONAL_OTHER,
+        androidx.preference.Preference links = retitle(addPolicy(sim,
+                net.typeblog.shelter.util.ProfilePolicies.LINKS_WORK_TO_PERSONAL_OTHER,
                 R.string.life_sim_links, R.string.life_sim_links_desc, R.string.life_sim_links_desc_short),
                 R.string.life_sim_links_short);
+        links.setIcon(icon(R.drawable.ic_p_sms));
+        links.setIconSpaceReserved(true);
+        links.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_sms);
         ArrayList<String> pkgs = s.getStringArrayList("packages");
         ArrayList<String> labels = s.getStringArrayList("labels");
         boolean[] known = s.getBooleanArray("known");
@@ -265,19 +292,52 @@ public class DualPage extends PlusPage {
             mSimStatus = getString(R.string.life_sim_none);
             text(sim, getString(R.string.life_sim_none));
         } else {
-            mSimStatus = getResources().getQuantityString(R.plurals.dual_sim_status_n, pkgs.size(), pkgs.size());
+            // Under the heading only the bank and payment apps Shelter knows; any other app that
+            // may send SMS (an app store, a messenger) is behind one row
+            List<Integer> others = new ArrayList<>();
+            int banks = 0;
             for (int i = 0; i < pkgs.size(); i++) {
-                String pkg = pkgs.get(i), label = labels.get(i);
-                boolean asks = wantsSms[i], allowed = smsAllowed[i];
-                // Two whole texts, joined with " · "
-                String summary = getString(known[i] ? R.string.life_sim_known : R.string.life_sim_asks)
-                        + " · " + getString(!asks ? R.string.life_sim_status_none
-                        : allowed ? R.string.life_sim_status_allowed : R.string.life_sim_status_refused);
-                item(sim, label, summary, R.drawable.ic_p_sms, () -> simActions(pkg, label, asks && !allowed));
+                if (!known[i]) {
+                    others.add(i);
+                    continue;
+                }
+                banks++;
+                simRow(sim, pkgs.get(i), labels.get(i), true, wantsSms[i], smsAllowed[i]);
+            }
+            mSimStatus = banks > 0 ? getResources().getQuantityString(R.plurals.dual_sim_status_n, banks, banks)
+                    : getString(R.string.life_sim_no_banks);
+            if (banks == 0) text(sim, getString(R.string.life_sim_no_banks));
+            if (!others.isEmpty()) {
+                item(sim, getString(R.string.life_sim_others), ShortText.join(requireContext(), labelsOf(labels, others)),
+                        R.drawable.ic_p_list, () -> {
+                            CharSequence[] names = labelsOf(labels, others).toArray(new CharSequence[0]);
+                            int[] icons = new int[names.length];
+                            java.util.Arrays.fill(icons, R.drawable.ic_p_sms);
+                            actions(getString(R.string.life_sim_others), names, icons, -1, which -> {
+                                int i = others.get(which);
+                                boolean asks = wantsSms[i], allowed = smsAllowed[i];
+                                simActions(pkgs.get(i), labels.get(i), asks && !allowed);
+                            });
+                        });
             }
         }
         item(sim, R.string.life_sim_why, R.string.life_sim_why_desc, R.drawable.ic_p_help,
                 () -> message(getString(R.string.life_sim_why), getString(R.string.life_sim_why_text)));
+    }
+
+    // A bank or payment app: what it is, and whether it may send SMS
+    private void simRow(PreferenceCategory sim, String pkg, String label, boolean known, boolean asks, boolean allowed) {
+        // Two whole texts, joined with " · "
+        String summary = getString(known ? R.string.life_sim_known : R.string.life_sim_asks)
+                + " · " + getString(!asks ? R.string.life_sim_status_none
+                : allowed ? R.string.life_sim_status_allowed : R.string.life_sim_status_refused);
+        item(sim, label, summary, R.drawable.ic_p_sms, () -> simActions(pkg, label, asks && !allowed));
+    }
+
+    private static List<String> labelsOf(List<String> labels, List<Integer> which) {
+        List<String> names = new ArrayList<>();
+        for (int i : which) names.add(labels.get(i));
+        return names;
     }
 
     private void simActions(String pkg, String label, boolean canAllow) {

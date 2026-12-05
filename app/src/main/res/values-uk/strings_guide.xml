@@ -347,7 +347,6 @@
 
     <!-- Android 17 (у перевірці стану) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_not_yet">На вашому телефоні Android %1$s. Ці перевірки стануть важливими, коли він отримає Android 17.</string>
     <string name="guide_a17_lan">Дозвіл на локальну мережу</string>
     <string name="guide_a17_lan_none">Жодна робоча програма не просить доступу до пристроїв у вашій домашній мережі</string>
     <plurals name="guide_a17_lan_ok">

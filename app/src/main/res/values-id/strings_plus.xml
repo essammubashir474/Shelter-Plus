@@ -608,11 +608,9 @@
     <string name="crash_ignore">Tidak, terima kasih</string>
 
     <!-- Health check -->
-    <string name="health_summary">Hasil</string>
     <string name="health_checks">Pemeriksaan</string>
     <string name="health_tap_to_fix">Ketuk untuk memperbaikinya.</string>
     <string name="health_all_good">Semuanya terlihat baik</string>
-    <string name="health_all_good_desc">Shelter Plus punya semua yang dibutuhkan untuk fitur yang Anda pakai.</string>
     <plurals name="health_problems">
         <item quantity="other">%1$d hal perlu perhatian Anda</item>
     </plurals>

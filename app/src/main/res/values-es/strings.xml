@@ -119,7 +119,6 @@
     <string name="settings_fork">Shelter Plus, de Essam</string>
     <string name="settings_original_project">Shelter original, de Peter Cai (PeterCxy)</string>
     <string name="settings_donate">Apoyar a Shelter Plus</string>
-    <string name="format_minutes">%d min</string>
     <string name="settings_shizuku_clone">Clonar apps con Shizuku</string>
     <string name="settings_shizuku_clone_desc">Clona apps haciendo que la app instalada esté disponible en el otro perfil a través de Shizuku, sin el instalador del sistema. Úsalo si el instalador de tu sistema no deja de pedir confirmación o tu contraseña dentro del perfil de trabajo y nunca termina (por ejemplo, en Honor MagicOS). Necesita que Shizuku esté en ejecución y permite que ADB / Shizuku accedan al perfil de trabajo.</string>
     <string name="shizuku_not_running">Shelter no puede conectar con Shizuku. Primero inicia Shizuku. Si ya está en ejecución, se inició después de Shelter: reinicia Shelter para que se conecte. También puedes usar el instalador del sistema.</string>

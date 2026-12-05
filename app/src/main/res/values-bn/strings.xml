@@ -113,7 +113,6 @@
     <string name="continue_anyway">তবুও চালিয়ে যান</string>
 
     <!-- Formats -->
-    <string name="format_minutes">%d মিনিট</string>
     <string name="settings_shizuku_clone">Shizuku দিয়ে অ্যাপ ক্লোন করুন</string>
     <string name="settings_shizuku_clone_desc">সিস্টেম ইনস্টলার ছাড়াই, Shizuku দিয়ে ইনস্টল করা অ্যাপটিকে অন্য প্রোফাইলে উপলব্ধ করে অ্যাপ ক্লোন করুন। আপনার সিস্টেমের ইনস্টলার অফিস প্রোফাইলের ভেতরে বারবার নিশ্চিতকরণ বা পাসওয়ার্ড চাইলে এবং কখনও শেষ না হলে এটি ব্যবহার করুন (যেমন Honor MagicOS)। Shizuku চালু থাকতে হবে, এবং এটি ADB / Shizuku-কে অফিস প্রোফাইলে অ্যাক্সেস দেয়।</string>
     <string name="shizuku_not_running">Shelter, Shizuku-র নাগাল পাচ্ছে না। আগে Shizuku চালু করুন। এটি আগে থেকেই চললে, তা Shelter-এর পরে চালু হয়েছে: সংযোগের জন্য Shelter রিস্টার্ট করুন। চাইলে সিস্টেম ইনস্টলারও ব্যবহার করতে পারেন।</string>

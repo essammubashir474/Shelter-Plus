@@ -208,7 +208,7 @@
 
     <!-- ==== Modes that change the phone ==== -->
     <string name="auto_phone">Modes that change the phone</string>
-    <string name="auto_phone_desc">A mode can also set the ringer, Do Not Disturb, the brightness and the media volume. Choose them in Modes: tap a mode, then \"Phone settings\". They change when you switch modes in Shelter (also on the Plus tab), or from an automation app (Automate this page, in the menu). A switch made by a schedule, a rule, a tile or another app changes them too, while Sync Work Screenshots is on (it carries the message from the work profile).</string>
+    <string name="auto_phone_desc">A mode can also set the ringer, Do Not Disturb, the brightness and the media volume. Choose them in Modes: tap a mode, then \"Phone settings\". They change when you switch modes in Shelter (also on the Plus tab), or from an automation app (Automate this page, in the menu). A switch made by a schedule, a rule, a tile or another app changes them too, while \"Copy work screenshots\" is on (it carries the message from the work profile).</string>
     <string name="auto_phone_dnd">Do Not Disturb access</string>
     <string name="auto_phone_dnd_needed">Needed for Do Not Disturb and the silent ringer. Tap to allow Shelter.</string>
     <string name="auto_phone_write">Change system settings</string>

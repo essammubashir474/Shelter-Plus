@@ -71,11 +71,22 @@ final class ShortText {
     // A list in this language's way: "Phone, SMS, Photos" in English, with "،" in Arabic,
     // "、" in Chinese (R.string.plus_list_separator)
     static String join(Context c, Iterable<? extends CharSequence> items) {
-        return TextUtils.join(c.getString(R.string.plus_list_separator), items);
+        return TextUtils.join(separator(c), items);
     }
 
     static String join(Context c, CharSequence[] items) {
-        return TextUtils.join(c.getString(R.string.plus_list_separator), items);
+        return TextUtils.join(separator(c), items);
+    }
+
+    // The language's own R.string.plus_list_separator where it has one. Until then Arabic,
+    // Persian and Urdu get "، ", Chinese and Japanese "、", the rest the English ", "
+    private static String separator(Context c) {
+        String own = c.getString(R.string.plus_list_separator);
+        if (translated(c, R.string.plus_list_separator)) return own;
+        String lang = locale(c).getLanguage();
+        if ("ar".equals(lang) || "fa".equals(lang) || "ur".equals(lang)) return "، ";
+        if ("zh".equals(lang) || "ja".equals(lang)) return "、";
+        return own;
     }
 
     private static Locale locale(Context c) {

@@ -37,7 +37,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 // Overview, backup of Shelter's settings, and help for the things that usually go wrong
-public class ToolsFragment extends WorkSettingsFragments.Base {
+public class ToolsFragment extends PlusPage {
     private final ActivityResultLauncher<String> mExportSettings = registerForActivityResult(
             new ActivityResultContracts.CreateDocument("application/json"), this::onExportTarget);
     private final ActivityResultLauncher<String[]> mImportSettings = registerForActivityResult(
@@ -51,49 +51,58 @@ public class ToolsFragment extends WorkSettingsFragments.Base {
     }
 
     @Override
+    protected int pageColor() {
+        return R.color.cat_help;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_backup;
+    }
+
+    @Override
     protected void build(PreferenceScreen screen) {
-        PreferenceCategory overview = addCategory(screen, R.string.tools_category_overview);
-        addAction(overview, R.string.tools_dashboard, R.string.tools_dashboard_desc, this::showDashboard);
-        addAction(overview, R.string.tools_storage, R.string.tools_storage_desc, this::showStorage);
-        addAction(overview, R.string.tools_whats_new, 0,
+        hero(screen, R.string.tools_lead, 0);
+
+        PreferenceCategory overview = section(screen, R.string.tools_category_overview);
+        item(overview, R.string.tools_dashboard, R.string.tools_dashboard_desc, R.drawable.ic_p_work, this::showDashboard);
+        item(overview, R.string.tools_storage, R.string.tools_storage_desc, R.drawable.ic_p_files, this::showStorage);
+        item(overview, R.string.tools_whats_new, R.string.tools_whats_new_desc, R.drawable.ic_p_sparkle,
                 () -> showText(R.string.tools_whats_new, R.string.whats_new_text));
+        item(overview, R.string.tools_shortcuts, R.string.tools_shortcuts_desc, R.drawable.ic_p_home, this::checkShortcuts);
 
-        addAction(overview, R.string.tools_shortcuts, R.string.tools_shortcuts_desc, this::checkShortcuts);
-
-        PreferenceCategory backup = addCategory(screen, R.string.tools_category_backup);
-        addAction(backup, R.string.tools_export, R.string.tools_export_desc,
+        PreferenceCategory backup = section(screen, R.string.tools_category_backup);
+        item(backup, R.string.tools_export, R.string.tools_export_desc, R.drawable.ic_p_backup,
                 () -> {
                     expectReturn();
                     mExportSettings.launch("shelter-settings.json");
                 });
-        addAction(backup, R.string.tools_import, R.string.tools_import_desc,
+        item(backup, R.string.tools_import, R.string.tools_import_desc, R.drawable.ic_p_download,
                 () -> {
                     expectReturn();
                     mImportSettings.launch(new String[]{
                             "application/json", "application/octet-stream", "text/plain"});
                 });
-        addAction(backup, R.string.tools_export_apps, R.string.tools_export_apps_desc,
+        item(backup, R.string.tools_export_apps, R.string.tools_export_apps_desc, R.drawable.ic_p_list,
                 () -> {
                     expectReturn();
                     mExportApps.launch("shelter-work-apps.txt");
                 });
 
-        PreferenceCategory help = addCategory(screen, R.string.tools_category_help);
-        addAction(help, R.string.tools_notifications, R.string.tools_notifications_desc,
+        PreferenceCategory help = section(screen, R.string.tools_category_help);
+        item(help, R.string.tools_notifications, R.string.tools_notifications_desc, R.drawable.ic_p_notifications,
                 this::showNotificationHelp);
-        addAction(help, R.string.tools_watch, R.string.tools_watch_desc,
+        item(help, R.string.tools_watch, R.string.tools_watch_desc, R.drawable.ic_p_watch,
                 () -> showText(R.string.tools_watch, R.string.tools_watch_text));
-        addAction(help, R.string.tools_quiet, R.string.tools_quiet_desc,
+        item(help, R.string.tools_quiet, R.string.tools_quiet_desc, R.drawable.ic_p_notifications,
                 () -> openWorkSettings("notifications"));
-        addAction(help, R.string.tools_share_log, R.string.tools_share_log_desc, this::shareLog);
+        // What the log holds is a promise: never cut
+        item(help, R.string.tools_share_log, R.string.tools_share_log_desc, R.drawable.ic_p_bug, this::shareLog)
+                .getExtras().putBoolean(EXTRA_KEEP, true);
     }
 
     private void showText(int title, int text) {
-        new AlertDialog.Builder(requireContext())
-                .setTitle(title)
-                .setMessage(text)
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
+        longMessage(getString(title), getText(text));
     }
 
     // ---- overview ----

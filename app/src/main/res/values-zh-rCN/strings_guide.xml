@@ -312,7 +312,6 @@
 
     <!-- Android 17（健康检查中） -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_not_yet">你的手机运行的是 Android %1$s。升级到 Android 17 后，这些检查才有意义。</string>
     <string name="guide_a17_lan">本地网络权限</string>
     <string name="guide_a17_lan_none">没有工作应用请求访问你家庭网络中的设备</string>
     <plurals name="guide_a17_lan_ok">

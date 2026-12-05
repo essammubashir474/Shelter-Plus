@@ -7,6 +7,8 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.core.text.BidiFormatter;
+import androidx.core.text.TextDirectionHeuristicsCompat;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -40,14 +42,25 @@ public class UpdatesPage extends PlusPage {
         return new int[]{R.string.update_this, R.string.update_auto_title};
     }
 
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.update_other) return getString(R.string.update_other_status);
+        return null;
+    }
+
     private Updater.Release mRelease = null;
     private String mError = null;
     private boolean mChecking = false;
 
     @Override
     protected void build(PreferenceScreen screen) {
-        String installed = getString(R.string.update_installed, Updater.currentVersion(requireContext()));
+        // The version reads left to right in every language ("2.1.0-preview1", not "preview1-2.1.0")
+        String installed = getString(R.string.update_installed, BidiFormatter.getInstance().unicodeWrap(
+                Updater.currentVersion(requireContext()), TextDirectionHeuristicsCompat.LTR));
         boolean newer = !mChecking && mRelease != null && Updater.isNewer(requireContext(), mRelease);
+        // The hero shows the installed version until there is something else to say
+        boolean heroShowsInstalled = !mChecking && mRelease == null
+                && !(mError != null && ShortText.translated(requireContext(), R.string.update_status_error));
         // On top: what the page does, where things stand, and the one button for it
         HeroPreference hero = hero(screen, R.string.update_intro, 0);
         if (mChecking) {
@@ -61,14 +74,15 @@ public class UpdatesPage extends PlusPage {
             hero.status(getString(R.string.update_latest), HeroPreference.TONE_GOOD)
                     .button(ShortText.pick(requireContext(), R.string.update_hero_check, R.string.update_check), this::check);
         } else {
-            hero.status(mError != null && ShortText.translated(requireContext(), R.string.update_status_error)
-                            ? getString(R.string.update_status_error) : installed,
+            hero.status(heroShowsInstalled ? installed : getString(R.string.update_status_error),
                     mError != null ? HeroPreference.TONE_WARN : HeroPreference.TONE_NORMAL)
                     .button(ShortText.pick(requireContext(), R.string.update_hero_check, R.string.update_check), this::check);
         }
 
-        PreferenceCategory now = section(screen, R.string.update_this);
-        item(now, getString(R.string.update_installed, Updater.currentVersion(requireContext())), null, R.drawable.ic_p_about, null);
+        // This phone: what the hero does not say already (it has the Check now button too)
+        boolean anyRow = !heroShowsInstalled || mChecking || mRelease != null || mError != null;
+        PreferenceCategory now = anyRow ? section(screen, R.string.update_this) : null;
+        if (!heroShowsInstalled) item(now, installed, null, R.drawable.ic_p_about, null);
 
         if (mChecking) {
             item(now, R.string.update_checking, 0, R.drawable.ic_p_update, null);
@@ -82,8 +96,6 @@ public class UpdatesPage extends PlusPage {
         } else if (mRelease != null) {
             item(now, getString(R.string.update_latest), getString(R.string.update_latest_desc, mRelease.tag),
                     R.drawable.ic_p_update, this::check);
-        } else {
-            item(now, R.string.update_check, R.string.update_check_desc, R.drawable.ic_p_update, this::check);
         }
         if (mError != null) text(now, getString(R.string.update_error, mError)).getExtras().putBoolean(EXTRA_KEEP, true);
 

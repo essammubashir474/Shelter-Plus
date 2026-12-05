@@ -105,9 +105,6 @@
     <string name="look_status_calculator_on">計算機已開啟</string>
 
     <!-- 你的統計 -->
-    <plurals name="stats_status_frozen">
-        <item quantity="other">已為你凍結 %d 個應用程式</item>
-    </plurals>
     <string name="stats_status_none">還沒有任何統計</string>
 
     <!-- 健康檢查 -->
@@ -136,5 +133,4 @@
 
     <!-- 工作資料夾設定 -->
     <string name="work_hub_lead">整個工作資料夾的規則：共用、隱私、鎖定和網路。</string>
-    <string name="settings_page_tools_desc_short">總覽、設定備份、通知延遲的說明</string>
 </resources>
