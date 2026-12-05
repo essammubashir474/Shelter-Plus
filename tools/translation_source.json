@@ -475,14 +475,14 @@
    "text": "Work profile lock"
   },
   "clone_fail_system_app": {
-   "hash": "a8de5b9eb84b208b",
+   "hash": "10771801616d706c",
    "kind": "string",
-   "text": "Cannot clone system apps to a profile that Shelter has no control of."
+   "text": "Cannot copy system apps to a profile that Shelter has no control of."
   },
   "clone_success": {
-   "hash": "7d3289dd07e8fd61",
+   "hash": "5b790f7a5b506eff",
    "kind": "string",
-   "text": "Application \\\"%s\\\" cloned successfully"
+   "text": "Application \\\"%s\\\" copied successfully"
   },
   "clone_to_main_profile": {
    "hash": "2ac5bd73eaa8c08c",
@@ -1199,9 +1199,9 @@
    "text": "%1$s\\nVersion %2$s"
   },
   "miui_cannot_clone": {
-   "hash": "226a958c10bf43e5",
+   "hash": "87f9002df5227537",
    "kind": "string",
-   "text": "Cloning non-system apps to another profile is currently not possible on MIUI. Please clone your system\\'s app store (e.g. <b>Play Store</b>) into the other profile and then install apps from there."
+   "text": "Copying non-system apps to another profile is currently not possible on MIUI. Please copy your system\\'s app store (e.g. <b>Play Store</b>) into the other profile and then install apps from there."
   },
   "move_to_work_profile": {
    "hash": "cf0c1fd65a021967",
@@ -1209,9 +1209,9 @@
    "text": "Move to the work profile"
   },
   "move_to_work_profile_desc": {
-   "hash": "109a162a8feab419",
+   "hash": "12e873a9d03244e4",
    "kind": "string",
-   "text": "\\\"%s\\\" will be cloned into the work profile, and then Android will ask to uninstall it from your personal profile.\\n\\nOnly the app moves. Its data cannot be moved: the copy in the work profile starts empty, and the data of the personal copy is deleted when it is uninstalled."
+   "text": "\\\"%s\\\" will be copied into the work profile, and then Android will ask to uninstall it from your personal profile.\\n\\nOnly the app moves. Its data cannot be moved: the copy in the work profile starts empty, and the data of the personal copy is deleted when it is uninstalled."
   },
   "msg_device_unsupported": {
    "hash": "e0010575ba908edf",
@@ -1390,9 +1390,9 @@
    "text": "No certificate has been installed."
   },
   "network_no_vpn_apps": {
-   "hash": "5a149d82f9e7fc32",
+   "hash": "ffd5ba6c4250fd2e",
    "kind": "string",
-   "text": "There is no VPN app in the work profile. The work profile has its own VPN, separate from the personal one. Clone your VPN app into the work profile first."
+   "text": "There is no VPN app in the work profile. The work profile has its own VPN, separate from the personal one. Copy your VPN app into the work profile first."
   },
   "network_remove_all_ca": {
    "hash": "8813592fec7bd375",
@@ -1748,9 +1748,9 @@
    "text": "Block installing apps"
   },
   "policy_block_install_apps_desc": {
-   "hash": "c217ef89e7254397",
+   "hash": "f78bd1df8a7c46d1",
    "kind": "string",
-   "text": "Nothing can be installed or cloned into the work profile until you switch this off"
+   "text": "Nothing can be installed or copied into the work profile until you switch this off"
   },
   "policy_block_location": {
    "hash": "4dc15bb532d46c92",
@@ -1808,9 +1808,9 @@
    "text": "Block installs from outside an app store"
   },
   "policy_block_unknown_sources_desc": {
-   "hash": "7086d2bc630000c3",
+   "hash": "8b2b305ea214db9d",
    "kind": "string",
-   "text": "Also blocks cloning through the system installer. Cloning through Shizuku keeps working."
+   "text": "Also blocks copying apps through the system installer. Copying with Shizuku keeps working."
   },
   "policy_hide_lockscreen_notifications": {
    "hash": "ab9dd8d09c039253",
@@ -2341,9 +2341,9 @@
    "text": "Copy apps with Shizuku"
   },
   "settings_shizuku_clone_desc": {
-   "hash": "d2bbe1d3d6738dc1",
+   "hash": "a7c20135ba084245",
    "kind": "string",
-   "text": "Clone apps by making the installed app available to the other profile through Shizuku, without the system installer. Use this if the installer of your system keeps asking for confirmation or your password inside the work profile and never finishes (e.g. Honor MagicOS). Requires Shizuku to be running, and allows ADB / Shizuku to access the work profile."
+   "text": "Copy apps by making the installed app available to the other profile through Shizuku, without the system installer. Use this if the installer of your system keeps asking for confirmation or your password inside the work profile and never finishes (e.g. Honor MagicOS). Requires Shizuku to be running, and allows ADB / Shizuku to access the work profile."
   },
   "settings_source_code": {
    "hash": "6d1a337d84626177",
@@ -2381,9 +2381,9 @@
    "text": "- Nothing that would explain it. The setup may have been cancelled, or the phone\\'s own setup screen failed."
   },
   "setup_check_other_profile": {
-   "hash": "364ce303aff43556",
+   "hash": "59d12efd56b7f010",
    "kind": "string",
-   "text": "- There is already another profile: a work profile, the phone maker\\'s cloned apps (\\\"App twin\\\", \\\"Dual apps\\\"), or a private space. Android allows one work profile, and several phones do not allow one next to their own app cloning. Remove that profile or switch off the app cloning, then try again."
+   "text": "- There is already another profile: a work profile, the phone maker\\'s own copies of apps (\\\"App twin\\\", \\\"Dual apps\\\"), or a private space. Android allows one work profile, and several phones do not allow one next to their own app copies. Remove that profile or switch off the phone\\'s app copies, then try again."
   },
   "setup_check_refused": {
    "hash": "f5e9261694a0986d",
@@ -2491,14 +2491,14 @@
    "text": "Choose what work and personal apps may share."
   },
   "shizuku_clone_failed": {
-   "hash": "cd089fddaf836011",
+   "hash": "f8114a5738c81ebd",
    "kind": "string",
-   "text": "Cloning through Shizuku failed:\\n\\n%s"
+   "text": "Copying the app through Shizuku failed:\\n\\n%s"
   },
   "shizuku_cloning": {
-   "hash": "5dda054b6510be08",
+   "hash": "d6cb9fd8c51b51eb",
    "kind": "string",
-   "text": "Cloning \\\"%s\\\" through Shizuku…"
+   "text": "Copying \\\"%s\\\" through Shizuku…"
   },
   "shizuku_not_running": {
    "hash": "3fb45c94c9e7d3f7",
@@ -3147,9 +3147,9 @@
    "text": "\\\"%s\\\" is now the always-on VPN of the work profile."
   },
   "vpn_helper_clone_failed": {
-   "hash": "b73eac62a8bb431e",
+   "hash": "a71b17201e2b906c",
    "kind": "string",
-   "text": "\\\"%s\\\" could not be cloned. Clone it from the Personal tab, then come back here."
+   "text": "\\\"%s\\\" could not be copied to the work profile. Copy it from the Personal tab, then come back here."
   },
   "vpn_helper_desc": {
    "hash": "bedcbb53c73bcb25",
@@ -3177,9 +3177,9 @@
    "text": "Your VPN app"
   },
   "whats_new_text": {
-   "hash": "a1084936e58c6823",
+   "hash": "c626ecfd2e66aba6",
    "kind": "string",
-   "text": "Shelter Plus is Shelter with fixes for Honor / MagicOS, by Essam. On top of those fixes it adds:\\n\\n• Settings pages for sharing, privacy, lock and network of the work profile\\n• Unfreeze all, selecting several apps, groups, pausing apps, a page per app with permission rules\\n• Freezing on a schedule, after a restart, after a set time, or when the screen has been off\\n• Quick Settings tiles, shortcuts on the icon, and actions for MacroDroid or Tasker\\n• A lock for Shelter and for opening work apps, a disguise for the icon, protection against uninstalling\\n• \\\"Send to work / personal profile\\\" in share menus and opening links in the other profile\\n• Sync of screen recordings and more folders\\n• With Shizuku: installing APK files and split APK bundles, freezing personal apps, switching the work keyboard\\n• Cutting work apps off from the internet, data usage per app\\n• Export and import of these settings\\n\\nNew in 1.9.1-honor6:\\n\\n• Freezing an app a set time after you leave it, with a rule per app\\n• Storage used by the work profile, in total and per app\\n• Choosing which personal apps may read work notifications\\n• A plugin for MacroDroid and Tasker with pickers, and ready-made recipes\\n• \\\"Set up my VPN in the work profile\\\"\\n• Shortcuts: one per selected app, and putting back the ones the home screen lost\\n• Personal apps may pick work files; copying a personal folder into the work profile; syncing personal folders into it\\n• Copying all work files out, also before deleting the profile\\n• File Shuttle that sets itself up\\n• A \\\"Delete work profile\\\" tile with one confirmation\\n\\nNew in 1.9.1-honor7:\\n\\n• The app is now called Shelter Plus\\n• Fixed: data usage of work apps, the VPN status, deleting folders through File Shuttle\\n\\nNew: the Plus tab\\n\\n• Modes (work, weekend, kids) that switch sets of apps, by hand, on a schedule or by rules\\n• Focus sessions, daily limits, bedtime and a weekly report\\n• Untrusted apps, for apps you must have but don\\'t trust: permissions, internet only while open, incognito, disposable apps, a tracker scan\\n• Two accounts, codes from the second copy, notifications on your watch, muted apps and a history\\n• A filter for ads and trackers in work apps, with a log; internet hours per app; a VPN check\\n• Files, apps and installing helpers, rules, links and NFC tags, a condition for MacroDroid and Tasker\\n• Statistics and achievements, themes, list styles, a simple view, the hatching egg\\n• A health check, help pages, search across all settings\\n• Updates from GitHub with one tap (only when you ask, or once a day if you switch it on)\\n• New look and artwork, and 12 more languages\\n\\nMoving from the original Shelter? The Shelter Plus Switcher app saves your list of work apps first.\\n\\nAfter updating from an older version, restart the phone once: until then Android refuses the lock-related settings."
+   "text": "New in Shelter Plus 2.1\\n\\nA simpler look\\n\\n• The Plus tab shows big cards for what you use every day. The rest is in groups that fold.\\n• Every page has a card on top that says what the page is for and how things stand.\\n• Long pages are folded: the main settings come first, the rest is under \\\"More on this page\\\". You can switch this off in Look and feel.\\n• A new app icon\\n\\nA welcome when you start\\n\\n• After set-up, Shelter Plus asks what you want to do: a second account, an untrusted app, kids, work, privacy, or just looking. Then you get a short list of steps.\\n• Already set up? Choose a goal in Set-up guide.\\n\\nNew on the Plus tab\\n\\n• Lock and pause: lock work apps sooner, or pause them\\n• Emergencies: for when someone else has your phone\\n• Who can see in: find apps that can watch your apps\\n• Life helpers: help for family, contacts and gig work\\n• Power tools: shortcuts, folders and app settings\\n• Set-up guide: steps for what you need\\n• App care (in Apps): keep work apps updated, tidy and light on battery\\n\\nAlso\\n\\n• Every feature can be run from automation apps such as MacroDroid.\\n• The new pages are translated into 12 languages too\\n• Many fixes, clearer names and plainer words\\n\\nShelter Plus is Shelter with fixes for Honor / MagicOS, by Essam."
   },
   "widget_description": {
    "hash": "a9168604886ea33e",
@@ -3291,9 +3291,9 @@
  },
  "strings_appcare.xml": {
   "appcare_advice_clone": {
-   "hash": "9c879adb971e080b",
+   "hash": "4ca71c53b971f324",
    "kind": "string",
-   "text": "Clone anyway"
+   "text": "Copy anyway"
   },
   "appcare_advice_discord": {
    "hash": "222ec8aedb8658ec",
@@ -3321,9 +3321,9 @@
    "text": "several accounts, switched in its settings"
   },
   "appcare_advice_off": {
-   "hash": "ae922a3f479cf760",
+   "hash": "c973a196ace5bb3e",
    "kind": "string",
-   "text": "Shelter will not ask again. To switch it back on: Plus, Apps, Updates, clean-up and battery, Before cloning."
+   "text": "Shelter will not ask again. To switch it back on: Plus, Apps, Updates, clean-up and battery, Before copying."
   },
   "appcare_advice_outlook": {
    "hash": "5ceecd3643f05a3b",
@@ -3341,9 +3341,9 @@
    "text": "several workspaces and accounts in one app"
   },
   "appcare_advice_stop_asking": {
-   "hash": "3715d547d1d5f4e7",
+   "hash": "3961b29828e3f532",
    "kind": "string",
-   "text": "Clone, do not ask again"
+   "text": "Copy, do not ask again"
   },
   "appcare_advice_teams": {
    "hash": "83e9736774c9892a",
@@ -3374,9 +3374,9 @@
    "text": "several accounts: your profile, your user name at the top, Add account"
   },
   "appcare_advice_title": {
-   "hash": "51702f3a8c1955b5",
+   "hash": "83b6953cb867b83e",
    "kind": "string",
-   "text": "Do you need a clone?"
+   "text": "Do you need a copy?"
   },
   "appcare_advice_toggle": {
    "hash": "96e00739eda1dd76",
@@ -3384,19 +3384,19 @@
    "text": "Say when an app holds two accounts by itself"
   },
   "appcare_advice_toggle_desc": {
-   "hash": "65804164446ed9ff",
+   "hash": "63e3ba2df9c474f1",
    "kind": "string",
-   "text": "WhatsApp, Telegram, Instagram and others can hold a second account without a clone. Shelter says so before cloning them."
+   "text": "WhatsApp, Telegram, Instagram and others can hold a second account without a copy in the work profile. Shelter says so before copying them."
   },
   "appcare_advice_toggle_desc_short": {
-   "hash": "a49b0125619d4e1c",
+   "hash": "558c76196925e719",
    "kind": "string",
-   "text": "Many chat apps can hold a second account without a clone"
+   "text": "Many chat apps can hold a second account without a copy of the app"
   },
   "appcare_advice_toggle_short": {
-   "hash": "dc7d3c7b4e7e8a8c",
+   "hash": "a4d2cb985d9e561c",
    "kind": "string",
-   "text": "Tell me if a clone is not needed"
+   "text": "Tell me if a copy is not needed"
   },
   "appcare_advice_whatsapp": {
    "hash": "11ee9db548b73540",
@@ -3602,9 +3602,9 @@
    "text": "%1$s · suggested"
   },
   "appcare_clone": {
-   "hash": "e539e8c9ca567ef9",
+   "hash": "a096e38c624f054a",
    "kind": "string",
-   "text": "Before cloning"
+   "text": "Before copying"
   },
   "appcare_copy_exists": {
    "hash": "e37dce7c7c608e72",
@@ -8567,9 +8567,9 @@
    "text": "Apps"
   },
   "guide_pack_clone": {
-   "hash": "fc47605efc213787",
+   "hash": "06712f38b5f842e6",
    "kind": "string",
-   "text": "In your personal profile. Tap to clone it into the work profile."
+   "text": "In your personal profile. Tap to copy it into the work profile."
   },
   "guide_pack_cn": {
    "hash": "931a6ae62b6018c2",
@@ -8969,9 +8969,9 @@
    "text": "Install apps"
   },
   "guide_perm_install_why": {
-   "hash": "45ab962fd96446ac",
+   "hash": "fbaeae0058ac9aba",
    "kind": "string",
-   "text": "To clone apps into the work profile and install Shelter\\'s own updates"
+   "text": "To copy apps into the work profile and install Shelter\\'s own updates"
   },
   "guide_perm_internet": {
    "hash": "4dd54e4c56f493d2",
@@ -9054,9 +9054,9 @@
    "text": "Shizuku"
   },
   "guide_perm_shizuku_why": {
-   "hash": "f7a7ae8bd8e771aa",
+   "hash": "1f5a1e7fbf3c85b0",
    "kind": "string",
-   "text": "Only if you use Shizuku: for the extras that need it, such as cloning without a prompt"
+   "text": "Only if you use Shizuku: for the extras that need it, such as copying apps without a prompt"
   },
   "guide_perm_shortcut": {
    "hash": "4fd3f8f4dd3477ef",
@@ -9669,9 +9669,9 @@
    "text": "Put the apps into the work profile"
   },
   "guide_step_apps_desc": {
-   "hash": "08156365c14380ec",
+   "hash": "fbfff1e6153b5498",
    "kind": "string",
-   "text": "Clone them from your personal apps or install them from a store"
+   "text": "Copy them from your personal apps or install them from a store"
   },
   "guide_step_apps_how": {
    "hash": "623a42d27692623f",
@@ -9714,9 +9714,9 @@
    "text": "Shelter shows SMS codes from your personal messages"
   },
   "guide_step_dual": {
-   "hash": "22b6e8c67ff8d81b",
+   "hash": "c4ebfecd89de9470",
    "kind": "string",
-   "text": "Clone the app into the work profile"
+   "text": "Copy the app into the work profile"
   },
   "guide_step_dual_desc": {
    "hash": "f223aac706e7b53e",
@@ -14975,9 +14975,9 @@
    "text": "Collector"
   },
   "ach_collector_desc": {
-   "hash": "cb7ea996dfa5e50b",
+   "hash": "b79d241dbac89fd2",
    "kind": "string",
-   "text": "Clone 5 apps"
+   "text": "Copy 5 apps"
   },
   "ach_courier": {
    "hash": "ef6607666bb88ec5",
@@ -15283,9 +15283,9 @@
    "text": "Rebuild the work profile from a list"
   },
   "apps_rebuild_continue": {
-   "hash": "458227d3a1fd7fc8",
+   "hash": "9197c49d99a22b9e",
    "kind": "string",
-   "text": "Clone the others"
+   "text": "Copy the others"
   },
   "apps_rebuild_file": {
    "hash": "994e463fa292a881",
@@ -15293,9 +15293,9 @@
    "text": "Pick a list of apps"
   },
   "apps_rebuild_file_desc": {
-   "hash": "8d2cc80c19f5e1b8",
+   "hash": "daf8129fe8ed6a93",
    "kind": "string",
-   "text": "The list Shelter exports (Overview, backup and help), the list saved by the Shelter Plus Switcher app (for moving from the original Shelter), or any text with package names. Everything on it that is installed in your personal profile is cloned."
+   "text": "The list Shelter exports (Overview, backup and help), the list saved by the Shelter Plus Switcher app (for moving from the original Shelter), or any text with package names. Everything on it that is installed in your personal profile is copied to the work profile."
   },
   "apps_rebuild_missing": {
    "hash": "9f3499110d00e688",
@@ -15308,9 +15308,9 @@
    "text": "Everything on the list is already in the work profile."
   },
   "apps_store_clone": {
-   "hash": "1a7214a3d05a4657",
+   "hash": "7f320ace77b3cd0e",
    "kind": "string",
-   "text": "Installed in your personal profile: tap to clone it"
+   "text": "Installed in your personal profile: tap to copy it to the work profile"
   },
   "apps_store_get": {
    "hash": "fcda6aea4582b1df",
@@ -15474,9 +15474,9 @@
    }
   },
   "clone_sms_anyway": {
-   "hash": "9c879adb971e080b",
+   "hash": "4ca71c53b971f324",
    "kind": "string",
-   "text": "Clone anyway"
+   "text": "Copy anyway"
   },
   "clone_sms_desc": {
    "hash": "2a9132446a31ac40",
@@ -15489,9 +15489,9 @@
    "text": "Needs SMS?"
   },
   "clone_some_failed": {
-   "hash": "db62465388f721c6",
+   "hash": "718e5334d9c1b88f",
    "kind": "string",
-   "text": "Not cloned"
+   "text": "Not copied"
   },
   "code_copied": {
    "hash": "ae41615c5f56aa0a",
@@ -15604,9 +15604,9 @@
    "text": "%1$s was removed"
   },
   "dual_clone_chosen": {
-   "hash": "054f4fddcdaeb20e",
+   "hash": "a36dce4e008739dc",
    "kind": "string",
-   "text": "Clone"
+   "text": "Copy apps"
   },
   "dual_code_access": {
    "hash": "97143e03d4f83591",
@@ -15754,9 +15754,9 @@
    "text": "1. Put %1$s in the work profile"
   },
   "dual_step_clone_desc": {
-   "hash": "b0565b95054c7995",
+   "hash": "86d3156a78292d08",
    "kind": "string",
-   "text": "Tap to clone it. Your personal WhatsApp is not touched."
+   "text": "Tap to copy it there. Your personal WhatsApp is not touched."
   },
   "dual_step_done": {
    "hash": "0dc2ab8bd4357ab5",
@@ -16367,6 +16367,11 @@
    "kind": "string",
    "text": "Without it, Android may stop Shelter, and automation runs late."
   },
+  "health_battery_ok": {
+   "hash": "ddc7ad643244fb2c",
+   "kind": "string",
+   "text": "Allowed, so Shelter keeps running and automation is on time."
+  },
   "health_checks": {
    "hash": "0869fb32cb47027d",
    "kind": "string",
@@ -16381,6 +16386,11 @@
    "hash": "ef12ee32debc8107",
    "kind": "string",
    "text": "Shelter needs notification access to find login codes."
+  },
+  "health_codes_ok": {
+   "hash": "8bf3d4ce22698db7",
+   "kind": "string",
+   "text": "Allowed, so Shelter can find login codes."
   },
   "health_errors": {
    "hash": "bf031988d4da1a75",
@@ -16410,6 +16420,11 @@
    "kind": "string",
    "text": "Keeps watch alerts coming. Needs \\\"Copy work screenshots\\\" on in Settings."
   },
+  "health_link_ok": {
+   "hash": "098c9e0faa4a9d1f",
+   "kind": "string",
+   "text": "Connected, so watch alerts keep coming."
+  },
   "health_listener": {
    "hash": "d2977ae74186b94f",
    "kind": "string",
@@ -16419,6 +16434,11 @@
    "hash": "c8cb207d5f729116",
    "kind": "string",
    "text": "Needed for watch alerts and muted apps, which you use."
+  },
+  "health_listener_ok": {
+   "hash": "0e0f1c50574eacb5",
+   "kind": "string",
+   "text": "Allowed, for the watch alerts and muted apps you use."
   },
   "health_not_needed": {
    "hash": "081f7bf7650ef268",
@@ -16434,6 +16454,11 @@
    "hash": "976f053ed4506ae9",
    "kind": "string",
    "text": "Codes, watch alerts, updates and reports are shown as notifications."
+  },
+  "health_notifications_ok": {
+   "hash": "97750c16d28a862d",
+   "kind": "string",
+   "text": "Allowed, for codes, watch alerts, updates and reports."
   },
   "health_problems": {
    "hash": "98b2d682ad562472",
@@ -16498,6 +16523,11 @@
    "kind": "string",
    "text": "Restart your phone once. Then check again."
   },
+  "health_restart_ok": {
+   "hash": "bced75449cb27118",
+   "kind": "string",
+   "text": "No restart is needed."
+  },
   "health_share": {
    "hash": "02198879a0ce15b9",
    "kind": "string",
@@ -16543,10 +16573,15 @@
    "kind": "string",
    "text": "Needed for freezing after leaving, limits, untrusted apps and statistics."
   },
-  "help_cloning": {
-   "hash": "99e942d8d08d20ec",
+  "health_usage_ok": {
+   "hash": "1b45258ed4843e64",
    "kind": "string",
-   "text": "Cloning apps"
+   "text": "Allowed, for freezing after leaving, limits, untrusted apps and statistics."
+  },
+  "help_cloning": {
+   "hash": "b0bfbb4128c0ad6d",
+   "kind": "string",
+   "text": "Copying apps"
   },
   "help_cloning_desc": {
    "hash": "9ceaa59f4f7a4d84",
@@ -16554,9 +16589,9 @@
    "text": "Putting an app into the work profile"
   },
   "help_cloning_text": {
-   "hash": "ab237cbb0f3ab456",
+   "hash": "a7c471e00a354ec7",
    "kind": "string",
-   "text": "Cloning puts a second, independent copy of an app into the work profile. Both copies are the same app stored once, but each has its own data and can sign in with a different account.\\n\\nOn phones whose installer refuses (some Honor and Huawei phones), switch on \\\"Copy apps with Shizuku\\\" in Settings."
+   "text": "Copying an app puts a second, independent copy of it into the work profile. Both copies are the same app stored once, but each has its own data and can sign in with a different account.\\n\\nOn phones whose installer refuses (some Honor and Huawei phones), switch on \\\"Copy apps with Shizuku\\\" in Settings."
   },
   "help_community": {
    "hash": "88212b7fe3e09a97",
@@ -16619,9 +16654,9 @@
    "text": "Work apps use their own keyboard list"
   },
   "help_keyboard_text": {
-   "hash": "ae4b0881321195c4",
+   "hash": "692a93d4da1418da",
    "kind": "string",
-   "text": "Clone the keyboard app into the work profile, then: Settings, System, Languages and input, Work profile, Work keyboard: switch it on and choose it in a work app. With Shizuku, the keyboard helper on a keyboard app\\'s Manage page does it for you."
+   "text": "Copy the keyboard app into the work profile, then: Settings, System, Languages and input, Work profile, Work keyboard: switch it on and choose it in a work app. With Shizuku, the keyboard helper on a keyboard app\\'s Manage page does it for you."
   },
   "help_limits": {
    "hash": "bff96447e4f61f90",
@@ -16694,9 +16729,9 @@
    "text": "What it is and why some features need it"
   },
   "help_shizuku_text": {
-   "hash": "c76cefef9db9df58",
+   "hash": "1c6b14bdfc194054",
    "kind": "string",
-   "text": "Shizuku is a free app that lets other apps run a few system commands with your permission, without root. Shelter uses it to clone apps without the system installer, to install APK files into the work profile, to give itself accesses inside the work profile, and to switch personal apps off.\\n\\nWithout root, Shizuku is started through Wireless debugging, which needs Wi-Fi, and has to be started again after every restart."
+   "text": "Shizuku is a free app that lets other apps run a few system commands with your permission, without root. Shelter uses it to copy apps without the system installer, to install APK files into the work profile, to give itself accesses inside the work profile, and to switch personal apps off.\\n\\nWithout root, Shizuku is started through Wireless debugging, which needs Wi-Fi, and has to be started again after every restart."
   },
   "help_start": {
    "hash": "4938a2771d23c3d9",
@@ -16714,9 +16749,9 @@
    "text": "Move over and keep your apps and data"
   },
   "help_switching_text": {
-   "hash": "037454f706818ffd",
+   "hash": "1b7b3764aa50271e",
    "kind": "string",
-   "text": "The original Shelter and Shelter Plus are signed with different keys, so Android cannot update one into the other, and a work profile belongs to the app that created it.\\n\\n1. In the original Shelter, export the list of your work apps if it offers that, or note them; copy the files you need out of the work profile.\\n2. Remove the work profile (Settings, Accounts, Work profile, Remove).\\n3. Uninstall the original Shelter and install Shelter Plus.\\n4. Set up Shelter Plus, then Plus tab, Apps, \\\"Rebuild the work profile from a list\\\" clones everything on your list in one go.\\n\\nThe data inside the old work apps (chats, logins) cannot be moved by any app without root; sign in again or use each app\\'s own backup."
+   "text": "The original Shelter and Shelter Plus are signed with different keys, so Android cannot update one into the other, and a work profile belongs to the app that created it.\\n\\n1. In the original Shelter, export the list of your work apps if it offers that, or note them; copy the files you need out of the work profile.\\n2. Remove the work profile (Settings, Accounts, Work profile, Remove).\\n3. Uninstall the original Shelter and install Shelter Plus.\\n4. Set up Shelter Plus, then Plus tab, Apps, \\\"Rebuild the work profile from a list\\\" copies every app on your list in one go.\\n\\nThe data inside the old work apps (chats, logins) cannot be moved by any app without root; sign in again or use each app\\'s own backup."
   },
   "help_tabs": {
    "hash": "559aa933c8ad2b97",
@@ -17275,9 +17310,9 @@
    "text": "Simple view"
   },
   "look_simple_desc": {
-   "hash": "2b37373c57d24c62",
+   "hash": "13af5e1f8859ff45",
    "kind": "string",
-   "text": "The Plus tab shows only the everyday features. Everything else stays where it is and comes back when you switch this off."
+   "text": "App lists show names only, and the groups on the Plus tab start folded. Nothing is removed: switch this off to see everything again."
   },
   "look_sounds": {
    "hash": "9e88f9db571eb3ee",
@@ -18026,9 +18061,9 @@
    "text": "%1$d min"
   },
   "plus_no_work_apps": {
-   "hash": "b4d70072640b3b74",
+   "hash": "c1a947549a2ff855",
    "kind": "string",
-   "text": "There are no apps in the work profile yet. Clone some from the Personal tab first."
+   "text": "There are no apps in the work profile yet. Copy some from the Personal tab first."
   },
   "plus_none_chosen": {
    "hash": "74e0351419a06094",
@@ -18046,11 +18081,11 @@
    "text": "This feature works by showing a notification, and Shelter is not allowed to show any. Allow notifications for Shelter Plus in the system settings (App info, Notifications)."
   },
   "plus_tips": {
-   "hash": "120902f731b04bdf",
+   "hash": "604cf7d4bb070b35",
    "kind": "string-array",
    "text": [
     "Swipe a work app left to freeze it, right to open it.",
-    "Long-press apps to select several and freeze, clone or group them at once.",
+    "Long-press apps to select several and freeze, copy or group them at once.",
     "A mode switches whole sets of apps: try Work on weekdays and Weekend on Saturdays.",
     "Add an app you must have but do not trust to Untrusted apps: it loses camera, microphone and location, and its internet in the background.",
     "Turn on \\\"Copy verification codes\\\" to verify a second WhatsApp in the work profile.",
@@ -18259,9 +18294,9 @@
    "text": "Strict start for new apps"
   },
   "quarantine_strict_desc": {
-   "hash": "3cdec1b53a445491",
+   "hash": "a4f347b8c142da73",
    "kind": "string",
-   "text": "Apps installed or cloned into the work profile from now on start with camera, microphone, location and contacts refused. You can allow them one by one later."
+   "text": "Apps installed or copied into the work profile from now on start with camera, microphone, location and contacts refused. You can allow them one by one later."
   },
   "quarantine_strip_location": {
    "hash": "b0d50500be028dc9",
@@ -18639,9 +18674,9 @@
    "text": "Ads and trackers blocked"
   },
   "stats_clones": {
-   "hash": "40ce5c0a4bac8e6a",
+   "hash": "d7af7f41bc74d099",
    "kind": "string",
-   "text": "Apps cloned"
+   "text": "Apps copied"
   },
   "stats_data_week": {
    "hash": "1a3dae430e5dbcea",
