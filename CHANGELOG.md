@@ -46,6 +46,8 @@ Fixes and safer defaults
 - "Hide lock-screen notifications" no longer clears the work profile's other lock-screen settings (such as "no fingerprint for work").
 - Automation: PINs, codes, phone numbers, addresses and similar arguments stay text, so a leading 0 is kept. `setNetBlock` reads a mode sent as text and refuses values other than 0, 1 or 2 instead of switching the block off. Slow commands no longer swallow taps, and their answer arrives even if Android recreates Shelter's screen meanwhile.
 - Settings backup: the work profile's team kit and the app lists of "Who can see in" (banking apps, disguised apps, apps that may still see work contacts) are kept, and put in place at once after a restore; recovery code check values, notification and chat logs, the public address, logs, caches and other momentary state are never exported or imported.
+- With a language chosen for Shelter Plus alone (Android 13 and later), the names on the Work tab, the work profile's notification and the texts the work profile makes stay in that language after Shelter Plus is closed and opened again. Not tested on a phone yet.
+- A new install starts with app lists that show names only, the set-up wizard no longer tells every phone about Android 7, and the Health check says "Not needed" for features that are off.
 
 2.0.0: the Plus tab
 ===
