@@ -1,11 +1,15 @@
 package net.typeblog.shelter.ui;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
-import android.text.style.ForegroundColorSpan;
+import android.text.style.ReplacementSpan;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.text.BidiFormatter;
 import androidx.preference.Preference;
@@ -82,22 +86,63 @@ public class StatsPage extends PlusPage {
         return 0;
     }
 
-    // A small bar of 8 cells: the filled part in the page's colour, the rest the same colour, faint
-    private static final int BAR_CELLS = 8;
-
+    // A small bar: the filled part in the page's colour, the rest the same colour, faint. It
+    // is drawn over one space, so a screen reader passes it by and reads the numbers after it
+    // (it was typed as eight block signs, which were read out one by one).
     CharSequence bar(long value, long max) {
-        int full = max <= 0 ? 0 : (int) Math.round((double) BAR_CELLS * Math.min(value, max) / max);
-        int color = ContextCompat.getColor(requireContext(), R.color.cat_stats);
-        SpannableStringBuilder b = new SpannableStringBuilder();
-        for (int i = 0; i < BAR_CELLS; i++) b.append('█');
-        if (full > 0) {
-            b.setSpan(new ForegroundColorSpan(color), 0, full, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        if (full < BAR_CELLS) {
-            b.setSpan(new ForegroundColorSpan((color & 0x00FFFFFF) | 0x40000000), full, BAR_CELLS,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
+        float part = max <= 0 ? 0f : (float) ((double) Math.max(0, Math.min(value, max)) / max);
+        boolean rtl = getResources().getConfiguration().getLayoutDirection() == android.view.View.LAYOUT_DIRECTION_RTL;
+        // A no-break space: nothing to read out, and not dropped at the start of a line
+        SpannableStringBuilder b = new SpannableStringBuilder(String.valueOf((char) 0xA0));
+        b.setSpan(new BarSpan(part, ContextCompat.getColor(requireContext(), R.color.cat_stats), rtl),
+                0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return b;
+    }
+
+    private static final class BarSpan extends ReplacementSpan {
+        // Width and height in text sizes: about as wide as the eight block signs were
+        private static final float WIDTH = 5.6f, HEIGHT = 0.5f;
+        private final float mPart;
+        private final int mColor;
+        // Fills from where reading starts
+        private final boolean mRtl;
+
+        BarSpan(float part, int color, boolean rtl) {
+            mPart = part;
+            mColor = color;
+            mRtl = rtl;
+        }
+
+        @Override
+        public int getSize(@NonNull Paint paint, CharSequence text, int start, int end, @Nullable Paint.FontMetricsInt fm) {
+            return Math.round(paint.getTextSize() * WIDTH);
+        }
+
+        @Override
+        public void draw(@NonNull Canvas canvas, CharSequence text, int start, int end, float x, int top, int y,
+                         int bottom, @NonNull Paint paint) {
+            float width = Math.round(paint.getTextSize() * WIDTH);
+            float radius = paint.getTextSize() * HEIGHT / 2f;
+            // On the middle of the letters beside it
+            float middle = y + (paint.ascent() + paint.descent()) / 2f;
+            int color = paint.getColor();
+            Paint.Style style = paint.getStyle();
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor((mColor & 0x00FFFFFF) | 0x40000000);
+            canvas.drawRoundRect(x, middle - radius, x + width, middle + radius, radius, radius, paint);
+            if (mPart > 0f) {
+                // Never thinner than it is high, so a little is still a dot
+                float filled = Math.max(2 * radius, width * mPart);
+                paint.setColor(mColor);
+                if (mRtl) {
+                    canvas.drawRoundRect(x + width - filled, middle - radius, x + width, middle + radius, radius, radius, paint);
+                } else {
+                    canvas.drawRoundRect(x, middle - radius, x + filled, middle + radius, radius, radius, paint);
+                }
+            }
+            paint.setColor(color);
+            paint.setStyle(style);
+        }
     }
 
     @Override
@@ -154,7 +199,9 @@ public class StatsPage extends PlusPage {
                     ? minutes((int) Math.min(Integer.MAX_VALUE, value)) + " / " + minutes((int) a.target)
                     : value + " / " + a.target);
             int medal = medal(a.title, done);
-            Preference row = item(ach, getString(a.title), TextUtils.concat(progress, " · ", getString(a.desc)),
+            // Not earned yet: the bar and how far it is on one line, what to do on the next (it
+            // used to wrap under the bar)
+            Preference row = item(ach, getString(a.title), TextUtils.concat(progress, done ? " · " : "\n", getString(a.desc)),
                     0, null);
             if (medal != 0) {
                 // The medal keeps its own colours (grey and locked until earned)
