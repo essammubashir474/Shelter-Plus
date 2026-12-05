@@ -79,7 +79,7 @@ One pack: its apps in the work profile, their state, and the pack's checks. An a
 | `pack` | text | yes | A pack id. |
 
 **Returns:** `packages` (text list, one per app of the pack, empty text if not found), `frozen` (booleans), `refused` (whole numbers: permission groups refused), `freezeRules` (whole numbers: -1 default, -2 never, else minutes after leaving), `extras` (package list: apps you added), `extraLabels` (text list), `applied` (boolean), `appliedAt` (time), `usageAccess` (boolean), `inspectApp` (text).
-Packs with a VPN check (`ru`, `ir`) also return `alwaysOnVpn` (package or empty), `alwaysOnVpnLabel`, `filterOn` (Shelter's filter, which apps see as a VPN), `vpnActive`.
+Packs with a VPN check (`ru`, `ir`) also return `alwaysOnVpn` (package or empty), `alwaysOnVpnLabel`, `filterOn` (Shelter's filter, which apps see as a VPN), `vpnActive` (a VPN is up in the work profile right now; Shelter's own filter or internet block counts, since apps that refuse a VPN see it as one).
 The `vn` pack also returns `hasNfc`, `nfcOn`, `cameraBlocked` (camera blocked in the whole work profile), `cameraRefused` (camera refused to the app).
 Trip packs also return `tripActive`, `tripAuto`, `tripCountry`, `homeCountry`, `networkCountry` (two-letter codes).
 **Access:** normal.

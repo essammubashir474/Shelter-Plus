@@ -77,6 +77,8 @@ public class NetPlusPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
+        mLogSwitch = null;
+        mLogRow = null;
         Bundle lists = work(FeatNet.LISTS, null);
         if (!ok(lists)) {
             text(screen, getString(R.string.plus_work_unreachable));
@@ -252,8 +254,10 @@ public class NetPlusPage extends PlusPage {
         Bundle d = workQuiet(FeatNet.DNS, null);
         if (!ok(d)) return;
         String provider = d.getString("provider", "");
+        // Quad9 is asked over TLS, the others over HTTPS
+        boolean tls = d.getString("url", "").startsWith(net.typeblog.shelter.plus.DnsFilter.TLS_PREFIX);
         String summary = provider.isEmpty() ? getString(R.string.netx_dns_off)
-                : getString(R.string.netx_dns_using, d.getString("name", ""));
+                : getString(tls ? R.string.netx_dns_using_tls : R.string.netx_dns_using, d.getString("name", ""));
         item(cat, getString(R.string.netx_dns_server), summary, R.drawable.ic_p_lock, () -> chooseDns(filterOn));
         if (!provider.isEmpty()) {
             toggle(cat, R.string.netx_dns_strict, R.string.netx_dns_strict_desc, 0, d.getBoolean("strict"), v -> {
@@ -390,7 +394,7 @@ public class NetPlusPage extends PlusPage {
         if (!ok(v)) return;
         String vpn = v.getString("vpn", "");
         if (vpn.isEmpty() || v.getBoolean("shelter")) {
-            text(cat, getString(R.string.netx_exc_no_vpn_desc));
+            text(cat, getString(v.getBoolean("shelter") ? R.string.netx_exc_shelter_vpn : R.string.netx_exc_no_vpn_desc));
             return;
         }
         boolean lockdown = v.getBoolean("lockdown");
@@ -441,7 +445,7 @@ public class NetPlusPage extends PlusPage {
             return;
         }
         boolean on = a.getBoolean("on");
-        toggle(cat, R.string.netx_activity_on, R.string.netx_activity_on_desc, R.drawable.ic_p_history, on, v -> {
+        mLogSwitch = toggle(cat, R.string.netx_activity_on, R.string.netx_activity_on_desc, R.drawable.ic_p_history, on, v -> {
             if (v) {
                 confirm(getString(R.string.netx_activity_on), getString(R.string.netx_activity_confirm),
                         getString(R.string.netx_activity_start), () -> {
@@ -450,13 +454,41 @@ public class NetPlusPage extends PlusPage {
                         });
                 return false;
             }
-            return ok(work(FeatNet.ACTIVITY_ON, args("on", false)));
+            boolean off = ok(work(FeatNet.ACTIVITY_ON, args("on", false)));
+            if (off) updateLogRow();
+            return off;
         });
-        if (on || a.getInt("count") > 0) {
-            item(cat, getString(R.string.netx_activity_open),
-                    getResources().getQuantityString(R.plurals.netx_activity_count, a.getInt("count"), a.getInt("count")),
-                    R.drawable.ic_p_list, () -> ((SettingsActivity) requireActivity()).openPage(new NetActivityPage()));
-        }
+        mLogRow = item(cat, getString(R.string.netx_activity_open), null,
+                R.drawable.ic_p_list, () -> ((SettingsActivity) requireActivity()).openPage(new NetActivityPage()));
+        showLogRow(a);
+    }
+
+    // The log page can clear the log or fetch new entries, and recording can be switched off:
+    // the row and the switch are read again when this page is shown again
+    private androidx.preference.CheckBoxPreference mLogSwitch = null;
+    private androidx.preference.Preference mLogRow = null;
+    private boolean mShown = false;
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mShown) updateLogRow();
+        mShown = true;
+    }
+
+    private void updateLogRow() {
+        if (mLogRow == null || !isAdded()) return;
+        Bundle a = workQuiet(FeatNet.ACTIVITY, args("fetch", false, "limit", 1));
+        if (a == null || !a.getBoolean("ok") || !a.getBoolean("supported", false)) return;
+        showLogRow(a);
+    }
+
+    private void showLogRow(Bundle a) {
+        boolean on = a.getBoolean("on");
+        int count = a.getInt("count");
+        if (mLogSwitch != null) mLogSwitch.setChecked(on);
+        mLogRow.setSummary(getResources().getQuantityString(R.plurals.netx_activity_count, count, count));
+        mLogRow.setVisible(on || count > 0);
     }
 
     // ---- 44: what work apps see ----

@@ -395,15 +395,8 @@ public final class GuidePacks {
         r.putString("alwaysOnVpn", alwaysOn);
         r.putString("alwaysOnVpnLabel", alwaysOn.isEmpty() ? "" : Plus.label(context, alwaysOn));
         r.putBoolean("filterOn", Plus.store().getBoolean(DnsFilter.PREF_ON, false));
-        boolean vpn = false;
-        try {
-            android.net.ConnectivityManager cm = context.getSystemService(android.net.ConnectivityManager.class);
-            android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
-            vpn = caps != null && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN);
-        } catch (RuntimeException e) {
-            // Unknown
-        }
-        r.putBoolean("vpnActive", vpn);
+        // Shelter's own filter or block counts: apps that refuse a VPN see it as one
+        r.putBoolean("vpnActive", net.typeblog.shelter.services.ServiceCommands.isVpnActive(context));
     }
 
     // ID-card apps read the chip over NFC and take a photo

@@ -84,6 +84,7 @@
     <string name="netx_dns_server">DNS server for work apps</string>
     <string name="netx_dns_off">Your network\'s DNS, as before. Tap to choose an encrypted DNS server just for work apps.</string>
     <string name="netx_dns_using">%1$s, encrypted (DNS over HTTPS). Personal apps keep their own DNS.</string>
+    <string name="netx_dns_using_tls">%1$s, encrypted (DNS over TLS). Personal apps keep their own DNS.</string>
     <string name="netx_dns_choice_off">Your network\'s DNS (as before)</string>
     <string name="netx_dns_choice_nextdns">NextDNS (your own configuration)…</string>
     <string name="netx_dns_choice_custom">Another address…</string>
@@ -96,6 +97,10 @@
     <string name="netx_dns_strict_desc">If the encrypted server cannot be reached, lookups fail instead of going to your network\'s DNS</string>
     <string name="netx_dns_stats">Since the last change: %1$d lookups answered, %2$d failed.</string>
     <string name="netx_dns_last_error">Last problem: %1$s</string>
+    <!-- Shown after "HTTP 505: " in the last problem of encrypted DNS -->
+    <string name="netx_dns_error_http2">the server only takes HTTP/2, which Shelter cannot use here</string>
+    <string name="netx_dns_error_address">Bad address: %1$s</string>
+    <string name="netx_dns_error_cert">The server\'s certificate is not for %1$s</string>
     <string name="netx_dns_quad9">Swiss non-profit, blocks known malware sites</string>
     <string name="netx_dns_mullvad">No logs, no filtering</string>
     <string name="netx_dns_mullvad_adblock">No logs, blocks ads and trackers</string>
@@ -129,6 +134,7 @@
     <!-- 40: exceptions to the VPN's kill switch -->
     <string name="netx_exc">Exceptions to \"block connections without VPN\"</string>
     <string name="netx_exc_no_vpn">The work profile has no always-on VPN app. Set one on the Network page first.</string>
+    <string name="netx_exc_shelter_vpn">Shelter\'s own filter or internet block holds the work profile\'s VPN slot. It never uses lockdown, so no app needs an exception. To use exceptions, set a VPN app as the always-on VPN on the Network page.</string>
     <string name="netx_exc_no_vpn_desc">Needs a VPN app set as the work profile\'s always-on VPN (VPN section of the Network page). Then chosen apps can reach the internet even while the VPN is down, and everything else stays blocked.</string>
     <string name="netx_exc_state_lockdown">%1$s is the always-on VPN with lockdown: without it, work apps cannot get online. Apps chosen below may go around it.</string>
     <string name="netx_exc_state_no_lockdown">%1$s is the always-on VPN, without lockdown. Choosing apps below also turns lockdown on, so that every other app is blocked while the VPN is down.</string>

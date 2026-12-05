@@ -365,15 +365,10 @@ public final class PlusCommands {
                 } catch (RuntimeException e) {
                     r.putString("alwaysOn", "");
                 }
-                android.net.ConnectivityManager cm = context.getSystemService(android.net.ConnectivityManager.class);
-                boolean vpn = false;
-                try {
-                    android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
-                    vpn = caps != null && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN);
-                } catch (RuntimeException e) {
-                    // Unknown
-                }
-                r.putBoolean("vpnActive", vpn);
+                // Shelter's own filter or block included (Shelter is left out of its own VPN, so
+                // its own network does not show it)
+                r.putBoolean("vpnActive", net.typeblog.shelter.services.ServiceCommands.isVpnActive(context));
+                r.putString("shelterVpn", net.typeblog.shelter.services.BlockVpnService.ownVpn());
                 return r;
             }
             case NET_LOCKDOWN: {

@@ -510,6 +510,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="net_vpn_status_desc">Personal profile: %1$s. Work profile: %2$s.</string>
     <string name="net_vpn_on">on a VPN</string>
     <string name="net_vpn_off">no VPN</string>
+    <string name="net_vpn_shelter_filter">only Shelter\'s filter, not a real VPN</string>
+    <string name="net_vpn_shelter_block">only Shelter\'s internet block, not a real VPN</string>
     <string name="net_vpn_warning">Your personal apps go through a VPN, your work apps do not. A work profile has its own VPN: the one in your personal profile does not cover it.</string>
     <string name="net_block_all">Cut internet for the whole work profile</string>
     <string name="net_block_all_desc">No work app can reach the network until you switch this off. Shelter does this by acting as the profile\'s VPN, so it cannot be combined with a real VPN inside the work profile.</string>
