@@ -101,14 +101,9 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
 
     // Build the page again (after usage access was given, or coming back from the settings)
     private void rebuild() {
-        if (!isAdded()) return;
-        PreferenceScreen screen = getPreferenceScreen();
-        if (screen == null) return;
+        if (!isAdded() || getPreferenceScreen() == null) return;
         mRebuilds++;
-        screen.removeAll();
-        resetArrangement();
-        build(screen);
-        arrange();
+        rebuildInPlace();
     }
 
     // How often the page was rebuilt (so a return that rebuilt it already does not do it twice)

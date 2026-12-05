@@ -9,6 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.RemoteException;
+import android.os.SystemClock;
 import android.text.InputType;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
@@ -42,6 +43,8 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.TwoStatePreference;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.services.BlockVpnService;
@@ -172,6 +175,8 @@ public class WorkSettingsFragments {
                     });
             // Shelter Plus: cards, switches, readable descriptions
             SettingsStyle.apply(this);
+            // A rebuild keeps the list's place, until the user touches the list (rebuildInPlace())
+            forgetPlaceOnTouch(getListView());
             // Opened from the settings search: point at the row
             SearchPage.highlight(this);
             // "Automate this page": the commands of the page, for MacroDroid and the like
@@ -661,11 +666,183 @@ public class WorkSettingsFragments {
             if (isAdded()) arrange();
         }
 
-        // Forget the arrangement of the rows that were just removed (PlusPage.refresh())
+        // Forget the arrangement of the rows that were just removed (rebuildInPlace())
         void resetArrangement() {
             mHero = null;
             mIndex = null;
             mIndexRows.clear();
+        }
+
+        // Build the page again after a change, for every page the same way. The rows are rebuilt
+        // inside the screen the list already shows (a new screen would give the list a new
+        // adapter), and the list keeps its place: the row at the top of the list before is at
+        // the top again, even when rows above it came or went, or when the page fills in its
+        // rows in the background (rearrange()). The page stays as it was arranged: on the same
+        // single section, folded or showing everything.
+        protected final void rebuildInPlace() {
+            if (!isAdded()) return;
+            PreferenceScreen screen = getPreferenceScreen();
+            if (screen == null) {
+                screen = getPreferenceManager().createPreferenceScreen(requireContext());
+                setPreferenceScreen(screen);
+            } else {
+                rememberPlace();
+                screen.removeAll();
+            }
+            resetArrangement();
+            build(screen);
+            arrange();
+        }
+
+        // ---- keeping the list's place across a rebuild ----
+
+        // Which row was at the top of the list, and how far it was scrolled past the top edge
+        private static final class Place {
+            final String row;       // identity() of the row, or null
+            final int position;     // its position in the list
+            final int offset;       // its top edge, from the list's top edge (0 or less)
+            final long until;       // uptime after which the place is forgotten
+
+            Place(String row, int position, int offset, long until) {
+                this.row = row;
+                this.position = position;
+                this.offset = offset;
+                this.until = until;
+            }
+        }
+
+        // Rows a page loads in the background arrive within this time
+        private static final long PLACE_KEPT_MS = 5000;
+        private Place mPlace = null;
+
+        // A row's identity across a rebuild: its key, else its title's id, else its section,
+        // else its title. null for a row without any (the hero).
+        private static String identity(Preference p) {
+            if (!TextUtils.isEmpty(p.getKey())) return "k:" + p.getKey();
+            int title = intExtra(p, EXTRA_TITLE_RES);
+            if (title != 0) return "t:" + title;
+            int section = sectionId(p);
+            if (section != 0) return "s:" + section;
+            return TextUtils.isEmpty(p.getTitle()) ? null : "x:" + p.getTitle();
+        }
+
+        // Before the rows are removed: remember the row at the top of the list
+        private void rememberPlace() {
+            // A place not restored yet (the list may be at the top meanwhile) is the right one
+            if (mPlace != null && SystemClock.uptimeMillis() < mPlace.until) return;
+            mPlace = null;
+            RecyclerView list = getView() != null ? getListView() : null;
+            if (list == null || !(list.getLayoutManager() instanceof LinearLayoutManager)) {
+                return;
+            }
+            LinearLayoutManager lm =
+                    (LinearLayoutManager) list.getLayoutManager();
+            int first = lm.findFirstVisibleItemPosition();
+            View view = first == RecyclerView.NO_POSITION ? null : lm.findViewByPosition(first);
+            if (view == null) return;
+            int offset = lm.getDecoratedTop(view)
+                    - ((RecyclerView.LayoutParams) view.getLayoutParams()).topMargin
+                    - list.getPaddingTop();
+            // At the very top: the rebuilt page starts there anyway
+            if (first == 0 && offset >= 0) return;
+            Preference row = rowAt(list, getPreferenceScreen(), first);
+            mPlace = new Place(row == null ? null : identity(row), first, offset,
+                    SystemClock.uptimeMillis() + PLACE_KEPT_MS);
+        }
+
+        // Once the list has taken the new rows (its adapter catches up with a post of its own,
+        // queued before this one): scroll back to the remembered row
+        private void restorePlaceSoon() {
+            if (mPlace == null || getView() == null) return;
+            getListView().post(this::restorePlace);
+        }
+
+        private void restorePlace() {
+            Place place = mPlace;
+            if (place == null || !isAdded() || getView() == null) return;
+            if (SystemClock.uptimeMillis() > place.until) {
+                mPlace = null;
+                return;
+            }
+            RecyclerView list = getListView();
+            if (list == null || list.getAdapter() == null
+                    || !(list.getLayoutManager() instanceof LinearLayoutManager)) {
+                return;
+            }
+            LinearLayoutManager lm =
+                    (LinearLayoutManager) list.getLayoutManager();
+            int found = place.row == null ? RecyclerView.NO_POSITION
+                    : findRow(list, getPreferenceScreen(), place.row, place.position);
+            if (found != RecyclerView.NO_POSITION) {
+                lm.scrollToPositionWithOffset(found, place.offset);
+                mPlace = null;
+                return;
+            }
+            // Not there (yet): stay at the same position for now; rows loaded in the background
+            // call rearrange(), which looks for the row again
+            if (list.getAdapter().getItemCount() > place.position) {
+                lm.scrollToPositionWithOffset(place.position, place.offset);
+            }
+        }
+
+        // The user touches the list (to scroll, or to tap a row that opens a section): whatever
+        // the list showed before a rebuild no longer matters. A tap that changes something and
+        // rebuilds the page remembers the place again after this.
+        private void forgetPlaceOnTouch(RecyclerView list) {
+            list.addOnItemTouchListener(new RecyclerView.SimpleOnItemTouchListener() {
+                @Override
+                public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull android.view.MotionEvent e) {
+                    if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) mPlace = null;
+                    return false;
+                }
+            });
+        }
+
+        private static int adapterPosition(RecyclerView list, Preference p) {
+            return list.getAdapter() instanceof PreferenceGroup.PreferencePositionCallback
+                    ? ((PreferenceGroup.PreferencePositionCallback) list.getAdapter()).getPreferenceAdapterPosition(p)
+                    : RecyclerView.NO_POSITION;
+        }
+
+        // The row shown at this position of the list
+        private static Preference rowAt(RecyclerView list, PreferenceGroup group, int position) {
+            if (group == null) return null;
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                Preference p = group.getPreference(i);
+                if (adapterPosition(list, p) == position) return p;
+                if (p instanceof PreferenceGroup) {
+                    Preference inner = rowAt(list, (PreferenceGroup) p, position);
+                    if (inner != null) return inner;
+                }
+            }
+            return null;
+        }
+
+        // The position of the row with this identity (the one nearest to near, if several), or
+        // NO_POSITION
+        private static int findRow(RecyclerView list, PreferenceGroup group, String row, int near) {
+            int best = RecyclerView.NO_POSITION;
+            if (group == null) return best;
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                Preference p = group.getPreference(i);
+                if (row.equals(identity(p))) {
+                    int pos = adapterPosition(list, p);
+                    if (pos != RecyclerView.NO_POSITION
+                            && (best == RecyclerView.NO_POSITION
+                            || Math.abs(pos - near) < Math.abs(best - near))) {
+                        best = pos;
+                    }
+                }
+                if (p instanceof PreferenceGroup) {
+                    int inner = findRow(list, (PreferenceGroup) p, row, near);
+                    if (inner != RecyclerView.NO_POSITION
+                            && (best == RecyclerView.NO_POSITION
+                            || Math.abs(inner - near) < Math.abs(best - near))) {
+                        best = inner;
+                    }
+                }
+            }
+            return best;
         }
 
         // ---- arrange(): fold the page (spec 2.3). It only shows and hides rows and fills the
@@ -760,6 +937,13 @@ public class WorkSettingsFragments {
         }
 
         final void arrange() {
+            arrangeRows();
+            // After a rebuild (rebuildInPlace) or rows loaded in the background: back to the
+            // row the list showed before
+            restorePlaceSoon();
+        }
+
+        private void arrangeRows() {
             PreferenceScreen screen = getPreferenceScreen();
             if (screen == null || getContext() == null) return;
             // Left over from an earlier build of the rows
@@ -1982,13 +2166,8 @@ public class WorkSettingsFragments {
 
         // Build the page again inside the same screen (so the list keeps its place)
         private void rebuild() {
-            if (!isAdded()) return;
-            PreferenceScreen screen = getPreferenceScreen();
-            if (screen == null) return;
-            screen.removeAll();
-            resetArrangement();
-            build(screen);
-            arrange();
+            if (getPreferenceScreen() == null) return;
+            rebuildInPlace();
         }
 
         // Back from a section on its own screen (Certificates, VPN): a certificate installed or

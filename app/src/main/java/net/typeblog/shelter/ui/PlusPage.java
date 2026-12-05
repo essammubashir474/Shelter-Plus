@@ -257,23 +257,12 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         });
     }
 
-    // Rebuild the page after a change. The rows are rebuilt inside the screen the list already
-    // shows: a new screen would give the list a new adapter, and it would jump back to the top.
-    // This way the list only hears "everything changed" and keeps its place. The page stays
-    // as it was arranged: on the same single section, folded or showing everything.
+    // Rebuild the page after a change. It keeps its place in the list and stays as it was
+    // arranged (WorkSettingsFragments.Base.rebuildInPlace()).
     protected void refresh() {
         if (!isAdded()) return;
         mRefreshes++;
-        PreferenceScreen screen = getPreferenceScreen();
-        if (screen == null) {
-            screen = getPreferenceManager().createPreferenceScreen(requireContext());
-            setPreferenceScreen(screen);
-        } else {
-            screen.removeAll();
-        }
-        resetArrangement();
-        build(screen);
-        arrange();
+        rebuildInPlace();
     }
 
     // ---- apps of the work profile ----
