@@ -160,6 +160,27 @@ public class RulesPage extends PlusPage {
         return (r.getBoolean("enabled", true) ? "" : c.getString(R.string.rule_paused_prefix).trim() + " ") + text;
     }
 
+    // A rule as the Rules page names it (When the phone starts charging: ...), for use outside
+    // the page (plus.setupExport's title, in the work profile). modes: {id, name} bundles; label
+    // gives an app's name for a package.
+    public static String ruleTitle(Context c, Bundle r, ArrayList<Bundle> modes,
+                                   java.util.function.Function<String, String> label) {
+        String trigger = r.getString("trigger", ""), action = r.getString("action", "");
+        java.util.Set<String> pkgs = new HashSet<>();
+        if ("app_open".equals(trigger) || "app_close".equals(trigger)) pkgs.add(r.getString("arg", ""));
+        if (action.startsWith("freeze:")) pkgs.addAll(Arrays.asList(action.substring(7).split(",")));
+        else if (action.startsWith("unfreeze:")) pkgs.addAll(Arrays.asList(action.substring(9).split(",")));
+        List<App> apps = new ArrayList<>();
+        for (String p : pkgs) {
+            p = p.trim();
+            if (!p.isEmpty()) apps.add(new App(p, label.apply(p), false, false));
+        }
+        Bundle shown = new Bundle(r);
+        // Whether it is paused here says nothing about the rule itself
+        shown.putBoolean("enabled", true);
+        return describe(c, shown, modes, apps);
+    }
+
     static String conditionsSummary(Context c, Bundle r, ArrayList<Bundle> modes, List<App> apps) {
         String[] conditions = r.getStringArray("conditions");
         if (conditions == null || conditions.length == 0) return null;
