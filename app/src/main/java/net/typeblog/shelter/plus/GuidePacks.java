@@ -768,6 +768,12 @@ public final class GuidePacks {
         if (on && c.isEmpty() && tripCountry(pack).isEmpty()) {
             return PlusCommands.error("Choose the country of the trip first (argument country)");
         }
+        // The same country for both would start and end the trip at every look
+        String newCountry = c.isEmpty() ? tripCountry(pack) : c;
+        String newHome = h.isEmpty() ? Plus.store().getString(PREF_HOME, "") : h;
+        if ((on || !c.isEmpty() || !h.isEmpty()) && !newHome.isEmpty() && newHome.equals(newCountry)) {
+            return PlusCommands.error("home and the trip country must be different");
+        }
         if (!c.isEmpty()) Plus.store().setString(tripCountryKey(id), c);
         if (!h.isEmpty()) {
             Plus.store().setString(PREF_HOME, h);
