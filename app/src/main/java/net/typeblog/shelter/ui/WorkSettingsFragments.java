@@ -1252,12 +1252,13 @@ public class WorkSettingsFragments {
     // ------------------------------------------------------------------------------------------
     public static class SharingFragment extends Base {
         private void addSyncSwitch(PreferenceCategory category, final String arg, boolean checked,
-                                   int title, int summary, final boolean needsAllFiles) {
+                                   int title, int summary, int summaryShort, int icon, final boolean needsAllFiles) {
             CheckBoxPreference pref = new CheckBoxPreference(requireContext());
             pref.setPersistent(false);
             pref.setTitle(title);
-            pref.setSummary(summary);
-            pref.setIconSpaceReserved(false);
+            pref.getExtras().putInt(EXTRA_TITLE_RES, title);
+            summary(pref, summary, summaryShort);
+            withIcon(this, pref, icon);
             pref.setChecked(checked);
             pref.setOnPreferenceChangeListener((p, value) -> {
                 Bundle args = new Bundle();
@@ -1279,12 +1280,13 @@ public class WorkSettingsFragments {
 
         // One switch for both profiles: this side is changed directly, the work side by command
         private void addEntrySwitch(PreferenceCategory category, final String pref, final String arg,
-                                    boolean defaultValue, int title, int summary) {
+                                    boolean defaultValue, int title, int summary, int summaryShort, int icon) {
             CheckBoxPreference entry = new CheckBoxPreference(requireContext());
             entry.setPersistent(false);
             entry.setTitle(title);
-            entry.setSummary(summary);
-            entry.setIconSpaceReserved(false);
+            entry.getExtras().putInt(EXTRA_TITLE_RES, title);
+            summary(entry, summary, summaryShort);
+            withIcon(this, entry, icon);
             entry.setChecked(net.typeblog.shelter.util.LocalStorageManager.getInstance().getBoolean(pref, defaultValue));
             entry.setOnPreferenceChangeListener((p, value) -> {
                 Bundle args = new Bundle();
@@ -1303,13 +1305,33 @@ public class WorkSettingsFragments {
         }
 
         @Override
+        protected int pageColor() {
+            return R.color.cat_files;
+        }
+
+        @Override
+        protected int pageIcon() {
+            return R.drawable.ic_p_sharing;
+        }
+
+        // The share menus and the clipboard are what people come for; the rest is listed under
+        // "More on this page"
+        @Override
+        protected int[] openSections() {
+            return new int[]{R.string.category_share_menu, R.string.category_clipboard};
+        }
+
+        @Override
         protected void build(PreferenceScreen screen) {
+            hero(screen, R.string.sharing_lead, 0);
+
             // ---- what the screenshot sync also carries ----
             Bundle sync = call(ServiceCommands.GET_SYNC_OPTIONS, null, false);
             if (succeeded(sync)) {
                 PreferenceCategory syncCategory = addCategory(screen, R.string.category_sync);
                 addSyncSwitch(syncCategory, "recordings", sync.getBoolean("recordings"),
-                        R.string.sync_recordings, R.string.sync_recordings_desc, false);
+                        R.string.sync_recordings, R.string.sync_recordings_desc, R.string.sync_recordings_desc_short,
+                        R.drawable.ic_p_screenshot, false);
                 final String[] available = sync.getStringArray("available") == null
                         ? new String[0] : sync.getStringArray("available");
                 final java.util.ArrayList<String> chosen = new java.util.ArrayList<>();
@@ -1348,57 +1370,65 @@ public class WorkSettingsFragments {
                 });
                 folders[0].setSummary(chosen.isEmpty() ? getString(R.string.sync_folders_desc)
                         : String.join(", ", chosen));
+                withIcon(this, folders[0], R.drawable.ic_p_folder_shared);
                 addSyncSwitch(syncCategory, "delete", sync.getBoolean("delete"),
-                        R.string.sync_delete, R.string.sync_delete_desc, !sync.getBoolean("allFiles"));
+                        R.string.sync_delete, R.string.sync_delete_desc, 0, R.drawable.ic_p_delete,
+                        !sync.getBoolean("allFiles"));
 
                 // ---- the other direction ----
                 PreferenceCategory toWork = addCategory(screen, R.string.category_sync_to_work);
-                mToWorkPref = addAction(toWork, R.string.sync_to_work_folders, 0, this::chooseFoldersToWork);
+                mToWorkPref = withIcon(this, addAction(toWork, R.string.sync_to_work_folders, 0, this::chooseFoldersToWork),
+                        R.drawable.ic_p_folder_shared);
                 updateToWorkSummary();
-                addAction(toWork, R.string.copy_folder, R.string.copy_folder_desc, () -> {
-                    try {
-                        expectReturn();
-                        mPickFolder.launch(null);
-                    } catch (RuntimeException e) {
-                        toast(getString(R.string.settings_screen_unavailable));
-                    }
-                });
+                withIcon(this, addAction(toWork, R.string.copy_folder, R.string.copy_folder_desc,
+                        R.string.copy_folder_desc_short, () -> {
+                            try {
+                                expectReturn();
+                                mPickFolder.launch(null);
+                            } catch (RuntimeException e) {
+                                toast(getString(R.string.settings_screen_unavailable));
+                            }
+                        }), R.drawable.ic_p_files);
             }
 
             // ---- Shelter's own entries in share menus ----
             PreferenceCategory entries = addCategory(screen, R.string.category_transfer);
-            addEntrySwitch(entries, Utility.PREF_SHARE_ENTRY, "share", true,
-                    R.string.transfer_share_entry, R.string.transfer_share_entry_desc);
-            addEntrySwitch(entries, Utility.PREF_LINK_ENTRY, "links", false,
-                    R.string.transfer_link_entry, R.string.transfer_link_entry_desc);
+            addEntrySwitch(entries, Utility.PREF_SHARE_ENTRY, "share", true, R.string.transfer_share_entry,
+                    R.string.transfer_share_entry_desc, R.string.transfer_share_entry_desc_short, R.drawable.ic_p_sharing);
+            addEntrySwitch(entries, Utility.PREF_LINK_ENTRY, "links", false, R.string.transfer_link_entry,
+                    R.string.transfer_link_entry_desc, R.string.transfer_link_entry_desc_short, R.drawable.ic_p_link);
 
             PreferenceCategory clipboard = addCategory(screen, R.string.category_clipboard);
-            addPolicy(clipboard, ProfilePolicies.BLOCK_CLIPBOARD_OUT,
-                    R.string.policy_block_clipboard_out, R.string.policy_block_clipboard_out_desc);
+            withIcon(this, addPolicy(clipboard, ProfilePolicies.BLOCK_CLIPBOARD_OUT, R.string.policy_block_clipboard_out,
+                    R.string.policy_block_clipboard_out_desc, R.string.policy_block_clipboard_out_desc_short), R.drawable.ic_p_copy);
 
             PreferenceCategory share = addCategory(screen, R.string.category_share_menu);
-            addPolicy(share, ProfilePolicies.SHARE_WORK_TO_PERSONAL,
-                    R.string.policy_share_work_to_personal, R.string.policy_share_work_to_personal_desc);
-            addPolicy(share, ProfilePolicies.SHARE_PERSONAL_TO_WORK,
-                    R.string.policy_share_personal_to_work, R.string.policy_share_personal_to_work_desc);
+            withIcon(this, addPolicy(share, ProfilePolicies.SHARE_WORK_TO_PERSONAL,
+                    R.string.policy_share_work_to_personal, R.string.policy_share_work_to_personal_desc), R.drawable.ic_p_sharing);
+            withIcon(this, addPolicy(share, ProfilePolicies.SHARE_PERSONAL_TO_WORK, R.string.policy_share_personal_to_work,
+                    R.string.policy_share_personal_to_work_desc, R.string.policy_share_personal_to_work_desc_short),
+                    R.drawable.ic_p_sharing);
 
-            addPolicy(share, ProfilePolicies.PICK_WORK_FROM_PERSONAL,
-                    R.string.policy_pick_work_from_personal, R.string.policy_pick_work_from_personal_desc);
+            withIcon(this, addPolicy(share, ProfilePolicies.PICK_WORK_FROM_PERSONAL, R.string.policy_pick_work_from_personal,
+                    R.string.policy_pick_work_from_personal_desc, R.string.policy_pick_work_from_personal_desc_short),
+                    R.drawable.ic_p_files);
 
             PreferenceCategory links = addCategory(screen, R.string.category_links);
-            addPolicy(links, ProfilePolicies.LINKS_WORK_TO_PERSONAL_WEB,
-                    R.string.policy_links_work_to_personal_web, R.string.policy_links_work_to_personal_web_desc);
-            addPolicy(links, ProfilePolicies.LINKS_WORK_TO_PERSONAL_OTHER,
-                    R.string.policy_links_work_to_personal_other, R.string.policy_links_other_desc);
-            addPolicy(links, ProfilePolicies.LINKS_PERSONAL_TO_WORK_OTHER,
-                    R.string.policy_links_personal_to_work_other, R.string.policy_links_other_desc);
+            withIcon(this, addPolicy(links, ProfilePolicies.LINKS_WORK_TO_PERSONAL_WEB, R.string.policy_links_work_to_personal_web,
+                    R.string.policy_links_work_to_personal_web_desc, R.string.policy_links_work_to_personal_web_desc_short),
+                    R.drawable.ic_p_link);
+            withIcon(this, addPolicy(links, ProfilePolicies.LINKS_WORK_TO_PERSONAL_OTHER,
+                    R.string.policy_links_work_to_personal_other, R.string.policy_links_other_desc), R.drawable.ic_p_link);
+            withIcon(this, addPolicy(links, ProfilePolicies.LINKS_PERSONAL_TO_WORK_OTHER,
+                    R.string.policy_links_personal_to_work_other, R.string.policy_links_other_desc), R.drawable.ic_p_link);
 
             PreferenceCategory other = addCategory(screen, R.string.category_other_sharing);
-            addPolicy(other, ProfilePolicies.BLOCK_CALLER_ID,
-                    R.string.policy_block_caller_id, R.string.policy_block_caller_id_desc);
-            addPolicy(other, ProfilePolicies.ALLOW_BLUETOOTH_SHARING,
-                    R.string.policy_allow_bluetooth_sharing, R.string.policy_allow_bluetooth_sharing_desc);
-            mListenersPref = addAction(other, R.string.listeners_title, 0, this::chooseListeners);
+            withIcon(this, addPolicy(other, ProfilePolicies.BLOCK_CALLER_ID,
+                    R.string.policy_block_caller_id, R.string.policy_block_caller_id_desc), R.drawable.ic_p_contacts);
+            withIcon(this, addPolicy(other, ProfilePolicies.ALLOW_BLUETOOTH_SHARING,
+                    R.string.policy_allow_bluetooth_sharing, R.string.policy_allow_bluetooth_sharing_desc), R.drawable.ic_p_sharing);
+            mListenersPref = withIcon(this, addAction(other, R.string.listeners_title, 0, this::chooseListeners),
+                    R.drawable.ic_p_notifications);
             updateListenersSummary();
         }
 
@@ -1692,28 +1722,49 @@ public class WorkSettingsFragments {
         }
 
         @Override
+        protected int pageColor() {
+            return R.color.cat_exposure;
+        }
+
+        @Override
+        protected int pageIcon() {
+            return R.drawable.ic_p_privacy;
+        }
+
+        // What work apps may use is open; the lockdown switches and the backup are listed under
+        // "More on this page"
+        @Override
+        protected int[] openSections() {
+            return new int[]{R.string.category_work_apps_may};
+        }
+
+        @Override
         protected void build(PreferenceScreen screen) {
+            hero(screen, R.string.privacy_lead, 0);
+
             PreferenceCategory apps = addCategory(screen, R.string.category_work_apps_may);
-            addPolicy(apps, ProfilePolicies.BLOCK_SCREENSHOTS,
-                    R.string.policy_block_screenshots, R.string.policy_block_screenshots_desc);
-            addPolicy(apps, ProfilePolicies.BLOCK_CAMERA,
-                    R.string.policy_block_camera, R.string.policy_block_camera_desc);
-            addPolicy(apps, ProfilePolicies.BLOCK_LOCATION,
-                    R.string.policy_block_location, R.string.policy_block_location_desc);
-            addPolicy(apps, ProfilePolicies.BLOCK_PRINTING,
-                    R.string.policy_block_printing, 0);
-            addPolicy(apps, ProfilePolicies.HIDE_LOCKSCREEN_NOTIFICATIONS,
-                    R.string.policy_hide_lockscreen_notifications, R.string.policy_hide_lockscreen_notifications_desc);
+            withIcon(this, addPolicy(apps, ProfilePolicies.BLOCK_SCREENSHOTS, R.string.policy_block_screenshots,
+                    R.string.policy_block_screenshots_desc, R.string.policy_block_screenshots_desc_short),
+                    R.drawable.ic_p_screenshot);
+            withIcon(this, addPolicy(apps, ProfilePolicies.BLOCK_CAMERA,
+                    R.string.policy_block_camera, R.string.policy_block_camera_desc), WaitingIcons.CAMERA);
+            withIcon(this, addPolicy(apps, ProfilePolicies.BLOCK_LOCATION,
+                    R.string.policy_block_location, R.string.policy_block_location_desc), WaitingIcons.LOCATION);
+            withIcon(this, addPolicy(apps, ProfilePolicies.BLOCK_PRINTING,
+                    R.string.policy_block_printing, 0), R.drawable.ic_p_files);
+            withIcon(this, addPolicy(apps, ProfilePolicies.HIDE_LOCKSCREEN_NOTIFICATIONS,
+                    R.string.policy_hide_lockscreen_notifications, R.string.policy_hide_lockscreen_notifications_desc),
+                    R.drawable.ic_p_notifications);
 
             PreferenceCategory lockdown = addCategory(screen, R.string.category_lockdown);
-            addPolicy(lockdown, ProfilePolicies.BLOCK_ADD_ACCOUNTS,
-                    R.string.policy_block_add_accounts, R.string.policy_block_add_accounts_desc);
-            addPolicy(lockdown, ProfilePolicies.BLOCK_INSTALL_APPS,
-                    R.string.policy_block_install_apps, R.string.policy_block_install_apps_desc);
-            addPolicy(lockdown, ProfilePolicies.BLOCK_UNINSTALL_APPS,
-                    R.string.policy_block_uninstall_apps, R.string.policy_block_uninstall_apps_desc);
-            addPolicy(lockdown, ProfilePolicies.BLOCK_UNKNOWN_SOURCES,
-                    R.string.policy_block_unknown_sources, R.string.policy_block_unknown_sources_desc);
+            withIcon(this, addPolicy(lockdown, ProfilePolicies.BLOCK_ADD_ACCOUNTS,
+                    R.string.policy_block_add_accounts, R.string.policy_block_add_accounts_desc), R.drawable.ic_p_person_off);
+            withIcon(this, addPolicy(lockdown, ProfilePolicies.BLOCK_INSTALL_APPS,
+                    R.string.policy_block_install_apps, R.string.policy_block_install_apps_desc), R.drawable.ic_p_download);
+            withIcon(this, addPolicy(lockdown, ProfilePolicies.BLOCK_UNINSTALL_APPS,
+                    R.string.policy_block_uninstall_apps, R.string.policy_block_uninstall_apps_desc), R.drawable.ic_p_delete);
+            withIcon(this, addPolicy(lockdown, ProfilePolicies.BLOCK_UNKNOWN_SOURCES,
+                    R.string.policy_block_unknown_sources, R.string.policy_block_unknown_sources_desc), R.drawable.ic_p_privacy);
 
             // What happens when an app asks for a permission, for every app of the profile
             final int[] policyValues = new int[]{
@@ -1753,10 +1804,11 @@ public class WorkSettingsFragments {
             for (int i = 0; i < policyValues.length; i++) {
                 if (policyValues[i] == currentPolicy[0]) permissionPolicy[0].setSummary(policyLabels[i]);
             }
+            withIcon(this, permissionPolicy[0], R.drawable.ic_p_privacy);
 
             PreferenceCategory backup = addCategory(screen, R.string.category_backup);
-            addPolicy(backup, ProfilePolicies.BACKUP_SERVICE,
-                    R.string.policy_backup_service, R.string.policy_backup_service_desc);
+            withIcon(this, addPolicy(backup, ProfilePolicies.BACKUP_SERVICE, R.string.policy_backup_service,
+                    R.string.policy_backup_service_desc, R.string.policy_backup_service_desc_short), R.drawable.ic_p_backup);
         }
     }
 
@@ -1772,42 +1824,57 @@ public class WorkSettingsFragments {
         }
 
         @Override
+        protected int pageColor() {
+            return R.color.cat_lock;
+        }
+
+        @Override
+        protected int pageIcon() {
+            return R.drawable.ic_p_lock;
+        }
+
+        @Override
         protected void build(PreferenceScreen screen) {
+            hero(screen, R.string.security_lead, 0);
             Bundle status = call(ServiceCommands.GET_STATUS, null, false);
             if (status != null) mMaxFailed = status.getInt("maxFailedForWipe", 0);
 
             PreferenceCategory lock = addCategory(screen, R.string.category_work_lock);
-            addAction(lock, R.string.security_set_work_lock, R.string.security_set_work_lock_desc,
-                    () -> openWorkSettings("lock"));
-            addAction(lock, R.string.security_lock_now, R.string.security_lock_now_desc, () -> {
+            withIcon(this, addAction(lock, R.string.security_set_work_lock, R.string.security_set_work_lock_desc,
+                    () -> openWorkSettings("lock")), R.drawable.ic_p_lock);
+            withIcon(this, addAction(lock, R.string.security_lock_now, R.string.security_lock_now_desc, () -> {
                 if (succeeded(call(ServiceCommands.LOCK_NOW, null, true))) {
                     toast(getString(R.string.security_locked));
                 }
-            });
-            mWipePref = addAction(lock, R.string.security_wipe_after_failures, 0, this::chooseWipeThreshold);
+            }), R.drawable.ic_p_lock);
+            mWipePref = withIcon(this, addAction(lock, R.string.security_wipe_after_failures, 0, this::chooseWipeThreshold),
+                    R.drawable.ic_p_delete);
             updateWipeSummary();
             // Auto-lock, a stronger work PIN, deep lock and pausing live on the Lock and pause page
-            link(lock, R.string.security_more_lock, R.string.security_more_lock_desc, 0, LockPlusPage.class, 0);
+            link(lock, R.string.security_more_lock, R.string.security_more_lock_desc, R.drawable.ic_p_settings,
+                    LockPlusPage.class, 0);
 
             PreferenceCategory profile = addCategory(screen, R.string.category_profile);
-            addAction(profile, R.string.security_rename_profile, R.string.security_rename_profile_desc,
-                    this::renameProfile);
-            addAction(profile, R.string.rescue, R.string.rescue_desc, this::rescueFiles);
-            addAction(profile, R.string.security_delete_profile, R.string.security_delete_profile_desc,
-                    this::deleteProfile);
+            withIcon(this, addAction(profile, R.string.security_rename_profile, R.string.security_rename_profile_desc,
+                    this::renameProfile), R.drawable.ic_p_work);
+            withIcon(this, addAction(profile, R.string.rescue, R.string.rescue_desc, R.string.rescue_desc_short,
+                    this::rescueFiles), R.drawable.ic_p_files);
+            withIcon(this, addAction(profile, R.string.security_delete_profile, R.string.security_delete_profile_desc,
+                    this::deleteProfile), R.drawable.ic_p_delete);
 
             // ---- Shelter itself (main profile) ----
             PreferenceCategory self = addCategory(screen, R.string.category_shelter_itself);
             addLockSwitch(self, net.typeblog.shelter.util.AppLock.PREF_LOCK_SHELTER,
-                    R.string.app_lock_shelter, R.string.app_lock_shelter_desc);
+                    R.string.app_lock_shelter, R.string.app_lock_shelter_desc, 0);
             addLockSwitch(self, net.typeblog.shelter.util.AppLock.PREF_LOCK_LAUNCH,
-                    R.string.app_lock_launch, R.string.app_lock_launch_desc);
+                    R.string.app_lock_launch, R.string.app_lock_launch_desc, R.string.app_lock_launch_desc_short);
 
             CheckBoxPreference disguise = new CheckBoxPreference(requireContext());
             disguise.setPersistent(false);
             disguise.setTitle(R.string.disguise);
-            disguise.setSummary(R.string.disguise_desc);
-            disguise.setIconSpaceReserved(false);
+            disguise.getExtras().putInt(EXTRA_TITLE_RES, R.string.disguise);
+            summary(disguise, R.string.disguise_desc, R.string.disguise_desc_short);
+            withIcon(this, disguise, R.drawable.ic_p_calculator);
             disguise.setChecked(Utility.isDisguised(requireContext()));
             disguise.setOnPreferenceChangeListener((p, value) -> {
                 try {
@@ -1824,8 +1891,9 @@ public class WorkSettingsFragments {
             mGuardPref = new CheckBoxPreference(requireContext());
             mGuardPref.setPersistent(false);
             mGuardPref.setTitle(R.string.uninstall_guard);
-            mGuardPref.setSummary(R.string.uninstall_guard_desc);
-            mGuardPref.setIconSpaceReserved(false);
+            mGuardPref.getExtras().putInt(EXTRA_TITLE_RES, R.string.uninstall_guard);
+            summary(mGuardPref, R.string.uninstall_guard_desc, R.string.uninstall_guard_desc_short);
+            withIcon(this, mGuardPref, R.drawable.ic_p_privacy);
             mGuardPref.setChecked(isGuardActive());
             mGuardPref.setOnPreferenceChangeListener((p, value) -> {
                 android.content.ComponentName guard = guardComponent();
@@ -1871,12 +1939,14 @@ public class WorkSettingsFragments {
 
         // A switch that is only changed after the phone's own check has passed, so that someone
         // holding the unlocked phone cannot simply switch the lock off
-        private void addLockSwitch(PreferenceCategory category, final String pref, int title, int summary) {
+        private void addLockSwitch(PreferenceCategory category, final String pref, int title, int summary,
+                                   int summaryShort) {
             final CheckBoxPreference lock = new CheckBoxPreference(requireContext());
             lock.setPersistent(false);
             lock.setTitle(title);
-            lock.setSummary(summary);
-            lock.setIconSpaceReserved(false);
+            lock.getExtras().putInt(EXTRA_TITLE_RES, title);
+            summary(lock, summary, summaryShort);
+            withIcon(this, lock, R.drawable.ic_p_lock);
             lock.setChecked(net.typeblog.shelter.util.LocalStorageManager.getInstance().getBoolean(pref, false));
             lock.setOnPreferenceChangeListener((p, value) -> {
                 final boolean enabled = (boolean) value;
@@ -2124,7 +2194,7 @@ public class WorkSettingsFragments {
 
             Preference status = new Preference(requireContext());
             status.setPersistent(false);
-            status.setIconSpaceReserved(false);
+            withIcon(this, status, R.drawable.ic_p_privacy);
             status.setSelectable(false);
             boolean personalVpn = false;
             try {
@@ -2156,7 +2226,7 @@ public class WorkSettingsFragments {
             mBlockAllPref.getExtras().putInt(EXTRA_TITLE_RES, R.string.net_block_all);
             summary(mBlockAllPref, R.string.net_block_all_desc, R.string.net_block_all_desc_short);
             retitle(mBlockAllPref, R.string.net_block_all_short);
-            mBlockAllPref.setIconSpaceReserved(false);
+            withIcon(this, mBlockAllPref, R.drawable.ic_p_network);
             mBlockAllPref.setChecked(mBlockMode == 2);
             mBlockAllPref.setOnPreferenceChangeListener((p, value) -> {
                 int mode = (boolean) value ? 2 : (mBlocked.isEmpty() ? 0 : 1);
@@ -2168,7 +2238,8 @@ public class WorkSettingsFragments {
             });
             internet.addPreference(mBlockAllPref);
 
-            mBlockListPref = addAction(internet, R.string.net_block_apps, 0, this::chooseBlockedApps);
+            mBlockListPref = withIcon(this, addAction(internet, R.string.net_block_apps, 0, this::chooseBlockedApps),
+                    R.drawable.ic_p_apps);
             retitle(mBlockListPref, R.string.net_block_apps_short);
             if (ShortText.pickRes(requireContext(), R.string.net_block_apps_desc_short, R.string.net_block_apps_desc)
                     != R.string.net_block_apps_desc) {
@@ -2176,26 +2247,31 @@ public class WorkSettingsFragments {
             }
             updateBlockSummary();
 
-            addAction(internet, R.string.net_data_usage, R.string.net_data_usage_desc, this::showDataUsage);
+            withIcon(this, addAction(internet, R.string.net_data_usage, R.string.net_data_usage_desc, this::showDataUsage),
+                    R.drawable.ic_p_stats);
 
             // ---- VPN ----
             PreferenceCategory vpn = addCategory(screen, R.string.category_vpn);
+            // Its own symbol under "More on this page" (the warning row has none of its own)
+            vpn.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_privacy);
             if (mVpnWarning) warning(vpn, getString(R.string.net_vpn_warning));
-            mVpnPref = addAction(vpn, R.string.network_always_on_vpn, 0, this::chooseVpn);
+            mVpnPref = withIcon(this, addAction(vpn, R.string.network_always_on_vpn, 0, this::chooseVpn),
+                    R.drawable.ic_p_privacy);
             retitle(mVpnPref, R.string.network_always_on_vpn_short);
-            retitle(addAction(vpn, R.string.vpn_helper, R.string.vpn_helper_desc, R.string.vpn_helper_desc_short,
-                    this::vpnHelper), R.string.vpn_helper_short);
-            addAction(vpn, R.string.network_vpn_settings, R.string.network_vpn_settings_desc,
-                    () -> openWorkSettings("vpn"));
+            retitle(withIcon(this, addAction(vpn, R.string.vpn_helper, R.string.vpn_helper_desc, R.string.vpn_helper_desc_short,
+                    this::vpnHelper), R.drawable.ic_p_privacy), R.string.vpn_helper_short);
+            withIcon(this, addAction(vpn, R.string.network_vpn_settings, R.string.network_vpn_settings_desc,
+                    () -> openWorkSettings("vpn")), R.drawable.ic_p_settings);
             updateVpnSummary();
 
             PreferenceCategory certs = addCategory(screen, R.string.category_certificates);
-            addAction(certs, R.string.network_install_ca, R.string.network_install_ca_desc,
+            certs.getExtras().putInt(EXTRA_ICON, WaitingIcons.KEY);
+            withIcon(this, addAction(certs, R.string.network_install_ca, R.string.network_install_ca_desc,
                     () -> {
                         expectReturn();
                         mPickCert.launch(new String[]{"*/*"});
-                    });
-            mCertPref = addAction(certs, R.string.network_installed_ca, 0, this::showCerts);
+                    }), WaitingIcons.KEY);
+            mCertPref = withIcon(this, addAction(certs, R.string.network_installed_ca, 0, this::showCerts), WaitingIcons.KEY);
             updateCertSummary();
 
             updateHero();
@@ -2471,7 +2547,11 @@ public class WorkSettingsFragments {
             Bundle result = call(ServiceCommands.LIST_VPN_APPS, null, false);
             String current = result != null ? result.getString("current") : null;
             if (result != null && result.getBoolean("blockActive")) {
-                mVpnPref.setSummary(R.string.network_always_on_vpn_block);
+                // Shelter holds the slot: say whether for its ad filter or its internet block
+                Bundle block = call(ServiceCommands.GET_NET_BLOCK, null, false);
+                String own = block == null ? "" : block.getString("shelterVpn", "");
+                mVpnPref.setSummary(BlockVpnService.UP_FILTER.equals(own)
+                        ? R.string.network_always_on_vpn_filter : R.string.network_always_on_vpn_block);
             } else if (current == null) {
                 mVpnPref.setSummary(R.string.network_always_on_vpn_off);
             } else {
@@ -2532,7 +2612,8 @@ public class WorkSettingsFragments {
             Bundle result = call(ServiceCommands.LIST_CA_CERTS, null, false);
             ArrayList<String> subjects = result != null ? result.getStringArrayList("subjects") : null;
             int count = subjects != null ? subjects.size() : 0;
-            mCertPref.setSummary(getResources().getQuantityString(R.plurals.network_ca_count, count, count));
+            mCertPref.setSummary(count == 0 ? getString(R.string.network_ca_none)
+                    : getResources().getQuantityString(R.plurals.network_ca_count, count, count));
         }
 
         private void showCerts() {
