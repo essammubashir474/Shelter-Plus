@@ -122,8 +122,10 @@ public class LifePage extends PlusPage {
                     mDriverCount, mDriverCount) : getString(R.string.life_driver_status_none);
         }
         if (section == R.string.life_kit) {
-            return mKitName != null ? getString(R.string.life_kit_active, BidiFormatter.getInstance().unicodeWrap(mKitName))
-                    : getString(R.string.life_kit_status_none);
+            if (mKitName == null) return getString(R.string.life_kit_status_none);
+            // A kit without a name: its row's summary (how many apps) says enough
+            return mKitName.isEmpty() ? null
+                    : getString(R.string.life_kit_active, BidiFormatter.getInstance().unicodeWrap(mKitName));
         }
         if (section == R.string.life_games) return getString(R.string.life_games_status);
         if (section == R.string.life_families) return getString(R.string.life_families_status);
