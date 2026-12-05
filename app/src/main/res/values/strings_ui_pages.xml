@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus, "make it simple": the new texts of the Modes, Focus, Untrusted apps (quarantine),
+     permissions, trackers, Two accounts and Files pages.
+     The older, longer texts stay in their own files and are still shown where this language has
+     no translation of the new one yet. Each text has a length budget for translators: "max N" is
+     the most characters that fit. "hero" is the card at the top of a page; "status" is the bold
+     line on it. -->
+<resources>
+    <!-- ==== Modes ==== -->
+    <!-- max 90: hero of the Modes page, what the page is for -->
+    <string name="modes_lead">Groups of work apps you switch on together, like Work or Weekend.</string>
+    <!-- max 40: hero status. %1$s: the name of the mode that is on -->
+    <string name="modes_status_now">Now: %1$s</string>
+    <!-- max 40: hero status -->
+    <string name="modes_status_none">No mode on</string>
+    <!-- max 14: hero button; switches to another mode -->
+    <string name="modes_hero_switch">Switch</string>
+    <!-- max 20: put before the details of the mode that is on now, in the list of modes -->
+    <string name="modes_on_now">On now</string>
+    <!-- max 14: choice tile and current state when no mode is on -->
+    <string name="modes_none_tile">No mode</string>
+    <!-- max 70 -->
+    <string name="modes_current_desc_short">Switch to another mode, or to none</string>
+    <!-- max 32 -->
+    <string name="modes_private_space_short">Modes or Private Space?</string>
+    <!-- max 40: title of the window that deletes a mode. %1$s: its name -->
+    <string name="modes_delete_title">Delete %1$s?</string>
+    <!-- max 160 -->
+    <string name="modes_delete_body">Its apps stay as they are now.</string>
+    <!-- max 14: last tile when making a new mode; you then type a name -->
+    <string name="modes_preset_other_tile">Other…</string>
+    <!-- max 30: in the details of a mode -->
+    <string name="modes_kids_on_short">Kids mode</string>
+
+    <!-- ==== Focus and screen time ==== -->
+    <!-- max 90 -->
+    <string name="focus_lead">Spend less time on apps that pull you in.</string>
+    <!-- max 40: hero status. %1$s: a time of day -->
+    <string name="focus_status_until">Focus until %1$s</string>
+    <!-- max 14: hero button; ends the focus session -->
+    <string name="focus_hero_stop">Stop</string>
+    <!-- max 14: hero button -->
+    <string name="focus_hero_start">Start focus</string>
+    <!-- max 40: hero status -->
+    <plurals name="focus_status_limits">
+        <item quantity="one">%d app with a daily limit</item>
+        <item quantity="other">%d apps with a daily limit</item>
+    </plurals>
+    <!-- max 40: hero status -->
+    <string name="focus_status_none">No focus session</string>
+    <!-- max 70 -->
+    <string name="focus_session_stop_desc_short">Ends it now and gives your apps back</string>
+    <!-- max 70: an app with a daily limit. %1$s: the limit, %2$s: the time used today (like "1 h 30 min") -->
+    <string name="focus_limit_state">%2$s of %1$s used today</string>
+    <!-- max 70: the same with extra time given for today. %3$s: the extra time -->
+    <string name="focus_limit_state_extra">%2$s of %1$s used · %3$s extra</string>
+    <!-- max 70 -->
+    <string name="focus_limit_state_out">Used up today · paused until midnight</string>
+    <!-- max 70: an app with a limit on opens. %1$d: opened today, %2$d: allowed today -->
+    <plurals name="focus_opens_state">
+        <item quantity="one">%1$d of %2$d open used today</item>
+        <item quantity="other">%1$d of %2$d opens used today</item>
+    </plurals>
+    <!-- max 70: the same with extra opens given for today. %3$d: the extra opens -->
+    <plurals name="focus_opens_state_extra">
+        <item quantity="one">%1$d of %2$d open used · %3$d extra</item>
+        <item quantity="other">%1$d of %2$d opens used · %3$d extra</item>
+    </plurals>
+    <!-- max 70 -->
+    <string name="focus_opens_state_out">No opens left today · paused until midnight</string>
+    <!-- max 40: state of the "Opens per day" section in the list of the page's other sections -->
+    <plurals name="focus_opens_status">
+        <item quantity="one">%d app with a limit on opens</item>
+        <item quantity="other">%d apps with a limit on opens</item>
+    </plurals>
+    <!-- max 40: state of the Bedtime section. %1$s: freeze time, %2$s: unfreeze time -->
+    <string name="focus_bed_status">Every night %1$s–%2$s</string>
+    <!-- max 32 -->
+    <string name="focus_bedtime_times_short">Freeze and unfreeze times</string>
+    <!-- max 32 -->
+    <string name="focus_calendar_mode_short">Mode during meetings</string>
+    <!-- max 32: section title -->
+    <string name="life_p_short">Personal apps</string>
+    <!-- max 50: state of the "Looking back" section -->
+    <string name="focus_back_status">Time per app, weekly report, clean-up</string>
+
+    <!-- ==== Untrusted apps (quarantine) ==== -->
+    <!-- max 90 -->
+    <string name="quarantine_lead">Keep an app you must have away from your contacts, photos and location.</string>
+    <!-- max 40: hero status -->
+    <plurals name="quarantine_status_n">
+        <item quantity="one">%d app in quarantine</item>
+        <item quantity="other">%d apps in quarantine</item>
+    </plurals>
+    <!-- max 40: hero status -->
+    <string name="quarantine_status_none">No apps in quarantine yet</string>
+    <!-- max 14: hero button; puts an app in quarantine -->
+    <string name="quarantine_hero_add">Add an app</string>
+    <!-- max 70: under the name of each app in quarantine -->
+    <string name="quarantine_app_short">Walled off</string>
+    <!-- max 70 -->
+    <string name="quarantine_add_desc_short">Refuses its permissions and freezes it when you leave it</string>
+    <!-- max 32 -->
+    <string name="quarantine_fg_net_short">Internet only while open</string>
+    <!-- max 32 -->
+    <string name="quarantine_incognito_short">Wipe its data when you leave it</string>
+    <!-- max 14: choice tile; the app is never removed by itself -->
+    <string name="quarantine_disposable_keep_tile">No date</string>
+    <!-- max 32 -->
+    <string name="policy_block_outgoing_calls_short">Block outgoing calls</string>
+    <!-- max 70 -->
+    <string name="quarantine_strict_desc_short">New work apps start with camera, mic, location and contacts refused</string>
+    <!-- max 70 -->
+    <string name="quarantine_strip_location_desc_short">Photos sent to work or personal apps lose their location</string>
+    <!-- max 40: state of the "Switches for every work app" section. %d: switches that are on -->
+    <plurals name="quarantine_switches_status">
+        <item quantity="one">Strict start on · %d refused</item>
+        <item quantity="other">Strict start on · %d refused</item>
+    </plurals>
+    <!-- max 40: state of the "Walls for single apps" section -->
+    <plurals name="quarantine_walls_status">
+        <item quantity="one">%d app has a wall</item>
+        <item quantity="other">%d apps have a wall</item>
+    </plurals>
+    <!-- max 32: row that opens the camera and location switches -->
+    <string name="quarantine_link_camera">Camera and location</string>
+    <!-- max 70 -->
+    <string name="quarantine_link_camera_desc">Their switches are in Work profile settings</string>
+
+    <!-- ==== What work apps may use (permissions) ==== -->
+    <!-- max 90 -->
+    <string name="permissions_lead">What each work app may use. Tap an app to refuse something.</string>
+    <!-- max 40: hero status -->
+    <plurals name="permissions_status_n">
+        <item quantity="one">%d work app</item>
+        <item quantity="other">%d work apps</item>
+    </plurals>
+
+    <!-- ==== Trackers in work apps ==== -->
+    <!-- max 90 -->
+    <string name="trackers_lead">Ad and analytics code found inside your work apps.</string>
+    <!-- max 40: hero status -->
+    <plurals name="trackers_status_apps">
+        <item quantity="one">%d app has trackers</item>
+        <item quantity="other">%d apps have trackers</item>
+    </plurals>
+    <!-- max 40: hero status -->
+    <string name="trackers_status_none">No known trackers found</string>
+    <!-- max 70 -->
+    <string name="trackers_do_internet_desc">Cuts its internet while it is in the background</string>
+    <!-- max 32 -->
+    <string name="trackers_do_filter">Block ads and trackers</string>
+    <!-- max 70 -->
+    <string name="trackers_do_filter_desc">Work apps can no longer reach ad and tracker servers</string>
+
+    <!-- ==== Two accounts ==== -->
+    <!-- max 90 -->
+    <string name="dual_lead">Use a second account of an app, like a second WhatsApp.</string>
+    <!-- max 40: hero status. %1$s: an app name, like WhatsApp -->
+    <string name="dual_status_ready">%1$s is in the work profile</string>
+    <!-- max 40: hero status -->
+    <string name="dual_status_none">Not set up yet</string>
+    <!-- max 14: hero button; copies WhatsApp into the work profile -->
+    <string name="dual_hero_copy">Copy WhatsApp</string>
+    <!-- max 40: state of the WhatsApp section when WhatsApp is not installed -->
+    <string name="dual_whatsapp_status_missing">WhatsApp is not on this phone</string>
+    <!-- max 32: a step. %1$s: WhatsApp or WhatsApp Business -->
+    <string name="dual_step_clone_short">Put %1$s in the work profile</string>
+    <!-- max 32: a step that is done. %1$s: WhatsApp or WhatsApp Business -->
+    <string name="dual_step_done_short">%1$s is in the work profile</string>
+    <!-- max 32: a step -->
+    <string name="dual_step_verify_short">Verify the second number</string>
+    <!-- max 32: a step -->
+    <string name="dual_step_notify_short">Allow its notifications</string>
+    <!-- max 70 -->
+    <string name="dual_step_clone_desc_short">Copies it into the work profile. Your personal one stays as it is.</string>
+    <!-- max 70 -->
+    <string name="dual_step_verify_desc_short">Type the code WhatsApp sends, or let Shelter copy it for you</string>
+    <!-- max 70 -->
+    <string name="dual_step_notify_desc_short">Allow them when it asks, so messages arrive on time</string>
+    <!-- max 70 -->
+    <string name="dual_code_relay_desc_short">Shows a Copy button when a code arrives in your personal apps</string>
+    <!-- max 40: state of the "Ready-made sets" section -->
+    <plurals name="dual_sets_status_n">
+        <item quantity="one">%d app can be added</item>
+        <item quantity="other">%d apps can be added</item>
+    </plurals>
+    <!-- max 40: state of the "Telling the two copies apart" section -->
+    <plurals name="dual_labels_status_n">
+        <item quantity="one">%d copy has a name</item>
+        <item quantity="other">%d copies have a name</item>
+    </plurals>
+    <!-- max 40: state of the "Bank and UPI apps that check the SIM" section -->
+    <plurals name="dual_sim_status_n">
+        <item quantity="one">%d app asks to send SMS</item>
+        <item quantity="other">%d apps ask to send SMS</item>
+    </plurals>
+    <!-- max 32: row that opens the named shortcuts on the Power tools page -->
+    <string name="dual_link_shortcut">Shortcut with its own name</string>
+    <!-- max 70 -->
+    <string name="dual_link_shortcut_desc">A home-screen icon for the work copy, with a name you choose</string>
+    <!-- max 32: row that opens the contacts section of Life helpers -->
+    <string name="dual_link_contacts">Contacts for the second WhatsApp</string>
+    <!-- max 70 -->
+    <string name="dual_link_contacts_desc">Choose which people the work copy can see</string>
+    <!-- max 32: row that opens App care -->
+    <string name="dual_link_keep">Keep it running</string>
+    <!-- max 70 -->
+    <string name="dual_link_keep_desc">So Android does not stop the work copy in the background</string>
+    <!-- max 32 -->
+    <string name="life_sim_links_short">Send SMS from personal Messages</string>
+    <!-- max 70 -->
+    <string name="life_sim_links_desc_short">Their SMS opens in your personal Messages app, sent from the SIM</string>
+    <!-- max 70 -->
+    <string name="life_number_guide_desc_short">Ways to get a number for the second account</string>
+
+    <!-- ==== Files ==== -->
+    <!-- max 40: state of the "Bigger moves" section -->
+    <string name="files_move_status">Copy or move many folders at once</string>
+    <!-- max 32 -->
+    <string name="files_copy_many_short">Copy folders to the work profile</string>
+    <!-- max 32 -->
+    <string name="files_move_many_short">Move folders to the work profile</string>
+    <!-- max 32 -->
+    <string name="files_nomedia_short">Hide copies from the gallery</string>
+    <!-- max 32 -->
+    <string name="files_downloads_shortcut_short">Work downloads on home screen</string>
+    <!-- max 70 -->
+    <string name="files_copy_many_desc_short">Pick folders one by one; each keeps its place in the work profile</string>
+    <!-- max 70 -->
+    <string name="files_move_many_desc_short">Like copying, but the originals are removed once they are copied</string>
+    <!-- max 70 -->
+    <string name="files_nomedia_desc_short">Gallery apps in the work profile skip the copied folders</string>
+    <!-- max 70: under "Sharing between profiles", a row that opens that page -->
+    <string name="files_link_sharing_desc">Send to work or personal, File Shuttle, copying a folder in</string>
+    <!-- max 32: row that opens Lock and security, where all work files can be copied out -->
+    <string name="files_link_rescue">Copy all work files out</string>
+    <!-- max 70 -->
+    <string name="files_link_rescue_desc">Pictures, downloads and other files, to your personal storage</string>
+</resources>
