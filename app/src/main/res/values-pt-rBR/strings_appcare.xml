@@ -21,7 +21,7 @@
 
     <!-- janela de atualização -->
     <string name="appcare_updates">Atualizações para apps suspensos</string>
-    <string name="appcare_uw_toggle">Janela de atualização toda noite</string>
+    <string name="appcare_uw_toggle">Atualizações noturnas para apps suspensos</string>
     <string name="appcare_uw_off">As lojas de apps ignoram apps suspensos, então eles nunca recebem atualizações. Isto os reativa por um tempo à noite e depois os suspende de novo.</string>
     <string name="appcare_uw_when">%1$s por %2$s</string>
     <string name="appcare_uw_cond_both">no Wi-Fi e carregando</string>
@@ -31,12 +31,12 @@
     <string name="appcare_uw_time">Horário e duração</string>
     <string name="appcare_uw_length">Por quanto tempo?</string>
     <string name="appcare_uw_wifi">Só no Wi-Fi</string>
-    <string name="appcare_uw_wifi_desc">Ou outra rede que não seja limitada. Se ela faltar, o Shelter verifica de novo a cada 15 minutos por 3 horas.</string>
+    <string name="appcare_uw_wifi_desc">Ou outra rede que não cobre por GB. Se não houver, o Shelter verifica de novo a cada 15 minutos por 3 horas.</string>
     <string name="appcare_uw_charging">Só enquanto carrega</string>
-    <string name="appcare_uw_quiet">Mantê-los pausados enquanto acordados</string>
-    <string name="appcare_uw_quiet_desc">Eles não podem ser abertos e ficam em silêncio enquanto a janela está aberta. Desative isto se a sua loja de apps não atualiza apps pausados.</string>
+    <string name="appcare_uw_quiet">Mantê-los fechados enquanto atualizam</string>
+    <string name="appcare_uw_quiet_desc">Eles não podem ser abertos e ficam em silêncio enquanto estão acordados para atualizar. Desative isto se a sua loja de apps não atualiza apps pausados.</string>
     <string name="appcare_uw_skip">Deixar estes suspensos</string>
-    <string name="appcare_uw_open_now">Abrir a janela agora</string>
+    <string name="appcare_uw_open_now">Acordá-los agora para atualizar</string>
     <plurals name="appcare_uw_open_now_desc">
         <item quantity="one">Acorda %d app suspenso pelo seu tempo de atualização, para você atualizar na sua loja de apps</item>
         <item quantity="many">Acorda %d apps suspensos pelo seu tempo de atualização, para você atualizá-los na sua loja de apps</item>
@@ -47,11 +47,11 @@
         <item quantity="many">%1$d apps estão acordados até %2$s. Abra sua loja de apps no perfil de trabalho para atualizá-los agora, ou deixe a loja atualizá-los sozinha.</item>
         <item quantity="other">%1$d apps estão acordados até %2$s. Abra sua loja de apps no perfil de trabalho para atualizá-los agora, ou deixe a loja atualizá-los sozinha.</item>
     </plurals>
-    <string name="appcare_uw_is_open_none">Aberta até %1$s</string>
+    <string name="appcare_uw_is_open_none">Acordados para atualizar até %1$s</string>
     <plurals name="appcare_uw_is_open">
-        <item quantity="one">Aberta até %1$s (%2$d app acordado)</item>
-        <item quantity="many">Aberta até %1$s (%2$d apps acordados)</item>
-        <item quantity="other">Aberta até %1$s (%2$d apps acordados)</item>
+        <item quantity="one">Acordado para atualizar até %1$s (%2$d app)</item>
+        <item quantity="many">Acordados para atualizar até %1$s (%2$d apps)</item>
+        <item quantity="other">Acordados para atualizar até %1$s (%2$d apps)</item>
     </plurals>
     <string name="appcare_uw_close_now_desc">Toque para suspendê-los de novo agora</string>
     <plurals name="appcare_uw_still_awake">
@@ -60,26 +60,27 @@
         <item quantity="other">%1$d apps estão em uso agora. O Shelter os suspende em 10 minutos.</item>
     </plurals>
     <string name="appcare_uw_nothing">Nenhum app suspenso para acordar.</string>
-    <string name="appcare_uw_notify_title">Janela de atualização aberta</string>
+    <string name="appcare_uw_notify_title">Os apps suspensos estão acordados para atualizar</string>
     <plurals name="appcare_uw_notify_text">
         <item quantity="one">%1$d app de trabalho suspenso pode ser atualizado até %2$s; depois ele é suspenso de novo.</item>
         <item quantity="many">%1$d apps de trabalho suspensos podem ser atualizados até %2$s; depois eles são suspensos de novo.</item>
         <item quantity="other">%1$d apps de trabalho suspensos podem ser atualizados até %2$s; depois eles são suspensos de novo.</item>
     </plurals>
     <string name="appcare_uw_close_now">Suspendê-los agora</string>
-    <string name="appcare_uw_last_opened">Última janela (%1$s): aberta.</string>
-    <string name="appcare_uw_last_closed">Última janela (%1$s): fechada.</string>
-    <string name="appcare_uw_last_wifi">Última janela (%1$s): pulada, não havia Wi-Fi.</string>
-    <string name="appcare_uw_last_charging">Última janela (%1$s): pulada, o celular não estava carregando.</string>
-    <string name="appcare_uw_last_nothing">Última janela (%1$s): nada estava suspenso.</string>
-    <string name="appcare_uw_last_restart">Última janela (%1$s): pulada, o celular reiniciou enquanto esperava o Wi-Fi ou o carregamento.</string>
-    <string name="appcare_uw_note">Quando um app é de fato atualizado depende da loja: o Google Play procura atualizações mais ou menos uma vez por dia; F-Droid, Aurora e Obtainium seguem o próprio ritmo. Uma janela mais longa pega mais atualizações.</string>
+    <string name="appcare_uw_last_opened">Última atualização: começou %1$s</string>
+    <string name="appcare_uw_last_closed">Última atualização: terminou %1$s</string>
+    <string name="appcare_uw_last_wifi">Última atualização: pulada %1$s, não havia Wi-Fi</string>
+    <string name="appcare_uw_last_charging">Última atualização: pulada %1$s, o celular não estava carregando</string>
+    <string name="appcare_uw_last_nothing">Última atualização (%1$s): nada estava suspenso</string>
+    <string name="appcare_uw_last_restart">Última atualização: pulada %1$s, o celular reiniciou enquanto esperava o Wi-Fi ou o carregamento</string>
+    <string name="appcare_uw_note">Quando um app é de fato atualizado depende da loja: o Google Play procura atualizações mais ou menos uma vez por dia; F-Droid, Aurora e Obtainium seguem o próprio ritmo. Mais tempo pega mais atualizações.</string>
 
     <!-- limpeza -->
     <string name="appcare_clean">Limpar este perfil</string>
     <string name="appcare_clean_hide">Ocultar extras pré-instalados</string>
     <string name="appcare_clean_hide_desc">O Android copia alguns apps da %1$s e do Google para um perfil novo. Oculte os que não fazem falta lá. Nada é excluído.</string>
     <string name="appcare_clean_hide_desc_google">O Android copia alguns apps do Google para um perfil novo. Oculte os que não fazem falta lá. Nada é excluído.</string>
+    <string name="appcare_clean_hide_desc_short">Oculta apps extras que o Android pôs no perfil. Nada é apagado</string>
     <string name="appcare_clean_choose">Ocultar no perfil de trabalho (%1$s)</string>
     <string name="appcare_clean_suggested">%1$s · sugerido</string>
     <string name="appcare_clean_hide_button">Ocultar</string>
@@ -140,7 +141,7 @@
     <string name="appcare_bg_restricted">Restrito: só enquanto eu uso</string>
     <string name="appcare_bg_unrestricted">Sem restrições: sem limites de bateria. Uma cópia pessoal do mesmo app também fica assim.</string>
     <string name="appcare_bg_unrestricted_list">Sem restrições pelo Shelter: %1$s</string>
-    <string name="appcare_bucket">Grupo de espera de um app</string>
+    <string name="appcare_bucket">Com que frequência um app pode rodar em segundo plano</string>
     <string name="appcare_bucket_desc">Com que frequência o Android deixa o app rodar em segundo plano. O Android sobe o app de grupo quando você o abre, e o desce com o tempo. Android 9 ou mais recente.</string>
     <string name="appcare_bucket_active">Ativo: como se eu estivesse usando agora</string>
     <string name="appcare_bucket_working_set">Conjunto de trabalho: usado com frequência</string>
@@ -148,15 +149,16 @@
     <string name="appcare_bucket_rare">Raro: quase não usado, bem limitado</string>
     <string name="appcare_bucket_restricted">Restrito: o mais limitado (Android 11 ou mais recente)</string>
     <string name="appcare_bucket_too_old">Isto precisa do Android 9 ou mais recente, e do Android 11 ou mais recente para o grupo restrito.</string>
+    <string name="appcare_bucket_kept_alive">%1$s está em \"Manter ativos\", então o Android o deixa rodar quando quiser. Primeiro tire-o de \"Manter ativos\".</string>
     <string name="appcare_stop_all">Parar todos os apps de trabalho</string>
-    <string name="appcare_stop_all_desc">Força a parada dos apps que você colocou no perfil de trabalho, exceto os da lista Manter ativos. Shizuku.</string>
+    <string name="appcare_stop_all_desc">Fecha os apps que você colocou no perfil de trabalho, exceto os de \"Manter ativos\". Precisa do Shizuku.</string>
     <plurals name="appcare_stop_confirm">
-        <item quantity="one">Parar %1$d app de trabalho agora?\n\n%2$s\n\nEle fica parado até você abri-lo de novo: até lá, não recebe mensagens e não faz nada em segundo plano. Os apps da lista Manter ativos continuam rodando.</item>
-        <item quantity="many">Parar %1$d apps de trabalho agora?\n\n%2$s\n\nEles ficam parados até você abri-los de novo: até lá, não recebem mensagens e não fazem nada em segundo plano. Os apps da lista Manter ativos continuam rodando.</item>
-        <item quantity="other">Parar %1$d apps de trabalho agora?\n\n%2$s\n\nEles ficam parados até você abri-los de novo: até lá, não recebem mensagens e não fazem nada em segundo plano. Os apps da lista Manter ativos continuam rodando.</item>
+        <item quantity="one">Parar %1$d app de trabalho agora?\n\n%2$s\n\nEle fica parado até você abri-lo de novo: até lá, não recebe mensagens e não faz nada em segundo plano. Os apps de \"Manter ativos\" continuam rodando.</item>
+        <item quantity="many">Parar %1$d apps de trabalho agora?\n\n%2$s\n\nEles ficam parados até você abri-los de novo: até lá, não recebem mensagens e não fazem nada em segundo plano. Os apps de \"Manter ativos\" continuam rodando.</item>
+        <item quantity="other">Parar %1$d apps de trabalho agora?\n\n%2$s\n\nEles ficam parados até você abri-los de novo: até lá, não recebem mensagens e não fazem nada em segundo plano. Os apps de \"Manter ativos\" continuam rodando.</item>
     </plurals>
     <string name="appcare_stop_go">Parar</string>
-    <string name="appcare_stop_none">Não há apps de trabalho para parar. Apps suspensos não rodam, e os apps da lista Manter ativos não são mexidos.</string>
+    <string name="appcare_stop_none">Não há apps de trabalho para parar. Apps suspensos não rodam, e os apps de \"Manter ativos\" não são mexidos.</string>
     <plurals name="appcare_stopped">
         <item quantity="one">%d app de trabalho parado</item>
         <item quantity="many">%d apps de trabalho parados</item>
@@ -165,9 +167,9 @@
     <string name="appcare_bg_restrict_many">Restringir vários apps</string>
     <string name="appcare_bg_restrict_many_desc">Apps restritos só rodam enquanto você os usa; as mensagens deles podem chegar atrasadas</string>
     <string name="appcare_wakelocks">Impedir que um app mantenha o celular acordado</string>
-    <string name="appcare_wakelocks_desc">Bloqueia os wake locks dele</string>
-    <string name="appcare_wakelocks_allow">Wake locks permitidos</string>
-    <string name="appcare_wakelocks_block">Wake locks bloqueados</string>
+    <string name="appcare_wakelocks_desc">Ele não pode mais manter o celular acordado</string>
+    <string name="appcare_wakelocks_allow">Pode manter o celular acordado</string>
+    <string name="appcare_wakelocks_block">Não pode manter o celular acordado</string>
     <string name="appcare_battery_use">Ver o uso da bateria</string>
     <string name="appcare_battery_use_desc">A página de bateria do Android, que também lista os apps de trabalho</string>
 
@@ -178,7 +180,7 @@
     <string name="appcare_tpl_perms">Recusar permissões</string>
     <string name="appcare_tpl_fgnet">Internet só enquanto aberto</string>
     <string name="appcare_tpl_fgnet_desc">Sem internet em segundo plano</string>
-    <string name="appcare_tpl_quarantine">Quarentena</string>
+    <string name="appcare_tpl_quarantine">Tratar como não confiável</string>
     <string name="appcare_tpl_quarantine_desc">Recusa câmera, microfone, localização, contatos e mais, corta a internet em segundo plano e suspende o app assim que você sai dele</string>
     <string name="appcare_tpl_freeze">Suspender ao sair</string>
     <string name="appcare_tpl_freeze_none">Nenhuma regra</string>
@@ -194,7 +196,7 @@
         <item quantity="many">%d apps esperando a conexão</item>
         <item quantity="other">%d apps esperando a conexão</item>
     </plurals>
-    <string name="appcare_tpl_group_needs_link">Os grupos de apps ficam no lado pessoal. Apps novos chegam ao grupo deles pela conexão que \"Sincronizar capturas de tela do trabalho\" mantém aberta. Enquanto essa opção estiver desativada, o Shelter guarda os apps e os adiciona quando ela for ativada.</string>
+    <string name="appcare_tpl_group_needs_link">Os grupos de apps ficam no lado pessoal. Apps novos chegam ao grupo deles pela conexão que \"Copiar capturas de tela do trabalho\" mantém aberta. Enquanto essa opção estiver desativada, o Shelter guarda os apps e os adiciona quando ela for ativada.</string>
     <string name="appcare_tpl_apply">Aplicar a um app agora</string>
     <string name="appcare_tpl_apply_desc">Para um app que já está no perfil</string>
     <string name="appcare_tpl_empty">O modelo está vazio: escolha algumas configurações primeiro</string>
@@ -202,13 +204,15 @@
 
     <!-- correções -->
     <string name="appcare_fix">Correções para apps teimosos</string>
-    <string name="appcare_fix_intro">Correções com um toque para apps que se comportam mal em um perfil de trabalho.</string>
+    <string name="appcare_fix_intro">Correções com um toque para apps que se comportam mal em um perfil de trabalho. Alguns apps falham quando passam uma tarefa para um app pessoal: coloque no perfil o app do próprio celular para essa tarefa.</string>
+    <string name="appcare_fix_status">Correções rápidas para apps teimosos</string>
     <string name="appcare_fix_camera">Tirar fotos em apps de trabalho</string>
     <string name="appcare_fix_gallery">Escolher fotos em apps de trabalho</string>
     <string name="appcare_fix_browser">Abrir links de apps de trabalho</string>
     <string name="appcare_fix_dialer">Ligar para um número a partir de apps de trabalho</string>
     <string name="appcare_fix_inside">Tudo certo: um app dentro do perfil faz isso</string>
     <string name="appcare_fix_personal">Repassado para o lado pessoal, o que alguns apps não aguentam. Toque para adicionar ao perfil o app do próprio celular.</string>
+    <string name="appcare_fix_personal_short">Abre um app pessoal. Toque para adicionar um aqui</string>
     <string name="appcare_fix_none">Nenhum app no perfil faz isso. Toque para adicionar o app do próprio celular.</string>
     <string name="appcare_fix_not_found">O celular não tem um app para isso que possa ir para o perfil.</string>
     <string name="appcare_fix_play">Apps que precisam do Google Play</string>
@@ -225,8 +229,9 @@
     <string name="appcare_fix_bank_copies">Cópias desativadas: %1$s</string>
     <string name="appcare_copy_exists">Este app já está instalado e ativado no perfil pessoal, então não há nada para corrigir desse jeito.</string>
     <string name="appcare_fix_payment">Pagar por aproximação com um app de trabalho</string>
-    <string name="appcare_fix_payment_desc">Ativa o módulo de pagamento do Shelter no lado pessoal, para que o Android deixe você escolher uma carteira de trabalho em Pagamentos por aproximação, e abre essa página</string>
-    <string name="appcare_fix_payment_on">O módulo de pagamento está ativado. Toque para abrir Pagamentos por aproximação.</string>
+    <string name="appcare_fix_payment_desc">Ativa o assistente de pagamento por aproximação do Shelter no lado pessoal, para que o Android deixe você escolher uma carteira de trabalho em Pagamentos por aproximação, e abre essa página</string>
+    <string name="appcare_fix_payment_desc_short">Permite escolher uma carteira de trabalho para pagar por aproximação</string>
+    <string name="appcare_fix_payment_on">Pronto. Toque para abrir Pagamentos por aproximação.</string>
 
     <!-- antes de clonar -->
     <string name="appcare_clone">Antes de clonar</string>
@@ -260,17 +265,17 @@
     <string name="appcare_lead">Mantenha os apps de trabalho atualizados, em ordem e leves na bateria.</string>
     <string name="appcare_status_window">Atualizações às %1$s</string>
     <string name="appcare_status_off">Atualizações noturnas: desativadas</string>
-    <string name="appcare_status_open">Janela de atualização até %1$s</string>
-    <string name="appcare_uw_off_short">Desativado: as lojas de apps ignoram apps suspensos</string>
-    <string name="appcare_uw_wifi_desc_short">Ou outra rede não limitada; o Shelter espera até 3 horas</string>
-    <string name="appcare_uw_quiet_desc_short">Ficam fechados e em silêncio enquanto a janela está aberta</string>
+    <string name="appcare_status_open">Atualizando até %1$s</string>
+    <string name="appcare_uw_off_short">Desativado: apps suspensos não recebem atualizações</string>
+    <string name="appcare_uw_wifi_desc_short">Ou outra rede que não cobre por GB; o Shelter espera até 3 horas</string>
+    <string name="appcare_uw_quiet_desc_short">Ficam fechados e em silêncio enquanto atualizam</string>
     <string name="appcare_keep_background_desc_short">Bateria \"Sem restrições\" do Android. Precisa do Shizuku</string>
     <string name="appcare_move_short">Mover um app pré-instalado</string>
     <string name="appcare_move_desc_short">Roda no perfil de trabalho e desativa o pessoal</string>
     <string name="appcare_google_desc_short">Google desativado no lado pessoal, ativado no perfil de trabalho</string>
-    <string name="appcare_wakelocks_short">Não manter o celular acordado</string>
-    <string name="appcare_bucket_desc_short">Com que frequência o Android o deixa rodar em segundo plano</string>
-    <string name="appcare_stop_all_desc_short">Força a parada dos apps de trabalho, exceto a lista Manter ativos</string>
+    <string name="appcare_wakelocks_short">Fazer um app deixar o celular dormir</string>
+    <string name="appcare_bucket_desc_short">Escolha um app e depois um grupo, de Ativo a Restrito</string>
+    <string name="appcare_stop_all_desc_short">Fecha todos os apps de trabalho, exceto os que você mantém ativos</string>
     <string name="appcare_tpl_toggle_desc_short">Apps de trabalho novos recebem estas configurações na hora</string>
     <string name="appcare_tpl_quarantine_desc_short">Sem câmera, localização nem contatos, e suspenso ao sair dele</string>
     <string name="appcare_tpl_mute_desc_short">As notificações dele somem assim que chegam</string>
@@ -294,11 +299,13 @@
     <string name="apps_status_none">Nenhum app no perfil de trabalho ainda</string>
     <string name="apps_hero_new">Copiar agora</string>
     <string name="apps_new_found_short">Novos desde a última vez</string>
-    <string name="appcare_entry_desc_short">Atualizações, limpeza, bateria e correções para apps teimosos</string>
+    <string name="appcare_entry_desc_short">Também mantém apps ativos e corrige apps teimosos</string>
     <string name="apps_ask_new_desc_short">Oferece copiar cada app pessoal novo para o perfil de trabalho</string>
     <string name="apps_from_link_desc_short">Abre no navegador de trabalho, para o download ir parar lá</string>
-    <string name="apps_updates_downloads_desc_short">APKs mais novos em Download para apps só do perfil de trabalho</string>
-    <string name="apps_rebuild_file_desc_short">De uma lista salva pelo Shelter ou pelo Switcher</string>
+    <string name="apps_updates_downloads_desc_short">Arquivos de app mais novos em Download, de apps só de trabalho</string>
+    <string name="apps_rebuild_file_desc_short">Uma lista salva pelo Shelter ou pelo app Shelter Plus Switcher</string>
+    <string name="apps_defaults_status">Navegador, e-mail e mapas</string>
+    <string name="apps_rebuild_status">Copiar apps de uma lista salva</string>
     <plurals name="apps_stores_status_n">
         <item quantity="one">%d no perfil de trabalho</item>
         <item quantity="many">%d no perfil de trabalho</item>
