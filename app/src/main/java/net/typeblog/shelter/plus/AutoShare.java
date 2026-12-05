@@ -105,11 +105,32 @@ public final class AutoShare {
                     conditions.put((not ? "!" : "") + s);
                 }
                 d.put("conditions", conditions);
-                return code(encode("rule", d), r.trigger + " -> " + action);
+                return code(encode("rule", d), ruleTitle(context, r));
             }
             return PlusCommands.error("kind must be mode or rule (folders: main.setupExport)");
         } catch (JSONException e) {
             return PlusCommands.error(e.toString());
+        }
+    }
+
+    // The rule as the Rules page shows it: When the phone starts charging: switch to the mode "Work"
+    private static String ruleTitle(Context context, Rules.Rule r) {
+        try {
+            Bundle b = new Bundle();
+            b.putString("trigger", r.trigger);
+            b.putString("arg", r.arg == null ? "" : r.arg);
+            b.putInt("minute", r.minute);
+            b.putString("action", r.action);
+            ArrayList<Bundle> modes = new ArrayList<>();
+            for (Modes.Mode m : Modes.all()) {
+                Bundle mb = new Bundle();
+                mb.putString("id", m.id);
+                mb.putString("name", m.name);
+                modes.add(mb);
+            }
+            return net.typeblog.shelter.ui.RulesPage.ruleTitle(context, b, modes, pkg -> Plus.label(context, pkg));
+        } catch (RuntimeException e) {
+            return r.trigger + ": " + r.action;
         }
     }
 
@@ -250,8 +271,23 @@ public final class AutoShare {
         JSONArray apps = d.optJSONArray("apps");
         String[] pkgs = new String[apps == null ? 0 : apps.length()];
         for (int i = 0; i < pkgs.length; i++) pkgs[i] = apps.optString(i);
-        Bundle r = AutoFolders.put(null, d.optString("name", "?"), pkgs, null);
-        if (r.getBoolean("ok")) r.putString("kind", "folder");
+        // A name that is taken gets " 2" (" 3"...), as an imported mode does
+        String name = d.optString("name", "?").trim();
+        if (name.isEmpty()) name = "?";
+        Set<String> names = new HashSet<>();
+        names.add(context.getString(net.typeblog.shelter.R.string.auto_folder_all).toLowerCase(java.util.Locale.ROOT));
+        JSONArray folders = AutoFolders.folders();
+        for (int i = 0; i < folders.length(); i++) {
+            JSONObject f = folders.optJSONObject(i);
+            if (f != null) names.add(f.optString("name").trim().toLowerCase(java.util.Locale.ROOT));
+        }
+        String unique = name;
+        for (int i = 2; names.contains(unique.toLowerCase(java.util.Locale.ROOT)); i++) unique = name + " " + i;
+        Bundle r = AutoFolders.put(null, unique, pkgs, null);
+        if (r.getBoolean("ok")) {
+            r.putString("kind", "folder");
+            r.putString("name", unique);
+        }
         return r;
     }
 }

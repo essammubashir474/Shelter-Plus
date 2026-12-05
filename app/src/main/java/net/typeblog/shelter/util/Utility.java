@@ -611,6 +611,13 @@ public class Utility {
     }
 
     public static void createLauncherShortcut(Context context, Intent launchIntent, Icon icon, String id, String label) {
+        createLauncherShortcut(context, launchIntent, icon, id, label, null);
+    }
+
+    // onPinned: sent by Android once the home screen app has added the shortcut (not when the
+    // user cancels), for example ShortcutKeeper.whenPinned. null: no answer needed.
+    public static void createLauncherShortcut(Context context, Intent launchIntent, Icon icon, String id, String label,
+                                              android.content.IntentSender onPinned) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             ShortcutManager shortcutManager = context.getSystemService(ShortcutManager.class);
 
@@ -621,9 +628,11 @@ public class Utility {
                         .setShortLabel(label)
                         .setLongLabel(label)
                         .build();
-                Intent addIntent = shortcutManager.createShortcutResultIntent(info);
-                shortcutManager.requestPinShortcut(info,
-                        PendingIntent.getBroadcast(context, 0, addIntent, PendingIntent.FLAG_IMMUTABLE).getIntentSender());
+                if (onPinned == null) {
+                    Intent addIntent = shortcutManager.createShortcutResultIntent(info);
+                    onPinned = PendingIntent.getBroadcast(context, 0, addIntent, PendingIntent.FLAG_IMMUTABLE).getIntentSender();
+                }
+                shortcutManager.requestPinShortcut(info, onPinned);
             } else {
                 // TODO: Maybe implement this for launchers without pin shortcut support?
                 // TODO: Should be the same with the fallback for Android < O

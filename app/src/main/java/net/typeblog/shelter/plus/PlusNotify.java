@@ -88,6 +88,19 @@ public final class PlusNotify {
         }
     }
 
+    // Like post, but a tap does not take it away: for a notification whose tap asks for
+    // something that may be refused or cancelled (more time), so it can be tapped again. Cancel
+    // it yourself when it is done.
+    public static void postKept(Context context, int id, String title, String text, PendingIntent tap) {
+        try {
+            Notification.Builder b = builder(context, title, text).setAutoCancel(false);
+            if (tap != null) b.setContentIntent(tap);
+            manager(context).notify(id, b.build());
+        } catch (RuntimeException e) {
+            // As above
+        }
+    }
+
     public static void postWithAction(Context context, int id, String title, String text, String action,
                                       PendingIntent pi, long timeout) {
         try {

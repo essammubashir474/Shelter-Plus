@@ -300,10 +300,10 @@ public final class AutoFolders {
                 .setIntent(ShortcutKeeper.launchIntent(context, pkg, null))
                 .build();
         try {
-            boolean ok = ShortcutManagerCompat.requestPinShortcut(context, info, null);
-            // Remembered with the others, so it can be put back if the launcher loses it
-            if (ok) ShortcutKeeper.remember(id, pkg, label, null);
-            return ok;
+            // Remembered with the others, so it can be put back if the launcher loses it: only
+            // once the launcher has added it (the user may cancel)
+            return ShortcutManagerCompat.requestPinShortcut(context, info,
+                    ShortcutKeeper.whenPinned(context, id, pkg, label, null));
         } catch (RuntimeException e) {
             DebugLog.e("Shortcut: could not pin", e);
             return false;

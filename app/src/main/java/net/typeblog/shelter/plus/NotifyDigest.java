@@ -204,12 +204,18 @@ public final class NotifyDigest {
 
     // ---- delivery ----
 
+    // The summary comes a little after the delivery time: Android brings the held notifications
+    // back at that very moment, and while one is on its way back it is neither snoozed nor shown,
+    // so a summary at the same moment would leave it out (deliver counts only those still there)
+    private static final long SUMMARY_AFTER = 15_000L;
+
     static void schedule(Context context) {
         android.app.PendingIntent pi = Plus.alarmIntent(context, ACTION, null, 0x5e1d);
-        long at = next(System.currentTimeMillis());
+        // Counted from a moment ago: a delivery time that has just passed still gets its summary
+        long at = next(System.currentTimeMillis() - SUMMARY_AFTER);
         // Also while switched off, as long as notifications are still held: their summary
         if ((on() || Plus.getObject(PREF_HELD).length() > 0) && at > 0) {
-            Plus.setAlarm(context, at, pi);
+            Plus.setAlarm(context, at + SUMMARY_AFTER, pi);
         } else {
             Plus.cancelAlarm(context, pi);
         }
@@ -220,11 +226,15 @@ public final class NotifyDigest {
     static synchronized void deliver(Context context) {
         long now = System.currentTimeMillis();
         JSONObject held = Plus.getObject(PREF_HELD);
+        // An app may take a held notification away while it waits (Shelter is not told): count
+        // only the ones Android still has, shown or still snoozed. null: cannot tell, count all.
+        java.util.Set<String> present = WorkNotificationService.presentKeys();
         Map<String, Integer> byApp = new LinkedHashMap<>();
         int total = 0;
         Iterator<String> keys = held.keys();
         while (keys.hasNext()) {
-            JSONObject o = held.optJSONObject(keys.next());
+            String key = keys.next();
+            JSONObject o = held.optJSONObject(key);
             if (o == null || o.optBoolean("c")) continue;
             long back = o.optLong("r");
             // Due now, or due earlier and not summed up yet (the phone was off at that time)
@@ -234,6 +244,7 @@ public final class NotifyDigest {
             } catch (org.json.JSONException e) {
                 // Counted twice at worst
             }
+            if (present != null && !present.contains(key)) continue;
             String l = o.optString("l", o.optString("p"));
             Integer before = byApp.get(l);
             byApp.put(l, before == null ? 1 : before + 1);

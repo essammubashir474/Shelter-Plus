@@ -211,7 +211,9 @@ Returns: `allowed`, `refused` (lists of permission names). Access: delete or exp
 
 Returns: `label`, `frozen`, `paused`, `autoFreeze` (Shelter's automation may freeze it), `limited`
 (has a daily limit), `internetOnlyOpen`, `location`, `wantsBackgroundLocation`,
-`backgroundLocation`, `notifications`, `batteryUnrestricted`. Access: normal.
+`backgroundLocation`, `wantsNotifications` (the app asks for notifications; always true before
+Android 13), `notifications` (allowed; also true when `wantsNotifications` is false, because
+there is nothing to allow), `batteryUnrestricted`. Access: normal.
 
     am start ... --es command plus.driverCheck --es package com.ubercab.driver
 
@@ -219,7 +221,7 @@ Returns: `label`, `frozen`, `paused`, `autoFreeze` (Shelter's automation may fre
 
 Does what the profile owner can for a driver app: unfreezes and unpauses it, sets "never freeze
 automatically", lifts Shelter's daily limits on it, gives it background internet and allows its
-notifications. Location "all the time" stays the user's to switch on. The battery exemption needs
+notifications (if it asks for them). Location "all the time" stays the user's to switch on. The battery exemption needs
 Shizuku: `main.driverBattery` (Shelter's page does both when Shizuku is running).
 
 | Argument | Type | Required | Meaning |
@@ -454,6 +456,11 @@ of `main.personalLimits`. Access: main side, normal.
 The assisted space blocks apps from unknown sources and screenshots or screen sharing of work apps.
 Installing and updating from the Play Store stays allowed, because Android's "no installing" also
 stops every update, and banking apps that cannot update stop working.
+
+Set up from the Life page, it also switches on big icons and simple view on Shelter's own screens
+(those that were off). Turning it off on the Life page switches those two back off; ones that were
+already on before the set-up stay on. After `plus.assistedOff` this happens the next time the Life
+page is opened. `plus.assistedOn` and `plus.assistedOff` themselves do not change Shelter's look.
 
 ### plus.assisted
 

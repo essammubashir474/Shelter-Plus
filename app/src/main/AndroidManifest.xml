@@ -325,6 +325,11 @@
             </intent-filter>
         </receiver>
 
+        <!-- The home screen app added a shortcut Shelter asked for (only Shelter's own
+             PendingIntent reaches it) -->
+        <receiver android:name=".receivers.ShortcutPinnedReceiver"
+            android:exported="false" />
+
         <!-- Quick Settings tiles -->
         <service android:name=".services.Tiles$FreezeAll"
             android:label="@string/freeze_all"

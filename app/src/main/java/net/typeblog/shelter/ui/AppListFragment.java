@@ -1295,8 +1295,8 @@ public class AppListFragment extends BaseFragment {
             record.id = "shelter-" + app.getPackageName();
             record.packageName = app.getPackageName();
             record.label = app.getLabel();
+            // Remembered by ShortcutKeeper once the launcher has added it (not if cancelled)
             records.add(record);
-            net.typeblog.shelter.util.ShortcutKeeper.remember(record.id, record.packageName, record.label, null);
         }
         // The icons come from the work profile; fetch the ones that are not at hand yet
         final int[] waiting = new int[]{0};
@@ -1350,16 +1350,16 @@ public class AppListFragment extends BaseFragment {
         }
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
-        // Remembered, with its icon, so that it can be put back if the launcher loses it
-        net.typeblog.shelter.util.ShortcutKeeper.remember(id, app.getPackageName(), app.getLabel(),
-                launchIntent.getStringExtra("linkedPackages"));
+        // Its icon is kept, so that it can be put back if the launcher loses it
         if (!net.typeblog.shelter.util.WidgetData.hasIcon(getContext(), app.getPackageName())) {
             net.typeblog.shelter.util.WidgetData.saveIcon(getContext(), app.getPackageName(), icon);
         }
 
-        // Then tell the launcher to add the shortcut
+        // Then tell the launcher to add the shortcut. It is remembered (ShortcutKeeper) only
+        // when the launcher has added it, not when the user cancels.
         Utility.createLauncherShortcut(getContext(), launchIntent,
                 Icon.createWithBitmap(Utility.badgeWorkIcon(getContext(), icon)), id,
-                app.getLabel());
+                app.getLabel(), net.typeblog.shelter.util.ShortcutKeeper.whenPinned(getContext(), id,
+                        app.getPackageName(), app.getLabel(), launchIntent.getStringExtra("linkedPackages")));
     }
 }

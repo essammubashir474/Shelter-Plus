@@ -486,7 +486,12 @@ public class LifePage extends PlusPage {
         b.append(line(!c.getBoolean("autoFreeze"), R.string.life_driver_no_autofreeze, R.string.life_driver_autofreeze)).append('\n');
         b.append(line(!c.getBoolean("limited"), R.string.life_driver_no_limit, R.string.life_driver_limit)).append('\n');
         b.append(line(!c.getBoolean("internetOnlyOpen"), R.string.life_driver_net, R.string.life_driver_no_net)).append('\n');
-        b.append(line(c.getBoolean("notifications"), R.string.life_driver_notifications, R.string.life_driver_no_notifications)).append('\n');
+        if (c.getBoolean("wantsNotifications", true)) {
+            b.append(line(c.getBoolean("notifications"), R.string.life_driver_notifications, R.string.life_driver_no_notifications)).append('\n');
+        } else {
+            // It does not ask for notifications: nothing to allow
+            b.append("✓ ").append(getString(R.string.life_driver_notifications_unused)).append('\n');
+        }
         if (c.getBoolean("wantsBackgroundLocation")) {
             b.append(line(c.getBoolean("backgroundLocation"), R.string.life_driver_location_always,
                     c.getBoolean("location") ? R.string.life_driver_location_open : R.string.life_driver_no_location)).append('\n');
@@ -919,14 +924,45 @@ public class LifePage extends PlusPage {
 
     // ---- assisted space for older relatives (idea 68) ----
 
+    // What the assisted space's set-up switched on in Shelter's own look (main profile), so that
+    // turning it off switches back only those, not ones the user had on before. Not "plus_": state,
+    // not a setting, so it stays out of backups.
+    private static final String PREF_ASSISTED_SET_GRID = "life_assisted_set_grid";
+    private static final String PREF_ASSISTED_SET_SIMPLE = "life_assisted_set_simple";
+
+    private static void assistedLookOn() {
+        LocalStorageManager storage = LocalStorageManager.getInstance();
+        if (!ListStyle.grid()) {
+            storage.setBoolean(ListStyle.PREF_GRID, true);
+            storage.setBoolean(PREF_ASSISTED_SET_GRID, true);
+        }
+        if (!ListStyle.simple()) {
+            ListStyle.setSimple(true);
+            storage.setBoolean(PREF_ASSISTED_SET_SIMPLE, true);
+        }
+    }
+
+    private static void assistedLookOff() {
+        LocalStorageManager storage = LocalStorageManager.getInstance();
+        if (storage.getBoolean(PREF_ASSISTED_SET_GRID, false)) storage.setBoolean(ListStyle.PREF_GRID, false);
+        if (storage.getBoolean(PREF_ASSISTED_SET_SIMPLE, false)) ListStyle.setSimple(false);
+        storage.remove(PREF_ASSISTED_SET_GRID);
+        storage.remove(PREF_ASSISTED_SET_SIMPLE);
+    }
+
     private void buildAssisted(PreferenceCategory assisted) {
         Bundle a = workQuiet(FeatLife.ASSISTED, null);
         boolean on = a != null && a.getBoolean("on");
+        // Turned off elsewhere (plus.assistedOff): the look its set-up switched on goes back too
+        if (a != null && !on) assistedLookOff();
         if (on) {
             item(assisted, R.string.life_assisted_on, R.string.life_assisted_on_desc, R.drawable.ic_p_privacy, () ->
                     confirm(getString(R.string.life_assisted_off), getString(R.string.life_assisted_off_confirm),
                             getString(R.string.life_assisted_off), () -> withLock(getString(R.string.life_assisted_off), () -> {
-                                work(FeatLife.ASSISTED_OFF, null);
+                                Bundle r = work(FeatLife.ASSISTED_OFF, null);
+                                // Off for good (nothing left that could not be lifted): big icons
+                                // and simple view go back to how they were before the set-up
+                                if (r != null && !r.getBoolean("on")) assistedLookOff();
                                 refresh();
                             })));
             // A lock was switched off elsewhere since (the Security page): offer it again
@@ -942,9 +978,9 @@ public class LifePage extends PlusPage {
                     confirm(getString(R.string.life_assisted_setup), getString(R.string.life_assisted_confirm),
                             getString(R.string.life_assisted_turn_on), () -> {
                                 Bundle r = work(FeatLife.ASSISTED_ON, null);
-                                // Big icons and fewer cards on Shelter's own screens
-                                LocalStorageManager.getInstance().setBoolean(ListStyle.PREF_GRID, true);
-                                ListStyle.setSimple(true);
+                                // Big icons and fewer cards on Shelter's own screens (once the
+                                // work profile has it on: turning it off undoes them)
+                                if (r != null && r.getBoolean("on")) assistedLookOn();
                                 if (r != null && r.getBoolean("ok")) toast(getString(R.string.life_assisted_done));
                                 refresh();
                             }));

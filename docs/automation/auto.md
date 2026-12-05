@@ -385,7 +385,7 @@ Asks the home screen app for a shortcut that unfreezes and opens a work app, wit
 | `label` | text | no | The name on the home screen; default: the app's name. |
 | `color` | text | no | `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `grey`, `#RRGGBB` (the `#` may be left out), or `none` (default: the app's own icon). Always read as text, so `012345` stays a colour. |
 
-**Returns:** nothing extra; an error if the home screen app cannot add shortcuts. **Access:** main side.
+**Returns:** nothing extra; an error if the home screen app cannot add shortcuts. `ok` means the home screen app was asked; it may still ask the user, who can cancel. Shelter remembers the shortcut (to offer it back if the home screen loses it) only once the home screen app has really added it. **Access:** main side.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.shortcut --es package com.whatsapp --es label "WhatsApp Shop" --es color orange
@@ -429,7 +429,7 @@ A mode, a rule or a work folder as a code `SHELTER-SETUP:1:…` (Shelter's scree
 | `kind` | text | yes | `mode` or `rule`. |
 | `id` | text | yes | The mode or rule (a mode may also be given by `name`). |
 
-**Returns:** `code` (text), `title` (text); for a mode also `filtersLeftOut` (boolean: the mode changes app settings, and they are not in the code). **Access:** normal.
+**Returns:** `code` (text), `title` (text: for a mode its name; for a rule the line the Rules page shows, in the phone's language, for example `When the phone starts charging: switch to the mode "Work"`); for a mode also `filtersLeftOut` (boolean: the mode changes app settings, and they are not in the code). **Access:** normal.
 A mode's code holds its apps, schedule, kids mode and phone settings. Its app settings can hold accounts or server addresses, so codes made for automation apps never contain them; only Shelter's own screen can put them in, after asking the user.
 
 ```sh
@@ -475,7 +475,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 |---|---|---|---|
 | `code` | text | yes | A folder code. |
 
-**Returns:** `kind` (`folder`), `id`. **Access:** main side.
+**Returns:** `kind` (`folder`), `id`, `name` (the new folder's name: when a folder of that name is already there, ` 2`, ` 3`... is added, as for an imported mode). **Access:** main side.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.setupImport --es code "SHELTER-SETUP:1:eyJraW5kIjoi..."

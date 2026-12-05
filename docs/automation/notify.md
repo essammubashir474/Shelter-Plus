@@ -141,7 +141,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ## Notification digest
 
-Notifications of the chosen work apps are snoozed by Android (kept untouched, with their buttons) until the next delivery time; then they all come back and Shelter adds one quiet summary in the work profile. Calls, alarms, reminders, events, navigation, progress and ongoing notifications never wait, nor does anything that matches the break-through list. A notification that is already waiting comes back at the delivery time that was set when it arrived, even if the times change or the digest is switched off.
+Notifications of the chosen work apps are snoozed by Android (kept untouched, with their buttons) until the next delivery time; then they all come back and Shelter adds one quiet summary in the work profile. Calls, alarms, reminders, events, navigation, progress and ongoing notifications never wait, nor does anything that matches the break-through list. A notification that is already waiting comes back at the delivery time that was set when it arrived, even if the times change or the digest is switched off. The summary (and the `notify_digest` event) comes about 15 seconds after the delivery time and counts only the notifications that are still there: one its app took away while it waited is left out.
 
 A notification reader only learns about a notification after Android has already played its sound, vibrated and shown it on top, so each notification may still alert once before it is put away. To keep an app fully quiet, set its notification categories to "Silent" in its notification settings inside the work profile (the Notifications page has a row for that: "Make an app silent too").
 
@@ -400,6 +400,6 @@ All three start in the work profile and need the link.
 
 | `event` | When | Extras |
 |---|---|---|
-| `notify_digest` | A delivery time came and held notifications came back. | `count` (whole number), `apps` (text: app names, comma-joined) |
+| `notify_digest` | A delivery time came and held notifications came back (sent about 15 seconds after the delivery time). Not sent when none is left (the apps took them all away while they waited). | `count` (whole number: only notifications that are still there; ones their app took away while they waited are not counted), `apps` (text: app names, comma-joined) |
 | `notify_auto_replied` | The after-hours answer was sent to a chat. | `package` (text), `label` (text: the app's name) |
 | `notify_break_through` | A notification of a muted app, or of an app in the digest, came through because of the break-through list. | `package`, `label` |

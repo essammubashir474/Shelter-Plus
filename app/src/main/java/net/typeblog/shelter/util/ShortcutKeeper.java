@@ -1,17 +1,21 @@
 package net.typeblog.shelter.util;
 
+import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentSender;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Icon;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
 import net.typeblog.shelter.R;
+import net.typeblog.shelter.receivers.ShortcutPinnedReceiver;
 import net.typeblog.shelter.ui.DummyActivity;
 
 import org.json.JSONArray;
@@ -88,6 +92,41 @@ public class ShortcutKeeper {
         record.linked = linked;
         records.add(record);
         save(records);
+    }
+
+    // ---- remembered only once the home screen app has added it ----
+    // The launcher asks the user first, and the user may cancel. So a shortcut is remembered when
+    // Android reports that it was pinned (requestPinShortcut's result), not when it is asked for;
+    // otherwise a cancelled one would later show as "missing" and be offered to be put back.
+
+    private static final String EXTRA_ID = "id", EXTRA_PACKAGE = "package", EXTRA_LABEL = "label",
+            EXTRA_LINKED = "linked";
+
+    // What to pass to requestPinShortcut as its result: remembers the shortcut when it is pinned.
+    // null before Android 8 (no such answer there; then it is remembered at once).
+    public static IntentSender whenPinned(Context context, String id, String packageName, String label, String linked) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            remember(id, packageName, label, linked);
+            return null;
+        }
+        Intent intent = new Intent(context, ShortcutPinnedReceiver.class)
+                // One PendingIntent per shortcut: the data tells them apart
+                .setData(Uri.fromParts("shelter-shortcut", id, null))
+                .putExtra(EXTRA_ID, id)
+                .putExtra(EXTRA_PACKAGE, packageName)
+                .putExtra(EXTRA_LABEL, label);
+        if (linked != null) intent.putExtra(EXTRA_LINKED, linked);
+        return PendingIntent.getBroadcast(context, id.hashCode(), intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE).getIntentSender();
+    }
+
+    // ShortcutPinnedReceiver: the home screen app added it
+    public static void onPinned(Intent intent) {
+        String id = intent.getStringExtra(EXTRA_ID), pkg = intent.getStringExtra(EXTRA_PACKAGE);
+        if (id == null || pkg == null) return;
+        String label = intent.getStringExtra(EXTRA_LABEL);
+        remember(id, pkg, label == null ? pkg : label, intent.getStringExtra(EXTRA_LINKED));
+        DebugLog.d("Shortcut " + id + " was added to the home screen");
     }
 
     public static void forget(List<Record> gone) {
@@ -175,8 +214,10 @@ public class ShortcutKeeper {
         Icon shortcutIcon = icon != null
                 ? Icon.createWithBitmap(Utility.badgeWorkIcon(context, icon))
                 : Icon.createWithResource(context, R.mipmap.ic_freeze);
+        // Remembered when the launcher adds it (a new one; one put back is remembered already)
         Utility.createLauncherShortcut(context, launchIntent(context, record.packageName, record.linked),
-                shortcutIcon, record.id, record.label);
+                shortcutIcon, record.id, record.label,
+                whenPinned(context, record.id, record.packageName, record.label, record.linked));
         sHandler.removeCallbacks(sNoPrompt);
         sHandler.postDelayed(sNoPrompt, 2500);
     }

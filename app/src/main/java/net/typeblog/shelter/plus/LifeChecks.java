@@ -161,7 +161,12 @@ public final class LifeChecks {
         r.putBoolean("wantsBackgroundLocation", wantsBackground);
         r.putBoolean("backgroundLocation", wantsBackground
                 && granted(pm, pkg, Manifest.permission.ACCESS_BACKGROUND_LOCATION));
-        r.putBoolean("notifications", Build.VERSION.SDK_INT < 33
+        // An app that does not ask for notifications (Android 13 and later) has nothing to allow:
+        // fine, and nothing Shelter or the user could change
+        boolean wantsNotifications = Build.VERSION.SDK_INT < 33
+                || requests(info, Manifest.permission.POST_NOTIFICATIONS);
+        r.putBoolean("wantsNotifications", wantsNotifications);
+        r.putBoolean("notifications", Build.VERSION.SDK_INT < 33 || !wantsNotifications
                 || granted(pm, pkg, Manifest.permission.POST_NOTIFICATIONS));
         PowerManager power = context.getSystemService(PowerManager.class);
         r.putBoolean("batteryUnrestricted", power != null && power.isIgnoringBatteryOptimizations(pkg));
@@ -184,7 +189,7 @@ public final class LifeChecks {
         if (check.getBoolean("internetOnlyOpen")) Quarantine.setInSet(context, Quarantine.PREF_FG_NET, pkg, false);
         // Never frozen by Shelter's automation (screen off, leaving the app, focus sessions)
         if (check.getBoolean("autoFreeze")) FreezeAutomation.setRule(context, pkg, FreezeAutomation.RULE_NEVER);
-        if (Build.VERSION.SDK_INT >= 33) {
+        if (Build.VERSION.SDK_INT >= 33 && check.getBoolean("wantsNotifications")) {
             try {
                 Plus.dpm(context).setPermissionGrantState(Plus.admin(context), pkg,
                         Manifest.permission.POST_NOTIFICATIONS, DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED);

@@ -19,7 +19,8 @@ import java.util.List;
 // came from. Android keeps separate sounds for the work profile ("Work profile sounds" in the
 // sound settings of Pixels and other phones close to Android); many phones hide that screen.
 // Shelter sets them directly, which needs "Modify system settings" for the Shelter of the work
-// profile. Setting one ends "Use personal profile sounds" for the work profile.
+// profile. Setting one ends "Use personal profile sounds" for the work profile on most Android
+// versions; some (Android 16) ignore the new sound until the user switches that off.
 public final class NotifySound {
     private NotifySound() {
     }
