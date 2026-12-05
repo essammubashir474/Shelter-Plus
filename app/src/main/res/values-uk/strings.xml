@@ -15,6 +15,7 @@
     <string name="setup_wizard_compatibility_text">Shelter Plus використовує робочий профіль, вбудований в Android. Найкраще він працює на телефонах, де Android залишили як є, наприклад на Pixel.\n\nДеякі виробники телефонів змінюють Android. Тоді щось може не працювати, і Shelter Plus не зможе цього виправити. Якщо щось не працює, будь ласка, напишіть нам.</string>
     <string name="setup_wizard_ready">Можна починати</string>
     <string name="setup_wizard_ready_text">Зараз Shelter Plus створить робочий профіль. Це може тривати хвилину.\n\nНа Android 7 спершу вимкніть «Не турбувати». Наприкінці потрібно буде торкнутися сповіщення.\n\nТоркніться «Далі», щоб почати.</string>
+    <string name="setup_wizard_ready_text_now">Зараз Shelter Plus створить робочий профіль. Це може тривати хвилину.\n\nТоркніться «Далі», щоб почати.</string>
     <string name="setup_wizard_please_wait">Зачекайте…</string>
     <string name="setup_wizard_please_wait_text">Налаштовуємо робочий профіль. Це може тривати хвилину.</string>
     <string name="setup_wizard_failed">Не вдалося налаштувати</string>

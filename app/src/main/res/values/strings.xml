@@ -16,6 +16,8 @@
     <string name="setup_wizard_compatibility_text">Shelter Plus uses the work profile that is built into Android. It works best on phones that keep Android as it is, such as Pixel phones.\n\nSome phone makers change Android. Then some things may not work, and Shelter Plus cannot fix that. If something does not work, please tell us.</string>
     <string name="setup_wizard_ready">Ready to start</string>
     <string name="setup_wizard_ready_text">Shelter Plus will now create the work profile. This can take a minute.\n\nOn Android 7, turn off Do Not Disturb first. At the end you need to tap a notification.\n\nTap Next to start.</string>
+    <!-- max 160: the same without the Android 7 paragraph: shown on Android 8 and later, where no notification has to be tapped -->
+    <string name="setup_wizard_ready_text_now">Shelter Plus will now create the work profile. This can take a minute.\n\nTap Next to start.</string>
     <string name="setup_wizard_please_wait">Please wait…</string>
     <string name="setup_wizard_please_wait_text">Setting up the work profile. This can take a minute.</string>
     <string name="setup_wizard_failed">The set-up did not work</string>

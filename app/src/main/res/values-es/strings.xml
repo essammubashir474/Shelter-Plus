@@ -37,6 +37,7 @@
     <string name="setup_wizard_please_wait_text">Configurando el perfil de trabajo. Puede tardar un minuto.</string>
     <string name="setup_wizard_failed">La configuración no funcionó</string>
     <string name="setup_wizard_ready_text">Shelter Plus va a crear ahora el perfil de trabajo. Puede tardar un minuto.\n\nEn Android 7, desactiva primero No molestar. Al final tendrás que tocar una notificación.\n\nToca Siguiente para empezar.</string>
+    <string name="setup_wizard_ready_text_now">Shelter Plus va a crear ahora el perfil de trabajo. Puede tardar un minuto.\n\nToca Siguiente para empezar.</string>
     <string name="setup_wizard_failed_text">Shelter Plus no pudo crear el perfil de trabajo.\n\n¿Tu teléfono ya tiene un perfil de trabajo, de otra app o de una instalación anterior? Quítalo primero en los Ajustes del teléfono, en Cuentas.\n\nSi no, puede que el propio teléfono bloquee los perfiles de trabajo, o que otra app que gestiona perfiles de trabajo esté estorbando.\n\nToca Siguiente para cerrar.</string>
     <string name="setup_wizard_action_required">Un paso más</string>
     <string name="setup_wizard_action_required_text">Shelter Plus ha puesto una notificación en tu teléfono. Tócala para terminar la configuración.\n\n¿No ves la notificación? Comprueba que No molestar esté desactivado y desliza hacia abajo el panel de notificaciones.\n\nPara empezar de nuevo, borra el almacenamiento de Shelter Plus en los Ajustes del teléfono.</string>

@@ -15,6 +15,7 @@
     <string name="setup_wizard_compatibility_text">Shelter Plus 使用 Android 內建的工作資料夾。它在維持原版 Android 的手機上效果最好，例如 Pixel 手機。\n\n有些手機製造商會修改 Android。這樣一來，有些功能可能無法使用，Shelter Plus 也無法解決。如果有功能無法使用，請告訴我們。</string>
     <string name="setup_wizard_ready">準備開始</string>
     <string name="setup_wizard_ready_text">Shelter Plus 現在會建立工作資料夾。這可能需要一分鐘。\n\n如果是 Android 7，請先關閉「零打擾」。最後你需要輕觸一則通知。\n\n輕觸「下一步」即可開始。</string>
+    <string name="setup_wizard_ready_text_now">Shelter Plus 現在會建立工作資料夾。這可能需要一分鐘。\n\n輕觸「下一步」即可開始。</string>
     <string name="setup_wizard_please_wait">請稍候…</string>
     <string name="setup_wizard_please_wait_text">正在設定工作資料夾。這可能需要一分鐘。</string>
     <string name="setup_wizard_failed">設定沒有成功</string>

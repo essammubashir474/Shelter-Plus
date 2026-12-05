@@ -15,6 +15,7 @@
     <string name="setup_wizard_compatibility_text">Shelter Plus 使用 Android 内置的工作资料。它在保持原版 Android 的手机上效果最好，例如 Pixel 手机。\n\n有些手机厂商会修改 Android。这样一来，有些功能可能无法使用，Shelter Plus 也无法解决。如果有功能无法使用，请告诉我们。</string>
     <string name="setup_wizard_ready">准备开始</string>
     <string name="setup_wizard_ready_text">Shelter Plus 现在会创建工作资料。这可能需要一分钟。\n\n如果是 Android 7，请先关闭勿扰模式。最后你需要点按一条通知。\n\n点按「下一步」开始。</string>
+    <string name="setup_wizard_ready_text_now">Shelter Plus 现在会创建工作资料。这可能需要一分钟。\n\n点按「下一步」开始。</string>
     <string name="setup_wizard_please_wait">请稍等…</string>
     <string name="setup_wizard_please_wait_text">正在设置工作资料。这可能需要一分钟。</string>
     <string name="setup_wizard_failed">设置没有成功</string>

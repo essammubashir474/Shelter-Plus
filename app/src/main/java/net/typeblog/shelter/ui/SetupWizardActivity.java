@@ -1,6 +1,7 @@
 package net.typeblog.shelter.ui;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContract;
 import androidx.annotation.NonNull;
@@ -48,7 +49,9 @@ public class SetupWizardActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        EdgeToEdge.enable(this);
+        // The header under the status bar is dark teal in light and in dark mode: the clock and
+        // the status icons are always the light ones (they were dark grey on teal in light mode)
+        EdgeToEdge.enable(this, SystemBarStyle.dark(android.graphics.Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
         // The user could click on the "finish provisioning" notification while having removed
         // this activity from the recents stack, in which case the notification will start a new
@@ -394,7 +397,14 @@ public class SetupWizardActivity extends AppCompatActivity {
 
         @Override
         protected int getTextRes() {
-            return R.string.setup_wizard_ready_text;
+            // Only Android 7 ends the set-up with a notification to tap (and needs Do Not
+            // Disturb off for it). Everyone else is not told to wait for one. Where the text
+            // without that paragraph is not translated yet, the old one stays.
+            if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) {
+                return R.string.setup_wizard_ready_text;
+            }
+            return ShortText.pickRes(requireContext(), R.string.setup_wizard_ready_text_now,
+                    R.string.setup_wizard_ready_text);
         }
 
         @Override

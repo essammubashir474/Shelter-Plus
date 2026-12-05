@@ -15,6 +15,7 @@
     <string name="setup_wizard_compatibility_text">دفتری پروفائل Android میں پہلے سے موجود ہے، اور Shelter Plus اسی کو استعمال کرتا ہے۔ یہ ان فونز پر سب سے اچھا چلتا ہے جن میں Android ویسا ہی رہتا ہے، جیسے Pixel فونز۔\n\nکچھ فون بنانے والی کمپنیاں Android بدل دیتی ہیں۔ تب کچھ چیزیں شاید کام نہ کریں، اور Shelter Plus اسے ٹھیک نہیں کر سکتا۔ اگر کچھ کام نہ کرے تو براہ کرم ہمیں بتائیں۔</string>
     <string name="setup_wizard_ready">شروع کرنے کو تیار</string>
     <string name="setup_wizard_ready_text">اب Shelter Plus دفتری پروفائل بنائے گا۔ اس میں ایک منٹ لگ سکتا ہے۔\n\nAndroid 7 پر پہلے “ڈسٹرب نہ کریں” بند کریں۔ آخر میں آپ کو ایک اطلاع پر ٹیپ کرنا ہوگا۔\n\nشروع کرنے کے لیے “اگلا” پر ٹیپ کریں۔</string>
+    <string name="setup_wizard_ready_text_now">اب Shelter Plus دفتری پروفائل بنائے گا۔ اس میں ایک منٹ لگ سکتا ہے۔\n\nشروع کرنے کے لیے “اگلا” پر ٹیپ کریں۔</string>
     <string name="setup_wizard_please_wait">براہ کرم انتظار کریں…</string>
     <string name="setup_wizard_please_wait_text">دفتری پروفائل سیٹ اپ ہو رہی ہے۔ اس میں ایک منٹ لگ سکتا ہے۔</string>
     <string name="setup_wizard_failed">سیٹ اپ نہیں ہو سکا</string>

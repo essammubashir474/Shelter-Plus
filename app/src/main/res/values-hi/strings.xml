@@ -15,6 +15,7 @@
     <string name="setup_wizard_compatibility_text">Shelter Plus, Android में पहले से मौजूद वर्क प्रोफ़ाइल का इस्तेमाल करता है। यह उन फ़ोन पर सबसे अच्छा चलता है जिनमें Android जैसा है वैसा ही रहता है, जैसे Pixel फ़ोन।\n\nकुछ फ़ोन कंपनियां Android को बदल देती हैं। तब कुछ चीज़ें शायद काम न करें, और Shelter Plus इसे ठीक नहीं कर सकता। अगर कुछ काम न करे, तो कृपया हमें बताएं।</string>
     <string name="setup_wizard_ready">शुरू करने के लिए तैयार</string>
     <string name="setup_wizard_ready_text">अब Shelter Plus वर्क प्रोफ़ाइल बनाएगा। इसमें एक मिनट लग सकता है।\n\nAndroid 7 पर पहले “परेशान न करें” बंद करें। आखिर में आपको एक सूचना पर टैप करना होगा।\n\nशुरू करने के लिए “आगे” पर टैप करें।</string>
+    <string name="setup_wizard_ready_text_now">अब Shelter Plus वर्क प्रोफ़ाइल बनाएगा। इसमें एक मिनट लग सकता है।\n\nशुरू करने के लिए “आगे” पर टैप करें।</string>
     <string name="setup_wizard_please_wait">कृपया इंतज़ार करें…</string>
     <string name="setup_wizard_please_wait_text">वर्क प्रोफ़ाइल सेट हो रही है। इसमें एक मिनट लग सकता है।</string>
     <string name="setup_wizard_failed">सेटअप नहीं हो पाया</string>

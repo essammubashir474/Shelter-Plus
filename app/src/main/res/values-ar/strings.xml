@@ -15,6 +15,7 @@
     <string name="setup_wizard_compatibility_text">يستخدم Shelter Plus الملف الشخصي للعمل المدمج في Android. يعمل بأفضل شكل على الهواتف التي تُبقي Android كما هو، مثل هواتف Pixel.\n\nبعض الشركات المصنّعة تغيّر Android. عندها قد لا تعمل بعض الأشياء، ولا يستطيع Shelter Plus إصلاح ذلك. إذا لم يعمل شيء ما، فأخبرنا من فضلك.</string>
     <string name="setup_wizard_ready">جاهز للبدء</string>
     <string name="setup_wizard_ready_text">سينشئ Shelter Plus الآن الملف الشخصي للعمل. قد يستغرق هذا دقيقة.\n\nفي Android 7، أوقف «عدم الإزعاج» أولًا. في النهاية ستحتاج إلى النقر على إشعار.\n\nانقر «التالي» للبدء.</string>
+    <string name="setup_wizard_ready_text_now">سينشئ Shelter Plus الآن الملف الشخصي للعمل. قد يستغرق هذا دقيقة.\n\nانقر «التالي» للبدء.</string>
     <string name="setup_wizard_please_wait">من فضلك انتظر…</string>
     <string name="setup_wizard_please_wait_text">جارٍ إعداد الملف الشخصي للعمل. قد يستغرق هذا دقيقة.</string>
     <string name="setup_wizard_failed">لم ينجح الإعداد</string>

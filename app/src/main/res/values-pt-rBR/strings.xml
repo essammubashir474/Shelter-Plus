@@ -86,6 +86,7 @@
     <string name="setup_wizard_permissions">O que o Shelter Plus pode fazer</string>
     <string name="setup_wizard_compatibility">Vai funcionar no meu celular?</string>
     <string name="setup_wizard_ready_text">O Shelter Plus vai criar agora o perfil de trabalho. Isso pode levar um minuto.\n\nNo Android 7, desative o Não perturbe primeiro. No final, você precisa tocar em uma notificação.\n\nToque em Próximo para começar.</string>
+    <string name="setup_wizard_ready_text_now">O Shelter Plus vai criar agora o perfil de trabalho. Isso pode levar um minuto.\n\nToque em Próximo para começar.</string>
     <string name="setup_wizard_please_wait">Aguarde…</string>
     <string name="setup_wizard_failed">A configuração não funcionou</string>
     <string name="setup_wizard_failed_text">O Shelter Plus não conseguiu criar o perfil de trabalho.\n\nSeu celular já tem um perfil de trabalho, de outro app ou de uma instalação anterior? Remova-o primeiro nas Configurações do celular, em Contas.\n\nSe não, o próprio celular pode bloquear perfis de trabalho, ou outro app que gerencia perfis de trabalho pode estar atrapalhando.\n\nToque em Próximo para fechar.</string>
