@@ -108,7 +108,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.packUndo`
 
-Give back what the pack changed: permissions back to the apps' own asking (other Shelter rules such as quarantine, profile-wide switches or another applied pack still apply), the freeze rules they had, out of the quarantine the pack put them in, the domains it added. Permissions you had refused yourself before the pack stay refused.
+Give back what the pack changed: permissions back to the apps' own asking (other Shelter rules such as quarantine, profile-wide switches or another applied pack still apply), the freeze rules they had, out of the quarantine the pack put them in, the domains it added. Permissions that were refused before the pack (by you, or by strict start when the app was new) stay refused.
 
 While a pack is applied, Shelter's other permission switches (quarantine, the profile-wide switches) never give back what the pack refuses.
 

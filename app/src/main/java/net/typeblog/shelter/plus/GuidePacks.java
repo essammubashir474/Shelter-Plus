@@ -483,13 +483,14 @@ public final class GuidePacks {
                 int role = Integer.parseInt(m[1]);
                 JSONObject rec = apps.optJSONObject(pkg);
                 if (rec == null) rec = new JSONObject();
-                if ((refuse || role == INERT) && !rec.has("kept")) {
-                    // Refusals the app had before the pack that no rule of Quarantine made (the
-                    // user's own). Quarantine hands back what its rules took, so "undo" refuses
+                if (!rec.has("kept")) {
+                    // Refusals the app had before the pack that no rule holds: the user's own,
+                    // and those strict start made when the app was new. "Undo" runs
+                    // Quarantine.enforce, which hands back what no rule holds, so it refuses
                     // these again afterwards. Noted once, before the pack refuses anything.
-                    Set<String> kept = deniedGroups(context, pkg, refused(role));
-                    kept.removeAll(Plus.getSet("plus_touched_" + pkg));   // Quarantine's own (see Quarantine.enforce)
-                    kept.removeAll(refusedByPacks(pkg));                  // another pack's
+                    Set<String> kept = deniedGroups(context, pkg, Quarantine.GROUPS.keySet().toArray(new String[0]));
+                    // Held by a rule (quarantine, profile-wide switches, another pack): that rule keeps them
+                    kept.removeAll(Quarantine.deniedGroupsFor(pkg));
                     rec.put("kept", new JSONArray(kept));
                 }
                 if (refuse) {
