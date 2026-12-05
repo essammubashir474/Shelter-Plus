@@ -330,14 +330,26 @@ def open_sections(page, code):
 def worklist(pages):
     known, title_of, records = index.collect(include_skipped=True)
     texts = {t.name: t for t in english()}
-    sources = {page: code for page, code, outer in index.page_sources(include_skipped=True)}
+    # A page's code; a helper file (NetworkPlus.java) adds to its page's
+    sources = {}
+    for page, code, outer in index.page_sources(include_skipped=True):
+        sources[page] = sources.get(page, "") + code
     all_pages = []
     for page, kind, title, summary, section in records:
         if kind != "card" and page not in all_pages:
             all_pages.append(page)
+    out = []
     if pages == ["all"]:
         pages = [p for p in all_pages if p not in NOT_PLUS]
-    out = []
+        out += ["Worklist of the \"make it simple\" redesign (python -I tools/check_ui_text.py --worklist all)",
+                "",
+                "For each page: its sections, the open ones (from openSections() in the code, else spec section 8),",
+                "the row summaries over 70 characters without a <key>_short (open sections first), titles over 32,",
+                "and what each text() paragraph becomes (spec section 4). Rows whose text is built in code are not",
+                "listed: check those by eye. The [file] is where the long key lives; put the new _short key in your",
+                "own strings file (spec 6.3). At the end: typed symbols in Java, and English strings with position",
+                "words or command names.",
+                ""]
     for page in pages:
         if page not in all_pages:
             out.append("== %s: no such page (pages: %s)" % (page, ", ".join(all_pages)))

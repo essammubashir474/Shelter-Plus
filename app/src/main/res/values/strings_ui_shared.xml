@@ -81,7 +81,7 @@
         <item quantity="other">Show all (%d)</item>
     </plurals>
 
-    <!-- Where a search result is: %1$s the page, %2$s the section. Turn the arrow around for
-         right-to-left languages. -->
+    <!-- max 60: where a search result is. %1$s: the page, %2$s: the section. Turn the arrow
+         around for right-to-left languages. -->
     <string name="search_crumb">%1$s › %2$s</string>
 </resources>

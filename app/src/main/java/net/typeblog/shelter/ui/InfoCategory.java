@@ -58,6 +58,9 @@ public class InfoCategory extends PreferenceCategory {
         }
         t.setCompoundDrawablesRelative(null, null, info, null);
         t.setCompoundDrawablePadding(ListStyle.dp(c, 8));
+        // A section title is bound as disabled (it is not a setting): this one can be tapped.
+        // The next bind sets it back.
+        row.setEnabled(true);
         row.setClickable(true);
         row.setFocusable(true);
         // Screen readers say "About Deep lock": the title, and that a tap explains it

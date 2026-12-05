@@ -238,7 +238,7 @@
     <string name="apk_check_not_apk">This is not an Android app (APK) file.</string>
     <string name="apk_check_app">%1$s\n%2$s, version %3$s</string>
     <string name="apk_check_signer">Signed with (SHA-256):</string>
-    <string name="apk_check_not_installed">This app is not on your phone yet, so there is nothing to compare with. Check the fingerprint above against the developer\'s website if you can.</string>
+    <string name="apk_check_not_installed">This app is not on your phone yet, so there is nothing to compare with. Check this fingerprint against the developer\'s website if you can.</string>
     <string name="apk_check_same_signer">Signed by the same developer as the copy you have.</string>
     <string name="apk_check_older">It is an older version than the one you have.</string>
     <string name="apk_check_different_signer">Warning: signed by someone else than the copy you have. This file does not come from the same developer, or it was changed. Android will not install it over your copy.</string>
@@ -396,7 +396,7 @@
     <string name="dual_step_done">1. %1$s is in the work profile</string>
     <string name="dual_step_done_desc">Open it from the Shelter tab or its icon with the work badge.</string>
     <string name="dual_step_verify">2. Verify the second number</string>
-    <string name="dual_step_verify_desc">WhatsApp sends a code by SMS or a call. The work copy cannot read SMS, so type the code yourself, or turn on \"Codes for work apps\" below to get a Copy button.</string>
+    <string name="dual_step_verify_desc">WhatsApp sends a code by SMS or a call. The work copy cannot read SMS, so type the code yourself, or turn on \"Codes for work apps\" on this page to get a Copy button.</string>
     <string name="dual_step_notify">3. Allow its notifications</string>
     <string name="dual_step_notify_desc">The work copy asks for notifications on first start. If messages arrive late, see Notifications, Battery settings.</string>
     <string name="dual_codes">Codes for work apps</string>
@@ -511,7 +511,7 @@
     <string name="look_swipe_desc">Swipe left to freeze or unfreeze, right to open</string>
     <string name="look_grey">Grey icons for frozen apps</string>
     <string name="look_grey_desc">Frozen and paused apps look the part</string>
-    <string name="look_banners">Show the tips above the lists again</string>
+    <string name="look_banners">Show the tips on the app lists again</string>
     <string name="look_banners_desc">The short explanations you dismissed with \"Got it\"</string>
     <string name="look_banners_done">They show again the next time Shelter opens.</string>
     <string name="look_lists_note">Changes to the lists show the next time Shelter opens.</string>
@@ -628,7 +628,7 @@
         <item quantity="one">%1$d thing needs your attention</item>
         <item quantity="other">%1$d things need your attention</item>
     </plurals>
-    <string name="health_problems_desc">Tap the marked rows below to fix them.</string>
+    <string name="health_problems_desc">Tap a marked row to fix it.</string>
     <string name="health_recheck">Check again</string>
     <string name="health_profile">Work profile</string>
     <string name="health_profile_ok">Shelter manages the work profile and can reach it.</string>
@@ -658,7 +658,7 @@
     </plurals>
     <string name="health_report">Getting help</string>
     <string name="health_share">Share a phone report</string>
-    <string name="health_share_desc">The results above, your phone model and Android version, for a bug report</string>
+    <string name="health_share_desc">These check results, your phone model and Android version, for a bug report</string>
     <string name="health_report_issue">Report a problem on GitHub</string>
     <string name="health_report_issue_desc">Opens a new issue in your browser, with your phone model already filled in</string>
 
@@ -722,7 +722,7 @@
     <!-- Network -->
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">Block ads and trackers in work apps</string>
-    <string name="netplus_filter_cutoff">Apps you cut off from the internet (blocked, outside their internet hours, or \"internet only while open\") need Shelter\'s VPN for a full block. While any are cut off, the filter pauses; you can change that below. In a kids mode the filter never pauses: cut-off apps then get the weaker block described below.</string>
+    <string name="netplus_filter_cutoff">Apps you cut off from the internet (blocked, outside their internet hours, or \"internet only while open\") need Shelter\'s VPN for a full block. While any are cut off, the filter pauses; the switch \"Keep filtering while apps are cut off\" changes that. In a kids mode the filter never pauses: cut-off apps then get the weaker block that switch describes.</string>
     <string name="netplus_filter_desc">A list of about 80,000 advertising, tracking and malware domains that work apps can no longer reach</string>
     <string name="netplus_filter_confirm">Shelter becomes the VPN of the work profile, but only DNS lookups (the names apps ask for) pass through it; everything else goes straight to the internet. Names on the list get \"no such domain\"; the others are asked of your network\'s DNS server as before.\n\nThe work profile can have only one VPN: a VPN app you use inside the work profile is replaced while this is on. Apps that use their own encrypted DNS can get around it.\n\nThe list is the StevenBlack hosts list (MIT licence), built into the app.</string>
     <string name="netplus_filter_on">Switch on</string>
@@ -749,7 +749,7 @@
     <string name="vpn_check_desc">Are work apps really behind your VPN?</string>
     <string name="vpn_check_active">Right now, work apps go through a VPN.</string>
     <string name="vpn_check_inactive">Right now, work apps do not go through any VPN.</string>
-    <string name="vpn_check_no_always_on">No always-on VPN is set for the work profile. If you use a VPN there, set it as always-on (VPN section above) so it comes back by itself.</string>
+    <string name="vpn_check_no_always_on">No always-on VPN is set for the work profile. If you use a VPN there, set it as always-on in the work profile\'s VPN settings so it comes back by itself.</string>
     <string name="vpn_check_shelter">Shelter itself holds the work profile\'s VPN slot (blocking or filtering). A VPN app cannot be used there at the same time.</string>
     <string name="vpn_check_no_lockdown">%1$s is the always-on VPN, but without lockdown: while it reconnects, work apps can reach the internet without it. Turn on lockdown to close that gap.</string>
     <string name="vpn_check_good">%1$s is the always-on VPN with lockdown: work apps cannot get online without it.</string>
@@ -811,7 +811,7 @@
     <string name="rules_undo">Undo</string>
     <string name="rules_undo_switch">Offer to undo</string>
     <string name="rules_undo_desc">After a rule, a mode switch or a shake changed your apps, a notification lets you undo it for a minute</string>
-    <string name="rules_note">For triggers Shelter cannot see (arriving at a place, a calendar of the personal profile, an NFC tag), use MacroDroid or Tasker with Shelter\'s plugin, or the links below.</string>
+    <string name="rules_note">For triggers Shelter cannot see (arriving at a place, a calendar of the personal profile, an NFC tag), use MacroDroid or Tasker with Shelter\'s plugin, or the links that run Shelter actions.</string>
     <string name="links_title">Links that run Shelter actions</string>
     <string name="links_desc">For home screen apps, NFC tags and automation: shelterplus://…</string>
     <string name="links_text">These links work once \"Let other apps control Shelter\" is on:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (empty name: no mode)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE is the app\'s package name, shown under its name in the Shelter tab.</string>
