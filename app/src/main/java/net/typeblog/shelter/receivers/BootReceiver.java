@@ -28,19 +28,21 @@ public class BootReceiver extends BroadcastReceiver {
             }
             // Alarms do not survive a restart; this also handles "freeze after a restart"
             net.typeblog.shelter.util.FreezeAutomation.onBoot(context, Intent.ACTION_BOOT_COMPLETED.equals(action));
-            if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
-                // The work notification listener, if Android did not bind it again by itself.
-                // Wait a little first: Android may still be binding it.
-                PendingResult pending = goAsync();
-                Context app = context.getApplicationContext();
-                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
-                    try {
+            // The work notification listener, if Android did not bind it again by itself, or
+            // left it connected but deaf (WorkNotificationService.rebindIfDeaf). Wait a little
+            // first: Android may still be binding it.
+            PendingResult pending = goAsync();
+            Context app = context.getApplicationContext();
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                try {
+                    if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
                         net.typeblog.shelter.plus.WorkNotificationService.rebindIfLost(app);
-                    } finally {
-                        pending.finish();
                     }
-                }, 20_000);
-            }
+                    net.typeblog.shelter.plus.WorkNotificationService.rebindIfDeaf(app);
+                } finally {
+                    pending.finish();
+                }
+            }, 20_000);
         } else {
             // Shelter Plus in the main profile: the daily update check (if switched on)
             net.typeblog.shelter.plus.PlusReceiver.rescheduleAll(context);
