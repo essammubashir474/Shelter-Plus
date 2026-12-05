@@ -28,16 +28,19 @@ public class BootReceiver extends BroadcastReceiver {
             }
             // Alarms do not survive a restart; this also handles "freeze after a restart"
             net.typeblog.shelter.util.FreezeAutomation.onBoot(context, Intent.ACTION_BOOT_COMPLETED.equals(action));
-            if (Intent.ACTION_BOOT_COMPLETED.equals(action)
-                    && net.typeblog.shelter.plus.WorkNotificationService.wanted(context)) {
-                // The work notification listener, if Android did not bind it again by itself.
-                // Wait a little first: Android may still be binding it. (Holding the broadcast
-                // keeps the next apps waiting for it: only when the listener has access.)
+            if (net.typeblog.shelter.plus.WorkNotificationService.wanted(context)) {
+                // The work notification listener, if Android did not bind it again by itself, or
+                // left it connected but deaf (WorkNotificationService.rebindIfDeaf). Wait a little
+                // first: Android may still be binding it. (Holding the broadcast keeps the next
+                // apps waiting for it: only when the listener has access.)
                 PendingResult pending = goAsync();
                 Context app = context.getApplicationContext();
                 new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
                     try {
-                        net.typeblog.shelter.plus.WorkNotificationService.rebindIfLost(app);
+                        if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
+                            net.typeblog.shelter.plus.WorkNotificationService.rebindIfLost(app);
+                        }
+                        net.typeblog.shelter.plus.WorkNotificationService.rebindIfDeaf(app);
                     } finally {
                         pending.finish();
                     }

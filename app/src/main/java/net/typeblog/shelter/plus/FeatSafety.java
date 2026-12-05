@@ -835,14 +835,13 @@ public final class FeatSafety extends FeatureGroup {
                 && !args.containsKey("unlocks")) {
             return PlusCommands.error("Missing argument: sim, airplane, usb or unlocks");
         }
+        // Check the number first, so that a refused request changes nothing
+        int n = args.containsKey("unlocks") ? integer(args, "unlocks", -1) : 0;
+        if (n < 0 || n > 50) return PlusCommands.error("unlocks must be 0 (off) to 50");
         if (args.containsKey("sim")) Plus.store().setBoolean(PREF_THEFT_SIM, bool(args, "sim", false));
         if (args.containsKey("airplane")) Plus.store().setBoolean(PREF_THEFT_AIRPLANE, bool(args, "airplane", false));
         if (args.containsKey("usb")) Plus.store().setBoolean(PREF_THEFT_USB, bool(args, "usb", false));
-        if (args.containsKey("unlocks")) {
-            int n = integer(args, "unlocks", 0);
-            if (n < 0 || n > 50) return PlusCommands.error("unlocks must be 0 (off) to 50");
-            Plus.store().setInt(PREF_THEFT_UNLOCKS, n);
-        }
+        if (args.containsKey("unlocks")) Plus.store().setInt(PREF_THEFT_UNLOCKS, n);
         // What the phone looks like now is what "normal" is
         SafetyWatch.learnBaseline(context);
         SafetyWatch.sync(context);
