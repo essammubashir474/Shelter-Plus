@@ -1,22 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shelter Plus, Safety (FeatSafety): when someone else holds your phone -->
+<!-- Shelter Plus, Emergencies (FeatSafety): when someone else holds your phone. The page is
+     called "Emergencies" on the Plus tab. "max N" on a new text: the most characters that fit
+     where it is shown. -->
 <resources>
     <string name="safety_intro">For the moments your phone is in someone else\'s hands: at a border, a protest or a checkpoint, at a repair shop, or after it was stolen. Everything here happens on your phone; nothing is sent anywhere.</string>
+    <!-- max 90: the first sentence on the Emergencies page; says what the page is for -->
+    <string name="safety_lead">Be ready for when someone else holds your phone.</string>
+    <!-- max 40: state on the Emergencies page while apps are hidden after an emergency -->
+    <plurals name="safety_status_hidden">
+        <item quantity="one">%d app hidden</item>
+        <item quantity="other">%d apps hidden</item>
+    </plurals>
+    <!-- max 40: state on the Emergencies page while border mode is on -->
+    <string name="safety_status_border">Border mode is on</string>
+    <!-- max 40: state on the Emergencies page while repair-shop mode is on -->
+    <string name="safety_status_repair">Repair-shop mode is on</string>
+    <!-- max 40: state on the Emergencies page otherwise. %d: the apps an emergency would hide -->
+    <plurals name="safety_status_ready">
+        <item quantity="one">Ready · %d app on your emergency list</item>
+        <item quantity="other">Ready · %d apps on your emergency list</item>
+    </plurals>
+    <!-- max 14: button on the Emergencies page; unfreezes the hidden apps -->
+    <string name="safety_hero_back">Bring back</string>
+    <!-- max 14: button on the Emergencies page; ends border mode or repair-shop mode -->
+    <string name="safety_hero_end">End</string>
+    <!-- max 14: button on the Emergencies page; freezes the apps on the emergency list and locks -->
+    <string name="safety_hero_hide">Hide apps now</string>
+    <!-- max 40: put before how long a mode has been on. %1$s: a date and time -->
+    <string name="safety_on_since">On since %1$s</string>
+    <!-- max 40: added to a state when a trigger deletes the work profile instead of hiding apps -->
+    <string name="safety_status_deletes">Deletes the work profile</string>
     <string name="safety_off">Off</string>
     <string name="safety_days">%1$d days</string>
     <string name="safety_working">One moment…</string>
     <string name="safety_back_count">Apps back: %1$d</string>
 
+    <!-- The three things to do in an emergency, at the top of the page -->
+    <!-- max 32: section title -->
+    <string name="safety_emergency">In an emergency</string>
+
     <!-- After an emergency -->
     <string name="safety_hidden_now">Hidden right now</string>
     <string name="safety_hidden_now_title">Apps hidden in an emergency: %1$d</string>
+    <!-- max 32: row title. %d: how many apps -->
+    <plurals name="safety_hidden_now_n">
+        <item quantity="one">%d app hidden in an emergency</item>
+        <item quantity="other">%d apps hidden in an emergency</item>
+    </plurals>
     <string name="safety_hidden_by">Hidden after %1$s (%2$s)</string>
     <string name="safety_hidden_back">Bring the apps back</string>
     <string name="safety_hidden_back_desc">Tap to unfreeze the %1$d apps again</string>
+    <!-- max 70 -->
+    <string name="safety_hidden_back_short">Unfreezes the hidden apps once you are safe</string>
     <string name="safety_hidden_back_confirm">Unfreeze these apps again?\n\n%1$s</string>
 
-    <!-- What gets hidden -->
-    <string name="safety_apps">What gets hidden</string>
+    <!-- Your emergency list -->
+    <string name="safety_apps">Your emergency list</string>
     <string name="safety_apps_title">Apps to hide in an emergency</string>
     <string name="safety_apps_all">All your work apps</string>
     <string name="safety_apps_choose">Only the apps I choose</string>
@@ -27,7 +66,7 @@
     <string name="safety_border_start">Start border mode</string>
     <string name="safety_border_start_desc">One tap before a border, a protest or a checkpoint</string>
     <string name="safety_border_go">Start</string>
-    <string name="safety_border_confirm">Border mode will:\n\n• switch fingerprint, face and Smart Lock off, for the phone\'s lock screen and the work profile\'s\n• ask for the PIN again after a minute without use\n• hide the content of work notifications on the lock screen\n• freeze the apps chosen above\n• lock the work profile, so its data stays encrypted until the PIN is typed\n\nWith one lock for the phone and the work profile, the phone locks right away. Ending border mode puts everything back as it was.</string>
+    <string name="safety_border_confirm">Border mode will:\n\n• switch fingerprint, face and Smart Lock off, for the phone\'s lock screen and the work profile\'s\n• ask for the PIN again after a minute without use\n• hide the content of work notifications on the lock screen\n• freeze the apps on your emergency list\n• lock the work profile, so its data stays encrypted until the PIN is typed\n\nWith one lock for the phone and the work profile, the phone locks right away. Ending border mode puts everything back as it was.</string>
     <string name="safety_border_started">Border mode is on. Apps hidden: %1$d.\n\nThe phone locks now. Unlock it with your PIN: fingerprint and face stay off until you end border mode here.</string>
     <string name="safety_border_partly">Not possible on this phone: %1$s</string>
     <string name="safety_border_on">Border mode is on (since %1$s)</string>
@@ -40,38 +79,54 @@
     <string name="safety_panic">Panic button</string>
     <string name="safety_panic_now">Hide the apps and lock now</string>
     <string name="safety_panic_now_desc">The same as a panic signal from another app</string>
-    <string name="safety_panic_now_confirm">Freeze the apps chosen above and lock the work profile now? Bring them back here afterwards.</string>
+    <!-- max 70 -->
+    <string name="safety_panic_now_desc_short">Freezes your emergency list and locks work apps</string>
+    <string name="safety_panic_now_confirm">Freeze the apps on your emergency list and lock work apps? You can bring them back on this page.</string>
     <string name="safety_panic_now_go">Hide and lock</string>
     <string name="safety_panic_apps">Panic apps</string>
     <string name="safety_panic_apps_none">None connected. In Ripple or another panic app (PanicKit), choose Shelter as an app to trigger.</string>
+    <!-- max 70 -->
+    <string name="safety_panic_apps_none_short">None yet. In a panic app like Ripple, choose Shelter.</string>
     <string name="safety_panic_apps_connected">Connected: %1$s. Tap to disconnect it.</string>
+    <!-- max 70: %1$s: the name of the panic app -->
+    <string name="safety_panic_apps_connected_short">Connected: %1$s</string>
+    <!-- max 40: state of the Panic button section -->
+    <string name="safety_panic_status_none">No panic app connected</string>
     <string name="safety_panic_disconnect">Disconnect</string>
     <string name="safety_panic_disconnect_confirm">%1$s will no longer be able to trigger Shelter.</string>
     <string name="safety_panic_response">What a panic app\'s signal does</string>
     <string name="safety_panic_response_lock">Lock the work profile</string>
     <string name="safety_panic_response_freeze">Hide the apps and lock</string>
     <string name="safety_panic_response_wipe">Delete the work profile</string>
+    <!-- max 14: tile for "Lock the work profile" -->
+    <string name="safety_panic_response_lock_tile">Lock</string>
+    <!-- max 14: tile for "Hide the apps and lock" -->
+    <string name="safety_panic_response_freeze_tile">Hide and lock</string>
+    <!-- max 14: tile for "Delete the work profile" (a red question with the details follows) -->
+    <string name="safety_panic_response_wipe_tile">Delete all</string>
     <string name="safety_panic_connect_title">Connect a panic app?</string>
-    <string name="safety_panic_connect_text">%1$s asks to trigger Shelter. When its panic button is pressed, Shelter will: %2$s.\n\nOnly this app will be obeyed. You can change or undo this in Shelter Plus, Safety.</string>
+    <string name="safety_panic_connect_text">%1$s asks to trigger Shelter. When its panic button is pressed, Shelter will: %2$s.\n\nOnly this app will be obeyed. You can change or undo this in Shelter Plus, Emergencies.</string>
     <string name="safety_panic_connect_yes">Connect</string>
-    <string name="safety_panic_desc">Automation apps (MacroDroid, Tasker) can press the same button with the command plus.panic, for example from a shortcut on the home screen or a pattern of button presses.</string>
+    <string name="safety_panic_desc">Automation apps (MacroDroid, Tasker) can press the same button, for example from a shortcut on the home screen or a pattern of button presses. The command is in Automate this page, in the menu.</string>
 
     <!-- Deleting the profile -->
     <string name="safety_wipe_title">Delete the work profile?</string>
-    <string name="safety_wipe_yes">Yes, delete it</string>
+    <string name="safety_wipe_yes">Yes, delete everything</string>
     <string name="safety_wipe_panic_confirm">When the connected panic app sends its signal, the work profile and everything in it (apps, their data, photos and files) will be deleted at once, without another question. It cannot be undone.</string>
     <string name="safety_wipe_duress_confirm">When the duress code is typed, the work profile and everything in it (apps, their data, photos and files) will be deleted at once, without another question. It cannot be undone.</string>
     <string name="safety_wipe_deadman_confirm">If the phone is not unlocked for %1$d days, the work profile and everything in it will be deleted. Shelter warns a day before. It cannot be undone.</string>
 
     <!-- Theft and seizure -->
     <string name="safety_theft">Theft and seizure</string>
-    <string name="safety_theft_intro">While the phone is locked, Shelter watches for signs that someone else has it. Then it hides the apps chosen above and locks the work profile, and tells you after your next unlock.</string>
+    <string name="safety_theft_intro">While the phone is locked, Shelter watches for signs that someone else has it. Then it hides the apps on your emergency list and locks the work profile, and tells you after your next unlock.</string>
     <string name="safety_theft_sim">The SIM card is removed</string>
     <string name="safety_theft_sim_desc">Or replaced by one of another network</string>
     <string name="safety_theft_airplane">Airplane mode is switched on</string>
     <string name="safety_theft_airplane_desc">What thieves do first, so the phone cannot be found</string>
     <string name="safety_theft_usb">A computer is connected</string>
     <string name="safety_theft_usb_desc">A USB cable to a computer or a reading device. A wall charger does not count.</string>
+    <!-- max 70 -->
+    <string name="safety_theft_usb_desc_short">A cable to a computer. A wall charger does not count.</string>
     <string name="safety_theft_unlocks">Too many wrong unlocks</string>
     <string name="safety_theft_unlocks_n">After %1$d wrong tries</string>
     <string name="safety_theft_desc">Only while the lock screen is up, except wrong unlocks. Wrong unlocks count in a row: an unlock in between, or an hour without wrong tries, starts the count again. Listening needs Shelter\'s background helper in the work profile (it shows a notification there). On phones that close apps to save battery, allow Shelter to run in the background.</string>
@@ -79,17 +134,19 @@
     <string name="safety_reason_airplane">airplane mode was switched on while locked</string>
     <string name="safety_reason_usb">a computer was connected while locked</string>
     <string name="safety_reason_unlocks">too many wrong unlocks</string>
-    <string name="safety_reason_deadman">the dead-man\'s switch</string>
+    <string name="safety_reason_deadman">no unlock for days</string>
     <string name="safety_reason_duress">the duress code</string>
     <string name="safety_reason_panic">the panic button</string>
     <string name="safety_reason_panicapp">a panic app\'s signal</string>
     <string name="safety_reaction_notice_title">Shelter hid your work apps</string>
-    <string name="safety_reaction_notice_text">After %1$s (%2$s), %3$d apps were frozen and the work profile was locked. Bring them back in Shelter Plus, Safety.</string>
+    <string name="safety_reaction_notice_text">After %1$s (%2$s), %3$d apps were frozen and the work profile was locked. Bring them back in Shelter Plus, Emergencies.</string>
 
     <!-- Intruder alert -->
     <string name="safety_intruder">Intruder alert</string>
     <string name="safety_intruder_on">Note failed attempts</string>
     <string name="safety_intruder_on_desc">Wrong unlocks, fingerprints Shelter\'s lock did not know, and guesses at the calculator\'s code. You hear about them after your next unlock.</string>
+    <!-- max 70 -->
+    <string name="safety_intruder_on_desc_short">Wrong unlocks and wrong codes. You hear about them after you unlock.</string>
     <string name="safety_intruder_log">Failed attempts</string>
     <string name="safety_intruder_none">None noted</string>
     <string name="safety_intruder_count">%1$d noted, the last one %2$s</string>
@@ -101,18 +158,32 @@
     <string name="safety_intruder_times">(%1$d times)</string>
     <string name="safety_intruder_desc">Shelter takes no photos. If you want one, an automation app with camera access can react to Shelter\'s \"intruder\" event (see the automation guide).</string>
     <string name="safety_intruder_notice_title">Someone tried to get in</string>
-    <string name="safety_intruder_notice_work">Wrong unlock attempts: %1$d, the last one %2$s. See Shelter Plus, Safety.</string>
+    <string name="safety_intruder_notice_work">Wrong unlock attempts: %1$d, the last one %2$s. See Shelter Plus, Emergencies.</string>
     <string name="safety_intruder_notice_main">Failed attempts to open Shelter: %1$d, the last one %2$s.</string>
 
     <!-- Duress code -->
     <string name="safety_duress">Duress code</string>
     <string name="safety_duress_calc_first">Set up the calculator disguise first</string>
+    <!-- max 32: shorter safety_duress_calc_first -->
+    <string name="safety_duress_calc_first_short">Set up the calculator first</string>
     <string name="safety_duress_calc_first_desc">The duress code works in the calculator (Look, Disguise)</string>
     <string name="safety_duress_code">Duress code</string>
     <string name="safety_duress_code_set">Set. Tap to change or remove it.</string>
+    <!-- max 70: the duress code is set (also the state of its section) -->
+    <string name="safety_duress_code_set_short">Set</string>
     <string name="safety_duress_code_unset">Not set</string>
     <string name="safety_duress_change">Change it</string>
     <string name="safety_duress_remove">Remove it</string>
+    <!-- max 40: question before the duress code is removed -->
+    <string name="safety_duress_remove_title">Remove the duress code?</string>
+    <!-- max 160 -->
+    <string name="safety_duress_remove_text">Typing it in the calculator will no longer hide your apps.</string>
+    <!-- max 40: state of the Duress code section while the calculator disguise is not set up -->
+    <string name="safety_duress_status_calc">Needs the calculator disguise</string>
+    <!-- max 32: row that opens the calculator disguise in Look and feel -->
+    <string name="safety_duress_link">Calculator disguise</string>
+    <!-- max 70 -->
+    <string name="safety_duress_link_desc">Where you set the calculator and its real code</string>
     <string name="safety_duress_hint">3 to 15 digits, not the real code</string>
     <string name="safety_duress_does">When it is typed</string>
     <string name="safety_duress_desc">If someone makes you open the calculator, type the duress code and \"=\" instead of the real one. The calculator just shows the number, while in the background the apps are hidden and the work profile locked (or deleted, if you chose that). When the work profile shares the phone\'s lock, locking it would turn the whole screen off, so it is locked the next time the screen goes off instead. It only works in Shelter\'s calculator: the phone\'s own lock screen never tells apps what was typed.</string>
@@ -124,9 +195,11 @@
     <string name="safety_repair">Repair-shop mode</string>
     <string name="safety_repair_start">Start repair-shop mode</string>
     <string name="safety_repair_start_desc">Before you hand the phone to a repair shop or a friend</string>
+    <!-- max 32: shorter safety_repair_on (the time moves into the summary); the row ends repair-shop mode -->
+    <string name="safety_repair_on_short">End repair-shop mode</string>
     <string name="safety_repair_go">Start</string>
-    <string name="safety_repair_confirm">The apps chosen above are frozen and the work profile is locked.\n\nTip: switch on the dial code below and test it once; then repair-shop mode also hides Shelter\'s icon.</string>
-    <string name="safety_repair_confirm_icon">The apps chosen above are frozen, the work profile is locked and Shelter\'s icon is hidden.\n\nTo come back, dial %1$s in the phone app and end repair-shop mode here.</string>
+    <string name="safety_repair_confirm">The apps on your emergency list are frozen and the work profile is locked.\n\nTip: switch on the dial code on this page and test it once; then repair-shop mode also hides Shelter\'s icon.</string>
+    <string name="safety_repair_confirm_icon">The apps on your emergency list are frozen, the work profile is locked and Shelter\'s icon is hidden.\n\nTo come back, dial %1$s in the phone app and end repair-shop mode here.</string>
     <string name="safety_repair_started">Repair-shop mode is on. Apps hidden: %1$d. The work profile locks now.</string>
     <string name="safety_repair_on">Repair-shop mode is on (since %1$s)</string>
     <string name="safety_repair_end_desc">Tap to end it: the hidden apps (and Shelter\'s icon) come back</string>
@@ -135,9 +208,24 @@
     <!-- Hide again when you leave -->
     <string name="safety_hide_again">Hide again when you leave</string>
     <string name="safety_recents">Keep Shelter out of the recent apps</string>
+    <!-- max 32: shorter safety_recents -->
+    <string name="safety_recents_short">Hide Shelter from recent apps</string>
     <string name="safety_recents_desc">Shelter does not show up in the list of recent apps</string>
+    <!-- max 40: state of the section when only this is on -->
+    <string name="safety_recents_status">Kept out of recent apps</string>
     <string name="safety_hide_again_apps">Freeze these apps as soon as you leave them</string>
+    <!-- max 32: shorter safety_hide_again_apps -->
+    <string name="safety_hide_again_apps_short">Apps that freeze when you leave</string>
     <string name="safety_hide_again_access">To notice when you leave an app, Shelter needs \"usage access\" in the work profile.</string>
+    <!-- max 70 -->
+    <string name="safety_hide_again_access_short">Needed to notice when you leave an app</string>
+    <!-- max 40: state of the section. %d: how many apps -->
+    <plurals name="safety_hide_again_status_n">
+        <item quantity="one">%d app freezes when you leave</item>
+        <item quantity="other">%d apps freeze when you leave</item>
+    </plurals>
+    <!-- max 40: state of the section while usage access is missing -->
+    <string name="safety_hide_again_status_access">Needs usage access</string>
     <string name="safety_hide_again_desc">Uses Auto Freeze\'s own rule \"freeze right after leaving\" for each app chosen, so the apps go back into hiding by themselves a few seconds after you leave them or switch the screen off.</string>
 
     <!-- Dial code -->
@@ -147,33 +235,49 @@
     <string name="safety_dial_try">Now try it once: open the phone app and dial %1$s. Shelter opens, or a notification appears to tap. Only after that can Shelter hide its icon.</string>
     <string name="safety_dial_tested">Tested: %1$s opens Shelter on this phone.</string>
     <string name="safety_dial_untested">Not tested yet: dial %1$s once to check that your phone app passes codes on.</string>
+    <!-- max 40: state of the dial code section -->
+    <string name="safety_dial_status_tested">On · tested</string>
+    <!-- max 40 -->
+    <string name="safety_dial_status_untested">On · not tested yet</string>
+    <!-- max 40 -->
+    <string name="safety_dial_status_icon">On · Shelter\'s icon is hidden</string>
     <string name="safety_dial_desc">Works with Google\'s phone app and most others; some phone makers\' apps ignore such codes. Android 10 and later may show a notification to tap instead of opening Shelter straight away (unless Shelter may appear on top of other apps).</string>
     <string name="safety_dial_notice_title">Tap to open</string>
     <string name="safety_dial_notice_text">The code you dialled</string>
     <string name="safety_icon_hide">Hide Shelter\'s icon</string>
     <string name="safety_icon_hide_desc">Shelter vanishes from the app drawer; the dial code brings it up</string>
     <string name="safety_icon_needs_dial">Switch the dial code on and test it once first: it is the way back to a hidden Shelter.</string>
+    <!-- max 70 -->
+    <string name="safety_icon_needs_dial_short">Test the dial code first: it is your way back</string>
     <string name="safety_icon_hide_confirm">Shelter\'s icon and its disguise disappear. To open Shelter, dial %1$s in the phone app.\n\nIf the code ever stops working, install the same version of Shelter over itself: that brings the icon back.</string>
     <string name="safety_icon_hide_go">Hide the icon</string>
 
     <!-- Travel mode -->
     <string name="safety_travel">Travel mode</string>
     <string name="safety_travel_intro">Before a risky trip: pack the list of work apps and Shelter\'s settings into a file only your passphrase opens, then delete the work profile, so there is nothing to find. After the trip, set up the work profile again and rebuild it here. The apps\' data is not packed: copy out the files you need first.</string>
+    <!-- max 40: state of the Travel mode section when nothing is packed -->
+    <string name="safety_travel_status_none">Nothing packed</string>
     <string name="safety_travel_packed">Packed on %1$s</string>
     <string name="safety_travel_packed_desc">Apps: %1$d, and Shelter\'s settings, kept inside Shelter on this phone</string>
-    <string name="safety_travel_pack">1. Pack for the trip</string>
+    <string name="safety_travel_pack">Pack for the trip</string>
     <string name="safety_travel_pack_desc">The list of work apps and Shelter\'s settings, protected by a passphrase</string>
+    <!-- max 70 -->
+    <string name="safety_travel_pack_desc_short">Your work app list and settings, locked with a passphrase</string>
     <string name="safety_travel_pack_confirm">Shelter packs the list of your work apps and its settings for the work profile, protected by a passphrase you choose. The file stays inside Shelter on this phone (the personal side); you can also save a copy elsewhere.\n\nNot packed: the apps\' data, your accounts, photos and files.</string>
     <string name="safety_travel_pack_replaces">This replaces the file packed on %1$s. If it is the only record of a work profile you have already deleted, save a copy of it first (or rebuild from it).</string>
     <string name="safety_travel_exists">A packed file exists already (packed on %1$s). Packing again replaces it: send replace=true to do that.</string>
     <string name="safety_travel_pack_go">Choose a passphrase</string>
-    <string name="safety_travel_packed_done">Packed: %1$d apps and Shelter\'s settings.\n\nNext: copy out any files you need, then delete the work profile (step 2).</string>
+    <string name="safety_travel_packed_done">Packed: %1$d apps and Shelter\'s settings.\n\nNext: copy out any files you need, then delete the work profile.</string>
     <string name="safety_travel_save_copy">Save a copy</string>
     <string name="safety_travel_saved">Copy saved</string>
-    <string name="safety_travel_delete_profile">2. Delete the work profile</string>
+    <string name="safety_travel_delete_profile">Delete the work profile</string>
     <string name="safety_travel_delete_profile_desc">Opens Shelter\'s own two-step delete, which offers to copy files out first</string>
-    <string name="safety_travel_unpack">3. Rebuild after the trip</string>
+    <!-- max 70 -->
+    <string name="safety_travel_delete_profile_desc_short">Shelter\'s own delete, which offers to copy files out first</string>
+    <string name="safety_travel_unpack">Rebuild after the trip</string>
     <string name="safety_travel_unpack_desc">Once the work profile is set up again: apps, settings, and a list of accounts to sign in to</string>
+    <!-- max 70 -->
+    <string name="safety_travel_unpack_desc_short">Apps, settings and a list of accounts to sign in to again</string>
     <string name="safety_travel_unpack_copy">Rebuild from a saved copy</string>
     <string name="safety_travel_unpack_copy_desc">Open a copy saved elsewhere</string>
     <string name="safety_travel_forget">Delete the packed file</string>
@@ -195,17 +299,17 @@
     <string name="safety_travel_not_copied">Could not be copied: %1$s</string>
     <string name="safety_travel_checklist">Settings restored: %1$d. Now open these apps and sign in again where needed:</string>
 
-    <!-- Dead-man's switch -->
-    <string name="safety_deadman">Dead-man\'s switch</string>
+    <!-- If I don't unlock for days (was: dead-man's switch) -->
+    <string name="safety_deadman">If I don\'t unlock for days</string>
     <string name="safety_deadman_days">If the phone is not unlocked for</string>
     <string name="safety_deadman_then">Then</string>
     <string name="safety_deadman_desc">Unlocking the phone, or opening this page, resets the count. Shelter warns a day before, and acts only once the warning has been up for half a day. Needs Shelter\'s background helper in the work profile. After a restart the work profile stays encrypted until it is unlocked, so it is safe meanwhile.</string>
     <string name="safety_deadman_warning_title">Unlock your phone soon</string>
-    <string name="safety_deadman_warning_hide">Your phone has not been unlocked for a long time. Unlock it within a day, or Shelter hides your work apps and locks the work profile (dead-man\'s switch).</string>
-    <string name="safety_deadman_warning_wipe">Your phone has not been unlocked for a long time. Unlock it within a day, or Shelter deletes the work profile (dead-man\'s switch).</string>
+    <string name="safety_deadman_warning_hide">Your phone has not been unlocked for a long time. Unlock it within a day, or Shelter hides your work apps and locks the work profile (set on Shelter\'s Emergencies page).</string>
+    <string name="safety_deadman_warning_wipe">Your phone has not been unlocked for a long time. Unlock it within a day, or Shelter deletes the work profile (set on Shelter\'s Emergencies page).</string>
 
-    <!-- Cover name -->
-    <string name="safety_cover">Cover name</string>
+    <!-- Name shown as manager (was: cover name) -->
+    <string name="safety_cover">Name shown as manager</string>
     <string name="safety_cover_name">Name of the organisation</string>
     <string name="safety_cover_none">None</string>
     <string name="safety_cover_hint">For example: Northwind Logistics</string>

@@ -68,19 +68,20 @@ public class LockPlusPage extends PlusPage {
     // leaving, a daily pause), so they are never folded away.
     @Override
     protected int[] openSections() {
+        Bundle s = mStatus, p = mPause;
         List<Integer> open = new ArrayList<>();
         open.add(R.string.lockplus_section_lock);
         open.add(R.string.lockplus_section_auto);
-        Bundle s = mStatus;
-        if (s != null) {
-            if (!s.getBoolean("recoverySet") && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-                open.add(R.string.lockplus_section_recovery);
-            }
-            if (s.getBoolean("leaveCold")) open.add(R.string.lockplus_section_cold);
-        }
-        if (mPause != null && mPause.getInt("pauseAt", -1) >= 0) open.add(R.string.lockplus_section_pause);
-        int[] ids = new int[open.size()];
-        for (int i = 0; i < ids.length; i++) ids[i] = open.get(i);
+        boolean recovery = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1;
+        if (s != null && recovery && !s.getBoolean("recoverySet")) open.add(R.string.lockplus_section_recovery);
+        if (s != null && s.getBoolean("leaveCold")) open.add(R.string.lockplus_section_cold);
+        if (p != null && p.getInt("pauseAt", -1) >= 0) open.add(R.string.lockplus_section_pause);
+        return ids(open);
+    }
+
+    private static int[] ids(List<Integer> list) {
+        int[] ids = new int[list.size()];
+        for (int i = 0; i < ids.length; i++) ids[i] = list.get(i);
         return ids;
     }
 
@@ -137,6 +138,7 @@ public class LockPlusPage extends PlusPage {
         Bundle s = work(FeatLock.STATUS, null);
         if (s == null || !s.getBoolean("ok")) {
             mStatus = null;
+            mPause = null;
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
