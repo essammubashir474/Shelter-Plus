@@ -32,6 +32,8 @@ import android.view.accessibility.AccessibilityManager;
 import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 
+import androidx.annotation.RequiresApi;
+
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.util.AppLock;
 import net.typeblog.shelter.util.DebugLog;
@@ -565,6 +567,7 @@ public final class FeatExposure extends FeatureGroup {
     }
 
     // all, none or some, from an Android 14 package policy (null: the older on/off value decides)
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     private static String policyState(android.app.admin.PackagePolicy p, boolean blockedWithout) {
         if (p == null) return blockedWithout ? "none" : "all";
         boolean empty = p.getPackageNames().isEmpty();
@@ -1198,7 +1201,7 @@ public final class FeatExposure extends FeatureGroup {
         ChangedPackages before = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? context.getPackageManager().getChangedPackages(0) : null;
         for (ApplicationInfo info : Plus.userApps(context)) denyLocalNetwork(context, info.packageName);
-        if (before != null) {
+        if (before != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Plus.store().setInt(PREF_LOCALNET_SEQ, before.getSequenceNumber());
             Plus.store().setInt(PREF_LOCALNET_BOOT, bootCount(context));
         }
@@ -1295,6 +1298,7 @@ public final class FeatExposure extends FeatureGroup {
         return out;
     }
 
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     private static boolean samePolicy(android.app.admin.PackagePolicy p, int type, Set<String> packages) {
         return p != null && p.getPolicyType() == type && p.getPackageNames().equals(packages);
     }

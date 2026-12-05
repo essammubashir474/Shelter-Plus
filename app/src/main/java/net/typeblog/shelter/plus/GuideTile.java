@@ -1,6 +1,5 @@
 package net.typeblog.shelter.plus;
 
-import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Build;
 import android.service.quicksettings.Tile;
@@ -42,12 +41,7 @@ public class GuideTile extends TileService {
         try {
             Intent intent = new Intent(this, net.typeblog.shelter.ui.GuideInspectActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                startActivityAndCollapse(PendingIntent.getActivity(this, 0x5e6170, intent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-            } else {
-                startActivityAndCollapse(intent);
-            }
+            net.typeblog.shelter.services.Tiles.startAndCollapse(this, intent, 0x5e6170);
         } catch (RuntimeException e) {
             DebugLog.e("Inspection tile failed", e);
         }

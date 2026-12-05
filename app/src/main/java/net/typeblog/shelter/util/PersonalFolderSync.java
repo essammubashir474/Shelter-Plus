@@ -168,6 +168,8 @@ public class PersonalFolderSync {
 
     // Returns true if something is left to come back for
     private static boolean scan(final Context context, Uri collection, String lastIdPref) {
+        // Never runs before Android 10 (start() checks isSupported()); said here so lint sees it
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false;
         LocalStorageManager storage = LocalStorageManager.getInstance();
         String[] folders = folders();
         long lastId = storage.getLong(lastIdPref, 0);

@@ -9,6 +9,7 @@ import android.widget.GridLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -72,6 +73,15 @@ public class CalculatorActivity extends AppCompatActivity {
                 LinearLayout.LayoutParams.WRAP_CONTENT));
         setContentView(root);
         setTitle(R.string.disguise_label);
+        // Back leaves the calculator open in the background, as a real calculator app does,
+        // instead of closing it. Through the back dispatcher, not by overriding onBackPressed()
+        // without calling super: that also works when Android's predictive back is on.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                moveTaskToBack(true);
+            }
+        });
     }
 
     private BigDecimal current() {
@@ -195,10 +205,5 @@ public class CalculatorActivity extends AppCompatActivity {
         mInput.setLength(0);
         mInput.append(s);
         mFresh = true;
-    }
-
-    @Override
-    public void onBackPressed() {
-        moveTaskToBack(true);
     }
 }

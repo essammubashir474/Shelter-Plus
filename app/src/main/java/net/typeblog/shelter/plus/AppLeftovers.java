@@ -1,5 +1,6 @@
 package net.typeblog.shelter.plus;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
@@ -217,24 +218,33 @@ public final class AppLeftovers {
     private static final int KEPT = 2;       // not installed, its data kept: archived, or uninstalled with "keep app data"
     private static final int GONE = 3;       // not installed, as far as Shelter can see
 
+    // The app as this profile knows it: also uninstalled with its data kept, disabled, and
+    // (Android 15+) archived. MATCH_DIRECT_BOOT_AWARE and _UNAWARE are missing from the flags
+    // getApplicationInfo lists (so lint calls them wrong), but Android honours them there
+    // (PackageManagerService's updateFlags): with both, an app is found whether or not this
+    // profile's storage is unlocked.
+    @SuppressLint("WrongConstant")
+    private static ApplicationInfo applicationInfo(PackageManager pm, String pkg)
+            throws PackageManager.NameNotFoundException {
+        int flags = PackageManager.MATCH_UNINSTALLED_PACKAGES | PackageManager.MATCH_DISABLED_COMPONENTS
+                | PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS
+                | PackageManager.MATCH_DIRECT_BOOT_AWARE | PackageManager.MATCH_DIRECT_BOOT_UNAWARE;
+        if (Build.VERSION.SDK_INT >= 35) {
+            // Archived apps (Android 15+) are only shown when asked for
+            return pm.getApplicationInfo(pkg, PackageManager.ApplicationInfoFlags.of(
+                    flags | PackageManager.MATCH_ARCHIVED_PACKAGES));
+        }
+        return pm.getApplicationInfo(pkg, flags);
+    }
+
     // GONE is not proof that the app's data went too. Android may hide an archived app, or one
     // uninstalled with "keep app data", from Shelter (which does not hold QUERY_ALL_PACKAGES)
     // when no user has it installed; and for an app still installed for another user (a clone
     // whose copy here was removed) it does not say whether the data here was kept.
     private static int stateHere(Context context, String pkg) {
-        PackageManager pm = context.getPackageManager();
-        int flags = PackageManager.MATCH_UNINSTALLED_PACKAGES | PackageManager.MATCH_DISABLED_COMPONENTS
-                | PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS
-                | PackageManager.MATCH_DIRECT_BOOT_AWARE | PackageManager.MATCH_DIRECT_BOOT_UNAWARE;
         ApplicationInfo info;
         try {
-            if (Build.VERSION.SDK_INT >= 35) {
-                // Archived apps (Android 15+) are only shown when asked for
-                info = pm.getApplicationInfo(pkg, PackageManager.ApplicationInfoFlags.of(
-                        flags | PackageManager.MATCH_ARCHIVED_PACKAGES));
-            } else {
-                info = pm.getApplicationInfo(pkg, flags);
-            }
+            info = applicationInfo(context.getPackageManager(), pkg);
         } catch (PackageManager.NameNotFoundException e) {
             return GONE;
         } catch (RuntimeException e) {

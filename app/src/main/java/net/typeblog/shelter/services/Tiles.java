@@ -1,5 +1,6 @@
 package net.typeblog.shelter.services;
 
+import android.annotation.SuppressLint;
 import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.Context;
@@ -14,6 +15,21 @@ import net.typeblog.shelter.util.SettingsManager;
 
 // The Quick Settings tiles. Each one only starts an ActionActivity, which does the work.
 public class Tiles {
+    // Open a screen from a tile and close the Quick Settings panel. Android 14 and later need a
+    // PendingIntent for this (the Intent variant throws for apps that target 14); before 14 only
+    // the Intent variant exists. requestCode: the PendingIntent's, one per screen.
+    // (Lint warns about the Intent variant whatever the version check around it says.)
+    @SuppressLint("StartActivityAndCollapseDeprecated")
+    @SuppressWarnings("deprecation")
+    public static void startAndCollapse(TileService tile, Intent intent, int requestCode) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            tile.startActivityAndCollapse(PendingIntent.getActivity(tile, requestCode, intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        } else {
+            tile.startActivityAndCollapse(intent);
+        }
+    }
+
     private static abstract class Base extends TileService {
         protected abstract String action();
 
@@ -43,12 +59,7 @@ public class Tiles {
             try {
                 Intent intent = ActionActivity.intent(this, action())
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                    startActivityAndCollapse(PendingIntent.getActivity(this, action().hashCode(), intent,
-                            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-                } else {
-                    startActivityAndCollapse(intent);
-                }
+                startAndCollapse(this, intent, action().hashCode());
             } catch (RuntimeException e) {
                 DebugLog.e("Tile " + action() + " failed", e);
             }
@@ -133,12 +144,7 @@ public class Tiles {
             try {
                 Intent intent = new Intent(this, net.typeblog.shelter.ui.ModeChooserActivity.class)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                    startActivityAndCollapse(PendingIntent.getActivity(this, 0x5e23, intent,
-                            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-                } else {
-                    startActivityAndCollapse(intent);
-                }
+                startAndCollapse(this, intent, 0x5e23);
             } catch (RuntimeException e) {
                 DebugLog.e("Mode tile failed", e);
             }

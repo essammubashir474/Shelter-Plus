@@ -14,6 +14,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 
+import androidx.annotation.RequiresApi;
+
 import net.typeblog.shelter.util.DebugLog;
 
 import org.json.JSONArray;
@@ -117,7 +119,8 @@ public final class NetActivity {
     // fetch the user asked for). Returns how many new entries arrived.
     static int collect(Context context, long batchToken) {
         synchronized (FETCH) {
-            if (!isOn(context)) return 0;
+            // (isOn() is false before Android 12 as well; said here again so that lint sees it)
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !isOn(context)) return 0;
             int generation;
             synchronized (LOG) {
                 generation = sGeneration;
@@ -173,6 +176,7 @@ public final class NetActivity {
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private static long deepSearch(Context context, long last, List<NetworkEvent> into) {
         long found = fetchRun(context, last, last + NEAR + KEPT, last + FAR, KEPT, into);
         if (found >= 0 || last <= 0) return found;
@@ -194,6 +198,7 @@ public final class NetActivity {
     // tokens in a row. Probes `from`, `from + step` ... up to `to` (a step of at most 5 cannot
     // jump over a run of 5); at the first batch found, fetches the whole run around it, but
     // nothing at or below `after`. Returns the newest token fetched, or -1 if none was found.
+    @RequiresApi(Build.VERSION_CODES.O)
     private static long fetchRun(Context context, long after, long from, long to, int step, List<NetworkEvent> into) {
         for (long t = Math.max(from, after + 1); t <= to; t += step) {
             List<NetworkEvent> hit = batch(context, t);
@@ -217,6 +222,7 @@ public final class NetActivity {
         return -1;
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private static List<NetworkEvent> batch(Context context, long token) {
         try {
             return Plus.dpm(context).retrieveNetworkLogs(Plus.admin(context), token);
@@ -228,6 +234,7 @@ public final class NetActivity {
 
     // Builds the new log without holding the lock, then swaps it in. `generation`: as when the
     // fetch began; if the log was deleted since, what was fetched goes with it.
+    @RequiresApi(Build.VERSION_CODES.O)
     private static void add(Context context, List<NetworkEvent> fresh, int generation) {
         JSONArray old = events(context);
         // Addresses to names, from the lookups, so a connection can show whom it went to; then

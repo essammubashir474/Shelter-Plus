@@ -653,16 +653,14 @@ public class Utility {
     }
 
     public static int getMediaStoreId(Context context, String path) {
-        Cursor cursor = context.getContentResolver().query(
+        // The only column asked for is the first; the cursor is closed again
+        try (Cursor cursor = context.getContentResolver().query(
                 MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
                 new String[]{MediaStore.MediaColumns._ID},
                 MediaStore.MediaColumns.DATA + " LIKE ? ",
-                new String[]{path}, null);
-        if (cursor == null || cursor.getCount() == 0) {
-            return -1;
-        } else {
-            cursor.moveToFirst();
-            return cursor.getInt(cursor.getColumnIndex(MediaStore.MediaColumns._ID));
+                new String[]{path}, null)) {
+            if (cursor == null || !cursor.moveToFirst()) return -1;
+            return cursor.getInt(0);
         }
     }
 
