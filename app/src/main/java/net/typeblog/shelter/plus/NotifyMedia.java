@@ -210,10 +210,20 @@ public final class NotifyMedia {
         }
     }
 
+    // The last play, pause or stop passed to the work app, and when (elapsed time)
+    private static String sLastToggle = "";
+    private static long sLastToggleAt = 0;
+
     // Work side: a button pressed on the personal side
     static void control(Context context, String action, long position) {
         MediaController c = sController;
         if (c == null) return;
+        if (repeated(c, action)) {
+            DebugLog.d("Work media: " + action + " asked again, the app already did it");
+            // The copy may show an old state: send the real one again
+            report(false);
+            return;
+        }
         MediaController.TransportControls t = c.getTransportControls();
         switch (action) {
             case "play":
@@ -236,6 +246,37 @@ public final class NotifyMedia {
                 break;
             default:
                 break;
+        }
+    }
+
+    // One tap on Pause in the system's player reached the work app twice (seen on Android 16;
+    // Next only once). The copy's state only turns to "paused" when the work app has reported
+    // back, a moment later, and until then the copy still says "playing", so a second pause can
+    // come in meanwhile. Play, pause and stop are therefore dropped when the work app is already
+    // in that state, or when the same one came less than a second ago. Skip, seek and a play
+    // after a pause always go through.
+    private static boolean repeated(MediaController c, String action) {
+        if (!"play".equals(action) && !"pause".equals(action) && !"stop".equals(action)) return false;
+        long now = android.os.SystemClock.elapsedRealtime();
+        boolean again = action.equals(sLastToggle) && now - sLastToggleAt < 1000;
+        sLastToggle = action;
+        sLastToggleAt = now;
+        if (again) return true;
+        PlaybackState state;
+        try {
+            state = c.getPlaybackState();
+        } catch (RuntimeException e) {
+            return false;
+        }
+        if (state == null) return false;
+        int s = state.getState();
+        switch (action) {
+            case "pause":
+                return s == PlaybackState.STATE_PAUSED;
+            case "stop":
+                return s == PlaybackState.STATE_STOPPED;
+            default:
+                return s == PlaybackState.STATE_PLAYING;
         }
     }
 
