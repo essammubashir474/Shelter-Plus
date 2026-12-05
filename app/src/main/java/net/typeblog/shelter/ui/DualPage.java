@@ -114,12 +114,24 @@ public class DualPage extends PlusPage {
                 toCopy = pkg;
             }
         }
+        // No WhatsApp on the phone: a second copy of another app from the ready-made sets
+        // (Telegram, a game: on the personal side and in the work profile) counts too
+        if (ready == null && whatsapps.isEmpty()) {
+            for (Object[] set : SETS) {
+                for (String pkg : installedOf((String[]) set[1])) {
+                    if (ready == null && inWork.contains(pkg)) ready = CloneHelper.label(requireContext(), pkg);
+                }
+            }
+        }
         if (ready != null) {
             hero.status(getString(R.string.dual_status_ready, bidi(ready)), HeroPreference.TONE_GOOD);
-        } else if (toCopy != null) {
-            final String copy = toCopy;
+        } else {
             hero.status(getString(R.string.dual_status_none), HeroPreference.TONE_NORMAL);
-            hero.button(getString(R.string.dual_hero_copy), () -> cloneApp(copy));
+            // The one-tap copy only when WhatsApp is there to copy
+            if (toCopy != null) {
+                final String copy = toCopy;
+                hero.button(getString(R.string.dual_hero_copy), () -> cloneApp(copy));
+            }
         }
         if (whatsapps.isEmpty()) {
             mWhatsAppStatus = getString(R.string.dual_whatsapp_status_missing);

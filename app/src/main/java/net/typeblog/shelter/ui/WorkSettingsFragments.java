@@ -211,8 +211,9 @@ public class WorkSettingsFragments {
         // Set while one of this page's sections is open on its own screen (openSection(int))
         private boolean mSectionAway = false;
 
-        // Back from one of this page's sections on its own screen. PlusPage rebuilds itself,
-        // so the states in "More on this page" follow what was changed there.
+        // Back from one of this page's sections on its own screen. A page that folds rebuilds
+        // itself here (PlusPage, AutomationFragment, NetworkFragment), so the hero and the
+        // states in "More on this page" follow what was changed there.
         protected void onBackFromSection() {
         }
 
@@ -449,6 +450,13 @@ public class WorkSettingsFragments {
             return p;
         }
 
+        // The same, with the row's old title and text (titleOld, whyOld) where this language has
+        // those and not the new ones: the row is never half in English
+        protected Preference needs(PreferenceScreen screen, int title, int titleOld, int why, int whyOld, Runnable fix) {
+            boolean fresh = ShortText.pickRes(requireContext(), title, titleOld) == title;
+            return needs(screen, fresh ? title : titleOld, fresh ? why : whyOld, fix);
+        }
+
         // An explanation kept off the page: shown by the section's (i), or added to the hero's
         // Learn more when group is the screen
         protected Preference note(PreferenceGroup group, CharSequence text) {
@@ -585,6 +593,13 @@ public class WorkSettingsFragments {
             Bundle args = getArguments() != null ? new Bundle(getArguments()) : new Bundle();
             args.remove(SearchPage.ARG_HIGHLIGHT);
             page.setArguments(args);
+            openSection(page, section);
+        }
+
+        // The same with a copy of this page made by the page itself (arguments of its own, such
+        // as a search or a filter). Coming back rebuilds this page: see onBackFromSection().
+        protected void openSection(Base page, int section) {
+            if (!(getActivity() instanceof SettingsActivity) || page == null) return;
             mSectionAway = true;
             ((SettingsActivity) getActivity()).openPage(only(page, section));
         }
@@ -844,7 +859,9 @@ public class WorkSettingsFragments {
                 all.setPersistent(false);
                 all.setTitle(R.string.plus_show_everything);
                 all.setIcon(SettingsStyle.tile(c, R.drawable.ic_p_list, pageColor()));
-                all.setOrder(Integer.MAX_VALUE);
+                // Last. Not Integer.MAX_VALUE: that is Preference.DEFAULT_ORDER, which the list
+                // replaces with "next in line" (0 here), putting the row first.
+                all.setOrder(Integer.MAX_VALUE - 1);
                 all.setOnPreferenceClickListener(x -> {
                     mShowEverything = true;
                     arrange();
@@ -1878,6 +1895,8 @@ public class WorkSettingsFragments {
             PreferenceCategory internet = addCategory(screen, R.string.category_internet);
             Bundle block = call(ServiceCommands.GET_NET_BLOCK, null, false);
             mBlockMode = block == null ? 0 : block.getInt("mode");
+            // The page may be built again (rebuild()): the list starts afresh
+            mBlocked.clear();
             if (block != null && block.getStringArray("packages") != null) {
                 mBlocked.addAll(java.util.Arrays.asList(block.getStringArray("packages")));
             }
@@ -1959,6 +1978,25 @@ public class WorkSettingsFragments {
             updateCertSummary();
 
             updateHero();
+        }
+
+        // Build the page again inside the same screen (so the list keeps its place)
+        private void rebuild() {
+            if (!isAdded()) return;
+            PreferenceScreen screen = getPreferenceScreen();
+            if (screen == null) return;
+            screen.removeAll();
+            resetArrangement();
+            build(screen);
+            arrange();
+        }
+
+        // Back from a section on its own screen (Certificates, VPN): a certificate installed or
+        // a VPN chosen there shows here too, in its row under "More on this page" and on the hero
+        @Override
+        protected void onBackFromSection() {
+            View view = getView();
+            if (view != null) view.post(this::rebuild);
         }
 
         // The hero's state: the ad filter, and whether every work app is offline

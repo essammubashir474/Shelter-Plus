@@ -56,14 +56,15 @@ public class NetworkLogPage extends PlusPage {
     private Boolean mOnlyBlocked = null;
     private int mExceptions = 0;
 
-    // The latest lookups on their own screen, with the whole list and the same filter
+    // The latest lookups on their own screen, with the whole list and the same filter. Coming
+    // back rebuilds this page, so a rule added there shows here too.
     private void openRecent() {
         if (!(getActivity() instanceof SettingsActivity)) return;
         NetworkLogPage page = new NetworkLogPage();
         Bundle args = new Bundle();
         args.putBoolean(ARG_ONLY_BLOCKED, mOnlyBlocked != null && mOnlyBlocked);
         page.setArguments(args);
-        ((SettingsActivity) getActivity()).openPage(only(page, R.string.netlog_recent));
+        openSection(page, R.string.netlog_recent);
     }
 
     @Override
@@ -102,6 +103,8 @@ public class NetworkLogPage extends PlusPage {
         long[] times = log.getLongArray("times");
         boolean[] blocked = log.getBooleanArray("blocked");
         DateFormat tf = clockFormat(requireContext(), "", true);
+        // "Blocked" or "Allowed" in words only where this language has them; the sign says it too
+        boolean stateWords = ShortText.translated(requireContext(), R.string.netlog_state_blocked);
         int limit = mOnly == R.string.netlog_recent ? MAX : ON_PAGE;
         int shown = 0, found = 0;
         if (apps != null && domains != null && times != null && blocked != null) {
@@ -112,8 +115,10 @@ public class NetworkLogPage extends PlusPage {
                 final String d = domains.get(i);
                 String note = notes != null && i < notes.size() ? notes.get(i) : "";
                 // Blocked or let through: a sign, and the same in words for screen readers
-                Preference row = item(recent, d, getString(blocked[i] ? R.string.netlog_state_blocked : R.string.netlog_state_allowed)
-                                + "  ·  " + apps.get(i) + "  ·  " + tf.format(new Date(times[i]))
+                String state = stateWords
+                        ? getString(blocked[i] ? R.string.netlog_state_blocked : R.string.netlog_state_allowed) + "  ·  "
+                        : "";
+                Preference row = item(recent, d, state + apps.get(i) + "  ·  " + tf.format(new Date(times[i]))
                                 + (note.isEmpty() ? "" : "\n" + getString(R.string.netx_log_safe, note)),
                         0, () -> rule(d));
                 mark(row, blocked[i] ? MARK_WARN : MARK_OFF);

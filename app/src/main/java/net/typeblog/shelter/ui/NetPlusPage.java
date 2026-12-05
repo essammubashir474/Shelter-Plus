@@ -448,7 +448,9 @@ public class NetPlusPage extends PlusPage {
         }
         boolean lockdown = v.getBoolean("lockdown");
         String label = BidiFormatter.getInstance().unicodeWrap(v.getString("vpnLabel", vpn));
-        text(cat, getString(lockdown ? R.string.netx_exc_state_lockdown : R.string.netx_exc_state_no_lockdown, label));
+        // The state of the VPN: long, but it must stay on screen (not hidden as an explanation)
+        text(cat, getString(lockdown ? R.string.netx_exc_state_lockdown : R.string.netx_exc_state_no_lockdown, label))
+                .getExtras().putBoolean(EXTRA_KEEP, true);
         Set<String> now = set(v, "packages");
         mExcStatus = labels(apps, now, 2);
         item(cat, getString(R.string.netx_exc_apps),

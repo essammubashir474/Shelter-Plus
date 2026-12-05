@@ -104,10 +104,27 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         if (!isAdded()) return;
         PreferenceScreen screen = getPreferenceScreen();
         if (screen == null) return;
+        mRebuilds++;
         screen.removeAll();
         resetArrangement();
         build(screen);
         arrange();
+    }
+
+    // How often the page was rebuilt (so a return that rebuilt it already does not do it twice)
+    private int mRebuilds = 0;
+
+    // Back from a section on its own screen ("Other apps", "More automation"): what changed
+    // there shows here too, on the hero ("MacroDroid: on") and under "More on this page". This
+    // runs before this page's own onResume(), which may rebuild it already.
+    @Override
+    protected void onBackFromSection() {
+        final int before = mRebuilds;
+        android.view.View view = getView();
+        if (view == null) return;
+        view.post(() -> {
+            if (isAdded() && mRebuilds == before) rebuild();
+        });
     }
 
     private boolean mAway = false;
@@ -172,7 +189,9 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         mUsageAccess = result != null && result.getBoolean("usageAccess");
 
         // ---- the card on top: how many apps freeze by themselves ----
-        HeroPreference hero = hero(screen, R.string.automation_lead, 0);
+        // The lead where this language has it, else the card's translated description
+        HeroPreference hero = hero(screen,
+                ShortText.pick(requireContext(), R.string.automation_lead, R.string.hub_automation_desc), null);
         boolean anyTrigger = mSettings.getBoolean(FreezeAutomation.PREF_ON_BOOT, false)
                 || mSettings.getInt(FreezeAutomation.PREF_SCHEDULE_FREEZE, -1) >= 0
                 || mSettings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1) >= 0
@@ -195,7 +214,9 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         // Freezing after leaving an app needs usage access in the work profile
         mNeedsUsage = mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1) >= 0 && !mUsageAccess;
         if (mNeedsUsage) {
-            details(needs(screen, R.string.plus_needs_usage_title, R.string.plus_needs_usage_why,
+            // The old, translated title and line where this language lacks the new ones
+            details(needs(screen, R.string.plus_needs_usage_title, R.string.focus_access_give,
+                    R.string.plus_needs_usage_why, R.string.access_usage_missing,
                     () -> requestWorkAccess("usage", R.string.access_usage_close, this::rebuild)),
                     R.string.access_usage_missing);
         }

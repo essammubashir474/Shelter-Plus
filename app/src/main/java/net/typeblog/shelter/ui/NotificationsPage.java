@@ -122,7 +122,9 @@ public class NotificationsPage extends PlusPage {
 
         // Notification access for the work profile's Shelter: a row under the hero until given
         if (!n.getBoolean("access")) {
-            Preference need = needs(screen, R.string.plus_needs_notif_title, R.string.plus_needs_notif_why,
+            // The old, translated row's texts where this language lacks the new ones
+            Preference need = needs(screen, R.string.plus_needs_notif_title, R.string.notif_access_give,
+                    R.string.plus_needs_notif_why, R.string.notif_access_desc,
                     () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
             details(need, getString(R.string.notif_access_desc) + "\n\n" + getString(R.string.fn_access_needed_by));
             // The search still finds it by its old title
@@ -262,14 +264,15 @@ public class NotificationsPage extends PlusPage {
         return new HashSet<>(Arrays.asList(values == null ? new String[0] : values));
     }
 
-    // The history on its own screen, with the whole list and the same search
+    // The history on its own screen, with the whole list and the same search. Coming back
+    // rebuilds this page, so a history cleared there is gone here too.
     private void openHistory() {
         if (!(getActivity() instanceof SettingsActivity)) return;
         NotificationsPage page = new NotificationsPage();
         Bundle args = new Bundle();
         args.putString(ARG_SEARCH, mSearch == null ? "" : mSearch);
         page.setArguments(args);
-        ((SettingsActivity) getActivity()).openPage(only(page, R.string.notif_history));
+        openSection(page, R.string.notif_history);
     }
 
     // Ask the work profile something slow off the main thread, then continue on it
