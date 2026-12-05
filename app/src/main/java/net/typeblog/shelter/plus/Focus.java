@@ -379,8 +379,9 @@ public final class Focus {
             int max = allowed + todayCount("openBonus", pkg);
             int count = todayCount("opens", pkg) + 1;
             if (count > max) {
-                // One open too many: not counted, the app is paused until tomorrow
-                pauseForOpens(context, pkg, allowed);
+                // One open too many: not counted, the app is paused until tomorrow. The
+                // notification counts the extra opens given today too.
+                pauseForOpens(context, pkg, max);
                 continue;
             }
             setTodayCount("opens", pkg, count);
@@ -413,7 +414,7 @@ public final class Focus {
         Api.workEvent("limit_reached", ev);
         PlusNotify.post(context, PlusNotify.ID_LIMIT + pkg.hashCode(),
                 context.getString(R.string.life_opens_reached_title, Plus.label(context, pkg)),
-                context.getString(R.string.life_opens_reached_desc, allowed) + "\n"
+                context.getResources().getQuantityString(R.plurals.life_opens_reached_desc, allowed, allowed) + "\n"
                         + context.getString(R.string.life_more_tap),
                 askForMore(context, pkg, true));
     }

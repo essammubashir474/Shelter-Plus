@@ -194,13 +194,15 @@ public class LifePage extends PlusPage {
     private void buildContacts(PreferenceCategory contacts, Bundle info) {
         Set<String> keys = Plus.getSet(LifeContacts.PREF_KEYS), groups = Plus.getSet(LifeContacts.PREF_GROUPS);
         String chosen = keys.isEmpty() && groups.isEmpty() ? getString(R.string.plus_none_chosen)
-                : getString(R.string.life_contacts_chosen, keys.size(), groups.size());
+                : getString(R.string.life_contacts_chosen,
+                        getResources().getQuantityString(R.plurals.life_contacts_people, keys.size(), keys.size()),
+                        getResources().getQuantityString(R.plurals.life_contacts_labels, groups.size(), groups.size()));
         item(contacts, getString(R.string.life_contacts_choose), chosen, R.drawable.ic_p_contacts,
                 () -> withPermission(Manifest.permission.READ_CONTACTS, R.string.life_contacts_permission, this::chooseContacts));
         int count = info == null ? 0 : info.getInt("count");
         long last = info == null ? 0 : info.getLong("last");
         String state = last <= 0 ? getString(R.string.life_contacts_never)
-                : getString(R.string.life_contacts_state, count, when(last));
+                : getResources().getQuantityString(R.plurals.life_contacts_state, count, count, when(last));
         item(contacts, getString(R.string.life_contacts_copy), state, R.drawable.ic_p_update,
                 () -> withPermission(Manifest.permission.READ_CONTACTS, R.string.life_contacts_permission, () -> {
                     // Nothing chosen yet: choosing comes first (it copies right after)
@@ -214,7 +216,7 @@ public class LifePage extends PlusPage {
                 });
         if (count > 0) {
             item(contacts, R.string.life_contacts_remove, R.string.life_contacts_remove_desc, R.drawable.ic_p_delete, () ->
-                    confirm(getString(R.string.life_contacts_remove), getString(R.string.life_contacts_remove_confirm, count),
+                    confirm(getString(R.string.life_contacts_remove), getResources().getQuantityString(R.plurals.life_contacts_remove_confirm, count, count),
                             getString(R.string.life_remove), () -> {
                                 Bundle r = work(FeatLife.CONTACTS_CLEAR, null);
                                 if (r != null && r.getBoolean("ok")) Plus.store().setLong(LifeContacts.PREF_LAST, 0);
@@ -367,7 +369,7 @@ public class LifePage extends PlusPage {
         boolean on = info != null && info.getBoolean("on");
         long last = info == null ? 0 : info.getLong("last");
         String state = !on || last <= 0 ? getString(R.string.life_busy_never)
-                : getString(R.string.life_busy_state, info.getInt("count"), when(last));
+                : getResources().getQuantityString(R.plurals.life_busy_state, info.getInt("count"), info.getInt("count"), when(last));
         item(busy, getString(R.string.life_busy_copy), state, R.drawable.ic_p_schedule,
                 () -> withPermission(Manifest.permission.READ_CALENDAR, R.string.life_busy_permission, () -> copyBusy(false)));
         int days = Plus.store().getInt(LifeBusy.PREF_DAYS, 14);
@@ -416,7 +418,7 @@ public class LifePage extends PlusPage {
             if (e != null) DebugLog.e("Busy blocks: copying failed", e);
             if (!quietly) {
                 if (r != null && r.getBoolean("ok")) {
-                    toast(getString(R.string.life_busy_done, r.getInt("count")));
+                    toast(getResources().getQuantityString(R.plurals.life_busy_done, r.getInt("count"), r.getInt("count")));
                 } else {
                     toast(getString(R.string.command_failed, e != null ? e.toString()
                             : r == null ? getString(R.string.work_profile_unreachable) : r.getString("error")));
@@ -555,7 +557,8 @@ public class LifePage extends PlusPage {
                                             getString(R.string.life_kit_leave_yes), () -> {
                                                 Bundle r = work(FeatLife.KIT_LEAVE, null);
                                                 if (r != null && r.getBoolean("ok")) {
-                                                    message(getString(R.string.life_kit_leave), getString(R.string.life_kit_left));
+                                                    message(getString(R.string.life_kit_leave), getString(r.getInt("count") > 0
+                                                            ? R.string.life_kit_left : R.string.life_kit_left_none));
                                                 }
                                                 refresh();
                                             })));
@@ -571,8 +574,9 @@ public class LifePage extends PlusPage {
     // "Leaving the job" names every app it removes, and the user's own apps it keeps
     private String leaveText(Bundle kit) {
         ArrayList<String> remove = kit.getStringArrayList("remove"), kept = kit.getStringArrayList("kept");
-        String text = getString(R.string.life_kit_leave_confirm, kit.getString("name", ""),
-                remove == null || remove.isEmpty() ? getString(R.string.life_kit_leave_none) : labelList(remove));
+        String text = remove == null || remove.isEmpty()
+                ? getString(R.string.life_kit_leave_none, kit.getString("name", ""))
+                : getString(R.string.life_kit_leave_confirm, kit.getString("name", ""), labelList(remove));
         if (kept != null && !kept.isEmpty()) text += "\n\n" + getString(R.string.life_kit_leave_kept, labelList(kept));
         return text;
     }
@@ -987,7 +991,7 @@ public class LifePage extends PlusPage {
         try (OutputStream out = requireContext().getContentResolver().openOutputStream(uri)) {
             if (out == null) throw new IllegalStateException("Cannot write the file");
             out.write(b.toString().getBytes(StandardCharsets.UTF_8));
-            toast(getString(R.string.life_room_saved, apps.size()));
+            toast(getResources().getQuantityString(R.plurals.life_room_saved, apps.size(), apps.size()));
         } catch (Exception e) {
             message(getString(R.string.life_room_list), e.toString());
         }

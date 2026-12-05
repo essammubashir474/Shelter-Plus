@@ -11,7 +11,16 @@
     <!-- Contact bridge -->
     <string name="life_contacts">Contacts for work apps</string>
     <string name="life_contacts_choose">Choose contacts to copy</string>
-    <string name="life_contacts_chosen">%1$d people and %2$d labels chosen</string>
+    <!-- %1$s: life_contacts_people, %2$s: life_contacts_labels -->
+    <string name="life_contacts_chosen">%1$s and %2$s chosen</string>
+    <plurals name="life_contacts_people">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+    <plurals name="life_contacts_labels">
+        <item quantity="one">%1$d label</item>
+        <item quantity="other">%1$d labels</item>
+    </plurals>
     <string name="life_contacts_permission">Shelter reads only the personal contacts you pick, to copy them into the work profile. Android will ask you to allow access to contacts.</string>
     <string name="life_contacts_pick_people">Pick people</string>
     <string name="life_contacts_pick_labels">Pick whole labels</string>
@@ -21,13 +30,19 @@
     <string name="life_contacts_label_row">%1$s (%2$s)</string>
     <string name="life_contacts_copy">Copy them now</string>
     <string name="life_contacts_never">Not copied yet</string>
-    <string name="life_contacts_state">%1$d contacts in the work profile, copied %2$s</string>
+    <plurals name="life_contacts_state">
+        <item quantity="one">%1$d contact in the work profile, copied %2$s</item>
+        <item quantity="other">%1$d contacts in the work profile, copied %2$s</item>
+    </plurals>
     <string name="life_contacts_done">Contacts copied: %1$d new, %2$d updated, %3$d removed</string>
     <string name="life_contacts_auto">Keep them up to date</string>
     <string name="life_contacts_auto_desc">Copies again when you open Shelter or this page and the last copy is older than 12 hours. For a daily copy without opening Shelter, an automation app can run main.contactsSync.</string>
     <string name="life_contacts_remove">Remove the copies</string>
     <string name="life_contacts_remove_desc">Deletes the contacts Shelter copied into the work profile. Your personal contacts stay as they are.</string>
-    <string name="life_contacts_remove_confirm">Delete the %1$d contacts Shelter copied into the work profile? Your personal contacts are not touched.</string>
+    <plurals name="life_contacts_remove_confirm">
+        <item quantity="one">Delete the %1$d contact Shelter copied into the work profile? Your personal contacts are not touched.</item>
+        <item quantity="other">Delete the %1$d contacts Shelter copied into the work profile? Your personal contacts are not touched.</item>
+    </plurals>
     <string name="life_contacts_privacy">A second WhatsApp or Telegram in the work profile sees only these copies, never your whole address book. Names, numbers, e-mail addresses and the company are copied; nothing leaves the phone. Untick someone and their copy is removed the next time.</string>
     <string name="life_contacts_no_permission">Shelter could not allow itself to use contacts inside the work profile</string>
     <string name="life_contacts_read_first">Allow Shelter to read contacts first, on the Second phone life page</string>
@@ -36,8 +51,14 @@
     <string name="life_busy">Busy times for work calendars</string>
     <string name="life_busy_copy">Copy busy times now</string>
     <string name="life_busy_never">Not copied yet</string>
-    <string name="life_busy_state">%1$d busy times in the work profile, copied %2$s</string>
-    <string name="life_busy_done">%1$d busy times copied</string>
+    <plurals name="life_busy_state">
+        <item quantity="one">%1$d busy time in the work profile, copied %2$s</item>
+        <item quantity="other">%1$d busy times in the work profile, copied %2$s</item>
+    </plurals>
+    <plurals name="life_busy_done">
+        <item quantity="one">%1$d busy time copied</item>
+        <item quantity="other">%1$d busy times copied</item>
+    </plurals>
     <string name="life_busy_permission">Shelter reads the start and end times of your personal calendar events (never their titles, places or people) to show them as Busy inside the work profile. Android will ask you to allow calendar access.</string>
     <string name="life_busy_options">What to copy</string>
     <string name="life_busy_options_desc">The next %1$d days, without all-day events</string>
@@ -65,7 +86,7 @@
     <string name="life_qs_desc">Google switched Quick Share off inside work profiles. The files are copied into the personal profile\'s Shelter folder (Pictures, Movies, Music or Download) on the way, and photos lose their location if that is switched on in Privacy.</string>
     <string name="life_qs_missing">No Quick Share was found on this phone.</string>
     <string name="life_qs_files_only">Quick Share sends files; there is no file in what was shared</string>
-    <string name="life_qs_confirm">Pass %1$s to the personal profile and open Quick Share there with them? Copies stay in the personal profile\'s Shelter folder.</string>
+    <string name="life_qs_confirm">Pass %1$s to the personal profile and open Quick Share there? Copies stay in the personal profile\'s Shelter folder.</string>
     <string name="life_qs_refused">Nothing was passed on: Shelter only passes on files that the sharing app hands over itself.</string>
     <string name="life_qs_some_refused">Some items were left out: Shelter only passes on files that the sharing app hands over itself.</string>
 
@@ -161,13 +182,14 @@
     <string name="life_kit_leave">I left this job</string>
     <string name="life_kit_leave_desc">Removes the kit\'s apps and their data from the work profile</string>
     <string name="life_kit_leave_confirm">Remove these apps of %1$s from the work profile, with all their data (chats, files, accounts inside them)?\n%2$s\n\nExport anything you want to keep first.</string>
-    <string name="life_kit_leave_none">No app of the kit would be removed.</string>
+    <string name="life_kit_leave_none">Leave the kit %1$s? No app is removed, only the restrictions the kit switched on are lifted.</string>
     <string name="life_kit_leave_kept">Kept, because they were in the work profile before the kit:\n%1$s</string>
     <string name="life_kit_kept">kept: it was here before the kit</string>
     <string name="life_kit_leave_continue">Continue</string>
     <string name="life_kit_leave_sure">This cannot be undone.</string>
     <string name="life_kit_leave_yes">Remove them</string>
     <string name="life_kit_left">The kit\'s apps are being removed. If Android asks you to confirm, a notification from the work profile opens the question.</string>
+    <string name="life_kit_left_none">You left the kit. Its restrictions are lifted; no app was removed.</string>
     <string name="life_kit_removed_title">%1$s was removed</string>
     <string name="life_kit_removed_desc">It belonged to the team kit you left.</string>
     <string name="life_kit_confirm_title">%1$s is frozen and emptied</string>
@@ -238,7 +260,10 @@
     <string name="life_opens_last_title">Last open of %1$s today</string>
     <string name="life_opens_last_desc">This is the last time it opens today. Make it count.</string>
     <string name="life_opens_reached_title">%1$s: no opens left today</string>
-    <string name="life_opens_reached_desc">It was allowed %1$d opens today and is paused until midnight.</string>
+    <plurals name="life_opens_reached_desc">
+        <item quantity="one">It was allowed %1$d open today and is paused until midnight.</item>
+        <item quantity="other">It was allowed %1$d opens today and is paused until midnight.</item>
+    </plurals>
 
     <!-- Personal apps -->
     <string name="life_p">Personal apps (with Shizuku)</string>
@@ -303,7 +328,10 @@
     <string name="life_room_list_desc">A text file; Apps, Rebuild from a list reads it back later</string>
     <string name="life_room_file_name">shelter-work-apps.txt</string>
     <string name="life_room_file_header"># Apps of the Shelter work profile. Shelter: Apps, Rebuild from a list reads this file.</string>
-    <string name="life_room_saved">%1$d apps saved</string>
+    <plurals name="life_room_saved">
+        <item quantity="one">%1$d app saved</item>
+        <item quantity="other">%1$d apps saved</item>
+    </plurals>
     <string name="life_room_files">2. Copy your files out, then remove the profile</string>
     <string name="life_room_files_desc">On the Security page: Rescue files, then Delete work profile. App data is lost; export what the apps let you first. Shelter\'s settings: Tools tab, Export.</string>
     <string name="life_room_private">3. Private Space instead</string>
