@@ -80,6 +80,9 @@ public class ServiceCommands {
     public static final String GET_SYNC_LINK = "getSyncLink";
     public static final String GET_LISTENERS = "getNotificationListeners";
     public static final String SET_LISTENERS = "setNotificationListeners";
+    // The personal copy's own language (Android 13+): "tags", language tags, empty for the
+    // phone's language. The work copy takes it if it differs; "changed" says whether it did.
+    public static final String SET_APP_LOCALES = "setAppLocales";
 
     // Values of GET_INSTALL_STATES
     public static final int STATE_UNKNOWN = 0;
@@ -211,6 +214,13 @@ public class ServiceCommands {
             case SET_POLICY: {
                 String err = ProfilePolicies.set(context, args.getString("key"), args.getBoolean("value"));
                 return err == null ? ok() : error(err);
+            }
+
+            case SET_APP_LOCALES: {
+                // The same language as the personal copy (util/AppLocales)
+                Bundle result = ok();
+                result.putBoolean("changed", net.typeblog.shelter.util.AppLocales.apply(context, args.getString("tags", "")));
+                return result;
             }
 
             case SET_PREF: {

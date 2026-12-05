@@ -312,10 +312,17 @@ class Sweep:
         }
 
     def set_look(self, look):
-        if look.get("locale"):
-            self.sh("cmd locale set-app-locales %s --user 0 --locales %s" % (PKG, shlex.quote(look["locale"])))
-        else:
-            self.sh("cmd locale set-app-locales %s --user 0" % PKG)
+        # The app language for both copies: the work copy makes text too (labels, answers)
+        users = [0]
+        work = self.work_user()
+        if work is not None:
+            users.append(work)
+        for user in users:
+            if look.get("locale"):
+                self.sh("cmd locale set-app-locales %s --user %d --locales %s"
+                        % (PKG, user, shlex.quote(look["locale"])))
+            else:
+                self.sh("cmd locale set-app-locales %s --user %d" % (PKG, user))
         night = look.get("night", "no")
         if night in ("yes", "no", "auto"):
             self.sh("cmd uimode night %s" % night)

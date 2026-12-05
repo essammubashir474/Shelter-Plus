@@ -44,6 +44,9 @@ public class SettingsActivity extends AppCompatActivity
             return;
         }
         mServiceWork = IShelterService.Stub.asInterface(binder);
+        // The language may have been changed while this window was open (it is then recreated):
+        // the work copy follows (Android 13+)
+        if (savedInstanceState != null) net.typeblog.shelter.util.AppLocales.pushToWork(this, mServiceWork);
 
         setContentView(R.layout.activity_settings);
         setSupportActionBar(findViewById(R.id.settings_toolbar));
