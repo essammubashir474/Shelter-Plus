@@ -11,6 +11,7 @@
     <plurals name="safety_status_ready">
         <item quantity="other">Siap · %d aplikasi di daftar darurat</item>
     </plurals>
+    <string name="safety_status_ready_all">Siap · semua aplikasi kerja Anda</string>
     <string name="safety_hero_back">Kembalikan</string>
     <string name="safety_hero_end">Akhiri</string>
     <string name="safety_hero_hide">Sembunyikan, kunci</string>

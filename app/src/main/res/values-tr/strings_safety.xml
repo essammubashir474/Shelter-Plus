@@ -12,6 +12,7 @@
         <item quantity="one">Hazır · listede %d uygulama</item>
         <item quantity="other">Hazır · listede %d uygulama</item>
     </plurals>
+    <string name="safety_status_ready_all">Hazır · tüm iş uygulamalarınız</string>
     <string name="safety_hero_back">Geri getir</string>
     <string name="safety_hero_end">Bitir</string>
     <string name="safety_hero_hide">Gizle ve kilitle</string>

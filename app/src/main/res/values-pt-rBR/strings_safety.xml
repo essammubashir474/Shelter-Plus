@@ -15,6 +15,7 @@
         <item quantity="many">Pronto · %d apps na lista de emergência</item>
         <item quantity="other">Pronto · %d apps na lista de emergência</item>
     </plurals>
+    <string name="safety_status_ready_all">Pronto · todos os seus apps de trabalho</string>
     <string name="safety_hero_back">Reativar apps</string>
     <string name="safety_hero_end">Encerrar</string>
     <string name="safety_hero_hide">Ocultar e bloquear</string>

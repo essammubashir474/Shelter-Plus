@@ -17,6 +17,7 @@
         <item quantity="many">Готово · в экстренном списке: %d</item>
         <item quantity="other">Готово · в экстренном списке: %d</item>
     </plurals>
+    <string name="safety_status_ready_all">Готово · все рабочие приложения</string>
     <string name="safety_hero_back">Вернуть</string>
     <string name="safety_hero_end">Выключить</string>
     <string name="safety_hero_hide">Скрыть и блокировать</string>

@@ -15,6 +15,7 @@
         <item quantity="many">Listo · %d apps en lista de emergencia</item>
         <item quantity="other">Listo · %d apps en lista de emergencia</item>
     </plurals>
+    <string name="safety_status_ready_all">Listo · todas tus apps de trabajo</string>
     <string name="safety_hero_back">Recuperar</string>
     <string name="safety_hero_end">Terminar</string>
     <string name="safety_hero_hide">Ocultar y bloquear</string>

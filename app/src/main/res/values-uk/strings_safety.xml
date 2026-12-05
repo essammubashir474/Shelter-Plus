@@ -17,6 +17,7 @@
         <item quantity="many">Напоготові · в екстреному списку: %d</item>
         <item quantity="other">Напоготові · в екстреному списку: %d</item>
     </plurals>
+    <string name="safety_status_ready_all">Напоготові · усі ваші робочі програми</string>
     <string name="safety_hero_back">Повернути</string>
     <string name="safety_hero_end">Завершити</string>
     <string name="safety_hero_hide">Сховати, заблокувати</string>

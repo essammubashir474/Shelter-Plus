@@ -13,6 +13,7 @@
         <item quantity="one">প্রস্তুত · জরুরি তালিকায় %dটি অ্যাপ</item>
         <item quantity="other">প্রস্তুত · জরুরি তালিকায় %dটি অ্যাপ</item>
     </plurals>
+    <string name="safety_status_ready_all">প্রস্তুত · আপনার সব অফিস অ্যাপ</string>
     <string name="safety_hero_back">ফিরিয়ে আনুন</string>
     <string name="safety_hero_end">শেষ করুন</string>
     <string name="safety_hero_hide">অ্যাপ লুকান ও লক করুন</string>

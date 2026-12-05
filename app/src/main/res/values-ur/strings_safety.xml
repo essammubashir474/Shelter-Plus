@@ -13,6 +13,7 @@
         <item quantity="one">تیار · آپ کی ہنگامی فہرست میں %d ایپ</item>
         <item quantity="other">تیار · آپ کی ہنگامی فہرست میں %d ایپس</item>
     </plurals>
+    <string name="safety_status_ready_all">تیار · آپ کی تمام دفتری ایپس</string>
     <string name="safety_hero_back">واپس لائیں</string>
     <string name="safety_hero_end">ختم کریں</string>
     <string name="safety_hero_hide">چھپائیں اور لاک کریں</string>

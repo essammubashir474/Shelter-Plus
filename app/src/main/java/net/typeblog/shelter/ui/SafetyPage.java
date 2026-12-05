@@ -241,7 +241,12 @@ public class SafetyPage extends PlusPage {
                 if (w.getBoolean("allApps") ? !net.typeblog.shelter.plus.Plus.comesWithProfile(a.pkg)
                         : chosen.contains(a.pkg)) n++;
             }
-            hero.status(getResources().getQuantityString(R.plurals.safety_status_ready, n, n), HeroPreference.TONE_NORMAL)
+            // No work apps yet and the list means "all of them": "0 apps on your emergency list"
+            // would contradict the row "All your work apps" (where this is translated)
+            boolean allOfNone = n == 0 && w.getBoolean("allApps")
+                    && ShortText.translated(requireContext(), R.string.safety_status_ready_all);
+            hero.status(allOfNone ? getString(R.string.safety_status_ready_all)
+                            : getResources().getQuantityString(R.plurals.safety_status_ready, n, n), HeroPreference.TONE_NORMAL)
                     .button(getString(R.string.safety_hero_hide), this::panicNow);
         }
     }

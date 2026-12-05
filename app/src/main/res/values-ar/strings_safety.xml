@@ -21,6 +21,7 @@
         <item quantity="many">جاهز · %d تطبيقًا في قائمة الطوارئ</item>
         <item quantity="other">جاهز · %d تطبيق في قائمة الطوارئ</item>
     </plurals>
+    <string name="safety_status_ready_all">جاهز · كل تطبيقات العمل</string>
     <string name="safety_hero_back">إرجاعها</string>
     <string name="safety_hero_end">إنهاء</string>
     <string name="safety_hero_hide">الإخفاء والقفل</string>

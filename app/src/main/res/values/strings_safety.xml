@@ -20,6 +20,8 @@
         <item quantity="one">Ready · %d app on your emergency list</item>
         <item quantity="other">Ready · %d apps on your emergency list</item>
     </plurals>
+    <!-- max 40: the same state while the list means "All your work apps" and there are none yet -->
+    <string name="safety_status_ready_all">Ready · all your work apps</string>
     <!-- max 14: button on the Emergencies page; unfreezes the hidden apps -->
     <string name="safety_hero_back">Bring back</string>
     <!-- max 14: button on the Emergencies page; ends border mode or repair-shop mode -->

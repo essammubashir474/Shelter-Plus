@@ -13,6 +13,7 @@
         <item quantity="one">तैयार · आपात सूची में %d ऐप</item>
         <item quantity="other">तैयार · आपात सूची में %d ऐप</item>
     </plurals>
+    <string name="safety_status_ready_all">तैयार · आपके सभी वर्क ऐप</string>
     <string name="safety_hero_back">वापस लाएं</string>
     <string name="safety_hero_end">खत्म करें</string>
     <string name="safety_hero_hide">ऐप छिपाकर लॉक करें</string>

@@ -11,6 +11,7 @@
     <plurals name="safety_status_ready">
         <item quantity="other">已就緒 · 緊急清單中有 %d 個應用程式</item>
     </plurals>
+    <string name="safety_status_ready_all">已就緒 · 所有工作應用程式</string>
     <string name="safety_hero_back">找回</string>
     <string name="safety_hero_end">結束</string>
     <string name="safety_hero_hide">隱藏應用程式並鎖定</string>
