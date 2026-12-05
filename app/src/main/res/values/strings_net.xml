@@ -6,7 +6,7 @@
     <string name="netx_entry_desc">Wi-Fi-only apps, filter lists, encrypted DNS, SafeSearch, VPN exceptions, Android\'s network log, and what work apps can see</string>
     <string name="netx_intro">More control over how work apps reach the internet. Everything here stays on this phone: Shelter only goes online when you tap a button that says so.</string>
     <string name="netx_needs_android">Needs Android %1$d or later.</string>
-    <string name="netx_needs_filter">Works through the ad and tracker filter (Network page, Shelter Plus section), which is off. Shelter offers to switch it on when you choose a setting here.</string>
+    <string name="netx_needs_filter">Filter lists, encrypted DNS and SafeSearch work through the ad and tracker filter, which is off. Shelter offers to switch it on when you choose one of these settings.</string>
     <string name="netx_filter_off">The ad and tracker filter is off</string>
     <string name="netx_filter_off_desc">Tap to switch it on. Filter lists, encrypted DNS and SafeSearch work through it.</string>
     <string name="netx_filter_lists_summary">Blocks the domains on your chosen lists: %1$s</string>
@@ -133,11 +133,11 @@
 
     <!-- 40: exceptions to the VPN's kill switch -->
     <string name="netx_exc">Exceptions to \"block connections without VPN\"</string>
-    <string name="netx_exc_no_vpn">The work profile has no always-on VPN app. Set one on the Network page first.</string>
-    <string name="netx_exc_shelter_vpn">Shelter\'s own filter or internet block holds the work profile\'s VPN slot. It never uses lockdown, so no app needs an exception. To use exceptions, set a VPN app as the always-on VPN on the Network page.</string>
-    <string name="netx_exc_no_vpn_desc">Needs a VPN app set as the work profile\'s always-on VPN (VPN section of the Network page). Then chosen apps can reach the internet even while the VPN is down, and everything else stays blocked.</string>
-    <string name="netx_exc_state_lockdown">%1$s is the always-on VPN with lockdown: without it, work apps cannot get online. Apps chosen below may go around it.</string>
-    <string name="netx_exc_state_no_lockdown">%1$s is the always-on VPN, without lockdown. Choosing apps below also turns lockdown on, so that every other app is blocked while the VPN is down.</string>
+    <string name="netx_exc_no_vpn">The work profile has no always-on VPN app. Set one on the Internet and ads page first.</string>
+    <string name="netx_exc_shelter_vpn">Shelter\'s own filter or internet block holds the work profile\'s VPN slot. It never uses lockdown, so no app needs an exception. To use exceptions, set a VPN app as the always-on VPN on the Internet and ads page.</string>
+    <string name="netx_exc_no_vpn_desc">Needs a VPN app set as the work profile\'s always-on VPN (VPN section of the Internet and ads page). Then chosen apps can reach the internet even while the VPN is down, and everything else stays blocked.</string>
+    <string name="netx_exc_state_lockdown">%1$s is the always-on VPN with lockdown: without it, work apps cannot get online. The apps you choose here may go around it.</string>
+    <string name="netx_exc_state_no_lockdown">%1$s is the always-on VPN, without lockdown. Choosing apps here also turns lockdown on, so that every other app is blocked while the VPN is down.</string>
     <string name="netx_exc_apps">Apps allowed without the VPN</string>
     <string name="netx_exc_apps_desc">None. For a home camera app, a hotel Wi-Fi login, or a bank that refuses VPNs.</string>
     <string name="netx_exc_confirm">%1$s will reach the internet directly whenever %2$s is not connected, without its protection.</string>
@@ -232,6 +232,102 @@
     <string name="netx_see_safe_on">SafeSearch: active</string>
     <string name="netx_see_safe_off">SafeSearch: chosen, but not active right now</string>
     <string name="netx_see_last_ip">Last public address: %1$s (%2$s)</string>
-    <string name="netx_see_hint_shelter">Shelter\'s filter takes the work profile\'s VPN slot, so to work apps the network looks like a VPN. If a work app refuses to run with a VPN, switch the filter off and use the network log above instead: it needs no VPN.</string>
+    <string name="netx_see_hint_shelter">Shelter\'s filter takes the work profile\'s VPN slot, so to work apps the network looks like a VPN. If a work app refuses to run with a VPN, switch the filter off and use \"Network log that keeps your VPN\" on this page instead: it needs no VPN.</string>
     <string name="netx_see_hint_interfaces">Work apps do not use a VPN, but any app can see that a VPN interface (%1$s) exists on the phone, for example from a VPN in the personal profile. Apps that look for it can tell a VPN is on somewhere, even though their own traffic does not use it.</string>
+
+    <!-- ==== "make it simple": shorter texts of the network pages. Each text has a length
+         budget: "max N" is the most characters that fit. ==== -->
+
+    <!-- The Plus tab's "Internet and ads" card: the work profile's network page -->
+    <!-- max 22: title of the page; the same text as its card on the Plus tab -->
+    <string name="net_title_short">Internet and ads</string>
+    <!-- max 90: the sentence at the top of the page -->
+    <string name="net_lead">Block ads and trackers, or cut work apps off the internet.</string>
+    <!-- max 20: state on that page (and on More network controls) -->
+    <string name="net_status_filter_on">Ad filter: on</string>
+    <!-- max 20 -->
+    <string name="net_status_filter_off">Ad filter: off</string>
+    <!-- max 24: put after the filter state and " · " while every work app is cut off -->
+    <string name="net_status_blocked_all">All work apps offline</string>
+    <!-- max 32: section title (long version: "Shelter Plus") -->
+    <string name="netplus_category_short">Ads and trackers</string>
+    <!-- max 32: switch title (long version: "Block ads and trackers in work apps") -->
+    <string name="netplus_filter_short">Block ads and trackers</string>
+    <!-- max 70 -->
+    <string name="netplus_filter_desc_short">About 80,000 ad, tracker and malware sites stay out of reach</string>
+    <!-- max 32: switch title (long version: "Keep filtering while apps are cut off") -->
+    <string name="netplus_soft_cutoff_short">Keep filtering cut-off apps</string>
+    <!-- max 70 -->
+    <string name="netplus_soft_cutoff_desc_short">The filter keeps running, but cut-off apps get a weaker block</string>
+    <!-- max 70 -->
+    <string name="netplus_schedule_desc_short">Chosen apps go offline between two times, like at night</string>
+    <!-- max 70 -->
+    <string name="netx_entry_desc_short">Wi-Fi only, filter lists, SafeSearch, encrypted DNS and more</string>
+    <!-- max 32: switch title (long version: "Cut internet for the whole work profile") -->
+    <string name="net_block_all_short">Cut internet for all work apps</string>
+    <!-- max 70 -->
+    <string name="net_block_all_desc_short">No work app can go online until you switch this off</string>
+    <!-- max 32: row title (long version: "Block internet for chosen work apps") -->
+    <string name="net_block_apps_short">Block internet for some apps</string>
+    <!-- max 70 -->
+    <string name="net_block_apps_desc_short">Only the apps you pick lose their connection</string>
+    <!-- max 32: row title (long version: "Always-on VPN for the work profile") -->
+    <string name="network_always_on_vpn_short">Always-on VPN for work apps</string>
+    <!-- max 32: row title (long version: "Set up my VPN in the work profile") -->
+    <string name="vpn_helper_short">Set up my VPN for work apps</string>
+    <!-- max 70 -->
+    <string name="vpn_helper_desc_short">Brings your VPN app into the work profile and keeps it on</string>
+
+    <!-- Work profile settings, Security page: a row that opens the Lock and pause page -->
+    <!-- max 32 -->
+    <string name="security_more_lock">More lock options</string>
+    <!-- max 70 -->
+    <string name="security_more_lock_desc">Lock work apps sooner, or pause them</string>
+
+    <!-- More network controls -->
+    <!-- max 90: the sentence at the top of the page -->
+    <string name="netx_lead">Fine control over how work apps go online.</string>
+    <!-- max 32: section title (long version: "Exceptions to "block connections without VPN"") -->
+    <string name="netx_exc_short">Apps allowed without the VPN</string>
+    <!-- max 40: shown in that section while the work profile has no VPN app as always-on VPN -->
+    <string name="netx_exc_status_no_vpn">Needs an always-on VPN app</string>
+    <!-- max 40: shown in that section while Shelter's filter or block holds the VPN slot -->
+    <string name="netx_exc_status_shelter">Not while Shelter holds the VPN slot</string>
+    <!-- max 70 -->
+    <string name="netx_filter_off_desc_short">Filter lists, encrypted DNS and SafeSearch work through it</string>
+    <!-- max 70 -->
+    <string name="netx_lists_auto_desc_short">Weekly, and only on Wi-Fi or another unmetered network</string>
+    <!-- max 32: switch title (long version: "Never fall back to unencrypted DNS") -->
+    <string name="netx_dns_strict_short">Never use unencrypted DNS</string>
+    <!-- max 70 -->
+    <string name="netx_dns_strict_desc_short">Lookups fail while the encrypted server is down</string>
+    <!-- max 32: switch title (long version: "Record which servers work apps contact") -->
+    <string name="netx_activity_on_short">Record servers work apps reach</string>
+    <!-- max 70 -->
+    <string name="netx_activity_on_desc_short">Android\'s own log. It needs no VPN, so yours can stay</string>
+    <!-- max 70 -->
+    <string name="netx_safe_adult_desc_short">Adds the HaGeZi adult list to the filter</string>
+    <!-- max 70 -->
+    <string name="netx_see_check_desc_short">VPN, DNS and network, as work and personal apps see them</string>
+    <!-- max 70 -->
+    <string name="netx_see_ip_desc_short">The address servers see. Asks a server on the internet</string>
+
+    <!-- Network log (Android's own) -->
+    <!-- max 90: the sentence at the top of the page -->
+    <string name="netx_activity_lead">Which servers your work apps talked to.</string>
+    <!-- max 24: state at the top of the page -->
+    <string name="netx_activity_status_on_short">Recording on</string>
+    <!-- max 24 -->
+    <string name="netx_activity_status_off_short">Recording off</string>
+
+    <!-- What the filter saw -->
+    <!-- max 14: put before the app and time of a lookup the filter blocked -->
+    <string name="netlog_state_blocked">Blocked</string>
+    <!-- max 14: put before the app and time of a lookup the filter let through -->
+    <string name="netlog_state_allowed">Allowed</string>
+    <!-- max 40: state of "Your exceptions". %d: names always allowed or always blocked -->
+    <plurals name="netlog_exceptions_status_n">
+        <item quantity="one">%d exception</item>
+        <item quantity="other">%d exceptions</item>
+    </plurals>
 </resources>

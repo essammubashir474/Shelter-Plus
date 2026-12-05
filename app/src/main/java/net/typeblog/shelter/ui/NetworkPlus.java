@@ -25,8 +25,10 @@ final class NetworkPlus {
     private NetworkPlus() {
     }
 
-    static void build(WorkSettingsFragments.NetworkFragment f, PreferenceScreen screen) {
-        PreferenceCategory cat = f.addCategory(screen, R.string.netplus_category);
+    // Builds the "Ads and trackers" section (the first one of the page). Returns whether the
+    // filter is on.
+    static boolean build(WorkSettingsFragments.NetworkFragment f, PreferenceScreen screen) {
+        PreferenceCategory cat = f.addCategory(screen, R.string.netplus_category, R.string.netplus_category_short);
         Bundle log = f.call(PlusCommands.NET_LOG, null, false);
         boolean on = log != null && log.getBoolean("on");
 
@@ -34,7 +36,9 @@ final class NetworkPlus {
         CheckBoxPreference soft = new CheckBoxPreference(f.requireContext());
         soft.setPersistent(false);
         soft.setTitle(R.string.netplus_soft_cutoff);
-        soft.setSummary(R.string.netplus_soft_cutoff_desc);
+        soft.getExtras().putInt(WorkSettingsFragments.Base.EXTRA_TITLE_RES, R.string.netplus_soft_cutoff);
+        f.summary(soft, R.string.netplus_soft_cutoff_desc, R.string.netplus_soft_cutoff_desc_short);
+        f.retitle(soft, R.string.netplus_soft_cutoff_short);
         soft.setIconSpaceReserved(false);
         soft.setChecked(log != null && log.getBoolean("soft"));
         soft.setVisible(on);
@@ -50,7 +54,9 @@ final class NetworkPlus {
         CheckBoxPreference filter = new CheckBoxPreference(f.requireContext());
         filter.setPersistent(false);
         filter.setTitle(R.string.netplus_filter);
-        filter.setSummary(R.string.netplus_filter_desc);
+        filter.getExtras().putInt(WorkSettingsFragments.Base.EXTRA_TITLE_RES, R.string.netplus_filter);
+        f.summary(filter, R.string.netplus_filter_desc, R.string.netplus_filter_desc_short);
+        f.retitle(filter, R.string.netplus_filter_short);
         filter.setIconSpaceReserved(false);
         filter.setChecked(on);
         // Which lists it uses, once the user chose others than the built-in one
@@ -70,6 +76,7 @@ final class NetworkPlus {
                             if (r != null && r.getBoolean("ok")) {
                                 filter.setChecked(true);
                                 soft.setVisible(true);
+                                f.filterChanged(true);
                             }
                         })
                         .setNegativeButton(android.R.string.cancel, null)
@@ -82,7 +89,8 @@ final class NetworkPlus {
                 filter.setChecked(false);
                 soft.setVisible(false);
                 if (chosen != null) filter.setSummary(chosen);
-                else filter.setSummary(R.string.netplus_filter_desc);
+                else f.summary(filter, R.string.netplus_filter_desc, R.string.netplus_filter_desc_short);
+                f.filterChanged(false);
             });
             return false;
         });
@@ -91,12 +99,14 @@ final class NetworkPlus {
         f.addAction(cat, R.string.netlog_title, R.string.netplus_log_desc, () ->
                 ((SettingsActivity) f.requireActivity()).openPage(new NetworkLogPage()));
 
-        f.addAction(cat, R.string.netplus_schedule, R.string.netplus_schedule_desc, () -> schedule(f));
+        f.addAction(cat, R.string.netplus_schedule, R.string.netplus_schedule_desc, R.string.netplus_schedule_desc_short,
+                () -> schedule(f));
         f.addAction(cat, R.string.vpn_check, R.string.vpn_check_desc, () -> vpnCheck(f));
         // List 3: Wi-Fi-only apps, filter lists, encrypted DNS, SafeSearch, VPN exceptions,
         // Android's network log, what work apps see
-        f.addAction(cat, R.string.netx_title, R.string.netx_entry_desc, () ->
+        f.addAction(cat, R.string.netx_title, R.string.netx_entry_desc, R.string.netx_entry_desc_short, () ->
                 ((SettingsActivity) f.requireActivity()).openPage(new NetPlusPage()));
+        return on;
     }
 
     // What the filter blocks, or null while only the built-in list is chosen (the usual text)
