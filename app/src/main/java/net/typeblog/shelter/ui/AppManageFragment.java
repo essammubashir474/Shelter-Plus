@@ -75,6 +75,12 @@ public class AppManageFragment extends PlusPage {
         return p;
     }
 
+    // A date, a size or an app's name put into a sentence keeps its own reading order (a date
+    // or an English name inside Arabic text is not scrambled)
+    private static String bidi(String s) {
+        return BidiFormatter.getInstance().unicodeWrap(s == null ? "" : s);
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
         mPackage = requireArguments().getString("package");
@@ -88,10 +94,11 @@ public class AppManageFragment extends PlusPage {
         }
         final boolean hidden = details.getBoolean("hidden");
 
-        // On top: the app's name and version (the version reads left to right in every language)
+        // On top: the app's name and version (the version reads left to right in every language).
+        // The package name is only in the details of "App info", below.
         String version = BidiFormatter.getInstance().unicodeWrap(details.getString("versionName", "?"),
                 TextDirectionHeuristicsCompat.LTR);
-        hero(screen, getString(R.string.manage_version, mPackage, version), null);
+        hero(screen, getString(R.string.manage_version, bidi(mLabel), version), null);
 
         // ---- about ----
         PreferenceCategory about = section(screen, R.string.manage_about);
@@ -116,20 +123,23 @@ public class AppManageFragment extends PlusPage {
         long first = details.getLong("firstInstall"), last = details.getLong("lastUpdate");
         if (first > 0) {
             java.text.DateFormat df = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM);
-            String added = df.format(new java.util.Date(first));
+            String added = bidi(df.format(new java.util.Date(first)));
             keep(item(about, getString(R.string.manage_dates), last <= first
                     ? getString(R.string.manage_dates_added, added)
-                    : getString(R.string.manage_dates_line, added, df.format(new java.util.Date(last))),
+                    : getString(R.string.manage_dates_line, added, bidi(df.format(new java.util.Date(last)))),
                     R.drawable.ic_p_history, null));
         }
         final Preference[] trackers = new Preference[1];
         trackers[0] = item(about, R.string.quarantine_trackers, R.string.manage_trackers_tap, R.drawable.ic_p_search,
                 () -> scanTrackers(trackers[0]));
 
-        item(about, R.string.manage_app_info, R.string.manage_app_info_desc, R.drawable.ic_p_settings, () -> {
+        Preference appInfo = item(about, R.string.manage_app_info, R.string.manage_app_info_desc, R.drawable.ic_p_settings, () -> {
             expectReturn();
             Utility.openWorkProfileSettings(requireContext(), "app_details", mPackage);
         });
+        // The package name (com.example.app), for those who look for it: a long press on the row
+        details(appInfo, getString(R.string.manage_app_info_desc) + "\n\n"
+                + BidiFormatter.getInstance().unicodeWrap(mPackage, TextDirectionHeuristicsCompat.LTR));
         item(about, R.string.manage_notifications, R.string.manage_notifications_desc, R.drawable.ic_p_notifications, () -> {
             expectReturn();
             Utility.openWorkProfileSettings(requireContext(), "notifications", mPackage);
@@ -170,16 +180,16 @@ public class AppManageFragment extends PlusPage {
 
             item(state, R.string.manage_restart, R.string.manage_restart_desc, R.drawable.ic_p_play, () -> {
                 if (succeeded(call(ServiceCommands.RESTART_APP, packageArgs(), true))) {
-                    toast(getString(R.string.manage_restart_done, mLabel));
+                    toast(getString(R.string.manage_restart_done, bidi(mLabel)));
                 }
             });
         }
 
         item(state, R.string.manage_reset, R.string.manage_reset_desc, R.drawable.ic_p_delete, () ->
-                confirmDanger(getString(R.string.manage_reset), getString(R.string.manage_reset_confirm, mLabel),
+                confirmDanger(getString(R.string.manage_reset), getString(R.string.manage_reset_confirm, bidi(mLabel)),
                         getString(R.string.manage_reset_button), () -> {
                             if (succeeded(call(ServiceCommands.CLEAR_DATA, packageArgs(), true))) {
-                                toast(getString(R.string.manage_reset_done, mLabel));
+                                toast(getString(R.string.manage_reset_done, bidi(mLabel)));
                             }
                         }));
 
@@ -254,9 +264,10 @@ public class AppManageFragment extends PlusPage {
     // "Data 1.6 MB, cache 1.5 MB" for a built-in app (its code is part of the system), with the
     // size of the app itself for the others
     private String storageLine(boolean builtIn, long data, long cache, long app) {
-        return builtIn ? getString(R.string.manage_storage_line_system, size(requireContext(), data), size(requireContext(), cache))
-                : getString(R.string.manage_storage_line, size(requireContext(), data), size(requireContext(), cache),
-                size(requireContext(), app));
+        return builtIn ? getString(R.string.manage_storage_line_system, bidi(size(requireContext(), data)),
+                bidi(size(requireContext(), cache)))
+                : getString(R.string.manage_storage_line, bidi(size(requireContext(), data)),
+                bidi(size(requireContext(), cache)), bidi(size(requireContext(), app)));
     }
 
     private void scanTrackers(Preference row) {
@@ -432,7 +443,7 @@ public class AppManageFragment extends PlusPage {
             net.typeblog.shelter.util.ShizukuHelper.runInShell("enable keyboard " + imeId,
                     (shell) -> shell.enableKeyboard(imeId, userId), (success, output) -> {
                         if (!isAdded()) return;
-                        toast(success ? getString(R.string.manage_keyboard_done, mLabel)
+                        toast(success ? getString(R.string.manage_keyboard_done, bidi(mLabel))
                                 : getString(R.string.command_failed, output));
                     });
         });
