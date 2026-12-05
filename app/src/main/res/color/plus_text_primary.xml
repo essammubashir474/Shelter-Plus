@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Main text: faded on a row that is switched off (setEnabled(false)), so it looks off -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.38" android:color="@color/colorTextPrimary" android:state_enabled="false" />
+    <item android:color="@color/colorTextPrimary" />
+</selector>

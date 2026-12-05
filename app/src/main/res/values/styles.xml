@@ -9,8 +9,10 @@
         <item name="windowActionModeOverlay">true</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:colorBackground">@color/colorPrimary</item>
-        <item name="android:textColor">@color/colorTextPrimary</item>
-        <item name="android:textColorSecondary">@color/colorTextSecondary</item>
+        <!-- Colour lists: text on a row that is switched off fades, so it looks off -->
+        <item name="android:textColor">@color/plus_text_primary</item>
+        <item name="android:textColorPrimary">@color/plus_text_primary</item>
+        <item name="android:textColorSecondary">@color/plus_text_secondary</item>
         <item name="android:itemBackground">@color/colorPrimary</item>
         <item name="android:listViewStyle">@style/ListViewTheme</item>
         <!-- Shelter Plus: rounded pop-up windows with pill buttons -->
@@ -53,10 +55,10 @@
         <item name="android:windowBackground">@drawable/plus_dialog_bg</item>
         <item name="android:windowMinWidthMajor">@dimen/plus_dialog_min_width_major</item>
         <item name="android:windowMinWidthMinor">@dimen/plus_dialog_min_width_minor</item>
-        <item name="android:textColor">@color/colorTextPrimary</item>
-        <item name="android:textColorPrimary">@color/colorTextPrimary</item>
-        <item name="android:textColorSecondary">@color/colorTextSecondary</item>
-        <item name="textColorAlertDialogListItem">@color/colorTextPrimary</item>
+        <item name="android:textColor">@color/plus_text_primary</item>
+        <item name="android:textColorPrimary">@color/plus_text_primary</item>
+        <item name="android:textColorSecondary">@color/plus_text_secondary</item>
+        <item name="textColorAlertDialogListItem">@color/plus_text_primary</item>
         <item name="dialogPreferredPadding">24dp</item>
         <item name="android:windowTitleStyle">@style/PlusDialogTitle</item>
         <item name="alertDialogStyle">@style/PlusAlertDialog</item>
