@@ -156,7 +156,8 @@ public class RulesPage extends PlusPage {
         String text = c.getString(R.string.rule_when_then,
                 triggerLabel(c, r.getString("trigger"), r.getString("arg", ""), r.getInt("minute", -1), apps),
                 actionLabel(c, r.getString("action"), modes, apps));
-        return (r.getBoolean("enabled", true) ? "" : c.getString(R.string.rule_paused_prefix)) + text;
+        // Android drops the space at the end of the string resource: add it here
+        return (r.getBoolean("enabled", true) ? "" : c.getString(R.string.rule_paused_prefix).trim() + " ") + text;
     }
 
     static String conditionsSummary(Context c, Bundle r, ArrayList<Bundle> modes, List<App> apps) {
