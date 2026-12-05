@@ -29,7 +29,8 @@
     <string name="lockplus_keep_separate">Всегда оставлять рабочую блокировку отдельной</string>
     <string name="lockplus_keep_separate_desc">Рабочий профиль нельзя вернуть к «одной блокировке» с телефоном. Включается само, когда вы используете автоблокировку или более надёжную блокировку: иначе Android применил бы их и к блокировке телефона.</string>
     <string name="lockplus_keep_separate_desc_short">Рабочие приложения не вернутся к блокировке телефона</string>
-    <string name="lockplus_lock_now">Заблокировать рабочий профиль сейчас</string>
+    <string name="lockplus_lock_now">Заблокировать рабочие приложения сейчас</string>
+    <string name="lockplus_lock_now_needs_pin">Сначала нужен рабочий PIN-код</string>
     <string name="lockplus_lock_now_desc">Рабочие приложения снова попросят рабочий PIN-код. Телефон останется разблокированным.</string>
     <string name="lockplus_locked">Рабочий профиль заблокирован</string>
     <string name="lockplus_need_own_title">Рабочему профилю нужна своя блокировка</string>
@@ -85,7 +86,7 @@
     <string name="lockplus_strength_too_weak">Ваш рабочий PIN-код слабее. Измените его в пункте «Своя блокировка рабочего профиля».</string>
     <string name="lockplus_strength_change_now">Ваш нынешний рабочий PIN-код слабее. Android просит новый только при смене PIN-кода. Сменить его сейчас?</string>
     <string name="lockplus_strength_change_yes">Сменить</string>
-    <string name="lockplus_pin_hours">Запрашивать PIN-код не реже чем раз в…</string>
+    <string name="lockplus_pin_hours">Как часто запрашивать рабочий PIN-код</string>
     <string name="lockplus_pin_hours_default">72 часа (как в Android по умолчанию)</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="one">%1$d час, даже при входе по отпечатку или лицу</item>
@@ -102,14 +103,15 @@
     <string name="lockplus_shizuku_off_desc_short">Запустите его в приложении Shizuku и вернитесь сюда</string>
     <string name="lockplus_shizuku_allow">Разрешите Shelter использовать Shizuku</string>
     <string name="lockplus_shizuku_allow_desc">Shizuku спросит один раз</string>
-    <string name="lockplus_pause_now">Приостановить рабочий профиль сейчас</string>
+    <string name="lockplus_pause_now">Приостановить рабочие приложения сейчас</string>
     <string name="lockplus_pause_now_desc">Как системный переключатель «Рабочие приложения»: рабочие приложения останавливаются и не присылают уведомлений</string>
     <string name="lockplus_pause_now_desc_short">Рабочие приложения остановятся и не будут присылать уведомления</string>
     <string name="lockplus_pause_confirm">Рабочие приложения остановятся и ничего не будут присылать, пока рабочий профиль снова не включат. Если у него своя блокировка, его файлы останутся запечатанными, пока не введён рабочий PIN-код. Shelter закроется, потому что не может связаться с приостановленным рабочим профилем.</string>
     <string name="lockplus_pause_yes">Приостановить</string>
-    <string name="lockplus_pause_at">Приостанавливать каждый день в</string>
-    <string name="lockplus_resume_at">Снова включать каждый день в</string>
-    <string name="lockplus_daily_at">Каждый день в %1$s</string>
+    <string name="lockplus_pause_at">Приостанавливать каждый день</string>
+    <string name="lockplus_resume_at">Снова включать каждый день</string>
+    <string name="lockplus_daily_at">В %1$s</string>
+    <string name="lockplus_pause_status_at">Пауза каждый день в %1$s</string>
     <string name="lockplus_schedule_set">Выбрать время</string>
     <string name="lockplus_schedule_needs_shizuku">Сохранено. Это работает, только пока запущен Shizuku и Shelter может его использовать. Иначе в это время Shelter покажет уведомление.</string>
     <string name="lockplus_resume_at_note">Сохранено. Если у рабочего профиля своя блокировка, в это время Android попросит рабочий PIN-код, прежде чем включить профиль.</string>
@@ -213,14 +215,15 @@
     <string name="lockplus_bio_action_shelter">Снова разрешить отпечаток</string>
     <string name="lockplus_bio_action_worklock">Открыть настройки блокировки</string>
 
-    <string name="lockplus_section_admin">Сообщения о запретах</string>
+    <string name="lockplus_section_admin">Сообщение, когда что-то запрещено</string>
+    <string name="lockplus_support_desc_short">Android покажет ваше сообщение, когда Shelter что-то запретит</string>
     <string name="lockplus_support">Объяснять запрещённые действия</string>
     <string name="lockplus_support_desc">Когда переключатель Shelter что-то запрещает, Android пишет: «%1$s»</string>
-    <string name="lockplus_support_edit">Изменить объяснение</string>
-    <string name="lockplus_support_edit_desc">Ваш короткий текст, до 200 символов. Оставьте поле пустым, чтобы показывать текст Shelter.</string>
-    <string name="lockplus_support_edit_desc_short">Ваш короткий текст или пусто, чтобы оставить текст Shelter</string>
+    <string name="lockplus_support_edit">Изменить сообщение</string>
+    <string name="lockplus_support_edit_desc">Напишите своё сообщение, до 200 символов. Оставьте поле пустым, чтобы показывать обычное.</string>
+    <string name="lockplus_support_edit_desc_short">Напишите своё сообщение или оставьте пустым для обычного</string>
     <string name="lockplus_support_edit_hint">Например: отключено специально, см. Shelter</string>
-    <string name="lockplus_support_short_default">Отключено в Shelter Plus. Этим рабочим профилем управляете вы сами: откройте Shelter, чтобы это изменить.</string>
+    <string name="lockplus_support_short_default">Отключено в Shelter. Откройте Shelter, чтобы это изменить.</string>
     <string name="lockplus_support_long_default">Этим рабочим профилем управляет Shelter Plus — приложение, которое вы сами установили и контролируете. Больше им никто не управляет. Сообщения про вашего «администратора» или «ИТ-отдел» означают переключатель, который вы включили в Shelter.</string>
 
     <!-- ==== «Автоматизировать» (меню страницы «Блокировка и пауза») ==== -->
@@ -245,4 +248,11 @@
     <string name="lockplus_resume_asked">Android попросит рабочий PIN-код, прежде чем включить рабочий профиль</string>
     <string name="lockplus_pause_failed_title">Не удалось приостановить рабочий профиль</string>
     <string name="lockplus_resume_failed_title">Не удалось снова включить рабочий профиль</string>
+
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="one">Слишком много неверных кодов. Повторите через %1$d секунду.</item>
+        <item quantity="few">Слишком много неверных кодов. Повторите через %1$d секунды.</item>
+        <item quantity="many">Слишком много неверных кодов. Повторите через %1$d секунд.</item>
+        <item quantity="other">Слишком много неверных кодов. Повторите через %1$d секунды.</item>
+    </plurals>
 </resources>

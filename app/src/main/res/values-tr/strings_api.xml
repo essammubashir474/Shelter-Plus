@@ -11,7 +11,8 @@
     <string name="api_receivers_suggested">%1$s (otomasyon uygulaması)</string>
     <string name="api_receivers_plugin_host">%1$s (Tasker eklentileri çalıştırdığını söylüyor)</string>
     <string name="api_receivers_saved_none">Hiçbir uygulama seçilmedi: hiçbir uygulama yanıt veya olay almayacak.</string>
-    <string name="api_events_desc_receivers">Mod değişiklikleri, odak oturumları, dondurulan veya aktifleştirilen uygulamalar, dolan sınırlar, yeni uygulamalar, güncellemeler. \"Yanıtları ve olayları kimler alabilir\" altında seçilen uygulamalara gider. İş profilinden gelen olaylar için \"İş Ekran Görüntülerini Eşitle\" açık olmalıdır.</string>
+    <string name="api_events_desc_receivers">Mod değişiklikleri, odak oturumları, dondurulan veya aktifleştirilen uygulamalar, dolan sınırlar, yeni uygulamalar, güncellemeler. \"Yanıtları ve olayları kimler alabilir\" altında seçilen uygulamalara gider. İş profilinden gelen olaylar için \"İş ekran görüntülerini kopyala\" açık olmalıdır.</string>
+    <string name="api_receivers_sum_everyone_short">Bu telefondaki her uygulama</string>
     <string name="api_private_title">Bir yanıt gönderilmedi</string>
     <string name="api_private_text">%1$s veri açığa çıkarabilir ve Shelter hangi uygulamanın sorduğunu anlayamadı, bu yüzden yanıt gönderilmedi. Bu tür yanıtları almak için otomasyon uygulamalarınızı seçin: Plus sekmesi, Dondurma ve kurallar, Diğer uygulamalar, \"Yanıtları kimler alabilir\".</string>
 </resources>

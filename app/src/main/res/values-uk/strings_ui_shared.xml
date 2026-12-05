@@ -19,7 +19,7 @@
     <string name="plus_off">Вимкнено</string>
     <string name="plus_n_of_m_on">Увімкнено %1$d з %2$d</string>
     <string name="plus_not_on_phone">Немає на цьому телефоні</string>
-    <string name="plus_needs_shizuku">Потрібен Shizuku</string>
+    <string name="plus_needs_shizuku">Потрібен безплатний Shizuku</string>
     <string name="plus_needs_android">Потрібен Android %1$s</string>
 
     <!-- Рядки про відсутній дозвіл -->
@@ -49,4 +49,5 @@
     </plurals>
 
     <string name="search_crumb">%1$s › %2$s</string>
+    <string name="plus_list_separator">", "</string>
 </resources>

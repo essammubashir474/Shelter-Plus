@@ -99,7 +99,7 @@
     <string name="life_qs_some_refused">Дещо пропущено: Shelter передає лише файли, які програма, що ділиться, віддає сама.</string>
 
     <!-- Два номери -->
-    <string name="life_two">Два номери, банківські програми й UPI</string>
+    <string name="life_two">Другі номери й банківські програми</string>
     <string name="life_two_open">Другий акаунт програми</string>
     <string name="life_two_open_desc">Другий WhatsApp, коди з SMS, другий номер і банківські програми, що перевіряють SIM-картку</string>
     <string name="life_number">Другий номер</string>
@@ -108,8 +108,8 @@
     <string name="life_number_text">Android тримає телефон і SMS SIM-картки в особистому профілі. Робочий профіль не може мати власного номера, тож для другого акаунта (WhatsApp, Telegram, Signal) потрібен другий номер з іншого джерела:\n\n1. Друга SIM-картка або eSIM. Більшість телефонів підтримують дві. Зареєструйте другий акаунт на цей номер: код прийде в особисту програму «Повідомлення», а пересилання кодів Shelter («Коди для робочих програм» на сторінці «Два акаунти») дасть змогу скопіювати його в робочу програму.\n\n2. Номер від програми для дзвінків (онлайн-сервісу номерів, доступного у вашій країні), встановленої в робочому профілі. Вона приймає дзвінки й повідомлення через інтернет, тому там працює. Деякі месенджери такі номери не приймають.\n\n3. Стаціонарний або старий номер, який досі ваш: під час реєстрації в програмі виберіть «Зателефонувати мені» замість SMS.\n\nWhatsApp Business теж може працювати зі стаціонарним номером. Не давайте номеру стати неактивним: акаунт може перейти до того, хто отримає цей номер наступним.</string>
 
     <!-- Перевірка SIM -->
-    <string name="life_sim">Банківські програми й UPI, що перевіряють SIM-картку</string>
-    <string name="life_sim_intro">Багато програм UPI, гаманців і банків прив\'язують ваш акаунт до SIM-картки, надсилаючи SMS із телефона. У робочому профілі таке SMS часто не надсилається, і налаштування не вдається.</string>
+    <string name="life_sim">Банківські й платіжні програми, що перевіряють SIM-картку</string>
+    <string name="life_sim_intro">Багато банківських і платіжних програм та гаманців (наприклад, програми UPI в Індії) прив\'язують ваш акаунт до SIM-картки, надсилаючи SMS із телефона. У робочому профілі таке SMS часто не надсилається, і налаштування не вдається.</string>
     <string name="life_sim_blocked">Цей телефон узагалі не дозволяє робочому профілю надсилати SMS. Тримайте ці програми в особистому профілі.</string>
     <string name="life_sim_none">Жодна програма в робочому профілі не просить надсилати SMS.</string>
     <string name="life_sim_links">Надсилати їхні SMS з особистої програми «Повідомлення»</string>
@@ -132,11 +132,11 @@
     <!-- Налаштування для водіїв -->
     <string name="life_driver">Підробіток: налаштування для водіїв</string>
     <string name="life_driver_intro">Програми таксі й доставки мають працювати весь час, знати, де ви, і гучно дзвонити. Торкніться програми, щоб побачити, що може блокувати її запити.</string>
-    <string name="life_driver_none">У робочому профілі ще немає програми для водіїв чи доставки. Додайте свою через «Додати програму для водіїв».</string>
+    <string name="life_driver_none">У робочому профілі ще немає програми для водіїв чи доставки.</string>
     <string name="life_driver_check_desc">Перевірити, що може блокувати її запити на поїздки й замовлення</string>
     <string name="life_driver_add">Додати програму для водіїв</string>
     <string name="life_driver_add_desc">Будь-яка робоча програма, через яку ви берете замовлення</string>
-    <string name="life_driver_warning">Деякі платформи блокують акаунти, які працюють у клонованій чи другій копії програми, або один акаунт на двох телефонах. Використовуйте кожен акаунт лише в одному місці й прочитайте правила платформи, перш ніж покладатися на другу копію.</string>
+    <string name="life_driver_warning">Деякі програми блокують акаунт, яким користуються у двох місцях. Використовуйте кожен акаунт лише в одному місці.</string>
     <string name="life_driver_awake">Не заморожена й не призупинена</string>
     <string name="life_driver_asleep">Заморожена або призупинена: нічого не отримує</string>
     <string name="life_driver_no_autofreeze">Автоматизація Shelter ніколи її не заморожує</string>
@@ -269,7 +269,7 @@
     <string name="life_opens_today">сьогодні %1$d з %2$d</string>
     <string name="life_opens_none_left">На сьогодні запусків більше немає.</string>
     <string name="life_opens_add">Додати ліміт запусків</string>
-    <string name="life_opens_add_desc">Дозволити програмі певну кількість запусків на день замість хвилин</string>
+    <string name="life_opens_add_desc">Дозволити програмі відкриватися лише кілька разів на день</string>
     <string name="life_opens_for">Запусків на день для %1$s</string>
     <string name="life_opens_remove">Без ліміту запусків</string>
     <string name="life_opens_desc">Повернення протягом хвилини вважається тим самим запуском. Один зайвий запуск — і програму буде призупинено до опівночі. Потрібен доступ до даних про використання, як і для щоденних лімітів.</string>
@@ -286,8 +286,8 @@
     <!-- Особисті програми -->
     <string name="life_p">Особисті програми (із Shizuku)</string>
     <string name="life_p_desc">Щоденні ліміти й час сну для програм поза робочим профілем. Shelter призупиняє їх через Shizuku, так само як системні таймери програм. Повертаються призупинені програми теж через Shizuku: якщо Shizuku зупиниться (після перезапуску), вони залишаться призупиненими, доки він знову не запрацює.</string>
-    <string name="life_p_shizuku_missing">Shizuku не запущено</string>
-    <string name="life_p_shizuku_missing_desc">Потрібен, щоб призупиняти особисті програми</string>
+    <string name="life_p_shizuku_missing">Запустіть програму Shizuku</string>
+    <string name="life_p_shizuku_missing_desc">Він потрібен Shelter, щоб призупиняти особисті програми</string>
     <string name="life_p_shizuku_text">Shelter керує робочим профілем, але не має влади над особистими програмами. Shizuku, безкоштовна програма, дає Shelter права призупиняти їх. Встановіть Shizuku, запустіть його («Налагодження через Wi-Fi» або комп\'ютер), а потім поверніться сюди.</string>
     <string name="life_p_shizuku_allow">Дозволити Shelter використовувати Shizuku</string>
     <string name="life_p_shizuku_allow_desc">Shizuku запитає один раз</string>
@@ -371,8 +371,8 @@
         <item quantity="other">%d контакту скопійовано</item>
     </plurals>
     <string name="life_contacts_status_none">Другий WhatsApp бачить лише вибраних людей</string>
-    <string name="life_busy_status">Ваша зайнятість у робочих календарях</string>
-    <string name="life_qs_status">Quick Share для робочих програм</string>
+    <string name="life_busy_status">Інші бачать, коли ви зайняті</string>
+    <string name="life_qs_status">Надсилання файлів на телефони поруч</string>
     <plurals name="life_driver_status_n">
         <item quantity="one">%d програма для водіїв</item>
         <item quantity="few">%d програми для водіїв</item>
@@ -386,7 +386,7 @@
     <string name="life_assisted_status">Безпечний простір для банківських програм</string>
     <string name="life_room_status">Якщо робочий профіль потрібен роботодавцю</string>
 
-    <string name="life_two_open_desc_short">Другий WhatsApp, коди з SMS, другий номер</string>
+    <string name="life_two_open_desc_short">Ще один WhatsApp, коди з SMS, додатковий номер</string>
     <string name="life_contacts_auto_desc_short">Копіює зміни, коли ви відкриваєте Shelter, до двох разів на день</string>
     <string name="life_contacts_remove_desc_short">Видаляє копії; ваші особисті контакти залишаються</string>
     <string name="life_busy_auto_desc_short">Копіює зміни, коли ви відкриваєте Shelter, до двох разів на день</string>
@@ -404,4 +404,32 @@
     <string name="life_check_fine">Усе гаразд:</string>
     <string name="life_kit_list_missing">Ще встановити:</string>
     <string name="life_kit_list_here">У робочому профілі:</string>
+
+    <!-- Shelter Plus: нові тексти -->
+    <plurals name="life_busy_options_desc_n">
+        <item quantity="one">Найближчий %1$d день, без подій на весь день</item>
+        <item quantity="few">Найближчі %1$d дні, без подій на весь день</item>
+        <item quantity="many">Найближчі %1$d днів, без подій на весь день</item>
+        <item quantity="other">Найближчі %1$d дня, без подій на весь день</item>
+    </plurals>
+    <plurals name="life_busy_options_all_day_n">
+        <item quantity="one">Найближчий %1$d день, включно з подіями на весь день</item>
+        <item quantity="few">Найближчі %1$d дні, включно з подіями на весь день</item>
+        <item quantity="many">Найближчі %1$d днів, включно з подіями на весь день</item>
+        <item quantity="other">Найближчі %1$d дня, включно з подіями на весь день</item>
+    </plurals>
+    <plurals name="life_busy_days_n">
+        <item quantity="one">Найближчий %1$d день</item>
+        <item quantity="few">Найближчі %1$d дні</item>
+        <item quantity="many">Найближчі %1$d днів</item>
+        <item quantity="other">Найближчі %1$d дня</item>
+    </plurals>
+    <string name="life_sim_no_banks">Жодна банківська програма в робочому профілі не перевіряє SIM</string>
+    <string name="life_sim_others">Інші програми, що надсилають SMS</string>
+    <plurals name="life_more_minutes_n">
+        <item quantity="one">Ще %1$d хвилина</item>
+        <item quantity="few">Ще %1$d хвилини</item>
+        <item quantity="many">Ще %1$d хвилин</item>
+        <item quantity="other">Ще %1$d хвилини</item>
+    </plurals>
 </resources>

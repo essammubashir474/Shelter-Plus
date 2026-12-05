@@ -10,7 +10,7 @@
         <item quantity="other">%d приложения замораживаются сами</item>
     </plurals>
     <string name="automation_status_off">Пока ничего не замораживается само</string>
-    <string name="automation_status_api_on">MacroDroid: вкл.</string>
+    <string name="automation_status_api_on">Другие приложения: вкл.</string>
     <string name="automation_category_plus_short">Больше автоматизации</string>
     <string name="automation_screen_off_short">Заморозка, когда экран выключен</string>
     <string name="automation_api_desc_short">MacroDroid и Tasker: заморозка, разморозка, запуск и блокировка</string>
@@ -47,8 +47,8 @@
     <string name="rules_hero_add">Новое правило</string>
     <string name="rules_undo_desc_short">Уведомление позволяет отменить то, что изменили правило или режим</string>
     <string name="auto_rules">Правила</string>
-    <string name="auto_rules_open">Правила</string>
-    <string name="auto_rules_open_desc">Когда открывается приложение, в другой стране, с несколькими условиями…</string>
+    <string name="auto_rules_open">Открыть правила</string>
+    <string name="auto_rules_open_desc">Действие при открытии приложения, в поездке и не только</string>
     <string name="auto_rules_tap_hint">Нажмите на правило, чтобы приостановить его, добавить условия («только если…»), поделиться им или удалить его.</string>
     <string name="auto_rules_note">Для мест (приход домой, уход с работы) Shelter нужен был бы постоянный доступ к местоположению, поэтому он оставляет это правилам по Wi-Fi или MacroDroid и Tasker с плагином Shelter. Правилам о приложениях нужен доступ к истории использования в рабочем профиле; правилам о мобильной сети разрешения не нужны.</string>
     <string name="auto_rule_app_open">открывается рабочее приложение…</string>
@@ -186,11 +186,11 @@
 
     <!-- Режимы, которые меняют настройки телефона -->
     <string name="auto_phone">Режимы и настройки телефона</string>
-    <string name="auto_phone_desc">Режим может также менять звонок, «Не беспокоить», яркость и громкость медиа. Выберите это в «Режимах»: нажмите на режим, затем «Настройки телефона». Они меняются, когда вы переключаете режим в Shelter (в том числе на вкладке «Plus») или из приложения автоматизации («Автоматизировать» в меню). Переключение по расписанию, правилом, плиткой или из другого приложения тоже их меняет, пока включена «Синхронизация рабочих скриншотов» (она передаёт сообщение из рабочего профиля).</string>
+    <string name="auto_phone_desc">Режим может также менять звонок, «Не беспокоить», яркость и громкость медиа. Выберите это в «Режимах»: нажмите на режим, затем «Настройки телефона». Они меняются, когда вы переключаете режим в Shelter (в том числе на вкладке «Plus») или из приложения автоматизации («Автоматизировать» в меню). Переключение по расписанию, правилом, плиткой или из другого приложения тоже их меняет, пока включено «Копировать рабочие скриншоты» (эта функция передаёт сообщение из рабочего профиля).</string>
     <string name="auto_phone_dnd">Доступ к режиму «Не беспокоить»</string>
-    <string name="auto_phone_dnd_needed">Нужен для «Не беспокоить» и беззвучного режима. Нажмите, чтобы разрешить Shelter.</string>
+    <string name="auto_phone_dnd_needed">Позволяет режиму включать «Не беспокоить» или выключать звук телефона. Нажмите, чтобы разрешить</string>
     <string name="auto_phone_write">Изменение системных настроек</string>
-    <string name="auto_phone_write_needed">Нужно для яркости. Нажмите, чтобы разрешить Shelter.</string>
+    <string name="auto_phone_write_needed">Позволяет режиму менять яркость экрана. Нажмите, чтобы разрешить</string>
     <string name="auto_phone_modes">Открыть «Режимы»</string>
     <string name="auto_phone_modes_desc">Выберите, что меняет каждый режим</string>
     <string name="auto_phone_dnd_ask">Чтобы менять «Не беспокоить» или выключать звук телефона, Android просит один раз дать разрешение Shelter. На следующем экране выберите Shelter и разрешите доступ.</string>
@@ -258,7 +258,7 @@
     <string name="auto_cfg_title">Настройки приложения</string>
     <string name="auto_cfg_intro">Настройки, которые предлагает %1$s. Изменение вступит в силу, когда приложение в следующий раз прочитает настройки, часто — когда его снова откроют.</string>
     <string name="auto_cfg_mode_intro">Что режим «%2$s» меняет в %1$s, пока он включён. Когда режим закончится, настройки вернутся к прежним.</string>
-    <string name="auto_cfg_lead">Настройки, которые %1$s разрешает задавать Shelter.</string>
+    <string name="auto_cfg_lead">Настройки %1$s, которые Shelter может изменить за вас.</string>
     <string name="auto_cfg_mode_lead">Настройки %1$s, которые меняет режим «%2$s».</string>
     <plurals name="auto_cfg_status_n">
         <item quantity="one">Задана %d настройка</item>
@@ -268,7 +268,7 @@
     </plurals>
     <string name="auto_cfg_status_none">Пока ничего не задано</string>
     <string name="auto_cfg_filter_active">Сейчас режим меняет часть этих настроек; когда он закончится, они вернутся.</string>
-    <string name="auto_cfg_empty">У этого приложения нет настроек.</string>
+    <string name="auto_cfg_empty">У этого приложения нет настроек, которые Shelter может изменить.</string>
     <string name="auto_cfg_quick">Быстрая настройка</string>
     <string name="auto_cfg_safer">Безопасный просмотр</string>
     <string name="auto_cfg_safer_desc">Инкогнито выключен, SafeSearch и безопасный режим YouTube включены, сайты для взрослых фильтруются (что из этого поддерживает приложение)</string>
@@ -317,7 +317,7 @@
     <string name="auto_powers_desc">Передайте одно из полномочий Shelter приложению в рабочем профиле: например, разрешите Hail или App Manager замораживать приложения, а VPN-приложению — устанавливать свой сертификат. Потом приложение сможет пользоваться этим полномочием само, без вопросов.</string>
     <string name="auto_powers_old">Нужен Android 8 или новее.</string>
     <string name="auto_powers_give">Дать полномочие приложению</string>
-    <string name="auto_powers_give_desc">Выберите рабочее приложение, затем — что ему можно</string>
+    <string name="auto_powers_give_desc">Разрешить рабочему приложению самому замораживать приложения или менять настройки</string>
     <string name="auto_powers_for">Что разрешено приложению %1$s</string>
     <string name="auto_powers_confirm_title">Дать приложению %1$s эти полномочия?</string>
     <string name="auto_powers_confirm">Приложение %1$s сможет делать это в рабочем профиле, не спрашивая вас:\n%2$s\n\nДавайте полномочия только приложениям, которым доверяете. Забрать их можно здесь же в любой момент.</string>
@@ -372,4 +372,38 @@
     <string name="auto_share_part_kids">детский режим</string>
     <string name="auto_share_part_phone">настройки телефона</string>
     <string name="auto_share_part_filters">настройки приложений</string>
+
+    <!-- Shelter Plus: новые тексты -->
+    <string name="auto_phone_status_partly">Нужно ваше разрешение</string>
+    <plurals name="auto_folder_all_desc_n">
+        <item quantity="one">%1$d приложение</item>
+        <item quantity="few">%1$d приложения</item>
+        <item quantity="many">%1$d приложений</item>
+        <item quantity="other">%1$d приложения</item>
+    </plurals>
+    <string name="auto_cfg_status_empty">Нечего настраивать</string>
+    <plurals name="auto_cfg_paste_confirm_n">
+        <item quantity="one">Заменить настройки приложения %2$s скопированными? Скопировано: %1$d.</item>
+        <item quantity="few">Заменить настройки приложения %2$s скопированными? Скопировано: %1$d.</item>
+        <item quantity="many">Заменить настройки приложения %2$s скопированными? Скопировано: %1$d.</item>
+        <item quantity="other">Заменить настройки приложения %2$s скопированными? Скопировано: %1$d.</item>
+    </plurals>
+    <plurals name="auto_share_is_mode_n">
+        <item quantity="one">Режим «%1$s» с %2$d приложением. Добавятся только приложения, которые есть в вашем рабочем профиле.</item>
+        <item quantity="few">Режим «%1$s» с %2$d приложениями. Добавятся только приложения, которые есть в вашем рабочем профиле.</item>
+        <item quantity="many">Режим «%1$s» с %2$d приложениями. Добавятся только приложения, которые есть в вашем рабочем профиле.</item>
+        <item quantity="other">Режим «%1$s» с %2$d приложениями. Добавятся только приложения, которые есть в вашем рабочем профиле.</item>
+    </plurals>
+    <plurals name="auto_share_is_folder_n">
+        <item quantity="one">Рабочая папка «%1$s» с %2$d приложением.</item>
+        <item quantity="few">Рабочая папка «%1$s» с %2$d приложениями.</item>
+        <item quantity="many">Рабочая папка «%1$s» с %2$d приложениями.</item>
+        <item quantity="other">Рабочая папка «%1$s» с %2$d приложениями.</item>
+    </plurals>
+    <plurals name="auto_share_done_mode_n">
+        <item quantity="one">Добавлен режим «%1$s»: приложений %2$d из %3$d.</item>
+        <item quantity="few">Добавлен режим «%1$s»: приложений %2$d из %3$d.</item>
+        <item quantity="many">Добавлен режим «%1$s»: приложений %2$d из %3$d.</item>
+        <item quantity="other">Добавлен режим «%1$s»: приложений %2$d из %3$d.</item>
+    </plurals>
 </resources>

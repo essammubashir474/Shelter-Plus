@@ -17,7 +17,7 @@
     <string name="guide_hero_choose">Выбрать цель</string>
 
     <!-- Настройка по цели -->
-    <string name="guide_goal">Настройка по цели</string>
+    <string name="guide_goal">Помощник настройки</string>
     <string name="guide_goal_none">Расскажите Shelter, для чего профиль, и получите шаги для этого</string>
     <plurals name="guide_goal_progress">
         <item quantity="one">%1$s: готово %2$d из %3$d шага</item>
@@ -111,7 +111,7 @@
     <string name="guide_step_freeze_how">На вкладке «Рабочие» нажмите на приложение и выберите «Заморозить». Замороженное приложение не работает и не шлёт уведомления. Откройте его, когда захотите.</string>
     <string name="guide_step_freeze_open">Открыть «Рабочие»</string>
     <string name="guide_step_help">Заглянуть в словарик Shelter</string>
-    <string name="guide_step_help_desc">Что такое заморозка, приостановка и режим — простыми словами</string>
+    <string name="guide_step_help_desc">Что такое заморозка, приостановка и режим</string>
     <string name="guide_step_apps_how">На вкладке «Личные» нажмите на приложение, чтобы скопировать его в рабочий профиль. На значке копии появится портфель.</string>
     <string name="guide_step_apps_open">Открыть «Личные»</string>
     <string name="guide_step_apps_other">Другие способы</string>
@@ -121,7 +121,7 @@
     <string name="guide_packs_desc">Настройка в одно нажатие для приложений, которые в некоторых странах требуют установить, и для поездок</string>
     <string name="guide_packs_desc_short">Настройки для приложений, нужных в некоторых странах или поездках</string>
     <string name="guide_packs_intro">Набор настраивает приложения, которые в какой-то стране часто требуют установить, чтобы они жили в рабочем профиле с минимальным доступом. Набор ничего не устанавливает и не удаляет, и его можно отменить.</string>
-    <string name="guide_packs_lead">Готовые настройки для приложений, которых требуют некоторые страны.</string>
+    <string name="guide_packs_lead">Готовые настройки для приложений, которые нужны в некоторых странах или поездках.</string>
     <string name="guide_packs_countries">Страны</string>
     <string name="guide_packs_trips">Поездки</string>
     <plurals name="guide_pack_found">
@@ -141,23 +141,23 @@
     <string name="guide_trip_on_short">поездка идёт</string>
 
     <string name="guide_pack_ru">Россия</string>
-    <string name="guide_pack_ru_desc">MAX, Госуслуги и RuStore — отдельно от ваших данных</string>
+    <string name="guide_pack_ru_desc">MAX, Госуслуги и RuStore — отдельно от ваших личных данных</string>
     <string name="guide_pack_ru_text">Для тех, кому нужны MAX, Госуслуги или RuStore. В рабочем профиле эти приложения не видят ваши личные контакты, фото и приложения. Набор запрещает им доступ к контактам и местоположению, сохраняет звонки и уведомления MAX, замораживает Госуслуги и RuStore через пять минут после выхода из них и проверяет, что в рабочем профиле нет VPN (ваш личный VPN на рабочие приложения не действует). По желанию он также добавит сервисы аналитики из библиотек VK в фильтр Shelter.</string>
     <string name="guide_pack_cn">Китай</string>
-    <string name="guide_pack_cn_desc">WeChat, Alipay и приложение против мошенничества, без лишних разрешений</string>
-    <string name="guide_pack_cn_text">Для тех, кому нужны WeChat, Alipay или приложение Национального центра по борьбе с мошенничеством. В рабочем профиле они не видят ваши личные контакты, фото и приложения. Набор запрещает им доступ к контактам и местоположению, замораживает Alipay после использования, а приложение против мошенничества оставляет установленным, но бездействующим: замороженным, в карантине, со всеми разрешениями под запретом. Плитка проверки размораживает его на десять минут, когда его нужно показать.</string>
+    <string name="guide_pack_cn_desc">WeChat, Alipay и приложение против мошенничества — без доступа к вашим данным</string>
+    <string name="guide_pack_cn_text">Для тех, кому нужны WeChat, Alipay или приложение Национального центра по борьбе с мошенничеством. В рабочем профиле они не видят ваши личные контакты, фото и приложения. Набор запрещает им доступ к контактам и местоположению, замораживает Alipay после использования, а приложение против мошенничества оставляет установленным, но бездействующим: замороженным, в карантине, со всеми разрешениями под запретом. Плитка «Показать на 10 мин» в быстрых настройках размораживает его на десять минут, когда его нужно показать.</string>
     <string name="guide_pack_cn_tile">Размораживать приложение против мошенничества на десять минут из быстрых настроек</string>
     <string name="guide_pack_ir">Иран</string>
-    <string name="guide_pack_ir_desc">Eitaa, Bale и Rubika — отдельно от ваших данных</string>
+    <string name="guide_pack_ir_desc">Eitaa, Bale и Rubika — отдельно от ваших личных данных</string>
     <string name="guide_pack_ir_text">Для тех, кому Eitaa, Bale или Rubika нужны для банка, учёбы или услуг. В рабочем профиле они не видят ваши личные контакты, фото и приложения. Набор запрещает им доступ к контактам, местоположению, журналу звонков и SMS, сохраняет сообщения и звонки Eitaa и Bale, замораживает Rubika после использования и показывает, работает ли VPN в рабочем профиле.</string>
-    <string name="guide_pack_vn">Вьетнам: VNeID</string>
-    <string name="guide_pack_vn_desc">Приложение для удостоверения личности, с проверкой NFC и камеры</string>
+    <string name="guide_pack_vn">Вьетнам</string>
+    <string name="guide_pack_vn_desc">VNeID, приложение для удостоверения личности. Проверяет чтение карт и камеру.</string>
     <string name="guide_pack_vn_text">Для тех, кому нужен VNeID. Он читает чип удостоверения личности через NFC и делает фото, поэтому набор оставляет доступ к камере, проверяет, что NFC работает, запрещает контакты, местоположение, микрофон и остальное и замораживает VNeID после использования. Shelter ищет VNeID по названию; если не найдёт, добавьте его ниже.</string>
     <string name="guide_pack_gulf">ОАЭ и Саудовская Аравия</string>
     <string name="guide_pack_gulf_desc">BOTIM, ToTok, UAE PASS, Tawakkalna, Absher</string>
     <string name="guide_pack_gulf_text">Для приложений звонков и госуслуг, которыми пользуются в Объединённых Арабских Эмиратах и Саудовской Аравии. Приложения для звонков сохраняют звонки и уведомления, но не получают ни ваших контактов (добавляйте людей по номеру), ни местоположения. Государственные приложения замораживаются после использования.</string>
     <string name="guide_pack_trip_cn">Поездка в Китай</string>
-    <string name="guide_pack_trip_cn_desc">WeChat, Alipay, DiDi и Amap для поездки, а дома они спят</string>
+    <string name="guide_pack_trip_cn_desc">WeChat, Alipay, DiDi и Amap. Заморожены до поездки.</string>
     <string name="guide_pack_trip_cn_text">Приложения для поездки в Китай. У них остаётся доступ к местоположению (для карт и такси), но нет доступа к контактам, и они заморожены до начала поездки. Включите поездку сами или пусть Shelter включает её, когда телефон в Китае, и выключает, когда вы снова дома.</string>
     <string name="guide_pack_trip">Своя поездка</string>
     <string name="guide_pack_trip_desc">Приложения, нужные за границей, для любой страны</string>
@@ -186,11 +186,11 @@
     <string name="guide_pack_extra_remove">Убрать это приложение из набора? Его настройки останутся как есть.</string>
     <string name="guide_pack_extra_remove_yes">Убрать</string>
     <string name="guide_pack_add">Добавить приложение</string>
-    <string name="guide_pack_add_desc">Приложение рабочего профиля, которое должно войти в этот набор</string>
+    <string name="guide_pack_add_desc">Добавить рабочее приложение в этот набор</string>
     <string name="guide_pack_setup">Настроить</string>
     <string name="guide_pack_apply">Настроить приложения</string>
     <string name="guide_pack_apply_again">Настроить заново</string>
-    <string name="guide_pack_apply_desc">Запретить разрешения и замораживать после использования — для приложений, найденных в рабочем профиле</string>
+    <string name="guide_pack_apply_desc">Закрыть им доступ к вашим данным и замораживать после использования</string>
     <string name="guide_pack_applied_at">Настроено: %1$s. Нажмите, если добавили приложения.</string>
     <string name="guide_pack_apply_yes">Настроить</string>
     <string name="guide_pack_opt_refuse">Запретить разрешения, указанные для каждого приложения</string>
@@ -260,7 +260,7 @@
 
     <!-- Плитка проверки -->
     <string name="guide_tile">Показать на 10 мин</string>
-    <string name="guide_inspect_section">Плитка проверки</string>
+    <string name="guide_inspect_section">Показать приложение на 10 минут</string>
     <string name="guide_inspect_intro">Когда кто-то просит показать приложение, плитка в быстрых настройках размораживает его в рабочем профиле на десять минут и открывает. Потом Shelter снова его замораживает.</string>
     <string name="guide_inspect_app">Приложение для плитки</string>
     <string name="guide_inspect_now">Показать сейчас</string>
@@ -337,7 +337,7 @@
     </plurals>
     <string name="guide_kt_inexact">Здесь Shelter не может использовать точные будильники, поэтому Android может задерживать проверки до 20 минут.</string>
     <string name="guide_kt_work_worse">Рабочие приложения справились хуже личных. Телефоны настраивают рабочий профиль отдельно: дайте рабочим приложениям те же настройки батареи, в том числе в собственных настройках рабочего профиля.</string>
-    <string name="guide_kt_fix">Что изменить на вашем %1$s:</string>
+    <string name="guide_kt_fix">Что изменить на вашем телефоне %1$s:</string>
     <string name="guide_kt_done_title">Ночной тест завершён</string>
     <string name="guide_kt_done_desc">Чтобы увидеть результаты, откройте Shelter, «Plus», «Помощник настройки», «Телефон останавливает рабочие приложения?».</string>
     <string name="guide_kt_work_battery">Настройки батареи рабочего профиля</string>
@@ -346,7 +346,7 @@
 
     <!-- Android 17 -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_lan">Доступ к локальной сети</string>
+    <string name="guide_a17_lan">Устройства в вашей сети Wi-Fi</string>
     <string name="guide_a17_lan_none">Ни одно рабочее приложение не просит доступ к устройствам в домашней сети</string>
     <plurals name="guide_a17_lan_ok">
         <item quantity="one">Все рабочие приложения, которые просили доступ к домашней сети, его получили (%1$d)</item>
@@ -378,7 +378,7 @@
 
     <!-- Собственные настройки профиля -->
     <string name="guide_settings_intro">Каждая строка открывает экран настроек именно рабочего профиля — даже на телефонах, где такие экраны скрыты или неактивны.</string>
-    <string name="guide_settings_lead">Откройте экран настроек именно рабочего профиля.</string>
+    <string name="guide_settings_lead">Открывайте настройки самого рабочего профиля, по одному экрану.</string>
     <string name="guide_settings_you">Аккаунты и безопасность</string>
     <string name="guide_settings_apps">Приложения</string>
     <string name="guide_settings_privacy">Конфиденциальность и доступ</string>
@@ -417,7 +417,7 @@
     <string name="guide_screen_connected_desc">Приложения, которым разрешено общаться между профилями</string>
     <string name="guide_screen_profile">Настройки рабочего профиля</string>
     <string name="guide_screen_profile_desc">Собственная страница профиля с переключателями обмена, например рабочего календаря</string>
-    <string name="guide_screen_profile_desc_short">Страница профиля с переключателями, например рабочий календарь</string>
+    <string name="guide_screen_profile_desc_short">Переключатели обмена, например рабочие события в календаре</string>
     <string name="guide_screen_home">Все настройки</string>
     <string name="guide_screen_home_desc">Приложение настроек рабочего профиля</string>
 
@@ -495,8 +495,8 @@
     <string name="guide_translate_desc_short">Исправьте машинный перевод на своём языке</string>
 
     <!-- Что делает сам Shelter Plus -->
-    <string name="guide_self">Что делает сам Shelter Plus</string>
-    <string name="guide_self_desc">Его разрешения и зачем они, и каждый выход в интернет</string>
+    <string name="guide_self">Что делает сам Shelter</string>
+    <string name="guide_self_desc">Что может Shelter и когда он выходит в интернет</string>
     <string name="guide_self_intro">Shelter — гость на вашем телефоне, но с большой властью над рабочим профилем. Вот что у него есть и что он делает в интернете.</string>
     <string name="guide_self_lead">Что Shelter может на вашем телефоне и когда выходит в интернет.</string>
     <string name="guide_self_status_ask">В сеть — только по вашему запросу</string>
@@ -529,11 +529,11 @@
     <string name="guide_self_permissions">Разрешения</string>
     <string name="guide_self_owner">Владелец рабочего профиля</string>
     <string name="guide_self_owner_desc">Shelter создал рабочий профиль и управляет им: может замораживать в нём приложения, запрещать разрешения и задавать правила. В вашем личном профиле такой власти у него нет.</string>
-    <string name="guide_self_owner_desc_short">Управляет рабочим профилем. Над вашими приложениями власти нет.</string>
+    <string name="guide_self_owner_desc_short">Shelter управляет рабочим профилем, но не вашими личными приложениями.</string>
     <string name="guide_self_source">Каждое разрешение с комментарием также указано в AndroidManifest.xml в исходном коде Shelter Plus на GitHub.</string>
     <string name="guide_perm_on">разрешено</string>
     <string name="guide_perm_off">не разрешено</string>
-    <string name="guide_perm_state_both">Личный профиль: %1$s · рабочий профиль: %2$s</string>
+    <string name="guide_perm_state_both">Личный: %1$s · Рабочий: %2$s</string>
     <string name="guide_perm_state_personal_on">Разрешено</string>
     <string name="guide_perm_state_personal_off">Не разрешено</string>
     <string name="guide_perm_other_why">%1$s — используется функцией или библиотекой Shelter</string>
@@ -577,4 +577,19 @@
     <string name="guide_perm_apps_why">Некоторые телефоны (MIUI, MagicOS) прячут список приложений за этим разрешением; без него Shelter не может показать ваши приложения</string>
     <string name="guide_perm_shizuku">Shizuku</string>
     <string name="guide_perm_shizuku_why">Только если вы пользуетесь Shizuku: для дополнительных функций, которым он нужен, например клонирования без запроса</string>
+
+    <!-- Shelter Plus: новые тексты -->
+    <string name="guide_packs_open">Готовые настройки</string>
+    <string name="guide_pack_cn_antifraud_app">Приложение против мошенничества (Национальный центр по борьбе с мошенничеством)</string>
+    <string name="guide_inspect_status_none">Приложение пока не выбрано</string>
+    <string name="guide_lock_phone_first">Сначала Android попросит установить блокировку экрана телефона. После этого можно задать рабочим приложениям свою блокировку.</string>
+    <string name="guide_screen_apps_work_tab">Затем нажмите вкладку «Рабочие» вверху.</string>
+    <string name="guide_listeners_missing">На вашем телефоне нет такого экрана для рабочих приложений. Вместо этого доступ может запросить страница «Уведомления» в Shelter.</string>
+    <string name="guide_self_status_filter_only">В сети только ради фильтра рекламы</string>
+    <string name="guide_self_last_check">Последняя проверка: %1$s</string>
+    <string name="guide_self_update_how_auto">Раз в день и когда вы нажимаете «Проверить обновления»</string>
+    <string name="guide_self_update_how_manual">Только когда вы нажимаете «Проверить обновления». Shelter спрашивает у GitHub, какая версия самая новая</string>
+    <string name="guide_self_filter_counts">Проверено: %1$d, заблокировано: %2$d</string>
+    <string name="guide_self_filter_how">Включено. Shelter проверяет, к каким сайтам обращаются рабочие приложения, и блокирует рекламу и трекеры. Он использует сервер вашей сети или Quad9, если его нет</string>
+    <string name="guide_self_traffic_status">Личный: %1$s · Рабочий: %2$s</string>
 </resources>

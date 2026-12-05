@@ -148,7 +148,7 @@
     <string name="netx_exc_needs_lockdown">Исключения работают только с включённой блокировкой соединений. Передайте также lockdown=true.</string>
 
     <!-- Журнал сети Android -->
-    <string name="netx_activity">Журнал сети, совместимый с вашим VPN</string>
+    <string name="netx_activity">Журнал сети (работает с вашим VPN)</string>
     <string name="netx_activity_on">Записывать, к каким серверам обращаются рабочие приложения</string>
     <string name="netx_activity_on_desc">Собственный журнал Android: запрошенные имена и серверы, к которым шло подключение. VPN не нужен, так что ваше VPN-приложение остаётся.</string>
     <string name="netx_activity_confirm">Android будет записывать каждое имя, которое запрашивает рабочее приложение, и каждый сервер, к которому оно подключается, и передавать эти записи Shelter примерно раз в полтора часа. Shelter хранит последние 3000 записей только на этом телефоне.\n\nПока это включено, быстрые настройки рабочего профиля могут сообщать, что ваша организация видит его сетевой трафик: эта организация — вы.</string>
@@ -204,7 +204,7 @@
     <string name="netx_see">Что видят рабочие приложения</string>
     <string name="netx_see_check">Проверить сеть</string>
     <string name="netx_see_check_desc">VPN, DNS-сервер и сеть — так, как их видят рабочие и личные приложения. Ничего никуда не отправляется.</string>
-    <string name="netx_see_ip">Узнать публичный адрес</string>
+    <string name="netx_see_ip">Узнать свой интернет-адрес</string>
     <string name="netx_see_ip_desc">Адрес и страна, которые видят серверы, для рабочих и для личных приложений. Отправляет запрос серверу в интернете.</string>
     <string name="netx_see_ip_confirm">Shelter один раз обратится к ifconfig.co (или к am.i.mullvad.net, если не получится) из рабочего профиля и один раз из личного. Эти серверы увидят ваш публичный адрес, как и любой сайт; больше ничего не отправляется.</string>
     <string name="netx_see_ip_go">Узнать</string>
@@ -252,7 +252,7 @@
     <string name="netplus_filter_short">Блокировать рекламу и трекеры</string>
     <string name="netplus_filter_desc_short">Около 80 000 рекламных, следящих и вредоносных сайтов недоступны</string>
     <string name="netplus_soft_cutoff_short">Фильтр при отключении интернета</string>
-    <string name="netplus_soft_cutoff_desc_short">Фильтр работает, но отключённые приложения блокируются слабее</string>
+    <string name="netplus_soft_cutoff_desc_short">Реклама блокируется, но отключённые приложения отрезаны не полностью</string>
     <string name="netplus_schedule_desc_short">Выбранные приложения без интернета в заданные часы, например ночью</string>
     <string name="netx_entry_desc_short">Только Wi-Fi, списки фильтра, SafeSearch, зашифрованный DNS и другое</string>
     <string name="net_block_all_short">Отключить интернет всем рабочим</string>
@@ -271,7 +271,7 @@
     <string name="netx_lead">Точная настройка того, как рабочие приложения выходят в сеть.</string>
     <string name="netx_exc_short">Приложения без VPN</string>
     <string name="netx_exc_status_no_vpn">Нужно постоянное VPN-приложение</string>
-    <string name="netx_exc_status_shelter">Недоступно: слот VPN занят Shelter</string>
+    <string name="netx_exc_status_shelter">Выкл., пока работает фильтр Shelter</string>
     <string name="netx_filter_off_desc_short">Через него работают списки фильтра, зашифрованный DNS и SafeSearch</string>
     <string name="netx_lists_auto_desc_short">Раз в неделю и только по Wi-Fi или в другой безлимитной сети</string>
     <string name="netx_dns_strict_short">Только зашифрованный DNS</string>
@@ -280,7 +280,7 @@
     <string name="netx_activity_on_desc_short">Собственный журнал Android. VPN не нужен, ваш останется</string>
     <string name="netx_safe_adult_desc_short">Добавляет в фильтр список HaGeZi для взрослых</string>
     <string name="netx_see_check_desc_short">VPN, DNS и сеть — как их видят рабочие и личные приложения</string>
-    <string name="netx_see_ip_desc_short">Адрес, который видят серверы. Запрос к серверу в интернете</string>
+    <string name="netx_see_ip_desc_short">Адрес, который видят сайты. Один запрос к одному сайту</string>
 
     <!-- Журнал сети (Android) -->
     <string name="netx_activity_lead">С какими серверами связывались ваши рабочие приложения.</string>
@@ -296,4 +296,31 @@
         <item quantity="many">%d исключений</item>
         <item quantity="other">%d исключения</item>
     </plurals>
+
+    <!-- Shelter Plus: новые тексты -->
+    <plurals name="netx_lists_summary_n">
+        <item quantity="one">%1$s. Блокирует около %2$s сайта.</item>
+        <item quantity="few">%1$s. Блокирует около %2$s сайтов.</item>
+        <item quantity="many">%1$s. Блокирует около %2$s сайтов.</item>
+        <item quantity="other">%1$s. Блокирует около %2$s сайта.</item>
+    </plurals>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="one">(около %1$d домена)</item>
+        <item quantity="few">(около %1$d доменов)</item>
+        <item quantity="many">(около %1$d доменов)</item>
+        <item quantity="other">(около %1$d домена)</item>
+    </plurals>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="one">Это примерно %1$d домен.</item>
+        <item quantity="few">Это примерно %1$d домена.</item>
+        <item quantity="many">Это примерно %1$d доменов.</item>
+        <item quantity="other">Это примерно %1$d домена.</item>
+    </plurals>
+    <plurals name="netx_dns_stats_n">
+        <item quantity="one">С последнего изменения: успешных запросов %1$d, неудачных %2$d.</item>
+        <item quantity="few">С последнего изменения: успешных запросов %1$d, неудачных %2$d.</item>
+        <item quantity="many">С последнего изменения: успешных запросов %1$d, неудачных %2$d.</item>
+        <item quantity="other">С последнего изменения: успешных запросов %1$d, неудачных %2$d.</item>
+    </plurals>
+    <string name="netx_activity_empty_off">Здесь пусто. Запись выключена.</string>
 </resources>
