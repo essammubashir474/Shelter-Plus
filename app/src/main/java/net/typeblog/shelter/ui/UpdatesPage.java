@@ -7,7 +7,6 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -30,25 +29,55 @@ public class UpdatesPage extends PlusPage {
         return R.color.cat_update;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_update;
+    }
+
+    // This phone's version and the daily check; other ways to update are a tap away
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.update_this, R.string.update_auto_title};
+    }
+
     private Updater.Release mRelease = null;
     private String mError = null;
     private boolean mChecking = false;
 
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.update_intro));
+        String installed = getString(R.string.update_installed, Updater.currentVersion(requireContext()));
+        boolean newer = !mChecking && mRelease != null && Updater.isNewer(requireContext(), mRelease);
+        // On top: what the page does, where things stand, and the one button for it
+        HeroPreference hero = hero(screen, R.string.update_intro, 0);
+        if (mChecking) {
+            hero.status(getString(R.string.update_checking), HeroPreference.TONE_NORMAL);
+        } else if (newer) {
+            hero.art(R.drawable.art_update_available)
+                    .status(getString(R.string.update_new, mRelease.tag), HeroPreference.TONE_WARN)
+                    .button(ShortText.pick(requireContext(), R.string.update_hero_install, R.string.update_install),
+                            this::confirmInstall);
+        } else if (mRelease != null) {
+            hero.status(getString(R.string.update_latest), HeroPreference.TONE_GOOD)
+                    .button(ShortText.pick(requireContext(), R.string.update_hero_check, R.string.update_check), this::check);
+        } else {
+            hero.status(mError != null && ShortText.translated(requireContext(), R.string.update_status_error)
+                            ? getString(R.string.update_status_error) : installed,
+                    mError != null ? HeroPreference.TONE_WARN : HeroPreference.TONE_NORMAL)
+                    .button(ShortText.pick(requireContext(), R.string.update_hero_check, R.string.update_check), this::check);
+        }
+
         PreferenceCategory now = section(screen, R.string.update_this);
-        item(now, getString(R.string.update_installed, Updater.currentVersion(requireContext())), null, R.drawable.ic_p_about, null);
+        item(now, installed, null, R.drawable.ic_p_about, null);
 
         if (mChecking) {
             item(now, R.string.update_checking, 0, R.drawable.ic_p_update, null);
-        } else if (mRelease != null && Updater.isNewer(requireContext(), mRelease)) {
-            now.addPreference(new ArtPreference(requireContext(), R.drawable.art_update_available, 120));
-            item(now, getString(R.string.update_new, mRelease.tag),
-                    getString(R.string.update_new_desc), R.drawable.ic_p_download, this::confirmInstall);
+        } else if (newer) {
+            item(now, getString(R.string.update_new, mRelease.tag), ShortText.pick(requireContext(),
+                    R.string.update_new_desc_short, R.string.update_new_desc), R.drawable.ic_p_download, this::confirmInstall);
             if (mRelease.notes != null && !mRelease.notes.isEmpty()) {
                 item(now, R.string.update_whats_new, 0, R.drawable.ic_p_sparkle,
-                        () -> message(mRelease.name, mRelease.notes));
+                        () -> longMessage(mRelease.name, mRelease.notes));
             }
         } else if (mRelease != null) {
             item(now, getString(R.string.update_latest), getString(R.string.update_latest_desc, mRelease.tag),
@@ -56,10 +85,10 @@ public class UpdatesPage extends PlusPage {
         } else {
             item(now, R.string.update_check, R.string.update_check_desc, R.drawable.ic_p_update, this::check);
         }
-        if (mError != null) text(now, getString(R.string.update_error, mError));
+        if (mError != null) text(now, getString(R.string.update_error, mError)).getExtras().putBoolean(EXTRA_KEEP, true);
 
         PreferenceCategory auto = section(screen, R.string.update_auto_title);
-        toggle(auto, R.string.update_auto, R.string.update_auto_desc, R.drawable.ic_p_schedule,
+        toggle(auto, R.string.update_auto, R.string.update_auto_desc, R.string.update_auto_desc_short, R.drawable.ic_p_schedule,
                 LocalStorageManager.getInstance().getBoolean(Updater.PREF_AUTO, false), value -> {
                     LocalStorageManager.getInstance().setBoolean(Updater.PREF_AUTO, value);
                     Updater.schedule(requireContext());
@@ -71,7 +100,7 @@ public class UpdatesPage extends PlusPage {
         item(other, R.string.update_obtainium, R.string.update_obtainium_desc, R.drawable.ic_p_download, this::addToObtainium);
         item(other, R.string.update_releases, R.string.update_releases_desc, R.drawable.ic_p_link,
                 () -> open(Updater.RELEASES));
-        text(other, getString(R.string.update_privacy));
+        note(other, getString(R.string.update_privacy));
     }
 
     private void open(String url) {
@@ -130,13 +159,10 @@ public class UpdatesPage extends PlusPage {
             message(getString(R.string.hub_update), getString(R.string.update_no_apk));
             return;
         }
-        new AlertDialog.Builder(requireContext())
-                .setTitle(getString(R.string.update_new, mRelease.tag))
-                .setMessage(getString(R.string.update_confirm, android.text.format.Formatter.formatShortFileSize(
-                        requireContext(), mRelease.apkSize)))
-                .setPositiveButton(R.string.update_install, (d, w) -> downloadAndInstall())
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        confirm(getString(R.string.update_new, mRelease.tag),
+                getString(R.string.update_confirm, android.text.format.Formatter.formatShortFileSize(
+                        requireContext(), mRelease.apkSize)),
+                getString(R.string.update_install), this::downloadAndInstall);
     }
 
     @SuppressWarnings("deprecation")

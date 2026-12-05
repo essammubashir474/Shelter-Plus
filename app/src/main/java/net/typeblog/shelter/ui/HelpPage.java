@@ -1,5 +1,12 @@
 package net.typeblog.shelter.ui;
 
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
+
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -20,6 +27,17 @@ public class HelpPage extends PlusPage {
         return R.color.cat_help;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_help;
+    }
+
+    // Getting started and the guides; tips, recipes and the community are a tap away
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.help_start, R.string.help_guides};
+    }
+
     // Today's tip for the Plus tab, or null
     static String tipOfTheDay(android.content.Context context) {
         if (!LocalStorageManager.getInstance().getBoolean(PREF_TIPS, true)) return null;
@@ -28,36 +46,73 @@ public class HelpPage extends PlusPage {
         return tips[day % tips.length];
     }
 
+    // The words of the glossary and what they mean (spec 5.1)
+    private static final int[][] TERMS = {
+            {R.string.term_work_profile, R.string.term_work_profile_desc},
+            {R.string.term_freeze, R.string.term_freeze_desc},
+            {R.string.term_pause, R.string.term_pause_desc},
+            {R.string.term_copy, R.string.term_copy_desc},
+            {R.string.term_mode, R.string.term_mode_desc},
+            {R.string.term_shizuku, R.string.term_shizuku_desc},
+            {R.string.term_usage, R.string.term_usage_desc},
+    };
+
+    // "Words Shelter uses": each word in bold, its meaning under it. Shown in a window that
+    // scrolls (longMessage(getString(R.string.term_title), glossary(context))).
+    static CharSequence glossary(Context c) {
+        SpannableStringBuilder b = new SpannableStringBuilder();
+        for (int[] term : TERMS) {
+            if (b.length() > 0) b.append("\n\n");
+            int start = b.length();
+            b.append(c.getText(term[0]));
+            b.setSpan(new StyleSpan(Typeface.BOLD), start, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            b.append("\n");
+            b.append(c.getText(term[1]));
+        }
+        return b;
+    }
+
+    // A guide in a window that scrolls
+    private Runnable guide(int title, int text) {
+        return () -> longMessage(getString(title), getText(text));
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
-        screen.addPreference(new ArtPreference(requireContext(), R.drawable.art_pip_think, 96));
-        text(screen, getString(R.string.help_intro));
+        hero(screen, R.string.help_intro, 0).art(R.drawable.art_pip_think);
 
         PreferenceCategory start = section(screen, R.string.help_start);
-        item(start, R.string.guide_goal, R.string.guide_goal_help_desc, R.drawable.ic_p_sparkle,
+        item(start, R.string.guide_goal, R.string.guide_goal_help_desc, R.string.help_goal_desc_short, R.drawable.ic_p_sparkle,
                 () -> ((SettingsActivity) requireActivity()).openPage(new GuideGoalPage()));
-        item(start, R.string.help_tabs, R.string.help_tabs_desc, R.drawable.ic_p_home,
-                () -> message(getString(R.string.help_tabs), getString(R.string.help_tabs_text)));
+        // The tabs are called Personal, Work and Plus now: the text that names them so goes
+        // with them, and the old one is not kept as the details
+        boolean newTabs = ShortText.pickRes(requireContext(), R.string.help_tabs_desc_v2, R.string.help_tabs_desc)
+                == R.string.help_tabs_desc_v2;
+        Preference tabs = item(start, R.string.help_tabs, R.string.help_tabs_desc, R.string.help_tabs_desc_v2, R.drawable.ic_p_home,
+                guide(R.string.help_tabs, newTabs ? R.string.help_tabs_text_v2 : R.string.help_tabs_text));
+        if (newTabs) details(tabs, (CharSequence) null);
         item(start, R.string.help_freezing, R.string.help_freezing_desc, R.drawable.ic_p_freeze,
-                () -> message(getString(R.string.help_freezing), getString(R.string.help_freezing_text)));
+                guide(R.string.help_freezing, R.string.help_freezing_text));
         item(start, R.string.help_cloning, R.string.help_cloning_desc, R.drawable.ic_p_dual,
-                () -> message(getString(R.string.help_cloning), getString(R.string.help_cloning_text)));
+                guide(R.string.help_cloning, R.string.help_cloning_text));
+        item(start, R.string.term_title, R.string.term_title_desc, R.drawable.ic_p_about,
+                () -> longMessage(getString(R.string.term_title), glossary(requireContext())));
 
         PreferenceCategory guides = section(screen, R.string.help_guides);
         item(guides, R.string.help_keyboard, R.string.help_keyboard_desc, R.drawable.ic_p_tune,
-                () -> message(getString(R.string.help_keyboard), getString(R.string.help_keyboard_text)));
+                guide(R.string.help_keyboard, R.string.help_keyboard_text));
         item(guides, R.string.help_shizuku, R.string.help_shizuku_desc, R.drawable.ic_p_android,
-                () -> message(getString(R.string.help_shizuku), getString(R.string.help_shizuku_text)));
-        item(guides, R.string.help_screenshots, R.string.help_screenshots_desc, R.drawable.ic_p_files,
-                () -> message(getString(R.string.help_screenshots), getString(R.string.help_screenshots_text)));
-        item(guides, R.string.modes_private_space, R.string.modes_private_space_desc, R.drawable.ic_p_hidden,
-                () -> message(getString(R.string.modes_private_space), getString(R.string.modes_private_space_text)));
+                guide(R.string.help_shizuku, R.string.help_shizuku_text));
+        retitle(item(guides, R.string.help_screenshots, R.string.help_screenshots_desc, R.drawable.ic_p_files,
+                guide(R.string.help_screenshots, R.string.help_screenshots_text)), R.string.help_screenshots_short);
+        retitle(item(guides, R.string.modes_private_space, R.string.modes_private_space_desc, R.drawable.ic_p_hidden,
+                guide(R.string.modes_private_space, R.string.modes_private_space_text)), R.string.help_private_space_short);
         item(guides, R.string.notif_battery, R.string.notif_battery_desc, R.drawable.ic_p_battery,
                 () -> ((SettingsActivity) requireActivity()).openPage(new BatteryGuidePage()));
         item(guides, R.string.help_switching, R.string.help_switching_desc, R.drawable.ic_p_history,
-                () -> message(getString(R.string.help_switching), getString(R.string.help_switching_text)));
+                guide(R.string.help_switching, R.string.help_switching_text));
         item(guides, R.string.help_limits, R.string.help_limits_desc, R.drawable.ic_p_help,
-                () -> message(getString(R.string.help_limits), getString(R.string.help_limits_text)));
+                guide(R.string.help_limits, R.string.help_limits_text));
 
         PreferenceCategory tips = section(screen, R.string.help_tips);
         toggle(tips, R.string.help_tips_show, R.string.help_tips_show_desc, R.drawable.ic_p_sparkle,
@@ -67,22 +122,22 @@ public class HelpPage extends PlusPage {
                 });
         StringBuilder all = new StringBuilder();
         for (String t : getResources().getStringArray(R.array.plus_tips)) all.append("• ").append(t).append("\n\n");
-        item(tips, R.string.help_tips_all, 0, R.drawable.ic_p_help, () -> message(getString(R.string.help_tips), all.toString().trim()));
+        item(tips, R.string.help_tips_all, 0, R.drawable.ic_p_help, () -> longMessage(getString(R.string.help_tips), all.toString().trim()));
 
         PreferenceCategory recipes = section(screen, R.string.help_recipes);
         item(recipes, R.string.help_recipes_more, R.string.help_recipes_more_desc, R.drawable.ic_p_automation,
-                () -> message(getString(R.string.help_recipes), getString(R.string.help_recipes_text)));
+                () -> longMessage(getString(R.string.help_recipes), getText(R.string.help_recipes_text)));
 
         PreferenceCategory community = section(screen, R.string.help_community);
         item(community, R.string.health_report_issue, R.string.help_report_desc, R.drawable.ic_p_link,
                 () -> ((SettingsActivity) requireActivity()).openPage(new HealthPage()));
-        item(community, R.string.guide_report, R.string.guide_report_desc, R.drawable.ic_p_apps,
+        item(community, R.string.guide_report, R.string.guide_report_desc, R.string.help_report_app_desc_short, R.drawable.ic_p_apps,
                 () -> GuideUi.reportApp(this));
-        item(community, R.string.guide_translate, R.string.guide_translate_desc, R.drawable.ic_p_language,
-                () -> GuideUi.openUrl(this, GuidePage.TRANSLATE_URL));
+        item(community, R.string.guide_translate, R.string.guide_translate_desc, R.string.help_translate_desc_short,
+                R.drawable.ic_p_language, () -> GuideUi.openUrl(this, GuidePage.TRANSLATE_URL));
         item(community, R.string.guide_self, R.string.guide_self_desc, R.drawable.ic_p_privacy,
                 () -> ((SettingsActivity) requireActivity()).openPage(new GuideSelfPage()));
         item(community, R.string.help_contributors, R.string.help_contributors_desc, R.drawable.ic_p_support,
-                () -> message(getString(R.string.help_contributors), getString(R.string.help_contributors_text)));
+                guide(R.string.help_contributors, R.string.help_contributors_text));
     }
 }

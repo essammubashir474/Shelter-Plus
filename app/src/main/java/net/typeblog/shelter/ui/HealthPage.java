@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
+import android.text.TextUtils;
 
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -36,20 +37,91 @@ public class HealthPage extends PlusPage {
         return R.color.cat_health;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_health;
+    }
+
+    // The checks; the Android 17 section too while it reports something to look at
+    @Override
+    protected int[] openSections() {
+        return mA17Reports ? new int[]{R.string.health_checks, R.string.guide_a17_section}
+                : new int[]{R.string.health_checks};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.health_summary) return result();
+        return null;
+    }
+
     private final StringBuilder mReport = new StringBuilder();
     private int mProblems = 0;
+    private boolean mA17Reports = false;
+    private PreferenceCategory mA17 = null;
+
+    // A result row, added once all checks are done: what needs a fix comes first
+    private static final class Result {
+        final PreferenceCategory cat;
+        final int mark;
+        final String title;
+        final CharSequence summary;
+        final Runnable action;
+
+        Result(PreferenceCategory cat, int mark, String title, CharSequence summary, Runnable action) {
+            this.cat = cat;
+            this.mark = mark;
+            this.title = title;
+            this.summary = summary;
+            this.action = action;
+        }
+    }
+
+    private final List<Result> mResults = new ArrayList<>();
 
     private void check(PreferenceCategory cat, boolean ok, String title, String detail, Runnable fix) {
         mReport.append(ok ? "OK   " : "FIX  ").append(title).append('\n');
-        if (!ok) mProblems++;
-        item(cat, (ok ? "✔  " : "⚠  ") + title, ok ? detail : detail + (fix != null ? "\n" + getString(R.string.health_tap_to_fix) : ""),
-                0, ok ? null : fix);
+        if (!ok) {
+            mProblems++;
+            if (cat == mA17) mA17Reports = true;
+        }
+        // The state in words first ("Needs a fix"), as the symbol says it; where that is not
+        // translated yet, the old wording with its hint
+        CharSequence summary;
+        if (ok) {
+            summary = detail;
+        } else if (ShortText.translated(requireContext(), R.string.plus_needs_fix)) {
+            summary = TextUtils.concat(getString(R.string.plus_needs_fix), " · ", detail);
+        } else {
+            summary = fix != null ? detail + "\n" + getString(R.string.health_tap_to_fix) : detail;
+        }
+        mResults.add(new Result(cat, ok ? MARK_OK : MARK_WARN, title, summary, ok ? null : fix));
+    }
+
+    // The rows of the checks, those that need a fix first
+    private void addResults() {
+        for (int pass = 0; pass < 2; pass++) {
+            for (Result r : mResults) {
+                if ((r.mark == MARK_WARN) != (pass == 0)) continue;
+                mark(item(r.cat, r.title, r.summary, 0, r.action), r.mark);
+            }
+        }
+        mResults.clear();
+    }
+
+    // "Everything looks good", or how many things need a fix
+    private CharSequence result() {
+        if (mProblems == 0) return getString(R.string.health_all_good);
+        return getResources().getQuantityString(ShortText.translated(requireContext(), R.string.health_lead)
+                ? R.plurals.health_status_problems : R.plurals.health_problems, mProblems, mProblems);
     }
 
     @Override
     protected void build(PreferenceScreen screen) {
         mReport.setLength(0);
         mProblems = 0;
+        mA17Reports = false;
+        mResults.clear();
         mReport.append(CrashReport.deviceInfo(requireContext())).append("\n\n");
         PreferenceCategory summary = section(screen, R.string.health_summary);
         PreferenceCategory checks = section(screen, R.string.health_checks);
@@ -109,11 +181,24 @@ public class HealthPage extends PlusPage {
                 () -> ((SettingsActivity) requireActivity()).openPage(new ToolsFragment()));
 
         // What Android 17 changed (idea 95)
-        if (reachable) buildAndroid17(section(screen, R.string.guide_a17_section));
+        if (reachable) {
+            mA17 = section(screen, R.string.guide_a17_section);
+            buildAndroid17(mA17);
+        } else {
+            mA17 = null;
+        }
+        addResults();
 
-        // A picture of the result: all good, something to fix, or no line to the work profile
-        summary.addPreference(new ArtPreference(requireContext(), !reachable ? R.drawable.art_no_connection
-                : mProblems == 0 ? R.drawable.art_health_all_good : R.drawable.art_health_problems, 128));
+        // On top: what the page does, the result with its picture (all good, something to fix,
+        // or no line to the work profile), and checking again
+        hero(screen, R.string.health_lead, 0)
+                .art(!reachable ? R.drawable.art_no_connection
+                        : mProblems == 0 ? R.drawable.art_health_all_good : R.drawable.art_health_problems)
+                .status(!reachable ? ShortText.pick(requireContext(), R.string.plus_work_unreachable_short,
+                                R.string.health_profile_bad) : result(), !reachable ? HeroPreference.TONE_ALERT
+                        : mProblems == 0 ? HeroPreference.TONE_GOOD : HeroPreference.TONE_WARN)
+                .button(getString(R.string.health_recheck), this::refresh);
+
         if (mProblems == 0) {
             item(summary, getString(R.string.health_all_good), getString(R.string.health_all_good_desc), R.drawable.ic_p_health, null);
         } else {
@@ -123,11 +208,12 @@ public class HealthPage extends PlusPage {
         item(summary, R.string.health_recheck, 0, R.drawable.ic_p_update, this::refresh);
 
         PreferenceCategory share = section(screen, R.string.health_report);
-        item(share, R.string.health_share, R.string.health_share_desc, R.drawable.ic_p_sharing, () ->
+        item(share, R.string.health_share, R.string.health_share_desc, R.string.health_share_desc_short, R.drawable.ic_p_sharing, () ->
                 startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
                         .putExtra(Intent.EXTRA_SUBJECT, "Shelter Plus phone report")
                         .putExtra(Intent.EXTRA_TEXT, mReport.toString()), getString(R.string.health_share))));
-        item(share, R.string.health_report_issue, R.string.health_report_issue_desc, R.drawable.ic_p_link, () -> {
+        item(share, R.string.health_report_issue, R.string.health_report_issue_desc, R.string.health_report_issue_desc_short,
+                R.drawable.ic_p_link, () -> {
             String body = "**What happened**\n\n\n**What I expected**\n\n\n**Phone**\n" + CrashReport.deviceInfo(requireContext());
             Uri uri = Uri.parse("https://github.com/" + net.typeblog.shelter.plus.Updater.REPO + "/issues/new").buildUpon()
                     .appendQueryParameter("body", body).build();
@@ -142,9 +228,10 @@ public class HealthPage extends PlusPage {
 
     // ---- Android 17 (API level 37) ----
 
+    // Good to know (no fix needed): marked with an (i), added with the checks
     private void info(PreferenceCategory cat, String title, String detail, Runnable action) {
         mReport.append("INFO ").append(title).append('\n');
-        item(cat, "ℹ  " + title, detail, 0, action);
+        mResults.add(new Result(cat, MARK_INFO, title, detail, action));
     }
 
     private void buildAndroid17(PreferenceCategory cat) {
@@ -179,6 +266,7 @@ public class HealthPage extends PlusPage {
         // Certificates added to the work profile
         int certs = a.getInt("caCerts");
         if (certs > 0) {
+            mA17Reports = true;
             info(cat, getString(R.string.guide_a17_certs), getResources().getQuantityString(R.plurals.guide_a17_certs_some, certs, certs), null);
         } else {
             check(cat, true, getString(R.string.guide_a17_certs), getString(R.string.guide_a17_certs_none), null);
@@ -188,6 +276,7 @@ public class HealthPage extends PlusPage {
                 ? R.string.guide_a17_app_lock_on : R.string.guide_a17_app_lock_off), null);
         int targets = a.getInt("appsTargeting17");
         if (targets > 0) {
+            mA17Reports = true;
             info(cat, getString(R.string.guide_a17_targets), getResources().getQuantityString(R.plurals.guide_a17_targets_some, targets, targets), null);
         }
     }
