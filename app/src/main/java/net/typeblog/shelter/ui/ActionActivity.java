@@ -45,6 +45,8 @@ public class ActionActivity extends Activity {
 
     // Only from Shelter's own tile, never from other apps: delete the work profile
     public static final String PANIC = "net.typeblog.shelter.internal.PANIC";
+    // Only from Shelter's own "Work profile paused" notice: resume the work profile
+    public static final String RESUME_WORK = "net.typeblog.shelter.internal.RESUME_WORK";
 
     // Extras
     public static final String EXTRA_PACKAGE = "package";
@@ -69,6 +71,15 @@ public class ActionActivity extends Activity {
         mRequest = getIntent();
         if (PANIC.equals(mRequest.getAction())) {
             panic();
+            return;
+        }
+        if (RESUME_WORK.equals(mRequest.getAction())) {
+            // The notice's button is this activity only so that Android closes the notification
+            // shade (FeatLock.resumeButton()); the work is done by the broadcast it always sent
+            if (internal() && !Utility.isProfileOwner(this)) {
+                net.typeblog.shelter.plus.FeatLock.resumeFromNotice(this);
+            }
+            finish();
             return;
         }
         // A link or an NFC tag: turn it into the action it names first, so the checks below see
@@ -111,9 +122,14 @@ public class ActionActivity extends Activity {
     }
 
     // The "Delete work profile" tile. One confirmation, and Shelter's own lock first if it is on.
-    private void panic() {
-        boolean internal = getIntent().getComponent() != null
+    // Sent to this activity itself, not through the ApiActivity alias other apps can reach
+    private boolean internal() {
+        return getIntent().getComponent() != null
                 && ActionActivity.class.getName().equals(getIntent().getComponent().getClassName());
+    }
+
+    private void panic() {
+        boolean internal = internal();
         if (!internal || Utility.isProfileOwner(this)
                 || !LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_HAS_SETUP)) {
             if (internal) toast(R.string.work_profile_not_found);
