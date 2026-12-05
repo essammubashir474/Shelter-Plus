@@ -165,12 +165,12 @@ public class LifePage extends PlusPage {
                 () -> ((SettingsActivity) requireActivity()).openPage(new DualPage()));
 
         List<App> apps = workApps();
-        buildDriver(iconSection(screen, R.string.life_driver, R.drawable.ic_p_work), apps);
+        buildDriver(section(screen, R.string.life_driver), apps);
         buildKit(section(screen, R.string.life_kit));
-        buildGames(iconSection(screen, R.string.life_games, R.drawable.ic_p_dual));
-        buildFamilies(iconSection(screen, R.string.life_families, R.drawable.ic_p_kids));
+        buildGames(section(screen, R.string.life_games));
+        buildFamilies(section(screen, R.string.life_families));
         buildAssisted(section(screen, R.string.life_assisted));
-        buildRoom(iconSection(screen, R.string.life_room, R.drawable.ic_p_backup));
+        buildRoom(section(screen, R.string.life_room));
 
         if (!mAutoChecked && reachable) {
             mAutoChecked = true;
@@ -180,11 +180,9 @@ public class LifePage extends PlusPage {
 
     // ---- small helpers ----
 
-    // A section with its own icon in "More on this page" (not its first row's)
-    private PreferenceCategory iconSection(PreferenceScreen screen, int title, int icon) {
-        PreferenceCategory c = section(screen, title);
-        c.getExtras().putInt(EXTRA_ICON, icon);
-        return c;
+    // A section's own icon in "More on this page" (not its first row's)
+    private static void sectionIcon(PreferenceCategory section, int icon) {
+        section.getExtras().putInt(EXTRA_ICON, icon);
     }
 
     // "5 minutes ago, 10:20 AM" (the time as the phone's 12/24-hour setting says); under a
@@ -540,6 +538,7 @@ public class LifePage extends PlusPage {
     }
 
     private void buildDriver(PreferenceCategory driver, List<App> apps) {
+        sectionIcon(driver, R.drawable.ic_p_work);
         note(driver, getString(R.string.life_driver_intro));
         Set<String> known = driverApps();
         int count = 0;
@@ -867,6 +866,7 @@ public class LifePage extends PlusPage {
     // ---- games in both spaces (idea 63) ----
 
     private void buildGames(PreferenceCategory games) {
+        sectionIcon(games, R.drawable.ic_p_dual);
         Bundle g = workQuiet(FeatLife.GAMES, null);
         ArrayList<String> pkgs = g == null ? null : g.getStringArrayList("packages");
         ArrayList<String> labels = g == null ? null : g.getStringArrayList("labels");
@@ -900,6 +900,7 @@ public class LifePage extends PlusPage {
     // ---- families (ideas 66 and 67) ----
 
     private void buildFamilies(PreferenceCategory families) {
+        sectionIcon(families, R.drawable.ic_p_kids);
         item(families, R.string.life_kids_setup, R.string.life_kids_setup_desc, R.drawable.ic_p_kids, this::kidsSetup);
         Preference clash = item(families, R.string.life_parents_clash, R.string.life_parents_clash_desc, R.drawable.ic_p_help,
                 () -> longMessage(getString(R.string.life_parents_clash), getString(R.string.life_parents_clash_text)));
@@ -1139,6 +1140,7 @@ public class LifePage extends PlusPage {
     // In the order they are done: save the list, copy the files out and remove the profile, or
     // use Private Space instead
     private void buildRoom(PreferenceCategory room) {
+        sectionIcon(room, R.drawable.ic_p_backup);
         note(room, getString(R.string.life_room_intro));
         item(room, R.string.life_room_list, R.string.life_room_list_desc, R.string.life_room_list_desc_short,
                 R.drawable.ic_p_download, () -> {

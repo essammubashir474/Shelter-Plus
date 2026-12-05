@@ -319,7 +319,8 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         note(what, getText(R.string.automation_scope_hint));
 
         // ---- other apps ----
-        PreferenceCategory api = iconCategory(screen, R.string.automation_category_api, 0, R.drawable.ic_p_link);
+        PreferenceCategory api = addCategory(screen, R.string.automation_category_api);
+        sectionIcon(api, R.drawable.ic_p_link);
         CheckBoxPreference external = new CheckBoxPreference(requireContext());
         external.setPersistent(false);
         external.setTitle(R.string.automation_api);
@@ -418,13 +419,14 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                 R.string.automation_api_help_short);
 
         // ---- Shelter Plus ----
-        PreferenceCategory plus = iconCategory(screen, R.string.automation_category_plus,
-                R.string.automation_category_plus_short, R.drawable.ic_p_code);
+        PreferenceCategory plus = addCategory(screen, R.string.automation_category_plus,
+                R.string.automation_category_plus_short);
+        sectionIcon(plus, R.drawable.ic_p_code);
         withIcon(addAction(plus, R.string.rules_title, R.string.rules_entry_desc, () ->
                 ((SettingsActivity) requireActivity()).openPage(new RulesPage())), R.drawable.ic_p_automation);
         withIcon(addAction(plus, R.string.hub_power, R.string.auto_entry_desc, R.string.auto_entry_desc_short, () ->
                 ((SettingsActivity) requireActivity()).openPage(new PowerPage())), R.drawable.ic_p_tune);
-        Preference links = withIcon(addAction(plus, R.string.links_title, 0,
+        Preference links = withIcon(addAction(plus, R.string.links_title, R.string.links_desc,
                 () -> longText(R.string.links_title, R.string.links_text)), R.drawable.ic_p_link);
         links.setSummary(linksDesc(requireContext()));
         withIcon(addAction(plus, R.string.nfc_entry, R.string.nfc_entry_desc, this::writeNfcTag), R.drawable.ic_p_contactless);
@@ -571,11 +573,9 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         return p;
     }
 
-    // A section with its own symbol under "More on this page"
-    private PreferenceCategory iconCategory(PreferenceScreen screen, int title, int shortTitle, int icon) {
-        PreferenceCategory c = addCategory(screen, title, shortTitle);
-        c.getExtras().putInt(EXTRA_ICON, icon);
-        return c;
+    // A section's own symbol under "More on this page" (not its first row's)
+    private static void sectionIcon(PreferenceCategory section, int icon) {
+        section.getExtras().putInt(EXTRA_ICON, icon);
     }
 
     // shelterplus://… kept left to right inside a right-to-left sentence (Arabic, Urdu): a

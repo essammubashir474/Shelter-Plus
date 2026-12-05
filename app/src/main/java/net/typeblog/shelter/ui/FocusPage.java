@@ -270,9 +270,7 @@ public class FocusPage extends PlusPage {
         note(cal, getString(R.string.focus_calendar_desc));
 
         // ---- personal apps, through Shizuku (FeatLife) ----
-        PreferenceCategory personal = section(screen, R.string.life_p, R.string.life_p_short);
-        personal.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_android);
-        buildPersonal(personal);
+        buildPersonal(section(screen, R.string.life_p, R.string.life_p_short));
 
         // ---- looking back ----
         PreferenceCategory back = section(screen, R.string.focus_looking_back);
@@ -383,6 +381,8 @@ public class FocusPage extends PlusPage {
     }
 
     private void buildPersonal(PreferenceCategory personal) {
+        // Its own icon under "More on this page" (not its first row's)
+        personal.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_android);
         // "Needs Shizuku" before its state under "More on this page"
         tag(personal, R.string.plus_needs_shizuku);
         note(personal, getString(R.string.life_p_desc));
