@@ -51,7 +51,9 @@ public class SearchPage extends Fragment {
         Hit(Context c, SettingsIndex.Entry e) {
             entry = e;
             title = c.getString(e.title);
-            summary = e.summary != 0 ? c.getString(e.summary) : "";
+            // The links row's shelterplus://… stays left to right in Arabic and Urdu
+            summary = e.summary == R.string.links_desc ? AutomationFragment.linksDesc(c).toString()
+                    : e.summary != 0 ? c.getString(e.summary) : "";
             String section = e.section != 0 ? c.getString(e.section) : "";
             String pageTitle = e.pageTitle != 0 ? c.getString(e.pageTitle) : "";
             page = section.isEmpty() || pageTitle.isEmpty() ? pageTitle + section

@@ -12,7 +12,7 @@
     <!-- max 40: hero status when no timer or trigger is set -->
     <string name="automation_status_off">Nothing freezes by itself yet</string>
     <!-- max 24: added to the hero status with " · " while other apps may control Shelter -->
-    <string name="automation_status_api_on">MacroDroid: on</string>
+    <string name="automation_status_api_on">Other apps: on</string>
     <!-- max 28: section title -->
     <string name="automation_category_plus_short">More automation</string>
     <!-- max 32: title of a row; a time follows as its summary -->
