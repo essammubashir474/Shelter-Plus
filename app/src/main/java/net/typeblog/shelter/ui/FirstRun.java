@@ -1,6 +1,9 @@
 package net.typeblog.shelter.ui;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 
 import net.typeblog.shelter.R;
@@ -15,7 +18,7 @@ final class FirstRun {
 
     static final String PREF_FRESH = "plus_fresh_install", PREF_WELCOME = "plus_welcome_pending",
             PREF_START_HIDDEN = "plus_start_hidden", PREF_NEW_LOOK_SEEN = "plus_new_look_seen",
-            PREF_OPEN_TAB = "plus_open_tab";
+            PREF_OPEN_TAB = "plus_open_tab", PREF_NOTIFICATIONS_ASKED = "plus_notifications_asked";
 
     private static final String GOAL_PAGE = "net.typeblog.shelter.ui.GuideGoalPage";
 
@@ -40,10 +43,36 @@ final class FirstRun {
         if (a == null || a.isFinishing() || a.isDestroyed()) return;
         if (!welcomePending()) return;
         LocalStorageManager.getInstance().setBoolean(PREF_WELCOME, false);
+        // However the card is closed, the question about notifications comes next (once)
         PlusDialogs.card(a, R.drawable.ic_p_work, R.color.cat_guide,
                         a.getString(R.string.welcome_title), a.getString(R.string.welcome_text))
-                .setPositiveButton(R.string.welcome_choose, (d, w) -> chooseGoal(a))
-                .setNegativeButton(R.string.plus_not_now, null)
+                .setPositiveButton(R.string.welcome_choose, (d, w) -> askNotifications(a, () -> chooseGoal(a)))
+                .setNegativeButton(R.string.plus_not_now, (d, w) -> askNotifications(a, null))
+                .setOnCancelListener(d -> askNotifications(a, null))
+                .show();
+    }
+
+    // Once, after the welcome card (Android 13 and later): Shelter Plus tells about frozen apps
+    // and things that need the user in notifications, which Android shows only once allowed.
+    // One plain sentence first, then Android's own question. then (may be null) runs whatever
+    // the answer, and right away when there is nothing to ask.
+    static void askNotifications(MainActivity a, Runnable then) {
+        if (a == null || a.isFinishing() || a.isDestroyed()) return;
+        LocalStorageManager storage = LocalStorageManager.getInstance();
+        if (Build.VERSION.SDK_INT < 33 || storage.getBoolean(PREF_NOTIFICATIONS_ASKED, false)
+                || a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+            if (then != null) then.run();
+            return;
+        }
+        storage.setBoolean(PREF_NOTIFICATIONS_ASKED, true);
+        Runnable next = () -> {
+            if (then != null) then.run();
+        };
+        PlusDialogs.card(a, R.drawable.ic_p_notifications, R.color.cat_notifications,
+                        a.getString(R.string.welcome_notifications_title), a.getString(R.string.welcome_notifications))
+                .setPositiveButton(R.string.welcome_notifications_allow, (d, w) -> a.requestNotifications(then))
+                .setNegativeButton(R.string.plus_not_now, (d, w) -> next.run())
+                .setOnCancelListener(d -> next.run())
                 .show();
     }
 

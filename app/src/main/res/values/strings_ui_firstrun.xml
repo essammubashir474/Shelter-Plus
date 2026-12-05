@@ -19,6 +19,14 @@
     <!-- max 90: text under the title of the goal tiles -->
     <string name="welcome_goal_text">You get a short list of steps. You can change this at any time.</string>
 
+    <!-- ==== right after the welcome card: may Shelter Plus show notifications? ==== -->
+    <!-- max 28: title of the question -->
+    <string name="welcome_notifications_title">Notifications</string>
+    <!-- max 120: the question; Android asks its own question after "Allow" -->
+    <string name="welcome_notifications">Shelter Plus tells you when apps are frozen or need you. Allow notifications?</string>
+    <!-- max 14: button; opens Android's question to allow notifications -->
+    <string name="welcome_notifications_allow">Allow</string>
+
     <!-- ==== the goal tiles (six tiles in two columns) ==== -->
     <!-- max 14: tile. A second copy of an app (a second WhatsApp, a second game account) -->
     <string name="guide_goal_second_short">Second account</string>
