@@ -8,20 +8,20 @@
     <string name="payment_stub_description">Payment Service Stub (DO NOT USE)</string>
 
     <!-- Setup Wizard -->
-    <string name="setup_wizard_welcome">Welcome to Shelter</string>
-    <string name="setup_wizard_welcome_text">Shelter is an application to help you run other applications in an isolated profile. It does so by making use of the <b>Work Profile</b> feature of Android.\n\nClick \"Next\", and we will provide you with more information about Shelter, and guide you through the setup process.\n\nWe suggest that you read through all of the following pages carefully.</string>
-    <string name="setup_wizard_permissions">A word on permissions</string>
-    <string name="setup_wizard_permissions_text">By default, Shelter will not ask for any individual permissions. However, once you proceed with the setup process, Shelter will try to set up a Work Profile and hence become the <b>profile manager</b> of said profile.\n\nThis will grant Shelter an extensive list of permissions inside the profile, comparable to that of a Device Admin, albeit confined to the profile. Being the profile manager is necessary for most of Shelter\'s functionality.\n\nSome advanced features of Shelter may require more permissions <b>outside</b> the Work Profile. When needed, Shelter will ask for those permissions separately when you enable the corresponding features.</string>
-    <string name="setup_wizard_compatibility">Compatibility</string>
-    <string name="setup_wizard_compatibility_text">Shelter is developed and tested on AOSP-like Android derivatives. This includes AOSP (Android Open Source Project), Google Android (on Pixels), and <b>most AOSP-based open-source custom ROMs</b> such as LineageOS. If your phone is running one of the Android derivatives listed above, then congratulations! Shelter is probably going to work correctly on your device.\n\nSome device vendors introduce very invasive customizations into the Android code base, resulting in conflicts, incompatibility and unexpected behavior. Some custom ROMs can also introduce compatibility-breaking changes, but generally these are rarer occurrences compared to phone vendor-introduced incompatibilities.\n\nShelter is merely an interface into the Work Profile feature provided by the system. If the feature provided by the system is broken or non-standard, <b>Shelter could not magically resolve the issue on its own</b>. If you are currently using a vendor-modified Android version that is known to break Work Profiles, <b>you have been warned</b>. You may proceed anyway, but there is no guarantee that Shelter would behave correctly under these circumstances.</string>
-    <string name="setup_wizard_ready">Ready?</string>
-    <string name="setup_wizard_ready_text">We are now ready to set up Shelter for you. If your device is running Android 7 or lower, please first ensure that your device is <b>not</b> in Do Not Disturb mode, because you will need to <b>click on a notification</b> later to finalize the setup process.\n\nWhen you are ready, click on \"Next\" to begin the setup process.</string>
+    <string name="setup_wizard_welcome">Welcome to Shelter Plus</string>
+    <string name="setup_wizard_welcome_text">Shelter Plus puts a separate work profile on your phone. Apps you copy there run apart from your own apps. You can switch them off whenever you like.\n\nThe next pages say what happens. Then Shelter Plus sets up the work profile for you.</string>
+    <string name="setup_wizard_permissions">What Shelter Plus may do</string>
+    <string name="setup_wizard_permissions_text">Shelter Plus becomes the manager of the work profile. Inside the work profile, it can install, freeze and set up apps.\n\nIt gets no extra rights over your own apps. A few extra features need more permissions. Shelter Plus asks for each one when you switch that feature on.</string>
+    <string name="setup_wizard_compatibility">Will it work on my phone?</string>
+    <string name="setup_wizard_compatibility_text">Shelter Plus uses the work profile that is built into Android. It works best on phones that keep Android as it is, such as Pixel phones.\n\nSome phone makers change Android. Then some things may not work, and Shelter Plus cannot fix that. If something does not work, please tell us.</string>
+    <string name="setup_wizard_ready">Ready to start</string>
+    <string name="setup_wizard_ready_text">Shelter Plus will now create the work profile. This can take a minute.\n\nOn Android 7, turn off Do Not Disturb first. At the end you need to tap a notification.\n\nTap Next to start.</string>
     <string name="setup_wizard_please_wait">Please wait…</string>
-    <string name="setup_wizard_please_wait_text">We are trying to initialize Work Profile and set up Shelter on your device.</string>
-    <string name="setup_wizard_failed">Setup failed</string>
-    <string name="setup_wizard_failed_text">We regret to inform you that we were not able to set up Shelter for you.\n\nIf your device already had a Work Profile, either from a previous installation of Shelter or from another application, you will have to remove that profile in Settings -> Account before Shelter can proceed.\n\nOtherwise, if you did not cancel the setup manually, then the reason for the failure is most commonly due to a heavily modified system, or a conflict between Shelter and other Work Profile managers. Unfortunately, there is not much that we could do about this.\n\nClick \"Next\" to exit.</string>
-    <string name="setup_wizard_action_required">Action required</string>
-    <string name="setup_wizard_action_required_text">You should now be seeing a notification from Shelter. <b>Please click on that notification</b> to finish the setup process.\n\nIf you do not see the notification, make sure your device is not in Do Not Disturb mode and try pulling down the notification center.\n\nTo reset Shelter and start over, you can clear the data of Shelter in Settings.</string>
+    <string name="setup_wizard_please_wait_text">Setting up the work profile. This can take a minute.</string>
+    <string name="setup_wizard_failed">The set-up did not work</string>
+    <string name="setup_wizard_failed_text">Shelter Plus could not create the work profile.\n\nDoes your phone have a work profile already, from another app or an earlier install? Remove it first, in the phone\'s Settings under Accounts.\n\nOtherwise the phone itself may block work profiles, or another app that manages work profiles may be in the way.\n\nTap Next to close.</string>
+    <string name="setup_wizard_action_required">One more step</string>
+    <string name="setup_wizard_action_required_text">Shelter Plus has put a notification on your phone. Tap it to finish the set-up.\n\nNo notification? Check that Do Not Disturb is off, and pull down the notification panel.\n\nTo start over, clear the storage of Shelter Plus in the phone\'s Settings.</string>
 
     <!-- Notifications -->
     <string name="notifications_important">Shelter Important</string>
@@ -41,28 +41,28 @@
     <string name="batch_operation">Batch operation</string>
 
     <!-- App Context Menu -->
-    <string name="clone_to_work_profile">Clone to Shelter (Work Profile)</string>
-    <string name="clone_to_main_profile">Clone to Main Profile</string>
+    <string name="clone_to_work_profile">Copy to the work profile</string>
+    <string name="clone_to_main_profile">Copy to the personal side</string>
     <string name="uninstall_app">Uninstall</string>
     <string name="freeze_app">Freeze</string>
     <string name="unfreeze_app">Unfreeze</string>
-    <string name="launch">Launch</string>
-    <string name="create_unfreeze_shortcut">Create Unfreeze and/or Launch Shortcut</string>
-    <string name="unfreeze_and_launch">Unfreeze and Launch</string>
-    <string name="auto_freeze">Auto Freeze</string>
-    <string name="allow_cross_profile_widgets">Allow Widgets in Main Profile</string>
-    <string name="allow_cross_profile_interaction">Allow Cross-Profile Interaction</string>
+    <string name="launch">Open</string>
+    <string name="create_unfreeze_shortcut">Add a home screen shortcut</string>
+    <string name="unfreeze_and_launch">Unfreeze and open</string>
+    <string name="auto_freeze">Auto-freeze</string>
+    <string name="allow_cross_profile_widgets">Show its widgets on the personal side</string>
+    <string name="allow_cross_profile_interaction">Let its two copies talk to each other</string>
 
     <!-- Action Bar Options Menu -->
     <string name="search">Search</string>
-    <string name="freeze_all">Batch Freeze</string>
-    <string name="create_freeze_all_shortcut">Create Batch Freeze Shortcut</string>
+    <string name="freeze_all">Freeze my list</string>
+    <string name="create_freeze_all_shortcut">Add a \"Freeze my list\" shortcut</string>
     <string name="freeze_all_shortcut">Freeze</string>
-    <string name="install_app_to_profile">Install APK into Shelter</string>
+    <string name="install_app_to_profile">Install app file in work profile</string>
     <string name="install_app_to_profile_success">Application installation finished in work profile.</string>
-    <string name="show_all">Show All Apps</string>
+    <string name="show_all">Show all apps</string>
     <string name="show_all_warning">Manipulating apps that are hidden from the list could cause crashes and all sorts of unexpected behavior. However, this feature can be useful when faulty vendor-customized ROMs does not enable all necessary system apps in work profile by default. If you continue, you are on your own.</string>
-    <string name="documents_ui">Open Documents UI</string>
+    <string name="documents_ui">Open the Files app</string>
 
     <!-- Settings Options -->
     <string name="settings">Settings</string>
@@ -78,7 +78,7 @@
     <string name="settings_auto_freeze_service_desc">When the screen is locked, automatically freeze apps launched from \"Unfreeze &amp; Launch Shortcut\".</string>
     <string name="settings_auto_freeze_delay">Auto Freeze Delay</string>
     <string name="settings_dont_freeze_foreground">Skip Foreground Apps</string>
-    <string name="settings_dont_freeze_foreground_desc">Do NOT freeze foreground apps (with visible activity) when you lock your screen. This can be useful for apps like music players, but you\'ll need to manually freeze them through \"Batch Freeze Shortcut\" afterwards.</string>
+    <string name="settings_dont_freeze_foreground_desc">Do NOT freeze foreground apps (with visible activity) when you lock your screen. This can be useful for apps like music players, but you\'ll need to manually freeze them through the \"Freeze my list\" shortcut afterwards.</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
     <string name="settings_source_code">Source Code</string>
@@ -96,7 +96,7 @@
     <string name="settings_patreon_url" translatable="false">https://www.patreon.com/PeterCxy</string>
 
     <!-- Toast Long Texts -->
-    <string name="provision_finished">Shelter setup complete. Now restarting Shelter. If Shelter didn\'t start automatically, you may launch it again from your launcher.</string>
+    <string name="provision_finished">Your work profile is ready. If Shelter Plus does not open by itself, open it from your home screen.</string>
     <string name="msg_device_unsupported">Permission is denied or Unsupported device</string>
     <string name="work_profile_not_found">Work profile not found. Please restart the app to re-provision the profile.</string>
     <string name="work_profile_provision_failed">Cannot provision work profile. You may try again by restarting Shelter.</string>
@@ -108,7 +108,7 @@
     <string name="clone_fail_system_app">Cannot clone system apps to a profile that Shelter has no control of.</string>
     <string name="uninstall_fail_system_app">Cannot uninstall system apps in a profile that Shelter has no control of.</string>
     <string name="unsupported_launcher">Cannot add shortcuts to your launcher. Please contact the developer for more information.</string>
-    <string name="app_context_menu_title">Operations for %s</string>
+    <string name="app_context_menu_title">What to do with %s</string>
     <string name="freeze_all_success">All apps in \"Auto Freeze\" list have been frozen successfully.</string>
     <string name="shortcut_create_success">Shortcut created on your launcher.</string>
     <string name="request_usage_stats">Shelter needs <b>Usage Stats</b> permission to do this. Please enable the permission for <b>BOTH OF THE TWO</b> Shelter apps shown in the dialog after you press \"Ok\". Failing to do so will cause this feature to not work properly.</string>
@@ -247,7 +247,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <!-- App management -->
     <string name="list_item_suspended">[Paused] %s</string>
     <string name="list_item_not_installed">[Not turned on] %s</string>
-    <string name="unfreeze_all">Unfreeze All</string>
+    <string name="unfreeze_all">Unfreeze all</string>
     <string name="groups">Groups</string>
     <string name="groups_empty">There are no groups yet. In the Work tab, long-press an app, select the apps that belong together and choose \"Add to group\". A group can then be frozen or unfrozen in one go.</string>
     <plurals name="group_entry">
@@ -262,7 +262,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="group_members">Apps in this group</string>
     <string name="group_delete">Delete the group</string>
     <string name="group_deleted">Group \"%s\" deleted. Its apps were not touched.</string>
-    <string name="sort_filter">Sort and Filter</string>
+    <string name="sort_filter">Sort and filter</string>
     <string name="sort_title">Order</string>
     <string name="filter_title">Show</string>
     <string-array name="sort_modes">
@@ -278,7 +278,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
         <item>Paused apps only</item>
         <item>Apps you installed (no system apps)</item>
     </string-array>
-    <string name="essentials">Turn On System Apps</string>
+    <string name="essentials">Turn on built-in apps</string>
     <string name="essentials_title">Missing in the work profile</string>
     <string name="essentials_turn_on">Turn on</string>
     <string name="essentials_all_on">The usual system apps (files, camera, gallery, contacts, browser, calendar, clock, phone, keyboard) are already turned on in the work profile.</string>
@@ -297,7 +297,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="essential_phone">Phone</string>
     <string name="essential_settings">Settings</string>
     <string name="essential_keyboard">Keyboard</string>
-    <string name="freeze_help">What Freezing Does</string>
+    <string name="freeze_help">What freezing does</string>
     <string name="freeze_help_text">FROZEN: the app is switched off completely. It cannot run, start itself, show notifications or use data, and its icon disappears from the home screen. Nothing is deleted: unfreeze it and everything is back. This is stronger than \"Force stop\", which an app can undo by starting itself again.\n\nPAUSED: the app also cannot run or notify, but its icon, widgets and settings stay where they are. The icon turns grey and opening it shows a notice. Use this if you do not want your home screen rearranged every time.\n\nAUTO FREEZE: apps you mark are frozen automatically after the screen has been locked.\n\nA frozen or paused app does not receive messages. Do not freeze something you need to hear from.</string>
     <string name="batch_select_all">Select all</string>
     <string name="batch_freeze">Freeze</string>
@@ -305,7 +305,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="batch_suspend">Pause (keep icons)</string>
     <string name="batch_unsuspend">Resume</string>
     <string name="batch_add_to_group">Add to group…</string>
-    <string name="batch_auto_freeze">Add to Auto Freeze</string>
+    <string name="batch_auto_freeze">Add to auto-freeze</string>
     <string name="batch_nothing_to_do">None of the selected apps can be handled this way (system apps cannot be removed).</string>
     <plurals name="batch_frozen">
         <item quantity="one">%d app frozen</item>
@@ -330,7 +330,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="suspend_app">Pause (keep icon)</string>
     <string name="unsuspend_app">Resume</string>
     <string name="manage_app">Manage…</string>
-    <string name="move_to_work_profile">Move to Work Profile</string>
+    <string name="move_to_work_profile">Move to the work profile</string>
     <string name="move_to_work_profile_desc">\"%s\" will be cloned into the work profile, and then Android will ask to uninstall it from your personal profile.\n\nOnly the app moves. Its data cannot be moved: the copy in the work profile starts empty, and the data of the personal copy is deleted when it is uninstalled.</string>
     <string name="next_steps_title">\"%s\" is in the work profile</string>
     <string name="next_step_shortcut">Add a shortcut to the home screen</string>
@@ -505,8 +505,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="apk_install_no_apk">There is no APK inside this file.</string>
     <string name="apk_install_not_apk">Pick an APK file, or a split APK bundle (.apks, .xapk, .apkm).</string>
     <string name="apk_install_bundle_needs_shizuku">Split APK bundles (.apks, .xapk, .apkm) can only be installed through Shizuku. Start Shizuku and switch on \"Clone Apps Using Shizuku\" in Shelter\'s settings.</string>
-    <string name="personal_freeze">Freeze Here (Shizuku)</string>
-    <string name="personal_unfreeze">Unfreeze Here (Shizuku)</string>
+    <string name="personal_freeze">Freeze here (Shizuku)</string>
+    <string name="personal_unfreeze">Unfreeze here (Shizuku)</string>
     <string name="manage_keyboard">Use as the keyboard in the work profile</string>
     <string name="manage_keyboard_desc">Switches this keyboard on and selects it for work apps. With Shizuku running this is done for you; otherwise the work profile\'s keyboard list opens.</string>
     <string name="manage_keyboard_manual">Switch the keyboard on in this list, then pick it as the work keyboard.</string>

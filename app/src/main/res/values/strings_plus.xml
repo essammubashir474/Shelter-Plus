@@ -591,7 +591,7 @@
     <string name="apps_updates_downloads">Updates in Download</string>
     <string name="apps_updates_downloads_desc">Newer APK files in your Download folder for apps that live only in the work profile</string>
     <string name="apps_updates_needs_shizuku">This installs through Shizuku. Start Shizuku and switch on \"Clone Apps Using Shizuku\" in Settings.</string>
-    <string name="apps_updates_needs_files">Shelter needs access to all files in your personal profile to look in Download. Switch on File Shuttle (Settings), which asks for it, or install the update with \"Install APK into Shelter\".</string>
+    <string name="apps_updates_needs_files">Shelter needs access to all files in your personal profile to look in Download. Switch on File Shuttle (Settings), which asks for it, or install the update with \"Install app file in work profile\".</string>
     <string name="apps_updates_none">No newer APK files for work-only apps in Download.</string>
     <string name="apps_updates_found">Install an update</string>
 
