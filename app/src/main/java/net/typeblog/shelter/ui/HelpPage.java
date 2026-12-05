@@ -82,7 +82,7 @@ public class HelpPage extends PlusPage {
         hero(screen, R.string.help_intro, 0).art(R.drawable.art_pip_think);
 
         PreferenceCategory start = section(screen, R.string.help_start);
-        item(start, R.string.guide_goal, R.string.guide_goal_help_desc, R.string.help_goal_desc_short, R.drawable.ic_p_sparkle,
+        item(start, R.string.guide_goal, R.string.guide_goal_help_desc, R.string.guide_goal_help_desc_short, R.drawable.ic_p_sparkle,
                 () -> ((SettingsActivity) requireActivity()).openPage(new GuideGoalPage()));
         // The tabs are called Personal, Work and Plus now: the text that names them so goes
         // with them, and the old one is not kept as the details

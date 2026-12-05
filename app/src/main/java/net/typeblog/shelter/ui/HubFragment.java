@@ -304,7 +304,8 @@ public class HubFragment extends Fragment {
 
         String goal = goal();
         List<String> big = Arrays.asList(bigCards(goal));
-        mRows.add(personal(goal) ? R.string.hub_section_for_you : R.string.hub_section_everyday);
+        mRows.add(personal(goal) ? ShortText.pickRes(c, R.string.hub_section_for_you, R.string.hub_section_everyday)
+                : R.string.hub_section_everyday);
         for (String name : big) mRows.add(card(name));
 
         // The other features, each once, in their groups; groups left empty are not shown

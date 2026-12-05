@@ -100,10 +100,13 @@ public class StatsPage extends PlusPage {
         HeroPreference hero = hero(screen, R.string.stats_intro, 0);
         long freezes = 0;
         for (int i = 0; i < Stats.ALL.length; i++) if (Stats.FREEZES.equals(Stats.ALL[i])) freezes = totals[i];
+        // Where the new texts are not translated yet, the old words of the "Numbers" row
+        boolean newTexts = ShortText.translated(requireContext(), R.string.stats_status_none);
         if (freezes > 0) {
             int n = (int) Math.min(Integer.MAX_VALUE, freezes);
-            hero.status(getResources().getQuantityString(R.plurals.stats_status_frozen, n, n), HeroPreference.TONE_GOOD);
-        } else {
+            hero.status(newTexts ? getResources().getQuantityString(R.plurals.stats_status_frozen, n, n)
+                    : TextUtils.concat(getString(R.string.stats_freezes), " · ", Long.toString(freezes)), HeroPreference.TONE_GOOD);
+        } else if (newTexts) {
             hero.status(getString(R.string.stats_status_none), HeroPreference.TONE_NORMAL);
         }
         long since = Math.min(nz(work.getLong(Stats.FIRST_USE)), nz(main.getLong(Stats.FIRST_USE)));

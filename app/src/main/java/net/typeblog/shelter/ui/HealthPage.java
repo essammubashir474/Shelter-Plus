@@ -191,7 +191,8 @@ public class HealthPage extends PlusPage {
 
         // On top: what the page does, the result with its picture (all good, something to fix,
         // or no line to the work profile), and checking again
-        hero(screen, R.string.health_lead, 0)
+        // (where the lead is not translated yet, the card's translated description)
+        hero(screen, ShortText.pick(requireContext(), R.string.health_lead, R.string.hub_health_desc), null)
                 .art(!reachable ? R.drawable.art_no_connection
                         : mProblems == 0 ? R.drawable.art_health_all_good : R.drawable.art_health_problems)
                 .status(!reachable ? ShortText.pick(requireContext(), R.string.plus_work_unreachable_short,

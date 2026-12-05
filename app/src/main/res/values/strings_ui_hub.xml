@@ -220,7 +220,7 @@
     <!-- max 400: the window behind that row; the tab names are as on the main screen -->
     <string name="help_tabs_text_v2">Personal: your own apps. Tap one to put a copy into the work profile.\n\nWork: the apps in the work profile, marked with a small briefcase. Tap one to freeze, open or manage it.\n\nPlus: everything Shelter Plus adds, grouped by what you want to do.\n\nThe work profile is a separate space: its apps have their own data, accounts and files.</string>
     <!-- max 70 -->
-    <string name="help_goal_desc_short">What is the work profile for? Get the steps for it.</string>
+    <string name="guide_goal_help_desc_short">What is the work profile for? Get the steps for it.</string>
     <!-- max 32 -->
     <string name="help_screenshots_short">Screenshots and files</string>
     <!-- max 32 -->
@@ -246,5 +246,5 @@
     <!-- max 90 -->
     <string name="work_hub_lead">Rules for the whole work profile: sharing, privacy, lock and network.</string>
     <!-- max 70 -->
-    <string name="work_hub_tools_desc_short">Overview, settings backup, help for late notifications</string>
+    <string name="settings_page_tools_desc_short">Overview, settings backup, help for late notifications</string>
 </resources>

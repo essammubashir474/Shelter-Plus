@@ -68,7 +68,7 @@ public class UpdatesPage extends PlusPage {
         }
 
         PreferenceCategory now = section(screen, R.string.update_this);
-        item(now, installed, null, R.drawable.ic_p_about, null);
+        item(now, getString(R.string.update_installed, Updater.currentVersion(requireContext())), null, R.drawable.ic_p_about, null);
 
         if (mChecking) {
             item(now, R.string.update_checking, 0, R.drawable.ic_p_update, null);

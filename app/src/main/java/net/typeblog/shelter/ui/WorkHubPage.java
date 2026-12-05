@@ -37,7 +37,7 @@ public class WorkHubPage extends PlusPage {
                 () -> a.openPage(new WorkSettingsFragments.SecurityFragment()));
         item(cat, R.string.settings_page_network, R.string.settings_page_network_desc, R.drawable.ic_p_network,
                 () -> a.openPage(new WorkSettingsFragments.NetworkFragment()));
-        item(cat, R.string.settings_page_tools, R.string.settings_page_tools_desc, R.string.work_hub_tools_desc_short,
+        item(cat, R.string.settings_page_tools, R.string.settings_page_tools_desc, R.string.settings_page_tools_desc_short,
                 R.drawable.ic_p_tune, () -> a.openPage(new ToolsFragment()));
     }
 }
