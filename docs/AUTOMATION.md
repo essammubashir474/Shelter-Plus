@@ -1852,10 +1852,10 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.trackers`
 
-Look inside every work app for known tracker libraries. Results are kept per app version, so the first run can take a while and later runs are quick.
+Look inside every work app, frozen ones too, for known tracker libraries. Results are kept per app version, so the first run can take a while and later runs are quick.
 
 **Arguments:** none.
-**Returns:** `apps` (list of objects, *json only*, most trackers first): `package`, `label`, `trackers` (text list).
+**Returns:** `apps` (list of objects, *json only*, most trackers first): `package`, `label`, `trackers` (text list); `notChecked` (text list: names of apps that could not be read).
 **Access:** normal.
 
 ```sh

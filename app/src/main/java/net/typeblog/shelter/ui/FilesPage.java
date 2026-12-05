@@ -66,6 +66,8 @@ public class FilesPage extends PlusPage {
     protected CharSequence sectionStatus(int section, PreferenceCategory category) {
         // Its only switch (.nomedia) is not what the section is about
         if (section == R.string.files_move) return getString(R.string.files_move_status);
+        // Not the first row's text: what the section is for
+        if (section == R.string.files_shortcuts) return getString(R.string.files_shortcuts_status);
         return null;
     }
 
@@ -91,7 +93,7 @@ public class FilesPage extends PlusPage {
         SettingsActivity a = (SettingsActivity) requireActivity();
 
         PreferenceCategory sync = section(screen, R.string.files_sync);
-        item(sync, R.string.files_sync_settings, R.string.files_sync_settings_desc, R.drawable.ic_p_sharing,
+        item(sync, R.string.files_sync_settings, R.string.files_sync_settings_desc, R.drawable.ic_p_folder_shared,
                 () -> a.openPage(new WorkSettingsFragments.SharingFragment()));
         item(sync, R.string.files_sync_status, R.string.files_sync_status_desc, R.drawable.ic_p_history, this::showSyncStatus);
 

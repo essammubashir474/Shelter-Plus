@@ -109,10 +109,12 @@
     <string name="life_number_text">Android keeps the phone and SMS of the SIM in the personal profile. A work profile cannot have a number of its own, so a second account (WhatsApp, Telegram, Signal) needs a second number from somewhere else:\n\n1. A second SIM or an eSIM. Most phones take two. Register the second account with that number: the code arrives in the personal Messages app, and Shelter\'s code relay (Codes for work apps, on the Two accounts page) lets you copy it into the work app.\n\n2. A number from a calling app (an online number service available where you live) installed in the work profile. It receives calls and texts over the internet, so it works there. Some messengers refuse such numbers.\n\n3. A landline or an old number you still own: choose \"Call me\" instead of SMS when the app registers.\n\nWhatsApp Business can also use a landline. Keep the number active: an account can be taken over by whoever gets the number next.</string>
 
     <!-- SIM binding -->
-    <string name="life_sim">Bank and UPI apps that check the SIM</string>
-    <string name="life_sim_intro">Many UPI, wallet and bank apps tie your account to the SIM by sending an SMS from the phone. Inside a work profile that SMS often cannot be sent, and setup fails.</string>
+    <string name="life_sim">Bank and payment apps that check your SIM</string>
+    <string name="life_sim_intro">Many bank, wallet and payment apps (UPI apps in India, for example) tie your account to the SIM by sending an SMS from the phone. Inside a work profile that SMS often cannot be sent, and setup fails.</string>
     <string name="life_sim_blocked">This phone does not let the work profile send SMS at all. Keep these apps in the personal profile.</string>
     <string name="life_sim_none">No app in the work profile asks to send SMS.</string>
+    <string name="life_sim_no_banks">No bank app in the work profile checks the SIM</string>
+    <string name="life_sim_others">Other apps that can send SMS</string>
     <string name="life_sim_links">Send their SMS from the personal Messages app</string>
     <string name="life_sim_links_desc">Text message, phone, map and e-mail links from work apps open in personal apps. Apps that ask the Messages app to send their check then work: you press send in the personal Messages app, from the SIM.</string>
     <string name="life_sim_known">Ties your account to the SIM by SMS</string>

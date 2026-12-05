@@ -73,6 +73,9 @@ public class AppsPage extends PlusPage {
             return mStoresThere == 0 ? getString(R.string.apps_stores_status_none)
                     : getResources().getQuantityString(R.plurals.apps_stores_status_n, mStoresThere, mStoresThere);
         }
+        // What these sections are for, not their first row's text
+        if (section == R.string.apps_defaults) return getString(R.string.apps_defaults_status);
+        if (section == R.string.apps_rebuild) return getString(R.string.apps_rebuild_status);
         return null;
     }
 
@@ -180,9 +183,9 @@ public class AppsPage extends PlusPage {
 
         // ---- defaults ----
         PreferenceCategory defaults = section(screen, R.string.apps_defaults);
-        addDefault(defaults, "browser", R.string.apps_default_browser);
-        addDefault(defaults, "mail", R.string.apps_default_mail);
-        addDefault(defaults, "maps", R.string.apps_default_maps);
+        addDefault(defaults, "browser", R.string.apps_default_browser, R.drawable.ic_p_network);
+        addDefault(defaults, "mail", R.string.apps_default_mail, R.drawable.ic_p_mail);
+        addDefault(defaults, "maps", R.string.apps_default_maps, R.drawable.ic_p_map);
 
         // ---- stores ----
         PreferenceCategory stores = section(screen, R.string.apps_stores);
@@ -214,7 +217,7 @@ public class AppsPage extends PlusPage {
                 R.string.apps_updates_downloads_desc_short, R.drawable.ic_p_update, this::findUpdatesInDownloads);
     }
 
-    private void addDefault(PreferenceCategory parent, String kind, int title) {
+    private void addDefault(PreferenceCategory parent, String kind, int title, int icon) {
         Bundle h = workQuiet(PlusCommands.D_HANDLERS, args("kind", kind));
         if (h == null || !h.getBoolean("ok")) return;
         ArrayList<String> pkgs = h.getStringArrayList("packages");
@@ -223,7 +226,7 @@ public class AppsPage extends PlusPage {
         String current = h.getString("current", "");
         String currentLabel = getString(R.string.apps_default_ask);
         if (pkgs != null) for (int i = 0; i < pkgs.size(); i++) if (pkgs.get(i).equals(current)) currentLabel = labels.get(i);
-        item(parent, getString(title), currentLabel, R.drawable.ic_p_apps, () -> {
+        item(parent, getString(title), currentLabel, icon, () -> {
             if (pkgs == null || pkgs.isEmpty()) {
                 message(getString(title), getString(R.string.apps_default_none));
                 return;

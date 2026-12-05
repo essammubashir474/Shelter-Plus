@@ -163,14 +163,17 @@ public final class Trackers {
         return "s";
     }
 
-    // Scan every user app of this profile; results are kept per app version
+    // Scan every user app of this profile, frozen ones too; results are kept per app version.
+    // "notChecked": the names of the apps that could not be read.
     public static Bundle scanAll(Context context) {
         PackageManager pm = context.getPackageManager();
         JSONObject cache = Plus.getObject("plus_tracker_cache");
         ArrayList<Bundle> apps = new ArrayList<>();
+        ArrayList<String> notChecked = new ArrayList<>();
         for (ApplicationInfo info : Plus.userApps(context)) {
             try {
-                PackageInfo pi = pm.getPackageInfo(info.packageName, 0);
+                // A frozen (hidden) app is only found with MATCH_UNINSTALLED_PACKAGES
+                PackageInfo pi = pm.getPackageInfo(info.packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES);
                 String key = info.packageName + "@" + pi.lastUpdateTime;
                 List<String> names = new ArrayList<>();
                 JSONArray cached = cache.optJSONArray(key);
@@ -189,12 +192,14 @@ public final class Trackers {
                 apps.add(b);
             } catch (Exception e) {
                 DebugLog.e("Trackers: could not scan " + info.packageName, e);
+                notChecked.add(pm.getApplicationLabel(info).toString());
             }
         }
         Plus.putObject("plus_tracker_cache", cache);
         apps.sort((a, b) -> Integer.compare(b.getStringArrayList("trackers").size(), a.getStringArrayList("trackers").size()));
         Bundle result = PlusCommands.ok();
         result.putParcelableArrayList("apps", apps);
+        result.putStringArrayList("notChecked", notChecked);
         return result;
     }
 

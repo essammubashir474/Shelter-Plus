@@ -316,15 +316,19 @@
          since you last looked"; the count is at the top of the page) -->
     <string name="apps_new_found_short">New since you last looked</string>
     <!-- max 70 -->
-    <string name="appcare_entry_desc_short">Updates, clean-up, battery and fixes for stubborn apps</string>
+    <string name="appcare_entry_desc_short">Also keeps apps running and fixes apps that act up</string>
     <!-- max 70 -->
     <string name="apps_ask_new_desc_short">Offers to copy each new personal app into the work profile</string>
     <!-- max 70 -->
     <string name="apps_from_link_desc_short">Opens it in the work browser, so the download lands there</string>
     <!-- max 70 -->
-    <string name="apps_updates_downloads_desc_short">Newer APKs in Download for apps only in the work profile</string>
+    <string name="apps_updates_downloads_desc_short">Newer app files in Download, for apps only in the work profile</string>
     <!-- max 70 -->
-    <string name="apps_rebuild_file_desc_short">From a list Shelter or the Switcher saved</string>
+    <string name="apps_rebuild_file_desc_short">A list saved by Shelter or the Shelter Plus Switcher app</string>
+    <!-- max 40: state of the "Default apps in the work profile" section -->
+    <string name="apps_defaults_status">Browser, mail and maps</string>
+    <!-- max 40: state of the "Rebuild the work profile from a list" section -->
+    <string name="apps_rebuild_status">Copy apps from a saved list</string>
     <!-- max 40: state of "App stores in the work profile". %d: stores already there -->
     <plurals name="apps_stores_status_n">
         <item quantity="one">%d in the work profile</item>

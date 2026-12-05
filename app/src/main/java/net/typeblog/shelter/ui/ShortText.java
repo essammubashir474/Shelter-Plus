@@ -77,6 +77,20 @@ final class ShortText {
         return "en".equals(locale(c).getLanguage());
     }
 
+    // A list of names ("Phone, SMS, Camera") with the comma of the current language: Arabic,
+    // Persian and Urdu write "،", Chinese and Japanese "、"
+    static String join(Context c, Iterable<? extends CharSequence> items) {
+        String lang = locale(c).getLanguage();
+        String separator = "ar".equals(lang) || "fa".equals(lang) || "ur".equals(lang) ? "، "
+                : "zh".equals(lang) || "ja".equals(lang) ? "、" : ", ";
+        StringBuilder b = new StringBuilder();
+        for (CharSequence item : items) {
+            if (b.length() > 0) b.append(separator);
+            b.append(item);
+        }
+        return b.toString();
+    }
+
     private static synchronized Context englishContext(Context c) {
         String tag = locale(c).toLanguageTag();
         if (sEnglish == null || !tag.equals(sEnglishFor)) {

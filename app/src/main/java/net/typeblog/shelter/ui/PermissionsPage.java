@@ -19,6 +19,12 @@ public class PermissionsPage extends PlusPage {
         return R.string.quarantine_overview;
     }
 
+    // A short title that fits the title bar; the search still finds the page by its long one
+    @Override
+    protected CharSequence titleText() {
+        return ShortText.pick(requireContext(), R.string.permissions_title_short, R.string.quarantine_overview);
+    }
+
     @Override
     protected int pageColor() {
         return R.color.cat_quarantine;
@@ -39,7 +45,11 @@ public class PermissionsPage extends PlusPage {
     private String join(List<String> groups) {
         List<String> names = new ArrayList<>();
         for (String g : groups) names.add(groupLabel(this, g));
-        return String.join(", ", names);
+        return ShortText.join(requireContext(), names);
+    }
+
+    private static boolean any(ArrayList<String> list) {
+        return list != null && !list.isEmpty();
     }
 
     @Override
@@ -54,17 +64,31 @@ public class PermissionsPage extends PlusPage {
         hero.status(getResources().getQuantityString(R.plurals.permissions_status_n, apps.size(), apps.size()),
                 HeroPreference.TONE_NORMAL);
         PreferenceCategory cat = section(screen, R.string.permissions_apps);
-        for (Bundle app : apps) {
+        // Apps that may use something now first, then by name
+        java.text.Collator byName = java.text.Collator.getInstance();
+        List<Bundle> sorted = new ArrayList<>(apps);
+        sorted.sort((a, b) -> {
+            boolean ga = any(a.getStringArrayList("granted")), gb = any(b.getStringArrayList("granted"));
+            if (ga != gb) return ga ? -1 : 1;
+            return byName.compare(String.valueOf(a.getString("label")), String.valueOf(b.getString("label")));
+        });
+        for (Bundle app : sorted) {
             ArrayList<String> granted = app.getStringArrayList("granted");
             ArrayList<String> refused = app.getStringArrayList("refused");
             ArrayList<String> ask = app.getStringArrayList("ask");
             // Whole texts joined with " · "
             List<String> parts = new ArrayList<>();
-            if (granted != null && !granted.isEmpty()) parts.add(getString(R.string.permissions_granted, join(granted)));
-            if (ask != null && !ask.isEmpty()) parts.add(getString(R.string.permissions_ask, join(ask)));
-            if (refused != null && !refused.isEmpty()) parts.add(getString(R.string.permissions_refused, join(refused)));
-            if (parts.isEmpty()) parts.add(getString(R.string.permissions_nothing));
-            item(cat, app.getString("label"), String.join(" · ", parts), R.drawable.ic_p_tune, () -> edit(app));
+            if (any(granted)) parts.add(getString(R.string.permissions_granted, join(granted)));
+            if (any(ask)) parts.add(getString(R.string.permissions_ask, join(ask)));
+            if (any(refused)) parts.add(getString(R.string.permissions_refused, join(refused)));
+            boolean nothing = parts.isEmpty();
+            if (nothing) parts.add(getString(R.string.permissions_nothing));
+            // Nothing to refuse: a row that only says so. What an app may use is never cut.
+            androidx.preference.Preference row = item(cat, app.getString("label"), String.join(" · ", parts),
+                    R.drawable.ic_p_tune, nothing ? null : () -> edit(app));
+            row.getExtras().putBoolean(EXTRA_KEEP, true);
+            // The app's own icon (the page's symbol until it is loaded)
+            AppIcons.set(this, row, app.getString("package"));
         }
     }
 

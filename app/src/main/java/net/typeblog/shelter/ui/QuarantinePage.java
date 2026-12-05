@@ -67,6 +67,7 @@ public class QuarantinePage extends PlusPage {
             return mWalls > 0 ? getResources().getQuantityString(R.plurals.quarantine_walls_status, mWalls, mWalls)
                     : getString(R.string.plus_none_chosen);
         }
+        if (section == R.string.quarantine_inspect) return getString(R.string.quarantine_inspect_status);
         return null;
     }
 
@@ -122,8 +123,8 @@ public class QuarantinePage extends PlusPage {
             need.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(R.string.focus_access_give));
         }
 
-        // ---- quarantine ----
-        PreferenceCategory qc = section(screen, R.string.quarantine_apps);
+        // ---- the untrusted apps (adding one is the hero's button) ----
+        PreferenceCategory qc = quarantined.isEmpty() ? null : section(screen, R.string.quarantine_apps);
         int shown = 0;
         boolean cap = mOnly == 0 && quarantined.size() > LIST_MAX;
         for (String pkg : quarantined) {
@@ -142,8 +143,6 @@ public class QuarantinePage extends PlusPage {
             item(qc, getResources().getQuantityString(R.plurals.plus_show_all_n, n, n), null, R.drawable.ic_p_list,
                     () -> openSection(R.string.quarantine_apps));
         }
-        item(qc, R.string.quarantine_add, R.string.quarantine_add_desc, R.string.quarantine_add_desc_short,
-                R.drawable.ic_p_sparkle, () -> addApp(apps));
 
         // ---- per-app walls ----
         PreferenceCategory walls = section(screen, R.string.quarantine_walls);
@@ -186,10 +185,14 @@ public class QuarantinePage extends PlusPage {
                     return r != null && r.getBoolean("ok");
                 });
 
-        // ---- calls, SMS, USB ----
+        // ---- phone calls (the note says why SMS and USB are not here) ----
         PreferenceCategory lock = section(screen, R.string.quarantine_lockdown);
-        retitle(addPolicy(lock, ProfilePolicies.BLOCK_OUTGOING_CALLS, R.string.policy_block_outgoing_calls,
-                R.string.policy_block_outgoing_calls_desc), R.string.policy_block_outgoing_calls_short);
+        androidx.preference.Preference calls = retitle(addPolicy(lock, ProfilePolicies.BLOCK_OUTGOING_CALLS,
+                R.string.policy_block_outgoing_calls, R.string.policy_block_outgoing_calls_desc),
+                R.string.policy_block_outgoing_calls_short);
+        calls.setIcon(icon(R.drawable.ic_p_call));
+        calls.setIconSpaceReserved(true);
+        calls.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_call);
         note(lock, getString(R.string.quarantine_lockdown_note));
 
         // ---- looking closer ----
@@ -216,7 +219,7 @@ public class QuarantinePage extends PlusPage {
                 });
     }
 
-    // Puts a work app in quarantine (the hero's button and the "Put an app in quarantine" row)
+    // Walls off a work app as untrusted (the hero's button)
     private void addApp(List<App> apps) {
         pickOneWorkApp(getString(R.string.quarantine_add), pkg -> {
             work(PlusCommands.Q_SET, args("package", pkg, "on", true));

@@ -31,7 +31,7 @@
     <string name="hub_dual_desc">A second WhatsApp, Telegram or game account</string>
     <string name="hub_notifications">Notifications</string>
     <string name="hub_notifications_desc">Digest, auto-reply, call check, watch, muted apps</string>
-    <string name="hub_quarantine">Quarantine and privacy</string>
+    <string name="hub_quarantine">Untrusted apps</string>
     <string name="hub_quarantine_desc">Wall off apps you do not trust</string>
     <string name="hub_work_settings">Work profile settings</string>
     <string name="hub_work_settings_desc">Sharing, privacy, lock, tools</string>
@@ -161,15 +161,15 @@
 
     <!-- Quarantine -->
     <string name="quarantine_intro">Some apps you have to install but do not trust: a state messenger, a super-app, a dating or betting app. The work profile already keeps them away from your personal apps. These switches make the wall thicker.</string>
-    <string name="quarantine_apps">Apps in quarantine</string>
+    <string name="quarantine_apps">Your untrusted apps</string>
     <string name="quarantine_app_desc">No camera, microphone, location, contacts, phone, SMS, nearby devices or sensors. No internet in the background. Frozen right after you leave it. Tap to release.</string>
-    <string name="quarantine_add">Put an app in quarantine</string>
+    <string name="quarantine_add">Add an untrusted app</string>
     <string name="quarantine_add_desc">Refuses its permissions, cuts its internet in the background and freezes it when you leave it</string>
-    <string name="quarantine_added">The app is in quarantine. It can still be opened from the Work tab or its icon; it then has internet while it is on screen.\n\nFreezing after leaving and the internet rule need \"usage access\" inside the work profile; Shelter asks for it on the Focus page if it is missing.</string>
+    <string name="quarantine_added">The app is now walled off as untrusted. It can still be opened from the Work tab or its icon; it then has internet while it is on screen.\n\nFreezing after leaving and the internet rule need \"usage access\" inside the work profile; Shelter asks for it on the Focus page if it is missing.</string>
     <string name="quarantine_release">Release</string>
-    <string name="quarantine_release_desc">Take the app out of quarantine? Its permissions go back to asking, its internet is no longer cut and it is no longer frozen when you leave it.</string>
+    <string name="quarantine_release_desc">Stop treating the app as untrusted? Its permissions go back to asking, its internet is no longer cut and it is no longer frozen when you leave it.</string>
     <string name="quarantine_access_desc">Without it Shelter cannot tell when an app is on screen: apps limited to \"internet only while open\" stay offline even while you use them, and incognito apps are not wiped.</string>
-    <string name="quarantine_walls">Walls for single apps</string>
+    <string name="quarantine_walls">Limits for one app</string>
     <string name="quarantine_fg_net">Internet only while the app is open</string>
     <string name="quarantine_incognito">Incognito: wipe its data when you leave it</string>
     <string name="quarantine_disposable">Disposable: remove it on a date</string>
@@ -188,20 +188,21 @@
     <string name="quarantine_switches_note">Camera and location have their own switches under Work profile settings, Privacy and restrictions.</string>
     <string name="quarantine_strict">Strict start for new apps</string>
     <string name="quarantine_strict_desc">Apps installed or cloned into the work profile from now on start with camera, microphone, location and contacts refused. You can allow them one by one later.</string>
-    <string name="quarantine_lockdown">Calls, SMS and USB</string>
+    <string name="quarantine_lockdown">Phone calls</string>
     <string name="policy_block_outgoing_calls">Block outgoing calls from work apps</string>
-    <string name="policy_block_outgoing_calls_desc">Work apps cannot start phone calls.</string>
+    <string name="policy_block_outgoing_calls_desc">Work apps cannot start phone calls</string>
     <string name="quarantine_lockdown_note">Blocking SMS and USB file transfer was tried too: Android allows those only on phones a company owns. Work apps cannot read your SMS anyway.</string>
     <string name="quarantine_inspect">Look closer</string>
+    <string name="quarantine_inspect_status">Permissions, trackers and internet use</string>
     <string name="quarantine_overview">What work apps may use</string>
-    <string name="quarantine_overview_desc">Every work app and its permissions, refusable in one tap</string>
+    <string name="quarantine_overview_desc">Every work app and what it may use. Refuse in one tap</string>
     <string name="quarantine_trackers">Trackers in work apps</string>
-    <string name="quarantine_trackers_desc">Advertising and analytics libraries built into each app</string>
+    <string name="quarantine_trackers_desc">Ad and tracking code hidden inside each app</string>
     <string name="quarantine_online">Who used the internet today</string>
     <string name="quarantine_online_desc">Work apps that sent or received data today</string>
     <string name="quarantine_online_explain">Android counts data in blocks of about two hours, so this shows today, not this second.</string>
     <string name="quarantine_online_none">No work app used the internet today.</string>
-    <string name="quarantine_check_apk">Check an APK file</string>
+    <string name="quarantine_check_apk">Check an app file before you install it</string>
     <string name="quarantine_check_apk_desc">Who signed it, and does it match the app you have</string>
     <string name="quarantine_sending">Sending between the profiles</string>
     <string name="quarantine_strip_location">Remove the location from photos</string>
@@ -241,7 +242,9 @@
     <string name="trackers_stats">Analytics and profiling: %1$s</string>
     <string name="trackers_crash">Crash reports: %1$s</string>
     <string name="trackers_next">What you can do</string>
-    <string name="trackers_next_desc">Put a tracker-heavy app in quarantine, give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page.</string>
+    <string name="trackers_next_status">Wall off apps, cut the internet, block ads</string>
+    <string name="trackers_not_checked">Could not check: %1$s</string>
+    <string name="trackers_next_desc">Add a tracker-heavy app to your untrusted apps (its quarantine walls it off), give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page.</string>
 
     <string name="apk_check_not_apk">This is not an Android app (APK) file.</string>
     <string name="apk_check_app">%1$s\n%2$s, version %3$s</string>
@@ -408,7 +411,7 @@
     <!-- Two accounts -->
     <string name="dual_intro">The work profile is a second space with its own copy of each app. That copy can sign in with a different account: a second WhatsApp number, a work Instagram, a second game account, a second driver account.</string>
     <string name="dual_whatsapp">A second WhatsApp</string>
-    <string name="dual_whatsapp_missing">Install WhatsApp or WhatsApp Business in your personal profile first.</string>
+    <string name="dual_whatsapp_missing">Install WhatsApp or WhatsApp Business in your personal profile first</string>
     <string name="dual_step_clone">1. Put %1$s in the work profile</string>
     <string name="dual_step_clone_desc">Tap to clone it. Your personal WhatsApp is not touched.</string>
     <string name="dual_step_done">1. %1$s is in the work profile</string>
@@ -422,18 +425,20 @@
     <string name="dual_code_relay_desc">When a message with a code arrives in your personal profile, Shelter shows a \"Copy\" button. Paste the code in the work app.</string>
     <string name="dual_code_access">Shelter needs notification access in your personal profile to see incoming codes. On the next screen, switch on \"Shelter Plus: codes for work apps\".</string>
     <string name="dual_code_open_settings">Open the setting</string>
-    <string name="dual_code_no_access">Notification access is missing, so no codes are found yet.</string>
+    <string name="dual_code_no_access">Shelter needs notification access to find codes. Tap to allow it.</string>
     <string name="dual_code_privacy">Shelter only looks for a code in each new notification, keeps nothing and sends nothing anywhere. It has no internet for this.</string>
     <string name="dual_sets">Ready-made sets</string>
     <string name="dual_set_messaging">Messaging</string>
     <string name="dual_set_social">Social and dating</string>
     <string name="dual_set_driver">Drivers and delivery</string>
     <string name="dual_set_games">Games</string>
-    <string name="dual_set_none">None of these is installed in your personal profile</string>
+    <string name="dual_set_none">None of these apps is on your phone</string>
+    <string name="dual_set_none_all">None of the apps in these sets is on your phone yet.</string>
     <string name="dual_set_all_there">All of yours are already in the work profile</string>
     <string name="dual_set_offer">Can be added: %1$s</string>
     <string name="dual_clone_chosen">Clone</string>
     <string name="dual_labels">Telling the two copies apart</string>
+    <string name="dual_labels_status">Names and shortcuts for the second copy</string>
     <string name="dual_label_add">Give a work copy a name</string>
     <string name="dual_label_add_desc">Shown next to its name in Shelter, for example \"WhatsApp (shop)\"</string>
     <string name="dual_label_for">Name for %1$s</string>
@@ -579,7 +584,7 @@
     <string name="apps_default_browser">Browser for links in work apps</string>
     <string name="apps_default_mail">Mail app</string>
     <string name="apps_default_maps">Maps app</string>
-    <string name="apps_default_ask">Ask each time (Android decides)</string>
+    <string name="apps_default_ask">Not chosen: Android asks you each time</string>
     <string name="apps_default_none">No app of this kind is in the work profile yet.</string>
     <string name="apps_stores">App stores in the work profile</string>
     <string name="apps_store_there">Already in the work profile</string>
@@ -721,7 +726,7 @@
         <item>Swipe a work app left to freeze it, right to open it.</item>
         <item>Long-press apps to select several and freeze, clone or group them at once.</item>
         <item>A mode switches whole sets of apps: try Work on weekdays and Weekend on Saturdays.</item>
-        <item>Put a forced or untrusted app in quarantine: it loses camera, microphone and location, and its internet in the background.</item>
+        <item>Add an app you must have but do not trust to Untrusted apps: it loses camera, microphone and location, and its internet in the background.</item>
         <item>Turn on \"Copy verification codes\" to verify a second WhatsApp in the work profile.</item>
         <item>Your watch can show work notifications: Notifications, \"Show work notifications in the personal profile\".</item>
         <item>A daily limit pauses an app until midnight once its time is used up.</item>
@@ -877,7 +882,7 @@
     <string name="files_sync_settings">Sync settings</string>
     <string name="files_sync_settings_desc">Screenshots, recordings and folders, in both directions</string>
     <string name="files_sync_status">What was synced lately</string>
-    <string name="files_sync_status_desc">The last copies, from Shelter\'s log</string>
+    <string name="files_sync_status_desc">The files Shelter copied last</string>
     <string name="files_sync_none">Nothing synced yet.</string>
     <string name="files_share">Share menu</string>
     <string name="files_share_targets">Work apps in the share menu</string>
@@ -900,13 +905,14 @@
     <string name="files_copied">Copied: %1$d. Failed: %2$d.</string>
     <string name="files_moved">Moved: %1$d. Failed: %2$d (those stayed where they were).</string>
     <string name="files_shortcuts">Shortcuts</string>
+    <string name="files_shortcuts_status">Work downloads on your home screen</string>
     <string name="files_downloads_shortcut">Put \"Work downloads\" on the home screen</string>
     <string name="files_downloads_shortcut_desc">Opens the Download folder of the work profile in one tap</string>
     <string name="files_downloads_label">Work downloads</string>
     <string name="files_shortcut_unsupported">Your home screen app does not accept shortcuts from other apps.</string>
     <string name="files_open_downloads">Open the work profile\'s files</string>
     <string name="files_open_downloads_desc">The Files app of the work profile, at Download</string>
-    <string name="files_more">More</string>
+    <string name="files_more">Other ways to move files</string>
     <string name="files_more_desc">\"Send to work / personal profile\" in every share menu, File Shuttle, copying a backup folder into the work profile and copying all work files out are under Work profile settings, Sharing between profiles, and Lock and security.</string>
     <!-- Settings search (86) -->
     <string name="search_settings_title">Search settings</string>
