@@ -317,6 +317,8 @@ public final class GuidePacks {
         for (int i = 0; i < n; i++) {
             String pkg = resolve(context, pack.apps[i], lookup);
             pkgs[i] = pkg == null ? "" : pkg;
+            // 0 would read as "freeze at once"
+            rules[i] = FreezeAutomation.RULE_DEFAULT;
             if (pkg == null) continue;
             frozen[i] = Plus.isFrozen(context, pkg);
             refused[i] = countRefused(context, dpm, pkg, refused(pack.apps[i].role));
