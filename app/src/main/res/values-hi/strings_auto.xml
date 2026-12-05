@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ऑटो फ़्रीज़ और नियम पेज -->
+    <string name="automation_lead">ऐप अपने-आप फ़्रीज़ करें: छोड़ने पर, रात में या रीस्टार्ट के बाद।</string>
+    <plurals name="automation_status_n">
+        <item quantity="one">%d ऐप अपने-आप फ़्रीज़ होता है</item>
+        <item quantity="other">%d ऐप अपने-आप फ़्रीज़ होते हैं</item>
+    </plurals>
+    <string name="automation_status_off">अभी कुछ भी अपने-आप फ़्रीज़ नहीं होता</string>
+    <string name="automation_status_api_on">MacroDroid: चालू</string>
+    <string name="automation_category_plus_short">और ऑटोमेशन</string>
+    <string name="automation_screen_off_short">स्क्रीन बंद होने के बाद फ़्रीज़</string>
+    <string name="automation_api_desc_short">MacroDroid और Tasker फ़्रीज़, अनफ़्रीज़, ऐप खोलना और लॉक कर सकते हैं</string>
+    <string name="api_events_short">दूसरे ऐप को बताएं क्या हुआ</string>
+    <string name="api_events_desc_receivers_short">मोड, फ़ोकस या फ़्रीज़ ऐप बदलने पर ऑटोमेशन ऐप को पता चलता है</string>
+    <string name="api_receivers_short">किसे जवाब मिल सकते हैं</string>
+    <string name="api_dangerous_desc_short">प्रोफ़ाइल मिटाना, ऐप डेटा साफ़ करना, सर्टिफ़िकेट, सूचनाओं का इतिहास</string>
+    <string name="api_dangerous_short">जोखिम वाले कमांड की अनुमति दें</string>
+    <string name="api_dangerous_confirm_title">जोखिम वाले कमांड की अनुमति दें?</string>
+    <string name="api_docs_short">सभी कमांड</string>
+    <string name="automation_api_help_short">MacroDroid में कैसे इस्तेमाल करें</string>
+    <string name="condition_entry_short">MacroDroid के लिए शर्तें</string>
+    <string name="auto_entry_desc_short">फ़ोल्डर, शॉर्टकट, NFC टैग, ऐप सेटिंग और भी बहुत कुछ</string>
+
+    <!-- पावर टूल पेज -->
+    <string name="auto_lead">और टूल: होम स्क्रीन फ़ोल्डर, नाम वाले शॉर्टकट, ऐप सेटिंग।</string>
+    <string name="auto_intro">ऑटोमेशन और होम स्क्रीन के लिए पावर टूल। यहां की हर चीज़ MacroDroid, Tasker या adb से भी चलती है (ऑटोमेशन गाइड देखें)।</string>
+    <string name="auto_entry_desc">वर्क फ़ोल्डर, शॉर्टकट, NFC टैग, ऐप सेटिंग, दूसरे ऐप के लिए अधिकार, सेटअप शेयर करना</string>
+    <string name="auto_not_here">Shelter में नहीं</string>
+    <string name="auto_not_here_desc">जगह वाले नियम (इनके लिए हर समय आपकी जगह की जानकारी चाहिए होगी; Wi-Fi नियम या MacroDroid यह बेहतर करते हैं), और लॉन्चर के “Work” टैब का नाम बदलना (ऐप के लिए इसका कोई सुरक्षित तरीका नहीं है)।</string>
+    <string name="auto_settings_missing">इस फ़ोन में ऐसी कोई सेटिंग स्क्रीन नहीं है।</string>
+    <string name="auto_access_given">अनुमति है</string>
+    <string name="auto_access_give">अनुमति दें</string>
+
+    <!-- नियम -->
+    <string name="rules_lead">जब कुछ होता है, तो Shelter आपके लिए कुछ करता है।</string>
+    <plurals name="rules_status_n">
+        <item quantity="one">%d नियम</item>
+        <item quantity="other">%d नियम</item>
+    </plurals>
+    <string name="rules_status_none">अभी कोई नियम नहीं</string>
+    <string name="rules_hero_add">नियम जोड़ें</string>
+    <string name="rules_undo_desc_short">एक सूचना से आप नियम या मोड का किया बदलाव वापस ले सकते हैं</string>
+    <string name="auto_rules">नियम</string>
+    <string name="auto_rules_open">नियम</string>
+    <string name="auto_rules_open_desc">जब कोई ऐप खुले, किसी दूसरे देश में, कई शर्तों के साथ…</string>
+    <string name="auto_rules_tap_hint">किसी नियम को रोकने, उसमें शर्तें जोड़ने (“सिर्फ़ अगर…”), उसे शेयर करने या मिटाने के लिए उस पर टैप करें।</string>
+    <string name="auto_rules_note">जगहों के लिए (घर पहुंचना, ऑफ़िस से निकलना) Shelter को हर समय आपकी जगह की जानकारी चाहिए होगी, इसलिए वह यह काम Wi-Fi नियमों पर, या Shelter के प्लगइन के साथ MacroDroid या Tasker पर छोड़ता है। ऐप वाले नियमों के लिए वर्क प्रोफ़ाइल में यूसेज ऐक्सेस चाहिए; फ़ोन नेटवर्क वाले नियमों के लिए किसी अनुमति की ज़रूरत नहीं।</string>
+    <string name="auto_rule_app_open">कोई वर्क ऐप खुले…</string>
+    <string name="auto_rule_app_close">कोई वर्क ऐप छोड़ा जाए…</string>
+    <string name="auto_rule_app_open_x">%1$s खुले</string>
+    <string name="auto_rule_app_close_x">%1$s छोड़ा जाए</string>
+    <string name="auto_rule_roaming_on">रोमिंग शुरू हो</string>
+    <string name="auto_rule_roaming_off">रोमिंग खत्म हो</string>
+    <string name="auto_rule_country_in">आप किसी देश में पहुंचें…</string>
+    <string name="auto_rule_country_out">आप किसी देश से निकलें…</string>
+    <string name="auto_rule_country_in_x">आप %1$s में पहुंचें</string>
+    <string name="auto_rule_country_out_x">आप %1$s से निकलें</string>
+    <string name="auto_rule_country_changed">मोबाइल नेटवर्क का देश बदले</string>
+    <string name="auto_rule_sim_changed">कोई दूसरा SIM कार्ड लगाया जाए</string>
+    <string name="auto_rule_conditions">कुछ शर्तें एक साथ सही हो जाएं…</string>
+    <string name="auto_rule_conditions_short">शर्तें सही हो जाएं</string>
+    <string name="auto_rule_conditions_title">जब ये सभी सही हों</string>
+    <string name="auto_rule_only_if_title">सिर्फ़ अगर</string>
+    <string name="auto_rule_only_if">सिर्फ़ अगर %1$s</string>
+    <string name="auto_rule_when_all">जब %1$s</string>
+    <string name="auto_rule_and">" और "</string>
+    <string name="auto_rule_do_freeze_some">कुछ ऐप फ़्रीज़ करें…</string>
+    <string name="auto_rule_do_unfreeze_some">कुछ ऐप अनफ़्रीज़ करें…</string>
+    <string name="auto_rule_do_freeze">%1$s फ़्रीज़ करें</string>
+    <string name="auto_rule_do_unfreeze">%1$s अनफ़्रीज़ करें</string>
+    <string name="auto_rule_edit_conditions">सिर्फ़ अगर… (शर्तें)</string>
+    <string name="auto_rule_usage_needed">कोई वर्क ऐप कब खुलता है या छोड़ा जाता है, यह देखने के लिए Shelter को वर्क प्रोफ़ाइल के अंदर “यूसेज ऐक्सेस” चाहिए। अगली स्क्रीन पर Shelter (वर्क बैज वाला) चुनें और अनुमति दें।</string>
+    <string name="auto_country_hint">दो अक्षर, जैसे DE, US या CN</string>
+    <string name="auto_country_bad">कृपया देश का दो अक्षरों वाला कोड लिखें, जैसे DE, US या CN।</string>
+
+    <!-- शर्तें -->
+    <string name="auto_cond_add">शर्त जोड़ें</string>
+    <string name="auto_cond_add_another">एक और शर्त जोड़ें</string>
+    <string name="auto_cond_continue">आगे बढ़ें</string>
+    <string name="auto_cond_more">और शर्तें?</string>
+    <string name="auto_cond_save">सेव करें</string>
+    <string name="auto_cond_none">कोई शर्त नहीं: नियम हर बार चलता है।</string>
+    <string name="auto_cond_from">कब से</string>
+    <string name="auto_cond_to">कब तक</string>
+    <string name="auto_cond_percent_hint">प्रतिशत, 1 से 100</string>
+    <string name="auto_cond_charging">चार्ज हो रहा है</string>
+    <string name="auto_cond_not_charging">चार्ज नहीं हो रहा</string>
+    <string name="auto_cond_wifi">Wi-Fi पर</string>
+    <string name="auto_cond_not_wifi">Wi-Fi पर नहीं</string>
+    <string name="auto_cond_headset">हेडफ़ोन लगे हैं</string>
+    <string name="auto_cond_not_headset">हेडफ़ोन नहीं लगे</string>
+    <string name="auto_cond_bt_audio">Bluetooth ऑडियो जुड़ा है</string>
+    <string name="auto_cond_not_bt_audio">Bluetooth ऑडियो नहीं</string>
+    <string name="auto_cond_power_saver">बैटरी सेवर चालू</string>
+    <string name="auto_cond_not_power_saver">बैटरी सेवर बंद</string>
+    <string name="auto_cond_roaming">रोमिंग में</string>
+    <string name="auto_cond_not_roaming">रोमिंग में नहीं</string>
+    <string name="auto_cond_battery_below">बैटरी %1$d%% से कम</string>
+    <string name="auto_cond_between">%1$s और %2$s के बीच</string>
+    <string name="auto_cond_days">%1$s को</string>
+    <string name="auto_cond_country">%1$s में</string>
+    <string name="auto_cond_mode">मोड “%1$s” है</string>
+    <string name="auto_cond_no_mode">कोई मोड चालू नहीं</string>
+    <string name="auto_cond_app">%1$s खुला है</string>
+    <string name="auto_cond_not">(%1$s) नहीं</string>
+    <string-array name="auto_condition_choices">
+        <item>चार्ज हो रहा है</item>
+        <item>चार्ज नहीं हो रहा</item>
+        <item>Wi-Fi पर</item>
+        <item>Wi-Fi पर नहीं</item>
+        <item>हेडफ़ोन लगे हैं</item>
+        <item>Bluetooth ऑडियो जुड़ा है</item>
+        <item>बैटरी सेवर चालू</item>
+        <item>बैटरी सेवर बंद</item>
+        <item>बैटरी इससे कम…</item>
+        <item>दो समय के बीच…</item>
+        <item>कुछ खास दिनों पर…</item>
+        <item>रोमिंग में</item>
+        <item>रोमिंग में नहीं</item>
+        <item>किसी देश में…</item>
+        <item>किसी देश में नहीं…</item>
+        <item>कोई खास मोड चालू है…</item>
+        <item>कोई खास मोड चालू नहीं है…</item>
+        <item>कोई वर्क ऐप खुला है…</item>
+    </string-array>
+
+    <!-- वर्क फ़ोल्डर -->
+    <string name="auto_folders">वर्क फ़ोल्डर</string>
+    <string name="auto_folders_desc">होम स्क्रीन पर वर्क ऐप का एक फ़ोल्डर, उन लॉन्चर के लिए जिनमें वर्क टैब नहीं है। किसी ऐप पर टैप करने से वह अनफ़्रीज़ होकर खुल जाता है।</string>
+    <string name="auto_folder_all">सभी वर्क ऐप</string>
+    <string name="auto_folder_all_desc">%1$d ऐप, जैसे पिछली बार Shelter की सूची खुलने पर थे</string>
+    <plurals name="auto_folder_count">
+        <item quantity="one">%d ऐप</item>
+        <item quantity="other">%d ऐप</item>
+    </plurals>
+    <string name="auto_folder_new">नया फ़ोल्डर</string>
+    <string name="auto_folder_new_desc">एक नाम और उसमें जाने वाले ऐप चुनें</string>
+    <string name="auto_folder_name_hint">फ़ोल्डर का नाम, जैसे बैंकिंग</string>
+    <string name="auto_folder_apps">“%1$s” के ऐप</string>
+    <string name="auto_folder_pin_ask">यह फ़ोल्डर होम स्क्रीन पर रखें?</string>
+    <string name="auto_folder_pin">होम स्क्रीन पर जोड़ें</string>
+    <string name="auto_folder_open">खोलें</string>
+    <string name="auto_folder_change_apps">ऐप बदलें</string>
+    <string name="auto_folder_rename">नाम बदलें</string>
+    <string name="auto_folder_delete">फ़ोल्डर मिटाएं</string>
+    <string name="auto_folder_delete_desc">“%1$s” मिटाएं? ऐप जहां हैं, वहीं रहेंगे; फ़ोल्डर का शॉर्टकट काम करना बंद कर देगा।</string>
+    <string name="auto_folder_all_refresh">कोई ऐप क्यों नहीं दिख रहा</string>
+    <string name="auto_folder_all_refresh_desc">यह फ़ोल्डर वे वर्क ऐप दिखाता है, जो Shelter ने पिछली बार अपनी ऐप सूची खुलने पर देखे थे। नए वर्क ऐप इंस्टॉल करने के बाद, Shelter की सूची एक बार खोलें।</string>
+    <string name="auto_folder_none">अभी कोई फ़ोल्डर नहीं। वर्क फ़ोल्डर में जाकर एक बनाएं।</string>
+    <string name="auto_folder_empty">अभी किसी वर्क ऐप का पता नहीं। Shelter एक बार खोलें, ताकि वह आपकी वर्क प्रोफ़ाइल के ऐप देख सके।</string>
+    <string name="auto_folder_gone">यह फ़ोल्डर Shelter में मिटा दिया गया था।</string>
+
+    <!-- शॉर्टकट -->
+    <string name="auto_shortcuts">नाम और रंग वाले शॉर्टकट</string>
+    <string name="auto_shortcut_make">शॉर्टकट बनाएं</string>
+    <string name="auto_shortcut_make_desc">किसी वर्क ऐप के लिए आपकी पसंद के नाम और रंग वाला होम स्क्रीन शॉर्टकट, ताकि किसी ऐप की दो कॉपियां कभी एक जैसी न दिखें</string>
+    <string name="auto_shortcut_make_desc_short">होम स्क्रीन पर वर्क ऐप, अपने नाम और रंग के साथ</string>
+    <string name="auto_shortcut_name">होम स्क्रीन पर नाम</string>
+    <string name="auto_shortcut_name_hint">जैसे WhatsApp Shop</string>
+    <string name="auto_shortcut_color">रंग</string>
+    <string-array name="auto_colors">
+        <item>कोई रंग नहीं (ऐप का अपना आइकन)</item>
+        <item>नारंगी</item>
+        <item>लाल</item>
+        <item>गुलाबी</item>
+        <item>बैंगनी</item>
+        <item>नीला</item>
+        <item>फ़िरोज़ी</item>
+        <item>हरा</item>
+        <item>स्लेटी</item>
+    </string-array>
+
+    <!-- वर्क ऐप के लिए NFC टैग -->
+    <string name="auto_nfc">NFC टैग</string>
+    <string name="auto_nfc_desc">NFC टैग को वर्क ऐप तक पहुंचने दें, जैसे Home Assistant का टैग या किसी डोर ऐप का बैज। जब फ़ोन कोई ऐसा टैग पढ़ता है, जिसे कोई वर्क ऐप खोल सकता है, तो Android वह ऐप भी दिखाता है। वर्क ऐप फ़्रीज़ नहीं होना चाहिए। कुछ फ़ोन टैग को वर्क प्रोफ़ाइल तक भेजते ही नहीं: अगर कुछ नहीं बदलता, तो आपका फ़ोन उन्हीं में से है।</string>
+    <string name="auto_nfc_switch">NFC टैग को वर्क ऐप तक पहुंचने दें</string>
+    <string name="auto_nfc_switch_desc">निजी ऐप को उनके टैग मिलते रहते हैं। शुरू में बंद।</string>
+    <string name="auto_nfc_none">इस फ़ोन में NFC नहीं है।</string>
+
+    <!-- फ़ोन की सेटिंग बदलने वाले मोड -->
+    <string name="auto_phone">फ़ोन की सेटिंग बदलने वाले मोड</string>
+    <string name="auto_phone_desc">कोई मोड रिंगर, परेशान न करें, ब्राइटनेस और मीडिया की आवाज़ भी सेट कर सकता है। इन्हें मोड में चुनें: किसी मोड पर टैप करें, फिर “फ़ोन की सेटिंग”। ये तब बदलते हैं, जब आप Shelter में मोड बदलते हैं (Plus टैब पर भी), या किसी ऑटोमेशन ऐप से (मेन्यू में “इस पेज को ऑटोमेट करें”)। शेड्यूल, नियम, टाइल या किसी दूसरे ऐप से मोड बदलने पर भी ये बदलते हैं, जब तक “वर्क स्क्रीनशॉट सिंक करें” चालू है (वही वर्क प्रोफ़ाइल से यह खबर लाता है)।</string>
+    <string name="auto_phone_dnd">परेशान न करें का ऐक्सेस</string>
+    <string name="auto_phone_dnd_needed">परेशान न करें और साइलेंट रिंगर के लिए ज़रूरी। Shelter को अनुमति देने के लिए टैप करें।</string>
+    <string name="auto_phone_write">सिस्टम सेटिंग में बदलाव करें</string>
+    <string name="auto_phone_write_needed">ब्राइटनेस के लिए ज़रूरी। Shelter को अनुमति देने के लिए टैप करें।</string>
+    <string name="auto_phone_modes">मोड खोलें</string>
+    <string name="auto_phone_modes_desc">चुनें कि हर मोड क्या बदलता है</string>
+    <string name="auto_phone_dnd_ask">परेशान न करें बदलने या फ़ोन को साइलेंट करने के लिए, Android चाहता है कि आप एक बार Shelter को अनुमति दें। अगली स्क्रीन पर Shelter चुनें और अनुमति दें।</string>
+    <string name="auto_phone_write_ask">ब्राइटनेस बदलने के लिए, Android चाहता है कि आप एक बार Shelter को सिस्टम सेटिंग में बदलाव करने की अनुमति दें।</string>
+    <string name="auto_phone_partly">इस मोड की कुछ फ़ोन सेटिंग के लिए पहले आपकी अनुमति चाहिए: पावर टूल देखें।</string>
+    <string name="auto_mode_phone">फ़ोन की सेटिंग</string>
+    <string name="auto_mode_phone_title">“%1$s” की फ़ोन सेटिंग</string>
+    <string name="auto_mode_phone_summary">साथ में: %1$s</string>
+    <string name="auto_mode_filters">इस मोड में ऐप सेटिंग</string>
+    <plurals name="auto_mode_filters_summary">
+        <item quantity="one">%d ऐप की सेटिंग बदलता है</item>
+        <item quantity="other">%d ऐप की सेटिंग बदलता है</item>
+    </plurals>
+    <string name="auto_phone_keep">जैसा है, वैसा रहने दें</string>
+    <string name="auto_phone_row_ringer">रिंगर: %1$s</string>
+    <string name="auto_phone_row_dnd">परेशान न करें: %1$s</string>
+    <string name="auto_phone_row_brightness">ब्राइटनेस: %1$s</string>
+    <string name="auto_phone_row_media">मीडिया की आवाज़: %1$s</string>
+    <string name="auto_phone_done">हो गया</string>
+    <string name="auto_phone_dnd_is">परेशान न करें: %1$s</string>
+    <string name="auto_phone_brightness_auto">अपने-आप ब्राइटनेस</string>
+    <string name="auto_phone_brightness_is">ब्राइटनेस %1$d%%</string>
+    <string name="auto_phone_media_is">मीडिया की आवाज़ %1$d%%</string>
+    <string-array name="auto_ringer_choices">
+        <item>जैसा है, वैसा रहने दें</item>
+        <item>आवाज़ चालू</item>
+        <item>वाइब्रेट</item>
+        <item>साइलेंट</item>
+    </string-array>
+    <string-array name="auto_dnd_choices">
+        <item>जैसा है, वैसा रहने दें</item>
+        <item>बंद</item>
+        <item>सिर्फ़ ज़रूरी</item>
+        <item>सिर्फ़ अलार्म</item>
+        <item>पूरी तरह शांत</item>
+    </string-array>
+    <string-array name="auto_brightness_choices">
+        <item>जैसा है, वैसा रहने दें</item>
+        <item>अपने-आप</item>
+        <item>10 प्रतिशत</item>
+        <item>25 प्रतिशत</item>
+        <item>50 प्रतिशत</item>
+        <item>75 प्रतिशत</item>
+        <item>100 प्रतिशत</item>
+    </string-array>
+    <string-array name="auto_media_choices">
+        <item>जैसा है, वैसा रहने दें</item>
+        <item>म्यूट</item>
+        <item>25 प्रतिशत</item>
+        <item>50 प्रतिशत</item>
+        <item>75 प्रतिशत</item>
+        <item>100 प्रतिशत</item>
+    </string-array>
+
+    <!-- ऐप सेटिंग और मोड फ़िल्टर -->
+    <string name="auto_cfg">ऐप सेटिंग</string>
+    <string name="auto_cfg_desc">कई ऐप अपने मैनेजर को अपनी कुछ सेटिंग तय करने देते हैं: Chrome (इनकॉग्निटो, SafeSearch, ब्लॉक की गई साइटें), Brave, Edge, Gboard और भी। Shelter वर्क प्रोफ़ाइल को मैनेज करता है, इसलिए वह वर्क ऐप के लिए इन्हें सेट कर सकता है। कौन-सी सेटिंग माननी है, यह हर ऐप खुद तय करता है। कोई मोड भी इन्हें बदल सकता है: मोड, किसी मोड पर टैप करें, “इस मोड में ऐप सेटिंग”।</string>
+    <string name="auto_cfg_choose">किसी ऐप की सेटिंग बदलें</string>
+    <string name="auto_cfg_choose_desc">सेटिंग देने वाले वर्क ऐप; सही का निशान मतलब कुछ सेटिंग तय हैं</string>
+    <string name="auto_cfg_some_set">कुछ सेटिंग तय हैं</string>
+    <string name="auto_cfg_none">आपका कोई भी वर्क ऐप अपने मैनेजर के लिए सेटिंग नहीं देता।</string>
+    <string name="auto_cfg_mode_choose">“%1$s” में ऐप सेटिंग</string>
+    <string name="auto_cfg_title">ऐप सेटिंग</string>
+    <string name="auto_cfg_intro">%1$s ये सेटिंग देता है। बदलाव तब लागू होता है, जब ऐप अगली बार अपनी सेटिंग पढ़ता है, अक्सर दोबारा खोलने पर।</string>
+    <string name="auto_cfg_mode_intro">मोड “%2$s” चालू रहने पर %1$s में क्या बदलता है। मोड खत्म होने पर सेटिंग पहले जैसी हो जाती हैं।</string>
+    <string name="auto_cfg_lead">वे सेटिंग, जिन्हें %1$s अपने लिए Shelter को सेट करने देता है।</string>
+    <string name="auto_cfg_mode_lead">%1$s की वे सेटिंग, जिन्हें मोड “%2$s” बदलता है।</string>
+    <plurals name="auto_cfg_status_n">
+        <item quantity="one">%d सेटिंग तय है</item>
+        <item quantity="other">%d सेटिंग तय हैं</item>
+    </plurals>
+    <string name="auto_cfg_status_none">अभी कुछ तय नहीं</string>
+    <string name="auto_cfg_filter_active">अभी एक मोड इनमें से कुछ को बदल रहा है; मोड खत्म होने पर ये पहले जैसी हो जाएंगी।</string>
+    <string name="auto_cfg_empty">यह ऐप कोई सेटिंग नहीं बताता।</string>
+    <string name="auto_cfg_quick">झटपट सेटअप</string>
+    <string name="auto_cfg_safer">सुरक्षित ब्राउज़िंग</string>
+    <string name="auto_cfg_safer_desc">इनकॉग्निटो बंद, SafeSearch और YouTube का प्रतिबंधित मोड चालू, वयस्क साइटें फ़िल्टर (इनमें से जो भी ऐप देता हो)</string>
+    <string name="auto_cfg_safer_desc_short">इनकॉग्निटो बंद, SafeSearch चालू, वयस्क साइटें फ़िल्टर</string>
+    <string name="auto_cfg_safer_confirm">%1$s को सुरक्षित ब्राउज़िंग के लिए सेट करें?</string>
+    <string name="auto_cfg_apply">लागू करें</string>
+    <string name="auto_cfg_settings">सेटिंग</string>
+    <string name="auto_cfg_more">और</string>
+    <string name="auto_cfg_copy">टेक्स्ट के रूप में कॉपी करें</string>
+    <string name="auto_cfg_copy_desc">रखने के लिए, या किसी दूसरे फ़ोन पर इस्तेमाल करने के लिए</string>
+    <string name="auto_cfg_paste">टेक्स्ट से पेस्ट करें</string>
+    <string name="auto_cfg_paste_desc">इन सेटिंग को आपकी कॉपी की हुई सेटिंग से बदल देता है</string>
+    <string name="auto_cfg_paste_none">पहले सेटिंग को टेक्स्ट के रूप में कॉपी करें (वे {\"name\": value} जैसी दिखती हैं)।</string>
+    <string name="auto_cfg_paste_confirm">%2$s की ये सेटिंग आपकी कॉपी की हुई %1$d सेटिंग से बदलें?</string>
+    <string name="auto_cfg_clear">सब साफ़ करें</string>
+    <string name="auto_cfg_clear_desc">ऐप की अपनी डिफ़ॉल्ट सेटिंग पर वापस</string>
+    <string name="auto_cfg_clear_confirm">Shelter ने %1$s के लिए जो भी सेटिंग तय की है, वह सब साफ़ करें?</string>
+    <string name="auto_cfg_clear_mode">इस मोड से हटाएं</string>
+    <string name="auto_cfg_clear_mode_desc">मोड इस ऐप की सेटिंग बदलना बंद कर देता है</string>
+    <string name="auto_cfg_clear_mode_confirm">इस मोड में %1$s की सेटिंग बदलना बंद करें?</string>
+    <string name="auto_cfg_note">Shelter ये सेटिंग सिर्फ़ आगे पहुंचाता है; ऐप इनका क्या करता है, यह वह जांच नहीं सकता। सेटिंग में निजी चीज़ें हो सकती हैं (अकाउंट, सर्वर के पते): ऑटोमेशन ऐप इन्हें तभी पढ़ या बदल सकते हैं, जब आप डेटा मिटा या उजागर कर सकने वाले कमांड की अनुमति दें।</string>
+    <string name="auto_cfg_on">चालू</string>
+    <string name="auto_cfg_off">बंद</string>
+    <string name="auto_cfg_unset">तय नहीं (ऐप खुद तय करता है)</string>
+    <string name="auto_cfg_mode_leave">मोड इसे नहीं बदलता</string>
+    <string name="auto_cfg_now">अभी: %1$s</string>
+    <string name="auto_cfg_mode_sets">मोड यह सेट करता है: %1$s</string>
+    <string name="auto_cfg_mode_unchanged">मोड इसे नहीं बदलता</string>
+    <string name="auto_cfg_default">तय नहीं (ऐप का डिफ़ॉल्ट: %1$s)</string>
+    <string name="auto_cfg_not_set">तय नहीं</string>
+    <string name="auto_cfg_nothing">कुछ नहीं</string>
+    <plurals name="auto_cfg_items">
+        <item quantity="one">%d आइटम</item>
+        <item quantity="other">%d आइटम</item>
+    </plurals>
+    <string name="auto_cfg_group">सेटिंग का एक ग्रुप</string>
+    <string name="auto_cfg_number_hint">पूरी संख्या (खाली: तय नहीं)</string>
+    <string name="auto_cfg_text_hint">टेक्स्ट (खाली: तय नहीं)</string>
+    <string name="auto_cfg_json_hint">JSON (खाली: तय नहीं)</string>
+    <string name="auto_cfg_bad_number">यह पूरी संख्या नहीं है।</string>
+    <string name="auto_cfg_bad_json">यह सही तरह का JSON नहीं है।</string>
+
+    <!-- दूसरे ऐप के लिए अधिकार -->
+    <string name="auto_powers">दूसरे ऐप के लिए अधिकार</string>
+    <string name="auto_powers_desc">Shelter का कोई अधिकार वर्क प्रोफ़ाइल के अंदर किसी ऐप को सौंपें: जैसे Hail या App Manager को ऐप फ़्रीज़ करने दें, या किसी VPN ऐप को उसका सर्टिफ़िकेट इंस्टॉल करने दें। फिर वह ऐप बिना पूछे खुद उस अधिकार का इस्तेमाल कर सकता है।</string>
+    <string name="auto_powers_old">Android 8 या नया चाहिए।</string>
+    <string name="auto_powers_give">किसी ऐप को अधिकार दें</string>
+    <string name="auto_powers_give_desc">एक वर्क ऐप चुनें, फिर यह कि वह क्या कर सकता है</string>
+    <string name="auto_powers_for">%1$s क्या कर सकता है</string>
+    <string name="auto_powers_confirm_title">%1$s को ये अधिकार दें?</string>
+    <string name="auto_powers_confirm">%1$s वर्क प्रोफ़ाइल में आपसे पूछे बिना यह कर सकेगा:\n%2$s\n\nसिर्फ़ उन्हीं ऐप को अधिकार दें, जिन पर आपको भरोसा है। आप इन्हें यहां कभी भी वापस ले सकते हैं।</string>
+    <string name="auto_powers_confirm_yes">दें</string>
+    <string name="auto_scope_package_access">ऐप फ़्रीज़, अनफ़्रीज़ करना और रोकना</string>
+    <string name="auto_scope_permission_grant">ऐप की अनुमतियां देना और नामंज़ूर करना</string>
+    <string name="auto_scope_app_restrictions">ऐप सेटिंग बदलना</string>
+    <string name="auto_scope_cert_install">सर्टिफ़िकेट इंस्टॉल करना और हटाना</string>
+    <string name="auto_scope_block_uninstall">ऐप को अनइंस्टॉल होने से रोकना</string>
+    <string name="auto_scope_enable_system_app">बिल्ट-इन ऐप चालू करना</string>
+    <string name="auto_scope_install_existing">फ़ोन पर पहले से मौजूद ऐप जोड़ना</string>
+    <string name="auto_scope_keep_uninstalled">अनइंस्टॉल किए गए ऐप बाद के लिए रखना</string>
+    <string name="auto_scope_cert_selection">ऐप के लिए सर्टिफ़िकेट चुनना</string>
+
+    <!-- सेटअप शेयर करना -->
+    <string name="auto_share">सेटअप शेयर करें</string>
+    <string name="auto_share_desc">किसी मोड, नियम या वर्क फ़ोल्डर को एक छोटे कोड और QR कोड में बदलें। कोई दोस्त कोड कॉपी करता है (या कैमरे से QR कोड स्कैन करके टेक्स्ट कॉपी करता है) और उसे अपने Shelter में इंपोर्ट करता है। Shelter खुद कहीं कुछ नहीं भेजता।</string>
+    <string name="auto_share_mode">मोड शेयर करें</string>
+    <string name="auto_share_rule">नियम शेयर करें</string>
+    <string name="auto_share_folder">वर्क फ़ोल्डर शेयर करें</string>
+    <string name="auto_share_this">शेयर करें</string>
+    <string name="auto_share_import">सेटअप इंपोर्ट करें</string>
+    <string name="auto_share_import_desc">किसी का शेयर किया हुआ कोड पेस्ट करें</string>
+    <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
+    <string name="auto_share_import_yes">इंपोर्ट करें</string>
+    <string name="auto_share_not_code">यह Shelter सेटअप कोड नहीं है। कोड SHELTER-SETUP:1: से शुरू होते हैं</string>
+    <string name="auto_share_is_mode">“%1$s” नाम का एक मोड, %2$d ऐप के साथ। सिर्फ़ वही ऐप जोड़े जाते हैं, जो आपकी वर्क प्रोफ़ाइल में हैं।</string>
+    <string name="auto_share_is_folder">“%1$s” नाम का एक वर्क फ़ोल्डर, %2$d ऐप के साथ।</string>
+    <string name="auto_share_is_rule">एक नियम। यह रुका हुआ जोड़ा जाता है: नियम में इसे देखें और चालू करें।</string>
+    <string name="auto_share_done_mode">मोड “%1$s” जोड़ा गया, उसके %3$d में से %2$d ऐप के साथ।</string>
+    <string name="auto_share_done_rule">नियम जोड़ा गया, पर अभी रुका हुआ है। इसे देखने और चालू करने के लिए नियम खोलें।</string>
+    <string name="auto_share_done_folder">फ़ोल्डर जोड़ा गया। इसे वर्क फ़ोल्डर से होम स्क्रीन पर रखें।</string>
+    <string name="auto_share_code_desc">इसे किसी फ़ोन के कैमरे से स्कैन करें, या कोड भेजें या कॉपी करें।</string>
+    <string name="auto_share_code_long">QR कोड के लिए बहुत लंबा: इसकी जगह कोड भेजें या कॉपी करें।</string>
+    <string name="auto_share_send">भेजें</string>
+    <string name="auto_share_copy">कॉपी करें</string>
+    <string name="auto_share_copied">कॉपी हो गया</string>
+    <string name="auto_share_qr">सेटअप का QR कोड</string>
+    <plurals name="auto_share_filters_ask">
+        <item quantity="one">यह मोड %d ऐप की सेटिंग भी बदलता है। सेटिंग में अकाउंट या सर्वर के पते जैसी निजी चीज़ें हो सकती हैं। इन्हें भी कोड में डालें?</item>
+        <item quantity="other">यह मोड %d ऐप की सेटिंग भी बदलता है। सेटिंग में अकाउंट या सर्वर के पते जैसी निजी चीज़ें हो सकती हैं। इन्हें भी कोड में डालें?</item>
+    </plurals>
+    <string name="auto_share_filters_include">इन्हें शामिल करें</string>
+    <string name="auto_share_filters_leave_out">इन्हें छोड़ दें</string>
+    <string name="auto_share_mode_extras">कोड में और भी है। जो भी जोड़ना चाहते हैं, उस पर टिक करें:</string>
+    <string name="auto_share_with_schedule">इसका शेड्यूल। %1$s</string>
+    <string name="auto_share_with_kids">इसे बच्चों का मोड बनाएं: इसके चालू रहने पर Shelter खुद को लॉक कर लेता है, और इससे बाहर निकलने के लिए आपका फ़िंगरप्रिंट या स्क्रीन लॉक चाहिए</string>
+    <string name="auto_share_with_phone">इसकी फ़ोन सेटिंग: %1$s</string>
+    <string name="auto_share_with_filters">चालू रहने पर यह जो ऐप सेटिंग सेट करता है:\n%1$s</string>
+    <string name="auto_share_filters_warning">ऐप सेटिंग सिर्फ़ उसी से जोड़ें, जिस पर आपको भरोसा है: वे बदल सकती हैं कि कोई ऐप कहां कनेक्ट होता है (प्रॉक्सी या कोई दूसरा सर्वर) और वह क्या-क्या करने देता है।</string>
+    <string name="auto_share_left_out">नहीं जोड़ा गया: %1$s। इन्हें आप मोड पेज पर खुद सेट कर सकते हैं।</string>
+    <string name="auto_share_part_schedule">शेड्यूल</string>
+    <string name="auto_share_part_kids">बच्चों का मोड</string>
+    <string name="auto_share_part_phone">फ़ोन की सेटिंग</string>
+    <string name="auto_share_part_filters">ऐप सेटिंग</string>
+</resources>

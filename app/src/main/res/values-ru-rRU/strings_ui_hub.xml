@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Вкладка «Plus», словарик Shelter и страницы «Внешний вид», «Ваша статистика», «Проверка состояния»,
+     «Помощь и советы», «Обновления», «Настройки рабочего профиля» (Russian) -->
+<resources>
+    <!-- Вкладка «Plus»: верхняя карточка -->
+    <string name="hub_status_empty">Нет рабочих приложений. Скопируйте с вкладки «Личные».</string>
+    <string name="hub_status_connecting">Подключение к рабочим приложениям…</string>
+    <string name="hub_action_add_apps">Добавить</string>
+    <string name="hub_action_freeze_list">Заморозить список</string>
+    <string name="hub_action_freeze_list_desc">Заморозить приложения из списка автозаморозки</string>
+
+    <!-- Названия карточек -->
+    <string name="hub_quarantine_short">Ненадёжные приложения</string>
+    <string name="hub_network_short">Интернет и реклама</string>
+    <string name="hub_automation_short">Автозаморозка, правила</string>
+    <string name="hub_apps_short">Приложения</string>
+    <string name="hub_stats_short">Ваша статистика</string>
+
+    <!-- Описания карточек -->
+    <string name="hub_dual_desc_short">Второй WhatsApp, Telegram или игра</string>
+    <string name="hub_focus_desc_short">Меньше залипать в приложениях</string>
+    <string name="hub_notifications_desc_short">Заглушить, отложить или на часы</string>
+    <string name="hub_modes_desc_short">Включать и выключать группы приложений</string>
+    <string name="hub_life_desc_short">Для семьи, контактов и подработки</string>
+    <string name="hub_files_desc_short">Перенос фото и файлов между профилями</string>
+    <string name="hub_quarantine_desc_short">Уберечь данные от любопытных приложений</string>
+    <string name="hub_exposure_desc_short">Кто может следить за вашими приложениями</string>
+    <string name="hub_network_desc_short">Отключить рекламу, трекеры или интернет</string>
+    <string name="hub_lockplus_desc_short">Блокировать раньше или приостановить</string>
+    <string name="hub_safety_desc_short">Если ваш телефон в чужих руках</string>
+    <string name="hub_automation_desc_short">Заморозка по таймеру или с MacroDroid</string>
+    <string name="hub_apps_desc_short">Добавлять приложения и обновлять их</string>
+    <string name="hub_power_desc_short">Ярлыки, папки и настройки приложений</string>
+    <string name="hub_work_settings_desc_short">Что может переходить между профилями</string>
+    <string name="hub_guide_desc_short">Шаги для того, что вам нужно</string>
+    <string name="hub_help_desc_short">Как всё работает, простыми словами</string>
+    <string name="hub_health_desc_short">Всё ли работает?</string>
+    <string name="hub_update_desc_short">Получить новую версию</string>
+    <string name="hub_look_desc_short">Цвета, вид и забавные мелочи</string>
+    <string name="hub_settings_desc_short">Все переключатели в одном списке</string>
+
+    <!-- Состояние на карточке -->
+    <string name="hub_card_mode_now">Сейчас: %1$s</string>
+    <string name="hub_card_focus_until">Фокус до %1$s</string>
+    <plurals name="hub_card_limits">
+        <item quantity="one">%d дневной лимит</item>
+        <item quantity="few">%d дневных лимита</item>
+        <item quantity="many">%d дневных лимитов</item>
+        <item quantity="other">%d дневных лимита</item>
+    </plurals>
+    <plurals name="hub_card_auto">
+        <item quantity="one">%d приложение замораживается само</item>
+        <item quantity="few">%d приложения замораживаются сами</item>
+        <item quantity="many">%d приложений замораживаются сами</item>
+        <item quantity="other">%d приложения замораживаются сами</item>
+    </plurals>
+    <string name="hub_card_apps_empty">Добавьте первое приложение</string>
+
+    <!-- Группы остальных карточек -->
+    <string name="hub_section_for_you">Для вас</string>
+    <string name="hub_section_everyday_more">Ещё на каждый день</string>
+    <string name="hub_section_protect_short">Конфиденциальность и защита</string>
+    <string name="hub_section_apps_files_short">Ваш рабочий профиль</string>
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <string name="hub_expanded">Развёрнуто</string>
+    <string name="hub_collapsed">Свёрнуто</string>
+
+    <!-- Карточка наверху -->
+    <string name="hub_progress">Готово: %1$d из %2$d · Далее: %3$s</string>
+    <string name="hub_notice_continue">Продолжить</string>
+    <string name="hub_all_set">Всё готово</string>
+    <string name="hub_all_set_text">Все шаги для вашей цели выполнены. Список остаётся в помощнике настройки.</string>
+    <string name="hub_got_it">Понятно</string>
+    <string name="hub_start_title">Настройте Shelter под себя</string>
+    <string name="hub_start_text">Расскажите, для чего он вам. Это займёт минуту.</string>
+    <string name="hub_start_button">Начать</string>
+    <string name="hub_new_look_title">Вкладка «Plus» стала аккуратнее</string>
+    <string name="hub_new_look_text">Повседневные функции наверху, остальное в группах. Страницы теперь сначала показывают главные настройки; это выключается в разделе «Внешний вид».</string>
+    <string name="hub_choose_goal">Выбрать цель</string>
+
+    <!-- Словарик Shelter -->
+    <string name="term_title">Словарик Shelter</string>
+    <string name="term_title_desc">Рабочий профиль, заморозка, режимы и другое простыми словами</string>
+    <string name="term_work_profile">Рабочий профиль</string>
+    <string name="term_work_profile_desc">Отдельное пространство для рабочих приложений: тех, что со значком портфеля.</string>
+    <string name="term_freeze">Заморозка и разморозка</string>
+    <string name="term_freeze_desc">Полностью выключено: не работает и не присылает уведомлений. Ничего не удаляется.</string>
+    <string name="term_pause">Приостановка</string>
+    <string name="term_pause_desc">Как заморозка, но значок остаётся.</string>
+    <string name="term_copy">Копия в рабочем профиле</string>
+    <string name="term_copy_desc">Вторая копия приложения в рабочем профиле.</string>
+    <string name="term_mode">Режим</string>
+    <string name="term_mode_desc">Группа рабочих приложений, которые включаются вместе.</string>
+    <string name="term_shizuku">Shizuku</string>
+    <string name="term_shizuku_desc">Приложение, которое даёт Shelter дополнительные права на телефоне.</string>
+    <string name="term_usage">История использования</string>
+    <string name="term_usage_desc">Позволяет Shelter видеть, какое приложение открыто.</string>
+
+    <!-- Внешний вид -->
+    <string name="look_lists_short">Списки и страницы</string>
+    <string name="look_simple_short">Простая вкладка «Plus»</string>
+    <string name="look_simple_desc_v2">Группы на вкладке «Plus» сначала свёрнуты</string>
+    <string name="look_fold">Сворачивать длинные страницы</string>
+    <string name="look_fold_desc">Сначала главные настройки, остальное списком</string>
+    <string name="look_banners_short">Снова показывать подсказки</string>
+    <string name="look_calculator_short">Настоящий калькулятор</string>
+    <string name="look_calculator_desc_short">При маскировке значок Shelter открывает настоящий калькулятор</string>
+    <string name="look_calc_code_change_short">Изменить секретный код</string>
+    <string name="look_decoy_desc_short">При неверной разблокировке открывается обычный калькулятор</string>
+    <string name="look_seasonal_desc_short">Поздравления с Ураза-байрамом, Дивали, Рождеством и не только</string>
+    <string name="look_shake_desc_short">Встряхните дважды, чтобы заморозить список автозаморозки</string>
+    <string name="look_status_calculator_on">Калькулятор включён</string>
+
+    <!-- Ваша статистика -->
+    <plurals name="stats_status_frozen">
+        <item quantity="one">%d приложение заморожено за вас</item>
+        <item quantity="few">%d приложения заморожены за вас</item>
+        <item quantity="many">%d приложений заморожено за вас</item>
+        <item quantity="other">%d приложения заморожено за вас</item>
+    </plurals>
+    <string name="stats_status_none">Пока ничего не посчитано</string>
+
+    <!-- Проверка состояния -->
+    <string name="health_lead">Проверяет, что Shelter и рабочий профиль работают как надо.</string>
+    <plurals name="health_status_problems">
+        <item quantity="one">Нужно исправить %d проблему</item>
+        <item quantity="few">Нужно исправить %d проблемы</item>
+        <item quantity="many">Нужно исправить %d проблем</item>
+        <item quantity="other">Нужно исправить %d проблемы</item>
+    </plurals>
+    <string name="health_share_desc_short">Результаты проверки и модель телефона для отчёта об ошибке</string>
+    <string name="health_report_issue_desc_short">Открывает задачу на GitHub с уже указанной моделью телефона</string>
+
+    <!-- Помощь и советы -->
+    <string name="help_tabs_desc_v2">«Личные», «Рабочие» и «Plus»</string>
+    <string name="help_tabs_text_v2">«Личные»: ваши обычные приложения. Нажмите на любое, чтобы поместить его копию в рабочий профиль.\n\n«Рабочие»: приложения рабочего профиля с маленьким портфелем. Нажмите на любое, чтобы заморозить, открыть его или управлять им.\n\n«Plus»: всё, что добавляет Shelter Plus, по группам задач.\n\nРабочий профиль — отдельное пространство: у его приложений свои данные, аккаунты и файлы.</string>
+    <string name="guide_goal_help_desc_short">Для чего вам рабочий профиль? Получите нужные шаги.</string>
+    <string name="help_screenshots_short">Скриншоты и файлы</string>
+    <string name="help_private_space_short">Профиль или личное пространство</string>
+    <string name="help_report_app_desc_short">Расскажите другим, как приложение работает в рабочем профиле</string>
+    <string name="help_translate_desc_short">Исправьте перевод на свой язык</string>
+
+    <!-- Обновления -->
+    <string name="update_hero_install">Установить</string>
+    <string name="update_hero_check">Проверить</string>
+    <string name="update_status_error">Не удалось проверить</string>
+    <string name="update_auto_desc_short">Уведомление сообщит, когда выйдет новая версия</string>
+    <string name="update_new_desc_short">Рабочий профиль и настройки сохранятся</string>
+
+    <!-- Настройки рабочего профиля -->
+    <string name="work_hub_lead">Правила для всего рабочего профиля: обмен, конфиденциальность, блокировка и сеть.</string>
+    <string name="settings_page_tools_desc_short">Обзор, резервная копия настроек, помощь при поздних уведомлениях</string>
+</resources>

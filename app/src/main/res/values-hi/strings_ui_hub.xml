@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: Plus टैब, “Shelter के शब्द” और रंग-रूप, आपके आंकड़े, हेल्थ चेक, मदद और टिप्स,
+     अपडेट और वर्क प्रोफ़ाइल की सेटिंग वाले पेज -->
+<resources>
+    <!-- Plus टैब: ऊपर का कार्ड -->
+    <string name="hub_status_empty">अभी कोई वर्क ऐप नहीं। निजी टैब से एक कॉपी करें।</string>
+    <string name="hub_status_connecting">आपके वर्क ऐप से जुड़ रहे हैं…</string>
+    <string name="hub_action_add_apps">ऐप जोड़ें</string>
+    <string name="hub_action_freeze_list">मेरी सूची फ़्रीज़ करें</string>
+    <string name="hub_action_freeze_list_desc">अपनी ऑटो फ़्रीज़ सूची के ऐप फ़्रीज़ करें</string>
+
+    <!-- Plus टैब: कार्ड के नाम -->
+    <string name="hub_quarantine_short">बिना भरोसे वाले ऐप</string>
+    <string name="hub_network_short">इंटरनेट और विज्ञापन</string>
+    <string name="hub_automation_short">ऑटो फ़्रीज़ और नियम</string>
+    <string name="hub_apps_short">ऐप</string>
+    <string name="hub_stats_short">आपके आंकड़े</string>
+
+    <!-- Plus टैब: कार्ड के विवरण -->
+    <string name="hub_dual_desc_short">दूसरा WhatsApp, Telegram या गेम</string>
+    <string name="hub_focus_desc_short">अपनी ओर खींचने वाले ऐप पर कम समय</string>
+    <string name="hub_notifications_desc_short">म्यूट करें, बाद में दें, या घड़ी पर भेजें</string>
+    <string name="hub_modes_desc_short">ऐप के ग्रुप चालू और बंद करें</string>
+    <string name="hub_life_desc_short">परिवार, संपर्क और गिग काम के लिए मदद</string>
+    <string name="hub_files_desc_short">तस्वीरें और फ़ाइलें दूसरी तरफ़ भेजें</string>
+    <string name="hub_quarantine_desc_short">ताक-झांक वाले ऐप को डेटा से दूर रखें</string>
+    <string name="hub_exposure_desc_short">ऐसे ऐप ढूंढें जो आपके ऐप पर नज़र रख सकें</string>
+    <string name="hub_network_desc_short">विज्ञापन, ट्रैकर या इंटरनेट ब्लॉक करें</string>
+    <string name="hub_lockplus_desc_short">वर्क ऐप जल्दी लॉक करें, या उन्हें रोकें</string>
+    <string name="hub_safety_desc_short">जब आपका फ़ोन किसी और के हाथ में हो</string>
+    <string name="hub_automation_desc_short">टाइमर पर या MacroDroid से फ़्रीज़ करें</string>
+    <string name="hub_apps_desc_short">ऐप जोड़ें और उन्हें अपडेट रखें</string>
+    <string name="hub_power_desc_short">शॉर्टकट, फ़ोल्डर और ऐप सेटिंग</string>
+    <string name="hub_work_settings_desc_short">दोनों तरफ़ के बीच क्या आ-जा सकता है</string>
+    <string name="hub_guide_desc_short">आपकी ज़रूरत के लिए कदम</string>
+    <string name="hub_help_desc_short">चीज़ें कैसे काम करती हैं, आसान शब्दों में</string>
+    <string name="hub_health_desc_short">क्या सब कुछ ठीक चल रहा है?</string>
+    <string name="hub_update_desc_short">नया वर्शन पाएं</string>
+    <string name="hub_look_desc_short">रंग, लेआउट और मज़ेदार चीज़ें</string>
+    <string name="hub_settings_desc_short">हर स्विच, एक ही सूची में</string>
+
+    <!-- Plus टैब: कार्ड पर अभी की स्थिति -->
+    <string name="hub_card_mode_now">अभी: %1$s</string>
+    <string name="hub_card_focus_until">%1$s तक फ़ोकस</string>
+    <plurals name="hub_card_limits">
+        <item quantity="one">%d रोज़ की सीमा</item>
+        <item quantity="other">%d रोज़ की सीमाएं</item>
+    </plurals>
+    <plurals name="hub_card_auto">
+        <item quantity="one">%d ऐप अपने-आप फ़्रीज़ होता है</item>
+        <item quantity="other">%d ऐप अपने-आप फ़्रीज़ होते हैं</item>
+    </plurals>
+    <string name="hub_card_apps_empty">अपना पहला ऐप जोड़ें</string>
+
+    <!-- Plus टैब: बाकी कार्ड के ग्रुप -->
+    <string name="hub_section_for_you">आपके लिए</string>
+    <string name="hub_section_everyday_more">हर दिन के लिए और</string>
+    <string name="hub_section_protect_short">निजता और सुरक्षा</string>
+    <string name="hub_section_apps_files_short">आपकी वर्क प्रोफ़ाइल</string>
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <string name="hub_expanded">खुला हुआ</string>
+    <string name="hub_collapsed">समेटा हुआ</string>
+
+    <!-- Plus टैब: सबसे ऊपर का कार्ड -->
+    <string name="hub_progress">%2$d में से %1$d पूरे · अगला: %3$s</string>
+    <string name="hub_notice_continue">जारी रखें</string>
+    <string name="hub_all_set">सब तैयार</string>
+    <string name="hub_all_set_text">आपके लक्ष्य के सभी कदम पूरे हो गए। सेटअप गाइड में सूची बनी रहती है।</string>
+    <string name="hub_got_it">ठीक है</string>
+    <string name="hub_start_title">Shelter को अपने लिए सेट करें</string>
+    <string name="hub_start_text">बताएं कि यह किसलिए है। बस एक मिनट लगेगा।</string>
+    <string name="hub_start_button">शुरू करें</string>
+    <string name="hub_new_look_title">ज़्यादा साफ़-सुथरा Plus टैब</string>
+    <string name="hub_new_look_text">रोज़ की सुविधाएं ऊपर हैं, बाकी ग्रुप में। पेज अब पहले मुख्य सेटिंग दिखाते हैं; इसे “रंग-रूप” में बंद करें।</string>
+    <string name="hub_choose_goal">लक्ष्य चुनें</string>
+
+    <!-- Shelter के शब्द (मदद और टिप्स में) -->
+    <string name="term_title">Shelter के शब्द</string>
+    <string name="term_title_desc">वर्क प्रोफ़ाइल, फ़्रीज़ करना, मोड और भी बहुत कुछ, आसान शब्दों में</string>
+    <string name="term_work_profile">वर्क प्रोफ़ाइल</string>
+    <string name="term_work_profile_desc">वर्क ऐप के लिए अलग जगह: वे ऐप जिन पर ब्रीफ़केस बना होता है।</string>
+    <string name="term_freeze">फ़्रीज़ और अनफ़्रीज़</string>
+    <string name="term_freeze_desc">पूरी तरह बंद: न चल सकता है, न सूचना दे सकता है। कुछ भी मिटता नहीं।</string>
+    <string name="term_pause">रोकना</string>
+    <string name="term_pause_desc">फ़्रीज़ करने जैसा, लेकिन आइकन बना रहता है।</string>
+    <string name="term_copy">वर्क प्रोफ़ाइल में कॉपी डालें</string>
+    <string name="term_copy_desc">वर्क प्रोफ़ाइल में किसी ऐप की दूसरी कॉपी बनाता है।</string>
+    <string name="term_mode">मोड</string>
+    <string name="term_mode_desc">वर्क ऐप का ग्रुप, जिसे आप एक साथ चालू करते हैं।</string>
+    <string name="term_shizuku">Shizuku</string>
+    <string name="term_shizuku_desc">एक ऐप जो Shelter को फ़ोन पर ज़्यादा अधिकार देता है।</string>
+    <string name="term_usage">यूसेज ऐक्सेस</string>
+    <string name="term_usage_desc">Shelter को देखने देता है कि कौन-सा ऐप खुला है।</string>
+
+    <!-- रंग-रूप -->
+    <string name="look_lists_short">सूचियां और पेज</string>
+    <string name="look_simple_short">सरल Plus टैब</string>
+    <string name="look_simple_desc_v2">Plus टैब पर ग्रुप समेटे हुए शुरू होते हैं</string>
+    <string name="look_fold">लंबे पेज समेटें</string>
+    <string name="look_fold_desc">पहले मुख्य सेटिंग दिखाएं, बाकी सूची के रूप में</string>
+    <string name="look_banners_short">सूची की टिप्स फिर दिखाएं</string>
+    <string name="look_calculator_short">चलता हुआ कैलकुलेटर</string>
+    <string name="look_calculator_desc_short">Shelter भेस में हो, तो उसका आइकन असली कैलकुलेटर खोलता है</string>
+    <string name="look_calc_code_change_short">अपना गुप्त कोड बदलें</string>
+    <string name="look_decoy_desc_short">गलत अनलॉक पर एक साधारण कैलकुलेटर दिखता है</string>
+    <string name="look_seasonal_desc_short">ईद, दिवाली, क्रिसमस और दूसरे त्योहारों की शुभकामनाएं</string>
+    <string name="look_shake_desc_short">अपनी ऑटो फ़्रीज़ सूची फ़्रीज़ करने के लिए दो बार हिलाएं</string>
+    <string name="look_status_calculator_on">कैलकुलेटर चालू</string>
+
+    <!-- आपके आंकड़े -->
+    <plurals name="stats_status_frozen">
+        <item quantity="one">आपके लिए %d ऐप फ़्रीज़ हुआ</item>
+        <item quantity="other">आपके लिए %d ऐप फ़्रीज़ हुए</item>
+    </plurals>
+    <string name="stats_status_none">अभी कुछ गिना नहीं गया</string>
+
+    <!-- हेल्थ चेक -->
+    <string name="health_lead">जांचता है कि Shelter और वर्क प्रोफ़ाइल ठीक से काम कर रहे हैं।</string>
+    <plurals name="health_status_problems">
+        <item quantity="one">%d चीज़ ठीक करनी है</item>
+        <item quantity="other">%d चीज़ें ठीक करनी हैं</item>
+    </plurals>
+    <string name="health_share_desc_short">जांच के नतीजे और फ़ोन मॉडल, बग रिपोर्ट के लिए</string>
+    <string name="health_report_issue_desc_short">आपके फ़ोन मॉडल के साथ GitHub पर एक इशू खोलता है</string>
+
+    <!-- मदद और टिप्स -->
+    <string name="help_tabs_desc_v2">निजी, वर्क और Plus</string>
+    <string name="help_tabs_text_v2">निजी: आपके अपने ऐप। वर्क प्रोफ़ाइल में किसी की कॉपी डालने के लिए उस पर टैप करें।\n\nवर्क: वर्क प्रोफ़ाइल के ऐप, जिन पर एक छोटा ब्रीफ़केस बना होता है। फ़्रीज़ करने, खोलने या मैनेज करने के लिए किसी पर टैप करें।\n\nPlus: Shelter Plus जो कुछ भी जोड़ता है, वह सब, इस हिसाब से बंटा हुआ कि आप क्या करना चाहते हैं।\n\nवर्क प्रोफ़ाइल एक अलग जगह है: इसके ऐप का अपना डेटा, अपने अकाउंट और अपनी फ़ाइलें होती हैं।</string>
+    <string name="guide_goal_help_desc_short">वर्क प्रोफ़ाइल किसलिए है? उसके लिए कदम पाएं।</string>
+    <string name="help_screenshots_short">स्क्रीनशॉट और फ़ाइलें</string>
+    <string name="help_private_space_short">वर्क प्रोफ़ाइल या प्राइवेट स्पेस</string>
+    <string name="help_report_app_desc_short">दूसरों को बताएं कि वर्क प्रोफ़ाइल में कोई ऐप कैसे चलता है</string>
+    <string name="help_translate_desc_short">अपनी भाषा में अनुवाद ठीक करें</string>
+
+    <!-- अपडेट -->
+    <string name="update_hero_install">इंस्टॉल करें</string>
+    <string name="update_hero_check">अभी देखें</string>
+    <string name="update_status_error">जांच नहीं हो सकी</string>
+    <string name="update_auto_desc_short">नया वर्शन आने पर एक सूचना आपको बताती है</string>
+    <string name="update_new_desc_short">आपकी वर्क प्रोफ़ाइल और सेटिंग बनी रहती हैं</string>
+
+    <!-- वर्क प्रोफ़ाइल की सेटिंग -->
+    <string name="work_hub_lead">पूरी वर्क प्रोफ़ाइल के नियम: शेयरिंग, निजता, लॉक और नेटवर्क।</string>
+    <string name="settings_page_tools_desc_short">झलक, सेटिंग का बैकअप, देर से आने वाली सूचनाओं के लिए मदद</string>
+</resources>

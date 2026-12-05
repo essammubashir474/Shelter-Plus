@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: প্রতিটি Plus পেজের সাধারণ অংশ। Bengali. -->
+<resources>
+    <!-- পেজের শেষে ভাঁজ করা অংশের তালিকা -->
+    <string name="plus_more_here">এই পেজে আরও</string>
+    <string name="plus_show_everything">এই পেজের সব দেখান</string>
+
+    <!-- পেজের ওপরের হিরো কার্ড -->
+    <string name="plus_learn_more">আরও জানুন</string>
+    <string name="plus_about_section">%1$s সম্পর্কে</string>
+
+    <!-- "এই পেজ অটোমেট করুন" মেনু -->
+    <string name="plus_automate">এই পেজ অটোমেট করুন</string>
+    <string name="plus_automate_intro">MacroDroid-এর মতো অ্যাপ এই কমান্ডগুলো চালাতে পারে। কপি করতে একটিতে ট্যাপ করুন।</string>
+    <string name="plus_automate_recipes">রেসিপি দেখুন</string>
+    <string name="plus_copied">কপি হয়েছে</string>
+
+    <!-- একটি অংশের অবস্থা -->
+    <string name="plus_on">চালু</string>
+    <string name="plus_off">বন্ধ</string>
+    <string name="plus_n_of_m_on">%2$dটির মধ্যে %1$dটি চালু</string>
+    <string name="plus_not_on_phone">এই ফোনে নেই</string>
+    <string name="plus_needs_shizuku">Shizuku লাগবে</string>
+    <string name="plus_needs_android">Android %1$s লাগবে</string>
+
+    <!-- হিরো কার্ডের নিচে না-থাকা অনুমতির সারি -->
+    <string name="plus_needs_usage_title">ব্যবহারের অ্যাক্সেস দিন</string>
+    <string name="plus_needs_usage_why">যাতে Shelter দেখতে পারে কোন অ্যাপ খোলা আছে</string>
+    <string name="plus_needs_notif_title">বিজ্ঞপ্তির অ্যাক্সেস দিন</string>
+    <string name="plus_needs_notif_why">যাতে Shelter অফিসের বিজ্ঞপ্তি পড়তে পারে</string>
+    <string name="plus_needs_lock_title">অফিস অ্যাপকে নিজস্ব PIN দিন</string>
+    <string name="plus_needs_lock_why">লকের ফিচারগুলোর জন্য আলাদা অফিস PIN লাগে</string>
+    <string name="plus_needs_filter_title">বিজ্ঞাপন ফিল্টার চালু করুন</string>
+    <string name="plus_needs_filter_why">এই সেটিংসগুলো বিজ্ঞাপন ফিল্টারের মাধ্যমে কাজ করে</string>
+
+    <!-- অনেক পেজে ব্যবহৃত ছোট শব্দ -->
+    <string name="plus_done">হয়ে গেছে</string>
+    <string name="plus_optional">ঐচ্ছিক</string>
+    <string name="plus_next_step">পরের ধাপ</string>
+    <string name="plus_not_now">এখন নয়</string>
+    <string name="plus_needs_fix">ঠিক করতে হবে</string>
+    <string name="plus_selected">বাছাই করা</string>
+    <string name="plus_step_left">%2$dটির মধ্যে %1$dটি হয়েছে</string>
+    <string name="plus_work_unreachable_short">অফিস প্রোফাইলে পৌঁছানো যাচ্ছে না</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="one">সব দেখান (%d)</item>
+        <item quantity="other">সব দেখান (%d)</item>
+    </plurals>
+
+    <string name="search_crumb">%1$s › %2$s</string>
+</resources>

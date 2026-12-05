@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自動化 API：誰能接收回應與事件 -->
+<resources>
+    <string name="api_receivers">誰能接收回應與事件</string>
+    <string name="api_receivers_everyone">所有人：這支手機上的任何應用程式</string>
+    <string name="api_receivers_only">只有我選擇的應用程式</string>
+    <string name="api_receivers_sum_everyone">所有人：這支手機上的任何應用程式都能讀取。對於可能刪除或洩漏資料的指令，回應只會傳給傳送該指令的應用程式。</string>
+    <string name="api_receivers_sum_only">只有這些應用程式：%1$s</string>
+    <string name="api_receivers_sum_none">只有你選擇的應用程式，但尚未選擇任何應用程式：沒有應用程式會收到回應或事件。</string>
+    <string name="api_receivers_pick">可以接收回應與事件的應用程式</string>
+    <string name="api_receivers_suggested">%1$s（自動化應用程式）</string>
+    <string name="api_receivers_plugin_host">%1$s（表示可執行 Tasker 外掛程式）</string>
+    <string name="api_receivers_saved_none">尚未選擇任何應用程式：沒有應用程式會收到回應或事件。</string>
+    <string name="api_events_desc_receivers">模式變更、專注時段、應用程式被凍結或解凍、達到使用限制、新應用程式、更新。這些事件會傳送給「誰能接收回應與事件」中設定的應用程式。來自工作資料夾的事件需要開啟「同步工作螢幕截圖」。</string>
+    <string name="api_private_title">有一則回應未傳送</string>
+    <string name="api_private_text">%1$s 可能會洩漏資料，而 Shelter 無法判斷是哪個應用程式提出要求，所以沒有傳送回應。如要取得這類回應，請選擇你的自動化應用程式：「Plus」分頁 &gt;「自動凍結與規則」&gt;「其他應用程式」&gt;「誰能接收回應」。</string>
+</resources>

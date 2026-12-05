@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifikasi dan panggilan (FeatNotify) -->
+<resources>
+    <string name="fn_access_needed_by">Juga diperlukan oleh tombol Balas, daftar penyela, rangkuman, balasan di luar jam kerja, dan kontrol media.</string>
+    <string name="fn_apps_all">Semua aplikasi kerja</string>
+    <string name="fn_apps_some">Pilih aplikasi…</string>
+    <string name="fn_history_clear_confirm">Notifikasi kerja yang tersimpan dihapus dari ponsel ini. Tindakan ini tidak bisa diurungkan.</string>
+
+    <!-- Balasan dari jam tangan dan mobil -->
+    <string name="fn_replies">Balas dari jam tangan atau mobil</string>
+    <string name="fn_replies_desc">Chat yang disalin ke profil pribadi mendapat tombol Balas. Apa yang Anda ucapkan atau ketik di sana dikirim oleh aplikasi kerja itu sendiri.</string>
+    <string name="fn_replies_needs_relay">Balasan berfungsi pada salinan di profil pribadi. Aktifkan juga \"Tampilkan notifikasi kerja di profil pribadi\".</string>
+    <string name="fn_car">Android Auto dan jam tangan</string>
+    <string name="fn_car_desc">Apa yang berfungsi di mana</string>
+    <string name="fn_car_explain">Jam tangan pintar (Wear OS, Galaxy Watch, sebagian besar jam kebugaran) menampilkan salinannya beserta tombol Balas.\n\nAndroid Auto membacakannya dan memungkinkan Anda membalas dengan suara. Android Auto hanya menampilkan pesan dari aplikasi yang dipasang dari Play Store, jadi untuk Shelter Plus aktifkan \"Sumber tidak dikenal\" di setelan developer Android Auto (ketuk nomor versinya sepuluh kali untuk memunculkannya).\n\nBalasan Anda dikirim lewat tombol Balas milik aplikasi kerja, dan hanya selama kedua profil terhubung (\"Sinkronkan Screenshot Kerja\").</string>
+    <string name="fn_reply_me">Anda</string>
+    <string name="fn_reply_label">Balas</string>
+    <string name="fn_reply_read">Tandai sudah dibaca</string>
+    <string name="fn_reply_failed_title">Balasan Anda tidak terkirim</string>
+    <string name="fn_reply_failed_desc">Balasan Anda untuk %1$s tidak bisa dikirim. Ketuk untuk membuka aplikasi dan membalas di sana.</string>
+
+    <!-- Yang boleh menyela -->
+    <string name="fn_break">Yang boleh menyela</string>
+    <string name="fn_break_list">Orang dan kata</string>
+    <string name="fn_break_none">Belum ada. Ketuk untuk menambahkan nama atau kata seperti \"mendesak\".</string>
+    <string name="fn_break_hint">Anna, Pak Khan, mendesak</string>
+    <string name="fn_break_desc">Notifikasi yang menyebut salah satunya (sebagai pengirim, nama chat, atau di dalam teks) tetap masuk saat aplikasinya dibisukan atau menunggu rangkuman. Pisahkan dengan koma.</string>
+
+    <!-- Rangkuman notifikasi -->
+    <string name="fn_digest">Rangkuman notifikasi</string>
+    <string name="fn_digest_on">Kirim notifikasi kerja sekaligus</string>
+    <string name="fn_digest_on_desc">Notifikasi dari aplikasi yang dipilih disimpan dulu dan kembali bersama-sama pukul %1$s. Android mungkin tetap membunyikan atau menampilkan setiap notifikasi sebentar saat masuk: gunakan \"Senyapkan juga aplikasinya\" untuk mencegahnya.</string>
+    <string name="fn_digest_apps">Aplikasi dalam rangkuman</string>
+    <string name="fn_digest_silent">Senyapkan juga aplikasinya</string>
+    <string name="fn_digest_silent_desc">Shelter hanya bisa menyimpan notifikasi setelah notifikasi itu berbunyi. Di setelan notifikasi aplikasi di profil kerja, pilih \"Senyap\" untuk kategori pesannya, agar notifikasinya tetap diam sampai dikirim bersama-sama.</string>
+    <string name="fn_digest_times">Jam pengiriman</string>
+    <string name="fn_digest_time_add">Tambah jam</string>
+    <string name="fn_digest_time_change">Ubah</string>
+    <string name="fn_digest_time_remove">Hapus</string>
+    <string name="fn_digest_times_max">Paling banyak enam jam pengiriman.</string>
+    <string name="fn_digest_times_min">Sisakan setidaknya satu jam pengiriman, atau nonaktifkan rangkuman.</string>
+    <string name="fn_digest_pick_first">Pilih dulu aplikasi untuk rangkuman.</string>
+    <string name="fn_digest_needs_oreo">Rangkuman memerlukan Android 8 atau yang lebih baru.</string>
+    <string name="fn_digest_desc">Panggilan, alarm, pengingat, dan apa pun dari daftar penyela tidak pernah menunggu. Android menyimpan notifikasi yang menunggu tanpa mengubahnya dan mengembalikannya pada jam pengiriman yang berlaku saat notifikasi itu masuk.</string>
+    <string name="fn_digest_line">%1$s: %2$d</string>
+    <plurals name="fn_digest_title">
+        <item quantity="other">Rangkuman kerja: %d notifikasi</item>
+    </plurals>
+    <plurals name="fn_digest_waiting">
+        <item quantity="other">%1$d notifikasi menunggu pukul %2$s</item>
+    </plurals>
+    <plurals name="fn_digest_waiting_tomorrow">
+        <item quantity="other">%1$d notifikasi menunggu pukul %2$s besok</item>
+    </plurals>
+
+    <!-- Balasan di luar jam kerja -->
+    <string name="fn_away">Balasan di luar jam kerja</string>
+    <string name="fn_away_on">Balas chat kerja otomatis</string>
+    <string name="fn_away_on_hours">Di luar jam kerja (%1$s), chat di aplikasi yang dipilih mendapat balasan Anda satu kali.</string>
+    <string name="fn_away_on_always">Anda sedang pergi: chat di aplikasi yang dipilih mendapat balasan Anda satu kali, kapan pun.</string>
+    <string name="fn_away_text">Balasan Anda</string>
+    <string name="fn_away_text_hint">Saya sudah selesai kerja dan akan membalas besok.</string>
+    <string name="fn_away_default">Saya sedang tidak bekerja dan akan membalas saat kembali.</string>
+    <string name="fn_away_when">Kapan</string>
+    <string name="fn_away_when_hours">Di luar jam kerja</string>
+    <string name="fn_away_when_always">Sepanjang waktu (sedang pergi)</string>
+    <string name="fn_away_hours">Jam kerja</string>
+    <string name="fn_away_hours_value">%1$s, %2$s sampai %3$s</string>
+    <string name="fn_away_hours_from">Kerja mulai pukul</string>
+    <string name="fn_away_hours_to">Kerja selesai pukul</string>
+    <string name="fn_away_hours_days">Hari kerja</string>
+    <string name="fn_away_apps">Aplikasi yang membalas</string>
+    <string name="fn_away_groups">Balas chat grup juga</string>
+    <string name="fn_away_groups_desc">Nonaktif: hanya chat yang ditandai aplikasi sebagai chat dengan satu orang yang mendapat balasan. Chat yang tidak ditandai sama sekali tidak mendapat balasan.</string>
+    <string name="fn_away_pick_first">Pilih dulu aplikasi yang akan membalas.</string>
+    <string name="fn_away_confirm">Shelter akan membalas chat di %2$s dengan:\n\n\"%1$s\"\n\nBalasan dikirim atas nama Anda, lewat tombol Balas milik aplikasi, sekali per chat setiap 12 jam. %3$s</string>
+    <string name="fn_away_confirm_no_groups">Chat grup dibiarkan kecuali Anda mengizinkannya.</string>
+    <string name="fn_away_confirm_groups">Chat grup juga mendapat balasan.</string>
+    <string name="fn_away_confirm_yes">Balas untuk saya</string>
+    <string name="fn_away_log">Balasan terkirim</string>
+    <plurals name="fn_away_log_today">
+        <item quantity="other">%d balasan terkirim hari ini. Ketuk untuk melihat yang terakhir.</item>
+    </plurals>
+    <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
+    <string name="fn_away_log_empty">Belum ada balasan terkirim.</string>
+    <string name="fn_away_desc">Berfungsi dengan aplikasi yang notifikasinya punya tombol Balas (WhatsApp, Telegram, Signal, Teams, Slack, dan sebagian besar aplikasi chat). Tidak ada yang dikirim selama jam kerja Anda.</string>
+
+    <!-- Cek panggilan masuk -->
+    <string name="fn_call">Panggilan masuk</string>
+    <string name="fn_call_check">Periksa panggilan aplikasi</string>
+    <string name="fn_call_check_desc">Untuk aplikasi pesan yang berdering tanpa layar panggilan, atau tidak berdering sama sekali</string>
+    <string name="fn_call_title">Cek panggilan</string>
+    <string name="fn_call_checking">Memeriksa…</string>
+    <string name="fn_call_intro_fine">Shelter tidak menemukan apa pun yang menghalangi %1$s berdering. Ada beberapa hal yang perlu diketahui.</string>
+    <plurals name="fn_call_intro_problems">
+        <item quantity="other">%2$d hal menghalangi %1$s berdering dengan benar. Ketuk salah satunya untuk memperbaikinya.</item>
+    </plurals>
+    <string name="fn_call_bad">Masalah</string>
+    <string name="fn_call_warn">Perlu dilihat</string>
+    <string name="fn_call_ok">Baik</string>
+    <string name="fn_call_info">Perlu diketahui</string>
+    <string name="fn_call_more">Lainnya</string>
+    <string name="fn_call_again">Periksa lagi</string>
+    <string name="fn_call_again_desc">Setelah ada perubahan, atau setelah panggilan uji</string>
+    <string name="fn_call_fixed">Selesai</string>
+    <string name="fn_call_needs_shizuku">Ini memerlukan Shizuku yang berjalan dan diizinkan untuk Shelter.</string>
+    <string name="fn_call_manual_title">Ubah di setelan aplikasi</string>
+    <string name="fn_call_manual_desc">Tanpa Shizuku, Shelter tidak bisa mengubahnya sendiri. Di layar berikutnya (halaman aplikasi di profil kerja), buka setelan baterainya dan pilih \"Tidak dibatasi\", atau izinkan \"Tampilkan di atas aplikasi lain\".</string>
+
+    <string name="fn_chk_frozen_ok">Tidak dibekukan</string>
+    <string name="fn_chk_frozen_bad">Aplikasi dibekukan</string>
+    <string name="fn_chk_frozen_bad_desc">Aplikasi yang dibekukan tidak bisa menerima panggilan. Ketuk untuk mencairkannya.</string>
+    <string name="fn_chk_paused_ok">Tidak dijeda</string>
+    <string name="fn_chk_paused_bad">Aplikasi dijeda</string>
+    <string name="fn_chk_paused_bad_desc">Aplikasi yang dijeda tidak bisa berdering. Ketuk untuk melanjutkannya.</string>
+    <string name="fn_chk_muted_ok">Tidak dibisukan oleh Shelter</string>
+    <string name="fn_chk_muted_bad">Dibisukan oleh Shelter</string>
+    <string name="fn_chk_muted_bad_desc">Notifikasinya, termasuk panggilan, dihapus begitu masuk. Ketuk untuk membatalkan bisu.</string>
+    <string name="fn_chk_digest">Ada di rangkuman notifikasi</string>
+    <string name="fn_chk_digest_desc">Panggilan tidak pernah menunggu rangkuman; notifikasi lainnya menunggu.</string>
+    <string name="fn_chk_notif_ok">Boleh menampilkan notifikasi</string>
+    <string name="fn_chk_notif_bad">Tidak boleh menampilkan notifikasi</string>
+    <string name="fn_chk_notif_bad_desc">Tanpa ini, aplikasi sama sekali tidak bisa berdering. Ketuk untuk mengizinkannya.</string>
+    <string name="fn_chk_fsi_ok">Bisa menampilkan layar panggilan</string>
+    <string name="fn_chk_fsi_ok_desc">Panggilan boleh memenuhi layar, juga saat ponsel terkunci</string>
+    <string name="fn_chk_fsi_bad">Tidak bisa menampilkan layar panggilan</string>
+    <string name="fn_chk_fsi_bad_desc">Panggilan hanya tampil sebagai notifikasi kecil. Ketuk untuk mengizinkan notifikasi layar penuh untuk aplikasi ini.</string>
+    <string name="fn_chk_fsi_none">Tidak meminta layar panggilan</string>
+    <string name="fn_chk_fsi_none_desc">Aplikasi ini menampilkan panggilan dengan caranya sendiri.</string>
+    <string name="fn_chk_channel_never">Belum ada panggilan yang terlihat</string>
+    <string name="fn_chk_channel_never_desc">Minta seseorang menelepon Anda lewat aplikasi ini, lalu periksa lagi: dengan begitu Shelter bisa melihat cara panggilannya masuk.</string>
+    <string name="fn_chk_channel_seen">Ada panggilan yang terlihat</string>
+    <string name="fn_chk_channel_seen_desc">Shelter melihat panggilan %1$s; ponsel ini tidak memberi tahu bagaimana salurannya diatur.</string>
+    <string name="fn_chk_channel_ok">Panggilan terakhirnya bisa muncul dan berdering</string>
+    <string name="fn_chk_channel_ok_desc">Panggilan (%2$s) masuk lewat saluran \"%1$s\", yang tingkatnya cukup tinggi.</string>
+    <string name="fn_chk_channel_low">Panggilannya tidak bisa muncul</string>
+    <string name="fn_chk_channel_low_desc">Panggilan terakhirnya masuk lewat saluran \"%1$s\", yang tingkatnya terlalu rendah untuk muncul atau menampilkan layar panggilan. Ketuk, buka saluran itu, lalu pilih \"Muncul di layar\" atau \"Mendesak\".</string>
+    <string name="fn_chk_channel_off">Saluran panggilannya nonaktif</string>
+    <string name="fn_chk_channel_off_desc">Panggilan terakhirnya masuk lewat saluran \"%1$s\", yang dinonaktifkan. Ketuk lalu aktifkan.</string>
+    <string name="fn_chk_background_bad">Dibatasi di latar belakang</string>
+    <string name="fn_chk_background_bad_desc">Android menghentikannya saat tidak tampil di layar, jadi panggilan tidak masuk. Ketuk untuk mencabut pembatasan.</string>
+    <string name="fn_chk_battery_ok">Baterai tidak dioptimalkan</string>
+    <string name="fn_chk_battery_warn">Baterai dioptimalkan</string>
+    <string name="fn_chk_battery_warn_desc">Panggilan bisa terlambat masuk saat ponsel tidur. Ketuk, cari aplikasinya di daftar profil kerja, lalu pilih \"Jangan optimalkan\".</string>
+    <string name="fn_chk_overlay_ok">Boleh tampil di atas aplikasi lain</string>
+    <string name="fn_chk_overlay_warn">Tidak boleh tampil di atas aplikasi lain</string>
+    <string name="fn_chk_overlay_warn_desc">Beberapa aplikasi pesan memerlukan ini untuk menampilkan layar panggilannya. Ketuk untuk mengizinkannya.</string>
+    <string name="fn_chk_ringer_ok">Ponsel berdering</string>
+    <string name="fn_chk_ringer_vibrate">Ponsel diatur ke getar</string>
+    <string name="fn_chk_ringer_silent">Ponsel dalam mode senyap</string>
+    <string name="fn_chk_ringer_desc">Panggilan tidak akan berdering keras. Ketuk untuk setelan suara.</string>
+    <string name="fn_chk_dnd_ok">Jangan Ganggu nonaktif</string>
+    <string name="fn_chk_dnd_on">Jangan Ganggu aktif</string>
+    <string name="fn_chk_dnd_on_desc">Panggilan dari aplikasi kerja mungkin tetap senyap kecuali aplikasinya diizinkan menembus. Ketuk untuk setelannya.</string>
+    <string name="fn_chk_maker">Aturan baterai %1$s</string>
+    <string name="fn_chk_maker_desc">Produsen ponsel menambahkan aturan baterai sendiri yang tidak bisa dilaporkan Android. Ketuk untuk melihat langkah bagi ponsel Anda.</string>
+
+    <!-- Suara kerja -->
+    <string name="fn_sound">Suara kerja</string>
+    <string name="fn_sound_notification">Suara notifikasi kerja</string>
+    <string name="fn_sound_ringtone">Nada dering kerja</string>
+    <string name="fn_sound_loading">…</string>
+    <string name="fn_sound_silent">Senyap</string>
+    <string name="fn_sound_personal">Sama seperti profil pribadi (%1$s)</string>
+    <string name="fn_sound_not_taken">Android tidak menerima suara ini untuk profil kerja. Jika profil kerja memakai suara profil pribadi, nonaktifkan dulu \"Gunakan suara profil pribadi\" di setelan suara ponsel, lalu coba lagi.</string>
+    <string name="fn_sound_not_kept">Profil kerja kini punya suaranya sendiri. Suara berikut tidak bisa tetap sama seperti di profil pribadi, karena merupakan file profil pribadi: %1$s. Pilih di sini jika Anda mendengar suara yang salah.</string>
+    <string name="fn_sound_name_notification">suara notifikasi</string>
+    <string name="fn_sound_name_ringtone">nada dering</string>
+    <string name="fn_sound_name_alarm">suara alarm</string>
+    <string name="fn_sound_follows">Mengikuti suara profil pribadi</string>
+    <string name="fn_sound_system">Setelan suara ponsel</string>
+    <string name="fn_sound_system_desc">Beberapa ponsel punya \"Suara profil kerja\" di sana</string>
+    <string name="fn_sound_desc">Ketahui dari sisi mana pesan datang: aplikasi kerja yang memakai suara default memutar suara ini. Jika profil kerja memakai suara profil pribadi, nonaktifkan dulu \"Gunakan suara profil pribadi\" di setelan suara ponsel: beberapa ponsel tidak menonaktifkannya sendiri.</string>
+    <string name="fn_sound_permission">Untuk mengubah suara profil kerja, Shelter di profil kerja memerlukan \"Ubah setelan sistem\". Izinkan di layar berikutnya (Shelter, yang berlencana kerja), lalu kembali dan pilih suaranya.</string>
+    <string name="fn_sound_no_permission">Shelter memerlukan \"Ubah setelan sistem\" di profil kerja untuk mengubah suaranya.</string>
+
+    <!-- Kontrol media kerja -->
+    <string name="fn_media">Kontrol media kerja</string>
+    <string name="fn_media_on">Tampilkan musik kerja di pemutar pribadi</string>
+    <string name="fn_media_on_desc">Musik, podcast, dan video yang diputar di aplikasi kerja muncul di pemutar media ponsel (Setelan Cepat, layar kunci), widget media peluncur Anda, dan pemutar lain di profil pribadi, dengan tombol putar, jeda, dan lewati.</string>
+    <string name="fn_media_channel">Media kerja</string>
+    <string name="fn_media_channel_desc">Yang diputar di aplikasi kerja, beserta tombolnya</string>
+    <string name="fn_media_play">Putar</string>
+    <string name="fn_media_pause">Jeda</string>
+    <string name="fn_media_next">Berikutnya</string>
+    <string name="fn_media_previous">Sebelumnya</string>
+
+    <!-- Teks pendek halaman Notifikasi dan cek panggilan -->
+    <string name="notif_lead">Pilih notifikasi kerja mana yang sampai ke Anda, dan kapan.</string>
+    <string name="notif_status_watch_on">Jam tangan: aktif</string>
+    <string name="notif_status_watch_off">Jam tangan: nonaktif</string>
+    <plurals name="notif_status_muted">
+        <item quantity="other">%d dibisukan</item>
+    </plurals>
+    <string name="notif_relay_short">Kirim ke jam tangan dan mobil</string>
+    <string name="notif_relay_desc_short">Juga tampil di jam tangan dan mobil; ketukan membuka aplikasi kerja</string>
+    <string name="fn_replies_desc_short">Chat mendapat tombol Balas, dan aplikasi kerja mengirim balasan Anda</string>
+    <plurals name="notif_history_status_n">
+        <item quantity="other">%d tersimpan</item>
+    </plurals>
+    <string name="fn_break_status_none">Belum ada</string>
+    <plurals name="fn_break_status_n">
+        <item quantity="other">%d nama atau kata</item>
+    </plurals>
+    <string name="fn_digest_on_short">Kirim sekaligus</string>
+    <string name="fn_digest_on_desc_short">Disimpan dulu, lalu dikirim bersama pukul %1$s</string>
+    <string name="fn_digest_silent_desc_short">Agar notifikasinya tetap diam sampai dikirim bersama</string>
+    <string name="fn_away_groups_desc_short">Nonaktif: hanya chat dengan satu orang yang mendapat balasan</string>
+    <string name="fn_media_on_short">Musik kerja di pemutar pribadi</string>
+    <string name="fn_media_on_desc_short">Putar, jeda, dan lewati dari layar kunci dan Setelan Cepat</string>
+
+    <string name="fn_call_lead">Memeriksa apakah panggilan ke aplikasi kerja bisa berdering.</string>
+    <string name="fn_call_hero_again">Periksa lagi</string>
+    <string name="fn_call_status_fine">%1$s bisa berdering</string>
+    <string name="fn_call_status_failed">Pemeriksaan tidak berhasil</string>
+    <plurals name="fn_call_status_problems">
+        <item quantity="other">%2$d masalah pada %1$s</item>
+    </plurals>
+    <plurals name="fn_call_status_ok_n">
+        <item quantity="other">%d pemeriksaan lolos</item>
+    </plurals>
+</resources>

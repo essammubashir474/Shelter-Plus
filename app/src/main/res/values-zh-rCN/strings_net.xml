@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus，功能组「网络」（FeatNet） -->
+<resources>
+    <!-- 页面 -->
+    <string name="netx_title">更多网络控制</string>
+    <string name="netx_entry_desc">仅限 Wi-Fi 的应用、过滤列表、加密 DNS、安全搜索、VPN 例外、Android 网络日志，以及工作应用能看到什么</string>
+    <string name="netx_intro">更好地控制工作应用如何上网。这里的一切都只留在这部手机上：只有当你点按写明要联网的按钮时，Shelter 才会联网。</string>
+    <string name="netx_needs_android">需要 Android %1$d 或更高版本。</string>
+    <string name="netx_needs_filter">过滤列表、加密 DNS 和安全搜索都依靠广告和跟踪器过滤工作，而它目前是关闭的。当你选择其中某项设置时，Shelter 会提议开启它。</string>
+    <string name="netx_filter_off">广告和跟踪器过滤已关闭</string>
+    <string name="netx_filter_off_desc">点按即可开启。过滤列表、加密 DNS 和安全搜索都依靠它工作。</string>
+    <string name="netx_filter_lists_summary">拦截你所选列表中的域名：%1$s</string>
+    <string name="netx_kids_locked">儿童模式已开启。只有机主才能放宽这项保护：请在 Shelter 中更改，它会要求验证屏幕锁。</string>
+
+    <!-- 仅限 Wi-Fi -->
+    <string name="netx_wifi">仅限 Wi-Fi</string>
+    <string name="netx_wifi_apps">只能使用 Wi-Fi 的应用</string>
+    <string name="netx_wifi_apps_desc">还没有。所选应用将无法再使用移动数据。</string>
+    <string name="netx_wifi_note">这是 Android 自己的开关，所以不需要 VPN。所选应用无法使用移动数据或按流量计费的 Wi-Fi（例如其他手机的热点），即使在打开时也不行。它们会在普通 Wi-Fi 下更新和同步。</string>
+    <string name="netx_wifi_failed">Android 拒绝了这些应用：%1$s</string>
+
+    <!-- 过滤列表 -->
+    <string name="netx_lists">过滤列表</string>
+    <string name="netx_lists_choose">选择列表</string>
+    <string name="netx_lists_summary">%1$s。共约 %2$d 个域名。</string>
+    <string name="netx_lists_none">未选择列表：过滤只会拦截你自己拦截的域名。</string>
+    <string name="netx_lists_not_yet">（尚未下载）</string>
+    <string name="netx_lists_about_count">（约 %1$d 个域名）</string>
+    <string name="netx_lists_update">下载列表</string>
+    <string name="netx_lists_update_desc">获取所选列表的最新版本</string>
+    <string name="netx_lists_updating">正在下载…</string>
+    <string name="netx_lists_missing">部分所选列表还不在手机上。点按即可下载。</string>
+    <string name="netx_lists_last">上次下载：%1$s。点按可重新获取。</string>
+    <string name="netx_lists_error">上次出现的问题：%1$s</string>
+    <string name="netx_lists_auto">每周更新</string>
+    <string name="netx_lists_auto_desc">每周获取一次新版本，仅在连接 Wi-Fi 或其他不按流量计费的网络时</string>
+    <string name="netx_lists_download">下载</string>
+    <plurals name="netx_lists_download_confirm">
+        <item quantity="other">Shelter 会从 %2$s 下载 %1$d 个列表。只获取列表，不会发送任何关于你的信息。</item>
+    </plurals>
+    <string name="netx_lists_download_size">大约 %1$d 个域名。</string>
+    <string name="netx_lists_started">正在下载。列表准备好后，Shelter 会通知你。</string>
+    <string name="netx_lists_running">已经有下载正在进行。</string>
+    <string name="netx_lists_none_chosen">所选列表都不需要下载。</string>
+    <string name="netx_lists_too_big">这个列表太大，过滤器用不了</string>
+    <string name="netx_lists_empty">列表是空的</string>
+    <string name="netx_lists_done_title">过滤列表已准备好</string>
+    <plurals name="netx_lists_done_desc">
+        <item quantity="other">已下载 %1$d 个列表。过滤器现在开始使用它们。</item>
+    </plurals>
+    <string name="netx_lists_failed_title">部分过滤列表无法下载</string>
+
+    <string name="netx_list_stevenblack">StevenBlack（内置）</string>
+    <string name="netx_list_stevenblack_desc">广告和恶意软件。随 Shelter 内置，无需下载。</string>
+    <string name="netx_list_hagezi_light">HaGeZi Light</string>
+    <string name="netx_list_hagezi_light_desc">基础：广告、跟踪、恶意软件。很少导致问题。</string>
+    <string name="netx_list_hagezi_multi">HaGeZi Normal</string>
+    <string name="netx_list_hagezi_multi_desc">更多跟踪器和广告，仍然比较宽松。</string>
+    <string name="netx_list_hagezi_pro">HaGeZi Pro</string>
+    <string name="netx_list_hagezi_pro_desc">广泛拦截广告、跟踪和遥测。常见的选择。</string>
+    <string name="netx_list_hagezi_proplus">HaGeZi Pro++</string>
+    <string name="netx_list_hagezi_proplus_desc">严格。部分网站和应用可能无法正常工作。</string>
+    <string name="netx_list_hagezi_tif">HaGeZi 威胁情报（mini）</string>
+    <string name="netx_list_hagezi_tif_desc">钓鱼、诈骗和恶意软件。</string>
+    <string name="netx_list_hagezi_fake">HaGeZi Fake</string>
+    <string name="netx_list_hagezi_fake_desc">虚假商店和诈骗网站。</string>
+    <string name="netx_list_hagezi_popup">HaGeZi 弹窗广告</string>
+    <string name="netx_list_hagezi_popup_desc">弹窗和重定向广告。</string>
+    <string name="netx_list_hagezi_doh">HaGeZi 加密 DNS 服务器</string>
+    <string name="netx_list_hagezi_doh_desc">防止工作应用用自己的加密 DNS 绕过过滤。</string>
+    <string name="netx_list_hagezi_nsfw">HaGeZi 成人内容</string>
+    <string name="netx_list_hagezi_nsfw_desc">成人网站。</string>
+    <string name="netx_list_oisd_small">OISD small</string>
+    <string name="netx_list_oisd_small_desc">主要是广告。很少导致问题。</string>
+    <string name="netx_list_oisd_big">OISD big</string>
+    <string name="netx_list_oisd_big_desc">广告、跟踪、恶意软件和钓鱼。</string>
+    <string name="netx_list_oisd_nsfw_small">OISD 成人内容（small）</string>
+    <string name="netx_list_oisd_nsfw_small_desc">访问量最高的那些成人网站。</string>
+
+    <!-- 加密 DNS -->
+    <string name="netx_dns">加密 DNS</string>
+    <string name="netx_dns_server">工作应用的 DNS 服务器</string>
+    <string name="netx_dns_off">使用你所在网络的 DNS，和以前一样。点按可为工作应用单独选择加密 DNS 服务器。</string>
+    <string name="netx_dns_using">%1$s，已加密（DNS over HTTPS）。个人应用继续使用它们自己的 DNS。</string>
+    <string name="netx_dns_using_tls">%1$s，已加密（DNS over TLS）。个人应用继续使用它们自己的 DNS。</string>
+    <string name="netx_dns_choice_off">你所在网络的 DNS（和以前一样）</string>
+    <string name="netx_dns_choice_nextdns">NextDNS（你自己的配置）…</string>
+    <string name="netx_dns_choice_custom">其他地址…</string>
+    <string name="netx_dns_nextdns_hint">配置 ID，例如 abc123</string>
+    <string name="netx_dns_nextdns_bad">这看起来不像 NextDNS 配置 ID：只能包含字母和数字。</string>
+    <string name="netx_dns_custom_bad">地址必须以 https:// 开头，并包含服务器名称。</string>
+    <string name="netx_dns_custom_confirm">工作应用查询的每个域名都会发送到 %1$s。请只使用你信任的服务器。</string>
+    <string name="netx_dns_use">使用</string>
+    <string name="netx_dns_strict">绝不回退到未加密的 DNS</string>
+    <string name="netx_dns_strict_desc">如果无法连接加密服务器，查询会直接失败，而不是改用你所在网络的 DNS</string>
+    <string name="netx_dns_stats">自上次更改以来：已应答 %1$d 次查询，失败 %2$d 次。</string>
+    <string name="netx_dns_last_error">上次出现的问题：%1$s</string>
+    <string name="netx_dns_error_http2">服务器只接受 HTTP/2，而 Shelter 在这里无法使用它</string>
+    <string name="netx_dns_error_address">地址有误：%1$s</string>
+    <string name="netx_dns_error_cert">服务器的证书不属于 %1$s</string>
+    <string name="netx_dns_quad9">瑞士非营利组织，拦截已知恶意网站</string>
+    <string name="netx_dns_mullvad">无日志，不过滤</string>
+    <string name="netx_dns_mullvad_adblock">无日志，拦截广告和跟踪器</string>
+    <string name="netx_dns_cloudflare">速度快，不过滤</string>
+    <string name="netx_dns_cloudflare_family">拦截恶意软件和成人网站</string>
+    <string name="netx_dns_google">不过滤</string>
+    <string name="netx_dns_adguard">拦截广告和跟踪器</string>
+    <string name="netx_dns_adguard_family">拦截广告、跟踪器和成人网站，强制安全搜索</string>
+    <string name="netx_dns_cleanbrowsing">拦截成人网站，强制安全搜索</string>
+
+    <!-- 安全搜索 -->
+    <string name="netx_safe">安全搜索和家庭过滤</string>
+    <string name="netx_safe_mode">安全搜索</string>
+    <string name="netx_safe_off">关闭</string>
+    <string name="netx_safe_always">始终开启</string>
+    <string name="netx_safe_kids">仅在儿童模式开启时</string>
+    <string name="netx_safe_active">目前已生效</string>
+    <string name="netx_safe_inactive">目前未生效（没有开启儿童模式）</string>
+    <string name="netx_safe_paused">目前未生效：过滤器没有运行（例如应用被断网时，它会暂停）</string>
+    <string name="netx_safe_off_confirm">工作应用中的搜索结果和视频将不再被过滤。</string>
+    <string name="netx_safe_off_yes">关闭</string>
+    <string name="netx_safe_youtube">YouTube</string>
+    <string name="netx_safe_yt_strict">严格的受限模式</string>
+    <string name="netx_safe_yt_moderate">适度的受限模式</string>
+    <string name="netx_safe_yt_off">不受限</string>
+    <string name="netx_safe_adult">同时拦截成人网站</string>
+    <string name="netx_safe_adult_desc">将 HaGeZi 成人内容列表加入过滤器（开启时下载）。关闭后会移除所有成人内容列表。</string>
+    <string name="netx_safe_note">在工作资料的浏览器和应用中，对 Google、Bing 和 DuckDuckGo 强制开启安全搜索，对 YouTube 强制开启受限模式：方法是用这些服务商自己的安全地址来应答它们的域名。应用已经记住的应答可能要过几分钟才会改变。使用自带加密 DNS 的浏览器可以绕过它：「加密 DNS 服务器」过滤列表能阻止这种情况。</string>
+    <string name="netx_log_safe">安全搜索：已发送到 %1$s</string>
+
+    <!-- VPN 屏蔽的例外 -->
+    <string name="netx_exc">「屏蔽未使用 VPN 的所有连接」的例外</string>
+    <string name="netx_exc_no_vpn">工作资料没有始终开启的 VPN 应用。请先在「网络与广告」页面中设置一个。</string>
+    <string name="netx_exc_shelter_vpn">Shelter 自己的过滤或断网功能占用了工作资料的 VPN 位置。它从不屏蔽无 VPN 的连接，所以没有应用需要例外。要使用例外，请在「网络与广告」页面中把某个 VPN 应用设为始终开启的 VPN。</string>
+    <string name="netx_exc_no_vpn_desc">需要把一个 VPN 应用设为工作资料的始终开启的 VPN（「网络与广告」页面的 VPN 部分）。之后，即使 VPN 断开，所选应用也能访问互联网，其他应用仍然被屏蔽。</string>
+    <string name="netx_exc_state_lockdown">%1$s 是始终开启的 VPN，并且已屏蔽无 VPN 的连接：没有它，工作应用就无法上网。你在这里选择的应用可以绕过它。</string>
+    <string name="netx_exc_state_no_lockdown">%1$s 是始终开启的 VPN，但没有屏蔽无 VPN 的连接。在这里选择应用也会开启屏蔽，这样 VPN 断开时，其他所有应用都会被阻止。</string>
+    <string name="netx_exc_apps">无需 VPN 即可联网的应用</string>
+    <string name="netx_exc_apps_desc">无。适用于家用摄像头应用、酒店 Wi-Fi 登录，或拒绝 VPN 的银行应用。</string>
+    <string name="netx_exc_confirm">每当 %2$s 未连接时，%1$s 都会直接访问互联网，不受它的保护。</string>
+    <string name="netx_exc_confirm_lockdown">将开启屏蔽无 VPN 的连接：VPN 断开时，其他所有工作应用都会被阻止。</string>
+    <string name="netx_exc_allow">允许</string>
+    <string name="netx_exc_again">重新允许你的应用</string>
+    <string name="netx_exc_again_desc">不再被允许：%1$s。关闭屏蔽无 VPN 的连接时，Android 会忘记这些应用；设置 VPN 时已冻结的应用也会被漏掉。</string>
+    <string name="netx_exc_needs_lockdown">例外只在开启屏蔽无 VPN 的连接时有效。请同时发送 lockdown=true。</string>
+
+    <!-- Android 的网络日志 -->
+    <string name="netx_activity">保留你的 VPN 的网络日志</string>
+    <string name="netx_activity_on">记录工作应用连接了哪些服务器</string>
+    <string name="netx_activity_on_desc">Android 自己记录查询的域名和连接的服务器。不需要 VPN，所以你的 VPN 应用可以保留。</string>
+    <string name="netx_activity_confirm">Android 会记录工作应用查询的每个域名和连接的每个服务器，并大约每一个半小时把记录交给 Shelter。Shelter 只在这部手机上保存最新的 3000 条记录。\n\n开启期间，工作资料的快捷设置可能会显示你的组织可以查看其网络流量：这个组织就是你自己。</string>
+    <string name="netx_activity_start">开始记录</string>
+    <string name="netx_activity_open">打开日志</string>
+    <plurals name="netx_activity_count">
+        <item quantity="other">已保存 %1$d 条记录</item>
+    </plurals>
+    <plurals name="netx_activity_new">
+        <item quantity="other">%1$d 条新记录</item>
+    </plurals>
+    <string name="netx_activity_title">网络日志</string>
+    <string name="netx_activity_intro">由 Android 记录的工作应用查询过的域名和连接过的服务器。Android 分批交出记录，大约每一个半小时一次，所以最近几分钟的记录还不在这里。</string>
+    <string name="netx_activity_status_on">正在记录。</string>
+    <string name="netx_activity_status_off">记录已关闭。</string>
+    <string name="netx_activity_fetching">正在获取新记录…</string>
+    <string name="netx_activity_fetched">上次获取：%1$s</string>
+    <string name="netx_activity_never">还没有获取过。</string>
+    <string name="netx_activity_fetch">获取新记录</string>
+    <string name="netx_activity_fetch_desc">向 Android 索取已准备好的批次</string>
+    <string name="netx_activity_by_app">按应用</string>
+    <string name="netx_activity_all_apps">显示所有应用</string>
+    <string name="netx_activity_only_this">仅此应用</string>
+    <plurals name="netx_activity_lookups">
+        <item quantity="other">%1$d 次查询</item>
+    </plurals>
+    <plurals name="netx_activity_connections">
+        <item quantity="other">%1$d 次连接</item>
+    </plurals>
+    <string name="netx_activity_latest">最新</string>
+    <string name="netx_activity_kind_dns">已查询</string>
+    <string name="netx_activity_kind_dns_none">已查询，无应答</string>
+    <string name="netx_activity_kind_connect">已连接</string>
+    <string name="netx_activity_empty">还没有记录。工作应用联网后约一个半小时内，Android 会交出第一批记录。</string>
+    <string name="netx_activity_manage">管理</string>
+    <string name="netx_activity_clear">清除日志</string>
+    <string name="netx_activity_clear_desc">删除所有已保存的记录</string>
+    <string name="netx_activity_clear_confirm">所有已保存的记录都将被删除，删除后无法恢复。</string>
+
+    <!-- 工作应用能看到什么 -->
+    <string name="netx_see">工作应用能看到什么</string>
+    <string name="netx_see_check">检查网络</string>
+    <string name="netx_see_check_desc">工作应用和个人应用各自看到的 VPN、DNS 服务器和网络。不会发送任何信息。</string>
+    <string name="netx_see_ip">查询公网 IP 地址</string>
+    <string name="netx_see_ip_desc">服务器看到的工作应用和个人应用的地址和国家/地区。需要询问互联网上的服务器。</string>
+    <string name="netx_see_ip_confirm">Shelter 会从工作资料和个人这边各询问一次 ifconfig.co（如果失败，则询问 am.i.mullvad.net）。这些服务器会看到你的公网 IP 地址，就像每个网站都能看到一样；不会发送其他任何信息。</string>
+    <string name="netx_see_ip_go">查询</string>
+    <string name="netx_see_ip_asking">正在询问…</string>
+    <string name="netx_see_ip_failed">无法查到公网 IP 地址（%1$s）</string>
+    <string name="netx_see_ip_same">工作应用和个人应用显示为同一个地址。</string>
+    <string name="netx_see_ip_different">工作应用和个人应用显示为不同的地址。</string>
+    <string name="netx_see_ip_server">由 %1$s 应答。</string>
+    <string name="netx_see_work">工作应用</string>
+    <string name="netx_see_personal">个人应用</string>
+    <string name="netx_see_network">网络：%1$s</string>
+    <string name="netx_see_wifi">Wi-Fi</string>
+    <string name="netx_see_mobile">移动数据</string>
+    <string name="netx_see_ethernet">以太网</string>
+    <string name="netx_see_offline">未连接</string>
+    <string name="netx_see_other">其他</string>
+    <string name="netx_see_metered">按流量计费</string>
+    <string name="netx_see_roaming">漫游</string>
+    <string name="netx_see_vpn_no">VPN：无</string>
+    <string name="netx_see_vpn_yes">VPN：有</string>
+    <string name="netx_see_vpn_app">VPN：有，%1$s</string>
+    <string name="netx_see_vpn_shelter">VPN：有，Shelter 自己的（过滤或断网）</string>
+    <string name="netx_see_lockdown">（已屏蔽无 VPN 的连接）</string>
+    <string name="netx_see_dns">DNS 服务器：%1$s</string>
+    <string name="netx_see_dns_filter_network">（Shelter 的过滤器，向你所在网络的 DNS 查询）</string>
+    <string name="netx_see_dns_filter_doh">（Shelter 的过滤器，以加密方式向 %1$s 查询）</string>
+    <string name="netx_see_private_dns">私人 DNS：%1$s</string>
+    <string name="netx_see_private_dns_auto">私人 DNS：自动，正在使用</string>
+    <string name="netx_see_proxy">代理：%1$s</string>
+    <string name="netx_see_interfaces">任何应用都能列出的类似 VPN 的网络接口：%1$s</string>
+    <string name="netx_see_none">无</string>
+    <string name="netx_see_unknown">未知</string>
+    <string name="netx_see_safe_on">安全搜索：已生效</string>
+    <string name="netx_see_safe_off">安全搜索：已选择，但目前未生效</string>
+    <string name="netx_see_last_ip">上次的公网 IP 地址：%1$s（%2$s）</string>
+    <string name="netx_see_hint_shelter">Shelter 的过滤器占用了工作资料的 VPN 位置，所以在工作应用看来，网络就像一个 VPN。如果某个工作应用在有 VPN 时拒绝运行，请关闭过滤器，改用本页的「保留你的 VPN 的网络日志」：它不需要 VPN。</string>
+    <string name="netx_see_hint_interfaces">工作应用没有使用 VPN，但任何应用都能看到手机上存在一个 VPN 接口（%1$s），例如来自个人资料中的 VPN。查找它的应用能知道某处开着 VPN，尽管它们自己的流量并不经过它。</string>
+
+    <!-- Plus 标签页的「网络与广告」卡片 -->
+    <string name="net_lead">拦截广告和跟踪器，或让工作应用断网。</string>
+    <string name="net_status_filter_on">广告过滤：开启</string>
+    <string name="net_status_filter_off">广告过滤：关闭</string>
+    <string name="net_status_blocked_all">所有工作应用已断网</string>
+    <string name="netplus_category_short">广告和跟踪器</string>
+    <string name="netplus_filter_short">拦截广告和跟踪器</string>
+    <string name="netplus_filter_desc_short">约 8 万个广告、跟踪和恶意软件网站将无法访问</string>
+    <string name="netplus_soft_cutoff_short">对断网应用继续过滤</string>
+    <string name="netplus_soft_cutoff_desc_short">过滤器继续运行，但断网应用的拦截会变弱</string>
+    <string name="netplus_schedule_desc_short">所选应用在两个时间点之间断网，例如夜间</string>
+    <string name="netx_entry_desc_short">仅限 Wi-Fi、过滤列表、安全搜索、加密 DNS 等</string>
+    <string name="net_block_all_short">切断所有工作应用的网络</string>
+    <string name="net_block_all_desc_short">在你关闭此项之前，所有工作应用都无法联网</string>
+    <string name="net_block_apps_short">禁止部分应用联网</string>
+    <string name="net_block_apps_desc_short">只有你选择的应用会断网</string>
+    <string name="network_always_on_vpn_short">工作应用的始终开启的 VPN</string>
+    <string name="vpn_helper_short">为工作应用设置我的 VPN</string>
+    <string name="vpn_helper_desc_short">把你的 VPN 应用带到工作资料中，并让它保持开启</string>
+
+    <!-- 工作资料设置的安全页面 -->
+    <string name="security_more_lock">更多锁定选项</string>
+    <string name="security_more_lock_desc">更快锁定工作应用，或暂停它们</string>
+
+    <!-- 更多网络控制 -->
+    <string name="netx_lead">精细控制工作应用如何上网。</string>
+    <string name="netx_exc_short">无需 VPN 即可联网的应用</string>
+    <string name="netx_exc_status_no_vpn">需要始终开启的 VPN 应用</string>
+    <string name="netx_exc_status_shelter">Shelter 占用 VPN 位置时不可用</string>
+    <string name="netx_filter_off_desc_short">过滤列表、加密 DNS 和安全搜索都依靠它工作</string>
+    <string name="netx_lists_auto_desc_short">每周一次，仅在 Wi-Fi 或其他不按流量计费的网络下</string>
+    <string name="netx_dns_strict_short">绝不使用未加密的 DNS</string>
+    <string name="netx_dns_strict_desc_short">加密服务器不可用时，查询会失败</string>
+    <string name="netx_activity_on_short">记录工作应用访问的服务器</string>
+    <string name="netx_activity_on_desc_short">Android 自己的日志。不需要 VPN，所以你的 VPN 可以保留</string>
+    <string name="netx_safe_adult_desc_short">将 HaGeZi 成人内容列表加入过滤器</string>
+    <string name="netx_see_check_desc_short">工作应用和个人应用看到的 VPN、DNS 和网络</string>
+    <string name="netx_see_ip_desc_short">服务器看到的地址。需要询问互联网上的服务器</string>
+
+    <!-- 网络日志（Android 自己的） -->
+    <string name="netx_activity_lead">你的工作应用与哪些服务器通信过。</string>
+    <string name="netx_activity_status_on_short">正在记录</string>
+    <string name="netx_activity_status_off_short">记录已关闭</string>
+
+    <!-- 过滤器看到了什么 -->
+    <string name="netlog_state_blocked">已拦截</string>
+    <string name="netlog_state_allowed">已放行</string>
+    <plurals name="netlog_exceptions_status_n">
+        <item quantity="other">%d 个例外</item>
+    </plurals>
+</resources>

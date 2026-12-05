@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus، ہنگامی حالات (Urdu) -->
+<resources>
+    <string name="safety_intro">ان لمحوں کے لیے جب آپ کا فون کسی اور کے ہاتھ میں ہو: سرحد پر، احتجاج میں یا چیک پوسٹ پر، مرمت کی دکان پر، یا چوری ہونے کے بعد۔ یہاں سب کچھ آپ کے فون پر ہی ہوتا ہے؛ کچھ بھی کہیں نہیں بھیجا جاتا۔</string>
+    <string name="safety_lead">اس وقت کے لیے تیار رہیں جب آپ کا فون کسی اور کے ہاتھ میں ہو۔</string>
+    <plurals name="safety_status_hidden">
+        <item quantity="one">%d ایپ چھپی ہوئی ہے</item>
+        <item quantity="other">%d ایپس چھپی ہوئی ہیں</item>
+    </plurals>
+    <string name="safety_status_border">سرحدی موڈ آن ہے</string>
+    <string name="safety_status_repair">مرمت موڈ آن ہے</string>
+    <plurals name="safety_status_ready">
+        <item quantity="one">تیار · آپ کی ہنگامی فہرست میں %d ایپ</item>
+        <item quantity="other">تیار · آپ کی ہنگامی فہرست میں %d ایپس</item>
+    </plurals>
+    <string name="safety_hero_back">واپس لائیں</string>
+    <string name="safety_hero_end">ختم کریں</string>
+    <string name="safety_hero_hide">ایپس چھپائیں</string>
+    <string name="safety_on_since">%1$s سے آن</string>
+    <string name="safety_status_deletes">دفتری پروفائل حذف کر دیتا ہے</string>
+    <string name="safety_off">بند</string>
+    <string name="safety_days">%1$d دن</string>
+    <string name="safety_working">ایک لمحہ…</string>
+    <string name="safety_back_count">واپس آنے والی ایپس: %1$d</string>
+
+    <!-- ہنگامی حالت میں کرنے کی تین چیزیں -->
+    <string name="safety_emergency">ہنگامی حالت میں</string>
+
+    <!-- ہنگامی حالت کے بعد -->
+    <string name="safety_hidden_now">ابھی چھپی ہوئی</string>
+    <string name="safety_hidden_now_title">ہنگامی حالت میں چھپائی گئی ایپس: %1$d</string>
+    <plurals name="safety_hidden_now_n">
+        <item quantity="one">ہنگامی حالت میں %d ایپ چھپ گئی</item>
+        <item quantity="other">ہنگامی حالت میں %d ایپس چھپ گئیں</item>
+    </plurals>
+    <string name="safety_hidden_by">چھپائی گئیں، وجہ: %1$s (%2$s)</string>
+    <string name="safety_hidden_back">ایپس واپس لائیں</string>
+    <string name="safety_hidden_back_desc">%1$d ایپس دوبارہ غیر منجمد کرنے کے لیے ٹیپ کریں</string>
+    <string name="safety_hidden_back_short">محفوظ ہونے پر چھپی ہوئی ایپس غیر منجمد کرتا ہے</string>
+    <string name="safety_hidden_back_confirm">یہ ایپس دوبارہ غیر منجمد کریں؟\n\n%1$s</string>
+
+    <!-- آپ کی ہنگامی فہرست -->
+    <string name="safety_apps">آپ کی ہنگامی فہرست</string>
+    <string name="safety_apps_title">ہنگامی حالت میں چھپانے والی ایپس</string>
+    <string name="safety_apps_all">آپ کی تمام دفتری ایپس</string>
+    <string name="safety_apps_choose">صرف میری چنی ہوئی ایپس</string>
+    <string name="safety_apps_desc">سرحدی موڈ، ہنگامی بٹن، چوری کے اشارے، دباؤ کا کوڈ اور مرمت موڈ یہ ایپس منجمد کرتے ہیں۔ منجمد ایپس لانچر سے غائب ہو جاتی ہیں اور غیر منجمد ہونے تک نہیں چل سکتیں۔ جس کی بورڈ سے آپ لکھتے ہیں وہ کبھی منجمد نہیں ہوتا۔</string>
+
+    <!-- سرحدی اور احتجاجی موڈ -->
+    <string name="safety_border">سرحدی اور احتجاجی موڈ</string>
+    <string name="safety_border_start">سرحدی موڈ شروع کریں</string>
+    <string name="safety_border_start_desc">سرحد، احتجاج یا چیک پوسٹ سے پہلے ایک ٹیپ</string>
+    <string name="safety_border_go">شروع کریں</string>
+    <string name="safety_border_confirm">سرحدی موڈ یہ کرے گا:\n\n• فون کی لاک اسکرین اور دفتری پروفائل دونوں کے لیے فنگر پرنٹ، چہرہ اور Smart Lock بند کرے گا\n• ایک منٹ استعمال نہ ہونے پر دوبارہ PIN مانگے گا\n• لاک اسکرین پر دفتری اطلاعات کا مواد چھپائے گا\n• آپ کی ہنگامی فہرست کی ایپس منجمد کرے گا\n• دفتری پروفائل لاک کرے گا، تاکہ PIN ڈالنے تک اس کا ڈیٹا انکرپٹ رہے\n\nاگر فون اور دفتری پروفائل کا ایک ہی لاک ہے تو فون فوراً لاک ہو جائے گا۔ سرحدی موڈ ختم کرنے پر سب کچھ پہلے جیسا ہو جاتا ہے۔</string>
+    <string name="safety_border_started">سرحدی موڈ آن ہے۔ چھپائی گئی ایپس: %1$d۔\n\nفون اب لاک ہوگا۔ اسے اپنے PIN سے ان لاک کریں: جب تک آپ یہاں سرحدی موڈ ختم نہ کریں، فنگر پرنٹ اور چہرہ بند رہیں گے۔</string>
+    <string name="safety_border_partly">اس فون پر ممکن نہیں: %1$s</string>
+    <string name="safety_border_on">سرحدی موڈ آن ہے (%1$s سے)</string>
+    <string name="safety_border_end">سرحدی موڈ ختم کریں</string>
+    <string name="safety_border_end_desc">ختم کرنے کے لیے ٹیپ کریں: فنگر پرنٹ، چہرہ اور چھپی ہوئی ایپس واپس آ جائیں گی</string>
+    <string name="safety_border_end_confirm">فنگر پرنٹ، چہرہ اور Smart Lock، لاک کے اوقات اور لاک اسکرین کی اطلاعات پہلے جیسی ہو جائیں گی، اور سرحدی موڈ کی منجمد کی ہوئی ایپس غیر منجمد ہو جائیں گی۔</string>
+    <string name="safety_border_desc">احتجاج اور سرحد پار کرنے کے لیے EFF کا مشورہ: انگلی یا چہرہ زبردستی لگوایا جا سکتا ہے، دماغ میں رکھا PIN نہیں۔ سرحدی موڈ ایک ٹیپ میں پورے فون کے لیے یہی کرتا ہے، اور ایک ٹیپ میں سب واپس کر دیتا ہے۔</string>
+
+    <!-- ہنگامی بٹن -->
+    <string name="safety_panic">ہنگامی بٹن</string>
+    <string name="safety_panic_now">ابھی ایپس چھپائیں اور لاک کریں</string>
+    <string name="safety_panic_now_desc">وہی جو کسی دوسری ایپ کا پینک سگنل کرتا ہے</string>
+    <string name="safety_panic_now_desc_short">آپ کی ہنگامی فہرست منجمد اور دفتری ایپس لاک کرتا ہے</string>
+    <string name="safety_panic_now_confirm">آپ کی ہنگامی فہرست کی ایپس منجمد کریں اور دفتری ایپس لاک کریں؟ آپ انہیں اس صفحے پر واپس لا سکتے ہیں۔</string>
+    <string name="safety_panic_now_go">چھپائیں اور لاک کریں</string>
+    <string name="safety_panic_apps">پینک ایپس</string>
+    <string name="safety_panic_apps_none">کوئی جڑی ہوئی نہیں۔ Ripple یا کسی اور پینک ایپ (PanicKit) میں Shelter کو ٹرگر کی جانے والی ایپ کے طور پر چنیں۔</string>
+    <string name="safety_panic_apps_none_short">ابھی کوئی نہیں۔ Ripple جیسی پینک ایپ میں Shelter چنیں۔</string>
+    <string name="safety_panic_apps_connected">جڑی ہوئی: %1$s۔ اسے الگ کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="safety_panic_apps_connected_short">جڑی ہوئی: %1$s</string>
+    <string name="safety_panic_status_none">کوئی پینک ایپ جڑی ہوئی نہیں</string>
+    <string name="safety_panic_disconnect">الگ کریں</string>
+    <string name="safety_panic_disconnect_confirm">اس کے بعد %1$s سے Shelter ٹرگر نہیں ہو سکے گا۔</string>
+    <string name="safety_panic_response">پینک ایپ کا سگنل کیا کرتا ہے</string>
+    <string name="safety_panic_response_lock">دفتری پروفائل لاک کریں</string>
+    <string name="safety_panic_response_freeze">ایپس چھپائیں اور لاک کریں</string>
+    <string name="safety_panic_response_wipe">دفتری پروفائل حذف کریں</string>
+    <string name="safety_panic_response_lock_tile">لاک کریں</string>
+    <string name="safety_panic_response_freeze_tile">چھپا کر لاک</string>
+    <string name="safety_panic_response_wipe_tile">سب حذف کریں</string>
+    <string name="safety_panic_connect_title">پینک ایپ جوڑیں؟</string>
+    <string name="safety_panic_connect_text">ایپ %1$s، Shelter کو ٹرگر کرنا چاہتی ہے۔ جب اس کا پینک بٹن دبایا جائے گا تو Shelter یہ کرے گا: %2$s۔\n\nصرف اسی ایپ کی بات مانی جائے گی۔ آپ اسے Shelter Plus، ہنگامی حالات میں بدل یا واپس لے سکتے ہیں۔</string>
+    <string name="safety_panic_connect_yes">جوڑیں</string>
+    <string name="safety_panic_desc">آٹومیشن ایپس (MacroDroid، Tasker) بھی یہی بٹن دبا سکتی ہیں، مثلاً ہوم اسکرین کے کسی شارٹ کٹ سے یا بٹن دبانے کے کسی پیٹرن سے۔ کمانڈ مینو میں “اس صفحے کی آٹومیشن” میں ہے۔</string>
+
+    <!-- پروفائل حذف کرنا -->
+    <string name="safety_wipe_title">دفتری پروفائل حذف کریں؟</string>
+    <string name="safety_wipe_yes">ہاں، سب کچھ حذف کریں</string>
+    <string name="safety_wipe_panic_confirm">جب جڑی ہوئی پینک ایپ اپنا سگنل بھیجے گی تو دفتری پروفائل اور اس میں موجود سب کچھ (ایپس، ان کا ڈیٹا، تصاویر اور فائلیں) بغیر کچھ پوچھے فوراً حذف ہو جائے گا۔ اسے کالعدم نہیں کیا جا سکتا۔</string>
+    <string name="safety_wipe_duress_confirm">جب دباؤ کا کوڈ ڈالا جائے گا تو دفتری پروفائل اور اس میں موجود سب کچھ (ایپس، ان کا ڈیٹا، تصاویر اور فائلیں) بغیر کچھ پوچھے فوراً حذف ہو جائے گا۔ اسے کالعدم نہیں کیا جا سکتا۔</string>
+    <string name="safety_wipe_deadman_confirm">اگر فون %1$d دن تک ان لاک نہ ہوا تو دفتری پروفائل اور اس میں موجود سب کچھ حذف ہو جائے گا۔ Shelter ایک دن پہلے خبردار کرتا ہے۔ اسے کالعدم نہیں کیا جا سکتا۔</string>
+
+    <!-- چوری اور ضبطی -->
+    <string name="safety_theft">چوری اور ضبطی</string>
+    <string name="safety_theft_intro">جب فون لاک ہو، تو Shelter ان نشانیوں پر نظر رکھتا ہے کہ فون کسی اور کے پاس ہے۔ پھر وہ آپ کی ہنگامی فہرست کی ایپس چھپا دیتا ہے، دفتری پروفائل لاک کر دیتا ہے، اور اگلی بار ان لاک کرنے پر آپ کو بتاتا ہے۔</string>
+    <string name="safety_theft_sim">جب SIM کارڈ نکالا جائے</string>
+    <string name="safety_theft_sim_desc">یا کسی دوسرے نیٹ ورک کے کارڈ سے بدلا جائے</string>
+    <string name="safety_theft_airplane">جب ہوائی جہاز وضع آن ہو</string>
+    <string name="safety_theft_airplane_desc">چور سب سے پہلے یہی کرتے ہیں، تاکہ فون ڈھونڈا نہ جا سکے</string>
+    <string name="safety_theft_usb">جب کمپیوٹر جوڑا جائے</string>
+    <string name="safety_theft_usb_desc">کمپیوٹر یا ڈیٹا پڑھنے والے آلے سے USB کیبل۔ دیوار والا چارجر نہیں گنا جاتا۔</string>
+    <string name="safety_theft_usb_desc_short">کمپیوٹر سے کیبل۔ دیوار والا چارجر نہیں گنا جاتا۔</string>
+    <string name="safety_theft_unlocks">بہت زیادہ غلط ان لاک</string>
+    <string name="safety_theft_unlocks_n">%1$d غلط کوششوں کے بعد</string>
+    <string name="safety_theft_desc">غلط ان لاک کے سوا، یہ سب صرف تب کام کرتا ہے جب لاک اسکرین سامنے ہو۔ غلط ان لاک لگاتار گنے جاتے ہیں: درمیان میں ایک ان لاک، یا ایک گھنٹہ کوئی غلط کوشش نہ ہونا، گنتی پھر سے شروع کر دیتا ہے۔ نظر رکھنے کے لیے دفتری پروفائل میں Shelter کا بیک گراؤنڈ مددگار چاہیے (وہ وہاں ایک اطلاع دکھاتا ہے)۔ جو فون بیٹری بچانے کے لیے ایپس بند کر دیتے ہیں، ان پر Shelter کو بیک گراؤنڈ میں چلنے کی اجازت دیں۔</string>
+    <string name="safety_reason_sim">SIM کارڈ کا نکالا جانا</string>
+    <string name="safety_reason_airplane">لاک کے دوران ہوائی جہاز وضع کا آن ہونا</string>
+    <string name="safety_reason_usb">لاک کے دوران کمپیوٹر کا جڑنا</string>
+    <string name="safety_reason_unlocks">بہت زیادہ غلط ان لاک</string>
+    <string name="safety_reason_deadman">کئی دن تک ان لاک نہ ہونا</string>
+    <string name="safety_reason_duress">دباؤ کا کوڈ</string>
+    <string name="safety_reason_panic">ہنگامی بٹن</string>
+    <string name="safety_reason_panicapp">پینک ایپ کا سگنل</string>
+    <string name="safety_reaction_notice_title">آپ کی دفتری ایپس Shelter نے چھپا دیں</string>
+    <string name="safety_reaction_notice_text">وجہ: %1$s (%2$s)۔ %3$d ایپس منجمد کی گئیں اور دفتری پروفائل لاک کر دی گئی۔ انہیں Shelter Plus، ہنگامی حالات میں واپس لائیں۔</string>
+
+    <!-- گھس بیٹھیے کا الرٹ -->
+    <string name="safety_intruder">گھس بیٹھیے کا الرٹ</string>
+    <string name="safety_intruder_on">ناکام کوششیں نوٹ کریں</string>
+    <string name="safety_intruder_on_desc">غلط ان لاک، وہ فنگر پرنٹ جنہیں Shelter کا لاک نہیں پہچانتا، اور کیلکولیٹر کے کوڈ کے اندازے۔ اگلی بار ان لاک کرنے پر آپ کو ان کا پتا چلتا ہے۔</string>
+    <string name="safety_intruder_on_desc_short">غلط ان لاک اور غلط کوڈ۔ ان لاک کرنے پر آپ کو پتا چلتا ہے۔</string>
+    <string name="safety_intruder_log">ناکام کوششیں</string>
+    <string name="safety_intruder_none">کوئی نوٹ نہیں ہوئی</string>
+    <string name="safety_intruder_count">%1$d نوٹ ہوئیں، آخری %2$s</string>
+    <string name="safety_intruder_clear">فہرست صاف کریں</string>
+    <string name="safety_intruder_clear_confirm">اب تک نوٹ کی گئی تمام ناکام کوششیں مٹا دیں؟</string>
+    <string name="safety_intruder_src_lock">Shelter کا لاک: ایسا فنگر پرنٹ یا چہرہ جسے وہ نہیں پہچانتا تھا</string>
+    <string name="safety_intruder_src_calc">کیلکولیٹر: غلط کوڈ</string>
+    <string name="safety_intruder_src_unlock">غلط PIN، پیٹرن یا پاس ورڈ (فون یا دفتری پروفائل)</string>
+    <string name="safety_intruder_times">(%1$d بار)</string>
+    <string name="safety_intruder_desc">Shelter کوئی تصویر نہیں لیتا۔ اگر آپ تصویر چاہتے ہیں تو کیمرے تک رسائی والی کوئی آٹومیشن ایپ Shelter کے “intruder” ایونٹ پر ردعمل دے سکتی ہے (آٹومیشن گائیڈ دیکھیں)۔</string>
+    <string name="safety_intruder_notice_title">کسی نے اندر آنے کی کوشش کی</string>
+    <string name="safety_intruder_notice_work">غلط ان لاک کی کوششیں: %1$d، آخری %2$s۔ Shelter Plus، ہنگامی حالات دیکھیں۔</string>
+    <string name="safety_intruder_notice_main">Shelter کھولنے کی ناکام کوششیں: %1$d، آخری %2$s۔</string>
+
+    <!-- دباؤ کا کوڈ -->
+    <string name="safety_duress">دباؤ کا کوڈ</string>
+    <string name="safety_duress_calc_first">پہلے کیلکولیٹر کا بھیس سیٹ اپ کریں</string>
+    <string name="safety_duress_calc_first_short">پہلے کیلکولیٹر سیٹ اپ کریں</string>
+    <string name="safety_duress_calc_first_desc">دباؤ کا کوڈ کیلکولیٹر میں کام کرتا ہے (شکل و صورت، بھیس)</string>
+    <string name="safety_duress_code">دباؤ کا کوڈ</string>
+    <string name="safety_duress_code_set">سیٹ ہے۔ بدلنے یا ہٹانے کے لیے ٹیپ کریں۔</string>
+    <string name="safety_duress_code_set_short">سیٹ ہے</string>
+    <string name="safety_duress_code_unset">سیٹ نہیں</string>
+    <string name="safety_duress_change">بدلیں</string>
+    <string name="safety_duress_remove">ہٹائیں</string>
+    <string name="safety_duress_remove_title">دباؤ کا کوڈ ہٹائیں؟</string>
+    <string name="safety_duress_remove_text">کیلکولیٹر میں اسے ڈالنے سے اب آپ کی ایپس نہیں چھپیں گی۔</string>
+    <string name="safety_duress_status_calc">کیلکولیٹر کا بھیس درکار ہے</string>
+    <string name="safety_duress_link">کیلکولیٹر کا بھیس</string>
+    <string name="safety_duress_link_desc">جہاں آپ کیلکولیٹر اور اس کا اصل کوڈ سیٹ کرتے ہیں</string>
+    <string name="safety_duress_hint">3 سے 15 ہندسے، اصل کوڈ نہیں</string>
+    <string name="safety_duress_does">جب یہ ڈالا جائے</string>
+    <string name="safety_duress_desc">اگر کوئی آپ کو کیلکولیٹر کھولنے پر مجبور کرے تو اصل کوڈ کی جگہ دباؤ کا کوڈ اور “=” ڈالیں۔ کیلکولیٹر بس نمبر دکھاتا ہے، جبکہ بیک گراؤنڈ میں ایپس چھپ جاتی ہیں اور دفتری پروفائل لاک ہو جاتی ہے (یا حذف، اگر آپ نے یہ چنا ہو)۔ جب دفتری پروفائل فون والا ہی لاک استعمال کرتی ہے تو اسے لاک کرنے سے پوری اسکرین بند ہو جائے گی، اس لیے وہ اگلی بار اسکرین بند ہونے پر لاک ہوتی ہے۔ یہ صرف Shelter کے کیلکولیٹر میں کام کرتا ہے: فون کی اپنی لاک اسکرین کبھی ایپس کو نہیں بتاتی کہ کیا ڈالا گیا۔</string>
+    <string name="safety_duress_needs_calculator">پہلے کیلکولیٹر کا اپنا کوڈ سیٹ کریں (Shelter Plus، شکل و صورت، بھیس)۔</string>
+    <string name="safety_duress_short">دباؤ کا کوڈ 3 سے 15 ہندسوں کا ہونا چاہیے۔</string>
+    <string name="safety_duress_same">دباؤ کا کوڈ کیلکولیٹر کے کوڈ سے مختلف ہونا چاہیے۔</string>
+
+    <!-- مرمت موڈ -->
+    <string name="safety_repair">مرمت موڈ</string>
+    <string name="safety_repair_start">مرمت موڈ شروع کریں</string>
+    <string name="safety_repair_start_desc">فون مرمت کی دکان یا کسی دوست کو دینے سے پہلے</string>
+    <string name="safety_repair_on_short">مرمت موڈ ختم کریں</string>
+    <string name="safety_repair_go">شروع کریں</string>
+    <string name="safety_repair_confirm">آپ کی ہنگامی فہرست کی ایپس منجمد ہو جائیں گی اور دفتری پروفائل لاک ہو جائے گی۔\n\nمشورہ: اس صفحے پر ڈائل کوڈ آن کریں اور اسے ایک بار آزمائیں؛ پھر مرمت موڈ Shelter کا آئیکن بھی چھپا دیتا ہے۔</string>
+    <string name="safety_repair_confirm_icon">آپ کی ہنگامی فہرست کی ایپس منجمد ہو جائیں گی، دفتری پروفائل لاک ہو جائے گی اور Shelter کا آئیکن چھپ جائے گا۔\n\nواپس آنے کے لیے فون ایپ میں %1$s ڈائل کریں اور یہاں مرمت موڈ ختم کریں۔</string>
+    <string name="safety_repair_started">مرمت موڈ آن ہے۔ چھپائی گئی ایپس: %1$d۔ دفتری پروفائل اب لاک ہو رہی ہے۔</string>
+    <string name="safety_repair_on">مرمت موڈ آن ہے (%1$s سے)</string>
+    <string name="safety_repair_end_desc">ختم کرنے کے لیے ٹیپ کریں: چھپی ہوئی ایپس (اور Shelter کا آئیکن) واپس آ جائیں گی</string>
+    <string name="safety_repair_desc">یہ Samsung کے مینٹیننس موڈ جیسا ہے، مگر ہر فون کے لیے: اس دوران جس کے پاس بھی فون ہو، اسے کھولنے کو کوئی دفتری ایپ نہیں ملتی۔</string>
+
+    <!-- چھوڑتے ہی دوبارہ چھپائیں -->
+    <string name="safety_hide_again">چھوڑتے ہی دوبارہ چھپائیں</string>
+    <string name="safety_recents">حالیہ ایپس میں Shelter نہ دکھائیں</string>
+    <string name="safety_recents_short">حالیہ ایپس سے Shelter چھپائیں</string>
+    <string name="safety_recents_desc">حالیہ ایپس کی فہرست میں Shelter نظر نہیں آتا</string>
+    <string name="safety_recents_status">حالیہ ایپس سے باہر</string>
+    <string name="safety_hide_again_apps">یہ ایپس چھوڑتے ہی منجمد کریں</string>
+    <string name="safety_hide_again_apps_short">چھوڑتے ہی منجمد ہونے والی ایپس</string>
+    <string name="safety_hide_again_access">یہ جاننے کے لیے کہ آپ نے کوئی ایپ کب چھوڑی، Shelter کو دفتری پروفائل میں “استعمال تک رسائی” چاہیے۔</string>
+    <string name="safety_hide_again_access_short">یہ جاننے کے لیے ضروری کہ آپ نے ایپ کب چھوڑی</string>
+    <plurals name="safety_hide_again_status_n">
+        <item quantity="one">%d ایپ چھوڑتے ہی منجمد ہوتی ہے</item>
+        <item quantity="other">%d ایپس چھوڑتے ہی منجمد ہوتی ہیں</item>
+    </plurals>
+    <string name="safety_hide_again_status_access">استعمال تک رسائی درکار ہے</string>
+    <string name="safety_hide_again_desc">ہر چنی ہوئی ایپ کے لیے آٹو فریز کا اپنا اصول “چھوڑتے ہی منجمد” استعمال کرتا ہے، تاکہ ایپ چھوڑنے یا اسکرین بند کرنے کے چند سیکنڈ بعد ایپس خود ہی دوبارہ چھپ جائیں۔</string>
+
+    <!-- ڈائل کوڈ -->
+    <string name="safety_dial">کوڈ ڈائل کر کے Shelter کھولیں</string>
+    <string name="safety_dial_on">%1$s سے Shelter کھولیں</string>
+    <string name="safety_dial_on_desc">فون ایپ میں کوڈ ڈالیں</string>
+    <string name="safety_dial_try">اب ایک بار آزمائیں: فون ایپ کھولیں اور %1$s ڈائل کریں۔ Shelter کھل جائے گا، یا ٹیپ کرنے کے لیے ایک اطلاع آئے گی۔ اس کے بعد ہی Shelter اپنا آئیکن چھپا سکتا ہے۔</string>
+    <string name="safety_dial_tested">آزمایا گیا: اس فون پر %1$s سے Shelter کھلتا ہے۔</string>
+    <string name="safety_dial_untested">ابھی آزمایا نہیں گیا: ایک بار %1$s ڈائل کریں تاکہ پتا چلے کہ آپ کی فون ایپ کوڈز آگے بھیجتی ہے۔</string>
+    <string name="safety_dial_status_tested">آن · آزمایا ہوا</string>
+    <string name="safety_dial_status_untested">آن · ابھی آزمایا نہیں</string>
+    <string name="safety_dial_status_icon">آن · Shelter کا آئیکن چھپا ہے</string>
+    <string name="safety_dial_desc">یہ Google کی فون ایپ اور زیادہ تر دوسری فون ایپس کے ساتھ کام کرتا ہے؛ کچھ فون بنانے والی کمپنیوں کی ایپس ایسے کوڈز نظر انداز کرتی ہیں۔ Android 10 اور اس کے بعد، Shelter کے سیدھا کھلنے کے بجائے ٹیپ کرنے کے لیے ایک اطلاع آ سکتی ہے (جب تک Shelter کو دیگر ایپس کے اوپر ڈسپلے کی اجازت نہ ہو)۔</string>
+    <string name="safety_dial_notice_title">کھولنے کے لیے ٹیپ کریں</string>
+    <string name="safety_dial_notice_text">آپ کا ڈائل کیا ہوا کوڈ</string>
+    <string name="safety_icon_hide">Shelter کا آئیکن چھپائیں</string>
+    <string name="safety_icon_hide_desc">Shelter ایپ ڈراور سے غائب ہو جاتا ہے؛ ڈائل کوڈ اسے سامنے لاتا ہے</string>
+    <string name="safety_icon_needs_dial">پہلے ڈائل کوڈ آن کریں اور ایک بار آزمائیں: چھپے ہوئے Shelter تک واپسی کا یہی راستہ ہے۔</string>
+    <string name="safety_icon_needs_dial_short">پہلے ڈائل کوڈ آزمائیں: یہی آپ کی واپسی کا راستہ ہے</string>
+    <string name="safety_icon_hide_confirm">Shelter کا آئیکن اور اس کا بھیس غائب ہو جائیں گے۔ Shelter کھولنے کے لیے فون ایپ میں %1$s ڈائل کریں۔\n\nاگر کبھی کوڈ کام کرنا چھوڑ دے تو Shelter کا وہی ورژن اسی کے اوپر انسٹال کریں: اس سے آئیکن واپس آ جاتا ہے۔</string>
+    <string name="safety_icon_hide_go">آئیکن چھپائیں</string>
+
+    <!-- سفر موڈ -->
+    <string name="safety_travel">سفر موڈ</string>
+    <string name="safety_travel_intro">خطرناک سفر سے پہلے: دفتری ایپس کی فہرست اور Shelter کی ترتیبات ایک ایسی فائل میں پیک کریں جسے صرف آپ کا پاس فریز کھول سکے، پھر دفتری پروفائل حذف کر دیں، تاکہ ڈھونڈنے کو کچھ نہ ملے۔ سفر کے بعد دفتری پروفائل دوبارہ سیٹ اپ کریں اور یہاں اسے پھر سے بنائیں۔ ایپس کا ڈیٹا پیک نہیں ہوتا: جن فائلوں کی ضرورت ہو، انہیں پہلے باہر کاپی کر لیں۔</string>
+    <string name="safety_travel_status_none">کچھ پیک نہیں</string>
+    <string name="safety_travel_packed">%1$s کو پیک کیا گیا</string>
+    <string name="safety_travel_packed_desc">ایپس: %1$d، اور Shelter کی ترتیبات، اسی فون پر Shelter کے اندر محفوظ</string>
+    <string name="safety_travel_pack">سفر کے لیے پیک کریں</string>
+    <string name="safety_travel_pack_desc">دفتری ایپس کی فہرست اور Shelter کی ترتیبات، پاس فریز سے محفوظ</string>
+    <string name="safety_travel_pack_desc_short">آپ کی دفتری ایپس کی فہرست اور ترتیبات، پاس فریز سے لاک</string>
+    <string name="safety_travel_pack_confirm">اب Shelter آپ کی دفتری ایپس کی فہرست اور دفتری پروفائل کے لیے اپنی ترتیبات پیک کرے گا، آپ کے چنے ہوئے پاس فریز سے محفوظ۔ فائل اسی فون پر Shelter کے اندر (ذاتی طرف) رہتی ہے؛ آپ اس کی ایک کاپی کہیں اور بھی محفوظ کر سکتے ہیں۔\n\nپیک نہیں ہوتا: ایپس کا ڈیٹا، آپ کے اکاؤنٹس، تصاویر اور فائلیں۔</string>
+    <string name="safety_travel_pack_replaces">یہ %1$s کو پیک کی گئی فائل کی جگہ لے گی۔ اگر وہ کسی ایسی دفتری پروفائل کا واحد ریکارڈ ہے جو آپ حذف کر چکے ہیں، تو پہلے اس کی ایک کاپی محفوظ کر لیں (یا اس سے پروفائل دوبارہ بنا لیں)۔</string>
+    <string name="safety_travel_exists">ایک پیک شدہ فائل پہلے سے موجود ہے (%1$s کو پیک کی گئی)۔ دوبارہ پیک کرنے سے یہ بدل جائے گی: ایسا کرنے کے لیے replace=true بھیجیں۔</string>
+    <string name="safety_travel_pack_go">پاس فریز چنیں</string>
+    <string name="safety_travel_packed_done">پیک ہو گیا: %1$d ایپس اور Shelter کی ترتیبات۔\n\nاگلا قدم: جن فائلوں کی ضرورت ہو انہیں باہر کاپی کریں، پھر دفتری پروفائل حذف کریں۔</string>
+    <string name="safety_travel_save_copy">کاپی محفوظ کریں</string>
+    <string name="safety_travel_saved">کاپی محفوظ ہو گئی</string>
+    <string name="safety_travel_delete_profile">دفتری پروفائل حذف کریں</string>
+    <string name="safety_travel_delete_profile_desc">Shelter کا اپنا دو قدمی حذف کھولتا ہے، جو پہلے فائلیں باہر کاپی کرنے کی پیشکش کرتا ہے</string>
+    <string name="safety_travel_delete_profile_desc_short">Shelter کا اپنا حذف، جو پہلے فائلیں باہر کاپی کرنے دیتا ہے</string>
+    <string name="safety_travel_unpack">سفر کے بعد دوبارہ بنائیں</string>
+    <string name="safety_travel_unpack_desc">دفتری پروفائل دوبارہ سیٹ اپ ہونے کے بعد: ایپس، ترتیبات، اور ان اکاؤنٹس کی فہرست جن میں سائن ان کرنا ہے</string>
+    <string name="safety_travel_unpack_desc_short">ایپس، ترتیبات اور دوبارہ سائن ان والے اکاؤنٹس کی فہرست</string>
+    <string name="safety_travel_unpack_copy">محفوظ کاپی سے دوبارہ بنائیں</string>
+    <string name="safety_travel_unpack_copy_desc">کہیں اور محفوظ کی گئی کاپی کھولیں</string>
+    <string name="safety_travel_forget">پیک شدہ فائل حذف کریں</string>
+    <string name="safety_travel_forget_desc">جب اس کی ضرورت نہ رہے</string>
+    <string name="safety_travel_forget_confirm">Shelter کے اندر رکھی پیک شدہ فائل حذف کریں؟ کہیں اور محفوظ کی گئی کاپیوں کو کچھ نہیں ہوگا۔</string>
+    <string name="safety_travel_pass">پاس فریز</string>
+    <string name="safety_travel_pass_again">وہی پاس فریز دوبارہ</string>
+    <string name="safety_travel_pass_desc">کم از کم 8 حروف۔ اس کے بغیر فائل نہیں کھل سکتی، آپ سے بھی نہیں۔</string>
+    <string name="safety_travel_pass_enter">پیک کرتے وقت آپ کا چنا ہوا پاس فریز</string>
+    <string name="safety_travel_pass_differ">دونوں پاس فریز مختلف ہیں۔</string>
+    <string name="safety_travel_pass_short">پاس فریز میں کم از کم 8 حروف ہونے چاہییں۔</string>
+    <string name="safety_travel_none">کوئی پیک شدہ فائل نہیں ہے۔</string>
+    <string name="safety_travel_bad">یہ Shelter کی سفر فائل نہیں ہے، یا خراب ہے۔</string>
+    <string name="safety_travel_wrong_pass">غلط پاس فریز۔</string>
+    <string name="safety_travel_rebuild">دفتری پروفائل دوبارہ بنائیں</string>
+    <string name="safety_travel_rebuild_plan">ذاتی پروفائل سے کاپی ہو سکنے والی ایپس: %1$d۔ جو ایپس اس فون پر نہیں ہیں: %2$d۔ دفتری پروفائل کے لیے Shelter کی ترتیبات بھی بحال ہو جائیں گی۔</string>
+    <string name="safety_travel_rebuild_missing">یہ ایپس کسی اسٹور سے دفتری پروفائل میں انسٹال کریں:</string>
+    <string name="safety_travel_rebuild_go">دوبارہ بنائیں</string>
+    <string name="safety_travel_not_copied">کاپی نہیں ہو سکیں: %1$s</string>
+    <string name="safety_travel_checklist">بحال شدہ ترتیبات: %1$d۔ اب یہ ایپس کھولیں اور جہاں ضرورت ہو دوبارہ سائن ان کریں:</string>
+
+    <!-- اگر میں کئی دن ان لاک نہ کروں -->
+    <string name="safety_deadman">اگر میں کئی دن ان لاک نہ کروں</string>
+    <string name="safety_deadman_days">اگر فون اتنے عرصے ان لاک نہ ہو</string>
+    <string name="safety_deadman_then">تو</string>
+    <string name="safety_deadman_desc">فون ان لاک کرنے یا یہ صفحہ کھولنے سے گنتی پھر سے شروع ہو جاتی ہے۔ Shelter ایک دن پہلے خبردار کرتا ہے، اور تب ہی کچھ کرتا ہے جب انتباہ آدھا دن دکھایا جا چکا ہو۔ اس کے لیے دفتری پروفائل میں Shelter کا بیک گراؤنڈ مددگار چاہیے۔ ری اسٹارٹ کے بعد دفتری پروفائل ان لاک ہونے تک انکرپٹ رہتی ہے، اس لیے تب تک وہ محفوظ ہے۔</string>
+    <string name="safety_deadman_warning_title">جلد اپنا فون ان لاک کریں</string>
+    <string name="safety_deadman_warning_hide">آپ کا فون کافی عرصے سے ان لاک نہیں ہوا۔ اسے ایک دن کے اندر ان لاک کریں، ورنہ Shelter آپ کی دفتری ایپس چھپا دے گا اور دفتری پروفائل لاک کر دے گا (یہ Shelter کے ہنگامی حالات صفحے پر سیٹ ہے)۔</string>
+    <string name="safety_deadman_warning_wipe">آپ کا فون کافی عرصے سے ان لاک نہیں ہوا۔ اسے ایک دن کے اندر ان لاک کریں، ورنہ Shelter دفتری پروفائل حذف کر دے گا (یہ Shelter کے ہنگامی حالات صفحے پر سیٹ ہے)۔</string>
+
+    <!-- منیجر کے طور پر دکھایا گیا نام -->
+    <string name="safety_cover">منیجر کے طور پر دکھایا گیا نام</string>
+    <string name="safety_cover_name">ادارے کا نام</string>
+    <string name="safety_cover_none">کوئی نہیں</string>
+    <string name="safety_cover_hint">مثلاً: Northwind Logistics</string>
+    <string name="safety_cover_desc">یہ نام Android دفتری پروفائل کے منیجر کے طور پر دکھاتا ہے (اپنی ترتیبات میں “… کے زیر انتظام”)، اس لیے پروفائل ایک عام دفتری پروفائل لگتی ہے۔ نام ہٹانے کے لیے اسے خالی چھوڑیں۔</string>
+</resources>

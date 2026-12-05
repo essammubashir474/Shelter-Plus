@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: অ্যাপের যত্ন -->
+<resources>
+    <string name="appcare_title">অ্যাপের যত্ন</string>
+    <string name="appcare_entry">আপডেট, পরিষ্কার ও ব্যাটারি</string>
+    <string name="appcare_entry_desc">ফ্রিজ করা অ্যাপের আপডেট, আগে থেকে থাকা বাড়তি অ্যাপ লুকানো, সচল রাখা, ব্যাটারির সীমা, নতুন অ্যাপের টেমপ্লেট এবং জেদি অ্যাপের সমাধান</string>
+    <string name="appcare_intro">অফিস অ্যাপ আপডেট রাখুন, প্রোফাইল গুছিয়ে রাখুন, আর অ্যাপগুলোকে ব্যাটারি খরচ করা থেকে আটকান। “Shizuku লাগবে” লেখা সবকিছু শুধু Shizuku অ্যাপ চালু থাকলেই কাজ করে।</string>
+
+    <!-- সাধারণ -->
+    <string name="appcare_none">কিছু নেই</string>
+    <string name="appcare_done">হয়ে গেছে</string>
+    <string name="appcare_failed">এটি কাজ করেনি</string>
+    <string name="appcare_working">কাজ চলছে…</string>
+    <string name="appcare_loading">অ্যাপগুলো দেখা হচ্ছে…</string>
+    <string name="appcare_shizuku">Shizuku</string>
+    <string name="appcare_shizuku_not_running">এর জন্য Shizuku লাগবে। Shizuku অ্যাপে এটি চালু করুন (রিস্টার্টের পর চালু করতে Wi-Fi লাগে), তারপর আবার চেষ্টা করুন।</string>
+    <string name="appcare_shizuku_no_permission">Shizuku এখনও Shelter-কে অনুমতি দেয়নি। Shelter-এ এই পেজটি খুলুন এবং Shizuku জিজ্ঞেস করলে অনুমতি দিন।</string>
+    <string name="appcare_no_work_profile">Shelter অফিস প্রোফাইল খুঁজে পাচ্ছে না। সেটি কি বন্ধ আছে?</string>
+    <string name="appcare_no_settings_page">এই ফোনে এমন কোনো সেটিংস পেজ নেই।</string>
+    <string name="appcare_not_installed_here">%1$s ব্যক্তিগত অংশে ইনস্টল করা নেই।</string>
+
+    <!-- আপডেটের সময় -->
+    <string name="appcare_updates">ফ্রিজ করা অ্যাপের আপডেট</string>
+    <string name="appcare_uw_toggle">প্রতি রাতে আপডেটের সময়</string>
+    <string name="appcare_uw_off">অ্যাপ স্টোর ফ্রিজ করা অ্যাপ এড়িয়ে যায়, তাই সেগুলো কখনও আপডেট পায় না। এটি রাতে কিছুক্ষণের জন্য সেগুলো জাগিয়ে তোলে, তারপর আবার ফ্রিজ করে।</string>
+    <string name="appcare_uw_when">%1$s-এ, %2$s ধরে</string>
+    <string name="appcare_uw_cond_both">Wi-Fi-তে এবং চার্জ হওয়ার সময়</string>
+    <string name="appcare_uw_cond_wifi">Wi-Fi-তে</string>
+    <string name="appcare_uw_cond_charging">চার্জ হওয়ার সময়</string>
+    <string name="appcare_uw_cond_none">সবসময়</string>
+    <string name="appcare_uw_time">সময় ও দৈর্ঘ্য</string>
+    <string name="appcare_uw_length">কতক্ষণ?</string>
+    <string name="appcare_uw_wifi">শুধু Wi-Fi-তে</string>
+    <string name="appcare_uw_wifi_desc">অথবা এমন অন্য নেটওয়ার্কে, যার ডেটা মাপা হয় না। না পেলে Shelter ৩ ঘণ্টা ধরে প্রতি ১৫ মিনিটে আবার দেখে।</string>
+    <string name="appcare_uw_charging">শুধু চার্জ হওয়ার সময়</string>
+    <string name="appcare_uw_quiet">জেগে থাকার সময়ও পজ করা রাখুন</string>
+    <string name="appcare_uw_quiet_desc">আপডেটের সময় চলাকালীন এগুলো খোলা যায় না এবং চুপ থাকে। আপনার অ্যাপ স্টোর পজ করা অ্যাপ আপডেট না করলে এটি বন্ধ করুন।</string>
+    <string name="appcare_uw_skip">এগুলো ফ্রিজ করাই থাক</string>
+    <string name="appcare_uw_open_now">এখনই আপডেটের সময় চালু করুন</string>
+    <plurals name="appcare_uw_open_now_desc">
+        <item quantity="one">আপনার ঠিক করা সময়টুকুর জন্য %dটি ফ্রিজ করা অ্যাপ জাগিয়ে তোলে, যাতে অ্যাপ স্টোরে সেটি আপডেট করতে পারেন</item>
+        <item quantity="other">আপনার ঠিক করা সময়টুকুর জন্য %dটি ফ্রিজ করা অ্যাপ জাগিয়ে তোলে, যাতে অ্যাপ স্টোরে সেগুলো আপডেট করতে পারেন</item>
+    </plurals>
+    <plurals name="appcare_uw_opened">
+        <item quantity="one">%1$dটি অ্যাপ %2$s পর্যন্ত জেগে আছে। এখনই আপডেট করতে অফিস প্রোফাইলে আপনার অ্যাপ স্টোর খুলুন, অথবা স্টোরকে নিজে থেকে আপডেট করতে দিন।</item>
+        <item quantity="other">%1$dটি অ্যাপ %2$s পর্যন্ত জেগে আছে। এখনই আপডেট করতে অফিস প্রোফাইলে আপনার অ্যাপ স্টোর খুলুন, অথবা স্টোরকে নিজে থেকে আপডেট করতে দিন।</item>
+    </plurals>
+    <string name="appcare_uw_is_open_none">%1$s পর্যন্ত চালু</string>
+    <plurals name="appcare_uw_is_open">
+        <item quantity="one">%1$s পর্যন্ত চালু (%2$dটি অ্যাপ জেগে আছে)</item>
+        <item quantity="other">%1$s পর্যন্ত চালু (%2$dটি অ্যাপ জেগে আছে)</item>
+    </plurals>
+    <string name="appcare_uw_close_now_desc">এখনই আবার ফ্রিজ করতে ট্যাপ করুন</string>
+    <plurals name="appcare_uw_still_awake">
+        <item quantity="one">%1$dটি অ্যাপ এখন ব্যবহার হচ্ছে। Shelter ১০ মিনিট পরে সেটি ফ্রিজ করবে।</item>
+        <item quantity="other">%1$dটি অ্যাপ এখন ব্যবহার হচ্ছে। Shelter ১০ মিনিট পরে সেগুলো ফ্রিজ করবে।</item>
+    </plurals>
+    <string name="appcare_uw_nothing">জাগানোর মতো কোনো ফ্রিজ করা অ্যাপ নেই।</string>
+    <string name="appcare_uw_notify_title">আপডেটের সময় চলছে</string>
+    <plurals name="appcare_uw_notify_text">
+        <item quantity="one">%1$dটি ফ্রিজ করা অফিস অ্যাপ %2$s পর্যন্ত আপডেট করা যাবে, তারপর আবার ফ্রিজ হবে।</item>
+        <item quantity="other">%1$dটি ফ্রিজ করা অফিস অ্যাপ %2$s পর্যন্ত আপডেট করা যাবে, তারপর আবার ফ্রিজ হবে।</item>
+    </plurals>
+    <string name="appcare_uw_close_now">এখনই ফ্রিজ করুন</string>
+    <string name="appcare_uw_last_opened">শেষ আপডেটের সময়: %1$s চালু হয়েছিল।</string>
+    <string name="appcare_uw_last_closed">শেষ আপডেটের সময়: %1$s শেষ হয়েছিল।</string>
+    <string name="appcare_uw_last_wifi">শেষ আপডেটের সময়: %1$s বাদ গেছে, Wi-Fi ছিল না।</string>
+    <string name="appcare_uw_last_charging">শেষ আপডেটের সময়: %1$s বাদ গেছে, ফোন চার্জ হচ্ছিল না।</string>
+    <string name="appcare_uw_last_nothing">শেষ আপডেটের সময়: %1$s, কিছুই ফ্রিজ করা ছিল না।</string>
+    <string name="appcare_uw_last_restart">শেষ আপডেটের সময়: %1$s বাদ গেছে, Wi-Fi বা চার্জের অপেক্ষার সময় ফোন রিস্টার্ট হয়েছিল।</string>
+    <string name="appcare_uw_note">অ্যাপ আসলে কখন আপডেট হবে, তা স্টোরের ওপর নির্ভর করে: Google Play মোটামুটি দিনে একবার আপডেট খোঁজে, F-Droid, Aurora ও Obtainium নিজেদের সময়সূচি ধরে। আপডেটের সময় লম্বা হলে বেশি আপডেট ধরা পড়ে।</string>
+
+    <!-- পরিষ্কার -->
+    <string name="appcare_clean">এই প্রোফাইল পরিষ্কার করুন</string>
+    <string name="appcare_clean_hide">আগে থেকে থাকা বাড়তি অ্যাপ লুকান</string>
+    <string name="appcare_clean_hide_desc">Android নতুন প্রোফাইলে %1$s ও Google-এর কিছু অ্যাপ কপি করে। যেগুলো সেখানে লাগবে না, সেগুলো লুকান। কিছুই মোছা হয় না।</string>
+    <string name="appcare_clean_hide_desc_google">Android নতুন প্রোফাইলে Google-এর কিছু অ্যাপ কপি করে। যেগুলো সেখানে লাগবে না, সেগুলো লুকান। কিছুই মোছা হয় না।</string>
+    <string name="appcare_clean_choose">অফিস প্রোফাইলে লুকান (%1$s)</string>
+    <string name="appcare_clean_suggested">%1$s · প্রস্তাবিত</string>
+    <string name="appcare_clean_hide_button">লুকান</string>
+    <string name="appcare_clean_hidden_none">কোনো অ্যাপ লুকানো হয়নি</string>
+    <plurals name="appcare_clean_hidden">
+        <item quantity="one">%1$dটি অ্যাপ লুকানো হয়েছে</item>
+        <item quantity="other">%1$dটি অ্যাপ লুকানো হয়েছে</item>
+    </plurals>
+    <string name="appcare_clean_nothing">লুকানোর মতো আর কোনো আগে থেকে থাকা অ্যাপ নেই।</string>
+    <string name="appcare_clean_show">লুকানো অ্যাপ ফিরিয়ে আনুন</string>
+    <string name="appcare_clean_show_desc">Shelter এখানে যা লুকিয়েছে, তা আবার দেখায়</string>
+    <string name="appcare_clean_show_button">দেখান</string>
+    <string name="appcare_clean_show_all">সব দেখান</string>
+    <string name="appcare_clean_none_hidden">Shelter আগে থেকে থাকা কোনো অ্যাপ লুকায়নি।</string>
+
+    <!-- ব্যক্তিগত অংশ -->
+    <string name="appcare_personal">আগে থেকে থাকা ব্যক্তিগত অ্যাপ</string>
+    <string name="appcare_personal_intro">যেসব অ্যাপ ফোনের সঙ্গে এসেছে এবং আনইনস্টল করা যায় না, সেগুলো শুধু অফিস প্রোফাইলের ভেতরে চালান। Shizuku লাগবে।</string>
+    <string name="appcare_move">আগে থেকে থাকা অ্যাপ প্রোফাইলে সরান</string>
+    <string name="appcare_move_desc">অফিস প্রোফাইলে এর কপি চালু করে এবং ব্যক্তিগতটি বন্ধ করে</string>
+    <string name="appcare_move_confirm">%1$s অফিস প্রোফাইলে চালু হবে এবং ব্যক্তিগত অংশে বন্ধ হবে। এর ব্যক্তিগত ডেটা থেকে যাবে, আর যেকোনো সময় এখান থেকে আবার চালু করতে পারবেন।</string>
+    <string name="appcare_move_go">সরান</string>
+    <string name="appcare_moved">%1$s এখন শুধু অফিস প্রোফাইলে চলে</string>
+    <string name="appcare_moved_desc">শুধু অফিস প্রোফাইলে। ব্যক্তিগতটি আবার চালু করতে ট্যাপ করুন।</string>
+    <string name="appcare_move_back">চালু করুন</string>
+    <string name="appcare_move_back_confirm">ব্যক্তিগত অংশে %1$s আবার চালু করবেন? অফিস প্রোফাইলের কপিটি থেকে যাবে; চাইলে সেখানে সেটি ফ্রিজ করুন বা সরিয়ে দিন।</string>
+    <string name="appcare_move_nothing">ব্যক্তিগত অংশে আগে থেকে থাকা এমন কোনো অ্যাপ নেই, যা সরানো যায়।</string>
+    <string name="appcare_move_refused">Shelter এই অ্যাপটি বন্ধ করে না: ব্যক্তিগত অংশে ফোনের এটি দরকার।</string>
+    <string name="appcare_move_failed_work">অফিস প্রোফাইলে এটি চালু করা যায়নি, তাই কিছুই বন্ধ করা হয়নি। %1$s</string>
+    <string name="appcare_move_failed_personal">অফিস প্রোফাইলে এটি এখন চালু আছে, কিন্তু ব্যক্তিগত অংশে বন্ধ করা যায়নি। %1$s</string>
+    <string name="appcare_google">Google শুধু প্রোফাইলে</string>
+    <string name="appcare_google_desc">ব্যক্তিগত অংশে Play services, Play Store ও Meta-র লুকানো সার্ভিস বন্ধ করে; অফিস প্রোফাইলে Google চলতে থাকে। Shizuku লাগবে।</string>
+    <string name="appcare_google_on">চালু: ব্যক্তিগত অংশে Google বন্ধ আছে। আবার চালু করতে ট্যাপ করুন।</string>
+    <string name="appcare_google_warning">ব্যক্তিগত অংশে Play services, Play Store ও Meta-র লুকানো সার্ভিস বন্ধ হয়ে যায়। অফিস প্রোফাইলে Google চলতে থাকে।\n\nব্যক্তিগত অংশে যা থেমে যায়: অনেক অ্যাপের বিজ্ঞপ্তি (মেসেঞ্জার হয়তো শুধু খোলা থাকলেই মেসেজ পাবে), Google দিয়ে সাইন ইন, অন্য অ্যাপের ভেতরে Google Maps, Google Pay, Play Store-এর আপডেট এবং Find My Device। Play services ছাড়া কিছু ফোন অদ্ভুত আচরণ করে।\n\nShelter আগে নিশ্চিত করে যে প্রোফাইলে Google কাজ করছে। যেকোনো সময় এখান থেকে আবার চালু করতে পারবেন।</string>
+    <string name="appcare_google_go">বন্ধ করুন</string>
+    <string name="appcare_google_back">চালু করুন</string>
+    <string name="appcare_google_back_confirm">ব্যক্তিগত অংশে Play services ও Play Store আবার চালু করবেন?</string>
+    <string name="appcare_google_none">এই ফোনে Google Play বা Meta-র সার্ভিস, কোনোটিই নেই।</string>
+    <string name="appcare_google_frozen_in_work">অফিস প্রোফাইলে %1$s ফ্রিজ বা বন্ধ করা আছে, তাই ব্যক্তিগত অংশে কিছুই বন্ধ করা হয়নি। আগে সেখানে এটি চালু করুন (অ্যাপের যত্ন, জেদি অ্যাপের সমাধান, Google Play লাগে এমন অ্যাপ), তারপর আবার চেষ্টা করুন।</string>
+
+    <!-- সচল রাখা -->
+    <string name="appcare_keep">সচল রাখুন</string>
+    <string name="appcare_keep_apps">যেসব অ্যাপ সবসময় চলা দরকার</string>
+    <string name="appcare_keep_desc">ড্রাইভার অ্যাপ বা মেসেঞ্জারের জন্য: Android ভুল করে এগুলো ফোর্স স্টপ হতে বা এদের ডেটা মুছে যেতে দেবে না, এগুলোকে স্ট্যান্ডবাইতে পাঠাবে না, আর Shelter কখনও নিজে থেকে এগুলো ফ্রিজ বা বন্ধ করে না।</string>
+    <string name="appcare_keep_needs_11">Android-এর এই সুরক্ষার জন্য Android 11 বা তার পরের সংস্করণ লাগবে। তবুও Shelter কখনও নিজে থেকে এই অ্যাপগুলো ফ্রিজ বা বন্ধ করে না।</string>
+    <string name="appcare_keep_refused">Android-এর এই সংস্করণে শুধু কোম্পানির ফোনের মালিকই অ্যাপকে বন্ধ হওয়া থেকে বাঁচাতে পারে। তবুও Shelter কখনও নিজে থেকে এই অ্যাপগুলো ফ্রিজ বা বন্ধ করে না।</string>
+    <string name="appcare_keep_background">এদের জন্য ব্যাটারির কোনো সীমা নয়</string>
+    <string name="appcare_keep_background_desc">এই অ্যাপগুলোকে Android-এর “বিধিনিষেধ নেই” ব্যাটারি সেটিংয়ে রাখে, যাতে ব্যাটারি বাঁচানোর ব্যবস্থা কখনও এদের আটকে না রাখে। Android দুই প্রোফাইলের জন্য এই সেটিং একই রাখে: একই অ্যাপের ব্যক্তিগত কপিও এটি পায়। Shizuku লাগবে।</string>
+    <string name="appcare_keep_background_on">হয়ে গেছে: এগুলো “বিধিনিষেধ নেই”-তে আছে। আবার সেট করতে ট্যাপ করুন।</string>
+
+    <!-- ব্যাটারি -->
+    <string name="appcare_battery">ব্যাটারি ও ব্যাকগ্রাউন্ড</string>
+    <string name="appcare_battery_intro">আপনি ব্যবহার না করার সময় অফিস অ্যাপ কী করতে পারবে তা সীমিত করুন, অথবা যেগুলো সবসময় চলা দরকার সেগুলোকে ছাড় দিন। Shizuku লাগবে।</string>
+    <string name="appcare_bg_one">একটি অ্যাপের ব্যাকগ্রাউন্ড ব্যবহার</string>
+    <string name="appcare_bg_one_desc">অপটিমাইজ করা, সীমিত বা বিধিনিষেধ নেই</string>
+    <string name="appcare_bg_default">অপটিমাইজ করা (Android-এর সাধারণ সেটিং)</string>
+    <string name="appcare_bg_restricted">সীমিত: শুধু আমি ব্যবহার করার সময়</string>
+    <string name="appcare_bg_unrestricted">বিধিনিষেধ নেই: ব্যাটারির কোনো সীমা নয়। একই অ্যাপের ব্যক্তিগত কপিও এটি পায়।</string>
+    <string name="appcare_bg_unrestricted_list">Shelter যেগুলোর বিধিনিষেধ তুলে দিয়েছে: %1$s</string>
+    <string name="appcare_bucket">একটি অ্যাপের স্ট্যান্ডবাই গ্রুপ</string>
+    <string name="appcare_bucket_desc">Android এটিকে কত ঘন ঘন ব্যাকগ্রাউন্ডে চলতে দেয়। অ্যাপটি খুললে Android সেটিকে আবার ওপরে তোলে, আর সময়ের সঙ্গে নিচে নামায়। Android 9 বা তার পরের সংস্করণ।</string>
+    <string name="appcare_bucket_active">সক্রিয়: যেন আমি এখনই ব্যবহার করছি</string>
+    <string name="appcare_bucket_working_set">ওয়ার্কিং সেট: প্রায়ই ব্যবহার হয়</string>
+    <string name="appcare_bucket_frequent">ঘন ঘন: মাঝে মাঝে ব্যবহার হয়</string>
+    <string name="appcare_bucket_rare">বিরল: প্রায় ব্যবহার হয় না, অনেকটা আটকে রাখা হয়</string>
+    <string name="appcare_bucket_restricted">সীমিত: সবচেয়ে বেশি আটকে রাখা হয় (Android 11 বা তার পরের সংস্করণ)</string>
+    <string name="appcare_bucket_too_old">এর জন্য Android 9 বা তার পরের সংস্করণ লাগবে, আর সীমিত গ্রুপের জন্য Android 11 বা তার পরের সংস্করণ।</string>
+    <string name="appcare_stop_all">সব অফিস অ্যাপ বন্ধ করুন</string>
+    <string name="appcare_stop_all_desc">অফিস প্রোফাইলে আপনার রাখা অ্যাপগুলো ফোর্স স্টপ করে, সচল রাখার তালিকা ছাড়া। Shizuku লাগবে।</string>
+    <plurals name="appcare_stop_confirm">
+        <item quantity="one">%1$dটি অফিস অ্যাপ এখন বন্ধ করবেন?\n\n%2$s\n\nআবার না খোলা পর্যন্ত এটি বন্ধ থাকবে: ততক্ষণ এটি কোনো মেসেজ পাবে না এবং ব্যাকগ্রাউন্ডে কিছু করবে না। সচল রাখার তালিকার অ্যাপগুলো চলতে থাকবে।</item>
+        <item quantity="other">%1$dটি অফিস অ্যাপ এখন বন্ধ করবেন?\n\n%2$s\n\nআবার না খোলা পর্যন্ত এগুলো বন্ধ থাকবে: ততক্ষণ এগুলো কোনো মেসেজ পাবে না এবং ব্যাকগ্রাউন্ডে কিছু করবে না। সচল রাখার তালিকার অ্যাপগুলো চলতে থাকবে।</item>
+    </plurals>
+    <string name="appcare_stop_go">বন্ধ করুন</string>
+    <string name="appcare_stop_none">বন্ধ করার মতো কোনো অফিস অ্যাপ নেই। ফ্রিজ করা অ্যাপ চলে না, আর সচল রাখার তালিকার অ্যাপে হাত দেওয়া হয় না।</string>
+    <plurals name="appcare_stopped">
+        <item quantity="one">%dটি অফিস অ্যাপ বন্ধ হয়েছে</item>
+        <item quantity="other">%dটি অফিস অ্যাপ বন্ধ হয়েছে</item>
+    </plurals>
+    <string name="appcare_bg_restrict_many">কয়েকটি অ্যাপ সীমিত করুন</string>
+    <string name="appcare_bg_restrict_many_desc">সীমিত অ্যাপ শুধু আপনি ব্যবহার করার সময় চলে; এদের মেসেজ দেরিতে আসতে পারে</string>
+    <string name="appcare_wakelocks">অ্যাপকে ফোন জাগিয়ে রাখা থেকে আটকান</string>
+    <string name="appcare_wakelocks_desc">এর ওয়েক লক ব্লক করে</string>
+    <string name="appcare_wakelocks_allow">ওয়েক লক চলতে দেওয়া হয়েছে</string>
+    <string name="appcare_wakelocks_block">ওয়েক লক ব্লক করা</string>
+    <string name="appcare_battery_use">ব্যাটারির ব্যবহার দেখুন</string>
+    <string name="appcare_battery_use_desc">Android-এর ব্যাটারি পেজ, যেখানে অফিস অ্যাপও দেখায়</string>
+
+    <!-- টেমপ্লেট -->
+    <string name="appcare_template">নতুন অ্যাপের টেমপ্লেট</string>
+    <string name="appcare_tpl_toggle">নতুন অ্যাপের জন্য টেমপ্লেট ব্যবহার করুন</string>
+    <string name="appcare_tpl_toggle_desc">এখন থেকে অফিস প্রোফাইলে ইনস্টল হওয়া প্রতিটি অ্যাপ সঙ্গে সঙ্গে এই স্ক্রিনের সেটিংস পায়</string>
+    <string name="appcare_tpl_perms">অনুমতি প্রত্যাখ্যান করুন</string>
+    <string name="appcare_tpl_fgnet">শুধু খোলা থাকলে ইন্টারনেট</string>
+    <string name="appcare_tpl_fgnet_desc">ব্যাকগ্রাউন্ডে ইন্টারনেট নেই</string>
+    <string name="appcare_tpl_quarantine">কোয়ারেন্টাইন</string>
+    <string name="appcare_tpl_quarantine_desc">ক্যামেরা, মাইক্রোফোন, লোকেশন, পরিচিতি ও আরও কিছু প্রত্যাখ্যান করে, ব্যাকগ্রাউন্ডে ইন্টারনেট কেটে দেয় এবং অ্যাপ ছেড়ে গেলেই সেটি ফ্রিজ করে</string>
+    <string name="appcare_tpl_freeze">ছেড়ে যাওয়ার পর ফ্রিজ</string>
+    <string name="appcare_tpl_freeze_none">কোনো নিয়ম নেই</string>
+    <string name="appcare_tpl_freeze_never">কখনও নিজে থেকে ফ্রিজ নয়</string>
+    <string name="appcare_tpl_freeze_now">ছেড়ে যাওয়ার সঙ্গে সঙ্গে</string>
+    <string name="appcare_tpl_freeze_after">ছেড়ে যাওয়ার %1$s পরে</string>
+    <string name="appcare_tpl_mute">এর বিজ্ঞপ্তি মিউট করুন</string>
+    <string name="appcare_tpl_mute_desc">এর বিজ্ঞপ্তি আসার সঙ্গে সঙ্গে মুছে যায় (বিজ্ঞপ্তি পেজে “মিউট করা অফিস অ্যাপ”)</string>
+    <string name="appcare_tpl_group">অ্যাপ গ্রুপে যোগ করুন</string>
+    <string name="appcare_tpl_group_none">কোনো গ্রুপ নেই</string>
+    <plurals name="appcare_tpl_group_waiting">
+        <item quantity="one">%dটি অ্যাপ সংযোগের অপেক্ষায়</item>
+        <item quantity="other">%dটি অ্যাপ সংযোগের অপেক্ষায়</item>
+    </plurals>
+    <string name="appcare_tpl_group_needs_link">অ্যাপ গ্রুপ ব্যক্তিগত অংশে রাখা থাকে। “অফিসের স্ক্রিনশট সিঙ্ক করুন” যে সংযোগ খোলা রাখে, তার মাধ্যমেই নতুন অ্যাপ নিজের গ্রুপে পৌঁছায়। এটি বন্ধ থাকলে Shelter অ্যাপগুলো মনে রাখে এবং চালু হলে যোগ করে দেয়।</string>
+    <string name="appcare_tpl_apply">এখনই কোনো অ্যাপে প্রয়োগ করুন</string>
+    <string name="appcare_tpl_apply_desc">যে অ্যাপ আগে থেকেই প্রোফাইলে আছে, তার জন্য</string>
+    <string name="appcare_tpl_empty">টেমপ্লেট খালি: আগে কিছু সেটিং বাছুন</string>
+    <string name="appcare_tpl_strict_note">কড়া শুরু (অবিশ্বস্ত অ্যাপ পেজে) চালু আছে। দুটোই নতুন অ্যাপে প্রযোজ্য।</string>
+
+    <!-- জেদি অ্যাপের সমাধান -->
+    <string name="appcare_fix">জেদি অ্যাপের সমাধান</string>
+    <string name="appcare_fix_intro">অফিস প্রোফাইলে গোলমাল করা অ্যাপের জন্য এক ট্যাপে সমাধান।</string>
+    <string name="appcare_fix_camera">অফিস অ্যাপে ছবি তোলা</string>
+    <string name="appcare_fix_gallery">অফিস অ্যাপে ছবি বাছা</string>
+    <string name="appcare_fix_browser">অফিস অ্যাপ থেকে লিঙ্ক খোলা</string>
+    <string name="appcare_fix_dialer">অফিস অ্যাপ থেকে কোনো নম্বরে কল করা</string>
+    <string name="appcare_fix_inside">ঠিক আছে: প্রোফাইলের ভেতরের একটি অ্যাপ এটি করে</string>
+    <string name="appcare_fix_personal">ব্যক্তিগত অংশে পাঠানো হয়, যা কিছু অ্যাপ সামলাতে পারে না। ফোনের নিজস্ব অ্যাপটি প্রোফাইলে যোগ করতে ট্যাপ করুন।</string>
+    <string name="appcare_fix_none">প্রোফাইলের কোনো অ্যাপ এটি করতে পারে না। ফোনের নিজস্ব অ্যাপটি যোগ করতে ট্যাপ করুন।</string>
+    <string name="appcare_fix_not_found">এর জন্য ফোনে এমন কোনো অ্যাপ নেই, যা প্রোফাইলে যেতে পারে।</string>
+    <string name="appcare_fix_play">Google Play লাগে এমন অ্যাপ</string>
+    <string name="appcare_fix_play_desc">প্রোফাইলে Play Store ও Play services চালু করতে ট্যাপ করুন</string>
+    <string name="appcare_fix_play_ok">ঠিক আছে: প্রোফাইলে Play Store ও Play services চালু আছে</string>
+    <string name="appcare_fix_text">টেক্সট বাছলে অফিস অ্যাপ ক্র্যাশ করে</string>
+    <string name="appcare_fix_text_desc">Xiaomi HyperOS ও MIUI 14-এ: প্রোফাইলের ভেতরে Xiaomi-র টেক্সট টুলবার হেল্পার লুকায়, যেটি টেক্সট বাছলে অ্যাপ ক্র্যাশ করায়</string>
+    <string name="appcare_fix_text_absent">এই ফোনে Xiaomi-র টেক্সট টুলবার হেল্পার নেই।</string>
+    <string name="appcare_fix_bank">প্রোফাইলে অ্যাপ সঙ্গে সঙ্গে বন্ধ হয়ে যায়</string>
+    <string name="appcare_fix_bank_desc">কিছু ব্যাংকিং অ্যাপ তখনই চালু হয়, যখন ব্যক্তিগত অংশে এর একটি কপি থাকে, বন্ধ করা কপি হলেও। Shelter সেখানে সেই কপি রাখে এবং বন্ধ করে দেয়। Shizuku লাগবে।</string>
+    <string name="appcare_fix_bank_confirm">ব্যক্তিগত অংশে %1$s-এর একটি বন্ধ করা কপি রাখবেন? সেখানে এটি চলে না এবং এর কোনো আইকন থাকে না। পরে সরাতে চাইলে ব্যক্তিগত সেটিংসের “অ্যাপ” থেকে এটি আনইনস্টল করুন।</string>
+    <string name="appcare_fix_bank_go">কপি যোগ করুন</string>
+    <string name="appcare_fix_bank_done">বন্ধ করা কপিটি জায়গামতো আছে। অফিস প্রোফাইলে অ্যাপটি আবার খুলুন।</string>
+    <string name="appcare_fix_bank_copies">বন্ধ করা কপি: %1$s</string>
+    <string name="appcare_copy_exists">এই অ্যাপটি ব্যক্তিগত প্রোফাইলে আগে থেকেই ইনস্টল ও চালু আছে, তাই এভাবে ঠিক করার কিছু নেই।</string>
+    <string name="appcare_fix_payment">অফিস অ্যাপ দিয়ে ট্যাপ করে পেমেন্ট</string>
+    <string name="appcare_fix_payment_desc">ব্যক্তিগত অংশে Shelter-এর পেমেন্ট স্টাব চালু করে, যাতে Android আপনাকে “কন্ট্যাক্টলেস পেমেন্ট”-এ অফিসের ওয়ালেট বাছতে দেয়, এবং সেই পেজটি খোলে</string>
+    <string name="appcare_fix_payment_on">পেমেন্ট স্টাব চালু আছে। “কন্ট্যাক্টলেস পেমেন্ট” খুলতে ট্যাপ করুন।</string>
+
+    <!-- ক্লোন করার আগে -->
+    <string name="appcare_clone">ক্লোন করার আগে</string>
+    <string name="appcare_advice_toggle">কোনো অ্যাপ নিজেই দুটি অ্যাকাউন্ট রাখতে পারলে জানান</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram ও আরও কিছু অ্যাপ ক্লোন ছাড়াই দ্বিতীয় অ্যাকাউন্ট রাখতে পারে। এগুলো ক্লোন করার আগে Shelter সেটা জানিয়ে দেয়।</string>
+    <string name="appcare_advice_title">ক্লোন কি দরকার?</string>
+    <plurals name="appcare_advice_text">
+        <item quantity="one">এই অ্যাপটি নিজেই দ্বিতীয় অ্যাকাউন্ট রাখতে পারে:\n\n%1$s\n\nতবুও অফিস প্রোফাইলে একটি কপি ভালো, যদি প্রতিটি অ্যাকাউন্টের জন্য আলাদা পরিচিতি চান, একটি অ্যাকাউন্ট ফ্রিজ করতে চান, বা দ্বিতীয় অ্যাকাউন্টকে আপনার ব্যক্তিগত ফাইল ও ছবি থেকে দূরে রাখতে চান।</item>
+        <item quantity="other">এই অ্যাপগুলো নিজেরাই দ্বিতীয় অ্যাকাউন্ট রাখতে পারে:\n\n%1$s\n\nতবুও অফিস প্রোফাইলে একটি কপি ভালো, যদি প্রতিটি অ্যাকাউন্টের জন্য আলাদা পরিচিতি চান, একটি অ্যাকাউন্ট ফ্রিজ করতে চান, বা দ্বিতীয় অ্যাকাউন্টকে আপনার ব্যক্তিগত ফাইল ও ছবি থেকে দূরে রাখতে চান।</item>
+    </plurals>
+    <string name="appcare_advice_clone">তবুও ক্লোন করুন</string>
+    <string name="appcare_advice_stop_asking">ক্লোন করুন, আর জিজ্ঞেস করবেন না</string>
+    <string name="appcare_advice_off">Shelter আর জিজ্ঞেস করবে না। আবার চালু করতে: Plus, অ্যাপ, আপডেট, পরিষ্কার ও ব্যাটারি, ক্লোন করার আগে।</string>
+    <string name="appcare_advice_whatsapp">এক অ্যাপে দুটি অ্যাকাউন্ট: সেটিংস, আপনার নামের পাশের তীর, অ্যাকাউন্ট যোগ করুন (দ্বিতীয় নম্বর লাগবে)</string>
+    <string name="appcare_advice_telegram">সর্বোচ্চ তিনটি অ্যাকাউন্ট (Premium-এ আরও বেশি): মেনু, আপনার নামের পাশের তীর, অ্যাকাউন্ট যোগ করুন</string>
+    <string name="appcare_advice_instagram">সর্বোচ্চ পাঁচটি অ্যাকাউন্ট: আপনার প্রোফাইল, ওপরে আপনার ইউজারনেম, অ্যাকাউন্ট যোগ করুন</string>
+    <string name="appcare_advice_threads">কয়েকটি অ্যাকাউন্ট, আপনার প্রোফাইল থেকে বদলানো যায়</string>
+    <string name="appcare_advice_facebook">কয়েকটি অ্যাকাউন্ট, মেনু থেকে বদলানো যায়</string>
+    <string name="appcare_advice_messenger">কয়েকটি অ্যাকাউন্ট, এর সেটিংসে বদলানো যায়</string>
+    <string name="appcare_advice_x">কয়েকটি অ্যাকাউন্ট, অ্যাকাউন্ট মেনু থেকে বদলানো যায়</string>
+    <string name="appcare_advice_tiktok">কয়েকটি অ্যাকাউন্ট: আপনার প্রোফাইল, ওপরে আপনার ইউজারনেম, অ্যাকাউন্ট যোগ করুন</string>
+    <string name="appcare_advice_discord">কয়েকটি অ্যাকাউন্ট: সেটিংস, অ্যাকাউন্ট বদলান</string>
+    <string name="appcare_advice_reddit">কয়েকটি অ্যাকাউন্ট, অ্যাকাউন্ট মেনু থেকে বদলানো যায়</string>
+    <string name="appcare_advice_gmail">যত খুশি অ্যাকাউন্ট: আপনার ছবিতে ট্যাপ করুন, আরেকটি অ্যাকাউন্ট যোগ করুন</string>
+    <string name="appcare_advice_outlook">কয়েকটি অ্যাকাউন্ট: সেটিংস, অ্যাকাউন্ট যোগ করুন</string>
+    <string name="appcare_advice_slack">এক অ্যাপে কয়েকটি ওয়ার্কস্পেস ও অ্যাকাউন্ট</string>
+    <string name="appcare_advice_teams">কয়েকটি অ্যাকাউন্ট, ব্যক্তিগত ও অফিসের একসঙ্গে</string>
+
+    <!-- অ্যাপের যত্ন: ছোট লেখা -->
+    <string name="appcare_lead">অফিস অ্যাপ আপডেট, গোছানো ও ব্যাটারিতে হালকা রাখুন।</string>
+    <string name="appcare_status_window">%1$s-এ আপডেট</string>
+    <string name="appcare_status_off">রাতের আপডেট: বন্ধ</string>
+    <string name="appcare_status_open">%1$s পর্যন্ত আপডেটের সময় চলছে</string>
+    <string name="appcare_uw_off_short">বন্ধ: অ্যাপ স্টোর ফ্রিজ করা অ্যাপ এড়িয়ে যায়</string>
+    <string name="appcare_uw_wifi_desc_short">অথবা ডেটা না মাপা অন্য নেটওয়ার্ক; Shelter ৩ ঘণ্টা পর্যন্ত অপেক্ষা করে</string>
+    <string name="appcare_uw_quiet_desc_short">আপডেটের সময় চলাকালীন এগুলো বন্ধ ও চুপ থাকে</string>
+    <string name="appcare_keep_background_desc_short">Android-এর “বিধিনিষেধ নেই” ব্যাটারি সেটিং। Shizuku লাগবে</string>
+    <string name="appcare_move_short">আগে থেকে থাকা অ্যাপ সরান</string>
+    <string name="appcare_move_desc_short">অফিস প্রোফাইলে চালায় এবং ব্যক্তিগতটি বন্ধ করে</string>
+    <string name="appcare_google_desc_short">ব্যক্তিগত অংশে Google বন্ধ, অফিস প্রোফাইলে চালু</string>
+    <string name="appcare_wakelocks_short">ফোন জাগিয়ে রাখা আটকান</string>
+    <string name="appcare_bucket_desc_short">Android এটিকে কত ঘন ঘন ব্যাকগ্রাউন্ডে চলতে দেয়</string>
+    <string name="appcare_stop_all_desc_short">অফিস অ্যাপ ফোর্স স্টপ করে, সচল রাখার তালিকা ছাড়া</string>
+    <string name="appcare_tpl_toggle_desc_short">নতুন অফিস অ্যাপ সঙ্গে সঙ্গে এই সেটিংস পায়</string>
+    <string name="appcare_tpl_quarantine_desc_short">ক্যামেরা, লোকেশন বা পরিচিতি নয়, আর ছেড়ে গেলেই ফ্রিজ</string>
+    <string name="appcare_tpl_mute_desc_short">এর বিজ্ঞপ্তি আসার সঙ্গে সঙ্গে মুছে যায়</string>
+    <string name="appcare_fix_text_desc_short">Xiaomi HyperOS ও MIUI 14: টেক্সট বাছলে আর ক্র্যাশ নয়</string>
+    <string name="appcare_fix_bank_short">অ্যাপ সঙ্গে সঙ্গে বন্ধ হয়ে যায়</string>
+    <string name="appcare_fix_bank_desc_short">কিছু ব্যাংক অ্যাপের ব্যক্তিগত অংশে একটি কপি লাগে। Shizuku লাগবে</string>
+    <string name="appcare_advice_toggle_short">ক্লোন না লাগলে জানান</string>
+    <string name="appcare_advice_toggle_desc_short">অনেক চ্যাট অ্যাপ ক্লোন ছাড়াই দ্বিতীয় অ্যাকাউন্ট রাখতে পারে</string>
+
+    <!-- অ্যাপ -->
+    <plurals name="apps_status_new">
+        <item quantity="one">%dটি নতুন ব্যক্তিগত অ্যাপ</item>
+        <item quantity="other">%dটি নতুন ব্যক্তিগত অ্যাপ</item>
+    </plurals>
+    <plurals name="apps_status_count">
+        <item quantity="one">অফিস প্রোফাইলে %dটি অ্যাপ</item>
+        <item quantity="other">অফিস প্রোফাইলে %dটি অ্যাপ</item>
+    </plurals>
+    <string name="apps_status_none">অফিস প্রোফাইলে এখনও কোনো অ্যাপ নেই</string>
+    <string name="apps_hero_new">কপি করুন</string>
+    <string name="apps_new_found_short">শেষ বার দেখার পর নতুন</string>
+    <string name="appcare_entry_desc_short">আপডেট, পরিষ্কার, ব্যাটারি ও জেদি অ্যাপের সমাধান</string>
+    <string name="apps_ask_new_desc_short">প্রতিটি নতুন ব্যক্তিগত অ্যাপ অফিস প্রোফাইলে কপি করার প্রস্তাব দেয়</string>
+    <string name="apps_from_link_desc_short">অফিসের ব্রাউজারে খোলে, তাই ডাউনলোড সেখানেই হয়</string>
+    <string name="apps_updates_downloads_desc_short">Download-এ থাকা নতুন APK, শুধু অফিস প্রোফাইলের অ্যাপের জন্য</string>
+    <string name="apps_rebuild_file_desc_short">Shelter বা Switcher-এর সেভ করা তালিকা থেকে</string>
+    <plurals name="apps_stores_status_n">
+        <item quantity="one">অফিস প্রোফাইলে %dটি</item>
+        <item quantity="other">অফিস প্রোফাইলে %dটি</item>
+    </plurals>
+    <string name="apps_stores_status_none">অফিস প্রোফাইলে এখনও নেই</string>
+</resources>

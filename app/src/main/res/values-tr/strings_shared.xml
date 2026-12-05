@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: ortak ekranların ve komutların metinleri -->
+<resources>
+    <string name="net_kids_locked">Çocuk modu açık. Filtreyi yalnızca sahibi kapatabilir veya gevşetebilir: bunu, ekran kilidini soran Shelter\'da değiştirin.</string>
+    <string name="manage_report">Bu uygulamanın nasıl çalıştığını bildir</string>
+</resources>

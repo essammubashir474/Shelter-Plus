@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_kids_locked">儿童模式已开启。只有机主才能关闭或放宽过滤：请在 Shelter 中更改，它会要求验证屏幕锁。</string>
+    <string name="manage_report">反馈这个应用的表现</string>
+</resources>

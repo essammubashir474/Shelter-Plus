@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: الأتمتة والشاشة الرئيسية والأدوات المتقدمة -->
+<resources>
+    <!-- صفحة التجميد التلقائي والقواعد -->
+    <string name="automation_lead">جمّد التطبيقات تلقائيًا: عند الخروج منها، أو ليلًا، أو بعد إعادة التشغيل.</string>
+    <plurals name="automation_status_n">
+        <item quantity="zero">‏%d تطبيق يُجمَّد تلقائيًا</item>
+        <item quantity="one">تطبيق واحد يُجمَّد تلقائيًا</item>
+        <item quantity="two">تطبيقان يُجمَّدان تلقائيًا</item>
+        <item quantity="few">‏%d تطبيقات تُجمَّد تلقائيًا</item>
+        <item quantity="many">‏%d تطبيقًا يُجمَّد تلقائيًا</item>
+        <item quantity="other">‏%d تطبيق يُجمَّد تلقائيًا</item>
+    </plurals>
+    <string name="automation_status_off">لا شيء يُجمَّد تلقائيًا بعد</string>
+    <string name="automation_status_api_on">‏MacroDroid: مفعّل</string>
+    <string name="automation_category_plus_short">مزيد من الأتمتة</string>
+    <string name="automation_screen_off_short">التجميد بعد إطفاء الشاشة</string>
+    <string name="automation_api_desc_short">يمكن لـ MacroDroid وTasker التجميد وإلغاؤه وفتح التطبيقات والقفل</string>
+    <string name="api_events_short">إخبار التطبيقات الأخرى بما يحدث</string>
+    <string name="api_events_desc_receivers_short">تعرف تطبيقات الأتمتة بتغيّر الأوضاع أو التركيز أو التطبيقات المجمّدة</string>
+    <string name="api_receivers_short">من يمكنه تلقي الردود</string>
+    <string name="api_dangerous_desc_short">مسح الملف الشخصي، ومسح بيانات التطبيقات، والشهادات، وسجل الإشعارات</string>
+    <string name="api_dangerous_short">السماح بالأوامر الخطرة</string>
+    <string name="api_dangerous_confirm_title">هل تسمح بالأوامر الخطرة؟</string>
+    <string name="api_docs_short">كل الأوامر</string>
+    <string name="automation_api_help_short">طريقة استخدامه في MacroDroid</string>
+    <string name="condition_entry_short">شروط لـ MacroDroid</string>
+    <string name="auto_entry_desc_short">المجلدات والاختصارات وشرائح NFC وإعدادات التطبيقات والمزيد</string>
+
+    <!-- صفحة الأدوات المتقدمة -->
+    <string name="auto_lead">أدوات إضافية: مجلدات على الشاشة الرئيسية، واختصارات بأسماء، وإعدادات التطبيقات.</string>
+    <string name="auto_intro">أدوات متقدمة للأتمتة والشاشة الرئيسية. كل ما هنا يعمل أيضًا من MacroDroid أو Tasker أو adb (راجع دليل الأتمتة).</string>
+    <string name="auto_entry_desc">مجلدات العمل، والاختصارات، وشرائح NFC، وإعدادات التطبيقات، وصلاحيات لتطبيقات أخرى، ومشاركة الإعدادات</string>
+    <string name="auto_not_here">غير موجود في Shelter</string>
+    <string name="auto_not_here_desc">قواعد الأماكن (ستحتاج إلى موقعك طوال الوقت؛ وقواعد Wi-Fi أو MacroDroid تؤدي ذلك أفضل)، وإعادة تسمية تبويب «العمل» في المشغّل (لا توجد طريقة آمنة لذلك للتطبيقات).</string>
+    <string name="auto_settings_missing">هذا الهاتف ليس فيه شاشة إعدادات كهذه.</string>
+    <string name="auto_access_given">مسموح</string>
+    <string name="auto_access_give">السماح</string>
+
+    <!-- القواعد -->
+    <string name="rules_lead">عندما يحدث شيء ما، يفعل Shelter شيئًا من أجلك.</string>
+    <plurals name="rules_status_n">
+        <item quantity="zero">‏%d قاعدة</item>
+        <item quantity="one">قاعدة واحدة</item>
+        <item quantity="two">قاعدتان</item>
+        <item quantity="few">‏%d قواعد</item>
+        <item quantity="many">‏%d قاعدة</item>
+        <item quantity="other">‏%d قاعدة</item>
+    </plurals>
+    <string name="rules_status_none">لا قواعد بعد</string>
+    <string name="rules_hero_add">إضافة قاعدة</string>
+    <string name="rules_undo_desc_short">إشعار يتيح لك التراجع عما غيّرته قاعدة أو وضع</string>
+    <string name="auto_rules">القواعد</string>
+    <string name="auto_rules_open">القواعد</string>
+    <string name="auto_rules_open_desc">عند فتح تطبيق، في بلد آخر، مع عدة شروط…</string>
+    <string name="auto_rules_tap_hint">انقر على قاعدة لإيقافها مؤقتًا، أو إضافة شروط («فقط إذا…»)، أو مشاركتها أو حذفها.</string>
+    <string name="auto_rules_note">للأماكن (الوصول إلى المنزل، مغادرة العمل) سيحتاج Shelter إلى موقعك طوال الوقت، لذا يترك ذلك لقواعد Wi-Fi، أو لـ MacroDroid أو Tasker مع إضافة Shelter. القواعد الخاصة بالتطبيقات تحتاج إلى الوصول إلى بيانات الاستخدام في الملف الشخصي للعمل؛ أما قواعد شبكة الهاتف فلا تحتاج إلى أي إذن.</string>
+    <string name="auto_rule_app_open">يُفتح تطبيق عمل…</string>
+    <string name="auto_rule_app_close">تخرج من تطبيق عمل…</string>
+    <string name="auto_rule_app_open_x">يُفتح %1$s</string>
+    <string name="auto_rule_app_close_x">تخرج من %1$s</string>
+    <string name="auto_rule_roaming_on">يبدأ التجوال</string>
+    <string name="auto_rule_roaming_off">ينتهي التجوال</string>
+    <string name="auto_rule_country_in">تصل إلى بلد…</string>
+    <string name="auto_rule_country_out">تغادر بلدًا…</string>
+    <string name="auto_rule_country_in_x">تصل إلى %1$s</string>
+    <string name="auto_rule_country_out_x">تغادر %1$s</string>
+    <string name="auto_rule_country_changed">يتغير بلد شبكة الجوّال</string>
+    <string name="auto_rule_sim_changed">تُركَّب شريحة SIM أخرى</string>
+    <string name="auto_rule_conditions">تتحقق عدة شروط معًا…</string>
+    <string name="auto_rule_conditions_short">تتحقق الشروط</string>
+    <string name="auto_rule_conditions_title">عندما تتحقق كل هذه الشروط</string>
+    <string name="auto_rule_only_if_title">فقط إذا</string>
+    <string name="auto_rule_only_if">فقط إذا: %1$s</string>
+    <string name="auto_rule_when_all">عندما: %1$s</string>
+    <string name="auto_rule_and">" و"</string>
+    <string name="auto_rule_do_freeze_some">جمّد بعض التطبيقات…</string>
+    <string name="auto_rule_do_unfreeze_some">ألغِ تجميد بعض التطبيقات…</string>
+    <string name="auto_rule_do_freeze">جمّد %1$s</string>
+    <string name="auto_rule_do_unfreeze">ألغِ تجميد %1$s</string>
+    <string name="auto_rule_edit_conditions">فقط إذا… (الشروط)</string>
+    <string name="auto_rule_usage_needed">لمعرفة متى يُفتح تطبيق عمل أو تخرج منه، يحتاج Shelter إلى «الوصول إلى بيانات الاستخدام» داخل الملف الشخصي للعمل. في الشاشة التالية، اختر Shelter (الذي يحمل شارة العمل) واسمح له.</string>
+    <string name="auto_country_hint">حرفان، مثل DE أو US أو CN</string>
+    <string name="auto_country_bad">اكتب رمز البلد المكوّن من حرفين، مثل DE أو US أو CN.</string>
+
+    <!-- الشروط -->
+    <string name="auto_cond_add">إضافة شرط</string>
+    <string name="auto_cond_add_another">إضافة شرط آخر</string>
+    <string name="auto_cond_continue">متابعة</string>
+    <string name="auto_cond_more">شروط أخرى؟</string>
+    <string name="auto_cond_save">حفظ</string>
+    <string name="auto_cond_none">بلا شروط: تعمل القاعدة في كل مرة.</string>
+    <string name="auto_cond_from">من</string>
+    <string name="auto_cond_to">حتى</string>
+    <string name="auto_cond_percent_hint">النسبة المئوية، من 1 إلى 100</string>
+    <string name="auto_cond_charging">الهاتف يُشحن</string>
+    <string name="auto_cond_not_charging">الهاتف لا يُشحن</string>
+    <string name="auto_cond_wifi">متصل بـ Wi-Fi</string>
+    <string name="auto_cond_not_wifi">غير متصل بـ Wi-Fi</string>
+    <string name="auto_cond_headset">سماعات الرأس موصولة</string>
+    <string name="auto_cond_not_headset">سماعات الرأس غير موصولة</string>
+    <string name="auto_cond_bt_audio">صوت Bluetooth متصل</string>
+    <string name="auto_cond_not_bt_audio">لا صوت عبر Bluetooth</string>
+    <string name="auto_cond_power_saver">توفير البطارية مفعّل</string>
+    <string name="auto_cond_not_power_saver">توفير البطارية متوقف</string>
+    <string name="auto_cond_roaming">في التجوال</string>
+    <string name="auto_cond_not_roaming">ليس في التجوال</string>
+    <string name="auto_cond_battery_below">البطارية أقل من %1$d%%</string>
+    <string name="auto_cond_between">بين %1$s و%2$s</string>
+    <string name="auto_cond_days">في أيام %1$s</string>
+    <string name="auto_cond_country">في %1$s</string>
+    <string name="auto_cond_mode">الوضع هو «%1$s»</string>
+    <string name="auto_cond_no_mode">لا يوجد وضع مفعّل</string>
+    <string name="auto_cond_app">‏%1$s مفتوح</string>
+    <string name="auto_cond_not">ليس (%1$s)</string>
+    <string-array name="auto_condition_choices">
+        <item>الهاتف يُشحن</item>
+        <item>الهاتف لا يُشحن</item>
+        <item>متصل بـ Wi-Fi</item>
+        <item>غير متصل بـ Wi-Fi</item>
+        <item>سماعات الرأس موصولة</item>
+        <item>صوت Bluetooth متصل</item>
+        <item>توفير البطارية مفعّل</item>
+        <item>توفير البطارية متوقف</item>
+        <item>البطارية أقل من…</item>
+        <item>بين وقتين…</item>
+        <item>في أيام معيّنة…</item>
+        <item>في التجوال</item>
+        <item>ليس في التجوال</item>
+        <item>في بلد…</item>
+        <item>ليس في بلد…</item>
+        <item>وضع مفعّل…</item>
+        <item>وضع غير مفعّل…</item>
+        <item>تطبيق عمل مفتوح…</item>
+    </string-array>
+
+    <!-- مجلدات العمل -->
+    <string name="auto_folders">مجلدات العمل</string>
+    <string name="auto_folders_desc">مجلد لتطبيقات العمل على شاشتك الرئيسية، للمشغّلات التي ليس فيها تبويب للعمل. النقر على تطبيق يلغي تجميده ويفتحه.</string>
+    <string name="auto_folder_all">كل تطبيقات العمل</string>
+    <string name="auto_folder_all_desc">التطبيقات: %1$d، حسب آخر مرة فُتحت فيها قائمة Shelter</string>
+    <plurals name="auto_folder_count">
+        <item quantity="zero">‏%d تطبيق</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">‏%d تطبيقات</item>
+        <item quantity="many">‏%d تطبيقًا</item>
+        <item quantity="other">‏%d تطبيق</item>
+    </plurals>
+    <string name="auto_folder_new">مجلد جديد</string>
+    <string name="auto_folder_new_desc">اختر اسمًا والتطبيقات التي توضع فيه</string>
+    <string name="auto_folder_name_hint">اسم المجلد، مثل البنوك</string>
+    <string name="auto_folder_apps">التطبيقات في «%1$s»</string>
+    <string name="auto_folder_pin_ask">هل تريد وضع هذا المجلد على الشاشة الرئيسية؟</string>
+    <string name="auto_folder_pin">إضافة إلى الشاشة الرئيسية</string>
+    <string name="auto_folder_open">فتح</string>
+    <string name="auto_folder_change_apps">تغيير التطبيقات</string>
+    <string name="auto_folder_rename">إعادة التسمية</string>
+    <string name="auto_folder_delete">حذف المجلد</string>
+    <string name="auto_folder_delete_desc">هل تريد حذف «%1$s»؟ تبقى التطبيقات في مكانها؛ ويتوقف أي اختصار إلى المجلد عن العمل.</string>
+    <string name="auto_folder_all_refresh">سبب غياب تطبيق</string>
+    <string name="auto_folder_all_refresh_desc">يعرض هذا المجلد تطبيقات العمل التي رآها Shelter آخر مرة فُتحت فيها قائمة تطبيقاته. بعد تثبيت تطبيقات عمل جديدة، افتح قائمة Shelter مرة واحدة.</string>
+    <string name="auto_folder_none">لا مجلدات بعد. أنشئ واحدًا من «مجلدات العمل».</string>
+    <string name="auto_folder_empty">لا توجد تطبيقات عمل معروفة بعد. افتح Shelter مرة واحدة ليتمكن من رؤية تطبيقات ملفك الشخصي للعمل.</string>
+    <string name="auto_folder_gone">حُذف هذا المجلد في Shelter.</string>
+
+    <!-- الاختصارات -->
+    <string name="auto_shortcuts">اختصارات باسم ولون</string>
+    <string name="auto_shortcut_make">إنشاء اختصار</string>
+    <string name="auto_shortcut_make_desc">اختصار على الشاشة الرئيسية لتطبيق عمل، باسم ولون من اختيارك، حتى لا تتشابه نسختان من التطبيق أبدًا</string>
+    <string name="auto_shortcut_make_desc_short">تطبيق عمل على شاشتك الرئيسية، باسمه ولونه الخاصين</string>
+    <string name="auto_shortcut_name">الاسم على الشاشة الرئيسية</string>
+    <string name="auto_shortcut_name_hint">مثل WhatsApp المتجر</string>
+    <string name="auto_shortcut_color">اللون</string>
+    <string-array name="auto_colors">
+        <item>بلا لون (أيقونة التطبيق نفسها)</item>
+        <item>برتقالي</item>
+        <item>أحمر</item>
+        <item>وردي</item>
+        <item>بنفسجي</item>
+        <item>أزرق</item>
+        <item>أزرق مخضر</item>
+        <item>أخضر</item>
+        <item>رمادي</item>
+    </string-array>
+
+    <!-- شرائح NFC لتطبيقات العمل -->
+    <string name="auto_nfc">شرائح NFC</string>
+    <string name="auto_nfc_desc">اسمح لشرائح NFC بالوصول إلى تطبيقات العمل، مثل شريحة Home Assistant أو بطاقة تطبيق باب. عندما يقرأ الهاتف شريحة يستطيع تطبيق عمل فتحها، يعرض Android ذلك التطبيق أيضًا. يجب ألا يكون تطبيق العمل مجمّدًا. بعض الهواتف لا تمرر الشرائح إلى الملف الشخصي للعمل إطلاقًا: إذا لم يتغير شيء، فهاتفك منها.</string>
+    <string name="auto_nfc_switch">السماح لشرائح NFC بالوصول إلى تطبيقات العمل</string>
+    <string name="auto_nfc_switch_desc">تبقى التطبيقات الشخصية تتلقى شرائحها. متوقف افتراضيًا.</string>
+    <string name="auto_nfc_none">هذا الهاتف لا يدعم NFC.</string>
+
+    <!-- أوضاع تغيّر إعدادات الهاتف -->
+    <string name="auto_phone">أوضاع تغيّر إعدادات الهاتف</string>
+    <string name="auto_phone_desc">يمكن للوضع أيضًا ضبط الرنين و«عدم الإزعاج» والسطوع ومستوى صوت الوسائط. اخترها في «الأوضاع»: انقر على وضع، ثم «إعدادات الهاتف». تتغير عندما تبدّل الأوضاع في Shelter (وأيضًا في تبويب Plus)، أو من تطبيق أتمتة («أتمتة هذه الصفحة» في القائمة). والتبديل الذي يتم بجدول أو قاعدة أو مربع أو تطبيق آخر يغيّرها أيضًا، ما دام «مزامنة لقطات شاشة العمل» مفعّلًا (فهو ينقل الرسالة من الملف الشخصي للعمل).</string>
+    <string name="auto_phone_dnd">الوصول إلى «عدم الإزعاج»</string>
+    <string name="auto_phone_dnd_needed">مطلوب لـ «عدم الإزعاج» والرنين الصامت. انقر للسماح لـ Shelter.</string>
+    <string name="auto_phone_write">تعديل إعدادات النظام</string>
+    <string name="auto_phone_write_needed">مطلوب للسطوع. انقر للسماح لـ Shelter.</string>
+    <string name="auto_phone_modes">فتح الأوضاع</string>
+    <string name="auto_phone_modes_desc">اختر ما يغيّره كل وضع</string>
+    <string name="auto_phone_dnd_ask">لتغيير «عدم الإزعاج» أو كتم صوت الهاتف، يطلب Android أن تسمح لـ Shelter مرة واحدة. في الشاشة التالية، اختر Shelter واسمح له.</string>
+    <string name="auto_phone_write_ask">لتغيير السطوع، يطلب Android أن تسمح لـ Shelter بتعديل إعدادات النظام مرة واحدة.</string>
+    <string name="auto_phone_partly">بعض إعدادات الهاتف في هذا الوضع تحتاج إلى إذنك أولًا: راجع «أدوات متقدمة».</string>
+    <string name="auto_mode_phone">إعدادات الهاتف</string>
+    <string name="auto_mode_phone_title">إعدادات الهاتف لـ «%1$s»</string>
+    <string name="auto_mode_phone_summary">أيضًا: %1$s</string>
+    <string name="auto_mode_filters">إعدادات التطبيقات في هذا الوضع</string>
+    <plurals name="auto_mode_filters_summary">
+        <item quantity="zero">يغيّر إعدادات %d تطبيق</item>
+        <item quantity="one">يغيّر إعدادات تطبيق واحد</item>
+        <item quantity="two">يغيّر إعدادات تطبيقين</item>
+        <item quantity="few">يغيّر إعدادات %d تطبيقات</item>
+        <item quantity="many">يغيّر إعدادات %d تطبيقًا</item>
+        <item quantity="other">يغيّر إعدادات %d تطبيق</item>
+    </plurals>
+    <string name="auto_phone_keep">دون تغيير</string>
+    <string name="auto_phone_row_ringer">الرنين: %1$s</string>
+    <string name="auto_phone_row_dnd">عدم الإزعاج: %1$s</string>
+    <string name="auto_phone_row_brightness">السطوع: %1$s</string>
+    <string name="auto_phone_row_media">صوت الوسائط: %1$s</string>
+    <string name="auto_phone_done">تم</string>
+    <string name="auto_phone_dnd_is">عدم الإزعاج: %1$s</string>
+    <string name="auto_phone_brightness_auto">سطوع تلقائي</string>
+    <string name="auto_phone_brightness_is">السطوع %1$d%%</string>
+    <string name="auto_phone_media_is">صوت الوسائط %1$d%%</string>
+    <string-array name="auto_ringer_choices">
+        <item>دون تغيير</item>
+        <item>الصوت مفعّل</item>
+        <item>اهتزاز</item>
+        <item>صامت</item>
+    </string-array>
+    <string-array name="auto_dnd_choices">
+        <item>دون تغيير</item>
+        <item>متوقف</item>
+        <item>الأولوية فقط</item>
+        <item>المنبّهات فقط</item>
+        <item>كتم الصوت بالكامل</item>
+    </string-array>
+    <string-array name="auto_brightness_choices">
+        <item>دون تغيير</item>
+        <item>تلقائي</item>
+        <item>10 بالمئة</item>
+        <item>25 بالمئة</item>
+        <item>50 بالمئة</item>
+        <item>75 بالمئة</item>
+        <item>100 بالمئة</item>
+    </string-array>
+    <string-array name="auto_media_choices">
+        <item>دون تغيير</item>
+        <item>مكتوم</item>
+        <item>25 بالمئة</item>
+        <item>50 بالمئة</item>
+        <item>75 بالمئة</item>
+        <item>100 بالمئة</item>
+    </string-array>
+
+    <!-- إعدادات التطبيقات وفلاتر الأوضاع -->
+    <string name="auto_cfg">إعدادات التطبيقات</string>
+    <string name="auto_cfg_desc">تسمح تطبيقات كثيرة لمن يديرها بضبط بعض إعداداتها: Chrome (التصفح المتخفي، البحث الآمن، المواقع المحظورة)، وBrave وEdge وGboard وغيرها. يدير Shelter الملف الشخصي للعمل، فيستطيع ضبطها لتطبيقات العمل. كل تطبيق يقرر ما يلتزم به منها. ويمكن للوضع تغييرها أيضًا: «الأوضاع»، انقر على وضع، «إعدادات التطبيقات في هذا الوضع».</string>
+    <string name="auto_cfg_choose">تغيير إعدادات تطبيق</string>
+    <string name="auto_cfg_choose_desc">تطبيقات العمل التي تقدّم إعدادات؛ علامة الاختيار تعني أن بعضها مضبوط</string>
+    <string name="auto_cfg_some_set">بعض الإعدادات مضبوطة</string>
+    <string name="auto_cfg_none">لا يقدّم أي من تطبيقات عملك إعدادات لمن يديره.</string>
+    <string name="auto_cfg_mode_choose">إعدادات التطبيقات في «%1$s»</string>
+    <string name="auto_cfg_title">إعدادات التطبيق</string>
+    <string name="auto_cfg_intro">الإعدادات التي يقدّمها %1$s. يسري التغيير في المرة التالية التي يقرأ فيها التطبيق إعداداته، غالبًا عند فتحه مجددًا.</string>
+    <string name="auto_cfg_mode_intro">ما يغيّره الوضع «%2$s» في %1$s ما دام مفعّلًا. عندما ينتهي الوضع، تعود الإعدادات إلى ما كانت عليه.</string>
+    <string name="auto_cfg_lead">إعدادات يسمح %1$s لـ Shelter بضبطها له.</string>
+    <string name="auto_cfg_mode_lead">إعدادات %1$s التي يغيّرها الوضع «%2$s».</string>
+    <plurals name="auto_cfg_status_n">
+        <item quantity="zero">‏%d إعداد مضبوط</item>
+        <item quantity="one">إعداد واحد مضبوط</item>
+        <item quantity="two">إعدادان مضبوطان</item>
+        <item quantity="few">‏%d إعدادات مضبوطة</item>
+        <item quantity="many">‏%d إعدادًا مضبوطًا</item>
+        <item quantity="other">‏%d إعداد مضبوط</item>
+    </plurals>
+    <string name="auto_cfg_status_none">لم يُضبط شيء بعد</string>
+    <string name="auto_cfg_filter_active">وضعٌ ما يغيّر بعض هذه الإعدادات الآن؛ وتعود عندما ينتهي.</string>
+    <string name="auto_cfg_empty">هذا التطبيق لا يعلن عن أي إعدادات.</string>
+    <string name="auto_cfg_quick">إعداد سريع</string>
+    <string name="auto_cfg_safer">تصفح أكثر أمانًا</string>
+    <string name="auto_cfg_safer_desc">إيقاف التصفح المتخفي، وتفعيل البحث الآمن و«الوضع المقيَّد» في YouTube، وفلترة مواقع البالغين (ما يقدّمه التطبيق من ذلك)</string>
+    <string name="auto_cfg_safer_desc_short">التصفح المتخفي متوقف، والبحث الآمن مفعّل، ومواقع البالغين مفلترة</string>
+    <string name="auto_cfg_safer_confirm">هل تريد ضبط %1$s للتصفح الأكثر أمانًا؟</string>
+    <string name="auto_cfg_apply">تطبيق</string>
+    <string name="auto_cfg_settings">الإعدادات</string>
+    <string name="auto_cfg_more">المزيد</string>
+    <string name="auto_cfg_copy">نسخ كنص</string>
+    <string name="auto_cfg_copy_desc">للاحتفاظ بها، أو لاستخدامها على هاتف آخر</string>
+    <string name="auto_cfg_paste">لصق من نص</string>
+    <string name="auto_cfg_paste_desc">يستبدل هذه الإعدادات بإعدادات نسختها</string>
+    <string name="auto_cfg_paste_none">انسخ الإعدادات كنص أولًا (تبدو هكذا {\"name\": value}).</string>
+    <string name="auto_cfg_paste_confirm">هل تريد استبدال إعدادات %2$s هذه بالإعدادات التي نسختها (%1$d)؟</string>
+    <string name="auto_cfg_clear">مسح الكل</string>
+    <string name="auto_cfg_clear_desc">العودة إلى الإعدادات الافتراضية للتطبيق</string>
+    <string name="auto_cfg_clear_confirm">هل تريد مسح كل إعداد ضبطه Shelter لـ %1$s؟</string>
+    <string name="auto_cfg_clear_mode">إزالة من هذا الوضع</string>
+    <string name="auto_cfg_clear_mode_desc">يتوقف الوضع عن تغيير إعدادات هذا التطبيق</string>
+    <string name="auto_cfg_clear_mode_confirm">هل تريد إيقاف تغيير إعدادات %1$s في هذا الوضع؟</string>
+    <string name="auto_cfg_note">لا يفعل Shelter سوى تمرير هذه الإعدادات؛ ولا يستطيع التحقق مما يفعله التطبيق بها. قد تحتوي الإعدادات على أشياء خاصة (حسابات، عناوين خوادم): لا يمكن لتطبيقات الأتمتة قراءتها أو تغييرها إلا إذا سمحت بالأوامر التي يمكنها حذف البيانات أو كشفها.</string>
+    <string name="auto_cfg_on">مفعّل</string>
+    <string name="auto_cfg_off">متوقف</string>
+    <string name="auto_cfg_unset">غير مضبوط (يقرر التطبيق)</string>
+    <string name="auto_cfg_mode_leave">لا يغيّره الوضع</string>
+    <string name="auto_cfg_now">الآن: %1$s</string>
+    <string name="auto_cfg_mode_sets">يضبط الوضع: %1$s</string>
+    <string name="auto_cfg_mode_unchanged">لا يغيّره الوضع</string>
+    <string name="auto_cfg_default">غير مضبوط (الافتراضي في التطبيق: %1$s)</string>
+    <string name="auto_cfg_not_set">غير مضبوط</string>
+    <string name="auto_cfg_nothing">لا شيء</string>
+    <plurals name="auto_cfg_items">
+        <item quantity="zero">‏%d عنصر</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصران</item>
+        <item quantity="few">‏%d عناصر</item>
+        <item quantity="many">‏%d عنصرًا</item>
+        <item quantity="other">‏%d عنصر</item>
+    </plurals>
+    <string name="auto_cfg_group">مجموعة إعدادات</string>
+    <string name="auto_cfg_number_hint">عدد صحيح (فارغ: غير مضبوط)</string>
+    <string name="auto_cfg_text_hint">نص (فارغ: غير مضبوط)</string>
+    <string name="auto_cfg_json_hint">‏JSON (فارغ: غير مضبوط)</string>
+    <string name="auto_cfg_bad_number">هذا ليس عددًا صحيحًا.</string>
+    <string name="auto_cfg_bad_json">هذا ليس JSON صالحًا من النوع الصحيح.</string>
+
+    <!-- صلاحيات لتطبيقات أخرى -->
+    <string name="auto_powers">صلاحيات لتطبيقات أخرى</string>
+    <string name="auto_powers_desc">امنح إحدى صلاحيات Shelter لتطبيق داخل الملف الشخصي للعمل: مثلًا اسمح لـ Hail أو App Manager بتجميد التطبيقات، أو لتطبيق VPN بتثبيت شهادته. يمكن للتطبيق بعدها استخدام تلك الصلاحية بنفسه، دون أن يسألك.</string>
+    <string name="auto_powers_old">يحتاج إلى Android 8 أو أحدث.</string>
+    <string name="auto_powers_give">منح صلاحية لتطبيق</string>
+    <string name="auto_powers_give_desc">اختر تطبيق عمل، ثم ما يمكنه فعله</string>
+    <string name="auto_powers_for">ما يمكن لـ %1$s فعله</string>
+    <string name="auto_powers_confirm_title">هل تريد منح %1$s هذه الصلاحيات؟</string>
+    <string name="auto_powers_confirm">سيتمكن %1$s من فعل ما يلي في الملف الشخصي للعمل دون أن يسألك:\n%2$s\n\nلا تمنح الصلاحيات إلا لتطبيقات تثق بها. يمكنك سحبها من هنا في أي وقت.</string>
+    <string name="auto_powers_confirm_yes">منح</string>
+    <string name="auto_scope_package_access">تجميد التطبيقات وإلغاء تجميدها وإيقافها مؤقتًا</string>
+    <string name="auto_scope_permission_grant">السماح بأذونات التطبيقات ورفضها</string>
+    <string name="auto_scope_app_restrictions">تغيير إعدادات التطبيقات</string>
+    <string name="auto_scope_cert_install">تثبيت الشهادات وإزالتها</string>
+    <string name="auto_scope_block_uninstall">منع إلغاء تثبيت التطبيقات</string>
+    <string name="auto_scope_enable_system_app">تفعيل التطبيقات المدمجة</string>
+    <string name="auto_scope_install_existing">إضافة تطبيقات موجودة على الهاتف أصلًا</string>
+    <string name="auto_scope_keep_uninstalled">الاحتفاظ بالتطبيقات المُلغى تثبيتها لوقت لاحق</string>
+    <string name="auto_scope_cert_selection">اختيار الشهادات للتطبيقات</string>
+
+    <!-- مشاركة إعداد -->
+    <string name="auto_share">مشاركة إعداد</string>
+    <string name="auto_share_desc">حوّل وضعًا أو قاعدة أو مجلد عمل إلى رمز قصير ورمز QR. ينسخ صديقك الرمز (أو يمسح رمز QR بالكاميرا وينسخ النص) ويستورده في Shelter لديه. لا يرسل Shelter نفسه أي شيء إلى أي مكان.</string>
+    <string name="auto_share_mode">مشاركة وضع</string>
+    <string name="auto_share_rule">مشاركة قاعدة</string>
+    <string name="auto_share_folder">مشاركة مجلد عمل</string>
+    <string name="auto_share_this">مشاركة</string>
+    <string name="auto_share_import">استيراد إعداد</string>
+    <string name="auto_share_import_desc">الصق رمزًا شاركه أحدهم معك</string>
+    <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
+    <string name="auto_share_import_yes">استيراد</string>
+    <string name="auto_share_not_code">هذا ليس رمز إعداد Shelter. تبدأ الرموز بـ SHELTER-SETUP:1:</string>
+    <string name="auto_share_is_mode">وضع باسم «%1$s» يضم %2$d من التطبيقات. تُضاف فقط التطبيقات الموجودة في ملفك الشخصي للعمل.</string>
+    <string name="auto_share_is_folder">مجلد عمل باسم «%1$s» يضم %2$d من التطبيقات.</string>
+    <string name="auto_share_is_rule">قاعدة. تُضاف متوقفة مؤقتًا: راجعها في «القواعد» وفعّلها.</string>
+    <string name="auto_share_done_mode">تمت إضافة الوضع «%1$s» مع %2$d من أصل %3$d من تطبيقاته.</string>
+    <string name="auto_share_done_rule">تمت إضافة القاعدة، متوقفة مؤقتًا. افتح «القواعد» لمراجعتها وتفعيلها.</string>
+    <string name="auto_share_done_folder">تمت إضافة المجلد. ضعه على الشاشة الرئيسية من «مجلدات العمل».</string>
+    <string name="auto_share_code_desc">امسحه بكاميرا هاتف، أو أرسل الرمز أو انسخه.</string>
+    <string name="auto_share_code_long">طويل جدًا على رمز QR: أرسل الرمز أو انسخه بدلًا من ذلك.</string>
+    <string name="auto_share_send">إرسال</string>
+    <string name="auto_share_copy">نسخ</string>
+    <string name="auto_share_copied">تم النسخ</string>
+    <string name="auto_share_qr">رمز QR للإعداد</string>
+    <plurals name="auto_share_filters_ask">
+        <item quantity="zero">يغيّر هذا الوضع أيضًا إعدادات %d تطبيق. قد تحتوي الإعدادات على أشياء خاصة مثل الحسابات أو عناوين الخوادم. هل تريد وضعها في الرمز أيضًا؟</item>
+        <item quantity="one">يغيّر هذا الوضع أيضًا إعدادات تطبيق واحد. قد تحتوي الإعدادات على أشياء خاصة مثل الحسابات أو عناوين الخوادم. هل تريد وضعها في الرمز أيضًا؟</item>
+        <item quantity="two">يغيّر هذا الوضع أيضًا إعدادات تطبيقين. قد تحتوي الإعدادات على أشياء خاصة مثل الحسابات أو عناوين الخوادم. هل تريد وضعها في الرمز أيضًا؟</item>
+        <item quantity="few">يغيّر هذا الوضع أيضًا إعدادات %d تطبيقات. قد تحتوي الإعدادات على أشياء خاصة مثل الحسابات أو عناوين الخوادم. هل تريد وضعها في الرمز أيضًا؟</item>
+        <item quantity="many">يغيّر هذا الوضع أيضًا إعدادات %d تطبيقًا. قد تحتوي الإعدادات على أشياء خاصة مثل الحسابات أو عناوين الخوادم. هل تريد وضعها في الرمز أيضًا؟</item>
+        <item quantity="other">يغيّر هذا الوضع أيضًا إعدادات %d تطبيق. قد تحتوي الإعدادات على أشياء خاصة مثل الحسابات أو عناوين الخوادم. هل تريد وضعها في الرمز أيضًا؟</item>
+    </plurals>
+    <string name="auto_share_filters_include">تضمينها</string>
+    <string name="auto_share_filters_leave_out">استبعادها</string>
+    <string name="auto_share_mode_extras">يحتوي الرمز على المزيد. حدّد ما تريد إضافته أيضًا:</string>
+    <string name="auto_share_with_schedule">جدوله. %1$s</string>
+    <string name="auto_share_with_kids">جعله وضع أطفال: يقفل Shelter نفسه ما دام مفعّلًا، والخروج منه يحتاج إلى بصمتك أو قفل الشاشة</string>
+    <string name="auto_share_with_phone">إعدادات الهاتف فيه: %1$s</string>
+    <string name="auto_share_with_filters">إعدادات التطبيقات التي يضبطها ما دام مفعّلًا:\n%1$s</string>
+    <string name="auto_share_filters_warning">لا تُضف إعدادات تطبيقات إلا من شخص تثق به: فهي قد تغيّر وجهة اتصال التطبيق (خادم وكيل أو خادم آخر) وما يسمح به.</string>
+    <string name="auto_share_left_out">لم يُضف: %1$s. يمكنك ضبط هذه بنفسك في صفحة «الأوضاع».</string>
+    <string name="auto_share_part_schedule">الجدول</string>
+    <string name="auto_share_part_kids">وضع الأطفال</string>
+    <string name="auto_share_part_phone">إعدادات الهاتف</string>
+    <string name="auto_share_part_filters">إعدادات التطبيقات</string>
+</resources>

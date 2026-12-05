@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: экстренные случаи -->
+<resources>
+    <string name="safety_intro">Для случаев, когда ваш телефон в чужих руках: на границе, на митинге или блокпосту, в ремонте или после кражи. Всё здесь происходит на вашем телефоне, ничего никуда не отправляется.</string>
+    <string name="safety_lead">Будьте готовы к тому, что ваш телефон окажется в чужих руках.</string>
+    <plurals name="safety_status_hidden">
+        <item quantity="one">Скрыто %d приложение</item>
+        <item quantity="few">Скрыто %d приложения</item>
+        <item quantity="many">Скрыто %d приложений</item>
+        <item quantity="other">Скрыто %d приложения</item>
+    </plurals>
+    <string name="safety_status_border">Режим границы включён</string>
+    <string name="safety_status_repair">Режим ремонта включён</string>
+    <plurals name="safety_status_ready">
+        <item quantity="one">Готово · в экстренном списке: %d</item>
+        <item quantity="few">Готово · в экстренном списке: %d</item>
+        <item quantity="many">Готово · в экстренном списке: %d</item>
+        <item quantity="other">Готово · в экстренном списке: %d</item>
+    </plurals>
+    <string name="safety_hero_back">Вернуть</string>
+    <string name="safety_hero_end">Выключить</string>
+    <string name="safety_hero_hide">Скрыть сейчас</string>
+    <string name="safety_on_since">Включено с %1$s</string>
+    <string name="safety_status_deletes">Удаляет рабочий профиль</string>
+    <string name="safety_off">Выкл.</string>
+    <string name="safety_days">Дней: %1$d</string>
+    <string name="safety_working">Секунду…</string>
+    <string name="safety_back_count">Возвращено приложений: %1$d</string>
+
+    <!-- Три действия в экстренном случае, вверху страницы -->
+    <string name="safety_emergency">В экстренном случае</string>
+
+    <!-- После экстренного случая -->
+    <string name="safety_hidden_now">Скрыто сейчас</string>
+    <string name="safety_hidden_now_title">Скрыто приложений в экстренном случае: %1$d</string>
+    <plurals name="safety_hidden_now_n">
+        <item quantity="one">Скрыто %d приложение</item>
+        <item quantity="few">Скрыто %d приложения</item>
+        <item quantity="many">Скрыто %d приложений</item>
+        <item quantity="other">Скрыто %d приложения</item>
+    </plurals>
+    <string name="safety_hidden_by">Причина: %1$s (%2$s)</string>
+    <string name="safety_hidden_back">Вернуть приложения</string>
+    <string name="safety_hidden_back_desc">Нажмите, чтобы снова разморозить приложения (%1$d)</string>
+    <string name="safety_hidden_back_short">Размораживает скрытые приложения, когда вы в безопасности</string>
+    <string name="safety_hidden_back_confirm">Снова разморозить эти приложения?\n\n%1$s</string>
+
+    <!-- Экстренный список -->
+    <string name="safety_apps">Ваш экстренный список</string>
+    <string name="safety_apps_title">Что скрывать в экстренном случае</string>
+    <string name="safety_apps_all">Все рабочие приложения</string>
+    <string name="safety_apps_choose">Только выбранные мной</string>
+    <string name="safety_apps_desc">Режим границы, тревожная кнопка, признаки кражи, код принуждения и режим ремонта замораживают эти приложения. Замороженные приложения пропадают из лаунчера и не запускаются, пока их не разморозят. Клавиатура, которой вы печатаете, никогда не замораживается.</string>
+
+    <!-- Режим для границы и протестов -->
+    <string name="safety_border">Режим для границы и протестов</string>
+    <string name="safety_border_start">Включить режим границы</string>
+    <string name="safety_border_start_desc">Одно нажатие перед границей, митингом или блокпостом</string>
+    <string name="safety_border_go">Включить</string>
+    <string name="safety_border_confirm">Режим границы:\n\n• выключит отпечаток, лицо и Smart Lock для экрана блокировки телефона и для рабочего профиля\n• будет снова просить PIN-код через минуту бездействия\n• скроет содержимое рабочих уведомлений на экране блокировки\n• заморозит приложения из вашего экстренного списка\n• заблокирует рабочий профиль, чтобы его данные оставались зашифрованными, пока не введён PIN-код\n\nЕсли у телефона и рабочего профиля одна блокировка, телефон заблокируется сразу. Когда вы выключите режим границы, всё вернётся как было.</string>
+    <string name="safety_border_started">Режим границы включён. Скрыто приложений: %1$d.\n\nСейчас телефон заблокируется. Разблокируйте его PIN-кодом: отпечаток и лицо останутся выключенными, пока вы не выключите режим границы здесь.</string>
+    <string name="safety_border_partly">Невозможно на этом телефоне: %1$s</string>
+    <string name="safety_border_on">Режим границы включён (с %1$s)</string>
+    <string name="safety_border_end">Выключить режим границы</string>
+    <string name="safety_border_end_desc">Нажмите, чтобы выключить: отпечаток, лицо и скрытые приложения вернутся</string>
+    <string name="safety_border_end_confirm">Отпечаток, лицо и Smart Lock, время до блокировки и уведомления на экране блокировки вернутся к прежним настройкам, а приложения, замороженные режимом границы, разморозятся.</string>
+    <string name="safety_border_desc">Совет EFF для протестов и пересечения границ: палец или лицо можно приложить к телефону силой, а PIN-код из головы силой не достать. Режим границы делает это для всего телефона одним нажатием и одним нажатием всё отменяет.</string>
+
+    <!-- Тревожная кнопка -->
+    <string name="safety_panic">Тревожная кнопка</string>
+    <string name="safety_panic_now">Скрыть приложения и заблокировать сейчас</string>
+    <string name="safety_panic_now_desc">То же, что сигнал от тревожного приложения</string>
+    <string name="safety_panic_now_desc_short">Замораживает экстренный список и блокирует рабочие приложения</string>
+    <string name="safety_panic_now_confirm">Заморозить приложения из экстренного списка и заблокировать рабочие приложения? Вернуть их можно на этой странице.</string>
+    <string name="safety_panic_now_go">Скрыть и заблокировать</string>
+    <string name="safety_panic_apps">Тревожные приложения</string>
+    <string name="safety_panic_apps_none">Ничего не подключено. В Ripple или другом тревожном приложении (PanicKit) выберите Shelter как приложение, которое нужно запускать.</string>
+    <string name="safety_panic_apps_none_short">Пока нет. В тревожном приложении, например Ripple, выберите Shelter.</string>
+    <string name="safety_panic_apps_connected">Подключено: %1$s. Нажмите, чтобы отключить.</string>
+    <string name="safety_panic_apps_connected_short">Подключено: %1$s</string>
+    <string name="safety_panic_status_none">Тревожное приложение не подключено</string>
+    <string name="safety_panic_disconnect">Отключить</string>
+    <string name="safety_panic_disconnect_confirm">Приложение %1$s больше не сможет подавать сигнал Shelter.</string>
+    <string name="safety_panic_response">Что делает сигнал тревожного приложения</string>
+    <string name="safety_panic_response_lock">Заблокировать рабочий профиль</string>
+    <string name="safety_panic_response_freeze">Скрыть приложения и заблокировать</string>
+    <string name="safety_panic_response_wipe">Удалить рабочий профиль</string>
+    <string name="safety_panic_response_lock_tile">Заблокировать</string>
+    <string name="safety_panic_response_freeze_tile">Скрыть</string>
+    <string name="safety_panic_response_wipe_tile">Удалить всё</string>
+    <string name="safety_panic_connect_title">Подключить тревожное приложение?</string>
+    <string name="safety_panic_connect_text">Приложение %1$s хочет подавать сигнал Shelter. Когда в нём нажмут тревожную кнопку, Shelter выполнит действие «%2$s».\n\nShelter будет слушаться только этого приложения. Изменить или отменить это можно в Shelter Plus, «Экстренные случаи».</string>
+    <string name="safety_panic_connect_yes">Подключить</string>
+    <string name="safety_panic_desc">Приложения автоматизации (MacroDroid, Tasker) могут нажимать ту же кнопку, например с ярлыка на главном экране или по сочетанию нажатий кнопок. Команда есть в пункте «Автоматизировать» в меню.</string>
+
+    <!-- Удаление профиля -->
+    <string name="safety_wipe_title">Удалить рабочий профиль?</string>
+    <string name="safety_wipe_yes">Да, удалить всё</string>
+    <string name="safety_wipe_panic_confirm">Когда подключённое тревожное приложение подаст сигнал, рабочий профиль и всё в нём (приложения, их данные, фото и файлы) будут сразу удалены без лишних вопросов. Это нельзя отменить.</string>
+    <string name="safety_wipe_duress_confirm">Когда будет введён код принуждения, рабочий профиль и всё в нём (приложения, их данные, фото и файлы) будут сразу удалены без лишних вопросов. Это нельзя отменить.</string>
+    <string name="safety_wipe_deadman_confirm">Если телефон долго не разблокировать (дней: %1$d), рабочий профиль и всё в нём будут удалены. Shelter предупредит за день. Это нельзя отменить.</string>
+
+    <!-- Кража и изъятие -->
+    <string name="safety_theft">Кража и изъятие</string>
+    <string name="safety_theft_intro">Пока телефон заблокирован, Shelter следит за признаками того, что он в чужих руках. Тогда Shelter скрывает приложения из экстренного списка, блокирует рабочий профиль и сообщает вам об этом после следующей разблокировки.</string>
+    <string name="safety_theft_sim">Извлечена SIM-карта</string>
+    <string name="safety_theft_sim_desc">Или заменена картой другого оператора</string>
+    <string name="safety_theft_airplane">Включён режим полёта</string>
+    <string name="safety_theft_airplane_desc">Воры делают это первым делом, чтобы телефон нельзя было найти</string>
+    <string name="safety_theft_usb">Подключён компьютер</string>
+    <string name="safety_theft_usb_desc">USB-кабель к компьютеру или устройству для считывания данных. Зарядка от розетки не считается.</string>
+    <string name="safety_theft_usb_desc_short">Кабель к компьютеру. Зарядка от розетки не считается.</string>
+    <string name="safety_theft_unlocks">Слишком много неверных попыток</string>
+    <string name="safety_theft_unlocks_n">После неверных попыток: %1$d</string>
+    <string name="safety_theft_desc">Работает, только пока открыт экран блокировки (кроме неверных попыток). Неверные попытки считаются подряд: удачная разблокировка или час без неверных попыток начинает счёт заново. Для отслеживания нужен фоновый помощник Shelter в рабочем профиле (там он показывает уведомление). На телефонах, которые закрывают приложения ради экономии батареи, разрешите Shelter работать в фоне.</string>
+    <string name="safety_reason_sim">извлечена SIM-карта</string>
+    <string name="safety_reason_airplane">на заблокированном телефоне включён режим полёта</string>
+    <string name="safety_reason_usb">к заблокированному телефону подключён компьютер</string>
+    <string name="safety_reason_unlocks">слишком много неверных попыток разблокировки</string>
+    <string name="safety_reason_deadman">телефон не разблокировали несколько дней</string>
+    <string name="safety_reason_duress">код принуждения</string>
+    <string name="safety_reason_panic">тревожная кнопка</string>
+    <string name="safety_reason_panicapp">сигнал тревожного приложения</string>
+    <string name="safety_reaction_notice_title">Shelter скрыл ваши рабочие приложения</string>
+    <string name="safety_reaction_notice_text">Причина: %1$s (%2$s). Заморожено приложений: %3$d, рабочий профиль заблокирован. Вернуть их можно в Shelter Plus, «Экстренные случаи».</string>
+
+    <!-- Оповещение о вторжении -->
+    <string name="safety_intruder">Оповещение о вторжении</string>
+    <string name="safety_intruder_on">Записывать неудачные попытки</string>
+    <string name="safety_intruder_on_desc">Неверные разблокировки, отпечатки, незнакомые блокировке Shelter, и попытки угадать код калькулятора. Вы узнаете о них после следующей разблокировки.</string>
+    <string name="safety_intruder_on_desc_short">Неверные разблокировки и коды. Вы узнаете о них после разблокировки.</string>
+    <string name="safety_intruder_log">Неудачные попытки</string>
+    <string name="safety_intruder_none">Ничего не записано</string>
+    <string name="safety_intruder_count">Записано: %1$d, последняя — %2$s</string>
+    <string name="safety_intruder_clear">Очистить список</string>
+    <string name="safety_intruder_clear_confirm">Забыть все записанные неудачные попытки?</string>
+    <string name="safety_intruder_src_lock">Блокировка Shelter: незнакомый отпечаток или лицо</string>
+    <string name="safety_intruder_src_calc">Калькулятор: неверный код</string>
+    <string name="safety_intruder_src_unlock">Неверный PIN-код, графический ключ или пароль (телефон или рабочий профиль)</string>
+    <string name="safety_intruder_times">(раз: %1$d)</string>
+    <string name="safety_intruder_desc">Shelter не делает фото. Если оно вам нужно, приложение автоматизации с доступом к камере может реагировать на событие Shelter «intruder» (см. руководство по автоматизации).</string>
+    <string name="safety_intruder_notice_title">Кто-то пытался войти</string>
+    <string name="safety_intruder_notice_work">Неверных попыток разблокировки: %1$d, последняя — %2$s. Подробнее в Shelter Plus, «Экстренные случаи».</string>
+    <string name="safety_intruder_notice_main">Неудачных попыток открыть Shelter: %1$d, последняя — %2$s.</string>
+
+    <!-- Код принуждения -->
+    <string name="safety_duress">Код принуждения</string>
+    <string name="safety_duress_calc_first">Сначала настройте маскировку под калькулятор</string>
+    <string name="safety_duress_calc_first_short">Сначала настройте калькулятор</string>
+    <string name="safety_duress_calc_first_desc">Код принуждения работает в калькуляторе («Внешний вид», «Маскировка»)</string>
+    <string name="safety_duress_code">Код принуждения</string>
+    <string name="safety_duress_code_set">Задан. Нажмите, чтобы изменить или удалить.</string>
+    <string name="safety_duress_code_set_short">Задан</string>
+    <string name="safety_duress_code_unset">Не задан</string>
+    <string name="safety_duress_change">Изменить</string>
+    <string name="safety_duress_remove">Удалить</string>
+    <string name="safety_duress_remove_title">Удалить код принуждения?</string>
+    <string name="safety_duress_remove_text">Ввод этого кода в калькуляторе больше не будет скрывать ваши приложения.</string>
+    <string name="safety_duress_status_calc">Нужна маскировка под калькулятор</string>
+    <string name="safety_duress_link">Маскировка под калькулятор</string>
+    <string name="safety_duress_link_desc">Здесь задаются калькулятор и его настоящий код</string>
+    <string name="safety_duress_hint">От 3 до 15 цифр, не настоящий код</string>
+    <string name="safety_duress_does">Что происходит при вводе</string>
+    <string name="safety_duress_desc">Если вас заставят открыть калькулятор, введите код принуждения и «=» вместо настоящего кода. Калькулятор просто покажет число, а Shelter в фоне скроет приложения и заблокирует рабочий профиль (или удалит его, если вы так выбрали). Если у рабочего профиля та же блокировка, что у телефона, его блокировка выключила бы весь экран, поэтому он заблокируется, когда экран выключится в следующий раз. Это работает только в калькуляторе Shelter: экран блокировки телефона никогда не сообщает приложениям, что на нём ввели.</string>
+    <string name="safety_duress_needs_calculator">Сначала задайте настоящий код калькулятора (Shelter Plus, «Внешний вид», «Маскировка»).</string>
+    <string name="safety_duress_short">Код принуждения должен состоять из 3–15 цифр.</string>
+    <string name="safety_duress_same">Код принуждения должен отличаться от кода калькулятора.</string>
+
+    <!-- Режим ремонта -->
+    <string name="safety_repair">Режим ремонта</string>
+    <string name="safety_repair_start">Включить режим ремонта</string>
+    <string name="safety_repair_start_desc">Перед тем как отдать телефон в ремонт или другу</string>
+    <string name="safety_repair_on_short">Выключить режим ремонта</string>
+    <string name="safety_repair_go">Включить</string>
+    <string name="safety_repair_confirm">Приложения из экстренного списка будут заморожены, а рабочий профиль заблокирован.\n\nСовет: включите на этой странице код для набора и один раз проверьте его. Тогда режим ремонта будет скрывать и значок Shelter.</string>
+    <string name="safety_repair_confirm_icon">Приложения из экстренного списка будут заморожены, рабочий профиль заблокирован, а значок Shelter скрыт.\n\nЧтобы вернуться, наберите %1$s в приложении «Телефон» и выключите режим ремонта здесь.</string>
+    <string name="safety_repair_started">Режим ремонта включён. Скрыто приложений: %1$d. Сейчас рабочий профиль заблокируется.</string>
+    <string name="safety_repair_on">Режим ремонта включён (с %1$s)</string>
+    <string name="safety_repair_end_desc">Нажмите, чтобы выключить: скрытые приложения (и значок Shelter) вернутся</string>
+    <string name="safety_repair_desc">Как режим обслуживания у Samsung, но для любого телефона: тот, у кого в это время ваш телефон, не найдёт рабочих приложений.</string>
+
+    <!-- Снова скрывать после выхода -->
+    <string name="safety_hide_again">Снова скрывать после выхода</string>
+    <string name="safety_recents">Не показывать Shelter в недавних приложениях</string>
+    <string name="safety_recents_short">Скрыть Shelter из недавних</string>
+    <string name="safety_recents_desc">Shelter не появляется в списке недавних приложений</string>
+    <string name="safety_recents_status">Скрыт из недавних приложений</string>
+    <string name="safety_hide_again_apps">Замораживать эти приложения сразу после выхода из них</string>
+    <string name="safety_hide_again_apps_short">Замораживать после выхода</string>
+    <string name="safety_hide_again_access">Чтобы замечать, когда вы выходите из приложения, Shelter нужен «доступ к истории использования» в рабочем профиле.</string>
+    <string name="safety_hide_again_access_short">Нужен, чтобы замечать выход из приложения</string>
+    <plurals name="safety_hide_again_status_n">
+        <item quantity="one">%d приложение — заморозка при выходе</item>
+        <item quantity="few">%d приложения — заморозка при выходе</item>
+        <item quantity="many">%d приложений — заморозка при выходе</item>
+        <item quantity="other">%d приложения — заморозка при выходе</item>
+    </plurals>
+    <string name="safety_hide_again_status_access">Нужен доступ к истории использования</string>
+    <string name="safety_hide_again_desc">Для каждого выбранного приложения включает правило автозаморозки «Замораживать сразу после выхода», так что приложения сами снова прячутся через несколько секунд после того, как вы из них выйдете или выключите экран.</string>
+
+    <!-- Код для набора -->
+    <string name="safety_dial">Открывать Shelter набором кода</string>
+    <string name="safety_dial_on">Открывать Shelter кодом %1$s</string>
+    <string name="safety_dial_on_desc">Наберите код в приложении «Телефон»</string>
+    <string name="safety_dial_try">Теперь проверьте один раз: откройте приложение «Телефон» и наберите %1$s. Откроется Shelter или появится уведомление, на которое нужно нажать. Только после этого Shelter сможет скрыть свой значок.</string>
+    <string name="safety_dial_tested">Проверено: %1$s открывает Shelter на этом телефоне.</string>
+    <string name="safety_dial_untested">Ещё не проверено: наберите %1$s один раз, чтобы убедиться, что ваше приложение «Телефон» передаёт коды.</string>
+    <string name="safety_dial_status_tested">Вкл. · проверено</string>
+    <string name="safety_dial_status_untested">Вкл. · ещё не проверено</string>
+    <string name="safety_dial_status_icon">Вкл. · значок Shelter скрыт</string>
+    <string name="safety_dial_desc">Работает с приложением «Телефон» от Google и с большинством других. Приложения некоторых производителей такие коды игнорируют. В Android 10 и новее вместо открытия Shelter может появиться уведомление, на которое нужно нажать (если Shelter не разрешено показываться поверх других приложений).</string>
+    <string name="safety_dial_notice_title">Нажмите, чтобы открыть</string>
+    <string name="safety_dial_notice_text">Набранный вами код</string>
+    <string name="safety_icon_hide">Скрыть значок Shelter</string>
+    <string name="safety_icon_hide_desc">Shelter пропадёт из меню приложений; код для набора вернёт его</string>
+    <string name="safety_icon_needs_dial">Сначала включите код для набора и проверьте его один раз: это путь назад к скрытому Shelter.</string>
+    <string name="safety_icon_needs_dial_short">Сначала проверьте код для набора: это ваш путь назад</string>
+    <string name="safety_icon_hide_confirm">Значок Shelter и его маскировка исчезнут. Чтобы открыть Shelter, наберите %1$s в приложении «Телефон».\n\nЕсли код вдруг перестанет работать, установите поверх ту же версию Shelter: это вернёт значок.</string>
+    <string name="safety_icon_hide_go">Скрыть значок</string>
+
+    <!-- Режим поездки -->
+    <string name="safety_travel">Режим поездки</string>
+    <string name="safety_travel_intro">Перед рискованной поездкой упакуйте список рабочих приложений и настройки Shelter в файл, который открывается только вашей парольной фразой, а затем удалите рабочий профиль, чтобы ничего нельзя было найти. После поездки снова настройте рабочий профиль и восстановите его здесь. Данные приложений не упаковываются: сначала скопируйте нужные файлы.</string>
+    <string name="safety_travel_status_none">Ничего не упаковано</string>
+    <string name="safety_travel_packed">Упаковано %1$s</string>
+    <string name="safety_travel_packed_desc">Приложений: %1$d и настройки Shelter. Хранится внутри Shelter на этом телефоне</string>
+    <string name="safety_travel_pack">Упаковать перед поездкой</string>
+    <string name="safety_travel_pack_desc">Список рабочих приложений и настройки Shelter под защитой парольной фразы</string>
+    <string name="safety_travel_pack_desc_short">Список рабочих приложений и настройки под парольной фразой</string>
+    <string name="safety_travel_pack_confirm">Shelter упакует список ваших рабочих приложений и свои настройки для рабочего профиля под защитой выбранной вами парольной фразы. Файл останется внутри Shelter на этом телефоне (в личном профиле). Можно также сохранить копию в другом месте.\n\nНе упаковываются: данные приложений, ваши аккаунты, фото и файлы.</string>
+    <string name="safety_travel_pack_replaces">Это заменит файл, упакованный %1$s. Если это единственная запись о рабочем профиле, который вы уже удалили, сначала сохраните его копию (или восстановите профиль из него).</string>
+    <string name="safety_travel_exists">Упакованный файл уже есть (упакован %1$s). Новая упаковка заменит его: для этого отправьте replace=true.</string>
+    <string name="safety_travel_pack_go">Выбрать парольную фразу</string>
+    <string name="safety_travel_packed_done">Упаковано приложений: %1$d и настройки Shelter.\n\nДальше: скопируйте нужные файлы, затем удалите рабочий профиль.</string>
+    <string name="safety_travel_save_copy">Сохранить копию</string>
+    <string name="safety_travel_saved">Копия сохранена</string>
+    <string name="safety_travel_delete_profile">Удалить рабочий профиль</string>
+    <string name="safety_travel_delete_profile_desc">Открывает удаление в два шага в самом Shelter, где сначала можно скопировать файлы</string>
+    <string name="safety_travel_delete_profile_desc_short">Удаление в Shelter, где сначала можно скопировать файлы</string>
+    <string name="safety_travel_unpack">Восстановить после поездки</string>
+    <string name="safety_travel_unpack_desc">Когда рабочий профиль снова настроен: приложения, настройки и список аккаунтов, в которые нужно войти</string>
+    <string name="safety_travel_unpack_desc_short">Приложения, настройки и список аккаунтов, куда снова войти</string>
+    <string name="safety_travel_unpack_copy">Восстановить из сохранённой копии</string>
+    <string name="safety_travel_unpack_copy_desc">Открыть копию, сохранённую в другом месте</string>
+    <string name="safety_travel_forget">Удалить упакованный файл</string>
+    <string name="safety_travel_forget_desc">Когда он больше не нужен</string>
+    <string name="safety_travel_forget_confirm">Удалить упакованный файл, который хранится внутри Shelter? Копии в других местах не пострадают.</string>
+    <string name="safety_travel_pass">Парольная фраза</string>
+    <string name="safety_travel_pass_again">Повторите парольную фразу</string>
+    <string name="safety_travel_pass_desc">Не меньше 8 символов. Без неё файл не открыть никому, даже вам.</string>
+    <string name="safety_travel_pass_enter">Парольная фраза, которую вы выбрали при упаковке</string>
+    <string name="safety_travel_pass_differ">Парольные фразы не совпадают.</string>
+    <string name="safety_travel_pass_short">В парольной фразе должно быть не меньше 8 символов.</string>
+    <string name="safety_travel_none">Упакованного файла нет.</string>
+    <string name="safety_travel_bad">Это не файл поездки Shelter, или он повреждён.</string>
+    <string name="safety_travel_wrong_pass">Неверная парольная фраза.</string>
+    <string name="safety_travel_rebuild">Восстановить рабочий профиль</string>
+    <string name="safety_travel_rebuild_plan">Приложений, которые можно скопировать из личного профиля: %1$d. Приложений, которых нет на этом телефоне: %2$d. Настройки Shelter для рабочего профиля тоже будут восстановлены.</string>
+    <string name="safety_travel_rebuild_missing">Установите их из магазина в рабочий профиль:</string>
+    <string name="safety_travel_rebuild_go">Восстановить</string>
+    <string name="safety_travel_not_copied">Не удалось скопировать: %1$s</string>
+    <string name="safety_travel_checklist">Восстановлено настроек: %1$d. Теперь откройте эти приложения и снова войдите в аккаунты, где нужно:</string>
+
+    <!-- Если я не разблокирую телефон несколько дней -->
+    <string name="safety_deadman">Если я не разблокирую телефон несколько дней</string>
+    <string name="safety_deadman_days">Срок без разблокировки</string>
+    <string name="safety_deadman_then">Что тогда сделать</string>
+    <string name="safety_deadman_desc">Разблокировка телефона или открытие этой страницы сбрасывает счёт. Shelter предупредит за день и сработает, только если предупреждение висело хотя бы полдня. Нужен фоновый помощник Shelter в рабочем профиле. После перезагрузки рабочий профиль остаётся зашифрованным, пока его не разблокируют, так что в это время он в безопасности.</string>
+    <string name="safety_deadman_warning_title">Скоро разблокируйте телефон</string>
+    <string name="safety_deadman_warning_hide">Ваш телефон давно не разблокировали. Разблокируйте его в течение суток, иначе Shelter скроет рабочие приложения и заблокирует рабочий профиль (так настроено на странице «Экстренные случаи» в Shelter).</string>
+    <string name="safety_deadman_warning_wipe">Ваш телефон давно не разблокировали. Разблокируйте его в течение суток, иначе Shelter удалит рабочий профиль (так настроено на странице «Экстренные случаи» в Shelter).</string>
+
+    <!-- Имя организации-владельца -->
+    <string name="safety_cover">Имя организации-владельца</string>
+    <string name="safety_cover_name">Название организации</string>
+    <string name="safety_cover_none">Нет</string>
+    <string name="safety_cover_hint">Например: ООО «Норд Логистик»</string>
+    <string name="safety_cover_desc">Android показывает это имя как организацию, которая управляет рабочим профилем (в настройках: «Управляется …»), поэтому профиль выглядит как обычный рабочий. Оставьте поле пустым, чтобы убрать имя.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: kurulum sihirbazından sonraki ilk açılış ve ana ekranın sekmeleri -->
+<resources>
+    <string name="tab_personal">Kişisel</string>
+    <string name="tab_work">İş</string>
+
+    <string name="welcome_title">Telefonunuzda artık bir iş profili var</string>
+    <string name="welcome_text">Evrak çantalı uygulamalar orada, kendi uygulamalarınızdan ayrı yaşar. Onları istediğiniz zaman kapatabilirsiniz. Ne için kullanacaksınız?</string>
+    <string name="welcome_choose">Seç</string>
+    <string name="welcome_goal_text">Kısa bir adım listesi alırsınız. Bunu istediğiniz zaman değiştirebilirsiniz.</string>
+
+    <string name="guide_goal_second_short">İkinci hesap</string>
+    <string name="guide_goal_untrusted_short">Güvenilmez uygulama</string>
+    <string name="guide_goal_kids_short">Çocuklar</string>
+    <string name="guide_goal_work_short">İş</string>
+    <string name="guide_goal_privacy_short">Gizlilik</string>
+    <string name="guide_goal_explore_short">Sadece bakıyorum</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Otomasyon API'si: yanıtları ve olayları kimlerin alabileceği -->
+<resources>
+    <string name="api_receivers">Yanıtları ve olayları kimler alabilir</string>
+    <string name="api_receivers_everyone">Herkes: bu telefondaki her uygulama</string>
+    <string name="api_receivers_only">Yalnızca seçtiğim uygulamalar</string>
+    <string name="api_receivers_sum_everyone">Herkes: bu telefondaki her uygulama bunları okuyabilir. Veri silebilen veya açığa çıkarabilen komutların yanıtları yalnızca komutu gönderen uygulamaya gider.</string>
+    <string name="api_receivers_sum_only">Yalnızca şu uygulamalar: %1$s</string>
+    <string name="api_receivers_sum_none">Yalnızca seçtiğiniz uygulamalar, ancak hiçbiri seçilmedi: hiçbir uygulama yanıt veya olay almaz.</string>
+    <string name="api_receivers_pick">Yanıtları ve olayları alabilecek uygulamalar</string>
+    <string name="api_receivers_suggested">%1$s (otomasyon uygulaması)</string>
+    <string name="api_receivers_plugin_host">%1$s (Tasker eklentileri çalıştırdığını söylüyor)</string>
+    <string name="api_receivers_saved_none">Hiçbir uygulama seçilmedi: hiçbir uygulama yanıt veya olay almayacak.</string>
+    <string name="api_events_desc_receivers">Mod değişiklikleri, odak oturumları, dondurulan veya aktifleştirilen uygulamalar, dolan sınırlar, yeni uygulamalar, güncellemeler. \"Yanıtları ve olayları kimler alabilir\" altında seçilen uygulamalara gider. İş profilinden gelen olaylar için \"İş Ekran Görüntülerini Eşitle\" açık olmalıdır.</string>
+    <string name="api_private_title">Bir yanıt gönderilmedi</string>
+    <string name="api_private_text">%1$s veri açığa çıkarabilir ve Shelter hangi uygulamanın sorduğunu anlayamadı, bu yüzden yanıt gönderilmedi. Bu tür yanıtları almak için otomasyon uygulamalarınızı seçin: Plus sekmesi, Dondurma ve kurallar, Diğer uygulamalar, \"Yanıtları kimler alabilir\".</string>
+</resources>

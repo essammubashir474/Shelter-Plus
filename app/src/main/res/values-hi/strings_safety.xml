@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus, आपात स्थिति: जब आपका फ़ोन किसी और के हाथ में हो -->
+<resources>
+    <string name="safety_intro">उन पलों के लिए जब आपका फ़ोन किसी और के हाथ में हो: बॉर्डर पर, किसी प्रदर्शन या चेकपॉइंट पर, रिपेयर की दुकान पर, या चोरी होने के बाद। यहां सब कुछ आपके फ़ोन पर ही होता है; कहीं कुछ नहीं भेजा जाता।</string>
+    <string name="safety_lead">जब फ़ोन किसी और के हाथ में हो, उस पल के लिए तैयार रहें।</string>
+    <plurals name="safety_status_hidden">
+        <item quantity="one">%d ऐप छिपा है</item>
+        <item quantity="other">%d ऐप छिपे हैं</item>
+    </plurals>
+    <string name="safety_status_border">बॉर्डर मोड चालू है</string>
+    <string name="safety_status_repair">रिपेयर मोड चालू है</string>
+    <plurals name="safety_status_ready">
+        <item quantity="one">तैयार · आपात सूची में %d ऐप</item>
+        <item quantity="other">तैयार · आपात सूची में %d ऐप</item>
+    </plurals>
+    <string name="safety_hero_back">वापस लाएं</string>
+    <string name="safety_hero_end">खत्म करें</string>
+    <string name="safety_hero_hide">अभी ऐप छिपाएं</string>
+    <string name="safety_on_since">%1$s से चालू</string>
+    <string name="safety_status_deletes">वर्क प्रोफ़ाइल मिटा देता है</string>
+    <string name="safety_off">बंद</string>
+    <string name="safety_days">%1$d दिन</string>
+    <string name="safety_working">एक पल…</string>
+    <string name="safety_back_count">वापस आए ऐप: %1$d</string>
+
+    <!-- आपात स्थिति में करने की तीन चीज़ें -->
+    <string name="safety_emergency">आपात स्थिति में</string>
+
+    <!-- आपात स्थिति के बाद -->
+    <string name="safety_hidden_now">अभी छिपे हुए</string>
+    <string name="safety_hidden_now_title">आपात स्थिति में छिपाए गए ऐप: %1$d</string>
+    <plurals name="safety_hidden_now_n">
+        <item quantity="one">आपात स्थिति में %d ऐप छिपा</item>
+        <item quantity="other">आपात स्थिति में %d ऐप छिपे</item>
+    </plurals>
+    <string name="safety_hidden_by">छिपाए गए, वजह: %1$s (%2$s)</string>
+    <string name="safety_hidden_back">ऐप वापस लाएं</string>
+    <string name="safety_hidden_back_desc">%1$d ऐप फिर से अनफ़्रीज़ करने के लिए टैप करें</string>
+    <string name="safety_hidden_back_short">सुरक्षित होने पर छिपे ऐप अनफ़्रीज़ करता है</string>
+    <string name="safety_hidden_back_confirm">ये ऐप फिर से अनफ़्रीज़ करें?\n\n%1$s</string>
+
+    <!-- आपकी आपात सूची -->
+    <string name="safety_apps">आपकी आपात सूची</string>
+    <string name="safety_apps_title">आपात स्थिति में छिपाने वाले ऐप</string>
+    <string name="safety_apps_all">आपके सभी वर्क ऐप</string>
+    <string name="safety_apps_choose">सिर्फ़ मेरे चुने ऐप</string>
+    <string name="safety_apps_desc">बॉर्डर मोड, पैनिक बटन, चोरी वाले ट्रिगर, दबाव कोड और रिपेयर मोड इन ऐप को फ़्रीज़ करते हैं। फ़्रीज़ ऐप लॉन्चर से गायब हो जाते हैं और अनफ़्रीज़ होने तक चल नहीं सकते। जिस कीबोर्ड से आप टाइप करते हैं, वह कभी फ़्रीज़ नहीं होता।</string>
+
+    <!-- बॉर्डर और प्रदर्शन मोड -->
+    <string name="safety_border">बॉर्डर और प्रदर्शन मोड</string>
+    <string name="safety_border_start">बॉर्डर मोड शुरू करें</string>
+    <string name="safety_border_start_desc">बॉर्डर, प्रदर्शन या चेकपॉइंट से पहले एक टैप</string>
+    <string name="safety_border_go">शुरू करें</string>
+    <string name="safety_border_confirm">बॉर्डर मोड:\n\n• फ़ोन की लॉक स्क्रीन और वर्क प्रोफ़ाइल, दोनों के लिए फ़िंगरप्रिंट, चेहरा और Smart Lock बंद करेगा\n• एक मिनट इस्तेमाल न होने पर फिर से PIN मांगेगा\n• लॉक स्क्रीन पर वर्क सूचनाओं का कंटेंट छिपाएगा\n• आपकी आपात सूची के ऐप फ़्रीज़ करेगा\n• वर्क प्रोफ़ाइल लॉक करेगा, ताकि PIN टाइप होने तक उसका डेटा एन्क्रिप्टेड रहे\n\nअगर फ़ोन और वर्क प्रोफ़ाइल का एक ही लॉक है, तो फ़ोन तुरंत लॉक हो जाता है। बॉर्डर मोड खत्म करने पर सब कुछ पहले जैसा हो जाता है।</string>
+    <string name="safety_border_started">बॉर्डर मोड चालू है। छिपाए गए ऐप: %1$d।\n\nफ़ोन अब लॉक होता है। इसे अपने PIN से अनलॉक करें: जब तक आप यहां बॉर्डर मोड खत्म नहीं करते, फ़िंगरप्रिंट और चेहरा बंद रहेंगे।</string>
+    <string name="safety_border_partly">इस फ़ोन पर मुमकिन नहीं: %1$s</string>
+    <string name="safety_border_on">बॉर्डर मोड चालू है (%1$s से)</string>
+    <string name="safety_border_end">बॉर्डर मोड खत्म करें</string>
+    <string name="safety_border_end_desc">खत्म करने के लिए टैप करें: फ़िंगरप्रिंट, चेहरा और छिपे ऐप वापस आ जाते हैं</string>
+    <string name="safety_border_end_confirm">फ़िंगरप्रिंट, चेहरा और Smart Lock, लॉक के समय और लॉक स्क्रीन की सूचनाएं पहले जैसी हो जाती हैं, और बॉर्डर मोड ने जो ऐप फ़्रीज़ किए थे, वे अनफ़्रीज़ हो जाते हैं।</string>
+    <string name="safety_border_desc">प्रदर्शन और बॉर्डर पार करने के लिए EFF की सलाह: उंगली या चेहरा ज़बरदस्ती लगवाया जा सकता है, आपके दिमाग में रखा PIN नहीं। बॉर्डर मोड पूरे फ़ोन के लिए यह एक टैप में करता है और एक टैप में पहले जैसा कर देता है।</string>
+
+    <!-- पैनिक बटन -->
+    <string name="safety_panic">पैनिक बटन</string>
+    <string name="safety_panic_now">अभी ऐप छिपाएं और लॉक करें</string>
+    <string name="safety_panic_now_desc">किसी दूसरे ऐप से आए पैनिक सिग्नल जैसा ही</string>
+    <string name="safety_panic_now_desc_short">आपकी आपात सूची फ़्रीज़ करता है और वर्क ऐप लॉक करता है</string>
+    <string name="safety_panic_now_confirm">आपकी आपात सूची के ऐप फ़्रीज़ करें और वर्क ऐप लॉक करें? आप उन्हें इसी पेज पर वापस ला सकते हैं।</string>
+    <string name="safety_panic_now_go">छिपाएं और लॉक करें</string>
+    <string name="safety_panic_apps">पैनिक ऐप</string>
+    <string name="safety_panic_apps_none">कोई नहीं जुड़ा। Ripple या किसी दूसरे पैनिक ऐप (PanicKit) में, ट्रिगर करने वाले ऐप के रूप में Shelter चुनें।</string>
+    <string name="safety_panic_apps_none_short">अभी कोई नहीं। Ripple जैसे किसी पैनिक ऐप में Shelter चुनें।</string>
+    <string name="safety_panic_apps_connected">जुड़ा है: %1$s। इसे अलग करने के लिए टैप करें।</string>
+    <string name="safety_panic_apps_connected_short">जुड़ा है: %1$s</string>
+    <string name="safety_panic_status_none">कोई पैनिक ऐप नहीं जुड़ा</string>
+    <string name="safety_panic_disconnect">अलग करें</string>
+    <string name="safety_panic_disconnect_confirm">%1$s अब Shelter को ट्रिगर नहीं कर पाएगा।</string>
+    <string name="safety_panic_response">पैनिक ऐप का सिग्नल क्या करता है</string>
+    <string name="safety_panic_response_lock">वर्क प्रोफ़ाइल लॉक करें</string>
+    <string name="safety_panic_response_freeze">ऐप छिपाएं और लॉक करें</string>
+    <string name="safety_panic_response_wipe">वर्क प्रोफ़ाइल मिटाएं</string>
+    <string name="safety_panic_response_lock_tile">लॉक</string>
+    <string name="safety_panic_response_freeze_tile">छिपाकर लॉक</string>
+    <string name="safety_panic_response_wipe_tile">सब मिटाएं</string>
+    <string name="safety_panic_connect_title">पैनिक ऐप जोड़ें?</string>
+    <string name="safety_panic_connect_text">%1$s, Shelter को ट्रिगर करने की अनुमति मांग रहा है। इसका पैनिक बटन दबाने पर Shelter यह करेगा: %2$s।\n\nसिर्फ़ इसी ऐप की बात मानी जाएगी। आप इसे Shelter Plus, आपात स्थिति में बदल सकते हैं या हटा सकते हैं।</string>
+    <string name="safety_panic_connect_yes">जोड़ें</string>
+    <string name="safety_panic_desc">ऑटोमेशन ऐप (MacroDroid, Tasker) भी यही बटन दबा सकते हैं, जैसे होम स्क्रीन के किसी शॉर्टकट से या बटन दबाने के किसी पैटर्न से। कमांड मेन्यू में “इस पेज को ऑटोमेट करें” में है।</string>
+
+    <!-- प्रोफ़ाइल मिटाना -->
+    <string name="safety_wipe_title">वर्क प्रोफ़ाइल मिटाएं?</string>
+    <string name="safety_wipe_yes">हां, सब कुछ मिटाएं</string>
+    <string name="safety_wipe_panic_confirm">जब जुड़ा हुआ पैनिक ऐप अपना सिग्नल भेजेगा, तो वर्क प्रोफ़ाइल और उसमें सब कुछ (ऐप, उनका डेटा, फ़ोटो और फ़ाइलें) बिना दोबारा पूछे तुरंत मिटा दिया जाएगा। इसे पहले जैसा नहीं किया जा सकता।</string>
+    <string name="safety_wipe_duress_confirm">दबाव कोड टाइप होने पर वर्क प्रोफ़ाइल और उसमें सब कुछ (ऐप, उनका डेटा, फ़ोटो और फ़ाइलें) बिना दोबारा पूछे तुरंत मिटा दिया जाएगा। इसे पहले जैसा नहीं किया जा सकता।</string>
+    <string name="safety_wipe_deadman_confirm">अगर फ़ोन %1$d दिन तक अनलॉक नहीं होता, तो वर्क प्रोफ़ाइल और उसमें सब कुछ मिटा दिया जाएगा। Shelter एक दिन पहले चेतावनी देता है। इसे पहले जैसा नहीं किया जा सकता।</string>
+
+    <!-- चोरी और ज़ब्ती -->
+    <string name="safety_theft">चोरी और ज़ब्ती</string>
+    <string name="safety_theft_intro">फ़ोन लॉक रहते Shelter ऐसे संकेतों पर नज़र रखता है कि फ़ोन किसी और के पास है। तब वह आपकी आपात सूची के ऐप छिपाता है, वर्क प्रोफ़ाइल लॉक करता है, और अगली बार अनलॉक करने पर आपको बताता है।</string>
+    <string name="safety_theft_sim">SIM कार्ड निकाला गया</string>
+    <string name="safety_theft_sim_desc">या किसी दूसरे नेटवर्क के SIM से बदला गया</string>
+    <string name="safety_theft_airplane">हवाई जहाज़ मोड चालू किया गया</string>
+    <string name="safety_theft_airplane_desc">चोर सबसे पहले यही करते हैं, ताकि फ़ोन ढूंढा न जा सके</string>
+    <string name="safety_theft_usb">कंप्यूटर जोड़ा गया</string>
+    <string name="safety_theft_usb_desc">कंप्यूटर या डेटा पढ़ने वाले डिवाइस से USB केबल। दीवार वाला चार्जर नहीं गिना जाता।</string>
+    <string name="safety_theft_usb_desc_short">कंप्यूटर से केबल। दीवार वाला चार्जर नहीं गिना जाता।</string>
+    <string name="safety_theft_unlocks">बहुत सारे गलत अनलॉक</string>
+    <string name="safety_theft_unlocks_n">%1$d गलत कोशिशों के बाद</string>
+    <string name="safety_theft_desc">गलत अनलॉक को छोड़कर, बाकी सब सिर्फ़ तब, जब लॉक स्क्रीन दिख रही हो। गलत अनलॉक लगातार गिने जाते हैं: बीच में एक सही अनलॉक, या एक घंटे तक कोई गलत कोशिश न होने पर गिनती फिर से शुरू होती है। नज़र रखने के लिए वर्क प्रोफ़ाइल में Shelter का बैकग्राउंड हेल्पर चाहिए (वह वहां एक सूचना दिखाता है)। जो फ़ोन बैटरी बचाने के लिए ऐप बंद कर देते हैं, उन पर Shelter को बैकग्राउंड में चलने दें।</string>
+    <string name="safety_reason_sim">SIM कार्ड निकाला गया</string>
+    <string name="safety_reason_airplane">लॉक रहते हवाई जहाज़ मोड चालू किया गया</string>
+    <string name="safety_reason_usb">लॉक रहते कंप्यूटर जोड़ा गया</string>
+    <string name="safety_reason_unlocks">बहुत सारे गलत अनलॉक</string>
+    <string name="safety_reason_deadman">कई दिन से अनलॉक नहीं हुआ</string>
+    <string name="safety_reason_duress">दबाव कोड</string>
+    <string name="safety_reason_panic">पैनिक बटन</string>
+    <string name="safety_reason_panicapp">पैनिक ऐप का सिग्नल</string>
+    <string name="safety_reaction_notice_title">Shelter ने आपके वर्क ऐप छिपा दिए</string>
+    <string name="safety_reaction_notice_text">वजह: %1$s (%2$s)। %3$d ऐप फ़्रीज़ किए गए और वर्क प्रोफ़ाइल लॉक की गई। उन्हें Shelter Plus, आपात स्थिति में वापस लाएं।</string>
+
+    <!-- घुसपैठिया अलर्ट -->
+    <string name="safety_intruder">घुसपैठिया अलर्ट</string>
+    <string name="safety_intruder_on">नाकाम कोशिशें नोट करें</string>
+    <string name="safety_intruder_on_desc">गलत अनलॉक, ऐसे फ़िंगरप्रिंट जिन्हें Shelter का लॉक नहीं पहचानता, और कैलकुलेटर का कोड अंदाज़े से डालने की कोशिशें। अगली बार अनलॉक करने पर आपको इनके बारे में पता चलता है।</string>
+    <string name="safety_intruder_on_desc_short">गलत अनलॉक और गलत कोड। अनलॉक करने के बाद आपको पता चलता है।</string>
+    <string name="safety_intruder_log">नाकाम कोशिशें</string>
+    <string name="safety_intruder_none">कोई नोट नहीं हुई</string>
+    <string name="safety_intruder_count">नोट की गईं: %1$d, आखिरी %2$s</string>
+    <string name="safety_intruder_clear">सूची साफ़ करें</string>
+    <string name="safety_intruder_clear_confirm">अब तक नोट हुई सारी नाकाम कोशिशें मिटाएं?</string>
+    <string name="safety_intruder_src_lock">Shelter का लॉक: ऐसा फ़िंगरप्रिंट या चेहरा जिसे उसने नहीं पहचाना</string>
+    <string name="safety_intruder_src_calc">कैलकुलेटर: गलत कोड</string>
+    <string name="safety_intruder_src_unlock">गलत PIN, पैटर्न या पासवर्ड (फ़ोन या वर्क प्रोफ़ाइल)</string>
+    <string name="safety_intruder_times">(%1$d बार)</string>
+    <string name="safety_intruder_desc">Shelter कोई फ़ोटो नहीं लेता। अगर आप फ़ोटो चाहते हैं, तो कैमरा ऐक्सेस वाला कोई ऑटोमेशन ऐप Shelter के “intruder” इवेंट पर कार्रवाई कर सकता है (ऑटोमेशन गाइड देखें)।</string>
+    <string name="safety_intruder_notice_title">किसी ने अंदर आने की कोशिश की</string>
+    <string name="safety_intruder_notice_work">गलत अनलॉक की कोशिशें: %1$d, आखिरी %2$s। Shelter Plus, आपात स्थिति देखें।</string>
+    <string name="safety_intruder_notice_main">Shelter खोलने की नाकाम कोशिशें: %1$d, आखिरी %2$s।</string>
+
+    <!-- दबाव कोड -->
+    <string name="safety_duress">दबाव कोड</string>
+    <string name="safety_duress_calc_first">पहले कैलकुलेटर वाला भेस सेट करें</string>
+    <string name="safety_duress_calc_first_short">पहले कैलकुलेटर सेट करें</string>
+    <string name="safety_duress_calc_first_desc">दबाव कोड कैलकुलेटर में काम करता है (रंग-रूप, भेस)</string>
+    <string name="safety_duress_code">दबाव कोड</string>
+    <string name="safety_duress_code_set">सेट है। बदलने या हटाने के लिए टैप करें।</string>
+    <string name="safety_duress_code_set_short">सेट है</string>
+    <string name="safety_duress_code_unset">सेट नहीं है</string>
+    <string name="safety_duress_change">बदलें</string>
+    <string name="safety_duress_remove">हटाएं</string>
+    <string name="safety_duress_remove_title">दबाव कोड हटाएं?</string>
+    <string name="safety_duress_remove_text">कैलकुलेटर में इसे टाइप करने से अब आपके ऐप नहीं छिपेंगे।</string>
+    <string name="safety_duress_status_calc">कैलकुलेटर वाला भेस चाहिए</string>
+    <string name="safety_duress_link">कैलकुलेटर वाला भेस</string>
+    <string name="safety_duress_link_desc">जहां आप कैलकुलेटर और उसका असली कोड सेट करते हैं</string>
+    <string name="safety_duress_hint">3 से 15 अंक, असली कोड नहीं</string>
+    <string name="safety_duress_does">टाइप होने पर</string>
+    <string name="safety_duress_desc">अगर कोई आपसे ज़बरदस्ती कैलकुलेटर खुलवाए, तो असली कोड की जगह दबाव कोड और “=” टाइप करें। कैलकुलेटर बस नंबर दिखाता है, जबकि पीछे ऐप छिप जाते हैं और वर्क प्रोफ़ाइल लॉक हो जाती है (या मिट जाती है, अगर आपने यह चुना है)। अगर वर्क प्रोफ़ाइल फ़ोन का ही लॉक इस्तेमाल करती है, तो उसे लॉक करने से पूरी स्क्रीन बंद हो जाएगी, इसलिए वह अगली बार स्क्रीन बंद होने पर लॉक होती है। यह सिर्फ़ Shelter के कैलकुलेटर में काम करता है: फ़ोन की अपनी लॉक स्क्रीन ऐप को कभी नहीं बताती कि क्या टाइप किया गया।</string>
+    <string name="safety_duress_needs_calculator">पहले कैलकुलेटर का अपना कोड सेट करें (Shelter Plus, रंग-रूप, भेस)।</string>
+    <string name="safety_duress_short">दबाव कोड 3 से 15 अंकों का होना चाहिए।</string>
+    <string name="safety_duress_same">दबाव कोड कैलकुलेटर के कोड से अलग होना चाहिए।</string>
+
+    <!-- रिपेयर मोड -->
+    <string name="safety_repair">रिपेयर मोड</string>
+    <string name="safety_repair_start">रिपेयर मोड शुरू करें</string>
+    <string name="safety_repair_start_desc">फ़ोन को रिपेयर की दुकान या किसी दोस्त को देने से पहले</string>
+    <string name="safety_repair_on_short">रिपेयर मोड खत्म करें</string>
+    <string name="safety_repair_go">शुरू करें</string>
+    <string name="safety_repair_confirm">आपकी आपात सूची के ऐप फ़्रीज़ होते हैं और वर्क प्रोफ़ाइल लॉक होती है।\n\nटिप: इस पेज पर डायल कोड चालू करें और एक बार उसे आज़माएं; तब रिपेयर मोड Shelter का आइकन भी छिपाता है।</string>
+    <string name="safety_repair_confirm_icon">आपकी आपात सूची के ऐप फ़्रीज़ होते हैं, वर्क प्रोफ़ाइल लॉक होती है और Shelter का आइकन छिप जाता है।\n\nवापस आने के लिए फ़ोन ऐप में %1$s डायल करें और यहां रिपेयर मोड खत्म करें।</string>
+    <string name="safety_repair_started">रिपेयर मोड चालू है। छिपाए गए ऐप: %1$d। वर्क प्रोफ़ाइल अब लॉक होती है।</string>
+    <string name="safety_repair_on">रिपेयर मोड चालू है (%1$s से)</string>
+    <string name="safety_repair_end_desc">खत्म करने के लिए टैप करें: छिपे ऐप (और Shelter का आइकन) वापस आ जाते हैं</string>
+    <string name="safety_repair_desc">Samsung के मेंटेनेंस मोड की तरह, किसी भी फ़ोन के लिए: इस बीच फ़ोन जिसके भी पास हो, उसे खोलने के लिए कोई वर्क ऐप नहीं मिलता।</string>
+
+    <!-- छोड़ने पर फिर से छिपाएं -->
+    <string name="safety_hide_again">छोड़ने पर फिर से छिपाएं</string>
+    <string name="safety_recents">Shelter को हाल के ऐप से दूर रखें</string>
+    <string name="safety_recents_short">हाल के ऐप में Shelter छिपाएं</string>
+    <string name="safety_recents_desc">Shelter हाल के ऐप की सूची में नहीं दिखता</string>
+    <string name="safety_recents_status">हाल के ऐप में नहीं दिखता</string>
+    <string name="safety_hide_again_apps">छोड़ते ही ये ऐप फ़्रीज़ करें</string>
+    <string name="safety_hide_again_apps_short">छोड़ने पर फ़्रीज़ होने वाले ऐप</string>
+    <string name="safety_hide_again_access">आप कब कोई ऐप छोड़ते हैं, यह जानने के लिए Shelter को वर्क प्रोफ़ाइल में “यूसेज ऐक्सेस” चाहिए।</string>
+    <string name="safety_hide_again_access_short">यह जानने के लिए चाहिए कि आप कब ऐप छोड़ते हैं</string>
+    <plurals name="safety_hide_again_status_n">
+        <item quantity="one">%d ऐप छोड़ने पर फ़्रीज़ होता है</item>
+        <item quantity="other">%d ऐप छोड़ने पर फ़्रीज़ होते हैं</item>
+    </plurals>
+    <string name="safety_hide_again_status_access">यूसेज ऐक्सेस चाहिए</string>
+    <string name="safety_hide_again_desc">चुने गए हर ऐप के लिए ऑटो फ़्रीज़ का अपना नियम “छोड़ते ही फ़्रीज़” इस्तेमाल करता है, ताकि ऐप छोड़ने या स्क्रीन बंद करने के कुछ सेकंड बाद वे अपने-आप फिर से छिप जाएं।</string>
+
+    <!-- डायल कोड -->
+    <string name="safety_dial">कोड डायल करके Shelter खोलें</string>
+    <string name="safety_dial_on">%1$s से Shelter खोलें</string>
+    <string name="safety_dial_on_desc">फ़ोन ऐप में कोड टाइप करें</string>
+    <string name="safety_dial_try">अब एक बार आज़माएं: फ़ोन ऐप खोलें और %1$s डायल करें। Shelter खुलता है, या टैप करने के लिए एक सूचना आती है। इसके बाद ही Shelter अपना आइकन छिपा सकता है।</string>
+    <string name="safety_dial_tested">जांचा गया: इस फ़ोन पर %1$s से Shelter खुलता है।</string>
+    <string name="safety_dial_untested">अभी जांचा नहीं गया: एक बार %1$s डायल करके देखें कि आपका फ़ोन ऐप कोड आगे भेजता है या नहीं।</string>
+    <string name="safety_dial_status_tested">चालू · जांचा गया</string>
+    <string name="safety_dial_status_untested">चालू · अभी जांचा नहीं</string>
+    <string name="safety_dial_status_icon">चालू · Shelter का आइकन छिपा है</string>
+    <string name="safety_dial_desc">Google के फ़ोन ऐप और ज़्यादातर दूसरे ऐप के साथ काम करता है; कुछ फ़ोन कंपनियों के ऐप ऐसे कोड को अनदेखा करते हैं। Android 10 और नए पर Shelter सीधे खुलने की जगह टैप करने के लिए एक सूचना दिख सकती है (जब तक Shelter को दूसरे ऐप के ऊपर दिखने की अनुमति न हो)।</string>
+    <string name="safety_dial_notice_title">खोलने के लिए टैप करें</string>
+    <string name="safety_dial_notice_text">आपका डायल किया हुआ कोड</string>
+    <string name="safety_icon_hide">Shelter का आइकन छिपाएं</string>
+    <string name="safety_icon_hide_desc">Shelter ऐप ड्रॉअर से गायब हो जाता है; डायल कोड उसे वापस लाता है</string>
+    <string name="safety_icon_needs_dial">पहले डायल कोड चालू करें और एक बार आज़माएं: छिपे हुए Shelter तक वापस आने का यही रास्ता है।</string>
+    <string name="safety_icon_needs_dial_short">पहले डायल कोड आज़माएं: वापस आने का यही रास्ता है</string>
+    <string name="safety_icon_hide_confirm">Shelter का आइकन और उसका भेस गायब हो जाते हैं। Shelter खोलने के लिए फ़ोन ऐप में %1$s डायल करें।\n\nअगर कभी कोड काम करना बंद कर दे, तो Shelter का वही वर्शन उसके ऊपर इंस्टॉल करें: इससे आइकन वापस आ जाता है।</string>
+    <string name="safety_icon_hide_go">आइकन छिपाएं</string>
+
+    <!-- यात्रा मोड -->
+    <string name="safety_travel">यात्रा मोड</string>
+    <string name="safety_travel_intro">जोखिम भरी यात्रा से पहले: वर्क ऐप की सूची और Shelter की सेटिंग को ऐसी फ़ाइल में पैक करें जो सिर्फ़ आपके पासफ़्रेज़ से खुले, फिर वर्क प्रोफ़ाइल मिटा दें, ताकि ढूंढने को कुछ न मिले। यात्रा के बाद वर्क प्रोफ़ाइल फिर से सेट करें और यहां उसे दोबारा बनाएं। ऐप का डेटा पैक नहीं होता: ज़रूरी फ़ाइलें पहले बाहर कॉपी कर लें।</string>
+    <string name="safety_travel_status_none">कुछ पैक नहीं किया</string>
+    <string name="safety_travel_packed">%1$s को पैक किया</string>
+    <string name="safety_travel_packed_desc">ऐप: %1$d, और Shelter की सेटिंग, इसी फ़ोन पर Shelter के अंदर रखे गए</string>
+    <string name="safety_travel_pack">यात्रा के लिए पैक करें</string>
+    <string name="safety_travel_pack_desc">वर्क ऐप की सूची और Shelter की सेटिंग, पासफ़्रेज़ से सुरक्षित</string>
+    <string name="safety_travel_pack_desc_short">आपकी वर्क ऐप सूची और सेटिंग, पासफ़्रेज़ से लॉक</string>
+    <string name="safety_travel_pack_confirm">Shelter आपके वर्क ऐप की सूची और वर्क प्रोफ़ाइल के लिए अपनी सेटिंग पैक करता है, आपके चुने पासफ़्रेज़ से सुरक्षित। फ़ाइल इसी फ़ोन पर Shelter के अंदर (निजी तरफ़) रहती है; आप इसकी एक कॉपी कहीं और भी सेव कर सकते हैं।\n\nपैक नहीं होता: ऐप का डेटा, आपके अकाउंट, फ़ोटो और फ़ाइलें।</string>
+    <string name="safety_travel_pack_replaces">यह %1$s को पैक की गई फ़ाइल की जगह ले लेगी। अगर आपकी पहले ही मिटाई गई वर्क प्रोफ़ाइल का यही अकेला रिकॉर्ड है, तो पहले इसकी एक कॉपी सेव करें (या इससे दोबारा बनाएं)।</string>
+    <string name="safety_travel_exists">एक पैक की गई फ़ाइल पहले से है (%1$s को पैक की गई)। फिर से पैक करने पर वह बदल जाएगी: ऐसा करने के लिए replace=true भेजें।</string>
+    <string name="safety_travel_pack_go">पासफ़्रेज़ चुनें</string>
+    <string name="safety_travel_packed_done">पैक हो गया: %1$d ऐप और Shelter की सेटिंग।\n\nअगला कदम: जो फ़ाइलें चाहिए उन्हें बाहर कॉपी करें, फिर वर्क प्रोफ़ाइल मिटाएं।</string>
+    <string name="safety_travel_save_copy">कॉपी सेव करें</string>
+    <string name="safety_travel_saved">कॉपी सेव हो गई</string>
+    <string name="safety_travel_delete_profile">वर्क प्रोफ़ाइल मिटाएं</string>
+    <string name="safety_travel_delete_profile_desc">Shelter का अपना दो कदम वाला मिटाना खोलता है, जो पहले फ़ाइलें बाहर कॉपी करने का मौका देता है</string>
+    <string name="safety_travel_delete_profile_desc_short">Shelter का अपना मिटाना, जो पहले फ़ाइलें कॉपी करने देता है</string>
+    <string name="safety_travel_unpack">यात्रा के बाद दोबारा बनाएं</string>
+    <string name="safety_travel_unpack_desc">वर्क प्रोफ़ाइल फिर से सेट होने के बाद: ऐप, सेटिंग, और उन अकाउंट की सूची जिनमें साइन इन करना है</string>
+    <string name="safety_travel_unpack_desc_short">ऐप, सेटिंग और फिर से साइन इन करने वाले अकाउंट की सूची</string>
+    <string name="safety_travel_unpack_copy">सेव की गई कॉपी से दोबारा बनाएं</string>
+    <string name="safety_travel_unpack_copy_desc">कहीं और सेव की गई कॉपी खोलें</string>
+    <string name="safety_travel_forget">पैक की गई फ़ाइल मिटाएं</string>
+    <string name="safety_travel_forget_desc">जब आपको इसकी ज़रूरत न रहे</string>
+    <string name="safety_travel_forget_confirm">Shelter के अंदर रखी पैक की गई फ़ाइल मिटाएं? कहीं और सेव की गई कॉपी को छुआ नहीं जाता।</string>
+    <string name="safety_travel_pass">पासफ़्रेज़</string>
+    <string name="safety_travel_pass_again">वही पासफ़्रेज़ दोबारा</string>
+    <string name="safety_travel_pass_desc">कम से कम 8 कैरेक्टर। इसके बिना फ़ाइल नहीं खुल सकती, आपसे भी नहीं।</string>
+    <string name="safety_travel_pass_enter">पैक करते समय चुना गया पासफ़्रेज़</string>
+    <string name="safety_travel_pass_differ">दोनों पासफ़्रेज़ अलग हैं।</string>
+    <string name="safety_travel_pass_short">पासफ़्रेज़ में कम से कम 8 कैरेक्टर चाहिए।</string>
+    <string name="safety_travel_none">कोई पैक की गई फ़ाइल नहीं है।</string>
+    <string name="safety_travel_bad">यह Shelter की यात्रा फ़ाइल नहीं है, या खराब हो गई है।</string>
+    <string name="safety_travel_wrong_pass">गलत पासफ़्रेज़।</string>
+    <string name="safety_travel_rebuild">वर्क प्रोफ़ाइल दोबारा बनाएं</string>
+    <string name="safety_travel_rebuild_plan">आपकी निजी प्रोफ़ाइल से कॉपी हो सकने वाले ऐप: %1$d। इस फ़ोन पर न मौजूद ऐप: %2$d। वर्क प्रोफ़ाइल के लिए Shelter की सेटिंग भी वापस आ जाती है।</string>
+    <string name="safety_travel_rebuild_missing">इन्हें किसी स्टोर से वर्क प्रोफ़ाइल में इंस्टॉल करें:</string>
+    <string name="safety_travel_rebuild_go">दोबारा बनाएं</string>
+    <string name="safety_travel_not_copied">कॉपी नहीं हो सके: %1$s</string>
+    <string name="safety_travel_checklist">वापस आई सेटिंग: %1$d। अब ये ऐप खोलें और जहां ज़रूरी हो, फिर से साइन इन करें:</string>
+
+    <!-- अगर मैं कई दिन अनलॉक न करूं -->
+    <string name="safety_deadman">अगर मैं कई दिन अनलॉक न करूं</string>
+    <string name="safety_deadman_days">अगर फ़ोन इतने समय तक अनलॉक न हो</string>
+    <string name="safety_deadman_then">तब</string>
+    <string name="safety_deadman_desc">फ़ोन अनलॉक करने या यह पेज खोलने से गिनती फिर से शुरू हो जाती है। Shelter एक दिन पहले चेतावनी देता है, और चेतावनी के आधा दिन दिखने के बाद ही कुछ करता है। इसके लिए वर्क प्रोफ़ाइल में Shelter का बैकग्राउंड हेल्पर चाहिए। रीस्टार्ट के बाद वर्क प्रोफ़ाइल अनलॉक होने तक एन्क्रिप्टेड रहती है, इसलिए इस बीच वह सुरक्षित है।</string>
+    <string name="safety_deadman_warning_title">जल्दी अपना फ़ोन अनलॉक करें</string>
+    <string name="safety_deadman_warning_hide">आपका फ़ोन काफ़ी समय से अनलॉक नहीं हुआ है। एक दिन के अंदर इसे अनलॉक करें, वरना Shelter आपके वर्क ऐप छिपा देगा और वर्क प्रोफ़ाइल लॉक कर देगा (Shelter के आपात स्थिति पेज पर सेट)।</string>
+    <string name="safety_deadman_warning_wipe">आपका फ़ोन काफ़ी समय से अनलॉक नहीं हुआ है। एक दिन के अंदर इसे अनलॉक करें, वरना Shelter वर्क प्रोफ़ाइल मिटा देगा (Shelter के आपात स्थिति पेज पर सेट)।</string>
+
+    <!-- मैनेजर के रूप में दिखने वाला नाम -->
+    <string name="safety_cover">मैनेजर के रूप में दिखने वाला नाम</string>
+    <string name="safety_cover_name">संगठन का नाम</string>
+    <string name="safety_cover_none">कोई नहीं</string>
+    <string name="safety_cover_hint">जैसे: Northwind Logistics</string>
+    <string name="safety_cover_desc">Android यह नाम वर्क प्रोफ़ाइल के मैनेजर के रूप में दिखाता है (अपनी सेटिंग में “… द्वारा मैनेज किया जाता है”), ताकि प्रोफ़ाइल एक आम वर्क प्रोफ़ाइल लगे। इसे हटाने के लिए खाली छोड़ें।</string>
+</resources>

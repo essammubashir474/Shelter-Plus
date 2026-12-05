@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: догляд за програмами -->
+<resources>
+    <string name="appcare_title">Догляд за програмами</string>
+    <string name="appcare_entry">Оновлення, прибирання й батарея</string>
+    <string name="appcare_entry_desc">Оновлення заморожених програм, приховування зайвих передвстановлених програм, «Не зупиняти», обмеження батареї, шаблон для нових програм і виправлення для впертих програм</string>
+    <string name="appcare_intro">Тримайте робочі програми оновленими, профіль — охайним, і не давайте програмам розряджати батарею. Усе з позначкою «Потрібен Shizuku» працює, лише поки запущено програму Shizuku.</string>
+
+    <!-- загальне -->
+    <string name="appcare_none">Немає</string>
+    <string name="appcare_done">Готово</string>
+    <string name="appcare_failed">Не вдалося</string>
+    <string name="appcare_working">Виконується…</string>
+    <string name="appcare_loading">Перегляд програм…</string>
+    <string name="appcare_shizuku">Shizuku</string>
+    <string name="appcare_shizuku_not_running">Для цього потрібен Shizuku. Запустіть його в програмі Shizuku (після перезапуску телефона для цього потрібен Wi-Fi), а потім спробуйте ще раз.</string>
+    <string name="appcare_shizuku_no_permission">Shizuku ще не дав дозволу Shelter. Відкрийте цю сторінку в Shelter і дозвольте, коли Shizuku запитає.</string>
+    <string name="appcare_no_work_profile">Shelter не може знайти робочий профіль. Може, його вимкнено?</string>
+    <string name="appcare_no_settings_page">На цьому телефоні немає такої сторінки налаштувань.</string>
+    <string name="appcare_not_installed_here">%1$s не встановлено в особистому профілі.</string>
+
+    <!-- вікно оновлень -->
+    <string name="appcare_updates">Оновлення заморожених програм</string>
+    <string name="appcare_uw_toggle">Вікно оновлень щоночі</string>
+    <string name="appcare_uw_off">Магазини програм пропускають заморожені програми, тож ті ніколи не оновлюються. Ця функція вночі ненадовго розморожує їх, а потім знову заморожує.</string>
+    <string name="appcare_uw_when">%1$s на %2$s</string>
+    <string name="appcare_uw_cond_both">у мережі Wi-Fi і під час заряджання</string>
+    <string name="appcare_uw_cond_wifi">у мережі Wi-Fi</string>
+    <string name="appcare_uw_cond_charging">під час заряджання</string>
+    <string name="appcare_uw_cond_none">завжди</string>
+    <string name="appcare_uw_time">Час і тривалість</string>
+    <string name="appcare_uw_length">Як довго?</string>
+    <string name="appcare_uw_wifi">Лише через Wi-Fi</string>
+    <string name="appcare_uw_wifi_desc">Або через іншу нелімітну мережу. Якщо її немає, Shelter перевіряє знову кожні 15 хвилин протягом 3 годин.</string>
+    <string name="appcare_uw_charging">Лише під час заряджання</string>
+    <string name="appcare_uw_quiet">Призупиняти, поки розморожені</string>
+    <string name="appcare_uw_quiet_desc">Поки вікно відкрите, їх не можна відкрити, і вони мовчать. Вимкніть це, якщо ваш магазин програм не оновлює призупинені програми.</string>
+    <string name="appcare_uw_skip">Залишати ці замороженими</string>
+    <string name="appcare_uw_open_now">Відкрити вікно зараз</string>
+    <plurals name="appcare_uw_open_now_desc">
+        <item quantity="one">Розморожує %d заморожену програму на час вікна, щоб ви могли оновити її в магазині програм</item>
+        <item quantity="few">Розморожує %d заморожені програми на час вікна, щоб ви могли оновити їх у магазині програм</item>
+        <item quantity="many">Розморожує %d заморожених програм на час вікна, щоб ви могли оновити їх у магазині програм</item>
+        <item quantity="other">Розморожує %d замороженої програми на час вікна, щоб ви могли оновити їх у магазині програм</item>
+    </plurals>
+    <plurals name="appcare_uw_opened">
+        <item quantity="one">%1$d програму розморожено до %2$s. Відкрийте магазин програм у робочому профілі, щоб оновити її зараз, або дайте магазину оновити її самому.</item>
+        <item quantity="few">%1$d програми розморожено до %2$s. Відкрийте магазин програм у робочому профілі, щоб оновити їх зараз, або дайте магазину оновити їх самому.</item>
+        <item quantity="many">%1$d програм розморожено до %2$s. Відкрийте магазин програм у робочому профілі, щоб оновити їх зараз, або дайте магазину оновити їх самому.</item>
+        <item quantity="other">%1$d програми розморожено до %2$s. Відкрийте магазин програм у робочому профілі, щоб оновити їх зараз, або дайте магазину оновити їх самому.</item>
+    </plurals>
+    <string name="appcare_uw_is_open_none">Відкрито до %1$s</string>
+    <plurals name="appcare_uw_is_open">
+        <item quantity="one">Відкрито до %1$s (розморожено %2$d програму)</item>
+        <item quantity="few">Відкрито до %1$s (розморожено %2$d програми)</item>
+        <item quantity="many">Відкрито до %1$s (розморожено %2$d програм)</item>
+        <item quantity="other">Відкрито до %1$s (розморожено %2$d програми)</item>
+    </plurals>
+    <string name="appcare_uw_close_now_desc">Торкніться, щоб одразу заморозити їх знову</string>
+    <plurals name="appcare_uw_still_awake">
+        <item quantity="one">%1$d програма зараз використовується. Shelter заморозить її через 10 хвилин.</item>
+        <item quantity="few">%1$d програми зараз використовуються. Shelter заморозить їх через 10 хвилин.</item>
+        <item quantity="many">%1$d програм зараз використовуються. Shelter заморозить їх через 10 хвилин.</item>
+        <item quantity="other">%1$d програми зараз використовуються. Shelter заморозить їх через 10 хвилин.</item>
+    </plurals>
+    <string name="appcare_uw_nothing">Немає заморожених програм, які треба розморозити.</string>
+    <string name="appcare_uw_notify_title">Вікно оновлень відкрите</string>
+    <plurals name="appcare_uw_notify_text">
+        <item quantity="one">%1$d заморожену робочу програму можна оновити до %2$s, потім Shelter знову її заморозить.</item>
+        <item quantity="few">%1$d заморожені робочі програми можна оновити до %2$s, потім Shelter знову їх заморозить.</item>
+        <item quantity="many">%1$d заморожених робочих програм можна оновити до %2$s, потім Shelter знову їх заморозить.</item>
+        <item quantity="other">%1$d замороженої робочої програми можна оновити до %2$s, потім Shelter знову їх заморозить.</item>
+    </plurals>
+    <string name="appcare_uw_close_now">Заморозити їх зараз</string>
+    <string name="appcare_uw_last_opened">Останнє вікно: відкрито %1$s.</string>
+    <string name="appcare_uw_last_closed">Останнє вікно: закрито %1$s.</string>
+    <string name="appcare_uw_last_wifi">Останнє вікно: пропущено %1$s, не було Wi-Fi.</string>
+    <string name="appcare_uw_last_charging">Останнє вікно: пропущено %1$s, телефон не заряджався.</string>
+    <string name="appcare_uw_last_nothing">Останнє вікно: %1$s, нічого не було заморожено.</string>
+    <string name="appcare_uw_last_restart">Останнє вікно: пропущено %1$s, телефон перезапустився, поки чекав на Wi-Fi чи заряджання.</string>
+    <string name="appcare_uw_note">Коли саме програма оновиться, вирішує магазин: Google Play шукає оновлення приблизно раз на день, F-Droid, Aurora та Obtainium — за власним розкладом. Довше вікно ловить більше оновлень.</string>
+
+    <!-- прибирання -->
+    <string name="appcare_clean">Прибирання профілю</string>
+    <string name="appcare_clean_hide">Сховати зайві передвстановлені програми</string>
+    <string name="appcare_clean_hide_desc">Android копіює деякі програми %1$s і Google у новий профіль. Сховайте ті, які вам там не потрібні. Нічого не видаляється.</string>
+    <string name="appcare_clean_hide_desc_google">Android копіює деякі програми Google у новий профіль. Сховайте ті, які вам там не потрібні. Нічого не видаляється.</string>
+    <string name="appcare_clean_choose">Сховати в робочому профілі (%1$s)</string>
+    <string name="appcare_clean_suggested">%1$s · рекомендовано</string>
+    <string name="appcare_clean_hide_button">Сховати</string>
+    <string name="appcare_clean_hidden_none">Жодну програму не сховано</string>
+    <plurals name="appcare_clean_hidden">
+        <item quantity="one">Сховано %1$d програму</item>
+        <item quantity="few">Сховано %1$d програми</item>
+        <item quantity="many">Сховано %1$d програм</item>
+        <item quantity="other">Сховано %1$d програми</item>
+    </plurals>
+    <string name="appcare_clean_nothing">Не залишилося передвстановлених програм, які можна сховати.</string>
+    <string name="appcare_clean_show">Повернути сховані програми</string>
+    <string name="appcare_clean_show_desc">Знову показує те, що Shelter тут сховав</string>
+    <string name="appcare_clean_show_button">Показати</string>
+    <string name="appcare_clean_show_all">Показати всі</string>
+    <string name="appcare_clean_none_hidden">Shelter не ховав жодних передвстановлених програм.</string>
+
+    <!-- особистий профіль -->
+    <string name="appcare_personal">Передвстановлені особисті програми</string>
+    <string name="appcare_personal_intro">Для програм, які були на телефоні з самого початку й не видаляються: запускайте їх лише в робочому профілі. Потрібен Shizuku.</string>
+    <string name="appcare_move">Перенести передвстановлену програму в профіль</string>
+    <string name="appcare_move_desc">Вмикає її копію в робочому профілі й вимикає особисту</string>
+    <string name="appcare_move_confirm">%1$s буде ввімкнено в робочому профілі й вимкнено в особистому. Особисті дані програми залишаться, і ви будь-коли зможете знову ввімкнути її тут.</string>
+    <string name="appcare_move_go">Перенести</string>
+    <string name="appcare_moved">%1$s тепер працює лише в робочому профілі</string>
+    <string name="appcare_moved_desc">Лише в робочому профілі. Торкніться, щоб знову ввімкнути особисту копію.</string>
+    <string name="appcare_move_back">Увімкнути</string>
+    <string name="appcare_move_back_confirm">Знову ввімкнути %1$s в особистому профілі? Копія в робочому профілі залишиться; за бажання заморозьте або видаліть її там.</string>
+    <string name="appcare_move_nothing">В особистому профілі немає передвстановлених програм, які можна перенести.</string>
+    <string name="appcare_move_refused">Shelter не вимикає цю програму: вона потрібна телефону в особистому профілі.</string>
+    <string name="appcare_move_failed_work">Не вдалося ввімкнути її в робочому профілі, тому нічого не вимкнено. %1$s</string>
+    <string name="appcare_move_failed_personal">У робочому профілі її ввімкнено, але в особистому вимкнути не вдалося. %1$s</string>
+    <string name="appcare_google">Google лише в робочому профілі</string>
+    <string name="appcare_google_desc">Вимикає сервіси Play, Play Маркет і приховані сервіси Meta в особистому профілі; у робочому профілі Google і далі працює. Shizuku.</string>
+    <string name="appcare_google_on">Увімкнено: Google вимкнено в особистому профілі. Торкніться, щоб увімкнути знову.</string>
+    <string name="appcare_google_warning">Сервіси Play, Play Маркет і приховані сервіси Meta буде вимкнено в особистому профілі. У робочому профілі Google і далі працюватиме.\n\nВ особистому профілі перестануть працювати: сповіщення багатьох програм (месенджери можуть отримувати повідомлення, лише поки відкриті), вхід через Google, Google Maps усередині інших програм, Google Pay, оновлення з Play Маркету і Find My Device. Деякі телефони без сервісів Play поводяться дивно.\n\nShelter спершу перевіряє, що Google працює в профілі. Ви будь-коли можете знову ввімкнути все тут.</string>
+    <string name="appcare_google_go">Вимкнути</string>
+    <string name="appcare_google_back">Увімкнути</string>
+    <string name="appcare_google_back_confirm">Знову ввімкнути сервіси Play і Play Маркет в особистому профілі?</string>
+    <string name="appcare_google_none">На цьому телефоні немає ні Google Play, ні сервісів Meta.</string>
+    <string name="appcare_google_frozen_in_work">%1$s заморожено або вимкнено в робочому профілі, тому в особистому нічого не вимкнено. Спершу ввімкніть це там («Догляд за програмами», «Виправлення для впертих програм», «Програми, яким потрібен Google Play»), а потім спробуйте ще раз.</string>
+
+    <!-- не зупиняти -->
+    <string name="appcare_keep">Не зупиняти</string>
+    <string name="appcare_keep_apps">Програми, які не можна зупиняти</string>
+    <string name="appcare_keep_desc">Для програми для водіїв чи месенджера: Android не дасть випадково примусово зупинити їх або стерти їхні дані, не переводить їх у режим очікування, а Shelter сам ніколи їх не заморожує й не зупиняє.</string>
+    <string name="appcare_keep_needs_11">Захист з боку Android потребує Android 11 або новішого. Shelter однаково сам ніколи не заморожує й не зупиняє ці програми.</string>
+    <string name="appcare_keep_refused">У цій версії Android захищати програми від зупинки може лише власник корпоративного телефона. Shelter однаково сам ніколи не заморожує й не зупиняє ці програми.</string>
+    <string name="appcare_keep_background">Без обмежень батареї</string>
+    <string name="appcare_keep_background_desc">Ставить для цих програм налаштування батареї Android «Без обмежень», тож економія заряду ніколи їх не стримує. Android зберігає це налаштування для обох профілів: особиста копія тієї самої програми теж його отримує. Shizuku.</string>
+    <string name="appcare_keep_background_on">Готово: для них установлено «Без обмежень». Торкніться, щоб установити знову.</string>
+
+    <!-- батарея -->
+    <string name="appcare_battery">Батарея і фонова робота</string>
+    <string name="appcare_battery_intro">Обмежте, що можуть робити робочі програми, поки ви ними не користуєтеся, або звільніть ті, які мають працювати постійно. Потрібен Shizuku.</string>
+    <string name="appcare_bg_one">Фонова робота однієї програми</string>
+    <string name="appcare_bg_one_desc">Оптимізовано, обмежено або без обмежень</string>
+    <string name="appcare_bg_default">Оптимізовано (звичайне налаштування Android)</string>
+    <string name="appcare_bg_restricted">Обмежено: лише коли я нею користуюся</string>
+    <string name="appcare_bg_unrestricted">Без обмежень: жодних лімітів батареї. Особиста копія тієї самої програми теж це отримає.</string>
+    <string name="appcare_bg_unrestricted_list">Shelter зняв обмеження: %1$s</string>
+    <string name="appcare_bucket">Група режиму очікування програми</string>
+    <string name="appcare_bucket_desc">Як часто Android дозволяє їй працювати у фоні. Коли ви відкриваєте програму, Android піднімає її вище, а з часом опускає. Android 9 або новіший.</string>
+    <string name="appcare_bucket_active">Активна: ніби я користуюся нею просто зараз</string>
+    <string name="appcare_bucket_working_set">Робочий набір: часто використовується</string>
+    <string name="appcare_bucket_frequent">Часта: використовується час від часу</string>
+    <string name="appcare_bucket_rare">Рідкісна: майже не використовується, сильно обмежена</string>
+    <string name="appcare_bucket_restricted">Обмежена: найсильніші обмеження (Android 11 або новіший)</string>
+    <string name="appcare_bucket_too_old">Для цього потрібен Android 9 або новіший, а для обмеженої групи — Android 11 або новіший.</string>
+    <string name="appcare_stop_all">Зупинити всі робочі програми</string>
+    <string name="appcare_stop_all_desc">Примусово зупиняє програми, які ви додали в робочий профіль, крім списку «Не зупиняти». Shizuku.</string>
+    <plurals name="appcare_stop_confirm">
+        <item quantity="one">Зупинити %1$d робочу програму зараз?\n\n%2$s\n\nВона буде зупинена, доки ви знову її не відкриєте: до того вона не отримує повідомлень і нічого не робить у фоні. Програми зі списку «Не зупиняти» працюють далі.</item>
+        <item quantity="few">Зупинити %1$d робочі програми зараз?\n\n%2$s\n\nВони будуть зупинені, доки ви знову їх не відкриєте: до того вони не отримують повідомлень і нічого не роблять у фоні. Програми зі списку «Не зупиняти» працюють далі.</item>
+        <item quantity="many">Зупинити %1$d робочих програм зараз?\n\n%2$s\n\nВони будуть зупинені, доки ви знову їх не відкриєте: до того вони не отримують повідомлень і нічого не роблять у фоні. Програми зі списку «Не зупиняти» працюють далі.</item>
+        <item quantity="other">Зупинити %1$d робочої програми зараз?\n\n%2$s\n\nВони будуть зупинені, доки ви знову їх не відкриєте: до того вони не отримують повідомлень і нічого не роблять у фоні. Програми зі списку «Не зупиняти» працюють далі.</item>
+    </plurals>
+    <string name="appcare_stop_go">Зупинити</string>
+    <string name="appcare_stop_none">Немає робочих програм, які можна зупинити. Заморожені програми не працюють, а програми зі списку «Не зупиняти» Shelter не чіпає.</string>
+    <plurals name="appcare_stopped">
+        <item quantity="one">Зупинено %d робочу програму</item>
+        <item quantity="few">Зупинено %d робочі програми</item>
+        <item quantity="many">Зупинено %d робочих програм</item>
+        <item quantity="other">Зупинено %d робочої програми</item>
+    </plurals>
+    <string name="appcare_bg_restrict_many">Обмежити кілька програм</string>
+    <string name="appcare_bg_restrict_many_desc">Обмежені програми працюють, лише коли ви ними користуєтеся; їхні повідомлення можуть надходити із запізненням</string>
+    <string name="appcare_wakelocks">Не давати програмі заважати сну телефона</string>
+    <string name="appcare_wakelocks_desc">Забороняє їй блокування сну (wake lock)</string>
+    <string name="appcare_wakelocks_allow">Блокування сну дозволено</string>
+    <string name="appcare_wakelocks_block">Блокування сну заборонено</string>
+    <string name="appcare_battery_use">Використання батареї</string>
+    <string name="appcare_battery_use_desc">Сторінка батареї Android, де є й робочі програми</string>
+
+    <!-- шаблон -->
+    <string name="appcare_template">Шаблон для нових програм</string>
+    <string name="appcare_tpl_toggle">Використовувати шаблон для нових програм</string>
+    <string name="appcare_tpl_toggle_desc">Відтепер кожна програма, встановлена в робочий профіль, одразу отримує налаштування з цього екрана</string>
+    <string name="appcare_tpl_perms">Відхиляти дозволи</string>
+    <string name="appcare_tpl_fgnet">Інтернет лише коли відкрита</string>
+    <string name="appcare_tpl_fgnet_desc">Без інтернету у фоні</string>
+    <string name="appcare_tpl_quarantine">Карантин</string>
+    <string name="appcare_tpl_quarantine_desc">Забороняє камеру, мікрофон, геолокацію, контакти тощо, відрізає інтернет у фоні й заморожує програму, щойно ви з неї виходите</string>
+    <string name="appcare_tpl_freeze">Заморожувати після виходу</string>
+    <string name="appcare_tpl_freeze_none">Без правила</string>
+    <string name="appcare_tpl_freeze_never">Ніколи не заморожувати автоматично</string>
+    <string name="appcare_tpl_freeze_now">Щойно я з неї виходжу</string>
+    <string name="appcare_tpl_freeze_after">Через %1$s після виходу</string>
+    <string name="appcare_tpl_mute">Приглушити її сповіщення</string>
+    <string name="appcare_tpl_mute_desc">Її сповіщення зникають одразу, як надходять («Приглушені робочі програми» на сторінці «Сповіщення»)</string>
+    <string name="appcare_tpl_group">Додати до групи програм</string>
+    <string name="appcare_tpl_group_none">Без групи</string>
+    <plurals name="appcare_tpl_group_waiting">
+        <item quantity="one">%d програма чекає на з\'єднання</item>
+        <item quantity="few">%d програми чекають на з\'єднання</item>
+        <item quantity="many">%d програм чекають на з\'єднання</item>
+        <item quantity="other">%d програми чекають на з\'єднання</item>
+    </plurals>
+    <string name="appcare_tpl_group_needs_link">Групи програм зберігаються в особистому профілі. Нові програми потрапляють у свою групу через з\'єднання, яке тримає відкритим «Синхронізувати робочі знімки екрана». Поки це налаштування вимкнене, Shelter запам\'ятовує програми й додає їх, щойно його ввімкнуть.</string>
+    <string name="appcare_tpl_apply">Застосувати до програми зараз</string>
+    <string name="appcare_tpl_apply_desc">Для програми, яка вже є в профілі</string>
+    <string name="appcare_tpl_empty">Шаблон порожній: спершу виберіть якісь налаштування</string>
+    <string name="appcare_tpl_strict_note">Суворий старт (на сторінці «Ненадійні програми») теж увімкнено. Для нових програм діють обидва.</string>
+
+    <!-- виправлення -->
+    <string name="appcare_fix">Виправлення для впертих програм</string>
+    <string name="appcare_fix_intro">Виправлення одним дотиком для програм, які погано поводяться в робочому профілі.</string>
+    <string name="appcare_fix_camera">Фотографування в робочих програмах</string>
+    <string name="appcare_fix_gallery">Вибір фото в робочих програмах</string>
+    <string name="appcare_fix_browser">Відкриття посилань із робочих програм</string>
+    <string name="appcare_fix_dialer">Дзвінок на номер із робочих програм</string>
+    <string name="appcare_fix_inside">Усе гаразд: це робить програма в профілі</string>
+    <string name="appcare_fix_personal">Передається в особистий профіль, а деякі програми цього не витримують. Торкніться, щоб додати вбудовану програму телефона в профіль.</string>
+    <string name="appcare_fix_none">Жодна програма в профілі цього не вміє. Торкніться, щоб додати вбудовану програму телефона.</string>
+    <string name="appcare_fix_not_found">На телефоні немає програми для цього, яку можна було б додати в профіль.</string>
+    <string name="appcare_fix_play">Програми, яким потрібен Google Play</string>
+    <string name="appcare_fix_play_desc">Торкніться, щоб увімкнути Play Маркет і сервіси Play у профілі</string>
+    <string name="appcare_fix_play_ok">Усе гаразд: Play Маркет і сервіси Play у профілі ввімкнено</string>
+    <string name="appcare_fix_text">Збій під час виділення тексту</string>
+    <string name="appcare_fix_text_desc">На Xiaomi HyperOS і MIUI 14: ховає в профілі помічник текстової панелі Xiaomi, через який програми вилітають, коли ви виділяєте текст</string>
+    <string name="appcare_fix_text_absent">На цьому телефоні немає помічника текстової панелі Xiaomi.</string>
+    <string name="appcare_fix_bank">Програма одразу закривається в профілі</string>
+    <string name="appcare_fix_bank_desc">Деякі банківські програми запускаються, лише якщо в особистому профілі є їхня копія, навіть вимкнена. Shelter додає туди таку копію й вимикає її. Shizuku.</string>
+    <string name="appcare_fix_bank_confirm">Додати вимкнену копію %1$s в особистий профіль? Вона там не працює й не має значка. Щоб потім її прибрати, видаліть її в Налаштуваннях особистого профілю, у розділі «Додатки».</string>
+    <string name="appcare_fix_bank_go">Додати копію</string>
+    <string name="appcare_fix_bank_done">Вимкнену копію додано. Відкрийте програму в робочому профілі ще раз.</string>
+    <string name="appcare_fix_bank_copies">Вимкнені копії: %1$s</string>
+    <string name="appcare_copy_exists">Ця програма вже встановлена й увімкнена в особистому профілі, тож цим способом нема чого виправляти.</string>
+    <string name="appcare_fix_payment">Безконтактна оплата робочою програмою</string>
+    <string name="appcare_fix_payment_desc">Вмикає заглушку платіжного сервісу Shelter в особистому профілі, щоб Android дав вибрати робочий гаманець у розділі «Безконтактні платежі», і відкриває цю сторінку</string>
+    <string name="appcare_fix_payment_on">Заглушку платіжного сервісу ввімкнено. Торкніться, щоб відкрити «Безконтактні платежі».</string>
+
+    <!-- перед клонуванням -->
+    <string name="appcare_clone">Перед клонуванням</string>
+    <string name="appcare_advice_toggle">Казати, коли програма сама підтримує два акаунти</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram та інші можуть мати другий акаунт без клона. Shelter скаже про це перед клонуванням.</string>
+    <string name="appcare_advice_title">Вам потрібен клон?</string>
+    <plurals name="appcare_advice_text">
+        <item quantity="one">Ця програма сама підтримує другий акаунт:\n\n%1$s\n\nКопія в робочому профілі все одно краща, якщо ви хочете окремі контакти для кожного акаунта, заморожувати один із них або тримати другий акаунт подалі від ваших особистих файлів і фото.</item>
+        <item quantity="few">Ці програми самі підтримують другий акаунт:\n\n%1$s\n\nКопія в робочому профілі все одно краща, якщо ви хочете окремі контакти для кожного акаунта, заморожувати один із них або тримати другий акаунт подалі від ваших особистих файлів і фото.</item>
+        <item quantity="many">Ці програми самі підтримують другий акаунт:\n\n%1$s\n\nКопія в робочому профілі все одно краща, якщо ви хочете окремі контакти для кожного акаунта, заморожувати один із них або тримати другий акаунт подалі від ваших особистих файлів і фото.</item>
+        <item quantity="other">Ці програми самі підтримують другий акаунт:\n\n%1$s\n\nКопія в робочому профілі все одно краща, якщо ви хочете окремі контакти для кожного акаунта, заморожувати один із них або тримати другий акаунт подалі від ваших особистих файлів і фото.</item>
+    </plurals>
+    <string name="appcare_advice_clone">Усе одно клонувати</string>
+    <string name="appcare_advice_stop_asking">Клонувати, більше не питати</string>
+    <string name="appcare_advice_off">Shelter більше не питатиме. Щоб увімкнути знову: Plus, «Програми», «Оновлення, прибирання й батарея», «Перед клонуванням».</string>
+    <string name="appcare_advice_whatsapp">два акаунти в одній програмі: Налаштування, стрілка біля вашого імені, Додати акаунт (потрібен другий номер)</string>
+    <string name="appcare_advice_telegram">до трьох акаунтів (більше з Premium): меню, стрілка біля вашого імені, Додати акаунт</string>
+    <string name="appcare_advice_instagram">до п\'яти акаунтів: ваш профіль, ваше ім\'я користувача вгорі, Додати акаунт</string>
+    <string name="appcare_advice_threads">кілька акаунтів, перемикання у вашому профілі</string>
+    <string name="appcare_advice_facebook">кілька акаунтів, перемикання в меню</string>
+    <string name="appcare_advice_messenger">кілька акаунтів, перемикання в налаштуваннях</string>
+    <string name="appcare_advice_x">кілька акаунтів, перемикання в меню акаунта</string>
+    <string name="appcare_advice_tiktok">кілька акаунтів: ваш профіль, ваше ім\'я користувача вгорі, Додати акаунт</string>
+    <string name="appcare_advice_discord">кілька акаунтів: Налаштування, Змінити акаунт</string>
+    <string name="appcare_advice_reddit">кілька акаунтів, перемикання в меню акаунта</string>
+    <string name="appcare_advice_gmail">скільки завгодно акаунтів: торкніться свого фото, Додати інший акаунт</string>
+    <string name="appcare_advice_outlook">кілька акаунтів: Налаштування, Додати акаунт</string>
+    <string name="appcare_advice_slack">кілька робочих просторів і акаунтів в одній програмі</string>
+    <string name="appcare_advice_teams">кілька акаунтів, особисті й робочі разом</string>
+
+    <!-- Короткі тексти сторінок «Догляд за програмами» і «Програми» -->
+    <string name="appcare_lead">Тримайте робочі програми оновленими, охайними й ощадливими до батареї.</string>
+    <string name="appcare_status_window">Оновлення о %1$s</string>
+    <string name="appcare_status_off">Нічні оновлення: вимкнено</string>
+    <string name="appcare_status_open">Вікно оновлень відкрите до %1$s</string>
+    <string name="appcare_uw_off_short">Вимкнено: магазини програм пропускають заморожені програми</string>
+    <string name="appcare_uw_wifi_desc_short">Або інша нелімітна мережа; Shelter чекає до 3 годин</string>
+    <string name="appcare_uw_quiet_desc_short">Поки вікно відкрите, вони закриті й мовчать</string>
+    <string name="appcare_keep_background_desc_short">Налаштування батареї Android «Без обмежень». Потрібен Shizuku</string>
+    <string name="appcare_move_short">Перенести вбудовану програму</string>
+    <string name="appcare_move_desc_short">Запускає її в робочому профілі й вимикає особисту копію</string>
+    <string name="appcare_google_desc_short">Google вимкнено в особистому профілі, увімкнено в робочому</string>
+    <string name="appcare_wakelocks_short">Дати телефону заснути</string>
+    <string name="appcare_bucket_desc_short">Як часто Android дозволяє їй працювати у фоні</string>
+    <string name="appcare_stop_all_desc_short">Примусово зупиняє робочі програми, крім списку «Не зупиняти»</string>
+    <string name="appcare_tpl_toggle_desc_short">Нові робочі програми одразу отримують ці налаштування</string>
+    <string name="appcare_tpl_quarantine_desc_short">Без камери, геолокації й контактів, заморожується після виходу</string>
+    <string name="appcare_tpl_mute_desc_short">Її сповіщення зникають одразу, як надходять</string>
+    <string name="appcare_fix_text_desc_short">Xiaomi HyperOS і MIUI 14: без збою під час виділення тексту</string>
+    <string name="appcare_fix_bank_short">Програма одразу закривається</string>
+    <string name="appcare_fix_bank_desc_short">Деяким банкам потрібна копія в особистому профілі. Потрібен Shizuku</string>
+    <string name="appcare_advice_toggle_short">Казати, коли клон не потрібен</string>
+    <string name="appcare_advice_toggle_desc_short">Багато месенджерів підтримують другий акаунт без клона</string>
+
+    <!-- Програми -->
+    <plurals name="apps_status_new">
+        <item quantity="one">%d нова особиста програма</item>
+        <item quantity="few">%d нові особисті програми</item>
+        <item quantity="many">%d нових особистих програм</item>
+        <item quantity="other">%d нової особистої програми</item>
+    </plurals>
+    <plurals name="apps_status_count">
+        <item quantity="one">%d програма в робочому профілі</item>
+        <item quantity="few">%d програми в робочому профілі</item>
+        <item quantity="many">%d програм у робочому профілі</item>
+        <item quantity="other">%d програми в робочому профілі</item>
+    </plurals>
+    <string name="apps_status_none">У робочому профілі ще немає програм</string>
+    <string name="apps_hero_new">Скопіювати</string>
+    <string name="apps_new_found_short">Нові з минулого перегляду</string>
+    <string name="appcare_entry_desc_short">Оновлення, прибирання, батарея й виправлення для впертих програм</string>
+    <string name="apps_ask_new_desc_short">Пропонує копіювати кожну нову особисту програму в робочий профіль</string>
+    <string name="apps_from_link_desc_short">Відкриває його в робочому браузері, щоб файл завантажився туди</string>
+    <string name="apps_updates_downloads_desc_short">Новіші APK у Download для програм лише з робочого профілю</string>
+    <string name="apps_rebuild_file_desc_short">Зі списку, який зберіг Shelter або Switcher</string>
+    <plurals name="apps_stores_status_n">
+        <item quantity="one">%d у робочому профілі</item>
+        <item quantity="few">%d у робочому профілі</item>
+        <item quantity="many">%d у робочому профілі</item>
+        <item quantity="other">%d у робочому профілі</item>
+    </plurals>
+    <string name="apps_stores_status_none">У робочому профілі ще немає</string>
+</resources>

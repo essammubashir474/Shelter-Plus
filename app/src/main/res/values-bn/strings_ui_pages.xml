@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus, "সহজ করুন": মোড, ফোকাস, অবিশ্বস্ত অ্যাপ, অনুমতি, ট্র্যাকার, দুটি অ্যাকাউন্ট ও ফাইল পেজের নতুন লেখা -->
+<resources>
+    <!-- মোড -->
+    <string name="modes_lead">একসঙ্গে চালু করা অফিস অ্যাপের গ্রুপ, যেমন কাজ বা সপ্তাহান্ত।</string>
+    <string name="modes_status_now">এখন: %1$s</string>
+    <string name="modes_status_none">কোনো মোড চালু নেই</string>
+    <string name="modes_hero_switch">বদলান</string>
+    <string name="modes_on_now">এখন চালু</string>
+    <string name="modes_none_tile">কোনো মোড নয়</string>
+    <string name="modes_current_desc_short">অন্য মোডে যান, বা কোনো মোড ছাড়া</string>
+    <string name="modes_private_space_short">মোড নাকি প্রাইভেট স্পেস?</string>
+    <string name="modes_delete_title">%1$s মুছবেন?</string>
+    <string name="modes_delete_body">এর অ্যাপগুলো এখন যেমন আছে তেমনই থাকবে।</string>
+    <string name="modes_preset_other_tile">অন্য কিছু…</string>
+    <string name="modes_kids_on_short">বাচ্চাদের মোড</string>
+
+    <!-- ফোকাস ও স্ক্রিন টাইম -->
+    <string name="focus_lead">যেসব অ্যাপ আপনাকে টেনে রাখে, সেগুলোতে কম সময় দিন।</string>
+    <string name="focus_status_until">%1$s পর্যন্ত ফোকাস</string>
+    <string name="focus_hero_stop">থামান</string>
+    <string name="focus_hero_start">ফোকাস শুরু</string>
+    <plurals name="focus_status_limits">
+        <item quantity="one">দৈনিক সীমাসহ %dটি অ্যাপ</item>
+        <item quantity="other">দৈনিক সীমাসহ %dটি অ্যাপ</item>
+    </plurals>
+    <string name="focus_status_none">কোনো ফোকাস সেশন নেই</string>
+    <string name="focus_session_stop_desc_short">এখনই শেষ করে আপনার অ্যাপ ফিরিয়ে দেয়</string>
+    <string name="focus_limit_state">আজ %1$s-এর মধ্যে %2$s ব্যবহার হয়েছে</string>
+    <string name="focus_limit_state_extra">%1$s-এর মধ্যে %2$s ব্যবহার · %3$s বাড়তি</string>
+    <string name="focus_limit_state_out">আজকের সময় শেষ · মাঝরাত পর্যন্ত পজ</string>
+    <plurals name="focus_opens_state">
+        <item quantity="one">আজ %2$dবারের মধ্যে %1$dবার খোলা হয়েছে</item>
+        <item quantity="other">আজ %2$dবারের মধ্যে %1$dবার খোলা হয়েছে</item>
+    </plurals>
+    <plurals name="focus_opens_state_extra">
+        <item quantity="one">%2$dবারের মধ্যে %1$dবার খোলা · %3$dবার বাড়তি</item>
+        <item quantity="other">%2$dবারের মধ্যে %1$dবার খোলা · %3$dবার বাড়তি</item>
+    </plurals>
+    <string name="focus_opens_state_out">আজ আর খোলা যাবে না · মাঝরাত পর্যন্ত পজ</string>
+    <plurals name="focus_opens_status">
+        <item quantity="one">খোলার সীমাসহ %dটি অ্যাপ</item>
+        <item quantity="other">খোলার সীমাসহ %dটি অ্যাপ</item>
+    </plurals>
+    <string name="focus_bed_status">প্রতি রাতে %1$s–%2$s</string>
+    <string name="focus_bedtime_times_short">ফ্রিজ ও আনফ্রিজের সময়</string>
+    <string name="focus_calendar_mode_short">মিটিংয়ের সময়ের মোড</string>
+    <string name="life_p_short">ব্যক্তিগত অ্যাপ</string>
+    <string name="life_p_usage_desc_short">ব্যক্তিগত অ্যাপের সময় গুনতে দরকার</string>
+    <string name="focus_back_status">অ্যাপ প্রতি সময়, সাপ্তাহিক রিপোর্ট, পরিষ্কার</string>
+
+    <!-- অবিশ্বস্ত অ্যাপ (কোয়ারেন্টাইন) -->
+    <string name="quarantine_lead">যে অ্যাপ রাখতেই হবে, তাকে আপনার পরিচিতি, ছবি ও লোকেশন থেকে দূরে রাখুন।</string>
+    <plurals name="quarantine_status_n">
+        <item quantity="one">কোয়ারেন্টাইনে %dটি অ্যাপ</item>
+        <item quantity="other">কোয়ারেন্টাইনে %dটি অ্যাপ</item>
+    </plurals>
+    <string name="quarantine_status_none">এখনও কোয়ারেন্টাইনে কোনো অ্যাপ নেই</string>
+    <string name="quarantine_hero_add">অ্যাপ যোগ করুন</string>
+    <string name="quarantine_app_short">আলাদা করে রাখা</string>
+    <string name="quarantine_add_desc_short">এর অনুমতি প্রত্যাখ্যান করে, আর বেরোলে ফ্রিজ করে</string>
+    <string name="quarantine_fg_net_short">শুধু খোলা থাকলে ইন্টারনেট</string>
+    <string name="quarantine_incognito_short">বেরোলে এর ডেটা মুছে ফেলুন</string>
+    <string name="quarantine_disposable_keep_tile">তারিখ নেই</string>
+    <string name="policy_block_outgoing_calls_short">বাইরে কল করা ব্লক করুন</string>
+    <string name="quarantine_strict_desc_short">নতুন অফিস অ্যাপে শুরু থেকেই ক্যামেরা, মাইক, লোকেশন ও পরিচিতি প্রত্যাখ্যাত</string>
+    <string name="quarantine_strip_location_desc_short">অফিস বা ব্যক্তিগত অ্যাপে পাঠানো ছবি থেকে লোকেশন সরে যায়</string>
+    <plurals name="quarantine_switches_status">
+        <item quantity="one">কড়া শুরু চালু · %dটি প্রত্যাখ্যাত</item>
+        <item quantity="other">কড়া শুরু চালু · %dটি প্রত্যাখ্যাত</item>
+    </plurals>
+    <plurals name="quarantine_walls_status">
+        <item quantity="one">%dটি অ্যাপের দেয়াল আছে</item>
+        <item quantity="other">%dটি অ্যাপের দেয়াল আছে</item>
+    </plurals>
+    <string name="quarantine_link_camera">ক্যামেরা ও লোকেশন</string>
+    <string name="quarantine_link_camera_desc">এগুলোর সুইচ আছে অফিস প্রোফাইলের সেটিংসে</string>
+
+    <!-- অফিস অ্যাপ কী ব্যবহার করতে পারে (অনুমতি) -->
+    <string name="permissions_lead">প্রতিটি অফিস অ্যাপ কী কী ব্যবহার করতে পারে। কিছু প্রত্যাখ্যান করতে কোনো অ্যাপে ট্যাপ করুন।</string>
+    <plurals name="permissions_status_n">
+        <item quantity="one">%dটি অফিস অ্যাপ</item>
+        <item quantity="other">%dটি অফিস অ্যাপ</item>
+    </plurals>
+
+    <!-- অফিস অ্যাপে ট্র্যাকার -->
+    <string name="trackers_lead">আপনার অফিস অ্যাপের ভেতরে পাওয়া বিজ্ঞাপন ও অ্যানালিটিক্স কোড।</string>
+    <plurals name="trackers_status_apps">
+        <item quantity="one">%dটি অ্যাপে ট্র্যাকার আছে</item>
+        <item quantity="other">%dটি অ্যাপে ট্র্যাকার আছে</item>
+    </plurals>
+    <string name="trackers_status_none">কোনো পরিচিত ট্র্যাকার পাওয়া যায়নি</string>
+    <string name="trackers_do_internet_desc">ব্যাকগ্রাউন্ডে থাকার সময় এর ইন্টারনেট কেটে দেয়</string>
+    <string name="trackers_do_filter">বিজ্ঞাপন ও ট্র্যাকার ব্লক করুন</string>
+    <string name="trackers_do_filter_desc">অফিস অ্যাপ আর বিজ্ঞাপন ও ট্র্যাকার সার্ভারে পৌঁছাতে পারে না</string>
+
+    <!-- দুটি অ্যাকাউন্ট -->
+    <string name="dual_lead">কোনো অ্যাপের দ্বিতীয় অ্যাকাউন্ট ব্যবহার করুন, যেমন দ্বিতীয় WhatsApp।</string>
+    <string name="dual_status_ready">%1$s অফিস প্রোফাইলে আছে</string>
+    <string name="dual_status_none">এখনও সেট আপ হয়নি</string>
+    <string name="dual_hero_copy">WhatsApp কপি করুন</string>
+    <string name="dual_whatsapp_status_missing">এই ফোনে WhatsApp নেই</string>
+    <string name="dual_step_clone_short">%1$s অফিস প্রোফাইলে রাখুন</string>
+    <string name="dual_step_done_short">%1$s অফিস প্রোফাইলে আছে</string>
+    <string name="dual_step_verify_short">দ্বিতীয় নম্বর যাচাই করুন</string>
+    <string name="dual_step_notify_short">এর বিজ্ঞপ্তির অনুমতি দিন</string>
+    <string name="dual_step_clone_desc_short">এটি অফিস প্রোফাইলে কপি করে। আপনার ব্যক্তিগতটি যেমন আছে থাকবে।</string>
+    <string name="dual_step_verify_desc_short">WhatsApp-এর পাঠানো কোড টাইপ করুন, বা Shelter-কে কপি করতে দিন</string>
+    <string name="dual_step_notify_desc_short">জিজ্ঞাসা করলে অনুমতি দিন, যাতে মেসেজ সময়মতো আসে</string>
+    <string name="dual_code_relay_desc_short">আপনার ব্যক্তিগত অ্যাপে কোড এলে একটি কপি বোতাম দেখায়</string>
+    <plurals name="dual_sets_status_n">
+        <item quantity="one">%dটি অ্যাপ যোগ করা যায়</item>
+        <item quantity="other">%dটি অ্যাপ যোগ করা যায়</item>
+    </plurals>
+    <plurals name="dual_labels_status_n">
+        <item quantity="one">%dটি কপির নাম আছে</item>
+        <item quantity="other">%dটি কপির নাম আছে</item>
+    </plurals>
+    <plurals name="dual_sim_status_n">
+        <item quantity="one">%dটি অ্যাপ SMS পাঠাতে চায়</item>
+        <item quantity="other">%dটি অ্যাপ SMS পাঠাতে চায়</item>
+    </plurals>
+    <string name="dual_link_shortcut">নিজস্ব নামসহ শর্টকাট</string>
+    <string name="dual_link_shortcut_desc">অফিস কপির জন্য হোম স্ক্রিন আইকন, আপনার বাছাই করা নামে</string>
+    <string name="dual_link_contacts">দ্বিতীয় WhatsApp-এর পরিচিতি</string>
+    <string name="dual_link_contacts_desc">অফিস কপি কোন কোন মানুষকে দেখতে পাবে, তা বাছুন</string>
+    <string name="dual_link_keep">সচল রাখুন</string>
+    <string name="dual_link_keep_desc">যাতে Android ব্যাকগ্রাউন্ডে অফিস কপি বন্ধ না করে</string>
+    <string name="life_sim_links_short">ব্যক্তিগত Messages থেকে SMS পাঠান</string>
+    <string name="life_sim_links_desc_short">এদের SMS আপনার ব্যক্তিগত Messages অ্যাপে খোলে, SIM থেকে পাঠানো হয়</string>
+    <string name="life_number_guide_desc_short">দ্বিতীয় অ্যাকাউন্টের জন্য নম্বর পাওয়ার উপায়</string>
+
+    <!-- ফাইল -->
+    <string name="files_move_status">একসঙ্গে অনেক ফোল্ডার কপি করুন বা সরান</string>
+    <string name="files_copy_many_short">অফিস প্রোফাইলে ফোল্ডার কপি করুন</string>
+    <string name="files_move_many_short">অফিস প্রোফাইলে ফোল্ডার সরান</string>
+    <string name="files_nomedia_short">গ্যালারি থেকে কপি লুকান</string>
+    <string name="files_downloads_shortcut_short">হোম স্ক্রিনে অফিসের ডাউনলোড</string>
+    <string name="files_copy_many_desc_short">একটি একটি করে ফোল্ডার বাছুন; প্রতিটি অফিস প্রোফাইলে নিজের জায়গায় থাকে</string>
+    <string name="files_move_many_desc_short">কপির মতোই, তবে কপি হয়ে গেলে আসলগুলো সরিয়ে দেওয়া হয়</string>
+    <string name="files_nomedia_desc_short">অফিস প্রোফাইলের গ্যালারি অ্যাপ কপি করা ফোল্ডার বাদ দেয়</string>
+    <string name="files_link_sharing_desc">অফিস বা ব্যক্তিগতে পাঠানো, ফাইল শাটল, ফোল্ডার ভেতরে কপি করা</string>
+    <string name="files_link_rescue">সব অফিস ফাইল বাইরে কপি করুন</string>
+    <string name="files_link_rescue_desc">ছবি, ডাউনলোড ও অন্য ফাইল, আপনার ব্যক্তিগত স্টোরেজে</string>
+</resources>

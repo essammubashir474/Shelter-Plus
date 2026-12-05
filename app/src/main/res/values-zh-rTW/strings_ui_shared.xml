@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus：每個 Plus 頁面共用的元件 -->
+<resources>
+    <!-- ==== 頁面底部收合區段的清單 ==== -->
+    <string name="plus_more_here">本頁其他內容</string>
+    <string name="plus_show_everything">顯示本頁所有內容</string>
+
+    <!-- ==== 頁面頂端的主卡片 ==== -->
+    <string name="plus_learn_more">瞭解詳情</string>
+    <string name="plus_about_section">關於「%1$s」</string>
+
+    <!-- ==== 頁面選單中的「將本頁自動化」 ==== -->
+    <string name="plus_automate">將本頁自動化</string>
+    <string name="plus_automate_intro">MacroDroid 等應用程式可以執行這些指令。輕觸即可複製。</string>
+    <string name="plus_automate_recipes">查看範例</string>
+    <string name="plus_copied">已複製</string>
+
+    <!-- ==== 區段的狀態 ==== -->
+    <string name="plus_on">開啟</string>
+    <string name="plus_off">關閉</string>
+    <string name="plus_n_of_m_on">已開啟 %1$d / %2$d</string>
+    <string name="plus_not_on_phone">這支手機不支援</string>
+    <string name="plus_needs_shizuku">需要 Shizuku</string>
+    <string name="plus_needs_android">需要 Android %1$s</string>
+
+    <!-- ==== 缺少權限時顯示在主卡片下方的列 ==== -->
+    <string name="plus_needs_usage_title">允許使用狀況存取權</string>
+    <string name="plus_needs_usage_why">讓 Shelter 能看到開著哪個應用程式</string>
+    <string name="plus_needs_notif_title">允許通知存取權</string>
+    <string name="plus_needs_notif_why">讓 Shelter 能讀取工作通知</string>
+    <string name="plus_needs_lock_title">為工作應用程式設定專屬 PIN</string>
+    <string name="plus_needs_lock_why">鎖定功能需要獨立的工作 PIN</string>
+    <string name="plus_needs_filter_title">開啟廣告過濾器</string>
+    <string name="plus_needs_filter_why">這些設定要透過廣告過濾器才能運作</string>
+
+    <!-- ==== 許多頁面共用的小字 ==== -->
+    <string name="plus_done">完成</string>
+    <string name="plus_optional">選用</string>
+    <string name="plus_next_step">下一步</string>
+    <string name="plus_not_now">以後再說</string>
+    <string name="plus_needs_fix">需要修正</string>
+    <string name="plus_selected">已選取</string>
+    <string name="plus_step_left">已完成 %1$d / %2$d</string>
+    <string name="plus_work_unreachable_short">無法連線到工作資料夾</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="other">全部顯示（%d）</item>
+    </plurals>
+
+    <string name="search_crumb">%1$s › %2$s</string>
+</resources>

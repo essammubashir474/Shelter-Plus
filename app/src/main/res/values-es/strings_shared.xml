@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_kids_locked">El modo niños está activado. Solo el propietario puede desactivar el filtro o suavizarlo: cámbialo en Shelter, que pide el bloqueo de pantalla.</string>
+    <string name="manage_report">Informar de cómo funciona esta app</string>
+</resources>

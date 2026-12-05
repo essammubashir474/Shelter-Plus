@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appcare_title">ایپ کی دیکھ بھال</string>
+    <string name="appcare_entry">اپ ڈیٹس، صفائی اور بیٹری</string>
+    <string name="appcare_entry_desc">منجمد ایپس کی اپ ڈیٹس، پہلے سے انسٹال اضافی ایپس چھپانا، چالو رکھنا، بیٹری کی حدیں، نئی ایپس کا سانچہ اور ضدی ایپس کے حل</string>
+    <string name="appcare_intro">دفتری ایپس کو اپ ٹو ڈیٹ رکھیں، پروفائل صاف ستھری رکھیں، اور ایپس کو بیٹری ختم کرنے سے روکیں۔ جس چیز پر “Shizuku درکار ہے” لکھا ہو، وہ صرف تب کام کرتی ہے جب Shizuku ایپ چل رہی ہو۔</string>
+
+    <string name="appcare_none">کوئی نہیں</string>
+    <string name="appcare_done">ہو گیا</string>
+    <string name="appcare_failed">یہ کام نہیں ہوا</string>
+    <string name="appcare_working">کام جاری ہے…</string>
+    <string name="appcare_loading">ایپس دیکھی جا رہی ہیں…</string>
+    <string name="appcare_shizuku">Shizuku</string>
+    <string name="appcare_shizuku_not_running">اس کے لیے Shizuku درکار ہے۔ اسے Shizuku ایپ میں شروع کریں (فون ری اسٹارٹ ہونے کے بعد اسے شروع ہونے کے لیے Wi-Fi چاہیے)، پھر دوبارہ کوشش کریں۔</string>
+    <string name="appcare_shizuku_no_permission">ابھی تک Shizuku نے Shelter کو اجازت نہیں دی۔ یہ صفحہ Shelter میں کھولیں اور جب Shizuku پوچھے تو اجازت دیں۔</string>
+    <string name="appcare_no_work_profile">دفتری پروفائل Shelter کو نہیں مل رہی۔ کیا یہ بند ہے؟</string>
+    <string name="appcare_no_settings_page">اس فون میں ترتیبات کا ایسا کوئی صفحہ نہیں۔</string>
+    <string name="appcare_not_installed_here">ذاتی طرف %1$s انسٹال نہیں ہے۔</string>
+
+    <string name="appcare_updates">منجمد ایپس کی اپ ڈیٹس</string>
+    <string name="appcare_uw_toggle">ہر رات اپ ڈیٹ کا وقفہ</string>
+    <string name="appcare_uw_off">ایپ اسٹورز منجمد ایپس کو چھوڑ دیتے ہیں، اس لیے انہیں کبھی اپ ڈیٹس نہیں ملتیں۔ یہ انہیں رات کو کچھ دیر کے لیے جگاتا ہے، پھر دوبارہ منجمد کر دیتا ہے۔</string>
+    <string name="appcare_uw_when">%1$s پر، %2$s کے لیے</string>
+    <string name="appcare_uw_cond_both">چارجنگ کے دوران اور Wi-Fi پر</string>
+    <string name="appcare_uw_cond_wifi">Wi-Fi پر</string>
+    <string name="appcare_uw_cond_charging">چارجنگ کے دوران</string>
+    <string name="appcare_uw_cond_none">ہمیشہ</string>
+    <string name="appcare_uw_time">وقت اور دورانیہ</string>
+    <string name="appcare_uw_length">کتنی دیر؟</string>
+    <string name="appcare_uw_wifi">صرف Wi-Fi پر</string>
+    <string name="appcare_uw_wifi_desc">یا کسی اور نیٹ ورک پر جو میٹرڈ نہ ہو۔ اگر یہ نہ ملے تو Shelter 3 گھنٹے تک ہر 15 منٹ بعد دوبارہ دیکھتا ہے۔</string>
+    <string name="appcare_uw_charging">صرف چارجنگ کے دوران</string>
+    <string name="appcare_uw_quiet">جاگتے ہوئے بھی موقوف رکھیں</string>
+    <string name="appcare_uw_quiet_desc">وقفہ کھلا رہنے تک انہیں کھولا نہیں جا سکتا اور وہ خاموش رہتی ہیں۔ اگر آپ کا ایپ اسٹور موقوف ایپس کو اپ ڈیٹ نہیں کرتا تو اسے بند کریں۔</string>
+    <string name="appcare_uw_skip">انہیں منجمد رہنے دیں</string>
+    <string name="appcare_uw_open_now">ابھی وقفہ کھولیں</string>
+    <plurals name="appcare_uw_open_now_desc">
+        <item quantity="one">%d منجمد ایپ کو اپ ڈیٹ کے دورانیے کے لیے جگاتا ہے، تاکہ آپ اسے اپنے ایپ اسٹور میں اپ ڈیٹ کر سکیں</item>
+        <item quantity="other">%d منجمد ایپس کو اپ ڈیٹ کے دورانیے کے لیے جگاتا ہے، تاکہ آپ انہیں اپنے ایپ اسٹور میں اپ ڈیٹ کر سکیں</item>
+    </plurals>
+    <plurals name="appcare_uw_opened">
+        <item quantity="one">%1$d ایپ %2$s تک جاگ رہی ہے۔ اسے ابھی اپ ڈیٹ کرنے کے لیے دفتری پروفائل میں اپنا ایپ اسٹور کھولیں، یا اسٹور کو خود اپ ڈیٹ کرنے دیں۔</item>
+        <item quantity="other">%1$d ایپس %2$s تک جاگ رہی ہیں۔ انہیں ابھی اپ ڈیٹ کرنے کے لیے دفتری پروفائل میں اپنا ایپ اسٹور کھولیں، یا اسٹور کو خود اپ ڈیٹ کرنے دیں۔</item>
+    </plurals>
+    <string name="appcare_uw_is_open_none">%1$s تک کھلا ہے</string>
+    <plurals name="appcare_uw_is_open">
+        <item quantity="one">%1$s تک کھلا ہے (%2$d ایپ جاگ رہی ہے)</item>
+        <item quantity="other">%1$s تک کھلا ہے (%2$d ایپس جاگ رہی ہیں)</item>
+    </plurals>
+    <string name="appcare_uw_close_now_desc">انہیں ابھی دوبارہ منجمد کرنے کے لیے ٹیپ کریں</string>
+    <plurals name="appcare_uw_still_awake">
+        <item quantity="one">%1$d ایپ ابھی استعمال میں ہے۔ Shelter اسے 10 منٹ میں منجمد کر دے گا۔</item>
+        <item quantity="other">%1$d ایپس ابھی استعمال میں ہیں۔ Shelter انہیں 10 منٹ میں منجمد کر دے گا۔</item>
+    </plurals>
+    <string name="appcare_uw_nothing">جگانے کے لیے کوئی منجمد ایپ نہیں۔</string>
+    <string name="appcare_uw_notify_title">اپ ڈیٹ کا وقفہ کھلا ہے</string>
+    <plurals name="appcare_uw_notify_text">
+        <item quantity="one">%1$d منجمد دفتری ایپ %2$s تک اپ ڈیٹ ہو سکتی ہے، پھر وہ دوبارہ منجمد ہو جائے گی۔</item>
+        <item quantity="other">%1$d منجمد دفتری ایپس %2$s تک اپ ڈیٹ ہو سکتی ہیں، پھر وہ دوبارہ منجمد ہو جائیں گی۔</item>
+    </plurals>
+    <string name="appcare_uw_close_now">انہیں ابھی منجمد کریں</string>
+    <string name="appcare_uw_last_opened">پچھلا وقفہ: %1$s کھلا۔</string>
+    <string name="appcare_uw_last_closed">پچھلا وقفہ: %1$s بند ہوا۔</string>
+    <string name="appcare_uw_last_wifi">پچھلا وقفہ: %1$s چھوڑ دیا گیا، Wi-Fi نہیں تھا۔</string>
+    <string name="appcare_uw_last_charging">پچھلا وقفہ: %1$s چھوڑ دیا گیا، فون چارج نہیں ہو رہا تھا۔</string>
+    <string name="appcare_uw_last_nothing">پچھلا وقفہ: %1$s، کچھ بھی منجمد نہیں تھا۔</string>
+    <string name="appcare_uw_last_restart">پچھلا وقفہ: %1$s چھوڑ دیا گیا، Wi-Fi یا چارجنگ کے انتظار میں فون ری اسٹارٹ ہو گیا۔</string>
+    <string name="appcare_uw_note">ایپ اصل میں کب اپ ڈیٹ ہوتی ہے، یہ اسٹور پر ہے: Google Play دن میں تقریباً ایک بار اپ ڈیٹس دیکھتا ہے، F-Droid، Aurora اور Obtainium اپنے اپنے وقت پر۔ لمبا وقفہ زیادہ اپ ڈیٹس پکڑتا ہے۔</string>
+
+    <string name="appcare_clean">اس پروفائل کی صفائی</string>
+    <string name="appcare_clean_hide">پہلے سے انسٹال اضافی ایپس چھپائیں</string>
+    <string name="appcare_clean_hide_desc">نئی پروفائل میں Android خود %1$s اور Google کی کچھ ایپس ڈال دیتا ہے۔ جن کی وہاں ضرورت نہیں، انہیں چھپا دیں۔ کچھ بھی حذف نہیں ہوتا۔</string>
+    <string name="appcare_clean_hide_desc_google">نئی پروفائل میں Android خود Google کی کچھ ایپس ڈال دیتا ہے۔ جن کی وہاں ضرورت نہیں، انہیں چھپا دیں۔ کچھ بھی حذف نہیں ہوتا۔</string>
+    <string name="appcare_clean_choose">دفتری پروفائل میں چھپائیں (%1$s)</string>
+    <string name="appcare_clean_suggested">%1$s · تجویز کردہ</string>
+    <string name="appcare_clean_hide_button">چھپائیں</string>
+    <string name="appcare_clean_hidden_none">کوئی ایپ نہیں چھپائی گئی</string>
+    <plurals name="appcare_clean_hidden">
+        <item quantity="one">%1$d ایپ چھپا دی گئی</item>
+        <item quantity="other">%1$d ایپس چھپا دی گئیں</item>
+    </plurals>
+    <string name="appcare_clean_nothing">چھپانے کے لیے کوئی پہلے سے انسٹال ایپ باقی نہیں۔</string>
+    <string name="appcare_clean_show">چھپی ہوئی ایپس واپس لائیں</string>
+    <string name="appcare_clean_show_desc">جو کچھ Shelter نے یہاں چھپایا تھا، اسے دوبارہ دکھاتا ہے</string>
+    <string name="appcare_clean_show_button">دکھائیں</string>
+    <string name="appcare_clean_show_all">سب دکھائیں</string>
+    <string name="appcare_clean_none_hidden">اب تک Shelter نے کوئی پہلے سے انسٹال ایپ نہیں چھپائی۔</string>
+
+    <string name="appcare_personal">پہلے سے انسٹال ذاتی ایپس</string>
+    <string name="appcare_personal_intro">ان ایپس کے لیے جو فون کے ساتھ آئیں اور ان انسٹال نہیں ہو سکتیں: انہیں صرف دفتری پروفائل کے اندر چلائیں۔ Shizuku درکار ہے۔</string>
+    <string name="appcare_move">پہلے سے انسٹال ایپ پروفائل میں منتقل کریں</string>
+    <string name="appcare_move_desc">دفتری پروفائل میں اس کی کاپی آن کرتا ہے اور ذاتی والی بند کر دیتا ہے</string>
+    <string name="appcare_move_confirm">دفتری پروفائل میں %1$s آن ہو جائے گی اور ذاتی طرف بند ہو جائے گی۔ اس کا ذاتی ڈیٹا رہتا ہے، اور آپ اسے یہاں کسی بھی وقت دوبارہ آن کر سکتے ہیں۔</string>
+    <string name="appcare_move_go">منتقل کریں</string>
+    <string name="appcare_moved">اب %1$s صرف دفتری پروفائل میں چلتی ہے</string>
+    <string name="appcare_moved_desc">صرف دفتری پروفائل میں۔ ذاتی والی دوبارہ آن کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="appcare_move_back">آن کریں</string>
+    <string name="appcare_move_back_confirm">ذاتی طرف %1$s دوبارہ آن کریں؟ دفتری پروفائل والی کاپی رہے گی؛ چاہیں تو اسے وہاں منجمد کریں یا ہٹا دیں۔</string>
+    <string name="appcare_move_nothing">ذاتی طرف کی کوئی پہلے سے انسٹال ایپ منتقل نہیں ہو سکتی۔</string>
+    <string name="appcare_move_refused">یہ ایپ Shelter بند نہیں کرتا: فون کو ذاتی طرف اس کی ضرورت ہے۔</string>
+    <string name="appcare_move_failed_work">دفتری پروفائل میں اسے آن نہیں کیا جا سکا، اس لیے کچھ بھی بند نہیں کیا گیا۔ %1$s</string>
+    <string name="appcare_move_failed_personal">یہ اب دفتری پروفائل میں آن ہے، لیکن ذاتی طرف اسے بند نہیں کیا جا سکا۔ %1$s</string>
+    <string name="appcare_google">صرف پروفائل میں Google</string>
+    <string name="appcare_google_desc">ذاتی طرف Play services، Play Store اور Meta کی چھپی سروسز بند کرتا ہے؛ دفتری پروفائل میں Google کام کرتا رہتا ہے۔ Shizuku۔</string>
+    <string name="appcare_google_on">آن: ذاتی طرف Google بند ہے۔ دوبارہ آن کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="appcare_google_warning">ذاتی طرف Play services، Play Store اور Meta کی چھپی سروسز بند ہیں۔ دفتری پروفائل میں Google کام کرتا رہتا ہے۔\n\nذاتی طرف یہ چیزیں رک جاتی ہیں: بہت سی ایپس کی اطلاعات (میسنجرز کو شاید صرف کھلے ہونے پر پیغامات ملیں)، Google سے سائن ان، دوسری ایپس کے اندر Google Maps، Google Pay، Play Store کی اپ ڈیٹس اور Find My Device۔ کچھ فون Play services کے بغیر عجیب برتاؤ کرتے ہیں۔\n\nپہلے Shelter یقینی بناتا ہے کہ پروفائل میں Google کام کرے۔ آپ اسے یہاں کسی بھی وقت دوبارہ آن کر سکتے ہیں۔</string>
+    <string name="appcare_google_go">بند کریں</string>
+    <string name="appcare_google_back">آن کریں</string>
+    <string name="appcare_google_back_confirm">ذاتی طرف Play services اور Play Store دوبارہ آن کریں؟</string>
+    <string name="appcare_google_none">اس فون پر نہ Google Play ہے نہ Meta کی سروسز۔</string>
+    <string name="appcare_google_frozen_in_work">دفتری پروفائل میں %1$s منجمد یا بند ہے، اس لیے ذاتی طرف کچھ بھی بند نہیں کیا گیا۔ پہلے اسے وہاں آن کریں (ایپ کی دیکھ بھال، ضدی ایپس کے حل، وہ ایپس جنہیں Google Play چاہیے)، پھر دوبارہ کوشش کریں۔</string>
+
+    <string name="appcare_keep">چالو رکھیں</string>
+    <string name="appcare_keep_apps">ایپس جو چلتی رہنی چاہییں</string>
+    <string name="appcare_keep_desc">ڈرائیور ایپ یا میسنجر کے لیے: Android انہیں غلطی سے زبردستی روکنے یا ان کا ڈیٹا صاف ہونے نہیں دیتا، انہیں اسٹینڈ بائی سے باہر رکھتا ہے، اور Shelter انہیں کبھی خود سے نہ منجمد کرتا ہے نہ روکتا ہے۔</string>
+    <string name="appcare_keep_needs_11">اس حفاظت کے لیے Android 11 یا اس کے بعد کا ورژن درکار ہے۔ پھر بھی Shelter ان ایپس کو کبھی خود سے نہ منجمد کرتا ہے نہ روکتا ہے۔</string>
+    <string name="appcare_keep_refused">اس Android ورژن میں صرف کمپنی کے فون کا مالک ہی ایپس کو رکنے سے بچا سکتا ہے۔ پھر بھی Shelter ان ایپس کو کبھی خود سے نہ منجمد کرتا ہے نہ روکتا ہے۔</string>
+    <string name="appcare_keep_background">ان کے لیے بیٹری کی کوئی حد نہیں</string>
+    <string name="appcare_keep_background_desc">ان ایپس کو Android کی “غیر محدود” بیٹری ترتیب پر رکھتا ہے، تاکہ بیٹری کی بچت انہیں کبھی نہ روکے۔ Android یہ ترتیب دونوں پروفائلز کے لیے رکھتا ہے: اسی ایپ کی ذاتی کاپی کو بھی یہ مل جاتی ہے۔ Shizuku۔</string>
+    <string name="appcare_keep_background_on">ہو گیا: یہ “غیر محدود” ہیں۔ دوبارہ سیٹ کرنے کے لیے ٹیپ کریں۔</string>
+
+    <string name="appcare_battery">بیٹری اور بیک گراؤنڈ</string>
+    <string name="appcare_battery_intro">جب آپ دفتری ایپس استعمال نہ کر رہے ہوں تو ان کے کاموں کی حد رکھیں، یا جنہیں چلتے رہنا ہے انہیں آزاد کریں۔ Shizuku درکار ہے۔</string>
+    <string name="appcare_bg_one">ایک ایپ کا بیک گراؤنڈ استعمال</string>
+    <string name="appcare_bg_one_desc">آپٹمائزڈ، محدود یا غیر محدود</string>
+    <string name="appcare_bg_default">آپٹمائزڈ (Android کی عام ترتیب)</string>
+    <string name="appcare_bg_restricted">محدود: صرف جب میں اسے استعمال کروں</string>
+    <string name="appcare_bg_unrestricted">غیر محدود: بیٹری کی کوئی حد نہیں۔ اسی ایپ کی ذاتی کاپی کو بھی یہی ملتا ہے۔</string>
+    <string name="appcare_bg_unrestricted_list">غیر محدود (Shelter کی طرف سے): %1$s</string>
+    <string name="appcare_bucket">ایک ایپ کا اسٹینڈ بائی گروپ</string>
+    <string name="appcare_bucket_desc">بیک گراؤنڈ میں Android اسے کتنی بار چلنے دیتا ہے۔ جب آپ ایپ کھولیں تو Android اسے دوبارہ اوپر لے آتا ہے، اور وقت کے ساتھ نیچے کر دیتا ہے۔ Android 9 یا اس کے بعد۔</string>
+    <string name="appcare_bucket_active">فعال: جیسے ابھی استعمال میں ہو</string>
+    <string name="appcare_bucket_working_set">ورکنگ سیٹ: اکثر استعمال ہوتی ہے</string>
+    <string name="appcare_bucket_frequent">اکثر: وقتاً فوقتاً استعمال ہوتی ہے</string>
+    <string name="appcare_bucket_rare">کبھی کبھار: بہت کم استعمال، کافی روکی جاتی ہے</string>
+    <string name="appcare_bucket_restricted">محدود: سب سے زیادہ روکی جاتی ہے (Android 11 یا اس کے بعد)</string>
+    <string name="appcare_bucket_too_old">اس کے لیے Android 9 یا اس کے بعد کا ورژن درکار ہے، اور محدود گروپ کے لیے Android 11 یا اس کے بعد کا۔</string>
+    <string name="appcare_stop_all">سب دفتری ایپس روکیں</string>
+    <string name="appcare_stop_all_desc">جو ایپس آپ نے دفتری پروفائل میں ڈالیں، انہیں زبردستی روکتا ہے، سوائے چالو رکھنے کی فہرست کے۔ Shizuku۔</string>
+    <plurals name="appcare_stop_confirm">
+        <item quantity="one">%1$d دفتری ایپ ابھی روکیں؟\n\n%2$s\n\nجب تک آپ اسے دوبارہ نہ کھولیں، یہ رکی رہے گی: تب تک اسے کوئی پیغام نہیں ملے گا اور یہ بیک گراؤنڈ میں کچھ نہیں کرے گی۔ چالو رکھنے کی فہرست والی ایپس چلتی رہیں گی۔</item>
+        <item quantity="other">%1$d دفتری ایپس ابھی روکیں؟\n\n%2$s\n\nجب تک آپ انہیں دوبارہ نہ کھولیں، یہ رکی رہیں گی: تب تک انہیں کوئی پیغام نہیں ملے گا اور یہ بیک گراؤنڈ میں کچھ نہیں کریں گی۔ چالو رکھنے کی فہرست والی ایپس چلتی رہیں گی۔</item>
+    </plurals>
+    <string name="appcare_stop_go">روکیں</string>
+    <string name="appcare_stop_none">روکنے کے لیے کوئی دفتری ایپ نہیں۔ منجمد ایپس چلتی ہی نہیں، اور چالو رکھنے کی فہرست والی ایپس کو چھیڑا نہیں جاتا۔</string>
+    <plurals name="appcare_stopped">
+        <item quantity="one">%d دفتری ایپ روک دی گئی</item>
+        <item quantity="other">%d دفتری ایپس روک دی گئیں</item>
+    </plurals>
+    <string name="appcare_bg_restrict_many">کئی ایپس محدود کریں</string>
+    <string name="appcare_bg_restrict_many_desc">محدود ایپس صرف آپ کے استعمال کے دوران چلتی ہیں؛ ان کے پیغامات دیر سے آ سکتے ہیں</string>
+    <string name="appcare_wakelocks">ایپ کو فون جگائے رکھنے سے روکیں</string>
+    <string name="appcare_wakelocks_desc">اس کے ویک لاکس بلاک کرتا ہے</string>
+    <string name="appcare_wakelocks_allow">ویک لاکس کی اجازت ہے</string>
+    <string name="appcare_wakelocks_block">ویک لاکس بلاک ہیں</string>
+    <string name="appcare_battery_use">بیٹری کا استعمال دیکھیں</string>
+    <string name="appcare_battery_use_desc">سسٹم کا بیٹری صفحہ، جس میں دفتری ایپس بھی دکھتی ہیں</string>
+
+    <string name="appcare_template">نئی ایپس کا سانچہ</string>
+    <string name="appcare_tpl_toggle">نئی ایپس کے لیے سانچہ استعمال کریں</string>
+    <string name="appcare_tpl_toggle_desc">اب سے دفتری پروفائل میں انسٹال ہونے والی ہر ایپ کو اس اسکرین کی ترتیبات فوراً مل جاتی ہیں</string>
+    <string name="appcare_tpl_perms">اجازتیں رد کریں</string>
+    <string name="appcare_tpl_fgnet">انٹرنیٹ صرف ایپ کھلی ہونے پر</string>
+    <string name="appcare_tpl_fgnet_desc">بیک گراؤنڈ میں انٹرنیٹ نہیں</string>
+    <string name="appcare_tpl_quarantine">قرنطینہ</string>
+    <string name="appcare_tpl_quarantine_desc">کیمرا، مائیکروفون، مقام، رابطے اور بہت کچھ رد کرتا ہے، بیک گراؤنڈ میں انٹرنیٹ کاٹ دیتا ہے، اور ایپ چھوڑتے ہی اسے منجمد کر دیتا ہے</string>
+    <string name="appcare_tpl_freeze">چھوڑنے کے بعد منجمد</string>
+    <string name="appcare_tpl_freeze_none">کوئی اصول نہیں</string>
+    <string name="appcare_tpl_freeze_never">کبھی خود سے منجمد نہ کریں</string>
+    <string name="appcare_tpl_freeze_now">چھوڑتے ہی</string>
+    <string name="appcare_tpl_freeze_after">چھوڑنے کے %1$s بعد</string>
+    <string name="appcare_tpl_mute">اس کی اطلاعات خاموش کریں</string>
+    <string name="appcare_tpl_mute_desc">اس کی اطلاعات آتے ہی غائب ہو جاتی ہیں (اطلاعات کے صفحے پر “خاموش دفتری ایپس”)</string>
+    <string name="appcare_tpl_group">کسی ایپ گروپ میں شامل کریں</string>
+    <string name="appcare_tpl_group_none">کوئی گروپ نہیں</string>
+    <plurals name="appcare_tpl_group_waiting">
+        <item quantity="one">%d ایپ کنکشن کا انتظار کر رہی ہے</item>
+        <item quantity="other">%d ایپس کنکشن کا انتظار کر رہی ہیں</item>
+    </plurals>
+    <string name="appcare_tpl_group_needs_link">ایپ گروپس ذاتی طرف رکھے جاتے ہیں۔ نئی ایپس اپنے گروپ تک اس کنکشن سے پہنچتی ہیں جسے “دفتری اسکرین شاٹس سنک کریں” کھلا رکھتا ہے۔ جب یہ بند ہو تو Shelter انہیں یاد رکھتا ہے اور اس کے آن ہوتے ہی شامل کر دیتا ہے۔</string>
+    <string name="appcare_tpl_apply">ابھی کسی ایپ پر لاگو کریں</string>
+    <string name="appcare_tpl_apply_desc">اس ایپ کے لیے جو پہلے سے پروفائل میں ہے</string>
+    <string name="appcare_tpl_empty">سانچہ خالی ہے: پہلے کچھ ترتیبات چنیں</string>
+    <string name="appcare_tpl_strict_note">سخت آغاز (ناقابلِ اعتبار ایپس کے صفحے پر) بھی آن ہے۔ دونوں نئی ایپس پر لاگو ہوتے ہیں۔</string>
+
+    <string name="appcare_fix">ضدی ایپس کے حل</string>
+    <string name="appcare_fix_intro">دفتری پروفائل میں گڑبڑ کرنے والی ایپس کے لیے ایک ٹیپ کے حل۔</string>
+    <string name="appcare_fix_camera">دفتری ایپس میں تصویریں کھینچنا</string>
+    <string name="appcare_fix_gallery">دفتری ایپس میں تصویریں چننا</string>
+    <string name="appcare_fix_browser">دفتری ایپس سے لنکس کھولنا</string>
+    <string name="appcare_fix_dialer">دفتری ایپس سے کسی نمبر پر کال کرنا</string>
+    <string name="appcare_fix_inside">ٹھیک: پروفائل کے اندر کی ایک ایپ یہ کام کرتی ہے</string>
+    <string name="appcare_fix_personal">ذاتی طرف بھیج دیا جاتا ہے، جو کچھ ایپس برداشت نہیں کر پاتیں۔ فون کی اپنی ایپ پروفائل میں شامل کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="appcare_fix_none">پروفائل میں کوئی ایپ یہ نہیں کر سکتی۔ فون کی اپنی ایپ شامل کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="appcare_fix_not_found">فون میں اس کام کی کوئی ایسی ایپ نہیں جو پروفائل میں جا سکے۔</string>
+    <string name="appcare_fix_play">وہ ایپس جنہیں Google Play چاہیے</string>
+    <string name="appcare_fix_play_desc">پروفائل میں Play Store اور Play services آن کرنے کے لیے ٹیپ کریں</string>
+    <string name="appcare_fix_play_ok">ٹھیک: پروفائل میں Play Store اور Play services آن ہیں</string>
+    <string name="appcare_fix_text">ٹیکسٹ چننے پر دفتری ایپس کریش ہو جاتی ہیں</string>
+    <string name="appcare_fix_text_desc">پروفائل کے اندر Xiaomi کا ٹیکسٹ ٹول بار ہیلپر چھپاتا ہے (Xiaomi HyperOS اور MIUI 14)، جو ٹیکسٹ چننے پر ایپس کو کریش کر دیتا ہے</string>
+    <string name="appcare_fix_text_absent">اس فون میں Xiaomi کا ٹیکسٹ ٹول بار ہیلپر نہیں ہے۔</string>
+    <string name="appcare_fix_bank">ایپ پروفائل میں فوراً بند ہو جاتی ہے</string>
+    <string name="appcare_fix_bank_desc">کچھ بینکنگ ایپس تبھی چلتی ہیں جب ذاتی طرف ان کی کاپی موجود ہو، چاہے وہ بند ہی کیوں نہ ہو۔ Shelter وہ کاپی وہاں رکھ کر بند کر دیتا ہے۔ Shizuku۔</string>
+    <string name="appcare_fix_bank_confirm">ذاتی طرف %1$s کی بند کاپی رکھیں؟ وہاں یہ نہیں چلتی اور اس کا کوئی آئیکن نہیں ہوتا۔ بعد میں ہٹانے کے لیے اسے ذاتی ترتیبات میں، ایپس کے تحت ان انسٹال کریں۔</string>
+    <string name="appcare_fix_bank_go">کاپی شامل کریں</string>
+    <string name="appcare_fix_bank_done">بند کاپی اپنی جگہ پر ہے۔ ایپ کو دفتری پروفائل میں دوبارہ کھولیں۔</string>
+    <string name="appcare_fix_bank_copies">بند کاپیاں: %1$s</string>
+    <string name="appcare_copy_exists">یہ ایپ پہلے سے ذاتی پروفائل میں انسٹال اور آن ہے، اس لیے اس طرح ٹھیک کرنے کو کچھ نہیں۔</string>
+    <string name="appcare_fix_payment">دفتری ایپ سے ٹیپ کر کے ادائیگی</string>
+    <string name="appcare_fix_payment_desc">ذاتی طرف Shelter کا ادائیگی سروس اسٹب آن کرتا ہے، تاکہ Android آپ کو “کانٹیکٹ لیس ادائیگیاں” میں دفتری والیٹ چننے دے، اور وہ صفحہ کھولتا ہے</string>
+    <string name="appcare_fix_payment_on">ادائیگی سروس اسٹب آن ہے۔ “کانٹیکٹ لیس ادائیگیاں” کھولنے کے لیے ٹیپ کریں۔</string>
+
+    <string name="appcare_clone">کلون کرنے سے پہلے</string>
+    <string name="appcare_advice_toggle">بتائیں جب کوئی ایپ خود دو اکاؤنٹس رکھ سکتی ہو</string>
+    <string name="appcare_advice_toggle_desc">کئی ایپس، جیسے WhatsApp، Telegram اور Instagram، کلون کے بغیر دوسرا اکاؤنٹ رکھ سکتی ہیں۔ انہیں کلون کرنے سے پہلے Shelter یہ بتا دیتا ہے۔</string>
+    <string name="appcare_advice_title">کیا آپ کو کلون کی ضرورت ہے؟</string>
+    <plurals name="appcare_advice_text">
+        <item quantity="one">یہ ایپ خود دوسرا اکاؤنٹ رکھ سکتی ہے:\n\n%1$s\n\nپھر بھی دفتری پروفائل میں کاپی بہتر ہے، اگر آپ ہر اکاؤنٹ کے لیے الگ رابطے چاہتے ہیں، ان میں سے ایک کو منجمد کرنا چاہتے ہیں، یا دوسرے اکاؤنٹ کو اپنی ذاتی فائلوں اور تصویروں سے دور رکھنا چاہتے ہیں۔</item>
+        <item quantity="other">یہ ایپس خود دوسرا اکاؤنٹ رکھ سکتی ہیں:\n\n%1$s\n\nپھر بھی دفتری پروفائل میں کاپی بہتر ہے، اگر آپ ہر اکاؤنٹ کے لیے الگ رابطے چاہتے ہیں، ان میں سے ایک کو منجمد کرنا چاہتے ہیں، یا دوسرے اکاؤنٹ کو اپنی ذاتی فائلوں اور تصویروں سے دور رکھنا چاہتے ہیں۔</item>
+    </plurals>
+    <string name="appcare_advice_clone">پھر بھی کلون کریں</string>
+    <string name="appcare_advice_stop_asking">کلون کریں، دوبارہ نہ پوچھیں</string>
+    <string name="appcare_advice_off">اب Shelter دوبارہ نہیں پوچھے گا۔ اسے دوبارہ آن کرنے کے لیے: Plus، ایپس، اپ ڈیٹس، صفائی اور بیٹری، کلون کرنے سے پہلے۔</string>
+    <string name="appcare_advice_whatsapp">ایک ایپ میں دو اکاؤنٹس: ترتیبات، اپنے نام کے ساتھ والا تیر، اکاؤنٹ شامل کریں (دوسرا نمبر درکار ہے)</string>
+    <string name="appcare_advice_telegram">تین اکاؤنٹس تک (Premium کے ساتھ زیادہ): مینو، اپنے نام کے ساتھ والا تیر، اکاؤنٹ شامل کریں</string>
+    <string name="appcare_advice_instagram">پانچ اکاؤنٹس تک: آپ کی پروفائل، اوپر آپ کا یوزر نیم، اکاؤنٹ شامل کریں</string>
+    <string name="appcare_advice_threads">کئی اکاؤنٹس، اپنی پروفائل سے بدلیں</string>
+    <string name="appcare_advice_facebook">کئی اکاؤنٹس، مینو سے بدلیں</string>
+    <string name="appcare_advice_messenger">کئی اکاؤنٹس، اس کی ترتیبات میں بدلیں</string>
+    <string name="appcare_advice_x">کئی اکاؤنٹس، اکاؤنٹ مینو سے بدلیں</string>
+    <string name="appcare_advice_tiktok">کئی اکاؤنٹس: آپ کی پروفائل، اوپر آپ کا یوزر نیم، اکاؤنٹ شامل کریں</string>
+    <string name="appcare_advice_discord">کئی اکاؤنٹس: ترتیبات، اکاؤنٹس بدلیں</string>
+    <string name="appcare_advice_reddit">کئی اکاؤنٹس، اکاؤنٹ مینو سے بدلیں</string>
+    <string name="appcare_advice_gmail">جتنے چاہیں اکاؤنٹس: اپنی تصویر پر ٹیپ کریں، ایک اور اکاؤنٹ شامل کریں</string>
+    <string name="appcare_advice_outlook">کئی اکاؤنٹس: ترتیبات، اکاؤنٹ شامل کریں</string>
+    <string name="appcare_advice_slack">ایک ایپ میں کئی ورک اسپیسز اور اکاؤنٹس</string>
+    <string name="appcare_advice_teams">کئی اکاؤنٹس، ذاتی اور دفتری ایک ساتھ</string>
+
+    <string name="appcare_lead">دفتری ایپس کو اپ ٹو ڈیٹ، صاف ستھرا اور بیٹری پر ہلکا رکھیں۔</string>
+    <string name="appcare_status_window">اپ ڈیٹس %1$s بجے</string>
+    <string name="appcare_status_off">رات کی اپ ڈیٹس: بند</string>
+    <string name="appcare_status_open">%1$s تک اپ ڈیٹ کا وقفہ</string>
+    <string name="appcare_uw_off_short">بند: ایپ اسٹورز منجمد ایپس کو چھوڑ دیتے ہیں</string>
+    <string name="appcare_uw_wifi_desc_short">یا کوئی اور غیر میٹرڈ نیٹ ورک؛ Shelter 3 گھنٹے تک انتظار کرتا ہے</string>
+    <string name="appcare_uw_quiet_desc_short">وقفہ کھلا رہنے تک یہ بند اور خاموش رہتی ہیں</string>
+    <string name="appcare_keep_background_desc_short">بیٹری کی “غیر محدود” ترتیب (Android)۔ Shizuku درکار ہے</string>
+    <string name="appcare_move_short">پہلے سے انسٹال ایپ منتقل کریں</string>
+    <string name="appcare_move_desc_short">اسے دفتری پروفائل میں چلاتا ہے اور ذاتی والی بند کرتا ہے</string>
+    <string name="appcare_google_desc_short">ذاتی طرف Google بند، دفتری پروفائل میں آن</string>
+    <string name="appcare_wakelocks_short">فون کو جگائے رکھنا روکیں</string>
+    <string name="appcare_bucket_desc_short">بیک گراؤنڈ میں Android اسے کتنی بار چلنے دیتا ہے</string>
+    <string name="appcare_stop_all_desc_short">دفتری ایپس کو زبردستی روکتا ہے، سوائے چالو رکھنے کی فہرست کے</string>
+    <string name="appcare_tpl_toggle_desc_short">نئی دفتری ایپس کو یہ ترتیبات فوراً مل جاتی ہیں</string>
+    <string name="appcare_tpl_quarantine_desc_short">کیمرا، مقام اور رابطے نہیں، اور چھوڑتے ہی منجمد</string>
+    <string name="appcare_tpl_mute_desc_short">اس کی اطلاعات آتے ہی غائب ہو جاتی ہیں</string>
+    <string name="appcare_fix_text_desc_short">ٹیکسٹ چننے پر کریش نہیں (Xiaomi HyperOS اور MIUI 14)</string>
+    <string name="appcare_fix_bank_short">ایپ فوراً بند ہو جاتی ہے</string>
+    <string name="appcare_fix_bank_desc_short">کچھ بینک ایپس کو ذاتی طرف کاپی چاہیے۔ Shizuku درکار ہے</string>
+    <string name="appcare_advice_toggle_short">بتائیں جب کلون کی ضرورت نہ ہو</string>
+    <string name="appcare_advice_toggle_desc_short">کئی چیٹ ایپس کلون کے بغیر دوسرا اکاؤنٹ رکھ سکتی ہیں</string>
+
+    <plurals name="apps_status_new">
+        <item quantity="one">%d نئی ذاتی ایپ</item>
+        <item quantity="other">%d نئی ذاتی ایپس</item>
+    </plurals>
+    <plurals name="apps_status_count">
+        <item quantity="one">دفتری پروفائل میں %d ایپ</item>
+        <item quantity="other">دفتری پروفائل میں %d ایپس</item>
+    </plurals>
+    <string name="apps_status_none">دفتری پروفائل میں ابھی کوئی ایپ نہیں</string>
+    <string name="apps_hero_new">کاپی کریں</string>
+    <string name="apps_new_found_short">پچھلی بار دیکھنے کے بعد سے نئی</string>
+    <string name="appcare_entry_desc_short">اپ ڈیٹس، صفائی، بیٹری اور ضدی ایپس کے حل</string>
+    <string name="apps_ask_new_desc_short">ہر نئی ذاتی ایپ کو دفتری پروفائل میں کاپی کرنے کی پیشکش</string>
+    <string name="apps_from_link_desc_short">دفتری براؤزر میں کھلتا ہے، تاکہ ڈاؤن لوڈ وہیں پہنچے</string>
+    <string name="apps_updates_downloads_desc_short">صرف دفتری پروفائل والی ایپس کی نئی APKs، Download میں</string>
+    <string name="apps_rebuild_file_desc_short">اس فہرست سے جو Shelter یا Switcher نے محفوظ کی</string>
+    <plurals name="apps_stores_status_n">
+        <item quantity="one">دفتری پروفائل میں %d</item>
+        <item quantity="other">دفتری پروفائل میں %d</item>
+    </plurals>
+    <string name="apps_stores_status_none">دفتری پروفائل میں ابھی کوئی نہیں</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_kids_locked">بچوں کا موڈ آن ہے۔ صرف مالک فلٹر بند یا ڈھیلا کر سکتا ہے: اسے Shelter میں بدلیں، جو اسکرین لاک مانگتا ہے۔</string>
+    <string name="manage_report">بتائیں کہ یہ ایپ کیسے کام کرتی ہے</string>
+</resources>

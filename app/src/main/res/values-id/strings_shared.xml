@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_kids_locked">Mode anak aktif. Hanya pemilik yang bisa menonaktifkan atau melonggarkan filter: ubah di Shelter, yang meminta kunci layar.</string>
+    <string name="manage_report">Laporkan perilaku aplikasi ini</string>
+</resources>

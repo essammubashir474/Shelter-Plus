@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: общие экраны и команды (Russian) -->
+<resources>
+    <string name="net_kids_locked">Включён детский режим. Выключить или ослабить фильтр может только владелец — в Shelter, который попросит разблокировать экран.</string>
+    <string name="manage_report">Сообщить, как работает это приложение</string>
+</resources>

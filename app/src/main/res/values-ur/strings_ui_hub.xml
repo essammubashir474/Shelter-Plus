@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: Plus ٹیب، Shelter کے الفاظ، اور شکل و صورت، اعداد و شمار، ہیلتھ چیک، مدد، اپ ڈیٹس اور دفتری پروفائل کی ترتیبات کے صفحات (Urdu) -->
+<resources>
+    <!-- Plus ٹیب: اوپر والا کارڈ -->
+    <string name="hub_status_empty">ابھی کوئی دفتری ایپ نہیں۔ ذاتی ٹیب سے ایک کاپی کریں۔</string>
+    <string name="hub_status_connecting">آپ کی دفتری ایپس سے جڑ رہا ہے…</string>
+    <string name="hub_action_add_apps">ایپس شامل کریں</string>
+    <string name="hub_action_freeze_list">فہرست منجمد کریں</string>
+    <string name="hub_action_freeze_list_desc">اپنی آٹو فریز فہرست کی ایپس منجمد کریں</string>
+
+    <!-- Plus ٹیب: کارڈز کے عنوان -->
+    <string name="hub_quarantine_short">ناقابلِ اعتبار ایپس</string>
+    <string name="hub_network_short">انٹرنیٹ اور اشتہارات</string>
+    <string name="hub_automation_short">آٹو فریز اور اصول</string>
+    <string name="hub_apps_short">ایپس</string>
+    <string name="hub_stats_short">آپ کے اعداد و شمار</string>
+
+    <!-- Plus ٹیب: کارڈز کی تفصیل -->
+    <string name="hub_dual_desc_short">دوسرا WhatsApp، Telegram یا گیم</string>
+    <string name="hub_focus_desc_short">جن ایپس میں کھو جاتے ہیں، ان پر کم وقت</string>
+    <string name="hub_notifications_desc_short">خاموش کریں، مؤخر کریں یا گھڑی کو بھیجیں</string>
+    <string name="hub_modes_desc_short">ایپس کے گروپ ایک ساتھ آن اور بند کریں</string>
+    <string name="hub_life_desc_short">خاندان، رابطوں اور گِگ ورک کے لیے مدد</string>
+    <string name="hub_files_desc_short">تصاویر اور فائلیں دوسری طرف بھیجیں</string>
+    <string name="hub_quarantine_desc_short">ٹوہ لینے والی ایپ کو ڈیٹا سے دور رکھیں</string>
+    <string name="hub_exposure_desc_short">وہ ایپس جو آپ کی ایپس دیکھ سکتی ہیں</string>
+    <string name="hub_network_desc_short">اشتہارات، ٹریکرز یا انٹرنیٹ بلاک کریں</string>
+    <string name="hub_lockplus_desc_short">دفتری ایپس جلد لاک کریں، یا موقوف کریں</string>
+    <string name="hub_safety_desc_short">جب آپ کا فون کسی اور کے پاس ہو</string>
+    <string name="hub_automation_desc_short">ٹائمر سے یا MacroDroid سے منجمد کریں</string>
+    <string name="hub_apps_desc_short">ایپس شامل کریں اور انہیں اپ ڈیٹ رکھیں</string>
+    <string name="hub_power_desc_short">شارٹ کٹس، فولڈرز اور ایپ کی ترتیبات</string>
+    <string name="hub_work_settings_desc_short">دونوں طرف کے درمیان کیا آ جا سکتا ہے</string>
+    <string name="hub_guide_desc_short">آپ کی ضرورت کے مطابق قدم</string>
+    <string name="hub_help_desc_short">چیزیں کیسے کام کرتی ہیں، آسان الفاظ میں</string>
+    <string name="hub_health_desc_short">کیا سب کچھ ٹھیک چل رہا ہے؟</string>
+    <string name="hub_update_desc_short">سب سے نیا ورژن لیں</string>
+    <string name="hub_look_desc_short">رنگ، لے آؤٹ اور مزے کی چیزیں</string>
+    <string name="hub_settings_desc_short">ہر سوئچ، ایک فہرست میں</string>
+
+    <!-- Plus ٹیب: کارڈ پر موجودہ حالت -->
+    <string name="hub_card_mode_now">ابھی: %1$s</string>
+    <string name="hub_card_focus_until">%1$s تک فوکس</string>
+    <plurals name="hub_card_limits">
+        <item quantity="one">%d یومیہ حد</item>
+        <item quantity="other">%d یومیہ حدیں</item>
+    </plurals>
+    <plurals name="hub_card_auto">
+        <item quantity="one">%d ایپ خود منجمد ہوتی ہے</item>
+        <item quantity="other">%d ایپس خود منجمد ہوتی ہیں</item>
+    </plurals>
+    <string name="hub_card_apps_empty">اپنی پہلی ایپ شامل کریں</string>
+
+    <!-- Plus ٹیب: باقی کارڈز کے گروپس -->
+    <string name="hub_section_for_you">آپ کے لیے</string>
+    <string name="hub_section_everyday_more">روزمرہ کے لیے مزید</string>
+    <string name="hub_section_protect_short">رازداری اور حفاظت</string>
+    <string name="hub_section_apps_files_short">آپ کی دفتری پروفائل</string>
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <string name="hub_expanded">پھیلا ہوا</string>
+    <string name="hub_collapsed">سمٹا ہوا</string>
+
+    <!-- Plus ٹیب: سب سے اوپر کا کارڈ -->
+    <string name="hub_progress">%2$d میں سے %1$d مکمل · اگلا: %3$s</string>
+    <string name="hub_notice_continue">جاری رکھیں</string>
+    <string name="hub_all_set">سب تیار ہے</string>
+    <string name="hub_all_set_text">آپ کے مقصد کا ہر قدم مکمل ہو گیا۔ سیٹ اپ گائیڈ میں فہرست موجود رہتی ہے۔</string>
+    <string name="hub_got_it">سمجھ گیا</string>
+    <string name="hub_start_title">اپنے لیے Shelter سیٹ اپ کریں</string>
+    <string name="hub_start_text">بتائیں کہ یہ کس لیے ہے۔ بس ایک منٹ لگتا ہے۔</string>
+    <string name="hub_start_button">شروع کریں</string>
+    <string name="hub_new_look_title">زیادہ صاف ستھرا Plus ٹیب</string>
+    <string name="hub_new_look_text">روزمرہ کے فیچرز اوپر ہیں، باقی گروپس میں۔ اب صفحات پہلے اہم ترتیبات دکھاتے ہیں؛ اسے “شکل و صورت” میں بند کر سکتے ہیں۔</string>
+    <string name="hub_choose_goal">مقصد چنیں</string>
+
+    <!-- Shelter کے الفاظ -->
+    <string name="term_title">Shelter کے الفاظ</string>
+    <string name="term_title_desc">دفتری پروفائل، منجمد کرنا، موڈز اور مزید، آسان الفاظ میں</string>
+    <string name="term_work_profile">دفتری پروفائل</string>
+    <string name="term_work_profile_desc">دفتری ایپس کے لیے الگ جگہ: بریف کیس والی ایپس۔</string>
+    <string name="term_freeze">منجمد اور غیر منجمد</string>
+    <string name="term_freeze_desc">پوری طرح بند: نہ چل سکتی ہے نہ اطلاع دے سکتی ہے۔ کچھ حذف نہیں ہوتا۔</string>
+    <string name="term_pause">موقوف کریں</string>
+    <string name="term_pause_desc">منجمد کرنے جیسا، لیکن آئیکن رہتا ہے۔</string>
+    <string name="term_copy">دفتری پروفائل میں کاپی کریں</string>
+    <string name="term_copy_desc">دفتری پروفائل میں کسی ایپ کی دوسری کاپی بناتا ہے۔</string>
+    <string name="term_mode">موڈ</string>
+    <string name="term_mode_desc">دفتری ایپس کا گروپ جسے آپ ایک ساتھ آن کرتے ہیں۔</string>
+    <string name="term_shizuku">Shizuku</string>
+    <string name="term_shizuku_desc">ایک ایپ جو Shelter کو فون پر اضافی اختیارات دیتی ہے۔</string>
+    <string name="term_usage">استعمال تک رسائی</string>
+    <string name="term_usage_desc">اس سے Shelter دیکھ سکتا ہے کہ کون سی ایپ کھلی ہے۔</string>
+
+    <!-- شکل و صورت -->
+    <string name="look_lists_short">فہرستیں اور صفحات</string>
+    <string name="look_simple_short">سادہ Plus ٹیب</string>
+    <string name="look_simple_desc_v2">شروع میں Plus ٹیب کے گروپس سمٹے رہتے ہیں</string>
+    <string name="look_fold">لمبے صفحات سمیٹیں</string>
+    <string name="look_fold_desc">پہلے اہم ترتیبات دکھائیں، باقی فہرست کی صورت میں</string>
+    <string name="look_banners_short">فہرست کی تجاویز دوبارہ دکھائیں</string>
+    <string name="look_calculator_short">کام کرنے والا کیلکولیٹر</string>
+    <string name="look_calculator_desc_short">بھیس میں Shelter کا آئیکن اصلی کیلکولیٹر کھولتا ہے</string>
+    <string name="look_calc_code_change_short">اپنا خفیہ کوڈ بدلیں</string>
+    <string name="look_decoy_desc_short">غلط ان لاک پر سادہ کیلکولیٹر دکھتا ہے</string>
+    <string name="look_seasonal_desc_short">عید، دیوالی، کرسمس اور مزید کی مبارکباد</string>
+    <string name="look_shake_desc_short">اپنی آٹو فریز فہرست منجمد کرنے کے لیے دو بار ہلائیں</string>
+    <string name="look_status_calculator_on">کیلکولیٹر آن</string>
+
+    <!-- آپ کے اعداد و شمار -->
+    <plurals name="stats_status_frozen">
+        <item quantity="one">آپ کے لیے %d ایپ منجمد کی گئی</item>
+        <item quantity="other">آپ کے لیے %d ایپس منجمد کی گئیں</item>
+    </plurals>
+    <string name="stats_status_none">ابھی کچھ نہیں گنا گیا</string>
+
+    <!-- ہیلتھ چیک -->
+    <string name="health_lead">جانچتا ہے کہ Shelter اور دفتری پروفائل ٹھیک کام کر رہے ہیں۔</string>
+    <plurals name="health_status_problems">
+        <item quantity="one">%d چیز ٹھیک کرنی ہے</item>
+        <item quantity="other">%d چیزیں ٹھیک کرنی ہیں</item>
+    </plurals>
+    <string name="health_share_desc_short">بگ رپورٹ کے لیے جانچ کے نتائج اور فون کا ماڈل</string>
+    <string name="health_report_issue_desc_short">آپ کے فون ماڈل کے ساتھ GitHub پر ایک مسئلہ کھولتا ہے</string>
+
+    <!-- مدد اور تجاویز -->
+    <string name="help_tabs_desc_v2">ذاتی، دفتری اور Plus</string>
+    <string name="help_tabs_text_v2">ذاتی: آپ کی اپنی ایپس۔ دفتری پروفائل میں کاپی ڈالنے کے لیے کسی پر ٹیپ کریں۔\n\nدفتری: دفتری پروفائل کی ایپس، جن پر چھوٹا بریف کیس ہوتا ہے۔ منجمد کرنے، کھولنے یا انتظام کے لیے کسی پر ٹیپ کریں۔\n\nPlus: وہ سب کچھ جو Shelter Plus شامل کرتا ہے، اس لحاظ سے گروپ کیا گیا کہ آپ کیا کرنا چاہتے ہیں۔\n\nدفتری پروفائل ایک الگ جگہ ہے: اس کی ایپس کا اپنا ڈیٹا، اکاؤنٹس اور فائلیں ہوتی ہیں۔</string>
+    <string name="guide_goal_help_desc_short">دفتری پروفائل کس لیے ہے؟ اس کے لیے قدم حاصل کریں۔</string>
+    <string name="help_screenshots_short">اسکرین شاٹس اور فائلیں</string>
+    <string name="help_private_space_short">دفتری پروفائل یا پرائیویٹ اسپیس</string>
+    <string name="help_report_app_desc_short">دوسروں کو بتائیں کہ دفتری پروفائل میں ایپ کیسے کام کرتی ہے</string>
+    <string name="help_translate_desc_short">اپنی زبان میں ترجمہ درست کریں</string>
+
+    <!-- اپ ڈیٹس -->
+    <string name="update_hero_install">انسٹال کریں</string>
+    <string name="update_hero_check">ابھی جانچیں</string>
+    <string name="update_status_error">جانچ نہیں ہو سکی</string>
+    <string name="update_auto_desc_short">نیا ورژن آنے پر ایک اطلاع آپ کو بتاتی ہے</string>
+    <string name="update_new_desc_short">آپ کی دفتری پروفائل اور ترتیبات برقرار رہتی ہیں</string>
+
+    <!-- دفتری پروفائل کی ترتیبات -->
+    <string name="work_hub_lead">پوری دفتری پروفائل کے اصول: شیئرنگ، رازداری، لاک اور نیٹ ورک۔</string>
+    <string name="settings_page_tools_desc_short">جائزہ، ترتیبات کا بیک اپ، دیر سے آنے والی اطلاعات کے لیے مدد</string>
+</resources>

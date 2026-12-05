@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus：緊急狀況（手機落入他人手中時）。 -->
+<resources>
+    <string name="safety_intro">適用於手機落入他人手中的時刻：在邊境、抗議現場或檢查站、送修時，或手機失竊後。這裡的一切都只在你的手機上進行，不會傳送到任何地方。</string>
+    <string name="safety_lead">為手機落入他人手中的時刻做好準備。</string>
+    <plurals name="safety_status_hidden">
+        <item quantity="other">已隱藏 %d 個應用程式</item>
+    </plurals>
+    <string name="safety_status_border">邊境模式已開啟</string>
+    <string name="safety_status_repair">送修模式已開啟</string>
+    <plurals name="safety_status_ready">
+        <item quantity="other">已就緒 · 緊急清單中有 %d 個應用程式</item>
+    </plurals>
+    <string name="safety_hero_back">找回</string>
+    <string name="safety_hero_end">結束</string>
+    <string name="safety_hero_hide">立即隱藏</string>
+    <string name="safety_on_since">自 %1$s 起開啟</string>
+    <string name="safety_status_deletes">會刪除工作資料夾</string>
+    <string name="safety_off">關閉</string>
+    <string name="safety_days">%1$d 天</string>
+    <string name="safety_working">請稍候…</string>
+    <string name="safety_back_count">已找回的應用程式：%1$d</string>
+
+    <!-- 緊急時要做的三件事 -->
+    <string name="safety_emergency">緊急時</string>
+
+    <!-- 緊急狀況之後 -->
+    <string name="safety_hidden_now">目前已隱藏</string>
+    <string name="safety_hidden_now_title">緊急時隱藏的應用程式：%1$d</string>
+    <plurals name="safety_hidden_now_n">
+        <item quantity="other">緊急時隱藏了 %d 個應用程式</item>
+    </plurals>
+    <string name="safety_hidden_by">因 %1$s 而隱藏（%2$s）</string>
+    <string name="safety_hidden_back">找回應用程式</string>
+    <string name="safety_hidden_back_desc">輕觸即可再次解凍這 %1$d 個應用程式</string>
+    <string name="safety_hidden_back_short">安全後再解凍隱藏的應用程式</string>
+    <string name="safety_hidden_back_confirm">要再次解凍這些應用程式嗎？\n\n%1$s</string>
+
+    <!-- 你的緊急清單 -->
+    <string name="safety_apps">你的緊急清單</string>
+    <string name="safety_apps_title">緊急時要隱藏的應用程式</string>
+    <string name="safety_apps_all">所有工作應用程式</string>
+    <string name="safety_apps_choose">只有我選擇的應用程式</string>
+    <string name="safety_apps_desc">邊境模式、緊急按鈕、失竊觸發條件、脅迫代碼和送修模式都會凍結這些應用程式。已凍結的應用程式會從主畫面消失，在解凍前無法執行。你正在使用的鍵盤永遠不會被凍結。</string>
+
+    <!-- 邊境與抗議模式 -->
+    <string name="safety_border">邊境與抗議模式</string>
+    <string name="safety_border_start">開始邊境模式</string>
+    <string name="safety_border_start_desc">過邊境、參加抗議或通過檢查站前，輕觸一下就好</string>
+    <string name="safety_border_go">開始</string>
+    <string name="safety_border_confirm">邊境模式會：\n\n• 關閉手機螢幕鎖定畫面和工作資料夾的指紋、人臉和 Smart Lock\n• 一分鐘未使用後再次要求輸入 PIN\n• 在螢幕鎖定畫面上隱藏工作通知的內容\n• 凍結緊急清單中的應用程式\n• 鎖定工作資料夾，讓它的資料保持加密，直到輸入 PIN\n\n如果手機和工作資料夾共用一個鎖定，手機會立即鎖定。結束邊境模式後，一切都會恢復原狀。</string>
+    <string name="safety_border_started">邊境模式已開啟。已隱藏的應用程式：%1$d。\n\n手機現在會鎖定。請用 PIN 解鎖：在你於這裡結束邊境模式前，指紋和人臉都會保持關閉。</string>
+    <string name="safety_border_partly">這支手機無法做到：%1$s</string>
+    <string name="safety_border_on">邊境模式已開啟（自 %1$s 起）</string>
+    <string name="safety_border_end">結束邊境模式</string>
+    <string name="safety_border_end_desc">輕觸即可結束：指紋、人臉和隱藏的應用程式都會回來</string>
+    <string name="safety_border_end_confirm">指紋、人臉和 Smart Lock、鎖定時間以及螢幕鎖定畫面上的通知都會恢復原狀，邊境模式凍結的應用程式也會解凍。</string>
+    <string name="safety_border_desc">EFF 針對抗議和過境的建議：手指或臉可能被強迫拿來解鎖，但記在腦中的 PIN 不會。邊境模式輕觸一下就能為整支手機做到這點，再輕觸一下即可復原。</string>
+
+    <!-- 緊急按鈕 -->
+    <string name="safety_panic">緊急按鈕</string>
+    <string name="safety_panic_now">立即隱藏應用程式並鎖定</string>
+    <string name="safety_panic_now_desc">和其他應用程式傳來的緊急訊號效果相同</string>
+    <string name="safety_panic_now_desc_short">凍結你的緊急清單並鎖定工作應用程式</string>
+    <string name="safety_panic_now_confirm">要凍結緊急清單中的應用程式並鎖定工作應用程式嗎？你可以在這個頁面找回它們。</string>
+    <string name="safety_panic_now_go">隱藏並鎖定</string>
+    <string name="safety_panic_apps">緊急應用程式</string>
+    <string name="safety_panic_apps_none">尚未連結。請在 Ripple 或其他緊急應用程式（PanicKit）中，選擇 Shelter 作為要觸發的應用程式。</string>
+    <string name="safety_panic_apps_none_short">尚未連結。請在 Ripple 等緊急應用程式中選擇 Shelter。</string>
+    <string name="safety_panic_apps_connected">已連結：%1$s。輕觸即可中斷連結。</string>
+    <string name="safety_panic_apps_connected_short">已連結：%1$s</string>
+    <string name="safety_panic_status_none">未連結緊急應用程式</string>
+    <string name="safety_panic_disconnect">中斷連結</string>
+    <string name="safety_panic_disconnect_confirm">%1$s 將無法再觸發 Shelter。</string>
+    <string name="safety_panic_response">緊急應用程式的訊號會做什麼</string>
+    <string name="safety_panic_response_lock">鎖定工作資料夾</string>
+    <string name="safety_panic_response_freeze">隱藏應用程式並鎖定</string>
+    <string name="safety_panic_response_wipe">刪除工作資料夾</string>
+    <string name="safety_panic_response_lock_tile">鎖定</string>
+    <string name="safety_panic_response_freeze_tile">隱藏並鎖定</string>
+    <string name="safety_panic_response_wipe_tile">全部刪除</string>
+    <string name="safety_panic_connect_title">要連結緊急應用程式嗎？</string>
+    <string name="safety_panic_connect_text">%1$s 要求觸發 Shelter。當它的緊急按鈕被按下時，Shelter 會：%2$s。\n\nShelter 只會聽從這個應用程式。你可以在 Shelter Plus 的「緊急狀況」中變更或取消。</string>
+    <string name="safety_panic_connect_yes">連結</string>
+    <string name="safety_panic_desc">自動化應用程式（MacroDroid、Tasker）也能按下同一個按鈕，例如透過主畫面上的捷徑或一組特定的按鍵動作。指令位於選單中的「將本頁自動化」。</string>
+
+    <!-- 刪除工作資料夾 -->
+    <string name="safety_wipe_title">要刪除工作資料夾嗎？</string>
+    <string name="safety_wipe_yes">是，全部刪除</string>
+    <string name="safety_wipe_panic_confirm">當已連結的緊急應用程式傳送訊號時，工作資料夾及其中的所有內容（應用程式、應用程式資料、相片和檔案）都會立即刪除，不會再次詢問。此動作無法復原。</string>
+    <string name="safety_wipe_duress_confirm">輸入脅迫代碼時，工作資料夾及其中的所有內容（應用程式、應用程式資料、相片和檔案）都會立即刪除，不會再次詢問。此動作無法復原。</string>
+    <string name="safety_wipe_deadman_confirm">如果手機 %1$d 天都沒有解鎖，工作資料夾及其中的所有內容都會被刪除。Shelter 會提前一天警告。此動作無法復原。</string>
+
+    <!-- 失竊與扣押 -->
+    <string name="safety_theft">失竊與扣押</string>
+    <string name="safety_theft_intro">手機鎖定時，Shelter 會留意是否有他人拿走手機的跡象。一旦發現，它會隱藏緊急清單中的應用程式並鎖定工作資料夾，並在你下次解鎖後告訴你。</string>
+    <string name="safety_theft_sim">SIM 卡被移除</string>
+    <string name="safety_theft_sim_desc">或被換成其他電信業者的 SIM 卡</string>
+    <string name="safety_theft_airplane">飛航模式被開啟</string>
+    <string name="safety_theft_airplane_desc">小偷通常會先這麼做，讓手機無法被找到</string>
+    <string name="safety_theft_usb">連接了電腦</string>
+    <string name="safety_theft_usb_desc">用 USB 傳輸線連接電腦或讀取裝置。插座充電器不算。</string>
+    <string name="safety_theft_usb_desc_short">用傳輸線連接電腦。插座充電器不算。</string>
+    <string name="safety_theft_unlocks">解鎖錯誤次數過多</string>
+    <string name="safety_theft_unlocks_n">錯誤 %1$d 次後</string>
+    <string name="safety_theft_desc">除了解鎖錯誤之外，其他條件只在螢幕鎖定畫面顯示時有效。解鎖錯誤會連續計算：中途成功解鎖一次，或一小時內沒有再輸錯，就會重新計算。監聽需要工作資料夾中的 Shelter 背景小幫手（它會在那裡顯示一則通知）。在會為了省電而關閉應用程式的手機上，請允許 Shelter 在背景執行。</string>
+    <string name="safety_reason_sim">SIM 卡被移除</string>
+    <string name="safety_reason_airplane">鎖定時開啟了飛航模式</string>
+    <string name="safety_reason_usb">鎖定時連接了電腦</string>
+    <string name="safety_reason_unlocks">解鎖錯誤次數過多</string>
+    <string name="safety_reason_deadman">多日未解鎖</string>
+    <string name="safety_reason_duress">脅迫代碼</string>
+    <string name="safety_reason_panic">緊急按鈕</string>
+    <string name="safety_reason_panicapp">緊急應用程式的訊號</string>
+    <string name="safety_reaction_notice_title">Shelter 已隱藏你的工作應用程式</string>
+    <string name="safety_reaction_notice_text">因 %1$s（%2$s），已凍結 %3$d 個應用程式並鎖定工作資料夾。請在 Shelter Plus 的「緊急狀況」中找回它們。</string>
+
+    <!-- 入侵警示 -->
+    <string name="safety_intruder">入侵警示</string>
+    <string name="safety_intruder_on">記下失敗的嘗試</string>
+    <string name="safety_intruder_on_desc">錯誤的解鎖、Shelter 鎖定不認得的指紋，以及猜測計算機代碼的嘗試。你會在下次解鎖後得知。</string>
+    <string name="safety_intruder_on_desc_short">錯誤的解鎖和代碼。你會在解鎖後得知。</string>
+    <string name="safety_intruder_log">失敗的嘗試</string>
+    <string name="safety_intruder_none">沒有記錄</string>
+    <string name="safety_intruder_count">已記下 %1$d 次，最近一次在 %2$s</string>
+    <string name="safety_intruder_clear">清除清單</string>
+    <string name="safety_intruder_clear_confirm">要清除目前記下的所有失敗嘗試嗎？</string>
+    <string name="safety_intruder_src_lock">Shelter 的鎖定：不認得的指紋或人臉</string>
+    <string name="safety_intruder_src_calc">計算機：錯誤的代碼</string>
+    <string name="safety_intruder_src_unlock">錯誤的 PIN、解鎖圖案或密碼（手機或工作資料夾）</string>
+    <string name="safety_intruder_times">（%1$d 次）</string>
+    <string name="safety_intruder_desc">Shelter 不會拍照。如果你想要拍照，可以讓具有相機存取權的自動化應用程式回應 Shelter 的「intruder」事件（請參閱自動化指南）。</string>
+    <string name="safety_intruder_notice_title">有人試圖進入</string>
+    <string name="safety_intruder_notice_work">錯誤的解鎖嘗試：%1$d 次，最近一次在 %2$s。請查看 Shelter Plus 的「緊急狀況」。</string>
+    <string name="safety_intruder_notice_main">開啟 Shelter 失敗的嘗試：%1$d 次，最近一次在 %2$s。</string>
+
+    <!-- 脅迫代碼 -->
+    <string name="safety_duress">脅迫代碼</string>
+    <string name="safety_duress_calc_first">請先設定計算機偽裝</string>
+    <string name="safety_duress_calc_first_short">請先設定計算機</string>
+    <string name="safety_duress_calc_first_desc">脅迫代碼要在計算機中使用（「外觀與體驗」&gt;「偽裝」）</string>
+    <string name="safety_duress_code">脅迫代碼</string>
+    <string name="safety_duress_code_set">已設定。輕觸即可變更或移除。</string>
+    <string name="safety_duress_code_set_short">已設定</string>
+    <string name="safety_duress_code_unset">未設定</string>
+    <string name="safety_duress_change">變更</string>
+    <string name="safety_duress_remove">移除</string>
+    <string name="safety_duress_remove_title">要移除脅迫代碼嗎？</string>
+    <string name="safety_duress_remove_text">在計算機中輸入它將不會再隱藏你的應用程式。</string>
+    <string name="safety_duress_status_calc">需要計算機偽裝</string>
+    <string name="safety_duress_link">計算機偽裝</string>
+    <string name="safety_duress_link_desc">在這裡設定計算機和它的真正代碼</string>
+    <string name="safety_duress_hint">3 到 15 位數，不是真正的代碼</string>
+    <string name="safety_duress_does">輸入時</string>
+    <string name="safety_duress_desc">如果有人逼你開啟計算機，請輸入脅迫代碼再按「=」，而不是輸入真正的代碼。計算機只會顯示那個數字，同時在背景隱藏應用程式並鎖定工作資料夾（如果你選擇刪除，則會刪除）。如果工作資料夾與手機共用鎖定，鎖定它會讓整個螢幕關閉，所以會改為在下次螢幕關閉時鎖定。這只在 Shelter 的計算機中有效：手機自己的螢幕鎖定畫面不會告訴應用程式輸入了什麼。</string>
+    <string name="safety_duress_needs_calculator">請先設定計算機自己的代碼（Shelter Plus 的「外觀與體驗」&gt;「偽裝」）。</string>
+    <string name="safety_duress_short">脅迫代碼必須是 3 到 15 位數。</string>
+    <string name="safety_duress_same">脅迫代碼必須與計算機的代碼不同。</string>
+
+    <!-- 送修模式 -->
+    <string name="safety_repair">送修模式</string>
+    <string name="safety_repair_start">開始送修模式</string>
+    <string name="safety_repair_start_desc">把手機交給維修店或朋友之前使用</string>
+    <string name="safety_repair_on_short">結束送修模式</string>
+    <string name="safety_repair_go">開始</string>
+    <string name="safety_repair_confirm">緊急清單中的應用程式會被凍結，工作資料夾會被鎖定。\n\n提示：在這個頁面開啟撥號代碼並測試一次，之後送修模式也會隱藏 Shelter 的圖示。</string>
+    <string name="safety_repair_confirm_icon">緊急清單中的應用程式會被凍結，工作資料夾會被鎖定，Shelter 的圖示也會被隱藏。\n\n若要回來，請在「電話」應用程式中撥打 %1$s，然後在這裡結束送修模式。</string>
+    <string name="safety_repair_started">送修模式已開啟。已隱藏的應用程式：%1$d。工作資料夾現在會鎖定。</string>
+    <string name="safety_repair_on">送修模式已開啟（自 %1$s 起）</string>
+    <string name="safety_repair_end_desc">輕觸即可結束：隱藏的應用程式（和 Shelter 的圖示）都會回來</string>
+    <string name="safety_repair_desc">就像 Samsung 的「維修模式」，但適用於任何手機：這段期間拿著手機的人找不到任何工作應用程式可以開啟。</string>
+
+    <!-- 離開後再次隱藏 -->
+    <string name="safety_hide_again">離開後再次隱藏</string>
+    <string name="safety_recents">不在最近使用的應用程式中顯示 Shelter</string>
+    <string name="safety_recents_short">從最近使用中隱藏 Shelter</string>
+    <string name="safety_recents_desc">Shelter 不會出現在最近使用的應用程式清單中</string>
+    <string name="safety_recents_status">不在最近使用的應用程式中</string>
+    <string name="safety_hide_again_apps">離開這些應用程式後立即凍結</string>
+    <string name="safety_hide_again_apps_short">離開後就凍結的應用程式</string>
+    <string name="safety_hide_again_access">Shelter 需要工作資料夾中的「使用狀況存取權」，才能知道你何時離開應用程式。</string>
+    <string name="safety_hide_again_access_short">需要這項權限才能知道你何時離開應用程式</string>
+    <plurals name="safety_hide_again_status_n">
+        <item quantity="other">%d 個應用程式會在離開後凍結</item>
+    </plurals>
+    <string name="safety_hide_again_status_access">需要使用狀況存取權</string>
+    <string name="safety_hide_again_desc">為每個選擇的應用程式套用自動凍結本身的「離開後立即凍結」規則，讓這些應用程式在你離開或關閉螢幕幾秒後自動回到隱藏狀態。</string>
+
+    <!-- 撥號代碼 -->
+    <string name="safety_dial">撥打代碼開啟 Shelter</string>
+    <string name="safety_dial_on">用 %1$s 開啟 Shelter</string>
+    <string name="safety_dial_on_desc">在「電話」應用程式中輸入代碼</string>
+    <string name="safety_dial_try">現在試一次：開啟「電話」應用程式並撥打 %1$s。Shelter 會開啟，或出現一則通知讓你輕觸。完成這個步驟後，Shelter 才能隱藏它的圖示。</string>
+    <string name="safety_dial_tested">已測試：%1$s 可以在這支手機上開啟 Shelter。</string>
+    <string name="safety_dial_untested">尚未測試：請撥打一次 %1$s，確認你的「電話」應用程式會傳遞代碼。</string>
+    <string name="safety_dial_status_tested">開啟 · 已測試</string>
+    <string name="safety_dial_status_untested">開啟 · 尚未測試</string>
+    <string name="safety_dial_status_icon">開啟 · Shelter 的圖示已隱藏</string>
+    <string name="safety_dial_desc">適用於 Google 的「電話」應用程式和大多數其他電話應用程式；部分手機製造商的應用程式會忽略這類代碼。Android 10 以上版本可能會顯示一則通知讓你輕觸，而不是直接開啟 Shelter（除非 Shelter 可以顯示在其他應用程式上層）。</string>
+    <string name="safety_dial_notice_title">輕觸即可開啟</string>
+    <string name="safety_dial_notice_text">你撥打的代碼</string>
+    <string name="safety_icon_hide">隱藏 Shelter 的圖示</string>
+    <string name="safety_icon_hide_desc">Shelter 會從應用程式抽屜中消失；用撥號代碼就能叫出它</string>
+    <string name="safety_icon_needs_dial">請先開啟撥號代碼並測試一次：這是找回隱藏的 Shelter 的方法。</string>
+    <string name="safety_icon_needs_dial_short">請先測試撥號代碼：這是你回來的方法</string>
+    <string name="safety_icon_hide_confirm">Shelter 的圖示和偽裝都會消失。若要開啟 Shelter，請在「電話」應用程式中撥打 %1$s。\n\n如果代碼哪天失效了，請用同一個版本的 Shelter 覆蓋安裝：這樣就能找回圖示。</string>
+    <string name="safety_icon_hide_go">隱藏圖示</string>
+
+    <!-- 旅行模式 -->
+    <string name="safety_travel">旅行模式</string>
+    <string name="safety_travel_intro">在有風險的旅行前：把工作應用程式清單和 Shelter 的設定打包成只有你的通關密語才能開啟的檔案，然後刪除工作資料夾，讓別人什麼也找不到。旅行結束後，重新設定工作資料夾，並在這裡重建它。應用程式的資料不會被打包：請先把需要的檔案複製出來。</string>
+    <string name="safety_travel_status_none">尚未打包</string>
+    <string name="safety_travel_packed">於 %1$s 打包</string>
+    <string name="safety_travel_packed_desc">應用程式：%1$d 個，以及 Shelter 的設定，存放在這支手機的 Shelter 中</string>
+    <string name="safety_travel_pack">為旅行打包</string>
+    <string name="safety_travel_pack_desc">工作應用程式清單和 Shelter 的設定，以通關密語保護</string>
+    <string name="safety_travel_pack_desc_short">你的工作應用程式清單和設定，以通關密語鎖住</string>
+    <string name="safety_travel_pack_confirm">Shelter 會打包你的工作應用程式清單和它對工作資料夾的設定，並以你選擇的通關密語保護。檔案會留在這支手機的 Shelter 中（個人資料夾）；你也可以另存一份副本到其他地方。\n\n不會打包：應用程式的資料、你的帳號、相片和檔案。</string>
+    <string name="safety_travel_pack_replaces">這會取代於 %1$s 打包的檔案。如果它是你已刪除的工作資料夾的唯一記錄，請先儲存一份副本（或先用它重建）。</string>
+    <string name="safety_travel_exists">已經有一個打包檔案（於 %1$s 打包）。再次打包會取代它：若要這麼做，請傳送 replace=true。</string>
+    <string name="safety_travel_pack_go">選擇通關密語</string>
+    <string name="safety_travel_packed_done">已打包：%1$d 個應用程式和 Shelter 的設定。\n\n下一步：把需要的檔案複製出來，然後刪除工作資料夾。</string>
+    <string name="safety_travel_save_copy">儲存副本</string>
+    <string name="safety_travel_saved">副本已儲存</string>
+    <string name="safety_travel_delete_profile">刪除工作資料夾</string>
+    <string name="safety_travel_delete_profile_desc">開啟 Shelter 本身的兩步驟刪除流程，它會先提議把檔案複製出來</string>
+    <string name="safety_travel_delete_profile_desc_short">Shelter 本身的刪除流程，會先提議把檔案複製出來</string>
+    <string name="safety_travel_unpack">旅行後重建</string>
+    <string name="safety_travel_unpack_desc">重新設定工作資料夾後：應用程式、設定，以及需要登入的帳號清單</string>
+    <string name="safety_travel_unpack_desc_short">應用程式、設定，以及需要重新登入的帳號清單</string>
+    <string name="safety_travel_unpack_copy">從儲存的副本重建</string>
+    <string name="safety_travel_unpack_copy_desc">開啟存放在其他地方的副本</string>
+    <string name="safety_travel_forget">刪除打包檔案</string>
+    <string name="safety_travel_forget_desc">不再需要時使用</string>
+    <string name="safety_travel_forget_confirm">要刪除存放在 Shelter 中的打包檔案嗎？存放在其他地方的副本不受影響。</string>
+    <string name="safety_travel_pass">通關密語</string>
+    <string name="safety_travel_pass_again">再次輸入相同的通關密語</string>
+    <string name="safety_travel_pass_desc">至少 8 個字元。沒有它就無法開啟檔案，連你自己也不行。</string>
+    <string name="safety_travel_pass_enter">你打包時選擇的通關密語</string>
+    <string name="safety_travel_pass_differ">兩次輸入的通關密語不一致。</string>
+    <string name="safety_travel_pass_short">通關密語至少需要 8 個字元。</string>
+    <string name="safety_travel_none">沒有打包檔案。</string>
+    <string name="safety_travel_bad">這不是 Shelter 的旅行檔案，或檔案已損毀。</string>
+    <string name="safety_travel_wrong_pass">通關密語錯誤。</string>
+    <string name="safety_travel_rebuild">重建工作資料夾</string>
+    <string name="safety_travel_rebuild_plan">可以從個人資料夾複製的應用程式：%1$d 個。不在這支手機上的應用程式：%2$d 個。Shelter 對工作資料夾的設定也會一併還原。</string>
+    <string name="safety_travel_rebuild_missing">請從商店將這些應用程式安裝到工作資料夾：</string>
+    <string name="safety_travel_rebuild_go">重建</string>
+    <string name="safety_travel_not_copied">無法複製：%1$s</string>
+    <string name="safety_travel_checklist">已還原的設定：%1$d 項。現在請開啟這些應用程式，並視需要重新登入：</string>
+
+    <!-- 多日未解鎖時 -->
+    <string name="safety_deadman">多日未解鎖時</string>
+    <string name="safety_deadman_days">如果手機未解鎖達</string>
+    <string name="safety_deadman_then">就會</string>
+    <string name="safety_deadman_desc">解鎖手機或開啟這個頁面都會重新計算。Shelter 會提前一天警告，並在警告顯示半天後才採取行動。需要工作資料夾中的 Shelter 背景小幫手。重新啟動後，工作資料夾會保持加密直到解鎖，所以在這段期間是安全的。</string>
+    <string name="safety_deadman_warning_title">請盡快解鎖手機</string>
+    <string name="safety_deadman_warning_hide">你的手機已經很久沒有解鎖了。請在一天內解鎖，否則 Shelter 會隱藏你的工作應用程式並鎖定工作資料夾（設定位於 Shelter 的「緊急狀況」頁面）。</string>
+    <string name="safety_deadman_warning_wipe">你的手機已經很久沒有解鎖了。請在一天內解鎖，否則 Shelter 會刪除工作資料夾（設定位於 Shelter 的「緊急狀況」頁面）。</string>
+
+    <!-- 顯示的管理者名稱 -->
+    <string name="safety_cover">顯示的管理者名稱</string>
+    <string name="safety_cover_name">機構名稱</string>
+    <string name="safety_cover_none">無</string>
+    <string name="safety_cover_hint">例如：Northwind Logistics</string>
+    <string name="safety_cover_desc">Android 會將這個名稱顯示為工作資料夾的管理者（在設定中顯示為「由…管理」），讓它看起來像一般的工作資料夾。留空即可移除。</string>
+</resources>

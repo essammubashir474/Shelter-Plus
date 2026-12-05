@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- La página -->
+    <string name="guide_intro">Configura el perfil de trabajo para lo que necesitas, comprueba que tu teléfono lo deja funcionar y mira qué hace el propio Shelter.</string>
+    <string name="guide_goal_section">Configuración</string>
+    <string name="guide_packs_section">Países y viajes</string>
+    <string name="guide_phone_section">Tu teléfono</string>
+    <string name="guide_keep_section">Compartir entre los perfiles</string>
+    <string name="guide_trust_section">Confianza</string>
+    <string name="guide_never">nunca</string>
+    <string name="guide_unknown">desconocido</string>
+    <string name="guide_no_browser">No hay ningún navegador para abrir este enlace</string>
+    <string name="guide_loading">Cargando…</string>
+    <string name="guide_lead">Configura Shelter para lo que necesitas, paso a paso.</string>
+    <string name="guide_status_none">Aún sin objetivo</string>
+    <string name="guide_hero_continue">Continuar</string>
+    <string name="guide_hero_choose">Ver objetivos</string>
+
+    <!-- Configurar por objetivo -->
+    <string name="guide_goal">Configurar por objetivo</string>
+    <string name="guide_goal_none">Dile a Shelter para qué es el perfil y recibe los pasos para ello</string>
+    <plurals name="guide_goal_progress">
+        <item quantity="one">%1$s: %2$d de %3$d paso hecho</item>
+        <item quantity="many">%1$s: %2$d de %3$d pasos hechos</item>
+        <item quantity="other">%1$s: %2$d de %3$d pasos hechos</item>
+    </plurals>
+    <string name="guide_goal_help_desc">¿Para qué es el perfil? Recibe los pasos, con lo que ya está hecho</string>
+    <string name="guide_goal_intro">Dile a Shelter para qué es el perfil de trabajo. Recibes una lista corta de pasos, con lo que ya está hecho y un toque para el resto.</string>
+    <string name="guide_goal_yours">Tu objetivo</string>
+    <string name="guide_goal_choose">Elegir un objetivo</string>
+    <string name="guide_goal_choose_desc">Puedes cambiarlo cuando quieras; al hacerlo no se deshace nada</string>
+    <string name="guide_goal_steps">Pasos</string>
+    <string name="guide_goal_done_of">%1$d de %2$d hechos. Toca para elegir otro objetivo.</string>
+    <string name="guide_goal_change">Toca para elegir otro objetivo.</string>
+    <string name="guide_goal_hint">Los pasos marcados con • no tienen nada que marcar: míralos cuando quieras.</string>
+    <string name="guide_goal_strict_on">Listo: las apps nuevas del perfil de trabajo ahora empiezan con la cámara, el micrófono, la ubicación y los contactos rechazados (\"inicio estricto\"). Puedes desactivarlo en Apps no fiables.</string>
+    <string name="guide_goal_second">Una segunda cuenta de una app</string>
+    <string name="guide_goal_second_desc">Un segundo WhatsApp, Telegram o juego, con su propio teclado y contraseñas</string>
+    <string name="guide_goal_untrusted">Una app de la que no me fío</string>
+    <string name="guide_goal_untrusted_desc">Mantenla lejos de tus contactos, fotos y ubicación</string>
+    <string name="guide_goal_kids">Apps para mis hijos</string>
+    <string name="guide_goal_kids_desc">Un modo niños, límites y hora de dormir, un bloqueo propio</string>
+    <string name="guide_goal_work">Trabajo</string>
+    <string name="guide_goal_work_desc">Apps de trabajo con su propio bloqueo, horario y notificaciones</string>
+    <string name="guide_goal_privacy">Privacidad</string>
+    <string name="guide_goal_privacy_desc">Menos rastreadores, menos permisos, un teclado privado</string>
+    <string name="guide_goal_explore">Solo echar un vistazo</string>
+    <string name="guide_goal_explore_desc">Unos primeros pasos para ver qué puede hacer el perfil de trabajo</string>
+
+    <!-- Lista de pasos de un objetivo -->
+    <string name="guide_goal_lead">¿Para qué vas a usar el perfil de trabajo?</string>
+    <string name="guide_goal_hero_change">Otro objetivo</string>
+    <string name="guide_goal_next">Siguiente paso</string>
+    <string name="guide_goal_todo">Por hacer</string>
+    <string name="guide_goal_optional">Opcional</string>
+    <string name="guide_goal_done">Hecho</string>
+    <plurals name="guide_goal_n_steps">
+        <item quantity="one">%d paso</item>
+        <item quantity="many">%d pasos</item>
+        <item quantity="other">%d pasos</item>
+    </plurals>
+    <string name="guide_goal_strict_on_short">Ya activado: las apps nuevas no tienen cámara, micrófono ni ubicación</string>
+    <string name="guide_goal_optional_note">Estos pasos no tienen nada que marcar. Míralos cuando quieras.</string>
+
+    <string name="guide_step_dual">Clonar la app en el perfil de trabajo</string>
+    <string name="guide_step_dual_desc">Dos cuentas: WhatsApp, Telegram y otras apps con un toque</string>
+    <string name="guide_step_apps">Poner las apps en el perfil de trabajo</string>
+    <string name="guide_step_apps_desc">Clónalas desde tus apps personales o instálalas desde una tienda</string>
+    <string name="guide_step_codes">Códigos de verificación</string>
+    <string name="guide_step_codes_desc">Las apps de trabajo no pueden leer SMS: deja que Shelter muestre el código de tus mensajes personales</string>
+    <string name="guide_step_codes_desc_short">Shelter muestra los códigos SMS de tus mensajes personales</string>
+    <string name="guide_step_keyboard">Un teclado en el perfil de trabajo</string>
+    <string name="guide_step_keyboard_desc">Tu teclado personal no aprende lo que escribes en las apps de trabajo. Activa uno en el perfil de trabajo.</string>
+    <string name="guide_step_keyboard_desc_short">Activa un teclado dentro del perfil de trabajo</string>
+    <string name="guide_step_keyboard_now">En uso: %1$s</string>
+    <string name="guide_step_passwords">Un gestor de contraseñas en el perfil de trabajo</string>
+    <string name="guide_step_passwords_desc">Instala también tu gestor de contraseñas en el perfil de trabajo y luego elígelo aquí</string>
+    <string name="guide_step_passwords_desc_short">Pon también tu gestor de contraseñas en el perfil de trabajo</string>
+    <string name="guide_step_notify">Notificaciones</string>
+    <string name="guide_step_notify_desc">En tu reloj, apps silenciadas, historial</string>
+    <string name="guide_step_battery">Mantenerlo en marcha</string>
+    <string name="guide_step_battery_desc">Para que los mensajes lleguen a tiempo</string>
+    <string name="guide_step_quarantine">Aislar la app</string>
+    <string name="guide_step_quarantine_desc">Cuarentena: permisos rechazados, internet solo mientras está abierta, suspendida al salir</string>
+    <string name="guide_step_quarantine_desc_short">Sin permisos y con internet solo mientras está abierta</string>
+    <string name="guide_step_strict">Inicio estricto para apps nuevas</string>
+    <string name="guide_step_strict_desc">Las apps nuevas empiezan con la cámara, el micrófono, la ubicación y los contactos rechazados</string>
+    <string name="guide_step_usage">Dejar que Shelter vea qué app de trabajo está abierta</string>
+    <string name="guide_step_usage_desc">Necesario para suspender apps cuando sales de ellas</string>
+    <string name="guide_step_trackers">Buscar rastreadores</string>
+    <string name="guide_step_trackers_desc">Qué apps de trabajo llevan kits de analítica y publicidad</string>
+    <string name="guide_step_kids">Un modo niños</string>
+    <string name="guide_step_kids_desc">Las apps que pueden usar tus hijos; solo tú puedes salir de él</string>
+    <string name="guide_step_limits">Límites y hora de dormir</string>
+    <string name="guide_step_limits_desc">Minutos al día y apps dormidas por la noche</string>
+    <string name="guide_step_lock">Un bloqueo aparte para las apps de trabajo</string>
+    <string name="guide_step_lock_desc">Un PIN o patrón que solo abre el perfil de trabajo</string>
+    <string name="guide_step_modes">Horario de trabajo</string>
+    <string name="guide_step_modes_desc">Un modo que despierta las apps de trabajo por la mañana y las suspende por la tarde</string>
+    <string name="guide_step_modes_desc_short">Apps de trabajo activas por la mañana, suspendidas por la tarde</string>
+    <string name="guide_step_filter">Filtro de anuncios y rastreadores</string>
+    <string name="guide_step_filter_desc">Bloquea direcciones conocidas de anuncios y rastreadores para las apps de trabajo</string>
+    <string name="guide_step_permissions">Interruptores de permisos para todo el perfil</string>
+    <string name="guide_step_permissions_desc">Rechaza un permiso a todas las apps de trabajo a la vez</string>
+    <string name="guide_step_self">Ver qué hace el propio Shelter</string>
+    <string name="guide_step_self_desc">Sus permisos y cada vez que se conecta a internet</string>
+    <!-- Pasos de "Solo echar un vistazo" -->
+    <string name="guide_step_freeze">Suspender una app</string>
+    <string name="guide_step_freeze_desc">Se para del todo hasta que la abras de nuevo. No se borra nada.</string>
+    <string name="guide_step_freeze_how">En la pestaña Trabajo, toca una app y elige Suspender. Una app suspendida no puede funcionar ni enviar notificaciones. Ábrela de nuevo cuando quieras.</string>
+    <string name="guide_step_freeze_open">Ver pestaña Trabajo</string>
+    <string name="guide_step_help">Aprender las palabras de Shelter</string>
+    <string name="guide_step_help_desc">Qué significan suspender, pausar y modo, en palabras sencillas</string>
+    <string name="guide_step_apps_how">En la pestaña Personal, toca una app para copiarla al perfil de trabajo. La copia lleva un maletín en su icono.</string>
+    <string name="guide_step_apps_open">Ver pestaña Personal</string>
+    <string name="guide_step_apps_other">Otras formas</string>
+
+    <!-- Paquetes de país -->
+    <string name="guide_packs">Paquetes de país y viaje</string>
+    <string name="guide_packs_desc">Configuraciones de un toque para las apps que en algunos países piden usar, y para viajes</string>
+    <string name="guide_packs_desc_short">Configuraciones para apps que piden algunos países o viajes</string>
+    <string name="guide_packs_intro">Un paquete configura apps que en un país suelen pedir que instales, para que vivan en el perfil de trabajo con el menor acceso posible. Un paquete nunca instala ni quita nada, y puedes deshacerlo.</string>
+    <string name="guide_packs_lead">Configuraciones listas para apps que algunos países te piden usar.</string>
+    <string name="guide_packs_countries">Países</string>
+    <string name="guide_packs_trips">Viajes</string>
+    <plurals name="guide_pack_found">
+        <item quantity="one">%1$d de %2$d app en el perfil de trabajo</item>
+        <item quantity="many">%1$d de %2$d apps en el perfil de trabajo</item>
+        <item quantity="other">%1$d de %2$d apps en el perfil de trabajo</item>
+    </plurals>
+    <string name="guide_pack_found_custom_none">Aún no hay apps elegidas</string>
+    <plurals name="guide_pack_found_custom">
+        <item quantity="one">%1$d app elegida</item>
+        <item quantity="many">%1$d apps elegidas</item>
+        <item quantity="other">%1$d apps elegidas</item>
+    </plurals>
+    <string name="guide_pack_applied_short">configurado</string>
+    <string name="guide_trip_on_short">viaje activo</string>
+
+    <string name="guide_pack_ru">Rusia</string>
+    <string name="guide_pack_ru_desc">MAX, Gosuslugi y RuStore, separadas del resto</string>
+    <string name="guide_pack_ru_text">Para quien necesita MAX, Gosuslugi o RuStore. En el perfil de trabajo estas apps no pueden ver tus contactos, fotos ni apps personales. El paquete les rechaza los contactos y la ubicación, mantiene funcionando las llamadas y notificaciones de MAX, suspende Gosuslugi y RuStore cinco minutos después de salir de ellas y comprueba que el perfil de trabajo no tenga VPN (tu VPN personal no llega a las apps de trabajo). Si quieres, también añade al filtro de Shelter los servicios de analítica de los kits de apps de VK.</string>
+    <string name="guide_pack_cn">China</string>
+    <string name="guide_pack_cn_desc">WeChat, Alipay y la app antifraude, con los permisos rechazados</string>
+    <string name="guide_pack_cn_text">Para quien necesita WeChat, Alipay o la app del Centro Nacional Antifraude. En el perfil de trabajo no pueden ver tus contactos, fotos ni apps personales. El paquete les rechaza los contactos y la ubicación, suspende Alipay después de usarla y mantiene la app antifraude instalada pero inerte: suspendida, en cuarentena y con todos los permisos rechazados. El ajuste rápido de inspección la reanuda diez minutos cuando tengas que enseñarla.</string>
+    <string name="guide_pack_cn_tile">Reanudar la app antifraude diez minutos desde los ajustes rápidos</string>
+    <string name="guide_pack_ir">Irán</string>
+    <string name="guide_pack_ir_desc">Eitaa, Bale y Rubika, separadas del resto</string>
+    <string name="guide_pack_ir_text">Para quien necesita Eitaa, Bale o Rubika para el banco, la escuela o trámites. En el perfil de trabajo no pueden ver tus contactos, fotos ni apps personales. El paquete les rechaza los contactos, la ubicación, el registro de llamadas y los SMS, mantiene funcionando los mensajes y llamadas de Eitaa y Bale, suspende Rubika después de usarla y muestra si hay una VPN en el perfil de trabajo.</string>
+    <string name="guide_pack_vn">Vietnam: VNeID</string>
+    <string name="guide_pack_vn_desc">La app de identidad, con el NFC y la cámara comprobados</string>
+    <string name="guide_pack_vn_text">Para quien necesita VNeID. Lee el chip de tu documento de identidad por NFC y hace una foto, así que el paquete mantiene la cámara, comprueba que el NFC funciona, rechaza los contactos, la ubicación, el micrófono y lo demás, y suspende VNeID después de usarla. Shelter busca VNeID por su nombre; si no la encuentra, añádela abajo.</string>
+    <string name="guide_pack_gulf">Emiratos y Arabia Saudí</string>
+    <string name="guide_pack_gulf_desc">BOTIM, ToTok, UAE PASS, Tawakkalna, Absher</string>
+    <string name="guide_pack_gulf_text">Para las apps de llamadas y del gobierno que se usan en los Emiratos Árabes Unidos y Arabia Saudí. Las apps de llamadas mantienen las llamadas y notificaciones, pero no reciben ni tus contactos (añade a la gente por su número) ni tu ubicación. Las apps del gobierno se suspenden después de usarlas.</string>
+    <string name="guide_pack_trip_cn">Viaje a China</string>
+    <string name="guide_pack_trip_cn_desc">WeChat, Alipay, DiDi y Amap para el viaje, dormidas en casa</string>
+    <string name="guide_pack_trip_cn_text">Apps para un viaje a China. Mantienen la ubicación (para mapas y trayectos), pero no reciben contactos y siguen suspendidas hasta que empieza el viaje. Activa el viaje a mano o deja que Shelter lo active cuando el teléfono esté en China y lo desactive cuando vuelva a casa.</string>
+    <string name="guide_pack_trip">Tu propio viaje</string>
+    <string name="guide_pack_trip_desc">Las apps que necesitas en el extranjero, para cualquier país</string>
+    <string name="guide_pack_trip_text">Añade las apps que necesitas en un viaje y elige el país. Siguen suspendidas en casa y despiertan cuando el teléfono está en ese país.</string>
+
+    <string name="guide_role_messenger">Llamadas y notificaciones siguen funcionando; contactos, ubicación y registro de llamadas rechazados</string>
+    <string name="guide_role_service">La mayoría de los permisos rechazados; se suspende 5 minutos después de salir</string>
+    <string name="guide_role_store">Todos los permisos rechazados; se suspende 5 minutos después de salir</string>
+    <string name="guide_role_id">Cámara y NFC permitidos, el resto rechazado; se suspende 5 minutos después de salir</string>
+    <string name="guide_role_inert">Presente pero inerte: suspendida, en cuarentena, todos los permisos rechazados</string>
+    <string name="guide_role_travel">Ubicación permitida, contactos rechazados; dormida hasta que empieza el viaje</string>
+
+    <string name="guide_pack_apps">Apps</string>
+    <string name="guide_pack_in_work">En el perfil de trabajo</string>
+    <string name="guide_pack_frozen">suspendida</string>
+    <plurals name="guide_pack_refused">
+        <item quantity="one">%d permiso rechazado</item>
+        <item quantity="many">%d permisos rechazados</item>
+        <item quantity="other">%d permisos rechazados</item>
+    </plurals>
+    <string name="guide_pack_clone">En tu perfil personal. Toca para clonarla en el perfil de trabajo.</string>
+    <string name="guide_pack_get">No está instalada. Toca para conseguirla en la tienda de apps del perfil de trabajo.</string>
+    <string name="guide_pack_get_manual">No está instalada. Instálala desde la tienda de apps de la pestaña Trabajo y vuelve.</string>
+    <string name="guide_pack_extra">Añadida por ti. %1$s</string>
+    <string name="guide_pack_extra_remove">¿Quitar esta app del paquete? Sus ajustes se quedan como están.</string>
+    <string name="guide_pack_extra_remove_yes">Quitarla</string>
+    <string name="guide_pack_add">Añadir otra app</string>
+    <string name="guide_pack_add_desc">Una app del perfil de trabajo que debería formar parte de este paquete</string>
+    <string name="guide_pack_setup">Configurarlo</string>
+    <string name="guide_pack_apply">Configurar las apps</string>
+    <string name="guide_pack_apply_again">Volver a configurar</string>
+    <string name="guide_pack_apply_desc">Rechazar permisos y suspender después de usarlas, para las apps encontradas en el perfil de trabajo</string>
+    <string name="guide_pack_applied_at">Configurado el %1$s. Toca después de añadir apps.</string>
+    <string name="guide_pack_apply_yes">Configurar</string>
+    <string name="guide_pack_opt_refuse">Rechazar los permisos indicados para cada app</string>
+    <string name="guide_pack_opt_freeze">Suspender las apps de servicios 5 minutos después de salir de ellas</string>
+    <string name="guide_pack_opt_trackers">Añadir los servicios de analítica de VK a la lista de bloqueo del filtro</string>
+    <string name="guide_pack_trackers_note">Las direcciones ya están en la lista de bloqueo del filtro. Se bloquean mientras el filtro de anuncios y rastreadores está activado (Red). Android muestra el filtro a las apps como una VPN, y algunas apps del Estado se niegan a funcionar con una.</string>
+    <string name="guide_pack_applied_none">Ninguna app del paquete está aún en el perfil de trabajo. Ponlas ahí primero.</string>
+    <plurals name="guide_pack_applied">
+        <item quantity="one">Hecho para %d app.</item>
+        <item quantity="many">Hecho para %d apps.</item>
+        <item quantity="other">Hecho para %d apps.</item>
+    </plurals>
+    <string name="guide_pack_undo">Deshacer el paquete</string>
+    <string name="guide_pack_undo_desc">Devolver los permisos y suspender como antes</string>
+    <string name="guide_pack_undo_confirm">Las apps del paquete recuperan sus permisos (pueden volver a pedirlos), salen de la cuarentena y se suspenden como antes. ¿Deshacer?</string>
+    <string name="guide_pack_undo_yes">Deshacer</string>
+    <string name="guide_pack_undone_none">Deshecho. Ninguna app del paquete está ahora en el perfil de trabajo.</string>
+    <plurals name="guide_pack_undone">
+        <item quantity="one">Deshecho para %d app</item>
+        <item quantity="many">Deshecho para %d apps</item>
+        <item quantity="other">Deshecho para %d apps</item>
+    </plurals>
+    <string name="guide_pack_usage">Permitir acceso a datos de uso</string>
+    <string name="guide_pack_usage_desc">Para suspender después de usarlas, Shelter necesita acceso a datos de uso en el perfil de trabajo. Toca para permitirlo.</string>
+    <string name="guide_pack_usage_desc_short">Necesario para suspender las apps después de usarlas</string>
+
+    <string name="guide_pack_vpn">VPN en el perfil de trabajo</string>
+    <string name="guide_vpn_none">No hay VPN en el perfil de trabajo</string>
+    <string name="guide_vpn_none_desc">Las apps de trabajo usan tu red directamente. Una VPN que uses en el perfil personal no llega a ellas.</string>
+    <string name="guide_vpn_always_on">%1$s es la VPN siempre activa del perfil de trabajo</string>
+    <string name="guide_vpn_always_on_desc">Las apps que se niegan a funcionar con una VPN la verán. Toca para cambiarla.</string>
+    <string name="guide_vpn_filter">El filtro de anuncios y rastreadores de Shelter está activado</string>
+    <string name="guide_vpn_filter_desc">Android muestra el filtro a las apps como una VPN. Si una app se niega a funcionar, desactiva el filtro. Toca para abrir Red.</string>
+    <string name="guide_vpn_active">Hay una VPN en marcha en el perfil de trabajo</string>
+    <string name="guide_vpn_active_desc">Las apps que se niegan a funcionar con una VPN la verán. Toca para abrir los ajustes del perfil de trabajo.</string>
+
+    <string name="guide_pack_id_check">NFC y cámara</string>
+    <string name="guide_nfc_none">Este teléfono no tiene NFC</string>
+    <string name="guide_nfc_none_desc">La app no puede leer el chip de tu documento de identidad en este teléfono.</string>
+    <string name="guide_nfc_off">El NFC está desactivado</string>
+    <string name="guide_nfc_off_desc">Actívalo antes de leer tu documento. Toca para abrir el ajuste.</string>
+    <string name="guide_nfc_ok">El NFC está activado</string>
+    <string name="guide_nfc_ok_desc">Acerca la tarjeta a la parte trasera del teléfono cuando la app lo pida.</string>
+    <string name="guide_camera_blocked">La cámara está bloqueada en el perfil de trabajo</string>
+    <string name="guide_camera_blocked_desc">La app la necesita para la foto. Toca para abrir los ajustes de privacidad del perfil de trabajo.</string>
+    <string name="guide_camera_refused">La app no tiene permiso de cámara</string>
+    <string name="guide_camera_refused_desc">Devuélveselo en los permisos de la app.</string>
+    <string name="guide_camera_ok">Se puede usar la cámara</string>
+
+    <string name="guide_trip_section">El viaje</string>
+    <string name="guide_trip_intro">Las apps de viaje están suspendidas en casa. Activa y desactiva el viaje a mano, o deja que Shelter lo haga según el país de la red móvil, que comprueba cada pocas horas.</string>
+    <string name="guide_trip_now">Viaje activo</string>
+    <string name="guide_trip_now_desc">Las apps del viaje están despiertas</string>
+    <string name="guide_trip_auto">Cambio automático</string>
+    <string name="guide_trip_auto_desc">Activado en %1$s, desactivado en casa en %2$s</string>
+    <string name="guide_trip_country">País del viaje</string>
+    <string name="guide_trip_home">Casa</string>
+    <string name="guide_trip_home_desc">%1$s. La red móvil está en: %2$s</string>
+    <string name="guide_trip_code_hint">Dos letras, por ejemplo cn</string>
+    <string name="guide_trip_country_first">Elige primero el país del viaje.</string>
+    <string name="guide_trip_started_title">%1$s: empezó el viaje</string>
+    <string name="guide_trip_started_desc">El teléfono está en el país del viaje. Sus apps ya están despiertas.</string>
+    <string name="guide_trip_ended_title">%1$s: de vuelta en casa</string>
+    <string name="guide_trip_ended_desc">Las apps del viaje vuelven a estar suspendidas.</string>
+
+    <!-- Ajuste rápido de inspección -->
+    <string name="guide_tile">Mostrar app 10 min</string>
+    <string name="guide_inspect_section">Ajuste rápido de inspección</string>
+    <string name="guide_inspect_intro">Cuando alguien pide ver una app, el ajuste rápido la reanuda en el perfil de trabajo durante diez minutos y la abre. Después Shelter la vuelve a suspender.</string>
+    <string name="guide_inspect_app">App que muestra el ajuste rápido</string>
+    <string name="guide_inspect_now">Mostrarla ahora</string>
+    <string name="guide_inspect_now_desc">Reanudarla durante diez minutos y abrirla</string>
+    <string name="guide_inspect_clear">Quitar la app del ajuste rápido</string>
+    <string name="guide_inspect_add">Añadirlo a los ajustes rápidos</string>
+    <string name="guide_inspect_add_desc">Android te pide confirmarlo</string>
+    <string name="guide_inspect_add_manual">Para añadirlo: desliza dos veces hacia abajo los ajustes rápidos, toca el lápiz y arrastra \"Mostrar app 10 min\" hacia arriba.</string>
+    <string name="guide_inspect_added_already">Ya está en los ajustes rápidos</string>
+    <string name="guide_inspect_none">Primero elige la app que muestra el ajuste rápido: Shelter, Plus, Guía de configuración, Paquetes de país y viaje.</string>
+    <string name="guide_store_missing">El perfil de trabajo no tiene tienda de apps ni navegador para abrir esto</string>
+
+    <!-- Tu teléfono -->
+    <string name="guide_kill">¿Mi teléfono detiene las apps de trabajo?</string>
+    <string name="guide_kill_desc">Una prueba nocturna y los ajustes para tu teléfono</string>
+    <string name="guide_a17">Comprobación de Android 17</string>
+    <string name="guide_a17_desc">Qué cambió Android 17 para los perfiles de trabajo, en el Diagnóstico</string>
+    <string name="guide_settings">Los ajustes propios del perfil de trabajo</string>
+    <string name="guide_settings_desc">Cuentas, teclado, notificaciones, apps predeterminadas, almacenamiento, Google</string>
+
+    <!-- Página de batería -->
+    <string name="battery_lead">Asegúrate de que los mensajes de las apps de trabajo llegan a tiempo.</string>
+    <string name="battery_status_ok">Shelter puede funcionar en segundo plano</string>
+    <string name="battery_status_bad">Tu teléfono puede detener Shelter</string>
+    <string name="battery_hero_fix">Permitir</string>
+    <string name="battery_open_work_apps_desc_short">Pestaña Trabajo: toca una app, Gestionar, Información de la app</string>
+
+    <!-- Prueba nocturna -->
+    <string name="guide_kt_section">Prueba nocturna</string>
+    <string name="guide_kt_intro">Shelter hace una pequeña comprobación cada media hora durante ocho horas, en los dos perfiles, y anota con cuánto retraso le dejó funcionar el teléfono cada vez. Usa el teléfono como siempre y mira aquí por la mañana.</string>
+    <string name="guide_kt_start">Iniciar la prueba nocturna</string>
+    <string name="guide_kt_start_desc">16 comprobaciones en cada perfil, unas 8 horas</string>
+    <string name="guide_kt_start_confirm">Deja el teléfono como lo dejas normalmente por la noche, con la pantalla apagada. No pauses el perfil de trabajo hasta que termine la prueba. Una notificación te avisa cuando acabe.</string>
+    <string name="guide_kt_start_yes">Iniciar</string>
+    <string name="guide_kt_started">Prueba en marcha hasta las %1$s</string>
+    <string name="guide_kt_running">En marcha hasta las %1$s</string>
+    <string name="guide_kt_running_desc">Resultados hasta ahora:</string>
+    <string name="guide_kt_stop">Detener la prueba</string>
+    <string name="guide_kt_personal">Perfil personal</string>
+    <string name="guide_kt_work">Perfil de trabajo</string>
+    <string name="guide_kt_work_none">Ningún resultado del perfil de trabajo</string>
+    <string name="guide_kt_none_due">aún no tocaba ninguna comprobación</string>
+    <string name="guide_kt_none_ran">aún no se ha hecho ninguna comprobación</string>
+    <string name="guide_kt_none_counts">sin resultado: el teléfono estaba apagado o reiniciándose en cada comprobación</string>
+    <plurals name="guide_kt_missed">
+        <item quantity="one">%1$d de %2$d comprobación no se hizo nunca: el teléfono detuvo Shelter</item>
+        <item quantity="many">%1$d de %2$d comprobaciones no se hicieron nunca: el teléfono detuvo Shelter</item>
+        <item quantity="other">%1$d de %2$d comprobaciones no se hicieron nunca: el teléfono detuvo Shelter</item>
+    </plurals>
+    <plurals name="guide_kt_late">
+        <item quantity="one">%1$d de %2$d comprobación se hizo tarde, hasta %3$d min</item>
+        <item quantity="many">%1$d de %2$d comprobaciones se hicieron tarde, hasta %3$d min</item>
+        <item quantity="other">%1$d de %2$d comprobaciones se hicieron tarde, hasta %3$d min</item>
+    </plurals>
+    <plurals name="guide_kt_fine">
+        <item quantity="one">la comprobación se hizo a tiempo (como mucho %2$d min tarde)</item>
+        <item quantity="many">las %1$d comprobaciones se hicieron a tiempo (como mucho %2$d min tarde)</item>
+        <item quantity="other">las %1$d comprobaciones se hicieron a tiempo (como mucho %2$d min tarde)</item>
+    </plurals>
+    <plurals name="guide_kt_detail">
+        <item quantity="one">%1$d de %2$d comprobación se hizo, con %3$d min de retraso de media</item>
+        <item quantity="many">%1$d de %2$d comprobaciones se hicieron, con %3$d min de retraso de media</item>
+        <item quantity="other">%1$d de %2$d comprobaciones se hicieron, con %3$d min de retraso de media</item>
+    </plurals>
+    <plurals name="guide_kt_off">
+        <item quantity="one">%1$d comprobación coincidió con un reinicio del teléfono y no cuenta</item>
+        <item quantity="many">%1$d comprobaciones coincidieron con un reinicio del teléfono y no cuentan</item>
+        <item quantity="other">%1$d comprobaciones coincidieron con un reinicio del teléfono y no cuentan</item>
+    </plurals>
+    <string name="guide_kt_inexact">Shelter no puede usar alarmas exactas aquí, así que Android puede retrasar las comprobaciones hasta 20 minutos.</string>
+    <string name="guide_kt_work_worse">A las apps de trabajo les fue peor que a las personales. Los teléfonos tratan el perfil de trabajo por separado: da a las apps de trabajo los mismos ajustes de batería, también en los ajustes propios del perfil de trabajo.</string>
+    <string name="guide_kt_fix">Qué cambiar en tu %1$s:</string>
+    <string name="guide_kt_done_title">La prueba nocturna ha terminado</string>
+    <string name="guide_kt_done_desc">Abre Shelter, Plus, Guía de configuración, \"¿Mi teléfono detiene las apps de trabajo?\" para ver los resultados.</string>
+    <string name="guide_kt_work_battery">Ajustes de batería del perfil de trabajo</string>
+    <string name="guide_kt_work_battery_short">Batería del perfil de trabajo</string>
+    <string name="guide_kt_work_battery_desc">La lista del propio perfil de trabajo con las apps que pueden funcionar en segundo plano</string>
+
+    <!-- Android 17 (en el Diagnóstico) -->
+    <string name="guide_a17_section">Android 17</string>
+    <string name="guide_a17_not_yet">Tu teléfono tiene Android %1$s. Estas comprobaciones importan cuando reciba Android 17.</string>
+    <string name="guide_a17_lan">Permiso de red local</string>
+    <string name="guide_a17_lan_none">Ninguna app de trabajo pide llegar a dispositivos de tu red doméstica</string>
+    <plurals name="guide_a17_lan_ok">
+        <item quantity="one">La app de trabajo que pidió llegar a tu red doméstica puede hacerlo</item>
+        <item quantity="many">Las %1$d apps de trabajo que pidieron llegar a tu red doméstica pueden hacerlo</item>
+        <item quantity="other">Las %1$d apps de trabajo que pidieron llegar a tu red doméstica pueden hacerlo</item>
+    </plurals>
+    <string name="guide_a17_lan_missing">Estas apps de trabajo pidieron llegar a dispositivos de tu red doméstica (impresoras, televisores, cámaras) y no pueden: %1$s. Toca para abrir los permisos de la primera.</string>
+    <string name="guide_a17_localhost">Apps que hablan entre perfiles por \"localhost\"</string>
+    <string name="guide_a17_localhost_desc">Android 17 ya no deja que una app de un perfil llegue a un servidor que una app del otro perfil ejecuta en este teléfono. Si una app para compartir dejó de conectarse, usa Archivos y \"Enviar a\" de Shelter. Toca para abrir Archivos.</string>
+    <string name="guide_a17_certs">Certificados de tus propios servidores</string>
+    <string name="guide_a17_certs_none">No se añadieron certificados al perfil de trabajo</string>
+    <plurals name="guide_a17_certs_some">
+        <item quantity="one">Se añadió %d certificado al perfil de trabajo. Las apps creadas para Android 17 comprueban los certificados de forma más estricta; si una app ya no llega a tu servidor, busca en ella un ajuste para confiar en él.</item>
+        <item quantity="many">Se añadieron %d certificados al perfil de trabajo. Las apps creadas para Android 17 comprueban los certificados de forma más estricta; si una app ya no llega a tu servidor, busca en ella un ajuste para confiar en él.</item>
+        <item quantity="other">Se añadieron %d certificados al perfil de trabajo. Las apps creadas para Android 17 comprueban los certificados de forma más estricta; si una app ya no llega a tu servidor, busca en ella un ajuste para confiar en él.</item>
+    </plurals>
+    <string name="guide_a17_app_lock">El bloqueo de apps de Android</string>
+    <string name="guide_a17_app_lock_on">Shelter pide tu desbloqueo antes de que se abran las apps de trabajo a través de él. El bloqueo de apps del sistema de los teléfonos más nuevos bloquea apps sueltas; se pueden usar los dos a la vez.</string>
+    <string name="guide_a17_app_lock_off">Los teléfonos más nuevos pueden bloquear apps sueltas por sí mismos. Shelter tiene su propio bloqueo para las apps de trabajo que se abren a través de él: Ajustes, Bloqueo.</string>
+    <string name="guide_a17_targets">Apps creadas para Android 17</string>
+    <plurals name="guide_a17_targets_some">
+        <item quantity="one">%d app de trabajo está creada para Android 17: estos cambios se le aplican por completo.</item>
+        <item quantity="many">%d apps de trabajo están creadas para Android 17: estos cambios se les aplican por completo.</item>
+        <item quantity="other">%d apps de trabajo están creadas para Android 17: estos cambios se les aplican por completo.</item>
+    </plurals>
+
+    <!-- Ajustes propios del perfil -->
+    <string name="guide_settings_intro">Cada fila abre la copia propia del perfil de trabajo de una pantalla de ajustes, también en teléfonos que ocultan estas pantallas o las muestran en gris.</string>
+    <string name="guide_settings_lead">Abre la copia de una pantalla de ajustes del propio perfil de trabajo.</string>
+    <string name="guide_settings_you">Cuentas y seguridad</string>
+    <string name="guide_settings_apps">Apps</string>
+    <string name="guide_settings_privacy">Privacidad y acceso</string>
+    <string name="guide_settings_everything">Todo lo demás</string>
+    <string name="guide_settings_note">Si una fila abre la pantalla equivocada, tu teléfono no tiene esa pantalla para el perfil de trabajo; entonces Shelter abre los ajustes principales del perfil de trabajo.</string>
+    <string name="guide_settings_missing">Este teléfono no tiene esa pantalla para el perfil de trabajo</string>
+    <string name="guide_screen_accounts">Cuentas</string>
+    <string name="guide_screen_accounts_desc">Las cuentas del perfil de trabajo y su sincronización</string>
+    <string name="guide_screen_google">Google</string>
+    <string name="guide_screen_google_desc">Ajustes de Google del perfil de trabajo, si tiene Google</string>
+    <string name="guide_screen_passwords">Contraseñas y autocompletar</string>
+    <string name="guide_screen_passwords_desc">Qué gestor de contraseñas rellena las apps de trabajo</string>
+    <string name="guide_screen_lock">Bloqueo de trabajo</string>
+    <string name="guide_screen_lock_desc">Un PIN o patrón aparte para el perfil de trabajo</string>
+    <string name="guide_screen_apps">Todas las apps de trabajo</string>
+    <string name="guide_screen_apps_desc">Información, almacenamiento y permisos de cada app de trabajo</string>
+    <string name="guide_screen_defaults">Aplicaciones predeterminadas</string>
+    <string name="guide_screen_defaults_desc">Navegador y otras apps predeterminadas dentro del perfil de trabajo</string>
+    <string name="guide_screen_keyboard">Teclado</string>
+    <string name="guide_screen_keyboard_desc">Teclados activados en el perfil de trabajo</string>
+    <string name="guide_screen_notifications">Notificaciones</string>
+    <string name="guide_screen_notifications_desc">Ajustes de notificaciones de las apps de trabajo</string>
+    <string name="guide_screen_storage">Almacenamiento</string>
+    <string name="guide_screen_storage_desc">Cuánto espacio usa el perfil de trabajo</string>
+    <string name="guide_screen_battery">Optimización de batería</string>
+    <string name="guide_screen_battery_desc">Qué apps de trabajo pueden funcionar en segundo plano</string>
+    <string name="guide_screen_location">Ubicación</string>
+    <string name="guide_screen_location_desc">Acceso a la ubicación de las apps de trabajo</string>
+    <string name="guide_screen_privacy">Privacidad</string>
+    <string name="guide_screen_privacy_desc">Los ajustes de privacidad del perfil de trabajo</string>
+    <string name="guide_screen_usage">Acceso a datos de uso</string>
+    <string name="guide_screen_usage_desc">Apps de trabajo que pueden ver qué apps usas</string>
+    <string name="guide_screen_listeners">Acceso a notificaciones</string>
+    <string name="guide_screen_listeners_desc">Apps de trabajo que pueden leer notificaciones (apps de reloj)</string>
+    <string name="guide_screen_connected">Apps personales y de trabajo conectadas</string>
+    <string name="guide_screen_connected_desc">Apps que pueden hablar entre los perfiles</string>
+    <string name="guide_screen_profile">Ajustes del perfil de trabajo</string>
+    <string name="guide_screen_profile_desc">La página propia del perfil, con interruptores para compartir como el calendario de trabajo</string>
+    <string name="guide_screen_profile_desc_short">Su propia página, con interruptores como el calendario de trabajo</string>
+    <string name="guide_screen_home">Todos los ajustes</string>
+    <string name="guide_screen_home_desc">La app de ajustes del perfil de trabajo</string>
+
+    <!-- Mantener lo compartido -->
+    <string name="guide_keep">Evitar que se rompan los ajustes para compartir</string>
+    <string name="guide_keep_desc">Una vez al día Shelter comprueba el calendario compartido, las apps conectadas y los widgets de trabajo, y los vuelve a poner si el sistema los quitó. Lo que cambies con los interruptores de Shelter se guarda como tu nueva elección.</string>
+    <string name="guide_keep_short">Mantener lo compartido</string>
+    <string name="guide_keep_desc_short">Repone calendario, widgets y apps compartidas si Android los quita</string>
+    <string name="guide_keep_kept">Se mantiene: %1$s</string>
+    <string name="guide_keep_kept_nothing">Aún no se comparte nada, así que no hay nada que mantener.</string>
+    <string name="guide_keep_calendar_all">calendario para todas las apps</string>
+    <plurals name="guide_keep_kept_calendar">
+        <item quantity="one">calendario para %1$d app</item>
+        <item quantity="many">calendario para %1$d apps</item>
+        <item quantity="other">calendario para %1$d apps</item>
+    </plurals>
+    <plurals name="guide_keep_kept_connected">
+        <item quantity="one">%1$d app conectada</item>
+        <item quantity="many">%1$d apps conectadas</item>
+        <item quantity="other">%1$d apps conectadas</item>
+    </plurals>
+    <plurals name="guide_keep_kept_widgets">
+        <item quantity="one">widgets de %1$d app de trabajo</item>
+        <item quantity="many">widgets de %1$d apps de trabajo</item>
+        <item quantity="other">widgets de %1$d apps de trabajo</item>
+    </plurals>
+    <string name="guide_keep_last">Última comprobación: %1$s</string>
+    <string name="guide_keep_check">Comprobar ahora</string>
+    <string name="guide_keep_check_desc">Volver a poner lo que falte</string>
+    <string name="guide_keep_all_fine">Todo sigue en su sitio.</string>
+    <string name="guide_keep_remember">Mantener lo que se comparte ahora</string>
+    <string name="guide_keep_remember_desc">Después de cambiar lo compartido a propósito</string>
+    <string name="guide_keep_remember_confirm">Shelter mantendrá lo compartido tal como está ahora y olvidará lo que mantenía antes. Lo que desactivaste a propósito ya no se volverá a poner.</string>
+    <string name="guide_keep_remember_yes">Mantener esto</string>
+    <string name="guide_keep_calendar_off">\"Mostrar eventos del calendario de trabajo\" está desactivado</string>
+    <string name="guide_keep_calendar_off_short">Eventos de trabajo ocultos</string>
+    <string name="guide_keep_calendar_off_desc">Solo tú puedes activarlo. Toca para abrir los ajustes del perfil de trabajo.</string>
+    <string name="guide_keep_not_connected">%1$s ya no está conectada</string>
+    <string name="guide_keep_not_connected_desc">Solo tú puedes volver a conectarla. Toca para abrir su página.</string>
+    <string name="guide_keep_log">Lo que Shelter volvió a poner</string>
+    <plurals name="guide_keep_log_desc">
+        <item quantity="one">Una vez hasta ahora</item>
+        <item quantity="many">%1$d veces hasta ahora</item>
+        <item quantity="other">%1$d veces hasta ahora</item>
+    </plurals>
+    <string name="guide_keep_restored_calendar_all">Calendario: todas las apps personales pueden volver a mostrar eventos de trabajo</string>
+    <string name="guide_keep_restored_calendar">Calendario: %1$s puede volver a mostrar eventos de trabajo</string>
+    <string name="guide_keep_restored_connected">Apps conectadas: %1$s vuelve a estar permitida</string>
+    <string name="guide_keep_restored_widget">Widgets: %1$s puede volver a estar en tu pantalla de inicio</string>
+    <string name="guide_keep_notify_title">Shelter volvió a poner ajustes para compartir</string>
+    <string name="guide_keep_notify_hint">¿Desactivaste uno a propósito? Shelter, Plus, Guía de configuración: \"Mantener lo que se comparte ahora\".</string>
+
+    <!-- Confianza -->
+    <string name="guide_report">Informar de cómo funciona una app</string>
+    <string name="guide_report_desc">Funciona, falla o necesita un arreglo en el perfil de trabajo: añádela a la lista en GitHub</string>
+    <string name="guide_report_desc_short">Cuenta a otros si funciona en el perfil de trabajo</string>
+    <string name="guide_report_pick">¿Qué app?</string>
+    <string name="guide_report_how">¿Cómo funciona en el perfil de trabajo?</string>
+    <string name="guide_report_works">Funciona</string>
+    <string name="guide_report_fails">No funciona</string>
+    <string name="guide_report_fix">Funciona con un arreglo</string>
+    <string name="guide_report_note">Qué pasa, o el arreglo</string>
+    <string name="guide_report_note_hint">Opcional, una o dos frases</string>
+    <string name="guide_report_preview">Tu informe</string>
+    <string name="guide_report_preview_desc">Copiar y abrir: el informe va a tu portapapeles y GitHub abre un formulario vacío, donde lo pegas. Abrir relleno: más rápido, pero el propio enlace lleva este texto a GitHub y al historial de tu navegador, aunque nunca lo envíes. En ambos casos solo se publica cuando lo envías allí (necesitas una cuenta de GitHub).</string>
+    <string name="guide_report_copy_open">Copiar y abrir</string>
+    <string name="guide_report_open_filled">Abrir relleno</string>
+    <string name="guide_report_copied">Copiado. Pégalo en el formulario de GitHub; la primera línea es el título.</string>
+    <string name="guide_translate">Ayudar a traducir Shelter Plus</string>
+    <string name="guide_translate_desc">Sus traducciones se hicieron con ayuda de máquinas: corrígelas en tu idioma</string>
+    <string name="guide_translate_desc_short">Corrige la traducción automática a tu idioma</string>
+
+    <!-- Qué hace el propio Shelter Plus -->
+    <string name="guide_self">Qué hace el propio Shelter Plus</string>
+    <string name="guide_self_desc">Sus permisos y para qué, y cada vez que se conecta a internet</string>
+    <string name="guide_self_intro">Shelter es un invitado en tu teléfono con mucho poder sobre el perfil de trabajo. Esto es lo que tiene y lo que hace con internet.</string>
+    <string name="guide_self_lead">Qué puede hacer Shelter en tu teléfono y cuándo se conecta a internet.</string>
+    <string name="guide_self_status_ask">Solo se conecta cuando lo pides</string>
+    <string name="guide_self_status_daily">Se conecta a diario para actualizar</string>
+    <string name="guide_self_status_filter">En línea: filtro y actualizaciones</string>
+    <string name="guide_self_online">Conexiones a internet</string>
+    <string name="guide_self_update">Comprobación de actualizaciones</string>
+    <string name="guide_self_update_auto">Una vez al día y cuando lo pides; pregunta a GitHub (api.github.com) por la versión más reciente. Última vez: %1$s</string>
+    <string name="guide_self_update_manual">Solo cuando lo pides; pregunta a GitHub (api.github.com) por la versión más reciente. Última vez: %1$s</string>
+    <string name="guide_self_filter">Filtro de anuncios y rastreadores (perfil de trabajo)</string>
+    <string name="guide_self_filter_short">Filtro de anuncios</string>
+    <string name="guide_self_filter_on">Activado: pasa las consultas de las apps de trabajo al servidor DNS de tu red (Quad9 si la red no tiene). Pasadas desde que empezó: %1$d, bloqueadas: %2$d</string>
+    <string name="guide_self_filter_off">Desactivado: Shelter no hace consultas para las apps de trabajo</string>
+    <string name="guide_self_nothing_else">Nada más</string>
+    <string name="guide_self_nothing_else_desc">Sin analítica, sin anuncios, sin envío de errores. Los informes y registros solo salen del teléfono cuando los compartes tú.</string>
+    <string name="guide_self_nothing_else_desc_short">Sin analítica, anuncios ni envío de errores. Tú envías los registros.</string>
+    <string name="guide_self_traffic">Datos que usó Shelter</string>
+    <string name="guide_self_personal">Perfil personal</string>
+    <string name="guide_self_work">Perfil de trabajo</string>
+    <string name="guide_self_bytes">Enviados %1$s, recibidos %2$s</string>
+    <string name="guide_self_traffic_since">Contado por Android desde que se encendió el teléfono (%1$s)</string>
+    <string name="guide_self_history">Historial</string>
+    <string name="guide_self_history_on">Registrar cuándo se conecta Shelter</string>
+    <string name="guide_self_history_on_desc">Cada pocas horas Shelter anota si sus contadores de datos crecieron, en los dos perfiles. Se queda en el teléfono.</string>
+    <string name="guide_self_history_on_desc_short">Anota cuándo Shelter usó datos. La lista se queda en el teléfono.</string>
+    <string name="guide_self_history_empty">Nada aún: Shelter no se ha conectado desde que empezó el registro.</string>
+    <string name="guide_self_row_personal">Personal: de %1$s a %2$s</string>
+    <string name="guide_self_row_work">Trabajo: de %1$s a %2$s</string>
+    <string name="guide_self_why">Motivo: %1$s</string>
+    <string name="guide_self_why_update">la comprobación de actualizaciones</string>
+    <string name="guide_self_why_filter">las consultas del filtro</string>
+    <string name="guide_self_why_unknown">Nada que Shelter sepa (por ejemplo, abrir un enlace que tocaste)</string>
+    <string name="guide_self_permissions">Permisos</string>
+    <string name="guide_self_owner">Gestor del perfil de trabajo</string>
+    <string name="guide_self_owner_desc">Shelter creó el perfil de trabajo y lo gestiona: ahí puede suspender apps, rechazar permisos y poner reglas. No tiene ese poder en tu perfil personal.</string>
+    <string name="guide_self_owner_desc_short">Gestiona el perfil de trabajo. No tiene ese poder sobre tus apps.</string>
+    <string name="guide_self_source">Cada permiso también aparece, con un comentario, en AndroidManifest.xml, en el código fuente de Shelter Plus en GitHub.</string>
+    <string name="guide_perm_on">permitido</string>
+    <string name="guide_perm_off">no permitido</string>
+    <string name="guide_perm_state_both">Perfil personal: %1$s · perfil de trabajo: %2$s</string>
+    <string name="guide_perm_state_personal_on">Permitido</string>
+    <string name="guide_perm_state_personal_off">No permitido</string>
+    <string name="guide_perm_other_why">%1$s, lo usa una función o una biblioteca de Shelter</string>
+    <string name="guide_perm_internet">Internet</string>
+    <string name="guide_perm_internet_why">Solo para comprobar actualizaciones y, si lo activas, para las consultas del filtro de anuncios y rastreadores</string>
+    <string name="guide_perm_network_state">Ver la red</string>
+    <string name="guide_perm_network_state_why">Para saber si hay una VPN o Wi-Fi activos, para los ajustes de red y las reglas</string>
+    <string name="guide_perm_install">Instalar apps</string>
+    <string name="guide_perm_install_why">Para clonar apps en el perfil de trabajo e instalar las actualizaciones de Shelter</string>
+    <string name="guide_perm_delete">Eliminar apps</string>
+    <string name="guide_perm_delete_why">Para eliminar apps del perfil de trabajo cuando lo pides</string>
+    <string name="guide_perm_calendar">Calendario</string>
+    <string name="guide_perm_calendar_why">Solo para la regla del calendario, que lee el calendario del propio perfil de trabajo; se pide cuando la usas</string>
+    <string name="guide_perm_bluetooth">Dispositivos Bluetooth</string>
+    <string name="guide_perm_bluetooth_why">Solo para reglas que reaccionan cuando se conecta un dispositivo; se pide cuando las usas</string>
+    <string name="guide_perm_nfc">NFC</string>
+    <string name="guide_perm_nfc_why">Para escribir enlaces de Shelter en etiquetas NFC cuando lo pides</string>
+    <string name="guide_perm_foreground">Funcionar en segundo plano</string>
+    <string name="guide_perm_foreground_why">Para mantener en marcha la conexión entre los perfiles, el filtro y el vigilante, siempre con una notificación</string>
+    <string name="guide_perm_shortcut">Accesos directos en la pantalla de inicio</string>
+    <string name="guide_perm_shortcut_why">Accesos directos a apps de trabajo en Android 7</string>
+    <string name="guide_perm_all_files">Todos los archivos</string>
+    <string name="guide_perm_all_files_why">Solo si lo permites: para mover, rescatar y sincronizar archivos entre los perfiles</string>
+    <string name="guide_perm_storage">Archivos</string>
+    <string name="guide_perm_storage_why">Archivos que envías entre los perfiles, en Android 12 y anteriores</string>
+    <string name="guide_perm_media">Fotos y vídeos</string>
+    <string name="guide_perm_media_why">Para copiar capturas y grabaciones del perfil de trabajo a tu galería, si lo activas</string>
+    <string name="guide_perm_overlay">Mostrar sobre otras apps</string>
+    <string name="guide_perm_overlay_why">Solo si lo permites: deja que Shelter abra sus pantallas desde segundo plano</string>
+    <string name="guide_perm_usage">Acceso a datos de uso</string>
+    <string name="guide_perm_usage_why">Solo si lo permites: para saber qué app de trabajo está abierta, para suspender al salir, los límites y la concentración</string>
+    <string name="guide_perm_notifications">Notificaciones</string>
+    <string name="guide_perm_notifications_why">Para los mensajes de Shelter y la notificación que lo mantiene en marcha</string>
+    <string name="guide_perm_boot">Iniciar tras un reinicio</string>
+    <string name="guide_perm_boot_why">Para volver a poner temporizadores y horarios después de que el teléfono se reinicie</string>
+    <string name="guide_perm_biometric">Huella y cara</string>
+    <string name="guide_perm_biometric_why">Para el bloqueo opcional de Shelter, que usa la comprobación propia del teléfono; Shelter nunca ve tu huella</string>
+    <string name="guide_perm_alarm">Alarmas exactas</string>
+    <string name="guide_perm_alarm_why">Para que las suspensiones programadas y los temporizadores ocurran a la hora que elegiste</string>
+    <string name="guide_perm_apps">Lista de apps</string>
+    <string name="guide_perm_apps_why">Algunos teléfonos (MIUI, MagicOS) ocultan la lista de apps tras este permiso; Shelter lo necesita para mostrar tus apps</string>
+    <string name="guide_perm_shizuku">Shizuku</string>
+    <string name="guide_perm_shizuku_why">Solo si usas Shizuku: para los extras que lo necesitan, como clonar sin confirmación</string>
+</resources>

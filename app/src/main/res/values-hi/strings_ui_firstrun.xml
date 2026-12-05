@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- मुख्य स्क्रीन के टैब -->
+    <string name="tab_personal">निजी</string>
+    <string name="tab_work">वर्क</string>
+
+    <!-- स्वागत कार्ड -->
+    <string name="welcome_title">आपके फ़ोन में अब वर्क प्रोफ़ाइल है</string>
+    <string name="welcome_text">ब्रीफ़केस वाले ऐप वहां रहते हैं, आपके अपने ऐप से अलग। आप जब चाहें उन्हें बंद कर सकते हैं। आप इसे किस काम में लेंगे?</string>
+    <string name="welcome_choose">चुनें</string>
+    <string name="welcome_goal_text">आपको कदमों की एक छोटी सूची मिलेगी। इसे आप कभी भी बदल सकते हैं।</string>
+
+    <!-- लक्ष्य वाली टाइलें -->
+    <string name="guide_goal_second_short">दूसरा अकाउंट</string>
+    <string name="guide_goal_untrusted_short">शक वाला ऐप</string>
+    <string name="guide_goal_kids_short">बच्चे</string>
+    <string name="guide_goal_work_short">काम</string>
+    <string name="guide_goal_privacy_short">निजता</string>
+    <string name="guide_goal_explore_short">बस देख रहे हैं</string>
+</resources>

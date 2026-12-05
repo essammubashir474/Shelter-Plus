@@ -9,16 +9,16 @@
     <string name="finish_provision_desc">Parabéns! Você está a um clique para concluir a configuração do Shelter.</string>
     <string name="service_title">Serviço do Shelter</string>
     <string name="service_desc">O Shelter está funcionando …</string>
-    <string name="service_auto_freeze_title">Auto-suspensão pendente</string>
-    <string name="service_auto_freeze_desc">O Shelter automaticamente suspenderá os apps executados via \"Reativar e Iniciar\" no próximo intento de bloqueio da tela.</string>
+    <string name="service_auto_freeze_title">Auto-Suspensão pendente</string>
+    <string name="service_auto_freeze_desc">O Shelter vai suspender os apps abertos via \"Reativar e Iniciar\" no próximo bloqueio da tela.</string>
     <string name="service_auto_freeze_now">Suspender agora</string>
     <string name="app_installing">Instalando...</string>
     <string name="fragment_profile_main">Principal</string>
     <string name="fragment_profile_work">Shelter</string>
     <string name="list_item_disabled">[Suspenso] %s</string>
     <string name="batch_operation">Operação em grupo</string>
-    <string name="clone_to_work_profile">Clonar ao Shelter (Perfil de trabalho)</string>
-    <string name="clone_to_main_profile">Clonar ao Perfil Principal</string>
+    <string name="clone_to_work_profile">Clonar para o Shelter (perfil de trabalho)</string>
+    <string name="clone_to_main_profile">Clonar para o perfil principal</string>
     <string name="uninstall_app">Desinstalar</string>
     <string name="freeze_app">Suspender</string>
     <string name="unfreeze_app">Reativar</string>
@@ -26,7 +26,7 @@
     <string name="create_unfreeze_shortcut">Criar um atalho de Reativar e/ou Iniciar</string>
     <string name="unfreeze_and_launch">Reativar e Iniciar</string>
     <string name="auto_freeze">Auto-Suspender</string>
-    <string name="allow_cross_profile_widgets">Permitir os widgets no Perfil Principal</string>
+    <string name="allow_cross_profile_widgets">Permitir widgets no perfil principal</string>
     <string name="search">Pesquisar</string>
     <string name="freeze_all">Suspensão em grupo</string>
     <string name="create_freeze_all_shortcut">Criar um atalho para Suspensão em grupo</string>
@@ -34,10 +34,10 @@
     <string name="install_app_to_profile">Instalar APK no Shelter</string>
     <string name="install_app_to_profile_success">A instalação do app no perfil de trabalho foi concluída.</string>
     <string name="show_all">Mostrar todos os apps</string>
-    <string name="show_all_warning">Administrar os apps que não estão visíveis na lista pode causar todo tipo de comportamentos inesperados e falhas. Entretanto, este recurso pode ser útil quando as ROMs personalizadas defeituosas, por padrão não descobrem todos os apps do sistema no Perfil de trabalho. Se continuar, esteja ciente disto.</string>
+    <string name="show_all_warning">Administrar os apps que não estão visíveis na lista pode causar todo tipo de comportamentos inesperados e falhas. Entretanto, este recurso pode ser útil quando as ROMs personalizadas defeituosas, por padrão não descobrem todos os apps do sistema no perfil de trabalho. Se continuar, esteja ciente disto.</string>
     <string name="settings">Configurações</string>
     <string name="settings_cross_profile_file_chooser">Transferência de arquivos</string>
-    <string name="settings_cross_profile_file_chooser_desc">Quando ativado, você será capaz de explorar / ver / escolher e copiar os arquivos de Perfil principal no Shelter e vice-versa, SOMENTE via a interface de Documentos (Arquivos ou Documentos em seu lançador) ou apps com suporte à Interface de Documentos (recebem acesso temporário aos arquivos que você escolher via interface de Documentos), enquanto ainda pertencendo ao isolamento do sistema de arquivos.</string>
+    <string name="settings_cross_profile_file_chooser_desc">Quando ativado, você será capaz de explorar / ver / escolher e copiar os arquivos do perfil principal no Shelter e vice-versa, SOMENTE via a interface de Documentos (Arquivos ou Documentos na sua tela inicial) ou apps com suporte à Interface de Documentos (recebem acesso temporário aos arquivos que você escolher via interface de Documentos), enquanto ainda pertencendo ao isolamento do sistema de arquivos.</string>
     <string name="settings_services">Serviços</string>
     <string name="settings_auto_freeze_service">Serviço de Auto-Suspensão</string>
     <string name="settings_auto_freeze_service_desc">Quando a tela for bloqueada, suspende automaticamente os apps executados de \"Atalho de Reativar e Iniciar\".</string>
@@ -47,23 +47,23 @@
     <string name="settings_about">Sobre</string>
     <string name="settings_version">Versão</string>
     <string name="settings_source_code">Código-fonte</string>
-    <string name="provision_finished">Configuração do Shelter concluída. Reiniciando o Shelter. Se o Shelter não iniciar automaticamente, você pode executá-lo novamente do seu lançador.</string>
+    <string name="provision_finished">Configuração do Shelter concluída. Reiniciando o Shelter. Se o Shelter não iniciar automaticamente, você pode abri-lo de novo pela tela inicial.</string>
     <string name="msg_device_unsupported">Ou a permissão foi negada ou dispositivo não é suportado</string>
-    <string name="work_profile_not_found">Perfil de trabalho não foi encontrado. Por favor reinicie o app para verificar o perfil de novo.</string>
+    <string name="work_profile_not_found">O perfil de trabalho não foi encontrado. Reinicie o app para configurar o perfil de novo.</string>
     <string name="work_profile_provision_failed">Não foi possível criar o perfil de trabalho. Você pode tentar novamente reiniciando o Shelter.</string>
-    <string name="work_mode_disabled">Parece que você desativou o Perfil de Trabalho ao iniciar o Shelter. Se você tiver ativado agora, por favor, reinicie o Shelter.</string>
+    <string name="work_mode_disabled">Parece que o perfil de trabalho estava desativado ao iniciar o Shelter. Se você já o ativou, abra o Shelter de novo.</string>
     <string name="uninstall_success">O app \"%s\" foi desinstalado com sucesso</string>
     <string name="freeze_success">O app \"%s\" foi suspenso com sucesso</string>
     <string name="unfreeze_success">O app \"%s\" foi reativado com sucesso</string>
     <string name="clone_fail_system_app">Não é possível clonar os apps do sistema ao perfil sobre qual o Shelter não tem controle.</string>
     <string name="uninstall_fail_system_app">Não é possível desinstalar os apps de sistema do perfil sobre qual o Shelter não tem controle.</string>
-    <string name="unsupported_launcher">Não é possível adicionar os atalhos ao seu lançador. Entre em contato com o desenvolvedor para mais detalhes.</string>
+    <string name="unsupported_launcher">Não é possível adicionar atalhos à sua tela inicial. Entre em contato com o desenvolvedor para mais detalhes.</string>
     <string name="app_context_menu_title">Operações para %s</string>
     <string name="freeze_all_success">Todos os apps na lista de \"Auto-Suspensão\" foram suspensos com sucesso.</string>
-    <string name="shortcut_create_success">Atalho foi criado no seu lançador.</string>
-    <string name="request_usage_stats">O Shelter precisa de permissão para <b>Estatísticas de uso</b> para fazer isto. Por favor ative a permissão para <b>AMBOS</b> os apps do Shelter que aparecerão no diálogo após clicar no \"Ok\". Se isso não for feito, este recurso não funcionará corretamente.</string>
+    <string name="shortcut_create_success">Atalho criado na sua tela inicial.</string>
+    <string name="request_usage_stats">O Shelter precisa de permissão para <b>Estatísticas de uso</b> para fazer isto. Ative a permissão para <b>AMBOS</b> os apps do Shelter que aparecerão no diálogo após clicar no \"Ok\". Se isso não for feito, este recurso não funcionará corretamente.</string>
     <string name="launch_app_fail">Não podia iniciar o app %s porque não tem interface.</string>
-    <string name="miui_cannot_clone">A clonagem de apps fora do sistema para outro perfil não é suportado no MIUI. Por favor, clone a loja de apps do seu sistema (p.ex. a <b>Play Store</b>) ao outro perfil e depois instale os apps a partir daí.</string>
+    <string name="miui_cannot_clone">A clonagem de apps fora do sistema para outro perfil não é suportada no MIUI. Clone a loja de apps do seu sistema (p.ex. a <b>Play Store</b>) ao outro perfil e depois instale os apps a partir daí.</string>
     <string name="settings_interaction">Interação</string>
     <string name="clone_success">O app \"%s\" foi clonado com sucesso</string>
     <string name="documents_ui">Abrir interface de Documentos</string>
@@ -71,33 +71,33 @@
     <string name="settings_block_contacts_searching_desc">Negar o acesso do perfil principal aos contatos no perfil de trabalho.</string>
     <string name="settings_translate">Traduzir</string>
     <string name="settings_bug_report">Relatar as falhas / problemas</string>
-    <string name="request_storage_manager">O Shelter precisa ter acesso a <b>Todos os arquivos</b> para poder usar a Transferência de arquivos. Por favor ative a permissão para <b>AMBOS</b> (Pessoal / Trabalho) apps do Shelter que aparecerão no diálogo após clicar no \"Ok\".</string>
-    <string name="request_system_alert">O Shelter precisa <b>Exibir sobre outros apps</b> para que a Transferência de arquivos funcione corretamente. Por favor ative a permissão para <b>Ambos</b> (Pessoal / Trabalho) apps do Shelter que aparecerão no diálogo após clicar no \"Ok\". Esta permissão é usada para iniciar os serviços de Transferência de arquivos em segundo plano.</string>
+    <string name="request_storage_manager">O Shelter precisa ter acesso a <b>Todos os arquivos</b> para poder usar a Transferência de arquivos. Ative a permissão para <b>AMBOS</b> (Pessoal / Trabalho) apps do Shelter que aparecerão no diálogo após clicar no \"Ok\".</string>
+    <string name="request_system_alert">O Shelter precisa <b>Exibir sobre outros apps</b> para que a Transferência de arquivos funcione corretamente. Ative a permissão para <b>Ambos</b> (Pessoal / Trabalho) apps do Shelter que aparecerão no diálogo após clicar no \"Ok\". Esta permissão é usada para iniciar os serviços de Transferência de arquivos em segundo plano.</string>
     <string name="continue_anyway">Quero continuar</string>
     <string name="setup_wizard_welcome">Bem-vindo ao Shelter</string>
     <string name="setup_wizard_permissions">Detalhes sobre as permissões</string>
     <string name="setup_wizard_compatibility">Compatibilidade</string>
-    <string name="setup_wizard_ready_text">Vamos configurar o Shelter para você. Se o seu dispositivo estiver rodando Android 7 ou inferior, por favor, certifique-se primeiro de que seu dispositivo <b>não</b> esteja no modo \"Não Perturbe\", porque mais tarde você precisará <b>clicar em uma notificação</b> para finalizar o processo de configuração.
+    <string name="setup_wizard_ready_text">Vamos configurar o Shelter para você. Se o seu dispositivo estiver rodando Android 7 ou inferior, certifique-se primeiro de que seu dispositivo <b>não</b> esteja no modo \"Não perturbe\", porque mais tarde você precisará <b>clicar em uma notificação</b> para finalizar o processo de configuração.
 \n
 \nQuando estiver pronto, clique em \"Próximo\" para iniciar o processo de configuração.</string>
-    <string name="setup_wizard_please_wait">Por favor, aguarde…</string>
+    <string name="setup_wizard_please_wait">Aguarde…</string>
     <string name="setup_wizard_failed">A configuração falhou</string>
     <string name="setup_wizard_failed_text">Lamentamos informar que não foi possível configurar o Shelter para você.
 \n
-\nSe seu dispositivo já tinha configurado um Perfil de Trabalho, seja através uma instalação anterior do Shelter ou de outro app, você terá que remover primeiro esse perfil em Configurações -&gt; Conta, para que o Shelter possa prosseguir.
+\nSe seu dispositivo já tinha configurado um perfil de trabalho, seja através uma instalação anterior do Shelter ou de outro app, você terá que remover primeiro esse perfil em Configurações -&gt; Conta, para que o Shelter possa prosseguir.
 \n
-\nSe você não cancelou a configuração manualmente, então é bem provável que a falha aconteceu devido a um sistema excessivamente modificado ou um conflito entre o Shelter e outros gerenciadores do Perfil de Trabalho. Infelizmente, não há muito que dá para fazer sobre isso.
+\nSe você não cancelou a configuração manualmente, então é bem provável que a falha aconteceu devido a um sistema excessivamente modificado ou um conflito entre o Shelter e outros gerenciadores do perfil de trabalho. Infelizmente, não há muito que dá para fazer sobre isso.
 \n
 \nClique no \"Próximo\" para sair.</string>
     <string name="setup_wizard_action_required">Ação necessária</string>
     <string name="setup_wizard_ready">Pronto?</string>
-    <string name="setup_wizard_please_wait_text">Estamos tentando criar o Perfil de Trabalho e configurar o Shelter no seu dispositivo.</string>
-    <string name="setup_wizard_welcome_text">O Shelter é um app que ajuda a executar outros apps em um perfil isolado. Para isto ele usa o recurso de <b>Perfil de Trabalho</b> no Android.
+    <string name="setup_wizard_please_wait_text">Estamos tentando criar o perfil de trabalho e configurar o Shelter no seu dispositivo.</string>
+    <string name="setup_wizard_welcome_text">O Shelter é um app que ajuda a executar outros apps em um perfil isolado. Para isto ele usa o recurso de <b>perfil de trabalho</b> do Android.
 \n
 \nClique no \"Próximo\", para ver mais informações sobre o Shelter e o guia de como fazer o processo de configuração.
 \n
 \nSugerimos que você leia cuidadosamente todas as dicas a seguir.</string>
-    <string name="setup_wizard_permissions_text">O Shelter, por padrão não pedirá nenhuma permissão. Entretanto, uma vez que você prossiga com o processo de configuração, ele tentará configurar o Perfil de Trabalho e tornar-se o <b>Gerenciador dele</b>.
+    <string name="setup_wizard_permissions_text">O Shelter, por padrão não pedirá nenhuma permissão. Entretanto, uma vez que você prossiga com o processo de configuração, ele tentará configurar o perfil de trabalho e tornar-se o <b>Gerenciador dele</b>.
 \n
 \nIsto concederá ao Shelter uma ampla lista de permissões dentro do perfil, comparável com um Administrador de Dispositivo, embora confinado somente neste perfil. O gerenciamento do perfil é necessário para realizar a maioria das funcionalidades do Shelter.
 \n
@@ -106,10 +106,10 @@
 \n
 \nAlguns fornecedores de dispositivos introduzem customizações bem invasivas no código fonte do Android, resultando em conflitos, incompatibilidades e comportamentos inesperados. Algumas ROMs personalizadas podem conter as alterações que causam incompatibilidades, mas geralmente estes casos são muito raros em comparação às modificações introduzidas pelo vendedor do telefone.
 \n
-\nO Shelter é meramente uma interface para o recurso do Perfil de Trabalho fornecido pelo sistema. Se o recurso for alterado ou não padrão, o <b>Shelter não poderá resolver o problema por si só</b>. Se você tiver uma versão do Android modificada pelo fornecedor, que é conhecida por quebrar os Perfis de Trabalho, <b>você foi avisado</b>. Você pode proceder mesmo assim, mas não há garantia de que o Shelter funcionará corretamente sob estas circunstâncias.</string>
-    <string name="setup_wizard_action_required_text">Neste momento você deveria ver uma notificação do Shelter. <b>Por favor, clique nessa notificação</b> para terminar o processo de configuração.
+\nO Shelter é meramente uma interface para o recurso de perfil de trabalho fornecido pelo sistema. Se o recurso for alterado ou não padrão, o <b>Shelter não poderá resolver o problema por si só</b>. Se você tiver uma versão do Android modificada pelo fornecedor, que é conhecida por quebrar os perfis de trabalho, <b>você foi avisado</b>. Você pode proceder mesmo assim, mas não há garantia de que o Shelter funcionará corretamente sob estas circunstâncias.</string>
+    <string name="setup_wizard_action_required_text">Neste momento você deveria ver uma notificação do Shelter. <b>Toque nessa notificação</b> para terminar o processo de configuração.
 \n
-\nSe você não vê a notificação, certifique-se de que seu dispositivo não está no modo \"Não Perturbe\" e tente recuperar ela da área de notificações deslizando de cima para baixo.
+\nSe você não vê a notificação, certifique-se de que seu dispositivo não está no modo \"Não perturbe\" e tente recuperar ela da área de notificações deslizando de cima para baixo.
 \n
 \nPara reiniciar o Shelter e começar de novo, você pode limpar os dados em Configurações do app.</string>
 
@@ -136,7 +136,7 @@
     <string name="screenshot_sync_needs_overlay">Para entregar uma captura de tela ao perfil principal enquanto você está em outro app, o Shelter dentro do perfil de trabalho precisa da permissão <b>Exibir sobre outros apps</b>.
 
 Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>Shelter</b>, depois volte e ative esta configuração de novo.</string>
-    <string name="screenshot_sync_notification_title">A sincronização de capturas de tela está ativada</string>
+    <string name="screenshot_sync_notification_title">Sincronização de capturas ativada</string>
     <string name="screenshot_sync_notification_desc">As capturas de tela do trabalho são copiadas para a galeria e a área de transferência principais.</string>
     <string name="settings_screen_unavailable">Esta tela de configurações não está disponível no seu dispositivo.</string>
     <string name="settings_work_profile">Perfil de trabalho</string>
@@ -244,7 +244,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="list_item_not_installed">[Não ativado] %s</string>
     <string name="unfreeze_all">Reativar tudo</string>
     <string name="groups">Grupos</string>
-    <string name="groups_empty">Ainda não há grupos. Na aba Shelter, toque e segure um app, selecione os apps que andam juntos e escolha \"Adicionar a um grupo\". Depois, um grupo pode ser suspenso ou reativado de uma vez.</string>
+    <string name="groups_empty">Ainda não há grupos. Na aba Trabalho, toque e segure um app, selecione os apps que andam juntos e escolha \"Adicionar a um grupo\". Depois, um grupo pode ser suspenso ou reativado de uma vez.</string>
     <plurals name="group_entry">
         <item quantity="one">%1$s (%2$d app)</item>
         <item quantity="many">%1$s (%2$d apps)</item>
@@ -391,10 +391,10 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
         <item quantity="other">A lista de Auto-Suspensão (%d apps)</item>
     </plurals>
     <string name="automation_scope_all">Todos os apps que você instalou no perfil de trabalho</string>
-    <string name="automation_scope_hint">Adicione um app à lista de Auto-Suspensão pelo menu dele na aba Shelter. Apps do sistema e o teclado em uso nunca são suspensos automaticamente.</string>
+    <string name="automation_scope_hint">Adicione um app à lista de Auto-Suspensão pelo menu dele na aba Trabalho. Apps do sistema e o teclado em uso nunca são suspensos automaticamente.</string>
     <string name="automation_category_when">Quando</string>
     <string name="automation_on_boot">Suspender depois de reiniciar</string>
-    <string name="automation_on_boot_desc">Depois que o celular é ligado, nada do que está acima funciona até você abrir o Shelter.</string>
+    <string name="automation_on_boot_desc">Depois de reiniciar o celular, nada disso funciona até você abrir o Shelter.</string>
     <string name="automation_schedule_freeze">Suspender todos os dias às</string>
     <string name="automation_schedule_unfreeze">Reativar todos os dias às</string>
     <string name="automation_screen_off">Suspender quando a tela ficar desligada por</string>
@@ -419,8 +419,8 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="api_no_such_group">Shelter: não há nenhum grupo com esse nome.</string>
     <string name="api_unfrozen">%d apps reativados</string>
     <string name="api_frozen">%d apps suspensos</string>
-    <string name="api_screenshot_sync_on">A sincronização de capturas de tela está ativada</string>
-    <string name="api_screenshot_sync_off">A sincronização de capturas de tela está desativada</string>
+    <string name="api_screenshot_sync_on">Sincronização de capturas ativada</string>
+    <string name="api_screenshot_sync_off">Sincronização de capturas desativada</string>
     <string name="shortcut_freeze_and_lock">Suspender tudo e bloquear</string>
     <string name="shortcut_freeze_and_lock_short">Suspender e bloquear</string>
     <string name="tile_screenshot_sync">Sincronizar capturas do trabalho</string>
@@ -523,6 +523,8 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="net_vpn_status_desc">Perfil pessoal: %1$s. Perfil de trabalho: %2$s.</string>
     <string name="net_vpn_on">em uma VPN</string>
     <string name="net_vpn_off">sem VPN</string>
+    <string name="net_vpn_shelter_filter">só o filtro do Shelter, não uma VPN de verdade</string>
+    <string name="net_vpn_shelter_block">só o bloqueio de internet do Shelter, não uma VPN de verdade</string>
     <string name="net_vpn_warning">Seus apps pessoais passam por uma VPN, mas seus apps de trabalho não. Um perfil de trabalho tem a própria VPN: a do seu perfil pessoal não o cobre.</string>
     <string name="net_block_all">Cortar a internet do perfil de trabalho inteiro</string>
     <string name="net_block_all_desc">Nenhum app de trabalho consegue acessar a rede até você desativar isto. O Shelter faz isso agindo como a VPN do perfil, então não dá para combinar com uma VPN de verdade dentro do perfil de trabalho.</string>
@@ -557,8 +559,8 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="dashboard_net_some">Rede: a internet está bloqueada para alguns apps de trabalho.</string>
     <string name="dashboard_vpn">Rede: VPN sempre ativa %s.</string>
     <string name="dashboard_net_normal">Rede: os apps de trabalho usam a conexão normal, sem uma VPN própria.</string>
-    <string name="dashboard_sync_on">Sincronização de capturas de tela: ativada.</string>
-    <string name="dashboard_sync_off">Sincronização de capturas de tela: desativada.</string>
+    <string name="dashboard_sync_on">Sincronização de capturas: ativada.</string>
+    <string name="dashboard_sync_off">Sincronização de capturas: desativada.</string>
     <string name="tools_whats_new">Novidades desta versão</string>
     <string name="whats_new_text">O Shelter Plus é o Shelter com correções para Honor / MagicOS, feito por Essam. Além dessas correções, ele adiciona:\n\n• Páginas de configurações para compartilhamento, privacidade, bloqueio e rede do perfil de trabalho\n• Reativar tudo, selecionar vários apps, grupos, pausar apps, uma página por app com regras de permissão\n• Suspender em um horário, depois de reiniciar, após um tempo definido ou quando a tela ficou desligada\n• Blocos nas Configurações rápidas, atalhos no ícone e ações para MacroDroid ou Tasker\n• Um bloqueio para o Shelter e para abrir apps de trabalho, um disfarce para o ícone, proteção contra desinstalação\n• \"Enviar para o perfil de trabalho / pessoal\" nos menus de compartilhamento e abrir links no outro perfil\n• Sincronização de gravações de tela e de mais pastas\n• Com o Shizuku: instalar arquivos APK e pacotes de APKs divididos, suspender apps pessoais, trocar o teclado de trabalho\n• Cortar a internet de apps de trabalho, uso de dados por app\n• Exportar e importar estas configurações\n\nNovidades na 1.9.1-honor6:\n\n• Suspender um app um tempo definido depois que você sai dele, com uma regra por app\n• Armazenamento usado pelo perfil de trabalho, no total e por app\n• Escolher quais apps pessoais podem ler notificações de trabalho\n• Um plugin para MacroDroid e Tasker com seletores, e receitas prontas\n• \"Configurar minha VPN no perfil de trabalho\"\n• Atalhos: um por app selecionado, e recolocar os que a tela inicial perdeu\n• Apps pessoais podem escolher arquivos de trabalho; copiar uma pasta pessoal para o perfil de trabalho; sincronizar pastas pessoais com ele\n• Copiar todos os arquivos de trabalho para fora, também antes de excluir o perfil\n• Transferência de arquivos que se configura sozinha\n• Um bloco \"Excluir perfil de trabalho\" com uma só confirmação\n\nNovidades na 1.9.1-honor7:\n\n• O app agora se chama Shelter Plus\n• Corrigido: uso de dados dos apps de trabalho, o status da VPN, excluir pastas pela Transferência de arquivos\n\nNovo: a aba Plus\n\n• Modos (trabalho, fim de semana, crianças) que trocam grupos de apps, manualmente, em um horário ou por regras\n• Sessões de foco, limites diários, hora de dormir e um relatório semanal\n• Quarentena para apps que você precisa ter, mas em que não confia: permissões, internet só enquanto aberto, anônimo, apps descartáveis, verificação de rastreadores\n• Duas contas, códigos da segunda cópia, notificações no seu relógio, apps silenciados e um histórico\n• Um filtro de anúncios e rastreadores nos apps de trabalho, com registro; horários de internet por app; uma verificação da VPN\n• Assistentes para arquivos, apps e instalação, regras, links e etiquetas NFC, uma condição para MacroDroid e Tasker\n• Estatísticas e conquistas, temas, estilos de lista, uma visualização simples, o ovo chocando\n• Um diagnóstico, páginas de ajuda, pesquisa em todas as configurações\n• Atualizações pelo GitHub com um toque (só quando você pede, ou uma vez por dia se você ativar)\n• Novo visual e novas ilustrações, e mais 12 idiomas\n\nVindo do Shelter original? O app Shelter Plus Switcher salva antes a sua lista de apps de trabalho.\n\nDepois de atualizar de uma versão mais antiga, reinicie o celular uma vez: até lá, o Android recusa as configurações relacionadas ao bloqueio.</string>
     <string name="tools_category_backup">Backup</string>
@@ -649,7 +651,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="vpn_helper_pick">Seu app de VPN</string>
     <string name="vpn_helper_already">(já está no perfil de trabalho)</string>
     <string name="vpn_helper_none">Nenhum app de VPN está instalado no seu perfil pessoal. Instale um lá primeiro, ou instale um direto no perfil de trabalho.</string>
-    <string name="vpn_helper_clone_failed">Não foi possível clonar \"%s\". Clone-o pela aba Principal e depois volte aqui.</string>
+    <string name="vpn_helper_clone_failed">Não foi possível clonar \"%s\". Clone-o pela aba Pessoal e depois volte aqui.</string>
     <string name="vpn_helper_next">\"%1$s\" está no perfil de trabalho. Faltam dois passos:\n\n1. Abra-o lá uma vez, entre na sua conta e conecte. É uma cópia separada, com configurações próprias.\n\n2. Torne-o a VPN sempre ativa, para que o Android o inicie sozinho e os apps de trabalho nunca rodem sem ele.</string>
     <string name="vpn_helper_open">Abrir</string>
     <string name="vpn_helper_always_on">Tornar sempre ativa</string>
@@ -673,7 +675,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="plugin_unfreeze_group">Reativar um grupo</string>
     <string name="plugin_sync_on">Ativar a sincronização de capturas de tela</string>
     <string name="plugin_sync_off">Desativar a sincronização de capturas de tela</string>
-    <string name="plugin_no_apps">O Shelter ainda não conhece seus apps de trabalho. Abra o Shelter uma vez, veja a aba Shelter e tente de novo.</string>
+    <string name="plugin_no_apps">O Shelter ainda não conhece seus apps de trabalho. Abra o Shelter uma vez, veja a aba Trabalho e tente de novo.</string>
     <string name="plugin_no_groups">Ainda não há grupos. Crie um no Shelter: selecione apps e depois \"Adicionar a um grupo\".</string>
     <string name="plugin_unfreeze_for_good">Até ser suspenso de novo</string>
     <plurals name="plugin_unfreeze_minutes">

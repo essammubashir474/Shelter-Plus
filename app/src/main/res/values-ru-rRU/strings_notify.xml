@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Уведомления и звонки (Russian) -->
+<resources>
+    <string name="fn_access_needed_by">Также нужен для кнопки «Ответить», списка «Кто может пробиться», сводки, автоответа в нерабочее время и управления воспроизведением.</string>
+    <string name="fn_apps_all">Все рабочие приложения</string>
+    <string name="fn_apps_some">Выбрать приложения…</string>
+    <string name="fn_history_clear_confirm">Сохранённые рабочие уведомления будут удалены с телефона. Это нельзя отменить.</string>
+
+    <!-- Ответы с часов и из машины -->
+    <string name="fn_replies">Ответ с часов или из машины</string>
+    <string name="fn_replies_desc">Чаты, скопированные в личный профиль, получают кнопку «Ответить». То, что вы скажете или напишете там, отправит само рабочее приложение.</string>
+    <string name="fn_replies_needs_relay">Ответы работают на копиях в личном профиле. Включите также «Показывать рабочие уведомления в личном профиле».</string>
+    <string name="fn_car">Android Auto и часы</string>
+    <string name="fn_car_desc">Что где работает</string>
+    <string name="fn_car_explain">Смарт-часы (Wear OS, Galaxy Watch, большинство фитнес-часов) показывают копии с кнопкой «Ответить».\n\nAndroid Auto читает их вслух и даёт ответить голосом. Он показывает сообщения только тех приложений, что установлены из Play Маркета, поэтому для Shelter Plus включите «Неизвестные источники» в настройках для разработчиков Android Auto (чтобы их увидеть, нажмите на номер версии десять раз).\n\nВаши ответы уходят через кнопку «Ответить» самого рабочего приложения и только пока профили связаны («Синхронизация рабочих скриншотов»).</string>
+    <string name="fn_reply_me">Вы</string>
+    <string name="fn_reply_label">Ответить</string>
+    <string name="fn_reply_read">Отметить как прочитанное</string>
+    <string name="fn_reply_failed_title">Ответ не отправлен</string>
+    <string name="fn_reply_failed_desc">Не удалось отправить ответ в «%1$s». Нажмите, чтобы открыть приложение и ответить там.</string>
+
+    <!-- Кто может пробиться -->
+    <string name="fn_break">Кто может пробиться</string>
+    <string name="fn_break_list">Люди и слова</string>
+    <string name="fn_break_none">Пока никого. Нажмите, чтобы добавить имена или слова вроде «срочно».</string>
+    <string name="fn_break_hint">Анна, Сергей Петрович, срочно</string>
+    <string name="fn_break_desc">Уведомления, где есть что-то из этого списка (отправитель, название чата или текст), приходят, даже если приложение заглушено или ждёт сводки. Разделяйте запятыми.</string>
+
+    <!-- Сводка уведомлений -->
+    <string name="fn_digest">Сводка уведомлений</string>
+    <string name="fn_digest_on">Доставлять рабочие уведомления разом</string>
+    <string name="fn_digest_on_desc">Уведомления выбранных приложений убираются и возвращаются все вместе в %1$s. Android всё равно может на миг показать каждое или подать звук при получении: чтобы этого не было, см. «Сделать приложение беззвучным».</string>
+    <string name="fn_digest_apps">Приложения в сводке</string>
+    <string name="fn_digest_silent">Сделать приложение беззвучным</string>
+    <string name="fn_digest_silent_desc">Shelter может убрать уведомление, только когда оно уже прозвучало. В настройках уведомлений приложения в рабочем профиле выберите «Без звука» для категорий сообщений, чтобы его уведомления молчали до доставки сводки.</string>
+    <string name="fn_digest_times">Время доставки</string>
+    <string name="fn_digest_time_add">Добавить время</string>
+    <string name="fn_digest_time_change">Изменить</string>
+    <string name="fn_digest_time_remove">Удалить</string>
+    <string name="fn_digest_times_max">Не больше шести доставок в день.</string>
+    <string name="fn_digest_times_min">Оставьте хотя бы одно время доставки или выключите сводку.</string>
+    <string name="fn_digest_pick_first">Сначала выберите приложения для сводки.</string>
+    <string name="fn_digest_needs_oreo">Для сводки нужен Android 8 или новее.</string>
+    <string name="fn_digest_desc">Звонки, будильники, напоминания и всё из списка «Кто может пробиться» никогда не ждут. Android хранит ожидающие уведомления нетронутыми и возвращает их во время доставки, которое было задано, когда они пришли.</string>
+    <string name="fn_digest_line">%1$s: %2$d</string>
+    <plurals name="fn_digest_title">
+        <item quantity="one">Рабочая сводка: %d уведомление</item>
+        <item quantity="few">Рабочая сводка: %d уведомления</item>
+        <item quantity="many">Рабочая сводка: %d уведомлений</item>
+        <item quantity="other">Рабочая сводка: %d уведомления</item>
+    </plurals>
+    <plurals name="fn_digest_waiting">
+        <item quantity="one">%1$d уведомление ждёт доставки в %2$s</item>
+        <item quantity="few">%1$d уведомления ждут доставки в %2$s</item>
+        <item quantity="many">%1$d уведомлений ждут доставки в %2$s</item>
+        <item quantity="other">%1$d уведомления ждут доставки в %2$s</item>
+    </plurals>
+    <plurals name="fn_digest_waiting_tomorrow">
+        <item quantity="one">%1$d уведомление ждёт доставки завтра в %2$s</item>
+        <item quantity="few">%1$d уведомления ждут доставки завтра в %2$s</item>
+        <item quantity="many">%1$d уведомлений ждут доставки завтра в %2$s</item>
+        <item quantity="other">%1$d уведомления ждут доставки завтра в %2$s</item>
+    </plurals>
+
+    <!-- Автоответ в нерабочее время -->
+    <string name="fn_away">Автоответ в нерабочее время</string>
+    <string name="fn_away_on">Автоматически отвечать в рабочих чатах</string>
+    <string name="fn_away_on_hours">В нерабочее время (%1$s) чаты в выбранных приложениях один раз получат ваш ответ.</string>
+    <string name="fn_away_on_always">Вас нет на месте: чаты в выбранных приложениях один раз получат ваш ответ в любое время.</string>
+    <string name="fn_away_text">Ваш ответ</string>
+    <string name="fn_away_text_hint">Я уже не на работе и отвечу завтра.</string>
+    <string name="fn_away_default">Я сейчас не на работе и отвечу, когда вернусь.</string>
+    <string name="fn_away_when">Когда</string>
+    <string name="fn_away_when_hours">В нерабочее время</string>
+    <string name="fn_away_when_always">Всегда (меня нет на месте)</string>
+    <string name="fn_away_hours">Рабочие часы</string>
+    <string name="fn_away_hours_value">%1$s, с %2$s до %3$s</string>
+    <string name="fn_away_hours_from">Работа начинается в</string>
+    <string name="fn_away_hours_to">Работа заканчивается в</string>
+    <string name="fn_away_hours_days">Рабочие дни</string>
+    <string name="fn_away_apps">Приложения, которые отвечают</string>
+    <string name="fn_away_groups">Отвечать и в групповых чатах</string>
+    <string name="fn_away_groups_desc">Выкл.: ответ получают только чаты, которые приложение помечает как чат с одним человеком. Чаты без такой пометки не получают ничего.</string>
+    <string name="fn_away_pick_first">Сначала выберите приложения, которые должны отвечать.</string>
+    <string name="fn_away_confirm">Shelter будет отвечать в чатах так:\n\n«%1$s»\n\nПриложения: %2$s. Ответ уходит от вашего имени через кнопку «Ответить» самого приложения, не чаще раза в 12 часов на чат. %3$s</string>
+    <string name="fn_away_confirm_no_groups">Групповые чаты не затрагиваются, пока вы их не разрешите.</string>
+    <string name="fn_away_confirm_groups">Групповые чаты тоже получат ответ.</string>
+    <string name="fn_away_confirm_yes">Отвечать за меня</string>
+    <string name="fn_away_log">Отправленные ответы</string>
+    <plurals name="fn_away_log_today">
+        <item quantity="one">Сегодня отправлен %d ответ. Нажмите, чтобы увидеть последние.</item>
+        <item quantity="few">Сегодня отправлено %d ответа. Нажмите, чтобы увидеть последние.</item>
+        <item quantity="many">Сегодня отправлено %d ответов. Нажмите, чтобы увидеть последние.</item>
+        <item quantity="other">Сегодня отправлено %d ответа. Нажмите, чтобы увидеть последние.</item>
+    </plurals>
+    <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
+    <string name="fn_away_log_empty">Ответов пока не было.</string>
+    <string name="fn_away_desc">Работает с приложениями, у уведомлений которых есть кнопка «Ответить» (WhatsApp, Telegram, Signal, Teams, Slack и большинство мессенджеров). Пока вы на работе, ничего не отправляется.</string>
+
+    <!-- Проверка входящих звонков -->
+    <string name="fn_call">Входящие звонки</string>
+    <string name="fn_call_check">Проверить звонки приложения</string>
+    <string name="fn_call_check_desc">Для мессенджеров, которые звонят без экрана вызова или не звонят вовсе</string>
+    <string name="fn_call_title">Проверка звонков</string>
+    <string name="fn_call_checking">Проверка…</string>
+    <string name="fn_call_intro_fine">Shelter не нашёл ничего, что мешает приложению %1$s звонить. Но кое-что полезно знать.</string>
+    <plurals name="fn_call_intro_problems">
+        <item quantity="one">%2$d проблема мешает приложению %1$s нормально звонить. Нажмите на неё, чтобы исправить.</item>
+        <item quantity="few">%2$d проблемы мешают приложению %1$s нормально звонить. Нажмите на любую, чтобы исправить.</item>
+        <item quantity="many">%2$d проблем мешают приложению %1$s нормально звонить. Нажмите на любую, чтобы исправить.</item>
+        <item quantity="other">%2$d проблемы мешают приложению %1$s нормально звонить. Нажмите на любую, чтобы исправить.</item>
+    </plurals>
+    <string name="fn_call_bad">Проблемы</string>
+    <string name="fn_call_warn">Стоит проверить</string>
+    <string name="fn_call_ok">В порядке</string>
+    <string name="fn_call_info">Полезно знать</string>
+    <string name="fn_call_more">Ещё</string>
+    <string name="fn_call_again">Проверить снова</string>
+    <string name="fn_call_again_desc">После изменений или тестового звонка</string>
+    <string name="fn_call_fixed">Готово</string>
+    <string name="fn_call_needs_shizuku">Для этого нужен Shizuku: запущенный и с разрешением для Shelter.</string>
+    <string name="fn_call_manual_title">Измените это в настройках приложения</string>
+    <string name="fn_call_manual_desc">Без Shizuku Shelter не может изменить это сам. На следующем экране (страница приложения в рабочем профиле) откройте настройки батареи и выберите «Без ограничений» или разрешите «Поверх других приложений».</string>
+
+    <string name="fn_chk_frozen_ok">Не заморожено</string>
+    <string name="fn_chk_frozen_bad">Приложение заморожено</string>
+    <string name="fn_chk_frozen_bad_desc">Замороженное приложение не может принимать звонки. Нажмите, чтобы разморозить.</string>
+    <string name="fn_chk_paused_ok">Не приостановлено</string>
+    <string name="fn_chk_paused_bad">Приложение приостановлено</string>
+    <string name="fn_chk_paused_bad_desc">Приостановленное приложение не может звонить. Нажмите, чтобы возобновить.</string>
+    <string name="fn_chk_muted_ok">Не заглушено в Shelter</string>
+    <string name="fn_chk_muted_bad">Заглушено в Shelter</string>
+    <string name="fn_chk_muted_bad_desc">Его уведомления, включая звонки, удаляются сразу при получении. Нажмите, чтобы больше не заглушать.</string>
+    <string name="fn_chk_digest">В сводке уведомлений</string>
+    <string name="fn_chk_digest_desc">Звонки никогда не ждут сводки, а остальные уведомления — ждут.</string>
+    <string name="fn_chk_notif_ok">Уведомления разрешены</string>
+    <string name="fn_chk_notif_bad">Уведомления запрещены</string>
+    <string name="fn_chk_notif_bad_desc">Без них приложение вообще не сможет звонить. Нажмите, чтобы разрешить.</string>
+    <string name="fn_chk_fsi_ok">Может показывать экран вызова</string>
+    <string name="fn_chk_fsi_ok_desc">Звонки могут занимать весь экран, даже на заблокированном телефоне</string>
+    <string name="fn_chk_fsi_bad">Не может показывать экран вызова</string>
+    <string name="fn_chk_fsi_bad_desc">Звонки видны только как маленькое уведомление. Нажмите, чтобы разрешить ему полноэкранные уведомления.</string>
+    <string name="fn_chk_fsi_none">Не просит экран вызова</string>
+    <string name="fn_chk_fsi_none_desc">Это приложение показывает звонки по-своему.</string>
+    <string name="fn_chk_channel_never">Звонков пока не было</string>
+    <string name="fn_chk_channel_never_desc">Попросите кого-нибудь позвонить вам через это приложение и проверьте снова: тогда Shelter увидит, как приходят его звонки.</string>
+    <string name="fn_chk_channel_seen">Звонок замечен</string>
+    <string name="fn_chk_channel_seen_desc">Shelter заметил звонок %1$s; этот телефон не сообщает, как настроен его канал.</string>
+    <string name="fn_chk_channel_ok">Последний звонок мог всплыть и прозвенеть</string>
+    <string name="fn_chk_channel_ok_desc">Звонок (%2$s) пришёл по каналу «%1$s» с достаточно высокой важностью.</string>
+    <string name="fn_chk_channel_low">Звонки не могут всплывать</string>
+    <string name="fn_chk_channel_low_desc">Последний звонок пришёл по каналу «%1$s» со слишком низкой важностью: он не может всплыть или показать экран вызова. Нажмите, откройте этот канал и выберите «Всплывающее окно» или «Срочно».</string>
+    <string name="fn_chk_channel_off">Канал звонков выключен</string>
+    <string name="fn_chk_channel_off_desc">Последний звонок пришёл по каналу «%1$s», а он выключен. Нажмите и включите его.</string>
+    <string name="fn_chk_background_bad">Ограничено в фоне</string>
+    <string name="fn_chk_background_bad_desc">Android останавливает приложение, когда его нет на экране, поэтому звонки не приходят. Нажмите, чтобы снять ограничение.</string>
+    <string name="fn_chk_battery_ok">Без оптимизации батареи</string>
+    <string name="fn_chk_battery_warn">Оптимизация батареи включена</string>
+    <string name="fn_chk_battery_warn_desc">Звонки могут опаздывать, пока телефон спит. Нажмите, найдите приложение в списке рабочего профиля и выберите «Не экономить».</string>
+    <string name="fn_chk_overlay_ok">Может появляться поверх других приложений</string>
+    <string name="fn_chk_overlay_warn">Не может появляться поверх других приложений</string>
+    <string name="fn_chk_overlay_warn_desc">Некоторым мессенджерам это нужно для экрана вызова. Нажмите, чтобы разрешить.</string>
+    <string name="fn_chk_ringer_ok">Звонок телефона включён</string>
+    <string name="fn_chk_ringer_vibrate">Телефон в режиме вибрации</string>
+    <string name="fn_chk_ringer_silent">Телефон в беззвучном режиме</string>
+    <string name="fn_chk_ringer_desc">Звонки не будут звенеть вслух. Нажмите, чтобы открыть настройки звука.</string>
+    <string name="fn_chk_dnd_ok">Режим «Не беспокоить» выключен</string>
+    <string name="fn_chk_dnd_on">Режим «Не беспокоить» включён</string>
+    <string name="fn_chk_dnd_on_desc">Звонки рабочих приложений могут не звучать, если приложение не в исключениях. Нажмите, чтобы открыть настройки.</string>
+    <string name="fn_chk_maker">Правила батареи от %1$s</string>
+    <string name="fn_chk_maker_desc">Производители телефонов добавляют свои правила для батареи, о которых Android не может сообщить. Нажмите, чтобы увидеть шаги для вашего телефона.</string>
+
+    <!-- Рабочий звук -->
+    <string name="fn_sound">Рабочий звук</string>
+    <string name="fn_sound_notification">Рабочий звук уведомлений</string>
+    <string name="fn_sound_ringtone">Рабочая мелодия звонка</string>
+    <string name="fn_sound_loading">…</string>
+    <string name="fn_sound_silent">Без звука</string>
+    <string name="fn_sound_personal">Как в личном профиле (%1$s)</string>
+    <string name="fn_sound_not_taken">Android не применил этот звук к рабочему профилю. Если рабочий профиль использует звуки личного, сначала выключите «Использовать звуки личного профиля» в настройках звука телефона, затем попробуйте снова.</string>
+    <string name="fn_sound_not_kept">Теперь у рабочего профиля свои звуки. Эти не удалось оставить как в личном профиле, потому что это файлы личного профиля: %1$s. Выберите их здесь, если слышите не тот звук.</string>
+    <string name="fn_sound_name_notification">звук уведомлений</string>
+    <string name="fn_sound_name_ringtone">мелодия звонка</string>
+    <string name="fn_sound_name_alarm">звук будильника</string>
+    <string name="fn_sound_follows">Звуки как в личном профиле</string>
+    <string name="fn_sound_system">Настройки звука телефона</string>
+    <string name="fn_sound_system_desc">На некоторых телефонах там есть «Звуки рабочего профиля»</string>
+    <string name="fn_sound_desc">Сразу слышно, из какого профиля сообщение: рабочие приложения со звуком по умолчанию будут играть этот. Если рабочий профиль использует звуки личного, сначала выключите «Использовать звуки личного профиля» в настройках звука телефона: некоторые телефоны не выключают это сами.</string>
+    <string name="fn_sound_permission">Чтобы менять звуки рабочего профиля, рабочему Shelter нужно разрешение «Изменение системных настроек». Разрешите его на следующем экране (Shelter с пометкой рабочего профиля), затем вернитесь и выберите звук.</string>
+    <string name="fn_sound_no_permission">Чтобы менять звуки рабочего профиля, Shelter нужно разрешение «Изменение системных настроек» в рабочем профиле.</string>
+
+    <!-- Рабочее медиа -->
+    <string name="fn_media">Управление рабочим медиа</string>
+    <string name="fn_media_on">Показывать рабочую музыку в личных плеерах</string>
+    <string name="fn_media_on_desc">Музыка, подкасты и видео из рабочих приложений появляются в медиаплеере телефона (быстрые настройки, экран блокировки), медиавиджете лаунчера и других плеерах личного профиля, с кнопками воспроизведения, паузы и перемотки.</string>
+    <string name="fn_media_channel">Рабочее медиа</string>
+    <string name="fn_media_channel_desc">Что играет в рабочих приложениях, с кнопками</string>
+    <string name="fn_media_play">Воспроизвести</string>
+    <string name="fn_media_pause">Пауза</string>
+    <string name="fn_media_next">Далее</string>
+    <string name="fn_media_previous">Назад</string>
+
+    <!-- Простой вид: короткие тексты страницы «Уведомления» и проверки звонков -->
+    <string name="notif_lead">Выберите, какие рабочие уведомления до вас дойдут и когда.</string>
+    <string name="notif_status_watch_on">Часы: вкл.</string>
+    <string name="notif_status_watch_off">Часы: выкл.</string>
+    <plurals name="notif_status_muted">
+        <item quantity="one">%d без звука</item>
+        <item quantity="few">%d без звука</item>
+        <item quantity="many">%d без звука</item>
+        <item quantity="other">%d без звука</item>
+    </plurals>
+    <string name="notif_relay_short">На часы и в машину</string>
+    <string name="notif_relay_desc_short">Их увидят часы и машина; нажатие открывает рабочее приложение</string>
+    <string name="fn_replies_desc_short">У чатов кнопка «Ответить», а ответ отправит рабочее приложение</string>
+    <plurals name="notif_history_status_n">
+        <item quantity="one">Сохранено: %d</item>
+        <item quantity="few">Сохранено: %d</item>
+        <item quantity="many">Сохранено: %d</item>
+        <item quantity="other">Сохранено: %d</item>
+    </plurals>
+    <string name="fn_break_status_none">Пока никого</string>
+    <plurals name="fn_break_status_n">
+        <item quantity="one">%d имя или слово</item>
+        <item quantity="few">%d имени или слова</item>
+        <item quantity="many">%d имён или слов</item>
+        <item quantity="other">%d имени или слова</item>
+    </plurals>
+    <string name="fn_digest_on_short">Доставлять разом</string>
+    <string name="fn_digest_on_desc_short">Убираются и приходят все вместе в %1$s</string>
+    <string name="fn_digest_silent_desc_short">Чтобы его уведомления молчали до доставки сводки</string>
+    <string name="fn_away_groups_desc_short">Выкл.: ответ получают только чаты с одним человеком</string>
+    <string name="fn_media_on_short">Рабочая музыка в личных плеерах</string>
+    <string name="fn_media_on_desc_short">Пуск, пауза и перемотка с экрана блокировки и быстрых настроек</string>
+
+    <!-- Проверка звонков -->
+    <string name="fn_call_lead">Проверяет, могут ли звонить рабочие приложения.</string>
+    <string name="fn_call_hero_again">Ещё раз</string>
+    <string name="fn_call_status_fine">%1$s: звонкам ничего не мешает</string>
+    <string name="fn_call_status_failed">Проверка не сработала</string>
+    <plurals name="fn_call_status_problems">
+        <item quantity="one">%1$s: %2$d проблема</item>
+        <item quantity="few">%1$s: %2$d проблемы</item>
+        <item quantity="many">%1$s: %2$d проблем</item>
+        <item quantity="other">%1$s: %2$d проблемы</item>
+    </plurals>
+    <plurals name="fn_call_status_ok_n">
+        <item quantity="one">%d проверка пройдена</item>
+        <item quantity="few">%d проверки пройдены</item>
+        <item quantity="many">%d проверок пройдено</item>
+        <item quantity="other">%d проверки пройдено</item>
+    </plurals>
+</resources>

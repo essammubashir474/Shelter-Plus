@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: короткие тексты страниц «Режимы», «Фокус», «Ненадёжные приложения», разрешения,
+     трекеры, «Два аккаунта» и «Файлы» -->
+<resources>
+    <!-- ==== Режимы ==== -->
+    <string name="modes_lead">Наборы рабочих приложений, которые включаются вместе, например «Работа» или «Выходные».</string>
+    <string name="modes_status_now">Сейчас: %1$s</string>
+    <string name="modes_status_none">Режим не включён</string>
+    <string name="modes_hero_switch">Сменить</string>
+    <string name="modes_on_now">Включён сейчас</string>
+    <string name="modes_none_tile">Без режима</string>
+    <string name="modes_current_desc_short">Сменить режим или выбрать «Без режима»</string>
+    <string name="modes_private_space_short">Режимы или личное пространство?</string>
+    <string name="modes_delete_title">Удалить режим «%1$s»?</string>
+    <string name="modes_delete_body">Его приложения останутся в нынешнем состоянии.</string>
+    <string name="modes_preset_other_tile">Другой…</string>
+    <string name="modes_kids_on_short">Детский режим</string>
+
+    <!-- ==== Фокус и экранное время ==== -->
+    <string name="focus_lead">Меньше времени в приложениях, которые затягивают.</string>
+    <string name="focus_status_until">Фокус до %1$s</string>
+    <string name="focus_hero_stop">Остановить</string>
+    <string name="focus_hero_start">Начать фокус</string>
+    <plurals name="focus_status_limits">
+        <item quantity="one">%d приложение с дневным лимитом</item>
+        <item quantity="few">%d приложения с дневным лимитом</item>
+        <item quantity="many">%d приложений с дневным лимитом</item>
+        <item quantity="other">%d приложения с дневным лимитом</item>
+    </plurals>
+    <string name="focus_status_none">Нет сеанса фокусировки</string>
+    <string name="focus_session_stop_desc_short">Завершает его сейчас и возвращает ваши приложения</string>
+    <string name="focus_limit_state">Сегодня использовано %2$s из %1$s</string>
+    <string name="focus_limit_state_extra">Использовано %2$s из %1$s · дополнительно %3$s</string>
+    <string name="focus_limit_state_out">Лимит на сегодня исчерпан · пауза до полуночи</string>
+    <plurals name="focus_opens_state">
+        <item quantity="one">Сегодня запусков: %1$d из %2$d</item>
+        <item quantity="few">Сегодня запусков: %1$d из %2$d</item>
+        <item quantity="many">Сегодня запусков: %1$d из %2$d</item>
+        <item quantity="other">Сегодня запусков: %1$d из %2$d</item>
+    </plurals>
+    <plurals name="focus_opens_state_extra">
+        <item quantity="one">Запусков: %1$d из %2$d · дополнительно %3$d</item>
+        <item quantity="few">Запусков: %1$d из %2$d · дополнительно %3$d</item>
+        <item quantity="many">Запусков: %1$d из %2$d · дополнительно %3$d</item>
+        <item quantity="other">Запусков: %1$d из %2$d · дополнительно %3$d</item>
+    </plurals>
+    <string name="focus_opens_state_out">Запуски на сегодня закончились · пауза до полуночи</string>
+    <plurals name="focus_opens_status">
+        <item quantity="one">%d приложение с лимитом запусков</item>
+        <item quantity="few">%d приложения с лимитом запусков</item>
+        <item quantity="many">%d приложений с лимитом запусков</item>
+        <item quantity="other">%d приложения с лимитом запусков</item>
+    </plurals>
+    <string name="focus_bed_status">Каждую ночь %1$s–%2$s</string>
+    <string name="focus_bedtime_times_short">Время заморозки и разморозки</string>
+    <string name="focus_calendar_mode_short">Режим на время встреч</string>
+    <string name="life_p_short">Личные приложения</string>
+    <string name="life_p_usage_desc_short">Нужен, чтобы считать время в личных приложениях</string>
+    <string name="focus_back_status">Время по приложениям, отчёт за неделю, очистка</string>
+
+    <!-- ==== Ненадёжные приложения (карантин) ==== -->
+    <string name="quarantine_lead">Отгородите нужное приложение от ваших контактов, фото и местоположения.</string>
+    <plurals name="quarantine_status_n">
+        <item quantity="one">%d приложение в карантине</item>
+        <item quantity="few">%d приложения в карантине</item>
+        <item quantity="many">%d приложений в карантине</item>
+        <item quantity="other">%d приложения в карантине</item>
+    </plurals>
+    <string name="quarantine_status_none">В карантине пока нет приложений</string>
+    <string name="quarantine_hero_add">Добавить</string>
+    <string name="quarantine_app_short">Отгорожено</string>
+    <string name="quarantine_add_desc_short">Запрещает его разрешения и замораживает при выходе из него</string>
+    <string name="quarantine_fg_net_short">Интернет только в приложении</string>
+    <string name="quarantine_incognito_short">Стирать данные после выхода</string>
+    <string name="quarantine_disposable_keep_tile">Без срока</string>
+    <string name="policy_block_outgoing_calls_short">Запретить исходящие звонки</string>
+    <string name="quarantine_strict_desc_short">Новые приложения: без камеры, микрофона, местоположения, контактов</string>
+    <string name="quarantine_strip_location_desc_short">Из фото для рабочих и личных приложений удаляется местоположение</string>
+    <plurals name="quarantine_switches_status">
+        <item quantity="one">Строгий старт · запрещено: %d</item>
+        <item quantity="few">Строгий старт · запрещено: %d</item>
+        <item quantity="many">Строгий старт · запрещено: %d</item>
+        <item quantity="other">Строгий старт · запрещено: %d</item>
+    </plurals>
+    <plurals name="quarantine_walls_status">
+        <item quantity="one">%d приложение отгорожено</item>
+        <item quantity="few">%d приложения отгорожены</item>
+        <item quantity="many">%d приложений отгорожено</item>
+        <item quantity="other">%d приложения отгорожено</item>
+    </plurals>
+    <string name="quarantine_link_camera">Камера и местоположение</string>
+    <string name="quarantine_link_camera_desc">Их переключатели — в «Настройках рабочего профиля»</string>
+
+    <!-- ==== Что могут использовать рабочие приложения (разрешения) ==== -->
+    <string name="permissions_lead">Что доступно каждому рабочему приложению. Нажмите на него, чтобы что-то запретить.</string>
+    <plurals name="permissions_status_n">
+        <item quantity="one">%d рабочее приложение</item>
+        <item quantity="few">%d рабочих приложения</item>
+        <item quantity="many">%d рабочих приложений</item>
+        <item quantity="other">%d рабочего приложения</item>
+    </plurals>
+
+    <!-- ==== Трекеры в рабочих приложениях ==== -->
+    <string name="trackers_lead">Рекламный и аналитический код, найденный в ваших рабочих приложениях.</string>
+    <plurals name="trackers_status_apps">
+        <item quantity="one">Трекеры есть в %d приложении</item>
+        <item quantity="few">Трекеры есть в %d приложениях</item>
+        <item quantity="many">Трекеры есть в %d приложениях</item>
+        <item quantity="other">Трекеры есть в %d приложения</item>
+    </plurals>
+    <string name="trackers_status_none">Известных трекеров не найдено</string>
+    <string name="trackers_do_internet_desc">Отключает ему интернет, пока оно в фоне</string>
+    <string name="trackers_do_filter">Блокировать рекламу и трекеры</string>
+    <string name="trackers_do_filter_desc">Рабочие приложения не достучатся до серверов рекламы и трекеров</string>
+
+    <!-- ==== Два аккаунта ==== -->
+    <string name="dual_lead">Второй аккаунт в приложении, например второй WhatsApp.</string>
+    <string name="dual_status_ready">%1$s в рабочем профиле</string>
+    <string name="dual_status_none">Пока не настроено</string>
+    <string name="dual_hero_copy">Копия WhatsApp</string>
+    <string name="dual_whatsapp_status_missing">На этом телефоне нет WhatsApp</string>
+    <string name="dual_step_clone_short">Скопировать %1$s в профиль</string>
+    <string name="dual_step_done_short">%1$s в рабочем профиле</string>
+    <string name="dual_step_verify_short">Подтвердить второй номер</string>
+    <string name="dual_step_notify_short">Разрешить уведомления</string>
+    <string name="dual_step_clone_desc_short">Копирует его в рабочий профиль. Личная копия остаётся как есть.</string>
+    <string name="dual_step_verify_desc_short">Введите код от WhatsApp или дайте Shelter скопировать его за вас</string>
+    <string name="dual_step_notify_desc_short">Разрешите их, когда оно спросит, чтобы сообщения приходили вовремя</string>
+    <string name="dual_code_relay_desc_short">Кнопка «Копировать», когда код приходит в личные приложения</string>
+    <plurals name="dual_sets_status_n">
+        <item quantity="one">Можно добавить %d приложение</item>
+        <item quantity="few">Можно добавить %d приложения</item>
+        <item quantity="many">Можно добавить %d приложений</item>
+        <item quantity="other">Можно добавить %d приложения</item>
+    </plurals>
+    <plurals name="dual_labels_status_n">
+        <item quantity="one">%d копия с названием</item>
+        <item quantity="few">%d копии с названием</item>
+        <item quantity="many">%d копий с названием</item>
+        <item quantity="other">%d копии с названием</item>
+    </plurals>
+    <plurals name="dual_sim_status_n">
+        <item quantity="one">%d приложение просит отправить SMS</item>
+        <item quantity="few">%d приложения просят отправить SMS</item>
+        <item quantity="many">%d приложений просят отправить SMS</item>
+        <item quantity="other">%d приложения просят отправить SMS</item>
+    </plurals>
+    <string name="dual_link_shortcut">Ярлык со своим названием</string>
+    <string name="dual_link_shortcut_desc">Значок рабочей копии на главном экране с выбранным вами названием</string>
+    <string name="dual_link_contacts">Контакты для второго WhatsApp</string>
+    <string name="dual_link_contacts_desc">Выберите, кого будет видеть рабочая копия</string>
+    <string name="dual_link_keep">Не останавливать</string>
+    <string name="dual_link_keep_desc">Чтобы Android не останавливал рабочую копию в фоне</string>
+    <string name="life_sim_links_short">SMS через личные «Сообщения»</string>
+    <string name="life_sim_links_desc_short">Их SMS открываются в личных «Сообщениях» и уходят с SIM-карты</string>
+    <string name="life_number_guide_desc_short">Где взять номер для второго аккаунта</string>
+
+    <!-- ==== Файлы ==== -->
+    <string name="files_move_status">Копировать или перемещать папки разом</string>
+    <string name="files_copy_many_short">Копия папок в рабочий профиль</string>
+    <string name="files_move_many_short">Перенос папок в рабочий профиль</string>
+    <string name="files_nomedia_short">Скрыть копии из галереи</string>
+    <string name="files_downloads_shortcut_short">Ярлык рабочих загрузок</string>
+    <string name="files_copy_many_desc_short">Папки выбираются по одной; в рабочем профиле путь сохраняется</string>
+    <string name="files_move_many_desc_short">Как копирование, но оригиналы удаляются после копирования</string>
+    <string name="files_nomedia_desc_short">Галереи в рабочем профиле не показывают скопированные папки</string>
+    <string name="files_link_sharing_desc">Отправка между профилями, «Перенос файлов», копирование папки</string>
+    <string name="files_link_rescue">Скопировать все рабочие файлы</string>
+    <string name="files_link_rescue_desc">Фото, загрузки и другие файлы — в ваше личное хранилище</string>
+</resources>

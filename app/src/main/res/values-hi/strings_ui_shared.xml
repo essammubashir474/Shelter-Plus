@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- पेज के आखिर में समेटे हुए सेक्शन की सूची -->
+    <string name="plus_more_here">इस पेज पर और</string>
+    <string name="plus_show_everything">इस पेज पर सब कुछ दिखाएं</string>
+
+    <!-- पेज के ऊपर वाला कार्ड -->
+    <string name="plus_learn_more">और जानें</string>
+    <string name="plus_about_section">%1$s के बारे में</string>
+
+    <!-- पेज के मेन्यू में "इस पेज को ऑटोमेट करें" -->
+    <string name="plus_automate">इस पेज को ऑटोमेट करें</string>
+    <string name="plus_automate_intro">MacroDroid जैसे ऐप ये कमांड चला सकते हैं। कॉपी करने के लिए किसी एक पर टैप करें।</string>
+    <string name="plus_automate_recipes">नुस्खे देखें</string>
+    <string name="plus_copied">कॉपी हो गया</string>
+
+    <!-- सेक्शन की स्थिति -->
+    <string name="plus_on">चालू</string>
+    <string name="plus_off">बंद</string>
+    <string name="plus_n_of_m_on">%2$d में से %1$d चालू</string>
+    <string name="plus_not_on_phone">इस फ़ोन पर नहीं</string>
+    <string name="plus_needs_shizuku">Shizuku चाहिए</string>
+    <string name="plus_needs_android">Android %1$s चाहिए</string>
+
+    <!-- गायब अनुमति वाली लाइनें -->
+    <string name="plus_needs_usage_title">यूसेज ऐक्सेस दें</string>
+    <string name="plus_needs_usage_why">ताकि Shelter देख सके कि कौन-सा ऐप खुला है</string>
+    <string name="plus_needs_notif_title">सूचना ऐक्सेस दें</string>
+    <string name="plus_needs_notif_why">ताकि Shelter वर्क सूचनाएं पढ़ सके</string>
+    <string name="plus_needs_lock_title">वर्क ऐप को अपना PIN दें</string>
+    <string name="plus_needs_lock_why">लॉक वाली सुविधाओं के लिए अलग वर्क PIN चाहिए</string>
+    <string name="plus_needs_filter_title">विज्ञापन फ़िल्टर चालू करें</string>
+    <string name="plus_needs_filter_why">ये सेटिंग विज्ञापन फ़िल्टर के ज़रिए काम करती हैं</string>
+
+    <!-- कई पेजों पर इस्तेमाल होने वाले छोटे शब्द -->
+    <string name="plus_done">हो गया</string>
+    <string name="plus_optional">वैकल्पिक</string>
+    <string name="plus_next_step">अगला कदम</string>
+    <string name="plus_not_now">अभी नहीं</string>
+    <string name="plus_needs_fix">ठीक करना है</string>
+    <string name="plus_selected">चुना गया</string>
+    <string name="plus_step_left">%2$d में से %1$d हो गए</string>
+    <string name="plus_work_unreachable_short">वर्क प्रोफ़ाइल तक पहुंच नहीं हो रही</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="one">सभी दिखाएं (%d)</item>
+        <item quantity="other">सभी दिखाएं (%d)</item>
+    </plurals>
+
+    <string name="search_crumb">%1$s › %2$s</string>
+</resources>

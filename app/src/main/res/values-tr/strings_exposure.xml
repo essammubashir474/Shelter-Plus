@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profilin içine kim bakabilir (plus/FeatExposure.java, ui/ExposurePage.java) -->
+<resources>
+    <string name="exposure_intro">İş profili uygulamalarını duvarla ayırır, ama kişisel taraftaki uygulamalar yine de içeri bakabilir: erişilebilirlik, bildirim erişimi, klavye, ekran paylaşımı ve asistan üzerinden. Buradaki ayarlar bu açıkları kapatır ya da en azından gösterir.</string>
+
+    <!-- Ortak kelimeler -->
+    <string name="exposure_switch_on">Aç</string>
+    <string name="exposure_switch_off">Kapat</string>
+    <string name="exposure_close">Kapat</string>
+    <string name="exposure_open_settings">Ayarları aç</string>
+    <string name="exposure_open_app_info">Uygulama bilgilerini aç</string>
+    <string name="exposure_no_settings">Bu telefonda böyle bir ayar ekranı yok.</string>
+    <string name="exposure_needs_android">Android %1$s veya üstü gerekli</string>
+    <string name="exposure_yes">evet</string>
+    <string name="exposure_no">hayır</string>
+    <string name="exposure_some">bazı uygulamalar</string>
+    <string name="exposure_on">Açık</string>
+    <string name="exposure_off">Kapalı</string>
+    <string name="exposure_none_word">yok</string>
+
+    <!-- Dolandırıcılık kalkanı -->
+    <string name="exposure_scam">Dolandırıcılık kalkanı</string>
+    <string name="exposure_scam_switch">Bankacılık uygulamaları için dolandırıcılık kalkanı</string>
+    <string name="exposure_scam_switch_desc">Ekran paylaşımında iş uygulamaları siyah görünür, uygulama mağazası dışından yükleme yapılamaz ve bir ekran paylaşım uygulaması belirince alarm çalar.</string>
+    <string name="exposure_scam_on_title">Kalkan ne yapsın?</string>
+    <string name="exposure_scam_opt_unknown">İş profilinde uygulama mağazası dışından yüklemeleri engelle</string>
+    <string name="exposure_scam_opt_alarm">Bir ekran paylaşım veya uzaktan erişim uygulaması belirince alarm ver</string>
+    <string name="exposure_scam_opt_a11y">Erişilebilirliği kilitle: tüm telefonda yeni erişilebilirlik hizmeti açılamasın</string>
+    <string name="exposure_scam_opt_protection">Android iş uygulamalarını dolandırıcılığa karşı tarasın (telefon destekliyorsa)</string>
+    <string name="exposure_scam_off_title">Dolandırıcılık kalkanı kapatılsın mı?</string>
+    <string name="exposure_scam_off_desc">Ekran paylaşımı iş uygulamalarını yeniden görür ve kalkanın açtığı diğer her şey eski haline döner. Kendi açtığınız ayarlar olduğu gibi kalır.</string>
+    <string name="exposure_scam_partly">Kalkan açık, ama her parçası çalışmadı:\n%1$s</string>
+    <string name="exposure_scam_note">Banka ve ödeme uygulamalarınızı iş profilinde tutun. Telefonda biri sizden bir uygulama yüklemenizi veya ekranınızı paylaşmanızı isterse telefonu kapatın: bankalar bunu asla istemez. Kalkan açıkken iş uygulamalarının ekran görüntüsü alınamaz.</string>
+    <string name="exposure_banking">Bankacılık uygulamaları</string>
+    <string name="exposure_banking_desc">İş profilinde tuttuğunuz banka ve ödeme uygulamalarını seçin</string>
+    <string name="exposure_banking_freeze">Bankacılık uygulamalarını şimdi dondur</string>
+    <string name="exposure_banking_freeze_desc">Biri ekranınızı görürken sizi bankanızı açmaya zorladığı an için</string>
+    <string name="exposure_banking_frozen">Dondurulan bankacılık uygulamaları: %1$d</string>
+    <string name="exposure_banking_none">Henüz bankacılık uygulaması seçilmedi.</string>
+
+    <!-- Görünürlük kontrolü -->
+    <string name="exposure_check">Görünürlük kontrolü</string>
+    <string name="exposure_check_open">Kim içeri bakabilir</string>
+    <string name="exposure_check_none">Kişisel taraftan, sistem dışında hiçbir uygulama içeri bakamıyor</string>
+    <plurals name="exposure_check_some">
+        <item quantity="one">Kişisel tarafta %d uygulama içeri bakabiliyor. Görmek için dokunun.</item>
+        <item quantity="other">Kişisel tarafta %d uygulama içeri bakabiliyor. Görmek için dokunun.</item>
+    </plurals>
+    <string name="exposure_check_intro">Kişisel tarafta iş uygulamalarının içine bakabilen her şey ve iş profilinin izin verdikleri. Ayrıntılar ve kapatma yolu için bir satıra dokunun.</string>
+    <string name="exposure_check_personal">Kişisel taraftaki uygulamalar</string>
+    <string name="exposure_check_work">İş profilinin izin verdikleri</string>
+    <string name="exposure_check_note">Takip yazılımları ve uzaktan izleme uygulamaları tam olarak bu kapıları kullanır. Bir şeyi kendiniz kurmadıysanız kapatın; ama biri bunu fark edebilecekse önce güvenlik planını okuyun.</string>
+    <string name="exposure_door_none">Yok</string>
+    <string name="exposure_door_only_system">Yalnızca sistemin kendi hizmetleri: %1$s</string>
+    <string name="exposure_door_system">sistem</string>
+    <string name="exposure_door_no_icon">ana ekranda simgesi yok</string>
+    <string name="exposure_door_invisible">diğer uygulamalardan gizli</string>
+    <string name="exposure_door_a11y">Erişilebilirlik hizmetleri</string>
+    <string name="exposure_door_a11y_what">Bunlar ekrandaki her şeyi görür ve sizin yerinize dokunabilir, iş uygulamalarında da. Ekran okuyucuların buna ihtiyacı vardır; casus yazılımların ve bankacılık truva atlarının da.</string>
+    <string name="exposure_door_listeners">Bildirim erişimi</string>
+    <string name="exposure_door_listeners_what_open">Bunlar her bildirimin metnini okur. Şu anda iş bildirimlerini de okuyabilirler.</string>
+    <string name="exposure_door_listeners_what_closed">Bunlar her kişisel bildirimin metnini okur. İş bildirimleri onlardan uzak tutulur (izin verdiğiniz uygulamalar hariç).</string>
+    <string name="exposure_fix_listeners">İş bildirimlerini onlardan uzak tut</string>
+    <string name="exposure_fix_listeners_desc">Bildirim erişimi olan kişisel uygulamalar artık iş bildirimlerini görmez</string>
+    <string name="exposure_door_admins">Cihaz yöneticisi uygulamaları</string>
+    <string name="exposure_door_admins_what">Bunlar telefonu kilitleyebilir, başarısız kilit açma denemelerini görebilir ve kaldırılmayı reddedebilir. Cihazımı Bul bunu kullanır; casus yazılımlar da.</string>
+    <string name="exposure_door_keyboards">Kişisel klavyeler</string>
+    <string name="exposure_door_keyboards_what">Bir klavye, onunla yazdığınız her şeyi görür. İş uygulamaları iş profilinin kendi klavyesini kullanır.</string>
+    <string name="exposure_door_remote_app">Ekran paylaşım uygulaması: %1$s</string>
+    <string name="exposure_door_remote_desc">Başka birinin bu telefonu görmesini veya kontrol etmesini sağlar. Kullanmıyorsanız kaldırmak için dokunun.</string>
+    <string name="exposure_door_stalker_app">Bilinen takip yazılımı: %1$s</string>
+    <string name="exposure_stalker_advice">Bu uygulama herkese açık takip yazılımı listesinde. Biri bu telefonu onunla izliyor olabilir.\n\nOnu kaldırmak, yükleyen kişiyi uyarabilir. Tehlikede olabilirseniz kaldırmadan önce bir destek hizmetiyle konuşun ve bu arada özel şeylerinizi iş profilinde tutun.</string>
+    <string name="exposure_personal_kb">Kişisel klavyeniz</string>
+    <string name="exposure_screen_block">Ekran paylaşımında iş uygulamaları siyah görünsün</string>
+    <string name="exposure_screen_block_desc">Ekran paylaşımı, ekran kaydı ve ekran görüntüleri iş uygulamalarını yakalayamaz.</string>
+    <string name="exposure_widgets">Kişisel ana ekranda iş widget\'ları</string>
+    <string name="exposure_widgets_some">Şunlara izin verildi: %1$s</string>
+    <string name="exposure_calendar">Kişisel uygulamalarda iş takvimi</string>
+    <string name="exposure_calendar_none">Kişisel takvim uygulamaları iş etkinliklerini gösteremez</string>
+    <string name="exposure_calendar_shared">Kişisel takvim uygulamaları iş etkinliklerini gösterebilir</string>
+    <string name="exposure_calendar_hide">Gizle</string>
+    <string name="exposure_calendar_hide_desc">Hiçbir kişisel uygulama iş takviminin etkinliklerini gösteremeyecek.</string>
+    <string name="exposure_contacts_state">Kişisel uygulamalardan aranabilir: %1$s. Gelen aramalarda adlar: %2$s. Araçla paylaşılıyor: %3$s.</string>
+    <string name="exposure_connected">Bağlı iş ve kişisel uygulamalar</string>
+    <string name="exposure_connected_none">Hiçbir uygulama profiller arasında bağlantı kuramaz</string>
+
+    <!-- Casus yazılım ve uzaktan erişim uyarısı -->
+    <string name="exposure_alert">Casus yazılım ve uzaktan erişim uyarısı</string>
+    <string name="exposure_alert_switch">Beni uyar</string>
+    <string name="exposure_alert_switch_desc">Bir uygulama erişilebilirlik, bildirim erişimi veya cihaz yöneticisi hakları aldığında ya da klavye olduğunda, bir ekran paylaşım uygulaması veya bilinen bir takip yazılımı yüklendiğinde size haber verir.</string>
+    <string name="exposure_check_now">Şimdi kontrol et</string>
+    <string name="exposure_last_check">Son kontrol: %1$s</string>
+    <string name="exposure_never_checked">Henüz kontrol edilmedi</string>
+    <string name="exposure_checking">Kontrol ediliyor…</string>
+    <string name="exposure_nothing_new">Son kontrolden beri yeni bir şey yok.</string>
+    <string name="exposure_new_found">Son kontrolden beri yeni: %1$s. Ayrıntılar için \"Kim içeri bakabilir\" sayfasını açın.</string>
+    <string name="exposure_stalker">Takip yazılımı listesiyle karşılaştır</string>
+    <string name="exposure_stalker_desc">Uygulamalarınızı herkese açık bir takip yazılımı listesiyle karşılaştırır (github.com\'dan indirilir)</string>
+    <string name="exposure_stalker_updated">İndirilme: %2$s, kayıt sayısı: %1$d. Yeniden indirip kontrol etmek için dokunun.</string>
+    <string name="exposure_stalker_confirm">Shelter, Echap derneğinin herkese açık listesini github.com\'dan indirir ve bu telefondaki uygulamalarla adlarına ve imza sertifikalarına göre karşılaştırır. Telefonunuz hakkında hiçbir şey gönderilmez. Liste saklanır; böylece uyarı onu daha sonra internete çıkmadan kullanabilir.</string>
+    <string name="exposure_stalker_go">İndir ve kontrol et</string>
+    <string name="exposure_stalker_running">Liste indiriliyor ve uygulamalarınız kontrol ediliyor…</string>
+    <string name="exposure_stalker_clean">Uygulamalarınızın hiçbiri takip yazılımı listesinde değil. Karşılaştırılan kayıt: %1$d.</string>
+    <string name="exposure_stalker_found">Takip yazılımı listesinde: %1$s.\n\nKaldırmak, yükleyen kişiyi uyarabilir. Tehlikede olabilirseniz önce bir destek hizmetiyle konuşun.</string>
+    <string name="exposure_list_failed">Liste indirilemedi: %1$s</string>
+    <string name="exposure_events">Bulunanları otomasyon uygulamalarına bildir</string>
+    <string name="exposure_events_desc">MacroDroid gibi otomasyon uygulamaları her yeni bulgunun adını içeren bir olay alır; takip yazılımı bulgularının adlarını ise sorduklarında alır. Kapalıyken yalnızca kaç tane bulunduğunu öğrenirler.</string>
+    <string name="exposure_events_confirm">Otomasyon olayları, bu telefondaki her uygulamanın alabildiği mesajlardır; casus yazılımlar da dahil. Bu açıkken, uyarının bulduğu bir uygulama Shelter\'ın onu bulduğunu öğrenip kendisini yükleyen kişiyi uyarabilir.\n\nBunu yalnızca bir otomasyonun bulgunun adına göre çalışması gerekiyorsa açın.</string>
+    <string name="exposure_alert_note">Uyarılar bildirimdir: telefonunuzu eline alan herkes onları görebilir. Takip yazılımı listesindeki uygulamalar ancak listeyi bir kez indirdikten sonra kontrol edilir.</string>
+    <string name="exposure_alert_channel">Güvenlik uyarıları</string>
+    <string name="exposure_alert_open">Shelter\'ı aç</string>
+    <string name="exposure_alert_a11y_title">%1$s artık ekranınızı görebilir ve kontrol edebilir</string>
+    <string name="exposure_alert_a11y_text">Ona erişilebilirlik erişimi verildi; bu erişim iş uygulamalarına da ulaşır. Bunu kendiniz açmadıysanız Erişilebilirlik ayarlarını açıp kapatın.</string>
+    <string name="exposure_alert_listener_title">%1$s artık bildirimlerinizi okuyabilir</string>
+    <string name="exposure_alert_listener_text">Bildirim erişimi her bildirimin metnini gösterir; Shelter dışarıda tutmadıkça iş bildirimlerininkini de. Buna siz izin vermediyseniz kapatın.</string>
+    <string name="exposure_alert_admin_title">%1$s bir cihaz yöneticisi uygulaması oldu</string>
+    <string name="exposure_alert_admin_text">Cihaz yöneticisi uygulamaları telefonu kilitleyebilir, başarısız kilit açma denemelerini görebilir ve kaldırılmayı reddedebilir. Casus yazılımlar bunu kullanır. Bunu siz kurmadıysanız Cihaz yöneticisi uygulamaları bölümünden kaldırın.</string>
+    <string name="exposure_alert_ime_title">Yeni klavye: %1$s</string>
+    <string name="exposure_alert_ime_text">Bir klavye, onunla yazdığınız her şeyi görür. Onu siz eklemediyseniz klavye ayarlarından kapatın.</string>
+    <string name="exposure_alert_remote_title">Ekran paylaşım uygulaması yüklendi: %1$s</string>
+    <string name="exposure_alert_remote_text">Uzaktan erişim uygulamaları, başka birinin bu telefonu görmesini veya kontrol etmesini sağlar. Hiçbir banka veya destek masasının buna ihtiyacı yoktur; bunu dolandırıcılar ister. Telefonda biri size bunu yüklemenizi söylediyse telefonu kapatın ve uygulamayı kaldırın.</string>
+    <string name="exposure_alert_stalker_title">%1$s bilinen bir takip yazılımı</string>
+    <string name="exposure_alert_stalker_text">Herkese açık takip yazılımı listesinde %1$s adıyla yer alıyor. Kaldırmak, onu yükleyen kişiyi uyarabilir: tehlikede olabilirseniz önce bir destek hizmetiyle konuşun.</string>
+    <string name="exposure_alert_hidden">Ana ekranda simgesi yok; casus yazılımlar böyle saklanır.</string>
+
+    <!-- Klavye koruması -->
+    <string name="exposure_kb">Klavye koruması</string>
+    <string name="exposure_kb_current">İş klavyesi</string>
+    <string name="exposure_kb_none">İş profilinde henüz açık bir klavye yok</string>
+    <string name="exposure_kb_online">%1$s, internete erişebilir</string>
+    <string name="exposure_kb_offline">%1$s, internet erişimi yok</string>
+    <string name="exposure_kb_guard">Yalnızca izin verilen klavyeler</string>
+    <string name="exposure_kb_guard_desc">İş profilinde yalnızca seçtiğiniz klavyeler kullanılabilir. Telefonun kendi klavyeleri her zaman kullanılabilir.</string>
+    <string name="exposure_kb_allowed">İzin verilen klavyeler</string>
+    <string name="exposure_kb_allowed_desc">İş uygulamalarının hangi klavyeleri kullanabileceğini değiştirin</string>
+    <string name="exposure_kb_pick_title">Telefonun kendi klavyeleri (%1$s) dışında izin verilenler</string>
+    <string name="exposure_kb_has_internet">çevrimiçi</string>
+    <string name="exposure_kb_no_others">İş profilinde başka klavye yok. Koruma açıkken orada yalnızca telefonun kendi klavyeleri (%1$s) kullanılabilir; sonradan yüklenen bir klavye siz izin verene kadar dışarıda kalır.</string>
+    <string name="exposure_kb_guard_apply">Uygula</string>
+    <string name="exposure_kb_guard_failed">Bu klavyeler iş profilinde açık, bu yüzden Android onlara izin verilmesini istiyor. Önce orada kapatın ya da izin verin: %1$s</string>
+    <string name="exposure_kb_open_settings">Klavye ayarlarını aç</string>
+    <string name="exposure_kb_note">Çoğu bulut klavyesi yazdıklarınızı kendi sunucularına gönderir. İnternet erişimi olmayan bir klavye, iş için yazdıklarınızı telefonda tutar. İş uygulamalarının hangisini kullanacağını seçmek için \"İş klavyesi\" satırına dokunun.</string>
+
+    <!-- Yapay zekâ ve ekran aktarımı -->
+    <string name="exposure_ai">Yapay zekâ ve ekran aktarımı</string>
+    <string name="exposure_ai_assist">Asistanları iş ekranlarından uzak tut</string>
+    <string name="exposure_ai_assist_desc">Circle to Search ve asistanlar bir iş uygulamasının gösterdiğini okuyamaz. Ekran görüntüleri yine çalışır.</string>
+    <string name="exposure_ai_capture">Sistemin akıllı özellikleri ekranı okumasın</string>
+    <string name="exposure_ai_capture_desc">Android\'in cihaz içi yapay zekâsı iş uygulamalarının içeriğini almaz.</string>
+    <string name="exposure_ai_suggestions">İş ekranlarından öneri yok</string>
+    <string name="exposure_ai_suggestions_desc">Ekrandakilerden üretilen öneriler (örneğin resimlerdeki metin) iş uygulamalarında kapalı kalır.</string>
+    <string name="exposure_ai_notif_stream">İş bildirimleri aktarılmasın</string>
+    <string name="exposure_ai_notif_stream_desc">İş bildirimleri, bu telefona bağlı bir dizüstü bilgisayara veya Chromebook\'a gönderilmez.</string>
+    <string name="exposure_ai_app_stream">İş uygulamaları aktarılmasın</string>
+    <string name="exposure_ai_app_stream_desc">İş uygulamaları, bu telefona bağlı bir dizüstü bilgisayarda veya Chromebook\'ta açılamaz.</string>
+    <string name="exposure_ai_functions">Yapay zekâ ajanlarını iş uygulamalarından uzak tut</string>
+    <string name="exposure_ai_functions_desc">Kişisel taraftaki ajanlar, iş uygulamalarının yapay zekâ ajanlarına sunduğu işlemleri kullanamaz.</string>
+    <string name="exposure_a11y_lock">Erişilebilirlik kilidi</string>
+    <string name="exposure_a11y_lock_desc">Sistemin kendi hizmetleri dışında, telefonun hiçbir yerinde yeni bir erişilebilirlik hizmeti açılamaz. Casus yazılımlar, bankacılık truva atları ve bazı yapay zekâ ajanları buna ihtiyaç duyar.</string>
+    <string name="exposure_a11y_lock_none_on">Şu anda sistem dışında açık bir erişilebilirlik hizmeti yok.</string>
+    <string name="exposure_a11y_lock_some_on">Şu anda açık oldukları için bunlara izin verilmeye devam eder: %1$s.</string>
+    <string name="exposure_a11y_lock_confirm">Android bu kilidi kişisel taraf dahil tüm telefona uygular: sonradan yüklediğiniz bir uygulama (örneğin bir şifre yöneticisi, hareket uygulaması veya otomasyon uygulaması), siz kilidi buradan kapatana kadar erişilebilirlik alamaz.\n\n%1$s</string>
+    <string name="exposure_a11y_lock_failed">Açık olan bir erişilebilirlik hizmeti listede olmadığı için Android kilidi reddetti. İhtiyacınız olmayan hizmetleri kapatıp yeniden deneyin.</string>
+    <string name="exposure_ai_note">Her ayar yalnızca iş uygulamalarına uygulanır (erişilebilirlik kilidi ise tüm telefona). Sistemin akıllı özelliklerini engellemek, Android\'in iş uygulamalarındaki dolandırıcılık taramasını da durdurur.</string>
+
+    <!-- Kendinizi kontrol edin -->
+    <string name="exposure_yourself">Kendinizi kontrol edin</string>
+    <string name="exposure_leaks">Sızıntı kontrolü</string>
+    <string name="exposure_leaks_desc">Shelter\'ın veya iş profilinin kendini ele verdiği yerler ve her biri için bir çözüm</string>
+    <string name="exposure_plan">Güvenlik planı</string>
+    <string name="exposure_plan_desc">Biri telefonunuzu izliyor olabilirken daha güvenli bir alan için adım adım kontrol listesi</string>
+
+    <!-- Sızıntı kontrolü -->
+    <string name="exposure_leaks_intro">Bu telefona bakan biri Shelter\'ın veya bir iş profilinin varlığını nasıl anlayabilir. Her satır şu anki durumu söyler; düzeltmek için ele veren bir satıra dokunun.</string>
+    <string name="exposure_fine">Sorun yok</string>
+    <string name="exposure_gives_away">Ele veriyor</string>
+    <string name="exposure_leaks_screen">Ana ekranda</string>
+    <string name="exposure_leak_icon">Shelter\'ın simgesi</string>
+    <string name="exposure_leak_icon_ok">Shelter ana ekranda kamufle edilmiş</string>
+    <string name="exposure_leak_icon_bad">Shelter\'ın kendi adı ve simgesi ana ekranda görünüyor. Onu çalışan bir hesap makinesi olarak kamufle etmek için dokunun.</string>
+    <string name="exposure_leak_lock">Shelter\'ı açma</string>
+    <string name="exposure_leak_lock_ok">Shelter önce kilidi açmanızı ister</string>
+    <string name="exposure_leak_lock_bad">Telefonu eline alan herkes Shelter\'ı açıp iş uygulamalarınızı görebilir. Kilit eklemek için dokunun.</string>
+    <string name="exposure_leak_widgets">Shelter widget\'ları</string>
+    <string name="exposure_leak_widgets_ok">Ana ekranda Shelter widget\'ı yok</string>
+    <plurals name="exposure_leak_widgets_bad">
+        <item quantity="one">Ana ekrandaki %d Shelter widget\'ı iş uygulamalarını veya modları gösteriyor</item>
+        <item quantity="other">Ana ekrandaki %d Shelter widget\'ı iş uygulamalarını veya modları gösteriyor</item>
+    </plurals>
+    <string name="exposure_leak_widgets_fix">Ana ekrandaki her Shelter widget\'ına basılı tutup onu kaldırın. İş uygulamalarınız yerinde kalır.</string>
+    <string name="exposure_leak_shortcuts">İş uygulamalarına kısayollar</string>
+    <string name="exposure_leak_shortcuts_ok">Ana ekranda iş uygulamasına giden kısayol yok</string>
+    <plurals name="exposure_leak_shortcuts_bad">
+        <item quantity="one">Ana ekranda bir iş uygulamasına giden %d kısayol var</item>
+        <item quantity="other">Ana ekranda iş uygulamalarına giden %d kısayol var</item>
+    </plurals>
+    <string name="exposure_leak_shortcuts_fix">Ana ekrandaki her kısayola basılı tutup onu kaldırın. Uygulamalar iş profilinde kalır.</string>
+    <string name="exposure_leak_apps">Uygulama çekmecesinde iş uygulamaları</string>
+    <string name="exposure_leak_apps_ok">Tüm iş uygulamaları dondurulmuş, bu yüzden hiçbiri uygulama çekmecesinde veya aramada görünmüyor</string>
+    <plurals name="exposure_leak_apps_bad">
+        <item quantity="one">%d iş uygulaması dondurulmamış, bu yüzden uygulama çekmecesinde ve aramada görünüyor</item>
+        <item quantity="other">%d iş uygulaması dondurulmamış, bu yüzden uygulama çekmecesinde ve aramada görünüyor</item>
+    </plurals>
+    <string name="exposure_leak_apps_fix">İş profiline yüklediğiniz tüm uygulamalar şimdi dondurulsun mu? Shelter\'da aktifleştirene kadar uygulama çekmecesinden kaybolurlar. Otomatik Dondur bunu bir uygulamadan her çıktığınızda yapabilir.</string>
+    <string name="exposure_freeze_all">Tümünü dondur</string>
+    <string name="exposure_leaks_notifications">Bildirimler</string>
+    <string name="exposure_leak_lockscreen">Kilit ekranında iş bildirimleri</string>
+    <string name="exposure_leak_lockscreen_ok">Kilit ekranı bir şey geldiğini gösterir, içeriğini değil</string>
+    <string name="exposure_leak_lockscreen_bad">Kilit ekranı iş bildirimlerinin içeriğini gösteriyor. İçeriği gizlemek için dokunun.</string>
+    <string name="exposure_leak_relay">İş bildirimlerinin kopyaları</string>
+    <string name="exposure_leak_relay_ok">İş bildirimleri iş profilinde kalır</string>
+    <string name="exposure_leak_relay_bad">Shelter iş bildirimlerini kişisel tarafa kopyalıyor; orada kişisel uygulamalar onları okuyabilir. Kopyalamayı durdurmak için dokunun.</string>
+    <string name="exposure_leak_own">Shelter\'ın kendi bildirimleri</string>
+    <string name="exposure_leak_own_off">Shelter bildirim göstermiyor</string>
+    <string name="exposure_leak_own_on">Shelter bildirim gösterebilir (güncellemeler, uyarılar, kodlar). Kilit ekranında nasıl görüneceklerini seçmek için dokunun.</string>
+    <string name="exposure_leaks_shared">Kişisel tarafla paylaşılanlar</string>
+    <string name="exposure_leak_screenshots">İş ekran görüntüleri</string>
+    <string name="exposure_leak_screenshots_ok">İş uygulamalarının ekran görüntüleri iş profilinde kalır</string>
+    <string name="exposure_leak_screenshots_bad">İş uygulamalarının ekran görüntüleri kişisel galerinize kopyalanıyor. Kopyalamayı kapatmak için dokunun.</string>
+    <string name="exposure_leak_screenshots_fix">\"%1$s\" ayarını kapat</string>
+    <string name="exposure_leak_callerid">Gelen aramalarda adlar</string>
+    <string name="exposure_leak_callerid_ok">Aramalarda yalnızca iş profilinde kayıtlı olan adlar görünmez</string>
+    <string name="exposure_leak_callerid_bad">Gelen aramalarda iş kişilerinin adları görünüyor. Gizlemek için dokunun.</string>
+    <string name="exposure_leak_search">Kişisel uygulamalarda iş kişileri</string>
+    <string name="exposure_leak_search_ok">Kişisel uygulamalar iş kişilerini bulamaz</string>
+    <string name="exposure_leak_search_bad">Kişisel uygulamalar (telefon, mesajlar) iş kişilerini bulabiliyor. Bunu durdurmak için dokunun.</string>
+    <string name="exposure_leak_search_done">Tamam. Kişisel uygulamalar artık iş kişilerinde arama yapamaz.</string>
+    <string name="exposure_leaks_cannot">Android\'in her zaman gösterdikleri</string>
+    <string name="exposure_leaks_cannot_desc">Shelter bunları gizleyemez: iş uygulamaları dondurulmamışken uygulama çekmecesindeki İş sekmesi veya evrak çantası rozetleri, Hızlı Ayarlar\'daki İş uygulamaları kutucuğu, Ayarlar\'daki iş profili (hesaplar, depolama, pil) ve iş bildirimlerindeki evrak çantası. İş profilini duraklatmak, duraklatıldığı sürece bunların çoğunu gizler.</string>
+
+    <!-- Güvenlik planı -->
+    <string name="exposure_plan_intro">Biri kişisel tarafı izliyor olabilirken iş profilinde daha güvenli bir alan kurmanın adımları. Shelter yapabildiğini kendisi kontrol eder; gerisini ilerledikçe işaretleyin.</string>
+    <string name="exposure_plan_caution">Casus yazılımı kaldırmak veya ayarları değiştirmek sizi izleyen kişiyi uyarabilir. Destek hizmetleri önce onlarla birlikte plan yapmanızı önerir. Acil bir durumda yerel acil durum numarasını arayın.</string>
+    <string name="exposure_plan_done">Tamamlandı</string>
+    <string name="exposure_plan_todo">Yapılacak</string>
+    <string name="exposure_plan_mark_done">Tamamlandı olarak işaretle</string>
+    <string name="exposure_plan_mark_todo">Henüz yapılmadı</string>
+    <string name="exposure_plan_lock">Kilitleyin</string>
+    <string name="exposure_plan_own_lock">Ayrı bir PIN</string>
+    <string name="exposure_plan_own_lock_why">İş profilinin telefonunkinden farklı, ayrı bir kilidi var; yani telefonun PIN\'ini bilmek yetmez</string>
+    <string name="exposure_plan_lockscreen">Kilit ekranında hiçbir şey yok</string>
+    <string name="exposure_plan_lockscreen_why">Telefon kilitliyken iş bildirimleri içeriklerini göstermez</string>
+    <string name="exposure_plan_listeners">Gizlice okuyan yok</string>
+    <string name="exposure_plan_listeners_why">Bildirim erişimi olan kişisel uygulamalar iş bildirimlerini okuyamaz</string>
+    <string name="exposure_plan_hide">Hızlıca gizlemenin bir yolu</string>
+    <string name="exposure_plan_hide_why">Profili aceleyle nasıl ortadan kaldıracağınızı biliyorsunuz</string>
+    <string name="exposure_plan_hide_how">Birini seçip şimdi deneyin: Hızlı Ayarlar\'daki İş uygulamaları kutucuğu tüm profili duraklatır; sallayarak dondurma iş uygulamalarını dondurur; hesap makinesi kamuflajı Shelter\'ın kendisini gizler.</string>
+    <string name="exposure_plan_hide_open">Kamuflaj ve sallama</string>
+    <string name="exposure_plan_watch">Kim izliyor</string>
+    <string name="exposure_plan_spyware">Casus yazılım kontrolü</string>
+    <string name="exposure_plan_spyware_ok">Kişisel taraftan, sistem dışında hiçbir uygulama içeri bakamıyor</string>
+    <plurals name="exposure_plan_spyware_some">
+        <item quantity="one">Kişisel tarafta %d uygulama içeri bakabiliyor. Bir şeyi değiştirmeden önce bakın.</item>
+        <item quantity="other">Kişisel tarafta %d uygulama içeri bakabiliyor. Bir şeyi değiştirmeden önce bakın.</item>
+    </plurals>
+    <string name="exposure_plan_location">Konum paylaşımı</string>
+    <string name="exposure_plan_location_why">Kimse kişisel taraf üzerinden konumunuzu takip etmiyor</string>
+    <string name="exposure_plan_location_how">Nerede olduğunuzu kimlerin görebildiğini kontrol edin: Google Haritalar\'daki konum paylaşımı, Cihazımı Bul veya diğer aile ve takip uygulamaları ve konum geçmişi tutan ortak hesaplar. Bunları kapatmak fark edilebilir; planınızı göz önünde tutarak karar verin.</string>
+    <string name="exposure_plan_accounts_title">Hesaplar</string>
+    <string name="exposure_plan_accounts">Yeni hesaplar</string>
+    <string name="exposure_plan_accounts_why">Profil yalnızca sizin bildiğiniz hesapları kullanıyor</string>
+    <string name="exposure_plan_accounts_how">Başka kimsenin bilmediği bir şifreyle yeni bir e-posta hesabı açın ve onu yalnızca iş profilinin içine ekleyin. Oradaki uygulamalar için onu kullanın ve yalnızca sizde olan bir şeyle iki adımlı doğrulamayı açın.</string>
+    <string name="exposure_plan_cloud">Ortak bulut yok</string>
+    <string name="exposure_plan_cloud_why">Profilin fotoğrafları, mesajları ve yedekleri ortak bir hesaba gitmiyor</string>
+    <string name="exposure_plan_cloud_how">Profilin içinde ortak bir aile veya partner hesabında oturum açmayın ve iş uygulamalarını başka birinin açabileceği bir hesaba yedeklemeyin. Shelter, siz açmadıkça Android\'in iş profili yedeklemesini kapalı tutar.</string>
+    <string name="exposure_plan_help">Yardım</string>
+    <string name="exposure_plan_support">Yardım edebilecek biriyle konuşun</string>
+    <string name="exposure_plan_support_why">Bir destek hizmeti, sizin durumunuzda neyin güvenli olduğunu bilir</string>
+    <string name="exposure_plan_support_how">Danışmanlar teknoloji güvenlik planı ve casus yazılımlar konusunda yardım eder; kaldırmanın işleri kötüleştirebileceği durumlarda ne yapılacağını bilirler. NNEDV\'nin Safety Net projesinde başlangıç için bir plan var.</string>
+    <string name="exposure_plan_support_open">Rehberi aç</string>
+    <string name="exposure_plan_support_note">Rehber tarayıcınızda açılır ve tarayıcı geçmişini başkaları görebilir. Gizli tutmak için adresi iş profilindeki bir tarayıcıya yazın: %1$s</string>
+
+    <!-- Şifreler ve geçiş anahtarları -->
+    <string name="exposure_pw">Şifreler ve geçiş anahtarları</string>
+    <string name="exposure_pw_autofill">Şifre yöneticileri iş uygulamalarında doldurabilir</string>
+    <string name="exposure_pw_autofill_desc">Otomatik doldurmayı iş profilinin tamamen dışında tutmak için kapatın.</string>
+    <string name="exposure_pw_passkeys">Geçiş anahtarı ve şifre sağlayıcıları</string>
+    <string name="exposure_pw_any">İş profilinde her sağlayıcı kullanılabilir</string>
+    <string name="exposure_pw_only">Yalnızca %1$s ve telefonun kendi sağlayıcısı</string>
+    <string name="exposure_pw_only_system">Yalnızca telefonun kendi sağlayıcısı</string>
+    <string name="exposure_pw_blocked">Engellenen: %1$s</string>
+    <string name="exposure_pw_mode_any">Her sağlayıcı</string>
+    <string name="exposure_pw_mode_only">Yalnızca seçtiklerim (ve telefonun kendi sağlayıcısı)</string>
+    <string name="exposure_pw_mode_block">Seçtiklerimi engelle</string>
+    <string name="exposure_pw_pick_only">İzin verilen sağlayıcılar</string>
+    <string name="exposure_pw_pick_block">Engellenen sağlayıcılar</string>
+    <string name="exposure_pw_none_installed">İş profilinde başka sağlayıcı yüklü değil. Yalnızca telefonun kendi sağlayıcısına izin verilsin mi?</string>
+    <string name="exposure_pw_none_to_block">İş profilinde yüklü sağlayıcı yok, bu yüzden engellenecek bir şey yok.</string>
+    <string name="exposure_pw_settings">İş profilinin otomatik doldurma hizmeti</string>
+    <string name="exposure_pw_settings_desc">İş uygulamalarında hangi şifre yöneticisinin dolduracağını seçin</string>
+
+    <!-- Yerel ağ -->
+    <string name="exposure_ln">Yerel ağ</string>
+    <string name="exposure_ln_switch">İş uygulamalarını ev ağından uzak tut</string>
+    <string name="exposure_ln_switch_desc">İş uygulamaları Wi-Fi ağınızdaki cihazları (kameralar, TV\'ler, yazıcılar) bulamaz ve onlarla iletişim kuramaz. Android 17\'nin yerel ağ iznini isteyen uygulamalara, şimdi ve ileride uygulanır.</string>
+    <string name="exposure_ln_count">Şu ana kadar reddedilen uygulamalar: %1$d</string>
+
+    <!-- İş kişileri -->
+    <string name="exposure_contacts">İş kişileri</string>
+    <string name="exposure_contacts_search">Kişisel uygulamalar iş kişilerinde arama yapabilir</string>
+    <string name="exposure_contacts_search_desc">Kişisel taraftaki telefon ve mesajlar uygulamaları, iş profilinde kayıtlı kişileri bulabilir.</string>
+    <string name="exposure_contacts_callerid">Gelen aramalarda iş adlarını göster</string>
+    <string name="exposure_contacts_callerid_desc">Aramalarda yalnızca iş profilinde kayıtlı olan adlar da görünür.</string>
+    <string name="exposure_contacts_car">İş kişilerini araçla paylaş</string>
+    <string name="exposure_contacts_car_desc">Araç kitleri ve diğer Bluetooth cihazları iş kişilerini okuyabilir.</string>
+    <string name="exposure_contacts_apps">Tek tek uygulamalar için istisnalar</string>
+    <string name="exposure_contacts_search_apps">Yine de arama yapabilecek uygulamalar</string>
+    <string name="exposure_contacts_search_apps_desc">Arama kapalıyken bu kişisel uygulamalar iş kişilerinde yine de arama yapabilir</string>
+    <string name="exposure_contacts_callerid_apps">Yine de ad gösterebilecek uygulamalar</string>
+    <string name="exposure_contacts_callerid_apps_desc">Aramalarda adlar kapalıyken bu kişisel uygulamalar onları yine de gösterebilir</string>
+    <string name="exposure_contacts_apps_some">Yine de izin verilenler: %1$s</string>
+    <string name="exposure_contacts_apps_note">Aramalarda iş adlarını görmek için telefon uygulamasını, iş kişilerini bulmak için telefon veya mesajlar uygulamasını seçin. İstisnalar yalnızca ilgili ayar kapalıyken geçerlidir: arama ya da aramalarda adlar.</string>
+    <string name="exposure_phone_app">telefon uygulaması</string>
+    <string name="exposure_sms_app">mesajlar uygulaması</string>
+    <string name="exposure_no_personal_apps">Kişisel uygulama bulunamadı.</string>
+    <string name="exposure_leak_callerid_some">Aramalarda iş adlarını yalnızca seçtiğiniz uygulamalar gösterir: %1$s</string>
+    <string name="exposure_leak_search_some">İş kişilerini yalnızca seçtiğiniz uygulamalar bulabilir: %1$s</string>
+
+    <!-- Kamufle edilmiş bildirimler -->
+    <string name="exposure_disguise">Kamufle edilmiş bildirimler</string>
+    <string name="exposure_disguise_apps">Kamufle edilecek uygulamalar</string>
+    <string name="exposure_disguise_apps_desc">Bildirimlerinde yalnızca \"Yeni mesaj\" yazacak iş uygulamalarını seçin</string>
+    <string name="exposure_disguise_title">Yeni mesaj</string>
+    <string name="exposure_disguise_channel">Kamufle edilmiş bildirimler</string>
+    <string name="exposure_disguise_channel_quiet">Kamufle edilmiş bildirimler, sessiz</string>
+    <string name="exposure_disguise_access">Shelter\'a bildirim erişimi verin</string>
+    <string name="exposure_disguise_access_desc">Shelter\'ın bu bildirimleri değiştirebilmesi için iş profilinde buna ihtiyacı var. O zamana kadar geldikleri gibi görünürler.</string>
+    <string name="exposure_disguise_post">Shelter iş profilinde bildirim gösterebilsin</string>
+    <string name="exposure_disguise_post_desc">Nötr kopyaları Shelter\'ın kendisi gösterir. İzin verilene kadar bu bildirimler geldikleri gibi görünür.</string>
+    <string name="exposure_disguise_note">Shelter bu uygulamaların her bildirimini, aynı yeri açan nötr bir \"Yeni mesaj\" bildirimiyle değiştirir. Süren bildirimler, aramalar ve alarmlar olduğu gibi kalır. Kopyada yanıt düğmeleri yoktur ve kopya kişisel tarafa, saate veya geçmişe aktarılmaz. Sessize aldığınız veya özete koyduğunuz uygulamalar o ayarlara bırakılır. Hiçbir şey kaybolmaz: Shelter kopyayı gösteremezse bildirim geldiği gibi kalır.</string>
+
+    <!-- Sayfanın üstü ve ekrandaki kısa metinler. "max N": sığan en fazla karakter. -->
+
+    <!-- Kim içeri bakabilir: üstteki kart -->
+    <string name="exposure_lead">İş uygulamalarınıza hangi uygulamaların bakabildiğini görün, açıkları kapatın.</string>
+    <plurals name="exposure_status_n">
+        <item quantity="one">%d uygulama içeri bakabiliyor</item>
+        <item quantity="other">%d uygulama içeri bakabiliyor</item>
+    </plurals>
+    <string name="exposure_status_none">Hiçbir uygulama içeri bakamıyor</string>
+    <string name="exposure_hero_see">Onları gör</string>
+    <string name="exposure_yourself_status">Sızıntı kontrolü ve güvenlik planı</string>
+
+    <!-- Kim içeri bakabilir: kısa satır metinleri -->
+    <plurals name="exposure_check_some_short">
+        <item quantity="one">Kişisel tarafta %d uygulama içeri bakabiliyor</item>
+        <item quantity="other">Kişisel tarafta %d uygulama içeri bakabiliyor</item>
+    </plurals>
+    <string name="exposure_alert_switch_desc_short">Uygulama içeri bakma yolu bulunca veya casus yazılım gelince uyarır</string>
+    <string name="exposure_stalker_short">Takip yazılımı listesine bak</string>
+    <string name="exposure_stalker_desc_short">Uygulamalarınızı genel bir takip yazılımı listesiyle karşılaştırır</string>
+    <plurals name="exposure_stalker_updated_short">
+        <item quantity="one">Liste indirildi: %2$s · %1$d kayıt</item>
+        <item quantity="other">Liste indirildi: %2$s · %1$d kayıt</item>
+    </plurals>
+    <string name="exposure_events_short">Adları otomasyonlara bildir</string>
+    <string name="exposure_events_desc_short">Otomasyonlar her bulgunun adını alır. Kapalıyken yalnızca sayısını.</string>
+    <string name="exposure_scam_switch_desc_short">Ekran paylaşımında iş uygulamalarını gizler, riskli yüklemeyi engeller</string>
+    <string name="exposure_banking_freeze_desc_short">Biri izlerken sizi bankanızı açmaya zorladığı anlar için</string>
+    <string name="exposure_kb_guard_desc_short">İş uygulamaları yalnızca seçtiğiniz klavyeleri kullanabilir</string>
+    <string name="exposure_a11y_lock_desc_short">Tüm telefonda yeni erişilebilirlik hizmeti açılamaz</string>
+    <string name="exposure_ai_capture_short">Akıllı özellikler okuyamasın</string>
+    <string name="exposure_ai_functions_short">Yapay zekâ ajanlarını uzak tut</string>
+    <string name="exposure_ai_assist_desc_short">Circle to Search ve asistanlar iş uygulamalarını okuyamaz</string>
+    <string name="exposure_ai_capture_desc_short">Android\'in cihaz içi yapay zekâsı iş uygulamalarından bir şey almaz</string>
+    <string name="exposure_ai_suggestions_desc_short">İş uygulamalarının gösterdiklerinden öneri yok</string>
+    <string name="exposure_ai_notif_stream_desc_short">İş bildirimleri bağlı dizüstü bilgisayara gitmez</string>
+    <string name="exposure_ai_app_stream_desc_short">İş uygulamaları bağlı dizüstü bilgisayarda açılamaz</string>
+    <string name="exposure_ai_functions_desc_short">Kişisel taraftaki ajanlar iş uygulamalarının sunduğunu kullanamaz</string>
+    <string name="exposure_disguise_access_desc_short">Bu bildirimleri nötr olanlarla değiştirmek için gerekli</string>
+    <string name="exposure_disguise_post_short">Shelter bildirim gösterebilsin</string>
+    <string name="exposure_disguise_post_desc_short">Nötr kopyaları göstermek için gerekli</string>
+    <string name="exposure_leaks_desc_short">Shelter\'ın veya iş profilinin kendini ele verdiği yerler</string>
+    <string name="exposure_plan_desc_short">Biri telefonunuzu izliyor olabilirse bir kontrol listesi</string>
+    <string name="exposure_pw_autofill_short">İş için otomatik doldurma</string>
+    <string name="exposure_pw_settings_short">İş otomatik doldurma hizmeti</string>
+    <string name="exposure_ln_switch_short">Ev Wi-Fi ağından uzak tut</string>
+    <string name="exposure_ln_switch_desc_short">İş uygulamaları Wi-Fi ağınızdaki kamera, TV veya yazıcılara ulaşamaz</string>
+    <string name="exposure_contacts_search_short">Kişisel aramada iş kişileri</string>
+    <string name="exposure_contacts_search_desc_short">Kişisel telefon ve mesajlar uygulamaları iş kişilerini bulabilir</string>
+    <string name="exposure_contacts_callerid_short">Gelen aramalarda iş adları</string>
+    <string name="exposure_contacts_search_apps_desc_short">Ayar kapalıyken bile arama yapabilecek kişisel uygulamalar</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">Ayar kapalıyken bile ad gösterebilecek kişisel uygulamalar</string>
+
+    <!-- Kim içeri bakabilir: tam liste -->
+    <string name="exposure_check_lead">İş uygulamalarınıza bakabilen uygulamalar ve her kapıyı kapatmanın yolu.</string>
+    <string name="exposure_fix_listeners_short">İş bildirimlerini gizli tut</string>
+    <string name="exposure_fix_listeners_desc_short">Kişisel uygulamalar artık iş bildirimlerini okuyamaz</string>
+    <string name="exposure_screen_block_short">İş ekranı yakalanamasın</string>
+    <string name="exposure_widgets_short">Ana ekranda iş widget\'ları</string>
+    <string name="exposure_contacts_state_short">Kişisel arama: %1$s · Arayan adı: %2$s · Araç: %3$s</string>
+    <string name="exposure_door_remote_desc_short">Başka birinin bu telefonu görmesini veya kontrol etmesini sağlar</string>
+
+    <!-- Sızıntı kontrolü -->
+    <string name="exposure_leaks_lead">Telefonunuzu eline alan biri Shelter\'ın orada olduğunu nasıl anlayabilir.</string>
+    <plurals name="exposure_leaks_status_n">
+        <item quantity="one">%d şey ele veriyor</item>
+        <item quantity="other">%d şey ele veriyor</item>
+    </plurals>
+    <string name="exposure_leaks_status_none">Hiçbir şey ele vermiyor</string>
+    <string name="exposure_leak_lockscreen_short">Kilit ekranında bildirimler</string>
+    <string name="exposure_leak_icon_bad_short">Shelter\'ın kendi adı ve simgesi ana ekranda görünüyor</string>
+    <string name="exposure_leak_lock_bad_short">Telefonu eline alan herkes Shelter\'ı açabilir</string>
+    <string name="exposure_leak_lockscreen_bad_short">Kilit ekranı iş bildirimlerinin içeriğini gösteriyor</string>
+    <string name="exposure_leak_relay_bad_short">Kişisel uygulamalar iş bildirimlerinin kopyalarını okuyabilir</string>
+    <string name="exposure_leak_own_on_short">Shelter bildirim gösterebilir: güncelleme, uyarı, kod</string>
+    <string name="exposure_leak_screenshots_bad_short">İş ekran görüntüleri kişisel galerinize kopyalanıyor</string>
+    <string name="exposure_leak_callerid_bad_short">Gelen aramalarda iş kişilerinin adları görünüyor</string>
+    <string name="exposure_leak_search_bad_short">Kişisel uygulamalar iş kişilerini bulabilir</string>
+    <string name="exposure_leak_apps_ok_short">Her iş uygulaması dondurulmuş, uygulama çekmecesinde görünmüyor</string>
+    <plurals name="exposure_leak_apps_bad_short">
+        <item quantity="one">%d iş uygulaması dondurulmamış ve uygulama çekmecesinde görünüyor</item>
+        <item quantity="other">%d iş uygulaması dondurulmamış ve uygulama çekmecesinde görünüyor</item>
+    </plurals>
+    <string name="exposure_leaks_cannot_row">Shelter\'ın gizleyemedikleri</string>
+    <string name="exposure_leaks_cannot_row_desc">İş sekmesi, evrak çantası rozetleri, Hızlı Ayarlar kutucuğu ve fazlası</string>
+
+    <!-- Güvenlik planı -->
+    <string name="exposure_plan_lead">Biri telefonunuzu izliyor olabilirse daha güvenli bir alana giden adımlar.</string>
+</resources>

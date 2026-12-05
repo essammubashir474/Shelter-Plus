@@ -239,7 +239,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="list_item_not_installed">[Açık değil] %s</string>
     <string name="unfreeze_all">Tümünü Aktifleştir</string>
     <string name="groups">Gruplar</string>
-    <string name="groups_empty">Henüz grup yok. İş Profili sekmesinde bir uygulamaya uzun basın, birlikte kullanılan uygulamaları seçin ve \"Gruba ekle\" seçeneğine dokunun. Böylece bir grup tek seferde dondurulabilir veya aktifleştirilebilir.</string>
+    <string name="groups_empty">Henüz grup yok. İş sekmesinde bir uygulamaya uzun basın, birlikte kullanılan uygulamaları seçin ve \"Gruba ekle\" seçeneğine dokunun. Böylece bir grup tek seferde dondurulabilir veya aktifleştirilebilir.</string>
     <plurals name="group_entry">
         <item quantity="one">%1$s (%2$d uygulama)</item>
         <item quantity="other">%1$s (%2$d uygulama)</item>
@@ -376,10 +376,10 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
         <item quantity="other">Otomatik Dondur listesi (%d uygulama)</item>
     </plurals>
     <string name="automation_scope_all">İş profiline yüklediğiniz tüm uygulamalar</string>
-    <string name="automation_scope_hint">Bir uygulamayı, İş Profili sekmesindeki menüsünden Otomatik Dondur listesine ekleyin. Sistem uygulamaları ve kullanımdaki klavye asla otomatik olarak dondurulmaz.</string>
+    <string name="automation_scope_hint">Bir uygulamayı, İş sekmesindeki menüsünden Otomatik Dondur listesine ekleyin. Sistem uygulamaları ve kullanımdaki klavye asla otomatik olarak dondurulmaz.</string>
     <string name="automation_category_when">Ne zaman</string>
     <string name="automation_on_boot">Yeniden başlatmadan sonra dondur</string>
-    <string name="automation_on_boot_desc">Telefon açıldıktan sonra, yukarıdakilerin hiçbiri siz açana kadar çalışmaz.</string>
+    <string name="automation_on_boot_desc">Yeniden başlatmadan sonra, siz Shelter\'ı açana kadar bunların hiçbiri çalışmaz.</string>
     <string name="automation_schedule_freeze">Her gün şu saatte dondur</string>
     <string name="automation_schedule_unfreeze">Her gün şu saatte aktifleştir</string>
     <string name="automation_screen_off">Ekran şu süre kapalı kalınca dondur</string>
@@ -494,6 +494,8 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="net_vpn_status_desc">Kişisel profil: %1$s. İş profili: %2$s.</string>
     <string name="net_vpn_on">VPN üzerinden</string>
     <string name="net_vpn_off">VPN yok</string>
+    <string name="net_vpn_shelter_filter">yalnızca Shelter\'ın filtresi, gerçek bir VPN değil</string>
+    <string name="net_vpn_shelter_block">yalnızca Shelter\'ın internet engeli, gerçek bir VPN değil</string>
     <string name="net_vpn_warning">Kişisel uygulamalarınız bir VPN\'den geçiyor, iş uygulamalarınız geçmiyor. İş profilinin kendi VPN\'i vardır: kişisel profilinizdeki VPN onu kapsamaz.</string>
     <string name="net_block_all">Tüm iş profilinin internetini kes</string>
     <string name="net_block_all_desc">Siz bunu kapatana kadar hiçbir iş uygulaması ağa erişemez. Shelter bunu profilin VPN\'i olarak yapar, bu yüzden iş profilindeki gerçek bir VPN ile birlikte kullanılamaz.</string>
@@ -609,7 +611,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="vpn_helper_pick">VPN uygulamanız</string>
     <string name="vpn_helper_already">(zaten iş profilinde)</string>
     <string name="vpn_helper_none">Kişisel profilinizde yüklü bir VPN uygulaması yok. Önce oraya bir tane yükleyin ya da doğrudan iş profiline yükleyin.</string>
-    <string name="vpn_helper_clone_failed">\"%s\" klonlanamadı. Ana Profil sekmesinden klonlayın, ardından buraya geri dönün.</string>
+    <string name="vpn_helper_clone_failed">\"%s\" klonlanamadı. Kişisel sekmesinden klonlayın, ardından buraya geri dönün.</string>
     <string name="vpn_helper_next">\"%1$s\" iş profilinde. İki adım kaldı:\n\n1. Onu orada bir kez açın, oturum açın ve bağlanın. Kendi ayarları olan ayrı bir kopyadır.\n\n2. Onu her zaman açık VPN yapın; böylece Android onu kendiliğinden başlatır ve iş uygulamaları asla onsuz çalışmaz.</string>
     <string name="vpn_helper_open">Aç</string>
     <string name="vpn_helper_always_on">Her zaman açık yap</string>
@@ -633,7 +635,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="plugin_unfreeze_group">Bir grubu aktifleştir</string>
     <string name="plugin_sync_on">Ekran görüntüsü eşitleme açık</string>
     <string name="plugin_sync_off">Ekran görüntüsü eşitleme kapalı</string>
-    <string name="plugin_no_apps">Shelter iş uygulamalarınızı henüz bilmiyor. Shelter\'ı bir kez açın, İş Profili sekmesine bakın, ardından yeniden deneyin.</string>
+    <string name="plugin_no_apps">Shelter iş uygulamalarınızı henüz bilmiyor. Shelter\'ı bir kez açın, İş sekmesine bakın, ardından yeniden deneyin.</string>
     <string name="plugin_no_groups">Henüz grup yok. Shelter\'da bir tane oluşturun: uygulamaları seçin, ardından \"Gruba ekle\".</string>
     <string name="plugin_unfreeze_for_good">Yeniden dondurulana kadar</string>
     <plurals name="plugin_unfreeze_minutes">

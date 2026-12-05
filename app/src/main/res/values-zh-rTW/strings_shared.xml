@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus：共用畫面和指令的文字 -->
+<resources>
+    <string name="net_kids_locked">兒童模式已開啟。只有機主能關閉或放寬過濾器：請在 Shelter 中變更，它會要求螢幕鎖定。</string>
+    <string name="manage_report">回報這個應用程式的運作情況</string>
+</resources>

@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus：生活小幫手 -->
+<resources>
+    <string name="life_intro">第二個空間的日常用途：第二個 WhatsApp 的聯絡人、忙碌時段、零工、遊戲、兒童和長輩。</string>
+    <string name="life_remove">移除</string>
+    <string name="life_permission_title">需要權限</string>
+    <string name="life_permission_continue">繼續</string>
+    <string name="life_permission_denied">未獲允許。如果 Android 不再詢問，請到「設定」&gt;「應用程式」&gt;「Shelter」&gt;「權限」中允許。</string>
+    <string name="life_open_app_settings">開啟它的設定（工作）</string>
+
+    <!-- 聯絡人 -->
+    <string name="life_contacts">工作應用程式的聯絡人</string>
+    <string name="life_contacts_choose">選擇要複製的聯絡人</string>
+    <string name="life_contacts_chosen">已選擇 %1$s 和 %2$s</string>
+    <plurals name="life_contacts_people">
+        <item quantity="other">%1$d 人</item>
+    </plurals>
+    <plurals name="life_contacts_labels">
+        <item quantity="other">%1$d 個標籤</item>
+    </plurals>
+    <string name="life_contacts_permission">Shelter 只會讀取你挑選的個人聯絡人，把他們複製到工作資料夾。Android 會請你允許存取聯絡人。</string>
+    <string name="life_contacts_pick_people">挑選聯絡人</string>
+    <string name="life_contacts_pick_labels">挑選整個標籤</string>
+    <string name="life_contacts_search">搜尋</string>
+    <string name="life_contacts_none_found">找不到有電話號碼的個人聯絡人。</string>
+    <string name="life_contacts_no_labels">你的通訊錄沒有標籤（群組）。請改為逐一挑選聯絡人。</string>
+    <string name="life_contacts_label_row">%1$s（%2$s）</string>
+    <string name="life_contacts_copy">立即複製</string>
+    <string name="life_contacts_never">尚未複製</string>
+    <plurals name="life_contacts_state">
+        <item quantity="other">工作資料夾中有 %1$d 位聯絡人，上次複製：%2$s</item>
+    </plurals>
+    <string name="life_contacts_done">聯絡人已複製：新增 %1$d 位，更新 %2$d 位，移除 %3$d 位</string>
+    <string name="life_contacts_auto">保持最新</string>
+    <string name="life_contacts_auto_desc">當你開啟 Shelter 或本頁，且上次複製已超過 12 小時，就會再複製一次。如果不想開啟 Shelter 也能每天複製，請使用自動化應用程式：選單中的「將本頁自動化」有對應的指令。</string>
+    <string name="life_contacts_remove">移除副本</string>
+    <string name="life_contacts_remove_desc">刪除 Shelter 複製到工作資料夾的聯絡人。你的個人聯絡人不受影響。</string>
+    <plurals name="life_contacts_remove_confirm">
+        <item quantity="other">要刪除 Shelter 複製到工作資料夾的 %1$d 位聯絡人嗎？你的個人聯絡人不會受到影響。</item>
+    </plurals>
+    <string name="life_contacts_privacy">工作資料夾中的第二個 WhatsApp 或 Telegram 只看得到這些副本，看不到你的整本通訊錄。複製的內容包括姓名、電話號碼、電子郵件地址和公司，資料不會離開手機。取消勾選某人，下次複製時就會移除他的副本。</string>
+    <string name="life_contacts_no_permission">Shelter 無法在工作資料夾中允許自己使用聯絡人</string>
+    <string name="life_contacts_read_first">請先在「生活小幫手」頁面允許 Shelter 讀取聯絡人</string>
+
+    <!-- 忙碌時段 -->
+    <string name="life_busy">工作日曆的忙碌時段</string>
+    <string name="life_busy_copy">立即複製忙碌時段</string>
+    <string name="life_busy_never">尚未複製</string>
+    <plurals name="life_busy_state">
+        <item quantity="other">工作資料夾中有 %1$d 個忙碌時段，上次複製：%2$s</item>
+    </plurals>
+    <plurals name="life_busy_done">
+        <item quantity="other">已複製 %1$d 個忙碌時段</item>
+    </plurals>
+    <string name="life_busy_permission">Shelter 只會讀取你個人日曆活動的開始和結束時間（絕不讀取標題、地點或參與者），以便在工作資料夾中顯示為「忙碌」。Android 會請你允許存取日曆。</string>
+    <string name="life_busy_options">要複製的內容</string>
+    <string name="life_busy_options_desc">接下來 %1$d 天，不含全天活動</string>
+    <string name="life_busy_options_all_day">接下來 %1$d 天，包含全天活動</string>
+    <string name="life_busy_days">接下來 %1$d 天</string>
+    <string name="life_busy_all_day_on">包含全天活動</string>
+    <string name="life_busy_all_day_off">不含全天活動</string>
+    <string name="life_busy_auto">保持最新</string>
+    <string name="life_busy_auto_desc">當你開啟 Shelter 或本頁，且上次複製已超過 12 小時，就會再複製一次。自動化應用程式可以每天複製：選單中的「將本頁自動化」有對應的指令。</string>
+    <string name="life_busy_remove">移除忙碌時段</string>
+    <string name="life_busy_remove_desc">從工作資料夾刪除 Shelter 的忙碌日曆</string>
+    <string name="life_busy_remove_confirm">要從工作資料夾刪除 Shelter 的忙碌日曆和其中的所有內容嗎？你的個人日曆不會受到影響。</string>
+    <string name="life_busy_privacy">這支手機上的工作日曆應用程式會顯示一個獨立的日曆「個人（忙碌）」，裡面的時段標題都是「忙碌」。它只存在這支手機上：雇主的日曆伺服器看不到，所以在線上跟你約時間的同事也看不到。</string>
+    <string name="life_busy_calendar_name">個人（忙碌）</string>
+    <string name="life_busy_event_title">忙碌</string>
+    <string name="life_busy_no_permission">Shelter 無法在工作資料夾中允許自己使用日曆</string>
+    <string name="life_busy_no_calendar">工作資料夾沒有日曆儲存空間（沒有日曆應用程式？）</string>
+    <string name="life_busy_read_first">請先在「生活小幫手」頁面允許 Shelter 讀取日曆</string>
+
+    <!-- Quick Share -->
+    <string name="life_qs">從工作應用程式使用 Quick Share</string>
+    <string name="life_qs_label">Quick Share（透過個人資料夾）</string>
+    <string name="life_qs_toggle">在分享選單中顯示 Quick Share（透過個人資料夾）</string>
+    <string name="life_qs_toggle_desc">工作應用程式會多一個分享選項，一步就把檔案傳到個人資料夾，並在那裡用 Quick Share 開啟。</string>
+    <string name="life_qs_desc">Google 在工作資料夾中關閉了 Quick Share。檔案在傳送途中會複製到個人資料夾的 Shelter 資料夾（Pictures、Movies、Music 或 Download）；如果「隱私」中開啟了相關設定，相片的位置資訊會被移除。</string>
+    <string name="life_qs_missing">這支手機上找不到 Quick Share。</string>
+    <string name="life_qs_files_only">Quick Share 只能傳送檔案，但分享的內容中沒有檔案</string>
+    <string name="life_qs_confirm">要將 %1$s 傳到個人資料夾，並在那裡開啟 Quick Share 嗎？副本會留在個人資料夾的 Shelter 資料夾中。</string>
+    <string name="life_qs_refused">沒有傳送任何內容：Shelter 只會傳送分享的應用程式自己交出的檔案。</string>
+    <string name="life_qs_some_refused">部分項目沒有傳送：Shelter 只會傳送分享的應用程式自己交出的檔案。</string>
+
+    <!-- 雙號碼 -->
+    <string name="life_two">雙號碼、銀行與 UPI 應用程式</string>
+    <string name="life_two_open">應用程式的第二個帳號</string>
+    <string name="life_two_open_desc">第二個 WhatsApp、簡訊驗證碼、第二個號碼，以及會檢查 SIM 的銀行應用程式</string>
+    <string name="life_number">第二個號碼</string>
+    <string name="life_number_guide">如何取得第二個號碼</string>
+    <string name="life_number_guide_desc">通話和簡訊無法移到工作資料夾。以下是可行的方法。</string>
+    <string name="life_number_text">Android 會把 SIM 卡的電話和簡訊留在個人資料夾。工作資料夾無法擁有自己的號碼，所以第二個帳號（WhatsApp、Telegram、Signal）需要從別處取得第二個號碼：\n\n1. 第二張 SIM 卡或 eSIM。大多數手機可以使用兩張。用那個號碼註冊第二個帳號：驗證碼會傳到個人的「訊息」應用程式，再用 Shelter 的驗證碼轉送功能（「雙帳號」頁面上的「工作應用程式的驗證碼」）複製到工作應用程式中。\n\n2. 安裝在工作資料夾中的通話應用程式所提供的號碼（你所在地區可用的網路電話號碼服務）。它透過網路接收來電和簡訊，所以在工作資料夾中也能用。有些通訊應用程式不接受這類號碼。\n\n3. 市話或你仍擁有的舊號碼：應用程式註冊時，選擇「打電話給我」而不是簡訊。\n\nWhatsApp Business 也可以使用市話。請讓號碼保持有效：下一個拿到這個號碼的人可能會接管你的帳號。</string>
+
+    <!-- SIM 綁定 -->
+    <string name="life_sim">會檢查 SIM 的銀行與 UPI 應用程式</string>
+    <string name="life_sim_intro">許多 UPI、電子錢包和銀行應用程式會從手機傳送簡訊，把你的帳號綁定到 SIM 卡。在工作資料夾中，這則簡訊常常無法傳送，導致設定失敗。</string>
+    <string name="life_sim_blocked">這支手機完全不允許工作資料夾傳送簡訊。請把這些應用程式留在個人資料夾。</string>
+    <string name="life_sim_none">工作資料夾中沒有應用程式要求傳送簡訊。</string>
+    <string name="life_sim_links">從個人的「訊息」應用程式傳送它們的簡訊</string>
+    <string name="life_sim_links_desc">工作應用程式中的簡訊、電話、地圖和電子郵件連結會在個人應用程式中開啟。請「訊息」應用程式代為傳送驗證簡訊的應用程式就能正常運作：你在個人的「訊息」應用程式中按下傳送，簡訊就會從 SIM 卡送出。</string>
+    <string name="life_sim_known">透過簡訊將你的帳號綁定到 SIM</string>
+    <string name="life_sim_asks">要求傳送簡訊</string>
+    <string name="life_sim_status_allowed">已允許在工作資料夾中使用簡訊</string>
+    <string name="life_sim_status_refused">尚未允許簡訊</string>
+    <string name="life_sim_status_none">本身不要求簡訊權限（可能會使用「訊息」應用程式）</string>
+    <string name="life_sim_allow">允許這個應用程式使用簡訊</string>
+    <string name="life_sim_allow_confirm">要讓 %1$s 在工作資料夾中傳送和讀取簡訊，並查看手機狀態嗎？只會授予它要求的權限。在某些手機上，Android 仍可能拒絕工作資料夾使用簡訊。</string>
+    <string name="life_sim_allow_result">已允許：%1$s\n被 Android 拒絕：%2$s\n\n請重新執行應用程式的設定步驟。如果還是失敗，請把應用程式留在個人資料夾。</string>
+    <string name="life_sim_keep_personal">留在個人資料夾</string>
+    <string name="life_sim_keep_personal_text">綁定 SIM 的銀行應用程式放在 SIM 卡所在的個人資料夾最好用。請使用個人的 %1$s，並開啟它本身的指紋或 PIN 鎖定。Shelter 可以凍結工作副本，讓它不會礙事。</string>
+    <string name="life_sim_freeze_copy">凍結工作副本</string>
+    <string name="life_sim_why">為什麼會這樣</string>
+    <string name="life_sim_why_desc">Shelter 在這裡能做和不能做的事</string>
+    <string name="life_sim_why_text">銀行會檢查簡訊是否從綁定你帳號的 SIM 卡送出。開啟「從個人的『訊息』應用程式傳送它們的簡訊」後，請「訊息」應用程式代為傳送簡訊的應用程式就能在工作資料夾中運作：訊息會在你個人的「訊息」應用程式中開啟，由你按下傳送。自己傳送簡訊的應用程式需要工作資料夾中的簡訊權限，Shelter 可以授予，但有些手機完全拒絕工作資料夾使用簡訊，而且 Android 不會把簡訊權限給不是由它自己安裝的應用程式。沒有 root 就無法改變這一點。這種情況下，請把應用程式留在個人資料夾。</string>
+
+    <!-- 司機設定 -->
+    <string name="life_driver">零工：司機設定</string>
+    <string name="life_driver_intro">叫車和外送應用程式必須持續執行、知道你的位置，而且要大聲響鈴。輕觸應用程式，查看哪些因素可能讓它收不到派單。</string>
+    <string name="life_driver_none">工作資料夾中還沒有司機或外送應用程式。請用「新增司機應用程式」加入你的應用程式。</string>
+    <string name="life_driver_check_desc">檢查哪些因素可能擋住它的叫車和訂單請求</string>
+    <string name="life_driver_add">新增司機應用程式</string>
+    <string name="life_driver_add_desc">任何你用來接單的工作應用程式</string>
+    <string name="life_driver_warning">有些平台會封鎖在克隆或第二個副本中執行的帳號，或在兩支手機上使用的同一個帳號。每個帳號只在一個地方使用，依賴第二個副本之前，請先閱讀平台的規定。</string>
+    <string name="life_driver_awake">未凍結或暫停</string>
+    <string name="life_driver_asleep">已凍結或暫停：無法接收任何內容</string>
+    <string name="life_driver_no_autofreeze">永遠不會被 Shelter 的自動化凍結</string>
+    <string name="life_driver_autofreeze">Shelter 的自動化可能凍結它（螢幕關閉、離開它、專注）</string>
+    <string name="life_driver_no_limit">Shelter 中沒有每日限制</string>
+    <string name="life_driver_limit">Shelter 中有每日限制</string>
+    <string name="life_driver_net">可在背景連網</string>
+    <string name="life_driver_no_net">僅在開啟時連網：收不到派單</string>
+    <string name="life_driver_notifications">已允許通知</string>
+    <string name="life_driver_no_notifications">未允許通知</string>
+    <string name="life_driver_notifications_unused">通知：這個應用程式不使用</string>
+    <string name="life_driver_location_always">一律允許取得位置資訊</string>
+    <string name="life_driver_location_open">僅在開啟時取得位置資訊</string>
+    <string name="life_driver_location">已允許位置資訊</string>
+    <string name="life_driver_no_location">無位置資訊</string>
+    <string name="life_driver_battery">電池：不受限制</string>
+    <string name="life_driver_no_battery">省電功能可能延遲它的派單</string>
+    <string name="life_driver_checklist_hint">「修正 Shelter 能處理的項目」會：喚醒它、永不自動凍結它、解除 Shelter 的限制、允許背景連網和通知；如果 Shizuku 正在執行，還會解除省電限制。位置資訊「一律允許」和派單音效需要你在它的設定中自行設定（「更多」），沒有 Shizuku 時，電池設定也一樣。</string>
+    <string name="life_driver_battery_needs_shizuku">需要 Shizuku 才能變更省電設定：請啟動 Shizuku 並允許 Shelter</string>
+    <string name="life_driver_battery_failed">Shizuku 無法變更省電設定：%1$s</string>
+    <string name="life_driver_fix">修正 Shelter 能處理的項目</string>
+    <string name="life_driver_more">更多</string>
+    <string name="life_driver_open_location">位置資訊：一律允許</string>
+    <string name="life_driver_open_battery">電池：不受限制</string>
+    <string name="life_driver_open_sound">為它的請求設定不同的音效</string>
+    <string name="life_driver_forget">從這份清單中移除</string>
+
+    <!-- 小團隊套件 -->
+    <string name="life_kit">小團隊設定套件</string>
+    <string name="life_kit_desc">商店或小團隊共用一個套件檔案（透過 WhatsApp、電子郵件或 USB 隨身碟傳送）。它只包含工作用的應用程式和幾項限制，沒有別的：沒有伺服器、沒有管理員，老闆也永遠看不到你的手機。離職時只會移除套件的應用程式（連同它們的資料），也只會解除套件開啟的限制。</string>
+    <string name="life_kit_make">為你的團隊製作套件</string>
+    <string name="life_kit_make_desc">選擇工作應用程式和限制，存成一個小檔案</string>
+    <string name="life_kit_import">匯入套件</string>
+    <string name="life_kit_import_desc">設定雇主傳給你的應用程式和限制</string>
+    <string name="life_kit_name">套件名稱</string>
+    <string name="life_kit_name_hint">例如店名</string>
+    <string name="life_kit_apps_title">套件的應用程式</string>
+    <string name="life_kit_restrictions">工作資料夾中的限制：</string>
+    <string name="life_kit_save">儲存檔案</string>
+    <string name="life_kit_saved">已儲存。把檔案傳給你的團隊，每個人在 Shelter 的「生活小幫手」中匯入即可。</string>
+    <string name="life_kit_invalid">這個檔案不是 Shelter 可用的團隊套件：\n%1$s</string>
+    <string name="life_kit_import_confirm">要設定套件「%1$s」嗎？以下應用程式會放進工作資料夾：</string>
+    <string name="life_kit_import_note">已在個人資料夾中的應用程式會被複製，其他的則會在工作資料夾中的商店開啟。沒有其他人能存取你的手機。</string>
+    <string name="life_kit_import_yes">設定</string>
+    <string name="life_kit_active">套件：%1$s</string>
+    <plurals name="life_kit_apps">
+        <item quantity="other">%1$d 個應用程式</item>
+    </plurals>
+    <string name="life_kit_missing">還有 %1$d 個待安裝</string>
+    <string name="life_kit_install">安裝缺少的應用程式</string>
+    <string name="life_kit_store">在商店中開啟（工作資料夾）</string>
+    <string name="life_kit_leave">我離職了</string>
+    <string name="life_kit_leave_desc">從工作資料夾移除套件的應用程式和它們的資料</string>
+    <string name="life_kit_leave_confirm">要從工作資料夾移除 %1$s 的這些應用程式和所有資料（裡面的聊天、檔案、帳號）嗎？\n%2$s\n\n請先匯出你想保留的內容。</string>
+    <string name="life_kit_leave_none">要離開套件「%1$s」嗎？不會移除任何應用程式，只會解除套件開啟的限制。</string>
+    <string name="life_kit_leave_kept">已保留，因為它們在套件之前就已在工作資料夾中：\n%1$s</string>
+    <string name="life_kit_kept">已保留：在套件之前就已存在</string>
+    <string name="life_kit_leave_continue">繼續</string>
+    <string name="life_kit_leave_sure">這個動作無法復原。</string>
+    <string name="life_kit_leave_yes">移除</string>
+    <string name="life_kit_left">正在移除套件的應用程式。如果 Android 要你確認，輕觸工作資料夾傳來的通知即可開啟確認畫面。</string>
+    <string name="life_kit_left_none">你已離開套件。它的限制已解除，沒有移除任何應用程式。</string>
+    <string name="life_kit_removed_title">已移除 %1$s</string>
+    <string name="life_kit_removed_desc">它屬於你已離開的團隊套件。</string>
+    <string name="life_kit_confirm_title">%1$s 已凍結並清空</string>
+    <string name="life_kit_confirm_desc">它屬於你已離開的團隊套件。輕觸這裡即可永久移除（Android 會要求你確認）。</string>
+
+    <!-- 遊戲 -->
+    <string name="life_games">兩個空間中的遊戲</string>
+    <string name="life_games_both">個人資料夾中也有：請檢查它儲存到哪個 Google 帳號</string>
+    <string name="life_games_none">沒有遊戲同時安裝在兩個空間中。</string>
+    <string name="life_games_desc">第二個遊戲帳號應該放在工作資料夾中，並使用專屬的 Google 帳號。如果兩個副本使用同一個 Play 遊戲帳號，它們會共用同一個雲端存檔並互相覆寫。</string>
+    <string name="life_games_text">%1$s 的兩個副本可能會儲存到同一個 Play 遊戲帳號。若要保留兩份獨立的進度：\n\n1. 在工作資料夾中新增第二個 Google 帳號（工作的「設定」&gt;「帳戶」&gt;「新增帳戶」）。\n2. 開啟工作副本，在它詢問 Play 遊戲帳號時選擇那個帳號。\n3. 絕對不要在兩邊登入同一個遊戲帳號。</string>
+    <string name="life_games_open_settings">開啟工作的「設定」</string>
+
+    <!-- 家庭 -->
+    <string name="life_families">家庭</string>
+    <string name="life_parents_clash">Google 家長監護功能與 Shelter</string>
+    <string name="life_parents_clash_desc">為什麼兩者無法並用，以及替代方案</string>
+    <string name="life_parents_clash_text">Google 的裝置端家長監護功能（Family Link）在手機上有工作資料夾時會拒絕執行。Shelter 需要工作資料夾，所以兩者無法並用。\n\nShelter 改為提供自己的兒童設定，只在這支手機上運作：\n- 兒童模式：只能使用你允許的應用程式，離開時需要你的指紋或螢幕鎖定。\n- 每個應用程式的每日時間，加上「要求更多時間」：孩子提出要求，你在同一支手機上核准。\n- 夜間停用時間。\n- 搭配 Shizuku，個人應用程式也能設定限制和就寢時間。\n\n它做不到的事：無法從你自己的手機遠端控制，本頁也沒有網頁過濾功能。</string>
+    <string name="life_kids_setup">設定兒童模式</string>
+    <string name="life_kids_setup_desc">允許的應用程式、每日時間、夜間停用時間</string>
+    <string name="life_kids_allowed">孩子可以使用的應用程式</string>
+    <string name="life_kids_hidden">孩子使用手機時要隱藏的應用程式</string>
+    <string name="life_kids_daily">每個允許的應用程式的每日時間</string>
+    <string name="life_kids_no_limit">無每日限制</string>
+    <string name="life_kids_downtime">夜間停用時間</string>
+    <string name="life_kids_downtime_set">選擇時間</string>
+    <string name="life_kids_downtime_none">無停用時間</string>
+    <string name="life_kids_downtime_from">停用時間開始於</string>
+    <string name="life_kids_downtime_to">停用時間結束於</string>
+    <string name="life_kids_mode_name">兒童</string>
+    <string name="life_everyday_mode_name">日常</string>
+    <string name="life_kids_ready">兒童模式已準備就緒</string>
+    <string name="life_kids_ready_text">把手機交給孩子時切換到這個模式。離開時需要你的指紋或螢幕鎖定，這段期間 Shelter 本身也會保持鎖定。</string>
+    <string name="life_kids_ready_downtime">允許的應用程式已加入停用時間的「自動凍結」清單。</string>
+    <string name="life_kids_switch_now">立即切換</string>
+    <string name="life_kids_time">螢幕使用時間與「要求更多時間」</string>
+    <string name="life_kids_time_desc">每日限制、每日開啟次數、個人應用程式</string>
+
+    <!-- 要求更多時間 -->
+    <string name="life_more_tap">輕觸即可要求更多時間。</string>
+    <string name="life_more_tap_page">輕觸即可給予更多時間。</string>
+    <string name="life_more_title">給 %1$s 更多時間</string>
+    <string name="life_more_minutes">多 %1$d 分鐘</string>
+    <plurals name="life_more_opens">
+        <item quantity="other">多 %1$d 次</item>
+    </plurals>
+    <string name="life_more_parent">要給 %2$s %1$s 嗎？</string>
+    <string name="life_more_granted">今天已給 %2$s %1$s</string>
+    <string name="life_more_refused">未核准</string>
+    <string name="life_more_no_lock">家長需要用手機的指紋或螢幕鎖定來核准，但這支手機沒有設定。請先設定螢幕鎖定。</string>
+    <string name="life_more_desc">應用程式達到限制時，它的通知會提供「要求更多時間」：額外的時間需要用手機的指紋或螢幕鎖定核准，而且只在今天有效。</string>
+    <string name="life_more_change_limit">變更限制</string>
+    <string name="life_more_extra_today">今天額外 %1$s</string>
+
+    <!-- 每日開啟次數 -->
+    <string name="life_opens">每日開啟次數</string>
+    <plurals name="life_opens_a_day">
+        <item quantity="other">每天 %1$d 次</item>
+    </plurals>
+    <string name="life_opens_today">今天 %1$d / %2$d</string>
+    <string name="life_opens_none_left">今天的開啟次數已用完。</string>
+    <string name="life_opens_add">新增開啟次數限制</string>
+    <string name="life_opens_add_desc">以每天的開啟次數來限制應用程式，而不是以分鐘計算</string>
+    <string name="life_opens_for">%1$s 的每日開啟次數</string>
+    <string name="life_opens_remove">不限開啟次數</string>
+    <string name="life_opens_desc">一分鐘內回到應用程式算同一次。超過次數後，應用程式會暫停到午夜。和每日限制一樣，需要使用狀況存取權。</string>
+    <string name="life_opens_last_title">今天最後一次開啟 %1$s</string>
+    <string name="life_opens_last_desc">這是它今天最後一次開啟，好好把握。</string>
+    <string name="life_opens_reached_title">%1$s：今天的開啟次數已用完</string>
+    <plurals name="life_opens_reached_desc">
+        <item quantity="other">它今天可以開啟 %1$d 次，現在會暫停到午夜。</item>
+    </plurals>
+
+    <!-- 個人應用程式 -->
+    <string name="life_p">個人應用程式（搭配 Shizuku）</string>
+    <string name="life_p_desc">為工作資料夾以外的應用程式設定每日限制和就寢時間。Shelter 透過 Shizuku 暫停它們，方式和系統內建的應用程式計時器相同。已暫停的應用程式也要透過 Shizuku 恢復：如果 Shizuku 停止了（例如重新啟動後），它們會一直暫停，直到 Shizuku 再次執行。</string>
+    <string name="life_p_shizuku_missing">Shizuku 未執行</string>
+    <string name="life_p_shizuku_missing_desc">暫停個人應用程式時需要</string>
+    <string name="life_p_shizuku_text">Shelter 管理工作資料夾，但無權管理個人應用程式。免費應用程式 Shizuku 可以把暫停它們的權限借給 Shelter。請安裝 Shizuku 並啟動它（透過「無線偵錯」或電腦），然後回到這裡。</string>
+    <string name="life_p_shizuku_allow">允許 Shelter 使用 Shizuku</string>
+    <string name="life_p_shizuku_allow_desc">Shizuku 只會詢問你一次</string>
+    <string name="life_p_usage">允許使用狀況存取權（個人）</string>
+    <string name="life_p_usage_desc">為了計算個人應用程式的使用時間，Shelter 也需要個人資料夾中的使用狀況存取權</string>
+    <string name="life_p_add">為個人應用程式新增限制</string>
+    <string name="life_p_add_desc">時間用完後，應用程式會暫停到當天結束</string>
+    <string name="life_p_bed">個人應用程式的就寢時間</string>
+    <plurals name="life_p_bed_on">
+        <item quantity="other">%1$s 至 %2$s，%3$d 個應用程式</item>
+    </plurals>
+    <string name="life_p_bed_off">關閉</string>
+    <string name="life_p_bed_set">選擇應用程式和時間</string>
+    <string name="life_p_bed_clear">關閉</string>
+    <string name="life_p_bed_apps">就寢時間暫停的應用程式</string>
+    <string name="life_p_bed_from">就寢時間開始於</string>
+    <string name="life_p_bed_to">就寢時間結束於</string>
+    <string name="life_p_release">立即恢復所有個人應用程式</string>
+    <string name="life_p_release_desc">結束今天的限制和今晚的就寢時間</string>
+    <string name="life_p_reached_desc">它會暫停到午夜。</string>
+    <string name="life_p_needs_shizuku">個人應用程式需要 Shizuku：請啟動 Shizuku 並允許 Shelter</string>
+    <string name="life_p_protected">這個應用程式永遠不會被暫停（Shelter、Shizuku、設定、電話、訊息或主畫面應用程式）</string>
+    <string name="life_p_bed_all_protected">這些應用程式都無法在就寢時間暫停（Shelter、Shizuku、設定、電話、訊息和主畫面應用程式永遠不會被暫停）。沒有做任何變更。</string>
+
+    <!-- 輔助空間 -->
+    <string name="life_assisted">長輩：輔助空間</string>
+    <string name="life_assisted_setup">設定輔助空間</string>
+    <string name="life_assisted_setup_desc">把銀行應用程式放在工作資料夾，避開螢幕分享和來自連結的應用程式</string>
+    <string name="life_assisted_confirm">這會變更：\n- 工作資料夾中不能安裝來源不明（連結或檔案）的應用程式。Play 商店仍可在那裡安裝和更新應用程式，所以銀行應用程式會持續取得更新。\n- 工作應用程式不能截圖或分享螢幕，所以就算來電者說服對方分享螢幕，也看不到銀行應用程式的任何內容。\n- Shelter 會顯示大圖示和較少的卡片。\n\n之後關閉輔助空間時，原本就已開啟的鎖定仍會保持開啟。請先把銀行應用程式放進工作資料夾。</string>
+    <string name="life_assisted_turn_on">開啟</string>
+    <string name="life_assisted_done">輔助空間已開啟</string>
+    <string name="life_assisted_on">輔助空間已開啟</string>
+    <string name="life_assisted_on_desc">不允許來源不明的應用程式，也不能分享工作應用程式的螢幕。輕觸即可關閉。</string>
+    <string name="life_assisted_repair">重新開啟它的鎖定</string>
+    <string name="life_assisted_repair_desc">其中一些後來被關閉了，例如在「安全性」頁面上</string>
+    <string name="life_assisted_off">關閉輔助空間</string>
+    <string name="life_assisted_off_confirm">要再次允許工作資料夾中的來源不明應用程式和螢幕截圖嗎？在輔助空間之前就已開啟的鎖定，或團隊套件要求的鎖定，會保持開啟。</string>
+    <string name="life_assisted_desc">詐騙者會要求對方分享螢幕或從連結安裝應用程式，再趁對方開啟銀行應用程式時下手。把銀行應用程式放在工作資料夾並開啟這些鎖定後，螢幕分享就看不到它們，來自連結的應用程式也無法安裝在它們旁邊。從 Play 商店安裝和更新仍然允許，所以銀行應用程式可以正常運作。</string>
+    <string name="life_helper">「打給我的幫手」按鈕</string>
+    <string name="life_helper_desc">主畫面上的大按鈕，可撥打給你信任的人</string>
+    <string name="life_helper_dialog">按鈕會開啟「電話」應用程式並填好號碼，要不要按下撥號仍由他們自己決定。</string>
+    <string name="life_helper_name_hint">名稱（例如小美）</string>
+    <string name="life_helper_number_hint">電話號碼</string>
+    <string name="life_helper_add">新增到主畫面</string>
+    <string name="life_helper_added">請在主畫面上確認</string>
+    <string name="life_helper_label">打給 %1$s</string>
+    <string name="life_helper_default_name">我的幫手</string>
+    <string name="life_helper_bad_number">這不是電話號碼</string>
+    <string name="life_helper_number_as_text">號碼以數字形式傳送（--ei、--el 或 JSON 數字），開頭的 0 可能會遺失。請以文字傳送：--es number 07700900123，或使用 JSON 字串。</string>
+    <string name="life_helper_unsupported">這支手機的主畫面不接受應用程式加入的按鈕</string>
+
+    <!-- 為雇主的工作資料夾騰出空間 -->
+    <string name="life_room">為雇主的工作資料夾騰出空間</string>
+    <string name="life_room_intro">一支手機只能有一個工作資料夾。如果雇主的應用程式（Intune Company Portal 等）需要它，就得先移除 Shelter。請依序完成以下步驟：</string>
+    <string name="life_room_list">儲存你的工作應用程式清單</string>
+    <string name="life_room_list_desc">一個文字檔。之後可在「Plus」分頁 &gt;「應用程式」&gt;「依清單重建工作資料夾」讀回它</string>
+    <string name="life_room_file_name">shelter-work-apps.txt</string>
+    <!-- 寫入檔案的內容：不要使用「字.字」形式的文字 -->
+    <string name="life_room_file_header"># Shelter 工作資料夾中的應用程式。在 Shelter 中：「Plus」分頁 &gt;「應用程式」&gt;「依清單重建工作資料夾」會讀取這個檔案。</string>
+    <plurals name="life_room_saved">
+        <item quantity="other">已儲存 %1$d 個應用程式</item>
+    </plurals>
+    <string name="life_room_files">複製檔案，移除工作資料夾</string>
+    <string name="life_room_files_desc">在「安全性」頁面上：先「救援檔案」，再「刪除工作資料夾」。應用程式資料會遺失，請先匯出應用程式允許匯出的內容。Shelter 的設定：「工具」分頁 &gt;「匯出」。</string>
+    <string name="life_room_private">或使用私人空間</string>
+    <string name="life_room_private_desc">Android 15 以上版本：可與雇主的工作資料夾並存的第二個空間</string>
+    <string name="life_room_private_text">從 Android 15 開始，「設定」&gt;「安全性與隱私權」&gt;「私人空間」可提供第二個上鎖的空間，能和雇主的工作資料夾同時存在。它有自己的應用程式和 Google 帳號，可以上鎖並隱藏。Shelter 不會管理它，但你儲存的清單上的應用程式可以重新安裝在那裡。\n\n並非所有手機製造商都已提供私人空間。</string>
+
+    <!-- 頁面頂端、各區段狀態和較短的文字 -->
+    <string name="life_lead">為家庭、聯絡人、日曆和零工提供的小幫手。</string>
+
+    <plurals name="life_contacts_status_n">
+        <item quantity="other">已複製 %d 位聯絡人</item>
+    </plurals>
+    <string name="life_contacts_status_none">讓第二個 WhatsApp 只看到你挑選的人</string>
+    <string name="life_busy_status">在工作日曆中顯示你在忙</string>
+    <string name="life_qs_status">從工作應用程式用 Quick Share 傳檔</string>
+    <plurals name="life_driver_status_n">
+        <item quantity="other">%d 個司機應用程式</item>
+    </plurals>
+    <string name="life_driver_status_none">讓司機應用程式保持執行並大聲響鈴</string>
+    <string name="life_kit_status_none">為小團隊設定手機</string>
+    <string name="life_games_status">用兩個帳號玩同一款遊戲</string>
+    <string name="life_families_status">兒童模式、限制和就寢時間</string>
+    <string name="life_assisted_status">更安全的銀行應用程式空間</string>
+    <string name="life_room_status">如果你的工作需要工作資料夾</string>
+
+    <string name="life_two_open_desc_short">第二個 WhatsApp、簡訊驗證碼、第二個號碼</string>
+    <string name="life_contacts_auto_desc_short">開啟 Shelter 時複製變更，每天最多兩次</string>
+    <string name="life_contacts_remove_desc_short">刪除副本，個人聯絡人不受影響</string>
+    <string name="life_busy_auto_desc_short">開啟 Shelter 時複製變更，每天最多兩次</string>
+    <string name="life_qs_toggle_short">分享選單中的 Quick Share</string>
+    <string name="life_qs_toggle_desc_short">工作應用程式可用 Quick Share 一步傳送檔案</string>
+    <string name="life_assisted_setup_desc_short">保護銀行應用程式，避開螢幕分享和應用程式連結</string>
+    <string name="life_assisted_on_desc_short">已封鎖來源不明的應用程式和工作應用程式的螢幕分享</string>
+    <string name="life_parents_clash_short">Google Family Link 與 Shelter</string>
+    <string name="life_kids_time_short">螢幕使用時間和額外時間</string>
+    <string name="life_room_list_desc_short">一個文字檔，之後可用來重建工作資料夾</string>
+    <string name="life_room_files_desc_short">救援你的檔案，然後刪除工作資料夾</string>
+    <string name="life_room_private_desc_short">與雇主的工作資料夾並存的第二個空間</string>
+
+    <string name="life_check_fix">待修正：</string>
+    <string name="life_check_fine">正常：</string>
+    <string name="life_kit_list_missing">尚未安裝：</string>
+    <string name="life_kit_list_here">在工作資料夾中：</string>
+</resources>

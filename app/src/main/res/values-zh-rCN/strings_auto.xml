@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus 2.1：自动化、主屏幕和高级用户 -->
+<resources>
+    <!-- 自动冻结与规则页面 -->
+    <string name="automation_lead">让应用自动冻结：在你离开时、夜间或重启后。</string>
+    <plurals name="automation_status_n">
+        <item quantity="other">%d 个应用会自动冻结</item>
+    </plurals>
+    <string name="automation_status_off">还没有应用会自动冻结</string>
+    <string name="automation_status_api_on">MacroDroid：开启</string>
+    <string name="automation_category_plus_short">更多自动化</string>
+    <string name="automation_screen_off_short">屏幕关闭后冻结</string>
+    <string name="automation_api_desc_short">MacroDroid 和 Tasker 可以冻结、解冻、打开应用和锁定</string>
+    <string name="api_events_short">告诉其他应用发生了什么</string>
+    <string name="api_events_desc_receivers_short">模式、专注或已冻结应用变化时，自动化应用会收到通知</string>
+    <string name="api_receivers_short">谁可以收到回复</string>
+    <string name="api_dangerous_desc_short">删除工作资料、清除应用数据、证书、通知历史记录</string>
+    <string name="api_dangerous_short">允许危险命令</string>
+    <string name="api_dangerous_confirm_title">允许危险命令？</string>
+    <string name="api_docs_short">全部命令</string>
+    <string name="automation_api_help_short">如何在 MacroDroid 中使用</string>
+    <string name="condition_entry_short">MacroDroid 的条件</string>
+    <string name="auto_entry_desc_short">文件夹、快捷方式、NFC 标签、应用设置等</string>
+
+    <!-- 高级工具页面 -->
+    <string name="auto_lead">额外工具：主屏幕文件夹、自定义名称的快捷方式、应用设置。</string>
+    <string name="auto_intro">用于自动化和主屏幕的高级工具。这里的所有功能也可以通过 MacroDroid、Tasker 或 adb 使用（见自动化指南）。</string>
+    <string name="auto_entry_desc">工作文件夹、快捷方式、NFC 标签、应用设置、给其他应用的能力、分享配置</string>
+    <string name="auto_not_here">Shelter 不提供的功能</string>
+    <string name="auto_not_here_desc">地点规则（需要一直获取你的位置；Wi-Fi 规则或 MacroDroid 做得更好），以及重命名桌面的「工作」标签页（应用没有安全的方法做到）。</string>
+    <string name="auto_settings_missing">这台手机没有这个设置页面。</string>
+    <string name="auto_access_given">已允许</string>
+    <string name="auto_access_give">允许</string>
+
+    <!-- 规则 -->
+    <string name="rules_lead">发生某件事时，Shelter 替你做点什么。</string>
+    <plurals name="rules_status_n">
+        <item quantity="other">%d 条规则</item>
+    </plurals>
+    <string name="rules_status_none">还没有规则</string>
+    <string name="rules_hero_add">添加规则</string>
+    <string name="rules_undo_desc_short">通过通知撤销规则或模式所做的更改</string>
+    <string name="auto_rules">规则</string>
+    <string name="auto_rules_open">规则</string>
+    <string name="auto_rules_open_desc">应用打开时、在其他国家/地区时、满足多个条件时...</string>
+    <string name="auto_rules_tap_hint">点按规则即可暂停、添加条件（「仅当...」）、分享或删除它。</string>
+    <string name="auto_rules_note">对于地点（到家、离开公司），Shelter 需要一直获取你的位置，所以这类规则交给 Wi-Fi 规则，或者使用 Shelter 插件的 MacroDroid 或 Tasker。关于应用的规则需要工作资料中的使用情况访问权限；关于手机网络的规则不需要任何权限。</string>
+    <string name="auto_rule_app_open">某个工作应用打开...</string>
+    <string name="auto_rule_app_close">离开某个工作应用...</string>
+    <string name="auto_rule_app_open_x">%1$s 打开</string>
+    <string name="auto_rule_app_close_x">离开 %1$s</string>
+    <string name="auto_rule_roaming_on">开始漫游</string>
+    <string name="auto_rule_roaming_off">结束漫游</string>
+    <string name="auto_rule_country_in">你到达某个国家/地区...</string>
+    <string name="auto_rule_country_out">你离开某个国家/地区...</string>
+    <string name="auto_rule_country_in_x">你到达 %1$s</string>
+    <string name="auto_rule_country_out_x">你离开 %1$s</string>
+    <string name="auto_rule_country_changed">移动网络所在的国家/地区变化</string>
+    <string name="auto_rule_sim_changed">插入另一张 SIM 卡</string>
+    <string name="auto_rule_conditions">某些条件全部成立...</string>
+    <string name="auto_rule_conditions_short">条件成立</string>
+    <string name="auto_rule_conditions_title">当以下条件全部成立时</string>
+    <string name="auto_rule_only_if_title">仅当</string>
+    <string name="auto_rule_only_if">仅当%1$s时</string>
+    <string name="auto_rule_when_all">当%1$s时</string>
+    <string name="auto_rule_and">、</string>
+    <string name="auto_rule_do_freeze_some">冻结一些应用...</string>
+    <string name="auto_rule_do_unfreeze_some">解冻一些应用...</string>
+    <string name="auto_rule_do_freeze">冻结 %1$s</string>
+    <string name="auto_rule_do_unfreeze">解冻 %1$s</string>
+    <string name="auto_rule_edit_conditions">仅当...（条件）</string>
+    <string name="auto_rule_usage_needed">为了知道工作应用何时打开或离开，Shelter 需要工作资料中的「使用情况访问权限」。在下一个页面中，选择 Shelter（带工作标志的那个）并允许。</string>
+    <string name="auto_country_hint">两个字母，如 DE、US 或 CN</string>
+    <string name="auto_country_bad">请输入国家/地区的两字母代码，如 DE、US 或 CN。</string>
+
+    <!-- 条件 -->
+    <string name="auto_cond_add">添加条件</string>
+    <string name="auto_cond_add_another">再添加一个条件</string>
+    <string name="auto_cond_continue">继续</string>
+    <string name="auto_cond_more">还要添加条件吗？</string>
+    <string name="auto_cond_save">保存</string>
+    <string name="auto_cond_none">没有条件：规则每次都会运行。</string>
+    <string name="auto_cond_from">从</string>
+    <string name="auto_cond_to">到</string>
+    <string name="auto_cond_percent_hint">百分比，1 到 100</string>
+    <string name="auto_cond_charging">充电中</string>
+    <string name="auto_cond_not_charging">未充电</string>
+    <string name="auto_cond_wifi">已连接 Wi-Fi</string>
+    <string name="auto_cond_not_wifi">未连接 Wi-Fi</string>
+    <string name="auto_cond_headset">已插入耳机</string>
+    <string name="auto_cond_not_headset">未插入耳机</string>
+    <string name="auto_cond_bt_audio">已连接 Bluetooth 音频</string>
+    <string name="auto_cond_not_bt_audio">未连接 Bluetooth 音频</string>
+    <string name="auto_cond_power_saver">省电模式已开启</string>
+    <string name="auto_cond_not_power_saver">省电模式已关闭</string>
+    <string name="auto_cond_roaming">漫游中</string>
+    <string name="auto_cond_not_roaming">未漫游</string>
+    <string name="auto_cond_battery_below">电量低于 %1$d%%</string>
+    <string name="auto_cond_between">%1$s 至 %2$s 之间</string>
+    <string name="auto_cond_days">每%1$s</string>
+    <string name="auto_cond_country">位于 %1$s</string>
+    <string name="auto_cond_mode">模式为「%1$s」</string>
+    <string name="auto_cond_no_mode">未开启任何模式</string>
+    <string name="auto_cond_app">%1$s 已打开</string>
+    <string name="auto_cond_not">非（%1$s）</string>
+    <string-array name="auto_condition_choices">
+        <item>充电中</item>
+        <item>未充电</item>
+        <item>已连接 Wi-Fi</item>
+        <item>未连接 Wi-Fi</item>
+        <item>已插入耳机</item>
+        <item>已连接 Bluetooth 音频</item>
+        <item>省电模式已开启</item>
+        <item>省电模式已关闭</item>
+        <item>电量低于...</item>
+        <item>两个时间之间...</item>
+        <item>某几天...</item>
+        <item>漫游中</item>
+        <item>未漫游</item>
+        <item>在某个国家/地区...</item>
+        <item>不在某个国家/地区...</item>
+        <item>某个模式已开启...</item>
+        <item>某个模式未开启...</item>
+        <item>某个工作应用已打开...</item>
+    </string-array>
+
+    <!-- 工作文件夹 -->
+    <string name="auto_folders">工作文件夹</string>
+    <string name="auto_folders_desc">主屏幕上的工作应用文件夹，适用于没有「工作」标签页的桌面。点按应用即可解冻并打开它。</string>
+    <string name="auto_folder_all">所有工作应用</string>
+    <string name="auto_folder_all_desc">%1$d 个应用，以上次打开 Shelter 应用列表时为准</string>
+    <plurals name="auto_folder_count">
+        <item quantity="other">%d 个应用</item>
+    </plurals>
+    <string name="auto_folder_new">新建文件夹</string>
+    <string name="auto_folder_new_desc">选择名称和要放进去的应用</string>
+    <string name="auto_folder_name_hint">文件夹名称，如：银行</string>
+    <string name="auto_folder_apps">「%1$s」中的应用</string>
+    <string name="auto_folder_pin_ask">把这个文件夹放到主屏幕上吗？</string>
+    <string name="auto_folder_pin">添加到主屏幕</string>
+    <string name="auto_folder_open">打开</string>
+    <string name="auto_folder_change_apps">更改应用</string>
+    <string name="auto_folder_rename">重命名</string>
+    <string name="auto_folder_delete">删除文件夹</string>
+    <string name="auto_folder_delete_desc">删除「%1$s」吗？应用会留在原处；指向这个文件夹的快捷方式将失效。</string>
+    <string name="auto_folder_all_refresh">为什么缺少某个应用</string>
+    <string name="auto_folder_all_refresh_desc">这个文件夹显示的是上次打开应用列表时 Shelter 看到的工作应用。安装新的工作应用后，请打开一次 Shelter 的列表。</string>
+    <string name="auto_folder_none">还没有文件夹。请在「工作文件夹」中创建一个。</string>
+    <string name="auto_folder_empty">还不知道有哪些工作应用。请打开一次 Shelter，让它能看到你工作资料中的应用。</string>
+    <string name="auto_folder_gone">这个文件夹已在 Shelter 中删除。</string>
+
+    <!-- 快捷方式 -->
+    <string name="auto_shortcuts">自定义名称和颜色的快捷方式</string>
+    <string name="auto_shortcut_make">创建快捷方式</string>
+    <string name="auto_shortcut_make_desc">为工作应用创建主屏幕快捷方式，名称和颜色由你决定，这样同一应用的两个副本就不会看起来一样</string>
+    <string name="auto_shortcut_make_desc_short">主屏幕上的工作应用，有自己的名称和颜色</string>
+    <string name="auto_shortcut_name">主屏幕上的名称</string>
+    <string name="auto_shortcut_name_hint">如：WhatsApp 店铺</string>
+    <string name="auto_shortcut_color">颜色</string>
+    <string-array name="auto_colors">
+        <item>无颜色（应用自己的图标）</item>
+        <item>橙色</item>
+        <item>红色</item>
+        <item>粉色</item>
+        <item>紫色</item>
+        <item>蓝色</item>
+        <item>青色</item>
+        <item>绿色</item>
+        <item>灰色</item>
+    </string-array>
+
+    <!-- 工作应用的 NFC 标签 -->
+    <string name="auto_nfc">NFC 标签</string>
+    <string name="auto_nfc_desc">让 NFC 标签能够送达工作应用，例如 Home Assistant 标签，或门禁应用的工牌。手机读到工作应用可以打开的标签时，Android 也会提供这个应用。工作应用不能处于冻结状态。有些手机根本不会把标签传给工作资料：如果没有任何变化，你的手机就是其中之一。</string>
+    <string name="auto_nfc_switch">让 NFC 标签送达工作应用</string>
+    <string name="auto_nfc_switch_desc">个人应用仍会收到它们的标签。默认关闭。</string>
+    <string name="auto_nfc_none">这台手机没有 NFC。</string>
+
+    <!-- 改变手机设置的模式 -->
+    <string name="auto_phone">改变手机设置的模式</string>
+    <string name="auto_phone_desc">模式还可以设置铃声、勿扰模式、亮度和媒体音量。请在「模式」中选择：点按一个模式，然后点按「手机设置」。在 Shelter 中切换模式（包括在 Plus 标签页中），或通过自动化应用（菜单中的「自动化本页」）切换时，这些设置会随之改变。由定时、规则、图块或其他应用触发的切换也会改变它们，前提是「同步工作截图」已开启（它负责从工作资料传递消息）。</string>
+    <string name="auto_phone_dnd">勿扰权限</string>
+    <string name="auto_phone_dnd_needed">勿扰模式和静音铃声需要此权限。点按即可允许 Shelter。</string>
+    <string name="auto_phone_write">修改系统设置</string>
+    <string name="auto_phone_write_needed">调节亮度需要此权限。点按即可允许 Shelter。</string>
+    <string name="auto_phone_modes">打开「模式」</string>
+    <string name="auto_phone_modes_desc">选择每个模式要改变什么</string>
+    <string name="auto_phone_dnd_ask">要更改勿扰模式或让手机静音，Android 需要你允许 Shelter 一次。在下一个页面中，选择 Shelter 并允许。</string>
+    <string name="auto_phone_write_ask">要更改亮度，Android 需要你允许 Shelter 修改系统设置一次。</string>
+    <string name="auto_phone_partly">这个模式的部分手机设置需要先获得你的许可：请查看「高级工具」。</string>
+    <string name="auto_mode_phone">手机设置</string>
+    <string name="auto_mode_phone_title">「%1$s」的手机设置</string>
+    <string name="auto_mode_phone_summary">另外：%1$s</string>
+    <string name="auto_mode_filters">此模式下的应用设置</string>
+    <plurals name="auto_mode_filters_summary">
+        <item quantity="other">更改 %d 个应用的设置</item>
+    </plurals>
+    <string name="auto_phone_keep">保持不变</string>
+    <string name="auto_phone_row_ringer">铃声：%1$s</string>
+    <string name="auto_phone_row_dnd">勿扰模式：%1$s</string>
+    <string name="auto_phone_row_brightness">亮度：%1$s</string>
+    <string name="auto_phone_row_media">媒体音量：%1$s</string>
+    <string name="auto_phone_done">完成</string>
+    <string name="auto_phone_dnd_is">勿扰模式：%1$s</string>
+    <string name="auto_phone_brightness_auto">自动亮度</string>
+    <string name="auto_phone_brightness_is">亮度 %1$d%%</string>
+    <string name="auto_phone_media_is">媒体音量 %1$d%%</string>
+    <string-array name="auto_ringer_choices">
+        <item>保持不变</item>
+        <item>响铃</item>
+        <item>振动</item>
+        <item>静音</item>
+    </string-array>
+    <string-array name="auto_dnd_choices">
+        <item>保持不变</item>
+        <item>关闭</item>
+        <item>仅限优先打扰</item>
+        <item>仅限闹钟</item>
+        <item>完全阻止</item>
+    </string-array>
+    <string-array name="auto_brightness_choices">
+        <item>保持不变</item>
+        <item>自动</item>
+        <item>10%</item>
+        <item>25%</item>
+        <item>50%</item>
+        <item>75%</item>
+        <item>100%</item>
+    </string-array>
+    <string-array name="auto_media_choices">
+        <item>保持不变</item>
+        <item>静音</item>
+        <item>25%</item>
+        <item>50%</item>
+        <item>75%</item>
+        <item>100%</item>
+    </string-array>
+
+    <!-- 应用设置（托管配置）和模式过滤 -->
+    <string name="auto_cfg">应用设置</string>
+    <string name="auto_cfg_desc">许多应用允许管理它们的一方设置部分选项：Chrome（无痕模式、安全搜索、屏蔽的网站）、Brave、Edge、Gboard 等。Shelter 管理着工作资料，所以可以为工作应用设置这些选项。每个应用自己决定遵守哪些。模式也可以更改它们：「模式」→ 点按一个模式 →「此模式下的应用设置」。</string>
+    <string name="auto_cfg_choose">更改应用的设置</string>
+    <string name="auto_cfg_choose_desc">提供设置的工作应用；打勾表示已设置部分选项</string>
+    <string name="auto_cfg_some_set">已设置部分选项</string>
+    <string name="auto_cfg_none">你的工作应用都没有为管理方提供设置。</string>
+    <string name="auto_cfg_mode_choose">「%1$s」中的应用设置</string>
+    <string name="auto_cfg_title">应用设置</string>
+    <string name="auto_cfg_intro">%1$s 提供的设置。更改会在应用下次读取设置时生效，通常是再次打开它时。</string>
+    <string name="auto_cfg_mode_intro">模式「%2$s」开启期间对 %1$s 所做的更改。模式结束后，设置会恢复原样。</string>
+    <string name="auto_cfg_lead">%1$s 允许 Shelter 为它设置的选项。</string>
+    <string name="auto_cfg_mode_lead">模式「%2$s」会更改的 %1$s 设置。</string>
+    <plurals name="auto_cfg_status_n">
+        <item quantity="other">已设置 %d 项</item>
+    </plurals>
+    <string name="auto_cfg_status_none">还没有设置任何项</string>
+    <string name="auto_cfg_filter_active">某个模式正在更改其中一些设置；模式结束后会恢复。</string>
+    <string name="auto_cfg_empty">这个应用没有声明任何设置。</string>
+    <string name="auto_cfg_quick">快速设置</string>
+    <string name="auto_cfg_safer">更安全的浏览</string>
+    <string name="auto_cfg_safer_desc">关闭无痕模式，开启安全搜索和 YouTube 的受限模式，过滤成人网站（以应用提供的为准）</string>
+    <string name="auto_cfg_safer_desc_short">关闭无痕模式，开启安全搜索，过滤成人网站</string>
+    <string name="auto_cfg_safer_confirm">为 %1$s 设置更安全的浏览吗？</string>
+    <string name="auto_cfg_apply">应用</string>
+    <string name="auto_cfg_settings">设置</string>
+    <string name="auto_cfg_more">更多</string>
+    <string name="auto_cfg_copy">复制为文本</string>
+    <string name="auto_cfg_copy_desc">用于保存，或在另一台手机上使用</string>
+    <string name="auto_cfg_paste">从文本粘贴</string>
+    <string name="auto_cfg_paste_desc">用你复制的设置替换这些设置</string>
+    <string name="auto_cfg_paste_none">请先把设置复制为文本（格式类似 {\"name\": value}）。</string>
+    <string name="auto_cfg_paste_confirm">用你复制的 %1$d 项替换 %2$s 的这些设置吗？</string>
+    <string name="auto_cfg_clear">全部清除</string>
+    <string name="auto_cfg_clear_desc">恢复为应用自己的默认值</string>
+    <string name="auto_cfg_clear_confirm">清除 Shelter 为 %1$s 设置的所有选项吗？</string>
+    <string name="auto_cfg_clear_mode">从此模式中移除</string>
+    <string name="auto_cfg_clear_mode_desc">这个模式将不再更改此应用的设置</string>
+    <string name="auto_cfg_clear_mode_confirm">在这个模式中不再更改 %1$s 的设置吗？</string>
+    <string name="auto_cfg_note">Shelter 只负责传递这些设置，无法检查应用如何使用它们。设置中可能包含隐私信息（账号、服务器地址）：只有在你允许可能删除或泄露数据的命令时，自动化应用才能读取或更改它们。</string>
+    <string name="auto_cfg_on">开启</string>
+    <string name="auto_cfg_off">关闭</string>
+    <string name="auto_cfg_unset">未设置（由应用决定）</string>
+    <string name="auto_cfg_mode_leave">模式不更改</string>
+    <string name="auto_cfg_now">当前：%1$s</string>
+    <string name="auto_cfg_mode_sets">模式设为：%1$s</string>
+    <string name="auto_cfg_mode_unchanged">模式不更改</string>
+    <string name="auto_cfg_default">未设置（应用默认值：%1$s）</string>
+    <string name="auto_cfg_not_set">未设置</string>
+    <string name="auto_cfg_nothing">无</string>
+    <plurals name="auto_cfg_items">
+        <item quantity="other">%d 项</item>
+    </plurals>
+    <string name="auto_cfg_group">一组设置</string>
+    <string name="auto_cfg_number_hint">整数（留空：不设置）</string>
+    <string name="auto_cfg_text_hint">文本（留空：不设置）</string>
+    <string name="auto_cfg_json_hint">JSON（留空：不设置）</string>
+    <string name="auto_cfg_bad_number">这不是整数。</string>
+    <string name="auto_cfg_bad_json">这不是有效的、类型正确的 JSON。</string>
+
+    <!-- 给其他应用的能力（委托） -->
+    <string name="auto_powers">给其他应用的能力</string>
+    <string name="auto_powers_desc">把 Shelter 的某项能力交给工作资料中的应用：例如让 Hail 或 App Manager 冻结应用，或让 VPN 应用安装它的证书。之后这个应用就能自行使用这项能力，无需询问。</string>
+    <string name="auto_powers_old">需要 Android 8 或更高版本。</string>
+    <string name="auto_powers_give">授予应用能力</string>
+    <string name="auto_powers_give_desc">选择一个工作应用，再选择它可以做什么</string>
+    <string name="auto_powers_for">%1$s 可以做什么</string>
+    <string name="auto_powers_confirm_title">授予 %1$s 这些能力吗？</string>
+    <string name="auto_powers_confirm">%1$s 将能在工作资料中执行以下操作，无需询问你：\n%2$s\n\n只把能力授予你信任的应用。你随时可以在这里收回。</string>
+    <string name="auto_powers_confirm_yes">授予</string>
+    <string name="auto_scope_package_access">冻结、解冻和暂停应用</string>
+    <string name="auto_scope_permission_grant">允许和拒绝应用权限</string>
+    <string name="auto_scope_app_restrictions">更改应用设置</string>
+    <string name="auto_scope_cert_install">安装和移除证书</string>
+    <string name="auto_scope_block_uninstall">阻止应用被卸载</string>
+    <string name="auto_scope_enable_system_app">开启内置应用</string>
+    <string name="auto_scope_install_existing">添加手机上已有的应用</string>
+    <string name="auto_scope_keep_uninstalled">保留已卸载的应用以备后用</string>
+    <string name="auto_scope_cert_selection">为应用选择证书</string>
+
+    <!-- 分享配置 -->
+    <string name="auto_share">分享配置</string>
+    <string name="auto_share_desc">把模式、规则或工作文件夹变成一段短代码和一个 QR 码。朋友复制这段代码（或用相机扫描 QR 码并复制文字），然后在他们的 Shelter 中导入。Shelter 本身不会把任何内容发送到任何地方。</string>
+    <string name="auto_share_mode">分享模式</string>
+    <string name="auto_share_rule">分享规则</string>
+    <string name="auto_share_folder">分享工作文件夹</string>
+    <string name="auto_share_this">分享</string>
+    <string name="auto_share_import">导入配置</string>
+    <string name="auto_share_import_desc">粘贴别人分享给你的代码</string>
+    <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
+    <string name="auto_share_import_yes">导入</string>
+    <string name="auto_share_not_code">这不是 Shelter 配置代码。代码以 SHELTER-SETUP:1: 开头</string>
+    <string name="auto_share_is_mode">名为「%1$s」的模式，包含 %2$d 个应用。只会添加你工作资料中已有的应用。</string>
+    <string name="auto_share_is_folder">名为「%1$s」的工作文件夹，包含 %2$d 个应用。</string>
+    <string name="auto_share_is_rule">一条规则。添加后处于暂停状态：请在「规则」中查看并开启它。</string>
+    <string name="auto_share_done_mode">已添加模式「%1$s」，包含其 %3$d 个应用中的 %2$d 个。</string>
+    <string name="auto_share_done_rule">已添加规则，处于暂停状态。打开「规则」查看并开启它。</string>
+    <string name="auto_share_done_folder">已添加文件夹。可以在「工作文件夹」中把它放到主屏幕上。</string>
+    <string name="auto_share_code_desc">用手机相机扫描，或者发送或复制代码。</string>
+    <string name="auto_share_code_long">内容太长，无法生成 QR 码：请改为发送或复制代码。</string>
+    <string name="auto_share_send">发送</string>
+    <string name="auto_share_copy">复制</string>
+    <string name="auto_share_copied">已复制</string>
+    <string name="auto_share_qr">配置的 QR 码</string>
+    <plurals name="auto_share_filters_ask">
+        <item quantity="other">这个模式还会更改 %d 个应用的设置。设置中可能包含账号或服务器地址等隐私信息。也要把它们放进代码吗？</item>
+    </plurals>
+    <string name="auto_share_filters_include">包含它们</string>
+    <string name="auto_share_filters_leave_out">不包含</string>
+    <string name="auto_share_mode_extras">代码中还有更多内容。勾选你也想添加的项：</string>
+    <string name="auto_share_with_schedule">它的定时。%1$s</string>
+    <string name="auto_share_with_kids">设为儿童模式：开启期间 Shelter 会自动锁定，离开此模式需要你的指纹或屏幕锁</string>
+    <string name="auto_share_with_phone">它的手机设置：%1$s</string>
+    <string name="auto_share_with_filters">它开启期间使用的应用设置：\n%1$s</string>
+    <string name="auto_share_filters_warning">只添加来自你信任的人的应用设置：它们可以更改应用连接到哪里（代理或其他服务器）以及允许什么。</string>
+    <string name="auto_share_left_out">未添加：%1$s。你可以在「模式」页面自己设置。</string>
+    <string name="auto_share_part_schedule">定时</string>
+    <string name="auto_share_part_kids">儿童模式</string>
+    <string name="auto_share_part_phone">手机设置</string>
+    <string name="auto_share_part_filters">应用设置</string>
+</resources>

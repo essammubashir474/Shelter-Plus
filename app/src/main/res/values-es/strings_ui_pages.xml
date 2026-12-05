@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus, "hazlo simple": textos nuevos de las páginas Modos, Concentración, Apps no fiables,
+     permisos, rastreadores, Dos cuentas y Archivos. -->
+<resources>
+    <!-- ==== Modos ==== -->
+    <string name="modes_lead">Grupos de apps de trabajo que activas juntas, como Trabajo o Fin de semana.</string>
+    <string name="modes_status_now">Ahora: %1$s</string>
+    <string name="modes_status_none">Ningún modo activo</string>
+    <string name="modes_hero_switch">Cambiar</string>
+    <string name="modes_on_now">Activo ahora</string>
+    <string name="modes_none_tile">Sin modo</string>
+    <string name="modes_current_desc_short">Cambia a otro modo o a ninguno</string>
+    <string name="modes_private_space_short">¿Modos o Espacio privado?</string>
+    <string name="modes_delete_title">¿Eliminar %1$s?</string>
+    <string name="modes_delete_body">Sus apps se quedan como están ahora.</string>
+    <string name="modes_preset_other_tile">Otro…</string>
+    <string name="modes_kids_on_short">Modo niños</string>
+
+    <!-- ==== Concentración y tiempo de uso ==== -->
+    <string name="focus_lead">Pasa menos tiempo en las apps que te enganchan.</string>
+    <string name="focus_status_until">Concentración hasta las %1$s</string>
+    <string name="focus_hero_stop">Terminar</string>
+    <string name="focus_hero_start">Concentrarse</string>
+    <plurals name="focus_status_limits">
+        <item quantity="one">%d app con límite diario</item>
+        <item quantity="many">%d apps con límite diario</item>
+        <item quantity="other">%d apps con límite diario</item>
+    </plurals>
+    <string name="focus_status_none">Sin sesión de concentración</string>
+    <string name="focus_session_stop_desc_short">La termina ahora y te devuelve las apps</string>
+    <string name="focus_limit_state">Hoy llevas %2$s de %1$s</string>
+    <string name="focus_limit_state_extra">Llevas %2$s de %1$s · %3$s extra</string>
+    <string name="focus_limit_state_out">Agotado por hoy · en pausa hasta medianoche</string>
+    <plurals name="focus_opens_state">
+        <item quantity="one">%1$d de %2$d apertura usada hoy</item>
+        <item quantity="many">%1$d de %2$d aperturas usadas hoy</item>
+        <item quantity="other">%1$d de %2$d aperturas usadas hoy</item>
+    </plurals>
+    <plurals name="focus_opens_state_extra">
+        <item quantity="one">%1$d de %2$d apertura usada · %3$d extra</item>
+        <item quantity="many">%1$d de %2$d aperturas usadas · %3$d extra</item>
+        <item quantity="other">%1$d de %2$d aperturas usadas · %3$d extra</item>
+    </plurals>
+    <string name="focus_opens_state_out">Hoy no quedan aperturas · en pausa hasta medianoche</string>
+    <plurals name="focus_opens_status">
+        <item quantity="one">%d app con límite de aperturas</item>
+        <item quantity="many">%d apps con límite de aperturas</item>
+        <item quantity="other">%d apps con límite de aperturas</item>
+    </plurals>
+    <string name="focus_bed_status">Cada noche %1$s–%2$s</string>
+    <string name="focus_bedtime_times_short">Horas de suspender y reanudar</string>
+    <string name="focus_calendar_mode_short">Modo durante reuniones</string>
+    <string name="life_p_short">Apps personales</string>
+    <string name="life_p_usage_desc_short">Necesario para contar el tiempo de las apps personales</string>
+    <string name="focus_back_status">Tiempo por app, informe semanal, limpieza</string>
+
+    <!-- ==== Apps no fiables (cuarentena) ==== -->
+    <string name="quarantine_lead">Aleja de tus contactos, fotos y ubicación una app que no puedes evitar.</string>
+    <plurals name="quarantine_status_n">
+        <item quantity="one">%d app en cuarentena</item>
+        <item quantity="many">%d apps en cuarentena</item>
+        <item quantity="other">%d apps en cuarentena</item>
+    </plurals>
+    <string name="quarantine_status_none">Aún no hay apps en cuarentena</string>
+    <string name="quarantine_hero_add">Añadir app</string>
+    <string name="quarantine_app_short">Aislada</string>
+    <string name="quarantine_add_desc_short">Rechaza sus permisos y la suspende cuando sales de ella</string>
+    <string name="quarantine_fg_net_short">Internet solo si está abierta</string>
+    <string name="quarantine_incognito_short">Borrar sus datos al salir</string>
+    <string name="quarantine_disposable_keep_tile">Sin fecha</string>
+    <string name="policy_block_outgoing_calls_short">Bloquear llamadas salientes</string>
+    <string name="quarantine_strict_desc_short">Apps nuevas: cámara, micrófono, ubicación y contactos rechazados</string>
+    <string name="quarantine_strip_location_desc_short">Las fotos que envías entre perfiles pierden su ubicación</string>
+    <plurals name="quarantine_switches_status">
+        <item quantity="one">Inicio estricto activo · %d rechazado</item>
+        <item quantity="many">Inicio estricto activo · %d rechazados</item>
+        <item quantity="other">Inicio estricto activo · %d rechazados</item>
+    </plurals>
+    <plurals name="quarantine_walls_status">
+        <item quantity="one">%d app tiene un muro</item>
+        <item quantity="many">%d apps tienen un muro</item>
+        <item quantity="other">%d apps tienen un muro</item>
+    </plurals>
+    <string name="quarantine_link_camera">Cámara y ubicación</string>
+    <string name="quarantine_link_camera_desc">Sus interruptores están en Ajustes del perfil de trabajo</string>
+
+    <!-- ==== Qué pueden usar las apps de trabajo (permisos) ==== -->
+    <string name="permissions_lead">Lo que puede usar cada app de trabajo. Toca una app para rechazar algo.</string>
+    <plurals name="permissions_status_n">
+        <item quantity="one">%d app de trabajo</item>
+        <item quantity="many">%d apps de trabajo</item>
+        <item quantity="other">%d apps de trabajo</item>
+    </plurals>
+
+    <!-- ==== Rastreadores en apps de trabajo ==== -->
+    <string name="trackers_lead">Código de publicidad y analítica encontrado dentro de tus apps de trabajo.</string>
+    <plurals name="trackers_status_apps">
+        <item quantity="one">%d app tiene rastreadores</item>
+        <item quantity="many">%d apps tienen rastreadores</item>
+        <item quantity="other">%d apps tienen rastreadores</item>
+    </plurals>
+    <string name="trackers_status_none">No hay rastreadores conocidos</string>
+    <string name="trackers_do_internet_desc">Le corta internet mientras está en segundo plano</string>
+    <string name="trackers_do_filter">Bloquear anuncios y rastreadores</string>
+    <string name="trackers_do_filter_desc">Las apps de trabajo no llegan a servidores de anuncios y rastreo</string>
+
+    <!-- ==== Dos cuentas ==== -->
+    <string name="dual_lead">Usa una segunda cuenta de una app, como un segundo WhatsApp.</string>
+    <string name="dual_status_ready">%1$s está en el perfil de trabajo</string>
+    <string name="dual_status_none">Aún sin configurar</string>
+    <string name="dual_hero_copy">Copiar WhatsApp</string>
+    <string name="dual_whatsapp_status_missing">WhatsApp no está en este teléfono</string>
+    <string name="dual_step_clone_short">Copia %1$s al perfil de trabajo</string>
+    <string name="dual_step_done_short">%1$s ya está copiado</string>
+    <string name="dual_step_verify_short">Verifica el segundo número</string>
+    <string name="dual_step_notify_short">Permite sus notificaciones</string>
+    <string name="dual_step_clone_desc_short">Lo copia al perfil de trabajo. El personal se queda como está.</string>
+    <string name="dual_step_verify_desc_short">Escribe el código que envía WhatsApp o deja que Shelter te lo copie</string>
+    <string name="dual_step_notify_desc_short">Permítelas cuando lo pida, para que los mensajes lleguen a tiempo</string>
+    <string name="dual_code_relay_desc_short">Muestra un botón Copiar cuando llega un código a tus apps personales</string>
+    <plurals name="dual_sets_status_n">
+        <item quantity="one">%d app se puede añadir</item>
+        <item quantity="many">%d apps se pueden añadir</item>
+        <item quantity="other">%d apps se pueden añadir</item>
+    </plurals>
+    <plurals name="dual_labels_status_n">
+        <item quantity="one">%d copia tiene nombre</item>
+        <item quantity="many">%d copias tienen nombre</item>
+        <item quantity="other">%d copias tienen nombre</item>
+    </plurals>
+    <plurals name="dual_sim_status_n">
+        <item quantity="one">%d app pide enviar SMS</item>
+        <item quantity="many">%d apps piden enviar SMS</item>
+        <item quantity="other">%d apps piden enviar SMS</item>
+    </plurals>
+    <string name="dual_link_shortcut">Acceso directo con nombre propio</string>
+    <string name="dual_link_shortcut_desc">Un icono para la copia de trabajo, con el nombre que elijas</string>
+    <string name="dual_link_contacts">Contactos del segundo WhatsApp</string>
+    <string name="dual_link_contacts_desc">Elige qué personas puede ver la copia de trabajo</string>
+    <string name="dual_link_keep">Mantenerla activa</string>
+    <string name="dual_link_keep_desc">Para que Android no detenga la copia de trabajo en segundo plano</string>
+    <string name="life_sim_links_short">Enviar SMS con tu app Mensajes</string>
+    <string name="life_sim_links_desc_short">Sus SMS se abren en tu app Mensajes personal y salen desde la SIM</string>
+    <string name="life_number_guide_desc_short">Formas de conseguir un número para la segunda cuenta</string>
+
+    <!-- ==== Archivos ==== -->
+    <string name="files_move_status">Copiar o mover muchas carpetas a la vez</string>
+    <string name="files_copy_many_short">Copiar varias carpetas</string>
+    <string name="files_move_many_short">Mover varias carpetas</string>
+    <string name="files_nomedia_short">Ocultar copias de la galería</string>
+    <string name="files_downloads_shortcut_short">Descargas de trabajo en inicio</string>
+    <string name="files_copy_many_desc_short">Elige carpetas: cada una conserva su sitio en el perfil de trabajo</string>
+    <string name="files_move_many_desc_short">Como copiar, pero los originales se borran una vez copiados</string>
+    <string name="files_nomedia_desc_short">Las galerías del perfil de trabajo ignoran las carpetas copiadas</string>
+    <string name="files_link_sharing_desc">Enviar a trabajo o personal, Pasarela de archivos, copiar una carpeta</string>
+    <string name="files_link_rescue">Sacar los archivos de trabajo</string>
+    <string name="files_link_rescue_desc">Fotos, descargas y otros archivos, a tu almacenamiento personal</string>
+</resources>

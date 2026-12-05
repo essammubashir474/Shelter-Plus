@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- من يرى ما في الملف الشخصي للعمل (plus/FeatExposure.java, ui/ExposurePage.java) -->
+<resources>
+    <string name="exposure_intro">يعزل الملف الشخصي للعمل تطبيقاته، لكن تطبيقات الجانب الشخصي تظل قادرة على النظر إلى داخله: عبر «سهولة الاستخدام»، والوصول إلى الإشعارات، ولوحة المفاتيح، ومشاركة الشاشة، والمساعد. هذه الأدوات تسدّ الثغرات، أو تكشفها لك على الأقل.</string>
+
+    <!-- كلمات شائعة -->
+    <string name="exposure_switch_on">تشغيل</string>
+    <string name="exposure_switch_off">إيقاف</string>
+    <string name="exposure_close">إغلاق</string>
+    <string name="exposure_open_settings">فتح الإعدادات</string>
+    <string name="exposure_open_app_info">فتح «معلومات التطبيق»</string>
+    <string name="exposure_no_settings">لا توجد شاشة إعدادات كهذه في هذا الهاتف.</string>
+    <string name="exposure_needs_android">يحتاج إلى Android %1$s أو أحدث</string>
+    <string name="exposure_yes">نعم</string>
+    <string name="exposure_no">لا</string>
+    <string name="exposure_some">بعض التطبيقات</string>
+    <string name="exposure_on">مفعّل</string>
+    <string name="exposure_off">متوقف</string>
+    <string name="exposure_none_word">لا شيء</string>
+
+    <!-- درع الاحتيال -->
+    <string name="exposure_scam">درع الاحتيال</string>
+    <string name="exposure_scam_switch">درع الاحتيال لتطبيقات البنوك</string>
+    <string name="exposure_scam_switch_desc">تظهر تطبيقات العمل سوداء عند مشاركة الشاشة، ولا تثبيت من خارج متجر التطبيقات، وتنبيه عند ظهور تطبيق لمشاركة الشاشة.</string>
+    <string name="exposure_scam_on_title">ماذا تريد أن يفعل الدرع؟</string>
+    <string name="exposure_scam_opt_unknown">حظر التثبيت من خارج متجر التطبيقات في الملف الشخصي للعمل</string>
+    <string name="exposure_scam_opt_alarm">تنبيه عند ظهور تطبيق لمشاركة الشاشة أو للوصول عن بُعد</string>
+    <string name="exposure_scam_opt_a11y">قفل «سهولة الاستخدام»: لا خدمة سهولة استخدام جديدة على الهاتف كله</string>
+    <string name="exposure_scam_opt_protection">السماح لـ Android بفحص تطبيقات العمل بحثًا عن الاحتيال (إن كان الهاتف يوفّر ذلك)</string>
+    <string name="exposure_scam_off_title">هل تريد إيقاف درع الاحتيال؟</string>
+    <string name="exposure_scam_off_desc">ستتمكن مشاركة الشاشة من رؤية تطبيقات العمل مجددًا، وكل ما شغّله الدرع غير ذلك يعود كما كان. المفاتيح التي ضبطتها بنفسك تبقى كما هي.</string>
+    <string name="exposure_scam_partly">الدرع مفعّل، لكن لم ينجح كل جزء منه:\n%1$s</string>
+    <string name="exposure_scam_note">أبقِ تطبيقات البنوك والدفع في الملف الشخصي للعمل. إذا طلب منك أحد عبر الهاتف تثبيت تطبيق أو مشاركة شاشتك، فأنهِ المكالمة: البنوك لا تطلب ذلك أبدًا. لقطات الشاشة لتطبيقات العمل محظورة ما دام الدرع مفعّلًا.</string>
+    <string name="exposure_banking">تطبيقات البنوك</string>
+    <string name="exposure_banking_desc">اختر تطبيقات البنوك والدفع التي تحتفظ بها في الملف الشخصي للعمل</string>
+    <string name="exposure_banking_freeze">تجميد تطبيقات البنوك الآن</string>
+    <string name="exposure_banking_freeze_desc">للحظة التي يضغط عليك فيها أحد لتفتح تطبيق البنك وهو يرى شاشتك</string>
+    <string name="exposure_banking_frozen">تطبيقات البنوك المجمّدة: %1$d</string>
+    <string name="exposure_banking_none">لا تطبيقات بنوك مختارة بعد.</string>
+
+    <!-- فحص الانكشاف -->
+    <string name="exposure_check">فحص الانكشاف</string>
+    <string name="exposure_check_open">من يرى تطبيقاتك</string>
+    <string name="exposure_check_none">لا يوجد تطبيق من خارج النظام يمكنه رؤية تطبيقات العمل من الجانب الشخصي</string>
+    <plurals name="exposure_check_some">
+        <item quantity="zero">%d تطبيق في الجانب الشخصي يمكنه رؤية تطبيقات العمل. انقر للاطلاع.</item>
+        <item quantity="one">تطبيق واحد في الجانب الشخصي يمكنه رؤية تطبيقات العمل. انقر للاطلاع.</item>
+        <item quantity="two">تطبيقان في الجانب الشخصي يمكنهما رؤية تطبيقات العمل. انقر للاطلاع.</item>
+        <item quantity="few">%d تطبيقات في الجانب الشخصي يمكنها رؤية تطبيقات العمل. انقر للاطلاع.</item>
+        <item quantity="many">%d تطبيقًا في الجانب الشخصي يمكنه رؤية تطبيقات العمل. انقر للاطلاع.</item>
+        <item quantity="other">%d تطبيق في الجانب الشخصي يمكنه رؤية تطبيقات العمل. انقر للاطلاع.</item>
+    </plurals>
+    <string name="exposure_check_intro">كل ما في الجانب الشخصي يمكنه النظر إلى تطبيقات العمل، وما يسمح الملف الشخصي للعمل بمروره. انقر على صف لترى التفاصيل وطريقة لإيقافه.</string>
+    <string name="exposure_check_personal">تطبيقات في الجانب الشخصي</string>
+    <string name="exposure_check_work">ما يسمح الملف الشخصي للعمل بمروره</string>
+    <string name="exposure_check_note">برامج الملاحقة وتطبيقات العرض عن بُعد تستخدم هذه الأبواب بالضبط. إذا لم تُعِدّ شيئًا منها بنفسك فأوقفه، لكن اقرأ خطة السلامة أولًا إن كان أحد قد يلاحظ ذلك.</string>
+    <string name="exposure_door_none">لا شيء</string>
+    <string name="exposure_door_only_system">ما يخص النظام فقط: %1$s</string>
+    <string name="exposure_door_system">النظام</string>
+    <string name="exposure_door_no_icon">بلا أيقونة على الشاشة الرئيسية</string>
+    <string name="exposure_door_invisible">مخفي عن التطبيقات الأخرى</string>
+    <string name="exposure_door_a11y">خدمات سهولة الاستخدام</string>
+    <string name="exposure_door_a11y_what">ترى هذه الخدمات كل ما على الشاشة ويمكنها النقر بدلًا منك، في تطبيقات العمل أيضًا. تحتاج إليها قارئات الشاشة، وكذلك برامج التجسس وأحصنة طروادة المصرفية.</string>
+    <string name="exposure_door_listeners">الوصول إلى الإشعارات</string>
+    <string name="exposure_door_listeners_what_open">تقرأ هذه التطبيقات نص كل إشعار. ويمكنها الآن قراءة إشعارات العمل أيضًا.</string>
+    <string name="exposure_door_listeners_what_closed">تقرأ هذه التطبيقات نص كل إشعار شخصي. أما إشعارات العمل فمحجوبة عنها (إلا التطبيقات التي سمحت لها).</string>
+    <string name="exposure_fix_listeners">حجب إشعارات العمل عنها</string>
+    <string name="exposure_fix_listeners_desc">لن ترى التطبيقات الشخصية التي لديها وصول إلى الإشعارات إشعاراتِ العمل بعد الآن</string>
+    <string name="exposure_door_admins">تطبيقات مشرف الجهاز</string>
+    <string name="exposure_door_admins_what">يمكن لهذه التطبيقات قفل الهاتف، ورؤية محاولات فتح القفل الفاشلة، ورفض إلغاء تثبيتها. يستخدم Find My Device ذلك، وكذلك برامج التجسس.</string>
+    <string name="exposure_door_keyboards">لوحات المفاتيح الشخصية</string>
+    <string name="exposure_door_keyboards_what">ترى لوحة المفاتيح كل ما تكتبه بها. أما تطبيقات العمل فتستخدم لوحة المفاتيح الخاصة بالملف الشخصي للعمل.</string>
+    <string name="exposure_door_remote_app">تطبيق مشاركة شاشة: %1$s</string>
+    <string name="exposure_door_remote_desc">يتيح لشخص آخر رؤية هذا الهاتف أو التحكم فيه. انقر لإلغاء تثبيته إن كنت لا تستخدمه.</string>
+    <string name="exposure_door_stalker_app">برنامج ملاحقة معروف: %1$s</string>
+    <string name="exposure_stalker_advice">هذا التطبيق موجود في القائمة العامة لبرامج الملاحقة. قد يراقب أحدٌ هذا الهاتف من خلاله.\n\nإزالته قد تنبّه الشخص الذي ثبّته. إن كنت قد تكون في خطر، فتحدّث إلى خدمة دعم قبل إزالته، واحتفظ بأشيائك الخاصة داخل الملف الشخصي للعمل في الأثناء.</string>
+    <string name="exposure_personal_kb">لوحة مفاتيحك الشخصية</string>
+    <string name="exposure_screen_block">مشاركة الشاشة ترى تطبيقات العمل سوداء</string>
+    <string name="exposure_screen_block_desc">لا يمكن لمشاركة الشاشة أو التسجيل أو لقطات الشاشة التقاط تطبيقات العمل.</string>
+    <string name="exposure_widgets">أدوات العمل على الشاشة الرئيسية الشخصية</string>
+    <string name="exposure_widgets_some">مسموح لـ %1$s</string>
+    <string name="exposure_calendar">تقويم العمل في التطبيقات الشخصية</string>
+    <string name="exposure_calendar_none">لا تستطيع تطبيقات التقويم الشخصية عرض أحداث العمل</string>
+    <string name="exposure_calendar_shared">قد تعرض تطبيقات التقويم الشخصية أحداث العمل</string>
+    <string name="exposure_calendar_hide">إخفاؤه</string>
+    <string name="exposure_calendar_hide_desc">لن يتمكن أي تطبيق شخصي من عرض أحداث تقويم العمل.</string>
+    <string name="exposure_contacts_state">البحث من التطبيقات الشخصية: %1$s. الأسماء في المكالمات الواردة: %2$s. المشاركة مع السيارة: %3$s.</string>
+    <string name="exposure_connected">تطبيقات العمل والتطبيقات الشخصية المرتبطة</string>
+    <string name="exposure_connected_none">لا يُسمح لأي تطبيق بالربط بين الملفين</string>
+
+    <!-- تنبيه برامج التجسس والوصول عن بُعد -->
+    <string name="exposure_alert">تنبيه برامج التجسس والوصول عن بُعد</string>
+    <string name="exposure_alert_switch">نبّهني</string>
+    <string name="exposure_alert_switch_desc">يخبرك حين يحصل تطبيق على «سهولة الاستخدام» أو الوصول إلى الإشعارات أو صلاحيات مشرف الجهاز أو يصبح لوحة مفاتيح، وحين يُثبَّت تطبيق لمشاركة الشاشة أو برنامج ملاحقة معروف.</string>
+    <string name="exposure_check_now">الفحص الآن</string>
+    <string name="exposure_last_check">آخر فحص: %1$s</string>
+    <string name="exposure_never_checked">لم يُفحص بعد</string>
+    <string name="exposure_checking">جارٍ الفحص…</string>
+    <string name="exposure_nothing_new">لا جديد منذ آخر فحص.</string>
+    <string name="exposure_new_found">جديد منذ آخر فحص: %1$s. افتح «من يرى تطبيقاتك» للتفاصيل.</string>
+    <string name="exposure_stalker">المقارنة بقائمة برامج الملاحقة</string>
+    <string name="exposure_stalker_desc">يقارن تطبيقاتك بقائمة عامة لبرامج الملاحقة (تُنزَّل من github.com)</string>
+    <string name="exposure_stalker_updated">جُلبت في %2$s، الإدخالات: %1$d. انقر لجلبها مجددًا والفحص.</string>
+    <string name="exposure_stalker_confirm">ينزّل Shelter القائمة العامة لجمعية Echap من github.com ويقارنها بالتطبيقات على هذا الهاتف، بالاسم وبشهادة التوقيع. لا يُرسَل أي شيء عن هاتفك. تُحفظ القائمة، فيستطيع التنبيه استخدامها لاحقًا دون اتصال بالإنترنت.</string>
+    <string name="exposure_stalker_go">التنزيل والفحص</string>
+    <string name="exposure_stalker_running">جارٍ جلب القائمة وفحص تطبيقاتك…</string>
+    <string name="exposure_stalker_clean">لا يوجد أي من تطبيقاتك في قائمة برامج الملاحقة. الإدخالات التي قورنت: %1$d.</string>
+    <string name="exposure_stalker_found">في قائمة برامج الملاحقة: %1$s.\n\nإزالته قد تنبّه الشخص الذي ثبّته. إن كنت قد تكون في خطر، فتحدّث إلى خدمة دعم أولًا.</string>
+    <string name="exposure_list_failed">تعذّر جلب القائمة: %1$s</string>
+    <string name="exposure_events">إخبار تطبيقات الأتمتة بما وُجد</string>
+    <string name="exposure_events_desc">تتلقى تطبيقات الأتمتة مثل MacroDroid حدثًا باسم كل اكتشاف جديد، وأسماء برامج الملاحقة المكتشفة عندما تطلبها. عند الإيقاف: تعرف فقط عدد ما وُجد.</string>
+    <string name="exposure_events_confirm">أحداث الأتمتة رسائل يمكن لكل تطبيق على هذا الهاتف استقبالها، ومنها برامج التجسس. مع تفعيل هذا، يمكن لتطبيق وجده التنبيه أن يعرف أن Shelter وجده، فينبّه من ثبّته.\n\nلا تفعّل هذا إلا إذا كانت أتمتة ما تحتاج إلى التصرف حسب اسم ما وُجد.</string>
+    <string name="exposure_alert_note">التنبيهات إشعارات: يمكن لأي شخص يمسك هاتفك أن يراها. لا تُفحص التطبيقات الموجودة في قائمة برامج الملاحقة إلا بعد أن تجلب القائمة مرة واحدة.</string>
+    <string name="exposure_alert_channel">تنبيهات السلامة</string>
+    <string name="exposure_alert_open">فتح Shelter</string>
+    <string name="exposure_alert_a11y_title">يستطيع %1$s الآن رؤية شاشتك والتحكم فيها</string>
+    <string name="exposure_alert_a11y_text">حصل على صلاحية «سهولة الاستخدام»، وهي تصل إلى تطبيقات العمل أيضًا. إذا لم تفعّل هذا بنفسك، فافتح إعدادات «سهولة الاستخدام» وأوقفه.</string>
+    <string name="exposure_alert_listener_title">يستطيع %1$s الآن قراءة إشعاراتك</string>
+    <string name="exposure_alert_listener_text">الوصول إلى الإشعارات يكشف نص كل إشعار، ومنها إشعارات العمل ما لم يحجبها Shelter. إذا لم تسمح بهذا، فأوقفه.</string>
+    <string name="exposure_alert_admin_title">أصبح %1$s تطبيق مشرف على الجهاز</string>
+    <string name="exposure_alert_admin_text">يمكن لتطبيقات مشرف الجهاز قفل الهاتف، ورؤية محاولات فتح القفل الفاشلة، ورفض إزالتها. برامج التجسس تستخدم ذلك. إذا لم تُعِدّه بنفسك، فأزله من «تطبيقات مشرف الجهاز».</string>
+    <string name="exposure_alert_ime_title">لوحة مفاتيح جديدة: %1$s</string>
+    <string name="exposure_alert_ime_text">ترى لوحة المفاتيح كل ما تكتبه بها. إذا لم تضفها بنفسك، فأوقفها في إعدادات لوحة المفاتيح.</string>
+    <string name="exposure_alert_remote_title">ثُبّت تطبيق لمشاركة الشاشة: %1$s</string>
+    <string name="exposure_alert_remote_text">تطبيقات الوصول عن بُعد تتيح لشخص آخر رؤية هذا الهاتف أو التحكم فيه. لا يحتاج أي بنك أو مكتب دعم إلى ذلك؛ المحتالون هم من يطلبونه. إذا طلب منك أحد عبر الهاتف تثبيته، فأنهِ المكالمة وأزل تثبيته.</string>
+    <string name="exposure_alert_stalker_title">‏%1$s برنامج ملاحقة معروف</string>
+    <string name="exposure_alert_stalker_text">إنه في القائمة العامة لبرامج الملاحقة باسم %1$s. إزالته قد تنبّه من ثبّته: إن كنت قد تكون في خطر، فتحدّث إلى خدمة دعم أولًا.</string>
+    <string name="exposure_alert_hidden">ليس له أيقونة على الشاشة الرئيسية، وهكذا تختبئ برامج التجسس.</string>
+
+    <!-- حارس لوحة المفاتيح -->
+    <string name="exposure_kb">حارس لوحة المفاتيح</string>
+    <string name="exposure_kb_current">لوحة مفاتيح العمل</string>
+    <string name="exposure_kb_none">لا توجد لوحة مفاتيح مفعّلة في الملف الشخصي للعمل بعد</string>
+    <string name="exposure_kb_online">‏%1$s، يمكنها الوصول إلى الإنترنت</string>
+    <string name="exposure_kb_offline">‏%1$s، بلا وصول إلى الإنترنت</string>
+    <string name="exposure_kb_guard">لوحات المفاتيح المسموح بها فقط</string>
+    <string name="exposure_kb_guard_desc">داخل الملف الشخصي للعمل، لا تُستخدم إلا لوحات المفاتيح التي تختارها. أما لوحات مفاتيح الهاتف الأصلية فمسموحة دائمًا.</string>
+    <string name="exposure_kb_allowed">لوحات المفاتيح المسموح بها</string>
+    <string name="exposure_kb_allowed_desc">غيّر لوحات المفاتيح التي يمكن لتطبيقات العمل استخدامها</string>
+    <string name="exposure_kb_pick_title">مسموح بها إلى جانب لوحات الهاتف الأصلية (%1$s)</string>
+    <string name="exposure_kb_has_internet">متصلة بالإنترنت</string>
+    <string name="exposure_kb_no_others">لا توجد لوحة مفاتيح أخرى في الملف الشخصي للعمل. مع تفعيل الحارس، لا يمكن أن تُستخدم هناك إلا لوحات مفاتيح الهاتف الأصلية (%1$s)، وأي لوحة مفاتيح تُثبَّت لاحقًا تبقى ممنوعة حتى تسمح بها.</string>
+    <string name="exposure_kb_guard_apply">تطبيق</string>
+    <string name="exposure_kb_guard_failed">لوحات المفاتيح هذه مفعّلة في الملف الشخصي للعمل، لذا يريد Android أن تكون مسموحًا بها. أوقفها هناك أولًا، أو اسمح بها: %1$s</string>
+    <string name="exposure_kb_open_settings">فتح إعدادات لوحة المفاتيح</string>
+    <string name="exposure_kb_note">معظم لوحات المفاتيح السحابية ترسل ما تكتبه إلى خوادمها. لوحة المفاتيح التي لا تصل إلى الإنترنت تُبقي ما تكتبه للعمل على الهاتف. انقر «لوحة مفاتيح العمل» لتختار التي تستخدمها تطبيقات العمل.</string>
+
+    <!-- الذكاء الاصطناعي وبث الشاشة -->
+    <string name="exposure_ai">الذكاء الاصطناعي وبث الشاشة</string>
+    <string name="exposure_ai_assist">إبعاد المساعدات عن شاشات العمل</string>
+    <string name="exposure_ai_assist_desc">لا يمكن لـ Circle to Search والمساعدات قراءة ما يعرضه تطبيق العمل. لقطات الشاشة تبقى تعمل.</string>
+    <string name="exposure_ai_capture">لا قراءة للشاشة من ميزات النظام الذكية</string>
+    <string name="exposure_ai_capture_desc">ذكاء Android على الجهاز لا يتلقى محتوى تطبيقات العمل.</string>
+    <string name="exposure_ai_suggestions">لا اقتراحات من شاشات العمل</string>
+    <string name="exposure_ai_suggestions_desc">الاقتراحات المبنية على ما يظهر على الشاشة (النص في الصور مثلًا) تبقى متوقفة في تطبيقات العمل.</string>
+    <string name="exposure_ai_notif_stream">عدم بث إشعارات العمل</string>
+    <string name="exposure_ai_notif_stream_desc">لا تُرسَل إشعارات العمل إلى حاسوب محمول أو Chromebook مرتبط بهذا الهاتف.</string>
+    <string name="exposure_ai_app_stream">عدم بث تطبيقات العمل</string>
+    <string name="exposure_ai_app_stream_desc">لا يمكن فتح تطبيقات العمل على حاسوب محمول أو Chromebook مرتبط بهذا الهاتف.</string>
+    <string name="exposure_ai_functions">إبعاد وكلاء الذكاء الاصطناعي عن تطبيقات العمل</string>
+    <string name="exposure_ai_functions_desc">لا يمكن للوكلاء في الجانب الشخصي استخدام الإجراءات التي تقدّمها تطبيقات العمل لوكلاء الذكاء الاصطناعي.</string>
+    <string name="exposure_a11y_lock">قفل «سهولة الاستخدام»</string>
+    <string name="exposure_a11y_lock_desc">لا يمكن تفعيل أي خدمة سهولة استخدام جديدة في أي مكان على الهاتف، إلا خدمات النظام نفسه. برامج التجسس وأحصنة طروادة المصرفية وبعض وكلاء الذكاء الاصطناعي تحتاج إلى واحدة.</string>
+    <string name="exposure_a11y_lock_none_on">لا توجد خدمة سهولة استخدام مفعّلة الآن من خارج النظام.</string>
+    <string name="exposure_a11y_lock_some_on">تبقى هذه مسموحًا بها لأنها مفعّلة الآن: %1$s.</string>
+    <string name="exposure_a11y_lock_confirm">يطبّق Android هذا القفل على الهاتف كله، بما فيه الجانب الشخصي: أي تطبيق تثبّته لاحقًا لا يمكنه الحصول على «سهولة الاستخدام» (مدير كلمات مرور أو تطبيق إيماءات أو تطبيق أتمتة مثلًا) حتى توقف القفل من هنا.\n\n%1$s</string>
+    <string name="exposure_a11y_lock_failed">رفض Android القفل لأن خدمة سهولة استخدام مفعّلة لم تكن في القائمة. أوقف الخدمات التي لا تحتاج إليها، ثم حاول مجددًا.</string>
+    <string name="exposure_ai_note">كل مفتاح ينطبق على تطبيقات العمل فقط (أما قفل «سهولة الاستخدام» فعلى الهاتف كله). منع ميزات النظام الذكية يوقف أيضًا فحص Android للاحتيال في تطبيقات العمل.</string>
+
+    <!-- افحص بنفسك -->
+    <string name="exposure_yourself">افحص بنفسك</string>
+    <string name="exposure_leaks">فحص التسريب</string>
+    <string name="exposure_leaks_desc">أماكن يكشف فيها Shelter أو الملف الشخصي للعمل نفسه، مع إصلاح لكل منها</string>
+    <string name="exposure_plan">خطة السلامة</string>
+    <string name="exposure_plan_desc">قائمة مراجعة موجّهة لمساحة أكثر أمانًا حين قد يراقب أحد هاتفك</string>
+
+    <!-- فحص التسريب -->
+    <string name="exposure_leaks_intro">كيف يمكن لمن ينظر إلى هذا الهاتف أن يعرف أن Shelter أو ملفًا شخصيًا للعمل موجود. كل صف يبيّن الوضع الحالي؛ انقر على صف يكشفه لإصلاحه.</string>
+    <string name="exposure_fine">سليم</string>
+    <string name="exposure_gives_away">يكشفه</string>
+    <string name="exposure_leaks_screen">على الشاشة الرئيسية</string>
+    <string name="exposure_leak_icon">أيقونة Shelter</string>
+    <string name="exposure_leak_icon_ok">يظهر Shelter مموّهًا على الشاشة الرئيسية</string>
+    <string name="exposure_leak_icon_bad">يظهر اسم Shelter وأيقونته الحقيقيان على الشاشة الرئيسية. انقر لتمويهه كآلة حاسبة تعمل.</string>
+    <string name="exposure_leak_lock">فتح Shelter</string>
+    <string name="exposure_leak_lock_ok">يطلب Shelter فتح القفل أولًا</string>
+    <string name="exposure_leak_lock_bad">يمكن لأي شخص يمسك الهاتف فتح Shelter ورؤية تطبيقات العمل. انقر لإضافة قفل.</string>
+    <string name="exposure_leak_widgets">أدوات Shelter</string>
+    <string name="exposure_leak_widgets_ok">لا توجد أداة لـ Shelter على الشاشة الرئيسية</string>
+    <plurals name="exposure_leak_widgets_bad">
+        <item quantity="zero">%d أداة لـ Shelter على الشاشة الرئيسية تعرض تطبيقات العمل أو الأوضاع</item>
+        <item quantity="one">أداة واحدة لـ Shelter على الشاشة الرئيسية تعرض تطبيقات العمل أو الأوضاع</item>
+        <item quantity="two">أداتان لـ Shelter على الشاشة الرئيسية تعرضان تطبيقات العمل أو الأوضاع</item>
+        <item quantity="few">%d أدوات لـ Shelter على الشاشة الرئيسية تعرض تطبيقات العمل أو الأوضاع</item>
+        <item quantity="many">%d أداةً لـ Shelter على الشاشة الرئيسية تعرض تطبيقات العمل أو الأوضاع</item>
+        <item quantity="other">%d أداة لـ Shelter على الشاشة الرئيسية تعرض تطبيقات العمل أو الأوضاع</item>
+    </plurals>
+    <string name="exposure_leak_widgets_fix">اضغط مطولًا على كل أداة لـ Shelter على الشاشة الرئيسية وأزلها. تبقى تطبيقات العمل في مكانها.</string>
+    <string name="exposure_leak_shortcuts">اختصارات لتطبيقات العمل</string>
+    <string name="exposure_leak_shortcuts_ok">لا يوجد اختصار لتطبيق عمل على الشاشة الرئيسية</string>
+    <plurals name="exposure_leak_shortcuts_bad">
+        <item quantity="zero">%d اختصار لتطبيقات العمل على الشاشة الرئيسية</item>
+        <item quantity="one">اختصار واحد لتطبيق عمل على الشاشة الرئيسية</item>
+        <item quantity="two">اختصاران لتطبيقات العمل على الشاشة الرئيسية</item>
+        <item quantity="few">%d اختصارات لتطبيقات العمل على الشاشة الرئيسية</item>
+        <item quantity="many">%d اختصارًا لتطبيقات العمل على الشاشة الرئيسية</item>
+        <item quantity="other">%d اختصار لتطبيقات العمل على الشاشة الرئيسية</item>
+    </plurals>
+    <string name="exposure_leak_shortcuts_fix">اضغط مطولًا على كل اختصار على الشاشة الرئيسية وأزله. تبقى التطبيقات في الملف الشخصي للعمل.</string>
+    <string name="exposure_leak_apps">تطبيقات العمل في درج التطبيقات</string>
+    <string name="exposure_leak_apps_ok">كل تطبيقات العمل مجمّدة، فلا يظهر أي منها في درج التطبيقات أو في البحث</string>
+    <plurals name="exposure_leak_apps_bad">
+        <item quantity="zero">%d تطبيق عمل غير مجمّد، فتظهر في درج التطبيقات وفي البحث</item>
+        <item quantity="one">تطبيق عمل واحد غير مجمّد، فيظهر في درج التطبيقات وفي البحث</item>
+        <item quantity="two">تطبيقا عمل غير مجمّدين، فيظهران في درج التطبيقات وفي البحث</item>
+        <item quantity="few">%d تطبيقات عمل غير مجمّدة، فتظهر في درج التطبيقات وفي البحث</item>
+        <item quantity="many">%d تطبيق عمل غير مجمّد، فتظهر في درج التطبيقات وفي البحث</item>
+        <item quantity="other">%d تطبيق عمل غير مجمّد، فتظهر في درج التطبيقات وفي البحث</item>
+    </plurals>
+    <string name="exposure_leak_apps_fix">هل تريد تجميد كل تطبيق ثبّته في الملف الشخصي للعمل الآن؟ ستختفي من درج التطبيقات حتى تلغي تجميدها في Shelter. يمكن للتجميد التلقائي فعل ذلك كلما خرجت من تطبيق.</string>
+    <string name="exposure_freeze_all">تجميد الكل</string>
+    <string name="exposure_leaks_notifications">الإشعارات</string>
+    <string name="exposure_leak_lockscreen">إشعارات العمل على شاشة القفل</string>
+    <string name="exposure_leak_lockscreen_ok">تُظهر شاشة القفل أن شيئًا وصل، لا ما يقوله</string>
+    <string name="exposure_leak_lockscreen_bad">تُظهر شاشة القفل محتوى إشعارات العمل. انقر لإخفاء المحتوى.</string>
+    <string name="exposure_leak_relay">نسخ من إشعارات العمل</string>
+    <string name="exposure_leak_relay_ok">تبقى إشعارات العمل في الملف الشخصي للعمل</string>
+    <string name="exposure_leak_relay_bad">ينسخ Shelter إشعارات العمل إلى الجانب الشخصي، حيث يمكن للتطبيقات الشخصية قراءتها. انقر لإيقاف النسخ.</string>
+    <string name="exposure_leak_own">إشعارات Shelter نفسه</string>
+    <string name="exposure_leak_own_off">لا يعرض Shelter أي إشعارات</string>
+    <string name="exposure_leak_own_on">قد يعرض Shelter إشعارات (تحديثات، تنبيهات، رموز). انقر لتختار كيف تظهر على شاشة القفل.</string>
+    <string name="exposure_leaks_shared">مشترك مع الجانب الشخصي</string>
+    <string name="exposure_leak_screenshots">لقطات شاشة العمل</string>
+    <string name="exposure_leak_screenshots_ok">تبقى لقطات شاشة تطبيقات العمل في الملف الشخصي للعمل</string>
+    <string name="exposure_leak_screenshots_bad">تُنسخ لقطات شاشة تطبيقات العمل إلى معرض صورك الشخصي. انقر لإيقاف النسخ.</string>
+    <string name="exposure_leak_screenshots_fix">أوقف «%1$s»</string>
+    <string name="exposure_leak_callerid">الأسماء في المكالمات الواردة</string>
+    <string name="exposure_leak_callerid_ok">لا تُظهر المكالمات أسماء محفوظة في الملف الشخصي للعمل وحده</string>
+    <string name="exposure_leak_callerid_bad">تُظهر المكالمات الواردة أسماء جهات اتصال العمل. انقر لإخفائها.</string>
+    <string name="exposure_leak_search">جهات اتصال العمل في التطبيقات الشخصية</string>
+    <string name="exposure_leak_search_ok">لا تستطيع التطبيقات الشخصية العثور على جهات اتصال العمل</string>
+    <string name="exposure_leak_search_bad">يمكن للتطبيقات الشخصية (تطبيق الهاتف، الرسائل) العثور على جهات اتصال العمل. انقر لإيقاف ذلك.</string>
+    <string name="exposure_leak_search_done">تم. لم يعد بإمكان التطبيقات الشخصية البحث في جهات اتصال العمل.</string>
+    <string name="exposure_leaks_cannot">ما يُظهره Android دائمًا</string>
+    <string name="exposure_leaks_cannot_desc">لا يستطيع Shelter إخفاء هذه: تبويب «العمل» أو شارات الحقيبة في درج التطبيقات ما دامت تطبيقات العمل غير مجمّدة، ومربع «تطبيقات العمل» في الإعدادات السريعة، والملف الشخصي للعمل في «الإعدادات» (الحسابات، التخزين، البطارية)، والحقيبة على إشعارات العمل. إيقاف الملف الشخصي للعمل مؤقتًا يخفي معظمها طوال مدة الإيقاف.</string>
+
+    <!-- خطة السلامة -->
+    <string name="exposure_plan_intro">خطوات لبناء مساحة أكثر أمانًا في الملف الشخصي للعمل بينما قد يراقب أحدٌ الجانبَ الشخصي. يفحص Shelter ما يستطيع بنفسه؛ وعلّم على الباقي كلما أنجزته.</string>
+    <string name="exposure_plan_caution">إزالة برامج التجسس أو تغيير الإعدادات قد تنبّه الشخص الذي يراقبك. تنصح خدمات الدعم بالتخطيط معها أولًا. في حالة الطوارئ، اتصل برقم الطوارئ المحلي.</string>
+    <string name="exposure_plan_done">تم</string>
+    <string name="exposure_plan_todo">للتنفيذ</string>
+    <string name="exposure_plan_mark_done">تحديد كمُنجز</string>
+    <string name="exposure_plan_mark_todo">لم يُنجز بعد</string>
+    <string name="exposure_plan_lock">اقفله</string>
+    <string name="exposure_plan_own_lock">رمز PIN خاص به</string>
+    <string name="exposure_plan_own_lock_why">للملف الشخصي للعمل قفل خاص به، مختلف عن قفل الهاتف، فلا تكفي معرفة رمز PIN للهاتف</string>
+    <string name="exposure_plan_lockscreen">لا شيء على شاشة القفل</string>
+    <string name="exposure_plan_lockscreen_why">لا تُظهر إشعارات العمل محتواها ما دام الهاتف مقفلًا</string>
+    <string name="exposure_plan_listeners">لا قراءة خفية</string>
+    <string name="exposure_plan_listeners_why">لا تستطيع التطبيقات الشخصية التي لديها وصول إلى الإشعارات قراءة إشعارات العمل</string>
+    <string name="exposure_plan_hide">طريقة سريعة للإخفاء</string>
+    <string name="exposure_plan_hide_why">تعرف كيف تُخفي الملف بسرعة</string>
+    <string name="exposure_plan_hide_how">اختر واحدة وجرّبها الآن: مربع «تطبيقات العمل» في الإعدادات السريعة يوقف الملف كله مؤقتًا؛ والهز للتجميد يجمّد تطبيقات العمل؛ وتمويه الآلة الحاسبة يُخفي Shelter نفسه.</string>
+    <string name="exposure_plan_hide_open">التمويه والهز</string>
+    <string name="exposure_plan_watch">من يراقب</string>
+    <string name="exposure_plan_spyware">البحث عن برامج التجسس</string>
+    <string name="exposure_plan_spyware_ok">لا يوجد تطبيق من خارج النظام يمكنه رؤية تطبيقات العمل من الجانب الشخصي</string>
+    <plurals name="exposure_plan_spyware_some">
+        <item quantity="zero">%d تطبيق في الجانب الشخصي يمكنه رؤية تطبيقات العمل. اطّلع عليها قبل أن تغيّر أي شيء.</item>
+        <item quantity="one">تطبيق واحد في الجانب الشخصي يمكنه رؤية تطبيقات العمل. اطّلع عليه قبل أن تغيّر أي شيء.</item>
+        <item quantity="two">تطبيقان في الجانب الشخصي يمكنهما رؤية تطبيقات العمل. اطّلع عليهما قبل أن تغيّر أي شيء.</item>
+        <item quantity="few">%d تطبيقات في الجانب الشخصي يمكنها رؤية تطبيقات العمل. اطّلع عليها قبل أن تغيّر أي شيء.</item>
+        <item quantity="many">%d تطبيقًا في الجانب الشخصي يمكنه رؤية تطبيقات العمل. اطّلع عليها قبل أن تغيّر أي شيء.</item>
+        <item quantity="other">%d تطبيق في الجانب الشخصي يمكنه رؤية تطبيقات العمل. اطّلع عليها قبل أن تغيّر أي شيء.</item>
+    </plurals>
+    <string name="exposure_plan_location">مشاركة الموقع</string>
+    <string name="exposure_plan_location_why">لا أحد يتتبّع موقعك عبر الجانب الشخصي</string>
+    <string name="exposure_plan_location_how">تحقّق ممن يمكنه معرفة مكانك: مشاركة الموقع في Google Maps، وFind My Device أو تطبيقات العائلة والتتبّع الأخرى، والحسابات المشتركة التي تحتفظ بسجل للمواقع. إيقاف هذه قد يُلاحَظ؛ فقرّر وخطتك في ذهنك.</string>
+    <string name="exposure_plan_accounts_title">الحسابات</string>
+    <string name="exposure_plan_accounts">حسابات جديدة</string>
+    <string name="exposure_plan_accounts_why">يستخدم الملف حسابات لا يعرفها سواك</string>
+    <string name="exposure_plan_accounts_how">أنشئ حساب بريد إلكتروني جديدًا بكلمة مرور لا يعرفها أحد غيرك، وأضفه داخل الملف الشخصي للعمل فقط. استخدمه للتطبيقات هناك، وفعّل التحقق بخطوتين بشيء لا يملكه سواك.</string>
+    <string name="exposure_plan_cloud">لا سحابة مشتركة</string>
+    <string name="exposure_plan_cloud_why">لا تذهب صور الملف ورسائله ونسخه الاحتياطية إلى حساب مشترك</string>
+    <string name="exposure_plan_cloud_how">لا تسجّل الدخول إلى حساب مشترك مع العائلة أو الشريك داخل الملف، ولا تنسخ تطبيقات العمل احتياطيًا إلى حساب يستطيع شخص آخر فتحه. يُبقي Shelter النسخ الاحتياطي من Android للملف الشخصي للعمل متوقفًا ما لم تشغّله أنت.</string>
+    <string name="exposure_plan_help">المساعدة</string>
+    <string name="exposure_plan_support">تحدّث إلى من يستطيع المساعدة</string>
+    <string name="exposure_plan_support_why">تعرف خدمة الدعم ما هو آمن في وضعك</string>
+    <string name="exposure_plan_support_how">يساعد المناصرون في وضع خطة سلامة رقمية وفي التعامل مع برامج التجسس، ويعرفون ما يجب فعله إن كانت إزالتها قد تزيد الأمور سوءًا. لدى مشروع Safety Net التابع لـ NNEDV خطة يمكنك البدء منها.</string>
+    <string name="exposure_plan_support_open">فتح الدليل</string>
+    <string name="exposure_plan_support_note">يُفتح الدليل في متصفحك، وقد يكون سجله مرئيًا للآخرين. لإبقائه خاصًا، اكتب العنوان في متصفح داخل الملف الشخصي للعمل: %1$s</string>
+
+    <!-- كلمات المرور ومفاتيح المرور -->
+    <string name="exposure_pw">كلمات المرور ومفاتيح المرور</string>
+    <string name="exposure_pw_autofill">يمكن لمديري كلمات المرور الملء في تطبيقات العمل</string>
+    <string name="exposure_pw_autofill_desc">أوقفه لإبعاد الملء التلقائي عن الملف الشخصي للعمل تمامًا.</string>
+    <string name="exposure_pw_passkeys">موفّرو مفاتيح المرور وكلمات المرور</string>
+    <string name="exposure_pw_any">يمكن استخدام أي موفّر في الملف الشخصي للعمل</string>
+    <string name="exposure_pw_only">فقط %1$s وموفّر الهاتف الأصلي</string>
+    <string name="exposure_pw_only_system">موفّر الهاتف الأصلي فقط</string>
+    <string name="exposure_pw_blocked">محظور: %1$s</string>
+    <string name="exposure_pw_mode_any">أي موفّر</string>
+    <string name="exposure_pw_mode_only">التي أختارها فقط (وموفّر الهاتف الأصلي)</string>
+    <string name="exposure_pw_mode_block">حظر التي أختارها</string>
+    <string name="exposure_pw_pick_only">الموفّرون المسموح بهم</string>
+    <string name="exposure_pw_pick_block">الموفّرون المحظورون</string>
+    <string name="exposure_pw_none_installed">لا يوجد موفّر آخر مثبّت في الملف الشخصي للعمل. هل تريد السماح بموفّر الهاتف الأصلي فقط؟</string>
+    <string name="exposure_pw_none_to_block">لا يوجد موفّر مثبّت في الملف الشخصي للعمل، فلا شيء لحظره.</string>
+    <string name="exposure_pw_settings">خدمة الملء التلقائي للملف الشخصي للعمل</string>
+    <string name="exposure_pw_settings_desc">اختر مدير كلمات المرور الذي يملأ تطبيقات العمل</string>
+
+    <!-- الشبكة المحلية -->
+    <string name="exposure_ln">الشبكة المحلية</string>
+    <string name="exposure_ln_switch">إبعاد تطبيقات العمل عن الشبكة المنزلية</string>
+    <string name="exposure_ln_switch_desc">لا يمكن لتطبيقات العمل العثور على الأجهزة في شبكة Wi-Fi لديك أو التواصل معها (الكاميرات، أجهزة التلفاز، الطابعات). ينطبق على التطبيقات التي تطلب إذن الشبكة المحلية في Android 17، الآن ولاحقًا.</string>
+    <string name="exposure_ln_count">التطبيقات المرفوضة حتى الآن: %1$d</string>
+
+    <!-- جهات اتصال العمل -->
+    <string name="exposure_contacts">جهات اتصال العمل</string>
+    <string name="exposure_contacts_search">يمكن للتطبيقات الشخصية البحث في جهات اتصال العمل</string>
+    <string name="exposure_contacts_search_desc">يمكن لتطبيق الهاتف والرسائل في الجانب الشخصي العثور على جهات الاتصال المحفوظة في الملف الشخصي للعمل.</string>
+    <string name="exposure_contacts_callerid">إظهار أسماء العمل في المكالمات الواردة</string>
+    <string name="exposure_contacts_callerid_desc">تُظهر المكالمات أسماء محفوظة في الملف الشخصي للعمل وحده.</string>
+    <string name="exposure_contacts_car">مشاركة جهات اتصال العمل مع السيارة</string>
+    <string name="exposure_contacts_car_desc">قد تقرأ أنظمة السيارة وأجهزة Bluetooth الأخرى جهات اتصال العمل.</string>
+    <string name="exposure_contacts_apps">استثناءات لتطبيقات بعينها</string>
+    <string name="exposure_contacts_search_apps">تطبيقات يمكنها البحث رغم ذلك</string>
+    <string name="exposure_contacts_search_apps_desc">ما دام البحث متوقفًا، يظل بإمكان هذه التطبيقات الشخصية البحث في جهات اتصال العمل</string>
+    <string name="exposure_contacts_callerid_apps">تطبيقات يمكنها إظهار الأسماء رغم ذلك</string>
+    <string name="exposure_contacts_callerid_apps_desc">ما دامت الأسماء في المكالمات متوقفة، يظل بإمكان هذه التطبيقات الشخصية إظهارها</string>
+    <string name="exposure_contacts_apps_some">مسموح رغم ذلك: %1$s</string>
+    <string name="exposure_contacts_apps_note">اختر تطبيق الهاتف لترى أسماء العمل في المكالمات، وتطبيق الهاتف أو الرسائل للعثور على جهات اتصال العمل. لا تُحتسب الاستثناءات إلا ما دام المفتاح المقابل متوقفًا: البحث، أو الأسماء في المكالمات.</string>
+    <string name="exposure_phone_app">تطبيق الهاتف</string>
+    <string name="exposure_sms_app">تطبيق الرسائل</string>
+    <string name="exposure_no_personal_apps">لم يُعثر على تطبيقات شخصية.</string>
+    <string name="exposure_leak_callerid_some">التطبيقات التي اخترتها فقط تُظهر أسماء العمل في المكالمات: %1$s</string>
+    <string name="exposure_leak_search_some">التطبيقات التي اخترتها فقط يمكنها العثور على جهات اتصال العمل: %1$s</string>
+
+    <!-- إشعارات مموّهة -->
+    <string name="exposure_disguise">إشعارات مموّهة</string>
+    <string name="exposure_disguise_apps">تطبيقات للتمويه</string>
+    <string name="exposure_disguise_apps_desc">اختر تطبيقات العمل التي تقول إشعاراتها «رسالة جديدة» فقط</string>
+    <string name="exposure_disguise_title">رسالة جديدة</string>
+    <string name="exposure_disguise_channel">إشعارات مموّهة</string>
+    <string name="exposure_disguise_channel_quiet">إشعارات مموّهة، صامتة</string>
+    <string name="exposure_disguise_access">منح Shelter الوصول إلى الإشعارات</string>
+    <string name="exposure_disguise_access_desc">يحتاج Shelter إليه في الملف الشخصي للعمل لتبديل هذه الإشعارات. حتى ذلك الحين تظهر كما تصل.</string>
+    <string name="exposure_disguise_post">السماح لـ Shelter بعرض الإشعارات في الملف الشخصي للعمل</string>
+    <string name="exposure_disguise_post_desc">يعرض Shelter النسخ المحايدة بنفسه. إلى أن يُسمح له، تظهر هذه الإشعارات كما تصل.</string>
+    <string name="exposure_disguise_note">يستبدل Shelter كل إشعار من هذه التطبيقات بإشعار محايد «رسالة جديدة» يفتح المكان نفسه. الإشعارات المستمرة والمكالمات والمنبّهات تبقى كما هي. النسخة بلا أزرار ردّ، ولا تُنسخ إلى الجانب الشخصي أو الساعة أو السجل. التطبيقات التي كتمتها أو وضعتها في الملخص تُترك لهما. لا يضيع شيء: إذا تعذّر على Shelter عرض النسخة، يبقى الإشعار كما وصل.</string>
+
+    <!-- من يرى تطبيقاتك: البطاقة في الأعلى -->
+    <string name="exposure_lead">اعرف أي التطبيقات يمكنها رؤية تطبيقات العمل، وسُدّ الثغرات.</string>
+    <plurals name="exposure_status_n">
+        <item quantity="zero">%d تطبيق يمكنه رؤية تطبيقاتك</item>
+        <item quantity="one">تطبيق واحد يمكنه رؤية تطبيقاتك</item>
+        <item quantity="two">تطبيقان يمكنهما رؤية تطبيقاتك</item>
+        <item quantity="few">%d تطبيقات يمكنها رؤية تطبيقاتك</item>
+        <item quantity="many">%d تطبيقًا يمكنه رؤية تطبيقاتك</item>
+        <item quantity="other">%d تطبيق يمكنه رؤية تطبيقاتك</item>
+    </plurals>
+    <string name="exposure_status_none">لا تطبيق يمكنه رؤية تطبيقاتك</string>
+    <string name="exposure_hero_see">عرضها</string>
+    <string name="exposure_yourself_status">فحص التسريب وخطة السلامة</string>
+
+    <!-- من يرى تطبيقاتك: نصوص الصفوف القصيرة -->
+    <plurals name="exposure_check_some_short">
+        <item quantity="zero">%d تطبيق في الجانب الشخصي يمكنه رؤية تطبيقات العمل</item>
+        <item quantity="one">تطبيق واحد في الجانب الشخصي يمكنه رؤية تطبيقات العمل</item>
+        <item quantity="two">تطبيقان في الجانب الشخصي يمكنهما رؤية تطبيقات العمل</item>
+        <item quantity="few">%d تطبيقات في الجانب الشخصي يمكنها رؤية تطبيقات العمل</item>
+        <item quantity="many">%d تطبيقًا في الجانب الشخصي يمكنه رؤية تطبيقات العمل</item>
+        <item quantity="other">%d تطبيق في الجانب الشخصي يمكنه رؤية تطبيقات العمل</item>
+    </plurals>
+    <string name="exposure_alert_switch_desc_short">ينبّهك حين يجد تطبيق طريقة للرؤية، أو تصل برامج تجسس</string>
+    <string name="exposure_stalker_short">فحص قائمة برامج الملاحقة</string>
+    <string name="exposure_stalker_desc_short">يقارن تطبيقاتك بقائمة عامة لبرامج الملاحقة</string>
+    <plurals name="exposure_stalker_updated_short">
+        <item quantity="zero">جُلبت القائمة في %2$s · %1$d إدخال</item>
+        <item quantity="one">جُلبت القائمة في %2$s · إدخال واحد</item>
+        <item quantity="two">جُلبت القائمة في %2$s · إدخالان</item>
+        <item quantity="few">جُلبت القائمة في %2$s · %1$d إدخالات</item>
+        <item quantity="many">جُلبت القائمة في %2$s · %1$d إدخالًا</item>
+        <item quantity="other">جُلبت القائمة في %2$s · %1$d إدخال</item>
+    </plurals>
+    <string name="exposure_events_short">إخبار تطبيقات الأتمتة بالأسماء</string>
+    <string name="exposure_events_desc_short">تتلقى تطبيقات الأتمتة اسم كل اكتشاف. عند الإيقاف: العدد فقط.</string>
+    <string name="exposure_scam_switch_desc_short">يخفي تطبيقات العمل عن مشاركة الشاشة ويحظر التثبيت الخطِر</string>
+    <string name="exposure_banking_freeze_desc_short">لحين يضغط عليك أحد لتفتح تطبيق البنك وهو يراقب</string>
+    <string name="exposure_kb_guard_desc_short">لا تستخدم تطبيقات العمل إلا لوحات المفاتيح التي تختارها</string>
+    <string name="exposure_a11y_lock_desc_short">لا خدمة سهولة استخدام جديدة على الهاتف كله</string>
+    <string name="exposure_ai_capture_short">لا قراءة من الميزات الذكية</string>
+    <string name="exposure_ai_functions_short">إبعاد وكلاء الذكاء عن العمل</string>
+    <string name="exposure_ai_assist_desc_short">لا يمكن لـ Circle to Search والمساعدات قراءة تطبيقات العمل</string>
+    <string name="exposure_ai_capture_desc_short">ذكاء Android على الجهاز لا يأخذ شيئًا من تطبيقات العمل</string>
+    <string name="exposure_ai_suggestions_desc_short">لا اقتراحات مما تعرضه تطبيقات العمل</string>
+    <string name="exposure_ai_notif_stream_desc_short">لا تصل إشعارات العمل إلى حاسوب محمول مرتبط</string>
+    <string name="exposure_ai_app_stream_desc_short">لا تُفتح تطبيقات العمل على حاسوب محمول مرتبط</string>
+    <string name="exposure_ai_functions_desc_short">وكلاء الجانب الشخصي لا يستخدمون ما تقدّمه لهم تطبيقات العمل</string>
+    <string name="exposure_disguise_access_desc_short">مطلوب لتبديل هذه الإشعارات بإشعارات محايدة</string>
+    <string name="exposure_disguise_post_short">السماح لـ Shelter بعرض الإشعارات</string>
+    <string name="exposure_disguise_post_desc_short">مطلوب لعرض النسخ المحايدة</string>
+    <string name="exposure_leaks_desc_short">أين يكشف Shelter أو الملف الشخصي للعمل نفسه</string>
+    <string name="exposure_plan_desc_short">قائمة مراجعة لحين قد يراقب أحد هاتفك</string>
+    <string name="exposure_pw_autofill_short">الملء التلقائي في تطبيقات العمل</string>
+    <string name="exposure_pw_settings_short">خدمة الملء التلقائي للعمل</string>
+    <string name="exposure_ln_switch_short">إبعاد العمل عن Wi-Fi المنزل</string>
+    <string name="exposure_ln_switch_desc_short">لا تصل تطبيقات العمل إلى الكاميرات والتلفاز والطابعات في شبكتك</string>
+    <string name="exposure_contacts_search_short">البحث الشخصي في جهات اتصال العمل</string>
+    <string name="exposure_contacts_search_desc_short">تطبيق الهاتف والرسائل الشخصيان يجدان جهات اتصال العمل</string>
+    <string name="exposure_contacts_callerid_short">أسماء العمل في المكالمات الواردة</string>
+    <string name="exposure_contacts_search_apps_desc_short">تطبيقات شخصية يمكنها البحث حتى وهو متوقف</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">تطبيقات شخصية يمكنها إظهار الأسماء حتى وهو متوقف</string>
+
+    <!-- من يرى تطبيقاتك: القائمة الكاملة -->
+    <string name="exposure_check_lead">تطبيقات يمكنها رؤية تطبيقات العمل، وكيف تُغلق كل باب منها.</string>
+    <string name="exposure_fix_listeners_short">إبقاء إشعارات العمل خاصة</string>
+    <string name="exposure_fix_listeners_desc_short">لم يعد بإمكان التطبيقات الشخصية قراءة إشعارات العمل</string>
+    <string name="exposure_screen_block_short">لا التقاط لشاشة تطبيقات العمل</string>
+    <string name="exposure_widgets_short">أدوات العمل على الشاشة الرئيسية</string>
+    <string name="exposure_contacts_state_short">البحث الشخصي: %1$s · أسماء المكالمات: %2$s · السيارة: %3$s</string>
+    <string name="exposure_door_remote_desc_short">يتيح لشخص آخر رؤية هذا الهاتف أو التحكم فيه</string>
+
+    <!-- فحص التسريب -->
+    <string name="exposure_leaks_lead">كيف يمكن لمن يمسك هاتفك أن يعرف أن Shelter موجود.</string>
+    <plurals name="exposure_leaks_status_n">
+        <item quantity="zero">%d شيء يكشفه</item>
+        <item quantity="one">شيء واحد يكشفه</item>
+        <item quantity="two">شيئان يكشفانه</item>
+        <item quantity="few">%d أشياء تكشفه</item>
+        <item quantity="many">%d شيئًا يكشفه</item>
+        <item quantity="other">%d شيء يكشفه</item>
+    </plurals>
+    <string name="exposure_leaks_status_none">لا شيء يكشفه</string>
+    <string name="exposure_leak_lockscreen_short">الإشعارات على شاشة القفل</string>
+    <string name="exposure_leak_icon_bad_short">يظهر اسم Shelter وأيقونته الحقيقيان على الشاشة الرئيسية</string>
+    <string name="exposure_leak_lock_bad_short">يمكن لأي شخص يمسك الهاتف فتح Shelter</string>
+    <string name="exposure_leak_lockscreen_bad_short">تُظهر شاشة القفل محتوى إشعارات العمل</string>
+    <string name="exposure_leak_relay_bad_short">يمكن للتطبيقات الشخصية قراءة نسخ من إشعارات العمل</string>
+    <string name="exposure_leak_own_on_short">قد يعرض Shelter إشعارات: تحديثات، تنبيهات، رموز</string>
+    <string name="exposure_leak_screenshots_bad_short">تُنسخ لقطات شاشة العمل إلى معرض صورك الشخصي</string>
+    <string name="exposure_leak_callerid_bad_short">تُظهر المكالمات الواردة أسماء جهات اتصال العمل</string>
+    <string name="exposure_leak_search_bad_short">يمكن للتطبيقات الشخصية العثور على جهات اتصال العمل</string>
+    <string name="exposure_leak_apps_ok_short">كل تطبيقات العمل مجمّدة، فلا يظهر أي منها في درج التطبيقات</string>
+    <plurals name="exposure_leak_apps_bad_short">
+        <item quantity="zero">%d تطبيق عمل غير مجمّد ويظهر في درج التطبيقات</item>
+        <item quantity="one">تطبيق عمل واحد غير مجمّد ويظهر في درج التطبيقات</item>
+        <item quantity="two">تطبيقا عمل غير مجمّدين ويظهران في درج التطبيقات</item>
+        <item quantity="few">%d تطبيقات عمل غير مجمّدة وتظهر في درج التطبيقات</item>
+        <item quantity="many">%d تطبيق عمل غير مجمّد وتظهر في درج التطبيقات</item>
+        <item quantity="other">%d تطبيق عمل غير مجمّد وتظهر في درج التطبيقات</item>
+    </plurals>
+    <string name="exposure_leaks_cannot_row">ما لا يستطيع Shelter إخفاءه</string>
+    <string name="exposure_leaks_cannot_row_desc">تبويب «العمل»، شارات الحقيبة، مربع الإعدادات السريعة والمزيد</string>
+
+    <!-- خطة السلامة -->
+    <string name="exposure_plan_lead">خطوات نحو مساحة أكثر أمانًا حين قد يراقب أحد هاتفك.</string>
+</resources>

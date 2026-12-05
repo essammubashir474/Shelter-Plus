@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: تبويب Plus، و«كلمات يستخدمها Shelter»، وصفحات المظهر والإحصاءات والفحص والمساعدة والتحديثات وإعدادات الملف الشخصي للعمل -->
+<resources>
+    <!-- تبويب Plus: البطاقة العلوية -->
+    <string name="hub_status_empty">لا توجد تطبيقات عمل بعد. انسخ واحدًا من تبويب «الشخصي».</string>
+    <string name="hub_status_connecting">جارٍ الاتصال بتطبيقات عملك…</string>
+    <string name="hub_action_add_apps">إضافة تطبيقات</string>
+    <string name="hub_action_freeze_list">جمّد قائمتي</string>
+    <string name="hub_action_freeze_list_desc">تجميد التطبيقات في قائمة التجميد التلقائي</string>
+
+    <!-- عناوين البطاقات -->
+    <string name="hub_quarantine_short">التطبيقات غير الموثوقة</string>
+    <string name="hub_network_short">الإنترنت والإعلانات</string>
+    <string name="hub_automation_short">تجميد تلقائي وقواعد</string>
+    <string name="hub_apps_short">التطبيقات</string>
+    <string name="hub_stats_short">إحصاءاتك</string>
+
+    <!-- أوصاف البطاقات -->
+    <string name="hub_dual_desc_short">حساب ثانٍ: WhatsApp أو Telegram أو لعبة</string>
+    <string name="hub_focus_desc_short">وقت أقل في التطبيقات التي تشدّك</string>
+    <string name="hub_notifications_desc_short">الكتم أو التأجيل أو الإرسال إلى ساعتك</string>
+    <string name="hub_modes_desc_short">تشغيل مجموعات من التطبيقات وإيقافها</string>
+    <string name="hub_life_desc_short">مساعدة للعائلة وجهات الاتصال والعمل الحر</string>
+    <string name="hub_files_desc_short">نقل الصور والملفات بين الجانبين</string>
+    <string name="hub_quarantine_desc_short">أبعِد التطبيق الفضولي عن بياناتك</string>
+    <string name="hub_exposure_desc_short">اعثر على تطبيقات يمكنها مراقبة تطبيقاتك</string>
+    <string name="hub_network_desc_short">حظر الإعلانات أو المتتبِّعات أو الإنترنت</string>
+    <string name="hub_lockplus_desc_short">اقفل تطبيقات العمل أسرع، أو أوقفها مؤقتًا</string>
+    <string name="hub_safety_desc_short">عندما يكون هاتفك مع شخص آخر</string>
+    <string name="hub_automation_desc_short">التجميد بمؤقت، أو عبر MacroDroid</string>
+    <string name="hub_apps_desc_short">أضف التطبيقات وأبقِها محدَّثة</string>
+    <string name="hub_power_desc_short">الاختصارات والمجلدات وإعدادات التطبيقات</string>
+    <string name="hub_work_settings_desc_short">ما يمكنه العبور بين الجانبين</string>
+    <string name="hub_guide_desc_short">خطوات لما تحتاج إليه</string>
+    <string name="hub_help_desc_short">كيف تعمل الأشياء، بكلمات بسيطة</string>
+    <string name="hub_health_desc_short">هل يعمل كل شيء؟</string>
+    <string name="hub_update_desc_short">احصل على أحدث إصدار</string>
+    <string name="hub_look_desc_short">الألوان والتخطيط وإضافات ممتعة</string>
+    <string name="hub_settings_desc_short">كل مفتاح، في قائمة واحدة</string>
+
+    <!-- الحالة الحية على البطاقة -->
+    <string name="hub_card_mode_now">الآن: %1$s</string>
+    <string name="hub_card_focus_until">تركيز حتى %1$s</string>
+    <plurals name="hub_card_limits">
+        <item quantity="zero">%d حد يومي</item>
+        <item quantity="one">حد يومي واحد</item>
+        <item quantity="two">حدّان يوميان</item>
+        <item quantity="few">%d حدود يومية</item>
+        <item quantity="many">%d حدًا يوميًا</item>
+        <item quantity="other">%d حد يومي</item>
+    </plurals>
+    <plurals name="hub_card_auto">
+        <item quantity="zero">%d تطبيق يُجمَّد تلقائيًا</item>
+        <item quantity="one">تطبيق واحد يُجمَّد تلقائيًا</item>
+        <item quantity="two">تطبيقان يُجمَّدان تلقائيًا</item>
+        <item quantity="few">%d تطبيقات تُجمَّد تلقائيًا</item>
+        <item quantity="many">%d تطبيقًا يُجمَّد تلقائيًا</item>
+        <item quantity="other">%d تطبيق يُجمَّد تلقائيًا</item>
+    </plurals>
+    <string name="hub_card_apps_empty">أضف أول تطبيق لك</string>
+
+    <!-- مجموعات البطاقات الأخرى -->
+    <string name="hub_section_for_you">لك</string>
+    <string name="hub_section_everyday_more">المزيد لكل يوم</string>
+    <string name="hub_section_protect_short">الخصوصية والسلامة</string>
+    <string name="hub_section_apps_files_short">ملفك الشخصي للعمل</string>
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <string name="hub_expanded">موسّع</string>
+    <string name="hub_collapsed">مطوي</string>
+
+    <!-- البطاقة العلوية -->
+    <string name="hub_progress">تم %1$d من %2$d · التالي: %3$s</string>
+    <string name="hub_notice_continue">متابعة</string>
+    <string name="hub_all_set">كل شيء جاهز</string>
+    <string name="hub_all_set_text">اكتملت كل خطوات هدفك. يحتفظ دليل الإعداد بالقائمة.</string>
+    <string name="hub_got_it">حسنًا</string>
+    <string name="hub_start_title">أعِدّ Shelter ليناسبك</string>
+    <string name="hub_start_text">أخبرنا بالغرض منه. يستغرق ذلك دقيقة.</string>
+    <string name="hub_start_button">ابدأ</string>
+    <string name="hub_new_look_title">تبويب Plus أكثر ترتيبًا</string>
+    <string name="hub_new_look_text">الميزات اليومية في الأعلى، والباقي في مجموعات. تعرض الصفحات الآن الإعدادات الرئيسية أولًا؛ يمكنك إيقاف ذلك في «المظهر والإحساس».</string>
+    <string name="hub_choose_goal">اختر هدفًا</string>
+
+    <!-- كلمات يستخدمها Shelter -->
+    <string name="term_title">كلمات يستخدمها Shelter</string>
+    <string name="term_title_desc">الملف الشخصي للعمل والتجميد والأوضاع والمزيد، بكلمات بسيطة</string>
+    <string name="term_work_profile">الملف الشخصي للعمل</string>
+    <string name="term_work_profile_desc">المساحة المنفصلة لتطبيقات العمل: التطبيقات التي تحمل شارة الحقيبة.</string>
+    <string name="term_freeze">التجميد وإلغاء التجميد</string>
+    <string name="term_freeze_desc">إيقاف كامل: لا يمكن للتطبيق العمل ولا إرسال إشعارات. لا يُحذف شيء.</string>
+    <string name="term_pause">الإيقاف المؤقت</string>
+    <string name="term_pause_desc">مثل التجميد، لكن الأيقونة تبقى.</string>
+    <string name="term_copy">النسخ إلى الملف الشخصي للعمل</string>
+    <string name="term_copy_desc">ينشئ نسخة ثانية من التطبيق في الملف الشخصي للعمل.</string>
+    <string name="term_mode">الوضع</string>
+    <string name="term_mode_desc">مجموعة من تطبيقات العمل تشغّلها معًا.</string>
+    <string name="term_shizuku">Shizuku</string>
+    <string name="term_shizuku_desc">تطبيق يمنح Shelter صلاحيات إضافية على الهاتف.</string>
+    <string name="term_usage">الوصول إلى بيانات الاستخدام</string>
+    <string name="term_usage_desc">يتيح لـ Shelter معرفة التطبيق المفتوح.</string>
+
+    <!-- المظهر والإحساس -->
+    <string name="look_lists_short">القوائم والصفحات</string>
+    <string name="look_simple_short">تبويب Plus مبسّط</string>
+    <string name="look_simple_desc_v2">تبدأ المجموعات في تبويب Plus مطوية</string>
+    <string name="look_fold">طي الصفحات الطويلة</string>
+    <string name="look_fold_desc">عرض الإعدادات الرئيسية أولًا، والباقي كقائمة</string>
+    <string name="look_banners_short">إظهار نصائح القوائم مجددًا</string>
+    <string name="look_calculator_short">آلة حاسبة تعمل</string>
+    <string name="look_calculator_desc_short">عندما يكون Shelter مموّهًا، تفتح أيقونته آلة حاسبة حقيقية</string>
+    <string name="look_calc_code_change_short">تغيير رمزك السري</string>
+    <string name="look_decoy_desc_short">رمز فتح خاطئ يعرض آلة حاسبة عادية</string>
+    <string name="look_seasonal_desc_short">تهاني العيد وديوالي وعيد الميلاد وغيرها</string>
+    <string name="look_shake_desc_short">هزّ الهاتف مرتين لتجميد قائمة التجميد التلقائي</string>
+    <string name="look_status_calculator_on">الآلة الحاسبة مفعّلة</string>
+
+    <!-- إحصاءاتك -->
+    <plurals name="stats_status_frozen">
+        <item quantity="zero">%d تطبيق جُمّد من أجلك</item>
+        <item quantity="one">تطبيق واحد جُمّد من أجلك</item>
+        <item quantity="two">تطبيقان جُمّدا من أجلك</item>
+        <item quantity="few">%d تطبيقات جُمّدت من أجلك</item>
+        <item quantity="many">%d تطبيقًا جُمّد من أجلك</item>
+        <item quantity="other">%d تطبيق جُمّد من أجلك</item>
+    </plurals>
+    <string name="stats_status_none">لم يُحتسب شيء بعد</string>
+
+    <!-- فحص السلامة -->
+    <string name="health_lead">يتحقق من أن Shelter والملف الشخصي للعمل يعملان كما يجب.</string>
+    <plurals name="health_status_problems">
+        <item quantity="zero">%d أمر يحتاج إلى إصلاح</item>
+        <item quantity="one">أمر واحد يحتاج إلى إصلاح</item>
+        <item quantity="two">أمران يحتاجان إلى إصلاح</item>
+        <item quantity="few">%d أمور تحتاج إلى إصلاح</item>
+        <item quantity="many">%d أمرًا يحتاج إلى إصلاح</item>
+        <item quantity="other">%d أمر يحتاج إلى إصلاح</item>
+    </plurals>
+    <string name="health_share_desc_short">نتائج الفحص وطراز الهاتف، لتقرير خطأ</string>
+    <string name="health_report_issue_desc_short">يفتح بلاغًا في GitHub مع طراز هاتفك مملوءًا مسبقًا</string>
+
+    <!-- المساعدة والنصائح -->
+    <string name="help_tabs_desc_v2">الشخصي والعمل وPlus</string>
+    <string name="help_tabs_text_v2">الشخصي: تطبيقاتك الخاصة. انقر على أحدها لوضع نسخة منه في الملف الشخصي للعمل.\n\nالعمل: التطبيقات الموجودة في الملف الشخصي للعمل، وتحمل شارة حقيبة صغيرة. انقر على أحدها لتجميده أو فتحه أو إدارته.\n\n‏Plus: كل ما يضيفه Shelter Plus، مجمّعًا حسب ما تريد فعله.\n\nالملف الشخصي للعمل مساحة منفصلة: لتطبيقاته بياناتها وحساباتها وملفاتها الخاصة.</string>
+    <string name="guide_goal_help_desc_short">لماذا تستخدم الملف الشخصي للعمل؟ احصل على خطوات ذلك.</string>
+    <string name="help_screenshots_short">لقطات الشاشة والملفات</string>
+    <string name="help_private_space_short">ملف العمل أو المساحة الخاصة</string>
+    <string name="help_report_app_desc_short">أخبر الآخرين كيف يعمل تطبيق في الملف الشخصي للعمل</string>
+    <string name="help_translate_desc_short">صحّح الترجمة بلغتك</string>
+
+    <!-- التحديثات -->
+    <string name="update_hero_install">تثبيت</string>
+    <string name="update_hero_check">البحث الآن</string>
+    <string name="update_status_error">تعذّر البحث</string>
+    <string name="update_auto_desc_short">يُعلمك إشعار عند صدور إصدار جديد</string>
+    <string name="update_new_desc_short">يبقى ملفك الشخصي للعمل وإعداداتك كما هي</string>
+
+    <!-- إعدادات الملف الشخصي للعمل -->
+    <string name="work_hub_lead">قواعد للملف الشخصي للعمل بأكمله: المشاركة والخصوصية والقفل والشبكة.</string>
+    <string name="settings_page_tools_desc_short">نظرة عامة، ونسخ احتياطي للإعدادات، ومساعدة للإشعارات المتأخرة</string>
+</resources>

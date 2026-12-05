@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ==== Halaman ==== -->
+    <string name="guide_intro">Siapkan profil kerja sesuai kebutuhan Anda, pastikan ponsel Anda membiarkannya tetap berfungsi, dan lihat apa yang dilakukan Shelter sendiri.</string>
+    <string name="guide_goal_section">Penyiapan</string>
+    <string name="guide_packs_section">Negara dan perjalanan</string>
+    <string name="guide_phone_section">Ponsel Anda</string>
+    <string name="guide_keep_section">Berbagi antarprofil</string>
+    <string name="guide_trust_section">Kepercayaan</string>
+    <string name="guide_never">tidak pernah</string>
+    <string name="guide_unknown">tidak diketahui</string>
+    <string name="guide_no_browser">Tidak ada browser untuk membuka link ini</string>
+    <string name="guide_loading">Memuat…</string>
+    <string name="guide_lead">Siapkan Shelter sesuai kebutuhan Anda, langkah demi langkah.</string>
+    <string name="guide_status_none">Belum ada tujuan</string>
+    <string name="guide_hero_continue">Lanjutkan</string>
+    <string name="guide_hero_choose">Pilih tujuan</string>
+
+    <!-- ==== Penyiapan sesuai tujuan ==== -->
+    <string name="guide_goal">Penyiapan sesuai tujuan</string>
+    <string name="guide_goal_none">Beri tahu Shelter untuk apa profil ini, dan dapatkan langkah-langkahnya</string>
+    <plurals name="guide_goal_progress">
+        <item quantity="other">%1$s: %2$d dari %3$d langkah selesai</item>
+    </plurals>
+    <string name="guide_goal_help_desc">Untuk apa profil ini? Dapatkan langkah-langkahnya, beserta yang sudah selesai</string>
+    <string name="guide_goal_intro">Beri tahu Shelter untuk apa profil kerja ini. Anda mendapat daftar langkah singkat, beserta yang sudah selesai dan sekali ketuk untuk sisanya.</string>
+    <string name="guide_goal_yours">Tujuan Anda</string>
+    <string name="guide_goal_choose">Pilih tujuan</string>
+    <string name="guide_goal_choose_desc">Anda bisa mengubahnya kapan saja; tidak ada yang dibatalkan saat Anda mengubahnya</string>
+    <string name="guide_goal_steps">Langkah</string>
+    <string name="guide_goal_done_of">%1$d dari %2$d selesai. Ketuk untuk memilih tujuan lain.</string>
+    <string name="guide_goal_change">Ketuk untuk memilih tujuan lain.</string>
+    <string name="guide_goal_hint">Langkah bertanda • tidak perlu dicentang: lihat kapan saja Anda mau.</string>
+    <string name="guide_goal_strict_on">Selesai: aplikasi baru di profil kerja kini mulai dengan kamera, mikrofon, lokasi, dan kontak ditolak (\"awal ketat\"). Anda bisa menonaktifkannya di Aplikasi tak tepercaya.</string>
+    <string name="guide_goal_second">Akun kedua untuk aplikasi</string>
+    <string name="guide_goal_second_desc">WhatsApp, Telegram, atau game kedua, dengan keyboard dan sandi sendiri</string>
+    <string name="guide_goal_untrusted">Aplikasi yang tidak saya percayai</string>
+    <string name="guide_goal_untrusted_desc">Jauhkan dari kontak, foto, dan lokasi Anda</string>
+    <string name="guide_goal_kids">Aplikasi untuk anak saya</string>
+    <string name="guide_goal_kids_desc">Mode anak, batas dan waktu tidur, kunci sendiri</string>
+    <string name="guide_goal_work">Kerja</string>
+    <string name="guide_goal_work_desc">Aplikasi kerja dengan kunci, jam, dan notifikasi sendiri</string>
+    <string name="guide_goal_privacy">Privasi</string>
+    <string name="guide_goal_privacy_desc">Lebih sedikit pelacak dan izin, keyboard yang menjaga privasi</string>
+    <string name="guide_goal_explore">Hanya melihat-lihat</string>
+    <string name="guide_goal_explore_desc">Langkah awal untuk melihat apa yang bisa dilakukan profil kerja</string>
+
+    <!-- Daftar langkah sebuah tujuan -->
+    <string name="guide_goal_lead">Untuk apa Anda akan memakai profil kerja?</string>
+    <string name="guide_goal_hero_change">Ganti tujuan</string>
+    <string name="guide_goal_next">Langkah berikutnya</string>
+    <string name="guide_goal_todo">Belum dikerjakan</string>
+    <string name="guide_goal_optional">Opsional</string>
+    <string name="guide_goal_done">Selesai</string>
+    <plurals name="guide_goal_n_steps">
+        <item quantity="other">%d langkah</item>
+    </plurals>
+    <string name="guide_goal_strict_on_short">Sudah diaktifkan: aplikasi baru tanpa kamera, mikrofon, atau lokasi</string>
+    <string name="guide_goal_optional_note">Langkah ini tidak perlu dicentang. Lihat kapan saja Anda mau.</string>
+
+    <string name="guide_step_dual">Kloning aplikasi ke profil kerja</string>
+    <string name="guide_step_dual_desc">Dua akun: WhatsApp, Telegram, dan aplikasi lain dengan sekali ketuk</string>
+    <string name="guide_step_apps">Masukkan aplikasi ke profil kerja</string>
+    <string name="guide_step_apps_desc">Kloning dari aplikasi pribadi Anda atau pasang dari toko aplikasi</string>
+    <string name="guide_step_codes">Kode verifikasi</string>
+    <string name="guide_step_codes_desc">Aplikasi kerja tidak bisa membaca SMS: biarkan Shelter menampilkan kode dari pesan pribadi Anda</string>
+    <string name="guide_step_codes_desc_short">Shelter menampilkan kode SMS dari pesan pribadi Anda</string>
+    <string name="guide_step_keyboard">Keyboard di profil kerja</string>
+    <string name="guide_step_keyboard_desc">Keyboard pribadi Anda tidak mempelajari apa yang Anda ketik di aplikasi kerja. Aktifkan satu keyboard di profil kerja.</string>
+    <string name="guide_step_keyboard_desc_short">Aktifkan keyboard di dalam profil kerja</string>
+    <string name="guide_step_keyboard_now">Dipakai: %1$s</string>
+    <string name="guide_step_passwords">Pengelola sandi di profil kerja</string>
+    <string name="guide_step_passwords_desc">Pasang juga pengelola sandi Anda di profil kerja, lalu pilih di sini</string>
+    <string name="guide_step_passwords_desc_short">Masukkan juga pengelola sandi Anda ke profil kerja</string>
+    <string name="guide_step_notify">Notifikasi</string>
+    <string name="guide_step_notify_desc">Di jam tangan Anda, aplikasi yang dibisukan, riwayat</string>
+    <string name="guide_step_battery">Biarkan tetap berjalan</string>
+    <string name="guide_step_battery_desc">Agar pesan tiba tepat waktu</string>
+    <string name="guide_step_quarantine">Isolasi aplikasi</string>
+    <string name="guide_step_quarantine_desc">Karantina: izin ditolak, internet hanya saat terbuka, dibekukan saat Anda keluar</string>
+    <string name="guide_step_quarantine_desc_short">Tanpa izin, dan online hanya saat terbuka</string>
+    <string name="guide_step_strict">Awal ketat untuk aplikasi baru</string>
+    <string name="guide_step_strict_desc">Aplikasi baru mulai dengan kamera, mikrofon, lokasi, dan kontak ditolak</string>
+    <string name="guide_step_usage">Biarkan Shelter tahu aplikasi kerja mana yang terbuka</string>
+    <string name="guide_step_usage_desc">Diperlukan untuk membekukan aplikasi saat Anda keluar darinya</string>
+    <string name="guide_step_trackers">Cari pelacak</string>
+    <string name="guide_step_trackers_desc">Aplikasi kerja mana yang membawa kit analitik dan iklan</string>
+    <string name="guide_step_kids">Mode anak</string>
+    <string name="guide_step_kids_desc">Aplikasi yang boleh dipakai anak Anda; hanya Anda yang bisa keluar darinya</string>
+    <string name="guide_step_limits">Batas dan waktu tidur</string>
+    <string name="guide_step_limits_desc">Menit per hari, dan aplikasi tidur di malam hari</string>
+    <string name="guide_step_lock">Kunci terpisah untuk aplikasi kerja</string>
+    <string name="guide_step_lock_desc">PIN atau pola yang hanya membuka profil kerja</string>
+    <string name="guide_step_modes">Jam kerja</string>
+    <string name="guide_step_modes_desc">Mode yang membangunkan aplikasi kerja di pagi hari dan membekukannya di malam hari</string>
+    <string name="guide_step_modes_desc_short">Aplikasi kerja bangun di pagi hari dan dibekukan di malam hari</string>
+    <string name="guide_step_filter">Filter iklan dan pelacak</string>
+    <string name="guide_step_filter_desc">Memblokir alamat iklan dan pelacak yang dikenal untuk aplikasi kerja</string>
+    <string name="guide_step_permissions">Sakelar izin untuk seluruh profil</string>
+    <string name="guide_step_permissions_desc">Tolak satu izin untuk semua aplikasi kerja sekaligus</string>
+    <string name="guide_step_self">Lihat apa yang dilakukan Shelter sendiri</string>
+    <string name="guide_step_self_desc">Izinnya, dan setiap kali ia online</string>
+    <!-- Langkah "Hanya melihat-lihat" -->
+    <string name="guide_step_freeze">Bekukan aplikasi</string>
+    <string name="guide_step_freeze_desc">Berhenti total sampai Anda membukanya lagi. Tak ada yang dihapus.</string>
+    <string name="guide_step_freeze_how">Di tab Kerja, ketuk aplikasi dan pilih Bekukan. Aplikasi beku tidak bisa berjalan atau mengirim notifikasi. Buka lagi kapan saja Anda mau.</string>
+    <string name="guide_step_freeze_open">Buka tab Kerja</string>
+    <string name="guide_step_help">Pelajari istilah di Shelter</string>
+    <string name="guide_step_help_desc">Arti bekukan, jeda, dan mode, dengan kata-kata sederhana</string>
+    <string name="guide_step_apps_how">Di tab Pribadi, ketuk aplikasi untuk menyalinnya ke profil kerja. Salinannya mendapat lencana koper di ikonnya.</string>
+    <string name="guide_step_apps_open">Buka tab Pribadi</string>
+    <string name="guide_step_apps_other">Cara lain</string>
+
+    <!-- ==== Paket negara ==== -->
+    <string name="guide_packs">Paket negara dan perjalanan</string>
+    <string name="guide_packs_desc">Penyiapan sekali ketuk untuk aplikasi yang harus dipakai orang di beberapa negara, dan untuk perjalanan</string>
+    <string name="guide_packs_desc_short">Penyiapan aplikasi yang diperlukan negara atau perjalanan tertentu</string>
+    <string name="guide_packs_intro">Paket menyiapkan aplikasi yang sering wajib dipasang di suatu negara, agar aplikasi itu berada di profil kerja dengan akses sesedikit mungkin. Paket tidak pernah memasang atau menghapus apa pun, dan bisa Anda batalkan.</string>
+    <string name="guide_packs_lead">Penyiapan siap pakai untuk aplikasi yang diwajibkan beberapa negara.</string>
+    <string name="guide_packs_countries">Negara</string>
+    <string name="guide_packs_trips">Perjalanan</string>
+    <plurals name="guide_pack_found">
+        <item quantity="other">%1$d dari %2$d aplikasi ada di profil kerja</item>
+    </plurals>
+    <string name="guide_pack_found_custom_none">Belum ada aplikasi yang dipilih</string>
+    <plurals name="guide_pack_found_custom">
+        <item quantity="other">%1$d aplikasi dipilih</item>
+    </plurals>
+    <string name="guide_pack_applied_short">disiapkan</string>
+    <string name="guide_trip_on_short">perjalanan aktif</string>
+
+    <string name="guide_pack_ru">Rusia</string>
+    <string name="guide_pack_ru_desc">MAX, Gosuslugi, dan RuStore, dipisahkan</string>
+    <string name="guide_pack_ru_text">Untuk orang yang memerlukan MAX, Gosuslugi, atau RuStore. Di profil kerja, aplikasi ini tidak bisa melihat kontak, foto, atau aplikasi pribadi Anda. Paket ini menolak akses kontak dan lokasi, menjaga panggilan dan notifikasi MAX tetap berfungsi, membekukan Gosuslugi dan RuStore lima menit setelah Anda keluar, dan memeriksa bahwa profil kerja tidak punya VPN (VPN pribadi Anda tidak menjangkau aplikasi kerja). Jika mau, paket ini juga menambahkan layanan analitik dari kit aplikasi VK ke filter Shelter.</string>
+    <string name="guide_pack_cn">Tiongkok</string>
+    <string name="guide_pack_cn_desc">WeChat, Alipay, dan aplikasi antipenipuan, dengan izin ditolak</string>
+    <string name="guide_pack_cn_text">Untuk orang yang memerlukan WeChat, Alipay, atau aplikasi National Anti-Fraud Center. Di profil kerja, aplikasi ini tidak bisa melihat kontak, foto, atau aplikasi pribadi Anda. Paket ini menolak akses kontak dan lokasi, membekukan Alipay setelah dipakai, dan membiarkan aplikasi antipenipuan tetap terpasang tetapi tidak aktif: dibekukan, dalam karantina, semua izin ditolak. Kotak pemeriksaan mencairkannya selama sepuluh menit saat Anda perlu menunjukkannya.</string>
+    <string name="guide_pack_cn_tile">Cairkan aplikasi antipenipuan selama sepuluh menit dari Setelan Cepat</string>
+    <string name="guide_pack_ir">Iran</string>
+    <string name="guide_pack_ir_desc">Eitaa, Bale, dan Rubika, dipisahkan</string>
+    <string name="guide_pack_ir_text">Untuk orang yang memerlukan Eitaa, Bale, atau Rubika untuk bank, sekolah, atau layanan. Di profil kerja, aplikasi ini tidak bisa melihat kontak, foto, atau aplikasi pribadi Anda. Paket ini menolak akses kontak, lokasi, log panggilan, dan SMS, menjaga pesan dan panggilan Eitaa dan Bale tetap berfungsi, membekukan Rubika setelah dipakai, dan menunjukkan apakah ada VPN yang berjalan di profil kerja.</string>
+    <string name="guide_pack_vn">Vietnam: VNeID</string>
+    <string name="guide_pack_vn_desc">Aplikasi identitas, dengan NFC dan kamera diperiksa</string>
+    <string name="guide_pack_vn_text">Untuk orang yang memerlukan VNeID. Aplikasi ini membaca chip kartu identitas Anda lewat NFC dan mengambil foto, jadi paket ini mengizinkan kamera, memeriksa bahwa NFC berfungsi, menolak kontak, lokasi, mikrofon, dan sisanya, serta membekukan VNeID setelah dipakai. Shelter mencari VNeID dari namanya; jika tidak ditemukan, tambahkan di bawah.</string>
+    <string name="guide_pack_gulf">UEA dan Arab Saudi</string>
+    <string name="guide_pack_gulf_desc">BOTIM, ToTok, UAE PASS, Tawakkalna, Absher</string>
+    <string name="guide_pack_gulf_text">Untuk aplikasi panggilan dan pemerintah yang dipakai di Uni Emirat Arab dan Arab Saudi. Aplikasi panggilan tetap bisa menerima panggilan dan notifikasi, tetapi tidak mendapat kontak (tambahkan orang lewat nomornya) maupun lokasi Anda. Aplikasi pemerintah dibekukan setelah dipakai.</string>
+    <string name="guide_pack_trip_cn">Perjalanan ke Tiongkok</string>
+    <string name="guide_pack_trip_cn_desc">WeChat, Alipay, DiDi, dan Amap untuk perjalanan, tidur saat di rumah</string>
+    <string name="guide_pack_trip_cn_text">Aplikasi untuk perjalanan ke Tiongkok. Aplikasi ini tetap mendapat lokasi (untuk peta dan transportasi) tetapi tidak mendapat kontak, dan tetap dibekukan sampai perjalanan dimulai. Aktifkan perjalanan sendiri, atau biarkan Shelter mengaktifkannya saat ponsel berada di Tiongkok dan menonaktifkannya saat ponsel kembali ke rumah.</string>
+    <string name="guide_pack_trip">Perjalanan Anda sendiri</string>
+    <string name="guide_pack_trip_desc">Aplikasi yang Anda perlukan di luar negeri, untuk negara mana pun</string>
+    <string name="guide_pack_trip_text">Tambahkan aplikasi yang Anda perlukan dalam perjalanan dan pilih negaranya. Aplikasi itu tetap dibekukan saat di rumah dan bangun saat ponsel berada di negara tersebut.</string>
+
+    <string name="guide_role_messenger">Panggilan dan notifikasi tetap berfungsi; kontak, lokasi, dan log panggilan ditolak</string>
+    <string name="guide_role_service">Sebagian besar izin ditolak; dibekukan 5 menit setelah Anda keluar</string>
+    <string name="guide_role_store">Semua izin ditolak; dibekukan 5 menit setelah Anda keluar</string>
+    <string name="guide_role_id">Kamera dan NFC diizinkan, sisanya ditolak; dibekukan 5 menit setelah Anda keluar</string>
+    <string name="guide_role_inert">Ada tetapi tidak aktif: dibekukan, dalam karantina, semua izin ditolak</string>
+    <string name="guide_role_travel">Lokasi diizinkan, kontak ditolak; tidur sampai perjalanan dimulai</string>
+
+    <string name="guide_pack_apps">Aplikasi</string>
+    <string name="guide_pack_in_work">Di profil kerja</string>
+    <string name="guide_pack_frozen">dibekukan</string>
+    <plurals name="guide_pack_refused">
+        <item quantity="other">%d izin ditolak</item>
+    </plurals>
+    <string name="guide_pack_clone">Ada di profil pribadi Anda. Ketuk untuk mengkloningnya ke profil kerja.</string>
+    <string name="guide_pack_get">Belum terpasang. Ketuk untuk mendapatkannya dari toko aplikasi profil kerja.</string>
+    <string name="guide_pack_get_manual">Belum terpasang. Pasang dari toko aplikasi di tab Kerja, lalu kembali ke sini.</string>
+    <string name="guide_pack_extra">Ditambahkan oleh Anda. %1$s</string>
+    <string name="guide_pack_extra_remove">Keluarkan aplikasi ini dari paket? Setelannya tetap seperti sekarang.</string>
+    <string name="guide_pack_extra_remove_yes">Keluarkan</string>
+    <string name="guide_pack_add">Tambahkan aplikasi lain</string>
+    <string name="guide_pack_add_desc">Aplikasi di profil kerja yang harus masuk ke paket ini</string>
+    <string name="guide_pack_setup">Siapkan</string>
+    <string name="guide_pack_apply">Siapkan aplikasinya</string>
+    <string name="guide_pack_apply_again">Siapkan lagi</string>
+    <string name="guide_pack_apply_desc">Tolak izin dan bekukan setelah dipakai, untuk aplikasi yang ditemukan di profil kerja</string>
+    <string name="guide_pack_applied_at">Disiapkan pada %1$s. Ketuk setelah menambahkan aplikasi.</string>
+    <string name="guide_pack_apply_yes">Siapkan</string>
+    <string name="guide_pack_opt_refuse">Tolak izin yang tercantum untuk setiap aplikasi</string>
+    <string name="guide_pack_opt_freeze">Bekukan aplikasi layanan 5 menit setelah Anda keluar</string>
+    <string name="guide_pack_opt_trackers">Tambahkan layanan analitik VK ke daftar blokir filter</string>
+    <string name="guide_pack_trackers_note">Alamat-alamat itu sekarang ada di daftar blokir filter. Alamat itu diblokir selama filter iklan dan pelacak aktif (Jaringan). Android menampilkan filter ini ke aplikasi sebagai VPN, dan beberapa aplikasi pemerintah menolak berjalan jika ada VPN.</string>
+    <string name="guide_pack_applied_none">Belum ada aplikasi paket ini di profil kerja. Masukkan dulu aplikasinya ke sana.</string>
+    <plurals name="guide_pack_applied">
+        <item quantity="other">Selesai untuk %d aplikasi.</item>
+    </plurals>
+    <string name="guide_pack_undo">Batalkan paket</string>
+    <string name="guide_pack_undo_desc">Kembalikan izin dan pembekuan seperti sebelumnya</string>
+    <string name="guide_pack_undo_confirm">Aplikasi paket ini mendapatkan kembali izinnya (bisa memintanya lagi), keluar dari karantina, dan dibekukan seperti sebelumnya. Batalkan?</string>
+    <string name="guide_pack_undo_yes">Batalkan</string>
+    <string name="guide_pack_undone_none">Dibatalkan. Tidak ada aplikasi paket ini di profil kerja sekarang.</string>
+    <plurals name="guide_pack_undone">
+        <item quantity="other">Dibatalkan untuk %d aplikasi</item>
+    </plurals>
+    <string name="guide_pack_usage">Izinkan akses penggunaan</string>
+    <string name="guide_pack_usage_desc">Pembekuan setelah dipakai memerlukan akses penggunaan untuk Shelter di profil kerja. Ketuk untuk mengizinkannya.</string>
+    <string name="guide_pack_usage_desc_short">Diperlukan untuk membekukan aplikasi setelah Anda memakainya</string>
+
+    <string name="guide_pack_vpn">VPN di profil kerja</string>
+    <string name="guide_vpn_none">Tidak ada VPN di profil kerja</string>
+    <string name="guide_vpn_none_desc">Aplikasi kerja memakai jaringan Anda secara langsung. VPN yang Anda jalankan di profil pribadi tidak menjangkaunya.</string>
+    <string name="guide_vpn_always_on">%1$s adalah VPN selalu aktif di profil kerja</string>
+    <string name="guide_vpn_always_on_desc">Aplikasi yang menolak berjalan dengan VPN akan melihatnya. Ketuk untuk mengubahnya.</string>
+    <string name="guide_vpn_filter">Filter iklan dan pelacak Shelter aktif</string>
+    <string name="guide_vpn_filter_desc">Android menampilkan filter ini ke aplikasi sebagai VPN. Jika aplikasi menolak berjalan, nonaktifkan filternya. Ketuk untuk membuka Jaringan.</string>
+    <string name="guide_vpn_active">Ada VPN yang berjalan di profil kerja</string>
+    <string name="guide_vpn_active_desc">Aplikasi yang menolak berjalan dengan VPN akan melihatnya. Ketuk untuk membuka setelan profil kerja.</string>
+
+    <string name="guide_pack_id_check">NFC dan kamera</string>
+    <string name="guide_nfc_none">Ponsel ini tidak punya NFC</string>
+    <string name="guide_nfc_none_desc">Aplikasi tidak bisa membaca chip kartu identitas Anda di ponsel ini.</string>
+    <string name="guide_nfc_off">NFC nonaktif</string>
+    <string name="guide_nfc_off_desc">Aktifkan sebelum Anda membaca kartu identitas. Ketuk untuk membuka setelannya.</string>
+    <string name="guide_nfc_ok">NFC aktif</string>
+    <string name="guide_nfc_ok_desc">Tempelkan kartu ke bagian belakang ponsel saat aplikasi memintanya.</string>
+    <string name="guide_camera_blocked">Kamera diblokir di profil kerja</string>
+    <string name="guide_camera_blocked_desc">Aplikasi memerlukannya untuk foto. Ketuk untuk membuka setelan privasi profil kerja.</string>
+    <string name="guide_camera_refused">Izin kamera ditolak untuk aplikasi ini</string>
+    <string name="guide_camera_refused_desc">Berikan kembali di izin aplikasi.</string>
+    <string name="guide_camera_ok">Kamera bisa dipakai</string>
+
+    <string name="guide_trip_section">Perjalanan</string>
+    <string name="guide_trip_intro">Aplikasi perjalanan dibekukan saat di rumah. Aktifkan dan nonaktifkan perjalanan sendiri, atau biarkan Shelter melakukannya berdasarkan negara jaringan seluler, yang diperiksa setiap beberapa jam.</string>
+    <string name="guide_trip_now">Perjalanan aktif</string>
+    <string name="guide_trip_now_desc">Aplikasi perjalanan sedang bangun</string>
+    <string name="guide_trip_auto">Beralih sendiri</string>
+    <string name="guide_trip_auto_desc">Aktif di %1$s, nonaktif di rumah di %2$s</string>
+    <string name="guide_trip_country">Negara tujuan</string>
+    <string name="guide_trip_home">Rumah</string>
+    <string name="guide_trip_home_desc">%1$s. Jaringan seluler berada di: %2$s</string>
+    <string name="guide_trip_code_hint">Dua huruf, misalnya cn</string>
+    <string name="guide_trip_country_first">Pilih dulu negara tujuan.</string>
+    <string name="guide_trip_started_title">%1$s: perjalanan dimulai</string>
+    <string name="guide_trip_started_desc">Ponsel berada di negara tujuan. Aplikasinya sekarang bangun.</string>
+    <string name="guide_trip_ended_title">%1$s: selamat datang di rumah</string>
+    <string name="guide_trip_ended_desc">Aplikasi perjalanan dibekukan lagi.</string>
+
+    <!-- Kotak pemeriksaan -->
+    <string name="guide_tile">Tampilkan aplikasi 10 mnt</string>
+    <string name="guide_inspect_section">Kotak pemeriksaan</string>
+    <string name="guide_inspect_intro">Saat seseorang minta melihat sebuah aplikasi, kotak di Setelan Cepat mencairkannya di profil kerja selama sepuluh menit dan membukanya. Setelah itu Shelter membekukannya lagi.</string>
+    <string name="guide_inspect_app">Aplikasi yang ditampilkan kotak</string>
+    <string name="guide_inspect_now">Tampilkan sekarang</string>
+    <string name="guide_inspect_now_desc">Cairkan selama sepuluh menit dan buka</string>
+    <string name="guide_inspect_clear">Hapus aplikasi dari kotak</string>
+    <string name="guide_inspect_add">Tambahkan kotak ke Setelan Cepat</string>
+    <string name="guide_inspect_add_desc">Android meminta Anda mengonfirmasi</string>
+    <string name="guide_inspect_add_manual">Untuk menambahkan kotak: tarik Setelan Cepat ke bawah dua kali, ketuk ikon pensil, lalu seret \"Tampilkan aplikasi 10 mnt\" ke atas.</string>
+    <string name="guide_inspect_added_already">Kotak sudah ada di Setelan Cepat</string>
+    <string name="guide_inspect_none">Pilih dulu aplikasi yang ditampilkan kotak: Shelter, Plus, Panduan penyiapan, Paket negara dan perjalanan.</string>
+    <string name="guide_store_missing">Profil kerja tidak punya toko aplikasi atau browser untuk membuka ini</string>
+
+    <!-- ==== Ponsel Anda ==== -->
+    <string name="guide_kill">Apakah ponsel saya menghentikan aplikasi kerja?</string>
+    <string name="guide_kill_desc">Tes semalam, dan setelan untuk ponsel Anda</string>
+    <string name="guide_a17">Cek Android 17</string>
+    <string name="guide_a17_desc">Apa yang diubah Android 17 untuk profil kerja, di pemeriksaan kesehatan</string>
+    <string name="guide_settings">Setelan profil kerja sendiri</string>
+    <string name="guide_settings_desc">Akun, keyboard, notifikasi, aplikasi default, penyimpanan, Google</string>
+
+    <!-- Halaman baterai -->
+    <string name="battery_lead">Pastikan pesan dari aplikasi kerja tiba tepat waktu.</string>
+    <string name="battery_status_ok">Shelter boleh berjalan di latar belakang</string>
+    <string name="battery_status_bad">Ponsel Anda bisa menghentikan Shelter</string>
+    <string name="battery_hero_fix">Izinkan</string>
+    <string name="battery_open_work_apps_desc_short">Tab Kerja: ketuk aplikasi, Kelola, lalu Info aplikasi sistem</string>
+
+    <!-- Tes semalam -->
+    <string name="guide_kt_section">Uji semalaman</string>
+    <string name="guide_kt_intro">Shelter menjalankan pemeriksaan kecil setiap setengah jam selama delapan jam, di kedua profil, dan mencatat seberapa terlambat ponsel membiarkan tiap pemeriksaan berjalan. Pakai ponsel seperti biasa dan lihat di sini pagi harinya.</string>
+    <string name="guide_kt_start">Mulai tes semalam</string>
+    <string name="guide_kt_start_desc">16 pemeriksaan di setiap profil, sekitar 8 jam</string>
+    <string name="guide_kt_start_confirm">Biarkan ponsel seperti biasa di malam hari, dengan layar mati. Jangan jeda profil kerja sampai tes selesai. Sebuah notifikasi akan memberi tahu saat tes selesai.</string>
+    <string name="guide_kt_start_yes">Mulai</string>
+    <string name="guide_kt_started">Tes berjalan sampai %1$s</string>
+    <string name="guide_kt_running">Berjalan sampai %1$s</string>
+    <string name="guide_kt_running_desc">Hasil sejauh ini:</string>
+    <string name="guide_kt_stop">Hentikan tes</string>
+    <string name="guide_kt_personal">Profil pribadi</string>
+    <string name="guide_kt_work">Profil kerja</string>
+    <string name="guide_kt_work_none">Tidak ada hasil dari profil kerja</string>
+    <string name="guide_kt_none_due">belum ada pemeriksaan yang terjadwal</string>
+    <string name="guide_kt_none_ran">belum ada pemeriksaan yang berjalan</string>
+    <string name="guide_kt_none_counts">tidak ada hasil: ponsel mati atau sedang dimulai ulang di setiap pemeriksaan</string>
+    <plurals name="guide_kt_missed">
+        <item quantity="other">%1$d dari %2$d pemeriksaan tidak pernah berjalan: ponsel menghentikan Shelter</item>
+    </plurals>
+    <plurals name="guide_kt_late">
+        <item quantity="other">%1$d dari %2$d pemeriksaan berjalan terlambat, hingga %3$d mnt</item>
+    </plurals>
+    <plurals name="guide_kt_fine">
+        <item quantity="other">semua pemeriksaan (%1$d) berjalan tepat waktu (terlambat paling lama %2$d mnt)</item>
+    </plurals>
+    <plurals name="guide_kt_detail">
+        <item quantity="other">%1$d dari %2$d pemeriksaan berjalan, rata-rata terlambat %3$d mnt</item>
+    </plurals>
+    <plurals name="guide_kt_off">
+        <item quantity="other">%1$d pemeriksaan jatuh saat ponsel dimulai ulang dan tidak dihitung</item>
+    </plurals>
+    <string name="guide_kt_inexact">Shelter tidak boleh memakai alarm tepat di sini, jadi Android bisa menunda pemeriksaan hingga 20 menit.</string>
+    <string name="guide_kt_work_worse">Aplikasi kerja bernasib lebih buruk daripada aplikasi pribadi. Ponsel memperlakukan profil kerja secara terpisah: beri aplikasi kerja setelan baterai yang sama, juga di setelan profil kerja sendiri.</string>
+    <string name="guide_kt_fix">Yang perlu diubah di %1$s Anda:</string>
+    <string name="guide_kt_done_title">Tes semalam selesai</string>
+    <string name="guide_kt_done_desc">Buka Shelter, Plus, Panduan penyiapan, \"Apakah ponsel saya menghentikan aplikasi kerja?\" untuk melihat hasilnya.</string>
+    <string name="guide_kt_work_battery">Setelan baterai profil kerja</string>
+    <string name="guide_kt_work_battery_short">Setelan baterai profil kerja</string>
+    <string name="guide_kt_work_battery_desc">Daftar aplikasi milik profil kerja sendiri yang boleh berjalan di latar belakang</string>
+
+    <!-- Android 17 (di pemeriksaan kesehatan) -->
+    <string name="guide_a17_section">Android 17</string>
+    <string name="guide_a17_not_yet">Ponsel Anda menjalankan Android %1$s. Pemeriksaan ini penting setelah ponsel mendapat Android 17.</string>
+    <string name="guide_a17_lan">Izin jaringan lokal</string>
+    <string name="guide_a17_lan_none">Tidak ada aplikasi kerja yang meminta akses ke perangkat di jaringan rumah Anda</string>
+    <plurals name="guide_a17_lan_ok">
+        <item quantity="other">%1$d aplikasi kerja yang meminta akses ke jaringan rumah Anda sudah diizinkan</item>
+    </plurals>
+    <string name="guide_a17_lan_missing">Aplikasi kerja ini meminta akses ke perangkat di jaringan rumah Anda (printer, TV, kamera) tetapi tidak diizinkan: %1$s. Ketuk untuk membuka izin aplikasi pertama.</string>
+    <string name="guide_a17_localhost">Aplikasi yang berkomunikasi antarprofil lewat \"localhost\"</string>
+    <string name="guide_a17_localhost_desc">Android 17 tidak lagi mengizinkan aplikasi di satu profil menjangkau server yang dijalankan aplikasi di profil lain di ponsel ini. Jika aplikasi berbagi berhenti tersambung, pakai File dan \"Kirim ke\" dari Shelter. Ketuk untuk membuka File.</string>
+    <string name="guide_a17_certs">Sertifikat server Anda sendiri</string>
+    <string name="guide_a17_certs_none">Tidak ada sertifikat yang ditambahkan ke profil kerja</string>
+    <plurals name="guide_a17_certs_some">
+        <item quantity="other">%d sertifikat ditambahkan ke profil kerja. Aplikasi yang dibuat untuk Android 17 memeriksa sertifikat lebih ketat; jika aplikasi tidak lagi bisa menjangkau server Anda sendiri, cari setelan di aplikasi itu untuk memercayainya.</item>
+    </plurals>
+    <string name="guide_a17_app_lock">Kunci aplikasi bawaan Android</string>
+    <string name="guide_a17_app_lock_on">Shelter meminta Anda membuka kunci sebelum aplikasi kerja dibuka lewat Shelter. Kunci aplikasi sistem di ponsel baru mengunci aplikasi satu per satu; keduanya bisa dipakai bersama.</string>
+    <string name="guide_a17_app_lock_off">Ponsel baru bisa mengunci aplikasi satu per satu sendiri. Shelter punya kunci sendiri untuk aplikasi kerja yang dibuka lewat Shelter: Pengaturan, Kunci.</string>
+    <string name="guide_a17_targets">Aplikasi yang dibuat untuk Android 17</string>
+    <plurals name="guide_a17_targets_some">
+        <item quantity="other">%d aplikasi kerja dibuat untuk Android 17: perubahan ini berlaku penuh untuknya.</item>
+    </plurals>
+
+    <!-- Setelan profil kerja sendiri -->
+    <string name="guide_settings_intro">Setiap baris membuka salinan layar setelan milik profil kerja sendiri, juga di ponsel yang menyembunyikan layar ini atau membuatnya abu-abu.</string>
+    <string name="guide_settings_lead">Buka salinan layar setelan milik profil kerja sendiri.</string>
+    <string name="guide_settings_you">Akun dan keamanan</string>
+    <string name="guide_settings_apps">Aplikasi</string>
+    <string name="guide_settings_privacy">Privasi dan akses</string>
+    <string name="guide_settings_everything">Semua lainnya</string>
+    <string name="guide_settings_note">Jika sebuah baris membuka layar yang salah, ponsel Anda tidak punya layar itu untuk profil kerja; Shelter lalu membuka setelan utama profil kerja.</string>
+    <string name="guide_settings_missing">Ponsel ini tidak punya layar tersebut untuk profil kerja</string>
+    <string name="guide_screen_accounts">Akun</string>
+    <string name="guide_screen_accounts_desc">Akun profil kerja dan sinkronisasinya</string>
+    <string name="guide_screen_google">Google</string>
+    <string name="guide_screen_google_desc">Setelan Google profil kerja, jika ada Google</string>
+    <string name="guide_screen_passwords">Sandi dan isi otomatis</string>
+    <string name="guide_screen_passwords_desc">Pengelola sandi mana yang mengisi aplikasi kerja</string>
+    <string name="guide_screen_lock">Kunci kerja</string>
+    <string name="guide_screen_lock_desc">PIN atau pola terpisah untuk profil kerja</string>
+    <string name="guide_screen_apps">Semua aplikasi kerja</string>
+    <string name="guide_screen_apps_desc">Info aplikasi, penyimpanan, dan izin tiap aplikasi kerja</string>
+    <string name="guide_screen_defaults">Aplikasi default</string>
+    <string name="guide_screen_defaults_desc">Browser dan default lainnya di dalam profil kerja</string>
+    <string name="guide_screen_keyboard">Keyboard</string>
+    <string name="guide_screen_keyboard_desc">Keyboard yang aktif di profil kerja</string>
+    <string name="guide_screen_notifications">Notifikasi</string>
+    <string name="guide_screen_notifications_desc">Setelan notifikasi aplikasi kerja</string>
+    <string name="guide_screen_storage">Penyimpanan</string>
+    <string name="guide_screen_storage_desc">Seberapa banyak ruang yang dipakai profil kerja</string>
+    <string name="guide_screen_battery">Pengoptimalan baterai</string>
+    <string name="guide_screen_battery_desc">Aplikasi kerja mana yang boleh berjalan di latar belakang</string>
+    <string name="guide_screen_location">Lokasi</string>
+    <string name="guide_screen_location_desc">Akses lokasi aplikasi kerja</string>
+    <string name="guide_screen_privacy">Privasi</string>
+    <string name="guide_screen_privacy_desc">Setelan privasi profil kerja</string>
+    <string name="guide_screen_usage">Akses penggunaan</string>
+    <string name="guide_screen_usage_desc">Aplikasi kerja yang boleh melihat aplikasi mana yang Anda pakai</string>
+    <string name="guide_screen_listeners">Akses notifikasi</string>
+    <string name="guide_screen_listeners_desc">Aplikasi kerja yang boleh membaca notifikasi (aplikasi jam tangan)</string>
+    <string name="guide_screen_connected">Aplikasi kerja dan pribadi yang terhubung</string>
+    <string name="guide_screen_connected_desc">Aplikasi yang boleh berkomunikasi antarprofil</string>
+    <string name="guide_screen_profile">Setelan profil kerja</string>
+    <string name="guide_screen_profile_desc">Halaman profil itu sendiri, dengan sakelar berbagi seperti kalender kerja</string>
+    <string name="guide_screen_profile_desc_short">Halamannya sendiri, dengan sakelar seperti kalender kerja</string>
+    <string name="guide_screen_home">Semua setelan</string>
+    <string name="guide_screen_home_desc">Aplikasi Setelan profil kerja</string>
+
+    <!-- ==== Jaga setelan berbagi tetap utuh ==== -->
+    <string name="guide_keep">Jaga setelan berbagi tetap utuh</string>
+    <string name="guide_keep_desc">Sekali sehari Shelter memeriksa berbagi kalender, aplikasi terhubung, dan widget kerja, lalu menyetelnya lagi jika sistem menghapusnya. Yang Anda ubah dengan sakelar Shelter sendiri disimpan sebagai pilihan baru Anda.</string>
+    <string name="guide_keep_short">Jaga berbagi tetap berfungsi</string>
+    <string name="guide_keep_desc_short">Pulihkan berbagi kalender, widget, dan aplikasi yang dihapus Android</string>
+    <string name="guide_keep_kept">Dijaga: %1$s</string>
+    <string name="guide_keep_kept_nothing">Belum ada yang dibagikan, jadi tidak ada yang perlu dijaga.</string>
+    <string name="guide_keep_calendar_all">kalender untuk semua aplikasi</string>
+    <plurals name="guide_keep_kept_calendar">
+        <item quantity="other">kalender untuk %1$d aplikasi</item>
+    </plurals>
+    <plurals name="guide_keep_kept_connected">
+        <item quantity="other">%1$d aplikasi terhubung</item>
+    </plurals>
+    <plurals name="guide_keep_kept_widgets">
+        <item quantity="other">widget dari %1$d aplikasi kerja</item>
+    </plurals>
+    <string name="guide_keep_last">Pemeriksaan terakhir: %1$s</string>
+    <string name="guide_keep_check">Periksa sekarang</string>
+    <string name="guide_keep_check_desc">Kembalikan apa pun yang hilang</string>
+    <string name="guide_keep_all_fine">Semuanya masih di tempatnya.</string>
+    <string name="guide_keep_remember">Pertahankan yang dibagikan sekarang</string>
+    <string name="guide_keep_remember_desc">Setelah Anda sengaja mengubah berbagi</string>
+    <string name="guide_keep_remember_confirm">Shelter akan menjaga berbagi persis seperti sekarang, dan melupakan yang dijaganya sebelumnya. Sesuatu yang sengaja Anda nonaktifkan tidak akan dikembalikan lagi.</string>
+    <string name="guide_keep_remember_yes">Pertahankan</string>
+    <string name="guide_keep_calendar_off">\"Show work calendar events\" (tampilkan acara kalender kerja) nonaktif</string>
+    <string name="guide_keep_calendar_off_short">Kalender kerja disembunyikan</string>
+    <string name="guide_keep_calendar_off_desc">Hanya Anda yang bisa mengaktifkannya. Ketuk untuk membuka setelan profil kerja.</string>
+    <string name="guide_keep_not_connected">%1$s tidak lagi terhubung</string>
+    <string name="guide_keep_not_connected_desc">Hanya Anda yang bisa menghubungkannya lagi. Ketuk untuk membuka halamannya.</string>
+    <string name="guide_keep_log">Yang dikembalikan Shelter</string>
+    <plurals name="guide_keep_log_desc">
+        <item quantity="other">%1$d kali sejauh ini</item>
+    </plurals>
+    <string name="guide_keep_restored_calendar_all">Kalender: semua aplikasi pribadi bisa menampilkan acara kerja lagi</string>
+    <string name="guide_keep_restored_calendar">Kalender: %1$s bisa menampilkan acara kerja lagi</string>
+    <string name="guide_keep_restored_connected">Aplikasi terhubung: %1$s diizinkan lagi</string>
+    <string name="guide_keep_restored_widget">Widget: %1$s bisa ada di layar utama Anda lagi</string>
+    <string name="guide_keep_notify_title">Shelter mengembalikan setelan berbagi</string>
+    <string name="guide_keep_notify_hint">Sengaja menonaktifkan salah satunya? Shelter, Plus, Panduan penyiapan: \"Pertahankan yang dibagikan sekarang\".</string>
+
+    <!-- ==== Kepercayaan ==== -->
+    <string name="guide_report">Laporkan perilaku aplikasi</string>
+    <string name="guide_report_desc">Berfungsi, gagal, atau perlu perbaikan di profil kerja: tambahkan ke daftar di GitHub</string>
+    <string name="guide_report_desc_short">Beri tahu orang lain apakah aplikasi berfungsi di profil kerja</string>
+    <string name="guide_report_pick">Aplikasi mana?</string>
+    <string name="guide_report_how">Bagaimana perilakunya di profil kerja?</string>
+    <string name="guide_report_works">Berfungsi</string>
+    <string name="guide_report_fails">Tidak berfungsi</string>
+    <string name="guide_report_fix">Berfungsi dengan perbaikan</string>
+    <string name="guide_report_note">Apa yang terjadi, atau perbaikannya</string>
+    <string name="guide_report_note_hint">Opsional, satu atau dua kalimat</string>
+    <string name="guide_report_preview">Laporan Anda</string>
+    <string name="guide_report_preview_desc">Salin dan buka: laporan masuk ke papan klip Anda dan GitHub membuka formulir kosong, tempat Anda menempelkannya. Buka terisi: lebih cepat, tetapi link-nya sendiri membawa teks ini ke GitHub dan ke riwayat browser Anda, meski Anda tidak pernah mengirimnya. Bagaimanapun juga, laporan baru dipublikasikan saat Anda mengirimnya di sana (Anda perlu akun GitHub).</string>
+    <string name="guide_report_copy_open">Salin dan buka</string>
+    <string name="guide_report_open_filled">Buka terisi</string>
+    <string name="guide_report_copied">Disalin. Tempelkan ke formulir di GitHub; baris pertama adalah judulnya.</string>
+    <string name="guide_translate">Bantu terjemahkan Shelter Plus</string>
+    <string name="guide_translate_desc">Terjemahannya dibuat dengan bantuan mesin: perbaiki dalam bahasa Anda</string>
+    <string name="guide_translate_desc_short">Perbaiki teks buatan mesin dalam bahasa Anda</string>
+
+    <!-- Yang dilakukan Shelter Plus sendiri -->
+    <string name="guide_self">Yang dilakukan Shelter Plus sendiri</string>
+    <string name="guide_self_desc">Izinnya dan alasannya, serta setiap kali ia online</string>
+    <string name="guide_self_intro">Shelter adalah tamu di ponsel Anda dengan banyak kuasa atas profil kerja. Inilah yang dipegangnya, dan apa yang dilakukannya dengan internet.</string>
+    <string name="guide_self_lead">Apa yang bisa dilakukan Shelter di ponsel Anda, dan kapan ia online.</string>
+    <string name="guide_self_status_ask">Online hanya saat Anda meminta</string>
+    <string name="guide_self_status_daily">Online sekali sehari, untuk pembaruan</string>
+    <string name="guide_self_status_filter">Online untuk filter iklan dan pembaruan</string>
+    <string name="guide_self_online">Saat online</string>
+    <string name="guide_self_update">Cek pembaruan</string>
+    <string name="guide_self_update_auto">Sekali sehari dan saat Anda meminta; menanyakan versi terbaru ke GitHub (api.github.com). Terakhir: %1$s</string>
+    <string name="guide_self_update_manual">Hanya saat Anda meminta; menanyakan versi terbaru ke GitHub (api.github.com). Terakhir: %1$s</string>
+    <string name="guide_self_filter">Filter iklan dan pelacak (profil kerja)</string>
+    <string name="guide_self_filter_short">Filter iklan dan pelacak</string>
+    <string name="guide_self_filter_on">Aktif: meneruskan pencarian DNS aplikasi kerja ke server DNS jaringan Anda (Quad9 jika jaringan tidak punya). Diteruskan sejak dimulai: %1$d, diblokir: %2$d</string>
+    <string name="guide_self_filter_off">Nonaktif: Shelter tidak melakukan pencarian DNS untuk aplikasi kerja</string>
+    <string name="guide_self_nothing_else">Tidak ada yang lain</string>
+    <string name="guide_self_nothing_else_desc">Tanpa analitik, tanpa iklan, tanpa unggahan laporan error. Laporan dan log hanya keluar dari ponsel saat Anda sendiri membagikannya.</string>
+    <string name="guide_self_nothing_else_desc_short">Tanpa analitik, iklan, unggahan error. Log hanya dikirim oleh Anda.</string>
+    <string name="guide_self_traffic">Data yang dipakai Shelter</string>
+    <string name="guide_self_personal">Profil pribadi</string>
+    <string name="guide_self_work">Profil kerja</string>
+    <string name="guide_self_bytes">Terkirim %1$s, diterima %2$s</string>
+    <string name="guide_self_traffic_since">Dihitung oleh Android sejak ponsel dinyalakan (%1$s)</string>
+    <string name="guide_self_history">Riwayat</string>
+    <string name="guide_self_history_on">Catat kapan Shelter online</string>
+    <string name="guide_self_history_on_desc">Setiap beberapa jam, Shelter mencatat apakah penghitung datanya bertambah, di kedua profil. Tetap di ponsel.</string>
+    <string name="guide_self_history_on_desc_short">Mencatat kapan Shelter memakai data. Daftarnya tetap di ponsel.</string>
+    <string name="guide_self_history_empty">Belum ada: Shelter belum online sejak pencatatan dimulai.</string>
+    <string name="guide_self_row_personal">Pribadi: %1$s sampai %2$s</string>
+    <string name="guide_self_row_work">Kerja: %1$s sampai %2$s</string>
+    <string name="guide_self_why">Karena: %1$s</string>
+    <string name="guide_self_why_update">cek pembaruan</string>
+    <string name="guide_self_why_filter">pencarian DNS filter</string>
+    <string name="guide_self_why_unknown">Tidak ada yang diketahui Shelter (misalnya membuka link yang Anda ketuk)</string>
+    <string name="guide_self_permissions">Izin</string>
+    <string name="guide_self_owner">Pengelola profil kerja</string>
+    <string name="guide_self_owner_desc">Shelter membuat profil kerja dan mengelolanya: Shelter bisa membekukan aplikasi, menolak izin, dan menetapkan aturan di sana. Shelter tidak punya kuasa seperti itu di profil pribadi Anda.</string>
+    <string name="guide_self_owner_desc_short">Ia mengelola profil kerja, tanpa kuasa atas aplikasi pribadi Anda.</string>
+    <string name="guide_self_source">Setiap izin juga tercantum, beserta komentar, di AndroidManifest.xml dalam kode sumber Shelter Plus di GitHub.</string>
+    <string name="guide_perm_on">diizinkan</string>
+    <string name="guide_perm_off">tidak diizinkan</string>
+    <string name="guide_perm_state_both">Profil pribadi: %1$s · profil kerja: %2$s</string>
+    <string name="guide_perm_state_personal_on">Diizinkan</string>
+    <string name="guide_perm_state_personal_off">Tidak diizinkan</string>
+    <string name="guide_perm_other_why">%1$s, dipakai oleh fitur atau pustaka Shelter</string>
+    <string name="guide_perm_internet">Internet</string>
+    <string name="guide_perm_internet_why">Hanya untuk cek pembaruan dan, jika Anda mengaktifkannya, pencarian DNS filter iklan dan pelacak</string>
+    <string name="guide_perm_network_state">Melihat jaringan</string>
+    <string name="guide_perm_network_state_why">Untuk mengetahui apakah VPN atau Wi-Fi aktif, untuk setelan jaringan dan aturan</string>
+    <string name="guide_perm_install">Memasang aplikasi</string>
+    <string name="guide_perm_install_why">Untuk mengkloning aplikasi ke profil kerja dan memasang pembaruan Shelter sendiri</string>
+    <string name="guide_perm_delete">Mencopot aplikasi</string>
+    <string name="guide_perm_delete_why">Untuk mencopot aplikasi dari profil kerja saat Anda meminta</string>
+    <string name="guide_perm_calendar">Kalender</string>
+    <string name="guide_perm_calendar_why">Hanya untuk aturan kalender, yang membaca kalender profil kerja sendiri; diminta saat Anda memakainya</string>
+    <string name="guide_perm_bluetooth">Perangkat Bluetooth</string>
+    <string name="guide_perm_bluetooth_why">Hanya untuk aturan yang bereaksi saat perangkat tersambung; diminta saat Anda memakainya</string>
+    <string name="guide_perm_nfc">NFC</string>
+    <string name="guide_perm_nfc_why">Untuk menulis link Shelter ke tag NFC saat Anda meminta</string>
+    <string name="guide_perm_foreground">Berjalan di latar belakang</string>
+    <string name="guide_perm_foreground_why">Agar penghubung antarprofil, filter, dan pemantau tetap berjalan, selalu dengan notifikasi</string>
+    <string name="guide_perm_shortcut">Pintasan layar utama</string>
+    <string name="guide_perm_shortcut_why">Pintasan ke aplikasi kerja di Android 7</string>
+    <string name="guide_perm_all_files">Semua file</string>
+    <string name="guide_perm_all_files_why">Hanya jika Anda mengizinkan: untuk memindahkan, menyelamatkan, dan menyinkronkan file antarprofil</string>
+    <string name="guide_perm_storage">File</string>
+    <string name="guide_perm_storage_why">File yang Anda kirim antarprofil, di Android 12 dan versi lebih lama</string>
+    <string name="guide_perm_media">Foto dan video</string>
+    <string name="guide_perm_media_why">Untuk menyalin screenshot dan rekaman dari profil kerja ke galeri Anda, jika Anda mengaktifkannya</string>
+    <string name="guide_perm_overlay">Tampilkan di atas aplikasi lain</string>
+    <string name="guide_perm_overlay_why">Hanya jika Anda mengizinkan: agar Shelter bisa membuka layarnya dari latar belakang</string>
+    <string name="guide_perm_usage">Akses penggunaan</string>
+    <string name="guide_perm_usage_why">Hanya jika Anda mengizinkan: untuk mengetahui aplikasi kerja mana yang terbuka, untuk pembekuan saat keluar, batas, dan fokus</string>
+    <string name="guide_perm_notifications">Notifikasi</string>
+    <string name="guide_perm_notifications_why">Untuk pesan Shelter sendiri, dan notifikasi yang membuatnya tetap berjalan</string>
+    <string name="guide_perm_boot">Berjalan setelah mulai ulang</string>
+    <string name="guide_perm_boot_why">Untuk menyetel ulang timer dan jadwal setelah ponsel dimulai ulang</string>
+    <string name="guide_perm_biometric">Sidik jari dan wajah</string>
+    <string name="guide_perm_biometric_why">Untuk kunci opsional Shelter, yang memakai pemeriksaan bawaan ponsel; Shelter tidak pernah melihat sidik jari Anda</string>
+    <string name="guide_perm_alarm">Alarm tepat</string>
+    <string name="guide_perm_alarm_why">Agar pembekuan terjadwal dan timer berjalan pada waktu yang Anda pilih</string>
+    <string name="guide_perm_apps">Daftar aplikasi</string>
+    <string name="guide_perm_apps_why">Beberapa ponsel (MIUI, MagicOS) menyembunyikan daftar aplikasi di balik izin ini; Shelter memerlukannya untuk menampilkan aplikasi Anda</string>
+    <string name="guide_perm_shizuku">Shizuku</string>
+    <string name="guide_perm_shizuku_why">Hanya jika Anda memakai Shizuku: untuk fitur tambahan yang memerlukannya, seperti kloning tanpa konfirmasi</string>
+</resources>

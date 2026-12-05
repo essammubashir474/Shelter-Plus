@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tab di bagian bawah layar utama -->
+    <string name="tab_personal">Pribadi</string>
+    <string name="tab_work">Kerja</string>
+
+    <!-- Kartu sambutan -->
+    <string name="welcome_title">Ponsel Anda kini punya profil kerja</string>
+    <string name="welcome_text">Aplikasi berlencana koper ada di sana, terpisah dari aplikasi Anda sendiri. Anda bisa menonaktifkannya kapan saja. Untuk apa Anda akan memakainya?</string>
+    <string name="welcome_choose">Pilih</string>
+    <string name="welcome_goal_text">Anda mendapat daftar langkah singkat. Anda bisa mengubahnya kapan saja.</string>
+
+    <!-- Kotak tujuan -->
+    <string name="guide_goal_second_short">Akun kedua</string>
+    <string name="guide_goal_untrusted_short">Tak tepercaya</string>
+    <string name="guide_goal_kids_short">Anak-anak</string>
+    <string name="guide_goal_work_short">Kerja</string>
+    <string name="guide_goal_privacy_short">Privasi</string>
+    <string name="guide_goal_explore_short">Lihat-lihat</string>
+</resources>

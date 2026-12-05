@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: "Bantuan praktis" (FeatLife) -->
+<resources>
+    <string name="life_intro">Alasan sehari-hari untuk ruang kedua: kontak untuk WhatsApp kedua, waktu sibuk, kerja lepas, game, anak-anak, dan kerabat lansia.</string>
+    <string name="life_remove">Hapus</string>
+    <string name="life_permission_title">Perlu izin</string>
+    <string name="life_permission_continue">Lanjutkan</string>
+    <string name="life_permission_denied">Tidak diizinkan. Jika Android tidak bertanya lagi, izinkan di Setelan, Aplikasi, Shelter, Izin.</string>
+    <string name="life_open_app_settings">Buka setelannya (kerja)</string>
+
+    <!-- Kontak -->
+    <string name="life_contacts">Kontak untuk aplikasi kerja</string>
+    <string name="life_contacts_choose">Pilih kontak untuk disalin</string>
+    <string name="life_contacts_chosen">%1$s dan %2$s dipilih</string>
+    <plurals name="life_contacts_people">
+        <item quantity="other">%1$d orang</item>
+    </plurals>
+    <plurals name="life_contacts_labels">
+        <item quantity="other">%1$d label</item>
+    </plurals>
+    <string name="life_contacts_permission">Shelter hanya membaca kontak pribadi yang Anda pilih, untuk menyalinnya ke profil kerja. Android akan meminta Anda mengizinkan akses ke kontak.</string>
+    <string name="life_contacts_pick_people">Pilih orang</string>
+    <string name="life_contacts_pick_labels">Pilih seluruh label</string>
+    <string name="life_contacts_search">Cari</string>
+    <string name="life_contacts_none_found">Tidak ada kontak pribadi dengan nomor telepon.</string>
+    <string name="life_contacts_no_labels">Buku alamat Anda tidak punya label (grup). Pilih orang satu per satu saja.</string>
+    <string name="life_contacts_label_row">%1$s (%2$s)</string>
+    <string name="life_contacts_copy">Salin sekarang</string>
+    <string name="life_contacts_never">Belum disalin</string>
+    <plurals name="life_contacts_state">
+        <item quantity="other">%1$d kontak di profil kerja, disalin %2$s</item>
+    </plurals>
+    <string name="life_contacts_done">Kontak disalin: %1$d baru, %2$d diperbarui, %3$d dihapus</string>
+    <string name="life_contacts_auto">Selalu perbarui</string>
+    <string name="life_contacts_auto_desc">Menyalin lagi saat Anda membuka Shelter atau halaman ini dan salinan terakhir sudah lebih dari 12 jam. Untuk salinan harian tanpa membuka Shelter, gunakan aplikasi otomatisasi: perintahnya ada di Otomatiskan halaman ini, di menu.</string>
+    <string name="life_contacts_remove">Hapus salinan</string>
+    <string name="life_contacts_remove_desc">Menghapus kontak yang disalin Shelter ke profil kerja. Kontak pribadi Anda tetap seperti semula.</string>
+    <plurals name="life_contacts_remove_confirm">
+        <item quantity="other">Hapus %1$d kontak yang disalin Shelter ke profil kerja? Kontak pribadi Anda tidak disentuh.</item>
+    </plurals>
+    <string name="life_contacts_privacy">WhatsApp atau Telegram kedua di profil kerja hanya melihat salinan ini, tidak pernah seluruh buku alamat Anda. Nama, nomor, alamat email, dan perusahaan disalin; tidak ada yang keluar dari ponsel. Hapus centang seseorang, dan salinannya dihapus pada penyalinan berikutnya.</string>
+    <string name="life_contacts_no_permission">Shelter tidak bisa mengizinkan dirinya memakai kontak di dalam profil kerja</string>
+    <string name="life_contacts_read_first">Izinkan Shelter membaca kontak dulu, di halaman Bantuan praktis</string>
+
+    <!-- Waktu sibuk -->
+    <string name="life_busy">Waktu sibuk untuk kalender kerja</string>
+    <string name="life_busy_copy">Salin waktu sibuk sekarang</string>
+    <string name="life_busy_never">Belum disalin</string>
+    <plurals name="life_busy_state">
+        <item quantity="other">%1$d waktu sibuk di profil kerja, disalin %2$s</item>
+    </plurals>
+    <plurals name="life_busy_done">
+        <item quantity="other">%1$d waktu sibuk disalin</item>
+    </plurals>
+    <string name="life_busy_permission">Shelter membaca waktu mulai dan selesai acara di kalender pribadi Anda (tidak pernah judul, tempat, atau orangnya) untuk menampilkannya sebagai Sibuk di dalam profil kerja. Android akan meminta Anda mengizinkan akses kalender.</string>
+    <string name="life_busy_options">Yang disalin</string>
+    <string name="life_busy_options_desc">%1$d hari ke depan, tanpa acara sepanjang hari</string>
+    <string name="life_busy_options_all_day">%1$d hari ke depan, termasuk acara sepanjang hari</string>
+    <string name="life_busy_days">%1$d hari ke depan</string>
+    <string name="life_busy_all_day_on">Sertakan acara sepanjang hari</string>
+    <string name="life_busy_all_day_off">Lewati acara sepanjang hari</string>
+    <string name="life_busy_auto">Selalu perbarui</string>
+    <string name="life_busy_auto_desc">Menyalin lagi saat Anda membuka Shelter atau halaman ini dan salinan terakhir sudah lebih dari 12 jam. Aplikasi otomatisasi bisa menyalinnya setiap hari: perintahnya ada di Otomatiskan halaman ini, di menu.</string>
+    <string name="life_busy_remove">Hapus waktu sibuk</string>
+    <string name="life_busy_remove_desc">Menghapus kalender sibuk Shelter dari profil kerja</string>
+    <string name="life_busy_remove_confirm">Hapus kalender sibuk Shelter beserta seluruh isinya dari profil kerja? Kalender pribadi Anda tidak disentuh.</string>
+    <string name="life_busy_privacy">Aplikasi kalender kerja di ponsel ini menampilkan kalender terpisah, Pribadi (sibuk), dengan blok berjudul Sibuk. Kalender ini tetap di ponsel ini: server kalender kantor Anda tidak melihatnya, jadi rekan yang memesan waktu Anda secara online juga tidak.</string>
+    <string name="life_busy_calendar_name">Pribadi (sibuk)</string>
+    <string name="life_busy_event_title">Sibuk</string>
+    <string name="life_busy_no_permission">Shelter tidak bisa mengizinkan dirinya memakai kalender di dalam profil kerja</string>
+    <string name="life_busy_no_calendar">Profil kerja tidak punya penyimpanan kalender (tidak ada aplikasi kalender?)</string>
+    <string name="life_busy_read_first">Izinkan Shelter membaca kalender dulu, di halaman Bantuan praktis</string>
+
+    <!-- Quick Share -->
+    <string name="life_qs">Quick Share dari aplikasi kerja</string>
+    <string name="life_qs_label">Quick Share (lewat pribadi)</string>
+    <string name="life_qs_toggle">Quick Share (lewat pribadi) di menu berbagi</string>
+    <string name="life_qs_toggle_desc">Aplikasi kerja mendapat entri berbagi yang meneruskan file ke profil pribadi dan langsung membuka Quick Share di sana dengan file itu, dalam satu langkah.</string>
+    <string name="life_qs_desc">Google menonaktifkan Quick Share di dalam profil kerja. Dalam perjalanannya, file disalin ke folder Shelter di profil pribadi (Pictures, Movies, Music, atau Download), dan foto kehilangan lokasinya jika fitur itu aktif di Privasi.</string>
+    <string name="life_qs_missing">Quick Share tidak ditemukan di ponsel ini.</string>
+    <string name="life_qs_files_only">Quick Share mengirim file, tetapi yang dibagikan tidak berisi file</string>
+    <string name="life_qs_confirm">Teruskan %1$s ke profil pribadi dan buka Quick Share di sana? Salinannya tetap di folder Shelter profil pribadi.</string>
+    <string name="life_qs_refused">Tidak ada yang diteruskan: Shelter hanya meneruskan file yang diserahkan sendiri oleh aplikasi yang berbagi.</string>
+    <string name="life_qs_some_refused">Beberapa item tidak disertakan: Shelter hanya meneruskan file yang diserahkan sendiri oleh aplikasi yang berbagi.</string>
+
+    <!-- Dua nomor -->
+    <string name="life_two">Dua nomor, aplikasi bank dan UPI</string>
+    <string name="life_two_open">Akun kedua sebuah aplikasi</string>
+    <string name="life_two_open_desc">WhatsApp kedua, kode lewat SMS, nomor kedua, dan aplikasi bank yang memeriksa SIM</string>
+    <string name="life_number">Nomor kedua</string>
+    <string name="life_number_guide">Cara mendapatkan nomor kedua</string>
+    <string name="life_number_guide_desc">Panggilan dan SMS tidak bisa pindah ke profil kerja. Ini cara-cara yang berhasil.</string>
+    <string name="life_number_text">Android menyimpan telepon dan SMS dari SIM di profil pribadi. Profil kerja tidak bisa punya nomor sendiri, jadi akun kedua (WhatsApp, Telegram, Signal) perlu nomor kedua dari tempat lain:\n\n1. SIM kedua atau eSIM. Sebagian besar ponsel bisa memuat dua. Daftarkan akun kedua dengan nomor itu: kodenya masuk ke aplikasi Pesan pribadi, dan penerus kode Shelter (Kode untuk aplikasi kerja, di halaman Dua akun) memungkinkan Anda menyalinnya ke aplikasi kerja.\n\n2. Nomor dari aplikasi telepon (layanan nomor online yang tersedia di tempat Anda) yang dipasang di profil kerja. Aplikasi ini menerima panggilan dan pesan lewat internet, jadi bisa berfungsi di sana. Beberapa aplikasi pesan menolak nomor seperti ini.\n\n3. Telepon rumah atau nomor lama yang masih Anda miliki: pilih \"Telepon saya\" alih-alih SMS saat aplikasi mendaftar.\n\nWhatsApp Business juga bisa memakai telepon rumah. Jaga nomornya tetap aktif: akun bisa diambil alih oleh siapa pun yang mendapat nomor itu berikutnya.</string>
+
+    <!-- SIM -->
+    <string name="life_sim">Aplikasi bank dan UPI yang memeriksa SIM</string>
+    <string name="life_sim_intro">Banyak aplikasi UPI, dompet digital, dan bank mengikat akun Anda ke SIM dengan mengirim SMS dari ponsel. Di dalam profil kerja, SMS itu sering tidak bisa terkirim, dan penyiapan gagal.</string>
+    <string name="life_sim_blocked">Ponsel ini sama sekali tidak mengizinkan profil kerja mengirim SMS. Simpan aplikasi ini di profil pribadi.</string>
+    <string name="life_sim_none">Tidak ada aplikasi di profil kerja yang meminta izin mengirim SMS.</string>
+    <string name="life_sim_links">Kirim SMS-nya dari aplikasi Pesan pribadi</string>
+    <string name="life_sim_links_desc">Link SMS, telepon, peta, dan email dari aplikasi kerja terbuka di aplikasi pribadi. Aplikasi yang meminta aplikasi Pesan mengirim pemeriksaannya jadi berfungsi: Anda menekan kirim di aplikasi Pesan pribadi, dari SIM.</string>
+    <string name="life_sim_known">Mengikat akun Anda ke SIM lewat SMS</string>
+    <string name="life_sim_asks">Meminta izin mengirim SMS</string>
+    <string name="life_sim_status_allowed">SMS diizinkan di profil kerja</string>
+    <string name="life_sim_status_refused">SMS belum diizinkan</string>
+    <string name="life_sim_status_none">Tidak meminta SMS sendiri (mungkin memakai aplikasi Pesan)</string>
+    <string name="life_sim_allow">Izinkan SMS untuk aplikasi ini</string>
+    <string name="life_sim_allow_confirm">Izinkan %1$s mengirim dan membaca SMS serta melihat status ponsel di dalam profil kerja? Hanya izin yang dimintanya yang diberikan. Di beberapa ponsel, Android mungkin tetap menolak SMS di dalam profil kerja.</string>
+    <string name="life_sim_allow_result">Diizinkan: %1$s\nDitolak oleh Android: %2$s\n\nCoba lagi penyiapan aplikasinya. Jika masih gagal, simpan aplikasi di profil pribadi.</string>
+    <string name="life_sim_keep_personal">Simpan di profil pribadi</string>
+    <string name="life_sim_keep_personal_text">Aplikasi bank yang terikat ke SIM paling baik berjalan di profil pribadi, tempat SIM berada. Gunakan %1$s pribadi dan aktifkan kunci sidik jari atau PIN miliknya sendiri. Shelter bisa membekukan salinan kerja agar tidak mengganggu.</string>
+    <string name="life_sim_freeze_copy">Bekukan salinan kerja</string>
+    <string name="life_sim_why">Mengapa ini terjadi</string>
+    <string name="life_sim_why_desc">Yang bisa dan tidak bisa dilakukan Shelter di sini</string>
+    <string name="life_sim_why_text">Bank memeriksa bahwa SMS dikirim dari SIM yang terhubung ke akun Anda. Aplikasi yang meminta aplikasi Pesan mengirimkannya bisa berfungsi dari profil kerja saat \"Kirim SMS-nya dari aplikasi Pesan pribadi\" aktif: pesannya terbuka di aplikasi Pesan pribadi Anda dan Anda menekan kirim. Aplikasi yang mengirim SMS sendiri memerlukan izin SMS di dalam profil kerja, yang bisa diberikan Shelter, tetapi beberapa ponsel sama sekali menolak SMS untuk profil kerja, dan Android menahan izin SMS dari aplikasi yang tidak dipasangnya sendiri. Tanpa root, tidak ada yang bisa mengubahnya. Dalam hal itu, simpan aplikasi di profil pribadi.</string>
+
+    <!-- Pengemudi -->
+    <string name="life_driver">Kerja lepas: penyiapan pengemudi</string>
+    <string name="life_driver_intro">Aplikasi transportasi online dan pengantaran harus tetap berjalan, tahu lokasi Anda, dan berbunyi keras. Ketuk aplikasi untuk melihat apa yang bisa menghalangi notifikasi pesanannya.</string>
+    <string name="life_driver_none">Belum ada aplikasi pengemudi atau pengantaran di profil kerja. Tambahkan milik Anda dengan Tambah aplikasi pengemudi.</string>
+    <string name="life_driver_check_desc">Periksa apa yang bisa menghalangi permintaan perjalanan dan pesanannya</string>
+    <string name="life_driver_add">Tambah aplikasi pengemudi</string>
+    <string name="life_driver_add_desc">Aplikasi kerja apa pun yang Anda pakai untuk menerima pekerjaan</string>
+    <string name="life_driver_warning">Beberapa platform memblokir akun yang berjalan di salinan aplikasi yang dikloning atau kedua, atau satu akun di dua ponsel. Gunakan setiap akun di satu tempat saja, dan baca aturan platform sebelum mengandalkan salinan kedua.</string>
+    <string name="life_driver_awake">Tidak dibekukan atau dijeda</string>
+    <string name="life_driver_asleep">Dibekukan atau dijeda: tidak bisa menerima apa pun</string>
+    <string name="life_driver_no_autofreeze">Tidak pernah dibekukan oleh otomatisasi Shelter</string>
+    <string name="life_driver_autofreeze">Otomatisasi Shelter bisa membekukannya (layar mati, saat ditinggalkan, fokus)</string>
+    <string name="life_driver_no_limit">Tanpa batas harian di Shelter</string>
+    <string name="life_driver_limit">Punya batas harian di Shelter</string>
+    <string name="life_driver_net">Internet di latar belakang</string>
+    <string name="life_driver_no_net">Internet hanya saat terbuka: notifikasi pesanan tidak bisa masuk</string>
+    <string name="life_driver_notifications">Notifikasi diizinkan</string>
+    <string name="life_driver_no_notifications">Notifikasi tidak diizinkan</string>
+    <string name="life_driver_notifications_unused">Notifikasi: tidak dipakai aplikasi ini</string>
+    <string name="life_driver_location_always">Lokasi sepanjang waktu</string>
+    <string name="life_driver_location_open">Lokasi hanya saat aplikasi terbuka</string>
+    <string name="life_driver_location">Lokasi diizinkan</string>
+    <string name="life_driver_no_location">Tanpa lokasi</string>
+    <string name="life_driver_battery">Baterai: tidak dibatasi</string>
+    <string name="life_driver_no_battery">Penghematan baterai bisa menunda notifikasi pesanannya</string>
+    <string name="life_driver_checklist_hint">Perbaiki lewat Shelter: membangunkannya, tidak pernah membekukannya otomatis, mencabut batas Shelter, mengizinkan internet latar belakang dan notifikasi, dan jika Shizuku berjalan, mencabut penghematan baterai. Lokasi sepanjang waktu dan suara notifikasi pesanan Anda atur sendiri di setelannya (Lainnya), begitu juga baterai jika tanpa Shizuku.</string>
+    <string name="life_driver_battery_needs_shizuku">Perlu Shizuku untuk mengubah penghematan baterai: jalankan Shizuku dan izinkan Shelter</string>
+    <string name="life_driver_battery_failed">Shizuku tidak bisa mengubah penghematan baterai: %1$s</string>
+    <string name="life_driver_fix">Perbaiki lewat Shelter</string>
+    <string name="life_driver_more">Lainnya</string>
+    <string name="life_driver_open_location">Lokasi: Izinkan sepanjang waktu</string>
+    <string name="life_driver_open_battery">Baterai: Tidak dibatasi</string>
+    <string name="life_driver_open_sound">Suara berbeda untuk pesanannya</string>
+    <string name="life_driver_forget">Hapus dari daftar ini</string>
+
+    <!-- Kit tim kecil -->
+    <string name="life_kit">Kit penyiapan tim kecil</string>
+    <string name="life_kit_desc">Toko atau tim kecil berbagi satu file kit (lewat WhatsApp, email, atau flashdisk USB). Isinya aplikasi usaha dan beberapa pembatasan, tidak lebih: tanpa server, tanpa admin, dan pemiliknya tidak pernah melihat ponsel. Saat berhenti bekerja, hanya aplikasi kit beserta datanya yang dihapus, dan hanya pembatasan yang diaktifkan kit yang dicabut.</string>
+    <string name="life_kit_make">Buat kit untuk tim Anda</string>
+    <string name="life_kit_make_desc">Pilih aplikasi kerja dan pembatasan, simpan satu file kecil</string>
+    <string name="life_kit_import">Impor kit</string>
+    <string name="life_kit_import_desc">Siapkan aplikasi dan pembatasan yang dikirim atasan Anda</string>
+    <string name="life_kit_name">Nama kit</string>
+    <string name="life_kit_name_hint">Misalnya nama toko</string>
+    <string name="life_kit_apps_title">Aplikasi dalam kit</string>
+    <string name="life_kit_restrictions">Pembatasan di profil kerja:</string>
+    <string name="life_kit_save">Simpan file</string>
+    <string name="life_kit_saved">Disimpan. Kirim file ke tim Anda; setiap orang mengimpornya di Shelter, Bantuan praktis.</string>
+    <string name="life_kit_invalid">File ini bukan kit tim yang bisa dipakai Shelter:\n%1$s</string>
+    <string name="life_kit_import_confirm">Siapkan kit %1$s? Aplikasi berikut masuk ke profil kerja:</string>
+    <string name="life_kit_import_note">Aplikasi yang sudah ada di profil pribadi Anda akan disalin; yang lain dibuka di toko aplikasi di dalam profil kerja. Tidak ada orang lain yang mendapat akses ke ponsel Anda.</string>
+    <string name="life_kit_import_yes">Siapkan</string>
+    <string name="life_kit_active">Kit: %1$s</string>
+    <plurals name="life_kit_apps">
+        <item quantity="other">%1$d aplikasi</item>
+    </plurals>
+    <string name="life_kit_missing">%1$d belum dipasang</string>
+    <string name="life_kit_install">Pasang aplikasi yang kurang</string>
+    <string name="life_kit_store">Buka di toko aplikasi (profil kerja)</string>
+    <string name="life_kit_leave">Saya sudah berhenti dari pekerjaan ini</string>
+    <string name="life_kit_leave_desc">Menghapus aplikasi kit beserta datanya dari profil kerja</string>
+    <string name="life_kit_leave_confirm">Hapus aplikasi %1$s berikut dari profil kerja, beserta semua datanya (chat, file, akun di dalamnya)?\n%2$s\n\nEkspor dulu apa pun yang ingin Anda simpan.</string>
+    <string name="life_kit_leave_none">Tinggalkan kit %1$s? Tidak ada aplikasi yang dihapus, hanya pembatasan yang diaktifkan kit yang dicabut.</string>
+    <string name="life_kit_leave_kept">Dipertahankan, karena sudah ada di profil kerja sebelum kit:\n%1$s</string>
+    <string name="life_kit_kept">dipertahankan: sudah ada di sini sebelum kit</string>
+    <string name="life_kit_leave_continue">Lanjutkan</string>
+    <string name="life_kit_leave_sure">Tindakan ini tidak bisa diurungkan.</string>
+    <string name="life_kit_leave_yes">Hapus</string>
+    <string name="life_kit_left">Aplikasi kit sedang dihapus. Jika Android meminta konfirmasi, notifikasi dari profil kerja membuka pertanyaannya.</string>
+    <string name="life_kit_left_none">Anda sudah keluar dari kit. Pembatasannya dicabut; tidak ada aplikasi yang dihapus.</string>
+    <string name="life_kit_removed_title">%1$s telah dihapus</string>
+    <string name="life_kit_removed_desc">Aplikasi ini bagian dari kit tim yang Anda tinggalkan.</string>
+    <string name="life_kit_confirm_title">%1$s dibekukan dan dikosongkan</string>
+    <string name="life_kit_confirm_desc">Aplikasi ini bagian dari kit tim yang Anda tinggalkan. Ketuk di sini untuk menghapusnya selamanya (Android meminta konfirmasi Anda).</string>
+
+    <!-- Game -->
+    <string name="life_games">Game di kedua ruang</string>
+    <string name="life_games_both">Juga ada di profil pribadi: periksa ke akun Google mana game ini menyimpan</string>
+    <string name="life_games_none">Tidak ada game yang terpasang di kedua ruang.</string>
+    <string name="life_games_desc">Akun game kedua sebaiknya ada di profil kerja dengan akun Google sendiri. Jika kedua salinan memakai akun Play Games yang sama, keduanya berbagi satu simpanan cloud dan saling menimpa.</string>
+    <string name="life_games_text">Kedua salinan %1$s mungkin menyimpan ke akun Play Games yang sama. Agar ada dua file progres terpisah:\n\n1. Tambahkan akun Google kedua di profil kerja (Setelan kerja, Akun, Tambahkan akun).\n2. Buka salinan kerja dan pilih akun itu saat diminta untuk Play Games.\n3. Jangan pernah masuk ke akun game yang sama di kedua sisi.</string>
+    <string name="life_games_open_settings">Buka Setelan kerja</string>
+
+    <!-- Keluarga -->
+    <string name="life_families">Keluarga</string>
+    <string name="life_parents_clash">Kontrol orang tua Google dan Shelter</string>
+    <string name="life_parents_clash_desc">Mengapa keduanya tidak bisa dipakai bersama, dan apa penggantinya</string>
+    <string name="life_parents_clash_text">Kontrol orang tua Google di perangkat (Family Link) menolak berjalan selama ada profil kerja di ponsel. Shelter memerlukan profil kerja, jadi keduanya tidak bisa dipakai bersama.\n\nSebagai gantinya, Shelter punya penyiapan anak sendiri, hanya di ponsel ini:\n- Mode anak: hanya aplikasi yang Anda izinkan, dan keluar dari mode ini memerlukan sidik jari atau kunci layar Anda.\n- Waktu harian untuk setiap aplikasi, dengan Minta waktu tambahan: anak Anda meminta, Anda menyetujui di ponsel yang sama.\n- Waktu istirahat di malam hari.\n- Batas dan waktu tidur untuk aplikasi pribadi juga, dengan Shizuku.\n\nYang tidak dilakukannya: tidak ada kontrol jarak jauh dari ponsel Anda sendiri, dan tidak ada filter web dari halaman ini.</string>
+    <string name="life_kids_setup">Siapkan mode anak</string>
+    <string name="life_kids_setup_desc">Aplikasi yang diizinkan, waktu harian, waktu istirahat malam</string>
+    <string name="life_kids_allowed">Aplikasi yang boleh dipakai anak Anda</string>
+    <string name="life_kids_hidden">Aplikasi yang disembunyikan saat ponsel dipegang anak Anda</string>
+    <string name="life_kids_daily">Waktu harian untuk setiap aplikasi yang diizinkan</string>
+    <string name="life_kids_no_limit">Tanpa batas harian</string>
+    <string name="life_kids_downtime">Waktu istirahat malam</string>
+    <string name="life_kids_downtime_set">Pilih jamnya</string>
+    <string name="life_kids_downtime_none">Tanpa waktu istirahat</string>
+    <string name="life_kids_downtime_from">Waktu istirahat mulai pukul</string>
+    <string name="life_kids_downtime_to">Waktu istirahat berakhir pukul</string>
+    <string name="life_kids_mode_name">Anak-anak</string>
+    <string name="life_everyday_mode_name">Sehari-hari</string>
+    <string name="life_kids_ready">Mode anak siap</string>
+    <string name="life_kids_ready_text">Beralih ke mode ini saat Anda menyerahkan ponsel. Keluar dari mode ini memerlukan sidik jari atau kunci layar Anda, dan Shelter sendiri tetap terkunci selama itu.</string>
+    <string name="life_kids_ready_downtime">Aplikasi yang diizinkan ditambahkan ke daftar Bekukan Otomatis untuk waktu istirahat.</string>
+    <string name="life_kids_switch_now">Beralih sekarang</string>
+    <string name="life_kids_time">Waktu layar dan Minta waktu tambahan</string>
+    <string name="life_kids_time_desc">Batas harian, kali buka per hari, aplikasi pribadi</string>
+
+    <!-- Minta waktu tambahan -->
+    <string name="life_more_tap">Ketuk untuk meminta waktu tambahan.</string>
+    <string name="life_more_tap_page">Ketuk untuk memberi waktu tambahan.</string>
+    <string name="life_more_title">Waktu tambahan untuk %1$s</string>
+    <string name="life_more_minutes">%1$d menit lagi</string>
+    <plurals name="life_more_opens">
+        <item quantity="other">%1$d kali buka lagi</item>
+    </plurals>
+    <string name="life_more_parent">Izinkan %1$s untuk %2$s?</string>
+    <string name="life_more_granted">%1$s untuk %2$s, untuk hari ini</string>
+    <string name="life_more_refused">Tidak disetujui</string>
+    <string name="life_more_no_lock">Orang tua menyetujui dengan sidik jari atau kunci layar ponsel, dan ponsel ini tidak punya keduanya. Pasang kunci layar dulu.</string>
+    <string name="life_more_desc">Saat aplikasi mencapai batasnya, notifikasinya menawarkan Minta waktu tambahan: waktu tambahan disetujui dengan sidik jari atau kunci layar ponsel, dan hanya berlaku untuk hari ini.</string>
+    <string name="life_more_change_limit">Ubah batas</string>
+    <string name="life_more_extra_today">%1$s tambahan hari ini</string>
+
+    <!-- Kali buka per hari -->
+    <string name="life_opens">Kali buka per hari</string>
+    <plurals name="life_opens_a_day">
+        <item quantity="other">%1$d kali buka sehari</item>
+    </plurals>
+    <string name="life_opens_today">hari ini %1$d dari %2$d</string>
+    <string name="life_opens_none_left">Jatah buka hari ini sudah habis.</string>
+    <string name="life_opens_add">Tambah batas jumlah buka</string>
+    <string name="life_opens_add_desc">Beri aplikasi jatah buka per hari, bukan menit</string>
+    <string name="life_opens_for">Kali buka sehari untuk %1$s</string>
+    <string name="life_opens_remove">Tanpa batas jumlah buka</string>
+    <string name="life_opens_desc">Kembali dalam satu menit dihitung sebagai kunjungan yang sama. Lewat satu kali buka saja, aplikasi dijeda sampai tengah malam. Perlu akses penggunaan, seperti batas harian.</string>
+    <string name="life_opens_last_title">Kali buka terakhir %1$s hari ini</string>
+    <string name="life_opens_last_desc">Ini terakhir kalinya aplikasi terbuka hari ini. Manfaatkan sebaik-baiknya.</string>
+    <string name="life_opens_reached_title">%1$s: jatah buka hari ini habis</string>
+    <plurals name="life_opens_reached_desc">
+        <item quantity="other">Aplikasi ini diizinkan %1$d kali buka hari ini dan dijeda sampai tengah malam.</item>
+    </plurals>
+
+    <!-- Aplikasi pribadi -->
+    <string name="life_p">Aplikasi pribadi (dengan Shizuku)</string>
+    <string name="life_p_desc">Batas harian dan waktu tidur untuk aplikasi di luar profil kerja. Shelter menjedanya lewat Shizuku, sama seperti pengatur waktu aplikasi milik sistem. Aplikasi yang dijeda juga dikembalikan lewat Shizuku: jika Shizuku berhenti (setelah ponsel dimulai ulang), aplikasinya tetap dijeda sampai Shizuku berjalan lagi.</string>
+    <string name="life_p_shizuku_missing">Shizuku tidak berjalan</string>
+    <string name="life_p_shizuku_missing_desc">Diperlukan untuk menjeda aplikasi pribadi</string>
+    <string name="life_p_shizuku_text">Shelter mengelola profil kerja, tetapi tidak punya wewenang atas aplikasi pribadi. Shizuku, aplikasi gratis, meminjamkan hak kepada Shelter untuk menjedanya. Pasang Shizuku, jalankan (Proses debug nirkabel atau komputer), lalu kembali ke sini.</string>
+    <string name="life_p_shizuku_allow">Izinkan Shelter memakai Shizuku</string>
+    <string name="life_p_shizuku_allow_desc">Shizuku bertanya sekali</string>
+    <string name="life_p_usage">Izinkan akses penggunaan (pribadi)</string>
+    <string name="life_p_usage_desc">Untuk menghitung waktu aplikasi pribadi, Shelter juga memerlukan akses penggunaan di profil pribadi</string>
+    <string name="life_p_add">Tambah batas untuk aplikasi pribadi</string>
+    <string name="life_p_add_desc">Aplikasi dijeda sampai akhir hari saat waktunya habis</string>
+    <string name="life_p_bed">Waktu tidur untuk aplikasi pribadi</string>
+    <plurals name="life_p_bed_on">
+        <item quantity="other">%1$s sampai %2$s, %3$d aplikasi</item>
+    </plurals>
+    <string name="life_p_bed_off">Nonaktif</string>
+    <string name="life_p_bed_set">Pilih aplikasi dan jam</string>
+    <string name="life_p_bed_clear">Nonaktifkan</string>
+    <string name="life_p_bed_apps">Aplikasi yang dijeda saat waktu tidur</string>
+    <string name="life_p_bed_from">Waktu tidur mulai pukul</string>
+    <string name="life_p_bed_to">Waktu tidur berakhir pukul</string>
+    <string name="life_p_release">Kembalikan semua aplikasi pribadi sekarang</string>
+    <string name="life_p_release_desc">Mengakhiri batas hari ini dan waktu tidur malam ini</string>
+    <string name="life_p_reached_desc">Aplikasi dijeda sampai tengah malam.</string>
+    <string name="life_p_needs_shizuku">Perlu Shizuku untuk aplikasi pribadi: jalankan Shizuku dan izinkan Shelter</string>
+    <string name="life_p_protected">Aplikasi ini tidak pernah dijeda (Shelter, Shizuku, Setelan, telepon, pesan, atau layar utama)</string>
+    <string name="life_p_bed_all_protected">Tidak satu pun aplikasi ini bisa dijeda saat waktu tidur (aplikasi Shelter, Shizuku, Setelan, telepon, pesan, dan layar utama tidak pernah dijeda). Tidak ada yang diubah.</string>
+
+    <!-- Ruang terlindungi -->
+    <string name="life_assisted">Kerabat lansia: ruang terlindungi</string>
+    <string name="life_assisted_setup">Siapkan ruang terlindungi</string>
+    <string name="life_assisted_setup_desc">Aplikasi bank di profil kerja, aman dari berbagi layar dan aplikasi dari link</string>
+    <string name="life_assisted_confirm">Yang berubah:\n- Tidak ada aplikasi dari sumber tidak dikenal (link atau file) di profil kerja. Play Store tetap memasang dan memperbarui aplikasi di sana, jadi aplikasi bank tetap mendapat pembaruan.\n- Tidak ada screenshot atau berbagi layar untuk aplikasi kerja, jadi penelepon yang membujuk seseorang berbagi layar tidak melihat apa pun dari aplikasi bank.\n- Shelter menampilkan ikon besar dan lebih sedikit kartu.\n\nKunci yang sudah aktif tetap aktif saat ruang terlindungi dinonaktifkan nanti. Pindahkan aplikasi bank ke profil kerja dulu.</string>
+    <string name="life_assisted_turn_on">Aktifkan</string>
+    <string name="life_assisted_done">Ruang terlindungi aktif</string>
+    <string name="life_assisted_on">Ruang terlindungi aktif</string>
+    <string name="life_assisted_on_desc">Tanpa sumber tidak dikenal, tanpa berbagi layar aplikasi kerja. Ketuk untuk menonaktifkan.</string>
+    <string name="life_assisted_repair">Aktifkan lagi kuncinya</string>
+    <string name="life_assisted_repair_desc">Sebagian sudah dinonaktifkan sejak itu, misalnya di halaman Keamanan</string>
+    <string name="life_assisted_off">Nonaktifkan ruang terlindungi</string>
+    <string name="life_assisted_off_confirm">Izinkan lagi sumber tidak dikenal dan screenshot di profil kerja? Kunci yang sudah aktif sebelum ruang terlindungi, atau yang diminta kit tim, tetap aktif.</string>
+    <string name="life_assisted_desc">Penipu meminta orang berbagi layar, atau memasang aplikasi dari link, sementara mereka membuka aplikasi bank. Dengan aplikasi bank di profil kerja dan kunci ini aktif, berbagi layar tidak menampilkan apa pun dari aplikasi itu, dan aplikasi dari link tidak bisa dipasang di sebelahnya. Pemasangan dan pembaruan dari Play Store tetap diizinkan, jadi aplikasi bank tetap berfungsi.</string>
+    <string name="life_helper">Tombol Telepon pendamping</string>
+    <string name="life_helper_desc">Tombol besar di layar utama yang menelepon orang yang Anda percayai</string>
+    <string name="life_helper_dialog">Tombol ini membuka aplikasi telepon dengan nomor yang sudah terisi; menekan panggil tetap keputusan mereka.</string>
+    <string name="life_helper_name_hint">Nama (misalnya Sara)</string>
+    <string name="life_helper_number_hint">Nomor telepon</string>
+    <string name="life_helper_add">Tambahkan ke layar utama</string>
+    <string name="life_helper_added">Konfirmasi di layar utama</string>
+    <string name="life_helper_label">Telepon %1$s</string>
+    <string name="life_helper_default_name">pendamping saya</string>
+    <string name="life_helper_bad_number">Itu bukan nomor telepon</string>
+    <string name="life_helper_number_as_text">Nomor diterima sebagai angka (--ei, --el, atau angka JSON) dan mungkin kehilangan 0 di depannya. Kirim sebagai teks: --es number 07700900123, atau string JSON.</string>
+    <string name="life_helper_unsupported">Layar utama ponsel ini tidak menerima tombol dari aplikasi</string>
+
+    <!-- Beri ruang untuk profil kerja kantor -->
+    <string name="life_room">Beri ruang untuk profil kerja kantor</string>
+    <string name="life_room_intro">Satu ponsel hanya bisa punya satu profil kerja. Jika aplikasi kantor Anda (Intune Company Portal dan lainnya) memerlukannya, Shelter harus pergi dulu. Lakukan langkah berikut secara berurutan:</string>
+    <string name="life_room_list">Simpan daftar aplikasi kerja Anda</string>
+    <string name="life_room_list_desc">File teks. Nanti, tab Plus, Aplikasi, \"Bangun ulang profil kerja dari daftar\" membacanya kembali</string>
+    <string name="life_room_file_name">shelter-aplikasi-kerja.txt</string>
+    <string name="life_room_file_header"># Aplikasi profil kerja Shelter. Di Shelter: tab Plus, Aplikasi, \"Bangun ulang profil kerja dari daftar\" membaca file ini.</string>
+    <plurals name="life_room_saved">
+        <item quantity="other">%1$d aplikasi disimpan</item>
+    </plurals>
+    <string name="life_room_files">Salin file, hapus profil kerja</string>
+    <string name="life_room_files_desc">Di halaman Keamanan: Selamatkan file, lalu Hapus profil kerja. Data aplikasi hilang; ekspor dulu apa yang bisa diekspor dari aplikasinya. Setelan Shelter: tab Alat, Ekspor.</string>
+    <string name="life_room_private">Atau gunakan Ruang Privasi</string>
+    <string name="life_room_private_desc">Android 15 dan yang lebih baru: ruang kedua yang berdampingan dengan profil kerja kantor Anda</string>
+    <string name="life_room_private_text">Mulai Android 15, Setelan, Keamanan dan privasi, Ruang Privasi memberi Anda ruang kedua yang terkunci dan bisa ada bersama profil kerja kantor Anda. Ruang ini punya aplikasi dan akun Google sendiri, serta bisa dikunci dan disembunyikan. Shelter tidak mengelolanya, tetapi aplikasi dalam daftar yang Anda simpan bisa dipasang lagi di sana.\n\nBelum semua produsen ponsel menyediakan Ruang Privasi.</string>
+
+    <!-- Bagian atas halaman, status setiap bagian, dan teks pendek -->
+    <string name="life_lead">Bantuan kecil untuk keluarga, kontak, kalender, dan kerja lepas.</string>
+
+    <plurals name="life_contacts_status_n">
+        <item quantity="other">%d kontak disalin</item>
+    </plurals>
+    <string name="life_contacts_status_none">WhatsApp kedua hanya melihat orang pilihan Anda</string>
+    <string name="life_busy_status">Menampilkan Anda sibuk di kalender kerja</string>
+    <string name="life_qs_status">Kirim file aplikasi kerja via Quick Share</string>
+    <plurals name="life_driver_status_n">
+        <item quantity="other">%d aplikasi pengemudi</item>
+    </plurals>
+    <string name="life_driver_status_none">Jaga aplikasi pengemudi tetap aktif dan nyaring</string>
+    <string name="life_kit_status_none">Siapkan ponsel untuk tim kecil</string>
+    <string name="life_games_status">Main game yang sama dengan dua akun</string>
+    <string name="life_families_status">Mode anak, batas, dan waktu tidur</string>
+    <string name="life_assisted_status">Ruang lebih aman untuk aplikasi bank</string>
+    <string name="life_room_status">Jika pekerjaan Anda perlu profil kerja</string>
+
+    <string name="life_two_open_desc_short">WhatsApp kedua, kode SMS, nomor kedua</string>
+    <string name="life_contacts_auto_desc_short">Menyalin perubahan saat Shelter dibuka, hingga dua kali sehari</string>
+    <string name="life_contacts_remove_desc_short">Menghapus salinan; kontak pribadi Anda tetap ada</string>
+    <string name="life_busy_auto_desc_short">Menyalin perubahan saat Shelter dibuka, hingga dua kali sehari</string>
+    <string name="life_qs_toggle_short">Quick Share di menu berbagi</string>
+    <string name="life_qs_toggle_desc_short">Aplikasi kerja bisa mengirim file via Quick Share dalam satu langkah</string>
+    <string name="life_assisted_setup_desc_short">Aplikasi bank aman dari berbagi layar dan aplikasi dari link</string>
+    <string name="life_assisted_on_desc_short">Sumber tidak dikenal dan berbagi layar aplikasi kerja diblokir</string>
+    <string name="life_parents_clash_short">Google Family Link dan Shelter</string>
+    <string name="life_kids_time_short">Waktu layar dan waktu tambahan</string>
+    <string name="life_room_list_desc_short">File teks untuk membangun ulang profil kerja nanti</string>
+    <string name="life_room_files_desc_short">Selamatkan file Anda, lalu hapus profil kerja</string>
+    <string name="life_room_private_desc_short">Ruang kedua di samping profil kerja kantor Anda</string>
+
+    <string name="life_check_fix">Perlu diperbaiki:</string>
+    <string name="life_check_fine">Sudah baik:</string>
+    <string name="life_kit_list_missing">Belum dipasang:</string>
+    <string name="life_kit_list_here">Di profil kerja:</string>
+</resources>

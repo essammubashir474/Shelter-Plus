@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: أجزاء مشتركة في كل صفحات Plus -->
+<resources>
+    <!-- قائمة الأقسام المطوية في آخر الصفحة -->
+    <string name="plus_more_here">المزيد في هذه الصفحة</string>
+    <string name="plus_show_everything">عرض كل ما في هذه الصفحة</string>
+
+    <!-- البطاقة الرئيسية أعلى الصفحة -->
+    <string name="plus_learn_more">اعرف المزيد</string>
+    <string name="plus_about_section">حول %1$s</string>
+
+    <!-- «أتمتة هذه الصفحة» -->
+    <string name="plus_automate">أتمتة هذه الصفحة</string>
+    <string name="plus_automate_intro">تطبيقات مثل MacroDroid يمكنها تشغيل هذه الأوامر. انقر أمرًا لنسخه.</string>
+    <string name="plus_automate_recipes">عرض الوصفات</string>
+    <string name="plus_copied">تم النسخ</string>
+
+    <!-- حالة القسم -->
+    <string name="plus_on">مفعّل</string>
+    <string name="plus_off">متوقف</string>
+    <string name="plus_n_of_m_on">%1$d من %2$d مفعّلة</string>
+    <string name="plus_not_on_phone">غير متاح في هذا الهاتف</string>
+    <string name="plus_needs_shizuku">يحتاج إلى Shizuku</string>
+    <string name="plus_needs_android">يحتاج إلى Android %1$s</string>
+
+    <!-- صفوف الأذونات الناقصة -->
+    <string name="plus_needs_usage_title">امنح الوصول إلى بيانات الاستخدام</string>
+    <string name="plus_needs_usage_why">ليعرف Shelter أي تطبيق مفتوح</string>
+    <string name="plus_needs_notif_title">امنح الوصول إلى الإشعارات</string>
+    <string name="plus_needs_notif_why">ليقرأ Shelter إشعارات العمل</string>
+    <string name="plus_needs_lock_title">رمز PIN خاص لتطبيقات العمل</string>
+    <string name="plus_needs_lock_why">ميزات القفل تحتاج إلى رمز PIN منفصل للعمل</string>
+    <string name="plus_needs_filter_title">شغّل فلتر الإعلانات</string>
+    <string name="plus_needs_filter_why">هذه الإعدادات تعمل عبر فلتر الإعلانات</string>
+
+    <!-- كلمات صغيرة -->
+    <string name="plus_done">تم</string>
+    <string name="plus_optional">اختياري</string>
+    <string name="plus_next_step">الخطوة التالية</string>
+    <string name="plus_not_now">ليس الآن</string>
+    <string name="plus_needs_fix">يحتاج إلى إصلاح</string>
+    <string name="plus_selected">محدَّد</string>
+    <string name="plus_step_left">تم %1$d من %2$d</string>
+    <string name="plus_work_unreachable_short">تعذّر الوصول إلى الملف الشخصي للعمل</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="zero">عرض الكل (%d)</item>
+        <item quantity="one">عرض الكل (%d)</item>
+        <item quantity="two">عرض الكل (%d)</item>
+        <item quantity="few">عرض الكل (%d)</item>
+        <item quantity="many">عرض الكل (%d)</item>
+        <item quantity="other">عرض الكل (%d)</item>
+    </plurals>
+
+    <string name="search_crumb">‏%1$s ‹ %2$s</string>
+</resources>

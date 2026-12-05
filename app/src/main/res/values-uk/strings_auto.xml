@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus 2.1: автоматизація, головний екран і розширені інструменти -->
+<resources>
+    <!-- Сторінка «Автоматика й правила» -->
+    <string name="automation_lead">Програми заморожуються самі: коли ви з них виходите, вночі чи після перезапуску.</string>
+    <plurals name="automation_status_n">
+        <item quantity="one">%d програма заморожується сама</item>
+        <item quantity="few">%d програми заморожуються самі</item>
+        <item quantity="many">%d програм заморожуються самі</item>
+        <item quantity="other">%d програми заморожуються самі</item>
+    </plurals>
+    <string name="automation_status_off">Поки ніщо не заморожується саме</string>
+    <string name="automation_status_api_on">MacroDroid: увімкнено</string>
+    <string name="automation_category_plus_short">Більше автоматизації</string>
+    <string name="automation_screen_off_short">Заморожувати з вимкненим екраном</string>
+    <string name="automation_api_desc_short">MacroDroid і Tasker: заморозити, розморозити, відкрити, заблокувати</string>
+    <string name="api_events_short">Повідомляти програмам про події</string>
+    <string name="api_events_desc_receivers_short">Сповіщає програми автоматизації про режими, фокус і заморожування</string>
+    <string name="api_receivers_short">Хто може отримувати відповіді</string>
+    <string name="api_dangerous_desc_short">Стирання, очищення даних програм, сертифікати, історія сповіщень</string>
+    <string name="api_dangerous_short">Дозволити ризиковані команди</string>
+    <string name="api_dangerous_confirm_title">Дозволити ризиковані команди?</string>
+    <string name="api_docs_short">Усі команди</string>
+    <string name="automation_api_help_short">Як користуватися в MacroDroid</string>
+    <string name="condition_entry_short">Умови для MacroDroid</string>
+    <string name="auto_entry_desc_short">Папки, ярлики, мітки NFC, налаштування програм та інше</string>
+
+    <!-- Розширені інструменти -->
+    <string name="auto_lead">Інструменти: папки на головному екрані, ярлики з назвою, налаштування програм.</string>
+    <string name="auto_intro">Розширені інструменти для автоматизації й головного екрана. Усе тут також працює з MacroDroid, Tasker чи adb (див. посібник з автоматизації).</string>
+    <string name="auto_entry_desc">Робочі папки, ярлики, мітки NFC, налаштування програм, повноваження для інших програм, обмін налаштуваннями</string>
+    <string name="auto_not_here">Немає в Shelter</string>
+    <string name="auto_not_here_desc">Правила для місць (їм весь час потрібна була б ваша геолокація; правила Wi-Fi або MacroDroid роблять це краще) і перейменування вкладки «Робочі» в лаунчері (для програм немає безпечного способу).</string>
+    <string name="auto_settings_missing">На цьому телефоні немає такого екрана налаштувань.</string>
+    <string name="auto_access_given">Дозволено</string>
+    <string name="auto_access_give">Дозволити</string>
+
+    <!-- Правила -->
+    <string name="rules_lead">Коли щось стається, Shelter щось робить за вас.</string>
+    <plurals name="rules_status_n">
+        <item quantity="one">%d правило</item>
+        <item quantity="few">%d правила</item>
+        <item quantity="many">%d правил</item>
+        <item quantity="other">%d правила</item>
+    </plurals>
+    <string name="rules_status_none">Правил ще немає</string>
+    <string name="rules_hero_add">Додати правило</string>
+    <string name="rules_undo_desc_short">Сповіщення дає скасувати те, що змінило правило чи режим</string>
+    <string name="auto_rules">Правила</string>
+    <string name="auto_rules_open">Правила</string>
+    <string name="auto_rules_open_desc">Коли відкривається програма, в іншій країні, з кількома умовами…</string>
+    <string name="auto_rules_tap_hint">Торкніться правила, щоб призупинити його, додати умови («лише якщо…»), поділитися ним чи видалити.</string>
+    <string name="auto_rules_note">Для місць (прихід додому, вихід з роботи) Shelter потребував би вашої геолокації весь час, тому залишає це правилам Wi-Fi або MacroDroid чи Tasker із плагіном Shelter. Правилам про програми потрібен доступ до даних про використання в робочому профілі; правилам про мобільну мережу дозволи не потрібні.</string>
+    <string name="auto_rule_app_open">відкривається робоча програма…</string>
+    <string name="auto_rule_app_close">ви виходите з робочої програми…</string>
+    <string name="auto_rule_app_open_x">відкривається %1$s</string>
+    <string name="auto_rule_app_close_x">ви виходите з %1$s</string>
+    <string name="auto_rule_roaming_on">починається роумінг</string>
+    <string name="auto_rule_roaming_off">закінчується роумінг</string>
+    <string name="auto_rule_country_in">ви прибуваєте в країну…</string>
+    <string name="auto_rule_country_out">ви залишаєте країну…</string>
+    <string name="auto_rule_country_in_x">ви прибуваєте в країну %1$s</string>
+    <string name="auto_rule_country_out_x">ви залишаєте країну %1$s</string>
+    <string name="auto_rule_country_changed">змінюється країна мобільної мережі</string>
+    <string name="auto_rule_sim_changed">вставлено іншу SIM-карту</string>
+    <string name="auto_rule_conditions">кілька умов виконуються одночасно…</string>
+    <string name="auto_rule_conditions_short">умови виконуються</string>
+    <string name="auto_rule_conditions_title">Коли все це виконується</string>
+    <string name="auto_rule_only_if_title">Лише якщо</string>
+    <string name="auto_rule_only_if">Лише якщо %1$s</string>
+    <string name="auto_rule_when_all">Коли %1$s</string>
+    <string name="auto_rule_and">" і "</string>
+    <string name="auto_rule_do_freeze_some">заморозити кілька програм…</string>
+    <string name="auto_rule_do_unfreeze_some">розморозити кілька програм…</string>
+    <string name="auto_rule_do_freeze">заморозити %1$s</string>
+    <string name="auto_rule_do_unfreeze">розморозити %1$s</string>
+    <string name="auto_rule_edit_conditions">Лише якщо… (умови)</string>
+    <string name="auto_rule_usage_needed">Щоб бачити, коли робочу програму відкривають чи виходять із неї, Shelter потрібен «доступ до даних про використання» в робочому профілі. На наступному екрані виберіть Shelter (той, що з робочою позначкою) і дозвольте доступ.</string>
+    <string name="auto_country_hint">Дві літери, як-от DE, US чи CN</string>
+    <string name="auto_country_bad">Введіть двобуквений код країни, як-от DE, US чи CN.</string>
+
+    <!-- Умови -->
+    <string name="auto_cond_add">Додати умову</string>
+    <string name="auto_cond_add_another">Додати ще умову</string>
+    <string name="auto_cond_continue">Далі</string>
+    <string name="auto_cond_more">Ще умови?</string>
+    <string name="auto_cond_save">Зберегти</string>
+    <string name="auto_cond_none">Без умов: правило спрацьовує щоразу.</string>
+    <string name="auto_cond_from">Від</string>
+    <string name="auto_cond_to">До</string>
+    <string name="auto_cond_percent_hint">Відсотки, від 1 до 100</string>
+    <string name="auto_cond_charging">заряджається</string>
+    <string name="auto_cond_not_charging">не заряджається</string>
+    <string name="auto_cond_wifi">під\'єднано до Wi-Fi</string>
+    <string name="auto_cond_not_wifi">не під\'єднано до Wi-Fi</string>
+    <string name="auto_cond_headset">під\'єднано навушники</string>
+    <string name="auto_cond_not_headset">навушники не під\'єднано</string>
+    <string name="auto_cond_bt_audio">під\'єднано аудіо Bluetooth</string>
+    <string name="auto_cond_not_bt_audio">немає аудіо Bluetooth</string>
+    <string name="auto_cond_power_saver">енергозбереження ввімкнено</string>
+    <string name="auto_cond_not_power_saver">енергозбереження вимкнено</string>
+    <string name="auto_cond_roaming">роумінг</string>
+    <string name="auto_cond_not_roaming">не в роумінгу</string>
+    <string name="auto_cond_battery_below">заряд нижче %1$d %%</string>
+    <string name="auto_cond_between">з %1$s до %2$s</string>
+    <string name="auto_cond_days">дні: %1$s</string>
+    <string name="auto_cond_country">у країні %1$s</string>
+    <string name="auto_cond_mode">увімкнено режим «%1$s»</string>
+    <string name="auto_cond_no_mode">жоден режим не ввімкнено</string>
+    <string name="auto_cond_app">відкрито %1$s</string>
+    <string name="auto_cond_not">не (%1$s)</string>
+    <string-array name="auto_condition_choices">
+        <item>Заряджається</item>
+        <item>Не заряджається</item>
+        <item>Під\'єднано до Wi-Fi</item>
+        <item>Не під\'єднано до Wi-Fi</item>
+        <item>Під\'єднано навушники</item>
+        <item>Під\'єднано аудіо Bluetooth</item>
+        <item>Енергозбереження ввімкнено</item>
+        <item>Енергозбереження вимкнено</item>
+        <item>Заряд нижче…</item>
+        <item>У певний проміжок часу…</item>
+        <item>У певні дні…</item>
+        <item>Роумінг</item>
+        <item>Не в роумінгу</item>
+        <item>У країні…</item>
+        <item>Не в країні…</item>
+        <item>Увімкнено режим…</item>
+        <item>Не ввімкнено режим…</item>
+        <item>Відкрито робочу програму…</item>
+    </string-array>
+
+    <!-- Робочі папки -->
+    <string name="auto_folders">Робочі папки</string>
+    <string name="auto_folders_desc">Папка з робочими програмами на головному екрані — для лаунчерів без робочої вкладки. Якщо торкнутися програми, вона розморозиться й відкриється.</string>
+    <string name="auto_folder_all">Усі робочі програми</string>
+    <string name="auto_folder_all_desc">Програм: %1$d, станом на останнє відкриття списку Shelter</string>
+    <plurals name="auto_folder_count">
+        <item quantity="one">%d програма</item>
+        <item quantity="few">%d програми</item>
+        <item quantity="many">%d програм</item>
+        <item quantity="other">%d програми</item>
+    </plurals>
+    <string name="auto_folder_new">Нова папка</string>
+    <string name="auto_folder_new_desc">Виберіть назву й програми, які в ній будуть</string>
+    <string name="auto_folder_name_hint">Назва папки, як-от Банки</string>
+    <string name="auto_folder_apps">Програми в папці «%1$s»</string>
+    <string name="auto_folder_pin_ask">Додати цю папку на головний екран?</string>
+    <string name="auto_folder_pin">Додати на головний екран</string>
+    <string name="auto_folder_open">Відкрити</string>
+    <string name="auto_folder_change_apps">Змінити програми</string>
+    <string name="auto_folder_rename">Перейменувати</string>
+    <string name="auto_folder_delete">Видалити папку</string>
+    <string name="auto_folder_delete_desc">Видалити «%1$s»? Програми залишаться на місці; ярлик папки перестане працювати.</string>
+    <string name="auto_folder_all_refresh">Чому якоїсь програми немає</string>
+    <string name="auto_folder_all_refresh_desc">Ця папка показує робочі програми, які Shelter бачив, коли востаннє був відкритий його список програм. Після встановлення нових робочих програм відкрийте список Shelter один раз.</string>
+    <string name="auto_folder_none">Папок ще немає. Створіть папку в розділі «Робочі папки».</string>
+    <string name="auto_folder_empty">Робочі програми ще невідомі. Відкрийте Shelter один раз, щоб він побачив програми вашого робочого профілю.</string>
+    <string name="auto_folder_gone">Цю папку видалено в Shelter.</string>
+
+    <!-- Ярлики -->
+    <string name="auto_shortcuts">Ярлики з назвою й кольором</string>
+    <string name="auto_shortcut_make">Створити ярлик</string>
+    <string name="auto_shortcut_make_desc">Ярлик робочої програми на головному екрані з назвою й кольором на ваш вибір, щоб дві копії програми ніколи не виглядали однаково</string>
+    <string name="auto_shortcut_make_desc_short">Робоча програма на головному екрані з власною назвою й кольором</string>
+    <string name="auto_shortcut_name">Назва на головному екрані</string>
+    <string name="auto_shortcut_name_hint">Як-от WhatsApp Магазин</string>
+    <string name="auto_shortcut_color">Колір</string>
+    <string-array name="auto_colors">
+        <item>Без кольору (власний значок програми)</item>
+        <item>Помаранчевий</item>
+        <item>Червоний</item>
+        <item>Рожевий</item>
+        <item>Фіолетовий</item>
+        <item>Синій</item>
+        <item>Бірюзовий</item>
+        <item>Зелений</item>
+        <item>Сірий</item>
+    </string-array>
+
+    <!-- Мітки NFC для робочих програм -->
+    <string name="auto_nfc">Мітки NFC</string>
+    <string name="auto_nfc_desc">Дозвольте міткам NFC доходити до робочих програм, наприклад мітці Home Assistant чи перепустці для програми дверей. Коли телефон зчитує мітку, яку може відкрити робоча програма, Android пропонує й цю програму. Робоча програма не має бути замороженою. Деякі телефони взагалі не передають мітки в робочий профіль: якщо нічого не змінюється, ваш — один із них.</string>
+    <string name="auto_nfc_switch">Передавати мітки NFC робочим програмам</string>
+    <string name="auto_nfc_switch_desc">Особисті програми й далі отримують свої мітки. За замовчуванням вимкнено.</string>
+    <string name="auto_nfc_none">На цьому телефоні немає NFC.</string>
+
+    <!-- Режими, що змінюють налаштування телефона -->
+    <string name="auto_phone">Режими, що змінюють налаштування телефона</string>
+    <string name="auto_phone_desc">Режим також може змінювати дзвінок, «Не турбувати», яскравість і гучність медіа. Виберіть це в «Режимах»: торкніться режиму, а потім «Налаштування телефона». Вони змінюються, коли ви перемикаєте режими в Shelter (зокрема на вкладці Plus) або з програми автоматизації («Автоматизувати сторінку» в меню). Перемикання за розкладом, правилом, плиткою чи іншою програмою теж їх змінює, поки ввімкнено «Синхронізувати робочі знімки екрана» (воно передає повідомлення з робочого профілю).</string>
+    <string name="auto_phone_dnd">Доступ до «Не турбувати»</string>
+    <string name="auto_phone_dnd_needed">Потрібен для «Не турбувати» й беззвучного режиму. Торкніться, щоб дозволити Shelter.</string>
+    <string name="auto_phone_write">Зміна системних налаштувань</string>
+    <string name="auto_phone_write_needed">Потрібно для яскравості. Торкніться, щоб дозволити Shelter.</string>
+    <string name="auto_phone_modes">Відкрити «Режими»</string>
+    <string name="auto_phone_modes_desc">Виберіть, що змінює кожен режим</string>
+    <string name="auto_phone_dnd_ask">Щоб змінювати «Не турбувати» або вимикати звук телефона, Android просить один раз дозволити це Shelter. На наступному екрані виберіть Shelter і дозвольте.</string>
+    <string name="auto_phone_write_ask">Щоб змінювати яскравість, Android просить один раз дозволити Shelter змінювати системні налаштування.</string>
+    <string name="auto_phone_partly">Деяким налаштуванням телефона в цьому режимі спершу потрібен ваш дозвіл: див. «Розширені інструменти».</string>
+    <string name="auto_mode_phone">Налаштування телефона</string>
+    <string name="auto_mode_phone_title">Налаштування телефона для «%1$s»</string>
+    <string name="auto_mode_phone_summary">Також: %1$s</string>
+    <string name="auto_mode_filters">Налаштування програм у цьому режимі</string>
+    <plurals name="auto_mode_filters_summary">
+        <item quantity="one">Змінює налаштування %d програми</item>
+        <item quantity="few">Змінює налаштування %d програм</item>
+        <item quantity="many">Змінює налаштування %d програм</item>
+        <item quantity="other">Змінює налаштування %d програми</item>
+    </plurals>
+    <string name="auto_phone_keep">залишити як є</string>
+    <string name="auto_phone_row_ringer">Дзвінок: %1$s</string>
+    <string name="auto_phone_row_dnd">«Не турбувати»: %1$s</string>
+    <string name="auto_phone_row_brightness">Яскравість: %1$s</string>
+    <string name="auto_phone_row_media">Гучність медіа: %1$s</string>
+    <string name="auto_phone_done">Готово</string>
+    <string name="auto_phone_dnd_is">«Не турбувати»: %1$s</string>
+    <string name="auto_phone_brightness_auto">автоматична яскравість</string>
+    <string name="auto_phone_brightness_is">яскравість %1$d %%</string>
+    <string name="auto_phone_media_is">гучність медіа %1$d %%</string>
+    <string-array name="auto_ringer_choices">
+        <item>Залишити як є</item>
+        <item>Звук увімкнено</item>
+        <item>Вібрація</item>
+        <item>Без звуку</item>
+    </string-array>
+    <string-array name="auto_dnd_choices">
+        <item>Залишити як є</item>
+        <item>Вимкнено</item>
+        <item>Лише пріоритетні</item>
+        <item>Лише будильники</item>
+        <item>Повна тиша</item>
+    </string-array>
+    <string-array name="auto_brightness_choices">
+        <item>Залишити як є</item>
+        <item>Автоматично</item>
+        <item>10 відсотків</item>
+        <item>25 відсотків</item>
+        <item>50 відсотків</item>
+        <item>75 відсотків</item>
+        <item>100 відсотків</item>
+    </string-array>
+    <string-array name="auto_media_choices">
+        <item>Залишити як є</item>
+        <item>Без звуку</item>
+        <item>25 відсотків</item>
+        <item>50 відсотків</item>
+        <item>75 відсотків</item>
+        <item>100 відсотків</item>
+    </string-array>
+
+    <!-- Налаштування програм і фільтри режимів -->
+    <string name="auto_cfg">Налаштування програм</string>
+    <string name="auto_cfg_desc">Багато програм дозволяють тому, хто ними керує, задавати деякі їхні налаштування: Chrome (інкогніто, SafeSearch, заблоковані сайти), Brave, Edge, Gboard та інші. Shelter керує робочим профілем, тож може задавати їх для робочих програм. Кожна програма сама вирішує, які з них враховувати. Режим теж може їх змінювати: «Режими», торкніться режиму, «Налаштування програм у цьому режимі».</string>
+    <string name="auto_cfg_choose">Змінити налаштування програми</string>
+    <string name="auto_cfg_choose_desc">Робочі програми, що мають налаштування; позначка означає, що деякі задано</string>
+    <string name="auto_cfg_some_set">Деякі налаштування задано</string>
+    <string name="auto_cfg_none">Жодна з ваших робочих програм не пропонує налаштувань для того, хто нею керує.</string>
+    <string name="auto_cfg_mode_choose">Налаштування програм у режимі «%1$s»</string>
+    <string name="auto_cfg_title">Налаштування програми</string>
+    <string name="auto_cfg_intro">Налаштування, які пропонує %1$s. Зміна діє, коли програма наступного разу прочитає свої налаштування, часто — коли її знову відкриють.</string>
+    <string name="auto_cfg_mode_intro">Що режим «%2$s» змінює в %1$s, поки він увімкнений. Коли режим завершується, налаштування повертаються до попередніх.</string>
+    <string name="auto_cfg_lead">Налаштування, які %1$s дозволяє задавати Shelter.</string>
+    <string name="auto_cfg_mode_lead">Налаштування %1$s, які змінює режим «%2$s».</string>
+    <plurals name="auto_cfg_status_n">
+        <item quantity="one">Задано %d налаштування</item>
+        <item quantity="few">Задано %d налаштування</item>
+        <item quantity="many">Задано %d налаштувань</item>
+        <item quantity="other">Задано %d налаштування</item>
+    </plurals>
+    <string name="auto_cfg_status_none">Поки нічого не задано</string>
+    <string name="auto_cfg_filter_active">Режим зараз змінює деякі з них; вони повернуться, коли він завершиться.</string>
+    <string name="auto_cfg_empty">Ця програма не має налаштувань.</string>
+    <string name="auto_cfg_quick">Швидке налаштування</string>
+    <string name="auto_cfg_safer">Безпечніший перегляд</string>
+    <string name="auto_cfg_safer_desc">Інкогніто вимкнено, SafeSearch і обмежений режим YouTube увімкнено, сайти для дорослих відфільтровано (те з цього, що пропонує програма)</string>
+    <string name="auto_cfg_safer_desc_short">Без інкогніто, з SafeSearch і без сайтів для дорослих</string>
+    <string name="auto_cfg_safer_confirm">Налаштувати %1$s для безпечнішого перегляду?</string>
+    <string name="auto_cfg_apply">Застосувати</string>
+    <string name="auto_cfg_settings">Налаштування</string>
+    <string name="auto_cfg_more">Ще</string>
+    <string name="auto_cfg_copy">Копіювати як текст</string>
+    <string name="auto_cfg_copy_desc">Щоб зберегти чи використати на іншому телефоні</string>
+    <string name="auto_cfg_paste">Вставити з тексту</string>
+    <string name="auto_cfg_paste_desc">Замінює ці налаштування скопійованими</string>
+    <string name="auto_cfg_paste_none">Спершу скопіюйте налаштування як текст (вони мають вигляд {\"name\": value}).</string>
+    <string name="auto_cfg_paste_confirm">Замінити ці налаштування %2$s скопійованими (%1$d)?</string>
+    <string name="auto_cfg_clear">Очистити все</string>
+    <string name="auto_cfg_clear_desc">Повертає стандартні значення програми</string>
+    <string name="auto_cfg_clear_confirm">Очистити всі налаштування, які Shelter задав для %1$s?</string>
+    <string name="auto_cfg_clear_mode">Прибрати з цього режиму</string>
+    <string name="auto_cfg_clear_mode_desc">Режим перестане змінювати налаштування цієї програми</string>
+    <string name="auto_cfg_clear_mode_confirm">Більше не змінювати налаштування %1$s у цьому режимі?</string>
+    <string name="auto_cfg_note">Shelter лише передає ці налаштування; він не може перевірити, що програма з ними робить. Налаштування можуть містити приватне (акаунти, адреси серверів): програми автоматизації можуть читати чи змінювати їх, лише якщо ви дозволили команди, які можуть видалити або розкрити дані.</string>
+    <string name="auto_cfg_on">Увімкнено</string>
+    <string name="auto_cfg_off">Вимкнено</string>
+    <string name="auto_cfg_unset">Не задано (вирішує програма)</string>
+    <string name="auto_cfg_mode_leave">Режим не змінює</string>
+    <string name="auto_cfg_now">Зараз: %1$s</string>
+    <string name="auto_cfg_mode_sets">Режим задає: %1$s</string>
+    <string name="auto_cfg_mode_unchanged">Режим не змінює</string>
+    <string name="auto_cfg_default">Не задано (стандартно в програмі: %1$s)</string>
+    <string name="auto_cfg_not_set">Не задано</string>
+    <string name="auto_cfg_nothing">нічого</string>
+    <plurals name="auto_cfg_items">
+        <item quantity="one">%d елемент</item>
+        <item quantity="few">%d елементи</item>
+        <item quantity="many">%d елементів</item>
+        <item quantity="other">%d елемента</item>
+    </plurals>
+    <string name="auto_cfg_group">група налаштувань</string>
+    <string name="auto_cfg_number_hint">Ціле число (порожньо: не задано)</string>
+    <string name="auto_cfg_text_hint">Текст (порожньо: не задано)</string>
+    <string name="auto_cfg_json_hint">JSON (порожньо: не задано)</string>
+    <string name="auto_cfg_bad_number">Це не ціле число.</string>
+    <string name="auto_cfg_bad_json">Це не коректний JSON потрібного типу.</string>
+
+    <!-- Повноваження для інших програм -->
+    <string name="auto_powers">Повноваження для інших програм</string>
+    <string name="auto_powers_desc">Передайте одне з повноважень Shelter програмі в робочому профілі: наприклад, дозвольте Hail чи App Manager заморожувати програми або VPN-програмі встановити свій сертифікат. Тоді програма зможе користуватися цим повноваженням сама, не питаючи.</string>
+    <string name="auto_powers_old">Потрібен Android 8 або новіший.</string>
+    <string name="auto_powers_give">Надати повноваження програмі</string>
+    <string name="auto_powers_give_desc">Виберіть робочу програму, а потім — що їй можна</string>
+    <string name="auto_powers_for">Що може %1$s</string>
+    <string name="auto_powers_confirm_title">Надати %1$s ці повноваження?</string>
+    <string name="auto_powers_confirm">%1$s зможе робити це в робочому профілі, не питаючи вас:\n%2$s\n\nНадавайте повноваження лише програмам, яким довіряєте. Ви будь-коли можете забрати їх тут.</string>
+    <string name="auto_powers_confirm_yes">Надати</string>
+    <string name="auto_scope_package_access">Заморожувати, розморожувати й призупиняти програми</string>
+    <string name="auto_scope_permission_grant">Надавати й відкликати дозволи програм</string>
+    <string name="auto_scope_app_restrictions">Змінювати налаштування програм</string>
+    <string name="auto_scope_cert_install">Встановлювати й видаляти сертифікати</string>
+    <string name="auto_scope_block_uninstall">Не давати видаляти програми</string>
+    <string name="auto_scope_enable_system_app">Вмикати вбудовані програми</string>
+    <string name="auto_scope_install_existing">Додавати програми, які вже є на телефоні</string>
+    <string name="auto_scope_keep_uninstalled">Зберігати видалені програми на потім</string>
+    <string name="auto_scope_cert_selection">Вибирати сертифікати для програм</string>
+
+    <!-- Поділитися налаштуванням -->
+    <string name="auto_share">Поділитися налаштуванням</string>
+    <string name="auto_share_desc">Перетворіть режим, правило чи робочу папку на короткий код і QR-код. Друг копіює код (або сканує QR-код камерою й копіює текст) та імпортує його у свій Shelter. Сам Shelter нічого нікуди не надсилає.</string>
+    <string name="auto_share_mode">Поділитися режимом</string>
+    <string name="auto_share_rule">Поділитися правилом</string>
+    <string name="auto_share_folder">Поділитися робочою папкою</string>
+    <string name="auto_share_this">Поділитися</string>
+    <string name="auto_share_import">Імпортувати налаштування</string>
+    <string name="auto_share_import_desc">Вставте код, яким із вами поділилися</string>
+    <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
+    <string name="auto_share_import_yes">Імпортувати</string>
+    <string name="auto_share_not_code">Це не код налаштування Shelter. Коди починаються з SHELTER-SETUP:1:</string>
+    <string name="auto_share_is_mode">Режим «%1$s», програм: %2$d. Додаються лише ті програми, які є у вашому робочому профілі.</string>
+    <string name="auto_share_is_folder">Робоча папка «%1$s», програм: %2$d.</string>
+    <string name="auto_share_is_rule">Правило. Його буде додано призупиненим: перегляньте його в «Правилах» і ввімкніть.</string>
+    <string name="auto_share_done_mode">Додано режим «%1$s»: програм %2$d з %3$d.</string>
+    <string name="auto_share_done_rule">Правило додано призупиненим. Відкрийте «Правила», щоб переглянути його й увімкнути.</string>
+    <string name="auto_share_done_folder">Папку додано. Додайте її на головний екран у розділі «Робочі папки».</string>
+    <string name="auto_share_code_desc">Відскануйте його камерою телефона або надішліть чи скопіюйте код.</string>
+    <string name="auto_share_code_long">Задовгий для QR-коду: надішліть чи скопіюйте код.</string>
+    <string name="auto_share_send">Надіслати</string>
+    <string name="auto_share_copy">Копіювати</string>
+    <string name="auto_share_copied">Скопійовано</string>
+    <string name="auto_share_qr">QR-код налаштування</string>
+    <plurals name="auto_share_filters_ask">
+        <item quantity="one">Цей режим також змінює налаштування %d програми. Налаштування можуть містити приватне, як-от акаунти чи адреси серверів. Додати їх теж у код?</item>
+        <item quantity="few">Цей режим також змінює налаштування %d програм. Налаштування можуть містити приватне, як-от акаунти чи адреси серверів. Додати їх теж у код?</item>
+        <item quantity="many">Цей режим також змінює налаштування %d програм. Налаштування можуть містити приватне, як-от акаунти чи адреси серверів. Додати їх теж у код?</item>
+        <item quantity="other">Цей режим також змінює налаштування %d програми. Налаштування можуть містити приватне, як-от акаунти чи адреси серверів. Додати їх теж у код?</item>
+    </plurals>
+    <string name="auto_share_filters_include">Додати їх</string>
+    <string name="auto_share_filters_leave_out">Не додавати</string>
+    <string name="auto_share_mode_extras">Код містить більше. Позначте, що ще додати:</string>
+    <string name="auto_share_with_schedule">Його розклад. %1$s</string>
+    <string name="auto_share_with_kids">Зробити його дитячим режимом: поки він увімкнений, Shelter заблокований, а щоб вийти з режиму, потрібен ваш відбиток пальця або блокування екрана</string>
+    <string name="auto_share_with_phone">Його налаштування телефона: %1$s</string>
+    <string name="auto_share_with_filters">Налаштування програм, які він задає, поки ввімкнений:\n%1$s</string>
+    <string name="auto_share_filters_warning">Додавайте налаштування програм лише від того, кому довіряєте: вони можуть змінити, куди програма під\'єднується (проксі чи інший сервер), і що вона дозволяє.</string>
+    <string name="auto_share_left_out">Не додано: %1$s. Ви можете налаштувати це самі на сторінці «Режими».</string>
+    <string name="auto_share_part_schedule">розклад</string>
+    <string name="auto_share_part_kids">дитячий режим</string>
+    <string name="auto_share_part_phone">налаштування телефона</string>
+    <string name="auto_share_part_filters">налаштування програм</string>
+</resources>

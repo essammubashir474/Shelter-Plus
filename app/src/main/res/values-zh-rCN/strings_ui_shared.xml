@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 页面末尾已收起的部分列表 -->
+    <string name="plus_more_here">本页更多内容</string>
+    <string name="plus_show_everything">显示本页全部内容</string>
+
+    <!-- 页面顶部的主卡片 -->
+    <string name="plus_learn_more">了解更多</string>
+    <string name="plus_about_section">关于「%1$s」</string>
+
+    <!-- 页面菜单中的「自动化本页」 -->
+    <string name="plus_automate">自动化本页</string>
+    <string name="plus_automate_intro">MacroDroid 等应用可以执行这些命令。点按一条命令即可复制。</string>
+    <string name="plus_automate_recipes">查看方案</string>
+    <string name="plus_copied">已复制</string>
+
+    <!-- 「本页更多内容」中各部分的状态 -->
+    <string name="plus_on">开启</string>
+    <string name="plus_off">关闭</string>
+    <string name="plus_n_of_m_on">已开启 %1$d/%2$d</string>
+    <string name="plus_not_on_phone">本机不支持</string>
+    <string name="plus_needs_shizuku">需要 Shizuku</string>
+    <string name="plus_needs_android">需要 Android %1$s</string>
+
+    <!-- 缺少权限时显示在主卡片下方的行 -->
+    <string name="plus_needs_usage_title">允许使用情况访问权限</string>
+    <string name="plus_needs_usage_why">让 Shelter 知道打开的是哪个应用</string>
+    <string name="plus_needs_notif_title">允许通知使用权</string>
+    <string name="plus_needs_notif_why">让 Shelter 能读取工作通知</string>
+    <string name="plus_needs_lock_title">为工作应用设置单独的 PIN 码</string>
+    <string name="plus_needs_lock_why">锁定功能需要单独的工作 PIN 码</string>
+    <string name="plus_needs_filter_title">开启广告过滤</string>
+    <string name="plus_needs_filter_why">这些设置要通过广告过滤才能生效</string>
+
+    <!-- 多个页面共用的小词 -->
+    <string name="plus_done">完成</string>
+    <string name="plus_optional">可选</string>
+    <string name="plus_next_step">下一步</string>
+    <string name="plus_not_now">以后再说</string>
+    <string name="plus_needs_fix">需要修复</string>
+    <string name="plus_selected">已选择</string>
+    <string name="plus_step_left">已完成 %1$d/%2$d</string>
+    <string name="plus_work_unreachable_short">无法连接工作资料</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="other">显示全部（%d）</item>
+    </plurals>
+
+    <string name="search_crumb">%1$s › %2$s</string>
+</resources>

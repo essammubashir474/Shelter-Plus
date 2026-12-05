@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: التشغيل الأول بعد معالج الإعداد، وأسماء تبويبات الشاشة الرئيسية -->
+<resources>
+    <!-- التبويبات -->
+    <string name="tab_personal">الشخصي</string>
+    <string name="tab_work">العمل</string>
+
+    <!-- بطاقة الترحيب -->
+    <string name="welcome_title">أصبح في هاتفك ملف شخصي للعمل</string>
+    <string name="welcome_text">التطبيقات التي تحمل شارة الحقيبة تعيش هناك، بعيدًا عن تطبيقاتك. يمكنك إيقافها متى شئت. فيمَ ستستخدمه؟</string>
+    <string name="welcome_choose">اختيار</string>
+    <string name="welcome_goal_text">ستحصل على قائمة قصيرة بالخطوات. يمكنك تغيير هذا في أي وقت.</string>
+
+    <!-- مربعات الأهداف -->
+    <string name="guide_goal_second_short">حساب ثانٍ</string>
+    <string name="guide_goal_untrusted_short">غير موثوق</string>
+    <string name="guide_goal_kids_short">الأطفال</string>
+    <string name="guide_goal_work_short">العمل</string>
+    <string name="guide_goal_privacy_short">الخصوصية</string>
+    <string name="guide_goal_explore_short">مجرد استكشاف</string>
+</resources>

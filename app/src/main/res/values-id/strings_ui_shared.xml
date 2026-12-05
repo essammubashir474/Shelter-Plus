@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Daftar bagian yang dilipat di akhir halaman -->
+    <string name="plus_more_here">Lainnya di halaman ini</string>
+    <string name="plus_show_everything">Tampilkan semua di halaman ini</string>
+
+    <!-- Kartu utama di atas halaman -->
+    <string name="plus_learn_more">Selengkapnya</string>
+    <string name="plus_about_section">Tentang %1$s</string>
+
+    <!-- "Otomatiskan halaman ini" -->
+    <string name="plus_automate">Otomatiskan halaman ini</string>
+    <string name="plus_automate_intro">Aplikasi seperti MacroDroid bisa menjalankan perintah ini. Ketuk untuk menyalinnya.</string>
+    <string name="plus_automate_recipes">Lihat resep</string>
+    <string name="plus_copied">Disalin</string>
+
+    <!-- Status sebuah bagian -->
+    <string name="plus_on">Aktif</string>
+    <string name="plus_off">Nonaktif</string>
+    <string name="plus_n_of_m_on">%1$d dari %2$d aktif</string>
+    <string name="plus_not_on_phone">Tidak ada di ponsel ini</string>
+    <string name="plus_needs_shizuku">Perlu Shizuku</string>
+    <string name="plus_needs_android">Perlu Android %1$s</string>
+
+    <!-- Baris untuk izin yang belum ada -->
+    <string name="plus_needs_usage_title">Izinkan akses penggunaan</string>
+    <string name="plus_needs_usage_why">Agar Shelter tahu aplikasi mana yang terbuka</string>
+    <string name="plus_needs_notif_title">Izinkan akses notifikasi</string>
+    <string name="plus_needs_notif_why">Agar Shelter bisa membaca notifikasi kerja</string>
+    <string name="plus_needs_lock_title">Beri aplikasi kerja PIN sendiri</string>
+    <string name="plus_needs_lock_why">Fitur penguncian memerlukan PIN kerja terpisah</string>
+    <string name="plus_needs_filter_title">Aktifkan filter iklan</string>
+    <string name="plus_needs_filter_why">Setelan ini bekerja melalui filter iklan</string>
+
+    <!-- Kata-kata kecil yang dipakai di banyak halaman -->
+    <string name="plus_done">Selesai</string>
+    <string name="plus_optional">Opsional</string>
+    <string name="plus_next_step">Berikutnya</string>
+    <string name="plus_not_now">Nanti saja</string>
+    <string name="plus_needs_fix">Perlu diperbaiki</string>
+    <string name="plus_selected">Dipilih</string>
+    <string name="plus_step_left">%1$d dari %2$d selesai</string>
+    <string name="plus_work_unreachable_short">Profil kerja tidak terjangkau</string>
+    <plurals name="plus_show_all_n">
+        <item quantity="other">Tampilkan semua (%d)</item>
+    </plurals>
+
+    <string name="search_crumb">%1$s › %2$s</string>
+</resources>

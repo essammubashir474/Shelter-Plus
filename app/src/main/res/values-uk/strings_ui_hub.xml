@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: вкладка Plus, «Словник Shelter» і сторінки «Вигляд і стиль», «Ваша статистика»,
+     «Перевірка стану», «Довідка і поради», «Оновлення», «Налаштування робочого профілю». -->
+<resources>
+    <!-- Вкладка Plus: верхня картка -->
+    <string name="hub_status_empty">Робочих програм ще немає. Додайте з вкладки «Особисті».</string>
+    <string name="hub_status_connecting">Під\'єднуємося до робочих програм…</string>
+    <string name="hub_action_add_apps">Додати</string>
+    <string name="hub_action_freeze_list">Заморозити список</string>
+    <string name="hub_action_freeze_list_desc">Заморозити програми зі списку «Автозаморожування»</string>
+
+    <!-- Назви карток -->
+    <string name="hub_quarantine_short">Ненадійні програми</string>
+    <string name="hub_network_short">Інтернет і реклама</string>
+    <string name="hub_automation_short">Автоматика й правила</string>
+    <string name="hub_apps_short">Програми</string>
+    <string name="hub_stats_short">Ваша статистика</string>
+
+    <!-- Описи карток -->
+    <string name="hub_dual_desc_short">Другий WhatsApp, Telegram чи гра</string>
+    <string name="hub_focus_desc_short">Менше часу в програмах, що затягують</string>
+    <string name="hub_notifications_desc_short">Приглушити, відкласти чи на годинник</string>
+    <string name="hub_modes_desc_short">Вмикайте й вимикайте групи програм</string>
+    <string name="hub_life_desc_short">Для сім\'ї, контактів і підробітку</string>
+    <string name="hub_files_desc_short">Переносьте фото й файли між профілями</string>
+    <string name="hub_quarantine_desc_short">Захистіть дані від допитливих програм</string>
+    <string name="hub_exposure_desc_short">Знайдіть програми, що стежать за іншими</string>
+    <string name="hub_network_desc_short">Блокуйте рекламу, трекери чи інтернет</string>
+    <string name="hub_lockplus_desc_short">Блокувати раніше або призупинити</string>
+    <string name="hub_safety_desc_short">Коли ваш телефон у чужих руках</string>
+    <string name="hub_automation_desc_short">Заморожувати за часом чи з MacroDroid</string>
+    <string name="hub_apps_desc_short">Додавайте програми й оновлюйте їх</string>
+    <string name="hub_power_desc_short">Ярлики, папки й налаштування програм</string>
+    <string name="hub_work_settings_desc_short">Що може переходити між профілями</string>
+    <string name="hub_guide_desc_short">Кроки для того, що вам потрібно</string>
+    <string name="hub_help_desc_short">Як усе працює, простими словами</string>
+    <string name="hub_health_desc_short">Чи все працює?</string>
+    <string name="hub_update_desc_short">Отримати найновішу версію</string>
+    <string name="hub_look_desc_short">Кольори, розташування й розваги</string>
+    <string name="hub_settings_desc_short">Усі перемикачі в одному списку</string>
+
+    <!-- Поточний стан на картці -->
+    <string name="hub_card_mode_now">Зараз: %1$s</string>
+    <string name="hub_card_focus_until">Фокус до %1$s</string>
+    <plurals name="hub_card_limits">
+        <item quantity="one">%d щоденний ліміт</item>
+        <item quantity="few">%d щоденні ліміти</item>
+        <item quantity="many">%d щоденних лімітів</item>
+        <item quantity="other">%d щоденного ліміту</item>
+    </plurals>
+    <plurals name="hub_card_auto">
+        <item quantity="one">%d програма заморожується сама</item>
+        <item quantity="few">%d програми заморожуються самі</item>
+        <item quantity="many">%d програм заморожуються самі</item>
+        <item quantity="other">%d програми заморожуються самі</item>
+    </plurals>
+    <string name="hub_card_apps_empty">Додайте першу програму</string>
+
+    <!-- Групи інших карток -->
+    <string name="hub_section_for_you">Для вас</string>
+    <string name="hub_section_everyday_more">Ще на щодень</string>
+    <string name="hub_section_protect_short">Приватність і безпека</string>
+    <string name="hub_section_apps_files_short">Ваш робочий профіль</string>
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <string name="hub_expanded">Розгорнуто</string>
+    <string name="hub_collapsed">Згорнуто</string>
+
+    <!-- Картка вгорі -->
+    <string name="hub_progress">Готово %1$d з %2$d · Далі: %3$s</string>
+    <string name="hub_notice_continue">Продовжити</string>
+    <string name="hub_all_set">Усе готово</string>
+    <string name="hub_all_set_text">Усі кроки для вашої мети виконано. Список залишається в гіді з налаштування.</string>
+    <string name="hub_got_it">Зрозуміло</string>
+    <string name="hub_start_title">Налаштуйте Shelter під себе</string>
+    <string name="hub_start_text">Розкажіть, для чого він вам. Це займе хвилину.</string>
+    <string name="hub_start_button">Почати</string>
+    <string name="hub_new_look_title">Охайніша вкладка Plus</string>
+    <string name="hub_new_look_text">Щоденні функції вгорі, решта — у групах. Сторінки тепер спершу показують головні налаштування; це можна вимкнути на сторінці «Вигляд і стиль».</string>
+    <string name="hub_choose_goal">Виберіть мету</string>
+
+    <!-- Словник Shelter -->
+    <string name="term_title">Словник Shelter</string>
+    <string name="term_title_desc">Робочий профіль, заморожування, режими й інше простими словами</string>
+    <string name="term_work_profile">Робочий профіль</string>
+    <string name="term_work_profile_desc">Окремий простір для робочих програм: програми з портфелем.</string>
+    <string name="term_freeze">Заморозити й розморозити</string>
+    <string name="term_freeze_desc">Програма повністю вимкнена: не працює й не надсилає сповіщень. Нічого не видаляється.</string>
+    <string name="term_pause">Призупинити</string>
+    <string name="term_pause_desc">Як заморожування, але значок залишається.</string>
+    <string name="term_copy">Скопіювати в робочий профіль</string>
+    <string name="term_copy_desc">Створює другу копію програми в робочому профілі.</string>
+    <string name="term_mode">Режим</string>
+    <string name="term_mode_desc">Група робочих програм, які ви вмикаєте разом.</string>
+    <string name="term_shizuku">Shizuku</string>
+    <string name="term_shizuku_desc">Програма, що дає Shelter додаткові права на телефоні.</string>
+    <string name="term_usage">Доступ до використання</string>
+    <string name="term_usage_desc">Дозволяє Shelter бачити, яка програма відкрита.</string>
+
+    <!-- Вигляд і стиль -->
+    <string name="look_lists_short">Списки й сторінки</string>
+    <string name="look_simple_short">Проста вкладка Plus</string>
+    <string name="look_simple_desc_v2">Групи на вкладці Plus спершу згорнуті</string>
+    <string name="look_fold">Згортати довгі сторінки</string>
+    <string name="look_fold_desc">Спершу головні налаштування, решта — списком</string>
+    <string name="look_banners_short">Знову показувати підказки</string>
+    <string name="look_calculator_short">Справжній калькулятор</string>
+    <string name="look_calculator_desc_short">Коли Shelter замасковано, його значок відкриває справжній калькулятор</string>
+    <string name="look_calc_code_change_short">Змінити секретний код</string>
+    <string name="look_decoy_desc_short">Невдале розблокування показує звичайний калькулятор</string>
+    <string name="look_seasonal_desc_short">Привітання з Ідом, Дівалі, Різдвом та іншими святами</string>
+    <string name="look_shake_desc_short">Струсніть двічі, щоб заморозити список «Автозаморожування»</string>
+    <string name="look_status_calculator_on">Калькулятор увімкнено</string>
+
+    <!-- Ваша статистика -->
+    <plurals name="stats_status_frozen">
+        <item quantity="one">%d програму заморожено за вас</item>
+        <item quantity="few">%d програми заморожено за вас</item>
+        <item quantity="many">%d програм заморожено за вас</item>
+        <item quantity="other">%d програми заморожено за вас</item>
+    </plurals>
+    <string name="stats_status_none">Поки нічого не пораховано</string>
+
+    <!-- Перевірка стану -->
+    <string name="health_lead">Перевіряє, чи Shelter і робочий профіль працюють як слід.</string>
+    <plurals name="health_status_problems">
+        <item quantity="one">%d проблема потребує виправлення</item>
+        <item quantity="few">%d проблеми потребують виправлення</item>
+        <item quantity="many">%d проблем потребують виправлення</item>
+        <item quantity="other">%d проблеми потребують виправлення</item>
+    </plurals>
+    <string name="health_share_desc_short">Результати перевірки й модель телефона для звіту про помилку</string>
+    <string name="health_report_issue_desc_short">Відкриває звіт про проблему на GitHub з моделлю телефона</string>
+
+    <!-- Довідка і поради -->
+    <string name="help_tabs_desc_v2">Особисті, Робочі і Plus</string>
+    <string name="help_tabs_text_v2">Особисті: ваші власні програми. Торкніться програми, щоб додати її копію в робочий профіль.\n\nРобочі: програми робочого профілю з маленьким портфелем. Торкніться програми, щоб заморозити, відкрити її чи керувати нею.\n\nPlus: усе, що додає Shelter Plus, за групами відповідно до ваших цілей.\n\nРобочий профіль — окремий простір: його програми мають власні дані, акаунти й файли.</string>
+    <string name="guide_goal_help_desc_short">Для чого вам робочий профіль? Отримайте кроки для цього.</string>
+    <string name="help_screenshots_short">Знімки екрана й файли</string>
+    <string name="help_private_space_short">Профіль чи Приватний простір</string>
+    <string name="help_report_app_desc_short">Розкажіть іншим, як програма працює в робочому профілі</string>
+    <string name="help_translate_desc_short">Виправте переклад вашою мовою</string>
+
+    <!-- Оновлення -->
+    <string name="update_hero_install">Встановити</string>
+    <string name="update_hero_check">Перевірити</string>
+    <string name="update_status_error">Не вдалося перевірити</string>
+    <string name="update_auto_desc_short">Сповіщення повідомить, коли вийде нова версія</string>
+    <string name="update_new_desc_short">Робочий профіль і налаштування збережуться</string>
+
+    <!-- Налаштування робочого профілю -->
+    <string name="work_hub_lead">Правила для всього робочого профілю: обмін, приватність, блокування й мережа.</string>
+    <string name="settings_page_tools_desc_short">Огляд, резервна копія, допомога із запізнілими сповіщеннями</string>
+</resources>

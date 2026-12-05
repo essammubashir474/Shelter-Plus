@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus：Plus 标签页、「Shelter 用语」，以及外观与体验、你的统计、健康检查、帮助与提示、更新和工作资料设置页面 -->
+<resources>
+    <!-- Plus 标签页：顶部卡片 -->
+    <string name="hub_status_empty">还没有工作应用。从「个人」标签页复制一个吧。</string>
+    <string name="hub_status_connecting">正在连接你的工作应用…</string>
+    <string name="hub_action_add_apps">添加应用</string>
+    <string name="hub_action_freeze_list">冻结我的列表</string>
+    <string name="hub_action_freeze_list_desc">冻结自动冻结列表中的应用</string>
+
+    <!-- Plus 标签页：卡片标题 -->
+    <string name="hub_quarantine_short">不信任的应用</string>
+    <string name="hub_network_short">网络与广告</string>
+    <string name="hub_automation_short">自动冻结与规则</string>
+    <string name="hub_apps_short">应用</string>
+    <string name="hub_stats_short">你的统计</string>
+
+    <!-- Plus 标签页：卡片说明 -->
+    <string name="hub_dual_desc_short">第二个 WhatsApp、Telegram 或游戏</string>
+    <string name="hub_focus_desc_short">少花时间在停不下来的应用上</string>
+    <string name="hub_notifications_desc_short">静音、延后，或发送到手表</string>
+    <string name="hub_modes_desc_short">成组开启或关闭应用</string>
+    <string name="hub_life_desc_short">家庭、联系人和零工的好帮手</string>
+    <string name="hub_files_desc_short">在两边之间传照片和文件</string>
+    <string name="hub_quarantine_desc_short">不让爱窥探的应用碰你的数据</string>
+    <string name="hub_exposure_desc_short">找出能监视你应用的应用</string>
+    <string name="hub_network_desc_short">拦截广告、跟踪器或断网</string>
+    <string name="hub_lockplus_desc_short">更快锁定工作应用，或暂停它们</string>
+    <string name="hub_safety_desc_short">当手机在别人手里时</string>
+    <string name="hub_automation_desc_short">定时冻结，或配合 MacroDroid</string>
+    <string name="hub_apps_desc_short">添加应用并保持更新</string>
+    <string name="hub_power_desc_short">快捷方式、文件夹和应用设置</string>
+    <string name="hub_work_settings_desc_short">两边之间可以互通什么</string>
+    <string name="hub_guide_desc_short">按你的需要一步步来</string>
+    <string name="hub_help_desc_short">用简单的话讲清楚原理</string>
+    <string name="hub_health_desc_short">一切都正常吗？</string>
+    <string name="hub_update_desc_short">获取最新版本</string>
+    <string name="hub_look_desc_short">颜色、布局和趣味功能</string>
+    <string name="hub_settings_desc_short">所有开关，一个列表</string>
+
+    <!-- Plus 标签页：卡片上的实时状态 -->
+    <string name="hub_card_mode_now">当前：%1$s</string>
+    <string name="hub_card_focus_until">专注至 %1$s</string>
+    <plurals name="hub_card_limits">
+        <item quantity="other">%d 个每日限额</item>
+    </plurals>
+    <plurals name="hub_card_auto">
+        <item quantity="other">%d 个应用会自动冻结</item>
+    </plurals>
+    <string name="hub_card_apps_empty">添加你的第一个应用</string>
+
+    <!-- Plus 标签页：其他卡片的分组 -->
+    <string name="hub_section_for_you">为你推荐</string>
+    <string name="hub_section_everyday_more">更多日常功能</string>
+    <string name="hub_section_protect_short">隐私与安全</string>
+    <string name="hub_section_apps_files_short">你的工作资料</string>
+    <string name="hub_group_count">%1$s · %2$d</string>
+    <string name="hub_expanded">已展开</string>
+    <string name="hub_collapsed">已收起</string>
+
+    <!-- Plus 标签页：顶部卡片（每次一张） -->
+    <string name="hub_progress">已完成 %1$d/%2$d · 下一步：%3$s</string>
+    <string name="hub_notice_continue">继续</string>
+    <string name="hub_all_set">全部完成</string>
+    <string name="hub_all_set_text">你的目标所需的步骤都已完成。设置指南会保留这份清单。</string>
+    <string name="hub_got_it">知道了</string>
+    <string name="hub_start_title">为你设置 Shelter</string>
+    <string name="hub_start_text">告诉我们你要用它做什么，只需一分钟。</string>
+    <string name="hub_start_button">开始</string>
+    <string name="hub_new_look_title">更整洁的 Plus 标签页</string>
+    <string name="hub_new_look_text">日常功能在最上面，其余的分组放置。页面现在会先显示主要设置；可以在「外观与体验」中关闭。</string>
+    <string name="hub_choose_goal">选择目标</string>
+
+    <!-- Shelter 用语 -->
+    <string name="term_title">Shelter 用语</string>
+    <string name="term_title_desc">用简单的话解释工作资料、冻结、模式等</string>
+    <string name="term_work_profile">工作资料</string>
+    <string name="term_work_profile_desc">放工作应用的独立空间：就是带公文包标志的那些应用。</string>
+    <string name="term_freeze">冻结与解冻</string>
+    <string name="term_freeze_desc">完全关闭：应用不能运行，也不能发通知。不会删除任何东西。</string>
+    <string name="term_pause">暂停</string>
+    <string name="term_pause_desc">和冻结类似，但图标会保留。</string>
+    <string name="term_copy">复制到工作资料</string>
+    <string name="term_copy_desc">在工作资料中为应用再创建一个副本。</string>
+    <string name="term_mode">模式</string>
+    <string name="term_mode_desc">一组可以一起开启的工作应用。</string>
+    <string name="term_shizuku">Shizuku</string>
+    <string name="term_shizuku_desc">一个让 Shelter 获得更多手机控制权限的应用。</string>
+    <string name="term_usage">使用情况访问权限</string>
+    <string name="term_usage_desc">让 Shelter 知道打开的是哪个应用。</string>
+
+    <!-- 外观与体验 -->
+    <string name="look_lists_short">列表和页面</string>
+    <string name="look_simple_short">简洁的 Plus 标签页</string>
+    <string name="look_simple_desc_v2">Plus 标签页上的分组默认收起</string>
+    <string name="look_fold">折叠长页面</string>
+    <string name="look_fold_desc">先显示主要设置，其余以列表显示</string>
+    <string name="look_banners_short">重新显示列表提示</string>
+    <string name="look_calculator_short">能用的计算器</string>
+    <string name="look_calculator_desc_short">Shelter 伪装时，它的图标会打开一个真正的计算器</string>
+    <string name="look_calc_code_change_short">更改你的暗码</string>
+    <string name="look_decoy_desc_short">解锁失败时显示一个普通计算器</string>
+    <string name="look_seasonal_desc_short">开斋节、排灯节、圣诞节等节日祝福</string>
+    <string name="look_shake_desc_short">摇晃两次即可冻结自动冻结列表</string>
+    <string name="look_status_calculator_on">计算器伪装已开启</string>
+
+    <!-- 你的统计 -->
+    <plurals name="stats_status_frozen">
+        <item quantity="other">已为你冻结 %d 个应用</item>
+    </plurals>
+    <string name="stats_status_none">还没有统计数据</string>
+
+    <!-- 健康检查 -->
+    <string name="health_lead">检查 Shelter 和工作资料是否正常工作。</string>
+    <plurals name="health_status_problems">
+        <item quantity="other">%d 项需要修复</item>
+    </plurals>
+    <string name="health_share_desc_short">检查结果和手机型号，用于提交问题报告</string>
+    <string name="health_report_issue_desc_short">新建一个 GitHub issue，已填好你的手机型号</string>
+
+    <!-- 帮助与提示 -->
+    <string name="help_tabs_desc_v2">个人、工作和 Plus</string>
+    <string name="help_tabs_text_v2">个人：你自己的应用。点按一个应用，即可把副本放入工作资料。\n\n工作：工作资料中的应用，带有小公文包标志。点按一个应用即可冻结、打开或管理它。\n\nPlus：Shelter Plus 新增的所有功能，按用途分组。\n\n工作资料是一个独立的空间：其中的应用有自己的数据、账号和文件。</string>
+    <string name="guide_goal_help_desc_short">工作资料是用来做什么的？获取对应的步骤。</string>
+    <string name="help_screenshots_short">截图和文件</string>
+    <string name="help_private_space_short">工作资料还是私密空间</string>
+    <string name="help_report_app_desc_short">告诉别人某个应用在工作资料中表现如何</string>
+    <string name="help_translate_desc_short">改进你所用语言的翻译</string>
+
+    <!-- 更新 -->
+    <string name="update_hero_install">安装</string>
+    <string name="update_hero_check">立即检查</string>
+    <string name="update_status_error">无法检查</string>
+    <string name="update_auto_desc_short">有新版本时会通过通知提醒你</string>
+    <string name="update_new_desc_short">你的工作资料和设置都会保留</string>
+
+    <!-- 工作资料设置 -->
+    <string name="work_hub_lead">整个工作资料的规则：共享、隐私、锁定和网络。</string>
+    <string name="settings_page_tools_desc_short">概览、设置备份、通知延迟的帮助</string>
+</resources>

@@ -2,7 +2,7 @@
 <resources>
     <string name="first_run_alert_cancel">Закрити</string>
     <string name="first_run_alert_continue">Продовжити</string>
-    <string name="device_admin_desc">Сервіс ізоляції додатку</string>
+    <string name="device_admin_desc">Сервіс ізоляції програм</string>
     <string name="device_admin_explanation">Shelter має стати адміністратором пристрою, щоб виконувати свої завдання ізоляції.</string>
     <string name="payment_stub_description">Заглушка платіжного сервісу (НЕ ВИКОРИСТОВУВАТИ)</string>
 
@@ -239,7 +239,7 @@
     <string name="list_item_not_installed">[Не ввімкнено] %s</string>
     <string name="unfreeze_all">Розморозити всі</string>
     <string name="groups">Групи</string>
-    <string name="groups_empty">Груп ще немає. На вкладці Shelter натисніть і утримуйте програму, позначте програми, які мають бути разом, і виберіть «Додати до групи». Потім групу можна заморозити чи розморозити однією дією.</string>
+    <string name="groups_empty">Груп ще немає. На вкладці «Робочі» натисніть і утримуйте програму, позначте програми, які мають бути разом, і виберіть «Додати до групи». Потім групу можна заморозити чи розморозити однією дією.</string>
     <plurals name="group_entry">
         <item quantity="one">%1$s (%2$d програма)</item>
         <item quantity="few">%1$s (%2$d програми)</item>
@@ -394,10 +394,10 @@
         <item quantity="other">Список «Автозаморожування» (%d програми)</item>
     </plurals>
     <string name="automation_scope_all">Усі програми, які ви встановили в робочий профіль</string>
-    <string name="automation_scope_hint">Додати програму до списку «Автозаморожування» можна з її меню на вкладці Shelter. Системні програми й поточна клавіатура ніколи не заморожуються автоматично.</string>
+    <string name="automation_scope_hint">Додати програму до списку «Автозаморожування» можна з її меню на вкладці «Робочі». Системні програми й поточна клавіатура ніколи не заморожуються автоматично.</string>
     <string name="automation_category_when">Коли</string>
     <string name="automation_on_boot">Заморожувати після перезапуску</string>
-    <string name="automation_on_boot_desc">Після ввімкнення телефона ніщо з наведеного вище не працює, доки ви не відкриєте Shelter.</string>
+    <string name="automation_on_boot_desc">Після перезапуску телефона ніщо з цього не працює, доки ви не відкриєте Shelter.</string>
     <string name="automation_schedule_freeze">Заморожувати щодня о</string>
     <string name="automation_schedule_unfreeze">Розморожувати щодня о</string>
     <string name="automation_screen_off">Заморожувати, коли екран вимкнено довше ніж</string>
@@ -530,6 +530,8 @@
     <string name="net_vpn_status_desc">Особистий профіль: %1$s. Робочий профіль: %2$s.</string>
     <string name="net_vpn_on">через VPN</string>
     <string name="net_vpn_off">без VPN</string>
+    <string name="net_vpn_shelter_filter">лише фільтр Shelter, не справжній VPN</string>
+    <string name="net_vpn_shelter_block">лише блокування інтернету Shelter, не справжній VPN</string>
     <string name="net_vpn_warning">Ваші особисті програми працюють через VPN, а робочі — ні. Робочий профіль має власний VPN: VPN особистого профілю його не охоплює.</string>
     <string name="net_block_all">Відрізати інтернет для всього робочого профілю</string>
     <string name="net_block_all_desc">Жодна робоча програма не зможе вийти в мережу, доки ви це не вимкнете. Shelter робить це, виступаючи як VPN профілю, тому це не можна поєднати зі справжнім VPN у робочому профілі.</string>
@@ -659,7 +661,7 @@
     <string name="vpn_helper_pick">Ваша VPN-програма</string>
     <string name="vpn_helper_already">(уже в робочому профілі)</string>
     <string name="vpn_helper_none">В особистому профілі не встановлено жодної VPN-програми. Спершу встановіть її туди або встановіть одразу в робочий профіль.</string>
-    <string name="vpn_helper_clone_failed">Не вдалося клонувати «%s». Клонуйте її на вкладці «Основний», а потім поверніться сюди.</string>
+    <string name="vpn_helper_clone_failed">Не вдалося клонувати «%s». Клонуйте її на вкладці «Особисті», а потім поверніться сюди.</string>
     <string name="vpn_helper_next">«%1$s» у робочому профілі. Залишилося два кроки:\n\n1. Відкрийте її там один раз, увійдіть і під\'єднайтеся. Це окрема копія з власними налаштуваннями.\n\n2. Зробіть її постійно ввімкненим VPN, щоб Android запускав її сам і робочі програми ніколи не працювали без неї.</string>
     <string name="vpn_helper_open">Відкрити</string>
     <string name="vpn_helper_always_on">Зробити постійним</string>
@@ -683,7 +685,7 @@
     <string name="plugin_unfreeze_group">Розморозити групу</string>
     <string name="plugin_sync_on">Синхронізація знімків екрана: увімк.</string>
     <string name="plugin_sync_off">Синхронізація знімків екрана: вимк.</string>
-    <string name="plugin_no_apps">Shelter ще не знає ваших робочих програм. Відкрийте Shelter один раз, перегляньте вкладку Shelter, а потім спробуйте знову.</string>
+    <string name="plugin_no_apps">Shelter ще не знає ваших робочих програм. Відкрийте Shelter один раз, перегляньте вкладку «Робочі», а потім спробуйте знову.</string>
     <string name="plugin_no_groups">Груп ще немає. Створіть групу в Shelter: позначте програми, потім «Додати до групи».</string>
     <string name="plugin_unfreeze_for_good">Доки її знову не заморозять</string>
     <plurals name="plugin_unfreeze_minutes">

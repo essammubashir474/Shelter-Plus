@@ -73,7 +73,7 @@
     <string name="create_unfreeze_shortcut">创建解冻并运行快捷方式</string>
     <string name="unfreeze_and_launch">解冻并运行</string>
     <string name="auto_freeze">自动冻结</string>
-    <string name="allow_cross_profile_widgets">允许在主用户中创建小工具</string>
+    <string name="allow_cross_profile_widgets">允许在主用户中创建小部件</string>
     <string name="allow_cross_profile_interaction">允许跨资料交互</string>
 
     <!-- Action Bar Options Menu -->
@@ -188,7 +188,7 @@
     <string name="policy_links_other_desc">地址、电子邮件地址、电话号码和短信链接。</string>
     <string name="policy_block_caller_id">在来电显示中隐藏工作联系人</string>
     <string name="policy_block_caller_id_desc">来电时不再显示仅保存在工作资料中的联系人姓名。</string>
-    <string name="policy_allow_bluetooth_sharing">允许工作应用通过蓝牙分享</string>
+    <string name="policy_allow_bluetooth_sharing">允许工作应用通过 Bluetooth 分享</string>
     <string name="policy_allow_bluetooth_sharing_desc">除非在这里允许，否则 Android 会在工作资料中阻止此操作。</string>
     <string name="policy_block_notification_listeners">不让个人应用读取工作通知</string>
     <string name="policy_block_notification_listeners_desc">拥有通知使用权的个人应用（例如手表应用）将无法再看到工作通知。</string>
@@ -256,7 +256,7 @@
     <string name="list_item_not_installed">[未开启] %s</string>
     <string name="unfreeze_all">全部解冻</string>
     <string name="groups">分组</string>
-    <string name="groups_empty">还没有分组。在 Shelter 标签页中长按一个应用，选中应该放在一起的应用，然后选择「添加到分组」。之后就可以一次性冻结或解冻整个分组。</string>
+    <string name="groups_empty">还没有分组。在「工作」标签页中长按一个应用，选中应该放在一起的应用，然后选择「添加到分组」。之后就可以一次性冻结或解冻整个分组。</string>
     <plurals name="group_entry">
         <item quantity="other">%1$s（%2$d 个应用）</item>
     </plurals>
@@ -387,10 +387,10 @@
         <item quantity="other">自动冻结列表（%d 个应用）</item>
     </plurals>
     <string name="automation_scope_all">你在工作资料中安装的所有应用</string>
-    <string name="automation_scope_hint">在 Shelter 标签页中，通过应用的菜单把它加入自动冻结列表。系统应用和正在使用的键盘永远不会被自动冻结。</string>
+    <string name="automation_scope_hint">在「工作」标签页中，通过应用的菜单把它加入自动冻结列表。系统应用和正在使用的键盘永远不会被自动冻结。</string>
     <string name="automation_category_when">何时</string>
     <string name="automation_on_boot">重启后冻结</string>
-    <string name="automation_on_boot_desc">手机开机后，在你打开 Shelter 之前，上述功能都不会运行。</string>
+    <string name="automation_on_boot_desc">手机重启后，在你打开 Shelter 之前，这些功能都不会运行。</string>
     <string name="automation_schedule_freeze">每天冻结的时间</string>
     <string name="automation_schedule_unfreeze">每天解冻的时间</string>
     <string name="automation_screen_off">屏幕关闭多久后冻结</string>
@@ -511,6 +511,8 @@
     <string name="net_vpn_status_desc">个人资料：%1$s。工作资料：%2$s。</string>
     <string name="net_vpn_on">使用 VPN</string>
     <string name="net_vpn_off">未使用 VPN</string>
+    <string name="net_vpn_shelter_filter">只有 Shelter 的过滤器，不是真正的 VPN</string>
+    <string name="net_vpn_shelter_block">只有 Shelter 的断网功能，不是真正的 VPN</string>
     <string name="net_vpn_warning">你的个人应用通过 VPN 上网，工作应用却没有。工作资料有自己的 VPN：个人资料中的 VPN 覆盖不到它。</string>
     <string name="net_block_all">切断整个工作资料的网络</string>
     <string name="net_block_all_desc">在你关闭此项之前，所有工作应用都无法联网。Shelter 通过充当该资料的 VPN 来实现这一点，因此无法与工作资料中的真实 VPN 同时使用。</string>
@@ -546,7 +548,7 @@
     <string name="dashboard_sync_on">截图同步：开启。</string>
     <string name="dashboard_sync_off">截图同步：关闭。</string>
     <string name="tools_whats_new">此版本的新功能</string>
-    <string name="whats_new_text">Shelter Plus 是 Essam 修复了 Honor / MagicOS 问题的 Shelter。在这些修复之外，它还新增了：\n\n• 工作资料的共享、隐私、锁定和网络设置页面\n• 全部解冻、多选应用、分组、暂停应用、每个应用的权限规则页面\n• 按计划、重启后、指定时间后或屏幕关闭一段时间后冻结\n• 快捷设置图块、图标上的快捷方式，以及供 MacroDroid 或 Tasker 使用的操作\n• Shelter 锁和工作应用打开锁、图标伪装、防卸载保护\n• 分享菜单中的「发送到工作资料 / 个人资料」，以及在另一个资料中打开链接\n• 同步录屏和更多文件夹\n• 配合 Shizuku：安装 APK 文件和拆分 APK 安装包、冻结个人应用、切换工作键盘\n• 切断工作应用的网络、按应用统计流量\n• 导出和导入这些设置\n\n1.9.1-honor6 新增：\n\n• 离开应用一段时间后冻结它，每个应用可单独设定规则\n• 工作资料占用的存储空间，总计及按应用\n• 选择哪些个人应用可以读取工作通知\n• 带选择器的 MacroDroid 和 Tasker 插件，以及现成的配方\n• 「在工作资料中设置我的 VPN」\n• 快捷方式：每个所选应用一个，并可找回主屏幕上丢失的快捷方式\n• 个人应用可以选取工作文件；把个人文件夹复制到工作资料；把个人文件夹同步到工作资料\n• 把所有工作文件复制出来，删除资料前也可以\n• 能自动完成设置的文件穿梭\n• 只需确认一次的「删除工作资料」图块\n\n1.9.1-honor7 新增：\n\n• 应用现在叫做 Shelter Plus\n• 已修复：工作应用的流量统计、VPN 状态、通过文件穿梭删除文件夹\n\n新增：Plus 标签页\n\n• 模式（工作、周末、儿童），可手动、按计划或按规则切换成组的应用\n• 专注时段、每日限额、就寝时间和每周报告\n• 隔离那些不得不用却信不过的应用：权限、仅在打开时联网、无痕、一次性应用、追踪器扫描\n• 双开账号、从第二个副本获取验证码、手表通知、静音应用和通知历史\n• 工作应用的广告和追踪器过滤（带日志）；每个应用的联网时段；VPN 检查\n• 文件、应用和安装助手，规则，链接和 NFC 标签，MacroDroid 和 Tasker 条件\n• 统计与成就、主题、列表样式、简洁视图、破壳蛋\n• 健康检查、帮助页面、全部设置搜索\n• 一键从 GitHub 更新（仅在你要求时，或开启后每天一次）\n• 全新的外观和插图，以及新增的 12 种语言\n\n要从原版 Shelter 迁移？Shelter Plus Switcher 应用会先保存你的工作应用列表。\n\n从旧版本更新后，请重启一次手机：在此之前，Android 会拒绝与锁定相关的设置。</string>
+    <string name="whats_new_text">Shelter Plus 是 Essam 修复了 Honor / MagicOS 问题的 Shelter。在这些修复之外，它还新增了：\n\n• 工作资料的共享、隐私、锁定和网络设置页面\n• 全部解冻、多选应用、分组、暂停应用、每个应用的权限规则页面\n• 按计划、重启后、指定时间后或屏幕关闭一段时间后冻结\n• 快捷设置图块、图标上的快捷方式，以及供 MacroDroid 或 Tasker 使用的操作\n• Shelter 锁和工作应用打开锁、图标伪装、防卸载保护\n• 分享菜单中的「发送到工作资料 / 个人资料」，以及在另一个资料中打开链接\n• 同步录屏和更多文件夹\n• 配合 Shizuku：安装 APK 文件和拆分 APK 安装包、冻结个人应用、切换工作键盘\n• 切断工作应用的网络、按应用统计流量\n• 导出和导入这些设置\n\n1.9.1-honor6 新增：\n\n• 离开应用一段时间后冻结它，每个应用可单独设定规则\n• 工作资料占用的存储空间，总计及按应用\n• 选择哪些个人应用可以读取工作通知\n• 带选择器的 MacroDroid 和 Tasker 插件，以及现成的方案\n• 「在工作资料中设置我的 VPN」\n• 快捷方式：每个所选应用一个，并可找回主屏幕上丢失的快捷方式\n• 个人应用可以选取工作文件；把个人文件夹复制到工作资料；把个人文件夹同步到工作资料\n• 把所有工作文件复制出来，删除资料前也可以\n• 能自动完成设置的文件穿梭\n• 只需确认一次的「删除工作资料」图块\n\n1.9.1-honor7 新增：\n\n• 应用现在叫做 Shelter Plus\n• 已修复：工作应用的流量统计、VPN 状态、通过文件穿梭删除文件夹\n\n新增：Plus 标签页\n\n• 模式（工作、周末、儿童），可手动、按计划或按规则切换成组的应用\n• 专注时段、每日限额、就寝时间和每周报告\n• 隔离那些不得不用却信不过的应用：权限、仅在打开时联网、无痕、一次性应用、跟踪器扫描\n• 双开账号、从第二个副本获取验证码、手表通知、静音应用和通知历史\n• 工作应用的广告和跟踪器过滤（带日志）；每个应用的联网时段；VPN 检查\n• 文件、应用和安装助手，规则，链接和 NFC 标签，MacroDroid 和 Tasker 条件\n• 统计与成就、主题、列表样式、简洁视图、破壳蛋\n• 健康检查、帮助页面、全部设置搜索\n• 一键从 GitHub 更新（仅在你要求时，或开启后每天一次）\n• 全新的外观和插图，以及新增的 12 种语言\n\n要从原版 Shelter 迁移？Shelter Plus Switcher 应用会先保存你的工作应用列表。\n\n从旧版本更新后，请重启一次手机：在此之前，Android 会拒绝与锁定相关的设置。</string>
     <string name="tools_category_backup">备份</string>
     <string name="tools_export">导出 Shelter 的设置</string>
     <string name="tools_export_desc">自动冻结列表、分组、开关、限制、自动化和同步选项，保存为一个文件。不含应用和应用数据。</string>
@@ -631,7 +633,7 @@
     <string name="vpn_helper_pick">你的 VPN 应用</string>
     <string name="vpn_helper_already">（已在工作资料中）</string>
     <string name="vpn_helper_none">你的个人资料中没有安装 VPN 应用。请先在那里安装一个，或者直接安装到工作资料中。</string>
-    <string name="vpn_helper_clone_failed">无法克隆「%s」。请在「主用户」标签页中克隆它，然后回到这里。</string>
+    <string name="vpn_helper_clone_failed">无法克隆「%s」。请在「个人」标签页中克隆它，然后回到这里。</string>
     <string name="vpn_helper_next">「%1$s」已在工作资料中。还剩两步：\n\n1. 在那里打开它一次，登录并连接。它是一个独立的副本，有自己的设置。\n\n2. 把它设为始终开启的 VPN，这样 Android 会自动启动它，工作应用也永远不会在没有它的情况下运行。</string>
     <string name="vpn_helper_open">打开它</string>
     <string name="vpn_helper_always_on">设为始终开启</string>
@@ -655,15 +657,15 @@
     <string name="plugin_unfreeze_group">解冻一个分组</string>
     <string name="plugin_sync_on">开启截图同步</string>
     <string name="plugin_sync_off">关闭截图同步</string>
-    <string name="plugin_no_apps">Shelter 还不知道你有哪些工作应用。请打开一次 Shelter，看一下 Shelter 标签页，然后重试。</string>
+    <string name="plugin_no_apps">Shelter 还不知道你有哪些工作应用。请打开一次 Shelter，看一下「工作」标签页，然后重试。</string>
     <string name="plugin_no_groups">还没有分组。请在 Shelter 中创建一个：选中应用，然后点「添加到分组」。</string>
     <string name="plugin_unfreeze_for_good">直到再次被冻结</string>
     <plurals name="plugin_unfreeze_minutes">
         <item quantity="other">%d 分钟</item>
     </plurals>
-    <string name="recipes">现成的配方</string>
+    <string name="recipes">现成的方案</string>
     <string name="recipes_desc">MacroDroid 和 Tasker 的分步示例。</string>
-    <string name="recipes_text">在 MacroDroid 中，Shelter 位于「添加动作」→「应用程序」→「Tasker / Locale plugin」→ Shelter。在 Tasker 中位于「插件」→ Shelter。在打开的界面中选择 Shelter 要做什么。\n\n1. 离家时冻结工作应用\n触发器：Wi-Fi SSID 变化，断开家庭网络。\n动作：Shelter，「冻结所有工作应用」。\n\n2. 回家后解冻它们\n触发器：Wi-Fi SSID 变化，连接到家庭网络。\n动作：Shelter，「全部解冻」。\n\n3. 就寝时间\n触发器：日期 / 时间，每天 23:00。\n动作：Shelter，「冻结自动冻结列表并锁定」。\n（Shelter 自己也能做到：「自动化」→「每天冻结的时间」。）\n\n4. 只在使用时才唤醒的银行应用\n触发器：快捷方式启动，或 MacroDroid 的快捷设置图块。\n动作：Shelter，「解冻一个应用」，选择应用，「15 分钟」。\n\n5. 电量低时冻结一个分组\n触发器：电量低于 20%。\n动作：Shelter，「冻结一个分组」，选择分组。\n\n6. 仅在充电时同步截图\n触发器：连接电源。动作：Shelter，「开启截图同步」。\n第二个宏：断开电源，「关闭截图同步」。\n\n以上所有配方都需要开启「允许其他应用控制 Shelter」，并且 Shelter 需要「显示在其他应用的上层」权限，才能在不显示在屏幕上时执行操作。</string>
+    <string name="recipes_text">在 MacroDroid 中，Shelter 位于「添加动作」→「应用程序」→「Tasker / Locale plugin」→ Shelter。在 Tasker 中位于「插件」→ Shelter。在打开的界面中选择 Shelter 要做什么。\n\n1. 离家时冻结工作应用\n触发器：Wi-Fi SSID 变化，断开家庭网络。\n动作：Shelter，「冻结所有工作应用」。\n\n2. 回家后解冻它们\n触发器：Wi-Fi SSID 变化，连接到家庭网络。\n动作：Shelter，「全部解冻」。\n\n3. 就寝时间\n触发器：日期 / 时间，每天 23:00。\n动作：Shelter，「冻结自动冻结列表并锁定」。\n（Shelter 自己也能做到：「自动化」→「每天冻结的时间」。）\n\n4. 只在使用时才唤醒的银行应用\n触发器：快捷方式启动，或 MacroDroid 的快捷设置图块。\n动作：Shelter，「解冻一个应用」，选择应用，「15 分钟」。\n\n5. 电量低时冻结一个分组\n触发器：电量低于 20%。\n动作：Shelter，「冻结一个分组」，选择分组。\n\n6. 仅在充电时同步截图\n触发器：连接电源。动作：Shelter，「开启截图同步」。\n第二个宏：断开电源，「关闭截图同步」。\n\n以上所有方案都需要开启「允许其他应用控制 Shelter」，并且 Shelter 需要「显示在其他应用的上层」权限，才能在不显示在屏幕上时执行操作。</string>
 
     <!-- Shortcuts that survive -->
     <string name="batch_shortcuts">每个应用一个快捷方式</string>

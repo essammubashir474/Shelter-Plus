@@ -8,7 +8,7 @@
 
     <!-- Setup Wizard -->
     <string name="setup_wizard_welcome">مرحبًا بك في Shelter</string>
-    <string name="setup_wizard_welcome_text">Shelter هو تطبيق يساعدك على تشغيل التطبيقات الأخرى في ملف تعريف منفصل. يقوم بذلك عن طريق الاستفادة من ميزة <b>الملف الشخصي للعمل</b> في Android.
+    <string name="setup_wizard_welcome_text">&#x200F;Shelter هو تطبيق يساعدك على تشغيل التطبيقات الأخرى في ملف منفصل. يقوم بذلك عن طريق الاستفادة من ميزة <b>الملف الشخصي للعمل</b> في Android.
 \n
 \nانقر \"التالي\"، وسنوفر لك المزيد من المعلومات حول Shelter، وسترشدك خلال عملية الإعداد.
 \n
@@ -16,7 +16,7 @@
     <string name="setup_wizard_permissions">كلمة عن الأذونات</string>
     <string name="setup_wizard_permissions_text">افتراضيًا، لن يطلب Shelter أي أذونات منفردة. لكن بمجرد متابعة عملية الإعداد، سيحاول Shelter إنشاء ملف شخصي للعمل ليصبح بذلك <b>مدير الملف الشخصي</b> لهذا الملف.\n\nيمنح هذا Shelter قائمة واسعة من الأذونات داخل الملف الشخصي، تشبه أذونات مسؤول الجهاز، لكنها محصورة في الملف الشخصي. كونه مدير الملف الشخصي ضروري لمعظم وظائف Shelter.\n\nقد تحتاج بعض الميزات المتقدمة في Shelter إلى أذونات إضافية <b>خارج</b> الملف الشخصي للعمل. عند الحاجة، سيطلب Shelter هذه الأذونات بشكل منفصل حين تفعّل الميزات المعنية.</string>
     <string name="setup_wizard_compatibility">توافق</string>
-    <string name="setup_wizard_compatibility_text">Shelter مطوَّر ومختبَر على إصدارات Android الشبيهة بـ AOSP. يشمل ذلك AOSP (مشروع Android مفتوح المصدر)، وGoogle Android (على هواتف Pixel)، و<b>معظم الإصدارات المعدّلة مفتوحة المصدر المبنية على AOSP</b> مثل LineageOS. إذا كان هاتفك يعمل بأحد إصدارات Android المذكورة، فتهانينا! غالبًا سيعمل Shelter بشكل صحيح على جهازك.\n\nبعض الشركات المصنّعة تُدخل تعديلات عميقة جدًا على شيفرة Android، مما يؤدي إلى تعارضات وعدم توافق وسلوك غير متوقع. وقد تُدخل بعض الإصدارات المعدّلة (Custom ROMs) أيضًا تغييرات تكسر التوافق، لكن هذا أقل حدوثًا عمومًا مقارنةً بما تسببه الشركات المصنّعة.\n\nShelter مجرد واجهة لميزة الملف الشخصي للعمل التي يوفرها النظام. إذا كانت هذه الميزة في النظام معطوبة أو غير قياسية، <b>فلن يستطيع Shelter حل المشكلة وحده بطريقة سحرية</b>. إذا كنت تستخدم إصدار Android معدّلًا من الشركة المصنّعة معروفًا بأنه يعطّل الملفات الشخصية للعمل، <b>فقد تم تحذيرك</b>. يمكنك المتابعة رغم ذلك، لكن لا يوجد ضمان أن يعمل Shelter بشكل صحيح في هذه الظروف.</string>
+    <string name="setup_wizard_compatibility_text">&#x200F;Shelter مطوَّر ومختبَر على إصدارات Android الشبيهة بـ AOSP. يشمل ذلك AOSP (مشروع Android مفتوح المصدر)، وGoogle Android (على هواتف Pixel)، و<b>معظم الإصدارات المعدّلة مفتوحة المصدر المبنية على AOSP</b> مثل LineageOS. إذا كان هاتفك يعمل بأحد إصدارات Android المذكورة، فتهانينا! غالبًا سيعمل Shelter بشكل صحيح على جهازك.\n\nبعض الشركات المصنّعة تُدخل تعديلات عميقة جدًا على شيفرة Android، مما يؤدي إلى تعارضات وعدم توافق وسلوك غير متوقع. وقد تُدخل بعض الإصدارات المعدّلة (Custom ROMs) أيضًا تغييرات تكسر التوافق، لكن هذا أقل حدوثًا عمومًا مقارنةً بما تسببه الشركات المصنّعة.\n\nShelter مجرد واجهة لميزة الملف الشخصي للعمل التي يوفرها النظام. إذا كانت هذه الميزة في النظام معطوبة أو غير قياسية، <b>فلن يستطيع Shelter حل المشكلة وحده بطريقة سحرية</b>. إذا كنت تستخدم إصدار Android معدّلًا من الشركة المصنّعة معروفًا بأنه يعطّل الملفات الشخصية للعمل، <b>فقد تم تحذيرك</b>. يمكنك المتابعة رغم ذلك، لكن لا يوجد ضمان أن يعمل Shelter بشكل صحيح في هذه الظروف.</string>
     <string name="setup_wizard_ready">مستعد؟</string>
     <string name="setup_wizard_ready_text">نحن الآن جاهزون لإعداد Shelter لك. إذا كان جهازك يعمل بنظام Android 7 أو أقدم، فتأكد أولًا من أن جهازك <b>ليس</b> في وضع «عدم الإزعاج»، لأنك ستحتاج إلى <b>الضغط على إشعار</b> لاحقًا لإنهاء عملية الإعداد.\n\nعندما تكون جاهزًا، اضغط «التالي» لبدء عملية الإعداد.</string>
     <string name="setup_wizard_please_wait">من فضلك انتظر…</string>
@@ -27,13 +27,13 @@
     <string name="setup_wizard_action_required_text">يُفترض أن ترى الآن إشعارًا من Shelter. <b>اضغط على هذا الإشعار</b> لإنهاء عملية الإعداد.\n\nإذا لم ترَ الإشعار، فتأكد من أن جهازك ليس في وضع «عدم الإزعاج»، وجرّب سحب لوحة الإشعارات للأسفل.\n\nلإعادة ضبط Shelter والبدء من جديد، يمكنك مسح بيانات Shelter من الإعدادات.</string>
 
     <!-- Notifications -->
-    <string name="notifications_important">Shelter: مهم</string>
+    <string name="notifications_important">&#x200F;Shelter: مهم</string>
     <string name="finish_provision_title">اضغط هنا لإنهاء إعداد Shelter</string>
     <string name="finish_provision_desc">تهانينا! أنت على بعد ضغطة واحدة من إنهاء إعداد Shelter.</string>
     <string name="service_title">خدمة العزل</string>
-    <string name="service_desc">Shelter يعمل الآن …</string>
+    <string name="service_desc">&#x200F;Shelter يعمل الآن …</string>
     <string name="service_auto_freeze_title">التجميد التلقائي معلق</string>
-    <string name="service_auto_freeze_desc">سيقوم Shelter بتجميد التطبيقات التي تم إطلاقها من \"إلغاء التجميد و الإطلاق\" في حدث قفل الشاشة التالي تلقائيًا.</string>
+    <string name="service_auto_freeze_desc">سيجمّد Shelter تلقائيًا التطبيقات التي فتحتها من «إلغاء التجميد والبدء» عند قفل الشاشة التالي.</string>
     <string name="service_auto_freeze_now">تجميد الآن</string>
     <string name="app_installing">تثبيت...</string>
 
@@ -71,22 +71,22 @@
     <string name="settings">الإعدادات</string>
     <string name="settings_interaction">التفاعل</string>
     <string name="settings_cross_profile_file_chooser">مكوك الملفات</string>
-    <string name="settings_cross_profile_file_chooser_desc">عند التمكين، ستتمكن من تصفح / عرض / اختيار / نسخ الملفات من Shelter إلى الملف الرئيسي والعكس، عن طريق المستندات (المسماة الملفات أو المستندات الموجودة على منصة الإطلاق) أو التطبيقات التي تحتوي على دعم واجهة مستخدم المستندات (لا تحصل إلا على الوصول المؤقت إلى الملفات التي تختارها في واجهة مستخدم المستندات)، في حين لا تزال تمتلك عزل نظام الملفات.</string>
+    <string name="settings_cross_profile_file_chooser_desc">عند التمكين، ستتمكن من تصفح / عرض / اختيار / نسخ الملفات من Shelter إلى الملف الرئيسي والعكس، عن طريق المستندات (المسماة الملفات أو المستندات في المشغّل) أو التطبيقات التي تحتوي على دعم واجهة مستخدم المستندات (لا تحصل إلا على الوصول المؤقت إلى الملفات التي تختارها في واجهة مستخدم المستندات)، في حين لا تزال تمتلك عزل نظام الملفات.</string>
     <string name="settings_block_contacts_searching">منع البحث عن جهات الاتصال</string>
     <string name="settings_block_contacts_searching_desc">منع الملف الرئيسي من الوصول إلى جهات الاتصال داخل الملف الشخصي للعمل.</string>
     <string name="settings_payment_stub">خدمة دفع وهمية</string>
     <string name="settings_payment_stub_desc">يفعّل خدمة دفع NFC وهمية في الملف الرئيسي، فيصبح خيار «الدفع بدون تلامس» في الإعدادات - NFC مفعّلًا، لتتمكن من اختيار تطبيق دفع داخل الملف الشخصي للعمل. يتجاوز هذا خللًا في Android يجعل اختيار تطبيق دفع داخل الملف الشخصي للعمل مستحيلًا إذا لم يوجد أي تطبيق دفع في الملف الرئيسي.</string>
     <string name="settings_services">خدمات</string>
     <string name="settings_auto_freeze_service">خدمة التجميد التلقائي</string>
-    <string name="settings_auto_freeze_service_desc">عندما يتم قفل الشاشة، قم تلقائيًا بتجميد التطبيقات التي بدأت من اختصار \"إلغاء التجميد والبدأ\".</string>
+    <string name="settings_auto_freeze_service_desc">عند قفل الشاشة، يجمّد تلقائيًا التطبيقات التي فتحتها من اختصار «إلغاء التجميد والبدء».</string>
     <string name="settings_auto_freeze_delay">تأخير التجميد التلقائي</string>
     <string name="settings_dont_freeze_foreground">تخطي التطبيقات المفتوحة</string>
     <string name="settings_dont_freeze_foreground_desc">لا تقم بتجميد التطبيقات المفتوحة (مع نشاط مرئي) عند قفل الشاشة. يمكن أن يكون هذا مفيدًا للتطبيقات مثل مشغل الموسيقى، ولكن ستحتاج إلى تجميدها يدويًا من خلال \"اختصار تجميد دفعة\" بعد ذلك.</string>
     <string name="settings_about">حول</string>
     <string name="settings_version">النسخة</string>
     <string name="settings_source_code">كود المصدر</string>
-    <string name="settings_fork">Shelter Plus، من Essam</string>
-    <string name="settings_original_project">Shelter الأصلي، من Peter Cai (PeterCxy)</string>
+    <string name="settings_fork">&#x200F;Shelter Plus، من Essam</string>
+    <string name="settings_original_project">&#x200F;Shelter الأصلي، من Peter Cai (PeterCxy)</string>
     <string name="settings_translate">ترجمة</string>
     <string name="settings_bug_report">الإبلاغ عن الأخطاء / تتبع المشاكل</string>
     <string name="settings_donate">ادعم Shelter Plus</string>
@@ -101,8 +101,8 @@
     <string name="uninstall_success">تم إلغاء تثبيت التطبيق \"%s\" بنجاح</string>
     <string name="freeze_success">تم تجميد التطبيق \"%s\" بنجاح</string>
     <string name="unfreeze_success">تم إلغاء تجميد التطبيق \"%s\" بنجاح</string>
-    <string name="clone_fail_system_app">لا يمكن استنساخ تطبيقات النظام إلى ملف تعريف لا يتحكم فيه Shelter.</string>
-    <string name="uninstall_fail_system_app">لا يمكن إلغاء تثبيت تطبيقات النظام في ملف تعريف لا يتحكم فيه Shelter.</string>
+    <string name="clone_fail_system_app">لا يمكن استنساخ تطبيقات النظام إلى ملف لا يتحكم فيه Shelter.</string>
+    <string name="uninstall_fail_system_app">لا يمكن إلغاء تثبيت تطبيقات النظام في ملف لا يتحكم فيه Shelter.</string>
     <string name="unsupported_launcher">لم يمكن إضافة اختصارات إلى مشغّلك. يرجى الاتصال بالمطور للمزيد من المعلومات.</string>
     <string name="app_context_menu_title">عمليات لـ%s</string>
     <string name="freeze_all_success">تم تجميد جميع التطبيقات في قائمة \"التجميد التلقائي\" بنجاح.</string>
@@ -113,7 +113,7 @@
     <string name="request_system_alert">يحتاج Shelter إلى إذن <b>الظهور فوق التطبيقات الأخرى</b> كي يعمل مكوك الملفات بشكل صحيح. فعّل الإذن <b>لكلا تطبيقَي</b> Shelter (الشخصي / العمل) الظاهرين في النافذة بعد الضغط على «حسنًا». يُستخدم هذا الإذن لتشغيل خدمات مكوك الملفات في الخلفية.</string>
 
     <!-- MIUI -->
-    <string name="miui_cannot_clone">استنساخ تطبيقات غير تابعة للنظام إلى ملف شخصي آخر غير مدعوم حاليًّا على MIUI. الرجاء استنساخ متجر تطبيقات النظام (مثل <b>متجر جوجل بلاي</b>) في الملف الشخصي الآخر ثم تثبيت التطبيقات من هناك.</string>
+    <string name="miui_cannot_clone">استنساخ تطبيقات غير تابعة للنظام إلى ملف شخصي آخر غير مدعوم حاليًّا على MIUI. الرجاء استنساخ متجر تطبيقات النظام (مثل <b>متجر Google Play</b>) في الملف الشخصي الآخر ثم تثبيت التطبيقات من هناك.</string>
     <string name="continue_anyway">إكمال على أي حال</string>
 
     <!-- Formats -->
@@ -141,7 +141,7 @@
     <string name="settings_page_security">القفل والأمان</string>
     <string name="settings_page_security_desc">قفل العمل، الحماية بالحذف، إعادة تسمية الملف الشخصي أو حذفه</string>
     <string name="settings_page_network">الشبكة</string>
-    <string name="settings_page_network_desc">VPN دائم التشغيل، الشهادات</string>
+    <string name="settings_page_network_desc">&#x200F;VPN دائم التشغيل، الشهادات</string>
     <string name="command_failed">لم ينجح ذلك: %s</string>
     <string name="work_profile_unreachable">لا يستطيع Shelter الوصول إلى الملف الشخصي للعمل الآن. أغلق Shelter وافتحه مرة أخرى.</string>
     <string name="category_clipboard">الحافظة</string>
@@ -210,10 +210,10 @@
     <string name="security_delete_profile_confirm">هل تريد حقًا حذف الملف الشخصي للعمل الآن؟</string>
     <string name="security_delete_profile_yes">احذفه</string>
     <string name="security_profile_deleted">تم حذف الملف الشخصي للعمل</string>
-    <string name="network_always_on_vpn">VPN دائم التشغيل للملف الشخصي للعمل</string>
+    <string name="network_always_on_vpn">&#x200F;VPN دائم التشغيل للملف الشخصي للعمل</string>
     <string name="network_always_on_vpn_off">متوقف</string>
     <string name="network_always_on_vpn_on">%s</string>
-    <string name="network_always_on_vpn_on_lockdown">%s، بلا اتصال من دونه</string>
+    <string name="network_always_on_vpn_on_lockdown">&#x200F;%s، بلا اتصال من دونه</string>
     <string name="network_no_vpn_apps">لا يوجد تطبيق VPN في الملف الشخصي للعمل. للملف الشخصي للعمل VPN خاص به، منفصل عن VPN الشخصي. استنسخ تطبيق VPN إلى الملف الشخصي للعمل أولًا.</string>
     <string name="network_vpn_lockdown_question">هل تريد منع كل اتصالات تطبيقات العمل كلما كان هذا الـ VPN غير متصل؟</string>
     <string name="network_vpn_lockdown_yes">المنع بدون VPN</string>
@@ -241,14 +241,14 @@
     <string name="list_item_not_installed">[غير مفعّل] %s</string>
     <string name="unfreeze_all">إلغاء تجميد الكل</string>
     <string name="groups">المجموعات</string>
-    <string name="groups_empty">لا توجد مجموعات بعد. في تبويب Shelter، اضغط مطولًا على تطبيق، وحدّد التطبيقات التي تنتمي معًا، واختر «إضافة إلى مجموعة». يمكن بعدها تجميد المجموعة أو إلغاء تجميدها دفعة واحدة.</string>
+    <string name="groups_empty">لا توجد مجموعات بعد. في تبويب «العمل»، اضغط مطولًا على تطبيق، وحدّد التطبيقات التي تنتمي معًا، واختر «إضافة إلى مجموعة». يمكن بعدها تجميد المجموعة أو إلغاء تجميدها دفعة واحدة.</string>
     <plurals name="group_entry">
-        <item quantity="zero">%1$s (بلا تطبيقات)</item>
-        <item quantity="one">%1$s (تطبيق واحد)</item>
-        <item quantity="two">%1$s (تطبيقان)</item>
-        <item quantity="few">%1$s (%2$d تطبيقات)</item>
-        <item quantity="many">%1$s (%2$d تطبيقًا)</item>
-        <item quantity="other">%1$s (%2$d تطبيق)</item>
+        <item quantity="zero">&#x200F;%1$s (بلا تطبيقات)</item>
+        <item quantity="one">&#x200F;%1$s (تطبيق واحد)</item>
+        <item quantity="two">&#x200F;%1$s (تطبيقان)</item>
+        <item quantity="few">&#x200F;%1$s (%2$d تطبيقات)</item>
+        <item quantity="many">&#x200F;%1$s (%2$d تطبيقًا)</item>
+        <item quantity="other">&#x200F;%1$s (%2$d تطبيق)</item>
     </plurals>
     <string name="group_new">مجموعة جديدة…</string>
     <string name="group_name_hint">الاسم، مثلًا: البنوك</string>
@@ -360,7 +360,7 @@
     <string name="next_steps_never">عدم الإظهار مرة أخرى</string>
     <string name="manage_unavailable">تعذّر العثور على هذا التطبيق في الملف الشخصي للعمل.</string>
     <string name="manage_about">حول</string>
-    <string name="manage_version">%1$s\nالإصدار %2$s</string>
+    <string name="manage_version">&#x200F;%1$s\nالإصدار %2$s</string>
     <string name="manage_updates">التحديثات</string>
     <string name="manage_updates_shared">هذا هو التطبيق نفسه الموجود في ملفك الشخصي، مخزّنًا مرة واحدة على الهاتف. عند تحديثه يُحدَّث الاثنان معًا. البيانات وحدها منفصلة.</string>
     <string name="manage_updates_work_only">هذا التطبيق موجود في الملف الشخصي للعمل فقط. يُحدَّث عبر متجر التطبيقات داخل الملف الشخصي للعمل، أو بتثبيت إصدار أحدث فيه.</string>
@@ -412,10 +412,10 @@
         <item quantity="other">قائمة التجميد التلقائي (%d تطبيق)</item>
     </plurals>
     <string name="automation_scope_all">كل تطبيق ثبّتّه في الملف الشخصي للعمل</string>
-    <string name="automation_scope_hint">أضف تطبيقًا إلى قائمة التجميد التلقائي من قائمته في تبويب Shelter. تطبيقات النظام ولوحة المفاتيح المستخدمة لا تُجمَّد تلقائيًا أبدًا.</string>
+    <string name="automation_scope_hint">أضف تطبيقًا إلى قائمة التجميد التلقائي من قائمته في تبويب «العمل». تطبيقات النظام ولوحة المفاتيح المستخدمة لا تُجمَّد تلقائيًا أبدًا.</string>
     <string name="automation_category_when">متى</string>
     <string name="automation_on_boot">التجميد بعد إعادة التشغيل</string>
-    <string name="automation_on_boot_desc">بعد تشغيل الهاتف، لا يعمل شيء مما سبق حتى تفتح Shelter.</string>
+    <string name="automation_on_boot_desc">بعد إعادة التشغيل، لا يعمل شيء من هذا حتى تفتح Shelter.</string>
     <string name="automation_schedule_freeze">التجميد يوميًا في الساعة</string>
     <string name="automation_schedule_unfreeze">إلغاء التجميد يوميًا في الساعة</string>
     <string name="automation_screen_off">التجميد عندما تبقى الشاشة مطفأة لمدة</string>
@@ -439,8 +439,8 @@
     <string name="automation_api_help_desc">قائمة الإجراءات ومعاملاتها.</string>
     <string name="automation_api_copy">نسخ</string>
     <string name="automation_api_text">أرسل Intent بالهدف «Activity» إلى الحزمة net.typeblog.shelter، الفئة net.typeblog.shelter.ui.ApiActivity، مع أحد هذه الإجراءات:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(قائمة التجميد التلقائي)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(كل تطبيق ثبّتّه في الملف الشخصي للعمل، عدا لوحة المفاتيح المستخدمة)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (نص): اسم حزمة التطبيق. يقبل UNFREEZE_APP أيضًا \"minutes\" (عدد صحيح) لتجميده مجددًا بعد تلك المدة.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (نص): اسم المجموعة.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: التحكم من التطبيقات الأخرى متوقف (الإعدادات، الأتمتة).</string>
-    <string name="api_no_such_group">Shelter: لا توجد مجموعة بهذا الاسم.</string>
+    <string name="api_not_allowed">&#x200F;Shelter: التحكم من التطبيقات الأخرى متوقف (الإعدادات، الأتمتة).</string>
+    <string name="api_no_such_group">&#x200F;Shelter: لا توجد مجموعة بهذا الاسم.</string>
     <string name="api_unfrozen">تم إلغاء تجميد التطبيقات: %d</string>
     <string name="api_frozen">تم تجميد التطبيقات: %d</string>
     <string name="api_screenshot_sync_on">مزامنة لقطات الشاشة مفعّلة</string>
@@ -459,7 +459,7 @@
     </string-array>
 
     <!-- Lock, disguise, uninstall protection -->
-    <string name="category_shelter_itself">Shelter نفسه</string>
+    <string name="category_shelter_itself">&#x200F;Shelter نفسه</string>
     <string name="app_lock_title">فتح قفل Shelter</string>
     <string name="app_lock_launch_title">افتح القفل لفتح تطبيقات العمل</string>
     <string name="app_lock_subtitle">استخدم بصمتك أو وجهك أو قفل الشاشة</string>
@@ -481,7 +481,7 @@
     <string name="send_to_personal">إرسال إلى الملف الشخصي</string>
     <string name="open_in_work">فتح في الملف الشخصي للعمل</string>
     <string name="open_in_personal">فتح في الملف الشخصي</string>
-    <string name="category_transfer">Shelter في قوائم المشاركة</string>
+    <string name="category_transfer">&#x200F;Shelter في قوائم المشاركة</string>
     <string name="transfer_share_entry">«إرسال إلى الملف الشخصي للعمل / الشخصي»</string>
     <string name="transfer_share_entry_desc">يضيف Shelter إلى قائمة المشاركة في كل تطبيق. تُحفظ الملفات في مجلد Shelter في الملف الآخر (Pictures أو Movies أو Music أو Download)، ويذهب النص إلى حافظته.</string>
     <string name="transfer_link_entry">«فتح في الملف الشخصي للعمل / الشخصي»</string>
@@ -552,10 +552,12 @@
 
     <!-- Internet block, VPN status, data usage -->
     <string name="category_internet">الإنترنت لتطبيقات العمل</string>
-    <string name="net_vpn_status">VPN الآن</string>
+    <string name="net_vpn_status">&#x200F;VPN الآن</string>
     <string name="net_vpn_status_desc">الملف الشخصي: %1$s. الملف الشخصي للعمل: %2$s.</string>
     <string name="net_vpn_on">عبر VPN</string>
     <string name="net_vpn_off">بلا VPN</string>
+    <string name="net_vpn_shelter_filter">فلتر Shelter فقط، وليس VPN حقيقيًا</string>
+    <string name="net_vpn_shelter_block">حظر الإنترنت من Shelter فقط، وليس VPN حقيقيًا</string>
     <string name="net_vpn_warning">تطبيقاتك الشخصية تمر عبر VPN، أما تطبيقات العمل فلا. للملف الشخصي للعمل VPN خاص به: VPN ملفك الشخصي لا يشمله.</string>
     <string name="net_block_all">قطع الإنترنت عن الملف الشخصي للعمل كله</string>
     <string name="net_block_all_desc">لا يستطيع أي تطبيق عمل الوصول إلى الشبكة حتى توقف هذا. يفعل Shelter ذلك بالعمل كـ VPN للملف الشخصي، لذا لا يمكن جمعه مع VPN حقيقي داخل الملف الشخصي للعمل.</string>
@@ -576,7 +578,7 @@
     <string name="net_data_usage">البيانات التي استخدمتها تطبيقات العمل</string>
     <string name="net_data_usage_desc">لكل تطبيق، خلال آخر 30 يومًا.</string>
     <string name="net_data_usage_none">لم يستخدم أي تطبيق عمل أي بيانات خلال آخر 30 يومًا.</string>
-    <string name="net_data_usage_line">Wi-Fi %1$s · بيانات الجوال %2$s</string>
+    <string name="net_data_usage_line">&#x200F;Wi-Fi %1$s · بيانات الجوال %2$s</string>
 
     <!-- Overview, backup and help -->
     <string name="settings_page_tools">نظرة عامة ونسخ احتياطي ومساعدة</string>
@@ -585,7 +587,7 @@
     <string name="tools_dashboard">الملف الشخصي للعمل في لمحة</string>
     <string name="tools_dashboard_desc">التطبيقات، القفل، القيود، الشبكة والمزامنة.</string>
     <string name="dashboard_apps">التطبيقات: %1$d مثبّتة في الملف الشخصي للعمل (بما فيها تطبيقات النظام)، %2$d مجمّدة، %3$d متوقفة مؤقتًا.</string>
-    <string name="dashboard_auto_freeze">عدد التطبيقات في قائمة التجميد التلقائي: %1$d. عدد المجموعات: %2$d.</string>
+    <string name="dashboard_auto_freeze">قائمة التجميد التلقائي: %1$d من التطبيقات. المجموعات: %2$d.</string>
     <string name="dashboard_lock_unified">القفل: يستخدم الملف الشخصي للعمل قفل شاشة الهاتف.</string>
     <string name="dashboard_lock_separate">القفل: للملف الشخصي للعمل قفل خاص به.</string>
     <string name="dashboard_policies">القيود المغيّرة عن الافتراضي: %1$d. قواعد التجميد التلقائي: %2$d.</string>
@@ -596,7 +598,7 @@
     <string name="dashboard_sync_on">مزامنة لقطات الشاشة: مفعّلة.</string>
     <string name="dashboard_sync_off">مزامنة لقطات الشاشة: متوقفة.</string>
     <string name="tools_whats_new">ما الجديد في هذا الإصدار</string>
-    <string name="whats_new_text">Shelter Plus هو Shelter مع إصلاحات لهواتف Honor / MagicOS، من Essam. وفوق هذه الإصلاحات يضيف:\n\n• صفحات إعدادات للمشاركة والخصوصية والقفل والشبكة في الملف الشخصي للعمل\n• إلغاء تجميد الكل، وتحديد عدة تطبيقات، والمجموعات، والإيقاف المؤقت للتطبيقات، وصفحة لكل تطبيق مع قواعد الأذونات\n• التجميد حسب جدول، أو بعد إعادة التشغيل، أو بعد مدة محددة، أو حين تبقى الشاشة مطفأة\n• مربعات الإعدادات السريعة، واختصارات على الأيقونة، وإجراءات لـ MacroDroid أو Tasker\n• قفل لـ Shelter ولفتح تطبيقات العمل، وتمويه للأيقونة، وحماية من إلغاء التثبيت\n• «إرسال إلى الملف الشخصي للعمل / الشخصي» في قوائم المشاركة، وفتح الروابط في الملف الآخر\n• مزامنة تسجيلات الشاشة ومجلدات إضافية\n• مع Shizuku: تثبيت ملفات APK وحزم APK المقسّمة، وتجميد التطبيقات الشخصية، وتبديل لوحة مفاتيح العمل\n• قطع الإنترنت عن تطبيقات العمل، واستهلاك البيانات لكل تطبيق\n• تصدير هذه الإعدادات واستيرادها\n\nالجديد في 1.9.1-honor6:\n\n• تجميد التطبيق بعد مدة محددة من مغادرته، مع قاعدة لكل تطبيق\n• المساحة التي يستخدمها الملف الشخصي للعمل، إجمالًا ولكل تطبيق\n• اختيار التطبيقات الشخصية التي يمكنها قراءة إشعارات العمل\n• إضافة لـ MacroDroid وTasker مع أدوات اختيار، ووصفات جاهزة\n• «إعداد VPN الخاص بي في الملف الشخصي للعمل»\n• الاختصارات: اختصار لكل تطبيق محدد، وإعادة ما فقدته الشاشة الرئيسية\n• يمكن للتطبيقات الشخصية اختيار ملفات العمل؛ ونسخ مجلد شخصي إلى الملف الشخصي للعمل؛ ومزامنة مجلدات شخصية إليه\n• نسخ كل ملفات العمل إلى الخارج، أيضًا قبل حذف الملف الشخصي\n• مكوك الملفات الذي يُعدّ نفسه بنفسه\n• مربع «حذف الملف الشخصي للعمل» بتأكيد واحد\n\nالجديد في 1.9.1-honor7:\n\n• أصبح اسم التطبيق Shelter Plus\n• إصلاح: استهلاك البيانات لتطبيقات العمل، وحالة VPN، وحذف المجلدات عبر مكوك الملفات\n\nجديد: تبويب Plus\n\n• أوضاع (العمل، عطلة نهاية الأسبوع، الأطفال) تبدّل مجموعات من التطبيقات، يدويًا أو حسب جدول أو بالقواعد\n• جلسات التركيز، والحدود اليومية، ووقت النوم، وتقرير أسبوعي\n• حجر للتطبيقات التي تحتاجها لكنك لا تثق بها: الأذونات، الإنترنت فقط أثناء فتحها، التصفح المتخفي، التطبيقات المؤقتة، فحص المتتبّعات\n• حسابان، ورموز من النسخة الثانية، وإشعارات على ساعتك، وتطبيقات مكتومة، وسجل\n• فلتر للإعلانات والمتتبّعات في تطبيقات العمل مع سجل؛ وساعات إنترنت لكل تطبيق؛ وفحص VPN\n• الملفات والتطبيقات ومساعدات التثبيت، والقواعد، والروابط ووسوم NFC، وشرط لـ MacroDroid وTasker\n• الإحصاءات والإنجازات، والسمات، وأنماط القوائم، وعرض مبسّط، والبيضة التي تفقس\n• فحص الصحة، وصفحات مساعدة، وبحث في كل الإعدادات\n• تحديثات من GitHub بضغطة واحدة (فقط عندما تطلب، أو مرة يوميًا إذا فعّلت ذلك)\n• مظهر ورسومات جديدة، و12 لغة إضافية\n\nتنتقل من Shelter الأصلي؟ يحفظ تطبيق Shelter Plus Switcher قائمة تطبيقات العمل أولًا.\n\nبعد التحديث من إصدار أقدم، أعد تشغيل الهاتف مرة واحدة: حتى ذلك الحين يرفض Android الإعدادات المتعلقة بالقفل.</string>
+    <string name="whats_new_text">&#x200F;Shelter Plus هو Shelter مع إصلاحات لهواتف Honor / MagicOS، من Essam. وفوق هذه الإصلاحات يضيف:\n\n• صفحات إعدادات للمشاركة والخصوصية والقفل والشبكة في الملف الشخصي للعمل\n• إلغاء تجميد الكل، وتحديد عدة تطبيقات، والمجموعات، والإيقاف المؤقت للتطبيقات، وصفحة لكل تطبيق مع قواعد الأذونات\n• التجميد حسب جدول، أو بعد إعادة التشغيل، أو بعد مدة محددة، أو حين تبقى الشاشة مطفأة\n• مربعات الإعدادات السريعة، واختصارات على الأيقونة، وإجراءات لـ MacroDroid أو Tasker\n• قفل لـ Shelter ولفتح تطبيقات العمل، وتمويه للأيقونة، وحماية من إلغاء التثبيت\n• «إرسال إلى الملف الشخصي للعمل / الشخصي» في قوائم المشاركة، وفتح الروابط في الملف الآخر\n• مزامنة تسجيلات الشاشة ومجلدات إضافية\n• مع Shizuku: تثبيت ملفات APK وحزم APK المقسّمة، وتجميد التطبيقات الشخصية، وتبديل لوحة مفاتيح العمل\n• قطع الإنترنت عن تطبيقات العمل، واستهلاك البيانات لكل تطبيق\n• تصدير هذه الإعدادات واستيرادها\n\nالجديد في 1.9.1-honor6:\n\n• تجميد التطبيق بعد مدة محددة من مغادرته، مع قاعدة لكل تطبيق\n• المساحة التي يستخدمها الملف الشخصي للعمل، إجمالًا ولكل تطبيق\n• اختيار التطبيقات الشخصية التي يمكنها قراءة إشعارات العمل\n• إضافة لـ MacroDroid وTasker مع أدوات اختيار، ووصفات جاهزة\n• «إعداد VPN الخاص بي في الملف الشخصي للعمل»\n• الاختصارات: اختصار لكل تطبيق محدد، وإعادة ما فقدته الشاشة الرئيسية\n• يمكن للتطبيقات الشخصية اختيار ملفات العمل؛ ونسخ مجلد شخصي إلى الملف الشخصي للعمل؛ ومزامنة مجلدات شخصية إليه\n• نسخ كل ملفات العمل إلى الخارج، أيضًا قبل حذف الملف الشخصي\n• مكوك الملفات الذي يُعدّ نفسه بنفسه\n• مربع «حذف الملف الشخصي للعمل» بتأكيد واحد\n\nالجديد في 1.9.1-honor7:\n\n• أصبح اسم التطبيق Shelter Plus\n• إصلاح: استهلاك البيانات لتطبيقات العمل، وحالة VPN، وحذف المجلدات عبر مكوك الملفات\n\nجديد: تبويب Plus\n\n• أوضاع (العمل، عطلة نهاية الأسبوع، الأطفال) تبدّل مجموعات من التطبيقات، يدويًا أو حسب جدول أو بالقواعد\n• جلسات التركيز، والحدود اليومية، ووقت النوم، وتقرير أسبوعي\n• حجر للتطبيقات التي تحتاجها لكنك لا تثق بها: الأذونات، الإنترنت فقط أثناء فتحها، التصفح المتخفي، التطبيقات المؤقتة، فحص المتتبّعات\n• حسابان، ورموز من النسخة الثانية، وإشعارات على ساعتك، وتطبيقات مكتومة، وسجل\n• فلتر للإعلانات والمتتبّعات في تطبيقات العمل مع سجل؛ وساعات إنترنت لكل تطبيق؛ وفحص VPN\n• الملفات والتطبيقات ومساعدات التثبيت، والقواعد، والروابط ووسوم NFC، وشرط لـ MacroDroid وTasker\n• الإحصاءات والإنجازات، والسمات، وأنماط القوائم، وعرض مبسّط، والبيضة التي تفقس\n• فحص الصحة، وصفحات مساعدة، وبحث في كل الإعدادات\n• تحديثات من GitHub بضغطة واحدة (فقط عندما تطلب، أو مرة يوميًا إذا فعّلت ذلك)\n• مظهر ورسومات جديدة، و12 لغة إضافية\n\nتنتقل من Shelter الأصلي؟ يحفظ تطبيق Shelter Plus Switcher قائمة تطبيقات العمل أولًا.\n\nبعد التحديث من إصدار أقدم، أعد تشغيل الهاتف مرة واحدة: حتى ذلك الحين يرفض Android الإعدادات المتعلقة بالقفل.</string>
     <string name="tools_category_backup">النسخ الاحتياطي</string>
     <string name="tools_export">تصدير إعدادات Shelter</string>
     <string name="tools_export_desc">قائمة التجميد التلقائي، والمجموعات، والمفاتيح، والقيود، والأتمتة، وخيارات المزامنة، في ملف واحد. بدون تطبيقات ولا بيانات تطبيقات.</string>
@@ -691,7 +693,7 @@
     <string name="vpn_helper_pick">تطبيق VPN لديك</string>
     <string name="vpn_helper_already">(موجود بالفعل في الملف الشخصي للعمل)</string>
     <string name="vpn_helper_none">لا يوجد تطبيق VPN مثبّت في ملفك الشخصي. ثبّت واحدًا هناك أولًا، أو ثبّته مباشرة في الملف الشخصي للعمل.</string>
-    <string name="vpn_helper_clone_failed">تعذّر استنساخ «%s». استنسخه من تبويب «الرئيسية»، ثم ارجع إلى هنا.</string>
+    <string name="vpn_helper_clone_failed">تعذّر استنساخ «%s». استنسخه من تبويب «الشخصي»، ثم ارجع إلى هنا.</string>
     <string name="vpn_helper_next">«%1$s» في الملف الشخصي للعمل. بقيت خطوتان:\n\n1. افتحه هناك مرة، وسجّل الدخول واتصل. إنها نسخة منفصلة بإعداداتها الخاصة.\n\n2. اجعله VPN دائم التشغيل، ليشغّله Android وحده ولا تعمل تطبيقات العمل أبدًا من دونه.</string>
     <string name="vpn_helper_open">فتحه</string>
     <string name="vpn_helper_always_on">جعله دائم التشغيل</string>
@@ -715,7 +717,7 @@
     <string name="plugin_unfreeze_group">إلغاء تجميد مجموعة</string>
     <string name="plugin_sync_on">تشغيل مزامنة لقطات الشاشة</string>
     <string name="plugin_sync_off">إيقاف مزامنة لقطات الشاشة</string>
-    <string name="plugin_no_apps">لا يعرف Shelter تطبيقات العمل لديك بعد. افتح Shelter مرة، وانظر إلى تبويب Shelter، ثم حاول مجددًا.</string>
+    <string name="plugin_no_apps">لا يعرف Shelter تطبيقات العمل لديك بعد. افتح Shelter مرة، وانظر إلى تبويب «العمل»، ثم حاول مجددًا.</string>
     <string name="plugin_no_groups">لا توجد مجموعات بعد. أنشئ واحدة في Shelter: حدّد التطبيقات، ثم «إضافة إلى مجموعة».</string>
     <string name="plugin_unfreeze_for_good">حتى يُجمَّد مجددًا</string>
     <plurals name="plugin_unfreeze_minutes">

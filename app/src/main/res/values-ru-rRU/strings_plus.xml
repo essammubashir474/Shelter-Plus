@@ -5,7 +5,7 @@
     <!-- Plus tab -->
     <string name="fragment_plus">Plus</string>
     <string name="hub_title">Shelter Plus</string>
-    <string name="hub_status_unknown">Откройте вкладку «Shelter» один раз, чтобы подключиться к рабочему профилю.</string>
+    <string name="hub_status_unknown">Откройте вкладку «Рабочие» один раз, чтобы подключиться к рабочему профилю.</string>
     <string name="hub_status_apps">Рабочих приложений: %1$d, заморожено: %2$d</string>
     <string name="hub_status_paused">Приостановлено: %1$d</string>
     <string name="hub_status_mode">Режим: %1$s</string>
@@ -23,19 +23,19 @@
     <string name="hub_modes">Режимы</string>
     <string name="hub_modes_desc">Работа, выходные, дети: наборы приложений, которые переключаются вместе</string>
     <string name="hub_focus">Фокус и экранное время</string>
-    <string name="hub_focus_desc">Лимиты, сеансы фокусировки, время сна, отчёт за неделю</string>
+    <string name="hub_focus_desc">Лимиты времени и запусков, фокус, время сна, личные приложения</string>
     <string name="hub_dual">Два аккаунта</string>
     <string name="hub_dual_desc">Второй аккаунт WhatsApp, Telegram или в игре</string>
     <string name="hub_notifications">Уведомления</string>
-    <string name="hub_notifications_desc">На часах, заглушённые приложения, история</string>
+    <string name="hub_notifications_desc">Сводка, автоответ, проверка звонков, часы, заглушённые приложения</string>
     <string name="hub_quarantine">Карантин и конфиденциальность</string>
     <string name="hub_quarantine_desc">Отгородите приложения, которым не доверяете</string>
     <string name="hub_work_settings">Настройки рабочего профиля</string>
     <string name="hub_work_settings_desc">Обмен, конфиденциальность, блокировка, инструменты</string>
     <string name="hub_network">Сеть</string>
-    <string name="hub_network_desc">VPN, блокировка, фильтр рекламы, трафик</string>
+    <string name="hub_network_desc">VPN, фильтр рекламы, списки фильтра, SafeSearch, трафик</string>
     <string name="hub_apps">Приложения и установка</string>
-    <string name="hub_apps_desc">Восстановление, магазины приложений, приложения по умолчанию</string>
+    <string name="hub_apps_desc">Восстановление, магазины, обновления, очистка, батарея</string>
     <string name="hub_files">Файлы</string>
     <string name="hub_files_desc">Синхронизация, отправка, перенос, спасение</string>
     <string name="hub_automation">Автоматизация</string>
@@ -56,11 +56,18 @@
     <!-- Shared -->
     <string name="plus_none_chosen">Пока не выбрано</string>
     <string name="plus_and_more">и ещё %1$d</string>
-    <string name="plus_no_work_apps">В рабочем профиле пока нет приложений. Сначала клонируйте их на вкладке «Основной».</string>
+    <string name="plus_no_work_apps">В рабочем профиле пока нет приложений. Сначала клонируйте их на вкладке «Личные».</string>
     <string name="plus_work_unreachable">Shelter сейчас не может связаться с рабочим профилем. Вернитесь назад и откройте эту страницу снова.</string>
     <string name="plus_minutes_short">%1$d мин</string>
     <string name="plus_hours_short">%1$d ч</string>
     <string name="plus_hours_minutes_short">%1$d ч %2$d мин</string>
+    <string name="plus_just_now">только что</string>
+    <plurals name="plus_minutes_ago">
+        <item quantity="one">%1$d минуту назад</item>
+        <item quantity="few">%1$d минуты назад</item>
+        <item quantity="many">%1$d минут назад</item>
+        <item quantity="other">%1$d минуты назад</item>
+    </plurals>
     <string name="plus_channel">Shelter Plus</string>
     <string name="plus_notifications_needed">Уведомления отключены</string>
     <string name="plus_notifications_needed_desc">Эта функция работает через уведомление, а Shelter запрещено их показывать. Разрешите уведомления для Shelter Plus в настройках системы («О приложении», «Уведомления»).</string>
@@ -93,7 +100,7 @@
     <string name="undo_title">Shelter изменил ваши приложения</string>
     <string name="undo_frozen">Заморожено приложений: %1$d.</string>
     <string name="undo_unfrozen">Разморожено приложений: %1$d.</string>
-    <string name="undo_both">Заморожено приложений: %1$d, разморожено: %2$d.</string>
+    <string name="undo_both">Заморожено приложений: %1$d. Разморожено приложений: %2$d.</string>
     <string name="undo_action">Отменить</string>
 
     <!-- Modes -->
@@ -154,7 +161,7 @@
     <string name="quarantine_app_desc">Без камеры, микрофона, местоположения, контактов, телефона, SMS, устройств поблизости и датчиков. Без интернета в фоне. Замораживается сразу после выхода. Нажмите, чтобы выпустить из карантина.</string>
     <string name="quarantine_add">Поместить приложение в карантин</string>
     <string name="quarantine_add_desc">Запрещает его разрешения, отключает ему интернет в фоне и замораживает его, когда вы из него выходите</string>
-    <string name="quarantine_added">Приложение в карантине. Его всё ещё можно открыть на вкладке «Shelter» или по значку; пока оно на экране, у него есть интернет.\n\nДля заморозки после выхода и правила для интернета нужен «доступ к истории использования» в рабочем профиле; если его нет, Shelter попросит его на странице «Фокус».</string>
+    <string name="quarantine_added">Приложение в карантине. Его всё ещё можно открыть на вкладке «Рабочие» или по значку; пока оно на экране, у него есть интернет.\n\nДля заморозки после выхода и правила для интернета нужен «доступ к истории использования» в рабочем профиле; если его нет, Shelter попросит его на странице «Фокус».</string>
     <string name="quarantine_release">Выпустить</string>
     <string name="quarantine_release_desc">Выпустить приложение из карантина? Его разрешения снова будут запрашиваться, интернет больше не будет отключаться, и оно не будет замораживаться после выхода.</string>
     <string name="quarantine_access_desc">Без него Shelter не может определить, когда приложение на экране: приложения с ограничением «Интернет, только пока приложение открыто» останутся без сети даже во время использования, а данные приложений в режиме инкогнито не будут стираться.</string>
@@ -232,12 +239,12 @@
     <string name="trackers_stats">Аналитика и профилирование: %1$s</string>
     <string name="trackers_crash">Отчёты о сбоях: %1$s</string>
     <string name="trackers_next">Что можно сделать</string>
-    <string name="trackers_next_desc">Поместите приложение с множеством трекеров в карантин, дайте ему интернет, только пока оно открыто, или включите фильтр рекламы и трекеров на странице «Сеть».</string>
+    <string name="trackers_next_desc">Поместите приложение с множеством трекеров в карантин, дайте ему интернет, только пока оно открыто, или включите фильтр рекламы и трекеров на странице «Интернет и реклама».</string>
 
     <string name="apk_check_not_apk">Это не файл приложения Android (APK).</string>
     <string name="apk_check_app">%1$s\n%2$s, версия %3$s</string>
     <string name="apk_check_signer">Подпись (SHA-256):</string>
-    <string name="apk_check_not_installed">Этого приложения ещё нет на телефоне, поэтому сравнивать не с чем. Если можете, сверьте отпечаток выше с сайтом разработчика.</string>
+    <string name="apk_check_not_installed">Этого приложения ещё нет на телефоне, поэтому сравнивать не с чем. Если можете, сверьте этот отпечаток с сайтом разработчика.</string>
     <string name="apk_check_same_signer">Подписано тем же разработчиком, что и ваша копия.</string>
     <string name="apk_check_older">Это более старая версия, чем у вас.</string>
     <string name="apk_check_different_signer">Внимание: подписано не тем, кто подписал вашу копию. Этот файл не от того же разработчика или был изменён. Android не установит его поверх вашей копии.</string>
@@ -246,7 +253,7 @@
     <string name="disposable_removed_desc">Его срок настал. Оно было одноразовым.</string>
     <string name="disposable_frozen_title">Приложение %1$s заморожено</string>
     <string name="disposable_confirm_desc">Его срок настал. Сейчас оно заморожено. Нажмите здесь, чтобы удалить его навсегда (Android попросит подтверждения).</string>
-    <string name="disposable_frozen_desc">Его срок настал, но Android не позволил Shelter удалить его без вопроса. Удалите его на вкладке «Shelter», когда захотите.</string>
+    <string name="disposable_frozen_desc">Его срок настал, но Android не позволил Shelter удалить его без вопроса. Удалите его на вкладке «Рабочие», когда захотите.</string>
 
     <!-- Focus -->
     <string name="focus_intro">Заморозка — самое сильное «не открывай это», какое есть в Android. Эти инструменты используют её, чтобы вернуть вам ваше время.</string>
@@ -261,7 +268,7 @@
     <string name="focus_start_title">Фокус на</string>
     <string name="focus_for_minutes">%1$d мин</string>
     <string name="focus_started">Заморожено приложений: %1$d, на %2$d мин.</string>
-    <string name="focus_nothing_to_freeze">Нечего замораживать: сначала добавьте приложения в список автозаморозки (долгое нажатие на приложение на вкладке «Shelter»).</string>
+    <string name="focus_nothing_to_freeze">Нечего замораживать: сначала добавьте приложения в список автозаморозки (долгое нажатие на приложение на вкладке «Рабочие»).</string>
     <string name="focus_running_title">Идёт сеанс фокусировки</string>
     <string name="focus_running_desc">До %1$s.</string>
     <string name="focus_stop">Закончить сейчас</string>
@@ -395,9 +402,9 @@
     <string name="dual_step_clone">1. Поместите %1$s в рабочий профиль</string>
     <string name="dual_step_clone_desc">Нажмите, чтобы клонировать. Ваш личный WhatsApp останется нетронутым.</string>
     <string name="dual_step_done">1. %1$s уже в рабочем профиле</string>
-    <string name="dual_step_done_desc">Открывайте его на вкладке «Shelter» или по значку с пометкой рабочего профиля.</string>
+    <string name="dual_step_done_desc">Открывайте его на вкладке «Рабочие» или по значку с пометкой рабочего профиля.</string>
     <string name="dual_step_verify">2. Подтвердите второй номер</string>
-    <string name="dual_step_verify_desc">WhatsApp отправит код по SMS или звонком. Рабочая копия не может читать SMS, поэтому введите код сами или включите ниже «Копировать коды подтверждения», чтобы получить кнопку «Копировать».</string>
+    <string name="dual_step_verify_desc">WhatsApp отправит код по SMS или звонком. Рабочая копия не может читать SMS, поэтому введите код сами или включите на этой странице «Коды для рабочих приложений», чтобы получить кнопку «Копировать».</string>
     <string name="dual_step_notify">3. Разрешите уведомления</string>
     <string name="dual_step_notify_desc">Рабочая копия запросит уведомления при первом запуске. Если сообщения приходят с опозданием, загляните в «Уведомления», «Настройки батареи для вашего телефона».</string>
     <string name="dual_codes">Коды для рабочих приложений</string>
@@ -476,7 +483,7 @@
     <string name="battery_open_app_info">Сведения о приложении Shelter</string>
     <string name="battery_open_app_info_desc">Настройки батареи и фоновой работы Shelter</string>
     <string name="battery_open_work_apps">Рабочие приложения</string>
-    <string name="battery_open_work_apps_desc">Откройте страницу «Управление» рабочего приложения на вкладке «Shelter», затем «Системные сведения о рабочей копии»</string>
+    <string name="battery_open_work_apps_desc">Откройте страницу «Управление» рабочего приложения на вкладке «Рабочие», затем «Системные сведения о рабочей копии»</string>
 
     <!-- Lists -->
     <string name="list_banner_ok">Понятно</string>
@@ -512,7 +519,7 @@
     <string name="look_swipe_desc">Проведите влево, чтобы заморозить или разморозить, вправо — чтобы открыть</string>
     <string name="look_grey">Серые значки у замороженных приложений</string>
     <string name="look_grey_desc">Замороженные и приостановленные приложения выглядят соответственно</string>
-    <string name="look_banners">Снова показывать подсказки над списками</string>
+    <string name="look_banners">Снова показывать подсказки в списках приложений</string>
     <string name="look_banners_desc">Короткие пояснения, которые вы закрыли кнопкой «Понятно»</string>
     <string name="look_banners_done">Они снова появятся при следующем запуске Shelter.</string>
     <string name="look_lists_note">Изменения списков вступят в силу при следующем запуске Shelter.</string>
@@ -631,11 +638,11 @@
         <item quantity="many">%1$d пунктов требуют вашего внимания</item>
         <item quantity="other">%1$d пункта требуют вашего внимания</item>
     </plurals>
-    <string name="health_problems_desc">Нажмите на отмеченные строки ниже, чтобы исправить.</string>
+    <string name="health_problems_desc">Нажмите на отмеченную строку, чтобы исправить.</string>
     <string name="health_recheck">Проверить ещё раз</string>
     <string name="health_profile">Рабочий профиль</string>
     <string name="health_profile_ok">Shelter управляет рабочим профилем и может с ним связаться.</string>
-    <string name="health_profile_bad">Shelter не может связаться с рабочим профилем. Откройте вкладку «Shelter» один раз или перезагрузите телефон.</string>
+    <string name="health_profile_bad">Shelter не может связаться с рабочим профилем. Откройте вкладку «Рабочие» один раз или перезагрузите телефон.</string>
     <string name="health_restart">Перезагрузка не требуется</string>
     <string name="health_restart_desc">После обновления некоторым настройкам блокировки нужна одна перезагрузка телефона.</string>
     <string name="health_shizuku">Shizuku</string>
@@ -663,7 +670,7 @@
     </plurals>
     <string name="health_report">Как получить помощь</string>
     <string name="health_share">Поделиться отчётом о телефоне</string>
-    <string name="health_share_desc">Результаты выше, модель телефона и версия Android — для отчёта об ошибке</string>
+    <string name="health_share_desc">Эти результаты проверки, модель телефона и версия Android — для отчёта об ошибке</string>
     <string name="health_report_issue">Сообщить о проблеме на GitHub</string>
     <string name="health_report_issue_desc">Открывает новый запрос (issue) в браузере, модель телефона уже указана</string>
 
@@ -692,7 +699,7 @@
     <string name="help_screenshots_text">• «Синхронизация рабочих скриншотов» копирует скриншоты рабочих приложений в вашу галерею и буфер обмена.\n• «Отправить в рабочий / личный профиль» появляется в каждом меню «Поделиться».\n• «Перенос файлов» показывает файлы каждого профиля в приложении «Файлы» другого профиля.\n• «Файлы» (вкладка «Plus») добавляют синхронизацию папок, перенос папок и рабочие приложения в меню «Поделиться».</string>
     <string name="help_switching">Переход с оригинального Shelter</string>
     <string name="help_switching_desc">Как перейти, потеряв не больше, чем неизбежно</string>
-    <string name="help_switching_text">Оригинальный Shelter и Shelter Plus подписаны разными ключами, поэтому Android не может обновить одно приложение до другого, а рабочий профиль принадлежит приложению, которое его создало.\n\n1. В оригинальном Shelter экспортируйте список рабочих приложений, если он это умеет, или запишите их; скопируйте нужные файлы из рабочего профиля.\n2. Удалите рабочий профиль («Настройки», «Аккаунты», «Рабочий профиль», «Удалить»).\n3. Удалите оригинальный Shelter и установите Shelter Plus.\n4. Настройте Shelter Plus, затем на вкладке «Plus» в разделе «Приложения и установка» пункт «Восстановить рабочий профиль по списку» клонирует всё из вашего списка за один раз.\n\nДанные внутри старых рабочих приложений (чаты, входы в аккаунты) без root не может перенести ни одно приложение; войдите заново или воспользуйтесь резервным копированием самого приложения.</string>
+    <string name="help_switching_text">Оригинальный Shelter и Shelter Plus подписаны разными ключами, поэтому Android не может обновить одно приложение до другого, а рабочий профиль принадлежит приложению, которое его создало.\n\n1. В оригинальном Shelter экспортируйте список рабочих приложений, если он это умеет, или запишите их; скопируйте нужные файлы из рабочего профиля.\n2. Удалите рабочий профиль («Настройки», «Аккаунты», «Рабочий профиль», «Удалить»).\n3. Удалите оригинальный Shelter и установите Shelter Plus.\n4. Настройте Shelter Plus, затем на вкладке «Plus» в разделе «Приложения» пункт «Восстановить рабочий профиль по списку» клонирует всё из вашего списка за один раз.\n\nДанные внутри старых рабочих приложений (чаты, входы в аккаунты) без root не может перенести ни одно приложение; войдите заново или воспользуйтесь резервным копированием самого приложения.</string>
     <string name="help_limits">Чего Android не позволяет</string>
     <string name="help_limits_desc">Чтобы вы не искали это зря</string>
     <string name="help_limits_text">• Больше одного рабочего профиля: Android разрешает только один. Ближе всего к этому режимы.\n• SMS в рабочем профиле: никогда, начиная с Android 11. Используйте пересылку кодов.\n• Перенос приложения вместе с данными между профилями: нужен root.\n• SD-карты и USB-накопители внутри рабочего профиля: недоступно на телефоне, который принадлежит вам.\n• Приостановка всего профиля, как системным переключателем рабочих приложений: вместо этого предлагается заморозить всё.\n• Блокировка SMS или передачи файлов по USB для рабочих приложений: только на телефонах, принадлежащих компании.</string>
@@ -728,7 +735,7 @@
     <string name="netplus_category">Shelter Plus</string>
     <string name="netplus_filter">Блокировать рекламу и трекеры в рабочих приложениях</string>
     <string name="netplus_filter_desc">Список примерно из 80 000 рекламных, следящих и вредоносных доменов, до которых рабочие приложения больше не дотянутся</string>
-    <string name="netplus_filter_cutoff">Приложениям, которым вы отключили интернет (заблокированным, вне своих часов интернета или с ограничением «Интернет, только пока приложение открыто»), для полной блокировки нужен VPN Shelter. Пока хотя бы одному из них отключён интернет, фильтр приостановлен; это можно изменить ниже.</string>
+    <string name="netplus_filter_cutoff">Приложениям, которым вы отключили интернет (заблокированным, вне своих часов интернета или с ограничением «Интернет, только пока приложение открыто»), для полной блокировки нужен VPN Shelter. Пока хотя бы одному из них отключён интернет, фильтр приостановлен; это меняет переключатель «Фильтровать, даже когда у приложений отключён интернет». В детском режиме фильтр не приостанавливается никогда: тогда приложения без интернета получают более слабую блокировку, описанную у этого переключателя.</string>
     <string name="netplus_filter_confirm">Shelter становится VPN рабочего профиля, но через него проходят только DNS-запросы (имена, которые запрашивают приложения); всё остальное идёт напрямую в интернет. На имена из списка приходит ответ «такого домена нет», остальные, как и раньше, запрашиваются у DNS-сервера вашей сети.\n\nУ рабочего профиля может быть только один VPN: VPN-приложение, которым вы пользуетесь в рабочем профиле, заменяется, пока это включено. Приложения со своим зашифрованным DNS могут обойти фильтр.\n\nСписок — это hosts-список StevenBlack (лицензия MIT), встроенный в приложение.</string>
     <string name="netplus_filter_on">Включить</string>
     <string name="netplus_log_desc">Какие рабочие приложения что запрашивали и что было заблокировано</string>
@@ -754,7 +761,7 @@
     <string name="vpn_check_desc">Действительно ли рабочие приложения работают через ваш VPN?</string>
     <string name="vpn_check_active">Сейчас рабочие приложения работают через VPN.</string>
     <string name="vpn_check_inactive">Сейчас рабочие приложения не работают ни через какой VPN.</string>
-    <string name="vpn_check_no_always_on">Для рабочего профиля не задан постоянный VPN. Если вы пользуетесь там VPN, сделайте его постоянным (раздел VPN выше), чтобы он сам переподключался.</string>
+    <string name="vpn_check_no_always_on">Для рабочего профиля не задан постоянный VPN. Если вы пользуетесь там VPN, сделайте его постоянным в настройках VPN рабочего профиля, чтобы он сам переподключался.</string>
     <string name="vpn_check_shelter">Слот VPN рабочего профиля занят самим Shelter (блокировка или фильтр). VPN-приложение нельзя использовать там одновременно с этим.</string>
     <string name="vpn_check_no_lockdown">%1$s — постоянный VPN, но без блокировки соединений: пока он переподключается, рабочие приложения могут выходить в интернет без него. Включите «Блокировать соединения без VPN», чтобы закрыть эту лазейку.</string>
     <string name="vpn_check_good">%1$s — постоянный VPN с блокировкой соединений без VPN: рабочие приложения не могут выйти в интернет без него.</string>
@@ -816,10 +823,10 @@
     <string name="rules_undo">Отменить</string>
     <string name="rules_undo_switch">Предлагать отмену</string>
     <string name="rules_undo_desc">Когда правило, смена режима или встряхивание изменили ваши приложения, уведомление позволяет отменить это в течение минуты</string>
-    <string name="rules_note">Для событий, которых Shelter не видит (приход в определённое место, календарь личного профиля, NFC-метка), используйте MacroDroid или Tasker с плагином Shelter или ссылки ниже.</string>
+    <string name="rules_note">Для событий, которых Shelter не видит (приход в определённое место, календарь личного профиля, NFC-метка), используйте MacroDroid или Tasker с плагином Shelter или ссылки, которые запускают действия Shelter.</string>
     <string name="links_title">Ссылки, запускающие действия Shelter</string>
     <string name="links_desc">Для лаунчеров, NFC-меток и автоматизации: shelterplus://…</string>
-    <string name="links_text">Эти ссылки работают, когда включено «Разрешить другим приложениям управлять Shelter»:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (пустое имя: без режима)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE — имя пакета приложения, оно показано под его названием на вкладке «Shelter». NAME — название режима, MINUTES — число минут.</string>
+    <string name="links_text">Эти ссылки работают, когда включено «Разрешить другим приложениям управлять Shelter»:\n\nshelterplus://freeze-all\nshelterplus://unfreeze-all\nshelterplus://freeze-everything\nshelterplus://lock\nshelterplus://freeze/PACKAGE\nshelterplus://unfreeze/PACKAGE\nshelterplus://launch/PACKAGE\nshelterplus://mode/NAME (пустое имя: без режима)\nshelterplus://focus/MINUTES\nshelterplus://focus-end\n\nPACKAGE — имя пакета приложения, оно показано под его названием на вкладке «Рабочие». NAME — название режима, MINUTES — число минут.</string>
     <string name="nfc_entry">Записать NFC-метку</string>
     <string name="nfc_entry_desc">Коснитесь метки телефоном, чтобы заморозить, разморозить, начать фокус или сменить режим</string>
     <string-array name="nfc_actions">
@@ -895,6 +902,8 @@
     <string name="search_settings_empty">Введите слово, например «буфер обмена», «VPN» или «время сна».</string>
     <string name="search_settings_none">По запросу «%1$s» ничего не найдено.</string>
     <string name="modes_kids_locked">Включён детский режим. Переключать режимы может только владелец: откройте Shelter и разблокируйте его.</string>
+    <string name="modes_kids_locked_change">Включён детский режим. Менять режимы, правила, настройки приложений и режим по календарю или возвращать сохранённые настройки может только владелец: разблокируйте, когда Shelter попросит.</string>
+    <string name="modes_kids_owner_title">Включён детский режим: разблокируйте, чтобы изменить это</string>
     <string name="netplus_filter_paused">Сейчас приостановлен: у некоторых приложений отключён интернет, и они заблокированы полностью</string>
     <string name="netplus_soft_cutoff">Фильтровать, даже когда у приложений отключён интернет</string>
     <string name="netplus_soft_cutoff_desc">Тогда приложениям с отключённым интернетом только не дают узнавать адреса по именам, а это более слабая блокировка: они всё ещё могут достучаться до серверов по фиксированному адресу, через свой зашифрованный DNS, по имени, которое незадолго до этого запросило рабочее приложение, или через уже открытое соединение.</string>
@@ -912,4 +921,35 @@
     <string name="api_lock_refused">Блокировка Shelter не пройдена</string>
     <string name="api_docs">Все команды для приложений автоматизации</string>
     <string name="api_docs_desc">Полный список с примерами для MacroDroid, Tasker и adb (откроется GitHub)</string>
+
+    <!-- Settings redesign: section titles and short descriptions -->
+    <string name="settings_section_freezing">Заморозка и автоматизация</string>
+    <string name="settings_section_between">Между профилями</string>
+    <string name="settings_section_plus">Shelter Plus</string>
+    <string name="settings_page_automation_short">Расписания, после перезагрузки, плитки и другие приложения</string>
+    <string name="settings_page_tools_short">Что настроено, экспорт и импорт, помощь</string>
+    <string name="settings_auto_freeze_service_short">Замораживать приложения, открытые ярлыком, при блокировке экрана</string>
+    <string name="settings_dont_freeze_foreground_short">Не трогать приложения, которые ещё на экране, например плееры</string>
+    <string name="settings_screenshot_sync_short">Рабочие скриншоты попадают и в личную галерею</string>
+    <string name="settings_cross_profile_file_chooser_short">Просмотр и копирование файлов обоих профилей в приложении «Файлы»</string>
+    <string name="settings_block_contacts_searching_short">Личные приложения не могут искать рабочие контакты</string>
+    <string name="settings_shizuku_clone_short">Клонировать приложения без системного установщика (нужен Shizuku)</string>
+    <string name="settings_payment_stub_short">Позволяет выбрать рабочее приложение для бесконтактной оплаты</string>
+    <string name="settings_hold_hint">Совет: нажмите и удерживайте настройку, чтобы прочитать о ней всё.</string>
+
+    <!-- Shelter Plus 2.1: new Plus tab cards -->
+    <string name="hub_lockplus">Блокировка и пауза</string>
+    <string name="hub_lockplus_desc">Автоблокировка, надёжная рабочая блокировка, пауза, код восстановления</string>
+    <string name="hub_safety">Экстренные случаи</string>
+    <string name="hub_safety_desc">Режим границы, тревожная кнопка, защита от кражи, код принуждения</string>
+    <string name="hub_exposure">Кто может подсмотреть</string>
+    <string name="hub_exposure_desc">Шпионские программы, защита от мошенников, клавиатура и ИИ</string>
+    <string name="hub_life">Житейские помощники</string>
+    <string name="hub_life_desc">Контакты, занятость, Quick Share, приложения для водителей, семьи</string>
+    <string name="hub_power">Инструменты для опытных</string>
+    <string name="hub_power_desc">Больше правил, рабочие папки, ярлыки, настройки приложений</string>
+    <string name="hub_guide">Помощник настройки</string>
+    <!-- About > Support Shelter Plus -->
+    <string name="settings_donate_desc">Угостите меня кофе или поддерживайте проект каждый месяц</string>
+    <string name="hub_guide_desc">Настройка по целям, наборы для стран и поездок, что делает Shelter</string>
 </resources>
