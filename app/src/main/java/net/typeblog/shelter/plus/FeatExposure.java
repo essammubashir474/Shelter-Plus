@@ -1707,11 +1707,15 @@ public final class FeatExposure extends FeatureGroup {
         try {
             ApplicationInfo info = pm.getApplicationInfo(pkg, 0);
             label = pm.getApplicationLabel(info).toString();
+            if (label.isEmpty() || label.equals(pkg)) label = serviceLabel(pm, pkg, label);
             system = isSystem(info);
             noIcon = pm.getLaunchIntentForPackage(pkg) == null;
+            visible = visibleWithoutServiceQueries(pm, pkg);
         } catch (PackageManager.NameNotFoundException e) {
             // Shelter may only see apps that have a screen to open; this one has none
             visible = false;
+            String name = a11yLabel(context, pkg);
+            if (name != null) label = name;
         }
         b.putString("label", label);
         b.putBoolean("system", system);
@@ -1721,6 +1725,70 @@ public final class FeatExposure extends FeatureGroup {
         b.putBoolean("suspicious", !system && (noIcon || !visible));
         if (note != null) b.putString("note", note);
         return b;
+    }
+
+    // Shelter's manifest lists accessibility services and notification listeners in <queries>
+    // only so that such apps can be named in alerts: spyware often has no screen, and Android
+    // then hides it from other apps, which left only its package name. Those entries must not
+    // change what "visible" means. So an app counts as visible as before: it has a screen (the
+    // MAIN entry of <queries>), a VPN service, or neither of those two services (then the new
+    // entries are not why Shelter sees it). Any thread.
+    private static final int ALL_COMPONENTS = PackageManager.MATCH_DISABLED_COMPONENTS
+            | PackageManager.MATCH_DIRECT_BOOT_AWARE | PackageManager.MATCH_DIRECT_BOOT_UNAWARE;
+
+    private static boolean visibleWithoutServiceQueries(PackageManager pm, String pkg) {
+        try {
+            if (!pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).setPackage(pkg), ALL_COMPONENTS).isEmpty()) {
+                return true;
+            }
+            if (!pm.queryIntentServices(new Intent(android.net.VpnService.SERVICE_INTERFACE).setPackage(pkg),
+                    ALL_COMPONENTS).isEmpty()) {
+                return true;
+            }
+            return pm.queryIntentServices(new Intent(android.accessibilityservice.AccessibilityService.SERVICE_INTERFACE)
+                    .setPackage(pkg), ALL_COMPONENTS).isEmpty()
+                    && pm.queryIntentServices(new Intent(NotificationListenerService.SERVICE_INTERFACE)
+                    .setPackage(pkg), ALL_COMPONENTS).isEmpty();
+        } catch (RuntimeException e) {
+            return true;
+        }
+    }
+
+    // An app without a name of its own: the name of its accessibility service or notification
+    // listener, if it has one; otherwise fallback
+    private static String serviceLabel(PackageManager pm, String pkg, String fallback) {
+        try {
+            for (String action : new String[]{android.accessibilityservice.AccessibilityService.SERVICE_INTERFACE,
+                    NotificationListenerService.SERVICE_INTERFACE}) {
+                for (ResolveInfo ri : pm.queryIntentServices(new Intent(action).setPackage(pkg), ALL_COMPONENTS)) {
+                    String name = ri.loadLabel(pm).toString().trim();
+                    if (!name.isEmpty() && !name.equals(pkg)) return name;
+                }
+            }
+        } catch (RuntimeException e) {
+            // Keep the fallback
+        }
+        return fallback;
+    }
+
+    // An app Shelter cannot see at all: the name Android gives with its accessibility service,
+    // where it gives one (the app's own name, else the service's). null if none.
+    private static String a11yLabel(Context context, String pkg) {
+        try {
+            PackageManager pm = context.getPackageManager();
+            AccessibilityManager am = context.getSystemService(AccessibilityManager.class);
+            for (AccessibilityServiceInfo info : am.getInstalledAccessibilityServiceList()) {
+                ResolveInfo ri = info.getResolveInfo();
+                if (ri == null || ri.serviceInfo == null || !pkg.equals(ri.serviceInfo.packageName)) continue;
+                String name = ri.serviceInfo.applicationInfo == null ? ""
+                        : ri.serviceInfo.applicationInfo.loadLabel(pm).toString().trim();
+                if (name.isEmpty() || name.equals(pkg)) name = ri.loadLabel(pm).toString().trim();
+                if (!name.isEmpty() && !name.equals(pkg)) return name;
+            }
+        } catch (RuntimeException e) {
+            // Not known
+        }
+        return null;
     }
 
     private static ArrayList<Bundle> doors(Context context, String kind, Collection<String> packages) {
