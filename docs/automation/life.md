@@ -452,6 +452,11 @@ The assisted space blocks apps from unknown sources and screenshots or screen sh
 Installing and updating from the Play Store stays allowed, because Android's "no installing" also
 stops every update, and banking apps that cannot update stop working.
 
+Set up from the Life page, it also switches on big icons and simple view on Shelter's own screens
+(those that were off). Turning it off on the Life page switches those two back off; ones that were
+already on before the set-up stay on. After `plus.assistedOff` this happens the next time the Life
+page is opened. `plus.assistedOn` and `plus.assistedOff` themselves do not change Shelter's look.
+
 ### plus.assisted
 
 No arguments. Returns: `on` (the assisted space is set up), `missing` (its restrictions that are
