@@ -19,7 +19,7 @@
     <string name="plus_off">Desactivado</string>
     <string name="plus_n_of_m_on">%1$d de %2$d activos</string>
     <string name="plus_not_on_phone">No disponible aquí</string>
-    <string name="plus_needs_shizuku">Necesita Shizuku</string>
+    <string name="plus_needs_shizuku">Necesita Shizuku (gratis)</string>
     <string name="plus_needs_android">Necesita Android %1$s</string>
 
     <!-- Permisos que faltan -->
@@ -48,4 +48,5 @@
     </plurals>
 
     <string name="search_crumb">%1$s › %2$s</string>
+    <string name="plus_list_separator">", "</string>
 </resources>

@@ -22,8 +22,14 @@
     <!-- Daftar filter -->
     <string name="netx_lists">Daftar filter</string>
     <string name="netx_lists_choose">Pilih daftar</string>
+    <plurals name="netx_lists_summary_n">
+        <item quantity="other">%1$s. Memblokir sekitar %2$s situs.</item>
+    </plurals>
     <string name="netx_lists_none">Tidak ada daftar yang dipilih: filter hanya memblokir nama yang Anda blokir sendiri.</string>
     <string name="netx_lists_not_yet">(belum diunduh)</string>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="other">(sekitar %1$d domain)</item>
+    </plurals>
     <string name="netx_lists_update">Unduh daftar</string>
     <string name="netx_lists_update_desc">Ambil versi terbaru dari daftar yang dipilih</string>
     <string name="netx_lists_updating">Sedang mengunduh…</string>
@@ -35,6 +41,9 @@
     <string name="netx_lists_download">Unduh</string>
     <plurals name="netx_lists_download_confirm">
         <item quantity="other">Shelter mengunduh %1$d daftar dari %2$s. Hanya daftarnya yang diambil; tidak ada data tentang Anda yang dikirim.</item>
+    </plurals>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="other">Kira-kira %1$d domain.</item>
     </plurals>
     <string name="netx_lists_started">Sedang mengunduh. Shelter akan memberi tahu Anda saat daftarnya siap.</string>
     <string name="netx_lists_running">Unduhan sudah berjalan.</string>
@@ -90,6 +99,9 @@
     <string name="netx_dns_use">Pakai</string>
     <string name="netx_dns_strict">Jangan pernah kembali ke DNS tak terenkripsi</string>
     <string name="netx_dns_strict_desc">Jika server terenkripsi tidak bisa dijangkau, pencarian gagal alih-alih dikirim ke DNS jaringan Anda</string>
+    <plurals name="netx_dns_stats_n">
+        <item quantity="other">Sejak perubahan terakhir: %1$d pencarian dijawab, %2$d gagal.</item>
+    </plurals>
     <string name="netx_dns_last_error">Masalah terakhir: %1$s</string>
     <!-- Tampil setelah "HTTP 505: " pada masalah terakhir DNS terenkripsi -->
     <string name="netx_dns_error_http2">server hanya menerima HTTP/2, yang tidak bisa dipakai Shelter di sini</string>
@@ -142,7 +154,7 @@
     <string name="netx_exc_needs_lockdown">Pengecualian hanya berfungsi jika penguncian aktif. Kirim juga lockdown=true.</string>
 
     <!-- Log jaringan milik Android -->
-    <string name="netx_activity">Log jaringan tanpa mengganti VPN</string>
+    <string name="netx_activity">Log jaringan (bisa bersama VPN Anda)</string>
     <string name="netx_activity_on">Catat server yang dihubungi aplikasi kerja</string>
     <string name="netx_activity_on_desc">Log milik Android sendiri tentang nama yang dicari dan server yang dihubungi. Tidak perlu VPN, jadi aplikasi VPN Anda bisa tetap dipakai.</string>
     <string name="netx_activity_confirm">Android akan mencatat setiap nama yang dicari aplikasi kerja dan setiap server yang dihubunginya, lalu menyerahkan catatannya ke Shelter kira-kira setiap satu setengah jam. Shelter menyimpan 3.000 entri terbaru hanya di ponsel ini.\n\nSelama fitur ini aktif, Setelan Cepat profil kerja mungkin menyebut bahwa organisasi Anda bisa melihat lalu lintas jaringannya: organisasi itu adalah Anda.</string>
@@ -177,6 +189,7 @@
     <string name="netx_activity_kind_dns_none">dicari, tanpa jawaban</string>
     <string name="netx_activity_kind_connect">terhubung</string>
     <string name="netx_activity_empty">Belum ada. Android menyerahkan kelompok pertamanya dalam sekitar satu setengah jam setelah aplikasi kerja online.</string>
+    <string name="netx_activity_empty_off">Belum ada apa-apa. Pencatatan nonaktif.</string>
     <string name="netx_activity_manage">Kelola</string>
     <string name="netx_activity_clear">Hapus log</string>
     <string name="netx_activity_clear_desc">Hapus semua entri yang tersimpan</string>
@@ -186,7 +199,7 @@
     <string name="netx_see">Yang dilihat aplikasi kerja</string>
     <string name="netx_see_check">Periksa jaringan</string>
     <string name="netx_see_check_desc">VPN, server DNS, dan jaringan seperti yang dilihat aplikasi kerja dan aplikasi pribadi. Tidak ada yang dikirim ke mana pun.</string>
-    <string name="netx_see_ip">Cari alamat publik</string>
+    <string name="netx_see_ip">Lihat alamat internet Anda</string>
     <string name="netx_see_ip_desc">Alamat dan negara yang dilihat server, untuk aplikasi kerja dan aplikasi pribadi. Bertanya ke server di internet.</string>
     <string name="netx_see_ip_confirm">Shelter bertanya ke ifconfig.co (atau am.i.mullvad.net jika gagal) sekali dari profil kerja dan sekali dari sisi pribadi. Server itu melihat alamat publik Anda, seperti setiap situs web; tidak ada hal lain yang dikirim.</string>
     <string name="netx_see_ip_go">Cari</string>
@@ -236,7 +249,7 @@
     <string name="netplus_filter_short">Blokir iklan dan pelacak</string>
     <string name="netplus_filter_desc_short">Sekitar 80.000 situs iklan, pelacak, dan malware tak bisa dijangkau</string>
     <string name="netplus_soft_cutoff_short">Tetap filter saat diputus</string>
-    <string name="netplus_soft_cutoff_desc_short">Filter tetap berjalan, tetapi aplikasi terputus diblokir lebih lemah</string>
+    <string name="netplus_soft_cutoff_desc_short">Iklan tetap diblokir, tetapi aplikasi offline tidak terputus penuh</string>
     <string name="netplus_schedule_desc_short">Aplikasi pilihan offline di antara dua waktu, misalnya malam hari</string>
     <string name="netx_entry_desc_short">Hanya Wi-Fi, daftar filter, SafeSearch, DNS terenkripsi, dan lainnya</string>
     <string name="net_block_all_short">Putus internet profil kerja</string>
@@ -255,7 +268,7 @@
     <string name="netx_lead">Kontrol detail atas cara aplikasi kerja online.</string>
     <string name="netx_exc_short">Aplikasi diizinkan tanpa VPN</string>
     <string name="netx_exc_status_no_vpn">Perlu aplikasi VPN selalu aktif</string>
-    <string name="netx_exc_status_shelter">Tidak saat Shelter memakai slot VPN</string>
+    <string name="netx_exc_status_shelter">Nonaktif saat filter Shelter aktif</string>
     <string name="netx_filter_off_desc_short">Daftar filter, DNS terenkripsi, dan SafeSearch bekerja melaluinya</string>
     <string name="netx_lists_auto_desc_short">Mingguan, dan hanya di Wi-Fi atau jaringan lain tanpa kuota</string>
     <string name="netx_dns_strict_short">Jangan pakai DNS tak terenkripsi</string>
@@ -264,7 +277,7 @@
     <string name="netx_activity_on_desc_short">Log bawaan Android. Tidak perlu VPN, jadi VPN Anda tetap bisa dipakai</string>
     <string name="netx_safe_adult_desc_short">Menambahkan daftar dewasa HaGeZi ke filter</string>
     <string name="netx_see_check_desc_short">VPN, DNS, dan jaringan, seperti dilihat aplikasi kerja dan pribadi</string>
-    <string name="netx_see_ip_desc_short">Alamat yang dilihat server. Bertanya ke server di internet</string>
+    <string name="netx_see_ip_desc_short">Alamat yang dilihat situs web. Bertanya sekali ke satu situs</string>
 
     <!-- Log jaringan (milik Android) -->
     <string name="netx_activity_lead">Server mana saja yang dihubungi aplikasi kerja Anda.</string>

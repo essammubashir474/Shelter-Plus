@@ -10,6 +10,11 @@
     <string name="welcome_choose">Pilih</string>
     <string name="welcome_goal_text">Anda mendapat daftar langkah singkat. Anda bisa mengubahnya kapan saja.</string>
 
+    <!-- Pertanyaan notifikasi -->
+    <string name="welcome_notifications_title">Notifikasi</string>
+    <string name="welcome_notifications">Shelter Plus memberi tahu Anda saat aplikasi dibekukan atau butuh Anda. Izinkan notifikasi?</string>
+    <string name="welcome_notifications_allow">Izinkan</string>
+
     <!-- Kotak tujuan -->
     <string name="guide_goal_second_short">Akun kedua</string>
     <string name="guide_goal_untrusted_short">Tak tepercaya</string>

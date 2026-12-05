@@ -66,6 +66,21 @@
     </plurals>
     <string name="life_busy_permission">Shelter lee la hora de inicio y de fin de los eventos de tu calendario personal (nunca sus títulos, lugares ni personas) para mostrarlos como Ocupado dentro del perfil de trabajo. Android te pedirá que permitas el acceso al calendario.</string>
     <string name="life_busy_options">Qué copiar</string>
+    <plurals name="life_busy_options_desc_n">
+        <item quantity="one">El próximo %1$d día, sin eventos de todo el día</item>
+        <item quantity="many">Los próximos %1$d días, sin eventos de todo el día</item>
+        <item quantity="other">Los próximos %1$d días, sin eventos de todo el día</item>
+    </plurals>
+    <plurals name="life_busy_options_all_day_n">
+        <item quantity="one">El próximo %1$d día, con los eventos de todo el día</item>
+        <item quantity="many">Los próximos %1$d días, con los eventos de todo el día</item>
+        <item quantity="other">Los próximos %1$d días, con los eventos de todo el día</item>
+    </plurals>
+    <plurals name="life_busy_days_n">
+        <item quantity="one">El próximo %1$d día</item>
+        <item quantity="many">Los próximos %1$d días</item>
+        <item quantity="other">Los próximos %1$d días</item>
+    </plurals>
     <string name="life_busy_all_day_on">Incluir eventos de todo el día</string>
     <string name="life_busy_all_day_off">Dejar fuera los eventos de todo el día</string>
     <string name="life_busy_auto">Mantenerlas al día</string>
@@ -93,7 +108,7 @@
     <string name="life_qs_some_refused">Se dejaron fuera algunos elementos: Shelter solo pasa los archivos que la propia app que comparte entrega.</string>
 
     <!-- Dos números -->
-    <string name="life_two">Dos números, apps de banco y UPI</string>
+    <string name="life_two">Segundos números y apps de banco</string>
     <string name="life_two_open">Segunda cuenta de una app</string>
     <string name="life_two_open_desc">Un segundo WhatsApp, códigos por SMS, un segundo número y apps de banco que comprueban la SIM</string>
     <string name="life_number">Un segundo número</string>
@@ -102,10 +117,12 @@
     <string name="life_number_text">Android deja el teléfono y los SMS de la SIM en el perfil personal. Un perfil de trabajo no puede tener número propio, así que una segunda cuenta (WhatsApp, Telegram, Signal) necesita un segundo número de otro sitio:\n\n1. Una segunda SIM o una eSIM. La mayoría de los teléfonos admiten dos. Registra la segunda cuenta con ese número: el código llega a la app Mensajes personal, y el reenvío de códigos de Shelter (Códigos para apps de trabajo, en la página Dos cuentas) te deja copiarlo en la app de trabajo.\n\n2. Un número de una app de llamadas (un servicio de números en línea disponible donde vives) instalada en el perfil de trabajo. Recibe llamadas y mensajes por internet, así que funciona allí. Algunas apps de mensajería rechazan estos números.\n\n3. Un fijo o un número antiguo que aún tengas: elige \"Llamarme\" en lugar de SMS cuando la app te registre.\n\nWhatsApp Business también puede usar un fijo. Mantén el número activo: quien reciba ese número después podría quedarse con la cuenta.</string>
 
     <!-- Vinculación a la SIM -->
-    <string name="life_sim">Apps de banco y UPI que comprueban la SIM</string>
-    <string name="life_sim_intro">Muchas apps de UPI, de cartera y de banco vinculan tu cuenta a la SIM enviando un SMS desde el teléfono. Dentro de un perfil de trabajo, ese SMS a menudo no se puede enviar y la configuración falla.</string>
+    <string name="life_sim">Apps de banco y de pago que comprueban tu SIM</string>
+    <string name="life_sim_intro">Muchas apps de banco, de cartera y de pago (por ejemplo, las apps de UPI en la India) vinculan tu cuenta a la SIM enviando un SMS desde el teléfono. Dentro de un perfil de trabajo, ese SMS a menudo no se puede enviar y la configuración falla.</string>
     <string name="life_sim_blocked">Este teléfono no deja que el perfil de trabajo envíe ningún SMS. Deja estas apps en el perfil personal.</string>
     <string name="life_sim_none">Ninguna app del perfil de trabajo pide enviar SMS.</string>
+    <string name="life_sim_no_banks">Ninguna app de banco del perfil de trabajo comprueba la SIM</string>
+    <string name="life_sim_others">Otras apps que pueden enviar SMS</string>
     <string name="life_sim_links">Enviar sus SMS desde la app Mensajes personal</string>
     <string name="life_sim_links_desc">Los enlaces de mensajes, teléfono, mapas y correo de las apps de trabajo se abren en apps personales. Así funcionan las apps que piden a la app Mensajes que envíe su comprobación: tú pulsas enviar en la app Mensajes personal, desde la SIM.</string>
     <string name="life_sim_known">Vincula tu cuenta a la SIM por SMS</string>
@@ -126,11 +143,11 @@
     <!-- Ajustes para conductores -->
     <string name="life_driver">Trabajo por apps: ajustes para conductores</string>
     <string name="life_driver_intro">Las apps de viajes y de reparto tienen que seguir funcionando, saber dónde estás y sonar fuerte. Toca una app para ver qué puede frenar sus avisos.</string>
-    <string name="life_driver_none">Todavía no hay ninguna app de conductores o de reparto en el perfil de trabajo. Añade la tuya con Añadir una app de conductor.</string>
+    <string name="life_driver_none">Todavía no hay ninguna app de conductores o de reparto en el perfil de trabajo.</string>
     <string name="life_driver_check_desc">Comprobar qué puede frenar sus solicitudes de viajes y pedidos</string>
     <string name="life_driver_add">Añadir una app de conductor</string>
     <string name="life_driver_add_desc">Cualquier app de trabajo con la que aceptes encargos</string>
-    <string name="life_driver_warning">Algunas plataformas bloquean las cuentas que funcionan en una copia clonada o segunda de su app, o una misma cuenta en dos teléfonos. Usa cada cuenta en un solo sitio, y lee las normas de la plataforma antes de fiarte de una segunda copia.</string>
+    <string name="life_driver_warning">Algunas apps bloquean una cuenta que se usa en dos sitios. Usa cada cuenta en un solo sitio.</string>
     <string name="life_driver_awake">Ni suspendida ni en pausa</string>
     <string name="life_driver_asleep">Suspendida o en pausa: no puede recibir nada</string>
     <string name="life_driver_no_autofreeze">La automatización de Shelter nunca la suspende</string>
@@ -237,6 +254,11 @@
     <string name="life_more_tap">Toca para pedir más tiempo.</string>
     <string name="life_more_tap_page">Toca para dar más tiempo.</string>
     <string name="life_more_title">Más tiempo para %1$s</string>
+    <plurals name="life_more_minutes_n">
+        <item quantity="one">%1$d minuto más</item>
+        <item quantity="many">%1$d minutos más</item>
+        <item quantity="other">%1$d minutos más</item>
+    </plurals>
     <plurals name="life_more_opens">
         <item quantity="one">%1$d apertura más</item>
         <item quantity="many">%1$d aperturas más</item>
@@ -260,7 +282,7 @@
     <string name="life_opens_today">hoy %1$d de %2$d</string>
     <string name="life_opens_none_left">Hoy no quedan aperturas.</string>
     <string name="life_opens_add">Añadir un límite de aperturas</string>
-    <string name="life_opens_add_desc">Da a una app un número de aperturas al día, en lugar de minutos</string>
+    <string name="life_opens_add_desc">Deja que una app se abra solo unas pocas veces al día</string>
     <string name="life_opens_for">Aperturas al día para %1$s</string>
     <string name="life_opens_remove">Sin límite de aperturas</string>
     <string name="life_opens_desc">Volver antes de un minuto cuenta como la misma visita. Con una apertura de más, la app queda en pausa hasta medianoche. Necesita acceso a datos de uso, como los límites diarios.</string>
@@ -276,8 +298,8 @@
     <!-- Apps personales -->
     <string name="life_p">Apps personales (con Shizuku)</string>
     <string name="life_p_desc">Límites diarios y hora de dormir para las apps de fuera del perfil de trabajo. Shelter las pausa mediante Shizuku, igual que los temporizadores de apps del propio sistema. Las apps en pausa también vuelven mediante Shizuku: si Shizuku se detiene (tras un reinicio), siguen en pausa hasta que vuelva a funcionar.</string>
-    <string name="life_p_shizuku_missing">Shizuku no está en ejecución</string>
-    <string name="life_p_shizuku_missing_desc">Hace falta para pausar apps personales</string>
+    <string name="life_p_shizuku_missing">Inicia la app Shizuku</string>
+    <string name="life_p_shizuku_missing_desc">Shelter la necesita para pausar apps personales</string>
     <string name="life_p_shizuku_text">Shelter gestiona el perfil de trabajo, pero no tiene control sobre las apps personales. Shizuku, una app gratuita, le presta a Shelter los permisos para pausarlas. Instala Shizuku, inícialo (con Depuración inalámbrica o un PC) y vuelve aquí.</string>
     <string name="life_p_shizuku_allow">Permitir que Shelter use Shizuku</string>
     <string name="life_p_shizuku_allow_desc">Shizuku te lo pregunta una vez</string>
@@ -360,8 +382,8 @@
         <item quantity="other">%d contactos copiados</item>
     </plurals>
     <string name="life_contacts_status_none">Un segundo WhatsApp solo ve a quien tú elijas</string>
-    <string name="life_busy_status">Marca tus horas ocupadas en el trabajo</string>
-    <string name="life_qs_status">Quick Share desde apps de trabajo</string>
+    <string name="life_busy_status">Los demás ven cuándo estás ocupado</string>
+    <string name="life_qs_status">Enviar archivos a teléfonos cercanos</string>
     <plurals name="life_driver_status_n">
         <item quantity="one">%d app de conductor</item>
         <item quantity="many">%d apps de conductor</item>
@@ -375,7 +397,7 @@
     <string name="life_room_status">Si tu empresa necesita el perfil de trabajo</string>
 
     <!-- Textos de fila más cortos -->
-    <string name="life_two_open_desc_short">Un segundo WhatsApp, códigos por SMS, un segundo número</string>
+    <string name="life_two_open_desc_short">Otro WhatsApp, códigos por SMS, un número extra</string>
     <string name="life_contacts_auto_desc_short">Copia los cambios al abrir Shelter, como mucho dos veces al día</string>
     <string name="life_contacts_remove_desc_short">Borra las copias; tus contactos personales se quedan</string>
     <string name="life_busy_auto_desc_short">Copia los cambios al abrir Shelter, como mucho dos veces al día</string>

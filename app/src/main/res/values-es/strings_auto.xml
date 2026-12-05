@@ -9,7 +9,7 @@
         <item quantity="other">%d apps se suspenden solas</item>
     </plurals>
     <string name="automation_status_off">Nada se suspende solo todavía</string>
-    <string name="automation_status_api_on">MacroDroid: activado</string>
+    <string name="automation_status_api_on">Otras apps: activado</string>
     <string name="automation_category_plus_short">Más automatización</string>
     <string name="automation_screen_off_short">Suspender al apagar la pantalla</string>
     <string name="automation_api_desc_short">MacroDroid y Tasker pueden suspender, reanudar, abrir apps y bloquear</string>
@@ -35,6 +35,7 @@
     <string name="auto_access_give">Permitir</string>
 
     <!-- Reglas -->
+    <string name="auto_phone_status_partly">Necesita tu permiso</string>
     <string name="rules_lead">Cuando pasa algo, Shelter hace algo por ti.</string>
     <plurals name="rules_status_n">
         <item quantity="one">%d regla</item>
@@ -45,8 +46,8 @@
     <string name="rules_hero_add">Añadir regla</string>
     <string name="rules_undo_desc_short">Una notificación te deja deshacer lo que cambió una regla o un modo</string>
     <string name="auto_rules">Reglas</string>
-    <string name="auto_rules_open">Reglas</string>
-    <string name="auto_rules_open_desc">Cuando se abre una app, en otro país, con varias condiciones...</string>
+    <string name="auto_rules_open">Abrir Reglas</string>
+    <string name="auto_rules_open_desc">Haz algo cuando se abre una app, cuando viajas y más</string>
     <string name="auto_rules_tap_hint">Toca una regla para pausarla, añadir condiciones (\"solo si...\"), compartirla o eliminarla.</string>
     <string name="auto_rules_note">Para lugares (llegar a casa, salir del trabajo), Shelter necesitaría tu ubicación todo el tiempo, así que eso lo deja a las reglas de Wi-Fi, o a MacroDroid o Tasker con el plugin de Shelter. Las reglas sobre apps necesitan acceso a datos de uso en el perfil de trabajo; las reglas sobre la red móvil no necesitan ningún permiso.</string>
     <string name="auto_rule_app_open">se abre una app de trabajo...</string>
@@ -132,6 +133,11 @@
     <string name="auto_folders">Carpetas de trabajo</string>
     <string name="auto_folders_desc">Una carpeta de apps de trabajo en tu pantalla de inicio, para apps de pantalla de inicio sin pestaña de trabajo. Al tocar una app, se reanuda y se abre.</string>
     <string name="auto_folder_all">Todas las apps de trabajo</string>
+    <plurals name="auto_folder_all_desc_n">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d apps</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
     <plurals name="auto_folder_count">
         <item quantity="one">%d app</item>
         <item quantity="many">%d apps</item>
@@ -183,11 +189,11 @@
 
     <!-- Modos que cambian el teléfono -->
     <string name="auto_phone">Modos que cambian el teléfono</string>
-    <string name="auto_phone_desc">Un modo también puede ajustar el timbre, No molestar, el brillo y el volumen multimedia. Elígelos en Modos: toca un modo y luego \"Ajustes del teléfono\". Cambian cuando cambias de modo en Shelter (también en la pestaña Plus) o desde una app de automatización (Automatizar esta página, en el menú). Un cambio hecho por un horario, una regla, un ajuste rápido u otra app también los cambia, mientras \"Sincronizar capturas del trabajo\" esté activado (lleva el aviso desde el perfil de trabajo).</string>
+    <string name="auto_phone_desc">Un modo también puede ajustar el timbre, No molestar, el brillo y el volumen multimedia. Elígelos en Modos: toca un modo y luego \"Ajustes del teléfono\". Cambian cuando cambias de modo en Shelter (también en la pestaña Plus) o desde una app de automatización (Automatizar esta página, en el menú). Un cambio hecho por un horario, una regla, un ajuste rápido u otra app también los cambia, mientras \"Copiar capturas del trabajo\" esté activado (lleva el aviso desde el perfil de trabajo).</string>
     <string name="auto_phone_dnd">Acceso a No molestar</string>
-    <string name="auto_phone_dnd_needed">Necesario para No molestar y el modo silencio. Toca para permitírselo a Shelter.</string>
+    <string name="auto_phone_dnd_needed">Permite que un modo active No molestar o silencie el teléfono. Toca para permitirlo</string>
     <string name="auto_phone_write">Modificar ajustes del sistema</string>
-    <string name="auto_phone_write_needed">Necesario para el brillo. Toca para permitírselo a Shelter.</string>
+    <string name="auto_phone_write_needed">Permite que un modo cambie el brillo de la pantalla. Toca para permitirlo</string>
     <string name="auto_phone_modes">Abrir Modos</string>
     <string name="auto_phone_modes_desc">Elige qué cambia cada modo</string>
     <string name="auto_phone_dnd_ask">Para cambiar No molestar o silenciar el teléfono, Android te pide que des permiso a Shelter una vez. En la siguiente pantalla, elige Shelter y permítelo.</string>
@@ -254,7 +260,7 @@
     <string name="auto_cfg_title">Ajustes de la app</string>
     <string name="auto_cfg_intro">Los ajustes que ofrece %1$s. Un cambio se aplica la próxima vez que la app lee sus ajustes, a menudo cuando se vuelve a abrir.</string>
     <string name="auto_cfg_mode_intro">Lo que el modo \"%2$s\" cambia en %1$s mientras está activo. Cuando el modo termina, los ajustes vuelven a como estaban.</string>
-    <string name="auto_cfg_lead">Ajustes que %1$s deja configurar a Shelter.</string>
+    <string name="auto_cfg_lead">Ajustes de %1$s que Shelter puede cambiar por ti.</string>
     <string name="auto_cfg_mode_lead">Ajustes de %1$s que cambia el modo \"%2$s\".</string>
     <plurals name="auto_cfg_status_n">
         <item quantity="one">%d ajuste configurado</item>
@@ -262,8 +268,9 @@
         <item quantity="other">%d ajustes configurados</item>
     </plurals>
     <string name="auto_cfg_status_none">Aún no hay nada configurado</string>
+    <string name="auto_cfg_status_empty">No hay ajustes que cambiar</string>
     <string name="auto_cfg_filter_active">Un modo está cambiando algunos de estos ahora mismo; vuelven a su valor cuando termina.</string>
-    <string name="auto_cfg_empty">Esta app no declara ningún ajuste.</string>
+    <string name="auto_cfg_empty">Esta app no tiene ajustes que Shelter pueda cambiar.</string>
     <string name="auto_cfg_quick">Configuración rápida</string>
     <string name="auto_cfg_safer">Navegación más segura</string>
     <string name="auto_cfg_safer_desc">Incógnito desactivado, SafeSearch y el modo restringido de YouTube activados, sitios para adultos filtrados (lo que ofrezca la app)</string>
@@ -277,6 +284,11 @@
     <string name="auto_cfg_paste">Pegar desde texto</string>
     <string name="auto_cfg_paste_desc">Sustituye estos ajustes por los que copiaste</string>
     <string name="auto_cfg_paste_none">Primero copia unos ajustes como texto (tienen este aspecto: {\"name\": value}).</string>
+    <plurals name="auto_cfg_paste_confirm_n">
+        <item quantity="one">¿Sustituir este ajuste de %2$s por el que copiaste?</item>
+        <item quantity="many">¿Sustituir estos ajustes de %2$s por los %1$d que copiaste?</item>
+        <item quantity="other">¿Sustituir estos ajustes de %2$s por los %1$d que copiaste?</item>
+    </plurals>
     <string name="auto_cfg_clear">Borrar todo</string>
     <string name="auto_cfg_clear_desc">Volver a los valores predeterminados de la app</string>
     <string name="auto_cfg_clear_confirm">¿Borrar todos los ajustes que Shelter configuró para %1$s?</string>
@@ -311,7 +323,7 @@
     <string name="auto_powers_desc">Da uno de los poderes de Shelter a una app dentro del perfil de trabajo: por ejemplo, deja que Hail o App Manager suspendan apps, o que una app de VPN instale su certificado. Así la app puede usar ese poder por su cuenta, sin preguntar.</string>
     <string name="auto_powers_old">Necesita Android 8 o posterior.</string>
     <string name="auto_powers_give">Dar un poder a una app</string>
-    <string name="auto_powers_give_desc">Elige una app de trabajo y luego lo que puede hacer</string>
+    <string name="auto_powers_give_desc">Deja que una app de trabajo suspenda apps o cambie ajustes por sí sola</string>
     <string name="auto_powers_for">Lo que puede hacer %1$s</string>
     <string name="auto_powers_confirm_title">¿Dar estos poderes a %1$s?</string>
     <string name="auto_powers_confirm">%1$s podrá hacer esto en el perfil de trabajo sin preguntarte:\n%2$s\n\nDa poderes solo a apps de confianza. Puedes quitárselos aquí cuando quieras.</string>
@@ -338,7 +350,22 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">Importar</string>
     <string name="auto_share_not_code">Eso no es un código de configuración de Shelter. Los códigos empiezan por SHELTER-SETUP:1:</string>
+    <plurals name="auto_share_is_mode_n">
+        <item quantity="one">Un modo llamado \"%1$s\" con %2$d app. La app solo se añade si la tienes en tu perfil de trabajo.</item>
+        <item quantity="many">Un modo llamado \"%1$s\" con %2$d apps. Solo se añaden las apps que tienes en tu perfil de trabajo.</item>
+        <item quantity="other">Un modo llamado \"%1$s\" con %2$d apps. Solo se añaden las apps que tienes en tu perfil de trabajo.</item>
+    </plurals>
+    <plurals name="auto_share_is_folder_n">
+        <item quantity="one">Una carpeta de trabajo llamada \"%1$s\" con %2$d app.</item>
+        <item quantity="many">Una carpeta de trabajo llamada \"%1$s\" con %2$d apps.</item>
+        <item quantity="other">Una carpeta de trabajo llamada \"%1$s\" con %2$d apps.</item>
+    </plurals>
     <string name="auto_share_is_rule">Una regla. Se añade en pausa: revísala en Reglas y actívala.</string>
+    <plurals name="auto_share_done_mode_n">
+        <item quantity="one">Se añadió el modo \"%1$s\" con %2$d de %3$d app.</item>
+        <item quantity="many">Se añadió el modo \"%1$s\" con %2$d de sus %3$d apps.</item>
+        <item quantity="other">Se añadió el modo \"%1$s\" con %2$d de sus %3$d apps.</item>
+    </plurals>
     <string name="auto_share_done_rule">Se añadió la regla, en pausa. Abre Reglas para revisarla y activarla.</string>
     <string name="auto_share_done_folder">Se añadió la carpeta. Ponla en la pantalla de inicio desde Carpetas de trabajo.</string>
     <string name="auto_share_code_desc">Escanéalo con la cámara de un teléfono, o envía o copia el código.</string>

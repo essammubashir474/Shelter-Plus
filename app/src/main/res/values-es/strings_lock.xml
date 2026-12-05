@@ -29,8 +29,9 @@
     <string name="lockplus_keep_separate">Mantener siempre un bloqueo de trabajo aparte</string>
     <string name="lockplus_keep_separate_desc">El perfil de trabajo no puede volver a \"un solo bloqueo\" con el teléfono. Se activa solo cuando usas el bloqueo automático o un bloqueo más fuerte, porque si no Android también los aplicaría al bloqueo del teléfono.</string>
     <string name="lockplus_keep_separate_desc_short">Las apps de trabajo no pueden volver al bloqueo del teléfono</string>
-    <string name="lockplus_lock_now">Bloquear el perfil de trabajo ahora</string>
+    <string name="lockplus_lock_now">Bloquear las apps de trabajo ahora</string>
     <string name="lockplus_lock_now_desc">Las apps de trabajo vuelven a pedir el PIN de trabajo. El teléfono sigue desbloqueado.</string>
+    <string name="lockplus_lock_now_needs_pin">Primero necesita un PIN de trabajo</string>
     <string name="lockplus_locked">Perfil de trabajo bloqueado</string>
     <string name="lockplus_need_own_title">El perfil de trabajo necesita su propio bloqueo</string>
     <string name="lockplus_need_own_text">Esto solo funciona si el perfil de trabajo tiene su propio bloqueo. Con \"un solo bloqueo\", Android lo aplicaría a la pantalla de bloqueo del teléfono (por ejemplo, bloquearía todo el teléfono). ¿Poner antes un bloqueo de trabajo?</string>
@@ -85,7 +86,7 @@
     <string name="lockplus_strength_too_weak">Tu PIN de trabajo es más débil que esto. Cámbialo en Bloqueo de trabajo propio.</string>
     <string name="lockplus_strength_change_now">Tu PIN de trabajo actual es más débil que esto. Android solo pide uno nuevo cuando se cambia. ¿Cambiarlo ahora?</string>
     <string name="lockplus_strength_change_yes">Cambiarlo</string>
-    <string name="lockplus_pin_hours">Pedir el PIN al menos cada…</string>
+    <string name="lockplus_pin_hours">Cada cuánto pedir el PIN de trabajo</string>
     <string name="lockplus_pin_hours_default">72 horas (valor predeterminado de Android)</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="one">%1$d hora, aunque se use la huella o la cara</item>
@@ -101,14 +102,14 @@
     <string name="lockplus_shizuku_off_desc_short">Inícialo en la app Shizuku y vuelve</string>
     <string name="lockplus_shizuku_allow">Permitir que Shelter use Shizuku</string>
     <string name="lockplus_shizuku_allow_desc">Shizuku te lo pregunta una vez</string>
-    <string name="lockplus_pause_now">Pausar el perfil de trabajo ahora</string>
+    <string name="lockplus_pause_now">Pausar las apps de trabajo ahora</string>
     <string name="lockplus_pause_now_desc">Como el interruptor \"Apps de trabajo\" del sistema: las apps de trabajo se detienen y no envían notificaciones</string>
     <string name="lockplus_pause_now_desc_short">Las apps de trabajo se detienen y no envían notificaciones</string>
     <string name="lockplus_pause_confirm">Las apps de trabajo se detienen y no envían nada hasta que se reactive el perfil de trabajo; si tiene su propio bloqueo, sus archivos siguen sellados hasta que se escriba el PIN de trabajo. Shelter se cierra, porque no puede conectar con el perfil de trabajo mientras está en pausa.</string>
     <string name="lockplus_pause_yes">Pausar</string>
-    <string name="lockplus_pause_at">Pausar cada día a las</string>
-    <string name="lockplus_resume_at">Reactivar cada día a las</string>
-    <string name="lockplus_daily_at">Cada día a las %1$s</string>
+    <string name="lockplus_pause_at">Pausar cada día</string>
+    <string name="lockplus_resume_at">Reactivar cada día</string>
+    <string name="lockplus_daily_at">A las %1$s</string>
     <string name="lockplus_schedule_set">Elegir una hora</string>
     <string name="lockplus_schedule_needs_shizuku">Guardado. Solo funciona mientras Shizuku está en ejecución y Shelter puede usarlo; si no, Shelter muestra una notificación a esa hora.</string>
     <string name="lockplus_resume_at_note">Guardado. Si el perfil de trabajo tiene su propio bloqueo, Android pide el PIN de trabajo a esa hora antes de reactivarlo.</string>
@@ -116,6 +117,7 @@
     <string name="lockplus_pause_status_none">Sin pausa diaria</string>
     <string name="lockplus_pause_status_resume">Se reactiva a las %1$s</string>
 
+    <string name="lockplus_pause_status_at">Se pausa cada día a las %1$s</string>
     <string name="lockplus_section_recovery">Código de recuperación</string>
     <string name="lockplus_rec_status_none">Sin configurar</string>
     <string name="lockplus_rec_status_waiting">Esperando tu PIN de trabajo</string>
@@ -175,6 +177,11 @@
     <string name="lockplus_rec_err_short">El PIN nuevo necesita al menos 4 caracteres.</string>
     <string name="lockplus_rec_err_format">Un código de recuperación tiene 20 letras y cifras.</string>
     <string name="lockplus_rec_err_wrong">Este no es el código de recuperación correcto.</string>
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="one">Demasiados códigos incorrectos. Vuelve a intentarlo en %1$d segundo.</item>
+        <item quantity="many">Demasiados códigos incorrectos. Vuelve a intentarlo en %1$d segundos.</item>
+        <item quantity="other">Demasiados códigos incorrectos. Vuelve a intentarlo en %1$d segundos.</item>
+    </plurals>
     <string name="lockplus_rec_err_none">No hay ningún código de recuperación configurado en este perfil de trabajo.</string>
     <string name="lockplus_rec_err_inactive">El código de recuperación nunca se activó: no se escribió el PIN de trabajo después de crearlo. No se puede usar.</string>
     <string name="lockplus_rec_err_rejected">Android no aceptó el PIN nuevo.</string>
@@ -212,14 +219,15 @@
     <string name="lockplus_bio_action_shelter">Volver a permitir la huella</string>
     <string name="lockplus_bio_action_worklock">Abrir ajustes del bloqueo de trabajo</string>
 
-    <string name="lockplus_section_admin">Mensajes del administrador</string>
+    <string name="lockplus_section_admin">Mensaje cuando algo está bloqueado</string>
     <string name="lockplus_support">Explicar acciones bloqueadas</string>
     <string name="lockplus_support_desc">Cuando un interruptor de Shelter bloquea algo, Android dice: \"%1$s\"</string>
-    <string name="lockplus_support_edit">Cambiar la explicación</string>
-    <string name="lockplus_support_edit_desc">Tu propio texto corto, de hasta 200 caracteres. Déjalo vacío para usar el de Shelter.</string>
-    <string name="lockplus_support_edit_desc_short">Tu propio texto corto, o vacío para usar el de Shelter</string>
+    <string name="lockplus_support_desc_short">Android muestra tu mensaje cuando Shelter bloquea algo</string>
+    <string name="lockplus_support_edit">Cambiar el mensaje</string>
+    <string name="lockplus_support_edit_desc">Escribe tu propio mensaje, de hasta 200 caracteres. Déjalo vacío para usar el habitual.</string>
+    <string name="lockplus_support_edit_desc_short">Escribe tu mensaje o déjalo vacío para usar el habitual</string>
     <string name="lockplus_support_edit_hint">Por ejemplo: Desactivado a propósito, mira Shelter</string>
-    <string name="lockplus_support_short_default">Desactivado en Shelter Plus. Tú gestionas este perfil de trabajo: abre Shelter para cambiarlo.</string>
+    <string name="lockplus_support_short_default">Desactivado en Shelter. Abre Shelter para cambiarlo.</string>
     <string name="lockplus_support_long_default">Este perfil de trabajo lo gestiona Shelter Plus, una app que tú instalaste y controlas. Nadie más lo gestiona. Los mensajes que mencionan a tu \"administrador\" o al \"departamento de TI\" se refieren a un interruptor que tú activaste en Shelter.</string>
 
     <!-- ==== "Automatizar esta página" ==== -->

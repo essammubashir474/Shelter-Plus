@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">Balasan berfungsi pada salinan di profil pribadi. Aktifkan juga \"Tampilkan notifikasi kerja di profil pribadi\".</string>
     <string name="fn_car">Android Auto dan jam tangan</string>
     <string name="fn_car_desc">Apa yang berfungsi di mana</string>
-    <string name="fn_car_explain">Jam tangan pintar (Wear OS, Galaxy Watch, sebagian besar jam kebugaran) menampilkan salinannya beserta tombol Balas.\n\nAndroid Auto membacakannya dan memungkinkan Anda membalas dengan suara. Android Auto hanya menampilkan pesan dari aplikasi yang dipasang dari Play Store, jadi untuk Shelter Plus aktifkan \"Sumber tidak dikenal\" di setelan developer Android Auto (ketuk nomor versinya sepuluh kali untuk memunculkannya).\n\nBalasan Anda dikirim lewat tombol Balas milik aplikasi kerja, dan hanya selama kedua profil terhubung (\"Sinkronkan Screenshot Kerja\").</string>
+    <string name="fn_car_explain">Jam tangan pintar (Wear OS, Galaxy Watch, sebagian besar jam kebugaran) menampilkan salinannya beserta tombol Balas.\n\nAndroid Auto membacakannya dan memungkinkan Anda membalas dengan suara. Android Auto hanya menampilkan pesan dari aplikasi yang dipasang dari Play Store, jadi untuk Shelter Plus aktifkan \"Sumber tidak dikenal\" di setelan developer Android Auto (ketuk nomor versinya sepuluh kali untuk memunculkannya).\n\nBalasan Anda dikirim lewat tombol Balas milik aplikasi kerja, dan hanya selama kedua profil terhubung (\"Salin screenshot kerja\").</string>
     <string name="fn_reply_me">Anda</string>
     <string name="fn_reply_label">Balas</string>
     <string name="fn_reply_read">Tandai sudah dibaca</string>
@@ -57,6 +57,7 @@
     <string name="fn_away">Balasan di luar jam kerja</string>
     <string name="fn_away_on">Balas chat kerja otomatis</string>
     <string name="fn_away_on_hours">Di luar jam kerja (%1$s), chat di aplikasi yang dipilih mendapat balasan Anda satu kali.</string>
+    <string name="fn_away_on_hours_short">Di luar jam kerja, chat di aplikasi pilihan dibalas sekali</string>
     <string name="fn_away_on_always">Anda sedang pergi: chat di aplikasi yang dipilih mendapat balasan Anda satu kali, kapan pun.</string>
     <string name="fn_away_text">Balasan Anda</string>
     <string name="fn_away_text_hint">Saya sudah selesai kerja dan akan membalas besok.</string>
@@ -81,6 +82,7 @@
     <plurals name="fn_away_log_today">
         <item quantity="other">%d balasan terkirim hari ini. Ketuk untuk melihat yang terakhir.</item>
     </plurals>
+    <string name="fn_away_log_none_today">Belum ada yang dikirim hari ini. Ketuk untuk melihat yang terakhir.</string>
     <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
     <string name="fn_away_log_empty">Belum ada balasan terkirim.</string>
     <string name="fn_away_desc">Berfungsi dengan aplikasi yang notifikasinya punya tombol Balas (WhatsApp, Telegram, Signal, Teams, Slack, dan sebagian besar aplikasi chat). Tidak ada yang dikirim selama jam kerja Anda.</string>
@@ -97,7 +99,7 @@
     </plurals>
     <string name="fn_call_bad">Masalah</string>
     <string name="fn_call_warn">Perlu dilihat</string>
-    <string name="fn_call_ok">Baik</string>
+    <string name="fn_call_ok">Semua baik</string>
     <string name="fn_call_info">Perlu diketahui</string>
     <string name="fn_call_more">Lainnya</string>
     <string name="fn_call_again">Periksa lagi</string>
@@ -126,7 +128,7 @@
     <string name="fn_chk_fsi_bad">Tidak bisa menampilkan layar panggilan</string>
     <string name="fn_chk_fsi_bad_desc">Panggilan hanya tampil sebagai notifikasi kecil. Ketuk untuk mengizinkan notifikasi layar penuh untuk aplikasi ini.</string>
     <string name="fn_chk_fsi_none">Tidak meminta layar panggilan</string>
-    <string name="fn_chk_fsi_none_desc">Aplikasi ini menampilkan panggilan dengan caranya sendiri.</string>
+    <string name="fn_chk_fsi_none_desc">Aplikasi ini menampilkan panggilan dengan caranya sendiri</string>
     <string name="fn_chk_channel_never">Belum ada panggilan yang terlihat</string>
     <string name="fn_chk_channel_never_desc">Minta seseorang menelepon Anda lewat aplikasi ini, lalu periksa lagi: dengan begitu Shelter bisa melihat cara panggilannya masuk.</string>
     <string name="fn_chk_channel_seen">Ada panggilan yang terlihat</string>
@@ -140,8 +142,8 @@
     <string name="fn_chk_background_bad">Dibatasi di latar belakang</string>
     <string name="fn_chk_background_bad_desc">Android menghentikannya saat tidak tampil di layar, jadi panggilan tidak masuk. Ketuk untuk mencabut pembatasan.</string>
     <string name="fn_chk_battery_ok">Baterai tidak dioptimalkan</string>
-    <string name="fn_chk_battery_warn">Baterai dioptimalkan</string>
-    <string name="fn_chk_battery_warn_desc">Panggilan bisa terlambat masuk saat ponsel tidur. Ketuk, cari aplikasinya di daftar profil kerja, lalu pilih \"Jangan optimalkan\".</string>
+    <string name="fn_chk_battery_warn">Penghematan baterai bisa menunda panggilan</string>
+    <string name="fn_chk_battery_warn_desc">Ketuk, cari aplikasinya, lalu pilih \"Jangan optimalkan\". Jika tidak, panggilan bisa terlambat masuk saat ponsel tidur.</string>
     <string name="fn_chk_overlay_ok">Boleh tampil di atas aplikasi lain</string>
     <string name="fn_chk_overlay_warn">Tidak boleh tampil di atas aplikasi lain</string>
     <string name="fn_chk_overlay_warn_desc">Beberapa aplikasi pesan memerlukan ini untuk menampilkan layar panggilannya. Ketuk untuk mengizinkannya.</string>
@@ -152,8 +154,8 @@
     <string name="fn_chk_dnd_ok">Jangan Ganggu nonaktif</string>
     <string name="fn_chk_dnd_on">Jangan Ganggu aktif</string>
     <string name="fn_chk_dnd_on_desc">Panggilan dari aplikasi kerja mungkin tetap senyap kecuali aplikasinya diizinkan menembus. Ketuk untuk setelannya.</string>
-    <string name="fn_chk_maker">Aturan baterai %1$s</string>
-    <string name="fn_chk_maker_desc">Produsen ponsel menambahkan aturan baterai sendiri yang tidak bisa dilaporkan Android. Ketuk untuk melihat langkah bagi ponsel Anda.</string>
+    <string name="fn_chk_maker">Aturan baterai tambahan di ponsel %1$s</string>
+    <string name="fn_chk_maker_desc">Ketuk untuk melihat langkah bagi ponsel Anda. Aturan ini bisa menghentikan panggilan, dan Android tidak bisa melihatnya.</string>
 
     <!-- Suara kerja -->
     <string name="fn_sound">Suara kerja</string>
@@ -203,7 +205,7 @@
         <item quantity="other">%d nama atau kata</item>
     </plurals>
     <string name="fn_digest_on_short">Kirim sekaligus</string>
-    <string name="fn_digest_on_desc_short">Disimpan dulu, lalu dikirim bersama pukul %1$s</string>
+    <string name="fn_digest_on_desc_short">Ditahan dulu, lalu ditampilkan bersama pukul %1$s</string>
     <string name="fn_digest_silent_desc_short">Agar notifikasinya tetap diam sampai dikirim bersama</string>
     <string name="fn_away_groups_desc_short">Nonaktif: hanya chat dengan satu orang yang mendapat balasan</string>
     <string name="fn_media_on_short">Musik kerja di pemutar pribadi</string>
@@ -218,5 +220,8 @@
     </plurals>
     <plurals name="fn_call_status_ok_n">
         <item quantity="other">%d pemeriksaan lolos</item>
+    </plurals>
+    <plurals name="fn_call_info_n">
+        <item quantity="other">%d hal yang perlu diketahui</item>
     </plurals>
 </resources>
