@@ -309,7 +309,26 @@ public final class FeatNotify extends FeatureGroup {
         } else if (v instanceof ArrayList) {
             for (Object o : (ArrayList<?>) v) if (o != null && !String.valueOf(o).trim().isEmpty()) out.add(String.valueOf(o).trim());
         } else if (v != null) {
-            for (String s : String.valueOf(v).split("[,;\\n]+")) if (!s.trim().isEmpty()) out.add(s.trim());
+            out.addAll(splitList(String.valueOf(v)));
+        }
+        return out;
+    }
+
+    // Commas, semicolons and new lines as people type them: also the Arabic comma and semicolon
+    // (U+060C, U+061B), and the Chinese / Japanese commas and semicolon (U+FF0C, U+3001, U+FF1B)
+    private static final Pattern LIST_SEPARATORS = Pattern.compile("[,;\\n،؛，、；]+");
+
+    // Spaces around a part, the wide space of Chinese and Japanese (U+3000) and the no-break space
+    // included
+    private static final Pattern LIST_EDGES = Pattern.compile("^[\\s　 ]+|[\\s　 ]+$");
+
+    // "Anna، Bob，Carl、Dina" -> Anna, Bob, Carl, Dina (trimmed, empty parts left out)
+    static List<String> splitList(String text) {
+        List<String> out = new ArrayList<>();
+        if (text == null) return out;
+        for (String s : LIST_SEPARATORS.split(text)) {
+            String part = LIST_EDGES.matcher(s).replaceAll("");
+            if (!part.isEmpty()) out.add(part);
         }
         return out;
     }
