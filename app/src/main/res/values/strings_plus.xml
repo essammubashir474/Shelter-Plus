@@ -450,7 +450,7 @@
     <string name="notif_access_give">Give Shelter notification access in the work profile</string>
     <string name="notif_access_desc">With Shizuku running, Shelter does it itself</string>
     <string name="notif_access_explain">On the next screen, switch on \"Shelter Plus: work notifications\" (the one with the work badge).</string>
-    <string name="notif_watch">On your watch</string>
+    <string name="notif_watch">On your watch and car</string>
     <string name="notif_relay">Show work notifications in the personal profile</string>
     <string name="notif_relay_desc">Watch apps, car apps and other readers of the personal profile then see them too. Tapping one opens the work app.</string>
     <string name="notif_relay_needs_sync">This uses the connection between the two profiles that \"Sync Work Screenshots\" keeps open. Switch that on too (Settings), or nothing is passed over.</string>

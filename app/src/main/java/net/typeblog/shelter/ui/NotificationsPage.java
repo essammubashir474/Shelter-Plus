@@ -60,7 +60,8 @@ public class NotificationsPage extends PlusPage {
     // The search in the history; kept in the arguments of the history's own screen
     private static final String ARG_SEARCH = "notif_search";
     // How many history entries the page itself shows; the history's own screen shows them all
-    private static final int HISTORY_ON_PAGE = 5, HISTORY_MAX = 60;
+    // (the work profile keeps the last 200: WorkNotificationService.HISTORY_MAX)
+    private static final int HISTORY_ON_PAGE = 5, HISTORY_MAX = 200;
 
     private String mSearch = null;
 
@@ -205,7 +206,8 @@ public class NotificationsPage extends PlusPage {
             JSONArray items = new JSONArray(n.getString("items", "[]"));
             mHistorySaved = items.length();
             DateFormat df = clockFormat(requireContext(), "yMd", false);
-            for (int i = 0; i < items.length() && found < HISTORY_MAX; i++) {
+            // Every match is counted (for "Show all (N)"); rows stop at the limit
+            for (int i = 0; i < items.length(); i++) {
                 JSONObject o = items.getJSONObject(i);
                 String title = o.optString("t"), body = o.optString("b"), label = o.optString("l");
                 if (!mSearch.isEmpty()) {
@@ -373,7 +375,7 @@ public class NotificationsPage extends PlusPage {
             for (int i = 0; i < names.length; i++) names[i] = labelOf(apps, pkgs.get(i));
             chooseOne(getString(R.string.fn_digest_silent), names, -1, which -> openWorkAppNotifications(pkgs.get(which)));
         });
-        item(cat, getString(R.string.fn_digest_times), timesText, R.drawable.ic_p_bedtime,
+        item(cat, getString(R.string.fn_digest_times), timesText, R.drawable.ic_p_schedule,
                 () -> editDigestTimes(minutes == null ? new int[0] : minutes));
         int held = s.getInt("digestHeld");
         if (held > 0) {
@@ -473,8 +475,13 @@ public class NotificationsPage extends PlusPage {
         // The groups toggle below saves without rebuilding the page, so the confirmation reads
         // its current state rather than the status loaded with the page
         CheckBoxPreference[] groupsPref = new CheckBoxPreference[1];
-        toggle(cat, getString(R.string.fn_away_on), always ? getString(R.string.fn_away_on_always)
-                : getString(R.string.fn_away_on_hours, hours), R.drawable.ic_p_sms, s.getBoolean("awayOn"), value -> {
+        // The hours are on the "Work hours" row below: the switch says it short, where this
+        // language has the short text (the long one, with the hours, stays as its details)
+        boolean shortHours = !always && ShortText.pickRes(requireContext(), R.string.fn_away_on_hours_short,
+                R.string.fn_away_on_hours) == R.string.fn_away_on_hours_short;
+        CheckBoxPreference awayOn = toggle(cat, getString(R.string.fn_away_on), always ? getString(R.string.fn_away_on_always)
+                : shortHours ? getString(R.string.fn_away_on_hours_short) : getString(R.string.fn_away_on_hours, hours),
+                R.drawable.ic_p_sms, s.getBoolean("awayOn"), value -> {
             if (!value) return succeeded(work(FeatNotify.AWAY, args("on", false)));
             if (!all && chosen.isEmpty()) {
                 message(getString(R.string.fn_away), getString(R.string.fn_away_pick_first));
@@ -490,7 +497,8 @@ public class NotificationsPage extends PlusPage {
                     });
             return false;
         });
-        item(cat, getString(R.string.fn_away_text), text, R.drawable.ic_p_list,
+        if (shortHours) details(awayOn, getString(R.string.fn_away_on_hours, hours));
+        item(cat, getString(R.string.fn_away_text), text, R.drawable.ic_p_sms,
                 () -> input(getString(R.string.fn_away_text), getString(R.string.fn_away_text_hint), text, false, t -> {
                     if (t.isEmpty()) return;
                     work(FeatNotify.AWAY, args("text", t));
@@ -509,7 +517,8 @@ public class NotificationsPage extends PlusPage {
         groupsPref[0] = toggle(cat, R.string.fn_away_groups, R.string.fn_away_groups_desc, R.string.fn_away_groups_desc_short,
                 R.drawable.ic_p_contacts, s.getBoolean("awayGroups"), value -> succeeded(work(FeatNotify.AWAY, args("groups", value))));
         int today = s.getInt("awayToday");
-        item(cat, getString(R.string.fn_away_log), getResources().getQuantityString(R.plurals.fn_away_log_today, today, today),
+        item(cat, getString(R.string.fn_away_log), today == 0 ? getString(R.string.fn_away_log_none_today)
+                        : getResources().getQuantityString(R.plurals.fn_away_log_today, today, today),
                 R.drawable.ic_p_history, this::showAwayLog);
         note(cat, getString(R.string.fn_away_desc));
     }
@@ -590,10 +599,10 @@ public class NotificationsPage extends PlusPage {
                 rearrange();
                 return;
             }
-            String follows = mSound.containsKey("followsPersonal") && mSound.getBoolean("followsPersonal")
-                    ? " · " + getString(R.string.fn_sound_follows) : "";
-            notification.setSummary(soundName(mSound.getString("notificationTitle", "")) + follows);
-            ringtone.setSummary(soundName(mSound.getString("ringtoneTitle", "")) + follows);
+            // Following the personal profile's sounds: "Same as the personal profile (Pixie Dust)"
+            boolean follows = mSound.containsKey("followsPersonal") && mSound.getBoolean("followsPersonal");
+            notification.setSummary(shownSound(mSound.getString("notificationTitle", ""), follows));
+            ringtone.setSummary(shownSound(mSound.getString("ringtoneTitle", ""), follows));
             // The section's state under "More on this page" is the sound's name
             rearrange();
         });
@@ -601,6 +610,11 @@ public class NotificationsPage extends PlusPage {
 
     private String soundName(String title) {
         return title == null || title.isEmpty() ? getString(R.string.fn_sound_silent) : title;
+    }
+
+    private String shownSound(String title, boolean followsPersonal) {
+        String name = soundName(title);
+        return followsPersonal ? getString(R.string.fn_sound_personal, name) : name;
     }
 
     // Set while the user may be switching on "Modify system settings": look again on return
