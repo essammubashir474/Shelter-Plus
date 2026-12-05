@@ -59,10 +59,10 @@
     <string name="guide_goal_strict_on_short">चालू कर दिया: नए ऐप को कैमरा, माइक्रोफ़ोन या जगह की जानकारी नहीं मिलती</string>
     <string name="guide_goal_optional_note">इन कदमों में टिक करने को कुछ नहीं है। जब चाहें इन्हें देखें।</string>
 
-    <string name="guide_step_dual">ऐप को वर्क प्रोफ़ाइल में क्लोन करें</string>
+    <string name="guide_step_dual">ऐप को वर्क प्रोफ़ाइल में कॉपी करें</string>
     <string name="guide_step_dual_desc">दो अकाउंट: WhatsApp, Telegram और दूसरे ऐप एक टैप में</string>
     <string name="guide_step_apps">ऐप को वर्क प्रोफ़ाइल में डालें</string>
-    <string name="guide_step_apps_desc">अपने निजी ऐप से क्लोन करें या किसी स्टोर से इंस्टॉल करें</string>
+    <string name="guide_step_apps_desc">अपने निजी ऐप से कॉपी करें या किसी स्टोर से इंस्टॉल करें</string>
     <string name="guide_step_codes">वेरिफ़िकेशन कोड</string>
     <string name="guide_step_codes_desc">वर्क ऐप SMS नहीं पढ़ सकते: Shelter को आपके निजी मैसेज से कोड दिखाने दें</string>
     <string name="guide_step_codes_desc_short">Shelter आपके निजी मैसेज से SMS कोड दिखाता है</string>
@@ -170,7 +170,7 @@
         <item quantity="one">%d अनुमति नामंज़ूर</item>
         <item quantity="other">%d अनुमतियां नामंज़ूर</item>
     </plurals>
-    <string name="guide_pack_clone">आपकी निजी प्रोफ़ाइल में है। इसे वर्क प्रोफ़ाइल में क्लोन करने के लिए टैप करें।</string>
+    <string name="guide_pack_clone">आपकी निजी प्रोफ़ाइल में है। इसे वर्क प्रोफ़ाइल में कॉपी करने के लिए टैप करें।</string>
     <string name="guide_pack_get">इंस्टॉल नहीं है। इसे वर्क प्रोफ़ाइल के ऐप स्टोर से पाने के लिए टैप करें।</string>
     <string name="guide_pack_get_manual">इंस्टॉल नहीं है। इसे वर्क टैब के ऐप स्टोर से इंस्टॉल करें, फिर वापस आएं।</string>
     <string name="guide_pack_extra">आपने जोड़ा। %1$s</string>
@@ -506,7 +506,7 @@
     <string name="guide_perm_network_state">नेटवर्क देखना</string>
     <string name="guide_perm_network_state_why">यह जानने के लिए कि VPN या Wi-Fi चालू है या नहीं, नेटवर्क सेटिंग और नियमों के लिए</string>
     <string name="guide_perm_install">ऐप इंस्टॉल करना</string>
-    <string name="guide_perm_install_why">ऐप को वर्क प्रोफ़ाइल में क्लोन करने और Shelter के अपने अपडेट इंस्टॉल करने के लिए</string>
+    <string name="guide_perm_install_why">ऐप को वर्क प्रोफ़ाइल में कॉपी करने और Shelter के अपने अपडेट इंस्टॉल करने के लिए</string>
     <string name="guide_perm_delete">ऐप हटाना</string>
     <string name="guide_perm_delete_why">आपके कहने पर वर्क प्रोफ़ाइल से ऐप हटाने के लिए</string>
     <string name="guide_perm_calendar">कैलेंडर</string>
@@ -540,7 +540,7 @@
     <string name="guide_perm_apps">ऐप की सूची</string>
     <string name="guide_perm_apps_why">कुछ फ़ोन (MIUI, MagicOS) ऐप की सूची इस अनुमति के पीछे छिपाते हैं; आपके ऐप दिखाने के लिए Shelter को इसकी ज़रूरत है</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">सिर्फ़ अगर आप Shizuku इस्तेमाल करते हैं: उन अतिरिक्त सुविधाओं के लिए जिन्हें इसकी ज़रूरत है, जैसे बिना पूछे क्लोन करना</string>
+    <string name="guide_perm_shizuku_why">सिर्फ़ अगर आप Shizuku इस्तेमाल करते हैं: उन अतिरिक्त सुविधाओं के लिए जिन्हें इसकी ज़रूरत है, जैसे बिना पूछे ऐप कॉपी करना</string>
     <string name="guide_lock_phone_first">Android पहले फ़ोन का स्क्रीन लॉक मांगता है। उसके बाद आप वर्क ऐप को उनका अपना लॉक दे सकते हैं।</string>
     <string name="guide_screen_apps_work_tab">फिर ऊपर वर्क टैब पर टैप करें।</string>
     <string name="guide_listeners_missing">आपके फ़ोन में वर्क ऐप के लिए ऐसी कोई स्क्रीन नहीं है। इसके बजाय Shelter का सूचनाएं पेज यह ऐक्सेस मांग सकता है।</string>

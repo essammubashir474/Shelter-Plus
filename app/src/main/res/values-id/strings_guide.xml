@@ -57,10 +57,10 @@
     <string name="guide_goal_strict_on_short">Sudah diaktifkan: aplikasi baru tanpa kamera, mikrofon, atau lokasi</string>
     <string name="guide_goal_optional_note">Langkah ini tidak perlu dicentang. Lihat kapan saja Anda mau.</string>
 
-    <string name="guide_step_dual">Kloning aplikasi ke profil kerja</string>
+    <string name="guide_step_dual">Salin aplikasi ke profil kerja</string>
     <string name="guide_step_dual_desc">Dua akun: WhatsApp, Telegram, dan aplikasi lain dengan sekali ketuk</string>
     <string name="guide_step_apps">Masukkan aplikasi ke profil kerja</string>
-    <string name="guide_step_apps_desc">Kloning dari aplikasi pribadi Anda atau pasang dari toko aplikasi</string>
+    <string name="guide_step_apps_desc">Salin dari aplikasi pribadi Anda atau pasang dari toko aplikasi</string>
     <string name="guide_step_codes">Kode verifikasi</string>
     <string name="guide_step_codes_desc">Aplikasi kerja tidak bisa membaca SMS: biarkan Shelter menampilkan kode dari pesan pribadi Anda</string>
     <string name="guide_step_codes_desc_short">Shelter menampilkan kode SMS dari pesan pribadi Anda</string>
@@ -165,7 +165,7 @@
     <plurals name="guide_pack_refused">
         <item quantity="other">%d izin ditolak</item>
     </plurals>
-    <string name="guide_pack_clone">Ada di profil pribadi Anda. Ketuk untuk mengkloningnya ke profil kerja.</string>
+    <string name="guide_pack_clone">Ada di profil pribadi Anda. Ketuk untuk menyalinnya ke profil kerja.</string>
     <string name="guide_pack_get">Belum terpasang. Ketuk untuk mendapatkannya dari toko aplikasi profil kerja.</string>
     <string name="guide_pack_get_manual">Belum terpasang. Pasang dari toko aplikasi di tab Kerja, lalu kembali ke sini.</string>
     <string name="guide_pack_extra">Ditambahkan oleh Anda. %1$s</string>
@@ -497,7 +497,7 @@
     <string name="guide_perm_network_state">Melihat jaringan</string>
     <string name="guide_perm_network_state_why">Untuk mengetahui apakah VPN atau Wi-Fi aktif, untuk setelan jaringan dan aturan</string>
     <string name="guide_perm_install">Memasang aplikasi</string>
-    <string name="guide_perm_install_why">Untuk mengkloning aplikasi ke profil kerja dan memasang pembaruan Shelter sendiri</string>
+    <string name="guide_perm_install_why">Untuk menyalin aplikasi ke profil kerja dan memasang pembaruan Shelter sendiri</string>
     <string name="guide_perm_delete">Mencopot aplikasi</string>
     <string name="guide_perm_delete_why">Untuk mencopot aplikasi dari profil kerja saat Anda meminta</string>
     <string name="guide_perm_calendar">Kalender</string>
@@ -531,5 +531,5 @@
     <string name="guide_perm_apps">Daftar aplikasi</string>
     <string name="guide_perm_apps_why">Beberapa ponsel (MIUI, MagicOS) menyembunyikan daftar aplikasi di balik izin ini; Shelter memerlukannya untuk menampilkan aplikasi Anda</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">Hanya jika Anda memakai Shizuku: untuk fitur tambahan yang memerlukannya, seperti kloning tanpa konfirmasi</string>
+    <string name="guide_perm_shizuku_why">Hanya jika Anda memakai Shizuku: untuk fitur tambahan yang memerlukannya, seperti menyalin aplikasi tanpa konfirmasi</string>
 </resources>

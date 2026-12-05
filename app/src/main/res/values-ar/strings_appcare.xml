@@ -258,10 +258,10 @@
     <string name="appcare_fix_payment_on">جاهز. انقر لفتح «الدفع بدون تلامس».</string>
 
     <!-- قبل الاستنساخ -->
-    <string name="appcare_clone">قبل الاستنساخ</string>
+    <string name="appcare_clone">قبل النسخ</string>
     <string name="appcare_advice_toggle">التنبيه عندما يدعم التطبيق حسابين بنفسه</string>
-    <string name="appcare_advice_toggle_desc">يمكن لـ WhatsApp وTelegram وInstagram وغيرها إضافة حساب ثانٍ دون استنساخ. يخبرك Shelter بذلك قبل استنساخها.</string>
-    <string name="appcare_advice_title">هل تحتاج إلى استنساخ؟</string>
+    <string name="appcare_advice_toggle_desc">يمكن لـ WhatsApp وTelegram وInstagram وغيرها إضافة حساب ثانٍ دون نسخة في الملف الشخصي للعمل. يخبرك Shelter بذلك قبل نسخها.</string>
+    <string name="appcare_advice_title">هل تحتاج إلى نسخة؟</string>
     <plurals name="appcare_advice_text">
         <item quantity="zero">يمكن لهذه التطبيقات أن تضم حسابًا ثانيًا بنفسها:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
         <item quantity="one">يمكن لهذا التطبيق أن يضم حسابًا ثانيًا بنفسه:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
@@ -270,9 +270,9 @@
         <item quantity="many">يمكن لهذه التطبيقات أن تضم حسابًا ثانيًا بنفسها:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
         <item quantity="other">يمكن لهذه التطبيقات أن تضم حسابًا ثانيًا بنفسها:\n\n%1$s\n\nومع ذلك تبقى النسخة في الملف الشخصي للعمل أفضل إذا أردت جهات اتصال منفصلة لكل حساب، أو تجميد أحدهما، أو إبعاد الحساب الثاني عن ملفاتك وصورك الشخصية.</item>
     </plurals>
-    <string name="appcare_advice_clone">الاستنساخ على أي حال</string>
-    <string name="appcare_advice_stop_asking">الاستنساخ وعدم السؤال مجددًا</string>
-    <string name="appcare_advice_off">لن يسألك Shelter مجددًا. لإعادة تفعيل ذلك: Plus، التطبيقات، التحديثات والتنظيف والبطارية، قبل الاستنساخ.</string>
+    <string name="appcare_advice_clone">النسخ على أي حال</string>
+    <string name="appcare_advice_stop_asking">النسخ وعدم السؤال مجددًا</string>
+    <string name="appcare_advice_off">لن يسألك Shelter مجددًا. لإعادة تفعيل ذلك: Plus، التطبيقات، التحديثات والتنظيف والبطارية، قبل النسخ.</string>
     <string name="appcare_advice_whatsapp">حسابان في تطبيق واحد: الإعدادات، السهم بجانب اسمك، إضافة حساب (يحتاج إلى رقم ثانٍ)</string>
     <string name="appcare_advice_telegram">حتى ثلاثة حسابات (أكثر مع Premium): القائمة، السهم بجانب اسمك، إضافة حساب</string>
     <string name="appcare_advice_instagram">حتى خمسة حسابات: ملفك الشخصي، اسم المستخدم في الأعلى، إضافة حساب</string>
@@ -309,8 +309,8 @@
     <string name="appcare_fix_text_desc_short">‏Xiaomi HyperOS وMIUI 14: لا تعطّل عند تحديد النص</string>
     <string name="appcare_fix_bank_short">التطبيق يُغلق فورًا</string>
     <string name="appcare_fix_bank_desc_short">بعض تطبيقات البنوك تحتاج إلى نسخة شخصية. يحتاج إلى Shizuku</string>
-    <string name="appcare_advice_toggle_short">التنبيه إن لم يلزم الاستنساخ</string>
-    <string name="appcare_advice_toggle_desc_short">كثير من تطبيقات الدردشة تدعم حسابًا ثانيًا دون استنساخ</string>
+    <string name="appcare_advice_toggle_short">التنبيه إن لم تلزم نسخة</string>
+    <string name="appcare_advice_toggle_desc_short">كثير من تطبيقات الدردشة تدعم حسابًا ثانيًا دون نسخة من التطبيق</string>
 
     <!-- صفحة التطبيقات -->
     <plurals name="apps_status_new">

@@ -60,10 +60,10 @@
     <string name="guide_goal_strict_on_short">Sizin için açıldı: yeni uygulamalar kamera, mikrofon, konum almaz</string>
     <string name="guide_goal_optional_note">Bu adımlarda işaretlenecek bir şey yok. Onlara istediğiniz zaman bakın.</string>
 
-    <string name="guide_step_dual">Uygulamayı iş profiline klonlayın</string>
+    <string name="guide_step_dual">Uygulamayı iş profiline kopyalayın</string>
     <string name="guide_step_dual_desc">İki hesap: WhatsApp, Telegram ve diğer uygulamalar tek dokunuşla</string>
     <string name="guide_step_apps">Uygulamaları iş profiline ekleyin</string>
-    <string name="guide_step_apps_desc">Kişisel uygulamalarınızdan klonlayın veya bir mağazadan yükleyin</string>
+    <string name="guide_step_apps_desc">Kişisel uygulamalarınızdan kopyalayın veya bir mağazadan yükleyin</string>
     <string name="guide_step_codes">Doğrulama kodları</string>
     <string name="guide_step_codes_desc">İş uygulamaları SMS okuyamaz: kodu Shelter kişisel mesajlarınızdan göstersin</string>
     <string name="guide_step_codes_desc_short">Shelter, kişisel mesajlarınızdaki SMS kodlarını gösterir</string>
@@ -169,7 +169,7 @@
         <item quantity="one">%d izin reddedildi</item>
         <item quantity="other">%d izin reddedildi</item>
     </plurals>
-    <string name="guide_pack_clone">Kişisel profilinizde. İş profiline klonlamak için dokunun.</string>
+    <string name="guide_pack_clone">Kişisel profilinizde. İş profiline kopyalamak için dokunun.</string>
     <string name="guide_pack_get">Yüklü değil. İş profilinin uygulama mağazasından almak için dokunun.</string>
     <string name="guide_pack_get_manual">Yüklü değil. İş sekmesindeki uygulama mağazasından yükleyin, sonra geri gelin.</string>
     <string name="guide_pack_extra">Sizin eklediğiniz. %1$s</string>
@@ -504,7 +504,7 @@
     <string name="guide_perm_network_state">Ağı görme</string>
     <string name="guide_perm_network_state_why">Ağ ayarları ve kurallar için VPN veya Wi-Fi\'ın açık olup olmadığını anlamak için</string>
     <string name="guide_perm_install">Uygulama yükleme</string>
-    <string name="guide_perm_install_why">Uygulamaları iş profiline klonlamak ve Shelter\'ın kendi güncellemelerini yüklemek için</string>
+    <string name="guide_perm_install_why">Uygulamaları iş profiline kopyalamak ve Shelter\'ın kendi güncellemelerini yüklemek için</string>
     <string name="guide_perm_delete">Uygulama kaldırma</string>
     <string name="guide_perm_delete_why">Siz istediğinizde uygulamaları iş profilinden kaldırmak için</string>
     <string name="guide_perm_calendar">Takvim</string>
@@ -538,7 +538,7 @@
     <string name="guide_perm_apps">Uygulama listesi</string>
     <string name="guide_perm_apps_why">Bazı telefonlar (MIUI, MagicOS) uygulama listesini bu iznin arkasına gizler; Shelter uygulamalarınızı göstermek için buna ihtiyaç duyar</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">Yalnızca Shizuku kullanıyorsanız: ona ihtiyaç duyan ekstralar için, örneğin onay sormadan klonlama</string>
+    <string name="guide_perm_shizuku_why">Yalnızca Shizuku kullanıyorsanız: ona ihtiyaç duyan ekstralar için, örneğin uygulamaları onay sormadan kopyalama</string>
 
     <!-- Shelter Plus: yeni metinler -->
     <string name="guide_pack_cn_antifraud_app">Dolandırıcılıkla mücadele uygulaması (Ulusal Dolandırıcılıkla Mücadele Merkezi)</string>

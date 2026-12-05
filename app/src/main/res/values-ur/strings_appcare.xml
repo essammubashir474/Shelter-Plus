@@ -212,17 +212,17 @@
     <string name="appcare_fix_payment_desc_short">ٹیپ سے ادائیگی کے لیے دفتری والیٹ چننے دیتا ہے</string>
     <string name="appcare_fix_payment_on">تیار ہے۔ “کانٹیکٹ لیس ادائیگیاں” کھولنے کے لیے ٹیپ کریں۔</string>
 
-    <string name="appcare_clone">کلون کرنے سے پہلے</string>
+    <string name="appcare_clone">کاپی کرنے سے پہلے</string>
     <string name="appcare_advice_toggle">بتائیں جب کوئی ایپ خود دو اکاؤنٹس رکھ سکتی ہو</string>
-    <string name="appcare_advice_toggle_desc">کئی ایپس، جیسے WhatsApp، Telegram اور Instagram، کلون کے بغیر دوسرا اکاؤنٹ رکھ سکتی ہیں۔ انہیں کلون کرنے سے پہلے Shelter یہ بتا دیتا ہے۔</string>
-    <string name="appcare_advice_title">کیا آپ کو کلون کی ضرورت ہے؟</string>
+    <string name="appcare_advice_toggle_desc">کئی ایپس، جیسے WhatsApp، Telegram اور Instagram، دفتری پروفائل میں کاپی کے بغیر دوسرا اکاؤنٹ رکھ سکتی ہیں۔ انہیں کاپی کرنے سے پہلے Shelter یہ بتا دیتا ہے۔</string>
+    <string name="appcare_advice_title">کیا آپ کو کاپی کی ضرورت ہے؟</string>
     <plurals name="appcare_advice_text">
         <item quantity="one">یہ ایپ خود دوسرا اکاؤنٹ رکھ سکتی ہے:\n\n%1$s\n\nپھر بھی دفتری پروفائل میں کاپی بہتر ہے، اگر آپ ہر اکاؤنٹ کے لیے الگ رابطے چاہتے ہیں، ان میں سے ایک کو منجمد کرنا چاہتے ہیں، یا دوسرے اکاؤنٹ کو اپنی ذاتی فائلوں اور تصویروں سے دور رکھنا چاہتے ہیں۔</item>
         <item quantity="other">یہ ایپس خود دوسرا اکاؤنٹ رکھ سکتی ہیں:\n\n%1$s\n\nپھر بھی دفتری پروفائل میں کاپی بہتر ہے، اگر آپ ہر اکاؤنٹ کے لیے الگ رابطے چاہتے ہیں، ان میں سے ایک کو منجمد کرنا چاہتے ہیں، یا دوسرے اکاؤنٹ کو اپنی ذاتی فائلوں اور تصویروں سے دور رکھنا چاہتے ہیں۔</item>
     </plurals>
-    <string name="appcare_advice_clone">پھر بھی کلون کریں</string>
-    <string name="appcare_advice_stop_asking">کلون کریں، دوبارہ نہ پوچھیں</string>
-    <string name="appcare_advice_off">اب Shelter دوبارہ نہیں پوچھے گا۔ اسے دوبارہ آن کرنے کے لیے: Plus، ایپس، اپ ڈیٹس، صفائی اور بیٹری، کلون کرنے سے پہلے۔</string>
+    <string name="appcare_advice_clone">پھر بھی کاپی کریں</string>
+    <string name="appcare_advice_stop_asking">کاپی کریں، دوبارہ نہ پوچھیں</string>
+    <string name="appcare_advice_off">اب Shelter دوبارہ نہیں پوچھے گا۔ اسے دوبارہ آن کرنے کے لیے: Plus، ایپس، اپ ڈیٹس، صفائی اور بیٹری، کاپی کرنے سے پہلے۔</string>
     <string name="appcare_advice_whatsapp">ایک ایپ میں دو اکاؤنٹس: ترتیبات، اپنے نام کے ساتھ والا تیر، اکاؤنٹ شامل کریں (دوسرا نمبر درکار ہے)</string>
     <string name="appcare_advice_telegram">تین اکاؤنٹس تک (Premium کے ساتھ زیادہ): مینو، اپنے نام کے ساتھ والا تیر، اکاؤنٹ شامل کریں</string>
     <string name="appcare_advice_instagram">پانچ اکاؤنٹس تک: آپ کی پروفائل، اوپر آپ کا یوزر نیم، اکاؤنٹ شامل کریں</string>
@@ -258,8 +258,8 @@
     <string name="appcare_fix_text_desc_short">ٹیکسٹ چننے پر کریش نہیں (Xiaomi HyperOS اور MIUI 14)</string>
     <string name="appcare_fix_bank_short">ایپ فوراً بند ہو جاتی ہے</string>
     <string name="appcare_fix_bank_desc_short">کچھ بینک ایپس کو ذاتی طرف کاپی چاہیے۔ Shizuku درکار ہے</string>
-    <string name="appcare_advice_toggle_short">بتائیں جب کلون کی ضرورت نہ ہو</string>
-    <string name="appcare_advice_toggle_desc_short">کئی چیٹ ایپس کلون کے بغیر دوسرا اکاؤنٹ رکھ سکتی ہیں</string>
+    <string name="appcare_advice_toggle_short">بتائیں جب کاپی کی ضرورت نہ ہو</string>
+    <string name="appcare_advice_toggle_desc_short">کئی چیٹ ایپس اپنی کاپی کے بغیر دوسرا اکاؤنٹ رکھ سکتی ہیں</string>
 
     <plurals name="apps_status_new">
         <item quantity="one">%d نئی ذاتی ایپ</item>

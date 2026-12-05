@@ -57,7 +57,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">Belum ada</string>
     <string name="plus_and_more">dan %1$d lainnya</string>
-    <string name="plus_no_work_apps">Belum ada aplikasi di profil kerja. Kloning dulu beberapa dari tab Pribadi.</string>
+    <string name="plus_no_work_apps">Belum ada aplikasi di profil kerja. Salin dulu beberapa dari tab Pribadi.</string>
     <string name="plus_work_unreachable">Shelter tidak dapat menjangkau profil kerja saat ini. Kembali, lalu buka halaman ini lagi.</string>
     <string name="work_profile_reconnecting">Menghubungkan lagi ke profil kerja. Setelah itu, halaman ini terbuka lagi.</string>
     <string name="plus_minutes_short">%1$d mnt</string>
@@ -181,7 +181,7 @@
     <string name="quarantine_notifications">Tanpa notifikasi</string>
     <string name="quarantine_switches_note">Kamera dan lokasi punya sakelar sendiri di Setelan profil kerja, Privasi dan pembatasan.</string>
     <string name="quarantine_strict">Awal ketat untuk aplikasi baru</string>
-    <string name="quarantine_strict_desc">Mulai sekarang, aplikasi yang dipasang atau dikloning ke profil kerja dimulai dengan kamera, mikrofon, lokasi, dan kontak ditolak. Anda bisa mengizinkannya satu per satu nanti.</string>
+    <string name="quarantine_strict_desc">Mulai sekarang, aplikasi yang dipasang atau disalin ke profil kerja dimulai dengan kamera, mikrofon, lokasi, dan kontak ditolak. Anda bisa mengizinkannya satu per satu nanti.</string>
     <string name="quarantine_lockdown">Panggilan telepon</string>
     <string name="policy_block_outgoing_calls">Blokir panggilan keluar dari aplikasi kerja</string>
     <string name="policy_block_outgoing_calls_desc">Aplikasi kerja tidak bisa memulai panggilan telepon</string>
@@ -332,7 +332,7 @@
     <string name="stats_focus_minutes">Menit dalam sesi fokus</string>
     <string name="stats_focus_sessions">Sesi fokus</string>
     <string name="stats_mode_switches">Pergantian mode</string>
-    <string name="stats_clones">Aplikasi dikloning</string>
+    <string name="stats_clones">Aplikasi disalin</string>
     <string name="stats_limits">Batas harian tercapai</string>
     <string name="stats_quarantined">Aplikasi tak tepercaya diisolasi</string>
     <string name="stats_files">File dikirim antarprofil</string>
@@ -356,7 +356,7 @@
     <string name="ach_shapeshifter">Pengubah wujud</string>
     <string name="ach_shapeshifter_desc">Ganti mode 10 kali</string>
     <string name="ach_collector">Kolektor</string>
-    <string name="ach_collector_desc">Kloning 5 aplikasi</string>
+    <string name="ach_collector_desc">Salin 5 aplikasi</string>
     <string name="ach_quarantine">Penjaga gerbang</string>
     <string name="ach_quarantine_desc">Isolasi aplikasi tak tepercaya</string>
     <string name="ach_limit">Cukup untuk hari ini</string>
@@ -390,18 +390,18 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">Perlu SMS?</string>
     <string name="clone_sms_desc">%1$s bisa membaca SMS. Android tidak pernah mengizinkan aplikasi di profil kerja membaca SMS, jadi verifikasi lewat SMS tidak akan terisi otomatis di sana. Aktifkan \"Kode untuk aplikasi kerja\" (Dua akun) untuk menyalin kode secara manual, atau simpan aplikasi bank dan pembayaran di profil pribadi Anda.</string>
-    <string name="clone_sms_anyway">Tetap kloning</string>
+    <string name="clone_sms_anyway">Tetap salin</string>
     <plurals name="clone_done">
         <item quantity="other">%1$d aplikasi kini ada di profil kerja.</item>
     </plurals>
-    <string name="clone_some_failed">Tidak dikloning</string>
+    <string name="clone_some_failed">Tidak disalin</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">Profil kerja adalah ruang kedua dengan salinan sendiri dari setiap aplikasi. Salinan itu bisa masuk dengan akun berbeda: nomor WhatsApp kedua, Instagram kerja, akun game kedua, akun pengemudi kedua.</string>
     <string name="dual_whatsapp">WhatsApp kedua</string>
     <string name="dual_whatsapp_missing">Pasang WhatsApp atau WhatsApp Business di profil pribadi Anda terlebih dahulu</string>
     <string name="dual_step_clone">1. Masukkan %1$s ke profil kerja</string>
-    <string name="dual_step_clone_desc">Ketuk untuk mengkloningnya. WhatsApp pribadi Anda tidak disentuh.</string>
+    <string name="dual_step_clone_desc">Ketuk untuk menyalinnya ke sana. WhatsApp pribadi Anda tidak disentuh.</string>
     <string name="dual_step_done">1. %1$s sudah ada di profil kerja</string>
     <string name="dual_step_done_desc">Buka dari tab Kerja atau dari ikonnya yang berlencana kerja.</string>
     <string name="dual_step_verify">2. Verifikasi nomor kedua</string>
@@ -424,7 +424,7 @@
     <string name="dual_set_none_all">Belum ada aplikasi dari set ini di ponsel Anda.</string>
     <string name="dual_set_all_there">Semua milik Anda sudah ada di profil kerja</string>
     <string name="dual_set_offer">Bisa ditambahkan: %1$s</string>
-    <string name="dual_clone_chosen">Kloning</string>
+    <string name="dual_clone_chosen">Salin aplikasi</string>
     <string name="dual_labels">Membedakan kedua salinan</string>
     <string name="dual_labels_status">Nama dan pintasan untuk salinan kedua</string>
     <string name="dual_label_add">Beri nama untuk salinan kerja</string>
@@ -563,10 +563,10 @@
     <string name="apps_new_dialog_show">Tunjukkan</string>
     <string name="apps_rebuild">Bangun ulang profil kerja dari daftar</string>
     <string name="apps_rebuild_file">Pilih daftar aplikasi</string>
-    <string name="apps_rebuild_file_desc">Daftar yang diekspor Shelter (Ringkasan, cadangan, dan bantuan), daftar yang disimpan aplikasi Shelter Plus Switcher (untuk pindah dari Shelter asli), atau teks apa pun yang berisi nama paket. Semua yang ada di daftar dan terpasang di profil pribadi Anda akan dikloning.</string>
+    <string name="apps_rebuild_file_desc">Daftar yang diekspor Shelter (Ringkasan, cadangan, dan bantuan), daftar yang disimpan aplikasi Shelter Plus Switcher (untuk pindah dari Shelter asli), atau teks apa pun yang berisi nama paket. Semua yang ada di daftar dan terpasang di profil pribadi Anda akan disalin ke profil kerja.</string>
     <string name="apps_rebuild_nothing">Semua yang ada di daftar sudah ada di profil kerja.</string>
     <string name="apps_rebuild_missing">Aplikasi ini ada di daftar tetapi tidak terpasang di profil pribadi Anda. Pasang dulu (atau pasang langsung di profil kerja):</string>
-    <string name="apps_rebuild_continue">Kloning yang lain</string>
+    <string name="apps_rebuild_continue">Salin yang lain</string>
     <string name="apps_defaults">Aplikasi default di profil kerja</string>
     <string name="apps_default_browser">Browser untuk link di aplikasi kerja</string>
     <string name="apps_default_mail">Aplikasi email</string>
@@ -575,7 +575,7 @@
     <string name="apps_default_none">Belum ada aplikasi jenis ini di profil kerja.</string>
     <string name="apps_stores">Toko aplikasi di profil kerja</string>
     <string name="apps_store_there">Sudah ada di profil kerja</string>
-    <string name="apps_store_clone">Terpasang di profil pribadi Anda: ketuk untuk mengkloningnya</string>
+    <string name="apps_store_clone">Terpasang di profil pribadi Anda: ketuk untuk menyalinnya ke profil kerja</string>
     <string name="apps_store_get">Belum terpasang: ketuk untuk membuka situs webnya di browser profil kerja</string>
     <string name="apps_install">Pemasangan</string>
     <string name="apps_from_link">Pasang dari link</string>
@@ -663,6 +663,13 @@
     <string name="health_codes_desc">Shelter perlu akses notifikasi untuk menemukan kode masuk.</string>
     <string name="health_battery">Berjalan di latar belakang</string>
     <string name="health_battery_desc">Tanpa ini, Android bisa menghentikan Shelter, dan otomatisasi berjalan terlambat.</string>
+    <string name="health_restart_ok">Tidak perlu mulai ulang.</string>
+    <string name="health_usage_ok">Diizinkan: pembekuan setelah keluar, batas, aplikasi tak tepercaya, statistik.</string>
+    <string name="health_listener_ok">Diizinkan: peringatan di jam tangan dan aplikasi yang Anda bisukan.</string>
+    <string name="health_link_ok">Terhubung, jadi peringatan di jam tangan tetap masuk.</string>
+    <string name="health_notifications_ok">Diizinkan: kode, peringatan di jam tangan, pembaruan, dan laporan.</string>
+    <string name="health_codes_ok">Diizinkan, jadi Shelter bisa menemukan kode masuk.</string>
+    <string name="health_battery_ok">Diizinkan, jadi Shelter tetap berjalan dan otomatisasi tepat waktu.</string>
     <string name="health_errors">Error dalam sehari terakhir</string>
     <string name="health_errors_none">Tidak ada.</string>
     <plurals name="health_errors_some">
@@ -684,22 +691,22 @@
     <string name="help_freezing">Apa yang dilakukan pembekuan</string>
     <string name="help_freezing_desc">Dan apa bedanya dengan menjeda</string>
     <string name="help_freezing_text">Aplikasi yang dibekukan dimatikan sepenuhnya: tidak bisa berjalan, tidak bisa menampilkan notifikasi, dan hilang dari layar utama sampai Anda mencairkannya. Datanya tetap ada.\n\nAplikasi yang dijeda tetap punya ikon, tetapi tidak bisa dibuka dan tetap diam.\n\nMembekukan adalah cara terkuat di Android untuk menghentikan aplikasi melacak Anda atau menguras baterai di latar belakang.</string>
-    <string name="help_cloning">Mengkloning aplikasi</string>
+    <string name="help_cloning">Menyalin aplikasi</string>
     <string name="help_cloning_desc">Memasukkan aplikasi ke profil kerja</string>
-    <string name="help_cloning_text">Mengkloning menaruh salinan kedua yang mandiri dari sebuah aplikasi di profil kerja. Kedua salinan adalah aplikasi yang sama dan disimpan sekali, tetapi masing-masing punya data sendiri dan bisa masuk dengan akun berbeda.\n\nDi ponsel yang penginstalnya menolak (beberapa ponsel Honor dan Huawei), aktifkan \"Salin aplikasi dengan Shizuku\" di Pengaturan.</string>
+    <string name="help_cloning_text">Menyalin aplikasi menaruh salinan kedua yang mandiri dari aplikasi itu di profil kerja. Kedua salinan adalah aplikasi yang sama dan disimpan sekali, tetapi masing-masing punya data sendiri dan bisa masuk dengan akun berbeda.\n\nDi ponsel yang penginstalnya menolak (beberapa ponsel Honor dan Huawei), aktifkan \"Salin aplikasi dengan Shizuku\" di Pengaturan.</string>
     <string name="help_guides">Panduan</string>
     <string name="help_keyboard">Keyboard di profil kerja</string>
     <string name="help_keyboard_desc">Aplikasi kerja memakai daftar keyboard sendiri</string>
-    <string name="help_keyboard_text">Kloning aplikasi keyboard ke profil kerja, lalu: Setelan, Sistem, Bahasa dan input, Profil kerja, Keyboard kerja: aktifkan keyboard itu dan pilih di aplikasi kerja. Dengan Shizuku, pembantu keyboard di halaman Kelola aplikasi keyboard akan melakukannya untuk Anda.</string>
+    <string name="help_keyboard_text">Salin aplikasi keyboard ke profil kerja, lalu: Setelan, Sistem, Bahasa dan input, Profil kerja, Keyboard kerja: aktifkan keyboard itu dan pilih di aplikasi kerja. Dengan Shizuku, pembantu keyboard di halaman Kelola aplikasi keyboard akan melakukannya untuk Anda.</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">Apa itu dan mengapa beberapa fitur memerlukannya</string>
-    <string name="help_shizuku_text">Shizuku adalah aplikasi gratis yang memungkinkan aplikasi lain menjalankan beberapa perintah sistem dengan izin Anda, tanpa root. Shelter memakainya untuk mengkloning aplikasi tanpa penginstal sistem, memasang file APK ke profil kerja, memberi dirinya sendiri akses di dalam profil kerja, dan mematikan aplikasi pribadi.\n\nTanpa root, Shizuku dimulai melalui Proses debug nirkabel, yang memerlukan Wi-Fi, dan harus dimulai lagi setiap kali ponsel dimulai ulang.</string>
+    <string name="help_shizuku_text">Shizuku adalah aplikasi gratis yang memungkinkan aplikasi lain menjalankan beberapa perintah sistem dengan izin Anda, tanpa root. Shelter memakainya untuk menyalin aplikasi tanpa penginstal sistem, memasang file APK ke profil kerja, memberi dirinya sendiri akses di dalam profil kerja, dan mematikan aplikasi pribadi.\n\nTanpa root, Shizuku dimulai melalui Proses debug nirkabel, yang memerlukan Wi-Fi, dan harus dimulai lagi setiap kali ponsel dimulai ulang.</string>
     <string name="help_screenshots">Screenshot dan file antarprofil</string>
     <string name="help_screenshots_desc">Sinkronisasi, berbagi, File Shuttle</string>
     <string name="help_screenshots_text">• \"Salin screenshot kerja\" menaruh screenshot aplikasi kerja ke galeri dan papan klip Anda.\n• \"Kirim ke profil kerja / pribadi\" muncul di setiap menu berbagi.\n• File Shuttle menampilkan file setiap profil di aplikasi File milik profil lainnya.\n• File (tab Plus) menambahkan sinkronisasi folder, pemindahan folder, dan aplikasi kerja di menu berbagi.</string>
     <string name="help_switching">Pindah dari Shelter asli</string>
     <string name="help_switching_desc">Pindah dan tetap simpan aplikasi serta data Anda</string>
-    <string name="help_switching_text">Shelter asli dan Shelter Plus ditandatangani dengan kunci berbeda, jadi Android tidak bisa memperbarui yang satu menjadi yang lain, dan profil kerja adalah milik aplikasi yang membuatnya.\n\n1. Di Shelter asli, ekspor daftar aplikasi kerja Anda jika fitur itu tersedia, atau catat daftarnya; salin file yang Anda butuhkan keluar dari profil kerja.\n2. Hapus profil kerja (Setelan, Akun, Profil kerja, Hapus).\n3. Copot Shelter asli dan pasang Shelter Plus.\n4. Siapkan Shelter Plus, lalu di tab Plus, Aplikasi, \"Bangun ulang profil kerja dari daftar\" akan mengkloning semua yang ada di daftar Anda sekaligus.\n\nData di dalam aplikasi kerja lama (chat, login) tidak bisa dipindahkan oleh aplikasi mana pun tanpa root; masuk lagi atau gunakan fitur cadangan bawaan setiap aplikasi.</string>
+    <string name="help_switching_text">Shelter asli dan Shelter Plus ditandatangani dengan kunci berbeda, jadi Android tidak bisa memperbarui yang satu menjadi yang lain, dan profil kerja adalah milik aplikasi yang membuatnya.\n\n1. Di Shelter asli, ekspor daftar aplikasi kerja Anda jika fitur itu tersedia, atau catat daftarnya; salin file yang Anda butuhkan keluar dari profil kerja.\n2. Hapus profil kerja (Setelan, Akun, Profil kerja, Hapus).\n3. Copot Shelter asli dan pasang Shelter Plus.\n4. Siapkan Shelter Plus, lalu di tab Plus, Aplikasi, \"Bangun ulang profil kerja dari daftar\" akan menyalin setiap aplikasi di daftar Anda sekaligus.\n\nData di dalam aplikasi kerja lama (chat, login) tidak bisa dipindahkan oleh aplikasi mana pun tanpa root; masuk lagi atau gunakan fitur cadangan bawaan setiap aplikasi.</string>
     <string name="help_limits">Yang tidak diizinkan Android</string>
     <string name="help_limits_desc">Hal yang tidak bisa dilakukan Shelter, dan alasannya</string>
     <string name="help_limits_text">• Lebih dari satu profil kerja: Android hanya mengizinkan satu. Mode adalah cara terdekat.\n• SMS di profil kerja: tidak pernah, di Android 11 dan yang lebih baru. Gunakan penerus kode.\n• Memindahkan aplikasi beserta datanya antarprofil: memerlukan root.\n• Kartu SD dan flashdisk USB di dalam profil kerja: tidak bisa untuk ponsel milik pribadi.\n• Menjeda seluruh profil seperti tombol aplikasi kerja milik sistem: sebagai gantinya ditawarkan pembekuan semua aplikasi.\n• Memblokir SMS atau transfer file USB untuk aplikasi kerja: hanya di ponsel milik perusahaan.</string>
@@ -709,7 +716,7 @@
     <string name="help_tips_all">Baca semua tips</string>
     <string-array name="plus_tips">
         <item>Geser aplikasi kerja ke kiri untuk membekukannya, ke kanan untuk membukanya.</item>
-        <item>Tekan lama aplikasi untuk memilih beberapa sekaligus, lalu membekukan, mengkloning, atau mengelompokkannya.</item>
+        <item>Tekan lama aplikasi untuk memilih beberapa sekaligus, lalu membekukan, menyalin, atau mengelompokkannya.</item>
         <item>Mode mengganti seluruh set aplikasi: coba Kerja di hari kerja dan Akhir pekan di hari Sabtu.</item>
         <item>Tambahkan aplikasi yang harus Anda pakai tetapi tidak Anda percayai ke Aplikasi tak tepercaya: aplikasi itu kehilangan kamera, mikrofon, lokasi, dan internetnya di latar belakang.</item>
         <item>Aktifkan \"Salin kode verifikasi\" untuk memverifikasi WhatsApp kedua di profil kerja.</item>
@@ -910,7 +917,7 @@
     <string name="netplus_soft_cutoff">Tetap memfilter saat aplikasi diputus</string>
     <string name="netplus_soft_cutoff_desc">Dengan begitu, aplikasi yang diputus hanya dicegah mencari nama, dan ini blokir yang lebih lemah: aplikasi itu masih bisa menjangkau server lewat alamat tetap, lewat DNS terenkripsinya sendiri, lewat nama yang belum lama dicari suatu aplikasi kerja, atau lewat koneksi yang sudah terbuka.</string>
     <string name="look_simple">Tampilan sederhana</string>
-    <string name="look_simple_desc">Tab Plus hanya menampilkan fitur sehari-hari. Semua yang lain tetap di tempatnya dan muncul lagi saat Anda menonaktifkan ini.</string>
+    <string name="look_simple_desc">Daftar aplikasi hanya menampilkan nama, dan grup di tab Plus awalnya terlipat. Tidak ada yang dihapus: nonaktifkan ini untuk melihat semuanya lagi.</string>
     <string name="hub_show_all">Tampilkan semua fitur</string>
     <string name="hub_show_all_desc">Tampilan sederhana aktif. Ketuk untuk melihat semuanya.</string>
     <string name="api_events">Beri tahu aplikasi otomatisasi apa yang terjadi</string>

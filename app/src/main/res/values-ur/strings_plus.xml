@@ -54,7 +54,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">ابھی کوئی نہیں</string>
     <string name="plus_and_more">اور %1$d مزید</string>
-    <string name="plus_no_work_apps">دفتری پروفائل میں ابھی کوئی ایپ نہیں ہے۔ پہلے ذاتی ٹیب سے کچھ ایپس کلون کریں۔</string>
+    <string name="plus_no_work_apps">دفتری پروفائل میں ابھی کوئی ایپ نہیں ہے۔ پہلے ذاتی ٹیب سے کچھ ایپس کاپی کریں۔</string>
     <string name="plus_work_unreachable">Shelter ابھی دفتری پروفائل تک نہیں پہنچ پا رہا۔ واپس جائیں اور یہ صفحہ دوبارہ کھولیں۔</string>
     <string name="plus_minutes_short">%1$d منٹ</string>
     <string name="plus_hours_short">%1$d گھنٹے</string>
@@ -176,7 +176,7 @@
     <string name="quarantine_notifications">اطلاعات نہیں</string>
     <string name="quarantine_switches_note">کیمرا اور مقام کے اپنے سوئچ دفتری پروفائل کی ترتیبات، رازداری اور پابندیاں میں ہیں۔</string>
     <string name="quarantine_strict">نئی ایپس کے لیے سخت آغاز</string>
-    <string name="quarantine_strict_desc">اب سے دفتری پروفائل میں انسٹال یا کلون ہونے والی ایپس کیمرا، مائیکروفون، مقام اور رابطوں کی اجازت رد ہونے کے ساتھ شروع ہوں گی۔ بعد میں آپ ایک ایک کر کے اجازت دے سکتے ہیں۔</string>
+    <string name="quarantine_strict_desc">اب سے دفتری پروفائل میں انسٹال یا کاپی ہونے والی ایپس کیمرا، مائیکروفون، مقام اور رابطوں کی اجازت رد ہونے کے ساتھ شروع ہوں گی۔ بعد میں آپ ایک ایک کر کے اجازت دے سکتے ہیں۔</string>
     <string name="quarantine_lockdown">فون کالز</string>
     <string name="policy_block_outgoing_calls">دفتری ایپس سے باہر جانے والی کالز بلاک کریں</string>
     <string name="policy_block_outgoing_calls_desc">دفتری ایپس فون کال شروع نہیں کر سکتیں</string>
@@ -316,7 +316,7 @@
     <string name="stats_focus_minutes">فوکس سیشنز میں منٹ</string>
     <string name="stats_focus_sessions">فوکس سیشنز</string>
     <string name="stats_mode_switches">موڈ کی تبدیلیاں</string>
-    <string name="stats_clones">کلون کی گئی ایپس</string>
+    <string name="stats_clones">کاپی کی گئی ایپس</string>
     <string name="stats_limits">پوری ہونے والی یومیہ حدیں</string>
     <string name="stats_quarantined">الگ کی گئی ناقابلِ اعتبار ایپس</string>
     <string name="stats_files">دوسری طرف بھیجی گئی فائلیں</string>
@@ -340,7 +340,7 @@
     <string name="ach_shapeshifter">روپ بدلنے والا</string>
     <string name="ach_shapeshifter_desc">10 بار موڈ بدلیں</string>
     <string name="ach_collector">جمع کرنے والا</string>
-    <string name="ach_collector_desc">5 ایپس کلون کریں</string>
+    <string name="ach_collector_desc">5 ایپس کاپی کریں</string>
     <string name="ach_quarantine">دربان</string>
     <string name="ach_quarantine_desc">کسی ناقابلِ اعتبار ایپ کو الگ کریں</string>
     <string name="ach_limit">آج کے لیے کافی</string>
@@ -374,19 +374,19 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">SMS چاہیے؟</string>
     <string name="clone_sms_desc">%1$s ٹیکسٹ میسجز پڑھ سکتی ہے۔ Android دفتری پروفائل کی ایپس کو کبھی SMS پڑھنے نہیں دیتا، اس لیے وہاں SMS والی تصدیق خود بخود نہیں بھرے گی۔ کوڈز ہاتھ سے کاپی کرنے کے لیے “دفتری ایپس کے لیے کوڈز” (دو اکاؤنٹس) آن کریں، یا بینکنگ اور ادائیگی کی ایپس اپنی ذاتی پروفائل میں رکھیں۔</string>
-    <string name="clone_sms_anyway">پھر بھی کلون کریں</string>
+    <string name="clone_sms_anyway">پھر بھی کاپی کریں</string>
     <plurals name="clone_done">
         <item quantity="one">%1$d ایپ اب دفتری پروفائل میں ہے۔</item>
         <item quantity="other">%1$d ایپس اب دفتری پروفائل میں ہیں۔</item>
     </plurals>
-    <string name="clone_some_failed">کلون نہیں ہوئیں</string>
+    <string name="clone_some_failed">کاپی نہیں ہوئیں</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">دفتری پروفائل ایک دوسری جگہ ہے جس میں ہر ایپ کی اپنی کاپی ہوتی ہے۔ وہ کاپی کسی دوسرے اکاؤنٹ سے سائن ان ہو سکتی ہے: دوسرا WhatsApp نمبر، دفتری Instagram، دوسرا گیم اکاؤنٹ، دوسرا ڈرائیور اکاؤنٹ۔</string>
     <string name="dual_whatsapp">دوسرا WhatsApp</string>
     <string name="dual_whatsapp_missing">پہلے اپنی ذاتی پروفائل میں WhatsApp یا WhatsApp Business انسٹال کریں</string>
     <string name="dual_step_clone">1۔ %1$s کو دفتری پروفائل میں ڈالیں</string>
-    <string name="dual_step_clone_desc">کلون کرنے کے لیے ٹیپ کریں۔ آپ کے ذاتی WhatsApp کو چھیڑا نہیں جاتا۔</string>
+    <string name="dual_step_clone_desc">اسے وہاں کاپی کرنے کے لیے ٹیپ کریں۔ آپ کے ذاتی WhatsApp کو چھیڑا نہیں جاتا۔</string>
     <string name="dual_step_done">1۔ %1$s دفتری پروفائل میں ہے</string>
     <string name="dual_step_done_desc">اسے دفتری ٹیب سے یا دفتری بیج والے آئیکن سے کھولیں۔</string>
     <string name="dual_step_verify">2۔ دوسرے نمبر کی تصدیق کریں</string>
@@ -409,7 +409,7 @@
     <string name="dual_set_none_all">ان سیٹس کی کوئی بھی ایپ ابھی آپ کے فون پر نہیں۔</string>
     <string name="dual_set_all_there">آپ کی سبھی ایپس پہلے سے دفتری پروفائل میں ہیں</string>
     <string name="dual_set_offer">شامل کی جا سکتی ہیں: %1$s</string>
-    <string name="dual_clone_chosen">کلون کریں</string>
+    <string name="dual_clone_chosen">ایپس کاپی کریں</string>
     <string name="dual_labels">دونوں کاپیوں میں فرق کرنا</string>
     <string name="dual_label_add">دفتری کاپی کو نام دیں</string>
     <string name="dual_label_add_desc">Shelter میں اس کے نام کے ساتھ دکھایا جاتا ہے، مثلاً “WhatsApp (دکان)”</string>
@@ -544,10 +544,10 @@
     <string name="apps_new_dialog_show">دکھائیں</string>
     <string name="apps_rebuild">فہرست سے دفتری پروفائل دوبارہ بنائیں</string>
     <string name="apps_rebuild_file">ایپس کی فہرست چنیں</string>
-    <string name="apps_rebuild_file_desc">وہ فہرست جو Shelter ایکسپورٹ کرتا ہے (جائزہ، بیک اپ اور مدد)، Shelter Plus Switcher ایپ کی محفوظ کی ہوئی فہرست (اصل Shelter سے منتقل ہونے کے لیے)، یا پیکیج ناموں والا کوئی بھی متن۔ اس میں جو کچھ آپ کی ذاتی پروفائل میں انسٹال ہے، وہ کلون ہو جاتا ہے۔</string>
+    <string name="apps_rebuild_file_desc">وہ فہرست جو Shelter ایکسپورٹ کرتا ہے (جائزہ، بیک اپ اور مدد)، Shelter Plus Switcher ایپ کی محفوظ کی ہوئی فہرست (اصل Shelter سے منتقل ہونے کے لیے)، یا پیکیج ناموں والا کوئی بھی متن۔ اس میں جو کچھ آپ کی ذاتی پروفائل میں انسٹال ہے، وہ دفتری پروفائل میں کاپی ہو جاتا ہے۔</string>
     <string name="apps_rebuild_nothing">فہرست کی ہر ایپ پہلے سے دفتری پروفائل میں ہے۔</string>
     <string name="apps_rebuild_missing">یہ ایپس فہرست میں ہیں لیکن آپ کی ذاتی پروفائل میں انسٹال نہیں۔ پہلے انہیں انسٹال کریں (یا براہ راست دفتری پروفائل میں انسٹال کریں):</string>
-    <string name="apps_rebuild_continue">باقی کلون کریں</string>
+    <string name="apps_rebuild_continue">باقی کاپی کریں</string>
     <string name="apps_defaults">دفتری پروفائل میں ڈیفالٹ ایپس</string>
     <string name="apps_default_browser">دفتری ایپس میں لنکس کے لیے براؤزر</string>
     <string name="apps_default_mail">میل ایپ</string>
@@ -556,7 +556,7 @@
     <string name="apps_default_none">اس قسم کی کوئی ایپ ابھی دفتری پروفائل میں نہیں۔</string>
     <string name="apps_stores">دفتری پروفائل میں ایپ اسٹورز</string>
     <string name="apps_store_there">پہلے سے دفتری پروفائل میں</string>
-    <string name="apps_store_clone">آپ کی ذاتی پروفائل میں انسٹال ہے: کلون کرنے کے لیے ٹیپ کریں</string>
+    <string name="apps_store_clone">آپ کی ذاتی پروفائل میں انسٹال ہے: دفتری پروفائل میں کاپی کرنے کے لیے ٹیپ کریں</string>
     <string name="apps_store_get">انسٹال نہیں: دفتری پروفائل کے براؤزر میں اس کی ویب سائٹ کھولنے کے لیے ٹیپ کریں</string>
     <string name="apps_install">انسٹال کرنا</string>
     <string name="apps_from_link">لنک سے انسٹال کریں</string>
@@ -643,6 +643,13 @@
     <string name="health_codes_desc">لاگ ان کوڈز ڈھونڈنے کے لیے Shelter کو اطلاع تک رسائی درکار ہے۔</string>
     <string name="health_battery">بیک گراؤنڈ میں چلنا</string>
     <string name="health_battery_desc">اس کے بغیر Android، Shelter کو روک سکتا ہے، اور آٹومیشن دیر سے چلتی ہے۔</string>
+    <string name="health_restart_ok">ری اسٹارٹ کی ضرورت نہیں۔</string>
+    <string name="health_usage_ok">اجازت ہے: چھوڑنے پر منجمد کرنے، حدوں، ناقابلِ اعتبار ایپس، اعداد و شمار کے لیے۔</string>
+    <string name="health_listener_ok">اجازت ہے: گھڑی کے الرٹس اور خاموش ایپس کے لیے، جو آپ استعمال کرتے ہیں۔</string>
+    <string name="health_link_ok">رابطہ جڑا ہے، اس لیے گھڑی کے الرٹس آتے رہتے ہیں۔</string>
+    <string name="health_notifications_ok">اجازت ہے: کوڈز، گھڑی کے الرٹس، اپ ڈیٹس اور رپورٹس کے لیے۔</string>
+    <string name="health_codes_ok">اجازت ہے، تاکہ Shelter لاگ ان کوڈز ڈھونڈ سکے۔</string>
+    <string name="health_battery_ok">اجازت ہے، تاکہ Shelter چلتا رہے اور آٹومیشن وقت پر چلے۔</string>
     <string name="health_errors">پچھلے ایک دن کی خرابیاں</string>
     <string name="health_errors_none">کوئی نہیں۔</string>
     <plurals name="health_errors_some">
@@ -665,22 +672,22 @@
     <string name="help_freezing">منجمد کرنا کیا کرتا ہے</string>
     <string name="help_freezing_desc">اور یہ موقوف کرنے سے کیسے مختلف ہے</string>
     <string name="help_freezing_text">منجمد ایپ مکمل طور پر بند ہو جاتی ہے: یہ چل نہیں سکتی، اطلاعات نہیں دکھا سکتی اور غیر منجمد کرنے تک ہوم اسکرین سے غائب رہتی ہے۔ اس کا ڈیٹا برقرار رہتا ہے۔\n\nموقوف ایپ کا آئیکن رہتا ہے لیکن وہ کھل نہیں سکتی اور خاموش رہتی ہے۔\n\nکسی ایپ کو آپ کو ٹریک کرنے یا بیک گراؤنڈ میں بیٹری ختم کرنے سے روکنے کا Android پر سب سے مضبوط طریقہ منجمد کرنا ہے۔</string>
-    <string name="help_cloning">ایپس کلون کرنا</string>
+    <string name="help_cloning">ایپس کاپی کرنا</string>
     <string name="help_cloning_desc">کسی ایپ کو دفتری پروفائل میں ڈالنا</string>
-    <string name="help_cloning_text">کلون کرنے سے کسی ایپ کی دوسری، آزاد کاپی دفتری پروفائل میں آ جاتی ہے۔ دونوں کاپیاں ایک ہی ایپ ہیں جو ایک بار محفوظ ہوتی ہے، لیکن ہر ایک کا اپنا ڈیٹا ہوتا ہے اور وہ الگ اکاؤنٹ سے سائن ان ہو سکتی ہے۔\n\nجن فونز کا انسٹالر انکار کرتا ہے (کچھ Honor اور Huawei فون)، ان پر ترتیبات میں “Shizuku سے ایپس کاپی کریں” آن کریں۔</string>
+    <string name="help_cloning_text">کسی ایپ کو کاپی کرنے سے اس کی دوسری، آزاد کاپی دفتری پروفائل میں آ جاتی ہے۔ دونوں کاپیاں ایک ہی ایپ ہیں جو ایک بار محفوظ ہوتی ہے، لیکن ہر ایک کا اپنا ڈیٹا ہوتا ہے اور وہ الگ اکاؤنٹ سے سائن ان ہو سکتی ہے۔\n\nجن فونز کا انسٹالر انکار کرتا ہے (کچھ Honor اور Huawei فون)، ان پر ترتیبات میں “Shizuku سے ایپس کاپی کریں” آن کریں۔</string>
     <string name="help_guides">گائیڈز</string>
     <string name="help_keyboard">دفتری پروفائل میں کی بورڈ</string>
     <string name="help_keyboard_desc">دفتری ایپس کی اپنی کی بورڈ فہرست ہوتی ہے</string>
-    <string name="help_keyboard_text">کی بورڈ ایپ کو دفتری پروفائل میں کلون کریں، پھر: ترتیبات، سسٹم، زبانیں اور ان پٹ، دفتری پروفائل، دفتری کی بورڈ: اسے آن کریں اور کسی دفتری ایپ میں منتخب کریں۔ Shizuku کے ساتھ، کی بورڈ ایپ کے انتظام والے صفحے پر موجود کی بورڈ مددگار یہ آپ کے لیے کر دیتا ہے۔</string>
+    <string name="help_keyboard_text">کی بورڈ ایپ کو دفتری پروفائل میں کاپی کریں، پھر: ترتیبات، سسٹم، زبانیں اور ان پٹ، دفتری پروفائل، دفتری کی بورڈ: اسے آن کریں اور کسی دفتری ایپ میں منتخب کریں۔ Shizuku کے ساتھ، کی بورڈ ایپ کے انتظام والے صفحے پر موجود کی بورڈ مددگار یہ آپ کے لیے کر دیتا ہے۔</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">یہ کیا ہے اور کچھ فیچرز کو اس کی ضرورت کیوں ہے</string>
-    <string name="help_shizuku_text">Shizuku ایک مفت ایپ ہے جو دوسری ایپس کو آپ کی اجازت سے، روٹ کے بغیر، چند سسٹم کمانڈز چلانے دیتی ہے۔ Shelter اسے سسٹم انسٹالر کے بغیر ایپس کلون کرنے، APK فائلیں دفتری پروفائل میں انسٹال کرنے، دفتری پروفائل کے اندر خود کو رسائیاں دینے، اور ذاتی ایپس بند کرنے کے لیے استعمال کرتا ہے۔\n\nروٹ کے بغیر، Shizuku وائرلیس ڈیبگنگ کے ذریعے شروع ہوتا ہے، جس کے لیے Wi-Fi چاہیے، اور ہر ری اسٹارٹ کے بعد اسے دوبارہ شروع کرنا پڑتا ہے۔</string>
+    <string name="help_shizuku_text">Shizuku ایک مفت ایپ ہے جو دوسری ایپس کو آپ کی اجازت سے، روٹ کے بغیر، چند سسٹم کمانڈز چلانے دیتی ہے۔ Shelter اسے سسٹم انسٹالر کے بغیر ایپس کاپی کرنے، APK فائلیں دفتری پروفائل میں انسٹال کرنے، دفتری پروفائل کے اندر خود کو رسائیاں دینے، اور ذاتی ایپس بند کرنے کے لیے استعمال کرتا ہے۔\n\nروٹ کے بغیر، Shizuku وائرلیس ڈیبگنگ کے ذریعے شروع ہوتا ہے، جس کے لیے Wi-Fi چاہیے، اور ہر ری اسٹارٹ کے بعد اسے دوبارہ شروع کرنا پڑتا ہے۔</string>
     <string name="help_screenshots">پروفائلز کے درمیان اسکرین شاٹس اور فائلیں</string>
     <string name="help_screenshots_desc">سنک، شیئر، فائل شٹل</string>
     <string name="help_screenshots_text">• “دفتری اسکرین شاٹس کاپی کریں” دفتری ایپس کے اسکرین شاٹس آپ کی گیلری اور کلپ بورڈ میں ڈالتا ہے۔\n• “دفتری / ذاتی پروفائل میں بھیجیں” ہر شیئر مینو میں نظر آتا ہے۔\n• فائل شٹل ہر پروفائل کی فائلیں دوسری پروفائل کی فائلز ایپ میں دکھاتا ہے۔\n• فائلیں (Plus ٹیب) فولڈر سنک، فولڈرز کی منتقلی اور شیئر مینو میں دفتری ایپس شامل کرتا ہے۔</string>
     <string name="help_switching">اصل Shelter سے آنا</string>
     <string name="help_switching_desc">منتقل ہوں اور اپنی ایپس اور ڈیٹا رکھیں</string>
-    <string name="help_switching_text">اصل Shelter اور Shelter Plus پر مختلف کیز سے دستخط ہیں، اس لیے Android ایک کو دوسرے میں اپ ڈیٹ نہیں کر سکتا، اور دفتری پروفائل اسی ایپ کی ہوتی ہے جس نے اسے بنایا۔\n\n1۔ اصل Shelter میں، اگر یہ سہولت ہو تو اپنی دفتری ایپس کی فہرست ایکسپورٹ کریں، یا انہیں نوٹ کر لیں؛ جو فائلیں چاہییں وہ دفتری پروفائل سے باہر کاپی کر لیں۔\n2۔ دفتری پروفائل ہٹائیں (ترتیبات، اکاؤنٹس، دفتری پروفائل، ہٹائیں)۔\n3۔ اصل Shelter ان انسٹال کریں اور Shelter Plus انسٹال کریں۔\n4۔ Shelter Plus سیٹ اپ کریں، پھر Plus ٹیب، ایپس، “فہرست سے دفتری پروفائل دوبارہ بنائیں” آپ کی فہرست کی ہر چیز ایک ساتھ کلون کر دیتا ہے۔\n\nپرانی دفتری ایپس کے اندر کا ڈیٹا (چیٹس، لاگ انز) کوئی بھی ایپ روٹ کے بغیر منتقل نہیں کر سکتی؛ دوبارہ سائن ان کریں یا ہر ایپ کا اپنا بیک اپ استعمال کریں۔</string>
+    <string name="help_switching_text">اصل Shelter اور Shelter Plus پر مختلف کیز سے دستخط ہیں، اس لیے Android ایک کو دوسرے میں اپ ڈیٹ نہیں کر سکتا، اور دفتری پروفائل اسی ایپ کی ہوتی ہے جس نے اسے بنایا۔\n\n1۔ اصل Shelter میں، اگر یہ سہولت ہو تو اپنی دفتری ایپس کی فہرست ایکسپورٹ کریں، یا انہیں نوٹ کر لیں؛ جو فائلیں چاہییں وہ دفتری پروفائل سے باہر کاپی کر لیں۔\n2۔ دفتری پروفائل ہٹائیں (ترتیبات، اکاؤنٹس، دفتری پروفائل، ہٹائیں)۔\n3۔ اصل Shelter ان انسٹال کریں اور Shelter Plus انسٹال کریں۔\n4۔ Shelter Plus سیٹ اپ کریں، پھر Plus ٹیب، ایپس، “فہرست سے دفتری پروفائل دوبارہ بنائیں” آپ کی فہرست کی ہر ایپ ایک ساتھ کاپی کر دیتا ہے۔\n\nپرانی دفتری ایپس کے اندر کا ڈیٹا (چیٹس، لاگ انز) کوئی بھی ایپ روٹ کے بغیر منتقل نہیں کر سکتی؛ دوبارہ سائن ان کریں یا ہر ایپ کا اپنا بیک اپ استعمال کریں۔</string>
     <string name="help_limits">Android کس چیز کی اجازت نہیں دیتا</string>
     <string name="help_limits_desc">وہ کام جو Shelter نہیں کر سکتا، اور کیوں</string>
     <string name="help_limits_text">• ایک سے زیادہ دفتری پروفائل: Android ایک کی اجازت دیتا ہے۔ موڈز اس کے سب سے قریب ہیں۔\n• دفتری پروفائل میں SMS: Android 11 اور اس کے بعد کبھی نہیں۔ کوڈ ریلے استعمال کریں۔\n• کسی ایپ کو اس کے ڈیٹا سمیت پروفائلز کے درمیان منتقل کرنا: روٹ درکار ہے۔\n• دفتری پروفائل کے اندر SD کارڈز اور USB اسٹکس: آپ کے اپنے فون پر نہیں۔\n• سسٹم کے دفتری سوئچ کی طرح پوری پروفائل کو موقوف کرنا: اس کے بجائے سب کچھ منجمد کرنے کی سہولت ہے۔\n• دفتری ایپس کے لیے SMS یا USB فائل ٹرانسفر بلاک کرنا: صرف کمپنی کی ملکیت والے فونز پر۔</string>
@@ -690,7 +697,7 @@
     <string name="help_tips_all">تمام تجاویز پڑھیں</string>
     <string-array name="plus_tips">
         <item>دفتری ایپ کو منجمد کرنے کے لیے بائیں سوائپ کریں، کھولنے کے لیے دائیں۔</item>
-        <item>کئی ایپس چننے کے لیے انہیں دبائے رکھیں اور ایک ساتھ منجمد، کلون یا گروپ کریں۔</item>
+        <item>کئی ایپس چننے کے لیے انہیں دبائے رکھیں اور ایک ساتھ منجمد، کاپی یا گروپ کریں۔</item>
         <item>موڈ ایپس کے پورے سیٹ بدل دیتا ہے: ہفتے کے دنوں میں “کام” اور ہفتے کو “ویک اینڈ” آزمائیں۔</item>
         <item>جو ایپ ضروری ہو مگر قابلِ اعتبار نہ ہو، اسے ناقابلِ اعتبار ایپس میں شامل کریں: اس سے کیمرا، مائیکروفون اور مقام چھن جاتے ہیں، اور بیک گراؤنڈ میں انٹرنیٹ بھی۔</item>
         <item>دفتری پروفائل میں دوسرے WhatsApp کی تصدیق کے لیے “تصدیقی کوڈز کاپی کریں” آن کریں۔</item>
@@ -889,7 +896,7 @@
     <string name="netplus_soft_cutoff_desc">تب جن ایپس کا انٹرنیٹ کٹا ہے انہیں صرف نام تلاش کرنے سے روکا جاتا ہے، جو کمزور بلاک ہے: وہ پھر بھی کسی مقررہ ایڈریس سے، اپنے خفیہ شدہ DNS سے، کسی ایسے نام سے جو کسی دفتری ایپ نے تھوڑی دیر پہلے تلاش کیا ہو، یا پہلے سے کھلے کنکشن سے سرورز تک پہنچ سکتی ہیں۔</string>
     <!-- Simple view (87) -->
     <string name="look_simple">سادہ منظر</string>
-    <string name="look_simple_desc">Plus ٹیب صرف روزمرہ کے فیچرز دکھاتا ہے۔ باقی سب اپنی جگہ رہتا ہے اور جب آپ اسے بند کریں تو واپس آ جاتا ہے۔</string>
+    <string name="look_simple_desc">ایپس کی فہرستوں میں صرف نام دکھائی دیتے ہیں، اور Plus ٹیب کے گروپس شروع میں سمٹے ہوتے ہیں۔ کچھ بھی ہٹایا نہیں جاتا: سب کچھ دوبارہ دیکھنے کے لیے اسے بند کریں۔</string>
     <string name="hub_show_all">تمام فیچرز دکھائیں</string>
     <string name="hub_show_all_desc">سادہ منظر آن ہے۔ سب کچھ دیکھنے کے لیے ٹیپ کریں۔</string>
     <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->

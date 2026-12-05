@@ -221,17 +221,17 @@
     <string name="appcare_fix_payment_on">तैयार है। Contactless payments खोलने के लिए टैप करें।</string>
 
     <!-- क्लोन करने से पहले -->
-    <string name="appcare_clone">क्लोन करने से पहले</string>
+    <string name="appcare_clone">कॉपी करने से पहले</string>
     <string name="appcare_advice_toggle">बताएं, जब कोई ऐप खुद दो अकाउंट रख सकता हो</string>
-    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram और दूसरे ऐप बिना क्लोन के दूसरा अकाउंट रख सकते हैं। Shelter उन्हें क्लोन करने से पहले यह बताता है।</string>
-    <string name="appcare_advice_title">क्या आपको क्लोन चाहिए?</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram और दूसरे ऐप वर्क प्रोफ़ाइल में कॉपी के बिना दूसरा अकाउंट रख सकते हैं। Shelter उन्हें कॉपी करने से पहले यह बताता है।</string>
+    <string name="appcare_advice_title">क्या आपको कॉपी चाहिए?</string>
     <plurals name="appcare_advice_text">
         <item quantity="one">यह ऐप खुद दूसरा अकाउंट रख सकता है:\n\n%1$s\n\nफिर भी वर्क प्रोफ़ाइल में कॉपी बेहतर है, अगर आप हर अकाउंट के लिए अलग संपर्क चाहते हैं, उनमें से एक को फ़्रीज़ करना चाहते हैं, या दूसरे अकाउंट को अपनी निजी फ़ाइलों और फ़ोटो से दूर रखना चाहते हैं।</item>
         <item quantity="other">ये ऐप खुद दूसरा अकाउंट रख सकते हैं:\n\n%1$s\n\nफिर भी वर्क प्रोफ़ाइल में कॉपी बेहतर है, अगर आप हर अकाउंट के लिए अलग संपर्क चाहते हैं, उनमें से एक को फ़्रीज़ करना चाहते हैं, या दूसरे अकाउंट को अपनी निजी फ़ाइलों और फ़ोटो से दूर रखना चाहते हैं।</item>
     </plurals>
-    <string name="appcare_advice_clone">फिर भी क्लोन करें</string>
-    <string name="appcare_advice_stop_asking">क्लोन करें, दोबारा न पूछें</string>
-    <string name="appcare_advice_off">Shelter दोबारा नहीं पूछेगा। इसे फिर से चालू करने के लिए: Plus, ऐप, अपडेट, सफ़ाई और बैटरी, क्लोन करने से पहले।</string>
+    <string name="appcare_advice_clone">फिर भी कॉपी करें</string>
+    <string name="appcare_advice_stop_asking">कॉपी करें, दोबारा न पूछें</string>
+    <string name="appcare_advice_off">Shelter दोबारा नहीं पूछेगा। इसे फिर से चालू करने के लिए: Plus, ऐप, अपडेट, सफ़ाई और बैटरी, कॉपी करने से पहले।</string>
     <string name="appcare_advice_whatsapp">एक ऐप में दो अकाउंट: सेटिंग, अपने नाम के पास वाला तीर, अकाउंट जोड़ें (दूसरा नंबर चाहिए)</string>
     <string name="appcare_advice_telegram">तीन अकाउंट तक (Premium के साथ ज़्यादा): मेन्यू, अपने नाम के पास वाला तीर, अकाउंट जोड़ें</string>
     <string name="appcare_advice_instagram">पांच अकाउंट तक: आपकी प्रोफ़ाइल, ऊपर आपका यूज़र नेम, अकाउंट जोड़ें</string>
@@ -268,8 +268,8 @@
     <string name="appcare_fix_text_desc_short">Xiaomi HyperOS और MIUI 14: टेक्स्ट चुनने पर क्रैश नहीं</string>
     <string name="appcare_fix_bank_short">ऐप तुरंत बंद हो जाता है</string>
     <string name="appcare_fix_bank_desc_short">कुछ बैंक ऐप को निजी तरफ़ एक कॉपी चाहिए। Shizuku चाहिए</string>
-    <string name="appcare_advice_toggle_short">क्लोन की ज़रूरत न हो, तो बताएं</string>
-    <string name="appcare_advice_toggle_desc_short">कई चैट ऐप बिना क्लोन के दूसरा अकाउंट रख सकते हैं</string>
+    <string name="appcare_advice_toggle_short">कॉपी की ज़रूरत न हो, तो बताएं</string>
+    <string name="appcare_advice_toggle_desc_short">कई चैट ऐप अपनी कॉपी के बिना दूसरा अकाउंट रख सकते हैं</string>
 
     <!-- ऐप पेज -->
     <plurals name="apps_status_new">

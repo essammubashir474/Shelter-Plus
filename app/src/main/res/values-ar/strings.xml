@@ -107,7 +107,7 @@
     <string name="uninstall_success">تم إلغاء تثبيت التطبيق \"%s\" بنجاح</string>
     <string name="freeze_success">تم تجميد التطبيق \"%s\" بنجاح</string>
     <string name="unfreeze_success">تم إلغاء تجميد التطبيق \"%s\" بنجاح</string>
-    <string name="clone_fail_system_app">لا يمكن استنساخ تطبيقات النظام إلى ملف لا يتحكم فيه Shelter.</string>
+    <string name="clone_fail_system_app">لا يمكن نسخ تطبيقات النظام إلى ملف لا يتحكم فيه Shelter.</string>
     <string name="uninstall_fail_system_app">لا يمكن إلغاء تثبيت تطبيقات النظام في ملف لا يتحكم فيه Shelter.</string>
     <string name="unsupported_launcher">لم يمكن إضافة اختصارات إلى مشغّلك. يرجى الاتصال بالمطور للمزيد من المعلومات.</string>
     <string name="app_context_menu_title">ماذا تفعل بـ %s</string>
@@ -119,17 +119,17 @@
     <string name="request_system_alert">يحتاج Shelter إلى إذن <b>الظهور فوق التطبيقات الأخرى</b> كي يعمل مكوك الملفات بشكل صحيح. فعّل الإذن <b>لكلا تطبيقَي</b> Shelter (الشخصي / العمل) الظاهرين في النافذة بعد الضغط على «حسنًا». يُستخدم هذا الإذن لتشغيل خدمات مكوك الملفات في الخلفية.</string>
 
     <!-- MIUI -->
-    <string name="miui_cannot_clone">استنساخ تطبيقات غير تابعة للنظام إلى ملف شخصي آخر غير مدعوم حاليًّا على MIUI. الرجاء استنساخ متجر تطبيقات النظام (مثل <b>متجر Google Play</b>) في الملف الشخصي الآخر ثم تثبيت التطبيقات من هناك.</string>
+    <string name="miui_cannot_clone">نسخ تطبيقات غير تابعة للنظام إلى ملف شخصي آخر غير مدعوم حاليًّا على MIUI. الرجاء نسخ متجر تطبيقات النظام (مثل <b>متجر Google Play</b>) إلى الملف الشخصي الآخر ثم تثبيت التطبيقات من هناك.</string>
     <string name="continue_anyway">إكمال على أي حال</string>
 
     <!-- Formats -->
     <string name="settings_shizuku_clone">نسخ التطبيقات عبر Shizuku</string>
-    <string name="settings_shizuku_clone_desc">يستنسخ التطبيقات بجعل التطبيق المثبّت متاحًا للملف الآخر عبر Shizuku، دون أداة التثبيت في النظام. استخدم هذا إذا كانت أداة التثبيت في نظامك تطلب التأكيد أو كلمة المرور باستمرار داخل الملف الشخصي للعمل ولا تنتهي أبدًا (مثل Honor MagicOS). يتطلب أن يكون Shizuku قيد التشغيل، ويسمح لـ ADB / Shizuku بالوصول إلى الملف الشخصي للعمل.</string>
+    <string name="settings_shizuku_clone_desc">ينسخ التطبيقات بجعل التطبيق المثبّت متاحًا للملف الآخر عبر Shizuku، دون أداة التثبيت في النظام. استخدم هذا إذا كانت أداة التثبيت في نظامك تطلب التأكيد أو كلمة المرور باستمرار داخل الملف الشخصي للعمل ولا تنتهي أبدًا (مثل Honor MagicOS). يتطلب أن يكون Shizuku قيد التشغيل، ويسمح لـ ADB / Shizuku بالوصول إلى الملف الشخصي للعمل.</string>
     <string name="shizuku_not_running">لا يستطيع Shelter الوصول إلى Shizuku. شغّل Shizuku أولًا. إذا كان يعمل بالفعل، فقد بدأ بعد Shelter: أعد تشغيل Shelter ليتصل به. يمكنك أيضًا استخدام أداة التثبيت في النظام بدلًا من ذلك.</string>
     <string name="shizuku_restart_shelter">إعادة تشغيل Shelter</string>
     <string name="shizuku_permission_denied">لم يُسمح لـ Shelter باستخدام Shizuku.</string>
-    <string name="shizuku_cloning">جارٍ استنساخ «%s» عبر Shizuku…</string>
-    <string name="shizuku_clone_failed">فشل الاستنساخ عبر Shizuku:\n\n%s</string>
+    <string name="shizuku_cloning">جارٍ نسخ «%s» عبر Shizuku…</string>
+    <string name="shizuku_clone_failed">فشل نسخ التطبيق عبر Shizuku:\n\n%s</string>
     <string name="shizuku_use_system_installer">استخدام أداة التثبيت في النظام</string>
     <string name="install_failed">فشلت العملية: %s</string>
     <string name="settings_screenshot_sync">نسخ لقطات شاشة العمل</string>
@@ -189,11 +189,11 @@
     <string name="policy_block_add_accounts">منع إضافة الحسابات</string>
     <string name="policy_block_add_accounts_desc">لا يمكن إضافة أي حساب إلى الملف الشخصي للعمل أو إزالته منه</string>
     <string name="policy_block_install_apps">منع تثبيت التطبيقات</string>
-    <string name="policy_block_install_apps_desc">لا يمكن تثبيت أو استنساخ أي شيء في الملف الشخصي للعمل حتى توقف هذا</string>
+    <string name="policy_block_install_apps_desc">لا يمكن تثبيت أي شيء في الملف الشخصي للعمل أو نسخه إليه حتى توقف هذا</string>
     <string name="policy_block_uninstall_apps">منع إلغاء تثبيت التطبيقات</string>
     <string name="policy_block_uninstall_apps_desc">لا يمكن إزالة أي تطبيق من الملف الشخصي للعمل حتى توقف هذا</string>
     <string name="policy_block_unknown_sources">منع التثبيت من خارج متجر التطبيقات</string>
-    <string name="policy_block_unknown_sources_desc">يمنع أيضًا الاستنساخ عبر أداة التثبيت في النظام. الاستنساخ عبر Shizuku يبقى يعمل.</string>
+    <string name="policy_block_unknown_sources_desc">يمنع أيضًا نسخ التطبيقات عبر أداة التثبيت في النظام. النسخ عبر Shizuku يبقى يعمل.</string>
     <string name="policy_backup_service">نسخ Android الاحتياطي للملف الشخصي للعمل</string>
     <string name="policy_backup_service_desc">يُبقي Android النسخ الاحتياطي متوقفًا في ملف شخصي كهذا. أما هل يُنسخ أي شيء بعد تفعيله، فيعتمد على خدمة النسخ الاحتياطي في هاتفك.</string>
     <string name="security_set_work_lock">قفل خاص للملف الشخصي للعمل</string>
@@ -218,7 +218,7 @@
     <string name="network_always_on_vpn_off">متوقف</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">&#x200F;%s، بلا اتصال من دونه</string>
-    <string name="network_no_vpn_apps">لا يوجد تطبيق VPN في الملف الشخصي للعمل. للملف الشخصي للعمل VPN خاص به، منفصل عن VPN الشخصي. استنسخ تطبيق VPN إلى الملف الشخصي للعمل أولًا.</string>
+    <string name="network_no_vpn_apps">لا يوجد تطبيق VPN في الملف الشخصي للعمل. للملف الشخصي للعمل VPN خاص به، منفصل عن VPN الشخصي. انسخ تطبيق VPN إلى الملف الشخصي للعمل أولًا.</string>
     <string name="network_vpn_lockdown_question">هل تريد منع كل اتصالات تطبيقات العمل كلما كان هذا الـ VPN غير متصل؟</string>
     <string name="network_vpn_lockdown_yes">المنع بدون VPN</string>
     <string name="network_vpn_lockdown_no">السماح بدون VPN</string>
@@ -355,7 +355,7 @@
     <string name="unsuspend_app">استئناف</string>
     <string name="manage_app">إدارة…</string>
     <string name="move_to_work_profile">نقل إلى الملف الشخصي للعمل</string>
-    <string name="move_to_work_profile_desc">سيُستنسخ «%s» إلى الملف الشخصي للعمل، ثم سيطلب Android إلغاء تثبيته من ملفك الشخصي.\n\nينتقل التطبيق فقط. لا يمكن نقل بياناته: النسخة في الملف الشخصي للعمل تبدأ فارغة، وتُحذف بيانات النسخة الشخصية عند إلغاء تثبيتها.</string>
+    <string name="move_to_work_profile_desc">سيُنسخ «%s» إلى الملف الشخصي للعمل، ثم سيطلب Android إلغاء تثبيته من ملفك الشخصي.\n\nينتقل التطبيق فقط. لا يمكن نقل بياناته: النسخة في الملف الشخصي للعمل تبدأ فارغة، وتُحذف بيانات النسخة الشخصية عند إلغاء تثبيتها.</string>
     <string name="next_steps_title">«%s» في الملف الشخصي للعمل</string>
     <string name="next_step_shortcut">إضافة اختصار إلى الشاشة الرئيسية</string>
     <string name="next_step_manage">مراجعة أذوناته وإعداداته</string>
@@ -599,7 +599,7 @@
     <string name="dashboard_sync_on">مزامنة لقطات الشاشة: مفعّلة.</string>
     <string name="dashboard_sync_off">مزامنة لقطات الشاشة: متوقفة.</string>
     <string name="tools_whats_new">ما الجديد في هذا الإصدار</string>
-    <string name="whats_new_text">الجديد في Shelter Plus 2.1\n\nمظهر أبسط\n\n• يعرض تبويب Plus بطاقات كبيرة لما تستخدمه كل يوم. والباقي في مجموعات تُطوى.\n• في أعلى كل صفحة بطاقة تخبرك بفائدة الصفحة وبالحالة الآن.\n• الصفحات الطويلة مطوية: الإعدادات الرئيسية أولًا، والباقي تحت «المزيد في هذه الصفحة». يمكنك إيقاف ذلك في «المظهر والإحساس».\n• أيقونة جديدة للتطبيق\n\nترحيب عند البداية\n\n• بعد الإعداد يسألك Shelter Plus عمّا تريد فعله: حساب ثانٍ، تطبيق غير موثوق، الأطفال، العمل، الخصوصية، أو مجرد استكشاف. ثم تحصل على قائمة قصيرة بالخطوات.\n• أكملت الإعداد من قبل؟ اختر هدفًا في «دليل الإعداد».\n\nالجديد في تبويب Plus\n\n• القفل والإيقاف المؤقت: اقفل تطبيقات العمل أسرع، أو أوقفها مؤقتًا\n• الطوارئ: عندما يكون هاتفك مع شخص آخر\n• من يرى تطبيقاتك: اعثر على تطبيقات يمكنها مراقبة تطبيقاتك\n• مساعدات يومية: مساعدة للعائلة وجهات الاتصال والعمل الحر\n• أدوات متقدمة: الاختصارات والمجلدات وإعدادات التطبيقات\n• دليل الإعداد: خطوات لما تحتاج إليه\n• العناية بالتطبيقات (في «التطبيقات»): حافظ على تطبيقات العمل محدّثة ومرتبة وخفيفة على البطارية\n\nوأيضًا\n\n• يمكن تشغيل كل ميزة من تطبيقات الأتمتة مثل MacroDroid.\n• كل ذلك بـ 12 لغة إضافية\n• إصلاحات كثيرة، وأسماء أوضح، وكلمات أبسط\n\n&#x200F;Shelter Plus هو Shelter مع إصلاحات لهواتف Honor / MagicOS، من Essam.</string>
+    <string name="whats_new_text">الجديد في Shelter Plus 2.1\n\nمظهر أبسط\n\n• يعرض تبويب Plus بطاقات كبيرة لما تستخدمه كل يوم. والباقي في مجموعات تُطوى.\n• في أعلى كل صفحة بطاقة تخبرك بفائدة الصفحة وبالحالة الآن.\n• الصفحات الطويلة مطوية: الإعدادات الرئيسية أولًا، والباقي تحت «المزيد في هذه الصفحة». يمكنك إيقاف ذلك في «المظهر والإحساس».\n• أيقونة جديدة للتطبيق\n\nترحيب عند البداية\n\n• بعد الإعداد يسألك Shelter Plus عمّا تريد فعله: حساب ثانٍ، تطبيق غير موثوق، الأطفال، العمل، الخصوصية، أو مجرد استكشاف. ثم تحصل على قائمة قصيرة بالخطوات.\n• أكملت الإعداد من قبل؟ اختر هدفًا في «دليل الإعداد».\n\nالجديد في تبويب Plus\n\n• القفل والإيقاف المؤقت: اقفل تطبيقات العمل أسرع، أو أوقفها مؤقتًا\n• الطوارئ: عندما يكون هاتفك مع شخص آخر\n• من يرى تطبيقاتك: اعثر على تطبيقات يمكنها مراقبة تطبيقاتك\n• مساعدات يومية: مساعدة للعائلة وجهات الاتصال والعمل الحر\n• أدوات متقدمة: الاختصارات والمجلدات وإعدادات التطبيقات\n• دليل الإعداد: خطوات لما تحتاج إليه\n• العناية بالتطبيقات (في «التطبيقات»): حافظ على تطبيقات العمل محدّثة ومرتبة وخفيفة على البطارية\n\nوأيضًا\n\n• يمكن تشغيل كل ميزة من تطبيقات الأتمتة مثل MacroDroid.\n• الصفحات الجديدة مترجمة أيضًا إلى 12 لغة\n• إصلاحات كثيرة، وأسماء أوضح، وكلمات أبسط\n\n&#x200F;Shelter Plus هو Shelter مع إصلاحات لهواتف Honor / MagicOS، من Essam.</string>
     <string name="tools_category_backup">النسخ الاحتياطي</string>
     <string name="tools_export">تصدير إعدادات Shelter</string>
     <string name="tools_export_desc">قائمة التجميد التلقائي، والمجموعات، والمفاتيح، والقيود، والأتمتة، وخيارات المزامنة، في ملف واحد. بدون تطبيقات ولا بيانات تطبيقات.</string>
@@ -684,7 +684,7 @@
     <string name="panic_confirm">يحذف هذا الملف الشخصي للعمل وكل ما فيه فورًا: التطبيقات وبياناتها والصور والملفات. لا يمكن التراجع عن ذلك.</string>
     <string name="setup_check_title">ما وجده Shelter على هذا الهاتف:</string>
     <string name="setup_check_no_feature">- برنامج الهاتف لا يتضمن الملفات الشخصية للعمل أصلًا. لا يستطيع أي تطبيق إضافة واحد.</string>
-    <string name="setup_check_other_profile">- يوجد ملف شخصي آخر بالفعل: ملف شخصي للعمل، أو التطبيقات المستنسخة من الشركة المصنّعة («App twin»، «التطبيقات المزدوجة»)، أو مساحة خاصة. يسمح Android بملف شخصي واحد للعمل، وعدة هواتف لا تسمح به بجانب ميزة استنساخ التطبيقات الخاصة بها. أزل ذلك الملف الشخصي أو أوقف استنساخ التطبيقات، ثم حاول مجددًا.</string>
+    <string name="setup_check_other_profile">- يوجد ملف شخصي آخر بالفعل: ملف شخصي للعمل، أو نُسخ التطبيقات الخاصة بالشركة المصنّعة للهاتف («App twin»، «التطبيقات المزدوجة»)، أو مساحة خاصة. يسمح Android بملف شخصي واحد للعمل، وعدة هواتف لا تسمح به بجانب نُسخ التطبيقات الخاصة بها. أزل ذلك الملف الشخصي أو أوقف نُسخ التطبيقات في الهاتف، ثم حاول مجددًا.</string>
     <string name="setup_check_secondary_user">- أنت مسجّل الدخول كمستخدم إضافي على هذا الهاتف. لا يمكن إضافة ملف شخصي للعمل إلا من المستخدم الرئيسي.</string>
     <string name="setup_check_refused">- يرفض Android إنشاء ملف شخصي للعمل هنا دون ذكر السبب. ربما أوقفه تطبيق لإدارة الأجهزة، أو الشركة المصنّعة.</string>
     <string name="setup_check_nothing">- لا شيء يفسّر ذلك. ربما أُلغي الإعداد، أو فشلت شاشة الإعداد الخاصة بالهاتف.</string>
@@ -693,7 +693,7 @@
     <string name="vpn_helper_pick">تطبيق VPN لديك</string>
     <string name="vpn_helper_already">(موجود بالفعل في الملف الشخصي للعمل)</string>
     <string name="vpn_helper_none">لا يوجد تطبيق VPN مثبّت في ملفك الشخصي. ثبّت واحدًا هناك أولًا، أو ثبّته مباشرة في الملف الشخصي للعمل.</string>
-    <string name="vpn_helper_clone_failed">تعذّر استنساخ «%s». استنسخه من تبويب «الشخصي»، ثم ارجع إلى هنا.</string>
+    <string name="vpn_helper_clone_failed">تعذّر نسخ «%s» إلى الملف الشخصي للعمل. انسخه من تبويب «الشخصي»، ثم ارجع إلى هنا.</string>
     <string name="vpn_helper_next">«%1$s» في الملف الشخصي للعمل. بقيت خطوتان:\n\n1. افتحه هناك مرة، وسجّل الدخول واتصل. إنها نسخة منفصلة بإعداداتها الخاصة.\n\n2. اجعله VPN دائم التشغيل، ليشغّله Android وحده ولا تعمل تطبيقات العمل أبدًا من دونه.</string>
     <string name="vpn_helper_open">فتحه</string>
     <string name="vpn_helper_always_on">جعله دائم التشغيل</string>

@@ -216,16 +216,16 @@
     <string name="appcare_fix_payment_on">Siap. Ketuk untuk membuka Pembayaran nirsentuh.</string>
 
     <!-- sebelum mengkloning -->
-    <string name="appcare_clone">Sebelum mengkloning</string>
+    <string name="appcare_clone">Sebelum menyalin</string>
     <string name="appcare_advice_toggle">Beri tahu jika aplikasi bisa memuat dua akun sendiri</string>
-    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram, dan lainnya bisa memuat akun kedua tanpa kloning. Shelter memberi tahu Anda sebelum mengkloningnya.</string>
-    <string name="appcare_advice_title">Perlukah dikloning?</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram, dan lainnya bisa memuat akun kedua tanpa salinan di profil kerja. Shelter memberi tahu Anda sebelum menyalinnya.</string>
+    <string name="appcare_advice_title">Perlukah disalin?</string>
     <plurals name="appcare_advice_text">
         <item quantity="other">Aplikasi ini bisa memuat akun kedua sendiri:\n\n%1$s\n\nSalinan di profil kerja tetap lebih baik jika Anda ingin kontak terpisah untuk tiap akun, ingin membekukan salah satunya, atau ingin menjauhkan akun kedua dari file dan foto pribadi Anda.</item>
     </plurals>
-    <string name="appcare_advice_clone">Tetap kloning</string>
-    <string name="appcare_advice_stop_asking">Kloning, jangan tanya lagi</string>
-    <string name="appcare_advice_off">Shelter tidak akan bertanya lagi. Untuk mengaktifkannya lagi: Plus, Aplikasi, Pembaruan, bersih-bersih, dan baterai, Sebelum mengkloning.</string>
+    <string name="appcare_advice_clone">Tetap salin</string>
+    <string name="appcare_advice_stop_asking">Salin, jangan tanya lagi</string>
+    <string name="appcare_advice_off">Shelter tidak akan bertanya lagi. Untuk mengaktifkannya lagi: Plus, Aplikasi, Pembaruan, bersih-bersih, dan baterai, Sebelum menyalin.</string>
     <string name="appcare_advice_whatsapp">dua akun di satu aplikasi: Setelan, panah di samping nama Anda, Tambah akun (perlu nomor kedua)</string>
     <string name="appcare_advice_telegram">hingga tiga akun (lebih banyak dengan Premium): menu, panah di samping nama Anda, Tambah Akun</string>
     <string name="appcare_advice_instagram">hingga lima akun: profil Anda, nama pengguna Anda di atas, Tambahkan akun</string>
@@ -262,8 +262,8 @@
     <string name="appcare_fix_text_desc_short">Xiaomi HyperOS dan MIUI 14: tak mogok saat Anda memilih teks</string>
     <string name="appcare_fix_bank_short">Aplikasi langsung tertutup</string>
     <string name="appcare_fix_bank_desc_short">Beberapa aplikasi bank perlu salinan di sisi pribadi. Perlu Shizuku</string>
-    <string name="appcare_advice_toggle_short">Beri tahu jika tak perlu kloning</string>
-    <string name="appcare_advice_toggle_desc_short">Banyak aplikasi chat bisa memuat akun kedua tanpa kloning</string>
+    <string name="appcare_advice_toggle_short">Beri tahu jika tak perlu salinan</string>
+    <string name="appcare_advice_toggle_desc_short">Banyak aplikasi chat bisa memuat akun kedua tanpa salinan aplikasinya</string>
 
     <!-- Aplikasi -->
     <plurals name="apps_status_new">

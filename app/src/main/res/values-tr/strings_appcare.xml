@@ -220,17 +220,17 @@
     <string name="appcare_fix_payment_on">Hazır. Temassız ödemeleri açmak için dokunun.</string>
 
     <!-- klonlamadan önce -->
-    <string name="appcare_clone">Klonlamadan önce</string>
+    <string name="appcare_clone">Kopyalamadan önce</string>
     <string name="appcare_advice_toggle">Bir uygulama iki hesabı kendisi tutabiliyorsa söyle</string>
-    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram ve diğerleri klon olmadan ikinci bir hesap tutabilir. Shelter bunları klonlamadan önce bunu söyler.</string>
-    <string name="appcare_advice_title">Klona ihtiyacınız var mı?</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram ve diğerleri iş profilinde bir kopya olmadan ikinci bir hesap tutabilir. Shelter bunları kopyalamadan önce bunu söyler.</string>
+    <string name="appcare_advice_title">Kopyaya ihtiyacınız var mı?</string>
     <plurals name="appcare_advice_text">
         <item quantity="one">Bu uygulama ikinci bir hesabı kendisi tutabilir:\n\n%1$s\n\nYine de her hesap için ayrı kişiler istiyorsanız, birini dondurmak istiyorsanız ya da ikinci hesabı kişisel dosyalarınızdan ve fotoğraflarınızdan uzak tutmak istiyorsanız iş profilindeki bir kopya daha iyidir.</item>
         <item quantity="other">Bu uygulamalar ikinci bir hesabı kendileri tutabilir:\n\n%1$s\n\nYine de her hesap için ayrı kişiler istiyorsanız, birini dondurmak istiyorsanız ya da ikinci hesabı kişisel dosyalarınızdan ve fotoğraflarınızdan uzak tutmak istiyorsanız iş profilindeki bir kopya daha iyidir.</item>
     </plurals>
-    <string name="appcare_advice_clone">Yine de klonla</string>
-    <string name="appcare_advice_stop_asking">Klonla, bir daha sorma</string>
-    <string name="appcare_advice_off">Shelter bir daha sormayacak. Yeniden açmak için: Plus, Uygulamalar, Güncellemeler, temizlik ve pil, Klonlamadan önce.</string>
+    <string name="appcare_advice_clone">Yine de kopyala</string>
+    <string name="appcare_advice_stop_asking">Kopyala, bir daha sorma</string>
+    <string name="appcare_advice_off">Shelter bir daha sormayacak. Yeniden açmak için: Plus, Uygulamalar, Güncellemeler, temizlik ve pil, Kopyalamadan önce.</string>
     <string name="appcare_advice_whatsapp">tek uygulamada iki hesap: Ayarlar, adınızın yanındaki ok, Hesap ekle (ikinci bir numara gerekir)</string>
     <string name="appcare_advice_telegram">en fazla üç hesap (Premium ile daha fazla): menü, adınızın yanındaki ok, Hesap ekle</string>
     <string name="appcare_advice_instagram">en fazla beş hesap: profiliniz, üstteki kullanıcı adınız, Hesap ekle</string>
@@ -267,8 +267,8 @@
     <string name="appcare_fix_text_desc_short">Xiaomi HyperOS ve MIUI 14: metin seçince çökme olmaz</string>
     <string name="appcare_fix_bank_short">Uygulama hemen kapanıyor</string>
     <string name="appcare_fix_bank_desc_short">Bazı banka uygulamaları kişisel tarafta kopya ister. Shizuku gerekli</string>
-    <string name="appcare_advice_toggle_short">Klon gerekmiyorsa söyle</string>
-    <string name="appcare_advice_toggle_desc_short">Birçok sohbet uygulaması klonsuz ikinci bir hesap tutabilir</string>
+    <string name="appcare_advice_toggle_short">Kopya gerekmiyorsa söyle</string>
+    <string name="appcare_advice_toggle_desc_short">Birçok sohbet uygulaması, kopyası olmadan ikinci bir hesap tutabilir</string>
 
     <!-- Uygulamalar -->
     <plurals name="apps_status_new">

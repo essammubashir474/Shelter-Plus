@@ -54,7 +54,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">لا شيء بعد</string>
     <string name="plus_and_more">و%1$d غيرها</string>
-    <string name="plus_no_work_apps">لا توجد تطبيقات في الملف الشخصي للعمل بعد. استنسخ بعضها من تبويب «الشخصي» أولًا.</string>
+    <string name="plus_no_work_apps">لا توجد تطبيقات في الملف الشخصي للعمل بعد. انسخ بعضها من تبويب «الشخصي» أولًا.</string>
     <string name="plus_work_unreachable">لا يستطيع Shelter الوصول إلى الملف الشخصي للعمل الآن. ارجع وافتح هذه الصفحة مرة أخرى.</string>
     <string name="plus_minutes_short">%1$d د</string>
     <string name="plus_hours_short">%1$d س</string>
@@ -184,7 +184,7 @@
     <string name="quarantine_notifications">بلا إشعارات</string>
     <string name="quarantine_switches_note">للكاميرا والموقع مفاتيح خاصة بهما في إعدادات الملف الشخصي للعمل، الخصوصية والقيود.</string>
     <string name="quarantine_strict">بداية صارمة للتطبيقات الجديدة</string>
-    <string name="quarantine_strict_desc">التطبيقات التي تُثبَّت أو تُستنسخ في الملف الشخصي للعمل من الآن تبدأ والكاميرا والميكروفون والموقع وجهات الاتصال مرفوضة. يمكنك السماح بها واحدًا تلو الآخر لاحقًا.</string>
+    <string name="quarantine_strict_desc">التطبيقات التي تُثبَّت في الملف الشخصي للعمل أو تُنسخ إليه من الآن تبدأ والكاميرا والميكروفون والموقع وجهات الاتصال مرفوضة. يمكنك السماح بها واحدًا تلو الآخر لاحقًا.</string>
     <string name="quarantine_lockdown">المكالمات الهاتفية</string>
     <string name="policy_block_outgoing_calls">حظر المكالمات الصادرة من تطبيقات العمل</string>
     <string name="policy_block_outgoing_calls_desc">لا تستطيع تطبيقات العمل إجراء مكالمات هاتفية</string>
@@ -328,7 +328,7 @@
     <string name="stats_focus_minutes">دقائق في جلسات التركيز</string>
     <string name="stats_focus_sessions">جلسات التركيز</string>
     <string name="stats_mode_switches">مرات تبديل الوضع</string>
-    <string name="stats_clones">تطبيقات استُنسخت</string>
+    <string name="stats_clones">تطبيقات نُسخت</string>
     <string name="stats_limits">حدود يومية بُلغت</string>
     <string name="stats_quarantined">تطبيقات غير موثوقة معزولة</string>
     <string name="stats_files">ملفات أُرسلت بين الملفين</string>
@@ -352,7 +352,7 @@
     <string name="ach_shapeshifter">متقلّب الأشكال</string>
     <string name="ach_shapeshifter_desc">بدّل الأوضاع 10 مرات</string>
     <string name="ach_collector">الجامع</string>
-    <string name="ach_collector_desc">استنسخ 5 تطبيقات</string>
+    <string name="ach_collector_desc">انسخ 5 تطبيقات</string>
     <string name="ach_quarantine">حارس البوابة</string>
     <string name="ach_quarantine_desc">اعزل تطبيقًا غير موثوق</string>
     <string name="ach_limit">يكفي لليوم</string>
@@ -386,7 +386,7 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">يحتاج إلى SMS؟</string>
     <string name="clone_sms_desc">يستطيع %1$s قراءة الرسائل النصية. لا يسمح Android أبدًا للتطبيقات في الملف الشخصي للعمل بقراءة رسائل SMS، لذلك لن يُملأ رمز التحقق عبر SMS تلقائيًا هناك. شغّل «رموز لتطبيقات العمل» (حسابان) لنسخ الرموز يدويًا، أو أبقِ تطبيقات البنوك والدفع في ملفك الشخصي.</string>
-    <string name="clone_sms_anyway">الاستنساخ على أي حال</string>
+    <string name="clone_sms_anyway">النسخ على أي حال</string>
     <plurals name="clone_done">
         <item quantity="zero">أصبح %1$d تطبيق في الملف الشخصي للعمل.</item>
         <item quantity="one">أصبح تطبيق واحد في الملف الشخصي للعمل.</item>
@@ -395,14 +395,14 @@
         <item quantity="many">أصبح %1$d تطبيقًا في الملف الشخصي للعمل.</item>
         <item quantity="other">أصبح %1$d تطبيق في الملف الشخصي للعمل.</item>
     </plurals>
-    <string name="clone_some_failed">لم يتم استنساخها</string>
+    <string name="clone_some_failed">لم يتم نسخها</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">الملف الشخصي للعمل مساحة ثانية فيها نسخة خاصة بها من كل تطبيق. يمكن لهذه النسخة تسجيل الدخول بحساب مختلف: رقم WhatsApp ثانٍ، أو Instagram للعمل، أو حساب ثانٍ في لعبة، أو حساب سائق ثانٍ.</string>
     <string name="dual_whatsapp">&#x200F;WhatsApp ثانٍ</string>
     <string name="dual_whatsapp_missing">ثبّت WhatsApp أو WhatsApp Business في ملفك الشخصي أولًا</string>
     <string name="dual_step_clone">1. ضع %1$s في الملف الشخصي للعمل</string>
-    <string name="dual_step_clone_desc">انقر لاستنساخه. لن يُمسّ WhatsApp الشخصي لديك.</string>
+    <string name="dual_step_clone_desc">انقر لنسخه إلى هناك. لن يُمسّ WhatsApp الشخصي لديك.</string>
     <string name="dual_step_done">1. ‏%1$s موجود في الملف الشخصي للعمل</string>
     <string name="dual_step_done_desc">افتحه من تبويب «العمل» أو من أيقونته التي تحمل شارة العمل.</string>
     <string name="dual_step_verify">2. تحقّق من الرقم الثاني</string>
@@ -425,7 +425,7 @@
     <string name="dual_set_none_all">لا يوجد في هاتفك بعد أي تطبيق من هذه المجموعات.</string>
     <string name="dual_set_all_there">كل ما لديك منها موجود أصلًا في الملف الشخصي للعمل</string>
     <string name="dual_set_offer">يمكن إضافة: %1$s</string>
-    <string name="dual_clone_chosen">استنساخ</string>
+    <string name="dual_clone_chosen">نسخ التطبيقات</string>
     <string name="dual_labels">التمييز بين النسختين</string>
     <string name="dual_label_add">إعطاء نسخة العمل اسمًا</string>
     <string name="dual_label_add_desc">يظهر بجانب اسمها في Shelter، مثلًا «WhatsApp (المتجر)»</string>
@@ -560,10 +560,10 @@
     <string name="apps_new_dialog_show">أرني</string>
     <string name="apps_rebuild">إعادة بناء الملف الشخصي للعمل من قائمة</string>
     <string name="apps_rebuild_file">اختر قائمة تطبيقات</string>
-    <string name="apps_rebuild_file_desc">القائمة التي يصدّرها Shelter (نظرة عامة ونسخ احتياطي ومساعدة)، أو القائمة التي حفظها تطبيق Shelter Plus Switcher (للانتقال من Shelter الأصلي)، أو أي نص يحتوي على أسماء حزم. كل ما فيها مثبّت في ملفك الشخصي سيُستنسخ.</string>
+    <string name="apps_rebuild_file_desc">القائمة التي يصدّرها Shelter (نظرة عامة ونسخ احتياطي ومساعدة)، أو القائمة التي حفظها تطبيق Shelter Plus Switcher (للانتقال من Shelter الأصلي)، أو أي نص يحتوي على أسماء حزم. كل ما فيها مثبّت في ملفك الشخصي سيُنسخ إلى الملف الشخصي للعمل.</string>
     <string name="apps_rebuild_nothing">كل ما في القائمة موجود أصلًا في الملف الشخصي للعمل.</string>
     <string name="apps_rebuild_missing">هذه التطبيقات في القائمة لكنها غير مثبّتة في ملفك الشخصي. ثبّتها أولًا (أو ثبّتها مباشرة في الملف الشخصي للعمل):</string>
-    <string name="apps_rebuild_continue">استنساخ البقية</string>
+    <string name="apps_rebuild_continue">نسخ البقية</string>
     <string name="apps_defaults">التطبيقات التلقائية في الملف الشخصي للعمل</string>
     <string name="apps_default_browser">المتصفح للروابط في تطبيقات العمل</string>
     <string name="apps_default_mail">تطبيق البريد</string>
@@ -572,7 +572,7 @@
     <string name="apps_default_none">لا يوجد تطبيق من هذا النوع في الملف الشخصي للعمل بعد.</string>
     <string name="apps_stores">متاجر التطبيقات في الملف الشخصي للعمل</string>
     <string name="apps_store_there">موجود أصلًا في الملف الشخصي للعمل</string>
-    <string name="apps_store_clone">مثبّت في ملفك الشخصي: انقر لاستنساخه</string>
+    <string name="apps_store_clone">مثبّت في ملفك الشخصي: انقر لنسخه إلى الملف الشخصي للعمل</string>
     <string name="apps_store_get">غير مثبّت: انقر لفتح موقعه في متصفح الملف الشخصي للعمل</string>
     <string name="apps_install">التثبيت</string>
     <string name="apps_from_link">التثبيت من رابط</string>
@@ -663,6 +663,13 @@
     <string name="health_codes_desc">يحتاج Shelter إلى الوصول إلى الإشعارات ليجد رموز تسجيل الدخول.</string>
     <string name="health_battery">العمل في الخلفية</string>
     <string name="health_battery_desc">بدونه، قد يوقف Android تطبيق Shelter، وتتأخر الأتمتة.</string>
+    <string name="health_restart_ok">لا حاجة إلى إعادة التشغيل.</string>
+    <string name="health_usage_ok">مسموح، للتجميد بعد الخروج والحدود والتطبيقات غير الموثوقة والإحصاءات.</string>
+    <string name="health_listener_ok">مسموح، لتنبيهات الساعة والتطبيقات المكتومة التي تستخدمها.</string>
+    <string name="health_link_ok">متصل، لتبقى تنبيهات الساعة واصلة.</string>
+    <string name="health_notifications_ok">مسموح، للرموز وتنبيهات الساعة والتحديثات والتقارير.</string>
+    <string name="health_codes_ok">مسموح، ليجد Shelter رموز تسجيل الدخول.</string>
+    <string name="health_battery_ok">مسموح، ليبقى Shelter يعمل وتعمل الأتمتة في وقتها.</string>
     <string name="health_errors">الأخطاء في آخر يوم</string>
     <string name="health_errors_none">لا شيء.</string>
     <plurals name="health_errors_some">
@@ -689,22 +696,22 @@
     <string name="help_freezing">ماذا يفعل التجميد</string>
     <string name="help_freezing_desc">وكيف يختلف عن الإيقاف المؤقت</string>
     <string name="help_freezing_text">التطبيق المجمّد متوقف تمامًا: لا يمكنه العمل، ولا عرض الإشعارات، ويختفي من الشاشة الرئيسية حتى تلغي تجميده. تبقى بياناته محفوظة.\n\nالتطبيق المتوقف مؤقتًا يحتفظ بأيقونته لكن لا يمكن فتحه ويبقى صامتًا.\n\nالتجميد هو أقوى طريقة في Android لمنع تطبيق من تتبّعك أو من استنزاف البطارية في الخلفية.</string>
-    <string name="help_cloning">استنساخ التطبيقات</string>
+    <string name="help_cloning">نسخ التطبيقات</string>
     <string name="help_cloning_desc">وضع تطبيق في الملف الشخصي للعمل</string>
-    <string name="help_cloning_text">الاستنساخ يضع نسخة ثانية مستقلة من التطبيق في الملف الشخصي للعمل. النسختان هما التطبيق نفسه مخزّنًا مرة واحدة، لكن لكل منهما بياناتها، ويمكنها تسجيل الدخول بحساب مختلف.\n\nفي الهواتف التي ترفض أداة التثبيت فيها ذلك (بعض هواتف Honor وHuawei)، فعّل «نسخ التطبيقات عبر Shizuku» في الإعدادات.</string>
+    <string name="help_cloning_text">نسخ التطبيق يضع نسخة ثانية مستقلة منه في الملف الشخصي للعمل. النسختان هما التطبيق نفسه مخزّنًا مرة واحدة، لكن لكل منهما بياناتها، ويمكنها تسجيل الدخول بحساب مختلف.\n\nفي الهواتف التي ترفض أداة التثبيت فيها ذلك (بعض هواتف Honor وHuawei)، فعّل «نسخ التطبيقات عبر Shizuku» في الإعدادات.</string>
     <string name="help_guides">الأدلة</string>
     <string name="help_keyboard">لوحة مفاتيح في الملف الشخصي للعمل</string>
     <string name="help_keyboard_desc">تطبيقات العمل تستخدم قائمة لوحات مفاتيح خاصة بها</string>
-    <string name="help_keyboard_text">استنسخ تطبيق لوحة المفاتيح في الملف الشخصي للعمل، ثم: الإعدادات، النظام، اللغات والإدخال، الملف الشخصي للعمل، لوحة مفاتيح العمل: فعّلها واخترها في أحد تطبيقات العمل. مع Shizuku، يقوم مساعد لوحة المفاتيح في صفحة «إدارة» لتطبيق لوحة المفاتيح بذلك عنك.</string>
+    <string name="help_keyboard_text">انسخ تطبيق لوحة المفاتيح إلى الملف الشخصي للعمل، ثم: الإعدادات، النظام، اللغات والإدخال، الملف الشخصي للعمل، لوحة مفاتيح العمل: فعّلها واخترها في أحد تطبيقات العمل. مع Shizuku، يقوم مساعد لوحة المفاتيح في صفحة «إدارة» لتطبيق لوحة المفاتيح بذلك عنك.</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">ما هو، ولماذا تحتاج إليه بعض الميزات</string>
-    <string name="help_shizuku_text">&#x200F;Shizuku تطبيق مجاني يتيح لتطبيقات أخرى تنفيذ بعض أوامر النظام بإذنك، دون روت. يستخدمه Shelter لاستنساخ التطبيقات دون أداة التثبيت في النظام، ولتثبيت ملفات APK في الملف الشخصي للعمل، ولمنح نفسه صلاحيات وصول داخل الملف الشخصي للعمل، ولإيقاف التطبيقات الشخصية.\n\nدون روت، يُشغَّل Shizuku عبر «تصحيح الأخطاء اللاسلكي»، الذي يحتاج إلى Wi-Fi، ويجب تشغيله مجددًا بعد كل إعادة تشغيل للهاتف.</string>
+    <string name="help_shizuku_text">&#x200F;Shizuku تطبيق مجاني يتيح لتطبيقات أخرى تنفيذ بعض أوامر النظام بإذنك، دون روت. يستخدمه Shelter لنسخ التطبيقات دون أداة التثبيت في النظام، ولتثبيت ملفات APK في الملف الشخصي للعمل، ولمنح نفسه صلاحيات وصول داخل الملف الشخصي للعمل، ولإيقاف التطبيقات الشخصية.\n\nدون روت، يُشغَّل Shizuku عبر «تصحيح الأخطاء اللاسلكي»، الذي يحتاج إلى Wi-Fi، ويجب تشغيله مجددًا بعد كل إعادة تشغيل للهاتف.</string>
     <string name="help_screenshots">لقطات الشاشة والملفات بين الملفين</string>
     <string name="help_screenshots_desc">المزامنة، المشاركة، مكوك الملفات</string>
     <string name="help_screenshots_text">• «نسخ لقطات شاشة العمل» يضع لقطات شاشة تطبيقات العمل في معرض الصور والحافظة.\n• «إرسال إلى الملف الشخصي للعمل / الشخصي» يظهر في كل قائمة مشاركة.\n• مكوك الملفات يعرض ملفات كل ملف شخصي في تطبيق الملفات للملف الآخر.\n• الملفات (تبويب Plus) يضيف مزامنة المجلدات ونقل المجلدات وتطبيقات العمل في قائمة المشاركة.</string>
     <string name="help_switching">الانتقال من Shelter الأصلي</string>
     <string name="help_switching_desc">انتقل واحتفظ بتطبيقاتك وبياناتك</string>
-    <string name="help_switching_text">&#x200F;Shelter الأصلي وShelter Plus موقّعان بمفتاحين مختلفين، لذلك لا يستطيع Android تحديث أحدهما إلى الآخر، والملف الشخصي للعمل يتبع التطبيق الذي أنشأه.\n\n1. في Shelter الأصلي، صدِّر قائمة تطبيقات العمل إن كان يتيح ذلك، أو دوّنها؛ وانسخ الملفات التي تحتاجها إلى خارج الملف الشخصي للعمل.\n2. احذف الملف الشخصي للعمل (الإعدادات، الحسابات، الملف الشخصي للعمل، إزالة).\n3. أزل تثبيت Shelter الأصلي وثبّت Shelter Plus.\n4. أعِدّ Shelter Plus، ثم من تبويب Plus، التطبيقات، «إعادة بناء الملف الشخصي للعمل من قائمة» يستنسخ كل ما في قائمتك دفعة واحدة.\n\nالبيانات داخل تطبيقات العمل القديمة (المحادثات وتسجيلات الدخول) لا يمكن لأي تطبيق نقلها دون روت؛ سجّل الدخول مجددًا أو استخدم النسخ الاحتياطي الخاص بكل تطبيق.</string>
+    <string name="help_switching_text">&#x200F;Shelter الأصلي وShelter Plus موقّعان بمفتاحين مختلفين، لذلك لا يستطيع Android تحديث أحدهما إلى الآخر، والملف الشخصي للعمل يتبع التطبيق الذي أنشأه.\n\n1. في Shelter الأصلي، صدِّر قائمة تطبيقات العمل إن كان يتيح ذلك، أو دوّنها؛ وانسخ الملفات التي تحتاجها إلى خارج الملف الشخصي للعمل.\n2. احذف الملف الشخصي للعمل (الإعدادات، الحسابات، الملف الشخصي للعمل، إزالة).\n3. أزل تثبيت Shelter الأصلي وثبّت Shelter Plus.\n4. أعِدّ Shelter Plus، ثم من تبويب Plus، التطبيقات، «إعادة بناء الملف الشخصي للعمل من قائمة» ينسخ كل تطبيق في قائمتك دفعة واحدة.\n\nالبيانات داخل تطبيقات العمل القديمة (المحادثات وتسجيلات الدخول) لا يمكن لأي تطبيق نقلها دون روت؛ سجّل الدخول مجددًا أو استخدم النسخ الاحتياطي الخاص بكل تطبيق.</string>
     <string name="help_limits">ما لا يسمح به Android</string>
     <string name="help_limits_desc">أشياء لا يستطيع Shelter فعلها، ولماذا</string>
     <string name="help_limits_text">• أكثر من ملف شخصي للعمل: يسمح Android بملف واحد. الأوضاع هي أقرب بديل.\n• رسائل SMS في الملف الشخصي للعمل: أبدًا، في Android 11 والإصدارات الأحدث. استخدم نقل الرموز.\n• نقل تطبيق مع بياناته بين الملفين: يحتاج إلى روت.\n• بطاقات SD وذاكرات USB داخل الملف الشخصي للعمل: غير متاحة لهاتف تملكه أنت.\n• إيقاف الملف كله مؤقتًا مثل مفتاح العمل في النظام: يُعرض بدلًا منه تجميد كل شيء.\n• حظر SMS أو نقل الملفات عبر USB لتطبيقات العمل: فقط في الهواتف التي تملكها شركة.</string>
@@ -714,7 +721,7 @@
     <string name="help_tips_all">قراءة كل النصائح</string>
     <string-array name="plus_tips">
         <item>اسحب تطبيق عمل لليسار لتجميده، ولليمين لفتحه.</item>
-        <item>اضغط مطولًا على التطبيقات لتحديد عدة تطبيقات وتجميدها أو استنساخها أو تجميعها دفعة واحدة.</item>
+        <item>اضغط مطولًا على التطبيقات لتحديد عدة تطبيقات وتجميدها أو نسخها أو تجميعها دفعة واحدة.</item>
         <item>الوضع يبدّل مجموعات كاملة من التطبيقات: جرّب «العمل» في أيام الأسبوع و«عطلة نهاية الأسبوع» يوم السبت.</item>
         <item>أضف التطبيق الذي تحتاج إليه ولا تثق به إلى «التطبيقات غير الموثوقة»: يفقد الكاميرا والميكروفون والموقع، والإنترنت في الخلفية.</item>
         <item>شغّل «نسخ رموز التحقق» لتتحقق من WhatsApp ثانٍ في الملف الشخصي للعمل.</item>
@@ -916,7 +923,7 @@
     <string name="netplus_soft_cutoff_desc">عندها تُمنع التطبيقات المقطوعة عن الإنترنت من البحث عن الأسماء فقط، وهذا حظر أضعف: إذ يظل بإمكانها الوصول إلى الخوادم عبر عنوان ثابت، أو عبر DNS مشفّر خاص بها، أو باسم بحث عنه تطبيق عمل قبل قليل، أو عبر اتصال كان مفتوحًا من قبل.</string>
     <!-- Simple view (87) -->
     <string name="look_simple">العرض المبسّط</string>
-    <string name="look_simple_desc">يعرض تبويب Plus الميزات اليومية فقط. كل شيء آخر يبقى في مكانه ويعود عندما توقف هذا الخيار.</string>
+    <string name="look_simple_desc">قوائم التطبيقات تعرض الأسماء فقط، ومجموعات تبويب Plus تبدأ مطوية. لا يُحذف شيء: أوقف هذا الخيار لترى كل شيء مجددًا.</string>
     <string name="hub_show_all">عرض كل الميزات</string>
     <string name="hub_show_all_desc">العرض المبسّط مفعّل. انقر لرؤية كل شيء.</string>
     <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->
