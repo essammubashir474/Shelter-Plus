@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shelter Plus: "Second phone life" (FeatLife, ideas 54-70 of list 3) -->
+<!-- Shelter Plus: "Life helpers" (FeatLife, ideas 54-70 of list 3) -->
 <resources>
-    <string name="life_intro">The everyday reasons for a second space: contacts for a second WhatsApp, busy times, gig work, games, children and older relatives. Each part below works on its own.</string>
+    <string name="life_intro">The everyday reasons for a second space: contacts for a second WhatsApp, busy times, gig work, games, children and older relatives.</string>
     <string name="life_remove">Remove</string>
     <string name="life_permission_title">Permission needed</string>
     <string name="life_permission_continue">Continue</string>
@@ -36,7 +36,7 @@
     </plurals>
     <string name="life_contacts_done">Contacts copied: %1$d new, %2$d updated, %3$d removed</string>
     <string name="life_contacts_auto">Keep them up to date</string>
-    <string name="life_contacts_auto_desc">Copies again when you open Shelter or this page and the last copy is older than 12 hours. For a daily copy without opening Shelter, an automation app can run main.contactsSync.</string>
+    <string name="life_contacts_auto_desc">Copies again when you open Shelter or this page and the last copy is older than 12 hours. For a daily copy without opening Shelter, use an automation app: Automate this page, in the menu, has the command.</string>
     <string name="life_contacts_remove">Remove the copies</string>
     <string name="life_contacts_remove_desc">Deletes the contacts Shelter copied into the work profile. Your personal contacts stay as they are.</string>
     <plurals name="life_contacts_remove_confirm">
@@ -45,7 +45,7 @@
     </plurals>
     <string name="life_contacts_privacy">A second WhatsApp or Telegram in the work profile sees only these copies, never your whole address book. Names, numbers, e-mail addresses and the company are copied; nothing leaves the phone. Untick someone and their copy is removed the next time.</string>
     <string name="life_contacts_no_permission">Shelter could not allow itself to use contacts inside the work profile</string>
-    <string name="life_contacts_read_first">Allow Shelter to read contacts first, on the Second phone life page</string>
+    <string name="life_contacts_read_first">Allow Shelter to read contacts first, on the Life helpers page</string>
 
     <!-- Busy blocks -->
     <string name="life_busy">Busy times for work calendars</string>
@@ -67,7 +67,7 @@
     <string name="life_busy_all_day_on">Include all-day events</string>
     <string name="life_busy_all_day_off">Leave out all-day events</string>
     <string name="life_busy_auto">Keep them up to date</string>
-    <string name="life_busy_auto_desc">Copies again when you open Shelter or this page and the last copy is older than 12 hours. An automation app can run main.busySync every day.</string>
+    <string name="life_busy_auto_desc">Copies again when you open Shelter or this page and the last copy is older than 12 hours. An automation app can copy them every day: Automate this page, in the menu, has the command.</string>
     <string name="life_busy_remove">Remove the busy times</string>
     <string name="life_busy_remove_desc">Deletes Shelter\'s busy calendar from the work profile</string>
     <string name="life_busy_remove_confirm">Delete Shelter\'s busy calendar and everything in it from the work profile? Your personal calendar is not touched.</string>
@@ -76,7 +76,7 @@
     <string name="life_busy_event_title">Busy</string>
     <string name="life_busy_no_permission">Shelter could not allow itself to use the calendar inside the work profile</string>
     <string name="life_busy_no_calendar">The work profile has no calendar storage (no calendar app?)</string>
-    <string name="life_busy_read_first">Allow Shelter to read the calendar first, on the Second phone life page</string>
+    <string name="life_busy_read_first">Allow Shelter to read the calendar first, on the Life helpers page</string>
 
     <!-- Quick Share -->
     <string name="life_qs">Quick Share from work apps</string>
@@ -97,7 +97,7 @@
     <string name="life_number">A second number</string>
     <string name="life_number_guide">How to get a second number</string>
     <string name="life_number_guide_desc">Calls and SMS cannot move into a work profile. These are the ways that work.</string>
-    <string name="life_number_text">Android keeps the phone and SMS of the SIM in the personal profile. A work profile cannot have a number of its own, so a second account (WhatsApp, Telegram, Signal) needs a second number from somewhere else:\n\n1. A second SIM or an eSIM. Most phones take two. Register the second account with that number: the code arrives in the personal Messages app, and Shelter\'s code relay (above) lets you copy it into the work app.\n\n2. A number from a calling app (an online number service available where you live) installed in the work profile. It receives calls and texts over the internet, so it works there. Some messengers refuse such numbers.\n\n3. A landline or an old number you still own: choose \"Call me\" instead of SMS when the app registers.\n\nWhatsApp Business can also use a landline. Keep the number active: an account can be taken over by whoever gets the number next.</string>
+    <string name="life_number_text">Android keeps the phone and SMS of the SIM in the personal profile. A work profile cannot have a number of its own, so a second account (WhatsApp, Telegram, Signal) needs a second number from somewhere else:\n\n1. A second SIM or an eSIM. Most phones take two. Register the second account with that number: the code arrives in the personal Messages app, and Shelter\'s code relay (Codes for work apps, on the Two accounts page) lets you copy it into the work app.\n\n2. A number from a calling app (an online number service available where you live) installed in the work profile. It receives calls and texts over the internet, so it works there. Some messengers refuse such numbers.\n\n3. A landline or an old number you still own: choose \"Call me\" instead of SMS when the app registers.\n\nWhatsApp Business can also use a landline. Keep the number active: an account can be taken over by whoever gets the number next.</string>
 
     <!-- SIM binding -->
     <string name="life_sim">Bank and UPI apps that check the SIM</string>
@@ -119,12 +119,12 @@
     <string name="life_sim_freeze_copy">Freeze the work copy</string>
     <string name="life_sim_why">Why this happens</string>
     <string name="life_sim_why_desc">What Shelter can and cannot do here</string>
-    <string name="life_sim_why_text">The bank checks that the SMS left from the SIM linked to your account. Apps that ask the Messages app to send it can work from the work profile when the switch above is on: the message opens in your personal Messages app and you press send. Apps that send the SMS themselves need the SMS permission inside the work profile, which Shelter can give, but some phones refuse SMS to work profiles altogether, and Android keeps SMS permissions from apps it did not install itself. Nothing can change that without root. In that case keep the app personal.</string>
+    <string name="life_sim_why_text">The bank checks that the SMS left from the SIM linked to your account. Apps that ask the Messages app to send it can work from the work profile when \"Send their SMS from the personal Messages app\" is on: the message opens in your personal Messages app and you press send. Apps that send the SMS themselves need the SMS permission inside the work profile, which Shelter can give, but some phones refuse SMS to work profiles altogether, and Android keeps SMS permissions from apps it did not install itself. Nothing can change that without root. In that case keep the app personal.</string>
 
     <!-- Driver set-up -->
     <string name="life_driver">Gig work: driver set-up</string>
     <string name="life_driver_intro">Ride-hailing and delivery apps must keep running, know where you are and ring loudly. Tap an app to see what may stop its pings.</string>
-    <string name="life_driver_none">No known driver or delivery app is in the work profile. Add yours below.</string>
+    <string name="life_driver_none">No driver or delivery app is in the work profile yet. Add yours with Add a driver app.</string>
     <string name="life_driver_check_desc">Check what may stop its ride and order requests</string>
     <string name="life_driver_add">Add a driver app</string>
     <string name="life_driver_add_desc">Any work app you take jobs with</string>
@@ -168,7 +168,7 @@
     <string name="life_kit_apps_title">Apps of the kit</string>
     <string name="life_kit_restrictions">Restrictions in the work profile:</string>
     <string name="life_kit_save">Save the file</string>
-    <string name="life_kit_saved">Saved. Send the file to your team; each person imports it in Shelter, Second phone life.</string>
+    <string name="life_kit_saved">Saved. Send the file to your team; each person imports it in Shelter, Life helpers.</string>
     <string name="life_kit_invalid">This file is not a team kit Shelter can use:\n%1$s</string>
     <string name="life_kit_import_confirm">Set up the kit %1$s? These apps go into the work profile:</string>
     <string name="life_kit_import_note">Apps already in your personal profile are copied; the others open in the store inside the work profile. Nobody else gets any access to your phone.</string>
@@ -328,18 +328,92 @@
     <!-- Make room for an employer's profile -->
     <string name="life_room">Make room for an employer\'s profile</string>
     <string name="life_room_intro">A phone holds one work profile. If your employer\'s app (Intune Company Portal and others) needs it, Shelter has to go first. Do these in order:</string>
-    <string name="life_room_list">1. Save the list of your work apps</string>
-    <string name="life_room_list_desc">A text file. Later, Plus tab, Apps and installing, \"Rebuild the work profile from a list\" reads it back</string>
+    <string name="life_room_list">Save the list of your work apps</string>
+    <string name="life_room_list_desc">A text file. Later, Plus tab, Apps, \"Rebuild the work profile from a list\" reads it back</string>
     <string name="life_room_file_name">shelter-work-apps.txt</string>
     <!-- Written into the file: no word.word text here, or the reader takes it for an app -->
-    <string name="life_room_file_header"># Apps of the Shelter work profile. In Shelter: Plus tab, Apps and installing, \"Rebuild the work profile from a list\" reads this file.</string>
+    <string name="life_room_file_header"># Apps of the Shelter work profile. In Shelter: Plus tab, Apps, \"Rebuild the work profile from a list\" reads this file.</string>
     <plurals name="life_room_saved">
         <item quantity="one">%1$d app saved</item>
         <item quantity="other">%1$d apps saved</item>
     </plurals>
-    <string name="life_room_files">2. Copy your files out, then remove the profile</string>
+    <string name="life_room_files">Copy files, remove work profile</string>
     <string name="life_room_files_desc">On the Security page: Rescue files, then Delete work profile. App data is lost; export what the apps let you first. Shelter\'s settings: Tools tab, Export.</string>
-    <string name="life_room_private">3. Private Space instead</string>
+    <string name="life_room_private">Or use Private Space</string>
     <string name="life_room_private_desc">Android 15 and later: a second space that lives next to your employer\'s profile</string>
-    <string name="life_room_private_text">From Android 15, Settings, Security and privacy, Private space gives you a second, locked space that can exist together with your employer\'s work profile. It has its own apps and its own Google account, and it can be locked and hidden. Shelter does not manage it, but the apps you saved in step 1 can be installed there again.\n\nNot every phone maker offers Private Space yet.</string>
+    <string name="life_room_private_text">From Android 15, Settings, Security and privacy, Private space gives you a second, locked space that can exist together with your employer\'s work profile. It has its own apps and its own Google account, and it can be locked and hidden. Shelter does not manage it, but the apps on the list you saved can be installed there again.\n\nNot every phone maker offers Private Space yet.</string>
+
+    <!-- ==== "Make it simple": the top of the page, the state of each section, and shorter
+         texts on screen. The longer texts stay; they are shown on a long press and behind the
+         (i) of a section. "max N": the most characters that fit. ==== -->
+    <!-- max 90: what the page is for -->
+    <string name="life_lead">Small helpers for family, contacts, calendars and gig work.</string>
+
+    <!-- The state of each section in the list of the page's sections -->
+    <!-- max 50: %d: contacts copied into the work profile -->
+    <plurals name="life_contacts_status_n">
+        <item quantity="one">%d contact copied</item>
+        <item quantity="other">%d contacts copied</item>
+    </plurals>
+    <!-- max 50 -->
+    <string name="life_contacts_status_none">Let a second WhatsApp see only people you pick</string>
+    <!-- max 42: shown after "On · " or "Off · " -->
+    <string name="life_busy_status">Shows you as busy in work calendars</string>
+    <!-- max 42: shown after "On · " or "Off · " -->
+    <string name="life_qs_status">Send files with Quick Share from work apps</string>
+    <!-- max 50: %d: driver and delivery apps in the work profile -->
+    <plurals name="life_driver_status_n">
+        <item quantity="one">%d driver app</item>
+        <item quantity="other">%d driver apps</item>
+    </plurals>
+    <!-- max 50 -->
+    <string name="life_driver_status_none">Keep driver apps running and loud</string>
+    <!-- max 50 -->
+    <string name="life_kit_status_none">Set up phones for a small team</string>
+    <!-- max 50 -->
+    <string name="life_games_status">Play the same game with two accounts</string>
+    <!-- max 50 -->
+    <string name="life_families_status">Kids mode, limits and bedtime</string>
+    <!-- max 42: shown after "On · " or "Off · " -->
+    <string name="life_assisted_status">A safer space for banking apps</string>
+    <!-- max 50 -->
+    <string name="life_room_status">If your job needs the work profile</string>
+
+    <!-- Shorter row texts -->
+    <!-- max 70 -->
+    <string name="life_two_open_desc_short">A second WhatsApp, SMS codes, a second number</string>
+    <!-- max 70 -->
+    <string name="life_contacts_auto_desc_short">Copies changes when you open Shelter, at most twice a day</string>
+    <!-- max 70 -->
+    <string name="life_contacts_remove_desc_short">Deletes the copies; your personal contacts stay</string>
+    <!-- max 70 -->
+    <string name="life_busy_auto_desc_short">Copies changes when you open Shelter, at most twice a day</string>
+    <!-- max 32: a switch; on, work apps get a Quick Share entry in their share menu -->
+    <string name="life_qs_toggle_short">Quick Share in the share menu</string>
+    <!-- max 70 -->
+    <string name="life_qs_toggle_desc_short">Work apps can send files with Quick Share in one step</string>
+    <!-- max 70 -->
+    <string name="life_assisted_setup_desc_short">Banking apps kept safe from screen sharing and app links</string>
+    <!-- max 70 -->
+    <string name="life_assisted_on_desc_short">Unknown sources and screen sharing of work apps are blocked</string>
+    <!-- max 32 -->
+    <string name="life_parents_clash_short">Google Family Link and Shelter</string>
+    <!-- max 32 -->
+    <string name="life_kids_time_short">Screen time and extra time</string>
+    <!-- max 70 -->
+    <string name="life_room_list_desc_short">A text file to rebuild the work profile from later</string>
+    <!-- max 70 -->
+    <string name="life_room_files_desc_short">Rescue your files, then delete the work profile</string>
+    <!-- max 70 -->
+    <string name="life_room_private_desc_short">A second space next to your employer\'s profile</string>
+
+    <!-- The checklist of a driver app, and the apps of a team kit (in a window) -->
+    <!-- max 30: heading of the things still to fix -->
+    <string name="life_check_fix">To fix:</string>
+    <!-- max 30: heading of the things that are fine -->
+    <string name="life_check_fine">Fine:</string>
+    <!-- max 30: heading of the kit's apps not installed yet -->
+    <string name="life_kit_list_missing">Still to install:</string>
+    <!-- max 30: heading of the kit's apps in the work profile -->
+    <string name="life_kit_list_here">In the work profile:</string>
 </resources>
