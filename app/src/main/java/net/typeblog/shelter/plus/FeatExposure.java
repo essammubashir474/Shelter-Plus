@@ -1007,10 +1007,13 @@ public final class FeatExposure extends FeatureGroup {
                             err = "unavailable";
                         }
                         break;
+                    // Off puts back Android's own default for a work profile: streaming only to a
+                    // device signed in to the same work account. "Not controlled by policy" would
+                    // allow every linked device, more than before the switch was used.
                     case "notificationStreaming":
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                             dpm.setNearbyNotificationStreamingPolicy(block ? DevicePolicyManager.NEARBY_STREAMING_DISABLED
-                                    : DevicePolicyManager.NEARBY_STREAMING_NOT_CONTROLLED_BY_POLICY);
+                                    : DevicePolicyManager.NEARBY_STREAMING_SAME_MANAGED_ACCOUNT_ONLY);
                         } else {
                             err = "unavailable";
                         }
@@ -1018,7 +1021,7 @@ public final class FeatExposure extends FeatureGroup {
                     case "appStreaming":
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                             dpm.setNearbyAppStreamingPolicy(block ? DevicePolicyManager.NEARBY_STREAMING_DISABLED
-                                    : DevicePolicyManager.NEARBY_STREAMING_NOT_CONTROLLED_BY_POLICY);
+                                    : DevicePolicyManager.NEARBY_STREAMING_SAME_MANAGED_ACCOUNT_ONLY);
                         } else {
                             err = "unavailable";
                         }

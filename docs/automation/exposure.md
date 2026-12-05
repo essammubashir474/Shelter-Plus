@@ -197,7 +197,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ### `plus.aiShield`
 
-Keep assistants, the system's smart features, streaming to nearby devices and AI agents away from work apps. Give at least one key; keys you leave out are not changed. `true` blocks, `false` hands the choice back to Android and the user.
+Keep assistants, the system's smart features, streaming to nearby devices and AI agents away from work apps. Give at least one key; keys you leave out are not changed. `true` blocks, `false` hands the choice back to Android and the user. For the two streaming keys, `false` puts back Android's own default for a work profile: streaming only to a device signed in to the same work account.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
