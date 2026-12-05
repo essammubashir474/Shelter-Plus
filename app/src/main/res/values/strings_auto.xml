@@ -1,6 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shelter Plus 2.1, feature group FeatAuto: automation, home screen and power users -->
 <resources>
+    <!-- ==== Auto-freeze and rules page (AutomationFragment) ==== -->
+    <!-- max 90: hero of the page -->
+    <string name="automation_lead">Freeze apps by themselves: when you leave them, at night, or after a restart.</string>
+    <!-- max 40: hero status -->
+    <plurals name="automation_status_n">
+        <item quantity="one">%d app freezes by itself</item>
+        <item quantity="other">%d apps freeze by themselves</item>
+    </plurals>
+    <!-- max 40: hero status when no timer or trigger is set -->
+    <string name="automation_status_off">Nothing freezes by itself yet</string>
+    <!-- max 24: added to the hero status with " · " while other apps may control Shelter -->
+    <string name="automation_status_api_on">MacroDroid: on</string>
+    <!-- max 28: section title -->
+    <string name="automation_category_plus_short">More automation</string>
+    <!-- max 32: title of a row; a time follows as its summary -->
+    <string name="automation_screen_off_short">Freeze after the screen is off</string>
+    <!-- max 70 -->
+    <string name="automation_api_desc_short">MacroDroid and Tasker can freeze, unfreeze, open apps and lock</string>
+    <!-- max 32 -->
+    <string name="api_events_short">Tell other apps what happens</string>
+    <!-- max 32 -->
+    <string name="api_receivers_short">Who may get answers</string>
+    <!-- max 32 -->
+    <string name="api_dangerous_short">Allow risky commands</string>
+    <!-- max 40: title of the confirmation before allowing them -->
+    <string name="api_dangerous_confirm_title">Allow risky commands?</string>
+    <!-- max 32 -->
+    <string name="api_docs_short">All commands</string>
+    <!-- max 32 -->
+    <string name="automation_api_help_short">How to use it in MacroDroid</string>
+    <!-- max 32 -->
+    <string name="condition_entry_short">Conditions for MacroDroid</string>
+    <!-- max 70 -->
+    <string name="auto_entry_desc_short">Folders, shortcuts, NFC tags, app settings and more</string>
+
     <!-- ==== Power tools page ==== -->
     <string name="auto_intro">Power tools for automation and the home screen. Everything here also works from MacroDroid, Tasker or adb (see the automation guide).</string>
     <string name="auto_entry_desc">Work folders, shortcuts, NFC tags, app settings, powers for other apps, sharing set-ups</string>

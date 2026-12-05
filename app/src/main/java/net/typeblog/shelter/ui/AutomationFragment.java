@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.text.format.DateFormat;
 
 import androidx.appcompat.app.AlertDialog;
@@ -48,11 +49,85 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         return R.string.settings_page_automation;
     }
 
+    @Override
+    protected int pageColor() {
+        return R.color.cat_automation;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_automation;
+    }
+
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.automation_category_when, R.string.automation_category_what};
+    }
+
+    // "Other apps": on or off as its main switch is
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.automation_category_api) {
+            return getString(LocalStorageManager.getInstance().getBoolean(ActionActivity.PREF_EXTERNAL_CONTROL, false)
+                    ? R.string.plus_on : R.string.plus_off);
+        }
+        return null;
+    }
+
+    // The coloured header of this page's choice dialogs
+    private android.view.View header(int title) {
+        android.view.View header = PlusDialogs.header(requireContext(), pageIcon(), pageColor(), getString(title), null);
+        int pad = ListStyle.dp(requireContext(), 24);
+        header.setPadding(pad, pad, pad, ListStyle.dp(requireContext(), 8));
+        return header;
+    }
+
+    // A long text with a Copy button, in a box that scrolls
+    private void longText(int title, int text) {
+        PlusDialogs.scrollCard(requireContext(), pageIcon(), pageColor(), getString(title), getText(text))
+                .setPositiveButton(android.R.string.ok, null)
+                .setNeutralButton(R.string.automation_api_copy, (dialog, which) -> {
+                    ClipboardManager clipboard = requireContext().getSystemService(ClipboardManager.class);
+                    clipboard.setPrimaryClip(ClipData.newPlainText("Shelter", getString(text)));
+                })
+                .show();
+    }
+
+    // Build the page again (after usage access was given, or coming back from the settings)
+    private void rebuild() {
+        if (!isAdded()) return;
+        PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) return;
+        screen.removeAll();
+        resetArrangement();
+        build(screen);
+        arrange();
+    }
+
+    private boolean mAway = false;
+    private boolean mNeedsUsage = false;
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        mAway = true;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // The usage access row goes away once it was given in the settings
+        if (mAway && mNeedsUsage) rebuild();
+        mAway = false;
+    }
+
     private boolean push(String key, int value) {
         Bundle args = new Bundle();
         args.putInt(key, value);
         if (!succeeded(call(ServiceCommands.SET_AUTOMATION, args, true))) return false;
         mSettings.putInt(key, value);
+        // The count on top follows
+        if (getView() != null) getListView().post(this::rebuild);
         return true;
     }
 
@@ -90,27 +165,36 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         }
         mUsageAccess = result != null && result.getBoolean("usageAccess");
 
-        PreferenceCategory what = addCategory(screen, R.string.automation_category_what);
-        final Preference[] scope = new Preference[1];
-        scope[0] = addAction(what, R.string.automation_scope, 0, () -> {
-            String[] choices = new String[]{
-                    scopeLabel(FreezeAutomation.SCOPE_LIST), scopeLabel(FreezeAutomation.SCOPE_ALL_USER)};
-            new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.automation_scope)
-                    .setSingleChoiceItems(choices, mSettings.getInt(FreezeAutomation.PREF_SCOPE, 0), (dialog, which) -> {
-                        dialog.dismiss();
-                        if (push(FreezeAutomation.PREF_SCOPE, which)) scope[0].setSummary(scopeLabel(which));
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
-        });
-        scope[0].setSummary(scopeLabel(mSettings.getInt(FreezeAutomation.PREF_SCOPE, 0)));
-        Preference hint = new Preference(requireContext());
-        hint.setSummary(R.string.automation_scope_hint);
-        hint.setIconSpaceReserved(false);
-        hint.setSelectable(false);
-        what.addPreference(hint);
+        // ---- the card on top: how many apps freeze by themselves ----
+        HeroPreference hero = hero(screen, R.string.automation_lead, 0);
+        boolean anyTrigger = mSettings.getBoolean(FreezeAutomation.PREF_ON_BOOT, false)
+                || mSettings.getInt(FreezeAutomation.PREF_SCHEDULE_FREEZE, -1) >= 0
+                || mSettings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1) >= 0
+                || mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1) >= 0;
+        CharSequence state;
+        if (anyTrigger) {
+            // The goal status counts the apps that freeze by themselves (and changes nothing)
+            Bundle status = call(net.typeblog.shelter.plus.FeatGuide.GOAL, new Bundle(), false);
+            int count = succeeded(status) ? status.getInt("autoFreeze", -1) : -1;
+            state = count >= 0 ? getResources().getQuantityString(R.plurals.automation_status_n, count, count) : null;
+        } else {
+            state = getString(R.string.automation_status_off);
+        }
+        if (LocalStorageManager.getInstance().getBoolean(ActionActivity.PREF_EXTERNAL_CONTROL, false)) {
+            state = state == null ? getString(R.string.automation_status_api_on)
+                    : TextUtils.concat(state, " · ", getString(R.string.automation_status_api_on));
+        }
+        hero.status(state, HeroPreference.TONE_NORMAL);
 
+        // Freezing after leaving an app needs usage access in the work profile
+        mNeedsUsage = mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1) >= 0 && !mUsageAccess;
+        if (mNeedsUsage) {
+            details(needs(screen, R.string.plus_needs_usage_title, R.string.plus_needs_usage_why,
+                    () -> requestWorkAccess("usage", R.string.access_usage_close, this::rebuild)),
+                    R.string.access_usage_missing);
+        }
+
+        // "When" comes first: it is what people change
         PreferenceCategory when = addCategory(screen, R.string.automation_category_when);
 
         CheckBoxPreference onBoot = new CheckBoxPreference(requireContext());
@@ -122,7 +206,10 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         onBoot.setOnPreferenceChangeListener((p, value) -> {
             Bundle args = new Bundle();
             args.putBoolean(FreezeAutomation.PREF_ON_BOOT, (boolean) value);
-            return succeeded(call(ServiceCommands.SET_AUTOMATION, args, true));
+            if (!succeeded(call(ServiceCommands.SET_AUTOMATION, args, true))) return false;
+            // The count on top follows
+            getListView().post(this::rebuild);
+            return true;
         });
         when.addPreference(onBoot);
 
@@ -140,7 +227,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                 if (minuteChoices[i] == current) selected = i;
             }
             new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.automation_screen_off)
+                    .setCustomTitle(header(R.string.automation_screen_off))
                     .setSingleChoiceItems(choices, selected, (dialog, which) -> {
                         dialog.dismiss();
                         if (push(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, minuteChoices[which])) {
@@ -151,6 +238,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                     .show();
         });
         screenOff[0].setSummary(screenOffLabel(mSettings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1)));
+        retitle(screenOff[0], R.string.automation_screen_off_short);
 
         final int[] closeChoices = new int[]{-1, 0, 1, 5, 15, 30, 60};
         final Preference[] onClose = new Preference[1];
@@ -163,44 +251,58 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                 if (closeChoices[i] == current) selected = i;
             }
             new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.automation_close)
+                    .setCustomTitle(header(R.string.automation_close))
                     .setSingleChoiceItems(choices, selected, (dialog, which) -> {
                         dialog.dismiss();
                         if (!push(FreezeAutomation.PREF_CLOSE_MINUTES, closeChoices[which])) return;
                         onClose[0].setSummary(closeLabel(closeChoices[which]));
                         if (closeChoices[which] >= 0 && !mUsageAccess) {
-                            requestWorkAccess("usage", R.string.access_usage_close, () -> mUsageAccess = true);
+                            requestWorkAccess("usage", R.string.access_usage_close, () -> {
+                                mUsageAccess = true;
+                                rebuild();
+                            });
                         }
                     })
                     .setNegativeButton(android.R.string.cancel, null)
                     .show();
         });
-        onClose[0].setSummary(closeLabel(mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1))
-                + (mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1) >= 0 && !mUsageAccess
-                ? "\n" + getString(R.string.access_usage_missing) : ""));
-        Preference closeHint = new Preference(requireContext());
-        closeHint.setSummary(R.string.automation_close_hint);
-        closeHint.setIconSpaceReserved(false);
-        closeHint.setSelectable(false);
-        when.addPreference(closeHint);
+        // Missing usage access: the row on top says so (spelled out in its details)
+        onClose[0].setSummary(closeLabel(mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1)));
+        // Explanations behind the (i) of "When"
+        note(when, getText(R.string.automation_close_hint));
+        note(when, getText(R.string.automation_timing_hint));
 
-        Preference timing = new Preference(requireContext());
-        timing.setSummary(R.string.automation_timing_hint);
-        timing.setIconSpaceReserved(false);
-        timing.setSelectable(false);
-        when.addPreference(timing);
+        // ---- what gets frozen ----
+        PreferenceCategory what = addCategory(screen, R.string.automation_category_what);
+        final Preference[] scope = new Preference[1];
+        scope[0] = addAction(what, R.string.automation_scope, 0, () -> {
+            String[] choices = new String[]{
+                    scopeLabel(FreezeAutomation.SCOPE_LIST), scopeLabel(FreezeAutomation.SCOPE_ALL_USER)};
+            new AlertDialog.Builder(requireContext())
+                    .setCustomTitle(header(R.string.automation_scope))
+                    .setSingleChoiceItems(choices, mSettings.getInt(FreezeAutomation.PREF_SCOPE, 0), (dialog, which) -> {
+                        dialog.dismiss();
+                        if (push(FreezeAutomation.PREF_SCOPE, which)) scope[0].setSummary(scopeLabel(which));
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
+        scope[0].setSummary(scopeLabel(mSettings.getInt(FreezeAutomation.PREF_SCOPE, 0)));
+        note(what, getText(R.string.automation_scope_hint));
 
         // ---- other apps ----
         PreferenceCategory api = addCategory(screen, R.string.automation_category_api);
         CheckBoxPreference external = new CheckBoxPreference(requireContext());
         external.setPersistent(false);
         external.setTitle(R.string.automation_api);
-        external.setSummary(R.string.automation_api_desc);
+        summary(external, R.string.automation_api_desc, R.string.automation_api_desc_short);
         external.setIconSpaceReserved(false);
         external.setChecked(LocalStorageManager.getInstance()
                 .getBoolean(ActionActivity.PREF_EXTERNAL_CONTROL, false));
         external.setOnPreferenceChangeListener((p, value) -> {
             LocalStorageManager.getInstance().setBoolean(ActionActivity.PREF_EXTERNAL_CONTROL, (boolean) value);
+            // "MacroDroid: on" on top follows
+            getListView().post(this::rebuild);
             return true;
         });
         api.addPreference(external);
@@ -209,6 +311,8 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         CheckBoxPreference events = new CheckBoxPreference(requireContext());
         events.setPersistent(false);
         events.setTitle(R.string.api_events);
+        events.getExtras().putInt(EXTRA_TITLE_RES, R.string.api_events);
+        retitle(events, R.string.api_events_short);
         events.setSummary(R.string.api_events_desc_receivers);
         events.setIconSpaceReserved(false);
         events.setChecked(LocalStorageManager.getInstance().getBoolean(net.typeblog.shelter.plus.Api.PREF_EVENTS, true));
@@ -223,7 +327,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         receivers[0] = addAction(api, R.string.api_receivers, 0, () -> {
             String[] choices = {getString(R.string.api_receivers_everyone), getString(R.string.api_receivers_only)};
             new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.api_receivers)
+                    .setCustomTitle(header(R.string.api_receivers))
                     .setSingleChoiceItems(choices, Api.receiversRestricted() ? 1 : 0, (dialog, which) -> {
                         dialog.dismiss();
                         if (which == 0) {
@@ -237,10 +341,13 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                     .show();
         });
         receivers[0].setSummary(receiversLabel());
+        retitle(receivers[0], R.string.api_receivers_short);
 
         CheckBoxPreference dangerous = new CheckBoxPreference(requireContext());
         dangerous.setPersistent(false);
         dangerous.setTitle(R.string.api_dangerous);
+        dangerous.getExtras().putInt(EXTRA_TITLE_RES, R.string.api_dangerous);
+        retitle(dangerous, R.string.api_dangerous_short);
         dangerous.setSummary(R.string.api_dangerous_desc);
         dangerous.setIconSpaceReserved(false);
         dangerous.setChecked(net.typeblog.shelter.plus.Api.dangerousAllowed());
@@ -249,75 +356,49 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                 LocalStorageManager.getInstance().setBoolean(net.typeblog.shelter.plus.Api.PREF_DANGEROUS, false);
                 return true;
             }
-            new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.api_dangerous)
-                    .setMessage(R.string.api_dangerous_confirm)
+            // Red: it lets other apps delete and expose data
+            AlertDialog shown = PlusDialogs.card(requireContext(), R.drawable.ic_p_warning, PlusDialogs.DANGER,
+                            ShortText.pick(requireContext(), R.string.api_dangerous_confirm_title, R.string.api_dangerous),
+                            getText(R.string.api_dangerous_confirm))
                     .setPositiveButton(R.string.api_dangerous_yes, (d, w) -> {
                         LocalStorageManager.getInstance().setBoolean(net.typeblog.shelter.plus.Api.PREF_DANGEROUS, true);
                         dangerous.setChecked(true);
                     })
                     .setNegativeButton(android.R.string.cancel, null)
                     .show();
+            PlusDialogs.danger(shown);
             return false;
         });
         api.addPreference(dangerous);
 
-        addAction(api, R.string.api_docs, R.string.api_docs_desc, () -> {
+        retitle(addAction(api, R.string.api_docs, R.string.api_docs_desc, () -> {
             try {
                 startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
                         android.net.Uri.parse(getString(R.string.api_docs_url))));
             } catch (RuntimeException e) {
                 toast(getString(R.string.api_docs_url));
             }
-        });
+        }), R.string.api_docs_short);
 
-        addAction(api, R.string.recipes, R.string.recipes_desc, () ->
-                new AlertDialog.Builder(requireContext())
-                        .setTitle(R.string.recipes)
-                        .setMessage(R.string.recipes_text)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .setNeutralButton(R.string.automation_api_copy, (dialog, which) -> {
-                            ClipboardManager clipboard = requireContext().getSystemService(ClipboardManager.class);
-                            clipboard.setPrimaryClip(ClipData.newPlainText("Shelter",
-                                    getString(R.string.recipes_text)));
-                        })
-                        .show());
+        addAction(api, R.string.recipes, R.string.recipes_desc, () -> longText(R.string.recipes, R.string.recipes_text));
 
-        addAction(api, R.string.automation_api_help, R.string.automation_api_help_desc, () ->
-                new AlertDialog.Builder(requireContext())
-                        .setTitle(R.string.automation_api_help)
-                        .setMessage(R.string.automation_api_text)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .setNeutralButton(R.string.automation_api_copy, (dialog, which) -> {
-                            ClipboardManager clipboard = requireContext().getSystemService(ClipboardManager.class);
-                            clipboard.setPrimaryClip(ClipData.newPlainText("Shelter",
-                                    getString(R.string.automation_api_text)));
-                        })
-                        .show());
+        retitle(addAction(api, R.string.automation_api_help, R.string.automation_api_help_desc, () ->
+                longText(R.string.automation_api_help, R.string.automation_api_text)), R.string.automation_api_help_short);
 
         // ---- Shelter Plus ----
-        PreferenceCategory plus = addCategory(screen, R.string.automation_category_plus);
+        PreferenceCategory plus = addCategory(screen, R.string.automation_category_plus,
+                R.string.automation_category_plus_short);
         addAction(plus, R.string.rules_title, R.string.rules_entry_desc, () ->
                 ((SettingsActivity) requireActivity()).openPage(new RulesPage()));
-        addAction(plus, R.string.hub_power, R.string.auto_entry_desc, () ->
+        addAction(plus, R.string.hub_power, R.string.auto_entry_desc, R.string.auto_entry_desc_short, () ->
                 ((SettingsActivity) requireActivity()).openPage(new PowerPage()));
-        addAction(plus, R.string.links_title, R.string.links_desc, () ->
-                new AlertDialog.Builder(requireContext())
-                        .setTitle(R.string.links_title)
-                        .setMessage(R.string.links_text)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .setNeutralButton(R.string.automation_api_copy, (dialog, which) -> {
-                            ClipboardManager clipboard = requireContext().getSystemService(ClipboardManager.class);
-                            clipboard.setPrimaryClip(ClipData.newPlainText("Shelter", getString(R.string.links_text)));
-                        })
-                        .show());
+        addAction(plus, R.string.links_title, R.string.links_desc, () -> longText(R.string.links_title, R.string.links_text));
         addAction(plus, R.string.nfc_entry, R.string.nfc_entry_desc, this::writeNfcTag);
-        addAction(plus, R.string.condition_entry, R.string.condition_entry_desc, () ->
-                new AlertDialog.Builder(requireContext())
-                        .setTitle(R.string.condition_entry)
-                        .setMessage(R.string.condition_entry_text)
+        retitle(addAction(plus, R.string.condition_entry, R.string.condition_entry_desc, () ->
+                PlusDialogs.scrollCard(requireContext(), pageIcon(), pageColor(), getString(R.string.condition_entry),
+                                getText(R.string.condition_entry_text))
                         .setPositiveButton(android.R.string.ok, null)
-                        .show());
+                        .show()), R.string.condition_entry_short);
     }
 
     // ---- who may receive answers and events (plus/Api.java) ----
@@ -412,7 +493,7 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
                 "shelterplus://focus/25", "shelterplus://focus-end", "shelterplus://mode/"};
         final String[] labels = getResources().getStringArray(R.array.nfc_actions);
         new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.nfc_entry)
+                .setCustomTitle(header(R.string.nfc_entry))
                 .setItems(labels, (d, which) -> {
                     if (uris[which].endsWith("mode/")) {
                         final android.widget.EditText edit = new android.widget.EditText(requireContext());
