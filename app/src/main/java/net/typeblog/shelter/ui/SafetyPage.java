@@ -4,6 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.util.Base64;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -11,6 +12,7 @@ import android.widget.LinearLayout;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -34,9 +36,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-// When someone else holds your phone (FeatSafety): border mode, panic, theft triggers, intruder
-// alert, duress code, repair-shop mode, hiding, the dial code, travel mode, the dead-man's switch
-// and the cover name. Every action here is a command of FeatSafety (also for automation apps).
+// "Emergencies": when someone else holds your phone (FeatSafety): border mode, panic, theft
+// triggers, intruder alert, duress code, repair-shop mode, hiding, the dial code, travel mode,
+// "if I don't unlock for days" and the name shown as manager. Every action here is a command of
+// FeatSafety (also for automation apps).
 public class SafetyPage extends PlusPage {
     @Override
     protected int getTitle() {
@@ -45,7 +48,12 @@ public class SafetyPage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_quarantine;
+        return R.color.cat_support;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_support;
     }
 
     private ActivityResultLauncher<String> mSaveCopy;
@@ -53,12 +61,102 @@ public class SafetyPage extends PlusPage {
     // The packed file waiting to be saved as a copy
     private byte[] mPackToSave = null;
 
+    // What the last build() found (work side, personal side): which sections stay open, and the
+    // states in "More on this page"
+    private Bundle mWorkState = null;
+    private Bundle mMainState = new Bundle();
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         mSaveCopy = registerForActivityResult(new ActivityResultContracts.CreateDocument("application/octet-stream"),
                 this::onSaveCopy);
         mOpenCopy = registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onOpenCopy);
         super.onCreate(savedInstanceState);
+    }
+
+    // The three things to do in an emergency and your emergency list are open. So is every state
+    // that is on right now and matters (hidden apps, border or repair-shop mode, "if I don't
+    // unlock for days", a packed trip): it is never folded away.
+    @Override
+    protected int[] openSections() {
+        Bundle w = mWorkState != null ? mWorkState : new Bundle(), m = mMainState;
+        List<Integer> open = new ArrayList<>();
+        if (nonNull(w.getStringArray("frozenBySafety")).length > 0) open.add(R.string.safety_hidden_now);
+        open.add(R.string.safety_emergency);
+        open.add(R.string.safety_apps);
+        if (w.getBoolean("border")) open.add(R.string.safety_border);
+        if (w.getBoolean("repair")) open.add(R.string.safety_repair);
+        if (w.getInt("deadmanDays") > 0) open.add(R.string.safety_deadman);
+        if (m.getBoolean("travel")) open.add(R.string.safety_travel);
+        return ids(open);
+    }
+
+    private static int[] ids(List<Integer> list) {
+        int[] ids = new int[list.size()];
+        for (int i = 0; i < ids.length; i++) ids[i] = list.get(i);
+        return ids;
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        Bundle w = mWorkState, m = mMainState;
+        if (w == null) return null;
+        if (section == R.string.safety_border) {
+            return getString(w.getBoolean("border") ? R.string.safety_status_border : R.string.plus_off);
+        }
+        if (section == R.string.safety_repair) {
+            return getString(w.getBoolean("repair") ? R.string.safety_status_repair : R.string.plus_off);
+        }
+        if (section == R.string.safety_panic) {
+            String app = m.getString("panicApp", "");
+            if (app.isEmpty()) return getString(R.string.safety_panic_status_none);
+            String s = getString(R.string.safety_panic_apps_connected_short, appLabel(app));
+            return "wipe".equals(m.getString("panicResponse", "freeze"))
+                    ? TextUtils.concat(s, " · ", getString(R.string.safety_status_deletes)) : s;
+        }
+        if (section == R.string.safety_theft) {
+            int k = (w.getBoolean("theftSim") ? 1 : 0) + (w.getBoolean("theftAirplane") ? 1 : 0)
+                    + (w.getBoolean("theftUsb") ? 1 : 0) + (w.getInt("theftUnlocks") > 0 ? 1 : 0);
+            return k == 0 ? getString(R.string.plus_off) : getString(R.string.plus_n_of_m_on, k, 4);
+        }
+        if (section == R.string.safety_duress) {
+            if (!m.getBoolean("calculatorCode")) return getString(R.string.safety_duress_status_calc);
+            if (!m.getBoolean("duressSet")) return getString(R.string.plus_off);
+            String set = getString(R.string.safety_duress_code_set_short);
+            return m.getBoolean("duressWipe") ? TextUtils.concat(set, " · ", getString(R.string.safety_status_deletes)) : set;
+        }
+        if (section == R.string.safety_hide_again) {
+            String[] again = nonNull(w.getStringArray("hideAgain"));
+            if (again.length > 0 && !w.getBoolean("usageAccess")) return getString(R.string.safety_hide_again_status_access);
+            if (again.length > 0) {
+                return getResources().getQuantityString(R.plurals.safety_hide_again_status_n, again.length, again.length);
+            }
+            return getString(m.getBoolean("recents") ? R.string.safety_recents_status : R.string.plus_off);
+        }
+        if (section == R.string.safety_dial) {
+            if (!m.getBoolean("dialCode")) return getString(R.string.plus_off);
+            if (m.getBoolean("iconHidden")) return getString(R.string.safety_dial_status_icon);
+            return getString(m.getBoolean("dialTested") ? R.string.safety_dial_status_tested : R.string.safety_dial_status_untested);
+        }
+        if (section == R.string.safety_travel) {
+            return m.getBoolean("travel") ? getString(R.string.safety_travel_packed, when(m.getLong("travelTime")))
+                    : getString(R.string.safety_travel_status_none);
+        }
+        if (section == R.string.safety_deadman) {
+            int days = w.getInt("deadmanDays");
+            if (days <= 0) return getString(R.string.plus_off);
+            String s = getString(R.string.safety_days, days);
+            return w.getBoolean("deadmanWipe") ? TextUtils.concat(s, " · ", getString(R.string.safety_status_deletes)) : s;
+        }
+        return null;
+    }
+
+    @Override
+    protected Cmd[] commands() {
+        return new Cmd[]{
+                new Cmd(FeatSafety.PANIC, R.string.safety_panic_now),
+                new Cmd(FeatSafety.RESTORE, R.string.safety_hidden_back),
+                new Cmd(FeatSafety.APPS, R.string.safety_apps_title)};
     }
 
     // A command of the personal side
@@ -76,6 +174,8 @@ public class SafetyPage extends PlusPage {
     protected void build(PreferenceScreen screen) {
         Bundle w = work(FeatSafety.GET, args("fromUi", true));
         if (w == null || !w.getBoolean("ok")) {
+            mWorkState = null;
+            mMainState = new Bundle();
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
@@ -84,31 +184,35 @@ public class SafetyPage extends PlusPage {
         SafetyMain.noteWorkLock(w.getBoolean("separateLock"));
         Bundle m = main(FeatSafety.M_GET, null);
         if (m == null) m = new Bundle();
+        mWorkState = w;
+        mMainState = m;
         List<App> apps = workApps();
-        text(screen, getString(R.string.safety_intro));
+        Set<String> chosen = new HashSet<>(Arrays.asList(nonNull(w.getStringArray("protectedApps"))));
+        String[] frozen = nonNull(w.getStringArray("frozenBySafety"));
+
+        buildHero(screen, w, m, apps, chosen, frozen);
 
         // ---- after an emergency ----
-        String[] frozen = w.getStringArray("frozenBySafety");
-        if (frozen != null && frozen.length > 0) {
+        if (frozen.length > 0) {
             PreferenceCategory back = section(screen, R.string.safety_hidden_now);
             String reason = w.getString("reaction", "");
-            String title = reason.isEmpty() ? getString(R.string.safety_hidden_now_title, frozen.length)
-                    : getString(R.string.safety_hidden_by, FeatSafety.reasonText(requireContext(), reason),
-                    when(w.getLong("reactionTime")));
-            item(back, title, getString(R.string.safety_hidden_back_desc, frozen.length), R.drawable.ic_p_unfreeze, () ->
-                    confirm(getString(R.string.safety_hidden_back), getString(R.string.safety_hidden_back_confirm,
-                            labels(apps, new HashSet<>(Arrays.asList(frozen)), 6)), getString(R.string.safety_hidden_back), () -> {
-                        work(FeatSafety.RESTORE, null);
-                        refresh();
-                    }));
+            int n = frozen.length;
+            Preference row = item(back, getResources().getQuantityString(R.plurals.safety_hidden_now_n, n, n),
+                    reason.isEmpty() ? getString(R.string.safety_hidden_back_short)
+                            : getString(R.string.safety_hidden_by, FeatSafety.reasonText(requireContext(), reason),
+                            when(w.getLong("reactionTime"))),
+                    R.drawable.ic_p_unfreeze, () -> restore(apps, frozen));
+            details(row, getString(R.string.safety_hidden_back_desc, n));
         }
 
-        // ---- what "hide the apps" means ----
+        // ---- the three things to do in an emergency (the same as the rows in their sections) ----
+        buildEmergency(section(screen, R.string.safety_emergency), w, m);
+
+        // ---- your emergency list: what "hide the apps" means ----
         PreferenceCategory what = section(screen, R.string.safety_apps);
-        Set<String> chosen = new HashSet<>(Arrays.asList(nonNull(w.getStringArray("protectedApps"))));
         item(what, getString(R.string.safety_apps_title), w.getBoolean("allApps")
                 ? getString(R.string.safety_apps_all) : labels(apps, chosen, 4), R.drawable.ic_p_hidden, () -> chooseApps(chosen));
-        text(what, getString(R.string.safety_apps_desc));
+        note(what, getString(R.string.safety_apps_desc));
 
         buildBorder(section(screen, R.string.safety_border), w);
         buildPanic(section(screen, R.string.safety_panic), m);
@@ -123,6 +227,44 @@ public class SafetyPage extends PlusPage {
         buildCover(section(screen, R.string.safety_cover), w);
     }
 
+    // The card at the top: what the page is for, and the state that matters most right now
+    private void buildHero(PreferenceScreen screen, Bundle w, Bundle m, List<App> apps, Set<String> chosen, String[] frozen) {
+        HeroPreference hero = hero(screen, R.string.safety_lead, R.string.safety_intro);
+        if (frozen.length > 0) {
+            hero.status(getResources().getQuantityString(R.plurals.safety_status_hidden, frozen.length, frozen.length),
+                    HeroPreference.TONE_ALERT).button(getString(R.string.safety_hero_back), () -> restore(apps, frozen));
+        } else if (w.getBoolean("border")) {
+            hero.status(getString(R.string.safety_status_border), HeroPreference.TONE_ALERT)
+                    .button(getString(R.string.safety_hero_end), () -> border(w));
+        } else if (w.getBoolean("repair")) {
+            hero.status(getString(R.string.safety_status_repair), HeroPreference.TONE_WARN)
+                    .button(getString(R.string.safety_hero_end), () -> repair(w, m));
+        } else {
+            // The apps an emergency would hide: all work apps, or those chosen that are still there
+            int n = 0;
+            for (App a : apps) if (w.getBoolean("allApps") || chosen.contains(a.pkg)) n++;
+            hero.status(getResources().getQuantityString(R.plurals.safety_status_ready, n, n), HeroPreference.TONE_NORMAL)
+                    .button(getString(R.string.safety_hero_hide), this::panicNow);
+        }
+    }
+
+    private void buildEmergency(PreferenceCategory s, Bundle w, Bundle m) {
+        item(s, R.string.safety_panic_now, R.string.safety_panic_now_desc, R.string.safety_panic_now_desc_short,
+                R.drawable.ic_p_freeze, this::panicNow);
+        if (w.getBoolean("border")) {
+            item(s, getString(R.string.safety_border_end), getString(R.string.safety_on_since, when(w.getLong("borderSince"))),
+                    R.drawable.ic_p_unfreeze, () -> border(w));
+        } else {
+            item(s, R.string.safety_border_start, R.string.safety_border_start_desc, R.drawable.ic_p_lock, () -> border(w));
+        }
+        if (w.getBoolean("repair")) {
+            item(s, getString(R.string.safety_repair_on_short), getString(R.string.safety_on_since, when(w.getLong("repairSince"))),
+                    R.drawable.ic_p_unfreeze, () -> repair(w, m));
+        } else {
+            item(s, R.string.safety_repair_start, R.string.safety_repair_start_desc, R.drawable.ic_p_settings, () -> repair(w, m));
+        }
+    }
+
     // After the current click has been handled
     private void later(Runnable r) {
         new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
@@ -132,6 +274,15 @@ public class SafetyPage extends PlusPage {
 
     private static String[] nonNull(String[] a) {
         return a == null ? new String[0] : a;
+    }
+
+    // Unfreeze what an emergency froze
+    private void restore(List<App> apps, String[] frozen) {
+        confirm(getString(R.string.safety_hidden_back), getString(R.string.safety_hidden_back_confirm,
+                labels(apps, new HashSet<>(Arrays.asList(frozen)), 6)), getString(R.string.safety_hidden_back), () -> {
+            work(FeatSafety.RESTORE, null);
+            refresh();
+        });
     }
 
     private void chooseApps(Set<String> chosen) {
@@ -149,69 +300,104 @@ public class SafetyPage extends PlusPage {
         });
     }
 
+    // Freeze or delete, as tiles: "Hide and lock" or "Delete all", the current one marked
+    private String[] freezeOrWipe() {
+        Context c = requireContext();
+        return new String[]{
+                ShortText.pick(c, R.string.safety_panic_response_freeze_tile, R.string.safety_panic_response_freeze).toString(),
+                ShortText.pick(c, R.string.safety_panic_response_wipe_tile, R.string.safety_panic_response_wipe).toString()};
+    }
+
     // ---- border and protest mode ----
+
+    // Starts border mode, or ends it while it is on
+    private void border(Bundle w) {
+        if (w.getBoolean("border")) {
+            confirm(getString(R.string.safety_border_end), getString(R.string.safety_border_end_confirm),
+                    getString(R.string.safety_border_end), () -> {
+                        Bundle r = work(FeatSafety.BORDER_END, null);
+                        if (succeeded(r)) toast(getString(R.string.safety_back_count, r.getInt("count")));
+                        refresh();
+                    });
+            return;
+        }
+        confirm(getString(R.string.safety_border_start), getString(R.string.safety_border_confirm),
+                getString(R.string.safety_border_go), () -> {
+                    Bundle r = work(FeatSafety.BORDER_START, args("freeze", true, "lock", true));
+                    if (!succeeded(r)) return;
+                    ArrayList<String> failed = r.getStringArrayList("failed");
+                    String text = getString(R.string.safety_border_started, r.getInt("count"));
+                    if (failed != null && !failed.isEmpty()) {
+                        text += "\n\n" + getString(R.string.safety_border_partly, String.join(", ", failed));
+                    }
+                    message(getString(R.string.safety_border), text);
+                    refresh();
+                });
+    }
+
     private void buildBorder(PreferenceCategory s, Bundle w) {
         if (w.getBoolean("border")) {
-            item(s, getString(R.string.safety_border_on, when(w.getLong("borderSince"))),
-                    getString(R.string.safety_border_end_desc), R.drawable.ic_p_unfreeze, () ->
-                            confirm(getString(R.string.safety_border_end), getString(R.string.safety_border_end_confirm),
-                                    getString(R.string.safety_border_end), () -> {
-                                        Bundle r = work(FeatSafety.BORDER_END, null);
-                                        if (succeeded(r)) toast(getString(R.string.safety_back_count, r.getInt("count")));
-                                        refresh();
-                                    }));
+            String since = when(w.getLong("borderSince"));
+            Preference p = item(s, getString(R.string.safety_border_on, since),
+                    ShortText.pick(requireContext(), R.string.safety_on_since, R.string.safety_border_end_desc, since),
+                    R.drawable.ic_p_unfreeze, () -> border(w));
+            details(p, R.string.safety_border_end_desc);
+            // "End border mode": the time is in the summary; the search still finds the old title
+            p.getExtras().putInt(EXTRA_TITLE_RES, R.string.safety_border_on);
+            retitle(p, R.string.safety_border_end);
         } else {
-            item(s, R.string.safety_border_start, R.string.safety_border_start_desc, R.drawable.ic_p_lock, () ->
-                    confirm(getString(R.string.safety_border_start), getString(R.string.safety_border_confirm),
-                            getString(R.string.safety_border_go), () -> {
-                                Bundle r = work(FeatSafety.BORDER_START, args("freeze", true, "lock", true));
-                                if (!succeeded(r)) return;
-                                ArrayList<String> failed = r.getStringArrayList("failed");
-                                String text = getString(R.string.safety_border_started, r.getInt("count"));
-                                if (failed != null && !failed.isEmpty()) {
-                                    text += "\n\n" + getString(R.string.safety_border_partly, String.join(", ", failed));
-                                }
-                                message(getString(R.string.safety_border), text);
-                                refresh();
-                            }));
+            item(s, R.string.safety_border_start, R.string.safety_border_start_desc, R.drawable.ic_p_lock, () -> border(w));
         }
-        text(s, getString(R.string.safety_border_desc));
+        note(s, getString(R.string.safety_border_desc));
     }
 
     // ---- panic ----
+
+    // Freezes the emergency list and locks, as a panic signal would
+    private void panicNow() {
+        confirm(getString(R.string.safety_panic_now), getString(R.string.safety_panic_now_confirm),
+                getString(R.string.safety_panic_now_go), () -> {
+                    if (succeeded(work(FeatSafety.PANIC, args("level", "freeze")))) refresh();
+                });
+    }
+
     private void buildPanic(PreferenceCategory s, Bundle m) {
-        item(s, R.string.safety_panic_now, R.string.safety_panic_now_desc, R.drawable.ic_p_freeze, () ->
-                confirm(getString(R.string.safety_panic_now), getString(R.string.safety_panic_now_confirm),
-                        getString(R.string.safety_panic_now_go), () -> {
-                            if (succeeded(work(FeatSafety.PANIC, args("level", "freeze")))) refresh();
-                        }));
+        item(s, R.string.safety_panic_now, R.string.safety_panic_now_desc, R.string.safety_panic_now_desc_short,
+                R.drawable.ic_p_freeze, this::panicNow);
         String app = m.getString("panicApp", "");
         String response = m.getString("panicResponse", "freeze");
-        item(s, getString(R.string.safety_panic_apps), app.isEmpty() ? getString(R.string.safety_panic_apps_none)
-                : getString(R.string.safety_panic_apps_connected, appLabel(app)), R.drawable.ic_p_link, app.isEmpty() ? null : () ->
-                confirm(getString(R.string.safety_panic_disconnect), getString(R.string.safety_panic_disconnect_confirm, appLabel(app)),
-                        getString(R.string.safety_panic_disconnect), () -> {
-                            main(FeatSafety.M_PANIC_RESPONSE, args("disconnect", true));
-                            refresh();
-                        }));
+        Context c = requireContext();
+        Preference apps = item(s, getString(R.string.safety_panic_apps), app.isEmpty()
+                        ? ShortText.pick(c, R.string.safety_panic_apps_none_short, R.string.safety_panic_apps_none)
+                        : ShortText.pick(c, R.string.safety_panic_apps_connected_short, R.string.safety_panic_apps_connected, appLabel(app)),
+                R.drawable.ic_p_link, app.isEmpty() ? null : () ->
+                        confirm(getString(R.string.safety_panic_disconnect), getString(R.string.safety_panic_disconnect_confirm, appLabel(app)),
+                                getString(R.string.safety_panic_disconnect), () -> {
+                                    main(FeatSafety.M_PANIC_RESPONSE, args("disconnect", true));
+                                    refresh();
+                                }));
+        details(apps, app.isEmpty() ? getString(R.string.safety_panic_apps_none)
+                : getString(R.string.safety_panic_apps_connected, appLabel(app)));
         final String[] values = {"lock", "freeze", "wipe"};
         String[] labels = {getString(R.string.safety_panic_response_lock), getString(R.string.safety_panic_response_freeze),
                 getString(R.string.safety_panic_response_wipe)};
+        String[] tiles = {ShortText.pick(c, R.string.safety_panic_response_lock_tile, R.string.safety_panic_response_lock).toString(),
+                freezeOrWipe()[0], freezeOrWipe()[1]};
         int current = Arrays.asList(values).indexOf(response);
         item(s, getString(R.string.safety_panic_response), labels[Math.max(0, current)], R.drawable.ic_p_tune, () ->
-                chooseOne(getString(R.string.safety_panic_response), labels, current, which -> {
+                chooseOne(getString(R.string.safety_panic_response), tiles, current, which -> {
                     Runnable set = () -> {
                         main(FeatSafety.M_PANIC_RESPONSE, args("response", values[which]));
                         refresh();
                     };
                     if ("wipe".equals(values[which])) {
-                        confirm(getString(R.string.safety_wipe_title), getString(R.string.safety_wipe_panic_confirm),
+                        confirmDanger(getString(R.string.safety_wipe_title), getString(R.string.safety_wipe_panic_confirm),
                                 getString(R.string.safety_wipe_yes), set);
                     } else {
                         set.run();
                     }
                 }));
-        text(s, getString(R.string.safety_panic_desc));
+        note(s, getString(R.string.safety_panic_desc));
     }
 
     private String appLabel(String pkg) {
@@ -224,14 +410,15 @@ public class SafetyPage extends PlusPage {
     }
 
     // ---- theft and seizure ----
+
     private void buildTheft(PreferenceCategory s, Bundle w) {
-        text(s, getString(R.string.safety_theft_intro));
+        note(s, getString(R.string.safety_theft_intro));
         toggle(s, R.string.safety_theft_sim, R.string.safety_theft_sim_desc, R.drawable.ic_p_sms,
                 w.getBoolean("theftSim"), v -> theft("sim", v));
         toggle(s, R.string.safety_theft_airplane, R.string.safety_theft_airplane_desc, R.drawable.ic_p_network,
                 w.getBoolean("theftAirplane"), v -> theft("airplane", v));
-        toggle(s, R.string.safety_theft_usb, R.string.safety_theft_usb_desc, R.drawable.ic_p_android,
-                w.getBoolean("theftUsb"), v -> theft("usb", v));
+        toggle(s, R.string.safety_theft_usb, R.string.safety_theft_usb_desc, R.string.safety_theft_usb_desc_short,
+                R.drawable.ic_p_android, w.getBoolean("theftUsb"), v -> theft("usb", v));
         final int[] values = {0, 3, 5, 10};
         int unlocks = w.getInt("theftUnlocks");
         String[] labels = new String[values.length];
@@ -247,7 +434,7 @@ public class SafetyPage extends PlusPage {
                     work(FeatSafety.THEFT, args("unlocks", values[which]));
                     refresh();
                 }));
-        text(s, getString(R.string.safety_theft_desc));
+        note(s, getString(R.string.safety_theft_desc));
     }
 
     private boolean theft(String key, boolean value) {
@@ -255,9 +442,10 @@ public class SafetyPage extends PlusPage {
     }
 
     // ---- intruder alert ----
+
     private void buildIntruder(PreferenceCategory s, Bundle w, Bundle m) {
-        toggle(s, R.string.safety_intruder_on, R.string.safety_intruder_on_desc, R.drawable.ic_p_privacy,
-                w.getBoolean("intruder") || m.getBoolean("intruder"), v -> {
+        toggle(s, R.string.safety_intruder_on, R.string.safety_intruder_on_desc, R.string.safety_intruder_on_desc_short,
+                R.drawable.ic_p_privacy, w.getBoolean("intruder") || m.getBoolean("intruder"), v -> {
                     if (!succeeded(work(FeatSafety.INTRUDER, args("on", v)))) return false;
                     main(FeatSafety.M_INTRUDER, args("on", v));
                     if (v) ensureNotifications(null);
@@ -271,12 +459,11 @@ public class SafetyPage extends PlusPage {
             for (int i = 0; i < entries.size() && i < 40; i++) {
                 b.append(entries.get(i)[0]).append("\n").append(entries.get(i)[1]).append("\n\n");
             }
-            new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.safety_intruder_log)
-                    .setMessage(b.toString().trim())
+            PlusDialogs.scrollCard(requireContext(), R.drawable.ic_p_history, pageColor(),
+                            getString(R.string.safety_intruder_log), b.toString().trim())
                     .setPositiveButton(android.R.string.ok, null)
                     .setNeutralButton(R.string.safety_intruder_clear, (d, x) ->
-                            confirm(getString(R.string.safety_intruder_clear), getString(R.string.safety_intruder_clear_confirm),
+                            confirmDanger(getString(R.string.safety_intruder_clear), getString(R.string.safety_intruder_clear_confirm),
                                     getString(R.string.safety_intruder_clear), () -> {
                                         work(FeatSafety.INTRUDER_CLEAR, null);
                                         main(FeatSafety.M_INTRUDER_CLEAR, null);
@@ -284,7 +471,7 @@ public class SafetyPage extends PlusPage {
                                     }))
                     .show();
         });
-        text(s, getString(R.string.safety_intruder_desc));
+        note(s, getString(R.string.safety_intruder_desc));
     }
 
     // Newest first: {time, what}
@@ -315,14 +502,17 @@ public class SafetyPage extends PlusPage {
     }
 
     // ---- duress code ----
+
     private void buildDuress(PreferenceCategory s, Bundle m) {
         if (!m.getBoolean("calculatorCode")) {
-            item(s, R.string.safety_duress_calc_first, R.string.safety_duress_calc_first_desc, R.drawable.ic_p_calculator,
-                    () -> ((SettingsActivity) requireActivity()).openPage(new LookPage()));
+            retitle(item(s, R.string.safety_duress_calc_first, R.string.safety_duress_calc_first_desc, R.drawable.ic_p_calculator,
+                    () -> openSection((SettingsActivity) requireActivity(), LookPage.class, R.string.look_disguise)),
+                    R.string.safety_duress_calc_first_short);
         } else {
             boolean set = m.getBoolean("duressSet");
-            item(s, getString(R.string.safety_duress_code), getString(set ? R.string.safety_duress_code_set
-                    : R.string.safety_duress_code_unset), R.drawable.ic_p_calculator, () -> {
+            Preference code = item(s, getString(R.string.safety_duress_code), set
+                    ? ShortText.pick(requireContext(), R.string.safety_duress_code_set_short, R.string.safety_duress_code_set)
+                    : getString(R.string.safety_duress_code_unset), R.drawable.ic_p_calculator, () -> {
                 if (!set) {
                     askDuress();
                     return;
@@ -332,17 +522,21 @@ public class SafetyPage extends PlusPage {
                     if (which == 0) {
                         askDuress();
                     } else {
-                        main(FeatSafety.M_DURESS, args("code", ""));
-                        refresh();
+                        confirmDanger(getString(R.string.safety_duress_remove_title), getString(R.string.safety_duress_remove_text),
+                                getString(R.string.safety_duress_remove), () -> {
+                                    main(FeatSafety.M_DURESS, args("code", ""));
+                                    refresh();
+                                });
                     }
                 });
             });
+            if (set) details(code, R.string.safety_duress_code_set);
             boolean wipe = m.getBoolean("duressWipe");
             String[] labels = {getString(R.string.safety_panic_response_freeze), getString(R.string.safety_panic_response_wipe)};
             item(s, getString(R.string.safety_duress_does), labels[wipe ? 1 : 0], R.drawable.ic_p_tune, () ->
-                    chooseOne(getString(R.string.safety_duress_does), labels, wipe ? 1 : 0, which -> {
+                    chooseOne(getString(R.string.safety_duress_does), freezeOrWipe(), wipe ? 1 : 0, which -> {
                         if (which == 1) {
-                            confirm(getString(R.string.safety_wipe_title), getString(R.string.safety_wipe_duress_confirm),
+                            confirmDanger(getString(R.string.safety_wipe_title), getString(R.string.safety_wipe_duress_confirm),
                                     getString(R.string.safety_wipe_yes), () -> {
                                         main(FeatSafety.M_DURESS, args("wipe", true));
                                         refresh();
@@ -352,8 +546,10 @@ public class SafetyPage extends PlusPage {
                             refresh();
                         }
                     }));
+            link(s, R.string.safety_duress_link, R.string.safety_duress_link_desc, R.drawable.ic_p_calculator,
+                    LookPage.class, R.string.look_disguise);
         }
-        text(s, getString(R.string.safety_duress_desc));
+        note(s, getString(R.string.safety_duress_desc));
     }
 
     private void askDuress() {
@@ -369,38 +565,52 @@ public class SafetyPage extends PlusPage {
     }
 
     // ---- repair-shop mode ----
+
+    // Starts repair-shop mode, or ends it while it is on
+    private void repair(Bundle w, Bundle m) {
+        if (w.getBoolean("repair")) {
+            Bundle r = work(FeatSafety.REPAIR_END, null);
+            if (m.getBoolean("iconHidden")) main(FeatSafety.M_HIDE_ICON, args("on", false));
+            if (succeeded(r)) toast(getString(R.string.safety_back_count, r.getInt("count")));
+            refresh();
+            return;
+        }
+        boolean canHide = m.getBoolean("dialCode") && m.getBoolean("dialTested");
+        confirm(getString(R.string.safety_repair_start), getString(canHide ? R.string.safety_repair_confirm_icon
+                        : R.string.safety_repair_confirm, m.getString("dialNumber", "")),
+                getString(R.string.safety_repair_go), () -> {
+                    Bundle r = work(FeatSafety.REPAIR_START, null);
+                    if (!succeeded(r)) return;
+                    if (canHide) main(FeatSafety.M_HIDE_ICON, args("on", true));
+                    message(getString(R.string.safety_repair), getString(R.string.safety_repair_started,
+                            r.getInt("count")));
+                    refresh();
+                });
+    }
+
     private void buildRepair(PreferenceCategory s, Bundle w, Bundle m) {
         if (w.getBoolean("repair")) {
-            item(s, getString(R.string.safety_repair_on, when(w.getLong("repairSince"))),
-                    getString(R.string.safety_repair_end_desc), R.drawable.ic_p_unfreeze, () -> {
-                        Bundle r = work(FeatSafety.REPAIR_END, null);
-                        if (m.getBoolean("iconHidden")) main(FeatSafety.M_HIDE_ICON, args("on", false));
-                        if (succeeded(r)) toast(getString(R.string.safety_back_count, r.getInt("count")));
-                        refresh();
-                    });
+            String since = when(w.getLong("repairSince"));
+            Preference p = item(s, getString(R.string.safety_repair_on, since),
+                    ShortText.pick(requireContext(), R.string.safety_on_since, R.string.safety_repair_end_desc, since),
+                    R.drawable.ic_p_unfreeze, () -> repair(w, m));
+            details(p, R.string.safety_repair_end_desc);
+            // "End repair-shop mode": the time is in the summary; the search still finds the old title
+            p.getExtras().putInt(EXTRA_TITLE_RES, R.string.safety_repair_on);
+            retitle(p, R.string.safety_repair_on_short);
         } else {
-            boolean canHide = m.getBoolean("dialCode") && m.getBoolean("dialTested");
-            item(s, R.string.safety_repair_start, R.string.safety_repair_start_desc, R.drawable.ic_p_settings, () ->
-                    confirm(getString(R.string.safety_repair_start), getString(canHide ? R.string.safety_repair_confirm_icon
-                                    : R.string.safety_repair_confirm, m.getString("dialNumber", "")),
-                            getString(R.string.safety_repair_go), () -> {
-                                Bundle r = work(FeatSafety.REPAIR_START, null);
-                                if (!succeeded(r)) return;
-                                if (canHide) main(FeatSafety.M_HIDE_ICON, args("on", true));
-                                message(getString(R.string.safety_repair), getString(R.string.safety_repair_started,
-                                        r.getInt("count")));
-                                refresh();
-                            }));
+            item(s, R.string.safety_repair_start, R.string.safety_repair_start_desc, R.drawable.ic_p_settings, () -> repair(w, m));
         }
-        text(s, getString(R.string.safety_repair_desc));
+        note(s, getString(R.string.safety_repair_desc));
     }
 
     // ---- hide again when you leave ----
+
     private void buildHideAgain(PreferenceCategory s, Bundle w, Bundle m, List<App> apps) {
-        toggle(s, R.string.safety_recents, R.string.safety_recents_desc, R.drawable.ic_p_hidden, m.getBoolean("recents"),
-                v -> succeeded(main(FeatSafety.M_RECENTS, args("on", v))));
+        retitle(toggle(s, R.string.safety_recents, R.string.safety_recents_desc, R.drawable.ic_p_hidden, m.getBoolean("recents"),
+                v -> succeeded(main(FeatSafety.M_RECENTS, args("on", v)))), R.string.safety_recents_short);
         Set<String> again = new HashSet<>(Arrays.asList(nonNull(w.getStringArray("hideAgain"))));
-        item(s, getString(R.string.safety_hide_again_apps), again.isEmpty() ? getString(R.string.plus_none_chosen)
+        Preference list = item(s, getString(R.string.safety_hide_again_apps), again.isEmpty() ? getString(R.string.plus_none_chosen)
                 : labels(apps, again, 4), R.drawable.ic_p_freeze, () ->
                 pickWorkApps(getString(R.string.safety_hide_again_apps), again, picked -> {
                     Bundle r = work(FeatSafety.HIDE_AGAIN, args("packages", picked.toArray(new String[0])));
@@ -409,14 +619,17 @@ public class SafetyPage extends PlusPage {
                     }
                     refresh();
                 }));
+        list.getExtras().putInt(EXTRA_TITLE_RES, R.string.safety_hide_again_apps);
+        retitle(list, R.string.safety_hide_again_apps_short);
         if (!again.isEmpty() && !w.getBoolean("usageAccess")) {
-            item(s, R.string.focus_access_give, R.string.safety_hide_again_access, R.drawable.ic_p_privacy,
-                    () -> requestWorkAccess("usage", R.string.safety_hide_again_access, this::refresh));
+            item(s, R.string.focus_access_give, R.string.safety_hide_again_access, R.string.safety_hide_again_access_short,
+                    R.drawable.ic_p_privacy, () -> requestWorkAccess("usage", R.string.safety_hide_again_access, this::refresh));
         }
-        text(s, getString(R.string.safety_hide_again_desc));
+        note(s, getString(R.string.safety_hide_again_desc));
     }
 
     // ---- dial code ----
+
     private void buildDial(PreferenceCategory s, Bundle m) {
         String number = m.getString("dialNumber", "");
         boolean on = m.getBoolean("dialCode");
@@ -427,47 +640,53 @@ public class SafetyPage extends PlusPage {
                         ensureNotifications(() -> message(getString(R.string.safety_dial),
                                 getString(R.string.safety_dial_try, number)));
                     }
-                    // The rows below depend on it
+                    // The rows that follow depend on it
                     later(this::refresh);
                     return true;
                 });
         if (on) {
-            text(s, getString(m.getBoolean("dialTested") ? R.string.safety_dial_tested : R.string.safety_dial_untested, number));
+            // A state, kept on the page
+            text(s, getString(m.getBoolean("dialTested") ? R.string.safety_dial_tested : R.string.safety_dial_untested, number))
+                    .getExtras().putBoolean(EXTRA_KEEP, true);
             boolean tested = m.getBoolean("dialTested");
-            toggle(s, getString(R.string.safety_icon_hide), getString(tested ? R.string.safety_icon_hide_desc
-                    : R.string.safety_icon_needs_dial), R.drawable.ic_p_hidden, m.getBoolean("iconHidden"), v -> {
-                if (!v) return succeeded(main(FeatSafety.M_HIDE_ICON, args("on", false)));
-                if (!tested) {
-                    message(getString(R.string.safety_icon_hide), getString(R.string.safety_icon_needs_dial));
-                    return false;
-                }
-                confirm(getString(R.string.safety_icon_hide), getString(R.string.safety_icon_hide_confirm, number),
-                        getString(R.string.safety_icon_hide_go), () -> {
-                            main(FeatSafety.M_HIDE_ICON, args("on", true));
-                            refresh();
-                        });
-                return false;
-            });
+            Preference icon = toggle(s, getString(R.string.safety_icon_hide), tested ? getString(R.string.safety_icon_hide_desc)
+                    : ShortText.pick(requireContext(), R.string.safety_icon_needs_dial_short, R.string.safety_icon_needs_dial),
+                    R.drawable.ic_p_hidden, m.getBoolean("iconHidden"), v -> {
+                        if (!v) return succeeded(main(FeatSafety.M_HIDE_ICON, args("on", false)));
+                        if (!tested) {
+                            message(getString(R.string.safety_icon_hide), getString(R.string.safety_icon_needs_dial));
+                            return false;
+                        }
+                        confirm(getString(R.string.safety_icon_hide), getString(R.string.safety_icon_hide_confirm, number),
+                                getString(R.string.safety_icon_hide_go), () -> {
+                                    main(FeatSafety.M_HIDE_ICON, args("on", true));
+                                    refresh();
+                                });
+                        return false;
+                    });
+            if (!tested) details(icon, R.string.safety_icon_needs_dial);
         }
-        text(s, getString(R.string.safety_dial_desc));
+        note(s, getString(R.string.safety_dial_desc));
     }
 
     // ---- travel mode ----
+
     private void buildTravel(PreferenceCategory s, Bundle m) {
-        text(s, getString(R.string.safety_travel_intro));
+        note(s, getString(R.string.safety_travel_intro));
         if (m.getBoolean("travel")) {
             item(s, getString(R.string.safety_travel_packed, when(m.getLong("travelTime"))),
                     getString(R.string.safety_travel_packed_desc, m.getInt("travelApps")), R.drawable.ic_p_files, null);
         }
         boolean packed = m.getBoolean("travel");
         long packedAt = m.getLong("travelTime");
-        item(s, R.string.safety_travel_pack, R.string.safety_travel_pack_desc, R.drawable.ic_p_download,
-                () -> pack(packed, packedAt));
-        item(s, R.string.safety_travel_delete_profile, R.string.safety_travel_delete_profile_desc, R.drawable.ic_p_delete,
+        item(s, R.string.safety_travel_pack, R.string.safety_travel_pack_desc, R.string.safety_travel_pack_desc_short,
+                R.drawable.ic_p_download, () -> pack(packed, packedAt));
+        item(s, R.string.safety_travel_delete_profile, R.string.safety_travel_delete_profile_desc,
+                R.string.safety_travel_delete_profile_desc_short, R.drawable.ic_p_delete,
                 () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.SecurityFragment()));
         if (m.getBoolean("travel")) {
-            item(s, R.string.safety_travel_unpack, R.string.safety_travel_unpack_desc, R.drawable.ic_p_history,
-                    () -> askPass(false, pass -> unpack(pass, null)));
+            item(s, R.string.safety_travel_unpack, R.string.safety_travel_unpack_desc, R.string.safety_travel_unpack_desc_short,
+                    R.drawable.ic_p_history, () -> askPass(false, pass -> unpack(pass, null)));
         }
         item(s, R.string.safety_travel_unpack_copy, R.string.safety_travel_unpack_copy_desc, R.drawable.ic_p_files, () -> {
             expectReturn();
@@ -475,7 +694,7 @@ public class SafetyPage extends PlusPage {
         });
         if (m.getBoolean("travel")) {
             item(s, R.string.safety_travel_forget, R.string.safety_travel_forget_desc, R.drawable.ic_p_delete, () ->
-                    confirm(getString(R.string.safety_travel_forget), getString(R.string.safety_travel_forget_confirm),
+                    confirmDanger(getString(R.string.safety_travel_forget), getString(R.string.safety_travel_forget_confirm),
                             getString(R.string.safety_travel_forget), () -> {
                                 main(FeatSafety.M_TRAVEL_DELETE, null);
                                 refresh();
@@ -631,6 +850,8 @@ public class SafetyPage extends PlusPage {
                     return;
                 }
                 done.done(result);
+                // The states in "More on this page" follow what the background work changed
+                rearrange();
             });
         }).start();
     }
@@ -734,7 +955,8 @@ public class SafetyPage extends PlusPage {
         return count;
     }
 
-    // ---- dead-man's switch ----
+    // ---- if I don't unlock for days (the dead-man's switch) ----
+
     private void buildDeadman(PreferenceCategory s, Bundle w) {
         final int[] values = {0, 2, 3, 7, 14, 30};
         int days = w.getInt("deadmanDays");
@@ -755,9 +977,9 @@ public class SafetyPage extends PlusPage {
         if (days > 0) {
             String[] actions = {getString(R.string.safety_panic_response_freeze), getString(R.string.safety_panic_response_wipe)};
             item(s, getString(R.string.safety_deadman_then), actions[wipe ? 1 : 0], R.drawable.ic_p_tune, () ->
-                    chooseOne(getString(R.string.safety_deadman_then), actions, wipe ? 1 : 0, which -> {
+                    chooseOne(getString(R.string.safety_deadman_then), freezeOrWipe(), wipe ? 1 : 0, which -> {
                         if (which == 1) {
-                            confirm(getString(R.string.safety_wipe_title), getString(R.string.safety_wipe_deadman_confirm, days),
+                            confirmDanger(getString(R.string.safety_wipe_title), getString(R.string.safety_wipe_deadman_confirm, days),
                                     getString(R.string.safety_wipe_yes), () -> {
                                         work(FeatSafety.DEADMAN, args("days", days, "wipe", true));
                                         refresh();
@@ -768,10 +990,11 @@ public class SafetyPage extends PlusPage {
                         }
                     }));
         }
-        text(s, getString(R.string.safety_deadman_desc));
+        note(s, getString(R.string.safety_deadman_desc));
     }
 
-    // ---- cover name ----
+    // ---- name shown as manager (the cover name) ----
+
     private void buildCover(PreferenceCategory s, Bundle w) {
         String name = w.getString("coverName", "");
         item(s, getString(R.string.safety_cover_name), name.isEmpty() ? getString(R.string.safety_cover_none) : name,
@@ -780,6 +1003,6 @@ public class SafetyPage extends PlusPage {
                             Bundle r = work(FeatSafety.COVER_NAME, args("name", text));
                             if (succeeded(r)) refresh();
                         }));
-        text(s, getString(R.string.safety_cover_desc));
+        note(s, getString(R.string.safety_cover_desc));
     }
 }

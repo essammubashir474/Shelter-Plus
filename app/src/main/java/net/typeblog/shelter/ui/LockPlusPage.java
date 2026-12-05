@@ -18,6 +18,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.pm.ShortcutInfoCompat;
 import androidx.core.content.pm.ShortcutManagerCompat;
 import androidx.core.graphics.drawable.IconCompat;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -27,13 +28,25 @@ import net.typeblog.shelter.plus.Features;
 import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.ShizukuHelper;
 
-// Locking and unlocking the profile (FeatLock). Every change goes through the group's commands,
-// the same ones automation apps use (docs/automation/lock.md).
+import java.util.ArrayList;
+import java.util.List;
+
+// "Lock and pause": locking and unlocking the profile (FeatLock). Every change goes through the
+// group's commands, the same ones automation apps use (docs/automation/lock.md).
 public class LockPlusPage extends PlusPage {
     private static final int[] IDLE_CHOICES = {0, 1, 2, 5, 10, 15, 30, 60};
     private static final int[] LEAVE_CHOICES = {-1, 0, 1, 5, 15};
     private static final int[] PIN_HOURS = {0, 1, 4, 12, 24, 48};
     private static final String[] COMPLEXITY = {"none", "low", "medium", "high"};
+    // The full name of each strength, and its tile in the choice
+    private static final int[] COMPLEXITY_LONG = {R.string.lockplus_strength_none, R.string.lockplus_strength_low,
+            R.string.lockplus_strength_medium, R.string.lockplus_strength_high};
+    private static final int[] COMPLEXITY_TILE = {R.string.lockplus_strength_none_tile, R.string.lockplus_strength_low_tile,
+            R.string.lockplus_strength_medium_tile, R.string.lockplus_strength_high_tile};
+
+    // What the last build() found: which sections stay open, and the states in "More on this page"
+    private Bundle mStatus = null;
+    private Bundle mPause = null;
 
     @Override
     protected int getTitle() {
@@ -42,22 +55,101 @@ public class LockPlusPage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_quarantine;
+        return R.color.cat_lock;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_lock;
+    }
+
+    // The work lock and auto-lock are what people come for. Also open: the recovery code while
+    // there is none (a set-up step), and the risky states while they are on (deep lock on
+    // leaving, a daily pause), so they are never folded away.
+    @Override
+    protected int[] openSections() {
+        Bundle s = mStatus, p = mPause;
+        List<Integer> open = new ArrayList<>();
+        open.add(R.string.lockplus_section_lock);
+        open.add(R.string.lockplus_section_auto);
+        boolean recovery = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1;
+        if (s != null && recovery && !s.getBoolean("recoverySet")) open.add(R.string.lockplus_section_recovery);
+        if (s != null && s.getBoolean("leaveCold")) open.add(R.string.lockplus_section_cold);
+        if (p != null && p.getInt("pauseAt", -1) >= 0) open.add(R.string.lockplus_section_pause);
+        return ids(open);
+    }
+
+    private static int[] ids(List<Integer> list) {
+        int[] ids = new int[list.size()];
+        for (int i = 0; i < ids.length; i++) ids[i] = list.get(i);
+        return ids;
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        Bundle s = mStatus;
+        if (s == null) return null;
+        if (section == R.string.lockplus_section_cold) {
+            // Otherwise On or Off, as "Deep lock when I leave" is
+            return Build.VERSION.SDK_INT < Build.VERSION_CODES.O ? getString(R.string.plus_needs_android, "8") : null;
+        }
+        if (section == R.string.lockplus_section_strong) {
+            int n = 1, k = s.getBoolean("biometrics") ? 0 : 1;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                n++;
+                if (!"none".equals(s.getString("complexity", "none"))) k++;
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                n++;
+                if (s.getInt("pinHours") > 0) k++;
+            }
+            return k == 0 ? getString(R.string.plus_off) : getString(R.string.plus_n_of_m_on, k, n);
+        }
+        if (section == R.string.lockplus_section_pause) {
+            Bundle p = mPause;
+            if (p == null) return null;
+            if (!p.getBoolean("shizuku")) return getString(R.string.lockplus_shizuku_off);
+            if (!p.getBoolean("shizukuAllowed")) return getString(R.string.lockplus_shizuku_allow);
+            int pauseAt = p.getInt("pauseAt", -1), resumeAt = p.getInt("resumeAt", -1);
+            if (pauseAt >= 0) return getString(R.string.lockplus_daily_at, timeOfDay(pauseAt));
+            if (resumeAt >= 0) return getString(R.string.lockplus_pause_status_resume, timeOfDay(resumeAt));
+            return getString(R.string.lockplus_pause_status_none);
+        }
+        if (section == R.string.lockplus_section_recovery) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) return getString(R.string.plus_needs_android, "8.1");
+            if (!s.getBoolean("recoverySet")) return getString(R.string.lockplus_rec_status_none);
+            return getString(s.getBoolean("recoveryActive") ? R.string.plus_on : R.string.lockplus_rec_status_waiting);
+        }
+        return null;
+    }
+
+    @Override
+    protected Cmd[] commands() {
+        return new Cmd[]{
+                new Cmd(FeatLock.LOCK_NOW, R.string.lockplus_lock_now),
+                new Cmd(FeatLock.M_OPEN, R.string.lockplus_rec_open),
+                new Cmd(FeatLock.IDLE, R.string.lockplus_idle),
+                new Cmd(FeatLock.ON_LEAVE, R.string.lockplus_leave),
+                new Cmd(FeatLock.STRONG, R.string.lockplus_cmd_strong)};
     }
 
     @Override
     protected void build(PreferenceScreen screen) {
         Bundle s = work(FeatLock.STATUS, null);
         if (s == null || !s.getBoolean("ok")) {
+            mStatus = null;
+            mPause = null;
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
         // Needed to pause the work profile, and to resume it while it is off
         FeatLock.rememberWorkUser(s.getInt("userId", -1));
         FeatLock.clearPausedNotice(requireContext());
-        text(screen, getString(R.string.lockplus_intro));
+        mStatus = s;
         boolean ready = s.getBoolean("ready");
 
+        buildHero(screen, s, ready);
+        buildNeeds(screen, s, ready);
         buildLock(screen, s, ready);
         buildAuto(screen, s, ready);
         buildCold(screen, s, ready);
@@ -72,53 +164,101 @@ public class LockPlusPage extends PlusPage {
         return r != null && r.getBoolean("ok");
     }
 
+    // ---- the top of the page ----
+
+    private void buildHero(PreferenceScreen screen, Bundle s, boolean ready) {
+        HeroPreference hero = hero(screen, R.string.lockplus_lead, R.string.lockplus_intro);
+        if (ready) {
+            int idle = s.getInt("idleMinutes"), leave = s.getInt("leaveMinutes");
+            String status = leave >= 0 ? getString(R.string.lockplus_status_own_leave)
+                    : idle > 0 ? getString(R.string.lockplus_status_own, minutes(idle))
+                    : getString(R.string.lockplus_status_own_only);
+            hero.status(status, HeroPreference.TONE_GOOD)
+                    .button(getString(R.string.lockplus_hero_lock), () -> ifReady(s, this::lockNow));
+            return;
+        }
+        boolean known = s.getBoolean("separateKnown");
+        int status = !known ? R.string.lockplus_status_unknown
+                : s.getBoolean("separate") ? R.string.lockplus_status_none : R.string.lockplus_status_shared;
+        hero.status(getString(status), known ? HeroPreference.TONE_WARN : HeroPreference.TONE_NORMAL)
+                .button(getString(R.string.lockplus_hero_set), () -> openWorkSettings("lock"));
+    }
+
+    // What is missing for this page to work: an own work lock, and usage access for "when I leave"
+    private void buildNeeds(PreferenceScreen screen, Bundle s, boolean ready) {
+        if (!ready && s.getBoolean("separateKnown")) {
+            details(needs(screen, R.string.plus_needs_lock_title, R.string.plus_needs_lock_why,
+                    () -> openWorkSettings("lock")), R.string.lockplus_need_own_text);
+        }
+        if (s.getInt("leaveMinutes") >= 0 && !s.getBoolean("usageAccess")) {
+            details(needs(screen, R.string.plus_needs_usage_title, R.string.plus_needs_usage_why,
+                    () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh)),
+                    R.string.lockplus_leave_access_desc);
+        }
+    }
+
     // ---- the work lock itself ----
 
     private void buildLock(PreferenceScreen screen, Bundle s, boolean ready) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_lock);
-        int title, summary;
+        int title, summary, summaryShort;
         if (ready) {
             title = R.string.lockplus_state_own;
             summary = R.string.lockplus_state_own_desc;
+            summaryShort = R.string.lockplus_state_own_desc_short;
         } else if (!s.getBoolean("separateKnown")) {
             title = R.string.lockplus_state_unknown;
             summary = R.string.lockplus_state_unknown_desc;
+            summaryShort = R.string.lockplus_state_unknown_desc_short;
         } else if (s.getBoolean("separate")) {
             title = R.string.lockplus_state_none;
             summary = R.string.lockplus_state_none_desc;
+            summaryShort = R.string.lockplus_state_none_desc_short;
         } else {
             title = R.string.lockplus_state_shared;
             summary = R.string.lockplus_state_shared_desc;
+            summaryShort = R.string.lockplus_state_shared_desc_short;
         }
-        item(c, title, summary, R.drawable.ic_p_lock, () -> openWorkSettings("lock"));
+        item(c, title, summary, summaryShort, R.drawable.ic_p_lock, () -> openWorkSettings("lock"));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            toggle(c, R.string.lockplus_keep_separate, R.string.lockplus_keep_separate_desc, R.drawable.ic_p_privacy,
+            toggle(c, R.string.lockplus_keep_separate, R.string.lockplus_keep_separate_desc,
+                    R.string.lockplus_keep_separate_desc_short, R.drawable.ic_p_privacy,
                     s.getBoolean("keepSeparate"), value -> {
                         Bundle r = work(FeatLock.STRONG, args("separate", value));
                         return ok(r);
                     });
         }
-        item(c, R.string.lockplus_lock_now, R.string.lockplus_lock_now_desc, R.drawable.ic_p_lock, () -> ifReady(s, () -> {
-            if (ok(work(FeatLock.LOCK_NOW, null))) toast(getString(R.string.lockplus_locked));
-        }));
+        item(c, R.string.lockplus_lock_now, R.string.lockplus_lock_now_desc, R.drawable.ic_p_lock, () -> ifReady(s, this::lockNow));
+    }
+
+    private void lockNow() {
+        if (ok(work(FeatLock.LOCK_NOW, null))) toast(getString(R.string.lockplus_locked));
     }
 
     // Most of this page needs the work profile to have a lock of its own
     private void ifReady(Bundle s, Runnable then) {
         if (s.getBoolean("ready")) {
-            then.run();
+            if (then != null) then.run();
             return;
         }
         if (!s.getBoolean("separateKnown")) {
             message(getString(R.string.lockplus_need_own_title), getString(R.string.lockplus_need_android9));
             return;
         }
-        new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.lockplus_need_own_title)
-                .setMessage(R.string.lockplus_need_own_text)
-                .setPositiveButton(R.string.lockplus_need_own_yes, (d, w) -> openWorkSettings("lock"))
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        confirm(getString(R.string.lockplus_need_own_title), getString(R.string.lockplus_need_own_text),
+                getString(R.string.lockplus_need_own_yes), () -> openWorkSettings("lock"));
+    }
+
+    // Big tiles with a line of text when every choice is short, the usual list otherwise
+    private void chooseTiles(CharSequence title, CharSequence text, String[] labels, int checked, IntAction action) {
+        if (!isAdded()) return;
+        boolean tiles = true;
+        for (String l : labels) tiles &= l != null && l.length() <= 14;
+        if (!tiles) {
+            chooseOne(title, labels, checked, action);
+            return;
+        }
+        PlusDialogs.tiles(requireContext(), pageIcon(), pageColor(), title, text, labels, checked, action::pick);
     }
 
     // ---- auto-lock ----
@@ -126,17 +266,16 @@ public class LockPlusPage extends PlusPage {
     private void buildAuto(PreferenceScreen screen, Bundle s, boolean ready) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_auto);
         int idle = s.getInt("idleMinutes");
-        item(c, getString(R.string.lockplus_idle),
-                idle > 0 ? getString(R.string.lockplus_idle_on, minutes(idle)) : getString(R.string.lockplus_idle_off),
+        Preference idleRow = item(c, getString(R.string.lockplus_idle),
+                idle > 0 ? getString(R.string.lockplus_idle_on, minutes(idle)) : null,
                 R.drawable.ic_p_schedule, () -> ifReady(s, () -> chooseIdle(idle)));
+        // Off: "Off", and what that means as the row's details
+        if (idle <= 0) summary(idleRow, R.string.lockplus_idle_off, R.string.plus_off);
         int leave = s.getInt("leaveMinutes");
         item(c, getString(R.string.lockplus_leave), leaveSummary(leave), R.drawable.ic_p_watch,
                 () -> ifReady(s, () -> chooseLeave(s)));
-        if (leave >= 0 && !s.getBoolean("usageAccess")) {
-            item(c, R.string.lockplus_leave_access, R.string.lockplus_leave_access_desc, R.drawable.ic_p_privacy,
-                    () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
-        }
-        text(c, getString(R.string.lockplus_auto_desc));
+        // Usage access for "when I leave" is asked for under the hero (buildNeeds)
+        note(c, getString(R.string.lockplus_auto_desc));
     }
 
     private String leaveSummary(int leave) {
@@ -153,7 +292,7 @@ public class LockPlusPage extends PlusPage {
             if (IDLE_CHOICES[i] == current) checked = i;
         }
         // lockStrong, not lockIdle: on this page the user may also switch it off or make it later
-        chooseOne(getString(R.string.lockplus_idle), labels, checked, which -> {
+        chooseTiles(getString(R.string.lockplus_idle), getString(R.string.lockplus_idle_tiles_text), labels, checked, which -> {
             if (ok(work(FeatLock.STRONG, args("idleMinutes", IDLE_CHOICES[which])))) refresh();
         });
     }
@@ -163,10 +302,12 @@ public class LockPlusPage extends PlusPage {
         String[] labels = new String[LEAVE_CHOICES.length];
         int checked = -1;
         for (int i = 0; i < LEAVE_CHOICES.length; i++) {
-            labels[i] = LEAVE_CHOICES[i] < 0 ? getString(R.string.lockplus_choice_off) : leaveSummary(LEAVE_CHOICES[i]);
-            if (LEAVE_CHOICES[i] == current) checked = i;
+            int m = LEAVE_CHOICES[i];
+            labels[i] = m < 0 ? getString(R.string.lockplus_choice_off)
+                    : m == 0 ? getString(R.string.lockplus_leave_now) : minutes(m);
+            if (m == current) checked = i;
         }
-        chooseOne(getString(R.string.lockplus_leave), labels, checked, which -> {
+        chooseTiles(getString(R.string.lockplus_leave), getString(R.string.lockplus_leave_tiles_text), labels, checked, which -> {
             int minutes = LEAVE_CHOICES[which];
             Bundle r = work(FeatLock.STRONG, args("leaveMinutes", minutes));
             if (!ok(r)) return;
@@ -178,7 +319,7 @@ public class LockPlusPage extends PlusPage {
         });
     }
 
-    // ---- cold lock ----
+    // ---- deep lock ----
 
     private void buildCold(PreferenceScreen screen, Bundle s, boolean ready) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_cold);
@@ -186,10 +327,10 @@ public class LockPlusPage extends PlusPage {
             text(c, getString(R.string.lockplus_err_android, "8"));
             return;
         }
-        item(c, R.string.lockplus_cold_now, R.string.lockplus_cold_now_desc, R.drawable.ic_p_hidden,
-                () -> ifReady(s, this::coldNow));
-        toggle(c, R.string.lockplus_cold_leave, R.string.lockplus_cold_leave_desc, R.drawable.ic_p_hidden,
-                s.getBoolean("leaveCold"), value -> {
+        item(c, R.string.lockplus_cold_now, R.string.lockplus_cold_now_desc, R.string.lockplus_cold_now_desc_short,
+                R.drawable.ic_p_hidden, () -> ifReady(s, this::coldNow));
+        toggle(c, R.string.lockplus_cold_leave, R.string.lockplus_cold_leave_desc, R.string.lockplus_cold_leave_desc_short,
+                R.drawable.ic_p_hidden, s.getBoolean("leaveCold"), value -> {
                     int leave = s.getInt("leaveMinutes");
                     if (value && leave < 0) {
                         message(getString(R.string.lockplus_cold_leave), getString(R.string.lockplus_cold_leave_first));
@@ -197,7 +338,7 @@ public class LockPlusPage extends PlusPage {
                     }
                     return ok(work(FeatLock.STRONG, args("leaveCold", value)));
                 });
-        text(c, getString(R.string.lockplus_cold_desc));
+        note(c, getString(R.string.lockplus_cold_desc));
     }
 
     private void coldNow() {
@@ -213,7 +354,7 @@ public class LockPlusPage extends PlusPage {
                 });
     }
 
-    // After the work side went away (cold lock, pause), Shelter has nobody to talk to
+    // After the work side went away (deep lock, pause), Shelter has nobody to talk to
     private void closeShelter(int message) {
         Context context = getContext();
         if (context != null) Toast.makeText(context.getApplicationContext(), message, Toast.LENGTH_LONG).show();
@@ -225,8 +366,8 @@ public class LockPlusPage extends PlusPage {
 
     private void buildStrong(PreferenceScreen screen, Bundle s, boolean ready) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_strong);
-        toggle(c, R.string.lockplus_no_bio, R.string.lockplus_no_bio_desc, R.drawable.ic_p_privacy,
-                !s.getBoolean("biometrics"), value -> {
+        toggle(c, R.string.lockplus_no_bio, R.string.lockplus_no_bio_desc, R.string.lockplus_no_bio_desc_short,
+                R.drawable.ic_p_privacy, !s.getBoolean("biometrics"), value -> {
                     if (value && !ready) {
                         ifReady(s, null);
                         return false;
@@ -235,12 +376,13 @@ public class LockPlusPage extends PlusPage {
                 });
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             String cx = s.getString("complexity", "none");
-            String summary = complexityLabel(cx);
-            if (!"none".equals(cx) && s.getBoolean("passwordSufficientKnown") && !s.getBoolean("passwordSufficient")) {
-                summary += "\n" + getString(R.string.lockplus_strength_too_weak);
-            }
-            item(c, getString(R.string.lockplus_strength), summary, R.drawable.ic_p_tune,
+            int level = complexityIndex(cx);
+            boolean weak = !"none".equals(cx) && s.getBoolean("passwordSufficientKnown") && !s.getBoolean("passwordSufficient");
+            String name = complexityName(level);
+            Preference p = item(c, getString(R.string.lockplus_strength),
+                    weak ? getString(R.string.lockplus_strength_state, name) : name, R.drawable.ic_p_tune,
                     () -> ifReady(s, () -> chooseComplexity(cx)));
+            details(p, weak ? R.string.lockplus_strength_too_weak : COMPLEXITY_LONG[level]);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             int hours = s.getInt("pinHours");
@@ -249,17 +391,14 @@ public class LockPlusPage extends PlusPage {
         }
     }
 
-    private String complexityLabel(String cx) {
-        switch (cx) {
-            case "low":
-                return getString(R.string.lockplus_strength_low);
-            case "medium":
-                return getString(R.string.lockplus_strength_medium);
-            case "high":
-                return getString(R.string.lockplus_strength_high);
-            default:
-                return getString(R.string.lockplus_strength_none);
-        }
+    private static int complexityIndex(String cx) {
+        for (int i = 0; i < COMPLEXITY.length; i++) if (COMPLEXITY[i].equals(cx)) return i;
+        return 0;
+    }
+
+    // "Medium" where this language has the short names, else the full "Medium: PIN of 4 or more..."
+    private String complexityName(int level) {
+        return ShortText.pick(requireContext(), COMPLEXITY_TILE[level], COMPLEXITY_LONG[level]).toString();
     }
 
     private String hoursLabel(int hours) {
@@ -269,12 +408,10 @@ public class LockPlusPage extends PlusPage {
 
     private void chooseComplexity(String current) {
         String[] labels = new String[COMPLEXITY.length];
+        for (int i = 0; i < COMPLEXITY.length; i++) labels[i] = complexityName(i);
         int checked = -1;
-        for (int i = 0; i < COMPLEXITY.length; i++) {
-            labels[i] = complexityLabel(COMPLEXITY[i]);
-            if (COMPLEXITY[i].equals(current)) checked = i;
-        }
-        chooseOne(getString(R.string.lockplus_strength), labels, checked, which -> {
+        for (int i = 0; i < COMPLEXITY.length; i++) if (COMPLEXITY[i].equals(current)) checked = i;
+        chooseTiles(getString(R.string.lockplus_strength), getString(R.string.lockplus_strength_explain), labels, checked, which -> {
             Bundle r = work(FeatLock.STRONG, args("complexity", COMPLEXITY[which]));
             if (!ok(r)) return;
             refresh();
@@ -289,27 +426,33 @@ public class LockPlusPage extends PlusPage {
         String[] labels = new String[PIN_HOURS.length];
         int checked = -1;
         for (int i = 0; i < PIN_HOURS.length; i++) {
-            labels[i] = hoursLabel(PIN_HOURS[i]);
+            labels[i] = PIN_HOURS[i] <= 0
+                    ? ShortText.pick(requireContext(), R.string.lockplus_pin_hours_default_tile, R.string.lockplus_pin_hours_default).toString()
+                    : getString(R.string.plus_hours_short, PIN_HOURS[i]);
             if (PIN_HOURS[i] == current) checked = i;
         }
-        chooseOne(getString(R.string.lockplus_pin_hours), labels, checked, which -> {
+        chooseTiles(getString(R.string.lockplus_pin_hours), getString(R.string.lockplus_pin_hours_text), labels, checked, which -> {
             if (ok(work(FeatLock.STRONG, args("pinHours", PIN_HOURS[which])))) refresh();
         });
     }
 
-    // ---- pause the whole profile (Shizuku) ----
+    // ---- pause all work apps (Shizuku) ----
 
     private void buildPause(PreferenceScreen screen) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_pause);
+        tag(c, R.string.plus_needs_shizuku);
         Bundle p = Features.handleMain(requireActivity(), FeatLock.M_PAUSE_STATUS, null);
+        mPause = p;
         if (p == null) return;
         if (!p.getBoolean("shizuku")) {
-            item(c, R.string.lockplus_shizuku_off, R.string.lockplus_shizuku_off_desc, R.drawable.ic_p_help, null);
+            item(c, R.string.lockplus_shizuku_off, R.string.lockplus_shizuku_off_desc, R.string.lockplus_shizuku_off_desc_short,
+                    R.drawable.ic_p_help, null);
         } else if (!p.getBoolean("shizukuAllowed")) {
             item(c, R.string.lockplus_shizuku_allow, R.string.lockplus_shizuku_allow_desc, R.drawable.ic_p_privacy,
                     () -> ShizukuHelper.requestPermission(granted -> refresh()));
         }
-        item(c, R.string.lockplus_pause_now, R.string.lockplus_pause_now_desc, R.drawable.ic_p_pause, this::pauseNow);
+        item(c, R.string.lockplus_pause_now, R.string.lockplus_pause_now_desc, R.string.lockplus_pause_now_desc_short,
+                R.drawable.ic_p_pause, this::pauseNow);
         int pauseAt = p.getInt("pauseAt", -1), resumeAt = p.getInt("resumeAt", -1);
         item(c, getString(R.string.lockplus_pause_at),
                 pauseAt < 0 ? getString(R.string.lockplus_choice_off) : getString(R.string.lockplus_daily_at, timeOfDay(pauseAt)),
@@ -317,7 +460,7 @@ public class LockPlusPage extends PlusPage {
         item(c, getString(R.string.lockplus_resume_at),
                 resumeAt < 0 ? getString(R.string.lockplus_choice_off) : getString(R.string.lockplus_daily_at, timeOfDay(resumeAt)),
                 R.drawable.ic_p_play, () -> editSchedule(false, resumeAt, p));
-        text(c, getString(R.string.lockplus_pause_desc));
+        note(c, getString(R.string.lockplus_pause_desc));
     }
 
     private void pauseNow() {
@@ -337,7 +480,8 @@ public class LockPlusPage extends PlusPage {
         String title = getString(pause ? R.string.lockplus_pause_at : R.string.lockplus_resume_at);
         String key = pause ? "pauseAt" : "resumeAt";
         String[] labels = {getString(R.string.lockplus_schedule_set), getString(R.string.lockplus_choice_off)};
-        chooseOne(title, labels, -1, which -> {
+        // The current choice marked: a time is set, or it is off
+        chooseOne(title, labels, current < 0 ? 1 : 0, which -> {
             if (which == 1) {
                 Features.handleMain(requireActivity(), FeatLock.M_PAUSE_SCHEDULE, args(key, -1));
                 refresh();
@@ -368,28 +512,32 @@ public class LockPlusPage extends PlusPage {
             return;
         }
         if (!s.getBoolean("recoverySet")) {
-            item(c, R.string.lockplus_rec_setup, R.string.lockplus_rec_setup_desc, R.drawable.ic_p_help,
-                    () -> ifReady(s, this::setupRecovery));
+            item(c, R.string.lockplus_rec_setup, R.string.lockplus_rec_setup_desc, R.string.lockplus_rec_setup_desc_short,
+                    R.drawable.ic_p_help, () -> ifReady(s, this::setupRecovery));
         } else {
-            boolean active = s.getBoolean("recoveryActive");
-            item(c, active ? R.string.lockplus_rec_on : R.string.lockplus_rec_waiting,
-                    active ? R.string.lockplus_rec_on_desc : R.string.lockplus_rec_waiting_desc, R.drawable.ic_p_lock,
-                    active ? null : () -> openTool("confirm"));
-            item(c, R.string.lockplus_rec_shortcut, R.string.lockplus_rec_shortcut_desc, R.drawable.ic_p_home,
-                    this::pinShortcut);
+            if (s.getBoolean("recoveryActive")) {
+                item(c, R.string.lockplus_rec_on, R.string.lockplus_rec_on_desc, R.drawable.ic_p_lock, null);
+            } else {
+                retitle(item(c, R.string.lockplus_rec_waiting, R.string.lockplus_rec_waiting_desc,
+                        R.string.lockplus_rec_waiting_desc_short, R.drawable.ic_p_lock, () -> openTool("confirm")),
+                        R.string.lockplus_rec_waiting_short);
+            }
+            retitle(item(c, R.string.lockplus_rec_shortcut, R.string.lockplus_rec_shortcut_desc,
+                    R.string.lockplus_rec_shortcut_desc_short, R.drawable.ic_p_home, this::pinShortcut),
+                    R.string.lockplus_rec_shortcut_short);
             item(c, R.string.lockplus_rec_check, R.string.lockplus_rec_check_desc, R.drawable.ic_p_search,
                     this::checkCode);
-            item(c, R.string.lockplus_rec_open, R.string.lockplus_rec_open_desc, R.drawable.ic_p_help,
-                    () -> openTool("recover"));
+            item(c, R.string.lockplus_rec_open, R.string.lockplus_rec_open_desc, R.string.lockplus_rec_open_desc_short,
+                    R.drawable.ic_p_help, () -> openTool("recover"));
             item(c, R.string.lockplus_rec_new, R.string.lockplus_rec_new_desc, R.drawable.ic_p_undo,
                     () -> ifReady(s, this::setupRecovery));
             item(c, R.string.lockplus_rec_remove, R.string.lockplus_rec_remove_desc, R.drawable.ic_p_delete, () ->
-                    confirm(getString(R.string.lockplus_rec_remove), getString(R.string.lockplus_rec_remove_confirm),
+                    confirmDanger(getString(R.string.lockplus_rec_remove_title), getString(R.string.lockplus_rec_remove_confirm),
                             getString(R.string.lockplus_rec_remove_yes), () -> {
                                 if (ok(work(FeatLock.REC_REMOVE, null))) refresh();
                             }));
         }
-        text(c, getString(R.string.lockplus_rec_limits));
+        note(c, getString(R.string.lockplus_rec_limits));
     }
 
     private void setupRecovery() {
@@ -499,16 +647,16 @@ public class LockPlusPage extends PlusPage {
 
     private void buildFingerprint(PreferenceScreen screen) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_fingerprint);
-        item(c, R.string.lockplus_bio_check, R.string.lockplus_bio_check_desc, R.drawable.ic_p_search, this::checkBiometrics);
+        retitle(item(c, R.string.lockplus_bio_check, R.string.lockplus_bio_check_desc, R.string.lockplus_bio_check_desc_short,
+                R.drawable.ic_p_search, this::checkBiometrics), R.string.lockplus_bio_check_short);
     }
 
     private void checkBiometrics() {
         Bundle r = work(FeatLock.BIO_CHECK, null);
-        if (!ok(r)) return;
+        if (!ok(r) || !isAdded()) return;
         String action = r.getString("action");
-        AlertDialog.Builder b = new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.lockplus_bio_check)
-                .setMessage(r.getString("text"));
+        AlertDialog.Builder b = PlusDialogs.card(requireContext(), R.drawable.ic_p_search, pageColor(),
+                getString(R.string.lockplus_bio_check), r.getString("text"));
         if (action == null) {
             b.setPositiveButton(android.R.string.ok, null);
         } else {
@@ -542,16 +690,17 @@ public class LockPlusPage extends PlusPage {
         b.show();
     }
 
-    // ---- "blocked by your admin" ----
+    // ---- admin block messages ("blocked by your admin") ----
 
     private void buildAdmin(PreferenceScreen screen, Bundle s) {
         PreferenceCategory c = section(screen, R.string.lockplus_section_admin);
         toggle(c, getString(R.string.lockplus_support), getString(R.string.lockplus_support_desc, s.getString("supportText", "")),
                 R.drawable.ic_p_support, s.getBoolean("support"), value -> ok(work(FeatLock.SUPPORT, args("on", value))));
-        item(c, R.string.lockplus_support_edit, R.string.lockplus_support_edit_desc, R.drawable.ic_p_tune, () ->
-                input(getString(R.string.lockplus_support_edit), getString(R.string.lockplus_support_edit_hint),
-                        s.getBoolean("supportCustom") ? s.getString("supportText") : "", false, text -> {
-                            if (ok(work(FeatLock.SUPPORT_TEXT, args("on", true, "text", text)))) refresh();
-                        }));
+        item(c, R.string.lockplus_support_edit, R.string.lockplus_support_edit_desc, R.string.lockplus_support_edit_desc_short,
+                R.drawable.ic_p_tune, () ->
+                        input(getString(R.string.lockplus_support_edit), getString(R.string.lockplus_support_edit_hint),
+                                s.getBoolean("supportCustom") ? s.getString("supportText") : "", false, text -> {
+                                    if (ok(work(FeatLock.SUPPORT_TEXT, args("on", true, "text", text)))) refresh();
+                                }));
     }
 }
