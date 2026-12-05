@@ -3,6 +3,18 @@ Unreleased
 
 Not tested on a phone yet. Four new features can go online, each only when you use it: filter list downloads, encrypted DNS, the stalkerware list and the public-address lookup (see "Internet access" in the README).
 
+What's new: a simpler Plus tab and simpler pages
+- A tidier Plus tab. Six big cards hold what you use every day. The other features are small coloured rows in four groups that fold. Simple view now folds these groups instead of hiding cards, so every feature is at most one tap away. Once you choose a goal, the big cards become "For you". People who had Shelter before get a short note about the new look.
+- Clearer names. Locking is now "Lock and pause", Safety is "Emergencies", Second phone life is "Life helpers", Set-up and trust is "Set-up guide", Network is "Internet and ads", Quarantine and privacy is "Untrusted apps" and Automation is "Auto-freeze and rules". Cold lock is now deep lock, and the dead-man's switch is "If I don't unlock for days". The tabs are now Personal, Work and Plus.
+- Pages show the main settings first. A card on top says what the page is for and how things stand, with one main button. A missing permission shows as a row right under it. The rest of the page is listed under "More on this page" with its current state: tap a row to open that part. To see whole pages again, switch off "Fold long pages" in Look and feel.
+- Long explanations are still there. "Learn more" on the top card and the (i) next to a section's title show them. Holding a row still shows its whole text.
+- Choices show as big tiles with the current one marked. Anything that deletes or wipes asks in red first.
+- Some pages have "Automate this page" in the menu: the page's commands for MacroDroid and Tasker, copied with a tap. Command names are no longer in the descriptions.
+- First-run guide. After the work profile is set up, Shelter asks what it is for: a second account, an untrusted app, kids, work, privacy, or just looking. You then get a short checklist, and each step opens the one setting it needs. The Plus tab shows how far you are.
+- Help has "Words Shelter uses": what words like freeze, pause and mode mean.
+- Search finds the new texts too. A result inside a folded part of a page opens that part.
+- Nothing was taken away: every setting, command and automation works as before.
+
 New cards on the Plus tab
 - Locking: lock the work profile now, after some minutes without use, or when you leave the work apps (right away or after a while); a stronger work lock (no fingerprint or face, a minimum PIN strength on Android 12+, the PIN again every few hours); cold lock, which also locks the profile's storage; pausing the whole work profile with Shizuku, also every day at set times; a recovery code that sets a new work PIN if you forget it, with a "Forgot work PIN" shortcut; a fingerprint check; your own text for "blocked by your admin" messages.
 - Safety: border and protest mode, a panic button and panic apps (Ripple), theft and seizure triggers (SIM taken out, airplane mode, USB data, wrong unlocks), an intruder alert, a duress code for the calculator disguise, repair-shop mode, "hide again" for apps you just left, hiding Shelter's icon and opening it with a dial code, Shelter kept out of the recent apps, travel mode (pack the app list, rebuild after the trip), a dead-man's switch and a cover name.
