@@ -75,10 +75,10 @@
     <!-- max 160: explanation behind the (i) of the "Optional" section -->
     <string name="guide_goal_optional_note">These steps have nothing to tick. Look at them whenever you like.</string>
 
-    <string name="guide_step_dual">Clone the app into the work profile</string>
+    <string name="guide_step_dual">Copy the app into the work profile</string>
     <string name="guide_step_dual_desc">Two Accounts: WhatsApp, Telegram and other apps in one tap</string>
     <string name="guide_step_apps">Put the apps into the work profile</string>
-    <string name="guide_step_apps_desc">Clone them from your personal apps or install them from a store</string>
+    <string name="guide_step_apps_desc">Copy them from your personal apps or install them from a store</string>
     <string name="guide_step_codes">Verification codes</string>
     <string name="guide_step_codes_desc">Work apps cannot read SMS: let Shelter show the code from your personal messages</string>
     <!-- max 70: summary of a step of the set-up checklist; the long text stays as its details -->
@@ -203,7 +203,7 @@
         <item quantity="one">%d permission refused</item>
         <item quantity="other">%d permissions refused</item>
     </plurals>
-    <string name="guide_pack_clone">In your personal profile. Tap to clone it into the work profile.</string>
+    <string name="guide_pack_clone">In your personal profile. Tap to copy it into the work profile.</string>
     <string name="guide_pack_get">Not installed. Tap to get it from the work profile\'s app store.</string>
     <string name="guide_pack_get_manual">Not installed. Install it from the app store in the work tab, then come back.</string>
     <string name="guide_pack_extra">Added by you. %1$s</string>
@@ -580,7 +580,7 @@
     <string name="guide_perm_network_state">See the network</string>
     <string name="guide_perm_network_state_why">To tell whether a VPN or Wi-Fi is on, for the network settings and rules</string>
     <string name="guide_perm_install">Install apps</string>
-    <string name="guide_perm_install_why">To clone apps into the work profile and install Shelter\'s own updates</string>
+    <string name="guide_perm_install_why">To copy apps into the work profile and install Shelter\'s own updates</string>
     <string name="guide_perm_delete">Remove apps</string>
     <string name="guide_perm_delete_why">To remove apps from the work profile when you ask</string>
     <string name="guide_perm_calendar">Calendar</string>
@@ -614,5 +614,5 @@
     <string name="guide_perm_apps">List of apps</string>
     <string name="guide_perm_apps_why">Some phones (MIUI, MagicOS) hide the list of apps behind this permission; Shelter needs it to show your apps</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">Only if you use Shizuku: for the extras that need it, such as cloning without a prompt</string>
+    <string name="guide_perm_shizuku_why">Only if you use Shizuku: for the extras that need it, such as copying apps without a prompt</string>
 </resources>

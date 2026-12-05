@@ -606,7 +606,9 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 ---
 
-## Before cloning
+## Before copying
+
+"Before copying" on the page (the commands keep the older word, clone).
 
 #### `main.cloneAdvice`
 
@@ -618,7 +620,7 @@ Messenger, X, TikTok, Discord, Reddit, Gmail, Outlook, Slack, Teams, Threads)?
 | `package` | text | yes | The app. |
 
 **Returns:** `twoAccounts` (boolean), `how` (text: where to add the second account, or empty),
-`adviceOn` (boolean: Shelter says so before cloning).
+`adviceOn` (boolean: Shelter says so before copying the app).
 **Access:** main side.
 
 ```sh
@@ -627,7 +629,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.cloneAdviceSet`
 
-Switch the "Do you need a clone?" question before cloning on or off. Shelter asks it before cloning into the work profile from the Plus pages and from the main app list (one app or several, with Shizuku or Android's installer). The question's **Clone, do not ask again** button switches it off too, and then says where to switch it back on.
+Switch the "Do you need a copy?" question on or off. Shelter asks it before copying apps into the work profile from the Plus pages and from the main app list (one app or several, with Shizuku or Android's installer). The question's **Copy, do not ask again** button switches it off too, and then says where to switch it back on.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|

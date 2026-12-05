@@ -150,6 +150,13 @@ public class HealthPage extends PlusPage {
         return getString(ShortText.pickRes(requireContext(), R.string.health_not_needed, oldText));
     }
 
+    // What a passed check says when its feature is on and fine: a statement of what is fine
+    // ("Allowed, for …"), not the hint the row shows when it needs a fix. Where that is not
+    // translated yet, the row's old text.
+    private String fine(int okText, int oldText) {
+        return getString(ShortText.pickRes(requireContext(), okText, oldText));
+    }
+
     // "Everything looks good", or how many things need a fix
     private CharSequence result() {
         if (mProblems == 0) return getString(R.string.health_all_good);
@@ -176,7 +183,9 @@ public class HealthPage extends PlusPage {
         Bundle policies = workQuiet(ServiceCommands.GET_POLICIES, null);
         boolean restartNeeded = policies != null && !policies.getBoolean("ok")
                 && String.valueOf(policies.getString("error")).contains("Restart");
-        check(checks, !restartNeeded, getString(R.string.health_restart), getString(R.string.health_restart_desc),
+        check(checks, !restartNeeded, getString(R.string.health_restart),
+                restartNeeded ? getString(R.string.health_restart_desc)
+                        : fine(R.string.health_restart_ok, R.string.health_restart_desc),
                 () -> message(getString(R.string.health_restart), getString(R.string.health_restart_fix)));
 
         // Shizuku
@@ -198,7 +207,8 @@ public class HealthPage extends PlusPage {
         // Accesses inside the work profile
         Bundle focus = workQuiet(PlusCommands.F_GET, null);
         boolean usage = focus != null && focus.getBoolean("usageAccess");
-        check(checks, usage, getString(R.string.health_usage), getString(R.string.health_usage_desc),
+        check(checks, usage, getString(R.string.health_usage),
+                usage ? fine(R.string.health_usage_ok, R.string.health_usage_desc) : getString(R.string.health_usage_desc),
                 () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
         Bundle notif = workQuiet(PlusCommands.N_GET, null);
         boolean listenerWanted = notif != null && (notif.getBoolean("relay")
@@ -206,29 +216,42 @@ public class HealthPage extends PlusPage {
         boolean listener = notif != null && notif.getBoolean("access");
         // A check for a feature that is off passes, and says so: "Needed for …, which you use"
         // or "Needs … on in Settings" beside a green tick is not true for someone who uses none
-        // of it
+        // of it. A check for a feature that is on and fine says what is fine (fine()); the
+        // "Needed for …" / "Needs …" texts are for the row that needs a fix.
         check(checks, !listenerWanted || listener, getString(R.string.health_listener),
-                listenerWanted ? getString(R.string.health_listener_desc) : notNeeded(R.string.health_listener_desc),
+                !listenerWanted ? notNeeded(R.string.health_listener_desc)
+                        : listener ? fine(R.string.health_listener_ok, R.string.health_listener_desc)
+                        : getString(R.string.health_listener_desc),
                 () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
         boolean relay = notif != null && notif.getBoolean("relay");
-        check(checks, !relay || notif.getBoolean("link"), getString(R.string.health_link),
-                relay ? getString(R.string.health_link_desc) : notNeeded(R.string.health_link_desc),
+        boolean link = notif != null && notif.getBoolean("link");
+        check(checks, !relay || link, getString(R.string.health_link),
+                !relay ? notNeeded(R.string.health_link_desc)
+                        : link ? fine(R.string.health_link_ok, R.string.health_link_desc)
+                        : getString(R.string.health_link_desc),
                 this::openScreenshotSetting);
 
         // The personal side
         boolean canNotify = Build.VERSION.SDK_INT < 33 || requireContext().checkSelfPermission(
                 android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
-        check(checks, canNotify, getString(R.string.health_notifications), getString(R.string.health_notifications_desc),
+        check(checks, canNotify, getString(R.string.health_notifications),
+                canNotify ? fine(R.string.health_notifications_ok, R.string.health_notifications_desc)
+                        : getString(R.string.health_notifications_desc),
                 () -> ensureNotifications(this::refresh));
         boolean codeWanted = CodeRelay.enabled();
-        check(checks, !codeWanted || CodeRelay.hasAccess(requireContext()), getString(R.string.health_codes),
-                codeWanted ? getString(R.string.health_codes_desc) : notNeeded(R.string.health_codes_desc), () -> {
+        boolean codeAccess = !codeWanted || CodeRelay.hasAccess(requireContext());
+        check(checks, codeAccess, getString(R.string.health_codes),
+                !codeWanted ? notNeeded(R.string.health_codes_desc)
+                        : codeAccess ? fine(R.string.health_codes_ok, R.string.health_codes_desc)
+                        : getString(R.string.health_codes_desc), () -> {
                     expectReturn();
                     startActivity(CodeRelay.accessSettings(requireContext()));
                 });
         PowerManager pm = requireContext().getSystemService(PowerManager.class);
         boolean battery = pm == null || pm.isIgnoringBatteryOptimizations(requireContext().getPackageName());
-        check(checks, battery, getString(R.string.health_battery), getString(R.string.health_battery_desc), () ->
+        check(checks, battery, getString(R.string.health_battery),
+                battery ? fine(R.string.health_battery_ok, R.string.health_battery_desc)
+                        : getString(R.string.health_battery_desc), () ->
                 ((SettingsActivity) requireActivity()).openPage(new BatteryGuidePage()));
         boolean screenshotSync = SettingsManager.getInstance().getScreenshotSyncEnabled();
         mReport.append("Screenshot sync: ").append(screenshotSync).append('\n');

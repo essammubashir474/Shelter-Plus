@@ -109,7 +109,8 @@ public class GuidePage extends PlusPage {
                 () -> activity().openPage(new GuideSelfPage()));
         item(trust, R.string.guide_report, R.string.guide_report_desc, R.string.guide_report_desc_short,
                 R.drawable.ic_p_link, () -> GuideUi.reportApp(this));
-        item(trust, R.string.guide_translate, R.string.guide_translate_desc, R.string.guide_translate_desc_short,
+        // One description for this row wherever it is shown (here, Help, Settings)
+        item(trust, R.string.guide_translate, R.string.guide_translate_desc, R.string.help_translate_desc_short,
                 R.drawable.ic_p_translate, () -> GuideUi.openUrl(this, TRANSLATE_URL));
     }
 
