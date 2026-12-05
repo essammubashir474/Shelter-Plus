@@ -37,6 +37,9 @@ PKG = "net.typeblog.shelter"
 RECEIVER = PKG + "/.debug.TestReceiver"
 MAIN_ACTIVITY = "MainScreenActivity"
 SETTINGS_ACTIVITY = "SettingsActivity"
+# A main screen started from the launcher goes through an alias (AndroidManifest.xml): its task
+# record then carries the alias's name, not MainScreenActivity
+ACTIVITY_ALIASES = {MAIN_ACTIVITY: (".MainActivity", ".DisguisedLauncher")}
 FOLD_KEY = "plus_fold_pages"  # WorkSettingsFragments.PREF_FOLD ("Fold long pages", default on)
 
 DEFAULT_ADB = "C:/Users/essam/AppData/Local/Android/Sdk/platform-tools/adb.exe"
@@ -93,6 +96,12 @@ SHEET_WIDTH = 400          # each screen in a contact sheet
 SHEET_PER = 3              # screens per contact sheet
 SETTLE_SAME = 0.0005       # share of changed pixels that still counts as "not moving"
 END_SAME = 0.004           # ...and as "the scroll did not move the page any more"
+
+
+def is_screen(cls, want):
+    """True when the task record's class cls is Shelter's screen `want`, also when it was started
+    through one of its aliases (the launcher's .ui.MainActivity for the main screen)."""
+    return cls.endswith(want) or any(cls.endswith(a) for a in ACTIVITY_ALIASES.get(want, ()))
 
 
 class TooManyAnr(Exception):
@@ -380,7 +389,7 @@ class Sweep:
         while time.time() < end:
             self.handle_dialogs()
             rid, pkg, cls = self.top_activity()
-            if pkg == PKG and cls.endswith(want) and rid != old_id:
+            if pkg == PKG and is_screen(cls, want) and rid != old_id:
                 return "ok"
             if pkg and pkg != PKG:
                 # Give a page's own start-up a moment; a screen of another app that stays is real
@@ -399,7 +408,7 @@ class Sweep:
             time.sleep(1.2)
             self.handle_dialogs()
             rid, pkg, cls = self.top_activity()
-            if pkg == PKG and cls.endswith(want):
+            if pkg == PKG and is_screen(cls, want):
                 return True
         return False
 
@@ -407,7 +416,7 @@ class Sweep:
         old = self.top_activity()
         ints = {"tab": tab} if tab is not None else {}
         self.broadcast("openPage", ints=ints)
-        if old[1] == PKG and old[2].endswith(MAIN_ACTIVITY):
+        if old[1] == PKG and is_screen(old[2], MAIN_ACTIVITY):
             old_id = None  # the same main screen stays; only its tab changes
         else:
             old_id = old[0]
@@ -444,7 +453,7 @@ class Sweep:
 
     def leave_page(self):
         rid, pkg, cls = self.top_activity()
-        if pkg == PKG and cls.endswith(MAIN_ACTIVITY):
+        if pkg == PKG and is_screen(cls, MAIN_ACTIVITY):
             return  # Back here would close Shelter
         self.key("BACK")
         time.sleep(0.8)
