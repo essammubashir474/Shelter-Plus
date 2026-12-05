@@ -187,6 +187,9 @@ final class GuideChecks {
                 // Android 14: "Passwords, passkeys and accounts"; before: the autofill service
                 if (Build.VERSION.SDK_INT >= 34) c.add(new Intent("android.settings.CREDENTIAL_PROVIDER"));
                 c.add(new Intent("android.settings.AUTOFILL_SETTINGS"));
+                // Work profiles often cannot open those two; since Android 14 the accounts page
+                // is the same page ("Passwords, passkeys and accounts")
+                if (Build.VERSION.SDK_INT >= 34) c.add(new Intent(Settings.ACTION_SYNC_SETTINGS));
                 break;
             case "notifications":
                 if (pkg != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -283,7 +286,12 @@ final class GuideChecks {
         if (!(context instanceof Activity)) {
             return PlusCommands.error("This command opens a screen; send it from Shelter or an automation app");
         }
+        // Settings pages with a Personal and a Work tab read the user from these arguments. Without
+        // them a page that opens inside the work profile shows the Personal tab.
+        Bundle tab = new Bundle();
+        tab.putInt("android.intent.extra.USER_ID", android.os.Process.myUserHandle().hashCode());
         for (Intent intent : candidates(context, screen, pkg)) {
+            intent.putExtra(":settings:show_fragment_args", tab);
             try {
                 context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 Bundle r = PlusCommands.ok();
