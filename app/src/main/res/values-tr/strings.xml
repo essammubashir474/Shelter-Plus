@@ -13,7 +13,7 @@
     <string name="setup_wizard_welcome">Shelter Plus\'a hoş geldiniz</string>
     <string name="search">Ara</string>
     <string name="freeze_all_shortcut">Dondur</string>
-    <string name="clone_success">\"%s\" uygulaması başarıyla klonlandı</string>
+    <string name="clone_success">\"%s\" uygulaması başarıyla kopyalandı</string>
     <string name="uninstall_success">\"%s\" uygulaması başarıyla kaldırıldı</string>
     <string name="first_run_alert_continue">Devam et</string>
     <string name="first_run_alert_cancel">İptal</string>
@@ -81,8 +81,8 @@
     <string name="settings_cross_profile_file_chooser">Dosya Köprüsü</string>
     <string name="settings_auto_freeze_service_desc">Ekran kilitlenince, Otomatik Dondur listenizdeki uygulamalardan \"Aktifleştir ve aç\" veya bir ana ekran kısayoluyla açtıklarınız yeniden dondurulur.</string>
     <string name="work_profile_provision_failed">İş profili atanamadı. Tekrar denemek için Shelter\'ı yeniden başlatın.</string>
-    <string name="miui_cannot_clone">MIUI yüklü cihazlarda sistem dışı uygulamaların klonlanması henüz mümkün değildir. Lütfen sisteminizde yüklü olan uygulama mağazasını (örn. <b>Google Play Store</b>) iş profilinize klonlayın ve sistem dışı uygulamaları bu klon mağaza üzerinden yükleyin.</string>
-    <string name="clone_fail_system_app">Shelter, yetkisi dışında kalan bir profile sistem uygulamalarını klonlayamaz.</string>
+    <string name="miui_cannot_clone">MIUI yüklü cihazlarda sistem dışı uygulamaların başka bir profile kopyalanması henüz mümkün değildir. Lütfen sisteminizde yüklü olan uygulama mağazasını (örn. <b>Google Play Store</b>) diğer profile kopyalayın ve uygulamaları oradan yükleyin.</string>
+    <string name="clone_fail_system_app">Shelter, yetkisi dışında kalan bir profile sistem uygulamalarını kopyalayamaz.</string>
     <string name="uninstall_fail_system_app">Shelter, yetkisi dışında kalan bir profilden sistem uygulamalarını kaldıramaz.</string>
     <string name="work_profile_not_found">İş profili bulunamadı. İş profilini tekrar atamak için lütfen Shelter\'ı yeniden başlatın.</string>
     <string name="setup_wizard_welcome_text">Shelter Plus telefonunuza ayrı bir iş profili ekler. Oraya kopyaladığınız uygulamalar kendi uygulamalarınızdan ayrı çalışır. Onları istediğiniz zaman kapatabilirsiniz.\n\nSonraki sayfalar neler olacağını anlatır. Ardından Shelter Plus iş profilini sizin için kurar.</string>
@@ -108,12 +108,12 @@
     <string name="settings_original_project">Orijinal Shelter, Peter Cai (PeterCxy) tarafından</string>
     <string name="settings_donate">Shelter Plus\'ı destekleyin</string>
     <string name="settings_shizuku_clone">Uygulamaları Shizuku ile kopyala</string>
-    <string name="settings_shizuku_clone_desc">Uygulamaları sistem yükleyicisi olmadan, yüklü uygulamayı Shizuku aracılığıyla diğer profilde kullanılabilir hâle getirerek klonlar. Sisteminizin yükleyicisi iş profilinde sürekli onay veya şifrenizi isteyip işlemi hiç bitirmiyorsa bunu kullanın (örn. Honor MagicOS). Shizuku\'nun çalışıyor olması gerekir ve ADB / Shizuku\'nun iş profiline erişmesine izin verir.</string>
+    <string name="settings_shizuku_clone_desc">Uygulamaları sistem yükleyicisi olmadan, yüklü uygulamayı Shizuku aracılığıyla diğer profilde kullanılabilir hâle getirerek kopyalar. Sisteminizin yükleyicisi iş profilinde sürekli onay veya şifrenizi isteyip işlemi hiç bitirmiyorsa bunu kullanın (örn. Honor MagicOS). Shizuku\'nun çalışıyor olması gerekir ve ADB / Shizuku\'nun iş profiline erişmesine izin verir.</string>
     <string name="shizuku_not_running">Shelter, Shizuku\'ya ulaşamıyor. Önce Shizuku\'yu başlatın. Zaten çalışıyorsa Shelter\'dan sonra başlatılmıştır: bağlanmak için Shelter\'ı yeniden başlatın. Bunun yerine sistem yükleyicisini de kullanabilirsiniz.</string>
     <string name="shizuku_restart_shelter">Shelter\'ı yeniden başlat</string>
     <string name="shizuku_permission_denied">Shelter\'ın Shizuku\'yu kullanmasına izin verilmedi.</string>
-    <string name="shizuku_cloning">\"%s\" Shizuku ile klonlanıyor…</string>
-    <string name="shizuku_clone_failed">Shizuku ile klonlama başarısız oldu:\n\n%s</string>
+    <string name="shizuku_cloning">\"%s\" Shizuku ile kopyalanıyor…</string>
+    <string name="shizuku_clone_failed">Uygulama Shizuku ile kopyalanamadı:\n\n%s</string>
     <string name="shizuku_use_system_installer">Sistem yükleyicisini kullan</string>
     <string name="install_failed">İşlem başarısız oldu: %s</string>
     <string name="settings_screenshot_sync">İş ekran görüntülerini kopyala</string>
@@ -175,11 +175,11 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="policy_block_add_accounts">Hesap eklemeyi engelle</string>
     <string name="policy_block_add_accounts_desc">İş profiline hesap eklenemez ve iş profilinden hesap kaldırılamaz</string>
     <string name="policy_block_install_apps">Uygulama yüklemeyi engelle</string>
-    <string name="policy_block_install_apps_desc">Siz bunu kapatana kadar iş profiline hiçbir şey yüklenemez veya klonlanamaz</string>
+    <string name="policy_block_install_apps_desc">Siz bunu kapatana kadar iş profiline hiçbir şey yüklenemez veya kopyalanamaz</string>
     <string name="policy_block_uninstall_apps">Uygulama kaldırmayı engelle</string>
     <string name="policy_block_uninstall_apps_desc">Siz bunu kapatana kadar iş profilinden hiçbir uygulama kaldırılamaz</string>
     <string name="policy_block_unknown_sources">Uygulama mağazası dışından yüklemeleri engelle</string>
-    <string name="policy_block_unknown_sources_desc">Sistem yükleyicisiyle klonlamayı da engeller. Shizuku ile klonlama çalışmaya devam eder.</string>
+    <string name="policy_block_unknown_sources_desc">Uygulamaların sistem yükleyicisiyle kopyalanmasını da engeller. Shizuku ile kopyalama çalışmaya devam eder.</string>
     <string name="policy_backup_service">İş profili için Android yedeklemesi</string>
     <string name="policy_backup_service_desc">Android, bu tür bir profilde yedeklemeyi kapalı tutar. Açtıktan sonra bir şeyin yedeklenip yedeklenmeyeceği telefonunuzun yedekleme hizmetine bağlıdır.</string>
     <string name="security_set_work_lock">İş profiline ayrı bir kilit ver</string>
@@ -204,7 +204,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="network_always_on_vpn_off">Kapalı</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">%s, o olmadan trafik yok</string>
-    <string name="network_no_vpn_apps">İş profilinde VPN uygulaması yok. İş profilinin, kişisel profilden ayrı kendi VPN\'i vardır. Önce VPN uygulamanızı iş profiline klonlayın.</string>
+    <string name="network_no_vpn_apps">İş profilinde VPN uygulaması yok. İş profilinin, kişisel profilden ayrı kendi VPN\'i vardır. Önce VPN uygulamanızı iş profiline kopyalayın.</string>
     <string name="network_vpn_lockdown_question">Bu VPN bağlı değilken iş uygulamalarının tüm trafiği engellensin mi?</string>
     <string name="network_vpn_lockdown_yes">VPN olmadan engelle</string>
     <string name="network_vpn_lockdown_no">VPN olmadan izin ver</string>
@@ -307,7 +307,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="unsuspend_app">Sürdür</string>
     <string name="manage_app">Yönet…</string>
     <string name="move_to_work_profile">İş profiline taşı</string>
-    <string name="move_to_work_profile_desc">\"%s\" iş profiline klonlanacak, ardından Android onu kişisel profilinizden kaldırmak isteyip istemediğinizi soracak.\n\nYalnızca uygulama taşınır. Verileri taşınamaz: iş profilindeki kopya boş başlar ve kişisel kopyanın verileri, o kopya kaldırıldığında silinir.</string>
+    <string name="move_to_work_profile_desc">\"%s\" iş profiline kopyalanacak, ardından Android onu kişisel profilinizden kaldırmak isteyip istemediğinizi soracak.\n\nYalnızca uygulama taşınır. Verileri taşınamaz: iş profilindeki kopya boş başlar ve kişisel kopyanın verileri, o kopya kaldırıldığında silinir.</string>
     <string name="next_steps_title">\"%s\" iş profilinde</string>
     <string name="next_step_shortcut">Ana ekrana kısayol ekle</string>
     <string name="next_step_manage">İzinlerini ve ayarlarını gözden geçir</string>
@@ -513,7 +513,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="dashboard_sync_on">Ekran görüntüsü eşitleme: açık.</string>
     <string name="dashboard_sync_off">Ekran görüntüsü eşitleme: kapalı.</string>
     <string name="tools_whats_new">Bu sürümdeki yenilikler</string>
-    <string name="whats_new_text">Shelter Plus 2.1 ile gelen yenilikler\n\nDaha sade bir görünüm\n\n• Plus sekmesi, her gün kullandıklarınızı büyük kartlarla gösterir. Geri kalanı, açılıp kapanan gruplardadır.\n• Her sayfanın üstünde, sayfanın ne işe yaradığını ve durumun ne olduğunu söyleyen bir kart var.\n• Uzun sayfalar daraltılır: önce ana ayarlar gelir, gerisi \"Bu sayfada daha fazlası\" altındadır. Bunu Görünüm sayfasından kapatabilirsiniz.\n• Yeni bir uygulama simgesi\n\nBaşlarken bir karşılama\n\n• Kurulumdan sonra Shelter Plus ne yapmak istediğinizi sorar: ikinci hesap, güvenilmez bir uygulama, çocuklar, iş, gizlilik ya da sadece göz atmak. Ardından kısa bir adım listesi alırsınız.\n• Kurulumu zaten yaptınız mı? Kurulum rehberi sayfasında bir hedef seçin.\n\nPlus sekmesinde yeni\n\n• Kilit ve duraklatma: iş uygulamalarını daha erken kilitleyin veya duraklatın\n• Acil durumlar: telefonunuz başkasının elindeyken\n• Kim içeri bakabilir: uygulamalarınızı izleyebilen uygulamaları bulun\n• Gündelik yardımcılar: aile, kişiler ve sürücülük için yardım\n• Gelişmiş araçlar: kısayollar, klasörler ve uygulama ayarları\n• Kurulum rehberi: ihtiyacınıza göre adımlar\n• Uygulama bakımı (Uygulamalar sayfasında): iş uygulamalarını güncel, düzenli ve pil dostu tutun\n\nAyrıca\n\n• Her özellik, MacroDroid gibi otomasyon uygulamalarından çalıştırılabilir.\n• Bunların hepsi 12 dilde daha\n• Birçok düzeltme, daha anlaşılır adlar ve daha sade bir dil\n\nShelter Plus, Essam\'ın Honor / MagicOS düzeltmelerini içeren bir Shelter sürümüdür.</string>
+    <string name="whats_new_text">Shelter Plus 2.1 ile gelen yenilikler\n\nDaha sade bir görünüm\n\n• Plus sekmesi, her gün kullandıklarınızı büyük kartlarla gösterir. Geri kalanı, açılıp kapanan gruplardadır.\n• Her sayfanın üstünde, sayfanın ne işe yaradığını ve durumun ne olduğunu söyleyen bir kart var.\n• Uzun sayfalar daraltılır: önce ana ayarlar gelir, gerisi \"Bu sayfada daha fazlası\" altındadır. Bunu Görünüm sayfasından kapatabilirsiniz.\n• Yeni bir uygulama simgesi\n\nBaşlarken bir karşılama\n\n• Kurulumdan sonra Shelter Plus ne yapmak istediğinizi sorar: ikinci hesap, güvenilmez bir uygulama, çocuklar, iş, gizlilik ya da sadece göz atmak. Ardından kısa bir adım listesi alırsınız.\n• Kurulumu zaten yaptınız mı? Kurulum rehberi sayfasında bir hedef seçin.\n\nPlus sekmesinde yeni\n\n• Kilit ve duraklatma: iş uygulamalarını daha erken kilitleyin veya duraklatın\n• Acil durumlar: telefonunuz başkasının elindeyken\n• Kim içeri bakabilir: uygulamalarınızı izleyebilen uygulamaları bulun\n• Gündelik yardımcılar: aile, kişiler ve sürücülük için yardım\n• Gelişmiş araçlar: kısayollar, klasörler ve uygulama ayarları\n• Kurulum rehberi: ihtiyacınıza göre adımlar\n• Uygulama bakımı (Uygulamalar sayfasında): iş uygulamalarını güncel, düzenli ve pil dostu tutun\n\nAyrıca\n\n• Her özellik, MacroDroid gibi otomasyon uygulamalarından çalıştırılabilir.\n• Yeni sayfalar da 12 dile çevrildi\n• Birçok düzeltme, daha anlaşılır adlar ve daha sade bir dil\n\nShelter Plus, Essam\'ın Honor / MagicOS düzeltmelerini içeren bir Shelter sürümüdür.</string>
     <string name="tools_category_backup">Yedekleme</string>
     <string name="tools_export">Shelter\'ın ayarlarını dışa aktar</string>
     <string name="tools_export_desc">Otomatik Dondur listesi, gruplar, anahtarlar, kısıtlamalar, otomasyon ve eşitleme seçenekleri, tek bir dosya olarak. Uygulamalar ve uygulama verileri dahil değildir.</string>
@@ -584,7 +584,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="panic_confirm">Bu, iş profilini ve içindeki her şeyi hemen siler: uygulamalar, verileri, fotoğraflar ve dosyalar. Geri alınamaz.</string>
     <string name="setup_check_title">Shelter\'ın bu telefonda bulduğu şeyler:</string>
     <string name="setup_check_no_feature">- Telefonun yazılımında iş profili özelliği hiç yok. Hiçbir uygulama bunu ekleyemez.</string>
-    <string name="setup_check_other_profile">- Zaten başka bir profil var: bir iş profili, telefon üreticisinin klonlanmış uygulamaları (\"Uygulama ikizi\", \"Çift uygulamalar\") veya bir Özel Alan. Android tek bir iş profiline izin verir ve bazı telefonlar kendi uygulama klonlama özelliklerinin yanında bir iş profiline izin vermez. O profili kaldırın veya uygulama klonlamayı kapatın, ardından yeniden deneyin.</string>
+    <string name="setup_check_other_profile">- Zaten başka bir profil var: bir iş profili, telefon üreticisinin kendi uygulama kopyaları (\"Uygulama ikizi\", \"Çift uygulamalar\") veya bir Özel Alan. Android tek bir iş profiline izin verir ve bazı telefonlar kendi uygulama kopyalarının yanında bir iş profiline izin vermez. O profili kaldırın veya telefonun uygulama kopyalarını kapatın, ardından yeniden deneyin.</string>
     <string name="setup_check_secondary_user">- Bu telefonda ek bir kullanıcı olarak oturum açmışsınız. İş profili yalnızca ana kullanıcı tarafından eklenebilir.</string>
     <string name="setup_check_refused">- Android burada iş profili oluşturmayı reddediyor ve bir neden belirtmiyor. Bir cihaz yönetimi uygulaması veya telefon üreticisi bunu kapatmış olabilir.</string>
     <string name="setup_check_nothing">- Bunu açıklayacak bir şey yok. Kurulum iptal edilmiş veya telefonun kendi kurulum ekranı başarısız olmuş olabilir.</string>
@@ -593,7 +593,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="vpn_helper_pick">VPN uygulamanız</string>
     <string name="vpn_helper_already">(zaten iş profilinde)</string>
     <string name="vpn_helper_none">Kişisel profilinizde yüklü bir VPN uygulaması yok. Önce oraya bir tane yükleyin ya da doğrudan iş profiline yükleyin.</string>
-    <string name="vpn_helper_clone_failed">\"%s\" klonlanamadı. Kişisel sekmesinden klonlayın, ardından buraya geri dönün.</string>
+    <string name="vpn_helper_clone_failed">\"%s\" iş profiline kopyalanamadı. Kişisel sekmesinden kopyalayın, ardından buraya geri dönün.</string>
     <string name="vpn_helper_next">\"%1$s\" iş profilinde. İki adım kaldı:\n\n1. Onu orada bir kez açın, oturum açın ve bağlanın. Kendi ayarları olan ayrı bir kopyadır.\n\n2. Onu her zaman açık VPN yapın; böylece Android onu kendiliğinden başlatır ve iş uygulamaları asla onsuz çalışmaz.</string>
     <string name="vpn_helper_open">Aç</string>
     <string name="vpn_helper_always_on">Her zaman açık yap</string>

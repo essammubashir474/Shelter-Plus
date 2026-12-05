@@ -59,10 +59,10 @@
     <string name="guide_goal_strict_on_short">آپ کے لیے آن کر دیا: نئی ایپس کو کیمرا، مائیکروفون یا مقام نہیں ملتا</string>
     <string name="guide_goal_optional_note">ان قدموں میں نشان لگانے کو کچھ نہیں۔ جب چاہیں انہیں دیکھیں۔</string>
 
-    <string name="guide_step_dual">ایپ کو دفتری پروفائل میں کلون کریں</string>
+    <string name="guide_step_dual">ایپ کو دفتری پروفائل میں کاپی کریں</string>
     <string name="guide_step_dual_desc">دو اکاؤنٹس: WhatsApp، Telegram اور دوسری ایپس ایک ٹیپ میں</string>
     <string name="guide_step_apps">ایپس کو دفتری پروفائل میں ڈالیں</string>
-    <string name="guide_step_apps_desc">انہیں اپنی ذاتی ایپس سے کلون کریں یا کسی اسٹور سے انسٹال کریں</string>
+    <string name="guide_step_apps_desc">انہیں اپنی ذاتی ایپس سے کاپی کریں یا کسی اسٹور سے انسٹال کریں</string>
     <string name="guide_step_codes">تصدیقی کوڈز</string>
     <string name="guide_step_codes_desc">دفتری ایپس SMS نہیں پڑھ سکتیں: Shelter کو اپنے ذاتی پیغامات سے کوڈ دکھانے دیں</string>
     <string name="guide_step_codes_desc_short">آپ کے ذاتی پیغامات کے SMS کوڈز Shelter دکھاتا ہے</string>
@@ -170,7 +170,7 @@
         <item quantity="one">%d اجازت رد</item>
         <item quantity="other">%d اجازتیں رد</item>
     </plurals>
-    <string name="guide_pack_clone">آپ کی ذاتی پروفائل میں ہے۔ دفتری پروفائل میں کلون کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="guide_pack_clone">آپ کی ذاتی پروفائل میں ہے۔ دفتری پروفائل میں کاپی کرنے کے لیے ٹیپ کریں۔</string>
     <string name="guide_pack_get">انسٹال نہیں۔ دفتری پروفائل کے ایپ اسٹور سے لینے کے لیے ٹیپ کریں۔</string>
     <string name="guide_pack_get_manual">انسٹال نہیں۔ دفتری ٹیب کے ایپ اسٹور سے انسٹال کریں، پھر واپس آئیں۔</string>
     <string name="guide_pack_extra">آپ نے شامل کی۔ %1$s</string>
@@ -506,7 +506,7 @@
     <string name="guide_perm_network_state">نیٹ ورک دیکھنا</string>
     <string name="guide_perm_network_state_why">یہ جاننے کے لیے کہ VPN یا Wi-Fi آن ہے یا نہیں، نیٹ ورک کی ترتیبات اور اصولوں کے لیے</string>
     <string name="guide_perm_install">ایپس انسٹال کرنا</string>
-    <string name="guide_perm_install_why">ایپس کو دفتری پروفائل میں کلون کرنے اور Shelter کی اپنی اپ ڈیٹس انسٹال کرنے کے لیے</string>
+    <string name="guide_perm_install_why">ایپس کو دفتری پروفائل میں کاپی کرنے اور Shelter کی اپنی اپ ڈیٹس انسٹال کرنے کے لیے</string>
     <string name="guide_perm_delete">ایپس ہٹانا</string>
     <string name="guide_perm_delete_why">آپ کے کہنے پر دفتری پروفائل سے ایپس ہٹانے کے لیے</string>
     <string name="guide_perm_calendar">کیلنڈر</string>
@@ -540,7 +540,7 @@
     <string name="guide_perm_apps">ایپس کی فہرست</string>
     <string name="guide_perm_apps_why">کچھ فونز (MIUI، MagicOS) ایپس کی فہرست اس اجازت کے پیچھے چھپاتے ہیں؛ آپ کی ایپس دکھانے کے لیے Shelter کو یہ چاہیے</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">صرف اگر آپ Shizuku استعمال کریں: ان اضافی سہولتوں کے لیے جنہیں اس کی ضرورت ہے، جیسے بغیر پوچھے کلون کرنا</string>
+    <string name="guide_perm_shizuku_why">صرف اگر آپ Shizuku استعمال کریں: ان اضافی سہولتوں کے لیے جنہیں اس کی ضرورت ہے، جیسے بغیر پوچھے ایپس کاپی کرنا</string>
     <string name="guide_lock_phone_first">پہلے Android فون کا اسکرین لاک مانگتا ہے۔ اس کے بعد آپ دفتری ایپس کو ان کا اپنا لاک دے سکتے ہیں۔</string>
     <string name="guide_screen_apps_work_tab">پھر اوپر دفتری ٹیب پر ٹیپ کریں۔</string>
     <string name="guide_listeners_missing">آپ کے فون میں دفتری ایپس کے لیے ایسی کوئی اسکرین نہیں۔ اس کی جگہ Shelter کا اطلاعات والا صفحہ یہ رسائی مانگ سکتا ہے۔</string>

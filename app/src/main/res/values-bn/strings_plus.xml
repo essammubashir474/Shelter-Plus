@@ -58,7 +58,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">এখনও কিছু নেই</string>
     <string name="plus_and_more">এবং আরও %1$dটি</string>
-    <string name="plus_no_work_apps">অফিস প্রোফাইলে এখনও কোনো অ্যাপ নেই। আগে ব্যক্তিগত ট্যাব থেকে কয়েকটি ক্লোন করুন।</string>
+    <string name="plus_no_work_apps">অফিস প্রোফাইলে এখনও কোনো অ্যাপ নেই। আগে ব্যক্তিগত ট্যাব থেকে কয়েকটি কপি করুন।</string>
     <string name="plus_work_unreachable">Shelter এই মুহূর্তে অফিস প্রোফাইলে পৌঁছাতে পারছে না। ফিরে গিয়ে পেজটি আবার খুলুন।</string>
     <string name="work_profile_reconnecting">আবার অফিস প্রোফাইলে যুক্ত হচ্ছে। তারপর এই পেজটি আবার খুলবে।</string>
     <string name="plus_minutes_short">%1$d মিনিট</string>
@@ -186,7 +186,7 @@
     <string name="quarantine_notifications">বিজ্ঞপ্তি নেই</string>
     <string name="quarantine_switches_note">ক্যামেরা ও লোকেশনের নিজস্ব সুইচ আছে অফিস প্রোফাইলের সেটিংস, গোপনীয়তা ও বিধিনিষেধ-এ।</string>
     <string name="quarantine_strict">নতুন অ্যাপের জন্য কড়া শুরু</string>
-    <string name="quarantine_strict_desc">এখন থেকে অফিস প্রোফাইলে ইনস্টল বা ক্লোন করা অ্যাপ ক্যামেরা, মাইক্রোফোন, লোকেশন ও পরিচিতি প্রত্যাখ্যাত অবস্থায় শুরু করবে। পরে একটি একটি করে অনুমতি দিতে পারবেন।</string>
+    <string name="quarantine_strict_desc">এখন থেকে অফিস প্রোফাইলে ইনস্টল বা কপি করা অ্যাপ ক্যামেরা, মাইক্রোফোন, লোকেশন ও পরিচিতি প্রত্যাখ্যাত অবস্থায় শুরু করবে। পরে একটি একটি করে অনুমতি দিতে পারবেন।</string>
     <string name="quarantine_lockdown">ফোন কল</string>
     <string name="policy_block_outgoing_calls">অফিস অ্যাপ থেকে বাইরে কল করা ব্লক করুন</string>
     <string name="policy_block_outgoing_calls_desc">অফিস অ্যাপ ফোন কল শুরু করতে পারে না</string>
@@ -342,7 +342,7 @@
     <string name="stats_focus_minutes">ফোকাস সেশনে কাটানো মিনিট</string>
     <string name="stats_focus_sessions">ফোকাস সেশন</string>
     <string name="stats_mode_switches">মোড বদল</string>
-    <string name="stats_clones">ক্লোন করা অ্যাপ</string>
+    <string name="stats_clones">কপি করা অ্যাপ</string>
     <string name="stats_limits">দৈনিক সীমায় পৌঁছানো</string>
     <string name="stats_quarantined">আলাদা করে রাখা অবিশ্বস্ত অ্যাপ</string>
     <string name="stats_files">অন্য প্রোফাইলে পাঠানো ফাইল</string>
@@ -366,7 +366,7 @@
     <string name="ach_shapeshifter">বহুরূপী</string>
     <string name="ach_shapeshifter_desc">১০ বার মোড বদলান</string>
     <string name="ach_collector">সংগ্রাহক</string>
-    <string name="ach_collector_desc">৫টি অ্যাপ ক্লোন করুন</string>
+    <string name="ach_collector_desc">৫টি অ্যাপ কপি করুন</string>
     <string name="ach_quarantine">দ্বাররক্ষী</string>
     <string name="ach_quarantine_desc">একটি অবিশ্বস্ত অ্যাপ আলাদা করে রাখুন</string>
     <string name="ach_limit">আজকের মতো যথেষ্ট</string>
@@ -401,19 +401,19 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">SMS লাগবে?</string>
     <string name="clone_sms_desc">%1$s টেক্সট মেসেজ পড়তে পারে। Android কখনও অফিস প্রোফাইলের অ্যাপকে SMS পড়তে দেয় না, তাই সেখানে SMS দিয়ে যাচাইয়ের কোড নিজে থেকে বসবে না। হাতে কোড কপি করতে “অফিস অ্যাপের জন্য কোড” (দুটি অ্যাকাউন্ট) চালু করুন, অথবা ব্যাংকিং ও পেমেন্ট অ্যাপ আপনার ব্যক্তিগত প্রোফাইলে রাখুন।</string>
-    <string name="clone_sms_anyway">তবুও ক্লোন করুন</string>
+    <string name="clone_sms_anyway">তবুও কপি করুন</string>
     <plurals name="clone_done">
         <item quantity="one">%1$dটি অ্যাপ এখন অফিস প্রোফাইলে আছে।</item>
         <item quantity="other">%1$dটি অ্যাপ এখন অফিস প্রোফাইলে আছে।</item>
     </plurals>
-    <string name="clone_some_failed">ক্লোন হয়নি</string>
+    <string name="clone_some_failed">কপি হয়নি</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">অফিস প্রোফাইল হলো একটি দ্বিতীয় জায়গা, যেখানে প্রতিটি অ্যাপের নিজস্ব কপি থাকে। সেই কপি অন্য অ্যাকাউন্ট দিয়ে সাইন ইন করতে পারে: দ্বিতীয় WhatsApp নম্বর, অফিসের Instagram, দ্বিতীয় গেম অ্যাকাউন্ট, দ্বিতীয় ড্রাইভার অ্যাকাউন্ট।</string>
     <string name="dual_whatsapp">দ্বিতীয় WhatsApp</string>
     <string name="dual_whatsapp_missing">আগে আপনার ব্যক্তিগত প্রোফাইলে WhatsApp বা WhatsApp Business ইনস্টল করুন</string>
     <string name="dual_step_clone">১. %1$s অফিস প্রোফাইলে রাখুন</string>
-    <string name="dual_step_clone_desc">ক্লোন করতে ট্যাপ করুন। আপনার ব্যক্তিগত WhatsApp-এ কোনো পরিবর্তন হবে না।</string>
+    <string name="dual_step_clone_desc">সেখানে কপি করতে ট্যাপ করুন। আপনার ব্যক্তিগত WhatsApp-এ কোনো পরিবর্তন হবে না।</string>
     <string name="dual_step_done">১. %1$s অফিস প্রোফাইলে আছে</string>
     <string name="dual_step_done_desc">অফিস ট্যাব থেকে বা অফিস ব্যাজওয়ালা আইকন থেকে খুলুন।</string>
     <string name="dual_step_verify">২. দ্বিতীয় নম্বর যাচাই করুন</string>
@@ -436,7 +436,7 @@
     <string name="dual_set_none_all">এই সেটগুলোর কোনো অ্যাপই এখনও আপনার ফোনে নেই।</string>
     <string name="dual_set_all_there">আপনার সবগুলো আগে থেকেই অফিস প্রোফাইলে আছে</string>
     <string name="dual_set_offer">যোগ করা যায়: %1$s</string>
-    <string name="dual_clone_chosen">ক্লোন করুন</string>
+    <string name="dual_clone_chosen">অ্যাপ কপি করুন</string>
     <string name="dual_labels">দুটি কপি আলাদা করে চেনা</string>
     <string name="dual_labels_status">দ্বিতীয় কপির নাম ও শর্টকাট</string>
     <string name="dual_label_add">একটি অফিস কপিকে নাম দিন</string>
@@ -577,10 +577,10 @@
     <string name="apps_new_dialog_show">দেখান</string>
     <string name="apps_rebuild">একটি তালিকা থেকে অফিস প্রোফাইল আবার তৈরি করুন</string>
     <string name="apps_rebuild_file">অ্যাপের একটি তালিকা বাছুন</string>
-    <string name="apps_rebuild_file_desc">Shelter যে তালিকা এক্সপোর্ট করে (ওভারভিউ, ব্যাকআপ ও সাহায্য), Shelter Plus Switcher অ্যাপের সেভ করা তালিকা (মূল Shelter থেকে সরে আসার জন্য), বা প্যাকেজের নামসহ যেকোনো টেক্সট। এতে থাকা যা কিছু আপনার ব্যক্তিগত প্রোফাইলে ইনস্টল করা আছে, সব ক্লোন হবে।</string>
+    <string name="apps_rebuild_file_desc">Shelter যে তালিকা এক্সপোর্ট করে (ওভারভিউ, ব্যাকআপ ও সাহায্য), Shelter Plus Switcher অ্যাপের সেভ করা তালিকা (মূল Shelter থেকে সরে আসার জন্য), বা প্যাকেজের নামসহ যেকোনো টেক্সট। এতে থাকা যা কিছু আপনার ব্যক্তিগত প্রোফাইলে ইনস্টল করা আছে, সব অফিস প্রোফাইলে কপি হবে।</string>
     <string name="apps_rebuild_nothing">তালিকার সবকিছু আগে থেকেই অফিস প্রোফাইলে আছে।</string>
     <string name="apps_rebuild_missing">এই অ্যাপগুলো তালিকায় আছে কিন্তু আপনার ব্যক্তিগত প্রোফাইলে ইনস্টল করা নেই। আগে এগুলো ইনস্টল করুন (অথবা সরাসরি অফিস প্রোফাইলে ইনস্টল করুন):</string>
-    <string name="apps_rebuild_continue">বাকিগুলো ক্লোন করুন</string>
+    <string name="apps_rebuild_continue">বাকিগুলো কপি করুন</string>
     <string name="apps_defaults">অফিস প্রোফাইলের ডিফল্ট অ্যাপ</string>
     <string name="apps_default_browser">অফিস অ্যাপের লিঙ্কের জন্য ব্রাউজার</string>
     <string name="apps_default_mail">মেল অ্যাপ</string>
@@ -589,7 +589,7 @@
     <string name="apps_default_none">এই ধরনের কোনো অ্যাপ এখনও অফিস প্রোফাইলে নেই।</string>
     <string name="apps_stores">অফিস প্রোফাইলের অ্যাপ স্টোর</string>
     <string name="apps_store_there">আগে থেকেই অফিস প্রোফাইলে আছে</string>
-    <string name="apps_store_clone">আপনার ব্যক্তিগত প্রোফাইলে ইনস্টল করা আছে: ক্লোন করতে ট্যাপ করুন</string>
+    <string name="apps_store_clone">আপনার ব্যক্তিগত প্রোফাইলে ইনস্টল করা আছে: অফিস প্রোফাইলে কপি করতে ট্যাপ করুন</string>
     <string name="apps_store_get">ইনস্টল করা নেই: অফিস প্রোফাইলের ব্রাউজারে এর ওয়েবসাইট খুলতে ট্যাপ করুন</string>
     <string name="apps_install">ইনস্টল করা</string>
     <string name="apps_from_link">লিঙ্ক থেকে ইনস্টল করুন</string>
@@ -679,6 +679,13 @@
     <string name="health_codes_desc">লগইন কোড খুঁজতে Shelter-এর বিজ্ঞপ্তির অ্যাক্সেস লাগবে।</string>
     <string name="health_battery">ব্যাকগ্রাউন্ডে চলা</string>
     <string name="health_battery_desc">এটি ছাড়া Android Shelter বন্ধ করে দিতে পারে, আর অটোমেশন দেরিতে চলে।</string>
+    <string name="health_restart_ok">রিস্টার্টের দরকার নেই।</string>
+    <string name="health_usage_ok">অনুমতি আছে: বেরোনোর পর ফ্রিজ, সীমা, অবিশ্বস্ত অ্যাপ ও পরিসংখ্যানের জন্য।</string>
+    <string name="health_listener_ok">অনুমতি আছে: ঘড়ির সতর্কবার্তা ও আপনার মিউট করা অ্যাপের জন্য।</string>
+    <string name="health_link_ok">সংযোগ আছে, তাই ঘড়ির সতর্কবার্তা আসতে থাকে।</string>
+    <string name="health_notifications_ok">অনুমতি আছে: কোড, ঘড়ির সতর্কবার্তা, আপডেট ও রিপোর্টের জন্য।</string>
+    <string name="health_codes_ok">অনুমতি আছে, তাই Shelter লগইন কোড খুঁজে পায়।</string>
+    <string name="health_battery_ok">অনুমতি আছে, তাই Shelter চালু থাকে আর অটোমেশন সময়মতো চলে।</string>
     <string name="health_errors">গত এক দিনের ত্রুটি</string>
     <string name="health_errors_none">নেই।</string>
     <plurals name="health_errors_some">
@@ -701,22 +708,22 @@
     <string name="help_freezing">ফ্রিজ করলে কী হয়</string>
     <string name="help_freezing_desc">আর পজ করার সঙ্গে এর পার্থক্য</string>
     <string name="help_freezing_text">ফ্রিজ করা অ্যাপ পুরোপুরি বন্ধ থাকে: এটি চলতে পারে না, বিজ্ঞপ্তি দেখাতে পারে না এবং আনফ্রিজ না করা পর্যন্ত হোম স্ক্রিন থেকে উধাও থাকে। এর ডেটা থেকে যায়।\n\nপজ করা অ্যাপের আইকন থাকে, কিন্তু খোলা যায় না এবং চুপ থাকে।\n\nকোনো অ্যাপকে ব্যাকগ্রাউন্ডে আপনাকে ট্র্যাক করা বা ব্যাটারি খরচ করা থেকে আটকানোর জন্য Android-এ সবচেয়ে শক্ত উপায় হলো ফ্রিজ করা।</string>
-    <string name="help_cloning">অ্যাপ ক্লোন করা</string>
+    <string name="help_cloning">অ্যাপ কপি করা</string>
     <string name="help_cloning_desc">অফিস প্রোফাইলে একটি অ্যাপ রাখা</string>
-    <string name="help_cloning_text">ক্লোন করলে অফিস প্রোফাইলে অ্যাপের একটি দ্বিতীয়, স্বাধীন কপি তৈরি হয়। দুটি কপি একই অ্যাপ, একবারই সংরক্ষিত, কিন্তু প্রতিটির নিজস্ব ডেটা থাকে এবং আলাদা অ্যাকাউন্ট দিয়ে সাইন ইন করা যায়।\n\nযেসব ফোনের ইনস্টলার রাজি হয় না (কিছু Honor ও Huawei ফোন), সেখানে সেটিংসে “Shizuku দিয়ে অ্যাপ কপি করুন” চালু করুন।</string>
+    <string name="help_cloning_text">কোনো অ্যাপ কপি করলে অফিস প্রোফাইলে সেটির একটি দ্বিতীয়, স্বাধীন কপি তৈরি হয়। দুটি কপি একই অ্যাপ, একবারই সংরক্ষিত, কিন্তু প্রতিটির নিজস্ব ডেটা থাকে এবং আলাদা অ্যাকাউন্ট দিয়ে সাইন ইন করা যায়।\n\nযেসব ফোনের ইনস্টলার রাজি হয় না (কিছু Honor ও Huawei ফোন), সেখানে সেটিংসে “Shizuku দিয়ে অ্যাপ কপি করুন” চালু করুন।</string>
     <string name="help_guides">গাইড</string>
     <string name="help_keyboard">অফিস প্রোফাইলে কীবোর্ড</string>
     <string name="help_keyboard_desc">অফিস অ্যাপ নিজেদের কীবোর্ডের তালিকা ব্যবহার করে</string>
-    <string name="help_keyboard_text">কীবোর্ড অ্যাপটি অফিস প্রোফাইলে ক্লোন করুন, তারপর: সেটিংস, সিস্টেম, ভাষা ও ইনপুট, অফিস প্রোফাইল, অফিসের কীবোর্ড: এটি চালু করুন এবং কোনো অফিস অ্যাপে এটি বেছে নিন। Shizuku থাকলে কোনো কীবোর্ড অ্যাপের ম্যানেজ পেজের কীবোর্ড সহায়ক এটি আপনার জন্য করে দেয়।</string>
+    <string name="help_keyboard_text">কীবোর্ড অ্যাপটি অফিস প্রোফাইলে কপি করুন, তারপর: সেটিংস, সিস্টেম, ভাষা ও ইনপুট, অফিস প্রোফাইল, অফিসের কীবোর্ড: এটি চালু করুন এবং কোনো অফিস অ্যাপে এটি বেছে নিন। Shizuku থাকলে কোনো কীবোর্ড অ্যাপের ম্যানেজ পেজের কীবোর্ড সহায়ক এটি আপনার জন্য করে দেয়।</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">এটি কী এবং কেন কিছু ফিচারের জন্য এটি লাগে</string>
-    <string name="help_shizuku_text">Shizuku একটি ফ্রি অ্যাপ, যা আপনার অনুমতি নিয়ে অন্য অ্যাপকে root ছাড়াই কিছু সিস্টেম কমান্ড চালাতে দেয়। Shelter এটি ব্যবহার করে সিস্টেম ইনস্টলার ছাড়া অ্যাপ ক্লোন করতে, অফিস প্রোফাইলে APK ফাইল ইনস্টল করতে, অফিস প্রোফাইলের ভেতরে নিজেকে প্রয়োজনীয় অ্যাক্সেস দিতে এবং ব্যক্তিগত অ্যাপ বন্ধ করতে।\n\nroot ছাড়া Shizuku চালু হয় ওয়্যারলেস ডিবাগিং দিয়ে, যার জন্য Wi-Fi লাগে, এবং প্রতিবার রিস্টার্টের পর আবার চালু করতে হয়।</string>
+    <string name="help_shizuku_text">Shizuku একটি ফ্রি অ্যাপ, যা আপনার অনুমতি নিয়ে অন্য অ্যাপকে root ছাড়াই কিছু সিস্টেম কমান্ড চালাতে দেয়। Shelter এটি ব্যবহার করে সিস্টেম ইনস্টলার ছাড়া অ্যাপ কপি করতে, অফিস প্রোফাইলে APK ফাইল ইনস্টল করতে, অফিস প্রোফাইলের ভেতরে নিজেকে প্রয়োজনীয় অ্যাক্সেস দিতে এবং ব্যক্তিগত অ্যাপ বন্ধ করতে।\n\nroot ছাড়া Shizuku চালু হয় ওয়্যারলেস ডিবাগিং দিয়ে, যার জন্য Wi-Fi লাগে, এবং প্রতিবার রিস্টার্টের পর আবার চালু করতে হয়।</string>
     <string name="help_screenshots">প্রোফাইলের মধ্যে স্ক্রিনশট ও ফাইল</string>
     <string name="help_screenshots_desc">সিঙ্ক, শেয়ার, ফাইল শাটল</string>
     <string name="help_screenshots_text">• “অফিসের স্ক্রিনশট কপি করুন” অফিস অ্যাপের স্ক্রিনশট আপনার গ্যালারি ও ক্লিপবোর্ডে কপি করে।\n• প্রতিটি শেয়ার মেনুতে “অফিস / ব্যক্তিগত প্রোফাইলে পাঠান” দেখা যায়।\n• ফাইল শাটল প্রতিটি প্রোফাইলের ফাইল অন্য প্রোফাইলের ফাইল অ্যাপে দেখায়।\n• ফাইল (Plus ট্যাব) যোগ করে ফোল্ডার সিঙ্ক, ফোল্ডার সরানো এবং শেয়ার মেনুতে অফিস অ্যাপ।</string>
     <string name="help_switching">আসল Shelter থেকে আসছেন?</string>
     <string name="help_switching_desc">অ্যাপ ও ডেটা রেখে চলে আসুন</string>
-    <string name="help_switching_text">আসল Shelter ও Shelter Plus আলাদা সাইনিং কী দিয়ে সাইন করা, তাই Android একটিকে আপডেট করে অন্যটি বানাতে পারে না, আর একটি অফিস প্রোফাইল সেই অ্যাপেরই, যেটি এটি তৈরি করেছে।\n\n১. আসল Shelter-এ সুযোগ থাকলে আপনার অফিস অ্যাপের তালিকা এক্সপোর্ট করুন, বা লিখে রাখুন; যেসব ফাইল লাগবে সেগুলো অফিস প্রোফাইল থেকে বাইরে কপি করুন।\n২. অফিস প্রোফাইল সরান (সেটিংস, অ্যাকাউন্ট, অফিস প্রোফাইল, সরান)।\n৩. আসল Shelter আনইনস্টল করে Shelter Plus ইনস্টল করুন।\n৪. Shelter Plus সেট আপ করুন, তারপর Plus ট্যাব, অ্যাপ, “একটি তালিকা থেকে অফিস প্রোফাইল আবার তৈরি করুন” আপনার তালিকার সবকিছু একবারে ক্লোন করে।\n\nপুরোনো অফিস অ্যাপের ভেতরের ডেটা (চ্যাট, লগইন) root ছাড়া কোনো অ্যাপই সরাতে পারে না; আবার সাইন ইন করুন বা প্রতিটি অ্যাপের নিজস্ব ব্যাকআপ ব্যবহার করুন।</string>
+    <string name="help_switching_text">আসল Shelter ও Shelter Plus আলাদা সাইনিং কী দিয়ে সাইন করা, তাই Android একটিকে আপডেট করে অন্যটি বানাতে পারে না, আর একটি অফিস প্রোফাইল সেই অ্যাপেরই, যেটি এটি তৈরি করেছে।\n\n১. আসল Shelter-এ সুযোগ থাকলে আপনার অফিস অ্যাপের তালিকা এক্সপোর্ট করুন, বা লিখে রাখুন; যেসব ফাইল লাগবে সেগুলো অফিস প্রোফাইল থেকে বাইরে কপি করুন।\n২. অফিস প্রোফাইল সরান (সেটিংস, অ্যাকাউন্ট, অফিস প্রোফাইল, সরান)।\n৩. আসল Shelter আনইনস্টল করে Shelter Plus ইনস্টল করুন।\n৪. Shelter Plus সেট আপ করুন, তারপর Plus ট্যাব, অ্যাপ, “একটি তালিকা থেকে অফিস প্রোফাইল আবার তৈরি করুন” আপনার তালিকার প্রতিটি অ্যাপ একবারে কপি করে।\n\nপুরোনো অফিস অ্যাপের ভেতরের ডেটা (চ্যাট, লগইন) root ছাড়া কোনো অ্যাপই সরাতে পারে না; আবার সাইন ইন করুন বা প্রতিটি অ্যাপের নিজস্ব ব্যাকআপ ব্যবহার করুন।</string>
     <string name="help_limits">Android যা অনুমতি দেয় না</string>
     <string name="help_limits_desc">Shelter যা করতে পারে না, আর কেন</string>
     <string name="help_limits_text">• একাধিক অফিস প্রোফাইল: Android একটিই দেয়। সবচেয়ে কাছাকাছি হলো মোড।\n• অফিস প্রোফাইলে SMS: Android 11 ও তার পরে কখনও না। “অফিস অ্যাপের জন্য কোড” ব্যবহার করুন।\n• ডেটাসহ একটি অ্যাপ এক প্রোফাইল থেকে অন্যটিতে সরানো: root লাগে।\n• অফিস প্রোফাইলের ভেতরে SD কার্ড ও USB স্টিক: নিজের ফোনে নয়।\n• সিস্টেমের অফিস সুইচের মতো পুরো প্রোফাইল পজ করা: এর বদলে সব কিছু ফ্রিজ করার সুবিধা দেওয়া হয়।\n• অফিস অ্যাপের জন্য SMS বা USB ফাইল ট্রান্সফার ব্লক করা: শুধু কোম্পানির মালিকানাধীন ফোনে।</string>
@@ -726,7 +733,7 @@
     <string name="help_tips_all">সব টিপস পড়ুন</string>
     <string-array name="plus_tips">
         <item>অফিস অ্যাপ ফ্রিজ করতে বাঁয়ে, খুলতে ডানে সোয়াইপ করুন।</item>
-        <item>কয়েকটি অ্যাপ বাছতে লং-প্রেস করুন, তারপর একসঙ্গে ফ্রিজ, ক্লোন বা গ্রুপ করুন।</item>
+        <item>কয়েকটি অ্যাপ বাছতে লং-প্রেস করুন, তারপর একসঙ্গে ফ্রিজ, কপি বা গ্রুপ করুন।</item>
         <item>একটি মোড পুরো অ্যাপের সেট বদলে দেয়: সপ্তাহের দিনে কাজ আর শনিবারে সপ্তাহান্ত মোড চালিয়ে দেখুন।</item>
         <item>যে অ্যাপ রাখতেই হবে কিন্তু ভরসা নেই, সেটিকে অবিশ্বস্ত অ্যাপে যোগ করুন: এটি ক্যামেরা, মাইক্রোফোন ও লোকেশন হারায়, আর ব্যাকগ্রাউন্ডে ইন্টারনেটও।</item>
         <item>অফিস প্রোফাইলে দ্বিতীয় WhatsApp যাচাই করতে “যাচাইয়ের কোড কপি করুন” চালু করুন।</item>
@@ -933,7 +940,7 @@
     <string name="netplus_soft_cutoff_desc">তখন ইন্টারনেট কাটা অ্যাপগুলোকে শুধু নাম লুকআপ করা থেকে আটকানো হয়, যা দুর্বল ব্লক: সেগুলো তখনও নির্দিষ্ট ঠিকানা দিয়ে, নিজস্ব এনক্রিপ্ট করা DNS দিয়ে, কিছুক্ষণ আগে কোনো অফিস অ্যাপের লুকআপ করা নাম দিয়ে, বা আগে থেকে খোলা সংযোগ দিয়ে সার্ভারে পৌঁছাতে পারে।</string>
     <!-- Simple view (87) -->
     <string name="look_simple">সহজ ভিউ</string>
-    <string name="look_simple_desc">Plus ট্যাবে শুধু রোজকার ফিচারগুলো দেখায়। বাকি সব যেখানে আছে সেখানেই থাকে, আর এটি বন্ধ করলে আবার ফিরে আসে।</string>
+    <string name="look_simple_desc">অ্যাপের তালিকায় শুধু নাম দেখায়, আর Plus ট্যাবের গ্রুপগুলো শুরুতে ভাঁজ করা থাকে। কিছুই সরানো হয় না: আবার সব দেখতে এটি বন্ধ করুন।</string>
     <string name="hub_show_all">সব ফিচার দেখান</string>
     <string name="hub_show_all_desc">সহজ ভিউ চালু আছে। সব দেখতে ট্যাপ করুন।</string>
     <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->

@@ -71,11 +71,11 @@
     <string name="msg_device_unsupported">Izin ditolak atau Perangkat tidak didukung</string>
     <string name="work_profile_not_found">Profil kerja tidak ditemukan. Mulai ulang aplikasi untuk menyediakan ulang profil.</string>
     <string name="work_profile_provision_failed">Tidak dapat menyediakan profil kerja. Anda dapat mencoba lagi dengan memulai ulang Shelter.</string>
-    <string name="clone_success">Aplikasi \"%s\" berhasil dikloning</string>
+    <string name="clone_success">Aplikasi \"%s\" berhasil disalin</string>
     <string name="uninstall_success">Aplikasi \"%s\" berhasil dicopot</string>
     <string name="freeze_success">Aplikasi \"%s\" berhasil dibekukan</string>
     <string name="unfreeze_success">Aplikasi \"%s\" berhasil dicairkan</string>
-    <string name="clone_fail_system_app">Tidak dapat mengkloning aplikasi sistem ke profil yang tidak dapat dikontrol oleh Shelter.</string>
+    <string name="clone_fail_system_app">Tidak dapat menyalin aplikasi sistem ke profil yang tidak dapat dikontrol oleh Shelter.</string>
     <string name="unsupported_launcher">Tidak dapat menambahkan pintasan ke peluncur Anda. Hubungi pengembang untuk informasi lebih lanjut.</string>
     <string name="app_context_menu_title">Apa yang ingin dilakukan dengan %s</string>
     <string name="freeze_all_success">Semua aplikasi dalam daftar \"Bekukan Otomatis\" telah berhasil dibekukan.</string>
@@ -94,7 +94,7 @@
     <string name="request_usage_stats">Shelter memerlukan izin <b>Statistik Penggunaan</b> untuk melakukan ini. Harap aktifkan izin untuk <b>KEDUA</b> aplikasi Shelter yang ditampilkan di dialog setelah Anda menekan \"Ok\". Gagal melakukannya akan menyebabkan fitur ini tidak berfungsi dengan baik.</string>
     <string name="request_storage_manager">Shelter memerlukan akses ke <b>Semua File</b> untuk File Shuttle. Harap aktifkan izin untuk <b>KEDUA</b> (Pribadi / Kerja) aplikasi Shelter yang ditampilkan dalam dialog setelah Anda menekan \"Ok\".</string>
     <string name="request_system_alert">Shelter harus <b>Draw over Other Apps</b> agar File Shuttle berfungsi dengan benar. Harap aktifkan izin untuk <b>KEDUA</b> (Pribadi / Kerja) aplikasi Shelter yang ditampilkan dalam dialog setelah Anda menekan \"Ok\". Izin ini digunakan untuk memulai layanan File Shuttle di latar belakang.</string>
-    <string name="miui_cannot_clone">Mengkloning aplikasi non-sistem ke profil lain saat ini tidak dimungkinkan di MIUI. Kloning dulu toko aplikasi sistem Anda (misalnya <b>Play Store</b>) ke profil lain, lalu pasang aplikasi dari sana.</string>
+    <string name="miui_cannot_clone">Menyalin aplikasi non-sistem ke profil lain saat ini tidak dimungkinkan di MIUI. Salin dulu toko aplikasi sistem Anda (misalnya <b>Play Store</b>) ke profil lain, lalu pasang aplikasi dari sana.</string>
     <string name="payment_stub_description">Layanan bantu Shelter Plus (bukan untuk membayar)</string>
     <string name="settings_payment_stub">Bayar nirsentuh dengan aplikasi kerja</string>
     <string name="settings_payment_stub_desc">Aktifkan layanan pembayaran NFC palsu di profil utama, sehingga opsi pembayaran nirsentuh di bawah Setelan - NFC diaktifkan untuk memungkinkan Anda memilih aplikasi pembayaran di dalam profil kerja. Ini mengatasi bug Android yang membuat aplikasi pembayaran di dalam profil kerja tidak dapat dipilih jika tidak ada yang tersedia di profil utama.</string>
@@ -108,12 +108,12 @@
     <string name="settings_patreon_desc">Dukung Peter Cai, pembuat Shelter</string>
     <string name="settings_donate">Dukung Shelter Plus</string>
     <string name="settings_shizuku_clone">Salin aplikasi dengan Shizuku</string>
-    <string name="settings_shizuku_clone_desc">Kloning aplikasi dengan membuat aplikasi yang terpasang tersedia untuk profil lain melalui Shizuku, tanpa penginstal sistem. Gunakan ini jika penginstal sistem Anda terus meminta konfirmasi atau sandi di dalam profil kerja dan tidak pernah selesai (misalnya Honor MagicOS). Shizuku harus berjalan, dan ADB / Shizuku jadi bisa mengakses profil kerja.</string>
+    <string name="settings_shizuku_clone_desc">Salin aplikasi dengan membuat aplikasi yang terpasang tersedia untuk profil lain melalui Shizuku, tanpa penginstal sistem. Gunakan ini jika penginstal sistem Anda terus meminta konfirmasi atau sandi di dalam profil kerja dan tidak pernah selesai (misalnya Honor MagicOS). Shizuku harus berjalan, dan ADB / Shizuku jadi bisa mengakses profil kerja.</string>
     <string name="shizuku_not_running">Shelter tidak dapat menjangkau Shizuku. Mulai Shizuku terlebih dahulu. Jika sudah berjalan, Shizuku dimulai setelah Shelter: mulai ulang Shelter agar terhubung. Anda juga bisa memakai penginstal sistem.</string>
     <string name="shizuku_restart_shelter">Mulai ulang Shelter</string>
     <string name="shizuku_permission_denied">Shelter tidak diizinkan memakai Shizuku.</string>
-    <string name="shizuku_cloning">Mengkloning \"%s\" melalui Shizuku…</string>
-    <string name="shizuku_clone_failed">Kloning melalui Shizuku gagal:\n\n%s</string>
+    <string name="shizuku_cloning">Menyalin \"%s\" melalui Shizuku…</string>
+    <string name="shizuku_clone_failed">Gagal menyalin aplikasi melalui Shizuku:\n\n%s</string>
     <string name="shizuku_use_system_installer">Gunakan penginstal sistem</string>
     <string name="install_failed">Operasi gagal: %s</string>
     <string name="settings_screenshot_sync">Salin screenshot kerja</string>
@@ -182,11 +182,11 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="policy_block_add_accounts">Blokir penambahan akun</string>
     <string name="policy_block_add_accounts_desc">Tidak ada akun yang bisa ditambahkan ke atau dihapus dari profil kerja</string>
     <string name="policy_block_install_apps">Blokir pemasangan aplikasi</string>
-    <string name="policy_block_install_apps_desc">Tidak ada yang bisa dipasang atau dikloning ke profil kerja sampai Anda menonaktifkan ini</string>
+    <string name="policy_block_install_apps_desc">Tidak ada yang bisa dipasang atau disalin ke profil kerja sampai Anda menonaktifkan ini</string>
     <string name="policy_block_uninstall_apps">Blokir pencopotan aplikasi</string>
     <string name="policy_block_uninstall_apps_desc">Tidak ada aplikasi yang bisa dihapus dari profil kerja sampai Anda menonaktifkan ini</string>
     <string name="policy_block_unknown_sources">Blokir pemasangan dari luar toko aplikasi</string>
-    <string name="policy_block_unknown_sources_desc">Juga memblokir kloning melalui penginstal sistem. Kloning melalui Shizuku tetap berfungsi.</string>
+    <string name="policy_block_unknown_sources_desc">Juga memblokir penyalinan aplikasi melalui penginstal sistem. Menyalin dengan Shizuku tetap berfungsi.</string>
     <string name="policy_backup_service">Cadangan Android untuk profil kerja</string>
     <string name="policy_backup_service_desc">Android menonaktifkan cadangannya di profil seperti ini. Apakah ada yang dicadangkan setelah diaktifkan bergantung pada layanan cadangan ponsel Anda.</string>
     <string name="policy_backup_service_desc_short">Izinkan Android mencadangkan aplikasi kerja, jika ponsel mendukung</string>
@@ -215,7 +215,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="network_always_on_vpn_off">Nonaktif</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">%s, tidak ada lalu lintas tanpanya</string>
-    <string name="network_no_vpn_apps">Tidak ada aplikasi VPN di profil kerja. Profil kerja punya VPN sendiri, terpisah dari VPN pribadi. Kloning aplikasi VPN Anda ke profil kerja terlebih dahulu.</string>
+    <string name="network_no_vpn_apps">Tidak ada aplikasi VPN di profil kerja. Profil kerja punya VPN sendiri, terpisah dari VPN pribadi. Salin aplikasi VPN Anda ke profil kerja terlebih dahulu.</string>
     <string name="network_vpn_lockdown_question">Blokir semua lalu lintas aplikasi kerja setiap kali VPN ini tidak tersambung?</string>
     <string name="network_vpn_lockdown_yes">Blokir tanpa VPN</string>
     <string name="network_vpn_lockdown_no">Izinkan tanpa VPN</string>
@@ -315,7 +315,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="unsuspend_app">Lanjutkan</string>
     <string name="manage_app">Kelola…</string>
     <string name="move_to_work_profile">Pindahkan ke profil kerja</string>
-    <string name="move_to_work_profile_desc">\"%s\" akan dikloning ke profil kerja, lalu Android akan meminta untuk mencopotnya dari profil pribadi Anda.\n\nHanya aplikasinya yang pindah. Datanya tidak bisa dipindahkan: salinan di profil kerja dimulai kosong, dan data salinan pribadi terhapus saat dicopot.</string>
+    <string name="move_to_work_profile_desc">\"%s\" akan disalin ke profil kerja, lalu Android akan meminta untuk mencopotnya dari profil pribadi Anda.\n\nHanya aplikasinya yang pindah. Datanya tidak bisa dipindahkan: salinan di profil kerja dimulai kosong, dan data salinan pribadi terhapus saat dicopot.</string>
     <string name="next_steps_title">\"%s\" sudah ada di profil kerja</string>
     <string name="next_step_shortcut">Tambahkan pintasan ke layar utama</string>
     <string name="next_step_manage">Tinjau izin dan setelannya</string>
@@ -548,7 +548,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="dashboard_sync_off">Sinkronisasi screenshot: nonaktif.</string>
     <string name="tools_whats_new">Apa yang baru di versi ini</string>
     <string name="tools_whats_new_desc">Apa yang berubah di versi ini</string>
-    <string name="whats_new_text">Yang baru di Shelter Plus 2.1\n\nTampilan yang lebih sederhana\n\n• Tab Plus menampilkan kartu besar untuk hal yang Anda pakai setiap hari. Sisanya ada dalam grup yang bisa dilipat.\n• Setiap halaman punya kartu di bagian atas yang menjelaskan kegunaan halaman itu dan keadaannya saat ini.\n• Halaman panjang dilipat: setelan utama tampil lebih dulu, sisanya ada di \"Lainnya di halaman ini\". Anda bisa menonaktifkannya di Tampilan dan nuansa.\n• Ikon aplikasi baru\n\nSambutan saat mulai\n\n• Setelah penyiapan, Shelter Plus bertanya apa yang ingin Anda lakukan: akun kedua, aplikasi tak tepercaya, anak-anak, kerja, privasi, atau sekadar melihat-lihat. Lalu Anda mendapat daftar langkah singkat.\n• Sudah selesai menyiapkan? Pilih tujuan di Panduan penyiapan.\n\nBaru di tab Plus\n\n• Kunci dan jeda: kunci aplikasi kerja lebih cepat, atau jeda aplikasinya\n• Darurat: saat ponsel Anda dipegang orang lain\n• Siapa yang mengintip: temukan aplikasi yang bisa mengintip aplikasi Anda\n• Bantuan praktis: bantuan untuk keluarga, kontak, dan kerja lepas\n• Alat lanjutan: pintasan, folder, dan setelan aplikasi\n• Panduan penyiapan: langkah untuk yang Anda butuhkan\n• Perawatan aplikasi (di Aplikasi): jaga aplikasi kerja tetap terbaru, rapi, dan hemat baterai\n\nSelain itu\n\n• Setiap fitur bisa dijalankan dari aplikasi otomatisasi seperti MacroDroid.\n• Semuanya tersedia dalam 12 bahasa tambahan\n• Banyak perbaikan, nama yang lebih jelas, dan kata-kata yang lebih sederhana\n\nShelter Plus adalah Shelter dengan perbaikan untuk Honor / MagicOS, oleh Essam.</string>
+    <string name="whats_new_text">Yang baru di Shelter Plus 2.1\n\nTampilan yang lebih sederhana\n\n• Tab Plus menampilkan kartu besar untuk hal yang Anda pakai setiap hari. Sisanya ada dalam grup yang bisa dilipat.\n• Setiap halaman punya kartu di bagian atas yang menjelaskan kegunaan halaman itu dan keadaannya saat ini.\n• Halaman panjang dilipat: setelan utama tampil lebih dulu, sisanya ada di \"Lainnya di halaman ini\". Anda bisa menonaktifkannya di Tampilan dan nuansa.\n• Ikon aplikasi baru\n\nSambutan saat mulai\n\n• Setelah penyiapan, Shelter Plus bertanya apa yang ingin Anda lakukan: akun kedua, aplikasi tak tepercaya, anak-anak, kerja, privasi, atau sekadar melihat-lihat. Lalu Anda mendapat daftar langkah singkat.\n• Sudah selesai menyiapkan? Pilih tujuan di Panduan penyiapan.\n\nBaru di tab Plus\n\n• Kunci dan jeda: kunci aplikasi kerja lebih cepat, atau jeda aplikasinya\n• Darurat: saat ponsel Anda dipegang orang lain\n• Siapa yang mengintip: temukan aplikasi yang bisa mengintip aplikasi Anda\n• Bantuan praktis: bantuan untuk keluarga, kontak, dan kerja lepas\n• Alat lanjutan: pintasan, folder, dan setelan aplikasi\n• Panduan penyiapan: langkah untuk yang Anda butuhkan\n• Perawatan aplikasi (di Aplikasi): jaga aplikasi kerja tetap terbaru, rapi, dan hemat baterai\n\nSelain itu\n\n• Setiap fitur bisa dijalankan dari aplikasi otomatisasi seperti MacroDroid.\n• Halaman baru juga sudah diterjemahkan ke 12 bahasa\n• Banyak perbaikan, nama yang lebih jelas, dan kata-kata yang lebih sederhana\n\nShelter Plus adalah Shelter dengan perbaikan untuk Honor / MagicOS, oleh Essam.</string>
     <string name="tools_category_backup">Cadangan</string>
     <string name="tools_export">Ekspor setelan Shelter</string>
     <string name="tools_export_desc">Daftar Bekukan Otomatis, grup, sakelar, pembatasan, otomatisasi, dan opsi sinkronisasi, dalam satu file. Tanpa aplikasi dan tanpa data aplikasi.</string>
@@ -627,7 +627,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="panic_confirm">Ini langsung menghapus profil kerja dan semua isinya: aplikasi, datanya, foto, dan file. Tindakan ini tidak bisa diurungkan.</string>
     <string name="setup_check_title">Yang ditemukan Shelter di ponsel ini:</string>
     <string name="setup_check_no_feature">- Perangkat lunak ponsel ini sama sekali tidak menyertakan profil kerja. Tidak ada aplikasi yang bisa menambahkannya.</string>
-    <string name="setup_check_other_profile">- Sudah ada profil lain: profil kerja, aplikasi kloning bawaan produsen ponsel (\"App twin\", \"Aplikasi ganda\"), atau Ruang Privasi. Android hanya mengizinkan satu profil kerja, dan beberapa ponsel tidak mengizinkannya berdampingan dengan fitur kloning aplikasi bawaannya. Hapus profil itu atau nonaktifkan kloning aplikasi, lalu coba lagi.</string>
+    <string name="setup_check_other_profile">- Sudah ada profil lain: profil kerja, salinan aplikasi bawaan produsen ponsel (\"App twin\", \"Aplikasi ganda\"), atau Ruang Privasi. Android hanya mengizinkan satu profil kerja, dan beberapa ponsel tidak mengizinkannya berdampingan dengan salinan aplikasi bawaannya. Hapus profil itu atau nonaktifkan salinan aplikasi di ponsel, lalu coba lagi.</string>
     <string name="setup_check_secondary_user">- Anda masuk sebagai pengguna tambahan di ponsel ini. Profil kerja hanya bisa ditambahkan oleh pengguna utama.</string>
     <string name="setup_check_refused">- Android menolak membuat profil kerja di sini tanpa memberi alasan. Aplikasi pengelola perangkat, atau produsen ponsel, mungkin telah menonaktifkannya.</string>
     <string name="setup_check_nothing">- Tidak ada yang bisa menjelaskannya. Penyiapan mungkin dibatalkan, atau layar penyiapan bawaan ponsel gagal.</string>
@@ -636,7 +636,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="vpn_helper_pick">Aplikasi VPN Anda</string>
     <string name="vpn_helper_already">(sudah ada di profil kerja)</string>
     <string name="vpn_helper_none">Tidak ada aplikasi VPN yang terpasang di profil pribadi Anda. Pasang dulu di sana, atau pasang langsung ke profil kerja.</string>
-    <string name="vpn_helper_clone_failed">\"%s\" tidak dapat dikloning. Kloning dari tab Pribadi, lalu kembali ke sini.</string>
+    <string name="vpn_helper_clone_failed">\"%s\" tidak dapat disalin ke profil kerja. Salin dari tab Pribadi, lalu kembali ke sini.</string>
     <string name="vpn_helper_next">\"%1$s\" sudah ada di profil kerja. Tinggal dua langkah:\n\n1. Buka sekali di sana, masuk, dan sambungkan. Ini salinan terpisah dengan setelannya sendiri.\n\n2. Jadikan VPN selalu aktif, agar Android memulainya sendiri dan aplikasi kerja tidak pernah berjalan tanpanya.</string>
     <string name="vpn_helper_open">Buka</string>
     <string name="vpn_helper_always_on">Jadikan selalu aktif</string>

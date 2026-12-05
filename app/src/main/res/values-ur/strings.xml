@@ -99,11 +99,11 @@
     <string name="work_profile_not_found">دفتری پروفائل نہیں ملی۔ پروفائل دوبارہ بنانے کے لیے ایپ دوبارہ شروع کریں۔</string>
     <string name="work_profile_provision_failed">دفتری پروفائل نہیں بن سکی۔ Shelter دوبارہ شروع کر کے پھر کوشش کر سکتے ہیں۔</string>
     <string name="work_mode_disabled">لگتا ہے Shelter شروع کرتے وقت آپ نے ورک موڈ بند کیا ہوا تھا۔ اگر اب آن کر دیا ہے تو Shelter دوبارہ شروع کریں۔</string>
-    <string name="clone_success">ایپ “%s” کامیابی سے کلون ہو گئی</string>
+    <string name="clone_success">ایپ “%s” کامیابی سے کاپی ہو گئی</string>
     <string name="uninstall_success">ایپ “%s” کامیابی سے ان انسٹال ہو گئی</string>
     <string name="freeze_success">ایپ “%s” کامیابی سے منجمد ہو گئی</string>
     <string name="unfreeze_success">ایپ “%s” کامیابی سے غیر منجمد ہو گئی</string>
-    <string name="clone_fail_system_app">سسٹم ایپس کو ایسی پروفائل میں کلون نہیں کیا جا سکتا جس پر Shelter کا کنٹرول نہیں۔</string>
+    <string name="clone_fail_system_app">سسٹم ایپس کو ایسی پروفائل میں کاپی نہیں کیا جا سکتا جس پر Shelter کا کنٹرول نہیں۔</string>
     <string name="uninstall_fail_system_app">جس پروفائل پر Shelter کا کنٹرول نہیں، اس میں سسٹم ایپس ان انسٹال نہیں کی جا سکتیں۔</string>
     <string name="unsupported_launcher">آپ کے لانچر میں شارٹ کٹس شامل نہیں کیے جا سکتے۔ مزید معلومات کے لیے ڈویلپر سے رابطہ کریں۔</string>
     <string name="app_context_menu_title">%s کے ساتھ کیا کریں</string>
@@ -115,17 +115,17 @@
     <string name="request_system_alert">فائل شٹل کے صحیح کام کرنے کے لیے Shelter کو <b>دیگر ایپس کے اوپر ڈسپلے</b> کی اجازت درکار ہے۔ “OK” دبانے کے بعد ڈائیلاگ میں نظر آنے والی <b>دونوں</b> (ذاتی / دفتری) Shelter ایپس کو اجازت دیں۔ یہ اجازت بیک گراؤنڈ میں فائل شٹل سروسز شروع کرنے کے لیے استعمال ہوتی ہے۔</string>
 
     <!-- MIUI -->
-    <string name="miui_cannot_clone">MIUI پر غیر سسٹم ایپس کو دوسری پروفائل میں کلون کرنا فی الحال ممکن نہیں۔ اپنے سسٹم کا ایپ اسٹور (مثلاً <b>Play Store</b>) دوسری پروفائل میں کلون کریں اور پھر وہاں سے ایپس انسٹال کریں۔</string>
+    <string name="miui_cannot_clone">MIUI پر غیر سسٹم ایپس کو دوسری پروفائل میں کاپی کرنا فی الحال ممکن نہیں۔ اپنے سسٹم کا ایپ اسٹور (مثلاً <b>Play Store</b>) دوسری پروفائل میں کاپی کریں اور پھر وہاں سے ایپس انسٹال کریں۔</string>
     <string name="continue_anyway">پھر بھی جاری رکھیں</string>
 
     <!-- Formats -->
     <string name="settings_shizuku_clone">Shizuku سے ایپس کاپی کریں</string>
-    <string name="settings_shizuku_clone_desc">سسٹم انسٹالر کے بغیر، Shizuku کے ذریعے انسٹال شدہ ایپ کو دوسری پروفائل کے لیے دستیاب کر کے ایپس کلون کریں۔ اگر آپ کے سسٹم کا انسٹالر دفتری پروفائل کے اندر بار بار تصدیق یا آپ کا پاس ورڈ مانگتا رہے اور کبھی مکمل نہ ہو (مثلاً Honor MagicOS) تو یہ استعمال کریں۔ اس کے لیے Shizuku کا چلنا ضروری ہے، اور یہ ADB / Shizuku کو دفتری پروفائل تک رسائی دیتا ہے۔</string>
+    <string name="settings_shizuku_clone_desc">سسٹم انسٹالر کے بغیر، Shizuku کے ذریعے انسٹال شدہ ایپ کو دوسری پروفائل کے لیے دستیاب کر کے ایپس کاپی کریں۔ اگر آپ کے سسٹم کا انسٹالر دفتری پروفائل کے اندر بار بار تصدیق یا آپ کا پاس ورڈ مانگتا رہے اور کبھی مکمل نہ ہو (مثلاً Honor MagicOS) تو یہ استعمال کریں۔ اس کے لیے Shizuku کا چلنا ضروری ہے، اور یہ ADB / Shizuku کو دفتری پروفائل تک رسائی دیتا ہے۔</string>
     <string name="shizuku_not_running">Shelter کا Shizuku سے رابطہ نہیں ہو پا رہا۔ پہلے Shizuku شروع کریں۔ اگر یہ پہلے سے چل رہا ہے تو یہ Shelter کے بعد شروع ہوا تھا: اس سے جڑنے کے لیے Shelter دوبارہ شروع کریں۔ آپ اس کی جگہ سسٹم انسٹالر بھی استعمال کر سکتے ہیں۔</string>
     <string name="shizuku_restart_shelter">Shelter دوبارہ شروع کریں</string>
     <string name="shizuku_permission_denied">Shelter کو Shizuku استعمال کرنے کی اجازت نہیں ملی۔</string>
-    <string name="shizuku_cloning">Shizuku کے ذریعے “%s” کلون ہو رہی ہے…</string>
-    <string name="shizuku_clone_failed">Shizuku کے ذریعے کلون ناکام ہو گیا:\n\n%s</string>
+    <string name="shizuku_cloning">Shizuku کے ذریعے “%s” کاپی ہو رہی ہے…</string>
+    <string name="shizuku_clone_failed">Shizuku کے ذریعے ایپ کاپی نہیں ہو سکی:\n\n%s</string>
     <string name="shizuku_use_system_installer">سسٹم انسٹالر استعمال کریں</string>
     <string name="install_failed">کارروائی ناکام ہو گئی: %s</string>
     <string name="settings_screenshot_sync">دفتری اسکرین شاٹس کاپی کریں</string>
@@ -185,11 +185,11 @@
     <string name="policy_block_add_accounts">اکاؤنٹس شامل کرنا بلاک کریں</string>
     <string name="policy_block_add_accounts_desc">دفتری پروفائل میں کوئی اکاؤنٹ نہ شامل کیا جا سکتا ہے نہ ہٹایا جا سکتا ہے</string>
     <string name="policy_block_install_apps">ایپس انسٹال کرنا بلاک کریں</string>
-    <string name="policy_block_install_apps_desc">جب تک آپ اسے بند نہ کریں، دفتری پروفائل میں کچھ بھی انسٹال یا کلون نہیں کیا جا سکتا</string>
+    <string name="policy_block_install_apps_desc">جب تک آپ اسے بند نہ کریں، دفتری پروفائل میں کچھ بھی انسٹال یا کاپی نہیں کیا جا سکتا</string>
     <string name="policy_block_uninstall_apps">ایپس ان انسٹال کرنا بلاک کریں</string>
     <string name="policy_block_uninstall_apps_desc">جب تک آپ اسے بند نہ کریں، دفتری پروفائل سے کوئی ایپ ہٹائی نہیں جا سکتی</string>
     <string name="policy_block_unknown_sources">ایپ اسٹور کے باہر سے انسٹالیشن بلاک کریں</string>
-    <string name="policy_block_unknown_sources_desc">سسٹم انسٹالر کے ذریعے کلون کرنا بھی بلاک ہو جاتا ہے۔ Shizuku کے ذریعے کلون کرنا چلتا رہتا ہے۔</string>
+    <string name="policy_block_unknown_sources_desc">سسٹم انسٹالر کے ذریعے ایپس کاپی کرنا بھی بلاک ہو جاتا ہے۔ Shizuku سے کاپی کرنا چلتا رہتا ہے۔</string>
     <string name="policy_backup_service">دفتری پروفائل کے لیے Android بیک اپ</string>
     <string name="policy_backup_service_desc">ایسی پروفائل میں Android اپنا بیک اپ بند رکھتا ہے۔ اسے آن کرنے کے بعد کچھ بیک اپ ہوتا ہے یا نہیں، یہ آپ کے فون کی بیک اپ سروس پر منحصر ہے۔</string>
     <string name="security_set_work_lock">دفتری پروفائل کو اس کا اپنا لاک دیں</string>
@@ -214,7 +214,7 @@
     <string name="network_always_on_vpn_off">بند</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">%s، اس کے بغیر کوئی ٹریفک نہیں</string>
-    <string name="network_no_vpn_apps">دفتری پروفائل میں کوئی VPN ایپ نہیں۔ دفتری پروفائل کا اپنا VPN ہوتا ہے، ذاتی والے سے الگ۔ پہلے اپنی VPN ایپ دفتری پروفائل میں کلون کریں۔</string>
+    <string name="network_no_vpn_apps">دفتری پروفائل میں کوئی VPN ایپ نہیں۔ دفتری پروفائل کا اپنا VPN ہوتا ہے، ذاتی والے سے الگ۔ پہلے اپنی VPN ایپ دفتری پروفائل میں کاپی کریں۔</string>
     <string name="network_vpn_lockdown_question">جب بھی یہ VPN منسلک نہ ہو، دفتری ایپس کی ساری ٹریفک بلاک کر دی جائے؟</string>
     <string name="network_vpn_lockdown_yes">VPN کے بغیر بلاک کریں</string>
     <string name="network_vpn_lockdown_no">VPN کے بغیر اجازت دیں</string>
@@ -319,7 +319,7 @@
     <string name="unsuspend_app">دوبارہ شروع کریں</string>
     <string name="manage_app">انتظام…</string>
     <string name="move_to_work_profile">دفتری پروفائل میں منتقل کریں</string>
-    <string name="move_to_work_profile_desc">“%s” دفتری پروفائل میں کلون ہو گی، پھر Android آپ سے اسے ذاتی پروفائل سے ان انسٹال کرنے کا پوچھے گا۔\n\nصرف ایپ منتقل ہوتی ہے۔ اس کا ڈیٹا منتقل نہیں ہو سکتا: دفتری پروفائل والی کاپی خالی شروع ہوتی ہے، اور ذاتی کاپی کا ڈیٹا ان انسٹال ہونے پر حذف ہو جاتا ہے۔</string>
+    <string name="move_to_work_profile_desc">“%s” دفتری پروفائل میں کاپی ہو گی، پھر Android آپ سے اسے ذاتی پروفائل سے ان انسٹال کرنے کا پوچھے گا۔\n\nصرف ایپ منتقل ہوتی ہے۔ اس کا ڈیٹا منتقل نہیں ہو سکتا: دفتری پروفائل والی کاپی خالی شروع ہوتی ہے، اور ذاتی کاپی کا ڈیٹا ان انسٹال ہونے پر حذف ہو جاتا ہے۔</string>
     <string name="next_steps_title">“%s” دفتری پروفائل میں ہے</string>
     <string name="next_step_shortcut">ہوم اسکرین پر شارٹ کٹ شامل کریں</string>
     <string name="next_step_manage">اس کی اجازتیں اور ترتیبات دیکھیں</string>
@@ -539,7 +539,7 @@
     <string name="dashboard_sync_on">اسکرین شاٹ سنک: آن۔</string>
     <string name="dashboard_sync_off">اسکرین شاٹ سنک: بند۔</string>
     <string name="tools_whats_new">اس ورژن میں نیا کیا ہے</string>
-    <string name="whats_new_text">نئے ورژن Shelter Plus 2.1 میں کیا نیا ہے\n\nپہلے سے سادہ شکل\n\n• اب Plus ٹیب پر روز کام آنے والی چیزوں کے بڑے کارڈ ہیں۔ باقی چیزیں گروپس میں ہیں جو سمٹ جاتے ہیں۔\n• ہر صفحے کے اوپر ایک کارڈ ہے جو بتاتا ہے کہ صفحہ کس کام کا ہے اور حال کیا ہے۔\n• لمبے صفحات سمٹے رہتے ہیں: پہلے اہم ترتیبات، باقی “اس صفحے پر مزید” کے نیچے۔ اسے “شکل و صورت” میں بند کر سکتے ہیں۔\n• ایپ کا نیا آئیکن\n\nشروع میں خوش آمدید\n\n• سیٹ اپ کے بعد Shelter Plus پوچھتا ہے کہ آپ کیا کرنا چاہتے ہیں: دوسرا اکاؤنٹ، ناقابلِ اعتبار ایپ، بچے، کام، رازداری، یا بس ایک نظر۔ پھر آپ کو قدموں کی ایک مختصر فہرست ملتی ہے۔\n• سیٹ اپ پہلے ہی ہو چکا ہے؟ “سیٹ اپ گائیڈ” میں مقصد چنیں۔\n\nنیا، Plus ٹیب پر\n\n• لاک اور موقوف: دفتری ایپس جلد لاک کریں، یا موقوف کریں\n• ہنگامی حالات: جب آپ کا فون کسی اور کے پاس ہو\n• کون اندر دیکھ سکتا ہے: وہ ایپس ڈھونڈیں جو آپ کی ایپس دیکھ سکتی ہیں\n• روزمرہ مددگار: خاندان، رابطوں اور گِگ ورک کے لیے مدد\n• پاور ٹولز: شارٹ کٹس، فولڈرز اور ایپ کی ترتیبات\n• سیٹ اپ گائیڈ: آپ کی ضرورت کے مطابق قدم\n• ایپ کی دیکھ بھال (“ایپس” میں): دفتری ایپس کو اپ ٹو ڈیٹ، صاف ستھرا اور بیٹری پر ہلکا رکھیں\n\nمزید\n\n• ہر فیچر MacroDroid جیسی آٹومیشن ایپس سے چلایا جا سکتا ہے۔\n• یہ سب 12 مزید زبانوں میں\n• بہت سی درستیاں، زیادہ واضح نام اور آسان الفاظ\n\nیہ Shelter Plus ہے: Essam کا بنایا ہوا Shelter، جس میں Honor / MagicOS کے لیے درستیاں شامل ہیں۔</string>
+    <string name="whats_new_text">نئے ورژن Shelter Plus 2.1 میں کیا نیا ہے\n\nپہلے سے سادہ شکل\n\n• اب Plus ٹیب پر روز کام آنے والی چیزوں کے بڑے کارڈ ہیں۔ باقی چیزیں گروپس میں ہیں جو سمٹ جاتے ہیں۔\n• ہر صفحے کے اوپر ایک کارڈ ہے جو بتاتا ہے کہ صفحہ کس کام کا ہے اور حال کیا ہے۔\n• لمبے صفحات سمٹے رہتے ہیں: پہلے اہم ترتیبات، باقی “اس صفحے پر مزید” کے نیچے۔ اسے “شکل و صورت” میں بند کر سکتے ہیں۔\n• ایپ کا نیا آئیکن\n\nشروع میں خوش آمدید\n\n• سیٹ اپ کے بعد Shelter Plus پوچھتا ہے کہ آپ کیا کرنا چاہتے ہیں: دوسرا اکاؤنٹ، ناقابلِ اعتبار ایپ، بچے، کام، رازداری، یا بس ایک نظر۔ پھر آپ کو قدموں کی ایک مختصر فہرست ملتی ہے۔\n• سیٹ اپ پہلے ہی ہو چکا ہے؟ “سیٹ اپ گائیڈ” میں مقصد چنیں۔\n\nنیا، Plus ٹیب پر\n\n• لاک اور موقوف: دفتری ایپس جلد لاک کریں، یا موقوف کریں\n• ہنگامی حالات: جب آپ کا فون کسی اور کے پاس ہو\n• کون اندر دیکھ سکتا ہے: وہ ایپس ڈھونڈیں جو آپ کی ایپس دیکھ سکتی ہیں\n• روزمرہ مددگار: خاندان، رابطوں اور گِگ ورک کے لیے مدد\n• پاور ٹولز: شارٹ کٹس، فولڈرز اور ایپ کی ترتیبات\n• سیٹ اپ گائیڈ: آپ کی ضرورت کے مطابق قدم\n• ایپ کی دیکھ بھال (“ایپس” میں): دفتری ایپس کو اپ ٹو ڈیٹ، صاف ستھرا اور بیٹری پر ہلکا رکھیں\n\nمزید\n\n• ہر فیچر MacroDroid جیسی آٹومیشن ایپس سے چلایا جا سکتا ہے۔\n• نئے صفحات کا بھی 12 زبانوں میں ترجمہ ہو چکا ہے\n• بہت سی درستیاں، زیادہ واضح نام اور آسان الفاظ\n\nیہ Shelter Plus ہے: Essam کا بنایا ہوا Shelter، جس میں Honor / MagicOS کے لیے درستیاں شامل ہیں۔</string>
     <string name="tools_category_backup">بیک اپ</string>
     <string name="tools_export">Shelter کی ترتیبات ایکسپورٹ کریں</string>
     <string name="tools_export_desc">آٹو فریز فہرست، گروپس، سوئچز، پابندیاں، آٹومیشن اور سنک کے آپشنز، ایک فائل میں۔ کوئی ایپ اور کوئی ایپ ڈیٹا نہیں۔</string>
@@ -616,7 +616,7 @@
     <string name="panic_confirm">یہ دفتری پروفائل اور اس میں موجود سب کچھ ابھی حذف کر دیتا ہے: ایپس، ان کا ڈیٹا، تصاویر اور فائلیں۔ اسے واپس نہیں کیا جا سکتا۔</string>
     <string name="setup_check_title">Shelter کو اس فون پر یہ ملا:</string>
     <string name="setup_check_no_feature">- فون کے سافٹ ویئر میں دفتری پروفائلز کی سہولت ہی نہیں۔ کوئی ایپ اسے شامل نہیں کر سکتی۔</string>
-    <string name="setup_check_other_profile">- پہلے سے ایک اور پروفائل موجود ہے: دفتری پروفائل، فون کمپنی کی کلون ایپس (“App twin”، “Dual apps”)، یا پرائیویٹ اسپیس۔ Android ایک ہی دفتری پروفائل کی اجازت دیتا ہے، اور کئی فون اپنی ایپ کلوننگ کے ساتھ دفتری پروفائل نہیں بننے دیتے۔ وہ پروفائل ہٹائیں یا ایپ کلوننگ بند کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="setup_check_other_profile">- پہلے سے ایک اور پروفائل موجود ہے: دفتری پروفائل، فون کمپنی کی اپنی ایپ کاپیاں (“App twin”، “Dual apps”)، یا پرائیویٹ اسپیس۔ Android ایک ہی دفتری پروفائل کی اجازت دیتا ہے، اور کئی فون اپنی ایپ کاپیوں کے ساتھ دفتری پروفائل نہیں بننے دیتے۔ وہ پروفائل ہٹائیں یا فون کی ایپ کاپیاں بند کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="setup_check_secondary_user">- آپ اس فون کے اضافی صارف کے طور پر سائن ان ہیں۔ دفتری پروفائل صرف مرکزی صارف شامل کر سکتا ہے۔</string>
     <string name="setup_check_refused">- Android یہاں دفتری پروفائل بنانے سے انکار کرتا ہے اور کوئی وجہ نہیں بتاتا۔ ہو سکتا ہے کسی ڈیوائس مینجمنٹ ایپ یا فون کمپنی نے اسے بند کیا ہو۔</string>
     <string name="setup_check_nothing">- ایسا کچھ نہیں ملا جو اس کی وضاحت کرے۔ ہو سکتا ہے سیٹ اپ منسوخ ہو گیا ہو، یا فون کی اپنی سیٹ اپ اسکرین ناکام ہو گئی ہو۔</string>
@@ -625,7 +625,7 @@
     <string name="vpn_helper_pick">آپ کی VPN ایپ</string>
     <string name="vpn_helper_already">(پہلے سے دفتری پروفائل میں)</string>
     <string name="vpn_helper_none">آپ کی ذاتی پروفائل میں کوئی VPN ایپ انسٹال نہیں۔ پہلے وہاں ایک انسٹال کریں، یا سیدھا دفتری پروفائل میں انسٹال کریں۔</string>
-    <string name="vpn_helper_clone_failed">“%s” کلون نہیں ہو سکی۔ اسے ذاتی ٹیب سے کلون کریں، پھر یہاں واپس آئیں۔</string>
+    <string name="vpn_helper_clone_failed">“%s” دفتری پروفائل میں کاپی نہیں ہو سکی۔ اسے ذاتی ٹیب سے کاپی کریں، پھر یہاں واپس آئیں۔</string>
     <string name="vpn_helper_next">“%1$s” دفتری پروفائل میں ہے۔ دو قدم باقی ہیں:\n\n1. اسے وہاں ایک بار کھولیں، سائن ان کریں اور کنیکٹ کریں۔ یہ اپنی الگ ترتیبات والی الگ کاپی ہے۔\n\n2. اسے ہمیشہ آن VPN بنائیں، تاکہ Android اسے خود شروع کرے اور دفتری ایپس کبھی اس کے بغیر نہ چلیں۔</string>
     <string name="vpn_helper_open">اسے کھولیں</string>
     <string name="vpn_helper_always_on">ہمیشہ آن بنائیں</string>

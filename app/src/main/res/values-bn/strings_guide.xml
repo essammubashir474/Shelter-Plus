@@ -60,10 +60,10 @@
     <string name="guide_goal_strict_on_short">আপনার জন্য চালু করা হয়েছে: নতুন অ্যাপ ক্যামেরা, মাইক্রোফোন বা লোকেশন পাবে না</string>
     <string name="guide_goal_optional_note">এই ধাপগুলোতে টিক দেওয়ার কিছু নেই। যখন খুশি দেখে নিন।</string>
 
-    <string name="guide_step_dual">অ্যাপটি অফিস প্রোফাইলে ক্লোন করুন</string>
+    <string name="guide_step_dual">অ্যাপটি অফিস প্রোফাইলে কপি করুন</string>
     <string name="guide_step_dual_desc">দুটি অ্যাকাউন্ট: WhatsApp, Telegram ও অন্য অ্যাপ এক ট্যাপে</string>
     <string name="guide_step_apps">অ্যাপগুলো অফিস প্রোফাইলে রাখুন</string>
-    <string name="guide_step_apps_desc">আপনার ব্যক্তিগত অ্যাপ থেকে ক্লোন করুন বা কোনো স্টোর থেকে ইনস্টল করুন</string>
+    <string name="guide_step_apps_desc">আপনার ব্যক্তিগত অ্যাপ থেকে কপি করুন বা কোনো স্টোর থেকে ইনস্টল করুন</string>
     <string name="guide_step_codes">যাচাইয়ের কোড</string>
     <string name="guide_step_codes_desc">অফিস অ্যাপ SMS পড়তে পারে না: Shelter-কে আপনার ব্যক্তিগত মেসেজ থেকে কোড দেখাতে দিন</string>
     <string name="guide_step_codes_desc_short">Shelter আপনার ব্যক্তিগত মেসেজ থেকে SMS কোড দেখায়</string>
@@ -171,7 +171,7 @@
         <item quantity="one">%dটি অনুমতি প্রত্যাখ্যাত</item>
         <item quantity="other">%dটি অনুমতি প্রত্যাখ্যাত</item>
     </plurals>
-    <string name="guide_pack_clone">আপনার ব্যক্তিগত প্রোফাইলে আছে। অফিস প্রোফাইলে ক্লোন করতে ট্যাপ করুন।</string>
+    <string name="guide_pack_clone">আপনার ব্যক্তিগত প্রোফাইলে আছে। অফিস প্রোফাইলে কপি করতে ট্যাপ করুন।</string>
     <string name="guide_pack_get">ইনস্টল করা নেই। অফিস প্রোফাইলের অ্যাপ স্টোর থেকে পেতে ট্যাপ করুন।</string>
     <string name="guide_pack_get_manual">ইনস্টল করা নেই। অফিস ট্যাবের অ্যাপ স্টোর থেকে ইনস্টল করে ফিরে আসুন।</string>
     <string name="guide_pack_extra">আপনার যোগ করা। %1$s</string>
@@ -517,7 +517,7 @@
     <string name="guide_perm_network_state">নেটওয়ার্ক দেখা</string>
     <string name="guide_perm_network_state_why">নেটওয়ার্ক সেটিংস ও নিয়মের জন্য, VPN বা Wi-Fi চালু আছে কি না বুঝতে</string>
     <string name="guide_perm_install">অ্যাপ ইনস্টল</string>
-    <string name="guide_perm_install_why">অফিস প্রোফাইলে অ্যাপ ক্লোন করতে আর Shelter-এর নিজের আপডেট ইনস্টল করতে</string>
+    <string name="guide_perm_install_why">অফিস প্রোফাইলে অ্যাপ কপি করতে আর Shelter-এর নিজের আপডেট ইনস্টল করতে</string>
     <string name="guide_perm_delete">অ্যাপ সরানো</string>
     <string name="guide_perm_delete_why">আপনি চাইলে অফিস প্রোফাইল থেকে অ্যাপ সরাতে</string>
     <string name="guide_perm_calendar">ক্যালেন্ডার</string>
@@ -551,5 +551,5 @@
     <string name="guide_perm_apps">অ্যাপের তালিকা</string>
     <string name="guide_perm_apps_why">কিছু ফোন (MIUI, MagicOS) এই অনুমতির আড়ালে অ্যাপের তালিকা লুকিয়ে রাখে; আপনার অ্যাপ দেখাতে Shelter-এর এটি লাগে</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">শুধু Shizuku ব্যবহার করলে: যেসব বাড়তি সুবিধার জন্য এটি লাগে, যেমন প্রম্পট ছাড়া ক্লোন করা</string>
+    <string name="guide_perm_shizuku_why">শুধু Shizuku ব্যবহার করলে: যেসব বাড়তি সুবিধার জন্য এটি লাগে, যেমন প্রম্পট ছাড়া অ্যাপ কপি করা</string>
 </resources>

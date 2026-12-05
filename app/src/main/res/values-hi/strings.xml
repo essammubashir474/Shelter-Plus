@@ -99,11 +99,11 @@
     <string name="work_profile_not_found">वर्क प्रोफ़ाइल नहीं मिली। प्रोफ़ाइल फिर से बनाने के लिए कृपया ऐप रीस्टार्ट करें।</string>
     <string name="work_profile_provision_failed">वर्क प्रोफ़ाइल नहीं बन पाई। आप Shelter रीस्टार्ट करके फिर से कोशिश कर सकते हैं।</string>
     <string name="work_mode_disabled">लगता है Shelter शुरू करते समय आपने वर्क मोड बंद कर रखा था। अगर आपने अब इसे चालू कर दिया है, तो कृपया Shelter फिर से खोलें।</string>
-    <string name="clone_success">ऐप \"%s\" क्लोन हो गया</string>
+    <string name="clone_success">ऐप \"%s\" कॉपी हो गया</string>
     <string name="uninstall_success">ऐप \"%s\" अनइंस्टॉल हो गया</string>
     <string name="freeze_success">ऐप \"%s\" फ़्रीज़ हो गया</string>
     <string name="unfreeze_success">ऐप \"%s\" अनफ़्रीज़ हो गया</string>
-    <string name="clone_fail_system_app">सिस्टम ऐप को ऐसी प्रोफ़ाइल में क्लोन नहीं किया जा सकता जिस पर Shelter का नियंत्रण नहीं है।</string>
+    <string name="clone_fail_system_app">सिस्टम ऐप को ऐसी प्रोफ़ाइल में कॉपी नहीं किया जा सकता जिस पर Shelter का नियंत्रण नहीं है।</string>
     <string name="uninstall_fail_system_app">ऐसी प्रोफ़ाइल में सिस्टम ऐप अनइंस्टॉल नहीं किए जा सकते जिस पर Shelter का नियंत्रण नहीं है।</string>
     <string name="unsupported_launcher">आपके लॉन्चर में शॉर्टकट नहीं जोड़े जा सकते। ज़्यादा जानकारी के लिए कृपया डेवलपर से संपर्क करें।</string>
     <string name="app_context_menu_title">%s का क्या करें</string>
@@ -115,17 +115,17 @@
     <string name="request_system_alert">फ़ाइल शटल ठीक से काम करे, इसके लिए Shelter को <b>दूसरे ऐप के ऊपर दिखाने</b> की अनुमति चाहिए। \"ठीक है\" दबाने के बाद दिखने वाले डायलॉग में Shelter के <b>दोनों ऐप</b> (निजी / वर्क) के लिए अनुमति चालू करें। इस अनुमति से फ़ाइल शटल की सेवाएं बैकग्राउंड में शुरू की जाती हैं।</string>
 
     <!-- MIUI -->
-    <string name="miui_cannot_clone">MIUI पर फ़िलहाल नॉन-सिस्टम ऐप को दूसरी प्रोफ़ाइल में क्लोन नहीं किया जा सकता। कृपया अपने सिस्टम का ऐप स्टोर (जैसे <b>Play Store</b>) दूसरी प्रोफ़ाइल में क्लोन करें और फिर वहां से ऐप इंस्टॉल करें।</string>
+    <string name="miui_cannot_clone">MIUI पर फ़िलहाल नॉन-सिस्टम ऐप को दूसरी प्रोफ़ाइल में कॉपी नहीं किया जा सकता। कृपया अपने सिस्टम का ऐप स्टोर (जैसे <b>Play Store</b>) दूसरी प्रोफ़ाइल में कॉपी करें और फिर वहां से ऐप इंस्टॉल करें।</string>
     <string name="continue_anyway">फिर भी जारी रखें</string>
 
     <!-- Formats -->
     <string name="settings_shizuku_clone">Shizuku से ऐप कॉपी करें</string>
-    <string name="settings_shizuku_clone_desc">सिस्टम इंस्टॉलर के बिना, इंस्टॉल किए गए ऐप को Shizuku के ज़रिए दूसरी प्रोफ़ाइल में उपलब्ध कराकर क्लोन करें। इसे तब इस्तेमाल करें जब आपके सिस्टम का इंस्टॉलर वर्क प्रोफ़ाइल के अंदर बार-बार पुष्टि या आपका पासवर्ड मांगता रहे और कभी पूरा न हो (जैसे Honor MagicOS)। इसके लिए Shizuku का चलना ज़रूरी है, और इससे ADB / Shizuku को वर्क प्रोफ़ाइल तक पहुंच मिलती है।</string>
+    <string name="settings_shizuku_clone_desc">सिस्टम इंस्टॉलर के बिना, इंस्टॉल किए गए ऐप को Shizuku के ज़रिए दूसरी प्रोफ़ाइल में उपलब्ध कराकर ऐप कॉपी करें। इसे तब इस्तेमाल करें जब आपके सिस्टम का इंस्टॉलर वर्क प्रोफ़ाइल के अंदर बार-बार पुष्टि या आपका पासवर्ड मांगता रहे और कभी पूरा न हो (जैसे Honor MagicOS)। इसके लिए Shizuku का चलना ज़रूरी है, और इससे ADB / Shizuku को वर्क प्रोफ़ाइल तक पहुंच मिलती है।</string>
     <string name="shizuku_not_running">Shelter, Shizuku तक नहीं पहुंच पा रहा। पहले Shizuku शुरू करें। अगर यह पहले से चल रहा है, तो इसे Shelter के बाद शुरू किया गया था: इससे जुड़ने के लिए Shelter रीस्टार्ट करें। आप इसकी जगह सिस्टम इंस्टॉलर भी इस्तेमाल कर सकते हैं।</string>
     <string name="shizuku_restart_shelter">Shelter रीस्टार्ट करें</string>
     <string name="shizuku_permission_denied">Shelter को Shizuku इस्तेमाल करने की अनुमति नहीं मिली।</string>
-    <string name="shizuku_cloning">Shizuku के ज़रिए \"%s\" क्लोन हो रहा है…</string>
-    <string name="shizuku_clone_failed">Shizuku के ज़रिए क्लोन नहीं हो पाया:\n\n%s</string>
+    <string name="shizuku_cloning">Shizuku के ज़रिए \"%s\" कॉपी हो रहा है…</string>
+    <string name="shizuku_clone_failed">Shizuku के ज़रिए ऐप कॉपी नहीं हो पाया:\n\n%s</string>
     <string name="shizuku_use_system_installer">सिस्टम इंस्टॉलर इस्तेमाल करें</string>
     <string name="install_failed">यह काम नहीं हो पाया: %s</string>
     <string name="settings_screenshot_sync">वर्क स्क्रीनशॉट कॉपी करें</string>
@@ -185,11 +185,11 @@
     <string name="policy_block_add_accounts">अकाउंट जोड़ना ब्लॉक करें</string>
     <string name="policy_block_add_accounts_desc">वर्क प्रोफ़ाइल में कोई अकाउंट जोड़ा या उससे हटाया नहीं जा सकता</string>
     <string name="policy_block_install_apps">ऐप इंस्टॉल करना ब्लॉक करें</string>
-    <string name="policy_block_install_apps_desc">जब तक आप इसे बंद नहीं करते, वर्क प्रोफ़ाइल में कुछ भी इंस्टॉल या क्लोन नहीं किया जा सकता</string>
+    <string name="policy_block_install_apps_desc">जब तक आप इसे बंद नहीं करते, वर्क प्रोफ़ाइल में कुछ भी इंस्टॉल या कॉपी नहीं किया जा सकता</string>
     <string name="policy_block_uninstall_apps">ऐप अनइंस्टॉल करना ब्लॉक करें</string>
     <string name="policy_block_uninstall_apps_desc">जब तक आप इसे बंद नहीं करते, वर्क प्रोफ़ाइल से कोई ऐप हटाया नहीं जा सकता</string>
     <string name="policy_block_unknown_sources">ऐप स्टोर के बाहर से इंस्टॉल ब्लॉक करें</string>
-    <string name="policy_block_unknown_sources_desc">सिस्टम इंस्टॉलर से क्लोन करना भी ब्लॉक हो जाता है। Shizuku के ज़रिए क्लोन करना चलता रहता है।</string>
+    <string name="policy_block_unknown_sources_desc">सिस्टम इंस्टॉलर से ऐप कॉपी करना भी ब्लॉक हो जाता है। Shizuku से कॉपी करना चलता रहता है।</string>
     <string name="policy_backup_service">वर्क प्रोफ़ाइल के लिए Android बैकअप</string>
     <string name="policy_backup_service_desc">ऐसी प्रोफ़ाइल में Android अपना बैकअप बंद रखता है। इसे चालू करने के बाद कुछ बैकअप होगा या नहीं, यह आपके फ़ोन की बैकअप सेवा पर निर्भर करता है।</string>
     <string name="security_set_work_lock">वर्क प्रोफ़ाइल को उसका अपना लॉक दें</string>
@@ -214,7 +214,7 @@
     <string name="network_always_on_vpn_off">बंद</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">%s, इसके बिना कोई ट्रैफ़िक नहीं</string>
-    <string name="network_no_vpn_apps">वर्क प्रोफ़ाइल में कोई VPN ऐप नहीं है। वर्क प्रोफ़ाइल का अपना VPN होता है, जो निजी वाले से अलग है। पहले अपना VPN ऐप वर्क प्रोफ़ाइल में क्लोन करें।</string>
+    <string name="network_no_vpn_apps">वर्क प्रोफ़ाइल में कोई VPN ऐप नहीं है। वर्क प्रोफ़ाइल का अपना VPN होता है, जो निजी वाले से अलग है। पहले अपना VPN ऐप वर्क प्रोफ़ाइल में कॉपी करें।</string>
     <string name="network_vpn_lockdown_question">जब भी यह VPN कनेक्ट न हो, तब वर्क ऐप का सारा ट्रैफ़िक ब्लॉक करें?</string>
     <string name="network_vpn_lockdown_yes">VPN के बिना ब्लॉक करें</string>
     <string name="network_vpn_lockdown_no">VPN के बिना अनुमति दें</string>
@@ -319,7 +319,7 @@
     <string name="unsuspend_app">फिर से चलाएं</string>
     <string name="manage_app">मैनेज करें…</string>
     <string name="move_to_work_profile">वर्क प्रोफ़ाइल में ले जाएं</string>
-    <string name="move_to_work_profile_desc">\"%s\" को वर्क प्रोफ़ाइल में क्लोन किया जाएगा, और फिर Android इसे आपकी निजी प्रोफ़ाइल से अनइंस्टॉल करने के लिए पूछेगा।\n\nसिर्फ़ ऐप जाता है। इसका डेटा नहीं ले जाया जा सकता: वर्क प्रोफ़ाइल वाली कॉपी खाली शुरू होती है, और अनइंस्टॉल करने पर निजी कॉपी का डेटा मिट जाता है।</string>
+    <string name="move_to_work_profile_desc">\"%s\" को वर्क प्रोफ़ाइल में कॉपी किया जाएगा, और फिर Android इसे आपकी निजी प्रोफ़ाइल से अनइंस्टॉल करने के लिए पूछेगा।\n\nसिर्फ़ ऐप जाता है। इसका डेटा नहीं ले जाया जा सकता: वर्क प्रोफ़ाइल वाली कॉपी खाली शुरू होती है, और अनइंस्टॉल करने पर निजी कॉपी का डेटा मिट जाता है।</string>
     <string name="next_steps_title">\"%s\" वर्क प्रोफ़ाइल में है</string>
     <string name="next_step_shortcut">होम स्क्रीन पर शॉर्टकट जोड़ें</string>
     <string name="next_step_manage">इसकी अनुमतियां और सेटिंग देखें</string>
@@ -539,7 +539,7 @@
     <string name="dashboard_sync_on">स्क्रीनशॉट सिंक: चालू।</string>
     <string name="dashboard_sync_off">स्क्रीनशॉट सिंक: बंद।</string>
     <string name="tools_whats_new">इस वर्शन में नया क्या है</string>
-    <string name="whats_new_text">Shelter Plus 2.1 में नया क्या है\n\nपहले से आसान रूप\n\n• Plus टैब पर रोज़ काम आने वाली चीज़ों के बड़े कार्ड हैं। बाकी सब ग्रुप में है, जो सिमट जाते हैं।\n• हर पेज के ऊपर एक कार्ड है, जो बताता है कि पेज किस काम का है और अभी क्या हाल है।\n• लंबे पेज सिमटे रहते हैं: पहले मुख्य सेटिंग, बाकी “इस पेज पर और” के नीचे। इसे “रंग-रूप” में बंद कर सकते हैं।\n• ऐप का नया आइकन\n\nशुरुआत में स्वागत\n\n• सेटअप के बाद Shelter Plus पूछता है कि आप क्या करना चाहते हैं: दूसरा अकाउंट, बिना भरोसे वाला ऐप, बच्चे, काम, निजता, या बस देखना। फिर आपको कदमों की एक छोटी सूची मिलती है।\n• सेटअप पहले ही हो चुका है? “सेटअप गाइड” में लक्ष्य चुनें।\n\nPlus टैब पर नया\n\n• लॉक और रोकना: वर्क ऐप जल्दी लॉक करें, या उन्हें रोकें\n• आपात स्थिति: जब आपका फ़ोन किसी और के हाथ में हो\n• कौन झांक सकता है: ऐसे ऐप ढूंढें जो आपके ऐप पर नज़र रख सकें\n• रोज़मर्रा की मदद: परिवार, संपर्क और गिग काम के लिए मदद\n• पावर टूल: शॉर्टकट, फ़ोल्डर और ऐप सेटिंग\n• सेटअप गाइड: आपकी ज़रूरत के लिए कदम\n• ऐप की देखभाल (“ऐप” में): वर्क ऐप को अपडेट, साफ़-सुथरा और बैटरी पर हल्का रखें\n\nऔर भी\n\n• हर सुविधा MacroDroid जैसे ऑटोमेशन ऐप से चलाई जा सकती है।\n• यह सब 12 और भाषाओं में\n• कई सुधार, ज़्यादा साफ़ नाम और आसान शब्द\n\nShelter Plus, Essam का बनाया Shelter है, जिसमें Honor / MagicOS के लिए सुधार हैं।</string>
+    <string name="whats_new_text">Shelter Plus 2.1 में नया क्या है\n\nपहले से आसान रूप\n\n• Plus टैब पर रोज़ काम आने वाली चीज़ों के बड़े कार्ड हैं। बाकी सब ग्रुप में है, जो सिमट जाते हैं।\n• हर पेज के ऊपर एक कार्ड है, जो बताता है कि पेज किस काम का है और अभी क्या हाल है।\n• लंबे पेज सिमटे रहते हैं: पहले मुख्य सेटिंग, बाकी “इस पेज पर और” के नीचे। इसे “रंग-रूप” में बंद कर सकते हैं।\n• ऐप का नया आइकन\n\nशुरुआत में स्वागत\n\n• सेटअप के बाद Shelter Plus पूछता है कि आप क्या करना चाहते हैं: दूसरा अकाउंट, बिना भरोसे वाला ऐप, बच्चे, काम, निजता, या बस देखना। फिर आपको कदमों की एक छोटी सूची मिलती है।\n• सेटअप पहले ही हो चुका है? “सेटअप गाइड” में लक्ष्य चुनें।\n\nPlus टैब पर नया\n\n• लॉक और रोकना: वर्क ऐप जल्दी लॉक करें, या उन्हें रोकें\n• आपात स्थिति: जब आपका फ़ोन किसी और के हाथ में हो\n• कौन झांक सकता है: ऐसे ऐप ढूंढें जो आपके ऐप पर नज़र रख सकें\n• रोज़मर्रा की मदद: परिवार, संपर्क और गिग काम के लिए मदद\n• पावर टूल: शॉर्टकट, फ़ोल्डर और ऐप सेटिंग\n• सेटअप गाइड: आपकी ज़रूरत के लिए कदम\n• ऐप की देखभाल (“ऐप” में): वर्क ऐप को अपडेट, साफ़-सुथरा और बैटरी पर हल्का रखें\n\nऔर भी\n\n• हर सुविधा MacroDroid जैसे ऑटोमेशन ऐप से चलाई जा सकती है।\n• नए पेजों का भी 12 भाषाओं में अनुवाद हो चुका है\n• कई सुधार, ज़्यादा साफ़ नाम और आसान शब्द\n\nShelter Plus, Essam का बनाया Shelter है, जिसमें Honor / MagicOS के लिए सुधार हैं।</string>
     <string name="tools_category_backup">बैकअप</string>
     <string name="tools_export">Shelter की सेटिंग एक्सपोर्ट करें</string>
     <string name="tools_export_desc">ऑटो फ़्रीज़ सूची, ग्रुप, स्विच, पाबंदियां, ऑटोमेशन और सिंक के विकल्प, एक फ़ाइल में। कोई ऐप और ऐप डेटा नहीं।</string>
@@ -616,7 +616,7 @@
     <string name="panic_confirm">इससे वर्क प्रोफ़ाइल और उसमें मौजूद सब कुछ अभी मिट जाएगा: ऐप, उनका डेटा, फ़ोटो और फ़ाइलें। इसे पहले जैसा नहीं किया जा सकता।</string>
     <string name="setup_check_title">Shelter को इस फ़ोन पर यह मिला:</string>
     <string name="setup_check_no_feature">- फ़ोन के सॉफ़्टवेयर में वर्क प्रोफ़ाइल की सुविधा है ही नहीं। कोई भी ऐप इसे नहीं जोड़ सकता।</string>
-    <string name="setup_check_other_profile">- यहां पहले से एक दूसरी प्रोफ़ाइल है: वर्क प्रोफ़ाइल, फ़ोन कंपनी के क्लोन किए ऐप (\"App twin\", \"Dual apps\"), या प्राइवेट स्पेस। Android एक ही वर्क प्रोफ़ाइल की अनुमति देता है, और कई फ़ोन अपनी ऐप क्लोनिंग के साथ इसकी अनुमति नहीं देते। वह प्रोफ़ाइल हटाएं या ऐप क्लोनिंग बंद करें, फिर दोबारा कोशिश करें।</string>
+    <string name="setup_check_other_profile">- यहां पहले से एक दूसरी प्रोफ़ाइल है: वर्क प्रोफ़ाइल, फ़ोन कंपनी की अपनी ऐप कॉपी (\"App twin\", \"Dual apps\"), या प्राइवेट स्पेस। Android एक ही वर्क प्रोफ़ाइल की अनुमति देता है, और कई फ़ोन अपनी ऐप कॉपी के साथ इसकी अनुमति नहीं देते। वह प्रोफ़ाइल हटाएं या फ़ोन की ऐप कॉपी बंद करें, फिर दोबारा कोशिश करें।</string>
     <string name="setup_check_secondary_user">- आप इस फ़ोन के एक अतिरिक्त यूज़र के तौर पर साइन इन हैं। वर्क प्रोफ़ाइल सिर्फ़ मुख्य यूज़र जोड़ सकता है।</string>
     <string name="setup_check_refused">- Android यहां वर्क प्रोफ़ाइल बनाने से मना करता है और कोई वजह नहीं बताता। हो सकता है किसी डिवाइस मैनेजमेंट ऐप या फ़ोन कंपनी ने इसे बंद किया हो।</string>
     <string name="setup_check_nothing">- ऐसा कुछ नहीं मिला जिससे इसकी वजह समझ आए। हो सकता है सेटअप रद्द हुआ हो, या फ़ोन की अपनी सेटअप स्क्रीन फ़ेल हुई हो।</string>
@@ -625,7 +625,7 @@
     <string name="vpn_helper_pick">आपका VPN ऐप</string>
     <string name="vpn_helper_already">(पहले से वर्क प्रोफ़ाइल में)</string>
     <string name="vpn_helper_none">आपकी निजी प्रोफ़ाइल में कोई VPN ऐप इंस्टॉल नहीं है। पहले वहां एक इंस्टॉल करें, या सीधे वर्क प्रोफ़ाइल में एक इंस्टॉल करें।</string>
-    <string name="vpn_helper_clone_failed">\"%s\" क्लोन नहीं हो पाया। इसे निजी टैब से क्लोन करें, फिर यहां वापस आएं।</string>
+    <string name="vpn_helper_clone_failed">\"%s\" वर्क प्रोफ़ाइल में कॉपी नहीं हो पाया। इसे निजी टैब से कॉपी करें, फिर यहां वापस आएं।</string>
     <string name="vpn_helper_next">\"%1$s\" वर्क प्रोफ़ाइल में है। दो कदम बाकी हैं:\n\n1. इसे वहां एक बार खोलें, साइन इन करें और कनेक्ट करें। यह अपनी सेटिंग वाली एक अलग कॉपी है।\n\n2. इसे हमेशा चालू रहने वाला VPN बनाएं, ताकि Android इसे खुद शुरू करे और वर्क ऐप कभी इसके बिना न चलें।</string>
     <string name="vpn_helper_open">इसे खोलें</string>
     <string name="vpn_helper_always_on">हमेशा चालू करें</string>

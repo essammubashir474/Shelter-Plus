@@ -54,7 +54,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">Henüz yok</string>
     <string name="plus_and_more">ve %1$d tane daha</string>
-    <string name="plus_no_work_apps">İş profilinde henüz uygulama yok. Önce Kişisel sekmesinden birkaç uygulama klonlayın.</string>
+    <string name="plus_no_work_apps">İş profilinde henüz uygulama yok. Önce Kişisel sekmesinden birkaç uygulama kopyalayın.</string>
     <string name="plus_work_unreachable">Shelter şu anda iş profiline ulaşamıyor. Geri dönüp bu sayfayı yeniden açın.</string>
     <string name="plus_minutes_short">%1$d dk</string>
     <string name="plus_hours_short">%1$d sa</string>
@@ -176,7 +176,7 @@
     <string name="quarantine_notifications">Bildirim yok</string>
     <string name="quarantine_switches_note">Kamera ve konumun kendi anahtarları İş profili ayarları, Gizlilik ve kısıtlamalar altındadır.</string>
     <string name="quarantine_strict">Yeni uygulamalar için sıkı başlangıç</string>
-    <string name="quarantine_strict_desc">Bundan sonra iş profiline yüklenen veya klonlanan uygulamalar kamera, mikrofon, konum ve kişiler reddedilmiş olarak başlar. Bunlara daha sonra tek tek izin verebilirsiniz.</string>
+    <string name="quarantine_strict_desc">Bundan sonra iş profiline yüklenen veya kopyalanan uygulamalar kamera, mikrofon, konum ve kişiler reddedilmiş olarak başlar. Bunlara daha sonra tek tek izin verebilirsiniz.</string>
     <string name="quarantine_lockdown">Telefon aramaları</string>
     <string name="policy_block_outgoing_calls">İş uygulamalarından giden aramaları engelle</string>
     <string name="policy_block_outgoing_calls_desc">İş uygulamaları telefon araması başlatamaz</string>
@@ -316,7 +316,7 @@
     <string name="stats_focus_minutes">Odak oturumlarında geçen dakikalar</string>
     <string name="stats_focus_sessions">Odak oturumları</string>
     <string name="stats_mode_switches">Mod değişiklikleri</string>
-    <string name="stats_clones">Klonlanan uygulamalar</string>
+    <string name="stats_clones">Kopyalanan uygulamalar</string>
     <string name="stats_limits">Dolan günlük sınırlar</string>
     <string name="stats_quarantined">Duvarın ardına alınan güvenilmez uygulamalar</string>
     <string name="stats_files">Profiller arasında gönderilen dosyalar</string>
@@ -340,7 +340,7 @@
     <string name="ach_shapeshifter">Şekil değiştiren</string>
     <string name="ach_shapeshifter_desc">10 kez mod değiştirin</string>
     <string name="ach_collector">Koleksiyoncu</string>
-    <string name="ach_collector_desc">5 uygulama klonlayın</string>
+    <string name="ach_collector_desc">5 uygulama kopyalayın</string>
     <string name="ach_quarantine">Kapı bekçisi</string>
     <string name="ach_quarantine_desc">Güvenilmez bir uygulamayı duvarın ardına alın</string>
     <string name="ach_limit">Bugünlük bu kadar</string>
@@ -374,19 +374,19 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">SMS gerekiyor mu?</string>
     <string name="clone_sms_desc">%1$s kısa mesajları okuyabiliyor. Android, iş profilindeki uygulamaların SMS okumasına asla izin vermez; bu yüzden SMS ile gelen doğrulama kodu orada kendiliğinden doldurulmaz. Kodları elle kopyalamak için \"İş uygulamaları için kodlar\" özelliğini açın (İki hesap) ya da bankacılık ve ödeme uygulamalarını kişisel profilinizde tutun.</string>
-    <string name="clone_sms_anyway">Yine de klonla</string>
+    <string name="clone_sms_anyway">Yine de kopyala</string>
     <plurals name="clone_done">
         <item quantity="one">%1$d uygulama artık iş profilinde.</item>
         <item quantity="other">%1$d uygulama artık iş profilinde.</item>
     </plurals>
-    <string name="clone_some_failed">Klonlanamadı</string>
+    <string name="clone_some_failed">Kopyalanamadı</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">İş profili, her uygulamanın kendi kopyasının bulunduğu ikinci bir alandır. Bu kopya farklı bir hesapla oturum açabilir: ikinci bir WhatsApp numarası, bir iş Instagram\'ı, ikinci bir oyun hesabı, ikinci bir sürücü hesabı.</string>
     <string name="dual_whatsapp">İkinci bir WhatsApp</string>
     <string name="dual_whatsapp_missing">Önce kişisel profilinize WhatsApp veya WhatsApp Business yükleyin</string>
     <string name="dual_step_clone">1. %1$s uygulamasını iş profiline ekleyin</string>
-    <string name="dual_step_clone_desc">Klonlamak için dokunun. Kişisel WhatsApp\'ınıza dokunulmaz.</string>
+    <string name="dual_step_clone_desc">Oraya kopyalamak için dokunun. Kişisel WhatsApp\'ınıza dokunulmaz.</string>
     <string name="dual_step_done">1. %1$s iş profilinde</string>
     <string name="dual_step_done_desc">İş sekmesinden veya iş rozetli simgesinden açın.</string>
     <string name="dual_step_verify">2. İkinci numarayı doğrulayın</string>
@@ -410,7 +410,7 @@
     <string name="dual_labels_status">İkinci kopya için adlar ve kısayollar</string>
     <string name="dual_set_all_there">Sizdekilerin hepsi zaten iş profilinde</string>
     <string name="dual_set_offer">Eklenebilir: %1$s</string>
-    <string name="dual_clone_chosen">Klonla</string>
+    <string name="dual_clone_chosen">Uygulamaları kopyala</string>
     <string name="dual_labels">İki kopyayı ayırt etme</string>
     <string name="dual_label_add">Bir iş kopyasına ad verin</string>
     <string name="dual_label_add_desc">Shelter\'da adının yanında gösterilir, örneğin \"WhatsApp (dükkan)\"</string>
@@ -545,10 +545,10 @@
     <string name="apps_new_dialog_show">Göster</string>
     <string name="apps_rebuild">İş profilini bir listeden yeniden kur</string>
     <string name="apps_rebuild_file">Bir uygulama listesi seçin</string>
-    <string name="apps_rebuild_file_desc">Shelter\'ın dışa aktardığı liste (Genel bakış, yedekleme ve yardım), Shelter Plus Switcher uygulamasının kaydettiği liste (orijinal Shelter\'dan geçiş için) veya paket adları içeren herhangi bir metin. Listede olup kişisel profilinizde yüklü olan her şey klonlanır.</string>
+    <string name="apps_rebuild_file_desc">Shelter\'ın dışa aktardığı liste (Genel bakış, yedekleme ve yardım), Shelter Plus Switcher uygulamasının kaydettiği liste (orijinal Shelter\'dan geçiş için) veya paket adları içeren herhangi bir metin. Listede olup kişisel profilinizde yüklü olan her şey iş profiline kopyalanır.</string>
     <string name="apps_rebuild_nothing">Listedeki her şey zaten iş profilinde.</string>
     <string name="apps_rebuild_missing">Bu uygulamalar listede var ama kişisel profilinizde yüklü değil. Önce onları yükleyin (ya da doğrudan iş profiline yükleyin):</string>
-    <string name="apps_rebuild_continue">Diğerlerini klonla</string>
+    <string name="apps_rebuild_continue">Diğerlerini kopyala</string>
     <string name="apps_defaults">İş profilindeki varsayılan uygulamalar</string>
     <string name="apps_default_browser">İş uygulamalarındaki bağlantılar için tarayıcı</string>
     <string name="apps_default_mail">E-posta uygulaması</string>
@@ -557,7 +557,7 @@
     <string name="apps_default_none">İş profilinde henüz bu türde bir uygulama yok.</string>
     <string name="apps_stores">İş profilindeki uygulama mağazaları</string>
     <string name="apps_store_there">Zaten iş profilinde</string>
-    <string name="apps_store_clone">Kişisel profilinizde yüklü: klonlamak için dokunun</string>
+    <string name="apps_store_clone">Kişisel profilinizde yüklü: iş profiline kopyalamak için dokunun</string>
     <string name="apps_store_get">Yüklü değil: web sitesini iş profilinin tarayıcısında açmak için dokunun</string>
     <string name="apps_install">Yükleme</string>
     <string name="apps_from_link">Bir bağlantıdan yükle</string>
@@ -646,6 +646,13 @@
     <string name="health_codes_desc">Shelter\'ın giriş kodlarını bulması için bildirim erişimi gerekir.</string>
     <string name="health_battery">Arka planda çalışma</string>
     <string name="health_battery_desc">Bu olmadan Android Shelter\'ı durdurabilir ve otomasyon gecikir.</string>
+    <string name="health_restart_ok">Yeniden başlatma gerekmiyor.</string>
+    <string name="health_usage_ok">İzin verildi: çıkınca dondurma, sınırlar, güvenilmez uygulamalar, istatistikler.</string>
+    <string name="health_listener_ok">İzin verildi: saat uyarıları ve sessize aldığınız uygulamalar için.</string>
+    <string name="health_link_ok">Bağlı, böylece saat uyarıları gelmeye devam eder.</string>
+    <string name="health_notifications_ok">İzin verildi: kodlar, saat uyarıları, güncellemeler ve raporlar için.</string>
+    <string name="health_codes_ok">İzin verildi, böylece Shelter giriş kodlarını bulabilir.</string>
+    <string name="health_battery_ok">İzin verildi, böylece Shelter durmaz ve otomasyon gecikmez.</string>
     <string name="health_errors">Son bir gündeki hatalar</string>
     <string name="health_errors_none">Yok.</string>
     <plurals name="health_errors_some">
@@ -668,22 +675,22 @@
     <string name="help_freezing">Dondurma ne yapar</string>
     <string name="help_freezing_desc">Ve duraklatmadan farkı</string>
     <string name="help_freezing_text">Dondurulmuş bir uygulama tamamen kapatılır: siz aktifleştirene kadar çalışamaz, bildirim gösteremez ve ana ekrandan kaybolur. Verileri korunur.\n\nDuraklatılmış bir uygulama simgesini korur, ancak açılamaz ve sessiz kalır.\n\nDondurma, bir uygulamanın arka planda sizi izlemesini veya pilinizi tüketmesini durdurmanın Android\'deki en güçlü yoludur.</string>
-    <string name="help_cloning">Uygulamaları klonlama</string>
+    <string name="help_cloning">Uygulamaları kopyalama</string>
     <string name="help_cloning_desc">Bir uygulamayı iş profiline koymak</string>
-    <string name="help_cloning_text">Klonlama, bir uygulamanın ikinci ve bağımsız bir kopyasını iş profiline koyar. İki kopya da tek bir kez depolanan aynı uygulamadır, ancak her birinin kendi verileri vardır ve farklı bir hesapla oturum açabilir.\n\nYükleyicisi bunu reddeden telefonlarda (bazı Honor ve Huawei telefonlar) Ayarlar\'da \"Uygulamaları Shizuku ile kopyala\" seçeneğini açın.</string>
+    <string name="help_cloning_text">Bir uygulamayı kopyalamak, onun ikinci ve bağımsız bir kopyasını iş profiline koyar. İki kopya da tek bir kez depolanan aynı uygulamadır, ancak her birinin kendi verileri vardır ve farklı bir hesapla oturum açabilir.\n\nYükleyicisi bunu reddeden telefonlarda (bazı Honor ve Huawei telefonlar) Ayarlar\'da \"Uygulamaları Shizuku ile kopyala\" seçeneğini açın.</string>
     <string name="help_guides">Rehberler</string>
     <string name="help_keyboard">İş profilinde klavye</string>
     <string name="help_keyboard_desc">İş uygulamaları kendi klavye listesini kullanır</string>
-    <string name="help_keyboard_text">Klavye uygulamasını iş profiline klonlayın, ardından: Ayarlar, Sistem, Diller ve giriş, İş profili, İş klavyesi: klavyeyi açın ve bir iş uygulamasında seçin. Shizuku varsa bir klavye uygulamasının Yönet sayfasındaki klavye yardımcısı bunu sizin yerinize yapar.</string>
+    <string name="help_keyboard_text">Klavye uygulamasını iş profiline kopyalayın, ardından: Ayarlar, Sistem, Diller ve giriş, İş profili, İş klavyesi: klavyeyi açın ve bir iş uygulamasında seçin. Shizuku varsa bir klavye uygulamasının Yönet sayfasındaki klavye yardımcısı bunu sizin yerinize yapar.</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">Nedir ve bazı özellikler neden ona ihtiyaç duyar</string>
-    <string name="help_shizuku_text">Shizuku, root gerekmeden, sizin izninizle diğer uygulamaların birkaç sistem komutu çalıştırmasını sağlayan ücretsiz bir uygulamadır. Shelter onu sistem yükleyicisi olmadan uygulama klonlamak, iş profiline APK dosyası yüklemek, iş profilinde kendine erişim izinleri vermek ve kişisel uygulamaları kapatmak için kullanır.\n\nRoot olmadan Shizuku, Wi-Fi gerektiren Kablosuz hata ayıklama üzerinden başlatılır ve her yeniden başlatmadan sonra tekrar başlatılması gerekir.</string>
+    <string name="help_shizuku_text">Shizuku, root gerekmeden, sizin izninizle diğer uygulamaların birkaç sistem komutu çalıştırmasını sağlayan ücretsiz bir uygulamadır. Shelter onu sistem yükleyicisi olmadan uygulama kopyalamak, iş profiline APK dosyası yüklemek, iş profilinde kendine erişim izinleri vermek ve kişisel uygulamaları kapatmak için kullanır.\n\nRoot olmadan Shizuku, Wi-Fi gerektiren Kablosuz hata ayıklama üzerinden başlatılır ve her yeniden başlatmadan sonra tekrar başlatılması gerekir.</string>
     <string name="help_screenshots">Profiller arasında ekran görüntüleri ve dosyalar</string>
     <string name="help_screenshots_desc">Eşitleme, paylaşma, Dosya Köprüsü</string>
     <string name="help_screenshots_text">• \"İş ekran görüntülerini kopyala\", iş uygulamalarının ekran görüntülerini galerinize ve panonuza koyar.\n• \"İş / kişisel profile gönder\" her paylaşım menüsünde görünür.\n• Dosya Köprüsü, her profilin dosyalarını diğerinin Dosyalar uygulamasında gösterir.\n• Dosyalar (Plus sekmesi); klasör eşitleme, klasör taşıma ve paylaşım menüsünde iş uygulamaları ekler.</string>
     <string name="help_switching">Orijinal Shelter\'dan geçiş</string>
     <string name="help_switching_desc">Uygulamalarınızı ve verilerinizi koruyarak geçin</string>
-    <string name="help_switching_text">Orijinal Shelter ve Shelter Plus farklı anahtarlarla imzalanmıştır; bu yüzden Android birini diğerine güncelleyemez ve bir iş profili, onu oluşturan uygulamaya aittir.\n\n1. Orijinal Shelter\'da, sunuyorsa iş uygulamalarınızın listesini dışa aktarın ya da not alın; ihtiyacınız olan dosyaları iş profilinden dışarı kopyalayın.\n2. İş profilini kaldırın (Ayarlar, Hesaplar, İş profili, Kaldır).\n3. Orijinal Shelter\'ı kaldırın ve Shelter Plus\'ı yükleyin.\n4. Shelter Plus\'ı kurun; ardından Plus sekmesi, Uygulamalar, \"İş profilini bir listeden yeniden kur\" listenizdeki her şeyi tek seferde klonlar.\n\nEski iş uygulamalarının içindeki veriler (sohbetler, oturumlar) root olmadan hiçbir uygulama tarafından taşınamaz; yeniden oturum açın veya her uygulamanın kendi yedeğini kullanın.</string>
+    <string name="help_switching_text">Orijinal Shelter ve Shelter Plus farklı anahtarlarla imzalanmıştır; bu yüzden Android birini diğerine güncelleyemez ve bir iş profili, onu oluşturan uygulamaya aittir.\n\n1. Orijinal Shelter\'da, sunuyorsa iş uygulamalarınızın listesini dışa aktarın ya da not alın; ihtiyacınız olan dosyaları iş profilinden dışarı kopyalayın.\n2. İş profilini kaldırın (Ayarlar, Hesaplar, İş profili, Kaldır).\n3. Orijinal Shelter\'ı kaldırın ve Shelter Plus\'ı yükleyin.\n4. Shelter Plus\'ı kurun; ardından Plus sekmesi, Uygulamalar, \"İş profilini bir listeden yeniden kur\" listenizdeki her uygulamayı tek seferde kopyalar.\n\nEski iş uygulamalarının içindeki veriler (sohbetler, oturumlar) root olmadan hiçbir uygulama tarafından taşınamaz; yeniden oturum açın veya her uygulamanın kendi yedeğini kullanın.</string>
     <string name="help_limits">Android\'in izin vermedikleri</string>
     <string name="help_limits_desc">Shelter\'ın yapamadıkları ve nedenleri</string>
     <string name="help_limits_text">• Birden fazla iş profili: Android yalnızca bir taneye izin verir. Modlar buna en yakın çözümdür.\n• İş profilinde SMS: Android 11 ve sonrasında asla. Kod aktarımını kullanın.\n• Bir uygulamayı verileriyle birlikte profiller arasında taşımak: root gerekir.\n• İş profilinde SD kartlar ve USB bellekler: size ait bir telefonda olmaz.\n• Sistemin iş anahtarı gibi tüm profili duraklatmak: bunun yerine her şeyi dondurma seçeneği sunulur.\n• İş uygulamaları için SMS veya USB dosya aktarımını engellemek: yalnızca şirkete ait telefonlarda.</string>
@@ -693,7 +700,7 @@
     <string name="help_tips_all">Tüm ipuçlarını oku</string>
     <string-array name="plus_tips">
         <item>Bir iş uygulamasını dondurmak için sola, açmak için sağa kaydırın.</item>
-        <item>Birkaç uygulamayı seçip hepsini birden dondurmak, klonlamak veya gruplamak için uzun basın.</item>
+        <item>Birkaç uygulamayı seçip hepsini birden dondurmak, kopyalamak veya gruplamak için uzun basın.</item>
         <item>Bir mod, uygulama setlerini topluca değiştirir: hafta içi İş, cumartesileri Hafta sonu modunu deneyin.</item>
         <item>Gerekli ama güvenmediğiniz bir uygulamayı Güvenilmez uygulamalar\'a ekleyin: kamera, mikrofon ve konum erişimini, arka planda da internetini kaybeder.</item>
         <item>İş profilindeki ikinci bir WhatsApp\'ı doğrulamak için \"Doğrulama kodlarını kopyala\" özelliğini açın.</item>
@@ -888,7 +895,7 @@
     <string name="netplus_soft_cutoff">Uygulamaların interneti kesikken de filtrelemeye devam et</string>
     <string name="netplus_soft_cutoff_desc">Bu durumda interneti kesik uygulamalar yalnızca ad sorgulamaktan alıkonur ve bu daha zayıf bir engeldir: sunuculara yine de sabit adresle, kendi şifreli DNS\'leriyle, bir iş uygulamasının kısa süre önce sorguladığı bir adla veya önceden açılmış bir bağlantı üzerinden ulaşabilirler.</string>
     <string name="look_simple">Basit görünüm</string>
-    <string name="look_simple_desc">Plus sekmesi yalnızca gündelik özellikleri gösterir. Diğer her şey yerinde kalır ve bunu kapattığınızda geri gelir.</string>
+    <string name="look_simple_desc">Uygulama listeleri yalnızca adları gösterir ve Plus sekmesindeki gruplar kapalı başlar. Hiçbir şey kaldırılmaz: her şeyi yeniden görmek için bu ayarı kapatın.</string>
     <string name="hub_show_all">Tüm özellikleri göster</string>
     <string name="hub_show_all_desc">Basit görünüm açık. Her şeyi görmek için dokunun.</string>
     <string name="api_events">Otomasyon uygulamalarına olanları bildir</string>

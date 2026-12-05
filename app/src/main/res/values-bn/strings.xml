@@ -105,11 +105,11 @@
     <string name="work_profile_not_found">অফিস প্রোফাইল পাওয়া যায়নি। প্রোফাইলটি আবার তৈরি করতে অ্যাপটি রিস্টার্ট করুন।</string>
     <string name="work_profile_provision_failed">অফিস প্রোফাইল তৈরি করা যাচ্ছে না। Shelter রিস্টার্ট করে আবার চেষ্টা করতে পারেন।</string>
     <string name="work_mode_disabled">মনে হচ্ছে Shelter চালু করার সময় অফিস মোড বন্ধ ছিল। এখন চালু করে থাকলে Shelter আবার খুলুন।</string>
-    <string name="clone_success">অ্যাপ “%s” সফলভাবে ক্লোন হয়েছে</string>
+    <string name="clone_success">অ্যাপ “%s” সফলভাবে কপি হয়েছে</string>
     <string name="uninstall_success">অ্যাপ “%s” সফলভাবে আনইনস্টল হয়েছে</string>
     <string name="freeze_success">অ্যাপ “%s” সফলভাবে ফ্রিজ হয়েছে</string>
     <string name="unfreeze_success">অ্যাপ “%s” সফলভাবে আনফ্রিজ হয়েছে</string>
-    <string name="clone_fail_system_app">Shelter যে প্রোফাইল নিয়ন্ত্রণ করে না, সেখানে সিস্টেম অ্যাপ ক্লোন করা যায় না।</string>
+    <string name="clone_fail_system_app">Shelter যে প্রোফাইল নিয়ন্ত্রণ করে না, সেখানে সিস্টেম অ্যাপ কপি করা যায় না।</string>
     <string name="uninstall_fail_system_app">Shelter যে প্রোফাইল নিয়ন্ত্রণ করে না, সেখানে সিস্টেম অ্যাপ আনইনস্টল করা যায় না।</string>
     <string name="unsupported_launcher">আপনার লঞ্চারে শর্টকাট যোগ করা যাচ্ছে না। আরও জানতে ডেভেলপারের সঙ্গে যোগাযোগ করুন।</string>
     <string name="app_context_menu_title">%s দিয়ে কী করবেন</string>
@@ -121,17 +121,17 @@
     <string name="request_system_alert">ফাইল শাটল ঠিকমতো চালাতে Shelter-এর <b>অন্য অ্যাপের ওপরে দেখানোর</b> অনুমতি দরকার। “ঠিক আছে” চাপার পর ডায়ালগে দেখানো <b>দুটি Shelter অ্যাপের দুটিতেই </b>(ব্যক্তিগত / অফিস) অনুমতি চালু করুন। এই অনুমতি দিয়ে ব্যাকগ্রাউন্ডে ফাইল শাটল পরিষেবা চালু করা হয়।</string>
 
     <!-- MIUI -->
-    <string name="miui_cannot_clone">MIUI-তে এখন অ-সিস্টেম অ্যাপ অন্য প্রোফাইলে ক্লোন করা যায় না। আপনার সিস্টেমের অ্যাপ স্টোর (যেমন <b>Play Store</b>) অন্য প্রোফাইলে ক্লোন করুন, তারপর সেখান থেকে অ্যাপ ইনস্টল করুন।</string>
+    <string name="miui_cannot_clone">MIUI-তে এখন অ-সিস্টেম অ্যাপ অন্য প্রোফাইলে কপি করা যায় না। আপনার সিস্টেমের অ্যাপ স্টোর (যেমন <b>Play Store</b>) অন্য প্রোফাইলে কপি করুন, তারপর সেখান থেকে অ্যাপ ইনস্টল করুন।</string>
     <string name="continue_anyway">তবুও চালিয়ে যান</string>
 
     <!-- Formats -->
     <string name="settings_shizuku_clone">Shizuku দিয়ে অ্যাপ কপি করুন</string>
-    <string name="settings_shizuku_clone_desc">সিস্টেম ইনস্টলার ছাড়াই, Shizuku দিয়ে ইনস্টল করা অ্যাপটিকে অন্য প্রোফাইলে উপলব্ধ করে অ্যাপ ক্লোন করুন। আপনার সিস্টেমের ইনস্টলার অফিস প্রোফাইলের ভেতরে বারবার নিশ্চিতকরণ বা পাসওয়ার্ড চাইলে এবং কখনও শেষ না হলে এটি ব্যবহার করুন (যেমন Honor MagicOS)। Shizuku চালু থাকতে হবে, এবং এটি ADB / Shizuku-কে অফিস প্রোফাইলে অ্যাক্সেস দেয়।</string>
+    <string name="settings_shizuku_clone_desc">সিস্টেম ইনস্টলার ছাড়াই, Shizuku দিয়ে ইনস্টল করা অ্যাপটিকে অন্য প্রোফাইলে উপলব্ধ করে অ্যাপ কপি করুন। আপনার সিস্টেমের ইনস্টলার অফিস প্রোফাইলের ভেতরে বারবার নিশ্চিতকরণ বা পাসওয়ার্ড চাইলে এবং কখনও শেষ না হলে এটি ব্যবহার করুন (যেমন Honor MagicOS)। Shizuku চালু থাকতে হবে, এবং এটি ADB / Shizuku-কে অফিস প্রোফাইলে অ্যাক্সেস দেয়।</string>
     <string name="shizuku_not_running">Shelter, Shizuku-র নাগাল পাচ্ছে না। আগে Shizuku চালু করুন। এটি আগে থেকেই চললে, তা Shelter-এর পরে চালু হয়েছে: সংযোগের জন্য Shelter রিস্টার্ট করুন। চাইলে সিস্টেম ইনস্টলারও ব্যবহার করতে পারেন।</string>
     <string name="shizuku_restart_shelter">Shelter রিস্টার্ট করুন</string>
     <string name="shizuku_permission_denied">Shelter-কে Shizuku ব্যবহারের অনুমতি দেওয়া হয়নি।</string>
-    <string name="shizuku_cloning">Shizuku দিয়ে “%s” ক্লোন হচ্ছে…</string>
-    <string name="shizuku_clone_failed">Shizuku দিয়ে ক্লোন ব্যর্থ হয়েছে:\n\n%s</string>
+    <string name="shizuku_cloning">Shizuku দিয়ে “%s” কপি হচ্ছে…</string>
+    <string name="shizuku_clone_failed">Shizuku দিয়ে অ্যাপটি কপি করা যায়নি:\n\n%s</string>
     <string name="shizuku_use_system_installer">সিস্টেম ইনস্টলার ব্যবহার করুন</string>
     <string name="install_failed">কাজটি ব্যর্থ হয়েছে: %s</string>
     <string name="settings_screenshot_sync">অফিসের স্ক্রিনশট কপি করুন</string>
@@ -198,11 +198,11 @@
     <string name="policy_block_add_accounts">অ্যাকাউন্ট যোগ করা বন্ধ করুন</string>
     <string name="policy_block_add_accounts_desc">অফিস প্রোফাইলে কোনো অ্যাকাউন্ট যোগ বা সেখান থেকে সরানো যাবে না</string>
     <string name="policy_block_install_apps">অ্যাপ ইনস্টল করা বন্ধ করুন</string>
-    <string name="policy_block_install_apps_desc">এটি বন্ধ না করা পর্যন্ত অফিস প্রোফাইলে কিছুই ইনস্টল বা ক্লোন করা যাবে না</string>
+    <string name="policy_block_install_apps_desc">এটি বন্ধ না করা পর্যন্ত অফিস প্রোফাইলে কিছুই ইনস্টল বা কপি করা যাবে না</string>
     <string name="policy_block_uninstall_apps">অ্যাপ আনইনস্টল করা বন্ধ করুন</string>
     <string name="policy_block_uninstall_apps_desc">এটি বন্ধ না করা পর্যন্ত অফিস প্রোফাইল থেকে কোনো অ্যাপ সরানো যাবে না</string>
     <string name="policy_block_unknown_sources">অ্যাপ স্টোরের বাইরে থেকে ইনস্টল বন্ধ করুন</string>
-    <string name="policy_block_unknown_sources_desc">সিস্টেম ইনস্টলার দিয়ে ক্লোন করাও বন্ধ হয়। Shizuku দিয়ে ক্লোন করা চলতে থাকে।</string>
+    <string name="policy_block_unknown_sources_desc">সিস্টেম ইনস্টলার দিয়ে অ্যাপ কপি করাও বন্ধ হয়। Shizuku দিয়ে কপি করা চলতে থাকে।</string>
     <string name="policy_backup_service">অফিস প্রোফাইলের জন্য Android ব্যাকআপ</string>
     <string name="policy_backup_service_desc">এমন প্রোফাইলে Android তার ব্যাকআপ বন্ধ রাখে। চালু করার পর আদৌ কিছু ব্যাকআপ হবে কি না, তা আপনার ফোনের ব্যাকআপ পরিষেবার ওপর নির্ভর করে।</string>
     <string name="policy_backup_service_desc_short">আপনার ফোনে সুবিধা থাকলে Android-কে অফিস অ্যাপ ব্যাকআপ করতে দেয়</string>
@@ -232,7 +232,7 @@
     <string name="network_always_on_vpn_off">বন্ধ</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">%s, এটি ছাড়া কোনো ট্রাফিক নয়</string>
-    <string name="network_no_vpn_apps">অফিস প্রোফাইলে কোনো VPN অ্যাপ নেই। অফিস প্রোফাইলের নিজস্ব VPN আছে, ব্যক্তিগতটি থেকে আলাদা। আগে আপনার VPN অ্যাপটি অফিস প্রোফাইলে ক্লোন করুন।</string>
+    <string name="network_no_vpn_apps">অফিস প্রোফাইলে কোনো VPN অ্যাপ নেই। অফিস প্রোফাইলের নিজস্ব VPN আছে, ব্যক্তিগতটি থেকে আলাদা। আগে আপনার VPN অ্যাপটি অফিস প্রোফাইলে কপি করুন।</string>
     <string name="network_vpn_lockdown_question">এই VPN যুক্ত না থাকলে অফিস অ্যাপের সব ট্রাফিক বন্ধ রাখবেন?</string>
     <string name="network_vpn_lockdown_yes">VPN ছাড়া বন্ধ রাখুন</string>
     <string name="network_vpn_lockdown_no">VPN ছাড়াও চলতে দিন</string>
@@ -340,7 +340,7 @@
     <string name="unsuspend_app">আবার চালু করুন</string>
     <string name="manage_app">ম্যানেজ করুন…</string>
     <string name="move_to_work_profile">অফিস প্রোফাইলে সরান</string>
-    <string name="move_to_work_profile_desc">“%s” অফিস প্রোফাইলে ক্লোন হবে, তারপর Android আপনার ব্যক্তিগত প্রোফাইল থেকে এটি আনইনস্টল করতে চাইবে।\n\nশুধু অ্যাপটি সরে। এর ডেটা সরানো যায় না: অফিস প্রোফাইলের কপি খালি অবস্থায় শুরু হয়, আর আনইনস্টলের সময় ব্যক্তিগত কপির ডেটা মুছে যায়।</string>
+    <string name="move_to_work_profile_desc">“%s” অফিস প্রোফাইলে কপি হবে, তারপর Android আপনার ব্যক্তিগত প্রোফাইল থেকে এটি আনইনস্টল করতে চাইবে।\n\nশুধু অ্যাপটি সরে। এর ডেটা সরানো যায় না: অফিস প্রোফাইলের কপি খালি অবস্থায় শুরু হয়, আর আনইনস্টলের সময় ব্যক্তিগত কপির ডেটা মুছে যায়।</string>
     <string name="next_steps_title">“%s” অফিস প্রোফাইলে আছে</string>
     <string name="next_step_shortcut">হোম স্ক্রিনে একটি শর্টকাট যোগ করুন</string>
     <string name="next_step_manage">এর অনুমতি ও সেটিংস দেখে নিন</string>
@@ -582,7 +582,7 @@
     <string name="dashboard_sync_off">স্ক্রিনশট সিঙ্ক: বন্ধ।</string>
     <string name="tools_whats_new">এই সংস্করণে নতুন কী</string>
     <string name="tools_whats_new_desc">এই সংস্করণে কী বদলেছে</string>
-    <string name="whats_new_text">Shelter Plus 2.1-এ নতুন কী\n\nআরও সহজ চেহারা\n\n• Plus ট্যাবে রোজ যা লাগে তার জন্য বড় কার্ড আছে। বাকিগুলো গ্রুপে থাকে, যেগুলো ভাঁজ করা যায়।\n• প্রতিটি পেজের ওপরে একটি কার্ড আছে, যা বলে পেজটি কী কাজের আর এখন কী অবস্থা।\n• লম্বা পেজ ভাঁজ করা থাকে: আগে মূল সেটিংস, বাকিটা “এই পেজে আরও”-তে। এটি “চেহারা ও অনুভূতি”-তে বন্ধ করা যায়।\n• অ্যাপের নতুন আইকন\n\nশুরুতে স্বাগত\n\n• সেটআপের পর Shelter Plus জানতে চায় আপনি কী করতে চান: দ্বিতীয় অ্যাকাউন্ট, অবিশ্বস্ত অ্যাপ, বাচ্চারা, কাজ, গোপনীয়তা, নাকি শুধু দেখা। তারপর আপনি কয়েকটি ধাপের ছোট তালিকা পাবেন।\n• আগেই সেটআপ করা আছে? “সেটআপ গাইড”-এ একটি লক্ষ্য বাছুন।\n\nPlus ট্যাবে নতুন\n\n• লক ও পজ: অফিস অ্যাপ আগেই লক করুন, বা পজ করুন\n• জরুরি অবস্থা: যখন আপনার ফোন অন্য কারও হাতে\n• কে ভেতরে দেখতে পায়: যেসব অ্যাপ আপনার অ্যাপে নজর রাখতে পারে, সেগুলো খুঁজুন\n• দৈনন্দিন সহায়তা: পরিবার, পরিচিতি ও গিগ কাজে সাহায্য\n• পাওয়ার টুল: শর্টকাট, ফোল্ডার ও অ্যাপ সেটিংস\n• সেটআপ গাইড: আপনার যা দরকার, তার ধাপ\n• অ্যাপের যত্ন (“অ্যাপ”-এ): অফিস অ্যাপ আপডেট, গোছানো ও ব্যাটারিতে হালকা রাখুন\n\nএছাড়াও\n\n• প্রতিটি ফিচার MacroDroid-এর মতো অটোমেশন অ্যাপ থেকে চালানো যায়।\n• এই সবকিছু আরও ১২টি ভাষায়\n• অনেক সমাধান, আরও স্পষ্ট নাম ও সহজ শব্দ\n\nShelter Plus হলো Honor / MagicOS-এর সমস্যার সমাধানসহ Shelter, তৈরি করেছেন Essam।</string>
+    <string name="whats_new_text">Shelter Plus 2.1-এ নতুন কী\n\nআরও সহজ চেহারা\n\n• Plus ট্যাবে রোজ যা লাগে তার জন্য বড় কার্ড আছে। বাকিগুলো গ্রুপে থাকে, যেগুলো ভাঁজ করা যায়।\n• প্রতিটি পেজের ওপরে একটি কার্ড আছে, যা বলে পেজটি কী কাজের আর এখন কী অবস্থা।\n• লম্বা পেজ ভাঁজ করা থাকে: আগে মূল সেটিংস, বাকিটা “এই পেজে আরও”-তে। এটি “চেহারা ও অনুভূতি”-তে বন্ধ করা যায়।\n• অ্যাপের নতুন আইকন\n\nশুরুতে স্বাগত\n\n• সেটআপের পর Shelter Plus জানতে চায় আপনি কী করতে চান: দ্বিতীয় অ্যাকাউন্ট, অবিশ্বস্ত অ্যাপ, বাচ্চারা, কাজ, গোপনীয়তা, নাকি শুধু দেখা। তারপর আপনি কয়েকটি ধাপের ছোট তালিকা পাবেন।\n• আগেই সেটআপ করা আছে? “সেটআপ গাইড”-এ একটি লক্ষ্য বাছুন।\n\nPlus ট্যাবে নতুন\n\n• লক ও পজ: অফিস অ্যাপ আগেই লক করুন, বা পজ করুন\n• জরুরি অবস্থা: যখন আপনার ফোন অন্য কারও হাতে\n• কে ভেতরে দেখতে পায়: যেসব অ্যাপ আপনার অ্যাপে নজর রাখতে পারে, সেগুলো খুঁজুন\n• দৈনন্দিন সহায়তা: পরিবার, পরিচিতি ও গিগ কাজে সাহায্য\n• পাওয়ার টুল: শর্টকাট, ফোল্ডার ও অ্যাপ সেটিংস\n• সেটআপ গাইড: আপনার যা দরকার, তার ধাপ\n• অ্যাপের যত্ন (“অ্যাপ”-এ): অফিস অ্যাপ আপডেট, গোছানো ও ব্যাটারিতে হালকা রাখুন\n\nএছাড়াও\n\n• প্রতিটি ফিচার MacroDroid-এর মতো অটোমেশন অ্যাপ থেকে চালানো যায়।\n• নতুন পেজগুলোও ১২টি ভাষায় অনুবাদ করা হয়েছে\n• অনেক সমাধান, আরও স্পষ্ট নাম ও সহজ শব্দ\n\nShelter Plus হলো Honor / MagicOS-এর সমস্যার সমাধানসহ Shelter, তৈরি করেছেন Essam।</string>
     <string name="tools_category_backup">ব্যাকআপ</string>
     <string name="tools_export">Shelter-এর সেটিংস এক্সপোর্ট করুন</string>
     <string name="tools_export_desc">অটো ফ্রিজ তালিকা, গ্রুপ, সুইচ, বিধিনিষেধ, অটোমেশন ও সিঙ্কের অপশন, একটি ফাইলে। কোনো অ্যাপ বা অ্যাপের ডেটা নয়।</string>
@@ -664,7 +664,7 @@
     <string name="panic_confirm">এতে অফিস প্রোফাইল ও এর ভেতরের সব কিছু এখনই মুছে যাবে: অ্যাপ, তাদের ডেটা, ছবি ও ফাইল। এটি আর ফেরানো যাবে না।</string>
     <string name="setup_check_title">এই ফোনে Shelter যা পেয়েছে:</string>
     <string name="setup_check_no_feature">- ফোনের সফটওয়্যারে অফিস প্রোফাইল একেবারেই নেই। কোনো অ্যাপ এটি যোগ করতে পারে না।</string>
-    <string name="setup_check_other_profile">- আগে থেকেই আরেকটি প্রোফাইল আছে: একটি অফিস প্রোফাইল, ফোন নির্মাতার ক্লোন করা অ্যাপ (“App twin”, “Dual apps”), বা একটি প্রাইভেট স্পেস। Android একটিই অফিস প্রোফাইলের অনুমতি দেয়, আর অনেক ফোন নিজেদের অ্যাপ ক্লোনিংয়ের পাশে আরেকটি অফিস প্রোফাইল থাকতে দেয় না। ওই প্রোফাইলটি সরান বা অ্যাপ ক্লোনিং বন্ধ করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="setup_check_other_profile">- আগে থেকেই আরেকটি প্রোফাইল আছে: একটি অফিস প্রোফাইল, ফোন নির্মাতার নিজস্ব অ্যাপ কপি (“App twin”, “Dual apps”), বা একটি প্রাইভেট স্পেস। Android একটিই অফিস প্রোফাইলের অনুমতি দেয়, আর অনেক ফোন নিজেদের অ্যাপ কপির পাশে আরেকটি অফিস প্রোফাইল থাকতে দেয় না। ওই প্রোফাইলটি সরান বা ফোনের অ্যাপ কপি বন্ধ করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="setup_check_secondary_user">- আপনি এই ফোনের একজন অতিরিক্ত ব্যবহারকারী হিসেবে সাইন ইন করে আছেন। শুধু প্রধান ব্যবহারকারী অফিস প্রোফাইল যোগ করতে পারেন।</string>
     <string name="setup_check_refused">- Android এখানে অফিস প্রোফাইল তৈরি করতে রাজি হচ্ছে না এবং কোনো কারণও দিচ্ছে না। কোনো ডিভাইস ম্যানেজমেন্ট অ্যাপ বা ফোন নির্মাতা হয়তো এটি বন্ধ করে রেখেছে।</string>
     <string name="setup_check_nothing">- এমন কিছু পাওয়া যায়নি যা দিয়ে এটি ব্যাখ্যা করা যায়। সেটআপ হয়তো বাতিল হয়েছে, বা ফোনের নিজস্ব সেটআপ স্ক্রিন ব্যর্থ হয়েছে।</string>
@@ -673,7 +673,7 @@
     <string name="vpn_helper_pick">আপনার VPN অ্যাপ</string>
     <string name="vpn_helper_already">(আগে থেকেই অফিস প্রোফাইলে আছে)</string>
     <string name="vpn_helper_none">আপনার ব্যক্তিগত প্রোফাইলে কোনো VPN অ্যাপ ইনস্টল করা নেই। আগে সেখানে একটি ইনস্টল করুন, অথবা সরাসরি অফিস প্রোফাইলে একটি ইনস্টল করুন।</string>
-    <string name="vpn_helper_clone_failed">“%s” ক্লোন করা যায়নি। ব্যক্তিগত ট্যাব থেকে এটি ক্লোন করুন, তারপর এখানে ফিরে আসুন।</string>
+    <string name="vpn_helper_clone_failed">“%s” অফিস প্রোফাইলে কপি করা যায়নি। ব্যক্তিগত ট্যাব থেকে এটি কপি করুন, তারপর এখানে ফিরে আসুন।</string>
     <string name="vpn_helper_next">“%1$s” অফিস প্রোফাইলে আছে। আর দুটি ধাপ বাকি:\n\n১. সেখানে একবার এটি খুলুন, সাইন ইন করে সংযোগ করুন। এটি নিজস্ব সেটিংসসহ একটি আলাদা কপি।\n\n২. এটিকে সবসময়-চালু VPN করুন, যাতে Android নিজে থেকে এটি চালু করে এবং অফিস অ্যাপ কখনও এটি ছাড়া না চলে।</string>
     <string name="vpn_helper_open">খুলুন</string>
     <string name="vpn_helper_always_on">সবসময়-চালু করুন</string>

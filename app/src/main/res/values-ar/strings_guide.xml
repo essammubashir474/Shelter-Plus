@@ -68,10 +68,10 @@
     <string name="guide_goal_strict_on_short">فُعّلت لك: التطبيقات الجديدة بلا كاميرا أو ميكروفون أو موقع</string>
     <string name="guide_goal_optional_note">هذه الخطوات لا تحتاج إلى إنجاز. اطّلع عليها متى شئت.</string>
 
-    <string name="guide_step_dual">استنسخ التطبيق في الملف الشخصي للعمل</string>
+    <string name="guide_step_dual">انسخ التطبيق إلى الملف الشخصي للعمل</string>
     <string name="guide_step_dual_desc">حسابان: WhatsApp وTelegram وتطبيقات أخرى بنقرة واحدة</string>
     <string name="guide_step_apps">ضع التطبيقات في الملف الشخصي للعمل</string>
-    <string name="guide_step_apps_desc">استنسخها من تطبيقاتك الشخصية أو ثبّتها من متجر</string>
+    <string name="guide_step_apps_desc">انسخها من تطبيقاتك الشخصية أو ثبّتها من متجر</string>
     <string name="guide_step_codes">رموز التحقق</string>
     <string name="guide_step_codes_desc">تطبيقات العمل لا تستطيع قراءة SMS: دع Shelter يعرض الرمز من رسائلك الشخصية</string>
     <string name="guide_step_codes_desc_short">يعرض Shelter رموز SMS من رسائلك الشخصية</string>
@@ -191,7 +191,7 @@
         <item quantity="many">%d إذنًا مرفوضًا</item>
         <item quantity="other">%d إذن مرفوض</item>
     </plurals>
-    <string name="guide_pack_clone">في ملفك الشخصي. انقر لاستنساخه في الملف الشخصي للعمل.</string>
+    <string name="guide_pack_clone">في ملفك الشخصي. انقر لنسخه إلى الملف الشخصي للعمل.</string>
     <string name="guide_pack_get">غير مثبّت. انقر لتنزيله من متجر تطبيقات الملف الشخصي للعمل.</string>
     <string name="guide_pack_get_manual">غير مثبّت. ثبّته من متجر التطبيقات في تبويب «العمل»، ثم عُد إلى هنا.</string>
     <string name="guide_pack_extra">أضفته أنت. %1$s</string>
@@ -583,7 +583,7 @@
     <string name="guide_perm_network_state">رؤية الشبكة</string>
     <string name="guide_perm_network_state_why">لمعرفة ما إذا كان VPN أو Wi-Fi مفعّلًا، لإعدادات الشبكة والقواعد</string>
     <string name="guide_perm_install">تثبيت التطبيقات</string>
-    <string name="guide_perm_install_why">لاستنساخ التطبيقات في الملف الشخصي للعمل وتثبيت تحديثات Shelter نفسه</string>
+    <string name="guide_perm_install_why">لنسخ التطبيقات إلى الملف الشخصي للعمل وتثبيت تحديثات Shelter نفسه</string>
     <string name="guide_perm_delete">إزالة التطبيقات</string>
     <string name="guide_perm_delete_why">لإزالة التطبيقات من الملف الشخصي للعمل عندما تطلب</string>
     <string name="guide_perm_calendar">التقويم</string>
@@ -617,7 +617,7 @@
     <string name="guide_perm_apps">قائمة التطبيقات</string>
     <string name="guide_perm_apps_why">بعض الهواتف (MIUI وMagicOS) تخفي قائمة التطبيقات خلف هذا الإذن؛ يحتاج إليه Shelter لعرض تطبيقاتك</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">فقط إن كنت تستخدم Shizuku: للإضافات التي تحتاج إليه، مثل الاستنساخ دون طلب تأكيد</string>
+    <string name="guide_perm_shizuku_why">فقط إن كنت تستخدم Shizuku: للإضافات التي تحتاج إليه، مثل نسخ التطبيقات دون طلب تأكيد</string>
     <string name="guide_lock_phone_first">يطلب Android أولًا قفل شاشة للهاتف. بعد ذلك يمكنك منح تطبيقات العمل قفلها الخاص.</string>
     <string name="guide_screen_apps_work_tab">ثم انقر على تبويب «العمل» في الأعلى.</string>
     <string name="guide_listeners_missing">لا توجد في هاتفك شاشة كهذه لتطبيقات العمل. يمكن لصفحة «الإشعارات» في Shelter طلب هذا الوصول بدلًا منها.</string>
