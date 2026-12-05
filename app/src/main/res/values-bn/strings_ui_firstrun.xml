@@ -12,6 +12,9 @@
     <string name="welcome_goal_text">আপনি কয়েকটি ধাপের ছোট তালিকা পাবেন। এটি যেকোনো সময় বদলাতে পারবেন।</string>
 
     <!-- লক্ষ্যের টাইল -->
+    <string name="welcome_notifications_title">বিজ্ঞপ্তি</string>
+    <string name="welcome_notifications">অ্যাপ ফ্রিজ হলে বা আপনাকে দরকার হলে Shelter Plus জানিয়ে দেয়। বিজ্ঞপ্তির অনুমতি দেবেন?</string>
+    <string name="welcome_notifications_allow">অনুমতি দিন</string>
     <string name="guide_goal_second_short">দ্বিতীয় অ্যাকাউন্ট</string>
     <string name="guide_goal_untrusted_short">অবিশ্বস্ত অ্যাপ</string>
     <string name="guide_goal_kids_short">বাচ্চারা</string>

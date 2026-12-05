@@ -30,9 +30,9 @@
     <string name="hub_automation_desc_short">定時凍結，或搭配 MacroDroid</string>
     <string name="hub_apps_desc_short">新增應用程式並保持更新</string>
     <string name="hub_power_desc_short">捷徑、資料夾和應用程式設定</string>
-    <string name="hub_work_settings_desc_short">兩個資料夾之間能互通什麼</string>
+    <string name="hub_work_settings_desc_short">共用、隱私、鎖定和網路</string>
     <string name="hub_guide_desc_short">依你的需求提供步驟</string>
-    <string name="hub_help_desc_short">用淺白的話說明運作方式</string>
+    <string name="hub_help_desc_short">各項功能如何運作</string>
     <string name="hub_health_desc_short">一切都正常嗎？</string>
     <string name="hub_update_desc_short">取得最新版本</string>
     <string name="hub_look_desc_short">色彩、版面和趣味小功能</string>
@@ -73,7 +73,7 @@
 
     <!-- Shelter 用語（說明與提示中的詞彙表） -->
     <string name="term_title">Shelter 用語</string>
-    <string name="term_title_desc">用淺白的話解釋工作資料夾、凍結、模式等用語</string>
+    <string name="term_title_desc">工作資料夾、凍結、模式等</string>
     <string name="term_work_profile">工作資料夾</string>
     <string name="term_work_profile_desc">工作應用程式專用的獨立空間，也就是帶有公事包標誌的應用程式。</string>
     <string name="term_freeze">凍結與解凍</string>
@@ -105,6 +105,9 @@
     <string name="look_status_calculator_on">計算機已開啟</string>
 
     <!-- 你的統計 -->
+    <plurals name="stats_status_freezes">
+        <item quantity="other">已為你凍結應用程式 %d 次</item>
+    </plurals>
     <string name="stats_status_none">還沒有任何統計</string>
 
     <!-- 健康檢查 -->

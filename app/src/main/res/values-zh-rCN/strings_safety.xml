@@ -13,7 +13,7 @@
     </plurals>
     <string name="safety_hero_back">恢复应用</string>
     <string name="safety_hero_end">结束</string>
-    <string name="safety_hero_hide">立即隐藏应用</string>
+    <string name="safety_hero_hide">隐藏应用并锁定</string>
     <string name="safety_on_since">开启于 %1$s</string>
     <string name="safety_status_deletes">会删除工作资料</string>
     <string name="safety_off">关闭</string>
@@ -31,6 +31,9 @@
     </plurals>
     <string name="safety_hidden_by">隐藏原因：%1$s（%2$s）</string>
     <string name="safety_hidden_back">恢复这些应用</string>
+    <plurals name="safety_hidden_back_desc_n">
+        <item quantity="other">重新解冻这 %1$d 个应用</item>
+    </plurals>
     <string name="safety_hidden_back_short">确认安全后，解冻被隐藏的应用</string>
     <string name="safety_hidden_back_confirm">要重新解冻这些应用吗？\n\n%1$s</string>
 
@@ -39,7 +42,7 @@
     <string name="safety_apps_title">紧急时要隐藏的应用</string>
     <string name="safety_apps_all">你的所有工作应用</string>
     <string name="safety_apps_choose">仅我选择的应用</string>
-    <string name="safety_apps_desc">边境模式、应急按钮、防盗触发条件、胁迫码和维修模式都会冻结这些应用。已冻结的应用会从桌面上消失，在解冻前无法运行。你正在使用的键盘永远不会被冻结。</string>
+    <string name="safety_apps_desc">边境模式、应急按钮、防盗触发条件、紧急代码和维修模式都会冻结这些应用。已冻结的应用会从桌面上消失，在解冻前无法运行。你正在使用的键盘永远不会被冻结。</string>
 
     <!-- 边境与抗议模式 -->
     <string name="safety_border">边境与抗议模式</string>
@@ -57,7 +60,7 @@
 
     <!-- 应急按钮 -->
     <string name="safety_panic">应急按钮</string>
-    <string name="safety_panic_now">立即隐藏应用并锁定</string>
+    <string name="safety_panic_now">隐藏应用并锁定</string>
     <string name="safety_panic_now_desc">与其他应用发出的应急信号效果相同</string>
     <string name="safety_panic_now_desc_short">冻结紧急列表中的应用，并锁定工作应用</string>
     <string name="safety_panic_now_confirm">冻结紧急列表中的应用并锁定工作应用吗？你可以在这个页面恢复它们。</string>
@@ -86,9 +89,12 @@
     <string name="safety_wipe_title">删除工作资料？</string>
     <string name="safety_wipe_yes">是，全部删除</string>
     <string name="safety_wipe_panic_confirm">已连接的应急应用发出信号时，工作资料及其中的所有内容（应用、应用数据、照片和文件）都会被立即删除，不会再次询问。此操作无法撤销。</string>
-    <string name="safety_wipe_duress_confirm">输入胁迫码时，工作资料及其中的所有内容（应用、应用数据、照片和文件）都会被立即删除，不会再次询问。此操作无法撤销。</string>
+    <string name="safety_wipe_duress_confirm">输入紧急代码时，工作资料及其中的所有内容（应用、应用数据、照片和文件）都会被立即删除，不会再次询问。此操作无法撤销。</string>
 
     <!-- 被盗与被扣押 -->
+    <plurals name="safety_wipe_deadman_confirm_n">
+        <item quantity="other">如果手机连续 %1$d 天没有解锁，工作资料及其中的所有内容都会被删除。Shelter 会提前一天提醒你。此操作无法撤销。</item>
+    </plurals>
     <string name="safety_theft">被盗与被扣押</string>
     <string name="safety_theft_intro">手机锁定时，Shelter 会留意手机落入他人之手的迹象。一旦发现，它会隐藏紧急列表中的应用并锁定工作资料，在你下次解锁后告诉你。</string>
     <string name="safety_theft_sim">SIM 卡被拔出</string>
@@ -99,18 +105,24 @@
     <string name="safety_theft_usb_desc">用 USB 线连接电脑或读取设备。插墙上的充电器不算。</string>
     <string name="safety_theft_usb_desc_short">用数据线连接电脑。插墙上的充电器不算。</string>
     <string name="safety_theft_unlocks">解锁错误次数过多</string>
+    <plurals name="safety_theft_after_tries">
+        <item quantity="other">输错 %1$d 次后</item>
+    </plurals>
     <string name="safety_theft_desc">除解锁错误外，只在锁屏显示时生效。解锁错误按连续次数计算：中间成功解锁一次，或一小时内没有错误尝试，都会重新计数。监听需要工作资料中的 Shelter 后台助手（它会在那里显示一条通知）。在会为了省电关闭应用的手机上，请允许 Shelter 在后台运行。</string>
     <string name="safety_reason_sim">SIM 卡被拔出</string>
     <string name="safety_reason_airplane">锁定时开启了飞行模式</string>
     <string name="safety_reason_usb">锁定时连接了电脑</string>
     <string name="safety_reason_unlocks">解锁错误次数过多</string>
     <string name="safety_reason_deadman">多天未解锁</string>
-    <string name="safety_reason_duress">输入了胁迫码</string>
+    <string name="safety_reason_duress">输入了紧急代码</string>
     <string name="safety_reason_panic">按下了应急按钮</string>
     <string name="safety_reason_panicapp">收到应急应用的信号</string>
     <string name="safety_reaction_notice_title">Shelter 隐藏了你的工作应用</string>
 
     <!-- 入侵警报 -->
+    <plurals name="safety_reaction_notice_text_n">
+        <item quantity="other">原因：%1$s（%2$s）。已冻结 %3$d 个应用，并锁定了工作资料。请在 Shelter Plus →「紧急情况」中恢复它们。</item>
+    </plurals>
     <string name="safety_intruder">入侵警报</string>
     <string name="safety_intruder_on">记录失败的尝试</string>
     <string name="safety_intruder_on_desc">错误的解锁、Shelter 锁不认识的指纹，以及猜测计算器暗码的尝试。下次解锁后你会收到提醒。</string>
@@ -123,33 +135,36 @@
     <string name="safety_intruder_src_lock">Shelter 锁：不认识的指纹或面容</string>
     <string name="safety_intruder_src_calc">计算器：错误的暗码</string>
     <string name="safety_intruder_src_unlock">错误的 PIN 码、图案或密码（手机或工作资料）</string>
+    <plurals name="safety_intruder_times_n">
+        <item quantity="other">（%1$d 次）</item>
+    </plurals>
     <string name="safety_intruder_desc">Shelter 不会拍照。如果你需要照片，可以让有相机权限的自动化应用响应 Shelter 的「intruder」事件（见自动化指南）。</string>
     <string name="safety_intruder_notice_title">有人试图进入</string>
     <string name="safety_intruder_notice_work">错误的解锁尝试：%1$d 次，最近一次在 %2$s。请查看 Shelter Plus →「紧急情况」。</string>
     <string name="safety_intruder_notice_main">打开 Shelter 的失败尝试：%1$d 次，最近一次在 %2$s。</string>
 
     <!-- 胁迫码 -->
-    <string name="safety_duress">胁迫码</string>
+    <string name="safety_duress">紧急代码</string>
     <string name="safety_duress_calc_first">请先设置计算器伪装</string>
     <string name="safety_duress_calc_first_short">请先设置计算器</string>
-    <string name="safety_duress_calc_first_desc">胁迫码在计算器中使用（「外观与体验」→「伪装」）</string>
-    <string name="safety_duress_code">胁迫码</string>
+    <string name="safety_duress_calc_first_desc">紧急代码在计算器中使用（「外观与体验」→「伪装」）</string>
+    <string name="safety_duress_code">紧急代码</string>
     <string name="safety_duress_code_set">已设置。点按即可更改或移除。</string>
     <string name="safety_duress_code_set_short">已设置</string>
     <string name="safety_duress_code_unset">未设置</string>
     <string name="safety_duress_change">更改</string>
     <string name="safety_duress_remove">移除</string>
-    <string name="safety_duress_remove_title">移除胁迫码？</string>
+    <string name="safety_duress_remove_title">移除紧急代码？</string>
     <string name="safety_duress_remove_text">在计算器中输入它将不再隐藏你的应用。</string>
     <string name="safety_duress_status_calc">需要计算器伪装</string>
     <string name="safety_duress_link">计算器伪装</string>
-    <string name="safety_duress_link_desc">在这里设置计算器和它的暗码</string>
+    <string name="safety_duress_link_desc">设置计算器和它的暗码</string>
     <string name="safety_duress_hint">3 到 15 位数字，不能是暗码</string>
     <string name="safety_duress_does">输入后</string>
-    <string name="safety_duress_desc">如果有人逼你打开计算器，输入胁迫码和「=」，而不是真正的暗码。计算器只会显示这个数字，后台则会隐藏应用并锁定工作资料（如果你这样选择，则会删除）。如果工作资料与手机共用锁屏，锁定它会关闭整个屏幕，所以会改为在下次屏幕关闭时锁定。它只在 Shelter 的计算器中有效：手机自己的锁屏从不告诉应用输入了什么。</string>
+    <string name="safety_duress_desc">如果有人逼你打开计算器，输入紧急代码和「=」，而不是真正的暗码。计算器只会显示这个数字，后台则会隐藏应用并锁定工作资料（如果你这样选择，则会删除）。如果工作资料与手机共用锁屏，锁定它会关闭整个屏幕，所以会改为在下次屏幕关闭时锁定。它只在 Shelter 的计算器中有效：手机自己的锁屏从不告诉应用输入了什么。</string>
     <string name="safety_duress_needs_calculator">请先设置计算器自己的暗码（Shelter Plus →「外观与体验」→「伪装」）。</string>
-    <string name="safety_duress_short">胁迫码必须是 3 到 15 位数字。</string>
-    <string name="safety_duress_same">胁迫码不能与计算器的暗码相同。</string>
+    <string name="safety_duress_short">紧急代码必须是 3 到 15 位数字。</string>
+    <string name="safety_duress_same">紧急代码不能与计算器的暗码相同。</string>
 
     <!-- 维修模式 -->
     <string name="safety_repair">维修模式</string>
@@ -213,11 +228,14 @@
     <string name="safety_travel_pack_replaces">这会替换打包于 %1$s 的文件。如果它是你已删除的工作资料的唯一记录，请先另存一份（或先用它重建）。</string>
     <string name="safety_travel_exists">已经有一个打包文件（打包于 %1$s）。再次打包会替换它：发送 replace=true 即可。</string>
     <string name="safety_travel_pack_go">选择密码短语</string>
+    <plurals name="safety_travel_packed_done_n">
+        <item quantity="other">已打包：%1$d 个应用和 Shelter 的设置。\n\n下一步：把需要的文件复制出来，然后删除工作资料。</item>
+    </plurals>
     <string name="safety_travel_save_copy">另存一份</string>
     <string name="safety_travel_saved">已另存</string>
     <string name="safety_travel_delete_profile">删除工作资料</string>
     <string name="safety_travel_delete_profile_desc">打开 Shelter 自己的两步删除，它会先提议把文件复制出来</string>
-    <string name="safety_travel_delete_profile_desc_short">Shelter 自己的删除流程，会先提议复制出文件</string>
+    <string name="safety_travel_delete_profile_desc_short">删除所有工作应用。你可以先把文件复制出来</string>
     <string name="safety_travel_unpack">旅行后重建</string>
     <string name="safety_travel_unpack_desc">重新设置工作资料后：恢复应用、设置，以及需要登录的账号列表</string>
     <string name="safety_travel_unpack_desc_short">应用、设置，以及需要重新登录的账号列表</string>
@@ -244,7 +262,7 @@
 
     <!-- 如果我多天未解锁 -->
     <string name="safety_deadman">如果我多天未解锁</string>
-    <string name="safety_deadman_days">如果手机未解锁的时间达到</string>
+    <string name="safety_deadman_days">未解锁的天数</string>
     <string name="safety_deadman_then">就</string>
     <string name="safety_deadman_desc">解锁手机或打开这个页面都会重新计数。Shelter 会提前一天提醒，并且提醒显示满半天后才会执行。需要工作资料中的 Shelter 后台助手。重启后，工作资料会一直保持加密直到解锁，所以在此期间它是安全的。</string>
     <string name="safety_deadman_warning_title">请尽快解锁手机</string>
@@ -252,8 +270,8 @@
     <string name="safety_deadman_warning_wipe">你的手机很久没有解锁了。请在一天内解锁，否则 Shelter 会删除工作资料（在 Shelter 的「紧急情况」页面中设置）。</string>
 
     <!-- 显示的管理者名称 -->
-    <string name="safety_cover">显示的管理者名称</string>
-    <string name="safety_cover_name">组织名称</string>
+    <string name="safety_cover">公司名称</string>
+    <string name="safety_cover_name">Android 显示的公司名称</string>
     <string name="safety_cover_none">无</string>
     <string name="safety_cover_hint">例如：北风物流</string>
     <string name="safety_cover_desc">Android 会把这个名称显示为工作资料的管理者（在设置中显示为「由…管理」），让它看起来像普通的工作资料。留空即可移除。</string>

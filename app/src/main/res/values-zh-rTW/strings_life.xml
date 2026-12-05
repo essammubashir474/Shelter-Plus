@@ -54,6 +54,15 @@
     </plurals>
     <string name="life_busy_permission">Shelter 只會讀取你個人日曆活動的開始和結束時間（絕不讀取標題、地點或參與者），以便在工作資料夾中顯示為「忙碌」。Android 會請你允許存取日曆。</string>
     <string name="life_busy_options">要複製的內容</string>
+    <plurals name="life_busy_options_desc_n">
+        <item quantity="other">未來 %1$d 天，不含全天活動</item>
+    </plurals>
+    <plurals name="life_busy_options_all_day_n">
+        <item quantity="other">未來 %1$d 天，包含全天活動</item>
+    </plurals>
+    <plurals name="life_busy_days_n">
+        <item quantity="other">未來 %1$d 天</item>
+    </plurals>
     <string name="life_busy_all_day_on">包含全天活動</string>
     <string name="life_busy_all_day_off">不含全天活動</string>
     <string name="life_busy_auto">保持最新</string>
@@ -81,7 +90,7 @@
     <string name="life_qs_some_refused">部分項目沒有傳送：Shelter 只會傳送分享的應用程式自己交出的檔案。</string>
 
     <!-- 雙號碼 -->
-    <string name="life_two">雙號碼、銀行與 UPI 應用程式</string>
+    <string name="life_two">第二個號碼與銀行應用程式</string>
     <string name="life_two_open">應用程式的第二個帳號</string>
     <string name="life_two_open_desc">第二個 WhatsApp、簡訊驗證碼、第二個號碼，以及會檢查 SIM 的銀行應用程式</string>
     <string name="life_number">第二個號碼</string>
@@ -90,10 +99,12 @@
     <string name="life_number_text">Android 會把 SIM 卡的電話和簡訊留在個人資料夾。工作資料夾無法擁有自己的號碼，所以第二個帳號（WhatsApp、Telegram、Signal）需要從別處取得第二個號碼：\n\n1. 第二張 SIM 卡或 eSIM。大多數手機可以使用兩張。用那個號碼註冊第二個帳號：驗證碼會傳到個人的「訊息」應用程式，再用 Shelter 的驗證碼轉送功能（「雙帳號」頁面上的「工作應用程式的驗證碼」）複製到工作應用程式中。\n\n2. 安裝在工作資料夾中的通話應用程式所提供的號碼（你所在地區可用的網路電話號碼服務）。它透過網路接收來電和簡訊，所以在工作資料夾中也能用。有些通訊應用程式不接受這類號碼。\n\n3. 市話或你仍擁有的舊號碼：應用程式註冊時，選擇「打電話給我」而不是簡訊。\n\nWhatsApp Business 也可以使用市話。請讓號碼保持有效：下一個拿到這個號碼的人可能會接管你的帳號。</string>
 
     <!-- SIM 綁定 -->
-    <string name="life_sim">會檢查 SIM 的銀行與 UPI 應用程式</string>
-    <string name="life_sim_intro">許多 UPI、電子錢包和銀行應用程式會從手機傳送簡訊，把你的帳號綁定到 SIM 卡。在工作資料夾中，這則簡訊常常無法傳送，導致設定失敗。</string>
+    <string name="life_sim">會檢查 SIM 卡的銀行與支付應用程式</string>
+    <string name="life_sim_intro">許多銀行、電子錢包和支付應用程式（例如印度的 UPI 應用程式）會從手機傳送簡訊，把你的帳號綁定到 SIM 卡。在工作資料夾中，這則簡訊常常無法傳送，導致設定失敗。</string>
     <string name="life_sim_blocked">這支手機完全不允許工作資料夾傳送簡訊。請把這些應用程式留在個人資料夾。</string>
     <string name="life_sim_none">工作資料夾中沒有應用程式要求傳送簡訊。</string>
+    <string name="life_sim_no_banks">工作資料夾中沒有會檢查 SIM 卡的銀行應用程式</string>
+    <string name="life_sim_others">其他可以傳送簡訊的應用程式</string>
     <string name="life_sim_links">從個人的「訊息」應用程式傳送它們的簡訊</string>
     <string name="life_sim_links_desc">工作應用程式中的簡訊、電話、地圖和電子郵件連結會在個人應用程式中開啟。請「訊息」應用程式代為傳送驗證簡訊的應用程式就能正常運作：你在個人的「訊息」應用程式中按下傳送，簡訊就會從 SIM 卡送出。</string>
     <string name="life_sim_known">透過簡訊將你的帳號綁定到 SIM</string>
@@ -114,11 +125,11 @@
     <!-- 司機設定 -->
     <string name="life_driver">零工：司機設定</string>
     <string name="life_driver_intro">叫車和外送應用程式必須持續執行、知道你的位置，而且要大聲響鈴。輕觸應用程式，查看哪些因素可能讓它收不到派單。</string>
-    <string name="life_driver_none">工作資料夾中還沒有司機或外送應用程式。請用「新增司機應用程式」加入你的應用程式。</string>
+    <string name="life_driver_none">工作資料夾中還沒有司機或外送應用程式。</string>
     <string name="life_driver_check_desc">檢查哪些因素可能擋住它的叫車和訂單請求</string>
     <string name="life_driver_add">新增司機應用程式</string>
     <string name="life_driver_add_desc">任何你用來接單的工作應用程式</string>
-    <string name="life_driver_warning">有些平台會封鎖在克隆或第二個副本中執行的帳號，或在兩支手機上使用的同一個帳號。每個帳號只在一個地方使用，依賴第二個副本之前，請先閱讀平台的規定。</string>
+    <string name="life_driver_warning">有些應用程式會封鎖在兩個地方使用的帳號。每個帳號只在一個地方使用。</string>
     <string name="life_driver_awake">未凍結或暫停</string>
     <string name="life_driver_asleep">已凍結或暫停：無法接收任何內容</string>
     <string name="life_driver_no_autofreeze">永遠不會被 Shelter 的自動化凍結</string>
@@ -223,6 +234,9 @@
     <string name="life_more_tap">輕觸即可要求更多時間。</string>
     <string name="life_more_tap_page">輕觸即可給予更多時間。</string>
     <string name="life_more_title">給 %1$s 更多時間</string>
+    <plurals name="life_more_minutes_n">
+        <item quantity="other">再多 %1$d 分鐘</item>
+    </plurals>
     <plurals name="life_more_opens">
         <item quantity="other">多 %1$d 次</item>
     </plurals>
@@ -242,7 +256,7 @@
     <string name="life_opens_today">今天 %1$d / %2$d</string>
     <string name="life_opens_none_left">今天的開啟次數已用完。</string>
     <string name="life_opens_add">新增開啟次數限制</string>
-    <string name="life_opens_add_desc">以每天的開啟次數來限制應用程式，而不是以分鐘計算</string>
+    <string name="life_opens_add_desc">讓應用程式每天只能開啟幾次</string>
     <string name="life_opens_for">%1$s 的每日開啟次數</string>
     <string name="life_opens_remove">不限開啟次數</string>
     <string name="life_opens_desc">一分鐘內回到應用程式算同一次。超過次數後，應用程式會暫停到午夜。和每日限制一樣，需要使用狀況存取權。</string>
@@ -256,8 +270,8 @@
     <!-- 個人應用程式 -->
     <string name="life_p">個人應用程式（搭配 Shizuku）</string>
     <string name="life_p_desc">為工作資料夾以外的應用程式設定每日限制和就寢時間。Shelter 透過 Shizuku 暫停它們，方式和系統內建的應用程式計時器相同。已暫停的應用程式也要透過 Shizuku 恢復：如果 Shizuku 停止了（例如重新啟動後），它們會一直暫停，直到 Shizuku 再次執行。</string>
-    <string name="life_p_shizuku_missing">Shizuku 未執行</string>
-    <string name="life_p_shizuku_missing_desc">暫停個人應用程式時需要</string>
+    <string name="life_p_shizuku_missing">開啟 Shizuku 應用程式</string>
+    <string name="life_p_shizuku_missing_desc">Shelter 需要它來暫停個人應用程式</string>
     <string name="life_p_shizuku_text">Shelter 管理工作資料夾，但無權管理個人應用程式。免費應用程式 Shizuku 可以把暫停它們的權限借給 Shelter。請安裝 Shizuku 並啟動它（透過「無線偵錯」或電腦），然後回到這裡。</string>
     <string name="life_p_shizuku_allow">允許 Shelter 使用 Shizuku</string>
     <string name="life_p_shizuku_allow_desc">Shizuku 只會詢問你一次</string>
@@ -333,8 +347,8 @@
         <item quantity="other">已複製 %d 位聯絡人</item>
     </plurals>
     <string name="life_contacts_status_none">讓第二個 WhatsApp 只看到你挑選的人</string>
-    <string name="life_busy_status">在工作日曆中顯示你在忙</string>
-    <string name="life_qs_status">從工作應用程式用 Quick Share 傳檔</string>
+    <string name="life_busy_status">別人能看到你什麼時候在忙</string>
+    <string name="life_qs_status">將檔案傳送到附近的手機</string>
     <plurals name="life_driver_status_n">
         <item quantity="other">%d 個司機應用程式</item>
     </plurals>
@@ -345,7 +359,7 @@
     <string name="life_assisted_status">更安全的銀行應用程式空間</string>
     <string name="life_room_status">如果你的工作需要工作資料夾</string>
 
-    <string name="life_two_open_desc_short">第二個 WhatsApp、簡訊驗證碼、第二個號碼</string>
+    <string name="life_two_open_desc_short">另一個 WhatsApp、簡訊驗證碼、額外的號碼</string>
     <string name="life_contacts_auto_desc_short">開啟 Shelter 時複製變更，每天最多兩次</string>
     <string name="life_contacts_remove_desc_short">刪除副本，個人聯絡人不受影響</string>
     <string name="life_busy_auto_desc_short">開啟 Shelter 時複製變更，每天最多兩次</string>

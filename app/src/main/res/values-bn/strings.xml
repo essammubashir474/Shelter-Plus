@@ -7,20 +7,20 @@
     <string name="payment_stub_description">পেমেন্ট পরিষেবার স্টাব (ব্যবহার করবেন না)</string>
 
     <!-- Setup Wizard -->
-    <string name="setup_wizard_welcome">Shelter-এ স্বাগতম</string>
-    <string name="setup_wizard_welcome_text">Shelter এমন একটি অ্যাপ, যা অন্য অ্যাপগুলোকে একটি আলাদা প্রোফাইলে চালাতে সাহায্য করে। এর জন্য এটি Android-এর <b>অফিস প্রোফাইল</b> ফিচার ব্যবহার করে।\n\n“পরবর্তী”-তে ক্লিক করুন, আমরা আপনাকে Shelter সম্পর্কে আরও তথ্য দেব এবং সেটআপের ধাপগুলো দেখিয়ে দেব।\n\nপরের সব পেজ মন দিয়ে পড়ার পরামর্শ দিচ্ছি।</string>
-    <string name="setup_wizard_permissions">অনুমতি নিয়ে দুটি কথা</string>
-    <string name="setup_wizard_permissions_text">ডিফল্টভাবে Shelter আলাদা করে কোনো অনুমতি চাইবে না। তবে সেটআপ শুরু করলে Shelter একটি অফিস প্রোফাইল তৈরি করার চেষ্টা করবে এবং সেই প্রোফাইলের <b>প্রোফাইল ম্যানেজার</b> হবে।\n\nএতে প্রোফাইলের ভেতরে Shelter অনেক অনুমতি পাবে, প্রায় ডিভাইস অ্যাডমিনের মতো, তবে শুধু ওই প্রোফাইলের মধ্যে। Shelter-এর বেশিরভাগ কাজের জন্য প্রোফাইল ম্যানেজার হওয়া জরুরি।\n\nShelter-এর কিছু উন্নত ফিচারের জন্য অফিস প্রোফাইলের <b>বাইরে</b> আরও অনুমতি লাগতে পারে। দরকার হলে, সংশ্লিষ্ট ফিচার চালু করার সময় Shelter আলাদাভাবে সেই অনুমতিগুলো চাইবে।</string>
-    <string name="setup_wizard_compatibility">সামঞ্জস্য</string>
-    <string name="setup_wizard_compatibility_text">Shelter তৈরি ও পরীক্ষা করা হয় AOSP-এর মতো Android সংস্করণে। এর মধ্যে আছে AOSP (Android Open Source Project), Google Android (Pixel ফোনে) এবং LineageOS-এর মতো <b>AOSP-ভিত্তিক বেশিরভাগ ওপেন-সোর্স কাস্টম ROM</b>। আপনার ফোনে ওপরের কোনো একটি চললে, অভিনন্দন! Shelter সম্ভবত আপনার ডিভাইসে ঠিকঠাক কাজ করবে।\n\nকিছু ফোন নির্মাতা Android-এর কোডে খুব বেশি পরিবর্তন আনে, যার ফলে বিরোধ, অসামঞ্জস্য ও অপ্রত্যাশিত আচরণ দেখা দেয়। কিছু কাস্টম ROM-ও এমন পরিবর্তন আনতে পারে, তবে ফোন নির্মাতাদের তুলনায় তা সাধারণত কম ঘটে।\n\nShelter শুধু সিস্টেমের দেওয়া অফিস প্রোফাইল ফিচারের একটি ইন্টারফেস। সিস্টেমের ফিচারটি নষ্ট বা অস্বাভাবিক হলে <b>Shelter নিজে থেকে জাদুর মতো সমস্যাটি মেটাতে পারবে না</b>। আপনি যদি নির্মাতার বদলানো এমন কোনো Android সংস্করণ ব্যবহার করেন, যা অফিস প্রোফাইল নষ্ট করে বলে জানা আছে, তাহলে <b>আপনাকে সতর্ক করা হলো</b>। তবুও এগোতে পারেন, কিন্তু এই অবস্থায় Shelter ঠিকমতো চলবে, তার কোনো নিশ্চয়তা নেই।</string>
-    <string name="setup_wizard_ready">প্রস্তুত?</string>
-    <string name="setup_wizard_ready_text">এখন আমরা আপনার জন্য Shelter সেট আপ করতে প্রস্তুত। আপনার ডিভাইসে Android 7 বা তার আগের সংস্করণ চললে, আগে নিশ্চিত করুন যে ডিভাইসটি “বিরক্ত করবে না” মোডে <b>নেই</b>, কারণ সেটআপ শেষ করতে পরে আপনাকে <b>একটি বিজ্ঞপ্তিতে ক্লিক করতে হবে</b>।\n\nপ্রস্তুত হলে সেটআপ শুরু করতে “পরবর্তী”-তে ক্লিক করুন।</string>
+    <string name="setup_wizard_welcome">Shelter Plus-এ স্বাগতম</string>
+    <string name="setup_wizard_welcome_text">Shelter Plus আপনার ফোনে একটি আলাদা অফিস প্রোফাইল তৈরি করে। সেখানে কপি করা অ্যাপ আপনার নিজের অ্যাপ থেকে আলাদা চলে। যখন খুশি সেগুলো বন্ধ করতে পারেন।\n\nপরের পেজগুলো বলবে কী হবে। তারপর Shelter Plus আপনার জন্য অফিস প্রোফাইল সেট আপ করবে।</string>
+    <string name="setup_wizard_permissions">Shelter Plus কী করতে পারে</string>
+    <string name="setup_wizard_permissions_text">Shelter Plus অফিস প্রোফাইলের ম্যানেজার হয়। অফিস প্রোফাইলের ভেতরে এটি অ্যাপ ইনস্টল, ফ্রিজ ও সেট আপ করতে পারে।\n\nআপনার নিজের অ্যাপের ওপর এটি বাড়তি কোনো অধিকার পায় না। কয়েকটি বাড়তি ফিচারের জন্য আরও অনুমতি লাগে। আপনি সেই ফিচার চালু করলে Shelter Plus প্রতিটির জন্য অনুমতি চায়।</string>
+    <string name="setup_wizard_compatibility">এটি কি আমার ফোনে চলবে?</string>
+    <string name="setup_wizard_compatibility_text">Shelter Plus Android-এর ভেতরে থাকা অফিস প্রোফাইল ব্যবহার করে। যেসব ফোনে Android যেমন আছে তেমনই থাকে, যেমন Pixel ফোন, সেগুলোতে এটি সবচেয়ে ভালো চলে।\n\nকিছু ফোন নির্মাতা Android বদলে দেয়। তখন কিছু জিনিস কাজ না-ও করতে পারে, আর Shelter Plus তা ঠিক করতে পারে না। কিছু কাজ না করলে দয়া করে আমাদের জানান।</string>
+    <string name="setup_wizard_ready">শুরু করতে প্রস্তুত</string>
+    <string name="setup_wizard_ready_text">Shelter Plus এখন অফিস প্রোফাইল তৈরি করবে। এতে এক মিনিট লাগতে পারে।\n\nAndroid 7-এ আগে “বিরক্ত করবে না” বন্ধ করুন। শেষে আপনাকে একটি বিজ্ঞপ্তিতে ট্যাপ করতে হবে।\n\nশুরু করতে “পরবর্তী”-তে ট্যাপ করুন।</string>
     <string name="setup_wizard_please_wait">একটু অপেক্ষা করুন…</string>
-    <string name="setup_wizard_please_wait_text">আমরা আপনার ডিভাইসে অফিস প্রোফাইল চালু করে Shelter সেট আপ করার চেষ্টা করছি।</string>
-    <string name="setup_wizard_failed">সেটআপ ব্যর্থ হয়েছে</string>
-    <string name="setup_wizard_failed_text">দুঃখিত, আমরা আপনার জন্য Shelter সেট আপ করতে পারিনি।\n\nআপনার ডিভাইসে আগে থেকেই কোনো অফিস প্রোফাইল থাকলে (Shelter-এর আগের ইনস্টল বা অন্য কোনো অ্যাপ থেকে), Shelter এগোনোর আগে সেটি সেটিংস -> অ্যাকাউন্ট থেকে সরাতে হবে।\n\nতা না হলে, আর আপনি নিজে সেটআপ বাতিল না করে থাকলে, ব্যর্থতার সবচেয়ে সাধারণ কারণ হলো খুব বেশি বদলানো সিস্টেম, অথবা Shelter ও অন্য কোনো অফিস প্রোফাইল ম্যানেজারের মধ্যে বিরোধ। দুর্ভাগ্যবশত, এ নিয়ে আমাদের তেমন কিছু করার নেই।\n\nবেরিয়ে যেতে “পরবর্তী”-তে ক্লিক করুন।</string>
-    <string name="setup_wizard_action_required">আপনার পদক্ষেপ দরকার</string>
-    <string name="setup_wizard_action_required_text">এখন আপনি Shelter-এর একটি বিজ্ঞপ্তি দেখতে পাওয়ার কথা। সেটআপ শেষ করতে <b>দয়া করে সেই বিজ্ঞপ্তিতে ক্লিক করুন</b>।\n\nবিজ্ঞপ্তিটি না দেখলে নিশ্চিত করুন যে ডিভাইসটি “বিরক্ত করবে না” মোডে নেই, এবং বিজ্ঞপ্তি কেন্দ্র নিচে টেনে দেখুন।\n\nShelter রিসেট করে আবার শুরু করতে সেটিংসে Shelter-এর ডেটা মুছে দিতে পারেন।</string>
+    <string name="setup_wizard_please_wait_text">অফিস প্রোফাইল সেট আপ হচ্ছে। এতে এক মিনিট লাগতে পারে।</string>
+    <string name="setup_wizard_failed">সেটআপ কাজ করেনি</string>
+    <string name="setup_wizard_failed_text">Shelter Plus অফিস প্রোফাইল তৈরি করতে পারেনি।\n\nআপনার ফোনে কি আগে থেকেই কোনো অফিস প্রোফাইল আছে, অন্য অ্যাপ বা আগের কোনো ইনস্টল থেকে? আগে ফোনের সেটিংসে অ্যাকাউন্ট অংশ থেকে সেটি সরান।\n\nতা না হলে ফোন নিজেই হয়তো অফিস প্রোফাইল আটকে দিচ্ছে, বা অফিস প্রোফাইল পরিচালনা করে এমন অন্য কোনো অ্যাপ বাধা দিচ্ছে।\n\nবন্ধ করতে “পরবর্তী”-তে ট্যাপ করুন।</string>
+    <string name="setup_wizard_action_required">আর একটি ধাপ</string>
+    <string name="setup_wizard_action_required_text">Shelter Plus আপনার ফোনে একটি বিজ্ঞপ্তি দিয়েছে। সেটআপ শেষ করতে সেটিতে ট্যাপ করুন।\n\nবিজ্ঞপ্তি নেই? দেখে নিন “বিরক্ত করবে না” বন্ধ আছে কি না, আর বিজ্ঞপ্তি প্যানেল নিচে টানুন।\n\nআবার শুরু করতে ফোনের সেটিংসে Shelter Plus-এর স্টোরেজ মুছে দিন।</string>
 
     <!-- Notifications -->
     <string name="notifications_important">Shelter গুরুত্বপূর্ণ</string>
@@ -40,55 +40,67 @@
     <string name="batch_operation">একসঙ্গে কয়েকটিতে কাজ</string>
 
     <!-- App Context Menu -->
-    <string name="clone_to_work_profile">Shelter-এ ক্লোন করুন (অফিস প্রোফাইল)</string>
-    <string name="clone_to_main_profile">প্রধান প্রোফাইলে ক্লোন করুন</string>
+    <string name="clone_to_work_profile">অফিস প্রোফাইলে কপি করুন</string>
+    <string name="clone_to_main_profile">ব্যক্তিগত অংশে কপি করুন</string>
     <string name="uninstall_app">আনইনস্টল</string>
     <string name="freeze_app">ফ্রিজ করুন</string>
     <string name="unfreeze_app">আনফ্রিজ করুন</string>
     <string name="launch">খুলুন</string>
-    <string name="create_unfreeze_shortcut">আনফ্রিজ এবং/অথবা খোলার শর্টকাট তৈরি করুন</string>
+    <string name="create_unfreeze_shortcut">হোম স্ক্রিনে শর্টকাট যোগ করুন</string>
     <string name="unfreeze_and_launch">আনফ্রিজ করে খুলুন</string>
     <string name="auto_freeze">অটো ফ্রিজ</string>
-    <string name="allow_cross_profile_widgets">প্রধান প্রোফাইলে উইজেটের অনুমতি দিন</string>
-    <string name="allow_cross_profile_interaction">প্রোফাইলের মধ্যে যোগাযোগের অনুমতি দিন</string>
+    <string name="allow_cross_profile_widgets">ব্যক্তিগত অংশে এর উইজেট দেখান</string>
+    <string name="allow_cross_profile_interaction">এর দুই কপিকে একে অপরের সঙ্গে যোগাযোগ করতে দিন</string>
 
     <!-- Action Bar Options Menu -->
     <string name="search">খুঁজুন</string>
-    <string name="freeze_all">একসঙ্গে ফ্রিজ</string>
-    <string name="create_freeze_all_shortcut">একসঙ্গে ফ্রিজের শর্টকাট তৈরি করুন</string>
+    <string name="freeze_all">আমার তালিকা ফ্রিজ করুন</string>
+    <string name="create_freeze_all_shortcut">“আমার তালিকা ফ্রিজ করুন” শর্টকাট যোগ করুন</string>
     <string name="freeze_all_shortcut">ফ্রিজ</string>
-    <string name="install_app_to_profile">Shelter-এ APK ইনস্টল করুন</string>
+    <string name="install_app_to_profile">অফিস প্রোফাইলে অ্যাপ ফাইল ইনস্টল করুন</string>
     <string name="install_app_to_profile_success">অফিস প্রোফাইলে অ্যাপ ইনস্টল শেষ হয়েছে।</string>
     <string name="show_all">সব অ্যাপ দেখান</string>
     <string name="show_all_warning">তালিকা থেকে লুকানো অ্যাপ নিয়ে নাড়াচাড়া করলে ক্র্যাশ এবং নানা রকম অপ্রত্যাশিত আচরণ হতে পারে। তবে নির্মাতার বদলানো ত্রুটিপূর্ণ ROM যখন ডিফল্টভাবে অফিস প্রোফাইলে সব দরকারি সিস্টেম অ্যাপ চালু করে না, তখন এই ফিচার কাজে লাগতে পারে। এগিয়ে গেলে দায়িত্ব আপনার।</string>
-    <string name="documents_ui">ডকুমেন্টস UI খুলুন</string>
+    <string name="documents_ui">ফাইল অ্যাপ খুলুন</string>
 
     <!-- Settings Options -->
     <string name="settings">সেটিংস</string>
     <string name="settings_interaction">ইন্টারঅ্যাকশন</string>
     <string name="settings_cross_profile_file_chooser">ফাইল শাটল</string>
     <string name="settings_cross_profile_file_chooser_desc">চালু থাকলে আপনি প্রধান প্রোফাইল থেকে Shelter-এর ফাইল (এবং উল্টোটাও) ব্রাউজ / দেখা / বাছাই / কপি করতে পারবেন, তবে শুধু ডকুমেন্টস UI (লঞ্চারে যার নাম ফাইল বা ডকুমেন্টস) বা ডকুমেন্টস UI সমর্থন করে এমন অ্যাপের মাধ্যমে (ডকুমেন্টস UI-তে আপনি যে ফাইল বাছেন, শুধু সেগুলোতেই তারা সাময়িক অ্যাক্সেস পায়)। এতে ফাইল সিস্টেম আলাদাই থাকে।</string>
-    <string name="settings_block_contacts_searching">পরিচিতি খোঁজা বন্ধ করুন</string>
+    <string name="settings_block_contacts_searching">ব্যক্তিগত অ্যাপ থেকে অফিসের পরিচিতি লুকান</string>
     <string name="settings_block_contacts_searching_desc">প্রধান প্রোফাইল থেকে অফিস প্রোফাইলের পরিচিতিতে অ্যাক্সেস বন্ধ রাখুন।</string>
-    <string name="settings_payment_stub">পেমেন্ট পরিষেবার স্টাব</string>
+    <string name="settings_payment_stub">অফিস অ্যাপ দিয়ে ট্যাপ করে পেমেন্ট</string>
     <string name="settings_payment_stub_desc">প্রধান প্রোফাইলে একটি নকল NFC পেমেন্ট পরিষেবা চালু করে, যাতে সেটিংস - NFC-এর “কন্ট্যাক্টলেস পেমেন্ট” বিকল্পটি চালু হয় এবং আপনি অফিস প্রোফাইলের ভেতরের কোনো পেমেন্ট অ্যাপ বেছে নিতে পারেন। এটি Android-এর একটি বাগ এড়িয়ে যায়, যার কারণে প্রধান প্রোফাইলে কোনো পেমেন্ট অ্যাপ না থাকলে অফিস প্রোফাইলের পেমেন্ট অ্যাপ বেছে নেওয়া যায় না।</string>
     <string name="settings_services">পরিষেবা</string>
-    <string name="settings_auto_freeze_service">অটো ফ্রিজ পরিষেবা</string>
+    <string name="settings_auto_freeze_service">স্ক্রিন লক হলে অটো ফ্রিজ</string>
     <string name="settings_auto_freeze_service_desc">স্ক্রিন লক হলে “আনফ্রিজ করে খোলার শর্টকাট” দিয়ে খোলা অ্যাপগুলো নিজে থেকে ফ্রিজ করুন।</string>
     <string name="settings_auto_freeze_delay">অটো ফ্রিজের আগে অপেক্ষা</string>
-    <string name="settings_dont_freeze_foreground">সামনে থাকা অ্যাপ বাদ দিন</string>
-    <string name="settings_dont_freeze_foreground_desc">স্ক্রিন লক করলে সামনে থাকা অ্যাপ (যার অ্যাক্টিভিটি দেখা যাচ্ছে) ফ্রিজ করবেন না। মিউজিক প্লেয়ারের মতো অ্যাপের জন্য এটি কাজে লাগে, তবে পরে “একসঙ্গে ফ্রিজের শর্টকাট” দিয়ে সেগুলো নিজে ফ্রিজ করতে হবে।</string>
+    <plurals name="auto_freeze_delay_minutes">
+        <item quantity="one">%d মিনিট</item>
+        <item quantity="other">%d মিনিট</item>
+    </plurals>
+    <string name="auto_freeze_delay_none">সঙ্গে সঙ্গে</string>
+    <string name="settings_needs_auto_freeze">আগে অটো ফ্রিজ চালু করুন</string>
+    <string name="settings_dont_freeze_foreground">স্ক্রিনে থাকা অ্যাপে হাত দেবেন না</string>
+    <string name="settings_dont_freeze_foreground_desc">স্ক্রিন লক করলে সামনে থাকা অ্যাপ (যার অ্যাক্টিভিটি দেখা যাচ্ছে) ফ্রিজ করবেন না। মিউজিক প্লেয়ারের মতো অ্যাপের জন্য এটি কাজে লাগে, তবে পরে “আমার তালিকা ফ্রিজ করুন” শর্টকাট দিয়ে সেগুলো নিজে ফ্রিজ করতে হবে।</string>
     <string name="settings_about">সম্পর্কে</string>
     <string name="settings_version">সংস্করণ</string>
     <string name="settings_source_code">সোর্স কোড</string>
     <string name="settings_fork">Essam-এর Shelter Plus</string>
+    <string name="settings_fork_desc">এই অ্যাপের কোড, GitHub-এ</string>
     <string name="settings_original_project">Peter Cai (PeterCxy)-এর মূল Shelter</string>
+    <string name="settings_source_code_desc">যে অ্যাপের ওপর Shelter Plus তৈরি</string>
     <string name="settings_translate">অনুবাদ করুন</string>
-    <string name="settings_bug_report">বাগ রিপোর্ট / সমস্যার তালিকা</string>
+    <string name="settings_translate_desc">আপনার ভাষার লেখা ঠিক করুন</string>
+    <string name="settings_bug_report">সমস্যা জানান</string>
+    <string name="settings_bug_report_desc">কী সমস্যা হয়েছে, আমাদের জানান</string>
+    <string name="settings_patreon">মূল লেখকের Patreon</string>
+    <string name="settings_patreon_desc">Shelter-এর নির্মাতা Peter Cai-কে সমর্থন করুন</string>
     <string name="settings_donate">Shelter Plus-কে সমর্থন করুন</string>
 
     <!-- Toast Long Texts -->
-    <string name="provision_finished">Shelter সেটআপ শেষ। এখন Shelter আবার চালু হচ্ছে। Shelter নিজে থেকে চালু না হলে লঞ্চার থেকে আবার খুলতে পারেন।</string>
+    <string name="provision_finished">আপনার অফিস প্রোফাইল তৈরি। Shelter Plus নিজে থেকে না খুললে হোম স্ক্রিন থেকে খুলুন।</string>
     <string name="msg_device_unsupported">অনুমতি দেওয়া হয়নি অথবা ডিভাইসটি সমর্থিত নয়</string>
     <string name="work_profile_not_found">অফিস প্রোফাইল পাওয়া যায়নি। প্রোফাইলটি আবার তৈরি করতে অ্যাপটি রিস্টার্ট করুন।</string>
     <string name="work_profile_provision_failed">অফিস প্রোফাইল তৈরি করা যাচ্ছে না। Shelter রিস্টার্ট করে আবার চেষ্টা করতে পারেন।</string>
@@ -100,7 +112,7 @@
     <string name="clone_fail_system_app">Shelter যে প্রোফাইল নিয়ন্ত্রণ করে না, সেখানে সিস্টেম অ্যাপ ক্লোন করা যায় না।</string>
     <string name="uninstall_fail_system_app">Shelter যে প্রোফাইল নিয়ন্ত্রণ করে না, সেখানে সিস্টেম অ্যাপ আনইনস্টল করা যায় না।</string>
     <string name="unsupported_launcher">আপনার লঞ্চারে শর্টকাট যোগ করা যাচ্ছে না। আরও জানতে ডেভেলপারের সঙ্গে যোগাযোগ করুন।</string>
-    <string name="app_context_menu_title">%s-এর জন্য কাজ</string>
+    <string name="app_context_menu_title">%s দিয়ে কী করবেন</string>
     <string name="freeze_all_success">“অটো ফ্রিজ” তালিকার সব অ্যাপ সফলভাবে ফ্রিজ হয়েছে।</string>
     <string name="shortcut_create_success">আপনার লঞ্চারে শর্টকাট তৈরি হয়েছে।</string>
     <string name="request_usage_stats">এটি করতে Shelter-এর <b>ব্যবহারের পরিসংখ্যান</b> অনুমতি দরকার। “ঠিক আছে” চাপার পর যে ডায়ালগ আসবে, সেখানে দেখানো <b>দুটি Shelter অ্যাপের দুটিতেই</b> অনুমতি চালু করুন। তা না করলে এই ফিচার ঠিকমতো কাজ করবে না।</string>
@@ -113,7 +125,7 @@
     <string name="continue_anyway">তবুও চালিয়ে যান</string>
 
     <!-- Formats -->
-    <string name="settings_shizuku_clone">Shizuku দিয়ে অ্যাপ ক্লোন করুন</string>
+    <string name="settings_shizuku_clone">Shizuku দিয়ে অ্যাপ কপি করুন</string>
     <string name="settings_shizuku_clone_desc">সিস্টেম ইনস্টলার ছাড়াই, Shizuku দিয়ে ইনস্টল করা অ্যাপটিকে অন্য প্রোফাইলে উপলব্ধ করে অ্যাপ ক্লোন করুন। আপনার সিস্টেমের ইনস্টলার অফিস প্রোফাইলের ভেতরে বারবার নিশ্চিতকরণ বা পাসওয়ার্ড চাইলে এবং কখনও শেষ না হলে এটি ব্যবহার করুন (যেমন Honor MagicOS)। Shizuku চালু থাকতে হবে, এবং এটি ADB / Shizuku-কে অফিস প্রোফাইলে অ্যাক্সেস দেয়।</string>
     <string name="shizuku_not_running">Shelter, Shizuku-র নাগাল পাচ্ছে না। আগে Shizuku চালু করুন। এটি আগে থেকেই চললে, তা Shelter-এর পরে চালু হয়েছে: সংযোগের জন্য Shelter রিস্টার্ট করুন। চাইলে সিস্টেম ইনস্টলারও ব্যবহার করতে পারেন।</string>
     <string name="shizuku_restart_shelter">Shelter রিস্টার্ট করুন</string>
@@ -122,7 +134,7 @@
     <string name="shizuku_clone_failed">Shizuku দিয়ে ক্লোন ব্যর্থ হয়েছে:\n\n%s</string>
     <string name="shizuku_use_system_installer">সিস্টেম ইনস্টলার ব্যবহার করুন</string>
     <string name="install_failed">কাজটি ব্যর্থ হয়েছে: %s</string>
-    <string name="settings_screenshot_sync">অফিসের স্ক্রিনশট সিঙ্ক করুন</string>
+    <string name="settings_screenshot_sync">অফিসের স্ক্রিনশট কপি করুন</string>
     <string name="settings_screenshot_sync_desc">অফিস প্রোফাইলের ভেতরে নেওয়া প্রতিটি স্ক্রিনশট প্রধান প্রোফাইলের গ্যালারি ও ক্লিপবোর্ডে কপি করুন। এটি চালু থাকলে Shelter দুই প্রোফাইলেই চলতে থাকে এবং একটি বিজ্ঞপ্তি দেখায়।</string>
     <string name="screenshot_sync_needs_overlay">আপনি অন্য অ্যাপে থাকার সময় প্রধান প্রোফাইলে স্ক্রিনশট পৌঁছে দিতে অফিস প্রোফাইলের Shelter-এর <b>অন্য অ্যাপের ওপরে দেখানো</b> অনুমতি দরকার।\n\n“ঠিক আছে” চাপুন, তালিকায় <b>অফিস</b> ট্যাব থাকলে সেটি খুলুন, <b>Shelter</b>-এর জন্য অনুমতি দিন, তারপর ফিরে এসে এই সেটিং আবার চালু করুন।</string>
     <string name="screenshot_sync_notification_title">স্ক্রিনশট সিঙ্ক চালু আছে</string>
@@ -135,8 +147,11 @@
     <string name="settings_page_privacy_desc">স্ক্রিনশট, ক্যামেরা, লোকেশন, ইনস্টল, ব্যাকআপ</string>
     <string name="settings_page_security">লক ও নিরাপত্তা</string>
     <string name="settings_page_security_desc">অফিস লক, ভুল চেষ্টায় মুছে ফেলা, প্রোফাইলের নাম বদলানো বা মুছে ফেলা</string>
-    <string name="settings_page_network">নেটওয়ার্ক</string>
-    <string name="settings_page_network_desc">সবসময়-চালু VPN, সার্টিফিকেট</string>
+    <string name="sharing_lead">অফিস ও ব্যক্তিগত অ্যাপ কী কী শেয়ার করতে পারবে, তা বেছে নিন।</string>
+    <string name="privacy_lead">অফিস অ্যাপ কী কী ব্যবহার করতে পারবে, তা বেছে নিন।</string>
+    <string name="security_lead">অফিস অ্যাপ লক করুন এবং অফিস প্রোফাইল সুরক্ষিত রাখুন।</string>
+    <string name="settings_page_network">ইন্টারনেট ও বিজ্ঞাপন</string>
+    <string name="settings_page_network_desc">বিজ্ঞাপন ফিল্টার, অফিস অ্যাপের ইন্টারনেট, VPN</string>
     <string name="command_failed">কাজ হয়নি: %s</string>
     <string name="work_profile_unreachable">Shelter এখন অফিস প্রোফাইলের নাগাল পাচ্ছে না। Shelter বন্ধ করে আবার খুলুন।</string>
     <string name="category_clipboard">ক্লিপবোর্ড</string>
@@ -152,53 +167,62 @@
     <string name="category_certificates">সার্টিফিকেট</string>
     <string name="policy_block_clipboard_out">অফিসের কনটেন্ট বাইরে পেস্ট করা বন্ধ করুন</string>
     <string name="policy_block_clipboard_out_desc">অফিস অ্যাপে যা কপি করবেন, তা আর ব্যক্তিগত অ্যাপে পেস্ট করা যাবে না। ব্যক্তিগত থেকে অফিসে কপি করা চলতে থাকবে।</string>
+    <string name="policy_block_clipboard_out_desc_short">অফিস অ্যাপে কপি করা লেখা ব্যক্তিগত অ্যাপে পেস্ট করা যায় না</string>
     <string name="policy_share_work_to_personal">অফিস অ্যাপ ব্যক্তিগত অ্যাপে শেয়ার করতে পারে</string>
-    <string name="policy_share_work_to_personal_desc">অফিস অ্যাপের শেয়ার মেনুতে ব্যক্তিগত অ্যাপ দেখা যায়।</string>
+    <string name="policy_share_work_to_personal_desc">অফিস অ্যাপের শেয়ার মেনুতে ব্যক্তিগত অ্যাপ দেখা যায়</string>
     <string name="policy_share_personal_to_work">ব্যক্তিগত অ্যাপ অফিস অ্যাপে শেয়ার করতে পারে</string>
     <string name="policy_share_personal_to_work_desc">ব্যক্তিগত অ্যাপের শেয়ার মেনুতে অফিস অ্যাপ দেখা যায়। বন্ধ থাকলে অফিস অ্যাপ ব্যক্তিগত অ্যাপের ফাইলও আর বাছতে পারে না।</string>
+    <string name="policy_share_personal_to_work_desc_short">ব্যক্তিগত অ্যাপ থেকে শেয়ার করলে অফিস অ্যাপ দেখা যায়</string>
     <string name="policy_links_work_to_personal_web">ওয়েব লিঙ্ক: অফিস থেকে ব্যক্তিগত</string>
     <string name="policy_links_work_to_personal_web_desc">অফিস অ্যাপে ট্যাপ করা ওয়েব লিঙ্ক ব্যক্তিগত ব্রাউজারে খুলতে পারে। অফিস প্রোফাইলে নিজস্ব কোনো ব্রাউজার না থাকলেই শুধু Android এটি দেয়।</string>
+    <string name="policy_links_work_to_personal_web_desc_short">অফিস অ্যাপের লিঙ্ক আপনার ব্যক্তিগত ব্রাউজারে খুলতে পারে</string>
     <string name="policy_links_work_to_personal_other">ম্যাপ, মেইল ও ফোন লিঙ্ক: অফিস থেকে ব্যক্তিগত</string>
     <string name="policy_links_personal_to_work_other">ম্যাপ, মেইল ও ফোন লিঙ্ক: ব্যক্তিগত থেকে অফিস</string>
-    <string name="policy_links_other_desc">ঠিকানা, ই-মেইল ঠিকানা, ফোন নম্বর ও টেক্সট মেসেজের লিঙ্ক।</string>
+    <string name="policy_links_other_desc">ঠিকানা, ই-মেইল ঠিকানা, ফোন নম্বর ও টেক্সট মেসেজের লিঙ্ক</string>
     <string name="policy_block_caller_id">কলার আইডি থেকে অফিসের পরিচিতি লুকান</string>
-    <string name="policy_block_caller_id_desc">শুধু অফিস প্রোফাইলে সেভ করা নাম আর ইনকামিং কলে দেখা যাবে না।</string>
+    <string name="policy_block_caller_id_desc">শুধু অফিস প্রোফাইলে সেভ করা নাম আর ইনকামিং কলে দেখা যাবে না</string>
     <string name="policy_allow_bluetooth_sharing">অফিস অ্যাপ থেকে Bluetooth শেয়ারিংয়ের অনুমতি দিন</string>
-    <string name="policy_allow_bluetooth_sharing_desc">এখানে অনুমতি না দিলে Android অফিস প্রোফাইলে এটি আটকে রাখে।</string>
+    <string name="policy_allow_bluetooth_sharing_desc">এখানে অনুমতি না দিলে Android অফিস প্রোফাইলে এটি আটকে রাখে</string>
     <string name="policy_block_notification_listeners">অফিসের বিজ্ঞপ্তি ব্যক্তিগত অ্যাপ থেকে দূরে রাখুন</string>
-    <string name="policy_block_notification_listeners_desc">বিজ্ঞপ্তির অ্যাক্সেস থাকা ব্যক্তিগত অ্যাপ (যেমন ঘড়ির অ্যাপ) আর অফিসের বিজ্ঞপ্তি দেখতে পাবে না।</string>
+    <string name="policy_block_notification_listeners_desc">বিজ্ঞপ্তির অ্যাক্সেস থাকা ব্যক্তিগত অ্যাপ (যেমন ঘড়ির অ্যাপ) আর অফিসের বিজ্ঞপ্তি দেখতে পাবে না</string>
     <string name="policy_block_screenshots">স্ক্রিনশট বন্ধ করুন</string>
     <string name="policy_block_screenshots_desc">অফিস অ্যাপের স্ক্রিনশট বা রেকর্ডিং নেওয়া যাবে না। এতে স্ক্রিনশট সিঙ্কও থেমে যায়, কারণ সিঙ্ক করার মতো কিছু থাকে না।</string>
+    <string name="policy_block_screenshots_desc_short">স্ক্রিনশট ও স্ক্রিন রেকর্ডিংয়ে অফিস অ্যাপ দেখা যায় না</string>
     <string name="policy_block_camera">ক্যামেরা বন্ধ করুন</string>
-    <string name="policy_block_camera_desc">কোনো অফিস অ্যাপ ক্যামেরা ব্যবহার করতে পারবে না।</string>
+    <string name="policy_block_camera_desc">কোনো অফিস অ্যাপ ক্যামেরা ব্যবহার করতে পারবে না</string>
     <string name="policy_block_location">লোকেশন বন্ধ করুন</string>
-    <string name="policy_block_location_desc">কোনো অফিস অ্যাপ আপনার লোকেশন জানতে পারবে না।</string>
+    <string name="policy_block_location_desc">কোনো অফিস অ্যাপ আপনার লোকেশন জানতে পারবে না</string>
     <string name="policy_block_printing">প্রিন্ট করা বন্ধ করুন</string>
     <string name="policy_hide_lockscreen_notifications">লক স্ক্রিনে অফিসের বিজ্ঞপ্তির বিষয়বস্তু লুকান</string>
-    <string name="policy_hide_lockscreen_notifications_desc">লক স্ক্রিনে শুধু দেখা যায় যে কিছু এসেছে, তাতে কী লেখা আছে তা নয়।</string>
+    <string name="policy_hide_lockscreen_notifications_desc">লক স্ক্রিনে শুধু দেখা যায় যে কিছু এসেছে, তাতে কী লেখা আছে তা নয়</string>
     <string name="policy_block_add_accounts">অ্যাকাউন্ট যোগ করা বন্ধ করুন</string>
-    <string name="policy_block_add_accounts_desc">অফিস প্রোফাইলে কোনো অ্যাকাউন্ট যোগ বা সেখান থেকে সরানো যাবে না।</string>
+    <string name="policy_block_add_accounts_desc">অফিস প্রোফাইলে কোনো অ্যাকাউন্ট যোগ বা সেখান থেকে সরানো যাবে না</string>
     <string name="policy_block_install_apps">অ্যাপ ইনস্টল করা বন্ধ করুন</string>
-    <string name="policy_block_install_apps_desc">এটি বন্ধ না করা পর্যন্ত অফিস প্রোফাইলে কিছুই ইনস্টল বা ক্লোন করা যাবে না।</string>
+    <string name="policy_block_install_apps_desc">এটি বন্ধ না করা পর্যন্ত অফিস প্রোফাইলে কিছুই ইনস্টল বা ক্লোন করা যাবে না</string>
     <string name="policy_block_uninstall_apps">অ্যাপ আনইনস্টল করা বন্ধ করুন</string>
-    <string name="policy_block_uninstall_apps_desc">এটি বন্ধ না করা পর্যন্ত অফিস প্রোফাইল থেকে কোনো অ্যাপ সরানো যাবে না।</string>
+    <string name="policy_block_uninstall_apps_desc">এটি বন্ধ না করা পর্যন্ত অফিস প্রোফাইল থেকে কোনো অ্যাপ সরানো যাবে না</string>
     <string name="policy_block_unknown_sources">অ্যাপ স্টোরের বাইরে থেকে ইনস্টল বন্ধ করুন</string>
     <string name="policy_block_unknown_sources_desc">সিস্টেম ইনস্টলার দিয়ে ক্লোন করাও বন্ধ হয়। Shizuku দিয়ে ক্লোন করা চলতে থাকে।</string>
     <string name="policy_backup_service">অফিস প্রোফাইলের জন্য Android ব্যাকআপ</string>
     <string name="policy_backup_service_desc">এমন প্রোফাইলে Android তার ব্যাকআপ বন্ধ রাখে। চালু করার পর আদৌ কিছু ব্যাকআপ হবে কি না, তা আপনার ফোনের ব্যাকআপ পরিষেবার ওপর নির্ভর করে।</string>
+    <string name="policy_backup_service_desc_short">আপনার ফোনে সুবিধা থাকলে Android-কে অফিস অ্যাপ ব্যাকআপ করতে দেয়</string>
     <string name="security_set_work_lock">অফিস প্রোফাইলকে আলাদা লক দিন</string>
-    <string name="security_set_work_lock_desc">সিস্টেমের সেই স্ক্রিন খোলে, যেখানে অফিস অ্যাপের জন্য আলাদা PIN, প্যাটার্ন বা পাসওয়ার্ড বেছে নেবেন।</string>
+    <string name="security_set_work_lock_desc">সিস্টেমের সেই স্ক্রিন খোলে, যেখানে অফিস অ্যাপের জন্য আলাদা PIN, প্যাটার্ন বা পাসওয়ার্ড বেছে নেবেন</string>
     <string name="security_lock_now">এখনই অফিস প্রোফাইল লক করুন</string>
     <string name="security_lock_now_desc">অফিস অ্যাপগুলোকে অফিস লকের পেছনে বন্ধ করে। অফিস প্রোফাইলের নিজস্ব লক না থাকলে এর বদলে পুরো ফোন লক হয়ে যায়।</string>
     <string name="security_locked">অফিস প্রোফাইল লক হয়েছে</string>
     <string name="security_wipe_after_failures">ভুল আনলক চেষ্টার পর অফিস প্রোফাইল মুছে ফেলুন</string>
     <string name="security_wipe_never">কখনও না</string>
+    <plurals name="security_wipe_after_tries">
+        <item quantity="one">অফিস লকে %dবার ভুল চেষ্টার পরে</item>
+        <item quantity="other">অফিস লকে %dবার ভুল চেষ্টার পরে</item>
+    </plurals>
     <string name="security_rename_profile">অফিস প্রোফাইলের নাম বদলান</string>
-    <string name="security_rename_profile_desc">সেটিংসে Android এটির জন্য যে নাম দেখায়।</string>
+    <string name="security_rename_profile_desc">সেটিংসে Android এটির জন্য যে নাম দেখায়</string>
     <string name="security_rename_profile_hint">নতুন নাম</string>
     <string name="security_renamed">অফিস প্রোফাইলের নাম বদলানো হয়েছে</string>
     <string name="security_delete_profile">অফিস প্রোফাইল মুছে ফেলুন</string>
-    <string name="security_delete_profile_desc">প্রোফাইলটি এর ভেতরের সব অ্যাপ ও ফাইলসহ সরিয়ে দেয়।</string>
+    <string name="security_delete_profile_desc">প্রোফাইলটি এর ভেতরের সব অ্যাপ ও ফাইলসহ সরিয়ে দেয়</string>
     <string name="security_delete_profile_warning">এতে অফিস প্রোফাইল ও এর ভেতরের সব কিছু মুছে যাবে: অ্যাপ, তাদের ডেটা, ছবি ও ফাইল। এটি আর ফেরানো যাবে না।\n\nযা রাখতে চান, আগে বাইরে কপি করে নিন: ফাইল ম্যানেজার দিয়ে (এতে অফিস প্রোফাইলের একটি ট্যাব আছে), অথবা ফাইলগুলো “ব্যক্তিগত প্রোফাইলে পাঠান”-এ শেয়ার করে।</string>
     <string name="security_delete_profile_continue">চালিয়ে যান</string>
     <string name="security_delete_profile_confirm">সত্যিই এখনই অফিস প্রোফাইল মুছে ফেলবেন?</string>
@@ -213,16 +237,19 @@
     <string name="network_vpn_lockdown_yes">VPN ছাড়া বন্ধ রাখুন</string>
     <string name="network_vpn_lockdown_no">VPN ছাড়াও চলতে দিন</string>
     <string name="network_vpn_settings">অফিস প্রোফাইলের VPN সেটিংস</string>
-    <string name="network_vpn_settings_desc">অফিস প্রোফাইলের সিস্টেম স্ক্রিন খোলে।</string>
-    <string name="network_install_ca">একটি CA সার্টিফিকেট ইনস্টল করুন</string>
-    <string name="network_install_ca_desc">একটি সার্টিফিকেট ফাইল বেছে নিন (PEM বা DER)। এরপর অফিস অ্যাপ এটিকে বিশ্বাস করবে।</string>
+    <string name="network_vpn_settings_desc">অফিস প্রোফাইলের সিস্টেম স্ক্রিন খোলে</string>
+    <string name="network_install_ca">একটি নিরাপত্তা সার্টিফিকেট যোগ করুন</string>
+    <string name="network_install_ca_desc">শুধু আপনার স্কুল বা অফিস চাইলে। অফিস অ্যাপ এটিকে বিশ্বাস করবে।</string>
     <string name="network_installed_ca">ইনস্টল করা সার্টিফিকেট</string>
     <plurals name="network_ca_count">
         <item quantity="one">%dটি সার্টিফিকেট</item>
         <item quantity="other">%dটি সার্টিফিকেট</item>
     </plurals>
+    <string name="network_ca_none">এখনও কোনো সার্টিফিকেট নেই</string>
     <string name="network_no_ca">কোনো সার্টিফিকেট ইনস্টল করা হয়নি।</string>
     <string name="network_remove_all_ca">সব সরান</string>
+    <string name="network_remove_all_ca_title">সব সার্টিফিকেট সরাবেন?</string>
+    <string name="network_remove_all_ca_confirm">অফিস অ্যাপ আর এগুলোকে বিশ্বাস করবে না। যেসব অ্যাপের এগুলো দরকার, যেমন অফিসের VPN বা অফিসের ইমেল, সেগুলো হয়তো আর যুক্ত হতে পারবে না। কোনোটি ফিরিয়ে আনতে তার ফাইল আবার ইনস্টল করুন।</string>
     <string name="network_ca_too_large">ফাইলটি সার্টিফিকেট হওয়ার পক্ষে খুব বড়।</string>
     <string name="network_ca_installed">ইনস্টল হয়েছে: %s</string>
 
@@ -260,7 +287,7 @@
         <item>শুধু পজ করা অ্যাপ</item>
         <item>আপনার ইনস্টল করা অ্যাপ (সিস্টেম অ্যাপ নয়)</item>
     </string-array>
-    <string name="essentials">সিস্টেম অ্যাপ চালু করুন</string>
+    <string name="essentials">বিল্ট-ইন অ্যাপ চালু করুন</string>
     <string name="essentials_title">অফিস প্রোফাইলে নেই</string>
     <string name="essentials_turn_on">চালু করুন</string>
     <string name="essentials_all_on">সাধারণ সিস্টেম অ্যাপগুলো (ফাইল, ক্যামেরা, গ্যালারি, পরিচিতি, ব্রাউজার, ক্যালেন্ডার, ঘড়ি, ফোন, কীবোর্ড) অফিস প্রোফাইলে আগে থেকেই চালু আছে।</string>
@@ -326,15 +353,17 @@
     <string name="manage_updates">আপডেট</string>
     <string name="manage_updates_shared">এটি আপনার ব্যক্তিগত প্রোফাইলের অ্যাপটিই, ফোনে একবারই সংরক্ষিত। আপডেট হলে দুটি একসঙ্গে আপডেট হয়। শুধু ডেটা আলাদা।</string>
     <string name="manage_updates_work_only">এই অ্যাপটি শুধু অফিস প্রোফাইলে আছে। অফিস প্রোফাইলের ভেতরের অ্যাপ স্টোর এটি আপডেট করে, অথবা এতে নতুন সংস্করণ ইনস্টল করেও আপডেট করা যায়।</string>
+    <string name="manage_updates_shared_short">আপনার ব্যক্তিগত অ্যাপের মতোই একই অ্যাপ। শুধু ডেটা আলাদা</string>
+    <string name="manage_updates_work_only_short">শুধু অফিস প্রোফাইলে আছে। সেখানকার অ্যাপ স্টোর এটি আপডেট করে</string>
     <string name="manage_app_info">অফিস কপির সিস্টেম অ্যাপ তথ্য</string>
-    <string name="manage_app_info_desc">অফিস প্রোফাইলের কপির স্টোরেজ, ব্যাটারি, অনুমতি ও ফোর্স স্টপ।</string>
+    <string name="manage_app_info_desc">অফিস প্রোফাইলের কপির স্টোরেজ, ব্যাটারি, অনুমতি ও ফোর্স স্টপ</string>
     <string name="manage_notifications">অফিস কপির বিজ্ঞপ্তি</string>
-    <string name="manage_notifications_desc">অফিস প্রোফাইলের কপির বিজ্ঞপ্তি সেটিংস খোলে।</string>
+    <string name="manage_notifications_desc">অফিস প্রোফাইলের কপির বিজ্ঞপ্তি সেটিংস খোলে</string>
     <string name="manage_state">নিয়ন্ত্রণ</string>
     <string name="manage_is_frozen">এই অ্যাপটি ফ্রিজ করা আছে</string>
     <string name="manage_is_frozen_desc">পজ বা রিস্টার্ট করতে অ্যাপ তালিকা থেকে এটি আনফ্রিজ করুন।</string>
     <string name="manage_suspended">পজ করা</string>
-    <string name="manage_suspended_desc">অ্যাপটি খোলা যায় না এবং চুপ থাকে, কিন্তু এর আইকন, উইজেট ও সেটিংস থেকে যায়।</string>
+    <string name="manage_suspended_desc">অ্যাপটি খোলা যায় না এবং চুপ থাকে, কিন্তু এর আইকন, উইজেট ও সেটিংস থেকে যায়</string>
     <string name="manage_suspend_refused">Android এই অ্যাপটি পজ করতে দেয় না।</string>
     <string name="manage_restart">অ্যাপটি রিস্টার্ট করুন</string>
     <string name="manage_restart_desc">অ্যাপটি যা কিছু চালাচ্ছে সব থামিয়ে দেয়। পরের বার খুললে এটি নতুন করে শুরু হয়।</string>
@@ -345,10 +374,14 @@
     <string name="manage_reset_button">ডেটা মুছে ফেলুন</string>
     <string name="manage_reset_done">“%s”-এর ডেটা মোছা হচ্ছে</string>
     <string name="manage_uninstall_blocked">আনইনস্টল থেকে সুরক্ষিত রাখুন</string>
-    <string name="manage_uninstall_blocked_desc">এটি বন্ধ না করা পর্যন্ত অফিস প্রোফাইলের কপি আনইনস্টল করা যাবে না।</string>
+    <string name="manage_uninstall_blocked_desc">এটি বন্ধ না করা পর্যন্ত অফিস প্রোফাইলের কপি আনইনস্টল করা যাবে না</string>
     <string name="manage_calendar">ব্যক্তিগত প্রোফাইলে এর অফিস ক্যালেন্ডার দেখান</string>
     <string name="manage_calendar_desc">ক্যালেন্ডার অ্যাপের জন্য: আপনার ব্যক্তিগত প্রোফাইলের একই অ্যাপকে অফিস প্রোফাইলের ইভেন্ট দেখাতে দেয়।</string>
     <string name="manage_permissions">অনুমতি</string>
+    <plurals name="manage_permissions_status_n">
+        <item quantity="one">%dটি অনুমতি</item>
+        <item quantity="other">%dটি অনুমতি</item>
+    </plurals>
     <string name="manage_permissions_hint">অ্যাপ জিজ্ঞেস করার আগেই তার হয়ে ঠিক করে দিন। Android, Shelter-কে যেকোনো অনুমতি প্রত্যাখ্যান করতে দেয়, কিন্তু ক্যামেরা, মাইক্রোফোন, লোকেশন বা বডি সেন্সরের অনুমতি দিতে দেয় না: অ্যাপ চাইলে সেগুলো আপনাকেই দিতে হবে।</string>
     <string name="permission_state_default">অ্যাপকে জিজ্ঞেস করতে দিন</string>
     <string name="permission_state_granted">সবসময় অনুমতি দিন</string>
@@ -364,7 +397,7 @@
     <string name="settings_page_automation">অটোমেশন</string>
     <string name="settings_page_automation_desc">সময়সূচি অনুযায়ী, রিস্টার্টের পর বা স্ক্রিন বন্ধ থাকার পর ফ্রিজ; টাইল, শর্টকাট এবং অন্য অ্যাপ থেকে নিয়ন্ত্রণ।</string>
     <string name="automation_category_what">কী ফ্রিজ হবে</string>
-    <string name="automation_scope">যেসব অ্যাপে অটোমেশন কাজ করে</string>
+    <string name="automation_scope">কোন কোন অ্যাপ ফ্রিজ হবে</string>
     <plurals name="automation_scope_list">
         <item quantity="one">অটো ফ্রিজ তালিকা (%dটি অ্যাপ)</item>
         <item quantity="other">অটো ফ্রিজ তালিকা (%dটি অ্যাপ)</item>
@@ -373,9 +406,9 @@
     <string name="automation_scope_hint">অফিস ট্যাবে কোনো অ্যাপের মেনু থেকে সেটিকে অটো ফ্রিজ তালিকায় যোগ করুন। সিস্টেম অ্যাপ ও এখন ব্যবহৃত কীবোর্ড কখনও নিজে থেকে ফ্রিজ হয় না।</string>
     <string name="automation_category_when">কখন</string>
     <string name="automation_on_boot">রিস্টার্টের পর ফ্রিজ করুন</string>
-    <string name="automation_on_boot_desc">রিস্টার্টের পর আপনি Shelter না খোলা পর্যন্ত এর কিছুই চলে না।</string>
-    <string name="automation_schedule_freeze">প্রতিদিন যে সময়ে ফ্রিজ হবে</string>
-    <string name="automation_schedule_unfreeze">প্রতিদিন যে সময়ে আনফ্রিজ হবে</string>
+    <string name="automation_on_boot_desc">ফোন চালু হলে আপনার অ্যাপ ফ্রিজ করে। এটি ছাড়া Shelter না খোলা পর্যন্ত কিছুই ফ্রিজ হয় না</string>
+    <string name="automation_schedule_freeze">প্রতিদিন ফ্রিজ করুন</string>
+    <string name="automation_schedule_unfreeze">প্রতিদিন আনফ্রিজ করুন</string>
     <string name="automation_screen_off">স্ক্রিন এতক্ষণ বন্ধ থাকলে ফ্রিজ করুন</string>
     <string name="automation_off">বন্ধ</string>
     <string name="automation_switch_off">বন্ধ করুন</string>
@@ -390,7 +423,7 @@
     <string name="automation_api">অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন</string>
     <string name="automation_api_desc">তখন MacroDroid, Tasker ও এমন অ্যাপ ফ্রিজ, আনফ্রিজ, খোলা ও লক করতে পারবে। ডিফল্টভাবে বন্ধ: চালু থাকলে ফোনের যেকোনো অ্যাপ এই অনুরোধ পাঠাতে পারে।</string>
     <string name="automation_api_help">MacroDroid বা Tasker থেকে কীভাবে ব্যবহার করবেন</string>
-    <string name="automation_api_help_desc">কাজগুলোর তালিকা ও তাদের প্যারামিটার।</string>
+    <string name="automation_api_help_desc">প্রতিটি কাজ, আর তার জন্য কী লিখতে হবে</string>
     <string name="automation_api_copy">কপি করুন</string>
     <string name="automation_api_text">একটি intent পাঠান, টার্গেট \"Activity\", প্যাকেজ net.typeblog.shelter, ক্লাস net.typeblog.shelter.ui.ApiActivity, আর এই action-গুলোর একটি:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(অটো ফ্রিজ তালিকা)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(অফিস প্রোফাইলে আপনার ইনস্টল করা প্রতিটি অ্যাপ, এখন ব্যবহৃত কীবোর্ড ছাড়া)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (টেক্সট): অ্যাপের প্যাকেজের নাম। UNFREEZE_APP \"minutes\" (পূর্ণ সংখ্যা)-ও নেয়, যাতে ততক্ষণ পরে অ্যাপটি আবার ফ্রিজ হয়।\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (টেক্সট): গ্রুপের নাম।\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
     <string name="api_not_allowed">Shelter: অন্য অ্যাপ থেকে নিয়ন্ত্রণ বন্ধ আছে (সেটিংস, অটোমেশন)।</string>
@@ -416,16 +449,19 @@
     <string name="app_lock_launch_title">অফিস অ্যাপ খুলতে আনলক করুন</string>
     <string name="app_lock_subtitle">আঙুলের ছাপ, মুখ বা স্ক্রিন লক ব্যবহার করুন</string>
     <string name="app_lock_shelter">Shelter লক করুন</string>
-    <string name="app_lock_shelter_desc">Shelter খোলার আগে আঙুলের ছাপ, মুখ বা স্ক্রিন লক চাওয়া হবে।</string>
+    <string name="app_lock_shelter_desc">Shelter খোলার আগে আঙুলের ছাপ, মুখ বা স্ক্রিন লক চাওয়া হবে</string>
     <string name="app_lock_launch">Shelter দিয়ে খোলা অফিস অ্যাপ লক করুন</string>
     <string name="app_lock_launch_desc">কোনো শর্টকাট, টাইল বা অন্য অ্যাপ অফিস অ্যাপ আনফ্রিজ করার বা খোলার আগে জিজ্ঞেস করা হবে। অটো ফ্রিজের সঙ্গে মিলে এটি অ্যাপ লকের মতো কাজ করে: ফ্রিজ করা অ্যাপ অন্য কোনো উপায়ে খোলা যায় না।</string>
+    <string name="app_lock_launch_desc_short">শর্টকাট বা টাইল দিয়ে অফিস অ্যাপ খোলার আগে আনলক চায়</string>
     <string name="app_lock_unavailable">আগে ফোনে একটি স্ক্রিন লক সেট করুন। Shelter ফোনের নিজস্ব যাচাই ব্যবহার করে।</string>
     <string name="disguise">হোম স্ক্রিনে Shelter-কে ছদ্মবেশে রাখুন</string>
     <string name="disguise_desc">লঞ্চারে Shelter-কে ক্যালকুলেটর আইকনসহ “ক্যালকুলেটর” হিসেবে দেখায়। সিস্টেমের অ্যাপ তালিকায় তবুও আসল নাম দেখা যায়, আর ছদ্মবেশে থাকার সময় আইকনের শর্টকাটগুলো লুকানো থাকে।</string>
+    <string name="disguise_desc_short">হোম স্ক্রিনে Shelter-কে ক্যালকুলেটর হিসেবে দেখায়</string>
     <string name="disguise_changed">হয়ে গেছে। Shelter এখন বন্ধ হবে: এর নতুন আইকন থেকে আবার খুলুন। পরিবর্তন দেখাতে লঞ্চারের কয়েক সেকেন্ড লাগতে পারে, আর হোম স্ক্রিনের আইকনটি হয়তো আবার বসাতে হবে।</string>
     <string name="disguise_label">ক্যালকুলেটর</string>
     <string name="uninstall_guard">Shelter-কে আনইনস্টল হওয়া থেকে বাঁচান</string>
     <string name="uninstall_guard_desc">ভুল করে ব্যক্তিগত প্রোফাইল থেকে Shelter আনইনস্টল করলে অফিস প্রোফাইল তার ম্যানেজার হারায়। এটি চালু থাকলে Android, Shelter আনইনস্টল করতে দেয় না। এতে Shelter কোনো বাড়তি অধিকার পায় না।</string>
+    <string name="uninstall_guard_desc_short">ভুল করে Shelter আনইনস্টল হওয়া আটকায়</string>
     <string name="uninstall_guard_explanation">এতে কোনো অধিকার চাওয়া হয় না। এটি শুধু Android-কে দিয়ে Shelter আনইনস্টল আটকে রাখে, যতক্ষণ না আপনি Shelter-এর সেটিংসে সুরক্ষাটি বন্ধ করেন।</string>
 
     <!-- Sending things to the other profile -->
@@ -434,10 +470,12 @@
     <string name="open_in_work">অফিস প্রোফাইলে খুলুন</string>
     <string name="open_in_personal">ব্যক্তিগত প্রোফাইলে খুলুন</string>
     <string name="category_transfer">শেয়ার মেনুতে Shelter</string>
-    <string name="transfer_share_entry">“অফিস / ব্যক্তিগত প্রোফাইলে পাঠান”</string>
-    <string name="transfer_share_entry_desc">প্রতিটি অ্যাপের শেয়ার মেনুতে Shelter যোগ করে। ফাইলগুলো অন্য প্রোফাইলের Shelter ফোল্ডারে (Pictures, Movies, Music বা Download) সেভ হয়, টেক্সট যায় তার ক্লিপবোর্ডে।</string>
-    <string name="transfer_link_entry">“অফিস / ব্যক্তিগত প্রোফাইলে খুলুন”</string>
-    <string name="transfer_link_entry_desc">ওয়েব লিঙ্কের জন্য শেয়ার মেনু ও “এর মাধ্যমে খুলুন” তালিকায় Shelter যোগ করে, যাতে লিঙ্কটি অন্য প্রোফাইলের ব্রাউজারে খোলা যায়। শুধু লিঙ্কে ট্যাপ করলে Android সরাসরি আপনার ডিফল্ট ব্রাউজারে যায়; এই অপশন পেতে শেয়ার বা “এর মাধ্যমে খুলুন” ব্যবহার করুন।</string>
+    <string name="transfer_share_entry">শেয়ার মেনুতে Shelter যোগ করুন</string>
+    <string name="transfer_share_entry_desc">প্রতিটি অ্যাপের শেয়ার মেনুতে “অফিস / ব্যক্তিগত প্রোফাইলে পাঠান” যোগ করে। ফাইলগুলো অন্য প্রোফাইলের Shelter ফোল্ডারে (Pictures, Movies, Music বা Download) সেভ হয়, টেক্সট যায় তার ক্লিপবোর্ডে।</string>
+    <string name="transfer_share_entry_desc_short">যেকোনো শেয়ার মেনু থেকে অন্য প্রোফাইলে ফাইল ও লেখা পাঠান</string>
+    <string name="transfer_link_entry">অন্য প্রোফাইলে লিঙ্ক খুলুন</string>
+    <string name="transfer_link_entry_desc">ওয়েব লিঙ্কের জন্য শেয়ার মেনু ও “এর মাধ্যমে খুলুন” তালিকায় “অফিস / ব্যক্তিগত প্রোফাইলে খুলুন” যোগ করে, যাতে লিঙ্কটি অন্য প্রোফাইলের ব্রাউজারে খোলা যায়। শুধু লিঙ্কে ট্যাপ করলে Android সরাসরি আপনার ডিফল্ট ব্রাউজারে যায়; এই অপশন পেতে শেয়ার বা “এর মাধ্যমে খুলুন” ব্যবহার করুন।</string>
+    <string name="transfer_link_entry_desc_short">অন্য প্রোফাইলের ব্রাউজারে ওয়েব লিঙ্ক খুলুন</string>
     <string name="transfer_nothing">এই শেয়ারে Shelter পাঠাতে পারে এমন কিছু নেই।</string>
     <string name="transfer_what_text">টেক্সটটি</string>
     <plurals name="transfer_what_files">
@@ -456,6 +494,10 @@
         <item quantity="one">%1$dটি ফাইল “%2$s” ফোল্ডারে সেভ হয়েছে</item>
         <item quantity="other">%1$dটি ফাইল “%2$s” ফোল্ডারে সেভ হয়েছে</item>
     </plurals>
+    <plurals name="transfer_received_partly_n">
+        <item quantity="one">%2$dটি ফাইলের মধ্যে %1$dটি সেভ হয়েছে। বাকিটি পড়া যায়নি।</item>
+        <item quantity="other">%2$dটি ফাইলের মধ্যে %1$dটি সেভ হয়েছে। বাকিগুলো পড়া যায়নি।</item>
+    </plurals>
     <plurals name="transfer_delete_failed">
         <item quantity="one">%dটি মূল ফাইল মোছা যায়নি: যে অ্যাপ থেকে এসেছে, সেটি অনুমতি দেয় না।</item>
         <item quantity="other">%dটি মূল ফাইল মোছা যায়নি: যেসব অ্যাপ থেকে এসেছে, সেগুলো অনুমতি দেয় না।</item>
@@ -466,12 +508,13 @@
     <!-- Sync options -->
     <string name="category_sync">অফিস প্রোফাইল থেকে সিঙ্ক করা</string>
     <string name="sync_recordings">স্ক্রিন রেকর্ডিংও সিঙ্ক করুন</string>
-    <string name="sync_recordings_desc">অফিস অ্যাপে করা স্ক্রিন রেকর্ডিং স্ক্রিনশটের মতোই আপনার ব্যক্তিগত প্রোফাইলের একই ফোল্ডারে কপি হয়। “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু থাকতে হবে।</string>
+    <string name="sync_recordings_desc">অফিস অ্যাপে করা স্ক্রিন রেকর্ডিং স্ক্রিনশটের মতোই আপনার ব্যক্তিগত প্রোফাইলের একই ফোল্ডারে কপি হয়। “অফিসের স্ক্রিনশট কপি করুন” চালু থাকতে হবে।</string>
+    <string name="sync_recordings_desc_short">স্ক্রিন রেকর্ডিংও কপি করে। “অফিসের স্ক্রিনশট কপি করুন” চালু থাকতে হবে</string>
     <string name="sync_folders">সিঙ্ক করার জন্য আরও ফোল্ডার</string>
-    <string name="sync_folders_desc">আপনার বেছে নেওয়া ফোল্ডারের নতুন ছবি ও ভিডিও আপনার ব্যক্তিগত প্রোফাইলের একই ফোল্ডারে কপি হয়।</string>
+    <string name="sync_folders_desc">আপনার বেছে নেওয়া ফোল্ডারের নতুন ছবি ও ভিডিও আপনার ব্যক্তিগত প্রোফাইলের একই ফোল্ডারে কপি হয়</string>
     <string name="sync_folders_none">অফিস প্রোফাইলে এখনও ছবি বা ভিডিওসহ কোনো ফোল্ডার নেই।</string>
     <string name="sync_delete">শুধু একটি কপি রাখুন</string>
-    <string name="sync_delete_desc">ব্যক্তিগত প্রোফাইলে পৌঁছানোর পর অফিস প্রোফাইলের কপিটি সরিয়ে দিন।</string>
+    <string name="sync_delete_desc">ব্যক্তিগত প্রোফাইলে পৌঁছানোর পর অফিস প্রোফাইলের কপিটি সরিয়ে দিন</string>
     <string name="sync_delete_needs_access">অন্য অ্যাপের তোলা ছবি সরাতে হলে অফিস প্রোফাইলের ভেতরে Shelter-এর সব ফাইলের অ্যাক্সেস থাকতে হবে, এটাই Android-এর নিয়ম। আপনি সেই অনুমতি না দেওয়া পর্যন্ত দুটি কপিই থাকবে।</string>
     <string name="sync_delete_open_settings">সেটিংটি খুলুন</string>
 
@@ -481,7 +524,7 @@
     <string name="apk_install_failed">অ্যাপটি ইনস্টল করা যায়নি</string>
     <string name="apk_install_no_apk">এই ফাইলের ভেতরে কোনো APK নেই।</string>
     <string name="apk_install_not_apk">একটি APK ফাইল বেছে নিন, অথবা একটি স্প্লিট APK বান্ডল (.apks, .xapk, .apkm)।</string>
-    <string name="apk_install_bundle_needs_shizuku">স্প্লিট APK বান্ডল (.apks, .xapk, .apkm) শুধু Shizuku দিয়ে ইনস্টল করা যায়। Shizuku চালু করুন এবং Shelter-এর সেটিংসে “Shizuku দিয়ে অ্যাপ ক্লোন করুন” চালু করুন।</string>
+    <string name="apk_install_bundle_needs_shizuku">স্প্লিট APK বান্ডল (.apks, .xapk, .apkm) শুধু Shizuku দিয়ে ইনস্টল করা যায়। Shizuku চালু করুন এবং Shelter-এর সেটিংসে “Shizuku দিয়ে অ্যাপ কপি করুন” চালু করুন।</string>
     <string name="personal_freeze">এখানে ফ্রিজ করুন (Shizuku)</string>
     <string name="personal_unfreeze">এখানে আনফ্রিজ করুন (Shizuku)</string>
     <string name="manage_keyboard">অফিস প্রোফাইলে কীবোর্ড হিসেবে ব্যবহার করুন</string>
@@ -501,7 +544,7 @@
     <string name="net_block_all">পুরো অফিস প্রোফাইলের ইন্টারনেট বন্ধ করুন</string>
     <string name="net_block_all_desc">এটি বন্ধ না করা পর্যন্ত কোনো অফিস অ্যাপ নেটওয়ার্কে যেতে পারবে না। Shelter এটি করে প্রোফাইলের VPN হিসেবে কাজ করে, তাই অফিস প্রোফাইলের ভেতরের কোনো আসল VPN-এর সঙ্গে এটি একসঙ্গে চলে না।</string>
     <string name="net_block_apps">বাছাই করা অফিস অ্যাপের ইন্টারনেট বন্ধ করুন</string>
-    <string name="net_block_apps_desc">শুধু আপনার বেছে নেওয়া অ্যাপগুলো সংযোগ হারায়। একই VPN জায়গা ব্যবহার করে।</string>
+    <string name="net_block_apps_desc">শুধু আপনার বেছে নেওয়া অ্যাপগুলো সংযোগ হারায়। বিজ্ঞাপন ফিল্টারের মতোই এটি অফিসের VPN ব্যবহার করে।</string>
     <plurals name="net_block_apps_count">
         <item quantity="one">%dটি অ্যাপের ইন্টারনেট নেই</item>
         <item quantity="other">%dটি অ্যাপের ইন্টারনেট নেই</item>
@@ -509,19 +552,25 @@
     <string name="net_block_session">Shelter ইন্টারনেট ব্লক</string>
     <string name="net_block_notification_title">ইন্টারনেট ব্লক চালু আছে</string>
     <string name="net_block_notification_desc">আপনার বেছে নেওয়া অফিস অ্যাপগুলোকে Shelter নেটওয়ার্ক থেকে দূরে রাখছে।</string>
-    <string name="network_always_on_vpn_block">বন্ধ (VPN জায়গাটি Shelter-এর ইন্টারনেট ব্লক ব্যবহার করছে)</string>
+    <string name="network_always_on_vpn_block">বন্ধ। Shelter-এর ইন্টারনেট ব্লক এটি ব্যবহার করছে</string>
+    <string name="network_always_on_vpn_filter">বন্ধ। Shelter-এর বিজ্ঞাপন ফিল্টার এটি ব্যবহার করছে</string>
     <string name="net_data_usage">অফিস অ্যাপের ডেটা ব্যবহার</string>
-    <string name="net_data_usage_desc">প্রতিটি অ্যাপের, গত ৩০ দিনের।</string>
+    <string name="net_data_usage_desc">প্রতিটি অ্যাপের, গত ৩০ দিনের</string>
     <string name="net_data_usage_none">গত ৩০ দিনে কোনো অফিস অ্যাপ কোনো ডেটা ব্যবহার করেনি।</string>
     <string name="net_data_usage_line">Wi-Fi %1$s · মোবাইল %2$s</string>
 
     <!-- Overview, backup and help -->
     <string name="settings_page_tools">ওভারভিউ, ব্যাকআপ ও সাহায্য</string>
     <string name="settings_page_tools_desc">কী সেট আপ করা আছে, Shelter-এর সেটিংস এক্সপোর্ট ও ইমপোর্ট, আর দেরিতে আসা বিজ্ঞপ্তির জন্য সাহায্য।</string>
+    <string name="tools_lead">আপনার সেটআপ পরীক্ষা করুন, সেটিংস সেভ করুন, আর সাহায্য নিন।</string>
     <string name="tools_category_overview">ওভারভিউ</string>
     <string name="tools_dashboard">এক নজরে অফিস প্রোফাইল</string>
-    <string name="tools_dashboard_desc">অ্যাপ, লক, বিধিনিষেধ, নেটওয়ার্ক ও সিঙ্ক।</string>
+    <string name="tools_dashboard_desc">অ্যাপ, লক, বিধিনিষেধ, নেটওয়ার্ক ও সিঙ্ক</string>
     <string name="dashboard_apps">অ্যাপ: অফিস প্রোফাইলে %1$dটি ইনস্টল করা (সিস্টেম অ্যাপসহ), %2$dটি ফ্রিজ করা, %3$dটি পজ করা।</string>
+    <plurals name="dashboard_auto_freeze_n">
+        <item quantity="one">অটো ফ্রিজ তালিকা: %1$dটি অ্যাপ। গ্রুপ: %2$dটি।</item>
+        <item quantity="other">অটো ফ্রিজ তালিকা: %1$dটি অ্যাপ। গ্রুপ: %2$dটি।</item>
+    </plurals>
     <string name="dashboard_lock_unified">লক: অফিস প্রোফাইল ফোনের স্ক্রিন লক ব্যবহার করে।</string>
     <string name="dashboard_lock_separate">লক: অফিস প্রোফাইলের নিজস্ব লক আছে।</string>
     <string name="dashboard_policies">ডিফল্ট থেকে বদলানো বিধিনিষেধ: %1$d। স্বয়ংক্রিয় ফ্রিজের নিয়ম: %2$d।</string>
@@ -532,30 +581,35 @@
     <string name="dashboard_sync_on">স্ক্রিনশট সিঙ্ক: চালু।</string>
     <string name="dashboard_sync_off">স্ক্রিনশট সিঙ্ক: বন্ধ।</string>
     <string name="tools_whats_new">এই সংস্করণে নতুন কী</string>
+    <string name="tools_whats_new_desc">এই সংস্করণে কী বদলেছে</string>
     <string name="whats_new_text">Shelter Plus হলো Honor / MagicOS-এর সমস্যার সমাধানসহ Shelter, তৈরি করেছেন Essam। এই সমাধানগুলোর পাশাপাশি এতে যোগ হয়েছে:\n\n• অফিস প্রোফাইলের শেয়ারিং, গোপনীয়তা, লক ও নেটওয়ার্কের জন্য সেটিংস পেজ\n• সব আনফ্রিজ, একাধিক অ্যাপ বাছাই, গ্রুপ, অ্যাপ পজ করা, অনুমতির নিয়মসহ প্রতিটি অ্যাপের আলাদা পেজ\n• সময়সূচি অনুযায়ী, রিস্টার্টের পর, নির্দিষ্ট সময় পরে বা স্ক্রিন বন্ধ থাকার পর ফ্রিজ\n• কুইক সেটিংস টাইল, আইকনের শর্টকাট, এবং MacroDroid বা Tasker-এর জন্য action\n• Shelter ও অফিস অ্যাপ খোলার জন্য লক, আইকনের ছদ্মবেশ, আনইনস্টল থেকে সুরক্ষা\n• শেয়ার মেনুতে “অফিস / ব্যক্তিগত প্রোফাইলে পাঠান” এবং অন্য প্রোফাইলে লিঙ্ক খোলা\n• স্ক্রিন রেকর্ডিং ও আরও ফোল্ডারের সিঙ্ক\n• Shizuku দিয়ে: APK ফাইল ও স্প্লিট APK বান্ডল ইনস্টল, ব্যক্তিগত অ্যাপ ফ্রিজ, অফিসের কীবোর্ড বদলানো\n• অফিস অ্যাপের ইন্টারনেট বন্ধ করা, প্রতিটি অ্যাপের ডেটা ব্যবহার\n• এই সেটিংসগুলোর এক্সপোর্ট ও ইমপোর্ট\n\n1.9.1-honor6-এ নতুন:\n\n• অ্যাপ ছেড়ে যাওয়ার নির্দিষ্ট সময় পরে ফ্রিজ, প্রতিটি অ্যাপের জন্য আলাদা নিয়মসহ\n• অফিস প্রোফাইলের ব্যবহৃত স্টোরেজ, মোট ও প্রতিটি অ্যাপের\n• কোন কোন ব্যক্তিগত অ্যাপ অফিসের বিজ্ঞপ্তি পড়তে পারবে, তা বেছে নেওয়া\n• পিকারসহ MacroDroid ও Tasker-এর জন্য একটি প্লাগইন, আর তৈরি রেসিপি\n• “অফিস প্রোফাইলে আমার VPN সেট আপ করুন”\n• শর্টকাট: প্রতিটি বাছাই করা অ্যাপের জন্য একটি, আর হোম স্ক্রিন থেকে হারিয়ে যাওয়াগুলো ফিরিয়ে আনা\n• ব্যক্তিগত অ্যাপ অফিসের ফাইল বাছতে পারে; একটি ব্যক্তিগত ফোল্ডার অফিস প্রোফাইলে কপি করা; ব্যক্তিগত ফোল্ডার এতে সিঙ্ক করা\n• সব অফিস ফাইল বাইরে কপি করা, প্রোফাইল মোছার আগেও\n• নিজে থেকে সেট আপ হয় এমন ফাইল শাটল\n• এক নিশ্চিতকরণেই কাজ করা “অফিস প্রোফাইল মুছুন” টাইল\n\n1.9.1-honor7-এ নতুন:\n\n• অ্যাপটির নাম এখন Shelter Plus\n• ঠিক করা হয়েছে: অফিস অ্যাপের ডেটা ব্যবহার, VPN-এর অবস্থা, ফাইল শাটল দিয়ে ফোল্ডার মোছা\n\nনতুন: Plus ট্যাব\n\n• মোড (কাজ, সপ্তাহান্ত, বাচ্চারা), যা হাতে, সময়সূচিতে বা নিয়ম অনুযায়ী অ্যাপের সেট বদলায়\n• ফোকাস সেশন, দৈনিক সীমা, ঘুমের সময় ও সাপ্তাহিক রিপোর্ট\n• যেসব অ্যাপ লাগবেই কিন্তু ভরসা নেই, তাদের জন্য কোয়ারেন্টাইন: অনুমতি, শুধু খোলা থাকলে ইন্টারনেট, ইনকগনিটো, একবার ব্যবহারের অ্যাপ, ট্র্যাকার স্ক্যান\n• দুটি অ্যাকাউন্ট, দ্বিতীয় কপি থেকে কোড, আপনার ঘড়িতে বিজ্ঞপ্তি, মিউট করা অ্যাপ ও একটি ইতিহাস\n• অফিস অ্যাপে বিজ্ঞাপন ও ট্র্যাকারের জন্য ফিল্টার, লগসহ; প্রতিটি অ্যাপের ইন্টারনেটের সময়; একটি VPN পরীক্ষা\n• ফাইল, অ্যাপ ও ইনস্টলের সহায়ক, নিয়ম, লিঙ্ক ও NFC ট্যাগ, MacroDroid ও Tasker-এর জন্য একটি শর্ত\n• পরিসংখ্যান ও অর্জন, থিম, তালিকার স্টাইল, সহজ ভিউ, ডিম ফোটা\n• স্বাস্থ্য পরীক্ষা, সাহায্যের পেজ, সব সেটিংসে খোঁজা\n• এক ট্যাপে GitHub থেকে আপডেট (শুধু আপনি চাইলে, বা চালু করলে দিনে একবার)\n• নতুন চেহারা ও ছবি, আর আরও ১২টি ভাষা\n\nমূল Shelter থেকে আসছেন? Shelter Plus Switcher অ্যাপ আগে আপনার অফিস অ্যাপের তালিকা সেভ করে রাখে।\n\nপুরোনো সংস্করণ থেকে আপডেট করার পর একবার ফোন রিস্টার্ট করুন: তার আগে Android লক-সংক্রান্ত সেটিংস মানতে চায় না।</string>
     <string name="tools_category_backup">ব্যাকআপ</string>
     <string name="tools_export">Shelter-এর সেটিংস এক্সপোর্ট করুন</string>
     <string name="tools_export_desc">অটো ফ্রিজ তালিকা, গ্রুপ, সুইচ, বিধিনিষেধ, অটোমেশন ও সিঙ্কের অপশন, একটি ফাইলে। কোনো অ্যাপ বা অ্যাপের ডেটা নয়।</string>
     <string name="tools_export_done">সেভ হয়েছে</string>
     <string name="tools_import">সেটিংস ইমপোর্ট করুন</string>
-    <string name="tools_import_desc">এখান থেকে এক্সপোর্ট করা একটি ফাইল থেকে।</string>
+    <string name="tools_import_desc">এখান থেকে এক্সপোর্ট করা একটি ফাইল থেকে</string>
     <string name="tools_import_invalid">এটি Shelter-এর এক্সপোর্ট করা সেটিংস ফাইল নয়।</string>
     <string name="tools_import_confirm">এই ফাইলের সেটিংস বর্তমান সেটিংসের জায়গা নেবে, অফিস প্রোফাইলের বিধিনিষেধসহ। Shelter-এর লক ও অফিস লকে হাত দেওয়া হয় না।</string>
     <string name="tools_import_button">ইমপোর্ট করুন</string>
+    <plurals name="tools_import_done_n">
+        <item quantity="one">%dটি সেটিং ইমপোর্ট হয়েছে</item>
+        <item quantity="other">%dটি সেটিং ইমপোর্ট হয়েছে</item>
+    </plurals>
     <string name="tools_export_apps">অফিস অ্যাপের তালিকা এক্সপোর্ট করুন</string>
     <string name="tools_export_apps_desc">অফিস প্রোফাইলে আপনার ইনস্টল করা অ্যাপগুলোর একটি টেক্সট ফাইল, নতুন ফোনের জন্য চেকলিস্ট হিসেবে। অ্যাপের ডেটা এক্সপোর্ট করা যায় না।</string>
     <string name="tools_category_help">সাহায্য</string>
     <string name="tools_notifications">অফিসের বিজ্ঞপ্তি দেরিতে আসে বা আসেই না</string>
-    <string name="tools_notifications_desc">কী কী দেখবেন, অফিস প্রোফাইলের ঠিক স্ক্রিনগুলোর শর্টকাটসহ।</string>
+    <string name="tools_notifications_desc">কী কী দেখবেন, অফিস প্রোফাইলের ঠিক স্ক্রিনগুলোর শর্টকাটসহ</string>
     <string name="tools_notifications_text">১. ফ্রিজ বা পজ করা অ্যাপ কিছুই পায় না। ফ্রিজ করার উদ্দেশ্যই সেটা।\n\n২. ব্যাটারি সাশ্রয়: অফিস প্রোফাইলের ভেতরে প্রতিটি অ্যাপের নিজস্ব ব্যাটারি সেটিং আছে। অ্যাপটিকে (আর Honor-এ এর জন্য “অ্যাপ লঞ্চ”-ও) বিধিনিষেধহীন / নিজে পরিচালনা-তে সেট করুন। নিচের বোতামটি অফিস প্রোফাইলের ব্যাটারি তালিকা খোলে।\n\n৩. অফিস প্রোফাইল চালু থাকতে হবে: কুইক সেটিংস থেকে অফিস অ্যাপ পজ করা থাকলে এর ভেতরে কিছুই চলে না।\n\n৪. কিছু পুশ পরিষেবার জন্য অফিস প্রোফাইলেও অ্যাপ স্টোর বা প্লে সার্ভিস থাকা দরকার।</string>
     <string name="tools_notifications_battery">ব্যাটারি তালিকা</string>
     <string name="tools_notifications_settings">অফিসের সেটিংস</string>
     <string name="tools_watch">স্মার্টওয়াচ ও অফিসের বিজ্ঞপ্তি</string>
-    <string name="tools_watch_desc">অফিস প্রোফাইলের ভেতরের ঘড়ির অ্যাপ কেন কিছুই দেখে না, আর এর বদলে কী কাজ করে।</string>
+    <string name="tools_watch_desc">অফিস প্রোফাইলের ভেতরের ঘড়ির অ্যাপ কেন কিছুই দেখে না, আর এর বদলে কী কাজ করে</string>
     <string name="tools_watch_text">Android অফিস প্রোফাইলের ভেতরের কোনো অ্যাপকে বিজ্ঞপ্তি পড়তে দেয় না। তাই সেখানে ইনস্টল করা ঘড়ির অ্যাপ কিছুই দেখায় না।\n\nযা কাজ করে: ঘড়ির অ্যাপটি আপনার ব্যক্তিগত প্রোফাইলে রাখুন। বিজ্ঞপ্তির অ্যাক্সেস থাকা ব্যক্তিগত অ্যাপকে Android অফিসের বিজ্ঞপ্তিও দেখতে দেয়, যদি না প্রোফাইলের মধ্যে শেয়ারিং-এ “অফিসের বিজ্ঞপ্তি ব্যক্তিগত অ্যাপ থেকে দূরে রাখুন” চালু থাকে। সেটি বন্ধ রাখুন, তাহলে অফিসের বিজ্ঞপ্তি ঘড়িতে পৌঁছাবে।</string>
     <string name="tools_quiet">অফিস প্রোফাইলে Shelter-এর নিজের বিজ্ঞপ্তি</string>
-    <string name="tools_quiet_desc">অফিস প্রোফাইলের ভেতরে Shelter-এর বিজ্ঞপ্তি সেটিংস খোলে, যেখানে সেগুলো নীরব বা লুকানো যায়।</string>
-    <string name="tools_share_log">ডিবাগ লগ শেয়ার করুন</string>
+    <string name="tools_quiet_desc">অফিস প্রোফাইলের ভেতরে Shelter-এর বিজ্ঞপ্তি সেটিংস খোলে, যেখানে সেগুলো নীরব বা লুকানো যায়</string>
+    <string name="tools_share_log">Shelter-এর লগ শেয়ার করুন</string>
     <string name="tools_share_log_desc">সমস্যা খুঁজতে আপনার পছন্দের কোনো অ্যাপ দিয়ে Shelter-এর লগ ফাইল পাঠায়। এতে অ্যাপের নাম ও Shelter কী করেছে তা থাকে, আপনার অ্যাপের ভেতরের কিছু নয়।</string>
     <string name="tools_share_log_empty">এখনও কোনো লগ নেই।</string>
 
@@ -588,9 +642,10 @@
     </plurals>
     <string name="manage_storage">অফিস প্রোফাইলে স্টোরেজ</string>
     <string name="manage_storage_line">ডেটা %1$s, ক্যাশ %2$s। অ্যাপটি নিজে %3$s এবং দুই প্রোফাইলের জন্য একবারই সংরক্ষিত।</string>
+    <string name="manage_storage_line_system">ডেটা %1$s, ক্যাশ %2$s</string>
     <string name="manage_storage_needs_access">Shelter-কে এটি পড়তে দিতে ট্যাপ করুন (অফিস প্রোফাইলে ব্যবহারের অ্যাক্সেস লাগে)।</string>
     <string name="tools_storage">অফিস প্রোফাইলের ব্যবহৃত স্টোরেজ</string>
-    <string name="tools_storage_desc">মোট এবং প্রতিটি অ্যাপের।</string>
+    <string name="tools_storage_desc">মোট এবং প্রতিটি অ্যাপের</string>
     <string name="tools_storage_total">অফিস অ্যাপের ডেটা: %1$s</string>
     <string name="tools_storage_files">ফাইল (ছবি, ডাউনলোড ইত্যাদি): %1$s</string>
     <string name="tools_storage_line">ডেটা %1$s, ক্যাশ %2$s</string>
@@ -650,17 +705,21 @@
         <item quantity="other">%d মিনিটের জন্য</item>
     </plurals>
     <string name="recipes">তৈরি রেসিপি</string>
-    <string name="recipes_desc">MacroDroid ও Tasker-এর জন্য উদাহরণ, ধাপে ধাপে।</string>
+    <string name="recipes_desc">MacroDroid ও Tasker-এর জন্য উদাহরণ, ধাপে ধাপে</string>
     <string name="recipes_text">MacroDroid-এ Shelter পাবেন Add action, Applications, “Tasker / Locale plugin”, Shelter-এ। Tasker-এ এটি আছে Plugin, Shelter-এ। যে স্ক্রিন খোলে, সেখানে Shelter কী করবে তা বেছে নিন।\n\n১. বাড়ি থেকে বেরোলে অফিস অ্যাপ ফ্রিজ করুন\nট্রিগার: Wi-Fi SSID transition, বাড়ির নেটওয়ার্ক থেকে বিচ্ছিন্ন।\nঅ্যাকশন: Shelter, “সব অফিস অ্যাপ ফ্রিজ করুন”।\n\n২. ফিরে এলে সেগুলো আনফ্রিজ করুন\nট্রিগার: Wi-Fi SSID transition, বাড়ির নেটওয়ার্কে যুক্ত।\nঅ্যাকশন: Shelter, “সব আনফ্রিজ করুন”।\n\n৩. ঘুমের সময়\nট্রিগার: Day / time, প্রতিদিন ২৩:০০-এ।\nঅ্যাকশন: Shelter, “অটো ফ্রিজ তালিকা ফ্রিজ করে লক করুন”।\n(Shelter নিজেও এটি করতে পারে: অটোমেশন, “প্রতিদিন যে সময়ে ফ্রিজ হবে”।)\n\n৪. এমন ব্যাংকিং অ্যাপ, যা শুধু ব্যবহারের সময় জেগে থাকে\nট্রিগার: Shortcut launched, অথবা MacroDroid-এর একটি কুইক সেটিংস টাইল।\nঅ্যাকশন: Shelter, “একটি অ্যাপ আনফ্রিজ করুন”, অ্যাপটি বেছে নিন, “১৫ মিনিটের জন্য”।\n\n৫. ব্যাটারি কম হলে একটি গ্রুপ ফ্রিজ করুন\nট্রিগার: Battery level, ২০ শতাংশের নিচে।\nঅ্যাকশন: Shelter, “একটি গ্রুপ ফ্রিজ করুন”, গ্রুপটি বেছে নিন।\n\n৬. শুধু চার্জ হওয়ার সময় স্ক্রিনশট সিঙ্ক\nট্রিগার: Power connected। অ্যাকশন: Shelter, “স্ক্রিনশট সিঙ্ক চালু”।\nদ্বিতীয় ম্যাক্রো: Power disconnected, “স্ক্রিনশট সিঙ্ক বন্ধ”।\n\nএগুলোর সবগুলোর জন্য “অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন” চালু থাকতে হবে, আর Shelter-এর “অন্য অ্যাপের ওপরে দেখানো” অনুমতি লাগবে, যাতে স্ক্রিনে না থাকা অবস্থাতেও এটি কাজ করতে পারে।</string>
 
     <!-- Shortcuts that survive -->
     <string name="batch_shortcuts">প্রতিটি অ্যাপের জন্য একটি শর্টকাট</string>
     <string name="tools_shortcuts">হোম স্ক্রিনের শর্টকাট</string>
-    <string name="tools_shortcuts_desc">আপনার তৈরি শর্টকাটগুলো এখনও আছে কি না দেখুন, আর হারিয়ে যাওয়াগুলো ফিরিয়ে আনুন।</string>
+    <string name="tools_shortcuts_desc">আপনার তৈরি শর্টকাটগুলো এখনও আছে কি না দেখুন, আর হারিয়ে যাওয়াগুলো ফিরিয়ে আনুন</string>
     <string name="tools_shortcuts_none">এই সংস্করণ ইনস্টল হওয়ার পর থেকে Shelter কোনো শর্টকাট তৈরি করেনি। এখন থেকে তৈরি শর্টকাটগুলো এখানে মনে রাখা হবে।</string>
     <plurals name="tools_shortcuts_all_there">
         <item quantity="one">আপনার %dটি শর্টকাট এখনও হোম স্ক্রিনে আছে।</item>
         <item quantity="other">সব %dটি শর্টকাট এখনও হোম স্ক্রিনে আছে।</item>
+    </plurals>
+    <plurals name="tools_shortcuts_missing_n">
+        <item quantity="one">এই %dটি শর্টকাট আর হোম স্ক্রিনে নেই:</item>
+        <item quantity="other">এই %dটি শর্টকাট আর হোম স্ক্রিনে নেই:</item>
     </plurals>
     <string name="tools_shortcuts_restore">সেগুলো ফিরিয়ে আনুন</string>
     <string name="tools_shortcuts_forget">সেগুলো ভুলে যান</string>
@@ -670,14 +729,16 @@
     <string name="policy_pick_work_from_personal_desc">কোনো ব্যক্তিগত অ্যাপ ফাইল বাছতে বললে (সংযুক্ত করা, আপলোড), সিস্টেমের ফাইল পিকার তার “অফিস” ট্যাবে অফিস প্রোফাইলের ফাইলও দেখায়। শুধু আপনার বাছাই করা ফাইলটিই দেওয়া হয়।</string>
 
     <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
+    <string name="policy_pick_work_from_personal_desc_short">ব্যক্তিগত অ্যাপ আপনার বেছে নেওয়া অফিসের ফাইল সংযুক্ত করতে পারে</string>
     <string name="category_sync_to_work">অফিস প্রোফাইলের ভেতরে</string>
     <string name="sync_to_work_folders">অফিস প্রোফাইলে সিঙ্ক করা ব্যক্তিগত ফোল্ডার</string>
-    <string name="sync_to_work_folders_desc">আপনার বেছে নেওয়া ফোল্ডারের নতুন ছবি ও ভিডিও অফিস প্রোফাইলের একই ফোল্ডারে কপি হয়। “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু থাকতে হবে।</string>
-    <string name="sync_to_work_needs_sync">আগে “অফিসের স্ক্রিনশট সিঙ্ক করুন” চালু করুন। এটি দুই প্রোফাইলের মধ্যে সেই সংযোগ রাখে, যা এখানে ব্যবহার হয়।</string>
+    <string name="sync_to_work_folders_desc">আপনার বেছে নেওয়া ফোল্ডারের নতুন ছবি ও ভিডিও অফিস প্রোফাইলের একই ফোল্ডারে কপি হয়। “অফিসের স্ক্রিনশট কপি করুন” চালু থাকতে হবে।</string>
+    <string name="sync_to_work_needs_sync">আগে “অফিসের স্ক্রিনশট কপি করুন” চালু করুন। এটি দুই প্রোফাইলের মধ্যে সেই সংযোগ রাখে, যা এখানে ব্যবহার হয়।</string>
     <string name="sync_to_work_permission">Shelter আপনার ছবি ও ভিডিও দেখতে পাচ্ছে না। অনুমতি দিন (সবগুলোর, শুধু কিছু বাছাই করা নয়), তারপর আবার চেষ্টা করুন।</string>
     <string name="sync_to_work_none">আপনার ব্যক্তিগত প্রোফাইলে এখনও ছবি বা ভিডিওসহ কোনো ফোল্ডার নেই।</string>
     <string name="copy_folder">একটি ব্যক্তিগত ফোল্ডার অফিস প্রোফাইলে কপি করুন</string>
     <string name="copy_folder_desc">একবারে, ভেতরের সব কিছুসহ। যেমন কোনো চ্যাট অ্যাপের ব্যাকআপ ফোল্ডার, যাতে অফিস প্রোফাইলের কপিটি সেখান থেকে রিস্টোর করতে পারে।</string>
+    <string name="copy_folder_desc_short">একবারের জন্য একটি ফোল্ডার কপি করুন, যেমন চ্যাট অ্যাপের ব্যাকআপ</string>
     <string name="copy_folder_access">অফিস প্রোফাইলে ফাইলগুলো একই জায়গায় (%1$s) রাখতে সেখানে Shelter-এর “সব ফাইলের অ্যাক্সেস” দরকার। এটি ছাড়া ছবি, ভিডিও ও গান তাদের সাধারণ ফোল্ডারে যায়, আর বাকি সব Download/Shelter-এ।</string>
     <string name="copy_folder_give_access">অ্যাক্সেস দিন</string>
     <string name="copy_folder_anyway">তবুও কপি করুন</string>
@@ -686,6 +747,7 @@
     <string name="access_all_files">পরের স্ক্রিনে Shelter-কে (অফিস ব্যাজওয়ালাটি) সব ফাইলের অ্যাক্সেস দিন।</string>
     <string name="rescue">সব অফিস ফাইল আমার ব্যক্তিগত স্টোরেজে কপি করুন</string>
     <string name="rescue_desc">অফিস প্রোফাইলের ছবি, ডাউনলোড ও অন্যান্য ফাইল। প্রোফাইল মোছার আগে এটি করুন। অ্যাপ নিজের ভেতরে যা রাখে (চ্যাট, লগইন), তা কেউই কপি করতে পারে না।</string>
+    <string name="rescue_desc_short">ছবি, ডাউনলোড ও অন্য ফাইল। প্রোফাইল মোছার আগে এটি করুন</string>
     <string name="rescue_first">আগে ফাইলগুলো বাইরে কপি করুন</string>
     <string name="rescue_access">অফিস প্রোফাইলের ভেতরে “সব ফাইলের অ্যাক্সেস” থাকলে Shelter প্রতিটি ফাইল কপি করতে পারে। না থাকলে শুধু ছবি ও ভিডিও।</string>
     <string name="rescue_media_only">শুধু ছবি ও ভিডিও</string>

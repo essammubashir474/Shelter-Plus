@@ -11,6 +11,9 @@
     <string name="welcome_goal_text">你会得到一份简短的步骤清单。之后随时可以更改。</string>
 
     <!-- 目标图块 -->
+    <string name="welcome_notifications_title">通知</string>
+    <string name="welcome_notifications">应用被冻结或需要你处理时，Shelter Plus 会通知你。要允许通知吗？</string>
+    <string name="welcome_notifications_allow">允许</string>
     <string name="guide_goal_second_short">第二个账号</string>
     <string name="guide_goal_untrusted_short">不信任的应用</string>
     <string name="guide_goal_kids_short">孩子</string>

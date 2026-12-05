@@ -29,8 +29,9 @@
     <string name="lockplus_keep_separate">始终保持独立的工作锁屏</string>
     <string name="lockplus_keep_separate_desc">工作资料无法再改回与手机共用「一个锁」。使用自动锁定或更强的锁屏时会自动开启，否则 Android 会把这些设置也应用到手机的锁屏上。</string>
     <string name="lockplus_keep_separate_desc_short">工作应用无法改回使用手机的锁屏</string>
-    <string name="lockplus_lock_now">立即锁定工作资料</string>
+    <string name="lockplus_lock_now">立即锁定工作应用</string>
     <string name="lockplus_lock_now_desc">工作应用会再次要求输入工作 PIN 码。手机保持解锁状态。</string>
+    <string name="lockplus_lock_now_needs_pin">需要先设置工作 PIN 码</string>
     <string name="lockplus_locked">工作资料已锁定</string>
     <string name="lockplus_need_own_title">工作资料需要独立的锁屏</string>
     <string name="lockplus_need_own_text">只有工作资料有自己的锁屏时，这项功能才有效。如果与手机共用「一个锁」，Android 会把它应用到手机的锁屏上（比如锁定整部手机）。要先设置工作锁屏吗？</string>
@@ -85,7 +86,7 @@
     <string name="lockplus_strength_too_weak">你的工作 PIN 码比这个要求弱。请在「独立的工作锁屏」中更改。</string>
     <string name="lockplus_strength_change_now">你当前的工作 PIN 码比这个要求弱。Android 只有在你更改 PIN 码时才会按新要求检查。现在更改吗？</string>
     <string name="lockplus_strength_change_yes">更改</string>
-    <string name="lockplus_pin_hours">至少每隔多久要求输入 PIN 码…</string>
+    <string name="lockplus_pin_hours">多久要求输入一次工作 PIN 码</string>
     <string name="lockplus_pin_hours_default">72 小时（Android 默认）</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="other">%1$d 小时，即使使用了指纹或面容</item>
@@ -99,14 +100,14 @@
     <string name="lockplus_shizuku_off_desc_short">在 Shizuku 应用中启动它，然后再回来</string>
     <string name="lockplus_shizuku_allow">允许 Shelter 使用 Shizuku</string>
     <string name="lockplus_shizuku_allow_desc">Shizuku 只会询问你一次</string>
-    <string name="lockplus_pause_now">立即暂停工作资料</string>
+    <string name="lockplus_pause_now">立即暂停工作应用</string>
     <string name="lockplus_pause_now_desc">就像系统的「工作应用」开关：工作应用会停止，也不发送通知</string>
     <string name="lockplus_pause_now_desc_short">工作应用会停止，也不发送通知</string>
     <string name="lockplus_pause_confirm">在工作资料重新开启前，工作应用会停止，不发出任何内容；如果它有自己的锁屏，它的文件会一直密封，直到输入工作 PIN 码。Shelter 会关闭，因为工作资料暂停期间它无法连接。</string>
     <string name="lockplus_pause_yes">暂停</string>
-    <string name="lockplus_pause_at">每天暂停的时间</string>
-    <string name="lockplus_resume_at">每天重新开启的时间</string>
-    <string name="lockplus_daily_at">每天 %1$s</string>
+    <string name="lockplus_pause_at">每天暂停</string>
+    <string name="lockplus_resume_at">每天重新开启</string>
+    <string name="lockplus_daily_at">在 %1$s</string>
     <string name="lockplus_schedule_set">选择时间</string>
     <string name="lockplus_schedule_needs_shizuku">已保存。只有在 Shizuku 运行且 Shelter 可以使用它时才有效；否则到时 Shelter 会显示一条通知。</string>
     <string name="lockplus_resume_at_note">已保存。如果工作资料有自己的锁屏，到时 Android 会先要求输入工作 PIN 码，再开启它。</string>
@@ -114,6 +115,7 @@
     <string name="lockplus_pause_status_none">没有每日暂停</string>
     <string name="lockplus_pause_status_resume">%1$s 重新开启</string>
 
+    <string name="lockplus_pause_status_at">每天 %1$s 暂停</string>
     <string name="lockplus_section_recovery">恢复码</string>
     <string name="lockplus_rec_status_none">未设置</string>
     <string name="lockplus_rec_status_waiting">等待你输入工作 PIN 码</string>
@@ -173,6 +175,9 @@
     <string name="lockplus_rec_err_short">新 PIN 码至少需要 4 个字符。</string>
     <string name="lockplus_rec_err_format">恢复码由 20 个字母和数字组成。</string>
     <string name="lockplus_rec_err_wrong">这不是正确的恢复码。</string>
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="other">输错次数太多。请 %1$d 秒后再试。</item>
+    </plurals>
     <string name="lockplus_rec_err_none">这个工作资料中没有设置恢复码。</string>
     <string name="lockplus_rec_err_inactive">恢复码从未开启：生成后没有输入过工作 PIN 码。它无法使用。</string>
     <string name="lockplus_rec_err_rejected">Android 不接受新的 PIN 码。</string>
@@ -210,14 +215,15 @@
     <string name="lockplus_bio_action_shelter">重新允许指纹</string>
     <string name="lockplus_bio_action_worklock">打开工作锁屏设置</string>
 
-    <string name="lockplus_section_admin">管理员拦截说明</string>
+    <string name="lockplus_section_admin">有操作被拦截时的提示</string>
     <string name="lockplus_support">说明被拦截的操作</string>
     <string name="lockplus_support_desc">当 Shelter 的某个开关拦截了操作时，Android 会显示：「%1$s」</string>
-    <string name="lockplus_support_edit">更改说明</string>
-    <string name="lockplus_support_edit_desc">你自己的简短文字，最多 200 个字符。留空则使用 Shelter 的说明。</string>
-    <string name="lockplus_support_edit_desc_short">你自己的简短文字，留空则使用 Shelter 的</string>
+    <string name="lockplus_support_desc_short">Shelter 拦截某项操作时，Android 会显示你的提示</string>
+    <string name="lockplus_support_edit">更改提示</string>
+    <string name="lockplus_support_edit_desc">写下你自己的提示，最多 200 个字符。留空则使用默认提示。</string>
+    <string name="lockplus_support_edit_desc_short">写下你自己的提示，或留空使用默认提示</string>
     <string name="lockplus_support_edit_hint">例如：有意关闭，详见 Shelter</string>
-    <string name="lockplus_support_short_default">已在 Shelter Plus 中关闭。这个工作资料由你自己管理：打开 Shelter 即可更改。</string>
+    <string name="lockplus_support_short_default">已在 Shelter 中关闭。打开 Shelter 即可更改。</string>
     <string name="lockplus_support_long_default">这个工作资料由 Shelter Plus 管理，它是你自己安装和控制的应用。没有其他人管理它。提到你的「管理员」或「IT」的消息，指的是你在 Shelter 中开启的某个开关。</string>
 
     <!-- 自动化本页 -->

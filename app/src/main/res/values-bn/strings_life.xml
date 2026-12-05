@@ -60,6 +60,18 @@
     </plurals>
     <string name="life_busy_permission">অফিস প্রোফাইলের ভেতরে “ব্যস্ত” দেখাতে Shelter আপনার ব্যক্তিগত ক্যালেন্ডারের ইভেন্টগুলোর শুধু শুরু ও শেষের সময় পড়ে (শিরোনাম, জায়গা বা লোকজন কখনও নয়)। Android আপনাকে ক্যালেন্ডারের অ্যাক্সেস দিতে বলবে।</string>
     <string name="life_busy_options">কী কপি হবে</string>
+    <plurals name="life_busy_options_desc_n">
+        <item quantity="one">আগামী %1$d দিন, সারাদিনের ইভেন্ট বাদে</item>
+        <item quantity="other">আগামী %1$d দিন, সারাদিনের ইভেন্ট বাদে</item>
+    </plurals>
+    <plurals name="life_busy_options_all_day_n">
+        <item quantity="one">আগামী %1$d দিন, সারাদিনের ইভেন্টসহ</item>
+        <item quantity="other">আগামী %1$d দিন, সারাদিনের ইভেন্টসহ</item>
+    </plurals>
+    <plurals name="life_busy_days_n">
+        <item quantity="one">আগামী %1$d দিন</item>
+        <item quantity="other">আগামী %1$d দিন</item>
+    </plurals>
     <string name="life_busy_all_day_on">সারাদিনের ইভেন্টও রাখুন</string>
     <string name="life_busy_all_day_off">সারাদিনের ইভেন্ট বাদ দিন</string>
     <string name="life_busy_auto">নিয়মিত আপডেট করুন</string>
@@ -87,7 +99,7 @@
     <string name="life_qs_some_refused">কিছু জিনিস বাদ পড়েছে: যে অ্যাপ থেকে শেয়ার করছেন, সেটি নিজে যে ফাইল হাতে দেয়, Shelter শুধু সেগুলোই পাঠায়।</string>
 
     <!-- দুটি নম্বর -->
-    <string name="life_two">দুটি নম্বর, ব্যাংক ও UPI অ্যাপ</string>
+    <string name="life_two">দ্বিতীয় নম্বর ও ব্যাংক অ্যাপ</string>
     <string name="life_two_open">কোনো অ্যাপের দ্বিতীয় অ্যাকাউন্ট</string>
     <string name="life_two_open_desc">দ্বিতীয় WhatsApp, SMS-এ আসা কোড, দ্বিতীয় নম্বর, আর যেসব ব্যাংক অ্যাপ SIM যাচাই করে</string>
     <string name="life_number">দ্বিতীয় নম্বর</string>
@@ -96,10 +108,12 @@
     <string name="life_number_text">Android SIM-এর ফোন ও SMS ব্যক্তিগত প্রোফাইলেই রাখে। অফিস প্রোফাইলের নিজের কোনো নম্বর থাকতে পারে না, তাই দ্বিতীয় অ্যাকাউন্টের (WhatsApp, Telegram, Signal) জন্য অন্য কোথাও থেকে দ্বিতীয় নম্বর লাগে:\n\n১. দ্বিতীয় SIM বা eSIM। বেশিরভাগ ফোনে দুটি চলে। ওই নম্বর দিয়ে দ্বিতীয় অ্যাকাউন্ট রেজিস্টার করুন: কোডটি ব্যক্তিগত Messages অ্যাপে আসে, আর Shelter-এর কোড পাঠানোর সুবিধা (দুটি অ্যাকাউন্ট পেজে “অফিস অ্যাপের জন্য কোড”) দিয়ে সেটি অফিস অ্যাপে কপি করতে পারবেন।\n\n২. অফিস প্রোফাইলে ইনস্টল করা কোনো কলিং অ্যাপের নম্বর (আপনার এলাকায় পাওয়া যায় এমন অনলাইন নম্বর সার্ভিস)। এটি ইন্টারনেটে কল ও মেসেজ পায়, তাই সেখানে কাজ করে। কিছু মেসেঞ্জার এমন নম্বর নেয় না।\n\n৩. ল্যান্ডলাইন বা আপনার এখনও থাকা কোনো পুরোনো নম্বর: অ্যাপ রেজিস্টার করার সময় SMS-এর বদলে “আমাকে কল করুন” বাছুন।\n\nWhatsApp Business ল্যান্ডলাইনও ব্যবহার করতে পারে। নম্বরটি চালু রাখুন: নম্বরটি পরে যে পাবে, সে অ্যাকাউন্টটি দখল করে নিতে পারে।</string>
 
     <!-- SIM-এর সঙ্গে জোড়া -->
-    <string name="life_sim">যেসব ব্যাংক ও UPI অ্যাপ SIM যাচাই করে</string>
-    <string name="life_sim_intro">অনেক UPI, ওয়ালেট ও ব্যাংক অ্যাপ ফোন থেকে একটি SMS পাঠিয়ে আপনার অ্যাকাউন্টকে SIM-এর সঙ্গে জুড়ে দেয়। অফিস প্রোফাইলের ভেতর থেকে প্রায়ই সেই SMS পাঠানো যায় না, তাই সেটআপ ব্যর্থ হয়।</string>
+    <string name="life_sim">যেসব ব্যাংক ও পেমেন্ট অ্যাপ আপনার SIM যাচাই করে</string>
+    <string name="life_sim_intro">অনেক ব্যাংক, ওয়ালেট ও পেমেন্ট অ্যাপ (যেমন ভারতের UPI অ্যাপ) ফোন থেকে একটি SMS পাঠিয়ে আপনার অ্যাকাউন্টকে SIM-এর সঙ্গে জুড়ে দেয়। অফিস প্রোফাইলের ভেতর থেকে প্রায়ই সেই SMS পাঠানো যায় না, তাই সেটআপ ব্যর্থ হয়।</string>
     <string name="life_sim_blocked">এই ফোন অফিস প্রোফাইলকে একেবারেই SMS পাঠাতে দেয় না। এই অ্যাপগুলো ব্যক্তিগত প্রোফাইলে রাখুন।</string>
     <string name="life_sim_none">অফিস প্রোফাইলের কোনো অ্যাপ SMS পাঠানোর অনুমতি চায় না।</string>
+    <string name="life_sim_no_banks">অফিস প্রোফাইলের কোনো ব্যাংক অ্যাপ SIM যাচাই করে না</string>
+    <string name="life_sim_others">SMS পাঠাতে পারে এমন অন্য অ্যাপ</string>
     <string name="life_sim_links">ব্যক্তিগত Messages অ্যাপ থেকে তাদের SMS পাঠান</string>
     <string name="life_sim_links_desc">অফিস অ্যাপের মেসেজ, ফোন, ম্যাপ ও ই-মেইল লিঙ্ক ব্যক্তিগত অ্যাপে খোলে। তখন যেসব অ্যাপ যাচাইয়ের SMS পাঠাতে Messages অ্যাপকে বলে, সেগুলো কাজ করে: আপনি ব্যক্তিগত Messages অ্যাপে SIM থেকে পাঠান চাপেন।</string>
     <string name="life_sim_known">SMS দিয়ে আপনার অ্যাকাউন্ট SIM-এর সঙ্গে জোড়ে</string>
@@ -120,11 +134,11 @@
     <!-- ড্রাইভার সেটআপ -->
     <string name="life_driver">গিগ কাজ: ড্রাইভার সেটআপ</string>
     <string name="life_driver_intro">রাইড ও ডেলিভারি অ্যাপকে সবসময় চালু থাকতে হয়, আপনি কোথায় আছেন জানতে হয় আর জোরে বাজতে হয়। এর অনুরোধ কী আটকাতে পারে, দেখতে কোনো অ্যাপে ট্যাপ করুন।</string>
-    <string name="life_driver_none">অফিস প্রোফাইলে এখনও কোনো ড্রাইভার বা ডেলিভারি অ্যাপ নেই। “ড্রাইভার অ্যাপ যোগ করুন” দিয়ে আপনারটি যোগ করুন।</string>
+    <string name="life_driver_none">অফিস প্রোফাইলে এখনও কোনো ড্রাইভার বা ডেলিভারি অ্যাপ নেই।</string>
     <string name="life_driver_check_desc">এর রাইড ও অর্ডারের অনুরোধ কী আটকাতে পারে, দেখুন</string>
     <string name="life_driver_add">ড্রাইভার অ্যাপ যোগ করুন</string>
     <string name="life_driver_add_desc">যে অফিস অ্যাপে আপনি কাজ নেন</string>
-    <string name="life_driver_warning">কিছু প্ল্যাটফর্ম সেই অ্যাকাউন্ট ব্লক করে, যা তাদের অ্যাপের ক্লোন বা দ্বিতীয় কপিতে চলে, বা যা দুটি ফোনে চলে। প্রতিটি অ্যাকাউন্ট শুধু এক জায়গায় ব্যবহার করুন, আর দ্বিতীয় কপির ওপর ভরসা করার আগে প্ল্যাটফর্মের নিয়ম পড়ে নিন।</string>
+    <string name="life_driver_warning">কিছু অ্যাপ দুই জায়গায় ব্যবহার করা অ্যাকাউন্ট ব্লক করে দেয়। প্রতিটি অ্যাকাউন্ট শুধু এক জায়গায় ব্যবহার করুন।</string>
     <string name="life_driver_awake">ফ্রিজ বা পজ করা নেই</string>
     <string name="life_driver_asleep">ফ্রিজ বা পজ করা: এটি কিছুই পেতে পারে না</string>
     <string name="life_driver_no_autofreeze">Shelter-এর অটোমেশন কখনও ফ্রিজ করে না</string>
@@ -230,6 +244,10 @@
     <string name="life_more_tap">আরও সময় চাইতে ট্যাপ করুন।</string>
     <string name="life_more_tap_page">আরও সময় দিতে ট্যাপ করুন।</string>
     <string name="life_more_title">%1$s-এর জন্য আরও সময়</string>
+    <plurals name="life_more_minutes_n">
+        <item quantity="one">আরও %1$d মিনিট</item>
+        <item quantity="other">আরও %1$d মিনিট</item>
+    </plurals>
     <plurals name="life_more_opens">
         <item quantity="one">আরও %1$dবার খোলা</item>
         <item quantity="other">আরও %1$dবার খোলা</item>
@@ -251,7 +269,7 @@
     <string name="life_opens_today">আজ %2$dবারের মধ্যে %1$dবার</string>
     <string name="life_opens_none_left">আজ আর খোলা বাকি নেই।</string>
     <string name="life_opens_add">খোলার সংখ্যায় সীমা দিন</string>
-    <string name="life_opens_add_desc">মিনিটের বদলে কোনো অ্যাপকে দিনে নির্দিষ্ট কয়েকবার খোলার অনুমতি দিন</string>
+    <string name="life_opens_add_desc">কোনো অ্যাপ দিনে মাত্র কয়েকবার খোলা যাবে</string>
     <string name="life_opens_for">%1$s দিনে কতবার খোলা যাবে</string>
     <string name="life_opens_remove">খোলার সংখ্যায় সীমা নেই</string>
     <string name="life_opens_desc">এক মিনিটের মধ্যে ফিরে এলে একই বার ধরা হয়। সীমার চেয়ে একবার বেশি খুললেই অ্যাপটি মাঝরাত পর্যন্ত পজ হয়। দৈনিক সীমার মতোই ব্যবহারের অ্যাক্সেস লাগে।</string>
@@ -266,8 +284,8 @@
     <!-- ব্যক্তিগত অ্যাপ -->
     <string name="life_p">ব্যক্তিগত অ্যাপ (Shizuku দিয়ে)</string>
     <string name="life_p_desc">অফিস প্রোফাইলের বাইরের অ্যাপের দৈনিক সীমা ও ঘুমের সময়। Shelter সেগুলো Shizuku দিয়ে পজ করে, সিস্টেমের নিজের অ্যাপ টাইমারের মতোই। পজ করা অ্যাপ Shizuku দিয়েই ফিরে আসে: Shizuku থেমে গেলে (রিস্টার্টের পর) এটি আবার না চলা পর্যন্ত সেগুলো পজ থাকে।</string>
-    <string name="life_p_shizuku_missing">Shizuku চলছে না</string>
-    <string name="life_p_shizuku_missing_desc">ব্যক্তিগত অ্যাপ পজ করতে দরকার</string>
+    <string name="life_p_shizuku_missing">Shizuku অ্যাপ চালু করুন</string>
+    <string name="life_p_shizuku_missing_desc">ব্যক্তিগত অ্যাপ পজ করতে Shelter-এর এটি দরকার</string>
     <string name="life_p_shizuku_text">Shelter অফিস প্রোফাইল চালায়, কিন্তু ব্যক্তিগত অ্যাপের ওপর এর কোনো হাত নেই। Shizuku নামের একটি ফ্রি অ্যাপ Shelter-কে সেগুলো পজ করার অধিকার ধার দেয়। Shizuku ইনস্টল করুন, চালু করুন (ওয়্যারলেস ডিবাগিং বা কম্পিউটার দিয়ে), তারপর এখানে ফিরে আসুন।</string>
     <string name="life_p_shizuku_allow">Shelter-কে Shizuku ব্যবহারের অনুমতি দিন</string>
     <string name="life_p_shizuku_allow_desc">Shizuku আপনাকে একবার জিজ্ঞেস করে</string>
@@ -345,8 +363,8 @@
         <item quantity="other">%dটি পরিচিতি কপি হয়েছে</item>
     </plurals>
     <string name="life_contacts_status_none">দ্বিতীয় WhatsApp শুধু আপনার বাছাই করা লোকদের দেখবে</string>
-    <string name="life_busy_status">অফিসের ক্যালেন্ডারে আপনাকে ব্যস্ত দেখায়</string>
-    <string name="life_qs_status">অফিস অ্যাপ থেকে Quick Share-এ ফাইল পাঠান</string>
+    <string name="life_busy_status">আপনি কখন ব্যস্ত, অন্যরা দেখতে পান</string>
+    <string name="life_qs_status">কাছের ফোনে ফাইল পাঠান</string>
     <plurals name="life_driver_status_n">
         <item quantity="one">%dটি ড্রাইভার অ্যাপ</item>
         <item quantity="other">%dটি ড্রাইভার অ্যাপ</item>
@@ -358,7 +376,7 @@
     <string name="life_assisted_status">ব্যাংকিং অ্যাপের জন্য নিরাপদ জায়গা</string>
     <string name="life_room_status">চাকরির জন্য অফিস প্রোফাইল দরকার হলে</string>
 
-    <string name="life_two_open_desc_short">দ্বিতীয় WhatsApp, SMS কোড, দ্বিতীয় নম্বর</string>
+    <string name="life_two_open_desc_short">আরেকটি WhatsApp, SMS কোড, বাড়তি নম্বর</string>
     <string name="life_contacts_auto_desc_short">Shelter খুললে বদলগুলো কপি করে, দিনে বড়জোর দুবার</string>
     <string name="life_contacts_remove_desc_short">কপিগুলো মুছে দেয়; ব্যক্তিগত পরিচিতি থেকে যায়</string>
     <string name="life_busy_auto_desc_short">Shelter খুললে বদলগুলো কপি করে, দিনে বড়জোর দুবার</string>

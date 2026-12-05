@@ -7,7 +7,7 @@
         <item quantity="other">%d 个应用会自动冻结</item>
     </plurals>
     <string name="automation_status_off">还没有应用会自动冻结</string>
-    <string name="automation_status_api_on">MacroDroid：开启</string>
+    <string name="automation_status_api_on">其他应用：开启</string>
     <string name="automation_category_plus_short">更多自动化</string>
     <string name="automation_screen_off_short">屏幕关闭后冻结</string>
     <string name="automation_api_desc_short">MacroDroid 和 Tasker 可以冻结、解冻、打开应用和锁定</string>
@@ -33,6 +33,7 @@
     <string name="auto_access_give">允许</string>
 
     <!-- 规则 -->
+    <string name="auto_phone_status_partly">需要你的允许</string>
     <string name="rules_lead">发生某件事时，Shelter 替你做点什么。</string>
     <plurals name="rules_status_n">
         <item quantity="other">%d 条规则</item>
@@ -41,8 +42,8 @@
     <string name="rules_hero_add">添加规则</string>
     <string name="rules_undo_desc_short">通过通知撤销规则或模式所做的更改</string>
     <string name="auto_rules">规则</string>
-    <string name="auto_rules_open">规则</string>
-    <string name="auto_rules_open_desc">应用打开时、在其他国家/地区时、满足多个条件时...</string>
+    <string name="auto_rules_open">打开「规则」</string>
+    <string name="auto_rules_open_desc">在应用打开时、旅行时等情况下自动执行操作</string>
     <string name="auto_rules_tap_hint">点按规则即可暂停、添加条件（「仅当...」）、分享或删除它。</string>
     <string name="auto_rules_note">对于地点（到家、离开公司），Shelter 需要一直获取你的位置，所以这类规则交给 Wi-Fi 规则，或者使用 Shelter 插件的 MacroDroid 或 Tasker。关于应用的规则需要工作资料中的使用情况访问权限；关于手机网络的规则不需要任何权限。</string>
     <string name="auto_rule_app_open">某个工作应用打开...</string>
@@ -128,6 +129,9 @@
     <string name="auto_folders">工作文件夹</string>
     <string name="auto_folders_desc">主屏幕上的工作应用文件夹，适用于没有「工作」标签页的桌面。点按应用即可解冻并打开它。</string>
     <string name="auto_folder_all">所有工作应用</string>
+    <plurals name="auto_folder_all_desc_n">
+        <item quantity="other">%1$d 个应用</item>
+    </plurals>
     <plurals name="auto_folder_count">
         <item quantity="other">%d 个应用</item>
     </plurals>
@@ -177,11 +181,11 @@
 
     <!-- 改变手机设置的模式 -->
     <string name="auto_phone">改变手机设置的模式</string>
-    <string name="auto_phone_desc">模式还可以设置铃声、勿扰模式、亮度和媒体音量。请在「模式」中选择：点按一个模式，然后点按「手机设置」。在 Shelter 中切换模式（包括在 Plus 标签页中），或通过自动化应用（菜单中的「自动化本页」）切换时，这些设置会随之改变。由定时、规则、图块或其他应用触发的切换也会改变它们，前提是「同步工作截图」已开启（它负责从工作资料传递消息）。</string>
+    <string name="auto_phone_desc">模式还可以设置铃声、勿扰模式、亮度和媒体音量。请在「模式」中选择：点按一个模式，然后点按「手机设置」。在 Shelter 中切换模式（包括在 Plus 标签页中），或通过自动化应用（菜单中的「自动化本页」）切换时，这些设置会随之改变。由定时、规则、图块或其他应用触发的切换也会改变它们，前提是「复制工作截图」已开启（它负责从工作资料传递消息）。</string>
     <string name="auto_phone_dnd">勿扰权限</string>
-    <string name="auto_phone_dnd_needed">勿扰模式和静音铃声需要此权限。点按即可允许 Shelter。</string>
+    <string name="auto_phone_dnd_needed">让模式可以开启勿扰模式或将手机静音。点按即可允许</string>
     <string name="auto_phone_write">修改系统设置</string>
-    <string name="auto_phone_write_needed">调节亮度需要此权限。点按即可允许 Shelter。</string>
+    <string name="auto_phone_write_needed">让模式可以调节屏幕亮度。点按即可允许</string>
     <string name="auto_phone_modes">打开「模式」</string>
     <string name="auto_phone_modes_desc">选择每个模式要改变什么</string>
     <string name="auto_phone_dnd_ask">要更改勿扰模式或让手机静音，Android 需要你允许 Shelter 一次。在下一个页面中，选择 Shelter 并允许。</string>
@@ -246,14 +250,15 @@
     <string name="auto_cfg_title">应用设置</string>
     <string name="auto_cfg_intro">%1$s 提供的设置。更改会在应用下次读取设置时生效，通常是再次打开它时。</string>
     <string name="auto_cfg_mode_intro">模式「%2$s」开启期间对 %1$s 所做的更改。模式结束后，设置会恢复原样。</string>
-    <string name="auto_cfg_lead">%1$s 允许 Shelter 为它设置的选项。</string>
+    <string name="auto_cfg_lead">Shelter 可以帮你更改的 %1$s 设置。</string>
     <string name="auto_cfg_mode_lead">模式「%2$s」会更改的 %1$s 设置。</string>
     <plurals name="auto_cfg_status_n">
         <item quantity="other">已设置 %d 项</item>
     </plurals>
     <string name="auto_cfg_status_none">还没有设置任何项</string>
+    <string name="auto_cfg_status_empty">没有可更改的设置</string>
     <string name="auto_cfg_filter_active">某个模式正在更改其中一些设置；模式结束后会恢复。</string>
-    <string name="auto_cfg_empty">这个应用没有声明任何设置。</string>
+    <string name="auto_cfg_empty">这个应用没有 Shelter 可以更改的设置。</string>
     <string name="auto_cfg_quick">快速设置</string>
     <string name="auto_cfg_safer">更安全的浏览</string>
     <string name="auto_cfg_safer_desc">关闭无痕模式，开启安全搜索和 YouTube 的受限模式，过滤成人网站（以应用提供的为准）</string>
@@ -267,6 +272,9 @@
     <string name="auto_cfg_paste">从文本粘贴</string>
     <string name="auto_cfg_paste_desc">用你复制的设置替换这些设置</string>
     <string name="auto_cfg_paste_none">请先把设置复制为文本（格式类似 {\"name\": value}）。</string>
+    <plurals name="auto_cfg_paste_confirm_n">
+        <item quantity="other">要用你复制的 %1$d 项设置替换 %2$s 的这些设置吗？</item>
+    </plurals>
     <string name="auto_cfg_clear">全部清除</string>
     <string name="auto_cfg_clear_desc">恢复为应用自己的默认值</string>
     <string name="auto_cfg_clear_confirm">清除 Shelter 为 %1$s 设置的所有选项吗？</string>
@@ -299,7 +307,7 @@
     <string name="auto_powers_desc">把 Shelter 的某项能力交给工作资料中的应用：例如让 Hail 或 App Manager 冻结应用，或让 VPN 应用安装它的证书。之后这个应用就能自行使用这项能力，无需询问。</string>
     <string name="auto_powers_old">需要 Android 8 或更高版本。</string>
     <string name="auto_powers_give">授予应用能力</string>
-    <string name="auto_powers_give_desc">选择一个工作应用，再选择它可以做什么</string>
+    <string name="auto_powers_give_desc">让一个工作应用自行冻结应用或更改设置</string>
     <string name="auto_powers_for">%1$s 可以做什么</string>
     <string name="auto_powers_confirm_title">授予 %1$s 这些能力吗？</string>
     <string name="auto_powers_confirm">%1$s 将能在工作资料中执行以下操作，无需询问你：\n%2$s\n\n只把能力授予你信任的应用。你随时可以在这里收回。</string>
@@ -326,7 +334,16 @@
     <string name="auto_share_import_hint">SHELTER-SETUP:1:...</string>
     <string name="auto_share_import_yes">导入</string>
     <string name="auto_share_not_code">这不是 Shelter 配置代码。代码以 SHELTER-SETUP:1: 开头</string>
+    <plurals name="auto_share_is_mode_n">
+        <item quantity="other">名为「%1$s」的模式，包含 %2$d 个应用。只会添加你工作资料中已有的应用。</item>
+    </plurals>
+    <plurals name="auto_share_is_folder_n">
+        <item quantity="other">名为「%1$s」的工作文件夹，包含 %2$d 个应用。</item>
+    </plurals>
     <string name="auto_share_is_rule">一条规则。添加后处于暂停状态：请在「规则」中查看并开启它。</string>
+    <plurals name="auto_share_done_mode_n">
+        <item quantity="other">已添加模式「%1$s」，包含它 %3$d 个应用中的 %2$d 个。</item>
+    </plurals>
     <string name="auto_share_done_rule">已添加规则，处于暂停状态。打开「规则」查看并开启它。</string>
     <string name="auto_share_done_folder">已添加文件夹。可以在「工作文件夹」中把它放到主屏幕上。</string>
     <string name="auto_share_code_desc">用手机相机扫描，或者发送或复制代码。</string>

@@ -21,7 +21,7 @@
 
     <!-- 更新时段 -->
     <string name="appcare_updates">已冻结应用的更新</string>
-    <string name="appcare_uw_toggle">每晚开放更新时段</string>
+    <string name="appcare_uw_toggle">每晚更新已冻结的应用</string>
     <string name="appcare_uw_off">应用商店会跳过已冻结的应用，所以它们永远得不到更新。开启后，Shelter 会在夜间唤醒它们一段时间，然后再次冻结。</string>
     <string name="appcare_uw_when">%1$s 起，持续 %2$s</string>
     <string name="appcare_uw_cond_both">连接 Wi-Fi 且充电时</string>
@@ -33,43 +33,44 @@
     <string name="appcare_uw_wifi">仅在连接 Wi-Fi 时</string>
     <string name="appcare_uw_wifi_desc">或其他不按流量计费的网络。如果没有，Shelter 会在 3 小时内每 15 分钟再检查一次。</string>
     <string name="appcare_uw_charging">仅在充电时</string>
-    <string name="appcare_uw_quiet">唤醒期间保持暂停</string>
-    <string name="appcare_uw_quiet_desc">更新时段开放期间，它们无法打开，也不会发出声音。如果你的应用商店不更新已暂停的应用，请关闭此项。</string>
+    <string name="appcare_uw_quiet">更新时让它们保持关闭</string>
+    <string name="appcare_uw_quiet_desc">它们为更新而唤醒期间，无法打开，也不会发出声音。如果你的应用商店不更新已暂停的应用，请关闭此项。</string>
     <string name="appcare_uw_skip">让这些应用保持冻结</string>
-    <string name="appcare_uw_open_now">立即开放更新时段</string>
+    <string name="appcare_uw_open_now">立即唤醒它们进行更新</string>
     <plurals name="appcare_uw_open_now_desc">
         <item quantity="other">唤醒 %d 个已冻结的应用，时长与你设定的更新时段相同，方便你在应用商店中更新</item>
     </plurals>
     <plurals name="appcare_uw_opened">
         <item quantity="other">%1$d 个应用已唤醒，直到 %2$s。现在就在工作资料中打开应用商店更新它们，或者让商店自动更新。</item>
     </plurals>
-    <string name="appcare_uw_is_open_none">开放至 %1$s</string>
+    <string name="appcare_uw_is_open_none">为更新而唤醒，直到 %1$s</string>
     <plurals name="appcare_uw_is_open">
-        <item quantity="other">开放至 %1$s（%2$d 个应用已唤醒）</item>
+        <item quantity="other">为更新而唤醒，直到 %1$s（%2$d 个应用）</item>
     </plurals>
     <string name="appcare_uw_close_now_desc">点按即可立即重新冻结它们</string>
     <plurals name="appcare_uw_still_awake">
         <item quantity="other">%1$d 个应用正在使用中。Shelter 会在 10 分钟后冻结它们。</item>
     </plurals>
     <string name="appcare_uw_nothing">没有需要唤醒的已冻结应用。</string>
-    <string name="appcare_uw_notify_title">更新时段已开放</string>
+    <string name="appcare_uw_notify_title">已冻结的应用已唤醒以进行更新</string>
     <plurals name="appcare_uw_notify_text">
         <item quantity="other">%1$d 个已冻结的工作应用可以更新到 %2$s，之后会再次冻结。</item>
     </plurals>
     <string name="appcare_uw_close_now">立即冻结它们</string>
-    <string name="appcare_uw_last_opened">上次更新时段：%1$s 已开放。</string>
-    <string name="appcare_uw_last_closed">上次更新时段：%1$s 已关闭。</string>
-    <string name="appcare_uw_last_wifi">上次更新时段：%1$s 已跳过，因为没有 Wi-Fi。</string>
-    <string name="appcare_uw_last_charging">上次更新时段：%1$s 已跳过，因为手机没有充电。</string>
-    <string name="appcare_uw_last_nothing">上次更新时段：%1$s，没有已冻结的应用。</string>
-    <string name="appcare_uw_last_restart">上次更新时段：%1$s 已跳过，因为手机在等待 Wi-Fi 或充电时重启了。</string>
-    <string name="appcare_uw_note">应用何时真正更新由应用商店决定：Google Play 大约每天检查一次更新，F-Droid、Aurora 和 Obtainium 则按各自的时间。更新时段越长，能赶上的更新越多。</string>
+    <string name="appcare_uw_last_opened">上次更新时间开始于 %1$s</string>
+    <string name="appcare_uw_last_closed">上次更新时间结束于 %1$s</string>
+    <string name="appcare_uw_last_wifi">上次更新时间 %1$s 已跳过：没有 Wi-Fi</string>
+    <string name="appcare_uw_last_charging">上次更新时间 %1$s 已跳过：手机没有充电</string>
+    <string name="appcare_uw_last_nothing">上次更新时间 %1$s：没有已冻结的应用</string>
+    <string name="appcare_uw_last_restart">上次更新时间 %1$s 已跳过：手机在等待 Wi-Fi 或充电时重启了</string>
+    <string name="appcare_uw_note">应用何时真正更新由应用商店决定：Google Play 大约每天检查一次更新，F-Droid、Aurora 和 Obtainium 则按各自的时间。时间越长，能赶上的更新越多。</string>
 
     <!-- 清理 -->
     <string name="appcare_clean">清理这个资料</string>
     <string name="appcare_clean_hide">隐藏预装的多余应用</string>
     <string name="appcare_clean_hide_desc">Android 会把 %1$s 和 Google 的部分应用复制到新资料中。把那里用不到的隐藏起来。不会删除任何东西。</string>
     <string name="appcare_clean_hide_desc_google">Android 会把 Google 的部分应用复制到新资料中。把那里用不到的隐藏起来。不会删除任何东西。</string>
+    <string name="appcare_clean_hide_desc_short">隐藏 Android 放进工作资料的多余应用。不会删除任何内容</string>
     <string name="appcare_clean_choose">在工作资料中隐藏（%1$s）</string>
     <string name="appcare_clean_suggested">%1$s · 建议</string>
     <string name="appcare_clean_hide_button">隐藏</string>
@@ -128,7 +129,7 @@
     <string name="appcare_bg_restricted">受限：仅在我使用时运行</string>
     <string name="appcare_bg_unrestricted">不受限制：没有电池限制。同一应用的个人副本也会这样设置。</string>
     <string name="appcare_bg_unrestricted_list">由 Shelter 设为不受限制：%1$s</string>
-    <string name="appcare_bucket">单个应用的待机分组</string>
+    <string name="appcare_bucket">单个应用多久可以在后台运行一次</string>
     <string name="appcare_bucket_desc">Android 允许它在后台运行的频率。你打开应用时，Android 会把它调高，之后随时间慢慢调低。需要 Android 9 或更高版本。</string>
     <string name="appcare_bucket_active">活跃：就像我正在使用</string>
     <string name="appcare_bucket_working_set">工作集：经常使用</string>
@@ -136,8 +137,9 @@
     <string name="appcare_bucket_rare">很少使用：几乎不用，限制很多</string>
     <string name="appcare_bucket_restricted">受限：限制最多（Android 11 或更高版本）</string>
     <string name="appcare_bucket_too_old">这需要 Android 9 或更高版本；受限分组需要 Android 11 或更高版本。</string>
+    <string name="appcare_bucket_kept_alive">「%1$s」在「保持运行」中，所以 Android 让它随时运行。请先把它从「保持运行」中移除。</string>
     <string name="appcare_stop_all">停止所有工作应用</string>
-    <string name="appcare_stop_all_desc">强行停止你放进工作资料的应用，保持运行列表中的除外。Shizuku。</string>
+    <string name="appcare_stop_all_desc">关闭你放进工作资料的应用，「保持运行」中的除外。需要 Shizuku。</string>
     <plurals name="appcare_stop_confirm">
         <item quantity="other">现在停止 %1$d 个工作应用吗？\n\n%2$s\n\n它们会一直保持停止，直到你再次打开：在此之前收不到消息，也不会在后台做任何事。保持运行列表中的应用会继续运行。</item>
     </plurals>
@@ -149,9 +151,9 @@
     <string name="appcare_bg_restrict_many">限制多个应用</string>
     <string name="appcare_bg_restrict_many_desc">受限的应用只在你使用时运行；它们的消息可能会延迟</string>
     <string name="appcare_wakelocks">阻止应用让手机保持唤醒</string>
-    <string name="appcare_wakelocks_desc">阻止它的唤醒锁</string>
-    <string name="appcare_wakelocks_allow">已允许唤醒锁</string>
-    <string name="appcare_wakelocks_block">已阻止唤醒锁</string>
+    <string name="appcare_wakelocks_desc">它将无法再让手机保持唤醒</string>
+    <string name="appcare_wakelocks_allow">可以让手机保持唤醒</string>
+    <string name="appcare_wakelocks_block">无法让手机保持唤醒</string>
     <string name="appcare_battery_use">查看电池用量</string>
     <string name="appcare_battery_use_desc">Android 的电池页面，也会列出工作应用</string>
 
@@ -162,7 +164,7 @@
     <string name="appcare_tpl_perms">拒绝权限</string>
     <string name="appcare_tpl_fgnet">仅在打开时联网</string>
     <string name="appcare_tpl_fgnet_desc">后台不联网</string>
-    <string name="appcare_tpl_quarantine">放入隔离区</string>
+    <string name="appcare_tpl_quarantine">视为不信任的应用</string>
     <string name="appcare_tpl_quarantine_desc">拒绝相机、麦克风、位置信息、通讯录等权限，切断后台网络，并在你离开应用后冻结它</string>
     <string name="appcare_tpl_freeze">离开后冻结</string>
     <string name="appcare_tpl_freeze_none">无规则</string>
@@ -176,7 +178,7 @@
     <plurals name="appcare_tpl_group_waiting">
         <item quantity="other">%d 个应用正在等待连接</item>
     </plurals>
-    <string name="appcare_tpl_group_needs_link">应用分组保存在个人资料中。新应用要通过「同步工作截图」保持的连接加入分组。它关闭期间，Shelter 会记住这些应用，等它开启后再添加。</string>
+    <string name="appcare_tpl_group_needs_link">应用分组保存在个人资料中。新应用要通过「复制工作截图」保持的连接加入分组。它关闭期间，Shelter 会记住这些应用，等它开启后再添加。</string>
     <string name="appcare_tpl_apply">立即应用到某个应用</string>
     <string name="appcare_tpl_apply_desc">适用于已在工作资料中的应用</string>
     <string name="appcare_tpl_empty">模板是空的：请先选择一些设置</string>
@@ -184,13 +186,15 @@
 
     <!-- 修复 -->
     <string name="appcare_fix">疑难应用修复</string>
-    <string name="appcare_fix_intro">一键修复在工作资料中表现异常的应用。</string>
+    <string name="appcare_fix_intro">一键修复在工作资料中表现异常的应用。有些应用把任务交给个人应用时会出错：请把手机自带的、负责该任务的应用放进工作资料。</string>
+    <string name="appcare_fix_status">一键修复出问题的应用</string>
     <string name="appcare_fix_camera">在工作应用中拍照</string>
     <string name="appcare_fix_gallery">在工作应用中选择照片</string>
     <string name="appcare_fix_browser">从工作应用中打开链接</string>
     <string name="appcare_fix_dialer">从工作应用中拨打电话</string>
     <string name="appcare_fix_inside">没问题：工作资料中有应用负责这件事</string>
     <string name="appcare_fix_personal">会交给个人资料处理，有些应用会因此出错。点按即可把手机自带的应用添加到工作资料。</string>
+    <string name="appcare_fix_personal_short">会打开个人应用。点按即可在这里添加一个</string>
     <string name="appcare_fix_none">工作资料中没有应用能做这件事。点按即可添加手机自带的应用。</string>
     <string name="appcare_fix_not_found">手机上没有可以放进工作资料的此类应用。</string>
     <string name="appcare_fix_play">需要 Google Play 的应用</string>
@@ -207,8 +211,9 @@
     <string name="appcare_fix_bank_copies">已关闭的副本：%1$s</string>
     <string name="appcare_copy_exists">这个应用已安装在个人资料中且处于开启状态，所以不需要用这种方式修复。</string>
     <string name="appcare_fix_payment">用工作应用感应式付款</string>
-    <string name="appcare_fix_payment_desc">在个人资料中开启 Shelter 的付款占位服务，让 Android 允许你在「感应式付款」下选择工作钱包，并打开该页面</string>
-    <string name="appcare_fix_payment_on">付款占位服务已开启。点按即可打开「感应式付款」。</string>
+    <string name="appcare_fix_payment_desc">在个人这边开启 Shelter 的感应付款助手，让 Android 允许你在「感应式付款」下选择工作钱包，并打开该页面</string>
+    <string name="appcare_fix_payment_desc_short">让你可以为感应付款选择工作钱包</string>
+    <string name="appcare_fix_payment_on">已就绪。点按即可打开「感应式付款」。</string>
 
     <!-- 克隆之前 -->
     <string name="appcare_clone">克隆之前</string>
@@ -240,17 +245,17 @@
     <string name="appcare_lead">让工作应用保持最新、整洁、省电。</string>
     <string name="appcare_status_window">%1$s 更新</string>
     <string name="appcare_status_off">夜间更新：关闭</string>
-    <string name="appcare_status_open">更新时段开放至 %1$s</string>
-    <string name="appcare_uw_off_short">关闭：应用商店会跳过已冻结的应用</string>
+    <string name="appcare_status_open">为更新而唤醒，直到 %1$s</string>
+    <string name="appcare_uw_off_short">关闭：已冻结的应用不会更新</string>
     <string name="appcare_uw_wifi_desc_short">或其他不按流量计费的网络；Shelter 最多等 3 小时</string>
-    <string name="appcare_uw_quiet_desc_short">更新时段开放期间，它们无法打开，也保持静音</string>
+    <string name="appcare_uw_quiet_desc_short">更新时它们保持关闭和静音</string>
     <string name="appcare_keep_background_desc_short">Android 的「不受限制」电池设置。需要 Shizuku</string>
     <string name="appcare_move_short">移动预装应用</string>
     <string name="appcare_move_desc_short">在工作资料中运行它，并关闭个人资料中的那个</string>
     <string name="appcare_google_desc_short">个人资料中关闭 Google，工作资料中保持开启</string>
-    <string name="appcare_wakelocks_short">不让手机保持唤醒</string>
-    <string name="appcare_bucket_desc_short">Android 允许它在后台运行的频率</string>
-    <string name="appcare_stop_all_desc_short">强行停止工作应用，保持运行列表中的除外</string>
+    <string name="appcare_wakelocks_short">不让应用保持手机唤醒</string>
+    <string name="appcare_bucket_desc_short">选择一个应用，再选择从「活跃」到「受限」的某个分组</string>
+    <string name="appcare_stop_all_desc_short">关闭所有工作应用，你让它们保持运行的除外</string>
     <string name="appcare_tpl_toggle_desc_short">新的工作应用会立即获得这些设置</string>
     <string name="appcare_tpl_quarantine_desc_short">不给相机、位置信息和通讯录权限，离开后冻结</string>
     <string name="appcare_tpl_mute_desc_short">它的通知一到就会消失</string>
@@ -270,11 +275,13 @@
     <string name="apps_status_none">工作资料中还没有应用</string>
     <string name="apps_hero_new">复制它们</string>
     <string name="apps_new_found_short">自上次查看以来新增</string>
-    <string name="appcare_entry_desc_short">更新、清理、电池和疑难应用修复</string>
+    <string name="appcare_entry_desc_short">还能让应用保持运行，并修复出问题的应用</string>
     <string name="apps_ask_new_desc_short">提议把每个新的个人应用复制到工作资料</string>
     <string name="apps_from_link_desc_short">在工作浏览器中打开，下载的文件会保存在那里</string>
-    <string name="apps_updates_downloads_desc_short">Download 中仅在工作资料里的应用的较新 APK</string>
-    <string name="apps_rebuild_file_desc_short">来自 Shelter 或 Switcher 保存的列表</string>
+    <string name="apps_updates_downloads_desc_short">Download 中较新的应用文件，适用于只在工作资料中的应用</string>
+    <string name="apps_rebuild_file_desc_short">由 Shelter 或 Shelter Plus Switcher 应用保存的列表</string>
+    <string name="apps_defaults_status">浏览器、邮件和地图</string>
+    <string name="apps_rebuild_status">从保存的列表复制应用</string>
     <plurals name="apps_stores_status_n">
         <item quantity="other">工作资料中有 %d 个</item>
     </plurals>

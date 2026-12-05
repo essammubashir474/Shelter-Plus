@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">回复功能作用于个人资料中的副本。请同时开启「在个人资料中显示工作通知」。</string>
     <string name="fn_car">Android Auto 和手表</string>
     <string name="fn_car_desc">哪些功能在哪里可用</string>
-    <string name="fn_car_explain">智能手表（Wear OS、Galaxy Watch、大多数运动手表）会显示副本及其「回复」按钮。\n\nAndroid Auto 会朗读它们，并让你用语音回复。它只显示从 Play 商店安装的应用的消息，所以要让 Shelter Plus 的消息显示，请在 Android Auto 的开发者设置中开启「未知来源」（连续点按它的版本号十次即可看到这些设置）。\n\n你的回复通过工作应用自己的「回复」按钮发出，而且只在两个资料保持连接时有效（「同步工作截图」）。</string>
+    <string name="fn_car_explain">智能手表（Wear OS、Galaxy Watch、大多数运动手表）会显示副本及其「回复」按钮。\n\nAndroid Auto 会朗读它们，并让你用语音回复。它只显示从 Play 商店安装的应用的消息，所以要让 Shelter Plus 的消息显示，请在 Android Auto 的开发者设置中开启「未知来源」（连续点按它的版本号十次即可看到这些设置）。\n\n你的回复通过工作应用自己的「回复」按钮发出，而且只在两个资料保持连接时有效（「复制工作截图」）。</string>
     <string name="fn_reply_me">我</string>
     <string name="fn_reply_label">回复</string>
     <string name="fn_reply_read">标为已读</string>
@@ -57,6 +57,7 @@
     <string name="fn_away">下班自动回复</string>
     <string name="fn_away_on">自动回复工作聊天</string>
     <string name="fn_away_on_hours">在工作时间（%1$s）以外，所选应用中的聊天会收到你的一次回复。</string>
+    <string name="fn_away_on_hours_short">工作时间以外，所选应用中的每个聊天只会收到一次你的自动回复</string>
     <string name="fn_away_on_always">你不在：所选应用中的聊天随时都会收到你的一次回复。</string>
     <string name="fn_away_text">你的回复</string>
     <string name="fn_away_text_hint">我已经下班了，明天再回复你。</string>
@@ -81,6 +82,7 @@
     <plurals name="fn_away_log_today">
         <item quantity="other">今天已发送 %d 条回复。点按即可查看最近的回复。</item>
     </plurals>
+    <string name="fn_away_log_none_today">今天还没有发送。点按可查看最近的回复。</string>
     <string name="fn_away_log_line">%1$s（%2$s）\n%3$s</string>
     <string name="fn_away_log_empty">还没有发送过回复。</string>
     <string name="fn_away_desc">适用于通知带「回复」按钮的应用（WhatsApp、Telegram、Signal、Teams、Slack 和大多数聊天应用）。工作时间内不会发送任何内容。</string>
@@ -97,7 +99,7 @@
     </plurals>
     <string name="fn_call_bad">问题</string>
     <string name="fn_call_warn">值得一看</string>
-    <string name="fn_call_ok">正常</string>
+    <string name="fn_call_ok">一切正常</string>
     <string name="fn_call_info">值得了解</string>
     <string name="fn_call_more">更多</string>
     <string name="fn_call_again">重新检查</string>
@@ -126,7 +128,7 @@
     <string name="fn_chk_fsi_bad">无法显示来电界面</string>
     <string name="fn_chk_fsi_bad_desc">来电只会显示为一条小通知。点按即可允许它使用全屏通知。</string>
     <string name="fn_chk_fsi_none">不请求来电界面</string>
-    <string name="fn_chk_fsi_none_desc">这个应用用自己的方式显示来电。</string>
+    <string name="fn_chk_fsi_none_desc">这个应用用自己的方式显示来电</string>
     <string name="fn_chk_channel_never">尚未检测到来电</string>
     <string name="fn_chk_channel_never_desc">请别人用这个应用给你打个电话，然后重新检查：这样 Shelter 就能看到它的来电是怎么送达的。</string>
     <string name="fn_chk_channel_seen">检测到一次来电</string>
@@ -140,8 +142,8 @@
     <string name="fn_chk_background_bad">后台受限</string>
     <string name="fn_chk_background_bad_desc">它不在屏幕上时会被 Android 停止，所以来电无法送达。点按即可解除限制。</string>
     <string name="fn_chk_battery_ok">未受电池优化</string>
-    <string name="fn_chk_battery_warn">受电池优化</string>
-    <string name="fn_chk_battery_warn_desc">手机休眠时，来电可能延迟送达。点按后，在工作资料的列表中找到该应用，选择「不优化」。</string>
+    <string name="fn_chk_battery_warn">省电设置可能会让来电延迟</string>
+    <string name="fn_chk_battery_warn_desc">点按后找到这个应用，选择「不优化」。否则手机休眠时，来电可能会延迟。</string>
     <string name="fn_chk_overlay_ok">可以显示在其他应用的上层</string>
     <string name="fn_chk_overlay_warn">不能显示在其他应用的上层</string>
     <string name="fn_chk_overlay_warn_desc">有些聊天应用需要它才能显示来电界面。点按即可允许。</string>
@@ -152,8 +154,8 @@
     <string name="fn_chk_dnd_ok">勿扰模式已关闭</string>
     <string name="fn_chk_dnd_on">勿扰模式已开启</string>
     <string name="fn_chk_dnd_on_desc">除非应用被允许打扰，否则工作应用的来电可能保持静音。点按打开设置。</string>
-    <string name="fn_chk_maker">%1$s 的电池规则</string>
-    <string name="fn_chk_maker_desc">手机厂商会加入自己的电池规则，Android 无法报告这些规则。点按查看适用于你手机的步骤。</string>
+    <string name="fn_chk_maker">%1$s 手机的额外电池规则</string>
+    <string name="fn_chk_maker_desc">点按查看适用于你手机的步骤。这些规则可能会拦下来电，而 Android 看不到它们。</string>
 
     <!-- 工作提示音 -->
     <string name="fn_sound">工作提示音</string>
@@ -203,7 +205,7 @@
         <item quantity="other">%d 个名字或关键词</item>
     </plurals>
     <string name="fn_digest_on_short">集中推送</string>
-    <string name="fn_digest_on_desc_short">先收起，在 %1$s 集中推送</string>
+    <string name="fn_digest_on_desc_short">先收起，在 %1$s 一起显示</string>
     <string name="fn_digest_silent_desc_short">让它的通知在集中推送前保持安静</string>
     <string name="fn_away_groups_desc_short">关闭时：只有一对一聊天会收到回复</string>
     <string name="fn_media_on_short">个人播放器中的工作音乐</string>
@@ -219,5 +221,8 @@
     </plurals>
     <plurals name="fn_call_status_ok_n">
         <item quantity="other">%d 项检查通过</item>
+    </plurals>
+    <plurals name="fn_call_info_n">
+        <item quantity="other">%d 件需要了解的事</item>
     </plurals>
 </resources>

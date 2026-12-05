@@ -20,7 +20,7 @@
     <string name="plus_off">বন্ধ</string>
     <string name="plus_n_of_m_on">%2$dটির মধ্যে %1$dটি চালু</string>
     <string name="plus_not_on_phone">এই ফোনে নেই</string>
-    <string name="plus_needs_shizuku">Shizuku লাগবে</string>
+    <string name="plus_needs_shizuku">বিনামূল্যের Shizuku অ্যাপ লাগবে</string>
     <string name="plus_needs_android">Android %1$s লাগবে</string>
 
     <!-- হিরো কার্ডের নিচে না-থাকা অনুমতির সারি -->
@@ -48,4 +48,5 @@
     </plurals>
 
     <string name="search_crumb">%1$s › %2$s</string>
+    <string name="plus_list_separator">", "</string>
 </resources>

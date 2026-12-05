@@ -21,7 +21,7 @@
 
     <!-- 更新時段 -->
     <string name="appcare_updates">已凍結應用程式的更新</string>
-    <string name="appcare_uw_toggle">每晚開放更新時段</string>
+    <string name="appcare_uw_toggle">每晚更新已凍結的應用程式</string>
     <string name="appcare_uw_off">應用程式商店會略過已凍結的應用程式，所以它們永遠不會更新。這項功能會在夜間暫時喚醒它們，之後再重新凍結。</string>
     <string name="appcare_uw_when">%1$s 起，持續 %2$s</string>
     <string name="appcare_uw_cond_both">連上 Wi-Fi 且充電時</string>
@@ -31,45 +31,46 @@
     <string name="appcare_uw_time">時間與時長</string>
     <string name="appcare_uw_length">持續多久？</string>
     <string name="appcare_uw_wifi">僅限 Wi-Fi</string>
-    <string name="appcare_uw_wifi_desc">或其他不計量的網路。如果沒有連上，Shelter 會在 3 小時內每 15 分鐘再檢查一次。</string>
+    <string name="appcare_uw_wifi_desc">或其他不按流量計費的網路。如果沒有連上，Shelter 會在 3 小時內每 15 分鐘再檢查一次。</string>
     <string name="appcare_uw_charging">僅在充電時</string>
-    <string name="appcare_uw_quiet">喚醒期間保持暫停</string>
-    <string name="appcare_uw_quiet_desc">更新時段開放期間，它們無法開啟，也不會發出聲音。如果你的應用程式商店不會更新已暫停的應用程式，請關閉此選項。</string>
+    <string name="appcare_uw_quiet">更新時讓它們保持關閉</string>
+    <string name="appcare_uw_quiet_desc">它們為了更新而喚醒期間，無法開啟，也不會發出聲音。如果你的應用程式商店不會更新已暫停的應用程式，請關閉此選項。</string>
     <string name="appcare_uw_skip">這些保持凍結</string>
-    <string name="appcare_uw_open_now">立即開放更新時段</string>
+    <string name="appcare_uw_open_now">立即喚醒它們進行更新</string>
     <plurals name="appcare_uw_open_now_desc">
         <item quantity="other">在你設定的更新時長內喚醒 %d 個已凍結的應用程式，讓你在應用程式商店中更新它們</item>
     </plurals>
     <plurals name="appcare_uw_opened">
         <item quantity="other">%1$d 個應用程式已喚醒，直到 %2$s。現在就在工作資料夾中開啟應用程式商店更新它們，或讓商店自動更新。</item>
     </plurals>
-    <string name="appcare_uw_is_open_none">開放至 %1$s</string>
+    <string name="appcare_uw_is_open_none">為了更新而喚醒，直到 %1$s</string>
     <plurals name="appcare_uw_is_open">
-        <item quantity="other">開放至 %1$s（%2$d 個應用程式已喚醒）</item>
+        <item quantity="other">為了更新而喚醒，直到 %1$s（%2$d 個應用程式）</item>
     </plurals>
     <string name="appcare_uw_close_now_desc">輕觸即可立即重新凍結</string>
     <plurals name="appcare_uw_still_awake">
         <item quantity="other">%1$d 個應用程式正在使用中。Shelter 會在 10 分鐘後凍結它們。</item>
     </plurals>
     <string name="appcare_uw_nothing">沒有可喚醒的已凍結應用程式。</string>
-    <string name="appcare_uw_notify_title">更新時段已開放</string>
+    <string name="appcare_uw_notify_title">已凍結的應用程式已喚醒以進行更新</string>
     <plurals name="appcare_uw_notify_text">
         <item quantity="other">%1$d 個已凍結的工作應用程式可以更新到 %2$s，之後會再次凍結。</item>
     </plurals>
     <string name="appcare_uw_close_now">立即凍結</string>
-    <string name="appcare_uw_last_opened">上次更新時段：%1$s 開放。</string>
-    <string name="appcare_uw_last_closed">上次更新時段：%1$s 關閉。</string>
-    <string name="appcare_uw_last_wifi">上次更新時段：%1$s 略過，因為沒有 Wi-Fi。</string>
-    <string name="appcare_uw_last_charging">上次更新時段：%1$s 略過，因為手機沒有在充電。</string>
-    <string name="appcare_uw_last_nothing">上次更新時段：%1$s，沒有已凍結的應用程式。</string>
-    <string name="appcare_uw_last_restart">上次更新時段：%1$s 略過，手機在等待 Wi-Fi 或充電時重新啟動了。</string>
-    <string name="appcare_uw_note">應用程式實際何時更新由商店決定：Google Play 大約每天檢查一次更新，F-Droid、Aurora 和 Obtainium 則有各自的排程。時段越長，能趕上的更新越多。</string>
+    <string name="appcare_uw_last_opened">上次更新時間開始於 %1$s</string>
+    <string name="appcare_uw_last_closed">上次更新時間結束於 %1$s</string>
+    <string name="appcare_uw_last_wifi">上次更新時間 %1$s 已略過：沒有 Wi-Fi</string>
+    <string name="appcare_uw_last_charging">上次更新時間 %1$s 已略過：手機沒有在充電</string>
+    <string name="appcare_uw_last_nothing">上次更新時間 %1$s：沒有已凍結的應用程式</string>
+    <string name="appcare_uw_last_restart">上次更新時間 %1$s 已略過：手機在等待 Wi-Fi 或充電時重新啟動了</string>
+    <string name="appcare_uw_note">應用程式實際何時更新由商店決定：Google Play 大約每天檢查一次更新，F-Droid、Aurora 和 Obtainium 則有各自的排程。時間越長，能趕上的更新越多。</string>
 
     <!-- 清理 -->
     <string name="appcare_clean">清理工作資料夾</string>
     <string name="appcare_clean_hide">隱藏預先安裝的附加應用程式</string>
     <string name="appcare_clean_hide_desc">Android 會把 %1$s 和 Google 的部分應用程式複製到新的工作資料夾。隱藏那裡用不到的應用程式，不會刪除任何東西。</string>
     <string name="appcare_clean_hide_desc_google">Android 會把部分 Google 應用程式複製到新的工作資料夾。隱藏那裡用不到的應用程式，不會刪除任何東西。</string>
+    <string name="appcare_clean_hide_desc_short">隱藏 Android 放進工作資料夾的多餘應用程式。不會刪除任何內容</string>
     <string name="appcare_clean_choose">在工作資料夾中隱藏（%1$s）</string>
     <string name="appcare_clean_suggested">%1$s · 建議</string>
     <string name="appcare_clean_hide_button">隱藏</string>
@@ -128,7 +129,7 @@
     <string name="appcare_bg_restricted">受限：只在我使用時執行</string>
     <string name="appcare_bg_unrestricted">不受限制：沒有電池限制。同一應用程式的個人副本也會套用。</string>
     <string name="appcare_bg_unrestricted_list">Shelter 設為不受限制的應用程式：%1$s</string>
-    <string name="appcare_bucket">單一應用程式的待命群組</string>
+    <string name="appcare_bucket">單一應用程式多久可以在背景執行一次</string>
     <string name="appcare_bucket_desc">Android 多常讓它在背景執行。你開啟應用程式時，Android 會把它往上調，隨著時間再往下調。需要 Android 9 以上版本。</string>
     <string name="appcare_bucket_active">使用中：如同我正在使用</string>
     <string name="appcare_bucket_working_set">工作集：經常使用</string>
@@ -136,8 +137,9 @@
     <string name="appcare_bucket_rare">少用：幾乎不用，限制很多</string>
     <string name="appcare_bucket_restricted">受限：限制最多（Android 11 以上版本）</string>
     <string name="appcare_bucket_too_old">這需要 Android 9 以上版本；受限群組則需要 Android 11 以上版本。</string>
+    <string name="appcare_bucket_kept_alive">「%1$s」在「保持執行」中，所以 Android 會讓它隨時執行。請先將它從「保持執行」中移除。</string>
     <string name="appcare_stop_all">停止所有工作應用程式</string>
-    <string name="appcare_stop_all_desc">強制停止你放入工作資料夾的應用程式，保持執行清單中的除外。需要 Shizuku。</string>
+    <string name="appcare_stop_all_desc">關閉你放入工作資料夾的應用程式，「保持執行」中的除外。需要 Shizuku。</string>
     <plurals name="appcare_stop_confirm">
         <item quantity="other">要立即停止 %1$d 個工作應用程式嗎？\n\n%2$s\n\n它們會保持停止，直到你再次開啟：在那之前不會收到訊息，也不會在背景做任何事。保持執行清單中的應用程式會繼續執行。</item>
     </plurals>
@@ -149,9 +151,9 @@
     <string name="appcare_bg_restrict_many">限制多個應用程式</string>
     <string name="appcare_bg_restrict_many_desc">受限的應用程式只在你使用時執行；它們的訊息可能會延遲</string>
     <string name="appcare_wakelocks">阻止應用程式讓手機保持喚醒</string>
-    <string name="appcare_wakelocks_desc">封鎖它的喚醒鎖定</string>
-    <string name="appcare_wakelocks_allow">已允許喚醒鎖定</string>
-    <string name="appcare_wakelocks_block">已封鎖喚醒鎖定</string>
+    <string name="appcare_wakelocks_desc">它將無法再讓手機保持喚醒</string>
+    <string name="appcare_wakelocks_allow">可以讓手機保持喚醒</string>
+    <string name="appcare_wakelocks_block">無法讓手機保持喚醒</string>
     <string name="appcare_battery_use">查看電池用量</string>
     <string name="appcare_battery_use_desc">Android 的電池頁面，也會列出工作應用程式</string>
 
@@ -162,7 +164,7 @@
     <string name="appcare_tpl_perms">拒絕權限</string>
     <string name="appcare_tpl_fgnet">僅在開啟時連網</string>
     <string name="appcare_tpl_fgnet_desc">背景不能連網</string>
-    <string name="appcare_tpl_quarantine">放入隔離區</string>
+    <string name="appcare_tpl_quarantine">視為不信任的應用程式</string>
     <string name="appcare_tpl_quarantine_desc">拒絕相機、麥克風、位置、聯絡人等權限，切斷背景網路，並在你離開時凍結應用程式</string>
     <string name="appcare_tpl_freeze">離開後凍結</string>
     <string name="appcare_tpl_freeze_none">無規則</string>
@@ -176,7 +178,7 @@
     <plurals name="appcare_tpl_group_waiting">
         <item quantity="other">%d 個應用程式正在等待連線</item>
     </plurals>
-    <string name="appcare_tpl_group_needs_link">應用程式群組儲存在個人資料夾中。新應用程式會透過「同步工作螢幕截圖」保持開啟的連線加入群組。這項功能關閉時，Shelter 會先記下它們，等開啟後再加入。</string>
+    <string name="appcare_tpl_group_needs_link">應用程式群組儲存在個人資料夾中。新應用程式會透過「複製工作螢幕截圖」保持開啟的連線加入群組。這項功能關閉時，Shelter 會先記下它們，等開啟後再加入。</string>
     <string name="appcare_tpl_apply">立即套用到應用程式</string>
     <string name="appcare_tpl_apply_desc">適用於已在工作資料夾中的應用程式</string>
     <string name="appcare_tpl_empty">範本是空的：請先選擇一些設定</string>
@@ -184,13 +186,15 @@
 
     <!-- 修正 -->
     <string name="appcare_fix">頑固應用程式的修正</string>
-    <string name="appcare_fix_intro">一鍵修正在工作資料夾中出問題的應用程式。</string>
+    <string name="appcare_fix_intro">一鍵修正在工作資料夾中出問題的應用程式。有些應用程式把工作交給個人應用程式時會出錯：請把手機內建、負責該工作的應用程式放進工作資料夾。</string>
+    <string name="appcare_fix_status">一鍵修正出問題的應用程式</string>
     <string name="appcare_fix_camera">在工作應用程式中拍照</string>
     <string name="appcare_fix_gallery">在工作應用程式中選取相片</string>
     <string name="appcare_fix_browser">從工作應用程式開啟連結</string>
     <string name="appcare_fix_dialer">從工作應用程式撥打電話</string>
     <string name="appcare_fix_inside">正常：工作資料夾中有應用程式可以處理</string>
     <string name="appcare_fix_personal">會轉交給個人資料夾處理，有些應用程式會因此出錯。輕觸即可將手機內建的應用程式加入工作資料夾。</string>
+    <string name="appcare_fix_personal_short">會開啟個人應用程式。輕觸即可在這裡新增一個</string>
     <string name="appcare_fix_none">工作資料夾中沒有應用程式能處理這件事。輕觸即可加入手機內建的應用程式。</string>
     <string name="appcare_fix_not_found">這支手機沒有可放入工作資料夾來處理這件事的應用程式。</string>
     <string name="appcare_fix_play">需要 Google Play 的應用程式</string>
@@ -207,8 +211,9 @@
     <string name="appcare_fix_bank_copies">已關閉的副本：%1$s</string>
     <string name="appcare_copy_exists">這個應用程式已安裝在個人資料夾中且已開啟，所以不需要用這個方法修正。</string>
     <string name="appcare_fix_payment">用工作應用程式感應付款</string>
-    <string name="appcare_fix_payment_desc">在個人資料夾中開啟 Shelter 的付款佔位程式，讓 Android 允許你在「感應付款」中選擇工作錢包，並開啟該頁面</string>
-    <string name="appcare_fix_payment_on">付款佔位程式已開啟。輕觸即可開啟「感應付款」。</string>
+    <string name="appcare_fix_payment_desc">在個人資料夾中開啟 Shelter 的感應付款小幫手，讓 Android 允許你在「感應付款」中選擇工作錢包，並開啟該頁面</string>
+    <string name="appcare_fix_payment_desc_short">讓你可以為感應付款選擇工作錢包</string>
+    <string name="appcare_fix_payment_on">已就緒。輕觸即可開啟「感應付款」。</string>
 
     <!-- 克隆之前 -->
     <string name="appcare_clone">克隆之前</string>
@@ -240,17 +245,17 @@
     <string name="appcare_lead">讓工作應用程式保持最新、整齊又省電。</string>
     <string name="appcare_status_window">%1$s 更新</string>
     <string name="appcare_status_off">每晚更新：關閉</string>
-    <string name="appcare_status_open">更新時段開放至 %1$s</string>
-    <string name="appcare_uw_off_short">關閉：應用程式商店會略過已凍結的應用程式</string>
-    <string name="appcare_uw_wifi_desc_short">或其他不計量的網路；Shelter 最多等待 3 小時</string>
-    <string name="appcare_uw_quiet_desc_short">時段開放期間，它們保持關閉且不發出聲音</string>
+    <string name="appcare_status_open">為了更新而喚醒，直到 %1$s</string>
+    <string name="appcare_uw_off_short">關閉：已凍結的應用程式不會更新</string>
+    <string name="appcare_uw_wifi_desc_short">或其他不按流量計費的網路；Shelter 最多等待 3 小時</string>
+    <string name="appcare_uw_quiet_desc_short">更新時它們保持關閉且不發出聲音</string>
     <string name="appcare_keep_background_desc_short">Android 的「不受限制」電池設定。需要 Shizuku</string>
     <string name="appcare_move_short">移動預先安裝的應用程式</string>
     <string name="appcare_move_desc_short">在工作資料夾中執行，並關閉個人資料夾中的那一個</string>
     <string name="appcare_google_desc_short">個人資料夾中關閉 Google，工作資料夾中保持開啟</string>
-    <string name="appcare_wakelocks_short">阻止手機保持喚醒</string>
-    <string name="appcare_bucket_desc_short">Android 多常讓它在背景執行</string>
-    <string name="appcare_stop_all_desc_short">強制停止工作應用程式，保持執行清單中的除外</string>
+    <string name="appcare_wakelocks_short">阻止應用程式讓手機保持喚醒</string>
+    <string name="appcare_bucket_desc_short">選擇應用程式，再選擇從「使用中」到「受限」的某個群組</string>
+    <string name="appcare_stop_all_desc_short">關閉所有工作應用程式，你讓它們保持執行的除外</string>
     <string name="appcare_tpl_toggle_desc_short">新的工作應用程式會立即套用這些設定</string>
     <string name="appcare_tpl_quarantine_desc_short">不能使用相機、位置或聯絡人，離開後就凍結</string>
     <string name="appcare_tpl_mute_desc_short">它的通知一出現就會消失</string>
@@ -270,11 +275,13 @@
     <string name="apps_status_none">工作資料夾中還沒有應用程式</string>
     <string name="apps_hero_new">複製它們</string>
     <string name="apps_new_found_short">自上次查看後新增</string>
-    <string name="appcare_entry_desc_short">更新、清理、電池，以及頑固應用程式的修正</string>
+    <string name="appcare_entry_desc_short">還能讓應用程式保持執行，並修正出問題的應用程式</string>
     <string name="apps_ask_new_desc_short">建議將每個新的個人應用程式複製到工作資料夾</string>
     <string name="apps_from_link_desc_short">在工作資料夾的瀏覽器中開啟，讓檔案下載到那裡</string>
-    <string name="apps_updates_downloads_desc_short">Download 資料夾中僅在工作資料夾的應用程式的較新 APK</string>
-    <string name="apps_rebuild_file_desc_short">來自 Shelter 或 Switcher 儲存的清單</string>
+    <string name="apps_updates_downloads_desc_short">Download 資料夾中較新的應用程式檔案，適用於只在工作資料夾中的應用程式</string>
+    <string name="apps_rebuild_file_desc_short">由 Shelter 或 Shelter Plus Switcher 應用程式儲存的清單</string>
+    <string name="apps_defaults_status">瀏覽器、郵件和地圖</string>
+    <string name="apps_rebuild_status">從儲存的清單複製應用程式</string>
     <plurals name="apps_stores_status_n">
         <item quantity="other">工作資料夾中有 %d 個</item>
     </plurals>

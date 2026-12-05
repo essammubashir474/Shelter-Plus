@@ -29,8 +29,9 @@
     <string name="lockplus_keep_separate">一律保持獨立的工作鎖定</string>
     <string name="lockplus_keep_separate_desc">工作資料夾無法再切換回與手機「共用一個鎖定」。使用自動鎖定或加強工作鎖定時會自動開啟，否則 Android 也會把這些設定套用到手機的鎖定上。</string>
     <string name="lockplus_keep_separate_desc_short">工作應用程式無法改回使用手機的鎖定</string>
-    <string name="lockplus_lock_now">立即鎖定工作資料夾</string>
+    <string name="lockplus_lock_now">立即鎖定工作應用程式</string>
     <string name="lockplus_lock_now_desc">工作應用程式會再次要求輸入工作 PIN。手機仍保持解鎖。</string>
+    <string name="lockplus_lock_now_needs_pin">需要先設定工作 PIN</string>
     <string name="lockplus_locked">工作資料夾已鎖定</string>
     <string name="lockplus_need_own_title">工作資料夾需要獨立的鎖定</string>
     <string name="lockplus_need_own_text">只有在工作資料夾有自己的鎖定時才能使用。如果「共用一個鎖定」，Android 會改為套用到手機的螢幕鎖定畫面（例如鎖定整支手機）。要先設定工作鎖定嗎？</string>
@@ -85,7 +86,7 @@
     <string name="lockplus_strength_too_weak">你的工作 PIN 比這個強度弱。請透過「獨立的工作鎖定」變更。</string>
     <string name="lockplus_strength_change_now">你目前的工作 PIN 比這個強度弱。Android 只有在你變更 PIN 時才會要求新的 PIN。要立即變更嗎？</string>
     <string name="lockplus_strength_change_yes">變更</string>
-    <string name="lockplus_pin_hours">至少每隔多久要求輸入 PIN…</string>
+    <string name="lockplus_pin_hours">多久要求輸入一次工作 PIN</string>
     <string name="lockplus_pin_hours_default">72 小時（Android 預設值）</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="other">%1$d 小時，即使使用指紋或人臉也一樣</item>
@@ -99,14 +100,14 @@
     <string name="lockplus_shizuku_off_desc_short">請在 Shizuku 應用程式中啟動它，然後再回來</string>
     <string name="lockplus_shizuku_allow">允許 Shelter 使用 Shizuku</string>
     <string name="lockplus_shizuku_allow_desc">Shizuku 只會詢問你一次</string>
-    <string name="lockplus_pause_now">立即暫停工作資料夾</string>
+    <string name="lockplus_pause_now">立即暫停工作應用程式</string>
     <string name="lockplus_pause_now_desc">就像系統的「工作應用程式」開關：工作應用程式會停止，也不會傳送通知</string>
     <string name="lockplus_pause_now_desc_short">工作應用程式會停止，也不會傳送通知</string>
     <string name="lockplus_pause_confirm">在工作資料夾重新開啟前，工作應用程式會停止，不會傳送任何內容；如果它有自己的鎖定，檔案會保持密封，直到輸入工作 PIN。Shelter 會關閉，因為工作資料夾暫停時它無法存取。</string>
     <string name="lockplus_pause_yes">暫停</string>
-    <string name="lockplus_pause_at">每天暫停的時間</string>
-    <string name="lockplus_resume_at">每天重新開啟的時間</string>
-    <string name="lockplus_daily_at">每天 %1$s</string>
+    <string name="lockplus_pause_at">每天暫停</string>
+    <string name="lockplus_resume_at">每天重新開啟</string>
+    <string name="lockplus_daily_at">在 %1$s</string>
     <string name="lockplus_schedule_set">選擇時間</string>
     <string name="lockplus_schedule_needs_shizuku">已儲存。只有在 Shizuku 執行中且 Shelter 可以使用它時才有效；否則 Shelter 會在那個時間顯示一則通知。</string>
     <string name="lockplus_resume_at_note">已儲存。如果工作資料夾有自己的鎖定，Android 會在那個時間先要求輸入工作 PIN，再重新開啟它。</string>
@@ -114,6 +115,7 @@
     <string name="lockplus_pause_status_none">沒有每日暫停</string>
     <string name="lockplus_pause_status_resume">%1$s 重新開啟</string>
 
+    <string name="lockplus_pause_status_at">每天 %1$s 暫停</string>
     <string name="lockplus_section_recovery">復原碼</string>
     <string name="lockplus_rec_status_none">尚未設定</string>
     <string name="lockplus_rec_status_waiting">等待你輸入工作 PIN</string>
@@ -173,6 +175,9 @@
     <string name="lockplus_rec_err_short">新 PIN 至少需要 4 個字元。</string>
     <string name="lockplus_rec_err_format">復原碼由 20 個字母和數字組成。</string>
     <string name="lockplus_rec_err_wrong">這不是正確的復原碼。</string>
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="other">輸錯太多次。請在 %1$d 秒後再試一次。</item>
+    </plurals>
     <string name="lockplus_rec_err_none">這個工作資料夾沒有設定復原碼。</string>
     <string name="lockplus_rec_err_inactive">復原碼從未啟用：產生後沒有輸入過工作 PIN。這組代碼無法使用。</string>
     <string name="lockplus_rec_err_rejected">Android 不接受新的 PIN。</string>
@@ -210,14 +215,15 @@
     <string name="lockplus_bio_action_shelter">重新允許指紋</string>
     <string name="lockplus_bio_action_worklock">開啟工作鎖定設定</string>
 
-    <string name="lockplus_section_admin">管理員封鎖說明</string>
+    <string name="lockplus_section_admin">有操作被封鎖時顯示的訊息</string>
     <string name="lockplus_support">說明被封鎖的動作</string>
     <string name="lockplus_support_desc">當 Shelter 的開關封鎖某項功能時，Android 會顯示：「%1$s」</string>
-    <string name="lockplus_support_edit">變更說明文字</string>
-    <string name="lockplus_support_edit_desc">你自己的簡短文字，最多 200 個字元。留空則使用 Shelter 的說明。</string>
-    <string name="lockplus_support_edit_desc_short">你自己的簡短文字，留空則使用 Shelter 的說明</string>
+    <string name="lockplus_support_desc_short">Shelter 封鎖某項操作時，Android 會顯示你的訊息</string>
+    <string name="lockplus_support_edit">變更訊息</string>
+    <string name="lockplus_support_edit_desc">寫下你自己的訊息，最多 200 個字元。留空則使用預設訊息。</string>
+    <string name="lockplus_support_edit_desc_short">寫下你自己的訊息，或留空使用預設訊息</string>
     <string name="lockplus_support_edit_hint">例如：刻意關閉，請見 Shelter</string>
-    <string name="lockplus_support_short_default">已在 Shelter Plus 中關閉。這個工作資料夾由你自己管理：開啟 Shelter 即可變更。</string>
+    <string name="lockplus_support_short_default">已在 Shelter 中關閉。開啟 Shelter 即可變更。</string>
     <string name="lockplus_support_long_default">這個工作資料夾由 Shelter Plus 管理，這是你自己安裝並控制的應用程式。沒有其他人管理它。提到你的「管理員」或「IT 部門」的訊息，指的是你在 Shelter 中開啟的某個開關。</string>
 
     <!-- 「將本頁自動化」（「鎖定與暫停」頁面的選單） -->

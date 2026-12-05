@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">উত্তর ব্যক্তিগত প্রোফাইলের কপিগুলোতে কাজ করে। “ব্যক্তিগত প্রোফাইলে অফিসের বিজ্ঞপ্তি দেখান”-ও চালু করুন।</string>
     <string name="fn_car">Android Auto ও ঘড়ি</string>
     <string name="fn_car_desc">কোথায় কী কাজ করে</string>
-    <string name="fn_car_explain">স্মার্টওয়াচ (Wear OS, Galaxy Watch, বেশিরভাগ ফিটনেস ঘড়ি) কপিগুলো “উত্তর দিন” বোতামসহ দেখায়।\n\nAndroid Auto সেগুলো জোরে পড়ে শোনায় আর আপনাকে মুখে উত্তর দিতে দেয়। এটি শুধু Play Store থেকে ইনস্টল করা অ্যাপের মেসেজ দেখায়, তাই Shelter Plus-এর জন্য Android Auto-র ডেভেলপার সেটিংসে “Unknown sources” (অজানা উৎস) চালু করুন (সেগুলো দেখতে এর ভার্সন নম্বরে দশবার ট্যাপ করুন)।\n\nআপনার উত্তর অফিস অ্যাপের নিজের “উত্তর দিন” বোতাম দিয়ে যায়, আর শুধু তখনই, যখন দুই প্রোফাইল যুক্ত থাকে (“অফিসের স্ক্রিনশট সিঙ্ক করুন”)।</string>
+    <string name="fn_car_explain">স্মার্টওয়াচ (Wear OS, Galaxy Watch, বেশিরভাগ ফিটনেস ঘড়ি) কপিগুলো “উত্তর দিন” বোতামসহ দেখায়।\n\nAndroid Auto সেগুলো জোরে পড়ে শোনায় আর আপনাকে মুখে উত্তর দিতে দেয়। এটি শুধু Play Store থেকে ইনস্টল করা অ্যাপের মেসেজ দেখায়, তাই Shelter Plus-এর জন্য Android Auto-র ডেভেলপার সেটিংসে “Unknown sources” (অজানা উৎস) চালু করুন (সেগুলো দেখতে এর ভার্সন নম্বরে দশবার ট্যাপ করুন)।\n\nআপনার উত্তর অফিস অ্যাপের নিজের “উত্তর দিন” বোতাম দিয়ে যায়, আর শুধু তখনই, যখন দুই প্রোফাইল যুক্ত থাকে (“অফিসের স্ক্রিনশট কপি করুন”)।</string>
     <string name="fn_reply_me">আপনি</string>
     <string name="fn_reply_label">উত্তর দিন</string>
     <string name="fn_reply_read">পড়া হয়েছে</string>
@@ -60,6 +60,7 @@
     <string name="fn_away">অফিস সময়ের পরে উত্তর</string>
     <string name="fn_away_on">অফিসের চ্যাটে নিজে থেকে উত্তর দিন</string>
     <string name="fn_away_on_hours">অফিসের সময়ের বাইরে (%1$s) বাছাই করা অ্যাপের চ্যাটগুলো একবার আপনার উত্তর পায়।</string>
+    <string name="fn_away_on_hours_short">অফিসের সময়ের বাইরে, বাছাই করা অ্যাপের প্রতিটি চ্যাট একবার আপনার উত্তর পায়</string>
     <string name="fn_away_on_always">আপনি দূরে আছেন: বাছাই করা অ্যাপের চ্যাটগুলো যেকোনো সময় একবার আপনার উত্তর পায়।</string>
     <string name="fn_away_text">আপনার উত্তর</string>
     <string name="fn_away_text_hint">এখন আমার অফিস শেষ, কাল উত্তর দেব।</string>
@@ -85,6 +86,7 @@
         <item quantity="one">আজ %dটি উত্তর পাঠানো হয়েছে। শেষগুলো দেখতে ট্যাপ করুন।</item>
         <item quantity="other">আজ %dটি উত্তর পাঠানো হয়েছে। শেষগুলো দেখতে ট্যাপ করুন।</item>
     </plurals>
+    <string name="fn_away_log_none_today">আজ কিছু পাঠানো হয়নি। শেষেরগুলো দেখতে ট্যাপ করুন।</string>
     <string name="fn_away_log_line">%1$s (%2$s)\n%3$s</string>
     <string name="fn_away_log_empty">এখনও কোনো উত্তর পাঠানো হয়নি।</string>
     <string name="fn_away_desc">যেসব অ্যাপের বিজ্ঞপ্তিতে “উত্তর দিন” বোতাম থাকে, সেগুলোর সঙ্গে কাজ করে (WhatsApp, Telegram, Signal, Teams, Slack ও বেশিরভাগ চ্যাট অ্যাপ)। আপনি কাজে থাকার সময় কিছুই পাঠানো হয় না।</string>
@@ -102,7 +104,7 @@
     </plurals>
     <string name="fn_call_bad">সমস্যা</string>
     <string name="fn_call_warn">একবার দেখে নিন</string>
-    <string name="fn_call_ok">ঠিক আছে</string>
+    <string name="fn_call_ok">সব ঠিক আছে</string>
     <string name="fn_call_info">জেনে রাখুন</string>
     <string name="fn_call_more">আরও</string>
     <string name="fn_call_again">আবার পরীক্ষা করুন</string>
@@ -131,7 +133,7 @@
     <string name="fn_chk_fsi_bad">কল স্ক্রিন দেখাতে পারে না</string>
     <string name="fn_chk_fsi_bad_desc">কল শুধু ছোট বিজ্ঞপ্তি হিসেবে আসে। এর জন্য পুরো স্ক্রিনের বিজ্ঞপ্তির অনুমতি দিতে ট্যাপ করুন।</string>
     <string name="fn_chk_fsi_none">কল স্ক্রিন চায় না</string>
-    <string name="fn_chk_fsi_none_desc">এই অ্যাপ নিজের মতো করে কল দেখায়।</string>
+    <string name="fn_chk_fsi_none_desc">এই অ্যাপ নিজের মতো করে কল দেখায়</string>
     <string name="fn_chk_channel_never">এখনও কোনো কল দেখা যায়নি</string>
     <string name="fn_chk_channel_never_desc">কাউকে এই অ্যাপে আপনাকে কল করতে বলুন, তারপর আবার পরীক্ষা করুন: তখন Shelter দেখতে পাবে এর কল কীভাবে আসে।</string>
     <string name="fn_chk_channel_seen">একটি কল দেখা গেছে</string>
@@ -145,8 +147,8 @@
     <string name="fn_chk_background_bad">ব্যাকগ্রাউন্ডে সীমিত</string>
     <string name="fn_chk_background_bad_desc">স্ক্রিনে না থাকলে Android এটি থামিয়ে দেয়, তাই কল আসে না। বিধিনিষেধ তুলতে ট্যাপ করুন।</string>
     <string name="fn_chk_battery_ok">ব্যাটারি অপটিমাইজ করা নেই</string>
-    <string name="fn_chk_battery_warn">ব্যাটারি অপটিমাইজ করা</string>
-    <string name="fn_chk_battery_warn_desc">ফোন ঘুমিয়ে থাকলে কল দেরিতে আসতে পারে। ট্যাপ করুন, অফিস প্রোফাইলের তালিকায় অ্যাপটি খুঁজে “Don\'t optimise” (অপটিমাইজ করবেন না) বাছুন।</string>
+    <string name="fn_chk_battery_warn">ব্যাটারি বাঁচানোর নিয়মে কল দেরিতে আসতে পারে</string>
+    <string name="fn_chk_battery_warn_desc">ট্যাপ করুন, অ্যাপটি খুঁজে “Don\'t optimise” (অপটিমাইজ করবেন না) বাছুন। নইলে ফোন ঘুমিয়ে থাকলে কল দেরিতে আসতে পারে।</string>
     <string name="fn_chk_overlay_ok">অন্য অ্যাপের ওপরে আসতে পারে</string>
     <string name="fn_chk_overlay_warn">অন্য অ্যাপের ওপরে আসতে পারে না</string>
     <string name="fn_chk_overlay_warn_desc">কিছু মেসেঞ্জারের কল স্ক্রিন দেখাতে এটি লাগে। অনুমতি দিতে ট্যাপ করুন।</string>
@@ -157,8 +159,8 @@
     <string name="fn_chk_dnd_ok">“বিরক্ত করবে না” বন্ধ আছে</string>
     <string name="fn_chk_dnd_on">“বিরক্ত করবে না” চালু আছে</string>
     <string name="fn_chk_dnd_on_desc">অ্যাপটিকে ছাড় না দিলে অফিস অ্যাপের কল চুপ থাকতে পারে। সেটিংসের জন্য ট্যাপ করুন।</string>
-    <string name="fn_chk_maker">%1$s-এর ব্যাটারির নিয়ম</string>
-    <string name="fn_chk_maker_desc">ফোন নির্মাতারা নিজেদের ব্যাটারির নিয়ম যোগ করে, যা Android জানাতে পারে না। আপনার ফোনের ধাপগুলো দেখতে ট্যাপ করুন।</string>
+    <string name="fn_chk_maker">%1$s ফোনের বাড়তি ব্যাটারির নিয়ম</string>
+    <string name="fn_chk_maker_desc">আপনার ফোনের ধাপগুলো দেখতে ট্যাপ করুন। এই নিয়মগুলো কল আটকে দিতে পারে, আর Android সেগুলো দেখতে পায় না।</string>
 
     <!-- অফিসের শব্দ -->
     <string name="fn_sound">অফিসের শব্দ</string>
@@ -211,7 +213,7 @@
         <item quantity="other">%dটি নাম বা শব্দ</item>
     </plurals>
     <string name="fn_digest_on_short">একসঙ্গে পাঠান</string>
-    <string name="fn_digest_on_desc_short">সরিয়ে রাখা হয়, তারপর %1$s-এ একসঙ্গে আসে</string>
+    <string name="fn_digest_on_desc_short">সরিয়ে রাখা হয়, তারপর %1$s-এ একসঙ্গে দেখানো হয়</string>
     <string name="fn_digest_silent_desc_short">যাতে একসঙ্গে আসা পর্যন্ত এর বিজ্ঞপ্তি চুপ থাকে</string>
     <string name="fn_away_groups_desc_short">বন্ধ: শুধু একজনের সঙ্গে চ্যাট উত্তর পায়</string>
     <string name="fn_media_on_short">ব্যক্তিগত প্লেয়ারে অফিসের মিউজিক</string>
@@ -229,5 +231,9 @@
     <plurals name="fn_call_status_ok_n">
         <item quantity="one">%dটি পরীক্ষায় পাস</item>
         <item quantity="other">%dটি পরীক্ষায় পাস</item>
+    </plurals>
+    <plurals name="fn_call_info_n">
+        <item quantity="one">%dটি জানার বিষয়</item>
+        <item quantity="other">%dটি জানার বিষয়</item>
     </plurals>
 </resources>
