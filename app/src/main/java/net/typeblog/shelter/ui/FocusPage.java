@@ -36,31 +36,109 @@ public class FocusPage extends PlusPage {
     }
 
     @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_focus;
+    }
+
+    // States worked out by build(), for openSections() and "More on this page"
+    private boolean mBedtimeSet = false;
+    private int mOpensCount = 0;
+    private CharSequence mBedStatus = null;
+    private CharSequence mPersonalStatus = null;
+
+    // The session and the daily limits; bedtime too while it is set, so "Skip tonight" is one tap
+    @Override
+    protected int[] openSections() {
+        return mBedtimeSet ? new int[]{R.string.focus_session, R.string.focus_limits, R.string.focus_bedtime}
+                : new int[]{R.string.focus_session, R.string.focus_limits};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.life_opens) {
+            return mOpensCount > 0 ? getResources().getQuantityString(R.plurals.focus_opens_status, mOpensCount, mOpensCount)
+                    : getString(R.string.plus_off);
+        }
+        if (section == R.string.focus_bedtime) return mBedStatus;
+        if (section == R.string.life_p) return mPersonalStatus;
+        if (section == R.string.focus_looking_back) return getString(R.string.focus_back_status);
+        return null;
+    }
+
+    private String clock(long at) {
+        return android.text.format.DateFormat.getTimeFormat(requireContext()).format(new java.util.Date(at));
+    }
+
+    // The state of an app with a daily limit, in one text: "20 min of 1 h used today", with the
+    // extra time given for today, or "Used up today · paused until midnight". Where this language
+    // has only the older text, that one is shown (with the parts joined by " · ").
+    private String limitState(int limit, long used, int extra, boolean out) {
+        if (ShortText.pickRes(requireContext(), R.string.focus_limit_state, R.string.focus_limit_summary)
+                == R.string.focus_limit_state) {
+            if (out) return getString(R.string.focus_limit_state_out);
+            if (extra > 0) return getString(R.string.focus_limit_state_extra, minutes(limit), minutes((int) used), minutes(extra));
+            return getString(R.string.focus_limit_state, minutes(limit), minutes((int) used));
+        }
+        List<String> parts = new ArrayList<>();
+        parts.add(getString(R.string.focus_limit_summary, minutes(limit), minutes((int) used)));
+        if (extra > 0) parts.add(getString(R.string.life_more_extra_today, minutes(extra)));
+        if (out) parts.add(getString(R.string.focus_limit_reached_today));
+        return String.join(" · ", parts);
+    }
+
+    // Section 4, rule 7: an open section lists at most this many; the rest are on its own screen
+    private static final int LIST_MAX = 5;
+
+    private void showAll(PreferenceCategory section, int sectionId, int total) {
+        item(section, getResources().getQuantityString(R.plurals.plus_show_all_n, total, total), null,
+                R.drawable.ic_p_list, () -> openSection(sectionId));
+    }
+
+    @Override
     protected void build(PreferenceScreen screen) {
+        mBedtimeSet = false;
+        mOpensCount = 0;
+        mBedStatus = null;
+        mPersonalStatus = null;
+        HeroPreference hero = hero(screen, R.string.focus_lead, R.string.focus_intro);
         Bundle f = work(PlusCommands.F_GET, null);
         if (f == null || !f.getBoolean("ok")) {
+            hero.status(getString(R.string.plus_work_unreachable_short), HeroPreference.TONE_ALERT);
             text(screen, getString(R.string.plus_work_unreachable));
             return;
         }
         List<App> apps = workApps();
-        text(screen, getString(R.string.focus_intro));
 
+        // ---- the card at the top: a session running, or the daily limits ----
+        long until = f.getLong("focusUntil");
+        Bundle l = f.getBundle("limits");
+        int limitCount = l == null ? 0 : l.size();
+        if (until > 0) {
+            hero.status(getString(R.string.focus_status_until, clock(until)), HeroPreference.TONE_GOOD);
+            hero.button(getString(R.string.focus_hero_stop), this::endSession);
+        } else {
+            hero.status(limitCount > 0
+                    ? getResources().getQuantityString(R.plurals.focus_status_limits, limitCount, limitCount)
+                    : getString(R.string.focus_status_none), HeroPreference.TONE_NORMAL);
+            hero.button(getString(R.string.focus_hero_start), () -> QuickActions.focus(this));
+        }
+
+        // Limits, the calendar rule, statistics and clean-up need usage access
         if (!f.getBoolean("usageAccess")) {
-            PreferenceCategory access = section(screen, R.string.focus_access);
-            item(access, R.string.focus_access_give, R.string.focus_access_desc, R.drawable.ic_p_privacy,
+            androidx.preference.Preference need = needs(screen, R.string.plus_needs_usage_title,
+                    R.string.plus_needs_usage_why,
                     () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
+            details(need, R.string.focus_access_desc);
+            // The search still finds it by its old title
+            need.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(R.string.focus_access_give));
         }
 
         // ---- focus session ----
         PreferenceCategory session = section(screen, R.string.focus_session);
-        long until = f.getLong("focusUntil");
         if (until > 0) {
-            item(session, getString(R.string.focus_session_running,
-                            android.text.format.DateFormat.getTimeFormat(requireContext()).format(new java.util.Date(until))),
-                    getString(R.string.focus_session_stop_desc), R.drawable.ic_p_pause, () -> {
-                        work(PlusCommands.F_END, null);
-                        refresh();
-                    });
+            summary(item(session, getString(R.string.focus_session_running, clock(until)), null,
+                            R.drawable.ic_p_pause, this::endSession),
+                    R.string.focus_session_stop_desc, R.string.focus_session_stop_desc_short);
         } else {
             item(session, R.string.focus_session_start, R.string.focus_session_start_desc, R.drawable.ic_p_play,
                     () -> QuickActions.focus(this));
@@ -68,28 +146,32 @@ public class FocusPage extends PlusPage {
 
         // ---- limits ----
         PreferenceCategory limits = section(screen, R.string.focus_limits);
-        Bundle l = f.getBundle("limits");
         Bundle usage = f.getBundle("usageToday");
         Set<String> limitedToday = new HashSet<>(Arrays.asList(f.getStringArray("limitedToday") == null
                 ? new String[0] : f.getStringArray("limitedToday")));
         Bundle bonus = f.getBundle("bonusMinutes");
         if (l != null) {
+            int shown = 0;
+            boolean cap = mOnly == 0 && l.size() > LIST_MAX;
             for (String pkg : l.keySet()) {
+                if (cap && shown == LIST_MAX) break;
+                shown++;
                 long used = usage == null ? 0 : usage.getLong(pkg) / 60_000L;
                 int extra = bonus == null ? 0 : bonus.getInt(pkg);
-                String summary = getString(R.string.focus_limit_summary, minutes(l.getInt(pkg)), minutes((int) used))
-                        + (extra > 0 ? "\n" + getString(R.string.life_more_extra_today, minutes(extra)) : "")
-                        + (limitedToday.contains(pkg) ? "\n" + getString(R.string.focus_limit_reached_today)
-                        + " " + getString(R.string.life_more_tap_page) : "");
-                item(limits, labelOf(apps, pkg), summary, R.drawable.ic_p_focus, () -> {
-                    if (limitedToday.contains(pkg)) limitReachedActions(apps, pkg, l.getInt(pkg));
-                    else editLimit(apps, pkg, l.getInt(pkg));
-                });
+                boolean out = limitedToday.contains(pkg);
+                androidx.preference.Preference row = item(limits, labelOf(apps, pkg),
+                        limitState(l.getInt(pkg), used, extra, out), R.drawable.ic_p_focus, () -> {
+                            if (limitedToday.contains(pkg)) limitReachedActions(apps, pkg, l.getInt(pkg));
+                            else editLimit(apps, pkg, l.getInt(pkg));
+                        });
+                // What a tap does when the time is used up
+                if (out) details(row, R.string.life_more_tap_page);
             }
+            if (cap) showAll(limits, R.string.focus_limits, l.size());
         }
         item(limits, R.string.focus_limit_add, R.string.focus_limit_add_desc, R.drawable.ic_p_sparkle,
                 () -> pickOneWorkApp(getString(R.string.focus_limit_add), pkg -> editLimit(apps, pkg, 0)));
-        text(limits, getString(R.string.life_more_desc));
+        note(limits, getString(R.string.life_more_desc));
 
         // ---- opens per day (FeatLife) ----
         PreferenceCategory opens = section(screen, R.string.life_opens);
@@ -97,19 +179,23 @@ public class FocusPage extends PlusPage {
         Bundle opened = f.getBundle("opensToday");
         Bundle openBonus = f.getBundle("bonusOpens");
         if (ol != null) {
+            mOpensCount = ol.size();
             for (String pkg : ol.keySet()) {
-                int max = ol.getInt(pkg) + (openBonus == null ? 0 : openBonus.getInt(pkg));
+                int more = openBonus == null ? 0 : openBonus.getInt(pkg);
+                int max = ol.getInt(pkg) + more;
                 int count = Math.min(opened == null ? 0 : opened.getInt(pkg), max);
                 boolean none = limitedToday.contains(pkg);
-                String summary = getResources().getQuantityString(R.plurals.life_opens_a_day, ol.getInt(pkg), ol.getInt(pkg))
-                        + " · " + getString(R.string.life_opens_today, count, max)
-                        + (none ? "\n" + getString(R.string.life_opens_none_left) + " " + getString(R.string.life_more_tap_page) : "");
-                item(opens, labelOf(apps, pkg), summary, R.drawable.ic_p_focus, () -> editOpens(apps, pkg, none));
+                String summary = none ? getString(R.string.focus_opens_state_out)
+                        : more > 0 ? getResources().getQuantityString(R.plurals.focus_opens_state_extra, max, count, max, more)
+                        : getResources().getQuantityString(R.plurals.focus_opens_state, max, count, max);
+                androidx.preference.Preference row = item(opens, labelOf(apps, pkg), summary, R.drawable.ic_p_focus,
+                        () -> editOpens(apps, pkg, none));
+                if (none) details(row, R.string.life_more_tap_page);
             }
         }
         item(opens, R.string.life_opens_add, R.string.life_opens_add_desc, R.drawable.ic_p_sparkle,
                 () -> pickOneWorkApp(getString(R.string.life_opens_add), pkg -> editOpens(apps, pkg, false)));
-        text(opens, getString(R.string.life_opens_desc));
+        note(opens, getString(R.string.life_opens_desc));
 
         // ---- friction ----
         PreferenceCategory friction = section(screen, R.string.focus_friction);
@@ -120,7 +206,7 @@ public class FocusPage extends PlusPage {
                     for (String p : fr) if (!chosen.contains(p)) work(PlusCommands.Q_SET_IN, args("list", "friction", "package", p, "on", false));
                     refresh();
                 }));
-        text(friction, getString(R.string.focus_friction_desc));
+        note(friction, getString(R.string.focus_friction_desc));
 
         // ---- bedtime ----
         PreferenceCategory bed = section(screen, R.string.focus_bedtime);
@@ -129,7 +215,11 @@ public class FocusPage extends PlusPage {
         int unfreezeAt = auto == null ? -1 : auto.getInt(FreezeAutomation.PREF_SCHEDULE_UNFREEZE, -1);
         String bedSummary = freezeAt < 0 ? getString(R.string.focus_bedtime_off)
                 : getString(R.string.focus_bedtime_on, timeOfDay(freezeAt), unfreezeAt < 0 ? "-" : timeOfDay(unfreezeAt));
-        item(bed, getString(R.string.focus_bedtime_times), bedSummary, R.drawable.ic_p_bedtime, () -> editBedtime(freezeAt, unfreezeAt));
+        mBedtimeSet = freezeAt >= 0;
+        mBedStatus = freezeAt < 0 ? getString(R.string.plus_off)
+                : getString(R.string.focus_bed_status, timeOfDay(freezeAt), unfreezeAt < 0 ? "-" : timeOfDay(unfreezeAt));
+        retitle(item(bed, getString(R.string.focus_bedtime_times), bedSummary, R.drawable.ic_p_bedtime,
+                () -> editBedtime(freezeAt, unfreezeAt)), R.string.focus_bedtime_times_short);
         if (freezeAt >= 0) {
             toggle(bed, R.string.focus_bedtime_skip, R.string.focus_bedtime_skip_desc, R.drawable.ic_p_undo,
                     f.getBoolean("bedtimeSkipped"), value -> {
@@ -145,8 +235,15 @@ public class FocusPage extends PlusPage {
                 ? new ArrayList<>() : modes.getParcelableArrayList("modes");
         String calMode = f.getString("calendarMode", "");
         String calName = getString(R.string.focus_calendar_off);
-        for (Bundle m : modeList) if (m.getString("id").equals(calMode)) calName = m.getString("name");
-        item(cal, getString(R.string.focus_calendar_mode), calName, R.drawable.ic_p_schedule, () -> {
+        int calIndex = 0;
+        for (int i = 0; i < modeList.size(); i++) {
+            if (modeList.get(i).getString("id").equals(calMode)) {
+                calName = modeList.get(i).getString("name");
+                calIndex = i + 1;
+            }
+        }
+        final int calChecked = calIndex;
+        retitle(item(cal, getString(R.string.focus_calendar_mode), calName, R.drawable.ic_p_schedule, () -> {
             if (modeList.isEmpty()) {
                 message(getString(R.string.focus_calendar), getString(R.string.modes_none_yet));
                 return;
@@ -154,16 +251,18 @@ public class FocusPage extends PlusPage {
             String[] labels = new String[modeList.size() + 1];
             labels[0] = getString(R.string.focus_calendar_off);
             for (int i = 0; i < modeList.size(); i++) labels[i + 1] = modeList.get(i).getString("name");
-            chooseOne(getString(R.string.focus_calendar_mode), labels, -1, which -> {
+            chooseOne(getString(R.string.focus_calendar_mode), labels, calChecked, which -> {
                 // While a kids mode is on, only the owner may change it (asOwner asks)
                 asOwner(PlusCommands.F_CALENDAR, args("mode", which == 0 ? "" : modeList.get(which - 1).getString("id")),
                         result -> refresh());
             });
-        });
-        text(cal, getString(R.string.focus_calendar_desc));
+        }), R.string.focus_calendar_mode_short);
+        note(cal, getString(R.string.focus_calendar_desc));
 
         // ---- personal apps, through Shizuku (FeatLife) ----
-        buildPersonal(section(screen, R.string.life_p));
+        PreferenceCategory personal = section(screen, R.string.life_p, R.string.life_p_short);
+        tag(personal, R.string.plus_needs_shizuku);
+        buildPersonal(personal);
 
         // ---- looking back ----
         PreferenceCategory back = section(screen, R.string.focus_looking_back);
@@ -174,6 +273,12 @@ public class FocusPage extends PlusPage {
         item(back, R.string.focus_today, R.string.focus_today_desc, R.drawable.ic_p_history, () -> showUsage(1));
         item(back, R.string.focus_week, R.string.focus_week_desc, R.drawable.ic_p_history, () -> showUsage(7));
         item(back, R.string.focus_cleanup, R.string.focus_cleanup_desc, R.drawable.ic_p_delete, this::cleanup);
+    }
+
+    // Ends the focus session early (the hero's button and the session's row)
+    private void endSession() {
+        work(PlusCommands.F_END, null);
+        refresh();
     }
 
     private void editLimit(List<App> apps, String pkg, int current) {
@@ -266,15 +371,18 @@ public class FocusPage extends PlusPage {
     }
 
     private void buildPersonal(PreferenceCategory personal) {
-        text(personal, getString(R.string.life_p_desc));
+        note(personal, getString(R.string.life_p_desc));
         Bundle p = Features.handleMain(requireContext(), FeatLife.M_P_LIMITS, new Bundle());
         if (p == null) return;
         if (!p.getBoolean("shizuku")) {
+            // "Needs Shizuku" (the section's tag) says it all
+            mPersonalStatus = "";
             item(personal, R.string.life_p_shizuku_missing, R.string.life_p_shizuku_missing_desc, R.drawable.ic_p_help,
                     () -> message(getString(R.string.life_p_shizuku_missing), getString(R.string.life_p_shizuku_text)));
             return;
         }
         if (!p.getBoolean("shizukuAllowed")) {
+            mPersonalStatus = getString(R.string.life_p_shizuku_allow);
             item(personal, R.string.life_p_shizuku_allow, R.string.life_p_shizuku_allow_desc, R.drawable.ic_p_privacy,
                     () -> ShizukuHelper.requestPermission(granted -> refresh()));
             return;
@@ -290,11 +398,11 @@ public class FocusPage extends PlusPage {
             for (String pkg : limits.keySet()) {
                 String label = Plus.label(requireContext(), pkg);
                 long used = usage == null ? 0 : usage.getLong(pkg) / 60_000L;
-                String summary = getString(R.string.focus_limit_summary, minutes(limits.getInt(pkg)), minutes((int) used))
-                        + (limited.contains(pkg) ? "\n" + getString(R.string.focus_limit_reached_today)
-                        + " " + getString(R.string.life_more_tap_page) : "");
-                item(personal, label, summary, R.drawable.ic_p_focus,
+                boolean out = limited.contains(pkg);
+                androidx.preference.Preference row = item(personal, label,
+                        limitState(limits.getInt(pkg), used, 0, out), R.drawable.ic_p_focus,
                         () -> editPersonalLimit(pkg, label, limited.contains(pkg)));
+                if (out) details(row, R.string.life_more_tap_page);
             }
         }
         item(personal, R.string.life_p_add, R.string.life_p_add_desc, R.drawable.ic_p_sparkle, () ->
@@ -307,6 +415,10 @@ public class FocusPage extends PlusPage {
                 : getResources().getQuantityString(R.plurals.life_p_bed_on, bedApps.length, timeOfDay(from),
                 timeOfDay(to), bedApps.length);
         boolean holding = p.getBoolean("bedtimeNow");
+        int limitCount = limits == null ? 0 : limits.size();
+        mPersonalStatus = limitCount > 0
+                ? getResources().getQuantityString(R.plurals.focus_status_limits, limitCount, limitCount)
+                : from >= 0 && bedApps.length > 0 ? bedSummary : getString(R.string.plus_off);
         item(personal, getString(R.string.life_p_bed), bedSummary, R.drawable.ic_p_bedtime,
                 () -> editPersonalBedtime(from, to, new HashSet<>(Arrays.asList(bedApps)), holding));
         String[] givingBack = p.getStringArray("givingBack");
@@ -416,7 +528,7 @@ public class FocusPage extends PlusPage {
         String[] names = new String[apps.size()];
         for (int i = 0; i < apps.size(); i++) names[i] = apps.get(i)[1];
         new AlertDialog.Builder(requireContext())
-                .setTitle(title)
+                .setCustomTitle(dialogTitle(title))
                 .setItems(names, (d, which) -> done.done(apps.get(which)[0]))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
@@ -431,7 +543,7 @@ public class FocusPage extends PlusPage {
             checked[i] = preselected.contains(apps.get(i)[0]);
         }
         new AlertDialog.Builder(requireContext())
-                .setTitle(title)
+                .setCustomTitle(dialogTitle(title))
                 .setMultiChoiceItems(names, checked, (d, which, isChecked) -> checked[which] = isChecked)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     Set<String> chosen = new HashSet<>();
@@ -502,7 +614,7 @@ public class FocusPage extends PlusPage {
         boolean[] checked = new boolean[pkgs.size()];
         Arrays.fill(checked, true);
         new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.focus_cleanup_found)
+                .setCustomTitle(dialogTitle(getString(R.string.focus_cleanup_found)))
                 .setMultiChoiceItems(labels.toArray(new String[0]), checked, (d, i, c) -> checked[i] = c)
                 .setPositiveButton(R.string.focus_cleanup_freeze, (d, w) -> {
                     List<String> chosen = new ArrayList<>();
