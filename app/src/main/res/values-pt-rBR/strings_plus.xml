@@ -616,11 +616,9 @@
     <string name="crash_ignore">Não, obrigado</string>
 
     <!-- Health check -->
-    <string name="health_summary">Resultado</string>
     <string name="health_checks">Verificações</string>
     <string name="health_tap_to_fix">Toque para corrigir.</string>
     <string name="health_all_good">Tudo certo</string>
-    <string name="health_all_good_desc">O Shelter Plus tem o que precisa para os recursos que você usa.</string>
     <plurals name="health_problems">
         <item quantity="one">%1$d item precisa da sua atenção</item>
         <item quantity="many">%1$d itens precisam da sua atenção</item>

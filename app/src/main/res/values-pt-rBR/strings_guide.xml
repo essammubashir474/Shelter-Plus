@@ -335,7 +335,6 @@
 
     <!-- Android 17 (no Diagnóstico) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_not_yet">Seu celular roda o Android %1$s. Estas verificações importam quando ele receber o Android 17.</string>
     <string name="guide_a17_lan">Permissão de rede local</string>
     <string name="guide_a17_lan_none">Nenhum app de trabalho pede para acessar dispositivos da sua rede doméstica</string>
     <plurals name="guide_a17_lan_ok">

@@ -620,11 +620,9 @@
     <string name="crash_ignore">Ні, дякую</string>
 
     <!-- Health check -->
-    <string name="health_summary">Результат</string>
     <string name="health_checks">Перевірки</string>
     <string name="health_tap_to_fix">Торкніться, щоб виправити.</string>
     <string name="health_all_good">Усе гаразд</string>
-    <string name="health_all_good_desc">Shelter Plus має все потрібне для функцій, якими ви користуєтеся.</string>
     <plurals name="health_problems">
         <item quantity="one">%1$d пункт потребує вашої уваги</item>
         <item quantity="few">%1$d пункти потребують вашої уваги</item>

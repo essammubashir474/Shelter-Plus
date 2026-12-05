@@ -628,11 +628,9 @@
     <string name="crash_ignore">لا، شكرًا</string>
 
     <!-- Health check -->
-    <string name="health_summary">النتيجة</string>
     <string name="health_checks">الفحوص</string>
     <string name="health_tap_to_fix">انقر لإصلاحه.</string>
     <string name="health_all_good">كل شيء يبدو جيدًا</string>
-    <string name="health_all_good_desc">لدى Shelter Plus كل ما يحتاجه للميزات التي تستخدمها.</string>
     <plurals name="health_problems">
         <item quantity="zero">%1$d أمر يحتاج إلى انتباهك</item>
         <item quantity="one">أمر واحد يحتاج إلى انتباهك</item>

@@ -29,7 +29,7 @@
     <string name="finish_provision_desc">Congratulations! You are one click away from finishing setting up Shelter.</string>
     <string name="service_title">Shelter Service</string>
     <string name="service_desc">Shelter is now running &#8230;</string>
-    <string name="service_auto_freeze_title">Auto-freeze pending</string>
+    <string name="service_auto_freeze_title">Auto Freeze pending</string>
     <string name="service_auto_freeze_desc">Shelter will auto-freeze apps launched from \"Unfreeze &amp; Launch\" on the next screen lock event.</string>
     <string name="service_auto_freeze_now">Freeze Now</string>
     <string name="app_installing">Installing...</string>
@@ -69,28 +69,39 @@
     <string name="settings_interaction">Interaction</string>
     <string name="settings_cross_profile_file_chooser">File Shuttle</string>
     <string name="settings_cross_profile_file_chooser_desc">When enabled, you\'ll be able to browse / view / pick / copy files in Shelter from main profile and vice-versa, ONLY through Documents UI (named Files or Documents on your launcher) or apps with Documents UI support (they only gain temporary access to files you choose in Documents UI), while still pertaining the filesystem isolation.</string>
-    <string name="settings_block_contacts_searching">Block Contacts Searching</string>
+    <string name="settings_block_contacts_searching">Hide work contacts from personal apps</string>
     <string name="settings_block_contacts_searching_desc">Deny access from main profile to contacts inside work profile.</string>
-    <string name="settings_payment_stub">Payment Service Stub</string>
+    <string name="settings_payment_stub">Tap to pay with a work app</string>
     <string name="settings_payment_stub_desc">Enable a fake NFC payment service in the main profile, so that the "contactless payments" option under Settings - NFC becomes enabled to allow you to choose a payment app inside the work profile. This works around an Android bug that makes it impossible to select a payment app inside the work profile if none is available in the main profile.</string>
     <string name="settings_services">Services</string>
-    <string name="settings_auto_freeze_service">Auto Freeze Service</string>
+    <string name="settings_auto_freeze_service">Auto Freeze when the screen locks</string>
     <string name="settings_auto_freeze_service_desc">When the screen is locked, automatically freeze apps launched from \"Unfreeze &amp; Launch Shortcut\".</string>
-    <string name="settings_auto_freeze_delay">Auto Freeze Delay</string>
-    <string name="settings_dont_freeze_foreground">Skip Foreground Apps</string>
+    <string name="settings_auto_freeze_delay">Wait before Auto Freeze</string>
+    <plurals name="auto_freeze_delay_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="auto_freeze_delay_none">Right away</string>
+    <string name="settings_needs_auto_freeze">Turn on Auto Freeze first</string>
+    <string name="settings_dont_freeze_foreground">Leave apps on screen alone</string>
     <string name="settings_dont_freeze_foreground_desc">Do NOT freeze foreground apps (with visible activity) when you lock your screen. This can be useful for apps like music players, but you\'ll need to manually freeze them through \"Batch Freeze Shortcut\" afterwards.</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
     <string name="settings_source_code">Source Code</string>
     <string name="settings_fork">Shelter Plus by Essam</string>
     <string name="settings_fork_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus</string>
+    <string name="settings_fork_desc">This app\'s code, on GitHub</string>
     <string name="settings_original_project">Original Shelter by Peter Cai (PeterCxy)</string>
     <string name="settings_source_code_url" translatable="false">https://gitea.angry.im/PeterCxy/Shelter</string>
+    <string name="settings_source_code_desc">The app Shelter Plus is built on</string>
     <string name="settings_translate">Translate</string>
     <string name="settings_translate_url" translatable="false">https://weblate.typeblog.net/projects/shelter/shelter/</string>
-    <string name="settings_bug_report">Bug Report / Issue Tracker</string>
+    <string name="settings_translate_desc">Fix the text in your language</string>
+    <string name="settings_bug_report">Report a problem</string>
     <string name="settings_bug_report_url" translatable="false">https://github.com/essammubashir474/Shelter-Plus/issues</string>
-    <string name="settings_patreon" translatable="false">Patreon of the original author</string>
+    <string name="settings_bug_report_desc">Tell us what went wrong</string>
+    <string name="settings_patreon">Patreon of the original author</string>
+    <string name="settings_patreon_desc">Support Peter Cai, who made Shelter</string>
     <string name="settings_donate">Support Shelter Plus</string>
     <string name="settings_donate_url" translatable="false">https://github.com/sponsors/essammubashir474</string>
     <string name="settings_patreon_url" translatable="false">https://www.patreon.com/PeterCxy</string>
@@ -121,8 +132,7 @@
     <string name="continue_anyway">Continue anyway</string>
 
     <!-- Formats -->
-    <string name="format_minutes">%d min</string>
-    <string name="settings_shizuku_clone">Clone Apps Using Shizuku</string>
+    <string name="settings_shizuku_clone">Copy apps with Shizuku</string>
     <string name="settings_shizuku_clone_desc">Clone apps by making the installed app available to the other profile through Shizuku, without the system installer. Use this if the installer of your system keeps asking for confirmation or your password inside the work profile and never finishes (e.g. Honor MagicOS). Requires Shizuku to be running, and allows ADB / Shizuku to access the work profile.</string>
     <string name="shizuku_not_running">Shelter cannot reach Shizuku. Start Shizuku first. If it is running already, it was started after Shelter: restart Shelter to connect to it. You can also use the system installer instead.</string>
     <string name="shizuku_restart_shelter">Restart Shelter</string>
@@ -131,7 +141,7 @@
     <string name="shizuku_clone_failed">Cloning through Shizuku failed:\n\n%s</string>
     <string name="shizuku_use_system_installer">Use system installer</string>
     <string name="install_failed">The operation failed: %s</string>
-    <string name="settings_screenshot_sync">Sync Work Screenshots</string>
+    <string name="settings_screenshot_sync">Copy work screenshots</string>
     <string name="settings_screenshot_sync_desc">Copy every screenshot taken inside the work profile to the gallery and the clipboard of the main profile. While this is on, Shelter keeps running in both profiles and shows a notification.</string>
     <string name="screenshot_sync_needs_overlay">To hand a screenshot to the main profile while you are in another app, the Shelter inside the work profile needs the <b>Display over other apps</b> permission.
 
@@ -146,8 +156,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="settings_page_privacy_desc">Screenshots, camera, location, installs, backup</string>
     <string name="settings_page_security">Lock and security</string>
     <string name="settings_page_security_desc">Work lock, wipe protection, rename or delete the profile</string>
-    <string name="settings_page_network">Network</string>
-    <string name="settings_page_network_desc">Always-on VPN, certificates</string>
+    <string name="settings_page_network">Internet and ads</string>
+    <string name="settings_page_network_desc">Ad filter, internet for work apps, VPN</string>
     <string name="command_failed">That did not work: %s</string>
     <string name="work_profile_unreachable">Shelter cannot reach the work profile right now. Close Shelter and open it again.</string>
     <string name="category_clipboard">Clipboard</string>
@@ -489,7 +499,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <!-- Sync options -->
     <string name="category_sync">Synced from the work profile</string>
     <string name="sync_recordings">Sync screen recordings too</string>
-    <string name="sync_recordings_desc">Screen recordings made inside work apps are copied to the same folder of your personal profile, like screenshots. Needs \"Sync Work Screenshots\" to be on.</string>
+    <string name="sync_recordings_desc">Screen recordings made inside work apps are copied to the same folder of your personal profile, like screenshots. Needs \"Copy work screenshots\" to be on.</string>
     <string name="sync_folders">More folders to sync</string>
     <string name="sync_folders_desc">New photos and videos in the folders you pick are copied to the same folder of your personal profile.</string>
     <string name="sync_folders_none">There are no folders with photos or videos in the work profile yet.</string>
@@ -504,7 +514,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="apk_install_failed">The app could not be installed</string>
     <string name="apk_install_no_apk">There is no APK inside this file.</string>
     <string name="apk_install_not_apk">Pick an APK file, or a split APK bundle (.apks, .xapk, .apkm).</string>
-    <string name="apk_install_bundle_needs_shizuku">Split APK bundles (.apks, .xapk, .apkm) can only be installed through Shizuku. Start Shizuku and switch on \"Clone Apps Using Shizuku\" in Shelter\'s settings.</string>
+    <string name="apk_install_bundle_needs_shizuku">Split APK bundles (.apks, .xapk, .apkm) can only be installed through Shizuku. Start Shizuku and switch on \"Copy apps with Shizuku\" in Shelter\'s settings.</string>
     <string name="personal_freeze">Freeze Here (Shizuku)</string>
     <string name="personal_unfreeze">Unfreeze Here (Shizuku)</string>
     <string name="manage_keyboard">Use as the keyboard in the work profile</string>
@@ -709,8 +719,8 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <!-- Sync into the work profile, copy a folder, rescue files, File Shuttle setup -->
     <string name="category_sync_to_work">Into the work profile</string>
     <string name="sync_to_work_folders">Personal folders synced into the work profile</string>
-    <string name="sync_to_work_folders_desc">New photos and videos in the folders you pick are copied to the same folder of the work profile. Needs \"Sync Work Screenshots\" to be on.</string>
-    <string name="sync_to_work_needs_sync">Switch on \"Sync Work Screenshots\" first. It keeps the connection between the two profiles that this uses.</string>
+    <string name="sync_to_work_folders_desc">New photos and videos in the folders you pick are copied to the same folder of the work profile. Needs \"Copy work screenshots\" to be on.</string>
+    <string name="sync_to_work_needs_sync">Switch on \"Copy work screenshots\" first. It keeps the connection between the two profiles that this uses.</string>
     <string name="sync_to_work_permission">Shelter cannot see your photos and videos. Allow it (all of them, not a selection), then try again.</string>
     <string name="sync_to_work_none">There are no folders with photos or videos in your personal profile yet.</string>
     <string name="copy_folder">Copy a personal folder into the work profile</string>

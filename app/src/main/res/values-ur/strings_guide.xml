@@ -323,7 +323,6 @@
 
     <!-- Android 17 (ہیلتھ چیک میں) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_not_yet">آپ کا فون Android %1$s پر چلتا ہے۔ یہ جانچیں تب اہم ہوں گی جب اسے Android 17 ملے گا۔</string>
     <string name="guide_a17_lan">مقامی نیٹ ورک کی اجازت</string>
     <string name="guide_a17_lan_none">کوئی دفتری ایپ آپ کے گھر کے نیٹ ورک کے آلات تک پہنچنا نہیں چاہتی</string>
     <plurals name="guide_a17_lan_ok">

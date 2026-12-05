@@ -106,9 +106,6 @@
     <string name="look_status_calculator_on">Kalkulator aktif</string>
 
     <!-- Statistik Anda -->
-    <plurals name="stats_status_frozen">
-        <item quantity="other">%d aplikasi dibekukan untuk Anda</item>
-    </plurals>
     <string name="stats_status_none">Belum ada yang dihitung</string>
 
     <!-- Pemeriksaan kesehatan -->
@@ -137,5 +134,4 @@
 
     <!-- Setelan profil kerja -->
     <string name="work_hub_lead">Aturan untuk seluruh profil kerja: berbagi, privasi, kunci, dan jaringan.</string>
-    <string name="settings_page_tools_desc_short">Ringkasan, cadangan setelan, bantuan untuk notifikasi terlambat</string>
 </resources>

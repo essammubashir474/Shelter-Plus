@@ -113,7 +113,6 @@
     <string name="continue_anyway">پھر بھی جاری رکھیں</string>
 
     <!-- Formats -->
-    <string name="format_minutes">%d منٹ</string>
     <string name="settings_shizuku_clone">Shizuku سے ایپس کلون کریں</string>
     <string name="settings_shizuku_clone_desc">سسٹم انسٹالر کے بغیر، Shizuku کے ذریعے انسٹال شدہ ایپ کو دوسری پروفائل کے لیے دستیاب کر کے ایپس کلون کریں۔ اگر آپ کے سسٹم کا انسٹالر دفتری پروفائل کے اندر بار بار تصدیق یا آپ کا پاس ورڈ مانگتا رہے اور کبھی مکمل نہ ہو (مثلاً Honor MagicOS) تو یہ استعمال کریں۔ اس کے لیے Shizuku کا چلنا ضروری ہے، اور یہ ADB / Shizuku کو دفتری پروفائل تک رسائی دیتا ہے۔</string>
     <string name="shizuku_not_running">Shelter کا Shizuku سے رابطہ نہیں ہو پا رہا۔ پہلے Shizuku شروع کریں۔ اگر یہ پہلے سے چل رہا ہے تو یہ Shelter کے بعد شروع ہوا تھا: اس سے جڑنے کے لیے Shelter دوبارہ شروع کریں۔ آپ اس کی جگہ سسٹم انسٹالر بھی استعمال کر سکتے ہیں۔</string>

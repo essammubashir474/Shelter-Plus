@@ -107,10 +107,6 @@
     <string name="look_status_calculator_on">ক্যালকুলেটর চালু</string>
 
     <!-- আপনার পরিসংখ্যান -->
-    <plurals name="stats_status_frozen">
-        <item quantity="one">আপনার জন্য %dটি অ্যাপ ফ্রিজ হয়েছে</item>
-        <item quantity="other">আপনার জন্য %dটি অ্যাপ ফ্রিজ হয়েছে</item>
-    </plurals>
     <string name="stats_status_none">এখনও কিছু গোনা হয়নি</string>
 
     <!-- স্বাস্থ্য পরীক্ষা -->
@@ -140,5 +136,4 @@
 
     <!-- অফিস প্রোফাইলের সেটিংস -->
     <string name="work_hub_lead">পুরো অফিস প্রোফাইলের নিয়ম: শেয়ারিং, গোপনীয়তা, লক ও নেটওয়ার্ক।</string>
-    <string name="settings_page_tools_desc_short">ওভারভিউ, সেটিংসের ব্যাকআপ, দেরিতে আসা বিজ্ঞপ্তির সাহায্য</string>
 </resources>

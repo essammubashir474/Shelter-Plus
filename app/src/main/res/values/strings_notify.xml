@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">Replies work on the copies in the personal profile. Switch on \"Show work notifications in the personal profile\" too.</string>
     <string name="fn_car">Android Auto and watches</string>
     <string name="fn_car_desc">What works where</string>
-    <string name="fn_car_explain">Smartwatches (Wear OS, Galaxy Watch, most fitness watches) show the copies with their Reply button.\n\nAndroid Auto reads them aloud and lets you answer by voice. It only shows messages of apps installed from the Play Store, so for Shelter Plus switch on \"Unknown sources\" in Android Auto\'s developer settings (tap its version number ten times to see them).\n\nYour answers go out through the work app\'s own Reply button, and only while the two profiles are connected (\"Sync Work Screenshots\").</string>
+    <string name="fn_car_explain">Smartwatches (Wear OS, Galaxy Watch, most fitness watches) show the copies with their Reply button.\n\nAndroid Auto reads them aloud and lets you answer by voice. It only shows messages of apps installed from the Play Store, so for Shelter Plus switch on \"Unknown sources\" in Android Auto\'s developer settings (tap its version number ten times to see them).\n\nYour answers go out through the work app\'s own Reply button, and only while the two profiles are connected (\"Copy work screenshots\").</string>
     <string name="fn_reply_me">You</string>
     <string name="fn_reply_label">Reply</string>
     <string name="fn_reply_read">Mark as read</string>

@@ -617,11 +617,9 @@
 
 
     <!-- Health check -->
-    <string name="health_summary">ফলাফল</string>
     <string name="health_checks">পরীক্ষা</string>
     <string name="health_tap_to_fix">ঠিক করতে ট্যাপ করুন।</string>
     <string name="health_all_good">সব কিছু ঠিক আছে</string>
-    <string name="health_all_good_desc">আপনি যেসব ফিচার ব্যবহার করেন, তার জন্য যা দরকার সবই Shelter Plus-এর আছে।</string>
     <plurals name="health_problems">
         <item quantity="one">%1$dটি বিষয়ে আপনার মনোযোগ দরকার</item>
         <item quantity="other">%1$dটি বিষয়ে আপনার মনোযোগ দরকার</item>

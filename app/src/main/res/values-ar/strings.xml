@@ -117,7 +117,6 @@
     <string name="continue_anyway">إكمال على أي حال</string>
 
     <!-- Formats -->
-    <string name="format_minutes">%d دقيقة</string>
     <string name="settings_shizuku_clone">استنساخ التطبيقات عبر Shizuku</string>
     <string name="settings_shizuku_clone_desc">يستنسخ التطبيقات بجعل التطبيق المثبّت متاحًا للملف الآخر عبر Shizuku، دون أداة التثبيت في النظام. استخدم هذا إذا كانت أداة التثبيت في نظامك تطلب التأكيد أو كلمة المرور باستمرار داخل الملف الشخصي للعمل ولا تنتهي أبدًا (مثل Honor MagicOS). يتطلب أن يكون Shizuku قيد التشغيل، ويسمح لـ ADB / Shizuku بالوصول إلى الملف الشخصي للعمل.</string>
     <string name="shizuku_not_running">لا يستطيع Shelter الوصول إلى Shizuku. شغّل Shizuku أولًا. إذا كان يعمل بالفعل، فقد بدأ بعد Shelter: أعد تشغيل Shelter ليتصل به. يمكنك أيضًا استخدام أداة التثبيت في النظام بدلًا من ذلك.</string>

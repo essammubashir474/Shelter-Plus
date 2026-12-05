@@ -105,7 +105,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
                 {SETTINGS_SOURCE_CODE, R.drawable.ic_p_code, R.color.cat_help, 0},
                 {SETTINGS_TRANSLATE, R.drawable.ic_p_translate, R.color.cat_help, 0},
                 {SETTINGS_BUG_REPORT, R.drawable.ic_p_bug, R.color.cat_quarantine, 0},
-                {SETTINGS_PATREON, R.drawable.ic_p_favorite, R.color.cat_support, 0},
+                {SETTINGS_PATREON, R.drawable.ic_p_link, R.color.cat_support, 0},
         };
         for (Object[] row : rows) {
             androidx.preference.Preference p = findPreference((String) row[0]);
@@ -137,21 +137,21 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             // WTF?
         }
 
-        // Open source code url on click
+        // The rows of About open their web page
         findPreference(SETTINGS_FORK)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
+                .setOnPreferenceClickListener(this::openUrl);
         findPreference(SETTINGS_SOURCE_CODE)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
+                .setOnPreferenceClickListener(this::openUrl);
         findPreference(SETTINGS_BUG_REPORT)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
+                .setOnPreferenceClickListener(this::openUrl);
         findPreference(SETTINGS_PATREON)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
+                .setOnPreferenceClickListener(this::openUrl);
         findPreference(SETTINGS_DONATE).setOnPreferenceClickListener(pref -> {
             showDonate();
             return true;
         });
         findPreference(SETTINGS_TRANSLATE)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
+                .setOnPreferenceClickListener(this::openUrl);
 
         // === Interactions ===
         mPrefCrossProfileFileChooser = (CheckBoxPreference) findPreference(SETTINGS_CROSS_PROFILE_FILE_CHOOSER);
@@ -177,12 +177,12 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         mPrefAutoFreezeService.setOnPreferenceChangeListener(this);
         mPrefAutoFreezeDelay = findPreference(SETTINGS_AUTO_FREEZE_DELAY);
         mPrefAutoFreezeDelay.setOnPreferenceChangeListener(this);
-        mPrefAutoFreezeDelay.setEntries(Arrays.stream(AUTO_FREEZE_DELAY_SECONDS).mapToObj((it) -> getString(R.string.format_minutes, it / 60)).toArray(String[]::new));
+        mPrefAutoFreezeDelay.setEntries(Arrays.stream(AUTO_FREEZE_DELAY_SECONDS).mapToObj(this::delayText).toArray(String[]::new));
         mPrefAutoFreezeDelay.setEntryValues(Arrays.stream(AUTO_FREEZE_DELAY_SECONDS).mapToObj(String::valueOf).toArray(String[]::new));
-        updateAutoFreezeDelay();
         mPrefSkipForeground = (CheckBoxPreference) findPreference(SETTINGS_SKIP_FOREGROUND);
         mPrefSkipForeground.setChecked(mManager.getSkipForegroundEnabled());
         mPrefSkipForeground.setOnPreferenceChangeListener(this);
+        updateAutoFreezeDelay();
 
         // Disable FileSuttle on Q for now
         // Supported on R and beyond
@@ -196,6 +196,33 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         ActivityManager am = (ActivityManager) getContext().getSystemService(Context.ACTIVITY_SERVICE);
         if (am.isLowRamDevice()) {
             mPrefCrossProfileFileChooser.setEnabled(false);
+        }
+        fadeIcons();
+    }
+
+    // A row that is switched off shows its icon faded, as its text: the tile alone would still
+    // look tappable
+    private void fadeIcons() {
+        fadeIcons(mPrefAutoFreezeService.isChecked());
+    }
+
+    // autoFreeze: whether Auto Freeze is on (or about to be), for the rows that depend on it
+    private void fadeIcons(boolean autoFreeze) {
+        androidx.preference.PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) return;
+        fadeIcons(screen, autoFreeze);
+    }
+
+    private void fadeIcons(androidx.preference.PreferenceGroup group, boolean autoFreeze) {
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            Preference p = group.getPreference(i);
+            if (p instanceof androidx.preference.PreferenceGroup) {
+                fadeIcons((androidx.preference.PreferenceGroup) p, autoFreeze);
+                continue;
+            }
+            if (p.getIcon() == null) continue;
+            boolean on = SETTINGS_AUTO_FREEZE_SERVICE.equals(p.getDependency()) ? autoFreeze : p.isEnabled();
+            p.getIcon().mutate().setAlpha(on ? 255 : 90);
         }
     }
 
@@ -347,33 +374,86 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     }
 
     private void updateAutoFreezeDelay() {
-        mPrefAutoFreezeDelay.setSummary(getString(R.string.format_minutes, mManager.getAutoFreezeDelay() / 60));
+        updateAutoFreezeDelay(mPrefAutoFreezeService.isChecked());
     }
 
-    // Where people can support Shelter Plus. The names are brands, so they are not translated.
+    // autoFreeze: whether Auto Freeze is on (or about to be). While it is off, the rows that
+    // depend on it say so.
+    private void updateAutoFreezeDelay(boolean autoFreeze) {
+        mPrefAutoFreezeDelay.setSummary(autoFreeze ? delayText(mManager.getAutoFreezeDelay())
+                : getString(R.string.settings_needs_auto_freeze));
+        if (mPrefSkipForeground != null) {
+            mPrefSkipForeground.setSummary(autoFreeze ? R.string.settings_dont_freeze_foreground_short
+                    : R.string.settings_needs_auto_freeze);
+        }
+    }
+
+    // "Right away", "1 minute", "5 minutes"
+    private String delayText(int seconds) {
+        int minutes = seconds / 60;
+        return minutes == 0 ? getString(R.string.auto_freeze_delay_none)
+                : getResources().getQuantityString(R.plurals.auto_freeze_delay_minutes, minutes, minutes);
+    }
+
+    // Where people can support Shelter Plus. The names are brands, so they are not translated;
+    // the line under each says what kind of gift it is. (GitHub Sponsors is left out until it
+    // is approved.)
     private void showDonate() {
-        String[] names = {"Ko-fi", "Liberapay", "GitHub Sponsors"};
-        int[] urls = {R.string.settings_donate_kofi_url, R.string.settings_donate_liberapay_url,
-                R.string.settings_donate_url};
-        new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.settings_donate)
-                .setItems(names, (d, which) -> {
-                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(urls[which])));
-                    try {
-                        startActivity(intent);
-                    } catch (android.content.ActivityNotFoundException e) {
-                        // No browser: nothing to open the page with
-                    }
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        String[] names = {"Ko-fi", "Liberapay"};
+        int[] lines = {R.string.settings_donate_kofi_desc, R.string.settings_donate_liberapay_desc};
+        int[] urls = {R.string.settings_donate_kofi_url, R.string.settings_donate_liberapay_url};
+        CharSequence[] labels = new CharSequence[names.length];
+        int[] icons = new int[names.length];
+        for (int i = 0; i < names.length; i++) {
+            android.text.SpannableStringBuilder label = new android.text.SpannableStringBuilder(names[i]).append('\n');
+            int start = label.length();
+            label.append(getText(lines[i]));
+            label.setSpan(new android.text.style.RelativeSizeSpan(0.875f), start, label.length(),
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            label.setSpan(new android.text.style.ForegroundColorSpan(
+                            androidx.core.content.ContextCompat.getColor(requireContext(), R.color.colorTextSecondary)),
+                    start, label.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            labels[i] = label;
+            icons[i] = R.drawable.ic_p_favorite;
+        }
+        PlusDialogs.actions(requireContext(), R.drawable.ic_p_support, R.color.cat_support,
+                getString(R.string.settings_donate), labels, icons, -1, which -> openUrl(getString(urls[which])));
     }
 
-    private boolean openSummaryUrl(Preference pref) {
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(Uri.parse(pref.getSummary().toString()));
-        startActivity(intent);
+    // The web page of a row of About
+    private String urlOf(Preference pref) {
+        switch (pref.getKey()) {
+            case SETTINGS_FORK:
+                return getString(R.string.settings_fork_url);
+            case SETTINGS_SOURCE_CODE:
+                return getString(R.string.settings_source_code_url);
+            case SETTINGS_BUG_REPORT:
+                return getString(R.string.settings_bug_report_url);
+            case SETTINGS_PATREON:
+                return getString(R.string.settings_patreon_url);
+            case SETTINGS_TRANSLATE:
+                return GuidePage.TRANSLATE_URL;
+            default:
+                return null;
+        }
+    }
+
+    private boolean openUrl(Preference pref) {
+        String url = urlOf(pref);
+        if (url != null) openUrl(url);
         return true;
+    }
+
+    private void openUrl(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (android.content.ActivityNotFoundException e) {
+            // No browser: show the address, so it can be copied
+            PlusDialogs.card(requireContext(), R.drawable.ic_p_link, R.color.cat_help,
+                            getString(R.string.guide_no_browser), url)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        }
     }
 
     @Override
@@ -404,6 +484,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             return true;
         } else if (preference == mPrefAutoFreezeService) {
             mManager.setAutoFreezeServiceEnabled((boolean) newState);
+            updateAutoFreezeDelay((boolean) newState);
+            fadeIcons((boolean) newState);
             return true;
         } else if (preference == mPrefAutoFreezeDelay) {
             mManager.setAutoFreezeDelay(Integer.parseInt((String) newState));

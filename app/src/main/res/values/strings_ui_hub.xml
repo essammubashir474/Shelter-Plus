@@ -14,7 +14,7 @@
     <!-- max 18: quick button; freezes the apps on the auto-freeze list (not every app) -->
     <string name="hub_action_freeze_list">Freeze my list</string>
     <!-- max 60: what screen readers say for that button -->
-    <string name="hub_action_freeze_list_desc">Freeze the apps on your auto-freeze list</string>
+    <string name="hub_action_freeze_list_desc">Freeze the apps on your Auto Freeze list</string>
 
     <!-- ==== Plus tab: card titles (a shorter name where the old one is translated) ==== -->
     <!-- max 22: card and page title (was "Quarantine and privacy") -->
@@ -22,7 +22,7 @@
     <!-- max 22: card and page title (was "Network") -->
     <string name="hub_network_short">Internet and ads</string>
     <!-- max 22: card and page title (was "Automation") -->
-    <string name="hub_automation_short">Auto-freeze and rules</string>
+    <string name="hub_automation_short">Auto Freeze and rules</string>
     <!-- max 22: card and page title (was "Apps and installing") -->
     <string name="hub_apps_short">Apps</string>
     <!-- max 22: card and page title (was "Statistics and achievements") -->
@@ -58,11 +58,11 @@
     <!-- max 40 -->
     <string name="hub_power_desc_short">Shortcuts, folders and app settings</string>
     <!-- max 40 -->
-    <string name="hub_work_settings_desc_short">What may cross between the two sides</string>
+    <string name="hub_work_settings_desc_short">Sharing, privacy, lock and network</string>
     <!-- max 40 -->
     <string name="hub_guide_desc_short">Steps for what you need</string>
     <!-- max 40 -->
-    <string name="hub_help_desc_short">How things work, in plain words</string>
+    <string name="hub_help_desc_short">How things work</string>
     <!-- max 40 -->
     <string name="hub_health_desc_short">Is everything working?</string>
     <!-- max 40 -->
@@ -134,7 +134,7 @@
     <!-- max 28: title of the glossary and of the row that opens it -->
     <string name="term_title">Words Shelter uses</string>
     <!-- max 70: summary of that row -->
-    <string name="term_title_desc">Work profile, freezing, modes and more, in plain words</string>
+    <string name="term_title_desc">Work profile, freezing, modes and more</string>
     <!-- max 28 -->
     <string name="term_work_profile">Work profile</string>
     <!-- max 90 -->
@@ -188,15 +188,15 @@
     <!-- max 70 -->
     <string name="look_seasonal_desc_short">Greetings for Eid, Diwali, Christmas and more</string>
     <!-- max 70 -->
-    <string name="look_shake_desc_short">Shake twice to freeze your auto-freeze list</string>
+    <string name="look_shake_desc_short">Shake twice to freeze your Auto Freeze list</string>
     <!-- max 40: state of the Disguise section -->
     <string name="look_status_calculator_on">Calculator on</string>
 
     <!-- ==== Your stats ==== -->
     <!-- max 40: hero status. %d: how many times Shelter froze an app -->
-    <plurals name="stats_status_frozen">
-        <item quantity="one">%d app frozen for you</item>
-        <item quantity="other">%d apps frozen for you</item>
+    <plurals name="stats_status_freezes">
+        <item quantity="one">Apps frozen %d time for you</item>
+        <item quantity="other">Apps frozen %d times for you</item>
     </plurals>
     <!-- max 40 -->
     <string name="stats_status_none">Nothing counted yet</string>
@@ -245,6 +245,4 @@
     <!-- ==== Work profile settings ==== -->
     <!-- max 90 -->
     <string name="work_hub_lead">Rules for the whole work profile: sharing, privacy, lock and network.</string>
-    <!-- max 70 -->
-    <string name="settings_page_tools_desc_short">Overview, settings backup, help for late notifications</string>
 </resources>

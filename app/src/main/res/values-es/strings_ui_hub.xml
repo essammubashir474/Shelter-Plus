@@ -110,11 +110,6 @@
     <string name="look_status_calculator_on">Calculadora activada</string>
 
     <!-- Tus estadísticas -->
-    <plurals name="stats_status_frozen">
-        <item quantity="one">Shelter suspendió %d app por ti</item>
-        <item quantity="many">Shelter suspendió %d apps por ti</item>
-        <item quantity="other">Shelter suspendió %d apps por ti</item>
-    </plurals>
     <string name="stats_status_none">Aún no se ha contado nada</string>
 
     <!-- Diagnóstico -->
@@ -145,5 +140,4 @@
 
     <!-- Ajustes del perfil de trabajo -->
     <string name="work_hub_lead">Reglas para todo el perfil de trabajo: compartir, privacidad, bloqueo y red.</string>
-    <string name="settings_page_tools_desc_short">Resumen, copia de los ajustes, ayuda si las notificaciones tardan</string>
 </resources>

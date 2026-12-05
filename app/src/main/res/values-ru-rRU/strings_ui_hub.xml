@@ -112,12 +112,6 @@
     <string name="look_status_calculator_on">Калькулятор включён</string>
 
     <!-- Ваша статистика -->
-    <plurals name="stats_status_frozen">
-        <item quantity="one">%d приложение заморожено за вас</item>
-        <item quantity="few">%d приложения заморожены за вас</item>
-        <item quantity="many">%d приложений заморожено за вас</item>
-        <item quantity="other">%d приложения заморожено за вас</item>
-    </plurals>
     <string name="stats_status_none">Пока ничего не посчитано</string>
 
     <!-- Проверка состояния -->
@@ -149,5 +143,4 @@
 
     <!-- Настройки рабочего профиля -->
     <string name="work_hub_lead">Правила для всего рабочего профиля: обмен, конфиденциальность, блокировка и сеть.</string>
-    <string name="settings_page_tools_desc_short">Обзор, резервная копия настроек, помощь при поздних уведомлениях</string>
 </resources>

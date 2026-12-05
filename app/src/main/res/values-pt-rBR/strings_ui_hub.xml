@@ -110,11 +110,6 @@
     <string name="look_status_calculator_on">Calculadora ativada</string>
 
     <!-- Suas estatísticas -->
-    <plurals name="stats_status_frozen">
-        <item quantity="one">%d app suspenso para você</item>
-        <item quantity="many">%d apps suspensos para você</item>
-        <item quantity="other">%d apps suspensos para você</item>
-    </plurals>
     <string name="stats_status_none">Nada contado ainda</string>
 
     <!-- Diagnóstico -->
@@ -145,5 +140,4 @@
 
     <!-- Configurações do perfil de trabalho -->
     <string name="work_hub_lead">Regras para todo o perfil de trabalho: compartilhamento, privacidade, bloqueio e rede.</string>
-    <string name="settings_page_tools_desc_short">Visão geral, backup e ajuda para notificações atrasadas</string>
 </resources>

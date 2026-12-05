@@ -113,7 +113,6 @@
     <string name="continue_anyway">फिर भी जारी रखें</string>
 
     <!-- Formats -->
-    <string name="format_minutes">%d मिनट</string>
     <string name="settings_shizuku_clone">Shizuku से ऐप क्लोन करें</string>
     <string name="settings_shizuku_clone_desc">सिस्टम इंस्टॉलर के बिना, इंस्टॉल किए गए ऐप को Shizuku के ज़रिए दूसरी प्रोफ़ाइल में उपलब्ध कराकर क्लोन करें। इसे तब इस्तेमाल करें जब आपके सिस्टम का इंस्टॉलर वर्क प्रोफ़ाइल के अंदर बार-बार पुष्टि या आपका पासवर्ड मांगता रहे और कभी पूरा न हो (जैसे Honor MagicOS)। इसके लिए Shizuku का चलना ज़रूरी है, और इससे ADB / Shizuku को वर्क प्रोफ़ाइल तक पहुंच मिलती है।</string>
     <string name="shizuku_not_running">Shelter, Shizuku तक नहीं पहुंच पा रहा। पहले Shizuku शुरू करें। अगर यह पहले से चल रहा है, तो इसे Shelter के बाद शुरू किया गया था: इससे जुड़ने के लिए Shelter रीस्टार्ट करें। आप इसकी जगह सिस्टम इंस्टॉलर भी इस्तेमाल कर सकते हैं।</string>

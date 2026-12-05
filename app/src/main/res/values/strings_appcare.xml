@@ -186,7 +186,7 @@
         <item quantity="one">%d app waits for the link</item>
         <item quantity="other">%d apps wait for the link</item>
     </plurals>
-    <string name="appcare_tpl_group_needs_link">App groups are kept on the personal side. New apps reach their group over the link that Sync Work Screenshots keeps open. While it is off, Shelter remembers them and adds them once it is on.</string>
+    <string name="appcare_tpl_group_needs_link">App groups are kept on the personal side. New apps reach their group over the link that \"Copy work screenshots\" keeps open. While it is off, Shelter remembers them and adds them once it is on.</string>
     <string name="appcare_tpl_apply">Apply to an app now</string>
     <string name="appcare_tpl_apply_desc">For an app that is already in the profile</string>
     <string name="appcare_tpl_empty">The template is empty: choose some settings first</string>

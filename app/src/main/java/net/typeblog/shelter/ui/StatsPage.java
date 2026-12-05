@@ -1,8 +1,12 @@
 package net.typeblog.shelter.ui;
 
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.text.BidiFormatter;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -78,11 +82,22 @@ public class StatsPage extends PlusPage {
         return 0;
     }
 
-    static String bar(long value, long max) {
-        int full = max <= 0 ? 0 : (int) Math.round(12.0 * Math.min(value, max) / max);
-        StringBuilder b = new StringBuilder();
-        for (int i = 0; i < 12; i++) b.append(i < full ? '█' : '░');
-        return b.toString();
+    // A small bar of 8 cells: the filled part in the page's colour, the rest the same colour, faint
+    private static final int BAR_CELLS = 8;
+
+    CharSequence bar(long value, long max) {
+        int full = max <= 0 ? 0 : (int) Math.round((double) BAR_CELLS * Math.min(value, max) / max);
+        int color = ContextCompat.getColor(requireContext(), R.color.cat_stats);
+        SpannableStringBuilder b = new SpannableStringBuilder();
+        for (int i = 0; i < BAR_CELLS; i++) b.append('█');
+        if (full > 0) {
+            b.setSpan(new ForegroundColorSpan(color), 0, full, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        if (full < BAR_CELLS) {
+            b.setSpan(new ForegroundColorSpan((color & 0x00FFFFFF) | 0x40000000), full, BAR_CELLS,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return b;
     }
 
     @Override
@@ -104,7 +119,7 @@ public class StatsPage extends PlusPage {
         boolean newTexts = ShortText.translated(requireContext(), R.string.stats_status_none);
         if (freezes > 0) {
             int n = (int) Math.min(Integer.MAX_VALUE, freezes);
-            hero.status(newTexts ? getResources().getQuantityString(R.plurals.stats_status_frozen, n, n)
+            hero.status(newTexts ? getResources().getQuantityString(R.plurals.stats_status_freezes, n, n)
                     : TextUtils.concat(getString(R.string.stats_freezes), " · ", Long.toString(freezes)), HeroPreference.TONE_GOOD);
         } else if (newTexts) {
             hero.status(getString(R.string.stats_status_none), HeroPreference.TONE_NORMAL);
@@ -132,9 +147,12 @@ public class StatsPage extends PlusPage {
             for (int i = 0; i < Stats.ALL.length; i++) if (Stats.ALL[i].equals(a.counter)) value = totals[i];
             boolean done = value >= a.target;
             if (done) unlocked++;
-            // The state first, in words: "Unlocked", or how far it is
-            String progress = done ? getString(R.string.stats_unlocked)
-                    : bar(value, a.target) + "  " + value + " / " + a.target;
+            // The state first, in words: "Unlocked", or how far it is (minutes counted as time)
+            boolean time = Stats.FOCUS_MINUTES.equals(a.counter);
+            CharSequence progress = done ? getString(R.string.stats_unlocked)
+                    : TextUtils.concat(bar(value, a.target), "  ", time
+                    ? minutes((int) Math.min(Integer.MAX_VALUE, value)) + " / " + minutes((int) a.target)
+                    : value + " / " + a.target);
             int medal = medal(a.title, done);
             Preference row = item(ach, getString(a.title), TextUtils.concat(progress, " · ", getString(a.desc)),
                     0, null);
@@ -162,11 +180,12 @@ public class StatsPage extends PlusPage {
                     () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
             note(time, getString(R.string.focus_access_desc));
         } else if (names == null || names.isEmpty() || ms == null) {
-            text(time, getString(R.string.focus_usage_none));
+            // With the section's symbol, which its row under "More on this page" shows
+            item(time, getString(R.string.focus_usage_none), null, R.drawable.ic_p_history, null);
             mTopTime = getString(R.string.focus_usage_none);
         } else {
             for (int i = 0; i < Math.min(8, names.size()); i++) {
-                item(time, names.get(i), bar(ms[i], ms[0]) + "  " + minutes((int) (ms[i] / 60_000L)),
+                item(time, names.get(i), TextUtils.concat(bar(ms[i], ms[0]), "  ", minutes((int) (ms[i] / 60_000L))),
                         R.drawable.ic_p_history, null);
             }
             mTopTime = TextUtils.concat(bidi.unicodeWrap(names.get(0)), " · ", minutes((int) (ms[0] / 60_000L)));
@@ -180,8 +199,8 @@ public class StatsPage extends PlusPage {
             PreferenceCategory net = section(screen, R.string.stats_data_week);
             long max = wifi[0] + mobile[0];
             for (int i = 0; i < Math.min(6, dataNames.size()); i++) {
-                item(net, dataNames.get(i), bar(wifi[i] + mobile[i], max) + "  "
-                        + android.text.format.Formatter.formatShortFileSize(requireContext(), wifi[i] + mobile[i]),
+                item(net, dataNames.get(i), TextUtils.concat(bar(wifi[i] + mobile[i], max), "  ",
+                        android.text.format.Formatter.formatShortFileSize(requireContext(), wifi[i] + mobile[i])),
                         R.drawable.ic_p_network, null);
             }
             mTopData = TextUtils.concat(bidi.unicodeWrap(dataNames.get(0)), " · ",

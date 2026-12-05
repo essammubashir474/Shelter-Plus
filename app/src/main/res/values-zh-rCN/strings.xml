@@ -137,7 +137,6 @@
     <string name="continue_anyway">无视并继续</string>
 
     <!-- Formats -->
-    <string name="format_minutes">%d 分钟</string>
     <string name="settings_shizuku_clone">使用 Shizuku 克隆应用</string>
     <string name="settings_shizuku_clone_desc">通过 Shizuku 让已安装的应用在另一个资料中可用，从而完成克隆，无需系统安装程序。如果你的系统安装程序在工作资料中不断要求确认或输入密码，却始终无法完成（例如 Honor MagicOS），请使用此选项。需要 Shizuku 正在运行，并会允许 ADB / Shizuku 访问工作资料。</string>
     <string name="shizuku_not_running">Shelter 无法连接到 Shizuku。请先启动 Shizuku。如果它已经在运行，说明它是在 Shelter 之后启动的：请重启 Shelter 以连接它。你也可以改用系统安装程序。</string>

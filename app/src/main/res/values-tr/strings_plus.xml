@@ -612,11 +612,9 @@
     <string name="crash_ignore">Hayır, teşekkürler</string>
 
     <!-- Health check -->
-    <string name="health_summary">Sonuç</string>
     <string name="health_checks">Kontroller</string>
     <string name="health_tap_to_fix">Düzeltmek için dokunun.</string>
     <string name="health_all_good">Her şey yolunda görünüyor</string>
-    <string name="health_all_good_desc">Shelter Plus, kullandığınız özellikler için gereken her şeye sahip.</string>
     <plurals name="health_problems">
         <item quantity="one">%1$d konu ilginizi bekliyor</item>
         <item quantity="other">%1$d konu ilginizi bekliyor</item>

@@ -362,8 +362,7 @@
 
     <!-- Android 17 (in the health check) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_not_yet">Your phone runs Android %1$s. These checks matter once it gets Android 17.</string>
-    <string name="guide_a17_lan">Local network permission</string>
+    <string name="guide_a17_lan">Devices on your Wi-Fi</string>
     <string name="guide_a17_lan_none">No work app asks to reach devices on your home network</string>
     <plurals name="guide_a17_lan_ok">
         <item quantity="one">The work app that asked to reach your home network may do so</item>

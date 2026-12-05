@@ -108,10 +108,6 @@
     <string name="look_status_calculator_on">कैलकुलेटर चालू</string>
 
     <!-- आपके आंकड़े -->
-    <plurals name="stats_status_frozen">
-        <item quantity="one">आपके लिए %d ऐप फ़्रीज़ हुआ</item>
-        <item quantity="other">आपके लिए %d ऐप फ़्रीज़ हुए</item>
-    </plurals>
     <string name="stats_status_none">अभी कुछ गिना नहीं गया</string>
 
     <!-- हेल्थ चेक -->
@@ -141,5 +137,4 @@
 
     <!-- वर्क प्रोफ़ाइल की सेटिंग -->
     <string name="work_hub_lead">पूरी वर्क प्रोफ़ाइल के नियम: शेयरिंग, निजता, लॉक और नेटवर्क।</string>
-    <string name="settings_page_tools_desc_short">झलक, सेटिंग का बैकअप, देर से आने वाली सूचनाओं के लिए मदद</string>
 </resources>

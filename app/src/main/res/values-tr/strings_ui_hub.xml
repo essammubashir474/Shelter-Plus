@@ -108,10 +108,6 @@
     <string name="look_status_calculator_on">Hesap makinesi açık</string>
 
     <!-- İstatistikleriniz -->
-    <plurals name="stats_status_frozen">
-        <item quantity="one">Sizin için %d uygulama donduruldu</item>
-        <item quantity="other">Sizin için %d uygulama donduruldu</item>
-    </plurals>
     <string name="stats_status_none">Henüz bir şey sayılmadı</string>
 
     <!-- Sağlık kontrolü -->
@@ -141,5 +137,4 @@
 
     <!-- İş profili ayarları -->
     <string name="work_hub_lead">Tüm iş profili için kurallar: paylaşım, gizlilik, kilit ve ağ.</string>
-    <string name="settings_page_tools_desc_short">Genel bakış, ayar yedeği, geç gelen bildirimler için yardım</string>
 </resources>

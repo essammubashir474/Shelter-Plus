@@ -107,10 +107,6 @@
     <string name="look_status_calculator_on">کیلکولیٹر آن</string>
 
     <!-- آپ کے اعداد و شمار -->
-    <plurals name="stats_status_frozen">
-        <item quantity="one">آپ کے لیے %d ایپ منجمد کی گئی</item>
-        <item quantity="other">آپ کے لیے %d ایپس منجمد کی گئیں</item>
-    </plurals>
     <string name="stats_status_none">ابھی کچھ نہیں گنا گیا</string>
 
     <!-- ہیلتھ چیک -->
@@ -140,5 +136,4 @@
 
     <!-- دفتری پروفائل کی ترتیبات -->
     <string name="work_hub_lead">پوری دفتری پروفائل کے اصول: شیئرنگ، رازداری، لاک اور نیٹ ورک۔</string>
-    <string name="settings_page_tools_desc_short">جائزہ، ترتیبات کا بیک اپ، دیر سے آنے والی اطلاعات کے لیے مدد</string>
 </resources>

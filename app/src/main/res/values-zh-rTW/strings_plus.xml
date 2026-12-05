@@ -608,11 +608,9 @@
     <string name="crash_ignore">不用了，謝謝</string>
 
     <!-- Health check -->
-    <string name="health_summary">結果</string>
     <string name="health_checks">檢查項目</string>
     <string name="health_tap_to_fix">輕觸即可修正。</string>
     <string name="health_all_good">一切正常</string>
-    <string name="health_all_good_desc">Shelter Plus 已具備你所使用功能需要的一切。</string>
     <plurals name="health_problems">
         <item quantity="other">有 %1$d 個項目需要你注意</item>
     </plurals>
