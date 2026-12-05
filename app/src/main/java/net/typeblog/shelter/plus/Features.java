@@ -279,6 +279,12 @@ public final class Features {
         } catch (RuntimeException e) {
             DebugLog.e("Plus: could not look for settings of uninstalled apps", e);
         }
+        // Once: refusals strict start made before they stopped counting as a rule's
+        try {
+            Quarantine.keepOldStrictRefusals(context);
+        } catch (RuntimeException e) {
+            DebugLog.e("Plus: could not keep strict start's refusals", e);
+        }
         for (FeatureGroup g : GROUPS) {
             try {
                 g.onProcessStart(context);

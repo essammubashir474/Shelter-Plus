@@ -174,6 +174,31 @@ public final class Quarantine {
         if (!touched.equals(ours)) Plus.putSet("plus_touched_" + pkg, touched);
     }
 
+    // Once, in the work profile: strict start and the template used to mark their refusals as
+    // held by a rule of ours (plus_touched_), so enforce() handed them back. A group still marked
+    // that no rule holds can only be one of theirs (lifting a rule hands its groups back at once
+    // and unmarks them), or one given back already. Unmark those, so that they stay refused.
+    private static final String PREF_KEPT_V1 = "plus_strict_kept_v1";
+
+    static void keepOldStrictRefusals(Context context) {
+        if (!net.typeblog.shelter.util.Utility.isProfileOwner(context)) return;
+        if (Plus.store().getBoolean(PREF_KEPT_V1, false)) return;
+        Plus.store().setBoolean(PREF_KEPT_V1, true);
+        int kept = 0;
+        for (String key : new ArrayList<>(Plus.store().getAll().keySet())) {
+            if (!key.startsWith("plus_touched_")) continue;
+            String pkg = key.substring("plus_touched_".length());
+            Set<String> touched = Plus.getSet(key);
+            Set<String> loose = new HashSet<>(touched);
+            loose.removeAll(deniedGroupsFor(pkg));
+            if (loose.isEmpty()) continue;
+            touched.removeAll(loose);
+            Plus.putSet(key, touched);
+            kept++;
+        }
+        if (kept > 0) DebugLog.d("Strict start: kept the earlier refusals of " + kept + " app(s)");
+    }
+
     static void enforceAll(Context context) {
         for (ApplicationInfo info : Plus.userApps(context)) enforce(context, info.packageName);
     }
