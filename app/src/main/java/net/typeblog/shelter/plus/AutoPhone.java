@@ -70,34 +70,14 @@ public final class AutoPhone {
         AudioManager am = context.getSystemService(AudioManager.class);
         NotificationManager nm = context.getSystemService(NotificationManager.class);
 
-        // Do Not Disturb first: leaving it may change the ringer as well
+        // Turning Do Not Disturb off comes first: leaving it may change the ringer as well.
+        // Turning it on comes after the ringer: Android ends Do Not Disturb when the ringer is
+        // set to normal or vibrate while it is on, and puts the old ringer back.
         String dnd = o.optString("dnd", "");
-        if (!dnd.isEmpty() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            int filter = "priority".equals(dnd) ? NotificationManager.INTERRUPTION_FILTER_PRIORITY
-                    : "alarms".equals(dnd) ? NotificationManager.INTERRUPTION_FILTER_ALARMS
-                    : "none".equals(dnd) ? NotificationManager.INTERRUPTION_FILTER_NONE
-                    : NotificationManager.INTERRUPTION_FILTER_ALL;
-            try {
-                if (nm == null || !nm.isNotificationPolicyAccessGranted()) throw new SecurityException("no access");
-                nm.setInterruptionFilter(filter);
-            } catch (RuntimeException e) {
-                DebugLog.e("Mode phone settings: could not set Do Not Disturb", e);
-                failed.add("dnd");
-            }
-        }
-
-        String ringer = o.optString("ringer", "");
-        if (!ringer.isEmpty() && am != null) {
-            int mode = "silent".equals(ringer) ? AudioManager.RINGER_MODE_SILENT
-                    : "vibrate".equals(ringer) ? AudioManager.RINGER_MODE_VIBRATE : AudioManager.RINGER_MODE_NORMAL;
-            try {
-                am.setRingerMode(mode);
-            } catch (RuntimeException e) {
-                // Silent needs Do Not Disturb access since Android 7
-                DebugLog.e("Mode phone settings: could not set the ringer", e);
-                failed.add("ringer");
-            }
-        }
+        boolean dndOn = !dnd.isEmpty() && !"off".equals(dnd);
+        if (!dndOn) setDnd(nm, dnd, failed);
+        setRinger(am, o.optString("ringer", ""), failed);
+        if (dndOn) setDnd(nm, dnd, failed);
 
         if (o.has("media") && am != null) {
             int pct = Math.max(0, Math.min(100, o.optInt("media", 50)));
@@ -130,6 +110,34 @@ public final class AutoPhone {
         }
         DebugLog.d("Mode phone settings applied" + (failed.isEmpty() ? "" : ", except " + failed));
         return failed;
+    }
+
+    private static void setDnd(NotificationManager nm, String dnd, List<String> failed) {
+        if (dnd.isEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return;
+        int filter = "priority".equals(dnd) ? NotificationManager.INTERRUPTION_FILTER_PRIORITY
+                : "alarms".equals(dnd) ? NotificationManager.INTERRUPTION_FILTER_ALARMS
+                : "none".equals(dnd) ? NotificationManager.INTERRUPTION_FILTER_NONE
+                : NotificationManager.INTERRUPTION_FILTER_ALL;
+        try {
+            if (nm == null || !nm.isNotificationPolicyAccessGranted()) throw new SecurityException("no access");
+            nm.setInterruptionFilter(filter);
+        } catch (RuntimeException e) {
+            DebugLog.e("Mode phone settings: could not set Do Not Disturb", e);
+            failed.add("dnd");
+        }
+    }
+
+    private static void setRinger(AudioManager am, String ringer, List<String> failed) {
+        if (ringer.isEmpty() || am == null) return;
+        int mode = "silent".equals(ringer) ? AudioManager.RINGER_MODE_SILENT
+                : "vibrate".equals(ringer) ? AudioManager.RINGER_MODE_VIBRATE : AudioManager.RINGER_MODE_NORMAL;
+        try {
+            am.setRingerMode(mode);
+        } catch (RuntimeException e) {
+            // Silent needs Do Not Disturb access since Android 7
+            DebugLog.e("Mode phone settings: could not set the ringer", e);
+            failed.add("ringer");
+        }
     }
 
     // ---- the cache of the modes' phone settings (main profile) ----
