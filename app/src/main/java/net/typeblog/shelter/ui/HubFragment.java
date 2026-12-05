@@ -782,7 +782,7 @@ public class HubFragment extends Fragment {
         TextView title = view.findViewById(R.id.hub_group_title);
         title.setText(c.getString(R.string.hub_group_count, groupTitle(c, group.id), group.cards.size()));
         ImageView chevron = view.findViewById(R.id.hub_group_chevron);
-        chevron.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(c, R.color.colorAccent)));
+        chevron.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(c, R.color.colorAccentText)));
         // The arrow points down while folded and up while open (the end-pointing arrow is
         // mirrored in right-to-left languages, so it turns the other way there)
         boolean rtl = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL

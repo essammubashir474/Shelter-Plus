@@ -28,6 +28,8 @@
         <item name="switchPreferenceCompatStyle">@style/PlusSwitchPreference</item>
         <item name="dropdownPreferenceStyle">@style/PlusDropDownPreference</item>
         <item name="editTextPreferenceStyle">@style/PlusEditTextPreference</item>
+        <!-- Section titles: a lighter shade of the accent in dark mode -->
+        <item name="preferenceCategoryTitleTextColor">@color/colorAccentText</item>
     </style>
 
     <style name="PlusCheckBoxPreference" parent="@style/Preference.CheckBoxPreference.Material">
@@ -140,7 +142,8 @@
     <!-- Theme for ActionBar -->
     <!-- Display the text as accent color -->
     <style name="ToolbarTheme" parent="ThemeOverlay.AppCompat.ActionBar">
-        <item name="android:textColorPrimary">@color/colorAccent</item>
+        <!-- Title, back arrow and menu dots: a lighter shade in dark mode, to stay readable -->
+        <item name="android:textColorPrimary">@color/colorAccentText</item>
     </style>
 
     <!-- For DummyActivity -->
