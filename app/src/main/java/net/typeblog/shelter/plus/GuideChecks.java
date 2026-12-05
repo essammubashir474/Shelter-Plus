@@ -368,7 +368,9 @@ final class GuideChecks {
         String title = "[Compatibility] " + label + ": " + word.toLowerCase(Locale.ROOT) + " in the work profile";
         StringBuilder body = new StringBuilder();
         body.append("**App:** ").append(label).append(" (`").append(pkg).append("`)\n");
-        body.append("**App version:** ").append(info.versionName).append(" (").append(code).append(")\n");
+        // Some apps have no version name
+        body.append("**App version:** ").append(info.versionName == null ? "unknown" : info.versionName)
+                .append(" (").append(code).append(")\n");
         body.append("**Installed from:** ").append(installer == null ? "unknown" : installer).append('\n');
         body.append("**Result:** ").append(word).append("\n\n");
         body.append("**What happens, or the fix:**\n").append(note == null || note.trim().isEmpty() ? "\n" : note.trim()).append("\n\n");
