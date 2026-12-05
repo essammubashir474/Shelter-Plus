@@ -81,7 +81,12 @@ public class SearchPage extends Fragment {
         Context c = requireContext();
         requireActivity().setTitle(R.string.search_settings_title);
         mAll.clear();
-        for (SettingsIndex.Entry e : SettingsIndex.ENTRIES) mAll.add(new Hit(c, e));
+        for (SettingsIndex.Entry e : SettingsIndex.ENTRIES) {
+            // The Android 17 check is only there on Android 17
+            if (android.os.Build.VERSION.SDK_INT < 37
+                    && (e.title == R.string.guide_a17 || e.title == R.string.guide_a17_section)) continue;
+            mAll.add(new Hit(c, e));
+        }
 
         LinearLayout root = new LinearLayout(c);
         root.setOrientation(LinearLayout.VERTICAL);

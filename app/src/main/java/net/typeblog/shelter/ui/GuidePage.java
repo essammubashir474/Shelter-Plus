@@ -1,5 +1,6 @@
 package net.typeblog.shelter.ui;
 
+import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 
@@ -93,9 +94,11 @@ public class GuidePage extends PlusPage {
         PreferenceCategory phone = section(screen, R.string.guide_phone_section);
         item(phone, R.string.guide_kill, R.string.guide_kill_desc, R.drawable.ic_p_battery,
                 () -> activity().openPage(new BatteryGuidePage()));
-        // Straight to the Android 17 part of the health check
-        item(phone, R.string.guide_a17, R.string.guide_a17_desc, R.drawable.ic_p_android,
-                () -> openSection(activity(), HealthPage.class, R.string.guide_a17_section));
+        // Straight to the Android 17 part of the health check (which only has it on Android 17)
+        if (Build.VERSION.SDK_INT >= 37) {
+            item(phone, R.string.guide_a17, R.string.guide_a17_desc, R.drawable.ic_p_android,
+                    () -> openSection(activity(), HealthPage.class, R.string.guide_a17_section));
+        }
         item(phone, R.string.guide_settings, R.string.guide_settings_desc, R.drawable.ic_p_settings,
                 () -> activity().openPage(new GuideSettingsPage()));
 
