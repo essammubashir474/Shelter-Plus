@@ -160,11 +160,16 @@ public class AppsPage extends PlusPage {
             hero.status(getResources().getQuantityString(R.plurals.apps_status_new, notInWork.size(), notInWork.size()),
                     HeroPreference.TONE_NORMAL);
             hero.button(getString(R.string.apps_hero_new), () -> chooseAndClone(getString(R.string.apps_new), notInWork, true));
-        } else if (inWork.isEmpty()) {
-            hero.status(getString(R.string.apps_status_none), HeroPreference.TONE_NORMAL);
         } else {
-            hero.status(getResources().getQuantityString(R.plurals.apps_status_count, inWork.size(), inWork.size()),
-                    HeroPreference.TONE_NORMAL);
+            // Counted as on the Plus tab: the apps you put there, not the Play Store that came
+            // with the work profile
+            int added = countAdded(inWork);
+            if (added == 0) {
+                hero.status(getString(R.string.apps_status_none), HeroPreference.TONE_NORMAL);
+            } else {
+                hero.status(getResources().getQuantityString(R.plurals.apps_status_count, added, added),
+                        HeroPreference.TONE_NORMAL);
+            }
         }
         toggle(fresh, R.string.apps_ask_new, R.string.apps_ask_new_desc, R.string.apps_ask_new_desc_short,
                 R.drawable.ic_p_notifications, LocalStorageManager.getInstance().getBoolean(PREF_ASK_NEW, false), value -> {

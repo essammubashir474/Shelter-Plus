@@ -305,6 +305,15 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         return apps;
     }
 
+    // How many of these apps the user put into the work profile: the count every page shows as
+    // "work apps" (the Plus tab's too), without the Play Store and the other apps that come with
+    // every work profile (Plus.addedApps())
+    protected static int countAdded(java.util.Collection<String> pkgs) {
+        int n = 0;
+        for (String pkg : pkgs) if (!net.typeblog.shelter.plus.Plus.comesWithProfile(pkg)) n++;
+        return n;
+    }
+
     protected String labelOf(List<App> apps, String pkg) {
         for (App app : apps) if (app.pkg.equals(pkg)) return app.label;
         return pkg;

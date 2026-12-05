@@ -162,6 +162,12 @@ public final class Plus {
         return result;
     }
 
+    // True for the apps that come with every work profile (see addedApps()): pages that count
+    // "work apps" leave them out, so every page shows the same number as the Plus tab
+    public static boolean comesWithProfile(String pkg) {
+        return PROFILE_INFRA.contains(pkg);
+    }
+
     // Freezing these breaks every other app silently; Plus features never offer them
     private static final Set<String> CRITICAL = new HashSet<>(java.util.Arrays.asList(
             "com.google.android.gms", "com.google.android.gsf", "com.google.android.webview",

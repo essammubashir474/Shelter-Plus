@@ -421,8 +421,10 @@ public final class FeatSafety extends FeatureGroup {
         } catch (RuntimeException e) {
             // Unknown; nothing to leave out
         }
+        // (the apps that come with every work profile, such as its Play Store, are not the user's:
+        // Plus.addedApps(), the apps the Emergencies page counts)
         List<String> all = new ArrayList<>();
-        for (ApplicationInfo info : Plus.userApps(context)) {
+        for (ApplicationInfo info : Plus.addedApps(context)) {
             if (!info.packageName.equals(keyboard)) all.add(info.packageName);
         }
         return all;

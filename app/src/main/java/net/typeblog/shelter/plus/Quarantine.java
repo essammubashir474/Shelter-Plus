@@ -306,7 +306,9 @@ public final class Quarantine {
         ComponentName admin = Plus.admin(context);
         PackageManager pm = context.getPackageManager();
         ArrayList<Bundle> apps = new ArrayList<>();
-        for (ApplicationInfo info : Plus.userApps(context)) {
+        // The apps the user put there, as the Plus tab counts them: refusing permissions of the
+        // profile's own Device Policy or Play Store in one tap could break the profile
+        for (ApplicationInfo info : Plus.addedApps(context)) {
             Bundle app = new Bundle();
             app.putString("package", info.packageName);
             app.putString("label", pm.getApplicationLabel(info).toString());

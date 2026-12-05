@@ -77,6 +77,16 @@ public final class AutoFolders {
         return f == null ? null : f.optString("name", "?");
     }
 
+    // The apps of the "All work apps" folder: the work apps the user put there, as the Plus tab
+    // counts them (not the Play Store that comes with every work profile)
+    private static List<WidgetData.Entry> allWorkApps() {
+        List<WidgetData.Entry> out = new ArrayList<>();
+        for (WidgetData.Entry e : WidgetData.allEntries()) {
+            if (!Plus.comesWithProfile(e.packageName)) out.add(e);
+        }
+        return out;
+    }
+
     static Bundle list(Context context) {
         Bundle r = PlusCommands.ok();
         ArrayList<Bundle> out = new ArrayList<>();
@@ -84,7 +94,7 @@ public final class AutoFolders {
         all.putString("id", ALL);
         all.putString("name", context.getString(R.string.auto_folder_all));
         List<String> allPkgs = new ArrayList<>();
-        for (WidgetData.Entry e : WidgetData.allEntries()) allPkgs.add(e.packageName);
+        for (WidgetData.Entry e : allWorkApps()) allPkgs.add(e.packageName);
         all.putStringArray("packages", allPkgs.toArray(new String[0]));
         out.add(all);
         JSONArray folders = folders();
@@ -164,7 +174,7 @@ public final class AutoFolders {
     public static List<Entry> entries(Context context, String id) {
         List<Entry> out = new ArrayList<>();
         if (ALL.equals(id)) {
-            for (WidgetData.Entry e : WidgetData.allEntries()) out.add(new Entry(e.packageName, e.label));
+            for (WidgetData.Entry e : allWorkApps()) out.add(new Entry(e.packageName, e.label));
         } else {
             JSONObject f = folder(id);
             if (f == null) return out;

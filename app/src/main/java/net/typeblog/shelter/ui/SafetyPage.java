@@ -235,8 +235,12 @@ public class SafetyPage extends PlusPage {
                     .button(getString(R.string.safety_hero_end), () -> repair(w, m));
         } else {
             // The apps an emergency would hide: all work apps, or those chosen that are still there
+            // (all work apps: counted as on the Plus tab, the apps you put there)
             int n = 0;
-            for (App a : apps) if (w.getBoolean("allApps") || chosen.contains(a.pkg)) n++;
+            for (App a : apps) {
+                if (w.getBoolean("allApps") ? !net.typeblog.shelter.plus.Plus.comesWithProfile(a.pkg)
+                        : chosen.contains(a.pkg)) n++;
+            }
             hero.status(getResources().getQuantityString(R.plurals.safety_status_ready, n, n), HeroPreference.TONE_NORMAL)
                     .button(getString(R.string.safety_hero_hide), this::panicNow);
         }
