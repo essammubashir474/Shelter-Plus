@@ -44,6 +44,20 @@ public class BootReceiver extends BroadcastReceiver {
         } else {
             // Shelter Plus in the main profile: the daily update check (if switched on)
             net.typeblog.shelter.plus.PlusReceiver.rescheduleAll(context);
+            if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
+                // The verification codes listener, if Android did not bind it again by itself
+                // (the same remedy as for the work notification listener above). Wait a little
+                // first: Android may still be binding it.
+                PendingResult pending = goAsync();
+                Context app = context.getApplicationContext();
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                    try {
+                        net.typeblog.shelter.plus.CodeRelayService.rebindIfLost(app);
+                    } finally {
+                        pending.finish();
+                    }
+                }, 20_000);
+            }
         }
     }
 }
