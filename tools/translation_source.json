@@ -146,9 +146,9 @@
    "text": "Set a screen lock on the phone first. Shelter uses the phone\\'s own check."
   },
   "auto_freeze": {
-   "hash": "64e7384c665a033b",
+   "hash": "e0943a593fa65b3d",
    "kind": "string",
-   "text": "Auto-freeze"
+   "text": "Auto Freeze"
   },
   "auto_freeze_delay_minutes": {
    "hash": "3eb7c058a3671951",
@@ -300,9 +300,9 @@
    "text": "Switch off"
   },
   "automation_timing_hint": {
-   "hash": "6ebd6c96c4d254a1",
+   "hash": "64b6712f2c23129f",
    "kind": "string",
-   "text": "On some phones Android runs these a few minutes late while the phone is idle. \\\"Screen off\\\" shows a silent Shelter notification inside the work profile, which is what lets it notice the screen."
+   "text": "On some phones Android runs these a few minutes late while the phone is idle. \\\"Freeze after the screen is off\\\" shows a silent Shelter notification inside the work profile, which is what lets it notice the screen."
   },
   "batch_add_to_group": {
    "hash": "38a44419285791fe",
@@ -310,9 +310,9 @@
    "text": "Add to group…"
   },
   "batch_auto_freeze": {
-   "hash": "e24321daf197a0b8",
+   "hash": "ab0e936269cc7770",
    "kind": "string",
-   "text": "Add to auto-freeze"
+   "text": "Add to Auto Freeze"
   },
   "batch_auto_freeze_done": {
    "hash": "3abee87db9e6456b",
@@ -1495,9 +1495,9 @@
    "text": "This deletes the work profile and everything in it right now: apps, their data, photos and files. It cannot be undone."
   },
   "payment_stub_description": {
-   "hash": "88d013d6e16015e9",
+   "hash": "627bc7c1dbe711ed",
    "kind": "string",
-   "text": "Payment Service Stub (DO NOT USE)"
+   "text": "Shelter Plus helper (not for paying)"
   },
   "permission_now_denied": {
    "hash": "353e9ce6133ebced",
@@ -1913,9 +1913,9 @@
    "text": "Examples for MacroDroid and Tasker, step by step"
   },
   "recipes_text": {
-   "hash": "2d6c7b499289b899",
+   "hash": "2df93c30f5c568a3",
    "kind": "string",
-   "text": "In MacroDroid, Shelter is under Add action, Applications, \\\"Tasker / Locale plugin\\\", Shelter. In Tasker it is under Plugin, Shelter. Pick what Shelter should do on the screen that opens.\\n\\n1. Freeze work apps when you leave home\\nTrigger: Wi-Fi SSID transition, disconnected from your home network.\\nAction: Shelter, \\\"Freeze every work app\\\".\\n\\n2. Unfreeze them when you are back\\nTrigger: Wi-Fi SSID transition, connected to your home network.\\nAction: Shelter, \\\"Unfreeze everything\\\".\\n\\n3. Bedtime\\nTrigger: Day / time, every day at 23:00.\\nAction: Shelter, \\\"Freeze the Auto Freeze list and lock\\\".\\n(Shelter can also do this by itself: Automation, \\\"Freeze every day at\\\".)\\n\\n4. A banking app that is only awake while you use it\\nTrigger: Shortcut launched, or a Quick Settings tile of MacroDroid.\\nAction: Shelter, \\\"Unfreeze an app\\\", pick the app, \\\"for 15 minutes\\\".\\n\\n5. Freeze a group when the battery is low\\nTrigger: Battery level below 20 %.\\nAction: Shelter, \\\"Freeze a group\\\", pick the group.\\n\\n6. Screenshot sync only while charging\\nTrigger: Power connected. Action: Shelter, \\\"Screenshot sync on\\\".\\nSecond macro: Power disconnected, \\\"Screenshot sync off\\\".\\n\\nFor all of these, \\\"Let other apps control Shelter\\\" has to be on, and Shelter needs \\\"Display over other apps\\\" so that it can act while it is not on screen."
+   "text": "In MacroDroid, Shelter is under Add action, Applications, \\\"Tasker / Locale plugin\\\", Shelter. In Tasker it is under Plugin, Shelter. Pick what Shelter should do on the screen that opens.\\n\\n1. Freeze work apps when you leave home\\nTrigger: Wi-Fi SSID transition, disconnected from your home network.\\nAction: Shelter, \\\"Freeze every work app\\\".\\n\\n2. Unfreeze them when you are back\\nTrigger: Wi-Fi SSID transition, connected to your home network.\\nAction: Shelter, \\\"Unfreeze everything\\\".\\n\\n3. Bedtime\\nTrigger: Day / time, every day at 23:00.\\nAction: Shelter, \\\"Freeze the Auto Freeze list and lock\\\".\\n(Shelter can also do this by itself: Automation, \\\"Freeze every day\\\".)\\n\\n4. A banking app that is only awake while you use it\\nTrigger: Shortcut launched, or a Quick Settings tile of MacroDroid.\\nAction: Shelter, \\\"Unfreeze an app\\\", pick the app, \\\"for 15 minutes\\\".\\n\\n5. Freeze a group when the battery is low\\nTrigger: Battery level below 20 %.\\nAction: Shelter, \\\"Freeze a group\\\", pick the group.\\n\\n6. Screenshot sync only while charging\\nTrigger: Power connected. Action: Shelter, \\\"Screenshot sync on\\\".\\nSecond macro: Power disconnected, \\\"Screenshot sync off\\\".\\n\\nFor all of these, \\\"Let other apps control Shelter\\\" has to be on, and Shelter needs \\\"Display over other apps\\\" so that it can act while it is not on screen."
   },
   "request_storage_manager": {
    "hash": "082de77e75a020c6",
@@ -2116,9 +2116,9 @@
    "text": "Send to work profile"
   },
   "service_auto_freeze_desc": {
-   "hash": "ec106bc53727eca2",
+   "hash": "63d83b1f548c0647",
    "kind": "string",
-   "text": "Shelter will auto-freeze apps launched from \\\"Unfreeze & Launch\\\" on the next screen lock event."
+   "text": "Apps you opened with \\\"Unfreeze and open\\\" freeze again when the screen locks."
   },
   "service_auto_freeze_now": {
    "hash": "7c0a22af6fcbaba9",
@@ -2161,9 +2161,9 @@
    "text": "Auto Freeze when the screen locks"
   },
   "settings_auto_freeze_service_desc": {
-   "hash": "72e93de5055a6c81",
+   "hash": "dd65411ea857cbdd",
    "kind": "string",
-   "text": "When the screen is locked, automatically freeze apps launched from \\\"Unfreeze & Launch Shortcut\\\"."
+   "text": "When the screen locks, apps on your Auto Freeze list that you opened with \\\"Unfreeze and open\\\" or a home screen shortcut freeze again."
   },
   "settings_block_contacts_searching": {
    "hash": "f0ef63b36423e46c",
@@ -2354,11 +2354,6 @@
    "hash": "a90c5d951e6fa9f3",
    "kind": "string",
    "text": "The app Shelter Plus is built on"
-  },
-  "settings_translate": {
-   "hash": "7c89d3e479c64758",
-   "kind": "string",
-   "text": "Translate"
   },
   "settings_translate_desc": {
    "hash": "d3b5796764268ed8",
@@ -3177,9 +3172,9 @@
    "text": "Your VPN app"
   },
   "whats_new_text": {
-   "hash": "c4ad34464b0f9cc3",
+   "hash": "a1084936e58c6823",
    "kind": "string",
-   "text": "Shelter Plus is Shelter with fixes for Honor / MagicOS, by Essam. On top of those fixes it adds:\\n\\n• Settings pages for sharing, privacy, lock and network of the work profile\\n• Unfreeze all, selecting several apps, groups, pausing apps, a page per app with permission rules\\n• Freezing on a schedule, after a restart, after a set time, or when the screen has been off\\n• Quick Settings tiles, shortcuts on the icon, and actions for MacroDroid or Tasker\\n• A lock for Shelter and for opening work apps, a disguise for the icon, protection against uninstalling\\n• \\\"Send to work / personal profile\\\" in share menus and opening links in the other profile\\n• Sync of screen recordings and more folders\\n• With Shizuku: installing APK files and split APK bundles, freezing personal apps, switching the work keyboard\\n• Cutting work apps off from the internet, data usage per app\\n• Export and import of these settings\\n\\nNew in 1.9.1-honor6:\\n\\n• Freezing an app a set time after you leave it, with a rule per app\\n• Storage used by the work profile, in total and per app\\n• Choosing which personal apps may read work notifications\\n• A plugin for MacroDroid and Tasker with pickers, and ready-made recipes\\n• \\\"Set up my VPN in the work profile\\\"\\n• Shortcuts: one per selected app, and putting back the ones the home screen lost\\n• Personal apps may pick work files; copying a personal folder into the work profile; syncing personal folders into it\\n• Copying all work files out, also before deleting the profile\\n• File Shuttle that sets itself up\\n• A \\\"Delete work profile\\\" tile with one confirmation\\n\\nNew in 1.9.1-honor7:\\n\\n• The app is now called Shelter Plus\\n• Fixed: data usage of work apps, the VPN status, deleting folders through File Shuttle\\n\\nNew: the Plus tab\\n\\n• Modes (work, weekend, kids) that switch sets of apps, by hand, on a schedule or by rules\\n• Focus sessions, daily limits, bedtime and a weekly report\\n• Quarantine for apps you must have but don\\'t trust: permissions, internet only while open, incognito, disposable apps, a tracker scan\\n• Two accounts, codes from the second copy, notifications on your watch, muted apps and a history\\n• A filter for ads and trackers in work apps, with a log; internet hours per app; a VPN check\\n• Files, apps and installing helpers, rules, links and NFC tags, a condition for MacroDroid and Tasker\\n• Statistics and achievements, themes, list styles, a simple view, the hatching egg\\n• A health check, help pages, search across all settings\\n• Updates from GitHub with one tap (only when you ask, or once a day if you switch it on)\\n• New look and artwork, and 12 more languages\\n\\nMoving from the original Shelter? The Shelter Plus Switcher app saves your list of work apps first.\\n\\nAfter updating from an older version, restart the phone once: until then Android refuses the lock-related settings."
+   "text": "Shelter Plus is Shelter with fixes for Honor / MagicOS, by Essam. On top of those fixes it adds:\\n\\n• Settings pages for sharing, privacy, lock and network of the work profile\\n• Unfreeze all, selecting several apps, groups, pausing apps, a page per app with permission rules\\n• Freezing on a schedule, after a restart, after a set time, or when the screen has been off\\n• Quick Settings tiles, shortcuts on the icon, and actions for MacroDroid or Tasker\\n• A lock for Shelter and for opening work apps, a disguise for the icon, protection against uninstalling\\n• \\\"Send to work / personal profile\\\" in share menus and opening links in the other profile\\n• Sync of screen recordings and more folders\\n• With Shizuku: installing APK files and split APK bundles, freezing personal apps, switching the work keyboard\\n• Cutting work apps off from the internet, data usage per app\\n• Export and import of these settings\\n\\nNew in 1.9.1-honor6:\\n\\n• Freezing an app a set time after you leave it, with a rule per app\\n• Storage used by the work profile, in total and per app\\n• Choosing which personal apps may read work notifications\\n• A plugin for MacroDroid and Tasker with pickers, and ready-made recipes\\n• \\\"Set up my VPN in the work profile\\\"\\n• Shortcuts: one per selected app, and putting back the ones the home screen lost\\n• Personal apps may pick work files; copying a personal folder into the work profile; syncing personal folders into it\\n• Copying all work files out, also before deleting the profile\\n• File Shuttle that sets itself up\\n• A \\\"Delete work profile\\\" tile with one confirmation\\n\\nNew in 1.9.1-honor7:\\n\\n• The app is now called Shelter Plus\\n• Fixed: data usage of work apps, the VPN status, deleting folders through File Shuttle\\n\\nNew: the Plus tab\\n\\n• Modes (work, weekend, kids) that switch sets of apps, by hand, on a schedule or by rules\\n• Focus sessions, daily limits, bedtime and a weekly report\\n• Untrusted apps, for apps you must have but don\\'t trust: permissions, internet only while open, incognito, disposable apps, a tracker scan\\n• Two accounts, codes from the second copy, notifications on your watch, muted apps and a history\\n• A filter for ads and trackers in work apps, with a log; internet hours per app; a VPN check\\n• Files, apps and installing helpers, rules, links and NFC tags, a condition for MacroDroid and Tasker\\n• Statistics and achievements, themes, list styles, a simple view, the hatching egg\\n• A health check, help pages, search across all settings\\n• Updates from GitHub with one tap (only when you ask, or once a day if you switch it on)\\n• New look and artwork, and 12 more languages\\n\\nMoving from the original Shelter? The Shelter Plus Switcher app saves your list of work apps first.\\n\\nAfter updating from an older version, restart the phone once: until then Android refuses the lock-related settings."
   },
   "widget_description": {
    "hash": "a9168604886ea33e",
@@ -7195,11 +7190,6 @@
    "kind": "string",
    "text": "Open settings"
   },
-  "exposure_personal_kb": {
-   "hash": "b6dbd1a67c35dfb3",
-   "kind": "string",
-   "text": "Your personal keyboard"
-  },
   "exposure_phone_app": {
    "hash": "52ce038e0be2bfd3",
    "kind": "string",
@@ -8592,9 +8582,9 @@
    "text": "WeChat, Alipay and the anti-fraud app, with no access to your data"
   },
   "guide_pack_cn_text": {
-   "hash": "e54edf4c32526313",
+   "hash": "c5df6292384155ae",
    "kind": "string",
-   "text": "For people who need WeChat, Alipay or the National Anti-Fraud Center app. In the work profile they cannot see your personal contacts, photos or apps. The pack refuses them contacts and location, freezes Alipay after use, and keeps the anti-fraud app installed but inert: frozen, in quarantine, every permission refused. The \\\"Show app for 10 min\\\" tile in quick settings unfreezes it for ten minutes when you need to show it."
+   "text": "For people who need WeChat, Alipay or the National Anti-Fraud Center app. In the work profile they cannot see your personal contacts, photos or apps. The pack refuses them contacts and location, freezes Alipay after use, and keeps the anti-fraud app installed but asleep: frozen, treated as untrusted, every permission refused. The \\\"Show app for 10 min\\\" tile in quick settings unfreezes it for ten minutes when you need to show it."
   },
   "guide_pack_cn_tile": {
    "hash": "fb5ebd60902f8a9f",
@@ -8776,9 +8766,9 @@
    "text": "Undo the pack"
   },
   "guide_pack_undo_confirm": {
-   "hash": "158e77c5dca0a4cd",
+   "hash": "cbe3089f0bc46faf",
    "kind": "string",
-   "text": "The pack\\'s apps get their permissions back (they can ask for them again), come out of quarantine and freeze as they did before. Undo?"
+   "text": "The pack\\'s apps get their permissions back (they can ask for them again), are no longer treated as untrusted and freeze as they did before. Undo?"
   },
   "guide_pack_undo_desc": {
    "hash": "9b780063053b3233",
@@ -8867,11 +8857,6 @@
    "hash": "2d1e3273a236e581",
    "kind": "string",
    "text": "Ready-made set-ups for apps some countries or trips need."
-  },
-  "guide_packs_open": {
-   "hash": "5404009cfabbb0d8",
-   "kind": "string",
-   "text": "Ready-made set-ups"
   },
   "guide_packs_section": {
    "hash": "30c20b24bf420041",
@@ -9199,9 +9184,9 @@
    "text": "Camera and NFC kept, the rest refused; frozen 5 minutes after you leave it"
   },
   "guide_role_inert": {
-   "hash": "81d2936ef4530733",
+   "hash": "7418d063b7623a51",
    "kind": "string",
-   "text": "Present but inert: frozen, in quarantine, every permission refused"
+   "text": "Installed but asleep: frozen, treated as untrusted, every permission refused"
   },
   "guide_role_messenger": {
    "hash": "c868b081150f18b4",
@@ -9879,9 +9864,9 @@
    "text": "Wall the app off"
   },
   "guide_step_quarantine_desc": {
-   "hash": "b6fbcebfcb6fd711",
+   "hash": "53c30f51f2f71160",
    "kind": "string",
-   "text": "Quarantine: permissions refused, internet only while it is open, frozen when you leave"
+   "text": "Untrusted apps: permissions refused, internet only while it is open, frozen when you leave"
   },
   "guide_step_quarantine_desc_short": {
    "hash": "1855567362b88aef",
@@ -11672,9 +11657,9 @@
  },
  "strings_lock.xml": {
   "lockplus_auto_desc": {
-   "hash": "050913d6333dc36f",
+   "hash": "450b698cadff65f1",
    "kind": "string",
-   "text": "\\\"Without use\\\" is Android\\'s own timer and needs nothing else. \\\"When I leave\\\" uses Shelter\\'s work-app watcher, which shows a small notification while it runs; switching off the screen also counts as leaving. Shelter\\'s own screens do not count as work apps."
+   "text": "\\\"Lock after a while without use\\\" is Android\\'s own timer and needs nothing else. \\\"Lock when I leave the work apps\\\" uses Shelter\\'s work-app watcher, which shows a small notification while it runs; switching off the screen also counts as leaving. Shelter\\'s own screens do not count as work apps."
   },
   "lockplus_bio_action_enroll": {
    "hash": "c92effda882a0f8f",
@@ -12015,6 +12000,11 @@
    "hash": "8ae7f0154bca910a",
    "kind": "string",
    "text": "The work profile needs its own lock"
+  },
+  "lockplus_need_own_why": {
+   "hash": "c31c88d6b6137f27",
+   "kind": "string",
+   "text": "While the work profile uses the same lock as the phone, or has no lock, Android would apply these settings to the phone\\'s lock screen instead (for example, lock the whole phone). \\\"Set a work PIN\\\" at the top of this page gives the work profile a lock of its own."
   },
   "lockplus_need_own_yes": {
    "hash": "829b644b5fe34e33",
@@ -13818,9 +13808,9 @@
    "text": "Work apps do not use a VPN, but any app can see that a VPN interface (%1$s) exists on the phone, for example from a VPN in the personal profile. Apps that look for it can tell a VPN is on somewhere, even though their own traffic does not use it."
   },
   "netx_see_hint_shelter": {
-   "hash": "48137f0cb5211665",
+   "hash": "a77b6d8fb24d7b3d",
    "kind": "string",
-   "text": "Shelter\\'s filter takes the work profile\\'s VPN slot, so to work apps the network looks like a VPN. If a work app refuses to run with a VPN, switch the filter off and use \\\"Network log that keeps your VPN\\\" on this page instead: it needs no VPN."
+   "text": "Shelter\\'s filter takes the work profile\\'s VPN slot, so to work apps the network looks like a VPN. If a work app refuses to run with a VPN, switch the filter off and use \\\"Network log (works with your VPN)\\\" on this page instead: it needs no VPN."
   },
   "netx_see_interfaces": {
    "hash": "c682a4aef54a6721",
@@ -14260,11 +14250,6 @@
    "kind": "string",
    "text": "Check again"
   },
-  "fn_call_again_desc": {
-   "hash": "24486a78195875d1",
-   "kind": "string",
-   "text": "After a change, or after a test call"
-  },
   "fn_call_bad": {
    "hash": "31c09f725861f6ef",
    "kind": "string",
@@ -14335,11 +14320,6 @@
    "hash": "b6999da6effaa4fe",
    "kind": "string",
    "text": "Change it in the app\\'s settings"
-  },
-  "fn_call_more": {
-   "hash": "939ca81478793de3",
-   "kind": "string",
-   "text": "More"
   },
   "fn_call_needs_shizuku": {
    "hash": "be0b367d99582cea",
@@ -14870,11 +14850,6 @@
    "hash": "7003155e2c44fa4f",
    "kind": "string",
    "text": "Hear which side a message came from: work apps that use the default sound play this one. If the work profile uses the personal profile\\'s sounds, switch \\\"Use personal profile sounds\\\" off in the phone\\'s sound settings first: some phones do not switch it off by themselves."
-  },
-  "fn_sound_follows": {
-   "hash": "9084953970902a0a",
-   "kind": "string",
-   "text": "Follows the personal profile\\'s sounds"
   },
   "fn_sound_loading": {
    "hash": "1f3bd91e235cf592",
@@ -16619,9 +16594,9 @@
    "text": "Guides"
   },
   "help_intro": {
-   "hash": "27129beb0b175827",
+   "hash": "d154dfa27244f142",
    "kind": "string",
-   "text": "How Shelter Plus works, in plain words."
+   "text": "How Shelter Plus works."
   },
   "help_keyboard": {
    "hash": "f9d7ff69a7af912f",
@@ -16964,9 +16939,9 @@
    "text": "Emergencies"
   },
   "hub_safety_desc": {
-   "hash": "e9a256560fb1159c",
+   "hash": "504a6f844ab240ac",
    "kind": "string",
-   "text": "Border mode, panic button, theft triggers, duress code"
+   "text": "Border mode, panic button, theft and seizure, emergency code"
   },
   "hub_section_apps_files": {
    "hash": "3077610a1ad1d672",
@@ -18802,9 +18777,9 @@
    "text": "What you can do"
   },
   "trackers_next_desc": {
-   "hash": "4c7c66dd3cdd2b3c",
+   "hash": "78db33957e35ca84",
    "kind": "string",
-   "text": "Add a tracker-heavy app to your untrusted apps (its quarantine walls it off), give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page."
+   "text": "Add a tracker-heavy app to your untrusted apps, give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page."
   },
   "trackers_next_status": {
    "hash": "ceb567ede53fd0fe",
@@ -18885,11 +18860,6 @@
    "hash": "ce9011e55b7ecd95",
    "kind": "string",
    "text": "Check for an update"
-  },
-  "update_check_desc": {
-   "hash": "bad2f5e5a0191a4f",
-   "kind": "string",
-   "text": "Asks GitHub for the newest version"
   },
   "update_checking": {
    "hash": "7b4c6f31fba32bd3",
