@@ -314,6 +314,9 @@
     <string name="apps_status_none">No apps in the work profile yet</string>
     <!-- max 14: button on the Apps page; offers to copy the new personal apps -->
     <string name="apps_hero_new">Copy them</string>
+    <!-- max 32: row title over the names of the new personal apps (long version: "%1$d new apps
+         since you last looked"; the count is at the top of the page) -->
+    <string name="apps_new_found_short">New since you last looked</string>
     <!-- max 70 -->
     <string name="appcare_entry_desc_short">Updates, clean-up, battery and fixes for stubborn apps</string>
     <!-- max 70 -->

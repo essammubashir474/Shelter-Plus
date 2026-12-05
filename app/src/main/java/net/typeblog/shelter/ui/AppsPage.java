@@ -151,8 +151,8 @@ public class AppsPage extends PlusPage {
         List<String> notInWork = new ArrayList<>();
         for (String p : newApps) if (!inWork.contains(p)) notInWork.add(p);
         if (!notInWork.isEmpty()) {
-            item(fresh, getString(R.string.apps_new_found, notInWork.size()), names(notInWork), R.drawable.ic_p_sparkle,
-                    () -> chooseAndClone(getString(R.string.apps_new), notInWork, true));
+            retitle(item(fresh, getString(R.string.apps_new_found, notInWork.size()), names(notInWork), R.drawable.ic_p_sparkle,
+                    () -> chooseAndClone(getString(R.string.apps_new), notInWork, true)), R.string.apps_new_found_short);
             hero.status(getResources().getQuantityString(R.plurals.apps_status_new, notInWork.size(), notInWork.size()),
                     HeroPreference.TONE_NORMAL);
             hero.button(getString(R.string.apps_hero_new), () -> chooseAndClone(getString(R.string.apps_new), notInWork, true));
