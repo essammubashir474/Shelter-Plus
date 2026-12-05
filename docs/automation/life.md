@@ -414,8 +414,11 @@ Returns: `ok`. Access: main side, app lock.
 | `from` | number | yes | Minute of the day bedtime starts; -1 turns bedtime off |
 | `to` | number | yes unless `from` is -1 | Minute of the day it ends |
 
-Returns: `ok`. Access: main side, app lock (turning bedtime off, or changing its apps or times
-while it holds apps, gives them back right away).
+Returns: `ok`, `leftOut` (text list: apps given in `packages` that are never paused and were
+left out; empty when none). When every app in `packages` is one that is never paused, nothing is
+changed and the answer is `ok=false` with *None of these apps can be paused at bedtime…* and
+`leftOut`. Access: main side, app lock (turning bedtime off, or changing its apps or times while
+it holds apps, gives them back right away).
 
     am start ... --es command main.personalBedtime --es packages com.google.android.youtube,com.instagram.android --ei from 1320 --ei to 420
 
