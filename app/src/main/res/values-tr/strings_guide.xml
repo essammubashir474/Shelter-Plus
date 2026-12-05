@@ -3,7 +3,6 @@
 <resources>
     <!-- Sayfa -->
     <string name="guide_intro">İş profilini ihtiyacınıza göre kurun, telefonunuzun onu çalışır tuttuğunu kontrol edin ve Shelter\'ın kendisinin ne yaptığını görün.</string>
-    <string name="guide_goal_section">Kurulum</string>
     <string name="guide_packs_section">Ülkeler ve seyahatler</string>
     <string name="guide_phone_section">Telefonunuz</string>
     <string name="guide_keep_section">Profiller arası paylaşım</string>
@@ -468,11 +467,8 @@
     <string name="guide_self_status_filter">Reklam filtresi ve güncelleme için bağlı</string>
     <string name="guide_self_online">İnternete bağlanma</string>
     <string name="guide_self_update">Güncelleme denetimi</string>
-    <string name="guide_self_update_auto">Günde bir kez ve siz istediğinizde; en yeni sürümü GitHub\'a (api.github.com) sorar. Son kez: %1$s</string>
-    <string name="guide_self_update_manual">Yalnızca siz istediğinizde; en yeni sürümü GitHub\'a (api.github.com) sorar. Son kez: %1$s</string>
     <string name="guide_self_filter">Reklam ve izleyici filtresi (iş profili)</string>
     <string name="guide_self_filter_short">Reklam ve izleyici filtresi</string>
-    <string name="guide_self_filter_on">Açık: iş uygulamalarının sorgularını ağınızın DNS sunucusuna iletir (ağda yoksa Quad9). Başladığından beri iletilen: %1$d, engellenen: %2$d</string>
     <string name="guide_self_filter_off">Kapalı: Shelter iş uygulamaları için sorgu yapmaz</string>
     <string name="guide_self_nothing_else">Başka hiçbir şey</string>
     <string name="guide_self_nothing_else_desc">Analiz yok, reklam yok, çökme raporu yüklemesi yok. Raporlar ve günlükler telefondan yalnızca siz kendiniz paylaştığınızda çıkar.</string>

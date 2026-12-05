@@ -3,7 +3,6 @@
 <resources>
     <!-- ==== পেজ ==== -->
     <string name="guide_intro">আপনার যা দরকার সেই মতো অফিস প্রোফাইল সেট আপ করুন, আপনার ফোন এটিকে চালু রাখে কি না দেখুন, আর Shelter নিজে কী করে তা জানুন।</string>
-    <string name="guide_goal_section">সেটআপ</string>
     <string name="guide_packs_section">দেশ ও ভ্রমণ</string>
     <string name="guide_phone_section">আপনার ফোন</string>
     <string name="guide_keep_section">প্রোফাইলের মধ্যে শেয়ারিং</string>
@@ -469,11 +468,8 @@
     <string name="guide_self_status_filter">বিজ্ঞাপন ফিল্টার ও আপডেটের জন্য অনলাইন</string>
     <string name="guide_self_online">অনলাইনে যাওয়া</string>
     <string name="guide_self_update">আপডেট পরীক্ষা</string>
-    <string name="guide_self_update_auto">দিনে একবার আর আপনি চাইলে; সবচেয়ে নতুন সংস্করণের জন্য GitHub-কে (api.github.com) জিজ্ঞেস করে। শেষবার: %1$s</string>
-    <string name="guide_self_update_manual">শুধু আপনি চাইলে; সবচেয়ে নতুন সংস্করণের জন্য GitHub-কে (api.github.com) জিজ্ঞেস করে। শেষবার: %1$s</string>
     <string name="guide_self_filter">বিজ্ঞাপন ও ট্র্যাকার ফিল্টার (অফিস প্রোফাইল)</string>
     <string name="guide_self_filter_short">বিজ্ঞাপন ও ট্র্যাকার ফিল্টার</string>
-    <string name="guide_self_filter_on">চালু: অফিস অ্যাপের লুকআপ আপনার নেটওয়ার্কের DNS সার্ভারে পাঠায় (নেটওয়ার্কে না থাকলে Quad9)। শুরু থেকে পাঠানো: %1$d, ব্লক করা: %2$d</string>
     <string name="guide_self_filter_off">বন্ধ: Shelter অফিস অ্যাপের জন্য কোনো লুকআপ করে না</string>
     <string name="guide_self_nothing_else">আর কিছু না</string>
     <string name="guide_self_nothing_else_desc">কোনো অ্যানালিটিক্স নেই, বিজ্ঞাপন নেই, ক্র্যাশ আপলোড নেই। রিপোর্ট ও লগ শুধু তখনই ফোনের বাইরে যায়, যখন আপনি নিজে শেয়ার করেন।</string>

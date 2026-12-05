@@ -3,7 +3,6 @@
 <resources>
     <!-- ==== 页面 ==== -->
     <string name="guide_intro">按你的需要设置工作资料，检查手机能否让它正常运行，并看看 Shelter 自己做了什么。</string>
-    <string name="guide_goal_section">设置</string>
     <string name="guide_packs_section">国家/地区和旅行</string>
     <string name="guide_phone_section">你的手机</string>
     <string name="guide_keep_section">资料间共享</string>
@@ -450,11 +449,8 @@
     <string name="guide_self_status_filter">为广告过滤和更新而联网</string>
     <string name="guide_self_online">联网</string>
     <string name="guide_self_update">检查更新</string>
-    <string name="guide_self_update_auto">每天一次，以及在你要求时；向 GitHub（api.github.com）查询最新版本。上次：%1$s</string>
-    <string name="guide_self_update_manual">只在你要求时；向 GitHub（api.github.com）查询最新版本。上次：%1$s</string>
     <string name="guide_self_filter">广告和跟踪器过滤（工作资料）</string>
     <string name="guide_self_filter_short">广告和跟踪器过滤</string>
-    <string name="guide_self_filter_on">已开启：把工作应用的域名查询交给你网络的 DNS 服务器（如果网络没有，则使用 Quad9）。启动以来已转发：%1$d，已拦截：%2$d</string>
     <string name="guide_self_filter_off">已关闭：Shelter 不会为工作应用查询任何域名</string>
     <string name="guide_self_nothing_else">没有其他了</string>
     <string name="guide_self_nothing_else_desc">没有分析，没有广告，不上传崩溃报告。报告和日志只有在你自己分享时才会离开手机。</string>

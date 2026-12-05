@@ -2,7 +2,6 @@
 <resources>
     <!-- صفحہ -->
     <string name="guide_intro">دفتری پروفائل کو اپنی ضرورت کے مطابق سیٹ اپ کریں، جانچیں کہ آپ کا فون اسے چلتا رکھتا ہے، اور دیکھیں کہ خود Shelter کیا کرتا ہے۔</string>
-    <string name="guide_goal_section">سیٹ اپ</string>
     <string name="guide_packs_section">ممالک اور سفر</string>
     <string name="guide_phone_section">آپ کا فون</string>
     <string name="guide_keep_section">پروفائلز کے درمیان شیئرنگ</string>
@@ -468,11 +467,8 @@
     <string name="guide_self_status_filter">اشتہار فلٹر اور اپ ڈیٹس کے لیے آن لائن</string>
     <string name="guide_self_online">آن لائن جانا</string>
     <string name="guide_self_update">اپ ڈیٹ کی جانچ</string>
-    <string name="guide_self_update_auto">دن میں ایک بار اور جب آپ کہیں؛ GitHub (api.github.com) سے نیا ترین ورژن پوچھتا ہے۔ پچھلی بار: %1$s</string>
-    <string name="guide_self_update_manual">صرف جب آپ کہیں؛ GitHub (api.github.com) سے نیا ترین ورژن پوچھتا ہے۔ پچھلی بار: %1$s</string>
     <string name="guide_self_filter">اشتہار اور ٹریکر فلٹر (دفتری پروفائل)</string>
     <string name="guide_self_filter_short">اشتہار اور ٹریکر فلٹر</string>
-    <string name="guide_self_filter_on">آن: دفتری ایپس کی نام کی تلاش آپ کے نیٹ ورک کے DNS سرور کو بھیجتا ہے (اگر نیٹ ورک کا اپنا نہ ہو تو Quad9 کو)۔ شروع ہونے سے اب تک آگے بھیجی گئیں: %1$d، بلاک: %2$d</string>
     <string name="guide_self_filter_off">بند: Shelter دفتری ایپس کے لیے نام کی کوئی تلاش نہیں کرتا</string>
     <string name="guide_self_nothing_else">اور کچھ نہیں</string>
     <string name="guide_self_nothing_else_desc">نہ اینالیٹکس، نہ اشتہارات، نہ کریش اپ لوڈز۔ رپورٹس اور لاگز فون سے صرف تب باہر جاتے ہیں جب آپ خود انہیں شیئر کریں۔</string>

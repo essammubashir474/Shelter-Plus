@@ -3,8 +3,9 @@
 <resources>
     <!-- ==== The page ==== -->
     <string name="guide_intro">Set the work profile up for what you need, check that your phone keeps it working, and see what Shelter itself does.</string>
-    <string name="guide_goal_section">Set-up</string>
     <string name="guide_packs_section">Countries and trips</string>
+    <!-- The row under "Countries and trips" that opens the country and trip packs -->
+    <string name="guide_packs_open">Ready-made set-ups</string>
     <string name="guide_phone_section">Your phone</string>
     <string name="guide_keep_section">Sharing between the profiles</string>
     <string name="guide_trust_section">Trust</string>
@@ -22,7 +23,7 @@
     <string name="guide_hero_choose">Choose a goal</string>
 
     <!-- ==== Set-up by goal ==== -->
-    <string name="guide_goal">Set up by goal</string>
+    <string name="guide_goal">Set-up guide</string>
     <string name="guide_goal_none">Tell Shelter what the profile is for, and get the steps for it</string>
     <plurals name="guide_goal_progress">
         <item quantity="one">%1$s: %2$d of %3$d step done</item>
@@ -506,8 +507,8 @@
     <string name="guide_translate_desc_short">Fix the machine-made text in your language</string>
 
     <!-- What Shelter Plus itself does -->
-    <string name="guide_self">What Shelter Plus itself does</string>
-    <string name="guide_self_desc">Its permissions and why, and every time it goes online</string>
+    <string name="guide_self">What Shelter itself does</string>
+    <string name="guide_self_desc">What Shelter may do, and when it goes online</string>
     <string name="guide_self_intro">Shelter is a guest on your phone with a lot of power over the work profile. Here is what it holds, and what it does with the internet.</string>
     <!-- max 90: hero of the page "What Shelter Plus itself does" -->
     <string name="guide_self_lead">What Shelter can do on your phone, and when it goes online.</string>
@@ -517,20 +518,28 @@
     <string name="guide_self_status_daily">Goes online once a day, for updates</string>
     <!-- max 40: hero status: the ad and tracker filter is on -->
     <string name="guide_self_status_filter">Online for the ad filter and updates</string>
+    <!-- max 40: hero status: the ad and tracker filter is on, no daily update check -->
+    <string name="guide_self_status_filter_only">Online only for the ad filter</string>
     <string name="guide_self_online">Going online</string>
     <string name="guide_self_update">Update check</string>
-    <string name="guide_self_update_auto">Once a day and when you ask; asks GitHub (api.github.com) for the newest version. Last time: %1$s</string>
-    <string name="guide_self_update_manual">Only when you ask; asks GitHub (api.github.com) for the newest version. Last time: %1$s</string>
+    <!-- First line of the update check row. %1$s: a date and time, or "never" -->
+    <string name="guide_self_last_check">Last check: %1$s</string>
+    <string name="guide_self_update_how_auto">Once a day, and when you tap Check for an update</string>
+    <string name="guide_self_update_how_manual">Only when you tap Check for an update. Shelter asks GitHub for the newest version</string>
     <string name="guide_self_filter">Ad and tracker filter (work profile)</string>
     <!-- max 32 -->
     <string name="guide_self_filter_short">Ad and tracker filter</string>
-    <string name="guide_self_filter_on">On: passes the lookups of work apps to your network\'s DNS server (Quad9 if the network has none). Passed on since it started: %1$d, blocked: %2$d</string>
+    <!-- First line of the filter row while it is on: how many lookups it checked and blocked -->
+    <string name="guide_self_filter_counts">Checked: %1$d, blocked: %2$d</string>
+    <string name="guide_self_filter_how">On. Shelter checks which websites work apps try to reach and blocks ads and trackers. It uses your network\'s own server, or Quad9 if there is none</string>
     <string name="guide_self_filter_off">Off: Shelter makes no lookups for work apps</string>
     <string name="guide_self_nothing_else">Nothing else</string>
     <string name="guide_self_nothing_else_desc">No analytics, no ads, no crash uploads. Reports and logs leave the phone only when you share them yourself.</string>
     <!-- max 70 -->
     <string name="guide_self_nothing_else_desc_short">No analytics, ads or crash uploads. Logs go only where you send them.</string>
     <string name="guide_self_traffic">Data Shelter used</string>
+    <!-- max 40: "Data Shelter used" folded. %1$s, %2$s: amounts of data, like 2.1 MB -->
+    <string name="guide_self_traffic_status">Personal: %1$s · Work: %2$s</string>
     <string name="guide_self_personal">Personal profile</string>
     <string name="guide_self_work">Work profile</string>
     <string name="guide_self_bytes">Sent %1$s, received %2$s</string>
@@ -551,11 +560,11 @@
     <string name="guide_self_owner">Manager of the work profile</string>
     <string name="guide_self_owner_desc">Shelter created the work profile and manages it: it can freeze apps, refuse permissions and set rules there. It has no such power in your personal profile.</string>
     <!-- max 70 -->
-    <string name="guide_self_owner_desc_short">It runs the work profile. It has no such power over your own apps.</string>
+    <string name="guide_self_owner_desc_short">Shelter runs the work profile. It cannot control your personal apps.</string>
     <string name="guide_self_source">Every permission is also listed, with a comment, in AndroidManifest.xml in Shelter Plus\'s source code on GitHub.</string>
     <string name="guide_perm_on">allowed</string>
     <string name="guide_perm_off">not allowed</string>
-    <string name="guide_perm_state_both">Personal profile: %1$s · work profile: %2$s</string>
+    <string name="guide_perm_state_both">Personal: %1$s · Work: %2$s</string>
     <string name="guide_perm_state_personal_on">Allowed</string>
     <string name="guide_perm_state_personal_off">Not allowed</string>
     <string name="guide_perm_other_why">%1$s, used by a feature or a library of Shelter</string>

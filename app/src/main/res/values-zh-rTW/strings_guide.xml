@@ -3,7 +3,6 @@
 <resources>
     <!-- ==== 頁面 ==== -->
     <string name="guide_intro">依你的需要設定工作資料夾，確認手機能讓它正常運作，並看看 Shelter 本身做了什麼。</string>
-    <string name="guide_goal_section">設定</string>
     <string name="guide_packs_section">國家與旅行</string>
     <string name="guide_phone_section">你的手機</string>
     <string name="guide_keep_section">兩個資料夾之間的共用</string>
@@ -450,11 +449,8 @@
     <string name="guide_self_status_filter">為廣告過濾器和更新連網</string>
     <string name="guide_self_online">連網</string>
     <string name="guide_self_update">檢查更新</string>
-    <string name="guide_self_update_auto">每天一次，以及在你要求時；向 GitHub（api.github.com）查詢最新版本。上次：%1$s</string>
-    <string name="guide_self_update_manual">只在你要求時；向 GitHub（api.github.com）查詢最新版本。上次：%1$s</string>
     <string name="guide_self_filter">廣告與追蹤器過濾器（工作資料夾）</string>
     <string name="guide_self_filter_short">廣告與追蹤器過濾器</string>
-    <string name="guide_self_filter_on">開啟：將工作應用程式的查詢轉交給你網路的 DNS 伺服器（如果網路沒有，則使用 Quad9）。啟動以來已轉交：%1$d，已封鎖：%2$d</string>
     <string name="guide_self_filter_off">關閉：Shelter 不會替工作應用程式進行任何查詢</string>
     <string name="guide_self_nothing_else">沒有其他了</string>
     <string name="guide_self_nothing_else_desc">沒有分析、沒有廣告，也不上傳當機資料。回報和記錄只有在你自己分享時才會離開手機。</string>
