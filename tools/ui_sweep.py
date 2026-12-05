@@ -62,7 +62,11 @@ PAGE_ARGS = {
     "GuidePackPage": {"arg_pack": "cn"},  # GuidePacks.PACKS: ru cn ir vn gulf trip_cn trip
 }
 
-# AppManageFragment: the first of these that is installed in the work profile
+# Pages about one work app (AppManageFragment, and these, which read the String arguments
+# "package" and "label"). Without an app they show "null" or "Not installed in the work profile".
+APP_PAGES = {"AutoConfigPage", "NotifyCallCheckPage"}
+
+# The work app for those pages: --app, or the first of these that is installed in the work profile
 MANAGE_CANDIDATES = [
     ("com.android.chrome", "Chrome"),
     ("com.google.android.calendar", "Calendar"),
@@ -83,7 +87,7 @@ LOOKS = {
 ANIM_SETTINGS = {"window": "window_animation_scale", "transition": "transition_animation_scale",
                  "animator": "animator_duration_scale"}
 
-MAX_SCREENS = 12
+MAX_SCREENS = 16           # App care and Exposure take 12 in xa_big (font 1.3); room to see the end
 MAX_ANR = 6                # "isn't responding" dialogs per page before the page is given up
 SHEET_WIDTH = 400          # each screen in a contact sheet
 SHEET_PER = 3              # screens per contact sheet
@@ -411,6 +415,12 @@ class Sweep:
                 return "no work app found for AppManageFragment"
             strings = {"page": "manage", "package": pkg, "label": label}
             self.notes.append("app: %s" % pkg)
+        elif page in APP_PAGES:
+            pkg, label = self.manage_app(self.wanted_app)
+            if not pkg:
+                return "no work app found for %s" % page
+            strings.update({"arg_package": pkg, "arg_label": label})
+            self.notes.append("app: %s" % pkg)
         old_id = self.top_activity()[0]
         self.broadcast("openPage", strings)
         return self.wait_for(SETTINGS_ACTIVITY, old_id, timeout)
@@ -679,7 +689,8 @@ def main():
     ap.add_argument("--pages", help="comma-separated pages (default: all %d)" % len(PAGES))
     ap.add_argument("--setup", metavar="LOOK", help="set a look and exit: " + " ".join(LOOKS))
     ap.add_argument("--restore", action="store_true", help="put language, dark mode, font size and fold back, and exit")
-    ap.add_argument("--app", help="work app for AppManageFragment (default: picked automatically)")
+    ap.add_argument("--app", help="work app for AppManageFragment, AutoConfigPage and NotifyCallCheckPage "
+                                  "(default: picked automatically)")
     ap.add_argument("--wait", type=float, default=0.0,
                     help="seconds more to wait before the first screenshot of each page (slow emulator)")
     ap.add_argument("--out", default=DEFAULT_OUT, help="output folder (default %(default)s)")
