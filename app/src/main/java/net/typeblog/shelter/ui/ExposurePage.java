@@ -12,6 +12,7 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.provider.Telephony;
 import android.telecom.TelecomManager;
+import android.text.TextUtils;
 import android.text.format.DateUtils;
 
 import androidx.appcompat.app.AlertDialog;
@@ -46,10 +47,68 @@ public class ExposurePage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_work;
+        return R.color.cat_exposure;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_visibility;
+    }
+
+    // The check and the alert are what people come for; the rest is listed under "More on this
+    // page". The sub-pages override this: they have their own sections.
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.exposure_check, R.string.exposure_alert};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.exposure_yourself) return getString(R.string.exposure_yourself_status);
+        return null;
     }
 
     // ---- shared by the sub-pages ----
+
+    // Apps outside the system on the personal side that can look into work apps
+    static int seeIn(Bundle personal) {
+        int count = 0;
+        for (String key : new String[]{"accessibility", "listeners", "admins", "remote", "stalkerware"}) {
+            count += userOnes(personal, key).size();
+        }
+        return count;
+    }
+
+    // The hero's state: how many apps can see in
+    void seeInStatus(HeroPreference hero, int count) {
+        if (count > 0) {
+            hero.status(getResources().getQuantityString(R.plurals.exposure_status_n, count, count),
+                    HeroPreference.TONE_ALERT);
+        } else {
+            hero.status(getString(R.string.exposure_status_none), HeroPreference.TONE_GOOD);
+        }
+    }
+
+    // The work profile could not be reached: the hero says so, the row says what to do
+    void unreachable(PreferenceScreen screen, HeroPreference hero) {
+        hero.status(getString(R.string.plus_work_unreachable_short), HeroPreference.TONE_WARN);
+        text(screen, getString(R.string.plus_work_unreachable));
+    }
+
+    // A shorter title for a row whose title was made in code from the id title (retitle() then
+    // chooses as ShortText.pick() does)
+    Preference retitle(Preference p, int title, int shortTitle) {
+        p.getExtras().putInt(EXTRA_TITLE_RES, title);
+        return retitle(p, shortTitle);
+    }
+
+    // The shorter summary where this language has it; the long one becomes the row's details
+    Preference shorter(Preference p, int shortRes, int longRes, Object... formatArgs) {
+        int shown = ShortText.pickRes(requireContext(), shortRes, longRes);
+        p.setSummary(getString(shown, formatArgs));
+        if (shown != longRes) details(p, getString(longRes, formatArgs));
+        return p;
+    }
 
     // A personal-side command of the group, answered right here
     static Bundle mainCommand(Context context, String method, Bundle args) {
@@ -116,7 +175,10 @@ public class ExposurePage extends PlusPage {
             }
             final Bundle result = r;
             new Handler(Looper.getMainLooper()).post(() -> {
-                if (isAdded()) answer.got(result);
+                if (!isAdded()) return;
+                answer.got(result);
+                // The states under "More on this page" follow what the answer changed
+                rearrange();
             });
         }).start();
     }
@@ -144,23 +206,32 @@ public class ExposurePage extends PlusPage {
 
     // A row that cannot be used on this Android version
     void unavailable(PreferenceGroup group, int title, int android) {
+        unavailable(group, title, 0, android);
+    }
+
+    // The same, titled with the shorter shortTitle where this language has it
+    void unavailable(PreferenceGroup group, int title, int shortTitle, int android) {
         Preference p = item(group, getString(title), getString(R.string.exposure_needs_android, String.valueOf(android)),
                 R.drawable.ic_p_android, null);
         p.setEnabled(false);
+        retitle(p, title, shortTitle);
     }
 
     // ------------------------------------------------------------------------------------------
 
     @Override
     protected void build(PreferenceScreen screen) {
+        HeroPreference hero = hero(screen, R.string.exposure_lead, R.string.exposure_intro);
         Bundle w = work(FeatExposure.EXPOSURE, null);
         if (!ok(w)) {
-            text(screen, getString(R.string.plus_work_unreachable));
+            unreachable(screen, hero);
             return;
         }
         Bundle m = personalReport();
         List<App> apps = workApps();
-        text(screen, getString(R.string.exposure_intro));
+        int count = seeIn(m);
+        seeInStatus(hero, count);
+        if (count > 0) hero.button(getString(R.string.exposure_hero_see), () -> open(new CheckPage()));
 
         buildScam(screen, w, m, apps);
         buildCheck(screen, m);
@@ -178,8 +249,8 @@ public class ExposurePage extends PlusPage {
 
     private void buildScam(PreferenceScreen screen, Bundle w, Bundle m, List<App> apps) {
         PreferenceCategory scam = section(screen, R.string.exposure_scam);
-        toggle(scam, R.string.exposure_scam_switch, R.string.exposure_scam_switch_desc, R.drawable.ic_p_privacy,
-                w.getBoolean("scamShield"), value -> {
+        toggle(scam, R.string.exposure_scam_switch, R.string.exposure_scam_switch_desc,
+                R.string.exposure_scam_switch_desc_short, R.drawable.ic_p_privacy, w.getBoolean("scamShield"), value -> {
                     if (value) scamOn(m);
                     else confirm(getString(R.string.exposure_scam_off_title), getString(R.string.exposure_scam_off_desc),
                             getString(R.string.exposure_switch_off), () -> {
@@ -199,12 +270,13 @@ public class ExposurePage extends PlusPage {
                     refresh();
                 }));
         if (!banking.isEmpty()) {
-            item(scam, R.string.exposure_banking_freeze, R.string.exposure_banking_freeze_desc, R.drawable.ic_p_freeze, () -> {
-                Bundle r = work(FeatExposure.FREEZE_BANKING, null);
-                if (ok(r)) toast(getString(R.string.exposure_banking_frozen, r.getInt("count")));
-            });
+            item(scam, R.string.exposure_banking_freeze, R.string.exposure_banking_freeze_desc,
+                    R.string.exposure_banking_freeze_desc_short, R.drawable.ic_p_freeze, () -> {
+                        Bundle r = work(FeatExposure.FREEZE_BANKING, null);
+                        if (ok(r)) toast(getString(R.string.exposure_banking_frozen, r.getInt("count")));
+                    });
         }
-        text(scam, getString(R.string.exposure_scam_note));
+        note(scam, getString(R.string.exposure_scam_note));
     }
 
     private void scamOn(Bundle m) {
@@ -216,7 +288,7 @@ public class ExposurePage extends PlusPage {
                 getString(R.string.exposure_scam_opt_a11y)};
         boolean[] checked = cp ? new boolean[]{true, true, false, true} : new boolean[]{true, true, false};
         new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.exposure_scam_on_title)
+                .setCustomTitle(dialogTitle(getString(R.string.exposure_scam_on_title)))
                 .setMultiChoiceItems(options, checked, (d, which, isChecked) -> checked[which] = isChecked)
                 .setPositiveButton(R.string.exposure_switch_on, (d, which) -> {
                     List<String> keep = new ArrayList<>();
@@ -250,12 +322,9 @@ public class ExposurePage extends PlusPage {
 
     private void buildCheck(PreferenceScreen screen, Bundle m) {
         PreferenceCategory check = section(screen, R.string.exposure_check);
-        int count = 0;
-        for (String key : new String[]{"accessibility", "listeners", "admins", "remote", "stalkerware"}) {
-            count += userOnes(m, key).size();
-        }
+        int count = seeIn(m);
         String summary = count == 0 ? getString(R.string.exposure_check_none)
-                : getResources().getQuantityString(R.plurals.exposure_check_some, count, count);
+                : getResources().getQuantityString(R.plurals.exposure_check_some_short, count, count);
         item(check, getString(R.string.exposure_check_open), summary, R.drawable.ic_p_search, () -> open(new CheckPage()));
     }
 
@@ -263,8 +332,8 @@ public class ExposurePage extends PlusPage {
 
     private void buildAlert(PreferenceScreen screen, Bundle m) {
         PreferenceCategory alert = section(screen, R.string.exposure_alert);
-        toggle(alert, R.string.exposure_alert_switch, R.string.exposure_alert_switch_desc, R.drawable.ic_p_notifications,
-                m.getBoolean("watch"), value -> {
+        toggle(alert, R.string.exposure_alert_switch, R.string.exposure_alert_switch_desc,
+                R.string.exposure_alert_switch_desc_short, R.drawable.ic_p_notifications, m.getBoolean("watch"), value -> {
                     if (value) {
                         ensureNotifications(() -> main(FeatExposure.M_WATCH, args("on", true)));
                     } else {
@@ -287,15 +356,20 @@ public class ExposurePage extends PlusPage {
             });
         });
         long updated = m.getLong("listUpdated");
-        item(alert, getString(R.string.exposure_stalker), updated > 0
-                        ? getString(R.string.exposure_stalker_updated, m.getInt("listSize"), when(updated))
-                        : getString(R.string.exposure_stalker_desc), R.drawable.ic_p_download,
+        Preference stalker = item(alert, getString(R.string.exposure_stalker), null, R.drawable.ic_p_download,
                 () -> confirm(getString(R.string.exposure_stalker), getString(R.string.exposure_stalker_confirm),
                         getString(R.string.exposure_stalker_go), this::stalkerwareCheck));
+        if (updated > 0) {
+            shorter(stalker, R.string.exposure_stalker_updated_short, R.string.exposure_stalker_updated,
+                    m.getInt("listSize"), when(updated));
+        } else {
+            shorter(stalker, R.string.exposure_stalker_desc_short, R.string.exposure_stalker_desc);
+        }
+        retitle(stalker, R.string.exposure_stalker, R.string.exposure_stalker_short);
         // Only of use to people with automation apps: shown while other apps may control Shelter
         if (net.typeblog.shelter.plus.Api.allowed() || m.getBoolean("events")) {
-            toggle(alert, R.string.exposure_events, R.string.exposure_events_desc, R.drawable.ic_p_link,
-                    m.getBoolean("events"), value -> {
+            CheckBoxPreference events = toggle(alert, R.string.exposure_events, R.string.exposure_events_desc,
+                    R.string.exposure_events_desc_short, R.drawable.ic_p_link, m.getBoolean("events"), value -> {
                         if (!value) return ok(main(FeatExposure.M_EVENTS, args("on", false)));
                         confirm(getString(R.string.exposure_events), getString(R.string.exposure_events_confirm),
                                 getString(R.string.exposure_switch_on), () -> {
@@ -304,8 +378,10 @@ public class ExposurePage extends PlusPage {
                                 });
                         return false;
                     });
+            retitle(events, R.string.exposure_events_short);
         }
-        text(alert, getString(R.string.exposure_alert_note));
+        // To read before switching the alert on: whoever holds the phone sees the alerts too
+        warning(alert, getString(R.string.exposure_alert_note));
     }
 
     private void stalkerwareCheck() {
@@ -340,7 +416,8 @@ public class ExposurePage extends PlusPage {
         item(kb, getString(R.string.exposure_kb_current), summary, R.drawable.ic_p_settings,
                 () -> openWorkSettings("keyboard"));
         boolean guard = w.getBoolean("keyboardGuard");
-        toggle(kb, R.string.exposure_kb_guard, R.string.exposure_kb_guard_desc, R.drawable.ic_p_lock, guard, value -> {
+        toggle(kb, R.string.exposure_kb_guard, R.string.exposure_kb_guard_desc, R.string.exposure_kb_guard_desc_short,
+                R.drawable.ic_p_lock, guard, value -> {
             if (value) pickKeyboards();
             else {
                 work(FeatExposure.KEYBOARD_GUARD, args("on", false));
@@ -351,7 +428,7 @@ public class ExposurePage extends PlusPage {
         if (guard) {
             item(kb, R.string.exposure_kb_allowed, R.string.exposure_kb_allowed_desc, R.drawable.ic_p_tune, this::pickKeyboards);
         }
-        text(kb, getString(R.string.exposure_kb_note));
+        note(kb, getString(R.string.exposure_kb_note));
     }
 
     private void pickKeyboards() {
@@ -409,25 +486,33 @@ public class ExposurePage extends PlusPage {
 
     // ---- AI and screen streaming ----
 
-    private void aiToggle(PreferenceGroup group, Bundle w, String key, int title, int summary, int android) {
+    private void aiToggle(PreferenceGroup group, Bundle w, String key, int title, int shortTitle, int summary,
+                          int summaryShort, int android) {
         if (!w.getBoolean(key + "Available")) {
-            unavailable(group, title, android);
+            unavailable(group, title, shortTitle, android);
             return;
         }
-        toggle(group, title, summary, R.drawable.ic_p_hidden, w.getBoolean(key + "Blocked"),
-                value -> ok(work(FeatExposure.AI_SHIELD, args(key, value))));
+        CheckBoxPreference p = toggle(group, title, summary, summaryShort, R.drawable.ic_p_hidden,
+                w.getBoolean(key + "Blocked"), value -> ok(work(FeatExposure.AI_SHIELD, args(key, value))));
+        retitle(p, shortTitle);
     }
 
     private void buildAi(PreferenceScreen screen, Bundle w, Bundle m) {
         PreferenceCategory ai = section(screen, R.string.exposure_ai);
-        aiToggle(ai, w, "assistContent", R.string.exposure_ai_assist, R.string.exposure_ai_assist_desc, 15);
-        aiToggle(ai, w, "contentCapture", R.string.exposure_ai_capture, R.string.exposure_ai_capture_desc, 10);
-        aiToggle(ai, w, "contentSuggestions", R.string.exposure_ai_suggestions, R.string.exposure_ai_suggestions_desc, 10);
-        aiToggle(ai, w, "notificationStreaming", R.string.exposure_ai_notif_stream, R.string.exposure_ai_notif_stream_desc, 12);
-        aiToggle(ai, w, "appStreaming", R.string.exposure_ai_app_stream, R.string.exposure_ai_app_stream_desc, 12);
-        aiToggle(ai, w, "appFunctions", R.string.exposure_ai_functions, R.string.exposure_ai_functions_desc, 16);
-        toggle(ai, R.string.exposure_a11y_lock, R.string.exposure_a11y_lock_desc, R.drawable.ic_p_lock,
-                w.getBoolean("accessibilityLock"), value -> {
+        aiToggle(ai, w, "assistContent", R.string.exposure_ai_assist, 0, R.string.exposure_ai_assist_desc,
+                R.string.exposure_ai_assist_desc_short, 15);
+        aiToggle(ai, w, "contentCapture", R.string.exposure_ai_capture, R.string.exposure_ai_capture_short,
+                R.string.exposure_ai_capture_desc, R.string.exposure_ai_capture_desc_short, 10);
+        aiToggle(ai, w, "contentSuggestions", R.string.exposure_ai_suggestions, 0, R.string.exposure_ai_suggestions_desc,
+                R.string.exposure_ai_suggestions_desc_short, 10);
+        aiToggle(ai, w, "notificationStreaming", R.string.exposure_ai_notif_stream, 0, R.string.exposure_ai_notif_stream_desc,
+                R.string.exposure_ai_notif_stream_desc_short, 12);
+        aiToggle(ai, w, "appStreaming", R.string.exposure_ai_app_stream, 0, R.string.exposure_ai_app_stream_desc,
+                R.string.exposure_ai_app_stream_desc_short, 12);
+        aiToggle(ai, w, "appFunctions", R.string.exposure_ai_functions, R.string.exposure_ai_functions_short,
+                R.string.exposure_ai_functions_desc, R.string.exposure_ai_functions_desc_short, 16);
+        toggle(ai, R.string.exposure_a11y_lock, R.string.exposure_a11y_lock_desc, R.string.exposure_a11y_lock_desc_short,
+                R.drawable.ic_p_lock, w.getBoolean("accessibilityLock"), value -> {
                     if (!value) return ok(work(FeatExposure.A11Y_LOCK, args("on", false)));
                     List<Bundle> on = userOnes(m, "accessibility");
                     String now = on.isEmpty() ? getString(R.string.exposure_a11y_lock_none_on)
@@ -441,7 +526,7 @@ public class ExposurePage extends PlusPage {
                             });
                     return false;
                 });
-        text(ai, getString(R.string.exposure_ai_note));
+        note(ai, getString(R.string.exposure_ai_note));
     }
 
     // ---- disguised notifications ----
@@ -457,22 +542,27 @@ public class ExposurePage extends PlusPage {
                 }));
         if (!chosen.isEmpty()) {
             if (!w.getBoolean("notificationAccess")) {
-                item(d, R.string.exposure_disguise_access, R.string.exposure_disguise_access_desc, R.drawable.ic_p_lock,
+                item(d, R.string.exposure_disguise_access, R.string.exposure_disguise_access_desc,
+                        R.string.exposure_disguise_access_desc_short, R.drawable.ic_p_lock,
                         () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
             } else if (!w.getBoolean("disguiseCanPost")) {
-                item(d, R.string.exposure_disguise_post, R.string.exposure_disguise_post_desc, R.drawable.ic_p_notifications,
+                Preference post = item(d, R.string.exposure_disguise_post, R.string.exposure_disguise_post_desc,
+                        R.string.exposure_disguise_post_desc_short, R.drawable.ic_p_notifications,
                         () -> openWorkSettings("notifications"));
+                retitle(post, R.string.exposure_disguise_post_short);
             }
         }
-        text(d, getString(R.string.exposure_disguise_note));
+        note(d, getString(R.string.exposure_disguise_note));
     }
 
     // ---- leak check and safety plan ----
 
     private void buildYourself(PreferenceScreen screen) {
         PreferenceCategory you = section(screen, R.string.exposure_yourself);
-        item(you, R.string.exposure_leaks, R.string.exposure_leaks_desc, R.drawable.ic_p_hidden, () -> open(new LeakPage()));
-        item(you, R.string.exposure_plan, R.string.exposure_plan_desc, R.drawable.ic_p_support, () -> open(new PlanPage()));
+        item(you, R.string.exposure_leaks, R.string.exposure_leaks_desc, R.string.exposure_leaks_desc_short,
+                R.drawable.ic_p_hidden, () -> open(new LeakPage()));
+        item(you, R.string.exposure_plan, R.string.exposure_plan_desc, R.string.exposure_plan_desc_short,
+                R.drawable.ic_p_support, () -> open(new PlanPage()));
     }
 
     // ---- passwords and passkeys ----
@@ -480,10 +570,12 @@ public class ExposurePage extends PlusPage {
     private void buildPasswords(PreferenceScreen screen, Bundle w) {
         PreferenceCategory pw = section(screen, R.string.exposure_pw);
         if (w.getBoolean("autofillAvailable")) {
-            toggle(pw, R.string.exposure_pw_autofill, R.string.exposure_pw_autofill_desc, R.drawable.ic_p_lock,
-                    !w.getBoolean("autofillBlocked"), value -> ok(work(FeatExposure.PASSWORD_POLICY, args("autofill", value))));
+            CheckBoxPreference autofill = toggle(pw, R.string.exposure_pw_autofill, R.string.exposure_pw_autofill_desc,
+                    R.drawable.ic_p_lock, !w.getBoolean("autofillBlocked"),
+                    value -> ok(work(FeatExposure.PASSWORD_POLICY, args("autofill", value))));
+            retitle(autofill, R.string.exposure_pw_autofill_short);
         } else {
-            unavailable(pw, R.string.exposure_pw_autofill, 8);
+            unavailable(pw, R.string.exposure_pw_autofill, R.string.exposure_pw_autofill_short, 8);
         }
         if (w.getBoolean("passkeysAvailable")) {
             String mode = w.getString("passkeyMode", "any");
@@ -501,8 +593,9 @@ public class ExposurePage extends PlusPage {
         } else {
             unavailable(pw, R.string.exposure_pw_passkeys, 14);
         }
-        item(pw, R.string.exposure_pw_settings, R.string.exposure_pw_settings_desc, R.drawable.ic_p_settings,
-                () -> openWorkSettings("autofill"));
+        Preference settings = item(pw, R.string.exposure_pw_settings, R.string.exposure_pw_settings_desc,
+                R.drawable.ic_p_settings, () -> openWorkSettings("autofill"));
+        retitle(settings, R.string.exposure_pw_settings_short);
     }
 
     String packageLabels(Set<String> packages) {
@@ -560,14 +653,17 @@ public class ExposurePage extends PlusPage {
     private void buildLocalNetwork(PreferenceScreen screen, Bundle w) {
         PreferenceCategory net = section(screen, R.string.exposure_ln);
         if (!w.getBoolean("localNetworkAvailable")) {
-            unavailable(net, R.string.exposure_ln_switch, 17);
+            unavailable(net, R.string.exposure_ln_switch, R.string.exposure_ln_switch_short, 17);
             return;
         }
-        CheckBoxPreference p = toggle(net, R.string.exposure_ln_switch, R.string.exposure_ln_switch_desc, R.drawable.ic_p_wifi,
-                w.getBoolean("localNetwork"), value -> ok(work(FeatExposure.LOCAL_NETWORK, args("on", value))));
+        CheckBoxPreference p = toggle(net, R.string.exposure_ln_switch, R.string.exposure_ln_switch_desc,
+                R.string.exposure_ln_switch_desc_short, R.drawable.ic_p_wifi, w.getBoolean("localNetwork"),
+                value -> ok(work(FeatExposure.LOCAL_NETWORK, args("on", value))));
+        retitle(p, R.string.exposure_ln_switch_short);
         if (w.getBoolean("localNetwork")) {
-            p.setSummary(getString(R.string.exposure_ln_switch_desc) + "\n"
-                    + getString(R.string.exposure_ln_count, w.getInt("localNetworkDenied")));
+            // The state first, then what the switch does
+            p.setSummary(TextUtils.concat(getString(R.string.exposure_ln_count, w.getInt("localNetworkDenied")),
+                    " · ", p.getSummary()));
         }
     }
 
@@ -576,18 +672,23 @@ public class ExposurePage extends PlusPage {
     private void buildContacts(PreferenceScreen screen, Bundle w) {
         PreferenceCategory c = section(screen, R.string.exposure_contacts);
         boolean perApp = w.getBoolean("contactsAppsAvailable");
-        toggle(c, R.string.exposure_contacts_search, R.string.exposure_contacts_search_desc, R.drawable.ic_p_contacts,
+        CheckBoxPreference search = toggle(c, R.string.exposure_contacts_search, R.string.exposure_contacts_search_desc,
+                R.string.exposure_contacts_search_desc_short, R.drawable.ic_p_contacts,
                 !w.getBoolean("contactsSearchBlocked"),
                 value -> ok(main(FeatExposure.M_CONTACTS_SEARCH, args("on", value))));
+        retitle(search, R.string.exposure_contacts_search_short);
         if (perApp) {
             contactsApps(c, set(w.getStringArray("contactsSearchApps")), "searchPackages",
-                    R.string.exposure_contacts_search_apps, R.string.exposure_contacts_search_apps_desc);
+                    R.string.exposure_contacts_search_apps, R.string.exposure_contacts_search_apps_desc,
+                    R.string.exposure_contacts_search_apps_desc_short);
         }
-        toggle(c, R.string.exposure_contacts_callerid, R.string.exposure_contacts_callerid_desc, R.drawable.ic_p_contacts,
-                !w.getBoolean("callerIdBlocked"), value -> setCallerIdBlocked(!value));
+        CheckBoxPreference callerId = toggle(c, R.string.exposure_contacts_callerid, R.string.exposure_contacts_callerid_desc,
+                R.drawable.ic_p_contacts, !w.getBoolean("callerIdBlocked"), value -> setCallerIdBlocked(!value));
+        retitle(callerId, R.string.exposure_contacts_callerid_short);
         if (perApp) {
             contactsApps(c, set(w.getStringArray("callerIdApps")), "callerIdPackages",
-                    R.string.exposure_contacts_callerid_apps, R.string.exposure_contacts_callerid_apps_desc);
+                    R.string.exposure_contacts_callerid_apps, R.string.exposure_contacts_callerid_apps_desc,
+                    R.string.exposure_contacts_callerid_apps_desc_short);
         } else {
             unavailable(c, R.string.exposure_contacts_apps, 14);
         }
@@ -601,17 +702,19 @@ public class ExposurePage extends PlusPage {
                             work(FeatExposure.CALENDAR_HIDE, null);
                             refresh();
                         }));
-        if (perApp) text(c, getString(R.string.exposure_contacts_apps_note));
+        if (perApp) note(c, getString(R.string.exposure_contacts_apps_note));
     }
 
     // One of the two lists of personal apps that may still see work contacts (Android 14+)
-    private void contactsApps(PreferenceGroup group, Set<String> chosen, String key, int title, int desc) {
-        item(group, getString(title), chosen.isEmpty() ? getString(desc)
+    private void contactsApps(PreferenceGroup group, Set<String> chosen, String key, int title, int desc, int descShort) {
+        Preference p = item(group, getString(title), chosen.isEmpty() ? null
                         : getString(R.string.exposure_contacts_apps_some, packageLabels(chosen)), R.drawable.ic_p_apps,
                 () -> pickPersonalApps(getString(title), chosen, picked -> {
                     work(FeatExposure.CONTACTS_APPS, args(key, picked.toArray(new String[0])));
                     refresh();
                 }));
+        if (chosen.isEmpty()) shorter(p, descShort, desc);
+        else details(p, desc);
     }
 
     // Apps of this (personal) side that have an icon, the phone and messages apps first: they are
@@ -683,6 +786,17 @@ public class ExposurePage extends PlusPage {
             return R.string.exposure_check_open;
         }
 
+        @Override
+        protected int pageIcon() {
+            return R.drawable.ic_p_search;
+        }
+
+        // Two short sections, both on screen: nothing folds
+        @Override
+        protected int[] openSections() {
+            return null;
+        }
+
         private void doors(PreferenceGroup group, Bundle m, String key, int title, int what, int icon, Intent settings) {
             List<Bundle> all = list(m, key);
             List<Bundle> users = userOnes(m, key);
@@ -697,7 +811,8 @@ public class ExposurePage extends PlusPage {
             }
             String summary = all.isEmpty() ? getString(R.string.exposure_door_none)
                     : users.isEmpty() ? getString(R.string.exposure_door_only_system, names(all)) : names(users);
-            item(group, getString(title), summary, icon, () -> {
+            // What this door lets through: on a long press and behind the section's (i) too
+            Preference door = item(group, getString(title), summary, icon, () -> {
                 AlertDialog.Builder b = new AlertDialog.Builder(requireContext())
                         .setTitle(title)
                         .setMessage(getString(what) + "\n\n" + (lines.isEmpty() ? getString(R.string.exposure_door_none)
@@ -706,17 +821,19 @@ public class ExposurePage extends PlusPage {
                 if (settings != null) b.setPositiveButton(R.string.exposure_open_settings, (d, w) -> openSettings(settings));
                 b.show();
             });
+            details(door, what);
         }
 
         @Override
         protected void build(PreferenceScreen screen) {
+            HeroPreference hero = hero(screen, R.string.exposure_check_lead, R.string.exposure_check_intro);
             Bundle w = work(FeatExposure.EXPOSURE, null);
             if (!ok(w)) {
-                text(screen, getString(R.string.plus_work_unreachable));
+                unreachable(screen, hero);
                 return;
             }
             Bundle m = personalReport();
-            text(screen, getString(R.string.exposure_check_intro));
+            seeInStatus(hero, seeIn(m));
 
             PreferenceCategory here = section(screen, R.string.exposure_check_personal);
             doors(here, m, "accessibility", R.string.exposure_door_a11y, R.string.exposure_door_a11y_what,
@@ -725,9 +842,11 @@ public class ExposurePage extends PlusPage {
                             ? R.string.exposure_door_listeners_what_open : R.string.exposure_door_listeners_what_closed,
                     R.drawable.ic_p_notifications, new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
             if (w.getBoolean("listenersAll") && !userOnes(m, "listeners").isEmpty()) {
-                item(here, R.string.exposure_fix_listeners, R.string.exposure_fix_listeners_desc, R.drawable.ic_p_lock, () -> {
-                    if (setPolicy(ProfilePolicies.BLOCK_NOTIFICATION_LISTENERS, true)) refresh();
-                });
+                Preference fix = item(here, R.string.exposure_fix_listeners, R.string.exposure_fix_listeners_desc,
+                        R.string.exposure_fix_listeners_desc_short, R.drawable.ic_p_lock, () -> {
+                            if (setPolicy(ProfilePolicies.BLOCK_NOTIFICATION_LISTENERS, true)) refresh();
+                        });
+                retitle(fix, R.string.exposure_fix_listeners_short);
             }
             doors(here, m, "admins", R.string.exposure_door_admins, R.string.exposure_door_admins_what,
                     R.drawable.ic_p_settings, new Intent(Settings.ACTION_SECURITY_SETTINGS));
@@ -735,9 +854,10 @@ public class ExposurePage extends PlusPage {
                     R.drawable.ic_p_settings, new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
             for (Bundle b : list(m, "remote")) {
                 String pkg = b.getString("package");
-                item(here, getString(R.string.exposure_door_remote_app, b.getString("label", pkg)),
-                        getString(R.string.exposure_door_remote_desc), R.drawable.ic_p_android,
+                Preference remote = item(here, getString(R.string.exposure_door_remote_app, b.getString("label", pkg)),
+                        null, R.drawable.ic_p_android,
                         () -> openSettings(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg))));
+                shorter(remote, R.string.exposure_door_remote_desc_short, R.string.exposure_door_remote_desc);
             }
             for (Bundle b : list(m, "stalkerware")) {
                 String pkg = b.getString("package");
@@ -759,28 +879,31 @@ public class ExposurePage extends PlusPage {
             }
 
             PreferenceCategory work = section(screen, R.string.exposure_check_work);
-            toggle(work, R.string.exposure_screen_block, R.string.exposure_screen_block_desc, R.drawable.ic_p_hidden,
-                    w.getBoolean("screenCaptureBlocked"), value -> setPolicy(ProfilePolicies.BLOCK_SCREENSHOTS, value));
+            CheckBoxPreference block = toggle(work, R.string.exposure_screen_block, R.string.exposure_screen_block_desc,
+                    R.drawable.ic_p_hidden, w.getBoolean("screenCaptureBlocked"),
+                    value -> setPolicy(ProfilePolicies.BLOCK_SCREENSHOTS, value));
+            retitle(block, R.string.exposure_screen_block_short);
             String wkb = w.getString("keyboard", "");
             item(work, getString(R.string.exposure_kb_current), wkb.isEmpty() ? getString(R.string.exposure_kb_none)
                     : getString(w.getBoolean("keyboardInternet") ? R.string.exposure_kb_online : R.string.exposure_kb_offline,
                     w.getString("keyboardLabel", wkb)), R.drawable.ic_p_settings, null);
             String[] widgets = w.getStringArray("widgets");
-            item(work, getString(R.string.exposure_widgets), widgets == null || widgets.length == 0
+            Preference widgetRow = item(work, getString(R.string.exposure_widgets), widgets == null || widgets.length == 0
                     ? getString(R.string.exposure_door_none) : getString(R.string.exposure_widgets_some,
                     packageLabelsOf(widgets)), R.drawable.ic_p_widgets, null);
+            retitle(widgetRow, R.string.exposure_widgets, R.string.exposure_widgets_short);
             String cal = w.getString("calendar", "none");
             item(work, getString(R.string.exposure_calendar), getString("none".equals(cal) ? R.string.exposure_calendar_none
                     : R.string.exposure_calendar_shared), R.drawable.ic_p_schedule, null);
             String search = w.getString("contactsSearch", "all");
             String callerId = w.getString("callerId", w.getBoolean("callerIdBlocked") ? "none" : "all");
-            item(work, getString(R.string.exposure_contacts), getString(R.string.exposure_contacts_state,
+            Preference contacts = item(work, getString(R.string.exposure_contacts), null, R.drawable.ic_p_contacts, null);
+            shorter(contacts, R.string.exposure_contacts_state_short, R.string.exposure_contacts_state,
                     getString("none".equals(search) ? R.string.exposure_no : "some".equals(search)
                             ? R.string.exposure_some : R.string.exposure_yes),
                     getString("none".equals(callerId) ? R.string.exposure_no : "some".equals(callerId)
                             ? R.string.exposure_some : R.string.exposure_yes),
-                    getString(w.getBoolean("bluetoothContactsBlocked") ? R.string.exposure_no : R.string.exposure_yes)),
-                    R.drawable.ic_p_contacts, null);
+                    getString(w.getBoolean("bluetoothContactsBlocked") ? R.string.exposure_no : R.string.exposure_yes));
             if (w.containsKey("connectedApps")) {
                 String[] connected = w.getStringArray("connectedApps");
                 item(work, getString(R.string.exposure_connected), connected == null || connected.length == 0
@@ -789,7 +912,7 @@ public class ExposurePage extends PlusPage {
             }
             item(work, getString(R.string.exposure_a11y_lock), getString(w.getBoolean("accessibilityLock")
                     ? R.string.exposure_on : R.string.exposure_off), R.drawable.ic_p_lock, null);
-            text(work, getString(R.string.exposure_check_note));
+            note(work, getString(R.string.exposure_check_note));
         }
 
         private String packageLabelsOf(String[] packages) {
@@ -801,46 +924,87 @@ public class ExposurePage extends PlusPage {
     // Leak check: where Shelter or the profile gives itself away
     // ==========================================================================================
     public static class LeakPage extends ExposurePage {
+        // Places that give it away, counted while the rows are built (for the hero)
+        private int mLeaks = 0;
+
         @Override
         protected int getTitle() {
             return R.string.exposure_leaks;
         }
 
-        // A row that says whether this place is fine, and fixes it when tapped
-        private void row(PreferenceGroup group, int title, boolean fine, String fineText, String leakText, int icon, Runnable fix) {
+        @Override
+        protected int pageIcon() {
+            return R.drawable.ic_p_hidden;
+        }
+
+        // The three checks on screen; what Android always shows is listed under "More on this page"
+        @Override
+        protected int[] openSections() {
+            return new int[]{R.string.exposure_leaks_screen, R.string.exposure_leaks_notifications,
+                    R.string.exposure_leaks_shared};
+        }
+
+        // The longer text of a place that gives it away, where this language has a shorter one
+        private String longer(int shortRes, int longRes) {
+            return ShortText.pickRes(requireContext(), shortRes, longRes) == longRes ? null : getString(longRes);
+        }
+
+        private String shortOr(int shortRes, int longRes) {
+            return ShortText.pick(requireContext(), shortRes, longRes).toString();
+        }
+
+        // A row that says whether this place is fine (in words and with a mark), and fixes it when
+        // tapped. leakDetails: the full text of a place that gives it away (null: none).
+        private Preference row(PreferenceGroup group, int title, boolean fine, String fineText, String leakText,
+                               String leakDetails, int icon, Runnable fix) {
             String status = getString(fine ? R.string.exposure_fine : R.string.exposure_gives_away);
-            item(group, getString(title), status + "\n" + (fine ? fineText : leakText), icon, fine ? null : fix);
+            Preference p = item(group, getString(title), status + " · " + (fine ? fineText : leakText), icon,
+                    fine ? null : fix);
+            p.getExtras().putInt(EXTRA_TITLE_RES, title);
+            mark(p, fine ? MARK_OK : MARK_WARN);
+            if (!fine) {
+                mLeaks++;
+                if (leakDetails != null) details(p, leakDetails);
+            }
+            return p;
         }
 
         @Override
         protected void build(PreferenceScreen screen) {
+            mLeaks = 0;
+            HeroPreference hero = hero(screen, R.string.exposure_leaks_lead, R.string.exposure_leaks_intro);
             Bundle w = work(FeatExposure.EXPOSURE, null);
             if (!ok(w)) {
-                text(screen, getString(R.string.plus_work_unreachable));
+                unreachable(screen, hero);
                 return;
             }
             Bundle m = main(FeatExposure.M_LEAKS, null);
-            text(screen, getString(R.string.exposure_leaks_intro));
 
             PreferenceCategory phone = section(screen, R.string.exposure_leaks_screen);
             row(phone, R.string.exposure_leak_icon, m.getBoolean("disguised"), getString(R.string.exposure_leak_icon_ok),
-                    getString(R.string.exposure_leak_icon_bad), R.drawable.ic_p_calculator, () -> open(new LookPage()));
+                    shortOr(R.string.exposure_leak_icon_bad_short, R.string.exposure_leak_icon_bad),
+                    longer(R.string.exposure_leak_icon_bad_short, R.string.exposure_leak_icon_bad),
+                    R.drawable.ic_p_calculator, () -> open(new LookPage()));
             row(phone, R.string.exposure_leak_lock, m.getBoolean("shelterLocked"), getString(R.string.exposure_leak_lock_ok),
-                    getString(R.string.exposure_leak_lock_bad), R.drawable.ic_p_lock,
+                    shortOr(R.string.exposure_leak_lock_bad_short, R.string.exposure_leak_lock_bad),
+                    longer(R.string.exposure_leak_lock_bad_short, R.string.exposure_leak_lock_bad), R.drawable.ic_p_lock,
                     () -> open(new WorkSettingsFragments.SecurityFragment()));
             int widgets = m.getInt("widgets");
             row(phone, R.string.exposure_leak_widgets, widgets == 0, getString(R.string.exposure_leak_widgets_ok),
                     getResources().getQuantityString(R.plurals.exposure_leak_widgets_bad, Math.max(widgets, 1), widgets),
-                    R.drawable.ic_p_widgets, () -> message(getString(R.string.exposure_leak_widgets),
-                            getString(R.string.exposure_leak_widgets_fix)));
+                    getString(R.string.exposure_leak_widgets_fix), R.drawable.ic_p_widgets,
+                    () -> message(getString(R.string.exposure_leak_widgets), getString(R.string.exposure_leak_widgets_fix)));
             int shortcuts = m.getInt("shortcuts");
             row(phone, R.string.exposure_leak_shortcuts, shortcuts == 0, getString(R.string.exposure_leak_shortcuts_ok),
                     getResources().getQuantityString(R.plurals.exposure_leak_shortcuts_bad, Math.max(shortcuts, 1), shortcuts),
-                    R.drawable.ic_p_home, () -> message(getString(R.string.exposure_leak_shortcuts),
-                            getString(R.string.exposure_leak_shortcuts_fix)));
+                    getString(R.string.exposure_leak_shortcuts_fix), R.drawable.ic_p_home,
+                    () -> message(getString(R.string.exposure_leak_shortcuts), getString(R.string.exposure_leak_shortcuts_fix)));
             int visible = w.getInt("visibleApps");
-            row(phone, R.string.exposure_leak_apps, visible == 0, getString(R.string.exposure_leak_apps_ok),
-                    getResources().getQuantityString(R.plurals.exposure_leak_apps_bad, Math.max(visible, 1), visible),
+            int shownApps = Math.max(visible, 1);
+            row(phone, R.string.exposure_leak_apps, visible == 0,
+                    shortOr(R.string.exposure_leak_apps_ok_short, R.string.exposure_leak_apps_ok),
+                    getResources().getQuantityString(R.plurals.exposure_leak_apps_bad_short, shownApps, visible),
+                    getResources().getQuantityString(R.plurals.exposure_leak_apps_bad, shownApps, visible),
                     R.drawable.ic_p_freeze, () -> confirm(getString(R.string.exposure_leak_apps),
                             getString(R.string.exposure_leak_apps_fix), getString(R.string.exposure_freeze_all), () -> {
                                 work(ServiceCommands.FREEZE_SCOPE, args("all", true, "frozen", true));
@@ -848,17 +1012,22 @@ public class ExposurePage extends PlusPage {
                             }));
 
             PreferenceCategory notes = section(screen, R.string.exposure_leaks_notifications);
-            row(notes, R.string.exposure_leak_lockscreen, w.getBoolean("lockscreenHidden"),
-                    getString(R.string.exposure_leak_lockscreen_ok), getString(R.string.exposure_leak_lockscreen_bad),
+            Preference lockscreen = row(notes, R.string.exposure_leak_lockscreen, w.getBoolean("lockscreenHidden"),
+                    getString(R.string.exposure_leak_lockscreen_ok),
+                    shortOr(R.string.exposure_leak_lockscreen_bad_short, R.string.exposure_leak_lockscreen_bad),
+                    longer(R.string.exposure_leak_lockscreen_bad_short, R.string.exposure_leak_lockscreen_bad),
                     R.drawable.ic_p_notifications, () -> {
                         if (setPolicy(ProfilePolicies.HIDE_LOCKSCREEN_NOTIFICATIONS, true)) refresh();
                     });
+            retitle(lockscreen, R.string.exposure_leak_lockscreen_short);
             row(notes, R.string.exposure_leak_relay, !w.getBoolean("relay"), getString(R.string.exposure_leak_relay_ok),
-                    getString(R.string.exposure_leak_relay_bad), R.drawable.ic_p_watch, () -> {
+                    shortOr(R.string.exposure_leak_relay_bad_short, R.string.exposure_leak_relay_bad),
+                    longer(R.string.exposure_leak_relay_bad_short, R.string.exposure_leak_relay_bad), R.drawable.ic_p_watch, () -> {
                         if (succeeded(work(PlusCommands.N_SET, args("key", "relay", "value", false)))) refresh();
                     });
             row(notes, R.string.exposure_leak_own, !m.getBoolean("notifications"), getString(R.string.exposure_leak_own_off),
-                    getString(R.string.exposure_leak_own_on), R.drawable.ic_p_notifications, () -> {
+                    shortOr(R.string.exposure_leak_own_on_short, R.string.exposure_leak_own_on),
+                    longer(R.string.exposure_leak_own_on_short, R.string.exposure_leak_own_on), R.drawable.ic_p_notifications, () -> {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                             openSettings(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                                     .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName()));
@@ -870,13 +1039,15 @@ public class ExposurePage extends PlusPage {
 
             PreferenceCategory shared = section(screen, R.string.exposure_leaks_shared);
             row(shared, R.string.exposure_leak_screenshots, !m.getBoolean("screenshotSync"),
-                    getString(R.string.exposure_leak_screenshots_ok), getString(R.string.exposure_leak_screenshots_bad),
+                    getString(R.string.exposure_leak_screenshots_ok),
+                    shortOr(R.string.exposure_leak_screenshots_bad_short, R.string.exposure_leak_screenshots_bad),
+                    longer(R.string.exposure_leak_screenshots_bad_short, R.string.exposure_leak_screenshots_bad),
                     R.drawable.ic_p_files, () -> {
                         toast(getString(R.string.exposure_leak_screenshots_fix, getString(R.string.settings_screenshot_sync)));
                         open(new SettingsFragment());
                     });
             row(shared, R.string.exposure_calendar, "none".equals(w.getString("calendar", "none")),
-                    getString(R.string.exposure_calendar_none), getString(R.string.exposure_calendar_shared),
+                    getString(R.string.exposure_calendar_none), getString(R.string.exposure_calendar_shared), null,
                     R.drawable.ic_p_schedule, () -> {
                         if (ok(work(FeatExposure.CALENDAR_HIDE, null))) refresh();
                     });
@@ -885,21 +1056,34 @@ public class ExposurePage extends PlusPage {
             row(shared, R.string.exposure_leak_callerid, w.getBoolean("callerIdBlocked"),
                     callerIdApps.isEmpty() ? getString(R.string.exposure_leak_callerid_ok)
                             : getString(R.string.exposure_leak_callerid_some, packageLabels(callerIdApps)),
-                    getString(R.string.exposure_leak_callerid_bad), R.drawable.ic_p_contacts, () -> {
+                    shortOr(R.string.exposure_leak_callerid_bad_short, R.string.exposure_leak_callerid_bad),
+                    longer(R.string.exposure_leak_callerid_bad_short, R.string.exposure_leak_callerid_bad),
+                    R.drawable.ic_p_contacts, () -> {
                         if (setCallerIdBlocked(true)) refresh();
                     });
             Set<String> searchApps = set(w.getStringArray("contactsSearchApps"));
             row(shared, R.string.exposure_leak_search, w.getBoolean("contactsSearchBlocked"),
                     searchApps.isEmpty() ? getString(R.string.exposure_leak_search_ok)
                             : getString(R.string.exposure_leak_search_some, packageLabels(searchApps)),
-                    getString(R.string.exposure_leak_search_bad), R.drawable.ic_p_contacts, () -> {
+                    shortOr(R.string.exposure_leak_search_bad_short, R.string.exposure_leak_search_bad),
+                    longer(R.string.exposure_leak_search_bad_short, R.string.exposure_leak_search_bad),
+                    R.drawable.ic_p_contacts, () -> {
                         if (ok(main(FeatExposure.M_CONTACTS_SEARCH, args("on", false)))) {
                             toast(getString(R.string.exposure_leak_search_done));
                         }
                     });
 
+            // A row, not only an explanation behind the (i): a section with nothing but a note
+            // would be empty, and folded pages leave empty sections out
             PreferenceCategory cannot = section(screen, R.string.exposure_leaks_cannot);
-            text(cannot, getString(R.string.exposure_leaks_cannot_desc));
+            Preference cannotRow = item(cannot, R.string.exposure_leaks_cannot_row, R.string.exposure_leaks_cannot_row_desc,
+                    R.drawable.ic_p_work, () -> longMessage(getString(R.string.exposure_leaks_cannot),
+                            getString(R.string.exposure_leaks_cannot_desc)));
+            details(cannotRow, R.string.exposure_leaks_cannot_desc);
+
+            hero.status(mLeaks > 0 ? getResources().getQuantityString(R.plurals.exposure_leaks_status_n, mLeaks, mLeaks)
+                    : getString(R.string.exposure_leaks_status_none), mLeaks > 0 ? HeroPreference.TONE_WARN
+                    : HeroPreference.TONE_GOOD);
         }
     }
 
@@ -909,23 +1093,45 @@ public class ExposurePage extends PlusPage {
     public static class PlanPage extends ExposurePage {
         static final String SUPPORT_URL = "https://techsafety.org/resources-survivors/technology-safety-plan";
 
+        // Steps done and all steps, counted while the rows are built (for the hero)
+        private int mDone = 0, mSteps = 0;
+
         @Override
         protected int getTitle() {
             return R.string.exposure_plan;
         }
 
+        @Override
+        protected int pageIcon() {
+            return R.drawable.ic_p_support;
+        }
+
+        // A checklist: every step stays on screen
+        @Override
+        protected int[] openSections() {
+            return null;
+        }
+
+        // A step's row: its state in words and with a mark, then why it matters
+        private Preference row(PreferenceGroup group, int title, boolean done, CharSequence why, int icon, Runnable action) {
+            mSteps++;
+            if (done) mDone++;
+            Preference p = item(group, getString(title), TextUtils.concat(getString(done
+                    ? R.string.exposure_plan_done : R.string.exposure_plan_todo), " · ", why), icon, action);
+            p.getExtras().putInt(EXTRA_TITLE_RES, title);
+            return mark(p, done ? MARK_OK : MARK_OFF);
+        }
+
         // A step Shelter can check by itself
         private void auto(PreferenceGroup group, int title, int why, boolean done, Runnable fix) {
-            item(group, getString(title), getString(done ? R.string.exposure_plan_done : R.string.exposure_plan_todo)
-                    + "\n" + getString(why), done ? R.drawable.ic_p_trophy : R.drawable.ic_p_lock, done ? null : fix);
+            row(group, title, done, getString(why), done ? R.drawable.ic_p_trophy : R.drawable.ic_p_lock, done ? null : fix);
         }
 
         // A step only the user can tick off
         private void manual(PreferenceGroup group, Set<String> done, String step, int title, int why, int how,
                             int extraButton, Runnable extra) {
             boolean isDone = done.contains(step);
-            item(group, getString(title), getString(isDone ? R.string.exposure_plan_done : R.string.exposure_plan_todo)
-                    + "\n" + getString(why), isDone ? R.drawable.ic_p_trophy : R.drawable.ic_p_list, () -> {
+            row(group, title, isDone, getString(why), isDone ? R.drawable.ic_p_trophy : R.drawable.ic_p_list, () -> {
                 AlertDialog.Builder b = new AlertDialog.Builder(requireContext())
                         .setTitle(title)
                         .setMessage(how)
@@ -942,15 +1148,18 @@ public class ExposurePage extends PlusPage {
 
         @Override
         protected void build(PreferenceScreen screen) {
+            mDone = 0;
+            mSteps = 0;
+            HeroPreference hero = hero(screen, R.string.exposure_plan_lead, R.string.exposure_plan_intro);
+            // To read before changing anything: right under the hero
+            warning(screen, getString(R.string.exposure_plan_caution));
             Bundle w = work(FeatExposure.EXPOSURE, null);
             if (!ok(w)) {
-                text(screen, getString(R.string.plus_work_unreachable));
+                unreachable(screen, hero);
                 return;
             }
             Bundle m = main(FeatExposure.M_PLAN, null);
             Set<String> done = set(m.getStringArray("done"));
-            text(screen, getString(R.string.exposure_plan_intro));
-            text(screen, getString(R.string.exposure_plan_caution));
 
             PreferenceCategory lock = section(screen, R.string.exposure_plan_lock);
             auto(lock, R.string.exposure_plan_own_lock, R.string.exposure_plan_own_lock_why,
@@ -968,9 +1177,8 @@ public class ExposurePage extends PlusPage {
 
             PreferenceCategory watch = section(screen, R.string.exposure_plan_watch);
             int watching = m.getInt("watching");
-            item(watch, getString(R.string.exposure_plan_spyware), getString(watching == 0 ? R.string.exposure_plan_done
-                            : R.string.exposure_plan_todo) + "\n" + (watching == 0 ? getString(R.string.exposure_plan_spyware_ok)
-                            : getResources().getQuantityString(R.plurals.exposure_plan_spyware_some, watching, watching)),
+            row(watch, R.string.exposure_plan_spyware, watching == 0, watching == 0 ? getString(R.string.exposure_plan_spyware_ok)
+                            : getResources().getQuantityString(R.plurals.exposure_plan_spyware_some, watching, watching),
                     watching == 0 ? R.drawable.ic_p_trophy : R.drawable.ic_p_search, () -> open(new CheckPage()));
             manual(watch, done, "location", R.string.exposure_plan_location, R.string.exposure_plan_location_why,
                     R.string.exposure_plan_location_how, R.string.exposure_open_settings,
@@ -992,7 +1200,10 @@ public class ExposurePage extends PlusPage {
                             message(getString(R.string.exposure_plan_support), SUPPORT_URL);
                         }
                     });
-            text(help, getString(R.string.exposure_plan_support_note, SUPPORT_URL));
+            note(help, getString(R.string.exposure_plan_support_note, SUPPORT_URL));
+
+            hero.status(getString(R.string.plus_step_left, mDone, mSteps),
+                    mDone == mSteps ? HeroPreference.TONE_GOOD : HeroPreference.TONE_NORMAL).progress(mDone, mSteps);
         }
     }
 }

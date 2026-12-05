@@ -374,6 +374,22 @@
     <string name="exposure_kb_guard_desc_short">Work apps can use only the keyboards you pick</string>
     <!-- max 70 -->
     <string name="exposure_a11y_lock_desc_short">No new accessibility service on the whole phone</string>
+    <!-- max 32: a switch; on, the system's smart features cannot read work apps -->
+    <string name="exposure_ai_capture_short">No reading by smart features</string>
+    <!-- max 32: a switch -->
+    <string name="exposure_ai_functions_short">Keep AI agents out of work apps</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_assist_desc_short">Circle to Search and assistants cannot read work apps</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_capture_desc_short">Android\'s on-device AI gets nothing from work apps</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_suggestions_desc_short">No suggestions from what work apps show</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_notif_stream_desc_short">Work notifications stay off a linked laptop</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_app_stream_desc_short">Work apps cannot open on a linked laptop</string>
+    <!-- max 70 -->
+    <string name="exposure_ai_functions_desc_short">Personal-side AI agents cannot use what work apps offer them</string>
     <!-- max 70 -->
     <string name="exposure_disguise_access_desc_short">Needed to swap these notifications for neutral ones</string>
     <!-- max 32 -->
