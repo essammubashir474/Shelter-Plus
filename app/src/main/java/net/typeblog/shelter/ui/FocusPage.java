@@ -125,8 +125,9 @@ public class FocusPage extends PlusPage {
 
         // Limits, the calendar rule, statistics and clean-up need usage access
         if (!f.getBoolean("usageAccess")) {
+            // The old, translated row's texts where this language lacks the new ones
             androidx.preference.Preference need = needs(screen, R.string.plus_needs_usage_title,
-                    R.string.plus_needs_usage_why,
+                    R.string.focus_access_give, R.string.plus_needs_usage_why, R.string.focus_access_desc,
                     () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
             details(need, R.string.focus_access_desc);
             // The search still finds it by its old title

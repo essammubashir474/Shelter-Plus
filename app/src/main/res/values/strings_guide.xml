@@ -82,17 +82,25 @@
     <string name="guide_step_apps_desc">Clone them from your personal apps or install them from a store</string>
     <string name="guide_step_codes">Verification codes</string>
     <string name="guide_step_codes_desc">Work apps cannot read SMS: let Shelter show the code from your personal messages</string>
+    <!-- max 70: summary of a step of the set-up checklist; the long text stays as its details -->
+    <string name="guide_step_codes_desc_short">Shelter shows SMS codes from your personal messages</string>
     <string name="guide_step_keyboard">A keyboard in the work profile</string>
     <string name="guide_step_keyboard_desc">Your personal keyboard does not learn what you type in work apps. Switch one on in the work profile.</string>
+    <!-- max 70: summary of a step of the set-up checklist; the long text stays as its details -->
+    <string name="guide_step_keyboard_desc_short">Switch on a keyboard inside the work profile</string>
     <string name="guide_step_keyboard_now">In use: %1$s</string>
     <string name="guide_step_passwords">A password manager in the work profile</string>
     <string name="guide_step_passwords_desc">Install your password manager in the work profile too, then choose it here</string>
+    <!-- max 70: summary of a step of the set-up checklist; the long text stays as its details -->
+    <string name="guide_step_passwords_desc_short">Put your password manager in the work profile too</string>
     <string name="guide_step_notify">Notifications</string>
     <string name="guide_step_notify_desc">On your watch, muted apps, history</string>
     <string name="guide_step_battery">Keep it running</string>
     <string name="guide_step_battery_desc">So that messages arrive on time</string>
     <string name="guide_step_quarantine">Wall the app off</string>
     <string name="guide_step_quarantine_desc">Quarantine: permissions refused, internet only while it is open, frozen when you leave</string>
+    <!-- max 70: summary of a step of the set-up checklist; the long text stays as its details -->
+    <string name="guide_step_quarantine_desc_short">No permissions, and online only while it is open</string>
     <string name="guide_step_strict">Strict start for new apps</string>
     <string name="guide_step_strict_desc">New apps start with camera, microphone, location and contacts refused</string>
     <string name="guide_step_usage">Let Shelter see which work app is open</string>
@@ -107,6 +115,8 @@
     <string name="guide_step_lock_desc">A PIN or pattern that only opens the work profile</string>
     <string name="guide_step_modes">Work hours</string>
     <string name="guide_step_modes_desc">A mode that wakes work apps in the morning and freezes them in the evening</string>
+    <!-- max 70: summary of a step of the set-up checklist; the long text stays as its details -->
+    <string name="guide_step_modes_desc_short">Work apps wake in the morning and freeze in the evening</string>
     <string name="guide_step_filter">Ad and tracker filter</string>
     <string name="guide_step_filter_desc">Blocks known ad and tracker addresses for work apps</string>
     <string name="guide_step_permissions">Profile-wide permission switches</string>

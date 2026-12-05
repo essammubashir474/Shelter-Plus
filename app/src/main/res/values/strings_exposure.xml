@@ -361,7 +361,10 @@
     <!-- max 70 -->
     <string name="exposure_stalker_desc_short">Compares your apps with a public list of stalkerware</string>
     <!-- max 70: %1$d: entries on the list, %2$s: date and time it was fetched -->
-    <string name="exposure_stalker_updated_short">List fetched %2$s · %1$d entries</string>
+    <plurals name="exposure_stalker_updated_short">
+        <item quantity="one">List fetched %2$s · %1$d entry</item>
+        <item quantity="other">List fetched %2$s · %1$d entries</item>
+    </plurals>
     <!-- max 32: a switch; on, automation apps get the names of what the alert found -->
     <string name="exposure_events_short">Tell automation apps the names</string>
     <!-- max 70 -->

@@ -395,16 +395,32 @@ public class PowerPage extends PlusPage {
                 page.message(page.getString(R.string.auto_cfg), page.getString(R.string.auto_cfg_none));
                 return;
             }
-            // Apps with settings set already show a check mark instead of a typed dot
+            // Apps with settings set already show a check mark instead of a typed dot, and say
+            // so in words under their name (the mark alone is not read out)
+            Context c = page.requireContext();
             int[] icons = new int[pkgs.length];
+            CharSequence[] shown = new CharSequence[pkgs.length];
+            int secondary = androidx.core.content.ContextCompat.getColor(c, R.color.colorTextSecondary);
             for (int i = 0; i < pkgs.length; i++) {
-                icons[i] = modeId == null && set != null && i < set.length && set[i]
-                        ? R.drawable.ic_p_check : R.drawable.ic_p_tune;
+                boolean configured = modeId == null && set != null && i < set.length && set[i];
+                icons[i] = configured ? R.drawable.ic_p_check : R.drawable.ic_p_tune;
+                if (!configured) {
+                    shown[i] = labels[i];
+                    continue;
+                }
+                android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(labels[i]).append("\n");
+                int start = b.length();
+                b.append(c.getText(R.string.auto_cfg_some_set));
+                b.setSpan(new android.text.style.RelativeSizeSpan(0.87f), start, b.length(),
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                b.setSpan(new android.text.style.ForegroundColorSpan(secondary), start, b.length(),
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                shown[i] = b;
             }
-            PlusDialogs.actions(page.requireContext(), page.pageIcon(), page.pageColor(),
+            PlusDialogs.actions(c, page.pageIcon(), page.pageColor(),
                     modeId == null ? page.getString(R.string.auto_cfg_choose)
                             : page.getString(R.string.auto_cfg_mode_choose, modeName),
-                    labels, icons, -1, which -> ((SettingsActivity) page.requireActivity()).openPage(
+                    shown, icons, -1, which -> ((SettingsActivity) page.requireActivity()).openPage(
                             AutoConfigPage.of(pkgs[which], labels[which], modeId, modeName)));
         };
         if (helper != null) {

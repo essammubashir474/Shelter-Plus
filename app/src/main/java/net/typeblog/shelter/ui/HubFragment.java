@@ -113,7 +113,12 @@ public class HubFragment extends Fragment {
                 }
                 case "QuarantinePage": {
                     int n = s.getInt("quarantined");
-                    return n > 0 ? c.getString(R.string.hub_status_quarantine, n) : null;
+                    if (n <= 0) return null;
+                    // The page's own count, with plural forms, where this language has the
+                    // page's new texts; else the old translated line
+                    return ShortText.translated(c, R.string.quarantine_status_none)
+                            ? c.getResources().getQuantityString(R.plurals.quarantine_status_n, n, n)
+                            : c.getString(R.string.hub_status_quarantine, n);
                 }
                 case "AutomationFragment": {
                     int n = s.getInt("autoFreeze");
@@ -708,12 +713,14 @@ public class HubFragment extends Fragment {
 
     private CharSequence groupTitle(Context c, String id) {
         switch (id) {
+            // Where this language lacks the new titles: translated ones that still fit what the
+            // group holds and differ from the "Every day" over the big cards ("More", "Work profile")
             case GROUP_EVERYDAY:
-                return ShortText.pick(c, R.string.hub_section_everyday_more, R.string.hub_section_everyday);
+                return ShortText.pick(c, R.string.hub_section_everyday_more, R.string.files_more);
             case GROUP_SAFETY:
                 return ShortText.pick(c, R.string.hub_section_protect_short, R.string.hub_section_protect);
             case GROUP_PROFILE:
-                return ShortText.pick(c, R.string.hub_section_apps_files_short, R.string.hub_section_apps_files);
+                return ShortText.pick(c, R.string.hub_section_apps_files_short, R.string.settings_work_profile);
             default:
                 return c.getText(R.string.hub_section_help);
         }

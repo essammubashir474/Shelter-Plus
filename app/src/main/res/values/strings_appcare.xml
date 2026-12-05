@@ -190,7 +190,7 @@
     <string name="appcare_tpl_apply">Apply to an app now</string>
     <string name="appcare_tpl_apply_desc">For an app that is already in the profile</string>
     <string name="appcare_tpl_empty">The template is empty: choose some settings first</string>
-    <string name="appcare_tpl_strict_note">Strict start (on the Quarantine page) is on too. Both apply to new apps.</string>
+    <string name="appcare_tpl_strict_note">Strict start (on the Untrusted apps page) is on too. Both apply to new apps.</string>
 
     <!-- fix-ups -->
     <string name="appcare_fix">Fix-ups for stubborn apps</string>

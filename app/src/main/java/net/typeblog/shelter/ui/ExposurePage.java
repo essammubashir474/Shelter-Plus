@@ -360,8 +360,18 @@ public class ExposurePage extends PlusPage {
                 () -> confirm(getString(R.string.exposure_stalker), getString(R.string.exposure_stalker_confirm),
                         getString(R.string.exposure_stalker_go), this::stalkerwareCheck));
         if (updated > 0) {
-            shorter(stalker, R.string.exposure_stalker_updated_short, R.string.exposure_stalker_updated,
-                    m.getInt("listSize"), when(updated));
+            // The count needs plural forms. The short text where this language has this row's
+            // short texts; the long one stays as the details.
+            int size = m.getInt("listSize");
+            String full = getString(R.string.exposure_stalker_updated, size, when(updated));
+            if (ShortText.pickRes(requireContext(), R.string.exposure_stalker_desc_short, R.string.exposure_stalker_desc)
+                    == R.string.exposure_stalker_desc_short) {
+                stalker.setSummary(getResources().getQuantityString(R.plurals.exposure_stalker_updated_short,
+                        size, size, when(updated)));
+                details(stalker, full);
+            } else {
+                stalker.setSummary(full);
+            }
         } else {
             shorter(stalker, R.string.exposure_stalker_desc_short, R.string.exposure_stalker_desc);
         }

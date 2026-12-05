@@ -113,8 +113,9 @@ public class QuarantinePage extends PlusPage {
 
         // Freezing on leaving, the internet rule and incognito need usage access
         if (!q.getBoolean("usageAccess") && (!quarantined.isEmpty() || !fgNet.isEmpty() || !incognito.isEmpty())) {
+            // The old, translated row's texts where this language lacks the new ones
             androidx.preference.Preference need = needs(screen, R.string.plus_needs_usage_title,
-                    R.string.plus_needs_usage_why,
+                    R.string.focus_access_give, R.string.plus_needs_usage_why, R.string.quarantine_access_desc,
                     () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
             details(need, R.string.quarantine_access_desc);
             // The search still finds it by its old title

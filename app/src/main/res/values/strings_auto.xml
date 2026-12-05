@@ -269,6 +269,8 @@
     <string name="auto_cfg_desc">Many apps let whoever manages them set some of their settings: Chrome (incognito, SafeSearch, blocked sites), Brave, Edge, Gboard and more. Shelter manages the work profile, so it can set them for work apps. Each app decides which ones it honours. A mode can change them too: Modes, tap a mode, \"App settings in this mode\".</string>
     <string name="auto_cfg_choose">Change an app\'s settings</string>
     <string name="auto_cfg_choose_desc">Work apps that offer settings; a check mark means some are set</string>
+    <!-- max 28: under an app's name in the "Change an app's settings" window, next to its check mark -->
+    <string name="auto_cfg_some_set">Some settings set</string>
     <string name="auto_cfg_none">None of your work apps offers settings for whoever manages it.</string>
     <string name="auto_cfg_mode_choose">App settings in \"%1$s\"</string>
     <string name="auto_cfg_title">App settings</string>

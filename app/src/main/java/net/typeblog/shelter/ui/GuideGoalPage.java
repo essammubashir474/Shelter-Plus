@@ -307,6 +307,33 @@ public class GuideGoalPage extends PlusPage {
         }
     }
 
+    // A shorter summary for the steps whose description is longer than a row should show
+    // (0: the description is short enough)
+    private static int stepDescShort(String step) {
+        switch (step) {
+            case "codes":
+                return R.string.guide_step_codes_desc_short;
+            case "keyboard":
+                return R.string.guide_step_keyboard_desc_short;
+            case "passwords":
+                return R.string.guide_step_passwords_desc_short;
+            case "quarantine":
+                return R.string.guide_step_quarantine_desc_short;
+            case "modes":
+                return R.string.guide_step_modes_desc_short;
+            default:
+                return 0;
+        }
+    }
+
+    // A step's row: its title and the short summary where this language has it (the full
+    // description stays as the row's details: long press, the section's (i))
+    private Preference stepRow(PreferenceCategory section, String step) {
+        Preference row = item(section, getString(stepTitle(step)), null, stepIcon(step), () -> run(step));
+        summary(row, stepDesc(step), stepDescShort(step));
+        return row;
+    }
+
     private static int stepIcon(String step) {
         switch (step) {
             case "dual":
@@ -531,25 +558,20 @@ public class GuideGoalPage extends PlusPage {
         if (!todo.isEmpty()) {
             PreferenceCategory next = section(screen, R.string.guide_goal_next);
             String first = todo.get(0);
-            Preference row = item(next, getString(stepTitle(first)), getString(stepDesc(first)),
-                    stepIcon(first), () -> run(first));
+            Preference row = stepRow(next, first);
             row.setIcon(SettingsStyle.tile(c, stepIcon(first), pageColor()));
         }
         // The other steps still to do (the section "Steps" of old, so links to it still work)
         if (todo.size() > 1) {
             PreferenceCategory rest = section(screen, R.string.guide_goal_steps, R.string.guide_goal_todo);
-            for (int i = 1; i < todo.size(); i++) {
-                String step = todo.get(i);
-                item(rest, getString(stepTitle(step)), getString(stepDesc(step)), stepIcon(step), () -> run(step));
-            }
+            for (int i = 1; i < todo.size(); i++) stepRow(rest, todo.get(i));
         }
         // Steps with nothing to tick
         if (!optional.isEmpty()) {
             PreferenceCategory opt = section(screen, R.string.guide_goal_optional);
             for (String step : optional) {
-                Preference row = item(opt, getString(stepTitle(step)),
-                        getString(R.string.plus_optional) + " · " + getString(stepDesc(step)), stepIcon(step),
-                        () -> run(step));
+                Preference row = stepRow(opt, step);
+                row.setSummary(getString(R.string.plus_optional) + " · " + row.getSummary());
                 mark(row, MARK_INFO);
             }
             note(opt, getText(R.string.guide_goal_optional_note));

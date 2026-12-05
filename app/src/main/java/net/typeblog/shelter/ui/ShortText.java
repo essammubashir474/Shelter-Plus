@@ -3,6 +3,8 @@ package net.typeblog.shelter.ui;
 import android.content.Context;
 import android.content.res.Configuration;
 
+import net.typeblog.shelter.R;
+
 import java.util.Locale;
 
 // Shorter, plainer texts without mixing languages. A translated key never changes its meaning:
@@ -44,10 +46,25 @@ final class ShortText {
         Context en = englishContext(c);
         if (en == null) return true;
         try {
-            return !c.getString(res).equals(en.getString(res));
+            if (!c.getString(res).equals(en.getString(res))) return true;
         } catch (RuntimeException e) {
             return true;
         }
+        // The same as English: not translated, or translated as a name that stays the same
+        int witness = sameAsEnglish(res);
+        return witness != 0 && translated(c, witness);
+    }
+
+    // Names most languages keep as they are ("Shelter", "Shelter Plus"): such a text counts as
+    // translated when the language has translated a text of the same file next to it. Without
+    // this, Arabic would get an English "Work" tab beside its own word for "Main", and the
+    // English "Ads and trackers" over translated rows. (Ids are not constants here, so no switch.)
+    private static int sameAsEnglish(int res) {
+        if (res == R.string.fragment_profile_work) return R.string.fragment_profile_main;
+        if (res == R.string.netplus_category) return R.string.netplus_filter;
+        if (res == R.string.automation_category_plus) return R.string.rules_entry_desc;
+        if (res == R.string.hub_status_mode) return R.string.hub_status_apps;
+        return 0;
     }
 
     private static Locale locale(Context c) {

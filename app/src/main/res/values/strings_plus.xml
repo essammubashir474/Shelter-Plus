@@ -233,7 +233,7 @@
     <string name="trackers_stats">Analytics and profiling: %1$s</string>
     <string name="trackers_crash">Crash reports: %1$s</string>
     <string name="trackers_next">What you can do</string>
-    <string name="trackers_next_desc">Put a tracker-heavy app in quarantine, give it internet only while it is open, or turn on the ad and tracker filter on the Network page.</string>
+    <string name="trackers_next_desc">Put a tracker-heavy app in quarantine, give it internet only while it is open, or turn on the ad and tracker filter on the Internet and ads page.</string>
 
     <string name="apk_check_not_apk">This is not an Android app (APK) file.</string>
     <string name="apk_check_app">%1$s\n%2$s, version %3$s</string>
@@ -687,7 +687,7 @@
     <string name="help_screenshots_text">• Sync Work Screenshots copies screenshots of work apps to your gallery and clipboard.\n• \"Send to work / personal profile\" appears in every share menu.\n• File Shuttle shows each profile\'s files in the other one\'s Files app.\n• Files (Plus tab) adds folder sync, moving folders and work apps in the share menu.</string>
     <string name="help_switching">Coming from the original Shelter</string>
     <string name="help_switching_desc">How to switch without losing more than you must</string>
-    <string name="help_switching_text">The original Shelter and Shelter Plus are signed with different keys, so Android cannot update one into the other, and a work profile belongs to the app that created it.\n\n1. In the original Shelter, export the list of your work apps if it offers that, or note them; copy the files you need out of the work profile.\n2. Remove the work profile (Settings, Accounts, Work profile, Remove).\n3. Uninstall the original Shelter and install Shelter Plus.\n4. Set up Shelter Plus, then Plus tab, Apps and installing, \"Rebuild the work profile from a list\" clones everything on your list in one go.\n\nThe data inside the old work apps (chats, logins) cannot be moved by any app without root; sign in again or use each app\'s own backup.</string>
+    <string name="help_switching_text">The original Shelter and Shelter Plus are signed with different keys, so Android cannot update one into the other, and a work profile belongs to the app that created it.\n\n1. In the original Shelter, export the list of your work apps if it offers that, or note them; copy the files you need out of the work profile.\n2. Remove the work profile (Settings, Accounts, Work profile, Remove).\n3. Uninstall the original Shelter and install Shelter Plus.\n4. Set up Shelter Plus, then Plus tab, Apps, \"Rebuild the work profile from a list\" clones everything on your list in one go.\n\nThe data inside the old work apps (chats, logins) cannot be moved by any app without root; sign in again or use each app\'s own backup.</string>
     <string name="help_limits">What Android does not allow</string>
     <string name="help_limits_desc">So you do not search for it</string>
     <string name="help_limits_text">• More than one work profile: Android allows one. Modes are the closest thing.\n• SMS in the work profile: never, on Android 11 and later. Use the code relay.\n• Moving an app together with its data between profiles: needs root.\n• SD cards and USB sticks inside the work profile: not for a phone you own.\n• Pausing the whole profile like the system\'s work switch: freezing everything is offered instead.\n• Blocking SMS or USB file transfer for work apps: only on company-owned phones.</string>

@@ -156,7 +156,9 @@ public class StatsPage extends PlusPage {
         BidiFormatter bidi = BidiFormatter.getInstance();
         if (usage != null && usage.getBoolean("noAccess")) {
             // The missing access is a row under the hero; the explanation stays behind the (i)
-            needs(screen, R.string.plus_needs_usage_title, R.string.plus_needs_usage_why,
+            // The old, translated texts where this language lacks the new ones
+            needs(screen, R.string.plus_needs_usage_title, R.string.focus_access_give,
+                    R.string.plus_needs_usage_why, R.string.focus_access_desc,
                     () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
             note(time, getString(R.string.focus_access_desc));
         } else if (names == null || names.isEmpty() || ms == null) {

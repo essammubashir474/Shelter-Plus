@@ -13,5 +13,5 @@
     <string name="api_receivers_saved_none">No app is chosen: no app will get answers or events.</string>
     <string name="api_events_desc_receivers">Mode changes, focus sessions, apps frozen or unfrozen, limits reached, new apps, updates. They go to the apps set under \"Who may receive answers and events\". Events from the work profile need \"Sync Work Screenshots\".</string>
     <string name="api_private_title">An answer was not sent</string>
-    <string name="api_private_text">%1$s can expose data, and Shelter could not tell which app asked, so the answer was not sent. To get such answers, choose your automation apps: Plus tab, Automation, \"Who may receive answers and events\".</string>
+    <string name="api_private_text">%1$s can expose data, and Shelter could not tell which app asked, so the answer was not sent. To get such answers, choose your automation apps: Plus tab, Auto-freeze and rules, Other apps, \"Who may get answers\".</string>
 </resources>

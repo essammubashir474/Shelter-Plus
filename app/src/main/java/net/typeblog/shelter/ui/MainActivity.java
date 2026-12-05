@@ -417,8 +417,11 @@ public class MainActivity extends AppCompatActivity {
         PillNavBar nav = findViewById(R.id.main_bottom_navigation);
         if (nav.getChildCount() == 0) {
             // "Personal" and "Work" where this language has them, else the old "Main" and "Shelter"
-            nav.addItem(R.drawable.ic_home, ShortText.pick(this, R.string.tab_personal, R.string.fragment_profile_main));
-            nav.addItem(R.drawable.ic_work, ShortText.pick(this, R.string.tab_work, R.string.fragment_profile_work));
+            // (both new or both old, never one of each)
+            boolean newNames = ShortText.pickRes(this, R.string.tab_personal, R.string.fragment_profile_main)
+                    == R.string.tab_personal;
+            nav.addItem(R.drawable.ic_home, getText(newNames ? R.string.tab_personal : R.string.fragment_profile_main));
+            nav.addItem(R.drawable.ic_work, getText(newNames ? R.string.tab_work : R.string.fragment_profile_work));
             nav.addItem(R.drawable.ic_p_sparkle, R.string.fragment_plus);
         }
         // Keep the floating bar above the system's gesture or button bar

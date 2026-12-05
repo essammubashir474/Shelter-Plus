@@ -110,7 +110,8 @@ public class ModesPage extends PlusPage {
             // Whole texts, one idea each, joined with " · " (the kids text short where it is
             // translated; the long one stays as the row's details)
             List<String> parts = new ArrayList<>();
-            if (on) parts.add(getString(R.string.modes_on_now));
+            // "On now", or the translated "Right now" where this language lacks it
+            if (on) parts.add(ShortText.pick(requireContext(), R.string.modes_on_now, R.string.modes_now).toString());
             parts.add(labels(apps, modeApps, 4));
             String[] personal = m.getStringArray("personal");
             if (personal != null && personal.length > 0) {
@@ -246,9 +247,15 @@ public class ModesPage extends PlusPage {
         int delete = labels.size();
         labels.add(getString(R.string.modes_delete));
         icons.add(R.drawable.ic_p_delete);
-        actions.add(() -> confirmDanger(getString(R.string.modes_delete_title, bidi(mode.getString("name"))),
-                ShortText.pick(requireContext(), R.string.modes_delete_body, R.string.modes_delete_desc,
-                        mode.getString("name")),
+        // The new title and text together, or the old translated ones together ("Delete" over
+        // "Delete the mode X?"), so the question is asked once, in one language
+        final boolean newTexts = ShortText.pickRes(requireContext(), R.string.modes_delete_body,
+                R.string.modes_delete_desc) == R.string.modes_delete_body;
+        actions.add(() -> confirmDanger(newTexts
+                        ? getString(R.string.modes_delete_title, bidi(mode.getString("name")))
+                        : getString(R.string.modes_delete),
+                newTexts ? getString(R.string.modes_delete_body)
+                        : getString(R.string.modes_delete_desc, bidi(mode.getString("name"))),
                 getString(R.string.modes_delete), () -> {
                     asOwner(PlusCommands.MODE_DELETE, args("id", mode.getString("id")), result -> refresh());
                 }));
