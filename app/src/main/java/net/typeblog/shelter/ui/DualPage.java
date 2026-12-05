@@ -32,6 +32,46 @@ public class DualPage extends PlusPage {
         return R.color.cat_dual;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_dual;
+    }
+
+    // States worked out by build(), for openSections() and "More on this page"
+    private boolean mWhatsApp = true;
+    private CharSequence mWhatsAppStatus = null, mSimStatus = null, mSetsStatus = null, mLabelsStatus = null;
+
+    // The WhatsApp steps and the codes; without WhatsApp on the phone, the ready-made sets instead
+    @Override
+    protected int[] openSections() {
+        return mWhatsApp ? new int[]{R.string.dual_whatsapp, R.string.dual_codes}
+                : new int[]{R.string.dual_codes, R.string.dual_sets};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.dual_whatsapp) return mWhatsAppStatus;
+        if (section == R.string.life_sim) return mSimStatus;
+        if (section == R.string.dual_sets) return mSetsStatus;
+        if (section == R.string.dual_labels) return mLabelsStatus;
+        return null;
+    }
+
+    // An app's name inside a sentence, whichever way its letters run
+    private static String bidi(String name) {
+        return androidx.core.text.BidiFormatter.getInstance().unicodeWrap(name == null ? "" : name);
+    }
+
+    // A summary that exists only as a new text: shown where this language has it
+    private void newSummary(androidx.preference.Preference p, int res) {
+        if (ShortText.translated(requireContext(), res)) p.setSummary(res);
+    }
+
+    // Copies one app into the work profile (the hero's button and the first WhatsApp step)
+    private void cloneApp(String pkg) {
+        CloneHelper.cloneWithChecks(this, Arrays.asList(pkg), (ok, failed) -> CloneHelper.report(this, ok, failed));
+    }
+
     // Ready-made sets: category title, packages. Only what is installed in the personal profile
     // is offered.
     static final Object[][] SETS = {
@@ -53,8 +93,10 @@ public class DualPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
-        screen.addPreference(new ArtPreference(requireContext(), R.drawable.art_two_accounts, 120));
-        text(screen, getString(R.string.dual_intro));
+        mWhatsApp = true;
+        mWhatsAppStatus = mSimStatus = mSetsStatus = mLabelsStatus = null;
+        // The page's picture now sits in the card at the top
+        HeroPreference hero = hero(screen, R.string.dual_lead, R.string.dual_intro).art(R.drawable.art_two_accounts);
 
         // ---- WhatsApp ----
         PreferenceCategory wa = section(screen, R.string.dual_whatsapp);
@@ -62,51 +104,76 @@ public class DualPage extends PlusPage {
         List<App> work = workApps();
         Set<String> inWork = new HashSet<>();
         for (App a : work) inWork.add(a.pkg);
+        mWhatsApp = !whatsapps.isEmpty();
+        // The card: a second WhatsApp is there, or one tap copies it
+        String ready = null, toCopy = null;
+        for (String pkg : whatsapps) {
+            if (inWork.contains(pkg)) {
+                if (ready == null) ready = CloneHelper.label(requireContext(), pkg);
+            } else if (toCopy == null) {
+                toCopy = pkg;
+            }
+        }
+        if (ready != null) {
+            hero.status(getString(R.string.dual_status_ready, bidi(ready)), HeroPreference.TONE_GOOD);
+        } else if (toCopy != null) {
+            final String copy = toCopy;
+            hero.status(getString(R.string.dual_status_none), HeroPreference.TONE_NORMAL);
+            hero.button(getString(R.string.dual_hero_copy), () -> cloneApp(copy));
+        }
         if (whatsapps.isEmpty()) {
+            mWhatsAppStatus = getString(R.string.dual_whatsapp_status_missing);
             text(wa, getString(R.string.dual_whatsapp_missing));
         } else {
+            // Steps without numbers: their order says it, and a done step has a check mark
             for (String pkg : whatsapps) {
-                String name = CloneHelper.label(requireContext(), pkg);
+                String name = bidi(CloneHelper.label(requireContext(), pkg));
                 boolean there = inWork.contains(pkg);
-                item(wa, there ? getString(R.string.dual_step_done, name) : getString(R.string.dual_step_clone, name),
-                        there ? getString(R.string.dual_step_done_desc) : getString(R.string.dual_step_clone_desc),
-                        R.drawable.ic_p_dual, there ? null : () -> CloneHelper.cloneWithChecks(this,
-                                Arrays.asList(pkg), (ok, failed) -> CloneHelper.report(this, ok, failed)));
+                androidx.preference.Preference step = item(wa,
+                        there ? ShortText.pick(requireContext(), R.string.dual_step_done_short, R.string.dual_step_done, name)
+                                : ShortText.pick(requireContext(), R.string.dual_step_clone_short, R.string.dual_step_clone, name),
+                        null, R.drawable.ic_p_dual, there ? null : () -> cloneApp(pkg));
+                if (there) {
+                    summary(step, R.string.dual_step_done_desc, 0);
+                    mark(step, MARK_OK);
+                } else {
+                    summary(step, R.string.dual_step_clone_desc, R.string.dual_step_clone_desc_short);
+                }
             }
-            item(wa, R.string.dual_step_verify, R.string.dual_step_verify_desc, R.drawable.ic_p_sms, null);
-            item(wa, R.string.dual_step_notify, R.string.dual_step_notify_desc, R.drawable.ic_p_notifications, null);
+            retitle(item(wa, R.string.dual_step_verify, R.string.dual_step_verify_desc, R.string.dual_step_verify_desc_short,
+                    R.drawable.ic_p_sms, null), R.string.dual_step_verify_short);
+            retitle(item(wa, R.string.dual_step_notify, R.string.dual_step_notify_desc, R.string.dual_step_notify_desc_short,
+                    R.drawable.ic_p_notifications, null), R.string.dual_step_notify_short);
         }
 
         // ---- code relay ----
         PreferenceCategory code = section(screen, R.string.dual_codes);
         boolean access = CodeRelay.hasAccess(requireContext());
         boolean on = CodeRelay.enabled();
-        toggle(code, R.string.dual_code_relay, R.string.dual_code_relay_desc, R.drawable.ic_p_sms, on && access, value -> {
-            LocalStorageManager.getInstance().setBoolean(CodeRelay.PREF, value);
-            if (value) ensureNotifications(null);
-            if (value && !CodeRelay.hasAccess(requireContext())) {
-                new AlertDialog.Builder(requireContext())
-                        .setTitle(R.string.dual_code_relay)
-                        .setMessage(R.string.dual_code_access)
-                        .setPositiveButton(R.string.dual_code_open_settings, (d, w) -> {
-                            expectReturn();
-                            try {
-                                startActivity(CodeRelay.accessSettings(requireContext()));
-                            } catch (RuntimeException e) {
-                                startActivity(new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
-                            }
-                        })
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .show();
-            }
-            return true;
-        });
+        toggle(code, R.string.dual_code_relay, R.string.dual_code_relay_desc, R.string.dual_code_relay_desc_short,
+                R.drawable.ic_p_sms, on && access, value -> {
+                    LocalStorageManager.getInstance().setBoolean(CodeRelay.PREF, value);
+                    if (value) ensureNotifications(null);
+                    if (value && !CodeRelay.hasAccess(requireContext())) {
+                        confirm(getString(R.string.dual_code_relay), getString(R.string.dual_code_access),
+                                getString(R.string.dual_code_open_settings), () -> {
+                                    expectReturn();
+                                    try {
+                                        startActivity(CodeRelay.accessSettings(requireContext()));
+                                    } catch (RuntimeException e) {
+                                        startActivity(new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+                                    }
+                                });
+                    }
+                    return true;
+                });
         if (on && !access) text(code, getString(R.string.dual_code_no_access));
-        text(code, getString(R.string.dual_code_privacy));
+        note(code, getString(R.string.dual_code_privacy));
 
         // ---- a second number (FeatLife) ----
         PreferenceCategory number = section(screen, R.string.life_number);
-        item(number, R.string.life_number_guide, R.string.life_number_guide_desc, R.drawable.ic_p_help,
+        item(number, R.string.life_number_guide, R.string.life_number_guide_desc, R.string.life_number_guide_desc_short,
+                R.drawable.ic_p_help,
                 () -> message(getString(R.string.life_number_guide), getString(R.string.life_number_text)));
 
         // ---- bank and UPI apps that check the SIM (FeatLife) ----
@@ -114,10 +181,14 @@ public class DualPage extends PlusPage {
 
         // ---- sets ----
         PreferenceCategory sets = section(screen, R.string.dual_sets);
+        int canAdd = 0;
+        boolean anyInstalled = false;
         for (Object[] set : SETS) {
             List<String> installed = installedOf((String[]) set[1]);
             List<String> missing = new ArrayList<>();
             for (String p : installed) if (!inWork.contains(p)) missing.add(p);
+            anyInstalled |= !installed.isEmpty();
+            canAdd += missing.size();
             String summary;
             if (installed.isEmpty()) summary = getString(R.string.dual_set_none);
             else if (missing.isEmpty()) summary = getString(R.string.dual_set_all_there);
@@ -125,17 +196,31 @@ public class DualPage extends PlusPage {
             item(sets, getString((Integer) set[0]), summary, R.drawable.ic_p_apps,
                     missing.isEmpty() ? null : () -> chooseAndClone(getString((Integer) set[0]), missing));
         }
+        mSetsStatus = canAdd > 0 ? getResources().getQuantityString(R.plurals.dual_sets_status_n, canAdd, canAdd)
+                : getString(anyInstalled ? R.string.dual_set_all_there : R.string.dual_set_none);
 
         // ---- telling the copies apart ----
         PreferenceCategory nick = section(screen, R.string.dual_labels);
+        int named = 0;
         for (App a : work) {
             String n = LocalStorageManager.getInstance().getString(PREF_NICK_PREFIX + a.pkg, "");
-            if (!n.isEmpty()) item(nick, a.label, getString(R.string.dual_label_shown, n), R.drawable.ic_p_tune, () -> editNick(a));
+            if (!n.isEmpty()) {
+                named++;
+                item(nick, a.label, getString(R.string.dual_label_shown, n), R.drawable.ic_p_tune, () -> editNick(a));
+            }
         }
+        if (named > 0) mLabelsStatus = getResources().getQuantityString(R.plurals.dual_labels_status_n, named, named);
         item(nick, R.string.dual_label_add, R.string.dual_label_add_desc, R.drawable.ic_p_sparkle, () ->
                 pickOneWorkApp(getString(R.string.dual_label_add), pkg -> {
                     for (App a : work) if (a.pkg.equals(pkg)) editNick(a);
                 }));
+        // The other places a second copy is set up, one tap away
+        newSummary(link(nick, R.string.dual_link_shortcut, 0, R.drawable.ic_p_home,
+                PowerPage.class, R.string.auto_shortcuts), R.string.dual_link_shortcut_desc);
+        newSummary(link(nick, R.string.dual_link_contacts, 0, R.drawable.ic_p_contacts,
+                LifePage.class, R.string.life_contacts), R.string.dual_link_contacts_desc);
+        newSummary(link(nick, R.string.dual_link_keep, 0, R.drawable.ic_p_battery,
+                AppCarePage.class, R.string.appcare_keep), R.string.dual_link_keep_desc);
 
         // ---- what works ----
         PreferenceCategory compat = section(screen, R.string.dual_compat);
@@ -146,30 +231,35 @@ public class DualPage extends PlusPage {
     // ---- SIM-binding helper ----
 
     private void buildSimHelper(PreferenceCategory sim) {
-        text(sim, getString(R.string.life_sim_intro));
+        note(sim, getString(R.string.life_sim_intro));
         Bundle s = workQuiet(net.typeblog.shelter.plus.FeatLife.SIM_CHECK, null);
         if (s == null || !s.getBoolean("ok")) {
+            mSimStatus = getString(R.string.plus_work_unreachable_short);
             text(sim, getString(R.string.plus_work_unreachable));
             return;
         }
         if (s.getBoolean("smsBlocked")) text(sim, getString(R.string.life_sim_blocked));
         // Apps that hand their SMS to the Messages app: the personal one can send it, if text
         // message links may leave the work profile (the same switch as on the Sharing page)
-        addPolicy(sim, net.typeblog.shelter.util.ProfilePolicies.LINKS_WORK_TO_PERSONAL_OTHER,
-                R.string.life_sim_links, R.string.life_sim_links_desc);
+        retitle(addPolicy(sim, net.typeblog.shelter.util.ProfilePolicies.LINKS_WORK_TO_PERSONAL_OTHER,
+                R.string.life_sim_links, R.string.life_sim_links_desc, R.string.life_sim_links_desc_short),
+                R.string.life_sim_links_short);
         ArrayList<String> pkgs = s.getStringArrayList("packages");
         ArrayList<String> labels = s.getStringArrayList("labels");
         boolean[] known = s.getBooleanArray("known");
         boolean[] wantsSms = s.getBooleanArray("requestsSms");
         boolean[] smsAllowed = s.getBooleanArray("smsAllowed");
         if (pkgs == null || labels == null || known == null || wantsSms == null || smsAllowed == null || pkgs.isEmpty()) {
+            mSimStatus = getString(R.string.life_sim_none);
             text(sim, getString(R.string.life_sim_none));
         } else {
+            mSimStatus = getResources().getQuantityString(R.plurals.dual_sim_status_n, pkgs.size(), pkgs.size());
             for (int i = 0; i < pkgs.size(); i++) {
                 String pkg = pkgs.get(i), label = labels.get(i);
                 boolean asks = wantsSms[i], allowed = smsAllowed[i];
+                // Two whole texts, joined with " · "
                 String summary = getString(known[i] ? R.string.life_sim_known : R.string.life_sim_asks)
-                        + "\n" + getString(!asks ? R.string.life_sim_status_none
+                        + " · " + getString(!asks ? R.string.life_sim_status_none
                         : allowed ? R.string.life_sim_status_allowed : R.string.life_sim_status_refused);
                 item(sim, label, summary, R.drawable.ic_p_sms, () -> simActions(pkg, label, asks && !allowed));
             }
@@ -180,9 +270,11 @@ public class DualPage extends PlusPage {
 
     private void simActions(String pkg, String label, boolean canAllow) {
         List<String> options = new ArrayList<>();
+        List<Integer> icons = new ArrayList<>();
         List<Runnable> actions = new ArrayList<>();
         if (canAllow) {
             options.add(getString(R.string.life_sim_allow));
+            icons.add(R.drawable.ic_p_sms);
             actions.add(() -> confirm(getString(R.string.life_sim_allow), getString(R.string.life_sim_allow_confirm, label),
                     getString(R.string.life_sim_allow), () -> {
                         Bundle r = work(net.typeblog.shelter.plus.FeatLife.SIM_ALLOW, args("package", pkg));
@@ -196,6 +288,7 @@ public class DualPage extends PlusPage {
                     }));
         }
         options.add(getString(R.string.life_sim_keep_personal));
+        icons.add(R.drawable.ic_p_freeze);
         actions.add(() -> confirm(getString(R.string.life_sim_keep_personal), getString(R.string.life_sim_keep_personal_text, label),
                 getString(R.string.life_sim_freeze_copy), () -> {
                     Bundle a = new Bundle();
@@ -205,15 +298,14 @@ public class DualPage extends PlusPage {
                     refresh();
                 }));
         options.add(getString(R.string.life_open_app_settings));
+        icons.add(R.drawable.ic_p_settings);
         actions.add(() -> {
             expectReturn();
             net.typeblog.shelter.util.Utility.openWorkProfileSettings(requireContext(), "app_details", pkg);
         });
-        new AlertDialog.Builder(requireContext())
-                .setTitle(label)
-                .setItems(options.toArray(new String[0]), (d, which) -> actions.get(which).run())
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        int[] iconIds = new int[icons.size()];
+        for (int i = 0; i < iconIds.length; i++) iconIds[i] = icons.get(i);
+        actions(label, options.toArray(new CharSequence[0]), iconIds, -1, which -> actions.get(which).run());
     }
 
     private List<String> installedOf(String[] pkgs) {
@@ -241,7 +333,7 @@ public class DualPage extends PlusPage {
         boolean[] checked = new boolean[pkgs.size()];
         for (int i = 0; i < pkgs.size(); i++) labels[i] = CloneHelper.label(requireContext(), pkgs.get(i));
         new AlertDialog.Builder(requireContext())
-                .setTitle(title)
+                .setCustomTitle(dialogTitle(title))
                 .setMultiChoiceItems(labels, checked, (d, i, c) -> checked[i] = c)
                 .setPositiveButton(R.string.dual_clone_chosen, (d, w) -> {
                     List<String> chosen = new ArrayList<>();

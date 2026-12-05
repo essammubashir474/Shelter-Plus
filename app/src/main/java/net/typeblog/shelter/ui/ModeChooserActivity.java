@@ -21,30 +21,34 @@ public class ModeChooserActivity extends Activity {
         List<String> labels = new ArrayList<>();
         List<Runnable> actions = new ArrayList<>();
         String current = PlusConditionsMain.mode();
+        // The mode that is on now is the chosen one in the list (no mode: "No mode")
+        int checked = -1;
         try {
             JSONArray modes = new JSONArray(LocalStorageManager.getInstance().getString(ModesPage.PREF_MODE_CACHE, "[]"));
             for (int i = 0; i < modes.length(); i++) {
                 final String name = modes.getJSONObject(i).getString("name");
-                labels.add((name.equalsIgnoreCase(current) ? "● " : "") + name);
+                if (checked < 0 && name.equalsIgnoreCase(current)) checked = labels.size();
+                labels.add(name);
                 actions.add(() -> run(ActionActivity.SWITCH_MODE, name, 0));
             }
         } catch (Exception e) {
             // No modes known yet
         }
+        if (checked < 0 && (current == null || current.isEmpty())) checked = labels.size();
         labels.add(getString(R.string.modes_none));
         actions.add(() -> run(ActionActivity.SWITCH_MODE, "", 0));
-        if (PlusConditionsMain.focusRunning()) {
-            labels.add(getString(R.string.chooser_focus_end));
-            actions.add(() -> run(ActionActivity.FOCUS_END, null, 0));
-        } else {
-            labels.add(getString(R.string.chooser_focus, 25));
-            actions.add(() -> run(ActionActivity.FOCUS, null, 25));
-        }
+        // A focus session is not a mode: it is the window's button, not a choice in the list
+        final boolean focusRunning = PlusConditionsMain.focusRunning();
+        String focusLabel = focusRunning ? getString(R.string.chooser_focus_end) : getString(R.string.chooser_focus, 25);
         // The framework dialog: this screen has a plain translucent theme, and the AppCompat
         // dialog refuses to show without an AppCompat one
         new AlertDialog.Builder(this, ListStyle.dialogTheme(this))
                 .setTitle(R.string.chooser_title)
-                .setItems(labels.toArray(new String[0]), (d, which) -> actions.get(which).run())
+                .setSingleChoiceItems(labels.toArray(new String[0]), checked, (d, which) -> actions.get(which).run())
+                .setNeutralButton(focusLabel, (d, w) -> {
+                    if (focusRunning) run(ActionActivity.FOCUS_END, null, 0);
+                    else run(ActionActivity.FOCUS, null, 25);
+                })
                 .setOnDismissListener(d -> finish())
                 .show();
     }

@@ -36,6 +36,22 @@ public class ModesPage extends PlusPage {
         return R.color.cat_modes;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_modes;
+    }
+
+    // What is on now and your modes; the other ways to switch are listed under "More on this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.modes_now, R.string.modes_yours};
+    }
+
+    // A mode's name inside a sentence, whichever way its letters run
+    private static String bidi(String name) {
+        return androidx.core.text.BidiFormatter.getInstance().unicodeWrap(name == null ? "" : name);
+    }
+
     private ArrayList<Bundle> mModes = new ArrayList<>();
     private String mCurrent = "";
     private boolean mShown = false;
@@ -60,54 +76,90 @@ public class ModesPage extends PlusPage {
         AutoPhone.cache(mModes);
         List<App> apps = workApps();
 
-        text(screen, getString(R.string.modes_intro));
+        String currentName = null;
+        for (Bundle m : mModes) if (m.getString("id").equals(mCurrent)) currentName = m.getString("name");
+
+        // ---- the card at the top: what modes are, which one is on, switching ----
+        HeroPreference hero = hero(screen, R.string.modes_lead, R.string.modes_intro);
+        if (result == null) {
+            hero.status(getString(R.string.plus_work_unreachable_short), HeroPreference.TONE_ALERT);
+        } else if (currentName != null) {
+            hero.status(getString(R.string.modes_status_now, bidi(currentName)), HeroPreference.TONE_NORMAL);
+        } else {
+            hero.status(getString(R.string.modes_status_none), HeroPreference.TONE_NORMAL);
+        }
+        if (result != null) {
+            if (mModes.isEmpty()) hero.button(getString(R.string.modes_new), this::newMode);
+            else hero.button(getString(R.string.modes_hero_switch), this::pickAndSwitch);
+        }
 
         PreferenceCategory now = section(screen, R.string.modes_now);
-        String currentName = getString(R.string.modes_none);
-        for (Bundle m : mModes) if (m.getString("id").equals(mCurrent)) currentName = m.getString("name");
-        item(now, getString(R.string.modes_current, currentName), getString(R.string.modes_current_desc),
+        String shownName = currentName != null ? currentName
+                : ShortText.pick(requireContext(), R.string.modes_none_tile, R.string.modes_none).toString();
+        androidx.preference.Preference current = item(now, getString(R.string.modes_current, shownName), null,
                 R.drawable.ic_p_modes, () -> pickAndSwitch());
+        summary(current, R.string.modes_current_desc, R.string.modes_current_desc_short);
 
         PreferenceCategory list = section(screen, R.string.modes_yours);
         if (mModes.isEmpty()) text(list, getString(R.string.modes_none_yet));
         for (Bundle m : mModes) {
+            boolean on = m.getString("id").equals(mCurrent);
             Set<String> modeApps = new HashSet<>();
             String[] a = m.getStringArray("apps");
             if (a != null) for (String s : a) modeApps.add(s);
-            StringBuilder summary = new StringBuilder(labels(apps, modeApps, 4));
+            // Whole texts, one idea each, joined with " · " (the kids text short where it is
+            // translated; the long one stays as the row's details)
+            List<String> parts = new ArrayList<>();
+            if (on) parts.add(getString(R.string.modes_on_now));
+            parts.add(labels(apps, modeApps, 4));
             String[] personal = m.getStringArray("personal");
             if (personal != null && personal.length > 0) {
-                summary.append("\n").append(getString(R.string.modes_personal_count, personal.length));
+                parts.add(getString(R.string.modes_personal_count, personal.length));
             }
             if (m.getInt("minute", -1) >= 0) {
-                summary.append("\n").append(getString(R.string.modes_scheduled_at, timeOfDay(m.getInt("minute")),
+                parts.add(getString(R.string.modes_scheduled_at, timeOfDay(m.getInt("minute")),
                         days(m.getInt("days", 0x7f))));
             }
-            if (m.getBoolean("kids")) summary.append("\n").append(getString(R.string.modes_kids_on));
+            int kidsAt = -1;
+            if (m.getBoolean("kids")) {
+                kidsAt = parts.size();
+                parts.add(ShortText.pick(requireContext(), R.string.modes_kids_on_short, R.string.modes_kids_on).toString());
+            }
             String phone = phoneSummary(m.getString("phone", ""));
-            if (phone != null) summary.append("\n").append(getString(R.string.auto_mode_phone_summary, phone));
+            if (phone != null) parts.add(getString(R.string.auto_mode_phone_summary, phone));
             String[] filterPackages = m.getStringArray("filterPackages");
             int filtered = filterPackages == null ? 0 : filterPackages.length;
             if (filtered > 0) {
-                summary.append("\n").append(getResources().getQuantityString(R.plurals.auto_mode_filters_summary,
-                        filtered, filtered));
+                parts.add(getResources().getQuantityString(R.plurals.auto_mode_filters_summary, filtered, filtered));
             }
             int icon = m.getBoolean("kids") ? R.drawable.ic_p_kids : R.drawable.ic_p_modes;
-            item(list, (m.getString("id").equals(mCurrent) ? "● " : "") + m.getString("name"), summary,
+            androidx.preference.Preference row = item(list, m.getString("name"), String.join(" · ", parts),
                     icon, () -> editMode(m));
+            if (kidsAt >= 0 && !parts.get(kidsAt).equals(getString(R.string.modes_kids_on))) {
+                List<String> full = new ArrayList<>(parts);
+                full.set(kidsAt, getString(R.string.modes_kids_on));
+                details(row, String.join(" · ", full));
+            }
+            // The mode that is on now: a check mark, and "On now" in its summary for screen readers
+            if (on) mark(row, MARK_OK);
         }
         item(list, R.string.modes_new, R.string.modes_new_desc, R.drawable.ic_p_sparkle, this::newMode);
 
         PreferenceCategory more = section(screen, R.string.modes_more);
-        text(more, getString(R.string.modes_more_desc));
-        item(more, R.string.modes_private_space, R.string.modes_private_space_desc, R.drawable.ic_p_help,
-                () -> message(getString(R.string.modes_private_space), getString(R.string.modes_private_space_text)));
+        note(more, getString(R.string.modes_more_desc));
+        retitle(item(more, R.string.modes_private_space, R.string.modes_private_space_desc, R.drawable.ic_p_help,
+                () -> message(getString(R.string.modes_private_space), getString(R.string.modes_private_space_text))),
+                R.string.modes_private_space_short);
     }
 
     // ---- editing ----
 
     private void newMode() {
         String[] presets = getResources().getStringArray(R.array.modes_presets);
+        // "Something else…" as a short tile label, where this language has it
+        if (presets.length > 0 && ShortText.translated(requireContext(), R.string.modes_preset_other_tile)) {
+            presets[presets.length - 1] = getString(R.string.modes_preset_other_tile);
+        }
         chooseOne(getString(R.string.modes_new), presets, -1, which -> {
             if (which == presets.length - 1) {
                 input(getString(R.string.modes_name), getString(R.string.modes_name_hint), "", false, name -> {
@@ -151,26 +203,35 @@ public class ModesPage extends PlusPage {
 
     private void editMode(Bundle mode) {
         List<String> labels = new ArrayList<>();
+        List<Integer> icons = new ArrayList<>();
         List<Runnable> actions = new ArrayList<>();
         labels.add(getString(R.string.modes_switch_now));
+        icons.add(R.drawable.ic_p_play);
         actions.add(() -> switchTo(this, mode.getString("id")));
         labels.add(getString(R.string.modes_edit_apps));
+        icons.add(R.drawable.ic_p_apps);
         actions.add(() -> chooseApps(mode));
         labels.add(getString(R.string.modes_edit_personal));
+        icons.add(R.drawable.ic_p_android);
         actions.add(() -> choosePersonal(mode));
         labels.add(getString(R.string.modes_edit_schedule));
+        icons.add(R.drawable.ic_p_schedule);
         actions.add(() -> chooseSchedule(mode));
         // Shelter Plus 2.1: what else the mode changes, and sharing it
         labels.add(getString(R.string.auto_mode_phone));
+        icons.add(R.drawable.ic_p_notifications);
         actions.add(() -> phoneSettings(mode));
         labels.add(getString(R.string.auto_mode_filters));
+        icons.add(R.drawable.ic_p_settings);
         actions.add(() -> PowerPage.chooseConfigApp(this, mode.getString("id"), mode.getString("name")));
         labels.add(getString(mode.getBoolean("kids") ? R.string.modes_kids_turn_off : R.string.modes_kids_turn_on));
+        icons.add(R.drawable.ic_p_kids);
         actions.add(() -> {
             mode.putBoolean("kids", !mode.getBoolean("kids"));
             save(mode);
         });
         labels.add(getString(R.string.modes_rename));
+        icons.add(R.drawable.ic_p_tune);
         actions.add(() -> input(getString(R.string.modes_rename), getString(R.string.modes_name_hint),
                 mode.getString("name"), false, name -> {
                     if (!name.isEmpty()) {
@@ -179,17 +240,22 @@ public class ModesPage extends PlusPage {
                     }
                 }));
         labels.add(getString(R.string.auto_share_this));
+        icons.add(R.drawable.ic_p_sharing);
         actions.add(() -> PowerPage.shareModeCode(this, mode));
+        // Deleting is red and last, and asks first in red
+        int delete = labels.size();
         labels.add(getString(R.string.modes_delete));
-        actions.add(() -> confirm(getString(R.string.modes_delete), getString(R.string.modes_delete_desc,
-                mode.getString("name")), getString(R.string.modes_delete), () -> {
-            asOwner(PlusCommands.MODE_DELETE, args("id", mode.getString("id")), result -> refresh());
-        }));
-        new AlertDialog.Builder(requireContext())
-                .setTitle(mode.getString("name"))
-                .setItems(labels.toArray(new String[0]), (d, which) -> actions.get(which).run())
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        icons.add(R.drawable.ic_p_delete);
+        actions.add(() -> confirmDanger(getString(R.string.modes_delete_title, bidi(mode.getString("name"))),
+                ShortText.pick(requireContext(), R.string.modes_delete_body, R.string.modes_delete_desc,
+                        mode.getString("name")),
+                getString(R.string.modes_delete), () -> {
+                    asOwner(PlusCommands.MODE_DELETE, args("id", mode.getString("id")), result -> refresh());
+                }));
+        int[] iconIds = new int[icons.size()];
+        for (int i = 0; i < iconIds.length; i++) iconIds[i] = icons.get(i);
+        actions(mode.getString("name"), labels.toArray(new CharSequence[0]), iconIds, delete,
+                which -> actions.get(which).run());
     }
 
     // ---- what a mode changes on the phone (ringer, Do Not Disturb, brightness, media volume) ----
@@ -241,7 +307,7 @@ public class ModesPage extends PlusPage {
                         ? getString(R.string.auto_phone_brightness_auto) : o.optInt("brightness") + "%"),
                 getString(R.string.auto_phone_row_media, o.has("media") ? o.optInt("media") + "%" : keep)};
         new AlertDialog.Builder(requireContext())
-                .setTitle(getString(R.string.auto_mode_phone_title, mode.getString("name")))
+                .setCustomTitle(dialogTitle(getString(R.string.auto_mode_phone_title, mode.getString("name"))))
                 .setItems(rows, (d, which) -> phoneSetting(mode, which))
                 .setPositiveButton(R.string.auto_phone_done, null)
                 .show();
@@ -315,7 +381,7 @@ public class ModesPage extends PlusPage {
             checked[i] = current.contains(infos.get(i).packageName);
         }
         new AlertDialog.Builder(requireContext())
-                .setTitle(getString(R.string.modes_personal_title, mode.getString("name")))
+                .setCustomTitle(dialogTitle(getString(R.string.modes_personal_title, mode.getString("name"))))
                 .setMultiChoiceItems(names, checked, (d, which, isChecked) -> checked[which] = isChecked)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     List<String> chosen = new ArrayList<>();
@@ -345,7 +411,7 @@ public class ModesPage extends PlusPage {
                 int days = mode.getInt("days", 0x7f);
                 for (int i = 0; i < 7; i++) checked[i] = (days & (1 << i)) != 0;
                 new AlertDialog.Builder(requireContext())
-                        .setTitle(R.string.modes_schedule_days)
+                        .setCustomTitle(dialogTitle(getString(R.string.modes_schedule_days)))
                         .setMultiChoiceItems(dayNames, checked, (d, i, c) -> checked[i] = c)
                         .setPositiveButton(android.R.string.ok, (d, w) -> {
                             int mask = 0;
@@ -378,7 +444,8 @@ public class ModesPage extends PlusPage {
     private void pickAndSwitch() {
         String[] labels = new String[mModes.size() + 1];
         int checked = 0;
-        labels[0] = getString(R.string.modes_none);
+        // Short, so up to six choices fit as tiles with the current one marked
+        labels[0] = ShortText.pick(requireContext(), R.string.modes_none_tile, R.string.modes_none).toString();
         for (int i = 0; i < mModes.size(); i++) {
             labels[i + 1] = mModes.get(i).getString("name");
             if (mModes.get(i).getString("id").equals(mCurrent)) checked = i + 1;

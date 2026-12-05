@@ -51,6 +51,29 @@ public class FilesPage extends PlusPage {
         return R.color.cat_files;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_files;
+    }
+
+    // Syncing and the share menu; bigger moves, shortcuts and the rest are listed under "More on this page"
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.files_sync, R.string.files_share};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        // Its only switch (.nomedia) is not what the section is about
+        if (section == R.string.files_move) return getString(R.string.files_move_status);
+        return null;
+    }
+
+    // A summary that exists only as a new text: shown where this language has it
+    private void newSummary(androidx.preference.Preference p, int res) {
+        if (ShortText.translated(requireContext(), res)) p.setSummary(res);
+    }
+
     private ActivityResultLauncher<Uri> mPickTree;
     private final LinkedList<Uri> mQueue = new LinkedList<>();
     private boolean mMove = false;
@@ -63,7 +86,8 @@ public class FilesPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.files_intro));
+        // Its intro is one short sentence: the lead, with nothing more to learn
+        hero(screen, getText(R.string.files_intro), null);
         SettingsActivity a = (SettingsActivity) requireActivity();
 
         PreferenceCategory sync = section(screen, R.string.files_sync);
@@ -81,21 +105,23 @@ public class FilesPage extends PlusPage {
                     publishShareTargets(requireContext(), chosen, apps);
                     refresh();
                 }));
-        text(share, getString(R.string.files_share_targets_desc));
+        note(share, getString(R.string.files_share_targets_desc));
 
         // ---- moving ----
         PreferenceCategory move = section(screen, R.string.files_move);
-        item(move, R.string.files_copy_many, R.string.files_copy_many_desc, R.drawable.ic_p_files, () -> startPicking(false));
-        item(move, R.string.files_move_many, R.string.files_move_many_desc, R.drawable.ic_p_files, () -> startPicking(true));
-        toggle(move, R.string.files_nomedia, R.string.files_nomedia_desc, R.drawable.ic_p_hidden,
-                LocalStorageManager.getInstance().getBoolean("plus_nomedia", false), value -> {
+        retitle(item(move, R.string.files_copy_many, R.string.files_copy_many_desc, R.string.files_copy_many_desc_short,
+                R.drawable.ic_p_files, () -> startPicking(false)), R.string.files_copy_many_short);
+        retitle(item(move, R.string.files_move_many, R.string.files_move_many_desc, R.string.files_move_many_desc_short,
+                R.drawable.ic_p_files, () -> startPicking(true)), R.string.files_move_many_short);
+        retitle(toggle(move, R.string.files_nomedia, R.string.files_nomedia_desc, R.string.files_nomedia_desc_short,
+                R.drawable.ic_p_hidden, LocalStorageManager.getInstance().getBoolean("plus_nomedia", false), value -> {
                     LocalStorageManager.getInstance().setBoolean("plus_nomedia", value);
                     return true;
-                });
+                }), R.string.files_nomedia_short);
 
         // ---- shortcuts ----
         PreferenceCategory sc = section(screen, R.string.files_shortcuts);
-        item(sc, R.string.files_downloads_shortcut, R.string.files_downloads_shortcut_desc, R.drawable.ic_p_download, () -> {
+        retitle(item(sc, R.string.files_downloads_shortcut, R.string.files_downloads_shortcut_desc, R.drawable.ic_p_download, () -> {
             Context c = requireContext();
             Intent intent = new Intent(c, WorkDownloadsActivity.class).setAction(Intent.ACTION_VIEW)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -107,12 +133,17 @@ public class FilesPage extends PlusPage {
             if (!ShortcutManagerCompat.requestPinShortcut(c, info, null)) {
                 message(getString(R.string.files_downloads_shortcut), getString(R.string.files_shortcut_unsupported));
             }
-        });
+        }), R.string.files_downloads_shortcut_short);
         item(sc, R.string.files_open_downloads, R.string.files_open_downloads_desc, R.drawable.ic_p_files,
                 () -> Utility.openWorkProfileSettings(requireContext(), "downloads", null));
 
+        // ---- more: the places its paragraph named, as rows (the paragraph is behind the (i)) ----
         PreferenceCategory more = section(screen, R.string.files_more);
-        text(more, getString(R.string.files_more_desc));
+        newSummary(link(more, R.string.settings_page_sharing, 0, R.drawable.ic_p_sharing,
+                WorkSettingsFragments.SharingFragment.class, 0), R.string.files_link_sharing_desc);
+        newSummary(link(more, R.string.files_link_rescue, 0, R.drawable.ic_p_download,
+                WorkSettingsFragments.SecurityFragment.class, R.string.category_profile), R.string.files_link_rescue_desc);
+        note(more, getString(R.string.files_more_desc));
     }
 
     // ---- share targets: "WhatsApp (work)" right in the share menu ----
@@ -210,6 +241,8 @@ public class FilesPage extends PlusPage {
                 }
                 if (isAdded()) message(getString(move ? R.string.files_move_many : R.string.files_copy_many),
                         getString(move ? R.string.files_moved : R.string.files_copied, counts[0], counts[1]));
+                // After the background copy: the states under "More on this page" again
+                rearrange();
             });
         }, "PlusFiles").start();
     }
