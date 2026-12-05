@@ -26,9 +26,11 @@ public class PlusReceiver extends BroadcastReceiver {
     }
 
     @Override
-    public void onReceive(Context context, Intent intent) {
+    public void onReceive(Context received, Intent intent) {
         String action = intent.getAction();
         if (action == null) return;
+        // The notifications made from here come in Shelter's own language (util/AppLocales)
+        final Context context = net.typeblog.shelter.util.AppLocales.appContext(received);
         try {
             // Work profile: any alarm is a chance to see whether the work notification listener
             // went deaf (at most every 30 minutes, only while it is wanted)

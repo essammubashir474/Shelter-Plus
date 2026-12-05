@@ -11,13 +11,15 @@ import net.typeblog.shelter.util.DebugLog;
 // inside the work profile) after the device has booted or Shelter has been updated.
 public class BootReceiver extends BroadcastReceiver {
     @Override
-    public void onReceive(Context context, Intent intent) {
+    public void onReceive(Context received, Intent intent) {
         String action = intent.getAction();
         if (!Intent.ACTION_BOOT_COMPLETED.equals(action)
                 && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
             return;
         }
         DebugLog.d("BootReceiver: " + action);
+        // The notifications made from here come in Shelter's own language (util/AppLocales)
+        final Context context = net.typeblog.shelter.util.AppLocales.appContext(received);
         ScreenshotSyncService.startIfEnabled(context);
         if (net.typeblog.shelter.util.Utility.isProfileOwner(context)) {
             try {

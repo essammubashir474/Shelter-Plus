@@ -37,7 +37,10 @@ public class PlusWidget extends AppWidgetProvider {
         return PendingIntent.getActivity(context, code, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    static RemoteViews build(Context context) {
+    static RemoteViews build(Context from) {
+        // Android hands a widget a bare context: the application writes the widget's lines in
+        // Shelter's own language, also while no screen is open (util/AppLocales)
+        final Context context = net.typeblog.shelter.util.AppLocales.appContext(from);
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_plus);
         String mode = PlusConditionsMain.mode();
         v.setTextViewText(R.id.widget_plus_mode, mode.isEmpty() ? context.getString(R.string.widget_plus_no_mode)

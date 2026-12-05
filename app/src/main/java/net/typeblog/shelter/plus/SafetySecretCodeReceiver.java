@@ -16,7 +16,8 @@ public class SafetySecretCodeReceiver extends BroadcastReceiver {
         if (intent.getData() == null || !SafetyMain.DIAL_CODE.equals(intent.getData().getHost())) return;
         DebugLog.d("Safety: dial code");
         try {
-            SafetyMain.onDialled(context);
+            // Its notification comes in Shelter's own language (util/AppLocales)
+            SafetyMain.onDialled(net.typeblog.shelter.util.AppLocales.appContext(context));
         } catch (RuntimeException e) {
             DebugLog.e("Safety: could not open Shelter from the dial code", e);
         }

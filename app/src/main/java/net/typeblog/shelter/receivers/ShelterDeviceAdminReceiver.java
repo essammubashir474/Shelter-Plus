@@ -15,6 +15,14 @@ import net.typeblog.shelter.util.Utility;
 public class ShelterDeviceAdminReceiver extends DeviceAdminReceiver {
     private static final int NOTIFICATION_ID = 114514;
 
+    // Every event below gets the application instead of the bare context Android hands a
+    // receiver: the notifications made from here (a wrong unlock, the lock settings) then come
+    // in Shelter's own language, also while no screen is open (util/AppLocales)
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        super.onReceive(net.typeblog.shelter.util.AppLocales.appContext(context), intent);
+    }
+
     // When the work profile is created by hand from a computer (pm create-user, dpm
     // set-profile-owner), no provisioning flow ever starts this instance. Becoming the admin is
     // the one event it does get, so set the profile up from here: afterwards the Shelter of the
