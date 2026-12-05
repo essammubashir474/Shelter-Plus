@@ -230,7 +230,7 @@
     <string name="trackers_stats">اینالیٹکس اور پروفائلنگ: %1$s</string>
     <string name="trackers_crash">کریش رپورٹس: %1$s</string>
     <string name="trackers_next">آپ کیا کر سکتے ہیں</string>
-    <string name="trackers_next_desc">زیادہ ٹریکرز والی ایپ کو اپنی ناقابلِ اعتبار ایپس میں شامل کریں (قرنطینہ اسے الگ کر دیتا ہے)، اسے صرف کھلی ہونے پر انٹرنیٹ دیں، یا انٹرنیٹ اور اشتہارات والے صفحے پر اشتہار اور ٹریکر فلٹر آن کریں۔</string>
+    <string name="trackers_next_desc">زیادہ ٹریکرز والی ایپ کو اپنی ناقابلِ اعتبار ایپس میں شامل کریں، اسے صرف کھلی ہونے پر انٹرنیٹ دیں، یا انٹرنیٹ اور اشتہارات والے صفحے پر اشتہار اور ٹریکر فلٹر آن کریں۔</string>
 
     <string name="apk_check_not_apk">یہ Android ایپ (APK) فائل نہیں ہے۔</string>
     <string name="apk_check_app">%1$s\n%2$s، ورژن %3$s</string>
@@ -656,7 +656,7 @@
 
     <!-- Help -->
     <string name="hub_tip">مشورہ: %1$s</string>
-    <string name="help_intro">Shelter Plus کیسے کام کرتا ہے، آسان الفاظ میں۔</string>
+    <string name="help_intro">Shelter Plus کیسے کام کرتا ہے۔</string>
     <string name="help_start">شروعات</string>
     <string name="help_tabs">تین ٹیبز</string>
     <string name="help_tabs_desc">مین، Shelter اور Plus</string>
@@ -921,7 +921,7 @@
     <string name="hub_lockplus">لاک اور موقوف</string>
     <string name="hub_lockplus_desc">آٹو لاک، مضبوط دفتری لاک، موقوف، PIN ریکوری کوڈ</string>
     <string name="hub_safety">ہنگامی حالات</string>
-    <string name="hub_safety_desc">سرحدی موڈ، ہنگامی بٹن، چوری کے اشارے، دباؤ کا کوڈ</string>
+    <string name="hub_safety_desc">سرحدی موڈ، ہنگامی بٹن، چوری اور ضبطی، ہنگامی کوڈ</string>
     <string name="hub_exposure">کون اندر دیکھ سکتا ہے</string>
     <string name="hub_exposure_desc">جاسوسی ایپ الرٹ، فراڈ ڈھال، کی بورڈ اور AI ڈھالیں</string>
     <string name="hub_life">روزمرہ مددگار</string>

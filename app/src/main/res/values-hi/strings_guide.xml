@@ -78,7 +78,7 @@
     <string name="guide_step_battery">इसे चालू रखें</string>
     <string name="guide_step_battery_desc">ताकि मैसेज समय पर आएं</string>
     <string name="guide_step_quarantine">ऐप को दीवार के पीछे रखें</string>
-    <string name="guide_step_quarantine_desc">क्वारंटीन: अनुमतियां नामंज़ूर, सिर्फ़ खुला होने पर इंटरनेट, छोड़ते ही फ़्रीज़</string>
+    <string name="guide_step_quarantine_desc">बिना भरोसे वाले ऐप: अनुमतियां नामंज़ूर, सिर्फ़ खुला होने पर इंटरनेट, छोड़ते ही फ़्रीज़</string>
     <string name="guide_step_quarantine_desc_short">कोई अनुमति नहीं, और सिर्फ़ खुला होने पर ऑनलाइन</string>
     <string name="guide_step_strict">नए ऐप के लिए सख़्त शुरुआत</string>
     <string name="guide_step_strict_desc">नए ऐप कैमरा, माइक्रोफ़ोन, जगह की जानकारी और संपर्कों की अनुमति के बिना शुरू होते हैं</string>
@@ -138,7 +138,7 @@
     <string name="guide_pack_cn">चीन</string>
     <string name="guide_pack_cn_desc">WeChat, Alipay और ऐंटी-फ़्रॉड ऐप, आपके डेटा तक पहुंच के बिना</string>
     <string name="guide_pack_cn_antifraud_app">ऐंटी-फ़्रॉड ऐप (National Anti-Fraud Center)</string>
-    <string name="guide_pack_cn_text">उन लोगों के लिए जिन्हें WeChat, Alipay या National Anti-Fraud Center ऐप चाहिए। वर्क प्रोफ़ाइल में ये आपके निजी संपर्क, फ़ोटो या ऐप नहीं देख सकते। पैक इन्हें संपर्क और जगह की जानकारी नहीं देता, इस्तेमाल के बाद Alipay को फ़्रीज़ करता है, और ऐंटी-फ़्रॉड ऐप को इंस्टॉल तो रखता है, पर बेअसर: फ़्रीज़, क्वारंटीन में, हर अनुमति नामंज़ूर। जब आपको इसे दिखाना हो, तो क्विक सेटिंग की “ऐप 10 मिनट दिखाएं” टाइल इसे दस मिनट के लिए अनफ़्रीज़ कर देती है।</string>
+    <string name="guide_pack_cn_text">उन लोगों के लिए जिन्हें WeChat, Alipay या National Anti-Fraud Center ऐप चाहिए। वर्क प्रोफ़ाइल में ये आपके निजी संपर्क, फ़ोटो या ऐप नहीं देख सकते। पैक इन्हें संपर्क और जगह की जानकारी नहीं देता, इस्तेमाल के बाद Alipay को फ़्रीज़ करता है, और ऐंटी-फ़्रॉड ऐप को इंस्टॉल तो रखता है, पर सोया हुआ: फ़्रीज़, बिना भरोसे वाला माना गया, हर अनुमति नामंज़ूर। जब आपको इसे दिखाना हो, तो क्विक सेटिंग की “ऐप 10 मिनट दिखाएं” टाइल इसे दस मिनट के लिए अनफ़्रीज़ कर देती है।</string>
     <string name="guide_pack_cn_tile">क्विक सेटिंग से ऐंटी-फ़्रॉड ऐप को दस मिनट के लिए अनफ़्रीज़ करें</string>
     <string name="guide_pack_ir">ईरान</string>
     <string name="guide_pack_ir_desc">Eitaa, Bale और Rubika, आपके निजी डेटा से दूर</string>
@@ -160,7 +160,7 @@
     <string name="guide_role_service">ज़्यादातर अनुमतियां नामंज़ूर; छोड़ने के 5 मिनट बाद फ़्रीज़</string>
     <string name="guide_role_store">हर अनुमति नामंज़ूर; छोड़ने के 5 मिनट बाद फ़्रीज़</string>
     <string name="guide_role_id">कैमरा और NFC रहते हैं, बाकी नामंज़ूर; छोड़ने के 5 मिनट बाद फ़्रीज़</string>
-    <string name="guide_role_inert">मौजूद पर बेअसर: फ़्रीज़, क्वारंटीन में, हर अनुमति नामंज़ूर</string>
+    <string name="guide_role_inert">इंस्टॉल पर सोया हुआ: फ़्रीज़, बिना भरोसे वाला माना गया, हर अनुमति नामंज़ूर</string>
     <string name="guide_role_travel">जगह की जानकारी रहती है, संपर्क नामंज़ूर; यात्रा शुरू होने तक सोया हुआ</string>
 
     <string name="guide_pack_apps">ऐप</string>
@@ -195,7 +195,7 @@
     </plurals>
     <string name="guide_pack_undo">पैक को पहले जैसा करें</string>
     <string name="guide_pack_undo_desc">अनुमतियां वापस दें और पहले की तरह फ़्रीज़ करें</string>
-    <string name="guide_pack_undo_confirm">पैक के ऐप को उनकी अनुमतियां वापस मिलेंगी (वे इन्हें फिर से मांग सकते हैं), वे क्वारंटीन से बाहर आएंगे और पहले की तरह फ़्रीज़ होंगे। पहले जैसा करें?</string>
+    <string name="guide_pack_undo_confirm">पैक के ऐप को उनकी अनुमतियां वापस मिलेंगी (वे इन्हें फिर से मांग सकते हैं), वे अब बिना भरोसे वाले नहीं माने जाएंगे और पहले की तरह फ़्रीज़ होंगे। पहले जैसा करें?</string>
     <string name="guide_pack_undo_yes">पहले जैसा करें</string>
     <string name="guide_pack_undone_none">पहले जैसा कर दिया। पैक का कोई भी ऐप अब वर्क प्रोफ़ाइल में नहीं है।</string>
     <plurals name="guide_pack_undone">

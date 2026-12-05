@@ -78,7 +78,7 @@
     <string name="guide_step_battery">اسے چلتا رکھیں</string>
     <string name="guide_step_battery_desc">تاکہ پیغامات وقت پر پہنچیں</string>
     <string name="guide_step_quarantine">ایپ کو الگ تھلگ کریں</string>
-    <string name="guide_step_quarantine_desc">قرنطینہ: اجازتیں رد، انٹرنیٹ صرف ایپ کھلی ہونے پر، چھوڑتے ہی منجمد</string>
+    <string name="guide_step_quarantine_desc">ناقابلِ اعتبار ایپس: اجازتیں رد، انٹرنیٹ صرف ایپ کھلی ہونے پر، چھوڑتے ہی منجمد</string>
     <string name="guide_step_quarantine_desc_short">کوئی اجازت نہیں، اور انٹرنیٹ صرف کھلی ہونے پر</string>
     <string name="guide_step_strict">نئی ایپس کے لیے سخت آغاز</string>
     <string name="guide_step_strict_desc">نئی ایپس کیمرا، مائیکروفون، مقام اور رابطوں کی اجازت کے بغیر شروع ہوتی ہیں</string>
@@ -138,7 +138,7 @@
     <string name="guide_pack_cn">چین</string>
     <string name="guide_pack_cn_desc">WeChat، Alipay اور اینٹی فراڈ ایپ، آپ کے ڈیٹا تک رسائی کے بغیر</string>
     <string name="guide_pack_cn_antifraud_app">اینٹی فراڈ ایپ (قومی اینٹی فراڈ مرکز)</string>
-    <string name="guide_pack_cn_text">ان لوگوں کے لیے جنہیں WeChat، Alipay یا قومی اینٹی فراڈ مرکز کی ایپ کی ضرورت ہے۔ دفتری پروفائل میں یہ آپ کے ذاتی رابطے، تصاویر یا ایپس نہیں دیکھ سکتیں۔ پیک انہیں رابطوں اور مقام کی اجازت نہیں دیتا، Alipay کو استعمال کے بعد منجمد کرتا ہے، اور اینٹی فراڈ ایپ کو انسٹال تو رکھتا ہے مگر بے اثر: منجمد، قرنطینہ میں، ہر اجازت رد۔ جب آپ کو اسے دکھانا ہو تو فوری ترتیبات کا “ایپ 10 منٹ دکھائیں” ٹائل اسے دس منٹ کے لیے غیر منجمد کر دیتا ہے۔</string>
+    <string name="guide_pack_cn_text">ان لوگوں کے لیے جنہیں WeChat، Alipay یا قومی اینٹی فراڈ مرکز کی ایپ کی ضرورت ہے۔ دفتری پروفائل میں یہ آپ کے ذاتی رابطے، تصاویر یا ایپس نہیں دیکھ سکتیں۔ پیک انہیں رابطوں اور مقام کی اجازت نہیں دیتا، Alipay کو استعمال کے بعد منجمد کرتا ہے، اور اینٹی فراڈ ایپ کو انسٹال تو رکھتا ہے مگر سوئی ہوئی: منجمد، ناقابلِ اعتبار سمجھی گئی، ہر اجازت رد۔ جب آپ کو اسے دکھانا ہو تو فوری ترتیبات کا “ایپ 10 منٹ دکھائیں” ٹائل اسے دس منٹ کے لیے غیر منجمد کر دیتا ہے۔</string>
     <string name="guide_pack_cn_tile">فوری ترتیبات سے اینٹی فراڈ ایپ کو دس منٹ کے لیے غیر منجمد کریں</string>
     <string name="guide_pack_ir">ایران</string>
     <string name="guide_pack_ir_desc">Eitaa، Bale اور Rubika، آپ کے ذاتی ڈیٹا سے دور</string>
@@ -160,7 +160,7 @@
     <string name="guide_role_service">زیادہ تر اجازتیں رد؛ چھوڑنے کے 5 منٹ بعد منجمد</string>
     <string name="guide_role_store">ہر اجازت رد؛ چھوڑنے کے 5 منٹ بعد منجمد</string>
     <string name="guide_role_id">کیمرا اور NFC رہنے دیے، باقی رد؛ چھوڑنے کے 5 منٹ بعد منجمد</string>
-    <string name="guide_role_inert">موجود مگر بے اثر: منجمد، قرنطینہ میں، ہر اجازت رد</string>
+    <string name="guide_role_inert">انسٹال مگر سوئی ہوئی: منجمد، ناقابلِ اعتبار سمجھی گئی، ہر اجازت رد</string>
     <string name="guide_role_travel">مقام رہنے دیا، رابطے رد؛ سفر شروع ہونے تک سوئی ہوئی</string>
 
     <string name="guide_pack_apps">ایپس</string>
@@ -195,7 +195,7 @@
     </plurals>
     <string name="guide_pack_undo">پیک کالعدم کریں</string>
     <string name="guide_pack_undo_desc">اجازتیں واپس دیں اور پہلے کی طرح منجمد کریں</string>
-    <string name="guide_pack_undo_confirm">پیک کی ایپس کو ان کی اجازتیں واپس مل جاتی ہیں (وہ انہیں دوبارہ مانگ سکتی ہیں)، وہ قرنطینہ سے نکل آتی ہیں اور پہلے کی طرح منجمد ہوتی ہیں۔ کالعدم کریں؟</string>
+    <string name="guide_pack_undo_confirm">پیک کی ایپس کو ان کی اجازتیں واپس مل جاتی ہیں (وہ انہیں دوبارہ مانگ سکتی ہیں)، وہ اب ناقابلِ اعتبار نہیں سمجھی جاتیں اور پہلے کی طرح منجمد ہوتی ہیں۔ کالعدم کریں؟</string>
     <string name="guide_pack_undo_yes">کالعدم کریں</string>
     <string name="guide_pack_undone_none">کالعدم ہو گیا۔ پیک کی کوئی ایپ اب دفتری پروفائل میں نہیں۔</string>
     <plurals name="guide_pack_undone">

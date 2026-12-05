@@ -242,7 +242,7 @@
     <string name="trackers_stats">التحليلات وبناء الملفات التعريفية: %1$s</string>
     <string name="trackers_crash">تقارير الأعطال: %1$s</string>
     <string name="trackers_next">ما يمكنك فعله</string>
-    <string name="trackers_next_desc">أضف التطبيق المليء بالمتتبِّعات إلى تطبيقاتك غير الموثوقة (فيعزله الحجر)، أو اسمح له بالإنترنت فقط أثناء فتحه، أو شغّل فلتر الإعلانات والمتتبِّعات في صفحة «الإنترنت والإعلانات».</string>
+    <string name="trackers_next_desc">أضف التطبيق المليء بالمتتبِّعات إلى تطبيقاتك غير الموثوقة، أو اسمح له بالإنترنت فقط أثناء فتحه، أو شغّل فلتر الإعلانات والمتتبِّعات في صفحة «الإنترنت والإعلانات».</string>
 
     <string name="apk_check_not_apk">هذا ليس ملف تطبيق Android (APK).</string>
     <string name="apk_check_app">&#x200F;%1$s\n%2$s، الإصدار %3$s</string>
@@ -680,7 +680,7 @@
 
     <!-- Help -->
     <string name="hub_tip">نصيحة: %1$s</string>
-    <string name="help_intro">كيف يعمل Shelter Plus، بكلمات بسيطة.</string>
+    <string name="help_intro">كيف يعمل Shelter Plus.</string>
     <string name="help_start">البداية</string>
     <string name="help_tabs">التبويبات الثلاثة</string>
     <string name="help_tabs_desc">الرئيسية وShelter وPlus</string>
@@ -948,7 +948,7 @@
     <string name="hub_lockplus">القفل والإيقاف المؤقت</string>
     <string name="hub_lockplus_desc">القفل التلقائي، قفل عمل أقوى، الإيقاف المؤقت، رمز استرداد PIN</string>
     <string name="hub_safety">الطوارئ</string>
-    <string name="hub_safety_desc">وضع الحدود، زر الذعر، محفّزات السرقة، رمز الإكراه</string>
+    <string name="hub_safety_desc">وضع الحدود، زر الذعر، السرقة والمصادرة، رمز الطوارئ</string>
     <string name="hub_exposure">من يرى تطبيقاتك</string>
     <string name="hub_exposure_desc">تنبيه برامج التجسس، درع الاحتيال، دروع لوحة المفاتيح والذكاء الاصطناعي</string>
     <string name="hub_life">مساعدات يومية</string>

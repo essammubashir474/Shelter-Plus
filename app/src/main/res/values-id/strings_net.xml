@@ -235,7 +235,7 @@
     <string name="netx_see_safe_on">SafeSearch: aktif</string>
     <string name="netx_see_safe_off">SafeSearch: dipilih, tetapi tidak aktif sekarang</string>
     <string name="netx_see_last_ip">Alamat publik terakhir: %1$s (%2$s)</string>
-    <string name="netx_see_hint_shelter">Filter Shelter menempati slot VPN profil kerja, jadi bagi aplikasi kerja jaringannya tampak seperti VPN. Jika aplikasi kerja menolak berjalan dengan VPN, nonaktifkan filternya dan pakai \"Log jaringan tanpa mengganti VPN\" di halaman ini: fitur itu tidak memerlukan VPN.</string>
+    <string name="netx_see_hint_shelter">Filter Shelter menempati slot VPN profil kerja, jadi bagi aplikasi kerja jaringannya tampak seperti VPN. Jika aplikasi kerja menolak berjalan dengan VPN, nonaktifkan filternya dan pakai \"Log jaringan (bisa bersama VPN Anda)\" di halaman ini: fitur itu tidak memerlukan VPN.</string>
     <string name="netx_see_hint_interfaces">Aplikasi kerja tidak memakai VPN, tetapi aplikasi apa pun bisa melihat bahwa ada antarmuka VPN (%1$s) di ponsel, misalnya dari VPN di profil pribadi. Aplikasi yang mencarinya bisa tahu ada VPN aktif di suatu tempat, meski lalu lintasnya sendiri tidak melewatinya.</string>
 
     <!-- Teks pendek halaman jaringan (max N = batas karakter) -->

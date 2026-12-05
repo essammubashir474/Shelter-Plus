@@ -228,7 +228,7 @@
     <string name="netx_see_safe_on">Güvenli Arama: etkin</string>
     <string name="netx_see_safe_off">Güvenli Arama: seçili, ama şu anda etkin değil</string>
     <string name="netx_see_last_ip">Son genel IP adresi: %1$s (%2$s)</string>
-    <string name="netx_see_hint_shelter">Shelter\'ın filtresi iş profilinin VPN yerini kullanır, bu yüzden iş uygulamalarına ağ bir VPN gibi görünür. Bir iş uygulaması VPN ile çalışmayı reddederse filtreyi kapatın ve bunun yerine bu sayfadaki \"VPN\'inize dokunmayan ağ günlüğü\" seçeneğini kullanın: VPN gerektirmez.</string>
+    <string name="netx_see_hint_shelter">Shelter\'ın filtresi iş profilinin VPN yerini kullanır, bu yüzden iş uygulamalarına ağ bir VPN gibi görünür. Bir iş uygulaması VPN ile çalışmayı reddederse filtreyi kapatın ve bunun yerine bu sayfadaki \"Ağ günlüğü (VPN\'inizle çalışır)\" seçeneğini kullanın: VPN gerektirmez.</string>
     <string name="netx_see_hint_interfaces">İş uygulamaları VPN kullanmıyor, ama her uygulama telefonda bir VPN arayüzünün (%1$s) bulunduğunu görebilir; örneğin kişisel profildeki bir VPN\'den. Bunu arayan uygulamalar, kendi trafikleri ondan geçmese de bir yerde VPN açık olduğunu anlayabilir.</string>
 
     <!-- Ağ sayfalarının kısa metinleri. "max N": sığan en fazla karakter. -->

@@ -79,7 +79,7 @@
     <string name="guide_step_battery">Çalışır tutun</string>
     <string name="guide_step_battery_desc">Mesajlar zamanında gelsin diye</string>
     <string name="guide_step_quarantine">Uygulamayı duvarla ayırın</string>
-    <string name="guide_step_quarantine_desc">Karantina: izinler reddedilir, internet yalnızca açıkken, çıkınca dondurulur</string>
+    <string name="guide_step_quarantine_desc">Güvenilmez uygulamalar: izinler reddedilir, internet yalnızca açıkken, çıkınca dondurulur</string>
     <string name="guide_step_quarantine_desc_short">İzin yok, internet yalnızca açıkken</string>
     <string name="guide_step_strict">Yeni uygulamalar için sıkı başlangıç</string>
     <string name="guide_step_strict_desc">Yeni uygulamalar kamera, mikrofon, konum ve kişiler reddedilmiş olarak başlar</string>
@@ -137,7 +137,7 @@
     <string name="guide_pack_ru_text">MAX, Gosuslugi veya RuStore kullanması gerekenler için. İş profilinde bu uygulamalar kişisel profilinizdeki kişileri, fotoğrafları ve uygulamaları göremez. Paket onlara kişiler ve konum iznini reddeder, MAX\'ın aramalarını ve bildirimlerini çalışır tutar, Gosuslugi ve RuStore\'u siz çıktıktan beş dakika sonra dondurur ve iş profilinde VPN olmadığını kontrol eder (kişisel VPN\'iniz iş uygulamalarına ulaşmaz). İsterseniz VK\'nın uygulama kitlerindeki analiz hizmetlerini de Shelter\'ın filtresine ekler.</string>
     <string name="guide_pack_cn">Çin</string>
     <string name="guide_pack_cn_desc">WeChat, Alipay ve dolandırıcılıkla mücadele uygulaması, verilerinize erişimsiz</string>
-    <string name="guide_pack_cn_text">WeChat, Alipay veya Ulusal Dolandırıcılıkla Mücadele Merkezi uygulamasını kullanması gerekenler için. İş profilinde bu uygulamalar kişisel profilinizdeki kişileri, fotoğrafları ve uygulamaları göremez. Paket onlara kişiler ve konum iznini reddeder, Alipay\'i kullanımdan sonra dondurur ve dolandırıcılıkla mücadele uygulamasını yüklü ama etkisiz tutar: dondurulmuş, karantinada, tüm izinleri reddedilmiş. Göstermeniz gerektiğinde Hızlı Ayarlar\'daki \"Uygulamayı 10 dk göster\" kutucuğu onu on dakikalığına aktifleştirir.</string>
+    <string name="guide_pack_cn_text">WeChat, Alipay veya Ulusal Dolandırıcılıkla Mücadele Merkezi uygulamasını kullanması gerekenler için. İş profilinde bu uygulamalar kişisel profilinizdeki kişileri, fotoğrafları ve uygulamaları göremez. Paket onlara kişiler ve konum iznini reddeder, Alipay\'i kullanımdan sonra dondurur ve dolandırıcılıkla mücadele uygulamasını yüklü ama uykuda tutar: dondurulmuş, güvenilmez sayılan, tüm izinleri reddedilmiş. Göstermeniz gerektiğinde Hızlı Ayarlar\'daki \"Uygulamayı 10 dk göster\" kutucuğu onu on dakikalığına aktifleştirir.</string>
     <string name="guide_pack_cn_tile">Dolandırıcılıkla mücadele uygulamasını Hızlı Ayarlar\'dan on dakikalığına aktifleştir</string>
     <string name="guide_pack_ir">İran</string>
     <string name="guide_pack_ir_desc">Eitaa, Bale ve Rubika, kişisel verilerinizden uzakta</string>
@@ -159,7 +159,7 @@
     <string name="guide_role_service">Çoğu izin reddedilir; çıktıktan 5 dakika sonra dondurulur</string>
     <string name="guide_role_store">Tüm izinler reddedilir; çıktıktan 5 dakika sonra dondurulur</string>
     <string name="guide_role_id">Kamera ve NFC kalır, gerisi reddedilir; çıktıktan 5 dakika sonra dondurulur</string>
-    <string name="guide_role_inert">Yüklü ama etkisiz: dondurulmuş, karantinada, tüm izinler reddedilmiş</string>
+    <string name="guide_role_inert">Yüklü ama uykuda: dondurulmuş, güvenilmez sayılır, tüm izinler reddedilmiş</string>
     <string name="guide_role_travel">Konum kalır, kişiler reddedilir; seyahat başlayana kadar uykuda</string>
 
     <string name="guide_pack_apps">Uygulamalar</string>
@@ -194,7 +194,7 @@
     </plurals>
     <string name="guide_pack_undo">Paketi geri al</string>
     <string name="guide_pack_undo_desc">İzinleri geri ver ve eskisi gibi dondur</string>
-    <string name="guide_pack_undo_confirm">Paketin uygulamaları izinlerini geri alır (onları yeniden isteyebilirler), karantinadan çıkar ve eskisi gibi dondurulur. Geri alınsın mı?</string>
+    <string name="guide_pack_undo_confirm">Paketin uygulamaları izinlerini geri alır (onları yeniden isteyebilirler), artık güvenilmez sayılmaz ve eskisi gibi dondurulur. Geri alınsın mı?</string>
     <string name="guide_pack_undo_yes">Geri al</string>
     <string name="guide_pack_undone_none">Geri alındı. Paketin uygulamalarından hiçbiri şu anda iş profilinde değil.</string>
     <plurals name="guide_pack_undone">

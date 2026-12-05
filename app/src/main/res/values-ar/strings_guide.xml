@@ -87,7 +87,7 @@
     <string name="guide_step_battery">إبقاؤه قيد التشغيل</string>
     <string name="guide_step_battery_desc">لتصل الرسائل في وقتها</string>
     <string name="guide_step_quarantine">اعزل التطبيق بجدار</string>
-    <string name="guide_step_quarantine_desc">الحجر: أذونات مرفوضة، والإنترنت فقط أثناء فتحه، والتجميد عند خروجك منه</string>
+    <string name="guide_step_quarantine_desc">التطبيقات غير الموثوقة: أذونات مرفوضة، والإنترنت فقط أثناء فتحه، والتجميد عند خروجك منه</string>
     <string name="guide_step_quarantine_desc_short">بلا أذونات، والإنترنت فقط أثناء فتحه</string>
     <string name="guide_step_strict">بداية صارمة للتطبيقات الجديدة</string>
     <string name="guide_step_strict_desc">التطبيقات الجديدة تبدأ والكاميرا والميكروفون والموقع وجهات الاتصال مرفوضة</string>
@@ -155,7 +155,7 @@
     <string name="guide_pack_cn">الصين</string>
     <string name="guide_pack_cn_desc">‏WeChat وAlipay وتطبيق مكافحة الاحتيال، دون وصول إلى بياناتك</string>
     <string name="guide_pack_cn_antifraud_app">تطبيق مكافحة الاحتيال (المركز الوطني لمكافحة الاحتيال)</string>
-    <string name="guide_pack_cn_text">لمن يحتاج إلى WeChat أو Alipay أو تطبيق المركز الوطني لمكافحة الاحتيال. في الملف الشخصي للعمل لا تستطيع رؤية جهات اتصالك أو صورك أو تطبيقاتك الشخصية. ترفض الحزمة منحها جهات الاتصال والموقع، وتجمّد Alipay بعد الاستخدام، وتُبقي تطبيق مكافحة الاحتيال مثبّتًا لكن خاملًا: مجمّدًا، وفي الحجر، وكل أذوناته مرفوضة. يلغي مربع «إظهار التطبيق لـ 10 دقائق» في الإعدادات السريعة تجميده لعشر دقائق عندما تحتاج إلى إظهاره.</string>
+    <string name="guide_pack_cn_text">لمن يحتاج إلى WeChat أو Alipay أو تطبيق المركز الوطني لمكافحة الاحتيال. في الملف الشخصي للعمل لا تستطيع رؤية جهات اتصالك أو صورك أو تطبيقاتك الشخصية. ترفض الحزمة منحها جهات الاتصال والموقع، وتجمّد Alipay بعد الاستخدام، وتُبقي تطبيق مكافحة الاحتيال مثبّتًا لكن نائمًا: مجمّدًا، ومعامَلًا كتطبيق غير موثوق، وكل أذوناته مرفوضة. يلغي مربع «إظهار التطبيق لـ 10 دقائق» في الإعدادات السريعة تجميده لعشر دقائق عندما تحتاج إلى إظهاره.</string>
     <string name="guide_pack_cn_tile">ألغِ تجميد تطبيق مكافحة الاحتيال لعشر دقائق من الإعدادات السريعة</string>
     <string name="guide_pack_ir">إيران</string>
     <string name="guide_pack_ir_desc">‏Eitaa وBale وRubika، بعيدًا عن بياناتك الشخصية</string>
@@ -177,7 +177,7 @@
     <string name="guide_role_service">معظم الأذونات مرفوضة؛ يُجمَّد بعد 5 دقائق من خروجك منه</string>
     <string name="guide_role_store">كل الأذونات مرفوضة؛ يُجمَّد بعد 5 دقائق من خروجك منه</string>
     <string name="guide_role_id">الكاميرا وNFC متاحتان، والباقي مرفوض؛ يُجمَّد بعد 5 دقائق من خروجك منه</string>
-    <string name="guide_role_inert">موجود لكن خامل: مجمّد، وفي الحجر، وكل الأذونات مرفوضة</string>
+    <string name="guide_role_inert">مثبّت لكن نائم: مجمّد، ويُعامَل كتطبيق غير موثوق، وكل الأذونات مرفوضة</string>
     <string name="guide_role_travel">الموقع متاح، وجهات الاتصال مرفوضة؛ نائم حتى تبدأ الرحلة</string>
 
     <string name="guide_pack_apps">التطبيقات</string>
@@ -220,7 +220,7 @@
     </plurals>
     <string name="guide_pack_undo">التراجع عن الحزمة</string>
     <string name="guide_pack_undo_desc">إعادة الأذونات والتجميد كما كان من قبل</string>
-    <string name="guide_pack_undo_confirm">ستستعيد تطبيقات الحزمة أذوناتها (يمكنها طلبها مجددًا)، وتخرج من الحجر، وتُجمَّد كما كانت من قبل. هل تريد التراجع؟</string>
+    <string name="guide_pack_undo_confirm">ستستعيد تطبيقات الحزمة أذوناتها (يمكنها طلبها مجددًا)، ولن تُعامَل بعد الآن كتطبيقات غير موثوقة، وتُجمَّد كما كانت من قبل. هل تريد التراجع؟</string>
     <string name="guide_pack_undo_yes">تراجع</string>
     <string name="guide_pack_undone_none">تم التراجع. لا يوجد أي من تطبيقات الحزمة في الملف الشخصي للعمل الآن.</string>
     <plurals name="guide_pack_undone">

@@ -34,6 +34,7 @@
     <string name="lockplus_locked">تم قفل الملف الشخصي للعمل</string>
     <string name="lockplus_need_own_title">يحتاج الملف الشخصي للعمل إلى قفل خاص به</string>
     <string name="lockplus_need_own_text">لا يعمل هذا إلا إذا كان للملف الشخصي للعمل قفل خاص به. مع «قفل واحد» سيطبّقه Android على شاشة قفل الهاتف بدلًا من ذلك (مثلًا: يقفل الهاتف كله). هل تريد تعيين قفل للعمل أولًا؟</string>
+    <string name="lockplus_need_own_why">ما دام الملف الشخصي للعمل يستخدم قفل الهاتف نفسه، أو لا قفل له، سيطبّق Android هذه الإعدادات على شاشة قفل الهاتف بدلًا من ذلك (مثلًا: يقفل الهاتف كله). زر «تعيين رمز PIN» في أعلى هذه الصفحة يمنح الملف الشخصي للعمل قفلًا خاصًا به.</string>
     <string name="lockplus_need_own_yes">تعيين قفل للعمل</string>
     <string name="lockplus_need_android9">يحتاج هذا إلى Android 9 أو أحدث: الإصدارات الأقدم لا تخبر التطبيقات هل للملف الشخصي للعمل قفل خاص به.</string>
     <string name="lockplus_choice_off">متوقف</string>
@@ -51,7 +52,7 @@
     <string name="lockplus_leave_access">امنح Shelter الوصول إلى بيانات الاستخدام</string>
     <string name="lockplus_leave_access_desc">مطلوب في الملف الشخصي للعمل لمعرفة متى تخرج من تطبيقاته</string>
     <string name="lockplus_leave_access_why">لقفل الملف الشخصي للعمل عند خروجك من تطبيقاته، يحتاج Shelter الموجود داخل الملف الشخصي للعمل إلى الوصول إلى بيانات الاستخدام: فهو يبيّن أي تطبيق على الشاشة. فعّله لـ Shelter (الذي يحمل شارة العمل).</string>
-    <string name="lockplus_auto_desc">«دون استخدام» هو مؤقّت Android نفسه ولا يحتاج إلى شيء آخر. «عند خروجي» يستخدم مراقب تطبيقات العمل في Shelter، الذي يعرض إشعارًا صغيرًا أثناء عمله؛ وإطفاء الشاشة يُحسب خروجًا أيضًا. شاشات Shelter نفسها لا تُحسب تطبيقات عمل.</string>
+    <string name="lockplus_auto_desc">«القفل بعد فترة دون استخدام» هو مؤقّت Android نفسه ولا يحتاج إلى شيء آخر. «القفل عند خروجي من تطبيقات العمل» يستخدم مراقب تطبيقات العمل في Shelter، الذي يعرض إشعارًا صغيرًا أثناء عمله؛ وإطفاء الشاشة يُحسب خروجًا أيضًا. شاشات Shelter نفسها لا تُحسب تطبيقات عمل.</string>
 
     <string name="lockplus_section_cold">القفل العميق</string>
     <string name="lockplus_cold_now">قفل عميق الآن</string>

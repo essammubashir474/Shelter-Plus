@@ -237,7 +237,7 @@
     <string name="trackers_next">Yang bisa Anda lakukan</string>
     <string name="trackers_next_status">Isolasi aplikasi, putus internet, blokir iklan</string>
     <string name="trackers_not_checked">Tidak bisa diperiksa: %1$s</string>
-    <string name="trackers_next_desc">Tambahkan aplikasi yang penuh pelacak ke aplikasi tak tepercaya Anda (karantina mengisolasinya), beri internet hanya saat terbuka, atau aktifkan filter iklan dan pelacak di halaman Internet dan iklan.</string>
+    <string name="trackers_next_desc">Tambahkan aplikasi yang penuh pelacak ke aplikasi tak tepercaya Anda, beri internet hanya saat terbuka, atau aktifkan filter iklan dan pelacak di halaman Internet dan iklan.</string>
 
     <string name="apk_check_not_apk">Ini bukan file aplikasi Android (APK).</string>
     <string name="apk_check_app">%1$s\n%2$s, versi %3$s</string>
@@ -675,7 +675,7 @@
 
     <!-- Help -->
     <string name="hub_tip">Tips: %1$s</string>
-    <string name="help_intro">Cara kerja Shelter Plus, dengan kata-kata sederhana.</string>
+    <string name="help_intro">Cara kerja Shelter Plus.</string>
     <string name="help_start">Memulai</string>
     <string name="help_tabs">Tiga tab</string>
     <string name="help_tabs_desc">Utama, Shelter, dan Plus</string>
@@ -943,7 +943,7 @@
     <string name="hub_lockplus">Kunci dan jeda</string>
     <string name="hub_lockplus_desc">Kunci otomatis, kunci kerja lebih kuat, jeda, kode pemulihan PIN</string>
     <string name="hub_safety">Darurat</string>
-    <string name="hub_safety_desc">Mode perbatasan, tombol panik, pemicu pencurian, kode paksaan</string>
+    <string name="hub_safety_desc">Mode perbatasan, tombol panik, pencurian dan penyitaan, kode darurat</string>
     <string name="hub_exposure">Siapa yang mengintip</string>
     <string name="hub_exposure_desc">Peringatan spyware, perisai anti-penipuan, perisai keyboard dan AI</string>
     <string name="hub_life">Bantuan praktis</string>
