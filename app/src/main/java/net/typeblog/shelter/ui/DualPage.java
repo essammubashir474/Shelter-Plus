@@ -184,9 +184,13 @@ public class DualPage extends PlusPage {
                     }
                     return true;
                 });
-        // Switched on, but Shelter may not read notifications: one tap to allow it
+        // Switched on, but Shelter may not read notifications: one tap to allow it. With a
+        // title in the normal colour (where this language has it): a row with only its pale
+        // description looked like a note.
         if (on && !access) {
-            mark(item(code, null, getString(R.string.dual_code_no_access), R.drawable.ic_p_warning, () -> {
+            String allow = ShortText.translated(requireContext(), R.string.plus_needs_notif_title)
+                    ? getString(R.string.plus_needs_notif_title) : null;
+            mark(item(code, allow, getString(R.string.dual_code_no_access), R.drawable.ic_p_warning, () -> {
                 expectReturn();
                 try {
                     startActivity(CodeRelay.accessSettings(requireContext()));

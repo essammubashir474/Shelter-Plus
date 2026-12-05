@@ -108,12 +108,14 @@ public class GuideSelfPage extends PlusPage {
                     R.drawable.ic_p_update, () -> ((SettingsActivity) requireActivity()).openPage(new UpdatesPage()));
         }
         if (haveWork) {
-            retitle(item(online, getString(R.string.guide_self_filter), work.getBoolean("filterOn")
+            androidx.preference.Preference filter = item(online, getString(R.string.guide_self_filter), work.getBoolean("filterOn")
                             ? getString(R.string.guide_self_filter_counts, work.getLong("filterForwarded"), work.getLong("filterBlocked"))
                             + "\n" + getString(R.string.guide_self_filter_how)
                             : getString(R.string.guide_self_filter_off), R.drawable.ic_p_dns,
-                    () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.NetworkFragment())),
-                    R.string.guide_self_filter_short);
+                    () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.NetworkFragment()));
+            retitle(filter, R.string.guide_self_filter_short);
+            // Shown whole: cut after three lines it ended in the middle of a sentence ("It us…")
+            filter.getExtras().putBoolean(EXTRA_KEEP, true);
         }
         item(online, R.string.guide_self_nothing_else, R.string.guide_self_nothing_else_desc,
                 R.string.guide_self_nothing_else_desc_short, R.drawable.ic_p_privacy, null);
