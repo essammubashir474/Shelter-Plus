@@ -237,7 +237,7 @@ public class WorkNotificationService extends NotificationListenerService {
     // and the history stop until Shelter is updated. Turning the component off and on again
     // makes Android bind it. Only when access is granted and the listener is not connected.
     public static void rebindIfLost(Context context) {
-        if (sConnected || !Utility.isProfileOwner(context) || !PlusCommands.hasListenerAccess(context)) return;
+        if (sConnected || !wanted(context)) return;
         ComponentName me = new ComponentName(context, WorkNotificationService.class);
         PackageManager pm = context.getPackageManager();
         try {
@@ -246,6 +246,17 @@ public class WorkNotificationService extends NotificationListenerService {
             DebugLog.d("Work notifications: the listener was not bound after the start, asked Android to bind it again");
         } catch (RuntimeException e) {
             DebugLog.e("Work notifications: could not ask Android to bind the listener again", e);
+        }
+    }
+
+    // Whether this listener can run here: work profile, access granted. Quick (BootReceiver asks
+    // before it waits for Android).
+    public static boolean wanted(Context context) {
+        try {
+            return Utility.isProfileOwner(context) && PlusCommands.hasListenerAccess(context);
+        } catch (RuntimeException e) {
+            DebugLog.e("Work notifications: could not check the listener", e);
+            return false;
         }
     }
 

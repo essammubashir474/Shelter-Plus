@@ -38,7 +38,7 @@ public class CodeRelayService extends NotificationListenerService {
     // component off and on again, makes Android bind it. Personal side only, only when the code
     // relay is on, access is granted and the listener is not connected.
     public static void rebindIfLost(Context context) {
-        if (sConnected || Utility.isProfileOwner(context) || !CodeRelay.enabled() || !CodeRelay.hasAccess(context)) return;
+        if (sConnected || !wanted(context)) return;
         ComponentName me = new ComponentName(context, CodeRelayService.class);
         try {
             NotificationListenerService.requestRebind(me);
@@ -52,6 +52,17 @@ public class CodeRelayService extends NotificationListenerService {
             DebugLog.d("Code relay: the listener was not bound after the start, asked Android to bind it again");
         } catch (RuntimeException e) {
             DebugLog.e("Code relay: could not ask Android to bind the listener again", e);
+        }
+    }
+
+    // Whether this listener has anything to do here: personal side, code relay on, access
+    // granted. Quick (BootReceiver asks before it waits for Android).
+    public static boolean wanted(Context context) {
+        try {
+            return !Utility.isProfileOwner(context) && CodeRelay.enabled() && CodeRelay.hasAccess(context);
+        } catch (RuntimeException e) {
+            DebugLog.e("Code relay: could not check the listener", e);
+            return false;
         }
     }
 
