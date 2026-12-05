@@ -39,9 +39,9 @@
     <string name="exposure_banking_none">Банківські програми ще не вибрано.</string>
 
     <!-- Перевірка видимості -->
-    <string name="exposure_check">Перевірка видимості</string>
-    <string name="exposure_check_open">Хто може зазирнути</string>
-    <string name="exposure_check_none">Жодна програма поза системою не може зазирнути з особистого профілю</string>
+    <string name="exposure_check">Швидка перевірка</string>
+    <string name="exposure_check_open">Програми, що можуть зазирнути</string>
+    <string name="exposure_check_none">Жодна стороння програма на телефоні не бачить ваших робочих програм</string>
     <plurals name="exposure_check_some">
         <item quantity="one">%d програма з особистого профілю може зазирнути. Торкніться, щоб переглянути.</item>
         <item quantity="few">%d програми з особистого профілю можуть зазирнути. Торкніться, щоб переглянути.</item>
@@ -51,30 +51,30 @@
     <string name="exposure_check_intro">Усе в особистому профілі, що може зазирнути в робочі програми, і що пропускає робочий профіль. Торкніться рядка, щоб побачити подробиці й спосіб це вимкнути.</string>
     <string name="exposure_check_personal">Програми в особистому профілі</string>
     <string name="exposure_check_work">Що пропускає робочий профіль</string>
-    <string name="exposure_check_note">Програми стеження (stalkerware) і програми для віддаленого перегляду користуються саме цими лазівками. Якщо ви не налаштовували щось самі, вимкніть це, але спершу прочитайте план безпеки, якщо хтось може це помітити.</string>
+    <string name="exposure_check_note">Шпигунські програми й програми для демонстрації екрана користуються саме цими лазівками. Якщо ви не налаштовували щось самі, вимкніть це, але спершу прочитайте план безпеки, якщо хтось може це помітити.</string>
     <string name="exposure_door_none">Немає</string>
-    <string name="exposure_door_only_system">Лише системні: %1$s</string>
+    <string name="exposure_door_only_system">Лише програми самого Android: %1$s</string>
     <string name="exposure_door_system">системна</string>
     <string name="exposure_door_no_icon">немає значка на головному екрані</string>
     <string name="exposure_door_invisible">прихована від інших програм</string>
-    <string name="exposure_door_a11y">Сервіси спеціальних можливостей</string>
+    <string name="exposure_door_a11y">Програми, що можуть керувати екраном</string>
     <string name="exposure_door_a11y_what">Вони бачать усе на екрані й можуть торкатися замість вас, зокрема в робочих програмах. Це потрібно програмам зчитування з екрана, а також шпигунським програмам і банківським троянам.</string>
     <string name="exposure_door_listeners">Доступ до сповіщень</string>
     <string name="exposure_door_listeners_what_open">Вони читають текст кожного сповіщення. Зараз вони можуть читати й робочі сповіщення.</string>
     <string name="exposure_door_listeners_what_closed">Вони читають текст кожного особистого сповіщення. Робочі сповіщення від них приховано (крім програм, яким ви це дозволили).</string>
     <string name="exposure_fix_listeners">Приховати від них робочі сповіщення</string>
     <string name="exposure_fix_listeners_desc">Особисті програми з доступом до сповіщень більше не бачать робочих сповіщень</string>
-    <string name="exposure_door_admins">Програми адміністратора пристрою</string>
+    <string name="exposure_door_admins">Програми, що керують телефоном</string>
     <string name="exposure_door_admins_what">Вони можуть блокувати телефон, бачити невдалі спроби розблокування й не давати себе видалити. Цим користується Find My Device, а також шпигунські програми.</string>
     <string name="exposure_door_keyboards">Особисті клавіатури</string>
     <string name="exposure_door_keyboards_what">Клавіатура бачить усе, що ви нею вводите. Робочі програми користуються власною клавіатурою робочого профілю.</string>
     <string name="exposure_door_remote_app">Програма для демонстрації екрана: %1$s</string>
     <string name="exposure_door_remote_desc">Дає іншій людині бачити цей телефон або керувати ним. Торкніться, щоб видалити її, якщо ви нею не користуєтеся.</string>
-    <string name="exposure_door_stalker_app">Відома програма стеження: %1$s</string>
-    <string name="exposure_stalker_advice">Ця програма є в загальнодоступному списку програм стеження (stalkerware). Можливо, хтось стежить за цим телефоном через неї.\n\nЇї видалення може попередити того, хто її встановив. Якщо вам може загрожувати небезпека, спершу поговоріть зі службою підтримки, а доти тримайте приватне в робочому профілі.</string>
+    <string name="exposure_door_stalker_app">Відома шпигунська програма: %1$s</string>
+    <string name="exposure_stalker_advice">Ця програма є в загальнодоступному списку шпигунських програм. Можливо, хтось стежить за цим телефоном через неї.\n\nЇї видалення може попередити того, хто її встановив. Якщо вам може загрожувати небезпека, спершу поговоріть зі службою підтримки, а доти тримайте приватне в робочому профілі.</string>
     <string name="exposure_personal_kb">Ваша особиста клавіатура</string>
     <string name="exposure_screen_block">Демонстрація екрана бачить чорне замість робочих програм</string>
-    <string name="exposure_screen_block_desc">Демонстрація екрана, запис і знімки екрана не можуть захопити робочі програми.</string>
+    <string name="exposure_screen_block_desc">Демонстрація екрана, запис і знімки екрана не можуть захопити робочі програми</string>
     <string name="exposure_widgets">Робочі віджети на особистому головному екрані</string>
     <string name="exposure_widgets_some">Дозволено для: %1$s</string>
     <string name="exposure_calendar">Робочий календар в особистих програмах</string>
@@ -84,31 +84,31 @@
     <string name="exposure_calendar_hide_desc">Жодна особиста програма не зможе показувати події робочого календаря.</string>
     <string name="exposure_contacts_state">Пошук з особистих програм: %1$s. Імена під час вхідних дзвінків: %2$s. Доступ для авто: %3$s.</string>
     <string name="exposure_connected">Пов\'язані робочі й особисті програми</string>
-    <string name="exposure_connected_none">Жодна програма не може з\'єднуватися між профілями</string>
+    <string name="exposure_connected_none">Жодна програма не з\'єднує робочий і особистий профілі</string>
 
     <!-- Попередження про шпигунські програми й віддалений доступ -->
-    <string name="exposure_alert">Попередження про шпигунські програми й віддалений доступ</string>
+    <string name="exposure_alert">Попередження про шпигунські програми</string>
     <string name="exposure_alert_switch">Попереджати мене</string>
-    <string name="exposure_alert_switch_desc">Повідомляє, коли програма отримує спеціальні можливості, доступ до сповіщень, права адміністратора пристрою чи стає клавіатурою, а також коли встановлено програму для демонстрації екрана або відому програму стеження.</string>
+    <string name="exposure_alert_switch_desc">Повідомляє, коли програма отримує спеціальні можливості, доступ до сповіщень, права адміністратора пристрою чи стає клавіатурою, а також коли встановлено програму для демонстрації екрана або відому шпигунську програму.</string>
     <string name="exposure_check_now">Перевірити зараз</string>
     <string name="exposure_last_check">Остання перевірка: %1$s</string>
     <string name="exposure_never_checked">Ще не перевірено</string>
     <string name="exposure_checking">Перевірка…</string>
     <string name="exposure_nothing_new">Нічого нового від останньої перевірки.</string>
     <string name="exposure_new_found">Нове від останньої перевірки: %1$s. Подробиці в розділі «Хто може зазирнути».</string>
-    <string name="exposure_stalker">Звіряти зі списком програм стеження</string>
-    <string name="exposure_stalker_desc">Порівнює ваші програми із загальнодоступним списком програм стеження (завантажується з github.com)</string>
+    <string name="exposure_stalker">Шукати відомі шпигунські програми</string>
+    <string name="exposure_stalker_desc">Порівнює ваші програми із загальнодоступним списком шпигунських програм (завантажується з github.com)</string>
     <string name="exposure_stalker_updated">Завантажено %2$s, записів: %1$d. Торкніться, щоб завантажити знову й перевірити.</string>
     <string name="exposure_stalker_confirm">Shelter завантажує загальнодоступний список асоціації Echap із github.com і порівнює його з програмами на цьому телефоні за назвою та сертифікатом підпису. Нічого про ваш телефон не надсилається. Список зберігається, тож попередження зможе користуватися ним і пізніше, без виходу в інтернет.</string>
     <string name="exposure_stalker_go">Завантажити й перевірити</string>
     <string name="exposure_stalker_running">Завантаження списку й перевірка ваших програм…</string>
-    <string name="exposure_stalker_clean">Жодної з ваших програм немає в списку програм стеження. Порівняно записів: %1$d.</string>
-    <string name="exposure_stalker_found">У списку програм стеження: %1$s.\n\nВидалення може попередити того, хто встановив програму. Якщо вам може загрожувати небезпека, спершу поговоріть зі службою підтримки.</string>
+    <string name="exposure_stalker_clean">Жодної з ваших програм немає у списку шпигунських програм. Порівняно записів: %1$d.</string>
+    <string name="exposure_stalker_found">У списку шпигунських програм: %1$s.\n\nВидалення може попередити того, хто встановив програму. Якщо вам може загрожувати небезпека, спершу поговоріть зі службою підтримки.</string>
     <string name="exposure_list_failed">Не вдалося завантажити список: %1$s</string>
     <string name="exposure_events">Повідомляти програмам автоматизації, що знайдено</string>
-    <string name="exposure_events_desc">Програми автоматизації, як-от MacroDroid, отримують подію з назвою кожної нової знахідки, а на запит — і назви знайдених програм стеження. Якщо вимкнено, вони дізнаються лише кількість знахідок.</string>
+    <string name="exposure_events_desc">Програми на кшталт MacroDroid отримують назву кожної знайденої програми, а на запит — і назви відомих шпигунських програм. Якщо вимкнено, вони отримують лише кількість.</string>
     <string name="exposure_events_confirm">Події автоматизації — це повідомлення, які може отримати будь-яка програма на цьому телефоні, зокрема шпигунська. Коли це ввімкнено, знайдена програма може дізнатися, що Shelter її знайшов, і попередити того, хто її встановив.\n\nВмикайте це, лише якщо автоматизація має реагувати на назву знахідки.</string>
-    <string name="exposure_alert_note">Попередження — це сповіщення: їх може побачити будь-хто, у кого в руках ваш телефон. Програми зі списку програм стеження перевіряються лише після того, як ви хоч раз завантажите список.</string>
+    <string name="exposure_alert_note">Попередження приходять як сповіщення, тож їх може побачити будь-хто, у кого в руках ваш телефон. Shelter може шукати програми зі списку шпигунських лише після того, як ви хоч раз завантажите список.</string>
     <string name="exposure_alert_channel">Попередження безпеки</string>
     <string name="exposure_alert_open">Відкрити Shelter</string>
     <string name="exposure_alert_a11y_title">%1$s тепер може бачити ваш екран і керувати ним</string>
@@ -121,8 +121,8 @@
     <string name="exposure_alert_ime_text">Клавіатура бачить усе, що ви нею вводите. Якщо ви її не додавали, вимкніть її в налаштуваннях клавіатури.</string>
     <string name="exposure_alert_remote_title">Встановлено програму для демонстрації екрана: %1$s</string>
     <string name="exposure_alert_remote_text">Програми віддаленого доступу дають іншій людині бачити цей телефон або керувати ним. Жодному банку чи службі підтримки це не потрібно; про це просять шахраї. Якщо хтось по телефону сказав вам її встановити, покладіть слухавку й видаліть її.</string>
-    <string name="exposure_alert_stalker_title">%1$s — відома програма стеження</string>
-    <string name="exposure_alert_stalker_text">Вона є в загальнодоступному списку програм стеження як %1$s. Її видалення може попередити того, хто її встановив: якщо вам може загрожувати небезпека, спершу поговоріть зі службою підтримки.</string>
+    <string name="exposure_alert_stalker_title">%1$s — відома шпигунська програма</string>
+    <string name="exposure_alert_stalker_text">Вона є в загальнодоступному списку шпигунських програм як %1$s. Її видалення може попередити того, хто її встановив: якщо вам може загрожувати небезпека, спершу поговоріть зі службою підтримки.</string>
     <string name="exposure_alert_hidden">У неї немає значка на головному екрані: так ховаються шпигунські програми.</string>
 
     <!-- Контроль клавіатур -->
@@ -243,15 +243,15 @@
     <string name="exposure_plan_todo">Зробити</string>
     <string name="exposure_plan_mark_done">Позначити як готове</string>
     <string name="exposure_plan_mark_todo">Ще не готово</string>
-    <string name="exposure_plan_lock">Заблокуйте</string>
-    <string name="exposure_plan_own_lock">Окремий PIN-код</string>
-    <string name="exposure_plan_own_lock_why">Робочий профіль має власне блокування, відмінне від блокування телефона, тож знати PIN-код телефона недостатньо</string>
+    <string name="exposure_plan_lock">Заблокуйте робочі програми</string>
+    <string name="exposure_plan_own_lock">Окремий робочий PIN-код</string>
+    <string name="exposure_plan_own_lock_why">Робочі програми мають власний PIN-код, тож знати PIN-код телефона недостатньо</string>
     <string name="exposure_plan_lockscreen">Нічого на заблокованому екрані</string>
     <string name="exposure_plan_lockscreen_why">Поки телефон заблоковано, робочі сповіщення не показують свого тексту</string>
     <string name="exposure_plan_listeners">Ніхто не читає сповіщення</string>
     <string name="exposure_plan_listeners_why">Особисті програми з доступом до сповіщень не можуть читати робочі сповіщення</string>
     <string name="exposure_plan_hide">Швидко сховати</string>
-    <string name="exposure_plan_hide_why">Ви знаєте, як швидко прибрати профіль з очей</string>
+    <string name="exposure_plan_hide_why">Ви знаєте, як швидко сховати робочі програми</string>
     <string name="exposure_plan_hide_how">Виберіть один спосіб і спробуйте його зараз: плитка «Робочі додатки» у швидких налаштуваннях призупиняє весь профіль; струшування заморожує робочі програми; маскування під калькулятор ховає сам Shelter.</string>
     <string name="exposure_plan_hide_open">Маскування й струшування</string>
     <string name="exposure_plan_watch">Хто стежить</string>
@@ -268,10 +268,10 @@
     <string name="exposure_plan_location_how">Перевірте, хто може бачити, де ви: передавання місцезнаходження в Google Maps, Find My Device чи інших сімейних програмах і програмах відстеження, а також спільні акаунти, що зберігають історію місцезнаходжень. Вимкнення цього можуть помітити; вирішуйте з огляду на свій план.</string>
     <string name="exposure_plan_accounts_title">Акаунти</string>
     <string name="exposure_plan_accounts">Нові акаунти</string>
-    <string name="exposure_plan_accounts_why">Профіль користується акаунтами, про які знаєте лише ви</string>
+    <string name="exposure_plan_accounts_why">Робочі програми користуються акаунтами, про які знаєте лише ви</string>
     <string name="exposure_plan_accounts_how">Створіть новий акаунт електронної пошти з паролем, якого ніхто інший не знає, і додайте його лише в робочому профілі. Користуйтеся ним для тамтешніх програм і ввімкніть двоетапний вхід із чимось, що є лише у вас.</string>
     <string name="exposure_plan_cloud">Без спільної хмари</string>
-    <string name="exposure_plan_cloud_why">Фото, повідомлення й резервні копії профілю не потрапляють у спільний акаунт</string>
+    <string name="exposure_plan_cloud_why">Фото, повідомлення й резервні копії робочих програм не потрапляють у спільний акаунт</string>
     <string name="exposure_plan_cloud_how">Не входьте в профілі в спільний сімейний чи партнерський акаунт і не зберігайте резервні копії робочих програм в акаунті, який може відкрити хтось інший. Shelter тримає резервне копіювання Android для робочого профілю вимкненим, доки ви його не ввімкнете.</string>
     <string name="exposure_plan_help">Допомога</string>
     <string name="exposure_plan_support">Поговоріть із тим, хто може допомогти</string>
@@ -283,7 +283,7 @@
     <!-- Паролі й ключі доступу -->
     <string name="exposure_pw">Паролі й ключі доступу</string>
     <string name="exposure_pw_autofill">Менеджери паролів можуть заповнювати поля в робочих програмах</string>
-    <string name="exposure_pw_autofill_desc">Вимкніть, щоб повністю прибрати автозаповнення з робочого профілю.</string>
+    <string name="exposure_pw_autofill_desc">Вимкніть, щоб повністю прибрати автозаповнення з робочого профілю</string>
     <string name="exposure_pw_passkeys">Постачальники ключів доступу й паролів</string>
     <string name="exposure_pw_any">У робочому профілі можна користуватися будь-яким постачальником</string>
     <string name="exposure_pw_only">Лише %1$s і вбудований у телефон</string>
@@ -310,9 +310,9 @@
     <string name="exposure_contacts_search">Особисті програми можуть шукати робочі контакти</string>
     <string name="exposure_contacts_search_desc">Програми для дзвінків і повідомлень в особистому профілі можуть знаходити контакти, збережені в робочому профілі.</string>
     <string name="exposure_contacts_callerid">Показувати робочі імена під час вхідних дзвінків</string>
-    <string name="exposure_contacts_callerid_desc">Дзвінки показують імена, збережені лише в робочому профілі.</string>
+    <string name="exposure_contacts_callerid_desc">Дзвінки показують імена, збережені лише в робочому профілі</string>
     <string name="exposure_contacts_car">Ділитися робочими контактами з авто</string>
-    <string name="exposure_contacts_car_desc">Автомобільні системи та інші пристрої Bluetooth можуть читати робочі контакти.</string>
+    <string name="exposure_contacts_car_desc">Автомобільні системи та інші пристрої Bluetooth можуть читати робочі контакти</string>
     <string name="exposure_contacts_apps">Винятки для окремих програм</string>
     <string name="exposure_contacts_search_apps">Програми, яким пошук дозволено попри все</string>
     <string name="exposure_contacts_search_apps_desc">Поки пошук вимкнено, ці особисті програми все одно можуть шукати робочі контакти</string>
@@ -361,28 +361,28 @@
         <item quantity="other">%d програми з особистого профілю можуть зазирнути</item>
     </plurals>
     <string name="exposure_alert_switch_desc_short">Попереджає про нові лазівки й шпигунські програми</string>
-    <string name="exposure_stalker_short">Перевірка на програми стеження</string>
-    <string name="exposure_stalker_desc_short">Порівнює ваші програми із загальнодоступним списком програм стеження</string>
+    <string name="exposure_stalker_short">Пошук шпигунських програм</string>
+    <string name="exposure_stalker_desc_short">Порівнює ваші програми з відкритим списком шпигунських програм</string>
     <plurals name="exposure_stalker_updated_short">
         <item quantity="one">Список завантажено %2$s · %1$d запис</item>
         <item quantity="few">Список завантажено %2$s · %1$d записи</item>
         <item quantity="many">Список завантажено %2$s · %1$d записів</item>
         <item quantity="other">Список завантажено %2$s · %1$d запису</item>
     </plurals>
-    <string name="exposure_events_short">Назви знахідок для автоматизації</string>
-    <string name="exposure_events_desc_short">Автоматизація отримує назву кожної знахідки. Вимкнено: лише кількість.</string>
+    <string name="exposure_events_short">Передавати назви знахідок</string>
+    <string name="exposure_events_desc_short">MacroDroid і подібні отримують назви. Вимкнено: лише кількість</string>
     <string name="exposure_scam_switch_desc_short">Ховає робочі програми від демонстрації екрана, блокує ризикові APK</string>
     <string name="exposure_banking_freeze_desc_short">Коли хтось квапить відкрити банк і стежить за вашим екраном</string>
     <string name="exposure_kb_guard_desc_short">У робочих програмах — лише вибрані вами клавіатури</string>
-    <string name="exposure_a11y_lock_desc_short">Жодного нового сервісу спецможливостей на всьому телефоні</string>
+    <string name="exposure_a11y_lock_desc_short">Жодна нова програма не зможе керувати екраном</string>
     <string name="exposure_ai_capture_short">Розумні функції не читають екран</string>
     <string name="exposure_ai_functions_short">Робочі програми без ШІ-агентів</string>
     <string name="exposure_ai_assist_desc_short">Circle to Search і асистенти не можуть читати робочі програми</string>
-    <string name="exposure_ai_capture_desc_short">Вбудований ШІ Android нічого не отримує від робочих програм</string>
+    <string name="exposure_ai_capture_desc_short">Вбудований ШІ Android не може читати робочі програми</string>
     <string name="exposure_ai_suggestions_desc_short">Без підказок на основі того, що показують робочі програми</string>
     <string name="exposure_ai_notif_stream_desc_short">Робочі сповіщення не потрапляють на пов\'язаний ноутбук</string>
     <string name="exposure_ai_app_stream_desc_short">Робочі програми не відкриваються на пов\'язаному ноутбуці</string>
-    <string name="exposure_ai_functions_desc_short">Особисті ШІ-агенти не мають доступу до дій робочих програм</string>
+    <string name="exposure_ai_functions_desc_short">Особисті ШІ-помічники не можуть користуватися робочими програмами</string>
     <string name="exposure_disguise_access_desc_short">Потрібен, щоб замінювати ці сповіщення нейтральними</string>
     <string name="exposure_disguise_post_short">Дозвольте сповіщення Shelter</string>
     <string name="exposure_disguise_post_desc_short">Потрібно, щоб показувати нейтральні копії</string>
@@ -395,8 +395,8 @@
     <string name="exposure_contacts_search_short">Пошук робочих контактів</string>
     <string name="exposure_contacts_search_desc_short">Особисті програми дзвінків і повідомлень знаходять робочі контакти</string>
     <string name="exposure_contacts_callerid_short">Робочі імена під час дзвінків</string>
-    <string name="exposure_contacts_search_apps_desc_short">Особисті програми, яким пошук дозволено, навіть коли його вимкнено</string>
-    <string name="exposure_contacts_callerid_apps_desc_short">Особисті програми, що показують імена, навіть коли це вимкнено</string>
+    <string name="exposure_contacts_search_apps_desc_short">Особисті програми, які все одно знаходять робочі контакти</string>
+    <string name="exposure_contacts_callerid_apps_desc_short">Особисті програми, які все одно показують робочі імена</string>
 
     <!-- Хто може зазирнути: повний список -->
     <string name="exposure_check_lead">Програми, які можуть зазирнути у ваші робочі програми, і як закрити кожну лазівку.</string>
@@ -404,7 +404,7 @@
     <string name="exposure_fix_listeners_desc_short">Особисті програми більше не можуть читати робочі сповіщення</string>
     <string name="exposure_screen_block_short">Не знімати екран робочих програм</string>
     <string name="exposure_widgets_short">Робочі віджети на екрані</string>
-    <string name="exposure_contacts_state_short">Пошук: %1$s · Імена в дзвінках: %2$s · Авто: %3$s</string>
+    <string name="exposure_contacts_state_short">Видно особистим: %1$s · Імена в дзвінках: %2$s · В авто: %3$s</string>
     <string name="exposure_door_remote_desc_short">Дає іншій людині бачити цей телефон або керувати ним</string>
 
     <!-- Перевірка витоків -->

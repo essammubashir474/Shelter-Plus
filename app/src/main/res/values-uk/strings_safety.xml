@@ -19,7 +19,7 @@
     </plurals>
     <string name="safety_hero_back">Повернути</string>
     <string name="safety_hero_end">Завершити</string>
-    <string name="safety_hero_hide">Сховати зараз</string>
+    <string name="safety_hero_hide">Сховати, заблокувати</string>
     <string name="safety_on_since">Увімкнено з %1$s</string>
     <string name="safety_status_deletes">Видаляє робочий профіль</string>
     <string name="safety_off">Вимкнено</string>
@@ -48,7 +48,7 @@
     <string name="safety_apps_title">Програми, які ховати в разі небезпеки</string>
     <string name="safety_apps_all">Усі ваші робочі програми</string>
     <string name="safety_apps_choose">Лише вибрані мною програми</string>
-    <string name="safety_apps_desc">Режим кордону, тривожна кнопка, тригери крадіжки, код примусу й режим ремонту заморожують ці програми. Заморожені програми зникають із меню програм і не можуть працювати, доки їх не розморозять. Клавіатура, якою ви набираєте текст, ніколи не заморожується.</string>
+    <string name="safety_apps_desc">Режим кордону, тривожна кнопка, тригери крадіжки, екстрений код і режим ремонту заморожують ці програми. Заморожені програми зникають із меню програм і не можуть працювати, доки їх не розморозять. Клавіатура, якою ви набираєте текст, ніколи не заморожується.</string>
 
     <!-- Режим кордону й протесту -->
     <string name="safety_border">Режим кордону й протесту</string>
@@ -66,7 +66,7 @@
 
     <!-- Тривожна кнопка -->
     <string name="safety_panic">Тривожна кнопка</string>
-    <string name="safety_panic_now">Сховати програми й заблокувати зараз</string>
+    <string name="safety_panic_now">Сховати, заблокувати</string>
     <string name="safety_panic_now_desc">Те саме, що й тривожний сигнал від іншої програми</string>
     <string name="safety_panic_now_desc_short">Заморожує ваш екстрений список і блокує робочі програми</string>
     <string name="safety_panic_now_confirm">Заморозити програми з вашого екстреного списку й заблокувати робочі програми? Повернути їх можна на цій сторінці.</string>
@@ -95,7 +95,7 @@
     <string name="safety_wipe_title">Видалити робочий профіль?</string>
     <string name="safety_wipe_yes">Так, видалити все</string>
     <string name="safety_wipe_panic_confirm">Коли підключена тривожна програма надішле сигнал, робочий профіль з усім, що в ньому є (програми, їхні дані, фото й файли), буде одразу видалено без додаткових запитань. Це не можна скасувати.</string>
-    <string name="safety_wipe_duress_confirm">Коли буде введено код примусу, робочий профіль з усім, що в ньому є (програми, їхні дані, фото й файли), буде одразу видалено без додаткових запитань. Це не можна скасувати.</string>
+    <string name="safety_wipe_duress_confirm">Коли буде введено екстрений код, робочий профіль з усім, що в ньому є (програми, їхні дані, фото й файли), буде одразу видалено без додаткових запитань. Це не можна скасувати.</string>
 
     <!-- Крадіжка й вилучення -->
     <string name="safety_theft">Крадіжка й вилучення</string>
@@ -114,7 +114,7 @@
     <string name="safety_reason_usb">підключено комп\'ютер, поки телефон був заблокований</string>
     <string name="safety_reason_unlocks">забагато невдалих розблокувань</string>
     <string name="safety_reason_deadman">кілька днів без розблокування</string>
-    <string name="safety_reason_duress">код примусу</string>
+    <string name="safety_reason_duress">екстрений код</string>
     <string name="safety_reason_panic">тривожна кнопка</string>
     <string name="safety_reason_panicapp">сигнал тривожної програми</string>
     <string name="safety_reaction_notice_title">Shelter сховав ваші робочі програми</string>
@@ -137,28 +137,28 @@
     <string name="safety_intruder_notice_work">Невдалих спроб розблокування: %1$d, остання — %2$s. Див. Shelter Plus, «Надзвичайні ситуації».</string>
     <string name="safety_intruder_notice_main">Невдалих спроб відкрити Shelter: %1$d, остання — %2$s.</string>
 
-    <!-- Код примусу -->
-    <string name="safety_duress">Код примусу</string>
+    <!-- Екстрений код -->
+    <string name="safety_duress">Екстрений код</string>
     <string name="safety_duress_calc_first">Спершу налаштуйте маскування під калькулятор</string>
     <string name="safety_duress_calc_first_short">Спершу налаштуйте калькулятор</string>
-    <string name="safety_duress_calc_first_desc">Код примусу працює в калькуляторі («Вигляд і стиль», «Маскування»)</string>
-    <string name="safety_duress_code">Код примусу</string>
+    <string name="safety_duress_calc_first_desc">Екстрений код працює в калькуляторі («Вигляд і стиль», «Маскування»)</string>
+    <string name="safety_duress_code">Екстрений код</string>
     <string name="safety_duress_code_set">Задано. Торкніться, щоб змінити чи видалити.</string>
     <string name="safety_duress_code_set_short">Задано</string>
     <string name="safety_duress_code_unset">Не задано</string>
     <string name="safety_duress_change">Змінити</string>
     <string name="safety_duress_remove">Видалити</string>
-    <string name="safety_duress_remove_title">Видалити код примусу?</string>
+    <string name="safety_duress_remove_title">Видалити екстрений код?</string>
     <string name="safety_duress_remove_text">Якщо ввести його в калькуляторі, програми більше не ховатимуться.</string>
     <string name="safety_duress_status_calc">Потрібне маскування під калькулятор</string>
     <string name="safety_duress_link">Маскування під калькулятор</string>
-    <string name="safety_duress_link_desc">Тут налаштовується калькулятор і його справжній код</string>
+    <string name="safety_duress_link_desc">Налаштуйте калькулятор і його справжній код</string>
     <string name="safety_duress_hint">Від 3 до 15 цифр, не справжній код</string>
     <string name="safety_duress_does">Коли його введено</string>
-    <string name="safety_duress_desc">Якщо вас змусять відкрити калькулятор, введіть код примусу і «=» замість справжнього. Калькулятор просто покаже число, а у фоні програми буде сховано, а робочий профіль — заблоковано (або видалено, якщо ви так вибрали). Коли робочий профіль має спільне блокування з телефоном, його блокування вимкнуло б увесь екран, тому натомість він заблокується наступного разу, коли вимкнеться екран. Це працює лише в калькуляторі Shelter: власний екран блокування телефона ніколи не повідомляє програмам, що на ньому ввели.</string>
+    <string name="safety_duress_desc">Якщо вас змусять відкрити калькулятор, введіть екстрений код і «=» замість справжнього. Калькулятор просто покаже число, а у фоні програми буде сховано, а робочий профіль — заблоковано (або видалено, якщо ви так вибрали). Коли робочий профіль має спільне блокування з телефоном, його блокування вимкнуло б увесь екран, тому натомість він заблокується наступного разу, коли вимкнеться екран. Це працює лише в калькуляторі Shelter: власний екран блокування телефона ніколи не повідомляє програмам, що на ньому ввели.</string>
     <string name="safety_duress_needs_calculator">Спершу задайте власний код калькулятора (Shelter Plus, «Вигляд і стиль», «Маскування»).</string>
-    <string name="safety_duress_short">Код примусу має містити від 3 до 15 цифр.</string>
-    <string name="safety_duress_same">Код примусу має відрізнятися від коду калькулятора.</string>
+    <string name="safety_duress_short">Екстрений код має містити від 3 до 15 цифр.</string>
+    <string name="safety_duress_same">Екстрений код має відрізнятися від коду калькулятора.</string>
 
     <!-- Режим ремонту -->
     <string name="safety_repair">Режим ремонту</string>
@@ -229,7 +229,7 @@
     <string name="safety_travel_saved">Копію збережено</string>
     <string name="safety_travel_delete_profile">Видалити робочий профіль</string>
     <string name="safety_travel_delete_profile_desc">Відкриває власне двокрокове видалення Shelter, яке спершу пропонує скопіювати файли</string>
-    <string name="safety_travel_delete_profile_desc_short">Видалення Shelter, яке спершу пропонує скопіювати файли</string>
+    <string name="safety_travel_delete_profile_desc_short">Видаляє всі робочі програми. Спершу можна скопіювати файли</string>
     <string name="safety_travel_unpack">Відновити після подорожі</string>
     <string name="safety_travel_unpack_desc">Коли робочий профіль знову створено: програми, налаштування й список акаунтів, у які треба ввійти</string>
     <string name="safety_travel_unpack_desc_short">Програми, налаштування і список акаунтів, у які треба знову ввійти</string>
@@ -256,7 +256,7 @@
 
     <!-- Якщо я кілька днів не розблоковую -->
     <string name="safety_deadman">Якщо я кілька днів не розблоковую</string>
-    <string name="safety_deadman_days">Якщо телефон не розблоковують протягом</string>
+    <string name="safety_deadman_days">Днів без розблокування</string>
     <string name="safety_deadman_then">Тоді</string>
     <string name="safety_deadman_desc">Розблокування телефона або відкриття цієї сторінки скидає відлік. Shelter попереджає за день і діє, лише коли попередження провисіло пів дня. Потрібен фоновий помічник Shelter у робочому профілі. Після перезапуску робочий профіль залишається зашифрованим, доки його не розблокують, тож тим часом він у безпеці.</string>
     <string name="safety_deadman_warning_title">Скоро розблокуйте телефон</string>
@@ -264,9 +264,47 @@
     <string name="safety_deadman_warning_wipe">Ваш телефон давно не розблоковували. Розблокуйте його протягом доби, інакше Shelter видалить робочий профіль (так налаштовано на сторінці «Надзвичайні ситуації» в Shelter).</string>
 
     <!-- Назва, показана як керівник -->
-    <string name="safety_cover">Назва, показана як керівник</string>
-    <string name="safety_cover_name">Назва організації</string>
+    <string name="safety_cover">Назва компанії</string>
+    <string name="safety_cover_name">Назва компанії, яку показує Android</string>
     <string name="safety_cover_none">Немає</string>
     <string name="safety_cover_hint">Наприклад: Northwind Logistics</string>
     <string name="safety_cover_desc">Android показує цю назву як керівника робочого профілю («керується …» у налаштуваннях), тож профіль виглядає як звичайний робочий профіль. Залиште порожнім, щоб прибрати її.</string>
+
+    <!-- Shelter Plus: нові тексти -->
+    <plurals name="safety_hidden_back_desc_n">
+        <item quantity="one">Знову розморожує %1$d програму</item>
+        <item quantity="few">Знову розморожує %1$d програми</item>
+        <item quantity="many">Знову розморожує %1$d програм</item>
+        <item quantity="other">Знову розморожує %1$d програми</item>
+    </plurals>
+    <plurals name="safety_wipe_deadman_confirm_n">
+        <item quantity="one">Якщо телефон не розблоковувати %1$d день, робочий профіль з усім, що в ньому є, буде видалено. Shelter попередить за день. Це не можна скасувати.</item>
+        <item quantity="few">Якщо телефон не розблоковувати %1$d дні, робочий профіль з усім, що в ньому є, буде видалено. Shelter попередить за день. Це не можна скасувати.</item>
+        <item quantity="many">Якщо телефон не розблоковувати %1$d днів, робочий профіль з усім, що в ньому є, буде видалено. Shelter попередить за день. Це не можна скасувати.</item>
+        <item quantity="other">Якщо телефон не розблоковувати %1$d дня, робочий профіль з усім, що в ньому є, буде видалено. Shelter попередить за день. Це не можна скасувати.</item>
+    </plurals>
+    <plurals name="safety_theft_after_tries">
+        <item quantity="one">Після %1$d невдалої спроби</item>
+        <item quantity="few">Після %1$d невдалих спроб</item>
+        <item quantity="many">Після %1$d невдалих спроб</item>
+        <item quantity="other">Після %1$d невдалої спроби</item>
+    </plurals>
+    <plurals name="safety_reaction_notice_text_n">
+        <item quantity="one">Спрацювало: %1$s (%2$s). Заморожено програм: %3$d, робочий профіль заблоковано. Повернути їх можна в Shelter Plus, «Надзвичайні ситуації».</item>
+        <item quantity="few">Спрацювало: %1$s (%2$s). Заморожено програм: %3$d, робочий профіль заблоковано. Повернути їх можна в Shelter Plus, «Надзвичайні ситуації».</item>
+        <item quantity="many">Спрацювало: %1$s (%2$s). Заморожено програм: %3$d, робочий профіль заблоковано. Повернути їх можна в Shelter Plus, «Надзвичайні ситуації».</item>
+        <item quantity="other">Спрацювало: %1$s (%2$s). Заморожено програм: %3$d, робочий профіль заблоковано. Повернути їх можна в Shelter Plus, «Надзвичайні ситуації».</item>
+    </plurals>
+    <plurals name="safety_intruder_times_n">
+        <item quantity="one">(%1$d раз)</item>
+        <item quantity="few">(%1$d рази)</item>
+        <item quantity="many">(%1$d разів)</item>
+        <item quantity="other">(%1$d разу)</item>
+    </plurals>
+    <plurals name="safety_travel_packed_done_n">
+        <item quantity="one">Спаковано програм: %1$d, а також налаштування Shelter.\n\nДалі: скопіюйте потрібні файли, потім видаліть робочий профіль.</item>
+        <item quantity="few">Спаковано програм: %1$d, а також налаштування Shelter.\n\nДалі: скопіюйте потрібні файли, потім видаліть робочий профіль.</item>
+        <item quantity="many">Спаковано програм: %1$d, а також налаштування Shelter.\n\nДалі: скопіюйте потрібні файли, потім видаліть робочий профіль.</item>
+        <item quantity="other">Спаковано програм: %1$d, а також налаштування Shelter.\n\nДалі: скопіюйте потрібні файли, потім видаліть робочий профіль.</item>
+    </plurals>
 </resources>

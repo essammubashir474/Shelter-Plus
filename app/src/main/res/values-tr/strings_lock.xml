@@ -28,7 +28,8 @@
     <string name="lockplus_keep_separate">İş kilidini her zaman ayrı tut</string>
     <string name="lockplus_keep_separate_desc">İş profili, telefonla \"tek kilit\" kullanımına geri döndürülemez. Otomatik kilit veya daha güçlü bir kilit kullandığınızda kendiliğinden açılır, çünkü aksi halde Android bunları telefonun kilidine de uygular.</string>
     <string name="lockplus_keep_separate_desc_short">İş uygulamaları telefonun kilidine geri dönemez</string>
-    <string name="lockplus_lock_now">İş profilini şimdi kilitle</string>
+    <string name="lockplus_lock_now">İş uygulamalarını şimdi kilitle</string>
+    <string name="lockplus_lock_now_needs_pin">Önce bir iş PIN\'i gerekir</string>
     <string name="lockplus_lock_now_desc">İş uygulamaları iş PIN\'ini yeniden ister. Telefonun kilidi açık kalır.</string>
     <string name="lockplus_locked">İş profili kilitlendi</string>
     <string name="lockplus_need_own_title">İş profilinin ayrı bir kilidi olmalı</string>
@@ -84,7 +85,7 @@
     <string name="lockplus_strength_too_weak">İş PIN\'iniz bundan daha zayıf. \"Ayrı iş kilidi\" ile değiştirin.</string>
     <string name="lockplus_strength_change_now">Şu anki iş PIN\'iniz bundan daha zayıf. Android yeni bir PIN\'i yalnızca PIN değiştirilirken ister. Şimdi değiştirilsin mi?</string>
     <string name="lockplus_strength_change_yes">Değiştir</string>
-    <string name="lockplus_pin_hours">PIN en az şu sıklıkla istensin…</string>
+    <string name="lockplus_pin_hours">İş PIN\'i ne sıklıkla istensin</string>
     <string name="lockplus_pin_hours_default">72 saat (Android\'in varsayılanı)</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="one">%1$d saatte bir, parmak izi veya yüz kullanılsa bile</item>
@@ -99,14 +100,15 @@
     <string name="lockplus_shizuku_off_desc_short">Shizuku uygulamasından başlatıp geri dönün</string>
     <string name="lockplus_shizuku_allow">Shelter\'ın Shizuku\'yu kullanmasına izin ver</string>
     <string name="lockplus_shizuku_allow_desc">Shizuku size bir kez sorar</string>
-    <string name="lockplus_pause_now">İş profilini şimdi duraklat</string>
+    <string name="lockplus_pause_now">İş uygulamalarını şimdi duraklat</string>
     <string name="lockplus_pause_now_desc">Sistemin \"İş uygulamaları\" anahtarı gibi: iş uygulamaları durur ve bildirim göndermez</string>
     <string name="lockplus_pause_now_desc_short">İş uygulamaları durur ve bildirim göndermez</string>
     <string name="lockplus_pause_confirm">İş profili yeniden açılana kadar iş uygulamaları durur ve hiçbir şey göndermez; ayrı bir kilidi varsa, iş PIN\'i yazılana kadar dosyaları mühürlü kalır. Shelter kapanır, çünkü iş profili duraklatılmışken ona ulaşamaz.</string>
     <string name="lockplus_pause_yes">Duraklat</string>
-    <string name="lockplus_pause_at">Her gün şu saatte duraklat</string>
-    <string name="lockplus_resume_at">Her gün şu saatte yeniden aç</string>
-    <string name="lockplus_daily_at">Her gün %1$s saatinde</string>
+    <string name="lockplus_pause_at">Her gün duraklat</string>
+    <string name="lockplus_resume_at">Her gün yeniden aç</string>
+    <string name="lockplus_daily_at">%1$s saatinde</string>
+    <string name="lockplus_pause_status_at">Her gün %1$s saatinde duraklar</string>
     <string name="lockplus_schedule_set">Saat seçin</string>
     <string name="lockplus_schedule_needs_shizuku">Kaydedildi. Yalnızca Shizuku çalışırken ve Shelter onu kullanabilirken çalışır; aksi halde Shelter o saatte bir bildirim gösterir.</string>
     <string name="lockplus_resume_at_note">Kaydedildi. İş profilinin ayrı bir kilidi varsa Android, o saatte profili açmadan önce iş PIN\'ini ister.</string>
@@ -210,14 +212,15 @@
     <string name="lockplus_bio_action_shelter">Parmak izine yeniden izin ver</string>
     <string name="lockplus_bio_action_worklock">İş kilidi ayarlarını aç</string>
 
-    <string name="lockplus_section_admin">Yönetici engeli mesajları</string>
+    <string name="lockplus_section_admin">Bir şey engellendiğinde gösterilen mesaj</string>
+    <string name="lockplus_support_desc_short">Shelter bir şeyi engellediğinde Android mesajınızı gösterir</string>
     <string name="lockplus_support">Engellenen işlemleri açıkla</string>
     <string name="lockplus_support_desc">Bir Shelter anahtarı bir şeyi engellediğinde Android şunu söyler: \"%1$s\"</string>
-    <string name="lockplus_support_edit">Açıklamayı değiştir</string>
-    <string name="lockplus_support_edit_desc">En fazla 200 karakterlik kendi kısa metniniz. Shelter\'ın metni için boş bırakın.</string>
-    <string name="lockplus_support_edit_desc_short">Kendi kısa metniniz ya da Shelter\'ın metni için boş</string>
+    <string name="lockplus_support_edit">Mesajı değiştir</string>
+    <string name="lockplus_support_edit_desc">En fazla 200 karakterlik kendi mesajınızı yazın. Olağan mesaj için boş bırakın.</string>
+    <string name="lockplus_support_edit_desc_short">Kendi mesajınızı yazın ya da olağan mesaj için boş bırakın</string>
     <string name="lockplus_support_edit_hint">Örneğin: Bilerek kapatıldı, Shelter\'a bakın</string>
-    <string name="lockplus_support_short_default">Shelter Plus\'ta kapatıldı. Bu iş profilini kendiniz yönetiyorsunuz: değiştirmek için Shelter\'ı açın.</string>
+    <string name="lockplus_support_short_default">Shelter\'da kapatıldı. Değiştirmek için Shelter\'ı açın.</string>
     <string name="lockplus_support_long_default">Bu iş profili, sizin yüklediğiniz ve kendiniz kontrol ettiğiniz Shelter Plus uygulaması tarafından yönetiliyor. Başka hiç kimse onu yönetmiyor. Mesajlarda geçen \"yönetici\" veya \"BT\" sözleri, Shelter\'da sizin açtığınız bir anahtar anlamına gelir.</string>
 
     <!-- Bu sayfayı otomatikleştir -->
@@ -242,4 +245,9 @@
     <string name="lockplus_resume_asked">Android, iş profilini açmadan önce iş PIN\'ini istiyor</string>
     <string name="lockplus_pause_failed_title">İş profili duraklatılamadı</string>
     <string name="lockplus_resume_failed_title">İş profili yeniden açılamadı</string>
+
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="one">Çok fazla hatalı kod. %1$d saniye sonra yeniden deneyin.</item>
+        <item quantity="other">Çok fazla hatalı kod. %1$d saniye sonra yeniden deneyin.</item>
+    </plurals>
 </resources>

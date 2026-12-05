@@ -3,7 +3,7 @@
 <resources>
     <string name="appcare_title">Уход за приложениями</string>
     <string name="appcare_entry">Обновления, очистка и батарея</string>
-    <string name="appcare_entry_desc">Обновления замороженных приложений, скрытие лишних предустановленных, «Не останавливать», ограничения батареи, шаблон для новых приложений и исправления для капризных</string>
+    <string name="appcare_entry_desc">Обновления замороженных приложений, скрытие лишних предустановленных, работа приложений без остановки, ограничения батареи, шаблон для новых приложений и исправления для капризных</string>
     <string name="appcare_intro">Обновляйте рабочие приложения, наводите порядок в профиле и не давайте приложениям сажать батарею. Всё с пометкой «Нужен Shizuku» работает, только пока запущено приложение Shizuku.</string>
 
     <!-- общее -->
@@ -21,7 +21,7 @@
 
     <!-- окно обновлений -->
     <string name="appcare_updates">Обновления для замороженных приложений</string>
-    <string name="appcare_uw_toggle">Окно обновлений каждую ночь</string>
+    <string name="appcare_uw_toggle">Ночные обновления замороженных приложений</string>
     <string name="appcare_uw_off">Магазины приложений пропускают замороженные приложения, и те не получают обновлений. Эта функция ненадолго размораживает их ночью, а потом снова замораживает.</string>
     <string name="appcare_uw_when">%1$s на %2$s</string>
     <string name="appcare_uw_cond_both">по Wi-Fi и во время зарядки</string>
@@ -31,12 +31,12 @@
     <string name="appcare_uw_time">Время и длительность</string>
     <string name="appcare_uw_length">Как долго?</string>
     <string name="appcare_uw_wifi">Только по Wi-Fi</string>
-    <string name="appcare_uw_wifi_desc">Или в другой нелимитной сети. Если её нет, Shelter проверяет снова каждые 15 минут в течение 3 часов.</string>
+    <string name="appcare_uw_wifi_desc">Или в другой сети без оплаты за каждый ГБ. Если её нет, Shelter проверяет снова каждые 15 минут в течение 3 часов.</string>
     <string name="appcare_uw_charging">Только во время зарядки</string>
-    <string name="appcare_uw_quiet">Приостанавливать на время окна</string>
-    <string name="appcare_uw_quiet_desc">Пока окно открыто, их нельзя открыть, и они молчат. Выключите это, если ваш магазин приложений не обновляет приостановленные приложения.</string>
+    <string name="appcare_uw_quiet">Держать их закрытыми во время обновления</string>
+    <string name="appcare_uw_quiet_desc">Пока они разморожены для обновлений, их нельзя открыть, и они молчат. Выключите это, если ваш магазин приложений не обновляет приостановленные приложения.</string>
     <string name="appcare_uw_skip">Оставить замороженными</string>
-    <string name="appcare_uw_open_now">Открыть окно сейчас</string>
+    <string name="appcare_uw_open_now">Разморозить для обновлений сейчас</string>
     <plurals name="appcare_uw_open_now_desc">
         <item quantity="one">Размораживает %d замороженное приложение на время обновлений, чтобы вы могли обновить его в магазине приложений</item>
         <item quantity="few">Размораживает %d замороженных приложения на время обновлений, чтобы вы могли обновить их в магазине приложений</item>
@@ -49,12 +49,12 @@
         <item quantity="many">%1$d приложений разморожено до %2$s. Откройте магазин приложений в рабочем профиле, чтобы обновить их сейчас, или подождите: магазин обновит их сам.</item>
         <item quantity="other">%1$d приложения разморожены до %2$s. Откройте магазин приложений в рабочем профиле, чтобы обновить их сейчас, или подождите: магазин обновит их сам.</item>
     </plurals>
-    <string name="appcare_uw_is_open_none">Открыто до %1$s</string>
+    <string name="appcare_uw_is_open_none">Разморожены для обновлений до %1$s</string>
     <plurals name="appcare_uw_is_open">
-        <item quantity="one">Открыто до %1$s (%2$d приложение разморожено)</item>
-        <item quantity="few">Открыто до %1$s (%2$d приложения разморожены)</item>
-        <item quantity="many">Открыто до %1$s (%2$d приложений разморожено)</item>
-        <item quantity="other">Открыто до %1$s (%2$d приложения разморожены)</item>
+        <item quantity="one">Разморожены для обновлений до %1$s (%2$d приложение)</item>
+        <item quantity="few">Разморожены для обновлений до %1$s (%2$d приложения)</item>
+        <item quantity="many">Разморожены для обновлений до %1$s (%2$d приложений)</item>
+        <item quantity="other">Разморожены для обновлений до %1$s (%2$d приложения)</item>
     </plurals>
     <string name="appcare_uw_close_now_desc">Нажмите, чтобы снова заморозить их сейчас</string>
     <plurals name="appcare_uw_still_awake">
@@ -64,7 +64,7 @@
         <item quantity="other">%1$d приложения сейчас используются. Shelter заморозит их через 10 минут.</item>
     </plurals>
     <string name="appcare_uw_nothing">Нечего размораживать: замороженных приложений нет.</string>
-    <string name="appcare_uw_notify_title">Окно обновлений открыто</string>
+    <string name="appcare_uw_notify_title">Приложения разморожены для обновлений</string>
     <plurals name="appcare_uw_notify_text">
         <item quantity="one">%1$d замороженное рабочее приложение можно обновить до %2$s, потом оно снова будет заморожено.</item>
         <item quantity="few">%1$d замороженных рабочих приложения можно обновить до %2$s, потом они снова будут заморожены.</item>
@@ -72,13 +72,13 @@
         <item quantity="other">%1$d замороженных рабочих приложения можно обновить до %2$s, потом они снова будут заморожены.</item>
     </plurals>
     <string name="appcare_uw_close_now">Заморозить сейчас</string>
-    <string name="appcare_uw_last_opened">Последнее окно: открыто %1$s.</string>
-    <string name="appcare_uw_last_closed">Последнее окно: закрыто %1$s.</string>
-    <string name="appcare_uw_last_wifi">Последнее окно: пропущено %1$s, не было Wi-Fi.</string>
-    <string name="appcare_uw_last_charging">Последнее окно: пропущено %1$s, телефон не заряжался.</string>
-    <string name="appcare_uw_last_nothing">Последнее окно: %1$s, замороженных приложений не было.</string>
-    <string name="appcare_uw_last_restart">Последнее окно: пропущено %1$s, телефон перезагрузился, пока ждал Wi-Fi или зарядки.</string>
-    <string name="appcare_uw_note">Когда именно приложение обновится, решает магазин: Google Play ищет обновления примерно раз в день, F-Droid, Aurora и Obtainium — по своему расписанию. Чем длиннее окно, тем больше обновлений успеет прийти.</string>
+    <string name="appcare_uw_last_opened">Последнее обновление началось %1$s</string>
+    <string name="appcare_uw_last_closed">Последнее обновление закончилось %1$s</string>
+    <string name="appcare_uw_last_wifi">Последнее обновление пропущено %1$s: не было Wi-Fi</string>
+    <string name="appcare_uw_last_charging">Последнее обновление пропущено %1$s: телефон не заряжался</string>
+    <string name="appcare_uw_last_nothing">Последнее обновление %1$s: замороженных приложений не было</string>
+    <string name="appcare_uw_last_restart">Последнее обновление пропущено %1$s: телефон перезагрузился, пока ждал Wi-Fi или зарядки</string>
+    <string name="appcare_uw_note">Когда именно приложение обновится, решает магазин: Google Play ищет обновления примерно раз в день, F-Droid, Aurora и Obtainium — по своему расписанию. Чем больше времени, тем больше обновлений успеет прийти.</string>
 
     <!-- очистка -->
     <string name="appcare_clean">Навести порядок в профиле</string>
@@ -146,7 +146,7 @@
     <string name="appcare_bg_restricted">Ограничено: только пока я им пользуюсь</string>
     <string name="appcare_bg_unrestricted">Без ограничений: батарея его не сдерживает. Личная копия того же приложения тоже получит эту настройку.</string>
     <string name="appcare_bg_unrestricted_list">Shelter снял ограничения: %1$s</string>
-    <string name="appcare_bucket">Группа режима ожидания приложения</string>
+    <string name="appcare_bucket">Как часто приложение может работать в фоне</string>
     <string name="appcare_bucket_desc">Как часто Android разрешает ему работать в фоне. Когда вы открываете приложение, Android поднимает его выше, а со временем опускает. Android 9 или новее.</string>
     <string name="appcare_bucket_active">Активное: как будто я пользуюсь им прямо сейчас</string>
     <string name="appcare_bucket_working_set">Рабочий набор: используется часто</string>
@@ -155,7 +155,7 @@
     <string name="appcare_bucket_restricted">Ограниченное: ограничено сильнее всего (Android 11 или новее)</string>
     <string name="appcare_bucket_too_old">Нужен Android 9 или новее, а для ограниченной группы — Android 11 или новее.</string>
     <string name="appcare_stop_all">Остановить все рабочие приложения</string>
-    <string name="appcare_stop_all_desc">Принудительно останавливает приложения, которые вы добавили в рабочий профиль, кроме списка «Не останавливать». Shizuku.</string>
+    <string name="appcare_stop_all_desc">Закрывает приложения, которые вы добавили в рабочий профиль, кроме тех, что в списке «Не останавливать». Нужен Shizuku.</string>
     <plurals name="appcare_stop_confirm">
         <item quantity="one">Остановить %1$d рабочее приложение сейчас?\n\n%2$s\n\nОно будет остановлено, пока вы снова его не откроете: до тех пор оно не получает сообщений и ничего не делает в фоне. Приложения из списка «Не останавливать» продолжат работать.</item>
         <item quantity="few">Остановить %1$d рабочих приложения сейчас?\n\n%2$s\n\nОни будут остановлены, пока вы снова их не откроете: до тех пор они не получают сообщений и ничего не делают в фоне. Приложения из списка «Не останавливать» продолжат работать.</item>
@@ -173,9 +173,9 @@
     <string name="appcare_bg_restrict_many">Ограничить несколько приложений</string>
     <string name="appcare_bg_restrict_many_desc">Ограниченные приложения работают, только пока вы ими пользуетесь; их сообщения могут приходить с опозданием</string>
     <string name="appcare_wakelocks">Не давать приложению мешать телефону спать</string>
-    <string name="appcare_wakelocks_desc">Запрещает его блокировки сна (wake lock)</string>
-    <string name="appcare_wakelocks_allow">Блокировки сна разрешены</string>
-    <string name="appcare_wakelocks_block">Блокировки сна запрещены</string>
+    <string name="appcare_wakelocks_desc">Больше не сможет мешать телефону уснуть</string>
+    <string name="appcare_wakelocks_allow">Может не давать телефону уснуть</string>
+    <string name="appcare_wakelocks_block">Не может мешать телефону уснуть</string>
     <string name="appcare_battery_use">Расход батареи</string>
     <string name="appcare_battery_use_desc">Страница батареи Android, где есть и рабочие приложения</string>
 
@@ -186,7 +186,7 @@
     <string name="appcare_tpl_perms">Запретить разрешения</string>
     <string name="appcare_tpl_fgnet">Интернет, только пока приложение открыто</string>
     <string name="appcare_tpl_fgnet_desc">Без интернета в фоне</string>
-    <string name="appcare_tpl_quarantine">Карантин</string>
+    <string name="appcare_tpl_quarantine">Считать ненадёжным</string>
     <string name="appcare_tpl_quarantine_desc">Запрещает камеру, микрофон, местоположение, контакты и многое другое, отключает интернет в фоне и замораживает приложение, как только вы из него выходите</string>
     <string name="appcare_tpl_freeze">Заморозка после выхода</string>
     <string name="appcare_tpl_freeze_none">Без правила</string>
@@ -203,7 +203,7 @@
         <item quantity="many">%d приложений ждут связи</item>
         <item quantity="other">%d приложения ждут связи</item>
     </plurals>
-    <string name="appcare_tpl_group_needs_link">Группы приложений хранятся в личном профиле. Новые приложения попадают в свою группу через связь, которую держит открытой «Синхронизация рабочих скриншотов». Пока она выключена, Shelter запоминает их и добавит, когда она включится.</string>
+    <string name="appcare_tpl_group_needs_link">Группы приложений хранятся в личном профиле. Новые приложения попадают в свою группу через связь, которую держит открытой «Копировать рабочие скриншоты». Пока этот параметр выключен, Shelter запоминает их и добавит, когда он включится.</string>
     <string name="appcare_tpl_apply">Применить к приложению сейчас</string>
     <string name="appcare_tpl_apply_desc">Для приложения, которое уже есть в профиле</string>
     <string name="appcare_tpl_empty">Шаблон пуст: сначала выберите настройки</string>
@@ -211,7 +211,7 @@
 
     <!-- исправления -->
     <string name="appcare_fix">Исправления для капризных приложений</string>
-    <string name="appcare_fix_intro">Исправления в одно нажатие для приложений, которые плохо работают в рабочем профиле.</string>
+    <string name="appcare_fix_intro">Исправления в одно нажатие для приложений, которые плохо работают в рабочем профиле. Некоторые приложения ломаются, когда передают задачу личному приложению: добавьте в профиль встроенное приложение телефона для этой задачи.</string>
     <string name="appcare_fix_camera">Съёмка фото в рабочих приложениях</string>
     <string name="appcare_fix_gallery">Выбор фото в рабочих приложениях</string>
     <string name="appcare_fix_browser">Открытие ссылок из рабочих приложений</string>
@@ -234,8 +234,8 @@
     <string name="appcare_fix_bank_copies">Выключенные копии: %1$s</string>
     <string name="appcare_copy_exists">Это приложение уже установлено и включено в личном профиле, так что исправлять тут нечего.</string>
     <string name="appcare_fix_payment">Бесконтактная оплата рабочим приложением</string>
-    <string name="appcare_fix_payment_desc">Включает «Заглушку платёжных сервисов» Shelter в личном профиле, чтобы Android разрешил выбрать рабочий кошелёк в разделе «Бесконтактная оплата», и открывает этот раздел</string>
-    <string name="appcare_fix_payment_on">Заглушка платёжных сервисов включена. Нажмите, чтобы открыть раздел «Бесконтактная оплата».</string>
+    <string name="appcare_fix_payment_desc">Включает помощник бесконтактной оплаты Shelter в личном профиле, чтобы Android разрешил выбрать рабочий кошелёк в разделе «Бесконтактная оплата», и открывает этот раздел</string>
+    <string name="appcare_fix_payment_on">Готово. Нажмите, чтобы открыть раздел «Бесконтактная оплата».</string>
 
     <!-- перед клонированием -->
     <string name="appcare_clone">Перед клонированием</string>
@@ -270,17 +270,17 @@
     <string name="appcare_lead">Обновляйте рабочие приложения, наводите порядок и экономьте батарею.</string>
     <string name="appcare_status_window">Обновления в %1$s</string>
     <string name="appcare_status_off">Ночные обновления: выкл.</string>
-    <string name="appcare_status_open">Окно обновлений открыто до %1$s</string>
-    <string name="appcare_uw_off_short">Выкл.: магазины пропускают замороженные приложения</string>
-    <string name="appcare_uw_wifi_desc_short">Или другая нелимитная сеть; Shelter ждёт до 3 часов</string>
-    <string name="appcare_uw_quiet_desc_short">Пока окно открыто, они закрыты и молчат</string>
+    <string name="appcare_status_open">Разморожены для обновлений до %1$s</string>
+    <string name="appcare_uw_off_short">Выкл.: замороженные приложения не обновляются</string>
+    <string name="appcare_uw_wifi_desc_short">Или другая сеть без оплаты за каждый ГБ; Shelter ждёт до 3 часов</string>
+    <string name="appcare_uw_quiet_desc_short">Во время обновления они закрыты и молчат</string>
     <string name="appcare_keep_background_desc_short">Настройка батареи Android «Без ограничений». Нужен Shizuku</string>
     <string name="appcare_move_short">Переместить предустановленное</string>
     <string name="appcare_move_desc_short">Запускает его в рабочем профиле и выключает личную копию</string>
     <string name="appcare_google_desc_short">Google выключен в личном профиле и работает в рабочем</string>
-    <string name="appcare_wakelocks_short">Не мешать телефону спать</string>
-    <string name="appcare_bucket_desc_short">Как часто Android разрешает ему работать в фоне</string>
-    <string name="appcare_stop_all_desc_short">Останавливает рабочие приложения, кроме списка «Не останавливать»</string>
+    <string name="appcare_wakelocks_short">Не давать приложению будить телефон</string>
+    <string name="appcare_bucket_desc_short">Выберите приложение, затем группу от «Активно» до «Ограничено»</string>
+    <string name="appcare_stop_all_desc_short">Закрывает все рабочие приложения, кроме тех, что не останавливаются</string>
     <string name="appcare_tpl_toggle_desc_short">Новые рабочие приложения сразу получают эти настройки</string>
     <string name="appcare_tpl_quarantine_desc_short">Без камеры, местоположения и контактов, заморозка после выхода</string>
     <string name="appcare_tpl_mute_desc_short">Его уведомления исчезают сразу, как приходят</string>
@@ -306,11 +306,11 @@
     <string name="apps_status_none">В рабочем профиле пока нет приложений</string>
     <string name="apps_hero_new">Скопировать</string>
     <string name="apps_new_found_short">Новые с прошлого раза</string>
-    <string name="appcare_entry_desc_short">Обновления, очистка, батарея, исправления для капризных приложений</string>
+    <string name="appcare_entry_desc_short">Также не даёт приложениям останавливаться и чинит капризные</string>
     <string name="apps_ask_new_desc_short">Предлагает скопировать новые личные приложения в рабочий профиль</string>
     <string name="apps_from_link_desc_short">Открывает ссылку в рабочем браузере, и файл скачивается туда</string>
-    <string name="apps_updates_downloads_desc_short">Новые APK в Download для приложений только из рабочего профиля</string>
-    <string name="apps_rebuild_file_desc_short">Из списка, который сохранил Shelter или Switcher</string>
+    <string name="apps_updates_downloads_desc_short">Новые файлы в Download для приложений только из рабочего профиля</string>
+    <string name="apps_rebuild_file_desc_short">Список, сохранённый Shelter или приложением Shelter Plus Switcher</string>
     <plurals name="apps_stores_status_n">
         <item quantity="one">%d в рабочем профиле</item>
         <item quantity="few">%d в рабочем профиле</item>
@@ -318,4 +318,13 @@
         <item quantity="other">%d в рабочем профиле</item>
     </plurals>
     <string name="apps_stores_status_none">В рабочем профиле пока нет</string>
+
+    <!-- Shelter Plus: новые тексты -->
+    <string name="appcare_clean_hide_desc_short">Скрыть лишнее, что Android добавил в профиль. Ничего не удаляется</string>
+    <string name="appcare_bucket_kept_alive">Приложение %1$s в списке «Не останавливать», поэтому Android даёт ему работать когда угодно. Сначала уберите его из «Не останавливать».</string>
+    <string name="appcare_fix_status">Исправления для капризных приложений</string>
+    <string name="appcare_fix_personal_short">Открывает личное приложение. Нажмите, чтобы добавить такое сюда</string>
+    <string name="appcare_fix_payment_desc_short">Позволяет выбрать рабочий кошелёк для бесконтактной оплаты</string>
+    <string name="apps_defaults_status">Браузер, почта и карты</string>
+    <string name="apps_rebuild_status">Скопировать приложения из списка</string>
 </resources>

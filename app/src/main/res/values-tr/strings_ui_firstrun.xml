@@ -15,4 +15,8 @@
     <string name="guide_goal_work_short">İş</string>
     <string name="guide_goal_privacy_short">Gizlilik</string>
     <string name="guide_goal_explore_short">Sadece bakıyorum</string>
+
+    <string name="welcome_notifications_title">Bildirimler</string>
+    <string name="welcome_notifications">Shelter Plus, uygulamalar dondurulduğunda veya size ihtiyaç duyduğunda haber verir. Bildirimlere izin verilsin mi?</string>
+    <string name="welcome_notifications_allow">İzin ver</string>
 </resources>

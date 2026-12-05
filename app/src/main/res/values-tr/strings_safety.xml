@@ -14,7 +14,7 @@
     </plurals>
     <string name="safety_hero_back">Geri getir</string>
     <string name="safety_hero_end">Bitir</string>
-    <string name="safety_hero_hide">Şimdi gizle</string>
+    <string name="safety_hero_hide">Gizle ve kilitle</string>
     <string name="safety_on_since">%1$s tarihinden beri açık</string>
     <string name="safety_status_deletes">İş profilini siler</string>
     <string name="safety_off">Kapalı</string>
@@ -41,7 +41,7 @@
     <string name="safety_apps_title">Acil durumda gizlenecek uygulamalar</string>
     <string name="safety_apps_all">Tüm iş uygulamalarınız</string>
     <string name="safety_apps_choose">Yalnızca seçtiğim uygulamalar</string>
-    <string name="safety_apps_desc">Sınır modu, panik düğmesi, hırsızlık tetikleyicileri, zorlama kodu ve tamirci modu bu uygulamaları dondurur. Dondurulan uygulamalar ana ekran uygulamasından kaybolur ve aktifleştirilene kadar çalışamaz. Yazı yazdığınız klavye asla dondurulmaz.</string>
+    <string name="safety_apps_desc">Sınır modu, panik düğmesi, hırsızlık tetikleyicileri, acil durum kodu ve tamirci modu bu uygulamaları dondurur. Dondurulan uygulamalar ana ekran uygulamasından kaybolur ve aktifleştirilene kadar çalışamaz. Yazı yazdığınız klavye asla dondurulmaz.</string>
 
     <!-- Sınır ve protesto modu -->
     <string name="safety_border">Sınır ve protesto modu</string>
@@ -59,7 +59,7 @@
 
     <!-- Panik düğmesi -->
     <string name="safety_panic">Panik düğmesi</string>
-    <string name="safety_panic_now">Uygulamaları gizle ve şimdi kilitle</string>
+    <string name="safety_panic_now">Gizle ve kilitle</string>
     <string name="safety_panic_now_desc">Başka bir uygulamadan gelen panik sinyaliyle aynı</string>
     <string name="safety_panic_now_desc_short">Acil durum listenizi dondurur ve iş uygulamalarını kilitler</string>
     <string name="safety_panic_now_confirm">Acil durum listenizdeki uygulamalar dondurulup iş uygulamaları kilitlensin mi? Onları bu sayfadan geri getirebilirsiniz.</string>
@@ -88,7 +88,7 @@
     <string name="safety_wipe_title">İş profili silinsin mi?</string>
     <string name="safety_wipe_yes">Evet, her şeyi sil</string>
     <string name="safety_wipe_panic_confirm">Bağlı panik uygulaması sinyalini gönderdiğinde iş profili ve içindeki her şey (uygulamalar, verileri, fotoğraflar ve dosyalar) başka bir soru sorulmadan hemen silinir. Bu geri alınamaz.</string>
-    <string name="safety_wipe_duress_confirm">Zorlama kodu yazıldığında iş profili ve içindeki her şey (uygulamalar, verileri, fotoğraflar ve dosyalar) başka bir soru sorulmadan hemen silinir. Bu geri alınamaz.</string>
+    <string name="safety_wipe_duress_confirm">Acil durum kodu yazıldığında iş profili ve içindeki her şey (uygulamalar, verileri, fotoğraflar ve dosyalar) başka bir soru sorulmadan hemen silinir. Bu geri alınamaz.</string>
 
     <!-- Hırsızlık ve el koyma -->
     <string name="safety_theft">Hırsızlık ve el koyma</string>
@@ -107,7 +107,7 @@
     <string name="safety_reason_usb">kilitliyken bir bilgisayarın bağlanması</string>
     <string name="safety_reason_unlocks">çok fazla hatalı kilit açma denemesi</string>
     <string name="safety_reason_deadman">günlerce kilit açılmaması</string>
-    <string name="safety_reason_duress">zorlama kodu</string>
+    <string name="safety_reason_duress">acil durum kodu</string>
     <string name="safety_reason_panic">panik düğmesi</string>
     <string name="safety_reason_panicapp">bir panik uygulamasının sinyali</string>
     <string name="safety_reaction_notice_title">Shelter iş uygulamalarınızı gizledi</string>
@@ -130,28 +130,28 @@
     <string name="safety_intruder_notice_work">Hatalı kilit açma denemeleri: %1$d, sonuncusu %2$s. Shelter Plus, Acil durumlar bölümüne bakın.</string>
     <string name="safety_intruder_notice_main">Shelter\'ı açmak için başarısız denemeler: %1$d, sonuncusu %2$s.</string>
 
-    <!-- Zorlama kodu -->
-    <string name="safety_duress">Zorlama kodu</string>
+    <!-- Acil durum kodu -->
+    <string name="safety_duress">Acil durum kodu</string>
     <string name="safety_duress_calc_first">Önce hesap makinesi kamuflajını kurun</string>
     <string name="safety_duress_calc_first_short">Önce hesap makinesini kurun</string>
-    <string name="safety_duress_calc_first_desc">Zorlama kodu hesap makinesinde çalışır (Görünüm, Kamuflaj)</string>
-    <string name="safety_duress_code">Zorlama kodu</string>
+    <string name="safety_duress_calc_first_desc">Acil durum kodu hesap makinesinde çalışır (Görünüm, Kamuflaj)</string>
+    <string name="safety_duress_code">Acil durum kodu</string>
     <string name="safety_duress_code_set">Ayarlandı. Değiştirmek veya kaldırmak için dokunun.</string>
     <string name="safety_duress_code_set_short">Ayarlandı</string>
     <string name="safety_duress_code_unset">Ayarlanmadı</string>
     <string name="safety_duress_change">Değiştir</string>
     <string name="safety_duress_remove">Kaldır</string>
-    <string name="safety_duress_remove_title">Zorlama kodu kaldırılsın mı?</string>
+    <string name="safety_duress_remove_title">Acil durum kodu kaldırılsın mı?</string>
     <string name="safety_duress_remove_text">Kodu hesap makinesine yazmak artık uygulamalarınızı gizlemez.</string>
     <string name="safety_duress_status_calc">Hesap makinesi kamuflajı gerekli</string>
     <string name="safety_duress_link">Hesap makinesi kamuflajı</string>
-    <string name="safety_duress_link_desc">Hesap makinesini ve gerçek kodunu ayarladığınız yer</string>
+    <string name="safety_duress_link_desc">Hesap makinesini ve gerçek kodunu ayarlayın</string>
     <string name="safety_duress_hint">3 ila 15 rakam, gerçek kod değil</string>
     <string name="safety_duress_does">Yazıldığında</string>
-    <string name="safety_duress_desc">Biri sizi hesap makinesini açmaya zorlarsa gerçek kod yerine zorlama kodunu ve \"=\" yazın. Hesap makinesi yalnızca sayıyı gösterir; arka planda ise uygulamalar gizlenir ve iş profili kilitlenir (bunu seçtiyseniz silinir). İş profili telefonla aynı kilidi kullanıyorsa onu kilitlemek tüm ekranı kapatır; bu yüzden ekran bir sonraki kapandığında kilitlenir. Yalnızca Shelter\'ın hesap makinesinde çalışır: telefonun kendi kilit ekranı neyin yazıldığını uygulamalara asla söylemez.</string>
+    <string name="safety_duress_desc">Biri sizi hesap makinesini açmaya zorlarsa gerçek kod yerine acil durum kodunu ve \"=\" yazın. Hesap makinesi yalnızca sayıyı gösterir; arka planda ise uygulamalar gizlenir ve iş profili kilitlenir (bunu seçtiyseniz silinir). İş profili telefonla aynı kilidi kullanıyorsa onu kilitlemek tüm ekranı kapatır; bu yüzden ekran bir sonraki kapandığında kilitlenir. Yalnızca Shelter\'ın hesap makinesinde çalışır: telefonun kendi kilit ekranı neyin yazıldığını uygulamalara asla söylemez.</string>
     <string name="safety_duress_needs_calculator">Önce hesap makinesinin kendi kodunu ayarlayın (Shelter Plus, Görünüm, Kamuflaj).</string>
-    <string name="safety_duress_short">Zorlama kodu 3 ila 15 rakam olmalı.</string>
-    <string name="safety_duress_same">Zorlama kodu, hesap makinesinin kodundan farklı olmalı.</string>
+    <string name="safety_duress_short">Acil durum kodu 3 ila 15 rakam olmalı.</string>
+    <string name="safety_duress_same">Acil durum kodu, hesap makinesinin kodundan farklı olmalı.</string>
 
     <!-- Tamirci modu -->
     <string name="safety_repair">Tamirci modu</string>
@@ -220,7 +220,7 @@
     <string name="safety_travel_saved">Kopya kaydedildi</string>
     <string name="safety_travel_delete_profile">İş profilini sil</string>
     <string name="safety_travel_delete_profile_desc">Shelter\'ın kendi iki adımlı silme işlemini açar; önce dosyaları dışarı kopyalamayı önerir</string>
-    <string name="safety_travel_delete_profile_desc_short">Shelter\'ın kendi silme işlemi; önce dosyaları kopyalamayı önerir</string>
+    <string name="safety_travel_delete_profile_desc_short">Tüm iş uygulamalarını siler. Önce dosyalarınızı kopyalayabilirsiniz</string>
     <string name="safety_travel_unpack">Seyahatten sonra yeniden kur</string>
     <string name="safety_travel_unpack_desc">İş profili tekrar oluşturulunca: uygulamalar, ayarlar ve oturum açılacak hesapların listesi</string>
     <string name="safety_travel_unpack_desc_short">Uygulamalar, ayarlar ve yeniden oturum açılacak hesapların listesi</string>
@@ -247,7 +247,7 @@
 
     <!-- Günlerce kilidi açmazsam -->
     <string name="safety_deadman">Günlerce kilidi açmazsam</string>
-    <string name="safety_deadman_days">Telefonun kilidi şu süre açılmazsa</string>
+    <string name="safety_deadman_days">Kilit açılmadan geçen gün</string>
     <string name="safety_deadman_then">O zaman</string>
     <string name="safety_deadman_desc">Telefonun kilidini açmak veya bu sayfayı açmak sayacı sıfırlar. Shelter bir gün önce uyarır ve yalnızca uyarı yarım gün ekranda kaldıktan sonra harekete geçer. İş profilinde Shelter\'ın arka plan yardımcısı gerekir. Yeniden başlatmadan sonra iş profili, kilidi açılana kadar şifreli kalır; yani bu arada güvendedir.</string>
     <string name="safety_deadman_warning_title">Telefonunuzun kilidini yakında açın</string>
@@ -255,9 +255,35 @@
     <string name="safety_deadman_warning_wipe">Telefonunuzun kilidi uzun süredir açılmadı. Bir gün içinde açın; yoksa Shelter iş profilini siler (Shelter\'ın Acil durumlar sayfasında ayarlandı).</string>
 
     <!-- Yönetici olarak gösterilen ad -->
-    <string name="safety_cover">Yönetici olarak gösterilen ad</string>
-    <string name="safety_cover_name">Kuruluşun adı</string>
+    <string name="safety_cover">Şirket adı</string>
+    <string name="safety_cover_name">Android\'in gösterdiği şirket adı</string>
     <string name="safety_cover_none">Yok</string>
     <string name="safety_cover_hint">Örneğin: Northwind Lojistik</string>
     <string name="safety_cover_desc">Android bu adı iş profilinin yöneticisi olarak gösterir (ayarlarında \"… tarafından yönetiliyor\"), böylece profil sıradan bir iş profili gibi görünür. Kaldırmak için boş bırakın.</string>
+
+    <!-- Shelter Plus: yeni metinler -->
+    <plurals name="safety_hidden_back_desc_n">
+        <item quantity="one">Uygulamayı yeniden aktifleştirir</item>
+        <item quantity="other">%1$d uygulamayı yeniden aktifleştirir</item>
+    </plurals>
+    <plurals name="safety_wipe_deadman_confirm_n">
+        <item quantity="one">Telefonun kilidi %1$d gün açılmazsa iş profili ve içindeki her şey silinir. Shelter bir gün önce uyarır. Bu geri alınamaz.</item>
+        <item quantity="other">Telefonun kilidi %1$d gün açılmazsa iş profili ve içindeki her şey silinir. Shelter bir gün önce uyarır. Bu geri alınamaz.</item>
+    </plurals>
+    <plurals name="safety_theft_after_tries">
+        <item quantity="one">%1$d hatalı denemeden sonra</item>
+        <item quantity="other">%1$d hatalı denemeden sonra</item>
+    </plurals>
+    <plurals name="safety_reaction_notice_text_n">
+        <item quantity="one">%1$s sonrasında (%2$s) %3$d uygulama donduruldu ve iş profili kilitlendi. Onu Shelter Plus\'ta, Acil durumlar bölümünde geri getirin.</item>
+        <item quantity="other">%1$s sonrasında (%2$s) %3$d uygulama donduruldu ve iş profili kilitlendi. Onları Shelter Plus\'ta, Acil durumlar bölümünde geri getirin.</item>
+    </plurals>
+    <plurals name="safety_intruder_times_n">
+        <item quantity="one">(%1$d kez)</item>
+        <item quantity="other">(%1$d kez)</item>
+    </plurals>
+    <plurals name="safety_travel_packed_done_n">
+        <item quantity="one">Paketlendi: %1$d uygulama ve Shelter\'ın ayarları.\n\nSıradaki adım: ihtiyacınız olan dosyaları dışarı kopyalayın, sonra iş profilini silin.</item>
+        <item quantity="other">Paketlendi: %1$d uygulama ve Shelter\'ın ayarları.\n\nSıradaki adım: ihtiyacınız olan dosyaları dışarı kopyalayın, sonra iş profilini silin.</item>
+    </plurals>
 </resources>

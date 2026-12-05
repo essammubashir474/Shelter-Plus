@@ -31,9 +31,9 @@
     <string name="hub_automation_desc_short">Заморожувати за часом чи з MacroDroid</string>
     <string name="hub_apps_desc_short">Додавайте програми й оновлюйте їх</string>
     <string name="hub_power_desc_short">Ярлики, папки й налаштування програм</string>
-    <string name="hub_work_settings_desc_short">Що може переходити між профілями</string>
+    <string name="hub_work_settings_desc_short">Обмін, приватність, блокування й мережа</string>
     <string name="hub_guide_desc_short">Кроки для того, що вам потрібно</string>
-    <string name="hub_help_desc_short">Як усе працює, простими словами</string>
+    <string name="hub_help_desc_short">Як усе працює</string>
     <string name="hub_health_desc_short">Чи все працює?</string>
     <string name="hub_update_desc_short">Отримати найновішу версію</string>
     <string name="hub_look_desc_short">Кольори, розташування й розваги</string>
@@ -80,7 +80,7 @@
 
     <!-- Словник Shelter -->
     <string name="term_title">Словник Shelter</string>
-    <string name="term_title_desc">Робочий профіль, заморожування, режими й інше простими словами</string>
+    <string name="term_title_desc">Робочий профіль, заморожування, режими й інше</string>
     <string name="term_work_profile">Робочий профіль</string>
     <string name="term_work_profile_desc">Окремий простір для робочих програм: програми з портфелем.</string>
     <string name="term_freeze">Заморозити й розморозити</string>
@@ -143,4 +143,11 @@
 
     <!-- Налаштування робочого профілю -->
     <string name="work_hub_lead">Правила для всього робочого профілю: обмін, приватність, блокування й мережа.</string>
+
+    <plurals name="stats_status_freezes">
+        <item quantity="one">Програми заморожено %d раз</item>
+        <item quantity="few">Програми заморожено %d рази</item>
+        <item quantity="many">Програми заморожено %d разів</item>
+        <item quantity="other">Програми заморожено %d разу</item>
+    </plurals>
 </resources>

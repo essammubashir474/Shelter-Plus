@@ -17,7 +17,7 @@
     <string name="guide_hero_choose">Hedef seç</string>
 
     <!-- Hedefe göre kurulum -->
-    <string name="guide_goal">Hedefe göre kur</string>
+    <string name="guide_goal">Kurulum rehberi</string>
     <string name="guide_goal_none">Profilin ne için olduğunu Shelter\'a söyleyin, gereken adımları alın</string>
     <plurals name="guide_goal_progress">
         <item quantity="one">%1$s: %2$d / %3$d adım tamam</item>
@@ -107,7 +107,7 @@
     <string name="guide_step_freeze_how">İş sekmesinde bir uygulamaya dokunup Dondur\'u seçin. Dondurulmuş uygulama çalışamaz, bildirim gönderemez. İstediğiniz zaman yeniden açın.</string>
     <string name="guide_step_freeze_open">İş sekmesini aç</string>
     <string name="guide_step_help">Shelter sözlüğünü öğrenin</string>
-    <string name="guide_step_help_desc">Dondurma, duraklatma ve mod ne demek, sade bir dille</string>
+    <string name="guide_step_help_desc">Dondurma, duraklatma ve mod ne demek</string>
     <string name="guide_step_apps_how">Kişisel sekmesinde bir uygulamaya dokunarak onu iş profiline kopyalayın. Kopyanın simgesinde bir evrak çantası olur.</string>
     <string name="guide_step_apps_open">Kişisel sekmesini aç</string>
     <string name="guide_step_apps_other">Diğer yollar</string>
@@ -117,7 +117,7 @@
     <string name="guide_packs_desc">Bazı ülkelerde kullanmanız istenen uygulamalar ve seyahatler için tek dokunuşla kurulum</string>
     <string name="guide_packs_desc_short">Bazı ülke ve seyahatlerde gereken uygulamalar için kurulum</string>
     <string name="guide_packs_intro">Bir paket, bir ülkede insanlardan sıkça yüklemeleri istenen uygulamaları kurar; böylece bu uygulamalar iş profilinde, olabildiğince az erişimle yaşar. Paket hiçbir zaman bir şey yüklemez veya kaldırmaz, onu geri de alabilirsiniz.</string>
-    <string name="guide_packs_lead">Bazı ülkelerin kullanmanızı istediği uygulamalar için hazır kurulumlar.</string>
+    <string name="guide_packs_lead">Bazı ülkelerin veya seyahatlerin gerektirdiği uygulamalar için hazır kurulumlar.</string>
     <string name="guide_packs_countries">Ülkeler</string>
     <string name="guide_packs_trips">Seyahatler</string>
     <plurals name="guide_pack_found">
@@ -133,23 +133,23 @@
     <string name="guide_trip_on_short">seyahat açık</string>
 
     <string name="guide_pack_ru">Rusya</string>
-    <string name="guide_pack_ru_desc">MAX, Gosuslugi ve RuStore, ayrı tutulur</string>
+    <string name="guide_pack_ru_desc">MAX, Gosuslugi ve RuStore, kişisel verilerinizden uzakta</string>
     <string name="guide_pack_ru_text">MAX, Gosuslugi veya RuStore kullanması gerekenler için. İş profilinde bu uygulamalar kişisel profilinizdeki kişileri, fotoğrafları ve uygulamaları göremez. Paket onlara kişiler ve konum iznini reddeder, MAX\'ın aramalarını ve bildirimlerini çalışır tutar, Gosuslugi ve RuStore\'u siz çıktıktan beş dakika sonra dondurur ve iş profilinde VPN olmadığını kontrol eder (kişisel VPN\'iniz iş uygulamalarına ulaşmaz). İsterseniz VK\'nın uygulama kitlerindeki analiz hizmetlerini de Shelter\'ın filtresine ekler.</string>
     <string name="guide_pack_cn">Çin</string>
-    <string name="guide_pack_cn_desc">WeChat, Alipay ve dolandırıcılıkla mücadele uygulaması, izinleri reddedilmiş</string>
-    <string name="guide_pack_cn_text">WeChat, Alipay veya Ulusal Dolandırıcılıkla Mücadele Merkezi uygulamasını kullanması gerekenler için. İş profilinde bu uygulamalar kişisel profilinizdeki kişileri, fotoğrafları ve uygulamaları göremez. Paket onlara kişiler ve konum iznini reddeder, Alipay\'i kullanımdan sonra dondurur ve dolandırıcılıkla mücadele uygulamasını yüklü ama etkisiz tutar: dondurulmuş, karantinada, tüm izinleri reddedilmiş. Göstermeniz gerektiğinde inceleme kutucuğu onu on dakikalığına aktifleştirir.</string>
+    <string name="guide_pack_cn_desc">WeChat, Alipay ve dolandırıcılıkla mücadele uygulaması, verilerinize erişimsiz</string>
+    <string name="guide_pack_cn_text">WeChat, Alipay veya Ulusal Dolandırıcılıkla Mücadele Merkezi uygulamasını kullanması gerekenler için. İş profilinde bu uygulamalar kişisel profilinizdeki kişileri, fotoğrafları ve uygulamaları göremez. Paket onlara kişiler ve konum iznini reddeder, Alipay\'i kullanımdan sonra dondurur ve dolandırıcılıkla mücadele uygulamasını yüklü ama etkisiz tutar: dondurulmuş, karantinada, tüm izinleri reddedilmiş. Göstermeniz gerektiğinde Hızlı Ayarlar\'daki \"Uygulamayı 10 dk göster\" kutucuğu onu on dakikalığına aktifleştirir.</string>
     <string name="guide_pack_cn_tile">Dolandırıcılıkla mücadele uygulamasını Hızlı Ayarlar\'dan on dakikalığına aktifleştir</string>
     <string name="guide_pack_ir">İran</string>
-    <string name="guide_pack_ir_desc">Eitaa, Bale ve Rubika, ayrı tutulur</string>
+    <string name="guide_pack_ir_desc">Eitaa, Bale ve Rubika, kişisel verilerinizden uzakta</string>
     <string name="guide_pack_ir_text">Bankacılık, okul veya hizmetler için Eitaa, Bale ya da Rubika kullanması gerekenler için. İş profilinde bu uygulamalar kişisel profilinizdeki kişileri, fotoğrafları ve uygulamaları göremez. Paket onlara kişiler, konum, arama kayıtları ve SMS iznini reddeder, Eitaa ile Bale\'nin mesajlarını ve aramalarını çalışır tutar, Rubika\'yı kullanımdan sonra dondurur ve iş profilinde VPN çalışıp çalışmadığını gösterir.</string>
-    <string name="guide_pack_vn">Vietnam: VNeID</string>
-    <string name="guide_pack_vn_desc">Kimlik uygulaması, NFC ve kamera kontrol edilir</string>
+    <string name="guide_pack_vn">Vietnam</string>
+    <string name="guide_pack_vn_desc">VNeID, kimlik uygulaması. Kart okuyucuyu ve kamerayı kontrol eder.</string>
     <string name="guide_pack_vn_text">VNeID kullanması gerekenler için. Uygulama kimlik kartınızın çipini NFC ile okur ve fotoğraf çeker; bu yüzden paket kamerayı bırakır, NFC\'nin çalıştığını kontrol eder, kişiler, konum, mikrofon ve diğer izinleri reddeder ve VNeID\'yi kullanımdan sonra dondurur. Shelter VNeID\'yi adından bulur; bulunamazsa aşağıdan ekleyin.</string>
     <string name="guide_pack_gulf">BAE ve Suudi Arabistan</string>
     <string name="guide_pack_gulf_desc">BOTIM, ToTok, UAE PASS, Tawakkalna, Absher</string>
     <string name="guide_pack_gulf_text">Birleşik Arap Emirlikleri ve Suudi Arabistan\'da kullanılan arama ve devlet uygulamaları için. Arama uygulamaları aramaları ve bildirimleri korur ama ne kişilerinizi (insanları numarasıyla ekleyin) ne de konumunuzu alır. Devlet uygulamaları kullanımdan sonra dondurulur.</string>
     <string name="guide_pack_trip_cn">Çin seyahati</string>
-    <string name="guide_pack_trip_cn_desc">Seyahat için WeChat, Alipay, DiDi ve Amap; evdeyken uykuda</string>
+    <string name="guide_pack_trip_cn_desc">WeChat, Alipay, DiDi ve Amap. Seyahate kadar dondurulmuş.</string>
     <string name="guide_pack_trip_cn_text">Çin seyahati için uygulamalar. Konum izinleri kalır (haritalar ve yolculuklar için) ama kişilere erişemezler ve seyahat başlayana kadar dondurulmuş kalırlar. Seyahati kendiniz açın ya da telefon Çin\'deyken Shelter açsın, eve dönünce kapatsın.</string>
     <string name="guide_pack_trip">Kendi seyahatiniz</string>
     <string name="guide_pack_trip_desc">Yurt dışında gereken uygulamalar, her ülke için</string>
@@ -176,11 +176,11 @@
     <string name="guide_pack_extra_remove">Bu uygulama paketten çıkarılsın mı? Ayarları olduğu gibi kalır.</string>
     <string name="guide_pack_extra_remove_yes">Çıkar</string>
     <string name="guide_pack_add">Başka bir uygulama ekle</string>
-    <string name="guide_pack_add_desc">Bu pakete dahil olması gereken bir iş profili uygulaması</string>
+    <string name="guide_pack_add_desc">Bu pakete bir iş uygulaması ekle</string>
     <string name="guide_pack_setup">Kur</string>
     <string name="guide_pack_apply">Uygulamaları kur</string>
     <string name="guide_pack_apply_again">Yeniden kur</string>
-    <string name="guide_pack_apply_desc">İş profilinde bulunan uygulamalar için izinleri reddet ve kullanımdan sonra dondur</string>
+    <string name="guide_pack_apply_desc">Verilerinize erişimlerini engelle ve kullanımdan sonra dondur</string>
     <string name="guide_pack_applied_at">%1$s tarihinde kuruldu. Uygulama ekledikten sonra dokunun.</string>
     <string name="guide_pack_apply_yes">Kur</string>
     <string name="guide_pack_opt_refuse">Her uygulama için listelenen izinleri reddet</string>
@@ -246,7 +246,7 @@
 
     <!-- İnceleme kutucuğu -->
     <string name="guide_tile">Uygulamayı 10 dk göster</string>
-    <string name="guide_inspect_section">İnceleme kutucuğu</string>
+    <string name="guide_inspect_section">Bir uygulamayı 10 dakika göster</string>
     <string name="guide_inspect_intro">Biri bir uygulamayı görmek istediğinde, Hızlı Ayarlar\'daki kutucuk onu iş profilinde on dakikalığına aktifleştirir ve açar. Ardından Shelter onu yeniden dondurur.</string>
     <string name="guide_inspect_app">Kutucuğun gösterdiği uygulama</string>
     <string name="guide_inspect_now">Şimdi göster</string>
@@ -313,7 +313,7 @@
     </plurals>
     <string name="guide_kt_inexact">Shelter burada kesin zamanlı alarm kullanamayabilir, bu yüzden Android kontrolleri 20 dakikaya kadar geciktirebilir.</string>
     <string name="guide_kt_work_worse">İş uygulamaları kişisel olanlardan daha kötü sonuç verdi. Telefonlar iş profiline ayrı davranır: iş uygulamalarına aynı pil ayarlarını, iş profilinin kendi ayarlarında da verin.</string>
-    <string name="guide_kt_fix">%1$s cihazınızda değiştirmeniz gerekenler:</string>
+    <string name="guide_kt_fix">%1$s telefonunuzda değiştirmeniz gerekenler:</string>
     <string name="guide_kt_done_title">Gece testi bitti</string>
     <string name="guide_kt_done_desc">Sonuçları görmek için Shelter, Plus, Kurulum rehberi, \"Telefonum iş uygulamalarını durduruyor mu?\" yolunu açın.</string>
     <string name="guide_kt_work_battery">İş profilinin pil ayarları</string>
@@ -322,7 +322,7 @@
 
     <!-- Android 17 (Sağlık kontrolünde) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_lan">Yerel ağ izni</string>
+    <string name="guide_a17_lan">Wi-Fi ağınızdaki cihazlar</string>
     <string name="guide_a17_lan_none">Hiçbir iş uygulaması ev ağınızdaki cihazlara erişmek istemiyor</string>
     <plurals name="guide_a17_lan_ok">
         <item quantity="one">Ev ağınıza erişmek isteyen iş uygulamasının buna izni var</item>
@@ -348,7 +348,7 @@
 
     <!-- Profilin kendi ayarları -->
     <string name="guide_settings_intro">Her satır, bir ayarlar ekranının iş profiline ait kopyasını açar; bu ekranları gizleyen veya griye çeviren telefonlarda da.</string>
-    <string name="guide_settings_lead">Bir ayarlar ekranının iş profiline ait kopyasını açın.</string>
+    <string name="guide_settings_lead">İş profilinin kendi ayarlarını her seferinde bir ekran olarak açın.</string>
     <string name="guide_settings_you">Hesaplar ve güvenlik</string>
     <string name="guide_settings_apps">Uygulamalar</string>
     <string name="guide_settings_privacy">Gizlilik ve erişim</string>
@@ -387,7 +387,7 @@
     <string name="guide_screen_connected_desc">Profiller arasında konuşmasına izin verilen uygulamalar</string>
     <string name="guide_screen_profile">İş profili ayarları</string>
     <string name="guide_screen_profile_desc">Profilin kendi sayfası, iş takvimi gibi paylaşım anahtarlarıyla</string>
-    <string name="guide_screen_profile_desc_short">Kendi sayfası, iş takvimi gibi anahtarlarla</string>
+    <string name="guide_screen_profile_desc_short">Paylaşım anahtarları, örneğin takviminizdeki iş etkinlikleri</string>
     <string name="guide_screen_home">Tüm ayarlar</string>
     <string name="guide_screen_home_desc">İş profilinin ayarlar uygulaması</string>
 
@@ -457,8 +457,8 @@
     <string name="guide_translate_desc_short">Kendi dilinizdeki makine çevirisini düzeltin</string>
 
     <!-- Shelter Plus kendisi ne yapıyor -->
-    <string name="guide_self">Shelter Plus\'ın kendisi ne yapıyor</string>
-    <string name="guide_self_desc">İzinleri ve nedenleri, internete her bağlandığı an</string>
+    <string name="guide_self">Shelter\'ın kendisi ne yapıyor</string>
+    <string name="guide_self_desc">Shelter neler yapabilir ve ne zaman internete bağlanır</string>
     <string name="guide_self_intro">Shelter, telefonunuzda iş profili üzerinde çok yetkisi olan bir misafirdir. Burada neye sahip olduğunu ve internetle ne yaptığını görebilirsiniz.</string>
     <string name="guide_self_lead">Shelter telefonunuzda neler yapabilir ve ne zaman internete bağlanır.</string>
     <string name="guide_self_status_ask">Yalnızca siz isteyince bağlanır</string>
@@ -491,11 +491,11 @@
     <string name="guide_self_permissions">İzinler</string>
     <string name="guide_self_owner">İş profilinin yöneticisi</string>
     <string name="guide_self_owner_desc">İş profilini Shelter oluşturdu ve onu yönetiyor: orada uygulamaları dondurabilir, izinleri reddedebilir ve kurallar koyabilir. Kişisel profilinizde böyle bir yetkisi yok.</string>
-    <string name="guide_self_owner_desc_short">İş profilini yönetir. Kendi uygulamalarınızda bu yetkisi yok.</string>
+    <string name="guide_self_owner_desc_short">Shelter iş profilini yönetir. Kişisel uygulamalarınızı yönetemez.</string>
     <string name="guide_self_source">Her izin, GitHub\'daki Shelter Plus kaynak kodunda, AndroidManifest.xml dosyasında bir açıklamayla birlikte de listelenir.</string>
     <string name="guide_perm_on">izin verildi</string>
     <string name="guide_perm_off">izin verilmedi</string>
-    <string name="guide_perm_state_both">Kişisel profil: %1$s · iş profili: %2$s</string>
+    <string name="guide_perm_state_both">Kişisel: %1$s · İş: %2$s</string>
     <string name="guide_perm_state_personal_on">İzin verildi</string>
     <string name="guide_perm_state_personal_off">İzin verilmedi</string>
     <string name="guide_perm_other_why">%1$s, Shelter\'ın bir özelliği veya kitaplığı tarafından kullanılır</string>
@@ -539,4 +539,19 @@
     <string name="guide_perm_apps_why">Bazı telefonlar (MIUI, MagicOS) uygulama listesini bu iznin arkasına gizler; Shelter uygulamalarınızı göstermek için buna ihtiyaç duyar</string>
     <string name="guide_perm_shizuku">Shizuku</string>
     <string name="guide_perm_shizuku_why">Yalnızca Shizuku kullanıyorsanız: ona ihtiyaç duyan ekstralar için, örneğin onay sormadan klonlama</string>
+
+    <!-- Shelter Plus: yeni metinler -->
+    <string name="guide_packs_open">Hazır kurulumlar</string>
+    <string name="guide_pack_cn_antifraud_app">Dolandırıcılıkla mücadele uygulaması (Ulusal Dolandırıcılıkla Mücadele Merkezi)</string>
+    <string name="guide_inspect_status_none">Henüz uygulama seçilmedi</string>
+    <string name="guide_lock_phone_first">Android önce telefon için bir ekran kilidi ister. Ardından iş uygulamalarına ayrı bir kilit verebilirsiniz.</string>
+    <string name="guide_screen_apps_work_tab">Sonra üstteki İş sekmesine dokunun.</string>
+    <string name="guide_listeners_missing">Telefonunuzda iş uygulamaları için böyle bir ekran yok. Bunun yerine Shelter\'ın Bildirimler sayfası bu erişimi isteyebilir.</string>
+    <string name="guide_self_status_filter_only">Yalnızca reklam filtresi için çevrimiçi</string>
+    <string name="guide_self_last_check">Son kontrol: %1$s</string>
+    <string name="guide_self_update_how_auto">Günde bir kez ve \"Güncellemeleri denetle\" düğmesine dokunduğunuzda</string>
+    <string name="guide_self_update_how_manual">Yalnızca \"Güncellemeleri denetle\" düğmesine dokunduğunuzda. Shelter en yeni sürümü GitHub\'a sorar</string>
+    <string name="guide_self_filter_counts">Kontrol edilen: %1$d, engellenen: %2$d</string>
+    <string name="guide_self_filter_how">Açık. Shelter iş uygulamalarının hangi sitelere ulaşmaya çalıştığını kontrol eder ve reklamları ve izleyicileri engeller. Ağınızın kendi sunucusunu, yoksa Quad9\'u kullanır</string>
+    <string name="guide_self_traffic_status">Kişisel: %1$s · İş: %2$s</string>
 </resources>

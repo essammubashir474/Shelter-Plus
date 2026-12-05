@@ -144,7 +144,7 @@
     <string name="netx_exc_needs_lockdown">İstisnalar yalnızca kilitleme açıkken çalışır. lockdown=true da gönderin.</string>
 
     <!-- Android'in ağ günlüğü -->
-    <string name="netx_activity">VPN\'inize dokunmayan ağ günlüğü</string>
+    <string name="netx_activity">Ağ günlüğü (VPN\'inizle çalışır)</string>
     <string name="netx_activity_on">İş uygulamalarının bağlandığı sunucuları kaydet</string>
     <string name="netx_activity_on_desc">Android\'in sorgulanan adlar ve bağlanılan sunucular için tuttuğu kendi günlüğü. VPN gerektirmez, bu yüzden VPN uygulamanız kalabilir.</string>
     <string name="netx_activity_confirm">Android, bir iş uygulamasının sorguladığı her adı ve bağlandığı her sunucuyu kaydeder ve kaydı yaklaşık bir buçuk saatte bir Shelter\'a verir. Shelter en son 3000 kaydı yalnızca bu telefonda tutar.\n\nBu açıkken iş profilinin Hızlı Ayarlar\'ında, kuruluşunuzun ağ trafiğini görebildiği yazabilir: o kuruluş sizsiniz.</string>
@@ -192,7 +192,7 @@
     <string name="netx_see">İş uygulamalarının gördükleri</string>
     <string name="netx_see_check">Ağı kontrol et</string>
     <string name="netx_see_check_desc">İş ve kişisel uygulamaların gördüğü şekliyle VPN, DNS sunucusu ve ağ. Hiçbir yere bir şey gönderilmez.</string>
-    <string name="netx_see_ip">Genel IP adresini öğren</string>
+    <string name="netx_see_ip">İnternet adresinizi görün</string>
     <string name="netx_see_ip_desc">Sunucuların iş uygulamaları ve kişisel uygulamalar için gördüğü adres ve ülke. İnternetteki bir sunucuya sorar.</string>
     <string name="netx_see_ip_confirm">Shelter, ifconfig.co sunucusuna (o yanıt vermezse am.i.mullvad.net sunucusuna) bir kez iş profilinden, bir kez de kişisel taraftan sorar. Bu sunucular, her web sitesi gibi genel IP adresinizi görür; başka hiçbir şey gönderilmez.</string>
     <string name="netx_see_ip_go">Öğren</string>
@@ -242,7 +242,7 @@
     <string name="netplus_filter_short">Reklam ve izleyicileri engelle</string>
     <string name="netplus_filter_desc_short">Yaklaşık 80.000 reklam, izleyici ve kötü amaçlı siteye erişilemez</string>
     <string name="netplus_soft_cutoff_short">İnternet kesikken de filtrele</string>
-    <string name="netplus_soft_cutoff_desc_short">Filtre çalışır; interneti kesik olanlar daha zayıf engellenir</string>
+    <string name="netplus_soft_cutoff_desc_short">Reklamlar engelli kalır; interneti kesik uygulamalar tam kesilmez</string>
     <string name="netplus_schedule_desc_short">Seçilen uygulamalar iki saat arası internetsiz kalır, örneğin gece</string>
     <string name="netx_entry_desc_short">Yalnızca Wi-Fi, filtre listeleri, Güvenli Arama, şifreli DNS vb.</string>
     <string name="net_block_all_short">İş internetini tamamen kes</string>
@@ -261,7 +261,7 @@
     <string name="netx_lead">İş uygulamalarının internete nasıl çıktığı üzerinde ince ayar.</string>
     <string name="netx_exc_short">VPN olmadan izinli uygulamalar</string>
     <string name="netx_exc_status_no_vpn">Her zaman açık VPN uygulaması gerekli</string>
-    <string name="netx_exc_status_shelter">Shelter VPN yerini tutarken olmaz</string>
+    <string name="netx_exc_status_shelter">Shelter\'ın filtresi açıkken kapalı</string>
     <string name="netx_filter_off_desc_short">Filtre listeleri, şifreli DNS ve Güvenli Arama onunla çalışır</string>
     <string name="netx_lists_auto_desc_short">Haftada bir, yalnızca Wi-Fi veya başka bir sınırsız ağda</string>
     <string name="netx_dns_strict_short">Asla şifresiz DNS kullanma</string>
@@ -270,7 +270,7 @@
     <string name="netx_activity_on_desc_short">Android\'in kendi günlüğü. VPN gerektirmez, sizinki kalabilir</string>
     <string name="netx_safe_adult_desc_short">HaGeZi yetişkin listesini filtreye ekler</string>
     <string name="netx_see_check_desc_short">İş ve kişisel uygulamaların gözünden VPN, DNS ve ağ</string>
-    <string name="netx_see_ip_desc_short">Sunucuların gördüğü adres. İnternetteki bir sunucuya sorar</string>
+    <string name="netx_see_ip_desc_short">Sitelerin gördüğü adres. Bir siteye bir kez sorar</string>
 
     <!-- Ağ günlüğü (Android'in kendi) -->
     <string name="netx_activity_lead">İş uygulamalarınızın hangi sunucularla konuştuğu.</string>
@@ -284,4 +284,23 @@
         <item quantity="one">%d istisna</item>
         <item quantity="other">%d istisna</item>
     </plurals>
+
+    <!-- Shelter Plus: yeni metinler -->
+    <plurals name="netx_lists_summary_n">
+        <item quantity="one">%1$s. Yaklaşık %2$s siteyi engeller.</item>
+        <item quantity="other">%1$s. Yaklaşık %2$s siteyi engeller.</item>
+    </plurals>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="one">(yaklaşık %1$d alan adı)</item>
+        <item quantity="other">(yaklaşık %1$d alan adı)</item>
+    </plurals>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="one">Bu, yaklaşık %1$d alan adı demek.</item>
+        <item quantity="other">Bu, yaklaşık %1$d alan adı demek.</item>
+    </plurals>
+    <plurals name="netx_dns_stats_n">
+        <item quantity="one">Son değişiklikten beri: %1$d sorgu yanıtlandı, %2$d başarısız oldu.</item>
+        <item quantity="other">Son değişiklikten beri: %1$d sorgu yanıtlandı, %2$d başarısız oldu.</item>
+    </plurals>
+    <string name="netx_activity_empty_off">Burada bir şey yok. Kayıt kapalı.</string>
 </resources>

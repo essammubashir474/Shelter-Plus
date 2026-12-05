@@ -17,4 +17,8 @@
     <string name="guide_goal_work_short">Робота</string>
     <string name="guide_goal_privacy_short">Приватність</string>
     <string name="guide_goal_explore_short">Просто гляну</string>
+
+    <string name="welcome_notifications_title">Сповіщення</string>
+    <string name="welcome_notifications">Shelter Plus повідомляє, коли програми заморожено або коли вони потребують вашої уваги. Дозволити сповіщення?</string>
+    <string name="welcome_notifications_allow">Дозволити</string>
 </resources>

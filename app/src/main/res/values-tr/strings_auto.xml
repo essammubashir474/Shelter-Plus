@@ -8,7 +8,7 @@
         <item quantity="other">%d uygulama kendiliğinden donar</item>
     </plurals>
     <string name="automation_status_off">Henüz hiçbir şey otomatik dondurulmuyor</string>
-    <string name="automation_status_api_on">MacroDroid: açık</string>
+    <string name="automation_status_api_on">Diğer uygulamalar: açık</string>
     <string name="automation_category_plus_short">Daha fazla otomasyon</string>
     <string name="automation_screen_off_short">Ekran kapandıktan sonra dondur</string>
     <string name="automation_api_desc_short">MacroDroid ve Tasker dondurur, aktifleştirir, açar ve kilitler</string>
@@ -43,8 +43,8 @@
     <string name="rules_hero_add">Kural ekle</string>
     <string name="rules_undo_desc_short">Kural ya da modun değiştirdiğini bir bildirimle geri alın</string>
     <string name="auto_rules">Kurallar</string>
-    <string name="auto_rules_open">Kurallar</string>
-    <string name="auto_rules_open_desc">Bir uygulama açıldığında, başka bir ülkede, birkaç koşulla…</string>
+    <string name="auto_rules_open">Kuralları aç</string>
+    <string name="auto_rules_open_desc">Bir uygulama açıldığında, seyahat ettiğinizde ve daha fazlasında bir şey yapın</string>
     <string name="auto_rules_tap_hint">Duraklatmak, koşul eklemek (\"yalnızca şu durumda…\"), paylaşmak veya silmek için bir kurala dokunun.</string>
     <string name="auto_rules_note">Konumlar için (eve varmak, işten ayrılmak) Shelter\'ın konumunuza sürekli erişmesi gerekirdi; bu yüzden bunu Wi-Fi kurallarına ya da Shelter\'ın eklentisiyle MacroDroid veya Tasker\'a bırakır. Uygulamalarla ilgili kurallar iş profilinde kullanım erişimi gerektirir; mobil ağla ilgili kurallar hiçbir izin gerektirmez.</string>
     <string name="auto_rule_app_open">bir iş uygulaması açıldığında…</string>
@@ -180,11 +180,11 @@
 
     <!-- Telefonu değiştiren modlar -->
     <string name="auto_phone">Telefon ayarlarını değiştiren modlar</string>
-    <string name="auto_phone_desc">Bir mod zil modunu, Rahatsız Etmeyin modunu, parlaklığı ve medya sesini de ayarlayabilir. Bunları Modlar\'da seçin: bir moda dokunun, ardından \"Telefon ayarları\". Shelter\'da mod değiştirdiğinizde (Plus sekmesinde de) veya bir otomasyon uygulamasından (menüde Bu sayfayı otomatikleştir) değişirler. Bir zamanlama, kural, kutucuk veya başka bir uygulamanın yaptığı geçiş de, \"İş Ekran Görüntülerini Eşitle\" açıkken onları değiştirir (mesajı iş profilinden o taşır).</string>
+    <string name="auto_phone_desc">Bir mod zil modunu, Rahatsız Etmeyin modunu, parlaklığı ve medya sesini de ayarlayabilir. Bunları Modlar\'da seçin: bir moda dokunun, ardından \"Telefon ayarları\". Shelter\'da mod değiştirdiğinizde (Plus sekmesinde de) veya bir otomasyon uygulamasından (menüde Bu sayfayı otomatikleştir) değişirler. Bir zamanlama, kural, kutucuk veya başka bir uygulamanın yaptığı geçiş de, \"İş ekran görüntülerini kopyala\" açıkken onları değiştirir (mesajı iş profilinden o taşır).</string>
     <string name="auto_phone_dnd">Rahatsız Etmeyin erişimi</string>
-    <string name="auto_phone_dnd_needed">Rahatsız Etmeyin ve sessiz zil için gerekli. Shelter\'a izin vermek için dokunun.</string>
+    <string name="auto_phone_dnd_needed">Bir modun Rahatsız Etmeyin\'i açmasını veya telefonu sessize almasını sağlar. İzin vermek için dokunun</string>
     <string name="auto_phone_write">Sistem ayarlarını değiştirme</string>
-    <string name="auto_phone_write_needed">Parlaklık için gerekli. Shelter\'a izin vermek için dokunun.</string>
+    <string name="auto_phone_write_needed">Bir modun ekran parlaklığını değiştirmesini sağlar. İzin vermek için dokunun</string>
     <string name="auto_phone_modes">Modları aç</string>
     <string name="auto_phone_modes_desc">Her modun neyi değiştireceğini seçin</string>
     <string name="auto_phone_dnd_ask">Rahatsız Etmeyin modunu değiştirmek veya telefonu sessize almak için Android sizden Shelter\'a bir kez izin vermenizi ister. Sonraki ekranda Shelter\'ı seçin ve izin verin.</string>
@@ -250,7 +250,7 @@
     <string name="auto_cfg_title">Uygulama ayarları</string>
     <string name="auto_cfg_intro">%1$s uygulamasının sunduğu ayarlar. Bir değişiklik, uygulama ayarlarını bir sonraki okuyuşunda, çoğu zaman yeniden açıldığında geçerli olur.</string>
     <string name="auto_cfg_mode_intro">\"%2$s\" modunun açıkken %1$s uygulamasında değiştirdikleri. Mod bitince ayarlar eski hâline döner.</string>
-    <string name="auto_cfg_lead">%1$s uygulamasının, Shelter\'ın ayarlamasına izin verdiği ayarlar.</string>
+    <string name="auto_cfg_lead">%1$s uygulamasının, Shelter\'ın sizin için değiştirebileceği ayarları.</string>
     <string name="auto_cfg_mode_lead">\"%2$s\" modunun %1$s uygulamasında değiştirdiği ayarlar.</string>
     <plurals name="auto_cfg_status_n">
         <item quantity="one">%d ayar yapıldı</item>
@@ -258,7 +258,7 @@
     </plurals>
     <string name="auto_cfg_status_none">Henüz hiçbir şey ayarlanmadı</string>
     <string name="auto_cfg_filter_active">Şu anda bir mod bunların bazılarını değiştiriyor; mod bitince eski hâline dönerler.</string>
-    <string name="auto_cfg_empty">Bu uygulama hiçbir ayar bildirmiyor.</string>
+    <string name="auto_cfg_empty">Bu uygulamanın Shelter\'ın değiştirebileceği ayarı yok.</string>
     <string name="auto_cfg_quick">Hızlı kurulum</string>
     <string name="auto_cfg_safer">Daha güvenli gezinme</string>
     <string name="auto_cfg_safer_desc">Gizli mod kapalı, Güvenli Arama ve YouTube\'un Kısıtlanmış modu açık, yetişkin siteleri filtrelenmiş (uygulama bunlardan hangisini sunuyorsa)</string>
@@ -305,7 +305,7 @@
     <string name="auto_powers_desc">Shelter\'ın yetkilerinden birini iş profilindeki bir uygulamaya verin: örneğin Hail veya App Manager uygulamaları dondurabilsin ya da bir VPN uygulaması kendi sertifikasını yükleyebilsin. Uygulama bu yetkiyi daha sonra size sormadan, kendi başına kullanabilir.</string>
     <string name="auto_powers_old">Android 8 veya üstü gerekli.</string>
     <string name="auto_powers_give">Bir uygulamaya yetki ver</string>
-    <string name="auto_powers_give_desc">Bir iş uygulaması, ardından neler yapabileceğini seçin</string>
+    <string name="auto_powers_give_desc">Bir iş uygulamasının kendi başına uygulama dondurmasına veya ayar değiştirmesine izin verin</string>
     <string name="auto_powers_for">%1$s neler yapabilir</string>
     <string name="auto_powers_confirm_title">%1$s uygulamasına bu yetkiler verilsin mi?</string>
     <string name="auto_powers_confirm">%1$s, iş profilinde size sormadan şunları yapabilecek:\n%2$s\n\nYalnızca güvendiğiniz uygulamalara yetki verin. Yetkileri istediğiniz zaman buradan geri alabilirsiniz.</string>
@@ -358,4 +358,28 @@
     <string name="auto_share_part_kids">çocuk modu</string>
     <string name="auto_share_part_phone">telefon ayarları</string>
     <string name="auto_share_part_filters">uygulama ayarları</string>
+
+    <!-- Shelter Plus: yeni metinler -->
+    <string name="auto_phone_status_partly">Onayınız gerekiyor</string>
+    <plurals name="auto_folder_all_desc_n">
+        <item quantity="one">%1$d uygulama</item>
+        <item quantity="other">%1$d uygulama</item>
+    </plurals>
+    <string name="auto_cfg_status_empty">Değiştirilecek ayar yok</string>
+    <plurals name="auto_cfg_paste_confirm_n">
+        <item quantity="one">%2$s uygulamasının bu ayarı kopyaladığınızla değiştirilsin mi?</item>
+        <item quantity="other">%2$s uygulamasının bu ayarları kopyaladığınız %1$d ayarla değiştirilsin mi?</item>
+    </plurals>
+    <plurals name="auto_share_is_mode_n">
+        <item quantity="one">%2$d uygulamalı \"%1$s\" adlı bir mod. Uygulama yalnızca iş profilinizde varsa eklenir.</item>
+        <item quantity="other">%2$d uygulamalı \"%1$s\" adlı bir mod. Yalnızca iş profilinizde olan uygulamalar eklenir.</item>
+    </plurals>
+    <plurals name="auto_share_is_folder_n">
+        <item quantity="one">%2$d uygulamalı \"%1$s\" adlı bir iş klasörü.</item>
+        <item quantity="other">%2$d uygulamalı \"%1$s\" adlı bir iş klasörü.</item>
+    </plurals>
+    <plurals name="auto_share_done_mode_n">
+        <item quantity="one">\"%1$s\" modu eklendi (%2$d / %3$d uygulama).</item>
+        <item quantity="other">\"%1$s\" modu eklendi (%2$d / %3$d uygulama).</item>
+    </plurals>
 </resources>

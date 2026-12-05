@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">Ответы работают на копиях в личном профиле. Включите также «Показывать рабочие уведомления в личном профиле».</string>
     <string name="fn_car">Android Auto и часы</string>
     <string name="fn_car_desc">Что где работает</string>
-    <string name="fn_car_explain">Смарт-часы (Wear OS, Galaxy Watch, большинство фитнес-часов) показывают копии с кнопкой «Ответить».\n\nAndroid Auto читает их вслух и даёт ответить голосом. Он показывает сообщения только тех приложений, что установлены из Play Маркета, поэтому для Shelter Plus включите «Неизвестные источники» в настройках для разработчиков Android Auto (чтобы их увидеть, нажмите на номер версии десять раз).\n\nВаши ответы уходят через кнопку «Ответить» самого рабочего приложения и только пока профили связаны («Синхронизация рабочих скриншотов»).</string>
+    <string name="fn_car_explain">Смарт-часы (Wear OS, Galaxy Watch, большинство фитнес-часов) показывают копии с кнопкой «Ответить».\n\nAndroid Auto читает их вслух и даёт ответить голосом. Он показывает сообщения только тех приложений, что установлены из Play Маркета, поэтому для Shelter Plus включите «Неизвестные источники» в настройках для разработчиков Android Auto (чтобы их увидеть, нажмите на номер версии десять раз).\n\nВаши ответы уходят через кнопку «Ответить» самого рабочего приложения и только пока профили связаны («Копировать рабочие скриншоты»).</string>
     <string name="fn_reply_me">Вы</string>
     <string name="fn_reply_label">Ответить</string>
     <string name="fn_reply_read">Отметить как прочитанное</string>
@@ -112,7 +112,7 @@
     </plurals>
     <string name="fn_call_bad">Проблемы</string>
     <string name="fn_call_warn">Стоит проверить</string>
-    <string name="fn_call_ok">В порядке</string>
+    <string name="fn_call_ok">Всё в порядке</string>
     <string name="fn_call_info">Полезно знать</string>
     <string name="fn_call_more">Ещё</string>
     <string name="fn_call_again">Проверить снова</string>
@@ -141,7 +141,7 @@
     <string name="fn_chk_fsi_bad">Не может показывать экран вызова</string>
     <string name="fn_chk_fsi_bad_desc">Звонки видны только как маленькое уведомление. Нажмите, чтобы разрешить ему полноэкранные уведомления.</string>
     <string name="fn_chk_fsi_none">Не просит экран вызова</string>
-    <string name="fn_chk_fsi_none_desc">Это приложение показывает звонки по-своему.</string>
+    <string name="fn_chk_fsi_none_desc">Это приложение показывает звонки по-своему</string>
     <string name="fn_chk_channel_never">Звонков пока не было</string>
     <string name="fn_chk_channel_never_desc">Попросите кого-нибудь позвонить вам через это приложение и проверьте снова: тогда Shelter увидит, как приходят его звонки.</string>
     <string name="fn_chk_channel_seen">Звонок замечен</string>
@@ -155,8 +155,8 @@
     <string name="fn_chk_background_bad">Ограничено в фоне</string>
     <string name="fn_chk_background_bad_desc">Android останавливает приложение, когда его нет на экране, поэтому звонки не приходят. Нажмите, чтобы снять ограничение.</string>
     <string name="fn_chk_battery_ok">Без оптимизации батареи</string>
-    <string name="fn_chk_battery_warn">Оптимизация батареи включена</string>
-    <string name="fn_chk_battery_warn_desc">Звонки могут опаздывать, пока телефон спит. Нажмите, найдите приложение в списке рабочего профиля и выберите «Не экономить».</string>
+    <string name="fn_chk_battery_warn">Экономия батареи может задерживать звонки</string>
+    <string name="fn_chk_battery_warn_desc">Нажмите, найдите приложение и выберите «Не экономить». Иначе звонки могут опаздывать, пока телефон спит.</string>
     <string name="fn_chk_overlay_ok">Может появляться поверх других приложений</string>
     <string name="fn_chk_overlay_warn">Не может появляться поверх других приложений</string>
     <string name="fn_chk_overlay_warn_desc">Некоторым мессенджерам это нужно для экрана вызова. Нажмите, чтобы разрешить.</string>
@@ -167,11 +167,11 @@
     <string name="fn_chk_dnd_ok">Режим «Не беспокоить» выключен</string>
     <string name="fn_chk_dnd_on">Режим «Не беспокоить» включён</string>
     <string name="fn_chk_dnd_on_desc">Звонки рабочих приложений могут не звучать, если приложение не в исключениях. Нажмите, чтобы открыть настройки.</string>
-    <string name="fn_chk_maker">Правила батареи от %1$s</string>
-    <string name="fn_chk_maker_desc">Производители телефонов добавляют свои правила для батареи, о которых Android не может сообщить. Нажмите, чтобы увидеть шаги для вашего телефона.</string>
+    <string name="fn_chk_maker">Дополнительные правила батареи на телефонах %1$s</string>
+    <string name="fn_chk_maker_desc">Нажмите, чтобы увидеть шаги для вашего телефона. Эти правила могут останавливать звонки, а Android их не видит.</string>
 
     <!-- Рабочий звук -->
-    <string name="fn_sound">Рабочий звук</string>
+    <string name="fn_sound">Рабочие звуки</string>
     <string name="fn_sound_notification">Рабочий звук уведомлений</string>
     <string name="fn_sound_ringtone">Рабочая мелодия звонка</string>
     <string name="fn_sound_loading">…</string>
@@ -227,7 +227,7 @@
         <item quantity="other">%d имени или слова</item>
     </plurals>
     <string name="fn_digest_on_short">Доставлять разом</string>
-    <string name="fn_digest_on_desc_short">Убираются и приходят все вместе в %1$s</string>
+    <string name="fn_digest_on_desc_short">Придерживаются и показываются все вместе в %1$s</string>
     <string name="fn_digest_silent_desc_short">Чтобы его уведомления молчали до доставки сводки</string>
     <string name="fn_away_groups_desc_short">Выкл.: ответ получают только чаты с одним человеком</string>
     <string name="fn_media_on_short">Рабочая музыка в личных плеерах</string>
@@ -249,5 +249,15 @@
         <item quantity="few">%d проверки пройдены</item>
         <item quantity="many">%d проверок пройдено</item>
         <item quantity="other">%d проверки пройдено</item>
+    </plurals>
+
+    <!-- Shelter Plus: новые тексты -->
+    <string name="fn_away_on_hours_short">В нерабочее время чаты в выбранных приложениях получат ответ один раз</string>
+    <string name="fn_away_log_none_today">Сегодня ничего не отправлено. Нажмите, чтобы увидеть последние.</string>
+    <plurals name="fn_call_info_n">
+        <item quantity="one">Полезно знать: %d</item>
+        <item quantity="few">Полезно знать: %d</item>
+        <item quantity="many">Полезно знать: %d</item>
+        <item quantity="other">Полезно знать: %d</item>
     </plurals>
 </resources>

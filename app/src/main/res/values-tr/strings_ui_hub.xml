@@ -31,9 +31,9 @@
     <string name="hub_automation_desc_short">Zamanlayıcı veya MacroDroid ile dondurma</string>
     <string name="hub_apps_desc_short">Uygulama ekleyin ve güncel tutun</string>
     <string name="hub_power_desc_short">Kısayollar, klasörler, uygulama ayarları</string>
-    <string name="hub_work_settings_desc_short">İki taraf arasında neler geçebilir</string>
+    <string name="hub_work_settings_desc_short">Paylaşım, gizlilik, kilit ve ağ</string>
     <string name="hub_guide_desc_short">İhtiyacınıza göre adımlar</string>
-    <string name="hub_help_desc_short">Her şey nasıl çalışır, sade bir dille</string>
+    <string name="hub_help_desc_short">Her şey nasıl çalışır</string>
     <string name="hub_health_desc_short">Her şey çalışıyor mu?</string>
     <string name="hub_update_desc_short">En yeni sürümü alın</string>
     <string name="hub_look_desc_short">Renkler, düzen ve eğlenceli ekstralar</string>
@@ -76,7 +76,7 @@
 
     <!-- Shelter sözlüğü -->
     <string name="term_title">Shelter sözlüğü</string>
-    <string name="term_title_desc">İş profili, dondurma, modlar ve daha fazlası, sade bir dille</string>
+    <string name="term_title_desc">İş profili, dondurma, modlar ve daha fazlası</string>
     <string name="term_work_profile">İş profili</string>
     <string name="term_work_profile_desc">İş uygulamaları için ayrı alan: evrak çantası işaretli uygulamalar.</string>
     <string name="term_freeze">Dondurma ve aktifleştirme</string>
@@ -137,4 +137,9 @@
 
     <!-- İş profili ayarları -->
     <string name="work_hub_lead">Tüm iş profili için kurallar: paylaşım, gizlilik, kilit ve ağ.</string>
+
+    <plurals name="stats_status_freezes">
+        <item quantity="one">Uygulamalar sizin için %d kez donduruldu</item>
+        <item quantity="other">Uygulamalar sizin için %d kez donduruldu</item>
+    </plurals>
 </resources>

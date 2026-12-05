@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">Yanıtlar, kişisel profildeki kopyalarda çalışır. \"İş bildirimlerini kişisel profilde göster\" seçeneğini de açın.</string>
     <string name="fn_car">Android Auto ve saatler</string>
     <string name="fn_car_desc">Ne nerede çalışır</string>
-    <string name="fn_car_explain">Akıllı saatler (Wear OS, Galaxy Watch, çoğu fitness saati) kopyaları Yanıtla düğmeleriyle gösterir.\n\nAndroid Auto onları sesli okur ve sesle yanıt vermenizi sağlar. Yalnızca Play Store\'dan yüklenen uygulamaların mesajlarını gösterir; bu yüzden Shelter Plus için Android Auto\'nun geliştirici ayarlarında \"Bilinmeyen kaynaklar\" seçeneğini açın (bu ayarları görmek için sürüm numarasına on kez dokunun).\n\nYanıtlarınız iş uygulamasının kendi Yanıtla düğmesiyle ve yalnızca iki profil bağlıyken gider (\"İş Ekran Görüntülerini Eşitle\").</string>
+    <string name="fn_car_explain">Akıllı saatler (Wear OS, Galaxy Watch, çoğu fitness saati) kopyaları Yanıtla düğmeleriyle gösterir.\n\nAndroid Auto onları sesli okur ve sesle yanıt vermenizi sağlar. Yalnızca Play Store\'dan yüklenen uygulamaların mesajlarını gösterir; bu yüzden Shelter Plus için Android Auto\'nun geliştirici ayarlarında \"Bilinmeyen kaynaklar\" seçeneğini açın (bu ayarları görmek için sürüm numarasına on kez dokunun).\n\nYanıtlarınız iş uygulamasının kendi Yanıtla düğmesiyle ve yalnızca iki profil bağlıyken gider (\"İş ekran görüntülerini kopyala\").</string>
     <string name="fn_reply_me">Siz</string>
     <string name="fn_reply_label">Yanıtla</string>
     <string name="fn_reply_read">Okundu olarak işaretle</string>
@@ -102,7 +102,7 @@
     </plurals>
     <string name="fn_call_bad">Sorunlar</string>
     <string name="fn_call_warn">Bakmaya değer</string>
-    <string name="fn_call_ok">Sorun yok</string>
+    <string name="fn_call_ok">Her şey yolunda</string>
     <string name="fn_call_info">Bilmekte fayda var</string>
     <string name="fn_call_more">Daha fazla</string>
     <string name="fn_call_again">Yeniden kontrol et</string>
@@ -131,7 +131,7 @@
     <string name="fn_chk_fsi_bad">Arama ekranını gösteremez</string>
     <string name="fn_chk_fsi_bad_desc">Aramalar yalnızca küçük bir bildirim olarak görünür. Tam ekran bildirimlere izin vermek için dokunun.</string>
     <string name="fn_chk_fsi_none">Arama ekranı istemiyor</string>
-    <string name="fn_chk_fsi_none_desc">Bu uygulama aramaları kendi yöntemiyle gösterir.</string>
+    <string name="fn_chk_fsi_none_desc">Bu uygulama aramaları kendi yöntemiyle gösterir</string>
     <string name="fn_chk_channel_never">Henüz arama görülmedi</string>
     <string name="fn_chk_channel_never_desc">Birinin sizi bu uygulamadan aramasını sağlayın, sonra yeniden kontrol edin: Shelter böylece aramaların nasıl geldiğini görür.</string>
     <string name="fn_chk_channel_seen">Bir arama görüldü</string>
@@ -145,8 +145,8 @@
     <string name="fn_chk_background_bad">Arka planda kısıtlanmış</string>
     <string name="fn_chk_background_bad_desc">Android, ekranda değilken onu durdurur, bu yüzden aramalar gelmez. Kısıtlamayı kaldırmak için dokunun.</string>
     <string name="fn_chk_battery_ok">Pil için optimize edilmemiş</string>
-    <string name="fn_chk_battery_warn">Pil için optimize edilmiş</string>
-    <string name="fn_chk_battery_warn_desc">Telefon uykudayken aramalar geç gelebilir. Dokunun, iş profilinin listesinde uygulamayı bulun ve \"Optimize etme\" seçeneğini seçin.</string>
+    <string name="fn_chk_battery_warn">Pil tasarrufu aramaları geciktirebilir</string>
+    <string name="fn_chk_battery_warn_desc">Dokunun, uygulamayı bulun ve \"Optimize etme\" seçeneğini seçin. Aksi hâlde telefon uykudayken aramalar geç gelebilir.</string>
     <string name="fn_chk_overlay_ok">Diğer uygulamaların üzerinde görünebilir</string>
     <string name="fn_chk_overlay_warn">Diğer uygulamaların üzerinde görünemez</string>
     <string name="fn_chk_overlay_warn_desc">Bazı mesajlaşma uygulamalarının arama ekranını göstermek için buna ihtiyacı var. İzin vermek için dokunun.</string>
@@ -157,11 +157,11 @@
     <string name="fn_chk_dnd_ok">Rahatsız Etmeyin kapalı</string>
     <string name="fn_chk_dnd_on">Rahatsız Etmeyin açık</string>
     <string name="fn_chk_dnd_on_desc">Uygulamaya izin verilmedikçe iş uygulamalarının aramaları sessiz kalabilir. Ayarlar için dokunun.</string>
-    <string name="fn_chk_maker">%1$s pil kuralları</string>
-    <string name="fn_chk_maker_desc">Telefon üreticileri, Android\'in bildiremediği kendi pil kurallarını ekler. Telefonunuza özel adımlar için dokunun.</string>
+    <string name="fn_chk_maker">%1$s telefonlarda ek pil kuralları</string>
+    <string name="fn_chk_maker_desc">Telefonunuza özel adımlar için dokunun. Bu kurallar aramaları durdurabilir ve Android onları göremez.</string>
 
     <!-- İş sesi -->
-    <string name="fn_sound">İş sesi</string>
+    <string name="fn_sound">İş sesleri</string>
     <string name="fn_sound_notification">İş bildirim sesi</string>
     <string name="fn_sound_ringtone">İş zil sesi</string>
     <string name="fn_sound_loading">…</string>
@@ -211,7 +211,7 @@
         <item quantity="other">%d ad veya kelime</item>
     </plurals>
     <string name="fn_digest_on_short">Toplu teslim et</string>
-    <string name="fn_digest_on_desc_short">Kenara alınır, %1$s saatlerinde toplu gelir</string>
+    <string name="fn_digest_on_desc_short">Bekletilir, sonra %1$s saatlerinde birlikte gösterilir</string>
     <string name="fn_digest_silent_desc_short">Bildirimleri bir araya gelene kadar sessiz kalsın diye</string>
     <string name="fn_away_groups_desc_short">Kapalıyken: yalnızca tek kişilik sohbetler yanıt alır</string>
     <string name="fn_media_on_short">Kişisel oynatıcılarda iş müziği</string>
@@ -228,5 +228,13 @@
     <plurals name="fn_call_status_ok_n">
         <item quantity="one">%d kontrol başarılı</item>
         <item quantity="other">%d kontrol başarılı</item>
+    </plurals>
+
+    <!-- Shelter Plus: yeni metinler -->
+    <string name="fn_away_on_hours_short">Mesai dışında seçili uygulamalardaki sohbetler yanıtınızı bir kez alır</string>
+    <string name="fn_away_log_none_today">Bugün gönderilen yok. Son gönderilenleri görmek için dokunun.</string>
+    <plurals name="fn_call_info_n">
+        <item quantity="one">Bilinmesi gereken %d şey</item>
+        <item quantity="other">Bilinmesi gereken %d şey</item>
     </plurals>
 </resources>
