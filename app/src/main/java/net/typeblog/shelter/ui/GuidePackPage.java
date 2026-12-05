@@ -6,8 +6,10 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.text.TextUtils;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -42,7 +44,39 @@ public class GuidePackPage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_help;
+        return R.color.cat_guide;
+    }
+
+    @Override
+    protected int pageIcon() {
+        GuidePacks.Pack p = pack();
+        return p != null && p.trip != null ? R.drawable.ic_p_wifi : R.drawable.ic_p_language;
+    }
+
+    // An active trip is never folded away
+    private boolean mTripActive = false;
+
+    @Override
+    protected int[] openSections() {
+        return mTripActive ? new int[]{R.string.guide_pack_apps, R.string.guide_pack_setup, R.string.guide_trip_section}
+                : new int[]{R.string.guide_pack_apps, R.string.guide_pack_setup};
+    }
+
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.guide_trip_section) {
+            return getString(mTripActive ? R.string.guide_trip_now : R.string.plus_off);
+        }
+        if (section == R.string.guide_pack_vpn || section == R.string.guide_pack_id_check) {
+            // The checks' rows are titled with their result: "NFC is on · The camera can be used"
+            List<CharSequence> titles = new ArrayList<>();
+            for (int i = 0; i < category.getPreferenceCount(); i++) {
+                Preference p = category.getPreference(i);
+                if (p.isVisible() && !TextUtils.isEmpty(p.getTitle())) titles.add(p.getTitle());
+            }
+            return titles.isEmpty() ? null : TextUtils.join(" · ", titles);
+        }
+        return null;
     }
 
     private static String roleText(PlusPage page, int role) {
@@ -88,6 +122,7 @@ public class GuidePackPage extends PlusPage {
                 // An empty answer shows "not reachable"
                 mStatus = s == null ? new Bundle() : s;
                 mPersonal = personal;
+                // Rebuilds the rows and arranges the page again (states of folded sections)
                 refresh();
             });
         }).start();
@@ -97,7 +132,8 @@ public class GuidePackPage extends PlusPage {
     protected void build(PreferenceScreen screen) {
         GuidePacks.Pack pack = pack();
         if (pack == null) return;
-        text(screen, getString(pack.text));
+        // The pack in one line; its full text behind Learn more
+        HeroPreference hero = hero(screen, getText(pack.summary), getText(pack.text));
         Bundle s = mStatus;
         if (s == null) {
             text(screen, getString(R.string.guide_loading));
@@ -111,21 +147,24 @@ public class GuidePackPage extends PlusPage {
             text(screen, getString(R.string.work_profile_unreachable));
             return;
         }
+        mTripActive = pack.trip != null && s.getBoolean("tripActive");
 
         // ---- the apps, and where they are ----
         PreferenceCategory apps = section(screen, R.string.guide_pack_apps);
         String[] pkgs = s.getStringArray("packages");
         boolean[] frozen = s.getBooleanArray("frozen");
         int[] refused = s.getIntArray("refused");
+        int inWork = 0;
         for (int i = 0; i < pack.apps.length; i++) {
             GuidePacks.App app = pack.apps[i];
             String pkg = pkgs != null && i < pkgs.length ? pkgs[i] : "";
             if (!pkg.isEmpty()) {
+                inWork++;
                 StringBuilder state = new StringBuilder(getString(R.string.guide_pack_in_work));
                 if (frozen[i]) state.append(" · ").append(getString(R.string.guide_pack_frozen));
                 if (refused[i] > 0) state.append(" · ").append(getResources().getQuantityString(R.plurals.guide_pack_refused, refused[i], refused[i]));
                 state.append('\n').append(roleText(this, app.role));
-                item(apps, "✔  " + app.name, state.toString(), R.drawable.ic_p_work, null);
+                mark(item(apps, app.name, state.toString(), R.drawable.ic_p_work, null), MARK_OK);
                 continue;
             }
             // Not in the work profile: in the personal one? Then it can be cloned.
@@ -146,11 +185,21 @@ public class GuidePackPage extends PlusPage {
         for (int i = 0; extras != null && i < extras.length; i++) {
             String pkg = extras[i];
             String label = extraLabels != null && i < extraLabels.size() ? extraLabels.get(i) : pkg;
-            item(apps, "✔  " + label, getString(R.string.guide_pack_extra, roleText(this, pack.extraRole)),
+            mark(item(apps, label, getString(R.string.guide_pack_extra, roleText(this, pack.extraRole)),
                     R.drawable.ic_p_work, () -> confirm(label, getString(R.string.guide_pack_extra_remove), getString(R.string.guide_pack_extra_remove_yes), () -> {
                         work(FeatGuide.PACK_ADD, args("pack", pack.id, "package", pkg, "on", false));
                         refresh();
-                    }));
+                    })), MARK_OK);
+        }
+        // The state on top: how many of its apps are there, set up or not, trip on or not
+        if (pack.apps.length > 0) {
+            CharSequence state = getResources().getQuantityString(R.plurals.guide_pack_found, pack.apps.length,
+                    inWork, pack.apps.length);
+            if (s.getBoolean("applied")) state = TextUtils.concat(state, " · ", getString(R.string.guide_pack_applied_short));
+            if (mTripActive) state = TextUtils.concat(state, " · ", getString(R.string.guide_trip_on_short));
+            hero.status(state, mTripActive ? HeroPreference.TONE_WARN : HeroPreference.TONE_NORMAL);
+        } else if (mTripActive) {
+            hero.status(getString(R.string.guide_trip_now), HeroPreference.TONE_WARN);
         }
         item(apps, R.string.guide_pack_add, R.string.guide_pack_add_desc, R.drawable.ic_p_apps,
                 () -> pickOneWorkApp(getString(R.string.guide_pack_add), pkg -> {
@@ -177,7 +226,7 @@ public class GuidePackPage extends PlusPage {
                                 refresh();
                             }));
             if (!s.getBoolean("usageAccess")) {
-                item(setup, getString(R.string.guide_pack_usage), getString(R.string.guide_pack_usage_desc),
+                item(setup, R.string.guide_pack_usage, R.string.guide_pack_usage_desc, R.string.guide_pack_usage_desc_short,
                         R.drawable.ic_p_stats, () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));
             }
         }
@@ -201,7 +250,7 @@ public class GuidePackPage extends PlusPage {
         checked[0] = true;
         checked[1] = true;
         new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.guide_pack_apply)
+                .setCustomTitle(dialogTitle(getString(R.string.guide_pack_apply)))
                 .setMultiChoiceItems(options.toArray(new String[0]), checked, (d, which, isChecked) -> checked[which] = isChecked)
                 .setPositiveButton(R.string.guide_pack_apply_yes, (d, w) -> {
                     Bundle r = work(FeatGuide.PACK_APPLY, args("pack", pack.id, "refuse", checked[0], "freeze", checked[1],
@@ -224,47 +273,56 @@ public class GuidePackPage extends PlusPage {
     private void buildVpnCheck(PreferenceCategory cat, Bundle s) {
         boolean any = false;
         String alwaysOn = s.getString("alwaysOnVpn", "");
+        // Each row is titled with its result; the mark says good or worth a look
         if (!alwaysOn.isEmpty()) {
             any = true;
-            item(cat, "⚠  " + getString(R.string.guide_vpn_always_on, s.getString("alwaysOnVpnLabel", alwaysOn)),
+            mark(item(cat, getString(R.string.guide_vpn_always_on, s.getString("alwaysOnVpnLabel", alwaysOn)),
                     getString(R.string.guide_vpn_always_on_desc), R.drawable.ic_p_network,
-                    () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.NetworkFragment()));
+                    () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.NetworkFragment())), MARK_WARN);
         }
         if (s.getBoolean("filterOn")) {
             any = true;
-            item(cat, "⚠  " + getString(R.string.guide_vpn_filter), getString(R.string.guide_vpn_filter_desc),
-                    R.drawable.ic_p_dns, () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.NetworkFragment()));
+            mark(item(cat, getString(R.string.guide_vpn_filter), getString(R.string.guide_vpn_filter_desc),
+                    R.drawable.ic_p_dns, () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.NetworkFragment())),
+                    MARK_WARN);
         } else if (s.getBoolean("vpnActive") && alwaysOn.isEmpty()) {
             any = true;
-            item(cat, "⚠  " + getString(R.string.guide_vpn_active), getString(R.string.guide_vpn_active_desc),
-                    R.drawable.ic_p_network, () -> GuideUi.openWorkScreen(this, "home", null));
+            mark(item(cat, getString(R.string.guide_vpn_active), getString(R.string.guide_vpn_active_desc),
+                    R.drawable.ic_p_network, () -> GuideUi.openWorkScreen(this, "home", null)), MARK_WARN);
         }
-        if (!any) item(cat, "✔  " + getString(R.string.guide_vpn_none), getString(R.string.guide_vpn_none_desc), R.drawable.ic_p_network, null);
+        if (!any) {
+            mark(item(cat, getString(R.string.guide_vpn_none), getString(R.string.guide_vpn_none_desc),
+                    R.drawable.ic_p_network, null), MARK_OK);
+        }
     }
 
     private void buildIdCheck(PreferenceCategory cat, Bundle s) {
         if (!s.getBoolean("hasNfc")) {
-            item(cat, "⚠  " + getString(R.string.guide_nfc_none), getString(R.string.guide_nfc_none_desc), R.drawable.ic_p_android, null);
+            mark(item(cat, getString(R.string.guide_nfc_none), getString(R.string.guide_nfc_none_desc),
+                    R.drawable.ic_p_android, null), MARK_WARN);
         } else if (!s.getBoolean("nfcOn")) {
-            item(cat, "⚠  " + getString(R.string.guide_nfc_off), getString(R.string.guide_nfc_off_desc), R.drawable.ic_p_android, () -> {
+            mark(item(cat, getString(R.string.guide_nfc_off), getString(R.string.guide_nfc_off_desc), R.drawable.ic_p_android, () -> {
                 expectReturn();
                 try {
                     startActivity(new Intent(Settings.ACTION_NFC_SETTINGS));
                 } catch (RuntimeException e) {
                     startActivity(new Intent(Settings.ACTION_WIRELESS_SETTINGS));
                 }
-            });
+            }), MARK_WARN);
         } else {
-            item(cat, "✔  " + getString(R.string.guide_nfc_ok), getString(R.string.guide_nfc_ok_desc), R.drawable.ic_p_android, null);
+            mark(item(cat, getString(R.string.guide_nfc_ok), getString(R.string.guide_nfc_ok_desc),
+                    R.drawable.ic_p_android, null), MARK_OK);
         }
         if (s.getBoolean("cameraBlocked")) {
-            item(cat, "⚠  " + getString(R.string.guide_camera_blocked), getString(R.string.guide_camera_blocked_desc),
-                    R.drawable.ic_p_privacy, () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.PrivacyFragment()));
+            mark(item(cat, getString(R.string.guide_camera_blocked), getString(R.string.guide_camera_blocked_desc),
+                    R.drawable.ic_p_privacy, () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.PrivacyFragment())),
+                    MARK_WARN);
         } else if (s.getBoolean("cameraRefused")) {
-            item(cat, "⚠  " + getString(R.string.guide_camera_refused), getString(R.string.guide_camera_refused_desc),
-                    R.drawable.ic_p_privacy, () -> ((SettingsActivity) requireActivity()).openPage(new PermissionsPage()));
+            mark(item(cat, getString(R.string.guide_camera_refused), getString(R.string.guide_camera_refused_desc),
+                    R.drawable.ic_p_privacy, () -> ((SettingsActivity) requireActivity()).openPage(new PermissionsPage())),
+                    MARK_WARN);
         } else {
-            item(cat, "✔  " + getString(R.string.guide_camera_ok), null, R.drawable.ic_p_privacy, null);
+            mark(item(cat, getString(R.string.guide_camera_ok), null, R.drawable.ic_p_privacy, null), MARK_OK);
         }
     }
 
@@ -274,7 +332,7 @@ public class GuidePackPage extends PlusPage {
         String country = s.getString("tripCountry", "");
         String home = s.getString("homeCountry", "");
         String here = s.getString("networkCountry", "");
-        text(cat, getString(R.string.guide_trip_intro));
+        note(cat, getString(R.string.guide_trip_intro));
         toggle(cat, R.string.guide_trip_now, R.string.guide_trip_now_desc, R.drawable.ic_p_unfreeze, active, value -> {
             Bundle r = work(value ? FeatGuide.TRIP_START : FeatGuide.TRIP_END, args("pack", pack.id));
             return r != null && r.getBoolean("ok");

@@ -66,12 +66,17 @@ public class PillNavBar extends LinearLayout {
     }
 
     public void addItem(int icon, int label) {
+        addItem(icon, getContext().getText(label));
+    }
+
+    // A tab with a label chosen in code (ShortText.pick() of a new and an old name)
+    public void addItem(int icon, CharSequence label) {
         final int index = mItems.size();
         Context c = getContext();
         FrameLayout item = new FrameLayout(c);
         item.setClickable(true);
         item.setFocusable(true);
-        item.setContentDescription(c.getString(label));
+        item.setContentDescription(label);
 
         LinearLayout column = new LinearLayout(c);
         column.setOrientation(VERTICAL);

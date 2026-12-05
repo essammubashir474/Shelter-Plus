@@ -36,11 +36,13 @@ final class GuideChecks {
     // ---- set-up by goal ----
 
     static final String PREF_GOAL = "plus_guide_goal";
-    static final Set<String> GOALS = new HashSet<>(Arrays.asList("second", "untrusted", "kids", "work", "privacy"));
+    // "explore": just looking around; it switches nothing on
+    static final Set<String> GOALS = new HashSet<>(Arrays.asList("second", "untrusted", "kids", "work", "privacy",
+            "explore"));
 
     static Bundle setGoal(Context context, String goal) {
         if (goal == null || !GOALS.contains(goal)) {
-            return PlusCommands.error("goal must be one of second, untrusted, kids, work, privacy");
+            return PlusCommands.error("goal must be one of second, untrusted, kids, work, privacy, explore");
         }
         Plus.store().setString(PREF_GOAL, goal);
         ArrayList<String> applied = new ArrayList<>();
@@ -62,7 +64,11 @@ final class GuideChecks {
     static Bundle goalStatus(Context context) {
         Bundle r = PlusCommands.ok();
         r.putString("goal", Plus.store().getString(PREF_GOAL, ""));
-        r.putInt("apps", Plus.userApps(context).size());
+        List<ApplicationInfo> apps = Plus.userApps(context);
+        r.putInt("apps", apps.size());
+        int frozen = 0;
+        for (ApplicationInfo info : apps) if (Plus.isFrozen(context, info.packageName)) frozen++;
+        r.putInt("frozen", frozen);
         String ime = "";
         try {
             String s = Settings.Secure.getString(context.getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);

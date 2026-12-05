@@ -1,7 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shelter Plus 2.1, feature group FeatAuto: automation, home screen and power users -->
 <resources>
+    <!-- ==== Auto-freeze and rules page (AutomationFragment) ==== -->
+    <!-- max 90: hero of the page -->
+    <string name="automation_lead">Freeze apps by themselves: when you leave them, at night, or after a restart.</string>
+    <!-- max 40: hero status -->
+    <plurals name="automation_status_n">
+        <item quantity="one">%d app freezes by itself</item>
+        <item quantity="other">%d apps freeze by themselves</item>
+    </plurals>
+    <!-- max 40: hero status when no timer or trigger is set -->
+    <string name="automation_status_off">Nothing freezes by itself yet</string>
+    <!-- max 24: added to the hero status with " · " while other apps may control Shelter -->
+    <string name="automation_status_api_on">MacroDroid: on</string>
+    <!-- max 28: section title -->
+    <string name="automation_category_plus_short">More automation</string>
+    <!-- max 32: title of a row; a time follows as its summary -->
+    <string name="automation_screen_off_short">Freeze after the screen is off</string>
+    <!-- max 70 -->
+    <string name="automation_api_desc_short">MacroDroid and Tasker can freeze, unfreeze, open apps and lock</string>
+    <!-- max 32 -->
+    <string name="api_events_short">Tell other apps what happens</string>
+    <!-- max 70 -->
+    <string name="api_events_desc_receivers_short">Automation apps hear when modes, focus or frozen apps change</string>
+    <!-- max 32 -->
+    <string name="api_receivers_short">Who may get answers</string>
+    <!-- max 70 -->
+    <string name="api_dangerous_desc_short">Wiping, clearing app data, certificates, notification history</string>
+    <!-- max 32 -->
+    <string name="api_dangerous_short">Allow risky commands</string>
+    <!-- max 40: title of the confirmation before allowing them -->
+    <string name="api_dangerous_confirm_title">Allow risky commands?</string>
+    <!-- max 32 -->
+    <string name="api_docs_short">All commands</string>
+    <!-- max 32 -->
+    <string name="automation_api_help_short">How to use it in MacroDroid</string>
+    <!-- max 32 -->
+    <string name="condition_entry_short">Conditions for MacroDroid</string>
+    <!-- max 70 -->
+    <string name="auto_entry_desc_short">Folders, shortcuts, NFC tags, app settings and more</string>
+
     <!-- ==== Power tools page ==== -->
+    <!-- max 90: hero of the Power tools page -->
+    <string name="auto_lead">Extra tools: home-screen folders, named shortcuts, app settings.</string>
     <string name="auto_intro">Power tools for automation and the home screen. Everything here also works from MacroDroid, Tasker or adb (see the automation guide).</string>
     <string name="auto_entry_desc">Work folders, shortcuts, NFC tags, app settings, powers for other apps, sharing set-ups</string>
     <string name="auto_not_here">Not in Shelter</string>
@@ -11,6 +52,19 @@
     <string name="auto_access_give">Allow</string>
 
     <!-- ==== Rules ==== -->
+    <!-- max 90: hero of the Rules page -->
+    <string name="rules_lead">When something happens, Shelter does something for you.</string>
+    <!-- max 40: hero status of the Rules page -->
+    <plurals name="rules_status_n">
+        <item quantity="one">%d rule</item>
+        <item quantity="other">%d rules</item>
+    </plurals>
+    <!-- max 40: hero status while there is no rule -->
+    <string name="rules_status_none">No rules yet</string>
+    <!-- max 14: hero button -->
+    <string name="rules_hero_add">Add a rule</string>
+    <!-- max 70 -->
+    <string name="rules_undo_desc_short">A notification lets you take back what a rule or mode changed</string>
     <string name="auto_rules">Rules</string>
     <string name="auto_rules_open">Rules</string>
     <string name="auto_rules_open_desc">When an app opens, in another country, with several conditions...</string>
@@ -122,9 +176,11 @@
     <string name="auto_folder_gone">This folder was deleted in Shelter.</string>
 
     <!-- ==== Shortcuts ==== -->
-    <string name="auto_shortcuts">Shortcuts with their own name and colour</string>
+    <string name="auto_shortcuts">Shortcuts with a name and colour</string>
     <string name="auto_shortcut_make">Make a shortcut</string>
     <string name="auto_shortcut_make_desc">A home-screen shortcut for a work app with a name and colour of your choice, so that two copies of an app never look the same</string>
+    <!-- max 70 -->
+    <string name="auto_shortcut_make_desc_short">A work app on your home screen, with its own name and colour</string>
     <string name="auto_shortcut_name">Name on the home screen</string>
     <string name="auto_shortcut_name_hint">Like WhatsApp Shop</string>
     <string name="auto_shortcut_color">Colour</string>
@@ -149,7 +205,7 @@
 
     <!-- ==== Modes that change the phone ==== -->
     <string name="auto_phone">Modes that change the phone</string>
-    <string name="auto_phone_desc">A mode can also set the ringer, Do Not Disturb, the brightness and the media volume. Choose them in Modes: tap a mode, then \"Phone settings\". They change when you switch modes in Shelter (also on the Plus tab), or with the command main.modePhone. A switch made by a schedule, a rule, a tile or another app changes them too, while Sync Work Screenshots is on (it carries the message from the work profile).</string>
+    <string name="auto_phone_desc">A mode can also set the ringer, Do Not Disturb, the brightness and the media volume. Choose them in Modes: tap a mode, then \"Phone settings\". They change when you switch modes in Shelter (also on the Plus tab), or from an automation app (Automate this page, in the menu). A switch made by a schedule, a rule, a tile or another app changes them too, while Sync Work Screenshots is on (it carries the message from the work profile).</string>
     <string name="auto_phone_dnd">Do Not Disturb access</string>
     <string name="auto_phone_dnd_needed">Needed for Do Not Disturb and the silent ringer. Tap to allow Shelter.</string>
     <string name="auto_phone_write">Change system settings</string>
@@ -212,17 +268,30 @@
     <string name="auto_cfg">App settings</string>
     <string name="auto_cfg_desc">Many apps let whoever manages them set some of their settings: Chrome (incognito, SafeSearch, blocked sites), Brave, Edge, Gboard and more. Shelter manages the work profile, so it can set them for work apps. Each app decides which ones it honours. A mode can change them too: Modes, tap a mode, \"App settings in this mode\".</string>
     <string name="auto_cfg_choose">Change an app\'s settings</string>
-    <string name="auto_cfg_choose_desc">Shows the work apps that offer settings (● = some are set)</string>
+    <string name="auto_cfg_choose_desc">Work apps that offer settings; a check mark means some are set</string>
     <string name="auto_cfg_none">None of your work apps offers settings for whoever manages it.</string>
     <string name="auto_cfg_mode_choose">App settings in \"%1$s\"</string>
     <string name="auto_cfg_title">App settings</string>
     <string name="auto_cfg_intro">The settings %1$s offers. A change takes effect the next time the app reads its settings, often when it is opened again.</string>
     <string name="auto_cfg_mode_intro">What the mode \"%2$s\" changes in %1$s while it is on. When the mode ends, the settings go back to what they were.</string>
+    <!-- max 90: hero of the app settings page. %1$s: the app's name -->
+    <string name="auto_cfg_lead">Settings %1$s lets Shelter set for it.</string>
+    <!-- max 90: hero of the app settings page of a mode. %1$s: the app's name, %2$s: the mode's name -->
+    <string name="auto_cfg_mode_lead">Settings of %1$s that the mode \"%2$s\" changes.</string>
+    <!-- max 40: hero status: how many settings are set -->
+    <plurals name="auto_cfg_status_n">
+        <item quantity="one">%d setting set</item>
+        <item quantity="other">%d settings set</item>
+    </plurals>
+    <!-- max 40: hero status while none is set -->
+    <string name="auto_cfg_status_none">Nothing set yet</string>
     <string name="auto_cfg_filter_active">A mode is changing some of these right now; they go back when it ends.</string>
     <string name="auto_cfg_empty">This app declares no settings.</string>
     <string name="auto_cfg_quick">Quick set-up</string>
     <string name="auto_cfg_safer">Safer browsing</string>
     <string name="auto_cfg_safer_desc">Incognito off, SafeSearch and YouTube\'s restricted mode on, adult sites filtered (whichever of these the app offers)</string>
+    <!-- max 70 -->
+    <string name="auto_cfg_safer_desc_short">Incognito off, SafeSearch on, adult sites filtered</string>
     <string name="auto_cfg_safer_confirm">Set %1$s up for safer browsing?</string>
     <string name="auto_cfg_apply">Apply</string>
     <string name="auto_cfg_settings">Settings</string>

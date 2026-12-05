@@ -31,6 +31,43 @@ public class RulesPage extends PlusPage {
         return R.color.cat_automation;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_automation;
+    }
+
+    // A symbol for each trigger, in the same order as TRIGGERS
+    private static int triggerIcon(String trigger) {
+        switch (trigger) {
+            case "charging_on":
+            case "charging_off":
+                return R.drawable.ic_p_battery;
+            case "wifi_on":
+            case "wifi_off":
+                return R.drawable.ic_p_wifi;
+            case "bt_on":
+            case "bt_off":
+                return R.drawable.ic_p_watch;
+            case "headset_on":
+            case "headset_off":
+                return R.drawable.ic_p_mic;
+            case "screen_on":
+                return R.drawable.ic_p_visibility;
+            case "time":
+                return R.drawable.ic_p_schedule;
+            case "app_open":
+            case "app_close":
+                return R.drawable.ic_p_apps;
+            case "sim_changed":
+                return R.drawable.ic_p_sms;
+            case "conditions":
+                return R.drawable.ic_p_list;
+            default:
+                // roaming and countries
+                return R.drawable.ic_p_language;
+        }
+    }
+
     static final String[] TRIGGERS = {"charging_on", "charging_off", "wifi_on", "wifi_off", "bt_on", "bt_off",
             "headset_on", "headset_off", "screen_on", "time", "app_open", "app_close", "roaming_on", "roaming_off",
             "country_in", "country_out", "country_changed", "sim_changed", "conditions"};
@@ -201,40 +238,51 @@ public class RulesPage extends PlusPage {
     }
 
     @Override
+    // Both sections are short: nothing folds (openSections() stays null)
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.rules_intro));
+        HeroPreference hero = hero(screen, R.string.rules_lead, R.string.rules_intro);
         mModes = modes();
         mApps = workApps();
         Bundle list = work(PlusCommands.R_LIST, null);
         ArrayList<Bundle> rules = list == null || list.getParcelableArrayList("rules") == null
                 ? new ArrayList<>() : list.getParcelableArrayList("rules");
+        hero.status(rules.isEmpty() ? getString(R.string.rules_status_none)
+                        : getResources().getQuantityString(R.plurals.rules_status_n, rules.size(), rules.size()),
+                HeroPreference.TONE_NORMAL)
+                .button(getString(R.string.rules_hero_add), () -> pickTrigger(new Bundle()));
 
         PreferenceCategory cat = section(screen, R.string.rules_yours);
         if (rules.isEmpty()) text(cat, getString(R.string.rules_none));
         Context c = requireContext();
         for (Bundle r : rules) {
+            // A paused rule says so in its title, and shows the pause symbol
             item(cat, describe(c, r, mModes, mApps), conditionsSummary(c, r, mModes, mApps),
-                    R.drawable.ic_p_automation, () -> edit(r));
+                    r.getBoolean("enabled", true) ? R.drawable.ic_p_automation : R.drawable.ic_p_pause, () -> edit(r));
         }
         item(cat, R.string.rules_add, R.string.rules_add_desc, R.drawable.ic_p_sparkle, () -> pickTrigger(new Bundle()));
-        if (!rules.isEmpty()) text(cat, getString(R.string.auto_rules_tap_hint));
+        if (!rules.isEmpty()) note(cat, getString(R.string.auto_rules_tap_hint));
 
         PreferenceCategory undo = section(screen, R.string.rules_undo);
         Bundle q = workQuiet(PlusCommands.Q_GET, null);
-        toggle(undo, R.string.rules_undo_switch, R.string.rules_undo_desc, R.drawable.ic_p_undo,
+        toggle(undo, R.string.rules_undo_switch, R.string.rules_undo_desc, R.string.rules_undo_desc_short, R.drawable.ic_p_undo,
                 q == null || q.getBoolean("undo", true), value -> {
                     Bundle res = work(PlusCommands.SET_BOOL, args("key", "plus_undo", "value", value));
                     return res != null && res.getBoolean("ok");
                 });
-        text(screen, getString(R.string.auto_rules_note));
+        // Behind the hero's Learn more
+        note(screen, getString(R.string.auto_rules_note));
     }
 
     // ---- making a rule ----
 
     private void pickTrigger(Bundle rule) {
         String[] labels = new String[TRIGGERS.length];
-        for (int i = 0; i < TRIGGERS.length; i++) labels[i] = getString(TRIGGER_LABELS[i]);
-        chooseOne(getString(R.string.rules_when), labels, -1, which -> {
+        int[] icons = new int[TRIGGERS.length];
+        for (int i = 0; i < TRIGGERS.length; i++) {
+            labels[i] = getString(TRIGGER_LABELS[i]);
+            icons[i] = triggerIcon(TRIGGERS[i]);
+        }
+        actions(getString(R.string.rules_when), labels, icons, -1, which -> {
             String trigger = TRIGGERS[which];
             rule.putString("trigger", trigger);
             switch (trigger) {
@@ -458,7 +506,10 @@ public class RulesPage extends PlusPage {
         String[] options = {getString(enabled ? R.string.rule_pause : R.string.rule_resume),
                 getString(R.string.auto_rule_edit_conditions), getString(R.string.auto_share_this),
                 getString(R.string.rule_delete)};
-        chooseOne(getString(R.string.rules_title), options, -1, which -> {
+        int[] icons = {enabled ? R.drawable.ic_p_pause : R.drawable.ic_p_play, R.drawable.ic_p_list,
+                R.drawable.ic_p_sharing, R.drawable.ic_p_delete};
+        // Deleting is red and last
+        actions(describe(requireContext(), rule, mModes, mApps), options, icons, 3, which -> {
             switch (which) {
                 case 0:
                     rule.putBoolean("enabled", !enabled);
@@ -475,7 +526,7 @@ public class RulesPage extends PlusPage {
                     break;
                 }
                 default:
-                    confirm(getString(R.string.rule_delete), describe(requireContext(), rule, mModes, mApps),
+                    confirmDanger(getString(R.string.rule_delete), describe(requireContext(), rule, mModes, mApps),
                             getString(R.string.rule_delete), () -> {
                                 // While a kids mode is on, only the owner may delete rules
                                 // (asOwner asks)

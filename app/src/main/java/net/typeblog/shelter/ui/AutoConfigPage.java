@@ -41,8 +41,21 @@ public class AutoConfigPage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_automation;
+        return R.color.cat_power;
     }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_tune;
+    }
+
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.auto_cfg_quick, R.string.auto_cfg_settings};
+    }
+
+    // Settings listed before "Show all" (the whole list on its own screen)
+    private static final int SETTINGS_SHOWN = 5;
 
     private String mPkg, mLabel, mMode, mModeName;
     private JSONArray mSchema = new JSONArray();
@@ -56,6 +69,11 @@ public class AutoConfigPage extends PlusPage {
         mLabel = a.getString(ARG_LABEL, mPkg);
         mMode = a.getString(ARG_MODE);
         mModeName = a.getString(ARG_MODE_NAME, "");
+        // The app in one line; what a change does behind Learn more
+        HeroPreference hero = hero(screen,
+                mMode == null ? getString(R.string.auto_cfg_lead, mLabel) : getString(R.string.auto_cfg_mode_lead, mLabel, mModeName),
+                mMode == null ? getString(R.string.auto_cfg_intro, mLabel)
+                        : getString(R.string.auto_cfg_mode_intro, mLabel, mModeName));
         Bundle s = work(FeatAuto.CFG_SCHEMA, args("package", mPkg));
         if (s == null || !s.getBoolean("ok")) {
             text(screen, getString(R.string.plus_work_unreachable));
@@ -75,8 +93,9 @@ public class AutoConfigPage extends PlusPage {
             mValues = modeFilter();
         }
 
-        text(screen, mMode == null ? getString(R.string.auto_cfg_intro, mLabel)
-                : getString(R.string.auto_cfg_mode_intro, mLabel, mModeName));
+        hero.status(mValues.length() == 0 ? getString(R.string.auto_cfg_status_none)
+                : getResources().getQuantityString(R.plurals.auto_cfg_status_n, mValues.length(), mValues.length()),
+                HeroPreference.TONE_NORMAL);
         if (filterActive) text(screen, getString(R.string.auto_cfg_filter_active));
         if (mSchema.length() == 0) {
             text(screen, getString(R.string.auto_cfg_empty));
@@ -86,18 +105,37 @@ public class AutoConfigPage extends PlusPage {
         JSONObject preset = saferBrowsing();
         if (preset.length() > 0) {
             PreferenceCategory quick = section(screen, R.string.auto_cfg_quick);
-            item(quick, R.string.auto_cfg_safer, R.string.auto_cfg_safer_desc, R.drawable.ic_p_kids, () ->
+            item(quick, R.string.auto_cfg_safer, R.string.auto_cfg_safer_desc, R.string.auto_cfg_safer_desc_short,
+                    R.drawable.ic_p_kids, () ->
                     confirm(getString(R.string.auto_cfg_safer), getString(R.string.auto_cfg_safer_confirm, mLabel),
                             getString(R.string.auto_cfg_apply), () -> setValues(preset, true)));
         }
 
+        // Each setting: its value first; the app's description of it on a long press and the
+        // section's (i). On the page itself the ones set come first, then "Show all".
         PreferenceCategory list = section(screen, R.string.auto_cfg_settings);
+        List<JSONObject> entries = new ArrayList<>();
         for (int i = 0; i < mSchema.length(); i++) {
             JSONObject e = mSchema.optJSONObject(i);
             if (e == null || e.optString("key").isEmpty()) continue;
-            String summary = describe(e);
-            if (!e.optString("description").isEmpty()) summary = e.optString("description") + "\n" + summary;
-            item(list, e.optString("title", e.optString("key")), summary, R.drawable.ic_p_tune, () -> edit(e));
+            entries.add(e);
+        }
+        boolean whole = mOnly == R.string.auto_cfg_settings || entries.size() <= SETTINGS_SHOWN + 1;
+        List<JSONObject> shown = entries;
+        if (!whole) {
+            shown = new ArrayList<>();
+            for (JSONObject e : entries) if (mValues.has(e.optString("key"))) shown.add(e);
+            for (JSONObject e : entries) if (!mValues.has(e.optString("key"))) shown.add(e);
+            shown = shown.subList(0, SETTINGS_SHOWN);
+        }
+        for (JSONObject e : shown) {
+            androidx.preference.Preference row = item(list, e.optString("title", e.optString("key")), describe(e),
+                    R.drawable.ic_p_tune, () -> edit(e));
+            if (!e.optString("description").isEmpty()) details(row, e.optString("description"));
+        }
+        if (!whole) {
+            item(list, getResources().getQuantityString(R.plurals.plus_show_all_n, entries.size(), entries.size()), null,
+                    R.drawable.ic_p_list, () -> openSection(R.string.auto_cfg_settings));
         }
 
         PreferenceCategory more = section(screen, R.string.auto_cfg_more);
@@ -109,7 +147,7 @@ public class AutoConfigPage extends PlusPage {
         item(more, R.string.auto_cfg_paste, R.string.auto_cfg_paste_desc, R.drawable.ic_p_download, this::paste);
         item(more, mMode == null ? R.string.auto_cfg_clear : R.string.auto_cfg_clear_mode,
                 mMode == null ? R.string.auto_cfg_clear_desc : R.string.auto_cfg_clear_mode_desc, R.drawable.ic_p_delete,
-                () -> confirm(getString(mMode == null ? R.string.auto_cfg_clear : R.string.auto_cfg_clear_mode),
+                () -> confirmDanger(getString(mMode == null ? R.string.auto_cfg_clear : R.string.auto_cfg_clear_mode),
                         getString(mMode == null ? R.string.auto_cfg_clear_confirm : R.string.auto_cfg_clear_mode_confirm, mLabel),
                         getString(R.string.auto_cfg_apply), () -> {
                             if (mMode == null) {
@@ -123,7 +161,8 @@ public class AutoConfigPage extends PlusPage {
                                         r -> refresh());
                             }
                         }));
-        text(screen, getString(R.string.auto_cfg_note));
+        // Behind the hero's Learn more
+        note(screen, getString(R.string.auto_cfg_note));
     }
 
     private static JSONObject parse(String json) {
@@ -286,7 +325,7 @@ public class AutoConfigPage extends PlusPage {
                     checked[i] = c != null && now.contains(c.optString("value"));
                 }
                 new AlertDialog.Builder(requireContext())
-                        .setTitle(title)
+                        .setCustomTitle(dialogTitle(title))
                         .setMultiChoiceItems(options, checked, (d, which, isChecked) -> checked[which] = isChecked)
                         .setPositiveButton(android.R.string.ok, (d, w) -> {
                             JSONArray chosen = new JSONArray();

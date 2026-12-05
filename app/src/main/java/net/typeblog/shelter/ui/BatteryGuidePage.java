@@ -4,8 +4,10 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.provider.Settings;
 
+import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
@@ -29,6 +31,47 @@ public class BatteryGuidePage extends PlusPage {
         return R.color.cat_notifications;
     }
 
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_battery;
+    }
+
+    // The overnight test is open while it runs or has results
+    private boolean mTestStarted = false;
+
+    @Override
+    protected int[] openSections() {
+        return mTestStarted ? new int[]{R.string.battery_open, R.string.guide_kt_section}
+                : new int[]{R.string.battery_open};
+    }
+
+    private void openOptimization() {
+        expectReturn();
+        try {
+            startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+        } catch (RuntimeException e) {
+            startActivity(new Intent(Settings.ACTION_SETTINGS));
+        }
+    }
+
+    // Back from the phone's settings: the state on top is up to date
+    private boolean mAway = false;
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        mAway = true;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mAway) {
+            mAway = false;
+            refresh();
+        }
+    }
+
     static int brandText() {
         String m = (Build.MANUFACTURER + " " + Build.BRAND).toLowerCase(Locale.ROOT);
         if (m.contains("honor") || m.contains("huawei")) return R.string.battery_honor;
@@ -42,27 +85,30 @@ public class BatteryGuidePage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.battery_intro));
+        HeroPreference hero = hero(screen, R.string.battery_lead, R.string.battery_intro);
+        PowerManager pm = requireContext().getSystemService(PowerManager.class);
+        if (pm == null || pm.isIgnoringBatteryOptimizations(requireContext().getPackageName())) {
+            hero.status(getString(R.string.battery_status_ok), HeroPreference.TONE_GOOD);
+        } else {
+            hero.status(getString(R.string.battery_status_bad), HeroPreference.TONE_WARN)
+                    .button(getString(R.string.battery_hero_fix), this::openOptimization);
+        }
+        // What to change on this phone: titled in code, so it is never folded away
         PreferenceCategory yours = section(screen, getString(R.string.battery_your_phone, Build.MANUFACTURER));
-        text(yours, getString(brandText()));
+        text(yours, getString(brandText())).getExtras().putBoolean(EXTRA_KEEP, true);
         PreferenceCategory open = section(screen, R.string.battery_open);
-        item(open, R.string.battery_open_optimization, R.string.battery_open_optimization_desc, R.drawable.ic_p_battery, () -> {
-            expectReturn();
-            try {
-                startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
-            } catch (RuntimeException e) {
-                startActivity(new Intent(Settings.ACTION_SETTINGS));
-            }
-        });
+        item(open, R.string.battery_open_optimization, R.string.battery_open_optimization_desc, R.drawable.ic_p_battery,
+                this::openOptimization);
         item(open, R.string.battery_open_app_info, R.string.battery_open_app_info_desc, R.drawable.ic_p_settings, () -> {
             expectReturn();
             startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:" + requireContext().getPackageName())));
         });
-        item(open, R.string.battery_open_work_apps, R.string.battery_open_work_apps_desc, R.drawable.ic_p_work, null);
+        item(open, R.string.battery_open_work_apps, R.string.battery_open_work_apps_desc,
+                R.string.battery_open_work_apps_desc_short, R.drawable.ic_p_work, null);
         // The same list of apps, as the work profile itself has it
-        item(open, R.string.guide_kt_work_battery, R.string.guide_kt_work_battery_desc, R.drawable.ic_p_battery,
-                () -> GuideUi.openWorkScreen(this, "battery", null));
+        retitle(item(open, R.string.guide_kt_work_battery, R.string.guide_kt_work_battery_desc, R.drawable.ic_p_battery,
+                () -> GuideUi.openWorkScreen(this, "battery", null)), R.string.guide_kt_work_battery_short);
 
         buildTest(section(screen, R.string.guide_kt_section));
     }
@@ -74,7 +120,8 @@ public class BatteryGuidePage extends PlusPage {
         Bundle work = workQuiet(FeatGuide.KT_RESULT, null);
         boolean started = mine != null && mine.getBoolean("started");
         boolean running = started && mine.getBoolean("running");
-        text(cat, getString(R.string.guide_kt_intro));
+        mTestStarted = started;
+        note(cat, getString(R.string.guide_kt_intro));
         if (running) {
             long[] planned = mine.getLongArray("planned");
             long until = planned == null || planned.length == 0 ? 0 : planned[planned.length - 1];
@@ -102,10 +149,13 @@ public class BatteryGuidePage extends PlusPage {
         // Work apps worse off than personal ones: the work profile needs its own battery settings
         if (haveWork && work.getInt("due") > 0 && personalResult.getInt("due") > 0
                 && work.getInt("missed") + work.getInt("late") > personalResult.getInt("missed") + personalResult.getInt("late")) {
-            text(cat, getString(R.string.guide_kt_work_worse));
+            // A finding to act on: stays on screen
+            text(cat, getString(R.string.guide_kt_work_worse)).getExtras().putBoolean(EXTRA_KEEP, true);
         }
         if (haveWork && work.getInt("missed") + work.getInt("late") + personalResult.getInt("missed") + personalResult.getInt("late") > 0) {
-            text(cat, getString(R.string.guide_kt_fix, Build.MANUFACTURER) + "\n" + getString(brandText()));
+            // What to change, as a row of its own (not glued to the heading with a line break)
+            item(cat, getString(R.string.guide_kt_fix, Build.MANUFACTURER), getString(brandText()),
+                    R.drawable.ic_p_tune, null).getExtras().putBoolean(EXTRA_KEEP, true);
         }
     }
 
@@ -123,19 +173,23 @@ public class BatteryGuidePage extends PlusPage {
         int due = r.getInt("due"), ran = r.getInt("ranCount"), late = r.getInt("late"), missed = r.getInt("missed");
         int off = r.getInt("phoneOff"), maxLate = r.getInt("maxLateMinutes");
         String verdict;
+        int state = 0;
         if (due == 0) {
             verdict = getString(R.string.guide_kt_none_due);
         } else if (missed > 0) {
-            verdict = "⚠  " + getResources().getQuantityString(R.plurals.guide_kt_missed, due, missed, due);
+            verdict = getResources().getQuantityString(R.plurals.guide_kt_missed, due, missed, due);
+            state = MARK_WARN;
         } else if (late > 0) {
-            verdict = "⚠  " + getResources().getQuantityString(R.plurals.guide_kt_late, due, late, due, maxLate);
+            verdict = getResources().getQuantityString(R.plurals.guide_kt_late, due, late, due, maxLate);
+            state = MARK_WARN;
         } else if (ran == 0) {
             // Nothing ran and nothing is missed: the checks due are still within their 10 minutes,
             // or fell into a restart of the phone. "All 0 checks ran on time" would say nothing.
             boolean waiting = due - off > 0 || r.getBoolean("running");
             verdict = getString(waiting ? R.string.guide_kt_none_ran : R.string.guide_kt_none_counts);
         } else {
-            verdict = "✔  " + getResources().getQuantityString(R.plurals.guide_kt_fine, ran, ran, maxLate);
+            verdict = getResources().getQuantityString(R.plurals.guide_kt_fine, ran, ran, maxLate);
+            state = MARK_OK;
         }
         List<String> detail = new ArrayList<>();
         // "0 of 1 check ran, 0 min late on average" says nothing the verdict does not
@@ -145,6 +199,10 @@ public class BatteryGuidePage extends PlusPage {
         }
         if (off > 0) detail.add(getResources().getQuantityString(R.plurals.guide_kt_off, off, off));
         if (!r.getBoolean("exact", true)) detail.add(getString(R.string.guide_kt_inexact));
-        item(cat, side + ": " + verdict, detail.isEmpty() ? null : String.join("\n", detail), icon, null);
+        // The side as the title, the verdict (in words, next to its mark) as the summary; the
+        // numbers behind it on a long press and the section's (i)
+        Preference row = item(cat, side, verdict, icon, null);
+        if (!detail.isEmpty()) details(row, String.join("\n\n", detail));
+        if (state != 0) mark(row, state);
     }
 }

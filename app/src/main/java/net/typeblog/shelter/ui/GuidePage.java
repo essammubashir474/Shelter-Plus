@@ -1,6 +1,7 @@
 package net.typeblog.shelter.ui;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -22,46 +23,83 @@ public class GuidePage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_help;
+        return R.color.cat_guide;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_sparkle;
+    }
+
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.guide_goal_section, R.string.guide_phone_section};
     }
 
     private SettingsActivity activity() {
         return (SettingsActivity) requireActivity();
     }
 
+    // Back from the goal's checklist: its progress is shown up to date
+    private boolean mAway = false;
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        mAway = true;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mAway) {
+            mAway = false;
+            refresh();
+        }
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
-        screen.addPreference(new ArtPreference(requireContext(), R.drawable.art_pip_think, 96));
-        text(screen, getString(R.string.guide_intro));
+        HeroPreference hero = hero(screen, R.string.guide_lead, R.string.guide_intro);
+        hero.art(R.drawable.art_pip_think);
 
         // ---- set-up by goal ----
         PreferenceCategory goal = section(screen, R.string.guide_goal_section);
         Bundle status = workQuiet(FeatGuide.GOAL, null);
         String current = status != null && status.getBoolean("ok") ? status.getString("goal", "") : "";
         String summary;
+        Runnable openGoal = () -> activity().openPage(new GuideGoalPage());
         if (current.isEmpty()) {
             summary = getString(R.string.guide_goal_none);
+            hero.status(getString(R.string.guide_status_none), HeroPreference.TONE_NORMAL)
+                    .button(getString(R.string.guide_hero_choose), openGoal);
         } else {
             int[] progress = GuideGoalPage.progress(requireContext(), current, status);
             // No step to tick ("0 of 0 steps done"): just the goal
             summary = progress[1] == 0 ? getString(GuideGoalPage.goalTitle(current))
                     : getResources().getQuantityString(R.plurals.guide_goal_progress, progress[1],
                     getString(GuideGoalPage.goalTitle(current)), progress[0], progress[1]);
+            CharSequence name = GuideGoalPage.goalTile(requireContext(), current);
+            hero.status(progress[1] == 0 ? name
+                            : TextUtils.concat(name, " · ", getString(R.string.plus_step_left, progress[0], progress[1])),
+                    progress[1] > 0 && progress[0] >= progress[1] ? HeroPreference.TONE_GOOD : HeroPreference.TONE_NORMAL)
+                    .button(getString(R.string.guide_hero_continue), openGoal);
+            if (progress[1] > 0) hero.progress(progress[0], progress[1]);
         }
-        item(goal, getString(R.string.guide_goal), summary, R.drawable.ic_p_sparkle,
-                () -> activity().openPage(new GuideGoalPage()));
+        item(goal, getString(R.string.guide_goal), summary, R.drawable.ic_p_sparkle, openGoal);
 
         // ---- country packs ----
         PreferenceCategory packs = section(screen, R.string.guide_packs_section);
-        item(packs, R.string.guide_packs, R.string.guide_packs_desc, R.drawable.ic_p_language,
-                () -> activity().openPage(new GuidePacksPage()));
+        item(packs, R.string.guide_packs, R.string.guide_packs_desc, R.string.guide_packs_desc_short,
+                R.drawable.ic_p_language, () -> activity().openPage(new GuidePacksPage()));
 
         // ---- the phone ----
         PreferenceCategory phone = section(screen, R.string.guide_phone_section);
         item(phone, R.string.guide_kill, R.string.guide_kill_desc, R.drawable.ic_p_battery,
                 () -> activity().openPage(new BatteryGuidePage()));
+        // Straight to the Android 17 part of the health check
         item(phone, R.string.guide_a17, R.string.guide_a17_desc, R.drawable.ic_p_android,
-                () -> activity().openPage(new HealthPage()));
+                () -> openSection(activity(), HealthPage.class, R.string.guide_a17_section));
         item(phone, R.string.guide_settings, R.string.guide_settings_desc, R.drawable.ic_p_settings,
                 () -> activity().openPage(new GuideSettingsPage()));
 
@@ -72,10 +110,10 @@ public class GuidePage extends PlusPage {
         PreferenceCategory trust = section(screen, R.string.guide_trust_section);
         item(trust, R.string.guide_self, R.string.guide_self_desc, R.drawable.ic_p_privacy,
                 () -> activity().openPage(new GuideSelfPage()));
-        item(trust, R.string.guide_report, R.string.guide_report_desc, R.drawable.ic_p_link,
-                () -> GuideUi.reportApp(this));
-        item(trust, R.string.guide_translate, R.string.guide_translate_desc, R.drawable.ic_p_language,
-                () -> GuideUi.openUrl(this, TRANSLATE_URL));
+        item(trust, R.string.guide_report, R.string.guide_report_desc, R.string.guide_report_desc_short,
+                R.drawable.ic_p_link, () -> GuideUi.reportApp(this));
+        item(trust, R.string.guide_translate, R.string.guide_translate_desc, R.string.guide_translate_desc_short,
+                R.drawable.ic_p_language, () -> GuideUi.openUrl(this, TRANSLATE_URL));
     }
 
     // "Keep sharing settings from breaking" (idea 100)
@@ -86,12 +124,13 @@ public class GuidePage extends PlusPage {
             return;
         }
         boolean on = s.getBoolean("on");
-        toggle(cat, R.string.guide_keep, R.string.guide_keep_desc, R.drawable.ic_p_sharing, on, value -> {
-            Bundle r = work(FeatGuide.KEEPER, args("on", value));
-            if (r == null || !r.getBoolean("ok")) return false;
-            getListView().post(this::refresh);
-            return true;
-        });
+        retitle(toggle(cat, R.string.guide_keep, R.string.guide_keep_desc, R.string.guide_keep_desc_short,
+                R.drawable.ic_p_sharing, on, value -> {
+                    Bundle r = work(FeatGuide.KEEPER, args("on", value));
+                    if (r == null || !r.getBoolean("ok")) return false;
+                    getListView().post(this::refresh);
+                    return true;
+                }), R.string.guide_keep_short);
         if (!on) return;
         int calendar = length(s.getStringArray("calendar")), connected = length(s.getStringArray("connected")),
                 widgets = length(s.getStringArray("widgets"));
@@ -104,7 +143,9 @@ public class GuidePage extends PlusPage {
         String kept = parts.isEmpty() ? getString(R.string.guide_keep_kept_nothing)
                 : getString(R.string.guide_keep_kept, String.join(" · ", parts));
         long last = s.getLong("lastCheck");
-        text(cat, kept + "\n" + getString(R.string.guide_keep_last, last == 0
+        // Two whole sentences, two rows (not glued together with a line break)
+        text(cat, kept);
+        text(cat, getString(R.string.guide_keep_last, last == 0
                 ? getString(R.string.guide_never) : GuideUi.time(requireContext(), last)));
         item(cat, R.string.guide_keep_check, R.string.guide_keep_check_desc, R.drawable.ic_p_update, () -> {
             Bundle r = work(FeatGuide.KEEPER_CHECK, null);
@@ -122,8 +163,9 @@ public class GuidePage extends PlusPage {
                         }));
         // What only the user can switch back on
         if (s.getInt("calendarSwitch", -1) == 0) {
-            item(cat, getString(R.string.guide_keep_calendar_off), getString(R.string.guide_keep_calendar_off_desc),
-                    R.drawable.ic_p_settings, () -> GuideUi.openWorkScreen(this, "workProfile", null));
+            retitle(item(cat, R.string.guide_keep_calendar_off, R.string.guide_keep_calendar_off_desc,
+                    R.drawable.ic_p_settings, () -> GuideUi.openWorkScreen(this, "workProfile", null)),
+                    R.string.guide_keep_calendar_off_short);
         }
         java.util.ArrayList<String> notConnected = s.getStringArrayList("notConnected");
         if (notConnected != null) {

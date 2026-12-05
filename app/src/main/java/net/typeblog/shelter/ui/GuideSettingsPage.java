@@ -15,16 +15,26 @@ public class GuideSettingsPage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_help;
-    }
-
-    private void row(PreferenceCategory cat, int title, int desc, int icon, String screen) {
-        item(cat, title, desc, icon, () -> GuideUi.openWorkScreen(this, screen, null));
+        return R.color.cat_guide;
     }
 
     @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_settings;
+    }
+
+    private void row(PreferenceCategory cat, int title, int desc, int icon, String screen) {
+        row(cat, title, desc, 0, icon, screen);
+    }
+
+    private void row(PreferenceCategory cat, int title, int desc, int descShort, int icon, String screen) {
+        item(cat, title, desc, descShort, icon, () -> GuideUi.openWorkScreen(this, screen, null));
+    }
+
+    // Every row is one tap: nothing folds (openSections() stays null)
+    @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.guide_settings_intro));
+        hero(screen, R.string.guide_settings_lead, R.string.guide_settings_intro);
 
         PreferenceCategory you = section(screen, R.string.guide_settings_you);
         row(you, R.string.guide_screen_accounts, R.string.guide_screen_accounts_desc, R.drawable.ic_p_contacts, "accounts");
@@ -50,8 +60,9 @@ public class GuideSettingsPage extends PlusPage {
         }
 
         PreferenceCategory all = section(screen, R.string.guide_settings_everything);
-        row(all, R.string.guide_screen_profile, R.string.guide_screen_profile_desc, R.drawable.ic_p_work, "workProfile");
+        row(all, R.string.guide_screen_profile, R.string.guide_screen_profile_desc, R.string.guide_screen_profile_desc_short,
+                R.drawable.ic_p_work, "workProfile");
         row(all, R.string.guide_screen_home, R.string.guide_screen_home_desc, R.drawable.ic_p_settings, "home");
-        text(all, getString(R.string.guide_settings_note));
+        note(all, getString(R.string.guide_settings_note));
     }
 }

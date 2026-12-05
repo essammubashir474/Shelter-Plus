@@ -25,8 +25,21 @@ public class GuideSelfPage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_help;
+        return R.color.cat_guide;
     }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_privacy;
+    }
+
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.guide_self_online, R.string.guide_self_permissions};
+    }
+
+    // Permissions listed before "Show all" (the whole list on its own screen)
+    private static final int PERMISSIONS_SHOWN = 5;
 
     // Permission -> what it is called and why Shelter has it
     private static final Map<String, int[]> WHY = new HashMap<>();
@@ -66,10 +79,15 @@ public class GuideSelfPage extends PlusPage {
     @Override
     protected void build(PreferenceScreen screen) {
         Context context = requireContext();
-        text(screen, getString(R.string.guide_self_intro));
+        HeroPreference hero = hero(screen, R.string.guide_self_lead, R.string.guide_self_intro);
         Bundle mine = Features.handleMain(context, FeatGuide.MAIN_SELF, new Bundle());
         Bundle work = workQuiet(FeatGuide.SELF, null);
         boolean haveWork = work != null && work.getBoolean("ok");
+        // When Shelter goes online, in a few words
+        boolean filterOn = haveWork && work.getBoolean("filterOn");
+        boolean daily = mine != null && mine.getBoolean("autoUpdate");
+        hero.status(getString(filterOn ? R.string.guide_self_status_filter
+                : daily ? R.string.guide_self_status_daily : R.string.guide_self_status_ask), HeroPreference.TONE_NORMAL);
 
         // ---- going online ----
         PreferenceCategory online = section(screen, R.string.guide_self_online);
@@ -81,12 +99,14 @@ public class GuideSelfPage extends PlusPage {
                     R.drawable.ic_p_update, () -> ((SettingsActivity) requireActivity()).openPage(new UpdatesPage()));
         }
         if (haveWork) {
-            item(online, getString(R.string.guide_self_filter), work.getBoolean("filterOn")
+            retitle(item(online, getString(R.string.guide_self_filter), work.getBoolean("filterOn")
                             ? getString(R.string.guide_self_filter_on, work.getLong("filterForwarded"), work.getLong("filterBlocked"))
                             : getString(R.string.guide_self_filter_off), R.drawable.ic_p_dns,
-                    () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.NetworkFragment()));
+                    () -> ((SettingsActivity) requireActivity()).openPage(new WorkSettingsFragments.NetworkFragment())),
+                    R.string.guide_self_filter_short);
         }
-        item(online, R.string.guide_self_nothing_else, R.string.guide_self_nothing_else_desc, R.drawable.ic_p_privacy, null);
+        item(online, R.string.guide_self_nothing_else, R.string.guide_self_nothing_else_desc,
+                R.string.guide_self_nothing_else_desc_short, R.drawable.ic_p_privacy, null);
 
         // ---- traffic since the phone started ----
         PreferenceCategory traffic = section(screen, R.string.guide_self_traffic);
@@ -105,7 +125,8 @@ public class GuideSelfPage extends PlusPage {
         // ---- the history ----
         PreferenceCategory history = section(screen, R.string.guide_self_history);
         boolean on = mine != null && mine.getBoolean("historyOn");
-        toggle(history, R.string.guide_self_history_on, R.string.guide_self_history_on_desc, R.drawable.ic_p_history, on, value -> {
+        toggle(history, R.string.guide_self_history_on, R.string.guide_self_history_on_desc,
+                R.string.guide_self_history_on_desc_short, R.drawable.ic_p_history, on, value -> {
             Features.handleMain(context, FeatGuide.MAIN_HISTORY, args("on", value));
             work(FeatGuide.HISTORY, args("on", value));
             getListView().post(this::refresh);
@@ -135,16 +156,29 @@ public class GuideSelfPage extends PlusPage {
 
         // ---- permissions ----
         PreferenceCategory perms = section(screen, R.string.guide_self_permissions);
-        item(perms, R.string.guide_self_owner, R.string.guide_self_owner_desc, R.drawable.ic_p_work, null);
+        item(perms, R.string.guide_self_owner, R.string.guide_self_owner_desc, R.string.guide_self_owner_desc_short,
+                R.drawable.ic_p_work, null);
         if (mine != null) {
             ArrayList<String> list = mine.getStringArrayList("permissions");
             boolean[] granted = mine.getBooleanArray("granted");
             ArrayList<String> workList = haveWork ? work.getStringArrayList("permissions") : null;
             boolean[] workGranted = haveWork ? work.getBooleanArray("granted") : null;
+            // On the page itself the first few, then "Show all", which opens the whole list
+            boolean whole = mOnly == R.string.guide_self_permissions;
+            int listed = 0, total = 0;
+            for (int i = 0; list != null && i < list.size(); i++) {
+                if (!list.get(i).endsWith(".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")) total++;
+            }
             for (int i = 0; list != null && i < list.size(); i++) {
                 String p = list.get(i);
                 // androidx's own permission for its receivers is not one Shelter asks for
                 if (p.endsWith(".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")) continue;
+                if (!whole && listed >= PERMISSIONS_SHOWN) {
+                    item(perms, getResources().getQuantityString(R.plurals.plus_show_all_n, total, total), null,
+                            R.drawable.ic_p_list, () -> openSection(R.string.guide_self_permissions));
+                    break;
+                }
+                listed++;
                 int[] w = WHY.get(p);
                 String title = w != null ? getString(w[0]) : p.substring(p.lastIndexOf('.') + 1);
                 String reason = w != null ? getString(w[1]) : getString(R.string.guide_perm_other_why, p);
@@ -158,7 +192,7 @@ public class GuideSelfPage extends PlusPage {
                 item(perms, title, reason + "\n" + state, 0, null);
             }
         }
-        text(perms, getString(R.string.guide_self_source));
+        note(perms, getString(R.string.guide_self_source));
     }
 
     // {from, to, sent, received, why, work}
