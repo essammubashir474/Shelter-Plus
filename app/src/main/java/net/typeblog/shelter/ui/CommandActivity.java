@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -20,6 +22,7 @@ import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.Utility;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -29,8 +32,15 @@ import java.util.Set;
 // The door for automation apps (MacroDroid, Tasker, Automate, adb): runs one command of the
 // automation API (plus/Api.java, docs/AUTOMATION.md) and broadcasts the answer. Has no screen;
 // it only stays until the work profile has answered, or until the lock was answered.
+// Requests that Android hands to a screen that is still busy (onNewIntent) wait their turn and
+// are answered in the order they came.
 public class CommandActivity extends Activity {
+    // Work requests use REQUEST_WORK + a number of their own, so that a late result of an earlier
+    // request is never taken for the answer to the current one
     private static final int REQUEST_WORK = 0x5e1;
+    private static int sWorkSeq = 0;
+
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
 
     private String mCommand, mRequestId;
     // The command as the caller named it (main.group runs setFrozen under the hood)
@@ -63,6 +73,57 @@ public class CommandActivity extends Activity {
     }
     // The owner was already asked for this request
     private boolean mOwnerAsked = false;
+
+    // ---- requests that arrive while this screen is busy ----
+    // Android hands a new request to this screen instead of a new one in some cases (a caller
+    // that does not ask for a new task, for example). Each waits here, with the app that sent it
+    // as Android named it on arrival ("" = not known), and runs once the one before is answered.
+    private final ArrayList<Intent> mQueue = new ArrayList<>();
+    private final ArrayList<String> mQueueCallers = new ArrayList<>();
+
+    // A request this screen can no longer run (it is closing) goes to a new screen. The app that
+    // sent it goes along through this map: only this process can fill it, so an app cannot claim
+    // to be another one with a made-up token. Main thread only.
+    private static final String EXTRA_HANDOVER = "net.typeblog.shelter.api.HANDOVER";
+    private static final Map<String, String> sHandedOver = new HashMap<>();
+
+    // ---- work requests ----
+    // The work side answers with the activity result. A request Android hands to a work screen
+    // that is busy with another one never gets a result; that screen answers through this channel
+    // instead (DummyActivity.EXTRA_REPLY). Main thread only.
+    private String mWorkToken = null;
+    private int mWorkCode = -1;
+    private static final Map<String, CommandActivity> sWorkWaiting = new HashMap<>();
+    private static Messenger sReplyChannel = null;
+
+    private static Messenger replyChannel() {
+        if (sReplyChannel == null) {
+            sReplyChannel = new Messenger(new Handler(Looper.getMainLooper()) {
+                @Override
+                public void handleMessage(Message msg) {
+                    try {
+                        Bundle data = msg.getData();
+                        data.setClassLoader(CommandActivity.class.getClassLoader());
+                        String token = data.getString("token");
+                        if (token == null) return;
+                        CommandActivity waiting = sWorkWaiting.get(token);
+                        if (waiting == null || waiting.isDestroyed() || !token.equals(waiting.mWorkToken)) return;
+                        waiting.workAnswered(data.getBundle("result"));
+                    } catch (RuntimeException e) {
+                        DebugLog.e("API: could not read the work profile's answer", e);
+                    }
+                }
+            });
+        }
+        return sReplyChannel;
+    }
+
+    private void forgetWork() {
+        if (mWorkToken != null && sWorkWaiting.get(mWorkToken) == this) sWorkWaiting.remove(mWorkToken);
+        mWorkToken = null;
+        mWorkCode = -1;
+        mWorkEmpty = false;
+    }
 
     // ---- slow commands (main.updateCheck, FeatureGroup.slowCommands) ----
     // They run on a thread of their own. The answer goes to whichever copy of this screen is
@@ -130,8 +191,30 @@ public class CommandActivity extends Activity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        mHandler.removeCallbacksAndMessages(null);
         // Never keep a closed screen around; a recreated one takes over (see onCreate)
         if (mSlowToken != null && sSlowWaiting.get(mSlowToken) == this) sSlowWaiting.remove(mSlowToken);
+        if (mWorkToken != null && sWorkWaiting.get(mWorkToken) == this) sWorkWaiting.remove(mWorkToken);
+        // Closed for good (Back) with requests still waiting their turn: each gets an answer.
+        // (Android may not let a screen that is gone start new ones.) A screen that is only
+        // recreated keeps them (onSaveInstanceState).
+        if (isFinishing() && !isChangingConfigurations()) {
+            while (!mQueue.isEmpty()) {
+                notRun(mQueue.remove(0), mQueueCallers.remove(0), "Shelter was closed before this command ran. Send it again.");
+            }
+        }
+    }
+
+    // Answers a request that could not run
+    private void notRun(Intent request, @Nullable String caller, String why) {
+        try {
+            String command = request.getStringExtra(Api.EXTRA_COMMAND);
+            Api.sendResult(getApplicationContext(), command == null ? "" : command,
+                    request.getStringExtra(Api.EXTRA_REQUEST), PlusCommands.error(why),
+                    Api.isPrivateAnswer(command, null), caller == null || caller.isEmpty() ? null : caller);
+        } catch (RuntimeException e) {
+            DebugLog.e("API: could not answer a request", e);
+        }
     }
 
     @Override
@@ -148,11 +231,33 @@ public class CommandActivity extends Activity {
             mCaller = savedInstanceState.getString("caller");
             // Unknown: the safe side
             mPrivate = savedInstanceState.getBoolean("private", true);
+            mDone = savedInstanceState.getBoolean("done", false);
+            mWorkToken = savedInstanceState.getString("work");
+            mWorkCode = savedInstanceState.getInt("workCode", -1);
+            ArrayList<Intent> queue = savedInstanceState.getParcelableArrayList("queue");
+            ArrayList<String> callers = savedInstanceState.getStringArrayList("queueCallers");
+            if (queue != null && callers != null && queue.size() == callers.size()) {
+                mQueue.addAll(queue);
+                mQueueCallers.addAll(callers);
+            }
+            if (mDone) {
+                // Answered; the next request was about to start
+                afterAnswer();
+                return;
+            }
+            // The work side's answer may still come through the reply channel
+            if (mWorkToken != null) {
+                sWorkWaiting.put(mWorkToken, this);
+                if (savedInstanceState.getBoolean("workEmpty", false)) {
+                    mWorkEmpty = true;
+                    waitForReply();
+                }
+            }
             if (mSlowToken != null) {
                 if (sSlowSent.remove(mSlowToken)) {
                     // Answered while the screen was being recreated
                     mDone = true;
-                    finish();
+                    afterAnswer();
                 } else if (sSlowRunning.contains(mSlowToken)) {
                     sSlowWaiting.put(mSlowToken, this);
                     letTouchesThrough();
@@ -163,15 +268,134 @@ public class CommandActivity extends Activity {
             }
             return;
         }
-        Intent in = getIntent();
+        start(getIntent(), callerPackage());
+    }
+
+    // Another request while this screen is still here. The app that sent it can only be read
+    // now: Android names it while onNewIntent runs.
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String caller = newCaller(intent);
+        if (isFinishing() || isDestroyed()) {
+            // Answered the last one and closing: a new screen takes it
+            handOver(intent, caller);
+            return;
+        }
+        DebugLog.d("API: a request came while another one runs, it waits its turn");
+        mQueue.add(intent);
+        mQueueCallers.add(caller == null ? "" : caller);
+    }
+
+    // After an answer: the next request that waits, or close
+    private void afterAnswer() {
+        if (mQueue.isEmpty()) {
+            finish();
+            return;
+        }
+        // Not from inside the callback that answered
+        mHandler.post(this::next);
+    }
+
+    private void next() {
+        if (mQueue.isEmpty()) {
+            if (!isFinishing()) finish();
+            return;
+        }
+        Intent in = mQueue.remove(0);
+        String caller = mQueueCallers.remove(0);
+        if (isFinishing() || isDestroyed()) {
+            handOver(in, caller);
+            return;
+        }
+        // A clean slate for the new request
+        forgetWork();
+        mCommand = null;
+        mAsked = null;
+        mRequestId = null;
+        mArgs = null;
+        mDone = false;
+        mCaller = null;
+        mPrivate = false;
+        mOwnerAsked = false;
+        mSlowToken = null;
+        android.view.Window window = getWindow();
+        window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+        android.view.WindowManager.LayoutParams params = window.getAttributes();
+        params.alpha = 1f;
+        window.setAttributes(params);
+        start(in, caller.isEmpty() ? null : caller);
+    }
+
+    // Gives a request to a new screen of its own, with the app that sent it
+    private void handOver(Intent request, @Nullable String caller) {
+        String token = java.util.UUID.randomUUID().toString();
+        try {
+            sHandedOver.put(token, caller == null ? "" : caller);
+            Intent again = new Intent(request.getAction());
+            again.setComponent(new android.content.ComponentName(this, CommandActivity.class));
+            if (request.getExtras() != null) again.putExtras(request.getExtras());
+            again.putExtra(EXTRA_HANDOVER, token);
+            again.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+            startActivity(again);
+        } catch (RuntimeException e) {
+            sHandedOver.remove(token);
+            DebugLog.e("API: could not pass a request on", e);
+            notRun(request, caller, "Shelter was busy. Send the command again.");
+        }
+    }
+
+    // The app a request handed over by this process came from ("" = not known), or null when the
+    // request was not handed over
+    @Nullable
+    private static String handedOverCaller(Intent in) {
+        try {
+            String token = in.getStringExtra(EXTRA_HANDOVER);
+            return token == null ? null : sHandedOver.remove(token);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    // The app that sent a request that arrived through onNewIntent (null: not known). Only the
+    // referrer: getCallingPackage() would name the app of this screen's first request.
+    @Nullable
+    private String newCaller(Intent intent) {
+        try {
+            String handedOver = handedOverCaller(intent);
+            if (handedOver != null) return handedOver.isEmpty() ? null : handedOver;
+            if (intent.hasExtra(Intent.EXTRA_REFERRER) || intent.hasExtra(Intent.EXTRA_REFERRER_NAME)) return null;
+            // getReferrer() looks at the screen's intent first, then at the app Android names for
+            // the intent being delivered now
+            Intent current = getIntent();
+            setIntent(intent);
+            try {
+                android.net.Uri referrer = getReferrer();
+                if (referrer != null && "android-app".equals(referrer.getScheme())) {
+                    String host = referrer.getHost();
+                    if (host != null && !host.isEmpty()) return host;
+                }
+            } finally {
+                setIntent(current);
+            }
+        } catch (RuntimeException e) {
+            DebugLog.d("API: could not tell which app sent the command: " + e);
+        }
+        return null;
+    }
+
+    // Runs one request. caller: the app that sent it (null: not known).
+    private void start(Intent in, @Nullable String caller) {
         mCommand = in.getStringExtra(Api.EXTRA_COMMAND);
         mAsked = mCommand;
         mRequestId = in.getStringExtra(Api.EXTRA_REQUEST);
-        mCaller = callerPackage();
+        mCaller = caller;
         // By the name until the arguments are known (then again below)
         mPrivate = Api.isPrivateAnswer(mCommand, null);
         if (Utility.isProfileOwner(this)) {
             // Automation apps talk to the personal side; it passes work commands on
+            mQueue.clear();
+            mQueueCallers.clear();
             finish();
             return;
         }
@@ -240,12 +464,21 @@ public class CommandActivity extends Activity {
         outState.putBoolean("ownerAsked", mOwnerAsked);
         outState.putString("caller", mCaller);
         outState.putBoolean("private", mPrivate);
+        outState.putBoolean("done", mDone);
+        outState.putString("work", mWorkToken);
+        outState.putInt("workCode", mWorkCode);
+        outState.putBoolean("workEmpty", mWorkEmpty);
+        outState.putParcelableArrayList("queue", new ArrayList<>(mQueue));
+        outState.putStringArrayList("queueCallers", new ArrayList<>(mQueueCallers));
     }
 
     // The app that sent this command, as Android names it: the caller when this screen was
     // started for a result, otherwise the app that started it. Not when the intent names a
     // referrer itself (any app can write that). null: not known.
     private String callerPackage() {
+        // A request a closing screen of this process passed on: the app it named
+        String handedOver = handedOverCaller(getIntent());
+        if (handedOver != null) return handedOver.isEmpty() ? null : handedOver;
         try {
             String calling = getCallingPackage();
             if (calling != null && !calling.isEmpty()) return calling;
@@ -281,18 +514,51 @@ public class CommandActivity extends Activity {
         work.putExtra("args", mArgs);
         work.putExtra("quiet", true);
         Utility.attachLink(this, work);
+        forgetWork();
+        mWorkToken = java.util.UUID.randomUUID().toString();
+        sWorkSeq = (sWorkSeq + 1) % 1000;
+        mWorkCode = REQUEST_WORK + sWorkSeq;
+        sWorkWaiting.put(mWorkToken, this);
+        work.putExtra(DummyActivity.EXTRA_REPLY, replyChannel());
+        work.putExtra(DummyActivity.EXTRA_REPLY_TOKEN, mWorkToken);
         try {
-            startActivityForResult(work, REQUEST_WORK);
+            startActivityForResult(work, mWorkCode);
         } catch (RuntimeException e) {
+            forgetWork();
             done(PlusCommands.error(getString(R.string.work_profile_unreachable)));
         }
     }
 
+    // The activity result came without an answer
+    private boolean mWorkEmpty = false;
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != REQUEST_WORK) return;
+        // Only the result of the request that waits now (not a late one of an earlier request)
+        if (mWorkToken == null || requestCode != mWorkCode) return;
         Bundle result = data != null ? data.getBundleExtra("result") : null;
+        if (result == null) {
+            // Nothing came back. If the work side took the request on a screen that was busy, its
+            // answer comes through the reply channel: give it a moment before saying it failed.
+            mWorkEmpty = true;
+            waitForReply();
+            return;
+        }
+        workAnswered(result);
+    }
+
+    private void waitForReply() {
+        final String token = mWorkToken;
+        mHandler.postDelayed(() -> {
+            if (token != null && token.equals(mWorkToken) && !mDone) workAnswered(null);
+        }, 2500);
+    }
+
+    // The work side's answer (null: none came)
+    private void workAnswered(@Nullable Bundle result) {
+        forgetWork();
+        if (mDone) return;
         // The work side knows best whether a kids mode is on (this side's copy can be old):
         // if it refused for that reason, ask the owner and send the command once more
         if (result != null && result.getBoolean("kidsLocked", false) && ownerOnlyInKids(mCommand)
@@ -300,7 +566,28 @@ public class CommandActivity extends Activity {
             askOwner(result);
             return;
         }
+        if (result != null && result.getBoolean("ok", false)) afterWork();
         done(result != null ? result : PlusCommands.error(getString(R.string.work_profile_unreachable)));
+    }
+
+    // A work command went through: the personal side's copy of what it changed follows
+    private void afterWork() {
+        if (ServiceCommands.SET_SCREENSHOT_SYNC.equals(mCommand) && mArgs != null) {
+            // "Sync Work Screenshots" is kept in both profiles: the personal side accepts the
+            // pictures and offers the link only while its own copy is on
+            try {
+                boolean enabled = mArgs.getBoolean("enabled");
+                net.typeblog.shelter.util.SettingsManager.getInstance().setScreenshotSyncEnabled(enabled);
+                if (enabled) {
+                    net.typeblog.shelter.services.ScreenshotSinkService.startIfEnabled(this);
+                } else {
+                    net.typeblog.shelter.services.ScreenshotSinkService.stop(this);
+                }
+                net.typeblog.shelter.services.Tiles.refresh(this);
+            } catch (RuntimeException e) {
+                DebugLog.e("API: could not change the personal side's screenshot sync", e);
+            }
+        }
     }
 
     // Shelter's lock for a command only the owner may send in a kids mode; then sends it on the
@@ -530,7 +817,8 @@ public class CommandActivity extends Activity {
     private void done(Bundle result) {
         if (mDone) return;
         mDone = true;
+        forgetWork();
         Api.sendResult(this, mAsked == null ? "" : mAsked, mRequestId, result, mPrivate, mCaller);
-        finish();
+        afterAnswer();
     }
 }

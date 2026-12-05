@@ -82,6 +82,12 @@ public class DummyActivity extends Activity {
     // Run one of the ServiceCommands inside the work profile without a bound service
     // (shortcuts, Quick Settings tiles and requests from other apps have none)
     public static final String RUN_COMMAND = "net.typeblog.shelter.action.RUN_COMMAND";
+    // RUN_COMMAND: where to send the answer (a Messenger) and the token to send with it, when the
+    // request reaches a DummyActivity that is busy with another request. This screen is
+    // singleTask, so Android then hands it over through onNewIntent, and the activity result can
+    // only go to the first request's caller.
+    public static final String EXTRA_REPLY = "net.typeblog.shelter.extra.REPLY";
+    public static final String EXTRA_REPLY_TOKEN = "net.typeblog.shelter.extra.REPLY_TOKEN";
 
     // Only these actions are allowed without a valid signature
     private static final List<String> ACTIONS_ALLOWED_WITHOUT_SIGNATURE = Arrays.asList(
@@ -174,22 +180,7 @@ public class DummyActivity extends Activity {
         // any time; checking ensures that the first auth_key is properly received.
         // ONLY the first received one should be stored and trusted.
         mAuthenticated = checkSameProcessRequest(getIntent()) || AuthenticationUtility.checkIntent(getIntent());
-        // Shelter Plus: a request from the main profile may bring the main profile's end of the
-        // direct link. This process may have been restarted since the link was last set up
-        // (it exits when Shelter is closed), so take it again if it is gone: events, the watch
-        // relay and state reports need it.
-        if (mAuthenticated && mIsProfileOwner && getIntent().getBundleExtra("plus_link") != null) {
-            if (net.typeblog.shelter.services.ScreenshotSyncService.sink() == null) {
-                android.os.IBinder b = getIntent().getBundleExtra("plus_link").getBinder("sink");
-                if (b != null && b.isBinderAlive()) {
-                    net.typeblog.shelter.services.ScreenshotSyncService.setSink(
-                            net.typeblog.shelter.services.IScreenshotSink.Stub.asInterface(b));
-                }
-            }
-            // The sync service is what keeps this process (and the link) alive once Shelter's
-            // screens are closed; it may not have been started since the last update
-            net.typeblog.shelter.services.ScreenshotSyncService.startIfEnabled(this);
-        }
+        if (mAuthenticated && mIsProfileOwner) takeLink(getIntent());
 
         if (mIsProfileOwner) {
             synchronized (DummyActivity.class) {
@@ -216,6 +207,25 @@ public class DummyActivity extends Activity {
         }
 
         init();
+    }
+
+    // Shelter Plus: a request from the main profile may bring the main profile's end of the
+    // direct link. This process may have been restarted since the link was last set up (it exits
+    // when Shelter is closed), so take it again if it is gone: events, the watch relay and state
+    // reports need it. Only for requests that passed the signature check, in the work profile.
+    private void takeLink(Intent intent) {
+        android.os.Bundle link = intent.getBundleExtra("plus_link");
+        if (link == null) return;
+        if (net.typeblog.shelter.services.ScreenshotSyncService.sink() == null) {
+            android.os.IBinder b = link.getBinder("sink");
+            if (b != null && b.isBinderAlive()) {
+                net.typeblog.shelter.services.ScreenshotSyncService.setSink(
+                        net.typeblog.shelter.services.IScreenshotSink.Stub.asInterface(b));
+            }
+        }
+        // The sync service is what keeps this process (and the link) alive once Shelter's
+        // screens are closed; it may not have been started since the last update
+        net.typeblog.shelter.services.ScreenshotSyncService.startIfEnabled(this);
     }
 
     private void init() {
@@ -297,6 +307,48 @@ public class DummyActivity extends Activity {
                     appInstallFinished(Activity.RESULT_CANCELED);
                     break;
             }
+            return;
+        }
+
+        // This screen is singleTask: a request sent while it still works on an earlier one (the
+        // main screen's START_SERVICE waiting for the service or a permission prompt, for
+        // example) lands here instead of on a screen of its own. A command must not be lost: run
+        // it now, and answer it through its own reply channel. This screen's result and its
+        // finishing stay with the request it was started for.
+        if (RUN_COMMAND.equals(intent.getAction())) {
+            runLateCommand(intent);
+        } else {
+            DebugLog.d("DummyActivity: busy with " + getIntent().getAction() + ", dropped " + intent.getAction());
+        }
+    }
+
+    private void runLateCommand(Intent intent) {
+        if (!mIsProfileOwner) return;
+        String method = intent.getStringExtra("method");
+        if (!(checkSameProcessRequest(intent) || AuthenticationUtility.checkIntent(intent))) {
+            DebugLog.d("DummyActivity: rejected a late request without a valid signature: " + method);
+            reply(intent, net.typeblog.shelter.plus.PlusCommands.error(getString(R.string.work_profile_unreachable)));
+            return;
+        }
+        takeLink(intent);
+        DebugLog.d("DummyActivity: running " + method + ", which came while busy with " + getIntent().getAction());
+        reply(intent, runCommand(intent));
+    }
+
+    // Sends the answer of a late request to its reply channel, if it has one
+    private static void reply(Intent intent, Bundle result) {
+        try {
+            android.os.Messenger to = intent.getParcelableExtra(EXTRA_REPLY);
+            String token = intent.getStringExtra(EXTRA_REPLY_TOKEN);
+            if (to == null || token == null) return;
+            android.os.Message m = android.os.Message.obtain();
+            Bundle data = new Bundle();
+            data.putString("token", token);
+            data.putBundle("result", result);
+            m.setData(data);
+            to.send(m);
+        } catch (RemoteException | RuntimeException e) {
+            DebugLog.e("DummyActivity: could not answer a late request", e);
         }
     }
 
@@ -837,40 +889,41 @@ public class DummyActivity extends Activity {
 
     private void actionRunCommand() {
         if (mIsProfileOwner) {
-            String method = getIntent().getStringExtra("method");
-            Bundle args = getIntent().getBundleExtra("args");
-            if (args == null) args = new Bundle();
-            // From the automation API (CommandActivity): checked there against the user's
-            // switches; answered with a result instead of messages
-            boolean api = getIntent().getBooleanExtra("quiet", false);
-            net.typeblog.shelter.plus.Api.Access access = net.typeblog.shelter.plus.Api.access(method, args);
-            boolean apiAllowed = api && (access == net.typeblog.shelter.plus.Api.Access.ALLOWED
-                    || access == net.typeblog.shelter.plus.Api.Access.DANGEROUS);
-            if (!RUNNABLE_COMMANDS.contains(method) && !apiAllowed) {
-                DebugLog.d("DummyActivity: refused to run " + method);
-                setResult(RESULT_OK, new Intent().putExtra("result",
-                        net.typeblog.shelter.plus.PlusCommands.error("Not available: " + method)));
-                finish();
-                return;
-            }
-            Bundle result = net.typeblog.shelter.services.ServiceCommands.handle(this, method, args);
-            setResult(RESULT_OK, new Intent().putExtra("result", result));
-            if (api) {
-                finish();
-                return;
-            }
-            String message = getIntent().getStringExtra("message");
-            if (result.getBoolean("ok", false)) {
-                if (message != null) {
-                    Toast.makeText(this, result.containsKey("count")
-                            ? String.format(message, result.getInt("count")) : message, Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                Toast.makeText(this, getString(R.string.command_failed, result.getString("error")),
-                        Toast.LENGTH_LONG).show();
-            }
+            setResult(RESULT_OK, new Intent().putExtra("result", runCommand(getIntent())));
         }
         finish();
+    }
+
+    // Work profile: runs the command a RUN_COMMAND request carries (only a signed request gets
+    // here) and returns its answer. Shows the request's message (tiles, shortcuts) unless it came
+    // from the automation API.
+    private Bundle runCommand(Intent intent) {
+        String method = intent.getStringExtra("method");
+        Bundle args = intent.getBundleExtra("args");
+        if (args == null) args = new Bundle();
+        // From the automation API (CommandActivity): checked there against the user's
+        // switches; answered with a result instead of messages
+        boolean api = intent.getBooleanExtra("quiet", false);
+        net.typeblog.shelter.plus.Api.Access access = net.typeblog.shelter.plus.Api.access(method, args);
+        boolean apiAllowed = api && (access == net.typeblog.shelter.plus.Api.Access.ALLOWED
+                || access == net.typeblog.shelter.plus.Api.Access.DANGEROUS);
+        if (!RUNNABLE_COMMANDS.contains(method) && !apiAllowed) {
+            DebugLog.d("DummyActivity: refused to run " + method);
+            return net.typeblog.shelter.plus.PlusCommands.error("Not available: " + method);
+        }
+        Bundle result = net.typeblog.shelter.services.ServiceCommands.handle(this, method, args);
+        if (api) return result;
+        String message = intent.getStringExtra("message");
+        if (result.getBoolean("ok", false)) {
+            if (message != null) {
+                Toast.makeText(this, result.containsKey("count")
+                        ? String.format(message, result.getInt("count")) : message, Toast.LENGTH_SHORT).show();
+            }
+        } else {
+            Toast.makeText(this, getString(R.string.command_failed, result.getString("error")),
+                    Toast.LENGTH_LONG).show();
+        }
+        return result;
     }
 
     private void actionOpenOverlaySettings() {
