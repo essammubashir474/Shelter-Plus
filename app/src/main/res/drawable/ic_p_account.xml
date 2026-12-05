@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A person in a circle (an account), drawn in the shape and weight of Material Symbols "account_circle" (rounded), like the other ic_p_* symbols -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960"
+    android:tint="?attr/colorControlNormal">
+    <!-- the circle -->
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M80,480A400,400 0,1 0,880 480A400,400 0,1 0,80 480ZM160,480A320,320 0,1 1,800 480A320,320 0,1 1,160 480Z" />
+    <!-- the head -->
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M320,400A160,160 0,1 0,640 400A160,160 0,1 0,320 400ZM400,400A80,80 0,1 1,560 400A80,80 0,1 1,400 400Z" />
+    <!-- the shoulders -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M236,688Q480,510 724,688L685,725Q480,630 275,725Z" />
+</vector>

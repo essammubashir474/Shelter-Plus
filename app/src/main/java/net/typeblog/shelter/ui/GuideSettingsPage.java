@@ -59,7 +59,7 @@ public class GuideSettingsPage extends PlusPage {
         hero(screen, R.string.guide_settings_lead, R.string.guide_settings_intro);
 
         PreferenceCategory you = section(screen, R.string.guide_settings_you);
-        row(you, R.string.guide_screen_accounts, R.string.guide_screen_accounts_desc, R.drawable.ic_p_contacts, "accounts");
+        row(you, R.string.guide_screen_accounts, R.string.guide_screen_accounts_desc, R.drawable.ic_p_account, "accounts");
         row(you, R.string.guide_screen_google, R.string.guide_screen_google_desc, R.drawable.ic_p_contacts, "google");
         row(you, R.string.guide_screen_passwords, R.string.guide_screen_passwords_desc, R.drawable.ic_p_key, "passwords");
         item(you, R.string.guide_screen_lock, R.string.guide_screen_lock_desc, R.drawable.ic_p_lock, this::openWorkLock);

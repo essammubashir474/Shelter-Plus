@@ -1829,7 +1829,7 @@ public class WorkSettingsFragments {
             withIcon(this, addPolicy(apps, ProfilePolicies.BLOCK_LOCATION,
                     R.string.policy_block_location, R.string.policy_block_location_desc), R.drawable.ic_p_location);
             withIcon(this, addPolicy(apps, ProfilePolicies.BLOCK_PRINTING,
-                    R.string.policy_block_printing, 0), R.drawable.ic_p_files);
+                    R.string.policy_block_printing, 0), R.drawable.ic_p_print);
             withIcon(this, addPolicy(apps, ProfilePolicies.HIDE_LOCKSCREEN_NOTIFICATIONS,
                     R.string.policy_hide_lockscreen_notifications, R.string.policy_hide_lockscreen_notifications_desc),
                     R.drawable.ic_p_notifications);
