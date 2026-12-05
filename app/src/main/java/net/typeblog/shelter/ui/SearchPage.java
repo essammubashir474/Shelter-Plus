@@ -37,7 +37,8 @@ import java.util.List;
 import java.util.Locale;
 
 // Search across all settings and Shelter Plus pages (feature 86). The index is generated from
-// the pages' code by scripts/gen_settings_index.py; a result opens its page and points at the row.
+// the pages' code by tools/gen_settings_index.py; a result opens its page and points at the row.
+// A row in a folded section opens that section first.
 public class SearchPage extends Fragment {
     public static final String ARG_QUERY = "query";
     static final String ARG_HIGHLIGHT = "highlight";
@@ -53,7 +54,8 @@ public class SearchPage extends Fragment {
             summary = e.summary != 0 ? c.getString(e.summary) : "";
             String section = e.section != 0 ? c.getString(e.section) : "";
             String pageTitle = e.pageTitle != 0 ? c.getString(e.pageTitle) : "";
-            page = section.isEmpty() || pageTitle.isEmpty() ? pageTitle + section : pageTitle + "  ›  " + section;
+            page = section.isEmpty() || pageTitle.isEmpty() ? pageTitle + section
+                    : c.getString(R.string.search_crumb, pageTitle, section);
             haystack = fold(title + " " + summary + " " + pageTitle + " " + section);
         }
     }
@@ -289,6 +291,13 @@ public class SearchPage extends Fragment {
         if (f.getView() == null || attempt > 4) return;
         f.getView().postDelayed(() -> {
             if (!f.isAdded() || f.getPreferenceScreen() == null) return;
+            // A row in a folded section: open that section first (hidden rows have no position
+            // in the list), then look again once the list has caught up
+            if (f instanceof WorkSettingsFragments.Base
+                    && ((WorkSettingsFragments.Base) f).reveal(findAny(f.getPreferenceScreen(), title))) {
+                tryHighlight(f, title, attempt);
+                return;
+            }
             Preference p = find(f.getPreferenceScreen(), title);
             if (p == null) {
                 tryHighlight(f, title, attempt + 1);
@@ -315,11 +324,29 @@ public class SearchPage extends Fragment {
     }
 
     private static Preference find(PreferenceGroup group, String title) {
+        return find(group, title, true);
+    }
+
+    // The same, hidden rows included
+    private static Preference findAny(PreferenceGroup group, String title) {
+        return find(group, title, false);
+    }
+
+    // A row is found by its title, or by its long title when it shows a shorter one
+    private static boolean titled(Preference p, String title) {
+        if (p.getTitle() != null && title.contentEquals(p.getTitle())) return true;
+        android.os.Bundle e = p.peekExtras();
+        CharSequence long_ = e != null ? e.getCharSequence(WorkSettingsFragments.Base.EXTRA_SEARCH_TITLE) : null;
+        return long_ != null && title.contentEquals(long_);
+    }
+
+    private static Preference find(PreferenceGroup group, String title, boolean visibleOnly) {
         for (int i = 0; i < group.getPreferenceCount(); i++) {
             Preference p = group.getPreference(i);
-            if (p.isVisible() && p.getTitle() != null && title.contentEquals(p.getTitle())) return p;
+            if (visibleOnly && !p.isVisible()) continue;
+            if (titled(p, title)) return p;
             if (p instanceof PreferenceGroup) {
-                Preference inner = find((PreferenceGroup) p, title);
+                Preference inner = find((PreferenceGroup) p, title, visibleOnly);
                 if (inner != null) return inner;
             }
         }

@@ -15,7 +15,6 @@ import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.preference.Preference;
@@ -71,7 +70,11 @@ final class SettingsStyle {
                     // Rows that are only a paragraph of text (no title) are always shown whole
                     boolean paragraph = title == null || title.getVisibility() != View.VISIBLE
                             || TextUtils.isEmpty(title.getText());
-                    summary.setMaxLines(paragraph ? Integer.MAX_VALUE : SUMMARY_LINES);
+                    // The state of a folded section ("More on this page") is one idea
+                    Preference p = itemAt(list, list.getChildAdapterPosition(view));
+                    boolean index = p != null && WorkSettingsFragments.Base.intExtra(p,
+                            WorkSettingsFragments.Base.EXTRA_INDEX) != 0;
+                    summary.setMaxLines(paragraph ? Integer.MAX_VALUE : index ? 2 : SUMMARY_LINES);
                     summary.setEllipsize(paragraph ? null : TextUtils.TruncateAt.END);
                 }
                 view.setOnLongClickListener(v -> showDetails(f, list, v));
@@ -86,13 +89,20 @@ final class SettingsStyle {
     // Long press: the whole description of a setting, which the row may show shortened
     private static boolean showDetails(PreferenceFragmentCompat f, RecyclerView list, View row) {
         Preference p = itemAt(list, list.getChildAdapterPosition(row));
-        if (p == null || p instanceof PreferenceCategory || !f.isAdded()) return false;
+        if (p == null || p instanceof PreferenceCategory || p instanceof HeroPreference || !f.isAdded()) return false;
         CharSequence details = p.getExtras().getCharSequence(EXTRA_DETAILS);
         if (details == null) details = p.getSummary();
         if (TextUtils.isEmpty(details)) return false;
-        new AlertDialog.Builder(f.requireContext())
-                .setTitle(p.getTitle())
-                .setMessage(details)
+        int icon = p.getExtras().getInt(WorkSettingsFragments.Base.EXTRA_ICON, 0);
+        int color = R.color.colorAccent;
+        if (f instanceof WorkSettingsFragments.Base) {
+            WorkSettingsFragments.Base page = (WorkSettingsFragments.Base) f;
+            color = page.pageColor();
+            if (icon == 0) icon = page.pageIcon();
+        }
+        CharSequence title = p.getTitle();
+        if (TextUtils.isEmpty(title)) title = f.requireActivity().getTitle();
+        PlusDialogs.scrollCard(f.requireContext(), icon == 0 ? R.drawable.ic_p_about : icon, color, title, details)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
         return true;
@@ -107,17 +117,22 @@ final class SettingsStyle {
 
     // A coloured rounded tile with the symbol in white, for rows of the main settings page
     static Drawable tile(Context c, int icon, int color) {
-        int size = ListStyle.dp(c, 36);
+        return tile(c, icon, color, 36);
+    }
+
+    // The same in another size (dp): 44 on the hero card of a page
+    static Drawable tile(Context c, int icon, int color, int sizeDp) {
+        int size = ListStyle.dp(c, sizeDp);
         GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(ListStyle.dp(c, 11));
+        bg.setCornerRadius(ListStyle.dp(c, Math.round(sizeDp * 11f / 36f)));
         bg.setColor(ContextCompat.getColor(c, color));
         bg.setSize(size, size);
-        Drawable glyph = ContextCompat.getDrawable(c, icon);
+        Drawable glyph = icon == 0 ? null : ContextCompat.getDrawable(c, icon);
         if (glyph == null) return bg;
         glyph = glyph.mutate();
         glyph.setTint(Color.WHITE);
         LayerDrawable layers = new LayerDrawable(new Drawable[]{bg, glyph});
-        int inset = ListStyle.dp(c, 7);
+        int inset = ListStyle.dp(c, Math.round(sizeDp * 7f / 36f));
         layers.setLayerInset(1, inset, inset, inset, inset);
         return layers;
     }
@@ -142,18 +157,20 @@ final class SettingsStyle {
             mLineInset = ListStyle.dp(c, 18);
         }
 
-        private static boolean isHeader(Preference p) {
-            return p instanceof PreferenceCategory;
+        // Rows that end a card and draw no card of their own: section titles, the hero card
+        // (it has its own background) and pictures
+        private static boolean isBreak(Preference p) {
+            return p instanceof PreferenceCategory || p instanceof HeroPreference || p instanceof ArtPreference;
         }
 
         private boolean isTop(RecyclerView list, int pos) {
             Preference prev = itemAt(list, pos - 1);
-            return prev == null || isHeader(prev);
+            return prev == null || isBreak(prev);
         }
 
         private boolean isBottom(RecyclerView list, int pos) {
             Preference next = itemAt(list, pos + 1);
-            return next == null || isHeader(next);
+            return next == null || isBreak(next);
         }
 
         @Override
@@ -162,10 +179,14 @@ final class SettingsStyle {
             int pos = list.getChildAdapterPosition(view);
             Preference p = itemAt(list, pos);
             if (p == null) return;
-            if (isHeader(p)) {
+            if (p instanceof HeroPreference) {
+                out.set(mMargin, mGap, mMargin, mGap / 2);
+            } else if (isBreak(p)) {
                 out.set(mMargin, pos == 0 ? mGap / 2 : mGap, mMargin, 0);
             } else {
-                out.set(mMargin, pos == 0 ? mGap : 0, mMargin, isBottom(list, pos) ? mGap : 0);
+                // A card right under the hero keeps a little space from it
+                int top = pos == 0 ? mGap : itemAt(list, pos - 1) instanceof HeroPreference ? mGap / 2 : 0;
+                out.set(mMargin, top, mMargin, isBottom(list, pos) ? mGap : 0);
             }
         }
 
@@ -175,7 +196,7 @@ final class SettingsStyle {
                 View child = list.getChildAt(i);
                 int pos = list.getChildAdapterPosition(child);
                 Preference p = itemAt(list, pos);
-                if (p == null || isHeader(p)) continue;
+                if (p == null || isBreak(p)) continue;
                 boolean top = isTop(list, pos), bottom = isBottom(list, pos);
                 float dy = child.getTranslationY();
                 mRect.set(child.getLeft(), child.getTop() + dy, child.getRight(), child.getBottom() + dy);

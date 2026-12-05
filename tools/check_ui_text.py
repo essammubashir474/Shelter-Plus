@@ -44,6 +44,8 @@ BASELINE = os.path.join(TOOLS, "baseline_strings.txt")
 SYMBOLS = "\u2714\u2713\u2717\u26a0\u2139\u2605\u2606\u25cf\u203a\u2192"  # check, tick, cross, warning, info, stars, dot, >, arrow
 BULLET = "\u2022"
 BULLET_KEYS = ("_text", "_confirm", "_more")
+# The search breadcrumb's separator is meant (translators turn it around for right-to-left)
+SYMBOL_ALLOWED = {"search_crumb"}
 COMMAND = re.compile(r"\b(main|plus)\.[a-z][A-Za-z.]*[A-Za-z]")
 COMMAND_ALLOWED = re.compile(r"^(help_recipe\w*|api_\w+|automation_api_\w+|links_text)$")
 POSITION = re.compile(r"\b(above|below)\b", re.I)
@@ -285,7 +287,7 @@ def check(verbose):
                 warnings.append("%s: new string without a <!-- max N --> comment" % where)
         for v in t.values:
             bad = [ch for ch in v if ch in SYMBOLS]
-            if bad:
+            if bad and t.name not in SYMBOL_ALLOWED:
                 errors.append("%s: typed symbol %s (use mark() or an icon)" % (where, bad[0]))
             if BULLET in v and not t.name.endswith(BULLET_KEYS):
                 errors.append("%s: bullet in a key that does not end in _text, _confirm or _more" % where)

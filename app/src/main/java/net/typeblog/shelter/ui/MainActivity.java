@@ -540,6 +540,15 @@ public class MainActivity extends AppCompatActivity {
         LocalBroadcastManager.getInstance(this).sendBroadcast(new Intent(AppListFragment.BROADCAST_REFRESH));
     }
 
+    // Switch to a tab: 0 Personal, 1 Work, 2 Plus
+    void showTab(int position) {
+        ViewPager2 pager = findViewById(R.id.main_pager);
+        if (pager != null && pager.getAdapter() != null && position >= 0
+                && position < pager.getAdapter().getItemCount()) {
+            pager.setCurrentItem(position);
+        }
+    }
+
     // Open one page of the settings window (any PreferenceFragmentCompat in this package)
     void openPage(String fragmentClass, @Nullable Bundle args) {
         if (mServiceWork == null) return;

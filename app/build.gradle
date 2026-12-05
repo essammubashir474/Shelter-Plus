@@ -73,6 +73,8 @@ android {
             if (keystoreProperties['storeFile']) {
                 signingConfig signingConfigs.release
             }
+            // Test languages en-XA (long texts) and ar-XB (right to left)
+            pseudoLocalesEnabled true
         }
         release {
             minifyEnabled true

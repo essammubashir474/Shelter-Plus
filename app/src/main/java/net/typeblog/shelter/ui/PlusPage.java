@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.widget.EditText;
 
 import androidx.appcompat.app.AlertDialog;
@@ -24,12 +25,9 @@ import java.util.Set;
 
 // Base of the Shelter Plus pages: the same building blocks everywhere, so every page looks and
 // behaves alike (coloured icons, plain-language summaries, the same pickers and dialogs).
+// The page template (hero card, folded sections, notes) lives in WorkSettingsFragments.Base;
+// pageColor() and pageIcon() are set there too.
 public abstract class PlusPage extends WorkSettingsFragments.Base {
-    // The colour of this page's icons
-    protected int pageColor() {
-        return R.color.colorAccent;
-    }
-
     protected interface BoolAction {
         // Return false to keep the switch where it was
         boolean set(boolean value);
@@ -80,25 +78,27 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
 
     // ---- rows ----
 
+    // A section titled with a text made in code: it has no id, so it never folds and is not
+    // shown on a single-section screen
     protected PreferenceCategory section(PreferenceGroup parent, CharSequence title) {
-        PreferenceCategory category = new PreferenceCategory(requireContext());
+        PreferenceCategory category = new InfoCategory(requireContext());
         category.setTitle(title);
-        category.setIconSpaceReserved(false);
         parent.addPreference(category);
         return category;
     }
 
+    // A section; its title id is also its id (folding, openSection(), search)
     protected PreferenceCategory section(PreferenceGroup parent, int title) {
-        return section(parent, getString(title));
+        return section(parent, title, 0);
     }
 
-    protected Drawable icon(int res) {
-        if (res == 0) return null;
-        Drawable d = ContextCompat.getDrawable(requireContext(), res);
-        if (d == null) return null;
-        d = d.mutate();
-        d.setTint(ContextCompat.getColor(requireContext(), pageColor()));
-        return d;
+    // The same, titled with the shorter shortTitle where this language has it
+    protected PreferenceCategory section(PreferenceGroup parent, int title, int shortTitle) {
+        int shown = ShortText.pickRes(requireContext(), shortTitle, title);
+        PreferenceCategory category = section(parent, getText(shown));
+        category.getExtras().putInt(EXTRA_SECTION, title);
+        if (shown != title) category.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(title));
+        return category;
     }
 
     protected Preference item(PreferenceGroup group, CharSequence title, CharSequence summary, int icon, Runnable action) {
@@ -109,6 +109,7 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         Drawable d = icon(icon);
         if (d != null) pref.setIcon(d);
         pref.setIconSpaceReserved(d != null);
+        if (icon != 0) pref.getExtras().putInt(EXTRA_ICON, icon);
         if (action != null) {
             pref.setOnPreferenceClickListener(p -> {
                 action.run();
@@ -122,7 +123,16 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
     }
 
     protected Preference item(PreferenceGroup group, int title, int summary, int icon, Runnable action) {
-        return item(group, getString(title), summary == 0 ? null : getString(summary), icon, action);
+        return item(group, title, summary, 0, icon, action);
+    }
+
+    // With a shorter summary: shown where this language has it, the long one becomes the
+    // row's details (long press, the section's (i))
+    protected Preference item(PreferenceGroup group, int title, int summary, int summaryShort, int icon, Runnable action) {
+        Preference pref = item(group, getString(title), null, icon, action);
+        pref.getExtras().putInt(EXTRA_TITLE_RES, title);
+        summary(pref, summary, summaryShort);
+        return pref;
     }
 
     // A plain explanation, not clickable
@@ -145,6 +155,7 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         Drawable d = icon(icon);
         if (d != null) pref.setIcon(d);
         pref.setIconSpaceReserved(d != null);
+        if (icon != 0) pref.getExtras().putInt(EXTRA_ICON, icon);
         pref.setChecked(checked);
         pref.setOnPreferenceChangeListener((p, value) -> action.set((Boolean) value));
         group.addPreference(pref);
@@ -153,7 +164,80 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
 
     protected CheckBoxPreference toggle(PreferenceGroup group, int title, int summary, int icon,
                                         boolean checked, BoolAction action) {
-        return toggle(group, getString(title), summary == 0 ? null : getString(summary), icon, checked, action);
+        return toggle(group, title, summary, 0, icon, checked, action);
+    }
+
+    // With a shorter summary, as item()
+    protected CheckBoxPreference toggle(PreferenceGroup group, int title, int summary, int summaryShort,
+                                        int icon, boolean checked, BoolAction action) {
+        CheckBoxPreference pref = toggle(group, getString(title), null, icon, checked, action);
+        pref.getExtras().putInt(EXTRA_TITLE_RES, title);
+        summary(pref, summary, summaryShort);
+        return pref;
+    }
+
+    // A shorter title where this language has it; the search still finds the row by its old title
+    protected Preference retitle(Preference p, int shortTitle) {
+        if (shortTitle == 0) return p;
+        android.content.Context c = requireContext();
+        int titleRes = intExtra(p, EXTRA_TITLE_RES);
+        boolean useShort = titleRes != 0 ? ShortText.pickRes(c, shortTitle, titleRes) == shortTitle
+                : ShortText.translated(c, shortTitle);
+        if (!useShort) return p;
+        CharSequence old = p.getTitle();
+        p.setTitle(shortTitle);
+        if (old != null && !TextUtils.equals(old, p.getTitle())) {
+            p.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, old);
+        }
+        return p;
+    }
+
+    // The full explanation of a row: long press, and the section's (i)
+    protected Preference details(Preference p, CharSequence text) {
+        if (text == null) p.getExtras().remove(SettingsStyle.EXTRA_DETAILS);
+        else p.getExtras().putCharSequence(SettingsStyle.EXTRA_DETAILS, text);
+        return p;
+    }
+
+    protected Preference details(Preference p, int text) {
+        return details(p, text == 0 ? null : getText(text));
+    }
+
+    // A state symbol instead of a typed check mark or warning sign: done, needs a fix, good to
+    // know, not done (a faded check mark).
+    // The summary must also say the state in words, for screen readers.
+    static final int MARK_OK = 1, MARK_WARN = 2, MARK_INFO = 3, MARK_OFF = 4;
+
+    protected Preference mark(Preference p, int state) {
+        int icon, color, alpha = 255;
+        switch (state) {
+            case MARK_OK:
+                icon = R.drawable.ic_p_check;
+                color = R.color.cat_health;
+                break;
+            case MARK_WARN:
+                icon = R.drawable.ic_p_warning;
+                color = R.color.cat_notifications;
+                break;
+            case MARK_INFO:
+                icon = R.drawable.ic_p_about;
+                color = R.color.cat_help;
+                break;
+            default:
+                icon = R.drawable.ic_p_check;
+                color = R.color.cat_help;
+                alpha = 102;
+                break;
+        }
+        Drawable d = ContextCompat.getDrawable(requireContext(), icon);
+        if (d != null) {
+            d = d.mutate();
+            d.setTint(ContextCompat.getColor(requireContext(), color));
+            d.setAlpha(alpha);
+            p.setIcon(d);
+        }
+        p.setIconSpaceReserved(true);
+        return p;
     }
 
     // ---- talking to the work profile ----
@@ -222,7 +306,8 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
 
     // Rebuild the page after a change. The rows are rebuilt inside the screen the list already
     // shows: a new screen would give the list a new adapter, and it would jump back to the top.
-    // This way the list only hears "everything changed" and keeps its place.
+    // This way the list only hears "everything changed" and keeps its place. The page stays
+    // as it was arranged: on the same single section, folded or showing everything.
     protected void refresh() {
         if (!isAdded()) return;
         PreferenceScreen screen = getPreferenceScreen();
@@ -232,7 +317,9 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         } else {
             screen.removeAll();
         }
+        resetArrangement();
         build(screen);
+        arrange();
     }
 
     // ---- apps of the work profile ----
@@ -291,7 +378,7 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
             checked[i] = preselected.contains(apps.get(i).pkg);
         }
         new AlertDialog.Builder(requireContext())
-                .setTitle(title)
+                .setCustomTitle(dialogTitle(title))
                 .setMultiChoiceItems(names, checked, (d, which, isChecked) -> checked[which] = isChecked)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     Set<String> chosen = new HashSet<>();
@@ -311,35 +398,83 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         String[] names = new String[apps.size()];
         for (int i = 0; i < apps.size(); i++) names[i] = apps.get(i).label;
         new AlertDialog.Builder(requireContext())
-                .setTitle(title)
+                .setCustomTitle(dialogTitle(title))
                 .setItems(names, (d, which) -> done.done(apps.get(which).pkg))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
-    // ---- dialogs ----
+    // ---- dialogs (the PlusDialogs look, in this page's colour and symbol) ----
+
+    // Longer texts than this go in a box that scrolls
+    private static final int LONG_TEXT = 300;
+
+    // The coloured header of a list dialog, as its title
+    protected android.view.View dialogTitle(CharSequence title) {
+        android.view.View header = PlusDialogs.header(requireContext(), pageIcon(), pageColor(), title, null);
+        int pad = ListStyle.dp(requireContext(), 24);
+        header.setPadding(pad, pad, pad, ListStyle.dp(requireContext(), 8));
+        return header;
+    }
+
+    private AlertDialog.Builder card(CharSequence title, CharSequence text, int icon, int color) {
+        return text != null && text.length() > LONG_TEXT
+                ? PlusDialogs.scrollCard(requireContext(), icon, color, title, text)
+                : PlusDialogs.card(requireContext(), icon, color, title, text);
+    }
 
     protected void message(CharSequence title, CharSequence text) {
         if (!isAdded()) return;
-        new AlertDialog.Builder(requireContext())
-                .setTitle(title)
-                .setMessage(text)
+        card(title, text, pageIcon(), pageColor())
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
     }
 
+    // A long text (a guide, the glossary) in a box that scrolls
+    protected void longMessage(CharSequence title, CharSequence text) {
+        if (!isAdded()) return;
+        PlusDialogs.scrollCard(requireContext(), pageIcon(), pageColor(), title, text)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    // yes: the verb of what happens ("Lock now"), not "OK"
     protected void confirm(CharSequence title, CharSequence text, CharSequence yes, Runnable action) {
-        new AlertDialog.Builder(requireContext())
-                .setTitle(title)
-                .setMessage(text)
+        if (!isAdded()) return;
+        card(title, text, pageIcon(), pageColor())
                 .setPositiveButton(yes, (d, w) -> action.run())
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
+    // For anything that deletes, wipes or removes: red symbol, red button that names the loss
+    protected void confirmDanger(CharSequence title, CharSequence text, CharSequence yes, Runnable action) {
+        if (!isAdded()) return;
+        AlertDialog shown = card(title, text, R.drawable.ic_p_warning, PlusDialogs.DANGER)
+                .setPositiveButton(yes, (d, w) -> action.run())
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+        PlusDialogs.danger(shown);
+    }
+
+    // A menu of what can be done with something: a row with a symbol per entry (icons may be
+    // null or hold 0s). The entry at dangerIndex (-1: none) is red and comes last.
+    protected void actions(CharSequence title, CharSequence[] labels, int[] icons, int dangerIndex, IntAction pick) {
+        if (!isAdded()) return;
+        PlusDialogs.actions(requireContext(), pageIcon(), pageColor(), title, labels, icons, dangerIndex, pick::pick);
+    }
+
+    // Big tiles for up to 6 short choices (the current one marked), a list otherwise
     protected void chooseOne(CharSequence title, String[] labels, int checked, IntAction action) {
+        if (!isAdded()) return;
+        boolean tiles = labels.length <= 6;
+        for (String l : labels) tiles &= l != null && l.length() <= 14;
+        if (tiles) {
+            PlusDialogs.tiles(requireContext(), pageIcon(), pageColor(), title, null, labels, checked, action::pick);
+            return;
+        }
         new AlertDialog.Builder(requireContext())
-                .setTitle(title)
+                .setCustomTitle(dialogTitle(title))
                 .setSingleChoiceItems(labels, checked, (d, which) -> {
                     d.dismiss();
                     action.pick(which);
@@ -359,7 +494,7 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
         frame.setPadding(pad, pad / 2, pad, 0);
         frame.addView(edit);
         new AlertDialog.Builder(context)
-                .setTitle(title)
+                .setCustomTitle(dialogTitle(title))
                 .setView(frame)
                 .setPositiveButton(android.R.string.ok, (d, w) -> done.done(edit.getText().toString().trim()))
                 .setNegativeButton(android.R.string.cancel, null)

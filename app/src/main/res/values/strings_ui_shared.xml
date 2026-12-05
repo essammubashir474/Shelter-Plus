@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelter Plus: shared building blocks of every Plus page (the hero card at the top, the
+     "More on this page" list, the (i) on section titles, the "Automate this page" menu).
+     Each text has a length budget for translators: "max N" is the most characters that fit. -->
+<resources>
+    <!-- ==== the list of folded sections at the end of a page ==== -->
+    <!-- max 28: title of the list of the page's other sections -->
+    <string name="plus_more_here">More on this page</string>
+    <!-- max 32: last row of that list; shows every section of the page at once -->
+    <string name="plus_show_everything">Show everything on this page</string>
+
+    <!-- ==== the hero card at the top of a page ==== -->
+    <!-- max 14: link on the hero card; opens the page's full explanation -->
+    <string name="plus_learn_more">Learn more</string>
+    <!-- max 40: title of the explanation of one section, and what screen readers say for the (i)
+         on its title. %1$s: the section's name -->
+    <string name="plus_about_section">About %1$s</string>
+
+    <!-- ==== "Automate this page" in the menu of a page ==== -->
+    <!-- max 28: menu item; lists the commands of this page for automation apps -->
+    <string name="plus_automate">Automate this page</string>
+    <!-- max 90 -->
+    <string name="plus_automate_intro">Apps like MacroDroid can run these commands. Tap one to copy it.</string>
+    <!-- max 14: button; opens the ready-made automation recipes in Help -->
+    <string name="plus_automate_recipes">See recipes</string>
+    <!-- max 14: short message after a command was copied -->
+    <string name="plus_copied">Copied</string>
+
+    <!-- ==== the state of a section, shown in the "More on this page" list ==== -->
+    <!-- max 14 -->
+    <string name="plus_on">On</string>
+    <!-- max 14 -->
+    <string name="plus_off">Off</string>
+    <!-- max 20: how many switches of a section are on. %1$d: on, %2$d: all of them -->
+    <string name="plus_n_of_m_on">%1$d of %2$d on</string>
+    <!-- max 28: a section whose settings this phone cannot use -->
+    <string name="plus_not_on_phone">Not on this phone</string>
+    <!-- max 20: put before the state of a section that needs the Shizuku app -->
+    <string name="plus_needs_shizuku">Needs Shizuku</string>
+    <!-- max 24: %1$s: an Android version, like 15 -->
+    <string name="plus_needs_android">Needs Android %1$s</string>
+
+    <!-- ==== rows under the hero card for a permission that is missing ==== -->
+    <!-- max 32 -->
+    <string name="plus_needs_usage_title">Allow usage access</string>
+    <!-- max 70 -->
+    <string name="plus_needs_usage_why">So Shelter can see which app is open</string>
+    <!-- max 32 -->
+    <string name="plus_needs_notif_title">Allow notification access</string>
+    <!-- max 70 -->
+    <string name="plus_needs_notif_why">So Shelter can read work notifications</string>
+    <!-- max 32 -->
+    <string name="plus_needs_lock_title">Give work apps their own PIN</string>
+    <!-- max 70 -->
+    <string name="plus_needs_lock_why">Locking features need a separate work PIN</string>
+    <!-- max 32 -->
+    <string name="plus_needs_filter_title">Turn on the ad filter</string>
+    <!-- max 70 -->
+    <string name="plus_needs_filter_why">These settings work through the ad filter</string>
+
+    <!-- ==== small words used on many pages ==== -->
+    <!-- max 14 -->
+    <string name="plus_done">Done</string>
+    <!-- max 14 -->
+    <string name="plus_optional">Optional</string>
+    <!-- max 14 -->
+    <string name="plus_next_step">Next step</string>
+    <!-- max 14: button that closes a suggestion for now -->
+    <string name="plus_not_now">Not now</string>
+    <!-- max 20: the state of a check that found a problem -->
+    <string name="plus_needs_fix">Needs a fix</string>
+    <!-- max 14: what screen readers say for the chosen tile in a choice window -->
+    <string name="plus_selected">Selected</string>
+    <!-- max 24: steps of a checklist. %1$d: done, %2$d: all steps -->
+    <string name="plus_step_left">%1$d of %2$d done</string>
+    <!-- max 40 -->
+    <string name="plus_work_unreachable_short">Can\'t reach the work profile</string>
+    <!-- max 24: last row of a long list in an open section; opens the whole list. %d: how many -->
+    <plurals name="plus_show_all_n">
+        <item quantity="one">Show all (%d)</item>
+        <item quantity="other">Show all (%d)</item>
+    </plurals>
+
+    <!-- Where a search result is: %1$s the page, %2$s the section. Turn the arrow around for
+         right-to-left languages. -->
+    <string name="search_crumb">%1$s › %2$s</string>
+</resources>

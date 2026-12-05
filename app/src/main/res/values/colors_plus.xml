@@ -17,6 +17,13 @@
     <color name="cat_update">#3949AB</color>
     <color name="cat_work">#00796B</color>
     <color name="cat_support">#C2185B</color>
+    <!-- Cards that used to borrow another card's colour (spec 3.3) -->
+    <color name="cat_lock">#5E35B1</color>
+    <color name="cat_exposure">#0277BD</color>
+    <color name="cat_life">#9E9D24</color>
+    <color name="cat_power">#F4511E</color>
+    <color name="cat_guide">#00838F</color>
+    <color name="cat_settings">#78909C</color>
     <!-- Background of pop-up windows -->
     <color name="plus_dialog_surface">#FFFFFF</color>
     <color name="hub_card_text">@color/colorTextPrimary</color>

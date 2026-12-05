@@ -1,11 +1,26 @@
 package net.typeblog.shelter.ui;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.text.InputType;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -15,7 +30,9 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
+import androidx.core.view.MenuProvider;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.CheckBoxPreference;
@@ -24,29 +41,110 @@ import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
+import androidx.preference.TwoStatePreference;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.services.BlockVpnService;
 import net.typeblog.shelter.services.IShelterService;
 import net.typeblog.shelter.services.ServiceCommands;
 import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.ProfilePolicies;
 import net.typeblog.shelter.util.Utility;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 // The settings pages that act on the work profile. They are built in code instead of XML because
 // most of their rows are the same thing: a switch bound to one ProfilePolicies key.
 public class WorkSettingsFragments {
     public static abstract class Base extends PreferenceFragmentCompat {
+        // ---- the page template of the "make it simple" redesign ----
+        // A page opts in by calling hero() in build() or by overriding openSections(); nothing
+        // changes for a page that does neither (All settings, AppManageFragment).
+
+        // Argument (int, the R.string id of a section's title): show only that section
+        static final String ARG_ONLY = "plus_only";
+        // Extras of preferences
+        static final String EXTRA_SECTION = "plus_section";          // int, on a section: its title id
+        static final String EXTRA_ICON = "plus_icon";                // int drawable, on rows made with an icon
+        static final String EXTRA_NOTE = "plus_note";                // boolean: an explanation shown by the section's (i)
+        static final String EXTRA_KEEP = "plus_keep";                // boolean: never turned into a note by itself
+        static final String EXTRA_TAG = "plus_tag";                  // int string id put before the section's state
+        static final String EXTRA_SEARCH_TITLE = "plus_search_title";// CharSequence: the long title of a row shown short
+        static final String EXTRA_NEEDS = "plus_needs_row";          // boolean: a needs() row
+        static final String EXTRA_INDEX = "plus_index_row";          // int: on a "More on this page" row, its section
+        static final String EXTRA_TITLE_RES = "plus_title_res";      // int: the title id of a row (for retitle())
+        // Hidden by arrange() (and only these are shown again by it): what a page hides itself stays hidden
+        private static final String EXTRA_ARRANGED = "plus_arranged_hidden";
+        // LocalStorageManager boolean, default true: fold long pages (Look and feel)
+        static final String PREF_FOLD = "plus_fold_pages";
+        private static final int MENU_AUTOMATE = 0x504c5501;
+
+        // A command an automation app can run, for "Automate this page"
+        static final class Cmd {
+            final String command;
+            final int label;
+
+            Cmd(String command, int label) {
+                this.command = command;
+                this.label = label;
+            }
+        }
+
         protected IShelterService mWork = null;
         protected Bundle mPolicies = new Bundle();
+
+        // State of the page template (see arrange())
+        HeroPreference mHero = null;
+        int mOnly = 0;
+        boolean mShowEverything = false;
+        PreferenceCategory mIndex = null;
+        final Map<Integer, Preference> mIndexRows = new HashMap<>();
+        PreferenceScreen mArrangedFor = null;
+        private boolean mOnlyShown = false;
 
         protected abstract int getTitle();
 
         protected abstract void build(PreferenceScreen screen);
+
+        // ---- what a page may override ----
+
+        // The colour of this page's icons, hero card and dialogs (a colour resource)
+        protected int pageColor() {
+            return R.color.colorAccent;
+        }
+
+        // The symbol of this page (hero tile, dialogs, rows of folded sections without an icon)
+        protected int pageIcon() {
+            return R.drawable.ic_p_settings;
+        }
+
+        // The page's title in the title bar and on its hero's Learn more
+        protected CharSequence titleText() {
+            return getString(getTitle());
+        }
+
+        // The sections (R.string ids of their titles) shown open; the others are listed under
+        // "More on this page". null (the default): nothing folds. new int[0]: everything folds.
+        protected int[] openSections() {
+            return null;
+        }
+
+        // The state of a folded section, on its row under "More on this page"; null: worked
+        // out from its rows (switches on, first summary)
+        protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+            return null;
+        }
+
+        // The commands of this page, listed by "Automate this page" in the menu; null: no menu item
+        protected Cmd[] commands() {
+            return null;
+        }
 
         @Override
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -55,9 +153,12 @@ public class WorkSettingsFragments {
             if (result != null && result.getBundle("policies") != null) {
                 mPolicies = result.getBundle("policies");
             }
+            Bundle args = getArguments();
+            mOnly = args != null ? args.getInt(ARG_ONLY, 0) : 0;
             PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(requireContext());
             setPreferenceScreen(screen);
             build(screen);
+            arrange();
         }
 
         @Override
@@ -73,16 +174,43 @@ public class WorkSettingsFragments {
             SettingsStyle.apply(this);
             // Opened from the settings search: point at the row
             SearchPage.highlight(this);
+            // "Automate this page": the commands of the page, for MacroDroid and the like
+            Cmd[] commands = commands();
+            if (commands != null && commands.length > 0) {
+                requireActivity().addMenuProvider(new MenuProvider() {
+                    @Override
+                    public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+                        menu.add(Menu.NONE, MENU_AUTOMATE, 200, R.string.plus_automate)
+                                .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                    }
+
+                    @Override
+                    public boolean onMenuItemSelected(@NonNull MenuItem item) {
+                        if (item.getItemId() != MENU_AUTOMATE) return false;
+                        showCommands();
+                        return true;
+                    }
+                }, getViewLifecycleOwner());
+            }
         }
 
         @Override
         public void onResume() {
             super.onResume();
-            requireActivity().setTitle(getTitle());
+            requireActivity().setTitle(screenTitle());
             if (mExpectingReturn) {
                 mExpectingReturn = false;
                 MainActivity.endOperation();
             }
+        }
+
+        // The title bar: the section's name on a single-section screen, else the page's title
+        CharSequence screenTitle() {
+            if (mOnly != 0 && mOnlyShown && getPreferenceScreen() != null) {
+                PreferenceCategory c = findSection(getPreferenceScreen(), mOnly);
+                if (c != null && !TextUtils.isEmpty(c.getTitle())) return c.getTitle();
+            }
+            return titleText();
         }
 
         // Shelter drops its connection to the work profile when the user leaves it. A system
@@ -119,21 +247,36 @@ public class WorkSettingsFragments {
             if (context != null) Toast.makeText(context, message, Toast.LENGTH_LONG).show();
         }
 
+        // A section; its title id is also its id (EXTRA_SECTION) for folding and openSection()
         protected PreferenceCategory addCategory(PreferenceScreen screen, int title) {
-            PreferenceCategory category = new PreferenceCategory(requireContext());
-            category.setTitle(title);
-            category.setIconSpaceReserved(false);
+            return addCategory(screen, title, 0);
+        }
+
+        // The same, titled with the shorter shortTitle where this language has it
+        protected PreferenceCategory addCategory(PreferenceScreen screen, int title, int shortTitle) {
+            InfoCategory category = new InfoCategory(requireContext());
+            int shown = ShortText.pickRes(requireContext(), shortTitle, title);
+            category.setTitle(shown);
+            category.getExtras().putInt(EXTRA_SECTION, title);
+            if (shown != title) category.getExtras().putCharSequence(EXTRA_SEARCH_TITLE, getText(title));
             screen.addPreference(category);
             return category;
         }
 
         // A switch bound to one policy of the work profile
         protected CheckBoxPreference addPolicy(PreferenceGroup group, String key, int title, int summary) {
+            return addPolicy(group, key, title, summary, 0);
+        }
+
+        // The same with a shorter summary (the long one is kept as its details)
+        protected CheckBoxPreference addPolicy(PreferenceGroup group, String key, int title, int summary,
+                                               int summaryShort) {
             CheckBoxPreference pref = new CheckBoxPreference(requireContext());
             pref.setKey("policy_" + key);
             pref.setPersistent(false);
             pref.setTitle(title);
-            if (summary != 0) pref.setSummary(summary);
+            pref.getExtras().putInt(EXTRA_TITLE_RES, title);
+            summary(pref, summary, summaryShort);
             pref.setIconSpaceReserved(false);
             pref.setChecked(mPolicies.getBoolean(key, ProfilePolicies.defaultValue(key)));
             pref.setOnPreferenceChangeListener((p, value) -> {
@@ -152,10 +295,16 @@ public class WorkSettingsFragments {
         }
 
         protected Preference addAction(PreferenceGroup group, int title, int summary, Runnable action) {
+            return addAction(group, title, summary, 0, action);
+        }
+
+        // The same with a shorter summary (the long one is kept as its details)
+        protected Preference addAction(PreferenceGroup group, int title, int summary, int summaryShort, Runnable action) {
             Preference pref = new Preference(requireContext());
             pref.setPersistent(false);
             pref.setTitle(title);
-            if (summary != 0) pref.setSummary(summary);
+            pref.getExtras().putInt(EXTRA_TITLE_RES, title);
+            summary(pref, summary, summaryShort);
             pref.setIconSpaceReserved(false);
             pref.setOnPreferenceClickListener((p) -> {
                 action.run();
@@ -219,6 +368,568 @@ public class WorkSettingsFragments {
 
         protected static String size(Context context, long bytes) {
             return android.text.format.Formatter.formatShortFileSize(context, bytes);
+        }
+
+        // ---- building blocks of the page template ----
+
+        // A symbol in this page's colour
+        protected Drawable icon(int res) {
+            if (res == 0) return null;
+            Drawable d = ContextCompat.getDrawable(requireContext(), res);
+            if (d == null) return null;
+            d = d.mutate();
+            d.setTint(ContextCompat.getColor(requireContext(), pageColor()));
+            return d;
+        }
+
+        // Shows the short summary where this language has it, and keeps the long one as the
+        // row's details (long press, the section's (i))
+        void summary(Preference p, int summary, int summaryShort) {
+            if (summary == 0 && summaryShort == 0) return;
+            int shown = ShortText.pickRes(requireContext(), summaryShort, summary);
+            p.setSummary(shown);
+            if (shown != summary && summary != 0) {
+                p.getExtras().putCharSequence(SettingsStyle.EXTRA_DETAILS, getText(summary));
+            }
+        }
+
+        // The card at the top of the page. lead: one sentence about what the page is for,
+        // shown as ShortText.pick(lead, intro); intro: the page's full explanation, behind
+        // Learn more (0: none). The hero shows the page's Plus-tab picture when it has one
+        // (.art(0) for the icon tile instead). Set its state with .status(), its button with
+        // .button(). Calling it opts the page into the template: see arrange().
+        protected HeroPreference hero(PreferenceScreen screen, int lead, int intro) {
+            CharSequence leadText = lead != 0 ? ShortText.pick(requireContext(), lead, intro)
+                    : intro != 0 ? getText(intro) : null;
+            return hero(screen, leadText, intro != 0 ? getText(intro) : null);
+        }
+
+        protected HeroPreference hero(PreferenceScreen screen, CharSequence lead, CharSequence learnMore) {
+            if (mHero != null && mHero.getParent() != null) mHero.getParent().removePreference(mHero);
+            HeroPreference hero = new HeroPreference(requireContext(), pageColor(), pageIcon());
+            hero.lead(lead).learnMore(learnMore).title(titleText());
+            int art = HubFragment.art(getClass().getName());
+            if (art != 0) hero.art(art);
+            screen.addPreference(hero);
+            mHero = hero;
+            return hero;
+        }
+
+        // A row for a missing permission, pinned under the hero (at most two per page). The page
+        // builds it only while the need is not met; it goes away when the page is rebuilt.
+        protected Preference needs(PreferenceScreen screen, int title, int why, Runnable fix) {
+            Preference p = new Preference(requireContext());
+            p.setPersistent(false);
+            p.setTitle(title);
+            if (why != 0) p.setSummary(why);
+            p.setIcon(SettingsStyle.tile(requireContext(), R.drawable.ic_p_warning, R.color.cat_notifications));
+            p.getExtras().putBoolean(EXTRA_NEEDS, true);
+            p.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_warning);
+            p.getExtras().putInt(EXTRA_TITLE_RES, title);
+            int n = 0;
+            for (int i = 0; i < screen.getPreferenceCount(); i++) if (flag(screen.getPreference(i), EXTRA_NEEDS)) n++;
+            p.setOrder(-90 + n);
+            p.setOnPreferenceClickListener(x -> {
+                if (fix != null) fix.run();
+                return true;
+            });
+            screen.addPreference(p);
+            return p;
+        }
+
+        // An explanation kept off the page: shown by the section's (i), or added to the hero's
+        // Learn more when group is the screen
+        protected Preference note(PreferenceGroup group, CharSequence text) {
+            Preference p = new Preference(requireContext());
+            p.setPersistent(false);
+            p.setSummary(text);
+            p.setSelectable(false);
+            p.setIconSpaceReserved(false);
+            p.getExtras().putBoolean(EXTRA_NOTE, true);
+            group.addPreference(p);
+            return p;
+        }
+
+        // Something to read before acting: always shown in full, in red with a warning sign
+        protected Preference warning(PreferenceGroup group, CharSequence text) {
+            Preference p = new Preference(requireContext());
+            p.setPersistent(false);
+            SpannableString s = new SpannableString(text);
+            s.setSpan(new ForegroundColorSpan(PlusDialogs.accentText(requireContext(), PlusDialogs.DANGER)),
+                    0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            p.setSummary(s);
+            Drawable d = ContextCompat.getDrawable(requireContext(), R.drawable.ic_p_warning);
+            if (d != null) {
+                d = d.mutate();
+                d.setTint(ContextCompat.getColor(requireContext(), PlusDialogs.DANGER));
+                p.setIcon(d);
+            }
+            p.setIconSpaceReserved(d != null);
+            p.setSelectable(false);
+            p.getExtras().putBoolean(EXTRA_KEEP, true);
+            group.addPreference(p);
+            return p;
+        }
+
+        // A word put before a section's state in "More on this page" (R.string.plus_needs_shizuku)
+        protected void tag(PreferenceCategory category, int tagRes) {
+            category.getExtras().putInt(EXTRA_TAG, tagRes);
+        }
+
+        // A row that opens another page, or one section of it (section 0: the whole page)
+        protected Preference link(PreferenceGroup group, int title, int summary, int icon,
+                                  Class<? extends Base> page, int section) {
+            Preference p = new Preference(requireContext());
+            p.setPersistent(false);
+            p.setTitle(title);
+            if (summary != 0) p.setSummary(summary);
+            Drawable d = icon(icon);
+            if (d != null) p.setIcon(d);
+            p.setIconSpaceReserved(d != null);
+            if (icon != 0) p.getExtras().putInt(EXTRA_ICON, icon);
+            p.getExtras().putInt(EXTRA_TITLE_RES, title);
+            p.setOnPreferenceClickListener(x -> {
+                if (getActivity() instanceof SettingsActivity) {
+                    openSection((SettingsActivity) getActivity(), page, section);
+                }
+                return true;
+            });
+            group.addPreference(p);
+            return p;
+        }
+
+        // ---- going to one section ----
+
+        // This page again, showing only that section (with the same arguments)
+        protected void openSection(int section) {
+            if (!(getActivity() instanceof SettingsActivity)) return;
+            Base page = create(getClass());
+            if (page == null) return;
+            Bundle args = getArguments() != null ? new Bundle(getArguments()) : new Bundle();
+            args.remove(SearchPage.ARG_HIGHLIGHT);
+            page.setArguments(args);
+            ((SettingsActivity) getActivity()).openPage(only(page, section));
+        }
+
+        // Another page, or one section of it (section 0: the whole page)
+        static void openSection(SettingsActivity activity, Class<? extends Base> page, int section) {
+            Base f = create(page);
+            if (f == null) return;
+            activity.openPage(section != 0 ? only(f, section) : f);
+        }
+
+        // Puts ARG_ONLY in the page's arguments
+        static <T extends Base> T only(T page, int section) {
+            Bundle args = page.getArguments() != null ? page.getArguments() : new Bundle();
+            args.putInt(ARG_ONLY, section);
+            page.setArguments(args);
+            return page;
+        }
+
+        private static Base create(Class<? extends Base> page) {
+            try {
+                // Pages have a public no-argument constructor (kept by proguard-rules.pro)
+                return page.getDeclaredConstructor().newInstance();
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                DebugLog.e("Could not open " + page.getName(), e);
+                return null;
+            }
+        }
+
+        // For the search: when p sits in a folded section, switch this screen to that section.
+        // True when it did (the row appears once the list has caught up).
+        boolean reveal(Preference p) {
+            PreferenceScreen screen = getPreferenceScreen();
+            if (p == null || screen == null || flag(p, EXTRA_NOTE)) return false;
+            if (mHero == null && openSections() == null && mOnly == 0) return false;
+            Preference top = p;
+            PreferenceGroup parent = p.getParent();
+            while (parent != null && parent != screen) {
+                top = parent;
+                parent = parent.getParent();
+            }
+            if (parent == null || top.isVisible() || !flag(top, EXTRA_ARRANGED)) return false;
+            int id = top instanceof PreferenceCategory ? sectionId(top) : 0;
+            if (id != 0) {
+                mOnly = id;
+            } else if (mOnly != 0) {
+                mOnly = 0;
+            } else {
+                return false;
+            }
+            arrange();
+            if (isAdded()) requireActivity().setTitle(screenTitle());
+            return true;
+        }
+
+        // Pages call this after a background load added or changed rows: the states in "More on
+        // this page" are worked out again, and sections that were empty appear
+        protected void rearrange() {
+            if (isAdded()) arrange();
+        }
+
+        // Forget the arrangement of the rows that were just removed (PlusPage.refresh())
+        void resetArrangement() {
+            mHero = null;
+            mIndex = null;
+            mIndexRows.clear();
+        }
+
+        // ---- arrange(): fold the page (spec 2.3). It only shows and hides rows and fills the
+        // "More on this page" list: it never changes a value, removes a row or runs a command.
+
+        static boolean flag(Preference p, String key) {
+            Bundle e = p.peekExtras();
+            return e != null && e.getBoolean(key, false);
+        }
+
+        static int intExtra(Preference p, String key) {
+            Bundle e = p.peekExtras();
+            return e != null ? e.getInt(key, 0) : 0;
+        }
+
+        static int sectionId(Preference p) {
+            return p instanceof PreferenceCategory ? intExtra(p, EXTRA_SECTION) : 0;
+        }
+
+        // Shows what arrange() hid, or hides (and remembers it did)
+        private static void show(Preference p, boolean visible) {
+            if (visible) {
+                Bundle e = p.peekExtras();
+                if (e != null && e.getBoolean(EXTRA_ARRANGED, false)) {
+                    e.remove(EXTRA_ARRANGED);
+                    p.setVisible(true);
+                }
+            } else if (p.isVisible()) {
+                p.getExtras().putBoolean(EXTRA_ARRANGED, true);
+                p.setVisible(false);
+            }
+        }
+
+        static PreferenceCategory findSection(PreferenceGroup group, int id) {
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                Preference p = group.getPreference(i);
+                if (sectionId(p) == id) return (PreferenceCategory) p;
+                if (p instanceof PreferenceCategory) {
+                    PreferenceCategory inner = findSection((PreferenceGroup) p, id);
+                    if (inner != null) return inner;
+                }
+            }
+            return null;
+        }
+
+        private static boolean contains(PreferenceGroup group, Preference target) {
+            for (Preference p = target.getParent(); p != null; p = p.getParent()) if (p == group) return true;
+            return false;
+        }
+
+        private static boolean isNote(Preference p) {
+            return flag(p, EXTRA_NOTE);
+        }
+
+        // The rows of a section that are on screen (explanations kept off the page do not count)
+        private static List<Preference> visibleRows(PreferenceGroup c) {
+            List<Preference> rows = new ArrayList<>();
+            for (int i = 0; i < c.getPreferenceCount(); i++) {
+                Preference p = c.getPreference(i);
+                if (p.isVisible() && !isNote(p)) rows.add(p);
+            }
+            return rows;
+        }
+
+        private static boolean hasNote(PreferenceGroup c) {
+            for (int i = 0; i < c.getPreferenceCount(); i++) {
+                Preference p = c.getPreference(i);
+                if (isNote(p) && !p.isVisible() && !TextUtils.isEmpty(p.getSummary())) return true;
+                if (p instanceof PreferenceCategory && hasNote((PreferenceGroup) p)) return true;
+            }
+            return false;
+        }
+
+        private static boolean hasDetails(PreferenceGroup c) {
+            for (Preference p : visibleRows(c)) {
+                Bundle e = p.peekExtras();
+                if (e != null && !TextUtils.isEmpty(e.getCharSequence(SettingsStyle.EXTRA_DETAILS))) return true;
+            }
+            return false;
+        }
+
+        private static CharSequence firstLine(CharSequence s) {
+            if (s == null) return null;
+            int nl = TextUtils.indexOf(s, '\n');
+            return nl < 0 ? s : s.subSequence(0, nl);
+        }
+
+        private static boolean listed(int[] ids, int id) {
+            if (ids == null) return false;
+            for (int i : ids) if (i == id) return true;
+            return false;
+        }
+
+        final void arrange() {
+            PreferenceScreen screen = getPreferenceScreen();
+            if (screen == null || getContext() == null) return;
+            // Left over from an earlier build of the rows
+            if (mHero != null && mHero.getParent() != screen) mHero = null;
+            int[] open = openSections();
+            if (mHero == null && open == null && mOnly == 0) return; // not converted: page unchanged
+            if (screen != mArrangedFor || mIndex != null && mIndex.getParent() != screen) {
+                mIndex = null;
+                mIndexRows.clear();
+                mArrangedFor = screen;
+            }
+
+            // 1. Explanations: kept off the page where an (i) or Learn more can show them
+            List<CharSequence> screenNotes = new ArrayList<>();
+            notes(screen, screen, screenNotes, 0);
+            if (mHero != null) mHero.notes(screenNotes);
+
+            // 2. Fold or not
+            boolean fold = open != null && !mShowEverything
+                    && LocalStorageManager.getInstance().getBoolean(PREF_FOLD, true);
+
+            // 3. Which rows of the screen are shown
+            PreferenceCategory only = mOnly != 0 ? findSection(screen, mOnly) : null;
+            mOnlyShown = only != null;
+            for (int i = 0; i < screen.getPreferenceCount(); i++) {
+                Preference p = screen.getPreference(i);
+                if (p == mIndex) continue;
+                int id = sectionId(p);
+                if (only != null) {
+                    // A single-section screen: the needs rows, and that section
+                    show(p, flag(p, EXTRA_NEEDS) || p == only
+                            || p instanceof PreferenceGroup && contains((PreferenceGroup) p, only));
+                } else if (fold && id != 0) {
+                    PreferenceCategory c = (PreferenceCategory) p;
+                    // A section hidden by arrange() still has its rows' own visibility
+                    if (visibleRows(c).isEmpty()) {
+                        show(c, false);
+                        dropIndexRow(id);
+                    } else if (listed(open, id)) {
+                        show(c, true);
+                        dropIndexRow(id);
+                    } else {
+                        show(c, false);
+                        indexRow(c, id);
+                    }
+                } else {
+                    show(p, true);
+                    if (id != 0) dropIndexRow(id);
+                }
+            }
+            if (mIndex != null) {
+                boolean any = false;
+                for (Preference row : mIndexRows.values()) any |= row.getParent() == mIndex;
+                mIndex.setVisible(fold && only == null && any);
+            }
+            if (mOnly != 0 && isResumed()) requireActivity().setTitle(screenTitle());
+        }
+
+        private void notes(PreferenceGroup group, PreferenceScreen screen, List<CharSequence> screenNotes, int depth) {
+            // Only where something can show them: the hero's Learn more, or a section's (i)
+            boolean reachable = group == screen ? mHero != null : group instanceof InfoCategory;
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                Preference p = group.getPreference(i);
+                if (p == mHero || p == mIndex) continue;
+                if (p instanceof PreferenceGroup) {
+                    // Sections, and sections inside a section
+                    if (p instanceof PreferenceCategory && depth < 2) {
+                        notes((PreferenceGroup) p, screen, screenNotes, depth + 1);
+                    }
+                    continue;
+                }
+                CharSequence summary = p.getSummary();
+                // A long paragraph nobody turned into a note or marked to keep
+                if (reachable && !isNote(p) && !flag(p, EXTRA_KEEP) && TextUtils.isEmpty(p.getTitle())
+                        && !p.isSelectable() && summary != null && summary.length() > 140) {
+                    p.getExtras().putBoolean(EXTRA_NOTE, true);
+                }
+                if (isNote(p) && reachable) {
+                    if (p.isVisible()) p.setVisible(false);
+                    if (group == screen && !TextUtils.isEmpty(summary)) screenNotes.add(summary);
+                }
+            }
+            if (group instanceof InfoCategory) {
+                InfoCategory c = (InfoCategory) group;
+                c.setInfo(hasNote(c) || hasDetails(c), () -> showSectionInfo(c));
+            }
+        }
+
+        private PreferenceCategory index() {
+            if (mIndex == null) {
+                Context c = requireContext();
+                mIndex = new PreferenceCategory(c);
+                mIndex.setTitle(R.string.plus_more_here);
+                mIndex.setIconSpaceReserved(false);
+                mIndex.setOrder(Integer.MAX_VALUE - 1);
+                Preference all = new Preference(c);
+                all.setPersistent(false);
+                all.setTitle(R.string.plus_show_everything);
+                all.setIcon(SettingsStyle.tile(c, R.drawable.ic_p_list, pageColor()));
+                all.setOrder(Integer.MAX_VALUE);
+                all.setOnPreferenceClickListener(x -> {
+                    mShowEverything = true;
+                    arrange();
+                    return true;
+                });
+                getPreferenceScreen().addPreference(mIndex);
+                mIndex.addPreference(all);
+            }
+            return mIndex;
+        }
+
+        private void dropIndexRow(int id) {
+            Preference row = mIndexRows.remove(id);
+            if (row != null && mIndex != null) mIndex.removePreference(row);
+        }
+
+        // 4. The row of a folded section under "More on this page"
+        private void indexRow(PreferenceCategory c, int id) {
+            Context ctx = requireContext();
+            Preference row = mIndexRows.get(id);
+            if (row == null) {
+                row = new Preference(ctx);
+                row.setPersistent(false);
+                row.setOrder(c.getOrder());
+                row.getExtras().putInt(EXTRA_INDEX, id);
+                mIndexRows.put(id, row);
+                index().addPreference(row);
+            }
+            if (!TextUtils.equals(row.getTitle(), c.getTitle())) row.setTitle(c.getTitle());
+            List<Preference> rows = visibleRows(c);
+            int icon = rows.isEmpty() ? 0 : intExtra(rows.get(0), EXTRA_ICON);
+            if (icon == 0) icon = pageIcon();
+            if (intExtra(row, EXTRA_ICON) != icon) {
+                row.getExtras().putInt(EXTRA_ICON, icon);
+                row.setIcon(SettingsStyle.tile(ctx, icon, pageColor()));
+            }
+            CharSequence status = status(c, id, rows);
+            if (!TextUtils.equals(row.getSummary(), status)) row.setSummary(status);
+            // A section with a single row that does something: the index row does it directly
+            final Preference single = rows.size() == 1 && rows.get(0).getOnPreferenceClickListener() != null
+                    && !hasNote(c) ? rows.get(0) : null;
+            row.setOnPreferenceClickListener(x -> {
+                if (single != null && single.getOnPreferenceClickListener() != null) {
+                    return single.getOnPreferenceClickListener().onPreferenceClick(single);
+                }
+                openSection(id);
+                return true;
+            });
+        }
+
+        // 5. The state of a folded section, in a few words
+        private CharSequence status(PreferenceCategory c, int id, List<Preference> rows) {
+            CharSequence s = sectionStatus(id, c);
+            if (s == null) s = autoStatus(rows);
+            int tag = intExtra(c, EXTRA_TAG);
+            if (tag != 0) s = TextUtils.isEmpty(s) ? getString(tag) : TextUtils.concat(getString(tag), " · ", s);
+            return s;
+        }
+
+        private CharSequence autoStatus(List<Preference> rows) {
+            if (rows.isEmpty()) return null;
+            boolean anyEnabled = false;
+            for (Preference p : rows) anyEnabled |= p.isEnabled();
+            if (!anyEnabled) {
+                CharSequence s = rows.get(0).getSummary();
+                return TextUtils.isEmpty(s) ? getString(R.string.plus_not_on_phone) : firstLine(s);
+            }
+            int n = 0, k = 0;
+            for (Preference p : rows) {
+                if (p instanceof TwoStatePreference) {
+                    n++;
+                    if (((TwoStatePreference) p).isChecked()) k++;
+                }
+            }
+            if (n == 1) return getString(k == 1 ? R.string.plus_on : R.string.plus_off);
+            if (n > 1) return k == 0 ? getString(R.string.plus_off) : getString(R.string.plus_n_of_m_on, k, n);
+            for (Preference p : rows) {
+                if (TextUtils.isEmpty(p.getTitle())) continue;
+                return TextUtils.isEmpty(p.getSummary()) ? p.getTitle() : firstLine(p.getSummary());
+            }
+            return null;
+        }
+
+        // The (i) of a section: its explanations, then the full text of each row that shows a
+        // shorter one
+        void showSectionInfo(PreferenceCategory c) {
+            if (!isAdded()) return;
+            SpannableStringBuilder body = new SpannableStringBuilder();
+            addNotes(body, c);
+            for (Preference p : visibleRows(c)) {
+                Bundle e = p.peekExtras();
+                CharSequence details = e != null ? e.getCharSequence(SettingsStyle.EXTRA_DETAILS) : null;
+                if (TextUtils.isEmpty(details)) continue;
+                if (body.length() > 0) body.append("\n\n");
+                if (!TextUtils.isEmpty(p.getTitle())) {
+                    int start = body.length();
+                    body.append(p.getTitle());
+                    body.setSpan(new StyleSpan(Typeface.BOLD), start, body.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    body.append("\n");
+                }
+                body.append(details);
+            }
+            if (body.length() == 0) return;
+            List<Preference> rows = visibleRows(c);
+            int icon = rows.isEmpty() ? 0 : intExtra(rows.get(0), EXTRA_ICON);
+            PlusDialogs.scrollCard(requireContext(), icon != 0 ? icon : pageIcon(), pageColor(),
+                    getString(R.string.plus_about_section, c.getTitle()), body)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        }
+
+        private static void addNotes(SpannableStringBuilder body, PreferenceGroup g) {
+            for (int i = 0; i < g.getPreferenceCount(); i++) {
+                Preference p = g.getPreference(i);
+                if (isNote(p) && !p.isVisible() && !TextUtils.isEmpty(p.getSummary())) {
+                    if (body.length() > 0) body.append("\n\n");
+                    body.append(p.getSummary());
+                } else if (p instanceof PreferenceCategory) {
+                    addNotes(body, (PreferenceGroup) p);
+                }
+            }
+        }
+
+        // "Automate this page": the page's commands, copied with a tap
+        void showCommands() {
+            Cmd[] commands = commands();
+            if (commands == null || !isAdded()) return;
+            Context c = requireContext();
+            CharSequence[] labels = new CharSequence[commands.length];
+            int[] icons = new int[commands.length];
+            int secondary = ContextCompat.getColor(c, R.color.colorTextSecondary);
+            for (int i = 0; i < commands.length; i++) {
+                SpannableStringBuilder b = new SpannableStringBuilder(commands[i].command);
+                b.setSpan(new TypefaceSpan("monospace"), 0, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                if (commands[i].label != 0) {
+                    b.append("\n");
+                    int start = b.length();
+                    b.append(getText(commands[i].label));
+                    b.setSpan(new RelativeSizeSpan(0.87f), start, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    b.setSpan(new ForegroundColorSpan(secondary), start, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
+                labels[i] = b;
+                icons[i] = R.drawable.ic_p_copy;
+            }
+            PlusDialogs.actions(c, R.drawable.ic_p_code, pageColor(), getString(R.string.plus_automate),
+                    getString(R.string.plus_automate_intro), labels, icons, -1,
+                    which -> copy(commands[which].command), getString(R.string.plus_automate_recipes), () -> {
+                        if (getActivity() instanceof SettingsActivity) {
+                            openSection((SettingsActivity) getActivity(), HelpPage.class, R.string.help_recipes);
+                        }
+                    });
+        }
+
+        private void copy(String text) {
+            Context c = getContext();
+            if (c == null) return;
+            ClipboardManager clipboard = c.getSystemService(ClipboardManager.class);
+            if (clipboard == null) return;
+            clipboard.setPrimaryClip(ClipData.newPlainText(text, text));
+            // Android 13 and later confirm a copy themselves
+            if (android.os.Build.VERSION.SDK_INT < 33) {
+                Toast.makeText(c, R.string.plus_copied, Toast.LENGTH_SHORT).show();
+            }
         }
     }
 
