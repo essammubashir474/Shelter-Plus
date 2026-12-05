@@ -27,6 +27,12 @@ public class TestReceiver extends BroadcastReceiver {
                     + " access=" + net.typeblog.shelter.plus.CodeRelay.hasAccess(context));
             return;
         }
+        if ("dropWidget".equals(method)) {
+            // Like the system dropping a sharing setting: the sharing keeper is not told
+            setResultData("removed=" + net.typeblog.shelter.plus.Plus.dpm(context).removeCrossProfileWidgetProvider(
+                    net.typeblog.shelter.plus.Plus.admin(context), args.getString("package")));
+            return;
+        }
         if ("pluginFire".equals(method)) {
             // What an automation app sends when a Shelter plugin action runs
             Bundle bundle = new Bundle();
