@@ -86,8 +86,8 @@
     <string name="search_crumb">%1$s › %2$s</string>
 
     <!-- ==== lists inside a text ==== -->
-    <!-- The separator between items of a list (app names, permission groups, times), with its
-         space: ", " in English, for example "، " in Arabic or "、" in Chinese. Keep the quotes:
-         they keep the space. -->
+    <!-- max 4: the separator between items of a list (app names, permission groups, times),
+         with its space: ", " in English, for example "، " in Arabic or "、" in Chinese. Keep the
+         quotes: they keep the space. -->
     <string name="plus_list_separator">", "</string>
 </resources>
