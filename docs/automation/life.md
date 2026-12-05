@@ -410,7 +410,7 @@ Returns: `ok`. Access: main side, app lock.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `packages` | list of text | no (keeps the list) | Personal apps paused at bedtime |
+| `packages` | list of text | no (keeps the list) | Personal apps paused at bedtime (Shelter, Shizuku, Settings, the phone, messages and home screen apps are left out; `main.personalLimits` shows the list as kept) |
 | `from` | number | yes | Minute of the day bedtime starts; -1 turns bedtime off |
 | `to` | number | yes unless `from` is -1 | Minute of the day it ends |
 

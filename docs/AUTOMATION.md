@@ -129,6 +129,10 @@ Every command is the same intent:
 
 You can mix the two styles: `command` and `request_id` as extras, the arguments as extras or inside `args`.
 
+You do not have to wait for one answer before you send the next command: each request is handled
+on its own and gets its own answer. Answers can come back in another order than the commands went
+out (work-profile commands take longer), so give each a `request_id` when the order matters.
+
 **How arguments are built:**
 
 1. Shelter takes every extra except `command`, `args` and `request_id`, then adds everything from the `args` JSON on top (a JSON `null` removes an argument).
