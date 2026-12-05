@@ -73,6 +73,17 @@ public class PowerPage extends PlusPage {
         return new int[]{R.string.auto_folders, R.string.auto_shortcuts};
     }
 
+    // Folded "Modes that change the phone": allowed only when both accesses are given
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.auto_phone) {
+            Context c = requireContext();
+            return getString(AutoPhone.hasDndAccess(c) && AutoPhone.canWriteSettings(c)
+                    ? R.string.auto_access_given : R.string.auto_phone_status_partly);
+        }
+        return null;
+    }
+
     // "Automate this page": the command name that used to be in a summary
     @Override
     protected Cmd[] commands() {
@@ -125,11 +136,6 @@ public class PowerPage extends PlusPage {
     protected void build(PreferenceScreen screen) {
         hero(screen, R.string.auto_lead, R.string.auto_intro);
 
-        // ---- rules (one row: the list of folded sections opens the Rules page directly) ----
-        PreferenceCategory rules = section(screen, R.string.auto_rules);
-        item(rules, R.string.auto_rules_open, R.string.auto_rules_open_desc, R.drawable.ic_p_automation,
-                () -> ((SettingsActivity) requireActivity()).openPage(new RulesPage()));
-
         // ---- work folders ----
         PreferenceCategory folders = section(screen, R.string.auto_folders);
         note(folders, getString(R.string.auto_folders_desc));
@@ -151,11 +157,10 @@ public class PowerPage extends PlusPage {
         item(shortcuts, R.string.auto_shortcut_make, R.string.auto_shortcut_make_desc, R.string.auto_shortcut_make_desc_short,
                 R.drawable.ic_p_home, this::makeShortcut);
 
-        // ---- NFC tags for work apps ----
-        PreferenceCategory nfc = section(screen, R.string.auto_nfc);
-        if (!requireContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_NFC)) {
-            text(nfc, getString(R.string.auto_nfc_none));
-        } else {
+        // ---- NFC tags for work apps (not on a phone without NFC) ----
+        if (requireContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_NFC)) {
+            PreferenceCategory nfc = section(screen, R.string.auto_nfc);
+            nfc.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_contactless);
             note(nfc, getString(R.string.auto_nfc_desc));
             Bundle n = workQuiet(FeatAuto.NFC, null);
             toggle(nfc, R.string.auto_nfc_switch, R.string.auto_nfc_switch_desc, R.drawable.ic_p_contactless,
@@ -210,6 +215,11 @@ public class PowerPage extends PlusPage {
         item(share, R.string.auto_share_folder, 0, R.drawable.ic_p_sharing, this::shareFolder);
         item(share, R.string.auto_share_import, R.string.auto_share_import_desc, R.drawable.ic_p_download,
                 this::importSetup);
+
+        // ---- rules, last (one row: the list of folded sections opens the Rules page directly) ----
+        PreferenceCategory rules = section(screen, R.string.auto_rules);
+        item(rules, R.string.auto_rules_open, R.string.auto_rules_open_desc, R.drawable.ic_p_automation,
+                () -> ((SettingsActivity) requireActivity()).openPage(new RulesPage()));
 
         // ---- what is not here: behind the hero's Learn more (it was the section auto_not_here) ----
         note(screen, getString(R.string.auto_not_here_desc));

@@ -1101,7 +1101,9 @@ public class WorkSettingsFragments {
             }
             if (!TextUtils.equals(row.getTitle(), c.getTitle())) row.setTitle(c.getTitle());
             List<Preference> rows = visibleRows(c);
-            int icon = rows.isEmpty() ? 0 : intExtra(rows.get(0), EXTRA_ICON);
+            // The section's own icon (EXTRA_ICON on the section), else its first row's
+            int icon = intExtra(c, EXTRA_ICON);
+            if (icon == 0 && !rows.isEmpty()) icon = intExtra(rows.get(0), EXTRA_ICON);
             if (icon == 0) icon = pageIcon();
             if (intExtra(row, EXTRA_ICON) != icon) {
                 row.getExtras().putInt(EXTRA_ICON, icon);

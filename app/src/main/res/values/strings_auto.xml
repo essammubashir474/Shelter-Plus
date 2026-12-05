@@ -50,6 +50,8 @@
     <string name="auto_settings_missing">This phone has no such settings screen.</string>
     <string name="auto_access_given">Allowed</string>
     <string name="auto_access_give">Allow</string>
+    <!-- max 40: folded "Modes that change the phone" while one of its accesses is missing -->
+    <string name="auto_phone_status_partly">Needs your OK</string>
 
     <!-- ==== Rules ==== -->
     <!-- max 90: hero of the Rules page -->
@@ -66,8 +68,8 @@
     <!-- max 70 -->
     <string name="rules_undo_desc_short">A notification lets you take back what a rule or mode changed</string>
     <string name="auto_rules">Rules</string>
-    <string name="auto_rules_open">Rules</string>
-    <string name="auto_rules_open_desc">When an app opens, in another country, with several conditions...</string>
+    <string name="auto_rules_open">Open Rules</string>
+    <string name="auto_rules_open_desc">Do something when an app opens, when you travel, and more</string>
     <string name="auto_rules_tap_hint">Tap a rule to pause it, add conditions (\"only if...\"), share or delete it.</string>
     <string name="auto_rules_note">For places (arriving home, leaving work) Shelter would need your location all the time, so it leaves that to Wi-Fi rules, or to MacroDroid or Tasker with Shelter\'s plugin. Rules about apps need usage access in the work profile; rules about the phone network need no permission.</string>
     <string name="auto_rule_app_open">a work app opens...</string>
@@ -154,8 +156,8 @@
     <string name="auto_folders_desc">A folder of work apps on your home screen, for launchers that have no work tab. Tapping an app unfreezes and opens it.</string>
     <string name="auto_folder_all">All work apps</string>
     <plurals name="auto_folder_all_desc_n">
-        <item quantity="one">%1$d app, as of the last time Shelter\'s list was open</item>
-        <item quantity="other">%1$d apps, as of the last time Shelter\'s list was open</item>
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
     </plurals>
     <plurals name="auto_folder_count">
         <item quantity="one">%d app</item>
@@ -210,9 +212,9 @@
     <string name="auto_phone">Modes that change the phone</string>
     <string name="auto_phone_desc">A mode can also set the ringer, Do Not Disturb, the brightness and the media volume. Choose them in Modes: tap a mode, then \"Phone settings\". They change when you switch modes in Shelter (also on the Plus tab), or from an automation app (Automate this page, in the menu). A switch made by a schedule, a rule, a tile or another app changes them too, while Sync Work Screenshots is on (it carries the message from the work profile).</string>
     <string name="auto_phone_dnd">Do Not Disturb access</string>
-    <string name="auto_phone_dnd_needed">Needed for Do Not Disturb and the silent ringer. Tap to allow Shelter.</string>
+    <string name="auto_phone_dnd_needed">Lets a mode turn on Do Not Disturb or silence the phone. Tap to allow</string>
     <string name="auto_phone_write">Change system settings</string>
-    <string name="auto_phone_write_needed">Needed for the brightness. Tap to allow Shelter.</string>
+    <string name="auto_phone_write_needed">Lets a mode change the screen brightness. Tap to allow</string>
     <string name="auto_phone_modes">Open Modes</string>
     <string name="auto_phone_modes_desc">Choose what each mode changes</string>
     <string name="auto_phone_dnd_ask">To change Do Not Disturb or to silence the phone, Android wants you to allow Shelter once. On the next screen, pick Shelter and allow it.</string>
@@ -344,7 +346,7 @@
     <string name="auto_powers_desc">Hand one of Shelter\'s powers to an app inside the work profile: for example let Hail or App Manager freeze apps, or a VPN app install its certificate. The app can then use that power on its own, without asking.</string>
     <string name="auto_powers_old">Needs Android 8 or later.</string>
     <string name="auto_powers_give">Give a power to an app</string>
-    <string name="auto_powers_give_desc">Pick a work app, then what it may do</string>
+    <string name="auto_powers_give_desc">Let a work app freeze apps or change settings by itself</string>
     <string name="auto_powers_for">What %1$s may do</string>
     <string name="auto_powers_confirm_title">Give %1$s these powers?</string>
     <string name="auto_powers_confirm">%1$s will be able to do this in the work profile without asking you:\n%2$s\n\nOnly give powers to apps you trust. You can take them back here at any time.</string>
