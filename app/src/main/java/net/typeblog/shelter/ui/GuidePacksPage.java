@@ -38,9 +38,17 @@ public class GuidePacksPage extends PlusPage {
         return new int[]{R.string.guide_packs_countries, R.string.guide_packs_trips};
     }
 
+    // Folded "Show an app for 10 minutes": the app it shows, or that none is chosen
+    @Override
+    protected CharSequence sectionStatus(int section, PreferenceCategory category) {
+        if (section == R.string.guide_inspect_section) return mInspectStatus;
+        return null;
+    }
+
     // Read off the main thread (looking for the packs' apps reads the work profile's app list)
     private Bundle mList;
     private String mInspectLabel = "";
+    private CharSequence mInspectStatus = null;
     private boolean mLoading;
 
     private void load() {
@@ -87,7 +95,8 @@ public class GuidePacksPage extends PlusPage {
         for (int i = 0; ids != null && i < ids.length; i++) {
             GuidePacks.Pack pack = GuidePacks.find(ids[i]);
             if (pack == null) continue;
-            StringBuilder state = new StringBuilder(getString(pack.summary)).append('\n');
+            // The state first (how many apps are there, set up, trip on): a cut summary keeps it
+            StringBuilder state = new StringBuilder();
             if (pack.apps.length > 0) {
                 state.append(getResources().getQuantityString(R.plurals.guide_pack_found, pack.apps.length,
                         found[i], pack.apps.length));
@@ -98,17 +107,20 @@ public class GuidePacksPage extends PlusPage {
             }
             if (applied[i]) state.append(" · ").append(getString(R.string.guide_pack_applied_short));
             if (trips[i]) state.append(" · ").append(getString(R.string.guide_trip_on_short));
+            state.append('\n').append(getString(pack.summary));
             final String id = pack.id;
             item(pack.trip != null ? travel : countries, getString(pack.title), state.toString(),
-                    pack.trip != null ? R.drawable.ic_p_wifi : R.drawable.ic_p_language,
+                    pack.trip != null ? R.drawable.ic_p_flight : R.drawable.ic_p_language,
                     () -> ((SettingsActivity) requireActivity()).openPage(GuidePackPage.of(id)));
         }
 
-        // ---- the inspection tile ----
+        // ---- the inspection tile ("Show an app for 10 minutes") ----
         PreferenceCategory tile = section(screen, R.string.guide_inspect_section);
+        tile.getExtras().putInt(EXTRA_ICON, R.drawable.ic_p_widgets);
         note(tile, getString(R.string.guide_inspect_intro));
         String app = list.getString("inspectApp", "");
         String label = app.isEmpty() ? "" : mInspectLabel;
+        mInspectStatus = app.isEmpty() ? getString(R.string.guide_inspect_status_none) : label.isEmpty() ? app : label;
         // A pack may have chosen the app in the work profile: keep the tile's subtitle in step
         if (!label.equals(LocalStorageManager.getInstance().getString(GuideTile.PREF_LABEL, ""))) {
             LocalStorageManager.getInstance().setString(GuideTile.PREF_LABEL, label);

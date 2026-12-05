@@ -53,12 +53,24 @@ public final class GuidePacks {
         final String[] pkgs;    // known package names
         final String[] labels;  // names the app shows, in case the package name differs
         public final int role;
+        // The name shown, translated (0: the brand name above, the same in every language)
+        final int nameRes;
 
         App(String name, String[] pkgs, String[] labels, int role) {
+            this(name, pkgs, labels, role, 0);
+        }
+
+        App(String name, String[] pkgs, String[] labels, int role, int nameRes) {
             this.name = name;
             this.pkgs = pkgs;
             this.labels = labels;
             this.role = role;
+            this.nameRes = nameRes;
+        }
+
+        // The name to show in this language
+        public String displayName(Context context) {
+            return nameRes != 0 ? context.getString(nameRes) : name;
         }
 
         // The package to look for in an app store, or null if only the name is known
@@ -112,7 +124,8 @@ public final class GuidePacks {
             new Pack("cn", R.string.guide_pack_cn, R.string.guide_pack_cn_desc, R.string.guide_pack_cn_text, new App[]{
                     new App("WeChat", a("com.tencent.mm"), a("WeChat", "微信"), MESSENGER),
                     new App("Alipay", a("com.eg.android.AlipayGphone"), a("Alipay", "支付宝"), SERVICE),
-                    new App("National Anti-Fraud Center", a("com.hicorenational.antifraud"), a("国家反诈中心"), INERT)},
+                    new App("National Anti-Fraud Center", a("com.hicorenational.antifraud"),
+                            a("国家反诈中心", "National Anti-Fraud Center"), INERT, R.string.guide_pack_cn_antifraud_app)},
                     NONE, false, false, null, SERVICE),
             new Pack("ir", R.string.guide_pack_ir, R.string.guide_pack_ir_desc, R.string.guide_pack_ir_text, new App[]{
                     new App("Eitaa", a("ir.eitaa.messenger"), a("Eitaa", "ایتا"), MESSENGER),

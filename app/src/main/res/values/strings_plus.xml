@@ -479,14 +479,15 @@
     <string name="notif_settings_desc">Silence the ones you do not want</string>
 
     <string name="battery_intro">Many phones stop apps in the background to save battery. Work apps then get their messages late or not at all. Give Shelter and your important work apps permission to run in the background, in both profiles.</string>
-    <string name="battery_your_phone">On your %1$s</string>
-    <string name="battery_honor">Settings, Battery, App launch: find Shelter and the work apps (the ones with the briefcase badge), switch off \"Manage automatically\" and allow auto-launch, secondary launch and running in the background.</string>
-    <string name="battery_xiaomi">Settings, Apps, Manage apps: open Shelter and each important work app, turn on Autostart, and set Battery saver to \"No restrictions\".</string>
-    <string name="battery_samsung">Settings, Battery, Background usage limits: add Shelter and your work apps to \"Never sleeping apps\", and make sure \"Put unused apps to sleep\" does not catch them.</string>
-    <string name="battery_oppo">Settings, Battery, App battery management (or More settings): allow background activity and auto launch for Shelter and your work apps.</string>
-    <string name="battery_vivo">Settings, Battery, Background power consumption management: allow high background power use for Shelter and your work apps.</string>
-    <string name="battery_pixel">Settings, Apps, Shelter (and each work app), App battery usage: choose \"Unrestricted\".</string>
-    <string name="battery_other">Look in Settings, Battery or Apps for \"background activity\", \"auto start\" or \"battery optimization\", and allow it for Shelter and your work apps, in both profiles.</string>
+    <!-- A section title. %1$s: the phone maker, like Samsung or Google Pixel -->
+    <string name="battery_your_phone">On your %1$s phone</string>
+    <string name="battery_honor">Open Settings › Battery › App launch. Find Shelter and each work app (they have a briefcase badge). Turn off Manage automatically, then allow Auto-launch, Secondary launch and Run in background.</string>
+    <string name="battery_xiaomi">Open Settings › Apps › Manage apps › Shelter. Turn on Autostart and set Battery saver to No restrictions. Do the same for each important work app.</string>
+    <string name="battery_samsung">Open Settings › Battery › Background usage limits › Never sleeping apps and add Shelter and your work apps. Then check that Put unused apps to sleep does not catch them.</string>
+    <string name="battery_oppo">Open Settings › Battery › App battery management (or More settings). Allow background activity and auto launch for Shelter. Do the same for each work app.</string>
+    <string name="battery_vivo">Open Settings › Battery › Background power consumption management. Allow high background power use for Shelter. Do the same for each work app.</string>
+    <string name="battery_pixel">Open Settings › Apps › Shelter › App battery usage and choose Unrestricted. Do the same for each work app.</string>
+    <string name="battery_other">Look in Settings › Battery or Settings › Apps for background activity, auto start or battery optimization. Allow it for Shelter and your work apps, in both profiles.</string>
     <string name="battery_open">Open the settings</string>
     <string name="battery_open_optimization">Battery optimization</string>
     <string name="battery_open_optimization_desc">The list where apps are allowed to run unrestricted</string>

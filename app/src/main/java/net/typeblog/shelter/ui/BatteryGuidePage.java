@@ -83,6 +83,24 @@ public class BatteryGuidePage extends PlusPage {
         return R.string.battery_other;
     }
 
+    // The phone maker as people write it ("On your Samsung phone", not "On your samsung"):
+    // the makers brandText() knows, else the maker's name with a capital first letter
+    static String brandName() {
+        String m = (Build.MANUFACTURER + " " + Build.BRAND).toLowerCase(Locale.ROOT);
+        if (m.contains("honor")) return "Honor";
+        if (m.contains("huawei")) return "Huawei";
+        if (m.contains("xiaomi") || m.contains("redmi") || m.contains("poco")) return "Xiaomi";
+        if (m.contains("samsung")) return "Samsung";
+        if (m.contains("oneplus")) return "OnePlus";
+        if (m.contains("realme")) return "realme";
+        if (m.contains("oppo")) return "OPPO";
+        if (m.contains("vivo") || m.contains("iqoo")) return "vivo";
+        if (m.contains("google")) return "Google Pixel";
+        String maker = Build.MANUFACTURER == null ? "" : Build.MANUFACTURER.trim();
+        if (maker.isEmpty()) return "Android";
+        return maker.substring(0, 1).toUpperCase(Locale.ROOT) + maker.substring(1);
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
         HeroPreference hero = hero(screen, R.string.battery_lead, R.string.battery_intro);
@@ -94,7 +112,7 @@ public class BatteryGuidePage extends PlusPage {
                     .button(getString(R.string.battery_hero_fix), this::openOptimization);
         }
         // What to change on this phone: titled in code, so it is never folded away
-        PreferenceCategory yours = section(screen, getString(R.string.battery_your_phone, Build.MANUFACTURER));
+        PreferenceCategory yours = section(screen, getString(R.string.battery_your_phone, brandName()));
         text(yours, getString(brandText())).getExtras().putBoolean(EXTRA_KEEP, true);
         PreferenceCategory open = section(screen, R.string.battery_open);
         item(open, R.string.battery_open_optimization, R.string.battery_open_optimization_desc, R.drawable.ic_p_battery,
@@ -104,8 +122,9 @@ public class BatteryGuidePage extends PlusPage {
             startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:" + requireContext().getPackageName())));
         });
+        // Opens the Work tab, where each work app's Manage page is
         item(open, R.string.battery_open_work_apps, R.string.battery_open_work_apps_desc,
-                R.string.battery_open_work_apps_desc_short, R.drawable.ic_p_work, null);
+                R.string.battery_open_work_apps_desc_short, R.drawable.ic_p_work, () -> FirstRun.openTab(requireActivity(), 1));
         // The same list of apps, as the work profile itself has it
         retitle(item(open, R.string.guide_kt_work_battery, R.string.guide_kt_work_battery_desc, R.drawable.ic_p_battery,
                 () -> GuideUi.openWorkScreen(this, "battery", null)), R.string.guide_kt_work_battery_short);
@@ -154,7 +173,7 @@ public class BatteryGuidePage extends PlusPage {
         }
         if (haveWork && work.getInt("missed") + work.getInt("late") + personalResult.getInt("missed") + personalResult.getInt("late") > 0) {
             // What to change, as a row of its own (not glued to the heading with a line break)
-            item(cat, getString(R.string.guide_kt_fix, Build.MANUFACTURER), getString(brandText()),
+            item(cat, getString(R.string.guide_kt_fix, brandName()), getString(brandText()),
                     R.drawable.ic_p_tune, null).getExtras().putBoolean(EXTRA_KEEP, true);
         }
     }
