@@ -129,12 +129,17 @@ public class BatteryGuidePage extends PlusPage {
             verdict = "⚠  " + getResources().getQuantityString(R.plurals.guide_kt_missed, due, missed, due);
         } else if (late > 0) {
             verdict = "⚠  " + getResources().getQuantityString(R.plurals.guide_kt_late, due, late, due, maxLate);
+        } else if (ran == 0) {
+            // Nothing ran and nothing is missed: the checks due are still within their 10 minutes,
+            // or fell into a restart of the phone. "All 0 checks ran on time" would say nothing.
+            boolean waiting = due - off > 0 || r.getBoolean("running");
+            verdict = getString(waiting ? R.string.guide_kt_none_ran : R.string.guide_kt_none_counts);
         } else {
             verdict = "✔  " + getResources().getQuantityString(R.plurals.guide_kt_fine, ran, ran, maxLate);
         }
         List<String> detail = new ArrayList<>();
-        // "0 of 0 checks ran" says nothing before the first check
-        if (due > 0) {
+        // "0 of 1 check ran, 0 min late on average" says nothing the verdict does not
+        if (ran > 0) {
             detail.add(getResources().getQuantityString(R.plurals.guide_kt_detail, due, ran, due,
                     r.getInt("averageLateMinutes")));
         }

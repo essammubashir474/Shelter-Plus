@@ -246,6 +246,8 @@
     <string name="guide_kt_work">Work profile</string>
     <string name="guide_kt_work_none">No result from the work profile</string>
     <string name="guide_kt_none_due">no check was due yet</string>
+    <string name="guide_kt_none_ran">no check has run yet</string>
+    <string name="guide_kt_none_counts">no result: the phone was off or restarting at every check</string>
     <plurals name="guide_kt_missed">
         <item quantity="one">%1$d of %2$d check never ran: the phone stopped Shelter</item>
         <item quantity="other">%1$d of %2$d checks never ran: the phone stopped Shelter</item>
