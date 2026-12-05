@@ -286,6 +286,26 @@ public class WorkNotificationService extends NotificationListenerService {
         rebind(context, "the listener is connected but hears nothing");
     }
 
+    // The deaf check above also runs on a timer, so that work notifications are not missed until
+    // Shelter is next opened: the work profile's existing periodic hooks call this (the watcher's
+    // ticks in Watch, and every Plus alarm in PlusReceiver, such as the half-hour lock check or
+    // App care's 15-minute check). It looks at most every 30 minutes, and only while the listener
+    // is wanted. Main thread, quick.
+    private static final long DEAF_CHECK_EVERY = 30 * 60_000L;
+    private static long sLastDeafCheck = -1;
+
+    public static void rebindIfDeafNowAndThen(Context context) {
+        long now = SystemClock.elapsedRealtime();
+        if (sLastDeafCheck >= 0 && now - sLastDeafCheck < DEAF_CHECK_EVERY) return;
+        sLastDeafCheck = now;
+        try {
+            if (!wanted(context)) return;
+            rebindIfDeaf(context);
+        } catch (RuntimeException e) {
+            DebugLog.e("Work notifications: could not check the listener", e);
+        }
+    }
+
     // Turning the component off and on again makes Android bind it again
     private static void rebind(Context context, String why) {
         ComponentName me = new ComponentName(context, WorkNotificationService.class);
