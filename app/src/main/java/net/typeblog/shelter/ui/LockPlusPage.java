@@ -186,9 +186,12 @@ public class LockPlusPage extends PlusPage {
 
     // What is missing for this page to work: usage access for "when I leave". A missing work
     // lock is said by the card at the top (its button sets one); why it is needed is in its
-    // Learn more.
+    // Learn more (as a statement: the dialog's text ends with a question that has no buttons
+    // there; a language without the new text still shows the dialog's).
     private void buildNeeds(PreferenceScreen screen, Bundle s, boolean ready) {
-        if (!ready && s.getBoolean("separateKnown")) note(screen, getString(R.string.lockplus_need_own_text));
+        if (!ready && s.getBoolean("separateKnown")) {
+            note(screen, ShortText.pick(requireContext(), R.string.lockplus_need_own_why, R.string.lockplus_need_own_text));
+        }
         if (s.getInt("leaveMinutes") >= 0 && !s.getBoolean("usageAccess")) {
             Preference need = needs(screen, R.string.plus_needs_usage_title, R.string.plus_needs_usage_why,
                     () -> requestWorkAccess("usage", R.string.access_usage_close, this::refresh));

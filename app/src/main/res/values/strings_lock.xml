@@ -53,6 +53,8 @@
     <string name="lockplus_locked">Work profile locked</string>
     <string name="lockplus_need_own_title">The work profile needs its own lock</string>
     <string name="lockplus_need_own_text">This only works while the work profile has a lock of its own. With \"one lock\", Android would apply it to the phone\'s lock screen instead (for example, lock the whole phone). Set a work lock first?</string>
+    <!-- The same reason as lockplus_need_own_text, for the top card's Learn more: a statement, no question. "Set a work PIN" is the card's button (lockplus_hero_set) -->
+    <string name="lockplus_need_own_why">While the work profile uses the same lock as the phone, or has no lock, Android would apply these settings to the phone\'s lock screen instead (for example, lock the whole phone). \"Set a work PIN\" at the top of this page gives the work profile a lock of its own.</string>
     <string name="lockplus_need_own_yes">Set a work lock</string>
     <string name="lockplus_need_android9">This needs Android 9 or later: older versions do not tell apps whether the work profile has a lock of its own.</string>
     <string name="lockplus_choice_off">Off</string>
