@@ -890,6 +890,15 @@ public class DummyActivity extends Activity {
     private void actionRunCommand() {
         if (mIsProfileOwner) {
             setResult(RESULT_OK, new Intent().putExtra("result", runCommand(getIntent())));
+            if (getIntent().getBooleanExtra("quiet", false)) {
+                // An automation request: finished a moment later, not right here. A second one
+                // sent at the same time (while this process was still starting) waits on this
+                // screen, and Android only hands it over (onNewIntent) after onCreate; finishing
+                // now would drop it. (This screen shows nothing, and the automation request has a
+                // see-through screen of its own up meanwhile anyway.)
+                new android.os.Handler(android.os.Looper.getMainLooper()).post(this::finish);
+                return;
+            }
         }
         finish();
     }

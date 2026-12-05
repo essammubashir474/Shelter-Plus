@@ -305,7 +305,9 @@ public class CommandActivity extends Activity {
         Intent in = mQueue.remove(0);
         String caller = mQueueCallers.remove(0);
         if (isFinishing() || isDestroyed()) {
+            // Closing meanwhile: new screens take this one and the rest
             handOver(in, caller);
+            while (!mQueue.isEmpty()) handOver(mQueue.remove(0), mQueueCallers.remove(0));
             return;
         }
         // A clean slate for the new request
@@ -548,11 +550,12 @@ public class CommandActivity extends Activity {
         workAnswered(result);
     }
 
+    // Up to 6 seconds: the work profile's process may still be starting
     private void waitForReply() {
         final String token = mWorkToken;
         mHandler.postDelayed(() -> {
             if (token != null && token.equals(mWorkToken) && !mDone) workAnswered(null);
-        }, 2500);
+        }, 6000);
     }
 
     // The work side's answer (null: none came)

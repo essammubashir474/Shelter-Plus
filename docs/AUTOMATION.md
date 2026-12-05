@@ -136,8 +136,10 @@ No request is dropped: if Android hands a new request to a Shelter screen that i
 an earlier one (this can happen when the sending app does not start a new task), it waits there
 and runs once the earlier one is answered, in the order the requests came. A request that reaches
 the work profile while Shelter is busy there (for example while the main screen is starting) runs
-at once and is answered all the same. In the rare case that Shelter closes before a waiting
-request could run, that request is answered with `ok=false` and *Send it again*.
+at once and is answered all the same (so when the work profile cannot be reached at all, Shelter
+waits up to about 6 seconds for such an answer before it says so). In the rare case that Shelter
+closes before a waiting request could run, that request is answered with `ok=false` and *Send it
+again*.
 
 **How arguments are built:**
 
