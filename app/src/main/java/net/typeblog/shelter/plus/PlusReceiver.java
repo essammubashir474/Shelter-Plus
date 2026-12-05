@@ -34,6 +34,11 @@ public class PlusReceiver extends BroadcastReceiver {
                 CodeRelay.copy(context, intent.getStringExtra("code"));
                 return;
             }
+            if (Intent.ACTION_PACKAGE_FULLY_REMOVED.equals(action)) {
+                // An app was uninstalled from this profile: forget its settings
+                AppLeftovers.onPackageFullyRemoved(context, intent);
+                return;
+            }
             if (Updater.ACTION_CHECK.equals(action)) {
                 Updater.backgroundCheck(context, goAsync());
                 return;

@@ -24,6 +24,9 @@ public class SettingsBackup {
             "plus_focus_until", "plus_focus_start", "plus_focus_frozen", "plus_limited_today",
             "plus_calendar_active", "plus_calendar_previous", "plus_seen_apps", "plus_touched_",
             "plus_banner_", "plus_disposable", "plus_mode_current", "plus_working_calculator",
+            // When Shelter last looked for settings of uninstalled apps, and which of their apps
+            // were installed then (AppLeftovers)
+            "plus_leftovers_",
             // Second phone life: today's opens and extra time
             "plus_limits_today",
             // Power tools: what rules last saw, and app settings saved while a mode changed them

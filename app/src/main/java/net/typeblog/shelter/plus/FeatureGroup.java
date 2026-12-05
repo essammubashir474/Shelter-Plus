@@ -203,6 +203,25 @@ public abstract class FeatureGroup {
     public void onPackageRemoved(Context context, String pkg) {
     }
 
+    // Both profiles: the names of this group's settings (Plus.store()) that keep something for
+    // single apps, so that Shelter forgets an app once it is uninstalled (plus/AppLeftovers).
+    // Otherwise the settings come back, unseen, when the app is installed again.
+    // - Check the side with Utility.isProfileOwner(context): only list settings kept on this side
+    //   about apps of this side (never a list of the other profile's apps).
+    // - Shelter takes the app out of each of them when Android says it was fully removed from
+    //   this profile (not for an update; not when it is frozen or paused, such apps are still
+    //   installed), whether the watcher runs or not, and every 12 hours or so it takes out every
+    //   app they name that is no longer installed.
+    // - A name is a JSON list of package names (Plus.putSet: the package is taken out), a JSON
+    //   object whose keys are package names (Plus.putObject: the key is removed), or a prefix
+    //   ending with "*" (the setting "<prefix><package>" is removed). Entries that are not plain
+    //   package names ("kind:package") are never matched; nothing else is touched. Do whatever
+    //   else the removal needs (alarms, policies) in onPackageRemoved.
+    // - Any thread: return a constant set, quickly.
+    public Set<String> appSettings(Context context) {
+        return Collections.emptySet();
+    }
+
     // ==== alarms, broadcasts and starts ====
 
     // Both profiles, main thread: after a reboot, an update or a clock / time zone change. Set

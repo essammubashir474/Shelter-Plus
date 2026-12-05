@@ -36,6 +36,9 @@ public class FreezeAutomation {
     private static final String PREF_TIMED_PREFIX = "auto_timed_";          // + package = time to freeze at
     private static final String PREF_CLOSED_PREFIX = "auto_closed_";        // + package = time to freeze at
     private static final String PREF_RULE_PREFIX = "auto_rule_";            // + package = RULE_* or minutes
+    // The settings above kept for single apps, forgotten when the app is uninstalled
+    // (plus/AppLeftovers)
+    public static final String[] APP_PREFIXES = {PREF_TIMED_PREFIX, PREF_CLOSED_PREFIX, PREF_RULE_PREFIX};
 
     // Per-app rule: follow the general settings, never freeze by itself, or freeze this many
     // minutes after the app was left (whatever the general settings say)

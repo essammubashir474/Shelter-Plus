@@ -220,6 +220,19 @@ public final class Features {
         }
     }
 
+    // The groups' settings for single apps of this side (FeatureGroup.appSettings)
+    static Set<String> appSettings(Context context) {
+        Set<String> out = new HashSet<>();
+        for (FeatureGroup g : GROUPS) {
+            try {
+                out.addAll(g.appSettings(context));
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " could not name its settings for single apps", e);
+            }
+        }
+        return out;
+    }
+
     // ---- alarms and starts ----
 
     static void onReschedule(Context context) {
@@ -259,6 +272,13 @@ public final class Features {
 
     // Called once per process by ShelterApplication, once the profile's storage is unlocked
     public static void onProcessStart(Context context) {
+        // Shelter's own: forget the settings of apps uninstalled while it was not listening
+        // (at most every 12 hours, in the background)
+        try {
+            AppLeftovers.sweepSoon(context);
+        } catch (RuntimeException e) {
+            DebugLog.e("Plus: could not look for settings of uninstalled apps", e);
+        }
         for (FeatureGroup g : GROUPS) {
             try {
                 g.onProcessStart(context);

@@ -309,6 +309,16 @@ public final class FeatAppCare extends FeatureGroup {
         return SLOW;
     }
 
+    // Work apps the update window never wakes, and the apps the template has seen (one that is
+    // installed again counts as new), forgotten when one is uninstalled
+    private static final Set<String> APP_SETTINGS = new HashSet<>(Arrays.asList(
+            AppCareWindow.PREF_SKIP, AppCareTemplate.PREF_SEEN));
+
+    @Override
+    public Set<String> appSettings(Context context) {
+        return Utility.isProfileOwner(context) ? APP_SETTINGS : Collections.<String>emptySet();
+    }
+
     // The template hears of new apps only while the work profile's process runs; the watcher
     // keeps it running. It needs neither the screen's apps nor ticks while the screen is off.
     // The update window's alarms stay on the main thread (no asyncAlarms): they change the same

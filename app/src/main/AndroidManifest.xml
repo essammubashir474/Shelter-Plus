@@ -690,6 +690,13 @@
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
+            <!-- An app was uninstalled from this profile (not updated, not frozen): Shelter
+                 forgets the settings it kept for it (plus/AppLeftovers). Also exempt from the
+                 limits on implicit broadcasts. -->
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED" />
+                <data android:scheme="package" />
+            </intent-filter>
         </receiver>
 
         <!-- Shelter Plus: verification codes for work apps (personal profile only) -->
