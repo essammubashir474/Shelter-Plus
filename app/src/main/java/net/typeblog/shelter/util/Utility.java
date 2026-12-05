@@ -517,8 +517,11 @@ public class Utility {
                         : PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP);
     }
 
-    // Marks an icon as belonging to the work profile: a small briefcase in the corner, like the
-    // one Android puts on work apps
+    // Marks an icon as belonging to the work profile: a small briefcase like the one Android puts
+    // on work apps. It sits in the bottom-left corner: launchers (the Pixel launcher among them)
+    // draw the publishing app's own badge on pinned shortcuts in the bottom-right corner, and the
+    // share sheet does the same on its direct-share targets, which would hide a briefcase there.
+    // The top-right corner is where notification dots go.
     public static android.graphics.Bitmap badgeWorkIcon(Context context, android.graphics.Bitmap icon) {
         if (icon == null) return null;
         try {
@@ -526,7 +529,7 @@ public class Utility {
             android.graphics.Canvas canvas = new android.graphics.Canvas(result);
             float size = Math.min(result.getWidth(), result.getHeight());
             float radius = size * 0.19f;
-            float cx = result.getWidth() - radius, cy = result.getHeight() - radius;
+            float cx = radius, cy = result.getHeight() - radius;
             android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
             paint.setColor(0xFFFFFFFF);
             canvas.drawCircle(cx, cy, radius, paint);

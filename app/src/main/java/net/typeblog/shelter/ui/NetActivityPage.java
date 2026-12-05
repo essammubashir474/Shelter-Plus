@@ -46,7 +46,7 @@ public class NetActivityPage extends PlusPage {
             return;
         }
         long fetched = a.getLong("fetched");
-        DateFormat df = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT);
+        DateFormat df = clockFormat(requireContext(), "yMd", false);
         String status = getString(a.getBoolean("on") ? R.string.netx_activity_status_on : R.string.netx_activity_status_off)
                 + "\n" + (mFetching ? getString(R.string.netx_activity_fetching) : fetched > 0
                 ? getString(R.string.netx_activity_fetched, df.format(new Date(fetched))) : getString(R.string.netx_activity_never));
@@ -87,7 +87,7 @@ public class NetActivityPage extends PlusPage {
 
             PreferenceCategory latest = section(screen, R.string.netx_activity_latest);
             JSONArray events = new JSONArray(a.getString("events", "[]"));
-            DateFormat tf = DateFormat.getTimeInstance(DateFormat.MEDIUM);
+            DateFormat tf = clockFormat(requireContext(), "", true);
             for (int i = 0; i < events.length(); i++) {
                 JSONObject e = events.getJSONObject(i);
                 boolean dns = "dns".equals(e.optString("kind"));

@@ -13,7 +13,6 @@ import net.typeblog.shelter.plus.NetLists;
 import net.typeblog.shelter.plus.Plus;
 import net.typeblog.shelter.plus.PlusCommands;
 
-import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -149,8 +148,8 @@ public class NetPlusPage extends PlusPage {
             } else if (missing) {
                 status = getString(R.string.netx_lists_missing);
             } else if (lists.getLong("lastRun") > 0) {
-                status = getString(R.string.netx_lists_last, DateFormat.getDateTimeInstance(DateFormat.MEDIUM,
-                        DateFormat.SHORT).format(new Date(lists.getLong("lastRun"))));
+                status = getString(R.string.netx_lists_last, clockFormat(requireContext(), "yMMMd", false)
+                        .format(new Date(lists.getLong("lastRun"))));
             } else {
                 status = getString(R.string.netx_lists_update_desc);
             }
@@ -572,7 +571,7 @@ public class NetPlusPage extends PlusPage {
         if (!s.getString("lastIp", "").isEmpty()) {
             b.append("\n• ").append(getString(R.string.netx_see_last_ip, place(s.getString("lastIp"),
                     s.getString("lastCountry"), s.getString("lastCity"), s.getString("lastOrg")),
-                    DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(new Date(s.getLong("lastIpTime")))));
+                    clockFormat(requireContext(), "yMd", false).format(new Date(s.getLong("lastIpTime")))));
         }
         return b.toString();
     }

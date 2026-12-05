@@ -170,7 +170,9 @@ public class GuidePackPage extends PlusPage {
                             getString(R.string.guide_pack_undo_yes), () -> {
                                 Bundle r = work(FeatGuide.PACK_UNDO, args("pack", pack.id));
                                 if (r != null && r.getBoolean("ok")) {
-                                    toast(getResources().getQuantityString(R.plurals.guide_pack_undone, r.getInt("count"), r.getInt("count")));
+                                    int count = r.getInt("count");
+                                    toast(count == 0 ? getString(R.string.guide_pack_undone_none)
+                                            : getResources().getQuantityString(R.plurals.guide_pack_undone, count, count));
                                 }
                                 refresh();
                             }));

@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.text.format.DateUtils;
 
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -211,7 +210,7 @@ public class NotifyCallCheckPage extends PlusPage {
 
     private String ago(String millis) {
         try {
-            return DateUtils.getRelativeTimeSpanString(Long.parseLong(millis)).toString();
+            return ago(Long.parseLong(millis));
         } catch (NumberFormatException e) {
             return "";
         }

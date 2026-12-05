@@ -55,7 +55,7 @@ public class NetworkLogPage extends PlusPage {
         ArrayList<String> notes = log.getStringArrayList("notes");
         long[] times = log.getLongArray("times");
         boolean[] blocked = log.getBooleanArray("blocked");
-        DateFormat tf = DateFormat.getTimeInstance(DateFormat.MEDIUM);
+        DateFormat tf = clockFormat(requireContext(), "", true);
         int shown = 0;
         if (apps != null && domains != null && times != null && blocked != null) {
             for (int i = 0; i < domains.size() && shown < 150; i++) {
