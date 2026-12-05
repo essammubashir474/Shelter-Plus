@@ -60,7 +60,23 @@ public class PowerPage extends PlusPage {
 
     @Override
     protected int pageColor() {
-        return R.color.cat_automation;
+        return R.color.cat_power;
+    }
+
+    @Override
+    protected int pageIcon() {
+        return R.drawable.ic_p_tune;
+    }
+
+    @Override
+    protected int[] openSections() {
+        return new int[]{R.string.auto_folders, R.string.auto_shortcuts};
+    }
+
+    // "Automate this page": the command name that used to be in a summary
+    @Override
+    protected Cmd[] commands() {
+        return new Cmd[]{new Cmd(FeatAuto.M_MODE_PHONE, R.string.auto_phone)};
     }
 
     // Back from a system screen (an access switch): show the new state
@@ -107,16 +123,16 @@ public class PowerPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
-        text(screen, getString(R.string.auto_intro));
+        hero(screen, R.string.auto_lead, R.string.auto_intro);
 
-        // ---- rules ----
+        // ---- rules (one row: the list of folded sections opens the Rules page directly) ----
         PreferenceCategory rules = section(screen, R.string.auto_rules);
         item(rules, R.string.auto_rules_open, R.string.auto_rules_open_desc, R.drawable.ic_p_automation,
                 () -> ((SettingsActivity) requireActivity()).openPage(new RulesPage()));
 
         // ---- work folders ----
         PreferenceCategory folders = section(screen, R.string.auto_folders);
-        text(folders, getString(R.string.auto_folders_desc));
+        note(folders, getString(R.string.auto_folders_desc));
         Bundle fl = Features.handleMain(requireContext(), FeatAuto.M_FOLDERS, new Bundle());
         ArrayList<Bundle> list = fl == null || fl.getParcelableArrayList("folders") == null
                 ? new ArrayList<>() : fl.getParcelableArrayList("folders");
@@ -132,15 +148,15 @@ public class PowerPage extends PlusPage {
 
         // ---- shortcuts ----
         PreferenceCategory shortcuts = section(screen, R.string.auto_shortcuts);
-        item(shortcuts, R.string.auto_shortcut_make, R.string.auto_shortcut_make_desc, R.drawable.ic_p_home,
-                this::makeShortcut);
+        item(shortcuts, R.string.auto_shortcut_make, R.string.auto_shortcut_make_desc, R.string.auto_shortcut_make_desc_short,
+                R.drawable.ic_p_home, this::makeShortcut);
 
         // ---- NFC tags for work apps ----
         PreferenceCategory nfc = section(screen, R.string.auto_nfc);
         if (!requireContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_NFC)) {
             text(nfc, getString(R.string.auto_nfc_none));
         } else {
-            text(nfc, getString(R.string.auto_nfc_desc));
+            note(nfc, getString(R.string.auto_nfc_desc));
             Bundle n = workQuiet(FeatAuto.NFC, null);
             toggle(nfc, R.string.auto_nfc_switch, R.string.auto_nfc_switch_desc, R.drawable.ic_p_contactless,
                     n != null && n.getBoolean("on"), on -> succeeded(work(FeatAuto.NFC, args("on", on))));
@@ -148,7 +164,7 @@ public class PowerPage extends PlusPage {
 
         // ---- modes that change the phone ----
         PreferenceCategory phone = section(screen, R.string.auto_phone);
-        text(phone, getString(R.string.auto_phone_desc));
+        note(phone, getString(R.string.auto_phone_desc));
         Context c = requireContext();
         item(phone, getString(R.string.auto_phone_dnd), getString(AutoPhone.hasDndAccess(c)
                 ? R.string.auto_access_given : R.string.auto_phone_dnd_needed), R.drawable.ic_p_notifications,
@@ -161,7 +177,7 @@ public class PowerPage extends PlusPage {
 
         // ---- app settings ----
         PreferenceCategory cfg = section(screen, R.string.auto_cfg);
-        text(cfg, getString(R.string.auto_cfg_desc));
+        note(cfg, getString(R.string.auto_cfg_desc));
         item(cfg, R.string.auto_cfg_choose, R.string.auto_cfg_choose_desc, R.drawable.ic_p_tune,
                 () -> chooseConfigApp(this, null, null));
 
@@ -170,7 +186,7 @@ public class PowerPage extends PlusPage {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             text(powers, getString(R.string.auto_powers_old));
         } else {
-            text(powers, getString(R.string.auto_powers_desc));
+            note(powers, getString(R.string.auto_powers_desc));
             Bundle d = workQuiet(FeatAuto.DELEGATIONS, null);
             Bundle given = d == null ? null : d.getBundle("delegations");
             List<App> apps = workApps();
@@ -188,16 +204,15 @@ public class PowerPage extends PlusPage {
 
         // ---- sharing a set-up ----
         PreferenceCategory share = section(screen, R.string.auto_share);
-        text(share, getString(R.string.auto_share_desc));
+        note(share, getString(R.string.auto_share_desc));
         item(share, R.string.auto_share_mode, 0, R.drawable.ic_p_sharing, this::shareMode);
         item(share, R.string.auto_share_rule, 0, R.drawable.ic_p_sharing, this::shareRule);
         item(share, R.string.auto_share_folder, 0, R.drawable.ic_p_sharing, this::shareFolder);
         item(share, R.string.auto_share_import, R.string.auto_share_import_desc, R.drawable.ic_p_download,
                 this::importSetup);
 
-        // ---- what is not here ----
-        PreferenceCategory not = section(screen, R.string.auto_not_here);
-        text(not, getString(R.string.auto_not_here_desc));
+        // ---- what is not here: behind the hero's Learn more (it was the section auto_not_here) ----
+        note(screen, getString(R.string.auto_not_here_desc));
     }
 
     // ---- access for the phone settings ----
@@ -298,10 +313,14 @@ public class PowerPage extends PlusPage {
         String name = f.getString("name");
         boolean all = AutoFolders.ALL.equals(id);
         List<String> labels = new ArrayList<>();
+        List<Integer> icons = new ArrayList<>();
         List<Runnable> actions = new ArrayList<>();
+        int danger = -1;
         labels.add(getString(R.string.auto_folder_open));
+        icons.add(R.drawable.ic_p_grid);
         actions.add(() -> main(FeatAuto.M_FOLDER_OPEN, args("id", id)));
         labels.add(getString(R.string.auto_folder_pin));
+        icons.add(R.drawable.ic_p_home);
         actions.add(() -> {
             String[] pkgs = f.getStringArray("packages");
             cacheIcons(pkgs == null ? new ArrayList<>() : Arrays.asList(pkgs),
@@ -309,11 +328,13 @@ public class PowerPage extends PlusPage {
         });
         if (!all) {
             labels.add(getString(R.string.auto_folder_change_apps));
+            icons.add(R.drawable.ic_p_apps);
             actions.add(() -> {
                 String[] pkgs = f.getStringArray("packages");
                 chooseFolderApps(id, name, new HashSet<>(pkgs == null ? new ArrayList<>() : Arrays.asList(pkgs)));
             });
             labels.add(getString(R.string.auto_folder_rename));
+            icons.add(R.drawable.ic_p_tune);
             actions.add(() -> input(getString(R.string.auto_folder_rename), getString(R.string.auto_folder_name_hint),
                     name, false, newName -> {
                         if (newName.isEmpty()) return;
@@ -321,25 +342,28 @@ public class PowerPage extends PlusPage {
                         refresh();
                     }));
             labels.add(getString(R.string.auto_share_this));
+            icons.add(R.drawable.ic_p_sharing);
             actions.add(() -> {
                 Bundle r = main(FeatAuto.M_SETUP_EXPORT, args("id", id));
                 if (r != null && r.getBoolean("ok")) showCode(this, name, r.getString("code"));
             });
+            // Deleting: red, last, and confirmed in red
+            danger = labels.size();
             labels.add(getString(R.string.auto_folder_delete));
-            actions.add(() -> confirm(getString(R.string.auto_folder_delete), getString(R.string.auto_folder_delete_desc, name),
+            icons.add(R.drawable.ic_p_delete);
+            actions.add(() -> confirmDanger(getString(R.string.auto_folder_delete), getString(R.string.auto_folder_delete_desc, name),
                     getString(R.string.auto_folder_delete), () -> {
                         main(FeatAuto.M_FOLDER_DELETE, args("id", id));
                         refresh();
                     }));
         } else {
             labels.add(getString(R.string.auto_folder_all_refresh));
+            icons.add(R.drawable.ic_p_about);
             actions.add(() -> message(name, getString(R.string.auto_folder_all_refresh_desc)));
         }
-        new AlertDialog.Builder(requireContext())
-                .setTitle(name)
-                .setItems(labels.toArray(new String[0]), (d, which) -> actions.get(which).run())
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        int[] iconArray = new int[icons.size()];
+        for (int i = 0; i < iconArray.length; i++) iconArray[i] = icons.get(i);
+        actions(name, labels.toArray(new String[0]), iconArray, danger, which -> actions.get(which).run());
     }
 
     // ---- shortcuts with their own name and colour ----
@@ -371,17 +395,17 @@ public class PowerPage extends PlusPage {
                 page.message(page.getString(R.string.auto_cfg), page.getString(R.string.auto_cfg_none));
                 return;
             }
-            String[] rows = new String[pkgs.length];
+            // Apps with settings set already show a check mark instead of a typed dot
+            int[] icons = new int[pkgs.length];
             for (int i = 0; i < pkgs.length; i++) {
-                rows[i] = (modeId == null && set != null && set[i] ? "● " : "") + labels[i];
+                icons[i] = modeId == null && set != null && i < set.length && set[i]
+                        ? R.drawable.ic_p_check : R.drawable.ic_p_tune;
             }
-            new AlertDialog.Builder(page.requireContext())
-                    .setTitle(modeId == null ? page.getString(R.string.auto_cfg_choose)
-                            : page.getString(R.string.auto_cfg_mode_choose, modeName))
-                    .setItems(rows, (d, which) -> ((SettingsActivity) page.requireActivity()).openPage(
-                            AutoConfigPage.of(pkgs[which], labels[which], modeId, modeName)))
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
+            PlusDialogs.actions(page.requireContext(), page.pageIcon(), page.pageColor(),
+                    modeId == null ? page.getString(R.string.auto_cfg_choose)
+                            : page.getString(R.string.auto_cfg_mode_choose, modeName),
+                    labels, icons, -1, which -> ((SettingsActivity) page.requireActivity()).openPage(
+                            AutoConfigPage.of(pkgs[which], labels[which], modeId, modeName)));
         };
         if (helper != null) {
             helper.inBackground(FeatAuto.CFG_APPS, null, show);
