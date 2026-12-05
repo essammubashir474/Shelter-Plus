@@ -104,11 +104,11 @@
     <string name="work_profile_not_found">工作资料不可用，请重新启动 Shelter 以重新初始化。</string>
     <string name="work_profile_provision_failed">无法创建工作资料，您可以重启 Shelter 并再试一次。</string>
     <string name="work_mode_disabled">工作模式 (Work Mode) 已被您关闭，请开启后再启动 Shelter。</string>
-    <string name="clone_success">应用 \"%s\" 克隆成功</string>
+    <string name="clone_success">应用 \"%s\" 复制成功</string>
     <string name="uninstall_success">应用 \"%s\" 卸载成功</string>
     <string name="freeze_success">应用 \"%s\" 冻结成功</string>
     <string name="unfreeze_success">应用 \"%s\" 解冻成功</string>
-    <string name="clone_fail_system_app">无法将系统应用克隆到 Shelter 无权管理的资料中。</string>
+    <string name="clone_fail_system_app">无法将系统应用复制到 Shelter 无权管理的资料中。</string>
     <string name="uninstall_fail_system_app">无法在 Shelter 无权管理的资料中卸载系统应用。</string>
     <string name="unsupported_launcher">无法在您的启动器上添加快捷方式，请联系开发者。</string>
     <string name="app_context_menu_title">要对「%s」做什么</string>
@@ -120,17 +120,17 @@
     <string name="request_system_alert">文件穿梭需要 <b>悬浮窗</b> 权限才能在 Shelter 不在运行时正常启动。请在接下来的对话框中对 <b>两个 Shelter</b> (工作资料内 / 外) 都打开该权限。</string>
 
     <!-- MIUI -->
-    <string name="miui_cannot_clone">目前无法在 MIUI 上克隆非系统应用。请先克隆您的系统应用商店 (如 <b>Play Store</b>) 然后从克隆的应用商店中安装应用。</string>
+    <string name="miui_cannot_clone">目前无法在 MIUI 上把非系统应用复制到另一个资料。请先把系统的应用商店（如 <b>Play Store</b>）复制到另一个资料，然后从那里安装应用。</string>
     <string name="continue_anyway">无视并继续</string>
 
     <!-- Formats -->
     <string name="settings_shizuku_clone">使用 Shizuku 复制应用</string>
-    <string name="settings_shizuku_clone_desc">通过 Shizuku 让已安装的应用在另一个资料中可用，从而完成克隆，无需系统安装程序。如果你的系统安装程序在工作资料中不断要求确认或输入密码，却始终无法完成（例如 Honor MagicOS），请使用此选项。需要 Shizuku 正在运行，并会允许 ADB / Shizuku 访问工作资料。</string>
+    <string name="settings_shizuku_clone_desc">通过 Shizuku 让已安装的应用在另一个资料中可用，从而完成复制，无需系统安装程序。如果你的系统安装程序在工作资料中不断要求确认或输入密码，却始终无法完成（例如 Honor MagicOS），请使用此选项。需要 Shizuku 正在运行，并会允许 ADB / Shizuku 访问工作资料。</string>
     <string name="shizuku_not_running">Shelter 无法连接到 Shizuku。请先启动 Shizuku。如果它已经在运行，说明它是在 Shelter 之后启动的：请重启 Shelter 以连接它。你也可以改用系统安装程序。</string>
     <string name="shizuku_restart_shelter">重启 Shelter</string>
     <string name="shizuku_permission_denied">Shelter 未获准使用 Shizuku。</string>
-    <string name="shizuku_cloning">正在通过 Shizuku 克隆「%s」…</string>
-    <string name="shizuku_clone_failed">通过 Shizuku 克隆失败：\n\n%s</string>
+    <string name="shizuku_cloning">正在通过 Shizuku 复制「%s」…</string>
+    <string name="shizuku_clone_failed">通过 Shizuku 复制应用失败：\n\n%s</string>
     <string name="shizuku_use_system_installer">使用系统安装程序</string>
     <string name="install_failed">操作失败：%s</string>
     <string name="settings_screenshot_sync">复制工作截图</string>
@@ -197,11 +197,11 @@
     <string name="policy_block_add_accounts">禁止添加账号</string>
     <string name="policy_block_add_accounts_desc">无法在工作资料中添加或移除任何账号</string>
     <string name="policy_block_install_apps">禁止安装应用</string>
-    <string name="policy_block_install_apps_desc">在你关闭此项之前，无法向工作资料安装或克隆任何应用</string>
+    <string name="policy_block_install_apps_desc">在你关闭此项之前，无法向工作资料安装或复制任何应用</string>
     <string name="policy_block_uninstall_apps">禁止卸载应用</string>
     <string name="policy_block_uninstall_apps_desc">在你关闭此项之前，无法从工作资料中移除任何应用</string>
     <string name="policy_block_unknown_sources">禁止从应用商店以外安装</string>
-    <string name="policy_block_unknown_sources_desc">这也会阻止通过系统安装程序克隆。通过 Shizuku 克隆仍然可以。</string>
+    <string name="policy_block_unknown_sources_desc">这也会阻止通过系统安装程序复制应用。通过 Shizuku 复制仍然可以。</string>
     <string name="policy_backup_service">工作资料的 Android 备份</string>
     <string name="policy_backup_service_desc">在这类资料中，Android 默认关闭备份。开启后是否真的会备份内容，取决于你手机的备份服务。</string>
     <string name="policy_backup_service_desc_short">允许 Android 备份工作应用（如果你的手机支持）</string>
@@ -230,7 +230,7 @@
     <string name="network_always_on_vpn_off">关闭</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">%s，未连接时不允许任何流量</string>
-    <string name="network_no_vpn_apps">工作资料中没有 VPN 应用。工作资料有自己的 VPN，与个人资料的 VPN 相互独立。请先把你的 VPN 应用克隆到工作资料中。</string>
+    <string name="network_no_vpn_apps">工作资料中没有 VPN 应用。工作资料有自己的 VPN，与个人资料的 VPN 相互独立。请先把你的 VPN 应用复制到工作资料中。</string>
     <string name="network_vpn_lockdown_question">在此 VPN 未连接时，屏蔽工作应用的所有流量吗？</string>
     <string name="network_vpn_lockdown_yes">无 VPN 时屏蔽</string>
     <string name="network_vpn_lockdown_no">无 VPN 时允许</string>
@@ -330,7 +330,7 @@
     <string name="unsuspend_app">恢复</string>
     <string name="manage_app">管理…</string>
     <string name="move_to_work_profile">移到工作资料</string>
-    <string name="move_to_work_profile_desc">「%s」会被克隆到工作资料中，然后 Android 会询问是否从个人资料中卸载它。\n\n只有应用本身会被移动，数据无法移动：工作资料中的副本从零开始，个人副本的数据会在卸载时被删除。</string>
+    <string name="move_to_work_profile_desc">「%s」会被复制到工作资料中，然后 Android 会询问是否从个人资料中卸载它。\n\n只有应用本身会被移动，数据无法移动：工作资料中的副本从零开始，个人副本的数据会在卸载时被删除。</string>
     <string name="next_steps_title">「%s」已在工作资料中</string>
     <string name="next_step_shortcut">在主屏幕上添加快捷方式</string>
     <string name="next_step_manage">检查它的权限和设置</string>
@@ -563,7 +563,7 @@
     <string name="dashboard_sync_off">截图同步：关闭。</string>
     <string name="tools_whats_new">此版本的新功能</string>
     <string name="tools_whats_new_desc">这个版本有哪些变化</string>
-    <string name="whats_new_text">Shelter Plus 2.1 的新变化\n\n界面更简洁\n\n• Plus 标签页用大卡片展示你每天常用的功能，其余功能放在可折叠的分组里。\n• 每个页面顶部都有一张卡片，说明这个页面的用途和当前状态。\n• 长页面会折叠：先显示主要设置，其余内容在「本页更多内容」中。可以在「外观与体验」中关闭。\n• 全新的应用图标\n\n开始使用时的欢迎引导\n\n• 设置完成后，Shelter Plus 会问你想做什么：第二个账号、不信任的应用、孩子、工作、隐私，或者只是随便看看。然后你会得到一份简短的步骤清单。\n• 已经设置好了？可以在「设置指南」中选择目标。\n\nPlus 标签页的新内容\n\n• 锁定与暂停：更快锁定工作应用，或暂停它们\n• 紧急情况：当手机在别人手里时\n• 谁能看到里面：找出能监视你应用的应用\n• 生活助手：家庭、联系人和零工的好帮手\n• 高级工具：快捷方式、文件夹和应用设置\n• 设置指南：按你的需要一步步来\n• 应用维护（在「应用」中）：让工作应用保持最新、整洁、省电\n\n此外\n\n• 每项功能都可以由 MacroDroid 等自动化应用来操作。\n• 这一切还支持另外 12 种语言\n• 大量修复，名称更清楚，用词更简单\n\nShelter Plus 是 Essam 修复了 Honor / MagicOS 问题的 Shelter。</string>
+    <string name="whats_new_text">Shelter Plus 2.1 的新变化\n\n界面更简洁\n\n• Plus 标签页用大卡片展示你每天常用的功能，其余功能放在可折叠的分组里。\n• 每个页面顶部都有一张卡片，说明这个页面的用途和当前状态。\n• 长页面会折叠：先显示主要设置，其余内容在「本页更多内容」中。可以在「外观与体验」中关闭。\n• 全新的应用图标\n\n开始使用时的欢迎引导\n\n• 设置完成后，Shelter Plus 会问你想做什么：第二个账号、不信任的应用、孩子、工作、隐私，或者只是随便看看。然后你会得到一份简短的步骤清单。\n• 已经设置好了？可以在「设置指南」中选择目标。\n\nPlus 标签页的新内容\n\n• 锁定与暂停：更快锁定工作应用，或暂停它们\n• 紧急情况：当手机在别人手里时\n• 谁能看到里面：找出能监视你应用的应用\n• 生活助手：家庭、联系人和零工的好帮手\n• 高级工具：快捷方式、文件夹和应用设置\n• 设置指南：按你的需要一步步来\n• 应用维护（在「应用」中）：让工作应用保持最新、整洁、省电\n\n此外\n\n• 每项功能都可以由 MacroDroid 等自动化应用来操作。\n• 新页面也已翻译成 12 种语言\n• 大量修复，名称更清楚，用词更简单\n\nShelter Plus 是 Essam 修复了 Honor / MagicOS 问题的 Shelter。</string>
     <string name="tools_category_backup">备份</string>
     <string name="tools_export">导出 Shelter 的设置</string>
     <string name="tools_export_desc">自动冻结列表、分组、开关、限制、自动化和同步选项，保存为一个文件。不含应用和应用数据。</string>
@@ -642,7 +642,7 @@
     <string name="panic_confirm">这会立即删除工作资料及其中的一切：应用、应用数据、照片和文件。此操作无法撤销。</string>
     <string name="setup_check_title">Shelter 在这部手机上发现：</string>
     <string name="setup_check_no_feature">- 手机系统完全不包含工作资料功能。任何应用都无法添加。</string>
-    <string name="setup_check_other_profile">- 已经存在另一个资料：工作资料、手机厂商的应用分身（「应用分身」「双开应用」）或私密空间。Android 只允许一个工作资料，而有些手机不允许它与自家的应用分身并存。请移除那个资料或关闭应用分身，然后重试。</string>
+    <string name="setup_check_other_profile">- 已经存在另一个资料：工作资料、手机厂商的应用分身（「应用分身」「双开应用」）或私密空间。Android 只允许一个工作资料，而有些手机不允许它与自家的应用分身并存。请移除那个资料或关闭手机自带的应用分身，然后重试。</string>
     <string name="setup_check_secondary_user">- 你是以这部手机的其他用户身份登录的。只有主用户才能添加工作资料。</string>
     <string name="setup_check_refused">- Android 拒绝在此创建工作资料，且未给出原因。可能是设备管理应用或手机厂商关闭了这项功能。</string>
     <string name="setup_check_nothing">- 没有发现能解释原因的情况。可能是设置被取消了，或者手机自身的设置界面出错了。</string>
@@ -651,7 +651,7 @@
     <string name="vpn_helper_pick">你的 VPN 应用</string>
     <string name="vpn_helper_already">（已在工作资料中）</string>
     <string name="vpn_helper_none">你的个人资料中没有安装 VPN 应用。请先在那里安装一个，或者直接安装到工作资料中。</string>
-    <string name="vpn_helper_clone_failed">无法克隆「%s」。请在「个人」标签页中克隆它，然后回到这里。</string>
+    <string name="vpn_helper_clone_failed">无法把「%s」复制到工作资料。请在「个人」标签页中复制它，然后回到这里。</string>
     <string name="vpn_helper_next">「%1$s」已在工作资料中。还剩两步：\n\n1. 在那里打开它一次，登录并连接。它是一个独立的副本，有自己的设置。\n\n2. 把它设为始终开启的 VPN，这样 Android 会自动启动它，工作应用也永远不会在没有它的情况下运行。</string>
     <string name="vpn_helper_open">打开它</string>
     <string name="vpn_helper_always_on">设为始终开启</string>

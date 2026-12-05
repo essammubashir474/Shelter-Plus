@@ -64,10 +64,10 @@
     <string name="guide_goal_strict_on_short">Уже включено: новые приложения без камеры, микрофона и местоположения</string>
     <string name="guide_goal_optional_note">В этих шагах нечего отмечать. Смотрите их, когда захотите.</string>
 
-    <string name="guide_step_dual">Клонировать приложение в рабочий профиль</string>
+    <string name="guide_step_dual">Скопировать приложение в рабочий профиль</string>
     <string name="guide_step_dual_desc">«Два аккаунта»: WhatsApp, Telegram и другие приложения одним нажатием</string>
     <string name="guide_step_apps">Добавить приложения в рабочий профиль</string>
-    <string name="guide_step_apps_desc">Клонируйте их из личных приложений или установите из магазина</string>
+    <string name="guide_step_apps_desc">Скопируйте их из личных приложений или установите из магазина</string>
     <string name="guide_step_codes">Коды подтверждения</string>
     <string name="guide_step_codes_desc">Рабочие приложения не могут читать SMS: пусть Shelter показывает код из ваших личных сообщений</string>
     <string name="guide_step_codes_desc_short">Shelter показывает коды из ваших личных SMS</string>
@@ -179,7 +179,7 @@
         <item quantity="many">%d разрешений запрещено</item>
         <item quantity="other">%d разрешения запрещено</item>
     </plurals>
-    <string name="guide_pack_clone">В личном профиле. Нажмите, чтобы клонировать в рабочий профиль.</string>
+    <string name="guide_pack_clone">В личном профиле. Нажмите, чтобы скопировать в рабочий профиль.</string>
     <string name="guide_pack_get">Не установлено. Нажмите, чтобы скачать из магазина приложений рабочего профиля.</string>
     <string name="guide_pack_get_manual">Не установлено. Установите его из магазина приложений на вкладке «Рабочие» и вернитесь сюда.</string>
     <string name="guide_pack_extra">Добавлено вами. %1$s</string>
@@ -542,7 +542,7 @@
     <string name="guide_perm_network_state">Просмотр сети</string>
     <string name="guide_perm_network_state_why">Чтобы знать, включён ли VPN или Wi-Fi, — для настроек сети и правил</string>
     <string name="guide_perm_install">Установка приложений</string>
-    <string name="guide_perm_install_why">Чтобы клонировать приложения в рабочий профиль и устанавливать обновления самого Shelter</string>
+    <string name="guide_perm_install_why">Чтобы копировать приложения в рабочий профиль и устанавливать обновления самого Shelter</string>
     <string name="guide_perm_delete">Удаление приложений</string>
     <string name="guide_perm_delete_why">Чтобы удалять приложения из рабочего профиля по вашей просьбе</string>
     <string name="guide_perm_calendar">Календарь</string>
@@ -576,7 +576,7 @@
     <string name="guide_perm_apps">Список приложений</string>
     <string name="guide_perm_apps_why">Некоторые телефоны (MIUI, MagicOS) прячут список приложений за этим разрешением; без него Shelter не может показать ваши приложения</string>
     <string name="guide_perm_shizuku">Shizuku</string>
-    <string name="guide_perm_shizuku_why">Только если вы пользуетесь Shizuku: для дополнительных функций, которым он нужен, например клонирования без запроса</string>
+    <string name="guide_perm_shizuku_why">Только если вы пользуетесь Shizuku: для дополнительных функций, которым он нужен, например копирования приложений без запроса</string>
 
     <!-- Shelter Plus: новые тексты -->
     <string name="guide_pack_cn_antifraud_app">Приложение против мошенничества (Национальный центр по борьбе с мошенничеством)</string>

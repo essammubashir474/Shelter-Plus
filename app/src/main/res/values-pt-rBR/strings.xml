@@ -62,7 +62,7 @@
     <string name="uninstall_success">O app \"%s\" foi desinstalado com sucesso</string>
     <string name="freeze_success">O app \"%s\" foi suspenso com sucesso</string>
     <string name="unfreeze_success">O app \"%s\" foi reativado com sucesso</string>
-    <string name="clone_fail_system_app">Não é possível clonar os apps do sistema ao perfil sobre qual o Shelter não tem controle.</string>
+    <string name="clone_fail_system_app">Não é possível copiar apps do sistema para um perfil que o Shelter não controla.</string>
     <string name="uninstall_fail_system_app">Não é possível desinstalar os apps de sistema do perfil sobre qual o Shelter não tem controle.</string>
     <string name="unsupported_launcher">Não é possível adicionar atalhos à sua tela inicial. Entre em contato com o desenvolvedor para mais detalhes.</string>
     <string name="app_context_menu_title">O que fazer com %s</string>
@@ -70,9 +70,9 @@
     <string name="shortcut_create_success">Atalho criado na sua tela inicial.</string>
     <string name="request_usage_stats">O Shelter precisa de permissão para <b>Estatísticas de uso</b> para fazer isto. Ative a permissão para <b>AMBOS</b> os apps do Shelter que aparecerão no diálogo após clicar no \"Ok\". Se isso não for feito, este recurso não funcionará corretamente.</string>
     <string name="launch_app_fail">Não podia iniciar o app %s porque não tem interface.</string>
-    <string name="miui_cannot_clone">A clonagem de apps fora do sistema para outro perfil não é suportada no MIUI. Clone a loja de apps do seu sistema (p.ex. a <b>Play Store</b>) ao outro perfil e depois instale os apps a partir daí.</string>
+    <string name="miui_cannot_clone">No momento, não é possível copiar apps que não são do sistema para outro perfil no MIUI. Copie a loja de apps do seu sistema (p. ex., a <b>Play Store</b>) para o outro perfil e depois instale os apps por lá.</string>
     <string name="settings_interaction">Interação</string>
-    <string name="clone_success">O app \"%s\" foi clonado com sucesso</string>
+    <string name="clone_success">O app \"%s\" foi copiado com sucesso</string>
     <string name="documents_ui">Abrir o app Arquivos</string>
     <string name="settings_block_contacts_searching">Ocultar contatos de trabalho dos apps pessoais</string>
     <string name="settings_block_contacts_searching_desc">Negar o acesso do perfil principal aos contatos no perfil de trabalho.</string>
@@ -111,12 +111,12 @@
     <string name="settings_patreon_desc">Apoie Peter Cai, que criou o Shelter</string>
     <string name="settings_donate">Apoie o Shelter Plus</string>
     <string name="settings_shizuku_clone">Copiar apps com o Shizuku</string>
-    <string name="settings_shizuku_clone_desc">Clona apps deixando o app instalado disponível para o outro perfil pelo Shizuku, sem o instalador do sistema. Use isto se o instalador do seu sistema fica pedindo confirmação ou sua senha dentro do perfil de trabalho e nunca termina (por exemplo, no MagicOS da Honor). Requer o Shizuku em execução e permite que o ADB / Shizuku acesse o perfil de trabalho.</string>
+    <string name="settings_shizuku_clone_desc">Copia apps deixando o app instalado disponível para o outro perfil pelo Shizuku, sem o instalador do sistema. Use isto se o instalador do seu sistema fica pedindo confirmação ou sua senha dentro do perfil de trabalho e nunca termina (por exemplo, no MagicOS da Honor). Requer o Shizuku em execução e permite que o ADB / Shizuku acesse o perfil de trabalho.</string>
     <string name="shizuku_not_running">O Shelter não consegue acessar o Shizuku. Inicie o Shizuku primeiro. Se ele já estiver em execução, foi iniciado depois do Shelter: reinicie o Shelter para conectar a ele. Você também pode usar o instalador do sistema.</string>
     <string name="shizuku_restart_shelter">Reiniciar o Shelter</string>
     <string name="shizuku_permission_denied">O Shelter não recebeu permissão para usar o Shizuku.</string>
-    <string name="shizuku_cloning">Clonando \"%s\" pelo Shizuku…</string>
-    <string name="shizuku_clone_failed">A clonagem pelo Shizuku falhou:\n\n%s</string>
+    <string name="shizuku_cloning">Copiando \"%s\" pelo Shizuku…</string>
+    <string name="shizuku_clone_failed">Não foi possível copiar o app pelo Shizuku:\n\n%s</string>
     <string name="shizuku_use_system_installer">Usar o instalador do sistema</string>
     <string name="install_failed">A operação falhou: %s</string>
     <string name="settings_screenshot_sync">Copiar capturas de tela do trabalho</string>
@@ -185,11 +185,11 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="policy_block_add_accounts">Bloquear a adição de contas</string>
     <string name="policy_block_add_accounts_desc">Nenhuma conta pode ser adicionada ao perfil de trabalho nem removida dele</string>
     <string name="policy_block_install_apps">Bloquear a instalação de apps</string>
-    <string name="policy_block_install_apps_desc">Nada pode ser instalado ou clonado no perfil de trabalho até você desativar isto</string>
+    <string name="policy_block_install_apps_desc">Nada pode ser instalado ou copiado para o perfil de trabalho até você desativar isto</string>
     <string name="policy_block_uninstall_apps">Bloquear a desinstalação de apps</string>
     <string name="policy_block_uninstall_apps_desc">Nenhum app pode ser removido do perfil de trabalho até você desativar isto</string>
     <string name="policy_block_unknown_sources">Bloquear instalações de fora de uma loja de apps</string>
-    <string name="policy_block_unknown_sources_desc">Também bloqueia a clonagem pelo instalador do sistema. A clonagem pelo Shizuku continua funcionando.</string>
+    <string name="policy_block_unknown_sources_desc">Também bloqueia a cópia de apps pelo instalador do sistema. Copiar pelo Shizuku continua funcionando.</string>
     <string name="policy_backup_service">Backup do Android para o perfil de trabalho</string>
     <string name="policy_backup_service_desc">O Android mantém o backup desativado em um perfil como este. Se algo é salvo depois de ativá-lo depende do serviço de backup do seu celular.</string>
     <string name="policy_backup_service_desc_short">Permite backup dos apps de trabalho, se o seu celular aceitar</string>
@@ -220,7 +220,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="network_always_on_vpn_off">Desativada</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">%s, sem tráfego sem ela</string>
-    <string name="network_no_vpn_apps">Não há nenhum app de VPN no perfil de trabalho. O perfil de trabalho tem a própria VPN, separada da pessoal. Primeiro clone seu app de VPN para o perfil de trabalho.</string>
+    <string name="network_no_vpn_apps">Não há nenhum app de VPN no perfil de trabalho. O perfil de trabalho tem a própria VPN, separada da pessoal. Primeiro copie seu app de VPN para o perfil de trabalho.</string>
     <string name="network_vpn_lockdown_question">Bloquear todo o tráfego dos apps de trabalho sempre que esta VPN não estiver conectada?</string>
     <string name="network_vpn_lockdown_yes">Bloquear sem VPN</string>
     <string name="network_vpn_lockdown_no">Permitir sem VPN</string>
@@ -336,7 +336,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="unsuspend_app">Retomar</string>
     <string name="manage_app">Gerenciar…</string>
     <string name="move_to_work_profile">Mover para o perfil de trabalho</string>
-    <string name="move_to_work_profile_desc">\"%s\" será clonado no perfil de trabalho e depois o Android vai pedir para desinstalá-lo do seu perfil pessoal.\n\nSó o app é movido. Os dados dele não podem ser movidos: a cópia no perfil de trabalho começa vazia, e os dados da cópia pessoal são apagados quando ela é desinstalada.</string>
+    <string name="move_to_work_profile_desc">\"%s\" será copiado para o perfil de trabalho e depois o Android vai pedir para desinstalá-lo do seu perfil pessoal.\n\nSó o app é movido. Os dados dele não podem ser movidos: a cópia no perfil de trabalho começa vazia, e os dados da cópia pessoal são apagados quando ela é desinstalada.</string>
     <string name="next_steps_title">\"%s\" está no perfil de trabalho</string>
     <string name="next_step_shortcut">Adicionar um atalho à tela inicial</string>
     <string name="next_step_manage">Revisar as permissões e configurações dele</string>
@@ -587,7 +587,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="dashboard_sync_off">Sincronização de capturas: desativada.</string>
     <string name="tools_whats_new">Novidades desta versão</string>
     <string name="tools_whats_new_desc">O que mudou nesta versão</string>
-    <string name="whats_new_text">Novidades do Shelter Plus 2.1\n\nUm visual mais simples\n\n• A aba Plus mostra cartões grandes com o que você usa todo dia. O resto fica em grupos que se recolhem.\n• Cada página tem no topo um cartão que diz para que ela serve e como as coisas estão.\n• As páginas longas ficam recolhidas: as principais configurações vêm primeiro e o resto fica em \"Mais nesta página\". Dá para desativar isso em Aparência.\n• Um novo ícone do app\n\nBoas-vindas no começo\n\n• Depois da configuração, o Shelter Plus pergunta o que você quer fazer: uma segunda conta, um app não confiável, crianças, trabalho, privacidade ou só olhar. Aí você recebe uma lista curta de passos.\n• Já configurou tudo? Escolha um objetivo em Guia de configuração.\n\nNovo na aba Plus\n\n• Bloqueio e pausa: bloqueie os apps de trabalho mais cedo ou pause-os\n• Emergências: para quando outra pessoa pegar seu celular\n• Quem pode espiar: ache apps que podem ver seus apps\n• Ajuda no dia a dia: ajuda para família, contatos e trabalho por app\n• Ferramentas avançadas: atalhos, pastas e configurações de apps\n• Guia de configuração: passos para o que você precisa\n• Cuidados com os apps (em Apps): mantenha os apps de trabalho atualizados, em ordem e leves na bateria\n\nE mais\n\n• Todos os recursos podem ser usados por apps de automação, como o MacroDroid.\n• Tudo isso em mais 12 idiomas\n• Muitas correções, nomes mais claros e palavras mais simples\n\nO Shelter Plus é o Shelter com correções para Honor / MagicOS, feito por Essam.</string>
+    <string name="whats_new_text">Novidades do Shelter Plus 2.1\n\nUm visual mais simples\n\n• A aba Plus mostra cartões grandes com o que você usa todo dia. O resto fica em grupos que se recolhem.\n• Cada página tem no topo um cartão que diz para que ela serve e como as coisas estão.\n• As páginas longas ficam recolhidas: as principais configurações vêm primeiro e o resto fica em \"Mais nesta página\". Dá para desativar isso em Aparência.\n• Um novo ícone do app\n\nBoas-vindas no começo\n\n• Depois da configuração, o Shelter Plus pergunta o que você quer fazer: uma segunda conta, um app não confiável, crianças, trabalho, privacidade ou só olhar. Aí você recebe uma lista curta de passos.\n• Já configurou tudo? Escolha um objetivo em Guia de configuração.\n\nNovo na aba Plus\n\n• Bloqueio e pausa: bloqueie os apps de trabalho mais cedo ou pause-os\n• Emergências: para quando outra pessoa pegar seu celular\n• Quem pode espiar: ache apps que podem ver seus apps\n• Ajuda no dia a dia: ajuda para família, contatos e trabalho por app\n• Ferramentas avançadas: atalhos, pastas e configurações de apps\n• Guia de configuração: passos para o que você precisa\n• Cuidados com os apps (em Apps): mantenha os apps de trabalho atualizados, em ordem e leves na bateria\n\nE mais\n\n• Todos os recursos podem ser usados por apps de automação, como o MacroDroid.\n• As páginas novas também foram traduzidas para 12 idiomas\n• Muitas correções, nomes mais claros e palavras mais simples\n\nO Shelter Plus é o Shelter com correções para Honor / MagicOS, feito por Essam.</string>
     <string name="tools_category_backup">Backup</string>
     <string name="tools_export">Exportar as configurações do Shelter</string>
     <string name="tools_export_desc">Lista de Auto-Suspensão, grupos, opções, restrições, automação e opções de sincronização, em um só arquivo. Sem apps e sem dados de apps.</string>
@@ -672,7 +672,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="panic_confirm">Isto exclui agora mesmo o perfil de trabalho e tudo o que há nele: apps, os dados deles, fotos e arquivos. Não pode ser desfeito.</string>
     <string name="setup_check_title">O que o Shelter encontrou neste celular:</string>
     <string name="setup_check_no_feature">- O software do celular não inclui perfis de trabalho. Nenhum app consegue adicionar um.</string>
-    <string name="setup_check_other_profile">- Já existe outro perfil: um perfil de trabalho, os apps clonados do fabricante (\"App Gêmeo\", \"Apps duplos\") ou um espaço privado. O Android permite um perfil de trabalho, e vários celulares não permitem um ao lado da clonagem de apps própria. Remova esse perfil ou desative a clonagem de apps e tente de novo.</string>
+    <string name="setup_check_other_profile">- Já existe outro perfil: um perfil de trabalho, as cópias de apps do próprio fabricante (\"App Gêmeo\", \"Apps duplos\") ou um espaço privado. O Android permite um perfil de trabalho, e vários celulares não permitem um ao lado das próprias cópias de apps. Remova esse perfil ou desative as cópias de apps do celular e tente de novo.</string>
     <string name="setup_check_secondary_user">- Você entrou como um usuário adicional deste celular. Um perfil de trabalho só pode ser adicionado pelo usuário principal.</string>
     <string name="setup_check_refused">- O Android se recusa a criar um perfil de trabalho aqui e não diz o motivo. Um app de gerenciamento de dispositivos, ou o fabricante do celular, pode ter desativado isso.</string>
     <string name="setup_check_nothing">- Nada que explique isso. A configuração pode ter sido cancelada, ou a tela de configuração do próprio celular falhou.</string>
@@ -681,7 +681,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="vpn_helper_pick">Seu app de VPN</string>
     <string name="vpn_helper_already">(já está no perfil de trabalho)</string>
     <string name="vpn_helper_none">Nenhum app de VPN está instalado no seu perfil pessoal. Instale um lá primeiro, ou instale um direto no perfil de trabalho.</string>
-    <string name="vpn_helper_clone_failed">Não foi possível clonar \"%s\". Clone-o pela aba Pessoal e depois volte aqui.</string>
+    <string name="vpn_helper_clone_failed">Não foi possível copiar \"%s\" para o perfil de trabalho. Copie-o pela aba Pessoal e depois volte aqui.</string>
     <string name="vpn_helper_next">\"%1$s\" está no perfil de trabalho. Faltam dois passos:\n\n1. Abra-o lá uma vez, entre na sua conta e conecte. É uma cópia separada, com configurações próprias.\n\n2. Torne-o a VPN sempre ativa, para que o Android o inicie sozinho e os apps de trabalho nunca rodem sem ele.</string>
     <string name="vpn_helper_open">Abrir</string>
     <string name="vpn_helper_always_on">Tornar sempre ativa</string>

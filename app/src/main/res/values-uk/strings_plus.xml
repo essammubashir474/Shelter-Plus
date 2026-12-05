@@ -54,7 +54,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">Поки нічого</string>
     <string name="plus_and_more">і ще %1$d</string>
-    <string name="plus_no_work_apps">У робочому профілі ще немає програм. Спершу клонуйте кілька з вкладки «Особисті».</string>
+    <string name="plus_no_work_apps">У робочому профілі ще немає програм. Спершу скопіюйте кілька з вкладки «Особисті».</string>
     <string name="plus_work_unreachable">Shelter зараз не може зв\'язатися з робочим профілем. Поверніться назад і відкрийте цю сторінку знову.</string>
     <string name="plus_minutes_short">%1$d хв</string>
     <string name="plus_hours_short">%1$d год</string>
@@ -180,7 +180,7 @@
     <string name="quarantine_notifications">Без сповіщень</string>
     <string name="quarantine_switches_note">Для камери й геолокації є окремі перемикачі: Налаштування робочого профілю, «Конфіденційність і обмеження».</string>
     <string name="quarantine_strict">Суворий старт для нових програм</string>
-    <string name="quarantine_strict_desc">Програми, які відтепер встановлюються чи клонуються в робочий профіль, починають без доступу до камери, мікрофона, геолокації й контактів. Пізніше їх можна дозволити по одному.</string>
+    <string name="quarantine_strict_desc">Програми, які відтепер встановлюються чи копіюються в робочий профіль, починають без доступу до камери, мікрофона, геолокації й контактів. Пізніше їх можна дозволити по одному.</string>
     <string name="quarantine_lockdown">Телефонні дзвінки</string>
     <string name="policy_block_outgoing_calls">Блокувати вихідні дзвінки з робочих програм</string>
     <string name="policy_block_outgoing_calls_desc">Робочі програми не можуть здійснювати телефонні дзвінки</string>
@@ -322,7 +322,7 @@
     <string name="stats_focus_minutes">Хвилин у сеансах фокусування</string>
     <string name="stats_focus_sessions">Сеанси фокусування</string>
     <string name="stats_mode_switches">Перемикання режимів</string>
-    <string name="stats_clones">Клоновано програм</string>
+    <string name="stats_clones">Скопійовано програм</string>
     <string name="stats_limits">Досягнуто щоденних лімітів</string>
     <string name="stats_quarantined">Відгороджено ненадійних програм</string>
     <string name="stats_files">Передано файлів</string>
@@ -346,7 +346,7 @@
     <string name="ach_shapeshifter">Перевертень</string>
     <string name="ach_shapeshifter_desc">Перемкніть режими 10 разів</string>
     <string name="ach_collector">Колекціонер</string>
-    <string name="ach_collector_desc">Клонуйте 5 програм</string>
+    <string name="ach_collector_desc">Скопіюйте 5 програм</string>
     <string name="ach_quarantine">Вартовий</string>
     <string name="ach_quarantine_desc">Відгородіть ненадійну програму</string>
     <string name="ach_limit">На сьогодні досить</string>
@@ -380,21 +380,21 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">Потрібні SMS?</string>
     <string name="clone_sms_desc">%1$s може читати SMS. Android ніколи не дозволяє програмам у робочому профілі читати SMS, тож код підтвердження з SMS там не підставиться сам. Увімкніть «Коди для робочих програм» (Два акаунти), щоб копіювати коди вручну, або тримайте банківські й платіжні програми в особистому профілі.</string>
-    <string name="clone_sms_anyway">Однаково клонувати</string>
+    <string name="clone_sms_anyway">Усе одно скопіювати</string>
     <plurals name="clone_done">
         <item quantity="one">%1$d програма тепер у робочому профілі.</item>
         <item quantity="few">%1$d програми тепер у робочому профілі.</item>
         <item quantity="many">%1$d програм тепер у робочому профілі.</item>
         <item quantity="other">%1$d програми тепер у робочому профілі.</item>
     </plurals>
-    <string name="clone_some_failed">Не клоновано</string>
+    <string name="clone_some_failed">Не скопійовано</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">Робочий профіль — це другий простір із власною копією кожної програми. У цій копії можна ввійти з іншим акаунтом: другий номер WhatsApp, робочий Instagram, другий ігровий акаунт, другий акаунт водія.</string>
     <string name="dual_whatsapp">Другий WhatsApp</string>
     <string name="dual_whatsapp_missing">Спершу встановіть WhatsApp або WhatsApp Business в особистому профілі</string>
     <string name="dual_step_clone">1. Додайте %1$s у робочий профіль</string>
-    <string name="dual_step_clone_desc">Торкніться, щоб клонувати. Вашого особистого WhatsApp це не торкнеться.</string>
+    <string name="dual_step_clone_desc">Торкніться, щоб скопіювати його туди. Вашого особистого WhatsApp це не торкнеться.</string>
     <string name="dual_step_done">1. %1$s у робочому профілі</string>
     <string name="dual_step_done_desc">Відкривайте його з вкладки «Робочі» або значком із робочою позначкою.</string>
     <string name="dual_step_verify">2. Підтвердіть другий номер</string>
@@ -418,7 +418,7 @@
     <string name="dual_labels_status">Назви й ярлики для другої копії</string>
     <string name="dual_set_all_there">Усі ваші вже є в робочому профілі</string>
     <string name="dual_set_offer">Можна додати: %1$s</string>
-    <string name="dual_clone_chosen">Клонувати</string>
+    <string name="dual_clone_chosen">Скопіювати програми</string>
     <string name="dual_labels">Як розрізнити дві копії</string>
     <string name="dual_label_add">Дати робочій копії назву</string>
     <string name="dual_label_add_desc">Показується біля її назви в Shelter, наприклад «WhatsApp (магазин)»</string>
@@ -553,10 +553,10 @@
     <string name="apps_new_dialog_show">Показати</string>
     <string name="apps_rebuild">Відновити робочий профіль зі списку</string>
     <string name="apps_rebuild_file">Вибрати список програм</string>
-    <string name="apps_rebuild_file_desc">Список, який експортує Shelter («Огляд, резервна копія і довідка»), список, збережений програмою Shelter Plus Switcher (для переходу з оригінального Shelter), або будь-який текст із назвами пакетів. Усе зі списку, що встановлено в особистому профілі, буде клоновано.</string>
+    <string name="apps_rebuild_file_desc">Список, який експортує Shelter («Огляд, резервна копія і довідка»), список, збережений програмою Shelter Plus Switcher (для переходу з оригінального Shelter), або будь-який текст із назвами пакетів. Усе зі списку, що встановлено в особистому профілі, буде скопійовано в робочий профіль.</string>
     <string name="apps_rebuild_nothing">Усе зі списку вже є в робочому профілі.</string>
     <string name="apps_rebuild_missing">Ці програми є в списку, але не встановлені в особистому профілі. Спершу встановіть їх (або встановіть одразу в робочий профіль):</string>
-    <string name="apps_rebuild_continue">Клонувати решту</string>
+    <string name="apps_rebuild_continue">Скопіювати решту</string>
     <string name="apps_defaults">Програми за замовчуванням у робочому профілі</string>
     <string name="apps_default_browser">Браузер для посилань у робочих програмах</string>
     <string name="apps_default_mail">Поштова програма</string>
@@ -565,7 +565,7 @@
     <string name="apps_default_none">У робочому профілі ще немає програми такого типу.</string>
     <string name="apps_stores">Магазини програм у робочому профілі</string>
     <string name="apps_store_there">Уже в робочому профілі</string>
-    <string name="apps_store_clone">Встановлено в особистому профілі: торкніться, щоб клонувати</string>
+    <string name="apps_store_clone">Встановлено в особистому профілі: торкніться, щоб скопіювати в робочий профіль</string>
     <string name="apps_store_get">Не встановлено: торкніться, щоб відкрити його сайт у браузері робочого профілю</string>
     <string name="apps_install">Встановлення</string>
     <string name="apps_from_link">Встановити за посиланням</string>
@@ -656,6 +656,13 @@
     <string name="health_codes_desc">Щоб знаходити коди входу, Shelter потрібен доступ до сповіщень.</string>
     <string name="health_battery">Робота у фоні</string>
     <string name="health_battery_desc">Без цього Android може зупиняти Shelter, і автоматизація спрацьовуватиме із запізненням.</string>
+    <string name="health_restart_ok">Перезапуск не потрібен.</string>
+    <string name="health_usage_ok">Дозволено: заморожування після виходу, ліміти, ненадійні програми й статистика.</string>
+    <string name="health_listener_ok">Дозволено: ваші сповіщення на годиннику й приглушені програми.</string>
+    <string name="health_link_ok">З\'єднання є, сповіщення надходять на годинник.</string>
+    <string name="health_notifications_ok">Дозволено: коди, сповіщення на годиннику, оновлення й звіти.</string>
+    <string name="health_codes_ok">Дозволено: Shelter може знаходити коди входу.</string>
+    <string name="health_battery_ok">Дозволено: Shelter працює далі, автоматизація не запізнюється.</string>
     <string name="health_errors">Помилки за останню добу</string>
     <string name="health_errors_none">Немає.</string>
     <plurals name="health_errors_some">
@@ -680,22 +687,22 @@
     <string name="help_freezing">Що робить заморожування</string>
     <string name="help_freezing_desc">І чим воно відрізняється від призупинення</string>
     <string name="help_freezing_text">Заморожена програма повністю вимкнена: вона не може працювати, не може показувати сповіщення і зникає з головного екрана, доки ви її не розморозите. Її дані зберігаються.\n\nПризупинена програма зберігає значок, але її не можна відкрити, і вона мовчить.\n\nЗаморожування — найнадійніший спосіб в Android не дати програмі стежити за вами чи розряджати батарею у фоні.</string>
-    <string name="help_cloning">Клонування програм</string>
+    <string name="help_cloning">Копіювання програм</string>
     <string name="help_cloning_desc">Як додати програму в робочий профіль</string>
-    <string name="help_cloning_text">Клонування додає в робочий профіль другу, незалежну копію програми. Обидві копії — це та сама програма, збережена один раз, але кожна має власні дані, і в кожній можна ввійти з іншим акаунтом.\n\nНа телефонах, де інсталятор відмовляє (деякі Honor і Huawei), увімкніть «Копіювати програми через Shizuku» в Налаштуваннях.</string>
+    <string name="help_cloning_text">Копіювання програми додає в робочий профіль її другу, незалежну копію. Обидві копії — це та сама програма, збережена один раз, але кожна має власні дані, і в кожній можна ввійти з іншим акаунтом.\n\nНа телефонах, де інсталятор відмовляє (деякі Honor і Huawei), увімкніть «Копіювати програми через Shizuku» в Налаштуваннях.</string>
     <string name="help_guides">Посібники</string>
     <string name="help_keyboard">Клавіатура в робочому профілі</string>
     <string name="help_keyboard_desc">Робочі програми мають власний список клавіатур</string>
-    <string name="help_keyboard_text">Клонуйте програму-клавіатуру в робочий профіль, а потім: Налаштування, Система, Мови та введення, Робочий профіль, Робоча клавіатура: увімкніть її й виберіть у робочій програмі. Із Shizuku це зробить за вас помічник клавіатури на сторінці керування програмою-клавіатурою.</string>
+    <string name="help_keyboard_text">Скопіюйте програму-клавіатуру в робочий профіль, а потім: Налаштування, Система, Мови та введення, Робочий профіль, Робоча клавіатура: увімкніть її й виберіть у робочій програмі. Із Shizuku це зробить за вас помічник клавіатури на сторінці керування програмою-клавіатурою.</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">Що це таке і навіщо він деяким функціям</string>
-    <string name="help_shizuku_text">Shizuku — безкоштовна програма, яка з вашого дозволу дає іншим програмам виконувати кілька системних команд без root. Shelter використовує його, щоб клонувати програми без системного інсталятора, встановлювати файли APK у робочий профіль, надавати собі доступи всередині робочого профілю й вимикати особисті програми.\n\nБез root Shizuku запускається через «Налагодження через Wi-Fi», для якого потрібен Wi-Fi, і його треба запускати знову після кожного перезапуску телефона.</string>
+    <string name="help_shizuku_text">Shizuku — безкоштовна програма, яка з вашого дозволу дає іншим програмам виконувати кілька системних команд без root. Shelter використовує його, щоб копіювати програми без системного інсталятора, встановлювати файли APK у робочий профіль, надавати собі доступи всередині робочого профілю й вимикати особисті програми.\n\nБез root Shizuku запускається через «Налагодження через Wi-Fi», для якого потрібен Wi-Fi, і його треба запускати знову після кожного перезапуску телефона.</string>
     <string name="help_screenshots">Знімки екрана й файли між профілями</string>
     <string name="help_screenshots_desc">Синхронізація, обмін, «Перенесення файлів»</string>
     <string name="help_screenshots_text">• «Копіювати робочі знімки екрана» додає знімки екрана робочих програм у вашу галерею й буфер обміну.\n• «Надіслати в робочий / особистий профіль» з\'являється в кожному меню «Поділитися».\n• «Перенесення файлів» показує файли кожного профілю в програмі «Файли» іншого профілю.\n• «Файли» (вкладка Plus) додає синхронізацію папок, переміщення папок і робочі програми в меню «Поділитися».</string>
     <string name="help_switching">Перехід з оригінального Shelter</string>
     <string name="help_switching_desc">Переїзд зі збереженням програм і даних</string>
-    <string name="help_switching_text">Оригінальний Shelter і Shelter Plus підписані різними ключами, тому Android не може оновити один до іншого, а робочий профіль належить програмі, яка його створила.\n\n1. В оригінальному Shelter експортуйте список робочих програм, якщо він це вміє, або запишіть їх; скопіюйте потрібні файли з робочого профілю.\n2. Видаліть робочий профіль (Налаштування, Облікові записи, Робочий профіль, Видалити).\n3. Видаліть оригінальний Shelter і встановіть Shelter Plus.\n4. Налаштуйте Shelter Plus, а потім вкладка Plus, «Програми», «Відновити робочий профіль зі списку» за один раз клонує все з вашого списку.\n\nДані всередині старих робочих програм (чати, входи в акаунти) без root не може перенести жодна програма; увійдіть знову або скористайтеся резервним копіюванням самої програми.</string>
+    <string name="help_switching_text">Оригінальний Shelter і Shelter Plus підписані різними ключами, тому Android не може оновити один до іншого, а робочий профіль належить програмі, яка його створила.\n\n1. В оригінальному Shelter експортуйте список робочих програм, якщо він це вміє, або запишіть їх; скопіюйте потрібні файли з робочого профілю.\n2. Видаліть робочий профіль (Налаштування, Облікові записи, Робочий профіль, Видалити).\n3. Видаліть оригінальний Shelter і встановіть Shelter Plus.\n4. Налаштуйте Shelter Plus, а потім вкладка Plus, «Програми», «Відновити робочий профіль зі списку» за один раз скопіює всі програми з вашого списку.\n\nДані всередині старих робочих програм (чати, входи в акаунти) без root не може перенести жодна програма; увійдіть знову або скористайтеся резервним копіюванням самої програми.</string>
     <string name="help_limits">Чого Android не дозволяє</string>
     <string name="help_limits_desc">Чого Shelter не вміє і чому</string>
     <string name="help_limits_text">• Більше одного робочого профілю: Android дозволяє лише один. Режими — найближча заміна.\n• SMS у робочому профілі: ніколи, на Android 11 і новіших. Скористайтеся передаванням кодів.\n• Переміщення програми разом із її даними між профілями: потрібен root.\n• SD-карти й USB-накопичувачі в робочому профілі: не на телефоні, що належить вам.\n• Призупинення всього профілю, як системним перемикачем робочих програм: натомість пропонується заморозити все.\n• Блокування SMS чи передавання файлів через USB для робочих програм: лише на телефонах, що належать компанії.</string>
@@ -705,7 +712,7 @@
     <string name="help_tips_all">Прочитати всі поради</string>
     <string-array name="plus_tips">
         <item>Проведіть по робочій програмі ліворуч, щоб заморозити її, праворуч — щоб відкрити.</item>
-        <item>Довго натискайте на програми, щоб вибрати кілька й разом заморозити, клонувати чи згрупувати їх.</item>
+        <item>Довго натискайте на програми, щоб вибрати кілька й разом заморозити, скопіювати чи згрупувати їх.</item>
         <item>Режим перемикає цілі набори програм: спробуйте «Робота» в будні й «Вихідні» в суботу.</item>
         <item>Додайте програму, яка вам потрібна, але якій ви не довіряєте, до «Ненадійні програми»: вона втратить камеру, мікрофон, геолокацію й інтернет у фоні.</item>
         <item>Увімкніть «Копіювати коди підтвердження», щоб підтвердити другий WhatsApp у робочому профілі.</item>
@@ -903,7 +910,7 @@
     <string name="netplus_soft_cutoff">Фільтрувати, навіть коли програмам відрізано інтернет</string>
     <string name="netplus_soft_cutoff_desc">Тоді програмам із відрізаним інтернетом лише не дають шукати імена, а це слабше блокування: вони все ще можуть дістатися до серверів за фіксованою адресою, через власний зашифрований DNS, за іменем, яке незадовго до того шукала робоча програма, або через уже відкрите з\'єднання.</string>
     <string name="look_simple">Простий вигляд</string>
-    <string name="look_simple_desc">На вкладці Plus видно лише щоденні функції. Усе інше лишається на своїх місцях і повернеться, коли ви це вимкнете.</string>
+    <string name="look_simple_desc">У списках програм видно лише назви, а групи на вкладці Plus спершу згорнуто. Нічого не зникає: вимкніть це, щоб знову бачити все.</string>
     <string name="hub_show_all">Показати всі функції</string>
     <string name="hub_show_all_desc">Увімкнено простий вигляд. Торкніться, щоб побачити все.</string>
     <string name="api_events">Повідомляти програми автоматизації про події</string>

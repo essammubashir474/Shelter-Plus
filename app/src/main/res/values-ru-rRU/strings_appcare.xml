@@ -238,19 +238,19 @@
     <string name="appcare_fix_payment_on">Готово. Нажмите, чтобы открыть раздел «Бесконтактная оплата».</string>
 
     <!-- перед клонированием -->
-    <string name="appcare_clone">Перед клонированием</string>
+    <string name="appcare_clone">Перед копированием</string>
     <string name="appcare_advice_toggle">Сообщать, если приложение само поддерживает два аккаунта</string>
-    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram и другие могут держать второй аккаунт без клона. Shelter скажет об этом перед клонированием.</string>
-    <string name="appcare_advice_title">Нужен ли клон?</string>
+    <string name="appcare_advice_toggle_desc">WhatsApp, Telegram, Instagram и другие могут держать второй аккаунт без копии в рабочем профиле. Shelter скажет об этом перед копированием.</string>
+    <string name="appcare_advice_title">Нужна ли копия?</string>
     <plurals name="appcare_advice_text">
         <item quantity="one">Это приложение само поддерживает второй аккаунт:\n\n%1$s\n\nКопия в рабочем профиле всё равно лучше, если вам нужны отдельные контакты для каждого аккаунта, если вы хотите замораживать один из них или держать второй аккаунт подальше от личных файлов и фото.</item>
         <item quantity="few">Эти приложения сами поддерживают второй аккаунт:\n\n%1$s\n\nКопия в рабочем профиле всё равно лучше, если вам нужны отдельные контакты для каждого аккаунта, если вы хотите замораживать один из них или держать второй аккаунт подальше от личных файлов и фото.</item>
         <item quantity="many">Эти приложения сами поддерживают второй аккаунт:\n\n%1$s\n\nКопия в рабочем профиле всё равно лучше, если вам нужны отдельные контакты для каждого аккаунта, если вы хотите замораживать один из них или держать второй аккаунт подальше от личных файлов и фото.</item>
         <item quantity="other">Эти приложения сами поддерживают второй аккаунт:\n\n%1$s\n\nКопия в рабочем профиле всё равно лучше, если вам нужны отдельные контакты для каждого аккаунта, если вы хотите замораживать один из них или держать второй аккаунт подальше от личных файлов и фото.</item>
     </plurals>
-    <string name="appcare_advice_clone">Всё равно клонировать</string>
-    <string name="appcare_advice_stop_asking">Клонировать и больше не спрашивать</string>
-    <string name="appcare_advice_off">Shelter больше не будет спрашивать. Чтобы снова включить: «Plus», «Приложения», «Обновления, очистка и батарея», «Перед клонированием».</string>
+    <string name="appcare_advice_clone">Всё равно скопировать</string>
+    <string name="appcare_advice_stop_asking">Скопировать и больше не спрашивать</string>
+    <string name="appcare_advice_off">Shelter больше не будет спрашивать. Чтобы снова включить: «Plus», «Приложения», «Обновления, очистка и батарея», «Перед копированием».</string>
     <string name="appcare_advice_whatsapp">два аккаунта в одном приложении: «Настройки», стрелка рядом с вашим именем, «Добавить аккаунт» (нужен второй номер)</string>
     <string name="appcare_advice_telegram">до трёх аккаунтов (с Premium больше): меню, стрелка рядом с вашим именем, «Добавить аккаунт»</string>
     <string name="appcare_advice_instagram">до пяти аккаунтов: ваш профиль, имя пользователя вверху, «Добавить аккаунт»</string>
@@ -287,8 +287,8 @@
     <string name="appcare_fix_text_desc_short">Xiaomi HyperOS и MIUI 14: без сбоев при выделении текста</string>
     <string name="appcare_fix_bank_short">Приложение сразу закрывается</string>
     <string name="appcare_fix_bank_desc_short">Некоторым банкам нужна копия в личном профиле. Нужен Shizuku</string>
-    <string name="appcare_advice_toggle_short">Сообщать, если клон не нужен</string>
-    <string name="appcare_advice_toggle_desc_short">Многие мессенджеры умеют второй аккаунт без клона</string>
+    <string name="appcare_advice_toggle_short">Сообщать, если копия не нужна</string>
+    <string name="appcare_advice_toggle_desc_short">Многие мессенджеры умеют второй аккаунт без копии приложения</string>
 
     <!-- Приложения -->
     <plurals name="apps_status_new">

@@ -59,7 +59,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">Nada todavía</string>
     <string name="plus_and_more">y %1$d más</string>
-    <string name="plus_no_work_apps">Todavía no hay apps en el perfil de trabajo. Primero clona algunas desde la pestaña Personal.</string>
+    <string name="plus_no_work_apps">Todavía no hay apps en el perfil de trabajo. Primero copia algunas desde la pestaña Personal.</string>
     <string name="plus_work_unreachable">Shelter no puede conectar con el perfil de trabajo ahora mismo. Vuelve atrás y abre esta página de nuevo.</string>
     <string name="work_profile_reconnecting">Conectando de nuevo con el perfil de trabajo. Después, esta página se vuelve a abrir.</string>
     <string name="plus_minutes_short">%1$d min</string>
@@ -189,7 +189,7 @@
     <string name="quarantine_notifications">Sin notificaciones</string>
     <string name="quarantine_switches_note">La cámara y la ubicación tienen sus propios interruptores en Ajustes del perfil de trabajo, Privacidad y restricciones.</string>
     <string name="quarantine_strict">Inicio estricto para apps nuevas</string>
-    <string name="quarantine_strict_desc">Las apps que se instalen o se clonen en el perfil de trabajo a partir de ahora empiezan con la cámara, el micrófono, la ubicación y los contactos rechazados. Puedes permitirlos uno a uno más tarde.</string>
+    <string name="quarantine_strict_desc">Las apps que se instalen o se copien en el perfil de trabajo a partir de ahora empiezan con la cámara, el micrófono, la ubicación y los contactos rechazados. Puedes permitirlos uno a uno más tarde.</string>
     <string name="quarantine_lockdown">Llamadas</string>
     <string name="policy_block_outgoing_calls">Bloquear las llamadas salientes de las apps de trabajo</string>
     <string name="policy_block_outgoing_calls_desc">Las apps de trabajo no pueden hacer llamadas</string>
@@ -348,7 +348,7 @@
     <string name="stats_focus_minutes">Minutos en sesiones de concentración</string>
     <string name="stats_focus_sessions">Sesiones de concentración</string>
     <string name="stats_mode_switches">Cambios de modo</string>
-    <string name="stats_clones">Apps clonadas</string>
+    <string name="stats_clones">Apps copiadas</string>
     <string name="stats_limits">Límites diarios alcanzados</string>
     <string name="stats_quarantined">Apps no fiables aisladas</string>
     <string name="stats_files">Archivos enviados al otro perfil</string>
@@ -372,7 +372,7 @@
     <string name="ach_shapeshifter">Cambiaformas</string>
     <string name="ach_shapeshifter_desc">Cambia de modo 10 veces</string>
     <string name="ach_collector">Coleccionista</string>
-    <string name="ach_collector_desc">Clona 5 apps</string>
+    <string name="ach_collector_desc">Copia 5 apps</string>
     <string name="ach_quarantine">Guardián</string>
     <string name="ach_quarantine_desc">Aísla una app no fiable</string>
     <string name="ach_limit">Suficiente por hoy</string>
@@ -406,20 +406,20 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">¿Necesita SMS?</string>
     <string name="clone_sms_desc">%1$s puede leer mensajes de texto. Android nunca deja que las apps del perfil de trabajo lean SMS, así que una verificación por SMS no se rellenará sola allí. Activa \"Códigos para apps de trabajo\" (Dos cuentas) para copiar los códigos a mano, o deja las apps de bancos y pagos en tu perfil personal.</string>
-    <string name="clone_sms_anyway">Clonar igualmente</string>
+    <string name="clone_sms_anyway">Copiar igualmente</string>
     <plurals name="clone_done">
         <item quantity="one">%1$d app está ahora en el perfil de trabajo.</item>
         <item quantity="many">%1$d apps están ahora en el perfil de trabajo.</item>
         <item quantity="other">%1$d apps están ahora en el perfil de trabajo.</item>
     </plurals>
-    <string name="clone_some_failed">Sin clonar</string>
+    <string name="clone_some_failed">Sin copiar</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">El perfil de trabajo es un segundo espacio con su propia copia de cada app. Esa copia puede iniciar sesión con otra cuenta: un segundo número de WhatsApp, un Instagram del trabajo, una segunda cuenta de un juego, una segunda cuenta de conductor.</string>
     <string name="dual_whatsapp">Un segundo WhatsApp</string>
     <string name="dual_whatsapp_missing">Primero instala WhatsApp o WhatsApp Business en tu perfil personal</string>
     <string name="dual_step_clone">1. Pon %1$s en el perfil de trabajo</string>
-    <string name="dual_step_clone_desc">Toca para clonarlo. Tu WhatsApp personal no se toca.</string>
+    <string name="dual_step_clone_desc">Toca para copiarlo allí. Tu WhatsApp personal no se toca.</string>
     <string name="dual_step_done">1. %1$s está en el perfil de trabajo</string>
     <string name="dual_step_done_desc">Ábrelo desde la pestaña Trabajo o con su icono con la insignia de trabajo.</string>
     <string name="dual_step_verify">2. Verifica el segundo número</string>
@@ -442,7 +442,7 @@
     <string name="dual_set_none_all">Aún no tienes en tu teléfono ninguna app de estos grupos.</string>
     <string name="dual_set_all_there">Todas las tuyas ya están en el perfil de trabajo</string>
     <string name="dual_set_offer">Se pueden añadir: %1$s</string>
-    <string name="dual_clone_chosen">Clonar</string>
+    <string name="dual_clone_chosen">Copiar apps</string>
     <string name="dual_labels">Distinguir las dos copias</string>
     <string name="dual_labels_status">Nombres y accesos directos para la segunda copia</string>
     <string name="dual_label_add">Ponerle un nombre a una copia de trabajo</string>
@@ -583,10 +583,10 @@
     <string name="apps_new_dialog_show">Mostrar</string>
     <string name="apps_rebuild">Reconstruir el perfil de trabajo desde una lista</string>
     <string name="apps_rebuild_file">Elegir una lista de apps</string>
-    <string name="apps_rebuild_file_desc">La lista que exporta Shelter (Resumen, copia de seguridad y ayuda), la lista guardada por la app Shelter Plus Switcher (para pasar del Shelter original) o cualquier texto con nombres de paquete. Se clona todo lo de la lista que esté instalado en tu perfil personal.</string>
+    <string name="apps_rebuild_file_desc">La lista que exporta Shelter (Resumen, copia de seguridad y ayuda), la lista guardada por la app Shelter Plus Switcher (para pasar del Shelter original) o cualquier texto con nombres de paquete. Todo lo de la lista que esté instalado en tu perfil personal se copia al perfil de trabajo.</string>
     <string name="apps_rebuild_nothing">Todo lo de la lista ya está en el perfil de trabajo.</string>
     <string name="apps_rebuild_missing">Estas apps están en la lista, pero no están instaladas en tu perfil personal. Instálalas primero (o instálalas directamente en el perfil de trabajo):</string>
-    <string name="apps_rebuild_continue">Clonar las demás</string>
+    <string name="apps_rebuild_continue">Copiar las demás</string>
     <string name="apps_defaults">Apps predeterminadas en el perfil de trabajo</string>
     <string name="apps_default_browser">Navegador para los enlaces de las apps de trabajo</string>
     <string name="apps_default_mail">App de correo</string>
@@ -595,7 +595,7 @@
     <string name="apps_default_none">Aún no hay ninguna app de este tipo en el perfil de trabajo.</string>
     <string name="apps_stores">Tiendas de apps en el perfil de trabajo</string>
     <string name="apps_store_there">Ya está en el perfil de trabajo</string>
-    <string name="apps_store_clone">Instalada en tu perfil personal: toca para clonarla</string>
+    <string name="apps_store_clone">Instalada en tu perfil personal: toca para copiarla al perfil de trabajo</string>
     <string name="apps_store_get">No instalada: toca para abrir su web en el navegador del perfil de trabajo</string>
     <string name="apps_install">Instalación</string>
     <string name="apps_from_link">Instalar desde un enlace</string>
@@ -685,6 +685,13 @@
     <string name="health_codes_desc">Shelter necesita acceso a notificaciones para encontrar códigos de inicio de sesión.</string>
     <string name="health_battery">Funcionar en segundo plano</string>
     <string name="health_battery_desc">Sin esto, Android puede detener Shelter y la automatización llega tarde.</string>
+    <string name="health_restart_ok">No hace falta reiniciar.</string>
+    <string name="health_usage_ok">Permitido, para suspender al salir, límites, apps no fiables y estadísticas.</string>
+    <string name="health_listener_ok">Permitido, para avisos en el reloj y apps silenciadas que usas.</string>
+    <string name="health_link_ok">Conectados, así los avisos siguen llegando al reloj.</string>
+    <string name="health_notifications_ok">Permitido: códigos, avisos en el reloj, actualizaciones e informes.</string>
+    <string name="health_codes_ok">Permitido, así Shelter puede encontrar códigos de inicio de sesión.</string>
+    <string name="health_battery_ok">Permitido, así Shelter sigue activo y la automatización es puntual.</string>
     <string name="health_errors">Errores en el último día</string>
     <string name="health_errors_none">Ninguno.</string>
     <plurals name="health_errors_some">
@@ -708,22 +715,22 @@
     <string name="help_freezing">Qué hace suspender</string>
     <string name="help_freezing_desc">Y en qué se diferencia de pausar</string>
     <string name="help_freezing_text">Una app suspendida está completamente desactivada: no puede ejecutarse, no puede mostrar notificaciones y desaparece de la pantalla de inicio hasta que la reanudes. Sus datos se conservan.\n\nUna app en pausa mantiene su icono, pero no se puede abrir y no avisa de nada.\n\nSuspender es la forma más fuerte que hay en Android de impedir que una app te rastree o gaste batería en segundo plano.</string>
-    <string name="help_cloning">Clonar apps</string>
+    <string name="help_cloning">Copiar apps</string>
     <string name="help_cloning_desc">Poner una app en el perfil de trabajo</string>
-    <string name="help_cloning_text">Clonar pone una segunda copia independiente de una app en el perfil de trabajo. Las dos copias son la misma app guardada una sola vez, pero cada una tiene sus propios datos y puede iniciar sesión con otra cuenta.\n\nEn los teléfonos cuyo instalador se niega (algunos Honor y Huawei), activa \"Copiar apps con Shizuku\" en Ajustes.</string>
+    <string name="help_cloning_text">Copiar una app pone una segunda copia independiente de ella en el perfil de trabajo. Las dos copias son la misma app guardada una sola vez, pero cada una tiene sus propios datos y puede iniciar sesión con otra cuenta.\n\nEn los teléfonos cuyo instalador se niega (algunos Honor y Huawei), activa \"Copiar apps con Shizuku\" en Ajustes.</string>
     <string name="help_guides">Guías</string>
     <string name="help_keyboard">Un teclado en el perfil de trabajo</string>
     <string name="help_keyboard_desc">Las apps de trabajo usan su propia lista de teclados</string>
-    <string name="help_keyboard_text">Clona la app de teclado en el perfil de trabajo y luego ve a Ajustes, Sistema, Idiomas e introducción de texto, Perfil de trabajo, Teclado de trabajo: actívalo y elígelo en una app de trabajo. Con Shizuku, el asistente de teclado de la página Gestionar de una app de teclado lo hace por ti.</string>
+    <string name="help_keyboard_text">Copia la app de teclado al perfil de trabajo y luego ve a Ajustes, Sistema, Idiomas e introducción de texto, Perfil de trabajo, Teclado de trabajo: actívalo y elígelo en una app de trabajo. Con Shizuku, el asistente de teclado de la página Gestionar de una app de teclado lo hace por ti.</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">Qué es y por qué algunas funciones lo necesitan</string>
-    <string name="help_shizuku_text">Shizuku es una app gratuita que permite a otras apps ejecutar algunos comandos del sistema con tu permiso, sin root. Shelter lo usa para clonar apps sin el instalador del sistema, para instalar archivos APK en el perfil de trabajo, para darse a sí mismo accesos dentro del perfil de trabajo y para desactivar apps personales.\n\nSin root, Shizuku se inicia mediante la depuración inalámbrica, que necesita Wi-Fi, y hay que volver a iniciarlo después de cada reinicio.</string>
+    <string name="help_shizuku_text">Shizuku es una app gratuita que permite a otras apps ejecutar algunos comandos del sistema con tu permiso, sin root. Shelter lo usa para copiar apps sin el instalador del sistema, para instalar archivos APK en el perfil de trabajo, para darse a sí mismo accesos dentro del perfil de trabajo y para desactivar apps personales.\n\nSin root, Shizuku se inicia mediante la depuración inalámbrica, que necesita Wi-Fi, y hay que volver a iniciarlo después de cada reinicio.</string>
     <string name="help_screenshots">Capturas y archivos entre los perfiles</string>
     <string name="help_screenshots_desc">Sincronizar, compartir, Pasarela de archivos</string>
     <string name="help_screenshots_text">• \"Copiar capturas del trabajo\" pone las capturas de pantalla de las apps de trabajo en tu galería y en tu portapapeles.\n• \"Enviar al perfil de trabajo / personal\" aparece en todos los menús de compartir.\n• La Pasarela de archivos muestra los archivos de cada perfil en la app Archivos del otro.\n• Archivos (pestaña Plus) añade la sincronización de carpetas, mover carpetas y las apps de trabajo en el menú de compartir.</string>
     <string name="help_switching">Si vienes del Shelter original</string>
     <string name="help_switching_desc">Cámbiate y conserva tus apps y datos</string>
-    <string name="help_switching_text">El Shelter original y Shelter Plus están firmados con claves distintas, así que Android no puede actualizar uno al otro, y un perfil de trabajo pertenece a la app que lo creó.\n\n1. En el Shelter original, exporta la lista de tus apps de trabajo si tiene esa opción, o apúntalas; copia fuera del perfil de trabajo los archivos que necesites.\n2. Elimina el perfil de trabajo (Ajustes, Cuentas, Perfil de trabajo, Eliminar).\n3. Desinstala el Shelter original e instala Shelter Plus.\n4. Configura Shelter Plus y luego, en la pestaña Plus, Apps, \"Reconstruir el perfil de trabajo desde una lista\" clona todo lo de tu lista de una vez.\n\nNinguna app puede mover sin root los datos de las antiguas apps de trabajo (chats, sesiones iniciadas); vuelve a iniciar sesión o usa la copia de seguridad de cada app.</string>
+    <string name="help_switching_text">El Shelter original y Shelter Plus están firmados con claves distintas, así que Android no puede actualizar uno al otro, y un perfil de trabajo pertenece a la app que lo creó.\n\n1. En el Shelter original, exporta la lista de tus apps de trabajo si tiene esa opción, o apúntalas; copia fuera del perfil de trabajo los archivos que necesites.\n2. Elimina el perfil de trabajo (Ajustes, Cuentas, Perfil de trabajo, Eliminar).\n3. Desinstala el Shelter original e instala Shelter Plus.\n4. Configura Shelter Plus y luego, en la pestaña Plus, Apps, \"Reconstruir el perfil de trabajo desde una lista\" copia todas las apps de tu lista de una vez.\n\nNinguna app puede mover sin root los datos de las antiguas apps de trabajo (chats, sesiones iniciadas); vuelve a iniciar sesión o usa la copia de seguridad de cada app.</string>
     <string name="help_limits">Lo que Android no permite</string>
     <string name="help_limits_desc">Lo que Shelter no puede hacer, y por qué</string>
     <string name="help_limits_text">• Más de un perfil de trabajo: Android permite uno. Los modos son lo más parecido.\n• SMS en el perfil de trabajo: nunca, en Android 11 y posteriores. Usa el reenvío de códigos.\n• Mover una app junto con sus datos entre perfiles: necesita root.\n• Tarjetas SD y memorias USB dentro del perfil de trabajo: no en un teléfono que es tuyo.\n• Pausar todo el perfil como el interruptor de trabajo del sistema: en su lugar se ofrece suspenderlo todo.\n• Bloquear los SMS o la transferencia de archivos por USB para las apps de trabajo: solo en teléfonos de empresa.</string>
@@ -733,7 +740,7 @@
     <string name="help_tips_all">Leer todos los consejos</string>
     <string-array name="plus_tips">
         <item>Desliza una app de trabajo a la izquierda para suspenderla y a la derecha para abrirla.</item>
-        <item>Mantén pulsadas las apps para seleccionar varias y suspenderlas, clonarlas o agruparlas a la vez.</item>
+        <item>Mantén pulsadas las apps para seleccionar varias y suspenderlas, copiarlas o agruparlas a la vez.</item>
         <item>Un modo cambia grupos enteros de apps: prueba Trabajo entre semana y Fin de semana los sábados.</item>
         <item>Añade a Apps no fiables una app que necesitas pero de la que no te fías: pierde la cámara, el micrófono y la ubicación, y su internet en segundo plano.</item>
         <item>Activa \"Copiar códigos de verificación\" para verificar un segundo WhatsApp en el perfil de trabajo.</item>
@@ -939,7 +946,7 @@
     <string name="netplus_soft_cutoff_desc">Así, a las apps sin conexión solo se les impide consultar nombres, lo que es un bloqueo más débil: aún pueden llegar a servidores por una dirección fija, por su propio DNS cifrado, por un nombre que una app de trabajo consultó poco antes o por una conexión que ya estaba abierta.</string>
     <!-- Simple view (87) -->
     <string name="look_simple">Vista simple</string>
-    <string name="look_simple_desc">La pestaña Plus muestra solo las funciones del día a día. Todo lo demás sigue en su sitio y vuelve cuando desactivas esto.</string>
+    <string name="look_simple_desc">Las listas de apps muestran solo los nombres, y los grupos de la pestaña Plus empiezan plegados. No se quita nada: desactívalo para volver a verlo todo.</string>
     <string name="hub_show_all">Mostrar todas las funciones</string>
     <string name="hub_show_all_desc">La vista simple está activada. Toca para verlo todo.</string>
     <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->

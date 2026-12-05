@@ -104,11 +104,11 @@
     <string name="work_profile_not_found">找不到工作資料夾。請重新啟動應用程式，以重新建立工作資料夾。</string>
     <string name="work_profile_provision_failed">無法建立工作資料夾。你可以重新啟動 Shelter 再試一次。</string>
     <string name="work_mode_disabled">你似乎在啟動 Shelter 時關閉了工作模式。如果現在已經開啟，請再次啟動 Shelter。</string>
-    <string name="clone_success">已成功克隆應用程式「%s」</string>
+    <string name="clone_success">已成功複製應用程式「%s」</string>
     <string name="uninstall_success">已成功解除安裝應用程式「%s」</string>
     <string name="freeze_success">已成功凍結應用程式「%s」</string>
     <string name="unfreeze_success">已成功解凍應用程式「%s」</string>
-    <string name="clone_fail_system_app">無法將系統應用程式克隆到 Shelter 無權管理的資料夾中。</string>
+    <string name="clone_fail_system_app">無法將系統應用程式複製到 Shelter 無權管理的資料夾中。</string>
     <string name="uninstall_fail_system_app">無法在 Shelter 無權管理的資料夾中解除安裝系統應用程式。</string>
     <string name="unsupported_launcher">無法在你的啟動器上新增捷徑。如需更多資訊，請聯絡開發人員。</string>
     <string name="app_context_menu_title">要對「%s」做什麼</string>
@@ -120,17 +120,17 @@
     <string name="request_system_alert">檔案穿梭需要<b>顯示在其他應用程式上層</b>權限才能正常運作。按下「確定」後，請在出現的對話方塊中為<b>兩個</b> Shelter 應用程式（個人 / 工作）都開啟這項權限。這項權限用於在背景啟動檔案穿梭服務。</string>
 
     <!-- MIUI -->
-    <string name="miui_cannot_clone">目前無法在 MIUI 上將非系統應用程式克隆到另一個資料夾。請先將系統的應用程式商店（例如 <b>Play Store</b>）克隆到另一個資料夾，再從那裡安裝應用程式。</string>
+    <string name="miui_cannot_clone">目前無法在 MIUI 上將非系統應用程式複製到另一個資料夾。請先將系統的應用程式商店（例如 <b>Play Store</b>）複製到另一個資料夾，再從那裡安裝應用程式。</string>
     <string name="continue_anyway">仍要繼續</string>
 
     <!-- Formats -->
     <string name="settings_shizuku_clone">使用 Shizuku 複製應用程式</string>
-    <string name="settings_shizuku_clone_desc">透過 Shizuku 讓已安裝的應用程式在另一個資料夾中可用，藉此完成克隆，不需要系統安裝程式。如果你的系統安裝程式在工作資料夾中不斷要求確認或輸入密碼，卻始終無法完成（例如 Honor MagicOS），請使用這個選項。需要 Shizuku 正在執行，並會允許 ADB / Shizuku 存取工作資料夾。</string>
+    <string name="settings_shizuku_clone_desc">透過 Shizuku 讓已安裝的應用程式在另一個資料夾中可用，藉此完成複製，不需要系統安裝程式。如果你的系統安裝程式在工作資料夾中不斷要求確認或輸入密碼，卻始終無法完成（例如 Honor MagicOS），請使用這個選項。需要 Shizuku 正在執行，並會允許 ADB / Shizuku 存取工作資料夾。</string>
     <string name="shizuku_not_running">Shelter 無法連線到 Shizuku。請先啟動 Shizuku。如果它已經在執行，表示它是在 Shelter 之後才啟動的：請重新啟動 Shelter 以連線到它。你也可以改用系統安裝程式。</string>
     <string name="shizuku_restart_shelter">重新啟動 Shelter</string>
     <string name="shizuku_permission_denied">Shelter 未獲准使用 Shizuku。</string>
-    <string name="shizuku_cloning">正在透過 Shizuku 克隆「%s」…</string>
-    <string name="shizuku_clone_failed">透過 Shizuku 克隆失敗：\n\n%s</string>
+    <string name="shizuku_cloning">正在透過 Shizuku 複製「%s」…</string>
+    <string name="shizuku_clone_failed">透過 Shizuku 複製應用程式失敗：\n\n%s</string>
     <string name="shizuku_use_system_installer">使用系統安裝程式</string>
     <string name="install_failed">操作失敗：%s</string>
     <string name="settings_screenshot_sync">複製工作螢幕截圖</string>
@@ -197,11 +197,11 @@
     <string name="policy_block_add_accounts">禁止新增帳號</string>
     <string name="policy_block_add_accounts_desc">無法在工作資料夾中新增或移除任何帳號</string>
     <string name="policy_block_install_apps">禁止安裝應用程式</string>
-    <string name="policy_block_install_apps_desc">在你關閉這個選項之前，無法在工作資料夾中安裝或克隆任何應用程式</string>
+    <string name="policy_block_install_apps_desc">在你關閉這個選項之前，無法將任何應用程式安裝或複製到工作資料夾</string>
     <string name="policy_block_uninstall_apps">禁止解除安裝應用程式</string>
     <string name="policy_block_uninstall_apps_desc">在你關閉這個選項之前，無法從工作資料夾中移除任何應用程式</string>
     <string name="policy_block_unknown_sources">禁止從應用程式商店以外安裝</string>
-    <string name="policy_block_unknown_sources_desc">這也會封鎖透過系統安裝程式克隆。透過 Shizuku 克隆仍然可以。</string>
+    <string name="policy_block_unknown_sources_desc">這也會封鎖透過系統安裝程式複製應用程式。透過 Shizuku 複製仍然可以。</string>
     <string name="policy_backup_service">工作資料夾的 Android 備份</string>
     <string name="policy_backup_service_desc">在這類資料夾中，Android 預設會關閉備份。開啟後是否真的會備份內容，取決於你手機的備份服務。</string>
     <string name="policy_backup_service_desc_short">允許 Android 備份工作應用程式（如果你的手機支援）</string>
@@ -230,7 +230,7 @@
     <string name="network_always_on_vpn_off">關閉</string>
     <string name="network_always_on_vpn_on">%s</string>
     <string name="network_always_on_vpn_on_lockdown">%s，未連線時不允許任何流量</string>
-    <string name="network_no_vpn_apps">工作資料夾中沒有 VPN 應用程式。工作資料夾有自己的 VPN，與個人資料夾的 VPN 各自獨立。請先將你的 VPN 應用程式克隆到工作資料夾中。</string>
+    <string name="network_no_vpn_apps">工作資料夾中沒有 VPN 應用程式。工作資料夾有自己的 VPN，與個人資料夾的 VPN 各自獨立。請先將你的 VPN 應用程式複製到工作資料夾中。</string>
     <string name="network_vpn_lockdown_question">在這個 VPN 未連線時，封鎖工作應用程式的所有流量嗎？</string>
     <string name="network_vpn_lockdown_yes">未連線 VPN 時封鎖</string>
     <string name="network_vpn_lockdown_no">未連線 VPN 時允許</string>
@@ -330,7 +330,7 @@
     <string name="unsuspend_app">繼續</string>
     <string name="manage_app">管理…</string>
     <string name="move_to_work_profile">移至工作資料夾</string>
-    <string name="move_to_work_profile_desc">「%s」會被克隆到工作資料夾中，接著 Android 會詢問是否從個人資料夾中解除安裝它。\n\n只有應用程式本身會被移動，資料無法移動：工作資料夾中的副本會從零開始，個人副本的資料會在解除安裝時被刪除。</string>
+    <string name="move_to_work_profile_desc">「%s」會被複製到工作資料夾中，接著 Android 會詢問是否從個人資料夾中解除安裝它。\n\n只有應用程式本身會被移動，資料無法移動：工作資料夾中的副本會從零開始，個人副本的資料會在解除安裝時被刪除。</string>
     <string name="next_steps_title">「%s」已在工作資料夾中</string>
     <string name="next_step_shortcut">在主畫面上新增捷徑</string>
     <string name="next_step_manage">檢查它的權限和設定</string>
@@ -563,7 +563,7 @@
     <string name="dashboard_sync_off">螢幕截圖同步：關閉。</string>
     <string name="tools_whats_new">這個版本的新功能</string>
     <string name="tools_whats_new_desc">這個版本有哪些變更</string>
-    <string name="whats_new_text">Shelter Plus 2.1 的新功能\n\n介面更簡潔\n\n• 「Plus」分頁用大卡片顯示你每天常用的功能，其餘功能收在可收合的群組裡。\n• 每個頁面最上方都有一張卡片，說明這個頁面的用途和目前狀態。\n• 長頁面會收合：先顯示主要設定，其餘內容放在「本頁其他內容」。你可以在「外觀與體驗」中關閉。\n• 全新的應用程式圖示\n\n開始使用時的歡迎畫面\n\n• 設定完成後，Shelter Plus 會問你想做什麼：第二個帳號、不信任的應用程式、兒童、工作、隱私，或只是隨便看看。接著你會得到一份簡短的步驟清單。\n• 已經設定好了？可以在「設定指南」中選擇目標。\n\n「Plus」分頁的新內容\n\n• 鎖定與暫停：更快鎖定工作應用程式，或暫停它們\n• 緊急狀況：手機在別人手上時使用\n• 誰能窺看：找出能偷看你應用程式的應用程式\n• 生活小幫手：家庭、聯絡人和零工的小幫手\n• 進階工具：捷徑、資料夾和應用程式設定\n• 設定指南：依你的需求提供步驟\n• 應用程式維護（在「應用程式」中）：讓工作應用程式保持最新、整齊又省電\n\n此外\n\n• 每項功能都可以由 MacroDroid 等自動化應用程式操作。\n• 這一切還支援另外 12 種語言\n• 許多修正，名稱更清楚，用字更簡單\n\nShelter Plus 是 Essam 修正了 Honor / MagicOS 問題的 Shelter。</string>
+    <string name="whats_new_text">Shelter Plus 2.1 的新功能\n\n介面更簡潔\n\n• 「Plus」分頁用大卡片顯示你每天常用的功能，其餘功能收在可收合的群組裡。\n• 每個頁面最上方都有一張卡片，說明這個頁面的用途和目前狀態。\n• 長頁面會收合：先顯示主要設定，其餘內容放在「本頁其他內容」。你可以在「外觀與體驗」中關閉。\n• 全新的應用程式圖示\n\n開始使用時的歡迎畫面\n\n• 設定完成後，Shelter Plus 會問你想做什麼：第二個帳號、不信任的應用程式、兒童、工作、隱私，或只是隨便看看。接著你會得到一份簡短的步驟清單。\n• 已經設定好了？可以在「設定指南」中選擇目標。\n\n「Plus」分頁的新內容\n\n• 鎖定與暫停：更快鎖定工作應用程式，或暫停它們\n• 緊急狀況：手機在別人手上時使用\n• 誰能窺看：找出能偷看你應用程式的應用程式\n• 生活小幫手：家庭、聯絡人和零工的小幫手\n• 進階工具：捷徑、資料夾和應用程式設定\n• 設定指南：依你的需求提供步驟\n• 應用程式維護（在「應用程式」中）：讓工作應用程式保持最新、整齊又省電\n\n此外\n\n• 每項功能都可以由 MacroDroid 等自動化應用程式操作。\n• 新頁面也已翻譯成 12 種語言\n• 許多修正，名稱更清楚，用字更簡單\n\nShelter Plus 是 Essam 修正了 Honor / MagicOS 問題的 Shelter。</string>
     <string name="tools_category_backup">備份</string>
     <string name="tools_export">匯出 Shelter 的設定</string>
     <string name="tools_export_desc">「自動凍結」清單、群組、開關、限制、自動化和同步選項，儲存為一個檔案。不含應用程式和應用程式資料。</string>
@@ -642,7 +642,7 @@
     <string name="panic_confirm">這會立即刪除工作資料夾及其中的一切：應用程式、應用程式資料、相片和檔案。這項操作無法復原。</string>
     <string name="setup_check_title">Shelter 在這支手機上發現：</string>
     <string name="setup_check_no_feature">- 手機的軟體完全不包含工作資料夾功能。任何應用程式都無法新增。</string>
-    <string name="setup_check_other_profile">- 已經有另一個資料夾：工作資料夾、手機製造商的應用程式分身（「應用程式分身」、「雙開應用程式」）或私人空間。Android 只允許一個工作資料夾，而有些手機不允許它與自家的應用程式分身並存。請移除那個資料夾或關閉應用程式分身，然後再試一次。</string>
+    <string name="setup_check_other_profile">- 已經有另一個資料夾：工作資料夾、手機製造商的應用程式分身（「應用程式分身」、「雙開應用程式」）或私人空間。Android 只允許一個工作資料夾，而有些手機不允許它與自家的應用程式分身並存。請移除那個資料夾或關閉手機內建的應用程式分身，然後再試一次。</string>
     <string name="setup_check_secondary_user">- 你是以這支手機的其他使用者身分登入。只有主要使用者才能新增工作資料夾。</string>
     <string name="setup_check_refused">- Android 拒絕在此建立工作資料夾，且沒有說明原因。可能是裝置管理應用程式或手機製造商關閉了這項功能。</string>
     <string name="setup_check_nothing">- 沒有發現能解釋原因的情況。可能是設定被取消了，或手機本身的設定畫面發生錯誤。</string>
@@ -651,7 +651,7 @@
     <string name="vpn_helper_pick">你的 VPN 應用程式</string>
     <string name="vpn_helper_already">（已在工作資料夾中）</string>
     <string name="vpn_helper_none">你的個人資料夾中沒有安裝 VPN 應用程式。請先在那裡安裝一個，或直接安裝到工作資料夾中。</string>
-    <string name="vpn_helper_clone_failed">無法克隆「%s」。請在「個人」分頁中克隆它，然後再回到這裡。</string>
+    <string name="vpn_helper_clone_failed">無法將「%s」複製到工作資料夾。請在「個人」分頁中複製它，然後再回到這裡。</string>
     <string name="vpn_helper_next">「%1$s」已在工作資料夾中。還剩兩個步驟：\n\n1. 在那裡開啟它一次，登入並連線。它是一個獨立的副本，有自己的設定。\n\n2. 將它設為永久連線的 VPN，讓 Android 自動啟動它，工作應用程式也就永遠不會在沒有它的情況下執行。</string>
     <string name="vpn_helper_open">開啟</string>
     <string name="vpn_helper_always_on">設為永久連線</string>

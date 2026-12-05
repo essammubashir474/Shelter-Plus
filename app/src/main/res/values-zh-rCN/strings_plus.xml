@@ -57,7 +57,7 @@
     <!-- Shared -->
     <string name="plus_none_chosen">暂未选择</string>
     <string name="plus_and_more">以及另外 %1$d 个</string>
-    <string name="plus_no_work_apps">工作资料中还没有应用。请先从「个人」标签页克隆一些应用。</string>
+    <string name="plus_no_work_apps">工作资料中还没有应用。请先从「个人」标签页复制一些应用。</string>
     <string name="plus_work_unreachable">Shelter 暂时无法连接工作资料。请返回后重新打开此页面。</string>
     <string name="work_profile_reconnecting">正在重新连接工作资料。连接后会重新打开这个页面。</string>
     <string name="plus_minutes_short">%1$d 分钟</string>
@@ -181,7 +181,7 @@
     <string name="quarantine_notifications">禁用通知</string>
     <string name="quarantine_switches_note">相机和位置信息有各自的开关，位于「工作资料设置 → 隐私与限制」。</string>
     <string name="quarantine_strict">新应用严格起步</string>
-    <string name="quarantine_strict_desc">从现在起安装或克隆到工作资料中的应用，一开始就会被拒绝相机、麦克风、位置信息和通讯录权限。之后你可以逐个允许。</string>
+    <string name="quarantine_strict_desc">从现在起安装或复制到工作资料中的应用，一开始就会被拒绝相机、麦克风、位置信息和通讯录权限。之后你可以逐个允许。</string>
     <string name="quarantine_lockdown">电话</string>
     <string name="policy_block_outgoing_calls">阻止工作应用拨打电话</string>
     <string name="policy_block_outgoing_calls_desc">工作应用无法发起电话呼叫</string>
@@ -332,7 +332,7 @@
     <string name="stats_focus_minutes">专注时段分钟数</string>
     <string name="stats_focus_sessions">专注时段</string>
     <string name="stats_mode_switches">模式切换</string>
-    <string name="stats_clones">克隆的应用</string>
+    <string name="stats_clones">复制的应用</string>
     <string name="stats_limits">达到每日限额</string>
     <string name="stats_quarantined">已隔离的不信任应用</string>
     <string name="stats_files">跨资料发送的文件</string>
@@ -356,7 +356,7 @@
     <string name="ach_shapeshifter">百变达人</string>
     <string name="ach_shapeshifter_desc">切换模式 10 次</string>
     <string name="ach_collector">收藏家</string>
-    <string name="ach_collector_desc">克隆 5 个应用</string>
+    <string name="ach_collector_desc">复制 5 个应用</string>
     <string name="ach_quarantine">守门人</string>
     <string name="ach_quarantine_desc">隔离一个不信任的应用</string>
     <string name="ach_limit">今天就到这儿</string>
@@ -390,18 +390,18 @@
     <!-- Cloning from Plus pages -->
     <string name="clone_sms_title">需要短信？</string>
     <string name="clone_sms_desc">%1$s 可以读取短信。Android 绝不允许工作资料中的应用读取短信，所以短信验证码在那里不会自动填入。开启「工作应用验证码」（双开账号）来手动复制验证码，或者把银行和支付应用留在个人资料中。</string>
-    <string name="clone_sms_anyway">仍然克隆</string>
+    <string name="clone_sms_anyway">仍然复制</string>
     <plurals name="clone_done">
         <item quantity="other">%1$d 个应用已在工作资料中。</item>
     </plurals>
-    <string name="clone_some_failed">未克隆</string>
+    <string name="clone_some_failed">未复制</string>
 
     <!-- Two accounts -->
     <string name="dual_intro">工作资料是一个独立的第二空间，每个应用在里面都有自己的副本。这个副本可以登录另一个账号：第二个 WhatsApp 号码、工作用的 Instagram、第二个游戏账号、第二个司机账号。</string>
     <string name="dual_whatsapp">第二个 WhatsApp</string>
     <string name="dual_whatsapp_missing">请先在个人资料中安装 WhatsApp 或 WhatsApp Business</string>
     <string name="dual_step_clone">1. 将 %1$s 放入工作资料</string>
-    <string name="dual_step_clone_desc">点按即可克隆。你个人的 WhatsApp 不受影响。</string>
+    <string name="dual_step_clone_desc">点按即可把它复制过去。你个人的 WhatsApp 不受影响。</string>
     <string name="dual_step_done">1. %1$s 已在工作资料中</string>
     <string name="dual_step_done_desc">从「工作」标签页或带工作标志的图标打开它。</string>
     <string name="dual_step_verify">2. 验证第二个号码</string>
@@ -424,7 +424,7 @@
     <string name="dual_set_none_all">你的手机上还没有这些组合中的任何应用。</string>
     <string name="dual_set_all_there">你的这些应用都已在工作资料中</string>
     <string name="dual_set_offer">可添加：%1$s</string>
-    <string name="dual_clone_chosen">克隆</string>
+    <string name="dual_clone_chosen">复制应用</string>
     <string name="dual_labels">区分两个副本</string>
     <string name="dual_labels_status">第二个副本的名称和快捷方式</string>
     <string name="dual_label_add">给工作副本起个名字</string>
@@ -563,10 +563,10 @@
     <string name="apps_new_dialog_show">看看</string>
     <string name="apps_rebuild">根据列表重建工作资料</string>
     <string name="apps_rebuild_file">选择应用列表</string>
-    <string name="apps_rebuild_file_desc">Shelter 导出的列表（概览、备份与帮助）、Shelter Plus Switcher 应用保存的列表（用于从原版 Shelter 迁移），或任何包含包名的文本。列表中已安装在个人资料中的应用都会被克隆。</string>
+    <string name="apps_rebuild_file_desc">Shelter 导出的列表（概览、备份与帮助）、Shelter Plus Switcher 应用保存的列表（用于从原版 Shelter 迁移），或任何包含包名的文本。列表中已安装在个人资料中的应用都会被复制到工作资料。</string>
     <string name="apps_rebuild_nothing">列表中的所有应用都已在工作资料中。</string>
     <string name="apps_rebuild_missing">以下应用在列表中，但没有安装在你的个人资料中。请先安装它们（或直接安装到工作资料中）：</string>
-    <string name="apps_rebuild_continue">克隆其余应用</string>
+    <string name="apps_rebuild_continue">复制其余应用</string>
     <string name="apps_defaults">工作资料中的默认应用</string>
     <string name="apps_default_browser">打开工作应用中链接的浏览器</string>
     <string name="apps_default_mail">邮件应用</string>
@@ -575,7 +575,7 @@
     <string name="apps_default_none">工作资料中还没有这类应用。</string>
     <string name="apps_stores">工作资料中的应用商店</string>
     <string name="apps_store_there">已在工作资料中</string>
-    <string name="apps_store_clone">已安装在个人资料中：点按即可克隆</string>
+    <string name="apps_store_clone">已安装在个人资料中：点按即可复制到工作资料</string>
     <string name="apps_store_get">未安装：点按即可在工作资料的浏览器中打开它的网站</string>
     <string name="apps_install">安装</string>
     <string name="apps_from_link">从链接安装</string>
@@ -663,6 +663,13 @@
     <string name="health_codes_desc">Shelter 需要通知使用权才能找到登录验证码。</string>
     <string name="health_battery">在后台运行</string>
     <string name="health_battery_desc">否则 Android 可能会停止 Shelter，自动化也会延迟执行。</string>
+    <string name="health_restart_ok">无需重启。</string>
+    <string name="health_usage_ok">已允许，用于离开后冻结、限额、不信任的应用和统计。</string>
+    <string name="health_listener_ok">已允许，用于你正在使用的手表提醒和静音应用。</string>
+    <string name="health_link_ok">已连接，手表提醒会持续送达。</string>
+    <string name="health_notifications_ok">已允许，用于验证码、手表提醒、更新和报告。</string>
+    <string name="health_codes_ok">已允许，Shelter 可以找到登录验证码。</string>
+    <string name="health_battery_ok">已允许，Shelter 会持续运行，自动化也会准时执行。</string>
     <string name="health_errors">最近一天的错误</string>
     <string name="health_errors_none">无。</string>
     <plurals name="health_errors_some">
@@ -684,22 +691,22 @@
     <string name="help_freezing">冻结有什么用</string>
     <string name="help_freezing_desc">以及它和暂停有什么不同</string>
     <string name="help_freezing_text">被冻结的应用会被彻底关闭：它无法运行、无法显示通知，并会从主屏幕上消失，直到你解冻它。它的数据会保留。\n\n被暂停的应用会保留图标，但无法打开，也不会发出任何通知。\n\n在 Android 上，冻结是阻止应用在后台跟踪你或耗电的最强手段。</string>
-    <string name="help_cloning">克隆应用</string>
+    <string name="help_cloning">复制应用</string>
     <string name="help_cloning_desc">把应用放入工作资料</string>
-    <string name="help_cloning_text">克隆会在工作资料中放入一个应用的第二个独立副本。两个副本是同一个应用，只占一份存储空间，但各自拥有自己的数据，可以登录不同的账号。\n\n在安装程序拒绝安装的手机上（部分荣耀和华为手机），请在设置中开启「使用 Shizuku 复制应用」。</string>
+    <string name="help_cloning_text">复制应用会在工作资料中放入它的第二个独立副本。两个副本是同一个应用，只占一份存储空间，但各自拥有自己的数据，可以登录不同的账号。\n\n在安装程序拒绝安装的手机上（部分荣耀和华为手机），请在设置中开启「使用 Shizuku 复制应用」。</string>
     <string name="help_guides">指南</string>
     <string name="help_keyboard">工作资料中的键盘</string>
     <string name="help_keyboard_desc">工作应用使用自己的键盘列表</string>
-    <string name="help_keyboard_text">把键盘应用克隆到工作资料中，然后前往「设置 → 系统 → 语言和输入法 → 工作资料 → 工作键盘」：开启它，并在工作应用中选用它。如果有 Shizuku，键盘应用管理页面上的键盘助手可以帮你完成这些。</string>
+    <string name="help_keyboard_text">把键盘应用复制到工作资料中，然后前往「设置 → 系统 → 语言和输入法 → 工作资料 → 工作键盘」：开启它，并在工作应用中选用它。如果有 Shizuku，键盘应用管理页面上的键盘助手可以帮你完成这些。</string>
     <string name="help_shizuku">Shizuku</string>
     <string name="help_shizuku_desc">它是什么，以及为什么有些功能需要它</string>
-    <string name="help_shizuku_text">Shizuku 是一款免费应用，可以在你的允许下让其他应用执行少量系统命令，无需 root。Shelter 用它来绕过系统安装程序克隆应用、把 APK 文件安装到工作资料中、在工作资料中为自己授予各种访问权限，以及关闭个人应用。\n\n没有 root 时，Shizuku 需要通过无线调试启动，而无线调试需要 Wi-Fi，并且每次重启后都要重新启动。</string>
+    <string name="help_shizuku_text">Shizuku 是一款免费应用，可以在你的允许下让其他应用执行少量系统命令，无需 root。Shelter 用它来绕过系统安装程序复制应用、把 APK 文件安装到工作资料中、在工作资料中为自己授予各种访问权限，以及关闭个人应用。\n\n没有 root 时，Shizuku 需要通过无线调试启动，而无线调试需要 Wi-Fi，并且每次重启后都要重新启动。</string>
     <string name="help_screenshots">两个资料之间的截图和文件</string>
     <string name="help_screenshots_desc">同步、分享、文件穿梭</string>
     <string name="help_screenshots_text">• 「复制工作截图」会把工作应用的截图复制到你的相册和剪贴板。\n• 「发送到工作资料 / 个人资料」会出现在每个分享菜单中。\n• 文件穿梭会在每个资料的「文件」应用中显示另一个资料的文件。\n• 「文件」（Plus 标签页）新增了文件夹同步、移动文件夹，以及分享菜单中的工作应用。</string>
     <string name="help_switching">从原版 Shelter 迁移</string>
     <string name="help_switching_desc">迁移过来，并保留你的应用和数据</string>
-    <string name="help_switching_text">原版 Shelter 和 Shelter Plus 使用不同的密钥签名，因此 Android 无法把其中一个更新成另一个，而且工作资料属于创建它的应用。\n\n1. 在原版 Shelter 中导出工作应用列表（如果它有这个功能），或者把它们记下来；把需要的文件从工作资料中复制出来。\n2. 删除工作资料（设置 → 账号 → 工作资料 → 移除）。\n3. 卸载原版 Shelter，安装 Shelter Plus。\n4. 设置好 Shelter Plus，然后打开 Plus 标签页 →「应用」→「根据列表重建工作资料」，一次性克隆列表中的所有应用。\n\n旧工作应用中的数据（聊天记录、登录状态）在没有 root 的情况下，任何应用都无法迁移；请重新登录，或使用各个应用自带的备份功能。</string>
+    <string name="help_switching_text">原版 Shelter 和 Shelter Plus 使用不同的密钥签名，因此 Android 无法把其中一个更新成另一个，而且工作资料属于创建它的应用。\n\n1. 在原版 Shelter 中导出工作应用列表（如果它有这个功能），或者把它们记下来；把需要的文件从工作资料中复制出来。\n2. 删除工作资料（设置 → 账号 → 工作资料 → 移除）。\n3. 卸载原版 Shelter，安装 Shelter Plus。\n4. 设置好 Shelter Plus，然后打开 Plus 标签页 →「应用」→「根据列表重建工作资料」，一次性复制列表中的所有应用。\n\n旧工作应用中的数据（聊天记录、登录状态）在没有 root 的情况下，任何应用都无法迁移；请重新登录，或使用各个应用自带的备份功能。</string>
     <string name="help_limits">Android 不允许的事</string>
     <string name="help_limits_desc">Shelter 做不到的事情，以及原因</string>
     <string name="help_limits_text">• 多个工作资料：Android 只允许一个。模式是最接近的替代方案。\n• 工作资料中的短信：在 Android 11 及更高版本上绝对不行。请使用验证码转发。\n• 把应用连同数据一起在两个资料之间移动：需要 root。\n• 在工作资料中使用 SD 卡和 U 盘：个人拥有的手机不支持。\n• 像系统的工作开关那样暂停整个资料：改为提供冻结全部应用。\n• 为工作应用阻止短信或 USB 文件传输：仅限公司所有的手机。</string>
@@ -709,7 +716,7 @@
     <string name="help_tips_all">阅读所有提示</string>
     <string-array name="plus_tips">
         <item>向左滑动工作应用可将其冻结，向右滑动可将其打开。</item>
-        <item>长按应用可以多选，然后一次性冻结、克隆或分组。</item>
+        <item>长按应用可以多选，然后一次性冻结、复制或分组。</item>
         <item>模式可以切换一整组应用：试试工作日用「工作」，周六用「周末」。</item>
         <item>把必须安装但不信任的应用加入「不信任的应用」：它会失去相机、麦克风和位置信息权限，以及后台网络。</item>
         <item>开启「复制验证码」，就能在工作资料中验证第二个 WhatsApp。</item>
@@ -911,7 +918,7 @@
     <string name="netplus_soft_cutoff">应用断网时继续过滤</string>
     <string name="netplus_soft_cutoff_desc">这样一来，断网的应用只是无法解析域名，拦截效果较弱：它们仍可通过固定地址、自带的加密 DNS、某个工作应用不久前刚解析过的域名，或已经建立的连接访问服务器。</string>
     <string name="look_simple">简洁视图</string>
-    <string name="look_simple_desc">Plus 标签页只显示日常功能。其他功能都留在原处，关闭此选项后就会重新显示。</string>
+    <string name="look_simple_desc">应用列表只显示名称，Plus 标签页上的分组默认折叠。不会移除任何内容：关闭此选项即可重新看到全部内容。</string>
     <string name="hub_show_all">显示全部功能</string>
     <string name="hub_show_all_desc">简洁视图已开启。点按即可查看全部内容。</string>
     <string name="api_events">告诉自动化应用发生了什么</string>
