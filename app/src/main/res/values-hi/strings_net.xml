@@ -143,7 +143,7 @@
     <string name="netx_exc_needs_lockdown">छूट सिर्फ़ लॉकडाउन चालू होने पर काम करती है। साथ में lockdown=true भी भेजें।</string>
 
     <!-- Android का नेटवर्क लॉग -->
-    <string name="netx_activity">VPN के साथ चलने वाला नेटवर्क लॉग</string>
+    <string name="netx_activity">नेटवर्क लॉग (आपके VPN के साथ)</string>
     <string name="netx_activity_on">रिकॉर्ड करें कि वर्क ऐप किन सर्वर से जुड़ते हैं</string>
     <string name="netx_activity_on_desc">ढूंढे गए नामों और जुड़े गए सर्वर का Android का अपना लॉग। इसे VPN नहीं चाहिए, इसलिए आपका VPN ऐप बना रह सकता है।</string>
     <string name="netx_activity_confirm">Android हर वह नाम रिकॉर्ड करेगा जो कोई वर्क ऐप ढूंढता है और हर वह सर्वर जिससे वह जुड़ता है, और यह रिकॉर्ड लगभग हर डेढ़ घंटे में Shelter को देगा। Shelter सबसे नई 3000 एंट्री सिर्फ़ इसी फ़ोन पर रखता है।\n\nइसके चालू रहते, वर्क प्रोफ़ाइल की क्विक सेटिंग में लिखा आ सकता है कि आपका संगठन इसका नेटवर्क ट्रैफ़िक देख सकता है: वह संगठन आप ही हैं।</string>
@@ -191,7 +191,7 @@
     <string name="netx_see">वर्क ऐप क्या देखते हैं</string>
     <string name="netx_see_check">नेटवर्क जांचें</string>
     <string name="netx_see_check_desc">VPN, DNS सर्वर और नेटवर्क, जैसे वर्क ऐप और निजी ऐप उन्हें देखते हैं। कहीं कुछ नहीं भेजा जाता।</string>
-    <string name="netx_see_ip">पब्लिक पता (IP) ढूंढें</string>
+    <string name="netx_see_ip">अपना इंटरनेट पता देखें</string>
     <string name="netx_see_ip_desc">वर्क ऐप और निजी ऐप के लिए वह पता और देश जो सर्वर देखते हैं। इंटरनेट पर एक सर्वर से पूछता है।</string>
     <string name="netx_see_ip_confirm">Shelter एक बार वर्क प्रोफ़ाइल से और एक बार निजी तरफ़ से ifconfig.co से पूछता है (वह न चले तो am.i.mullvad.net से)। ये सर्वर आपका पब्लिक पता देखते हैं, जैसे हर वेबसाइट देखती है; और कुछ नहीं भेजा जाता।</string>
     <string name="netx_see_ip_go">पता करें</string>
@@ -241,7 +241,7 @@
     <string name="netplus_filter_short">विज्ञापन और ट्रैकर ब्लॉक करें</string>
     <string name="netplus_filter_desc_short">लगभग 80,000 विज्ञापन, ट्रैकर और मैलवेयर साइट पहुंच से बाहर रहती हैं</string>
     <string name="netplus_soft_cutoff_short">कटे ऐप पर भी फ़िल्टर चालू रखें</string>
-    <string name="netplus_soft_cutoff_desc_short">फ़िल्टर चलता रहता है, लेकिन कटे ऐप पर ब्लॉक कमज़ोर होता है</string>
+    <string name="netplus_soft_cutoff_desc_short">विज्ञापन ब्लॉक रहते हैं, लेकिन ऑफ़लाइन ऐप का इंटरनेट पूरी तरह नहीं कटता</string>
     <string name="netplus_schedule_desc_short">चुने गए ऐप दो समय के बीच ऑफ़लाइन रहते हैं, जैसे रात में</string>
     <string name="netx_entry_desc_short">सिर्फ़ Wi-Fi, फ़िल्टर सूचियां, SafeSearch, एन्क्रिप्टेड DNS और बहुत कुछ</string>
     <string name="net_block_all_short">सभी वर्क ऐप का इंटरनेट काटें</string>
@@ -260,7 +260,7 @@
     <string name="netx_lead">वर्क ऐप कैसे ऑनलाइन जाते हैं, इस पर बारीक कंट्रोल।</string>
     <string name="netx_exc_short">VPN के बिना अनुमति वाले ऐप</string>
     <string name="netx_exc_status_no_vpn">हमेशा चालू रहने वाला VPN ऐप चाहिए</string>
-    <string name="netx_exc_status_shelter">VPN स्लॉट Shelter के पास होने पर नहीं</string>
+    <string name="netx_exc_status_shelter">Shelter का फ़िल्टर चालू होने पर बंद</string>
     <string name="netx_filter_off_desc_short">फ़िल्टर सूचियां, एन्क्रिप्टेड DNS और SafeSearch इसी से काम करते हैं</string>
     <string name="netx_lists_auto_desc_short">हर हफ़्ते, और सिर्फ़ Wi-Fi या दूसरे बिना मीटर वाले नेटवर्क पर</string>
     <string name="netx_dns_strict_short">बिना एन्क्रिप्शन वाला DNS कभी नहीं</string>
@@ -269,7 +269,7 @@
     <string name="netx_activity_on_desc_short">Android का अपना लॉग। इसे VPN नहीं चाहिए, इसलिए आपका VPN बना रहता है</string>
     <string name="netx_safe_adult_desc_short">फ़िल्टर में HaGeZi की एडल्ट सूची जोड़ता है</string>
     <string name="netx_see_check_desc_short">VPN, DNS और नेटवर्क, जैसे वर्क और निजी ऐप उन्हें देखते हैं</string>
-    <string name="netx_see_ip_desc_short">सर्वर को दिखने वाला पता। इंटरनेट पर एक सर्वर से पूछता है</string>
+    <string name="netx_see_ip_desc_short">वेबसाइटों को दिखने वाला पता। एक वेबसाइट से एक बार पूछता है</string>
 
     <!-- नेटवर्क लॉग (Android का अपना) -->
     <string name="netx_activity_lead">आपके वर्क ऐप ने किन सर्वर से बात की।</string>
@@ -283,4 +283,21 @@
         <item quantity="one">%d अपवाद</item>
         <item quantity="other">%d अपवाद</item>
     </plurals>
+    <plurals name="netx_lists_summary_n">
+        <item quantity="one">सूचियां: %1$s। ये लगभग %2$s साइट ब्लॉक करती हैं।</item>
+        <item quantity="other">सूचियां: %1$s। ये लगभग %2$s साइट ब्लॉक करती हैं।</item>
+    </plurals>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="one">(लगभग %1$d डोमेन)</item>
+        <item quantity="other">(लगभग %1$d डोमेन)</item>
+    </plurals>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="one">यह लगभग %1$d डोमेन है।</item>
+        <item quantity="other">ये लगभग %1$d डोमेन हैं।</item>
+    </plurals>
+    <plurals name="netx_dns_stats_n">
+        <item quantity="one">पिछले बदलाव के बाद से: %1$d खोज का जवाब मिला, %2$d नाकाम।</item>
+        <item quantity="other">पिछले बदलाव के बाद से: %1$d खोजों का जवाब मिला, %2$d नाकाम।</item>
+    </plurals>
+    <string name="netx_activity_empty_off">यहां कुछ नहीं है। रिकॉर्डिंग बंद है।</string>
 </resources>

@@ -30,9 +30,9 @@
     <string name="hub_automation_desc_short">التجميد بمؤقت، أو عبر MacroDroid</string>
     <string name="hub_apps_desc_short">أضف التطبيقات وأبقِها محدَّثة</string>
     <string name="hub_power_desc_short">الاختصارات والمجلدات وإعدادات التطبيقات</string>
-    <string name="hub_work_settings_desc_short">ما يمكنه العبور بين الجانبين</string>
+    <string name="hub_work_settings_desc_short">المشاركة والخصوصية والقفل والشبكة</string>
     <string name="hub_guide_desc_short">خطوات لما تحتاج إليه</string>
-    <string name="hub_help_desc_short">كيف تعمل الأشياء، بكلمات بسيطة</string>
+    <string name="hub_help_desc_short">كيف تعمل الأشياء</string>
     <string name="hub_health_desc_short">هل يعمل كل شيء؟</string>
     <string name="hub_update_desc_short">احصل على أحدث إصدار</string>
     <string name="hub_look_desc_short">الألوان والتخطيط وإضافات ممتعة</string>
@@ -83,7 +83,7 @@
 
     <!-- كلمات يستخدمها Shelter -->
     <string name="term_title">كلمات يستخدمها Shelter</string>
-    <string name="term_title_desc">الملف الشخصي للعمل والتجميد والأوضاع والمزيد، بكلمات بسيطة</string>
+    <string name="term_title_desc">الملف الشخصي للعمل والتجميد والأوضاع والمزيد</string>
     <string name="term_work_profile">الملف الشخصي للعمل</string>
     <string name="term_work_profile_desc">المساحة المنفصلة لتطبيقات العمل: التطبيقات التي تحمل شارة الحقيبة.</string>
     <string name="term_freeze">التجميد وإلغاء التجميد</string>
@@ -148,4 +148,12 @@
 
     <!-- إعدادات الملف الشخصي للعمل -->
     <string name="work_hub_lead">قواعد للملف الشخصي للعمل بأكمله: المشاركة والخصوصية والقفل والشبكة.</string>
+    <plurals name="stats_status_freezes">
+        <item quantity="zero">جُمّدت التطبيقات لك %d مرة</item>
+        <item quantity="one">جُمّدت التطبيقات لك مرة واحدة</item>
+        <item quantity="two">جُمّدت التطبيقات لك مرتين</item>
+        <item quantity="few">جُمّدت التطبيقات لك %d مرات</item>
+        <item quantity="many">جُمّدت التطبيقات لك %d مرة</item>
+        <item quantity="other">جُمّدت التطبيقات لك %d مرة</item>
+    </plurals>
 </resources>

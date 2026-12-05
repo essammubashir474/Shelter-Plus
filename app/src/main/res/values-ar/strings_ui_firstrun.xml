@@ -11,6 +11,11 @@
     <string name="welcome_choose">اختيار</string>
     <string name="welcome_goal_text">ستحصل على قائمة قصيرة بالخطوات. يمكنك تغيير هذا في أي وقت.</string>
 
+    <!-- هل يعرض Shelter Plus الإشعارات؟ -->
+    <string name="welcome_notifications_title">الإشعارات</string>
+    <string name="welcome_notifications">يخبرك Shelter Plus عندما تُجمَّد التطبيقات أو عندما تحتاج إليك. هل تسمح بالإشعارات؟</string>
+    <string name="welcome_notifications_allow">السماح</string>
+
     <!-- مربعات الأهداف -->
     <string name="guide_goal_second_short">حساب ثانٍ</string>
     <string name="guide_goal_untrusted_short">غير موثوق</string>

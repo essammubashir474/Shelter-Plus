@@ -30,9 +30,9 @@
     <string name="hub_automation_desc_short">ٹائمر سے یا MacroDroid سے منجمد کریں</string>
     <string name="hub_apps_desc_short">ایپس شامل کریں اور انہیں اپ ڈیٹ رکھیں</string>
     <string name="hub_power_desc_short">شارٹ کٹس، فولڈرز اور ایپ کی ترتیبات</string>
-    <string name="hub_work_settings_desc_short">دونوں طرف کے درمیان کیا آ جا سکتا ہے</string>
+    <string name="hub_work_settings_desc_short">شیئرنگ، رازداری، لاک اور نیٹ ورک</string>
     <string name="hub_guide_desc_short">آپ کی ضرورت کے مطابق قدم</string>
-    <string name="hub_help_desc_short">چیزیں کیسے کام کرتی ہیں، آسان الفاظ میں</string>
+    <string name="hub_help_desc_short">چیزیں کیسے کام کرتی ہیں</string>
     <string name="hub_health_desc_short">کیا سب کچھ ٹھیک چل رہا ہے؟</string>
     <string name="hub_update_desc_short">سب سے نیا ورژن لیں</string>
     <string name="hub_look_desc_short">رنگ، لے آؤٹ اور مزے کی چیزیں</string>
@@ -75,7 +75,7 @@
 
     <!-- Shelter کے الفاظ -->
     <string name="term_title">Shelter کے الفاظ</string>
-    <string name="term_title_desc">دفتری پروفائل، منجمد کرنا، موڈز اور مزید، آسان الفاظ میں</string>
+    <string name="term_title_desc">دفتری پروفائل، منجمد کرنا، موڈز اور مزید</string>
     <string name="term_work_profile">دفتری پروفائل</string>
     <string name="term_work_profile_desc">دفتری ایپس کے لیے الگ جگہ: بریف کیس والی ایپس۔</string>
     <string name="term_freeze">منجمد اور غیر منجمد</string>
@@ -136,4 +136,8 @@
 
     <!-- دفتری پروفائل کی ترتیبات -->
     <string name="work_hub_lead">پوری دفتری پروفائل کے اصول: شیئرنگ، رازداری، لاک اور نیٹ ورک۔</string>
+    <plurals name="stats_status_freezes">
+        <item quantity="one">ایپس آپ کے لیے %d بار منجمد ہوئیں</item>
+        <item quantity="other">ایپس آپ کے لیے %d بار منجمد ہوئیں</item>
+    </plurals>
 </resources>

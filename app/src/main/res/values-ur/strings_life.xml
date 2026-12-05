@@ -87,7 +87,7 @@
     <string name="life_qs_some_refused">کچھ چیزیں رہ گئیں: Shelter صرف وہ فائلیں آگے بھیجتا ہے جو شیئر کرنے والی ایپ خود دے۔</string>
 
     <!-- دو نمبر -->
-    <string name="life_two">دو نمبر، بینک اور UPI ایپس</string>
+    <string name="life_two">دوسرے نمبر اور بینک ایپس</string>
     <string name="life_two_open">کسی ایپ کا دوسرا اکاؤنٹ</string>
     <string name="life_two_open_desc">دوسرا WhatsApp، SMS سے آنے والے کوڈز، دوسرا نمبر، اور SIM جانچنے والی بینک ایپس</string>
     <string name="life_number">دوسرا نمبر</string>
@@ -96,8 +96,8 @@
     <string name="life_number_text">فون کالز اور SIM کے SMS کو Android ذاتی پروفائل میں رکھتا ہے۔ دفتری پروفائل کا اپنا کوئی نمبر نہیں ہو سکتا، اس لیے دوسرے اکاؤنٹ (WhatsApp، Telegram، Signal) کو کہیں اور سے دوسرا نمبر چاہیے:\n\n1۔ دوسری SIM یا eSIM۔ زیادہ تر فونز میں دو لگ جاتی ہیں۔ دوسرا اکاؤنٹ اسی نمبر سے رجسٹر کریں: کوڈ ذاتی Messages ایپ میں آتا ہے، اور Shelter کا کوڈ ریلے (“دو اکاؤنٹس” صفحے پر “دفتری ایپس کے لیے کوڈز”) اسے دفتری ایپ میں کاپی کرنے دیتا ہے۔\n\n2۔ کسی کالنگ ایپ کا نمبر (آپ کے علاقے میں دستیاب کوئی آن لائن نمبر سروس)، جو دفتری پروفائل میں انسٹال ہو۔ یہ انٹرنیٹ پر کالز اور پیغامات وصول کرتی ہے، اس لیے وہاں کام کرتی ہے۔ کچھ میسنجر ایسے نمبر قبول نہیں کرتے۔\n\n3۔ لینڈ لائن یا کوئی پرانا نمبر جو ابھی بھی آپ کا ہو: ایپ رجسٹر کرتے وقت SMS کے بجائے “مجھے کال کریں” چنیں۔\n\nلینڈ لائن WhatsApp Business بھی استعمال کر سکتا ہے۔ نمبر فعال رکھیں: جسے یہ نمبر آگے ملے، وہ اکاؤنٹ پر قبضہ کر سکتا ہے۔</string>
 
     <!-- SIM سے جڑنا -->
-    <string name="life_sim">بینک اور UPI ایپس جو SIM جانچتی ہیں</string>
-    <string name="life_sim_intro">کئی UPI، والٹ اور بینک ایپس فون سے SMS بھیج کر آپ کا اکاؤنٹ SIM سے جوڑتی ہیں۔ دفتری پروفائل میں اکثر یہ SMS نہیں جا پاتا، اور سیٹ اپ ناکام ہو جاتا ہے۔</string>
+    <string name="life_sim">بینک اور ادائیگی ایپس جو آپ کی SIM جانچتی ہیں</string>
+    <string name="life_sim_intro">کئی بینک، والٹ اور ادائیگی ایپس (مثلاً بھارت میں UPI ایپس) فون سے SMS بھیج کر آپ کا اکاؤنٹ SIM سے جوڑتی ہیں۔ دفتری پروفائل میں اکثر یہ SMS نہیں جا پاتا، اور سیٹ اپ ناکام ہو جاتا ہے۔</string>
     <string name="life_sim_blocked">یہ فون دفتری پروفائل کو SMS بھیجنے کی بالکل اجازت نہیں دیتا۔ یہ ایپس ذاتی پروفائل میں رکھیں۔</string>
     <string name="life_sim_none">دفتری پروفائل کی کوئی ایپ SMS بھیجنے کی اجازت نہیں مانگتی۔</string>
     <string name="life_sim_links">ان کے SMS ذاتی Messages ایپ سے بھیجیں</string>
@@ -120,11 +120,11 @@
     <!-- ڈرائیور سیٹ اپ -->
     <string name="life_driver">گِگ ورک: ڈرائیور سیٹ اپ</string>
     <string name="life_driver_intro">رائیڈ اور ڈیلیوری ایپس کو چلتے رہنا، آپ کا مقام جاننا اور زور سے بجنا چاہیے۔ کسی ایپ پر ٹیپ کر کے دیکھیں کہ اس کے الرٹس کو کیا روک سکتا ہے۔</string>
-    <string name="life_driver_none">دفتری پروفائل میں ابھی کوئی ڈرائیور یا ڈیلیوری ایپ نہیں۔ “ڈرائیور ایپ شامل کریں” سے اپنی ایپ شامل کریں۔</string>
+    <string name="life_driver_none">دفتری پروفائل میں ابھی کوئی ڈرائیور یا ڈیلیوری ایپ نہیں۔</string>
     <string name="life_driver_check_desc">دیکھیں کہ اس کی رائیڈ اور آرڈر کی درخواستوں کو کیا روک سکتا ہے</string>
     <string name="life_driver_add">ڈرائیور ایپ شامل کریں</string>
     <string name="life_driver_add_desc">کوئی بھی دفتری ایپ جس سے آپ کام لیتے ہیں</string>
-    <string name="life_driver_warning">کچھ پلیٹ فارم ان اکاؤنٹس کو بلاک کر دیتے ہیں جو ان کی ایپ کی کلون یا دوسری کاپی میں چلیں، یا ایک اکاؤنٹ جو دو فونز پر ہو۔ ہر اکاؤنٹ صرف ایک جگہ استعمال کریں، اور دوسری کاپی پر بھروسا کرنے سے پہلے پلیٹ فارم کے اصول پڑھ لیں۔</string>
+    <string name="life_driver_warning">کچھ ایپس اس اکاؤنٹ کو بلاک کر دیتی ہیں جو دو جگہ استعمال ہو۔ ہر اکاؤنٹ صرف ایک جگہ استعمال کریں۔</string>
     <string name="life_driver_awake">منجمد یا موقوف نہیں</string>
     <string name="life_driver_asleep">منجمد یا موقوف: یہ کچھ وصول نہیں کر سکتی</string>
     <string name="life_driver_no_autofreeze">اسے Shelter کی آٹومیشن کبھی منجمد نہیں کرتی</string>
@@ -251,7 +251,7 @@
     <string name="life_opens_today">آج %2$d میں سے %1$d</string>
     <string name="life_opens_none_left">آج مزید کھولنے کی گنجائش نہیں۔</string>
     <string name="life_opens_add">کھولنے کی حد شامل کریں</string>
-    <string name="life_opens_add_desc">کسی ایپ کو منٹوں کے بجائے دن میں چند بار کھولنے کی اجازت دیں</string>
+    <string name="life_opens_add_desc">کسی ایپ کو دن میں صرف چند بار کھلنے دیں</string>
     <string name="life_opens_for">دن میں کتنی بار کھلے: %1$s</string>
     <string name="life_opens_remove">کھولنے کی کوئی حد نہیں</string>
     <string name="life_opens_desc">ایک منٹ کے اندر واپس آنا اسی بار میں گنا جاتا ہے۔ حد سے ایک بار زیادہ کھولیں تو ایپ آدھی رات تک موقوف ہو جاتی ہے۔ یومیہ حدوں کی طرح، استعمال تک رسائی درکار ہے۔</string>
@@ -266,8 +266,8 @@
     <!-- ذاتی ایپس -->
     <string name="life_p">ذاتی ایپس (Shizuku کے ساتھ)</string>
     <string name="life_p_desc">دفتری پروفائل سے باہر کی ایپس کے لیے یومیہ حدیں اور سونے کا وقت۔ انہیں Shelter، Shizuku کے ذریعے موقوف کرتا ہے، بالکل سسٹم کے اپنے ایپ ٹائمرز کی طرح۔ موقوف ایپس بھی Shizuku کے ذریعے ہی واپس آتی ہیں: اگر Shizuku رک جائے (ری اسٹارٹ کے بعد) تو وہ اس کے دوبارہ چلنے تک موقوف رہتی ہیں۔</string>
-    <string name="life_p_shizuku_missing">ابھی Shizuku نہیں چل رہا</string>
-    <string name="life_p_shizuku_missing_desc">ذاتی ایپس موقوف کرنے کے لیے درکار</string>
+    <string name="life_p_shizuku_missing">Shizuku ایپ شروع کریں</string>
+    <string name="life_p_shizuku_missing_desc">ذاتی ایپس موقوف کرنے کے لیے Shelter کو اس کی ضرورت ہے</string>
     <string name="life_p_shizuku_text">دفتری پروفائل کا انتظام Shelter کرتا ہے، لیکن ذاتی ایپس پر اس کا کوئی اختیار نہیں۔ مفت ایپ Shizuku سے Shelter کو انہیں موقوف کرنے کے حقوق ملتے ہیں۔ Shizuku انسٹال کریں، اسے شروع کریں (وائرلیس ڈیبگنگ یا کمپیوٹر سے)، پھر یہاں واپس آئیں۔</string>
     <string name="life_p_shizuku_allow">اجازت دیں کہ Shelter، Shizuku استعمال کرے</string>
     <string name="life_p_shizuku_allow_desc">آپ سے ایک بار Shizuku پوچھتا ہے</string>
@@ -345,8 +345,8 @@
         <item quantity="other">%d رابطے کاپی ہوئے</item>
     </plurals>
     <string name="life_contacts_status_none">دوسرا WhatsApp صرف آپ کے چنے لوگ دیکھے</string>
-    <string name="life_busy_status">دفتری کیلنڈرز میں آپ کو مصروف دکھائے</string>
-    <string name="life_qs_status">دفتری فائلیں Quick Share سے بھیجیں</string>
+    <string name="life_busy_status">دوسرے دیکھتے ہیں کہ آپ کب مصروف ہیں</string>
+    <string name="life_qs_status">قریبی فونز کو فائلیں بھیجیں</string>
     <plurals name="life_driver_status_n">
         <item quantity="one">%d ڈرائیور ایپ</item>
         <item quantity="other">%d ڈرائیور ایپس</item>
@@ -358,7 +358,7 @@
     <string name="life_assisted_status">بینکنگ ایپس کے لیے محفوظ جگہ</string>
     <string name="life_room_status">اگر آپ کی نوکری کو دفتری پروفائل چاہیے</string>
 
-    <string name="life_two_open_desc_short">دوسرا WhatsApp، SMS کوڈز، دوسرا نمبر</string>
+    <string name="life_two_open_desc_short">ایک اور WhatsApp، SMS کوڈز، اضافی نمبر</string>
     <string name="life_contacts_auto_desc_short">تبدیلیاں Shelter کھولنے پر کاپی ہوتی ہیں، دن میں دو بار تک</string>
     <string name="life_contacts_remove_desc_short">کاپیاں حذف کرتا ہے؛ آپ کے ذاتی رابطے رہتے ہیں</string>
     <string name="life_busy_auto_desc_short">تبدیلیاں Shelter کھولنے پر کاپی ہوتی ہیں، دن میں دو بار تک</string>
@@ -377,4 +377,22 @@
     <string name="life_check_fine">ٹھیک:</string>
     <string name="life_kit_list_missing">ابھی انسٹال کرنی ہیں:</string>
     <string name="life_kit_list_here">دفتری پروفائل میں:</string>
+    <plurals name="life_busy_options_desc_n">
+        <item quantity="one">اگلا %1$d دن، پورے دن کے ایونٹس کے بغیر</item>
+        <item quantity="other">اگلے %1$d دن، پورے دن کے ایونٹس کے بغیر</item>
+    </plurals>
+    <plurals name="life_busy_options_all_day_n">
+        <item quantity="one">اگلا %1$d دن، پورے دن کے ایونٹس سمیت</item>
+        <item quantity="other">اگلے %1$d دن، پورے دن کے ایونٹس سمیت</item>
+    </plurals>
+    <plurals name="life_busy_days_n">
+        <item quantity="one">اگلا %1$d دن</item>
+        <item quantity="other">اگلے %1$d دن</item>
+    </plurals>
+    <string name="life_sim_no_banks">دفتری پروفائل میں کوئی بینک ایپ SIM نہیں جانچتی</string>
+    <string name="life_sim_others">دوسری ایپس جو SMS بھیج سکتی ہیں</string>
+    <plurals name="life_more_minutes_n">
+        <item quantity="one">%1$d منٹ مزید</item>
+        <item quantity="other">%1$d منٹ مزید</item>
+    </plurals>
 </resources>

@@ -26,7 +26,7 @@
     <string name="hub_dual_desc">دوسرا WhatsApp، Telegram یا گیم اکاؤنٹ</string>
     <string name="hub_notifications">اطلاعات</string>
     <string name="hub_notifications_desc">مجموعہ، خودکار جواب، کال کی جانچ، گھڑی، خاموش ایپس</string>
-    <string name="hub_quarantine">قرنطینہ اور رازداری</string>
+    <string name="hub_quarantine">ناقابلِ اعتبار ایپس</string>
     <string name="hub_quarantine_desc">جن ایپس پر بھروسا نہیں، انہیں الگ تھلگ کر دیں</string>
     <string name="hub_work_settings">دفتری پروفائل کی ترتیبات</string>
     <string name="hub_work_settings_desc">شیئرنگ، رازداری، لاک، ٹولز</string>
@@ -142,7 +142,7 @@
     <string name="modes_switched">موڈ: %1$s</string>
     <string name="modes_switched_none">کوئی موڈ نہیں: موڈز کی سبھی ایپس کھلی ہیں</string>
     <string name="modes_kids_leave">بچوں کے موڈ سے نکلیں</string>
-    <string name="modes_more">بدلنے کے مزید طریقے</string>
+    <string name="modes_more">یا پرائیویٹ اسپیس استعمال کریں</string>
     <string name="modes_more_desc">آپ موڈز کو Plus ٹیب، فوری ترتیبات کے ٹائل “Shelter موڈ”، اصول (آٹومیشن)، کیلنڈر اصول (فوکس) اور MacroDroid یا Tasker سے بھی بدل سکتے ہیں۔</string>
     <string name="modes_private_space">موڈز، دفتری پروفائل اور پرائیویٹ اسپیس</string>
     <string name="modes_private_space_desc">جب Android کی پرائیویٹ اسپیس بہتر انتخاب ہو</string>
@@ -150,15 +150,15 @@
 
     <!-- Quarantine -->
     <string name="quarantine_intro">کچھ ایپس آپ کو انسٹال کرنی پڑتی ہیں مگر آپ ان پر بھروسا نہیں کرتے: کوئی سرکاری میسنجر، کوئی سپر ایپ، ڈیٹنگ یا جوئے کی ایپ۔ دفتری پروفائل پہلے ہی انہیں آپ کی ذاتی ایپس سے دور رکھتی ہے۔ یہ سوئچ دیوار کو اور موٹا کر دیتے ہیں۔</string>
-    <string name="quarantine_apps">قرنطینہ میں ایپس</string>
+    <string name="quarantine_apps">آپ کی ناقابلِ اعتبار ایپس</string>
     <string name="quarantine_app_desc">کیمرا، مائیکروفون، مقام، رابطے، فون، SMS، قریبی آلات یا سینسرز نہیں۔ بیک گراؤنڈ میں انٹرنیٹ نہیں۔ چھوڑتے ہی منجمد۔ رہا کرنے کے لیے ٹیپ کریں۔</string>
-    <string name="quarantine_add">کسی ایپ کو قرنطینہ میں ڈالیں</string>
+    <string name="quarantine_add">ناقابلِ اعتبار ایپ شامل کریں</string>
     <string name="quarantine_add_desc">اس کی اجازتیں رد کرتا ہے، بیک گراؤنڈ میں اس کا انٹرنیٹ کاٹ دیتا ہے اور چھوڑنے پر اسے منجمد کر دیتا ہے</string>
-    <string name="quarantine_added">ایپ قرنطینہ میں ہے۔ اسے اب بھی دفتری ٹیب یا اس کے آئیکن سے کھولا جا سکتا ہے؛ تب اسکرین پر رہنے تک اسے انٹرنیٹ ملتا ہے۔\n\nچھوڑنے کے بعد منجمد کرنے اور انٹرنیٹ والے اصول کے لیے دفتری پروفائل کے اندر “استعمال تک رسائی” درکار ہے؛ اگر یہ نہ ہو تو Shelter فوکس صفحے پر اسے مانگتا ہے۔</string>
+    <string name="quarantine_added">ایپ اب ناقابلِ اعتبار سمجھ کر الگ کر دی گئی ہے۔ اسے اب بھی دفتری ٹیب یا اس کے آئیکن سے کھولا جا سکتا ہے؛ تب اسکرین پر رہنے تک اسے انٹرنیٹ ملتا ہے۔\n\nچھوڑنے کے بعد منجمد کرنے اور انٹرنیٹ والے اصول کے لیے دفتری پروفائل کے اندر “استعمال تک رسائی” درکار ہے؛ اگر یہ نہ ہو تو Shelter فوکس صفحے پر اسے مانگتا ہے۔</string>
     <string name="quarantine_release">رہا کریں</string>
-    <string name="quarantine_release_desc">ایپ کو قرنطینہ سے نکالیں؟ اس کی اجازتیں دوبارہ پوچھنے پر آ جائیں گی، اس کا انٹرنیٹ نہیں کٹے گا اور چھوڑنے پر یہ منجمد نہیں ہوگی۔</string>
+    <string name="quarantine_release_desc">ایپ کو ناقابلِ اعتبار سمجھنا بند کریں؟ اس کی اجازتیں دوبارہ پوچھنے پر آ جائیں گی، اس کا انٹرنیٹ نہیں کٹے گا اور چھوڑنے پر یہ منجمد نہیں ہوگی۔</string>
     <string name="quarantine_access_desc">اس کے بغیر Shelter نہیں جان سکتا کہ کون سی ایپ اسکرین پر ہے: “انٹرنیٹ صرف ایپ کھلی ہونے پر” والی ایپس استعمال کے دوران بھی آف لائن رہتی ہیں، اور انکوگنیٹو ایپس کا ڈیٹا صاف نہیں ہوتا۔</string>
-    <string name="quarantine_walls">ایک ایک ایپ کے لیے دیواریں</string>
+    <string name="quarantine_walls">ایک ایپ کے لیے پابندیاں</string>
     <string name="quarantine_fg_net">انٹرنیٹ صرف ایپ کھلی ہونے پر</string>
     <string name="quarantine_incognito">انکوگنیٹو: چھوڑنے پر اس کا ڈیٹا مٹا دیں</string>
     <string name="quarantine_disposable">وقتی: کسی تاریخ پر اسے ہٹا دیں</string>
@@ -177,20 +177,20 @@
     <string name="quarantine_switches_note">کیمرا اور مقام کے اپنے سوئچ دفتری پروفائل کی ترتیبات، رازداری اور پابندیاں میں ہیں۔</string>
     <string name="quarantine_strict">نئی ایپس کے لیے سخت آغاز</string>
     <string name="quarantine_strict_desc">اب سے دفتری پروفائل میں انسٹال یا کلون ہونے والی ایپس کیمرا، مائیکروفون، مقام اور رابطوں کی اجازت رد ہونے کے ساتھ شروع ہوں گی۔ بعد میں آپ ایک ایک کر کے اجازت دے سکتے ہیں۔</string>
-    <string name="quarantine_lockdown">کالز، SMS اور USB</string>
+    <string name="quarantine_lockdown">فون کالز</string>
     <string name="policy_block_outgoing_calls">دفتری ایپس سے باہر جانے والی کالز بلاک کریں</string>
-    <string name="policy_block_outgoing_calls_desc">دفتری ایپس فون کال شروع نہیں کر سکتیں۔</string>
+    <string name="policy_block_outgoing_calls_desc">دفتری ایپس فون کال شروع نہیں کر سکتیں</string>
     <string name="quarantine_lockdown_note">SMS اور USB فائل ٹرانسفر بلاک کرنے کی بھی کوشش کی گئی: Android یہ صرف کمپنی کی ملکیت والے فونز پر کرنے دیتا ہے۔ ویسے بھی دفتری ایپس آپ کے SMS نہیں پڑھ سکتیں۔</string>
     <string name="quarantine_inspect">قریب سے دیکھیں</string>
     <string name="quarantine_overview">دفتری ایپس کیا استعمال کر سکتی ہیں</string>
-    <string name="quarantine_overview_desc">ہر دفتری ایپ اور اس کی اجازتیں، ایک ٹیپ میں رد کی جا سکتی ہیں</string>
+    <string name="quarantine_overview_desc">ہر دفتری ایپ اور وہ کیا استعمال کر سکتی ہے۔ ایک ٹیپ میں رد کریں</string>
     <string name="quarantine_trackers">دفتری ایپس میں ٹریکرز</string>
-    <string name="quarantine_trackers_desc">ہر ایپ میں شامل اشتہاری اور اینالیٹکس لائبریریاں</string>
+    <string name="quarantine_trackers_desc">ہر ایپ میں چھپا اشتہاری اور ٹریکنگ کوڈ</string>
     <string name="quarantine_online">آج کس نے انٹرنیٹ استعمال کیا</string>
     <string name="quarantine_online_desc">دفتری ایپس جنہوں نے آج ڈیٹا بھیجا یا وصول کیا</string>
     <string name="quarantine_online_explain">Android ڈیٹا تقریباً دو گھنٹے کے حصوں میں گنتا ہے، اس لیے یہ آج کا حال دکھاتا ہے، اس لمحے کا نہیں۔</string>
     <string name="quarantine_online_none">آج کسی دفتری ایپ نے انٹرنیٹ استعمال نہیں کیا۔</string>
-    <string name="quarantine_check_apk">APK فائل جانچیں</string>
+    <string name="quarantine_check_apk">انسٹال کرنے سے پہلے ایپ فائل جانچیں</string>
     <string name="quarantine_check_apk_desc">اس پر کس کے دستخط ہیں، اور کیا یہ آپ کے پاس موجود ایپ سے ملتی ہے</string>
     <string name="quarantine_sending">پروفائلز کے درمیان بھیجنا</string>
     <string name="quarantine_strip_location">تصاویر سے مقام ہٹائیں</string>
@@ -230,7 +230,7 @@
     <string name="trackers_stats">اینالیٹکس اور پروفائلنگ: %1$s</string>
     <string name="trackers_crash">کریش رپورٹس: %1$s</string>
     <string name="trackers_next">آپ کیا کر سکتے ہیں</string>
-    <string name="trackers_next_desc">زیادہ ٹریکرز والی ایپ کو قرنطینہ میں ڈالیں، اسے صرف کھلی ہونے پر انٹرنیٹ دیں، یا انٹرنیٹ اور اشتہارات والے صفحے پر اشتہار اور ٹریکر فلٹر آن کریں۔</string>
+    <string name="trackers_next_desc">زیادہ ٹریکرز والی ایپ کو اپنی ناقابلِ اعتبار ایپس میں شامل کریں (قرنطینہ اسے الگ کر دیتا ہے)، اسے صرف کھلی ہونے پر انٹرنیٹ دیں، یا انٹرنیٹ اور اشتہارات والے صفحے پر اشتہار اور ٹریکر فلٹر آن کریں۔</string>
 
     <string name="apk_check_not_apk">یہ Android ایپ (APK) فائل نہیں ہے۔</string>
     <string name="apk_check_app">%1$s\n%2$s، ورژن %3$s</string>
@@ -253,7 +253,7 @@
     <string name="focus_access_desc">حدوں، کیلنڈر اصول، اعداد و شمار اور صفائی کے لیے دفتری پروفائل کے اندر “استعمال تک رسائی” درکار ہے۔ Shizuku چل رہا ہو تو Shelter یہ خود کو دے دیتا ہے۔</string>
     <string name="focus_session">فوکس سیشن</string>
     <string name="focus_session_start">فوکس سیشن شروع کریں</string>
-    <string name="focus_session_start_desc">آٹو فریز فہرست کو کچھ دیر کے لیے منجمد کرتا ہے، پھر ایپس واپس دے دیتا ہے</string>
+    <string name="focus_session_start_desc">آپ کی آٹو فریز فہرست کی ایپس کو کچھ دیر کے لیے منجمد کرتا ہے، پھر انہیں غیر منجمد کر دیتا ہے</string>
     <string name="focus_session_running">%1$s تک فوکس</string>
     <string name="focus_session_stop_desc">جلدی ختم کرنے کے لیے ٹیپ کریں</string>
     <string name="focus_start_title">کتنی دیر فوکس کریں</string>
@@ -272,7 +272,7 @@
     <string name="focus_limit_summary">روزانہ حد %1$s، آج %2$s استعمال ہوا</string>
     <string name="focus_limit_reached_today">آج کا وقت ختم: آدھی رات تک موقوف</string>
     <string name="limit_reached_title">%1$s کا وقت ختم</string>
-    <string name="focus_friction">رکاوٹ کے ساتھ غیر منجمد کریں</string>
+    <string name="focus_friction">کھولنے سے پہلے انتظار</string>
     <string name="focus_friction_apps">ایپس جو آپ کو انتظار کرواتی ہیں</string>
     <string name="focus_friction_desc">جب آپ Shelter میں ان میں سے کسی کو غیر منجمد کریں تو پہلے دس سیکنڈ انتظار کرنے کو کہا جاتا ہے۔ ارادہ بدلنے کے لیے کافی۔</string>
     <string name="focus_bedtime">سونے کا وقت</string>
@@ -311,14 +311,14 @@
     <string name="stats_numbers">اعداد</string>
     <string name="stats_since">%1$s سے گنتی جاری</string>
     <string name="stats_nothing_yet">ابھی کچھ نہیں گنا گیا۔ کوئی ایپ منجمد کریں یا فوکس سیشن شروع کریں۔</string>
-    <string name="stats_freezes">منجمد کی گئی ایپس</string>
-    <string name="stats_unfreezes">غیر منجمد کی گئی ایپس</string>
+    <string name="stats_freezes">ایپس کتنی بار منجمد ہوئیں</string>
+    <string name="stats_unfreezes">ایپس کتنی بار غیر منجمد ہوئیں</string>
     <string name="stats_focus_minutes">فوکس سیشنز میں منٹ</string>
     <string name="stats_focus_sessions">فوکس سیشنز</string>
     <string name="stats_mode_switches">موڈ کی تبدیلیاں</string>
     <string name="stats_clones">کلون کی گئی ایپس</string>
     <string name="stats_limits">پوری ہونے والی یومیہ حدیں</string>
-    <string name="stats_quarantined">قرنطینہ میں ڈالی گئی ایپس</string>
+    <string name="stats_quarantined">الگ کی گئی ناقابلِ اعتبار ایپس</string>
     <string name="stats_files">دوسری طرف بھیجی گئی فائلیں</string>
     <string name="stats_blocked">بلاک کیے گئے اشتہارات اور ٹریکرز</string>
     <string name="stats_shakes">فون ہلانا</string>
@@ -342,13 +342,13 @@
     <string name="ach_collector">جمع کرنے والا</string>
     <string name="ach_collector_desc">5 ایپس کلون کریں</string>
     <string name="ach_quarantine">دربان</string>
-    <string name="ach_quarantine_desc">کسی ایپ کو قرنطینہ میں ڈالیں</string>
+    <string name="ach_quarantine_desc">کسی ناقابلِ اعتبار ایپ کو الگ کریں</string>
     <string name="ach_limit">آج کے لیے کافی</string>
     <string name="ach_limit_desc">یومیہ حد تک پہنچیں</string>
     <string name="ach_courier">ہرکارہ</string>
     <string name="ach_courier_desc">پروفائلز کے درمیان 10 فائلیں بھیجیں</string>
     <string name="ach_wall">دیوارِ چین</string>
-    <string name="ach_wall_desc">اشتہار اور ٹریکر کی 1000 درخواستیں بلاک کریں</string>
+    <string name="ach_wall_desc">1000 اشتہار اور ٹریکرز بلاک کریں</string>
     <string name="ach_shake">ہلایا، گھولا نہیں</string>
     <string name="ach_shake_desc">فون ہلا کر ایپس منجمد کریں</string>
 
@@ -384,7 +384,7 @@
     <!-- Two accounts -->
     <string name="dual_intro">دفتری پروفائل ایک دوسری جگہ ہے جس میں ہر ایپ کی اپنی کاپی ہوتی ہے۔ وہ کاپی کسی دوسرے اکاؤنٹ سے سائن ان ہو سکتی ہے: دوسرا WhatsApp نمبر، دفتری Instagram، دوسرا گیم اکاؤنٹ، دوسرا ڈرائیور اکاؤنٹ۔</string>
     <string name="dual_whatsapp">دوسرا WhatsApp</string>
-    <string name="dual_whatsapp_missing">پہلے اپنی ذاتی پروفائل میں WhatsApp یا WhatsApp Business انسٹال کریں۔</string>
+    <string name="dual_whatsapp_missing">پہلے اپنی ذاتی پروفائل میں WhatsApp یا WhatsApp Business انسٹال کریں</string>
     <string name="dual_step_clone">1۔ %1$s کو دفتری پروفائل میں ڈالیں</string>
     <string name="dual_step_clone_desc">کلون کرنے کے لیے ٹیپ کریں۔ آپ کے ذاتی WhatsApp کو چھیڑا نہیں جاتا۔</string>
     <string name="dual_step_done">1۔ %1$s دفتری پروفائل میں ہے</string>
@@ -398,14 +398,15 @@
     <string name="dual_code_relay_desc">جب آپ کی ذاتی پروفائل میں کوڈ والا پیغام آئے تو Shelter ایک “کاپی کریں” بٹن دکھاتا ہے۔ کوڈ دفتری ایپ میں پیسٹ کریں۔</string>
     <string name="dual_code_access">آنے والے کوڈز دیکھنے کے لیے Shelter کو آپ کی ذاتی پروفائل میں اطلاع تک رسائی درکار ہے۔ اگلی اسکرین پر “Shelter Plus: دفتری ایپس کے لیے کوڈز” آن کریں۔</string>
     <string name="dual_code_open_settings">ترتیب کھولیں</string>
-    <string name="dual_code_no_access">اطلاع تک رسائی نہیں ہے، اس لیے ابھی کوئی کوڈ نہیں ملا۔</string>
+    <string name="dual_code_no_access">کوڈز ڈھونڈنے کے لیے Shelter کو اطلاع تک رسائی درکار ہے۔ اجازت دینے کے لیے ٹیپ کریں۔</string>
     <string name="dual_code_privacy">Shelter ہر نئی اطلاع میں صرف کوڈ تلاش کرتا ہے، کچھ محفوظ نہیں رکھتا اور کہیں کچھ نہیں بھیجتا۔ اس کام کے لیے اس کے پاس انٹرنیٹ نہیں ہے۔</string>
     <string name="dual_sets">تیار سیٹ</string>
     <string name="dual_set_messaging">میسجنگ</string>
     <string name="dual_set_social">سوشل اور ڈیٹنگ</string>
     <string name="dual_set_driver">ڈرائیور اور ڈیلیوری</string>
     <string name="dual_set_games">گیمز</string>
-    <string name="dual_set_none">ان میں سے کوئی بھی آپ کی ذاتی پروفائل میں انسٹال نہیں</string>
+    <string name="dual_set_none">ان میں سے کوئی ایپ آپ کے فون پر نہیں</string>
+    <string name="dual_set_none_all">ان سیٹس کی کوئی بھی ایپ ابھی آپ کے فون پر نہیں۔</string>
     <string name="dual_set_all_there">آپ کی سبھی ایپس پہلے سے دفتری پروفائل میں ہیں</string>
     <string name="dual_set_offer">شامل کی جا سکتی ہیں: %1$s</string>
     <string name="dual_clone_chosen">کلون کریں</string>
@@ -418,7 +419,7 @@
     <string name="dual_compat">کیا کام کرتا ہے</string>
     <string name="dual_compat_list">دفتری کاپیوں کی معلوم حدود</string>
     <string name="dual_compat_list_desc">بینک، ادائیگیاں، گھڑیاں، گاڑیاں</string>
-    <string name="dual_compat_text">• جو ایپس SMS سے تصدیق کرتی ہیں (بہت سے بینک، UPI اور ادائیگی کی ایپس): دفتری کاپی SMS نہیں پڑھ سکتی۔ کوڈ ٹائپ کریں، “تصدیقی کوڈز کاپی کریں” استعمال کریں، یا ایپ کو ذاتی رکھیں۔\n• ٹیپ کر کے ادائیگی: Android ایک وقت میں صرف ایک پروفائل کو ادائیگی کرنے دیتا ہے؛ دفتری پروفائل میں والیٹس کے لیے ترتیبات میں “ادائیگی سروس اسٹب” موجود ہے۔\n• ذاتی پروفائل کی اسمارٹ واچ ایپس دفتری اطلاعات نہیں دیکھتیں: اطلاعات کے تحت “آپ کی گھڑی پر” استعمال کریں۔\n• Android Auto اور اس جیسی کار اسکرینز صرف ذاتی ایپس دکھاتی ہیں۔\n• کچھ ایپس کسی بھی دفتری پروفائل میں چلنے سے انکار کرتی ہیں اور یہ بتا دیتی ہیں۔ Shelter میں کوئی چیز اسے نہیں بدل سکتی۔\n• اکاؤنٹس: ہر کاپی الگ سے سائن ان ہوتی ہے۔ ایک سے سائن آؤٹ کرنے سے دوسری پر کوئی اثر نہیں پڑتا۔</string>
+    <string name="dual_compat_text">• جو ایپس SMS سے تصدیق کرتی ہیں (بہت سے بینک، UPI اور ادائیگی کی ایپس): دفتری کاپی SMS نہیں پڑھ سکتی۔ کوڈ ٹائپ کریں، “تصدیقی کوڈز کاپی کریں” استعمال کریں، یا ایپ کو ذاتی رکھیں۔\n• ٹیپ کر کے ادائیگی: Android ایک وقت میں صرف ایک پروفائل کو ادائیگی کرنے دیتا ہے؛ دفتری پروفائل میں والیٹس کے لیے ترتیبات میں “دفتری ایپ سے ٹیپ کر کے ادائیگی” موجود ہے۔\n• ذاتی پروفائل کی اسمارٹ واچ ایپس دفتری اطلاعات نہیں دیکھتیں: اطلاعات کے تحت “آپ کی گھڑی پر” استعمال کریں۔\n• Android Auto اور اس جیسی کار اسکرینز صرف ذاتی ایپس دکھاتی ہیں۔\n• کچھ ایپس کسی بھی دفتری پروفائل میں چلنے سے انکار کرتی ہیں اور یہ بتا دیتی ہیں۔ Shelter میں کوئی چیز اسے نہیں بدل سکتی۔\n• اکاؤنٹس: ہر کاپی الگ سے سائن ان ہوتی ہے۔ ایک سے سائن آؤٹ کرنے سے دوسری پر کوئی اثر نہیں پڑتا۔</string>
 
     <!-- Notifications -->
     <string name="notif_intro">دفتری ایپس کی اطلاعات: آپ کی اسمارٹ واچ پر، ایپ بہ ایپ خاموش، اور آپ کے فون پر قابلِ تلاش ہسٹری میں محفوظ۔</string>
@@ -426,11 +427,11 @@
     <string name="notif_access_give">Shelter کو دفتری پروفائل میں اطلاع تک رسائی دیں</string>
     <string name="notif_access_desc">Shizuku چل رہا ہو تو Shelter یہ خود کر لیتا ہے</string>
     <string name="notif_access_explain">اگلی اسکرین پر “Shelter Plus: دفتری اطلاعات” آن کریں (جس پر دفتری بیج ہو)۔</string>
-    <string name="notif_watch">آپ کی گھڑی پر</string>
+    <string name="notif_watch">آپ کی گھڑی اور گاڑی پر</string>
     <string name="notif_relay">دفتری اطلاعات ذاتی پروفائل میں دکھائیں</string>
     <string name="notif_relay_desc">پھر واچ ایپس، کار ایپس اور ذاتی پروفائل کے دوسرے ریڈرز بھی انہیں دیکھ سکتے ہیں۔ کسی پر ٹیپ کرنے سے دفتری ایپ کھلتی ہے۔</string>
-    <string name="notif_relay_needs_sync">یہ دونوں پروفائلز کے درمیان اس کنکشن کو استعمال کرتا ہے جسے “دفتری اسکرین شاٹس سنک کریں” کھلا رکھتا ہے۔ اسے بھی آن کریں (ترتیبات)، ورنہ کچھ آگے نہیں جائے گا۔</string>
-    <string name="notif_relay_no_link">ابھی ذاتی پروفائل سے کوئی کنکشن نہیں۔ ترتیبات میں “دفتری اسکرین شاٹس سنک کریں” آن کریں۔</string>
+    <string name="notif_relay_needs_sync">یہ دونوں پروفائلز کے درمیان اس کنکشن کو استعمال کرتا ہے جسے “دفتری اسکرین شاٹس کاپی کریں” کھلا رکھتا ہے۔ اسے بھی آن کریں (ترتیبات)، ورنہ کچھ آگے نہیں جائے گا۔</string>
+    <string name="notif_relay_no_link">ابھی ذاتی پروفائل سے کوئی کنکشن نہیں۔ ترتیبات میں “دفتری اسکرین شاٹس کاپی کریں” آن کریں۔</string>
     <string name="relay_channel">دفتری اطلاعات (کاپیاں)</string>
     <string name="relay_channel_desc">دفتری اطلاعات کی کاپیاں، گھڑیوں اور ذاتی پروفائل کے دوسرے ریڈرز کے لیے</string>
     <string name="relay_subtext">دفتر</string>
@@ -455,14 +456,14 @@
     <string name="notif_settings_desc">جو نہیں چاہییں انہیں خاموش کریں</string>
 
     <string name="battery_intro">بہت سے فون بیٹری بچانے کے لیے بیک گراؤنڈ میں ایپس روک دیتے ہیں۔ تب دفتری ایپس کو پیغامات دیر سے ملتے ہیں یا بالکل نہیں ملتے۔ Shelter اور اپنی اہم دفتری ایپس کو دونوں پروفائلز میں بیک گراؤنڈ میں چلنے کی اجازت دیں۔</string>
-    <string name="battery_your_phone">آپ کے %1$s پر</string>
-    <string name="battery_honor">ترتیبات، بیٹری، ایپ لانچ: Shelter اور دفتری ایپس (بریف کیس بیج والی) تلاش کریں، “خودکار طور پر منظم کریں” بند کریں اور آٹو لانچ، ثانوی لانچ اور بیک گراؤنڈ میں چلنے کی اجازت دیں۔</string>
-    <string name="battery_xiaomi">ترتیبات، ایپس، ایپس کا انتظام: Shelter اور ہر اہم دفتری ایپ کھولیں، آٹو اسٹارٹ آن کریں، اور بیٹری سیور کو “کوئی پابندی نہیں” پر رکھیں۔</string>
-    <string name="battery_samsung">ترتیبات، بیٹری، بیک گراؤنڈ استعمال کی حدیں: Shelter اور اپنی دفتری ایپس کو “کبھی نہ سونے والی ایپس” میں شامل کریں، اور یقینی بنائیں کہ “غیر استعمال شدہ ایپس کو سلا دیں” انہیں نہ پکڑے۔</string>
-    <string name="battery_oppo">ترتیبات، بیٹری، ایپ بیٹری مینجمنٹ (یا مزید ترتیبات): Shelter اور اپنی دفتری ایپس کے لیے بیک گراؤنڈ سرگرمی اور آٹو لانچ کی اجازت دیں۔</string>
-    <string name="battery_vivo">ترتیبات، بیٹری، بیک گراؤنڈ پاور کے استعمال کا انتظام: Shelter اور اپنی دفتری ایپس کے لیے بیک گراؤنڈ میں زیادہ پاور کے استعمال کی اجازت دیں۔</string>
-    <string name="battery_pixel">ترتیبات، ایپس، Shelter (اور ہر دفتری ایپ)، ایپ کی بیٹری کا استعمال: “غیر محدود” چنیں۔</string>
-    <string name="battery_other">ترتیبات، بیٹری یا ایپس میں “بیک گراؤنڈ سرگرمی”، “آٹو اسٹارٹ” یا “بیٹری کی بہتر سازی” تلاش کریں، اور دونوں پروفائلز میں Shelter اور اپنی دفتری ایپس کے لیے اس کی اجازت دیں۔</string>
+    <string name="battery_your_phone">آپ کے %1$s فون پر</string>
+    <string name="battery_honor">ترتیبات، بیٹری، ایپ لانچ کھولیں۔ Shelter اور ہر دفتری ایپ تلاش کریں (ان پر بریف کیس بیج ہوتا ہے)۔ “خودکار طور پر منظم کریں” بند کریں، پھر آٹو لانچ، ثانوی لانچ اور بیک گراؤنڈ میں چلنے کی اجازت دیں۔</string>
+    <string name="battery_xiaomi">ترتیبات، ایپس، ایپس کا انتظام، Shelter کھولیں۔ آٹو اسٹارٹ آن کریں اور بیٹری سیور کو “کوئی پابندی نہیں” پر رکھیں۔ ہر اہم دفتری ایپ کے لیے بھی یہی کریں۔</string>
+    <string name="battery_samsung">ترتیبات، بیٹری، بیک گراؤنڈ استعمال کی حدیں، “کبھی نہ سونے والی ایپس” کھولیں اور Shelter اور اپنی دفتری ایپس شامل کریں۔ پھر دیکھیں کہ “غیر استعمال شدہ ایپس کو سلا دیں” انہیں نہ پکڑے۔</string>
+    <string name="battery_oppo">ترتیبات، بیٹری، ایپ بیٹری مینجمنٹ (یا مزید ترتیبات) کھولیں۔ Shelter کے لیے بیک گراؤنڈ سرگرمی اور آٹو لانچ کی اجازت دیں۔ ہر دفتری ایپ کے لیے بھی یہی کریں۔</string>
+    <string name="battery_vivo">ترتیبات، بیٹری، بیک گراؤنڈ پاور کے استعمال کا انتظام کھولیں۔ Shelter کے لیے بیک گراؤنڈ میں زیادہ پاور کے استعمال کی اجازت دیں۔ ہر دفتری ایپ کے لیے بھی یہی کریں۔</string>
+    <string name="battery_pixel">ترتیبات، ایپس، Shelter، ایپ کی بیٹری کا استعمال کھولیں اور “غیر محدود” چنیں۔ ہر دفتری ایپ کے لیے بھی یہی کریں۔</string>
+    <string name="battery_other">ترتیبات، بیٹری یا ترتیبات، ایپس میں بیک گراؤنڈ سرگرمی، آٹو اسٹارٹ یا بیٹری کی بہتر سازی تلاش کریں۔ دونوں پروفائلز میں Shelter اور اپنی دفتری ایپس کے لیے اس کی اجازت دیں۔</string>
     <string name="battery_open">ترتیبات کھولیں</string>
     <string name="battery_open_optimization">بیٹری کی بہتر سازی</string>
     <string name="battery_open_optimization_desc">وہ فہرست جہاں ایپس کو بغیر پابندی چلنے کی اجازت دی جاتی ہے</string>
@@ -473,9 +474,9 @@
 
     <!-- Lists -->
     <string name="list_banner_ok">سمجھ گیا</string>
-    <string name="list_banner_main">آپ کی ذاتی ایپس۔ دفتری پروفائل میں کاپی ڈالنے یا مزید اختیارات کے لیے کسی پر ٹیپ کریں۔</string>
-    <string name="list_banner_work">دفتری پروفائل کی ایپس (بریف کیس بیج والی)۔ منجمد کرنے، کھولنے یا انتظام کے لیے کسی پر ٹیپ کریں۔</string>
-    <string name="list_banner_work_swipe">دفتری پروفائل کی ایپس (بریف کیس بیج والی)۔ اختیارات کے لیے کسی پر ٹیپ کریں؛ منجمد یا غیر منجمد کرنے کے لیے بائیں سوائپ کریں، کھولنے کے لیے دائیں۔</string>
+    <string name="list_banner_main">آپ کی ذاتی ایپس۔ کسی ایپ کو دفتری پروفائل میں کاپی کرنے یا مزید اختیارات دیکھنے کے لیے اس پر ٹیپ کریں۔</string>
+    <string name="list_banner_work">آپ کی دفتری پروفائل کی ایپس۔ اختیارات کے لیے کسی پر ٹیپ کریں۔</string>
+    <string name="list_banner_work_swipe">آپ کی دفتری پروفائل کی ایپس۔ اختیارات کے لیے کسی پر ٹیپ کریں۔ منجمد یا غیر منجمد کرنے کے لیے بائیں سوائپ کریں۔ کھولنے کے لیے دائیں سوائپ کریں۔</string>
     <string name="swipe_open">کھولیں</string>
     <string name="swipe_freeze">منجمد کریں</string>
     <string name="swipe_unfreeze">غیر منجمد کریں</string>
@@ -504,7 +505,7 @@
     <string name="look_swipe">سوائپ ایکشنز</string>
     <string name="look_swipe_desc">منجمد یا غیر منجمد کرنے کے لیے بائیں سوائپ کریں، کھولنے کے لیے دائیں</string>
     <string name="look_grey">منجمد ایپس کے لیے سرمئی آئیکنز</string>
-    <string name="look_grey_desc">منجمد اور موقوف ایپس ویسی ہی نظر آئیں</string>
+    <string name="look_grey_desc">منجمد اور موقوف ایپس سرمئی دکھتی ہیں</string>
     <string name="look_banners">ایپ کی فہرستوں پر تجاویز دوبارہ دکھائیں</string>
     <string name="look_banners_desc">وہ مختصر وضاحتیں جو آپ نے “سمجھ گیا” سے ہٹا دی تھیں</string>
     <string name="look_banners_done">Shelter اگلی بار کھلنے پر یہ دوبارہ نظر آئیں گی۔</string>
@@ -551,7 +552,7 @@
     <string name="apps_default_browser">دفتری ایپس میں لنکس کے لیے براؤزر</string>
     <string name="apps_default_mail">میل ایپ</string>
     <string name="apps_default_maps">نقشہ ایپ</string>
-    <string name="apps_default_ask">ہر بار پوچھیں (Android فیصلہ کرے)</string>
+    <string name="apps_default_ask">نہیں چنی گئی: Android ہر بار پوچھتا ہے</string>
     <string name="apps_default_none">اس قسم کی کوئی ایپ ابھی دفتری پروفائل میں نہیں۔</string>
     <string name="apps_stores">دفتری پروفائل میں ایپ اسٹورز</string>
     <string name="apps_store_there">پہلے سے دفتری پروفائل میں</string>
@@ -562,13 +563,13 @@
     <string name="apps_from_link_desc">کسی APK یا ڈاؤن لوڈ صفحے کا پتا پیسٹ کریں؛ یہ دفتری پروفائل کے براؤزر میں کھلتا ہے، اس لیے ڈاؤن لوڈ وہیں پہنچتا ہے</string>
     <string name="apps_updates_downloads">Download میں اپ ڈیٹس</string>
     <string name="apps_updates_downloads_desc">آپ کے Download فولڈر میں ان ایپس کی نئی APK فائلیں جو صرف دفتری پروفائل میں ہیں</string>
-    <string name="apps_updates_needs_shizuku">یہ Shizuku کے ذریعے انسٹال ہوتا ہے۔ Shizuku شروع کریں اور ترتیبات میں “Shizuku سے ایپس کلون کریں” آن کریں۔</string>
-    <string name="apps_updates_needs_files">Download میں دیکھنے کے لیے Shelter کو آپ کی ذاتی پروفائل میں تمام فائلوں تک رسائی درکار ہے۔ فائل شٹل آن کریں (ترتیبات)، جو یہ رسائی مانگتا ہے، یا اپ ڈیٹ “Shelter میں APK انسٹال کریں” سے انسٹال کریں۔</string>
+    <string name="apps_updates_needs_shizuku">یہ Shizuku کے ذریعے انسٹال ہوتا ہے۔ Shizuku شروع کریں اور ترتیبات میں “Shizuku سے ایپس کاپی کریں” آن کریں۔</string>
+    <string name="apps_updates_needs_files">Download میں دیکھنے کے لیے Shelter کو آپ کی ذاتی پروفائل میں تمام فائلوں تک رسائی درکار ہے۔ فائل شٹل آن کریں (ترتیبات)، جو یہ رسائی مانگتا ہے، یا اپ ڈیٹ “دفتری پروفائل میں ایپ فائل انسٹال کریں” سے انسٹال کریں۔</string>
     <string name="apps_updates_none">Download میں صرف دفتری پروفائل والی ایپس کی کوئی نئی APK فائل نہیں۔</string>
     <string name="apps_updates_found">اپ ڈیٹ انسٹال کریں</string>
 
     <!-- Updates -->
-    <string name="update_intro">Shelter Plus کی اپ ڈیٹس GitHub پر آتی ہیں۔ یہ نیا ورژن تلاش کر کے آپ کے لیے انسٹال کر سکتا ہے۔</string>
+    <string name="update_intro">Shelter Plus کے نئے ورژن GitHub پر آتے ہیں۔ یہ انہیں ڈھونڈ کر آپ کے لیے انسٹال کر سکتا ہے۔</string>
     <string name="update_this">یہ فون</string>
     <string name="update_installed">انسٹال شدہ: %1$s</string>
     <string name="update_check">اپ ڈیٹ کی جانچ کریں</string>
@@ -624,28 +625,29 @@
     <string name="health_profile">دفتری پروفائل</string>
     <string name="health_profile_ok">Shelter دفتری پروفائل کا انتظام کرتا ہے اور اس تک پہنچ سکتا ہے۔</string>
     <string name="health_profile_bad">Shelter دفتری پروفائل تک نہیں پہنچ پا رہا۔ ایک بار دفتری ٹیب کھولیں، یا فون ری اسٹارٹ کریں۔</string>
-    <string name="health_restart">کوئی ری اسٹارٹ باقی نہیں</string>
+    <string name="health_restart">اپ ڈیٹ کے بعد ری اسٹارٹ</string>
     <string name="health_restart_desc">اپ ڈیٹ کے بعد، کچھ لاک ترتیبات کے لیے فون کو ایک بار ری اسٹارٹ کرنا پڑتا ہے۔</string>
     <string name="health_shizuku">Shizuku</string>
     <string name="health_shizuku_ok">چل رہا ہے۔</string>
-    <string name="health_shizuku_off">“Shizuku سے ایپس کلون کریں” آن ہے، لیکن Shizuku نہیں چل رہا۔ اسے Shizuku ایپ میں شروع کریں (ری اسٹارٹ کے بعد اسے شروع ہونے کے لیے Wi-Fi چاہیے)۔</string>
-    <string name="health_usage">دفتری پروفائل میں استعمال تک رسائی</string>
-    <string name="health_usage_desc">چھوڑنے کے بعد منجمد کرنے، حدوں، قرنطینہ اور اعداد و شمار کے لیے درکار۔</string>
-    <string name="health_listener">دفتری پروفائل میں اطلاع تک رسائی</string>
-    <string name="health_listener_desc">واچ ریلے اور خاموش ایپس کے لیے درکار، جو آپ استعمال کرتے ہیں۔</string>
-    <string name="health_link">پروفائلز کے درمیان کنکشن</string>
-    <string name="health_link_desc">واچ ریلے کے لیے “دفتری اسکرین شاٹس سنک کریں” آن ہونا ضروری ہے (ترتیبات)۔</string>
-    <string name="health_notifications">Shelter اطلاعات دکھا سکتا ہے</string>
-    <string name="health_notifications_desc">کوڈز، واچ ریلے، اپ ڈیٹس اور رپورٹس اطلاعات کے طور پر دکھائی جاتی ہیں۔</string>
-    <string name="health_codes">کوڈ ریلے کے پاس اطلاع تک رسائی ہے</string>
-    <string name="health_codes_desc">اس کے بغیر کوئی تصدیقی کوڈ نہیں ملتا۔</string>
-    <string name="health_battery">بیٹری: Shelter بیک گراؤنڈ میں چل سکتا ہے</string>
-    <string name="health_battery_desc">ورنہ سسٹم Shelter کو روک سکتا ہے، اور آٹومیشن دیر سے چلتی ہے۔</string>
+    <string name="health_shizuku_off">“Shizuku سے ایپس کاپی کریں” آن ہے، لیکن Shizuku نہیں چل رہا۔ اسے Shizuku ایپ میں شروع کریں۔ فون ری اسٹارٹ ہونے کے بعد Shizuku کو شروع ہونے کے لیے Wi-Fi چاہیے۔</string>
+    <string name="health_shizuku_off_short">ابھی Shizuku نہیں چل رہا۔ اسے کھول کر شروع کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="health_usage">یہ دیکھنا کہ آپ کون سی دفتری ایپس استعمال کرتے ہیں</string>
+    <string name="health_usage_desc">چھوڑنے کے بعد منجمد کرنے، حدوں، ناقابلِ اعتبار ایپس اور اعداد و شمار کے لیے درکار۔</string>
+    <string name="health_listener">دفتری اطلاعات پڑھنا</string>
+    <string name="health_listener_desc">گھڑی کے الرٹس اور خاموش ایپس کے لیے درکار، جو آپ استعمال کرتے ہیں۔</string>
+    <string name="health_link">دونوں طرف کے درمیان رابطہ</string>
+    <string name="health_link_desc">گھڑی کے الرٹس آتے رہتے ہیں۔ ترتیبات میں “دفتری اسکرین شاٹس کاپی کریں” آن ہونا ضروری ہے۔</string>
+    <string name="health_notifications">Shelter کی اطلاعات</string>
+    <string name="health_notifications_desc">کوڈز، گھڑی کے الرٹس، اپ ڈیٹس اور رپورٹس اطلاعات کے طور پر دکھائی جاتی ہیں۔</string>
+    <string name="health_codes">لاگ ان کوڈز کاپی کرنا</string>
+    <string name="health_codes_desc">لاگ ان کوڈز ڈھونڈنے کے لیے Shelter کو اطلاع تک رسائی درکار ہے۔</string>
+    <string name="health_battery">بیک گراؤنڈ میں چلنا</string>
+    <string name="health_battery_desc">اس کے بغیر Android، Shelter کو روک سکتا ہے، اور آٹومیشن دیر سے چلتی ہے۔</string>
     <string name="health_errors">پچھلے ایک دن کی خرابیاں</string>
     <string name="health_errors_none">کوئی نہیں۔</string>
     <plurals name="health_errors_some">
-        <item quantity="one">Shelter کے لاگ میں %1$d خرابی۔ اگر کچھ کام نہ کرے تو لاگ شیئر کریں (جائزہ، بیک اپ اور مدد)۔</item>
-        <item quantity="other">Shelter کے لاگ میں %1$d خرابیاں۔ اگر کچھ کام نہ کرے تو لاگ شیئر کریں (جائزہ، بیک اپ اور مدد)۔</item>
+        <item quantity="one">Shelter کے لاگ میں %1$d خرابی۔ اگر کچھ کام نہ کرے تو Shelter کا لاگ شیئر کریں (جائزہ، بیک اپ اور مدد)۔</item>
+        <item quantity="other">Shelter کے لاگ میں %1$d خرابیاں۔ اگر کچھ کام نہ کرے تو Shelter کا لاگ شیئر کریں (جائزہ، بیک اپ اور مدد)۔</item>
     </plurals>
     <string name="health_report">مدد حاصل کرنا</string>
     <string name="health_share">فون رپورٹ شیئر کریں</string>
@@ -665,7 +667,7 @@
     <string name="help_freezing_text">منجمد ایپ مکمل طور پر بند ہو جاتی ہے: یہ چل نہیں سکتی، اطلاعات نہیں دکھا سکتی اور غیر منجمد کرنے تک ہوم اسکرین سے غائب رہتی ہے۔ اس کا ڈیٹا برقرار رہتا ہے۔\n\nموقوف ایپ کا آئیکن رہتا ہے لیکن وہ کھل نہیں سکتی اور خاموش رہتی ہے۔\n\nکسی ایپ کو آپ کو ٹریک کرنے یا بیک گراؤنڈ میں بیٹری ختم کرنے سے روکنے کا Android پر سب سے مضبوط طریقہ منجمد کرنا ہے۔</string>
     <string name="help_cloning">ایپس کلون کرنا</string>
     <string name="help_cloning_desc">کسی ایپ کو دفتری پروفائل میں ڈالنا</string>
-    <string name="help_cloning_text">کلون کرنے سے کسی ایپ کی دوسری، آزاد کاپی دفتری پروفائل میں آ جاتی ہے۔ دونوں کاپیاں ایک ہی ایپ ہیں جو ایک بار محفوظ ہوتی ہے، لیکن ہر ایک کا اپنا ڈیٹا ہوتا ہے اور وہ الگ اکاؤنٹ سے سائن ان ہو سکتی ہے۔\n\nجن فونز کا انسٹالر انکار کرتا ہے (کچھ Honor اور Huawei فون)، ان پر ترتیبات میں “Shizuku سے ایپس کلون کریں” آن کریں۔</string>
+    <string name="help_cloning_text">کلون کرنے سے کسی ایپ کی دوسری، آزاد کاپی دفتری پروفائل میں آ جاتی ہے۔ دونوں کاپیاں ایک ہی ایپ ہیں جو ایک بار محفوظ ہوتی ہے، لیکن ہر ایک کا اپنا ڈیٹا ہوتا ہے اور وہ الگ اکاؤنٹ سے سائن ان ہو سکتی ہے۔\n\nجن فونز کا انسٹالر انکار کرتا ہے (کچھ Honor اور Huawei فون)، ان پر ترتیبات میں “Shizuku سے ایپس کاپی کریں” آن کریں۔</string>
     <string name="help_guides">گائیڈز</string>
     <string name="help_keyboard">دفتری پروفائل میں کی بورڈ</string>
     <string name="help_keyboard_desc">دفتری ایپس کی اپنی کی بورڈ فہرست ہوتی ہے</string>
@@ -675,12 +677,12 @@
     <string name="help_shizuku_text">Shizuku ایک مفت ایپ ہے جو دوسری ایپس کو آپ کی اجازت سے، روٹ کے بغیر، چند سسٹم کمانڈز چلانے دیتی ہے۔ Shelter اسے سسٹم انسٹالر کے بغیر ایپس کلون کرنے، APK فائلیں دفتری پروفائل میں انسٹال کرنے، دفتری پروفائل کے اندر خود کو رسائیاں دینے، اور ذاتی ایپس بند کرنے کے لیے استعمال کرتا ہے۔\n\nروٹ کے بغیر، Shizuku وائرلیس ڈیبگنگ کے ذریعے شروع ہوتا ہے، جس کے لیے Wi-Fi چاہیے، اور ہر ری اسٹارٹ کے بعد اسے دوبارہ شروع کرنا پڑتا ہے۔</string>
     <string name="help_screenshots">پروفائلز کے درمیان اسکرین شاٹس اور فائلیں</string>
     <string name="help_screenshots_desc">سنک، شیئر، فائل شٹل</string>
-    <string name="help_screenshots_text">• “دفتری اسکرین شاٹس سنک کریں” دفتری ایپس کے اسکرین شاٹس آپ کی گیلری اور کلپ بورڈ میں کاپی کرتا ہے۔\n• “دفتری / ذاتی پروفائل میں بھیجیں” ہر شیئر مینو میں نظر آتا ہے۔\n• فائل شٹل ہر پروفائل کی فائلیں دوسری پروفائل کی فائلز ایپ میں دکھاتا ہے۔\n• فائلیں (Plus ٹیب) فولڈر سنک، فولڈرز کی منتقلی اور شیئر مینو میں دفتری ایپس شامل کرتا ہے۔</string>
+    <string name="help_screenshots_text">• “دفتری اسکرین شاٹس کاپی کریں” دفتری ایپس کے اسکرین شاٹس آپ کی گیلری اور کلپ بورڈ میں ڈالتا ہے۔\n• “دفتری / ذاتی پروفائل میں بھیجیں” ہر شیئر مینو میں نظر آتا ہے۔\n• فائل شٹل ہر پروفائل کی فائلیں دوسری پروفائل کی فائلز ایپ میں دکھاتا ہے۔\n• فائلیں (Plus ٹیب) فولڈر سنک، فولڈرز کی منتقلی اور شیئر مینو میں دفتری ایپس شامل کرتا ہے۔</string>
     <string name="help_switching">اصل Shelter سے آنا</string>
-    <string name="help_switching_desc">کم سے کم نقصان کے ساتھ کیسے منتقل ہوں</string>
+    <string name="help_switching_desc">منتقل ہوں اور اپنی ایپس اور ڈیٹا رکھیں</string>
     <string name="help_switching_text">اصل Shelter اور Shelter Plus پر مختلف کیز سے دستخط ہیں، اس لیے Android ایک کو دوسرے میں اپ ڈیٹ نہیں کر سکتا، اور دفتری پروفائل اسی ایپ کی ہوتی ہے جس نے اسے بنایا۔\n\n1۔ اصل Shelter میں، اگر یہ سہولت ہو تو اپنی دفتری ایپس کی فہرست ایکسپورٹ کریں، یا انہیں نوٹ کر لیں؛ جو فائلیں چاہییں وہ دفتری پروفائل سے باہر کاپی کر لیں۔\n2۔ دفتری پروفائل ہٹائیں (ترتیبات، اکاؤنٹس، دفتری پروفائل، ہٹائیں)۔\n3۔ اصل Shelter ان انسٹال کریں اور Shelter Plus انسٹال کریں۔\n4۔ Shelter Plus سیٹ اپ کریں، پھر Plus ٹیب، ایپس، “فہرست سے دفتری پروفائل دوبارہ بنائیں” آپ کی فہرست کی ہر چیز ایک ساتھ کلون کر دیتا ہے۔\n\nپرانی دفتری ایپس کے اندر کا ڈیٹا (چیٹس، لاگ انز) کوئی بھی ایپ روٹ کے بغیر منتقل نہیں کر سکتی؛ دوبارہ سائن ان کریں یا ہر ایپ کا اپنا بیک اپ استعمال کریں۔</string>
     <string name="help_limits">Android کس چیز کی اجازت نہیں دیتا</string>
-    <string name="help_limits_desc">تاکہ آپ اسے تلاش نہ کرتے رہیں</string>
+    <string name="help_limits_desc">وہ کام جو Shelter نہیں کر سکتا، اور کیوں</string>
     <string name="help_limits_text">• ایک سے زیادہ دفتری پروفائل: Android ایک کی اجازت دیتا ہے۔ موڈز اس کے سب سے قریب ہیں۔\n• دفتری پروفائل میں SMS: Android 11 اور اس کے بعد کبھی نہیں۔ کوڈ ریلے استعمال کریں۔\n• کسی ایپ کو اس کے ڈیٹا سمیت پروفائلز کے درمیان منتقل کرنا: روٹ درکار ہے۔\n• دفتری پروفائل کے اندر SD کارڈز اور USB اسٹکس: آپ کے اپنے فون پر نہیں۔\n• سسٹم کے دفتری سوئچ کی طرح پوری پروفائل کو موقوف کرنا: اس کے بجائے سب کچھ منجمد کرنے کی سہولت ہے۔\n• دفتری ایپس کے لیے SMS یا USB فائل ٹرانسفر بلاک کرنا: صرف کمپنی کی ملکیت والے فونز پر۔</string>
     <string name="help_tips">تجاویز</string>
     <string name="help_tips_show">Plus ٹیب پر ایک مشورہ</string>
@@ -690,7 +692,7 @@
         <item>دفتری ایپ کو منجمد کرنے کے لیے بائیں سوائپ کریں، کھولنے کے لیے دائیں۔</item>
         <item>کئی ایپس چننے کے لیے انہیں دبائے رکھیں اور ایک ساتھ منجمد، کلون یا گروپ کریں۔</item>
         <item>موڈ ایپس کے پورے سیٹ بدل دیتا ہے: ہفتے کے دنوں میں “کام” اور ہفتے کو “ویک اینڈ” آزمائیں۔</item>
-        <item>کسی زبردستی کی یا ناقابلِ اعتبار ایپ کو قرنطینہ میں ڈالیں: اس سے کیمرا، مائیکروفون اور مقام چھن جاتے ہیں، اور بیک گراؤنڈ میں انٹرنیٹ بھی۔</item>
+        <item>جو ایپ ضروری ہو مگر قابلِ اعتبار نہ ہو، اسے ناقابلِ اعتبار ایپس میں شامل کریں: اس سے کیمرا، مائیکروفون اور مقام چھن جاتے ہیں، اور بیک گراؤنڈ میں انٹرنیٹ بھی۔</item>
         <item>دفتری پروفائل میں دوسرے WhatsApp کی تصدیق کے لیے “تصدیقی کوڈز کاپی کریں” آن کریں۔</item>
         <item>آپ کی گھڑی دفتری اطلاعات دکھا سکتی ہے: اطلاعات، “دفتری اطلاعات ذاتی پروفائل میں دکھائیں”۔</item>
         <item>یومیہ حد وقت پورا ہونے پر ایپ کو آدھی رات تک موقوف کر دیتی ہے۔</item>
@@ -701,11 +703,13 @@
         <item>ٹریکر اسکین دکھاتا ہے کہ کن دفتری ایپس میں اشتہاری اور اینالیٹکس لائبریریاں ہیں۔</item>
     </string-array>
     <string name="help_recipes">MacroDroid اور Tasker کے لیے ترکیبیں</string>
-    <string name="help_recipes_more">مزید ترکیبیں</string>
+    <string name="help_recipes_more">آٹومیشن کے تیار آئیڈیاز</string>
+    <string name="help_recipes_status">آٹومیشن ایپس کے لیے آئیڈیاز</string>
+    <string name="help_community_status">مسئلہ بتائیں، ترجمہ کریں، کریڈٹس</string>
     <string name="help_recipes_more_desc">Shelter کے پلگ ان اور شرائط استعمال کرنے والے آئیڈیاز</string>
     <string name="help_recipes_text">• دفتر پہنچنا (Wi-Fi نیٹ ورک): Shelter پلگ ان، “کوئی گروپ غیر منجمد کریں”: کام۔ نکلنا: “کوئی گروپ منجمد کریں”۔\n• گاڑی کا Bluetooth جڑ جائے: دفتری پروفائل میں اپنی نیویگیشن ایپ غیر منجمد کریں۔\n• سونے کا وقت (وقت 23:00): “آٹو فریز فہرست منجمد کریں اور لاک کریں”۔\n• جب تک Shelter کی شرط “فوکس سیشن جاری ہے” درست ہو: ڈسٹرب نہ کریں آن کریں۔\n• جب تک Shelter کی شرط “موڈ کام آن ہے” درست ہو: رنگ ٹون کو وائبریٹ پر کریں۔\n• رات کو فون چارج ہو رہا ہو: ہر دفتری ایپ منجمد کریں؛ صبح چارجر نکالا جائے: سب کچھ غیر منجمد کریں۔\n\nShelter ان میں سے زیادہ تر کام خود بھی کر سکتا ہے: آٹومیشن، اصول۔</string>
     <string name="help_community">کمیونٹی</string>
-    <string name="help_report_desc">فون رپورٹ کے ساتھ</string>
+    <string name="help_report_desc">ہیلتھ چیک کھولتا ہے۔ رپورٹ وہاں سے بھیجیں</string>
     <string name="help_contributors">کریڈٹس</string>
     <string name="help_contributors_desc">Shelter Plus کے پیچھے لوگ اور پروجیکٹس</string>
     <string name="help_contributors_text">• Shelter Plus، اس کی اصلاحات اور اضافے: Essam۔\n• Shelter، وہ ایپ جس پر Shelter Plus بنا ہے: Peter Cai (PeterCxy) اور Shelter کے معاونین۔\n• Shelter کے ترجمے: Weblate کے رضاکار۔\n• Shizuku: RikkaApps۔\n• آئیکنز: Google کے Material Symbols (Apache License 2.0)۔\n\nShelter Plus، Shelter کی طرح، GPL 3.0 کے تحت مفت سافٹ ویئر ہے۔</string>
@@ -749,7 +753,8 @@
 
     <!-- Manage page -->
     <string name="manage_dates">انسٹال اور اپ ڈیٹ</string>
-    <string name="manage_dates_line">%1$s کو انسٹال ہوئی، آخری اپ ڈیٹ %2$s کو</string>
+    <string name="manage_dates_line">دفتری پروفائل میں شامل: %1$s · ایپ کی اپ ڈیٹ: %2$s</string>
+    <string name="manage_dates_added">دفتری پروفائل میں شامل: %1$s</string>
     <string name="manage_trackers_tap">اشتہاری اور اینالیٹکس لائبریریاں تلاش کرنے کے لیے ٹیپ کریں</string>
     <string name="manage_trackers_none">کوئی معروف ٹریکر نہیں</string>
 
@@ -772,7 +777,7 @@
     <string name="rules_entry_desc">“جب یہ ہو، تو وہ کریں”، کسی دوسری ایپ کے بغیر</string>
     <string name="rules_intro">اصول دفتری پروفائل کے اندر چلتے ہیں۔ جب کوئی اصول کسی واقعے کا انتظار کر رہا ہو تو Shelter ایک چھوٹی سی اطلاع دکھاتا رہتا ہے۔</string>
     <string name="rules_yours">آپ کے اصول</string>
-    <string name="rules_none">ابھی کوئی اصول نہیں۔</string>
+    <string name="rules_none">ابھی کوئی اصول نہیں</string>
     <string name="rules_add">اصول شامل کریں</string>
     <string name="rules_add_desc">چنیں کہ کیا ہو، پھر یہ کہ Shelter کیا کرے</string>
     <string name="rules_when">جب</string>
@@ -827,7 +832,7 @@
     <string name="nfc_failed">ٹیگ پر لکھا نہیں جا سکا۔ اسے ساکن رکھیں اور دوبارہ کوشش کریں۔</string>
     <string name="condition_entry">MacroDroid اور Tasker کے لیے شرائط</string>
     <string name="condition_entry_desc">انہیں “Shelter کا کوئی موڈ آن ہے” یا “فوکس سیشن جاری ہے” کا انتظار کرنے دیں</string>
-    <string name="condition_entry_text">MacroDroid میں ایک پابندی (Constraint) شامل کریں (یا Tasker میں ایک State) جس کی قسم “Tasker/Locale Plugin” ہو، اور “Shelter Plus کی شرط” چنیں۔ کوئی موڈ چنیں، یا “فوکس سیشن جاری ہے”۔\n\nجب موڈ یا فوکس سیشن بدلے تو Shelter آٹومیشن ایپ کو بتاتا ہے۔ Shelter کی اپنی اسکرینز پر کی گئی تبدیلیاں فوراً پہنچ جاتی ہیں؛ کہیں اور کی گئی تبدیلیوں (شیڈول، اصول، ٹائلز) کے لیے وہ کنکشن درکار ہے جسے “دفتری اسکرین شاٹس سنک کریں” کھلا رکھتا ہے۔</string>
+    <string name="condition_entry_text">MacroDroid میں ایک پابندی (Constraint) شامل کریں (یا Tasker میں ایک State) جس کی قسم “Tasker/Locale Plugin” ہو، اور “Shelter Plus کی شرط” چنیں۔ کوئی موڈ چنیں، یا “فوکس سیشن جاری ہے”۔\n\nجب موڈ یا فوکس سیشن بدلے تو Shelter آٹومیشن ایپ کو بتاتا ہے۔ Shelter کی اپنی اسکرینز پر کی گئی تبدیلیاں فوراً پہنچ جاتی ہیں؛ کہیں اور کی گئی تبدیلیوں (شیڈول، اصول، ٹائلز) کے لیے وہ کنکشن درکار ہے جسے “دفتری اسکرین شاٹس کاپی کریں” کھلا رکھتا ہے۔</string>
     <string name="condition_plugin_label">Shelter Plus کی شرط</string>
     <string name="condition_title">Shelter Plus: درست، جب تک…</string>
     <string name="condition_focus">فوکس سیشن جاری ہے</string>
@@ -840,7 +845,7 @@
     <string name="files_sync_settings">سنک کی ترتیبات</string>
     <string name="files_sync_settings_desc">اسکرین شاٹس، ریکارڈنگز اور فولڈرز، دونوں سمتوں میں</string>
     <string name="files_sync_status">حال ہی میں کیا سنک ہوا</string>
-    <string name="files_sync_status_desc">آخری کاپیاں، Shelter کے لاگ سے</string>
+    <string name="files_sync_status_desc">وہ فائلیں جو Shelter نے آخری بار کاپی کیں</string>
     <string name="files_sync_none">ابھی کچھ سنک نہیں ہوا۔</string>
     <string name="files_share">شیئر مینو</string>
     <string name="files_share_targets">شیئر مینو میں دفتری ایپس</string>
@@ -869,7 +874,7 @@
     <string name="files_shortcut_unsupported">آپ کی ہوم اسکرین ایپ دوسری ایپس سے شارٹ کٹس قبول نہیں کرتی۔</string>
     <string name="files_open_downloads">دفتری پروفائل کی فائلیں کھولیں</string>
     <string name="files_open_downloads_desc">دفتری پروفائل کی فائلز ایپ، Download پر</string>
-    <string name="files_more">مزید</string>
+    <string name="files_more">فائلیں منتقل کرنے کے دوسرے طریقے</string>
     <string name="files_more_desc">ہر شیئر مینو میں “دفتری / ذاتی پروفائل میں بھیجیں”، فائل شٹل، بیک اپ فولڈر کو دفتری پروفائل میں کاپی کرنا اور تمام دفتری فائلیں باہر کاپی کرنا، یہ سب دفتری پروفائل کی ترتیبات میں “پروفائلز کے درمیان شیئرنگ” اور “لاک اور سیکیورٹی” کے تحت ہیں۔</string>
     <!-- Settings search -->
     <string name="search_settings_title">ترتیبات میں تلاش کریں</string>
@@ -889,7 +894,7 @@
     <string name="hub_show_all_desc">سادہ منظر آن ہے۔ سب کچھ دیکھنے کے لیے ٹیپ کریں۔</string>
     <!-- Automation API (every feature for MacroDroid, Tasker, ...) -->
     <string name="api_events">آٹومیشن ایپس کو بتائیں کہ کیا ہو رہا ہے</string>
-    <string name="api_events_desc">موڈ کی تبدیلیاں، فوکس سیشن، منجمد یا غیر منجمد ہونے والی ایپس، پوری ہونے والی حدیں، نئی ایپس، اپ ڈیٹس۔ یہ ایک براڈکاسٹ کے طور پر بھیجا جاتا ہے جسے کوئی بھی ایپ وصول کر سکتی ہے۔ دفتری پروفائل کے ایونٹس کے لیے “دفتری اسکرین شاٹس سنک کریں” کا آن ہونا ضروری ہے۔</string>
+    <string name="api_events_desc">موڈ کی تبدیلیاں، فوکس سیشن، منجمد یا غیر منجمد ہونے والی ایپس، پوری ہونے والی حدیں، نئی ایپس، اپ ڈیٹس۔ یہ ایک براڈکاسٹ کے طور پر بھیجا جاتا ہے جسے کوئی بھی ایپ وصول کر سکتی ہے۔ دفتری پروفائل کے ایونٹس کے لیے “دفتری اسکرین شاٹس کاپی کریں” کا آن ہونا ضروری ہے۔</string>
     <string name="api_dangerous">ایسی کمانڈز کی اجازت دیں جو ڈیٹا حذف یا ظاہر کر سکتی ہیں</string>
     <string name="api_dangerous_desc">پروفائل مٹانا، ایپ ڈیٹا صاف کرنا، سرٹیفکیٹس، اطلاعات کی ہسٹری، فلٹر کا لاگ اور اس جیسی چیزیں۔ بند ہو تو دوسری ایپس کو ان کے لیے “اجازت نہیں” ملتا ہے۔</string>
     <string name="api_dangerous_confirm">پھر کوئی بھی ایپ جسے آپ Shelter کنٹرول کرنے دیں، دفتری پروفائل حذف کر سکتی ہے، دفتری ایپس کا ڈیٹا صاف کر سکتی ہے، سرٹیفکیٹس انسٹال کر سکتی ہے یا آپ کی دفتری اطلاعات کی ہسٹری پڑھ سکتی ہے۔ اسے صرف تب آن کریں جب آپ کو اس فون کی ہر آٹومیشن ایپ پر بھروسہ ہو۔</string>
@@ -897,19 +902,19 @@
     <string name="api_dangerous_off">یہ کمانڈ ڈیٹا حذف یا ظاہر کر سکتی ہے۔ پہلے Shelter (آٹومیشن) میں “ایسی کمانڈز کی اجازت دیں جو ڈیٹا حذف یا ظاہر کر سکتی ہیں” آن کریں۔</string>
     <string name="api_lock_refused">Shelter کا لاک نہیں کھولا گیا</string>
     <string name="api_docs">آٹومیشن ایپس کے لیے ہر کمانڈ</string>
-    <string name="api_docs_desc">MacroDroid، Tasker اور adb کے لیے مثالوں کے ساتھ مکمل فہرست (GitHub کھلتا ہے)</string>
+    <string name="api_docs_desc">ہر کمانڈ، مثالوں کے ساتھ (ایک ویب صفحہ کھلتا ہے)</string>
     <!-- Settings redesign: section titles and short descriptions (the long ones show on a long press) -->
     <string name="settings_section_freezing">منجمد کرنا اور آٹومیشن</string>
     <string name="settings_section_between">آپ کی پروفائلز کے درمیان</string>
     <string name="settings_section_plus">Shelter Plus</string>
     <string name="settings_page_automation_short">شیڈول، ری اسٹارٹ کے بعد، ٹائلز اور دوسری ایپس</string>
     <string name="settings_page_tools_short">کیا سیٹ اپ ہے، ایکسپورٹ اور امپورٹ، مدد</string>
-    <string name="settings_auto_freeze_service_short">اسکرین لاک ہونے پر شارٹ کٹ سے کھلی ایپس منجمد کریں</string>
-    <string name="settings_dont_freeze_foreground_short">جو ایپس ابھی اسکرین پر ہیں انہیں رہنے دیں، جیسے میوزک پلیئر</string>
+    <string name="settings_auto_freeze_service_short">شارٹ کٹ سے کھولی گئی ایپس منجمد کرتا ہے</string>
+    <string name="settings_dont_freeze_foreground_short">میوزک پلیئر اور اسکرین پر موجود دوسری ایپس غیر منجمد رہتی ہیں</string>
     <string name="settings_screenshot_sync_short">دفتری اسکرین شاٹس آپ کی ذاتی گیلری میں بھی آتے ہیں</string>
     <string name="settings_cross_profile_file_chooser_short">فائلز ایپ میں دونوں پروفائلز کی فائلیں دیکھیں اور کاپی کریں</string>
-    <string name="settings_block_contacts_searching_short">ذاتی ایپس دفتری رابطے تلاش نہیں کر سکتیں</string>
-    <string name="settings_shizuku_clone_short">سسٹم انسٹالر کے بغیر ایپس کلون کریں (Shizuku درکار ہے)</string>
+    <string name="settings_block_contacts_searching_short">ذاتی ایپس انہیں تلاش نہیں کر سکتیں</string>
+    <string name="settings_shizuku_clone_short">سسٹم انسٹالر کو چھوڑ دیتا ہے</string>
     <string name="settings_payment_stub_short">کانٹیکٹ لیس ادائیگیوں کے لیے دفتری ایپ چننے دیتا ہے</string>
     <string name="settings_hold_hint">مشورہ: کسی ترتیب کے بارے میں سب کچھ پڑھنے کے لیے اسے دبائے رکھیں۔</string>
 
@@ -928,4 +933,44 @@
     <!-- About > Support Shelter Plus: where people can donate -->
     <string name="settings_donate_desc">مجھے ایک کافی پلائیں، یا ہر مہینے مدد کریں</string>
     <string name="hub_guide_desc">مقصد کے مطابق سیٹ اپ، ملک اور سفر کے پیکس، Shelter کیا کرتا ہے</string>
+    <plurals name="hub_status_apps_n">
+        <item quantity="one">%1$d دفتری ایپ، %2$d منجمد</item>
+        <item quantity="other">%1$d دفتری ایپس، %2$d منجمد</item>
+    </plurals>
+    <string name="work_profile_reconnecting">دفتری پروفائل سے دوبارہ جڑ رہا ہے۔ اس کے بعد یہ صفحہ دوبارہ کھلے گا۔</string>
+    <plurals name="modes_personal_count_n">
+        <item quantity="one">ساتھ میں %1$d ذاتی ایپ بھی</item>
+        <item quantity="other">ساتھ میں %1$d ذاتی ایپس بھی</item>
+    </plurals>
+    <string name="quarantine_inspect_status">اجازتیں، ٹریکرز اور انٹرنیٹ کا استعمال</string>
+    <string name="trackers_next_status">ایپس الگ کریں، انٹرنیٹ کاٹیں، اشتہار بلاک کریں</string>
+    <string name="trackers_not_checked">جانچ نہیں ہو سکی: %1$s</string>
+    <plurals name="focus_started_n">
+        <item quantity="one">%1$d ایپ %2$s کے لیے منجمد کی گئی۔</item>
+        <item quantity="other">%1$d ایپس %2$s کے لیے منجمد کی گئیں۔</item>
+    </plurals>
+    <plurals name="focus_done_desc_n">
+        <item quantity="one">%1$d ایپ واپس آ گئی۔ شاباش۔</item>
+        <item quantity="other">%1$d ایپس واپس آ گئیں۔ شاباش۔</item>
+    </plurals>
+    <plurals name="limit_reached_desc_n">
+        <item quantity="one">آج کی آپ کی %1$d منٹ کی حد پوری ہو گئی۔ ایپ آدھی رات تک موقوف ہے۔</item>
+        <item quantity="other">آج کی آپ کی %1$d منٹ کی حد پوری ہو گئی۔ ایپ آدھی رات تک موقوف ہے۔</item>
+    </plurals>
+    <string name="dual_labels_status">دوسری کاپی کے نام اور شارٹ کٹس</string>
+    <plurals name="apps_new_found_n">
+        <item quantity="one">پچھلی بار دیکھنے کے بعد %1$d نئی ایپ</item>
+        <item quantity="other">پچھلی بار دیکھنے کے بعد %1$d نئی ایپس</item>
+    </plurals>
+    <string name="update_other_status">ریلیز والا صفحہ یا Obtainium</string>
+    <string name="health_restart_fix">اپنا فون ایک بار ری اسٹارٹ کریں۔ پھر دوبارہ جانچیں۔</string>
+    <plurals name="chooser_focus_n">
+        <item quantity="one">%1$d منٹ کے لیے فوکس</item>
+        <item quantity="other">%1$d منٹ کے لیے فوکس</item>
+    </plurals>
+    <string name="files_shortcuts_status">آپ کی ہوم اسکرین پر دفتری ڈاؤن لوڈز</string>
+    <string name="api_work_locked_too_long">دفتری پروفائل بہت دیر لاک رہی، اس لیے کمانڈ نہیں چلی۔ پہلے دفتری پروفائل ان لاک کریں، پھر کمانڈ دوبارہ بھیجیں۔</string>
+    <string name="api_work_no_answer">دفتری پروفائل نے وقت پر جواب نہیں دیا، اس لیے ہو سکتا ہے کمانڈ نہ چلی ہو۔ اگر دفتری پروفائل لاک یا موقوف ہے تو پہلے اسے ان لاک یا آن کریں۔ پھر کمانڈ دوبارہ بھیجیں۔</string>
+    <string name="settings_donate_kofi_desc">ایک بار کا تحفہ</string>
+    <string name="settings_donate_liberapay_desc">چھوٹا ماہانہ تحفہ</string>
 </resources>

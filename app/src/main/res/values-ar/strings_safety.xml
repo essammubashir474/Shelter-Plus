@@ -23,7 +23,7 @@
     </plurals>
     <string name="safety_hero_back">إرجاعها</string>
     <string name="safety_hero_end">إنهاء</string>
-    <string name="safety_hero_hide">إخفاء الآن</string>
+    <string name="safety_hero_hide">الإخفاء والقفل</string>
     <string name="safety_on_since">مفعّل منذ %1$s</string>
     <string name="safety_status_deletes">يحذف الملف الشخصي للعمل</string>
     <string name="safety_off">متوقف</string>
@@ -54,7 +54,7 @@
     <string name="safety_apps_title">التطبيقات التي تُخفى في حالة الطوارئ</string>
     <string name="safety_apps_all">كل تطبيقات العمل</string>
     <string name="safety_apps_choose">التطبيقات التي أختارها فقط</string>
-    <string name="safety_apps_desc">وضع الحدود وزر الذعر ومحفّزات السرقة ورمز الإكراه ووضع التصليح كلها تجمّد هذه التطبيقات. التطبيقات المجمّدة تختفي من المشغّل ولا يمكنها العمل حتى يُلغى تجميدها. لوحة المفاتيح التي تكتب بها لا تُجمَّد أبدًا.</string>
+    <string name="safety_apps_desc">وضع الحدود وزر الذعر ومحفّزات السرقة ورمز الطوارئ ووضع التصليح كلها تجمّد هذه التطبيقات. التطبيقات المجمّدة تختفي من المشغّل ولا يمكنها العمل حتى يُلغى تجميدها. لوحة المفاتيح التي تكتب بها لا تُجمَّد أبدًا.</string>
 
     <!-- وضع الحدود والاحتجاج -->
     <string name="safety_border">وضع الحدود والاحتجاج</string>
@@ -72,7 +72,7 @@
 
     <!-- زر الذعر -->
     <string name="safety_panic">زر الذعر</string>
-    <string name="safety_panic_now">إخفاء التطبيقات والقفل الآن</string>
+    <string name="safety_panic_now">الإخفاء والقفل</string>
     <string name="safety_panic_now_desc">مثل إشارة ذعر من تطبيق آخر</string>
     <string name="safety_panic_now_desc_short">يجمّد قائمة الطوارئ ويقفل تطبيقات العمل</string>
     <string name="safety_panic_now_confirm">هل تريد تجميد التطبيقات في قائمة الطوارئ وقفل تطبيقات العمل؟ يمكنك إرجاعها من هذه الصفحة.</string>
@@ -101,7 +101,7 @@
     <string name="safety_wipe_title">هل تريد حذف الملف الشخصي للعمل؟</string>
     <string name="safety_wipe_yes">نعم، احذف كل شيء</string>
     <string name="safety_wipe_panic_confirm">عندما يرسل تطبيق الذعر المتصل إشارته، سيُحذف الملف الشخصي للعمل وكل ما فيه (التطبيقات وبياناتها والصور والملفات) فورًا، دون سؤال آخر. لا يمكن التراجع عن ذلك.</string>
-    <string name="safety_wipe_duress_confirm">عند كتابة رمز الإكراه، سيُحذف الملف الشخصي للعمل وكل ما فيه (التطبيقات وبياناتها والصور والملفات) فورًا، دون سؤال آخر. لا يمكن التراجع عن ذلك.</string>
+    <string name="safety_wipe_duress_confirm">عند كتابة رمز الطوارئ، سيُحذف الملف الشخصي للعمل وكل ما فيه (التطبيقات وبياناتها والصور والملفات) فورًا، دون سؤال آخر. لا يمكن التراجع عن ذلك.</string>
 
     <!-- السرقة والمصادرة -->
     <string name="safety_theft">السرقة والمصادرة</string>
@@ -120,7 +120,7 @@
     <string name="safety_reason_usb">توصيل كمبيوتر أثناء القفل</string>
     <string name="safety_reason_unlocks">محاولات فتح خاطئة كثيرة</string>
     <string name="safety_reason_deadman">عدم فتح القفل لأيام</string>
-    <string name="safety_reason_duress">إدخال رمز الإكراه</string>
+    <string name="safety_reason_duress">إدخال رمز الطوارئ</string>
     <string name="safety_reason_panic">الضغط على زر الذعر</string>
     <string name="safety_reason_panicapp">إشارة من تطبيق ذعر</string>
     <string name="safety_reaction_notice_title">أخفى Shelter تطبيقات العمل</string>
@@ -144,27 +144,27 @@
     <string name="safety_intruder_notice_main">محاولات فاشلة لفتح Shelter: %1$d، آخرها %2$s.</string>
 
     <!-- رمز الإكراه -->
-    <string name="safety_duress">رمز الإكراه</string>
+    <string name="safety_duress">رمز الطوارئ</string>
     <string name="safety_duress_calc_first">أعِدّ تمويه الآلة الحاسبة أولًا</string>
     <string name="safety_duress_calc_first_short">أعِدّ الآلة الحاسبة أولًا</string>
-    <string name="safety_duress_calc_first_desc">يعمل رمز الإكراه في الآلة الحاسبة (المظهر، التمويه)</string>
-    <string name="safety_duress_code">رمز الإكراه</string>
+    <string name="safety_duress_calc_first_desc">يعمل رمز الطوارئ في الآلة الحاسبة (المظهر، التمويه)</string>
+    <string name="safety_duress_code">رمز الطوارئ</string>
     <string name="safety_duress_code_set">معيَّن. انقر لتغييره أو إزالته.</string>
     <string name="safety_duress_code_set_short">معيَّن</string>
     <string name="safety_duress_code_unset">غير معيَّن</string>
     <string name="safety_duress_change">تغييره</string>
     <string name="safety_duress_remove">إزالته</string>
-    <string name="safety_duress_remove_title">هل تريد إزالة رمز الإكراه؟</string>
+    <string name="safety_duress_remove_title">هل تريد إزالة رمز الطوارئ؟</string>
     <string name="safety_duress_remove_text">لن تؤدي كتابته في الآلة الحاسبة بعد الآن إلى إخفاء تطبيقاتك.</string>
     <string name="safety_duress_status_calc">يحتاج إلى تمويه الآلة الحاسبة</string>
     <string name="safety_duress_link">تمويه الآلة الحاسبة</string>
-    <string name="safety_duress_link_desc">حيث تعِدّ الآلة الحاسبة ورمزها الحقيقي</string>
+    <string name="safety_duress_link_desc">أعِدّ الآلة الحاسبة ورمزها الحقيقي</string>
     <string name="safety_duress_hint">من 3 إلى 15 رقمًا، غير الرمز الحقيقي</string>
     <string name="safety_duress_does">عند كتابته</string>
-    <string name="safety_duress_desc">إذا أجبرك أحدهم على فتح الآلة الحاسبة، فاكتب رمز الإكراه ثم «=» بدلًا من الرمز الحقيقي. تعرض الآلة الحاسبة الرقم فقط، بينما تُخفى التطبيقات في الخلفية ويُقفل الملف الشخصي للعمل (أو يُحذف، إن اخترت ذلك). وإذا كان الملف الشخصي للعمل يستخدم قفل الهاتف، فقفله سيطفئ الشاشة كلها، لذا يُقفل بدلًا من ذلك عندما تنطفئ الشاشة في المرة التالية. يعمل هذا في آلة Shelter الحاسبة فقط: شاشة قفل الهاتف نفسها لا تخبر التطبيقات أبدًا بما كُتب.</string>
+    <string name="safety_duress_desc">إذا أجبرك أحدهم على فتح الآلة الحاسبة، فاكتب رمز الطوارئ ثم «=» بدلًا من الرمز الحقيقي. تعرض الآلة الحاسبة الرقم فقط، بينما تُخفى التطبيقات في الخلفية ويُقفل الملف الشخصي للعمل (أو يُحذف، إن اخترت ذلك). وإذا كان الملف الشخصي للعمل يستخدم قفل الهاتف، فقفله سيطفئ الشاشة كلها، لذا يُقفل بدلًا من ذلك عندما تنطفئ الشاشة في المرة التالية. يعمل هذا في آلة Shelter الحاسبة فقط: شاشة قفل الهاتف نفسها لا تخبر التطبيقات أبدًا بما كُتب.</string>
     <string name="safety_duress_needs_calculator">عيّن رمز الآلة الحاسبة الخاص بها أولًا (Shelter Plus، المظهر، التمويه).</string>
-    <string name="safety_duress_short">يجب أن يتكون رمز الإكراه من 3 إلى 15 رقمًا.</string>
-    <string name="safety_duress_same">يجب أن يختلف رمز الإكراه عن رمز الآلة الحاسبة.</string>
+    <string name="safety_duress_short">يجب أن يتكون رمز الطوارئ من 3 إلى 15 رقمًا.</string>
+    <string name="safety_duress_same">يجب أن يختلف رمز الطوارئ عن رمز الآلة الحاسبة.</string>
 
     <!-- وضع التصليح -->
     <string name="safety_repair">وضع التصليح</string>
@@ -237,7 +237,7 @@
     <string name="safety_travel_saved">تم حفظ النسخة</string>
     <string name="safety_travel_delete_profile">حذف الملف الشخصي للعمل</string>
     <string name="safety_travel_delete_profile_desc">يفتح الحذف على خطوتين في Shelter، الذي يعرض عليك نسخ الملفات إلى الخارج أولًا</string>
-    <string name="safety_travel_delete_profile_desc_short">حذف Shelter الخاص، الذي يعرض نسخ الملفات إلى الخارج أولًا</string>
+    <string name="safety_travel_delete_profile_desc_short">يحذف كل تطبيقات العمل. يمكنك نسخ ملفاتك إلى الخارج أولًا</string>
     <string name="safety_travel_unpack">إعادة البناء بعد الرحلة</string>
     <string name="safety_travel_unpack_desc">بعد إعداد الملف الشخصي للعمل من جديد: التطبيقات والإعدادات وقائمة بالحسابات التي يجب تسجيل الدخول إليها</string>
     <string name="safety_travel_unpack_desc_short">التطبيقات والإعدادات وقائمة بالحسابات لتسجيل الدخول إليها مجددًا</string>
@@ -264,7 +264,7 @@
 
     <!-- إذا لم أفتح القفل لأيام -->
     <string name="safety_deadman">إذا لم أفتح القفل لأيام</string>
-    <string name="safety_deadman_days">إذا لم يُفتح قفل الهاتف لمدة</string>
+    <string name="safety_deadman_days">أيام دون فتح القفل</string>
     <string name="safety_deadman_then">عندها</string>
     <string name="safety_deadman_desc">فتح قفل الهاتف، أو فتح هذه الصفحة، يعيد العدّ من البداية. ينبّهك Shelter قبل ذلك بيوم، ولا يتصرف إلا بعد مرور نصف يوم على ظهور التنبيه. يحتاج إلى مساعد Shelter الذي يعمل في الخلفية داخل الملف الشخصي للعمل. بعد إعادة التشغيل يبقى الملف الشخصي للعمل مشفّرًا حتى يُفتح قفله، لذا يكون آمنًا في هذه الأثناء.</string>
     <string name="safety_deadman_warning_title">افتح قفل هاتفك قريبًا</string>
@@ -272,9 +272,57 @@
     <string name="safety_deadman_warning_wipe">لم يُفتح قفل هاتفك منذ مدة طويلة. افتحه خلال يوم، وإلا سيحذف Shelter الملف الشخصي للعمل (حسب الإعداد في صفحة «الطوارئ» في Shelter).</string>
 
     <!-- الاسم المعروض كمدير -->
-    <string name="safety_cover">الاسم المعروض كمدير</string>
-    <string name="safety_cover_name">اسم المؤسسة</string>
+    <string name="safety_cover">اسم الشركة</string>
+    <string name="safety_cover_name">اسم الشركة الذي يعرضه Android</string>
     <string name="safety_cover_none">لا شيء</string>
     <string name="safety_cover_hint">مثلًا: Northwind Logistics</string>
     <string name="safety_cover_desc">يعرض Android هذا الاسم في إعداداته على أنه الجهة التي تدير الملف الشخصي للعمل، فيبدو الملف ملفًا عاديًا للعمل. اتركه فارغًا لإزالته.</string>
+    <plurals name="safety_hidden_back_desc_n">
+        <item quantity="zero">يلغي تجميد التطبيقات (%1$d) مجددًا</item>
+        <item quantity="one">يلغي تجميد التطبيق مجددًا</item>
+        <item quantity="two">يلغي تجميد التطبيقين مجددًا</item>
+        <item quantity="few">يلغي تجميد التطبيقات (%1$d) مجددًا</item>
+        <item quantity="many">يلغي تجميد التطبيقات (%1$d) مجددًا</item>
+        <item quantity="other">يلغي تجميد التطبيقات (%1$d) مجددًا</item>
+    </plurals>
+    <plurals name="safety_wipe_deadman_confirm_n">
+        <item quantity="zero">إذا لم يُفتح قفل الهاتف لمدة %1$d يوم، فسيُحذف الملف الشخصي للعمل وكل ما فيه. يحذّرك Shelter قبل ذلك بيوم. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="one">إذا لم يُفتح قفل الهاتف لمدة يوم واحد، فسيُحذف الملف الشخصي للعمل وكل ما فيه. يحذّرك Shelter قبل ذلك بيوم. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="two">إذا لم يُفتح قفل الهاتف لمدة يومين، فسيُحذف الملف الشخصي للعمل وكل ما فيه. يحذّرك Shelter قبل ذلك بيوم. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="few">إذا لم يُفتح قفل الهاتف لمدة %1$d أيام، فسيُحذف الملف الشخصي للعمل وكل ما فيه. يحذّرك Shelter قبل ذلك بيوم. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="many">إذا لم يُفتح قفل الهاتف لمدة %1$d يومًا، فسيُحذف الملف الشخصي للعمل وكل ما فيه. يحذّرك Shelter قبل ذلك بيوم. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="other">إذا لم يُفتح قفل الهاتف لمدة %1$d يوم، فسيُحذف الملف الشخصي للعمل وكل ما فيه. يحذّرك Shelter قبل ذلك بيوم. لا يمكن التراجع عن ذلك.</item>
+    </plurals>
+    <plurals name="safety_theft_after_tries">
+        <item quantity="zero">بعد %1$d محاولة خاطئة</item>
+        <item quantity="one">بعد محاولة خاطئة واحدة</item>
+        <item quantity="two">بعد محاولتين خاطئتين</item>
+        <item quantity="few">بعد %1$d محاولات خاطئة</item>
+        <item quantity="many">بعد %1$d محاولة خاطئة</item>
+        <item quantity="other">بعد %1$d محاولة خاطئة</item>
+    </plurals>
+    <plurals name="safety_reaction_notice_text_n">
+        <item quantity="zero">بعد %1$s (%2$s)، جُمّد %3$d تطبيق وقُفل الملف الشخصي للعمل. أرجعها من Shelter Plus، صفحة «الطوارئ».</item>
+        <item quantity="one">بعد %1$s (%2$s)، جُمّد تطبيق واحد وقُفل الملف الشخصي للعمل. أرجعه من Shelter Plus، صفحة «الطوارئ».</item>
+        <item quantity="two">بعد %1$s (%2$s)، جُمّد تطبيقان وقُفل الملف الشخصي للعمل. أرجعهما من Shelter Plus، صفحة «الطوارئ».</item>
+        <item quantity="few">بعد %1$s (%2$s)، جُمّدت %3$d تطبيقات وقُفل الملف الشخصي للعمل. أرجعها من Shelter Plus، صفحة «الطوارئ».</item>
+        <item quantity="many">بعد %1$s (%2$s)، جُمّد %3$d تطبيقًا وقُفل الملف الشخصي للعمل. أرجعها من Shelter Plus، صفحة «الطوارئ».</item>
+        <item quantity="other">بعد %1$s (%2$s)، جُمّد %3$d تطبيق وقُفل الملف الشخصي للعمل. أرجعها من Shelter Plus، صفحة «الطوارئ».</item>
+    </plurals>
+    <plurals name="safety_intruder_times_n">
+        <item quantity="zero">(%1$d مرة)</item>
+        <item quantity="one">(مرة واحدة)</item>
+        <item quantity="two">(مرتان)</item>
+        <item quantity="few">(%1$d مرات)</item>
+        <item quantity="many">(%1$d مرة)</item>
+        <item quantity="other">(%1$d مرة)</item>
+    </plurals>
+    <plurals name="safety_travel_packed_done_n">
+        <item quantity="zero">تم التجهيز: %1$d تطبيق وإعدادات Shelter.\n\nالتالي: انسخ ما تحتاج إليه من ملفات إلى الخارج، ثم احذف الملف الشخصي للعمل.</item>
+        <item quantity="one">تم التجهيز: تطبيق واحد وإعدادات Shelter.\n\nالتالي: انسخ ما تحتاج إليه من ملفات إلى الخارج، ثم احذف الملف الشخصي للعمل.</item>
+        <item quantity="two">تم التجهيز: تطبيقان وإعدادات Shelter.\n\nالتالي: انسخ ما تحتاج إليه من ملفات إلى الخارج، ثم احذف الملف الشخصي للعمل.</item>
+        <item quantity="few">تم التجهيز: %1$d تطبيقات وإعدادات Shelter.\n\nالتالي: انسخ ما تحتاج إليه من ملفات إلى الخارج، ثم احذف الملف الشخصي للعمل.</item>
+        <item quantity="many">تم التجهيز: %1$d تطبيقًا وإعدادات Shelter.\n\nالتالي: انسخ ما تحتاج إليه من ملفات إلى الخارج، ثم احذف الملف الشخصي للعمل.</item>
+        <item quantity="other">تم التجهيز: %1$d تطبيق وإعدادات Shelter.\n\nالتالي: انسخ ما تحتاج إليه من ملفات إلى الخارج، ثم احذف الملف الشخصي للعمل.</item>
+    </plurals>
 </resources>

@@ -12,7 +12,7 @@
         <item quantity="other">‏%d تطبيق يُجمَّد تلقائيًا</item>
     </plurals>
     <string name="automation_status_off">لا شيء يُجمَّد تلقائيًا بعد</string>
-    <string name="automation_status_api_on">‏MacroDroid: مفعّل</string>
+    <string name="automation_status_api_on">التطبيقات الأخرى: مفعّل</string>
     <string name="automation_category_plus_short">مزيد من الأتمتة</string>
     <string name="automation_screen_off_short">التجميد بعد إطفاء الشاشة</string>
     <string name="automation_api_desc_short">يمكن لـ MacroDroid وTasker التجميد وإلغاؤه وفتح التطبيقات والقفل</string>
@@ -51,8 +51,8 @@
     <string name="rules_hero_add">إضافة قاعدة</string>
     <string name="rules_undo_desc_short">إشعار يتيح لك التراجع عما غيّرته قاعدة أو وضع</string>
     <string name="auto_rules">القواعد</string>
-    <string name="auto_rules_open">القواعد</string>
-    <string name="auto_rules_open_desc">عند فتح تطبيق، في بلد آخر، مع عدة شروط…</string>
+    <string name="auto_rules_open">فتح «القواعد»</string>
+    <string name="auto_rules_open_desc">نفّذ شيئًا عند فتح تطبيق، أو عند السفر، والمزيد</string>
     <string name="auto_rules_tap_hint">انقر على قاعدة لإيقافها مؤقتًا، أو إضافة شروط («فقط إذا…»)، أو مشاركتها أو حذفها.</string>
     <string name="auto_rules_note">للأماكن (الوصول إلى المنزل، مغادرة العمل) سيحتاج Shelter إلى موقعك طوال الوقت، لذا يترك ذلك لقواعد Wi-Fi، أو لـ MacroDroid أو Tasker مع إضافة Shelter. القواعد الخاصة بالتطبيقات تحتاج إلى الوصول إلى بيانات الاستخدام في الملف الشخصي للعمل؛ أما قواعد شبكة الهاتف فلا تحتاج إلى أي إذن.</string>
     <string name="auto_rule_app_open">يُفتح تطبيق عمل…</string>
@@ -192,11 +192,11 @@
 
     <!-- أوضاع تغيّر إعدادات الهاتف -->
     <string name="auto_phone">أوضاع تغيّر إعدادات الهاتف</string>
-    <string name="auto_phone_desc">يمكن للوضع أيضًا ضبط الرنين و«عدم الإزعاج» والسطوع ومستوى صوت الوسائط. اخترها في «الأوضاع»: انقر على وضع، ثم «إعدادات الهاتف». تتغير عندما تبدّل الأوضاع في Shelter (وأيضًا في تبويب Plus)، أو من تطبيق أتمتة («أتمتة هذه الصفحة» في القائمة). والتبديل الذي يتم بجدول أو قاعدة أو مربع أو تطبيق آخر يغيّرها أيضًا، ما دام «مزامنة لقطات شاشة العمل» مفعّلًا (فهو ينقل الرسالة من الملف الشخصي للعمل).</string>
+    <string name="auto_phone_desc">يمكن للوضع أيضًا ضبط الرنين و«عدم الإزعاج» والسطوع ومستوى صوت الوسائط. اخترها في «الأوضاع»: انقر على وضع، ثم «إعدادات الهاتف». تتغير عندما تبدّل الأوضاع في Shelter (وأيضًا في تبويب Plus)، أو من تطبيق أتمتة («أتمتة هذه الصفحة» في القائمة). والتبديل الذي يتم بجدول أو قاعدة أو مربع أو تطبيق آخر يغيّرها أيضًا، ما دام «نسخ لقطات شاشة العمل» مفعّلًا (فهو ينقل الرسالة من الملف الشخصي للعمل).</string>
     <string name="auto_phone_dnd">الوصول إلى «عدم الإزعاج»</string>
-    <string name="auto_phone_dnd_needed">مطلوب لـ «عدم الإزعاج» والرنين الصامت. انقر للسماح لـ Shelter.</string>
+    <string name="auto_phone_dnd_needed">يتيح للوضع تشغيل «عدم الإزعاج» أو كتم صوت الهاتف. انقر للسماح</string>
     <string name="auto_phone_write">تعديل إعدادات النظام</string>
-    <string name="auto_phone_write_needed">مطلوب للسطوع. انقر للسماح لـ Shelter.</string>
+    <string name="auto_phone_write_needed">يتيح للوضع تغيير سطوع الشاشة. انقر للسماح</string>
     <string name="auto_phone_modes">فتح الأوضاع</string>
     <string name="auto_phone_modes_desc">اختر ما يغيّره كل وضع</string>
     <string name="auto_phone_dnd_ask">لتغيير «عدم الإزعاج» أو كتم صوت الهاتف، يطلب Android أن تسمح لـ Shelter مرة واحدة. في الشاشة التالية، اختر Shelter واسمح له.</string>
@@ -266,7 +266,7 @@
     <string name="auto_cfg_title">إعدادات التطبيق</string>
     <string name="auto_cfg_intro">الإعدادات التي يقدّمها %1$s. يسري التغيير في المرة التالية التي يقرأ فيها التطبيق إعداداته، غالبًا عند فتحه مجددًا.</string>
     <string name="auto_cfg_mode_intro">ما يغيّره الوضع «%2$s» في %1$s ما دام مفعّلًا. عندما ينتهي الوضع، تعود الإعدادات إلى ما كانت عليه.</string>
-    <string name="auto_cfg_lead">إعدادات يسمح %1$s لـ Shelter بضبطها له.</string>
+    <string name="auto_cfg_lead">إعدادات %1$s التي يمكن لـ Shelter تغييرها لك.</string>
     <string name="auto_cfg_mode_lead">إعدادات %1$s التي يغيّرها الوضع «%2$s».</string>
     <plurals name="auto_cfg_status_n">
         <item quantity="zero">‏%d إعداد مضبوط</item>
@@ -278,7 +278,7 @@
     </plurals>
     <string name="auto_cfg_status_none">لم يُضبط شيء بعد</string>
     <string name="auto_cfg_filter_active">وضعٌ ما يغيّر بعض هذه الإعدادات الآن؛ وتعود عندما ينتهي.</string>
-    <string name="auto_cfg_empty">هذا التطبيق لا يعلن عن أي إعدادات.</string>
+    <string name="auto_cfg_empty">لا يملك هذا التطبيق إعدادات يمكن لـ Shelter تغييرها.</string>
     <string name="auto_cfg_quick">إعداد سريع</string>
     <string name="auto_cfg_safer">تصفح أكثر أمانًا</string>
     <string name="auto_cfg_safer_desc">إيقاف التصفح المتخفي، وتفعيل البحث الآمن و«الوضع المقيَّد» في YouTube، وفلترة مواقع البالغين (ما يقدّمه التطبيق من ذلك)</string>
@@ -329,7 +329,7 @@
     <string name="auto_powers_desc">امنح إحدى صلاحيات Shelter لتطبيق داخل الملف الشخصي للعمل: مثلًا اسمح لـ Hail أو App Manager بتجميد التطبيقات، أو لتطبيق VPN بتثبيت شهادته. يمكن للتطبيق بعدها استخدام تلك الصلاحية بنفسه، دون أن يسألك.</string>
     <string name="auto_powers_old">يحتاج إلى Android 8 أو أحدث.</string>
     <string name="auto_powers_give">منح صلاحية لتطبيق</string>
-    <string name="auto_powers_give_desc">اختر تطبيق عمل، ثم ما يمكنه فعله</string>
+    <string name="auto_powers_give_desc">اسمح لتطبيق عمل بتجميد التطبيقات أو تغيير الإعدادات بنفسه</string>
     <string name="auto_powers_for">ما يمكن لـ %1$s فعله</string>
     <string name="auto_powers_confirm_title">هل تريد منح %1$s هذه الصلاحيات؟</string>
     <string name="auto_powers_confirm">سيتمكن %1$s من فعل ما يلي في الملف الشخصي للعمل دون أن يسألك:\n%2$s\n\nلا تمنح الصلاحيات إلا لتطبيقات تثق بها. يمكنك سحبها من هنا في أي وقت.</string>
@@ -386,4 +386,46 @@
     <string name="auto_share_part_kids">وضع الأطفال</string>
     <string name="auto_share_part_phone">إعدادات الهاتف</string>
     <string name="auto_share_part_filters">إعدادات التطبيقات</string>
+    <string name="auto_phone_status_partly">يحتاج إلى موافقتك</string>
+    <plurals name="auto_folder_all_desc_n">
+        <item quantity="zero">%1$d تطبيق</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">%1$d تطبيقات</item>
+        <item quantity="many">%1$d تطبيقًا</item>
+        <item quantity="other">%1$d تطبيق</item>
+    </plurals>
+    <string name="auto_cfg_status_empty">لا إعدادات لتغييرها</string>
+    <plurals name="auto_cfg_paste_confirm_n">
+        <item quantity="zero">هل تريد استبدال هذه الإعدادات في %2$s بالإعدادات التي نسختها (%1$d)؟</item>
+        <item quantity="one">هل تريد استبدال هذا الإعداد في %2$s بالإعداد الذي نسخته؟</item>
+        <item quantity="two">هل تريد استبدال هذين الإعدادين في %2$s بالإعدادين اللذين نسختهما؟</item>
+        <item quantity="few">هل تريد استبدال هذه الإعدادات في %2$s بالإعدادات التي نسختها (%1$d)؟</item>
+        <item quantity="many">هل تريد استبدال هذه الإعدادات في %2$s بالإعدادات التي نسختها (%1$d)؟</item>
+        <item quantity="other">هل تريد استبدال هذه الإعدادات في %2$s بالإعدادات التي نسختها (%1$d)؟</item>
+    </plurals>
+    <plurals name="auto_share_is_mode_n">
+        <item quantity="zero">وضع باسم «%1$s» فيه %2$d تطبيق. لا تُضاف إلا التطبيقات الموجودة في ملفك الشخصي للعمل.</item>
+        <item quantity="one">وضع باسم «%1$s» فيه تطبيق واحد. لا يُضاف التطبيق إلا إذا كان في ملفك الشخصي للعمل.</item>
+        <item quantity="two">وضع باسم «%1$s» فيه تطبيقان. لا تُضاف إلا التطبيقات الموجودة في ملفك الشخصي للعمل.</item>
+        <item quantity="few">وضع باسم «%1$s» فيه %2$d تطبيقات. لا تُضاف إلا التطبيقات الموجودة في ملفك الشخصي للعمل.</item>
+        <item quantity="many">وضع باسم «%1$s» فيه %2$d تطبيقًا. لا تُضاف إلا التطبيقات الموجودة في ملفك الشخصي للعمل.</item>
+        <item quantity="other">وضع باسم «%1$s» فيه %2$d تطبيق. لا تُضاف إلا التطبيقات الموجودة في ملفك الشخصي للعمل.</item>
+    </plurals>
+    <plurals name="auto_share_is_folder_n">
+        <item quantity="zero">مجلد عمل باسم «%1$s» فيه %2$d تطبيق.</item>
+        <item quantity="one">مجلد عمل باسم «%1$s» فيه تطبيق واحد.</item>
+        <item quantity="two">مجلد عمل باسم «%1$s» فيه تطبيقان.</item>
+        <item quantity="few">مجلد عمل باسم «%1$s» فيه %2$d تطبيقات.</item>
+        <item quantity="many">مجلد عمل باسم «%1$s» فيه %2$d تطبيقًا.</item>
+        <item quantity="other">مجلد عمل باسم «%1$s» فيه %2$d تطبيق.</item>
+    </plurals>
+    <plurals name="auto_share_done_mode_n">
+        <item quantity="zero">تمت إضافة الوضع «%1$s» مع %2$d من أصل %3$d تطبيق.</item>
+        <item quantity="one">تمت إضافة الوضع «%1$s» مع %2$d من أصل تطبيق واحد.</item>
+        <item quantity="two">تمت إضافة الوضع «%1$s» مع %2$d من أصل تطبيقين.</item>
+        <item quantity="few">تمت إضافة الوضع «%1$s» مع %2$d من أصل %3$d تطبيقات.</item>
+        <item quantity="many">تمت إضافة الوضع «%1$s» مع %2$d من أصل %3$d تطبيقًا.</item>
+        <item quantity="other">تمت إضافة الوضع «%1$s» مع %2$d من أصل %3$d تطبيق.</item>
+    </plurals>
 </resources>

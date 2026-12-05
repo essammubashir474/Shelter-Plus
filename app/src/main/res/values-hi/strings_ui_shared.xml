@@ -19,7 +19,7 @@
     <string name="plus_off">बंद</string>
     <string name="plus_n_of_m_on">%2$d में से %1$d चालू</string>
     <string name="plus_not_on_phone">इस फ़ोन पर नहीं</string>
-    <string name="plus_needs_shizuku">Shizuku चाहिए</string>
+    <string name="plus_needs_shizuku">मुफ़्त Shizuku ऐप चाहिए</string>
     <string name="plus_needs_android">Android %1$s चाहिए</string>
 
     <!-- गायब अनुमति वाली लाइनें -->
@@ -47,4 +47,5 @@
     </plurals>
 
     <string name="search_crumb">%1$s › %2$s</string>
+    <string name="plus_list_separator">", "</string>
 </resources>

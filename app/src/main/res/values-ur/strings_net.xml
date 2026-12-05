@@ -135,7 +135,7 @@
     <string name="netx_exc_again_desc">اب اجازت نہیں: %1$s۔ لاک ڈاؤن بند ہونے پر Android ایپس بھول جاتا ہے، اور VPN سیٹ کرتے وقت جو ایپس منجمد تھیں انہیں چھوڑ دیتا ہے۔</string>
     <string name="netx_exc_needs_lockdown">استثنا صرف لاک ڈاؤن آن ہونے پر کام کرتے ہیں۔ ساتھ میں lockdown=true بھی بھیجیں۔</string>
 
-    <string name="netx_activity">نیٹ ورک لاگ جو آپ کا VPN برقرار رکھے</string>
+    <string name="netx_activity">نیٹ ورک لاگ (آپ کے VPN کے ساتھ)</string>
     <string name="netx_activity_on">ریکارڈ کریں کہ دفتری ایپس کن سرورز سے رابطہ کرتی ہیں</string>
     <string name="netx_activity_on_desc">تلاش کیے گئے ناموں اور جڑے سرورز کا Android کا اپنا لاگ۔ اسے VPN کی ضرورت نہیں، اس لیے آپ کی VPN ایپ رہ سکتی ہے۔</string>
     <string name="netx_activity_confirm">دفتری ایپ جو بھی نام تلاش کرے گی اور جس بھی سرور سے جڑے گی، Android اسے ریکارڈ کرے گا، اور تقریباً ہر ڈیڑھ گھنٹے بعد یہ ریکارڈ Shelter کو دے گا۔ Shelter تازہ ترین 3000 اندراجات صرف اسی فون پر رکھتا ہے۔\n\nجب تک یہ آن ہے، دفتری پروفائل کی فوری ترتیبات میں لکھا آ سکتا ہے کہ آپ کی تنظیم اس کی نیٹ ورک ٹریفک دیکھ سکتی ہے: وہ تنظیم آپ خود ہیں۔</string>
@@ -182,7 +182,7 @@
     <string name="netx_see">دفتری ایپس کیا دیکھتی ہیں</string>
     <string name="netx_see_check">نیٹ ورک جانچیں</string>
     <string name="netx_see_check_desc">VPN، DNS سرور اور نیٹ ورک، جیسے دفتری ایپس اور ذاتی ایپس انہیں دیکھتی ہیں۔ کہیں کچھ نہیں بھیجا جاتا۔</string>
-    <string name="netx_see_ip">پبلک ایڈریس معلوم کریں</string>
+    <string name="netx_see_ip">اپنا انٹرنیٹ ایڈریس دیکھیں</string>
     <string name="netx_see_ip_desc">وہ ایڈریس اور ملک جو سرورز دیکھتے ہیں، دفتری ایپس اور ذاتی ایپس کے لیے۔ انٹرنیٹ پر ایک سرور سے پوچھتا ہے۔</string>
     <string name="netx_see_ip_confirm">Shelter ایک بار دفتری پروفائل سے اور ایک بار ذاتی طرف سے ifconfig.co سے پوچھتا ہے (وہ ناکام ہو تو am.i.mullvad.net سے)۔ یہ سرورز آپ کا پبلک ایڈریس دیکھتے ہیں، جیسے ہر ویب سائٹ دیکھتی ہے؛ اور کچھ نہیں بھیجا جاتا۔</string>
     <string name="netx_see_ip_go">معلوم کریں</string>
@@ -229,7 +229,7 @@
     <string name="netplus_filter_short">اشتہارات اور ٹریکرز بلاک کریں</string>
     <string name="netplus_filter_desc_short">تقریباً 80,000 اشتہاری، ٹریکر اور میلویئر سائٹس پہنچ سے باہر رہتی ہیں</string>
     <string name="netplus_soft_cutoff_short">انٹرنیٹ کٹنے پر بھی فلٹر چلے</string>
-    <string name="netplus_soft_cutoff_desc_short">فلٹر چلتا رہتا ہے، مگر کٹی ہوئی ایپس کا بلاک کمزور ہوتا ہے</string>
+    <string name="netplus_soft_cutoff_desc_short">اشتہار بلاک رہتے ہیں، مگر آف لائن ایپس کا انٹرنیٹ پوری طرح نہیں کٹتا</string>
     <string name="netplus_schedule_desc_short">چنی ہوئی ایپس دو اوقات کے درمیان آف لائن رہتی ہیں، مثلاً رات کو</string>
     <string name="netx_entry_desc_short">صرف Wi-Fi، فلٹر فہرستیں، SafeSearch، خفیہ شدہ DNS اور مزید</string>
     <string name="net_block_all_short">تمام دفتری ایپس کا انٹرنیٹ کاٹیں</string>
@@ -246,7 +246,7 @@
     <string name="netx_lead">دفتری ایپس کیسے آن لائن جاتی ہیں، اس پر باریک کنٹرول۔</string>
     <string name="netx_exc_short">VPN کے بغیر اجازت والی ایپس</string>
     <string name="netx_exc_status_no_vpn">ہمیشہ آن VPN ایپ درکار ہے</string>
-    <string name="netx_exc_status_shelter">VPN کی جگہ Shelter کے پاس ہو تو نہیں</string>
+    <string name="netx_exc_status_shelter">بند، جب تک Shelter کا فلٹر آن ہے</string>
     <string name="netx_filter_off_desc_short">فلٹر فہرستیں، خفیہ شدہ DNS اور SafeSearch اسی کے ذریعے کام کرتے ہیں</string>
     <string name="netx_lists_auto_desc_short">ہفتہ وار، اور صرف Wi-Fi یا کسی اور غیر میٹرڈ نیٹ ورک پر</string>
     <string name="netx_dns_strict_short">کبھی غیر خفیہ DNS نہیں</string>
@@ -255,7 +255,7 @@
     <string name="netx_activity_on_desc_short">یہ Android کا اپنا لاگ ہے۔ VPN نہیں چاہیے، آپ کا VPN رہ سکتا ہے</string>
     <string name="netx_safe_adult_desc_short">فلٹر میں HaGeZi کی بالغوں والی فہرست شامل کرتا ہے</string>
     <string name="netx_see_check_desc_short">VPN، DNS اور نیٹ ورک، جیسے دفتری اور ذاتی ایپس انہیں دیکھتی ہیں</string>
-    <string name="netx_see_ip_desc_short">وہ ایڈریس جو سرورز دیکھتے ہیں۔ انٹرنیٹ پر ایک سرور سے پوچھتا ہے</string>
+    <string name="netx_see_ip_desc_short">وہ ایڈریس جو ویب سائٹس دیکھتی ہیں۔ ایک ویب سائٹ سے ایک بار پوچھتا ہے</string>
 
     <string name="netx_activity_lead">آپ کی دفتری ایپس نے کن سرورز سے بات کی۔</string>
     <string name="netx_activity_status_on_short">ریکارڈنگ آن</string>
@@ -267,4 +267,21 @@
         <item quantity="one">%d استثنا</item>
         <item quantity="other">%d استثنا</item>
     </plurals>
+    <plurals name="netx_lists_summary_n">
+        <item quantity="one">فہرستیں: %1$s۔ یہ تقریباً %2$s سائٹ بلاک کرتی ہیں۔</item>
+        <item quantity="other">فہرستیں: %1$s۔ یہ تقریباً %2$s سائٹس بلاک کرتی ہیں۔</item>
+    </plurals>
+    <plurals name="netx_lists_about_count_n">
+        <item quantity="one">(تقریباً %1$d ڈومین)</item>
+        <item quantity="other">(تقریباً %1$d ڈومینز)</item>
+    </plurals>
+    <plurals name="netx_lists_download_size_n">
+        <item quantity="one">یہ تقریباً %1$d ڈومین ہے۔</item>
+        <item quantity="other">یہ تقریباً %1$d ڈومینز ہیں۔</item>
+    </plurals>
+    <plurals name="netx_dns_stats_n">
+        <item quantity="one">آخری تبدیلی کے بعد سے: %1$d تلاش کا جواب ملا، %2$d ناکام رہیں۔</item>
+        <item quantity="other">آخری تبدیلی کے بعد سے: %1$d تلاشوں کا جواب ملا، %2$d ناکام رہیں۔</item>
+    </plurals>
+    <string name="netx_activity_empty_off">یہاں کچھ نہیں۔ ریکارڈنگ بند ہے۔</string>
 </resources>

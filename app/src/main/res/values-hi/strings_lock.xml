@@ -29,7 +29,7 @@
     <string name="lockplus_keep_separate">वर्क लॉक हमेशा अलग रखें</string>
     <string name="lockplus_keep_separate_desc">वर्क प्रोफ़ाइल को फ़ोन के साथ फिर से “एक लॉक” पर नहीं लाया जा सकता। ऑटो लॉक या ज़्यादा मज़बूत लॉक इस्तेमाल करने पर यह अपने-आप चालू हो जाता है, वरना Android इन्हें फ़ोन के लॉक पर भी लागू कर देगा।</string>
     <string name="lockplus_keep_separate_desc_short">वर्क ऐप फिर से फ़ोन वाले लॉक पर नहीं जा सकते</string>
-    <string name="lockplus_lock_now">वर्क प्रोफ़ाइल अभी लॉक करें</string>
+    <string name="lockplus_lock_now">वर्क ऐप अभी लॉक करें</string>
     <string name="lockplus_lock_now_desc">वर्क ऐप फिर से वर्क PIN मांगते हैं। फ़ोन अनलॉक ही रहता है।</string>
     <string name="lockplus_locked">वर्क प्रोफ़ाइल लॉक हो गई</string>
     <string name="lockplus_need_own_title">वर्क प्रोफ़ाइल का अपना लॉक होना चाहिए</string>
@@ -85,7 +85,7 @@
     <string name="lockplus_strength_too_weak">आपका वर्क PIN इससे कमज़ोर है। इसे “अपना वर्क लॉक” से बदलें।</string>
     <string name="lockplus_strength_change_now">आपका मौजूदा वर्क PIN इससे कमज़ोर है। Android नया PIN सिर्फ़ तभी मांगता है जब इसे बदला जाए। अभी बदलें?</string>
     <string name="lockplus_strength_change_yes">बदलें</string>
-    <string name="lockplus_pin_hours">कम से कम इतने समय में एक बार PIN मांगें…</string>
+    <string name="lockplus_pin_hours">वर्क PIN कितनी बार मांगा जाए</string>
     <string name="lockplus_pin_hours_default">72 घंटे (Android का डिफ़ॉल्ट)</string>
     <plurals name="lockplus_pin_hours_every">
         <item quantity="one">%1$d घंटा, फ़िंगरप्रिंट या चेहरा इस्तेमाल होने पर भी</item>
@@ -100,14 +100,14 @@
     <string name="lockplus_shizuku_off_desc_short">इसे Shizuku ऐप में शुरू करें, फिर वापस आएं</string>
     <string name="lockplus_shizuku_allow">Shelter को Shizuku इस्तेमाल करने दें</string>
     <string name="lockplus_shizuku_allow_desc">Shizuku आपसे एक बार पूछता है</string>
-    <string name="lockplus_pause_now">वर्क प्रोफ़ाइल अभी रोकें</string>
+    <string name="lockplus_pause_now">वर्क ऐप अभी रोकें</string>
     <string name="lockplus_pause_now_desc">सिस्टम के “वर्क ऐप” स्विच की तरह: वर्क ऐप रुक जाते हैं और कोई सूचना नहीं भेजते</string>
     <string name="lockplus_pause_now_desc_short">वर्क ऐप रुक जाते हैं और कोई सूचना नहीं भेजते</string>
     <string name="lockplus_pause_confirm">वर्क प्रोफ़ाइल फिर से चालू होने तक वर्क ऐप रुके रहते हैं और कुछ नहीं भेजते; अपना लॉक होने पर वर्क PIN टाइप होने तक इसकी फ़ाइलें सील रहती हैं। Shelter बंद हो जाता है, क्योंकि रुकी हुई वर्क प्रोफ़ाइल तक वह नहीं पहुंच सकता।</string>
     <string name="lockplus_pause_yes">रोकें</string>
-    <string name="lockplus_pause_at">हर दिन इस समय रोकें</string>
-    <string name="lockplus_resume_at">हर दिन इस समय फिर से चालू करें</string>
-    <string name="lockplus_daily_at">हर दिन %1$s पर</string>
+    <string name="lockplus_pause_at">हर दिन रोकें</string>
+    <string name="lockplus_resume_at">हर दिन फिर से चालू करें</string>
+    <string name="lockplus_daily_at">%1$s पर</string>
     <string name="lockplus_schedule_set">समय चुनें</string>
     <string name="lockplus_schedule_needs_shizuku">सेव हो गया। यह सिर्फ़ तभी काम करता है जब Shizuku चल रहा हो और Shelter उसे इस्तेमाल कर सकता हो; वरना Shelter उस समय एक सूचना दिखाता है।</string>
     <string name="lockplus_resume_at_note">सेव हो गया। अगर वर्क प्रोफ़ाइल का अपना लॉक है, तो उस समय चालू करने से पहले Android वर्क PIN मांगता है।</string>
@@ -211,14 +211,14 @@
     <string name="lockplus_bio_action_shelter">फ़िंगरप्रिंट फिर से चालू करें</string>
     <string name="lockplus_bio_action_worklock">वर्क लॉक की सेटिंग खोलें</string>
 
-    <string name="lockplus_section_admin">एडमिन की रोक वाले मैसेज</string>
+    <string name="lockplus_section_admin">कुछ ब्लॉक होने पर मैसेज</string>
     <string name="lockplus_support">रोक की वजह बताएं</string>
     <string name="lockplus_support_desc">जब Shelter का कोई स्विच कुछ ब्लॉक करता है, तो Android कहता है: “%1$s”</string>
-    <string name="lockplus_support_edit">वजह वाला टेक्स्ट बदलें</string>
-    <string name="lockplus_support_edit_desc">आपका अपना छोटा टेक्स्ट, 200 अक्षरों तक। Shelter वाला टेक्स्ट रखने के लिए खाली छोड़ें।</string>
-    <string name="lockplus_support_edit_desc_short">आपका अपना छोटा टेक्स्ट, या Shelter वाले के लिए खाली</string>
+    <string name="lockplus_support_edit">मैसेज बदलें</string>
+    <string name="lockplus_support_edit_desc">अपना मैसेज लिखें, 200 अक्षरों तक। सामान्य मैसेज के लिए खाली छोड़ें।</string>
+    <string name="lockplus_support_edit_desc_short">अपना मैसेज लिखें, या सामान्य मैसेज के लिए खाली छोड़ें</string>
     <string name="lockplus_support_edit_hint">जैसे: जानबूझकर बंद किया गया, Shelter देखें</string>
-    <string name="lockplus_support_short_default">Shelter Plus में बंद किया गया। यह वर्क प्रोफ़ाइल आप खुद मैनेज करते हैं: बदलने के लिए Shelter खोलें।</string>
+    <string name="lockplus_support_short_default">Shelter में बंद किया गया। बदलने के लिए Shelter खोलें।</string>
     <string name="lockplus_support_long_default">यह वर्क प्रोफ़ाइल Shelter Plus मैनेज करता है, जिसे आपने खुद इंस्टॉल किया है और आप ही चलाते हैं। इसे कोई और मैनेज नहीं करता। जिन मैसेज में आपके “एडमिन” या “IT” का ज़िक्र है, उनका मतलब है Shelter में आपका चालू किया हुआ कोई स्विच।</string>
 
     <!-- ==== इस पेज को ऑटोमेट करें ==== -->
@@ -243,4 +243,11 @@
     <string name="lockplus_resume_asked">वर्क प्रोफ़ाइल चालू करने से पहले Android वर्क PIN मांगता है</string>
     <string name="lockplus_pause_failed_title">वर्क प्रोफ़ाइल रोकी नहीं जा सकी</string>
     <string name="lockplus_resume_failed_title">वर्क प्रोफ़ाइल फिर से चालू नहीं हो सकी</string>
+    <string name="lockplus_lock_now_needs_pin">पहले वर्क PIN चाहिए</string>
+    <string name="lockplus_pause_status_at">हर दिन %1$s पर रुक जाती है</string>
+    <plurals name="lockplus_rec_err_wait_n">
+        <item quantity="one">बहुत ज़्यादा गलत कोड। %1$d सेकंड बाद फिर कोशिश करें।</item>
+        <item quantity="other">बहुत ज़्यादा गलत कोड। %1$d सेकंड बाद फिर कोशिश करें।</item>
+    </plurals>
+    <string name="lockplus_support_desc_short">जब Shelter कुछ ब्लॉक करता है, तो Android आपका मैसेज दिखाता है</string>
 </resources>

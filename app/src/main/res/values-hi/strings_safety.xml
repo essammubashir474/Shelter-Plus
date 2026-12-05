@@ -15,7 +15,7 @@
     </plurals>
     <string name="safety_hero_back">वापस लाएं</string>
     <string name="safety_hero_end">खत्म करें</string>
-    <string name="safety_hero_hide">अभी ऐप छिपाएं</string>
+    <string name="safety_hero_hide">ऐप छिपाकर लॉक करें</string>
     <string name="safety_on_since">%1$s से चालू</string>
     <string name="safety_status_deletes">वर्क प्रोफ़ाइल मिटा देता है</string>
     <string name="safety_off">बंद</string>
@@ -42,7 +42,7 @@
     <string name="safety_apps_title">आपात स्थिति में छिपाने वाले ऐप</string>
     <string name="safety_apps_all">आपके सभी वर्क ऐप</string>
     <string name="safety_apps_choose">सिर्फ़ मेरे चुने ऐप</string>
-    <string name="safety_apps_desc">बॉर्डर मोड, पैनिक बटन, चोरी वाले ट्रिगर, दबाव कोड और रिपेयर मोड इन ऐप को फ़्रीज़ करते हैं। फ़्रीज़ ऐप लॉन्चर से गायब हो जाते हैं और अनफ़्रीज़ होने तक चल नहीं सकते। जिस कीबोर्ड से आप टाइप करते हैं, वह कभी फ़्रीज़ नहीं होता।</string>
+    <string name="safety_apps_desc">बॉर्डर मोड, पैनिक बटन, चोरी वाले ट्रिगर, आपात कोड और रिपेयर मोड इन ऐप को फ़्रीज़ करते हैं। फ़्रीज़ ऐप लॉन्चर से गायब हो जाते हैं और अनफ़्रीज़ होने तक चल नहीं सकते। जिस कीबोर्ड से आप टाइप करते हैं, वह कभी फ़्रीज़ नहीं होता।</string>
 
     <!-- बॉर्डर और प्रदर्शन मोड -->
     <string name="safety_border">बॉर्डर और प्रदर्शन मोड</string>
@@ -60,7 +60,7 @@
 
     <!-- पैनिक बटन -->
     <string name="safety_panic">पैनिक बटन</string>
-    <string name="safety_panic_now">अभी ऐप छिपाएं और लॉक करें</string>
+    <string name="safety_panic_now">ऐप छिपाकर लॉक करें</string>
     <string name="safety_panic_now_desc">किसी दूसरे ऐप से आए पैनिक सिग्नल जैसा ही</string>
     <string name="safety_panic_now_desc_short">आपकी आपात सूची फ़्रीज़ करता है और वर्क ऐप लॉक करता है</string>
     <string name="safety_panic_now_confirm">आपकी आपात सूची के ऐप फ़्रीज़ करें और वर्क ऐप लॉक करें? आप उन्हें इसी पेज पर वापस ला सकते हैं।</string>
@@ -89,7 +89,7 @@
     <string name="safety_wipe_title">वर्क प्रोफ़ाइल मिटाएं?</string>
     <string name="safety_wipe_yes">हां, सब कुछ मिटाएं</string>
     <string name="safety_wipe_panic_confirm">जब जुड़ा हुआ पैनिक ऐप अपना सिग्नल भेजेगा, तो वर्क प्रोफ़ाइल और उसमें सब कुछ (ऐप, उनका डेटा, फ़ोटो और फ़ाइलें) बिना दोबारा पूछे तुरंत मिटा दिया जाएगा। इसे पहले जैसा नहीं किया जा सकता।</string>
-    <string name="safety_wipe_duress_confirm">दबाव कोड टाइप होने पर वर्क प्रोफ़ाइल और उसमें सब कुछ (ऐप, उनका डेटा, फ़ोटो और फ़ाइलें) बिना दोबारा पूछे तुरंत मिटा दिया जाएगा। इसे पहले जैसा नहीं किया जा सकता।</string>
+    <string name="safety_wipe_duress_confirm">आपात कोड टाइप होने पर वर्क प्रोफ़ाइल और उसमें सब कुछ (ऐप, उनका डेटा, फ़ोटो और फ़ाइलें) बिना दोबारा पूछे तुरंत मिटा दिया जाएगा। इसे पहले जैसा नहीं किया जा सकता।</string>
 
     <!-- चोरी और ज़ब्ती -->
     <string name="safety_theft">चोरी और ज़ब्ती</string>
@@ -108,7 +108,7 @@
     <string name="safety_reason_usb">लॉक रहते कंप्यूटर जोड़ा गया</string>
     <string name="safety_reason_unlocks">बहुत सारे गलत अनलॉक</string>
     <string name="safety_reason_deadman">कई दिन से अनलॉक नहीं हुआ</string>
-    <string name="safety_reason_duress">दबाव कोड</string>
+    <string name="safety_reason_duress">आपात कोड</string>
     <string name="safety_reason_panic">पैनिक बटन</string>
     <string name="safety_reason_panicapp">पैनिक ऐप का सिग्नल</string>
     <string name="safety_reaction_notice_title">Shelter ने आपके वर्क ऐप छिपा दिए</string>
@@ -132,27 +132,27 @@
     <string name="safety_intruder_notice_main">Shelter खोलने की नाकाम कोशिशें: %1$d, आखिरी %2$s।</string>
 
     <!-- दबाव कोड -->
-    <string name="safety_duress">दबाव कोड</string>
+    <string name="safety_duress">आपात कोड</string>
     <string name="safety_duress_calc_first">पहले कैलकुलेटर वाला भेस सेट करें</string>
     <string name="safety_duress_calc_first_short">पहले कैलकुलेटर सेट करें</string>
-    <string name="safety_duress_calc_first_desc">दबाव कोड कैलकुलेटर में काम करता है (रंग-रूप, भेस)</string>
-    <string name="safety_duress_code">दबाव कोड</string>
+    <string name="safety_duress_calc_first_desc">आपात कोड कैलकुलेटर में काम करता है (रंग-रूप, भेस)</string>
+    <string name="safety_duress_code">आपात कोड</string>
     <string name="safety_duress_code_set">सेट है। बदलने या हटाने के लिए टैप करें।</string>
     <string name="safety_duress_code_set_short">सेट है</string>
     <string name="safety_duress_code_unset">सेट नहीं है</string>
     <string name="safety_duress_change">बदलें</string>
     <string name="safety_duress_remove">हटाएं</string>
-    <string name="safety_duress_remove_title">दबाव कोड हटाएं?</string>
+    <string name="safety_duress_remove_title">आपात कोड हटाएं?</string>
     <string name="safety_duress_remove_text">कैलकुलेटर में इसे टाइप करने से अब आपके ऐप नहीं छिपेंगे।</string>
     <string name="safety_duress_status_calc">कैलकुलेटर वाला भेस चाहिए</string>
     <string name="safety_duress_link">कैलकुलेटर वाला भेस</string>
-    <string name="safety_duress_link_desc">जहां आप कैलकुलेटर और उसका असली कोड सेट करते हैं</string>
+    <string name="safety_duress_link_desc">कैलकुलेटर और उसका असली कोड सेट करें</string>
     <string name="safety_duress_hint">3 से 15 अंक, असली कोड नहीं</string>
     <string name="safety_duress_does">टाइप होने पर</string>
-    <string name="safety_duress_desc">अगर कोई आपसे ज़बरदस्ती कैलकुलेटर खुलवाए, तो असली कोड की जगह दबाव कोड और “=” टाइप करें। कैलकुलेटर बस नंबर दिखाता है, जबकि पीछे ऐप छिप जाते हैं और वर्क प्रोफ़ाइल लॉक हो जाती है (या मिट जाती है, अगर आपने यह चुना है)। अगर वर्क प्रोफ़ाइल फ़ोन का ही लॉक इस्तेमाल करती है, तो उसे लॉक करने से पूरी स्क्रीन बंद हो जाएगी, इसलिए वह अगली बार स्क्रीन बंद होने पर लॉक होती है। यह सिर्फ़ Shelter के कैलकुलेटर में काम करता है: फ़ोन की अपनी लॉक स्क्रीन ऐप को कभी नहीं बताती कि क्या टाइप किया गया।</string>
+    <string name="safety_duress_desc">अगर कोई आपसे ज़बरदस्ती कैलकुलेटर खुलवाए, तो असली कोड की जगह आपात कोड और “=” टाइप करें। कैलकुलेटर बस नंबर दिखाता है, जबकि पीछे ऐप छिप जाते हैं और वर्क प्रोफ़ाइल लॉक हो जाती है (या मिट जाती है, अगर आपने यह चुना है)। अगर वर्क प्रोफ़ाइल फ़ोन का ही लॉक इस्तेमाल करती है, तो उसे लॉक करने से पूरी स्क्रीन बंद हो जाएगी, इसलिए वह अगली बार स्क्रीन बंद होने पर लॉक होती है। यह सिर्फ़ Shelter के कैलकुलेटर में काम करता है: फ़ोन की अपनी लॉक स्क्रीन ऐप को कभी नहीं बताती कि क्या टाइप किया गया।</string>
     <string name="safety_duress_needs_calculator">पहले कैलकुलेटर का अपना कोड सेट करें (Shelter Plus, रंग-रूप, भेस)।</string>
-    <string name="safety_duress_short">दबाव कोड 3 से 15 अंकों का होना चाहिए।</string>
-    <string name="safety_duress_same">दबाव कोड कैलकुलेटर के कोड से अलग होना चाहिए।</string>
+    <string name="safety_duress_short">आपात कोड 3 से 15 अंकों का होना चाहिए।</string>
+    <string name="safety_duress_same">आपात कोड कैलकुलेटर के कोड से अलग होना चाहिए।</string>
 
     <!-- रिपेयर मोड -->
     <string name="safety_repair">रिपेयर मोड</string>
@@ -221,7 +221,7 @@
     <string name="safety_travel_saved">कॉपी सेव हो गई</string>
     <string name="safety_travel_delete_profile">वर्क प्रोफ़ाइल मिटाएं</string>
     <string name="safety_travel_delete_profile_desc">Shelter का अपना दो कदम वाला मिटाना खोलता है, जो पहले फ़ाइलें बाहर कॉपी करने का मौका देता है</string>
-    <string name="safety_travel_delete_profile_desc_short">Shelter का अपना मिटाना, जो पहले फ़ाइलें कॉपी करने देता है</string>
+    <string name="safety_travel_delete_profile_desc_short">सभी वर्क ऐप मिटा देता है। आप पहले अपनी फ़ाइलें बाहर कॉपी कर सकते हैं</string>
     <string name="safety_travel_unpack">यात्रा के बाद दोबारा बनाएं</string>
     <string name="safety_travel_unpack_desc">वर्क प्रोफ़ाइल फिर से सेट होने के बाद: ऐप, सेटिंग, और उन अकाउंट की सूची जिनमें साइन इन करना है</string>
     <string name="safety_travel_unpack_desc_short">ऐप, सेटिंग और फिर से साइन इन करने वाले अकाउंट की सूची</string>
@@ -248,7 +248,7 @@
 
     <!-- अगर मैं कई दिन अनलॉक न करूं -->
     <string name="safety_deadman">अगर मैं कई दिन अनलॉक न करूं</string>
-    <string name="safety_deadman_days">अगर फ़ोन इतने समय तक अनलॉक न हो</string>
+    <string name="safety_deadman_days">बिना अनलॉक किए दिन</string>
     <string name="safety_deadman_then">तब</string>
     <string name="safety_deadman_desc">फ़ोन अनलॉक करने या यह पेज खोलने से गिनती फिर से शुरू हो जाती है। Shelter एक दिन पहले चेतावनी देता है, और चेतावनी के आधा दिन दिखने के बाद ही कुछ करता है। इसके लिए वर्क प्रोफ़ाइल में Shelter का बैकग्राउंड हेल्पर चाहिए। रीस्टार्ट के बाद वर्क प्रोफ़ाइल अनलॉक होने तक एन्क्रिप्टेड रहती है, इसलिए इस बीच वह सुरक्षित है।</string>
     <string name="safety_deadman_warning_title">जल्दी अपना फ़ोन अनलॉक करें</string>
@@ -256,9 +256,33 @@
     <string name="safety_deadman_warning_wipe">आपका फ़ोन काफ़ी समय से अनलॉक नहीं हुआ है। एक दिन के अंदर इसे अनलॉक करें, वरना Shelter वर्क प्रोफ़ाइल मिटा देगा (Shelter के आपात स्थिति पेज पर सेट)।</string>
 
     <!-- मैनेजर के रूप में दिखने वाला नाम -->
-    <string name="safety_cover">मैनेजर के रूप में दिखने वाला नाम</string>
-    <string name="safety_cover_name">संगठन का नाम</string>
+    <string name="safety_cover">कंपनी का नाम</string>
+    <string name="safety_cover_name">Android पर दिखने वाला कंपनी का नाम</string>
     <string name="safety_cover_none">कोई नहीं</string>
     <string name="safety_cover_hint">जैसे: Northwind Logistics</string>
     <string name="safety_cover_desc">Android यह नाम वर्क प्रोफ़ाइल के मैनेजर के रूप में दिखाता है (अपनी सेटिंग में “… द्वारा मैनेज किया जाता है”), ताकि प्रोफ़ाइल एक आम वर्क प्रोफ़ाइल लगे। इसे हटाने के लिए खाली छोड़ें।</string>
+    <plurals name="safety_hidden_back_desc_n">
+        <item quantity="one">%1$d ऐप को फिर से अनफ़्रीज़ करता है</item>
+        <item quantity="other">%1$d ऐप को फिर से अनफ़्रीज़ करता है</item>
+    </plurals>
+    <plurals name="safety_wipe_deadman_confirm_n">
+        <item quantity="one">अगर फ़ोन %1$d दिन तक अनलॉक न हो, तो वर्क प्रोफ़ाइल और उसमें सब कुछ मिटा दिया जाएगा। Shelter एक दिन पहले चेतावनी देता है। इसे पहले जैसा नहीं किया जा सकता।</item>
+        <item quantity="other">अगर फ़ोन %1$d दिन तक अनलॉक न हो, तो वर्क प्रोफ़ाइल और उसमें सब कुछ मिटा दिया जाएगा। Shelter एक दिन पहले चेतावनी देता है। इसे पहले जैसा नहीं किया जा सकता।</item>
+    </plurals>
+    <plurals name="safety_theft_after_tries">
+        <item quantity="one">%1$d गलत कोशिश के बाद</item>
+        <item quantity="other">%1$d गलत कोशिशों के बाद</item>
+    </plurals>
+    <plurals name="safety_reaction_notice_text_n">
+        <item quantity="one">%1$s (%2$s) के बाद %3$d ऐप फ़्रीज़ किया गया और वर्क प्रोफ़ाइल लॉक कर दी गई। उसे Shelter Plus, आपात स्थिति में वापस लाएं।</item>
+        <item quantity="other">%1$s (%2$s) के बाद %3$d ऐप फ़्रीज़ किए गए और वर्क प्रोफ़ाइल लॉक कर दी गई। उन्हें Shelter Plus, आपात स्थिति में वापस लाएं।</item>
+    </plurals>
+    <plurals name="safety_intruder_times_n">
+        <item quantity="one">(%1$d बार)</item>
+        <item quantity="other">(%1$d बार)</item>
+    </plurals>
+    <plurals name="safety_travel_packed_done_n">
+        <item quantity="one">पैक हो गया: %1$d ऐप और Shelter की सेटिंग।\n\nअगला कदम: जो फ़ाइलें चाहिए, उन्हें बाहर कॉपी करें, फिर वर्क प्रोफ़ाइल मिटाएं।</item>
+        <item quantity="other">पैक हो गया: %1$d ऐप और Shelter की सेटिंग।\n\nअगला कदम: जो फ़ाइलें चाहिए, उन्हें बाहर कॉपी करें, फिर वर्क प्रोफ़ाइल मिटाएं।</item>
+    </plurals>
 </resources>

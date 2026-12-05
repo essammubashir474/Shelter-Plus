@@ -10,6 +10,11 @@
     <string name="welcome_choose">چنیں</string>
     <string name="welcome_goal_text">آپ کو قدموں کی ایک مختصر فہرست ملے گی۔ آپ اسے کبھی بھی بدل سکتے ہیں۔</string>
 
+    <!-- کیا Shelter Plus اطلاعات دکھائے؟ -->
+    <string name="welcome_notifications_title">اطلاعات</string>
+    <string name="welcome_notifications">جب ایپس منجمد ہوں یا انہیں آپ کی ضرورت ہو تو Shelter Plus آپ کو بتاتا ہے۔ اطلاعات کی اجازت دیں؟</string>
+    <string name="welcome_notifications_allow">اجازت دیں</string>
+
     <!-- مقصد کے ٹائل -->
     <string name="guide_goal_second_short">دوسرا اکاؤنٹ</string>
     <string name="guide_goal_untrusted_short">مشکوک ایپ</string>

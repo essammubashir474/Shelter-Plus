@@ -6,7 +6,7 @@
         <item quantity="other">%d ایپس خود بخود منجمد ہوتی ہیں</item>
     </plurals>
     <string name="automation_status_off">ابھی کچھ بھی خود بخود منجمد نہیں ہوتا</string>
-    <string name="automation_status_api_on">MacroDroid: آن</string>
+    <string name="automation_status_api_on">دوسری ایپس: آن</string>
     <string name="automation_category_plus_short">مزید آٹومیشن</string>
     <string name="automation_screen_off_short">اسکرین بند ہونے کے بعد منجمد</string>
     <string name="automation_api_desc_short">منجمد، غیر منجمد، ایپس کھولنا اور لاک: MacroDroid اور Tasker سے</string>
@@ -39,8 +39,8 @@
     <string name="rules_hero_add">اصول شامل کریں</string>
     <string name="rules_undo_desc_short">ایک اطلاع سے کسی اصول یا موڈ کی تبدیلی کالعدم کریں</string>
     <string name="auto_rules">اصول</string>
-    <string name="auto_rules_open">اصول</string>
-    <string name="auto_rules_open_desc">جب کوئی ایپ کھلے، کسی اور ملک میں، کئی شرطوں کے ساتھ…</string>
+    <string name="auto_rules_open">اصول کھولیں</string>
+    <string name="auto_rules_open_desc">کوئی ایپ کھلنے پر، سفر کے دوران اور دیگر موقعوں پر کچھ کریں</string>
     <string name="auto_rules_tap_hint">کسی اصول کو موقوف کرنے، شرطیں (“صرف اگر…”) شامل کرنے، شیئر یا حذف کرنے کے لیے اس پر ٹیپ کریں۔</string>
     <string name="auto_rules_note">جگہوں کے لیے (گھر پہنچنا، دفتر سے نکلنا) Shelter کو ہر وقت آپ کا مقام چاہیے ہوتا، اس لیے وہ یہ کام Wi-Fi اصولوں پر، یا Shelter کے پلگ ان کے ساتھ MacroDroid یا Tasker پر چھوڑ دیتا ہے۔ ایپس والے اصولوں کے لیے دفتری پروفائل میں “استعمال تک رسائی” درکار ہے؛ فون نیٹ ورک والے اصولوں کے لیے کسی اجازت کی ضرورت نہیں۔</string>
     <string name="auto_rule_app_open">کوئی دفتری ایپ کھلے…</string>
@@ -171,11 +171,11 @@
     <string name="auto_nfc_none">اس فون میں NFC نہیں ہے۔</string>
 
     <string name="auto_phone">فون کی ترتیبات بدلنے والے موڈز</string>
-    <string name="auto_phone_desc">موڈ رنگر، “ڈسٹرب نہ کریں”، چمک اور میڈیا والیوم بھی سیٹ کر سکتا ہے۔ انہیں موڈز میں چنیں: کسی موڈ پر ٹیپ کریں، پھر “فون کی ترتیبات”۔ یہ تب بدلتے ہیں جب آپ Shelter میں موڈ بدلیں (Plus ٹیب پر بھی)، یا کسی آٹومیشن ایپ سے (مینو میں “اس صفحے کی آٹومیشن”)۔ شیڈول، اصول، ٹائل یا کسی اور ایپ سے موڈ بدلنے پر بھی یہ بدلتے ہیں، جب تک “دفتری اسکرین شاٹس سنک کریں” آن ہو (یہ دفتری پروفائل سے پیغام پہنچاتا ہے)۔</string>
+    <string name="auto_phone_desc">موڈ رنگر، “ڈسٹرب نہ کریں”، چمک اور میڈیا والیوم بھی سیٹ کر سکتا ہے۔ انہیں موڈز میں چنیں: کسی موڈ پر ٹیپ کریں، پھر “فون کی ترتیبات”۔ یہ تب بدلتے ہیں جب آپ Shelter میں موڈ بدلیں (Plus ٹیب پر بھی)، یا کسی آٹومیشن ایپ سے (مینو میں “اس صفحے کی آٹومیشن”)۔ شیڈول، اصول، ٹائل یا کسی اور ایپ سے موڈ بدلنے پر بھی یہ بدلتے ہیں، جب تک “دفتری اسکرین شاٹس کاپی کریں” آن ہو (یہ دفتری پروفائل سے پیغام پہنچاتا ہے)۔</string>
     <string name="auto_phone_dnd">“ڈسٹرب نہ کریں” تک رسائی</string>
-    <string name="auto_phone_dnd_needed">“ڈسٹرب نہ کریں” اور خاموش رنگر کے لیے درکار۔ Shelter کو اجازت دینے کے لیے ٹیپ کریں۔</string>
+    <string name="auto_phone_dnd_needed">موڈ کو “ڈسٹرب نہ کریں” آن کرنے یا فون خاموش کرنے دیتا ہے۔ اجازت کے لیے ٹیپ کریں</string>
     <string name="auto_phone_write">سسٹم کی ترتیبات میں ترمیم کریں</string>
-    <string name="auto_phone_write_needed">چمک کے لیے درکار۔ Shelter کو اجازت دینے کے لیے ٹیپ کریں۔</string>
+    <string name="auto_phone_write_needed">موڈ کو اسکرین کی چمک بدلنے دیتا ہے۔ اجازت کے لیے ٹیپ کریں</string>
     <string name="auto_phone_modes">موڈز کھولیں</string>
     <string name="auto_phone_modes_desc">چنیں کہ ہر موڈ کیا بدلے</string>
     <string name="auto_phone_dnd_ask">“ڈسٹرب نہ کریں” بدلنے یا فون خاموش کرنے کے لیے Android چاہتا ہے کہ آپ ایک بار Shelter کو اجازت دیں۔ اگلی اسکرین پر Shelter چنیں اور اجازت دیں۔</string>
@@ -240,7 +240,7 @@
     <string name="auto_cfg_title">ایپ کی ترتیبات</string>
     <string name="auto_cfg_intro">وہ ترتیبات جو %1$s پیش کرتی ہے۔ تبدیلی تب لاگو ہوتی ہے جب ایپ اگلی بار اپنی ترتیبات پڑھے، اکثر جب وہ دوبارہ کھولی جائے۔</string>
     <string name="auto_cfg_mode_intro">موڈ “%2$s” آن رہنے کے دوران %1$s میں کیا بدلتا ہے۔ موڈ ختم ہونے پر ترتیبات پہلے جیسی ہو جاتی ہیں۔</string>
-    <string name="auto_cfg_lead">وہ ترتیبات جنہیں %1$s کے لیے Shelter سیٹ کر سکتا ہے۔</string>
+    <string name="auto_cfg_lead">وہ ترتیبات جو Shelter آپ کے لیے %1$s میں بدل سکتا ہے۔</string>
     <string name="auto_cfg_mode_lead">وہ ترتیبات جو موڈ “%2$s” %1$s میں بدلتا ہے۔</string>
     <plurals name="auto_cfg_status_n">
         <item quantity="one">%d ترتیب سیٹ ہے</item>
@@ -248,7 +248,7 @@
     </plurals>
     <string name="auto_cfg_status_none">ابھی کچھ سیٹ نہیں</string>
     <string name="auto_cfg_filter_active">ابھی ایک موڈ ان میں سے کچھ بدل رہا ہے؛ اس کے ختم ہونے پر یہ واپس ہو جائیں گی۔</string>
-    <string name="auto_cfg_empty">یہ ایپ کوئی ترتیبات ظاہر نہیں کرتی۔</string>
+    <string name="auto_cfg_empty">اس ایپ میں کوئی ایسی ترتیب نہیں جو Shelter بدل سکے۔</string>
     <string name="auto_cfg_quick">فوری سیٹ اپ</string>
     <string name="auto_cfg_safer">محفوظ براؤزنگ</string>
     <string name="auto_cfg_safer_desc">انکوگنیٹو بند، SafeSearch اور YouTube کا محدود موڈ آن، بالغوں کی سائٹس فلٹر (ان میں سے جو بھی ایپ پیش کرے)</string>
@@ -294,7 +294,7 @@
     <string name="auto_powers_desc">دفتری پروفائل کے اندر کی کسی ایپ کو Shelter کا کوئی اختیار دیں: مثلاً Hail یا App Manager کو ایپس منجمد کرنے دیں، یا کسی VPN ایپ کو اس کا سرٹیفکیٹ انسٹال کرنے دیں۔ پھر وہ ایپ پوچھے بغیر خود یہ اختیار استعمال کر سکتی ہے۔</string>
     <string name="auto_powers_old">Android 8 یا اس کے بعد کا ورژن درکار ہے۔</string>
     <string name="auto_powers_give">کسی ایپ کو اختیار دیں</string>
-    <string name="auto_powers_give_desc">ایک دفتری ایپ چنیں، پھر یہ کہ وہ کیا کر سکتی ہے</string>
+    <string name="auto_powers_give_desc">کسی دفتری ایپ کو خود ایپس منجمد کرنے یا ترتیبات بدلنے دیں</string>
     <string name="auto_powers_for">%1$s کیا کر سکتی ہے</string>
     <string name="auto_powers_confirm_title">کیا %1$s کو یہ اختیارات دیں؟</string>
     <string name="auto_powers_confirm">دفتری پروفائل میں %1$s آپ سے پوچھے بغیر یہ کر سکے گی:\n%2$s\n\nصرف ان ایپس کو اختیارات دیں جن پر آپ کو بھروسا ہو۔ آپ انہیں یہاں کسی بھی وقت واپس لے سکتے ہیں۔</string>
@@ -346,4 +346,26 @@
     <string name="auto_share_part_kids">بچوں کا موڈ</string>
     <string name="auto_share_part_phone">فون کی ترتیبات</string>
     <string name="auto_share_part_filters">ایپ کی ترتیبات</string>
+    <string name="auto_phone_status_partly">آپ کی اجازت درکار ہے</string>
+    <plurals name="auto_folder_all_desc_n">
+        <item quantity="one">%1$d ایپ</item>
+        <item quantity="other">%1$d ایپس</item>
+    </plurals>
+    <string name="auto_cfg_status_empty">بدلنے کو کوئی ترتیب نہیں</string>
+    <plurals name="auto_cfg_paste_confirm_n">
+        <item quantity="one">کیا %2$s کی یہ ترتیب آپ کی کاپی کی ہوئی ترتیب سے بدل دیں؟</item>
+        <item quantity="other">کیا %2$s کی یہ ترتیبات آپ کی کاپی کی ہوئی %1$d ترتیبات سے بدل دیں؟</item>
+    </plurals>
+    <plurals name="auto_share_is_mode_n">
+        <item quantity="one">ایک موڈ جس کا نام “%1$s” ہے، %2$d ایپ کے ساتھ۔ ایپ صرف تب شامل ہوگی جب وہ آپ کی دفتری پروفائل میں ہو۔</item>
+        <item quantity="other">ایک موڈ جس کا نام “%1$s” ہے، %2$d ایپس کے ساتھ۔ صرف وہی ایپس شامل ہوں گی جو آپ کی دفتری پروفائل میں ہیں۔</item>
+    </plurals>
+    <plurals name="auto_share_is_folder_n">
+        <item quantity="one">ایک دفتری فولڈر جس کا نام “%1$s” ہے، %2$d ایپ کے ساتھ۔</item>
+        <item quantity="other">ایک دفتری فولڈر جس کا نام “%1$s” ہے، %2$d ایپس کے ساتھ۔</item>
+    </plurals>
+    <plurals name="auto_share_done_mode_n">
+        <item quantity="one">موڈ “%1$s” شامل ہو گیا، اس کی %3$d ایپ میں سے %2$d کے ساتھ۔</item>
+        <item quantity="other">موڈ “%1$s” شامل ہو گیا، اس کی %3$d ایپس میں سے %2$d کے ساتھ۔</item>
+    </plurals>
 </resources>

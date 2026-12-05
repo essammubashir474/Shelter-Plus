@@ -16,7 +16,7 @@
     <string name="guide_hero_choose">مقصد چنیں</string>
 
     <!-- مقصد کے مطابق سیٹ اپ -->
-    <string name="guide_goal">مقصد کے مطابق سیٹ اپ</string>
+    <string name="guide_goal">سیٹ اپ گائیڈ</string>
     <string name="guide_goal_none">بتائیں کہ پروفائل کس لیے ہے، اور اس کے قدم پائیں</string>
     <plurals name="guide_goal_progress">
         <item quantity="one">%1$s: %3$d میں سے %2$d قدم مکمل</item>
@@ -107,7 +107,7 @@
     <string name="guide_step_freeze_how">دفتری ٹیب پر کسی ایپ پر ٹیپ کریں اور “منجمد کریں” چنیں۔ منجمد ایپ نہ چل سکتی ہے نہ اطلاعات بھیج سکتی ہے۔ جب چاہیں اسے دوبارہ کھولیں۔</string>
     <string name="guide_step_freeze_open">دفتری ٹیب کھولیں</string>
     <string name="guide_step_help">Shelter کے الفاظ سیکھیں</string>
-    <string name="guide_step_help_desc">منجمد، موقوف اور موڈ کا مطلب، آسان الفاظ میں</string>
+    <string name="guide_step_help_desc">منجمد، موقوف اور موڈ کا مطلب</string>
     <string name="guide_step_apps_how">ذاتی ٹیب پر کسی ایپ پر ٹیپ کریں تاکہ وہ دفتری پروفائل میں کاپی ہو جائے۔ کاپی کے آئیکن پر بریف کیس لگ جاتا ہے۔</string>
     <string name="guide_step_apps_open">ذاتی ٹیب کھولیں</string>
     <string name="guide_step_apps_other">دوسرے طریقے</string>
@@ -117,7 +117,7 @@
     <string name="guide_packs_desc">ان ایپس کے لیے ایک ٹیپ والے سیٹ اپ جو کچھ ممالک میں لوگوں سے استعمال کروائی جاتی ہیں، اور سفر کے لیے</string>
     <string name="guide_packs_desc_short">ان ایپس کے سیٹ اپ جو کچھ ممالک یا سفر میں درکار ہیں</string>
     <string name="guide_packs_intro">پیک ان ایپس کو سیٹ اپ کرتا ہے جو کسی ملک میں لوگوں سے اکثر انسٹال کروائی جاتی ہیں، تاکہ وہ کم سے کم رسائی کے ساتھ دفتری پروفائل میں رہیں۔ پیک کبھی کچھ انسٹال نہیں کرتا نہ ہٹاتا ہے، اور آپ اسے کالعدم کر سکتے ہیں۔</string>
-    <string name="guide_packs_lead">ان ایپس کے لیے تیار سیٹ اپ جو کچھ ممالک آپ سے استعمال کرواتے ہیں۔</string>
+    <string name="guide_packs_lead">ان ایپس کے لیے تیار سیٹ اپ جن کی کچھ ممالک یا سفر میں ضرورت پڑتی ہے۔</string>
     <string name="guide_packs_countries">ممالک</string>
     <string name="guide_packs_trips">سفر</string>
     <plurals name="guide_pack_found">
@@ -133,23 +133,24 @@
     <string name="guide_trip_on_short">سفر جاری</string>
 
     <string name="guide_pack_ru">روس</string>
-    <string name="guide_pack_ru_desc">MAX، Gosuslugi اور RuStore، الگ رکھی ہوئی</string>
+    <string name="guide_pack_ru_desc">MAX، Gosuslugi اور RuStore، آپ کے ذاتی ڈیٹا سے دور</string>
     <string name="guide_pack_ru_text">ان لوگوں کے لیے جنہیں MAX، Gosuslugi یا RuStore کی ضرورت ہے۔ دفتری پروفائل میں یہ ایپس آپ کے ذاتی رابطے، تصاویر یا ایپس نہیں دیکھ سکتیں۔ پیک انہیں رابطوں اور مقام کی اجازت نہیں دیتا، MAX کی کالز اور اطلاعات بند نہیں ہونے دیتا، Gosuslugi اور RuStore کو چھوڑنے کے پانچ منٹ بعد منجمد کرتا ہے، اور جانچتا ہے کہ دفتری پروفائل میں کوئی VPN تو نہیں (آپ کا ذاتی VPN دفتری ایپس تک نہیں پہنچتا)۔ اگر آپ چاہیں تو یہ VK کی ایپ کٹس کی اینالیٹکس سروسز بھی Shelter کے فلٹر میں شامل کر دیتا ہے۔</string>
     <string name="guide_pack_cn">چین</string>
-    <string name="guide_pack_cn_desc">WeChat، Alipay اور اینٹی فراڈ ایپ، اجازتیں رد کر کے</string>
-    <string name="guide_pack_cn_text">ان لوگوں کے لیے جنہیں WeChat، Alipay یا قومی اینٹی فراڈ مرکز کی ایپ کی ضرورت ہے۔ دفتری پروفائل میں یہ آپ کے ذاتی رابطے، تصاویر یا ایپس نہیں دیکھ سکتیں۔ پیک انہیں رابطوں اور مقام کی اجازت نہیں دیتا، Alipay کو استعمال کے بعد منجمد کرتا ہے، اور اینٹی فراڈ ایپ کو انسٹال تو رکھتا ہے مگر بے اثر: منجمد، قرنطینہ میں، ہر اجازت رد۔ جب آپ کو اسے دکھانا ہو تو معائنے کا ٹائل اسے دس منٹ کے لیے غیر منجمد کر دیتا ہے۔</string>
+    <string name="guide_pack_cn_desc">WeChat، Alipay اور اینٹی فراڈ ایپ، آپ کے ڈیٹا تک رسائی کے بغیر</string>
+    <string name="guide_pack_cn_antifraud_app">اینٹی فراڈ ایپ (قومی اینٹی فراڈ مرکز)</string>
+    <string name="guide_pack_cn_text">ان لوگوں کے لیے جنہیں WeChat، Alipay یا قومی اینٹی فراڈ مرکز کی ایپ کی ضرورت ہے۔ دفتری پروفائل میں یہ آپ کے ذاتی رابطے، تصاویر یا ایپس نہیں دیکھ سکتیں۔ پیک انہیں رابطوں اور مقام کی اجازت نہیں دیتا، Alipay کو استعمال کے بعد منجمد کرتا ہے، اور اینٹی فراڈ ایپ کو انسٹال تو رکھتا ہے مگر بے اثر: منجمد، قرنطینہ میں، ہر اجازت رد۔ جب آپ کو اسے دکھانا ہو تو فوری ترتیبات کا “ایپ 10 منٹ دکھائیں” ٹائل اسے دس منٹ کے لیے غیر منجمد کر دیتا ہے۔</string>
     <string name="guide_pack_cn_tile">فوری ترتیبات سے اینٹی فراڈ ایپ کو دس منٹ کے لیے غیر منجمد کریں</string>
     <string name="guide_pack_ir">ایران</string>
-    <string name="guide_pack_ir_desc">Eitaa، Bale اور Rubika، الگ رکھی ہوئی</string>
+    <string name="guide_pack_ir_desc">Eitaa، Bale اور Rubika، آپ کے ذاتی ڈیٹا سے دور</string>
     <string name="guide_pack_ir_text">ان لوگوں کے لیے جنہیں بینکنگ، اسکول یا سروسز کے لیے Eitaa، Bale یا Rubika کی ضرورت ہے۔ دفتری پروفائل میں یہ آپ کے ذاتی رابطے، تصاویر یا ایپس نہیں دیکھ سکتیں۔ پیک انہیں رابطوں، مقام، کال لاگز اور SMS کی اجازت نہیں دیتا، Eitaa اور Bale کے پیغامات اور کالز بند نہیں ہونے دیتا، Rubika کو استعمال کے بعد منجمد کرتا ہے، اور دکھاتا ہے کہ دفتری پروفائل میں کوئی VPN چل رہا ہے یا نہیں۔</string>
-    <string name="guide_pack_vn">ویتنام: VNeID</string>
-    <string name="guide_pack_vn_desc">شناختی ایپ، NFC اور کیمرے کی جانچ کے ساتھ</string>
+    <string name="guide_pack_vn">ویتنام</string>
+    <string name="guide_pack_vn_desc">VNeID، شناختی ایپ۔ کارڈ ریڈر اور کیمرا جانچتی ہے۔</string>
     <string name="guide_pack_vn_text">ان لوگوں کے لیے جنہیں VNeID کی ضرورت ہے۔ یہ NFC کے ذریعے آپ کے شناختی کارڈ کی چِپ پڑھتی ہے اور تصویر لیتی ہے، اس لیے پیک کیمرا رہنے دیتا ہے، جانچتا ہے کہ NFC کام کرتا ہے، رابطوں، مقام، مائیکروفون اور باقی سب کی اجازت رد کرتا ہے، اور VNeID کو استعمال کے بعد منجمد کرتا ہے۔ Shelter اسے نام سے ڈھونڈتا ہے؛ اگر نہ ملے تو اسے نیچے شامل کریں۔</string>
     <string name="guide_pack_gulf">متحدہ عرب امارات اور سعودی عرب</string>
     <string name="guide_pack_gulf_desc">BOTIM، ToTok، UAE PASS، Tawakkalna، Absher</string>
     <string name="guide_pack_gulf_text">متحدہ عرب امارات اور سعودی عرب میں استعمال ہونے والی کالنگ اور سرکاری ایپس کے لیے۔ کالنگ ایپس کی کالز اور اطلاعات چلتی رہتی ہیں، مگر انہیں نہ آپ کے رابطے ملتے ہیں (لوگوں کو ان کے نمبر سے شامل کریں) نہ آپ کا مقام۔ سرکاری ایپس استعمال کے بعد منجمد ہو جاتی ہیں۔</string>
     <string name="guide_pack_trip_cn">چین کا سفر</string>
-    <string name="guide_pack_trip_cn_desc">سفر کے لیے WeChat، Alipay، DiDi اور Amap، گھر پر سوئی ہوئی</string>
+    <string name="guide_pack_trip_cn_desc">WeChat، Alipay، DiDi اور Amap۔ سفر تک منجمد۔</string>
     <string name="guide_pack_trip_cn_text">چین کے سفر کے لیے ایپس۔ انہیں مقام ملتا ہے (نقشوں اور سواری کے لیے) مگر رابطے نہیں، اور یہ سفر شروع ہونے تک منجمد رہتی ہیں۔ سفر خود آن کریں، یا Shelter کو کرنے دیں: فون چین میں ہو تو آن، گھر واپس آئے تو بند۔</string>
     <string name="guide_pack_trip">اپنا سفر</string>
     <string name="guide_pack_trip_desc">بیرونِ ملک درکار ایپس، کسی بھی ملک کے لیے</string>
@@ -176,11 +177,11 @@
     <string name="guide_pack_extra_remove">یہ ایپ پیک سے نکال دیں؟ اس کی ترتیبات جیسی ہیں ویسی رہیں گی۔</string>
     <string name="guide_pack_extra_remove_yes">نکال دیں</string>
     <string name="guide_pack_add">ایک اور ایپ شامل کریں</string>
-    <string name="guide_pack_add_desc">دفتری پروفائل کی کوئی ایپ جو اس پیک کا حصہ ہونی چاہیے</string>
+    <string name="guide_pack_add_desc">اس پیک میں کوئی دفتری ایپ شامل کریں</string>
     <string name="guide_pack_setup">اسے سیٹ اپ کریں</string>
     <string name="guide_pack_apply">ایپس سیٹ اپ کریں</string>
     <string name="guide_pack_apply_again">دوبارہ سیٹ اپ کریں</string>
-    <string name="guide_pack_apply_desc">دفتری پروفائل میں ملنے والی ایپس کی اجازتیں رد کریں اور انہیں استعمال کے بعد منجمد کریں</string>
+    <string name="guide_pack_apply_desc">آپ کے ڈیٹا تک ان کی رسائی روکیں اور استعمال کے بعد انہیں منجمد کریں</string>
     <string name="guide_pack_applied_at">سیٹ اپ ہوا: %1$s۔ ایپس شامل کرنے کے بعد ٹیپ کریں۔</string>
     <string name="guide_pack_apply_yes">سیٹ اپ کریں</string>
     <string name="guide_pack_opt_refuse">ہر ایپ کے لیے درج اجازتیں رد کریں</string>
@@ -246,7 +247,8 @@
 
     <!-- معائنے کا ٹائل -->
     <string name="guide_tile">ایپ 10 منٹ دکھائیں</string>
-    <string name="guide_inspect_section">معائنے کا ٹائل</string>
+    <string name="guide_inspect_section">کوئی ایپ 10 منٹ کے لیے دکھائیں</string>
+    <string name="guide_inspect_status_none">ابھی کوئی ایپ نہیں چنی</string>
     <string name="guide_inspect_intro">جب کوئی کسی ایپ کو دیکھنا چاہے تو فوری ترتیبات کا ٹائل اسے دفتری پروفائل میں دس منٹ کے لیے غیر منجمد کر کے کھول دیتا ہے۔ بعد میں Shelter اسے پھر منجمد کر دیتا ہے۔</string>
     <string name="guide_inspect_app">وہ ایپ جو ٹائل دکھاتا ہے</string>
     <string name="guide_inspect_now">ابھی دکھائیں</string>
@@ -313,7 +315,7 @@
     </plurals>
     <string name="guide_kt_inexact">یہاں Shelter درست الارم استعمال نہیں کر سکتا، اس لیے Android جانچوں کو 20 منٹ تک روک سکتا ہے۔</string>
     <string name="guide_kt_work_worse">دفتری ایپس کا حال ذاتی ایپس سے برا رہا۔ فون دفتری پروفائل کو الگ سمجھتے ہیں: دفتری ایپس کو بھی وہی بیٹری ترتیبات دیں، دفتری پروفائل کی اپنی ترتیبات میں بھی۔</string>
-    <string name="guide_kt_fix">آپ کے %1$s پر کیا بدلیں:</string>
+    <string name="guide_kt_fix">اپنے %1$s فون پر کیا بدلیں:</string>
     <string name="guide_kt_done_title">رات بھر کا ٹیسٹ مکمل ہو گیا</string>
     <string name="guide_kt_done_desc">نتائج دیکھنے کے لیے Shelter، Plus، سیٹ اپ گائیڈ، “کیا میرا فون دفتری ایپس کو روک رہا ہے؟” کھولیں۔</string>
     <string name="guide_kt_work_battery">دفتری پروفائل کی بیٹری ترتیبات</string>
@@ -322,7 +324,7 @@
 
     <!-- Android 17 (ہیلتھ چیک میں) -->
     <string name="guide_a17_section">Android 17</string>
-    <string name="guide_a17_lan">مقامی نیٹ ورک کی اجازت</string>
+    <string name="guide_a17_lan">آپ کے Wi-Fi پر موجود ڈیوائسز</string>
     <string name="guide_a17_lan_none">کوئی دفتری ایپ آپ کے گھر کے نیٹ ورک کے آلات تک پہنچنا نہیں چاہتی</string>
     <plurals name="guide_a17_lan_ok">
         <item quantity="one">جس دفتری ایپ نے گھر کے نیٹ ورک تک پہنچنے کی اجازت مانگی، وہ پہنچ سکتی ہے</item>
@@ -348,7 +350,7 @@
 
     <!-- پروفائل کی اپنی ترتیبات -->
     <string name="guide_settings_intro">ہر قطار دفتری پروفائل کی اپنی ترتیبات کی ایک اسکرین کھولتی ہے، ان فونز پر بھی جو یہ اسکرینیں چھپاتے یا غیر فعال کر دیتے ہیں۔</string>
-    <string name="guide_settings_lead">ترتیبات کی کسی اسکرین کی دفتری پروفائل والی کاپی کھولیں۔</string>
+    <string name="guide_settings_lead">دفتری پروفائل کی اپنی ترتیبات کھولیں، ایک وقت میں ایک اسکرین۔</string>
     <string name="guide_settings_you">اکاؤنٹس اور سیکیورٹی</string>
     <string name="guide_settings_apps">ایپس</string>
     <string name="guide_settings_privacy">رازداری اور رسائی</string>
@@ -387,7 +389,7 @@
     <string name="guide_screen_connected_desc">وہ ایپس جنہیں پروفائلز کے آر پار بات کرنے کی اجازت ہے</string>
     <string name="guide_screen_profile">دفتری پروفائل کی ترتیبات</string>
     <string name="guide_screen_profile_desc">پروفائل کا اپنا صفحہ، دفتری کیلنڈر جیسے شیئرنگ سوئچز کے ساتھ</string>
-    <string name="guide_screen_profile_desc_short">اس کا اپنا صفحہ، دفتری کیلنڈر جیسے سوئچز کے ساتھ</string>
+    <string name="guide_screen_profile_desc_short">شیئرنگ کے سوئچ، جیسے آپ کے کیلنڈر میں دفتری ایونٹس</string>
     <string name="guide_screen_home">تمام ترتیبات</string>
     <string name="guide_screen_home_desc">دفتری پروفائل کی ترتیبات ایپ</string>
 
@@ -457,8 +459,8 @@
     <string name="guide_translate_desc_short">اپنی زبان میں مشینی ترجمہ درست کریں</string>
 
     <!-- خود Shelter Plus کیا کرتا ہے -->
-    <string name="guide_self">خود Shelter Plus کیا کرتا ہے</string>
-    <string name="guide_self_desc">اس کی اجازتیں اور ان کی وجہ، اور ہر بار جب یہ آن لائن جاتا ہے</string>
+    <string name="guide_self">خود Shelter کیا کرتا ہے</string>
+    <string name="guide_self_desc">Shelter کیا کر سکتا ہے، اور کب آن لائن جاتا ہے</string>
     <string name="guide_self_intro">آپ کے فون پر Shelter ایک مہمان ہے جس کے پاس دفتری پروفائل پر بہت اختیار ہے۔ یہاں دیکھیں کہ اس کے پاس کیا کچھ ہے، اور یہ انٹرنیٹ کے ساتھ کیا کرتا ہے۔</string>
     <string name="guide_self_lead">آپ کے فون پر Shelter کیا کر سکتا ہے، اور یہ کب آن لائن جاتا ہے۔</string>
     <string name="guide_self_status_ask">صرف آپ کے کہنے پر آن لائن جاتا ہے</string>
@@ -491,11 +493,11 @@
     <string name="guide_self_permissions">اجازتیں</string>
     <string name="guide_self_owner">دفتری پروفائل کا منیجر</string>
     <string name="guide_self_owner_desc">دفتری پروفائل Shelter نے بنائی ہے اور وہی اسے چلاتا ہے: وہاں یہ ایپس منجمد کر سکتا ہے، اجازتیں رد کر سکتا ہے اور اصول لگا سکتا ہے۔ آپ کی ذاتی پروفائل میں اس کے پاس ایسا کوئی اختیار نہیں۔</string>
-    <string name="guide_self_owner_desc_short">یہ دفتری پروفائل چلاتا ہے۔ آپ کی اپنی ایپس پر اس کا یہ اختیار نہیں۔</string>
+    <string name="guide_self_owner_desc_short">دفتری پروفائل Shelter چلاتا ہے۔ ذاتی ایپس پر اس کا کنٹرول نہیں۔</string>
     <string name="guide_self_source">ہر اجازت GitHub پر Shelter Plus کے سورس کوڈ کی AndroidManifest.xml میں بھی، ایک تبصرے کے ساتھ، درج ہے۔</string>
     <string name="guide_perm_on">اجازت ہے</string>
     <string name="guide_perm_off">اجازت نہیں</string>
-    <string name="guide_perm_state_both">ذاتی پروفائل: %1$s · دفتری پروفائل: %2$s</string>
+    <string name="guide_perm_state_both">ذاتی: %1$s · دفتری: %2$s</string>
     <string name="guide_perm_state_personal_on">اجازت ہے</string>
     <string name="guide_perm_state_personal_off">اجازت نہیں</string>
     <string name="guide_perm_other_why">%1$s، جسے Shelter کی کوئی سہولت یا لائبریری استعمال کرتی ہے</string>
@@ -539,4 +541,15 @@
     <string name="guide_perm_apps_why">کچھ فونز (MIUI، MagicOS) ایپس کی فہرست اس اجازت کے پیچھے چھپاتے ہیں؛ آپ کی ایپس دکھانے کے لیے Shelter کو یہ چاہیے</string>
     <string name="guide_perm_shizuku">Shizuku</string>
     <string name="guide_perm_shizuku_why">صرف اگر آپ Shizuku استعمال کریں: ان اضافی سہولتوں کے لیے جنہیں اس کی ضرورت ہے، جیسے بغیر پوچھے کلون کرنا</string>
+    <string name="guide_packs_open">تیار سیٹ اپ</string>
+    <string name="guide_lock_phone_first">پہلے Android فون کا اسکرین لاک مانگتا ہے۔ اس کے بعد آپ دفتری ایپس کو ان کا اپنا لاک دے سکتے ہیں۔</string>
+    <string name="guide_screen_apps_work_tab">پھر اوپر دفتری ٹیب پر ٹیپ کریں۔</string>
+    <string name="guide_listeners_missing">آپ کے فون میں دفتری ایپس کے لیے ایسی کوئی اسکرین نہیں۔ اس کی جگہ Shelter کا اطلاعات والا صفحہ یہ رسائی مانگ سکتا ہے۔</string>
+    <string name="guide_self_status_filter_only">صرف اشتہار فلٹر کے لیے آن لائن</string>
+    <string name="guide_self_last_check">آخری جانچ: %1$s</string>
+    <string name="guide_self_update_how_auto">دن میں ایک بار، اور جب آپ “اپ ڈیٹ کی جانچ کریں” پر ٹیپ کریں</string>
+    <string name="guide_self_update_how_manual">صرف جب آپ “اپ ڈیٹ کی جانچ کریں” پر ٹیپ کریں۔ پھر Shelter نیا ترین ورژن GitHub سے پوچھتا ہے</string>
+    <string name="guide_self_filter_counts">جانچی گئیں: %1$d، بلاک: %2$d</string>
+    <string name="guide_self_filter_how">آن۔ Shelter دیکھتا ہے کہ دفتری ایپس کن ویب سائٹس تک پہنچنا چاہتی ہیں اور اشتہارات اور ٹریکرز بلاک کرتا ہے۔ یہ آپ کے نیٹ ورک کا اپنا سرور استعمال کرتا ہے، یا اگر وہ نہ ہو تو Quad9</string>
+    <string name="guide_self_traffic_status">ذاتی: %1$s · دفتری: %2$s</string>
 </resources>

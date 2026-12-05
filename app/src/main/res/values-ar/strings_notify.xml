@@ -12,7 +12,7 @@
     <string name="fn_replies_needs_relay">تعمل الردود على النسخ في الملف الشخصي. فعّل أيضًا «عرض إشعارات العمل في الملف الشخصي».</string>
     <string name="fn_car">الساعات وAndroid Auto</string>
     <string name="fn_car_desc">ما يعمل وأين</string>
-    <string name="fn_car_explain">تعرض الساعات الذكية (Wear OS وGalaxy Watch ومعظم ساعات اللياقة) النسخ مع زر «رد».\n\nيقرؤها Android Auto بصوت عالٍ ويتيح لك الرد صوتيًا. لا يعرض إلا رسائل التطبيقات المثبّتة من متجر Play، لذا من أجل Shelter Plus فعّل «مصادر غير معروفة» في إعدادات المطوّر في Android Auto (انقر على رقم إصداره عشر مرات لتظهر).\n\nتُرسل ردودك عبر زر «رد» الخاص بتطبيق العمل، وفقط ما دام الملفان متصلين («مزامنة لقطات شاشة العمل»).</string>
+    <string name="fn_car_explain">تعرض الساعات الذكية (Wear OS وGalaxy Watch ومعظم ساعات اللياقة) النسخ مع زر «رد».\n\nيقرؤها Android Auto بصوت عالٍ ويتيح لك الرد صوتيًا. لا يعرض إلا رسائل التطبيقات المثبّتة من متجر Play، لذا من أجل Shelter Plus فعّل «مصادر غير معروفة» في إعدادات المطوّر في Android Auto (انقر على رقم إصداره عشر مرات لتظهر).\n\nتُرسل ردودك عبر زر «رد» الخاص بتطبيق العمل، وفقط ما دام الملفان متصلين («نسخ لقطات شاشة العمل»).</string>
     <string name="fn_reply_me">أنت</string>
     <string name="fn_reply_label">رد</string>
     <string name="fn_reply_read">تعليم كمقروءة</string>
@@ -122,7 +122,7 @@
     </plurals>
     <string name="fn_call_bad">مشكلات</string>
     <string name="fn_call_warn">تستحق نظرة</string>
-    <string name="fn_call_ok">سليم</string>
+    <string name="fn_call_ok">كل شيء سليم</string>
     <string name="fn_call_info">من المفيد معرفته</string>
     <string name="fn_call_more">المزيد</string>
     <string name="fn_call_again">الفحص مجددًا</string>
@@ -151,7 +151,7 @@
     <string name="fn_chk_fsi_bad">لا يمكنه عرض شاشة المكالمة</string>
     <string name="fn_chk_fsi_bad_desc">تظهر المكالمات كإشعار صغير فقط. انقر للسماح له بإشعارات ملء الشاشة.</string>
     <string name="fn_chk_fsi_none">لا يطلب شاشة المكالمة</string>
-    <string name="fn_chk_fsi_none_desc">يعرض هذا التطبيق المكالمات بطريقته الخاصة.</string>
+    <string name="fn_chk_fsi_none_desc">يعرض هذا التطبيق المكالمات بطريقته الخاصة</string>
     <string name="fn_chk_channel_never">لم تُرصد أي مكالمة بعد</string>
     <string name="fn_chk_channel_never_desc">اطلب من أحد أن يتصل بك عبر هذا التطبيق، ثم افحص مجددًا: سيرى Shelter عندها كيف تصل مكالماته.</string>
     <string name="fn_chk_channel_seen">رُصدت مكالمة</string>
@@ -165,8 +165,8 @@
     <string name="fn_chk_background_bad">مقيَّد في الخلفية</string>
     <string name="fn_chk_background_bad_desc">يوقفه Android عندما لا يكون على الشاشة، فلا تصل المكالمات. انقر لرفع القيد.</string>
     <string name="fn_chk_battery_ok">غير خاضع لتحسين البطارية</string>
-    <string name="fn_chk_battery_warn">خاضع لتحسين البطارية</string>
-    <string name="fn_chk_battery_warn_desc">قد تصل المكالمات متأخرة أثناء سكون الهاتف. انقر، وابحث عن التطبيق في قائمة الملف الشخصي للعمل واختر «عدم التحسين».</string>
+    <string name="fn_chk_battery_warn">قد يؤخّر توفير البطارية المكالمات</string>
+    <string name="fn_chk_battery_warn_desc">انقر، وابحث عن التطبيق واختر «عدم التحسين». وإلا فقد تصل المكالمات متأخرة أثناء سكون الهاتف.</string>
     <string name="fn_chk_overlay_ok">يمكنه الظهور فوق التطبيقات الأخرى</string>
     <string name="fn_chk_overlay_warn">لا يمكنه الظهور فوق التطبيقات الأخرى</string>
     <string name="fn_chk_overlay_warn_desc">تحتاج بعض تطبيقات المراسلة إلى هذا لعرض شاشة المكالمة. انقر للسماح به.</string>
@@ -177,11 +177,11 @@
     <string name="fn_chk_dnd_ok">وضع «عدم الإزعاج» متوقف</string>
     <string name="fn_chk_dnd_on">وضع «عدم الإزعاج» مفعّل</string>
     <string name="fn_chk_dnd_on_desc">قد تبقى مكالمات تطبيقات العمل صامتة ما لم يُسمح للتطبيق بالتجاوز. انقر للإعدادات.</string>
-    <string name="fn_chk_maker">قواعد البطارية لدى %1$s</string>
-    <string name="fn_chk_maker_desc">تضيف الشركات المصنّعة للهواتف قواعد بطارية خاصة بها لا يستطيع Android الإبلاغ عنها. انقر لرؤية خطوات هاتفك.</string>
+    <string name="fn_chk_maker">قواعد بطارية إضافية في هواتف %1$s</string>
+    <string name="fn_chk_maker_desc">انقر لرؤية خطوات هاتفك. قد توقف هذه القواعد المكالمات، ولا يستطيع Android رؤيتها.</string>
 
     <!-- صوت للعمل -->
-    <string name="fn_sound">صوت للعمل</string>
+    <string name="fn_sound">أصوات العمل</string>
     <string name="fn_sound_notification">صوت إشعارات العمل</string>
     <string name="fn_sound_ringtone">نغمة رنين العمل</string>
     <string name="fn_sound_loading">…</string>
@@ -243,7 +243,7 @@
         <item quantity="other">%d اسم أو كلمة</item>
     </plurals>
     <string name="fn_digest_on_short">تسليمها معًا</string>
-    <string name="fn_digest_on_desc_short">تُخبَّأ، ثم تُسلَّم معًا في %1$s</string>
+    <string name="fn_digest_on_desc_short">تُؤجَّل، ثم تظهر معًا في %1$s</string>
     <string name="fn_digest_silent_desc_short">لتبقى إشعاراته هادئة حتى تصل معًا</string>
     <string name="fn_away_groups_desc_short">عند الإيقاف: لا تتلقى الرد إلا المحادثات مع شخص واحد</string>
     <string name="fn_media_on_short">موسيقى العمل في المشغّلات الشخصية</string>
@@ -269,5 +269,15 @@
         <item quantity="few">%d فحوصات ناجحة</item>
         <item quantity="many">%d فحصًا ناجحًا</item>
         <item quantity="other">%d فحص ناجح</item>
+    </plurals>
+    <string name="fn_away_on_hours_short">خارج ساعات الدوام، تتلقى محادثات التطبيقات المختارة ردك مرة واحدة</string>
+    <string name="fn_away_log_none_today">لم يُرسَل شيء اليوم. انقر لرؤية آخر الردود.</string>
+    <plurals name="fn_call_info_n">
+        <item quantity="zero">أمور يجب معرفتها: %d</item>
+        <item quantity="one">أمور يجب معرفتها: %d</item>
+        <item quantity="two">أمور يجب معرفتها: %d</item>
+        <item quantity="few">أمور يجب معرفتها: %d</item>
+        <item quantity="many">أمور يجب معرفتها: %d</item>
+        <item quantity="other">أمور يجب معرفتها: %d</item>
     </plurals>
 </resources>

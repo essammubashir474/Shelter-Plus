@@ -19,7 +19,7 @@
     <string name="plus_off">بند</string>
     <string name="plus_n_of_m_on">%2$d میں سے %1$d آن</string>
     <string name="plus_not_on_phone">اس فون پر نہیں</string>
-    <string name="plus_needs_shizuku">Shizuku درکار ہے</string>
+    <string name="plus_needs_shizuku">مفت Shizuku ایپ درکار ہے</string>
     <string name="plus_needs_android">Android %1$s درکار ہے</string>
 
     <!-- غائب اجازت والی قطاریں -->
@@ -48,4 +48,5 @@
 
     <!-- تلاش کے نتیجے کی جگہ: صفحہ ‹ حصہ -->
     <string name="search_crumb">%1$s ‹ %2$s</string>
+    <string name="plus_list_separator">"، "</string>
 </resources>

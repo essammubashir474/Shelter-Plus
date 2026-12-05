@@ -87,7 +87,7 @@
     <string name="life_qs_some_refused">कुछ चीज़ें छोड़ दी गईं: Shelter सिर्फ़ वही फ़ाइलें आगे भेजता है जो शेयर करने वाला ऐप खुद सौंपता है।</string>
 
     <!-- दो नंबर -->
-    <string name="life_two">दो नंबर, बैंक और UPI ऐप</string>
+    <string name="life_two">दूसरे नंबर और बैंक ऐप</string>
     <string name="life_two_open">किसी ऐप का दूसरा अकाउंट</string>
     <string name="life_two_open_desc">दूसरा WhatsApp, SMS से आने वाले कोड, दूसरा नंबर, और SIM जांचने वाले बैंक ऐप</string>
     <string name="life_number">दूसरा नंबर</string>
@@ -96,8 +96,8 @@
     <string name="life_number_text">Android SIM का फ़ोन और SMS निजी प्रोफ़ाइल में रखता है। वर्क प्रोफ़ाइल का अपना नंबर नहीं हो सकता, इसलिए दूसरे अकाउंट (WhatsApp, Telegram, Signal) के लिए कहीं और से दूसरा नंबर चाहिए:\n\n1. दूसरा SIM या eSIM। ज़्यादातर फ़ोन में दो लग जाते हैं। दूसरा अकाउंट उसी नंबर से रजिस्टर करें: कोड निजी Messages ऐप में आता है, और Shelter की कोड कॉपी करने की सुविधा (“दो अकाउंट” पेज पर “वर्क ऐप के लिए कोड”) से आप उसे वर्क ऐप में कॉपी कर सकते हैं।\n\n2. किसी कॉलिंग ऐप का नंबर (आपके इलाके में मिलने वाली कोई ऑनलाइन नंबर सेवा), जो वर्क प्रोफ़ाइल में इंस्टॉल हो। यह इंटरनेट से कॉल और मैसेज पाता है, इसलिए वहां काम करता है। कुछ मैसेंजर ऐसे नंबर नहीं लेते।\n\n3. लैंडलाइन या कोई पुराना नंबर जो अब भी आपका है: ऐप रजिस्टर करते समय SMS के बजाय “मुझे कॉल करें” चुनें।\n\nWhatsApp Business लैंडलाइन भी इस्तेमाल कर सकता है। नंबर चालू रखें: जिसे वह नंबर आगे मिलेगा, वह आपका अकाउंट ले सकता है।</string>
 
     <!-- SIM से जुड़ना -->
-    <string name="life_sim">SIM जांचने वाले बैंक और UPI ऐप</string>
-    <string name="life_sim_intro">कई UPI, वॉलेट और बैंक ऐप फ़ोन से SMS भेजकर आपके अकाउंट को SIM से जोड़ते हैं। वर्क प्रोफ़ाइल के अंदर वह SMS अक्सर नहीं भेजा जा पाता, और सेटअप फ़ेल हो जाता है।</string>
+    <string name="life_sim">आपकी SIM जांचने वाले बैंक और पेमेंट ऐप</string>
+    <string name="life_sim_intro">कई बैंक, वॉलेट और पेमेंट ऐप (जैसे भारत में UPI ऐप) फ़ोन से SMS भेजकर आपके अकाउंट को SIM से जोड़ते हैं। वर्क प्रोफ़ाइल के अंदर वह SMS अक्सर नहीं भेजा जा पाता, और सेटअप फ़ेल हो जाता है।</string>
     <string name="life_sim_blocked">यह फ़ोन वर्क प्रोफ़ाइल को SMS भेजने ही नहीं देता। इन ऐप को निजी प्रोफ़ाइल में रखें।</string>
     <string name="life_sim_none">वर्क प्रोफ़ाइल का कोई ऐप SMS भेजने की अनुमति नहीं मांगता।</string>
     <string name="life_sim_links">इनके SMS निजी Messages ऐप से भेजें</string>
@@ -120,11 +120,11 @@
     <!-- ड्राइवर सेटअप -->
     <string name="life_driver">गिग काम: ड्राइवर सेटअप</string>
     <string name="life_driver_intro">राइड और डिलीवरी ऐप को चलते रहना चाहिए, आपकी जगह पता होनी चाहिए और ज़ोर से बजना चाहिए। कोई ऐप टैप करके देखें कि उसकी रिक्वेस्ट को क्या रोक सकता है।</string>
-    <string name="life_driver_none">वर्क प्रोफ़ाइल में अभी कोई ड्राइवर या डिलीवरी ऐप नहीं है। “ड्राइवर ऐप जोड़ें” से अपना ऐप जोड़ें।</string>
+    <string name="life_driver_none">वर्क प्रोफ़ाइल में अभी कोई ड्राइवर या डिलीवरी ऐप नहीं है।</string>
     <string name="life_driver_check_desc">देखें कि इसकी राइड और ऑर्डर रिक्वेस्ट को क्या रोक सकता है</string>
     <string name="life_driver_add">ड्राइवर ऐप जोड़ें</string>
     <string name="life_driver_add_desc">कोई भी वर्क ऐप जिससे आप काम लेते हैं</string>
-    <string name="life_driver_warning">कुछ प्लेटफ़ॉर्म उन अकाउंट को ब्लॉक कर देते हैं जो उनके ऐप की क्लोन या दूसरी कॉपी में चलते हैं, या जो एक ही अकाउंट दो फ़ोन पर चलाते हैं। हर अकाउंट सिर्फ़ एक जगह इस्तेमाल करें, और दूसरी कॉपी पर भरोसा करने से पहले प्लेटफ़ॉर्म के नियम पढ़ें।</string>
+    <string name="life_driver_warning">कुछ ऐप उस अकाउंट को ब्लॉक कर देते हैं जो दो जगह इस्तेमाल होता है। हर अकाउंट सिर्फ़ एक जगह इस्तेमाल करें।</string>
     <string name="life_driver_awake">फ़्रीज़ या रुका हुआ नहीं</string>
     <string name="life_driver_asleep">फ़्रीज़ या रुका हुआ: इसे कुछ नहीं मिल सकता</string>
     <string name="life_driver_no_autofreeze">Shelter का ऑटोमेशन इसे कभी फ़्रीज़ नहीं करता</string>
@@ -251,7 +251,7 @@
     <string name="life_opens_today">आज %2$d में से %1$d</string>
     <string name="life_opens_none_left">आज इसे और नहीं खोल सकते।</string>
     <string name="life_opens_add">खोलने की सीमा जोड़ें</string>
-    <string name="life_opens_add_desc">किसी ऐप को मिनटों के बजाय दिन में कुछ बार खोलने दें</string>
+    <string name="life_opens_add_desc">किसी ऐप को दिन में सिर्फ़ कुछ बार खुलने दें</string>
     <string name="life_opens_for">%1$s को दिन में कितनी बार खोलें</string>
     <string name="life_opens_remove">खोलने की कोई सीमा नहीं</string>
     <string name="life_opens_desc">एक मिनट के अंदर वापस आना उसी बार में गिना जाता है। एक बार भी ज़्यादा खोला, तो ऐप आधी रात तक रुक जाता है। रोज़ की सीमाओं की तरह इसके लिए भी यूसेज ऐक्सेस चाहिए।</string>
@@ -266,8 +266,8 @@
     <!-- निजी ऐप -->
     <string name="life_p">निजी ऐप (Shizuku के साथ)</string>
     <string name="life_p_desc">वर्क प्रोफ़ाइल से बाहर के ऐप के लिए रोज़ की सीमाएं और सोने का समय। Shelter इन्हें Shizuku के ज़रिए रोकता है, ठीक वैसे ही जैसे सिस्टम के अपने ऐप टाइमर। रुके हुए ऐप भी Shizuku के ज़रिए ही वापस आते हैं: अगर Shizuku बंद हो जाए (रीस्टार्ट के बाद), तो वे तब तक रुके रहते हैं जब तक वह फिर से न चले।</string>
-    <string name="life_p_shizuku_missing">Shizuku नहीं चल रहा है</string>
-    <string name="life_p_shizuku_missing_desc">निजी ऐप रोकने के लिए ज़रूरी है</string>
+    <string name="life_p_shizuku_missing">Shizuku ऐप चालू करें</string>
+    <string name="life_p_shizuku_missing_desc">निजी ऐप रोकने के लिए Shelter को इसकी ज़रूरत है</string>
     <string name="life_p_shizuku_text">Shelter वर्क प्रोफ़ाइल मैनेज करता है, लेकिन निजी ऐप पर उसका कोई ज़ोर नहीं है। Shizuku, एक मुफ़्त ऐप, Shelter को उन्हें रोकने के अधिकार देता है। Shizuku इंस्टॉल करें, उसे शुरू करें (वायरलेस डीबगिंग या कंप्यूटर से), फिर यहां वापस आएं।</string>
     <string name="life_p_shizuku_allow">Shelter को Shizuku इस्तेमाल करने दें</string>
     <string name="life_p_shizuku_allow_desc">Shizuku आपसे एक बार पूछता है</string>
@@ -346,8 +346,8 @@
         <item quantity="other">%d संपर्क कॉपी हुए</item>
     </plurals>
     <string name="life_contacts_status_none">दूसरे WhatsApp को सिर्फ़ आपके चुने लोग दिखाएं</string>
-    <string name="life_busy_status">वर्क कैलेंडर में आपको व्यस्त दिखाता है</string>
-    <string name="life_qs_status">वर्क ऐप की फ़ाइलें Quick Share से भेजें</string>
+    <string name="life_busy_status">दूसरे देखते हैं कि आप कब व्यस्त हैं</string>
+    <string name="life_qs_status">आस-पास के फ़ोन पर फ़ाइलें भेजें</string>
     <plurals name="life_driver_status_n">
         <item quantity="one">%d ड्राइवर ऐप</item>
         <item quantity="other">%d ड्राइवर ऐप</item>
@@ -359,7 +359,7 @@
     <string name="life_assisted_status">बैंकिंग ऐप के लिए ज़्यादा सुरक्षित जगह</string>
     <string name="life_room_status">अगर आपकी नौकरी को वर्क प्रोफ़ाइल चाहिए</string>
 
-    <string name="life_two_open_desc_short">दूसरा WhatsApp, SMS कोड, दूसरा नंबर</string>
+    <string name="life_two_open_desc_short">एक और WhatsApp, SMS कोड, एक और नंबर</string>
     <string name="life_contacts_auto_desc_short">Shelter खोलने पर बदलाव कॉपी करता है, दिन में दो बार तक</string>
     <string name="life_contacts_remove_desc_short">कॉपी मिटाता है; आपके निजी संपर्क बने रहते हैं</string>
     <string name="life_busy_auto_desc_short">Shelter खोलने पर बदलाव कॉपी करता है, दिन में दो बार तक</string>
@@ -377,4 +377,22 @@
     <string name="life_check_fine">ठीक है:</string>
     <string name="life_kit_list_missing">इंस्टॉल करना बाकी:</string>
     <string name="life_kit_list_here">वर्क प्रोफ़ाइल में:</string>
+    <plurals name="life_busy_options_desc_n">
+        <item quantity="one">अगले %1$d दिन, पूरे दिन वाले इवेंट के बिना</item>
+        <item quantity="other">अगले %1$d दिन, पूरे दिन वाले इवेंट के बिना</item>
+    </plurals>
+    <plurals name="life_busy_options_all_day_n">
+        <item quantity="one">अगले %1$d दिन, पूरे दिन वाले इवेंट समेत</item>
+        <item quantity="other">अगले %1$d दिन, पूरे दिन वाले इवेंट समेत</item>
+    </plurals>
+    <plurals name="life_busy_days_n">
+        <item quantity="one">अगले %1$d दिन</item>
+        <item quantity="other">अगले %1$d दिन</item>
+    </plurals>
+    <string name="life_sim_no_banks">वर्क प्रोफ़ाइल में कोई भी बैंक ऐप SIM नहीं जांचता</string>
+    <string name="life_sim_others">SMS भेज सकने वाले दूसरे ऐप</string>
+    <plurals name="life_more_minutes_n">
+        <item quantity="one">%1$d मिनट और</item>
+        <item quantity="other">%1$d मिनट और</item>
+    </plurals>
 </resources>

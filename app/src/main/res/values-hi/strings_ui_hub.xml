@@ -31,9 +31,9 @@
     <string name="hub_automation_desc_short">टाइमर पर या MacroDroid से फ़्रीज़ करें</string>
     <string name="hub_apps_desc_short">ऐप जोड़ें और उन्हें अपडेट रखें</string>
     <string name="hub_power_desc_short">शॉर्टकट, फ़ोल्डर और ऐप सेटिंग</string>
-    <string name="hub_work_settings_desc_short">दोनों तरफ़ के बीच क्या आ-जा सकता है</string>
+    <string name="hub_work_settings_desc_short">शेयरिंग, निजता, लॉक और नेटवर्क</string>
     <string name="hub_guide_desc_short">आपकी ज़रूरत के लिए कदम</string>
-    <string name="hub_help_desc_short">चीज़ें कैसे काम करती हैं, आसान शब्दों में</string>
+    <string name="hub_help_desc_short">चीज़ें कैसे काम करती हैं</string>
     <string name="hub_health_desc_short">क्या सब कुछ ठीक चल रहा है?</string>
     <string name="hub_update_desc_short">नया वर्शन पाएं</string>
     <string name="hub_look_desc_short">रंग, लेआउट और मज़ेदार चीज़ें</string>
@@ -76,7 +76,7 @@
 
     <!-- Shelter के शब्द (मदद और टिप्स में) -->
     <string name="term_title">Shelter के शब्द</string>
-    <string name="term_title_desc">वर्क प्रोफ़ाइल, फ़्रीज़ करना, मोड और भी बहुत कुछ, आसान शब्दों में</string>
+    <string name="term_title_desc">वर्क प्रोफ़ाइल, फ़्रीज़ करना, मोड और भी बहुत कुछ</string>
     <string name="term_work_profile">वर्क प्रोफ़ाइल</string>
     <string name="term_work_profile_desc">वर्क ऐप के लिए अलग जगह: वे ऐप जिन पर ब्रीफ़केस बना होता है।</string>
     <string name="term_freeze">फ़्रीज़ और अनफ़्रीज़</string>
@@ -137,4 +137,8 @@
 
     <!-- वर्क प्रोफ़ाइल की सेटिंग -->
     <string name="work_hub_lead">पूरी वर्क प्रोफ़ाइल के नियम: शेयरिंग, निजता, लॉक और नेटवर्क।</string>
+    <plurals name="stats_status_freezes">
+        <item quantity="one">आपके लिए ऐप %d बार फ़्रीज़ किए गए</item>
+        <item quantity="other">आपके लिए ऐप %d बार फ़्रीज़ किए गए</item>
+    </plurals>
 </resources>

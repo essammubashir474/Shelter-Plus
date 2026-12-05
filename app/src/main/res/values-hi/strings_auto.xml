@@ -7,7 +7,7 @@
         <item quantity="other">%d ऐप अपने-आप फ़्रीज़ होते हैं</item>
     </plurals>
     <string name="automation_status_off">अभी कुछ भी अपने-आप फ़्रीज़ नहीं होता</string>
-    <string name="automation_status_api_on">MacroDroid: चालू</string>
+    <string name="automation_status_api_on">दूसरे ऐप: चालू</string>
     <string name="automation_category_plus_short">और ऑटोमेशन</string>
     <string name="automation_screen_off_short">स्क्रीन बंद होने के बाद फ़्रीज़</string>
     <string name="automation_api_desc_short">MacroDroid और Tasker फ़्रीज़, अनफ़्रीज़, ऐप खोलना और लॉक कर सकते हैं</string>
@@ -42,8 +42,8 @@
     <string name="rules_hero_add">नियम जोड़ें</string>
     <string name="rules_undo_desc_short">एक सूचना से आप नियम या मोड का किया बदलाव वापस ले सकते हैं</string>
     <string name="auto_rules">नियम</string>
-    <string name="auto_rules_open">नियम</string>
-    <string name="auto_rules_open_desc">जब कोई ऐप खुले, किसी दूसरे देश में, कई शर्तों के साथ…</string>
+    <string name="auto_rules_open">नियम खोलें</string>
+    <string name="auto_rules_open_desc">कोई ऐप खुलने पर, यात्रा के दौरान और ऐसे ही दूसरे मौकों पर कुछ करें</string>
     <string name="auto_rules_tap_hint">किसी नियम को रोकने, उसमें शर्तें जोड़ने (“सिर्फ़ अगर…”), उसे शेयर करने या मिटाने के लिए उस पर टैप करें।</string>
     <string name="auto_rules_note">जगहों के लिए (घर पहुंचना, ऑफ़िस से निकलना) Shelter को हर समय आपकी जगह की जानकारी चाहिए होगी, इसलिए वह यह काम Wi-Fi नियमों पर, या Shelter के प्लगइन के साथ MacroDroid या Tasker पर छोड़ता है। ऐप वाले नियमों के लिए वर्क प्रोफ़ाइल में यूसेज ऐक्सेस चाहिए; फ़ोन नेटवर्क वाले नियमों के लिए किसी अनुमति की ज़रूरत नहीं।</string>
     <string name="auto_rule_app_open">कोई वर्क ऐप खुले…</string>
@@ -179,11 +179,11 @@
 
     <!-- फ़ोन की सेटिंग बदलने वाले मोड -->
     <string name="auto_phone">फ़ोन की सेटिंग बदलने वाले मोड</string>
-    <string name="auto_phone_desc">कोई मोड रिंगर, परेशान न करें, ब्राइटनेस और मीडिया की आवाज़ भी सेट कर सकता है। इन्हें मोड में चुनें: किसी मोड पर टैप करें, फिर “फ़ोन की सेटिंग”। ये तब बदलते हैं, जब आप Shelter में मोड बदलते हैं (Plus टैब पर भी), या किसी ऑटोमेशन ऐप से (मेन्यू में “इस पेज को ऑटोमेट करें”)। शेड्यूल, नियम, टाइल या किसी दूसरे ऐप से मोड बदलने पर भी ये बदलते हैं, जब तक “वर्क स्क्रीनशॉट सिंक करें” चालू है (वही वर्क प्रोफ़ाइल से यह खबर लाता है)।</string>
+    <string name="auto_phone_desc">कोई मोड रिंगर, परेशान न करें, ब्राइटनेस और मीडिया की आवाज़ भी सेट कर सकता है। इन्हें मोड में चुनें: किसी मोड पर टैप करें, फिर “फ़ोन की सेटिंग”। ये तब बदलते हैं, जब आप Shelter में मोड बदलते हैं (Plus टैब पर भी), या किसी ऑटोमेशन ऐप से (मेन्यू में “इस पेज को ऑटोमेट करें”)। शेड्यूल, नियम, टाइल या किसी दूसरे ऐप से मोड बदलने पर भी ये बदलते हैं, जब तक “वर्क स्क्रीनशॉट कॉपी करें” चालू है (वही वर्क प्रोफ़ाइल से यह खबर लाता है)।</string>
     <string name="auto_phone_dnd">परेशान न करें का ऐक्सेस</string>
-    <string name="auto_phone_dnd_needed">परेशान न करें और साइलेंट रिंगर के लिए ज़रूरी। Shelter को अनुमति देने के लिए टैप करें।</string>
+    <string name="auto_phone_dnd_needed">मोड को परेशान न करें चालू करने या फ़ोन साइलेंट करने देता है। अनुमति देने के लिए टैप करें</string>
     <string name="auto_phone_write">सिस्टम सेटिंग में बदलाव करें</string>
-    <string name="auto_phone_write_needed">ब्राइटनेस के लिए ज़रूरी। Shelter को अनुमति देने के लिए टैप करें।</string>
+    <string name="auto_phone_write_needed">मोड को स्क्रीन की ब्राइटनेस बदलने देता है। अनुमति देने के लिए टैप करें</string>
     <string name="auto_phone_modes">मोड खोलें</string>
     <string name="auto_phone_modes_desc">चुनें कि हर मोड क्या बदलता है</string>
     <string name="auto_phone_dnd_ask">परेशान न करें बदलने या फ़ोन को साइलेंट करने के लिए, Android चाहता है कि आप एक बार Shelter को अनुमति दें। अगली स्क्रीन पर Shelter चुनें और अनुमति दें।</string>
@@ -249,7 +249,7 @@
     <string name="auto_cfg_title">ऐप सेटिंग</string>
     <string name="auto_cfg_intro">%1$s ये सेटिंग देता है। बदलाव तब लागू होता है, जब ऐप अगली बार अपनी सेटिंग पढ़ता है, अक्सर दोबारा खोलने पर।</string>
     <string name="auto_cfg_mode_intro">मोड “%2$s” चालू रहने पर %1$s में क्या बदलता है। मोड खत्म होने पर सेटिंग पहले जैसी हो जाती हैं।</string>
-    <string name="auto_cfg_lead">वे सेटिंग, जिन्हें %1$s अपने लिए Shelter को सेट करने देता है।</string>
+    <string name="auto_cfg_lead">%1$s की वे सेटिंग, जिन्हें Shelter आपके लिए बदल सकता है।</string>
     <string name="auto_cfg_mode_lead">%1$s की वे सेटिंग, जिन्हें मोड “%2$s” बदलता है।</string>
     <plurals name="auto_cfg_status_n">
         <item quantity="one">%d सेटिंग तय है</item>
@@ -257,7 +257,7 @@
     </plurals>
     <string name="auto_cfg_status_none">अभी कुछ तय नहीं</string>
     <string name="auto_cfg_filter_active">अभी एक मोड इनमें से कुछ को बदल रहा है; मोड खत्म होने पर ये पहले जैसी हो जाएंगी।</string>
-    <string name="auto_cfg_empty">यह ऐप कोई सेटिंग नहीं बताता।</string>
+    <string name="auto_cfg_empty">इस ऐप में ऐसी कोई सेटिंग नहीं है जिसे Shelter बदल सके।</string>
     <string name="auto_cfg_quick">झटपट सेटअप</string>
     <string name="auto_cfg_safer">सुरक्षित ब्राउज़िंग</string>
     <string name="auto_cfg_safer_desc">इनकॉग्निटो बंद, SafeSearch और YouTube का प्रतिबंधित मोड चालू, वयस्क साइटें फ़िल्टर (इनमें से जो भी ऐप देता हो)</string>
@@ -304,7 +304,7 @@
     <string name="auto_powers_desc">Shelter का कोई अधिकार वर्क प्रोफ़ाइल के अंदर किसी ऐप को सौंपें: जैसे Hail या App Manager को ऐप फ़्रीज़ करने दें, या किसी VPN ऐप को उसका सर्टिफ़िकेट इंस्टॉल करने दें। फिर वह ऐप बिना पूछे खुद उस अधिकार का इस्तेमाल कर सकता है।</string>
     <string name="auto_powers_old">Android 8 या नया चाहिए।</string>
     <string name="auto_powers_give">किसी ऐप को अधिकार दें</string>
-    <string name="auto_powers_give_desc">एक वर्क ऐप चुनें, फिर यह कि वह क्या कर सकता है</string>
+    <string name="auto_powers_give_desc">किसी वर्क ऐप को खुद ऐप फ़्रीज़ करने या सेटिंग बदलने दें</string>
     <string name="auto_powers_for">%1$s क्या कर सकता है</string>
     <string name="auto_powers_confirm_title">%1$s को ये अधिकार दें?</string>
     <string name="auto_powers_confirm">%1$s वर्क प्रोफ़ाइल में आपसे पूछे बिना यह कर सकेगा:\n%2$s\n\nसिर्फ़ उन्हीं ऐप को अधिकार दें, जिन पर आपको भरोसा है। आप इन्हें यहां कभी भी वापस ले सकते हैं।</string>
@@ -357,4 +357,26 @@
     <string name="auto_share_part_kids">बच्चों का मोड</string>
     <string name="auto_share_part_phone">फ़ोन की सेटिंग</string>
     <string name="auto_share_part_filters">ऐप सेटिंग</string>
+    <string name="auto_phone_status_partly">आपकी मंज़ूरी चाहिए</string>
+    <plurals name="auto_folder_all_desc_n">
+        <item quantity="one">%1$d ऐप</item>
+        <item quantity="other">%1$d ऐप</item>
+    </plurals>
+    <string name="auto_cfg_status_empty">बदलने के लिए कोई सेटिंग नहीं</string>
+    <plurals name="auto_cfg_paste_confirm_n">
+        <item quantity="one">%2$s की यह सेटिंग आपकी कॉपी की हुई %1$d सेटिंग से बदलें?</item>
+        <item quantity="other">%2$s की ये सेटिंग आपकी कॉपी की हुई %1$d सेटिंग से बदलें?</item>
+    </plurals>
+    <plurals name="auto_share_is_mode_n">
+        <item quantity="one">“%1$s” नाम का मोड, %2$d ऐप के साथ। ऐप तभी जुड़ेगा जब वह आपकी वर्क प्रोफ़ाइल में हो।</item>
+        <item quantity="other">“%1$s” नाम का मोड, %2$d ऐप के साथ। सिर्फ़ वही ऐप जुड़ेंगे जो आपकी वर्क प्रोफ़ाइल में हैं।</item>
+    </plurals>
+    <plurals name="auto_share_is_folder_n">
+        <item quantity="one">“%1$s” नाम का वर्क फ़ोल्डर, %2$d ऐप के साथ।</item>
+        <item quantity="other">“%1$s” नाम का वर्क फ़ोल्डर, %2$d ऐप के साथ।</item>
+    </plurals>
+    <plurals name="auto_share_done_mode_n">
+        <item quantity="one">मोड “%1$s” जोड़ा गया, उसके %3$d ऐप में से %2$d के साथ।</item>
+        <item quantity="other">मोड “%1$s” जोड़ा गया, उसके %3$d ऐप में से %2$d के साथ।</item>
+    </plurals>
 </resources>
