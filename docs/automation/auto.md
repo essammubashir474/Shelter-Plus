@@ -385,7 +385,7 @@ Asks the home screen app for a shortcut that unfreezes and opens a work app, wit
 | `label` | text | no | The name on the home screen; default: the app's name. |
 | `color` | text | no | `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `grey`, `#RRGGBB` (the `#` may be left out), or `none` (default: the app's own icon). Always read as text, so `012345` stays a colour. |
 
-**Returns:** nothing extra; an error if the home screen app cannot add shortcuts. **Access:** main side.
+**Returns:** nothing extra; an error if the home screen app cannot add shortcuts. `ok` means the home screen app was asked; it may still ask the user, who can cancel. Shelter remembers the shortcut (to offer it back if the home screen loses it) only once the home screen app has really added it. **Access:** main side.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.shortcut --es package com.whatsapp --es label "WhatsApp Shop" --es color orange
