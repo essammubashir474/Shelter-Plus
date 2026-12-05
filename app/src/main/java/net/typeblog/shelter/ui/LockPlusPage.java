@@ -237,7 +237,8 @@ public class LockPlusPage extends PlusPage {
             String cx = s.getString("complexity", "none");
             String summary = complexityLabel(cx);
             if (!"none".equals(cx) && s.getBoolean("passwordSufficientKnown") && !s.getBoolean("passwordSufficient")) {
-                summary += "\n" + getString(R.string.lockplus_strength_too_weak);
+                // The warning first: rows show only the first lines of a summary
+                summary = getString(R.string.lockplus_strength_too_weak) + "\n" + summary;
             }
             item(c, getString(R.string.lockplus_strength), summary, R.drawable.ic_p_tune,
                     () -> ifReady(s, () -> chooseComplexity(cx)));
