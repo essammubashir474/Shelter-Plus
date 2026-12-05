@@ -328,9 +328,10 @@
     <string name="life_room">Make room for an employer\'s profile</string>
     <string name="life_room_intro">A phone holds one work profile. If your employer\'s app (Intune Company Portal and others) needs it, Shelter has to go first. Do these in order:</string>
     <string name="life_room_list">1. Save the list of your work apps</string>
-    <string name="life_room_list_desc">A text file; Apps, Rebuild from a list reads it back later</string>
+    <string name="life_room_list_desc">A text file. Later, Plus tab, Apps and installing, \"Rebuild the work profile from a list\" reads it back</string>
     <string name="life_room_file_name">shelter-work-apps.txt</string>
-    <string name="life_room_file_header"># Apps of the Shelter work profile. Shelter: Apps, Rebuild from a list reads this file.</string>
+    <!-- Written into the file: no word.word text here, or the reader takes it for an app -->
+    <string name="life_room_file_header"># Apps of the Shelter work profile. In Shelter: Plus tab, Apps and installing, \"Rebuild the work profile from a list\" reads this file.</string>
     <plurals name="life_room_saved">
         <item quantity="one">%1$d app saved</item>
         <item quantity="other">%1$d apps saved</item>
