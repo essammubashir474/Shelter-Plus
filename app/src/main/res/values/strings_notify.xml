@@ -51,6 +51,10 @@
         <item quantity="one">%1$d notification is waiting for %2$s</item>
         <item quantity="other">%1$d notifications are waiting for %2$s</item>
     </plurals>
+    <plurals name="fn_digest_waiting_tomorrow">
+        <item quantity="one">%1$d notification is waiting for %2$s tomorrow</item>
+        <item quantity="other">%1$d notifications are waiting for %2$s tomorrow</item>
+    </plurals>
 
     <!-- 36: after-hours auto-reply -->
     <string name="fn_away">After-hours answer</string>
@@ -72,7 +76,9 @@
     <string name="fn_away_groups">Answer group chats too</string>
     <string name="fn_away_groups_desc">Off: only chats that the app marks as a chat with one person get the answer. Chats it does not mark either way get none.</string>
     <string name="fn_away_pick_first">Choose the apps that should answer first.</string>
-    <string name="fn_away_confirm">Shelter will answer chats in %2$s with:\n\n\"%1$s\"\n\nThe answer goes out in your name, through the app\'s own Reply button, once per chat every 12 hours. Group chats are left alone unless you allow them.</string>
+    <string name="fn_away_confirm">Shelter will answer chats in %2$s with:\n\n\"%1$s\"\n\nThe answer goes out in your name, through the app\'s own Reply button, once per chat every 12 hours. %3$s</string>
+    <string name="fn_away_confirm_no_groups">Group chats are left alone unless you allow them.</string>
+    <string name="fn_away_confirm_groups">Group chats get the answer too.</string>
     <string name="fn_away_confirm_yes">Answer for me</string>
     <string name="fn_away_log">Answers sent</string>
     <plurals name="fn_away_log_today">
@@ -169,7 +175,7 @@
     <string name="fn_sound_follows">Follows the personal profile\'s sounds</string>
     <string name="fn_sound_system">The phone\'s sound settings</string>
     <string name="fn_sound_system_desc">Some phones have \"Work profile sounds\" there</string>
-    <string name="fn_sound_desc">Hear which side a message came from: work apps that use the default sound play this one. Choosing a sound here ends \"Use personal profile sounds\" for the work profile.</string>
+    <string name="fn_sound_desc">Hear which side a message came from: work apps that use the default sound play this one. If the work profile uses the personal profile\'s sounds, switch \"Use personal profile sounds\" off in the phone\'s sound settings first: some phones do not switch it off by themselves.</string>
     <string name="fn_sound_permission">To change the work profile\'s sounds, the Shelter of the work profile needs \"Modify system settings\". Allow it on the next screen (Shelter, with the work badge), then come back and choose the sound.</string>
     <string name="fn_sound_no_permission">Shelter needs \"Modify system settings\" in the work profile to change its sounds.</string>
 

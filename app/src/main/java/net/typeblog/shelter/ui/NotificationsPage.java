@@ -275,7 +275,8 @@ public class NotificationsPage extends PlusPage {
             Bundle byApp = s.getBundle("digestHeldApps");
             List<String> parts = new ArrayList<>();
             if (byApp != null) for (String k : byApp.keySet()) parts.add(getString(R.string.fn_digest_line, k, byApp.getInt(k)));
-            text(cat, getResources().getQuantityString(R.plurals.fn_digest_waiting, held, held,
+            text(cat, getResources().getQuantityString(next <= 0 || android.text.format.DateUtils.isToday(next)
+                            ? R.plurals.fn_digest_waiting : R.plurals.fn_digest_waiting_tomorrow, held, held,
                     android.text.format.DateFormat.getTimeFormat(requireContext()).format(new Date(next)))
                     + (parts.isEmpty() ? "" : "\n" + String.join("\n", parts)));
         }
@@ -362,7 +363,8 @@ public class NotificationsPage extends PlusPage {
                 return false;
             }
             // Messages going out in the user's name: say so plainly first
-            confirm(getString(R.string.fn_away), getString(R.string.fn_away_confirm, text, appsSummary(apps, all, chosen)),
+            String groups = getString(s.getBoolean("awayGroups") ? R.string.fn_away_confirm_groups : R.string.fn_away_confirm_no_groups);
+            confirm(getString(R.string.fn_away), getString(R.string.fn_away_confirm, text, appsSummary(apps, all, chosen), groups),
                     getString(R.string.fn_away_confirm_yes), () -> {
                         work(FeatNotify.AWAY, args("on", true));
                         refresh();
