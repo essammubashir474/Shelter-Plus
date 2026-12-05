@@ -2,19 +2,28 @@ package net.typeblog.shelter.ui;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Typeface;
+import android.graphics.drawable.ClipDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
+import androidx.core.text.BidiFormatter;
+import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -23,117 +32,322 @@ import net.typeblog.shelter.R;
 import net.typeblog.shelter.plus.PlusCommands;
 import net.typeblog.shelter.services.IShelterService;
 import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.LocalStorageManager;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
-// The "Plus" tab: a colourful map of everything Shelter Plus can do, grouped by what the user
-// wants to achieve, with a status card and quick actions on top.
+// The "Plus" tab: a colourful map of everything Shelter Plus can do. On top a header (greeting,
+// a plain status line, quick buttons), then at most one card (the set-up steps, the set-up card
+// of a new install, or a note about the new look), then six big illustrated cards ("Every day",
+// or "For you" once a goal is chosen), then the other features as compact coloured rows in four
+// groups that fold. Every feature is at most one tap away.
 public class HubFragment extends Fragment {
-    // One card: icon, colour, title, one-line description, the page it opens
-    static class Card {
-        final int icon, color, title, desc;
-        final String page;
-        final Runnable action;
-
-        Card(int icon, int color, int title, int desc, String page) {
-            this(icon, color, title, desc, page, null);
-        }
-
-        Card(int icon, int color, int title, int desc, String page, Runnable action) {
-            this.icon = icon;
-            this.color = color;
-            this.title = title;
-            this.desc = desc;
-            this.page = page;
-            this.action = action;
-        }
-    }
-
-    private static final int TYPE_HEADER = 0, TYPE_SECTION = 1, TYPE_CARD = 2;
-
-    // Rows: Integer = section title, Card = card, null = header
-    private final List<Object> mRows = new ArrayList<>();
-    private RecyclerView mList;
-    private Bundle mSummary = null;
+    // The groups of the features that are not big cards
+    static final String GROUP_EVERYDAY = "everyday", GROUP_SAFETY = "safety", GROUP_PROFILE = "profile",
+            GROUP_HELP = "help";
+    private static final String[] GROUPS = {GROUP_EVERYDAY, GROUP_SAFETY, GROUP_PROFILE, GROUP_HELP};
+    // LocalStorageManager boolean, + a group: the group is open. Missing: open unless simple view.
+    static final String PREF_OPEN = "plus_hub_open_";
+    // LocalStorageManager boolean: "All set" was shown once for the goal's steps
+    static final String PREF_DONE_SHOWN = "plus_start_done_shown";
+    // LocalStorageManager string: the goal as last read from the work profile, so the big cards
+    // do not jump when the tab opens before the work profile has answered
+    static final String PREF_GOAL_SEEN = "plus_hub_goal";
 
     private static final String P = "net.typeblog.shelter.ui.";
 
+    // One feature: icon, colour, title, description (each with a shorter text where this
+    // language has it), the page it opens, its group
+    static class Card {
+        final int icon, color, title, titleShort, desc, descShort;
+        final String page, group;
+
+        Card(int icon, int color, int title, int titleShort, int desc, int descShort, String page, String group) {
+            this.icon = icon;
+            this.color = color;
+            this.title = title;
+            this.titleShort = titleShort;
+            this.desc = desc;
+            this.descShort = descShort;
+            this.page = page;
+            this.group = group;
+        }
+
+        String name() {
+            return page.substring(P.length());
+        }
+
+        // The same title as the page it opens
+        CharSequence title(Context c) {
+            return ShortText.pick(c, titleShort, title);
+        }
+
+        CharSequence desc(Context c) {
+            return ShortText.pick(c, descShort, desc);
+        }
+
+        // What the feature is doing right now, from the work profile's summary; null: nothing
+        // to say (the description is shown)
+        CharSequence status(Context c, Bundle s) {
+            if (s == null || !s.getBoolean("ok")) return null;
+            switch (name()) {
+                case "ModesPage": {
+                    String mode = s.getString("mode", "");
+                    if (mode.isEmpty()) return null;
+                    return ShortText.pick(c, R.string.hub_card_mode_now, R.string.hub_status_mode,
+                            BidiFormatter.getInstance().unicodeWrap(mode));
+                }
+                case "FocusPage": {
+                    long until = s.getLong("focusUntil");
+                    if (until > 0) {
+                        String time = android.text.format.DateFormat.getTimeFormat(c).format(new java.util.Date(until));
+                        return ShortText.pick(c, R.string.hub_card_focus_until, R.string.hub_status_focus, time);
+                    }
+                    int limits = s.getInt("limits");
+                    if (limits > 0 && newTexts(c)) {
+                        return c.getResources().getQuantityString(R.plurals.hub_card_limits, limits, limits);
+                    }
+                    return null;
+                }
+                case "QuarantinePage": {
+                    int n = s.getInt("quarantined");
+                    return n > 0 ? c.getString(R.string.hub_status_quarantine, n) : null;
+                }
+                case "AutomationFragment": {
+                    int n = s.getInt("autoFreeze");
+                    return n > 0 && newTexts(c) ? c.getResources().getQuantityString(R.plurals.hub_card_auto, n, n) : null;
+                }
+                case "AppsPage":
+                    return s.getInt("apps") == 0 && newTexts(c) ? c.getString(R.string.hub_card_apps_empty) : null;
+                case "GuidePage": {
+                    String goal = s.getString("goal", "");
+                    Bundle guide = s.getBundle("guide");
+                    if (goal.isEmpty() || guide == null || !ShortText.translated(c, R.string.plus_step_left)) return null;
+                    int[] p = GuideGoalPage.progress(c, goal, guide);
+                    return p[1] > 0 ? c.getString(R.string.plus_step_left, p[0], p[1]) : null;
+                }
+                default:
+                    return null;
+            }
+        }
+    }
+
+    // A state replaces a translated description only where the new texts are translated too,
+    // so a card is never half in English
+    static boolean newTexts(Context c) {
+        return ShortText.translated(c, R.string.hub_card_apps_empty);
+    }
+
+    // Every feature (22 cards, spec 3.3), in the order of its group
+    private static final Card[] CARDS = {
+            new Card(R.drawable.ic_p_dual, R.color.cat_dual, R.string.hub_dual, 0, R.string.hub_dual_desc, R.string.hub_dual_desc_short, P + "DualPage", GROUP_EVERYDAY),
+            new Card(R.drawable.ic_p_focus, R.color.cat_focus, R.string.hub_focus, 0, R.string.hub_focus_desc, R.string.hub_focus_desc_short, P + "FocusPage", GROUP_EVERYDAY),
+            new Card(R.drawable.ic_p_notifications, R.color.cat_notifications, R.string.hub_notifications, 0, R.string.hub_notifications_desc, R.string.hub_notifications_desc_short, P + "NotificationsPage", GROUP_EVERYDAY),
+            new Card(R.drawable.ic_p_modes, R.color.cat_modes, R.string.hub_modes, 0, R.string.hub_modes_desc, R.string.hub_modes_desc_short, P + "ModesPage", GROUP_EVERYDAY),
+            new Card(R.drawable.ic_p_contacts, R.color.cat_life, R.string.hub_life, 0, R.string.hub_life_desc, R.string.hub_life_desc_short, P + "LifePage", GROUP_EVERYDAY),
+            new Card(R.drawable.ic_p_files, R.color.cat_files, R.string.hub_files, 0, R.string.hub_files_desc, R.string.hub_files_desc_short, P + "FilesPage", GROUP_EVERYDAY),
+            new Card(R.drawable.ic_p_quarantine, R.color.cat_quarantine, R.string.hub_quarantine, R.string.hub_quarantine_short, R.string.hub_quarantine_desc, R.string.hub_quarantine_desc_short, P + "QuarantinePage", GROUP_SAFETY),
+            new Card(R.drawable.ic_p_visibility, R.color.cat_exposure, R.string.hub_exposure, 0, R.string.hub_exposure_desc, R.string.hub_exposure_desc_short, P + "ExposurePage", GROUP_SAFETY),
+            new Card(R.drawable.ic_p_network, R.color.cat_network, R.string.hub_network, R.string.hub_network_short, R.string.hub_network_desc, R.string.hub_network_desc_short, P + "WorkSettingsFragments$NetworkFragment", GROUP_SAFETY),
+            new Card(R.drawable.ic_p_lock, R.color.cat_lock, R.string.hub_lockplus, 0, R.string.hub_lockplus_desc, R.string.hub_lockplus_desc_short, P + "LockPlusPage", GROUP_SAFETY),
+            new Card(R.drawable.ic_p_support, R.color.cat_support, R.string.hub_safety, 0, R.string.hub_safety_desc, R.string.hub_safety_desc_short, P + "SafetyPage", GROUP_SAFETY),
+            new Card(R.drawable.ic_p_automation, R.color.cat_automation, R.string.hub_automation, R.string.hub_automation_short, R.string.hub_automation_desc, R.string.hub_automation_desc_short, P + "AutomationFragment", GROUP_PROFILE),
+            new Card(R.drawable.ic_p_apps, R.color.cat_apps, R.string.hub_apps, R.string.hub_apps_short, R.string.hub_apps_desc, R.string.hub_apps_desc_short, P + "AppsPage", GROUP_PROFILE),
+            new Card(R.drawable.ic_p_tune, R.color.cat_power, R.string.hub_power, 0, R.string.hub_power_desc, R.string.hub_power_desc_short, P + "PowerPage", GROUP_PROFILE),
+            new Card(R.drawable.ic_p_work, R.color.cat_work, R.string.hub_work_settings, 0, R.string.hub_work_settings_desc, R.string.hub_work_settings_desc_short, P + "WorkHubPage", GROUP_PROFILE),
+            new Card(R.drawable.ic_p_sparkle, R.color.cat_guide, R.string.hub_guide, 0, R.string.hub_guide_desc, R.string.hub_guide_desc_short, P + "GuidePage", GROUP_HELP),
+            new Card(R.drawable.ic_p_help, R.color.cat_help, R.string.hub_help, 0, R.string.hub_help_desc, R.string.hub_help_desc_short, P + "HelpPage", GROUP_HELP),
+            new Card(R.drawable.ic_p_health, R.color.cat_health, R.string.hub_health, 0, R.string.hub_health_desc, R.string.hub_health_desc_short, P + "HealthPage", GROUP_HELP),
+            new Card(R.drawable.ic_p_update, R.color.cat_update, R.string.hub_update, 0, R.string.hub_update_desc, R.string.hub_update_desc_short, P + "UpdatesPage", GROUP_HELP),
+            new Card(R.drawable.ic_p_theme, R.color.cat_look, R.string.hub_look, 0, R.string.hub_look_desc, R.string.hub_look_desc_short, P + "LookPage", GROUP_HELP),
+            new Card(R.drawable.ic_p_trophy, R.color.cat_stats, R.string.hub_stats, R.string.hub_stats_short, R.string.hub_stats_desc, 0, P + "StatsPage", GROUP_HELP),
+            new Card(R.drawable.ic_p_settings, R.color.cat_settings, R.string.hub_settings, 0, R.string.hub_settings_desc, R.string.hub_settings_desc_short, P + "SettingsFragment", GROUP_HELP),
+    };
+
+    private static Card card(String name) {
+        for (Card c : CARDS) if (c.name().equals(name)) return c;
+        throw new IllegalArgumentException(name);
+    }
+
+    // The six big cards: the owner's daily jobs, or the set of the goal chosen in the set-up
+    // guide (spec 3.4)
+    static String[] bigCards(String goal) {
+        switch (goal == null ? "" : goal) {
+            case "second":
+                return new String[]{"DualPage", "NotificationsPage", "AppsPage", "FocusPage", "ModesPage", "AutomationFragment"};
+            case "untrusted":
+                return new String[]{"QuarantinePage", "ExposurePage", "WorkSettingsFragments$NetworkFragment", "AppsPage",
+                        "NotificationsPage", "AutomationFragment"};
+            case "kids":
+                return new String[]{"ModesPage", "FocusPage", "LockPlusPage", "AppsPage", "LifePage", "NotificationsPage"};
+            case "work":
+                return new String[]{"ModesPage", "NotificationsPage", "LockPlusPage", "FilesPage", "FocusPage", "AutomationFragment"};
+            case "privacy":
+                return new String[]{"WorkSettingsFragments$NetworkFragment", "QuarantinePage", "ExposurePage", "LockPlusPage",
+                        "SafetyPage", "AppsPage"};
+            default:
+                // No goal yet, or "explore"
+                return new String[]{"DualPage", "FocusPage", "NotificationsPage", "ModesPage", "AutomationFragment", "AppsPage"};
+        }
+    }
+
+    private static boolean personal(String goal) {
+        return goal != null && !goal.isEmpty() && !"explore".equals(goal);
+    }
+
+    // ---- rows ----
+
+    private static final int TYPE_HEADER = 0, TYPE_SECTION = 1, TYPE_CARD = 2, TYPE_NOTICE = 3, TYPE_GROUP = 4,
+            TYPE_ROW = 5;
+
+    private static final Object HEADER = new Object();
+
+    // A group of compact rows; a tap on its title folds or unfolds it
+    private static final class Group {
+        final String id;
+        final List<Card> cards = new ArrayList<>();
+        boolean open;
+
+        Group(String id) {
+            this.id = id;
+        }
+    }
+
+    // A compact row (a feature inside a group)
+    private static final class Row {
+        final Card card;
+
+        Row(Card card) {
+            this.card = card;
+        }
+    }
+
+    // The card under the header
+    private static final int NOTICE_NONE = 0, NOTICE_PROGRESS = 1, NOTICE_DONE = 2, NOTICE_START = 3, NOTICE_NEW_LOOK = 4;
+
+    private static final class Notice {
+        final int kind;
+
+        Notice(int kind) {
+            this.kind = kind;
+        }
+    }
+
+    // HEADER, Notice, Integer (the title of the big cards), Card (big), Group, Row
+    private final List<Object> mRows = new ArrayList<>();
+    private RecyclerView mList;
+    private Bundle mSummary = null;
+    private boolean mSummaryLoaded = false;
+    // What the rows were built for (simple view, goal, the card under the header)
+    private String mBuiltFor = null;
+    private int mNotice = NOTICE_NONE;
+    // "All set" stays while this tab lives, though it is marked as shown
+    private boolean mDoneShowing = false;
+
+    private static LocalStorageManager store() {
+        return LocalStorageManager.getInstance();
+    }
+
+    // The goal from the work profile; before it answered, the one it said last time
+    private String goal() {
+        if (mSummary != null && mSummary.getBoolean("ok") && mSummary.containsKey("goal")) {
+            return mSummary.getString("goal", "");
+        }
+        return store().getString(PREF_GOAL_SEEN, "");
+    }
+
+    // {done, all} of the goal's steps, or null when not known (no goal, no answer yet)
+    private int[] progress(Context c) {
+        String goal = goal();
+        Bundle guide = mSummary != null ? mSummary.getBundle("guide") : null;
+        if (goal.isEmpty() || guide == null) return null;
+        return GuideGoalPage.progress(c, goal, guide);
+    }
+
+    // Which card goes under the header (spec 3.8)
+    private int noticeKind(Context c) {
+        boolean hidden = store().getBoolean(FirstRun.PREF_START_HIDDEN, false);
+        String goal = goal();
+        if (!goal.isEmpty() && !hidden) {
+            int[] p = progress(c);
+            if (p != null && p[1] > 0) {
+                if (p[0] < p[1]) return NOTICE_PROGRESS;
+                if (mDoneShowing || !store().getBoolean(PREF_DONE_SHOWN, false)) return NOTICE_DONE;
+            }
+        }
+        if (store().getBoolean(FirstRun.PREF_FRESH, false) && goal.isEmpty() && !hidden) return NOTICE_START;
+        if (!store().getBoolean(FirstRun.PREF_NEW_LOOK_SEEN, false)) return NOTICE_NEW_LOOK;
+        return NOTICE_NONE;
+    }
+
+    private String signature(Context c) {
+        return ListStyle.simple() + "|" + goal() + "|" + noticeKind(c);
+    }
+
+    private boolean groupOpen(String id) {
+        return store().getBoolean(PREF_OPEN + id, !ListStyle.simple());
+    }
+
     private void buildRows() {
+        Context c = requireContext();
         mRows.clear();
-        mRows.add(null);
-        mRows.add(R.string.hub_section_everyday);
-        mRows.add(new Card(R.drawable.ic_p_modes, R.color.cat_modes, R.string.hub_modes, R.string.hub_modes_desc, P + "ModesPage"));
-        mRows.add(new Card(R.drawable.ic_p_focus, R.color.cat_focus, R.string.hub_focus, R.string.hub_focus_desc, P + "FocusPage"));
-        mRows.add(new Card(R.drawable.ic_p_dual, R.color.cat_dual, R.string.hub_dual, R.string.hub_dual_desc, P + "DualPage"));
-        mRows.add(new Card(R.drawable.ic_p_notifications, R.color.cat_notifications, R.string.hub_notifications, R.string.hub_notifications_desc, P + "NotificationsPage"));
-        mRows.add(new Card(R.drawable.ic_p_contacts, R.color.cat_dual, R.string.hub_life, R.string.hub_life_desc, P + "LifePage"));
-        mRows.add(R.string.hub_section_protect);
-        mRows.add(new Card(R.drawable.ic_p_quarantine, R.color.cat_quarantine, R.string.hub_quarantine, R.string.hub_quarantine_desc, P + "QuarantinePage"));
-        mRows.add(new Card(R.drawable.ic_p_privacy, R.color.cat_work, R.string.hub_work_settings, R.string.hub_work_settings_desc, P + "WorkHubPage"));
-        mRows.add(new Card(R.drawable.ic_p_network, R.color.cat_network, R.string.hub_network, R.string.hub_network_desc, P + "WorkSettingsFragments$NetworkFragment"));
-        mRows.add(new Card(R.drawable.ic_p_lock, R.color.cat_quarantine, R.string.hub_lockplus, R.string.hub_lockplus_desc, P + "LockPlusPage"));
-        mRows.add(new Card(R.drawable.ic_p_privacy, R.color.cat_quarantine, R.string.hub_safety, R.string.hub_safety_desc, P + "SafetyPage"));
-        mRows.add(new Card(R.drawable.ic_p_hidden, R.color.cat_work, R.string.hub_exposure, R.string.hub_exposure_desc, P + "ExposurePage"));
-        mRows.add(R.string.hub_section_apps_files);
-        mRows.add(new Card(R.drawable.ic_p_apps, R.color.cat_apps, R.string.hub_apps, R.string.hub_apps_desc, P + "AppsPage"));
-        mRows.add(new Card(R.drawable.ic_p_files, R.color.cat_files, R.string.hub_files, R.string.hub_files_desc, P + "FilesPage"));
-        mRows.add(new Card(R.drawable.ic_p_automation, R.color.cat_automation, R.string.hub_automation, R.string.hub_automation_desc, P + "AutomationFragment"));
-        mRows.add(new Card(R.drawable.ic_p_tune, R.color.cat_automation, R.string.hub_power, R.string.hub_power_desc, P + "PowerPage"));
-        mRows.add(R.string.hub_section_you);
-        mRows.add(new Card(R.drawable.ic_p_trophy, R.color.cat_stats, R.string.hub_stats, R.string.hub_stats_desc, P + "StatsPage"));
-        mRows.add(new Card(R.drawable.ic_p_theme, R.color.cat_look, R.string.hub_look, R.string.hub_look_desc, P + "LookPage"));
-        mRows.add(R.string.hub_section_help);
-        mRows.add(new Card(R.drawable.ic_p_health, R.color.cat_health, R.string.hub_health, R.string.hub_health_desc, P + "HealthPage"));
-        mRows.add(new Card(R.drawable.ic_p_help, R.color.cat_help, R.string.hub_help, R.string.hub_help_desc, P + "HelpPage"));
-        mRows.add(new Card(R.drawable.ic_p_language, R.color.cat_help, R.string.hub_guide, R.string.hub_guide_desc, P + "GuidePage"));
-        mRows.add(new Card(R.drawable.ic_p_update, R.color.cat_update, R.string.hub_update, R.string.hub_update_desc, P + "UpdatesPage"));
-        mRows.add(new Card(R.drawable.ic_p_settings, R.color.cat_help, R.string.hub_settings, R.string.hub_settings_desc, P + "SettingsFragment"));
-        if (ListStyle.simple()) simplify();
+        mRows.add(HEADER);
+        mNotice = noticeKind(c);
+        if (mNotice == NOTICE_DONE && !mDoneShowing) {
+            // Shown once: from now on only while this tab lives
+            mDoneShowing = true;
+            store().setBoolean(PREF_DONE_SHOWN, true);
+        }
+        if (mNotice != NOTICE_NONE) mRows.add(new Notice(mNotice));
+
+        String goal = goal();
+        List<String> big = Arrays.asList(bigCards(goal));
+        mRows.add(personal(goal) ? R.string.hub_section_for_you : R.string.hub_section_everyday);
+        for (String name : big) mRows.add(card(name));
+
+        // The other features, each once, in their groups; groups left empty are not shown
+        for (String id : GROUPS) {
+            Group g = new Group(id);
+            for (Card card : CARDS) {
+                if (card.group.equals(id) && !big.contains(card.name())) g.cards.add(card);
+            }
+            if (g.cards.isEmpty()) continue;
+            g.open = groupOpen(id);
+            mRows.add(g);
+            if (g.open) for (Card card : g.cards) mRows.add(new Row(card));
+        }
+        mBuiltFor = signature(c);
     }
 
-    // Simple view (feature 87): the everyday cards only, and a way back to everything
-    private static final java.util.Set<String> ADVANCED = new java.util.HashSet<>(java.util.Arrays.asList(
-            P + "WorkSettingsFragments$NetworkFragment", P + "FilesPage", P + "AutomationFragment",
-            P + "HealthPage", P + "StatsPage", P + "NotificationsPage", P + "LockPlusPage",
-            P + "SafetyPage", P + "ExposurePage", P + "PowerPage", P + "GuidePage"));
-
-    private void simplify() {
-        List<Object> rows = new ArrayList<>();
-        for (Object row : mRows) {
-            if (row instanceof Card && ADVANCED.contains(((Card) row).page)) continue;
-            rows.add(row);
-        }
-        // Drop section titles left without cards
-        mRows.clear();
-        for (int i = 0; i < rows.size(); i++) {
-            Object row = rows.get(i);
-            boolean next = i + 1 < rows.size() && rows.get(i + 1) instanceof Card;
-            if (row instanceof Integer && !next) continue;
-            mRows.add(row);
-        }
-        mRows.add(new Card(R.drawable.ic_p_apps, R.color.cat_look, R.string.hub_show_all, R.string.hub_show_all_desc, null, () -> {
-            ListStyle.setSimple(false);
-            buildRows();
-            if (mList != null && mList.getAdapter() != null) mList.getAdapter().notifyDataSetChanged();
-        }));
-    }
-
-    @Override
-    public void onStart() {
-        super.onStart();
-        // Simple view may have been switched in Look and feel
-        if (mList != null && mList.getAdapter() != null && ListStyle.simple() != mSimple) {
+    // Rebuild the rows when what they show changed, else only bind them again (states, header)
+    private void update() {
+        if (mList == null || mList.getAdapter() == null || getContext() == null) return;
+        if (!signature(requireContext()).equals(mBuiltFor)) {
             buildRows();
             mList.getAdapter().notifyDataSetChanged();
+        } else {
+            mList.getAdapter().notifyItemRangeChanged(0, mRows.size());
         }
-        mSimple = ListStyle.simple();
     }
 
     private boolean mSimple = ListStyle.simple();
 
+    @Override
+    public void onStart() {
+        super.onStart();
+        // Simple view may have been switched in Look and feel: the groups start as it says
+        if (ListStyle.simple() != mSimple) {
+            for (String id : GROUPS) store().remove(PREF_OPEN + id);
+        }
+        mSimple = ListStyle.simple();
+        // The goal or a card under the header may have changed on another screen
+        update();
+    }
+
     // The colourful illustration of a card (design/assets/04-hub-cards), by the page it opens;
-    // 0 keeps the symbol in a coloured circle
+    // 0 keeps the symbol in a coloured circle. Pages show it on their hero card too.
     static int art(String page) {
         if (page == null || !page.startsWith(P)) return 0;
         switch (page.substring(P.length())) {
@@ -168,7 +382,7 @@ public class HubFragment extends Fragment {
         layout.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
-                return mRows.get(position) instanceof Card ? 1 : columns;
+                return position < mRows.size() && mRows.get(position) instanceof Card ? 1 : columns;
             }
         });
         mList.setLayoutManager(layout);
@@ -216,19 +430,27 @@ public class HubFragment extends Fragment {
                 mSummaryLoading = false;
                 if (!isAdded()) return;
                 mSummary = result;
-                if (mList != null && mList.getAdapter() != null) mList.getAdapter().notifyItemChanged(0);
+                mSummaryLoaded = true;
+                if (result != null && result.getBoolean("ok") && result.containsKey("goal")) {
+                    store().setString(PREF_GOAL_SEEN, result.getString("goal", ""));
+                }
+                update();
             });
         });
     }
 
+    private MainActivity main() {
+        return getActivity() instanceof MainActivity ? (MainActivity) getActivity() : null;
+    }
+
     private void open(Card card) {
-        if (card.action != null) {
-            card.action.run();
-            return;
-        }
-        if (getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity()).openPage(card.page, null);
-        }
+        MainActivity main = main();
+        if (main != null) main.openPage(card.page, null);
+    }
+
+    private void openGoalPage() {
+        MainActivity main = main();
+        if (main != null) main.openPage(P + "GuideGoalPage", null);
     }
 
     static int surface(Context context) {
@@ -251,6 +473,8 @@ public class HubFragment extends Fragment {
         return ColorUtils.blendARGB(surface(context), color, amount);
     }
 
+    // ---- the header ----
+
     private void bindHeader(View view) {
         Context context = view.getContext();
         int accent = ContextCompat.getColor(context, R.color.colorAccent);
@@ -258,25 +482,46 @@ public class HubFragment extends Fragment {
         TextView title = view.findViewById(R.id.hub_header_title);
         TextView status = view.findViewById(R.id.hub_header_status);
         title.setText(PlusCommands.headerTitle(context, mSummary));
-        status.setText(PlusCommands.headerStatus(context, mSummary));
+        boolean ok = mSummary != null && mSummary.getBoolean("ok");
+        // No work apps yet: say how to get one, and offer only that (where it is translated)
+        boolean empty = ok && mSummary.getInt("apps") == 0 && ShortText.translated(context, R.string.hub_status_empty);
+        if (!mSummaryLoaded) {
+            status.setText(ShortText.pick(context, R.string.hub_status_connecting, R.string.hub_status_unknown));
+        } else if (empty) {
+            status.setText(R.string.hub_status_empty);
+        } else {
+            status.setText(PlusCommands.headerStatus(context, mSummary));
+        }
+        // The tip of the day: not in simple view, nor when a card under the header has news
         TextView tip = view.findViewById(R.id.hub_header_tip);
-        String t = HelpPage.tipOfTheDay(context);
+        String t = ListStyle.simple() || mNotice != NOTICE_NONE ? null : HelpPage.tipOfTheDay(context);
         tip.setVisibility(t == null ? View.GONE : View.VISIBLE);
         if (t != null) tip.setText(context.getString(R.string.hub_tip, t));
         LinearLayout actions = view.findViewById(R.id.hub_header_actions);
         actions.removeAllViews();
-        addChip(actions, R.drawable.ic_p_freeze, R.string.hub_action_freeze_all, R.color.cat_files,
-                () -> QuickActions.freezeAll(this));
-        addChip(actions, R.drawable.ic_p_unfreeze, R.string.hub_action_unfreeze_all, R.color.cat_focus,
+        if (empty) {
+            addChip(actions, R.drawable.ic_p_apps, context.getText(R.string.hub_action_add_apps), null, R.color.cat_apps, () -> {
+                MainActivity main = main();
+                if (main != null) main.showTab(0);
+            });
+            return;
+        }
+        // Freezes the auto-freeze list only, which the old label "Freeze all" did not say
+        CharSequence freeze = ShortText.pick(context, R.string.hub_action_freeze_list, R.string.hub_action_freeze_all);
+        CharSequence freezeDesc = ShortText.translated(context, R.string.hub_action_freeze_list_desc)
+                ? context.getText(R.string.hub_action_freeze_list_desc) : null;
+        addChip(actions, R.drawable.ic_p_freeze, freeze, freezeDesc, R.color.cat_files, () -> QuickActions.freezeAll(this));
+        addChip(actions, R.drawable.ic_p_unfreeze, context.getText(R.string.hub_action_unfreeze_all), null, R.color.cat_focus,
                 () -> QuickActions.unfreezeAll(this));
-        addChip(actions, R.drawable.ic_p_focus, R.string.hub_action_focus, R.color.cat_quarantine,
+        addChip(actions, R.drawable.ic_p_focus, context.getText(R.string.hub_action_focus), null, R.color.cat_quarantine,
                 () -> QuickActions.focus(this));
-        addChip(actions, R.drawable.ic_p_modes, R.string.hub_action_mode, R.color.cat_modes,
+        addChip(actions, R.drawable.ic_p_modes, context.getText(R.string.hub_action_mode), null, R.color.cat_modes,
                 () -> QuickActions.chooseMode(this));
     }
 
     // Quick buttons in rows of two, so all of them are visible on a phone
-    private void addChip(LinearLayout grid, int icon, int label, int colorRes, Runnable action) {
+    private void addChip(LinearLayout grid, int icon, CharSequence label, CharSequence description, int colorRes,
+                         Runnable action) {
         Context context = grid.getContext();
         LinearLayout parent;
         if (grid.getChildCount() == 0 || ((LinearLayout) grid.getChildAt(grid.getChildCount() - 1)).getChildCount() >= 2) {
@@ -292,6 +537,7 @@ public class HubFragment extends Fragment {
         int color = ContextCompat.getColor(context, colorRes);
         TextView chip = new TextView(context);
         chip.setText(label);
+        if (description != null) chip.setContentDescription(description);
         chip.setTextSize(14);
         chip.setTextColor(ContextCompat.getColor(context, R.color.colorTextPrimary));
         chip.setBackgroundResource(R.drawable.hub_chip_bg);
@@ -317,19 +563,313 @@ public class HubFragment extends Fragment {
         parent.addView(chip, lp);
     }
 
+    // ---- the card under the header ----
+
+    // The name of a step of the set-up guide (as GuideGoalPage shows it); 0 when unknown
+    private static int stepName(String step) {
+        switch (step) {
+            case "dual": return R.string.guide_step_dual;
+            case "apps": return R.string.guide_step_apps;
+            case "codes": return R.string.guide_step_codes;
+            case "keyboard": return R.string.guide_step_keyboard;
+            case "passwords": return R.string.guide_step_passwords;
+            case "notify": return R.string.guide_step_notify;
+            case "battery": return R.string.guide_step_battery;
+            case "quarantine": return R.string.guide_step_quarantine;
+            case "strict": return R.string.guide_step_strict;
+            case "usage": return R.string.guide_step_usage;
+            case "trackers": return R.string.guide_step_trackers;
+            case "kids": return R.string.guide_step_kids;
+            case "limits": return R.string.guide_step_limits;
+            case "lock": return R.string.guide_step_lock;
+            case "modes": return R.string.guide_step_modes;
+            case "filter": return R.string.guide_step_filter;
+            case "permissions": return R.string.guide_step_permissions;
+            case "self": return R.string.guide_step_self;
+            default: return 0;
+        }
+    }
+
+    // The first step of the goal that is not done; 0 when none or unknown
+    private int nextStep(Context c) {
+        String goal = goal();
+        Bundle guide = mSummary != null ? mSummary.getBundle("guide") : null;
+        if (goal.isEmpty() || guide == null) return 0;
+        for (String step : GuideGoalPage.steps(goal)) {
+            if (GuideGoalPage.done(c, step, guide) == 0) return stepName(step);
+        }
+        return 0;
+    }
+
+    private void bindNotice(View view, Notice notice) {
+        Context c = view.getContext();
+        int color = ContextCompat.getColor(c, R.color.cat_guide);
+        view.setBackgroundTintList(ColorStateList.valueOf(tint(c, color, 0.16f)));
+        TextView title = view.findViewById(R.id.hub_notice_title);
+        TextView text = view.findViewById(R.id.hub_notice_text);
+        ProgressBar bar = view.findViewById(R.id.hub_notice_progress);
+        TextView primary = view.findViewById(R.id.hub_notice_primary);
+        TextView secondary = view.findViewById(R.id.hub_notice_secondary);
+        primary.setBackgroundTintList(ColorStateList.valueOf(tint(c, color, 0.30f)));
+        secondary.setTextColor(PlusDialogs.accentText(c, R.color.cat_guide));
+        int[] p = progress(c);
+        CharSequence primaryLabel = null, secondaryLabel = null;
+        Runnable primaryAction = null, secondaryAction = null, tap = null;
+        switch (notice.kind) {
+            case NOTICE_PROGRESS: {
+                title.setText(GuideGoalPage.goalTitle(goal()));
+                int next = nextStep(c);
+                text.setText(p == null ? null : next != 0
+                        ? c.getString(R.string.hub_progress, p[0], p[1], c.getString(next))
+                        : c.getString(R.string.plus_step_left, p[0], p[1]));
+                primaryLabel = c.getText(R.string.hub_notice_continue);
+                primaryAction = this::openGoalPage;
+                secondaryLabel = c.getText(R.string.plus_not_now);
+                secondaryAction = () -> {
+                    store().setBoolean(FirstRun.PREF_START_HIDDEN, true);
+                    update();
+                };
+                tap = this::openGoalPage;
+                break;
+            }
+            case NOTICE_DONE:
+                title.setText(R.string.hub_all_set);
+                text.setText(R.string.hub_all_set_text);
+                primaryLabel = c.getText(R.string.hub_got_it);
+                primaryAction = () -> {
+                    mDoneShowing = false;
+                    update();
+                };
+                tap = this::openGoalPage;
+                break;
+            case NOTICE_START:
+                title.setText(R.string.hub_start_title);
+                text.setText(R.string.hub_start_text);
+                primaryLabel = c.getText(R.string.hub_start_button);
+                primaryAction = this::chooseGoal;
+                secondaryLabel = c.getText(R.string.plus_not_now);
+                secondaryAction = () -> {
+                    store().setBoolean(FirstRun.PREF_START_HIDDEN, true);
+                    update();
+                };
+                tap = this::chooseGoal;
+                break;
+            default:
+                title.setText(R.string.hub_new_look_title);
+                text.setText(R.string.hub_new_look_text);
+                primaryLabel = c.getText(R.string.hub_got_it);
+                primaryAction = () -> {
+                    store().setBoolean(FirstRun.PREF_NEW_LOOK_SEEN, true);
+                    update();
+                };
+                if (goal().isEmpty()) {
+                    secondaryLabel = c.getText(R.string.hub_choose_goal);
+                    secondaryAction = () -> {
+                        store().setBoolean(FirstRun.PREF_NEW_LOOK_SEEN, true);
+                        chooseGoal();
+                        update();
+                    };
+                }
+                break;
+        }
+        boolean showBar = p != null && p[1] > 0 && (notice.kind == NOTICE_PROGRESS || notice.kind == NOTICE_DONE);
+        if (showBar) {
+            bar.setProgressDrawable(bar(c, color));
+            bar.setMax(p[1]);
+            bar.setProgress(Math.max(0, Math.min(p[0], p[1])));
+            bar.setContentDescription(c.getString(R.string.plus_step_left, p[0], p[1]));
+        }
+        bar.setVisibility(showBar ? View.VISIBLE : View.GONE);
+        bindButton(primary, primaryLabel, primaryAction);
+        bindButton(secondary, secondaryLabel, secondaryAction);
+        final Runnable onTap = tap;
+        if (onTap != null) {
+            view.setOnClickListener(v -> onTap.run());
+        } else {
+            view.setOnClickListener(null);
+            view.setClickable(false);
+        }
+    }
+
+    private static void bindButton(TextView button, CharSequence label, Runnable action) {
+        if (label == null || action == null) {
+            button.setOnClickListener(null);
+            button.setVisibility(View.GONE);
+            return;
+        }
+        button.setText(label);
+        button.setOnClickListener(v -> {
+            ListStyle.feedback(v);
+            action.run();
+        });
+        button.setVisibility(View.VISIBLE);
+    }
+
+    private void chooseGoal() {
+        MainActivity main = main();
+        if (main != null) FirstRun.chooseGoal(main);
+    }
+
+    // A rounded bar in the colour over a pale track
+    private static Drawable bar(Context c, int color) {
+        float radius = ListStyle.dp(c, 3);
+        GradientDrawable track = new GradientDrawable();
+        track.setCornerRadius(radius);
+        track.setColor(ColorUtils.setAlphaComponent(color, night(c) ? 90 : 60));
+        GradientDrawable fill = new GradientDrawable();
+        fill.setCornerRadius(radius);
+        fill.setColor(color);
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{track,
+                new ClipDrawable(fill, Gravity.START, ClipDrawable.HORIZONTAL)});
+        layers.setId(0, android.R.id.background);
+        layers.setId(1, android.R.id.progress);
+        return layers;
+    }
+
+    // ---- cards, groups and rows ----
+
+    private CharSequence groupTitle(Context c, String id) {
+        switch (id) {
+            case GROUP_EVERYDAY:
+                return ShortText.pick(c, R.string.hub_section_everyday_more, R.string.hub_section_everyday);
+            case GROUP_SAFETY:
+                return ShortText.pick(c, R.string.hub_section_protect_short, R.string.hub_section_protect);
+            case GROUP_PROFILE:
+                return ShortText.pick(c, R.string.hub_section_apps_files_short, R.string.hub_section_apps_files);
+            default:
+                return c.getText(R.string.hub_section_help);
+        }
+    }
+
+    // The description of a card, or its live state in bold in the card's colour
+    private void bindDescription(TextView desc, Card card) {
+        Context c = desc.getContext();
+        CharSequence status = card.status(c, mSummary);
+        if (status != null) {
+            desc.setText(status);
+            desc.setTypeface(null, Typeface.BOLD);
+            desc.setTextColor(PlusDialogs.accentText(c, card.color));
+        } else {
+            desc.setText(card.desc(c));
+            desc.setTypeface(null, Typeface.NORMAL);
+            desc.setTextColor(ContextCompat.getColor(c, R.color.colorTextSecondary));
+        }
+    }
+
+    private void bindCard(View view, Card card) {
+        Context context = view.getContext();
+        int color = ContextCompat.getColor(context, card.color);
+        view.setBackgroundTintList(ColorStateList.valueOf(tint(context, color, 0.13f)));
+        View iconBg = view.findViewById(R.id.hub_card_icon_bg);
+        iconBg.setBackgroundTintList(ColorStateList.valueOf(color));
+        ImageView icon = view.findViewById(R.id.hub_card_icon);
+        icon.setImageResource(card.icon);
+        icon.setImageTintList(ColorStateList.valueOf(0xFFFFFFFF));
+        // The card's illustration replaces the tinted symbol in a circle, where there is one
+        int art = art(card.page);
+        ImageView artView = view.findViewById(R.id.hub_card_art);
+        artView.setVisibility(art != 0 ? View.VISIBLE : View.GONE);
+        iconBg.setVisibility(art != 0 ? View.GONE : View.VISIBLE);
+        if (art != 0) artView.setImageResource(art);
+        TextView title = view.findViewById(R.id.hub_card_title);
+        TextView desc = view.findViewById(R.id.hub_card_desc);
+        title.setText(card.title(context));
+        bindDescription(desc, card);
+        view.setContentDescription(TextUtils.concat(title.getText(), ". ", desc.getText()));
+        view.setOnClickListener(v -> open(card));
+    }
+
+    private void bindRow(View view, Card card) {
+        Context context = view.getContext();
+        int color = ContextCompat.getColor(context, card.color);
+        view.setBackgroundTintList(ColorStateList.valueOf(tint(context, color, 0.10f)));
+        ImageView tile = view.findViewById(R.id.hub_row_tile);
+        tile.setImageDrawable(SettingsStyle.tile(context, card.icon, card.color, 40));
+        TextView title = view.findViewById(R.id.hub_row_title);
+        TextView desc = view.findViewById(R.id.hub_row_desc);
+        title.setText(card.title(context));
+        bindDescription(desc, card);
+        ImageView chevron = view.findViewById(R.id.hub_row_chevron);
+        chevron.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.colorTextSecondary)));
+        view.setContentDescription(TextUtils.concat(title.getText(), ". ", desc.getText()));
+        view.setOnClickListener(v -> open(card));
+    }
+
+    private void bindGroup(View view, Group group) {
+        Context c = view.getContext();
+        TextView title = view.findViewById(R.id.hub_group_title);
+        title.setText(c.getString(R.string.hub_group_count, groupTitle(c, group.id), group.cards.size()));
+        ImageView chevron = view.findViewById(R.id.hub_group_chevron);
+        chevron.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(c, R.color.colorAccent)));
+        // The arrow points down while folded and up while open (the end-pointing arrow is
+        // mirrored in right-to-left languages, so it turns the other way there)
+        boolean rtl = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+                || c.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        chevron.setRotation(group.open ? (rtl ? 90 : -90) : (rtl ? -90 : 90));
+        view.setContentDescription(title.getText());
+        ViewCompat.setStateDescription(view, c.getString(group.open ? R.string.hub_expanded : R.string.hub_collapsed));
+        view.setOnClickListener(v -> toggle(group));
+    }
+
+    // Fold or unfold a group, and remember it
+    private void toggle(Group group) {
+        int at = mRows.indexOf(group);
+        if (at < 0 || mList == null || mList.getAdapter() == null) return;
+        group.open = !group.open;
+        store().setBoolean(PREF_OPEN + group.id, group.open);
+        RecyclerView.Adapter<?> adapter = mList.getAdapter();
+        if (group.open) {
+            List<Object> rows = new ArrayList<>();
+            for (Card card : group.cards) rows.add(new Row(card));
+            mRows.addAll(at + 1, rows);
+            adapter.notifyItemRangeInserted(at + 1, rows.size());
+        } else {
+            int n = 0;
+            while (at + 1 < mRows.size() && mRows.get(at + 1) instanceof Row) {
+                mRows.remove(at + 1);
+                n++;
+            }
+            adapter.notifyItemRangeRemoved(at + 1, n);
+        }
+        adapter.notifyItemChanged(at);
+    }
+
     private class Adapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         @Override
         public int getItemViewType(int position) {
             Object row = mRows.get(position);
-            if (row == null) return TYPE_HEADER;
-            return row instanceof Card ? TYPE_CARD : TYPE_SECTION;
+            if (row == HEADER) return TYPE_HEADER;
+            if (row instanceof Notice) return TYPE_NOTICE;
+            if (row instanceof Card) return TYPE_CARD;
+            if (row instanceof Group) return TYPE_GROUP;
+            if (row instanceof Row) return TYPE_ROW;
+            return TYPE_SECTION;
         }
 
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            int layout = viewType == TYPE_HEADER ? R.layout.item_hub_header
-                    : viewType == TYPE_SECTION ? R.layout.item_hub_section : R.layout.item_hub_card;
+            int layout;
+            switch (viewType) {
+                case TYPE_HEADER:
+                    layout = R.layout.item_hub_header;
+                    break;
+                case TYPE_NOTICE:
+                    layout = R.layout.item_hub_notice;
+                    break;
+                case TYPE_CARD:
+                    layout = R.layout.item_hub_card;
+                    break;
+                case TYPE_GROUP:
+                    layout = R.layout.item_hub_group;
+                    break;
+                case TYPE_ROW:
+                    layout = R.layout.item_hub_row;
+                    break;
+                default:
+                    layout = R.layout.item_hub_section;
+                    break;
+            }
             View view = LayoutInflater.from(parent.getContext()).inflate(layout, parent, false);
             return new RecyclerView.ViewHolder(view) {
             };
@@ -339,30 +879,18 @@ public class HubFragment extends Fragment {
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             Object row = mRows.get(position);
             View view = holder.itemView;
-            if (row == null) {
+            if (row == HEADER) {
                 bindHeader(view);
-            } else if (row instanceof Integer) {
-                ((TextView) view).setText((Integer) row);
+            } else if (row instanceof Notice) {
+                bindNotice(view, (Notice) row);
+            } else if (row instanceof Card) {
+                bindCard(view, (Card) row);
+            } else if (row instanceof Group) {
+                bindGroup(view, (Group) row);
+            } else if (row instanceof Row) {
+                bindRow(view, ((Row) row).card);
             } else {
-                Card card = (Card) row;
-                Context context = view.getContext();
-                int color = ContextCompat.getColor(context, card.color);
-                view.setBackgroundTintList(ColorStateList.valueOf(tint(context, color, 0.13f)));
-                View iconBg = view.findViewById(R.id.hub_card_icon_bg);
-                iconBg.setBackgroundTintList(ColorStateList.valueOf(color));
-                ImageView icon = view.findViewById(R.id.hub_card_icon);
-                icon.setImageResource(card.icon);
-                icon.setImageTintList(ColorStateList.valueOf(0xFFFFFFFF));
-                // The card's illustration replaces the tinted symbol in a circle, where there is one
-                int art = art(card.page);
-                ImageView artView = view.findViewById(R.id.hub_card_art);
-                artView.setVisibility(art != 0 ? View.VISIBLE : View.GONE);
-                iconBg.setVisibility(art != 0 ? View.GONE : View.VISIBLE);
-                if (art != 0) artView.setImageResource(art);
-                ((TextView) view.findViewById(R.id.hub_card_title)).setText(card.title);
-                ((TextView) view.findViewById(R.id.hub_card_desc)).setText(card.desc);
-                view.setContentDescription(context.getString(card.title) + ". " + context.getString(card.desc));
-                view.setOnClickListener(v -> open(card));
+                ((TextView) view).setText((Integer) row);
             }
         }
 
