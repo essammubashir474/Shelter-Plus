@@ -149,7 +149,7 @@ final class GuideChecks {
                         PackageManager.GET_PERMISSIONS | PackageManager.MATCH_UNINSTALLED_PACKAGES);
                 if (p.requestedPermissions == null || !Arrays.asList(p.requestedPermissions).contains(LOCAL_NETWORK)) continue;
                 lanApps.add(info.packageName);
-                lanLabels.add(net.typeblog.shelter.util.AppLocales.label(pm,info).toString());
+                lanLabels.add(net.typeblog.shelter.util.AppLocales.label(pm, info).toString());
                 // A frozen app's permissions cannot be judged until it is unfrozen
                 if (Plus.isFrozen(context, info.packageName)) continue;
                 boolean granted = pm.checkPermission(LOCAL_NETWORK, info.packageName) == PackageManager.PERMISSION_GRANTED;

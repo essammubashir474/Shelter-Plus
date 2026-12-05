@@ -198,7 +198,7 @@ public final class AutoFolders {
         for (WidgetData.Entry e : WidgetData.allEntries()) if (e.packageName.equals(pkg)) return e.label;
         try {
             PackageManager pm = context.getPackageManager();
-            return net.typeblog.shelter.util.AppLocales.label(pm,pm.getApplicationInfo(pkg, PackageManager.MATCH_UNINSTALLED_PACKAGES)).toString();
+            return net.typeblog.shelter.util.AppLocales.label(pm, pm.getApplicationInfo(pkg, PackageManager.MATCH_UNINSTALLED_PACKAGES)).toString();
         } catch (PackageManager.NameNotFoundException | RuntimeException e) {
             return pkg;
         }

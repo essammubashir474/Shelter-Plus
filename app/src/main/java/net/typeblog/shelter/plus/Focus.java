@@ -544,7 +544,7 @@ public final class Focus {
             long last = s == null ? 0 : s.getLastTimeUsed();
             if (last < limit) {
                 pkgs.add(info.packageName);
-                labels.add(net.typeblog.shelter.util.AppLocales.label(pm,info).toString());
+                labels.add(net.typeblog.shelter.util.AppLocales.label(pm, info).toString());
                 times.add(new long[]{last});
             }
         }
@@ -581,7 +581,7 @@ public final class Focus {
                 ms = s == null ? 0 : s.getTotalTimeInForeground();
             }
             if (ms < 60_000L) continue;
-            rows.add(new Object[]{info.packageName, net.typeblog.shelter.util.AppLocales.label(pm,info).toString(), ms});
+            rows.add(new Object[]{info.packageName, net.typeblog.shelter.util.AppLocales.label(pm, info).toString(), ms});
         }
         rows.sort((a, b) -> Long.compare((Long) b[2], (Long) a[2]));
         ArrayList<String> pkgs = new ArrayList<>(), labels = new ArrayList<>();

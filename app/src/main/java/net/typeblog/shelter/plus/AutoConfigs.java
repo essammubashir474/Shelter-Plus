@@ -56,7 +56,7 @@ public final class AutoConfigs {
             } catch (RuntimeException e) {
                 // Unknown
             }
-            rows.add(new Object[]{info.packageName, net.typeblog.shelter.util.AppLocales.label(pm,info).toString(), set});
+            rows.add(new Object[]{info.packageName, net.typeblog.shelter.util.AppLocales.label(pm, info).toString(), set});
         }
         rows.sort((a, b) -> ((String) a[1]).compareToIgnoreCase((String) b[1]));
         String[] pkgs = new String[rows.size()], labels = new String[rows.size()];

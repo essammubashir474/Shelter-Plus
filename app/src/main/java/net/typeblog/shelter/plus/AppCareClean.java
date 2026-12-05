@@ -141,7 +141,7 @@ final class AppCareClean {
                 hidden = false;
             }
             boolean recommended = known || (brandApp(pkg) && !keep(pkg));
-            rows.add(new Object[]{pkg, net.typeblog.shelter.util.AppLocales.label(pm,info).toString(), recommended, hidden, byUs});
+            rows.add(new Object[]{pkg, net.typeblog.shelter.util.AppLocales.label(pm, info).toString(), recommended, hidden, byUs});
         }
         // Suggestions first, then by name
         rows.sort((a, b) -> {

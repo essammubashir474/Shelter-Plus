@@ -187,12 +187,12 @@ public final class Trackers {
                 }
                 Bundle b = new Bundle();
                 b.putString("package", info.packageName);
-                b.putString("label", net.typeblog.shelter.util.AppLocales.label(pm,info).toString());
+                b.putString("label", net.typeblog.shelter.util.AppLocales.label(pm, info).toString());
                 b.putStringArrayList("trackers", new ArrayList<>(names));
                 apps.add(b);
             } catch (Exception e) {
                 DebugLog.e("Trackers: could not scan " + info.packageName, e);
-                notChecked.add(net.typeblog.shelter.util.AppLocales.label(pm,info).toString());
+                notChecked.add(net.typeblog.shelter.util.AppLocales.label(pm, info).toString());
             }
         }
         Plus.putObject("plus_tracker_cache", cache);

@@ -79,7 +79,7 @@ public final class LifeChecks {
             boolean isKnown = SIM_BOUND.contains(app.packageName);
             if (!wantsSms && !isKnown) continue;
             pkgs.add(app.packageName);
-            labels.add(net.typeblog.shelter.util.AppLocales.label(pm,app).toString());
+            labels.add(net.typeblog.shelter.util.AppLocales.label(pm, app).toString());
             known.add(isKnown);
             sms.add(wantsSms);
             smsOk.add(wantsSms && granted(pm, app.packageName, Manifest.permission.SEND_SMS));
@@ -212,7 +212,7 @@ public final class LifeChecks {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) game |= app.category == ApplicationInfo.CATEGORY_GAME;
             if (!game) continue;
             pkgs.add(app.packageName);
-            labels.add(net.typeblog.shelter.util.AppLocales.label(pm,app).toString());
+            labels.add(net.typeblog.shelter.util.AppLocales.label(pm, app).toString());
         }
         Bundle r = PlusCommands.ok();
         r.putStringArrayList("packages", pkgs);
