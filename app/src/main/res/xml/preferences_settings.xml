@@ -138,7 +138,7 @@
         <androidx.preference.Preference
             android:key="settings_translate"
             android:title="@string/guide_translate"
-            android:summary="@string/settings_translate_desc" />
+            android:summary="@string/help_translate_desc_short" />
 
         <androidx.preference.Preference
             android:key="settings_bug_report"
