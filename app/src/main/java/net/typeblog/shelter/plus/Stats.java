@@ -35,6 +35,11 @@ public final class Stats {
         }
     }
 
+    // Apps frozen or unfrozen outside Plus.setFrozen: how many really changed state
+    public static void frozen(boolean frozen, int apps) {
+        if (apps > 0) count(frozen ? FREEZES : UNFREEZES, apps);
+    }
+
     public static Bundle all() {
         Bundle bundle = new Bundle();
         for (String key : ALL) bundle.putLong(key, Plus.store().getLong(key, 0));

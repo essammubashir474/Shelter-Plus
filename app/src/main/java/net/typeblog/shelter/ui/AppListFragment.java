@@ -1056,6 +1056,10 @@ public class AppListFragment extends BaseFragment {
             Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
             LocalBroadcastManager.getInstance(getContext())
                     .sendBroadcast(new Intent(BROADCAST_REFRESH));
+            // A copy into the work profile (with the installer or Shizuku), for "Your stats"
+            if (isInstall && !mIsRemote) {
+                net.typeblog.shelter.plus.Stats.count(net.typeblog.shelter.plus.Stats.CLONES, 1);
+            }
             if (moving) {
                 // The clone is in place; now the copy in this profile can go
                 installOrUninstallWithSystemInstaller(app, false);

@@ -282,9 +282,7 @@ public class ShelterService extends Service {
             if (!mIsProfileOwner)
                 throw new IllegalArgumentException("Cannot freeze app without being profile owner");
 
-            mPolicyManager.setApplicationHidden(
-                    mAdminComponent,
-                    app.getPackageName(), true);
+            setHiddenCounted(app.getPackageName(), true);
             net.typeblog.shelter.plus.Api.workFrozen(java.util.Collections.singletonList(app.getPackageName()), true);
         }
 
@@ -293,9 +291,7 @@ public class ShelterService extends Service {
             if (!mIsProfileOwner)
                 throw new IllegalArgumentException("Cannot unfreeze app without being profile owner");
 
-            mPolicyManager.setApplicationHidden(
-                    mAdminComponent,
-                    app.getPackageName(), false);
+            setHiddenCounted(app.getPackageName(), false);
             net.typeblog.shelter.plus.Api.workFrozen(java.util.Collections.singletonList(app.getPackageName()), false);
         }
 
@@ -411,6 +407,20 @@ public class ShelterService extends Service {
             DebugLog.d("Shell access to this profile is now " + (allowed ? "allowed" : "restricted"));
         }
     };
+
+    // Freezes or unfreezes one app, and counts it for "Your stats" when its state really changed.
+    // The look at the old state is for the count alone, so it may fail without stopping the freeze.
+    private void setHiddenCounted(String pkg, boolean hidden) {
+        boolean was = hidden;
+        try {
+            was = mPolicyManager.isApplicationHidden(mAdminComponent, pkg);
+        } catch (RuntimeException e) {
+            // Not counted then
+        }
+        if (mPolicyManager.setApplicationHidden(mAdminComponent, pkg, hidden) && was != hidden) {
+            net.typeblog.shelter.plus.Stats.frozen(hidden, 1);
+        }
+    }
 
     @Override
     public void onCreate() {

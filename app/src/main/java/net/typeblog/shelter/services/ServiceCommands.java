@@ -429,6 +429,7 @@ public class ServiceCommands {
                         failed.add(pkg);
                     }
                 }
+                net.typeblog.shelter.plus.Stats.frozen(frozen, changed.size());
                 net.typeblog.shelter.plus.Api.workFrozen(changed, frozen);
                 Bundle result = ok();
                 result.putStringArray("failed", failed.toArray(new String[0]));
@@ -450,6 +451,7 @@ public class ServiceCommands {
                         // Skip what cannot be changed
                     }
                 }
+                net.typeblog.shelter.plus.Stats.frozen(false, count);
                 net.typeblog.shelter.plus.Api.workFrozen(woken, false);
                 Bundle result = ok();
                 result.putInt("count", count);
