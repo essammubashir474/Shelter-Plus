@@ -9474,19 +9474,19 @@
    "text": "What Shelter can do on your phone, and when it goes online."
   },
   "guide_self_nothing_else": {
-   "hash": "a4175f8e434f059f",
+   "hash": "eea296a114c6fc4c",
    "kind": "string",
-   "text": "Nothing else"
+   "text": "Nothing else by itself"
   },
   "guide_self_nothing_else_desc": {
-   "hash": "e40b114f5c909d44",
+   "hash": "239eec237cc1d00b",
    "kind": "string",
-   "text": "No analytics, no ads, no crash uploads. Reports and logs leave the phone only when you share them yourself."
+   "text": "Extra filter lists, encrypted DNS, the spy app check and \\\"See your internet address\\\" go online only after you switch them on or tap them. No analytics, no ads, no crash uploads. Reports and logs leave the phone only when you share them yourself."
   },
   "guide_self_nothing_else_desc_short": {
-   "hash": "48536424f9e2abbc",
+   "hash": "6fe5259fe5130616",
    "kind": "string",
-   "text": "No analytics, ads or crash uploads. Logs go only where you send them."
+   "text": "Other online features run only if you use them. No analytics or ads."
   },
   "guide_self_online": {
    "hash": "12a6bb764b711595",
@@ -19012,9 +19012,9 @@
    "text": "Obtainium or the releases page"
   },
   "update_privacy": {
-   "hash": "f261f936972fb416",
+   "hash": "29f4ce43a5ac60b4",
    "kind": "string",
-   "text": "Shelter Plus goes online only for this, only to github.com, and only when you tap \\\"Check\\\" or switched on the daily check. A download is installed only if it is signed by the same developer as the app you have."
+   "text": "The update check goes online only to github.com, and only when you tap \\\"Check\\\" or switched on the daily check. A download is installed only if it is signed by the same developer as the app you have."
   },
   "update_ready_title": {
    "hash": "b5a30ac0c2fe868b",

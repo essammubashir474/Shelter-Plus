@@ -507,9 +507,9 @@
     <string name="guide_self_filter">Фильтр рекламы и трекеров (рабочий профиль)</string>
     <string name="guide_self_filter_short">Фильтр рекламы и трекеров</string>
     <string name="guide_self_filter_off">Выключен: Shelter не делает DNS-запросов за рабочие приложения</string>
-    <string name="guide_self_nothing_else">Больше ничего</string>
-    <string name="guide_self_nothing_else_desc">Никакой аналитики, рекламы и отправки отчётов о сбоях. Отчёты и журналы покидают телефон, только когда вы сами ими делитесь.</string>
-    <string name="guide_self_nothing_else_desc_short">Без аналитики, рекламы и отчётов о сбоях. Журналы шлёте только вы.</string>
+    <string name="guide_self_nothing_else">Само по себе — больше ничего</string>
+    <string name="guide_self_nothing_else_desc">Дополнительные списки фильтра, зашифрованный DNS, поиск шпионских приложений и «Узнать свой интернет-адрес» выходят в интернет только после того, как вы их включите или нажмёте на них. Никакой аналитики, рекламы и отправки отчётов о сбоях. Отчёты и журналы покидают телефон, только когда вы сами ими делитесь.</string>
+    <string name="guide_self_nothing_else_desc_short">Остальное — в сеть только по вашему запросу. Без аналитики и рекламы.</string>
     <string name="guide_self_traffic">Трафик Shelter</string>
     <string name="guide_self_personal">Личный профиль</string>
     <string name="guide_self_work">Рабочий профиль</string>

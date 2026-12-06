@@ -540,10 +540,10 @@
     <string name="guide_self_filter_counts">Checked: %1$d, blocked: %2$d</string>
     <string name="guide_self_filter_how">On. Shelter checks which websites work apps try to reach and blocks ads and trackers. It uses your network\'s own server, or Quad9 if there is none</string>
     <string name="guide_self_filter_off">Off: Shelter makes no lookups for work apps</string>
-    <string name="guide_self_nothing_else">Nothing else</string>
-    <string name="guide_self_nothing_else_desc">No analytics, no ads, no crash uploads. Reports and logs leave the phone only when you share them yourself.</string>
+    <string name="guide_self_nothing_else">Nothing else by itself</string>
+    <string name="guide_self_nothing_else_desc">Extra filter lists, encrypted DNS, the spy app check and \"See your internet address\" go online only after you switch them on or tap them. No analytics, no ads, no crash uploads. Reports and logs leave the phone only when you share them yourself.</string>
     <!-- max 70 -->
-    <string name="guide_self_nothing_else_desc_short">No analytics, ads or crash uploads. Logs go only where you send them.</string>
+    <string name="guide_self_nothing_else_desc_short">Other online features run only if you use them. No analytics or ads.</string>
     <string name="guide_self_traffic">Data Shelter used</string>
     <!-- max 40: "Data Shelter used" folded. %1$s, %2$s: amounts of data, like 2.1 MB -->
     <string name="guide_self_traffic_status">Personal: %1$s · Work: %2$s</string>

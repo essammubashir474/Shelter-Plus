@@ -469,9 +469,9 @@
     <string name="guide_self_filter">Reklam ve izleyici filtresi (iş profili)</string>
     <string name="guide_self_filter_short">Reklam ve izleyici filtresi</string>
     <string name="guide_self_filter_off">Kapalı: Shelter iş uygulamaları için sorgu yapmaz</string>
-    <string name="guide_self_nothing_else">Başka hiçbir şey</string>
-    <string name="guide_self_nothing_else_desc">Analiz yok, reklam yok, çökme raporu yüklemesi yok. Raporlar ve günlükler telefondan yalnızca siz kendiniz paylaştığınızda çıkar.</string>
-    <string name="guide_self_nothing_else_desc_short">Analiz, reklam, çökme raporu yok. Günlükleri yalnız siz gönderirsiniz.</string>
+    <string name="guide_self_nothing_else">Başka hiçbir şey kendiliğinden bağlanmaz</string>
+    <string name="guide_self_nothing_else_desc">Ek filtre listeleri, şifreli DNS, casus uygulama araması ve \"İnternet adresinizi görün\" yalnızca siz bunları açtıktan ya da bunlara dokunduktan sonra internete bağlanır. Analiz yok, reklam yok, çökme raporu yüklemesi yok. Raporlar ve günlükler telefondan yalnızca siz kendiniz paylaştığınızda çıkar.</string>
+    <string name="guide_self_nothing_else_desc_short">Diğer özellikler yalnızca siz kullanınca bağlanır. Analiz, reklam yok.</string>
     <string name="guide_self_traffic">Shelter\'ın kullandığı veri</string>
     <string name="guide_self_personal">Kişisel profil</string>
     <string name="guide_self_work">İş profili</string>

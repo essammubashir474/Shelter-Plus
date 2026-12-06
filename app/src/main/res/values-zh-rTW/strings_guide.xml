@@ -462,9 +462,9 @@
     <string name="guide_self_filter_counts">已檢查：%1$d，已封鎖：%2$d</string>
     <string name="guide_self_filter_how">已開啟。Shelter 會檢查工作應用程式想連到哪些網站，並封鎖廣告和追蹤器。它使用你所在網路自己的伺服器，沒有的話則使用 Quad9</string>
     <string name="guide_self_filter_off">關閉：Shelter 不會替工作應用程式進行任何查詢</string>
-    <string name="guide_self_nothing_else">沒有其他了</string>
-    <string name="guide_self_nothing_else_desc">沒有分析、沒有廣告，也不上傳當機資料。回報和記錄只有在你自己分享時才會離開手機。</string>
-    <string name="guide_self_nothing_else_desc_short">沒有分析、廣告或當機上傳。記錄只會送到你傳送的地方。</string>
+    <string name="guide_self_nothing_else">其他都不會自行連網</string>
+    <string name="guide_self_nothing_else_desc">額外的過濾清單、加密 DNS、間諜應用程式檢查和「查看你的公開 IP 位址」，只有在你開啟或輕觸後才會連網。沒有分析、沒有廣告，也不上傳當機資料。回報和記錄只有在你自己分享時才會離開手機。</string>
+    <string name="guide_self_nothing_else_desc_short">其他連網功能只有在你使用時才會運作。沒有分析或廣告。</string>
     <string name="guide_self_traffic">Shelter 使用的數據</string>
     <string name="guide_self_traffic_status">個人：%1$s · 工作：%2$s</string>
     <string name="guide_self_personal">個人資料夾</string>

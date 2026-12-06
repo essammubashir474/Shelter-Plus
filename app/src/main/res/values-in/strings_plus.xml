@@ -623,7 +623,7 @@
     <string name="update_obtainium_get">Buka</string>
     <string name="update_releases">Semua rilis</string>
     <string name="update_releases_desc">Buka halaman rilis di browser Anda</string>
-    <string name="update_privacy">Shelter Plus hanya online untuk ini, hanya ke github.com, dan hanya saat Anda mengetuk \"Periksa\" atau mengaktifkan pemeriksaan harian. Unduhan hanya dipasang jika ditandatangani oleh pengembang yang sama dengan aplikasi yang Anda punya.</string>
+    <string name="update_privacy">Pemeriksaan pembaruan hanya online ke github.com, dan hanya saat Anda mengetuk \"Periksa\" atau mengaktifkan pemeriksaan harian. Unduhan hanya dipasang jika ditandatangani oleh pengembang yang sama dengan aplikasi yang Anda punya.</string>
 
     <!-- Crash report -->
     <string name="crash_title">Shelter Plus berhenti terakhir kali</string>

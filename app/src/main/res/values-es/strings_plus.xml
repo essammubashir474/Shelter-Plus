@@ -643,7 +643,7 @@
     <string name="update_obtainium_get">Abrir</string>
     <string name="update_releases">Todas las versiones</string>
     <string name="update_releases_desc">Abre la página de versiones en tu navegador</string>
-    <string name="update_privacy">Shelter Plus solo se conecta a internet para esto, solo a github.com y solo cuando tocas \"Buscar actualizaciones\" o si activaste la comprobación diaria. Una descarga solo se instala si está firmada por el mismo desarrollador que la app que tienes.</string>
+    <string name="update_privacy">La comprobación de actualizaciones solo se conecta a github.com, y solo cuando tocas \"Buscar actualizaciones\" o si activaste la comprobación diaria. Una descarga solo se instala si está firmada por el mismo desarrollador que la app que tienes.</string>
 
     <!-- Crash report -->
     <string name="crash_title">Shelter Plus se detuvo la última vez</string>

@@ -7,10 +7,12 @@
     <uses-feature android:name="android.software.managed_users" android:required="true"/>
 
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <!-- Only to tell whether a VPN is active (Network settings); Shelter has no internet access -->
+    <!-- To tell whether a VPN is active and which network is in use (Internet and ads) -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Shelter Plus: only for the update check (api.github.com / github.com, when the user asks
-         or switched on the daily check) and the optional ad and tracker filter's DNS lookups -->
+    <!-- Shelter Plus: the update check (api.github.com / github.com, when the user asks or
+         switched on the daily check), the optional ad and tracker filter's DNS lookups and,
+         each only when the user turns it on or taps it: filter list downloads, encrypted DNS,
+         the spy app list and the public-address lookup (README, "Internet access") -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Shelter Plus: the calendar rule reads the work profile's own calendar; the Bluetooth
          rule needs to hear about connected devices. Both are asked for only when used. -->

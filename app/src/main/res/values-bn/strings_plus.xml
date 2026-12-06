@@ -637,7 +637,7 @@
     <string name="update_obtainium_get">খুলুন</string>
     <string name="update_releases">সব রিলিজ</string>
     <string name="update_releases_desc">আপনার ব্রাউজারে রিলিজ পেজ খুলুন</string>
-    <string name="update_privacy">Shelter Plus শুধু এর জন্যই অনলাইনে যায়, শুধু github.com-এ, এবং শুধু যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন বা দৈনিক চেক চালু রেখেছেন। ডাউনলোড করা ফাইল তখনই ইনস্টল হয়, যখন সেটি আপনার কাছে থাকা অ্যাপের ডেভেলপারেরই সাইন করা।</string>
+    <string name="update_privacy">আপডেট পরীক্ষা অনলাইনে যায় শুধু github.com-এ, এবং শুধু যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন বা দৈনিক চেক চালু রেখেছেন। ডাউনলোড করা ফাইল তখনই ইনস্টল হয়, যখন সেটি আপনার কাছে থাকা অ্যাপের ডেভেলপারেরই সাইন করা।</string>
 
     <!-- Crash report -->
     <string name="crash_title">গতবার Shelter Plus বন্ধ হয়ে গিয়েছিল</string>

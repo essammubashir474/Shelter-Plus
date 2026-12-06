@@ -461,9 +461,9 @@
     <string name="guide_self_filter_counts">Diperiksa: %1$d, diblokir: %2$d</string>
     <string name="guide_self_filter_how">Aktif. Shelter memeriksa situs web yang coba dihubungi aplikasi kerja dan memblokir iklan serta pelacak. Shelter memakai server jaringan Anda sendiri, atau Quad9 jika tidak ada</string>
     <string name="guide_self_filter_off">Nonaktif: Shelter tidak melakukan pencarian DNS untuk aplikasi kerja</string>
-    <string name="guide_self_nothing_else">Tidak ada yang lain</string>
-    <string name="guide_self_nothing_else_desc">Tanpa analitik, tanpa iklan, tanpa unggahan laporan error. Laporan dan log hanya keluar dari ponsel saat Anda sendiri membagikannya.</string>
-    <string name="guide_self_nothing_else_desc_short">Tanpa analitik, iklan, unggahan error. Log hanya dikirim oleh Anda.</string>
+    <string name="guide_self_nothing_else">Tidak ada hal lain yang online sendiri</string>
+    <string name="guide_self_nothing_else_desc">Daftar filter tambahan, DNS terenkripsi, cek aplikasi mata-mata, dan \"Lihat alamat internet Anda\" hanya online setelah Anda mengaktifkan atau mengetuknya. Tanpa analitik, tanpa iklan, tanpa unggahan laporan error. Laporan dan log hanya keluar dari ponsel saat Anda sendiri membagikannya.</string>
+    <string name="guide_self_nothing_else_desc_short">Fitur lain hanya online jika Anda pakai. Tanpa analitik atau iklan.</string>
     <string name="guide_self_traffic">Data yang dipakai Shelter</string>
     <string name="guide_self_traffic_status">Pribadi: %1$s · Kerja: %2$s</string>
     <string name="guide_self_personal">Profil pribadi</string>

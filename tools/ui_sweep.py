@@ -42,8 +42,9 @@ SETTINGS_ACTIVITY = "SettingsActivity"
 ACTIVITY_ALIASES = {MAIN_ACTIVITY: (".MainActivity", ".DisguisedLauncher")}
 FOLD_KEY = "plus_fold_pages"  # WorkSettingsFragments.PREF_FOLD ("Fold long pages", default on)
 
-DEFAULT_ADB = "C:/Users/essam/AppData/Local/Android/Sdk/platform-tools/adb.exe"
-DEFAULT_OUT = "E:/Coding Project/Shelter/shots/sweep"
+_SDK = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+DEFAULT_ADB = os.path.join(_SDK, "platform-tools", "adb") if _SDK else "adb"
+DEFAULT_OUT = "shots/sweep"
 
 # Classes in net.typeblog.shelter.ui (tools/baseline_sections.txt), plus the main screen's tabs
 PAGES = [

@@ -643,7 +643,7 @@
     <string name="update_obtainium_get">Abrir</string>
     <string name="update_releases">Todas as versões</string>
     <string name="update_releases_desc">Abrir a página de versões no navegador</string>
-    <string name="update_privacy">O Shelter Plus só fica on-line para isto, só acessa github.com e só quando você toca em \"Procurar atualização\" ou ativou a verificação diária. Um download só é instalado se for assinado pelo mesmo desenvolvedor do app que você tem.</string>
+    <string name="update_privacy">A verificação de atualizações só fica on-line para acessar github.com, e só quando você toca em \"Procurar atualização\" ou ativou a verificação diária. Um download só é instalado se for assinado pelo mesmo desenvolvedor do app que você tem.</string>
 
     <!-- Crash report -->
     <string name="crash_title">O Shelter Plus parou da última vez</string>

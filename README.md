@@ -24,7 +24,7 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
 - **Files**: "Send to work / personal profile" in share menus, sync of work screenshots, screen recordings and chosen folders to the personal profile and of chosen personal folders into the work profile, copying a personal folder (for example an app's backup folder) into the work profile, letting personal apps pick work files, copying all work files out before deleting the profile, a File Shuttle that sets itself up.
 - **With Shizuku**: cloning sideloaded apps, installing APK files and split APK bundles straight into the work profile, granting Shelter the special accesses it needs inside the profile, switching the work keyboard.
 - **Shelter itself**: an optional lock, a disguised icon, protection against uninstalling, export and import of its settings, home screen shortcuts that are checked and put back when the launcher loses them.
-- **The Plus tab** (2.0.0, see the top of [CHANGELOG.md](CHANGELOG.md)):
+- **The Plus tab** (2.0.0, see the section "2.0.0: the Plus tab" in [CHANGELOG.md](CHANGELOG.md)):
   - **Modes**: sets of work apps (and, with Shizuku, personal apps) that switch together, by hand, from a tile or widget, on a schedule, by a rule, by link or NFC tag. A kids mode only the owner can leave.
   - **Focus and screen time**: focus sessions, daily limits per app, bedtime, a calendar mode, a weekly report, a countdown before unfreezing tempting apps.
   - **Untrusted apps**: for apps you have to install but don't trust. Profile-wide and per-app permission switches, "strict start" for new apps, internet only while the app is open, incognito apps that are wiped after use, disposable apps that remove themselves, a tracker scan, removing photo location when sending.
@@ -58,17 +58,19 @@ Internet access
 
 Up to 1.9.1-honor7 Shelter Plus had no internet permission. From 2.0.0 it has one, for two features that are both off until you use them:
 
-- **Updates**: when you tap "Check for an update" (or switch on the daily check), Shelter Plus asks GitHub's API for the latest release of this repository and, if you tap Install, downloads the APK from this repository. It installs only an APK with the same package name, signed with the same key, and a higher version.
-- **The ad and tracker filter**: work apps' name lookups pass through Shelter Plus, which asks the network's own DNS server (or, on Android 10 and later, the system resolver, which respects Private DNS) for the names that are not blocked.
+- **Updates**: when you tap "Check now" on the Updates page (or switch on the daily check), Shelter Plus asks GitHub's API for the latest release of this repository and, if you tap Install, downloads the APK from this repository. It installs only an APK with the same package name, signed with the same key, and a higher version.
+- **The ad and tracker filter**: work apps' name lookups pass through Shelter Plus, which asks the network's own DNS server (or, on Android 10 and later, the system resolver, which respects Private DNS) for the names that are not blocked. If the network names no DNS server, Quad9 (9.9.9.9) is asked instead.
 
 2.1.0 adds four features that go online, each only when you use it:
 
 - **Filter lists**: when you choose extra lists for the ad filter (or switch on their weekly update), Shelter Plus downloads them from their publishers (GitHub for HaGeZi, oisd.nl for OISD).
-- **Encrypted DNS**: when you choose a provider (Quad9, Mullvad, Cloudflare, Google, AdGuard, CleanBrowsing or your own address), the work apps' lookups that the filter lets through are sent to that provider, encrypted.
+- **Encrypted DNS**: when you choose a provider (Quad9, Mullvad, Cloudflare, Google, AdGuard, CleanBrowsing, your NextDNS configuration or your own address), the work apps' lookups that the filter lets through are sent to that provider, encrypted. If the provider cannot be reached they go to the network's own DNS instead, unless you switch on "Never fall back to unencrypted DNS".
 - **Spy app list**: "Check for known spy apps" downloads the public list of spy apps (stalkerware) of the Echap association from GitHub. Nothing about the phone is sent.
-- **Public address**: "See your internet address" asks ifconfig.co (or am.i.mullvad.net) which address and country the work or personal side is seen with.
+- **Public address**: "See your internet address" asks ifconfig.co (or, if that fails, am.i.mullvad.net), once from the work profile and once from the personal side, which address, place and provider each is seen with.
 
-"Report how an app behaves" only opens a prefilled GitHub page in your browser; nothing is sent unless you submit it there.
+An automation app can start these too, but only if you switched on "Let other apps control Shelter".
+
+"Report how an app behaves" sends nothing itself. It opens GitHub's issue form in your browser, either empty (the report is copied for you to paste) or filled in. The filled-in link carries the report (the app and its version, your note, the phone model and Android version) to GitHub as soon as the page opens; it is published only if you submit it there.
 
 Nothing else goes online, there is no analytics or crash upload, and crash reports are only shared if you choose to.
 
@@ -116,7 +118,7 @@ Get the APK from the [Releases](../../releases) page.
 
 To make this easier, the release also has a small helper app, **Shelter Plus Switcher** (`switcher/`). Before you remove the original Shelter it saves the list of your work apps to a file and walks you through the steps; after setting up Shelter Plus, **Plus tab → Apps → Rebuild the work profile from a list** puts the apps back. Data inside the work apps is not carried over: back it up with the apps' own backup first. Only unfrozen work apps can be seen by the helper.
 
-For the same reason, later updates have to come from this repository, not from F-Droid. Shelter Plus can check for them itself (Plus tab → Updates), or use [Obtainium](https://github.com/ImranR98/Obtainium).
+For the same reason, later updates have to come from this repository, not from F-Droid. Shelter Plus can check for them itself (Plus tab → Updates), or use [Obtainium](https://github.com/ImranR98/Obtainium): tap "Add app" there and paste this repository's address, `https://github.com/essammubashir474/Shelter-Plus`.
 
 Updating from an earlier build of this fork (1.9.1-honor1 to honor4) works in place and keeps the work profile. Restart the phone once afterwards: until then Android refuses the lock-related settings.
 
@@ -141,7 +143,7 @@ If Shelter says it cannot reach Shizuku although Shizuku is running, Shizuku was
 
 The Shizuku setting is off by default. Turning it on does two things you should know about:
 
-- Shelter asks Shizuku to run `pm install-existing` for the app and the target profile. That is the only command it runs.
+- To copy an app, Shelter asks Shizuku to run `pm install-existing` for the app and the target profile. Other features that use Shizuku run their own fixed commands, each only when you use that feature: `pm install` sessions (app files), `pm enable` / `pm disable-user`, `ime enable` / `ime set` (work keyboard), `appops set` and `cmd notification allow_listener` (accesses for Shelter itself, fixes for single apps), pausing the work profile, `pm suspend` / `pm unsuspend` (personal apps), `am force-stop`, `am set-standby-bucket` and `cmd deviceidle whitelist` (battery limits).
 - It lifts the `DISALLOW_DEBUGGING_FEATURES` restriction that Android puts on a work profile, because the shell cannot address the profile otherwise. While the setting is on, ADB and Shizuku can reach into the work profile. Turning the setting off restores the restriction.
 
 The original Shelter deliberately stays away from ADB-level privileges. This fork keeps that as the default and only departs from it when you switch the setting on.

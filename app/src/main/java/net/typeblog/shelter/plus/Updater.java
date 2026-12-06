@@ -27,7 +27,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-// Updates from the project's GitHub releases. Shelter Plus goes online only for this, only to
+// Updates from the project's GitHub releases. The update check goes online only to
 // api.github.com and github.com, and only when the user asks (or switched on the daily check).
 // A download is installed only if it is signed with the same key as the running app.
 public final class Updater {

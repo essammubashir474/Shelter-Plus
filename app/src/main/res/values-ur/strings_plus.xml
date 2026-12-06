@@ -603,7 +603,7 @@
     <string name="update_obtainium_get">کھولیں</string>
     <string name="update_releases">تمام ریلیزز</string>
     <string name="update_releases_desc">اپنے براؤزر میں ریلیزز کا صفحہ کھولیں</string>
-    <string name="update_privacy">Shelter Plus صرف اسی کام کے لیے آن لائن جاتا ہے، صرف github.com پر، اور صرف تب جب آپ “اپ ڈیٹ کی جانچ کریں” پر ٹیپ کریں یا روزانہ کی جانچ آن کی ہو۔ ڈاؤن لوڈ صرف تب انسٹال ہوتا ہے جب اس پر اسی ڈویلپر کے دستخط ہوں جس کی ایپ آپ کے پاس ہے۔</string>
+    <string name="update_privacy">اپ ڈیٹ کی جانچ صرف github.com پر آن لائن جاتی ہے، اور صرف تب جب آپ “اپ ڈیٹ کی جانچ کریں” پر ٹیپ کریں یا روزانہ کی جانچ آن کی ہو۔ ڈاؤن لوڈ صرف تب انسٹال ہوتا ہے جب اس پر اسی ڈویلپر کے دستخط ہوں جس کی ایپ آپ کے پاس ہے۔</string>
 
     <!-- Crash report -->
     <string name="crash_title">Shelter Plus پچھلی بار بند ہو گیا تھا</string>

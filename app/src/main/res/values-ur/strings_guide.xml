@@ -471,9 +471,9 @@
     <string name="guide_self_filter">اشتہار اور ٹریکر فلٹر (دفتری پروفائل)</string>
     <string name="guide_self_filter_short">اشتہار اور ٹریکر فلٹر</string>
     <string name="guide_self_filter_off">بند: Shelter دفتری ایپس کے لیے نام کی کوئی تلاش نہیں کرتا</string>
-    <string name="guide_self_nothing_else">اور کچھ نہیں</string>
-    <string name="guide_self_nothing_else_desc">نہ اینالیٹکس، نہ اشتہارات، نہ کریش اپ لوڈز۔ رپورٹس اور لاگز فون سے صرف تب باہر جاتے ہیں جب آپ خود انہیں شیئر کریں۔</string>
-    <string name="guide_self_nothing_else_desc_short">اینالیٹکس، اشتہار یا کریش اپ لوڈ نہیں۔ لاگز صرف وہاں جہاں آپ بھیجیں۔</string>
+    <string name="guide_self_nothing_else">خود بخود اور کچھ نہیں</string>
+    <string name="guide_self_nothing_else_desc">اضافی فلٹر فہرستیں، خفیہ شدہ DNS، جاسوسی ایپس کی جانچ اور “اپنا انٹرنیٹ ایڈریس دیکھیں” صرف تب آن لائن جاتے ہیں جب آپ انہیں آن کریں یا ان پر ٹیپ کریں۔ نہ اینالیٹکس، نہ اشتہارات، نہ کریش اپ لوڈز۔ رپورٹس اور لاگز فون سے صرف تب باہر جاتے ہیں جب آپ خود انہیں شیئر کریں۔</string>
+    <string name="guide_self_nothing_else_desc_short">باقی آن لائن فیچرز آپ چلائیں تبھی چلتے ہیں۔ اینالیٹکس یا اشتہار نہیں۔</string>
     <string name="guide_self_traffic">استعمال شدہ ڈیٹا</string>
     <string name="guide_self_personal">ذاتی پروفائل</string>
     <string name="guide_self_work">دفتری پروفائل</string>

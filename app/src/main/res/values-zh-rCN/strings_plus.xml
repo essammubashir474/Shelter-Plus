@@ -623,7 +623,7 @@
     <string name="update_obtainium_get">打开</string>
     <string name="update_releases">所有版本</string>
     <string name="update_releases_desc">在浏览器中打开发布页面</string>
-    <string name="update_privacy">Shelter Plus 只会为此联网，只连接 github.com，并且只在你点按「检查更新」或开启了每日检查时才联网。只有与你现有应用由同一开发者签名的下载文件才会被安装。</string>
+    <string name="update_privacy">更新检查只会连接 github.com，并且只在你点按「检查更新」或开启了每日检查时才联网。只有与你现有应用由同一开发者签名的下载文件才会被安装。</string>
 
     <!-- Crash report -->
     <string name="crash_title">Shelter Plus 上次意外停止了</string>

@@ -603,7 +603,7 @@
     <string name="update_obtainium_get">खोलें</string>
     <string name="update_releases">सभी रिलीज़</string>
     <string name="update_releases_desc">अपने ब्राउज़र में रिलीज़ पेज खोलें</string>
-    <string name="update_privacy">Shelter Plus सिर्फ़ इसी के लिए ऑनलाइन जाता है, सिर्फ़ github.com पर, और सिर्फ़ तब जब आप “अपडेट देखें” पर टैप करें या आपने रोज़ की जांच चालू की हो। कोई डाउनलोड तभी इंस्टॉल होता है जब उस पर उसी डेवलपर का साइन हो, जिसका आपके मौजूदा ऐप पर है।</string>
+    <string name="update_privacy">अपडेट जांच सिर्फ़ github.com पर ऑनलाइन जाती है, और सिर्फ़ तब जब आप “अपडेट देखें” पर टैप करें या आपने रोज़ की जांच चालू की हो। कोई डाउनलोड तभी इंस्टॉल होता है जब उस पर उसी डेवलपर का साइन हो, जिसका आपके मौजूदा ऐप पर है।</string>
 
     <!-- Crash report -->
     <string name="crash_title">पिछली बार Shelter Plus बंद हो गया था</string>

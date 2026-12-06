@@ -619,7 +619,7 @@
     <string name="update_obtainium_get">فتح</string>
     <string name="update_releases">كل الإصدارات</string>
     <string name="update_releases_desc">فتح صفحة الإصدارات في متصفحك</string>
-    <string name="update_privacy">لا يتصل Shelter Plus بالإنترنت إلا لهذا الغرض، وفقط بموقع github.com، وفقط عندما تنقر «البحث» أو إذا شغّلت البحث اليومي. لا يُثبَّت أي ملف إلا إذا كان موقَّعًا من المطوّر نفسه الذي وقّع التطبيق الموجود لديك.</string>
+    <string name="update_privacy">لا يتصل البحث عن التحديثات بالإنترنت إلا بموقع github.com، وفقط عندما تنقر «البحث» أو إذا شغّلت البحث اليومي. لا يُثبَّت أي ملف إلا إذا كان موقَّعًا من المطوّر نفسه الذي وقّع التطبيق الموجود لديك.</string>
 
     <!-- Crash report -->
     <string name="crash_title">توقف Shelter Plus في المرة السابقة</string>

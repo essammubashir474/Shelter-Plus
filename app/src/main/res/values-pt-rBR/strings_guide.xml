@@ -499,9 +499,9 @@
     <string name="guide_self_filter_counts">Verificadas: %1$d, bloqueadas: %2$d</string>
     <string name="guide_self_filter_how">Ativado. O Shelter verifica quais sites os apps de trabalho tentam acessar e bloqueia anúncios e rastreadores. Ele usa o servidor da sua própria rede, ou o Quad9 se não houver um</string>
     <string name="guide_self_filter_off">Desativado: o Shelter não faz consultas para os apps de trabalho</string>
-    <string name="guide_self_nothing_else">Nada mais</string>
-    <string name="guide_self_nothing_else_desc">Sem análises, sem anúncios, sem envio de relatórios de falha. Relatórios e registros só saem do celular quando você mesmo os compartilha.</string>
-    <string name="guide_self_nothing_else_desc_short">Sem análises, anúncios ou envio de falhas. Registros, só você envia.</string>
+    <string name="guide_self_nothing_else">Nada mais por conta própria</string>
+    <string name="guide_self_nothing_else_desc">As listas de filtro extras, o DNS criptografado, a verificação de apps espiões e \"Ver seu endereço de internet\" só ficam on-line depois que você os ativa ou toca neles. Sem análises, sem anúncios, sem envio de relatórios de falha. Relatórios e registros só saem do celular quando você mesmo os compartilha.</string>
+    <string name="guide_self_nothing_else_desc_short">Outros recursos on-line, só se você usar. Sem análises ou anúncios.</string>
     <string name="guide_self_traffic">Dados que o Shelter usou</string>
     <string name="guide_self_traffic_status">Pessoal: %1$s · Trabalho: %2$s</string>
     <string name="guide_self_personal">Perfil pessoal</string>

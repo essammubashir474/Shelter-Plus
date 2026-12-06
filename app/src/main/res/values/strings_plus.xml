@@ -643,7 +643,7 @@
     <string name="update_obtainium_get">Open</string>
     <string name="update_releases">All releases</string>
     <string name="update_releases_desc">Open the releases page in your browser</string>
-    <string name="update_privacy">Shelter Plus goes online only for this, only to github.com, and only when you tap \"Check\" or switched on the daily check. A download is installed only if it is signed by the same developer as the app you have.</string>
+    <string name="update_privacy">The update check goes online only to github.com, and only when you tap \"Check\" or switched on the daily check. A download is installed only if it is signed by the same developer as the app you have.</string>
 
     <!-- Crash report -->
     <string name="crash_title">Shelter Plus stopped last time</string>

@@ -548,9 +548,9 @@
     <string name="guide_self_filter">فلتر الإعلانات والمتتبِّعات (الملف الشخصي للعمل)</string>
     <string name="guide_self_filter_short">فلتر الإعلانات والمتتبِّعات</string>
     <string name="guide_self_filter_off">متوقف: لا يجري Shelter أي عمليات بحث لتطبيقات العمل</string>
-    <string name="guide_self_nothing_else">لا شيء آخر</string>
-    <string name="guide_self_nothing_else_desc">لا تحليلات، ولا إعلانات، ولا رفع لتقارير الأعطال. التقارير والسجلات لا تغادر الهاتف إلا عندما تشاركها بنفسك.</string>
-    <string name="guide_self_nothing_else_desc_short">لا تحليلات ولا إعلانات ولا رفع للأعطال. السجلات تذهب فقط حيث ترسلها.</string>
+    <string name="guide_self_nothing_else">لا شيء آخر من تلقاء نفسه</string>
+    <string name="guide_self_nothing_else_desc">قوائم الفلتر الإضافية، وDNS المشفّر، والبحث عن تطبيقات التجسس، و«عرض عنوانك على الإنترنت» لا تتصل بالإنترنت إلا بعد أن تشغّلها أو تنقر عليها. لا تحليلات، ولا إعلانات، ولا رفع لتقارير الأعطال. التقارير والسجلات لا تغادر الهاتف إلا عندما تشاركها بنفسك.</string>
+    <string name="guide_self_nothing_else_desc_short">ميزات الإنترنت الأخرى تعمل فقط إن استخدمتها. لا تحليلات ولا إعلانات.</string>
     <string name="guide_self_traffic">البيانات التي استخدمها Shelter</string>
     <string name="guide_self_personal">الملف الشخصي</string>
     <string name="guide_self_work">الملف الشخصي للعمل</string>

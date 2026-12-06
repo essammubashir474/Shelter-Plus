@@ -605,7 +605,7 @@
     <string name="update_obtainium_get">Aç</string>
     <string name="update_releases">Tüm sürümler</string>
     <string name="update_releases_desc">Sürümler sayfasını tarayıcınızda açar</string>
-    <string name="update_privacy">Shelter Plus yalnızca bunun için, yalnızca github.com adresine ve yalnızca \"Güncellemeleri denetle\" seçeneğine dokunduğunuzda ya da günlük denetimi açtıysanız internete bağlanır. İndirilen bir dosya yalnızca sizdeki uygulamayla aynı geliştirici tarafından imzalanmışsa yüklenir.</string>
+    <string name="update_privacy">Güncelleme denetimi yalnızca github.com adresine ve yalnızca \"Güncellemeleri denetle\" seçeneğine dokunduğunuzda ya da günlük denetimi açtıysanız internete bağlanır. İndirilen bir dosya yalnızca sizdeki uygulamayla aynı geliştirici tarafından imzalanmışsa yüklenir.</string>
 
     <!-- Crash report -->
     <string name="crash_title">Shelter Plus geçen sefer durdu</string>

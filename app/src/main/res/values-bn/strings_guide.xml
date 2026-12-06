@@ -481,9 +481,9 @@
     <string name="guide_self_filter_counts">পরীক্ষা: %1$d, ব্লক: %2$d</string>
     <string name="guide_self_filter_how">চালু। অফিস অ্যাপ কোন কোন ওয়েবসাইটে যেতে চায়, Shelter তা পরীক্ষা করে আর বিজ্ঞাপন ও ট্র্যাকার ব্লক করে। এটি আপনার নেটওয়ার্কের নিজের সার্ভার ব্যবহার করে, না থাকলে Quad9</string>
     <string name="guide_self_filter_off">বন্ধ: Shelter অফিস অ্যাপের জন্য কোনো লুকআপ করে না</string>
-    <string name="guide_self_nothing_else">আর কিছু না</string>
-    <string name="guide_self_nothing_else_desc">কোনো অ্যানালিটিক্স নেই, বিজ্ঞাপন নেই, ক্র্যাশ আপলোড নেই। রিপোর্ট ও লগ শুধু তখনই ফোনের বাইরে যায়, যখন আপনি নিজে শেয়ার করেন।</string>
-    <string name="guide_self_nothing_else_desc_short">অ্যানালিটিক্স, বিজ্ঞাপন বা ক্র্যাশ আপলোড নেই। লগ শুধু আপনার পাঠানো জায়গায় যায়।</string>
+    <string name="guide_self_nothing_else">নিজে থেকে আর কিছু না</string>
+    <string name="guide_self_nothing_else_desc">বাড়তি ফিল্টার তালিকা, এনক্রিপ্ট করা DNS, স্পাই অ্যাপ পরীক্ষা ও “আপনার ইন্টারনেট ঠিকানা দেখুন” শুধু তখনই অনলাইনে যায়, যখন আপনি এগুলো চালু করেন বা এগুলোতে ট্যাপ করেন। কোনো অ্যানালিটিক্স নেই, বিজ্ঞাপন নেই, ক্র্যাশ আপলোড নেই। রিপোর্ট ও লগ শুধু তখনই ফোনের বাইরে যায়, যখন আপনি নিজে শেয়ার করেন।</string>
+    <string name="guide_self_nothing_else_desc_short">অন্য অনলাইন ফিচার শুধু আপনি চালালে চলে। অ্যানালিটিক্স বা বিজ্ঞাপন নেই।</string>
     <string name="guide_self_traffic">Shelter যত ডেটা ব্যবহার করেছে</string>
     <string name="guide_self_traffic_status">ব্যক্তিগত: %1$s · অফিস: %2$s</string>
     <string name="guide_self_personal">ব্যক্তিগত প্রোফাইল</string>

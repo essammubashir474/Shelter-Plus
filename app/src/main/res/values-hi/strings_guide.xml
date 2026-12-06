@@ -471,9 +471,9 @@
     <string name="guide_self_filter">विज्ञापन और ट्रैकर फ़िल्टर (वर्क प्रोफ़ाइल)</string>
     <string name="guide_self_filter_short">विज्ञापन और ट्रैकर फ़िल्टर</string>
     <string name="guide_self_filter_off">बंद: Shelter वर्क ऐप के लिए कोई लुकअप नहीं करता</string>
-    <string name="guide_self_nothing_else">और कुछ नहीं</string>
-    <string name="guide_self_nothing_else_desc">कोई एनालिटिक्स नहीं, कोई विज्ञापन नहीं, कोई क्रैश अपलोड नहीं। रिपोर्ट और लॉग फ़ोन से तभी बाहर जाते हैं, जब आप खुद उन्हें शेयर करें।</string>
-    <string name="guide_self_nothing_else_desc_short">एनालिटिक्स, विज्ञापन, क्रैश अपलोड कुछ नहीं। लॉग सिर्फ़ आप भेजते हैं।</string>
+    <string name="guide_self_nothing_else">और कुछ अपने-आप नहीं</string>
+    <string name="guide_self_nothing_else_desc">अतिरिक्त फ़िल्टर सूचियां, एन्क्रिप्टेड DNS, जासूसी ऐप की जांच और “अपना इंटरनेट पता देखें” तभी ऑनलाइन जाते हैं, जब आप उन्हें चालू करें या उन पर टैप करें। कोई एनालिटिक्स नहीं, कोई विज्ञापन नहीं, कोई क्रैश अपलोड नहीं। रिपोर्ट और लॉग फ़ोन से तभी बाहर जाते हैं, जब आप खुद उन्हें शेयर करें।</string>
+    <string name="guide_self_nothing_else_desc_short">बाकी ऑनलाइन फ़ीचर तभी चलते हैं जब आप चलाएं। न एनालिटिक्स, न विज्ञापन।</string>
     <string name="guide_self_traffic">Shelter का डेटा इस्तेमाल</string>
     <string name="guide_self_personal">निजी प्रोफ़ाइल</string>
     <string name="guide_self_work">वर्क प्रोफ़ाइल</string>
