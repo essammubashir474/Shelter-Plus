@@ -35,12 +35,12 @@ public class WidgetData {
         return new File(new File(context.getFilesDir(), ICON_DIR), pkg + ".png");
     }
 
-    // Remember the apps the user installed in the work profile
+    // Remember the apps the user put into the work profile (the ones the Plus tab counts)
     public static void saveApps(Context context, List<ApplicationInfoWrapper> apps) {
         try {
             JSONArray array = new JSONArray();
             for (ApplicationInfoWrapper app : apps) {
-                if (app.isSystem() || array.length() >= MAX_APPS) continue;
+                if (!net.typeblog.shelter.plus.Plus.isAdded(app) || array.length() >= MAX_APPS) continue;
                 JSONObject item = new JSONObject();
                 item.put("p", app.getPackageName());
                 item.put("l", app.getLabel());

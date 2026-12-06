@@ -168,6 +168,16 @@ public final class Plus {
         return PROFILE_INFRA.contains(pkg);
     }
 
+    // The rule of addedApps() for an entry of the work profile's app list as the personal side
+    // gets it (the Work tab). What Shelter remembers of that list for the widget and the work
+    // folders uses it, so they show the apps the Plus tab counts: also an app that came with
+    // the phone, was updated and is in the work profile (Chrome, Gmail, YouTube).
+    public static boolean isAdded(net.typeblog.shelter.util.ApplicationInfoWrapper app) {
+        String pkg = app.getPackageName();
+        if (CRITICAL.contains(pkg) || PROFILE_INFRA.contains(pkg)) return false;
+        return !app.isSystem() || (app.isUpdatedSystem() && app.isInstalled());
+    }
+
     // Freezing these breaks every other app silently; Plus features never offer them
     private static final Set<String> CRITICAL = new HashSet<>(java.util.Arrays.asList(
             "com.google.android.gms", "com.google.android.gsf", "com.google.android.webview",

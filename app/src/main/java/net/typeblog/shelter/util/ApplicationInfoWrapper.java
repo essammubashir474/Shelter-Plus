@@ -128,6 +128,12 @@ public class ApplicationInfoWrapper implements Parcelable {
         return (mFlags & ApplicationInfo.FLAG_SYSTEM) != 0;
     }
 
+    // A system app that got an update (Chrome, Gmail, YouTube). Part of the flags, which
+    // already travel between the profiles.
+    public boolean isUpdatedSystem() {
+        return (mFlags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
+    }
+
     @Override
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeString(mPackageName);

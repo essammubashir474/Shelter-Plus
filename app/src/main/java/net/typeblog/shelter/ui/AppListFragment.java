@@ -1155,7 +1155,8 @@ public class AppListFragment extends BaseFragment {
             net.typeblog.shelter.util.WidgetData.saveApps(appContext, apps);
             int requested = 0;
             for (final ApplicationInfoWrapper app : apps) {
-                if (app.isSystem() || net.typeblog.shelter.util.WidgetData.hasIcon(appContext, app.getPackageName())) continue;
+                if (!net.typeblog.shelter.plus.Plus.isAdded(app)
+                        || net.typeblog.shelter.util.WidgetData.hasIcon(appContext, app.getPackageName())) continue;
                 if (++requested > 48) break;
                 mService.loadIcon(app, new ILoadIconCallback.Stub() {
                     @Override
