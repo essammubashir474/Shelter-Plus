@@ -46,9 +46,9 @@
    "text": "Shelter: there is no group with that name."
   },
   "api_not_allowed": {
-   "hash": "4e01396f8e46f29e",
+   "hash": "cd2e6cb25d9dbe44",
    "kind": "string",
-   "text": "Shelter: control by other apps is switched off (Plus tab, Auto Freeze and rules, Other apps)."
+   "text": "Shelter: control by other apps is off (Auto Freeze and rules)."
   },
   "api_screenshot_sync_off": {
    "hash": "3699b300cde56eb1",
@@ -1091,9 +1091,9 @@
    "text": "Automatic freezing of this app"
   },
   "manage_rule_default": {
-   "hash": "feee4ac07551ac63",
+   "hash": "5a9b4f52f5a6b83e",
    "kind": "string",
-   "text": "Follows the Automation settings"
+   "text": "Follows the settings under Auto Freeze and rules"
   },
   "manage_rule_minutes": {
    "hash": "31e6632230fc7b25",
@@ -6787,14 +6787,14 @@
    "text": "Freeze every work app that shows in the app drawer now? They disappear from the app drawer until you unfreeze them in Shelter. Auto Freeze can do this every time you leave an app."
   },
   "exposure_leak_apps_ok": {
-   "hash": "dc34bbc26c867537",
+   "hash": "e62e475e42e0bc51",
    "kind": "string",
-   "text": "Every work app is frozen, so none shows in the app drawer or in search"
+   "text": "Every work app you added is frozen, so none of them shows in the app drawer or in search. Apps that came with the work profile, such as Contacts or Files, may still show."
   },
   "exposure_leak_apps_ok_short": {
-   "hash": "495190c6fb40ea43",
+   "hash": "fe68ba152f13f666",
    "kind": "string",
-   "text": "Every work app is frozen, so none shows in the app drawer"
+   "text": "Every work app you added is frozen. Contacts or Files may still show"
   },
   "exposure_leak_callerid": {
    "hash": "f7ca98392ea71646",
