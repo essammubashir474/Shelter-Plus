@@ -336,7 +336,7 @@
     <string name="life_assisted_on">O espaço assistido está ativado</string>
     <string name="life_assisted_on_desc">Sem fontes desconhecidas, sem compartilhamento de tela dos apps de trabalho. Toque para desativar.</string>
     <string name="life_assisted_repair">Ativar os bloqueios dele de novo</string>
-    <string name="life_assisted_repair_desc">Alguns foram desativados depois, por exemplo na página Segurança</string>
+    <string name="life_assisted_repair_desc">Alguns foram desativados depois, por exemplo na página Bloqueio e segurança</string>
     <string name="life_assisted_off">Desativar o espaço assistido</string>
     <string name="life_assisted_off_confirm">Permitir de novo fontes desconhecidas e capturas de tela no perfil de trabalho? Os bloqueios que estavam ativados antes do espaço assistido, ou que o kit da equipe pede, continuam ativados.</string>
     <string name="life_assisted_desc">Golpistas pedem que as pessoas compartilhem a tela ou instalem um app por um link enquanto abrem o banco. Com os apps de banco no perfil de trabalho e estes bloqueios ativados, o compartilhamento de tela não mostra nada deles, e apps vindos de links não podem ser instalados ao lado deles. Instalações e atualizações pela Play Store continuam permitidas, então os apps de banco continuam funcionando.</string>
@@ -366,7 +366,7 @@
         <item quantity="other">%1$d apps salvos</item>
     </plurals>
     <string name="life_room_files">Copiar arquivos e remover o perfil de trabalho</string>
-    <string name="life_room_files_desc">Na página Segurança: Resgatar arquivos e depois Excluir perfil de trabalho. Os dados dos apps se perdem; antes, exporte o que os apps permitirem. Configurações do Shelter: aba Ferramentas, Exportar.</string>
+    <string name="life_room_files_desc">Na página Bloqueio e segurança: \"Copiar todos os arquivos de trabalho para o meu armazenamento pessoal\" e depois \"Excluir o perfil de trabalho\". Os dados dos apps se perdem; antes, exporte o que os apps permitirem. Configurações do Shelter: \"Exportar as configurações do Shelter\", em Visão geral, backup e ajuda.</string>
     <string name="life_room_private">Ou use o Espaço privado</string>
     <string name="life_room_private_desc">Android 15 e mais recentes: um segundo espaço que fica ao lado do perfil do seu empregador</string>
     <string name="life_room_private_text">A partir do Android 15, Configurações, Segurança e privacidade, Espaço privado dá a você um segundo espaço bloqueado que pode existir junto com o perfil de trabalho do seu empregador. Ele tem os próprios apps e a própria conta do Google, e pode ser bloqueado e escondido. O Shelter não o gerencia, mas os apps da lista que você salvou podem ser instalados lá de novo.\n\nNem todo fabricante oferece o Espaço privado ainda.</string>

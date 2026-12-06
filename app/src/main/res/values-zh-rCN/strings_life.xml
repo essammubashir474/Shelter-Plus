@@ -334,7 +334,7 @@
         <item quantity="other">已保存 %1$d 个应用</item>
     </plurals>
     <string name="life_room_files">复制文件，移除工作资料</string>
-    <string name="life_room_files_desc">在「锁定与安全」页面：先把工作文件复制出来，再「删除工作资料」。应用数据会丢失；请先导出应用允许导出的内容。Shelter 的设置：「工具」标签页 →「导出」。</string>
+    <string name="life_room_files_desc">在「锁定与安全」页面：先「把所有工作文件复制到我的个人存储空间」，再「删除工作资料」。应用数据会丢失；请先导出应用允许导出的内容。Shelter 的设置：「概览、备份与帮助」→「导出 Shelter 的设置」。</string>
     <string name="life_room_private">或者使用私密空间</string>
     <string name="life_room_private_desc">Android 15 及更高版本：可与公司的工作资料共存的第二个空间</string>
     <string name="life_room_private_text">从 Android 15 开始，设置 → 安全和隐私 → 私密空间 可以给你第二个上锁的空间，它能和公司的工作资料同时存在。它有自己的应用和 Google 账号，可以锁定和隐藏。Shelter 不管理它，但你保存的列表中的应用可以重新安装到那里。\n\n并非所有手机厂商都已提供私密空间。</string>

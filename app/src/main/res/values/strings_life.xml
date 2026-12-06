@@ -324,7 +324,7 @@
     <string name="life_assisted_on">Assisted space is on</string>
     <string name="life_assisted_on_desc">No unknown sources, no screen sharing of work apps. Tap to turn off.</string>
     <string name="life_assisted_repair">Switch its locks on again</string>
-    <string name="life_assisted_repair_desc">Some of them were switched off since, for example on the Security page</string>
+    <string name="life_assisted_repair_desc">Some of them were switched off since, for example on the Lock and security page</string>
     <string name="life_assisted_off">Turn off assisted space</string>
     <string name="life_assisted_off_confirm">Allow unknown sources and screenshots in the work profile again? Locks that were on before the assisted space, or that the team kit asks for, stay on.</string>
     <string name="life_assisted_desc">Scammers ask people to share their screen, or to install an app from a link, while they open the bank. With the banking apps in the work profile and these locks on, screen sharing shows nothing of them and apps from links cannot be installed next to them. Installs and updates from the Play Store stay allowed, so the banking apps keep working.</string>
@@ -354,7 +354,7 @@
         <item quantity="other">%1$d apps saved</item>
     </plurals>
     <string name="life_room_files">Copy files, remove work profile</string>
-    <string name="life_room_files_desc">On the Security page: Rescue files, then Delete work profile. App data is lost; export what the apps let you first. Shelter\'s settings: Tools tab, Export.</string>
+    <string name="life_room_files_desc">On the Lock and security page: \"Copy all work files to my personal storage\", then \"Delete the work profile\". App data is lost; export what the apps let you first. Shelter\'s settings: \"Export Shelter\'s settings\" under Overview, backup and help.</string>
     <string name="life_room_private">Or use Private Space</string>
     <string name="life_room_private_desc">Android 15 and later: a second space that lives next to your employer\'s profile</string>
     <string name="life_room_private_text">From Android 15, Settings, Security and privacy, Private space gives you a second, locked space that can exist together with your employer\'s work profile. It has its own apps and its own Google account, and it can be locked and hidden. Shelter does not manage it, but the apps on the list you saved can be installed there again.\n\nNot every phone maker offers Private Space yet.</string>

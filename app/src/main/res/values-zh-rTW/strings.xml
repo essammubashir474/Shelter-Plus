@@ -405,7 +405,7 @@
     </plurals>
     <string name="automation_timing_hint">在某些手機上，當手機閒置時，Android 會將這些操作延後幾分鐘執行。「螢幕關閉後凍結」會在工作資料夾中顯示一則靜音的 Shelter 通知，正是靠它才能察覺螢幕狀態。</string>
     <string name="automation_notification_title">自動凍結已開啟</string>
-    <string name="automation_notification_desc">Shelter 正依照「自動化」中的設定，留意螢幕關閉或離開工作應用程式。</string>
+    <string name="automation_notification_desc">Shelter 正依照「自動凍結與規則」中的設定，留意螢幕關閉或離開工作應用程式。</string>
     <string name="automation_category_api">其他應用程式</string>
     <string name="automation_api">允許其他應用程式控制 Shelter</string>
     <string name="automation_api_desc">開啟後，MacroDroid、Tasker 等應用程式就能凍結、解凍、啟動和鎖定。預設關閉：開啟期間，手機上的任何應用程式都能傳送這些要求。</string>
@@ -413,7 +413,7 @@
     <string name="automation_api_help_desc">每個動作，以及需要填寫的內容</string>
     <string name="automation_api_copy">複製</string>
     <string name="automation_api_text">傳送一個目標為「Activity」的 Intent，套件 net.typeblog.shelter，類別 net.typeblog.shelter.ui.ApiActivity，動作為以下其中之一：\n\nnet.typeblog.shelter.api.FREEZE_ALL\n（「自動凍結」清單）\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n（你在工作資料夾中安裝的所有應用程式，目前使用中的鍵盤除外）\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra「package」（文字）：應用程式的套件名稱。UNFREEZE_APP 也可接收「minutes」（整數），在這段時間後再次凍結該應用程式。\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra「group」（文字）：群組名稱。\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter：其他應用程式的控制已關閉（設定 > 自動化）。</string>
+    <string name="api_not_allowed">Shelter：其他應用程式的控制已關閉（「Plus」分頁 &gt;「自動凍結與規則」&gt;「其他應用程式」）。</string>
     <string name="api_no_such_group">Shelter：沒有這個名稱的群組。</string>
     <string name="api_screenshot_sync_on">螢幕截圖同步已開啟</string>
     <string name="api_screenshot_sync_off">螢幕截圖同步已關閉</string>
@@ -658,7 +658,7 @@
     <string name="vpn_helper_always_on_done">「%s」現在是工作資料夾的永久連線 VPN。</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">Shelter 還沒有工作資料夾。請先開啟 Shelter 完成設定。</string>
-    <string name="plugin_enable_question">其他應用程式目前還不能控制 Shelter。要允許嗎？之後可以在 Shelter 的「設定 > 自動化」中再次關閉。</string>
+    <string name="plugin_enable_question">其他應用程式目前還不能控制 Shelter。要允許嗎？之後可以在 Shelter 中再次關閉：「Plus」分頁 &gt;「自動凍結與規則」&gt;「其他應用程式」。</string>
     <string name="plugin_enable_yes">允許</string>
     <string name="plugin_overlay_needed">為了在 Shelter 不在螢幕上時也能執行動作，Shelter 需要「顯示在其他應用程式上層」權限。沒有它，Android 不允許應用程式在背景存取自己的工作資料夾。</string>
     <string name="plugin_continue_anyway">略過</string>

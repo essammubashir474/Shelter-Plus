@@ -377,7 +377,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     </plurals>
     <string name="automation_timing_hint">Bazı telefonlarda Android, telefon boştayken bunları birkaç dakika geç çalıştırır. \"Ekran kapandıktan sonra dondur\" seçeneği iş profilinde sessiz bir Shelter bildirimi gösterir; ekranı fark etmesini sağlayan budur.</string>
     <string name="automation_notification_title">Otomatik dondurma açık</string>
-    <string name="automation_notification_desc">Shelter, Otomasyon altında ayarlandığı gibi ekranın kapanmasını veya bir iş uygulamasından çıkılmasını izliyor.</string>
+    <string name="automation_notification_desc">Shelter, \"Dondurma ve kurallar\" altında ayarlandığı gibi ekranın kapanmasını veya bir iş uygulamasından çıkılmasını izliyor.</string>
     <string name="automation_category_api">Diğer uygulamalar</string>
     <string name="automation_api">Diğer uygulamalar Shelter\'ı kontrol edebilsin</string>
     <string name="automation_api_desc">MacroDroid, Tasker ve benzeri uygulamalar böylece dondurabilir, aktifleştirebilir, açabilir ve kilitleyebilir. Varsayılan olarak kapalıdır: açıkken telefondaki her uygulama bu istekleri gönderebilir.</string>
@@ -385,7 +385,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="automation_api_help_desc">Her işlem ve onun için ne doldurulacağı</string>
     <string name="automation_api_copy">Kopyala</string>
     <string name="automation_api_text">\"Activity\" hedefli bir intent\'i net.typeblog.shelter paketine, net.typeblog.shelter.ui.ApiActivity sınıfına, şu işlemlerden biriyle gönderin:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(Otomatik Dondur listesi)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(kullanımdaki klavye hariç, iş profiline yüklediğiniz tüm uygulamalar)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (metin): uygulamanın paket adı. UNFREEZE_APP ayrıca, o süre sonunda uygulamayı yeniden dondurmak için \"minutes\" (tam sayı) alır.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (metin): grubun adı.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: diğer uygulamaların kontrolü kapalı (Ayarlar, Otomasyon).</string>
+    <string name="api_not_allowed">Shelter: diğer uygulamaların kontrolü kapalı (Plus sekmesi, Dondurma ve kurallar, Diğer uygulamalar).</string>
     <string name="api_no_such_group">Shelter: bu adda bir grup yok.</string>
     <string name="api_screenshot_sync_on">Ekran görüntüsü eşitleme açık</string>
     <string name="api_screenshot_sync_off">Ekran görüntüsü eşitleme kapalı</string>
@@ -600,7 +600,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="vpn_helper_always_on_done">\"%s\" artık iş profilinin her zaman açık VPN\'i.</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">Shelter\'ın henüz bir iş profili yok. Önce Shelter\'ı açıp kurun.</string>
-    <string name="plugin_enable_question">Diğer uygulamaların henüz Shelter\'ı kontrol etmesine izin verilmiyor. İzin verilsin mi? Bunu Shelter\'da Ayarlar, Otomasyon altından yeniden kapatabilirsiniz.</string>
+    <string name="plugin_enable_question">Diğer uygulamaların henüz Shelter\'ı kontrol etmesine izin verilmiyor. İzin verilsin mi? Bunu Shelter\'da yeniden kapatabilirsiniz: Plus sekmesi, Dondurma ve kurallar, Diğer uygulamalar.</string>
     <string name="plugin_enable_yes">İzin ver</string>
     <string name="plugin_overlay_needed">Ekranda değilken işlem yapabilmesi için Shelter\'ın \"Diğer uygulamaların üzerinde göster\" iznine ihtiyacı var. Android, bu izin olmadan bir uygulamanın arka plandan iş profiline ulaşmasına izin vermez.</string>
     <string name="plugin_continue_anyway">Atla</string>

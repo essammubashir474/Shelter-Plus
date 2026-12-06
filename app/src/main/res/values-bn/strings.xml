@@ -418,7 +418,7 @@
     </plurals>
     <string name="automation_timing_hint">কিছু ফোনে ফোন অলস থাকলে Android এগুলো কয়েক মিনিট দেরিতে চালায়। “স্ক্রিন বন্ধের পর ফ্রিজ” অফিস প্রোফাইলের ভেতরে Shelter-এর একটি নীরব বিজ্ঞপ্তি দেখায়, এর মাধ্যমেই Shelter স্ক্রিন বন্ধ হওয়া টের পায়।</string>
     <string name="automation_notification_title">স্বয়ংক্রিয় ফ্রিজ চালু আছে</string>
-    <string name="automation_notification_desc">অটোমেশনে যেমন সেট করা আছে, সেই অনুযায়ী Shelter স্ক্রিন বন্ধ হওয়া বা কোনো অফিস অ্যাপ ছেড়ে যাওয়ার দিকে নজর রাখছে।</string>
+    <string name="automation_notification_desc">“অটো ফ্রিজ ও নিয়ম”-এ যেমন সেট করা আছে, সেই অনুযায়ী Shelter স্ক্রিন বন্ধ হওয়া বা কোনো অফিস অ্যাপ ছেড়ে যাওয়ার দিকে নজর রাখছে।</string>
     <string name="automation_category_api">অন্য অ্যাপ</string>
     <string name="automation_api">অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন</string>
     <string name="automation_api_desc">তখন MacroDroid, Tasker ও এমন অ্যাপ ফ্রিজ, আনফ্রিজ, খোলা ও লক করতে পারবে। ডিফল্টভাবে বন্ধ: চালু থাকলে ফোনের যেকোনো অ্যাপ এই অনুরোধ পাঠাতে পারে।</string>
@@ -426,7 +426,7 @@
     <string name="automation_api_help_desc">প্রতিটি কাজ, আর তার জন্য কী লিখতে হবে</string>
     <string name="automation_api_copy">কপি করুন</string>
     <string name="automation_api_text">একটি intent পাঠান, টার্গেট \"Activity\", প্যাকেজ net.typeblog.shelter, ক্লাস net.typeblog.shelter.ui.ApiActivity, আর এই action-গুলোর একটি:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(অটো ফ্রিজ তালিকা)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(অফিস প্রোফাইলে আপনার ইনস্টল করা প্রতিটি অ্যাপ, এখন ব্যবহৃত কীবোর্ড ছাড়া)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (টেক্সট): অ্যাপের প্যাকেজের নাম। UNFREEZE_APP \"minutes\" (পূর্ণ সংখ্যা)-ও নেয়, যাতে ততক্ষণ পরে অ্যাপটি আবার ফ্রিজ হয়।\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (টেক্সট): গ্রুপের নাম।\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: অন্য অ্যাপ থেকে নিয়ন্ত্রণ বন্ধ আছে (সেটিংস, অটোমেশন)।</string>
+    <string name="api_not_allowed">Shelter: অন্য অ্যাপ থেকে নিয়ন্ত্রণ বন্ধ আছে (Plus ট্যাব, অটো ফ্রিজ ও নিয়ম, অন্য অ্যাপ)।</string>
     <string name="api_no_such_group">Shelter: এই নামে কোনো গ্রুপ নেই।</string>
     <string name="api_screenshot_sync_on">স্ক্রিনশট সিঙ্ক চালু আছে</string>
     <string name="api_screenshot_sync_off">স্ক্রিনশট সিঙ্ক বন্ধ আছে</string>
@@ -680,7 +680,7 @@
     <string name="vpn_helper_always_on_done">“%s” এখন অফিস প্রোফাইলের সবসময়-চালু VPN।</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">Shelter-এর এখনও কোনো অফিস প্রোফাইল নেই। Shelter খুলে আগে সেট আপ করুন।</string>
-    <string name="plugin_enable_question">অন্য অ্যাপ এখনও Shelter নিয়ন্ত্রণ করতে পারে না। অনুমতি দেবেন? পরে Shelter-এর সেটিংস, অটোমেশন-এ গিয়ে আবার বন্ধ করতে পারবেন।</string>
+    <string name="plugin_enable_question">অন্য অ্যাপ এখনও Shelter নিয়ন্ত্রণ করতে পারে না। অনুমতি দেবেন? পরে Shelter-এ আবার বন্ধ করতে পারবেন: Plus ট্যাব, অটো ফ্রিজ ও নিয়ম, অন্য অ্যাপ।</string>
     <string name="plugin_enable_yes">অনুমতি দিন</string>
     <string name="plugin_overlay_needed">Shelter স্ক্রিনে না থাকা অবস্থায় কাজ করতে Shelter-এর “অন্য অ্যাপের ওপরে দেখানো” অনুমতি দরকার। এটি ছাড়া Android কোনো অ্যাপকে ব্যাকগ্রাউন্ড থেকে তার অফিস প্রোফাইলে পৌঁছাতে দেয় না।</string>
     <string name="plugin_continue_anyway">এড়িয়ে যান</string>

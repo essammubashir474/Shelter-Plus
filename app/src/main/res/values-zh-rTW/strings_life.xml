@@ -306,7 +306,7 @@
     <string name="life_assisted_on">輔助空間已開啟</string>
     <string name="life_assisted_on_desc">不允許來源不明的應用程式，也不能分享工作應用程式的螢幕。輕觸即可關閉。</string>
     <string name="life_assisted_repair">重新開啟它的鎖定</string>
-    <string name="life_assisted_repair_desc">其中一些後來被關閉了，例如在「安全性」頁面上</string>
+    <string name="life_assisted_repair_desc">其中一些後來被關閉了，例如在「鎖定與安全性」頁面上</string>
     <string name="life_assisted_off">關閉輔助空間</string>
     <string name="life_assisted_off_confirm">要再次允許工作資料夾中的來源不明應用程式和螢幕截圖嗎？在輔助空間之前就已開啟的鎖定，或團隊套件要求的鎖定，會保持開啟。</string>
     <string name="life_assisted_desc">詐騙者會要求對方分享螢幕或從連結安裝應用程式，再趁對方開啟銀行應用程式時下手。把銀行應用程式放在工作資料夾並開啟這些鎖定後，螢幕分享就看不到它們，來自連結的應用程式也無法安裝在它們旁邊。從 Play 商店安裝和更新仍然允許，所以銀行應用程式可以正常運作。</string>
@@ -335,7 +335,7 @@
         <item quantity="other">已儲存 %1$d 個應用程式</item>
     </plurals>
     <string name="life_room_files">複製檔案，移除工作資料夾</string>
-    <string name="life_room_files_desc">在「安全性」頁面上：先「救援檔案」，再「刪除工作資料夾」。應用程式資料會遺失，請先匯出應用程式允許匯出的內容。Shelter 的設定：「工具」分頁 &gt;「匯出」。</string>
+    <string name="life_room_files_desc">在「鎖定與安全性」頁面上：先「將所有工作檔案複製到我的個人儲存空間」，再「刪除工作資料夾」。應用程式資料會遺失，請先匯出應用程式允許匯出的內容。Shelter 的設定：「總覽、備份與說明」&gt;「匯出 Shelter 的設定」。</string>
     <string name="life_room_private">或使用私人空間</string>
     <string name="life_room_private_desc">Android 15 以上版本：可與雇主的工作資料夾並存的第二個空間</string>
     <string name="life_room_private_text">從 Android 15 開始，「設定」&gt;「安全性與隱私權」&gt;「私人空間」可提供第二個上鎖的空間，能和雇主的工作資料夾同時存在。它有自己的應用程式和 Google 帳號，可以上鎖並隱藏。Shelter 不會管理它，但你儲存的清單上的應用程式可以重新安裝在那裡。\n\n並非所有手機製造商都已提供私人空間。</string>

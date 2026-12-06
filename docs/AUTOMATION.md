@@ -302,7 +302,7 @@ Block **Broadcast receive**, Action `net.typeblog.shelter.api.RESULT`, store the
 
 `setFrozen` that worked: `ok=true`, `error=""`, `failed=""`, `json={"ok":true,"failed":[]}`.
 
-A refused command: `ok=false`, `error="Shelter: control by other apps is switched off (Settings, Automation)."`.
+A refused command: `ok=false`, `error="Shelter: control by other apps is switched off (Plus tab, Auto Freeze and rules, Other apps)."`.
 
 ---
 
@@ -2581,7 +2581,7 @@ Or let Shelter check daily (`main.setBool`, `key` = `plus_update_auto`, `value` 
 
 ## Troubleshooting
 
-**The result says "Shelter: control by other apps is switched off (Settings, Automation)."**
+**The result says "Shelter: control by other apps is switched off (Plus tab, Auto Freeze and rules, Other apps)."**
 Switch on Automation → Other apps → "Let other apps control Shelter".
 
 **"This command can delete or expose data. Turn on …"**

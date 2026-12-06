@@ -367,7 +367,7 @@
         <item quantity="other">%1$d apps guardadas</item>
     </plurals>
     <string name="life_room_files">Copiar archivos, quitar el perfil de trabajo</string>
-    <string name="life_room_files_desc">En la página Bloqueo y seguridad: copia los archivos de trabajo y luego elimina el perfil de trabajo. Los datos de las apps se pierden; antes, exporta lo que las apps te dejen. Los ajustes de Shelter: pestaña Herramientas, Exportar.</string>
+    <string name="life_room_files_desc">En la página Bloqueo y seguridad: \"Copiar todos los archivos de trabajo a mi almacenamiento personal\" y luego \"Eliminar el perfil de trabajo\". Los datos de las apps se pierden; antes, exporta lo que las apps te dejen. Los ajustes de Shelter: \"Exportar los ajustes de Shelter\", en Resumen, copia de seguridad y ayuda.</string>
     <string name="life_room_private">O usa el Espacio privado</string>
     <string name="life_room_private_desc">Android 15 y posteriores: un segundo espacio que convive con el perfil de tu empresa</string>
     <string name="life_room_private_text">Desde Android 15, Ajustes, Seguridad y privacidad, Espacio privado te da un segundo espacio bloqueado que puede convivir con el perfil de trabajo de tu empresa. Tiene sus propias apps y su propia cuenta de Google, y se puede bloquear y ocultar. Shelter no lo gestiona, pero las apps de la lista que guardaste se pueden volver a instalar allí.\n\nNo todos los fabricantes ofrecen todavía el Espacio privado.</string>

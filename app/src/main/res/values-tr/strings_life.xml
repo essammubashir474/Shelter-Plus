@@ -333,7 +333,7 @@
         <item quantity="other">%1$d uygulama kaydedildi</item>
     </plurals>
     <string name="life_room_files">Dosyaları kopyala, iş profilini kaldır</string>
-    <string name="life_room_files_desc">Kilit ve güvenlik sayfasında: önce dosyaları kurtarın, sonra iş profilini silin. Uygulama verileri kaybolur; uygulamaların izin verdiklerini önce dışa aktarın. Shelter\'ın ayarları: Araçlar sekmesi, Dışa aktar.</string>
+    <string name="life_room_files_desc">Kilit ve güvenlik sayfasında: önce \"Tüm iş dosyalarını kişisel depolamama kopyala\", sonra \"İş profilini sil\". Uygulama verileri kaybolur; uygulamaların izin verdiklerini önce dışa aktarın. Shelter\'ın ayarları: Genel bakış, yedekleme ve yardım sayfasında \"Shelter\'ın ayarlarını dışa aktar\".</string>
     <string name="life_room_private">Ya da Özel Alan kullan</string>
     <string name="life_room_private_desc">Android 15 ve sonrası: işvereninizin profiliyle yan yana duran ikinci bir alan</string>
     <string name="life_room_private_text">Android 15\'ten itibaren Ayarlar, Güvenlik ve gizlilik, Özel Alan size işvereninizin iş profiliyle birlikte var olabilen, kilitli ikinci bir alan sunar. Kendi uygulamaları ve kendi Google hesabı vardır; kilitlenebilir ve gizlenebilir. Shelter onu yönetmez, ancak kaydettiğiniz listedeki uygulamalar oraya yeniden yüklenebilir.\n\nHer telefon üreticisi henüz Özel Alan sunmuyor.</string>

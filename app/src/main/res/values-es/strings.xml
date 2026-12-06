@@ -411,7 +411,7 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     </plurals>
     <string name="automation_timing_hint">En algunos teléfonos, Android ejecuta esto unos minutos tarde mientras el teléfono está inactivo. \"Suspender al apagar la pantalla\" muestra una notificación silenciosa de Shelter dentro del perfil de trabajo, que es lo que le permite notar la pantalla.</string>
     <string name="automation_notification_title">La suspensión automática está activada</string>
-    <string name="automation_notification_desc">Shelter está pendiente de que se apague la pantalla o de que salgas de una app de trabajo, según lo configurado en Automatización.</string>
+    <string name="automation_notification_desc">Shelter está pendiente de que se apague la pantalla o de que salgas de una app de trabajo, según lo configurado en Autosuspender y reglas.</string>
     <string name="automation_category_api">Otras apps</string>
     <string name="automation_api">Permitir que otras apps controlen Shelter</string>
     <string name="automation_api_desc">MacroDroid, Tasker y apps parecidas podrán suspender, reanudar, abrir y bloquear. Desactivado por defecto: mientras esté activado, cualquier app del teléfono puede enviar estas peticiones.</string>
@@ -419,7 +419,7 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="automation_api_help_desc">Cada acción y qué rellenar para ella</string>
     <string name="automation_api_copy">Copiar</string>
     <string name="automation_api_text">Envía un intent con destino \"Activity\" al paquete net.typeblog.shelter, clase net.typeblog.shelter.ui.ApiActivity, con una de estas acciones:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(la lista de suspensión automática)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(todas las apps que instalaste en el perfil de trabajo, excepto el teclado en uso)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (texto): el nombre del paquete de la app. UNFREEZE_APP también acepta \"minutes\" (número entero) para volver a suspenderla pasado ese tiempo.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (texto): el nombre del grupo.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: el control desde otras apps está desactivado (Ajustes, Automatización).</string>
+    <string name="api_not_allowed">Shelter: el control desde otras apps está desactivado (pestaña Plus, Autosuspender y reglas, Otras apps).</string>
     <string name="api_no_such_group">Shelter: no hay ningún grupo con ese nombre.</string>
     <string name="api_screenshot_sync_on">La sincronización de capturas está activada</string>
     <string name="api_screenshot_sync_off">La sincronización de capturas está desactivada</string>
@@ -664,7 +664,7 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="vpn_helper_always_on_done">\"%s\" es ahora la VPN siempre activa del perfil de trabajo.</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">Shelter aún no tiene perfil de trabajo. Abre Shelter y configúralo primero.</string>
-    <string name="plugin_enable_question">Las otras apps todavía no pueden controlar Shelter. ¿Permitirlo? Puedes volver a desactivarlo en Shelter, en Ajustes, Automatización.</string>
+    <string name="plugin_enable_question">Las otras apps todavía no pueden controlar Shelter. ¿Permitirlo? Puedes volver a desactivarlo en Shelter: pestaña Plus, Autosuspender y reglas, Otras apps.</string>
     <string name="plugin_enable_yes">Permitir</string>
     <string name="plugin_overlay_needed">Para actuar mientras Shelter no está en pantalla, Shelter necesita el permiso \"Mostrar sobre otras apps\". Sin él, Android no deja que una app llegue a su perfil de trabajo desde segundo plano.</string>
     <string name="plugin_continue_anyway">Omitir</string>

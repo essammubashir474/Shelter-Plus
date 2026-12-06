@@ -405,7 +405,7 @@
     </plurals>
     <string name="automation_timing_hint">在某些手机上，手机闲置时 Android 会把这些操作推迟几分钟执行。「屏幕关闭后冻结」会在工作资料中显示一条静默的 Shelter 通知，正是靠它才能察觉屏幕的状态。</string>
     <string name="automation_notification_title">自动冻结已开启</string>
-    <string name="automation_notification_desc">Shelter 正按「自动化」中的设置，留意屏幕关闭或离开工作应用。</string>
+    <string name="automation_notification_desc">Shelter 正按「自动冻结与规则」中的设置，留意屏幕关闭或离开工作应用。</string>
     <string name="automation_category_api">其他应用</string>
     <string name="automation_api">允许其他应用控制 Shelter</string>
     <string name="automation_api_desc">开启后，MacroDroid、Tasker 等应用就可以冻结、解冻、启动和锁定。默认关闭：开启期间，手机上的任何应用都能发送这些请求。</string>
@@ -413,7 +413,7 @@
     <string name="automation_api_help_desc">每个操作，以及需要填写的内容</string>
     <string name="automation_api_copy">复制</string>
     <string name="automation_api_text">发送一个目标为「Activity」的 Intent，包名 net.typeblog.shelter，类名 net.typeblog.shelter.ui.ApiActivity，操作为以下之一：\n\nnet.typeblog.shelter.api.FREEZE_ALL\n（自动冻结列表）\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n（你在工作资料中安装的所有应用，正在使用的键盘除外）\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra「package」（文本）：应用的包名。UNFREEZE_APP 还可接收「minutes」（整数），在这段时间后再次冻结该应用。\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra「group」（文本）：分组名称。\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter：其他应用的控制已关闭（设置 → 自动化）。</string>
+    <string name="api_not_allowed">Shelter：其他应用的控制已关闭（Plus 标签页 →「自动冻结与规则」→「其他应用」）。</string>
     <string name="api_no_such_group">Shelter：没有这个名称的分组。</string>
     <string name="api_screenshot_sync_on">截图同步已开启</string>
     <string name="api_screenshot_sync_off">截图同步已关闭</string>
@@ -658,7 +658,7 @@
     <string name="vpn_helper_always_on_done">「%s」现在是工作资料的始终开启的 VPN。</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">Shelter 还没有工作资料。请先打开 Shelter 完成设置。</string>
-    <string name="plugin_enable_question">其他应用目前还不能控制 Shelter。要允许吗？之后可以在 Shelter 的「设置 → 自动化」中再次关闭。</string>
+    <string name="plugin_enable_question">其他应用目前还不能控制 Shelter。要允许吗？之后可以在 Shelter 中再次关闭：Plus 标签页 →「自动冻结与规则」→「其他应用」。</string>
     <string name="plugin_enable_yes">允许</string>
     <string name="plugin_overlay_needed">为了在不显示在屏幕上时也能执行操作，Shelter 需要「显示在其他应用的上层」权限。没有它，Android 不允许应用在后台访问自己的工作资料。</string>
     <string name="plugin_continue_anyway">跳过</string>

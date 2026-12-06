@@ -435,7 +435,7 @@
     </plurals>
     <string name="automation_timing_hint">في بعض الهواتف، يشغّل Android هذه بتأخير بضع دقائق حين يكون الهاتف خاملًا. خيار «التجميد بعد إطفاء الشاشة» يعرض إشعارًا صامتًا من Shelter داخل الملف الشخصي للعمل، وهذا ما يتيح له ملاحظة الشاشة.</string>
     <string name="automation_notification_title">التجميد التلقائي مفعّل</string>
-    <string name="automation_notification_desc">يراقب Shelter انطفاء الشاشة أو مغادرة تطبيق عمل، حسب ما ضُبط في الأتمتة.</string>
+    <string name="automation_notification_desc">يراقب Shelter انطفاء الشاشة أو مغادرة تطبيق عمل، حسب ما ضُبط في «تجميد تلقائي وقواعد».</string>
     <string name="automation_category_api">تطبيقات أخرى</string>
     <string name="automation_api">السماح للتطبيقات الأخرى بالتحكم في Shelter</string>
     <string name="automation_api_desc">يمكن عندها لـ MacroDroid وTasker والتطبيقات المشابهة التجميد وإلغاء التجميد والتشغيل والقفل. متوقف افتراضيًا: ما دام مفعّلًا، يستطيع أي تطبيق على الهاتف إرسال هذه الطلبات.</string>
@@ -443,7 +443,7 @@
     <string name="automation_api_help_desc">كل إجراء، وما يجب ملؤه له</string>
     <string name="automation_api_copy">نسخ</string>
     <string name="automation_api_text">أرسل Intent بالهدف «Activity» إلى الحزمة net.typeblog.shelter، الفئة net.typeblog.shelter.ui.ApiActivity، مع أحد هذه الإجراءات:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(قائمة التجميد التلقائي)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(كل تطبيق ثبّتّه في الملف الشخصي للعمل، عدا لوحة المفاتيح المستخدمة)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (نص): اسم حزمة التطبيق. يقبل UNFREEZE_APP أيضًا \"minutes\" (عدد صحيح) لتجميده مجددًا بعد تلك المدة.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (نص): اسم المجموعة.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">&#x200F;Shelter: التحكم من التطبيقات الأخرى متوقف (الإعدادات، الأتمتة).</string>
+    <string name="api_not_allowed">&#x200F;Shelter: التحكم من التطبيقات الأخرى متوقف (تبويب Plus، تجميد تلقائي وقواعد، تطبيقات أخرى).</string>
     <string name="api_no_such_group">&#x200F;Shelter: لا توجد مجموعة بهذا الاسم.</string>
     <string name="api_screenshot_sync_on">مزامنة لقطات الشاشة مفعّلة</string>
     <string name="api_screenshot_sync_off">مزامنة لقطات الشاشة متوقفة</string>
@@ -700,7 +700,7 @@
     <string name="vpn_helper_always_on_done">أصبح «%s» هو VPN دائم التشغيل للملف الشخصي للعمل.</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">ليس لدى Shelter ملف شخصي للعمل بعد. افتح Shelter وأعدّه أولًا.</string>
-    <string name="plugin_enable_question">لا يُسمح للتطبيقات الأخرى بالتحكم في Shelter بعد. هل تسمح بذلك؟ يمكنك إيقافه مجددًا في Shelter من الإعدادات، الأتمتة.</string>
+    <string name="plugin_enable_question">لا يُسمح للتطبيقات الأخرى بالتحكم في Shelter بعد. هل تسمح بذلك؟ يمكنك إيقافه مجددًا في Shelter: تبويب Plus، تجميد تلقائي وقواعد، تطبيقات أخرى.</string>
     <string name="plugin_enable_yes">السماح</string>
     <string name="plugin_overlay_needed">للعمل حين لا يكون Shelter على الشاشة، يحتاج Shelter إلى إذن «الظهور فوق التطبيقات الأخرى». لا يسمح Android لتطبيق بالوصول إلى ملفه الشخصي للعمل من الخلفية بدونه.</string>
     <string name="plugin_continue_anyway">تخطي</string>

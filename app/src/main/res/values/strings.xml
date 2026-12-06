@@ -448,7 +448,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     </plurals>
     <string name="automation_timing_hint">On some phones Android runs these a few minutes late while the phone is idle. \"Freeze after the screen is off\" shows a silent Shelter notification inside the work profile, which is what lets it notice the screen.</string>
     <string name="automation_notification_title">Automatic freezing is on</string>
-    <string name="automation_notification_desc">Shelter is watching for the screen going off or a work app being left, as set under Automation.</string>
+    <string name="automation_notification_desc">Shelter is watching for the screen going off or a work app being left, as set under Auto Freeze and rules.</string>
     <string name="automation_category_api">Other apps</string>
     <string name="automation_api">Let other apps control Shelter</string>
     <string name="automation_api_desc">MacroDroid, Tasker and similar apps can then freeze, unfreeze, launch and lock. Off by default: while it is on, any app on the phone can send these requests.</string>
@@ -456,7 +456,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="automation_api_help_desc">Each action, and what to fill in for it</string>
     <string name="automation_api_copy">Copy</string>
     <string name="automation_api_text">Send an intent with target \"Activity\" to package net.typeblog.shelter, class net.typeblog.shelter.ui.ApiActivity, with one of these actions:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(the Auto Freeze list)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(every app you installed in the work profile, except the keyboard in use)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (text): the app\'s package name. UNFREEZE_APP also takes \"minutes\" (whole number) to freeze it again after that time.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (text): the group\'s name.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: control by other apps is switched off (Settings, Automation).</string>
+    <string name="api_not_allowed">Shelter: control by other apps is switched off (Plus tab, Auto Freeze and rules, Other apps).</string>
     <string name="api_no_such_group">Shelter: there is no group with that name.</string>
     <string name="api_screenshot_sync_on">Screenshot sync is on</string>
     <string name="api_screenshot_sync_off">Screenshot sync is off</string>
@@ -721,7 +721,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="vpn_helper_always_on_done">\"%s\" is now the always-on VPN of the work profile.</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">Shelter has no work profile yet. Open Shelter and set it up first.</string>
-    <string name="plugin_enable_question">Other apps are not allowed to control Shelter yet. Allow it? You can switch it off again in Shelter under Settings, Automation.</string>
+    <string name="plugin_enable_question">Other apps are not allowed to control Shelter yet. Allow it? You can switch it off again in Shelter: Plus tab, Auto Freeze and rules, Other apps.</string>
     <string name="plugin_enable_yes">Allow</string>
     <string name="plugin_overlay_needed">To act while Shelter is not on screen, Shelter needs the permission \"Display over other apps\". Android does not let an app reach its work profile from the background without it.</string>
     <string name="plugin_continue_anyway">Skip</string>

@@ -419,7 +419,7 @@
     </plurals>
     <string name="automation_timing_hint">На некоторых телефонах Android выполняет это с опозданием на несколько минут, пока телефон бездействует. Для настройки «Заморозка, когда экран выключен» Shelter показывает беззвучное уведомление в рабочем профиле — именно благодаря ему он замечает выключение экрана.</string>
     <string name="automation_notification_title">Автоматическая заморозка включена</string>
-    <string name="automation_notification_desc">Shelter следит за выключением экрана или уходом из рабочего приложения, как задано в разделе «Автоматизация».</string>
+    <string name="automation_notification_desc">Shelter следит за выключением экрана или уходом из рабочего приложения, как задано в разделе «Автозаморозка, правила».</string>
     <string name="automation_category_api">Другие приложения</string>
     <string name="automation_api">Разрешить другим приложениям управлять Shelter</string>
     <string name="automation_api_desc">Тогда MacroDroid, Tasker и подобные приложения смогут замораживать, размораживать, запускать и блокировать. По умолчанию выключено: пока это включено, любое приложение на телефоне может отправлять такие запросы.</string>
@@ -427,7 +427,7 @@
     <string name="automation_api_help_desc">Каждое действие и что для него указать</string>
     <string name="automation_api_copy">Копировать</string>
     <string name="automation_api_text">Отправьте интент с целью «Activity» в пакет net.typeblog.shelter, класс net.typeblog.shelter.ui.ApiActivity, с одним из этих действий:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(список автозаморозки)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(все приложения, установленные вами в рабочий профиль, кроме используемой клавиатуры)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra «package» (текст): имя пакета приложения. UNFREEZE_APP также принимает «minutes» (целое число), чтобы снова заморозить приложение через это время.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra «group» (текст): название группы.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: управление другими приложениями выключено (Настройки, Автоматизация).</string>
+    <string name="api_not_allowed">Shelter: управление другими приложениями выключено (вкладка «Plus», «Автозаморозка, правила», «Другие приложения»).</string>
     <string name="api_no_such_group">Shelter: группы с таким названием нет.</string>
     <string name="api_screenshot_sync_on">Синхронизация скриншотов включена</string>
     <string name="api_screenshot_sync_off">Синхронизация скриншотов выключена</string>
@@ -672,7 +672,7 @@
     <string name="vpn_helper_always_on_done">«%s» теперь постоянный VPN рабочего профиля.</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">У Shelter ещё нет рабочего профиля. Сначала откройте Shelter и настройте его.</string>
-    <string name="plugin_enable_question">Другим приложениям пока не разрешено управлять Shelter. Разрешить? Это можно снова выключить в Shelter: «Настройки», «Автоматизация».</string>
+    <string name="plugin_enable_question">Другим приложениям пока не разрешено управлять Shelter. Разрешить? Это можно снова выключить в Shelter: вкладка «Plus», «Автозаморозка, правила», «Другие приложения».</string>
     <string name="plugin_enable_yes">Разрешить</string>
     <string name="plugin_overlay_needed">Чтобы действовать, когда его нет на экране, Shelter нужно разрешение «Поверх других приложений». Без него Android не даёт приложению обращаться к своему рабочему профилю из фона.</string>
     <string name="plugin_continue_anyway">Пропустить</string>

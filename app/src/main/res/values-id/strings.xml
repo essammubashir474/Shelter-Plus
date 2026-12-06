@@ -390,7 +390,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     </plurals>
     <string name="automation_timing_hint">Di beberapa ponsel, Android menjalankan ini terlambat beberapa menit saat ponsel tidak dipakai. \"Bekukan setelah layar mati\" menampilkan notifikasi Shelter tanpa suara di dalam profil kerja, yang membuatnya bisa mengetahui keadaan layar.</string>
     <string name="automation_notification_title">Pembekuan otomatis aktif</string>
-    <string name="automation_notification_desc">Shelter memantau layar yang mati atau aplikasi kerja yang ditinggalkan, sesuai setelan di Otomatisasi.</string>
+    <string name="automation_notification_desc">Shelter memantau layar yang mati atau aplikasi kerja yang ditinggalkan, sesuai setelan di Pembekuan dan aturan.</string>
     <string name="automation_category_api">Aplikasi lain</string>
     <string name="automation_api">Izinkan aplikasi lain mengontrol Shelter</string>
     <string name="automation_api_desc">MacroDroid, Tasker, dan aplikasi serupa jadi bisa membekukan, mencairkan, membuka, dan mengunci. Nonaktif secara default: selama aktif, aplikasi apa pun di ponsel bisa mengirim permintaan ini.</string>
@@ -398,7 +398,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="automation_api_help_desc">Setiap tindakan, dan apa yang perlu diisi</string>
     <string name="automation_api_copy">Salin</string>
     <string name="automation_api_text">Kirim intent dengan target \"Activity\" ke paket net.typeblog.shelter, kelas net.typeblog.shelter.ui.ApiActivity, dengan salah satu tindakan berikut:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(daftar Bekukan Otomatis)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(semua aplikasi yang Anda pasang di profil kerja, kecuali keyboard yang sedang dipakai)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (teks): nama paket aplikasi. UNFREEZE_APP juga menerima \"minutes\" (bilangan bulat) untuk membekukannya lagi setelah waktu itu.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (teks): nama grup.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: kontrol oleh aplikasi lain dinonaktifkan (Pengaturan, Otomatisasi).</string>
+    <string name="api_not_allowed">Shelter: kontrol oleh aplikasi lain dinonaktifkan (tab Plus, Pembekuan dan aturan, Aplikasi lain).</string>
     <string name="api_no_such_group">Shelter: tidak ada grup dengan nama itu.</string>
     <string name="api_screenshot_sync_on">Sinkronisasi screenshot aktif</string>
     <string name="api_screenshot_sync_off">Sinkronisasi screenshot nonaktif</string>
@@ -643,7 +643,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="vpn_helper_always_on_done">\"%s\" kini menjadi VPN selalu aktif profil kerja.</string>
     <string name="plugin_label">Shelter Plus</string>
     <string name="plugin_no_profile">Shelter belum punya profil kerja. Buka Shelter dan siapkan terlebih dahulu.</string>
-    <string name="plugin_enable_question">Aplikasi lain belum diizinkan mengontrol Shelter. Izinkan? Anda bisa menonaktifkannya lagi di Shelter, di Pengaturan, Otomatisasi.</string>
+    <string name="plugin_enable_question">Aplikasi lain belum diizinkan mengontrol Shelter. Izinkan? Anda bisa menonaktifkannya lagi di Shelter: tab Plus, Pembekuan dan aturan, Aplikasi lain.</string>
     <string name="plugin_enable_yes">Izinkan</string>
     <string name="plugin_overlay_needed">Untuk bertindak saat Shelter tidak ada di layar, Shelter memerlukan izin \"Tampilkan di atas aplikasi lain\". Tanpa izin itu, Android tidak mengizinkan aplikasi menjangkau profil kerjanya dari latar belakang.</string>
     <string name="plugin_continue_anyway">Lewati</string>

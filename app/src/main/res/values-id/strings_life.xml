@@ -306,7 +306,7 @@
     <string name="life_assisted_on">Ruang terlindungi aktif</string>
     <string name="life_assisted_on_desc">Tanpa sumber tidak dikenal, tanpa berbagi layar aplikasi kerja. Ketuk untuk menonaktifkan.</string>
     <string name="life_assisted_repair">Aktifkan lagi kuncinya</string>
-    <string name="life_assisted_repair_desc">Sebagian sudah dinonaktifkan sejak itu, misalnya di halaman Keamanan</string>
+    <string name="life_assisted_repair_desc">Sebagian sudah dinonaktifkan sejak itu, misalnya di halaman Kunci dan keamanan</string>
     <string name="life_assisted_off">Nonaktifkan ruang terlindungi</string>
     <string name="life_assisted_off_confirm">Izinkan lagi sumber tidak dikenal dan screenshot di profil kerja? Kunci yang sudah aktif sebelum ruang terlindungi, atau yang diminta kit tim, tetap aktif.</string>
     <string name="life_assisted_desc">Penipu meminta orang berbagi layar, atau memasang aplikasi dari link, sementara mereka membuka aplikasi bank. Dengan aplikasi bank di profil kerja dan kunci ini aktif, berbagi layar tidak menampilkan apa pun dari aplikasi itu, dan aplikasi dari link tidak bisa dipasang di sebelahnya. Pemasangan dan pembaruan dari Play Store tetap diizinkan, jadi aplikasi bank tetap berfungsi.</string>
@@ -334,7 +334,7 @@
         <item quantity="other">%1$d aplikasi disimpan</item>
     </plurals>
     <string name="life_room_files">Salin file, hapus profil kerja</string>
-    <string name="life_room_files_desc">Di halaman Keamanan: Selamatkan file, lalu Hapus profil kerja. Data aplikasi hilang; ekspor dulu apa yang bisa diekspor dari aplikasinya. Setelan Shelter: tab Alat, Ekspor.</string>
+    <string name="life_room_files_desc">Di halaman Kunci dan keamanan: \"Salin semua file kerja ke penyimpanan pribadi saya\", lalu \"Hapus profil kerja\". Data aplikasi hilang; ekspor dulu apa yang bisa diekspor dari aplikasinya. Setelan Shelter: \"Ekspor setelan Shelter\" di Ringkasan, cadangan, dan bantuan.</string>
     <string name="life_room_private">Atau gunakan Ruang Privasi</string>
     <string name="life_room_private_desc">Android 15 dan yang lebih baru: ruang kedua yang berdampingan dengan profil kerja kantor Anda</string>
     <string name="life_room_private_text">Mulai Android 15, Setelan, Keamanan dan privasi, Ruang Privasi memberi Anda ruang kedua yang terkunci dan bisa ada bersama profil kerja kantor Anda. Ruang ini punya aplikasi dan akun Google sendiri, serta bisa dikunci dan disembunyikan. Shelter tidak mengelolanya, tetapi aplikasi dalam daftar yang Anda simpan bisa dipasang lagi di sana.\n\nBelum semua produsen ponsel menyediakan Ruang Privasi.</string>
