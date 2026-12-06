@@ -502,7 +502,7 @@
     <string name="guide_perm_state_personal_off">अनुमति नहीं</string>
     <string name="guide_perm_other_why">%1$s, Shelter की किसी सुविधा या लाइब्रेरी के लिए</string>
     <string name="guide_perm_internet">इंटरनेट</string>
-    <string name="guide_perm_internet_why">सिर्फ़ अपडेट जांच के लिए और, अगर आप चालू करें, तो विज्ञापन और ट्रैकर फ़िल्टर के लुकअप के लिए</string>
+    <string name="guide_perm_internet_why">अपडेट जांच के लिए, और विज्ञापन और ट्रैकर फ़िल्टर और “ऑनलाइन जाना” के नीचे की बाकी सुविधाओं के लिए सिर्फ़ तब, जब आप उन्हें चालू करें या उन पर टैप करें</string>
     <string name="guide_perm_network_state">नेटवर्क देखना</string>
     <string name="guide_perm_network_state_why">यह जानने के लिए कि VPN या Wi-Fi चालू है या नहीं, नेटवर्क सेटिंग और नियमों के लिए</string>
     <string name="guide_perm_install">ऐप इंस्टॉल करना</string>

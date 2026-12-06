@@ -576,7 +576,7 @@
     <string name="guide_perm_state_personal_off">Not allowed</string>
     <string name="guide_perm_other_why">%1$s, used by a feature or a library of Shelter</string>
     <string name="guide_perm_internet">Internet</string>
-    <string name="guide_perm_internet_why">Only for the update check and, if you switch it on, the ad and tracker filter\'s lookups</string>
+    <string name="guide_perm_internet_why">For the update check and, only if you switch them on or tap them, the ad and tracker filter and the other features under \"Going online\"</string>
     <string name="guide_perm_network_state">See the network</string>
     <string name="guide_perm_network_state_why">To tell whether a VPN or Wi-Fi is on, for the network settings and rules</string>
     <string name="guide_perm_install">Install apps</string>

@@ -538,7 +538,7 @@
     <string name="guide_perm_state_personal_off">Не разрешено</string>
     <string name="guide_perm_other_why">%1$s — используется функцией или библиотекой Shelter</string>
     <string name="guide_perm_internet">Интернет</string>
-    <string name="guide_perm_internet_why">Только для проверки обновлений и, если вы его включите, для DNS-запросов фильтра рекламы и трекеров</string>
+    <string name="guide_perm_internet_why">Для проверки обновлений, а для фильтра рекламы и трекеров и других функций из раздела «Выход в интернет» — только если вы их включите или нажмёте на них</string>
     <string name="guide_perm_network_state">Просмотр сети</string>
     <string name="guide_perm_network_state_why">Чтобы знать, включён ли VPN или Wi-Fi, — для настроек сети и правил</string>
     <string name="guide_perm_install">Установка приложений</string>

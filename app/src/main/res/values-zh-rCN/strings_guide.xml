@@ -494,7 +494,7 @@
     <string name="guide_perm_state_personal_off">未允许</string>
     <string name="guide_perm_other_why">%1$s，供 Shelter 的某项功能或某个库使用</string>
     <string name="guide_perm_internet">网络</string>
-    <string name="guide_perm_internet_why">仅用于检查更新，以及（如果你开启了）广告和跟踪器过滤的域名查询</string>
+    <string name="guide_perm_internet_why">用于检查更新；广告和跟踪器过滤以及「联网」下的其他功能，只有在你开启或点按之后才会用到</string>
     <string name="guide_perm_network_state">查看网络状态</string>
     <string name="guide_perm_network_state_why">用来判断 VPN 或 Wi-Fi 是否开启，供网络设置和规则使用</string>
     <string name="guide_perm_install">安装应用</string>

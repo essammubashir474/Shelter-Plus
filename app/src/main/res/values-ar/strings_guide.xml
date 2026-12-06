@@ -579,7 +579,7 @@
     <string name="guide_perm_state_personal_off">غير مسموح</string>
     <string name="guide_perm_other_why">‏%1$s، تستخدمه ميزة أو مكتبة في Shelter</string>
     <string name="guide_perm_internet">الإنترنت</string>
-    <string name="guide_perm_internet_why">فقط للبحث عن تحديثات، ولعمليات البحث في فلتر الإعلانات والمتتبِّعات إن شغّلته</string>
+    <string name="guide_perm_internet_why">للبحث عن تحديثات، ولفلتر الإعلانات والمتتبِّعات والميزات الأخرى ضمن «الاتصال بالإنترنت»، لكن هذه فقط إن شغّلتها أو نقرت عليها</string>
     <string name="guide_perm_network_state">رؤية الشبكة</string>
     <string name="guide_perm_network_state_why">لمعرفة ما إذا كان VPN أو Wi-Fi مفعّلًا، لإعدادات الشبكة والقواعد</string>
     <string name="guide_perm_install">تثبيت التطبيقات</string>

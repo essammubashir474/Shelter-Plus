@@ -8979,9 +8979,9 @@
    "text": "Internet"
   },
   "guide_perm_internet_why": {
-   "hash": "a567daecf7a991e3",
+   "hash": "3e6a78d256ee8740",
    "kind": "string",
-   "text": "Only for the update check and, if you switch it on, the ad and tracker filter\\'s lookups"
+   "text": "For the update check and, only if you switch them on or tap them, the ad and tracker filter and the other features under \\\"Going online\\\""
   },
   "guide_perm_media": {
    "hash": "44c692d6660ddedd",

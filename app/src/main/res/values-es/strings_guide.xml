@@ -531,7 +531,7 @@
     <string name="guide_perm_state_personal_off">No permitido</string>
     <string name="guide_perm_other_why">%1$s, lo usa una función o una biblioteca de Shelter</string>
     <string name="guide_perm_internet">Internet</string>
-    <string name="guide_perm_internet_why">Solo para comprobar actualizaciones y, si lo activas, para las consultas del filtro de anuncios y rastreadores</string>
+    <string name="guide_perm_internet_why">Para comprobar actualizaciones y, solo si los activas o los tocas, para el filtro de anuncios y rastreadores y las demás funciones de \"Conexiones a internet\"</string>
     <string name="guide_perm_network_state">Ver la red</string>
     <string name="guide_perm_network_state_why">Para saber si hay una VPN o Wi-Fi activos, para los ajustes de red y las reglas</string>
     <string name="guide_perm_install">Instalar apps</string>

@@ -493,7 +493,7 @@
     <string name="guide_perm_state_personal_off">Tidak diizinkan</string>
     <string name="guide_perm_other_why">%1$s, dipakai oleh fitur atau pustaka Shelter</string>
     <string name="guide_perm_internet">Internet</string>
-    <string name="guide_perm_internet_why">Hanya untuk cek pembaruan dan, jika Anda mengaktifkannya, pencarian DNS filter iklan dan pelacak</string>
+    <string name="guide_perm_internet_why">Untuk cek pembaruan dan, hanya jika Anda mengaktifkan atau mengetuknya, filter iklan dan pelacak serta fitur lain di bawah \"Saat online\"</string>
     <string name="guide_perm_network_state">Melihat jaringan</string>
     <string name="guide_perm_network_state_why">Untuk mengetahui apakah VPN atau Wi-Fi aktif, untuk setelan jaringan dan aturan</string>
     <string name="guide_perm_install">Memasang aplikasi</string>

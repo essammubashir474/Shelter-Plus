@@ -513,7 +513,7 @@
     <string name="guide_perm_state_personal_off">অনুমতি নেই</string>
     <string name="guide_perm_other_why">%1$s, Shelter-এর কোনো ফিচার বা লাইব্রেরি এটি ব্যবহার করে</string>
     <string name="guide_perm_internet">ইন্টারনেট</string>
-    <string name="guide_perm_internet_why">শুধু আপডেট পরীক্ষার জন্য, আর আপনি চালু করলে বিজ্ঞাপন ও ট্র্যাকার ফিল্টারের লুকআপের জন্য</string>
+    <string name="guide_perm_internet_why">আপডেট পরীক্ষার জন্য, আর আপনি চালু করলে বা ট্যাপ করলে তবেই বিজ্ঞাপন ও ট্র্যাকার ফিল্টার আর “অনলাইনে যাওয়া” অংশের অন্য ফিচারগুলোর জন্য</string>
     <string name="guide_perm_network_state">নেটওয়ার্ক দেখা</string>
     <string name="guide_perm_network_state_why">নেটওয়ার্ক সেটিংস ও নিয়মের জন্য, VPN বা Wi-Fi চালু আছে কি না বুঝতে</string>
     <string name="guide_perm_install">অ্যাপ ইনস্টল</string>

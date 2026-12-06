@@ -500,7 +500,7 @@
     <string name="guide_perm_state_personal_off">İzin verilmedi</string>
     <string name="guide_perm_other_why">%1$s, Shelter\'ın bir özelliği veya kitaplığı tarafından kullanılır</string>
     <string name="guide_perm_internet">İnternet</string>
-    <string name="guide_perm_internet_why">Yalnızca güncelleme denetimi ve (açarsanız) reklam ve izleyici filtresinin sorguları için</string>
+    <string name="guide_perm_internet_why">Güncelleme denetimi için; reklam ve izleyici filtresi ile \"İnternete bağlanma\" altındaki diğer özellikler için de, ama yalnızca bunları açarsanız ya da bunlara dokunursanız</string>
     <string name="guide_perm_network_state">Ağı görme</string>
     <string name="guide_perm_network_state_why">Ağ ayarları ve kurallar için VPN veya Wi-Fi\'ın açık olup olmadığını anlamak için</string>
     <string name="guide_perm_install">Uygulama yükleme</string>

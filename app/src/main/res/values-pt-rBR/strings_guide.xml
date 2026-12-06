@@ -531,7 +531,7 @@
     <string name="guide_perm_state_personal_off">Não permitido</string>
     <string name="guide_perm_other_why">%1$s, usado por um recurso ou uma biblioteca do Shelter</string>
     <string name="guide_perm_internet">Internet</string>
-    <string name="guide_perm_internet_why">Só para a verificação de atualizações e, se você ativar, para as consultas do filtro de anúncios e rastreadores</string>
+    <string name="guide_perm_internet_why">Para a verificação de atualizações e, só se você os ativar ou tocar neles, para o filtro de anúncios e rastreadores e os outros recursos em \"Uso da internet\"</string>
     <string name="guide_perm_network_state">Ver a rede</string>
     <string name="guide_perm_network_state_why">Para saber se uma VPN ou o Wi-Fi está ativado, para as configurações de rede e as regras</string>
     <string name="guide_perm_install">Instalar apps</string>
