@@ -622,7 +622,7 @@
     <string name="access_usage_storage">Android повідомляє, скільки пам\'яті займають інші програми, лише програмі з «доступом до даних про використання». На наступному екрані виберіть Shelter (той, що з робочою позначкою) і дозвольте доступ.</string>
     <string name="access_usage_missing">Ще не працює: Shelter не має доступу до даних про використання в робочому профілі. Торкніться, щоб вибрати знову й дозволити його.</string>
     <string name="manage_rule">Автоматичне заморожування цієї програми</string>
-    <string name="manage_rule_default">Як у налаштуваннях «Автоматизація»</string>
+    <string name="manage_rule_default">Як у налаштуваннях «Автоматика й правила»</string>
     <string name="manage_rule_never">Ніколи не заморожується автоматично</string>
     <string name="manage_rule_now">Заморожується одразу після виходу з неї</string>
     <plurals name="manage_rule_minutes">

@@ -622,7 +622,7 @@
     <string name="access_usage_storage">Android сообщает, сколько памяти занимают другие приложения, только приложению с «доступом к истории использования». На следующем экране выберите Shelter (тот, что с пометкой рабочего профиля) и разрешите доступ.</string>
     <string name="access_usage_missing">Пока не работает: у Shelter нет доступа к истории использования в рабочем профиле. Нажмите, чтобы выбрать снова и разрешить его.</string>
     <string name="manage_rule">Автоматическая заморозка этого приложения</string>
-    <string name="manage_rule_default">Как в настройках «Автоматизация»</string>
+    <string name="manage_rule_default">Как в настройках «Автозаморозка, правила»</string>
     <string name="manage_rule_never">Никогда не замораживается автоматически</string>
     <string name="manage_rule_now">Замораживается сразу после выхода из него</string>
     <plurals name="manage_rule_minutes">

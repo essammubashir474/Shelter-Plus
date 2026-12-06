@@ -639,7 +639,7 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="access_usage_storage">O Android só informa quanto armazenamento os outros apps usam a um app com \"acesso aos dados de uso\". Na próxima tela, escolha o Shelter (o que tem o selo de trabalho) e permita.</string>
     <string name="access_usage_missing">Ainda não funciona: o Shelter não tem acesso aos dados de uso no perfil de trabalho. Toque para escolher de novo e permita.</string>
     <string name="manage_rule">Suspensão automática deste app</string>
-    <string name="manage_rule_default">Segue as configurações de Automação</string>
+    <string name="manage_rule_default">Segue as configurações de Suspensão e regras</string>
     <string name="manage_rule_never">Nunca suspenso automaticamente</string>
     <string name="manage_rule_now">Suspenso logo depois que você sai dele</string>
     <plurals name="manage_rule_minutes">

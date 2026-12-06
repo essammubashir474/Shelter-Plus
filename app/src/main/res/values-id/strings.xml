@@ -598,7 +598,7 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="access_usage_storage">Android hanya memberi tahu aplikasi yang punya \"akses penggunaan\" berapa banyak penyimpanan yang dipakai aplikasi lain. Di layar berikutnya, pilih Shelter (yang berlencana kerja) dan izinkan.</string>
     <string name="access_usage_missing">Belum berfungsi: Shelter tidak punya akses penggunaan di profil kerja. Ketuk untuk memilih lagi dan mengizinkannya.</string>
     <string name="manage_rule">Pembekuan otomatis aplikasi ini</string>
-    <string name="manage_rule_default">Mengikuti setelan Otomatisasi</string>
+    <string name="manage_rule_default">Mengikuti setelan Pembekuan dan aturan</string>
     <string name="manage_rule_never">Tidak pernah dibekukan otomatis</string>
     <string name="manage_rule_now">Dibekukan segera setelah Anda meninggalkannya</string>
     <plurals name="manage_rule_minutes">

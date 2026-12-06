@@ -673,7 +673,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="access_usage_storage">Android only tells an app with \"usage access\" how much storage other apps use. On the next screen, pick Shelter (the one with the work badge) and allow it.</string>
     <string name="access_usage_missing">Not working yet: Shelter has no usage access in the work profile. Tap to choose again and allow it.</string>
     <string name="manage_rule">Automatic freezing of this app</string>
-    <string name="manage_rule_default">Follows the Automation settings</string>
+    <string name="manage_rule_default">Follows the settings under Auto Freeze and rules</string>
     <string name="manage_rule_never">Never frozen automatically</string>
     <string name="manage_rule_now">Frozen right after you leave it</string>
     <plurals name="manage_rule_minutes">

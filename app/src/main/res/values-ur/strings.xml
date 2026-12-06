@@ -586,7 +586,7 @@
     <string name="access_usage_storage">Android دوسری ایپس کے اسٹوریج کا حساب صرف “استعمال تک رسائی” والی ایپ کو بتاتا ہے۔ اگلی اسکرین پر Shelter (دفتری بیج والا) چنیں اور اجازت دیں۔</string>
     <string name="access_usage_missing">ابھی کام نہیں کر رہا: دفتری پروفائل میں Shelter کے پاس استعمال تک رسائی نہیں۔ دوبارہ چننے اور اجازت دینے کے لیے ٹیپ کریں۔</string>
     <string name="manage_rule">اس ایپ کا خودکار منجمد ہونا</string>
-    <string name="manage_rule_default">آٹومیشن کی ترتیبات کے مطابق</string>
+    <string name="manage_rule_default">“آٹو فریز اور اصول” کی ترتیبات کے مطابق</string>
     <string name="manage_rule_never">کبھی خود بخود منجمد نہیں ہوتی</string>
     <string name="manage_rule_now">چھوڑتے ہی منجمد</string>
     <plurals name="manage_rule_minutes">

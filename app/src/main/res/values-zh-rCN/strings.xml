@@ -613,7 +613,7 @@
     <string name="access_usage_storage">Android 只会把其他应用占用的存储空间告诉拥有「使用情况访问权限」的应用。在下一个界面中，选择 Shelter（带工作标志的那个）并允许。</string>
     <string name="access_usage_missing">尚未生效：Shelter 在工作资料中没有使用情况访问权限。点按以重新选择并允许。</string>
     <string name="manage_rule">此应用的自动冻结</string>
-    <string name="manage_rule_default">遵循「自动化」设置</string>
+    <string name="manage_rule_default">遵循「自动冻结与规则」设置</string>
     <string name="manage_rule_never">永不自动冻结</string>
     <string name="manage_rule_now">离开后立即冻结</string>
     <plurals name="manage_rule_minutes">

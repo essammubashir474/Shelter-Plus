@@ -613,7 +613,7 @@
     <string name="access_usage_storage">Android 只會將其他應用程式占用的儲存空間告訴擁有「使用狀況存取權」的應用程式。請在下一個畫面中選擇 Shelter（帶有工作標誌的那一個）並允許。</string>
     <string name="access_usage_missing">尚未生效：Shelter 在工作資料夾中沒有使用狀況存取權。輕觸即可重新選擇並允許。</string>
     <string name="manage_rule">這個應用程式的自動凍結</string>
-    <string name="manage_rule_default">依照「自動化」設定</string>
+    <string name="manage_rule_default">依照「自動凍結與規則」設定</string>
     <string name="manage_rule_never">永不自動凍結</string>
     <string name="manage_rule_now">離開後立即凍結</string>
     <plurals name="manage_rule_minutes">

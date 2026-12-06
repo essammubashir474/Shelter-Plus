@@ -633,7 +633,7 @@
     <string name="access_usage_storage">অন্য অ্যাপ কতটা স্টোরেজ ব্যবহার করে, Android তা শুধু “ব্যবহারের অ্যাক্সেস” থাকা অ্যাপকে জানায়। পরের স্ক্রিনে Shelter (অফিস ব্যাজওয়ালাটি) বেছে নিয়ে অনুমতি দিন।</string>
     <string name="access_usage_missing">এখনও কাজ করছে না: অফিস প্রোফাইলে Shelter-এর ব্যবহারের অ্যাক্সেস নেই। আবার বেছে নিয়ে অনুমতি দিতে ট্যাপ করুন।</string>
     <string name="manage_rule">এই অ্যাপের স্বয়ংক্রিয় ফ্রিজ</string>
-    <string name="manage_rule_default">অটোমেশনের সেটিংস মেনে চলে</string>
+    <string name="manage_rule_default">“অটো ফ্রিজ ও নিয়ম”-এর সেটিংস মেনে চলে</string>
     <string name="manage_rule_never">কখনও নিজে থেকে ফ্রিজ হয় না</string>
     <string name="manage_rule_now">ছেড়ে যাওয়ার সঙ্গে সঙ্গে ফ্রিজ হয়</string>
     <plurals name="manage_rule_minutes">

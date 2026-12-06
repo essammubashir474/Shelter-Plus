@@ -556,7 +556,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="access_usage_storage">Android, diğer uygulamaların ne kadar depolama kullandığını yalnızca \"kullanım erişimi\" olan bir uygulamaya söyler. Sonraki ekranda Shelter\'ı (iş rozetli olanı) seçin ve izin verin.</string>
     <string name="access_usage_missing">Henüz çalışmıyor: Shelter\'ın iş profilinde kullanım erişimi yok. Yeniden seçmek ve izin vermek için dokunun.</string>
     <string name="manage_rule">Bu uygulamanın otomatik dondurulması</string>
-    <string name="manage_rule_default">Otomasyon ayarlarına uyar</string>
+    <string name="manage_rule_default">\"Dondurma ve kurallar\" ayarlarına uyar</string>
     <string name="manage_rule_never">Asla otomatik dondurulmaz</string>
     <string name="manage_rule_now">Çıkar çıkmaz dondurulur</string>
     <plurals name="manage_rule_minutes">

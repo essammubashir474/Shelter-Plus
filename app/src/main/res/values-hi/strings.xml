@@ -586,7 +586,7 @@
     <string name="access_usage_storage">दूसरे ऐप कितना स्टोरेज इस्तेमाल करते हैं, यह Android सिर्फ़ \"यूसेज ऐक्सेस\" वाले ऐप को बताता है। अगली स्क्रीन पर Shelter (वर्क बैज वाला) चुनें और अनुमति दें।</string>
     <string name="access_usage_missing">अभी काम नहीं कर रहा: Shelter के पास वर्क प्रोफ़ाइल में यूसेज ऐक्सेस नहीं है। फिर से चुनने के लिए टैप करें और अनुमति दें।</string>
     <string name="manage_rule">इस ऐप का अपने-आप फ़्रीज़ होना</string>
-    <string name="manage_rule_default">ऑटोमेशन की सेटिंग के मुताबिक</string>
+    <string name="manage_rule_default">“ऑटो फ़्रीज़ और नियम” की सेटिंग के मुताबिक</string>
     <string name="manage_rule_never">कभी अपने-आप फ़्रीज़ नहीं होता</string>
     <string name="manage_rule_now">छोड़ते ही फ़्रीज़ हो जाता है</string>
     <plurals name="manage_rule_minutes">

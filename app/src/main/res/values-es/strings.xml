@@ -617,7 +617,7 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="access_usage_storage">Android solo le dice a una app con \"acceso a datos de uso\" cuánto almacenamiento usan las demás apps. En la siguiente pantalla, elige Shelter (el que tiene la insignia de trabajo) y permítelo.</string>
     <string name="access_usage_missing">Aún no funciona: Shelter no tiene acceso a datos de uso en el perfil de trabajo. Toca para elegir de nuevo y permitirlo.</string>
     <string name="manage_rule">Suspensión automática de esta app</string>
-    <string name="manage_rule_default">Sigue los ajustes de Automatización</string>
+    <string name="manage_rule_default">Sigue los ajustes de Autosuspender y reglas</string>
     <string name="manage_rule_never">Nunca se suspende automáticamente</string>
     <string name="manage_rule_now">Se suspende justo después de salir de ella</string>
     <plurals name="manage_rule_minutes">

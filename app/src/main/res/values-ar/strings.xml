@@ -646,7 +646,7 @@
     <string name="access_usage_storage">لا يُخبر Android بمساحة التخزين التي تستخدمها التطبيقات الأخرى إلا التطبيقَ الذي لديه «الوصول إلى بيانات الاستخدام». في الشاشة التالية، اختر Shelter (الذي يحمل شارة العمل) واسمح له.</string>
     <string name="access_usage_missing">لا يعمل بعد: ليس لدى Shelter وصول إلى بيانات الاستخدام في الملف الشخصي للعمل. اضغط للاختيار مجددًا والسماح به.</string>
     <string name="manage_rule">التجميد التلقائي لهذا التطبيق</string>
-    <string name="manage_rule_default">يتبع إعدادات الأتمتة</string>
+    <string name="manage_rule_default">يتبع إعدادات «تجميد تلقائي وقواعد»</string>
     <string name="manage_rule_never">لا يُجمَّد تلقائيًا أبدًا</string>
     <string name="manage_rule_now">يُجمَّد فور مغادرته</string>
     <plurals name="manage_rule_minutes">
