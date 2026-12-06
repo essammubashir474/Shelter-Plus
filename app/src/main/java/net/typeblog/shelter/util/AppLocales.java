@@ -166,6 +166,10 @@ public final class AppLocales {
                         c.setLocales(own);
                         CharSequence text = pm.getResourcesForApplication(info, c).getText(info.labelRes);
                         name = text == null ? "" : text.toString().trim();
+                        // Android cuts an app's name at 1000 characters; read from the app's own
+                        // resources it comes whole, and a huge name would make the work app list
+                        // too big to hand over
+                        if (name.length() > 1000) name = name.substring(0, 1000);
                         if (!name.isEmpty()) sLabels.put(key, name);
                     }
                     if (!name.isEmpty()) return name;
