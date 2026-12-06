@@ -94,7 +94,7 @@ One report for the whole page: what the work profile lets through to the persona
 | `relay` | boolean | Shelter copies work notifications into the personal side. |
 | `backup` | boolean | Android's backup of the work profile is on. |
 | `clipboardBlocked` | boolean | Copying from work apps to personal apps is blocked. |
-| `visibleApps`, `visiblePackages` | whole number, text list | The work apps you added that are not frozen (they show in the app drawer and search): how many, and their package names. The keyboard in use is left out, as freezing it would leave work apps without a keyboard. |
+| `visibleApps`, `visiblePackages` | whole number, text list | The work apps you added that have an icon in the app drawer and are not frozen (they show in the app drawer and search): how many, and their package names. An app without an icon is left out, as it shows nowhere. The keyboard in use is left out too, as freezing it would leave work apps without a keyboard. |
 | `unifiedLock` | boolean | Android 9+: the work profile uses the phone's lock instead of its own. |
 
 **Access:** normal.
