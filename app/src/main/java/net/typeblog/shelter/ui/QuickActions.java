@@ -62,7 +62,10 @@ final class QuickActions {
 
     static void unfreezeAll(Fragment f) {
         MainActivity main = main(f);
-        if (main != null) MainMenuActions.unfreezeAll(main);
+        if (main == null) return;
+        // Comes back when the work profile has unfrozen the apps: the count read next is the new one
+        MainMenuActions.unfreezeAll(main);
+        refresh(f);
     }
 
     static void focus(Fragment f) {
