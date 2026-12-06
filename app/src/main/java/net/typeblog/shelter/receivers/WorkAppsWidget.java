@@ -8,6 +8,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.RemoteViews;
 
 import net.typeblog.shelter.R;
@@ -54,8 +56,16 @@ public class WorkAppsWidget extends AppWidgetProvider {
         manager.notifyAppWidgetViewDataChanged(appWidgetIds, R.id.widget_grid);
     }
 
-    // The work app list, an icon or (Shelter Plus) the unread counts changed
+    // The work app list, an icon or (Shelter Plus) the unread counts changed. Always done on the
+    // main thread: from there Android 15 and later hand the work to one thread of their own, one
+    // update after the other. Started on the threads the work profile's answers arrive on, two
+    // updates can run at once, the older one can land on top of the newer one and the wrong icons
+    // are back; the caller would also wait until the cells are collected, twice.
     public static void refresh(Context context) {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            new Handler(Looper.getMainLooper()).post(() -> refresh(context));
+            return;
+        }
         try {
             AppWidgetManager manager = AppWidgetManager.getInstance(context);
             int[] ids = manager.getAppWidgetIds(new ComponentName(context, WorkAppsWidget.class));
