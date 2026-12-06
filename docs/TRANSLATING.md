@@ -2,7 +2,7 @@
 
 Shelter Plus speaks many languages. The texts it took over from the original Shelter were translated by people. The texts Shelter Plus added are in English and twelve other languages, and those twelve were made with help from machines, so they can sound stiff or be plainly wrong. A native speaker can fix that in minutes, and every fix helps everyone who uses the app in that language.
 
-The twelve languages kept complete are Arabic (`ar`), Bengali (`bn`), Spanish (`es`), Hindi (`hi`), Indonesian (`id`), Brazilian Portuguese (`pt-rBR`), Russian (`ru-rRU`), Turkish (`tr`), Ukrainian (`uk`), Urdu (`ur`), Simplified Chinese (`zh-rCN`) and Traditional Chinese (`zh-rTW`).
+The twelve languages kept complete are Arabic (`ar`), Bengali (`bn`), Spanish (`es`), Hindi (`hi`), Indonesian (`in`, the code Android uses for it; a folder called `values-id` is never shown), Brazilian Portuguese (`pt-rBR`), Russian (`ru-rRU`), Turkish (`tr`), Ukrainian (`uk`), Urdu (`ur`), Simplified Chinese (`zh-rCN`) and Traditional Chinese (`zh-rTW`).
 
 ## How to help today
 

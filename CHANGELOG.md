@@ -54,6 +54,7 @@ Fixes and safer defaults
 - Work folders and the work apps widget also show copied apps that came with the phone, such as Chrome, Gmail or YouTube.
 - The work apps widget keeps every name under its own icon when you freeze, unfreeze, copy or remove an app. Before, the names moved and the icons stayed where they were.
 - After an update from 2.0.0, the Plus tab card "Auto Freeze and rules" and the page behind it say the same: with "Auto Freeze when the screen locks" on and apps on the list, both show how many apps freeze by themselves. The card shows no number while nothing sets the freezing off.
+- Indonesian shows at last. Its texts were in a folder Android never reads (`values-id` instead of `values-in`), in the original Shelter and in 2.0.0 too, so Indonesian phones saw English.
 
 2.0.0: the Plus tab
 ===
