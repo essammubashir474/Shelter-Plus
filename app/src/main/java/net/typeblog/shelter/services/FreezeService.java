@@ -117,7 +117,8 @@ public class FreezeService extends Service {
                     }
 
                     if (shouldFreeze) {
-                        dpm.setApplicationHidden(adminComponent, app, true);
+                        // Counted for "Your stats" when the app was not frozen already
+                        net.typeblog.shelter.plus.Stats.setHiddenCounted(dpm, adminComponent, app, true);
                     }
                 }
                 sAppToFreeze.clear();

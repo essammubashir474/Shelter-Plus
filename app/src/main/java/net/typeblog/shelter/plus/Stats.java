@@ -40,6 +40,22 @@ public final class Stats {
         if (apps > 0) count(frozen ? FREEZES : UNFREEZES, apps);
     }
 
+    // Freezes or unfreezes one app the classic way (the screen-lock freeze, shortcuts, the widget,
+    // "Freeze my list"), and counts it when its state really changed. The look at the old state is
+    // for the count alone, so it may fail without stopping the freeze. Returns what Android said.
+    public static boolean setHiddenCounted(android.app.admin.DevicePolicyManager dpm,
+                                           android.content.ComponentName admin, String pkg, boolean hidden) {
+        boolean was = hidden;
+        try {
+            was = dpm.isApplicationHidden(admin, pkg);
+        } catch (RuntimeException e) {
+            // Not counted then
+        }
+        boolean done = dpm.setApplicationHidden(admin, pkg, hidden);
+        if (done && was != hidden) frozen(hidden, 1);
+        return done;
+    }
+
     public static Bundle all() {
         Bundle bundle = new Bundle();
         for (String key : ALL) bundle.putLong(key, Plus.store().getLong(key, 0));

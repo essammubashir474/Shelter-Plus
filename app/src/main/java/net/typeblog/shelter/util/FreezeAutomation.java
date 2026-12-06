@@ -180,6 +180,8 @@ public class FreezeAutomation {
             }
         }
         net.typeblog.shelter.plus.Api.workFrozen(changed, frozen);
+        // "Your stats": counted here, once, for every caller (none of them counts)
+        net.typeblog.shelter.plus.Stats.frozen(frozen, count);
         return count;
     }
 

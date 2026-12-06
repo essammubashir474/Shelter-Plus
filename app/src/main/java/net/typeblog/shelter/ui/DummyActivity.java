@@ -761,8 +761,8 @@ public class DummyActivity extends Activity {
             boolean[] packagesShouldFreeze = getIntent().getBooleanArrayExtra("linkedPackagesShouldFreeze");
 
             for (int i = 0; i < packages.length; i++) {
-                // Unfreeze everything
-                mPolicyManager.setApplicationHidden(
+                // Unfreeze everything (counted for "Your stats" when the app was frozen)
+                net.typeblog.shelter.plus.Stats.setHiddenCounted(mPolicyManager,
                         new ComponentName(this, ShelterDeviceAdminReceiver.class),
                         packages[i], false);
                 // Register freeze service
@@ -775,8 +775,8 @@ public class DummyActivity extends Activity {
         // Here is the main package to launch
         String packageName = getIntent().getStringExtra("packageName");
 
-        // Unfreeze the app first
-        mPolicyManager.setApplicationHidden(
+        // Unfreeze the app first (counted for "Your stats" when it was frozen)
+        net.typeblog.shelter.plus.Stats.setHiddenCounted(mPolicyManager,
                 new ComponentName(this, ShelterDeviceAdminReceiver.class),
                 packageName, false);
         net.typeblog.shelter.plus.Api.workFrozen(java.util.Collections.singletonList(packageName), false);
@@ -823,7 +823,8 @@ public class DummyActivity extends Activity {
         if (mIsProfileOwner) {
             String[] list = getIntent().getStringArrayExtra("list");
             for (String pkg : list) {
-                mPolicyManager.setApplicationHidden(
+                // Counted for "Your stats" when the app was not frozen already
+                net.typeblog.shelter.plus.Stats.setHiddenCounted(mPolicyManager,
                         new ComponentName(this, ShelterDeviceAdminReceiver.class),
                         pkg, true);
             }
