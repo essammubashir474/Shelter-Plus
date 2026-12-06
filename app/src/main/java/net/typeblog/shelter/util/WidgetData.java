@@ -1,12 +1,9 @@
 package net.typeblog.shelter.util;
 
-import android.appwidget.AppWidgetManager;
-import android.content.ComponentName;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 
-import net.typeblog.shelter.R;
 import net.typeblog.shelter.receivers.WorkAppsWidget;
 
 import org.json.JSONArray;
@@ -107,12 +104,6 @@ public class WidgetData {
 
     // Tell placed widgets that their content changed
     public static void refresh(Context context) {
-        try {
-            AppWidgetManager manager = AppWidgetManager.getInstance(context);
-            int[] ids = manager.getAppWidgetIds(new ComponentName(context, WorkAppsWidget.class));
-            if (ids != null && ids.length > 0) manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_grid);
-        } catch (RuntimeException e) {
-            // No widget host; nothing to refresh
-        }
+        WorkAppsWidget.refresh(context);
     }
 }

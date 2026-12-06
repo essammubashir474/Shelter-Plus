@@ -19,6 +19,15 @@ import net.typeblog.shelter.ui.DummyActivity;
 public class WorkAppsWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] appWidgetIds) {
+        update(context, manager, appWidgetIds);
+    }
+
+    // The whole widget again, every time. Only saying "the cells changed" goes wrong on Android 16
+    // (its way of handling list widgets came with Android 15): the system then puts the new icons
+    // behind the old ones it still holds, and its own copy of the cells ends up pointing at the
+    // old ones, so each name shows the icon that sat in its place before. Starting from new views
+    // leaves no old icons to point at.
+    private static void update(Context context, AppWidgetManager manager, int[] appWidgetIds) {
         for (int id : appWidgetIds) {
             RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_work_apps);
 
@@ -45,12 +54,12 @@ public class WorkAppsWidget extends AppWidgetProvider {
         manager.notifyAppWidgetViewDataChanged(appWidgetIds, R.id.widget_grid);
     }
 
-    // Shelter Plus: unread counts changed
+    // The work app list, an icon or (Shelter Plus) the unread counts changed
     public static void refresh(Context context) {
         try {
             AppWidgetManager manager = AppWidgetManager.getInstance(context);
             int[] ids = manager.getAppWidgetIds(new ComponentName(context, WorkAppsWidget.class));
-            if (ids.length > 0) manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_grid);
+            if (ids != null && ids.length > 0) update(context, manager, ids);
         } catch (RuntimeException e) {
             // No widgets
         }
