@@ -119,7 +119,12 @@ public class HubFragment extends Fragment {
                 }
                 case "AutomationFragment": {
                     int n = s.getInt("autoFreeze");
-                    return n > 0 && newTexts(c) ? c.getResources().getQuantityString(R.plurals.hub_card_auto, n, n) : null;
+                    // The same rule as the page's top card: apps on the list and a trigger that
+                    // is on, there or the classic screen-lock switch this profile keeps
+                    boolean any = net.typeblog.shelter.util.FreezeAutomation.freezesByItself(n,
+                            s.getBoolean("autoFreezeOn"),
+                            net.typeblog.shelter.util.SettingsManager.getInstance().getAutoFreezeServiceEnabled());
+                    return any && newTexts(c) ? c.getResources().getQuantityString(R.plurals.hub_card_auto, n, n) : null;
                 }
                 case "AppsPage":
                     return s.getInt("apps") == 0 && newTexts(c) ? c.getString(R.string.hub_card_apps_empty) : null;

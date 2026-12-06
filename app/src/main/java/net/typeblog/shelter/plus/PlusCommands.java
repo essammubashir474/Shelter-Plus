@@ -467,6 +467,9 @@ public final class PlusCommands {
         result.putInt("quarantined", Plus.getSet(Quarantine.PREF_QUARANTINE).size());
         result.putInt("limits", Focus.limits().size());
         result.putInt("autoFreeze", FreezeAutomation.autoPackages(context).length);
+        // Whether one of the work profile's own triggers is on (the Plus tab card shows the count
+        // only then, or with the classic screen-lock switch, which the personal profile keeps)
+        result.putBoolean("autoFreezeOn", FreezeAutomation.anyTrigger(FreezeAutomation.getSettings()));
         // The goal of the set-up guide and how far its steps are (Plus tab: the big cards and
         // the progress card). Read-only, like the rest of the summary.
         String goal = Plus.store().getString(GuideChecks.PREF_GOAL, "");

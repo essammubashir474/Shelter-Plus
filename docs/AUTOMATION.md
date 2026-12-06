@@ -2137,7 +2137,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 The status shown at the top of the Plus tab.
 
 **Arguments:** none.
-**Returns:** `apps`, `frozen`, `paused` (whole numbers), `mode` (text: current mode's **name**, `""` = none), `focusUntil` (long, `0` = no session), `quarantined`, `limits`, `autoFreeze` (whole numbers: untrusted apps, apps with a limit, apps Auto Freeze acts on).
+**Returns:** `apps`, `frozen`, `paused` (whole numbers), `mode` (text: current mode's **name**, `""` = none), `focusUntil` (long, `0` = no session), `quarantined`, `limits`, `autoFreeze` (whole numbers: untrusted apps, apps with a limit, apps Auto Freeze acts on), `autoFreezeOn` (boolean: one of the work profile's own Auto Freeze triggers is on: after a restart, at a time of day, after the screen has been off, or after an app is left; the classic "Auto Freeze when the screen locks" switch is kept by the personal profile and is not part of it).
 **Access:** normal.
 
 ```sh

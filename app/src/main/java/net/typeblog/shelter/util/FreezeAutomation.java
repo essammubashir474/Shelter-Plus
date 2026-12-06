@@ -126,6 +126,22 @@ public class FreezeAutomation {
         return result.toArray(new String[0]);
     }
 
+    // Whether one of the four triggers is on that freeze by themselves (settings: getSettings())
+    public static boolean anyTrigger(Bundle settings) {
+        return settings.getBoolean(PREF_ON_BOOT, false)
+                || settings.getInt(PREF_SCHEDULE_FREEZE, -1) >= 0
+                || settings.getInt(PREF_SCREEN_OFF_MINUTES, -1) >= 0
+                || settings.getInt(PREF_CLOSE_MINUTES, -1) >= 0;
+    }
+
+    // The one rule for "something freezes by itself", so that the Plus tab card and the top card
+    // of the page never disagree: apps are on the list (count: autoPackages) and something sets
+    // them off. That is one of the four triggers here, or the classic "Auto Freeze when the screen
+    // locks" switch, which only the personal profile keeps.
+    public static boolean freezesByItself(int count, boolean anyTrigger, boolean screenLockSwitch) {
+        return count > 0 && (anyTrigger || screenLockSwitch);
+    }
+
     // Minutes after which the app is frozen once it has been left; -1 = not at all
     public static int closeDelay(Context context, String pkg) {
         int rule = getRule(pkg);

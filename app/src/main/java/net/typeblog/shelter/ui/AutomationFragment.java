@@ -189,16 +189,18 @@ public class AutomationFragment extends WorkSettingsFragments.Base {
         HeroPreference hero = hero(screen,
                 ShortText.pick(requireContext(), R.string.automation_lead, R.string.hub_automation_desc),
                 getText(R.string.settings_page_automation_desc));
-        boolean anyTrigger = mSettings.getBoolean(FreezeAutomation.PREF_ON_BOOT, false)
-                || mSettings.getInt(FreezeAutomation.PREF_SCHEDULE_FREEZE, -1) >= 0
-                || mSettings.getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1) >= 0
-                || mSettings.getInt(FreezeAutomation.PREF_CLOSE_MINUTES, -1) >= 0;
+        // The same rule as the Plus tab card (FreezeAutomation.freezesByItself): a trigger of this
+        // page or the classic "Auto Freeze when the screen locks" switch, and apps on the list
+        boolean anyTrigger = FreezeAutomation.anyTrigger(mSettings);
+        boolean screenLock = net.typeblog.shelter.util.SettingsManager.getInstance().getAutoFreezeServiceEnabled();
         CharSequence state;
-        if (anyTrigger) {
+        if (anyTrigger || screenLock) {
             // The goal status counts the apps that freeze by themselves (and changes nothing)
             Bundle status = call(net.typeblog.shelter.plus.FeatGuide.GOAL, new Bundle(), false);
             int count = succeeded(status) ? status.getInt("autoFreeze", -1) : -1;
-            state = count >= 0 ? getResources().getQuantityString(R.plurals.automation_status_n, count, count) : null;
+            state = count < 0 ? null : FreezeAutomation.freezesByItself(count, anyTrigger, screenLock)
+                    ? getResources().getQuantityString(R.plurals.automation_status_n, count, count)
+                    : getString(R.string.automation_status_off);
         } else {
             state = getString(R.string.automation_status_off);
         }
