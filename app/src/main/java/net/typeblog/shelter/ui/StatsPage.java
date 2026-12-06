@@ -167,7 +167,11 @@ public class StatsPage extends PlusPage {
             hero.status(newTexts ? getResources().getQuantityString(R.plurals.stats_status_freezes, n, n)
                     : TextUtils.concat(getString(R.string.stats_freezes), " · ", Long.toString(freezes)), HeroPreference.TONE_GOOD);
         } else if (newTexts) {
-            hero.status(getString(R.string.stats_status_none), HeroPreference.TONE_NORMAL);
+            // "Nothing counted yet" only when that is true: with other numbers in the list and no
+            // freezes there is nothing to say here
+            boolean any = false;
+            for (long total : totals) if (total != 0) any = true;
+            if (!any) hero.status(getString(R.string.stats_status_none), HeroPreference.TONE_NORMAL);
         }
         long since = Math.min(nz(work.getLong(Stats.FIRST_USE)), nz(main.getLong(Stats.FIRST_USE)));
         PreferenceCategory numbers = section(screen, R.string.stats_numbers);
