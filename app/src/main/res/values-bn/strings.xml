@@ -426,7 +426,7 @@
     <string name="automation_api_help_desc">প্রতিটি কাজ, আর তার জন্য কী লিখতে হবে</string>
     <string name="automation_api_copy">কপি করুন</string>
     <string name="automation_api_text">একটি intent পাঠান, টার্গেট \"Activity\", প্যাকেজ net.typeblog.shelter, ক্লাস net.typeblog.shelter.ui.ApiActivity, আর এই action-গুলোর একটি:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(অটো ফ্রিজ তালিকা)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(অফিস প্রোফাইলে আপনার ইনস্টল করা প্রতিটি অ্যাপ, এখন ব্যবহৃত কীবোর্ড ছাড়া)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (টেক্সট): অ্যাপের প্যাকেজের নাম। UNFREEZE_APP \"minutes\" (পূর্ণ সংখ্যা)-ও নেয়, যাতে ততক্ষণ পরে অ্যাপটি আবার ফ্রিজ হয়।\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (টেক্সট): গ্রুপের নাম।\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: অন্য অ্যাপ থেকে নিয়ন্ত্রণ বন্ধ আছে (Plus ট্যাব, অটো ফ্রিজ ও নিয়ম, অন্য অ্যাপ)।</string>
+    <string name="api_not_allowed">Shelter: অন্য অ্যাপ থেকে নিয়ন্ত্রণ বন্ধ আছে (অটো ফ্রিজ ও নিয়ম)।</string>
     <string name="api_no_such_group">Shelter: এই নামে কোনো গ্রুপ নেই।</string>
     <string name="api_screenshot_sync_on">স্ক্রিনশট সিঙ্ক চালু আছে</string>
     <string name="api_screenshot_sync_off">স্ক্রিনশট সিঙ্ক বন্ধ আছে</string>

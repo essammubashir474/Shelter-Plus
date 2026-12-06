@@ -385,7 +385,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="automation_api_help_desc">Her işlem ve onun için ne doldurulacağı</string>
     <string name="automation_api_copy">Kopyala</string>
     <string name="automation_api_text">\"Activity\" hedefli bir intent\'i net.typeblog.shelter paketine, net.typeblog.shelter.ui.ApiActivity sınıfına, şu işlemlerden biriyle gönderin:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(Otomatik Dondur listesi)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(kullanımdaki klavye hariç, iş profiline yüklediğiniz tüm uygulamalar)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (metin): uygulamanın paket adı. UNFREEZE_APP ayrıca, o süre sonunda uygulamayı yeniden dondurmak için \"minutes\" (tam sayı) alır.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (metin): grubun adı.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: diğer uygulamaların kontrolü kapalı (Plus sekmesi, Dondurma ve kurallar, Diğer uygulamalar).</string>
+    <string name="api_not_allowed">Shelter: diğer uygulamaların kontrolü kapalı (Dondurma ve kurallar).</string>
     <string name="api_no_such_group">Shelter: bu adda bir grup yok.</string>
     <string name="api_screenshot_sync_on">Ekran görüntüsü eşitleme açık</string>
     <string name="api_screenshot_sync_off">Ekran görüntüsü eşitleme kapalı</string>

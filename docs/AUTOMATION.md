@@ -89,7 +89,7 @@ The arguments `owner` and `fromUi` are reserved for Shelter's own screens and ar
 
 ### Who receives answers and events
 
-Choose it under Automation → Other apps → **Who may receive answers and events**, or with [`main.setApiReceivers`](#mainsetapireceivers).
+Choose it under Plus tab → Auto Freeze and rules → Other apps → **Who may receive answers and events**, or with [`main.setApiReceivers`](#mainsetapireceivers).
 
 | Choice | Answers | Events |
 |---|---|---|
@@ -302,7 +302,7 @@ Block **Broadcast receive**, Action `net.typeblog.shelter.api.RESULT`, store the
 
 `setFrozen` that worked: `ok=true`, `error=""`, `failed=""`, `json={"ok":true,"failed":[]}`.
 
-A refused command: `ok=false`, `error="Shelter: control by other apps is switched off (Plus tab, Auto Freeze and rules, Other apps)."`.
+A refused command: `ok=false`, `error="Shelter: control by other apps is off (Auto Freeze and rules)."`.
 
 ---
 
@@ -2581,8 +2581,8 @@ Or let Shelter check daily (`main.setBool`, `key` = `plus_update_auto`, `value` 
 
 ## Troubleshooting
 
-**The result says "Shelter: control by other apps is switched off (Plus tab, Auto Freeze and rules, Other apps)."**
-Switch on Automation → Other apps → "Let other apps control Shelter".
+**The result says "Shelter: control by other apps is off (Auto Freeze and rules)."**
+Switch on Plus tab → Auto Freeze and rules → Other apps → "Let other apps control Shelter".
 
 **"This command can delete or expose data. Turn on …"**
 The command is marked *delete/expose*. Switch on "Allow commands that can delete or expose data", or do it on Shelter's screens.

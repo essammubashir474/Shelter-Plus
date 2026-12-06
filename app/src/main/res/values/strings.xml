@@ -456,7 +456,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="automation_api_help_desc">Each action, and what to fill in for it</string>
     <string name="automation_api_copy">Copy</string>
     <string name="automation_api_text">Send an intent with target \"Activity\" to package net.typeblog.shelter, class net.typeblog.shelter.ui.ApiActivity, with one of these actions:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(the Auto Freeze list)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(every app you installed in the work profile, except the keyboard in use)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (text): the app\'s package name. UNFREEZE_APP also takes \"minutes\" (whole number) to freeze it again after that time.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (text): the group\'s name.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: control by other apps is switched off (Plus tab, Auto Freeze and rules, Other apps).</string>
+    <string name="api_not_allowed">Shelter: control by other apps is off (Auto Freeze and rules).</string>
     <string name="api_no_such_group">Shelter: there is no group with that name.</string>
     <string name="api_screenshot_sync_on">Screenshot sync is on</string>
     <string name="api_screenshot_sync_off">Screenshot sync is off</string>

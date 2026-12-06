@@ -413,7 +413,7 @@
     <string name="automation_api_help_desc">每個動作，以及需要填寫的內容</string>
     <string name="automation_api_copy">複製</string>
     <string name="automation_api_text">傳送一個目標為「Activity」的 Intent，套件 net.typeblog.shelter，類別 net.typeblog.shelter.ui.ApiActivity，動作為以下其中之一：\n\nnet.typeblog.shelter.api.FREEZE_ALL\n（「自動凍結」清單）\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n（你在工作資料夾中安裝的所有應用程式，目前使用中的鍵盤除外）\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra「package」（文字）：應用程式的套件名稱。UNFREEZE_APP 也可接收「minutes」（整數），在這段時間後再次凍結該應用程式。\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra「group」（文字）：群組名稱。\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter：其他應用程式的控制已關閉（「Plus」分頁 &gt;「自動凍結與規則」&gt;「其他應用程式」）。</string>
+    <string name="api_not_allowed">Shelter：其他應用程式的控制已關閉（「自動凍結與規則」）。</string>
     <string name="api_no_such_group">Shelter：沒有這個名稱的群組。</string>
     <string name="api_screenshot_sync_on">螢幕截圖同步已開啟</string>
     <string name="api_screenshot_sync_off">螢幕截圖同步已關閉</string>

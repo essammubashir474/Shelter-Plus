@@ -399,7 +399,7 @@
     <string name="automation_api_help_desc">ہر ایکشن، اور اس میں کیا بھرنا ہے</string>
     <string name="automation_api_copy">کاپی کریں</string>
     <string name="automation_api_text">ٹارگٹ \"Activity\" والا ایک intent پیکیج net.typeblog.shelter، کلاس net.typeblog.shelter.ui.ApiActivity کو، ان میں سے کسی ایک ایکشن کے ساتھ بھیجیں:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(آٹو فریز فہرست)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(دفتری پروفائل میں آپ کی انسٹال کردہ ہر ایپ، زیر استعمال کی بورڈ کے سوا)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (متن): ایپ کا پیکیج نام۔ UNFREEZE_APP میں \"minutes\" (پورا عدد) بھی دیا جا سکتا ہے، تاکہ اتنی دیر بعد ایپ دوبارہ منجمد ہو جائے۔\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (متن): گروپ کا نام۔\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: دوسری ایپس کا کنٹرول بند ہے (Plus ٹیب، آٹو فریز اور اصول، دوسری ایپس)۔</string>
+    <string name="api_not_allowed">Shelter: دوسری ایپس کا کنٹرول بند ہے (آٹو فریز اور اصول)۔</string>
     <string name="api_no_such_group">Shelter: اس نام کا کوئی گروپ نہیں۔</string>
     <string name="api_screenshot_sync_on">اسکرین شاٹ سنک آن ہے</string>
     <string name="api_screenshot_sync_off">اسکرین شاٹ سنک بند ہے</string>

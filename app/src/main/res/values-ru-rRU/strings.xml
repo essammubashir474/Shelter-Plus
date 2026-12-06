@@ -427,7 +427,7 @@
     <string name="automation_api_help_desc">Каждое действие и что для него указать</string>
     <string name="automation_api_copy">Копировать</string>
     <string name="automation_api_text">Отправьте интент с целью «Activity» в пакет net.typeblog.shelter, класс net.typeblog.shelter.ui.ApiActivity, с одним из этих действий:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(список автозаморозки)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(все приложения, установленные вами в рабочий профиль, кроме используемой клавиатуры)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra «package» (текст): имя пакета приложения. UNFREEZE_APP также принимает «minutes» (целое число), чтобы снова заморозить приложение через это время.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra «group» (текст): название группы.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: управление другими приложениями выключено (вкладка «Plus», «Автозаморозка, правила», «Другие приложения»).</string>
+    <string name="api_not_allowed">Shelter: доступ других приложений выключен («Автозаморозка, правила»).</string>
     <string name="api_no_such_group">Shelter: группы с таким названием нет.</string>
     <string name="api_screenshot_sync_on">Синхронизация скриншотов включена</string>
     <string name="api_screenshot_sync_off">Синхронизация скриншотов выключена</string>

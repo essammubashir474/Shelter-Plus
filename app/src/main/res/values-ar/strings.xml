@@ -443,7 +443,7 @@
     <string name="automation_api_help_desc">كل إجراء، وما يجب ملؤه له</string>
     <string name="automation_api_copy">نسخ</string>
     <string name="automation_api_text">أرسل Intent بالهدف «Activity» إلى الحزمة net.typeblog.shelter، الفئة net.typeblog.shelter.ui.ApiActivity، مع أحد هذه الإجراءات:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(قائمة التجميد التلقائي)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(كل تطبيق ثبّتّه في الملف الشخصي للعمل، عدا لوحة المفاتيح المستخدمة)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra \"package\" (نص): اسم حزمة التطبيق. يقبل UNFREEZE_APP أيضًا \"minutes\" (عدد صحيح) لتجميده مجددًا بعد تلك المدة.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra \"group\" (نص): اسم المجموعة.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">&#x200F;Shelter: التحكم من التطبيقات الأخرى متوقف (تبويب Plus، تجميد تلقائي وقواعد، تطبيقات أخرى).</string>
+    <string name="api_not_allowed">&#x200F;Shelter: التحكم من التطبيقات الأخرى متوقف (تجميد تلقائي وقواعد).</string>
     <string name="api_no_such_group">&#x200F;Shelter: لا توجد مجموعة بهذا الاسم.</string>
     <string name="api_screenshot_sync_on">مزامنة لقطات الشاشة مفعّلة</string>
     <string name="api_screenshot_sync_off">مزامنة لقطات الشاشة متوقفة</string>

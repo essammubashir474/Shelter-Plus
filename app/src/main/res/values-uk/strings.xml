@@ -427,7 +427,7 @@
     <string name="automation_api_help_desc">Кожна дія і що для неї вказати</string>
     <string name="automation_api_copy">Копіювати</string>
     <string name="automation_api_text">Надішліть інтент із ціллю «Activity» до пакета net.typeblog.shelter, клас net.typeblog.shelter.ui.ApiActivity, з однією з цих дій:\n\nnet.typeblog.shelter.api.FREEZE_ALL\n(список «Автозаморожування»)\n\nnet.typeblog.shelter.api.UNFREEZE_ALL\n\nnet.typeblog.shelter.api.FREEZE_EVERYTHING\n(усі програми, які ви встановили в робочий профіль, крім поточної клавіатури)\n\nnet.typeblog.shelter.api.FREEZE_ALL_AND_LOCK\n\nnet.typeblog.shelter.api.LOCK\n\nnet.typeblog.shelter.api.FREEZE_APP\nnet.typeblog.shelter.api.UNFREEZE_APP\nnet.typeblog.shelter.api.LAUNCH_APP\nextra «package» (текст): назва пакета програми. UNFREEZE_APP також приймає «minutes» (ціле число), щоб знову заморозити програму після цього часу.\n\nnet.typeblog.shelter.api.FREEZE_GROUP\nnet.typeblog.shelter.api.UNFREEZE_GROUP\nextra «group» (текст): назва групи.\n\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_ON\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_OFF\nnet.typeblog.shelter.api.SCREENSHOT_SYNC_TOGGLE</string>
-    <string name="api_not_allowed">Shelter: керування іншими програмами вимкнено (вкладка Plus, «Автоматика й правила», «Інші програми»).</string>
+    <string name="api_not_allowed">Shelter: керування з інших програм вимкнено («Автоматика й правила»).</string>
     <string name="api_no_such_group">Shelter: групи з такою назвою немає.</string>
     <string name="api_screenshot_sync_on">Синхронізацію знімків екрана ввімкнено</string>
     <string name="api_screenshot_sync_off">Синхронізацію знімків екрана вимкнено</string>
