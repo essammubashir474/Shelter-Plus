@@ -46,9 +46,9 @@
    "text": "Shelter: there is no group with that name."
   },
   "api_not_allowed": {
-   "hash": "2a0b171e9b19a4d9",
+   "hash": "4e01396f8e46f29e",
    "kind": "string",
-   "text": "Shelter: control by other apps is switched off (Settings, Automation)."
+   "text": "Shelter: control by other apps is switched off (Plus tab, Auto Freeze and rules, Other apps)."
   },
   "api_screenshot_sync_off": {
    "hash": "3699b300cde56eb1",
@@ -232,9 +232,9 @@
    }
   },
   "automation_notification_desc": {
-   "hash": "eb911bd12e6d371f",
+   "hash": "8812f0ea9d99d5b1",
    "kind": "string",
-   "text": "Shelter is watching for the screen going off or a work app being left, as set under Automation."
+   "text": "Shelter is watching for the screen going off or a work app being left, as set under Auto Freeze and rules."
   },
   "automation_notification_title": {
    "hash": "7b82bf0dce7a6dbb",
@@ -1565,9 +1565,9 @@
    "text": "Skip"
   },
   "plugin_enable_question": {
-   "hash": "7f621f1fa0c57191",
+   "hash": "13ad3f720dd08a1d",
    "kind": "string",
-   "text": "Other apps are not allowed to control Shelter yet. Allow it? You can switch it off again in Shelter under Settings, Automation."
+   "text": "Other apps are not allowed to control Shelter yet. Allow it? You can switch it off again in Shelter: Plus tab, Auto Freeze and rules, Other apps."
   },
   "plugin_enable_yes": {
    "hash": "406e8f02c6d0377d",
@@ -10126,9 +10126,9 @@
    "text": "Switch its locks on again"
   },
   "life_assisted_repair_desc": {
-   "hash": "4d2482d117d0d802",
+   "hash": "4bb96ea06968f889",
    "kind": "string",
-   "text": "Some of them were switched off since, for example on the Security page"
+   "text": "Some of them were switched off since, for example on the Lock and security page"
   },
   "life_assisted_setup": {
    "hash": "1249388a31e906d9",
@@ -11467,9 +11467,9 @@
    "text": "Copy files, remove work profile"
   },
   "life_room_files_desc": {
-   "hash": "86ceb97d3605710d",
+   "hash": "89547e06db128630",
    "kind": "string",
-   "text": "On the Security page: Rescue files, then Delete work profile. App data is lost; export what the apps let you first. Shelter\\'s settings: Tools tab, Export."
+   "text": "On the Lock and security page: \\\"Copy all work files to my personal storage\\\", then \\\"Delete the work profile\\\". App data is lost; export what the apps let you first. Shelter\\'s settings: \\\"Export Shelter\\'s settings\\\" under Overview, backup and help."
   },
   "life_room_files_desc_short": {
    "hash": "0701a32afd43cfee",
