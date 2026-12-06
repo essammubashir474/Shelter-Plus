@@ -192,7 +192,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">Tekan lama setiap pintasan di layar utama lalu hapus. Aplikasinya tetap ada di profil kerja.</string>
     <string name="exposure_leak_apps">Aplikasi kerja di laci aplikasi</string>
-    <string name="exposure_leak_apps_ok">Semua aplikasi kerja dibekukan, jadi tidak ada yang tampil di laci aplikasi atau di pencarian</string>
+    <string name="exposure_leak_apps_ok">Semua aplikasi kerja yang Anda tambahkan dibekukan, jadi tidak ada di antaranya yang tampil di laci aplikasi atau di pencarian. Aplikasi bawaan profil kerja, seperti Kontak atau File, mungkin masih tampil.</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="other">%d aplikasi kerja tidak dibekukan, jadi tampil di laci aplikasi dan di pencarian</item>
     </plurals>
@@ -397,7 +397,7 @@
     <string name="exposure_leak_screenshots_bad_short">Screenshot kerja disalin ke galeri pribadi Anda</string>
     <string name="exposure_leak_callerid_bad_short">Panggilan masuk menampilkan nama kontak kerja</string>
     <string name="exposure_leak_search_bad_short">Aplikasi pribadi bisa menemukan kontak kerja</string>
-    <string name="exposure_leak_apps_ok_short">Semua aplikasi kerja dibekukan, tak ada yang tampil di laci aplikasi</string>
+    <string name="exposure_leak_apps_ok_short">Aplikasi yang Anda tambahkan dibekukan. Kontak atau File bisa tampil</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="other">%d aplikasi kerja tidak dibekukan dan tampil di laci aplikasi</item>
     </plurals>

@@ -195,7 +195,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">Ana ekrandaki her kısayola basılı tutup onu kaldırın. Uygulamalar iş profilinde kalır.</string>
     <string name="exposure_leak_apps">Uygulama çekmecesinde iş uygulamaları</string>
-    <string name="exposure_leak_apps_ok">Tüm iş uygulamaları dondurulmuş, bu yüzden hiçbiri uygulama çekmecesinde veya aramada görünmüyor</string>
+    <string name="exposure_leak_apps_ok">Eklediğiniz tüm iş uygulamaları dondurulmuş, bu yüzden hiçbiri uygulama çekmecesinde veya aramada görünmüyor. İş profiliyle birlikte gelen Kişiler veya Dosyalar gibi uygulamalar yine de görünebilir.</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="one">%d iş uygulaması dondurulmamış, bu yüzden uygulama çekmecesinde ve aramada görünüyor</item>
         <item quantity="other">%d iş uygulaması dondurulmamış, bu yüzden uygulama çekmecesinde ve aramada görünüyor</item>
@@ -406,7 +406,7 @@
     <string name="exposure_leak_screenshots_bad_short">İş ekran görüntüleri kişisel galerinize kopyalanıyor</string>
     <string name="exposure_leak_callerid_bad_short">Gelen aramalarda iş kişilerinin adları görünüyor</string>
     <string name="exposure_leak_search_bad_short">Kişisel uygulamalar iş kişilerini bulabilir</string>
-    <string name="exposure_leak_apps_ok_short">Her iş uygulaması dondurulmuş, uygulama çekmecesinde görünmüyor</string>
+    <string name="exposure_leak_apps_ok_short">Eklediğiniz uygulamalar dondurulmuş. Kişiler veya Dosyalar görünebilir</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="one">%d iş uygulaması dondurulmamış ve uygulama çekmecesinde görünüyor</item>
         <item quantity="other">%d iş uygulaması dondurulmamış ve uygulama çekmecesinde görünüyor</item>

@@ -198,7 +198,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">Toque e segure cada atalho na tela inicial e remova-o. Os apps continuam no perfil de trabalho.</string>
     <string name="exposure_leak_apps">Apps de trabalho na gaveta de apps</string>
-    <string name="exposure_leak_apps_ok">Todos os apps de trabalho estão suspensos, então nenhum aparece na gaveta de apps nem na pesquisa</string>
+    <string name="exposure_leak_apps_ok">Todos os apps de trabalho que você adicionou estão suspensos, então nenhum deles aparece na gaveta de apps nem na pesquisa. Apps que vieram com o perfil de trabalho, como Contatos ou Arquivos, ainda podem aparecer.</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="one">%d app de trabalho não está suspenso, então aparece na gaveta de apps e na pesquisa</item>
         <item quantity="many">%d apps de trabalho não estão suspensos, então aparecem na gaveta de apps e na pesquisa</item>
@@ -413,7 +413,7 @@
     <string name="exposure_leak_screenshots_bad_short">Capturas de trabalho são copiadas para sua galeria pessoal</string>
     <string name="exposure_leak_callerid_bad_short">Chamadas recebidas mostram nomes de contatos de trabalho</string>
     <string name="exposure_leak_search_bad_short">Apps pessoais conseguem encontrar contatos de trabalho</string>
-    <string name="exposure_leak_apps_ok_short">Todos os apps de trabalho estão suspensos e fora da gaveta de apps</string>
+    <string name="exposure_leak_apps_ok_short">O que você adicionou está suspenso. Contatos e Arquivos podem aparecer</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="one">%d app de trabalho não está suspenso e aparece na gaveta de apps</item>
         <item quantity="many">%d apps de trabalho não estão suspensos e aparecem na gaveta</item>

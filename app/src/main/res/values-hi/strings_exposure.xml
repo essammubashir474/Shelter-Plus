@@ -195,7 +195,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">होम स्क्रीन पर हर शॉर्टकट को दबाकर रखें और उसे हटाएं। ऐप वर्क प्रोफ़ाइल में ही रहते हैं।</string>
     <string name="exposure_leak_apps">ऐप ड्रॉअर में वर्क ऐप</string>
-    <string name="exposure_leak_apps_ok">हर वर्क ऐप फ़्रीज़ है, इसलिए कोई भी ऐप ड्रॉअर या सर्च में नहीं दिखता</string>
+    <string name="exposure_leak_apps_ok">आपका जोड़ा हर वर्क ऐप फ़्रीज़ है, इसलिए उनमें से कोई भी ऐप ड्रॉअर या सर्च में नहीं दिखता। वर्क प्रोफ़ाइल के साथ आए ऐप, जैसे “संपर्क” या “फ़ाइलें”, फिर भी दिख सकते हैं।</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="one">%d वर्क ऐप फ़्रीज़ नहीं है, इसलिए वह ऐप ड्रॉअर और सर्च में दिखता है</item>
         <item quantity="other">%d वर्क ऐप फ़्रीज़ नहीं हैं, इसलिए वे ऐप ड्रॉअर और सर्च में दिखते हैं</item>
@@ -406,7 +406,7 @@
     <string name="exposure_leak_screenshots_bad_short">वर्क स्क्रीनशॉट आपकी निजी गैलरी में कॉपी होते हैं</string>
     <string name="exposure_leak_callerid_bad_short">आने वाली कॉल पर वर्क संपर्कों के नाम दिखते हैं</string>
     <string name="exposure_leak_search_bad_short">निजी ऐप वर्क संपर्क ढूंढ सकते हैं</string>
-    <string name="exposure_leak_apps_ok_short">हर वर्क ऐप फ़्रीज़ है, इसलिए कोई ऐप ड्रॉअर में नहीं दिखता</string>
+    <string name="exposure_leak_apps_ok_short">आपका जोड़ा हर वर्क ऐप फ़्रीज़ है। “संपर्क” या “फ़ाइलें” दिख सकते हैं</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="one">%d वर्क ऐप फ़्रीज़ नहीं है और ऐप ड्रॉअर में दिखता है</item>
         <item quantity="other">%d वर्क ऐप फ़्रीज़ नहीं हैं और ऐप ड्रॉअर में दिखते हैं</item>

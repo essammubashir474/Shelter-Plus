@@ -186,7 +186,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">ہوم اسکرین پر ہر شارٹ کٹ کو دبائے رکھیں اور ہٹا دیں۔ ایپس دفتری پروفائل میں رہیں گی۔</string>
     <string name="exposure_leak_apps">ایپ ڈراور میں دفتری ایپس</string>
-    <string name="exposure_leak_apps_ok">ہر دفتری ایپ منجمد ہے، اس لیے ایپ ڈراور یا تلاش میں کوئی نہیں دکھتی</string>
+    <string name="exposure_leak_apps_ok">آپ کی شامل کردہ ہر دفتری ایپ منجمد ہے، اس لیے ان میں سے کوئی بھی ایپ ڈراور یا تلاش میں نہیں دکھتی۔ دفتری پروفائل کے ساتھ آنے والی ایپس، جیسے “رابطے” یا “فائلیں”، پھر بھی دکھ سکتی ہیں۔</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="one">%d دفتری ایپ منجمد نہیں، اس لیے وہ ایپ ڈراور اور تلاش میں دکھتی ہے</item>
         <item quantity="other">%d دفتری ایپس منجمد نہیں، اس لیے وہ ایپ ڈراور اور تلاش میں دکھتی ہیں</item>
@@ -386,7 +386,7 @@
     <string name="exposure_leak_screenshots_bad_short">دفتری اسکرین شاٹس آپ کی ذاتی گیلری میں کاپی ہوتے ہیں</string>
     <string name="exposure_leak_callerid_bad_short">آنے والی کالز پر دفتری رابطوں کے نام دکھتے ہیں</string>
     <string name="exposure_leak_search_bad_short">ذاتی ایپس دفتری رابطے ڈھونڈ سکتی ہیں</string>
-    <string name="exposure_leak_apps_ok_short">ہر دفتری ایپ منجمد ہے، اس لیے ایپ ڈراور میں کوئی نہیں دکھتی</string>
+    <string name="exposure_leak_apps_ok_short">آپ کی شامل کردہ دفتری ایپس منجمد ہیں۔ “رابطے” یا “فائلیں” دکھ سکتی ہیں</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="one">%d دفتری ایپ منجمد نہیں اور ایپ ڈراور میں دکھتی ہے</item>
         <item quantity="other">%d دفتری ایپس منجمد نہیں اور ایپ ڈراور میں دکھتی ہیں</item>

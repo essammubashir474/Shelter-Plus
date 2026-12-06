@@ -196,7 +196,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">Mantén pulsado cada acceso directo en la pantalla de inicio y quítalo. Las apps se quedan en el perfil de trabajo.</string>
     <string name="exposure_leak_apps">Apps de trabajo en el cajón de apps</string>
-    <string name="exposure_leak_apps_ok">Todas las apps de trabajo están suspendidas, así que ninguna aparece en el cajón de apps ni en la búsqueda</string>
+    <string name="exposure_leak_apps_ok">Todas las apps de trabajo que añadiste están suspendidas, así que ninguna de ellas aparece en el cajón de apps ni en la búsqueda. Las apps que venían con el perfil de trabajo, como Contactos o Archivos, pueden seguir apareciendo.</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="one">%d app de trabajo no está suspendida, así que aparece en el cajón de apps y en la búsqueda</item>
         <item quantity="many">%d apps de trabajo no están suspendidas, así que aparecen en el cajón de apps y en la búsqueda</item>
@@ -411,7 +411,7 @@
     <string name="exposure_leak_screenshots_bad_short">Las capturas de trabajo se copian a tu galería personal</string>
     <string name="exposure_leak_callerid_bad_short">Las llamadas entrantes muestran nombres de contactos de trabajo</string>
     <string name="exposure_leak_search_bad_short">Las apps personales pueden encontrar contactos de trabajo</string>
-    <string name="exposure_leak_apps_ok_short">Todas las apps de trabajo están suspendidas: ninguna sale en el cajón</string>
+    <string name="exposure_leak_apps_ok_short">Suspendidas las apps que añadiste. Contactos o Archivos pueden salir</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="one">%d app de trabajo sin suspender aparece en el cajón de apps</item>
         <item quantity="many">%d apps de trabajo sin suspender aparecen en el cajón de apps</item>

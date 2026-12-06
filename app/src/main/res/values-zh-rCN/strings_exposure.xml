@@ -192,7 +192,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">在主屏幕上长按每个快捷方式并移除。应用会留在工作资料中。</string>
     <string name="exposure_leak_apps">应用抽屉中的工作应用</string>
-    <string name="exposure_leak_apps_ok">所有工作应用都已冻结，所以应用抽屉和搜索中都不会显示</string>
+    <string name="exposure_leak_apps_ok">你添加的所有工作应用都已冻结，所以它们不会出现在应用抽屉和搜索中。工作资料自带的应用（如「通讯录」或「文件」）可能仍会显示。</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="other">%d 个工作应用未冻结，所以会显示在应用抽屉和搜索中</item>
     </plurals>
@@ -395,7 +395,7 @@
     <string name="exposure_leak_screenshots_bad_short">工作截图会复制到你的个人相册</string>
     <string name="exposure_leak_callerid_bad_short">来电会显示工作联系人的名字</string>
     <string name="exposure_leak_search_bad_short">个人应用能找到工作联系人</string>
-    <string name="exposure_leak_apps_ok_short">所有工作应用都已冻结，应用抽屉中不会显示</string>
+    <string name="exposure_leak_apps_ok_short">你添加的工作应用都已冻结。「通讯录」或「文件」可能仍会显示</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="other">%d 个工作应用未冻结，会显示在应用抽屉中</item>
     </plurals>

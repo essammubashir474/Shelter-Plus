@@ -201,7 +201,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">Нажмите и удерживайте каждый ярлык на главном экране и удалите его. Приложения останутся в рабочем профиле.</string>
     <string name="exposure_leak_apps">Рабочие приложения в меню приложений</string>
-    <string name="exposure_leak_apps_ok">Все рабочие приложения заморожены, поэтому их не видно ни в меню приложений, ни в поиске</string>
+    <string name="exposure_leak_apps_ok">Все рабочие приложения, которые вы добавили, заморожены, поэтому их не видно ни в меню приложений, ни в поиске. Приложения, которые были в рабочем профиле с самого начала, например «Контакты» или «Файлы», могут быть видны по-прежнему.</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="one">%d рабочее приложение не заморожено, поэтому видно в меню приложений и в поиске</item>
         <item quantity="few">%d рабочих приложения не заморожены, поэтому видны в меню приложений и в поиске</item>
@@ -422,7 +422,7 @@
     <string name="exposure_leak_screenshots_bad_short">Рабочие скриншоты копируются в вашу личную галерею</string>
     <string name="exposure_leak_callerid_bad_short">При входящих звонках видны имена рабочих контактов</string>
     <string name="exposure_leak_search_bad_short">Личные приложения могут найти рабочие контакты</string>
-    <string name="exposure_leak_apps_ok_short">Все рабочие приложения заморожены и не видны в меню приложений</string>
+    <string name="exposure_leak_apps_ok_short">Всё добавленное заморожено. «Контакты» или «Файлы» могут быть видны</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="one">%d рабочее приложение не заморожено и видно в меню приложений</item>
         <item quantity="few">%d рабочих приложения не заморожены и видны в меню приложений</item>

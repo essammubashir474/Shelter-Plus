@@ -195,7 +195,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">হোম স্ক্রিনে প্রতিটি শর্টকাট টাচ করে ধরে রাখুন আর সরিয়ে দিন। অ্যাপগুলো অফিস প্রোফাইলেই থাকে।</string>
     <string name="exposure_leak_apps">অ্যাপ ড্রয়ারে অফিস অ্যাপ</string>
-    <string name="exposure_leak_apps_ok">প্রতিটি অফিস অ্যাপ ফ্রিজ করা, তাই অ্যাপ ড্রয়ারে বা সার্চে কোনোটি দেখা যায় না</string>
+    <string name="exposure_leak_apps_ok">আপনার যোগ করা প্রতিটি অফিস অ্যাপ ফ্রিজ করা, তাই সেগুলোর কোনোটি অ্যাপ ড্রয়ারে বা সার্চে দেখা যায় না। অফিস প্রোফাইলের সঙ্গে আসা অ্যাপ, যেমন “পরিচিতি” বা “ফাইল”, তবু দেখা যেতে পারে।</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="one">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, তাই অ্যাপ ড্রয়ারে ও সার্চে দেখা যায়</item>
         <item quantity="other">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, তাই অ্যাপ ড্রয়ারে ও সার্চে দেখা যায়</item>
@@ -404,7 +404,7 @@
     <string name="exposure_leak_screenshots_bad_short">অফিসের স্ক্রিনশট আপনার ব্যক্তিগত গ্যালারিতে কপি হয়</string>
     <string name="exposure_leak_callerid_bad_short">ইনকামিং কলে অফিসের পরিচিতির নাম দেখায়</string>
     <string name="exposure_leak_search_bad_short">ব্যক্তিগত অ্যাপ অফিসের পরিচিতি খুঁজে পায়</string>
-    <string name="exposure_leak_apps_ok_short">প্রতিটি অফিস অ্যাপ ফ্রিজ করা, তাই অ্যাপ ড্রয়ারে কোনোটি নেই</string>
+    <string name="exposure_leak_apps_ok_short">আপনার যোগ করা অফিস অ্যাপ ফ্রিজ করা। “পরিচিতি” বা “ফাইল” দেখা যেতে পারে</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="one">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, অ্যাপ ড্রয়ারে দেখা যায়</item>
         <item quantity="other">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, অ্যাপ ড্রয়ারে দেখা যায়</item>

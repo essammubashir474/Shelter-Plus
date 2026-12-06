@@ -183,7 +183,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">在主畫面上長按每個捷徑並移除。應用程式仍會留在工作資料夾中。</string>
     <string name="exposure_leak_apps">應用程式抽屜中的工作應用程式</string>
-    <string name="exposure_leak_apps_ok">所有工作應用程式都已凍結，不會出現在應用程式抽屜或搜尋結果中</string>
+    <string name="exposure_leak_apps_ok">你新增的所有工作應用程式都已凍結，因此不會出現在應用程式抽屜或搜尋結果中。工作資料夾內建的應用程式（例如「聯絡人」或「檔案」）可能仍會顯示。</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="other">%d 個工作應用程式未凍結，所以會出現在應用程式抽屜和搜尋結果中</item>
     </plurals>
@@ -377,7 +377,7 @@
     <string name="exposure_leak_screenshots_bad_short">工作螢幕截圖會複製到你的個人相簿</string>
     <string name="exposure_leak_callerid_bad_short">來電會顯示工作聯絡人的名稱</string>
     <string name="exposure_leak_search_bad_short">個人應用程式能找到工作聯絡人</string>
-    <string name="exposure_leak_apps_ok_short">所有工作應用程式都已凍結，不會出現在應用程式抽屜中</string>
+    <string name="exposure_leak_apps_ok_short">你新增的工作應用程式都已凍結。「聯絡人」或「檔案」可能仍會顯示</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="other">%d 個工作應用程式未凍結，會出現在應用程式抽屜中</item>
     </plurals>

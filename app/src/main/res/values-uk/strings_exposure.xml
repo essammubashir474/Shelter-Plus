@@ -201,7 +201,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">Натисніть і утримуйте кожен ярлик на головному екрані та видаліть його. Програми залишаться в робочому профілі.</string>
     <string name="exposure_leak_apps">Робочі програми в меню програм</string>
-    <string name="exposure_leak_apps_ok">Усі робочі програми заморожено, тому жодної не видно в меню програм чи в пошуку</string>
+    <string name="exposure_leak_apps_ok">Усі робочі програми, які ви додали, заморожено, тому жодної з них не видно в меню програм чи в пошуку. Програми, які були в робочому профілі з самого початку, як-от «Контакти» чи «Файли», може бути видно й далі.</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="one">%d робоча програма не заморожена, тому її видно в меню програм і в пошуку</item>
         <item quantity="few">%d робочі програми не заморожено, тому їх видно в меню програм і в пошуку</item>
@@ -424,7 +424,7 @@
     <string name="exposure_leak_screenshots_bad_short">Робочі знімки екрана копіюються в особисту галерею</string>
     <string name="exposure_leak_callerid_bad_short">Вхідні дзвінки показують імена робочих контактів</string>
     <string name="exposure_leak_search_bad_short">Особисті програми можуть знаходити робочі контакти</string>
-    <string name="exposure_leak_apps_ok_short">Усі робочі програми заморожено, і в меню програм їх не видно</string>
+    <string name="exposure_leak_apps_ok_short">Додані вами програми заморожено. «Контакти» чи «Файли» може бути видно</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="one">%d робоча програма не заморожена й видна в меню програм</item>
         <item quantity="few">%d робочі програми не заморожено, їх видно в меню програм</item>

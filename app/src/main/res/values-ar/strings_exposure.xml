@@ -207,7 +207,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">اضغط مطولًا على كل اختصار على الشاشة الرئيسية وأزله. تبقى التطبيقات في الملف الشخصي للعمل.</string>
     <string name="exposure_leak_apps">تطبيقات العمل في درج التطبيقات</string>
-    <string name="exposure_leak_apps_ok">كل تطبيقات العمل مجمّدة، فلا يظهر أي منها في درج التطبيقات أو في البحث</string>
+    <string name="exposure_leak_apps_ok">كل تطبيقات العمل التي أضفتها مجمّدة، فلا يظهر أي منها في درج التطبيقات أو في البحث. التطبيقات التي جاءت مع الملف الشخصي للعمل، مثل «جهات الاتصال» أو «الملفات»، قد تبقى ظاهرة.</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="zero">%d تطبيق عمل غير مجمّد، فتظهر في درج التطبيقات وفي البحث</item>
         <item quantity="one">تطبيق عمل واحد غير مجمّد، فيظهر في درج التطبيقات وفي البحث</item>
@@ -440,7 +440,7 @@
     <string name="exposure_leak_screenshots_bad_short">تُنسخ لقطات شاشة العمل إلى معرض صورك الشخصي</string>
     <string name="exposure_leak_callerid_bad_short">تُظهر المكالمات الواردة أسماء جهات اتصال العمل</string>
     <string name="exposure_leak_search_bad_short">يمكن للتطبيقات الشخصية العثور على جهات اتصال العمل</string>
-    <string name="exposure_leak_apps_ok_short">كل تطبيقات العمل مجمّدة، فلا يظهر أي منها في درج التطبيقات</string>
+    <string name="exposure_leak_apps_ok_short">تطبيقات العمل التي أضفتها مجمّدة. قد تظهر «جهات الاتصال» أو «الملفات»</string>
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="zero">%d تطبيق عمل غير مجمّد ويظهر في درج التطبيقات</item>
         <item quantity="one">تطبيق عمل واحد غير مجمّد ويظهر في درج التطبيقات</item>

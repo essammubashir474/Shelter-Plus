@@ -195,7 +195,7 @@
     </plurals>
     <string name="exposure_leak_shortcuts_fix">Touch and hold each shortcut on the home screen and remove it. The apps stay in the work profile.</string>
     <string name="exposure_leak_apps">Work apps in the app drawer</string>
-    <string name="exposure_leak_apps_ok">Every work app is frozen, so none shows in the app drawer or in search</string>
+    <string name="exposure_leak_apps_ok">Every work app you added is frozen, so none of them shows in the app drawer or in search. Apps that came with the work profile, such as Contacts or Files, may still show.</string>
     <plurals name="exposure_leak_apps_bad">
         <item quantity="one">%d work app is not frozen, so it shows in the app drawer and in search</item>
         <item quantity="other">%d work apps are not frozen, so they show in the app drawer and in search</item>
@@ -466,7 +466,7 @@
     <!-- max 70 -->
     <string name="exposure_leak_search_bad_short">Personal apps can find work contacts</string>
     <!-- max 70 -->
-    <string name="exposure_leak_apps_ok_short">Every work app is frozen, so none shows in the app drawer</string>
+    <string name="exposure_leak_apps_ok_short">Every work app you added is frozen. Contacts or Files may still show</string>
     <!-- max 70: %d: work apps that are not frozen -->
     <plurals name="exposure_leak_apps_bad_short">
         <item quantity="one">%d work app is not frozen and shows in the app drawer</item>
