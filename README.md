@@ -51,7 +51,7 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
 
 Verified on the Honor phone (1.9.1-honor7): freezing after leaving an app and the rule per app, timed unfreeze, the plugin inside a real MacroDroid, File Shuttle setup and browsing, the Work tab in a personal app's file picker, copying a folder into the work profile, folder sync into the work profile, copying work files out, the "Delete work profile" and "Unfreeze all" tiles, storage and data usage, the VPN status, notification readers, restrictions, pausing, the shortcut check, installing an APK file into the work profile through Shizuku without any Honor prompt, and uninstalling a work app. Everything else was tested on the Android 16 emulator only. Not tested anywhere yet: the work profile lock settings on the phone, the VPN helper's "make always-on" step with a real VPN app, and the home screen widget on Honor's launcher.
 
-The Plus tab (2.0.0) and everything new in 2.1.0 have been tested on Android 16 emulators only, debug and release build, including an update from 2.0.0 to 2.1.0 that kept the work profile and the settings. They have not been tested on the Honor phone yet. NFC tags could not be tested (the emulator has no NFC).
+The Plus tab (2.0.0) and everything new in 2.1.0 have been tested on Android 16 emulators, debug and release build, including an update from 2.0.0 to 2.1.0 that kept the work profile and the settings. On the Honor phone, 2.0.0 was checked only for installing over 1.9.1-honor7 (the work profile stayed), the Plus tab, the work app list, the health check and the update check. Nothing new in 2.1.0 has been tried on a phone yet. NFC tags could not be tested (the emulator has no NFC).
 
 Internet access
 ===
