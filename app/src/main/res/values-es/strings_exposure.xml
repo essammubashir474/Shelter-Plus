@@ -202,7 +202,7 @@
         <item quantity="many">%d apps de trabajo no están suspendidas, así que aparecen en el cajón de apps y en la búsqueda</item>
         <item quantity="other">%d apps de trabajo no están suspendidas, así que aparecen en el cajón de apps y en la búsqueda</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">¿Suspender ahora todas las apps que instalaste en el perfil de trabajo? Desaparecen del cajón de apps hasta que las reanudes en Shelter. La suspensión automática puede hacerlo cada vez que sales de una app.</string>
+    <string name="exposure_leak_apps_fix">¿Suspender ahora todas las apps de trabajo que aparecen en el cajón de apps? Desaparecen del cajón de apps hasta que las reanudes en Shelter. La suspensión automática puede hacerlo cada vez que sales de una app.</string>
     <string name="exposure_freeze_all">Suspender todas</string>
     <string name="exposure_leaks_notifications">Notificaciones</string>
     <string name="exposure_leak_lockscreen">Notificaciones de trabajo en la pantalla de bloqueo</string>

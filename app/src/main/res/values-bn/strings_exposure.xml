@@ -200,7 +200,7 @@
         <item quantity="one">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, তাই অ্যাপ ড্রয়ারে ও সার্চে দেখা যায়</item>
         <item quantity="other">%dটি অফিস অ্যাপ ফ্রিজ করা নেই, তাই অ্যাপ ড্রয়ারে ও সার্চে দেখা যায়</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">অফিস প্রোফাইলে আপনার ইনস্টল করা সব অ্যাপ এখনই ফ্রিজ করবেন? Shelter-এ আনফ্রিজ না করা পর্যন্ত এগুলো অ্যাপ ড্রয়ার থেকে উধাও থাকবে। অটো ফ্রিজ প্রতিবার অ্যাপ ছেড়ে যাওয়ার সময় এটি করতে পারে।</string>
+    <string name="exposure_leak_apps_fix">অ্যাপ ড্রয়ারে দেখা যায় এমন সব অফিস অ্যাপ এখনই ফ্রিজ করবেন? Shelter-এ আনফ্রিজ না করা পর্যন্ত এগুলো অ্যাপ ড্রয়ার থেকে উধাও থাকবে। অটো ফ্রিজ প্রতিবার অ্যাপ ছেড়ে যাওয়ার সময় এটি করতে পারে।</string>
     <string name="exposure_freeze_all">সব ফ্রিজ করুন</string>
     <string name="exposure_leaks_notifications">বিজ্ঞপ্তি</string>
     <string name="exposure_leak_lockscreen">লক স্ক্রিনে অফিসের বিজ্ঞপ্তি</string>

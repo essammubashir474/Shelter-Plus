@@ -204,7 +204,7 @@
         <item quantity="many">%d apps de trabalho não estão suspensos, então aparecem na gaveta de apps e na pesquisa</item>
         <item quantity="other">%d apps de trabalho não estão suspensos, então aparecem na gaveta de apps e na pesquisa</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">Suspender agora todos os apps que você instalou no perfil de trabalho? Eles somem da gaveta de apps até você reativá-los no Shelter. A Auto-Suspensão pode fazer isso sempre que você sai de um app.</string>
+    <string name="exposure_leak_apps_fix">Suspender agora todos os apps de trabalho que aparecem na gaveta de apps? Eles somem da gaveta de apps até você reativá-los no Shelter. A Auto-Suspensão pode fazer isso sempre que você sai de um app.</string>
     <string name="exposure_freeze_all">Suspender tudo</string>
     <string name="exposure_leaks_notifications">Notificações</string>
     <string name="exposure_leak_lockscreen">Notificações de trabalho na tela de bloqueio</string>

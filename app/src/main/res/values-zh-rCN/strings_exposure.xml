@@ -196,7 +196,7 @@
     <plurals name="exposure_leak_apps_bad">
         <item quantity="other">%d 个工作应用未冻结，所以会显示在应用抽屉和搜索中</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">现在冻结你在工作资料中安装的所有应用？在你用 Shelter 解冻之前，它们不会出现在应用抽屉中。自动冻结可以在你每次离开应用时自动完成这一步。</string>
+    <string name="exposure_leak_apps_fix">现在冻结应用抽屉中显示的所有工作应用？在你用 Shelter 解冻之前，它们不会出现在应用抽屉中。自动冻结可以在你每次离开应用时自动完成这一步。</string>
     <string name="exposure_freeze_all">全部冻结</string>
     <string name="exposure_leaks_notifications">通知</string>
     <string name="exposure_leak_lockscreen">锁屏上的工作通知</string>

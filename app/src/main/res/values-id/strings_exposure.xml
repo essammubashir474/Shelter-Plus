@@ -196,7 +196,7 @@
     <plurals name="exposure_leak_apps_bad">
         <item quantity="other">%d aplikasi kerja tidak dibekukan, jadi tampil di laci aplikasi dan di pencarian</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">Bekukan sekarang semua aplikasi yang Anda pasang di profil kerja? Aplikasi itu hilang dari laci aplikasi sampai Anda mencairkannya di Shelter. Bekukan Otomatis bisa melakukan ini setiap kali Anda keluar dari aplikasi.</string>
+    <string name="exposure_leak_apps_fix">Bekukan sekarang semua aplikasi kerja yang tampil di laci aplikasi? Aplikasi itu hilang dari laci aplikasi sampai Anda mencairkannya di Shelter. Bekukan Otomatis bisa melakukan ini setiap kali Anda keluar dari aplikasi.</string>
     <string name="exposure_freeze_all">Bekukan semua</string>
     <string name="exposure_leaks_notifications">Notifikasi</string>
     <string name="exposure_leak_lockscreen">Notifikasi kerja di layar kunci</string>

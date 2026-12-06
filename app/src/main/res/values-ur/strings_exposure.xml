@@ -191,7 +191,7 @@
         <item quantity="one">%d دفتری ایپ منجمد نہیں، اس لیے وہ ایپ ڈراور اور تلاش میں دکھتی ہے</item>
         <item quantity="other">%d دفتری ایپس منجمد نہیں، اس لیے وہ ایپ ڈراور اور تلاش میں دکھتی ہیں</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">دفتری پروفائل میں آپ کی انسٹال کی ہوئی ہر ایپ ابھی منجمد کریں؟ جب تک آپ انہیں Shelter میں غیر منجمد نہ کریں، وہ ایپ ڈراور سے غائب رہیں گی۔ آٹو فریز یہ ہر بار کر سکتا ہے جب آپ کوئی ایپ چھوڑیں۔</string>
+    <string name="exposure_leak_apps_fix">ایپ ڈراور میں دکھنے والی ہر دفتری ایپ ابھی منجمد کریں؟ جب تک آپ انہیں Shelter میں غیر منجمد نہ کریں، وہ ایپ ڈراور سے غائب رہیں گی۔ آٹو فریز یہ ہر بار کر سکتا ہے جب آپ کوئی ایپ چھوڑیں۔</string>
     <string name="exposure_freeze_all">سب منجمد کریں</string>
     <string name="exposure_leaks_notifications">اطلاعات</string>
     <string name="exposure_leak_lockscreen">لاک اسکرین پر دفتری اطلاعات</string>

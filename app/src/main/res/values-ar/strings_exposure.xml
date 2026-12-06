@@ -216,7 +216,7 @@
         <item quantity="many">%d تطبيق عمل غير مجمّد، فتظهر في درج التطبيقات وفي البحث</item>
         <item quantity="other">%d تطبيق عمل غير مجمّد، فتظهر في درج التطبيقات وفي البحث</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">هل تريد تجميد كل تطبيق ثبّته في الملف الشخصي للعمل الآن؟ ستختفي من درج التطبيقات حتى تلغي تجميدها في Shelter. يمكن للتجميد التلقائي فعل ذلك كلما خرجت من تطبيق.</string>
+    <string name="exposure_leak_apps_fix">هل تريد تجميد كل تطبيقات العمل التي تظهر في درج التطبيقات الآن؟ ستختفي من درج التطبيقات حتى تلغي تجميدها في Shelter. يمكن للتجميد التلقائي فعل ذلك كلما خرجت من تطبيق.</string>
     <string name="exposure_freeze_all">تجميد الكل</string>
     <string name="exposure_leaks_notifications">الإشعارات</string>
     <string name="exposure_leak_lockscreen">إشعارات العمل على شاشة القفل</string>

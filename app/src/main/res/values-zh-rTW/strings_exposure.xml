@@ -187,7 +187,7 @@
     <plurals name="exposure_leak_apps_bad">
         <item quantity="other">%d 個工作應用程式未凍結，所以會出現在應用程式抽屜和搜尋結果中</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">要立即凍結你在工作資料夾中安裝的所有應用程式嗎？它們會從應用程式抽屜中消失，直到你在 Shelter 中解凍為止。「自動凍結」可以在你每次離開應用程式時自動這麼做。</string>
+    <string name="exposure_leak_apps_fix">要立即凍結應用程式抽屜中顯示的所有工作應用程式嗎？它們會從應用程式抽屜中消失，直到你在 Shelter 中解凍為止。「自動凍結」可以在你每次離開應用程式時自動這麼做。</string>
     <string name="exposure_freeze_all">全部凍結</string>
     <string name="exposure_leaks_notifications">通知</string>
     <string name="exposure_leak_lockscreen">螢幕鎖定畫面上的工作通知</string>

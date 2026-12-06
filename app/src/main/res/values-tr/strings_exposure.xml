@@ -200,7 +200,7 @@
         <item quantity="one">%d iş uygulaması dondurulmamış, bu yüzden uygulama çekmecesinde ve aramada görünüyor</item>
         <item quantity="other">%d iş uygulaması dondurulmamış, bu yüzden uygulama çekmecesinde ve aramada görünüyor</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">İş profiline yüklediğiniz tüm uygulamalar şimdi dondurulsun mu? Shelter\'da aktifleştirene kadar uygulama çekmecesinden kaybolurlar. Otomatik Dondur bunu bir uygulamadan her çıktığınızda yapabilir.</string>
+    <string name="exposure_leak_apps_fix">Uygulama çekmecesinde görünen tüm iş uygulamaları şimdi dondurulsun mu? Shelter\'da aktifleştirene kadar uygulama çekmecesinden kaybolurlar. Otomatik Dondur bunu bir uygulamadan her çıktığınızda yapabilir.</string>
     <string name="exposure_freeze_all">Tümünü dondur</string>
     <string name="exposure_leaks_notifications">Bildirimler</string>
     <string name="exposure_leak_lockscreen">Kilit ekranında iş bildirimleri</string>

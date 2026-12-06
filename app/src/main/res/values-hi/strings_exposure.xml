@@ -200,7 +200,7 @@
         <item quantity="one">%d वर्क ऐप फ़्रीज़ नहीं है, इसलिए वह ऐप ड्रॉअर और सर्च में दिखता है</item>
         <item quantity="other">%d वर्क ऐप फ़्रीज़ नहीं हैं, इसलिए वे ऐप ड्रॉअर और सर्च में दिखते हैं</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">वर्क प्रोफ़ाइल में आपके इंस्टॉल किए सभी ऐप अभी फ़्रीज़ करें? वे ऐप ड्रॉअर से तब तक गायब रहेंगे, जब तक आप उन्हें Shelter में अनफ़्रीज़ न करें। ऑटो फ़्रीज़ हर बार ऐप छोड़ने पर यह कर सकता है।</string>
+    <string name="exposure_leak_apps_fix">ऐप ड्रॉअर में दिखने वाले सभी वर्क ऐप अभी फ़्रीज़ करें? वे ऐप ड्रॉअर से तब तक गायब रहेंगे, जब तक आप उन्हें Shelter में अनफ़्रीज़ न करें। ऑटो फ़्रीज़ हर बार ऐप छोड़ने पर यह कर सकता है।</string>
     <string name="exposure_freeze_all">सब फ़्रीज़ करें</string>
     <string name="exposure_leaks_notifications">सूचनाएं</string>
     <string name="exposure_leak_lockscreen">लॉक स्क्रीन पर वर्क सूचनाएं</string>
