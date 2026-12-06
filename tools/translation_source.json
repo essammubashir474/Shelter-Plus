@@ -6782,9 +6782,9 @@
    }
   },
   "exposure_leak_apps_fix": {
-   "hash": "30981ce468602813",
+   "hash": "07a2d71dfe82667b",
    "kind": "string",
-   "text": "Freeze every app you installed in the work profile now? They disappear from the app drawer until you unfreeze them in Shelter. Auto Freeze can do this every time you leave an app."
+   "text": "Freeze every work app that shows in the app drawer now? They disappear from the app drawer until you unfreeze them in Shelter. Auto Freeze can do this every time you leave an app."
   },
   "exposure_leak_apps_ok": {
    "hash": "dc34bbc26c867537",
