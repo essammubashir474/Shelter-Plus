@@ -307,8 +307,10 @@ public final class Quarantine {
         PackageManager pm = context.getPackageManager();
         ArrayList<Bundle> apps = new ArrayList<>();
         // The apps the user put there, as the Plus tab counts them: refusing permissions of the
-        // profile's own Device Policy or Play Store in one tap could break the profile
-        for (ApplicationInfo info : Plus.addedApps(context)) {
+        // profile's own Device Policy or Play Store in one tap could break the profile. Those are
+        // listed only while something is refused for them (an older version offered it), so that
+        // the refusal stays visible and can be taken back.
+        for (ApplicationInfo info : Plus.userApps(context)) {
             Bundle app = new Bundle();
             app.putString("package", info.packageName);
             app.putString("label", net.typeblog.shelter.util.AppLocales.label(pm, info).toString());
@@ -332,6 +334,7 @@ public final class Quarantine {
                 else if (isGranted) granted.add(group.getKey());
                 else ask.add(group.getKey());
             }
+            if (Plus.comesWithProfile(info.packageName) && refused.isEmpty()) continue;
             app.putStringArrayList("granted", granted);
             app.putStringArrayList("refused", refused);
             app.putStringArrayList("ask", ask);
