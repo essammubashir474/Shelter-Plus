@@ -23,7 +23,7 @@
     <string name="appcare_updates">تحديثات للتطبيقات المجمّدة</string>
     <string name="appcare_uw_toggle">تحديثات ليلية للتطبيقات المجمّدة</string>
     <string name="appcare_uw_off">تتخطى متاجر التطبيقات التطبيقات المجمّدة، فلا تصلها التحديثات أبدًا. هذا الخيار يوقظها لبعض الوقت ليلًا، ثم يجمّدها مجددًا.</string>
-    <string name="appcare_uw_when">‏%1$s لمدة %2$s</string>
+    <string name="appcare_uw_when">‏%1$s، المدة: %2$s</string>
     <string name="appcare_uw_cond_both">على Wi-Fi وأثناء الشحن</string>
     <string name="appcare_uw_cond_wifi">على Wi-Fi</string>
     <string name="appcare_uw_cond_charging">أثناء الشحن</string>
