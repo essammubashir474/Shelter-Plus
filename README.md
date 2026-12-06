@@ -36,7 +36,7 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
   - **Help**: a health check, help pages and recipes, search across every setting, in-app updates from GitHub.
   - **Automation for everything**: every command of Shelter and Shelter Plus can be sent by MacroDroid, Tasker, Automate or adb, with the answer and events (mode changed, apps frozen, limit reached...) sent back. See [docs/AUTOMATION.md](docs/AUTOMATION.md) and the ready-made MacroDroid macros in [docs/macros](docs/macros).
   - Translated into Arabic, Bengali, Chinese (simplified and traditional), Hindi, Indonesian, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Urdu (the Plus features; machine-assisted, corrections welcome).
-- **Coming in the next version** (in this repository, not released yet, not yet tested on a phone; see "Unreleased" in [CHANGELOG.md](CHANGELOG.md)). New cards on the Plus tab, and new parts of the pages it already had:
+- **New in 2.1.0** (tested on Android 16 emulators, not yet on a phone; see the top of [CHANGELOG.md](CHANGELOG.md)). A simpler Plus tab and simpler pages, new cards on the Plus tab, and new parts of the pages it already had:
   - **Lock and pause**: lock the work profile now, after a time without use, or when you leave the work apps; a stronger work lock (no fingerprint, a stronger PIN, the PIN again every few hours); deep lock; pausing the whole work profile with Shizuku, also every day at set times; a recovery code to set a new work PIN if you forget it.
   - **Emergencies**: border and protest mode, a panic button (and panic apps such as Ripple), theft and seizure triggers (SIM taken out, airplane mode, USB, wrong unlocks), an intruder alert, an emergency code for the calculator disguise, repair-shop mode, hiding Shelter's icon and opening it with a dial code, travel mode, "If I don't unlock for days" and a cover name.
   - **Who can see in**: a scam shield, a check of which apps can see into the work profile, a spyware and remote-access alert with a check against the public list of known spy apps, keyboard and AI shields, password and passkey choices, keeping work apps off the home network (Android 17), a leak check and a safety plan.
@@ -51,7 +51,7 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
 
 Verified on the Honor phone (1.9.1-honor7): freezing after leaving an app and the rule per app, timed unfreeze, the plugin inside a real MacroDroid, File Shuttle setup and browsing, the Work tab in a personal app's file picker, copying a folder into the work profile, folder sync into the work profile, copying work files out, the "Delete work profile" and "Unfreeze all" tiles, storage and data usage, the VPN status, notification readers, restrictions, pausing, the shortcut check, installing an APK file into the work profile through Shizuku without any Honor prompt, and uninstalling a work app. Everything else was tested on the Android 16 emulator only. Not tested anywhere yet: the work profile lock settings on the phone, the VPN helper's "make always-on" step with a real VPN app, and the home screen widget on Honor's launcher.
 
-The Plus tab (2.0.0) has been tested on the Android 16 emulator, debug and release build; testing on the Honor phone is in progress. NFC tags could not be tested (the emulator has no NFC).
+The Plus tab (2.0.0) and everything new in 2.1.0 have been tested on Android 16 emulators only, debug and release build, including an update from 2.0.0 to 2.1.0 that kept the work profile and the settings. They have not been tested on the Honor phone yet. NFC tags could not be tested (the emulator has no NFC).
 
 Internet access
 ===
@@ -61,7 +61,7 @@ Up to 1.9.1-honor7 Shelter Plus had no internet permission. From 2.0.0 it has on
 - **Updates**: when you tap "Check for an update" (or switch on the daily check), Shelter Plus asks GitHub's API for the latest release of this repository and, if you tap Install, downloads the APK from this repository. It installs only an APK with the same package name, signed with the same key, and a higher version.
 - **The ad and tracker filter**: work apps' name lookups pass through Shelter Plus, which asks the network's own DNS server (or, on Android 10 and later, the system resolver, which respects Private DNS) for the names that are not blocked.
 
-The next version (see "Unreleased" in [CHANGELOG.md](CHANGELOG.md)) adds four features that go online, each only when you use it:
+2.1.0 adds four features that go online, each only when you use it:
 
 - **Filter lists**: when you choose extra lists for the ad filter (or switch on their weekly update), Shelter Plus downloads them from their publishers (GitHub for HaGeZi, oisd.nl for OISD).
 - **Encrypted DNS**: when you choose a provider (Quad9, Mullvad, Cloudflare, Google, AdGuard, CleanBrowsing or your own address), the work apps' lookups that the filter lets through are sent to that provider, encrypted.
@@ -182,7 +182,7 @@ Known limitations
 
 - **Shizuku needs Wi-Fi to start after a reboot.** Without root, Shizuku is started through Wireless debugging, and Android only enables Wireless debugging while the phone is connected to a Wi-Fi network. Once Shizuku is running it keeps working without Wi-Fi until the next reboot. This is a rule of Android, not of Shizuku or Shelter. After a reboot away from home, connecting to any Wi-Fi for a few seconds (another phone's hotspot counts) is enough to start it.
 - **Without Shizuku, "Install app file in work profile" and the system installer fallback still loop on MagicOS for sideloaded apps.** That is Honor's installer. With **Copy apps with Shizuku** on, "Install app file in work profile" installs through Shizuku instead and shows no Honor screen at all.
-- Some things Android does not allow a profile owner on an unrooted phone, so Shelter Plus does not offer them: SD cards and USB sticks inside the work profile, pausing the whole profile the way the system's own work switch does without Shizuku (freezing everything is offered instead; with Shizuku the next version's Lock and pause page can pause it), and reconnecting a reinstalled Shelter to a profile created by an earlier installation.
+- Some things Android does not allow a profile owner on an unrooted phone, so Shelter Plus does not offer them: SD cards and USB sticks inside the work profile, pausing the whole profile the way the system's own work switch does without Shizuku (freezing everything is offered instead; with Shizuku the Lock and pause page can pause it), and reconnecting a reinstalled Shelter to a profile created by an earlier installation.
 - The MacroDroid / Tasker plugin can only act while Shelter is in the background if Shelter has **Display over other apps**; its setup screen asks for it.
 - **Cloning from the work profile to the main profile through Shizuku** uses the same command and should work, but was only exercised in the other direction.
 - Shelter still closes itself shortly after you leave it. That is the original design; it reopens in under a second.
@@ -242,7 +242,7 @@ Shelter Plus is free and stays free, with no ads and no trackers. If it helps yo
 - [Buy me a coffee on Ko-fi](https://ko-fi.com/essam474) (one-time or monthly, card or PayPal)
 - [Donate on Liberapay](https://liberapay.com/essam474) (weekly, monthly or yearly)
 
-From the next version, Settings → About → **Support Shelter Plus** in the app offers the same two, and GitHub Sponsors.
+From 2.1.0, Settings → About → **Support Shelter Plus** in the app offers the same two.
 
 Thank you!
 

@@ -1,7 +1,7 @@
-Unreleased
+2.1.0: a simpler Plus tab, and much more on it
 ===
 
-Not tested on a phone yet. Four new features can go online, each only when you use it: filter list downloads, encrypted DNS, the stalkerware list and the public-address lookup (see "Internet access" in the README).
+Tested on Android 16 emulators (debug and release build), also as an update from 2.0.0, which kept the work profile and the settings. Not tested on a real phone yet. Four new features can go online, each only when you use it: filter list downloads, encrypted DNS, the stalkerware list and the public-address lookup (see "Internet access" in the README).
 
 What's new: a simpler Plus tab and simpler pages
 - A tidier Plus tab. Six big cards hold what you use every day. The other features are small coloured rows in four groups that fold. Simple view now folds these groups instead of hiding cards, so every feature is at most one tap away, and shows the app lists with names only (no package names). A new install starts with it on. Once you choose a goal, the big cards become "For you". People who had Shelter before get a short note about the new look.
@@ -34,7 +34,7 @@ New on existing pages
 - Settings search finds the settings of the new pages.
 - Automation: every new feature has commands and events for MacroDroid, Tasker, Automate and adb, with one reference page per card in docs/automation.
 - Automation: a new setting, "Who may receive answers and events": everyone (as before), or only the apps you choose. Answers to commands that can delete or expose data never go to everyone: only to the app that sent the command, or to the apps you chose.
-- About: "Support Shelter Plus" lets you choose Ko-fi, Liberapay or GitHub Sponsors.
+- About: "Support Shelter Plus" lets you choose Ko-fi or Liberapay.
 
 Fixes and safer defaults
 - More automation commands ask for the app lock when they can wake apps later: lifting a daily limit (`plus.limit` with no minutes), giving a mode apps or a time of day (`plus.modePut`), setting the calendar mode, making or changing a switched-on rule that unfreezes apps or switches modes, and bringing back saved settings (`plus.import`, always: they can bring such rules and scheduled modes).
