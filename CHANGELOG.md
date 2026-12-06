@@ -49,7 +49,7 @@ Fixes and safer defaults
 - With a language chosen for Shelter Plus alone (Android 13 and later), the names on the Work tab, the work profile's notification and the texts the work profile makes stay in that language after Shelter Plus is closed and opened again. Not tested on a phone yet.
 - A new install starts with app lists that show names only, the set-up wizard no longer tells every phone about Android 7, and the Health check says "Not needed" for features that are off.
 - The language chosen for Shelter Plus also reaches its other notifications (automatic freezing, screenshot sync, alarms, after a restart) and its home screen widgets, also while no Shelter screen is open.
-- Leak check: "Freeze all" under "Work apps in the app drawer" freezes the apps that row counts, so the row clears. Both look only at apps that have an icon in the work profile, so a part of the system is never frozen this way.
+- Leak check: "Freeze all" under "Work apps in the app drawer" freezes the apps that row counts, so the row clears. Both look only at apps that have an icon in the work profile, so a part of the system without an icon is never frozen this way. The work profile's own Play Store has an icon, so it is counted and frozen too.
 - Your stats counts every freeze, unfreeze and copy: also from the Work and Personal tabs, "Unfreeze all" and the leak check.
 - Work folders and the work apps widget also show copied apps that came with the phone, such as Chrome, Gmail or YouTube.
 

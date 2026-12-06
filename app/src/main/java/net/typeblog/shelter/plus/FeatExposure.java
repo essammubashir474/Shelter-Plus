@@ -552,12 +552,15 @@ public final class FeatExposure extends FeatureGroup {
         r.putBoolean("relay", Plus.store().getBoolean(WorkNotificationService.PREF_RELAY, false));
         r.putBoolean("backup", ProfilePolicies.get(ProfilePolicies.BACKUP_SERVICE));
         r.putBoolean("clipboardBlocked", ProfilePolicies.get(ProfilePolicies.BLOCK_CLIPBOARD_OUT));
-        // The work apps that show in the app drawer: the apps the user put into the profile (as
-        // counted on the Plus tab) that have an icon there and are not frozen. The leak check's
-        // "Freeze all" freezes exactly this list (ExposurePage), so its row clears. An updated
-        // part of the system without an icon (Private Compute Services) shows nowhere and must
-        // never be frozen by that button, so it is not in it. The keyboard in use is in neither:
-        // freezing it would leave every work app without a keyboard, so it could never be cleared.
+        // The work apps that show in the app drawer: the apps of the profile that have an icon
+        // there and are not frozen. Plus.userApps(), not addedApps(): the work profile's own Play
+        // Store has an icon too, and this row must not say "fine" while it shows (as for an
+        // emergency, FeatSafety.protectedApps). So this number can be above the Plus tab's. The
+        // leak check's "Freeze all" freezes exactly this list (ExposurePage), so its row clears.
+        // An updated part of the system without an icon (Private Compute Services) shows nowhere
+        // and must never be frozen by that button, so it is not in it. The keyboard in use is in
+        // neither: freezing it would leave every work app without a keyboard, so it could never be
+        // cleared.
         String keyboard = r.getString("keyboard", "");
         Set<String> withIcon = new HashSet<>();
         try {
@@ -570,7 +573,7 @@ public final class FeatExposure extends FeatureGroup {
             DebugLog.e("Exposure: could not list the apps with an icon", e);
         }
         List<String> visible = new ArrayList<>();
-        for (ApplicationInfo info : Plus.addedApps(context)) {
+        for (ApplicationInfo info : Plus.userApps(context)) {
             if (info.packageName.equals(keyboard) || !withIcon.contains(info.packageName)) continue;
             if (!Plus.isFrozen(context, info.packageName)) visible.add(info.packageName);
         }

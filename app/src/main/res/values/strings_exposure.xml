@@ -200,7 +200,7 @@
         <item quantity="one">%d work app is not frozen, so it shows in the app drawer and in search</item>
         <item quantity="other">%d work apps are not frozen, so they show in the app drawer and in search</item>
     </plurals>
-    <string name="exposure_leak_apps_fix">Freeze every app you installed in the work profile now? They disappear from the app drawer until you unfreeze them in Shelter. Auto Freeze can do this every time you leave an app.</string>
+    <string name="exposure_leak_apps_fix">Freeze every work app that shows in the app drawer now? They disappear from the app drawer until you unfreeze them in Shelter. Auto Freeze can do this every time you leave an app.</string>
     <string name="exposure_freeze_all">Freeze all</string>
     <string name="exposure_leaks_notifications">Notifications</string>
     <string name="exposure_leak_lockscreen">Work notifications on the lock screen</string>
