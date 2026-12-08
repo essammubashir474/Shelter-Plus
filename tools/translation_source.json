@@ -752,14 +752,14 @@
    "text": "Show"
   },
   "finish_provision_desc": {
-   "hash": "cd8b53440cc90b8d",
+   "hash": "f06f90d34dbbeaf1",
    "kind": "string",
-   "text": "Congratulations! You are one click away from finishing setting up Shelter."
+   "text": "The work profile is almost ready. Tap here and Shelter Plus finishes setting it up."
   },
   "finish_provision_title": {
-   "hash": "ae9c99fc53e0d8ff",
+   "hash": "49f33f51bc256151",
    "kind": "string",
-   "text": "Click here to finish setting up Shelter"
+   "text": "Tap here to finish setting up Shelter Plus"
   },
   "first_run_alert_cancel": {
    "hash": "19931de4b6425454",
@@ -17878,6 +17878,11 @@
    "hash": "83c8c1edc32dbba2",
    "kind": "string",
    "text": "Give Shelter notification access in the work profile"
+  },
+  "notif_access_work_blocked": {
+   "hash": "9b2b323b59b01579",
+   "kind": "string",
+   "text": "On this phone Android does not let you allow notification access for apps in the work profile. Shelter Plus can allow it itself with Shizuku: switch on \\\"%1$s\\\" in Settings, then try again."
   },
   "notif_battery": {
    "hash": "a32aaffa98556570",
