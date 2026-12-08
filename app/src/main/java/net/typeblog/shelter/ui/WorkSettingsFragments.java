@@ -2046,6 +2046,12 @@ public class WorkSettingsFragments {
             summary(lock, summary, summaryShort);
             withIcon(this, lock, R.drawable.ic_p_lock);
             lock.setChecked(net.typeblog.shelter.util.LocalStorageManager.getInstance().getBoolean(pref, false));
+            if (android.os.Build.VERSION.SDK_INT < 28 && !lock.isChecked()) {
+                // Android's own check for apps came with Android 9: say so instead of asking for a
+                // screen lock that would not help
+                lock.setSummary(getString(R.string.plus_needs_android, "9"));
+                lock.setEnabled(false);
+            }
             lock.setOnPreferenceChangeListener((p, value) -> {
                 final boolean enabled = (boolean) value;
                 if (!net.typeblog.shelter.util.AppLock.isAvailable(requireContext())) {

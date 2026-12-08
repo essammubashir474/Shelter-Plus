@@ -160,6 +160,19 @@ public final class Plus {
         return result;
     }
 
+    // Every app of this profile a person could see: what userApps() lists and every other app
+    // with an icon (also the ones the work profile came with, and before Android 13 built-in
+    // apps the user copied). Shelter itself and the apps every other app needs are left out.
+    public static List<String> visibleApps(Context context) {
+        Set<String> out = new java.util.LinkedHashSet<>();
+        for (ApplicationInfo info : userApps(context)) out.add(info.packageName);
+        for (String pkg : launchablePackages(context.getPackageManager())) {
+            if (pkg.equals(context.getPackageName()) || CRITICAL.contains(pkg)) continue;
+            out.add(pkg);
+        }
+        return new ArrayList<>(out);
+    }
+
     // The apps of this profile with an icon to open (not frozen ones: Android hides those)
     private static Set<String> launchablePackages(PackageManager pm) {
         Set<String> pkgs = new HashSet<>();

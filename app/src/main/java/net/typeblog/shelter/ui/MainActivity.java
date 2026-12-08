@@ -178,6 +178,21 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    // Turning the phone no longer rebuilds this screen (manifest). The tab pager keeps its old
+    // offset for the new width and showed half of two tabs: put the current tab back in place.
+    @Override
+    public void onConfigurationChanged(@NonNull android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        ViewPager2 pager = findViewById(R.id.main_pager);
+        if (pager == null || pager.getAdapter() == null) return;
+        pager.post(() -> {
+            if (pager.getChildCount() > 0 && pager.getChildAt(0) instanceof androidx.recyclerview.widget.RecyclerView) {
+                ((androidx.recyclerview.widget.RecyclerView) pager.getChildAt(0)).scrollToPosition(pager.getCurrentItem());
+            }
+            pager.requestLayout();
+        });
+    }
+
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);

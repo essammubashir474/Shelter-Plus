@@ -421,12 +421,14 @@ public final class FeatSafety extends FeatureGroup {
         } catch (RuntimeException e) {
             // Unknown; nothing to leave out
         }
-        // Plus.userApps(), not addedApps(): the work profile's own Play Store has an icon too, and
-        // an emergency must not leave it showing. The Emergencies page counts only the apps the
-        // user added, so its number matches the Plus tab.
+        // Every app with an icon in the work profile (Plus.visibleApps()), not only the ones the
+        // Plus tab counts: the profile's own Play Store, Contacts or Files, and before Android 13
+        // a built-in app the user copied (Clock, Camera) must not stay showing in an emergency.
+        // The Emergencies page counts only the apps the user added, so its number matches the
+        // Plus tab.
         List<String> all = new ArrayList<>();
-        for (ApplicationInfo info : Plus.userApps(context)) {
-            if (!info.packageName.equals(keyboard)) all.add(info.packageName);
+        for (String pkg : Plus.visibleApps(context)) {
+            if (!pkg.equals(keyboard)) all.add(pkg);
         }
         return all;
     }
